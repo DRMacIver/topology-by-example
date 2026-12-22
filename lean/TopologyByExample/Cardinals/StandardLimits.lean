@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.Bases
-public import TopologyByExample.Cardinals.Subspaces
+public import TopologyByExample.Cardinals.TinyBundle004
+public import TopologyByExample.Cardinals.SparseTwin002
 
 /-!
 # Small complements and isolated points

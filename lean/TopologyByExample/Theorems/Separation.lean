@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.GDelta
 public import Mathlib.Topology.Separation.NotNormal
 public import Mathlib.Topology.UrysohnsLemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Implications between separation axioms

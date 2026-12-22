@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.Gao
-public import Mathlib.Analysis.Convex.Contractible
-public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Spaces.LongLine
+public import TopologyByExample.Theorems.LocalHomotopy
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Long spaces and a branching prefix order

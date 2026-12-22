@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!
 # Non-Hausdorff spaces and domain theory

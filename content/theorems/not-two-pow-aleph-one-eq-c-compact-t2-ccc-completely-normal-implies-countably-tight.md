@@ -1,24 +1,17 @@
 ---
-name: Under $2^{\aleph_1} > \mathfrak{c}$, completely normal ccc compact Hausdorff
-  spaces are countably tight
+name: 'Under $2^{\aleph_1} > \mathfrak{c}$, completely normal ccc compact Hausdorff spaces are countably tight'
 kind: implication
-hypotheses:
-- compact
-- t2
-- countable-chain-condition
-- completely-normal
-conclusion: countable-tightness
 status: lean
-axioms:
-- ~continuum-power-aleph-one
+axioms: [~continuum-power-aleph-one]
 lean: TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_compact_t2_ccc_completelyNormal_countablyTight
-lean_proof: TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_compact_t2_ccc_completelyNormal_countablyTight
-  h3 a1
+lean_proof: TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_compact_t2_ccc_completelyNormal_countablyTight h3 a1
+hypotheses: [compact, t2, countable-chain-condition, completely-normal]
+conclusion: countable-tightness
 references:
-- source: juhasz-1980-cardinal
-  locator: §2.12 and §3.18
-- source: handbook-set-theoretic-topology
-  locator: Chapter 6 (Juhász)
+  - source: juhasz-1980-cardinal
+    locator: §2.12 and §3.18
+  - source: handbook-set-theoretic-topology
+    locator: Chapter 6 (Juhász)
 ---
 ## Statement
 

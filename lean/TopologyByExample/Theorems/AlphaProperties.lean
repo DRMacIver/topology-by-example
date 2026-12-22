@@ -5,24 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Theorems.FortSpaces
-public import TopologyByExample.Spaces.BoxRealPower
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.RadialInterval
-public import TopologyByExample.Spaces.CountableBouquetOfCircles
+public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Theorems.CompleteBiconnectedPart02
-public import TopologyByExample.Spaces.OpcRationals
-public import TopologyByExample.Spaces.WeakHilbert
-public import TopologyByExample.Spaces.SequentialFan
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.NaturalsContinuumPower
-public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The α-properties of converging sets
@@ -135,7 +122,7 @@ theorem one_two (h : Space .one X) : Space .two X := by
   intro x s hs _
   obtain ⟨A, ha, hc, hi, ht, hk⟩ := h.out x s hs (by simp)
   refine ⟨A, ha, hc, hi, ht, fun n ↦ ?_⟩
-  simpa using (hs n).2.1.sdiff (hk n)
+  simpa only [_root_.sdiff_sdiff_right_self] using (hs n).2.1.sdiff (hk n)
 
 /-- An infinite intersection with every set suffices for infinitely many. -/
 theorem two_three (h : Space .two X) : Space .three X := by
@@ -239,18 +226,19 @@ private theorem power {I : Type*} [T1Space X] [Nontrivial X] (c : I → ℕ → 
     (hc : Surjective c) : ¬Space .four (I → X) := by
   obtain ⟨a, b, hab⟩ := exists_pair_ne X
   let p : ℕ → ℕ → I → X := fun n k i ↦ if c i n = k then a else b
-  have test (n k : ℕ) (i : I) : p n k i = a ↔ c i n = k := by simp [p, hab.symm]
+  have test (n k : ℕ) (i : I) : p n k i = a ↔ c i n = k := by simp only [ite_eq_left_iff, hab.symm,
+      imp_false, Decidable.not_not, p]
   apply not_four_of_fan (fun _ ↦ b) p
   · intro n m j k he
     obtain ⟨i, hi⟩ := hc (fun _ ↦ j)
     have hjk : j = k := by
       have h := (test m k i).mp (he ▸ (test n j i).mpr (by rw [hi]))
-      simpa [hi] using h
+      simpa only [hi] using h
     refine ⟨?_, hjk⟩
     by_contra hn
     obtain ⟨l, hl⟩ := hc (fun r ↦ if r = n then j else k + 1)
     have h := (test m k l).mp (he ▸ (test n j l).mpr (by simp [hl]))
-    simp [hl, Ne.symm hn] at h
+    simp only [hl, Ne.symm hn, ↓reduceIte, Nat.add_eq_left, one_ne_zero] at h
   · intro n
     apply tendsto_pi_nhds.mpr
     intro i
@@ -264,7 +252,8 @@ private theorem power {I : Type*} [T1Space X] [Nontrivial X] (c : I → ℕ → 
 open Cardinal in
 private theorem codes : Nonempty (unitInterval ≃ (ℕ → ℕ)) := by
   apply Cardinal.eq.mp
-  simp [mk_unitInterval, aleph0_power_aleph0]
+  simp only [mk_unitInterval, mk_pi, mk_eq_aleph0, prod_const, lift_eq_id, id_eq,
+      aleph0_power_aleph0]
 
 /-- A coordinate for every diagonal gives a copy of the fan obstruction. -/
 theorem continuumCube : ¬Space .four ContinuumCube := by
@@ -313,7 +302,7 @@ theorem half_two (h : Space .half X) : Space .two X := by
   let b (i n : ℕ) := range fun k ↦ f (e (i, n, k))
   have hb (i n : ℕ) : b i n ⊆ s i := by
     rintro _ ⟨k, rfl⟩
-    simpa using hfs (e (i, n, k))
+    simpa only [Equiv.symm_apply_apply] using hfs (e (i, n, k))
   have hi (i n : ℕ) : (b i n).Infinite :=
     infinite_range_of_injective (fun _ _ he ↦ (Prod.mk.inj (Prod.mk.inj
       (e.injective (hf he))).2).2)
@@ -407,7 +396,8 @@ private theorem small_cofinite [T1Space X] {x : X} (h : cofinite ≤ 𝓝 x)
     refine le_antisymm ?_ (sup_le h (pure_le_nhds x))
     intro U hu
     obtain ⟨hc, hp⟩ := mem_sup.mp hu
-    have hU : IsOpen U := by simpa using (mem_cofinite.mp hc).isClosed.isOpen_compl
+    have hU : IsOpen U := by simpa only [
+        compl_compl] using (mem_cofinite.mp hc).isClosed.isOpen_compl
     exact hU.mem_nhds hp
   rw [nhdsWithin, he, inf_sup_right]
   infer_instance
@@ -422,7 +412,7 @@ private theorem small_fort [DiscreteTopology X] : Small (OnePoint X) := by
     apply small_of_singleton
     apply mem_nhdsWithin_of_mem_nhds
     rw [OnePoint.nhds_coe_eq, nhds_discrete]
-    simp
+    simp only [Filter.map_pure, mem_pure, mem_singleton_iff]
 
 private theorem small_ordinal : Small (OnePoint OmegaOne) := by
   intro x s hs
@@ -551,7 +541,7 @@ theorem box : ¬Space .four BoxRealPower.Space := by
   · intro n
     have h : Tendsto t atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
       |>.congr' (Eventually.of_forall fun _ ↦ one_div _)
-    have he : coordinateLine z n 0 = z := by simp [coordinateLine,z]
+    have he : coordinateLine z n 0 = z := by simp only [coordinateLine, update_eq_self, z]
     have hlim := ((continuous_coordinateLine z n).tendsto _).comp h
     rwa [he] at hlim
   · intro d
@@ -740,7 +730,7 @@ private theorem weak_coords : Tendsto (fun k ↦ toWeakSpace ℝ H (coords k)) a
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   have h := (coords.summable_norm_inner_sq y).tendsto_cofinite_zero
   rw [Nat.cofinite_eq_atTop] at h
-  simpa [Real.sqrt_sq_eq_abs] using h.sqrt
+  simpa only [Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs, Real.sqrt_zero] using h.sqrt
 
 open WeakHilbert in
 /-- Rows of weakly null sequences of increasing constant norms obstruct α₄. -/
@@ -754,7 +744,7 @@ theorem weakHilbert : ¬Space .four WeakHilbert.Space := by
     exact coords.orthonormal.linearIndependent.injective
       ((toWeakSpace ℝ H).injective (smul_right_injective _ (by positivity : (n : ℝ) + 1 ≠ 0) he))
   have ht (n : ℕ) : Tendsto (p n) atTop (𝓝 0) := by
-    simpa [p] using weak_coords.const_smul ((n : ℝ) + 1)
+    simpa only [smul_zero] using weak_coords.const_smul ((n : ℝ) + 1)
   intro h
   have hs (n : ℕ) : Converges 0 (range (p n)) := by
     intro U hu
@@ -774,7 +764,8 @@ theorem weakHilbert : ¬Space .four WeakHilbert.Space := by
       intro U hu
       exact mem_cofinite.mpr (((ht' U hu).preimage hg.injOn).subset
         fun n hn ↦ ⟨(e n).property, hn⟩)
-    have he : range g = A := by simp [g, range_comp, e.surjective.range_eq]
+    have he : range g = A := by simp only [range_comp, e.surjective.range_eq, image_univ,
+        Subtype.range_coe_subtype, ofPred_mem_eq, g]
     rw [← he]
     exact ht''.isCompact_insert_range_of_cofinite
   obtain ⟨C, hC⟩ := norm_bounded_of_isCompact hcompact

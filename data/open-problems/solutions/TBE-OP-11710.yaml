@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11710
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOrdinalTailWedges.op11710"
+points: 20
+notes: >-
+  Add a right-order ordinal tail to the sine continuum network and take
+  the open extension. This compact space preserves the failure of local
+  path connectedness. Wedge with the real line to rule out sequential
+  compactness. The statement permits spaces failing the T₁ axiom.

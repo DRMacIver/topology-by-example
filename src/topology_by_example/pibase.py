@@ -29,7 +29,13 @@ from typing import Any, Iterable, Mapping
 
 import yaml
 
+from .records import compact
 from .yaml_load import safe_load_yaml
+
+try:  # the compiled kernels, where the extension is built
+    from . import _query
+except ImportError:  # pragma: no cover
+    _query = None  # type: ignore[assignment]
 
 PROPERTIES_FILE = "properties.yaml"
 SPACES_FILE = "spaces.yaml"
@@ -131,6 +137,43 @@ def formula_properties(f: Formula) -> list[str]:
 
 def evaluate(f: Formula, values: Mapping[str, bool]) -> bool | None:
     """Three-valued evaluation: True, False, or None (unknown)."""
+    # (the deduction asks this of each theorem over and over: the atoms of a conjunction or a
+    # disjunction are read in place, and a formula of the plain classes is told by its class)
+    kind = f.__class__
+    if kind is Atom:
+        v = values.get(f.property)
+        return None if v is None else v == f.value
+    if kind is And:
+        has_none = False
+        for s in f.subs:
+            if s.__class__ is Atom:
+                v = values.get(s.property)
+                r = None if v is None else v == s.value
+            else:
+                r = evaluate(s, values)
+            if r is False:
+                return False
+            if r is None:
+                has_none = True
+        return None if has_none else True
+    if kind is Or:
+        has_none = False
+        for s in f.subs:
+            if s.__class__ is Atom:
+                v = values.get(s.property)
+                r = None if v is None else v == s.value
+            else:
+                r = evaluate(s, values)
+            if r is True:
+                return True
+            if r is None:
+                has_none = True
+        return None if has_none else False
+    return _evaluate(f, values)
+
+
+def _evaluate(f: Formula, values: Mapping[str, bool]) -> bool | None:
+    """:func:`evaluate`, for any formula (a subclass of the formula classes too)."""
     if isinstance(f, Atom):
         v = values.get(f.property)
         return None if v is None else v == f.value
@@ -247,6 +290,10 @@ class PiBase:
     _deductions: dict[str, Deduction] = field(default_factory=dict, repr=False)
     _asserted_index: tuple[int, dict[str, dict[str, bool]]] | None = field(default=None, init=False, repr=False, compare=False)
     _prover_index: tuple[int, list[PiTheorem], dict[str, list[PiTheorem]]] | None = field(default=None, init=False, repr=False, compare=False)
+    #: what the provers of this snapshot's theorems share (``Prover.parts``)
+    _prover_parts: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+    #: the Rust prover of the theorems of ``_prover_index`` (:class:`_NativeProver`)
+    _native_prover: Any = field(default=None, init=False, repr=False, compare=False)
 
     def asserted(self, space: str) -> dict[str, bool]:
         """The asserted traits of ``space``: property uid -> value."""
@@ -271,17 +318,26 @@ class PiBase:
     def theorem_list(self) -> list[PiTheorem]:
         return list(self._get_prover_index()[0])
 
+    def _deduce(self, given: Mapping[str, bool]) -> Deduction:
+        """Everything the theorems derive from ``given``, or the first contradiction."""
+        theorems, by_property = self._get_prover_index()
+        if NATIVE_PROVER:
+            native = self._native_prover
+            if native is None or native.theorems is not theorems:
+                native = self._native_prover = _NativeProver(theorems)
+            if native.kernel is not None:
+                return native.run(given)
+        return Prover(theorems, given, by_property=by_property, parts=self._prover_parts).run()
+
     def deduce(self, space: str) -> Deduction:
         """Deduce every trait of ``space`` (cached)."""
         if space not in self._deductions:
-            theorems, by_property = self._get_prover_index()
-            self._deductions[space] = Prover(theorems, self.asserted(space), by_property=by_property).run()
+            self._deductions[space] = self._deduce(self.asserted(space))
         return self._deductions[space]
 
     def refute(self, literals: Mapping[str, bool]) -> Proof | None:
         """If the theorems refute the conjunction ``literals``, the proof; else None."""
-        theorems, by_property = self._get_prover_index()
-        return Prover(theorems, literals, by_property=by_property).run().contradiction_proof()
+        return self._deduce(literals).contradiction_proof()
 
 
 # ---------------------------------------------------------------------------
@@ -540,7 +596,8 @@ def validate_pibase(pb: PiBase) -> list[str]:
 # Deduction
 
 
-@dataclass(frozen=True)
+@compact
+@dataclass(frozen=True, slots=True)
 class Derivation:
     """How one value was obtained: asserted (``theorem is None``) or from a theorem.
 
@@ -630,7 +687,11 @@ def _build_by_property(theorems: Sequence[PiTheorem]) -> dict[str, list[PiTheore
 
 class Prover:
     def __init__(self, theorems: Iterable[PiTheorem], given: Mapping[str, bool], *,
-                 by_property: Mapping[str, list[PiTheorem]] | None = None):
+                 by_property: Mapping[str, list[PiTheorem]] | None = None, parts: dict | None = None):
+        #: for a theorem applied before, by ``id``: the theorem, the properties of its two sides
+        #: and the negation of its hypothesis (the same each time it is applied: several provers
+        #: of the same theorems may share them)
+        self.parts: dict[int, tuple] = {} if parts is None else parts
         self.theorems = list(theorems)
         self.by_property = by_property if by_property is not None else _build_by_property(self.theorems)
         self.values: dict[str, bool] = dict(given)
@@ -659,10 +720,16 @@ class Prover:
             raise _Contradicted(
                 Contradiction(t.uid, tuple(dict.fromkeys(formula_properties(t.when) + formula_properties(t.then))))
             )
-        if av is True:
-            self._force(t.uid, t.then, formula_properties(t.when))
-        elif cv is False:
-            self._force(t.uid, negate(t.when), formula_properties(t.then))
+        if av is True or cv is False:
+            parts = self.parts.get(id(t))
+            if parts is None or parts[0] is not t:
+                parts = self.parts[id(t)] = (t, formula_properties(t.when), formula_properties(t.then),
+                                             negate(t.when))
+            # (the lists of properties are read, never changed)
+            if av is True:
+                self._force(t.uid, t.then, parts[1])
+            else:
+                self._force(t.uid, parts[3], parts[2])
 
     def _force(self, uid: str, f: Formula, support: list[str]) -> None:
         if isinstance(f, Atom):
@@ -693,6 +760,55 @@ class Prover:
             if unknown is None:
                 raise _Contradicted(Contradiction(uid, tuple(dict.fromkeys(support + false_props))))
             self._force(uid, unknown, support + false_props)
+
+
+#: Whether :meth:`PiBase.deduce` and :meth:`PiBase.refute` run the Rust kernel
+#: (``_query.PiProver``) rather than :class:`Prover`, its reference implementation. The two give
+#: the same deductions (``tests/test_native_pibase.py``).
+NATIVE_PROVER = hasattr(_query, "PiProver")
+
+
+class _NativeProver:
+    """The theorems numbered for the Rust kernel, which derives what :class:`Prover` does: the
+    same values and derivations in the same order, and the same contradiction."""
+
+    def __init__(self, theorems: list[PiTheorem]):
+        self.theorems = theorems
+        self.uids = [t.uid for t in theorems]
+        self.index: dict[str, int] = {}
+        self.names: list[str] = []
+        #: (None where two theorems have one id: the reference takes them for one in its queue)
+        self.kernel = (_query.PiProver([(self._formula(t.when), self._formula(t.then)) for t in theorems])
+                       if len(set(self.uids)) == len(self.uids) else None)
+
+    def __reduce__(self) -> tuple:
+        return type(self), (self.theorems,)  # (the kernel is in Rust's memory: made again)
+
+    def _number(self, prop: str) -> int:
+        k = self.index.get(prop)
+        if k is None:
+            k = self.index[prop] = len(self.names)
+            self.names.append(prop)
+        return k
+
+    def _formula(self, f: Formula) -> tuple:
+        if isinstance(f, Atom):
+            return (self._number(f.property), bool(f.value))
+        return ("and" if isinstance(f, And) else "or", [self._formula(s) for s in f.subs])
+
+    def run(self, given: Mapping[str, bool]) -> Deduction:
+        derived, contradiction = self.kernel.run([(self._number(p), bool(v)) for p, v in given.items()])
+        names, uids = self.names, self.uids
+        values = dict(given)
+        derivations = {p: Derivation(p, v, None) for p, v in given.items()}
+        for k, value, t, support in derived:
+            p = names[k]
+            values[p] = value
+            derivations[p] = Derivation(p, value, uids[t], tuple([names[q] for q in support]))
+        if contradiction is None:
+            return Deduction(values, derivations)
+        t, props = contradiction
+        return Deduction(values, derivations, Contradiction(uids[t], tuple([names[q] for q in props])))
 
 
 def deduce(theorems: Iterable[PiTheorem], given: Mapping[str, bool]) -> Deduction:

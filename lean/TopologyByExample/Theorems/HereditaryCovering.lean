@@ -5,8 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.HereditarySeparability
 
 /-!

@@ -5,7 +5,7 @@ sparse) plus ad-hoc Rust SAT projection and exact projected `#SAT` model countin
 sets of canonical properties.
 
 The query engine is implemented in Rust (`rust/tbe-rows/`), exposed to Python via PyO3/maturin
-(`topology_by_example._rows_rs`), and wrapped in [`topology_by_example.rows`](../src/topology_by_example/rows.py).
+(`topology_by_example._query`), and wrapped in [`topology_by_example.rows`](../src/topology_by_example/rows.py).
 It maintains a versioned binary cache in `work/rows-index/snapshot.bin` keyed by a parallel
 BLAKE3 fingerprint over `content/`, giving **~200 ms cold CLI responses** and **sub-millisecond
 in-process queries**, with automatic invalidation whenever any canonical file changes.

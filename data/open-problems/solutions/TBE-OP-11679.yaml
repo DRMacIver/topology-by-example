@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11679
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FranklinCylinderPoles.op11679"
+points: 20
+notes: >-
+  Add two points to the product of the Franklin–Rajagopalan space with the unit interval.
+  Their neighbourhoods contain opposite half intervals over the complement of a compact
+  subset of the base. Local compactness gives Hausdorff separation, but the closures of
+  any pair of such neighbourhoods share a midpoint. Separability and countable compactness
+  follow by adjoining a finite set to the cylinder.

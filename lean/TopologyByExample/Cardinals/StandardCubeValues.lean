@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.StandardProducts
-public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
-public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Cardinals.TinyBundle008
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
-public import TopologyByExample.Spaces.ContinuumCube
+public import TopologyByExample.Spaces.CompactHausdorffBatch4ZfcSpaces
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Spaces.BaireMetricC
+import TopologyByExample.Cardinals.StandardOrdinals
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

@@ -1,0 +1,30 @@
+problem_id: TBE-OP-3751
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DeltaSelectionConsistency.equivalence
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      Offset and tail-indexed lower limits agree. Under Borel’s conjecture the
+      δ property gives the γ property, equivalent to Ω_Γ. The reverse implication
+      follows by taking the lower limit of an injective sequence from a γ-subcover.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DeltaSelectionConsistency.separation
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH the library’s adaptation of the Bardyla, Šupina and Zdomskyy
+      construction gives a δ-set of reals without the γ property, hence without
+      Ω_Γ. Together the two halves settle both consistency directions.

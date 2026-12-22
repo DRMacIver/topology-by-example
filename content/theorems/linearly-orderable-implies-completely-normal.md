@@ -5,7 +5,7 @@ hypotheses: [linearly-orderable]
 conclusion: completely-normal
 status: lean
 lean: OrderTopology.completelyNormalSpace
-lean_proof: "by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact OrderTopology.completelyNormalSpace"
+lean_proof: "by obtain ⟨o, h⟩ := h1; exact @OrderTopology.completelyNormalSpace X o _ h"
 ---
 ## Statement
 

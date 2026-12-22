@@ -2,12 +2,11 @@
 
 from test_frontier import NONEMPTY, two_property_content, write
 from topology_by_example import frontier as F
-from topology_by_example.conditional_lean import ConditionalProof
 from topology_by_example.content import established_conditions, evaluate, load_content
 from topology_by_example.sparse_studies import register_recipe
 
 
-def test_cone_condition_agrees_in_search_evaluation_and_proof_export(tmp_path):
+def test_cone_condition_agrees_in_search_evaluation_and_closure(tmp_path):
     two_property_content(tmp_path)
     write(tmp_path / 'conditions.yaml', NONEMPTY)
     write(tmp_path / 'operators/uniform-cone.md',
@@ -30,8 +29,3 @@ def test_cone_condition_agrees_in_search_evaluation_and_proof_export(tmp_path):
     # no attempted proof of the false proposition Nonempty Empty.
     sid = register_recipe(c, ('product', (expr, expr)))
     assert established_conditions(c, sid) == {'nonempty': 'lean'}
-    proof = ConditionalProof(c, ())
-    _, statement = proof.condition(sid, 'nonempty')
-    assert 'UniformCone' in statement and '×' in statement
-    assert all(': Nonempty Empty :=' not in line for line in proof.lines)
-    assert any('inferInstance' in line for line in proof.lines)

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Spaces whose square is KC

@@ -7,10 +7,9 @@ module
 
 public import Mathlib.Topology.Metrizable.Urysohn
 public import TopologyByExample.Operators.CountablePower
-public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.IndiscretePair
-public import TopologyByExample.Theorems.OpenNatExtension
 import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.OpenNatExtension
 
 /-!
 # The open-natural extension of the Cantor set times the two-point indiscrete space
@@ -76,9 +75,11 @@ theorem completelyNormalSpace : CompletelyNormalSpace OpenNatCantorIndiscrete :=
   let _ : CompletelyNormalSpace ((ℕ → Bool) × WithTopology Bool ⊤) := hind.completelyNormalSpace
   exact inferInstance
 
-/-- `OpenNatCantorIndiscrete` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace OpenNatCantorIndiscrete := by
-  refine OpenNatExtension.not_arcConnectedSpace_of_tpd_map Prod.fst continuous_fst fun x ↦ ?_
+/-- `OpenNatCantorIndiscrete` is not injectively path connected. -/
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace OpenNatCantorIndiscrete
+    := by
+  refine OpenNatExtension.not_injectivelyPathConnectedSpace_of_tpd_map Prod.fst continuous_fst fun x
+      ↦ ?_
   have hsub : (Prod.fst ⁻¹' {x} : Set ((ℕ → Bool) × WithTopology Bool ⊤)) ⊆
       Set.range (fun b : WithTopology Bool ⊤ ↦ (x, b)) := by
     rintro ⟨a, b⟩ hab

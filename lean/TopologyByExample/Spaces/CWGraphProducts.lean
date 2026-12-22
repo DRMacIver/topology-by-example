@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWBranchProducts
-public import TopologyByExample.Theorems.CWEulerProduct
-public import TopologyByExample.Theorems.CWSphereProduct
-public import TopologyByExample.Spaces.CWThetaProductsTubes
 public import TopologyByExample.Spaces.CWThetaProductsStick
+public import TopologyByExample.Spaces.CWThetaProductsTubes
+public import TopologyByExample.Theorems.SparseTwin030
+public import TopologyByExample.Theorems.SparseTwin032
+public import TopologyByExample.Theorems.SparseTwin033
+public import TopologyByExample.Theorems.TinyBundle068
 
 /-!
 # Products of graphs with spheres and real projective spaces

@@ -2,6 +2,7 @@
 {% import "_macros.html" as m with context %}
 {% set s = rec %}
 {% set mono = site.monograph_by_slice.get(rid) %}
+{% set made = site.slice_made(rid, root) %}
 {% block title %}{{ mono.full_title if mono else site.plain("slice", rid) }}{% endblock %}
 {% block main %}
 {{ m.crumb("monographs/index.html", "Monographs") }}
@@ -39,9 +40,17 @@
 {{ m.study_summary(rid) }}
 <p class="algorithm-line">{{ m.algorithm(rid) }}</p>
 
+{% set study_svg = site.bounds_svg(rid) %}
+{% if study_svg %}
+<section class="study-bounds" aria-labelledby="bounds-{{ rid }}-h">
+  <h2 id="bounds-{{ rid }}-h">Combinatorial bounds over time</h2>
+  <div class="bounds-chart-wrap">{{ study_svg }}</div>
+</section>
+{% endif %}
+
 {{ m.hierarchy(rid) }}
 
-{{ m.study(rid, h=2) }}
+{{ m.study(rid, h=2, made=made) }}
 
 {% set waiting = s.base_spaces|reject("in", site.c.spaces)|list %}
 {% if waiting %}<p>{{ waiting|length }} further basic example{{ "s" if waiting|length != 1 }} awaiting formalisation: {% for b in waiting %}{{ site.full_name("space", b) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
@@ -55,7 +64,7 @@
 <section aria-labelledby="grid-h">
   <h2 id="grid-h">{{ "The spaces used in the examples" if s.sparse else "The basic examples" }} × these properties</h2>
   {% if s.sparse %}<p>This table lists the spaces from which the examples are constructed. An ingredient may have unknown properties even when the resulting example has every property determined.</p>{% endif %}
-  {{ m.matrix(site.slice_spaces(rid), s.properties, ("The witness spaces × these properties" if s.sparse else "The basic examples (and the spaces they are built from) × these properties"), "slice-grid-cap") }}
+  {{ m.matrix(site.slice_spaces(rid), s.properties, ("The witness spaces × these properties" if s.sparse else "The basic examples (and the spaces they are built from) × these properties"), "slice-grid-cap", made=(made.matrix if made else none)) }}
   <p>The <a href="{{ root }}grid.html">full grid</a> has every space and every property.</p>
 </section>
 

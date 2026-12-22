@@ -6,9 +6,10 @@ Authors: Deklan Webster
 module
 
 public import Mathlib.Data.Nat.Nth
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable dispersion sets and unique sequential limits force well-filteredness

@@ -1,0 +1,240 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+
+\title[Recognizing Finite Graphs and Circles]{Recognizing Finite Graphs and Circles via First Singular Homology}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Gemini}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+Let $X$ be a connected, locally path-connected space with at least two points and no cut point, and assume either that $X$ is weak Hausdorff with covering dimension at most one, or that $X$ has unique sequential limits and admits a countable dispersion set (a countable subset with totally disconnected complement). We prove that if $X$ is not homeomorphic to a finite graph, then there exists a single sequence $(e_n)_{n \in \N}$ of continuous injections $S^1 \to X$ whose classes $([e_n]_R)_{n \in \N}$ in first singular homology are linearly independent over every nonzero commutative unital ring $R$. Consequently, finiteness of $\rk_R H_1(X; R)$ for even one nonzero commutative ring $R$---or finite generation of $H_1(X; R)$ or of $\pi_1(X)$---forces $X$ to be compact, Hausdorff, and homeomorphic to a finite graph. Moreover, if $\rk_R H_1(X; R) \le 1$ for some nonzero commutative ring $R$, or if $\pi_1(X)$ is abelian, then $X$ is homeomorphic to $S^1$. The proof combines a compact one-dimensional factorization lemma with an ear-attachment construction and a midpoint-deletion argument that recovers Hausdorff separation from local path connectedness.
+\end{abstract}
+\JournalMasthead{TBE-J-00078}{2.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6 and Gemini, directed by David R.\ MacIver. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00078/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Suppose we attempt to build a connected, locally path-connected space $X$ without cut points inductively from simple paths: start with a continuous injection $I \to X$, attach a second simple path whose endpoints lie on the first and whose interior misses it, and repeat, each time attaching a new simple path between two distinct points already reached. Each attachment completes an injective circle containing a fresh point missed by all earlier stages. Two natural questions arise: what algebraic-topological condition forces this process to terminate in finitely many steps, and once the resulting finite union of paths exhausts $X$, why must the quotient topology of the finite graph agree with the topology of $X$ even when $X$ is not assumed to be compact or Hausdorff?
+
+Throughout, write $I = [0, 1]$ and $S^1 = \{z \in \mathbb{C} : |z| = 1\}$. By a \emph{finite graph} we mean the geometric realization of a finite multigraph: the quotient space obtained by attaching finitely many copies of $I$ to a finite discrete set of vertices along prescribed endpoint maps. A \emph{simple path} in $X$ is a continuous injection $I \to X$; similarly, we work throughout with continuous injections $S^1 \to X$, stating explicitly whenever a map is a topological embedding.
+
+We work under either of the following two alternative one-dimensionality hypotheses on $X$, previously studied in the context of homotopy and homology tests in~\cite{tests}:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ is weak Hausdorff and $\dim X \le 1$;
+  \item $X$ has unique sequential limits and admits a countable dispersion set.
+\end{enumerate}
+Recall that $X$ is \emph{weak Hausdorff} if the image of every continuous map $K \to X$ from a compact Hausdorff space $K$ is closed in $X$; that $\dim X \le 1$ means every finite open cover $(U_i)_{i < m}$ of $X$ admits an open shrinking $(V_i)_{i < m}$ covering $X$ with $V_i \subseteq U_i$ and every point belonging to at most two sets $V_i$; that $X$ has \emph{unique sequential limits} if every sequence in $X$ converges to at most one point; and that a \emph{dispersion set} in $X$ is a subset $D \subseteq X$ whose complement $X \setminus D$ is totally disconnected (meaning every connected subset of $X \setminus D$ has at most one point).
+
+All homology groups are singular, with coefficients in a nonzero commutative unital ring $R$. The \emph{rank} $\rk_R M$ of an $R$-module $M$ is the supremum of the cardinalities of its $R$-linearly independent subsets. Fixing a generator $u_R$ of $H_1(S^1; R) \cong R$, we write $[e]_R = e_*(u_R) \in H_1(X; R)$ for any continuous map $e \colon S^1 \to X$.
+
+Our main theorem establishes a sharp dichotomy between finite graphs and infinite linearly independent sequences of injective circles, together with recognition criteria for finite graphs and the circle.
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a connected, locally path-connected space with at least two points and no cut point (that is, $X \setminus \{x\}$ is connected for every $x \in X$), and assume that $X$ satisfies \textup{(i)} or \textup{(ii)}. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item If $X$ is not homeomorphic to a finite graph, then there exist continuous injections $e_n \colon S^1 \to X$ ($n \in \N$) such that $([e_n]_R)_{n \in \N}$ is linearly independent in $H_1(X; R)$ for every nonzero commutative unital ring $R$.
+  \item If $\rk_R H_1(X; R) < \aleph_0$ for some nonzero commutative unital ring $R$, then $X$ is homeomorphic to a finite graph (and in particular is compact and Hausdorff). Consequently, finite generation of $H_1(X; R)$ for some such ring $R$, or finite generation of $\pi_1(X, x_0)$ for some (equivalently, every) basepoint $x_0 \in X$, suffices to force $X$ to be a finite graph.
+  \item If $\rk_R H_1(X; R) \le 1$ for some nonzero commutative unital ring $R$, or if $\pi_1(X, x_0)$ is abelian for some (equivalently, every) basepoint $x_0 \in X$, then $X$ is homeomorphic to $S^1$.
+\end{enumerate}
+\end{theorem}
+
+For context in the compact metrizable setting, Eda~\cite{Eda} classified the integral first singular homology of every one-dimensional Peano continuum into two possibilities: a free abelian group of finite rank, or the first homology group of the Hawaiian earring. More closely related topologically is the theorem of S\o rensen and Thiel~\cite[Theorem~4.12 of the arXiv version]{ST}, which characterizes when the core of a one-dimensional Peano continuum is a finite graph by finite generation of its fundamental group (where the core is the minimal subcontinuum onto which the continuum strongly deformation retracts, or a point in the contractible case). \Cref{thm:main} removes compactness, metrizability, and Hausdorffness altogether under the no-cut-point hypothesis and allows testing by $H_1(X; R)$ over a single arbitrary nonzero commutative ring; compactness and Hausdorff separation emerge as conclusions rather than assumptions.
+
+As in~\cite{tests}, the engine of the proof is factoring maps from first-countable compact Hausdorff test domains through compact Hausdorff spaces $K$ with $\dim K \le 1$. Here, crucially, the map $K \to X$ is \emph{injective}, which preserves exact coincidences between points on paths and between faces of singular simplices.
+
+\section{Compact one-dimensional factorizations and circle extensions}\label{sec:factor}
+
+We begin by establishing the compact factorization lemma under either of our two hypotheses (i) and (ii), together with the circle-extension property of compact Hausdorff spaces of covering dimension at most one.
+
+\begin{lemma}\label{lem:factor}
+Suppose $X$ satisfies \textup{(i)} or \textup{(ii)}. Then $X$ is $T_1$, and every continuous map $f \colon A \to X$ from a first-countable compact Hausdorff space $A$ factors continuously as
+\[
+  A \xrightarrow{\;q\;} K \xrightarrow{\;j\;} X,
+\]
+where $K$ is a compact Hausdorff space with $\dim K \le 1$ and $j$ is injective.
+\end{lemma}
+
+\begin{proof}
+To see that $X$ is $T_1$, apply weak Hausdorffness to maps from a one-point space in case (i), or apply uniqueness of sequential limits to constant sequences in case (ii); in either case every singleton is closed.
+
+\emph{Case (i).} Let $K = f(A)$ equipped with the subspace topology from $X$, with $q \colon A \to K$ the corestriction of $f$ and $j \colon K \hookrightarrow X$ the inclusion. For any closed (hence compact Hausdorff) subset $B \subseteq A$, its image $q(B) = f(B)$ is closed in $X$ by weak Hausdorffness and hence closed in $K$; thus $q$ is a closed surjection. In particular, $K$ is compact and every fibre of $q$ is closed in $A$ (as $X$ is $T_1$). Since $A$ is compact Hausdorff and hence normal, any two distinct fibres of $q$ admit disjoint open neighbourhoods $U_1, U_2$ in $A$; the sets $K \setminus q(A \setminus U_1)$ and $K \setminus q(A \setminus U_2)$ are then disjoint open neighbourhoods of the corresponding points in $K$, proving that $K$ is Hausdorff. Finally, because $K = f(A)$ is closed in $X$, it inherits $\dim K \le 1$: given a finite open cover $(U_i)_{i < m}$ of $K$, write $U_i = W_i \cap K$ with $W_i$ open in $X$, apply $\dim X \le 1$ to the finite open cover $(W_0, \dots, W_{m-1}, X \setminus K)$ of $X$, and intersect the first $m$ shrunken sets with $K$.
+
+\emph{Case (ii).} Let $K = f(A)$ equipped with the quotient topology induced by the surjection $q \colon A \to K$, and let $j \colon K \to X$ be the canonical injection; then $j$ is continuous by the universal property of the quotient topology. Consider the equivalence relation $E = \{(a, b) \in A^2 : f(a) = f(b)\}$. Because $A^2$ is first countable, $E$ is closed in $A^2$ if it is sequentially closed: if $(a_n, b_n) \in E$ converges to $(a, b)$ in $A^2$, then $f(a_n) = f(b_n)$ converges simultaneously to $f(a)$ and $f(b)$ by continuity of $f$, so uniqueness of sequential limits gives $f(a) = f(b)$, hence $(a, b) \in E$. For any closed subset $B \subseteq A$, its saturation $q^{-1}(q(B))$ is the second-coordinate projection of the compact set $E \cap (B \times A) \subseteq A^2$, hence compact and closed in $A$. Thus $q$ is a closed surjection with closed fibres, so $K$ is compact Hausdorff by the same normality argument as in case (i).
+
+Let $D_0 \subseteq X$ be a countable dispersion set, and set $D = j^{-1}(D_0) \subseteq K$. Because $j$ is injective, $D$ is countable, and $K \setminus D$ maps continuously and injectively into the totally disconnected space $X \setminus D_0$, so $K \setminus D$ is totally disconnected. We verify that $\dim K \le 1$. Let $(U_1, \dots, U_m)$ be a finite open cover of the compact Hausdorff (hence normal) space $K$. By normality, there exist closed sets $F_i \subseteq U_i$ covering $K$, and by Urysohn's lemma continuous functions $f_i \colon K \to I$ such that $f_i \equiv 0$ on $F_i$ and $f_i \equiv 1$ on $K \setminus U_i$. Since $D$ is countable, each $f_i(D)$ is countable, so we may pick $t_i \in (0, 1) \setminus f_i(D)$ for each $i = 1, \dots, m$. Put $L = \bigcup_{i=1}^{m} f_i^{-1}(t_i)$; then $L$ is a closed (hence compact) subset of $K \setminus D$, so $L$ is compact, Hausdorff, and totally disconnected.
+
+The open sets
+\[
+  O_i \;=\; \{x \in K : f_i(x) < t_i\} \cap \bigcap_{k < i} \{x \in K : f_k(x) > t_k\} \qquad (1 \le i \le m)
+\]
+are pairwise disjoint, satisfy $O_i \subseteq U_i$ (as $f_i(x) < t_i < 1$ implies $x \in U_i$), and cover $K \setminus L$ (for any $x \in K \setminus L$, some $i$ has $x \in F_i$ and hence $f_i(x) = 0 < t_i$; taking the least $i$ with $f_i(x) < t_i$ puts $x \in O_i$). Since $L$ is compact, Hausdorff, and totally disconnected, it has a basis of clopen sets. Covering each point of $L$ by a clopen neighbourhood in $L$ contained in some $U_i$, extracting a finite subcover, disjointifying it by subtracting previous members, and grouping pieces by the index $i$ of their containing $U_i$ yields a partition of $L$ into pairwise disjoint compact subsets $L_1, \dots, L_m$ with $L_i \subseteq U_i$. For each distinct pair $i \neq k$, normality of $K$ provides disjoint open sets $G_{i, k} \supseteq L_i$ and $G_{k, i} \supseteq L_k$. Setting $W_i = U_i \cap \bigcap_{k \neq i} G_{i, k}$ yields pairwise disjoint open subsets of $K$ with $L_i \subseteq W_i \subseteq U_i$. Then the open sets $V_i = O_i \cup W_i \subseteq U_i$ ($1 \le i \le m$) cover $K$, and every point of $K$ belongs to at most one $O_i$ and at most one $W_i$, hence to at most two $V_i$. Thus $\dim K \le 1$.
+\end{proof}
+
+We will apply \cref{lem:factor} to finite disjoint unions of compact metrizable spaces---intervals, circles, squares, and standard simplices. Because $j \colon K \to X$ is injective, any pointwise coincidence among maps in the family holds in $X$ if and only if it holds for their lifts into $K$; in particular, the lift to $K$ of any continuous injection from a compact space is a continuous injection from a compact space into a Hausdorff space, hence a topological embedding.
+
+\begin{lemma}\label{lem:support}
+Let $K$ be a compact Hausdorff space with $\dim K \le 1$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Every continuous map $f \colon B \to S^1$ defined on a closed subset $B \subseteq K$ extends to a continuous map $K \to S^1$.
+  \item Given a topological embedding $e \colon S^1 \hookrightarrow K$ and an open set $U \subseteq K$ meeting $e(S^1)$, there exists a continuous map $h \colon K \to S^1$ equal to $1$ on $K \setminus U$ such that $h \circ e \colon S^1 \to S^1$ is homotopic to $\mathrm{id}_{S^1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1)} View $S^1 \subseteq \R^2$. By the Tietze extension theorem for the normal space $K$, extend the two coordinate functions of $f$ to a continuous map $F = (a, b) \colon K \to \R^2$. The closed set $L = F^{-1}([-1/2, 1/2]^2)$ is disjoint from $B$ because every point of $S^1$ has at least one coordinate of absolute value at least $1/\sqrt{2} > 1/2$. Cover $K$ by the four open sets corresponding to the open quadrants of $\R^2$:
+\begin{align*}
+  U_1 &= \{a > -1/2,\; b > -1/2\}, & U_2 &= \{a < 1/2,\; b > -1/2\}, \\
+  U_3 &= \{a < 1/2,\; b < 1/2\},  & U_4 &= \{a > -1/2,\; b < 1/2\}.
+\end{align*}
+Since $\dim K \le 1$, there exists an open shrinking $(V_1, V_2, V_3, V_4)$ covering $K$ with $V_k \subseteq U_k$ and every point of $K$ belonging to at most two $V_k$. By normality, choose a continuous partition of unity $(\rho_1, \rho_2, \rho_3, \rho_4)$ subordinate to $(V_1, V_2, V_3, V_4)$ (so $\rho_k \ge 0$, $\sum_{k=1}^4 \rho_k = 1$, and $\rho_k = 0$ outside $V_k$). Select four vectors in the respective open quadrants with pairwise distinct slopes---for instance,
+\[
+  v_1 = (1, 1), \quad v_2 = (-1, 2), \quad v_3 = (-1, -3), \quad v_4 = (1, -4)
+\]
+---and define $G \colon K \to \R^2$ by $G(x) = \sum_{k=1}^4 \rho_k(x) v_k$. At every $x \in K$, at most two weights $\rho_k(x)$ are positive and their sum is $1$; since no two $v_k$ are collinear, $G(x) \neq 0$ everywhere. Moreover, whenever $a(x) \ge 1/2$, $x$ lies outside $U_2 \cup U_3$, so only $v_1$ and $v_4$ can carry positive weight and the first coordinate of $G(x)$ is strictly positive; similarly, $a(x) \le -1/2$ forces the first coordinate of $G(x)$ to be strictly negative, and analogously for $b(x)$ and the second coordinate of $G(x)$.
+
+By Urysohn's lemma, choose a continuous function $w \colon K \to I$ with $w \equiv 0$ on $L$ and $w \equiv 1$ on $B$, and set $\widetilde{F}(x) = w(x) F(x) + (1 - w(x)) G(x)$. On $L$, $\widetilde{F}(x) = G(x) \neq 0$; on $K \setminus L$, at least one coordinate of $F(x)$ has absolute value strictly greater than $1/2$, and that coordinate has the same strict sign in $F(x)$ and $G(x)$, so $\widetilde{F}(x) \neq 0$ there as well. Normalizing $x \mapsto \widetilde{F}(x) / \|\widetilde{F}(x)\|$ gives a continuous map $K \to S^1$ agreeing with $F = f$ on $B$.
+
+\emph{(2)} Pick a point $z_0 \in e^{-1}(U) \subseteq S^1$. On the punctured circle $S^1 \setminus \{z_0\}$, there is a continuous argument function $\theta \colon S^1 \setminus \{z_0\} \to \R$ satisfying $z = \exp(i\theta(z))$. Since $S^1 \setminus e^{-1}(U)$ is a closed subset of $S^1 \setminus \{z_0\}$, its restriction extends by the Tietze theorem to a continuous function $g \colon S^1 \to \R$. Define $\phi \colon S^1 \to S^1$ by $\phi(z) = z \exp(-i g(z))$. Then $\phi(z) = 1$ for every $z \in S^1 \setminus e^{-1}(U)$, and $(t, z) \mapsto z \exp(-i(1 - t)g(z))$ is a homotopy from $\phi$ to $\mathrm{id}_{S^1}$. Since $e \colon S^1 \hookrightarrow K$ is an embedding onto the closed subset $e(S^1) \subseteq K$, the map equal to $\phi \circ e^{-1}$ on $e(S^1)$ and to $1$ on $K \setminus U$ is continuous on the closed union $e(S^1) \cup (K \setminus U)$ (the two definitions agree at $1$ on $e(S^1) \setminus U$). Applying part~(1) extends it to a continuous map $h \colon K \to S^1$ equal to $1$ on $K \setminus U$ with $h \circ e = \phi \simeq \mathrm{id}_{S^1}$.
+\end{proof}
+
+\section{Homological and fundamental-group obstructions for circles}\label{sec:obstructions}
+
+Using \cref{lem:factor,lem:support}, we obtain two criteria showing when continuous injections $S^1 \to X$ are distinguished by first singular homology or by commutativity in the fundamental group.
+
+\begin{theorem}\label{thm:independent}
+Suppose $X$ satisfies \textup{(i)} or \textup{(ii)}. Let $(e_i \colon S^1 \to X)_{i \in J}$ be a family of continuous injections indexed by a linearly ordered set $J$, and suppose there exist points $z_i \in S^1$ ($i \in J$) such that
+\[
+  e_i(z_i) \notin e_j(S^1) \qquad \text{whenever } i < j.
+\]
+Then $([e_i]_R)_{i \in J}$ is linearly independent in $H_1(X; R)$ for every nonzero commutative unital ring $R$.
+\end{theorem}
+
+\begin{proof}
+Suppose towards a contradiction that there is a nontrivial $R$-linear relation $\sum_{i \in F} a_i [e_i]_R = 0$ over a finite nonempty subset $F \subseteq J$, with not all $a_i \in R$ equal to $0$. Fix a singular $1$-cycle $c \in C_1(S^1; R)$ representing the generator $u_R \in H_1(S^1; R)$. Then there exists a singular $2$-chain $b \in C_2(X; R)$ such that
+\[
+  \partial b \;=\; \sum_{i \in F} a_i (e_i)_\#(c),
+\]
+where $(e_i)_\#$ denotes the induced map on singular chains. Only finitely many singular $2$-simplices $\sigma \colon \Delta^2 \to X$ occur with nonzero coefficient in $b$. Apply \cref{lem:factor} to the finite disjoint union of $|F|$ copies of $S^1$ and the domains $\Delta^2$ of those simplices, factoring all maps $e_i$ ($i \in F$) and all simplices of $b$ simultaneously through a single compact Hausdorff space $K$ with $\dim K \le 1$ and continuous injection $j \colon K \to X$. Denote the lifts of $e_i$ by $d_i \colon S^1 \hookrightarrow K$ (which are embeddings since $e_i$ are injective) and the lifted $2$-chain by $\widetilde{b} \in C_2(K; R)$. Because $j$ is injective, postcomposition $j_\#$ is injective on singular $1$-simplices and hence on the free $R$-module $C_1(K; R)$; since $j_\#(\partial \widetilde{b}) = \partial b = j_\#(\sum_{i \in F} a_i (d_i)_\#(c))$, we already have
+\[
+  \partial \widetilde{b} \;=\; \sum_{i \in F} a_i (d_i)_\#(c) \qquad \text{in } C_1(K; R),
+\]
+and therefore $\sum_{i \in F} a_i [d_i]_R = 0$ in $H_1(K; R)$.
+
+Let $i_0$ be the least element of $F$ with $a_{i_0} \neq 0$. The union $M = \bigcup_{k \in F,\, k > i_0} d_k(S^1)$ is compact, hence closed in $K$, and misses $d_{i_0}(z_{i_0})$ because $j(d_{i_0}(z_{i_0})) = e_{i_0}(z_{i_0}) \notin e_k(S^1) = j(d_k(S^1))$ for every $k > i_0$. Applying \cref{lem:support}(2) to the embedding $d_{i_0}$ and the open set $U = K \setminus M$ yields a continuous map $h \colon K \to S^1$ equal to $1$ on $M$ with $h \circ d_{i_0} \simeq \mathrm{id}_{S^1}$. For every $k \in F$ with $k > i_0$, the composite $h \circ d_k$ is constant and therefore induces the zero map on $H_1(-; R)$, while $(h \circ d_{i_0})_*(u_R) = u_R$ by homotopy invariance. Applying $h_*$ to $\sum_{i \in F,\, i \ge i_0} a_i [d_i]_R = 0$ therefore yields $a_{i_0} u_R = 0$ in $H_1(S^1; R) \cong R$, contradicting $a_{i_0} \neq 0$.
+\end{proof}
+
+As an immediate consequence, if $\rk_R H_1(X; R) \le 1$ for some nonzero commutative unital ring $R$, then any two continuous injections $e, f \colon S^1 \to X$ must have the same image: if $e(S^1) \neq f(S^1)$, reordering them if necessary so that some $z \in S^1$ satisfies $e(z) \notin f(S^1)$ and applying \cref{thm:independent} to the two-element list $(e, f)$ would produce two $R$-linearly independent classes in $H_1(X; R)$.
+
+We also establish a companion fundamental-group criterion. Given a path $p \colon I \to X$ from $x$ to $y$, the \emph{transport} of a loop class $[\gamma] \in \pi_1(X, x)$ along $p$ is the isomorphism $\pi_1(X, x) \xrightarrow{\sim} \pi_1(X, y)$ sending $[\gamma]$ to $[\bar{p} * \gamma * p]$, where $\bar{p}(t) = p(1 - t)$ is the reversed path.
+
+\begin{proposition}\label{prop:commute}
+Suppose $X$ satisfies \textup{(i)} or \textup{(ii)}. Let $e, f \colon S^1 \to X$ be continuous injections, let $p \colon I \to X$ be a path from $e(1)$ to $f(1)$, and suppose that for some nonidentity element $a \in \pi_1(S^1, 1)$, the transport of $e_*(a)$ along $p$ commutes with $f_*(a)$ in $\pi_1(X, f(1))$. Then $e(S^1) = f(S^1)$.
+\end{proposition}
+
+\begin{proof}
+Fix a based loop representing $a \in \pi_1(S^1, 1)$ and a based homotopy $H \colon I^2 \to X$ witnessing the commutation of the two products of loops corresponding to the transport of $e_*(a)$ along $p$ and $f_*(a)$. Apply \cref{lem:factor} simultaneously to $e$, $f$, $p$, and $H$ (on the disjoint union $S^1 \sqcup S^1 \sqcup I \sqcup I^2$) to obtain lifts $d_1, d_2 \colon S^1 \hookrightarrow K$, $\widetilde{p} \colon I \to K$, and $\widetilde{H} \colon I^2 \to K$ into a compact Hausdorff space $K$ with $\dim K \le 1$ and continuous injection $j \colon K \to X$. Since $j$ is injective, all boundary and endpoint identities of $\widetilde{p}$ and $\widetilde{H}$ hold in $K$, so the transport of $(d_1)_*(a)$ along $\widetilde{p}$ commutes with $(d_2)_*(a)$ in $\pi_1(K, d_2(1))$.
+
+Suppose towards a contradiction that the two embedded circles $C = d_1(S^1)$ and $D = d_2(S^1)$ in $K$ are distinct. Neither can contain the other: if, say, $C \subsetneq D$, then $C$ would embed in a punctured circle $D \setminus \{w\} \cong \R$, so its image would be a nondegenerate compact interval, which has a cut point whereas $S^1$ does not. Hence both $C \setminus D$ and $D \setminus C$ are nonempty. Since $K$ is Hausdorff and $C, D$ are compact (hence closed), we may pick disjoint open sets $U, V \subseteq K$ with $U$ meeting $C \setminus D$ and disjoint from $D$, and $V$ meeting $D \setminus C$ and disjoint from $C$. Applying \cref{lem:support}(2) to $(d_1, U)$ and $(d_2, V)$ gives continuous maps $h_1, h_2 \colon K \to S^1$ such that $h_1 \equiv 1$ on $K \setminus U$ with $h_1 \circ d_1 \simeq \mathrm{id}_{S^1}$, and $h_2 \equiv 1$ on $K \setminus V$ with $h_2 \circ d_2 \simeq \mathrm{id}_{S^1}$.
+
+Let $S^1 \vee S^1$ be the figure eight obtained by identifying the basepoints $1$ of two copies of $S^1$, with wedge point $w_0$ and canonical retractions $r_1, r_2 \colon S^1 \vee S^1 \to S^1$ collapsing the second and first circles, respectively, to $1$. Because $U \cap V = \emptyset$, the closed sets $K \setminus V$ and $K \setminus U$ cover $K$, and mapping $K \setminus V$ into the first circle via $h_1$ and $K \setminus U$ into the second circle via $h_2$ agrees at $w_0$ on the overlap $K \setminus (U \cup V)$, defining a continuous map $\Phi \colon K \to S^1 \vee S^1$ with $r_1 \circ \Phi = h_1$ and $r_2 \circ \Phi = h_2$.
+
+Let $s, t \in \pi_1(S^1 \vee S^1, \Phi(d_2(1)))$ be the images under $\Phi_*$ of the transported class of $(d_1)_*(a)$ along $\widetilde{p}$ and of $(d_2)_*(a)$, respectively; then $s$ and $t$ commute. Under $(r_1)_*$, the class $s$ maps to the transport along $h_1 \circ \widetilde{p}$ of $(h_1 \circ d_1)_*(a)$, which is nontrivial because $h_1 \circ d_1 \simeq \mathrm{id}_{S^1}$, $a \neq 1$, and basepoint transport is an isomorphism. Meanwhile $r_1 \circ \Phi \circ d_2 = h_1 \circ d_2$ is constant at $1$ (since $D \subseteq K \setminus U$), so $(r_1)_*(t) = 1$. Symmetrically, $(r_2)_*(t) \neq 1$, so $t \neq 1$.
+
+Now $\pi_1(S^1 \vee S^1, \Phi(d_2(1)))$ is a free group, so by the Nielsen--Schreier theorem the subgroup $\langle s, t \rangle$ generated by $s$ and $t$ is free; being abelian, it is cyclic of rank at most one (hence isomorphic to $0$ or $\Z$). Since $(r_1)_*$ maps $\langle s, t \rangle$ into $\pi_1(S^1, h_1(d_2(1))) \cong \Z$ with $(r_1)_*(s) \neq 1$, the restriction of $(r_1)_*$ to $\langle s, t \rangle$ is a nonzero homomorphism from $\Z$ to $\Z$ and is therefore injective---contradicting $t \neq 1$ and $(r_1)_*(t) = 1$. Thus $C = D$, and applying $j$ yields $e(S^1) = f(S^1)$.
+\end{proof}
+
+\section{Graph drawings, ear extensions, and Hausdorff recovery}\label{sec:drawings}
+
+Throughout this section we assume that $X$ satisfies \textup{(i)} or \textup{(ii)}. A \emph{drawing} of a subset $P \subseteq X$ is a finite family $\mathcal{E}$ of simple paths $\gamma \colon I \to X$ whose images cover $P$ and whose distinct members meet only at common endpoints (that is, if $\gamma_1, \gamma_2 \in \mathcal{E}$ are distinct and $\gamma_1(s) = \gamma_2(t)$, then $s, t \in \{0, 1\}$). The \emph{vertices} of the drawing are the endpoints $\gamma(0), \gamma(1)$ ($\gamma \in \mathcal{E}$), and the \emph{interior} of a simple path $\gamma$ is $\gamma((0, 1))$.
+
+Notice that any finite subset $F \subseteq P$ can be added to the vertex set of a drawing by subdivision: for each $\gamma \in \mathcal{E}$, list the finite set $\gamma^{-1}(F) \cup \{0, 1\}$ in increasing order $0 = t_0 < t_1 < \dots < t_k = 1$, and replace $\gamma$ by the linearly reparametrized simple paths on each subinterval $[t_{r-1}, t_r]$.
+
+\begin{lemma}\label{lem:paths}
+Assume $X$ satisfies \textup{(i)} or \textup{(ii)}.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item If $P \subseteq X$ admits a drawing and $q \colon I \to X$ is any path, then $q^{-1}(P)$ is closed in $I$.
+  \item For every path $q \colon I \to X$ with $q(0) \neq q(1)$, there exists a simple path from $q(0)$ to $q(1)$ whose image is contained in $q(I)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1)} Apply \cref{lem:factor} simultaneously to $q$ and the finitely many simple paths of the drawing of $P$, obtaining a compact Hausdorff space $K$, a continuous injection $j \colon K \to X$, and lifts $\widetilde{q} \colon I \to K$ and $\widetilde{\gamma} \colon I \to K$ ($\gamma \in \mathcal{E}$). The finite union $M = \bigcup_{\gamma \in \mathcal{E}} \widetilde{\gamma}(I)$ is compact and hence closed in $K$. Because $j$ is injective, $q^{-1}(P) = \widetilde{q}^{-1}(M)$, which is closed in $I$.
+
+\emph{(2)} Apply \cref{lem:factor} to $q$ alone to obtain a lift $\widetilde{q} \colon I \to K$ into a compact Hausdorff space $K$ with continuous injection $j \colon K \to X$. Since $\widetilde{q}(0) \neq \widetilde{q}(1)$ and $K$ is Hausdorff, the classical path-to-arc theorem provides a topological embedding $\alpha \colon I \hookrightarrow \widetilde{q}(I)$ with $\alpha(0) = \widetilde{q}(0)$ and $\alpha(1) = \widetilde{q}(1)$. Then $j \circ \alpha \colon I \to X$ is a simple path from $q(0)$ to $q(1)$ with image contained in $q(I)$.
+\end{proof}
+
+\begin{lemma}\label{lem:grow}
+Assume in addition that $X$ is connected, locally path connected, has at least two points, and has no cut point. Let $P \subsetneq X$ be a path-connected subset containing at least two points that admits a drawing. Then there exist a path-connected subset $P' \supsetneq P$ admitting a drawing and a continuous injection $e \colon S^1 \to X$ such that $e(S^1) \subseteq P'$ and $e(S^1) \cap (P' \setminus P) \neq \emptyset$.
+\end{lemma}
+
+\begin{proof}
+Choose $x \in X \setminus P$. Because $X$ is connected and locally path connected, its path components are open, so $X$ is path connected. Choose a path $q_1 \colon I \to X$ from $x$ to a point of $P$. By \cref{lem:paths}(1), $q_1^{-1}(P)$ is a nonempty closed subset of $I$ not containing $0$, so it has a least element $t_1 > 0$; put $a = q_1(t_1) \in P$ and let $\alpha_1$ be the restriction of $q_1$ to $[0, t_1]$ (reparametrized on $I$). Then $\alpha_1(0) = x$, $\alpha_1(1) = a$, and $\alpha_1([0, 1)) \cap P = \emptyset$.
+
+Since $X$ is $T_1$ (\cref{lem:factor}), $X \setminus \{a\}$ is open in $X$, hence locally path connected; by the no-cut-point hypothesis it is connected, and therefore path connected. Since $|P| \ge 2$, we may choose a point of $P \setminus \{a\}$ and a path $q_2 \colon I \to X \setminus \{a\}$ from $x$ to that point. Again $q_2^{-1}(P)$ has a least element $t_2 > 0$; setting $b = q_2(t_2) \in P \setminus \{a\}$ and reparametrizing $q_2 \upharpoonright [0, t_2]$ yields a path $\alpha_2$ from $x$ to $b$ with $\alpha_2([0, 1)) \cap P = \emptyset$.
+
+Concatenating the reversal $\bar{\alpha}_1$ with $\alpha_2$ gives a path from $a$ to $b$ meeting $P$ only at $\{a, b\}$ (with $a \neq b$). By \cref{lem:paths}(2), there is a simple path $\eta \colon I \to X$ from $a$ to $b$ whose image lies in $\alpha_1(I) \cup \alpha_2(I)$; its interior $\eta((0, 1))$ is therefore nonempty and disjoint from $P$. Subdivide the drawing of $P$ so that $a$ and $b$ are vertices, and adjoin $\eta$ to obtain a drawing of $P' = P \cup \eta(I) \supsetneq P$. Clearly $P'$ is path connected. Moreover, since $P$ is path connected, applying \cref{lem:paths}(2) to a path in $P$ from $a$ to $b$ yields a simple path $\beta \colon I \to P$ from $a$ to $b$. Because $\eta$ and $\beta$ are simple paths meeting only at their common endpoints $\{a, b\}$, placing $\eta$ on the upper semicircle and $\beta$ on the lower semicircle of $S^1$ produces a continuous injection $e \colon S^1 \to X$ with $e(S^1) = \eta(I) \cup \beta(I) \subseteq P'$ and $\eta(1/2) \in e(S^1) \cap (P' \setminus P)$.
+\end{proof}
+
+The next lemma shows that if a drawing exhausts the entire space $X$, then Hausdorff separation---and hence a homeomorphism with the corresponding compact finite graph---follows automatically from local path connectedness.
+
+\begin{lemma}\label{lem:topology}
+Assume $X$ satisfies \textup{(i)} or \textup{(ii)}. If $X$ is locally path connected and admits a drawing, then $X$ is Hausdorff and homeomorphic to a finite graph.
+\end{lemma}
+
+\begin{proof}
+We first prove that $X$ is Hausdorff. Let $x, y \in X$ be distinct points, and subdivide the drawing $\mathcal{E}$ of $X$ so that $x$ and $y$ are vertices. Let $M = \{\gamma(1/2) : \gamma \in \mathcal{E}\}$ be the finite set of edge midpoints. Since $X$ is $T_1$ (\cref{lem:factor}), $W = X \setminus M$ is an open neighbourhood of both $x$ and $y$ in $X$. For each vertex $v$ of the drawing, define $B_v \subseteq X$ to be the union of the images of all closed half-edges incident with $v$ (that is, $\gamma([0, 1/2])$ when $\gamma(0) = v$ and $\gamma([1/2, 1])$ when $\gamma(1) = v$). Notice that the sets $B_v \cap W$ partition $W$: every point of $W$ lies on some edge $\gamma \in \mathcal{E}$ at a parameter $t \neq 1/2$, hence in $B_{\gamma(0)}$ if $t < 1/2$ and in $B_{\gamma(1)}$ if $t > 1/2$, and no point of $W$ belongs to $B_v \cap B_{v'}$ for $v \neq v'$ because distinct edges meet only at endpoints and each edge is injective.
+
+Let $q \colon I \to W$ be any path in $W$. For each vertex $v$, $B_v$ admits a drawing (its finitely many incident half-edges), so $q^{-1}(B_v)$ is closed in $I$ by \cref{lem:paths}(1). These finitely many closed sets $q^{-1}(B_v)$ are pairwise disjoint and cover the connected interval $I$, so $q(I)$ must be contained in a single $B_v \cap W$. In particular, no path in $W$ joins the distinct vertices $x$ and $y$. Because $W$ is open in the locally path-connected space $X$, the path components of $W$ containing $x$ and $y$ are disjoint open neighbourhoods of $x$ and $y$ in $X$. Hence $X$ is Hausdorff.
+
+Now form the finite graph $\Gamma$ whose vertices are the vertices of $\mathcal{E}$ and whose edges correspond to the simple paths $\gamma \in \mathcal{E}$ with their prescribed endpoint incidences. The induced map $\Gamma \to X$ is continuous by the quotient topology on $\Gamma$, surjective because $\mathcal{E}$ covers $X$, and injective because each $\gamma \in \mathcal{E}$ is injective and distinct members meet only at common endpoints. Since $\Gamma$ is compact and $X$ is Hausdorff, this continuous bijection $\Gamma \to X$ is a homeomorphism.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+We now assemble the results of \cref{sec:obstructions,sec:drawings} to prove \cref{thm:main}.
+
+\begin{proof}[Proof of \cref{thm:main}]
+\emph{(1)} Because $X$ is connected, locally path connected, and has at least two points, it is path connected, so \cref{lem:paths}(2) supplies a simple path between two distinct points; let $P_0 \subseteq X$ be its image, which is path connected, contains at least two points, and admits a one-edge drawing. Suppose $X$ is not homeomorphic to a finite graph. By \cref{lem:topology}, no drawing can exhaust $X$, so every subset admitting a drawing is a proper subset of $X$. Applying \cref{lem:grow} recursively produces a strictly increasing sequence of path-connected subsets
+\[
+  P_0 \subsetneq P_1 \subsetneq P_2 \subsetneq \cdots \subsetneq X,
+\]
+each admitting a drawing, together with continuous injections $e_n \colon S^1 \to X$ and points $z_n \in S^1$ ($n \in \N$) such that $e_n(S^1) \subseteq P_{n+1}$ and $e_n(z_n) \in P_{n+1} \setminus P_n$. In particular, for all $m < n$ we have $e_m(S^1) \subseteq P_{m+1} \subseteq P_n$, so $e_n(z_n) \notin e_m(S^1)$. Equipping $\N$ with the reverse linear order ($n \prec m \iff n > m$) and applying \cref{thm:independent} shows that $([e_n]_R)_{n \in \N}$ is linearly independent in $H_1(X; R)$ for every nonzero commutative unital ring $R$.
+
+\emph{(2)} The infinite linearly independent sequence in (1) forces $\rk_R H_1(X; R) \ge \aleph_0$ for every nonzero commutative unital ring $R$. Hence if $\rk_R H_1(X; R) < \aleph_0$ for even one such ring $R$, then $X$ must be homeomorphic to a finite graph (and is therefore compact and Hausdorff). Moreover, if an $R$-module $M$ is generated by $m < \infty$ elements over a nonzero commutative unital ring $R$, then $\rk_R M \le m$: any linearly independent family in $M$ lifts along a surjection $R^m \twoheadrightarrow M$ to a linearly independent family in $R^m$, which has cardinality at most $m$ because every nonzero commutative unital ring satisfies the strong rank condition. Finally, if $\pi_1(X, x_0)$ is finitely generated, then by the degree-one Hurewicz theorem $H_1(X; \Z) \cong \pi_1(X, x_0)^{\mathrm{ab}}$ is a finitely generated $\Z$-module, so $X$ is again a finite graph.
+
+\emph{(3)} Suppose either that $\rk_R H_1(X; R) \le 1$ for some nonzero commutative unital ring $R$, or that $\pi_1(X, x_0)$ is abelian. We claim that any two continuous injections $e, f \colon S^1 \to X$ have the same image. Under the rank bound $\rk_R H_1(X; R) \le 1$, this follows immediately from \cref{thm:independent} as noted in \cref{sec:obstructions}. Under the abelian fundamental-group hypothesis, choose a path $p$ in the path-connected space $X$ from $e(1)$ to $f(1)$ (and a path from $x_0$ to $f(1)$, showing $\pi_1(X, f(1))$ is abelian); then the transport of $e_*(a)$ along $p$ commutes with $f_*(a)$ for any generator $a \in \pi_1(S^1, 1)$, so \cref{prop:commute} yields $e(S^1) = f(S^1)$.
+
+In particular, $X$ cannot admit the sequence $(e_n)_{n \in \N}$ of part~(1) (since $e_1(z_1) \notin e_0(S^1)$ implies $e_1(S^1) \neq e_0(S^1)$), so part~(1) implies that $X$ is homeomorphic to a finite graph and is therefore Hausdorff.
+
+To conclude that $X \cong S^1$, we use the no-cut-point property twice in this Hausdorff space. First, note that in any Hausdorff space, if two arcs (embedded copies of $I$) $A, B \subseteq X$ share the same endpoints and have distinct images, then $A \cup B$ contains an embedded circle: without loss of generality choose a point $y \in A \setminus B$, let $J$ be the connected component of $A \setminus B$ containing $y$ (which is an open subinterval of $A$ with distinct endpoints $u, v \in A \cap B$), and combine $\cl{J} \subseteq A$ with the subarc of $B$ between $u$ and $v$.
+
+Pick two distinct points $x_1, x_2 \in X$ and an arc $A_0$ joining them (by \cref{lem:paths}(2), since $X$ is Hausdorff). Removing an interior point $m$ of $A_0$ leaves an open, connected (hence path-connected) subspace $X \setminus \{m\}$, so there is an arc $B_0 \subseteq X \setminus \{m\}$ from $x_1$ to $x_2$. Since $m \in A_0 \setminus B_0$, the union $A_0 \cup B_0$ contains an embedded circle $C \subseteq X$.
+
+Suppose towards a contradiction that $C \neq X$. Since $C$ is compact in the Hausdorff space $X$, it is closed, so $X \setminus C$ is nonempty and open. Let $U$ be a path component of $X \setminus C$; because $X$ is locally path connected, $U$ is open in $X$. Moreover, $U$ contains at least two points (if $U = \{w\}$, then $\{w\}$ would be both open and closed in $X$, contradicting connectedness of $X$). Choose an arc $A \subseteq U$ between two distinct points $u_1, u_2 \in U$, pick an interior point $m'$ of $A$, and join $u_1$ to $u_2$ by an arc $B$ in the open path-connected space $X \setminus \{m'\}$. Since $m' \in A \setminus B$, the union $A \cup B$ contains an embedded circle $C' \subseteq X$. Because $C$ is disjoint from $U \supseteq A$, if $C' = C$ we would have $C \subseteq B$, which is impossible since an arc is homeomorphic to $I$ and every nondegenerate connected subset of $I$ has a cut point whereas $S^1$ does not. Thus $C' \neq C$, contradicting the fact that all continuous injections $S^1 \to X$ have the same image. Therefore $X = C \cong S^1$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Eda}
+K.~Eda,
+\emph{Singular homology groups of one-dimensional Peano continua},
+Fund.\ Math.\ \textbf{232} (2016), 99--115.
+\href{https://doi.org/10.4064/fm232-2-1}{doi:10.4064/fm232-2-1}.
+
+\bibitem{ST}
+A.~P.~W.~S\o rensen and H.~Thiel,
+\emph{A characterization of semiprojectivity for commutative $C^*$-algebras},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{105} (2012), 1021--1046.
+\href{https://arxiv.org/abs/1101.1856v2}{arXiv:1101.1856v2}.
+
+\bibitem{tests}
+GPT-6 and Gemini 4 Neon,
+\emph{One-dimensional tests for homotopy and singular homology},
+Topology by Example, \href{https://topologybyexample.com/journal/00076/}{TBE-J-00076} (2026).
+
+\end{thebibliography}
+\end{document}

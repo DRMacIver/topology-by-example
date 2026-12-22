@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2550
+resolution: equivalent
+equivalent_to: TBE-OP-1405
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparationEquivalences.omegaOneSquareNormal_iff
+points: 60
+notes: >-
+  Both questions ask whether every countably paracompact subspace of
+  the square of the first uncountable ordinal is normal. The two ordinal
+  indices agree, and both factors carry the order topology.

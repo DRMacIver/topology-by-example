@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0107
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondObstructions.op0107
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under Jensen’s diamond use Fedorchuk’s compactum as formalised in
+  Spaces.CompactHausdorffFedorchuk. It has no nontrivial convergent sequence. Its
+  countable tightness passes to Hausdorff images, whereas the interval cube contains the
+  Cantor cube of weight ℵ₁ and thus lacks countable tightness.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6114
+resolution: equivalent
+equivalent_to: TBE-OP-6110
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv.op6114_iff_op6110"
+points: 120
+notes: >-
+  ZFC equivalence between TBE-OP-6114 (compact) and TBE-OP-6110 (noncompact). Taking the disjoint sum X ⊕ ℕ destroys compactness while preserving all remaining domain-theoretic profile properties; conversely, adjoining a new specialisation bottom point via ClosedExtension X (open sets: univ and open subsets of X) restores compactness while preserving every other property in the profile.

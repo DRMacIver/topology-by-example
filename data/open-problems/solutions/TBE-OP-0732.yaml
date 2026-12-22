@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0732
+resolution: literature_resolution
+side: consistent
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.VaughanGap.example_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  A CH example for Vaughan's question, following the gap method of
+  Nyikos and Vaughan (1983, doi:10.1090/S0002-9947-1983-0709563-4).
+  See also Problem C33 in Problems from Topology Proceedings (2003).
+  The closure of a graph over the natural points of the Franklin–Rajagopalan
+  space projects onto that space with at most two points in each fiber.
+  A coherent coloring of the cotower defeats every proposed separation of
+  the two closed parts of the remainder. The ZFC existence question remains open.

@@ -44,11 +44,13 @@ theorem ultraconnectedSpace : UltraconnectedSpace RayExtensionRudinArc := inferI
 theorem not_completelyNormalSpace : ¬CompletelyNormalSpace RayExtensionRudinArc := fun h ↦
   RudinArcSpace.not_completelyNormalSpace (RayExtension.completelyNormalSpace_iff.1 h)
 
-/-- `RayExtensionRudinArc` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace RayExtensionRudinArc := inferInstance
+/-- `RayExtensionRudinArc` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RayExtensionRudinArc
+    := inferInstance
 
-/-- `RayExtensionRudinArc` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace RayExtensionRudinArc := inferInstance
+/-- `RayExtensionRudinArc` is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    RayExtensionRudinArc := inferInstance
 
 /-- `RayExtensionRudinArc` is not biconnected. -/
 theorem not_biconnectedSpace : ¬BiconnectedSpace RayExtensionRudinArc :=

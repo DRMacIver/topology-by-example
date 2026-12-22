@@ -1,0 +1,14 @@
+problem_id: TBE-OP-5524
+resolution: proved
+points: 20
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SineInsertionFixedPoints.op5524"
+notes: >-
+  Each coordinate fibre in the sine-insertion limit is terminal. Starting with
+  the whole continuum, use the intermediate value theorem on successive heights
+  and boundary bumping to find a subcontinuum nested with its image inside a
+  single fibre at each stage. Compactness yields a fixed point.

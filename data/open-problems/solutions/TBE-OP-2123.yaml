@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2123
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalMooreConsequences.op2123"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 30
+notes: >-
+  Model 7a supplies the normal nonmetrizable Moore plane independently of the premise. The remaining direction requires a model with the countably paracompact nonnormal Moore space but no normal nonmetrizable Moore space.

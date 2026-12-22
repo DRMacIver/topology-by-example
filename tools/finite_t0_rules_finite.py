@@ -199,44 +199,64 @@ def transitive_reps(gens: int, rels: Sequence[Word], degrees: Sequence[int] = (2
     """Transitive homomorphisms to S_k (lists of letter images, inverses included), each checked
     on every relator. Exhaustive for small k (the first generator's image up to conjugacy, as a
     cycle-type representative), then random images in larger degrees."""
-    checks = 0
-    for k in degrees:
-        group = list(permutations(range(k)))
-        inv = {p: tuple(sorted(range(k), key=lambda i: p[i])) for p in group}
-        reps = {}
-        for p in group:
-            cyc = []
-            seen = set()
-            for i in range(k):
-                if i not in seen:
-                    j, c = i, 0
-                    while j not in seen:
-                        seen.add(j)
-                        j = p[j]
-                        c += 1
-                    cyc.append(c)
-            reps.setdefault(tuple(sorted(cyc)), p)
-        firsts = list(reps.values())
-        for imgs in product(firsts, *([group] * (gens - 1))):
-            checks += 1
-            if checks > max_checks:
-                return
-            perms: list = []
-            for p in imgs:
-                perms += [p, inv[p]]
+    try:
+        from topology_by_example._query import transitive_reps as _native_reps
+    except ImportError:
+        _native_reps = None
+    if _native_reps is not None and gens > 0 and all(1 <= k <= 12 for k in degrees):
+        for raw_perms in _native_reps(gens, [list(w) for w in rels], list(degrees), max_checks):
+            yield [tuple(p) for p in raw_perms]
+    else:
+        checks = 0
+        for k in degrees:
+            group = list(permutations(range(k)))
+            inv = {p: tuple(sorted(range(k), key=lambda i: p[i])) for p in group}
+            reps = {}
+            for p in group:
+                cyc = []
+                seen = set()
+                for i in range(k):
+                    if i not in seen:
+                        j, c = i, 0
+                        while j not in seen:
+                            seen.add(j)
+                            j = p[j]
+                            c += 1
+                        cyc.append(c)
+                reps.setdefault(tuple(sorted(cyc)), p)
+            firsts = list(reps.values())
+            for imgs in product(firsts, *([group] * (gens - 1))):
+                checks += 1
+                if checks > max_checks:
+                    return
+                perms: list = []
+                for p in imgs:
+                    perms += [p, inv[p]]
+                if all(act(perms, w, i) == i for w in rels for i in range(k)) and transitive(perms, k):
+                    yield perms
+    if random_tries > 0:
+        try:
+            from topology_by_example._query import random_transitive_reps as _native_random_reps
+        except ImportError:
+            _native_random_reps = None
+        if _native_random_reps is not None and gens > 0 and all(1 <= k <= 64 for k in random_degrees):
+            seed = (rng.getrandbits(64) if rng is not None else 0x9e3779b97f4a7c15) or 1
+            for raw_perms in _native_random_reps(
+                gens, [list(w) for w in rels], list(random_degrees), random_tries, seed
+            ):
+                yield [tuple(p) for p in raw_perms]
+            return
+        rng = rng or random.Random(0)
+        for _ in range(random_tries):
+            k = rng.choice(list(random_degrees))
+            perms = []
+            for _g in range(gens):
+                p = list(range(k))
+                rng.shuffle(p)
+                p = tuple(p)
+                perms += [p, tuple(sorted(range(k), key=lambda i: p[i]))]
             if all(act(perms, w, i) == i for w in rels for i in range(k)) and transitive(perms, k):
                 yield perms
-    rng = rng or random.Random(0)
-    for _ in range(random_tries):
-        k = rng.choice(list(random_degrees))
-        perms = []
-        for _g in range(gens):
-            p = list(range(k))
-            rng.shuffle(p)
-            p = tuple(p)
-            perms += [p, tuple(sorted(range(k), key=lambda i: p[i]))]
-        if all(act(perms, w, i) == i for w in rels for i in range(k)) and transitive(perms, k):
-            yield perms
 
 
 def transitive(perms: list, k: int) -> bool:
@@ -300,11 +320,12 @@ def cover_h1_rank(gens: int, rels: Sequence[Word], perms: list) -> int:
     return ncols - (k - 1) - rank_q(rows)
 
 
-def kb_system(gens: int, rels: Sequence[Word], max_rules: int = 400, seconds: float = 10.0):
+def kb_system(gens: int, rels: Sequence[Word], max_rules: int = 400, seconds: float = 10.0,
+              *, proofs: bool = False):
     """A (possibly incomplete) Knuth–Bendix system for G and whether it completed. Every rule is
     a consequence of the relators either way (`finite_t0_group_certificates.KnuthBendix`)."""
     import finite_t0_group_certificates as gc
-    kb = gc.KnuthBendix(gc.Pres(gens, [tuple(w) for w in rels]), max_rules=max_rules)
+    kb = gc.KnuthBendix(gc.Pres(gens, [tuple(w) for w in rels]), max_rules=max_rules, proofs=proofs)
     confluent = True
     try:
         with R.time_limit(seconds):
@@ -417,26 +438,47 @@ def rule_torsion_witness(gens: int, rels: Sequence[Word], f: Facts, label: str, 
         return
     if kb is None:
         kb, _ = kb_system(gens, rels)
-    for w in short_words(gens, max_len):
-        if len(w) > 1 and w[0] == w[-1] ^ 1:
-            continue    # a conjugate of a shorter word has the same order
-        nf, _ = kb.reduce(w)
-        if nf == ():
+    trie = getattr(kb, "_native", None)
+    if trie is not None and hasattr(trie, "find_torsion_candidates"):
+        cand_pairs = trie.find_torsion_candidates(gens, max_len, max_power)
+    else:
+        cand_pairs = []
+        for w in short_words(gens, max_len):
+            if len(w) > 1 and w[0] == w[-1] ^ 1:
+                continue    # a conjugate of a shorter word has the same order
+            power = kb.normal_form(w)
+            if power == ():
+                continue
+            for n in range(2, max_power + 1):
+                power = kb.normal_form(w, power)  # (the normal form of wⁿ, from that of wⁿ⁻¹)
+                if power == ():
+                    cand_pairs.append((w, n))
+                    break
+    for w, n in cand_pairs:
+        why_ne = nontrivial_by(gens, rels, w, reps)
+        if why_ne is None:
             continue
-        for n in range(2, max_power + 1):
-            nf_n, proof = kb.reduce(w * n)
-            if nf_n == ():
-                import finite_t0_group_certificates as gc
-                if not gc.proves(kb.deriv, w * n, proof):
-                    break    # the derivation must check (`finite_t0_group_certificates.proves`)
-                why_ne = nontrivial_by(gens, rels, w, reps)
-                if why_ne is not None:
-                    why = (f"{label}: w = {list(w)} has wⁿ = 1 for n = {n} (Knuth–Bendix "
-                           f"derivation) and w ≠ 1 ({why_ne})")
-                    f.set(TF, False, why)
-                    f.set(SC, False, why)
-                    return
-                break
+        import finite_t0_group_certificates as gc
+        if kb.proofs:
+            _, proof = kb.reduce(w * n)  # (the derivation, wanted only for a power that is trivial)
+            deriv = kb.deriv
+        else:
+            kb_p = gc.KnuthBendix(kb.pres, max_rules=kb.max_rules, proofs=True)
+            try:
+                kb_p.complete(until=(w * n,))
+            except RuntimeError:
+                pass
+            nf_p, proof = kb_p.reduce(w * n)
+            if nf_p != ():
+                continue
+            deriv = kb_p.deriv
+        if not gc.proves(deriv, w * n, proof):
+            continue    # the derivation must check (`finite_t0_group_certificates.proves`)
+        why = (f"{label}: w = {list(w)} has wⁿ = 1 for n = {n} (Knuth–Bendix "
+               f"derivation) and w ≠ 1 ({why_ne})")
+        f.set(TF, False, why)
+        f.set(SC, False, why)
+        return
 
 
 def rule_kb_abelian(gens: int, rels: Sequence[Word], f: Facts, label: str, kb=None) -> None:
@@ -448,7 +490,7 @@ def rule_kb_abelian(gens: int, rels: Sequence[Word], f: Facts, label: str, kb=No
     if kb is None:
         kb, _ = kb_system(gens, rels)
     import finite_t0_group_certificates as gc
-    if all(kb.reduce(gc.comm_word(a, b))[0] == () for a in range(gens) for b in range(a + 1, gens)):
+    if all(kb.normal_form(gc.comm_word(a, b)) == () for a in range(gens) for b in range(a + 1, gens)):
         rank, tors = abelianisation(gens, rels)
         why = f"{label}: commutators derived by Knuth–Bendix, so π₁ ≅ ℤ^{rank} ⊕ {tors}"
         f.set(AB, True, why)
@@ -589,13 +631,22 @@ def lp_feasible(rows: list[list[Fraction]], rhs: list[Fraction], nvars: int) -> 
             return None   # unbounded phase one cannot happen; be safe
         _, _, r = min(ratios)
         piv = T[r][col]
-        T[r] = [x / piv for x in T[r]]
+        if piv != 1:
+            T[r] = [x / piv if x else x for x in T[r]]
+        # (the tableau is mostly zeros, and exact arithmetic on them is the cost: only the columns
+        # where the pivot row is not zero change)
+        support = [(j, y) for j, y in enumerate(T[r]) if y]
         for i in range(m):
             if i != r and T[i][col]:
                 f = T[i][col]
-                T[i] = [x - f * y for x, y in zip(T[i], T[r])]
+                row = list(T[i])
+                for j, y in support:
+                    row[j] -= f * y
+                T[i] = row
         f = obj[col]
-        obj = [x - f * y for x, y in zip(obj, T[r])]
+        obj = list(obj)
+        for j, y in support:
+            obj[j] -= f * y
         basis[r] = col
     if obj[-1] != 0:
         return None

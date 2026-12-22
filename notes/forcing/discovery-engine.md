@@ -5,6 +5,15 @@ Recorded 9 December 2026. This note documents the **Forcing × Open-Problems Dis
 set-theoretic axioms and joint forcing models under `lean/TopologyByExample/Axioms/Independence/`,
 and the open-problem certificates discovered and verified in Lean 4 during its inaugural run.
 
+**Update on 19 December.** The live matrix adds the
+[two-column principle with coding](../../content/axioms/cohen-two-columns.md)
+to the companion's 22 columns. [The Cohen extension](../../content/theorems/cohen-two-columns-extension.md)
+gives the positive entry for Model 2. The other entries in that column
+remain unknown in the matrix. [Borel’s conjecture](../../content/axioms/borel-conjecture.md)
+adds a further column, verified for [Model 11](../../content/theorems/borel-conjecture-laver.md).
+All 24 columns have bridges, with 259 of 360 cells verified. The counts below
+describe the inaugural run.
+
 ## 1. Architecture
 
 The discovery engine cross-joins four live sources of truth in the repository:
@@ -23,7 +32,7 @@ The discovery engine cross-joins four live sources of truth in the repository:
 ### CLI Usage
 
 ```sh
-uv run tools/forcing_discovery.py matrix             # 15x22 forcing matrix + live bridge status
+uv run tools/forcing_discovery.py matrix             # current forcing matrix + live bridge status
 uv run tools/forcing_discovery.py bridges            # rank unbridged forcing axioms by problem unlock impact
 uv run tools/forcing_discovery.py consistent ~ch bounding-number-aleph-one ~dominating-number-aleph-one
 uv run tools/forcing_discovery.py targets --category ready-split --limit 25
@@ -165,5 +174,5 @@ shifts from faithfulness bridges to new forcing models and deep topological impl
 
 ---
 
-This note was written by Antigravity (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This note was written by Antigravity (Google's AI model) and updated by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.

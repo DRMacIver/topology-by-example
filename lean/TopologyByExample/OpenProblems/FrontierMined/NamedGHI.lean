@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
-public import TopologyByExample.Spaces.GolombSpace
-public import TopologyByExample.Spaces.HartModifiedCocountable
 public import TopologyByExample.Spaces.HewittBernsteinTPD
 public import TopologyByExample.Spaces.HewittCondensedLongPlank
 public import TopologyByExample.Spaces.HewittCondensedRudinArc
@@ -18,9 +16,6 @@ public import TopologyByExample.Spaces.HewittTPDRudinBernstein
 public import TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.IntegerBroom
-public import TopologyByExample.Spaces.IrrationalCoordinatePlane
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 
 /-!
 # Named spaces with initials GHI

@@ -5,18 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.CompleteLattice.PiLex
-public import TopologyByExample.Spaces.AlexandroffSquare
-import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.Helly
-public import TopologyByExample.Spaces.LexicographicHilbertCube
-import TopologyByExample.Spaces.LexicographicSquare
-import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.SparseTwin001
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Spaces.TychonoffPlank
-public import TopologyByExample.Theorems.CompactHausdorffTransfers
+import TopologyByExample.Theorems.CompactHausdorffClasses
 
 /-!
 # Harvesting Compact Hausdorff study properties on existing spaces
@@ -197,7 +193,8 @@ private theorem cantor_isOpen_Ioi_lex (a : Lex (ℕ → Bool)) :
         (⋂ i ∈ Finset.range n, (fun x : ℕ → Bool ↦ x i) ⁻¹' {ofLex a i}) ∩
           (fun x : ℕ → Bool ↦ x n) ⁻¹' {true} := by
       ext x
-      simp [ha]
+      simp only [Pi.ofLex_apply, ha, true_and, mem_ofPred_eq, Finset.mem_range, mem_inter_iff,
+          mem_iInter, mem_preimage, mem_singleton_iff]
     rw [hEq']
     exact (isOpen_biInter_finset fun i _ ↦
       (isOpen_discrete _).preimage (continuous_apply i)).inter
@@ -205,7 +202,8 @@ private theorem cantor_isOpen_Ioi_lex (a : Lex (ℕ → Bool)) :
   · have hEq' :
         {x : ℕ → Bool | (∀ i < n, x i = ofLex a i) ∧ ofLex a n = false ∧ x n = true} = ∅ := by
       ext x
-      simp [ha]
+      simp only [Pi.ofLex_apply, ha, Bool.true_eq_false, false_and, and_false, ofPred_false,
+          mem_empty_iff_false]
     rw [hEq']
     exact isOpen_empty
 
@@ -225,7 +223,8 @@ private theorem cantor_isOpen_Iio_lex (a : Lex (ℕ → Bool)) :
         (⋂ i ∈ Finset.range n, (fun x : ℕ → Bool ↦ x i) ⁻¹' {ofLex a i}) ∩
           (fun x : ℕ → Bool ↦ x n) ⁻¹' {false} := by
       ext x
-      simp [ha]
+      simp only [Pi.ofLex_apply, ha, and_true, mem_ofPred_eq, Finset.mem_range, mem_inter_iff,
+          mem_iInter, mem_preimage, mem_singleton_iff]
     rw [hEq']
     exact (isOpen_biInter_finset fun i _ ↦
       (isOpen_discrete _).preimage (continuous_apply i)).inter
@@ -233,7 +232,8 @@ private theorem cantor_isOpen_Iio_lex (a : Lex (ℕ → Bool)) :
   · have hEq' :
         {x : ℕ → Bool | (∀ i < n, x i = ofLex a i) ∧ x n = false ∧ ofLex a n = true} = ∅ := by
       ext x
-      simp [ha]
+      simp only [Pi.ofLex_apply, ha, Bool.false_eq_true, and_false, ofPred_false,
+          mem_empty_iff_false]
     rw [hEq']
     exact isOpen_empty
 
@@ -252,19 +252,23 @@ private theorem cantor_cylinder_eq_Icc (x : ℕ → Bool) (N : ℕ) :
     · by_contra hlt
       obtain ⟨n, _, hyn, hlon⟩ := (cantor_lex_lt_iff y lo).1 (lt_of_not_ge hlt)
       by_cases hnN : n < N
-      · have h1 : lo n = x n := by simp [lo, hnN]
+      · have h1 : lo n = x n := by simp only [Bool.ite_false_right, hnN, decide_true,
+          Bool.true_and, lo]
         rw [h1, ← hy n hnN, hyn] at hlon
         exact Bool.false_ne_true hlon
-      · have h1 : lo n = false := by simp [lo, hnN]
+      · have h1 : lo n = false := by simp only [Bool.ite_false_right, hnN, decide_false,
+          Bool.false_and, lo]
         rw [h1] at hlon
         exact Bool.false_ne_true hlon
     · by_contra hlt
       obtain ⟨n, _, hhin, hyn⟩ := (cantor_lex_lt_iff hi y).1 (lt_of_not_ge hlt)
       by_cases hnN : n < N
-      · have h1 : hi n = x n := by simp [hi, hnN]
+      · have h1 : hi n = x n := by simp only [Bool.ite_true_right, hnN, decide_true, Bool.not_true,
+          Bool.false_or, hi]
         rw [h1, ← hy n hnN, hyn] at hhin
         exact Bool.false_ne_true hhin.symm
-      · have h1 : hi n = true := by simp [hi, hnN]
+      · have h1 : hi n = true := by simp only [Bool.ite_true_right, hnN, decide_false,
+          Bool.not_false, Bool.true_or, hi]
         rw [h1] at hhin
         exact Bool.false_ne_true hhin.symm
   · rintro ⟨hlo, hhi⟩ i hiN
@@ -313,7 +317,7 @@ private theorem cantor_Ici_lo_isOpen_order (x : ℕ → Bool) (N : ℕ) :
         | true =>
           have hiF : i ∈ F := Finset.mem_filter.2 ⟨Finset.mem_range.2 hiN, hxi⟩
           exact False.elim (not_lt_of_ge (Finset.le_max' F i hiF) hki)
-      · simp [lo, hiN]
+      · simp only [Bool.ite_false_right, hiN, decide_false, Bool.false_and, lo]
     let pred : ℕ → Bool := fun i ↦ if i < k then x i else if i = k then false else true
     have hEq : Ici (toLex lo) = Ioi (toLex pred) := by
       ext y
@@ -334,16 +338,21 @@ private theorem cantor_Ici_lo_isOpen_order (x : ℕ → Bool) (N : ℕ) :
           have hpm' : pred m = true := by
             have h1 : ¬m < k := by omega
             have h2 : m ≠ k := by omega
-            simp [pred, h1, h2]
+            simp only [Bool.ite_true_right, Bool.or_false, h1, ↓reduceIte, h2, decide_false,
+                Bool.not_false, pred]
           rw [hpm'] at hpm
           exact Bool.false_ne_true hpm.symm
         rcases lt_or_eq_of_le hmk with hmlt | rfl
         · have hpre_lo : ∀ i < m, lo i = y i := fun i hi ↦ by
             have h1 : pred i = y i := hm i hi
-            have h2 : pred i = lo i := by simp [pred, lo, hi.trans hmlt, (hi.trans hmlt).trans hkN]
+            have h2 : pred i = lo i := by simp only [Bool.ite_true_right, Bool.or_false,
+                hi.trans hmlt, ↓reduceIte, Bool.ite_false_right, (hi.trans hmlt).trans hkN,
+                decide_true, Bool.true_and, pred, lo]
             rw [← h2, h1]
           have hlom : lo m = false := by
-            have h1 : pred m = lo m := by simp [pred, lo, hmlt, hmlt.trans hkN]
+            have h1 : pred m = lo m := by simp only [Bool.ite_true_right, Bool.or_false, hmlt,
+                ↓reduceIte, Bool.ite_false_right, hmlt.trans hkN, decide_true, Bool.true_and, pred,
+                lo]
             rw [← h1, hpm]
           have hlt2 : toLex lo < toLex y := (cantor_lex_lt_iff lo y).2 ⟨m, hpre_lo, hlom, hym⟩
           exact lt_asymm hlt2 (lt_of_not_ge hnot)
@@ -351,9 +360,11 @@ private theorem cantor_Ici_lo_isOpen_order (x : ℕ → Bool) (N : ℕ) :
             intro i hi
             rcases lt_or_eq_of_le hi with hilt | rfl
             · have h1 : pred i = y i := hm i hilt
-              have h2 : pred i = lo i := by simp [pred, lo, hilt, hilt.trans hkN]
+              have h2 : pred i = lo i := by simp only [Bool.ite_true_right, Bool.or_false, hilt,
+                  ↓reduceIte, Bool.ite_false_right, hilt.trans hkN, decide_true, Bool.true_and,
+                  pred, lo]
               rw [← h2, h1]
-            · simp [lo, hkN, hxk, hym]
+            · simp only [Bool.ite_false_right, hkN, decide_true, hxk, Bool.and_self, hym, lo]
           have hkn : k < n := by
             by_contra hle
             have := hpre_lo n (le_of_not_gt hle)
@@ -372,7 +383,8 @@ private theorem cantor_Ici_lo_isOpen_order (x : ℕ → Bool) (N : ℕ) :
       by_cases hnN : n < N
       · have hxn : x n = true := by simpa [lo, hnN] using hlon
         exact hF ⟨n, Finset.mem_filter.2 ⟨Finset.mem_range.2 hnN, hxn⟩⟩
-      · have h1 : lo n = false := by simp [lo, hnN]
+      · have h1 : lo n = false := by simp only [Bool.ite_false_right, hnN, decide_false,
+          Bool.false_and, lo]
         rw [h1] at hlon
         exact Bool.false_ne_true hlon
     rw [hEq]
@@ -400,7 +412,7 @@ private theorem cantor_Iic_hi_isOpen_order (x : ℕ → Bool) (N : ℕ) :
         | false =>
           have hiF : i ∈ F := Finset.mem_filter.2 ⟨Finset.mem_range.2 hiN, hxi⟩
           exact False.elim (not_lt_of_ge (Finset.le_max' F i hiF) hki)
-      · simp [hi, hiN]
+      · simp only [Bool.ite_true_right, hiN, decide_false, Bool.not_false, Bool.true_or, hi]
     let succ : ℕ → Bool := fun i ↦ if i < k then x i else if i = k then true else false
     have hEq : Iic (toLex hi) = Iio (toLex succ) := by
       ext y
@@ -421,17 +433,21 @@ private theorem cantor_Iic_hi_isOpen_order (x : ℕ → Bool) (N : ℕ) :
           have hsm' : succ m = false := by
             have h1 : ¬m < k := by omega
             have h2 : m ≠ k := by omega
-            simp [succ, h1, h2]
+            simp only [Bool.ite_false_right, Bool.and_true, h1, ↓reduceIte, h2, decide_false, succ]
           rw [hsm'] at hsm
           exact Bool.false_ne_true hsm
         rcases lt_or_eq_of_le hmk with hmlt | rfl
         · have hpre_hi : ∀ i < m, y i = hi i := fun i hi' ↦ by
             have h1 : y i = succ i := hm i hi'
             have h2 : succ i = hi i := by
-              simp [succ, hi, hi'.trans hmlt, (hi'.trans hmlt).trans hkN]
+              simp only [Bool.ite_false_right, Bool.and_true, hi'.trans hmlt, ↓reduceIte,
+                  Bool.ite_true_right, (hi'.trans hmlt).trans hkN, decide_true, Bool.not_true,
+                  Bool.false_or, succ, hi]
             rw [h1, h2]
           have hhim : hi m = true := by
-            have h1 : succ m = hi m := by simp [succ, hi, hmlt, hmlt.trans hkN]
+            have h1 : succ m = hi m := by simp only [Bool.ite_false_right, Bool.and_true, hmlt,
+                ↓reduceIte, Bool.ite_true_right, hmlt.trans hkN, decide_true, Bool.not_true,
+                Bool.false_or, succ, hi]
             rw [← h1, hsm]
           have hlt2 : toLex y < toLex hi := (cantor_lex_lt_iff y hi).2 ⟨m, hpre_hi, hym, hhim⟩
           exact lt_asymm hlt2 (lt_of_not_ge hnot)
@@ -439,9 +455,12 @@ private theorem cantor_Iic_hi_isOpen_order (x : ℕ → Bool) (N : ℕ) :
             intro i hi'
             rcases lt_or_eq_of_le hi' with hilt | rfl
             · have h1 : y i = succ i := hm i hilt
-              have h2 : succ i = hi i := by simp [succ, hi, hilt, hilt.trans hkN]
+              have h2 : succ i = hi i := by simp only [Bool.ite_false_right, Bool.and_true, hilt,
+                  ↓reduceIte, Bool.ite_true_right, hilt.trans hkN, decide_true, Bool.not_true,
+                  Bool.false_or, succ, hi]
               rw [h1, h2]
-            · simp [hi, hkN, hxk, hym]
+            · simp only [hym, Bool.ite_true_right, hkN, decide_true, Bool.not_true, hxk,
+                Bool.or_self, hi]
           have hkn : k < n := by
             by_contra hle
             have := hpre_hi n (le_of_not_gt hle)
@@ -460,7 +479,8 @@ private theorem cantor_Iic_hi_isOpen_order (x : ℕ → Bool) (N : ℕ) :
       by_cases hnN : n < N
       · have hxn : x n = false := by simpa [hi, hnN] using hhin
         exact hF ⟨n, Finset.mem_filter.2 ⟨Finset.mem_range.2 hnN, hxn⟩⟩
-      · have h1 : hi n = true := by simp [hi, hnN]
+      · have h1 : hi n = true := by simp only [Bool.ite_true_right, hnN, decide_false,
+          Bool.not_false, Bool.true_or, hi]
         rw [h1] at hhin
         exact Bool.false_ne_true hhin.symm
     rw [hEq]
@@ -530,7 +550,7 @@ theorem alexandroffSquare_eberleinCompact : EberleinCompactSpace AlexandroffSqua
             rw [hst, sub_self, abs_zero]
             exact hε
           filter_upwards [hUo.mem_nhds hpU] with q hq
-          have hp0 : e p (Option.some t) = 0 := by simp [e, hft, hst]
+          have hp0 : e p (Option.some t) = 0 := by simp only [hft, ↓reduceIte, hst, sub_self, e]
           rw [Real.dist_eq, hp0, sub_zero]
           dsimp only [e]
           split_ifs
@@ -639,8 +659,8 @@ private theorem doubleArrowToLexSquare_injective : Injective doubleArrowToLexSqu
   cases hp : (ofLex (p : unitInterval ×ₗ Bool)).2 <;>
     cases hq : (ofLex (q : unitInterval ×ₗ Bool)).2
   · rfl
-  · simp [hp, hq] at h2
-  · simp [hp, hq] at h2
+  · simp only [hp, Bool.false_eq_true, ↓reduceIte, hq, zero_ne_one] at h2
+  · simp only [hp, ↓reduceIte, hq, Bool.false_eq_true, one_ne_zero] at h2
   · rfl
 
 private theorem doubleArrowToLexSquare_continuous : Continuous doubleArrowToLexSquare := by
@@ -665,9 +685,14 @@ private theorem doubleArrowToLexSquare_continuous : Continuous doubleArrowToLexS
           ext p
           induction p using DoubleArrow.induction with
           | lower x hx =>
-            simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex]
+            simp only [mem_preimage, doubleArrowToLexSquare, DoubleArrow.proj_lower,
+                DoubleArrow.snd_lower, Bool.false_eq_true, ↓reduceIte, mem_Ioi,
+                Prod.Lex.toLex_lt_toLex, not_lt_zero, and_false, or_false,
+                DoubleArrow.upper_lt_lower]
           | upper x hx =>
-            simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex]
+            simp only [mem_preimage, doubleArrowToLexSquare, DoubleArrow.proj_upper,
+                DoubleArrow.snd_upper, ↓reduceIte, mem_Ioi, Prod.Lex.toLex_lt_toLex,
+                lt_self_iff_false, and_false, or_false, DoubleArrow.upper_lt_upper]
         rw [hEq]; exact isOpen_Ioi
     · have ht1' : t < 1 := lt_of_le_of_ne unitInterval.le_one' ht1
       by_cases hy0 : y = 0
@@ -676,7 +701,9 @@ private theorem doubleArrowToLexSquare_continuous : Continuous doubleArrowToLexS
           ext p
           induction p using DoubleArrow.induction with
           | lower x hx =>
-            simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex, hx]
+            simp only [mem_preimage, doubleArrowToLexSquare, DoubleArrow.proj_lower,
+                DoubleArrow.snd_lower, Bool.false_eq_true, ↓reduceIte, mem_Ioi,
+                Prod.Lex.toLex_lt_toLex, hx, not_lt_zero, and_false, or_false, mem_univ]
           | upper x hx =>
             simp only [mem_preimage, mem_Ioi, doubleArrowToLexSquare, DoubleArrow.proj_upper,
               DoubleArrow.snd_upper, ite_true, Prod.Lex.toLex_lt_toLex, mem_univ, iff_true]
@@ -693,7 +720,9 @@ private theorem doubleArrowToLexSquare_continuous : Continuous doubleArrowToLexS
             simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex,
               not_lt_of_ge unitInterval.nonneg']
           | upper x hx =>
-            simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex, ht1', le_iff_lt_or_eq]
+            simp only [mem_preimage, doubleArrowToLexSquare, DoubleArrow.proj_upper,
+                DoubleArrow.snd_upper, ↓reduceIte, mem_Ioi, Prod.Lex.toLex_lt_toLex, ht1',
+                and_true, DoubleArrow.lower_lt_upper, le_iff_lt_or_eq]
         rw [hEq]; exact isOpen_Ioi
   · obtain ⟨⟨y, t⟩, rfl⟩ := toLex.surjective q
     by_cases ht0 : t = 0
@@ -713,9 +742,14 @@ private theorem doubleArrowToLexSquare_continuous : Continuous doubleArrowToLexS
           ext p
           induction p using DoubleArrow.induction with
           | lower x hx =>
-            simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex]
+            simp only [mem_preimage, doubleArrowToLexSquare, DoubleArrow.proj_lower,
+                DoubleArrow.snd_lower, Bool.false_eq_true, ↓reduceIte, mem_Iio,
+                Prod.Lex.toLex_lt_toLex, lt_self_iff_false, and_false, or_false,
+                DoubleArrow.lower_lt_lower]
           | upper x hx =>
-            simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex]
+            simp only [mem_preimage, doubleArrowToLexSquare, DoubleArrow.proj_upper,
+                DoubleArrow.snd_upper, ↓reduceIte, mem_Iio, Prod.Lex.toLex_lt_toLex, not_lt_zero,
+                and_false, or_false, DoubleArrow.upper_lt_lower]
         rw [hEq]; exact isOpen_Iio
     · have ht0' : 0 < t := lt_of_le_of_ne unitInterval.nonneg' (Ne.symm ht0)
       by_cases hy1 : y = 1
@@ -731,7 +765,9 @@ private theorem doubleArrowToLexSquare_continuous : Continuous doubleArrowToLexS
             · exact Or.inl hx1
             · exact Or.inr ⟨rfl, ht0'⟩
           | upper x hx =>
-            simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex, hx]
+            simp only [mem_preimage, doubleArrowToLexSquare, DoubleArrow.proj_upper,
+                DoubleArrow.snd_upper, ↓reduceIte, mem_Iio, Prod.Lex.toLex_lt_toLex, hx, true_or,
+                mem_univ]
         rw [hEq]; exact isOpen_univ
       · have hy1' : y < 1 := lt_of_le_of_ne unitInterval.le_one' hy1
         have hEq : doubleArrowToLexSquare ⁻¹' Iio (toLex (y, t)) =
@@ -739,7 +775,10 @@ private theorem doubleArrowToLexSquare_continuous : Continuous doubleArrowToLexS
           ext p
           induction p using DoubleArrow.induction with
           | lower x hx =>
-            simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex, ht0', le_iff_lt_or_eq]
+            simp only [mem_preimage, doubleArrowToLexSquare, DoubleArrow.proj_lower,
+                DoubleArrow.snd_lower, Bool.false_eq_true, ↓reduceIte, mem_Iio,
+                Prod.Lex.toLex_lt_toLex, ht0', and_true, DoubleArrow.lower_lt_upper,
+                le_iff_lt_or_eq]
           | upper x hx =>
             simp [doubleArrowToLexSquare, Prod.Lex.toLex_lt_toLex,
               not_lt_of_ge unitInterval.le_one']
@@ -775,19 +814,20 @@ private theorem doubleArrowToLexHilbert_injective : Injective doubleArrowToLexHi
   intro p q hpq
   have h0 : DoubleArrow.proj p = DoubleArrow.proj q := by
     have := congrFun (congrArg ofLex hpq) 0
-    simpa [doubleArrowToLexHilbert] using this
+    simpa only [doubleArrowToLexHilbert, Pi.ofLex_apply, Pi.toLex_apply, ↓reduceIte] using this
   have h1 : (if (ofLex (p : unitInterval ×ₗ Bool)).2 then (1 : unitInterval) else 0) =
       (if (ofLex (q : unitInterval ×ₗ Bool)).2 then 1 else 0) := by
     have := congrFun (congrArg ofLex hpq) 1
-    simpa [doubleArrowToLexHilbert] using this
+    simpa only [doubleArrowToLexHilbert, Pi.ofLex_apply, Pi.toLex_apply, one_ne_zero,
+        ↓reduceIte] using this
   apply Subtype.ext
   apply ofLex.injective
   refine Prod.ext h0 ?_
   cases hp : (ofLex (p : unitInterval ×ₗ Bool)).2 <;>
     cases hq : (ofLex (q : unitInterval ×ₗ Bool)).2
   · rfl
-  · simp [hp, hq] at h1
-  · simp [hp, hq] at h1
+  · simp only [hp, Bool.false_eq_true, ↓reduceIte, hq, zero_ne_one] at h1
+  · simp only [hp, ↓reduceIte, hq, Bool.false_eq_true, one_ne_zero] at h1
   · rfl
 
 private theorem doubleArrowToLexHilbert_gt_iff (q : LexicographicHilbertCube) (p : DoubleArrow) :
@@ -830,11 +870,12 @@ private theorem doubleArrowToLexHilbert_gt_iff (q : LexicographicHilbertCube) (p
           have h1 : ofLex q (m + 1) = 1 :=
             le_antisymm unitInterval.le_one' (not_lt.1 fun h ↦ hnot ⟨by omega, h⟩)
           change ofLex q (m + 1) = _
-          simp [doubleArrowToLexHilbert, hp, h1]
+          simp only [h1, doubleArrowToLexHilbert, hp, ↓reduceIte, Pi.toLex_apply,
+              Nat.add_eq_zero_iff, one_ne_zero, and_false]
       · have hk0 : k ≠ 0 := by omega
         refine (hlt_iff _ _).2 ?_
         change ofLex q k < _
-        simpa [doubleArrowToLexHilbert, hk0, hp] using hk.2
+        simpa only [doubleArrowToLexHilbert, hp, ↓reduceIte, Pi.toLex_apply, hk0] using hk.2
 
 private theorem doubleArrowToLexHilbert_lt_iff (q : LexicographicHilbertCube) (p : DoubleArrow) :
     doubleArrowToLexHilbert p < q ↔
@@ -876,11 +917,13 @@ private theorem doubleArrowToLexHilbert_lt_iff (q : LexicographicHilbertCube) (p
           have h1 : ofLex q (m + 1) = 0 :=
             le_antisymm (not_lt.1 fun h ↦ hnot ⟨by omega, h⟩) unitInterval.nonneg'
           change _ = ofLex q (m + 1)
-          simp [doubleArrowToLexHilbert, hp, h1]
+          simp only [doubleArrowToLexHilbert, hp, Bool.false_eq_true, ↓reduceIte, Pi.toLex_apply,
+              Nat.add_eq_zero_iff, one_ne_zero, and_false, h1]
       · have hk0 : k ≠ 0 := by omega
         refine (hlt_iff _ _).2 ?_
         change _ < ofLex q k
-        simpa [doubleArrowToLexHilbert, hk0, hp] using hk.2
+        simpa only [doubleArrowToLexHilbert, hp, Bool.false_eq_true, ↓reduceIte, Pi.toLex_apply,
+            hk0] using hk.2
 
 private theorem doubleArrowToLexHilbert_continuous : Continuous doubleArrowToLexHilbert := by
   rw [(inferInstance : OrderTopology LexicographicHilbertCube).topology_eq_generate_intervals,
@@ -904,7 +947,8 @@ private theorem doubleArrowToLexHilbert_continuous : Continuous doubleArrowToLex
           ext p
           simp only [mem_preimage, mem_Ioi, doubleArrowToLexHilbert_gt_iff]
           induction p using DoubleArrow.induction with
-          | lower x hx => simp [y]
+          | lower x hx => simp only [DoubleArrow.proj_lower, DoubleArrow.snd_lower,
+              Bool.false_eq_true, false_and, and_false, or_false, DoubleArrow.lower_lt_lower, y]
           | upper x hx =>
             simp only [DoubleArrow.proj_upper, DoubleArrow.snd_upper, DoubleArrow.lower_lt_upper,
               y]
@@ -922,8 +966,10 @@ private theorem doubleArrowToLexHilbert_continuous : Continuous doubleArrowToLex
           ext p
           simp only [mem_preimage, mem_Ioi, doubleArrowToLexHilbert_gt_iff]
           induction p using DoubleArrow.induction with
-          | lower x hx => simp [y, hex]
-          | upper x hx => simp [y, hex]
+          | lower x hx => simp only [DoubleArrow.proj_lower, DoubleArrow.snd_lower,
+              Bool.false_eq_true, hex, and_self, and_false, or_false, DoubleArrow.upper_lt_lower, y]
+          | upper x hx => simp only [DoubleArrow.proj_upper, DoubleArrow.snd_upper, hex, and_false,
+              or_false, DoubleArrow.upper_lt_upper, y]
         rw [hEq]; exact isOpen_Ioi
   · let y : unitInterval := ofLex q 0
     by_cases hex : ∃ k : ℕ, 1 ≤ k ∧ 0 < ofLex q k
@@ -947,7 +993,8 @@ private theorem doubleArrowToLexHilbert_continuous : Continuous doubleArrowToLex
             simp only [DoubleArrow.proj_lower, DoubleArrow.snd_lower, DoubleArrow.lower_lt_upper,
               y]
             rw [eq_true hex, and_true, and_true, le_iff_lt_or_eq]
-          | upper x hx => simp [y]
+          | upper x hx => simp only [DoubleArrow.proj_upper, DoubleArrow.snd_upper,
+              Bool.true_eq_false, false_and, and_false, or_false, DoubleArrow.upper_lt_upper, y]
         rw [hEq]; exact isOpen_Iio
     · by_cases hy0 : y = 0
       · have hEq : doubleArrowToLexHilbert ⁻¹' Iio q = ∅ := by
@@ -961,8 +1008,10 @@ private theorem doubleArrowToLexHilbert_continuous : Continuous doubleArrowToLex
           ext p
           simp only [mem_preimage, mem_Iio, doubleArrowToLexHilbert_lt_iff]
           induction p using DoubleArrow.induction with
-          | lower x hx => simp [y, hex]
-          | upper x hx => simp [y, hex]
+          | lower x hx => simp only [DoubleArrow.proj_lower, DoubleArrow.snd_lower, hex, and_false,
+              or_false, DoubleArrow.lower_lt_lower, y]
+          | upper x hx => simp only [DoubleArrow.proj_upper, DoubleArrow.snd_upper,
+              Bool.true_eq_false, hex, and_self, and_false, or_false, DoubleArrow.upper_lt_lower, y]
         rw [hEq]; exact isOpen_Iio
 
 /-- The lexicographically ordered Hilbert cube is not Corson compact: it contains a closed copy of

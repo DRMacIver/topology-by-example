@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Separation.CompletelyRegular
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Invariance of properties under homeomorphism

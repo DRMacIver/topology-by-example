@@ -33,9 +33,8 @@ To bump:
 2. Copy Mathlib's `lean-toolchain` at that revision into ours. They must match exactly.
 3. Run `lake update mathlib`. This rewrites `lake-manifest.json` and fetches the cache.
 4. Update `data/crosswalks/steen-seebach--mathlib/snapshot.yaml` to match, run
-   `uv run tools/gen_mathlib_crosswalk_check.py`, then `lake build`. The generated
-   `TopologyByExample/Crosswalk/MathlibCheck.lean` fails first if Mathlib renamed or moved
-   something we rely on. Fix the crosswalk YAML, never the generated file.
+   `lake build --wfail` and then, from the repository root,
+   `uv run python -m topology_by_example.catalogue crosswalk`.
 
 Commit `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and the crosswalk together.
 
@@ -66,6 +65,44 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Scott spaces of trees
+
+* `Spaces.SupportScottTree` defines labels and nested supports.
+  `Spaces.SupportScottCodes` proves compactness for finite observations, and
+  `Spaces.SupportScottTopology` proves coherence and failure of well-filteredness.
+  `Spaces.SupportScott` identifies the topology as the Scott topology of a dcpo
+  and uses `Spaces.SupportScottProfiles` to vary compactness, second countability
+  and the Baire property independently.
+
+### Compact tests and homeomorphism actions
+
+* `Theorems.FiniteLowerCore` relates the core compactness of a space to
+  that of its finite lower Vietoris space. `Spaces.QueryCylinderWords`
+  constructs a countable base space using closed subsets of the binary
+  path space. `Spaces.QueryCylinder` uses these supports to rule out a
+  compact neighbourhood in the finite lower Vietoris space.
+* `Theorems.MarkedSheets` and `Theorems.MarkedSheetsGroup` describe the
+  homeomorphisms of a rigid space times a discrete set. The extension over
+  a common point at infinity is in `Theorems.MarkedSheetsExtension` and
+  `Theorems.MarkedSheetsSpace`. `Spaces.MarkerTriple` applies it to four
+  biconnected Polish spaces.
+* `Operators.StrategicMenger` gives point-cover selections on countable
+  unions of continuous images. The finite-response proof starts one
+  strategy per turn, preserving the last-two-cover memory rule.
+* `Theorems.CoherentLimitsExamples` imports the simultaneous-limit criteria,
+  their local compactness and separation consequences, and applications
+  to products and finite lower Vietoris spaces.
+* `Spaces.MarkedCoarseningExamples` imports the marked topology, compact
+  tests, dimension computation and classification on finite unions of
+  circles. `Theorems.MarkedSheetsTransfer` handles dimension for finite
+  families of rigid sheets.
+* `Theorems.TargetSumsCylinder` imports the product theorems for selection
+  games with prescribed information and the transfers to disjoint sums
+  via upper Vietoris spaces.
+* `Theorems.MixedPowersExamples` imports the construction prescribing the
+  tightness spectrum of mixed products of Boolean groups, including a
+  two-factor example and the antichain description.
+
 The Lean codebase spans over **2.07 million lines** across two Lake packages — the canonical
 `TopologyByExample` library (`lean/TopologyByExample/`, 2,291 files, ~1.82M lines) and the
 isolated Tier-2 textbook package (`lean/Textbooks/`, 154 files, ~255k lines) — all verified
@@ -76,32 +113,98 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   11 topological constructions, and 2,005 canonical theorems spanning separation, covering,
   compactness, connectedness, compact Hausdorff / Banach-space compacta, Polish spaces,
   non-Hausdorff / domain theory, and homeomorphism groups.
+  At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
+  prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
+  `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density
+  of spaces with few homeomorphism orbits.
+  `Theorems/PytkeevSubsequences` proves the Pytkeev property using subsequences.
+  `Theorems/StabilizerEvaluation` studies homeomorphism groups by evaluating at a point.
+  `Theorems/AlphaSelection` treats products, open extensions and two examples.
+  `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
+  finite-sum count.
+  `Theorems/MarkedEuler` adjusts the Euler characteristic while preserving the
+  fixed point property for homeomorphisms on a distinguished component.
+  For the homeomorphism group study, see the independent modules
+  `Theorems/ClopenCompression` (compact-open inversion),
+  `Theorems/CountableActions`, `Theorems/LocalActions` and `Theorems/LocalActionsSwaps`
+  (strong local homogeneity), `Theorems/RigidMetricBouquet` and `Spaces/RigidSquareBouquet`
+  (a nonseparable rigid metric space), `Spaces/RefinedTreeApex` (a countable rigid
+  non-Hausdorff space), and `Spaces/CountableActionsPlane` and
+  `Spaces/CountableActionsCyclic` (two countably infinite group examples),
+  `Theorems/RigidGapOrbit` and `Spaces/RigidGap{Arms,Compact,Uniform,Double}`
+  (compact invariant sets and repeated rigid squares),
+  `Theorems/RigidGapCentre`, `Spaces/RigidGapFinite{,Metric,Compact}` and
+  `Spaces/RigidGapTorsion` (finite actions and metric examples),
+  `Spaces/CayleyNetwork` through `Spaces/CayleyExamples` (metrizable and weak topologies on labelled networks),
+  `Spaces/CayleyCompact*` (compact networks with prescribed countable action),
+  `Spaces/CayleyProfinite*` (profinite actions on compact networks),
+  `Spaces/ParallelSquares*` (independent finite permutations on metric networks),
+  `Spaces/Layered*` (independent shifts and compact-open operations),
+  `Spaces/CantorFan*` (cones and suspensions on large Cantor cubes),
+  `Spaces/CirclePowerCylinder` (noncompact group examples),
+  `Spaces/UpperRationalRay` (supported order automorphisms),
+  `Spaces/CountableActionsTree*` (local actions and fixed points on branching rays),
+  `Spaces/CofinalRows` (cofinal tails of discrete rows),
+  `Spaces/UniformSpikes*` (metric hedgehogs, suspensions and their products),
+  `Spaces/CountableActionsSpi*` (compact tests on a hedgehog),
+  `Theorems/LocalActionsCharts` and `Spaces/SpherePowerProducts` (local motions on products),
+  `Theorems/CountableActionsThick` and `Spaces/CayleyThickExamples`
+  (large rigid attachments preserving the full action),
+  `Theorems/LocalActionsGroup*` (compact separators and complete metrizability),
+  `Spaces/CountableActionsConeTips` (fixed and interchangeable cone points),
+  `Spaces/RisingTori`, `Theorems/LocalActions{Compact,Motion}Sums` (clopen orbit sums),
+  `Theorems/CountableActions{Cofinite,Escape}` (iterated cofinite extensions),
+  `Theorems/CountableActionsRigidProduct` and `Spaces/OppositeOrdinalProduct`
+  (products preserving the action on one factor),
+  `Spaces/CountableActionsShift` (the integer action on a chain of rigid squares),
+  `Spaces/CountableActionsIntervals` (the induced rational order action),
+  `Spaces/CountableActionsAffine` (a noncommutative regular action),
+  `Theorems/CountableActionsProduct` (hyperconnected factors),
+  `Theorems/CountableActionsReflection` (compact-open topology on factors),
+  `Theorems/CountableActionsSplit` (splitting product homeomorphisms),
+  `Theorems/CountableActionsNoetherian` (products with a Noetherian factor),
+  `Theorems/CountableActionsSierpinski` (Sierpiński partitions and product actions),
+  `Theorems/CountableActionsLines` (Noetherian planes and interchange of axes),
+  `Theorems/CountableActionsPoint` (cofinite extensions),
+  `Theorems/LocalActionsLongRay` and `Theorems/LocalActionsConnectedFibre`
+  (long rational rays and the component action),
+  `Theorems/LocalActionsPiWeight` (local motions in hyperconnected spaces),
+  `Theorems/HomeomorphismQuestions` (two reductions for local homogeneity),
+  `Theorems/LocalActions{Dense,Frontier}` and `Spaces/SaturatedRationalGrid`
+  (compact-open control via connected sets),
+  `Theorems/LocalActionsOrder` and `Theorems/LocalActionsMetric` (point swaps and cut points),
+  `Theorems/InseparablePoint` and `Spaces/InseparablePointExamples` (constant Hausdorff images),
+  `Theorems/ContinuumPowerCDH`, `Theorems/ProductOpenComponents`,
+  `Spaces/LargeCirclePower` and `Spaces/RisingRealPowers` (large products and sums),
+  `Operators/CofinitePointEscape` (failure of continuity of composition),
+  `Spaces/CWStarShift` (an infinite cyclic action on the spokes),
+  and `Theorems/DoubleReflections` (properties of a component of a product).
+  Study coverage is computed externally from these and other checked claims.
 - **`Slices/` (164 files, ~762k lines):** Machine-checked sparse classification certificates and
   complete decision procedures backing the *Topology by Example* monographs — Volume 1
   (*Separation, Connectedness, and Covering*: 30 properties, complete at 1,448 ZFC + 19
   conditional), Volume 2 (*Compact Hausdorff Spaces*: 28 properties under `CompactSpace` + `T2Space`,
-  438/598 resolved + 154/160 conditionally refuted), and the WIP monographs (*Non-Hausdorff
+  462/598 witnessed and conditional exclusions for the other 136 across the library), and the WIP monographs (*Non-Hausdorff
   Topology and Domain Theory*, *Polish Spaces*, *Homeomorphism Groups*, *Other Properties*),
   alongside the six foundational studies `S1`–`S6`.
-- **`Forcing/` (49 files, ~171k lines) & `Axioms/` (15 files, ~6.5k lines):** The countable
+- **`Forcing/` and `Axioms/`** The countable
   transitive model (CTM) forcing and combinatorial set-theory library backing the companion
   monograph *Set Theory by Example* (`v0.5.0`). Constructs 15 flagship models of ZFC (including
   Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV
   model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact
-  cardinal), verifies 257/330 simultaneous-satisfiability matrix cells, proves syntactic ZFC
-  independence for 19 core axioms, and certifies all 15/15 joint-consistency regimes in
-  `content/consistency.yaml`.
+  cardinal), proves syntactic ZFC independence for 19 core axioms, and certifies the
+  joint-consistency regimes in `content/consistency.yaml`. The discovery tool extends the
+  companion's 257/330 matrix with the two-column principle in Model 2. It has 258/345
+  verified entries across 23 columns.
 - **`Cardinals/` (8 files, ~12.6k lines):** Fifteen classical topological cardinal functions under
   the $\aleph_0$-floor convention, their ZFC Hasse web, the exponential inequalities of Pospíšil,
   Arhangel'skiĭ, and Hajnal–Juhász, tropical operator laws, and the Classic Six classification
   (174 ZFC witnesses, 677 gap witnesses under $\aleph_\omega \le \mathfrak{c}$, and 677 strict
   ZFC-independence pairs).
 - **`OpenProblems/` (669 files, ~183k lines):** Formalised Lean 4 statements for 4,830 open
-  problems in pure topology across 10 domains, plus `OpenProblems/Solutions/` holding 208+
-  kernel-verified resolutions (discovered automatically via `lakefile.toml` globs).
-- **`Generated/` (83 files, ~190k lines) & `Crosswalk/` (2 files):** Auto-generated Lean
-  verification files (`ContentCheck`, `SliceCheck`, `MathlibCheck`) keeping `content/` and the
-  Mathlib crosswalk in lockstep with the formal library.
+  problems in pure topology across 10 domains, plus `OpenProblems/Resolved/` holding the
+  kernel-verified resolutions (reusable results live in `Theorems/Consolidated/`) (discovered automatically via `lakefile.toml` globs).
+- **Catalogue verification** uses [fixed readers of the compiled library](../docs/verification.md).
 - **`lean/Textbooks/` (separate Lake package, `docs/textbook-imports.md`):** Consolidated
   zero-`sorry` formalisations of Engelking's *General Topology* (Chapters 1–8, 87 files, 8,636
   declarations) and Halbeisen's *Combinatorial Set Theory* (Chapters 1–29, 67 files, 3,318
@@ -125,7 +228,7 @@ theorem TopologyByExample.Slices.S1.ncard_setOf_realisable :
 ```
 
 All three depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`
-(`#print axioms`; the generated `SliceCheck.lean` checks this for the first two).
+(`#print axioms`; the catalogue checks this for the first two).
 
 The second study (compact, σ-compact, Lindelöf, countably compact, sequentially compact, weakly
 locally compact, Hausdorff; `content/slices/compactness.md`, Lean name `S2`) is settled in the
@@ -254,13 +357,62 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Forbidden triples
 
+`Theorems/RothbergerCompact.lean` proves that compact subsets of a Rothberger space with
+countable pseudocharacter are countable. It follows that every path in the space is constant.
+`Theorems/PseudoradialCompact.lean` proves that every σ-compact pseudoradial space is
+compactly coherent.
+
+The [ranked triples](../notes/triple-priorities/investigation.md) also use
+`Theorems/PseudoradialGDelta.lean`, `Theorems/CompactTestsR1.lean` and
+`Theorems/WellBasedPaths.lean` for exclusions. Witnesses use
+`Theorems/CofiniteContractible.lean`, `Operators/SumCompactCovers.lean` and
+the space modules `CountableFenceFan`, `MADRationalCylinder`, `CocountableHedgehog`,
+`OddSupportBingH`, `RealUpperFaces` and `SierpinskiPowerGeneric`.
+`Operators/ClosedExtensionK.lean` transfers the k-Lindelöf property across a closed
+extension. `Theorems/LocalCompactStars.lean` gives strong paracompactness from local
+relative compactness and para-Lindelöfness.
+`Theorems/KThreeSequential.lean` and `Theorems/KThreeTight.lean` test closures on
+compact Hausdorff subsets. `Spaces/CornerCube.lean` modifies the cube topology
+at one corner to separate local arc connectedness from arc connectedness.
+`Spaces/CocompactOrdinal.lean` separates the compact map and compact subspace
+tests in a space with unique sequential limits.
+`Theorems/CutPointDensity.lean` bounds the size of a cut-point space using a dense set.
+`Theorems/PCompactTests.lean` and `Theorems/PSpaceCovers.lean` analyse compact maps,
+cover selection and Markov strategies for P-spaces.
+`Theorems/ScottMinima.lean` partitions subparacompact Scott spaces and C-spaces into
+compact clopen sets.
+`Theorems/DiagonalExtent.lean` and `Theorems/ChoquetSobriety.lean` apply Gδ
+hypotheses to cardinal bounds and generic points.
+`Theorems/CoherentKThree.lean` proves closedness of compact sets by testing
+on compact Hausdorff subspaces.
+`Theorems/LocalGDelta.lean` obtains countable pseudocharacter from Hausdorff charts.
+`Theorems/NormalCovers.lean` treats collectionwise separation.
+`Theorems/PPointStars.lean` and `Theorems/NetworkCoherence.lean` give criteria
+for ultraparacompactness and coherence. `Theorems/FilteredOrbits.lean` uses
+maximal points of the specialisation preorder in well-filtered spaces.
+`Spaces/ParticularFour.lean` gives the four-point witness at rank 57.
+`Theorems/LocalWeight.lean` bounds the size of a locally countable space from a basis.
+`Theorems/CountableCozero.lean` proves basic disconnectedness for two classes of
+locally countable spaces.
+`Theorems/NetworkGDelta.lean` gives subparacompactness by intersecting network
+closures with closed pieces of open sets.
+`Theorems/CompactPieceSelection.lean` gives a strategy for the cross fan using
+compact pieces with countably many exceptions. The homotopy lifts in
+`Spaces/CofiniteDescendingCircles.lean` give a T₁ example separating the local
+contraction properties. `Theorems/CrossFanStars.lean` gives a star-finite
+refinement when the nonisolated points lie in a compact set.
+`Theorems/DiscreteCompactTest.lean` extracts a compact Hausdorff test from
+a convergent sequence in a well-filtered T₁ space.
+`Theorems/CechCompleteSelection.lean` obtains compact neighbourhoods from
+Čech completeness and k-Menger selections.
+
 `TopologyByExample.ForbiddenTriples.Generated.Sharpness` assembles a
 [connected collection of signed triples](../notes/forbidden-triples/README.md).
 For each identifier `Tnnn`, the namespace `TopologyByExample.ForbiddenTriples`
 contains the exclusion `Tnnn`, the three pair witnesses `Tnnn_pairs`, and,
 where the exclusion uses failure of CH, the bundle `TnnnSplit` relating both
-directions to the checked CH models. Regenerate the proof modules with
-`uv run notes/forbidden-triples/generate.py` from the repository root.
+directions to the checked CH models. Check their types with
+`uv run notes/forbidden-triples/audit.py --lean` from the repository root.
 
 `Spaces/OpenLongRayUpper.lean` treats the upper set topology on the open long ray.
 `Spaces/SpecialLuzinMenger.lean` and `Theorems/SpecialLuzinProduct.lean` show
@@ -272,32 +424,15 @@ and have a non-Menger square.
 - `TopologyByExample/Sanity.lean`: trivial instance-search facts that check the toolchain.
 - `TopologyByExample/Crosswalk/AssertDecl.lean`: the `assert_decl` command, which checks a
   declaration's kind and defining module.
-- `TopologyByExample/Crosswalk/MathlibCheck.lean`: GENERATED by
-  `../tools/gen_mathlib_crosswalk_check.py` from `../data/crosswalks/steen-seebach--mathlib/`.
-  It checks every Mathlib declaration, property expression, implication and example-space
-  fact the crosswalk records. Do not edit it by hand.
-- `TopologyByExample/Generated/ContentCheck.lean`: GENERATED by `../tools/gen_content_check.py`
-  from `../content/`. It states every theorem and property value whose status there is `lean`
-  and proves it. It also checks each property's invariance under homeomorphism (its
-  `lean_invariant`), the statement of each characterisation (`Nonempty (X ≃ₜ T₁) ∨ …`), and proves
-  each clause a characterisation induces from the characterisation, the invariance lemma and the
-  listed spaces' values (each proved from its derivation). For each family of spaces it checks each
-  value for every parameter satisfying its conditions and the implications between the conditions;
-  for each member, that the witness satisfies the member's hypothesis and that each value the member
-  takes from its family holds for every parameter satisfying that hypothesis. Do not edit it by hand.
-- `TopologyByExample/Generated/SliceCheck.lean`: GENERATED by `../tools/gen_content_check.py`
-  from `../content/slices/`. For each slice with a module `Slices/<Id>.lean`, it checks the
-  module's properties, clauses (single implications and chains, in the algorithm's priority
-  order), base rows and top space against the content, and that `SliceData.solve` returns
-  exactly the Python `decide` result on every row. For a study with open rows it checks the
-  module's `openRows` against the content's and compares `SliceData.solveExcept` with Python on
-  every row through a compact table of outcome codes (by `decide +kernel`, after
-  `SliceData.map_code_solveExcept_all` rewrites the rows to numbers). If the slice's `lean` field names correctness and completeness theorems, it imports
-  their module and checks their statements and axioms; likewise the `count` theorem (the number
-  of realised rows), and each entry of the slice's `conditional` list (completeness and the count
-  with the recorded axioms' statements as hypotheses). It imports every module under
-  `Slices/<Id>/`, and also checks that the Lean declarations each open problem's page names
-  (`lean` in `content/problems/`) exist and use only the standard axioms. Do not edit it by hand.
+- `../tools/check_catalogue.lean` checks the original terms and declarations in the compiled library.
+- `../tools/study_inputs.lean` reads the decision procedures for comparison in Python.
+- `../tools/check_awards.lean` checks solution declarations against catalogue statements.
+- [`Slices/Dispersion.lean`](TopologyByExample/Slices/Dispersion.lean) registers the
+  dispersion constructions as nine profile families. `Pilot.Expanded.realize_row` gives
+  witnesses for the two main families and `Pilot.Supplement.slice_card` proves a lower bound
+  of 34,959 distinct assignments to sixteen properties. The
+  [construction guide](../notes/dispersion-pilot/lean/README.md) gives the
+  property order, catalogue queries and a recipe for each assignment.
 - `TopologyByExample/Slices/FiniteT0/Profile.lean` defines the 32-coordinate profile
   for finite $T_0$ spaces. `Theorems/FiniteT0.lean` relates the specialization order
   to the topological properties. `Theorems/FinitePosetDimension.lean` gives the
@@ -305,6 +440,21 @@ and have a non-Menger square.
   gives decidable order tests for fixed points and symmetry.
   `Theorems/FiniteKrullDimension.lean` relates Krull dimension to the specialization
   order and characterizes dimensions at most zero and at most one by singleton tests.
+  `Theorems/FiniteProducts.lean`: every product of finite spaces is Baire and coherent.
+- Homotopy groups in general and of finite spaces:
+  - `Theorems/HomotopyGroupProduct.lean`: maps induced on `HomotopyGroup`, `π_n` of a product
+    is the product, local images in products of Alexandrov-discrete spaces.
+  - `Theorems/HomotopyGroupBasePoint.lean`: change of base point along a path.
+  - `Theorems/HomotopyGroupInseparable.lean`: maps that are the identity up to inseparability,
+    products with indiscrete spaces and the Kolmogorov quotient induce isomorphisms.
+  - `Theorems/FundamentalGroupTransfer.lean`: homeomorphisms and binary products on `π₁`;
+    regrouping countable products of groups.
+  - `Slices/FiniteT0/PosetFundamentalGroupoid.lean`: the fundamental groupoid of a preorder with
+    the upper set topology is its free groupoid; `PosetGroupPresented.lean`: its vertex groups
+    are finitely presented for finite preorders; `PresentationModel.lean`: every finitely
+    presented group is such a vertex group; `FundamentalGroup.lean`: so the fundamental groups
+    of finite spaces are exactly the finitely presented groups; `HomotopyGroups.lean`: the
+    homotopy groups of finite spaces are those of finite order complexes.
 - `TopologyByExample/Slices/FiniteT0/` also holds the finite T₀ witness and bound programme
   over the 23 projected coordinates (those not about the fundamental group or homology):
   - `Constructions*.lean`: the non-Hausdorff suspension, disjoint unions and
@@ -649,6 +799,19 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/OmegaOnePower.lean`: its countable power `ℕ → OmegaOne`: ω-bounded,
   countably and sequentially compact, first countable, Hausdorff, not compact, not weakly
   locally compact, not Lindelöf, not separable; normal but not completely normal.
+- `TopologyByExample/Spaces/BabelCube.lean`: the Babel cube, the product of one copy of every
+  nonempty finite space, and the connected Babel cube, the product of the connected ones.
+  Companion files: `BabelCubeSelfSimilar.lean` (normal forms; `B ≃ₜ B^ℕ`, absorption of countable
+  products of finite spaces, open and compact open copies), `BabelCubeCantor.lean`
+  (`B ≃ₜ (ℕ → Bool) × C`, components), `BabelCubePeano.lean` (a continuous surjection from the
+  interval onto `C`), `BabelCubeUniversal.lean` (every second-countable space of size at most
+  `𝔠` embeds in `C`), `BabelCubeHomotopy.lean` (the fundamental group of a product; images of
+  local fundamental groups), `BabelCubeHomotopyGroups.lean` (`π_n` of `C` as the product of
+  those of its factors; the factor groups: every finitely presented group as `π₁`, every
+  connected finite order complex for `π_{n+1}`, each infinitely often) and
+  `BabelCubeProperties.lean` (coherent, Baire, not semiregular, not
+  extremally disconnected, no countable dispersion set; `C` arc connected and locally arc
+  connected).
 - `TopologyByExample/Spaces/BaireSpace.lean`: the Baire space `ℕ → ℕ`: second countable and
   metrizable (instances), not σ-compact, not weakly locally compact.
 - `TopologyByExample/Spaces/BellLadderBoundedSpace.lean`: the bounded part of Bell's ladder space
@@ -670,7 +833,9 @@ and have a non-Menger square.
   space and of its countable power with `OnePoint RationalSequence`: the first is normal, neither
   is completely or perfectly normal, and the second is normal iff the power is; and the sum
   `FR₁ ⊕ ℕ` of the first `ω₁` levels with the discrete naturals: normal, first countable,
-  separable, not Lindelöf and not countably compact in ZFC.
+  separable, not Lindelöf and not countably compact in ZFC. It also shows that the
+  Franklin–Rajagopalan space is neither paracompact nor Lindelöf and that the initial space is
+  not paracompact.
 - `TopologyByExample/Spaces/FranklinRajagopalanPowerNormal.lean`: the countable power
   `ℕ → FranklinRajagopalan` is normal in ZFC (`FranklinRajagopalanPower.instNormalSpace`), and so
   is its sum with `OnePoint RationalSequence`: disjoint closed sets have disjoint closures in the
@@ -740,6 +905,68 @@ and have a non-Menger square.
 - `TopologyByExample/Spaces/IndiscreteSums.lean`: the sums of a point and of two copies of the
   two-point indiscrete space.
 - `TopologyByExample/Spaces/InterlockingInterval.lean`: the interlocking interval topology.
+- `TopologyByExample/Spaces/BinaryPrefix.lean` gives the upper set topology on finite binary words.
+- `TopologyByExample/CountableSpaces.lean` collects the constructions and criteria for the countable T₀ study in one import.
+- `TopologyByExample/Spaces/RootedFork.lean` and `SharedUltrafilter.lean` give countable semiregular examples with shared isolated points.
+- `TopologyByExample/Theorems/FiniteLocalCover.lean` gives a paracompactness criterion for Lindelöf spaces using finite covers of neighbourhood closures.
+- `TopologyByExample/Spaces/SelectorLadder.lean` constructs a countable scattered Fréchet–Urysohn space with connected neighbourhoods but no path to its tip.
+- `TopologyByExample/Spaces/CofiniteSpokes.lean` constructs a coherent T₁ space with compact open neighbourhoods and a point with no compact closed neighbourhood.
+- `TopologyByExample/Spaces/KirchPrivateTree.lean` gives a coherent product using the Kirch space.
+- `TopologyByExample/Spaces/UltrafilterBlockTree.lean` uses a free ultrafilter in place of the cofinite filter on each block.
+- `TopologyByExample/Spaces/CompactChainFan.lean` with `CompactChainFanConnected`, `CompactChainFanCover` and `CompactChainFanLimits` studies fans of chains. `CompactChainFanCofinite` and `CompactChainFanRational` give two choices of block.
+- `TopologyByExample/Spaces/DyadicBouquet.lean` joins countably many dyadic trees with a common neighbourhood condition.
+- `TopologyByExample/Spaces/CompactLeafLimit.lean` adds a limit at infinity to the rational duplicate.
+- `TopologyByExample/Theorems/DispersionCompact.lean` proves focal point criteria for countable biconnected spaces.
+- `TopologyByExample/Theorems/DoubleLayer.lean`, `DoubleLayerCompact` and `DoubleLayerRegular` provide the two-sheet construction used in `DoubleLower`.
+- `TopologyByExample/Spaces/ShrinkingTreeWedge.lean` adds a convergent sequence to a union of trees of ultrafilter blocks.
+- `TopologyByExample/Spaces/ParityTree.lean` defines the parity tree. `ParityTreeBasis`, `ParityTreeLocal`, `ParityTreeLimits`, `ParityPath` and `ParityTreePoints` prove the neighbourhood, compactness, connectedness, coherence and path results.
+- `TopologyByExample/Spaces/RayTip.lean` adjoins a limit to the isolated vertices of a Khalimsky ray.
+- `TopologyByExample/Spaces/GolombFanCells.lean` and `GolombFan.lean` build a fan over the Golomb plane.
+- `TopologyByExample/Theorems/LeafLimit.lean` gives a topology with a limit of private leaves.
+- `TopologyByExample/Theorems/FiniteLowerCovers.lean` treats point-finite refinements, countable bases and the closed singleton embedding.
+- `TopologyByExample/Theorems/SequentialLower.lean` proves sequentiality of products with a countable locally compact sequential factor and of finite lower hyperspaces.
+- `TopologyByExample/Spaces/MarkedRationals.lean` studies compact sets and convergence at a dispersion point.
+- `TopologyByExample/Theorems/OnePointIsolated.lean` characterises isolated points in a one-point compactification.
+- `TopologyByExample/Spaces/PuncturedRows.lean` constructs two spaces with dispersion points and compact neighbourhoods.
+- `TopologyByExample/Theorems/UpperVietorisFiniteBasis.lean`, `UpperVietorisFiniteCompact.lean` and `UpperVietorisFiniteLocal.lean` treat the upper topology on nonempty finite sets.
+- `TopologyByExample/Theorems/FiniteLower.lean` and `PrivateLimits.lean` give the lower construction and a criterion used in `Spaces/PrivateFiniteLower.lean`.
+- `TopologyByExample/Theorems/KCAlexandrovProduct.lean` proves coherence for products of KC spaces with coherent Alexandrov spaces.
+- `TopologyByExample/Spaces/DispersionWedges.lean` studies dispersion points and regular open neighbourhoods in two wedges.
+- `TopologyByExample/Spaces/BranchTip.lean` studies the tree with a generic tip. Its private extension and convergence properties are treated in `BranchTipCoherence` and `BranchTipMore`.
+- `TopologyByExample/Spaces/SplitSpokes.lean` studies row and colour limits of isolated points.
+- `TopologyByExample/Theorems/PrivateKC.lean` treats compact sets in private extensions over KC spaces.
+- `TopologyByExample/Theorems/CoherentAlexandrovProduct.lean` studies products via ultrafilter limits.
+- `TopologyByExample/Theorems/CompactLeaves.lean` and `SequentialOnePoint.lean` give semiregularity and sequentiality criteria for one-point compactifications.
+- `TopologyByExample/Theorems/SemiregularBaire.lean` proves density of isolated points for countable weakly locally compact semiregular T₁ spaces.
+- `TopologyByExample/Spaces/UpperFaces.lean` studies the upper topology on nonempty finite subsets of the natural numbers.
+- `TopologyByExample/Theorems/ExtremalCover.lean` gives a local path criterion for scattered extremally disconnected spaces.
+- `TopologyByExample/Theorems/FiniteSupportLocal.lean` studies neighbourhoods of vertices in the finite support extension.
+- `TopologyByExample/Spaces/CofiniteTree.lean` defines the tree of cofinite blocks. Its topology, compact sets, sequences and covering properties are treated in `CofiniteTreeBasis`, `CofiniteTreeCompact`, `CofiniteTreeSequences` and `CofiniteTreeCovers`. The module `ConeTree` studies the coarser topology based on full cones.
+- `TopologyByExample/Spaces/DyadicTree.lean` defines the dyadic trees of integer lines. The modules `DyadicDispersion`, `DyadicRefinement`, `DyadicCover` and `DyadicRegular` treat their dispersion point, paracompactness and semiregularity. The modules `DyadicCompact`, `DyadicSequences`, `DyadicCofinite` and `DyadicDiagonal` study compact sets and sequences for the ultrafilter and cofinite cases.
+- `TopologyByExample/Theorems/CompactComponents.lean` proves compactness of components in countable normal metacompact spaces.
+- `TopologyByExample/Spaces/DescendingComb.lean` gives a semiregular completely normal descending chain with private leaves.
+- `TopologyByExample/Spaces/ThickFan.lean`, `ThickLimits.lean` and `ThickSpines.lean` study pseudocompact fans with a filter on the row limits.
+- `TopologyByExample/Spaces/BranchPair.lean`, `BranchCover.lean` and `BranchFacts.lean` give a non-Hausdorff Fréchet–Urysohn space with KC square.
+- `TopologyByExample/Spaces/FanCover.lean` studies compact sets, covers and sequences in the Khalimsky fan.
+- `TopologyByExample/Spaces/SharedUnbounded.lean` constructs an unbounded continuous function on the shared ultrafilter space.
+- `TopologyByExample/Theorems/CofiniteRow.lean` adds a common convergent sequence to a space.
+- `TopologyByExample/Theorems/RightAttachment.lean` adds rational shadows and a tip, with transfers in `RightCompact`, `RightDispersion`, `RightRegular`, `RightSequence` and `RightSize`.
+- `TopologyByExample/Theorems/FiniteLeafExtension.lean` attaches a sequence to each point, with transfers in `FiniteLeafCovers` and `FiniteLeafSequences`.
+- `TopologyByExample/Theorems/PrivateExtension.lean` adjoins two isolated leaves over each point. The modules `PrivateConvergence`, `PrivatePaths`, `PrivateCovers`, `PrivateSeparation` and `PrivateCoherence` treat its transfer properties.
+- `TopologyByExample/Theorems/PrivateStar.lean` adds a root to the private extension, with properties in `StarBasic`, `StarCovers`, `StarCoherent` and `StarTransfers`.
+- `TopologyByExample/Theorems/OpenExtensionRegular.lean` characterises semiregularity of an open extension. `MoreCoherentProducts.lean` treats coherence in products, and `AlexandrovSequences.lean` treats sequentiality and the Fréchet–Urysohn property of products with an Alexandrov factor.
+- `TopologyByExample/Theorems/CoherentSeparation.lean` proves Hausdorff separation for countable coherent semiregular locally compact T₁ spaces.
+- `TopologyByExample/Theorems/ScatteredLocalPaths.lean` proves that local connectedness in a first-countable scattered space implies local path connectedness.
+- `TopologyByExample/Theorems/WedgeRegular.lean` and `WedgeNonregular.lean` treat isolated points and regular open sets in closed-point wedges.
+- `TopologyByExample/Theorems/SharedExtension.lean` defines the shared extension, with transfers in `SharedBase`, `SharedCompact`, `SharedNoncoherent`, `SharedLimits` and `SharedSequences`.
+- `TopologyByExample/Theorems/SupportLocal.lean`, `SupportMore` and `SupportTrace` treat local properties, sequences and compact subsets of finite support extensions.
+- `TopologyByExample/Spaces/BranchMAD.lean` constructs a countable sequential Noetherian T₁ space failing Fréchet–Urysohn, using the tree lemma in `TopologyByExample/Theorems/PrefixEscape.lean`.
+- `TopologyByExample/Spaces/UltrafilterFaces.lean` separates local connectedness from local path connectedness on a countable semiregular scattered space.
+- `TopologyByExample/Spaces/CountableSupports.lean` gives separation and size results for finite support extensions.
+- `TopologyByExample/Theorems/CountableKernels.lean` constructs closed discrete kernels in countable submetacompact T₀ spaces.
+- `TopologyByExample/Theorems/NormalLocalBase.lean` gives principal neighbourhoods and countable local bases under complete normality.
+- `TopologyByExample/Theorems/CountableCompactScattered.lean` proves scatteredness for countable totally disconnected spaces with compact neighbourhoods.
+- `TopologyByExample/Theorems/LocalExtremal.lean` and `PseudoExtremal.lean` give two criteria for local connectedness of extremally disconnected spaces.
 - `TopologyByExample/Spaces/KhalimskyLine.lean`: the Khalimsky (digital) line.
 - `TopologyByExample/Spaces/LongRay.lean`, `TopologyByExample/Spaces/LongLine.lean`: the long ray,
   the open long ray, the closed long ray (`OnePoint LongRay`) and the long line.
@@ -791,6 +1018,20 @@ and have a non-Menger square.
     disc topology. `DeletedDiscs.lean` (discs with part of a horizontal diameter deleted),
     `DeletedDiameter.lean`, `DeletedRadius.lean`: the deleted diameter and deleted radius
     topologies. `HalfDisc.lean`: the half-disc topology. `RadialPlane.lean`: the radial plane.
+  - `RadialLayers.lean` embeds a zero-dimensional space in a countable-dimensional pseudoradial
+    extension and applies the construction to the Stone–Čech compactification of the naturals.
+    `OrdinalLayers.lean` uses ordinal intervals in the layers to obtain compact generation too.
+    `UpperChain/OrdinalLayers.lean` removes isolated points by placing a Scott chain above them.
+    `OrderedTags.lean` makes a space rigid with two discrete layers.
+    `UpperChain/Tagged.lean` uses this construction below the chain for the compact-open group.
+    `OrdinalTree/` separates the intervals by parent and uses clopen tests to obtain coherence.
+    `UpperChain/Forest.lean` puts this extension below a Scott chain.
+    `IncidenceTags.lean` uses finite incidences to preserve coherence while making the space rigid.
+    `UpperChain/TaggedForest.lean` combines this with the compact-open group construction.
+  - `SeparableExtension/` forces continuous real functions to be constant while preserving
+    singular homology and fundamental groups. `PseudoRay.lean` applies this to the Higman ray.
+  - `DyadicTelescope/` embeds the telescope of a degree-two map on the five-sphere in
+    Euclidean space. Compact supports detect the strict growth of integral homology.
   - `RealExtensions.lean`: extensions of the real line (indiscrete, pointed and discrete, by the
     rationals or the irrationals) and the rational extension of the plane.
     `CountableComplementExtension.lean`, `DeletedSequenceOfIntervals.lean`,
@@ -831,6 +1072,13 @@ and have a non-Menger square.
   connectedness; transfers along maps; preirreducible ⇒ locally connected; densely ordered
   conditionally complete orders are locally connected, well orders totally separated; connected
   (path connected) linearly orderable spaces are locally connected (locally path connected).
+- The [crossing theorems](TopologyByExample/Theorems/Crossing/) include a compact lift lemma
+  in ZFC. Under OCA, a locally connected perfectly normal compact Hausdorff space is locally
+  path connected iff any two nonempty open subsets of a connected open set can be met by
+  one connected second-countable subspace of that set. This criterion also holds in
+  each open subspace. Under OCA and MA(ℵ₁), a continuous map to a metrizable space
+  suffices for local path connectedness if no fibre contains an uncountable family of
+  pairwise disjoint nondegenerate subcontinua.
 - `TopologyByExample/Theorems/CofiniteTopology.lean`: the cofinite topology on any type: maps with
   closed fibres into it are continuous; with at least continuum many points it is path connected
   and locally path connected; it is sequentially compact; on an infinite type separable and not
@@ -1299,6 +1547,12 @@ arc connectedness of indiscrete locally arc-connected spaces.
   simplified Arens square and compact-complement real line.
 - `TopologyByExample/Theorems/SquareConeArcs.lean` and `SineCurveArcs.lean`:
   global arcs in the two squares, extended sine curve and Warsaw circle.
+- `TopologyByExample/Theorems/CwManifold.lean` supplies a fixed-dimensional
+  manifold structure for compact homogeneous CW complexes. The companion
+  modules ending in `Classes` and `Orientation` prove top homology nonvanishing
+  modulo two and, when first integral homology vanishes, over every field.
+  `CwManifoldMonodromy` supplies the section theorem for abelian coverings.
+  `CwManifoldAcyclic` and `CwManifoldRational` give the acyclicity obstructions.
 - `TopologyByExample/Theorems/CountableRemainderMetacompact.lean`,
   `DeletedRadiusMetacompact.lean` and `DeletedDiameterMetacompact.lean`: point-finite
   refinements with countable or closed discrete remainders in modified planes.
@@ -1308,8 +1562,18 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/UltrafilterCardinalities.lean` and
   `FanCardinality.lean`: exact cardinalities of ultrafilter spaces and the
   punctured Knaster–Kuratowski fan.
+- `TopologyByExample/Theorems/GraphApproxLimit.lean` and
+  `GraphApproxTransfer.lean` give uniform approximation through late
+  stages of inverse sequences and transfer fibre bounds to the limit.
+  The companion modules culminating in `GraphApproxParity.lean` and
+  `GraphApproxCollision.lean` pass from open star covers to marked walks,
+  recover vertex marks and bound the fibres of maps from a four-od into a triod.
 - `TopologyByExample/Theorems/TowerCardinalityCases.lean`: tower-sized spaces
   and conditional comparisons with the continuum.
+- `TopologyByExample/Theorems/MarkovFree.lean` and its companions
+  `MarkovFreeSeparation.lean` and `MarkovFreeGenerators.lean` prove the Markov
+  universal properties on Tychonoff spaces, with closed generator embeddings
+  and compact word stages for compact spaces.
 - `TopologyByExample/Theorems/ManyOriginsCardinality.lean`: the line with
   a power set of real numbers indexing its origins.
 
@@ -1356,6 +1620,66 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/CWSubmetrizable.lean`: every CW-complex is
   submetrizable, by a continuous injection into a normed space built by recursion
   on the dimension of the cells.
+- Compact connected CW-complexes: general results.
+  - `TopologyByExample/Theorems/OrderRealizationCW.lean`: the geometric realization of a finite
+    poset (`McCord.Realization`) is a finite CW-complex, one cell per chain.
+  - `TopologyByExample/Theorems/OrderRealizationOrbits.lean`: such a realization has finitely
+    many homeomorphism orbits, each point reached from one of finitely many representatives by
+    an isotopy starting at the identity.
+  - `TopologyByExample/Theorems/CWSphereGadgets.lean`: finite isotopy representatives,
+    stabilizer orbits of products `B × M`, homology of products with spheres, and the profile
+    of a space homotopy equivalent to a product.
+  - `TopologyByExample/Theorems/CWAcyclicProducts.lean`: Mayer–Vietoris in degree one, the
+    homology of `ℂP² × B` for acyclic `B`, the fixed-point property of `ℂP² × B` for rationally
+    acyclic compact CW-complexes `B` (Lefschetz number `1 + d + d²`), and motions of `ℂP²`.
+  - `TopologyByExample/Theorems/RationalProducts.lean`: rational acyclicity from Mayer–Vietoris
+    covers; `ℝP² × Y` and `ΣX × Y` are rationally acyclic for rationally acyclic `Y`.
+  - `TopologyByExample/Theorems/HSpaceTransfer.lean`: retractions onto a point, transfer of an
+    H-space structure without homogeneity, and Euclidean charts at every point of `ΣℝP²`.
+  - `TopologyByExample/Theorems/WedgeHomology.lean`: fundamental groups of retracts,
+    Mayer–Vietoris for one-point unions (`WedgeAt`), arcs and stabilizer orbits at the joining
+    point, torsion-free homology of a wedge, and the compact CW-complex `(K ∨ K) ∨ ΣℝP²`.
+- Compact connected CW-complexes: spaces built from mapping cylinders, attached arcs and
+  products with spheres over the bases above.
+  - `TopologyByExample/Spaces/CWGadgetVariants.lean`: free motions of spheres and groups, and
+    these constructions on ten products of graphs, surfaces, projective spaces and spheres.
+  - `TopologyByExample/Spaces/CWComplexPlaneWitnesses.lean`: `ℂP²` with an attached arc and with
+    an oscillating cylinder; the fixed-point property of the oscillating cylinder.
+  - `TopologyByExample/Spaces/IcosahedralComplexCW.lean`: the acyclic binary icosahedral
+    2-complex `K` and `K ∨ K` as compact CW-complexes, and the oscillating cylinder attached
+    to the prisms `I × K` and `I × (K ∨ K)`.
+  - `TopologyByExample/Spaces/IcosahedralSphereGadgets.lean`: `K × Sᵐ` and `(K ∨ K) × Sᵐ`.
+  - `TopologyByExample/Spaces/SuspensionSphereGadgets.lean`: `ΣℝP² × S²`, `ΣℝP² × S³`,
+    `S¹ × ΣℝP² × S²`, figure-eight `× ΣℝP² × S²` and `ℝP² × K × Sᵐ`.
+  - `TopologyByExample/Spaces/AcyclicProductGadgets.lean`: `K × ℂP²`, `(K ∨ K) × ℂP²`,
+    `ℝP² × ℂP²`, `ΣℝP² × ℂP²` and `K × ΣℝP² × Sᵐ`.
+  - `TopologyByExample/Spaces/ProjectiveWedgeGadgets.lean` and `ProjectiveWedgeStick.lean`:
+    `ℝP² ∨ ℝP²`.
+  - `TopologyByExample/Spaces/RationalProductGadgets.lean`: `K × ℝP² × ℂP²` and
+    `K × ΣℝP² × ℂP²`.
+  - `TopologyByExample/Spaces/HigmanRealization.lean` transfers the homology and fundamental
+    group of the 84-point acyclic order to its realisation. `CWProductAttachments.lean`
+    treats arcs, prisms and single or paired oscillating cylinders. `HigmanProducts.lean`
+    applies these constructions to nine products with the Higman and icosahedral complexes.
+  - `TopologyByExample/Spaces/MoreCWSticks.lean` attaches arcs to `K × S¹` and products of
+    `K ∨ K` with projective planes, suspensions and spheres.
+  - `TopologyByExample/Spaces/AbelianOrderBases.lean` and `TorsionOrderBases.lean` give
+    four complexes of Euler characteristic one with infinite fundamental groups.
+    `InfiniteSphereProducts.lean` modifies their products with the two-sphere.
+  - `TopologyByExample/Spaces/OrderOctahedron.lean`, `HigmanCocycle.lean` and
+    `HigmanObstruction.lean` detect a lifted sphere in the universal cover of the
+    84-vertex complex. `HigmanCylinder.lean` adds a prism and an oscillating cylinder.
+  - The four-block construction in `TopologyByExample/Spaces/HigmanAspherical.lean`
+    gives the aspherical 161-point model. `HigmanDismantling.lean` reduces the
+    homology calculation to a 97-point core. `HigmanAsphericalRealization.lean` and
+    `HigmanAsphericalCylinder.lean` realise the last two acyclic CW profiles.
+  - `TopologyByExample/Spaces/KleinOrder.lean` and `KleinCircleOrder.lean` construct
+    an aspherical complex with torsion in homology and Euler characteristic −1.
+    `ThetaTwins.lean` and `KleinTheta.lean` use a theta graph symmetry on its product.
+  - `TopologyByExample/Spaces/HSpaceTransferGadgets.lean`: `ΣℝP² × S³` and `S¹ × ΣℝP² × S²`.
+  - `TopologyByExample/Spaces/SuspendedWedgeGadgets.lean`: `(K ∨ K) ∨ ΣℝP²`, alone and times
+    `ℂP²`, `S²` and `S³`.
+  - `TopologyByExample/Spaces/CircleWedgeGadgets.lean`: `S¹ ∨ K` and `(S¹ ∨ K) × S³`.
 
 - `TopologyByExample/Theorems/DispersionT0.lean`: a space with a dispersion
   point that is not T₀ is indiscrete.
@@ -1429,6 +1753,162 @@ arc connectedness of indiscrete locally arc-connected spaces.
 ## Maximal almost-disjoint families and Ψ-spaces
 
 `Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.
+
+## Products of Menger spaces
+
+`Theorems/MillerProductPrinciples` states three combinatorial hypotheses.
+Reaping and grouping give a family of at most ℵ₁ pointwise bounds for
+natural-valued sequences with open sublevel sets in each coordinate.
+`Theorems/MillerProduct` combines this with simultaneous approximation
+to prove that products of second countable regular Menger spaces are
+Menger. The applications in `MillerConsequences`, `MillerConsequencesBorel`
+and `MillerConsequencesFree` cover finite products, countable unions for
+Borel ω-selection and transfer across free topological groups.
+
+`Theorems/CountableCoversSize` gives three selection results below the
+dominating number for countable covers with arbitrary member predicates.
+
+The `Theorems/LuzinPair` modules construct two subsets of the integer
+sequences with full sumset under CH. Each increasing tuple from either
+sequence eventually belongs to any prescribed residual set. The
+`LuzinBorel` modules turn this property into single selection for
+countable Borel ω-covers. `LuzinSumObstruction` transfers the pair to
+the real line and shows that the union fails even finite selection
+from γ-covers to ω-covers. Under Menger productivity,
+`MillerConsequencesGamma` gives countable additivity of this selection
+principle for subspaces of separable metrizable spaces.
+
+## Proper forcing and the Laver model
+
+`Forcing/Proper/CountableCover` proves countable covering for proper forcing.
+Every countable subset of a ground-model set in the extension is covered by
+a countable set in the ground model. `Examples/LaverCountable` applies this
+at each stage of the Laver iteration. The catching lemma in
+`Examples/LaverModel` captures a family of at most ℵ₁ reals as a set in an
+intermediate extension. `Proper/LaverDecision`, `Proper/LaverPureFusion`
+and `Proper/LaverSlalomSequence` give pure decision, simultaneous pruning
+at all nodes and localization of sequences of finite choices for one step
+of Laver forcing.
+
+`Forcing/Laver/TailLocalization` proves the Laver property relative to
+any intermediate stage of the countable support iteration. For a real
+of the final extension and a bound in the earlier extension, an earlier
+sequence of finite sets captures every value below or equal to its bound.
+One real in the original ground model bounds the sizes of these sets.
+The proof combines fusion on countably many coordinates with a finite
+list of possibilities at each protected level. `TreeIteration/Prefix` keeps these
+possibilities available densely below the earlier restriction, and
+`TreeIteration/Extract` makes the sequence of choices in that extension.
+
+In `Forcing/Laver/SparseAgreement` the next Laver real after a family
+has been captured witnesses sparse agreement. The proof combines
+localization with avoidance of finite lists at a single Laver step.
+`Theorems/BorelSequencesEquiv` identifies the nested partition formulation
+with Borel’s conjecture for sets of reals. The `BorelIn` modules in
+`Forcing/Bridge` express this formulation in set theory. The resulting
+certificates in `Axioms/Independence` are `sparseAgreementConsistent` and
+`borelConjectureConsistent`.
+
+`Theorems/BorelWords` transfers the countability conclusion to the
+prefix metric on sequences over any countable alphabet. The applications
+to integer sequences and to ordinal-length Rothberger games are in
+`OpenProblems/Resolved/BorelFurther` and `BorelSpectrum`.
+
+## Fusion in countable support iterations
+
+`Forcing/TreeIteration/Basic` gives a common interface for the Laver and
+Miller iterations. At each coordinate we need fusion, a uniform test of
+the fusion order and a finite bound on the number of colours needed to
+refine a predense antichain. The instances in `Laver` and `Miller` are
+local, so that the two iterations can be used in the same library.
+
+`Fusion` assembles the coordinatewise lower bounds, `Local` preserves
+a finite set of coordinates while reducing the possible decisions and
+`Prefix` handles requirements over an initial segment. `MixRange`
+allows an arbitrary antichain of prefixes provided only countably
+many distinct continuations are needed. `Schedule` meets a sequence
+of requirements while eventually protecting every active coordinate.
+
+## Miller forcing
+
+`Forcing/Miller/Tree` defines Miller trees on finite sequences of natural
+numbers. The fusion orders in `Le` retain the first split above each
+bounded prefix and finitely many of its children. `Fusion`, `Antichain`
+and `Proper` prove Axiom A and properness. `Real` constructs the generic
+branch and proves that no function in the ground model eventually bounds
+it. `Narrow` gives a finite bound on colours compatible with a refinement
+at a fixed fusion level.
+
+`Spec` defines the countable support iteration of length ω₂.
+`ChainCondition` proves the ℵ₂ chain condition over CH. The general
+argument in `Forcing/Iteration/CH` and its application in
+`Forcing/Miller/CH` give CH in every strictly earlier extension.
+
+The `Forcing/PPoint` modules construct a P-point under CH and prove
+preservation at limits of countable support iterations. The argument
+uses `Iteration/Mix` to mix countably many possible continuations
+along an antichain of initial conditions. `Iteration/Succ` identifies
+the extension at a successor stage with the two successive extensions.
+
+`Miller/PPoint` proves preservation at one Miller step. Thus the
+ultrafilter generated by a ground-model P-point survives the entire
+iteration. In particular `Miller/IterationReaping` supplies a reaping
+family of size at most ℵ₁ in the final extension.
+
+The `Miller/Reflect` modules find initial stages closed under given
+families of tests. `Grouping` uses the strict record values of the next
+generic branch. For `Approximation`, use `StagePredictor` to approximate
+a final real by a sequence in the earlier extension. The fusion proof
+is in `Step` and `Schedule`, with the interpretation of the names in
+`ApproximationSound` and `Read`.
+
+`Miller/Model` puts all three principles in a single extension. It
+also gives 𝔟 = ℵ₁ < 𝔡 and rules out CH and MA(ℵ₁) there.
+`Forcing/Bridge/MillerPrinciplesSentence` gives their joint first-order
+sentence. `Axioms/Independence/MillerPrinciples` proves its independence
+using a model of CH for the negative side. The topological applications
+use implications from the certified hypotheses. Four pairs of such
+implications are in `OpenProblems/Resolved/MillerSolutionsSplit`.
+
+## The Laver model and convergent sets
+
+`Theorems/HittingPrinciples` states the two assumptions used in
+`Theorems/AlphaHitting`. An ω-hitting subfamily of size at most ℵ₁
+and a bound on its cutoff functions suffice to amalgamate the original
+rows. Passing to their countable union with the limit point makes
+the result independent of the size of the space.
+
+In `Forcing/LaverHitting`, `Reflect` finds an earlier stage at which
+a trace of the given family is already ω-hitting. The single-step proof
+in `Master` combines pure decisions with fusion on supported trees.
+`Successor` passes the tests to the quotient at the last coordinate.
+`Limit` mixes the extensions for countably many labels and takes the
+union of the resulting coherent prefixes. The comparison at a coordinate
+uses `Forcing/PPoint/LimitFollow` and `LimitCompare`. The extension theorem
+then gives preservation of ω-hitting families from each initial stage.
+`Model` combines reflection and preservation with the calculation of
+the bounding number in the same extension.
+
+`Forcing/Bridge/LaverPrinciplesSentence` gives the joint sentence and
+`Axioms/Independence/LaverPrinciples` certifies both it and its negation.
+`OpenProblems/Resolved/AlphaImplicationsLaver` combines these results
+with the CH counterexample for the two universal implications.
+
+## Symmetries of Cohen names
+
+`Forcing/CohenSymmetry/` develops nice names for subsets of countable
+ground sets. `Forces.lean` transports forced membership by partial
+renamings. `Delta.lean` proves the countable Δ-system theorem inside
+a transitive model of CH. `Principle.lean` uses common supports and
+identical patterns of conditions to select independent rows in a
+Cohen extension for any countable ground set of columns.
+
+`Forcing/CohenSymmetry/Model.lean` establishes the two-column principle
+and the coding of tagged subsets in the extension adding ℵ₂ Cohen reals
+to a countable transitive model of GCH. `Axioms/Independence/CohenTwoColumns.lean`
+combines its first-order sentence and faithfulness proof with this model.
+The conditional topological application is `CompactHausdorff.Cohen.containsBetaNat`
+in `Theorems/Consolidated/GeneralLayer025.lean`.
 
 ## The Stone–Čech remainder
 
@@ -1518,13 +1998,9 @@ These bounds do not enumerate the full Boolean cube.
 candidate families. Its soundness theorem distinguishes a missing listed
 witness from a mathematical nonexistence result.
 
-`Slices/ConnectednessSeparationCovering/{CandidateCoverage,AllWitnessRows,
-StudyClassification}.lean` contains the generated exact 28-property cover,
-454 unconditional examples and sound classification with bounds [454, 1,077].
-The companion manifest reproduces the sources and selected recipes with their
-explicit import plan. The generated SliceCheck binds them to current properties
-and carriers and proves 30 additional conditional conjunctions. The study is
-published as incomplete: 593 candidates have no resolution recorded here.
+[Sparse studies](../docs/agents/sparse-studies.md) use external SAT projection and
+recipe replay. `StudyCertificates/` contains the compact Hausdorff construction
+lemmas with explicit premises.
 
 `Theorems/PointAttachment.lean` attaches an open point specializing to a specified
 point, with a continuous retraction to the original space. It preserves
@@ -1862,6 +2338,18 @@ and `ArclessDecomposableProperties.lean` construct the actual recursive
 inverse limit and its complete profile, including hereditary decomposability
 and singleton path components. No planar identification is asserted.
 
+`Spaces/ArclessPol.lean` resolves a fan over Pol’s compactum to obtain a connected
+compact metrizable space with singleton path components which is weakly infinite-dimensional
+and fails countable dimension. `PolFan` and `PolLayers` supply the point-finite cover,
+`SineGate` and `SineGateConnected` the interval resolution, and `Theorems/ArclessLiftDimension`
+the dimension argument. `Spaces/PolPeano.lean` embeds any nonempty compact metrizable
+space in a Peano continuum by extending a surjection from the Cantor set.
+`Spaces/PeanoPol.lean` applies this to Pol’s compactum and proves the dimension properties.
+
+`Spaces/BranchingPointed.lean` gives contractions fixing any chosen point of the complete
+rationally branching tree. `Spaces/BranchingStabilizers.lean` gives nonidentity
+homeomorphisms fixing such a point by permuting sibling subtrees.
+
 ### Order/cardinal bounds and van Douwen's space
 
 `Theorems/LocalCharacter.lean` constructs minimum-attaining neighbourhood bases.
@@ -1935,7 +2423,107 @@ it is a Dowker space. The separate alpha-one compactification refinement is
 not asserted by these modules.
 
 
+### Countability and bounded sets in free topological groups
+
+`Theorems/FreeCountability.lean` uses word maps and real characters to
+transfer countability, separability and countable networks. The modules
+`FreeBounded`, `FreeBoundedCategory` and `FreeBoundedCriteria` treat words
+as functionals on bounded continuous real functions. They give compact
+bounds and criteria for first countability, local compactness and Baire
+category. `FreeBoundedLength` identifies the norm with reduced length in
+the abelian case. On the free group this controls length after abelianisation.
+
 ### Cover selections and cardinal characteristics
+
+The covering games in Journal 71–74 use the two response sizes and
+four information rules of `Theorems/CoverGames.lean`.
+`FortissimoPowers`, `FortissimoLookups` and `FortissimoBounded` also
+allow arbitrary prescribed sets of visible innings. `TargetFamilies`
+gives the finite-to-single selection theorem for families of filters
+and the Markov criterion for families of subsets. `ChoquetCharacterization`
+uses an ordinal rank and induction on closed sets to construct
+strategies. `CompactFilterGame` detects compact filter members on
+$k$-Menger spaces. `PointwiseCountableType` applies this to neighbourhood
+filters, including those of $W$-spaces and Čech-complete spaces.
+
+`Theorems/OmegaLindelofPowers.lean` proves that a space is ω-Lindelöf exactly
+when every finite power is Lindelöf. `Theorems/CpTightness.lean` applies this
+criterion to countable tightness of spaces of continuous functions with
+pointwise convergence. The forward transfer allows any metrizable target.
+The converse uses a nonconstant path in a T₁ target and complete regularity
+of the domain. `Theorems/CpOrdinalRestriction.lean` uses the real case to
+distinguish the pointwise function spaces on the open and closed ordinal
+intervals at ω₁, despite the continuous bijection given by restriction.
+
+The clopen image in `Theorems/CpClopen.lean` identifies points on which
+every clopen indicator agrees. `CpClopenDensity`, `CpClopenCountability`,
+`CpClopenSeparable` and `CpClopenConnected` give interpolation, countability
+and compactness tests, including the two constant Boolean functions on the
+interval. `CpSigmaCompact` uses Baire category in the uniform norm to test
+σ-compactness of real and interval-valued pointwise function spaces.
+
+`OmegaSelectionPowers` gives the Menger and Rothberger versions of the
+finite-power criterion. `FreeSelectionWords`, `FreeSelectionReflection`
+and `FreeSelection` apply them to both Markov free groups. The `CpFan`
+modules treat ordinary and strong countable fan tightness, including
+their behaviour under constructions, the α₄ criterion for Fréchet–Urysohn
+spaces and the compact cover application. `FreeCpSelection` identifies
+the two selection principles on the groups with the corresponding fan
+tightness properties of the space of continuous real functions.
+
+`MengerProduct`, `MengerProductReal` and `MengerProductSize` study
+productivity of Menger spaces under an explicit hypothesis. It suffices
+to test pairs of subsets of the real line. The resulting finite-power
+criterion gives countable unions of ω-Menger subspaces and Menger
+subgroups generated by large sets. `MillerOmegaSelection` encodes open
+covers by a closed relation to deduce ω-Menger selection for all
+ω-Lindelöf Menger spaces under the Miller principles.
+
+`Theorems/CpCountability.lean` and `CpSeparable.lean` treat countable
+networks, local bases, separability, and pullback along injections and
+quotient maps. `CpInterpolation.lean` prescribes values on a finite set.
+`CpTransfers.lean` applies this to category and also treats pointwise group
+operations, contractions and full products on discrete domains.
+`CpOrdinalLinear.lean` proves linearity of pullback and shows that extension
+to the terminal ordinal is discontinuous.
+
+`BorelSelectionDelta`, `BorelSelectionBalls`, `BorelSelectionImages` and
+`BorelSelection` give strong measure zero for metrizable images of
+δ-spaces and Rothberger spaces. Under Borel's conjecture the images
+are countable. `BorelAgreement` gives a sufficient condition on families
+in Baire space. `Forcing/Bridge/AgreementIn`, `AgreementInSyntax` and
+`AgreementInBridge` express this condition internally and verify its
+interpretation in the ambient universe.
+
+`Theorems/GammaSelection.lean` gives the indexed selection theorem used by
+`CpGamma.lean` in the Gerlits–Nagy characterisation. `GerlitsNagyDelta.lean`
+proves that the liminf property passes to continuous images and implies
+ω-Lindelöfness. It reduces the γ question to separable metrizable images
+using a countable family of continuous functions. For compact Hausdorff
+domains, `CpCompact.lean` characterises both sequentiality and the
+Fréchet–Urysohn property by scatteredness. The proof uses scattered images
+and countable joint evaluations in one direction, a dyadic system and the
+outer measure of the image of a cozero set in the other.
+
+`DeltaBlocks`, `DeltaTall`, `DeltaMatrix` and `DeltaReal` construct a δ-set
+of reals without the γ property under CH. The `DeltaPytkeev` modules give
+the Pytkeev property for pointwise convergence on a δ-space, the clopen
+criterion on zero-dimensional spaces, and the transfers for the Pytkeev
+property. `Spaces/DeltaSet.lean` supplies a named example and its real
+function space, which is Pytkeev and fails to be Fréchet–Urysohn.
+In the opposite direction, `PytkeevTests` and `PytkeevBorel` give strong
+measure zero for every real image of a domain with Pytkeev real function
+space. For Tychonoff domains, Borel’s conjecture then gives the
+Fréchet–Urysohn property of the function space.
+
+`Reznichenko`, `ReznichenkoBasic` and `ReznichenkoMaps` treat disjoint
+finite selections at closure points. `OmegaGroupable`, `GroupableSubcovers`,
+`SigmaCompactGroupable` and `ReznichenkoIndexed` treat groupings of open
+ω-covers. `CpReznichenko` transfers the grouping condition to pointwise
+convergence. The `ReznichenkoConverse` modules give the converse for
+functional shrinkings, a clopen characterisation on zero-dimensional
+T₁ domains, and a comparison with the Pytkeev property. `OmegaFiniteUnion`
+and `ReznichenkoUltrafilter` distinguish two conditions on finite blocks.
 
 `Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
 modules define family-based omega and gamma covers and single, finite and
@@ -2167,6 +2755,22 @@ perfectly normal, Hausdorff, scattered, non-zero-dimensional spaces (both totall
 non-totally-separated) under $\diamondsuit$. `Theorems/Miller*` and `Spaces/MillerBiconnectedSet`
 complete the CH construction of Miller's (1937) planar biconnected set without a dispersion point.
 
+`Theorems/MarkerTree`, `MarkerRigidity`, `MarkerPiece`, `MarkerSpace`, `MarkerDim`,
+`MarkerPieceDim`, `MarkerSpaceDim` and `MarkerSpaceFin` build rigid biconnected Polish spaces with a
+dispersion point: a railway tree in `ℓ¹` of marked pieces (complete Erdős space wedged with a
+bridge whose ends no clopen set splits) over a totally separated Polish base, its point at
+infinity `H Z`, and its double `H₂ Z`, whose homeomorphism group is abelian and uncountable; the
+dimension of the base passes to both. `Theorems/NormInfinityExtension` adds a point at infinity to
+an embedded space and transfers connectedness, a dispersion point, rigidity and commutativity of
+the homeomorphism group; `Theorems/PolishBaseEmbedding` embeds a Polish space in the unit ball of
+`ℓ^∞` with `G_δ` range; `Theorems/ZeroDimensionalUnions` collects transfers of zero-dimensional
+pieces for countable and doubled covers. `Spaces/MarkerRSW`, `MarkerNat`, `MarkerSum` and
+`MarkerCut` instantiate the base as the Rubin–Schori–Walsh–Pol space, `ℕ`, the sum of its
+finite-coordinate sections and its two-coordinate section. All eight spaces have the fixed-point
+property: `Theorems/ErdosInfinityBranches` shows that continuous copies of the complete Erdős
+dispersion space through a dispersion point, with dense union, force every self-map moving that
+point to be constant.
+
 `Theorems/CorkscrewDispersionTreeSeparation` extends `CorkscrewDispersionTree` to preserve `T₂`,
 `Urysohn`, and dispersion-point status over any totally disconnected base, instantiated in
 `Spaces/CorkscrewDispersionTreeTwoLimitRudin`, `Spaces/CorkscrewDispersionTreeNonUrysohn`,
@@ -2264,3 +2868,359 @@ remaining separable question.
   `not_normalSpace_box_omegaPlusOne` (the box product of `ω₁` copies of `ω + 1` is not normal) and,
   under `2 ^ ℵ₁ = 𝔠`, `not_normalSpace_sigma_box_omegaPlusOne` for its `Σ`-subproduct. The proof is
   a reorganisation of Lawrence's argument.
+
+## Lipham spaces: witnesses
+
+Nondegenerate `T₁` biconnected spaces without a dispersion point realising rows of the
+`lipham-spaces` study.
+
+- `TopologyByExample/Theorems/LiphamGeneral.lean`: the core intersection property and the
+  countable dispersion sets it gives, the failures implied by a failure of the Hausdorff axiom in
+  a `T₁` space, homogeneity criteria from points not separated by disjoint neighbourhoods, a Baire
+  criterion for spaces covered by open images of Baire spaces, and the failure of first
+  countability at every point of an uncountable power of `ℕ`.
+- `Theorems/HomogeneousDispersion.lean` and `Theorems/LiphamPerfectDispersion.lean`
+  prove countable dispersion under CH for separable homogeneous Lindelöf biconnected
+  T₁ spaces and for perfectly normal Lindelöf biconnected spaces that are separable
+  or first countable and T₁.
+- `Theorems/LiphamCdhDispersion.lean` uses point stabilisers to extend countable
+  dispersion under CH to separable CDH biconnected T₁ spaces.
+  `Theorems/LiphamCdhRegular.lean` proves regularity for first-countable
+  separable Hausdorff CDH spaces. `Theorems/LiphamSigmaCompact.lean` gives a
+  countability criterion for such spaces via compact covers.
+- `Theorems/LiphamBaire.lean` rules out the locally connected Baire case
+  below the first measurable cardinal.
+- `Theorems/LiphamCompactSymmetry.lean` constructs disjoint dense sets in
+  infinite compact and uncountable σ-compact homogeneous spaces, then applies
+  these results to locally connected biconnected spaces.
+  `Theorems/LiphamLindelofSymmetry.lean` extends the uncountable case to
+  homogeneous Lindelöf spaces under GCH.
+- `Theorems/LiphamPortProducts.lean` treats products of marked spaces with
+  totally disconnected labels, with each marked fibre collapsed separately.
+  A countable base at a mark forces countable compactness of the labels.
+- `Theorems/LiphamCategoryCones.lean`, `Theorems/LiphamCompactCone.lean` and
+  `Theorems/LiphamCompleteCone.lean` transfer Baire category, paracompactness
+  for compact fibres and complete metrizability through cone blow-ups.
+  `Spaces/LiphamRationalFibre.lean` supplies a second-countable nonregular fibre
+  and `Theorems/CountablePowerLocalMetrizable.lean` detects nonmetrizability
+  in every nonempty open set of a countable power.
+  `Spaces/LiphamRationalSheets.lean`, `Spaces/LiphamPolishCone.lean` and
+  `Spaces/LiphamCategoryModels.lean` give nonhomogeneous non-Baire and Polish
+  examples under coanalytic induction and supply the two models for these cones.
+- `TopologyByExample/Theorems/PortBouquetSeparation.lean` and `SharpBouquetSeparation.lean`: port
+  bouquets and product-collar bouquets are Hausdorff, regular or completely regular when the base
+  and the fibre are; over an infinite fibre the shared ports of a port bouquet are not first
+  countable.
+- `Theorems/CdhPairsStabilizers.lean` shows that each connected subset of the complement
+  of a finite set lies in a single orbit of its pointwise stabiliser in a separable
+  perfect T₁ countable dense homogeneous space. `Theorems/CdhPairs.lean` deduces
+  transitivity on ordered pairs of distinct points in the compact connected separable
+  and the connected locally connected Polish cases. `Theorems/CdhPairsComponents.lean`
+  extends swaps across open components and is also used in `LeafBundle029.lean`.
+- `TopologyByExample/Theorems/SeparableCdhOrbits.lean`: every homeomorphism orbit of a separable
+  countable dense homogeneous space is open, so a preconnected one is homogeneous. The
+  countable-tightness version in `TightCdhOrbits.lean` is now its corollary.
+- `TopologyByExample/Theorems/ConeBlowUp.lean`: the cone blow-up of a metric space at a point
+  with a separable fibre, generalising `MillerConeBlowUp.lean`, with the transfer and reflection
+  of separation, countability, covering, metrizability, Baire and homogeneity properties.
+- `TopologyByExample/Theorems/DoubleJonesLocal.lean`: the Jones argument localised at the upper end
+  of a deleted double Jones space.
+- `TopologyByExample/Theorems/IdempotentUltrafilter.lean`: a free idempotent ultrafilter on `ℤ`
+  contains every subgroup `nℤ`, `n ≠ 0`.
+- `TopologyByExample/Operators/SumReflection.lean`: a sum is not regular, completely regular, first
+  or second countable or Lindelöf when a summand is not, and a point of a summand with no
+  metrizable open neighbourhood has none in the sum.
+- `TopologyByExample/Spaces/LiphamFibres.lean`: facts about the library spaces used as fibres (the
+  Arens square, the deleted rational Bernstein–Niemytzki corkscrew, the Tychonoff corkscrew and
+  plank, the Sorgenfrey line, `ℕ ^ 𝔠`, the double arrow square, the rational sequence topology and
+  Pol's space, which is totally disconnected).
+- `TopologyByExample/Spaces/LiphamSharpSymmetry.lean` proves nonhomogeneity of sharp
+  bouquets and metrizability of sharp bridge bouquets over discrete spaces.
+- `TopologyByExample/Spaces/LiphamSharpWitnesses.lean`, `LiphamAmalgamWitnesses.lean`,
+  `LiphamPortWitnesses.lean`, `LiphamSeparationWitnesses.lean`,
+  `LiphamUniformPortWitnesses.lean` and `LiphamPolWitnesses.lean`: product-collar and port bouquets
+  over the metric bridge trees and the complete metric amalgam.
+- `TopologyByExample/Spaces/LiphamDoubledWitnesses.lean`: doubling a point of a Lipham space keeps
+  it a Lipham space; the planar Cantor tree set and the complete metric amalgam have countable
+  dispersion sets.
+- `TopologyByExample/Spaces/LiphamMultipliedWitnesses.lean`,
+  `LiphamRefinedWitnesses.lean` and `LiphamGluedWitnesses.lean`: a point replaced by many copies,
+  the topology refined at a point, and a point blown up into a fibre space, with their witnesses.
+- `TopologyByExample/Spaces/LiphamThinProductWitnesses.lean`: witnesses over the thin bridge
+  product over `σ(2 ^ ℝ)`.
+- `TopologyByExample/Spaces/LiphamConeWitnesses.lean`, `LiphamConeSums.lean`,
+  `LiphamConeFranklin.lean`, `LiphamConeDoubleArrow.lean` and `LiphamConeCorkscrew.lean`: cone
+  blow-ups of the planar Cantor tree set and the complete metric amalgam.
+- `TopologyByExample/Spaces/LiphamUltrafilter.lean`: copies of `ℤ` with the topology of a free
+  idempotent ultrafilter, indexed by `ℕ ⊕ ℝ` and glued along a sum ultrafilter; a homogeneous,
+  separable, locally connected Lipham space that is not countable dense homogeneous.
+
+## Homeomorphism groups: rigid slot sums, invariant summands and copies
+
+- `Theorems/MovingCutReal.lean` constructs a continuous real function from a moved cut point
+  when there are no isolated points and the homeomorphism group is abelian with finitely
+  many orbits. Strong connectedness forces every cut point to be fixed.
+  `Spaces/ReciprocalLine.lean` shows that without strong connectedness even a uniquely
+  homogeneous Hausdorff space can have every point a cut point.
+- `Spaces/RigidSlots.lean`: the sums `RigidSlots.Space m` of `m n` copies of the `2n`-th rigid
+  dendrite; every homeomorphism permutes the slots of each type, so `Homeo` is the product of the
+  symmetric groups (`eq_slotHomeo`); group properties, compact-open group, orbits, separability and
+  metrizability read off from `m`. `Spaces/RigidSlots/Family.lean`: the family's conditions and
+  member witnesses. `Spaces/RigidSlots/Compact.lean`: one-point compactifications, whose point at
+  infinity every homeomorphism fixes.
+- `Theorems/HomeomorphismGroupSums.lean`: a preconnected summand lacking a clopen-hereditary
+  property of the other summand is invariant under every homeomorphism of the sum, so the group
+  splits; `Theorems/HomeomorphismGroupSums/Records.lean` states the resulting transfers.
+- `Operators/CofinitePointHomeoTransfers.lean`: in the cofinite-point extension of an infinite
+  Hausdorff space without isolated points, the added point is fixed, so the homeomorphism groups
+  agree; `…/Records.lean` states the transfers.
+- `Operators/DiscreteProductTransfers.lean`: the homeomorphisms of `D × X` with `D` discrete and `X`
+  connected, decomposed into a permutation of `D` and slice homeomorphisms; `…/Records.lean` states
+  the transfers.
+- `Operators/DecoratedSuspensionCDH.lean`: decorated suspensions and two-pole extensions of nonempty
+  separable spaces are not countable dense homogeneous; their unconditional `Nonempty` instances.
+- `Theorems/HomeomorphismGroupNonHausdorff.lean`: a homogeneous, strongly locally homogeneous
+  non-Hausdorff space is bihomogeneous, strongly 2-homogeneous when connected, and lacks the fixed
+  point property when disconnected.
+- `Theorems/InfinitePermutation.lean`: a permutation of infinite order on an infinite type.
+- `Cardinals/FiniteProfileCopies.lean`: the finite cardinal profiles of two copies of the four-point
+  crown and of the open extension of a point.
+- `Theorems/CofiniteTopologyHomeomorphisms.lean`, `Spaces/FreeUltrafilterTopologyHomeomorphisms.lean`,
+  `Theorems/PuncturedPlaneHomeomorphisms.lean`: homeomorphism-group values of the cofinite topology,
+  the ultrafilter topology on `ℕ` and the integer-punctured plane.
+- `Spaces/RigidContinuumCube/Connected.lean`: the rigid continuum cube is connected (powers of
+  contractible spaces are contractible). `Spaces/RigidCubeQuotient/Nonempty.lean`: the large rigid
+  dyadic continuum is nonempty.
+
+## Hilbert cube Z-sets
+
+`Theorems/UnknotExtension.lean` extends homeomorphisms between Z-sets
+of the Hilbert cube. Its controlled version works in any prescribed
+neighbourhood of the identity and its relative version can fix a further
+disjoint Z-set. The proof combines coordinate approximations on faces
+with a complete metric controlling both homeomorphisms and their inverses.
+
+`UnknotMatch.lean` matches labelled families by a back-and-forth argument.
+`UnknotDenseFamily.lean` and `UnknotVanMill.lean` apply this to a countable
+family of disjoint cubes and its complement. `UnknotTraces.lean` shows that
+homeomorphisms preserve the traces of suitable complementary pieces up to
+permutation. `UnknotRigid.lean` uses their multiplicities to construct a
+dense connected rigid open subspace of the complement.
+
+## Polish spaces: rigid attachments, rigid sums and wedges
+
+- `Operators/DenseAttachment.lean` attaches pairs of identical rooted spaces at a dense
+  sequence. The transfer theorems cover fixed points, paths, local connectedness, cut points,
+  countable dispersion, punctiformity, rigidity and dimension.
+- `Theorems/EmbeddingHeredity.lean`: properties inherited along embeddings with clopen range
+  (compactness, local compactness, σ-compactness, local connectedness), along continuous
+  injections (total path disconnectedness, being punctiform, a countable dispersion set) and along
+  embeddings (embeddability in the real line); homeomorphic images of totally disconnected sets; a
+  retract of a contractible space is contractible.
+- `Theorems/DenseInjectiveSequence.lean`: a preconnected separable `T₁` space with at least two
+  points has an injective sequence with dense range; separable metrizable spaces are second
+  countable.
+- `Theorems/PreconnectedCover.lean`: a space covered by `m` disjoint nonempty open sets and by `n`
+  preconnected sets has `m ≤ n` (moved out of `Spaces/RigidDendrite.lean`, whose copy in
+  `Spaces/RigidAttachments.lean` is gone).
+- `Theorems/CoveringDimCountableSum.lean`: the countable closed sum theorem for covering dimension
+  in normal spaces, with the swelling lemmas it uses.
+- `Operators/SumPreconnected.lean`: a preconnected sum has a summand with at most one point.
+- `Theorems/SumRigidSeparation.lean`: a sum of rigid spaces is rigid when a preconnected summand
+  has no clopen copy in the other; the seventeen separations by clopen-hereditary properties.
+- `Operators/RigidAttachmentGeneral.lean`, `RigidAttachmentOp.lean`, `RigidAttachmentDimension.lean`
+  and `RigidAttachmentDispersion.lean`: the rigid-attachment operator `RigidAttachmentOp`
+  (rigid-dendrite subtrees attached along a dense injective sequence) and its transfer theorems.
+- `Operators/PuncturedRigidAttachment.lean`, `…Dense.lean`, `…Rigid.lean`, `…Dim.lean` and
+  `…Op.lean`: the punctured rigid attachment `PuncturedRigidAttachmentOp` (the free ends of the
+  attached edges removed) and its transfer theorems.
+- `Operators/WedgeAtHomeomorph.lean`: homeomorphisms of a summand fixing the basepoint extend to
+  the wedge. `Operators/WedgeRigidity.lean`: closed-point wedges with a summand that has a
+  dispersion point, is homogeneous, or is strongly locally homogeneous are not rigid.
+- `Theorems/ProductNonGroup.lean`: if the product of a preconnected space and a totally
+  disconnected space admits a topological group structure, so does the preconnected factor.
+- `Spaces/CubeBouquet.lean`: the convergent bouquet of cubes, main's shrinking bouquet
+  `Sweep30F2Witnesses.BouquetOfCubes` (`Theorems/Consolidated/Sweep30Part05.lean`): it is metrizable,
+  has the fixed-point property, has the origin as a cut point and is not rigid.
+- `Spaces/DyadicL2GroupDimension.lean`, `Theorems/PolishSpacesPlaneValues.lean`,
+  `Spaces/ErdosNormExtensionValues.lean` and `Theorems/PolishSpacesPseudoArcValues.lean`: values of
+  the dyadic `ℓ²` group, the integer-punctured and irrational-coordinate planes, the Erdős
+  norm-graph extension, and the pseudo-arc and its countable power.
+- `Theorems/PseudoArcExtensionSwaps.lean` and `Theorems/PseudoArcExtensionPower.lean`: the swap
+  and countable-power fixed-point arguments of the pseudo-arc solutions, moved from
+  `OpenProblems/Resolved/` into the main library.
+
+## Compact groups
+
+`Theorems/CompactCharacterDuality` realises characters of the discrete dual
+of a compact Hausdorff abelian group by evaluation. The other
+`CompactCharacter` modules construct one-parameter subgroups distinguished
+by finite-dimensional unitary representations. In particular, every closed
+subgroup with a nontrivial identity component contains an arc through the
+identity. The three `CompactCube` modules use nested compact cosets to
+embed the Hilbert cube in every infinite-dimensional first-countable
+compact Hausdorff group.
+
+The `LocalGroup` modules extend the two embeddings to locally compact
+Hausdorff groups. `LocalGroupArc.lean` uses rescaled powers when all compact
+subgroups are totally disconnected. `LocalGroupCube.lean` combines an
+open normaliser construction, finite-dimensionality of groups without
+small subgroups and the dimension bound for light maps. The cube theorem
+needs first countability and the arc theorem does not.
+
+## Rays with repeated attachments
+
+`Spaces/AttachedRays` specialises the construction in `Spaces/AttachedRay/` to
+the acyclic binary icosahedral complex, the suspended real projective plane,
+and a wedge of both kinds of complex. The basepoint is a zero-cell. The
+construction includes the ray itself as well as the attached copies. The
+modules give a CW structure, dimension bounds, homeomorphisms supported on
+an edge, compact-stage induction and obstructions to finite generation.
+`Theorems/CompactVanishing` tests vanishing of singular homology and simple
+connectivity on subspaces containing arbitrary compact sets.
+`Theorems/SphereProductHomology` uses the sphere splitting to transfer finite
+generation and compute Euler characteristics without a compactness assumption.
+
+## Sequences and selection games
+
+`Spaces/PairAlphaTree` gives a countable space satisfying α₃ and failing α₂.
+Its sets converging to the root are the sets meeting each branch in a finite set.
+`Spaces/OrdinalThreshold` gives an ω-Rothberger space in which every countable
+set is closed and the second player has no winning strategy in the Menger game.
+`Spaces/PairedMoore` combines two copies of Moore’s construction with
+successive oscillation counts to separate Rothberger from ω-Lindelöf.
+`Spaces/FortissimoProduct` gives a winning Rothberger strategy and shows
+that every 2-Markov Menger strategy fails on the product of the fortissimo
+spaces of sizes aleph one and aleph two.
+
+## Cardinal bounds on spaces
+
+`Theorems/AlephOneBases` handles open extensions and the weight bound at
+aleph one. `Theorems/HereditaryCardinality` proves that hereditary
+realcompactness implies cardinality below every measurable cardinal.
+`Theorems/LargeCardinalSpaces` and `Theorems/SizeReflections` give examples
+and size comparisons for constructions. `Theorems/SharpCayley` constructs
+arbitrarily large uniquely homogeneous spaces by encoding a rigid graph
+on the immediate successors of every point.
+`Theorems/CardinalBoundTransfers` carries smallness below measurable cardinals,
+the strict bound by the power of the continuum and size aleph one through
+sums, products and one-point compactifications.
+`Theorems/BranchMarking` selects aleph one branches of the binary tree
+with a simultaneous local constancy property. The branch indicator space
+in `Spaces/LeafBundle012` uses this choice to fail cozero complementation
+in ZFC.
+
+## Realcompactness and subspaces
+
+`Spaces/FortPlank` proves that removing one corner of a product of two
+one-point compactifications can destroy realcompactness.
+`Spaces/OrdinalBernsteinGraph` constructs a hereditarily realcompact
+space of countable extent that fails to be Lindelöf and hence fails
+to be a D-space.
+
+## Neighbourhood assignments
+
+`Spaces/RankedSupports` constructs a zero-dimensional Lindelöf Hausdorff
+space that fails to be a D-space. It uses finite patterns on trees of
+countable rank to select a countable subcover. The support of a point
+can encode the representatives of an entire closed discrete set.
+
+## Perfect normality and realcompactness
+
+`Spaces/ScatterPrediction` predicts the values of continuous tests on
+the scattered rank space. `Spaces/ScatterRealisation` realises any
+countably many of them simultaneously at arbitrarily high ranks.
+`Spaces/ScatterRealcompact` deduces that this perfectly normal space of
+cardinality continuum fails both realcompactness and Dieudonné completeness.
+
+## Implications in the alpha hierarchy
+
+`Theorems/AlphaFrechet` reduces every universal implication in the five-level
+α hierarchy to countable Hausdorff Fréchet–Urysohn spaces.
+
+`Theorems/PairAlphaCopies` proves that countably many indistinguishable
+copies preserve α₂ and that α₁.₅ on the product gives α₁ on the original
+space. Thus the two universal implications from α₂ to the two stronger
+properties are equivalent.
+
+`Spaces/OscillatingSupports` uses Moore's oscillations to obtain a
+hereditarily Lindelöf zero-dimensional Hausdorff non-D-space.
+
+`Spaces/PairProximalTree` builds a proximal space from branches of
+height ω₁ and proves that it embeds in no topological W-group.
+
+`Theorems/PairProximalShrinking` proves the shrinking property for every
+proximal space. `OpenProblems/ProximalShrinking` compares the formulations
+with and without separation. `OpenProblems/Resolved/ProximalShrinking`
+applies the result to both of Nyikos's questions.
+
+`Theorems/PairAlternativeAlpha` separates α₄ from α₃ given two
+orthogonal families with finite traces. `Spaces/PairAlphaSlice` supplies
+the families in ZFC using two labels of a maximal almost-disjoint family.
+
+`Theorems/PairFanKannan` separates countability of the endomorphism
+monoid from countable fan tightness. `Theorems/PairFanUltrafilter`
+proves the failure of the Pytkeev and Reznichenko properties at
+the point added by an ultrafilter.
+
+`Theorems/PairAlphaGroupable` proves that every ω-cover of a Polish
+space has a groupable ω-subcover by bounding successive hits on Baire
+space.
+
+`Theorems/PairPointed` places pointed contractions between hereditary
+connectedness and local contractibility in the sense of LC. It also
+proves a transfer theorem for local simple connectivity and gives a
+counterexample using the open extension of the descending circles.
+
+`Spaces/RigidBranchLine` gives a rigid locally 1-Euclidean space using
+a branching multiplicity that records the history at each rational.
+
+`Spaces/MadLimit` uses a maximal almost disjoint family to separate
+the Pytkeev property and countable strong fan tightness from the
+$k_1$ property on a countable space.
+
+`Theorems/PairAlphaMiller` groups ω-covers of ω-Rothberger and
+$k$-Rothberger spaces under reaping and grouping in the Miller model.
+
+`Theorems/GapFilterCH` constructs a filter with arbitrarily late
+prescribed gaps and a single selection property under CH.
+`Theorems/GapFilterIntervals` and `Theorems/GapFilterMenger` give
+finite selections when the bounding and dominating numbers agree.
+`Theorems/GapFilterScale` treats strict inequality and deduces the
+finite selection result in ZFC.
+`Spaces/CompactSelectionExample` uses diamond to realise the filter
+by labels on the countable ordinals. Converging ladders give compact
+tests for openness. The space is compactly coherent and k-Rothberger
+but has an ω-cover without a groupable subcover.
+
+`Spaces/RigidSixPointOrder` computes the Euler characteristic of a
+rigid six-point space by counting the vertices and edges of its
+order complex.
+
+`Spaces/PairAlphaGapFilter` puts the countable-deletion topology
+on filter members. It gives an anticompact ω-Rothberger space
+without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
+gives an anticompact ω-Menger example in ZFC.
+
+## Spaces determined by one restrictive property
+
+`Theorems/SmallSpaceSymmetry` treats homogeneity of spaces with at most three
+points and pointed contractions of door spaces with a focal point.
+`Theorems/OrdinalCovering` proves that an ordinal space that is not Lindelöf is
+ω-bounded and has the homeomorphism fixed-point property.
+`Theorems/OrdinalFirstCountable` identifies the first uncountable ordinal as the
+only uncountable first countable ordinal space.
+`Theorems/OrdinalRank` shows that an ordinal space of finite Cantor–Bendixson rank
+is countable with finitely many homeomorphism orbits.
+`Theorems/OrdinalHomeomorphismGroup` proves that a noncompact ordinal space is
+discrete if its homeomorphism group is topological in the compact-open topology.
+`Theorems/OrdinalSums` gives sums and products of ordinal spaces, and
+`Theorems/OrdinalProfiles` applies them to initial ordinals of many cardinalities.
+`Theorems/CofiniteProfiles` decides the properties of cofinite spaces that depend on
+cardinality, reduces the homotopical ones to the existence of a nonconstant path, and
+relates that to partitions of the unit interval into `ℵ₁` closed sets and to Martin's axiom.
+`Theorems/DeterminedClasses`, `Theorems/CountableRankOrbits` and `Theorems/CountableMetrizableActions` prove
+the implications special to real intervals, one-point compactifications of discrete spaces, homogeneous
+partition spaces and countable metrizable spaces. `Spaces/DeterminedClassWitnesses` has examples for them.
+`Theorems/OneDimensionalManifolds` shows that a manifold of covering dimension at most one is discrete
+or locally homeomorphic to the real line.

@@ -5,11 +5,10 @@ Authors: Lucas Wiman
 -/
 module
 
+public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesExclusionsV3
 public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.IndecomposableContinua
-public import TopologyByExample.Theorems.Category
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Products of the dyadic solenoid with the real line and with a two-point space

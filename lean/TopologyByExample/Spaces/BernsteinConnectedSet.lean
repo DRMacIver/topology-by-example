@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CompactAvoidance
-public import TopologyByExample.Theorems.DenseCompleteGDelta
 
 /-!
 # Properties of Bernstein's connected set

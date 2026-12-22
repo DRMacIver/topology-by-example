@@ -5,10 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Balogh.Basic
 public import TopologyByExample.Theorems.Morita.Balogh.ChoiceDefs
-public import TopologyByExample.Theorems.Morita.Balogh.MoritaPAbstract
-public import TopologyByExample.Theorems.Morita.Defs
 
 /-!
 # Balogh's spaces: assembly

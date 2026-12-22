@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9218
+resolution: proved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BetaGroup.proved9218
+points: 10
+notes: >-
+  Embed the ultrafilters by their integer-valued membership functions in the group
+  of finitely additive measures with a thinning property for disjoint families.
+  A pointwise null sequence must eventually vanish. Otherwise, nested intervals
+  of subsets produce one coordinate on which it is frequently nonzero.

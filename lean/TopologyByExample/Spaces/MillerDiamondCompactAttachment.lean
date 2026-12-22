@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Theorems.DiamondScatteredProperties
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
+public import TopologyByExample.Theorems.DiamondScatteredProperties
 
 /-!
 # Diamond compactification attachment to Miller's biconnected set

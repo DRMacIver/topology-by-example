@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.ScatteredMetricRefinement
 

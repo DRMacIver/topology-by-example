@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import Mathlib.Topology.Homotopy.Contractible
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Metacompactness
-public import Mathlib.Topology.Homotopy.Contractible
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The cone over `[0, ω₁]` with the bottom endpoint removed

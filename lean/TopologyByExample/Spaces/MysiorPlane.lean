@@ -5,19 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Separation.Basic
-import Mathlib.Topology.DiscreteSubset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Push
-public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.SparseTwin009
+import Mathlib.Tactic.Positivity.Finset
 
 /-!
 # The Mysior plane

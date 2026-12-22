@@ -1,0 +1,16 @@
+problem_id: TBE-OP-10298
+resolution: proved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UltrafilterCantorNotSober.op10298
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/843
+notes: The library space CompactUltrafilterCantor ({infinity} together with N and the square of the Cantor
+  set) is biconnected. It is not strongly connected (the library's not_stronglyConnectedSpace). Every
+  open set meeting its copy of N meets it in a member of a free ultrafilter, so that copy is preirreducible
+  and its closure is an irreducible closed set with more than one point; as the space is T1 this set has
+  no generic point, so the space is not sober. The proof uses no hypothesis beyond ZFC. Not checked by
+  a human. Not claimed as new.
+points: 10

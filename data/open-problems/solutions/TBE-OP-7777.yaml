@@ -1,0 +1,20 @@
+problem_id: TBE-OP-7777
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp7777.curated100Frontier7777
+notes: >-
+  Refine the rigid square, a rigid compact metrizable continuum without a countable dispersion set,
+  by allowing countable sets to be deleted from open sets. Countable sets become closed, so
+  convergent sequences are eventually constant; the regular open sets of the two topologies
+  coincide, so homeomorphisms of the refinement are homeomorphisms of the square and the refinement
+  is rigid; and two-point preconnected subsets stay preconnected, so the refinement has no countable
+  dispersion set. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote
+  an unreviewed natural-language resolution with a tree of intersecting free ultrafilter spaces;
+  Claude Opus 5.5 repaired it with the countable-deletion refinement of the rigid square and
+  formalized it. An earlier formalization attempt skipped the problem; this retry succeeded.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

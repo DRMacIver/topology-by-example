@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9350
+resolution: disproved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.FrontierConsequences.not_op9350"
+points: 10
+notes: >-
+  The fixed-point property ensures every point specialises to a closed point. In
+  this setting limit point compactness implies countable compactness.

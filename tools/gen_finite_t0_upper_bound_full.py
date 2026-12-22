@@ -1,42 +1,9 @@
-"""Clause covers and decision-tree certificates for the 32-coordinate finite T₀ rows.
-
-The finite-space study has 32 coordinates (`Property` in
-`lean/TopologyByExample/Slices/FiniteT0/Profile.lean`). A *target* set of rows is given, either
-
-* ``allowed``: the candidate rows of a frontier report (`tools/finite_poset_frontier.py`),
-  witnessed or not; or
-* ``lean``: the rows allowed by proved material only: the canonical Lean-verified content
-  implications, the definitional finite-space clauses (`DEFINITIONAL`), the clauses exported by
-  the Lean audit (`tools/export_finite_t0_exclusions.lean`) and the clauses of `EASY`.
-
-The tool finds a short list of clauses whose models over the 32 coordinates are exactly the
-target rows:
-
-1. the prime implicates of the target rows of length at most ``--max-length`` that mention a
-   coordinate outside the 23 projected ones (clauses over the projected coordinates are covered
-   by the proved projected clauses, which the Lean export contains);
-2. a weighted greedy set cover with reverse delete, run lazily: the rows to exclude are sampled
-   (Hamming neighbours of the target rows, then counterexamples found by a SAT solver) until the
-   chosen clauses have no model outside the target; the reverse delete is then rechecked by SAT.
-   Proved clauses (`--lean-rules` export, `EASY`) cost almost nothing; clauses entailed by the
-   canonical content implications cost little; the rest cost the square of their length;
-3. a decision tree (`Slices.Sparse.Certificate`) covering the models of the chosen clauses,
-   emitted as a Lean module whose `decide +kernel` check proves that every row satisfying the
-   clauses is a target row.
-
-Each chosen clause is classified as `lean` (subsumed by an exported Lean clause), `easy`
-(subsumed by an `EASY` clause), `content` (entailed by the content implications and the
-definitional clauses, not yet an exclusion rule) or `open` (none of these).
-
-    uv run tools/gen_finite_t0_upper_bound_full.py --final --frontier F [--check]
-    uv run tools/gen_finite_t0_upper_bound_full.py --target allowed \\
-        --frontier work/finite-poset-study/full32-frontier-final.json \\
-        --lean-rules EXPORT.json [--lean-output PATH] [--report PATH]
-"""
+"""Finite T₀ upper bound full data and checks."""
 
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import random
 import sys
@@ -188,22 +155,6 @@ def load_rule_groups(path: Path) -> tuple[list[Clause], list[Clause]]:
     return plain, conditional
 
 
-def export_rules(out: Path) -> None:
-    """Run Lean to export `ruleExport` of `Wip/FiniteT0FullUpperBoundRules.lean` to `out`."""
-    import subprocess
-    import tempfile
-
-    script = ("import TopologyByExample.Wip.FiniteT0FullUpperBoundRules\n"
-              "def main : IO Unit :=\n"
-              "  IO.println TopologyByExample.FinitePoset.ruleExport.compress\n")
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "Export.lean"
-        path.write_text(script, encoding="utf-8")
-        result = subprocess.run(["lake", "env", "lean", "--run", str(path)], cwd=ROOT / "lean",
-                                check=True, capture_output=True, text=True)
-    out.write_text(result.stdout, encoding="utf-8")
-
-
 def easy_clauses() -> list[tuple[str, Clause]]:
     return [(name, tuple(sorted(parse_literal(t) for t in cl))) for name, cl in EASY]
 
@@ -262,8 +213,7 @@ def prime_implicates(words: list[int], max_length: int,
     clause would not be prime)."""
     full = (1 << len(words)) - 1
     false_of: dict[Literal, int] = {}
-    for i in range(N):
-        m = sum(1 << j for j, w in enumerate(words) if w >> i & 1)
+    for i, m in enumerate(column_masks(words)):
         false_of[(i, True)] = full ^ m
         false_of[(i, False)] = m
     found: list[Clause] = []
@@ -319,6 +269,14 @@ def outside_models(clauses: list[Clause], target: set[int], limit: int) -> list[
         return found
 
 
+def column_masks(rows: list[int]) -> list[int]:
+    """For each coordinate, the set of the rows where it holds: bit j for ``rows[j]``. (Each is
+    read from its binary digits, in time linear in the rows; adding the bits up one at a time
+    is quadratic.)"""
+    return [int("".join("1" if w >> i & 1 else "0" for w in reversed(rows)) or "0", 2)
+            for i in range(N)]
+
+
 def lazy_cover(target: list[int], candidates: list[Clause], cost, *, seed: int = 0,
                batch: int = 4000, log=print) -> list[Clause]:
     """A weighted greedy cover with reverse delete whose models are exactly `target`."""
@@ -328,50 +286,75 @@ def lazy_cover(target: list[int], candidates: list[Clause], cost, *, seed: int =
     sample |= {rng.getrandbits(N) for _ in range(20_000)} - tset
     chosen: list[Clause] = []
     rounds = 0
+    # The sampled rows, each with its bit in the masks below. The cover depends only on how many
+    # rows a clause excludes, not on their order, so the rows of a later round take the next bits
+    # and the masks are extended, not rebuilt.
+    rows = sorted(sample)
+    costs = [cost(c) for c in candidates]
+    try:
+        from topology_by_example._query import lazy_cover_round as _native_cover_round
+    except ImportError:
+        _native_cover_round = None
+    cand_tuples = [[(i, bool(p)) for i, p in c] for c in candidates] if _native_cover_round is not None else None
+    masks = None if _native_cover_round is not None else column_masks(rows)
     while True:
         rounds += 1
-        rows = sorted(sample)
-        full = (1 << len(rows)) - 1
-        false_of = {}
-        for i in range(N):
-            m = sum(1 << j for j, w in enumerate(rows) if w >> i & 1)
-            false_of[(i, True)] = full ^ m
-            false_of[(i, False)] = m
+        if _native_cover_round is not None:
+            picked = _native_cover_round(rows, cand_tuples, costs, N)
+        else:
+            full = (1 << len(rows)) - 1
+            false_of = {}
+            for i, m in enumerate(masks):
+                false_of[(i, True)] = full ^ m
+                false_of[(i, False)] = m
 
-        def excl(clause: Clause, full: int = full, false_of: dict = false_of) -> int:
-            m = full
-            for lit in clause:
-                m &= false_of[lit]
-            return m
+            def excl(clause: Clause, full: int = full, false_of: dict = false_of) -> int:
+                m = full
+                for lit in clause:
+                    m &= false_of[lit]
+                return m
 
-        ex = [excl(c) for c in candidates]
-        rem = full
-        picked: list[int] = []
-        while rem:
-            best, score = -1, 0.0
-            for j, m in enumerate(ex):
-                gain = (m & rem).bit_count()
-                if gain and gain / cost(candidates[j]) > score:
-                    best, score = j, gain / cost(candidates[j])
-            if best < 0:
-                raise ValueError("a sampled row is excluded by no candidate clause; "
-                                 "raise --max-length")
-            picked.append(best)
-            rem &= ~ex[best]
-        for j in sorted(picked, key=lambda j: -cost(candidates[j])):
-            others = [k for k in picked if k != j]
-            m = 0
-            for k in others:
-                m |= ex[k]
-            if m == full:
-                picked = others
+            ex = [excl(c) for c in candidates]
+            rem = full
+            picked = []
+            heap = [(-(m.bit_count() / costs[j]), j) for j, m in enumerate(ex) if m]
+            heap = [entry for entry in heap if entry[0] < 0]
+            heapq.heapify(heap)
+            while rem:
+                while heap:
+                    stale, best = heap[0]
+                    gain = (ex[best] & rem).bit_count()
+                    if not gain:
+                        heapq.heappop(heap)
+                    elif -(gain / costs[best]) == stale:
+                        break
+                    else:
+                        heapq.heapreplace(heap, (-(gain / costs[best]), best))
+                else:
+                    raise ValueError("a sampled row is excluded by no candidate clause; "
+                                     "raise --max-length")
+                heapq.heappop(heap)
+                picked.append(best)
+                rem &= ~ex[best]
+            for j in sorted(picked, key=lambda j: -costs[j]):
+                others = [k for k in picked if k != j]
+                m = 0
+                for k in others:
+                    m |= ex[k]
+                if m == full:
+                    picked = others
         chosen = [candidates[j] for j in picked]
         extra = outside_models(chosen, tset, batch)
         log(f"  round {rounds}: sample {len(rows)}, cover {len(chosen)}, "
             f"new counterexamples {len(extra)}")
         if not extra:
             break
-        sample |= set(extra)
+        new = sorted(set(extra) - sample)
+        sample.update(new)
+        if _native_cover_round is None:
+            for i, m in enumerate(column_masks(new)):
+                masks[i] |= m << len(rows)
+        rows += new
     # Reverse delete against every row, by SAT.
     for clause in sorted(chosen, key=lambda c: -cost(c)):
         others = [c for c in chosen if c != clause]
@@ -515,118 +498,6 @@ def tree_lines(tree: Node) -> list[str]:
 # Lean output
 
 
-def wrap(items: list[str], indent: str, width: int = 100) -> list[str]:
-    lines, line = [], indent
-    for k, item in enumerate(items):
-        piece = item + ("," if k < len(items) - 1 else "]")
-        if len(line) + len(piece) + 1 > width:
-            lines.append(line.rstrip())
-            line = indent
-        line += piece + " "
-    lines.append(line.rstrip())
-    return lines
-
-
-def render(module: str, title: str, clauses: list[Clause], words: list[int], tree: Node,
-           command: str) -> str:
-    k, m = len(clauses), len(words)
-    clause_items = ["[" + ", ".join(f"({i}, {'true' if b else 'false'})" for i, b in c) + "]"
-                    for c in clauses]
-    out = [
-        "/-",
-        "Copyright (c) 2026 David R. MacIver. All rights reserved.",
-        "Released under Apache 2.0 license as described in the file LICENSE.",
-        "Authors: David R. MacIver",
-        "-/",
-        "module",
-        "",
-        "public import Mathlib.Data.List.GetD",
-        "public import TopologyByExample.Slices.Sparse",
-        "",
-        "/-!",
-        f"# {title}",
-        "",
-        f"The {k} clauses of `fullClauses` over the 32 finite T₀ coordinates are satisfied by exactly",
-        f"{m} rows, those of `allowedWords` (bit `i` is coordinate `i`). A decision tree on the",
-        "coordinates (`fullCertificate`), checked by `decide +kernel`, shows that every row",
-        "satisfying the clauses is one of them (`exists_eq_allowedRows`).",
-        "",
-        f"GENERATED by `{command}`,",
-        "where `F` is the frontier report of the allowed rows. Do not edit by hand: change the",
-        "generator and regenerate.",
-        "",
-        "The generator was written by Claude (Anthropic's AI model) working under the direction of",
-        "David R. MacIver, who reviews it and is responsible for it.",
-        "-/",
-        "",
-        "@[expose] public section",
-        "",
-        f"namespace TopologyByExample.FinitePoset.{module}",
-        "",
-        "open Slices.Sparse",
-        "",
-        "/-- The clauses of the cover, over the 32 coordinates. -/",
-        "def fullClauses : List (List (Literal 32)) :=",
-    ]
-    lines = wrap(clause_items, "  ")
-    lines[0] = "  [" + lines[0][2:]
-    out += lines
-    # Words in chunks of CHUNK, so that the kernel finds word `j` in about
-    # `m / CHUNK + CHUNK` list steps rather than `j`.
-    chunks = [words[a:a + CHUNK] for a in range(0, len(words), CHUNK)]
-    for c, chunk in enumerate(chunks):
-        out += ["", f"/-- Words {CHUNK * c} to {CHUNK * c + len(chunk) - 1} of the allowed rows. -/",
-                f"def allowedWords{c} : List ℕ :="]
-        lines = wrap([str(w) for w in chunk], "  ")
-        lines[0] = "  [" + lines[0][2:]
-        out += lines
-    out += ["", f"/-- The words of the rows allowed by the clauses, in chunks of {CHUNK}: bit `i` of",
-            "a word is coordinate `i`. -/", "def allowedWords : List (List ℕ) :="]
-    lines = wrap([f"allowedWords{c}" for c in range(len(chunks))], "  ")
-    lines[0] = "  [" + lines[0][2:]
-    out += lines
-    out += [
-        "",
-        "/-- The allowed rows. -/",
-        f"def allowedRows (j : Fin {m}) : Slices.Row 32 := fun i ↦",
-        f"  ((allowedWords.getD (j / {CHUNK}) []).getD (j % {CHUNK}) 0).testBit i",
-        "",
-        "/-- The clauses, indexed. -/",
-        f"def clauseAt (j : Fin {k}) : List (Literal 32) := fullClauses.getD j []",
-        "",
-    ]
-    pieces = split_tree(tree)
-    for c, piece in enumerate(pieces[:-1]):
-        out += [f"/-- Part {c} of the decision tree `fullCertificate`. -/",
-                f"def fullCertificate{c} : Certificate 32 {m} {k} :="]
-        out += tree_lines(piece)
-        out.append("")
-    out += ["/-- The decision tree covering the models of the clauses. -/",
-            f"def fullCertificate : Certificate 32 {m} {k} :="]
-    out += tree_lines(pieces[-1])
-    out += [
-        "",
-        "theorem fullCertificate_check :",
-        "    fullCertificate.checkMask id allowedRows clauseAt 0 0 = true := by",
-        "  decide +kernel",
-        "",
-        f"theorem fullClauses_length : fullClauses.length = {k} := by decide +kernel",
-        "",
-        "/-- Every row satisfying the clauses of `fullClauses` is one of the allowed rows. -/",
-        "theorem exists_eq_allowedRows (r : Slices.Row 32)",
-        "    (hr : ∀ cl ∈ fullClauses, Satisfies cl r) : ∃ j, r = allowedRows j := by",
-        "  refine Certificate.coversMask id allowedRows clauseAt fullCertificate",
-        "    fullCertificate_check r fun j ↦ hr _ ?_",
-        "  have hj : j.val < fullClauses.length := by rw [fullClauses_length]; exact j.isLt",
-        "  rw [clauseAt, List.getD_eq_getElem _ _ hj]",
-        "  exact List.getElem_mem hj",
-        "",
-        f"end TopologyByExample.FinitePoset.{module}",
-        "",
-    ]
-    return "\n".join(out)
-
-
 # ---------------------------------------------------------------------------
 
 
@@ -703,145 +574,23 @@ def cut(clause: Clause, others: list[Clause], limit: int = 1_000_000) -> int:
 
 
 WIP = ROOT / "lean" / "TopologyByExample" / "Wip"
-FINAL_COMMAND = "uv run tools/gen_finite_t0_upper_bound_full.py --final --frontier F"
-
-
-def render_final(rows: int) -> str:
-    out = [
-        "/-",
-        "Copyright (c) 2026 David R. MacIver. All rights reserved.",
-        "Released under Apache 2.0 license as described in the file LICENSE.",
-        "Authors: David R. MacIver",
-        "-/",
-        "module",
-        "",
-        "public import TopologyByExample.Wip.FiniteT0FullUpperBound",
-        "public import TopologyByExample.Wip.FiniteT0FullUpperBoundRules",
-        "",
-        "/-!",
-        "# Upper bound for the 32-coordinate finite T₀ rows",
-        "",
-        "Every clause of the cover `FullUpperBound.fullClauses` contains the clause of a proved rule",
-        "(`provedClauses`), checked by evaluation. Every realised row satisfies those clauses, so",
-        f"every realised row is one of the {rows} allowed rows (`ncard_realisedRows_le`).",
-        "",
-        "## Main results",
-        "",
-        "* `TopologyByExample.FinitePoset.FullUpperBound.ncard_realisedRows_le`",
-        "",
-        f"GENERATED by `{FINAL_COMMAND}`,",
-        "where `F` is the frontier report of the allowed rows. Do not edit by hand: change the",
-        "generator and regenerate.",
-        "",
-        "The generator was written by Claude (Anthropic's AI model) working under the direction of",
-        "David R. MacIver, who reviews it and is responsible for it.",
-        "-/",
-        "",
-        "@[expose] public section",
-        "",
-        "namespace TopologyByExample.FinitePoset.FullUpperBound",
-        "",
-        "open Slices.Sparse",
-        "",
-        "theorem fullClauses_covered : fullClauses.all (coveredBy provedClauses) = true := by",
-        "  decide +kernel",
-        "",
-        "/-- Every realised row satisfies every clause of the cover. -/",
-        "theorem satisfies_fullClauses {r : Slices.Row 32} (hr : r ∈ realisedRows) :",
-        "    ∀ cl ∈ fullClauses, Satisfies cl r := fun cl hcl ↦",
-        "  coveredBy_sound provedClauses_sound (List.all_eq_true.mp fullClauses_covered cl hcl) r hr",
-        "",
-        f"/-- **Upper bound.** At most {rows} rows of the 32 values are realised by finite T₀",
-        "spaces. -/",
-        f"theorem ncard_realisedRows_le : realisedRows.ncard ≤ {rows} :=",
-        "  Slices.Sparse.ncard_le_of_cover _ allowedRows fun r hr ↦",
-        "    exists_eq_allowedRows r (satisfies_fullClauses hr)",
-        "",
-        "assert_standard_axioms ncard_realisedRows_le",
-        "",
-        "end TopologyByExample.FinitePoset.FullUpperBound",
-        "",
-    ]
-    return "\n".join(out)
-
-
-def final(frontier: Path, export: Path | None, max_length: int, check: bool) -> None:
-    """Cover the allowed rows by clauses of the proved rules; write the two modules."""
-    if export is None:
-        import tempfile
-
-        with tempfile.TemporaryDirectory() as tmp:
-            export = Path(tmp) / "rules.json"
-            export_rules(export)
-            plain, conditional = load_rule_groups(export)
-    else:
-        plain, conditional = load_rule_groups(export)
-    if conditional:
-        sys.exit("the rule export has conditional rules")
-    target, _ = load_frontier(frontier)
-    implicates = prime_implicates(target, max_length)
-    if not all(satisfies(w, c) for c in plain for w in target):
-        sys.exit("a Lean rule excludes an allowed row")
-    candidates = list(dict.fromkeys(plain + implicates))
-    plain_sets = [set(c) for c in plain]
-
-    def covered(clause: Clause) -> bool:
-        return any(p <= set(clause) for p in plain_sets)
-
-    def cost(clause: Clause) -> float:
-        return 0.001 * len(clause) if covered(clause) else float(len(clause)) ** 2
-
-    chosen = sorted(lazy_cover(target, candidates, cost, log=print), key=lambda c: (len(c), c))
-    missing = [c for c in chosen if not covered(c)]
-    if missing:
-        sys.exit("clauses not covered by a Lean rule: " + "; ".join(map(show, missing)))
-    print(f"cover {len(chosen)} clauses, {len(target)} rows")
-    tree = certificate(chosen, target)
-    assert check_tree(tree, chosen, target)
-    outputs = {
-        WIP / "FiniteT0FullUpperBound.lean": render(
-            "FullUpperBound", "Clause cover of the allowed 32-coordinate finite T₀ rows", chosen,
-            target, tree, FINAL_COMMAND),
-        WIP / "FiniteT0FullUpperBoundFinal.lean": render_final(len(target)),
-    }
-    for path, text in outputs.items():
-        if check:
-            if not path.exists() or path.read_text(encoding="utf-8") != text:
-                sys.exit(f"{path.relative_to(ROOT)} is out of date")
-        else:
-            path.write_text(text, encoding="utf-8")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--final", action="store_true",
-                        help="write FiniteT0FullUpperBound{,Final}.lean from --frontier, "
-                        "using the rules of Wip/FiniteT0FullUpperBoundRules.lean")
-    parser.add_argument("--check", action="store_true",
-                        help="with --final: fail if the modules are out of date")
     parser.add_argument("--target", choices=("allowed", "lean"))
     parser.add_argument("--frontier", type=Path, help="frontier report (for --target allowed)")
-    parser.add_argument("--lean-rules", type=Path,
-                        help="a Lean rule export (with --final: default, run Lean to export "
-                        "`ruleExport`)")
+    parser.add_argument("--lean-rules", type=Path, help="JSON export of the compiled rules")
     parser.add_argument("--max-length", type=int, default=5)
     parser.add_argument("--without-easy", action="store_true",
                         help="leave out the clauses of EASY (proved material: the Lean export only)")
     parser.add_argument("--no-content", action="store_true",
                         help="do not consult the content implications (faster)")
-    parser.add_argument("--lean-output", type=Path, help="write the Lean certificate module here")
-    parser.add_argument("--module", default="FullUpperBound",
-                        help="namespace suffix of the Lean module")
     parser.add_argument("--report", type=Path, help="write a JSON report here")
     args = parser.parse_args()
-    if args.final:
-        if args.frontier is None:
-            parser.error("--final needs --frontier")
-        final(args.frontier, args.lean_rules, args.max_length, args.check)
-        return
     if args.target is None or args.lean_rules is None:
-        parser.error("--target and --lean-rules are required without --final")
+        parser.error("--target and --lean-rules are required")
 
     lean = [c for _, c in load_lean_clauses(args.lean_rules)]
     easy = [] if args.without_easy else [c for _, c in easy_clauses()]
@@ -857,7 +606,8 @@ def main() -> None:
         witnessed = []
     print(f"target: {len(target)} rows")
     result = run(target, lean, easy, args.max_length, content)
-    chosen, tree = result.pop("_chosen"), result.pop("_tree")
+    result.pop("_chosen")
+    result.pop("_tree")
     if witnessed:
         result["witnessed_rows"] = len(witnessed)
     print(f"cover: {result['cover_size']} clauses {result['kinds']}, "
@@ -865,14 +615,6 @@ def main() -> None:
     for item in result["cover"]:
         if item["kind"] in ("content", "open"):
             print(f"  [{item['kind']}] {item['text']}  (alone excludes {item['rows_cut']} rows)")
-    if args.lean_output:
-        command = ("uv run tools/gen_finite_t0_upper_bound_full.py --target "
-                   f"{args.target} --frontier F")
-        title = ("Clause cover of the allowed 32-coordinate finite T₀ rows"
-                 if args.target == "allowed" else
-                 "Clause cover of the 32-coordinate rows allowed by proved rules")
-        args.lean_output.write_text(render(args.module, title, chosen, target, tree, command),
-                                    encoding="utf-8")
     if args.report:
         args.report.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     if content is not None:

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4341
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PearlExpansiveSurjectivity.disproved
+points: 60
+notes: >-
+  As noted in issue 46 and illustrated by the TBE-OP-4340 solution, at a threshold
+  equal to the nonzero distance in a two-point metric space only identical inputs
+  are tested. A constant map thus qualifies and is not onto. This answers the literal
+  catalogue condition. The intended strengthening, if any, is unclear.

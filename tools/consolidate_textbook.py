@@ -1,81 +1,11 @@
-# /// script
-# requires-python = ">=3.11"
-# dependencies = []
-# ///
-"""Consolidate a one-file-per-item Lean 4 library into fewer, larger modules.
+"""Plan textbook module groupings and report potential name collisions.
 
-The raw textbook imports under ``lean/Textbooks/`` are written one file per book item, which
-suits the pipelines that write them but builds slowly: every file pays a fixed cost to load its
-imports. This script rewrites such a library (a root file ``<Lib>.lean`` and a tree ``<Lib>/``)
-into a few modules without changing any public declaration.
+    uv run tools/consolidate_textbook.py --lib Halbeisen --src lean/Textbooks --map work/modules.json
 
-Usage::
-
-    uv run tools/consolidate_textbook.py --lib Halbeisen --src lean/Textbooks --out work/x
-    uv run tools/consolidate_textbook.py --lib Halbeisen --src lean/Textbooks --in-place
-
-What it does:
-
-* **Items and umbrellas.** Every ``.lean`` file under ``<Lib>/`` is an *item* unless it is an
-  *umbrella* (nothing but imports and comments). Umbrellas and the root are dropped and
-  regenerated. Glossary and support files are items like any other.
-* **Grouping.** Items are grouped by their directory (``--group-depth N`` keeps only the first
-  ``N`` directory components, so ``Ch1/S1_2/x.lean`` groups as ``Ch1`` with ``N = 1``). If the
-  groups' import graph has a cycle, every group in a cycle is split into layers: an item's layer
-  is the largest layer of a dependency in its own group, or one more than the largest layer of a
-  dependency in another group of the same cycle; every cross-module edge then descends a layer,
-  so the module graph is acyclic. A module whose items exceed ``--max-lines`` lines is cut into
-  parts of balanced size (``0`` = never): by default (``--split-by depth``) its items are sorted by
-  the estimated time at which the parts they import are built (a module costs its item lines plus
-  ``MODULE_COST``; modules are planned in dependency order) and cut in that order, so that early
-  parts depend only on early parts of other modules and can build in parallel with later ones;
-  each part keeps book order; ``--split-by book`` cuts the book order instead. The summary
-  reports the estimated critical path. ``--no-merge DIR``
-  keeps the files directly in directory ``DIR`` (a module prefix such as ``Halbeisen.Glossary``)
-  in modules of their own: merging a directory of files that do not import each other widens
-  what each sees, which can change how a name resolves. ``--standalone MODULE`` keeps an item in
-  a module of its own under its old name (the exception mechanism for an item that cannot be
-  merged); it can also be listed, one module per line, in ``--exceptions FILE``.
-* **Order.** Items are ordered by a depth-first post-order walk of the old import graph from the
-  root (book order, dependencies first), so every import within a module points backwards.
-* **Names.** A group with one module is named after its directory (``Halbeisen.Ch12``, the name
-  of the old chapter umbrella); a group with several gets ``<dir>.Part<k>`` modules and an
-  umbrella ``<dir>.lean`` importing them.
-* **Imports.** A module imports the union of its items' imports, each import of an item rewritten
-  to the module now holding it (an umbrella import is expanded to its items), self-imports and
-  duplicates removed. The new root imports every group's module or umbrella.
-* **Scoping.** Each item's code goes in its own ``section <stem> … end <stem>``, after closing any
-  scope the item left open at end of file (``noncomputable section``, a namespace), so ``open``,
-  ``variable``, ``universe``, local notation and instances, and ``set_option`` do not leak.
-* **Headers.** One copyright header per module (all items must share one, or pass
-  ``--header-file``) and one module docstring listing its items and ending with the disclosure
-  paragraph. Each item's module docstring becomes a section docstring (headings demoted one
-  level), with its own authorship paragraph ("This file was written by …") removed; the module
-  docstring names the systems that wrote the items.
-* **Private names.** ``private`` names are file-scoped, so merged items can clash. A private
-  declaration is renamed (``foo`` → ``foo_<item stem>``) when its last name component occurs as an
-  identifier anywhere in another item of the same module, or is declared by any other item of the
-  library. Renaming is token-precise, applied only within the declaring item and only to code
-  (never comments or strings): a dotted identifier ``c1.….ck`` is rewritten at component ``j``
-  when ``c1.….cj`` is a suffix of the declaration's full name (``foo``, ``Ns.foo``, ``foo.symm``,
-  ``@foo``, ``Halbeisen.foo.eq_1``); when the declared name is itself dotted (``Foo.bar``), a
-  later component ``bar`` of a dotted identifier (``h.bar``) and a leading-dot ``.bar`` are
-  rewritten too (generalized field notation). Public names are never touched. The new name is
-  checked against every identifier component of the module.
-* **Widening.** A merged item sees more than it imported before: its module's other imports and
-  the items before it. This can change how a name resolves (a public ``Lib.foo`` now visible
-  captures ``foo`` meant as ``Other.foo`` under ``open Other``). The summary counts, and the map
-  lists (``widening_risks``), identifiers whose leading components end a public declaration's
-  full name in a newly visible item. It is a heuristic (local names give false positives;
-  instances and simp lemmas are not covered): the Lean build decides.
-* **Checks.** The output must contain no ``sorry`` token and the module graph must be acyclic,
-  or nothing is written. An output directory that is not empty is refused unless ``--force``.
-* **Map.** A JSON map (``--map``; default ``<out>/<Lib>.consolidation.json``) records old module →
-  new module, old umbrella → new modules, the new modules with their items, imports and sizes,
-  and every private rename.
-
-Non-Lean files under ``<Lib>/`` (e.g. a manifest) are copied unchanged (kept in place with
-``--in-place``); update them from the map.
+The plan lists the proposed imports, dependency order, duplicate declarations,
+private renames and capture risks. With --ilean-dir it can use the built
+library to identify which occurrences refer to each declaration. Review the
+plan before editing any files. The only output file is the optional JSON map.
 """
 
 from __future__ import annotations
@@ -84,19 +14,11 @@ import argparse
 import json
 import math
 import re
-import shutil
 import sys
-import tempfile
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-GENERATOR = "tools/consolidate_textbook.py"
-DISCLOSURE_RE = re.compile(
-    r"This\s+file\s+was\s+written\s+by\s+(?P<who>.+?)\s+working\s+under\s+the\s+direction\s+of\s+(?P<dir>.+?),\s+"
-    r"who\s+reviews\s+it\s+and\s+is\s+responsible\s+for\s+it\.",
-    re.S,
-)
 DECL_KWS = {
     "def", "theorem", "lemma", "abbrev", "instance", "structure", "class", "inductive",
     "opaque", "axiom", "irreducible_def",
@@ -1227,186 +1149,6 @@ def rename_edits(it: Item, decl: Decl, new: str, usages: set[tuple[int, int]] | 
 
 
 # --------------------------------------------------------------------------------------------
-# Rendering
-
-
-def item_title(doc: str | None) -> str:
-    if not doc:
-        return ""
-    for line in doc.splitlines():
-        s = line.strip()
-        if s.startswith("# "):
-            return s[2:].strip()
-    return ""
-
-
-def transform_doc(doc: str) -> tuple[str, str | None]:
-    """Strip the authorship paragraph and demote headings. Returns (new doc, writer)."""
-    doc, who = strip_disclosure(doc)
-    body = doc[3:-2]
-    lines = body.split("\n")
-    out, fence = [], False
-    for ln in lines:
-        if ln.lstrip().startswith("```"):
-            fence = not fence
-        if not fence and re.match(r"#+ ", ln):
-            ln = "#" + ln
-        out.append(ln)
-    body = "\n".join(out).rstrip()
-    body = re.sub(r"\n{3,}", "\n\n", body)
-    return "/-!" + body + "\n-/", who
-
-
-def section_name(stem: str) -> str:
-    return stem if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*", stem) else "item_" + re.sub(r"\W", "_", stem)
-
-
-def strip_disclosure(doc: str) -> tuple[str, str | None]:
-    """Remove the authorship paragraph from a ``/-! … -/`` comment; return it and the writer."""
-    m = DISCLOSURE_RE.search(doc)
-    if not m:
-        if "This file was written by" in doc:
-            raise ConsolidateError("unrecognised authorship paragraph: " + doc[doc.index("This file was"):][:200])
-        return doc, None
-    who = " ".join(m.group("who").split()) + "\0" + " ".join(m.group("dir").split())
-    doc = doc[: m.start()].rstrip() + "\n" + doc[m.end() :].lstrip()
-    doc = re.sub(r"\n{3,}", "\n\n", doc)
-    return re.sub(r"\s*\n-/$", "\n-/", doc), who
-
-
-def render_item(it: Item, edits: list[tuple[int, int, str]]) -> tuple[str, str | None]:
-    text = it.text
-    edits = list(edits)
-    extra_who = None
-    for t in it.toks:  # authorship paragraphs in other `/-!` comments of the item
-        if t.kind == "moddoc" and t is not it.moddoc and "This file was written by" in t.text:
-            new, w = strip_disclosure(t.text)
-            extra_who = extra_who or w
-            edits.append((t.start, t.end, new))
-    for s, e, r in sorted(edits, reverse=True):
-        if it.moddoc is not None and s < it.moddoc.end and e > it.moddoc.start:
-            raise ConsolidateError(f"{it.module}: an edit overlaps the module docstring")
-        text = text[:s] + r + text[e:]
-    # rebase the module docstring's offsets past the edits made before it
-    shift = sum(len(r) - (e - s) for s, e, r in edits if it.moddoc is not None and e <= it.moddoc.start)
-    if it.moddoc is not None and shift:
-        it = Item(**{**it.__dict__, "moddoc": Tok("moddoc", it.moddoc.text, it.moddoc.start + shift,
-                                                   it.moddoc.end + shift, it.moddoc.col)})
-    who = extra_who
-    doc = ""
-    if it.moddoc is not None:
-        pre = text[it.imports_end : it.moddoc.start]
-        doc, who0 = transform_doc(it.moddoc.text)
-        who = who0 or who
-        body = pre.strip() + "\n\n" + text[it.moddoc.end :].strip() if pre.strip() else text[it.moddoc.end :].strip()
-    else:
-        body = text[it.imports_end :].strip()
-    closers = []
-    for kind, nm in reversed(it.open_scopes):
-        if kind == "mutual":
-            raise ConsolidateError(f"{it.module}: unclosed mutual block")
-        closers.append(f"end {nm}" if nm else "end")
-    sec = section_name(it.stem)
-    parts = [f"section {sec}", ""]
-    if doc:
-        parts += [doc, ""]
-    parts.append(body)
-    if closers:
-        parts += ["", *closers]
-    parts += ["", f"end {sec}"]
-    return "\n".join(parts), who
-
-
-def disclosure(writers: set[str], provenance: str | None = None) -> str:
-    gen = (
-        f"This file was assembled by `{GENERATOR}`, a generator written by Claude (Anthropic's AI model) "
-        "working under the direction of David R. MacIver, who reviews it and is responsible for it."
-    )
-    if provenance:
-        return provenance.strip() + " " + gen
-    if not writers:
-        return gen
-    by_dir: dict[str, list[str]] = defaultdict(list)
-    for w in sorted(writers):
-        who, d = w.split("\0")
-        by_dir[d].append(who)
-    sents = []
-    for d, whos in by_dir.items():
-        names = whos[0] if len(whos) == 1 else ", ".join(whos[:-1]) + " and " + whos[-1]
-        sents.append(
-            f"The items collected here were written by {names} working under the direction of {d}, "
-            "who reviews them and is responsible for them."
-        )
-    return " ".join(sents) + " " + gen
-
-
-def wrap(s: str, width: int = 110) -> str:
-    out = []
-    for para in s.split("\n"):
-        if len(para) <= width or para.startswith(("*", " ")):
-            out.append(para)
-            continue
-        line = ""
-        for w in para.split(" "):
-            if line and len(line) + 1 + len(w) > width:
-                out.append(line)
-                line = w
-            else:
-                line = f"{line} {w}" if line else w
-        out.append(line)
-    return "\n".join(out)
-
-
-def render_module(nm: NewModule, items: dict[str, Item], header: str, bodies: dict[str, str],
-                  writers: set[str], nparts: int, part: int, provenance: str | None = None) -> str:
-    title = f"`{nm.name}`" + (f" (part {part} of {nparts})" if nparts > 1 else "")
-    listing = []
-    for m in nm.items:
-        t = item_title(items[m].moddoc.text if items[m].moddoc else None)
-        listing.append(f"* `{m}`" + (f": {t}" if t else ""))
-    doc = [
-        "/-!",
-        f"# {title}",
-        "",
-        wrap(f"This module consolidates {len(nm.items)} item{'s' if len(nm.items) != 1 else ''} of the library, "
-             "each in its own section, in dependency order:"),
-        "",
-        *listing,
-        "",
-        wrap(disclosure(writers, provenance)),
-        "-/",
-    ]
-    imports = [render_import(i, nm.import_mods.get(i, [])) for i in nm.imports]
-    pre = [header.rstrip()] if header else []
-    if nm.is_module:
-        pre += ["module", ""]
-    return "\n".join([*pre, *imports, "", *doc, "", "\n\n".join(bodies[m] for m in nm.items), ""])
-
-
-def render_import(name: str, mods: list[str]) -> str:
-    order = ["public", "meta", "private"]
-    pre = " ".join(x for x in order if x in mods)
-    return (pre + " " if pre else "") + "import " + ("all " if "all" in mods else "") + name
-
-
-def render_umbrella(name: str, parts: list[str], header: str, is_module: bool = False) -> str:
-    doc = [
-        "/-!",
-        f"# `{name}`",
-        "",
-        wrap(f"This umbrella imports the {len(parts)} parts of `{name}`."),
-        "",
-        wrap(
-            f"This file was generated by `{GENERATOR}`, a generator written by Claude (Anthropic's AI model) "
-            "working under the direction of David R. MacIver, who reviews it and is responsible for it."
-        ),
-        "-/",
-    ]
-    pre = [header.rstrip(), *(["module", ""] if is_module else [])]
-    imp = "public import" if is_module else "import"
-    return "\n".join([*pre, *[f"{imp} {p}" for p in parts], "", *doc, ""])
-
-
 def contains_sorry(text: str) -> bool:
     return any(t.kind == "ident" and "sorry" in t.comps() for t in lex(text))
 
@@ -1417,7 +1159,6 @@ def contains_sorry(text: str) -> bool:
 
 @dataclass
 class Result:
-    files: dict[str, str]  # relative path -> content
     map: dict
     summary: str
 
@@ -1425,7 +1166,7 @@ class Result:
 def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_lines: int = 0,
                 standalone: set[str] | frozenset[str] = frozenset(), header: str | None = None,
                 no_merge: set[str] | frozenset[str] = frozenset(), split_by: str = "depth",
-                provenance: str | None = None, ilean_dir: Path | None = None) -> Result:
+                ilean_dir: Path | None = None) -> Result:
     root_imports, items = load_library(src, lib)
     modules, umbrellas = plan(lib, root_imports, items, group_depth=group_depth, max_lines=max_lines,
                               standalone=set(standalone), no_merge=set(no_merge), split_by=split_by)
@@ -1445,33 +1186,11 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
     order = sorted(real, key=lambda m: items[m].order)
     drops = duplicate_theorems(modules, items, order)
     vis_all = visible_items(modules, items)
-    # Lean's environment kept the docstring of the FIRST copy (and the statement of the last): when an
-    # earlier copy goes private, the public copy takes over the first copy's doc comment.
-    doc_moves: dict[str, list[tuple[int, int, str]]] = defaultdict(list)
-    for m in order:
-        for d, keeper, same in drops.get(m, []):
-            if same:
-                continue
-            name = ".".join(d.full)
-            firsts = [x for x in order if any(".".join(e.full) == name and not e.private for e in items[x].decls)]
-            if m != firsts[0]:
-                continue
-            src_doc = doc_of(items[m], d)
-            kd = next(e for e in items[keeper].decls if ".".join(e.full) == name and not e.private)
-            dst_doc = doc_of(items[keeper], kd)
-            new_text = src_doc.text if src_doc else ""
-            if dst_doc is not None and (src_doc is None or dst_doc.text != src_doc.text):
-                doc_moves[keeper].append((dst_doc.start, dst_doc.end, new_text))
-            elif dst_doc is None and src_doc is not None:
-                at = decl_span(items[keeper], kd)[0]
-                doc_moves[keeper].append((at, at, new_text + "\n"))
     drop_log: list[dict] = []
     local_log: list[dict] = []
     imported = {d for m in real for d in items[m].deps}
     merged_items = {m for nm in modules if len(nm.items) > 1 for m in nm.items}
     rename_log: list[Rename] = []
-    bodies: dict[str, str] = {}
-    writers_of: dict[str, str | None] = {}
     for m in real:
         it = items[m]
         edits: list[tuple[int, int, str]] = []
@@ -1481,17 +1200,13 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
                 if d.private and d.kw == "instance" and not (prev is not None and prev.text in ("local", "scoped")):
                     edits.append((it.toks[d.kw_tok].start, it.toks[d.kw_tok].start, "local "))
                     local_log.append({"item": m, "instance": ".".join(d.full) or "(anonymous)"})
-        edits += doc_moves.get(m, [])
         dropped_spans = []
         for d, keeper, same in drops.get(m, []):
             name = ".".join(d.full)
             if same:
                 a, b = decl_span(it, d)
-                note = (f"-- `{name}` is also declared, with the same statement, in `{keeper}`, which this item now\n"
-                        f"-- sees; Lean used that copy wherever both were imported, so this one is omitted ({GENERATOR}).\n\n")
-                dropped_spans.append((a, b, note))
-                drop_log.append({"item": m, "theorem": name, "kept_in": keeper, "action": "omitted",
-                                 "text": it.text[a:b].strip()})
+                dropped_spans.append((a, b, ""))
+                drop_log.append({"item": m, "theorem": name, "kept_in": keeper, "action": "omitted"})
             else:  # different statements: this copy becomes private to the item, under another name
                 users = [o for o in items if o != m and o != keeper and refs_to(ilean_dir, o, m, name)
                          and keeper not in vis_all[o]] if ilean_dir else []
@@ -1521,53 +1236,6 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
         for a, b in zip(spans, spans[1:]):
             if a[1] > b[0]:
                 raise ConsolidateError(f"{m}: overlapping renames at offset {b[0]}")
-        # merge edits on the same token (two renamed components of one identifier)
-        merged: dict[tuple[int, int], str] = {}
-        for s, e, r in edits:
-            if (s, e) in merged:
-                a, b2 = split_name(merged[(s, e)].lstrip(".")), split_name(r.lstrip("."))
-                orig = split_name(it.text[s:e].lstrip("."))
-                comb = [x if x != o else y for x, y, o in zip(a, b2, orig)]
-                merged[(s, e)] = ("." if r.startswith(".") else "") + ".".join(comb)
-            else:
-                merged[(s, e)] = r
-        bodies[m], writers_of[m] = render_item(it, [(s, e, r) for (s, e), r in merged.items()])
-    files: dict[str, str] = {}
-    group_sizes: dict[str, int] = defaultdict(int)
-    for nm in modules:
-        group_sizes[nm.group] += 1
-    seen_in_group: dict[str, int] = defaultdict(int)
-    for nm in modules:
-        seen_in_group[nm.group] += 1
-        writers = {w for m in nm.items if (w := writers_of[m])}
-        if nm.items == [nm.name]:  # an item kept in its own module: only its imports change
-            it = items[nm.name]
-            pre = [it.header.rstrip()] if it.header else []
-            if nm.is_module:
-                pre += ["module", ""]
-            order: list[str] = []  # the item's own import order, each import rewritten
-            names = [x.name for x in modules]
-            for i in it.imports:
-                news = [i] if not lib_prefix(lib, i) else sorted(
-                    import_targets(lib, items, i) - {nm.name}, key=lambda x: names.index(x) if x in names else -1)
-                order += [x for x in news if x not in order]
-            assert set(order) == set(nm.imports), (nm.name, order, nm.imports)
-            if order == it.imports:  # nothing to rewrite: the file is kept byte for byte
-                text = it.text
-            else:
-                imports = [render_import(i, nm.import_mods.get(i, [])) for i in order]
-                text = "\n".join([*pre, *imports, it.text[it.imports_end :].rstrip("\n").lstrip("\n")]) + "\n"
-                text = text.replace(imports[-1] + "\n" if imports else "\0",
-                                    (imports[-1] + "\n\n") if imports else "", 1)
-        else:
-            text = render_module(nm, items, header, bodies, writers, group_sizes[nm.group], seen_in_group[nm.group],
-                                 provenance)
-        files[nm.name.replace(".", "/") + ".lean"] = text
-    for u, parts in umbrellas.items():
-        is_mod = any(nm.is_module for nm in modules if nm.name in parts)
-        files[u.replace(".", "/") + ".lean"] = render_umbrella(u, parts, header, is_mod)
-    for u in sorted(PRESERVED_UMBRELLAS):  # kept byte for byte
-        files[u.replace(".", "/") + ".lean"] = items[u].text
 
     def top_of(nm: NewModule) -> str:
         if nm.group.startswith("!") or nm.group == lib or nm.group not in umbrellas:
@@ -1582,10 +1250,9 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
         for t in news:
             if t not in top:
                 top.append(t)
-    files[f"{lib}.lean"] = "".join(f"import {t}\n" for t in top)
-    bad = [p for p, txt in files.items() if contains_sorry(txt)]
+    bad = [m for m in real if contains_sorry(items[m].text)]
     if bad:
-        raise ConsolidateError(f"output would contain `sorry`: {bad}")
+        raise ConsolidateError(f"input contains an unfinished proof (sorry): {bad}")
     # map
     umb_old: dict[str, list[str]] = {}
     for m, it in items.items():
@@ -1603,6 +1270,7 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
             umb_old[m] = [m] if m in PRESERVED_UMBRELLAS else sorted(cover)
     mp = {
         "library": lib,
+        "root_imports": top,
         "options": {"group_depth": group_depth, "max_lines": max_lines, "standalone": sorted(standalone),
                     "no_merge": sorted(no_merge), "split_by": split_by},
         "modules": {m: items[m].new_module for m in sorted(real)},
@@ -1610,7 +1278,7 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
         "new_modules": [
             {"name": nm.name, "file": nm.name.replace(".", "/") + ".lean", "items": nm.items,
              "imports": nm.imports, "item_lines": nm.lines, "est_finish": nm.est_finish,
-             "lines": files[nm.name.replace(".", "/") + ".lean"].count("\n")}
+             "is_module": nm.is_module, "import_modifiers": nm.import_mods}
             for nm in modules
         ],
         "new_umbrellas": umbrellas,
@@ -1640,20 +1308,7 @@ def consolidate(src: Path, lib: str, *, group_depth: int | None = None, max_line
         "by newly visible declarations (see the map's widening_risks)",
         *( [f"note: anonymous private instances (not renamable) in: {', '.join(anon)}"] if anon else []),
     ])
-    return Result(files, mp, summary)
-
-
-def write_out(res: Result, out: Path, lib: str, src: Path | None) -> None:
-    for rel, txt in res.files.items():
-        p = out / rel
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(txt, encoding="utf-8")
-    if src is not None:  # copy non-Lean files of the tree
-        for f in sorted((src / lib).rglob("*")):
-            if f.is_file() and f.suffix != ".lean":
-                dst = out / f.relative_to(src)
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, dst)
+    return Result(mp, summary)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1662,12 +1317,6 @@ def main(argv: list[str] | None = None) -> int:
                                  epilog="See the module docstring of this script for the full rules.")
     ap.add_argument("--lib", required=True, help="library name: the root is <src>/<lib>.lean, the tree <src>/<lib>/")
     ap.add_argument("--src", type=Path, required=True, help="directory containing <lib>.lean and <lib>/")
-    g = ap.add_mutually_exclusive_group()
-    g.add_argument("--out", type=Path, help="output directory (receives <lib>.lean and <lib>/)")
-    g.add_argument("--in-place", action="store_true",
-                   help="replace the .lean files of <src>/<lib>* by the output (non-Lean files are kept)")
-    ap.add_argument("--force", action="store_true", help="allow --out to be a non-empty directory "
-                    "(its <lib>.lean and <lib>/ are removed first)")
     ap.add_argument("--group-depth", type=int, default=None, metavar="N",
                     help="group by the first N directory components below <lib>/ (default: the full directory)")
     ap.add_argument("--max-lines", type=int, default=0, metavar="N",
@@ -1682,17 +1331,12 @@ def main(argv: list[str] | None = None) -> int:
                     help="module prefix of a directory (e.g. Halbeisen.Glossary) whose files directly in it keep "
                     "their own modules (subdirectories are grouped as usual) (repeatable)")
     ap.add_argument("--exceptions", type=Path, help="file listing --standalone modules, one per line (# comments)")
-    ap.add_argument("--items-provenance", metavar="TEXT",
-                    help="the sentence of a generated module's docstring that says where its items come from "
-                    "(default: built from the items' own 'This file was written by …' paragraphs)")
     ap.add_argument("--ilean-dir", type=Path, metavar="DIR",
                     help="the lib/lean directory of a build of the original tree (e.g. lean/Textbooks/.lake/build/"
                     "lib/lean): its .ilean files say what each identifier resolved to, so identifiers that a newly "
                     "visible library declaration would capture are rewritten to _root_.<what they meant>")
     ap.add_argument("--header-file", type=Path, help="copyright header to use instead of the items' common one")
-    ap.add_argument("--map", type=Path, help="where to write the JSON map (default <out>/<lib>.consolidation.json; "
-                    "with --in-place, required)")
-    ap.add_argument("--dry-run", action="store_true", help="plan and check, print the summary, write nothing")
+    ap.add_argument("--map", type=Path, help="write the proposed module map as JSON")
     a = ap.parse_args(argv)
     standalone = set(a.standalone)
     if a.exceptions:
@@ -1704,49 +1348,13 @@ def main(argv: list[str] | None = None) -> int:
     try:
         res = consolidate(a.src, a.lib, group_depth=a.group_depth, max_lines=a.max_lines,
                           standalone=standalone, header=header, no_merge=set(a.no_merge), split_by=a.split_by,
-                          provenance=a.items_provenance, ilean_dir=a.ilean_dir)
+                          ilean_dir=a.ilean_dir)
     except ConsolidateError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     print(res.summary)
-    if a.dry_run:
-        return 0
-    if a.out is None and not a.in_place:
-        print("error: one of --out, --in-place or --dry-run is required", file=sys.stderr)
-        return 2
-    if a.in_place:
-        if a.map is None:
-            print("error: --in-place needs --map (outside the library tree)", file=sys.stderr)
-            return 2
-        with tempfile.TemporaryDirectory(dir=a.src) as tmp:
-            write_out(res, Path(tmp), a.lib, None)
-            for f in (a.src / a.lib).rglob("*.lean"):
-                f.unlink()
-            (a.src / f"{a.lib}.lean").unlink()
-            for f in sorted(Path(tmp).rglob("*.lean")):
-                dst = a.src / f.relative_to(tmp)
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(f, dst)
-            for d in sorted((a.src / a.lib).rglob("*"), reverse=True):
-                if d.is_dir() and not any(d.iterdir()):
-                    d.rmdir()
-        out_desc = str(a.src)
-    else:
-        out = a.out
-        if out.exists() and any(out.iterdir()):
-            if not a.force:
-                print(f"error: {out} is not empty (use --force to replace its {a.lib}.lean and {a.lib}/)",
-                      file=sys.stderr)
-                return 1
-            shutil.rmtree(out / a.lib, ignore_errors=True)
-            (out / f"{a.lib}.lean").unlink(missing_ok=True)
-        out.mkdir(parents=True, exist_ok=True)
-        write_out(res, out, a.lib, a.src)
-        out_desc = str(out)
-    mp = a.map or (a.out / f"{a.lib}.consolidation.json")
-    mp.parent.mkdir(parents=True, exist_ok=True)
-    mp.write_text(json.dumps(res.map, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"wrote {len(res.files)} files to {out_desc}; map {mp}")
+    if a.map:
+        a.map.write_text(json.dumps(res.map, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0
 
 

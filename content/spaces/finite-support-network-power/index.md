@@ -1,0 +1,19 @@
+---
+name: 'Finite-support network power with index set of cardinality $2^{\mathfrak c}$'
+aliases: []
+family: finite-support-network-powers
+hypothesis: [uncountable, power]
+order: 2
+witness: {I: 'Set ℝ'}
+witness_proofs:
+  uncountable: 'Set.singleton_injective.uncountable'
+  power: 'by dsimp only; rw [Cardinal.mk_set, Cardinal.mk_real]'
+example: '$\mathcal P(\mathbb R)$'
+construction: base
+forms:
+  subject: 'the finite-support network power with index set of cardinality $2^{\mathfrak c}$'
+---
+## Definition
+
+Take the [finite-support network power](../../families/finite-support-network-powers/index.md)
+on an index set of cardinality $2^{\mathfrak c}$, for example $\mathcal P(\mathbb R)$.

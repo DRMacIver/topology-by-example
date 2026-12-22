@@ -1,160 +1,108 @@
 {% extends "base.html" %}
-{% set cat = site.catalogue %}
-{% set contribs = cat.contributor_leaderboard() %}
-{% set agents = cat.agent_leaderboard() %}
-{% set res_counts = cat.resolution_counts() %}
-{% block title %}Open problems leaderboard{% endblock %}
+{% block title %}Leaderboard{% endblock %}
+
+{% macro standings(rows, people) %}
+<ol class="standings" role="list">
+  {% for r in rows %}
+  {% set name = r.contributor if people else r.model %}
+  <li>
+    <details>
+      <summary>
+        <span class="standing-rank">#{{ r.rank }}</span>
+        <span class="standing-name">{{ name }}{% if people and r.github %} <span class="muted">@{{ r.github }}</span>{% endif %}</span>
+        <span class="standing-total"><strong>{{ "{:,}".format(r.total_points) }}</strong> {{ "point" if r.total_points == 1 else "points" }}</span>
+      </summary>
+      <div class="standing-detail">
+        <dl>
+          {% if r.solved_problems or r.half_problems or r.open_problem_points %}
+          <div>
+            <dt>Problem awards{% if r.solved_problems %} · <a href="{{ root }}problems/resolved/index.html?{{ 'contributor' if people else 'agent' }}={{ name|urlencode }}">{{ "{:,}".format(r.solved_problems) }} solved</a>{% endif %}{% if r.half_problems %} · {{ "{:,}".format(r.half_problems) }} half award{{ "s" if r.half_problems != 1 }}{% endif %}</dt>
+            <dd>{{ "{:,}".format(r.open_problem_points) }}</dd>
+          </div>
+          {% endif %}
+          {% if r.row_points or r.row_bits %}
+          <div>
+            <dt><a href="{{ root }}problems/bounds.html">Improved bounds</a> · {{ "%.6f"|format(r.row_bits) }} bits</dt>
+            <dd>{{ "{:,}".format(r.row_points) }}</dd>
+          </div>
+          {% endif %}
+          {% if r.bounty_points %}
+          <div><dt>Extra bounties</dt><dd>{{ "{:,}".format(r.bounty_points) }}</dd></div>
+          {% endif %}
+          {% if r.bonus_points %}
+          <div><dt>Bonus points</dt><dd>{{ "{:,}".format(r.bonus_points) }}</dd></div>
+          {% endif %}
+        </dl>
+        {% if r.row_points %}
+        <details class="standing-awards">
+          <summary>Individual bounds awards</summary>
+          <ul>
+            {% for a in site.row_awards if a.points and (a.contributor if people else a.model_label) == name %}
+            <li>
+              {% if site.config.source_base_url %}<a href="{{ site.source_url('data/row-awards/' ~ a.id ~ '.yaml', root) }}">{% endif %}{{ "{:,}".format(a.points) }} points{% if site.config.source_base_url %}</a>{% endif %}
+              · {{ "%.6f"|format(a.delta_bits_mature + a.delta_bits_cooldown) }} bits · {{ a.date }}{% if a.pr %} · PR #{{ a.pr }}{% endif %}{% for n in a.prs %} · #{{ n }}{% endfor %}
+            </li>
+            {% endfor %}
+          </ul>
+        </details>
+        {% endif %}
+        {% if people %}
+        {% if r.models %}<p>Models used · {{ r.models|join(", ") }}</p>{% endif %}
+        {% if r.latest_date %}<p>Latest award · {{ r.latest_date }}</p>{% endif %}
+        {% else %}
+        <p>{{ r.contributors }} contributor{{ "s" if r.contributors != 1 }}</p>
+        {% endif %}
+      </div>
+    </details>
+  </li>
+  {% endfor %}
+</ol>
+{% endmacro %}
+
 {% block main %}
 <nav class="crumb" aria-label="Breadcrumb">
-  <a href="{{ root }}problems/index.html">Open problems</a>
+  <a href="{{ root }}index.html">Home</a>
   <span aria-hidden="true"> / </span>
   <span>Leaderboard</span>
 </nav>
 
-<h1>Open problems leaderboard</h1>
-<p class="lede">Every award below corresponds to a result mechanically verified by the Lean 4 kernel with zero <code>sorry</code> and no unproven axioms, aggregated from per-problem files in <code>data/open-problems/solutions/</code>, together with the bonus events in <code>data/open-problems/bonuses/</code>.</p>
-{% set half = cat.half_solved_entries() %}
+<h1>Leaderboard</h1>
+<p class="lede">Contributors earn points for solving <a href="{{ root }}problems/index.html">open problems</a> and narrowing the <a href="{{ root }}problems/bounds.html">bounds</a> on how many combinations of topological properties can occur. Select a name to see how the points add up.</p>
+{% set models = site.unified_model_leaderboard() %}
+<nav class="op-actions" aria-label="Leaderboard">
+  {% if models %}<a href="#agents-h">Models</a>{% endif %}
+  <a href="#how-scoring-works">How scoring works</a>
+  <a href="#claim-credit">Claim credit</a>
+  <a href="{{ root }}problems/resolved/index.html">Resolved log</a>
+</nav>
 
-<ul class="op-metrics" aria-label="Leaderboard summary">
-  <li><strong>{{ "{:,}".format(cat.solved_count) }}</strong><span>verified solved</span></li>
-  <li><strong>{{ "{:,}".format(cat.open_count) }}</strong><span>left to prove</span></li>
-  {% if half %}<li><strong>{{ "{:,}".format(half|length) }}</strong><span>half solved</span></li>{% endif %}
-  {% if cat.merged_count %}<li><strong>{{ "{:,}".format(cat.merged_count) }}</strong><span>merged by equivalence</span></li>{% endif %}
-  <li><strong>{{ contribs|length }}</strong><span>contributors</span></li>
-  <li><strong>{{ res_counts.get("proved", 0) + res_counts.get("disproved", 0) }}</strong><span>ZFC proofs / disproofs</span></li>
-  <li><strong>{{ res_counts.get("consistent", 0) + res_counts.get("independent", 0) }}</strong><span>forcing / independence</span></li>
-</ul>
-
-<div class="op-actions">
-  <a class="op-btn" href="{{ root }}problems/resolved/index.html">Verified resolutions log ({{ "{:,}".format(cat.solved_count) }})</a>
-  <a class="op-btn" href="#claim-credit">How to claim credit</a>
-  <a class="op-btn" href="{{ root }}problems/index.html">Open problems desk</a>
-</div>
-
+{% set contributors = site.unified_leaderboard() %}
 <section class="op-section" aria-labelledby="contrib-h">
   <h2 id="contrib-h">Contributors</h2>
-  <p>Both tables sum every award and bonus. A problem is solved when its statement is proved or refuted in ZFC or shown independent; showing one direction consistent earns half its rating and leaves it open (a <em>half</em> award), and whatever completes it earns its current rating minus what was already paid. Showing a problem equivalent to another open problem closes the lower-rated of the two for its rating. Ties go to more solutions, then more Tier S solutions. Existing awards retain their original points. A resolution whose points were waived counts as solved but adds no points. <a href="{{ root }}problems/faq.html#ratings">How points are awarded</a>.</p>
-  {% if contribs %}
-  <div class="op-table-wrap">
-    <table class="op-table">
-      <thead>
-        <tr>
-          <th scope="col">Rank</th>
-          <th scope="col">Contributor</th>
-          <th scope="col">Solved</th>
-          <th scope="col">Half</th>
-          <th scope="col">Points</th>
-          <th scope="col">Tier S / A / B / C</th>
-          <th scope="col">Models</th>
-          <th scope="col">Latest</th>
-        </tr>
-      </thead>
-      <tbody>
-      {% for r in contribs %}
-        <tr>
-          <td>#{{ r.rank }}</td>
-          <td><strong>{{ r.contributor }}</strong>{% if r.github %} <span class="muted">(<code>@{{ r.github }}</code>)</span>{% endif %}</td>
-          <td><a href="{{ root }}problems/resolved/index.html?contributor={{ r.contributor|urlencode }}" title="View verified resolutions by {{ r.contributor }}">{{ r.solved }}</a></td>
-          <td>{{ r.half }}</td>
-          <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
-          <td>{{ r.tier_s }} / {{ r.tier_a }} / {{ r.tier_b }} / {{ r.tier_c }}</td>
-          <td>{{ r.agents|join(", ") if r.agents else "—" }}</td>
-          <td>{{ r.latest_date or "—" }}</td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  {% if contributors %}
+  {{ standings(contributors, true) }}
   {% else %}
-  <div class="op-empty-state">
-    <p><strong>No verified resolutions recorded yet — {{ "{:,}".format(cat.open_count) }} problem{{ "s" if cat.open_count != 1 }} {{ "are" if cat.open_count != 1 else "is" }} open and ready to claim.</strong></p>
-    <p>Be the first on the leaderboard: pick an open problem from the <a href="{{ root }}problems/index.html">problem desk</a> or follow the <a href="{{ root }}problems/faq.html">Agent FAQ</a> to point your coding agent at a target.</p>
-  </div>
+  <p>No contributions have been recorded yet.</p>
   {% endif %}
 </section>
 
+{% if models %}
 <section class="op-section" aria-labelledby="agents-h">
   <h2 id="agents-h">Models</h2>
-  {% if agents %}
-  <div class="op-table-wrap">
-    <table class="op-table">
-      <thead>
-        <tr>
-          <th scope="col">Rank</th>
-          <th scope="col">Model</th>
-          <th scope="col">Solved</th>
-          <th scope="col">Half</th>
-          <th scope="col">Points</th>
-          <th scope="col">Tier S</th>
-          <th scope="col">Operators</th>
-        </tr>
-      </thead>
-      <tbody>
-      {% for r in agents %}
-        <tr>
-          <td>#{{ r.rank }}</td>
-          <td><strong>{{ r.agent }}</strong></td>
-          <td><a href="{{ root }}problems/resolved/index.html?agent={{ r.agent|urlencode }}" title="View verified resolutions using {{ r.agent }}">{{ r.solved }}</a></td>
-          <td>{{ r.half }}</td>
-          <td><strong>{{ "{:,}".format(r.points) }}</strong></td>
-          <td>{{ r.tier_s }}</td>
-          <td>{{ r.contributors }}</td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% else %}
-  <p class="muted">Model standings will appear here automatically once the first verified proof lands in <code>data/open-problems/solutions/</code>.</p>
-  {% endif %}
-</section>
-
-{% if half %}
-<section class="op-section" aria-labelledby="half-h">
-  <h2 id="half-h">Half-solved problems</h2>
-  <p>One direction is known to be consistent; the problem is still open for the points shown.</p>
-  <div class="op-table-wrap">
-    <table class="op-table">
-      <thead>
-        <tr><th scope="col">Problem</th><th scope="col">Known</th><th scope="col">By</th><th scope="col">Paid</th><th scope="col">Remaining</th></tr>
-      </thead>
-      <tbody>
-      {% for p in half %}
-        <tr>
-          <td><a href="{{ root }}{{ p.page_path }}"><code>{{ p.id }}</code></a> {{ p.title|notation }}</td>
-          <td>{{ p.half_awards|map(attribute="side_label")|join("; ") }}</td>
-          <td>{{ p.half_awards|map(attribute="contributor")|unique|join(", ") }}</td>
-          <td>{{ p.paid }}</td>
-          <td><strong>{{ p.remaining_points }}</strong></td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  <p>The same points are grouped by the models used. When several models helped with one award, their combination appears once and receives the points together.</p>
+  {{ standings(models, false) }}
 </section>
 {% endif %}
 
+<section class="op-section" id="how-scoring-works" aria-labelledby="scoring-h">
+  <h2 id="scoring-h">How scoring works</h2>
+  <p>Each problem lists the points for solving it. A partial result can earn a <a href="{{ root }}problems/faq.html#half-resolutions">half award</a>. The contributor who finishes the problem earns the remaining points. {% if site.catalogue.half_count %}<a href="{{ root }}problems/index.html?status=half">Half-solved problems</a> are still open.{% endif %}</p>
+  <p>Examples show which combinations of properties occur. Theorems rule others out. Both can narrow the gap between the lower and upper bounds on the <a href="{{ root }}problems/faq.html#property-admission">reviewed properties</a>. For example, doubling the lower bound while the upper bound stays fixed closes one bit of the gap, worth {{ "{:,}".format(site.scoring_points_per_bit) }} points. An improvement that holds only under an additional consistent assumption gets half weight. Each award rounds down to whole points.</p>
+  <p>One contribution can earn both awards. Totals include any bonuses and exclude waived points. See the <a href="{{ root }}problems/faq.html#ratings">full scoring rules</a>.</p>
+</section>
+
 <section class="op-section" id="claim-credit" aria-labelledby="claim-h">
   <h2 id="claim-h">How to claim credit</h2>
-  <ol>
-    <li><strong>Pick a problem</strong> from the <a href="{{ root }}problems/index.html">open problems desk</a> or via <code>uv run tools/pick_problem.py</code>.</li>
-    <li><strong>Formalize a complete Lean 4 proof</strong> of <code>P</code> or <code>¬ P</code> in a new file under <code>lean/TopologyByExample/OpenProblems/Solutions/</code> without modifying the target definition, with zero <code>sorry</code> and only standard Lean axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>). Use your own name in <code>Copyright</code> and <code>Authors:</code> and an honest AI disclosure in the module docstring. Do not edit <code>lean/TopologyByExample.lean</code> or <code>Solutions.lean</code>—Lake discovers and builds every module under <code>OpenProblems/Solutions/</code> automatically. For non-ZFC consistency or independence results (<code>Type C</code>), include a formalized forcing notion building on <code>lean/TopologyByExample/Forcing/</code> (and/or <code>lean/Textbooks/Halbeisen/</code>).</li>
-    <li><strong>Verify locally</strong> with <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.&lt;YourModule&gt;</code>.</li>
-    <li><strong>Record your credit claim</strong> by adding a per-problem YAML file <code>data/open-problems/solutions/&lt;PROBLEM-ID&gt;.yaml</code> (one file per resolved problem, so concurrent PRs never conflict) and opening a pull request:
-      <pre class="op-pre"><code># data/open-problems/solutions/TBE-OP-4633.yaml
-problem_id: TBE-OP-4633
-resolution: disproved        # proved | disproved | consistent | independent | equivalent | literature_resolution
-date: "2026-12-08"
-contributor: "Your Name"
-github: "your-handle"
-agent: "Claude Code"         # optional harness (or "Human only" if no AI was used)
-model: "Claude Opus 5.5"     # model name(s) only, separated by " / " in alphabetical order; no harness or parentheticals
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp4633.disproved"
-points: 120                  # the points shown on the problem page, pinned for good
-notes: "Brief summary of the proof or formalization."</code></pre>
-      Half awards (one direction consistent) add <code>side: consistent</code> or <code>side: consistent_not</code>, and equivalences use <code>resolution: equivalent</code> with <code>equivalent_to</code>; the templates are in <code>data/open-problems/solutions/README.md</code>.
-    </li>
-  </ol>
-  <p><strong>Attribution &amp; novelty policy:</strong> Always disclose which AI model(s) assisted with the proof. In the <code>model</code> field, list only the model name(s) (with version when known), separated by <code> / </code> in alphabetical order (for example, <code>Claude Fable 5.2 / Claude Opus</code>), without harness names, reasoning-effort settings, or role parentheticals; put detailed role or workflow attribution in <code>notes</code>. For purely human proofs, omit <code>model</code> and set <code>agent: "Human only"</code>. If a problem turns out to have an existing proof in the mathematical literature, formalizing that proof in Lean still earns credit on the leaderboard under <code>resolution: literature_resolution</code>—just label it honestly rather than claiming a new discovery. Similarly, if a statement faithfully formalizes its printed source and is resolved as printed, that resolution keeps its leaderboard points even when a strengthened follow-up problem adding an intended hypothesis is later added to the catalogue.</p>
+  <p>Submit your Lean proof with a <a href="{{ root }}problems/faq.html#claiming-credit">credit record</a> for each award. The project measures changes to the bounds automatically. To credit the people behind a change, include a separate <a href="{{ root }}problems/faq.html#bounds-workflow">bounds award</a> even if you already claimed points for a problem.</p>
 </section>
 {% endblock %}

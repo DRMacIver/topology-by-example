@@ -5,13 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Topology.ContinuousMap.Algebra
-public import Mathlib.Topology.Connected.LocallyConnected
-public import TopologyByExample.Theorems.DeletedProduct
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.SeparationVariants
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+import Mathlib.Topology.UniformSpace.Uniformizable
+public import TopologyByExample.Spaces.OmegaOne
+import TopologyByExample.Operators.Product
+import TopologyByExample.Spaces.TychonoffPlank
+import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.CountableChainCondition
+import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Alexandroff plank

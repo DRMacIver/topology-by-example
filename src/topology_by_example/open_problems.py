@@ -9,8 +9,12 @@ bibliographic metadata so both the static site generator and CLI tools (such as
 from __future__ import annotations
 
 import collections
+import copy
+import functools
+import hashlib
 import json
 import math
+import os
 import random
 import re
 from dataclasses import dataclass, field, replace
@@ -19,6 +23,17 @@ from typing import Any, Iterable, Mapping
 
 from . import REPO_ROOT
 from .yaml_load import safe_load_yaml
+
+try:
+    from ._query import load_solutions_dir as _LOAD_SOLUTIONS_DIR
+    from ._query import parse_catalogue_json_bytes as _PARSE_CATALOGUE_JSON_BYTES
+    from ._query import read_yaml_dir as _READ_YAML_DIR
+    from ._query import stat_fingerprint as _NATIVE_STAT_FP
+except ImportError:
+    _LOAD_SOLUTIONS_DIR = None
+    _PARSE_CATALOGUE_JSON_BYTES = None
+    _READ_YAML_DIR = None
+    _NATIVE_STAT_FP = None
 
 DEFAULT_CATALOGUE_PATH = REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json"
 DEFAULT_SOLUTIONS_PATH = REPO_ROOT / "data" / "open-problems" / "solutions"
@@ -163,7 +178,7 @@ PROVENANCE_LABELS = {
 }
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class SolutionRecord:
     """A verified resolution entry from ``data/open-problems/solutions/<ID>.yaml``."""
 
@@ -216,7 +231,7 @@ class SolutionRecord:
         return self.model or self.agent or "Unspecified"
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class BonusEvent:
     """A discrete leaderboard bonus from ``data/open-problems/bonuses/<ID>.yaml``.
 
@@ -261,7 +276,7 @@ class SourceCitation:
         return base
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class OpenProblemEntry:
     """One problem from ``catalogue.json``, paired with optional verified solution."""
 
@@ -293,6 +308,7 @@ class OpenProblemEntry:
     awards: tuple[SolutionRecord, ...] = ()
     difficulty: str = "unknown"
     difficulty_reason: str = ""
+    bounty_override: int | None = None
     legacy_points: int | None = None
     # ``open`` | ``half`` | ``solved`` | ``merged``, derived from the awards (``derive_state``).
     state: str = "open"
@@ -313,8 +329,16 @@ class OpenProblemEntry:
 
     @property
     def rating(self) -> int:
-        """The live catalogue rating."""
+        """The fixed bounty for this problem (explicit ``bounty`` in catalogue.json when set,
+        else calibrated from its historical tier/difficulty value)."""
+        if self.bounty_override is not None:
+            return self.bounty_override
         return problem_points(self.tier, self.difficulty)
+
+    @property
+    def bounty(self) -> int:
+        """Alias for the problem's fixed bounty (:attr:`rating`)."""
+        return self.rating
 
     def award_points(self, award: SolutionRecord) -> int:
         """The points ``award`` pays (0 when waived, the frozen ``legacy_points`` award for an
@@ -330,6 +354,10 @@ class OpenProblemEntry:
     @property
     def paid(self) -> int:
         """The total already paid on the problem by its awards (bonuses excluded)."""
+        if not self.awards:
+            return 0
+        if len(self.awards) == 1:
+            return self.award_points(self.awards[0])
         return sum(self.award_points(a) for a in self.awards)
 
     @property
@@ -337,6 +365,8 @@ class OpenProblemEntry:
         """Points still on offer: the current rating minus what was paid (0 once closed)."""
         if self.is_solved:
             return 0
+        if not self.awards:
+            return self.rating
         return completion_points(self.rating, self.paid)
 
     @property
@@ -387,6 +417,14 @@ class OpenProblemEntry:
     @property
     def is_half_solved(self) -> bool:
         return self.state == "half"
+
+    @property
+    def remaining_consistency_target(self) -> str:
+        """The model still needed to complete a split consistency proof."""
+        if not self.is_half_solved:
+            return ""
+        outcome = "fails" if "consistent" in self.known_sides else "holds"
+        return f"a model in which the statement {outcome}"
 
     @property
     def is_merged(self) -> bool:
@@ -492,7 +530,15 @@ class OpenProblemsCatalogue:
 
     def merged_from(self, problem_id: str) -> tuple[OpenProblemEntry, ...]:
         """Problems merged (directly) into ``problem_id`` by an equivalence award."""
-        return tuple(p for p in self.problems if p.merged_into == problem_id)
+        return self._merged_from.get(problem_id, ())
+
+    @functools.cached_property
+    def _merged_from(self) -> dict[str, tuple[OpenProblemEntry, ...]]:
+        out: dict[str, list[OpenProblemEntry]] = {}
+        for p in self.problems:
+            if p.merged_into:
+                out.setdefault(p.merged_into, []).append(p)
+        return {k: tuple(v) for k, v in out.items()}
 
     def bonuses_for(self, problem_id: str) -> tuple[BonusEvent, ...]:
         return tuple(b for b in self.bonuses if problem_id in b.problem_ids)
@@ -641,7 +687,46 @@ class OpenProblemsCatalogue:
         return half
 
 
+def _stat_key(path: Path) -> tuple[str, int, int, int] | None:
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return (str(path), st.st_mtime_ns, st.st_size, st.st_ino)
+
+
+#: The citations of a repository root, by the name, time, size and inode of every file they are
+#: read from (``_citation_inputs``): the catalogue is loaded many times by one process, and these
+#: bibliographic files do not change under it.
+_CITATIONS: dict[str, tuple[tuple, dict[str, SourceCitation]]] = {}
+
+
+def _citation_inputs(repo_root: Path) -> tuple:
+    ref_dir = repo_root / "notes" / "reference-index" / "sources"
+    listed: list = []
+    if ref_dir.is_dir():
+        listed = [_stat_key(f) for f in sorted(ref_dir.glob("*.json"))]
+    survey_dir = repo_root / "notes" / "open-problems-survey"
+    return (
+        tuple(listed),
+        _stat_key(survey_dir / "acquired-books.json"),
+        _stat_key(survey_dir / "tier3-acquired-references.json"),
+        _stat_key(repo_root / "data" / "sources" / "index.yaml"),
+    )
+
+
 def _load_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
+    """The citation of every source (a new dict each call; the citations are immutable)."""
+    inputs = _citation_inputs(repo_root)
+    kept = _CITATIONS.get(str(repo_root))
+    if kept is None or kept[0] != inputs:
+        if len(_CITATIONS) >= 64:
+            _CITATIONS.clear()
+        kept = _CITATIONS[str(repo_root)] = (inputs, _read_source_citations(repo_root))
+    return dict(kept[1])
+
+
+def _read_source_citations(repo_root: Path) -> dict[str, SourceCitation]:
     citations: dict[str, SourceCitation] = {}
 
     # 1. notes/reference-index/sources/*.json (fallback)
@@ -863,6 +948,35 @@ def _resolve_contributor_names(records: list[Any]) -> list[Any]:
     return records
 
 
+#: The awards of a solution file, by its directory, name and text: a process that loads the
+#: ledger again (the tools and the tests do, several times) parses only the files whose text is
+#: new. The key is the whole text, not the file's times, so a file rewritten at once is read
+#: afresh; the records are immutable, and a file that does not parse is not kept.
+_SOLUTION_FILES: dict[tuple[str, str, str], tuple[SolutionRecord, ...]] = {}
+#: Parallel Rust cache keyed by ``directory -> (name -> (blake3_bytes, records))``.
+_SOLUTION_DIR_CACHE: dict[str, dict[str, tuple[bytes, tuple[SolutionRecord, ...]]]] = {}
+#: Whole-directory stat-fingerprint cache for large solution directories (``directory -> (fp, records)``).
+_SOLUTION_DIR_FP_CACHE: dict[str, tuple[str, tuple[SolutionRecord, ...]]] = {}
+
+
+#: By directory and file name, for each solution file :func:`load_solutions` has read: its time
+#: and size when read, and whether its text fully resolves the problem (:func:`solution_closes`).
+#: The query data asks that of every file (``query_kb._resolved_solution_ids``) after the
+#: catalogue has been loaded, and need not read again a file that is as it was.
+_SOLUTION_TEXTS: dict[str, dict[str, tuple[int, int, bool]]] = {}
+
+
+def solution_closes(directory: str, name: str, mtime_ns: int, size: int) -> bool | None:
+    """Whether the solution file ``name`` of ``directory`` fully resolves its problem (a file
+    with one award for one consistent direction does not), if :func:`load_solutions` read the
+    file as it is now (the same time and size); None otherwise."""
+    seen = _SOLUTION_TEXTS.get(os.path.abspath(directory))
+    known = seen.get(name) if seen is not None else None
+    if known is None or known[0] != mtime_ns or known[1] != size:
+        return None
+    return known[2]
+
+
 def load_solutions(path: Path | None) -> list[SolutionRecord]:
     """Parse and validate verified awards from a per-problem directory
     (``data/open-problems/solutions/*.yaml``).
@@ -873,11 +987,133 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
     if not path.is_dir():
         raise ValueError(f"{path}: expected a directory of per-problem solution files")
     out: list[SolutionRecord] = []
-    for f in sorted(p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")):
-        raw = safe_load_yaml(f.read_text(encoding="utf-8"))
-        if raw is None:
-            raise ValueError(f"{f}: empty solution file")
-        out.extend(parse_solution_file(raw, source=str(f), expected_pid=f.stem))
+    directory = os.path.abspath(str(path))
+    seen = _SOLUTION_TEXTS.setdefault(directory, {})
+    if _LOAD_SOLUTIONS_DIR is not None or _READ_YAML_DIR is not None:
+        dir_cache = _SOLUTION_DIR_CACHE.setdefault(directory, {})
+        dir_fp: str | None = None
+        if _NATIVE_STAT_FP is not None and len(dir_cache) >= 50:
+            try:
+                dir_fp = _NATIVE_STAT_FP("solutions-dir", [directory])
+            except OSError:
+                dir_fp = None
+            cached_dir = _SOLUTION_DIR_FP_CACHE.get(directory)
+            if dir_fp is not None and cached_dir is not None and cached_dir[0] == dir_fp:
+                return list(cached_dir[1])
+        known = {name: entry[0] for name, entry in dir_cache.items()}
+        if _LOAD_SOLUTIONS_DIR is not None:
+            rec_fields = [
+                "problem_id", "resolution", "date", "contributor", "lean_declaration",
+                "github", "agent", "model", "forcing_declaration", "pr_url", "notes",
+                "points_waived", "points", "side", "equivalent_to", "negated",
+            ]
+            fp_from_loader: str | None = None
+            try:
+                fast_res = _LOAD_SOLUTIONS_DIR(
+                    directory,
+                    known,
+                    SolutionRecord,
+                    rec_fields,
+                    "solutions-dir" if dir_fp is None else None,
+                )
+                if dir_fp is None and isinstance(fast_res, tuple) and len(fast_res) == 2:
+                    fast_entries, fp_from_loader = fast_res
+                else:
+                    fast_entries = fast_res
+            except (ValueError, TypeError):
+                try:
+                    fast_entries = _LOAD_SOLUTIONS_DIR(directory, known)
+                except ValueError:
+                    fast_entries = None
+            if fast_entries is not None:
+                out = []
+                for name, mtime_ns, size, digest, closes, cached, recs_tuples, fallback, raw_text in fast_entries:
+                    seen[name] = (mtime_ns, size, closes)
+                    if cached:
+                        records = dir_cache[name][1]
+                    elif recs_tuples is not None:
+                        if recs_tuples and type(recs_tuples[0]) is SolutionRecord:
+                            records = recs_tuples
+                        else:
+                            records = tuple(SolutionRecord(*t) for t in recs_tuples)
+                        if len(dir_cache) >= 50_000:
+                            dir_cache.clear()
+                        dir_cache[name] = (digest, records)
+                    else:
+                        f = path / name
+                        raw = safe_load_yaml(raw_text) if raw_text is not None else fallback
+                        if raw is None:
+                            raise ValueError(f"{f}: empty solution file")
+                        records = tuple(parse_solution_file(raw, source=str(f), expected_pid=f.stem))
+                        if len(dir_cache) >= 50_000:
+                            dir_cache.clear()
+                        dir_cache[name] = (digest, records)
+                    out.extend(records)
+                resolved = _resolve_contributor_names(out)
+                if _NATIVE_STAT_FP is not None and len(dir_cache) >= 50:
+                    try:
+                        fp = (
+                            dir_fp
+                            if dir_fp is not None
+                            else (fp_from_loader if fp_from_loader is not None else _NATIVE_STAT_FP("solutions-dir", [directory]))
+                        )
+                        if len(_SOLUTION_DIR_FP_CACHE) >= 8:
+                            _SOLUTION_DIR_FP_CACHE.clear()
+                        _SOLUTION_DIR_FP_CACHE[directory] = (fp, tuple(resolved))
+                    except OSError:
+                        pass
+                return resolved
+        try:
+            entries = _READ_YAML_DIR(directory, known) if _READ_YAML_DIR is not None else None
+        except ValueError:
+            entries = None
+        if entries is not None:
+            out = []
+            for name, mtime_ns, size, digest, closes, cached, parsed, raw_text in entries:
+                seen[name] = (mtime_ns, size, closes)
+                if cached:
+                    records = dir_cache[name][1]
+                else:
+                    f = path / name
+                    raw = safe_load_yaml(raw_text) if raw_text is not None else parsed
+                    if raw is None:
+                        raise ValueError(f"{f}: empty solution file")
+                    records = tuple(parse_solution_file(raw, source=str(f), expected_pid=f.stem))
+                    if len(dir_cache) >= 50_000:
+                        dir_cache.clear()
+                    dir_cache[name] = (digest, records)
+                out.extend(records)
+            resolved = _resolve_contributor_names(out)
+            if _NATIVE_STAT_FP is not None and len(dir_cache) >= 50:
+                try:
+                    fp = dir_fp if dir_fp is not None else _NATIVE_STAT_FP("solutions-dir", [directory])
+                    if len(_SOLUTION_DIR_FP_CACHE) >= 8:
+                        _SOLUTION_DIR_FP_CACHE.clear()
+                    _SOLUTION_DIR_FP_CACHE[directory] = (fp, tuple(resolved))
+                except OSError:
+                    pass
+            return resolved
+    # (thousands of files: one directory scan says which are files, and names sort as paths do)
+    with os.scandir(path) as entries:
+        names = sorted(e.name for e in entries
+                       if os.path.splitext(e.name)[1] in (".yaml", ".yml") and e.is_file())
+    for name in names:
+        with open(os.path.join(directory, name), encoding="utf-8") as handle:
+            text = handle.read()
+            st = os.fstat(handle.fileno())
+        seen[name] = (st.st_mtime_ns, st.st_size,
+                      not ("side: consistent" in text and "awards:" not in text))
+        records = _SOLUTION_FILES.get((directory, name, text))
+        if records is None:
+            f = path / name
+            raw = safe_load_yaml(text)
+            if raw is None:
+                raise ValueError(f"{f}: empty solution file")
+            records = tuple(parse_solution_file(raw, source=str(f), expected_pid=f.stem))
+            if len(_SOLUTION_FILES) >= 50_000:
+                _SOLUTION_FILES.clear()
+            _SOLUTION_FILES[directory, name, text] = records
+        out.extend(records)
     return _resolve_contributor_names(out)
 
 
@@ -927,7 +1163,12 @@ def load_bonuses(path: Path | None) -> list[BonusEvent]:
     if path is None or not path.is_dir():
         return []
     out = []
-    for f in sorted(p for p in path.iterdir() if p.is_file() and p.suffix in (".yaml", ".yml")):
+    # (thousands of files: one directory scan says which are files, and names sort as paths do)
+    with os.scandir(path) as entries:
+        names = sorted(e.name for e in entries
+                       if os.path.splitext(e.name)[1] in (".yaml", ".yml") and e.is_file())
+    for name in names:
+        f = path / name
         raw = safe_load_yaml(f.read_text(encoding="utf-8"))
         out.append(parse_bonus(raw, source=str(f), expected_id=f.stem))
     return out
@@ -976,6 +1217,13 @@ def _flip(side: str, negated: bool) -> str:
     return NEGATED_SIDE.get(side, side) if negated else side
 
 
+def _catalogue_stat_key(path: Path) -> tuple[str, int, int, int] | None:
+    # Only the repository catalogue is assumed stable during a build. Callers
+    # can rewrite other catalogues in place within a single filesystem tick.
+    # Hash their bytes on each read and still reuse the parsed data by digest.
+    return _stat_key(path) if path == DEFAULT_CATALOGUE_PATH else None
+
+
 def load_open_problems_catalogue(
     catalogue_path: Path = DEFAULT_CATALOGUE_PATH,
     solutions_path: Path | None = DEFAULT_SOLUTIONS_PATH,
@@ -984,21 +1232,363 @@ def load_open_problems_catalogue(
 ) -> OpenProblemsCatalogue:
     """Load the open-problems catalogue JSON, verified awards, and the bonus ledger
     (``bonuses_path="auto"``: the ``bonuses`` directory beside ``solutions_path``)."""
-    data = json.loads(catalogue_path.read_text(encoding="utf-8"))
-    legacy = data.get("legacy_points", {})
-    if not isinstance(legacy, dict) or any(type(n) is not int or not 55 <= n <= 99 for n in legacy.values()):
-        raise ValueError("legacy_points must map problem IDs to original scores from 55 to 99")
+    stat = _catalogue_stat_key(catalogue_path)
+    known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
+    content: bytes | None = None
+    if stat is not None and known is not None and known[0] == stat and (
+        known[1] in _PARSED_CATALOGUES or known[1] in _PARSED_CATALOGUES_FAST
+    ):
+        digest = known[1]
+    else:
+        content = catalogue_path.read_bytes()
+        digest = hashlib.blake2b(content, digest_size=20).digest()
+        if stat is not None:
+            _CATALOGUE_FILES[stat[0]] = (stat, digest)
     solutions_list = load_solutions(solutions_path)
     if bonuses_path == "auto":
         bonuses_path = default_bonuses_path(solutions_path)
     bonuses = load_bonuses(Path(bonuses_path) if bonuses_path else None)
-    # Handle-only bonus credits resolve against the names used on awards too.
-    resolved = _resolve_contributor_names([*solutions_list, *bonuses])
-    bonuses = resolved[len(solutions_list):]
+    sources = _load_source_citations(repo_root)
+    key = (digest, tuple(solutions_list), tuple(bonuses), tuple(sources.items()))
+    kept = _CATALOGUES.pop(key, None)
+    if kept is not None:
+        _CATALOGUES[key] = kept  # LRU touch
+    else:
+        fast = _PARSED_CATALOGUES_FAST.pop(digest, None)
+        if fast is not None:
+            _PARSED_CATALOGUES_FAST[digest] = fast
+            kept = _build_catalogue_fast(fast, solutions_list, bonuses, sources)
+        else:
+            if _PARSE_CATALOGUE_JSON_BYTES is not None:
+                if content is None:
+                    content = catalogue_path.read_bytes()
+                fast = _PARSE_CATALOGUE_JSON_BYTES(content)
+            if fast is not None:
+                if len(_PARSED_CATALOGUES_FAST) >= 16:
+                    del _PARSED_CATALOGUES_FAST[next(iter(_PARSED_CATALOGUES_FAST))]
+                _PARSED_CATALOGUES_FAST[digest] = fast
+                kept = _build_catalogue_fast(fast, solutions_list, bonuses, sources)
+            else:
+                data = _PARSED_CATALOGUES.pop(digest, None)
+                if data is not None:
+                    _PARSED_CATALOGUES[digest] = data  # LRU touch
+                else:
+                    if content is None:
+                        content = catalogue_path.read_bytes()
+                    data = _parsed_catalogue(content, digest)
+                kept = _build_catalogue(data, solutions_list, bonuses, sources)
+        if len(_CATALOGUES) >= 32:
+            del _CATALOGUES[next(iter(_CATALOGUES))]
+        _CATALOGUES[key] = kept
+    return _own_copy(kept)
+
+
+#: The last few catalogues built, by everything they are built from (a digest of the catalogue's
+#: bytes, the awards, the bonuses and the citations, all immutable): one process loads the same
+#: catalogue many times. A failed load is not kept, and each caller gets containers of its own
+#: (:func:`_own_copy`).
+_CATALOGUES: dict[tuple, OpenProblemsCatalogue] = {}
+
+
+def _own_copy(catalogue: OpenProblemsCatalogue) -> OpenProblemsCatalogue:
+    """``catalogue`` with its dicts copied (their values are immutable) and its ledger copied
+    deeply, so that a caller changing what it was given leaves the kept catalogue alone."""
+    return replace(
+        catalogue,
+        by_id=dict(catalogue.by_id),
+        index_by_id=dict(catalogue.index_by_id),
+        by_slug=dict(catalogue.by_slug),
+        by_domain=dict(catalogue.by_domain),
+        domain_labels=dict(catalogue.domain_labels),
+        sources=dict(catalogue.sources),
+        coverage_ledger=copy.deepcopy(catalogue.coverage_ledger),
+        follow_ups_by_id=dict(catalogue.follow_ups_by_id),
+        lean_snippet_lengths=dict(catalogue.lean_snippet_lengths),
+    )
+
+
+#: The parsed JSON of the last few catalogue files read, by a digest of their bytes (the real
+#: one is 17 MB, and one process reads it many times).
+_PARSED_CATALOGUES: dict[bytes, Any] = {}
+#: Fast Rust-parsed catalogue tuples keyed by file digest.
+_PARSED_CATALOGUES_FAST: dict[bytes, Any] = {}
+
+
+def _parsed_catalogue(content: bytes, digest: bytes | None = None) -> Any:
+    if digest is None:
+        digest = hashlib.blake2b(content, digest_size=20).digest()
+    data = _PARSED_CATALOGUES.pop(digest, None)
+    if data is not None:
+        _PARSED_CATALOGUES[digest] = data  # LRU touch
+        return data
+    data = json.loads(content.decode("utf-8"))
+    if len(_PARSED_CATALOGUES) >= 16:
+        del _PARSED_CATALOGUES[next(iter(_PARSED_CATALOGUES))]
+    _PARSED_CATALOGUES[digest] = data
+    return data
+
+
+def read_catalogue_json(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> Any:
+    """The parsed JSON of a catalogue file, **to be read only**: the object is shared with every
+    other reader of a file with the same bytes in this process. A caller that edits the
+    catalogue parses the file itself."""
+    return read_catalogue_json_digest(catalogue_path)[0]
+
+
+#: By path, for a catalogue file this process has read: the file's name, time, size and inode
+#: when it was read, and the digest of its bytes.
+_CATALOGUE_FILES: dict[str, tuple[tuple[str, int, int, int], bytes]] = {}
+
+
+def read_catalogue_json_digest(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> tuple[Any, bytes]:
+    """:func:`read_catalogue_json` of a catalogue file with the digest of its bytes.
+
+    Reuse the digest of the repository catalogue while its file metadata is unchanged.
+    """
+    stat = _catalogue_stat_key(catalogue_path)
+    known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
+    if stat is not None and known is not None and known[0] == stat:
+        data = _PARSED_CATALOGUES.get(known[1])
+        if data is not None:
+            return data, known[1]
+    content = catalogue_path.read_bytes()
+    digest = hashlib.blake2b(content, digest_size=20).digest()
+    if stat is not None:
+        if len(_CATALOGUE_FILES) >= 64:
+            _CATALOGUE_FILES.clear()
+        _CATALOGUE_FILES[stat[0]] = (stat, digest)
+    return _parsed_catalogue(content, digest), digest
+
+
+def _get_parsed_catalogue_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> tuple[tuple[Any, ...], bytes] | None:
+    if _PARSE_CATALOGUE_JSON_BYTES is None:
+        return None
+    stat = _catalogue_stat_key(catalogue_path)
+    known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
+    fast = None
+    digest = None
+    if stat is not None and known is not None and known[0] == stat:
+        digest = known[1]
+        fast = _PARSED_CATALOGUES_FAST.get(digest)
+    if fast is None:
+        content = catalogue_path.read_bytes()
+        digest = hashlib.blake2b(content, digest_size=20).digest()
+        if stat is not None:
+            if len(_CATALOGUE_FILES) >= 64:
+                _CATALOGUE_FILES.clear()
+            _CATALOGUE_FILES[stat[0]] = (stat, digest)
+        fast = _PARSED_CATALOGUES_FAST.get(digest)
+        if fast is None:
+            fast = _PARSE_CATALOGUE_JSON_BYTES(content)
+            if fast is None:
+                return None
+            if len(_PARSED_CATALOGUES_FAST) >= 16:
+                del _PARSED_CATALOGUES_FAST[next(iter(_PARSED_CATALOGUES_FAST))]
+            _PARSED_CATALOGUES_FAST[digest] = fast
+    return fast, digest
+
+
+def read_catalogue_meta_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> tuple[dict[str, dict[str, Any]], bytes] | None:
+    """Fast path for ``query_kb._catalogue_meta`` reusing Rust-parsed catalogue tuples without
+    running Python ``json.loads`` over the 17 MB catalogue file."""
+    got = _get_parsed_catalogue_fast(catalogue_path)
+    if got is None:
+        return None
+    fast, digest = got
+    raw_tuples = fast[5]
+    meta_by_id = {
+        t[0]: {
+            "id": t[0],
+            "title": t[3],
+            "domain": t[4],
+            "tier": t[10],
+            "lean_file": t[20],
+            "lean_line": t[21],
+        }
+        for t in raw_tuples
+    }
+    return meta_by_id, digest
+
+
+def read_catalogue_target_stubs_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> list[dict[str, str]] | None:
+    """Fast path for ``reconstruction.catalogue_targets`` reusing Rust-parsed catalogue tuples
+    without running Python ``json.loads`` over the 17 MB catalogue file."""
+    got = _get_parsed_catalogue_fast(catalogue_path)
+    if got is None:
+        return None
+    raw_tuples = got[0][5]
+    return [
+        {"id": t[0], "locator": t[15], "lean_name": t[18], "lean_module": t[19]}
+        for t in raw_tuples
+    ]
+
+
+def _build_catalogue_fast(
+    fast: tuple[Any, ...],
+    solutions_list: list[SolutionRecord],
+    bonuses: list[BonusEvent],
+    sources: dict[str, SourceCitation],
+) -> OpenProblemsCatalogue:
+    """Fast builder from Rust-parsed catalogue tuples (identical validation and output to `_build_catalogue`)."""
+    legacy, ledger_json, total_new_definitions, total_modules, generated, raw_tuples = fast
+    if bonuses:
+        resolved = _resolve_contributor_names([*solutions_list, *bonuses])
+        bonuses = resolved[len(solutions_list):]
     awards_by_id: dict[str, list[SolutionRecord]] = collections.defaultdict(list)
     for sol in solutions_list:
         awards_by_id[sol.problem_id].append(sol)
-    sources = _load_source_citations(repo_root)
+    raw_ids = {t[0] for t in raw_tuples}
+    model_questions = {t[0]: t[27] for t in raw_tuples if t[27]}
+    if unknown_sols := sorted(set(awards_by_id) - raw_ids):
+        raise ValueError(f"solutions ledger references unknown problem_id(s): {', '.join(unknown_sols)}")
+    if unknown_awards := sorted(set(legacy) - raw_ids):
+        raise ValueError(f"legacy_points references unknown problem IDs {unknown_awards}")
+    for b in bonuses:
+        if unknown := sorted(set(b.problem_ids) - raw_ids):
+            raise ValueError(f"bonus {b.id} references unknown problem IDs {unknown}")
+    errors: list[str] = []
+    own_state: dict[str, str] = {}
+    edges: dict[str, tuple[str, bool]] = {}
+    for pid, awards in awards_by_id.items():
+        mq = model_questions.get(pid, "")
+        errors += validate_awards(pid, awards, mq)
+        own_state[pid] = derive_state(awards, mq)
+        frozen = legacy.get(pid)
+        unpinned = [a for a in awards if a.points is None and not a.points_waived]
+        for sol in awards:
+            if frozen is not None and sol.points is not None and not sol.points_waived and sol.points != frozen:
+                errors.append(
+                    f"{pid}: pinned points {sol.points} differ from the frozen legacy award {frozen}"
+                )
+        floating = len(awards) == 1 and not awards[0].is_half and not awards[0].is_equivalence
+        if unpinned and (frozen is None or len(awards) > 1) and not floating:
+            errors.append(
+                f"{pid}: solution record must pin its award (`points: N`, the problem's "
+                "rating when solved) or set `points_waived: true`"
+            )
+        for sol in awards:
+            if sol.is_equivalence:
+                if sol.equivalent_to not in raw_ids:
+                    errors.append(f"{pid}: equivalent_to names unknown problem {sol.equivalent_to!r}")
+                elif sol.equivalent_to in model_questions:
+                    errors.append(f"{pid}: equivalent_to names the model question {sol.equivalent_to}, "
+                                  "which no problem can be merged into")
+                else:
+                    edges[pid] = (sol.equivalent_to, sol.negated)
+    survivors: dict[str, tuple[str, bool]] = {}
+    for start in edges:
+        seen = [start]
+        cur, parity = start, False
+        while cur in edges and own_state.get(cur) == "merged":
+            cur, neg = edges[cur]
+            parity ^= neg
+            if cur in seen:
+                errors.append(f"{start}: equivalence awards form a cycle ({' -> '.join(seen + [cur])})")
+                break
+            seen.append(cur)
+        else:
+            survivors[start] = (cur, parity)
+    if errors:
+        raise ValueError("invalid open-problem awards:\n" + "\n".join(errors))
+
+    entries: list[OpenProblemEntry] = []
+    by_id: dict[str, OpenProblemEntry] = {}
+    by_slug: dict[str, OpenProblemEntry] = {}
+    domain_buckets: dict[str, list[OpenProblemEntry]] = collections.defaultdict(list)
+    domain_labels: dict[str, str] = {}
+    own_state_get = own_state.get
+    awards_get = awards_by_id.get
+    legacy_get = legacy.get
+    ope = OpenProblemEntry
+
+    for (
+        pid, rank, slug, title, dom, dom_label, wave, prov, ltype, imp_score, tier, prose,
+        sa, oa, src_id, loc, ax_note, notes_s, ln, lm, lf, ll, lit, fu, level, reason_s, bounty_ov, mq,
+    ) in raw_tuples:
+        domain_labels[dom] = dom_label
+        state = own_state_get(pid, "open")
+        aw = awards_get(pid)
+        awards_tup = tuple(aw) if aw else ()
+        if state == "merged":
+            survivor, parity = survivors[pid]
+            surv_awards = awards_get(survivor, ())
+            entry = ope(
+                pid, rank, slug, title, dom, dom_label, wave, prov, ltype, imp_score, tier, prose,
+                sa, oa, src_id, loc, ax_note, notes_s, ln, lm, lf, ll, fu, lit,
+                awards_tup, level, reason_s, bounty_ov, legacy_get(pid), state, mq,
+                edges[pid][0], survivor, parity, own_state_get(survivor, "open"),
+                tuple(_flip(a.side, parity) for a in surv_awards if not a.is_equivalence),
+            )
+        else:
+            entry = ope(
+                pid, rank, slug, title, dom, dom_label, wave, prov, ltype, imp_score, tier, prose,
+                sa, oa, src_id, loc, ax_note, notes_s, ln, lm, lf, ll, fu, lit,
+                awards_tup, level, reason_s, bounty_ov, legacy_get(pid), state, mq,
+            )
+        entries.append(entry)
+        by_id[pid] = entry
+        by_slug[slug] = entry
+        domain_buckets[dom].append(entry)
+
+    for entry in entries:
+        if entry.is_half_solved and entry.rating <= entry.paid:
+            errors.append(
+                f"{entry.id}: half solved with {entry.paid} points already paid, but its current "
+                f"rating is {entry.rating}; rate it above {entry.paid} so the remainder stays positive"
+            )
+    if errors:
+        raise ValueError("invalid open-problem awards:\n" + "\n".join(errors))
+
+    follow_up_buckets: dict[str, list[OpenProblemEntry]] = collections.defaultdict(list)
+    for entry in entries:
+        if entry.follow_up_to:
+            if entry.follow_up_to == entry.id:
+                raise ValueError(f"problem {entry.id} cannot set follow_up_to to itself")
+            if entry.follow_up_to not in by_id:
+                raise ValueError(
+                    f"problem {entry.id} references unknown follow_up_to problem_id {entry.follow_up_to!r}"
+                )
+            follow_up_buckets[entry.follow_up_to].append(entry)
+    follow_ups_by_id = {
+        pid: tuple(sorted(children, key=lambda e: (e.rank, e.id)))
+        for pid, children in follow_up_buckets.items()
+    }
+    by_domain = {d: tuple(lst) for d, lst in domain_buckets.items()}
+    return OpenProblemsCatalogue(
+        problems=tuple(entries),
+        by_id=by_id,
+        index_by_id={e.id: i for i, e in enumerate(entries)},
+        by_slug=by_slug,
+        by_domain=by_domain,
+        domain_labels=domain_labels,
+        solutions=tuple(solutions_list),
+        sources=sources,
+        coverage_ledger=tuple(json.loads(ledger_json)),
+        total_new_definitions=int(total_new_definitions),
+        total_modules=int(total_modules),
+        generated=generated,
+        follow_ups_by_id=follow_ups_by_id,
+        bonuses=tuple(bonuses),
+    )
+
+
+def _build_catalogue(
+    data: Any,
+    solutions_list: list[SolutionRecord],
+    bonuses: list[BonusEvent],
+    sources: dict[str, SourceCitation],
+) -> OpenProblemsCatalogue:
+    """The catalogue of the parsed JSON ``data``, which it only reads."""
+    legacy = data.get("legacy_points", {})
+    if not isinstance(legacy, dict) or any(type(n) is not int or not 55 <= n <= 99 for n in legacy.values()):
+        raise ValueError("legacy_points must map problem IDs to original scores from 55 to 99")
+    # Handle-only bonus credits resolve against the names used on awards too.
+    if bonuses:
+        resolved = _resolve_contributor_names([*solutions_list, *bonuses])
+        bonuses = resolved[len(solutions_list):]
+    awards_by_id: dict[str, list[SolutionRecord]] = collections.defaultdict(list)
+    for sol in solutions_list:
+        awards_by_id[sol.problem_id].append(sol)
     raw_by_id = {str(raw["id"]).strip(): raw for raw in data.get("problems", [])}
 
     errors: list[str] = []
@@ -1071,59 +1661,116 @@ def load_open_problems_catalogue(
     domain_labels: dict[str, str] = {}
 
     for pid, raw in raw_by_id.items():
-        try:
-            validate_difficulty(raw)
-        except ValueError as exc:
-            raise ValueError(f"{pid}: {exc}") from exc
+        level = raw.get("difficulty", "unknown")
+        reason = raw.get("difficulty_reason", "")
+        if type(level) is not str or level not in DIFFICULTY_DESCRIPTIONS:
+            raise ValueError(f"{pid}: invalid difficulty {level!r}")
+        if type(reason) is not str:
+            raise ValueError(f"{pid}: difficulty_reason must be text")
+        reason_s = reason.strip()
+        notes_raw = raw.get("status_notes")
+        notes_s = notes_raw.strip() if type(notes_raw) is str else (str(notes_raw).strip() if notes_raw else "")
+        if level != "unknown" and not (reason_s or notes_s):
+            raise ValueError(f"{pid}: rated problems need a difficulty_reason or supporting status_notes")
         slug = pid.lower()
-        dom = str(raw["domain"]).strip()
-        dom_label = str(raw.get("domain_label") or dom).strip()
+        dom_raw = raw["domain"]
+        dom = dom_raw.strip() if type(dom_raw) is str else str(dom_raw).strip()
+        dl_raw = raw.get("domain_label")
+        dom_label = dl_raw.strip() if type(dl_raw) is str and dl_raw else (str(dl_raw).strip() if dl_raw else dom)
         domain_labels[dom] = dom_label
         state = own_state.get(pid, "open")
-        merge: dict[str, Any] = {}
+        title_raw = raw["title"]
+        wave_raw = raw.get("wave")
+        prov_raw = raw.get("provenance")
+        ltype_raw = raw.get("logical_type")
+        tier_raw = raw.get("tier")
+        prose_raw = raw.get("statement_prose")
+        src_raw = raw.get("source_id")
+        loc_raw = raw.get("locator")
+        axn_raw = raw.get("axioms_or_forcing_note")
+        ln_raw = raw["lean_name"]
+        lm_raw = raw["lean_module"]
+        lf_raw = raw["lean_file"]
+        lit_raw = raw.get("literature_search")
+        fu_raw = raw.get("follow_up_to")
+        sa_raw = raw.get("standing_assumptions")
+        oa_raw = raw.get("origin_authors")
+        bounty_raw = raw.get("bounty")
         if state == "merged":
             survivor, parity = survivors[pid]
-            surv_awards = awards_by_id.get(survivor, [])
-            merge = dict(
+            surv_awards = awards_by_id.get(survivor, ())
+            entry = OpenProblemEntry(
+                id=pid,
+                rank=int(raw["rank"]),
+                slug=slug,
+                title=title_raw.strip() if type(title_raw) is str else str(title_raw).strip(),
+                domain=dom,
+                domain_label=dom_label,
+                wave=wave_raw.strip() if type(wave_raw) is str else (str(wave_raw).strip() if wave_raw else ""),
+                provenance=prov_raw.strip() if type(prov_raw) is str and prov_raw else (str(prov_raw).strip() if prov_raw else "literature"),
+                logical_type=ltype_raw.strip() if type(ltype_raw) is str and ltype_raw else (str(ltype_raw).strip() if ltype_raw else "Type A (ZFC)"),
+                importance_score=int(raw["importance_score"]),
+                tier=tier_raw.strip() if type(tier_raw) is str and tier_raw else (str(tier_raw).strip() if tier_raw else "B"),
+                statement_prose=prose_raw.strip() if type(prose_raw) is str else (str(prose_raw).strip() if prose_raw else ""),
+                standing_assumptions=tuple(x if type(x) is str else str(x) for x in sa_raw) if sa_raw else (),
+                origin_authors=tuple(x if type(x) is str else str(x) for x in oa_raw) if oa_raw else (),
+                source_id=src_raw.strip() if type(src_raw) is str else (str(src_raw).strip() if src_raw else ""),
+                locator=loc_raw.strip() if type(loc_raw) is str else (str(loc_raw).strip() if loc_raw else ""),
+                axioms_or_forcing_note=axn_raw.strip() if type(axn_raw) is str else (str(axn_raw).strip() if axn_raw else ""),
+                status_notes=notes_s,
+                lean_name=ln_raw.strip() if type(ln_raw) is str else str(ln_raw).strip(),
+                lean_module=lm_raw.strip() if type(lm_raw) is str else str(lm_raw).strip(),
+                lean_file=lf_raw.strip() if type(lf_raw) is str else str(lf_raw).strip(),
+                lean_line=int(raw["lean_line"]),
+                literature_search=lit_raw.strip() if type(lit_raw) is str else (str(lit_raw).strip() if lit_raw else ""),
+                follow_up_to=fu_raw.strip() if type(fu_raw) is str else (str(fu_raw).strip() if fu_raw else ""),
+                awards=tuple(awards_by_id.get(pid, ())),
+                difficulty=level,
+                difficulty_reason=reason_s,
+                bounty_override=int(bounty_raw) if bounty_raw is not None else None,
+                legacy_points=legacy.get(pid),
+                state=state,
+                model_question=model_questions.get(pid, ""),
                 merged_into=edges[pid][0],
                 survivor=survivor,
                 merge_negated=parity,
                 survivor_state=own_state.get(survivor, "open"),
                 survivor_sides=tuple(_flip(a.side, parity) for a in surv_awards if not a.is_equivalence),
             )
-        entry = OpenProblemEntry(
-            id=pid,
-            rank=int(raw["rank"]),
-            slug=slug,
-            title=str(raw["title"]).strip(),
-            domain=dom,
-            domain_label=dom_label,
-            wave=str(raw.get("wave") or "").strip(),
-            provenance=str(raw.get("provenance") or "literature").strip(),
-            logical_type=str(raw.get("logical_type") or "Type A (ZFC)").strip(),
-            importance_score=int(raw["importance_score"]),
-            tier=str(raw.get("tier") or "B").strip(),
-            statement_prose=str(raw.get("statement_prose") or "").strip(),
-            standing_assumptions=tuple(str(x) for x in (raw.get("standing_assumptions") or ())),
-            origin_authors=tuple(str(x) for x in (raw.get("origin_authors") or ())),
-            source_id=str(raw.get("source_id") or "").strip(),
-            locator=str(raw.get("locator") or "").strip(),
-            axioms_or_forcing_note=str(raw.get("axioms_or_forcing_note") or "").strip(),
-            status_notes=str(raw.get("status_notes") or "").strip(),
-            lean_name=str(raw["lean_name"]).strip(),
-            lean_module=str(raw["lean_module"]).strip(),
-            lean_file=str(raw["lean_file"]).strip(),
-            lean_line=int(raw["lean_line"]),
-            literature_search=str(raw.get("literature_search") or "").strip(),
-            follow_up_to=str(raw.get("follow_up_to") or "").strip(),
-            awards=tuple(awards_by_id.get(pid, ())),
-            difficulty=raw.get("difficulty", "unknown"),
-            difficulty_reason=raw.get("difficulty_reason", "").strip(),
-            legacy_points=legacy.get(pid),
-            state=state,
-            model_question=model_questions.get(pid, ""),
-            **merge,
-        )
+        else:
+            entry = OpenProblemEntry(
+                id=pid,
+                rank=int(raw["rank"]),
+                slug=slug,
+                title=title_raw.strip() if type(title_raw) is str else str(title_raw).strip(),
+                domain=dom,
+                domain_label=dom_label,
+                wave=wave_raw.strip() if type(wave_raw) is str else (str(wave_raw).strip() if wave_raw else ""),
+                provenance=prov_raw.strip() if type(prov_raw) is str and prov_raw else (str(prov_raw).strip() if prov_raw else "literature"),
+                logical_type=ltype_raw.strip() if type(ltype_raw) is str and ltype_raw else (str(ltype_raw).strip() if ltype_raw else "Type A (ZFC)"),
+                importance_score=int(raw["importance_score"]),
+                tier=tier_raw.strip() if type(tier_raw) is str and tier_raw else (str(tier_raw).strip() if tier_raw else "B"),
+                statement_prose=prose_raw.strip() if type(prose_raw) is str else (str(prose_raw).strip() if prose_raw else ""),
+                standing_assumptions=tuple(x if type(x) is str else str(x) for x in sa_raw) if sa_raw else (),
+                origin_authors=tuple(x if type(x) is str else str(x) for x in oa_raw) if oa_raw else (),
+                source_id=src_raw.strip() if type(src_raw) is str else (str(src_raw).strip() if src_raw else ""),
+                locator=loc_raw.strip() if type(loc_raw) is str else (str(loc_raw).strip() if loc_raw else ""),
+                axioms_or_forcing_note=axn_raw.strip() if type(axn_raw) is str else (str(axn_raw).strip() if axn_raw else ""),
+                status_notes=notes_s,
+                lean_name=ln_raw.strip() if type(ln_raw) is str else str(ln_raw).strip(),
+                lean_module=lm_raw.strip() if type(lm_raw) is str else str(lm_raw).strip(),
+                lean_file=lf_raw.strip() if type(lf_raw) is str else str(lf_raw).strip(),
+                lean_line=int(raw["lean_line"]),
+                literature_search=lit_raw.strip() if type(lit_raw) is str else (str(lit_raw).strip() if lit_raw else ""),
+                follow_up_to=fu_raw.strip() if type(fu_raw) is str else (str(fu_raw).strip() if fu_raw else ""),
+                awards=tuple(awards_by_id.get(pid, ())),
+                difficulty=level,
+                difficulty_reason=reason_s,
+                bounty_override=int(bounty_raw) if bounty_raw is not None else None,
+                legacy_points=legacy.get(pid),
+                state=state,
+                model_question=model_questions.get(pid, ""),
+            )
         entries.append(entry)
         by_id[pid] = entry
         by_slug[slug] = entry
@@ -1513,11 +2160,11 @@ def format_agent_prompt(
             follow_up_line = f"- **Follow-up to**: `{entry.follow_up_to}`\n"
     half_line = ""
     if entry.is_half_solved:
-        known = " and ".join(SIDE_LABELS[a.side].lower() for a in entry.half_awards)
+        known = "The statement" if "consistent" in entry.known_sides else "Its negation"
         half_line = (
-            f"- **Half solved**: already shown {known} ({entry.paid} points paid); a proof of the "
-            "other direction's consistency, or a ZFC proof or refutation, completes it for the "
-            f"remaining {entry.remaining_points} points.\n"
+            f"- **Half solved**. {known} is consistent with ZFC ({entry.paid} points paid). "
+            f"Certify {entry.remaining_consistency_target}, or prove or refute the statement "
+            f"in ZFC, for the remaining {entry.remaining_points} points.\n"
         )
     research = f"## Literature search\n\n{entry.literature_search}\n\n" if entry.literature_search else ""
     model_line = ""
@@ -1528,12 +2175,32 @@ def format_agent_prompt(
         forcing_line = (
             "\n- **Non-ZFC / forcing policy**: This is a "
             f"`{entry.logical_type}` problem. If your resolution establishes consistency or "
-            "independence beyond ZFC, pair it with a formalized forcing notion extending "
-            "`lean/Textbooks/Halbeisen`.\n"
+            "independence beyond ZFC, pair it with a formalized forcing notion building on "
+            "`lean/TopologyByExample/Forcing/` (and/or `lean/Textbooks/Halbeisen/`).\n"
         )
+    bounty_pts = entry.remaining_points if entry.is_half_solved else entry.points
+    bounty_desc = (
+        f"{entry.remaining_points:,} points remaining (of {entry.rating:,} bounty)"
+        if entry.is_half_solved
+        else f"{entry.points:,} points"
+    )
+    if entry.is_half_solved:
+        points_hint = (
+            f"append an award under `awards:` pinning `{bounty_pts}` to complete this "
+            "half-solved problem"
+        )
+    elif entry.is_model_question:
+        points_hint = f"pin `{bounty_pts}` for a full resolution or named-side model answer"
+    else:
+        points_hint = (
+            f"pin `{bounty_pts}` for a full resolution, or `{entry.rating // 2}` for a "
+            "one-sided consistency half award"
+        )
+    from .scoring import POINTS_PER_BIT
+
     return (
         f"Work on open problem {entry.id}: {entry.title}\n\n"
-        f"- **Importance**: {entry.tier} · **Difficulty**: {entry.difficulty} · {entry.points} points\n"
+        f"- **Bounty**: {bounty_desc} (Importance {entry.tier} · Difficulty {entry.difficulty})\n"
         f"{entry.assessment}\n"
         f"- **Domain**: {entry.domain_label} (`{entry.domain}`)\n"
         f"- **Logical type**: {entry.logical_type}\n"
@@ -1549,31 +2216,37 @@ def format_agent_prompt(
         "## Instructions\n\n"
         "1. First inspect the target definition and all referenced predicates in "
         "`lean/TopologyByExample/OpenProblems/Definitions.lean`, `DefinitionsExt.lean`, and "
-        f"`{entry.lean_file}`. Do NOT edit or weaken the target statement (if you find a genuine "
-        "formalization bug or vacuity, report it in an issue/PR instead of silently changing it; "
-        "if the statement faithfully matches the printed source but is trivially settled because "
-        "an apparently intended hypothesis was omitted, a verified resolution of the printed "
-        "statement still earns full credit, and you should note the natural follow-up hypothesis "
-        "in your PR so a follow-up problem can be added if it remains interesting).\n"
+        f"`{entry.lean_file}`. Do NOT edit or weaken the target statement. Verified full and "
+        "half resolutions earn the usual credit even if the catalogue differs from the source. "
+        "Explain any mismatch or vacuous premise in the award notes and identify any corrected "
+        "question that needs a separate follow-up.\n"
         "2. Determine whether the statement is provable (`P`), refutable (`¬ P`), or already "
         "settled in the literature, and construct a complete Lean 4 proof in a new file under "
-        "`lean/TopologyByExample/OpenProblems/Solutions/` proving either:\n"
+        "`lean/TopologyByExample/OpenProblems/Resolved/`. For a ZFC decision use one of these signatures.\n"
         f"   - `theorem proved : {entry.lean_name} := by ...` or\n"
         f"   - `theorem disproved : ¬ {entry.lean_name} := by ...`\n"
-        "   Use **your own name** (not David R. MacIver) in `Copyright` and `Authors:`, and an "
+        "   Move any reusable mathematics (general theorems, spaces, or operator transfers) into "
+        "its subject module under `lean/TopologyByExample/` and `content/` so the solution file "
+        "applies it to the catalogue statement (any combinatorial bounds bits closed in `content/` "
+        f"earn {POINTS_PER_BIT:,} pts/bit on top of this bounty via `data/row-awards/`). "
+        "Use **your own name** (not David R. MacIver) in `Copyright` and `Authors:`, and an "
         "honest AI disclosure in the module docstring naming the AI system and the human operator. "
         "Do NOT edit `lean/TopologyByExample.lean` or `lean/TopologyByExample/OpenProblems/Solutions.lean`; "
-        "`lean/lakefile.toml` builds all modules under `OpenProblems/Solutions/` automatically.\n"
+        "`lean/lakefile.toml` builds all modules under `OpenProblems/` automatically.\n"
         "3. Verify locally with zero `sorry` and only standard axioms (`#print axioms`):\n"
         "   ```sh\n"
         "   cd lean && lake exe cache get   # never build Mathlib from source\n"
         "   lake build --wfail\n"
-        "   lake lint -- --no-build TopologyByExample.OpenProblems.Solutions.<YourModule>\n"
+        "   lake lint -- --no-build TopologyByExample.OpenProblems.Resolved.<YourModule>\n"
+        "   cd ..\n"
+        f"   uv run tools/check_awards.py --only {entry.id}\n"
+        "   uv run tools/check_solution_points.py --base origin/main\n"
         "   ```\n"
-        f"4. Record your verified proof in a new file `data/open-problems/solutions/{entry.id}.yaml` "
-        "(a single YAML mapping with `problem_id`, `resolution`, `date`, `contributor`, `github`, "
-        "`agent`, `model`, `lean_declaration`, and `notes`; in `model`, list only the AI model name(s) "
-        "with version if known, separated by ` / ` in alphabetical order, with no harness name, effort "
-        "setting, or role parentheticals; mark known-literature proofs as `literature_resolution`) and "
-        "open a pull request to claim credit on the leaderboard.\n"
+        f"4. Record your verified proof in `data/open-problems/solutions/{entry.id}.yaml` "
+        "(with `problem_id`, `resolution`, `date`, `contributor`, `github`, "
+        f"`agent`, `model`, `lean_declaration`, `points` ({points_hint}), and `notes`; in `model`, "
+        "list only the AI model name(s) with version if known, separated by ` / ` in alphabetical "
+        "order, with no harness name, effort setting, or role parentheticals; mark known-literature "
+        "proofs as `literature_resolution`) and open a pull request to claim credit on the "
+        "leaderboard.\n"
     )

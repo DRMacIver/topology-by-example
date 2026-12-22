@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ClosureComplementSubsets
-public import TopologyByExample.Theorems.SeparatedRealSubsets
-public import TopologyByExample.Theorems.HomeomorphInvariance
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Spaces.TinyBundle012
 
 /-!
 # The compact closure in the fourteen-set example

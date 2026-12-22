@@ -1,0 +1,24 @@
+problem_id: TBE-OP-9469
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_9469"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent_not under ch (proved via ch-cardinality-less-than-c-implies-countable, compact-countable-implies-sequentially-compact)."
+    points: 10
+  - resolution: disproved
+    side: disproved
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.SmallCompactQuestions.not_op9469"
+    points: 10
+    notes: >-
+      A sequence without a convergent subsequence yields a binary tree of closed carriers with disjoint siblings. Compactness realizes every branch, giving at least continuum many points. No separation assumption is used.

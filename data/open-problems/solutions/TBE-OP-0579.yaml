@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0579
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderUniversality.universal
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH, resolve a compactum of weight at most continuum by a closed subspace of a
+  Cantor cube of weight at most ℵ₁. Parovičenko’s theorem gives a surjection from ℕ*
+  for every nonempty such compactum. Pullback embeds each C(K) isometrically in C(ℕ*).
+  The opposite side requires a model with no universal C(K) at this weight.

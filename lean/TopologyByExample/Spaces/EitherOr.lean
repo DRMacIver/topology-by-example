@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.SparseTwin001
 
 /-!
 # The either–or topology

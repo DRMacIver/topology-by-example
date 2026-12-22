@@ -6,11 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
-public import TopologyByExample.Spaces.RationalSequenceCompactification
+public import TopologyByExample.Spaces.SparseTwin001
+public import TopologyByExample.Spaces.SparseTwin051
 import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.FullNormalityTransfers
+import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # Sums of Franklin–Rajagopalan spaces: separation
@@ -120,6 +122,14 @@ theorem not_perfectlyNormalSpace_sum_onePoint :
     ¬PerfectlyNormalSpace (FranklinRajagopalan ⊕ OnePoint RationalSequence) := fun h ↦
   not_perfectlyNormalSpace (perfectlyNormalSpace_sum_iff.1 h).1
 
+/-- The Franklin–Rajagopalan space is not paracompact: it is countably compact and not compact. -/
+theorem not_paracompactSpace : ¬ParacompactSpace FranklinRajagopalan := fun _ ↦
+  not_compactSpace compactSpace_of_paracompactSpace_of_countablyCompactSpace
+
+/-- The Franklin–Rajagopalan space is not Lindelöf: a regular Lindelöf space is paracompact. -/
+theorem not_lindelofSpace : ¬LindelofSpace FranklinRajagopalan := fun _ ↦
+  not_paracompactSpace inferInstance
+
 end TopologyByExample.FranklinRajagopalan
 
 namespace TopologyByExample.FranklinRajagopalanInitial
@@ -176,5 +186,10 @@ theorem completelyNormalSpace_sum_nat_iff :
 theorem not_completelyNormalSpace_sum_nat_of_continuum_lt (h : 𝔠 < 2 ^ (ℵ₁ : Cardinal.{0})) :
     ¬CompletelyNormalSpace (FranklinRajagopalanInitial ⊕ ℕ) := fun hcn ↦
   not_completelyNormalSpace_of_continuum_lt h (completelyNormalSpace_sum_nat_iff.1 hcn)
+
+/-- The initial Franklin–Rajagopalan space is not paracompact: a paracompact normal space is fully
+normal, and this space is not. -/
+theorem not_paracompactSpace : ¬ParacompactSpace FranklinRajagopalanInitial := fun _ ↦
+  not_fullyT4Space fullyT4Space_of_normalSpace_of_paracompactSpace
 
 end TopologyByExample.FranklinRajagopalanInitial

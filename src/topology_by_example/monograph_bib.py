@@ -22,7 +22,9 @@ class BibliographyError(Exception):
 
 
 def strip_tex_comments(text: str) -> str:
-    return _COMMENT_RE.sub(r"\1", text)
+    if "%" not in text:
+        return text
+    return "\n".join(_COMMENT_RE.sub(r"\1", line) if "%" in line else line for line in text.split("\n"))
 
 
 def cited_keys(texts: list[str]) -> set[str]:
@@ -68,7 +70,14 @@ def cited_entries(
     extra = mdir / "extra_refs.bib"
     available = {e["id"] for e in index_entries}
     if extra.is_file():
-        available |= bib_keys(extra.read_text(encoding="utf-8"))
+        manual = bib_keys(extra.read_text(encoding="utf-8"))
+        duplicates = sorted(cited & available & manual)
+        if duplicates:
+            raise BibliographyError(
+                f"{monograph_id}: remove duplicate key(s) from extra_refs.bib already "
+                f"in generated/references.bib: {', '.join(duplicates)}"
+            )
+        available |= manual
     missing = sorted(cited - available)
     if missing:
         raise BibliographyError(

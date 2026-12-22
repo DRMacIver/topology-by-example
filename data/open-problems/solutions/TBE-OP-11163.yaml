@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11163
+resolution: consistent
+side: consistent_not
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.OrderFourConjugacy.notConjugateOfCH"
+points: 60
+notes: >-
+  The ZFC order-four counterexample still applies under CH. The certified CH hypothesis refutes the conditional by providing its antecedent.

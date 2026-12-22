@@ -13,8 +13,8 @@ with $f(-z) = f(z)$.
 
 The function $g(z) = f(z) - f(-z)$ is continuous on $S^1$, and
 $g(-1) = f(-1) - f(1) = -g(1)$. So $0$ lies between $g(1)$ and $g(-1)$. The circle is
-[arc connected](../arc-connected.md), hence path connected by the theorem that
-[arc connected spaces are path connected](../../../theorems/arc-connected-implies-path-connected.md),
+[injectively path connected](../injectively-path-connected.md), hence path connected by the theorem that
+[injectively path connected spaces are path connected](../../../theorems/injectively-path-connected-implies-path-connected.md),
 and therefore connected, since
 [path connected spaces are connected](../../../theorems/path-connected-implies-connected.md), so $g(S^1)$ is a connected
 subset of $\mathbb{R}$ containing $g(1)$ and $g(-1)$, and by

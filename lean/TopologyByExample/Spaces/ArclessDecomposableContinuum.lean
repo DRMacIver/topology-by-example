@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.SineResolutionSelectedSets
-public import TopologyByExample.Theorems.ContinuumwiseDenseSets
 
 /-!
 # An actual arcless hereditarily decomposable continuum

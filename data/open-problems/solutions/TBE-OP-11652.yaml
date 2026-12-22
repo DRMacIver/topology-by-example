@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11652
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProjectiveRefinements.op11652
+points: 60
+notes: >-
+  Use the product of the space of TBE-OP-6306 and the real projective plane.
+  Homeomorphisms descend through the projection to the path component space,
+  preserving the fixed point obstruction and failure of countable dense
+  homogeneity. The second factor supplies an element of infinite order.

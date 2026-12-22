@@ -4,17 +4,318 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
-public import TopologyByExample.Spaces.ModifiedFort
-public import TopologyByExample.Spaces.OpcRationals
-public import TopologyByExample.Spaces.OpcRationalsSquare
-public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
+
+public import TopologyByExample.Spaces.AlexandroffPlank
+public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.CircleTwoOrigins
+public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
-public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.ModifiedFort
+public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.PositiveExtentExamples
-public import TopologyByExample.Theorems.CompactHausdorffProperties
+import TopologyByExample.Operators.ProductTransfers
+import TopologyByExample.Spaces.OpcRationals
+import Mathlib.Tactic.TypeStar
+
+/-!
+# `TopologyByExample.Theorems.CoverMorePara`
+
+Sparse DAG bundle of 6 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Theorems.CountableExtentCover
+section _Consolidated_001
+
+/-!
+# Countable covers by countably compact sets
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+open Set Filter Topology
+namespace TopologyByExample
+
+/-- A countable union of countably compact sets has countable extent. -/
+theorem countableExtent_of_countable_countablyCompact_cover {X ι : Type*}
+    [TopologicalSpace X] [Countable ι] (K : ι → Set X)
+    (hK : ∀ i, IsCountablyCompact (K i)) (hcover : ⋃ i, K i = univ) :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  apply countableExtent_iff.2
+  intro s hs hd
+  have hn := isClosed_and_isDiscrete_iff_forall_not_accPt.1 ⟨hs, hd⟩
+  have hf (i : ι) : (s ∩ K i).Finite := by
+    by_contra h
+    obtain ⟨x, _, hx⟩ := (hK i).exists_accPt_of_infinite inter_subset_right h
+    exact hn x (hx.mono (principal_mono.mpr inter_subset_left))
+  have he : s = ⋃ i, s ∩ K i := by rw [← inter_iUnion, hcover, inter_univ]
+  rw [he]
+  exact countable_iUnion fun i ↦ (hf i).countable
+
+end TopologyByExample
+
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Theorems.CountableExtentRemainders
+section _Consolidated_002
+
+/-!
+# Countable extent from a countably compact part and Lindelöf remainder
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+open Set Filter Topology
+namespace TopologyByExample
+
+/-- A countably compact subset with Lindelöf complement gives countable extent. -/
+theorem countableExtent_of_countablyCompact_of_lindelof_compl {X : Type*}
+    [TopologicalSpace X] {K : Set X} (hK : IsCountablyCompact K)
+    (hL : IsLindelof Kᶜ) :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  apply countableExtent_iff.2
+  intro s hs hd
+  have hf : (s ∩ K).Finite := by
+    by_contra h
+    obtain ⟨x, _, hx⟩ := hK.exists_accPt_of_infinite inter_subset_right h
+    exact isClosed_and_isDiscrete_iff_forall_not_accPt.1 ⟨hs, hd⟩ x
+      (hx.mono (principal_mono.mpr inter_subset_left))
+  have hc : (Kᶜ ∩ s).Countable :=
+    (hL.inter_right hs).countable_of_isDiscrete (hd.mono inter_subset_right)
+  have he : s = (s ∩ K) ∪ (Kᶜ ∩ s) := by
+    ext x
+    simp only [mem_union, mem_inter_iff, mem_compl_iff]
+    tauto
+  rw [he]
+  exact hf.countable.union hc
+
+end TopologyByExample
+
+end
+end _Consolidated_002
+
+-- Source: TopologyByExample.Theorems.AlexandroffMetacompact
+section _Consolidated_003
+
+/-!
+# Failure of metacompactness in the Alexandroff plank
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+open Set Topology OnePoint
+namespace TopologyByExample.AlexandroffPlank
+
+/-- The bottom edge is a closed embedded copy of the countable ordinals. -/
+theorem isClosedEmbedding_bottom :
+    IsClosedEmbedding (fun x : OmegaOne ↦ col x zero) := by
+  refine ⟨IsEmbedding.of_comp
+    (continuous_col_uncurry.comp (continuous_id.prodMk continuous_const))
+    (continuous_fst.comp continuous_toP) isOpenEmbedding_coe.isEmbedding, ?_⟩
+  have he : range (fun x : OmegaOne ↦ col x zero) = bottom := by
+    ext z
+    constructor
+    · rintro ⟨x, rfl⟩
+      exact ⟨rfl, coe_ne_infty x⟩
+    · rintro ⟨hy, hx⟩
+      obtain ⟨x, hx⟩ := OnePoint.ne_infty_iff_exists.mp hx
+      refine ⟨x, ?_⟩
+      change ofP ((x : OnePoint OmegaOne), zero) = z
+      rw [← ofP_toP z]
+      congr 1
+      exact Prod.ext hx hy.symm
+  rw [he]
+  exact not_separated.1
+
+/-- The Alexandroff plank is not metacompact. -/
+theorem not_metacompactSpace : ¬ MetacompactSpace AlexandroffPlank := by
+  intro h
+  let := h
+  let : MetacompactSpace OmegaOne := isClosedEmbedding_bottom.metacompactSpace
+  exact OmegaOne.not_compactSpace compactSpace_of_metacompactSpace_of_countablyCompactSpace
+
+end TopologyByExample.AlexandroffPlank
+
+end
+end _Consolidated_003
+
+-- Source: TopologyByExample.Theorems.AlexandroffCountablyMetacompact
+section _Consolidated_004
+
+/-!
+# Countable metacompactness of the Alexandroff plank
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+open Set Topology OnePoint
+namespace TopologyByExample.AlexandroffPlank
+
+/-- The complement of the bottom edge is sigma-compact. -/
+theorem isSigmaCompact_compl_bottom : IsSigmaCompact bottomᶜ := by
+  let K (n : ℕ) : Set Base := {z | 1 / ((n : ℝ) + 1) ≤ |(z.2 : ℝ)|}
+  have hKc (n : ℕ) : IsCompact (K n) :=
+    (isClosed_le continuous_const ((continuous_subtypeVal.comp continuous_snd).abs)).isCompact
+  have havoid (n : ℕ) (z : K n) : (z : Base) ≠ corner := by
+    intro hz
+    have hp := z.property
+    change 1 / ((n : ℝ) + 1) ≤ |((z : Base).2 : ℝ)| at hp
+    rw [hz] at hp
+    norm_num [corner, zero] at hp
+    linarith [show (0 : ℝ) < (n : ℝ) + 1 by positivity]
+  have hcont (n : ℕ) : ContinuousOn ofP (K n) := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    exact continuous_ofP_comp continuous_subtypeVal (havoid n)
+  have hI (n : ℕ) : IsCompact (ofP '' K n) := (hKc n).image_of_continuousOn (hcont n)
+  have he : bottomᶜ = {ofP corner} ∪ ⋃ n, ofP '' K n := by
+    ext x
+    constructor
+    · intro hx
+      by_cases hy : (toP x).2 = zero
+      · left
+        have hx1 : (toP x).1 = ∞ := by
+          by_contra h
+          exact hx ⟨hy, h⟩
+        exact congrArg ofP (Prod.ext hx1 hy)
+      · right
+        have hy' : (0 : ℝ) < |((toP x).2 : ℝ)| := abs_pos.mpr (by
+          intro h
+          apply hy
+          exact Subtype.ext h)
+        obtain ⟨n, hn⟩ := exists_nat_one_div_lt hy'
+        exact mem_iUnion.mpr ⟨n, toP x, hn.le, ofP_toP x⟩
+    · rintro (hx | hx)
+      · rw [mem_singleton_iff] at hx
+        rw [hx]
+        exact not_separated.2.1
+      · obtain ⟨n, z, hz, rfl⟩ := mem_iUnion.mp hx
+        intro hb
+        have hzy : z.2 = zero := hb.1
+        have h0 : |(z.2 : ℝ)| = 0 := by rw [hzy]; norm_num [zero]
+        change 1 / ((n : ℝ) + 1) ≤ |(z.2 : ℝ)| at hz
+        rw [h0] at hz
+        exact (not_le.mpr (by positivity : (0 : ℝ) < 1 / ((n : ℝ) + 1))) hz
+  rw [he]
+  exact ⟨fun n ↦ {ofP corner} ∪ ofP '' K n,
+    fun n ↦ isCompact_singleton.union (hI n), by rw [iUnion_union_distrib, iUnion_const]⟩
+
+/-- The Alexandroff plank is countably metacompact. -/
+theorem countablyMetacompactSpace : CountablyMetacompactSpace AlexandroffPlank := by
+  let : SigmaCompactSpace ↥(bottomᶜ : Set AlexandroffPlank) :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp isSigmaCompact_compl_bottom
+  let : MetacompactSpace ↥(bottomᶜ : Set AlexandroffPlank) :=
+    metacompactSpace_of_sigmaCompactSpace_of_t2Space
+  apply countablyMetacompactSpace_of_open_of_countablyCompact_compl
+    not_separated.1.isOpen_compl
+  rw [compl_compl]
+  have he : bottom = (fun x : OmegaOne ↦ col x zero) '' univ := by
+    ext z
+    constructor
+    · rintro ⟨hy, hx⟩
+      obtain ⟨x, hx⟩ := OnePoint.ne_infty_iff_exists.mp hx
+      refine ⟨x, mem_univ _, ?_⟩
+      rw [← ofP_toP z]
+      exact congrArg ofP (Prod.ext hx hy.symm)
+    · rintro ⟨x, _, rfl⟩
+      exact ⟨rfl, coe_ne_infty x⟩
+  rw [he]
+  exact CountablyCompactSpace.isCountablyCompact_univ.image
+    isClosedEmbedding_bottom.continuous
+
+end TopologyByExample.AlexandroffPlank
+
+end
+end _Consolidated_004
+
+-- Source: TopologyByExample.Theorems.PositiveExtentExamples
+section _Consolidated_005
+
+/-!
+# Countable extent of four spaces with countably compact parts
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+open Set Filter Topology OnePoint
+namespace TopologyByExample
+
+/-- The open long ray is a countable union of countably compact closed tails. -/
+theorem OpenLongRay.countableExtent :
+    ∀ s : Set OpenLongRay, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  apply countableExtent_of_countable_countablyCompact_cover (fun n ↦ Ici (r n))
+    (fun n ↦ isCountablyCompact_Ici (r n))
+  apply eq_univ_of_forall
+  intro x
+  obtain ⟨n, hn⟩ := exists_r_lt x
+  exact mem_iUnion.mpr ⟨n, hn.le⟩
+
+/-- The initial Franklin–Rajagopalan space has countable extent in ZFC. -/
+theorem FranklinRajagopalanInitial.countableExtent :
+    ∀ s : Set FranklinRajagopalanInitial, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  apply countableExtent_of_countablyCompact_of_lindelof_compl (K := range indexPoint)
+  · rw [← image_univ]
+    exact (isCountablyCompact_univ_iff.2 inferInstance).image
+      isClosedEmbedding_indexPoint.continuous
+  · apply Set.Countable.isLindelof
+    apply (countable_range natPoint).mono
+    intro x hx
+    rcases natPoint_or_indexPoint x with ⟨n, rfl⟩ | ⟨a, rfl⟩
+    · exact mem_range_self n
+    · exact (hx (mem_range_self a)).elim
+
+/-- The Alexandroff plank has a countably compact bottom edge and sigma-compact complement. -/
+theorem AlexandroffPlank.countableExtent :
+    ∀ s : Set AlexandroffPlank, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  apply countableExtent_of_countablyCompact_of_lindelof_compl
+    (K := bottom) _ isSigmaCompact_compl_bottom.isLindelof
+  have he : bottom = (fun x : OmegaOne ↦ col x zero) '' univ := by
+    ext z
+    constructor
+    · rintro ⟨hy, hx⟩
+      obtain ⟨x, hx⟩ := OnePoint.ne_infty_iff_exists.mp hx
+      refine ⟨x, mem_univ _, ?_⟩
+      rw [← ofP_toP z]
+      exact congrArg ofP (Prod.ext hx hy.symm)
+    · rintro ⟨x, _, rfl⟩
+      exact ⟨rfl, coe_ne_infty x⟩
+  rw [he]
+  exact CountablyCompactSpace.isCountablyCompact_univ.image
+    isClosedEmbedding_bottom.continuous
+
+/-- The deleted Tychonoff plank has a countably compact top edge and Lindelöf complement. -/
+theorem DeletedTychonoffPlank.countableExtent :
+    ∀ s : Set DeletedTychonoffPlank, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  let O := range (fun z : OnePoint OmegaOne × ℕ ↦ mkNat z.1 z.2)
+  apply countableExtent_of_countablyCompact_of_lindelof_compl (K := Oᶜ)
+  · rw [show Oᶜ = range (fun x : OmegaOne ↦ mkCoe x ∞) from compl_range_rows,
+      ← image_univ]
+    exact CountablyCompactSpace.isCountablyCompact_univ.image (continuous_mkCoe_left ∞)
+  · rw [compl_compl]
+    change IsLindelof (range (fun z : OnePoint OmegaOne × ℕ ↦ mkNat z.1 z.2))
+    rw [← image_univ]
+    exact isLindelof_univ.image isOpenEmbedding_rows.continuous
+
+end TopologyByExample
+
+end
+end _Consolidated_005
+
+-- Source: TopologyByExample.Theorems.CoverMorePara
+section _Consolidated_006
 
 /-!
 # Hereditary paracompactness and countable extent
@@ -309,3 +610,6 @@ theorem square : ¬HereditarilyParacompactSpace (OnePoint ℚ × OnePoint ℚ) :
     continuous_fst IsEmbedding.subtypeVal
 
 end TopologyByExample.CoverMore
+
+end
+end _Consolidated_006

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8600
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8600.curated100Frontier8600
+notes: >-
+  Refine the real line by deleting from open sets removable sets, those with countable closure.
+  Density is unchanged and homeomorphisms of the line preserve removable sets, so the refinement is
+  countable dense homogeneous; every subspace is separable; and the closed set {1/(n+1)} cannot be
+  separated from 0, so the space is not regular and not hereditarily paracompact. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with removable ranges of convergent sequences; Claude Opus 5.5 repaired it with the
+  removable sets of countable closure and formalized it. An earlier formalization attempt skipped
+  the problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

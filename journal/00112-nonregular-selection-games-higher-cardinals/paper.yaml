@@ -1,0 +1,111 @@
+id: TBE-J-00112
+slug: nonregular-selection-games-higher-cardinals
+title: "Non-Regular Selection Games and Higher-Cardinal Strong Fan Tightness"
+short_title: "Non-regular selection games and higher-cardinal fan tightness"
+version: "1.0.0"
+date: "2026-12-20"
+domain: "Selection Principles & Games"
+models:
+  - "Gemini 4 Neon"
+byline: "Written by Gemini 4 Neon"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.isOpen_iff_exists_sdiff_countable
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.instSubmetrizableSpace
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.instFunctionallyHausdorffSpace
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.instT25Space
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.instHereditarilyLindelofSpace
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.instAnticompactSpace
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.isCompact_iff_finite
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.not_regularSpace
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.strategicKMenger
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.kMenger
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.not_kRothberger
+  - TopologyByExample.CocountableIntervalSelection.CocountableUnitInterval.not_strategicKRothberger
+  - TopologyByExample.CocountableIntervalSelection.strategicKRothberger_of_anticompact_small_countablyParacompact
+  - TopologyByExample.CocountableIntervalSelection.strategicKRothberger_of_anticompact_small_cwh
+  - TopologyByExample.CocountableIntervalSelection.markovKRothberger_of_hemicompact
+  - TopologyByExample.CocountableIntervalSelection.hemicompact_of_countablyParacompact_markovKMenger
+  - TopologyByExample.CocountableIntervalSelection.markovKRothberger_of_countablyParacompact_markovKMenger
+  - TopologyByExample.CocountableIntervalSelection.hemicompact_of_cwh_d_markovKMenger
+  - TopologyByExample.CocountableIntervalSelection.markovKRothberger_of_cwh_d_markovKMenger
+  - TopologyByExample.CocountableIntervalSelection.IdealFamily
+  - TopologyByExample.CocountableIntervalSelection.IdealTipSpace
+  - TopologyByExample.CocountableIntervalSelection.IdealTipSpace.not_wayBelow_and_anticompact
+  - TopologyByExample.CocountableIntervalSelection.CompactUpper
+  - TopologyByExample.CocountableIntervalSelection.CompactUpper.empty_mem_of_isOpen_nonempty
+  - TopologyByExample.CocountableIntervalSelection.CompactUpper.dense_of_isOpen_nonempty
+  - TopologyByExample.CocountableIntervalSelection.CompactUpper.closure_eq_univ_of_isOpen_nonempty
+  - TopologyByExample.CocountableIntervalSelection.CompactUpper.finite_of_locallyFinite_isOpen_nonempty
+  - TopologyByExample.CocountableIntervalSelection.CompactUpper.not_t1Space_of_nonempty
+  - TopologyByExample.HigherCardinalStrongFanTightness.TightnessAtMost
+  - TopologyByExample.HigherCardinalStrongFanTightness.WayBelowCard
+  - TopologyByExample.HigherCardinalStrongFanTightness.CoreCompactCard
+  - TopologyByExample.HigherCardinalStrongFanTightness.StrongFanTightnessCard
+  - TopologyByExample.HigherCardinalStrongFanTightness.RothbergerCard
+  - TopologyByExample.HigherCardinalStrongFanTightness.strongFanTightnessCard_of_coreCompactCard
+  - TopologyByExample.HigherCardinalStrongFanTightness.rothbergerCard_of_weight_lt
+  - TopologyByExample.HigherCardinalStrongFanTightness.unitInterval_alephOne_rothberger_counterexample
+summary: >-
+  Resolves Question 6.2 of Caruvana, Clontz, and Holshouser (2024) negatively
+  in ZFC at $T_{2.5}$ via the cocountable refinement of $[0, 1]$, extends the
+  Markov $k$-Menger equivalence beyond regularity while isolating two ZFC
+  obstructions to Question 6.5, and lifts core-compact strong fan tightness to
+  regular cardinals $\kappa$ with $\kappa^{<\kappa} = \kappa$ while contrasting
+  the failure of naïve $\kappa$-Rothberger cardinality bounds without $P_\kappa$.
+abstract: >-
+  We study three closely connected problems in non-regular covering games and
+  uncountable selection principles. First, we answer Question 6.2 of Caruvana,
+  Clontz, and Holshouser (2024) negatively in ZFC by a functionally Hausdorff
+  ($T_{2.5}$), submetrizable, hereditarily Lindelöf, non-regular, anti-compact
+  space: the cocountable refinement $([0, 1], \tau_{\mathrm{cc}})$ of the unit
+  interval is strategically $k$-Menger (proved via compactness of Euclidean
+  powers $[0, 1]^r$ and causal diagonal scheduling of deleted countable sets)
+  yet fails to be $k$-Rothberger (witnessed by measure-bounded open covers). By
+  contrast, below cardinality $\mathfrak{c}$, every anti-compact strategically
+  $k$-Menger space that is either countably paracompact or a collectionwise
+  Hausdorff $D$-space is strategically $k$-Rothberger. Second, toward Question
+  6.5 of Caruvana, Clontz, and Holshouser (2024), we extend the equivalence
+  between Markov $k$-Menger, hemicompactness, and Markov $k$-Rothberger beyond
+  regular spaces to all countably paracompact spaces (with no separation axiom)
+  and all collectionwise Hausdorff $D$-spaces (with no $T_1$ axiom), and
+  establish two ZFC obstructions: no ideal-tip space $I \sqcup \mathbb{N}$ on
+  an infinite set $I$ can simultaneously satisfy $I \ll X$ and anti-compactness,
+  and in the upper Vietoris hyperspace $\mathcal{K}(X)$ every nonempty open set
+  contains $\emptyset$ and is therefore dense, collapsing response-closure
+  trees, nontrivial local finiteness, and $T_1$ separation. Third, for every
+  infinite regular cardinal $\kappa$ with $\kappa^{<\kappa} = \kappa$, every
+  $\kappa$-core-compact space with tightness at most $\kappa$ has
+  $\kappa$-strong fan tightness $\mathrm{S}_\kappa^1(\Omega_x, \Omega_x)$ with
+  no separation axioms and no $P_\kappa$ assumption, proved via almost-disjoint
+  initial-segment coding and ordinal-priority amalgamation; by contrast, every
+  space of weight strictly below $\kappa$ is $\kappa$-Rothberger, so under
+  $\neg\mathrm{CH}$ the compact unit interval $[0, 1]$ is $\aleph_1$-Rothberger
+  with $G_\delta$ points yet has cardinality exceeding $\aleph_1$, refuting the
+  naïve uncountable analogue of the $G_\delta$-point countability bound without
+  $P_\kappa$.
+novelty_note: >-
+  This paper builds on Caruvana, Clontz, and Holshouser (2024) for $k$-Menger,
+  $k$-Rothberger, and Markov covering games without regularity, Sakai (1988)
+  and Arhangel'skiĭ and Bella (1996) for countable strong fan tightness,
+  Amsalem et al. (2026) and Alam and Chandra (2026) for selection principles at
+  uncountable cardinals, and the separation-free core-compact strong fan
+  tightness and continuum-threshold frameworks of TBE-J-00107 and TBE-J-00110.
+  Question 6.2 of Caruvana, Clontz, and Holshouser (2024) is answered
+  negatively in ZFC at the functionally Hausdorff ($T_{2.5}$) level, while the
+  regular and Tychonoff case of Question 6.2 and the full non-regular case of
+  Question 6.5 (beyond countably paracompact spaces and collectionwise
+  Hausdorff $D$-spaces) remain open. All proofs are self-contained modulo cited
+  results; no claim of priority is made beyond the checked literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00112-v1.0.0.pdf"

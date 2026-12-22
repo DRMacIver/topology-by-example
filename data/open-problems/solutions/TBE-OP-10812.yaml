@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10812
+resolution: consistent
+side: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op10812
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: Under CH take the pointwise group of continuous integer-valued functions on
+  Todorčević’s strong S-space. Hereditary separability of finite powers of the domain
+  gives hereditary Lindelöfness of the function space. The constant one is in the
+  closure of the countably supported functions but of no countable subfamily. Regularity
+  gives perfect normality, and pointwise addition supplies the group structure. Consistency
+  of nonexistence remains open.

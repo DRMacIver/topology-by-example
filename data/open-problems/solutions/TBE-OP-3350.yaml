@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3350
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.WeakCClosedFamilies.product"
+points: 60
+notes: >-
+  The catalogue definition of essential closed systems permits a sequence with
+  one disjoint closed pair and all later families empty. The required expansions
+  then give a clopen separator. For compact metrizable spaces the formal weak
+  condition is equivalent to total disconnectedness, preserved by products. This
+  settles the formal statement. The argument leaves versions requiring every
+  family to be nonempty unanswered.

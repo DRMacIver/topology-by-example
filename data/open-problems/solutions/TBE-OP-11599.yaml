@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11599
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 180
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudoArcBouquet.proved
+notes: >-
+  Join countably many pseudo-arcs at a common point in a Polish space where the
+  arms do not shrink. If a map moves the common point, retract onto the arm
+  containing its image. The resulting self-map of that arm has a fixed point
+  away from the common point, which the original map must also fix.

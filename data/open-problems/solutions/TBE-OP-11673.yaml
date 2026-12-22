@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11673
+resolution: proved
+points: 20
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.UrysohnDenseGraph.op11673"
+notes: >-
+  Form the locally connected dense graph of the K-topology line. Its vertex
+  subspace obstructs regularity, and the coarser graph topology obtained from
+  the usual real line gives Urysohn separation.
+  Take the disjoint sum with the compact locally connected lexicographic square, which has no countable basis.

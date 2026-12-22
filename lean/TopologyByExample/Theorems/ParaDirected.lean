@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Spaces.DomainTheorySpaces
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
-public import TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
-public import TopologyByExample.Operators.SmythPowerdomain
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Spaces.SparseTwin037
+import TopologyByExample.Operators.SparseTwin002
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compactness obstructions from intersecting open and closed sets

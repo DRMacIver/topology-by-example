@@ -1,0 +1,14 @@
+problem_id: TBE-OP-6555
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op6555"
+points: 120
+notes: >-
+  Rigidify the oscillating dispersion space using a marked tree over the
+  two-coordinate section of the Rubin–Schori–Walsh–Pol space. A closed embedding
+  of the section rules out dimension at most one. A finite cover by zero-dimensional
+  sets gives an upper bound.

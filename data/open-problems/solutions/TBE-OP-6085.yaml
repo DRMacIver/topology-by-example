@@ -1,0 +1,10 @@
+problem_id: TBE-OP-6085
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.AbelianProfileFixedPoints.op6085"
+notes: "Every orbit is dense by the clopen hull theorem and connectedness. Commutativity makes a map fixing a point fix its dense orbit, hence the entire space. The fixed-point condition would force all orbits to be singletons."
+points: 60

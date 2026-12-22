@@ -6,13 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.RigidTreeLayer
-public import TopologyByExample.Spaces.RationalSequence
-public import TopologyByExample.Theorems.CountableSpread
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompactHausdorffCore
-import Mathlib.Topology.DenseEmbedding
+public import TopologyByExample.Theorems.CountableSpread
 
 /-!
 # A rigid zero-dimensional space over the rational sequence space

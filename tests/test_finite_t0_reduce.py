@@ -292,7 +292,7 @@ def test_sat_timeout_is_enforced():
 
     start = time.time()
     with pytest.raises(TimeoutError):
-        _in_child(time.sleep, (5,), 0.5)
+        _in_child(time.sleep, (5,), 0.06)
     assert time.time() - start < 3
     assert _in_child(lambda: True, (), 5) is True
     assert _in_child(lambda: False, (), 5) is False
@@ -311,7 +311,7 @@ def test_nested_rule_cpu_budget_preserves_outer_deadline():
 def test_time_limit():
     start = time.time()
     with pytest.raises(R.Timeout):
-        with R.time_limit(0.2):
+        with R.time_limit(0.04):
             while True:
                 pass
     assert time.time() - start < 2
@@ -403,3 +403,29 @@ def test_deferred_candidate_is_skipped_before_evaluation(monkeypatch):
     active = {"digest": R.canonical(R.from_covers(2, [(0, 1)])).digest}
     pending = {"rows": {"001": [archived], "010": [archived, active]}}
     assert R.active_pending(pending) == {"rows": {"010": [active]}}
+
+
+def test_native_todd_coxeter_is_the_reference():
+    """The Rust coset enumeration (``_query.todd_coxeter``) against the Python procedure
+    (``todd_coxeter_reference``): the same table, entry for entry, or ``None`` alike, on random
+    presentations (finite groups, infinite ones that reach the limit, empty and trivial relators)
+    and on known groups."""
+    import random
+
+    if R._NATIVE_TODD_COXETER is None:
+        pytest.skip("the extension lacks the coset enumeration kernel")
+    rng = random.Random(4)
+    finite = 0
+    cases = [(1, [(0,) * 5], 3000), (2, [(0, 2, 1, 3)], 500), (0, [], 10), (1, [], 10), (1, [()], 10)]
+    for _ in range(300):
+        gens = rng.choice([1, 2, 2, 2, 3])
+        rels = [R.free_reduce(rng.randrange(2 * gens) for _ in range(rng.randint(0, 8)))
+                for _ in range(rng.choice([1, 2, 2, 3, 4]))]
+        cases.append((gens, rels, rng.choice([5, 60, 400, 1500])))
+    for gens, rels, limit in cases:
+        expected = R.todd_coxeter_reference(gens, rels, limit)
+        assert R.todd_coxeter(gens, rels, limit) == expected, (gens, rels, limit)
+        finite += expected is not None and len(expected) > 1
+    assert 30 < finite < len(cases) - 30
+    with pytest.raises(IndexError):
+        R.todd_coxeter(1, [(2,)])

@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CountableExtent
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Spaces.NovakCompleteNormal
-public import TopologyByExample.Spaces.SolomonScattered
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
+public import TopologyByExample.Spaces.TinyBundle019
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable spread

@@ -5,12 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.OmegaOne
 public import Mathlib.Topology.Instances.ENat
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Sequences
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
-public import TopologyByExample.Theorems.CompactHausdorffProperties
+import Mathlib.Data.ENat.Lattice
+import Mathlib.Topology.Metrizable.Urysohn
+public import TopologyByExample.Spaces.OmegaOne
 
 /-!
 # A countably compact Urysohn space that is not Baire

@@ -1,0 +1,162 @@
+id: TBE-J-00094
+slug: marked-chains
+title: "Marked Singular Chains and Torsion in the Homology of Aspherical Spaces"
+short_title: "Marked singular chains and torsion in aspherical spaces"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Algebraic Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini 4 Neon"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the original marked cones and component retractions"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the denominator argument for singular chains"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the marked resolution, the abelian and finite group arguments, and their extensions"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.AveragedCones.torsion_of_lifted_prime
+  - TopologyByExample.AveragedCones.prime_torsion_of_finite
+  - TopologyByExample.AveragedCones.torsion_of_cyclic_retract
+  - TopologyByExample.AveragedCones.odd_torsion_of_abelian
+  - TopologyByExample.AveragedCones.torsion_of_polygon_action
+  - TopologyByExample.AveragedCones.marked_resolution
+  - TopologyByExample.AveragedCones.of_marked_chains
+  - TopologyByExample.AveragedCones.binomial_of_quotient
+  - TopologyByExample.AveragedCones.torsionFreeHomology
+  - TopologyByExample.AveragedCones.of_pathConnected
+  - TopologyByExample.AveragedCones.binomial_cycles
+  - TopologyByExample.AveragedCones.integral_binomial
+  - TopologyByExample.AveragedCones.binomial_betti
+  - TopologyByExample.AveragedCones.euler_zero
+  - TopologyByExample.AveragedCones.unbounded_of_finite_fundamentalGroup
+  - TopologyByExample.asphericalSpace_pathComponent
+  - TopologyByExample.torsionFreeHomology_of_pathComponents
+  - TopologyByExample.abelianFundamentalGroupSpace_pathComponent
+  - TopologyByExample.torsionFreeFundamentalGroupSpace_pathComponent
+  - TopologyByExample.torsionFreeHomology_of_aspherical_components
+  - TopologyByExample.CWComplexes.CyclicChains.augmentation
+  - TopologyByExample.CWComplexes.CyclicChains.project
+  - TopologyByExample.CWComplexes.CyclicChains.translate
+  - TopologyByExample.CWComplexes.CyclicChains.diff
+  - TopologyByExample.CWComplexes.CyclicChains.norm
+  - TopologyByExample.CWComplexes.CyclicChains.rels
+  - TopologyByExample.CWComplexes.CyclicChains.rels_fg
+  - TopologyByExample.CWComplexes.CyclicChains.map_rels
+  - TopologyByExample.CWComplexes.CyclicChains.rels_bot
+  - TopologyByExample.CWComplexes.CyclicChains.rels_mono
+  - TopologyByExample.CWComplexes.CyclicChains.diff_mem_rels
+  - TopologyByExample.CWComplexes.CyclicChains.project_eq_zero_iff
+  - TopologyByExample.CWComplexes.CyclicChains.BasisStep.decompose
+  - TopologyByExample.CWComplexes.CyclicChains.BasisStep.inject
+  - TopologyByExample.CWComplexes.CyclicChains.induction_fg
+  - TopologyByExample.CWComplexes.CyclicChains.chains_torsionFree
+  - TopologyByExample.CWComplexes.CyclicChains.basis_of_steps
+  - TopologyByExample.CWComplexes.CyclicChains.MultipleBasis
+  - TopologyByExample.CWComplexes.CyclicChains.alt
+  - TopologyByExample.CWComplexes.CyclicChains.alt_alt
+  - TopologyByExample.CWComplexes.CyclicChains.alt_exact
+  - TopologyByExample.CWComplexes.CyclicChains.fill
+  - TopologyByExample.CWComplexes.CyclicChains.alt_fill
+  - TopologyByExample.CWComplexes.CyclicChains.normalized_kernel
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.fixedCosetCount
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.fixedCosetCount_pos
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.prime_action
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.retract_action
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.bd
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.bd_bd
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.contract
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.hom
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.rotate
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.bd_rotate
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.rotate_mul
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.sign
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.op_anti
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.boundary_boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.contraction
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.fill_cycle
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.pinned
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.grade
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.grade_of_pinned
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.top_chain
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.count
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.count_boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.count_zero
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.koszul
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.koszul_fixed
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.koszul_update
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.koszul_mul
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.action
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.action_mul
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.action_mem
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.action_boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.Rotation.count_action
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.delta
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.delta_delta
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.delta_boundary
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.count_delta
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.delta_exact
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.Witness
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.witness_zero
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.witness_succ
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.witness_not_dvd
+  - TopologyByExample.CWComplexes.CyclicChains.Disk.FixedData.odd_torsion
+summary: >-
+  Constructs a free resolution of the fundamental group directly on
+  path-marked singular simplices of an aspherical space without local
+  assumptions, establishes binomial homology ranks and torsion-freeness for
+  abelian fundamental groups, and uses products of polygons to detect
+  odd-degree torsion from lifted finite subgroups.
+abstract: >-
+  On any path connected aspherical topological space $X$ with base point $x$
+  and fundamental group $G = \pi_1(X, x)$, equipping each singular simplex
+  with the relative homotopy class of a path from $x$ to one of its vertices
+  yields a free $\mathbb{Z}G$-resolution of $\mathbb{Z}$ with an explicit
+  $\mathbb{Z}$-linear contracting homotopy and coinvariant complex equal to
+  the singular chain complex $C_*(X; \mathbb{Z})$, requiring no local
+  connectivity, universal cover, or separation axioms. Using this resolution,
+  we prove that if every fundamental group of an aspherical space $X$ is
+  torsion-free abelian (without assuming finite generation), then all
+  integral homology groups $H_j(X)$ are torsion-free; and if $X$ is path
+  connected with abelian fundamental group admitting a surjection onto
+  $\mathbb{Z}^r$ with finite kernel, then $\dim_{\mathbb{Q}} H_j(X; \mathbb{Q})
+  = \binom{r}{j}$ for all $j \ge 0$, with $\binom{r}{j}$ independent integral
+  classes spanning a uniform multiple of $H_j(X)$ in every positive degree
+  (and forming an integral basis when the kernel is trivial). On the torsion
+  side, comparing the marked resolution with signed chain complexes of
+  products of polygons detects odd-degree torsion from finite quotients: if
+  $\varphi : G \to Q$ is a surjection onto a finite group and a prime-order
+  subgroup $H \le Q$ of order $p$ lifts homomorphically to $G$, then
+  $H_{2km-1}(X)$ contains an element of order $p$ for every $m \ge 1$, where
+  $k \ge 1$ is the number of left cosets in $Q/H$ fixed by $H$. Similarly, a
+  nontrivial finite cyclic retract of order $b > 1$ of $G$ produces a nonzero
+  element annihilated by $b$ in $H_{2n+1}(X)$ for every $n \ge 0$, even when
+  $G$ itself is infinite.
+novelty_note: >-
+  The connection between the homology of aspherical spaces and group homology
+  originates with Eilenberg and Mac Lane (1943, 1945); for abelian group
+  homology and cohomological detection on finite subgroups, see Swan (1960),
+  Breen (1999), Adem (2006), and Cruz and Marczinzik (2026). This paper gives
+  an elementary, self-contained construction of the free resolution directly
+  on path-marked singular simplices with no local hypotheses on the space,
+  derives the abelian rank and torsion-freeness theorems, and uses finite
+  quotients acting on products of polygons to detect odd-degree torsion in
+  explicit arithmetic progressions even for infinite fundamental groups. No
+  priority claim is made beyond the cited literature.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00094-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: "releases/TBE-J-00094-v1.0.0.pdf"

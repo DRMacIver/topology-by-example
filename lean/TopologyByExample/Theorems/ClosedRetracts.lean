@@ -5,40 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Spaces.Telophase
-public import TopologyByExample.Spaces.CircleTwoOrigins
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.OpcRationals
-public import TopologyByExample.Operators.OnePoint
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import TopologyByExample.Theorems.CocountableTopology
-public import TopologyByExample.Spaces.FreeUltrafilterTopology
-public import TopologyByExample.Spaces.CompactComplement
-public import TopologyByExample.Spaces.EverywhereDoubledLine
-public import TopologyByExample.Spaces.ModifiedFort
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CountableComplementExtension
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
-public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
-public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.HartModifiedProperties
-public import TopologyByExample.Spaces.DeletedDieudonnePlank
-public import TopologyByExample.Theorems.CompactCountablyCompact
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
-
-public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-public import Mathlib.Topology.Compactification.StoneCech
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.OpcArensFort
-public import TopologyByExample.Spaces.TwoLimitLattice
+public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
-public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
+public import TopologyByExample.Spaces.OpcRationals
+public import TopologyByExample.Spaces.StrongUltrafilter
+public import TopologyByExample.Spaces.TinyBundle004
+public import TopologyByExample.Spaces.TwoLimitLattice
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Closed retracts and countably compact subsets

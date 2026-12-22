@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.DowkerAlephTwo.Space
 public import TopologyByExample.Theorems.PSpaces
-public import Mathlib.Topology.InductiveDimension.Classes
 
 /-!
 # The Carvalho–Rodrigues Dowker P-space of cardinality `ℵ₂`

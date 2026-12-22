@@ -50,7 +50,7 @@ form a closed normal neighborhood. This proves normality without copying the
 source’s faulty final separation formula.
 
 The six direct facts are Hausdorffness, normality, failure of complete
-normality, arc connectedness, local arc connectedness, and failure of countable
+normality, injective path connectedness, local injective path connectedness, and failure of countable
 metacompactness. The checked deductions give the exact study pattern
 `1111111100111111000000000000`. Actual candidate registration and propagated
 pattern counts belong to the coordinator’s integration checks.

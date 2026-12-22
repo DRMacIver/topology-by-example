@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10671
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10671.curated100Frontier10671
+notes: >-
+  The unit interval with a unit hair attached at each point 1/(n + 1), with the final topology of
+  these intervals. Retractions onto the trunk and onto the hairs give a fixed point of every
+  continuous self-map; every closed set is a zero set, built from distance functions, so the space
+  is perfectly normal; and the point 0 of the trunk is in the closure of the hairs but no sequence
+  of hair points converges to it, so the space is not Fréchet–Urysohn and hence, being perfectly
+  normal, not radial. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness. An earlier formalization attempt skipped the problem; this retry succeeded. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

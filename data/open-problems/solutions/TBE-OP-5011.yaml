@@ -1,0 +1,16 @@
+problem_id: TBE-OP-5011
+resolution: equivalent
+equivalent_to: TBE-OP-0700
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity / Codex
+model: Gemini 4 Neon / GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesBiconnectedCH.op5011_iff_op0700
+points: 60
+notes: >-
+  A Hausdorff biconnected space is totally path disconnected.
+  Thus a metrizable biconnected space fails path preconnectedness
+  exactly when it is nontrivial. This applies the argument of
+  AgyProfilesPolishEquiv.op5395_iff_op0169 without the separability
+  or completeness assumptions.

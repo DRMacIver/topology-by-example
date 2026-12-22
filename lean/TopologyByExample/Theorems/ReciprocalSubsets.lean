@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SeparatedRealSubsets
 public import TopologyByExample.Theorems.FortSpaces
-public import Mathlib.Tactic.NormNum
+public import TopologyByExample.Theorems.SparseTwin004
 
 /-!
 # Reciprocal subsets and their separated unions

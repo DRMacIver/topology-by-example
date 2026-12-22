@@ -27,36 +27,14 @@
 <div class="drafts-banner" role="alert"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>
 {% endif %}
 <div class="layout">
-<nav id="site-nav" class="site-nav" aria-label="Site">
-  <div class="quick-find js-only" role="search" data-root="{{ root }}" data-index="{{ root }}static/search-index.js">
-    <label for="quick-find-input">Find a page</label>
-    <input id="quick-find-input" type="search" autocomplete="off" spellcheck="false" placeholder="A space, property, theorem…" aria-describedby="quick-find-status">
-    <p id="quick-find-status" class="sr-only" aria-live="polite"></p>
-    <ul class="quick-find-results" hidden></ul>
-  </div>
-  <ul class="nav-home"><li><a href="{{ root }}index.html"{% if page_path == "index.html" %} aria-current="page"{% endif %}>Home</a></li></ul>
-  {% for heading, items in site.nav_groups %}
-  <p class="nav-heading" id="nav-{{ heading|lower }}">{{ heading }}</p>
-  <ul aria-labelledby="nav-{{ heading|lower }}">
-  {% for x in items %}
-    {% set here = section == x.section %}
-    <li{% if here %} class="here"{% endif %}><a href="{{ root }}{{ x.path }}"{% if here %} aria-current="{{ 'page' if page_path == x.path else 'true' }}"{% endif %}>{{ x.label }}{% if x.count is not none %} <span class="nav-count">{{ x.count }}</span>{% endif %}</a>
-    {% if here and x.children %}
-      <ul class="nav-sub">{% for href, name in x.children %}<li><a href="{{ root }}{{ href }}"{% if page_path == href %} aria-current="page"{% elif href.endswith('/index.html') and page_path.startswith(href[:-10]) %} aria-current="true"{% endif %}>{{ name }}</a></li>{% endfor %}</ul>
-    {% endif %}
-    </li>
-  {% endfor %}
-  </ul>
-  {% endfor %}
-  <p class="no-js-only nav-close"><a href="#main">Close the menu</a></p>
-</nav>
+{% if _nav_html is defined %}{{ _nav_html }}{% else %}{% include "_nav.html" %}{% endif %}
 <div class="page">
 <main id="main" tabindex="-1">
 <!--MATHJAX-NOSCRIPT-->
 {% block main %}{% endblock %}
 </main>
 <footer class="site-footer">
-  <p>Primarily AI-authored (Claude, Codex and Gemini), working under the direction of David R. MacIver, who reviews it and is responsible for it. <a href="{{ root }}about.html">About the project and its sources</a>.</p>
+  <p>Primarily AI-authored (Claude, Codex and Gemini), directed and maintained by David R. MacIver. <a href="{{ root }}about.html">About the project, verification boundaries, and sources</a>.</p>
   <p>Prose CC BY 4.0; data Apache-2.0 or CC BY 4.0; code Apache-2.0. Builds on <a href="{{ root }}about.html#pi-base-credit">π-Base</a>, a community database of topological spaces, and includes material from it under <a href="{{ root }}about.html#pi-base">CC BY 4.0</a>.</p>
 </footer>
 </div>

@@ -5,14 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CHCommonPorts
-public import TopologyByExample.Theorems.PortBouquet
-public import TopologyByExample.Theorems.PortAdjunctionSeparation
 public import TopologyByExample.Spaces.BaloghSpaces
+public import TopologyByExample.Theorems.TinyBundle072
 public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.SumCountablyMetacompact
-public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.TinyBundle038
+public import TopologyByExample.Theorems.TinyBundle070
 
 /-!
 # Three biconnected spaces under the continuum hypothesis

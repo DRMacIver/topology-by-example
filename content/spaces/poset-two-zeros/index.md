@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.PosetTwoZeros"
-  module: TopologyByExample.Spaces.PosetTwoZeros
+  module: TopologyByExample.Spaces.SparseTwin029
 forms:
   subject: the poset with two zeros
 ---

@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-public import TopologyByExample.Theorems.BiconnectedBridgeTreeNonmetric
-public import TopologyByExample.Theorems.BridgeTreeHomeoFixed
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Lipham-space profile theorems for ultrafilter bridge trees
@@ -90,7 +86,7 @@ theorem not_countable_ord : ¬ Countable BiconnectedBridge.Ord := by
 
 section Generic
 
-variable {B : Type} [TopologicalSpace B]
+variable {B : Type*} [TopologicalSpace B]
 
 /-- Over a totally disconnected seed, `BiconnectedBridgeTree B` has a countable dispersion set
 (namely the countable set of global apexes `range apex`). -/
@@ -116,7 +112,8 @@ theorem not_lindelofSpace : ¬ LindelofSpace (BiconnectedBridgeTree B) := by
     refine ⟨?_, fun w ↦ ?_⟩
     · have : base ⁻¹' (f '' s) = ∅ := by
         ext b
-        simp [f]
+        simp only [mem_preimage, mem_image, reduceCtorEq, and_false, exists_false,
+            mem_empty_iff_false, f]
       rw [this]
       exact isClosed_empty
     · have hfin : (copy w ⁻¹' (f '' s)).Finite := by
@@ -156,8 +153,7 @@ theorem not_lindelofSpace : ¬ LindelofSpace (BiconnectedBridgeTree B) := by
     · obtain ⟨r, hr⟩ := Set.mem_iUnion.mp h1
       exact Set.mem_iUnion.mpr ⟨some r, hr⟩
   obtain ⟨t, ht_cnt, ht_cov⟩ :=
-    isLindelof_iff_countable_subcover.mp (isLindelof_univ (X := BiconnectedBridgeTree B))
-      U hU_open hU_cov
+    (isLindelof_univ (X := BiconnectedBridgeTree B)).elim_countable_subcover U hU_open hU_cov
   -- Every `r : Ord` must have `some r ∈ t` since `f r` belongs to no other `U i`.
   have hsub_t :
       Set.range (Option.some : BiconnectedBridge.Ord → Option BiconnectedBridge.Ord) ⊆ t := by
@@ -188,7 +184,7 @@ private theorem isOpen_inOpenBranch (r : BiconnectedBridge.Ord) :
   rw [isOpen_iff]
   refine ⟨?_, fun w ↦ ?_⟩
   · have : base ⁻¹' {x : BiconnectedBridgeTree B | inOpenBranch r x} = ∅ := by
-      ext b; simp [inOpenBranch]
+      ext b; simp only [preimage_ofPred_eq, inOpenBranch, ofPred_false, mem_empty_iff_false]
     rw [this]
     exact isOpen_empty
   · by_cases hw_in : inOpenBranch r w
@@ -196,8 +192,10 @@ private theorem isOpen_inOpenBranch (r : BiconnectedBridge.Ord) :
           (Set.range topPt)ᶜ := by
         ext y
         rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-        · simp [copy_neg, hw_in, topPt_ne_neg]
-        · simp [copy_topPt, inOpenBranch]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_in, mem_compl_iff, mem_range,
+            topPt_ne_neg, exists_const, not_false_eq_true]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, inOpenBranch, mem_compl_iff,
+            mem_range, exists_apply_eq_apply, not_true_eq_false]
         · simp only [mem_preimage, mem_ofPred_eq, copy_ord, mem_compl_iff, mem_range]
           exact iff_of_true (Or.inr hw_in) fun ⟨n, hn⟩ ↦ p.property.2 n hn.symm
       rw [heq]
@@ -210,7 +208,8 @@ private theorem isOpen_inOpenBranch (r : BiconnectedBridge.Ord) :
             {x : BiconnectedBridgeTree B | inOpenBranch r x} = row 0 \ {topPt 0} := by
           ext y
           rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp [copy_neg, hw_in]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_in, Set.mem_sdiff,
+              neg_notMem_row, mem_singleton_iff, false_and]
           · simp only [mem_preimage, mem_ofPred_eq, copy_topPt, inOpenBranch, Set.mem_sdiff,
               topPt_mem_row, mem_singleton_iff, false_iff, not_and, not_not]
             rintro rfl
@@ -225,9 +224,11 @@ private theorem isOpen_inOpenBranch (r : BiconnectedBridge.Ord) :
       · have heq : copy w ⁻¹' {x : BiconnectedBridgeTree B | inOpenBranch r x} = ∅ := by
           ext y
           rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp [copy_neg, hw_in]
-          · simp [copy_topPt, inOpenBranch]
-          · simp [copy_ord, inOpenBranch, hw_eq, hw_in]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_in, mem_empty_iff_false]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, inOpenBranch,
+              mem_empty_iff_false]
+          · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, inOpenBranch, hw_eq,
+              false_and, hw_in, or_self, mem_empty_iff_false]
         rw [heq]
         exact isOpen_empty
 
@@ -281,15 +282,16 @@ theorem not_baireSpace : ¬ BaireSpace (BiconnectedBridgeTree B) := by
     intro d
     rw [isClosed_iff]
     refine ⟨?_, fun w ↦ ?_⟩
-    · have : base ⁻¹' F d = Set.univ := by ext b; simp [F, depth]
+    · have : base ⁻¹' F d = Set.univ := by ext b; simp only [preimage_ofPred_eq, depth, zero_le,
+        ofPred_true, mem_univ, F]
       rw [this]
       exact isClosed_univ
     · by_cases hw : depth w < d
       · have : copy w ⁻¹' F d = Set.univ := by
           ext y
           rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp [F, copy_neg, hw.le]
-          · simp [F, copy_topPt, depth]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw.le, mem_univ, F]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, depth, zero_le, mem_univ, F]
           · simp [F, copy_ord, depth]; omega
         rw [this]
         exact isClosed_univ
@@ -310,7 +312,7 @@ theorem not_baireSpace : ¬ BaireSpace (BiconnectedBridgeTree B) := by
       have hopen_pre : IsOpen (copy w ⁻¹' interior (F d)) :=
         isOpen_interior.preimage (continuous_copy w)
       have hneg_pre : neg ∈ copy w ⁻¹' interior (F d) := by
-        simpa [copy_neg] using hw
+        simpa only [mem_preimage, copy_neg] using hw
       have htrace := UltrafilterNat.isOpen_iff.mp (hopen_pre.preimage continuous_spine) hneg_pre
       obtain ⟨n, hn⟩ := freeU.nonempty_of_mem htrace
       let p₀ : BiconnectedBridge.Ord :=
@@ -366,7 +368,7 @@ private theorem isOpen_openTube {b : B} (hb : IsOpen ({b} : Set B)) {D : Set ℕ
   rw [isOpen_iff]
   refine ⟨?_, fun w ↦ ?_⟩
   · have : base ⁻¹' {x : BiconnectedBridgeTree B | openTube b D x} = {b} := by
-      ext b'; simp [openTube]
+      ext b'; simp only [preimage_ofPred_eq, openTube, ofPred_eq_eq_singleton, mem_singleton_iff]
     rw [this]
     exact hb
   · by_cases hwb : w = base b
@@ -375,9 +377,10 @@ private theorem isOpen_openTube {b : B} (hb : IsOpen ({b} : Set B)) {D : Set ℕ
           BiconnectedBridge.lower D := by
         ext y
         rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-        · simp [copy_neg, openTube]
-        · simp [copy_topPt, openTube]
-        · simp [copy_ord, openTube]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, openTube, neg_mem_lower]
+        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, openTube, topPt_notMem_lower]
+        · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, openTube, true_and,
+            not_true_eq_false, and_true, or_false]
       rw [heq]
       exact isOpen_lower hD
     · by_cases hw : openTube b D w
@@ -385,8 +388,10 @@ private theorem isOpen_openTube {b : B} (hb : IsOpen ({b} : Set B)) {D : Set ℕ
             (Set.range topPt)ᶜ := by
           ext y
           rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp [copy_neg, hw, topPt_ne_neg]
-          · simp [copy_topPt, openTube]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw, mem_compl_iff, mem_range,
+              topPt_ne_neg, exists_const, not_false_eq_true]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, openTube, mem_compl_iff,
+              mem_range, exists_apply_eq_apply, not_true_eq_false]
           · simp only [mem_preimage, mem_ofPred_eq, copy_ord, openTube, hwb, false_and, false_or,
               hw, mem_compl_iff, mem_range]
             exact iff_of_true ⟨hwb, trivial⟩ fun ⟨n, hn⟩ ↦ p.property.2 n hn.symm
@@ -397,9 +402,10 @@ private theorem isOpen_openTube {b : B} (hb : IsOpen ({b} : Set B)) {D : Set ℕ
       · have heq : copy w ⁻¹' {x : BiconnectedBridgeTree B | openTube b D x} = ∅ := by
           ext y
           rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp [copy_neg, hw]
-          · simp [copy_topPt, openTube]
-          · simp [copy_ord, openTube, hwb, hw]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw, mem_empty_iff_false]
+          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, openTube, mem_empty_iff_false]
+          · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, openTube, hwb,
+              false_and, not_false_eq_true, hw, and_false, or_self, mem_empty_iff_false]
         rw [heq]
         exact isOpen_empty
 
@@ -420,10 +426,10 @@ private theorem mem_openTube_iff_tubeRow {b : B} {D : Set ℕ} {x : BiconnectedB
     (hx : x ≠ base b) :
     openTube b D x ↔ ∃ n ∈ D, tubeRow b x = some n := by
   induction x with
-  | apex _ => simp [openTube, tubeRow]
+  | apex _ => simp only [openTube, tubeRow, reduceCtorEq, and_false, exists_const]
   | base b' =>
     have hne : b' ≠ b := fun h ↦ hx (congrArg base h)
-    simp [openTube, tubeRow, hne]
+    simp only [openTube, hne, tubeRow, reduceCtorEq, and_false, exists_const]
   | child w p ih =>
     by_cases hwb : w = base b
     · subst hwb
@@ -701,7 +707,7 @@ theorem not_homogeneousSpace : ¬ HomogeneousSpace DeletedPlank := by
         Subtype.val ⁻¹' {(((⊥ : OmegaOne) : OnePoint OmegaOne),
           ((0 : ℕ) : OnePoint ℕ))} := by
       ext x
-      simp [b, Subtype.ext_iff, Set.mem_preimage]
+      simp only [mem_singleton_iff, Subtype.ext_iff, mem_preimage, b]
     rw [heq]
     exact isOpen_singleton_plankZero.preimage continuous_subtypeVal
   exact BiconnectedBridgeTree.not_homogeneousSpace_of_isolated b hb

@@ -6,11 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.RigidAttachments
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Nat.Pairing
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Order.Filter.Curry
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Hausdorff torsion homeomorphism group spaces failing compact-open continuity
@@ -67,7 +63,8 @@ instance : TopologicalSpace Point where
   isOpen_sUnion F hF := by
     refine ⟨fun j c ↦ ?_, ?_⟩
     · have : {x : RigidSubtree j | piece j c x ∈ ⋃₀ F} =
-          ⋃ U ∈ F, {x : RigidSubtree j | piece j c x ∈ U} := by ext; simp
+          ⋃ U ∈ F, {x : RigidSubtree j | piece j c x ∈ U} := by ext; simp only [mem_sUnion,
+              mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [this]
       exact isOpen_biUnion fun U hU ↦ (hF U hU).1 j c
     · rintro ⟨U, hUF, ha⟩
@@ -84,18 +81,23 @@ instance nontrivial : Nontrivial Point :=
 private theorem isOpen_hood (n : ℕ) : IsOpen (hood n) := by
   refine ⟨fun j c ↦ ?_, fun _ ↦ ⟨n, Subset.rfl⟩⟩
   by_cases h : (c = 0 ∧ n ≤ j) ∨ (c = 1 ∧ n ≤ j.unpair.1)
-  · have heq : {x : RigidSubtree j | piece j c x ∈ hood n} = univ := by ext x; simp [hood, h]
+  · have heq : {x : RigidSubtree j | piece j c x ∈ hood n} = univ := by ext x; simp only [hood,
+      Fin.isValue, mem_ofPred_eq, h, ofPred_true, mem_univ]
     rw [heq]; exact isOpen_univ
-  · have heq : {x : RigidSubtree j | piece j c x ∈ hood n} = ∅ := by ext x; simp [hood, h]
+  · have heq : {x : RigidSubtree j | piece j c x ∈ hood n} = ∅ := by ext x; simp only [hood,
+      Fin.isValue, mem_ofPred_eq, h, ofPred_false, mem_empty_iff_false]
     rw [heq]; exact isOpen_empty
 
 private theorem isClosed_hood (n : ℕ) : IsClosed (hood n) := by
   rw [← isOpen_compl_iff]
   refine ⟨fun j c ↦ ?_, fun h ↦ (h trivial).elim⟩
   by_cases h : (c = 0 ∧ n ≤ j) ∨ (c = 1 ∧ n ≤ j.unpair.1)
-  · have heq : {x : RigidSubtree j | piece j c x ∈ (hood n)ᶜ} = ∅ := by ext x; simp [hood, h]
+  · have heq : {x : RigidSubtree j | piece j c x ∈ (hood n)ᶜ} = ∅ := by ext x; simp only [hood,
+      Fin.isValue, mem_compl_iff, mem_ofPred_eq, h, not_true_eq_false, ofPred_false,
+      mem_empty_iff_false]
     rw [heq]; exact isOpen_empty
-  · have heq : {x : RigidSubtree j | piece j c x ∈ (hood n)ᶜ} = univ := by ext x; simp [hood, h]
+  · have heq : {x : RigidSubtree j | piece j c x ∈ (hood n)ᶜ} = univ := by ext x; simp only [hood,
+      Fin.isValue, mem_compl_iff, mem_ofPred_eq, h, not_false_eq_true, ofPred_true, mem_univ]
     rw [heq]; exact isOpen_univ
 
 private theorem isOpen_piece_image (j : ℕ) (c : Fin 3) {V : Set (RigidSubtree j)} (hV : IsOpen V) :
@@ -106,13 +108,16 @@ private theorem isOpen_piece_image (j : ℕ) (c : Fin 3) {V : Set (RigidSubtree 
     by_cases hd : d = c
     · subst hd
       have heq : {x : RigidSubtree m | piece m d x ∈ piece m d '' V} = V := by
-        ext x; simp [piece.injEq]
+        ext x; simp only [mem_image, piece.injEq, heq_eq_eq, true_and, exists_eq_right,
+            ofPred_mem_eq]
       rw [heq]; exact hV
     · have heq : {x : RigidSubtree m | piece m d x ∈ piece m c '' V} = ∅ := by
-        ext x; simp [piece.injEq, Ne.symm hd]
+        ext x; simp only [mem_image, piece.injEq, Ne.symm hd, heq_eq_eq, false_and, and_false,
+            exists_const, ofPred_false, mem_empty_iff_false]
       rw [heq]; exact isOpen_empty
   · have heq : {x : RigidSubtree m | piece m d x ∈ piece j c '' V} = ∅ := by
-      ext x; simp [piece.injEq, Ne.symm hm]
+      ext x; simp only [mem_image, piece.injEq, Ne.symm hm, false_and, and_false, exists_const,
+          ofPred_false, mem_empty_iff_false]
     rw [heq]; exact isOpen_empty
 
 private theorem continuous_piece (j : ℕ) (c : Fin 3) : Continuous (piece j c) := by
@@ -203,7 +208,8 @@ theorem not_compactSpace : ¬CompactSpace Point := by
   obtain ⟨i, hi, hp⟩ := mem_iUnion₂.1 hmem
   cases i with
   | none =>
-    simp [U, hood] at hp
+    simp only [hood, Fin.isValue, zero_le, and_true, image_univ, mem_ofPred_eq, Fin.reduceEq,
+        or_self, U] at hp
   | some j =>
     obtain ⟨_, -, heq⟩ := hp
     have hNj : j = N := by injection heq
@@ -216,7 +222,8 @@ theorem not_connectedSpace : ¬PreconnectedSpace Point := by
   have hcl : IsClopen (hood 1) := ⟨isClosed_hood 1, isOpen_hood 1⟩
   have hsub : hood 1 = univ := hcl.eq_univ ⟨apex, trivial⟩
   have h0 : piece 0 2 (RigidSubtree.root 0) ∈ hood 1 := hsub.symm ▸ mem_univ _
-  simp [hood] at h0
+  simp only [hood, Fin.isValue, mem_ofPred_eq, Fin.reduceEq, nonpos_iff_eq_zero, one_ne_zero,
+      and_self, Nat.unpair_zero, Prod.fst_zero, or_self] at h0
 
 private theorem homeomorph_image_connectedComponent {X : Type*} [TopologicalSpace X]
     (h : X ≃ₜ X) (p : X) : h '' connectedComponent p = connectedComponent (h p) := by
@@ -252,13 +259,17 @@ private theorem connectedComponent_piece (j : ℕ) (c : Fin 3) (x : RigidSubtree
           by_cases hd : d = c
           · subst hd
             have heq : {z : RigidSubtree m | piece m d z ∈ (piece m d '' univ)ᶜ} = ∅ := by
-              ext z; simp [piece.injEq]
+              ext z; simp only [image_univ, mem_compl_iff, mem_range, piece.injEq, heq_eq_eq,
+                  true_and, exists_eq, not_true_eq_false, ofPred_false, mem_empty_iff_false]
             rw [heq]; exact isOpen_empty
           · have heq : {z : RigidSubtree m | piece m d z ∈ (piece m c '' univ)ᶜ} = univ := by
-              ext z; simp [piece.injEq, Ne.symm hd]
+              ext z; simp only [image_univ, mem_compl_iff, mem_range, piece.injEq, Ne.symm hd,
+                  heq_eq_eq, false_and, and_false, exists_const, not_false_eq_true, ofPred_true,
+                  mem_univ]
             rw [heq]; exact isOpen_univ
         · have heq : {z : RigidSubtree m | piece m d z ∈ (piece j c '' univ)ᶜ} = univ := by
-            ext z; simp [piece.injEq, Ne.symm hm]
+            ext z; simp only [image_univ, mem_compl_iff, mem_range, piece.injEq, Ne.symm hm,
+                false_and, exists_const, not_false_eq_true, ofPred_true, mem_univ]
           rw [heq]; exact isOpen_univ
       · rintro (_ | ⟨m, d, z⟩) hp ⟨_, -, heq⟩
         · cases heq
@@ -329,7 +340,7 @@ private theorem homeomorph_piece_action (h : Point ≃ₜ Point) (j : ℕ) (c : 
     have hid : e = Homeomorph.refl (RigidSubtree j) := (RigidSubtree.rigidSpace j).out e
     refine ⟨d, fun x ↦ ?_⟩
     have hfx : f x = x := congrArg (fun k : RigidSubtree j ≃ₜ RigidSubtree j ↦ k x) hid
-    simpa [hfx] using hf x
+    simpa only [hfx] using hf x
 
 private noncomputable def actionPerm (h : Point ≃ₜ Point) (j : ℕ) : Equiv.Perm (Fin 3) :=
   Equiv.ofBijective (fun c ↦ (homeomorph_piece_action h j c).choose)
@@ -578,7 +589,8 @@ private theorem second_maps {K U : Set Point} (hK : IsCompact K) (hKU : K ⊆ U)
       · have hc0 : c = 0 := by
           rcases hxn with ⟨rfl, _⟩ | ⟨rfl, h⟩
           · rfl
-          · simp at h
+          · simp only [Nat.unpair_pair, add_le_iff_nonpos_right, nonpos_iff_eq_zero,
+              one_ne_zero] at h
         subst hc0
         simp only [flipFun, ↓reduceIte]
         exact hKU hx
@@ -752,7 +764,7 @@ theorem double_torsionHomeomorphismGroup : TorsionHomeomorphismGroup DoublePoint
         have hid : e = Homeomorph.refl (RigidSubtree j) := (RigidSubtree.rigidSpace j).out e
         refine ⟨b', d, fun x ↦ ?_⟩
         have hfx : f x = x := congrArg (fun k : RigidSubtree j ≃ₜ RigidSubtree j ↦ k x) hid
-        simpa [hfx] using hf x
+        simpa only [hfx] using hf x
   let permA : Equiv.Perm Bool :=
     Equiv.ofBijective (fun b ↦ (double_homeomorph_apex h b).choose)
       ((Finite.injective_iff_bijective).1 fun b₁ b₂ heq ↦ by

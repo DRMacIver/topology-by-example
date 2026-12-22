@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Open Problems in `C_p`-Theory and Function Spaces
@@ -666,7 +664,7 @@ def CpMetaLindelofImpliesLindelof : Prop :=
     T35Space X → IsMetaLindelof (CpSpace X) → LindelofSpace (CpSpace X)
 
 /-- Separability of compact Frechet-Urysohn spaces with functionally countable punctured square
-[qagt-v41n2-p75-tkachuk, C_p-theory in 2022, QAGT 41(2) (2023), pp. 75-118 (Question 8)]. If X
+[Fréchet–Urysohn restriction of Problem 76, qagt-v41n2-p75-tkachuk, QAGT 41 (2023), p. 120]. If X
 is a compact Hausdorff Frechet-Urysohn space such that the punctured square (X x X) \ Delta_X is
 functionally countable (every continuous real-valued function on it has countable range), must X
 be separable? -/

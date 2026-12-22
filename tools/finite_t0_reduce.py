@@ -896,11 +896,29 @@ class CosetLimit(Exception):
     pass
 
 
+try:  # the Rust kernel of `todd_coxeter` (the script also runs without the package)
+    from topology_by_example._query import todd_coxeter as _NATIVE_TODD_COXETER
+except ImportError:
+    _NATIVE_TODD_COXETER = None
+
+
 def todd_coxeter(gens: int, rels: Sequence[Word], limit: int = 3000) -> list[list[int]] | None:
     """Coset table of the trivial subgroup (HLT with coincidences), or None past `limit` cosets.
 
     Rows are the live cosets renumbered 0..N−1; entry [c][x] is the coset c·x for letter x.
-    """
+
+    Computed by the Rust kernel (``_query.todd_coxeter``) where the extension is there: the
+    procedure of :func:`todd_coxeter_reference` step for step, so the same table. (The kernel is
+    not interrupted by a `time_limit`, which then ends right after it: it runs to `limit`, some
+    milliseconds for a few hundred thousand cosets.)"""
+    if _NATIVE_TODD_COXETER is not None:
+        return _NATIVE_TODD_COXETER(gens, [list(w) for w in rels], limit)
+    return todd_coxeter_reference(gens, rels, limit)
+
+
+def todd_coxeter_reference(gens: int, rels: Sequence[Word],
+                           limit: int = 3000) -> list[list[int]] | None:
+    """:func:`todd_coxeter` in Python: the reference for the kernel."""
     L = 2 * gens
     table: list[list[int]] = [[-1] * L]
     parent = [0]
@@ -955,40 +973,55 @@ def todd_coxeter(gens: int, rels: Sequence[Word], limit: int = 3000) -> list[lis
                     table[f1][x ^ 1] = e1
 
     def scan_and_fill(c: int, w: Word) -> None:
+        # (the inner loop of the enumeration: each entry is read once, and a new coset is made
+        # here as `define` makes it)
         f, b = c, c
         i, j = 0, len(w) - 1
         while True:
-            while i <= j and table[f][w[i]] >= 0:
-                f = table[f][w[i]]
+            while i <= j:
+                nxt = table[f][w[i]]
+                if nxt < 0:
+                    break
+                f = nxt
                 i += 1
-            if i > j:
+            else:
                 if f != b:
                     coincidence(f, b)
                 return
-            while j >= i and table[b][w[j] ^ 1] >= 0:
-                b = table[b][w[j] ^ 1]
+            while j >= i:
+                nxt = table[b][w[j] ^ 1]
+                if nxt < 0:
+                    break
+                b = nxt
                 j -= 1
-            if j < i:
+            else:
                 coincidence(f, b)
                 return
+            x = w[i]
             if i == j:
-                table[f][w[i]] = b
-                table[b][w[i] ^ 1] = f
+                table[f][x] = b
+                table[b][x ^ 1] = f
                 return
-            define(f, w[i])
+            d = len(table)
+            if d >= limit:
+                raise CosetLimit
+            row = [-1] * L
+            row[x ^ 1] = f
+            table.append(row)
+            parent.append(d)
+            table[f][x] = d
 
     rels = [w for w in rels if w]
     try:
         c = 0
         while c < len(table):
+            # (c is live exactly while it is its own parent)
             for w in rels:
-                if find(c) != c:
+                if parent[c] != c:
                     break
                 scan_and_fill(c, w)
-            if find(c) == c:
+            if parent[c] == c:
                 for x in range(L):
-                    if find(c) != c:
-                        break
                     if table[c][x] < 0:
                         define(c, x)
             c += 1
@@ -1034,10 +1067,11 @@ def permutation_reps(gens: int, rels: Sequence[Word], degrees: Sequence[int] = (
                 by_max[max(x >> 1 for x in w)].append(w)
         images: list = [None] * (2 * gens)
         nodes = [0]
+        ident = tuple(range(k))
 
         def holds(g: int) -> bool:
             for w in by_max.get(g, ()):
-                if perm_word(images, w, k) != tuple(range(k)):
+                if perm_word(images, w, k) != ident:
                     return False
             return True
 
@@ -1188,31 +1222,33 @@ def knuth_bendix_facts(gens: int, rels: list[Word], facts: GroupFacts, max_rules
     the identity is trivial; inequalities need a completed (confluent) system."""
     import finite_t0_group_certificates as gc
 
-    kb = gc.KnuthBendix(gc.Pres(gens, [tuple(w) for w in rels]), max_rules=max_rules)
-    confluent = True
-    try:
-        kb.complete()
-    except RuntimeError:
-        confluent = False
+    kb, confluent = gc.normal_form_system(gens, rels, max_rules)  # (only normal forms are read)
     settled = False
     comms = [gc.comm_word(a, b) for a in range(gens) for b in range(a + 1, gens)]
-    if all(kb.reduce(c)[0] == () for c in comms):
+    if all(kb.normal_form(c) == () for c in comms):
         settled |= facts.set("abelian", True, "knuth-bendix")
     if not confluent:
-        if all(kb.reduce((2 * g,))[0] == () for g in range(gens)):
+        if all(kb.normal_form((2 * g,)) == () for g in range(gens)):
             settled |= facts.set("trivial", True, "knuth-bendix")
         return settled
-    settled |= facts.set("trivial", all(kb.reduce((2 * g,))[0] == () for g in range(gens)),
+    settled |= facts.set("trivial", all(kb.normal_form((2 * g,)) == () for g in range(gens)),
                          "knuth-bendix (confluent)")
-    settled |= facts.set("abelian", all(kb.reduce(c)[0] == () for c in comms),
+    settled |= facts.set("abelian", all(kb.normal_form(c) == () for c in comms),
                          "knuth-bendix (confluent)")
     if facts.torsion_free is None:
         words = [(x,) for x in range(2 * gens)] + [(x, y) for x in range(2 * gens)
                                                      for y in range(2 * gens) if y != x ^ 1]
         for w in words:
-            if kb.reduce(w)[0] == ():
+            power = kb.normal_form(w)
+            if power == ():
                 continue
-            if any(kb.reduce(w * k)[0] == () for k in range(2, 13)):
+            trivial_power = False
+            for _ in range(2, 13):  # (the normal form of each power, from that of the one before)
+                power = kb.normal_form(w, power)
+                if power == ():
+                    trivial_power = True
+                    break
+            if trivial_power:
                 settled |= facts.set("torsion_free", False, "knuth-bendix (confluent)")
                 break
     if facts.finite is None:

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.ClassicSix
-public import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Topology.MetricSpace.Perfect
-import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Cardinals.SpacesCore
+public import TopologyByExample.Theorems.SparseTwin022
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

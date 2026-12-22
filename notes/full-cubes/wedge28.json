@@ -1,0 +1,32 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "alpha-4": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension(bernstein-connected-set)",
+    "cardinality-at-most-2-to-c": "indiscrete-supercontinuum",
+    "coherent": "product(rooted-fork,unit-interval)",
+    "collectionwise-hausdorff": "product(nonzero-sign-triples,unit-interval)",
+    "countable-dimensional": "open-extension(countable-power-circle)",
+    "countable-extent": "aronszajn-window-cone",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "product(countable-power-indiscrete-pair,descending-comb)",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "dyadic-telescope",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "k2-space": "open-extension(product(ultrafilter-faces,unit-interval))",
+    "locally-connected": "closed-infinite-broom",
+    "semilocally-contractible": "twin-cones",
+    "semiregular": "five-point-diamond-with-leaf-times-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-lindelof": "long-line",
+    "weakly-locally-compact": "complete-q-branching-tree",
+    "weakly-locally-simply-connected": "earring-torus",
+    "well-filtered": "product(branch-tip-private,indiscrete-pair)"
+  },
+  "euler": true
+}

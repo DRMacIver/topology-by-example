@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11621
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FactorialWindingGroup.op11621"
+notes: >-
+  Take the uniform closure of the winding r ↦ (r/n! mod 1) in the group
+  of circle-valued null sequences. This connected Polish group fails
+  σ-compactness because every neighbourhood of zero contains sequences with
+  peaks of fixed height arbitrarily far out. The finite-order and infinite-order
+  loci of the first coordinate are both zero-dimensional. This gives dimension
+  at most one, which satisfies the catalogue definition of weak infinite
+  dimension. The statement does not require infinite dimension.
+points: 240

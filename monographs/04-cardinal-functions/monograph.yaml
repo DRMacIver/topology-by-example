@@ -4,8 +4,8 @@ status: series
 volume: 4
 title: Cardinal Functions of Topological Spaces
 subtitle: Inequalities, Constructions and the Orders of the Classic Six
-version: "1.0.0"
-date: "2026-12-15"
+version: "1.0.1"
+date: "2026-12-17"
 summary: >-
   How far can the sizes of a base, a dense set and a disjoint family of
   open sets differ? We study fifteen cardinal functions, including their

@@ -25,8 +25,7 @@ __all__ = ["BuildResult", "SiteConfig", "SiteError", "Sources", "build_site", "l
 
 
 def __getattr__(name):
-    # Proof filtering is also used by the standalone Lean generator. Importing
-    # site.publish must not require the HTML renderer's optional dependencies.
+    # Importing site.publish must not require the HTML renderer's optional dependencies.
     if name not in __all__:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
     module = import_module(".render" if name == "SiteError" else ".build", __name__)

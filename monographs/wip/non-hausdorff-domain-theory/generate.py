@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
 import re
 import sys
 from collections import Counter
@@ -96,10 +95,8 @@ HEADLINE_LAYERS = [
 ]
 
 
-def tex_escape(text: str) -> str:
-    parts = re.split(r"(\$[^$]+\$)", text)
-    out = []
-    unicode_map = {
+_TEX_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
+_TEX_UNICODE_MAP = {
         "\u2013": "--", "\u2014": "---", "\u2019": "'", "\u2018": "`",
         "\u201c": "``", "\u201d": "''", "\u00e9": r"\'e", "\u00e8": r"\`e",
         "\u00e1": r"\'a", "\u00ed": r"\'\i{}", "\u00f3": r"\'o", "\u00fa": r"\'u",
@@ -132,22 +129,24 @@ def tex_escape(text: str) -> str:
         "\u2191": r"$\uparrow$", "\u2193": r"$\downarrow$", "\u226a": r"$\ll$",
         "\u25bd": r"$^\triangledown$",
     }
-    for i, part in enumerate(parts):
-        if i % 2 == 1:
-            for u, rep in unicode_map.items():
-                if u in part:
-                    part = part.replace(u, rep.strip("$"))
-            out.append(part)
-        else:
-            s = part
-            s = s.replace("\\", r"\textbackslash{}")
-            s = s.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#")
-            s = s.replace("_", r"\_").replace("{", r"\{").replace("}", r"\}")
-            s = s.replace("^", r"\textasciicircum{}").replace("~", r"\textasciitilde{}")
-            for u, rep in unicode_map.items():
-                s = s.replace(u, rep)
-            out.append(s)
-    res = "".join(out)
+_TEX_TEXT_TRANS = str.maketrans({
+    "\\": r"\textbackslash\{\}",
+    "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    **_TEX_UNICODE_MAP,
+})
+_TEX_MATH_TRANS = str.maketrans({u: rep.strip("$") for u, rep in _TEX_UNICODE_MAP.items()})
+
+
+def tex_escape(text: str) -> str:
+    if "$" not in text:
+        res = text.translate(_TEX_TEXT_TRANS)
+    else:
+        parts = _TEX_MATH_SPLIT_RE.split(text)
+        res = "".join(
+            part.translate(_TEX_MATH_TRANS if i & 1 else _TEX_TEXT_TRANS)
+            for i, part in enumerate(parts)
+        )
     res = res.replace("$$", "")
     assert res.isascii(), f"Non-ASCII remained in tex_escape: {res!r}"
     return res
@@ -543,7 +542,7 @@ def generate_zfc_appendix(c, m, space_names: dict[str, str]) -> str:
     # Show complete witness tables for the 7 fully-closed headline layers (compact and readable!)
     lines = [
         "% Auto-generated headline-layer witness tables",
-        r"Because the full Lean-verified certificate witnesses \DTNumWitnessed{} distinct profiles across the 23 properties, we print below the complete profile-by-profile witness tables for three representative $100\%$-classified landmark classes: algebraic domains (\DTNumAlgWit{} profiles), spectral spaces (\DTNumSpecWit{} profiles), and Alexandrov / Kripke $T_0$ spaces (\DTNumAlexWit{} profiles). The complete machine-checked catalogue of all \DTNumWitnessed{} verified recipes is stored in \texttt{content/certificates/non-hausdorff-domain-theory/manifest.json}.",
+        r"The constructions realise \DTNumWitnessed{} distinct profiles across the 23 properties. We print below the complete profile-by-profile witness tables for three representative $100\%$-classified landmark classes: algebraic domains (\DTNumAlgWit{} profiles), spectral spaces (\DTNumSpecWit{} profiles), and Alexandrov / Kripke $T_0$ spaces (\DTNumAlexWit{} profiles). The catalogue of all \DTNumWitnessed{} verified recipes is stored in \path{content/certificates/non-hausdorff-domain-theory/witnesses.json}.",
         "",
     ]
 
@@ -646,7 +645,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem table",
-        f"Under the ambient Kolmogorov hypothesis ($T_0$), the canonical Lean~4 implication library restricts all $T_0$ spaces to \\DTNumCandidates{{}} candidate combinations (verified in {lean_code_tex('TopologyByExample.Slices.NonHausdorffDomainTheory.CandidateCoverage')}). The table below lists all {len(direct)} unconditional Lean-verified $\\ZFC$ implication theorems stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary library properties).",
+        f"Under the ambient Kolmogorov hypothesis ($T_0$), the canonical Lean~4 implication library restricts all $T_0$ spaces to \\DTNumCandidates{{}} candidate combinations after projection to the study properties. The table below lists all {len(direct)} unconditional Lean-verified $\\ZFC$ implication theorems stated directly within the 23 study properties and ambient $T_0$ (additional multi-step exclusions pass through auxiliary library properties).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}",
@@ -714,7 +713,7 @@ def generate_bib(bib_entries: list[dict]) -> str:
 
 def build_all() -> dict[str, str]:
     c = load_content()
-    m = json.loads((ROOT / "content" / "certificates" / STUDY_ID / "manifest.json").read_text(encoding="utf-8"))
+    m = c.slices[STUDY_ID].sparse.manifest
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     outputs = {

@@ -1,20 +1,40 @@
 \chapter{Conditional Witnesses, Open Problems, and the Unresolved Frontier}
 \label{ch:frontier}
 
-This final chapter documents the $51$ conditional-only 26-property profiles currently verified under axioms beyond $\ZFC$, highlights the classical open problems from the literature that sit inside this twenty-six-property space, and maps the main structural regions of the $2{,}109$ unresolved candidates left for future work.
+\section{Conditional examples and exclusions}
 
-\section{The 51 Conditional-Only Witnesses}
-
-Fifty-one candidate combinations not currently witnessed in $\ZFC$ are realised under explicit set-theoretic hypotheses (full list in Appendix~\ref{app:conditional}):
+Appendix~\ref{app:conditional} gives examples for $241$ combinations
+beyond the $3{,}503$ realised in $\ZFC$. We count each combination once,
+according to the hypotheses used in its displayed construction.
 
 \begin{itemize}
-  \item \textbf{Normal binary Souslin tree $\ST$ ($26$ profiles):} Built from the compact Suslin interval, the Suslin line, and the Cantor cone with Suslin height via disjoint sums (including with $[0,1]$), products with $\N$, closed-point wedges, uniform cones, and indiscrete loop blow-ups. These realise combinations pairing connectedness or compactness with first countability, Lindel\"of behaviour, and failure of separability.
-  \item \textbf{Diamond principle $\Diam$ ($10$ profiles):} Built from Nyikos's $\Diam$ Dowker space via disjoint sums, products, and indiscrete loop blow-ups, realising non-Lindel\"of, non-countably-compact combinations.
-  \item \textbf{Bounding number $\mathfrak{b}=\aleph_1$ ($8$ profiles):} Built from Todorcevic's strong $S$-space via indiscrete loop blow-ups, uniform cones, products, and disjoint sums, realising separable non-Lindel\"of combinations ($4$ regular $T_2$ and $4$ non-$T_0$).
-  \item \textbf{Tower number $\mathfrak{t}=\aleph_1$ ($7$ profiles):} Built from the countable power of the Franklin--Rajagopalan space via uniform cones, indiscrete loop blow-ups, and disjoint sums (including a sum with Sierpi\'nski space giving one non-regular profile alongside six regular and normal profiles bearing directly on Nyikos's Problem~1).
+  \item Diamond supplies $113$ examples, including sums with Fedorchuk's
+  compactum. A normal binary Souslin tree supplies $58$, and the continuum
+  hypothesis supplies $33$, including the Filippov disk.
+  \item The assumptions $\mathfrak b=\aleph_1$ and $\mathfrak t=\aleph_1$
+  account for $13$ and $6$ respectively.
+  \item Martin's axiom for $\sigma$-centred partial orders
+  ($\mathsf{MA}_\sigma$) together with $\neg\CH$ supplies $13$.
+  Martin's axiom at $\aleph_1$ with a Nyikos--Soukup--Veli\v{c}kovi\'c
+  ccc tower ($\mathsf{NSV}$) supplies one more.
+  \item Four constructions use Vidny\'anszky's coanalytic induction
+  principle ($\mathrm{VCI}$), two with $\CH$ and two with a normal
+  binary Souslin tree.
 \end{itemize}
 
-As in Volume~1, the presence of a conditional witness establishes consistency relative to $\ZFC$ (assuming the consistency of the stated axiom), and rules out any $\ZFC$ impossibility proof; it does \emph{not} establish non-existence in $\ZFC$.
+Martin's axiom at $\aleph_1$ excludes $81$ combinations.
+In $72$ of these a perfectly normal $\sigma$-compact space would have to
+be nonseparable, whereas under this axiom every such space is hereditarily
+separable. The other nine require nonseparable countably compact, perfectly
+normal, locally compact Hausdorff spaces. Countable compactness implies
+countable extent, which in a $T_1$ space with all closed sets $G_\delta$
+gives countable spread. In particular the countable chain condition holds.
+First countability gives countable tightness. Under the same axiom,
+a locally compact Hausdorff space with these two properties is separable.
+
+Of the $81$ exclusions, $44$ also have an example in the appendix.
+For the other $37$ the existence of a model with an example is still
+to be decided here.
 
 \section{Classical Open Problems Inside This Framework}
 
@@ -38,14 +58,14 @@ Does there exist, provably in $\ZFC$, a separable, first countable, countably co
 
 A positive answer to \cref{oq:vaughan-question} implies a positive answer to \cref{oq:nyikos-problem-1} via the Kolmogorov quotient (since every regular space shares $\mathrm{C}_1$, $\mathrm{Sep}$, $\mathrm{CC}$, $\mathrm{Cmp}$, and $T_4^*$ with its $T_0$ reflection, which is Hausdorff). While Vaughan constructed a first countable, countably compact, regular non-normal space in $\ZFC$ (without separability), the separable version remains open in $\ZFC$.
 
-\section{Structure of the 2,109 Unresolved Candidates}
+\section{The 1,482 Candidates Without Examples}
 
-Because this WIP monograph intentionally stops after harvesting operator-level low-hanging fruit, the $2{,}109$ unresolved candidates should \emph{not} be mistaken for open problems. They fall into four broad categories that suggest natural boundaries for future numbered volumes:
+The $1{,}482$ candidates without examples record gaps in this classification. Some may already be settled in the literature. Three kinds of gaps merit separate attention.
 
 \begin{enumerate}
-  \item \textbf{Missing exclusion theorems:} The three connected, weakly locally compact, non-$\sigma$-compact metrizable candidates noted in \cref{rem:pibase-diff} are provably impossible in $\ZFC$ and can be eliminated by formalising the classical theorem that connected locally compact metrizable spaces are $\sigma$-compact. Further interaction theorems between connectedness, compactness, and countability (for example, concerning locally connected continua or separable completely normal spaces) will likely trim additional candidates.
-  \item \textbf{Partial base-space profiles:} Nearly $200$ existing spaces in the repository currently have one or more unknown coordinates among the eight countability and compactness properties outside Volume~1 (many Volume~1 constructions were proved only for the thirty Volume~1 properties). Completing those coordinates on existing spaces will yield immediate ZFC gains without constructing new spaces.
-  \item \textbf{Connectedness $\times$ countable compactness ($970$ unresolved candidates in the $\mathrm{CC} \land \neg\mathrm{Cmp}$ stratum):} Combining countably compact non-compact behaviour with specific connectedness or local-connectedness profiles (e.g., path-connected vs.\ connected non-path-connected, locally connected vs.\ non-locally-connected) has not yet been systematically explored.
+
+  \item A space with a partial description can supply a witness once the remaining coordinates have been determined.
+  \item \textbf{Connectedness $\times$ countable compactness ($817$ candidates without examples in the $\mathrm{CC} \land \neg\mathrm{Cmp}$ stratum):} Combining countably compact non-compact behaviour with specific connectedness or local-connectedness profiles (e.g., path-connected vs.\ connected non-path-connected, locally connected vs.\ non-locally-connected) has not yet been systematically explored.
   \item \textbf{Genuine set-theoretic frontiers:} Beyond Nyikos's Problem~1 and Vaughan's question, the $26$-property space also intersects classical set-theoretic questions on $S$-spaces, $L$-spaces, Dowker spaces, and first-countable compacta~\cite{handbook-set-theoretic-topology}.
 \end{enumerate}
 

@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.LinesWithOrigins
-public import TopologyByExample.Theorems.ChartCardinality
-public import Mathlib.Analysis.Real.Cardinality
+public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # The line with two-to-continuum many origins

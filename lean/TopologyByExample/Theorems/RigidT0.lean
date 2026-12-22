@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.DSpaceNoConvergentSequence
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A rigid space without nontrivial convergent sequences is a $d$-space

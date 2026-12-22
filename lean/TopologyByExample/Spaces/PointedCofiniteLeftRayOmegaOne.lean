@@ -5,11 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Data.Set.Card
-public import Mathlib.Topology.Compactness.Lindelof
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.DispersionPoint
 
 /-!
 # A biconnected hereditarily separable space that is not Lindelöf

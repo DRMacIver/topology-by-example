@@ -1,0 +1,11 @@
+problem_id: TBE-OP-8947
+resolution: disproved
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesBiconnectedCompact.not_op8947"
+points: 20
+notes: >-
+  Disproved in ZFC: every limit-point-compact biconnected space is countably compact (otherwise two disjoint tails of an escaping sequence yield two disjoint non-singleton connected pairs, contradicting biconnectedness), and every countably compact space is countably metacompact via a finite subcover.

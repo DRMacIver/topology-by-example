@@ -1,0 +1,31 @@
+problem_id: TBE-OP-4815
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompletelyNormalCompactTriples.not_op4815"
+    forcing_declaration: "TopologyByExample.Forcing.sequenceClosureModel"
+    points: 10
+    notes: >-
+      In Model 12, relative to a supercompact cardinal, every completely normal compact
+      Hausdorff space is sequentially compact. Without nontrivial convergent sequences it
+      must be finite, hence countably tight. Existence in another model remains open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-21"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.LabelledEfimov.op4815"
+    forcing_declaration: "TopologyByExample.Forcing.axLConsistentWithZFC"
+    points: 10
+    notes: >-
+      Resolve the countable ordinals by the connected Fedorchuk compactum. Diamond-star supplies
+      the labelled partitions used to prove complete normality. The top point has uncountable
+      tightness, yet no nontrivial sequence converges. Existence follows from V = L. The earlier
+      exclusion in Model 12 is relative to a supercompact cardinal.

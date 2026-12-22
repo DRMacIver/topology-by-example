@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8063
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8063.curated100Frontier8063
+notes: >-
+  Refine the topology of the Knaster–Kuratowski fan by allowing countable sets to be deleted from
+  open sets. The fan is a Baire metric space without isolated points, so its nonempty open sets are
+  uncountable and the refinement stays connected; compact sets become finite, the apex stays a
+  dispersion point, and the distance to the apex is a nonconstant continuous real function. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution with a Cantor family of Knaster–Kuratowski fans sharing the apex;
+  Claude Opus 5.5 repaired it with the countable-deletion refinement of a single fan and formalized
+  it. An earlier formalization attempt skipped the problem; this retry succeeded. Separate Claude
+  Opus 5.5 sessions reviewed the Lean.
+points: 10

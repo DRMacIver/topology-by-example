@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11633
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RigidDendritePair.exists_compactum"
+points: 120
+notes: >-
+  Take the disjoint sum of the rigid dendrite subtrees indexed by zero and one.
+  Each is a retract of the locally connected attachment over a singleton.
+  Both have countable dispersion sets and no isolated points. Their distinct
+  indices rule out a homeomorphism exchanging the components.

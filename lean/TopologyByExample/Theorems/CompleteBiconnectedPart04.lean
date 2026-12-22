@@ -5,18 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Set.Finite.Basic
-public import Mathlib.Order.ConditionallyCompleteLattice.Group
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Connected.Clopen
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Instances.CantorSet
-public import Mathlib.Topology.MetricSpace.Completion
-public import Mathlib.Topology.MetricSpace.Gluing
-public import Mathlib.Topology.MetricSpace.HausdorffDistance
-public import Mathlib.Topology.Semicontinuity.Basic
-public import Mathlib.Topology.TietzeExtension
 public import TopologyByExample.Theorems.CompleteBiconnectedPart02
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Complete metric biconnected space theorems (part 4)
@@ -123,13 +113,13 @@ omit [Nonempty K] [MetricSpace K] in
 @[simp]
 theorem preDist_same (i : ι) (x y : E i) :
     preDist e ⟨i, x⟩ ⟨i, y⟩ = dist x y := by
-  simp [preDist]
+  simp only [preDist, ↓reduceDIte]
 
 omit [Nonempty K] [MetricSpace K] in
 /-- Between distinct pieces the predistance is the cost through the core. -/
 theorem preDist_ne {i j : ι} (h : i ≠ j) (x : E i) (y : E j) :
     preDist e ⟨i, x⟩ ⟨j, y⟩ = crossDist e i j x y := by
-  simp [preDist, h]
+  simp only [preDist, h, ↓reduceDIte]
 
 omit [Nonempty K] [MetricSpace K] in
 /-- The predistance is symmetric. -/
@@ -138,7 +128,7 @@ theorem preDist_comm (a b : Σ i, E i) : preDist e a b = preDist e b a := by
   rcases b with ⟨j, y⟩
   by_cases hij : i = j
   · subst j
-    simp [dist_comm]
+    simp only [preDist_same, dist_comm]
   · rw [preDist_ne e hij, preDist_ne e (fun h ↦ hij h.symm), crossDist_comm]
 
 include he in
@@ -152,7 +142,7 @@ theorem preDist_triangle (a b c : Σ i, E i) :
   · subst j
     by_cases hik : i = k
     · subst k
-      simpa using dist_triangle x y z
+      simpa only [preDist_same] using dist_triangle x y z
     · simp only [preDist_same, preDist_ne e hik]
       exact crossDist_triangle_left e i k x y z
   · by_cases hjk : j = k
@@ -171,7 +161,7 @@ theorem preDist_triangle (a b c : Σ i, E i) :
 @[instance_reducible]
 def premetric : PseudoMetricSpace (Σ i, E i) where
   dist := preDist e
-  dist_self a := by rcases a with ⟨i, x⟩; simp
+  dist_self a := by rcases a with ⟨i, x⟩; simp only [preDist_same, dist_self]
   dist_comm := preDist_comm e
   dist_triangle := preDist_triangle e he
 
@@ -207,7 +197,7 @@ theorem ofPiece_core_eq (i j : ι) (k : K) :
   rw [dist_ofPiece]
   by_cases hij : i = j
   · subst j
-    simp
+    simp only [preDist_same, dist_self]
   · rw [preDist_ne e hij]
     exact le_antisymm (by simpa using crossDist_le e i j (e i k) (e j k) k)
       (crossDist_nonneg e i j _ _)
@@ -288,7 +278,7 @@ theorem ofPiece_eq_of_ne_mem_core [CompleteSpace K] {i j : ι} (hij : i ≠ j)
     ofPiece e he i x ∈ range (core e he) := by
   apply ((isClosed_range_core e he).mem_iff_infDist_zero (range_nonempty _)).mpr
   apply le_antisymm _ infDist_nonneg
-  simpa [hxy] using infDist_core_le_dist_of_ne e he hij x y
+  simpa only [hxy, dist_self] using infDist_core_le_dist_of_ne e he hij x y
 
 /-- Gluing complete pieces along a complete common core preserves completeness. -/
 instance [CompleteSpace K] [∀ i, CompleteSpace (E i)] : CompleteSpace (Space e he) := by
@@ -360,7 +350,7 @@ theorem dist_pieceMap_le_preDist (a b : Σ i, E i) :
   rcases b with ⟨j, y⟩
   by_cases hij : i = j
   · subst j
-    simpa using (hg i).dist_le_mul x y
+    simpa only [preDist_same, NNReal.coe_one, one_mul] using (hg i).dist_le_mul x y
   · rw [preDist_ne e hij, crossDist]
     refine le_ciInf fun k ↦ ?_
     have hi := (hg i).dist_le_mul x (e i k)
@@ -377,7 +367,7 @@ def map : Space e he → M := by
     apply dist_eq_zero.mp
     apply le_antisymm _ dist_nonneg
     have hz : preDist e a b = 0 := Metric.inseparable_iff.mp hab
-    simpa [hz] using dist_pieceMap_le_preDist e g c hg hc a b
+    simpa only [dist_le_zero, hz] using dist_pieceMap_le_preDist e g c hg hc a b
 
 /-- The amalgam map restricts to its prescribed map on each piece. -/
 @[simp]
@@ -891,7 +881,7 @@ instance : MetricSpace (DiscreteCore K) := by
   classical
   exact
     { dist := fun x y ↦ if x = y then 0 else 1
-      dist_self := fun x ↦ by simp
+      dist_self := fun x ↦ by simp only [↓reduceIte]
       dist_comm := fun x y ↦ by simp only [eq_comm]
       dist_triangle := fun x y z ↦ by
         by_cases hxy : x = y <;> by_cases hyz : y = z <;>
@@ -902,7 +892,7 @@ instance : MetricSpace (DiscreteCore K) := by
 theorem dist_eq_one {x y : DiscreteCore K} (h : x ≠ y) : dist x y = 1 := by
   classical
   change (if x = y then 0 else 1) = 1
-  simp [h]
+  simp only [h, ↓reduceIte]
 
 instance : DiscreteUniformity (DiscreteCore K) := by
   constructor
@@ -1004,12 +994,12 @@ def port (k : DiscreteCore K) : Padding X K L := by
 omit [MetricSpace X] in
 /-- A present label is sent to its original port. -/
 theorem port_mem (k : K) (hk : k ∈ L) :
-    port L p ⟨k⟩ = UnitSum.inl (p ⟨k, hk⟩) := by simp [port, hk]
+    port L p ⟨k⟩ = UnitSum.inl (p ⟨k, hk⟩) := by simp only [port, hk, ↓reduceDIte]
 
 omit [MetricSpace X] in
 /-- A missing label is sent to its added isolated point. -/
 theorem port_notMem (k : K) (hk : k ∉ L) :
-    port L p ⟨k⟩ = UnitSum.inr ⟨⟨k, hk⟩⟩ := by simp [port, hk]
+    port L p ⟨k⟩ = UnitSum.inr ⟨⟨k, hk⟩⟩ := by simp only [port, hk, ↓reduceDIte]
 
 /-- Unit-separated original ports and isolated missing labels give an isometric
 copy of the entire core. -/
@@ -1018,14 +1008,14 @@ theorem isometry_port (hp : ∀ a b : L, a ≠ b → dist (p a) (p b) = 1) : Iso
   apply Isometry.of_dist_eq
   intro a b
   by_cases hab : a = b
-  · simp [hab]
+  · simp only [hab, dist_self]
   rw [DiscreteCore.dist_eq_one hab]
   have hv : a.val ≠ b.val := fun h ↦ hab (DiscreteCore.equiv.injective h)
   by_cases ha : a.val ∈ L <;> by_cases hb : b.val ∈ L
   · rw [show a = DiscreteCore.mk a.val from rfl, show b = DiscreteCore.mk b.val from rfl,
       port_mem L p _ ha, port_mem L p _ hb, UnitSum.dist_inl]
     rw [hp _ _ (fun h ↦ hv (congrArg Subtype.val h))]
-    simp
+    simp only [min_self]
   · rw [show a = DiscreteCore.mk a.val from rfl, show b = DiscreteCore.mk b.val from rfl,
       port_mem L p _ ha, port_notMem L p _ hb, UnitSum.dist_inl_inr]
   · rw [dist_comm, show a = DiscreteCore.mk a.val from rfl,
@@ -1036,7 +1026,7 @@ theorem isometry_port (hp : ∀ a b : L, a ≠ b → dist (p a) (p b) = 1) : Iso
     have hn : (DiscreteCore.mk (⟨a.val, ha⟩ : ↥(Lᶜ))) ≠ ⟨⟨b.val, hb⟩⟩ :=
       fun h ↦ hv (congrArg (fun k ↦ k.val.val) h)
     rw [DiscreteCore.dist_eq_one hn]
-    simp
+    simp only [min_self]
 
 /-- Every color in a punctured piece occurs on one of its surviving ports. -/
 def DetectsPortColors : Prop :=
@@ -1090,7 +1080,7 @@ theorem lipschitz_map (hg : LipschitzWith 1 g) (hM : ∀ a b : M, dist a b ≤ 1
   · exact (hM _ _).trans_eq ((dist_comm (UnitSum.inr a) (UnitSum.inl b)).trans
       (UnitSum.dist_inl_inr b a)).symm
   · by_cases hab : a = b
-    · simp [hab]
+    · simp only [hab, dist_self, Std.le_refl]
     · change dist (c a.val.val) (c b.val.val) ≤ min 1 (dist a b)
       rw [DiscreteCore.dist_eq_one hab, min_self]
       exact hM _ _
@@ -1277,7 +1267,7 @@ theorem projection_eq_iff (x : d.Space) (k : ℕ) :
     · have heq : d.coordinate (0, l) = d.coordinate (0, k) :=
         (congrArg Prod.fst hl).trans h
       have hlk : l = k := congrArg Prod.snd (d.coordinate_injective heq)
-      simpa [hlk, boundaryPort] using hl.symm
+      simpa only [boundaryPort, hlk] using hl.symm
     · exact False.elim (hx.2 ⟨k, h.symm⟩)
   · rintro rfl
     rfl

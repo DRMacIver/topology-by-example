@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9492
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WideFibers.zero
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH the wide row space is hereditarily Lindelöf of weight above the continuum and has a clopen basis as a subspace of a Cantor cube. The ZFC question remains open.

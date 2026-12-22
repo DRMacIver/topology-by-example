@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.IrrationalCoordinateCategory
-public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Spaces.TinyBundle006
+import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # Cardinality of the irrational-coordinate plane

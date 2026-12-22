@@ -1,0 +1,18 @@
+id: 2026-12-20-drmaciver-cube27
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-20-2000-d22df2073
+head_snapshot: 2026-12-20-2055-418be0587
+delta_bits_mature: 0.16000895495458423
+points: 480
+commit: 418be0587
+pr: 1386
+notes: >-
+  David R. MacIver directed the new spaces, families and transfer theorem
+  in #1385, integrated through #1386. The award measures the global bounds
+  gain with overlaps removed. The later #1387 in #1388 changed only problem
+  pages within content. None of its 53 solution IDs appears in the study
+  witness recipes, and it added no named facts to the global counter.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2623
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelGammaPremise.implication
+forcing_declaration: TopologyByExample.Forcing.martinAxiomSigmaCentredIndependentOfZFC
+points: 30
+notes: >-
+  Failure of the σ-centred restriction of Martin’s axiom contradicts the premise. A
+  countermodel requires Martin’s axiom with no Borel γ-set of reals of size continuum.

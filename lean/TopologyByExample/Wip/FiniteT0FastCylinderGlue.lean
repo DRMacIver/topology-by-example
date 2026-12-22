@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Wip.FiniteT0FastDoubleCylinder
 public import TopologyByExample.Wip.FiniteT0FastAmalgam
 public import TopologyByExample.Wip.FiniteT0FastHigherHomology
-public import TopologyByExample.Wip.FiniteT0FullAsphericalCertProduct
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

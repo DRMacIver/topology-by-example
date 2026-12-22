@@ -1,0 +1,150 @@
+id: TBE-J-00084
+slug: miller-hierarchy
+title: "Unbounded Finite Ranks in Miller's Hierarchy of Rings of Sets"
+short_title: "Unbounded finite ranks in Miller's hierarchy"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Selection Principles & Descriptive Set Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude Fable 5.2"
+  - "Claude Opus"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Claude Fable 5.2, and Claude Opus"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the solution of Miller's question by ordinal sums and tree tests"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the supporting Kuratowski–Ulam theorem for comeagre sections"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the general ordinal sum results and exact rank calculations"
+open_problems:
+  - TBE-OP-0572
+spaces:
+  - baire-space
+lean_declarations:
+  - TopologyByExample.OpenProblems.Resolved.Miller.disproved
+  - TopologyByExample.Miller.exampleRing_counterexample
+  - TopologyByExample.Miller.exampleRing_strict
+  - TopologyByExample.Miller.exampleRing_not_compl
+  - TopologyByExample.Miller.exampleRing_containsEnds
+  - TopologyByExample.Miller.exampleRing_finiteLevels
+  - TopologyByExample.Miller.alt_mono
+  - TopologyByExample.Miller.subset_finiteLevels
+  - TopologyByExample.Miller.finiteLevels_min
+  - TopologyByExample.Miller.slice_pad
+  - TopologyByExample.Miller.pad_mem
+  - TopologyByExample.Miller.Layered.eq_pad
+  - TopologyByExample.Miller.ordinalSum_subset_of_pad
+  - TopologyByExample.Miller.ordinalSum_subset_iff
+  - TopologyByExample.Miller.ordinalSum_eq_iff
+  - TopologyByExample.Miller.ordinalSum_iUnion
+  - TopologyByExample.Miller.ordinalSum_union
+  - TopologyByExample.Miller.ordinalSum_inter
+  - TopologyByExample.Miller.ordinalSum_containsEnds
+  - TopologyByExample.Miller.pad_iUnion
+  - TopologyByExample.Miller.pad_iInter
+  - TopologyByExample.Miller.unions_ordinalSum
+  - TopologyByExample.Miller.inters_ordinalSum
+  - TopologyByExample.Miller.countablyClosed_ordinalSum_iff
+  - TopologyByExample.Miller.alt_ordinalSum
+  - TopologyByExample.Miller.finiteLevels_ordinalSum
+  - TopologyByExample.Miller.finiteLevels_eq_alt_ordinalSum_iff
+  - TopologyByExample.Miller.countablyClosed_finiteLevels_ordinalSum_iff
+  - TopologyByExample.Miller.pad_mem_alt_iff
+  - TopologyByExample.Miller.Layered.mem_alt_iff
+  - TopologyByExample.Miller.iUnion_eq_univ_of_layered
+  - TopologyByExample.Miller.iInter_eq_empty_of_layered
+  - TopologyByExample.Miller.lev_compl
+  - TopologyByExample.Miller.lev_mono
+  - TopologyByExample.Miller.lev_union
+  - TopologyByExample.Miller.lev_inter
+  - TopologyByExample.Miller.lev_iUnion
+  - TopologyByExample.Miller.pull_lev
+  - TopologyByExample.Miller.alt_iff
+  - TopologyByExample.Miller.alt_eq_lev
+  - TopologyByExample.Miller.alt_le
+  - TopologyByExample.Miller.Algebra.countablyClosed
+  - TopologyByExample.Miller.finiteLevels_eq_lev
+  - TopologyByExample.Miller.ordinalSum_counterexample_of_unbounded
+  - TopologyByExample.Miller.exists_of_unbounded
+  - TopologyByExample.Miller.clopen_root
+  - TopologyByExample.Miller.continuous_child
+  - TopologyByExample.Miller.child_mem
+  - TopologyByExample.Miller.baire_C
+  - TopologyByExample.Miller.algebra_C
+  - TopologyByExample.Miller.algebra_R
+  - TopologyByExample.Miller.baire_lev
+  - TopologyByExample.Miller.marked
+  - TopologyByExample.Miller.open_bound
+  - TopologyByExample.Miller.upper
+  - TopologyByExample.Miller.sections
+  - TopologyByExample.OpenProblems.Solutions.OcaTrivial.residual_sections_of_mem_residual'
+  - TopologyByExample.Miller.root_plug
+  - TopologyByExample.Miller.child_plug
+  - TopologyByExample.Miller.child_plug_ne
+  - TopologyByExample.Miller.open_plug
+  - TopologyByExample.Miller.continuous_plug
+  - TopologyByExample.Miller.pull_level
+  - TopologyByExample.Miller.obstruction
+  - TopologyByExample.Miller.lower
+  - TopologyByExample.Miller.unmarked_rank
+  - TopologyByExample.Miller.marked_rank
+  - TopologyByExample.Miller.additive_exact
+  - TopologyByExample.Miller.countablyClosed_baire
+  - TopologyByExample.Miller.finiteLevels_R
+  - TopologyByExample.Miller.alternating_exact
+  - TopologyByExample.Miller.first_step
+summary: >-
+  Constructs a ring of sets whose alternating countable-union and
+  countable-intersection hierarchy is strictly increasing at every finite stage
+  while its union is already closed under both countable operations, answering
+  Question 4.4 of Arnold W. Miller's Descriptive Set Theory and Forcing.
+abstract: >-
+  Given a ring of sets $D$ on a set $X$ (a family closed under finite unions
+  and finite intersections, not necessarily under complements), define its
+  alternating hierarchy $A_0(D) = D$, $A_{n+1}(D) = \mathcal{U}_\omega(A_n(D))$
+  for even $n$, and $A_{n+1}(D) = \mathcal{I}_\omega(A_n(D))$ for odd $n$
+  (where $\mathcal{U}_\omega$ and $\mathcal{I}_\omega$ denote the families of
+  countable unions and countable intersections, respectively), with
+  union $A_{<\omega}(D) = \bigcup_{n<\omega} A_n(D)$. Answering Question 4.4 of
+  Arnold W. Miller's *Descriptive Set Theory and Forcing*, we construct a ring
+  $D$ containing $\varnothing$ and $X$ such that $A_{<\omega}(D)$ is closed
+  under both countable unions and countable intersections, yet
+  $A_n(D) \subsetneq A_{n+1}(D)$ for every $n < \omega$; moreover, some member
+  of $D$ has its complement outside $A_{<\omega}(D)$. To assemble unbounded
+  finite ranks without creating sets of infinite rank, we develop a general
+  theory of ordinal sums of set families over arbitrary linear orders and prove
+  that ordinal sums commute with arbitrary nonempty unions and intersections,
+  every finite level $A_n$, and the union $A_{<\omega}$. For the component
+  fields we build tree models on $\{0, 1\} \times \omega^\omega$ generated by
+  depth-$h$ clopen leaf tests modulo meagre sets, and prove via a generic
+  single-child substitution and the Kuratowski–Ulam theorem that for every
+  $h \ge 1$ the first alternating (or additive Borel-style) level containing
+  all sets with the Baire property is exactly $h + 1$.
+novelty_note: >-
+  This paper settles Question 4.4 of Arnold W. Miller, *Descriptive Set Theory
+  and Forcing: How to Prove Theorems about Borel Sets the Hard Way* (Lecture
+  Notes in Logic, vol. 4, Springer, 1995; Question 4.3 in arXiv:math/9401202;
+  TBE-OP-0572). In that work, Miller's Theorem 4.2 (from *Ann. Math. Logic* 16,
+  1979) rules out exhaustion at a countable limit stage for fields of sets, and
+  Theorem 9.2 attributes to Kunen the realization of fields of prescribed Borel
+  order. Miller's *Bull. Acad. Polon. Sci. Sér. Sci. Math.* 27 (1979) uses leaf
+  tests on labelled trees modulo meagre sets to generate the category algebra;
+  here we use an exact single-unmarked-child marking rule and a section-based
+  lower bound on actual sets, combined with ordinal sums of set families.
+  Literature searches did not identify a prior published resolution of the
+  ring-of-sets question; no claim of priority is made beyond the checked
+  references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00084-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00084-v1.0.0.pdf

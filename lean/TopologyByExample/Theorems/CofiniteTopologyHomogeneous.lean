@@ -5,8 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.CofiniteTopology
+import Mathlib.Topology.WithTopology
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Homogeneity and weight of the cofinite topology

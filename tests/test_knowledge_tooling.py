@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from topology_by_example.content import CONTENT_DIR, load_content
+from topology_by_example.content import load_content
 from topology_by_example.lean_index import (
     ConceptRegistry,
     LeanIndex,
@@ -216,7 +216,12 @@ def test_textbook_audit_scaffold_and_manifest_check(tmp_path, toy_content):
     )
     manifest_path = Path(info["manifest"])
     assert manifest_path.is_file()
-    assert Path(info["bridge"]).is_file()
+    bridge = Path(info["bridge"])
+    assert bridge.is_file()
+    bridge.write_text("-- Work in progress\n")
+    scaffold_textbook("toy-book", name="Toy Topology Book", lean_root=lean_root,
+                      suggestions=rep.bridge_suggestions, overwrite=True)
+    assert bridge.read_text() == "-- Work in progress\n"
     assert 'name = "ToyBook"' in info["lakefile_stanza"]
     assert "lean/Textbooks/lakefile.toml" in info["lakefile_stanza"]
 
@@ -433,8 +438,8 @@ def test_mine_implications_and_lakatosian_refutation():
 # ---------------------------------------------------------------------------
 
 @pytest.mark.integration
-def test_real_textbook_manifest_is_valid_and_registered():
-    content = load_content(CONTENT_DIR)
+def test_real_textbook_manifest_is_valid_and_registered(real_content):
+    content = real_content
     registry = ConceptRegistry.load(content=content)
     assert any(e.id == "paracompact" for e in registry.resolve("P000030"))
     # Engelking Tier-2 manifest validates cleanly and wires into the dialect registry

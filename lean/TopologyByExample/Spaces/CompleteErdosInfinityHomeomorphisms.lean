@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.TinyBundle014
 public import TopologyByExample.Spaces.CompleteErdosSpaceSwaps
-public import TopologyByExample.Theorems.UniformCompositionHomeoGroups
 
 /-!
 # Compact-open composition on the complete Erdős dispersion space
@@ -46,7 +45,7 @@ theorem dist_ofErdos_of_norm_eq {x y : CompleteErdosSpace} (h : ‖x.val‖ = �
     dist (ofErdos x) (ofErdos y) = NormInfinity.height x.val ^ 2 * dist x y := by
   change dist (NormInfinity.embed x.val) (NormInfinity.embed y.val) = _
   have hh : NormInfinity.height x.val = NormInfinity.height y.val := by
-    simp [NormInfinity.height, h]
+    simp only [NormInfinity.height, h]
   rw [Prod.dist_eq]
   change max (dist (NormInfinity.height x.val ^ 2 • x.val)
     (NormInfinity.height y.val ^ 2 • y.val)) (dist (NormInfinity.height x.val)
@@ -63,12 +62,12 @@ def extendFun (T : CompleteErdosSpace → CompleteErdosSpace) (z : CompleteErdos
 /-- The extended map fixes the point at infinity. -/
 @[simp] theorem extendFun_point (T : CompleteErdosSpace → CompleteErdosSpace) :
     extendFun T point = point := by
-  simp [extendFun]
+  simp only [extendFun, ↓reduceDIte]
 
 /-- The extended map acts as the given map on original points. -/
 @[simp] theorem extendFun_ofErdos (T : CompleteErdosSpace → CompleteErdosSpace)
     (x : CompleteErdosSpace) : extendFun T (ofErdos x) = ofErdos (T x) := by
-  simp [extendFun, ofErdos_ne_point, punctureRecover_ofErdos]
+  simp only [extendFun, ofErdos_ne_point, ↓reduceDIte, ne_eq, punctureRecover_ofErdos]
 
 /-- The extension of a continuous norm-preserving map is continuous. -/
 theorem continuous_extendFun {T : CompleteErdosSpace → CompleteErdosSpace} (hT : Continuous T)
@@ -81,7 +80,7 @@ theorem continuous_extendFun {T : CompleteErdosSpace → CompleteErdosSpace} (hT
     intro ε hε
     filter_upwards [ball_mem_nhds point hε] with w hw
     obtain rfl | ⟨x, rfl⟩ := eq_point_or_mem_range w
-    · simpa using hε
+    · simpa only [extendFun_point, dist_self, gt_iff_lt] using hε
     · rw [extendFun_ofErdos, dist_ofErdos_point, hn, ← dist_ofErdos_point]
       exact hw
   · have ho : IsOpen {w : CompleteErdosInfinity | w ≠ point} := isOpen_ne
@@ -91,7 +90,7 @@ theorem continuous_extendFun {T : CompleteErdosSpace → CompleteErdosSpace} (hT
           fun w : {w : CompleteErdosInfinity // w ≠ point} ↦ ofErdos (T (punctureRecover w)) := by
         funext w
         have hw : w.val ≠ point := w.property
-        simp [domRestrict, extendFun, hw]
+        simp only [domRestrict, extendFun, ne_eq, mem_ofPred_eq, hw, ↓reduceDIte, Subtype.coe_eta]
       rw [he]
       exact continuous_ofErdos.comp (hT.comp continuous_punctureRecover)
     exact hc.continuousAt (ho.mem_nhds hz)
@@ -104,12 +103,12 @@ def extend (T : CompleteErdosSpace ≃ₜ CompleteErdosSpace) (hn : ∀ x, ‖(T
   invFun := extendFun T.symm
   left_inv z := by
     obtain rfl | ⟨x, rfl⟩ := eq_point_or_mem_range z
-    · simp
-    · simp
+    · simp only [extendFun_point]
+    · simp only [extendFun_ofErdos, Homeomorph.symm_apply_apply]
   right_inv z := by
     obtain rfl | ⟨x, rfl⟩ := eq_point_or_mem_range z
-    · simp
-    · simp
+    · simp only [extendFun_point]
+    · simp only [extendFun_ofErdos, Homeomorph.apply_symm_apply]
   continuous_toFun := continuous_extendFun T.continuous hn
   continuous_invFun := continuous_extendFun T.symm.continuous fun x ↦ by
     rw [← hn (T.symm x), Homeomorph.apply_symm_apply]
@@ -132,14 +131,14 @@ theorem dist_extend_ofErdos (T : CompleteErdosSpace ≃ₜ CompleteErdosSpace)
     dist (extend T hn (ofErdos x)) (ofErdos x) =
       dist (ofErdos x) point ^ 2 * dist (T x) x := by
   rw [extend_ofErdos, dist_ofErdos_of_norm_eq (hn x), dist_ofErdos_point]
-  simp [NormInfinity.height, hn]
+  simp only [NormInfinity.height, hn, inv_pow]
 
 /-- An extended homeomorphism preserves the distance to infinity. -/
 theorem dist_extend_point (T : CompleteErdosSpace ≃ₜ CompleteErdosSpace)
     (hn : ∀ x, ‖(T x).val‖ = ‖x.val‖) (z : CompleteErdosInfinity) :
     dist (extend T hn z) point = dist z point := by
   obtain rfl | ⟨x, rfl⟩ := eq_point_or_mem_range z
-  · simp
+  · simp only [extend_point, dist_self]
   · rw [extend_ofErdos, dist_ofErdos_point, dist_ofErdos_point, hn]
 
 /-- The original points fill the complement of infinity. -/
@@ -158,7 +157,7 @@ theorem isOpenEmbedding_ofErdos : IsOpenEmbedding ofErdos :=
 /-- The distance of a point to infinity is at most one. -/
 theorem dist_point_le_one (z : CompleteErdosInfinity) : dist z point ≤ 1 := by
   obtain rfl | ⟨x, rfl⟩ := eq_point_or_mem_range z
-  · simp
+  · simp only [dist_self, zero_le_one]
   · rw [dist_ofErdos_point]
     exact inv_le_one_of_one_le₀ (by linarith [norm_nonneg x.val])
 
@@ -220,7 +219,7 @@ theorem exists_swaps (K : Set CompleteErdosInfinity) (hK : IsCompact K) {ε : �
     ?_, ?_, ?_⟩
   · intro k _
     obtain rfl | ⟨c, rfl⟩ := eq_point_or_mem_range k
-    · simpa [g] using hε
+    · simpa only [extend_point, dist_self] using hε
     · change dist (g (ofErdos c)) (ofErdos c) < ε
       rw [dist_extend_ofErdos]
       have h1 := dist_condSwap_le i j i j c
@@ -236,7 +235,7 @@ theorem exists_swaps (K : Set CompleteErdosInfinity) (hK : IsCompact K) {ε : �
       nlinarith
   · intro k hk
     obtain rfl | ⟨c, rfl⟩ := eq_point_or_mem_range k
-    · simpa [f] using hε
+    · simpa only [extend_point, dist_self] using hε
     · change dist (f (ofErdos c)) (ofErdos c) < ε
       by_cases hd : ε / 2 ≤ dist (ofErdos c) point
       · have hc := hsmall c hk hd
@@ -268,17 +267,17 @@ theorem exists_swaps (K : Set CompleteErdosInfinity) (hK : IsCompact K) {ε : �
     have hy0 : y.val 0 = 1 := by
       rw [hy, condSwap_apply_of_mem hgx, Equiv.swap_apply_of_ne_of_ne (Ne.symm hi0)
         (Ne.symm hj0)]
-      simp [x₀]
+      simp only [geometricPoint_apply, one_div, pow_zero, x₀]
     have hyj : y.val j = a := by
       rw [hy, condSwap_apply_of_mem hgx, Equiv.swap_apply_right]
-      simp [x₀, ha]
+      simp only [geometricPoint_apply, one_div, inv_pow, ha, x₀]
     have hfy : y ∈ swapGuard 0 j ((1 / 2 : ℝ) ^ 0) ((1 / 2 : ℝ) ^ i) :=
       Or.inl ⟨by rw [hy0, pow_zero], by rw [hyj]⟩
     set w := condSwap 0 j 0 i y with hw
     have hw0 : w.val 0 = a := by
       rw [hw, condSwap_apply_of_mem hfy, Equiv.swap_apply_left, hyj]
     have hfg : f (g (ofErdos x₀)) = ofErdos w := by
-      simp [f, g, hw, hy]
+      simp only [extend_ofErdos, hw, hy, f, g]
     change h₀ ^ 2 / 2 ≤ dist (f (g (ofErdos x₀))) (ofErdos x₀)
     rw [hfg]
     have hnorm : ‖w.val‖ = ‖x₀.val‖ := by
@@ -289,7 +288,7 @@ theorem exists_swaps (K : Set CompleteErdosInfinity) (hK : IsCompact K) {ε : �
     rw [hh]
     have hcoord : 1 - a ≤ dist w x₀ := by
       have h := lp.norm_apply_le_norm (by norm_num : (2 : ℝ≥0∞) ≠ 0) (w.val - x₀.val) 0
-      have hx0 : x₀.val 0 = 1 := by simp [x₀]
+      have hx0 : x₀.val 0 = 1 := by simp only [geometricPoint_apply, one_div, pow_zero, x₀]
       simp only [lp.coeFn_sub, Pi.sub_apply, hw0, hx0, Real.norm_eq_abs] at h
       rw [abs_sub_comm, abs_of_nonneg (by linarith)] at h
       have hd : dist w x₀ = ‖w.val - x₀.val‖ := dist_eq_norm (w.val) (x₀.val)

@@ -1,0 +1,23 @@
+problem_id: TBE-OP-8403
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-18"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Opus 5.5"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.frontier8403_of_ch"
+    forcing_declaration: "TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent"
+    notes: "Under CH the rigid Baire Miller set is biconnected and rigid, and it is not strongly connected: it is metrizable and not completely metrizable, and a strongly connected normal space is ultraconnected, which a nondegenerate T1 space is not. A ZFC witness would settle the problem."
+    points: 5
+  - resolution: proved
+    date: "2026-12-18"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Claude Code"
+    model: "Claude Opus 5.5"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.MarkerTreeProfiles.op8403"
+    notes: >-
+      The rigid marked dispersion tree over the natural numbers is biconnected (it has a dispersion point) and rigid, in ZFC. It is metrizable and nondegenerate, and a strongly connected normal space is ultraconnected, which a nondegenerate T1 space is not. This completes the earlier consistency award.
+    points: 5

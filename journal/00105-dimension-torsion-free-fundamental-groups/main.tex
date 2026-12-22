@@ -1,0 +1,879 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\dimle}[2]{\dim #1 \le #2}
+\newcommand{\spec}{\leadsto}
+\newcommand{\Core}{\operatorname{Core}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\fillop}{\operatorname{fill}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\Free}[1]{F(#1)}
+
+\title[Covering Dimension and Torsion-Free Fundamental Groups]{Covering Dimension, Double Shrinkings, and Torsion-Free Fundamental Groups}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and GPT-6.3 Astra}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+We develop elementary topological and chain-level obstructions to torsion in fundamental groups of finite-dimensional spaces without assuming Hausdorffness or local path connectedness. First, using normalised fillings in the periodic resolution of a finite cyclic group, we show that a group acting continuously on an integrally acyclic space $E$ is torsion-free whenever the supports of singular chains through degree $n+1$ admit a finite equivariantly labelled open cover of order at most $n+1$. Refining each path component of a space $X$ by the path components of open sets eliminates local path connectedness while preserving fundamental groups, asphericity, and locally constant equivariant labels on the universal path cover. Consequently, any finite-dimensional aspherical space with local control of parallel paths has torsion-free fundamental group whenever every singular simplex has image with compact closure, or whenever closed points separate from closed discrete sets and every point specialises either to a closed point or to a point of a finite exceptional set. Second, in covering dimension at most one, the periodic comparison terminates already in degree two and requires only vanishing first homology on the path cover, removing asphericity altogether. To eliminate compact-closure hypotheses as well, we introduce the adherence core of a downward directed family of closed sets and prove a double-shrinking theorem: if the closure of the compact part of every such core misses some member of the family, then every open neighbourhood assignment admits a finite open refinement covering a given compact set with multiplicity at most two throughout $X$. Using a triple-intersection expansion lemma, we establish this core bound both for all $R_0$ spaces of dimension at most one and for all spaces of dimension at most one with compact point closures in which closed countably compact sets are compact (including submetacompact spaces, countably metacompact meta-Lindel\"of spaces, and $D$-spaces). In both regimes, local control of parallel paths yields not only torsion-free fundamental groups, but also finite partial lifts of every fundamental group into a free group, implying torsion-free abelianisation and triviality of finitely generated perfect fundamental groups.
+\end{abstract}
+\JournalMasthead{TBE-J-00105}{1.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisations by GPT-6 and GPT-6.3 Astra, directed by David R.\ MacIver and Deklan Webster. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00105/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+Two classical themes in algebraic topology connect topological dimension with the absence of torsion in fundamental groups. In arbitrary finite dimension, P.\ A.\ Smith's theory of periodic transformations~\cite{Smith1941,Bredon1972} and group cohomology~\cite{Brown1982} show that a nontrivial finite group cannot act freely on a finite-dimensional acyclic CW-complex; consequently, every finite-dimensional aspherical CW-complex has torsion-free fundamental group. (For an algebraic complement detecting odd-degree homology torsion from lifted finite subgroups without dimension hypotheses, see~\cite{TBE-J-00094}.) In dimension one, Curtis and Fort~\cite{CurtisFort1957,CurtisFort1959} proved that one-dimensional separable metric spaces are aspherical and have torsion-free fundamental groups, without requiring local path connectedness or semilocal simple connectivity; their work was extended to wider classes of one-dimensional spaces and singular homology by Eda and Kawamura~\cite{EdaKawamura1998,EdaKawamura2000} and via compact-domain factorisation tests in~\cite{TBE-J-00076}.
+
+When one moves beyond Hausdorff and locally path connected spaces, three distinct obstacles arise simultaneously:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Without Hausdorffness, the compact image of a singular simplex need not be closed, and its closure need not even be compact. Thus a finite open cover of a compact support cannot simply be combined with the complement of that support and shrunk using the covering dimension of the ambient space.
+  \item Without local path connectedness, the universal path cover of a path component need not be a covering space of the ambient topology, and local nullhomotopy of loops at a basepoint does not automatically control parallel paths inside a neighbourhood.
+  \item In general non-Hausdorff spaces of covering dimension at most one, asphericity is not known a priori, so an obstruction to torsion in $\pi_1$ cannot rely on vanishing of higher homotopy or higher homology groups.
+\end{enumerate}
+
+In this paper we present a unified, self-contained framework that resolves all three issues using only finite-cover shrinking dimension, singular chains, and elementary general topology.
+
+\subsection*{Overview of main results}
+We work with the shrinking formulation of covering dimension ($\dimle{X}{n}$ if every finite open cover of $X$ admits an open shrinking of multiplicity at most $n+1$; see \cref{def:dim}) and impose no separation axioms unless explicitly stated. We say that $X$ has \emph{local control of parallel paths} if every point has an open neighbourhood $U$ in which any two paths with the same endpoints are homotopic in $X$ relative to endpoints (\cref{def:local-paths}); this condition is implied by weak local simple connectivity, by semilocal contractibility, and by local path connectedness together with based-loop semilocal simple connectivity (\cref{lem:local-paths-implications}).
+
+\begin{itemize}
+  \item \emph{Periodic chain comparisons (\cref{sec:periodic}).} For a finite cyclic group $H = \langle g \rangle$ of order $m > 1$, we construct explicit normalised fillings in the $2$-periodic $\Z[H]$-resolution of $\Z$ (\cref{lem:normalised-fillings}). Given a continuous action of a group $\Gamma$ on an integrally acyclic space $E$, any finite $H$-invariant open cover of order at most $n+1$ carrying locally constant $H$-equivariant labels induces an equivariant chain comparison $T_j : C_j^{\mathrm{sm}}(E;\Z) \to \Z[H]$ on small singular chains that vanishes identically in degree $n+1$ (\cref{prop:comparison}). Thus a uniform order bound on labelled covers of finite chain supports forces $\Gamma$ to be torsion-free (\cref{thm:no-finite-action}). When the order bound is $2$, the comparison terminates already in degree $2$ and requires only $H_1(E;\Z) = 0$ (\cref{thm:no-finite-action-dim1}).
+
+  \item \emph{Refined path components and finite-dimensional aspherical spaces (\cref{sec:refined}).} Equipping each path component of $X$ with the finer topology generated by the path components of open sets (in the spirit of Gleason's locally connected refinements~\cite{Gleason1963}) produces a locally path connected space $Y_x$ with the same fundamental group and asphericity as the path component of $x$ (\cref{prop:refined-layer}). Under local control of parallel paths, the universal path cover $E \to Y_x \to X$ admits locally constant equivariant labels directly over open sets of $X$ (\cref{lem:pathcover-labels}). This yields torsion-freeness of $\pi_1(X, x)$ for every finite-dimensional aspherical space $X$ with local control of parallel paths and compact simplex image closures---including $R_1$, weak Hausdorff, and locally relatively compact spaces (\cref{thm:torsionfree-paths,cor:compact-closures}). We extend this to spaces separating closed points from closed discrete sets in which every point specialises either to a closed point or to a point of a finite exceptional set (\cref{thm:exceptions}), and show that when no exceptions exist even the weaker based-loop condition suffices without local path connectedness (\cref{thm:based-loops}).
+
+  \item \emph{Adherence cores, double shrinkings, and dimension at most one (\cref{sec:dim1}).} To eliminate compact-closure assumptions altogether in covering dimension at most one, we associate to every downward directed family $\mathcal{D} = (D_i)_{i \in I}$ of closed sets with empty intersection its \emph{adherence core} $\Core(\mathcal{D}) = \bigcap_{i \in I} \bigcap_{V \supseteq D_i\text{ open}} \cl{V}$, and prove a double-shrinking theorem (\cref{thm:double-shrinking}): if $\cl{K \cap \Core(\mathcal{D})}$ misses some $D_i$ for every such family indexed by finite subsets of $X$, then every open neighbourhood assignment admits a finite open refinement covering $K$ of order at most $2$ throughout $X$. Using a triple-intersection expansion lemma for three pairwise disjoint closed sets (\cref{lem:expand-three}) and a contact lemma for $\Core(\mathcal{D})$ (\cref{lem:contact}), we verify this core-avoidance property in two wide non-Hausdorff settings:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item every $R_0$ space of covering dimension at most one (\cref{thm:r0-dim1}), requiring no compactness hypothesis whatsoever; and
+    \item every space of covering dimension at most one in which every singleton closure is compact and every closed countably compact subset is compact (\cref{thm:core-cc,thm:dim1-cc}), a class containing all submetacompact spaces, all countably metacompact meta-Lindel\"of spaces, and all van Douwen $D$-spaces (\cref{cor:dim1-covering-classes}).
+  \end{enumerate}
+  In both settings, local control of parallel paths forces $\pi_1(X,x)$ to be torsion-free at every basepoint, with no asphericity assumption.
+
+  \item \emph{Partial lifts into free groups (\cref{sec:lifts}).} Finally, we show that order-two open refinements over compact supports produce \emph{finite partial lifts} of every fundamental group $\pi_1(X,x)$ into the free group $\Free{\pi_1(X,x)}$ (\cref{thm:partial-lifts}). This gives an independent, homology-free proof of torsion-freeness of $\pi_1(X,x)$, and yields two further structural consequences: the abelianisation $\pi_1(X,x)^{\ab}$ is torsion-free, and every finitely generated perfect fundamental group of $X$ is trivial (\cref{cor:partial-lift-consequences}).
+\end{itemize}
+
+We conclude in \cref{sec:open} with three natural open questions suggested by our results.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout the paper, all topological spaces are arbitrary unless explicit separation or covering hypotheses are stated. Compactness is understood in the open-cover sense (every open cover admits a finite subcover), without assuming Hausdorffness. A subset $H \subseteq X$ is \emph{countably compact} if every countable open cover of $H$ by open subsets of $X$ has a finite subcover. Recall that $H$ is countably compact if and only if every sequence $(x_k)_{k \in \N}$ in $H$ has a cluster point in $H$ (a point $x \in H$ every open neighbourhood of which contains $x_k$ for infinitely many $k$): indeed, if $(x_k)$ has no cluster point in $H$, then $U_n = X \setminus \cl{\{x_k : k \ge n\}}$ ($n \in \N$) is an increasing countable open cover of $H$ with no finite subcover; conversely, if $(U_n)_{n \in \N}$ is a countable open cover of $H$ with no finite subcover, picking $x_n \in H \setminus \bigcup_{k \le n} U_k$ produces a sequence in $H$ with no cluster point in $H$. This equivalence requires no separation axioms.
+
+\begin{definition}[Covering dimension]\label{def:dim}
+Let $X$ be a topological space and $n \in \N = \{0, 1, 2, \dots\}$. We write $\dimle{X}{n}$ if for every finite open cover $(U_i)_{i=1}^m$ of $X$ there exist open sets $(V_i)_{i=1}^m$ in $X$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $V_i \subseteq U_i$ for every $i \in \{1, \dots, m\}$,
+  \item $\bigcup_{i=1}^m V_i = X$, and
+  \item $\card{\{i \in \{1, \dots, m\} : x \in V_i\}} \le n + 1$ for every $x \in X$.
+\end{enumerate}
+We call such a family $(V_i)_{i=1}^m$ an \emph{open shrinking} of $(U_i)_{i=1}^m$ of \emph{order} (or \emph{multiplicity}) at most $n + 1$. We say that $X$ is \emph{finite-dimensional} if $\dimle{X}{n}$ for some $n \in \N$, and has \emph{dimension at most one} if $\dimle{X}{1}$.
+\end{definition}
+
+On normal spaces this shrinking definition agrees with the standard Lebesgue covering dimension~\cite[Section~3.1]{Engelking1995}; on arbitrary spaces, requiring a shrinking indexed by the same finite set is slightly stronger than requiring an arbitrary open refinement of order at most $n+1$ and is precisely what our arguments use.
+
+\begin{definition}[Specialisation and separation axioms]\label{def:sep}
+Let $X$ be a topological space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For $x, y \in X$, we say that $x$ \emph{specialises} to $y$, written $x \spec y$, if $y \in \cl{\{x\}}$ (equivalently, every open set containing $y$ contains $x$).
+  \item $X$ is \emph{$R_0$} (or \emph{symmetric}~\cite{Davis1961}) if $x \spec y$ implies $y \spec x$ for all $x, y \in X$ (equivalently, $y \in \cl{\{x\}}$ implies $\cl{\{y\}} = \cl{\{x\}}$).
+  \item $X$ is \emph{$R_1$} if any two topologically distinguishable points $x, y \in X$ (meaning $\cl{\{x\}} \neq \cl{\{y\}}$) have disjoint open neighbourhoods.
+  \item $X$ is \emph{weak Hausdorff} if for every compact Hausdorff space $K$ and every continuous map $f : K \to X$, the image $f(K)$ is closed in $X$.
+  \item $X$ is \emph{locally relatively compact} if every point has an open neighbourhood with compact closure.
+  \item We say that $X$ \emph{separates closed points from closed discrete sets} if whenever $\{x\}$ is closed in $X$ and $D \subseteq X$ is a closed discrete subspace with $x \notin D$, there exist disjoint open sets $U, V \subseteq X$ with $x \in U$ and $D \subseteq V$.
+\end{enumerate}
+\end{definition}
+
+Note that a space separates closed points from closed discrete sets whenever it is \emph{pseudonormal} (every countable closed set and disjoint closed set have disjoint open neighbourhoods, since $\{x\}$ is countable) or \emph{collectionwise Hausdorff} (every closed discrete set admits a pairwise disjoint family of open neighbourhoods of its points, applied to $D \cup \{x\}$).
+
+For singular homology and homotopy, let $\Delta^j = \{(t_0, \dots, t_j) \in \R^{j+1} : t_k \ge 0,\; \sum_{k=0}^j t_k = 1\}$ be the standard $j$-simplex, with vertices $v_0, \dots, v_j$ and face maps $\delta^i : \Delta^{j-1} \to \Delta^j$ ($0 \le i \le j$). Let $C_j(E; \Z)$ be the free abelian group on the set of continuous maps (\emph{singular $j$-simplices}) $\sigma : \Delta^j \to E$, with boundary operator $\partial_j : C_{j+1}(E; \Z) \to C_j(E; \Z)$ given by $\partial_j(\sigma) = \sum_{i=0}^{j+1} (-1)^i (\sigma \circ \delta^i)$ and integral singular homology $H_j(E; \Z) = \ker \partial_{j-1} / \operatorname{im} \partial_j$ for $j \ge 1$. A space $E$ is \emph{integrally acyclic} (or simply \emph{acyclic}) if $E$ is nonempty, path-connected, and $H_j(E; \Z) = 0$ for all $j \ge 1$. A space $X$ is \emph{aspherical} if $\pi_n(X, x) = 0$ for every $x \in X$ and every $n \ge 2$, and has \emph{torsion-free fundamental group} if for every $x \in X$ and every $g \in \pi_1(X, x)$ and $n \ge 1$, $g^n = 1$ implies $g = 1$.
+
+We write paths as continuous maps $p : \I \to X$, path concatenation as $p * q$ ($p$ followed by $q$), reverse path as $\bar{p}$, and homotopy relative to endpoints as $p \simeq q$. In $\pi_1(X, x)$, we use the standard concatenation convention $[p] \cdot [q] = [p * q]$.
+
+\begin{definition}[Local path conditions]\label{def:local-paths}
+Let $X$ be a topological space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ has \emph{local control of parallel paths} if every $x \in X$ has an open neighbourhood $U$ such that for all $a, b \in U$ and any two paths $p, q : \I \to U$ from $a$ to $b$, we have $p \simeq q$ in $X$.
+  \item $X$ is \emph{semilocally simply connected} (the based-loop condition) if every $x \in X$ has a neighbourhood $S$ such that every loop $p : \I \to S$ based at $x$ satisfies $p \simeq c_x$ in $X$, where $c_x$ is the constant path at $x$.
+  \item $X$ is \emph{weakly locally simply connected} if every $x \in X$ has a simply connected neighbourhood $S$ (not necessarily open).
+  \item $X$ is \emph{semilocally contractible} if every $x \in X$ has a neighbourhood $S$ whose inclusion $S \hookrightarrow X$ is nullhomotopic.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}\label{lem:local-paths-implications}
+A topological space $X$ has local control of parallel paths whenever any one of the following holds:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ is weakly locally simply connected;
+  \item $X$ is semilocally contractible;
+  \item $X$ is locally path connected and semilocally simply connected.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Observe first that if every $x \in X$ has a neighbourhood $S$ such that every loop $p : \I \to S$ based at any point $a \in S$ is nullhomotopic in $X$, then $U = \Int(S)$ is an open neighbourhood of $x$ with local control of parallel paths: for any $a, b \in U$ and paths $p, q : \I \to U$ from $a$ to $b$, the loop $p * \bar{q}$ lies in $S$ and is based at $a$, so $p * \bar{q} \simeq c_a$ in $X$, whence $p \simeq (p * \bar{q}) * q \simeq q$ in $X$.
+
+Under~(i), if $S$ is a simply connected neighbourhood of $x$, then any loop $p : \I \to S$ based at $a \in S$ is nullhomotopic in $S$, hence in $X$.
+
+Under~(ii), let $S$ be a neighbourhood of $x$ and let $H : \I \times S \to X$ be a homotopy from the inclusion $S \hookrightarrow X$ to a constant map $y_0 \in X$. For any $a \in S$ and loop $p : \I \to S$ based at $a$, let $\gamma(s) = H(s, a)$ be the track of $a$ from $a$ to $y_0$. Define $F : \I \times \I \to X$ by $F(s, t) = H(s, p(t))$. Then $F(0, t) = p(t)$, $F(1, t) = y_0$, and $F(s, 0) = F(s, 1) = \gamma(s)$. Traversing the boundary of the square $\I \times \I$ shows that $p * \gamma \simeq \gamma * c_{y_0} \simeq \gamma$ relative to endpoints in $X$, so $p \simeq \gamma * \bar{\gamma} \simeq c_a$ in $X$.
+
+Under~(iii), given $x \in X$, choose a neighbourhood $S$ of $x$ in which every loop based at $x$ is nullhomotopic in $X$, let $U = \Int(S)$, and let $V$ be the path component of $x$ in $U$. Because $X$ is locally path connected, $V$ is an open neighbourhood of $x$. For any $a, b \in V$ and any path $p : \I \to V$ from $a$ to $b$, pick paths $r, s : \I \to V$ from $x$ to $a$ and from $x$ to $b$, respectively. The loop $r * p * \bar{s}$ is based at $x$ and stays in $V \subseteq S$, so $r * p * \bar{s} \simeq c_x$ in $X$, yielding $p \simeq \bar{r} * s$ in $X$. Since the right-hand side does not depend on $p$, any two paths $p, q : \I \to V$ from $a$ to $b$ satisfy $p \simeq \bar{r} * s \simeq q$ in $X$.
+\end{proof}
+
+\section{Periodic Chain Comparisons and Acyclic Covers}\label{sec:periodic}
+
+In this section we develop the algebraic core of our torsion obstruction: an explicit equivariant chain map from small singular chains on a space with a finite cyclic group action to the standard $2$-periodic resolution of that cyclic group, normalised so that it vanishes above the order of a labelled open cover.
+
+\subsection*{Normalised fillings in the periodic cyclic resolution}
+Let $H = \langle g \rangle$ be a finite cyclic group of order $m = \card{H} > 1$. For any $H$-set $A$, let $\Z[A]$ denote the free abelian group on $A$ (written as finitely supported functions $u : A \to \Z$, with basis elements $e_a$ for $a \in A$), equipped with the left $\Z[H]$-action $(h \cdot u)(a) = u(h^{-1} a)$. For each $j \in \N$, define the $\Z[H]$-linear operator $D_j : \Z[A] \to \Z[A]$ by
+\[
+  D_j \;=\;
+  \begin{cases}
+    g - 1 & \text{if } j \text{ is even}, \\
+    N = \sum_{h \in H} h & \text{if } j \text{ is odd}.
+  \end{cases}
+\]
+Since $g N = N g = N$, consecutive operators compose to zero: $D_j D_{j+1} = 0$ for all $j \in \N$, and $D_{j+2} = D_j$. On the group ring $\Z[H]$ (taking $A = H$ with left multiplication), let $\varepsilon : \Z[H] \to \Z$ be the augmentation $\varepsilon(u) = \sum_{h \in H} u(h)$. Note that for any $a \in H$ and $c \in \Z$, $(N(c e_a))(b) = c$ for every $b \in H$.
+
+\begin{definition}\label{def:normalised}
+Let $n \in \N$ and $a \in H$. An element $u \in \Z[H]$ is \emph{$(n, a)$-normalised} if
+\[
+  \begin{cases}
+    u(a) = 0 & \text{when } n \text{ is even}, \\
+    u(b) = 0 \text{ for all } b \neq a & \text{when } n \text{ is odd}.
+  \end{cases}
+\]
+\end{definition}
+
+For fixed $n$ and $a$, the $(n, a)$-normalised elements clearly form a $\Z$-submodule of $\Z[H]$, and left translation by $h \in H$ maps $(n, a)$-normalised elements to $(n, h a)$-normalised elements.
+
+\begin{lemma}\label{lem:normalised-fillings}
+Let $H = \langle g \rangle$ be a finite cyclic group of order $m > 1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textup{(Uniqueness.)} For all $n \in \N$ and $a \in H$, if $u \in \Z[H]$ is $(n, a)$-normalised and $D_n u = 0$, then $u = 0$.
+  \item \textup{(Existence and equivariance of fillings.)} For all $n \in \N$, $a \in H$, and $x \in \ker D_{n+1} \subseteq \Z[H]$, there is a unique $(n, a)$-normalised element $\fillop_n(a, x) \in \Z[H]$ satisfying $D_n(\fillop_n(a, x)) = x$. Setting $\fillop_n(a, x) = 0$ for $x \notin \ker D_{n+1}$, we have $\fillop_n(a, 0) = 0$ and
+  \[
+    h \cdot \fillop_n(a, x) \;=\; \fillop_n(h a, h \cdot x)
+    \qquad (h \in H,\; x \in \Z[H]).
+  \]
+  \item \textup{(Exactness.)} For every $n \in \N$, $\ker D_n = \operatorname{im} D_{n+1}$ on $\Z[H]$.
+  \item \textup{(Non-termination.)} Let $N \in \N$ and $a \in H$. There exists no sequence $(w_j)_{j=0}^{N+1}$ in $\Z[H]$ satisfying $w_0 = e_a$, $w_{N+1} = 0$, and $D_j(w_{j+1}) = D_j(w_j)$ for all $0 \le j \le N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), suppose $u \in \Z[H]$ is $(n, a)$-normalised and $D_n u = 0$. If $n$ is even, then $(g - 1)u = 0$, so $u(g^{-k} b) = u(b)$ for all $k \in \N$ and $b \in H$; since $g$ generates $H$, $u$ is constant on $H$, and $u(a) = 0$ forces $u = 0$. If $n$ is odd, then $u = u(a) e_a$, so $0 = (N u)(a) = u(a)$, again forcing $u = 0$.
+
+For~(ii), uniqueness follows from~(i). For existence, let $x \in \ker D_{n+1}$. If $n$ is even, then $n+1$ is odd, so $N x = 0$. Evaluating $(N x)(1) = \sum_{h \in H} x(h) = \varepsilon(x)$ gives $\varepsilon(x) = 0$. Writing each $h \in H$ as $g^k$ with $0 \le k < m$, we have $e_{g^k} - e_1 = (g - 1)(e_1 + e_g + \dots + e_{g^{k-1}})$, so $x = \sum_{h \in H} x(h)(e_h - e_1) = (g - 1)z$ for some $z \in \Z[H]$. Put $y = z - N(z(a) e_a)$. Then $y(a) = z(a) - z(a) = 0$, so $y$ is $(n, a)$-normalised, and $D_n y = (g - 1)z - (g - 1)N(z(a)e_a) = x$. If $n$ is odd, then $n+1$ is even, so $(g - 1)x = 0$; hence $x$ is constant on $H$ with value $x(a)$. Putting $y = x(a) e_a$ gives an $(n, a)$-normalised element with $D_n y = N(x(a) e_a) = x$.
+
+Clearly $\fillop_n(a, 0) = 0$ by~(i). For equivariance, if $x \notin \ker D_{n+1}$ then $h \cdot x \notin \ker D_{n+1}$ (since $h$ is invertible and commutes with $D_{n+1}$), so both sides are $0$. If $x \in \ker D_{n+1}$, then both $h \cdot \fillop_n(a, x)$ and $\fillop_n(h a, h \cdot x)$ are $(n, h a)$-normalised and map under $D_n$ to $h \cdot x$, so they coincide by~(i).
+
+Part~(iii) follows immediately from~(ii) using $D_{n+2} = D_n$: for $x \in \ker D_n = \ker D_{n+2}$, the element $y = \fillop_{n+1}(1, x)$ satisfies $D_{n+1} y = x$.
+
+For~(iv), suppose such a sequence $(w_j)_{j=0}^{N+1}$ exists. For each $0 \le j \le N$, we have $w_j - w_{j+1} \in \ker D_j = \operatorname{im} D_{j+1}$ by~(iii), so $w_j - w_{j+1}$ lies in the $\Z$-submodule $M = \operatorname{im}(g - 1) + \operatorname{im}(N)$ of $\Z[H]$. Summing from $j = 0$ to $N$ yields
+\[
+  e_a \;=\; w_0 - w_{N+1} \;=\; \sum_{j=0}^{N} (w_j - w_{j+1}) \;\in\; M,
+\]
+so $e_a = (g - 1)u + N v$ for some $u, v \in \Z[H]$. Applying the augmentation $\varepsilon$ gives $1 = \varepsilon(e_a) = 0 + m\,\varepsilon(v)$, contradicting $m > 1$.
+\end{proof}
+
+\subsection*{Local labels, bounded refinements, and labelled sheet covers}
+We next isolate the geometric input needed to build a chain comparison from singular chains on an $H$-space $E$ to $\Z[H]$.
+
+\begin{definition}\label{def:labels-and-refinements}
+Let $X$ and $E$ be topological spaces, let $\Gamma$ be a group acting on $E$, and let $p : E \to X$ be a map.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The map $p$ admits \emph{local $\Gamma$-labels} if $p$ is continuous, $p(\gamma \cdot e) = p(e)$ for all $\gamma \in \Gamma$ and $e \in E$, and for every $x \in X$ there exist an open neighbourhood $V \subseteq X$ of $x$ and a map $c : E \to \Gamma$ such that $c$ is locally constant at every point of $p^{-1}(V)$ and satisfies $c(\gamma \cdot e) = \gamma\, c(e)$ for all $e \in p^{-1}(V)$ and $\gamma \in \Gamma$.
+  \item Given $K \subseteq X$ and $n \in \N$, we say that $K$ admits \emph{bounded open refinements of order at most $n+1$} if for every open neighbourhood assignment $(W_x)_{x \in X}$ (with each $W_x \subseteq X$ open and $x \in W_x$), there exist $m \in \N$, open sets $T_1, \dots, T_m \subseteq X$, and points $r_1, \dots, r_m \in X$ such that $T_i \subseteq W_{r_i}$ for each $i$, $K \subseteq \bigcup_{i=1}^m T_i$, and $\card{\{i : x \in T_i\}} \le n + 1$ for every $x \in X$.
+  \item Given a group $H$ acting on $E$ and $N \in \N$, a \emph{labelled sheet cover} of $E$ of order at most $N + 1$ is a finite family $\mathcal{C} = (U_i, a_i)_{i=1}^m$ of open sets $U_i \subseteq E$ and maps $a_i : E \to H$ such that:
+  \begin{enumerate}[label=\textup{(\alph*)}]
+    \item $\card{\{i : e \in U_i\}} \le N + 1$ for every $e \in E$;
+    \item each $U_i$ is $H$-invariant ($h \cdot e \in U_i \iff e \in U_i$);
+    \item $a_i(h \cdot e) = h\, a_i(e)$ whenever $e \in U_i$ and $h \in H$; and
+    \item for each $i$ and every connected (or preconnected) subset $S \subseteq U_i$, $a_i$ is constant on $S$.
+  \end{enumerate}
+\end{enumerate}
+\end{definition}
+
+Note that any quotient covering map $p : E \to X$ for a free, properly discontinuous action of $\Gamma$ admits local $\Gamma$-labels: over an evenly covered open set $V \subseteq X$ with a chosen sheet $S_1 \subseteq p^{-1}(V)$, each $e \in p^{-1}(V)$ lies in a unique open sheet $\gamma \cdot S_1$, and setting $c(e) = \gamma$ gives a locally constant $\Gamma$-equivariant map on $p^{-1}(V)$.
+
+\begin{lemma}\label{lem:sheets-of-refinements}
+Let $X$ and $E$ be topological spaces, let $\Gamma$ act on $E$, let $p : E \to X$ admit local $\Gamma$-labels, and let $H \le \Gamma$ be a subgroup.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $\dimle{X}{n}$ and $K \subseteq X$ is compact and closed, then $K$ admits bounded open refinements of order at most $n + 1$.
+  \item If $K \subseteq X$ admits bounded open refinements of order at most $n + 1$, then there exists a labelled sheet cover $\mathcal{C} = (U_i, a_i)_{i=1}^m$ of $E$ for $H$ of order at most $n + 1$ such that $p^{-1}(K) \subseteq \bigcup_{i=1}^m U_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), let $(W_x)_{x \in X}$ be an open neighbourhood assignment. By compactness of $K$, finitely many sets $W_{r_1}, \dots, W_{r_m}$ cover $K$. Since $K$ is closed, the family $\{X \setminus K, W_{r_1}, \dots, W_{r_m}\}$ is a finite open cover of $X$. By $\dimle{X}{n}$, it admits an open shrinking $\{T_0, T_1, \dots, T_m\}$ of order at most $n + 1$. Because $T_0 \subseteq X \setminus K$ is disjoint from $K$, the remaining sets $T_1, \dots, T_m$ still cover $K$, satisfy $T_i \subseteq W_{r_i}$, and have order at most $n + 1$ everywhere in $X$.
+
+For~(ii), first choose a representative $r(\gamma)$ in each right coset $H\gamma \subseteq \Gamma$ and define $q : \Gamma \to H$ by $q(\gamma) = \gamma\, r(\gamma)^{-1}$. Since $H(h\gamma) = H\gamma$ for all $h \in H$, we have $r(h\gamma) = r(\gamma)$ and hence $q(h\gamma) = h\, q(\gamma)$.
+
+For each $x \in X$, choose an open neighbourhood $W_x \ni x$ and a map $c_x : E \to \Gamma$ witnessing local $\Gamma$-labels over $W_x$. Apply the bounded refinement hypothesis to $(W_x)_{x \in X}$ to obtain open sets $T_1, \dots, T_m \subseteq X$ and points $r_1, \dots, r_m \in X$ with $T_i \subseteq W_{r_i}$, $K \subseteq \bigcup_{i=1}^m T_i$, and $\card{\{i : x \in T_i\}} \le n + 1$ for every $x \in X$. Set $U_i = p^{-1}(T_i)$ and $a_i = q \circ c_{r_i} : E \to H$. Then each $U_i$ is open and $H$-invariant (since $p$ is continuous and $\Gamma$-invariant), $p^{-1}(K) \subseteq \bigcup_{i=1}^m U_i$, and $\card{\{i : e \in U_i\}} = \card{\{i : p(e) \in T_i\}} \le n + 1$ for every $e \in E$. For $e \in U_i$ we have $p(e) \in W_{r_i}$, so $a_i(h \cdot e) = q(c_{r_i}(h \cdot e)) = q(h\, c_{r_i}(e)) = h\, a_i(e)$ for all $h \in H$. Finally, on any connected subset $S \subseteq U_i$, the restriction $c_{r_i}|_S$ is locally constant, hence constant, so $a_i|_S = q \circ (c_{r_i}|_S)$ is constant.
+\end{proof}
+
+\subsection*{The periodic comparison map}
+Now let $H = \langle g \rangle$ be a finite cyclic group of order $m > 1$ acting continuously on $E$, and let $\mathcal{C} = (U_i, a_i)_{i=1}^M$ be a labelled sheet cover of $E$ for $H$ of order at most $N + 1$.
+
+For any singular $j$-simplex $\sigma : \Delta^j \to E$, define its \emph{index set}
+\[
+  I(\sigma) \;=\; \{i \in \{1, \dots, M\} : \sigma(\Delta^j) \subseteq U_i\}.
+\]
+We call $\sigma$ \emph{small} (with respect to $\mathcal{C}$) if $I(\sigma) \neq \varnothing$, and a singular chain $z \in C_j(E; \Z)$ \emph{small} if every simplex in its support is small. For any small simplex $\sigma$, set $i(\sigma) = \min I(\sigma)$ and define its \emph{colour} $c(\sigma) \in H$ by
+\[
+  c(\sigma) \;=\; a_{i(\sigma)}(\sigma(v_0)),
+\]
+putting $c(\sigma) = 1$ if $\sigma$ is not small.
+
+\begin{lemma}\label{lem:colour-properties}
+For any small singular $j$-simplex $\sigma : \Delta^j \to E$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $1 \le \card{I(\sigma)} \le N + 1$;
+  \item for any $h \in H$, $I(h \cdot \sigma) = I(\sigma)$ and $c(h \cdot \sigma) = h\, c(\sigma)$;
+  \item for any singular $k$-simplex $\tau$ with $\tau(\Delta^k) \subseteq \sigma(\Delta^j)$, we have $I(\sigma) \subseteq I(\tau)$ (so $\tau$ is small), and if $\card{I(\tau)} = \card{I(\sigma)}$ then $c(\tau) = c(\sigma)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) holds because $I(\sigma) \subseteq \{i : \sigma(v_0) \in U_i\}$, which has size at most $N + 1$. Part~(ii) follows directly from $H$-invariance of each $U_i$ and $H$-equivariance of $a_{i(\sigma)}$ on $U_{i(\sigma)}$. For~(iii), $\tau(\Delta^k) \subseteq \sigma(\Delta^j)$ immediately gives $I(\sigma) \subseteq I(\tau)$. If $\card{I(\tau)} = \card{I(\sigma)}$, then $I(\tau) = I(\sigma)$ and hence $i(\tau) = i(\sigma)$. Because $\Delta^j$ is convex (hence connected), $\sigma(\Delta^j)$ is a connected subset of $U_{i(\sigma)}$ containing both $\tau(v_0)$ and $\sigma(v_0)$, so $a_{i(\sigma)}$ takes the same value at both points by \cref{def:labels-and-refinements}(iii)(d).
+\end{proof}
+
+Define $\Z$-linear maps $T_j : C_j(E; \Z) \to \Z[H]$ recursively on basis simplices $\sigma : \Delta^j \to E$ by
+\begin{align*}
+  T_0(\sigma) &\;=\; e_{c(\sigma)}, \\
+  T_{j+1}(\sigma) &\;=\; \fillop_j\bigl(c(\sigma),\, T_j(\partial_j \sigma)\bigr)
+  \qquad (j \ge 0).
+\end{align*}
+
+\begin{proposition}\label{prop:comparison}
+Let $H = \langle g \rangle$ be a finite cyclic group of order $m > 1$ acting continuously on $E$, and let $\mathcal{C}$ be a labelled sheet cover of $E$ for $H$ of order at most $N + 1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textup{(Equivariance.)} For every $j \in \N$, every $h \in H$, and every small chain $z \in C_j(E; \Z)$, we have $T_j(h \cdot z) = h \cdot T_j(z)$; consequently, $T_j(D_j z) = D_j T_j(z)$.
+  \item \textup{(Chain map identity.)} For every $j \in \N$ and every small chain $z \in C_{j+1}(E; \Z)$, we have $D_j(T_{j+1}(z)) = T_j(\partial_j z)$.
+  \item \textup{(Vanishing above the order bound.)} For every $j \in \N$ and every small $j$-simplex $\sigma$, if $\card{I(\sigma)} + j > N + 1$ then $T_j(\sigma) = 0$. In particular, $T_{N+1}(z) = 0$ for every small chain $z \in C_{N+1}(E; \Z)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We note first that if $\sigma$ is a small $(j+1)$-simplex, every face $\tau$ appearing in $\partial_j \sigma$ satisfies $\tau(\Delta^j) \subseteq \sigma(\Delta^{j+1})$ and is therefore small by \cref{lem:colour-properties}(iii).
+
+For~(i), we induct on $j$. For $j = 0$ and a small $0$-simplex $\sigma$, \cref{lem:colour-properties}(ii) gives $T_0(h \cdot \sigma) = e_{c(h \cdot \sigma)} = e_{h c(\sigma)} = h \cdot T_0(\sigma)$. For the inductive step on a small $(j+1)$-simplex $\sigma$, the boundary $\partial_j \sigma$ is small and $\partial_j(h \cdot \sigma) = h \cdot \partial_j \sigma$, so by \cref{lem:colour-properties}(ii), the inductive hypothesis, and \cref{lem:normalised-fillings}(ii),
+\[
+  T_{j+1}(h \cdot \sigma)
+  \;=\; \fillop_j\bigl(h\, c(\sigma),\, h \cdot T_j(\partial_j \sigma)\bigr)
+  \;=\; h \cdot \fillop_j\bigl(c(\sigma),\, T_j(\partial_j \sigma)\bigr)
+  \;=\; h \cdot T_{j+1}(\sigma).
+\]
+Linearity gives $T_j(h \cdot z) = h \cdot T_j(z)$ on all small $j$-chains, and hence $T_j(D_j z) = D_j T_j(z)$.
+
+For~(ii), we again induct on $j$, checking on a single small $(j+1)$-simplex $\sigma$. By \cref{lem:normalised-fillings}(ii), it suffices to show that $T_j(\partial_j \sigma) \in \ker D_{j+1}$. For $j = 0$, $\partial_0 \sigma = \sigma \circ \delta^0 - \sigma \circ \delta^1$, so $T_0(\partial_0 \sigma) = e_{c(\sigma \circ \delta^0)} - e_{c(\sigma \circ \delta^1)}$ has augmentation $0$ and therefore lies in $\ker N = \ker D_1$. For $j \ge 1$, the inductive hypothesis applied to the small chain $\partial_j \sigma$ yields
+\[
+  D_{j+1}\bigl(T_j(\partial_j \sigma)\bigr)
+  \;=\; D_{j-1}\bigl(T_j(\partial_j \sigma)\bigr)
+  \;=\; T_{j-1}\bigl(\partial_{j-1}(\partial_j \sigma)\bigr)
+  \;=\; T_{j-1}(0) \;=\; 0.
+\]
+Hence $D_j(T_{j+1}(\sigma)) = D_j(\fillop_j(c(\sigma), T_j(\partial_j \sigma))) = T_j(\partial_j \sigma)$.
+
+For~(iii), observe first that for every $j \in \N$ and every $j$-simplex $\tau$, the element $T_j(\tau)$ is $(j+1, c(\tau))$-normalised: for $j = 0$, $T_0(\tau) = e_{c(\tau)}$ is supported at $c(\tau)$ (and $1$ is odd); for $j = k + 1$, $T_{k+1}(\tau) = \fillop_k(c(\tau), T_k(\partial_k \tau))$ is $(k, c(\tau))$-normalised, hence $(k + 2, c(\tau))$-normalised because $k$ and $k + 2$ have the same parity.
+
+We now prove by induction on $j$ that $T_j(\sigma) = 0$ whenever $\sigma$ is small and $\card{I(\sigma)} + j > N + 1$. For $j = 0$, this is vacuous because $\card{I(\sigma)} \le N + 1$ by \cref{lem:colour-properties}(i). Suppose the claim holds in degree $j$, and let $\sigma$ be a small $(j+1)$-simplex with $\card{I(\sigma)} + (j + 1) > N + 1$. Consider any face $\tau = \sigma \circ \delta^i$ of $\sigma$. By \cref{lem:colour-properties}(iii), $I(\sigma) \subseteq I(\tau)$ and $\tau$ is small. If $\card{I(\tau)} > \card{I(\sigma)}$, then $\card{I(\tau)} + j \ge \card{I(\sigma)} + j + 1 > N + 1$, so $T_j(\tau) = 0$ by the inductive hypothesis. If instead $\card{I(\tau)} = \card{I(\sigma)}$, then $c(\tau) = c(\sigma)$ by \cref{lem:colour-properties}(iii), so $T_j(\tau)$ is $(j + 1, c(\sigma))$-normalised. Therefore $T_j(\partial_j \sigma) = \sum_{i=0}^{j+1} (-1)^i T_j(\sigma \circ \delta^i)$ is $(j + 1, c(\sigma))$-normalised. As shown in the proof of~(ii), we also have $D_{j+1}(T_j(\partial_j \sigma)) = 0$. By \cref{lem:normalised-fillings}(i), $T_j(\partial_j \sigma) = 0$, and hence $T_{j+1}(\sigma) = \fillop_j(c(\sigma), 0) = 0$.
+
+Finally, for any small $(N+1)$-simplex $\sigma$, we have $\card{I(\sigma)} \ge 1$, so $\card{I(\sigma)} + (N + 1) > N + 1$ and thus $T_{N+1}(\sigma) = 0$.
+\end{proof}
+
+\subsection*{Torsion obstructions for acyclic and low-degree spaces}
+To connect \cref{prop:comparison} to an arbitrary continuous action on $E$, recall the classical barycentric subdivision operators $\sd_j : C_j(E; \Z) \to C_j(E; \Z)$: they satisfy $\sd_0 = \mathrm{id}$, commute with continuous maps (hence with the action of $H$ and with $D_j$) and with the boundary ($\partial_j \circ \sd_{j+1} = \sd_j \circ \partial_j$), and by the Lebesgue number lemma on the compact metric simplex $\Delta^j$, for any singular chain $z \in C_j(E; \Z)$ and any open family $(U_i)_{i=1}^M$ covering $\bigcup_{\sigma \in \supp(z)} \sigma(\Delta^j)$, there exists $k_0 \in \N$ such that $\sd_j^k(z)$ is small with respect to $(U_i)_{i=1}^M$ for all $k \ge k_0$.
+
+\begin{theorem}[Torsion obstruction in finite dimension]\label{thm:no-finite-action}
+Let $E$ be an integrally acyclic space with a continuous action of a group $\Gamma$, and let $n \in \N$. Suppose that for every subgroup $H \le \Gamma$ and every sequence of singular chains $z_j \in C_j(E; \Z)$ ($j \in \N$), there exists a labelled sheet cover $\mathcal{C} = (U_i, a_i)_{i=1}^M$ of $E$ for $H$ of order at most $n + 1$ such that $\bigcup_{i=1}^M U_i$ contains $\sigma(\Delta^j)$ for every $0 \le j \le n + 1$ and every $\sigma \in \supp(z_j)$. Then $\Gamma$ is torsion-free.
+\end{theorem}
+
+\begin{proof}
+Suppose towards a contradiction that $\Gamma$ contains a nonidentity element $a$ of finite order. Let $H = \langle a \rangle \le \Gamma$, a nontrivial finite cyclic group of order $m > 1$ with generator $g = a$. Pick a basepoint $x \in E$. We inductively construct chains $z_j \in C_j(E; \Z)$ ($j \in \N$) satisfying $z_0 = e_{c_x^0}$ (where $c_x^0 : \Delta^0 \to E$ is the constant $0$-simplex at $x$) and $\partial_j z_{j+1} = D_j z_j$ for all $j \in \N$. Because $E$ is path-connected, pick a path $\gamma : \I \to E$ from $x$ to $g \cdot x$; viewing $\gamma$ as a singular $1$-simplex $z_1$ gives $\partial_0 z_1 = e_{c_{g \cdot x}^0} - e_{c_x^0} = (g - 1) z_0 = D_0 z_0$. Given $z_0, \dots, z_j$ ($j \ge 1$) with $\partial_{j-1} z_j = D_{j-1} z_{j-1}$, we compute
+\[
+  \partial_{j-1}(D_j z_j) \;=\; D_j(\partial_{j-1} z_j) \;=\; D_j D_{j-1} z_{j-1} \;=\; 0.
+\]
+Since $H_j(E; \Z) = 0$, there exists $z_{j+1} \in C_{j+1}(E; \Z)$ with $\partial_j z_{j+1} = D_j z_j$.
+
+By hypothesis, choose a labelled sheet cover $\mathcal{C} = (U_i, a_i)_{i=1}^M$ of $E$ for $H$ of order at most $n + 1$ covering all simplex images in $z_0, \dots, z_{n+1}$. Applying the Lebesgue number lemma to each of the finitely many degrees $0 \le j \le n + 1$, choose a single integer $k \in \N$ large enough that $\tilde{z}_j = \sd_j^k(z_j)$ is small with respect to $\mathcal{C}$ for every $0 \le j \le n + 1$. Because $\sd^k$ fixes $0$-chains and commutes with $\partial$ and $D_j$, we retain $\tilde{z}_0 = e_{c_x^0}$ and $\partial_j \tilde{z}_{j+1} = D_j \tilde{z}_j$ for all $j \in \N$.
+
+Set $w_j = T_j(\tilde{z}_j) \in \Z[H]$ for $0 \le j \le n + 1$. Then $w_0 = T_0(e_{c_x^0}) = e_{c(c_x^0)}$, $w_{n+1} = 0$ by \cref{prop:comparison}(iii), and for every $0 \le j \le n$, \cref{prop:comparison}(i)--(ii) give
+\[
+  D_j(w_{j+1}) \;=\; D_j\bigl(T_{j+1}(\tilde{z}_{j+1})\bigr)
+  \;=\; T_j(\partial_j \tilde{z}_{j+1})
+  \;=\; T_j(D_j \tilde{z}_j)
+  \;=\; D_j(w_j).
+\]
+This contradicts \cref{lem:normalised-fillings}(iv).
+\end{proof}
+
+\begin{corollary}\label{cor:no-finite-deck}
+Let $p : E \to X$ be a map admitting local $\Gamma$-labels for a continuous action of $\Gamma$ on an integrally acyclic space $E$ (in particular, let $p : E \to X$ be a quotient covering map for a free, properly discontinuous action of $\Gamma$ on $E$). If $\dimle{X}{n}$ and $\cl{\sigma(\Delta^j)}$ is compact for every singular simplex $\sigma : \Delta^j \to X$, then $\Gamma$ is torsion-free.
+\end{corollary}
+
+\begin{proof}
+Given any subgroup $H \le \Gamma$ and chains $z_j \in C_j(E; \Z)$, the finite union
+\[
+  K \;=\; \bigcup_{j=0}^{n+1} \bigcup_{\sigma \in \supp(z_j)} \cl{(p \circ \sigma)(\Delta^j)}
+\]
+is compact and closed in $X$. By \cref{lem:sheets-of-refinements}(i)--(ii), there is a labelled sheet cover $\mathcal{C}$ of $E$ for $H$ of order at most $n + 1$ covering $p^{-1}(K)$, and hence covering every $\sigma(\Delta^j)$ for $0 \le j \le n + 1$ and $\sigma \in \supp(z_j)$. \Cref{thm:no-finite-action} now shows that $\Gamma$ is torsion-free.
+\end{proof}
+
+Crucially, when the order bound is $2$ (corresponding to $n = 1$), the periodic witness sequence is needed only up to degree $2$, so acyclicity drops all the way down to vanishing first homology!
+
+\begin{theorem}[Order-two torsion obstruction without higher acyclicity]\label{thm:no-finite-action-dim1}
+Let $E$ be a nonempty path-connected space with $H_1(E; \Z) = 0$ and a continuous action of a group $\Gamma$. Suppose that for every subgroup $H \le \Gamma$ and every sequence of singular chains $z_j \in C_j(E; \Z)$ ($j \in \N$), there exists a labelled sheet cover $\mathcal{C} = (U_i, a_i)_{i=1}^M$ of $E$ for $H$ of order at most $2$ such that $\bigcup_{i=1}^M U_i$ contains $\sigma(\Delta^j)$ for every $0 \le j \le 2$ and every $\sigma \in \supp(z_j)$. Then $\Gamma$ is torsion-free.
+\end{theorem}
+
+\begin{proof}
+Suppose $a \in \Gamma$ is a nonidentity element of finite order, and set $H = \langle a \rangle$ with generator $g = a$ and order $m > 1$. Pick $x \in E$, put $z_0 = e_{c_x^0}$, and choose a path $z_1 \in C_1(E; \Z)$ from $x$ to $g \cdot x$, so $\partial_0 z_1 = (g - 1) z_0 = D_0 z_0$. Then $\partial_0(D_1 z_1) = D_1(\partial_0 z_1) = D_1 D_0 z_0 = 0$. Since $H_1(E; \Z) = 0$, there exists $z_2 \in C_2(E; \Z)$ with $\partial_1 z_2 = D_1 z_1$. Put $z_j = 0$ for $j \ge 3$.
+
+Choose a labelled sheet cover $\mathcal{C}$ of order at most $2$ covering all simplex images of $z_0, z_1, z_2$, and choose a common subdivision $\tilde{z}_j = \sd_j^k(z_j)$ small with respect to $\mathcal{C}$ for $0 \le j \le 2$. Setting $w_j = T_j(\tilde{z}_j)$ for $j \in \{0, 1, 2\}$, we have $w_0 = e_{c(c_x^0)}$, $w_2 = 0$ by \cref{prop:comparison}(iii) (with $N = 1$), and $D_j(w_{j+1}) = D_j(w_j)$ for $j \in \{0, 1\}$ by \cref{prop:comparison}(i)--(ii), contradicting \cref{lem:normalised-fillings}(iv).
+\end{proof}
+
+\section{Refined Path Components and Finite-Dimensional Aspherical Spaces}\label{sec:refined}
+
+To apply \cref{thm:no-finite-action,thm:no-finite-action-dim1} to fundamental groups without assuming local path connectedness, we pass to a finer locally path connected topology on each path component while keeping the covering dimension and local labels in the original space $X$.
+
+\subsection*{The refined path-component topology}
+Fix a space $X$ and a point $x \in X$. Let $Y_x$ denote the path component of $x$ in $X$, equipped with the topology in which a subset $S \subseteq Y_x$ is open if and only if for every $a \in S$ there exists an open set $U \subseteq X$ with $a \in U$ such that the path component of $a$ in $U$ is contained in $S$. Let $\iota : Y_x \to X$ denote the set-theoretic inclusion.
+
+\begin{proposition}\label{prop:refined-layer}
+Let $X$ be a topological space and $x \in X$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The sets defined above form a topology on $Y_x$, the inclusion $\iota : Y_x \to X$ is continuous, and $Y_x$ is path-connected and locally path connected.
+  \item For every locally path connected space $Z$ and every map $f : Z \to Y_x$, $f$ is continuous if and only if $\iota \circ f : Z \to X$ is continuous.
+  \item The induced homomorphism $\iota_* : \pi_1(Y_x, x) \to \pi_1(X, x)$ is an isomorphism. If $X$ is aspherical, then $Y_x$ is aspherical.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), $Y_x$ is clearly open (take $U = X$), and unions of open sets are open immediately from the definition. If $S_1, S_2 \subseteq Y_x$ are open and $a \in S_1 \cap S_2$, choose open sets $U_1, U_2 \subseteq X$ containing $a$ whose path components of $a$ lie in $S_1, S_2$, respectively; then the path component of $a$ in $U_1 \cap U_2$ lies in $S_1 \cap S_2$. Thus this defines a topology on $Y_x$, and $\iota^{-1}(U)$ is open in $Y_x$ for every open $U \subseteq X$ (the path component of $a$ in $U$ is contained in $U$), so $\iota$ is continuous.
+
+For~(ii), necessity follows from continuity of $\iota$. Conversely, suppose $\iota \circ f : Z \to X$ is continuous, let $S \subseteq Y_x$ be open, and let $z \in f^{-1}(S)$. Choose an open $U \subseteq X$ with $\iota(f(z)) \in U$ whose path component of $\iota(f(z))$ lies in $S$. Because $Z$ is locally path connected, the path component $W$ of $z$ in $(\iota \circ f)^{-1}(U)$ is an open neighbourhood of $z$ in $Z$. For every $w \in W$, the image of a path in $W$ from $z$ to $w$ joins $\iota(f(z))$ to $\iota(f(w))$ inside $U$, so $f(w) \in S$. Thus $W \subseteq f^{-1}(S)$, proving $f$ continuous.
+
+Returning to~(i), because $\I$ is locally path connected, every path in $X$ starting at $x$ lifts continuously to $Y_x$ by~(ii), so $Y_x$ is path-connected. For any open $U \subseteq X$ and $a \in Y_x \cap U$, the path component $P(U, a)$ of $a$ in $U$ is open in $Y_x$ (if $b \in P(U, a)$, then $P(U, b) = P(U, a)$) and path-connected in $Y_x$ (paths in $U$ lift continuously to $Y_x$ by~(ii)). Since every open $S \subseteq Y_x$ containing $a$ contains $P(U, a)$ for some open $U \ni a$, $Y_x$ is locally path connected.
+
+For~(iii), both $\I$ and $\I \times \I$ (and more generally all cubes $\I^k$ and $\I \times \I^k$) are locally path connected. By~(ii), loops in $X$ based at $x$ biject with loops in $Y_x$ based at $x$, and endpoint-fixed homotopies between them lift continuously to $Y_x$ (their images lie in the path component of $x$ because $\I \times \I$ is path-connected). Hence $\iota_* : \pi_1(Y_x, x) \to \pi_1(X, x)$ is bijective. The same lifting argument for maps $(\I^n, \bd \I^n) \to (Y_x, a)$ and homotopies $\I \times \I^n \to X$ relative to $\bd \I^n$ shows that asphericity of $X$ implies asphericity of $Y_x$.
+\end{proof}
+
+\subsection*{Universal path covers and local labels over the ambient space}
+Assume now that $X$ has local control of parallel paths (\cref{def:local-paths}(i)). Fix $x \in X$ and $y \in Y_x$. Pulling back the open neighbourhoods $U \subseteq X$ along $\iota$ and lifting homotopies via \cref{prop:refined-layer}(ii) shows that $Y_x$ also has local control of parallel paths.
+
+Because $Y_x$ is path-connected, locally path connected, and has local control of parallel paths, its universal path cover $\tilde{p} : E \to Y_x$ is constructed in the standard way: elements of $E$ are pairs $(z, [\alpha])$ where $z \in Y_x$ and $[\alpha]$ is the endpoint-fixed homotopy class of a path $\alpha : \I \to Y_x$ from $y$ to $z$, with projection $\tilde{p}(z, [\alpha]) = z$, and basic open neighbourhoods of $(z, [\alpha])$ are given by
+\[
+  B(V, (z, [\alpha])) \;=\; \bigl\{(w, [\alpha * \beta]) : w \in V,\; \beta : \I \to V \text{ a path from } z \text{ to } w\bigr\}
+\]
+for open neighbourhoods $V \subseteq Y_x$ of $z$. The fundamental group $\Gamma = \pi_1(Y_x, y)$ (with $[p] \cdot [q] = [p * q]$) acts continuously, freely, and properly discontinuously on the left on $E$ by prepending loops: $[\gamma] \cdot (z, [\alpha]) = (z, [\gamma * \alpha])$, making $\tilde{p} : E \to Y_x$ a quotient covering map with $E$ simply connected. In particular, $H_1(E; \Z) = 0$ by the Hurewicz theorem; moreover, if $X$ is aspherical, then $Y_x$ is aspherical by \cref{prop:refined-layer}(iii), the covering map $\tilde{p}$ induces isomorphisms on $\pi_k$ for all $k \ge 2$, so $E$ is simply connected and aspherical, and therefore integrally acyclic (for a self-contained proof requiring no local assumptions on $E$, see~\cite{TBE-J-00094}).
+
+\begin{lemma}\label{lem:pathcover-labels}
+Suppose $X$ has local control of parallel paths, fix $x \in X$ and $y \in Y_x$, and let $\tilde{p} : E \to Y_x$ be the universal path cover with deck group $\Gamma = \pi_1(Y_x, y)$. Then the composite projection $p = \iota \circ \tilde{p} : E \to X$ admits local $\Gamma$-labels.
+\end{lemma}
+
+\begin{proof}
+Clearly $p$ is continuous and $\Gamma$-invariant. Fix $z_0 \in X$, and choose an open neighbourhood $U \subseteq X$ of $z_0$ such that any two paths in $U$ with the same endpoints are homotopic in $X$ relative to endpoints. Put $V = \iota^{-1}(U)$, an open subset of $Y_x$; by \cref{prop:refined-layer}(ii), any two paths in $V$ with the same endpoints are homotopic in $Y_x$ relative to endpoints.
+
+For each path component $C$ of $V$, pick a point $r_C \in C$ and a path $\eta_C : \I \to Y_x$ from $r_C$ to $y$. For each $z \in V$ lying in component $C$, choose a path $\theta_z : \I \to V$ from $z$ to $r_C$ and set $R_z = [\theta_z * \eta_C]$, a homotopy class of paths in $Y_x$ from $z$ to $y$. (For $z \notin V$, choose any homotopy class $R_z$ from $z$ to $y$.) For any path $\beta : \I \to V$ from $a$ to $b$, the endpoints $a$ and $b$ lie in the same path component $C$ of $V$, and the two paths $\beta * \theta_b$ and $\theta_a$ from $a$ to $r_C$ both lie in $V$, hence are homotopic in $Y_x$; consequently,
+\[
+  [\beta] * R_b \;=\; [\beta * \theta_b * \eta_C] \;=\; [\theta_a * \eta_C] \;=\; R_a.
+\]
+
+Now define $c : E \to \Gamma$ by $c(z, [\alpha]) = [\alpha] * R_z$. For any $[\gamma] \in \Gamma$ and $(z, [\alpha]) \in E$,
+\[
+  c\bigl([\gamma] \cdot (z, [\alpha])\bigr)
+  \;=\; [\gamma * \alpha] * R_z
+  \;=\; [\gamma] \cdot \bigl([\alpha] * R_z\bigr)
+  \;=\; [\gamma] \cdot c(z, [\alpha]),
+\]
+so $c$ is $\Gamma$-equivariant. Moreover, for any $e = (z, [\alpha]) \in p^{-1}(U) = \tilde{p}^{-1}(V)$, the open neighbourhood $B(V, e)$ of $e$ in $E$ consists of points $(w, [\alpha * \beta])$ with $\beta$ a path in $V$ from $z$ to $w$, and for every such point we have
+\[
+  c(w, [\alpha * \beta])
+  \;=\; [\alpha] * [\beta] * R_w
+  \;=\; [\alpha] * R_z
+  \;=\; c(e).
+\]
+Thus $c$ is locally constant on $p^{-1}(U)$, witnessing local $\Gamma$-labels for $p$.
+\end{proof}
+
+Combining \cref{prop:refined-layer,lem:pathcover-labels,lem:sheets-of-refinements} with \cref{thm:no-finite-action,thm:no-finite-action-dim1} immediately yields our main finite-dimensional and order-two torsion-freeness criteria.
+
+\begin{theorem}\label{thm:torsionfree-paths}
+Let $X$ be a topological space with local control of parallel paths.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $X$ is finite-dimensional, aspherical, and every singular simplex $\sigma : \Delta^j \to X$ has compact closure $\cl{\sigma(\Delta^j)}$, then $X$ has torsion-free fundamental group.
+  \item If every compact subset $K \subseteq X$ admits bounded open refinements of order at most $2$---in particular, if $\dimle{X}{1}$ and every singular simplex $\sigma : \Delta^j \to X$ has compact closure $\cl{\sigma(\Delta^j)}$---then $X$ has torsion-free fundamental group (with no asphericity assumption).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $x \in X$; by \cref{prop:refined-layer}(iii), it suffices to show that $\Gamma = \pi_1(Y_x, x)$ is torsion-free. Let $\tilde{p} : E \to Y_x$ be the universal path cover and $p = \iota \circ \tilde{p} : E \to X$. By \cref{lem:pathcover-labels}, $p$ admits local $\Gamma$-labels.
+
+For~(i), choose $n \in \N$ with $\dimle{X}{n}$. As noted above, $E$ is simply connected and aspherical, hence integrally acyclic. By \cref{cor:no-finite-deck}, $\Gamma$ is torsion-free.
+
+For~(ii), $E$ is simply connected, so $E$ is path-connected with $H_1(E; \Z) = 0$. Given $H \le \Gamma$ and chains $z_j \in C_j(E; \Z)$, the union $K = \bigcup_{j=0}^2 \bigcup_{\sigma \in \supp(z_j)} (p \circ \sigma)(\Delta^j)$ is compact in $X$. By hypothesis, $K$ admits bounded open refinements of order at most $2$ (which holds in particular if $\dimle{X}{1}$ and simplex images have compact closures, by \cref{lem:sheets-of-refinements}(i) applied to the closed compact union of those closures). By \cref{lem:sheets-of-refinements}(ii), $E$ admits a labelled sheet cover of order at most $2$ covering $p^{-1}(K)$, so \cref{thm:no-finite-action-dim1} shows that $\Gamma$ is torsion-free.
+\end{proof}
+
+\begin{corollary}\label{cor:compact-closures}
+Every singular simplex in $X$ has compact image closure whenever $X$ is $R_1$, weak Hausdorff, or locally relatively compact. Consequently, in any of these three classes, every space with local control of parallel paths that is either finite-dimensional and aspherical, or of covering dimension at most one, has torsion-free fundamental group.
+\end{corollary}
+
+\begin{proof}
+Let $\sigma : \Delta^j \to X$ be continuous; its image $K = \sigma(\Delta^j)$ is compact.
+\begin{itemize}
+  \item If $X$ is $R_1$, let $(U_\alpha)$ be an open cover of $\cl{K}$. Because $K$ is compact, finitely many sets $U_{\alpha_1}, \dots, U_{\alpha_r}$ cover $K$; let $U = \bigcup_{t=1}^r U_{\alpha_t}$. We claim $\cl{K} \subseteq U$. Indeed, suppose $y \in \cl{K} \setminus U$. For every $z \in K$, we have $z \in U$ and $y \notin U$, so $z \notin \cl{\{y\}}$ and therefore $\cl{\{y\}} \neq \cl{\{z\}}$. By $R_1$, $y$ and $z$ have disjoint open neighbourhoods $V_z \ni y$ and $W_z \ni z$. Finitely many $W_{z_1}, \dots, W_{z_s}$ cover $K$, and $\bigcap_{i=1}^s V_{z_i}$ is an open neighbourhood of $y$ disjoint from $K$, contradicting $y \in \cl{K}$. Thus $\cl{K} \subseteq U$, so $\cl{K}$ is compact.
+  \item If $X$ is weak Hausdorff, since $\Delta^j$ is compact Hausdorff, $K = \sigma(\Delta^j)$ is already closed, so $\cl{K} = K$ is compact.
+  \item If $X$ is locally relatively compact, cover $K$ by finitely many open sets $U_1, \dots, U_r$ with compact closures; then $\cl{K} \subseteq \bigcup_{t=1}^r \cl{U_t}$ is a closed subset of a compact set, hence compact.
+\end{itemize}
+The second sentence follows immediately from \cref{thm:torsionfree-paths}.
+\end{proof}
+
+\subsection*{Finite exceptional sets and based-loop extensions}
+In non-$R_1$ spaces, compact simplex closures can still be established via closed specialisations, and in fact finitely many exceptional points lacking closed specialisations can be absorbed by raising the sheet-cover order bound by a constant. We first prove the sequential compactness lemma underlying both extensions.
+
+\begin{proposition}\label{prop:seq-compact-closure}
+Suppose $X$ separates closed points from closed discrete sets. Let $T$ be a compact sequential space, let $f : T \to X$ be continuous, and assume that every point of $\cl{f(T)}$ specialises to a closed point of $X$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item any selection $r : T \to X$ with $\{r(t)\}$ closed and $f(t) \spec r(t)$ for all $t \in T$ is continuous; and
+  \item $\cl{f(T)}$ is compact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), because $T$ is sequential, it suffices to show that $r(u_n) \to r(t)$ whenever $(u_n)_{n \in \N}$ converges to $t$ in $T$. Let $V \subseteq X$ be an open neighbourhood of $r(t)$, and set $D = \{r(u_n) : n \in \N\} \setminus V \subseteq \cl{f(T)}$. We claim that $D$ is closed and discrete, i.e., no point $x \in X$ is an accumulation point of $D$.
+
+Suppose towards a contradiction that $x \in X$ is an accumulation point of $D$. Then $x \in \cl{D} \subseteq \cl{f(T)}$, so $x \spec y$ for some closed point $y \in X$. If $y = r(t)$, then $x \in V$ (since $x \spec r(t) \in V$), contradicting that the neighbourhood $V$ of $x$ is disjoint from $D$. Hence $y \neq r(t)$. Separating the closed point $y$ from the closed discrete singleton $\{r(t)\}$ gives disjoint open sets $U \ni y$ and $W \ni r(t)$. Because $f(t) \spec r(t) \in W$ and $f(u_n) \to f(t)$, there exists $k \in \N$ such that $f(u_n) \in W$ for all $n \ge k$. Let $B = \bigcup_{n < k} (\{r(u_n)\} \setminus \{x\})$, which is a finite union of closed sets and misses $x$. Then $U \setminus B$ is an open neighbourhood of $x$ (since $x \spec y \in U$). Because $x$ is an accumulation point of $D$, there exists $n \in \N$ such that $r(u_n) \in (U \setminus B) \cap (D \setminus \{x\})$. Since $r(u_n) \notin B$ and $r(u_n) \neq x$, we must have $n \ge k$, so $f(u_n) \in W$. Yet $f(u_n) \spec r(u_n) \in U$ forces $f(u_n) \in U$, contradicting $U \cap W = \varnothing$.
+
+Thus $D$ is closed and discrete, and $r(t) \notin D$. Separating $\{r(t)\}$ from $D$ yields disjoint open sets $U_0 \ni r(t)$ and $W_0 \supseteq D$. Since $f(t) \spec r(t) \in U_0$, we have $f(u_n) \in U_0$ for all sufficiently large $n$. For every such $n$, $r(u_n) \notin D$ (otherwise $f(u_n) \spec r(u_n) \in W_0$ would put $f(u_n) \in W_0$), hence $r(u_n) \in V$. This proves~(i).
+
+For~(ii), choose a selection $r : T \to X$ as in~(i). By~(i) and compactness of $T$, the image $r(T)$ is compact. We claim that every $x \in \cl{f(T)}$ specialises to some point of $r(T)$. Pick a closed point $y$ with $x \spec y$. If $y \notin r(T)$, then for each $t \in T$ we have $y \neq r(t)$, so we may choose disjoint open sets $U_t \ni y$ and $V_t \ni r(t)$. By compactness of $r(T)$, finitely many $V_{t_1}, \dots, V_{t_s}$ cover $r(T)$; putting $U = \bigcap_{i=1}^s U_{t_i}$ and $V = \bigcup_{i=1}^s V_{t_i}$ yields disjoint open sets with $y \in U$ and $r(T) \subseteq V$. Since $x \spec y \in U$, $U$ is an open neighbourhood of $x \in \cl{f(T)}$, so $f(t) \in U$ for some $t \in T$. Yet $f(t) \spec r(t) \in V$ gives $f(t) \in V$, a contradiction. Thus $y \in r(T)$.
+
+Now let $(O_\alpha)$ be any open cover of $\cl{f(T)}$. Since $r(T) \subseteq \cl{f(T)}$ is compact, finitely many $O_{\alpha_1}, \dots, O_{\alpha_m}$ cover $r(T)$. For any $x \in \cl{f(T)}$, choosing $y \in r(T)$ with $x \spec y$ gives $y \in O_{\alpha_i}$ for some $i$, whence $x \in O_{\alpha_i}$. Therefore $\cl{f(T)}$ is compact.
+\end{proof}
+
+\begin{theorem}[Finite exceptional sets]\label{thm:exceptions}
+Suppose $X$ is finite-dimensional and aspherical, has local control of parallel paths, and separates closed points from closed discrete sets. Let $B \subseteq X$ be a finite set such that every $x \in X$ specialises either to a closed point or to a point of $B$. Then $X$ has torsion-free fundamental group.
+\end{theorem}
+
+\begin{proof}
+Let $\dimle{X}{d}$. Fix $x \in X$, form the refined path component $Y_x$ and its universal path cover $\tilde{p} : E \to Y_x$, and set $p = \iota \circ \tilde{p} : E \to X$ and $\Gamma = \pi_1(Y_x, x)$. As before, $E$ is integrally acyclic and $p$ admits local $\Gamma$-labels (\cref{lem:pathcover-labels}).
+
+We first prove by induction on $\card{B}$ that for any subgroup $H \le \Gamma$, any closed set $F \subseteq X$ such that every $a \in F$ specialises to a closed point or a point of $B$, any sequence of chains $(z_j)$ on $E$, and any degree bound $N \in \N$, there exists a labelled sheet cover $\mathcal{C}$ of $E$ for $H$ of order at most $d + \card{B} + 1$ covering $p^{-1}(F) \cap \sigma(\Delta^j)$ for every $0 \le j \le N$ and $\sigma \in \supp(z_j)$.
+
+For $B = \varnothing$, every point of $F$ specialises to a closed point. For each $0 \le j \le N$ and $\sigma \in \supp(z_j)$, the preimage $T_\sigma = (p \circ \sigma)^{-1}(F)$ is a closed subset of the compact metrizable simplex $\Delta^j$, hence compact and sequential. Applying \cref{prop:seq-compact-closure}(ii) to the restriction $(p \circ \sigma)|_{T_\sigma}$ shows that $\cl{(p \circ \sigma)(\Delta^j) \cap F}$ is compact (and contained in $F$). Taking the finite union $K$ of these compact closures over $0 \le j \le N$ and $\sigma \in \supp(z_j)$ gives a compact closed subset of $X$, and \cref{lem:sheets-of-refinements} yields a labelled sheet cover of order at most $d + 1$ covering $p^{-1}(K)$.
+
+For the inductive step, replace $B$ by $B \cup \{b\}$ with $b \notin B$. Using local $\Gamma$-labels at $b$ and a coset selector $q : \Gamma \to H$ as in the proof of \cref{lem:sheets-of-refinements}(ii), pick an open neighbourhood $V \subseteq X$ of $b$ and a map $a_0 : E \to H$ that is $H$-equivariant and locally constant on $p^{-1}(V)$. Consider the closed set $F' = F \setminus V$. For every $a \in F'$, a specialisation $y$ of $a$ cannot equal $b$ (otherwise $a \spec b \in V$ would put $a \in V$), so $y$ is closed or lies in $B$. By the inductive hypothesis applied to $B$ and $F'$, there is a labelled sheet cover $\mathcal{C}' = (U_i, a_i)_{i=1}^M$ of order at most $d + \card{B} + 1$ covering $p^{-1}(F')$ on all simplices of $z_0, \dots, z_N$. Adjoining $(p^{-1}(V), a_0)$ to $\mathcal{C}'$ raises the order at every point by at most $1$ (to at most $d + \card{B} + 2$) and covers all of $p^{-1}(F)$ on those simplices.
+
+Applying this claim with $F = X$ and $N = d + \card{B} + 1$ gives a uniform order bound $d + \card{B} + 1$ independent of the chains $(z_j)$. \Cref{thm:no-finite-action} therefore implies that $\Gamma$ is torsion-free.
+\end{proof}
+
+When every point specialises to a closed point ($B = \varnothing$), we can replace local control of parallel paths by the weaker based-loop semilocal simple connectivity condition without assuming local path connectedness.
+
+\begin{theorem}[Based loops under separated closed specialisations]\label{thm:based-loops}
+Suppose $X$ is semilocally simply connected (\cref{def:local-paths}(ii)), separates closed points from closed discrete sets, and every point of $X$ specialises to a closed point. If either
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ is finite-dimensional and aspherical, or
+  \item $\dimle{X}{1}$,
+\end{enumerate}
+then $X$ has torsion-free fundamental group.
+\end{theorem}
+
+\begin{proof}
+Fix $x \in X$ and consider the refined path component $Y_x$ with inclusion $\iota : Y_x \to X$. We first verify that $Y_x$ is semilocally simply connected: for any $y \in Y_x$, choose a neighbourhood $S \subseteq X$ of $\iota(y)$ in which loops based at $\iota(y)$ are nullhomotopic in $X$; then $\iota^{-1}(S)$ is a neighbourhood of $y$ in $Y_x$ with the same property by \cref{prop:refined-layer}(ii). Since $Y_x$ is locally path connected (\cref{prop:refined-layer}(i)), \cref{lem:local-paths-implications}(iii) shows that $Y_x$ has local control of parallel paths. Consequently, its universal path cover $\tilde{p} : E \to Y_x$ is a quotient covering map with deck group $\Gamma = \pi_1(Y_x, x)$ and therefore admits local $\Gamma$-labels over $Y_x$.
+
+We next claim that if $\dimle{X}{n}$ and $K \subseteq Y_x$ is compact with $\cl{\iota(K)}$ compact in $X$, then $K$ admits bounded open refinements of order at most $n + 1$ in $Y_x$. Let $(W_a)_{a \in Y_x}$ be an open neighbourhood assignment in $Y_x$. Fix $z \in X$ and choose a closed point $p \in X$ with $z \spec p$. We first produce $a_z \in Y_x$ such that every $b \in Y_x$ with $\iota(b) \spec p$ belongs to $W_{a_z}$:
+\begin{itemize}
+  \item If $p$ lies in the path component of $x$, take $a_z = p \in Y_x$. Because $W_{a_z}$ is open in $Y_x$, there is an open set $U \subseteq X$ with $p \in U$ whose path component of $p$ lies in $W_{a_z}$. For any $b \in Y_x$ with $\iota(b) \spec p$, we have $\iota(b) \in U$, and the map $\gamma : \I \to U$ sending $[0, 1)$ to $\iota(b)$ and $1$ to $p$ is continuous (any open subset of $U$ containing $p$ also contains $\iota(b)$, so its preimage is $\I$; otherwise its preimage is $[0, 1)$ or $\varnothing$). Thus $\iota(b)$ and $p$ lie in the same path component of $U$, giving $b \in W_{a_z}$.
+  \item If $p$ does not lie in the path component of $x$, the same two-point path shows that no $b \in Y_x$ satisfies $\iota(b) \spec p$, so $a_z = x$ works vacuously.
+\end{itemize}
+Now let $D_z = \iota(K \setminus W_{a_z})$, which is compact in $X$. For every $b \in K \setminus W_{a_z}$, choose a closed point $q_b$ with $\iota(b) \spec q_b$. Then $q_b \neq p$ (otherwise $\iota(b) \spec p$, forcing $b \in W_{a_z}$), so separating $\{p\}$ from $\{q_b\}$ yields disjoint open sets $U_b \ni p$ and $O_b \ni q_b$; since $\iota(b) \spec q_b$, we have $\iota(b) \in O_b$. Covering the compact set $D_z$ by finitely many $O_{b_1}, \dots, O_{b_r}$ and setting $V_z = \bigcap_{i=1}^r U_{b_i}$ gives an open neighbourhood $V_z$ of $p$ (hence of $z$, as $z \spec p$) disjoint from $D_z$. Thus for every $b \in K$, $\iota(b) \in V_z$ implies $b \in W_{a_z}$.
+
+Applying \cref{lem:sheets-of-refinements}(i) in $X$ to the compact closed set $\cl{\iota(K)}$ and the assignment $(V_z)_{z \in X}$ produces open sets $T_1, \dots, T_m \subseteq X$ and points $z_1, \dots, z_m \in X$ with $T_i \subseteq V_{z_i}$, $\cl{\iota(K)} \subseteq \bigcup_{i=1}^m T_i$, and $\card{\{i : u \in T_i\}} \le n + 1$ for every $u \in X$. The open sets $\tilde{T}_i = \iota^{-1}(T_i) \cap W_{a_{z_i}}$ in $Y_x$ satisfy $\tilde{T}_i \subseteq W_{a_{z_i}}$, cover $K$, and have order at most $n + 1$ everywhere in $Y_x$, proving the claim.
+
+Finally, for any subgroup $H \le \Gamma$ and chains $z_j \in C_j(E; \Z)$, put $K = \bigcup_{j=0}^{n+1} \bigcup_{\sigma \in \supp(z_j)} (\tilde{p} \circ \sigma)(\Delta^j) \subseteq Y_x$, which is compact. Each composite $\iota \circ \tilde{p} \circ \sigma : \Delta^j \to X$ has compact image closure by \cref{prop:seq-compact-closure}(ii), so $\cl{\iota(K)}$ is contained in a finite union of compact closed sets and is therefore compact. The claim above together with \cref{lem:sheets-of-refinements}(ii) yields a labelled sheet cover of $E$ for $H$ of order at most $n + 1$ covering $z_0, \dots, z_{n+1}$. Applying \cref{thm:no-finite-action} in case~(i) (with $n$ a dimension bound for $X$) and \cref{thm:no-finite-action-dim1} in case~(ii) (with $n = 1$) shows that $\Gamma$ is torsion-free.
+\end{proof}
+
+\section{Adherence Cores and Double Shrinkings in Dimension at Most One}\label{sec:dim1}
+
+In \cref{sec:refined}, turning $\dimle{X}{n}$ into bounded open refinements over a compact support $K$ relied on $\cl{K}$ being compact so that $X \setminus \cl{K}$ could serve as a single auxiliary open set in \cref{lem:sheets-of-refinements}(i). We now show that when $\dimle{X}{1}$, compact closures are not needed at all: two successive order-two shrinkings around an \emph{adherence core} produce bounded open refinements of order at most $2$ over any compact set $K$ in both $R_0$ spaces and spaces where closed countably compact sets are compact.
+
+\subsection*{The adherence core and the double-shrinking theorem}
+Let $(I, \le)$ be a join-semilattice with a least element $\bot$ (so every finite subset of $I$ has a least upper bound; our main application takes $I$ to be the set of finite subsets of $X$ ordered by inclusion). A family $\mathcal{D} = (D_i)_{i \in I}$ of subsets of $X$ is \emph{antitone} (or \emph{downward directed}) if $D_j \subseteq D_i$ whenever $i \le j$.
+
+\begin{definition}\label{def:core}
+For any family $\mathcal{D} = (D_i)_{i \in I}$ of subsets of a topological space $X$, its \emph{adherence core} is the closed subset
+\[
+  \Core(\mathcal{D}) \;=\; \bigcap_{i \in I} \bigcap_{\substack{V \subseteq X\text{ open} \\ D_i \subseteq V}} \cl{V}.
+\]
+\end{definition}
+
+Note immediately that if $F \subseteq X$ is compact and $\mathcal{D} = (D_i)_{i \in I}$ is an antitone family of closed sets with $\bigcap_{i \in I} D_i = \varnothing$, then $F$ misses some $D_i$: covering $F$ by the open complements $(X \setminus D_i)_{i \in I}$ gives a finite subcover indexed by $s \subseteq I$, and taking $i = \bigsqcup s$ yields $F \cap D_i = \varnothing$.
+
+\begin{lemma}[Avoiding the core]\label{lem:avoid-core}
+Let $\mathcal{D} = (D_i)_{i \in I}$ be an antitone family of subsets of $X$ indexed by a join-semilattice $I$ with least element. Let $F \subseteq X$ be compact with $F \cap \Core(\mathcal{D}) = \varnothing$, and let $B \subseteq X$ be open with $D_m \subseteq B$ for some $m \in I$. Then there exist $n \in I$ with $m \le n$ and an open set $E \subseteq X$ such that $D_n \subseteq E \subseteq B$ and $E \cap F = \varnothing$.
+\end{lemma}
+
+\begin{proof}
+For each $x \in F$, since $x \notin \Core(\mathcal{D})$, there exist $k_x \in I$ and an open set $V_x \subseteq X$ such that $D_{k_x} \subseteq V_x$ and $x \notin \cl{V_x}$. The open sets $X \setminus \cl{V_x}$ ($x \in F$) cover the compact set $F$, so finitely many, say for $x_1, \dots, x_r \in F$, already cover $F$. Put
+\[
+  n \;=\; m \sqcup k_{x_1} \sqcup \dots \sqcup k_{x_r}
+  \qquad\text{and}\qquad
+  E \;=\; B \cap \bigcap_{t=1}^{r} V_{x_t}.
+\]
+Then $E$ is open, $E \subseteq B$, $D_n \subseteq D_m \cap \bigcap_{t=1}^r D_{k_{x_t}} \subseteq E$, and for any $x \in F$ we have $x \notin \cl{V_{x_t}} \supseteq V_{x_t}$ for some $t$, so $E \cap F = \varnothing$.
+\end{proof}
+
+\begin{theorem}[Double-shrinking lemma]\label{thm:double-shrinking}
+Let $X$ be a space with $\dimle{X}{1}$ and let $K \subseteq X$ be compact. Suppose that for every antitone family $\mathcal{D} = (D_F)$ of closed subsets of $X$, indexed by the finite subsets $F \subseteq X$ under inclusion, with $\bigcap_F D_F = \varnothing$, there exists a finite set $M \subseteq X$ such that $\cl{K \cap \Core(\mathcal{D})} \cap D_M = \varnothing$. Then $K$ admits bounded open refinements of order at most $2$.
+\end{theorem}
+
+\begin{proof}
+Let $(U_x)_{x \in X}$ be an open neighbourhood assignment in $X$. For each finite subset $S \subseteq X$, define the closed set $D_S = X \setminus \bigcup_{x \in S} U_x$. Then $\mathcal{D} = (D_S)$ is antitone and $\bigcap_S D_S = \varnothing$ (as $x \notin D_{\{x\}}$).
+
+Observe that for any finite set $S \subseteq X$ and any open set $A \subseteq X$ with $D_S \subseteq A$, the finite indexed family $(A_i)_{i \in \{0\} \sqcup S}$ with $A_0 = A$ and $A_x = U_x$ ($x \in S$) is an open cover of $X$. By $\dimle{X}{1}$, it admits an open shrinking $(T_0, (T_x)_{x \in S})$ (indexed by $\{0\} \sqcup S$) of order at most $2$; note that $D_S \subseteq T_0$ because every $T_x \subseteq U_x$ ($x \in S$) is disjoint from $D_S$.
+
+By hypothesis, choose a finite $M \subseteq X$ such that $\cl{K \cap \Core(\mathcal{D})} \cap D_M = \varnothing$, i.e., $D_M \subseteq X \setminus \cl{K \cap \Core(\mathcal{D})}$. Applying the observation above to $S = M$ and $A = X \setminus \cl{K \cap \Core(\mathcal{D})}$ yields an indexed open cover $(W_0, (W_y)_{y \in M})$ of $X$ of order at most $2$ such that $W_y \subseteq U_y$ ($y \in M$), $D_M \subseteq W_0$, and $W_0 \cap \cl{K \cap \Core(\mathcal{D})} = \varnothing$.
+
+Put $L = K \setminus \bigcup_{y \in M} W_y$. As the intersection of the compact set $K$ with a closed set, $L$ is compact; moreover, $L \cap \Core(\mathcal{D}) = \varnothing$ because every point of $K \cap \Core(\mathcal{D})$ lies outside $W_0$ and therefore in some $W_y$ ($y \in M$). Applying \cref{lem:avoid-core} to $L$, $B = W_0$, and $D_M \subseteq W_0$ yields a finite set $N \supseteq M$ and an open set $E \subseteq X$ with $D_N \subseteq E \subseteq W_0$ and $E \cap L = \varnothing$.
+
+Now apply the observation above a second time to $S = N$ and $A = E$ to obtain an indexed open cover $(V_0, (V_x)_{x \in N})$ of $X$ of order at most $2$ with $V_x \subseteq U_x$ ($x \in N$) and $V_0 \subseteq E \subseteq W_0$. Consider the finite indexed family of open sets
+\[
+  \mathcal{T} \;=\; \bigl((V_x)_{x \in N},\; (V_0 \cap W_y)_{y \in M}\bigr)
+\]
+indexed by the disjoint union $N \sqcup M$. Each member refines $(U_z)_{z \in X}$ since $V_x \subseteq U_x$ and $V_0 \cap W_y \subseteq W_y \subseteq U_y$. To see that $\mathcal{T}$ covers $K$, take $z \in K$: if $z \in V_x$ for some $x \in N$ we are done; otherwise $z \in V_0 \subseteq E$, so $z \notin L$ (as $E \cap L = \varnothing$), meaning $z \in W_y$ for some $y \in M$ and hence $z \in V_0 \cap W_y$.
+
+Finally, we verify that $\mathcal{T}$ has order at most $2$ at every $z \in X$. If $z \notin V_0$, then $z$ belongs to no set $V_0 \cap W_y$, and belongs to at most $2$ sets $V_x$ ($x \in N$). If $z \in V_0$, then because $(V_0, (V_x)_{x \in N})$ has order at most $2$ and $z \in V_0$, at most one $x \in N$ satisfies $z \in V_x$; simultaneously, $z \in V_0 \subseteq W_0$, and because $(W_0, (W_y)_{y \in M})$ has order at most $2$, at most one $y \in M$ satisfies $z \in W_y$. Hence $z$ belongs to at most $1 + 1 = 2$ members of $\mathcal{T}$.
+\end{proof}
+
+\subsection*{Triple-intersection expansion, contact, and \texorpdfstring{$R_0$}{R0} spaces}
+The next two lemmas extract the full geometric power of $\dimle{X}{1}$ on arbitrary non-Hausdorff spaces.
+
+\begin{lemma}[Triple-intersection expansion]\label{lem:expand-three}
+Let $X$ be a space with $\dimle{X}{1}$, and let $A, B, C \subseteq X$ be three pairwise disjoint closed sets. Then there exist open sets $U, V, W \subseteq X$ such that $A \subseteq U$, $B \subseteq V$, $C \subseteq W$, and $U \cap V \cap W = \varnothing$.
+\end{lemma}
+
+\begin{proof}
+Because $A, B, C$ are pairwise disjoint and closed, the three open sets $O_1 = X \setminus (B \cup C)$, $O_2 = X \setminus (A \cup C)$, and $O_3 = X \setminus (A \cup B)$ cover $X$. By $\dimle{X}{1}$, they admit an open shrinking $(U, V, W)$ of order at most $2$, so $U \cap V \cap W = \varnothing$. For any $x \in A$, we have $x \notin O_2$ and $x \notin O_3$, hence $x \notin V$ and $x \notin W$, forcing $x \in U$. Thus $A \subseteq U$, and symmetrically $B \subseteq V$ and $C \subseteq W$.
+\end{proof}
+
+\begin{lemma}[Contact with the adherence core]\label{lem:contact}
+Let $X$ have $\dimle{X}{1}$, and let $\mathcal{D} = (D_i)_{i \in I}$ be an antitone family of closed sets indexed by a join-semilattice $I$ such that for every $x \in X$ there exists $i \in I$ with $\cl{\{x\}} \cap D_i = \varnothing$. Let $H \subseteq \Core(\mathcal{D})$ be compact. Then for every $z \in \cl{H}$, there exists $x \in H$ such that $\cl{\{x\}} \cap \cl{\{z\}} \neq \varnothing$.
+\end{lemma}
+
+\begin{proof}
+Suppose towards a contradiction that $\cl{\{x\}} \cap \cl{\{z\}} = \varnothing$ for every $x \in H$. Choose $j \in I$ with $\cl{\{z\}} \cap D_j = \varnothing$. For each $x \in H$, choose $i_x \in I$ with $\cl{\{x\}} \cap D_{i_x} = \varnothing$ and put $k_x = i_x \sqcup j$. Then $\cl{\{x\}}$, $\cl{\{z\}}$, and $D_{k_x}$ are three pairwise disjoint closed sets. By \cref{lem:expand-three}, there exist open sets $U_x \supseteq \cl{\{x\}}$, $V_x \supseteq \cl{\{z\}}$, and $W_x \supseteq D_{k_x}$ with $U_x \cap V_x \cap W_x = \varnothing$.
+
+Because $x \in U_x$ for each $x \in H$ and $H$ is compact, finitely many sets $U_{x_1}, \dots, U_{x_r}$ cover $H$. Then $V = \bigcap_{t=1}^r V_{x_t}$ is an open neighbourhood of $z$. Since $z \in \cl{H}$, there exists $y \in H \cap V$. Pick $t$ with $y \in U_{x_t}$; then $y \in U_{x_t} \cap V_{x_t}$. On the other hand, $y \in H \subseteq \Core(\mathcal{D})$ and $W_{x_t}$ is an open set containing $D_{k_{x_t}}$, so $y \in \cl{W_{x_t}}$. Consequently, the open neighbourhood $U_{x_t} \cap V_{x_t}$ of $y$ must intersect $W_{x_t}$, contradicting $U_{x_t} \cap V_{x_t} \cap W_{x_t} = \varnothing$.
+\end{proof}
+
+In an $R_0$ space, the contact lemma immediately forces $\cl{K \cap \Core(\mathcal{D})}$ to stay disjoint from whichever $D_i$ misses $K \cap \Core(\mathcal{D})$, giving order-two refinements and torsion-free fundamental groups with no compactness assumptions at all!
+
+\begin{theorem}[$R_0$ spaces of dimension at most one]\label{thm:r0-dim1}
+Let $X$ be an $R_0$ space with $\dimle{X}{1}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every compact subset $K \subseteq X$ admits bounded open refinements of order at most $2$.
+  \item If $X$ has local control of parallel paths (in particular, if $X$ is weakly locally simply connected, semilocally contractible, or locally path connected and semilocally simply connected), then $X$ has torsion-free fundamental group.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), we verify the hypothesis of \cref{thm:double-shrinking}. Let $\mathcal{D} = (D_F)$ be an antitone family of closed sets indexed by finite subsets of $X$ with $\bigcap_F D_F = \varnothing$. First, for every $x \in X$, choose $F$ with $x \notin D_F$; then $\cl{\{x\}} \cap D_F = \varnothing$, because if $y \in \cl{\{x\}} \cap D_F$, then $x \spec y$, so $y \spec x$ by the $R_0$ axiom, forcing $x \in \cl{\{y\}} \subseteq D_F$.
+
+Put $H = K \cap \Core(\mathcal{D})$. Since $\Core(\mathcal{D})$ is closed, $H$ is compact, so there exists a finite set $M \subseteq X$ with $H \cap D_M = \varnothing$. We claim that $\cl{H} \cap D_M = \varnothing$. Indeed, suppose $z \in \cl{H} \cap D_M$. By \cref{lem:contact}, there exist $x \in H$ and $y \in \cl{\{x\}} \cap \cl{\{z\}}$. Then $z \spec y$ implies $y \in D_M$ (as $D_M$ is closed), and $x \spec y$ gives $y \spec x$ by $R_0$, whence $x \in \cl{\{y\}} \subseteq D_M$, contradicting $H \cap D_M = \varnothing$. Therefore $\cl{K \cap \Core(\mathcal{D})} \cap D_M = \varnothing$, and \cref{thm:double-shrinking} yields~(i).
+
+Part~(ii) follows directly from~(i), \cref{thm:torsionfree-paths}(ii), and \cref{lem:local-paths-implications}.
+\end{proof}
+
+\subsection*{Countable compactness of the core closure without \texorpdfstring{$R_0$}{R0}}
+Remarkably, even without the $R_0$ axiom, the closure of any compact subset of $\Core(\mathcal{D})$ is always countably compact as long as singletons have compact closures.
+
+\begin{theorem}[Countable compactness of the adherence-core closure]\label{thm:core-cc}
+Let $X$ be a space with $\dimle{X}{1}$ in which $\cl{\{x\}}$ is compact for every $x \in X$. Let $\mathcal{D} = (D_i)_{i \in I}$ be an antitone family of closed subsets of $X$, indexed by a join-semilattice $I$ with least element, such that $\bigcap_{i \in I} D_i = \varnothing$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every compact set $H \subseteq \Core(\mathcal{D})$, its closure $\cl{H}$ is countably compact.
+  \item If every closed countably compact subset of $X$ is compact, then for every compact set $K \subseteq X$ there exists $i \in I$ with $\cl{K \cap \Core(\mathcal{D})} \cap D_i = \varnothing$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(ii) follows immediately from~(i): $H = K \cap \Core(\mathcal{D})$ is compact (as $\Core(\mathcal{D})$ is closed), so $\cl{H}$ is closed and countably compact by~(i), hence compact by hypothesis, and therefore disjoint from some $D_i$.
+
+We prove~(i) by contradiction in four steps. Note first that for every $x \in X$, compactness of $\cl{\{x\}}$ gives some $i \in I$ with $\cl{\{x\}} \cap D_i = \varnothing$. Suppose $\cl{H}$ is not countably compact, and choose a sequence $(z_n)_{n \in \N}$ in $\cl{H}$ having no cluster point in $\cl{H}$. Because $\cl{H}$ is closed, $(z_n)$ has no cluster point in $X$ either. Define $F_n = \cl{\{z_k : k \ge n\}}$ ($n \in \N$); then $(F_n)$ is a decreasing sequence of closed sets with $\bigcap_{n \in \N} F_n = \varnothing$ (any point in $\bigcap_n F_n$ would be a cluster point of $(z_n)$).
+
+\emph{Step 1: Pairwise disjoint closed contact sets.}
+For each $n \in \N$, compactness of $\cl{\{z_n\}}$ yields an index $b(n) \in \N$ with $\cl{\{z_n\}} \cap F_{b(n)} = \varnothing$. Define a strictly increasing sequence $f : \N \to \N$ recursively by $f(0) = 0$ and $f(n+1) = \max(f(n) + 1, b(f(n)))$. For each $n \in \N$, apply \cref{lem:contact} to $z_{f(n)} \in \cl{H}$ to pick $c_n \in H$ such that the closed set
+\[
+  A_n \;=\; \cl{\{c_n\}} \cap \cl{\{z_{f(n)}\}}
+\]
+is nonempty. Since $z_{f(n)} \in F_{f(n)} \subseteq F_n$, we have $A_n \subseteq F_{f(n)} \subseteq F_n$. Moreover, for $i < j$ we have $b(f(i)) \le f(i+1) \le f(j)$, so $A_j \subseteq F_{f(j)} \subseteq F_{b(f(i))}$ is disjoint from $\cl{\{z_{f(i)}\}} \supseteq A_i$. Hence the closed sets $(A_n)_{n \in \N}$ are pairwise disjoint.
+
+We also observe that for every subset $S \subseteq \N$, the union $A(S) = \bigcup_{n \in S} A_n$ is closed: for any $x \in \cl{A(S)}$, pick $m \in \N$ with $x \notin F_m$. Then $A(S) \subseteq \bigl(\bigcup_{n \in S,\, n < m} A_n\bigr) \cup F_m$, and the right-hand side is closed; since $x \notin F_m$, we get $x \in A_n$ for some $n \in S$ with $n < m$.
+
+\emph{Step 2: $\mathcal{D}$-smallness.}
+For $c \in \Core(\mathcal{D})$, call an open set $V \subseteq X$ \emph{$\mathcal{D}$-small at $c$} if there do not exist $i \in I$, an open neighbourhood $U \ni c$, and an open set $W \supseteq D_i$ such that $U \cap W \subseteq V$. We claim that if $V_1, V_2, V_3 \subseteq X$ are open sets with $V_1 \cap V_2 \cap V_3 = \varnothing$, then at least one $V_r$ is $\mathcal{D}$-small at $c$. Otherwise, for each $r \in \{1, 2, 3\}$ there exist $i_r \in I$, an open $U_r \ni c$, and an open $W_r \supseteq D_{i_r}$ with $U_r \cap W_r \subseteq V_r$. Put $i = i_1 \sqcup i_2 \sqcup i_3$, $U = U_1 \cap U_2 \cap U_3$, and $W = W_1 \cap W_2 \cap W_3$. Then $c \in U$, $D_i \subseteq W$, and $W$ is open, so $c \in \Core(\mathcal{D}) \subseteq \cl{W}$. Hence there exists $y \in U \cap W \subseteq V_1 \cap V_2 \cap V_3$, a contradiction.
+
+\emph{Step 3: Thinning the sequence.}
+We inductively construct infinite sets $\N = S_0 \supseteq S_1 \supseteq \dots$, indices $n_k = \min S_k$ with $n_0 < n_1 < \dots$, and open sets $V_k \subseteq X$ such that $V_k$ is $\mathcal{D}$-small at $c_{n_k}$ and $A_j \subseteq V_k$ for all $j \in S_{k+1}$. Given an infinite set $S_k \subseteq \N$ with $n_k = \min S_k$, partition the infinite set $S_k \setminus \{n_k\}$ into three pairwise disjoint infinite subsets $P_1, P_2, P_3$. By Step~1, the three unions $A(P_1)$, $A(P_2)$, $A(P_3)$ are pairwise disjoint closed sets. By \cref{lem:expand-three}, choose open sets $O_1 \supseteq A(P_1)$, $O_2 \supseteq A(P_2)$, and $O_3 \supseteq A(P_3)$ with $O_1 \cap O_2 \cap O_3 = \varnothing$. By Step~2, some $O_r$ is $\mathcal{D}$-small at $c_{n_k} \in H \subseteq \Core(\mathcal{D})$; set $S_{k+1} = P_r$ and $V_k = O_r$.
+
+Relabelling the thinned subsequence by $d_k = c_{n_k}$, $\tilde{A}_k = A_{n_k}$, and noting that $n_k \ge k$ (since $n_0 < n_1 < \dots$), we obtain $d_k \in H$, nonempty closed sets $\tilde{A}_k \subseteq \cl{\{d_k\}} \cap F_{n_k} \subseteq \cl{\{d_k\}} \cap F_k$, and open sets $V_k$ that are $\mathcal{D}$-small at $d_k$ such that $\tilde{A}_k \subseteq V_j$ whenever $j < k$.
+
+\emph{Step 4: Excluding a cluster point.}
+Since $H$ is compact (hence countably compact), the sequence $(d_k)_{k \in \N}$ has a cluster point $x \in H$. Because $\cl{\{x\}}$ is compact, there exist $l \in \N$ with $\cl{\{x\}} \cap F_l = \varnothing$ and $i \in I$ with $\cl{\{x\}} \cap D_i = \varnothing$. Similarly, for each $k \in \N$, compactness of $\cl{\{d_k\}}$ supplies an index $e_k \in I$ with $\cl{\{d_k\}} \cap D_{e_k} = \varnothing$. Define for each $k \in \N$ the open set
+\[
+  W_k \;=\; (X \setminus D_{e_k}) \cap \bigcap_{j < k} V_j.
+\]
+Since $\tilde{A}_k \subseteq \cl{\{d_k\}} \subseteq X \setminus D_{e_k}$ and $\tilde{A}_k \subseteq V_j$ for all $j < k$, we have $\tilde{A}_k \subseteq W_k$ for every $k \in \N$.
+
+Consider the three closed sets
+\[
+  \cl{\{x\}}, \qquad B \;=\; \bigcup_{k \ge l} \tilde{A}_k, \qquad C \;=\; D_i \setminus \bigcup_{k \in \N} W_k.
+\]
+Here $B$ is closed by Step~1 and satisfies $B \subseteq F_l$, so $\cl{\{x\}} \cap B = \varnothing$; clearly $\cl{\{x\}} \cap C \subseteq \cl{\{x\}} \cap D_i = \varnothing$; and $B \cap C = \varnothing$ because $\tilde{A}_k \subseteq W_k$ for every $k$. Applying \cref{lem:expand-three} gives open sets $U \supseteq \cl{\{x\}}$, $O \supseteq B$, and $P \supseteq C$ with $U \cap O \cap P = \varnothing$.
+
+Because $x \in U$ is a cluster point of $(d_k)$, there exists $j \ge l$ with $d_j \in U$. Pick any $y \in \tilde{A}_j$; then $y \in B \subseteq O$, and since $y \in \tilde{A}_j \subseteq \cl{\{d_j\}}$, we have $d_j \spec y \in O$, forcing $d_j \in O$ as well. Put $N = i \sqcup \bigsqcup_{k \le j} e_k \in I$. We claim that $D_N \subseteq P \cup V_j$: take $u \in D_N$. If $u \notin \bigcup_{k \in \N} W_k$, then $u \in D_i \setminus \bigcup_k W_k = C \subseteq P$. If $u \in W_k$ for some $k \in \N$, then $u \notin D_{e_k}$; since $u \in D_N$, we cannot have $k \le j$ (which would give $D_N \subseteq D_{e_k}$), so $k > j$ and therefore $u \in W_k \subseteq V_j$.
+
+Finally, $U \cap O$ is an open neighbourhood of $d_j$, $P \cup V_j$ is an open set containing $D_N$, and
+\[
+  (U \cap O) \cap (P \cup V_j) \;\subseteq\; V_j
+\]
+because $U \cap O \cap P = \varnothing$. This contradicts the $\mathcal{D}$-smallness of $V_j$ at $d_j$, completing the proof.
+\end{proof}
+
+\begin{theorem}[Dimension one with compact closures of countably compact sets]\label{thm:dim1-cc}
+Let $X$ be a space with $\dimle{X}{1}$ in which every singleton closure $\cl{\{x\}}$ is compact and every closed countably compact subset is compact.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every compact subset $K \subseteq X$ admits bounded open refinements of order at most $2$.
+  \item If $X$ has local control of parallel paths, then $X$ has torsion-free fundamental group.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) combines \cref{thm:core-cc}(ii) with \cref{thm:double-shrinking}, and part~(ii) follows from~(i) and \cref{thm:torsionfree-paths}(ii).
+\end{proof}
+
+We now record three standard covering-property classes that automatically satisfy the compactness hypotheses of \cref{thm:dim1-cc}. Recall that:
+\begin{itemize}
+  \item $X$ is \emph{meta-Lindel\"of} if every open cover has a point-countable open refinement;
+  \item $X$ is \emph{countably metacompact} if every countable open cover has a point-finite open refinement (equivalently, for every decreasing sequence $(F_n)$ of closed sets with $\bigcap_n F_n = \varnothing$, there exist open sets $G_n \supseteq F_n$ with $\bigcap_n G_n = \varnothing$);
+  \item $X$ is \emph{submetacompact} (or \emph{$\theta$-refinable}) if for every open cover $\mathcal{U}$ there is a sequence $(\mathcal{V}_n)_{n \in \N}$ of open refinements of $\mathcal{U}$ such that for every $x \in X$ some $\mathcal{V}_n$ is finite at $x$; and
+  \item $X$ is a \emph{$D$-space} (in the sense of van Douwen~\cite{vanDouwenPfeffer1979}) if for every open neighbourhood assignment $(N_x)_{x \in X}$ there is a closed discrete subset $D \subseteq X$ with $\bigcup_{d \in D} N_d = X$.
+\end{itemize}
+
+\begin{lemma}\label{lem:compact-singleton-dim}
+If $\dimle{X}{n}$ and every point of $X$ specialises to a closed point, then $\cl{\{x\}}$ is compact for every $x \in X$.
+\end{lemma}
+
+\begin{proof}
+Fix $x \in X$ and let $C = \{p \in \cl{\{x\}} : \{p\} \text{ is closed}\}$. We first show that $C$ is finite (in fact $\card{C} \le n + 1$). Otherwise pick distinct points $p_1, \dots, p_{n+2} \in C$ and define open sets $U_i = X \setminus \{p_j : j \neq i\}$ for $1 \le i \le n + 2$. Then $\bigcup_{i=1}^{n+2} U_i = X$, so by $\dimle{X}{n}$ there is an open shrinking $(V_i)_{i=1}^{n+2}$ of order at most $n + 1$. For each $i$, $p_i$ belongs to no $U_j$ with $j \neq i$, hence $p_i \in V_i$; since $x \spec p_i$, this forces $x \in V_i$ for all $1 \le i \le n + 2$, contradicting the order bound at $x$.
+
+Now let $(O_\alpha)$ be any open cover of $\cl{\{x\}}$. For each of the finitely many points $p \in C$, pick an index $\alpha(p)$ with $p \in O_{\alpha(p)}$. For any $y \in \cl{\{x\}}$, choose a closed point $p$ with $y \spec p$; then $p \in \cl{\{y\}} \subseteq \cl{\{x\}}$, so $p \in C$ and hence $y \in O_{\alpha(p)}$. Thus the finite family $\{O_{\alpha(p)} : p \in C\}$ covers $\cl{\{x\}}$.
+\end{proof}
+
+\begin{corollary}\label{cor:dim1-covering-classes}
+Let $X$ have $\dimle{X}{1}$ and local control of parallel paths (in particular, weak local simple connectivity, semilocal contractibility, or local path connectedness plus semilocal simple connectivity). Then $X$ has torsion-free fundamental group whenever $X$ is:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item countably metacompact and meta-Lindel\"of;
+  \item submetacompact; or
+  \item a $D$-space.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:dim1-cc}(ii) and \cref{lem:local-paths-implications}, it suffices to verify in each case that every closed countably compact subset is compact and every singleton closure $\cl{\{x\}}$ is compact.
+
+First, we show that every closed countably compact subset $H \subseteq X$ is compact in all three cases. For~(i) and~(ii), let $\mathcal{U}$ be an open cover of $H$. Adjoining $X \setminus H$, choose a sequence $(\mathcal{V}_n)_{n \in \N}$ of open refinements of $\mathcal{U} \cup \{X \setminus H\}$ (taking a constant sequence in the meta-Lindel\"of case) such that every $x \in X$ lies in at most countably many members of some $\mathcal{V}_n$. For each $n \in \N$, put $H_n = \{x \in H : \mathcal{V}_n \text{ is countable at } x\}$. By Zorn's lemma, choose a maximal subset $A_n \subseteq H_n$ such that no single set $V \in \mathcal{V}_n$ contains two distinct points of $A_n$. Then $A_n$ is finite: otherwise, choosing a sequence of distinct points in $A_n$, countable compactness of $H$ yields a cluster point $z \in H$, and any $V \in \mathcal{V}_n$ containing $z$ would contain infinitely many points of $A_n$, a contradiction. Consequently, $\mathcal{F}_n = \{V \in \mathcal{V}_n : V \cap A_n \neq \varnothing\}$ is a countable family, and by maximality of $A_n$ it covers $H_n$ (any $x \in H_n \setminus \bigcup \mathcal{F}_n$ could be adjoined to $A_n$). Thus $\mathcal{F} = \bigcup_{n \in \N} \mathcal{F}_n$ is a countable subfamily covering $H = \bigcup_{n \in \N} H_n$. Picking one member of $\mathcal{U}$ containing each $V \in \mathcal{F}$ that meets $H$ produces a countable subcover of $\mathcal{U}$, which reduces to a finite subcover by countable compactness of $H$.
+
+For~(iii), if $X$ is a $D$-space, $H \subseteq X$ is closed and countably compact, and $\mathcal{U}$ is an open cover of $H$, define a neighbourhood assignment by picking $N_y \in \mathcal{U}$ containing $y$ for $y \in H$ and setting $N_y = X \setminus H$ for $y \notin H$. Choose a closed discrete set $D \subseteq X$ with $\bigcup_{d \in D} N_d = X$. Then $D \cap H$ is a closed discrete subset of the countably compact set $H$, hence finite (if $D \cap H$ contained a sequence of distinct points, any cluster point $z \in H$ would lie in the closed set $D$, yet an open neighbourhood $U$ of $z$ with $U \cap D = \{z\}$ meets the sequence at most once). Since $N_d \cap H = \varnothing$ for $d \notin H$, the finite family $\{N_d : d \in D \cap H\}$ covers $H$.
+
+Next, we verify that $\cl{\{x\}}$ is compact for every $x \in X$ in all three cases:
+\begin{itemize}
+  \item \emph{Case~(i):} Let $(U_k)_{k \in \N}$ be a countable open cover of $\cl{\{x\}}$. The closed sets $F_n = \cl{\{x\}} \setminus \bigcup_{k < n} U_k$ decrease to $\varnothing$. By countable metacompactness, choose open sets $G_n \supseteq F_n$ with $\bigcap_{n \in \N} G_n = \varnothing$, and pick $n \in \N$ with $x \notin G_n$. Then $F_n = \varnothing$ (if $y \in F_n \subseteq \cl{\{x\}}$, then $x \spec y \in G_n$ would force $x \in G_n$), so $U_0, \dots, U_{n-1}$ cover $\cl{\{x\}}$. Thus $\cl{\{x\}}$ is closed and countably compact, hence compact.
+  \item \emph{Case~(ii):} Let $\mathcal{U}$ be an open cover of $\cl{\{x\}}$. Adjoining $X \setminus \cl{\{x\}}$, choose an open refinement sequence $(\mathcal{V}_n)_{n \in \N}$ and pick $n$ such that $\mathcal{F} = \{V \in \mathcal{V}_n : x \in V\}$ is finite. For any $y \in \cl{\{x\}}$, pick $V \in \mathcal{V}_n$ with $y \in V$; since $x \spec y \in V$, we have $x \in V$, so $V \in \mathcal{F}$ and $V \not\subseteq X \setminus \cl{\{x\}}$. Choosing one $U \in \mathcal{U}$ containing each $V \in \mathcal{F}$ meeting $\cl{\{x\}}$ gives a finite subcover.
+  \item \emph{Case~(iii):} In a $D$-space, every $y \in X$ specialises to a closed point: define $N_z = X$ for $z \in \cl{\{y\}}$ and $N_z = X \setminus \cl{\{y\}}$ for $z \notin \cl{\{y\}}$, and choose a closed discrete set $D \subseteq X$ with $\bigcup_{d \in D} N_d = X$. Picking $d \in D$ with $y \in N_d$ forces $d \in \cl{\{y\}}$ (since $y \notin X \setminus \cl{\{y\}}$), and $\{d\}$ is closed in $X$ because $D$ is closed and discrete. By \cref{lem:compact-singleton-dim}, $\cl{\{x\}}$ is compact for every $x \in X$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Partial Lifts into Free Groups}\label{sec:lifts}
+
+The order-two bounded refinements established in \cref{thm:r0-dim1,thm:dim1-cc} yield an even stronger algebraic conclusion than torsion-freeness of fundamental groups: they lift every finite part of the multiplication table of $\pi_1(X, x)$ into a free group. For any group $G$, let $\Free{G}$ denote the free group on the underlying set of $G$, write $[g] \in \Free{G}$ for the free generator corresponding to $g \in G$, and let $\pi : \Free{G} \to G$ denote the canonical homomorphism with $\pi([g]) = g$.
+
+\begin{definition}\label{def:partial-lifts}
+A group $G$ admits \emph{finite partial lifts} if for every finite subset $S \subseteq G$, there exists a function $\ell : G \to \Free{G}$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\pi(\ell(g)) = g$ for every $g \in S$; and
+  \item $\ell(a b) = \ell(a)\, \ell(b)$ whenever $a, b, a b \in S$.
+\end{enumerate}
+\end{definition}
+
+We assemble the construction of finite partial lifts for $\pi_1(X, x)$ in three elementary lemmas.
+
+\begin{lemma}[Route-valued endpoint labels]\label{lem:routes}
+Let $X$ be a space with local control of parallel paths, fix $x \in X$, and set $G = \pi_1(X, x)$. There exist an open neighbourhood assignment $(W_z)_{z \in X}$, functions $g_z : X \to G$ ($z \in X$), and an assignment $p \mapsto v(p) \in G$ defined for all paths $p : \I \to X$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $v(p * q) = v(p)\, v(q)$ for composable paths $p, q$;
+  \item $v(p) = [p]$ for every loop $p$ based at $x$;
+  \item $v(p) = v(q)$ whenever $p \simeq q$ relative to endpoints; and
+  \item for every $z \in X$ and every path $p : \I \to W_z$ from $a$ to $b$, we have $v(p) = g_z(a)\, g_z(b)^{-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each point $a$ in the path component of $x$, pick a path $e_a : \I \to X$ from $x$ to $a$, choosing $e_x = c_x$ (the constant path at $x$). For any path $p : \I \to X$ from $a$ to $b$, define
+\[
+  v(p) \;=\;
+  \begin{cases}
+    [e_a * p * \bar{e}_b] & \text{if } a \text{ lies in the path component of } x, \\
+    1 & \text{otherwise}.
+  \end{cases}
+\]
+Properties~(i), (ii), and~(iii) are immediate from standard properties of path concatenation and homotopy relative to endpoints.
+
+For each $z \in X$, choose an open neighbourhood $W_z$ of $z$ in which any two paths with the same endpoints are homotopic in $X$. In each path component $C$ of $W_z$, pick a basepoint $r_C \in C$, and for each $a \in C$ pick a path $q_a : \I \to W_z$ from $a$ to $r_C$. Define $g_z : X \to G$ by $g_z(a) = v(q_a)$ for $a \in W_z$ and $g_z(a) = 1$ for $a \notin W_z$. Now let $p : \I \to W_z$ be any path from $a$ to $b$. Then $a$ and $b$ lie in the same path component $C$ of $W_z$, so $p * q_b$ and $q_a$ are paths in $W_z$ with common endpoints $a$ and $r_C$. Hence $p * q_b \simeq q_a$ in $X$, so $v(p)\, g_z(b) = v(p)\, v(q_b) = v(p * q_b) = v(q_a) = g_z(a)$, proving~(iv).
+\end{proof}
+
+\begin{lemma}[Free chart lifts on double overlaps]\label{lem:lift-charts}
+Let $U_1, \dots, U_m \subseteq X$ be sets with $\card{\{i : z \in U_i\}} \le 2$ for every $z \in X$, and let $g_1, \dots, g_m : X \to G$ be arbitrary maps into a group $G$. Then there exist maps $k_1, \dots, k_m : X \to \Free{G}$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\pi(k_i(z)) = g_i(z)$ for all $i \in \{1, \dots, m\}$ and all $z \in U_i$; and
+  \item whenever $a, b \in U_i \cap U_j$ satisfy $g_i(a)\, g_i(b)^{-1} = g_j(a)\, g_j(b)^{-1}$, we have $k_i(a)\, k_i(b)^{-1} = k_j(a)\, k_j(b)^{-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each $z \in X$, let $I(z) = \{i \in \{1, \dots, m\} : z \in U_i\}$, and define $\alpha(z) = \min I(z)$ if $I(z) \neq \varnothing$ (and $\alpha(z) = 1$ otherwise, when $m \ge 1$; if $m = 0$ the statement is vacuous). For each $i \in \{1, \dots, m\}$ and $z \in X$, define
+\[
+  k_i(z) \;=\; \bigl[g_{\alpha(z)}(z)\bigr] \cdot \bigl[g_{\alpha(z)}(z)^{-1}\, g_i(z)\bigr] \;\in\; \Free{G}.
+\]
+Clearly $\pi(k_i(z)) = g_{\alpha(z)}(z)\, g_{\alpha(z)}(z)^{-1}\, g_i(z) = g_i(z)$, proving~(i).
+
+For~(ii), let $a, b \in U_i \cap U_j$ satisfy $g_i(a)\, g_i(b)^{-1} = g_j(a)\, g_j(b)^{-1}$. If $i = j$ the assertion is trivial. Otherwise $i \neq j$, so the order bound $\card{I(z)} \le 2$ forces $I(a) = I(b) = \{i, j\}$, and hence $\alpha(a) = \alpha(b) = \min\{i, j\}$. Interchanging $i$ and $j$ if necessary, assume $i < j$, so $\alpha(a) = \alpha(b) = i$. From $g_i(a)\, g_i(b)^{-1} = g_j(a)\, g_j(b)^{-1}$ we obtain $g_i(a)^{-1}\, g_j(a) = g_i(b)^{-1}\, g_j(b)$; denote this common element of $G$ by $c$. Then
+\begin{align*}
+  k_j(a)\, k_j(b)^{-1}
+  &\;=\; \bigl[g_i(a)\bigr]\, [c]\, \bigl(\bigl[g_i(b)\bigr]\, [c]\bigr)^{-1}
+  \;=\; \bigl[g_i(a)\bigr]\, [c]\, [c]^{-1}\, \bigl[g_i(b)\bigr]^{-1} \\
+  &\;=\; \bigl[g_i(a)\bigr]\, \bigl[g_i(b)\bigr]^{-1}
+  \;=\; \bigl[g_i(a)\bigr]\, [1]\, \bigl(\bigl[g_i(b)\bigr]\, [1]\bigr)^{-1}
+  \;=\; k_i(a)\, k_i(b)^{-1}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Path developments and homotopy invariance]\label{lem:development}
+Let $U_1, \dots, U_m \subseteq X$ be open sets, let $\Gamma$ be a group, and let $k_1, \dots, k_m : X \to \Gamma$ be functions. Given a continuous map $p : \I \to \bigcup_{i=1}^m U_i$, say that a function $D : \I \to \Gamma$ \emph{develops $p$} if for every $i \in \{1, \dots, m\}$ and all $0 \le a \le b \le 1$ with $p([a, b]) \subseteq U_i$, we have
+\[
+  D(b) \;=\; D(a) \cdot k_i(p(a))\, k_i(p(b))^{-1}.
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textup{(Uniqueness.)} If $D, E : \I \to \Gamma$ both develop $p$ and $D(0) = E(0)$, then $D(1) = E(1)$.
+  \item \textup{(Existence.)} If for every $i, j$ and all $0 \le a \le b \le 1$ with $p([a, b]) \subseteq U_i \cap U_j$ we have $k_i(p(a))\, k_i(p(b))^{-1} = k_j(p(a))\, k_j(p(b))^{-1}$, then there exists $D : \I \to \Gamma$ developing $p$ with $D(0) = 1$.
+  \item \textup{(Homotopy invariance.)} Let $H : \I \times \I \to \bigcup_{i=1}^m U_i$ be continuous with $H(s, 0) = H(0, 0)$ and $H(s, 1) = H(0, 1)$ for all $s \in \I$. Suppose each row $t \mapsto H(s, t)$ admits a development $D_s$ with $D_s(0) = 1$, and each column $s \mapsto H(s, t)$ admits a development $V_t$. Then $D_0(1) = D_1(1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i) and~(ii), by compactness of $\I$ and the Lebesgue number lemma, choose a partition $0 = t_0 \le t_1 \le \dots \le t_r = 1$ such that each subinterval $[t_q, t_{q+1}]$ maps into some $U_{i_q}$. If $D$ and $E$ both develop $p$ with $D(0) = E(0)$, then by induction on $q$ we get $D(t_q) = E(t_q)$ for all $0 \le q \le r$, proving~(i).
+
+For~(ii), we construct inductively for $0 \le q \le r$ a function $D_q : \I \to \Gamma$ with $D_q(0) = 1$ satisfying the development identity on every subinterval $[a, b] \subseteq [0, t_q]$. For $q = 0$, take $D_0 \equiv 1$. Given $D_q$, define
+\[
+  D_{q+1}(t) \;=\;
+  \begin{cases}
+    D_q(t) & \text{if } t \le t_q, \\
+    D_q(t_q) \cdot k_{i_q}(p(t_q))\, k_{i_q}(p(t))^{-1} & \text{if } t \ge t_q.
+  \end{cases}
+\]
+Note both branches agree at $t = t_q$. To check the development identity for $D_{q+1}$ on an interval $[a, b] \subseteq [0, t_{q+1}]$ with $p([a, b]) \subseteq U_j$, consider the position of $t_q$:
+\begin{itemize}
+  \item If $b \le t_q$, this holds by the inductive hypothesis for $D_q$.
+  \item If $t_q \le a$, then $p([a, b]) \subseteq U_j \cap U_{i_q}$, so by overlap agreement,
+  \begin{align*}
+    D_{q+1}(a)\, k_j(p(a))\, k_j(p(b))^{-1}
+    &\;=\; D_q(t_q)\, k_{i_q}(p(t_q))\, k_{i_q}(p(a))^{-1}\, k_{i_q}(p(a))\, k_{i_q}(p(b))^{-1} \\
+    &\;=\; D_q(t_q)\, k_{i_q}(p(t_q))\, k_{i_q}(p(b))^{-1} \;=\; D_{q+1}(b).
+  \end{align*}
+  \item If $a \le t_q \le b$, then $p([a, t_q]) \subseteq U_j$ and $p([t_q, b]) \subseteq U_j \cap U_{i_q}$, so using the inductive hypothesis on $[a, t_q]$ and overlap agreement on $[t_q, b]$,
+  \begin{align*}
+    D_{q+1}(b)
+    &\;=\; D_q(t_q)\, k_{i_q}(p(t_q))\, k_{i_q}(p(b))^{-1} \\
+    &\;=\; D_q(a)\, k_j(p(a))\, k_j(p(t_q))^{-1}\, k_j(p(t_q))\, k_j(p(b))^{-1}
+    \;=\; D_{q+1}(a)\, k_j(p(a))\, k_j(p(b))^{-1}.
+  \end{align*}
+\end{itemize}
+Taking $D = D_r$ proves~(ii).
+
+For~(iii), by compactness of $\I \times \I$, choose a grid $0 = u_0 \le u_1 \le \dots \le u_N = 1$ such that every square $[u_n, u_{n+1}] \times [u_q, u_{q+1}]$ maps under $H$ into some $U_{i(n, q)}$. Because $s \mapsto H(s, 0)$ is constant, for every $a \le b$ we have $H([a, b] \times \{0\}) = \{H(0, 0)\} \subseteq U_i$ for some $i$, so $V_0(b) = V_0(a)\, k_i(H(0, 0))\, k_i(H(0, 0))^{-1} = V_0(a)$; similarly $V_1(b) = V_1(a)$.
+
+Fix $0 \le n < N$. We prove by induction on $q \in \{0, \dots, N\}$ that
+\[
+  D_{u_{n+1}}(u_q) \;=\; D_{u_n}(u_q)\, V_{u_q}(u_n)^{-1}\, V_{u_q}(u_{n+1}).
+\]
+For $q = 0$, both sides equal $1$ because $D_s(0) = 1$ and $V_0(u_{n+1}) = V_0(u_n)$. Assuming the identity for $q$, let $i = i(n, q)$ so that $H([u_n, u_{n+1}] \times [u_q, u_{q+1}]) \subseteq U_i$. Using the development equations along the four edges of this square,
+\begin{align*}
+  D_{u_{n+1}}(u_{q+1})
+  &\;=\; D_{u_{n+1}}(u_q)\, k_i(H(u_{n+1}, u_q))\, k_i(H(u_{n+1}, u_{q+1}))^{-1} \\
+  &\;=\; D_{u_n}(u_q)\, \bigl(V_{u_q}(u_n)^{-1} V_{u_q}(u_{n+1})\bigr)\, k_i(H(u_{n+1}, u_q))\, k_i(H(u_{n+1}, u_{q+1}))^{-1} \\
+  &\;=\; D_{u_n}(u_q)\, k_i(H(u_n, u_q))\, k_i(H(u_{n+1}, u_q))^{-1}\, k_i(H(u_{n+1}, u_q))\, k_i(H(u_{n+1}, u_{q+1}))^{-1} \\
+  &\;=\; \bigl(D_{u_n}(u_q)\, k_i(H(u_n, u_q))\, k_i(H(u_n, u_{q+1}))^{-1}\bigr)
+         \bigl(k_i(H(u_n, u_{q+1}))\, k_i(H(u_{n+1}, u_{q+1}))^{-1}\bigr) \\
+  &\;=\; D_{u_n}(u_{q+1})\, V_{u_{q+1}}(u_n)^{-1}\, V_{u_{q+1}}(u_{n+1}).
+\end{align*}
+Evaluating at $q = N$ (where $u_N = 1$ and $V_1(u_{n+1}) = V_1(u_n)$) yields $D_{u_{n+1}}(1) = D_{u_n}(1)$. Inducting on $n$ from $0$ to $N$ gives $D_1(1) = D_0(1)$.
+\end{proof}
+
+\begin{theorem}[Partial lifts from order-two refinements]\label{thm:partial-lifts}
+Suppose $X$ has local control of parallel paths and every compact subset of $X$ admits bounded open refinements of order at most $2$---in particular, suppose $\dimle{X}{1}$ and either $X$ is $R_0$, or every singleton closure is compact and every closed countably compact subset is compact (as in submetacompact spaces, countably metacompact meta-Lindel\"of spaces, and $D$-spaces). Then $\pi_1(X, x)$ admits finite partial lifts for every $x \in X$.
+\end{theorem}
+
+\begin{proof}
+Fix $x \in X$, put $G = \pi_1(X, x)$, and let $S \subseteq G$ be a finite subset. For each $a \in S$, choose a representative loop $p_a : \I \to X$ based at $x$ with $[p_a] = a$. For each pair $(a, b) \in S \times S$ with $ab \in S$, choose an endpoint-fixed homotopy $H_{a, b} : \I \times \I \to X$ from $p_a * p_b$ to $p_{ab}$. Let $K \subseteq X$ be the union of all images $p_a(\I)$ ($a \in S$) and $H_{a, b}(\I \times \I)$ ($a, b, ab \in S$); as a finite union of compact images, $K$ is compact.
+
+Let $(W_z)_{z \in X}$, $g_z : X \to G$, and $v$ be supplied by \cref{lem:routes}. By hypothesis (and \cref{thm:r0-dim1,thm:dim1-cc,cor:dim1-covering-classes} for the special cases), refine $(W_z)_{z \in X}$ over $K$ to finitely many open sets $U_1, \dots, U_m \subseteq X$ and points $r_1, \dots, r_m \in X$ such that $U_i \subseteq W_{r_i}$, $K \subseteq \bigcup_{i=1}^m U_i$, and $\card{\{i : z \in U_i\}} \le 2$ for every $z \in X$. Put $\tilde{g}_i = g_{r_i} : X \to G$, and apply \cref{lem:lift-charts} to obtain lifted chart maps $k_1, \dots, k_m : X \to \Free{G}$.
+
+For any continuous map $q : \I \to \bigcup_{i=1}^m U_i$, any $i, j$, and any $0 \le a \le b \le 1$ with $q([a, b]) \subseteq U_i \cap U_j$, \cref{lem:routes}(iv) applied to the subpath $q|_{[a, b]}$ gives $\tilde{g}_i(q(a))\, \tilde{g}_i(q(b))^{-1} = v(q|_{[a, b]}) = \tilde{g}_j(q(a))\, \tilde{g}_j(q(b))^{-1}$, so \cref{lem:lift-charts}(ii) gives $k_i(q(a))\, k_i(q(b))^{-1} = k_j(q(a))\, k_j(q(b))^{-1}$. Hence every continuous map into $\bigcup_{i=1}^m U_i$ satisfies the overlap hypothesis of \cref{lem:development}(ii).
+
+For each $a \in S$, choose a development $D_a : \I \to \Free{G}$ of $p_a$ with $D_a(0) = 1$, and define $\ell : G \to \Free{G}$ by $\ell(a) = D_a(1)$ for $a \in S$ and $\ell(a) = 1$ for $a \notin S$.
+
+To verify $\pi(\ell(a)) = a$ for $a \in S$, observe that both $t \mapsto \pi(D_a(t))$ and $t \mapsto v(p_a|_{[0, t]})$ develop $p_a$ with respect to the charts $(U_i, \tilde{g}_i)$ into $G$ (the first by \cref{lem:lift-charts}(i), the second by \cref{lem:routes}(i),(iv)), and both take the value $1$ at $t = 0$. By \cref{lem:development}(i), $\pi(D_a(1)) = v(p_a) = [p_a] = a$.
+
+To verify $\ell(ab) = \ell(a)\,\ell(b)$ whenever $a, b, ab \in S$, define $D : \I \to \Free{G}$ by $D(t) = D_a(2t)$ for $t \in [0, \tfrac{1}{2}]$ and $D(t) = D_a(1)\, D_b(2t - 1)$ for $t \in [\tfrac{1}{2}, 1]$. Since $D_b(0) = 1$, the two halves agree at $t = \tfrac{1}{2}$, and $D$ develops $p_a * p_b$ with $D(0) = 1$ and $D(1) = D_a(1)\, D_b(1)$ (for an interval $[u, w]$ straddling $\tfrac{1}{2}$ with $(p_a * p_b)([u, w]) \subseteq U_i$, combining the development equations on $[2u, 1]$ for $D_a$ and $[0, 2w - 1]$ for $D_b$ cancels $k_i(p_a(1))^{-1}\, k_i(p_b(0)) = 1$). Applying \cref{lem:development}(iii) to the homotopy $H_{a, b}$ (whose rows and columns all stay inside $K \subseteq \bigcup_{i=1}^m U_i$ and therefore admit developments) yields $\ell(a)\,\ell(b) = D(1) = D_{ab}(1) = \ell(ab)$.
+\end{proof}
+
+\begin{corollary}\label{cor:partial-lift-consequences}
+Let $G$ be a group admitting finite partial lifts (in particular, $G = \pi_1(X, x)$ for any space $X$ satisfying the hypotheses of \cref{thm:partial-lifts}). Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $G$ is torsion-free;
+  \item the abelianisation $G^{\ab} = G / [G, G]$ is torsion-free; and
+  \item if $G$ is finitely generated and perfect (for instance, if $\pi_1(X, x)$ is finitely generated and $H_1(X; \Z) = 0$), then $G$ is trivial.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For each finite subset $S \subseteq G$, fix a partial lift $\ell_S : G \to \Free{G}$ as in \cref{def:partial-lifts}. Notice that whenever $1 \in S$, we have $\ell_S(1) = \ell_S(1 \cdot 1) = \ell_S(1)^2$ and hence $\ell_S(1) = 1$; similarly, whenever $1, a, a^{-1} \in S$, we have $\ell_S(a)\, \ell_S(a^{-1}) = \ell_S(1) = 1$ and hence $\ell_S(a^{-1}) = \ell_S(a)^{-1}$.
+
+For~(i), suppose $g \in G$ and $n \ge 1$ satisfy $g^n = 1$. Put $S = \{1, g, g^2, \dots, g^n\}$. By induction on $j \in \{0, \dots, n\}$, we have $\ell_S(g^j) = \ell_S(g)^j$. Hence $\ell_S(g)^n = \ell_S(g^n) = \ell_S(1) = 1$ in the free group $\Free{G}$. Because free groups are torsion-free, $\ell_S(g) = 1$, and therefore $g = \pi(\ell_S(g)) = 1$.
+
+For~(ii), let $\phi : G \to G^{\ab}$ and $\psi : \Free{G} \to \Free{G}^{\ab}$ be the abelianisation maps, and let $\bar{\pi} : \Free{G}^{\ab} \to G^{\ab}$ be the homomorphism induced by $\pi$. Consider the set
+\[
+  P \;=\; \bigl\{a \in G : \text{there exists a finite } S_0 \subseteq G \text{ such that } \psi(\ell_S(a)) = 1 \text{ for all finite } S \supseteq S_0\bigr\}.
+\]
+The identities for $\ell_S(1)$, $\ell_S(a^{-1})$, and $\ell_S(ab)$ on sufficiently large finite sets $S$ show that $P$ is a subgroup of $G$. Moreover, for any $a, b \in G$, once $S$ contains $\{1, a, b, a^{-1}, b^{-1}, ab, aba^{-1}, aba^{-1}b^{-1}\}$ we have $\ell_S([a, b]) = [\ell_S(a), \ell_S(b)]$ and hence $\psi(\ell_S([a, b])) = 1$; thus $[G, G] \le P$. Now suppose $\phi(g)^k = 1$ for some $g \in G$ and $k \ge 1$. Then $g^k \in [G, G] \le P$. Choosing a finite set $S$ large enough to witness $g^k \in P$ and to contain $\{1, g, \dots, g^k\}$, we obtain $\psi(\ell_S(g))^k = \psi(\ell_S(g^k)) = 1$ in the free abelian group $\Free{G}^{\ab}$. Hence $\psi(\ell_S(g)) = 1$, and applying $\bar{\pi}$ yields $\phi(g) = \phi(\pi(\ell_S(g))) = \bar{\pi}(\psi(\ell_S(g))) = 1$.
+
+For~(iii), suppose $G$ is generated by a finite set $T \subseteq G$ and satisfies $G = [G, G]$. For each finite $S \subseteq G$, let $H_S = \langle \ell_S(T) \rangle \le \Free{G}$. By the same cofinality check on finite sets $S$, the set $Q = \{a \in G : \ell_S(a) \in H_S \text{ for all sufficiently large finite } S\}$ is a subgroup containing $T$, hence $Q = G$, and the set $R = \{a \in G : \ell_S(a) \in [H_S, H_S] \text{ for all sufficiently large finite } S\}$ is a subgroup containing every commutator $[a, b]$ ($a, b \in G$), hence $[G, G] \le R$. Since $G = [G, G]$ and $T$ is finite, there exists a single finite set $S \supseteq T$ such that $\ell_S(t) \in [H_S, H_S]$ and $\pi(\ell_S(t)) = t$ for every $t \in T$. Then $H_S = [H_S, H_S]$ is a perfect subgroup of the free group $\Free{G}$. By the Nielsen--Schreier theorem, $H_S$ is itself a free group; any nontrivial free group admits a nontrivial homomorphism to $\Z$ (sending every free generator to $1$), so it cannot be perfect. Therefore $H_S = \{1\}$, whence $t = \pi(\ell_S(t)) = 1$ for all $t \in T$, and $G = \{1\}$.
+\end{proof}
+
+\section{Open Questions}\label{sec:open}
+
+Our results naturally suggest three open questions concerning the sharpness of the dimension, separation, and local-path hypotheses.
+
+\begin{openproblem}\label{oq:r0-high-dim}
+Does every finite-dimensional aspherical $R_0$ space with local control of parallel paths have torsion-free fundamental group without assuming compact simplex closures? (In dimension at most one this is \cref{thm:r0-dim1}, and in arbitrary finite dimension under the stronger $R_1$ axiom this is \cref{cor:compact-closures}.)
+\end{openproblem}
+
+\begin{openproblem}\label{oq:based-loops-dim1}
+In \cref{thm:r0-dim1} ($R_0$ spaces of dimension at most one) and \cref{thm:dim1-cc} (spaces of dimension at most one with compact point closures in which closed countably compact sets are compact), can local control of parallel paths be weakened to based-loop semilocal simple connectivity (\cref{def:local-paths}(ii)) without assuming local path connectedness or separation of closed points?
+\end{openproblem}
+
+\begin{openproblem}\label{oq:dim1-no-sep}
+Does every topological space of covering dimension at most one with local control of parallel paths have torsion-free fundamental group with no separation or compactness hypotheses whatsoever?
+\end{openproblem}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

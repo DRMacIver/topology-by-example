@@ -1,0 +1,15 @@
+id: 2026-12-19-drmaciver-compact-closures
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+scope: all
+base_snapshot: 2026-12-19-0734-efd557876
+head_snapshot: 2026-12-19-0831-990fdaa49
+delta_bits_mature: 0.200224
+delta_bits_cooldown: 0.0
+points: 600
+commit: 990fdaa49
+notes: >-
+  Compact closures and Lindelöf cores in #1069 and #1071 account for
+  the full interval.

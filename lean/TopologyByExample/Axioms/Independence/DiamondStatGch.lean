@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.DiamondStat
-public import TopologyByExample.Cardinals.GchConsistency
+public import TopologyByExample.Cardinals.GchBaseConsistency
 
 /-!
 # Joint consistency of diamond for stationary systems with GCH

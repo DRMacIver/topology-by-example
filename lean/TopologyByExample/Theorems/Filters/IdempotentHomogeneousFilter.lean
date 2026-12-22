@@ -6,7 +6,6 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Order.Filter.Cofinite
-import Mathlib.Data.Nat.Pairing
 import Mathlib.SetTheory.Cardinal.SchroederBernstein
 
 /-!

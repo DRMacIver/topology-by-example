@@ -5,18 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.ScatteredZeroDimensional
-public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.DiamondScatteredProperties
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.TinyBundle020
 
 /-!
 # Counterexamples to Conjectures 3a and 3b under the diamond principle
@@ -157,7 +148,7 @@ theorem not_preconnectedSpace : ¬ PreconnectedSpace (SpaceTS h) := fun hpc ↦
 theorem not_pathPreconnectedSpace : ¬ PathPreconnectedSpace (SpaceTS h) := fun _ ↦
   not_preconnectedSpace h inferInstance
 
-theorem not_arcConnectedSpace : ¬ ArcConnectedSpace (SpaceTS h) := fun _ ↦
+theorem not_injectivelyPathConnectedSpace : ¬ InjectivelyPathConnectedSpace (SpaceTS h) := fun _ ↦
   not_pathPreconnectedSpace h inferInstance
 
 theorem not_biconnectedSpace : ¬ BiconnectedSpace (SpaceTS h) := fun _ ↦
@@ -181,7 +172,8 @@ theorem not_locallyConnectedSpace : ¬ LocallyConnectedSpace (SpaceTS h) := fun 
 theorem not_locallyPathConnectedSpace : ¬ LocallyPathConnectedSpace (SpaceTS h) := fun _ ↦
   not_locallyConnectedSpace h inferInstance
 
-theorem not_locallyArcConnectedSpace : ¬ LocallyArcConnectedSpace (SpaceTS h) := fun _ ↦
+theorem not_locallyInjectivelyPathConnectedSpace : ¬ LocallyInjectivelyPathConnectedSpace
+    (SpaceTS h) := fun _ ↦
   not_locallyPathConnectedSpace h inferInstance
 
 end SpaceTS
@@ -254,7 +246,8 @@ theorem not_preconnectedSpace : ¬ PreconnectedSpace (SpaceNotTS h) := fun hpc �
 theorem not_pathPreconnectedSpace : ¬ PathPreconnectedSpace (SpaceNotTS h) := fun _ ↦
   not_preconnectedSpace h inferInstance
 
-theorem not_arcConnectedSpace : ¬ ArcConnectedSpace (SpaceNotTS h) := fun _ ↦
+theorem not_injectivelyPathConnectedSpace : ¬ InjectivelyPathConnectedSpace (SpaceNotTS h)
+    := fun _ ↦
   not_pathPreconnectedSpace h inferInstance
 
 theorem not_biconnectedSpace : ¬ BiconnectedSpace (SpaceNotTS h) := fun _ ↦
@@ -278,7 +271,8 @@ theorem not_locallyConnectedSpace : ¬ LocallyConnectedSpace (SpaceNotTS h) := f
 theorem not_locallyPathConnectedSpace : ¬ LocallyPathConnectedSpace (SpaceNotTS h) := fun _ ↦
   not_locallyConnectedSpace h inferInstance
 
-theorem not_locallyArcConnectedSpace : ¬ LocallyArcConnectedSpace (SpaceNotTS h) := fun _ ↦
+theorem not_locallyInjectivelyPathConnectedSpace : ¬ LocallyInjectivelyPathConnectedSpace
+    (SpaceNotTS h) := fun _ ↦
   not_locallyPathConnectedSpace h inferInstance
 
 end SpaceNotTS

@@ -6,8 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.DowkerAlephTwo.Combinatorics
-public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
-public import TopologyByExample.Theorems.SeparationAndHomogeneity
+public import TopologyByExample.Theorems.SparseTwin024
+public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # A Dowker space of cardinality `ℵ₂` in ZFC

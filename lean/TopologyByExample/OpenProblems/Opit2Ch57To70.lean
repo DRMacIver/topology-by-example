@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Open Problems in Topology II, Chapters 57–61, 63–68, and 70
@@ -1729,7 +1728,8 @@ def LvivShchepinNormalFunctorHomeomorphismLifting : Prop :=
 /-- Multiplicative `τ`-normal functors as power functors [pearl-2007-open-problems-ii, Ch. 60,
 Question 5.7, p. 665; Type A (ZFC)]. Is every multiplicative `τ`-normal functor (preserving binary
 products) of minimal weight `τ > ℵ₀` naturally isomorphic to the power functor `X ↦ X^I` with
-`#I = τ`? -/
+`#I = τ`? The functor is considered on compact Hausdorff spaces only, so the isomorphism is
+required there. -/
 def LvivMultiplicativeTauNormalFunctorIsPower : Prop :=
   ∀ (τ : Cardinal.{0})
     (FObj : ∀ (X : Type) [TopologicalSpace X], Type)
@@ -1742,12 +1742,12 @@ def LvivMultiplicativeTauNormalFunctorIsPower : Prop :=
       CompactSpace X → T2Space X → CompactSpace Y → T2Space Y →
       Bijective (fun z : FObj (X × Y) => (FMap Prod.fst z, FMap Prod.snd z))) →
     ∃ (I : Type), #I = τ ∧
-      ∃ η : ∀ (X : Type) [TopologicalSpace X],
+      ∃ η : ∀ (X : Type) [TopologicalSpace X], CompactSpace X → T2Space X →
         @Homeomorph (FObj X) (I → X) (FTop X) inferInstance,
-        ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
-          CompactSpace X → T2Space X → CompactSpace Y → T2Space Y →
+        ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]
+          (hX : CompactSpace X) (hX' : T2Space X) (hY : CompactSpace Y) (hY' : T2Space Y),
           ∀ f : X → Y, Continuous f → ∀ (z : FObj X) (i : I),
-            η Y (FMap f z) i = f (η X z i)
+            η Y hY hY' (FMap f z) i = f (η X hX hX' z i)
 
 /-! ## Chapter 61: Bizerte–Sfax–Tunis Seminar -/
 

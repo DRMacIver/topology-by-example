@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.StationaryGraphTopology
-public import Mathlib.Data.Nat.Pairing
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The tail of a stationary graph

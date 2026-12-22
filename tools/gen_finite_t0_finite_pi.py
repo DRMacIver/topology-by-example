@@ -1,12 +1,7 @@
-"""Prove full finite T₀ rows with nonacyclic finite fundamental group components.
-
-Use --check to compare the generated modules and --study PATH to also check the
-selected representatives against a reducer snapshot up to order isomorphism.
-"""
+"""Finite T₀ finite pi data and checks."""
 
 from __future__ import annotations
 
-import argparse
 from dataclasses import replace
 import json
 from pathlib import Path
@@ -15,13 +10,12 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 import finite_t0_homology_certificates as hom  # noqa: E402
 import finite_t0_pi1_certificates as pi  # noqa: E402
-import gen_finite_t0_graphs as graphs  # noqa: E402
 import gen_finite_t0_reduced as reduced  # noqa: E402
 import gen_finite_t0_witnesses as projected  # noqa: E402
 from finite_poset_search import Order  # noqa: E402
 
 PREFIX = "ReducedFinitePi"
-DIRECTORY = graphs.CORES.parent
+
 
 # Full row → down masks. Each assignment is checked by Lean.
 ROWS: dict[int, Order] = {
@@ -699,176 +693,7 @@ def new_cores() -> list[Order]:
     return cores
 
 
-def header(imports: list[str], title: str, description: str) -> str:
-    return graphs.header(imports, title, description).replace("gen_finite_t0_graphs.py",
-                                                            "gen_finite_t0_finite_pi.py")
-
-
-def generate_cores(cores: list[Order]) -> str:
-    em = pi.gc.Emitter()
-    em.add(header(["FullPi1CertSphere", "FullAsphericalTorsionFinite", "FullHomologyCertValues"],
-                  "Nonacyclic components with finite fundamental group",
-                  """A path-connected aspherical finite T₀ space with finite fundamental group
-is simply connected and therefore acyclic. The integral chain certificates
-exclude this possibility for each of the following components."""))
-    em.add("""namespace TopologyByExample.FinitePoset.HomologyCert
-
-open Code
-
-set_option linter.longDeclaration false
-""")
-    for i, core in enumerate(cores):
-        cert, fc = hom.lean_fast_certificate(f"FinitePi{i}", core, f"Component {i}.")
-        assert not fc.homology()["acyclic"]
-        em.add(cert)
-    em.add("""end TopologyByExample.FinitePoset.HomologyCert
-
-namespace TopologyByExample.FinitePoset.Pi1Cert.Examples
-
-open TopologyByExample.GroupCert TopologyByExample.GroupCert.Examples
-
-theorem aspherical_iff_false_of_finite_pi_nonacyclic {X : Type} [TopologicalSpace X] [Finite X] [T0Space X]
-    (hc : PathConnectedSpace X) (hf : FiniteFundamentalGroupSpace X)
-    (hn : AcyclicSpace X ↔ false = true) : AsphericalSpace X ↔ false = true := by
-  refine iff_of_false (fun ha ↦ ?_) Bool.false_ne_true
-  have := simplyConnectedSpace_of_aspherical_of_finiteFundamentalGroup (X := X)
-  exact Bool.false_ne_true (hn.mp (acyclic_of_simplyConnected_aspherical ha))
-""")
-    for i, core in enumerate(cores):
-        name = f"finitePi{i}"
-        target = pi.auto_target(core)
-        assert target in ("trivialPres", "cyclic2")
-        tg = replace(pi.targets()[target], own=False)
-        model = pi.Model(name, "", f"component {i}", core, target)
-        cert = pi.certify(model, tg)
-        assert cert.order == core
-        pi.emit_body(em, cert)
-        values = ", ".join(map(pi.lean_bool, tg.values))
-        em.add(f"""/-- The nine homotopy coordinates of component {i}. -/
-def {name}Data : ComponentHomotopyData {name}Code :=
-  .ofFast ⟨{values}⟩ false {name}_pi1Values
-    (aspherical_iff_false_of_finite_pi_nonacyclic {name}_pathConnectedSpace
-      ({name}_pi1Values.finiteFundamentalGroup.mpr rfl)
-      HomologyCert.FinitePi{i}.agrees.acyclic)
-    HomologyCert.FinitePi{i}.ok HomologyCert.FinitePi{i}.low_ok
-""")
-    em.add(pi.FOOTER)
-    return em.render()
-
-
 SHARDS = 8
-
-
-def generate_rows(index: int, cores: list[tuple[str, Order]]) -> str:
-    namespace = f"TopologyByExample.FinitePoset.{PREFIX}{index}"
-    body = [header(["ReducedGraphs", "ReducedInvolutions", PREFIX + "Cores"],
-                   f"Finite T₀ witnesses with a nonacyclic component, part {index + 1}",
-                   """Each partition gives the beat deletions and the embedding of each core.
-The component certificates supply the homotopy coordinates."""),
-            f"""namespace {namespace}
-
-open MapSearch Pi1Cert.Examples
-"""]
-    return row_body(body, namespace, cores, ROWS, list(ROWS)[index::SHARDS])
-
-
-def row_body(body: list[str], namespace: str, cores: list[tuple[str, Order]],
-             rows: dict[int, Order], words: list[int], *, try_squares: bool = False,
-             fixed: tuple[projected.CoreClass, ...] = (), reuse_free_aut: bool = False,
-             sat_maps: bool = False, reverse_domains: bool = False,
-             compact_maps: bool = False, core_maps: dict[Order, Order] | None = None,
-             derived: dict[int, str] | None = None) -> str:
-    claims = []
-    gen = projected.Generator([])
-    gen.cores.extend(fixed)
-    for i, word in enumerate(words):
-        down = rows[word]
-        u = word % (1 << 22) + ((word >> 31) << 22)
-        item = gen.emit(i, projected.Witness(u, f"reduced {word}", down),
-                        direct_maps=True, try_squares=try_squares, reuse_free_aut=reuse_free_aut,
-                        sat_maps=sat_maps, reverse_domains=reverse_domains,
-                        compact_maps=compact_maps, core_maps=core_maps)
-        assert len(gen.cores) == len(fixed), f"missing fixed-point core for {word}"
-        # Packed search tables can span hundreds of lines.
-        body.append("\n\n".join(pi.gc.no_long_decl(block) for block in item.text.split("\n\n")))
-        reduced.append_row(body, claims, item.name, word, graphs.named_pieces(down, cores))
-    if derived:
-        assert not derived.keys() & set(words)
-        body.extend(derived.values())
-        claims.extend(f"row{w}" for w in derived)
-        words = [*words, *derived]
-    chain = " <|\n    ".join(f".cons {name}.mem" for name in claims)
-    body.append(projected.wrap(f"""/-- Full words certified in this part. -/
-def words : List ℕ := {projected.nat_list(words)}
-
-theorem allRealised : AllRealised32 words :=
-  {chain} <|
-    .nil
-
-end {namespace}
-"""))
-    return "\n".join(body)
-
-
-def aggregate() -> str:
-    modules = [f"{PREFIX}{i}" for i in range(SHARDS)]
-    result = header(modules, "Finite T₀ witnesses with a nonacyclic component",
-                    """Combine all the lists of certified words and check distinctness
-across the entire collection, including the earlier graph cases.""")
-    parts = ["ReducedPointComponents", "ReducedCircleComponents", "ReducedGraphs", *modules]
-    words = " ++\n    ".join(f"{m}.words" for m in parts)
-    proof = " <|\n    ".join(f"{m}.allRealised.append" for m in parts[:-1])
-    total = len(reduced.generate()[1]) + len(reduced.CIRCLE_ROWS) + len(graphs.GRAPH_ROWS) + len(ROWS)
-    return result + f"""
-namespace TopologyByExample.FinitePoset.{PREFIX}
-
-/-- Check distinctness by comparing natural numbers directly. -/
-def distinctWords : List ℕ → Bool
-  | [] => true
-  | x :: xs => xs.all (fun y ↦ !Nat.beq x y) && distinctWords xs
-
-theorem nodup_of_distinctWords {{l : List ℕ}} (h : distinctWords l = true) : l.Nodup := by
-  induction l with
-  | nil => simp
-  | cons x xs ih =>
-    rw [distinctWords, Bool.and_eq_true] at h
-    refine List.nodup_cons.mpr ⟨fun hx ↦ ?_, ih h.2⟩
-    have := List.all_eq_true.mp h.1 x hx
-    simp at this
-
-theorem lowerBound_of_checks {{l : List ℕ}} {{n : ℕ}} (hl : AllRealised32 l)
-    (hd : distinctWords l = true) (hb : l.all (fun x ↦ Nat.blt x (2 ^ 32)) = true)
-    (hn : Nat.beq l.length n = true) : n ≤ realisedRows.ncard := by
-  rw [← Nat.eq_of_beq_eq_true hn]
-  apply le_ncard_of_allRealised32 hl (nodup_of_distinctWords hd)
-  intro w hw
-  exact Nat.blt_eq.mp (List.all_eq_true.mp hb w hw)
-
-/-- Cumulative list of certified words. -/
-def words : List ℕ :=
-  {words}
-
-theorem allRealised : AllRealised32 words :=
-  {proof} <|
-    {parts[-1]}.allRealised
-
-theorem lowerBound : {total} ≤ realisedRows.ncard :=
-  lowerBound_of_checks allRealised (by decide +kernel) (by decide +kernel) (by decide +kernel)
-
-end TopologyByExample.FinitePoset.{PREFIX}
-"""
-
-
-def generate() -> dict[Path, str]:
-    cores = new_cores()
-    named = [(f"graph{i}", c) for i, c in enumerate(graphs.graph_cores())]
-    named.extend((f"finitePi{i}", c) for i, c in enumerate(cores))
-    base = "FiniteT0" + PREFIX
-    files = {DIRECTORY / f"{base}Cores.lean": generate_cores(cores)}
-    for i in range(SHARDS):
-        files[DIRECTORY / f"{base}{i}.lean"] = generate_rows(i, named)
-    files[DIRECTORY / f"{base}.lean"] = aggregate()
-    return files
 
 
 def check_snapshot(path: Path, rows: dict[int, Order]) -> None:
@@ -884,23 +709,3 @@ def check_snapshot(path: Path, rows: dict[int, Order]) -> None:
             seen.add(word)
     if seen != rows.keys():
         raise ValueError(f"missing rows {rows.keys() - seen}")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--study", type=Path)
-    args = parser.parse_args()
-    if args.study:
-        check_snapshot(args.study, ROWS)
-    for path, text in generate().items():
-        if args.check:
-            if not path.exists() or path.read_text() != text:
-                raise SystemExit(f"stale generated file {path}")
-        elif not path.exists() or path.read_text() != text:
-            path.write_text(text)
-    print(f"{len(ROWS)} full words using {len(new_cores())} additional cores")
-
-
-if __name__ == "__main__":
-    main()

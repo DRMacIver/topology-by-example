@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4980
+resolution: proved
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.cwEulerFixed
+points: 20
+notes: >-
+  The four-square complex has Euler characteristic eight and the suspension
+  of the complex projective plane has Euler characteristic minus one. Every
+  continuous self-map of either complex has nonzero Lefschetz number.
+  Attaching four such suspensions at one vertex gives a compact connected
+  CW complex with Euler characteristic zero and the fixed-point property.

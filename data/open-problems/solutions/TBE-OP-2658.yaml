@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2658
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MonotoneLindelofGoMA.op2658
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  A perfect monotonically Lindelöf GO-space is hereditarily Lindelöf
+  and first countable. Under MA(ℵ₁) Szentmiklóssy's theorem gives
+  separability. The opposite consistency side remains open.

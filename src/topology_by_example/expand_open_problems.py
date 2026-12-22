@@ -65,6 +65,7 @@ from .open_problems import (
     TYPE_SLUGS,
     is_frontier_module,
     load_open_problems_catalogue,
+    read_catalogue_json,
     validate_difficulty,
 )
 from .sharpness import _load_pibase_space_rows, analyze_sharpness
@@ -218,7 +219,9 @@ def _lean_condition_expr(cid: str, var: str = "X") -> str:
         return f"Infinite {var}"
     if cid == "finite":
         return f"Finite {var}"
-    return f"Nonempty {var}"
+    if cid == "nontrivial":
+        return f"Nontrivial {var}"
+    raise ValueError(f"Unknown condition {cid!r} in a draft statement")
 
 
 def synthesize_existence_prop(
@@ -354,22 +357,40 @@ def _read_existing_imports(lean_file: Path, definitions_file: Path | None = None
 # Deduplication against existing FrontierMined modules + catalogue.json
 # ---------------------------------------------------------------------------
 
+_DEF_LINE_RE = re.compile(r"^def\s+([A-Za-z_][A-Za-z0-9_']*)\s*:\s*Prop\s*:=(.*)$")
+_FRONTIER_DEFS_CACHE: dict[tuple[str, int, int], tuple[tuple[str, str], ...]] = {}
+_CATALOGUE_META_CACHE: dict[tuple[str, int, int], tuple[frozenset[str], frozenset[str], frozenset[str]]] = {}
+_HEAD_PATTERN_CACHE: dict[str, re.Pattern[str]] = {}
+_HEAD_TOKEN_RE = re.compile(r"[A-Za-z_][\w.']*")
+_SHARPNESS_NOTE_RE = re.compile(r"Mined sharpness candidate from ([a-z0-9-]+)")
+
+
 def _parse_frontier_lean_defs(lean_file: Path) -> list[tuple[str, str]]:
     """Extract ``(short_name, body_text)`` for every ``def ... : Prop :=`` in ``lean_file``."""
-    if not lean_file.is_file():
+    sig = _stat_sig(lean_file)
+    if sig is None or not lean_file.is_file():
         return []
+    cached = _FRONTIER_DEFS_CACHE.get(sig)
+    if cached is not None:
+        return list(cached)
     lines = lean_file.read_text(encoding="utf-8").splitlines()
     out: list[tuple[str, str]] = []
     i = 0
-    while i < len(lines):
-        m = re.match(r"^def\s+([A-Za-z_][A-Za-z0-9_']*)\s*:\s*Prop\s*:=(.*)$", lines[i])
+    n = len(lines)
+    match_def = _DEF_LINE_RE.match
+    while i < n:
+        line = lines[i]
+        if not line.startswith("def "):
+            i += 1
+            continue
+        m = match_def(line)
         if not m:
             i += 1
             continue
         name = m.group(1)
         body_lines = [m.group(2)]
         j = i + 1
-        while j < len(lines):
+        while j < n:
             s = lines[j]
             if (
                 s.startswith("/--")
@@ -384,15 +405,47 @@ def _parse_frontier_lean_defs(lean_file: Path) -> list[tuple[str, str]]:
             j += 1
         out.append((name, "\n".join(body_lines).strip()))
         i = j
+    if len(_FRONTIER_DEFS_CACHE) >= 128:
+        _FRONTIER_DEFS_CACHE.clear()
+    _FRONTIER_DEFS_CACHE[sig] = tuple(out)
     return out
+
+
+_SPLIT_AND_RE = re.compile(r"[()\[\]{}∧]")
+_SPLIT_ARR_RE = re.compile(r"[()\[\]{}→]")
+
+
+def _split_top_level(text: str, sep: str, pat: re.Pattern[str]) -> list[str]:
+    if "(" not in text and "[" not in text and "{" not in text:
+        return [p.strip() for p in text.split(sep)] if text else []
+    parts: list[str] = []
+    depth = 0
+    start = 0
+    for m in pat.finditer(text):
+        ch = m.group(0)
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            if depth > 0:
+                depth -= 1
+        elif depth == 0:
+            parts.append(text[start:m.start()].strip())
+            start = m.end()
+    if start < len(text):
+        parts.append(text[start:].strip())
+    return parts
 
 
 def _extract_query_from_lean_body(
     expressions: Mapping[str, str],
     body: str,
     prop_head_to_id: Mapping[str, str],
+    atoms: dict[str, tuple[str, bool] | None] | None = None,
 ) -> tuple[tuple[str, bool], ...] | None:
-    """Best-effort extraction of canonical counterexample-existence literals from a Lean Prop body."""
+    """Best-effort extraction of canonical counterexample-existence literals from a Lean Prop body.
+
+    ``atoms`` remembers the literal of each atom between calls with the same ``expressions`` and
+    ``prop_head_to_id`` (statements share most of their atoms)."""
     flat = " ".join(body.split())
     is_exists = flat.startswith("∃")
     is_forall = flat.startswith("∀")
@@ -406,6 +459,13 @@ def _extract_query_from_lean_body(
     inner = flat[comma_idx + 1 :].strip()
 
     def _match_atom(atom: str) -> tuple[str, bool] | None:
+        if atoms is None:
+            return _match_new_atom(atom)
+        if atom not in atoms:
+            atoms[atom] = _match_new_atom(atom)
+        return atoms[atom]
+
+    def _match_new_atom(atom: str) -> tuple[str, bool] | None:
         s = atom.strip()
         neg = False
         while True:
@@ -425,31 +485,25 @@ def _extract_query_from_lean_body(
             return ("countable-chain-condition", not neg)
         if "OrderTopology" in s and "LinearOrder" in s:
             return ("linearly-orderable", not neg)
-        # Match property head identifier (possibly qualified)
-        for head, pid in prop_head_to_id.items():
-            if re.search(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))", s):
+        # Match property head identifier (possibly qualified) via O(1) token lookup
+        # instead of scanning all ~300 property heads per unseen atom.
+        toks = _HEAD_TOKEN_RE.findall(s)
+        for tok in toks:
+            pid = prop_head_to_id.get(tok)
+            if pid is not None:
                 return (pid, not neg)
+            if "." in tok:
+                # Qualified heads may match a suffix or prefix registered in prop_head_to_id
+                parts = tok.split(".")
+                for i in range(1, len(parts)):
+                    pid = prop_head_to_id.get(".".join(parts[i:]))
+                    if pid is not None:
+                        return (pid, not neg)
         return None
 
     if is_exists:
         # Split on top-level `∧` (ignoring `∧` inside parentheses, e.g. expanded ccc).
-        parts = []
-        depth = 0
-        buf: list[str] = []
-        for ch in inner:
-            if ch in "([{":
-                depth += 1
-                buf.append(ch)
-            elif ch in ")]}":
-                depth = max(0, depth - 1)
-                buf.append(ch)
-            elif ch == "∧" and depth == 0:
-                parts.append("".join(buf).strip())
-                buf = []
-            else:
-                buf.append(ch)
-        if buf:
-            parts.append("".join(buf).strip())
+        parts = _split_top_level(inner, "∧", _SPLIT_AND_RE)
         lits: list[tuple[str, bool]] = []
         for part in parts:
             m = _match_atom(part)
@@ -460,26 +514,7 @@ def _extract_query_from_lean_body(
 
     # ∀ X, H1 → H2 → ... → C  maps to counterexample query H1 ∧ H2 ∧ ... ∧ ¬C
     # Ignore arrows inside parentheses
-    parts = []
-    depth = 0
-    buf: list[str] = []
-    idx = 0
-    while idx < len(inner):
-        ch = inner[idx]
-        if ch in "([{":
-            depth += 1
-            buf.append(ch)
-        elif ch in ")]}":
-            depth = max(0, depth - 1)
-            buf.append(ch)
-        elif ch == "→" and depth == 0:
-            parts.append("".join(buf).strip())
-            buf = []
-        else:
-            buf.append(ch)
-        idx += 1
-    if buf:
-        parts.append("".join(buf).strip())
+    parts = _split_top_level(inner, "→", _SPLIT_ARR_RE)
     if len(parts) < 2:
         return None
 
@@ -494,6 +529,17 @@ def _extract_query_from_lean_body(
         return None
     lits.append((cm[0], not cm[1]))
     return tuple(sorted(set(lits)))
+
+
+_EXISTING_INDEX_CACHE: dict[Any, tuple[frozenset[str], frozenset[str], tuple[tuple[str, tuple[tuple[str, bool], ...]], ...], frozenset[tuple[str, str]], frozenset[str]]] = {}
+
+
+def _stat_sig(path: Path) -> tuple[str, int, int] | None:
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    return (str(path), st.st_mtime_ns, st.st_size)
 
 
 class ExistingOpenProblemsIndex:
@@ -511,6 +557,29 @@ class ExistingOpenProblemsIndex:
         self.existing_queries: list[tuple[str, tuple[tuple[str, bool], ...]]] = []
         self.existing_space_props: set[tuple[str, str]] = set()
         self.existing_sharpness_keys: set[str] = set()
+
+        # Check process-local stat-guarded cache for large real-repo scans.
+        frontier_files = sorted(frontier_lean_path.parent.glob("*.lean")) if frontier_lean_path.parent.is_dir() else []
+        supp_files = [frontier_lean_path.parent.parent / f"{module}.lean" for module in MINED_SUPPLEMENTS]
+        cache_key = None
+        if len(content.properties) >= 50 and len(frontier_files) >= 5:
+            file_sigs = tuple(
+                sig for p in (catalogue_path, *frontier_files, *supp_files)
+                if (sig := _stat_sig(p)) is not None
+            )
+            prop_sig = tuple((pid, p.lean) for pid, p in content.properties.items() if p.lean)
+            space_sig = tuple((sid, ty) for sid, sp in content.spaces.items() if (ty := _space_lean_type(sp)))
+            cache_key = (file_sigs, prop_sig, space_sig)
+            cached = _EXISTING_INDEX_CACHE.get(cache_key)
+            if cached is not None:
+                short_n, full_n, queries, sp_props, sharp = cached
+                self.existing_short_names = set(short_n)
+                self.existing_full_names = set(full_n)
+                self.existing_queries = list(queries)
+                self.existing_space_props = set(sp_props)
+                self.existing_sharpness_keys = set(sharp)
+                self._exact_query_set = {frozenset(q) for _, q in self.existing_queries}
+                return
 
         # Build property Lean head -> canonical property id table
         prop_head_to_id: dict[str, str] = dict(_OPEN_PROBLEMS_LEAN_ALIASES)
@@ -536,44 +605,96 @@ class ExistingOpenProblemsIndex:
         }
 
         if catalogue_path.is_file():
-            raw = json.loads(catalogue_path.read_text(encoding="utf-8"))
-            for p in raw.get("problems", ()):
-                ln = str(p.get("lean_name") or "")
-                if ln:
-                    self.existing_full_names.add(ln)
-                    if is_frontier_module(p.get("lean_module") or ""):
-                        self.existing_short_names.add(ln.rsplit(".", 1)[-1])
-                notes = str(p.get("status_notes") or "")
-                m_sh = re.search(r"Mined sharpness candidate from ([a-z0-9-]+)", notes)
-                if m_sh:
-                    self.existing_sharpness_keys.add(m_sh.group(1))
+            cat_sig = _stat_sig(catalogue_path)
+            cat_hit = _CATALOGUE_META_CACHE.get(cat_sig) if cat_sig is not None else None
+            if cat_hit is not None:
+                c_full, c_short, c_sharp = cat_hit
+                self.existing_full_names.update(c_full)
+                self.existing_short_names.update(c_short)
+                self.existing_sharpness_keys.update(c_sharp)
+            else:
+                raw = read_catalogue_json(catalogue_path)  # (shared: only read here)
+                c_full_s: set[str] = set()
+                c_short_s: set[str] = set()
+                c_sharp_s: set[str] = set()
+                for p in raw.get("problems", ()):
+                    ln = str(p.get("lean_name") or "")
+                    if ln:
+                        c_full_s.add(ln)
+                        if is_frontier_module(p.get("lean_module") or ""):
+                            c_short_s.add(ln.rsplit(".", 1)[-1])
+                    notes = str(p.get("status_notes") or "")
+                    if "Mined sharpness candidate from " in notes:
+                        m_sh = _SHARPNESS_NOTE_RE.search(notes)
+                        if m_sh:
+                            c_sharp_s.add(m_sh.group(1))
+                self.existing_full_names.update(c_full_s)
+                self.existing_short_names.update(c_short_s)
+                self.existing_sharpness_keys.update(c_sharp_s)
+                if cat_sig is not None:
+                    if len(_CATALOGUE_META_CACHE) >= 32:
+                        _CATALOGUE_META_CACHE.clear()
+                    _CATALOGUE_META_CACHE[cat_sig] = (frozenset(c_full_s), frozenset(c_short_s), frozenset(c_sharp_s))
 
         definitions = list(_frontier_definitions(frontier_lean_path))
-        for module in MINED_SUPPLEMENTS:
-            definitions.extend(_parse_frontier_lean_defs(frontier_lean_path.parent.parent / f"{module}.lean"))
+        for path in supp_files:
+            definitions.extend(_parse_frontier_lean_defs(path))
+        # Precompute a required substring anchor per property (longest non-`X` identifier/token in
+        # its Lean expression) so we only render `_expr(content, pid, sp_lean)` for properties
+        # whose anchor actually appears in `flat`, avoiding ~66k `_substitute_x` calls.
+        prop_anchors: list[tuple[str, str]] = []
+        for pid, prop in content.properties.items():
+            if not prop.lean:
+                continue
+            tokens = [tok for tok in re.findall(r"[A-Za-z_][\w.']*", prop.lean) if tok != "X"]
+            anchor = max(tokens, key=len) if tokens else ""
+            prop_anchors.append((pid, anchor))
+        rendered_expr_cache: dict[tuple[str, str], str] = {}
+        atoms: dict[str, tuple[str, bool] | None] = {}
+        head_patterns = [
+            (head, re.compile(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))"), pid)
+            for head, pid in prop_head_to_id.items()
+        ]
         for short_name, body in definitions:
             self.existing_short_names.add(short_name)
-            q = _extract_query_from_lean_body(expressions, body, prop_head_to_id)
+            q = _extract_query_from_lean_body(expressions, body, prop_head_to_id, atoms)
             if q is not None:
                 self.existing_queries.append((short_name, q))
             else:
                 # Check if it's a single space-property statement `Prop SpaceType`
                 flat = " ".join(body.split())
+                head_pids: list[str] | None = None
+                matching_prop_ids: list[str] | None = None
                 for sp_lean, sid in space_lean_to_id.items():
                     if sp_lean in flat:
-                        for pid, prop in content.properties.items():
-                            if not prop.lean:
-                                continue
-                            expected = " ".join(_expr(content, pid, sp_lean).split())
+                        if matching_prop_ids is None:
+                            matching_prop_ids = [pid for pid, anc in prop_anchors if not anc or anc in flat]
+                        for pid in matching_prop_ids:
+                            ck = (pid, sp_lean)
+                            expected = rendered_expr_cache.get(ck)
+                            if expected is None:
+                                expected = rendered_expr_cache[ck] = " ".join(_expr(content, pid, sp_lean).split())
                             if expected == flat:
                                 self.existing_space_props.add((sid, pid))
-                        for head, pid in prop_head_to_id.items():
-                            if re.search(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))", flat):
-                                self.existing_space_props.add((sid, pid))
+                        if head_pids is None:
+                            head_pids = [pid for head, pattern, pid in head_patterns
+                                         if head in flat and pattern.search(flat)]
+                        for pid in head_pids:
+                            self.existing_space_props.add((sid, pid))
 
         self._exact_query_set: set[frozenset[tuple[str, bool]]] = {
             frozenset(q) for _, q in self.existing_queries
         }
+        if cache_key is not None:
+            if len(_EXISTING_INDEX_CACHE) >= 8:
+                _EXISTING_INDEX_CACHE.clear()
+            _EXISTING_INDEX_CACHE[cache_key] = (
+                frozenset(self.existing_short_names),
+                frozenset(self.existing_full_names),
+                tuple(self.existing_queries),
+                frozenset(self.existing_space_props),
+                frozenset(self.existing_sharpness_keys),
+            )
 
     def query_already_covered(
         self,
@@ -1673,7 +1794,7 @@ def _format_lean_def_block(item: Mapping[str, Any]) -> str:
     lean_prop = str(item["lean_prop"]).strip()
     doc_text = f"{title} [{source_id}, {locator}; {logical_type}]. {prose}"
     # Avoid accidental Lean comment terminators in docstrings
-    doc_text = doc_text.replace("-/", "- /")
+    doc_text = doc_text.replace("-/", "- /").replace("/-", "/ -")
     wrapped = textwrap.wrap(
         f"/-- {doc_text} -/",
         width=98,
@@ -1714,7 +1835,7 @@ def admit_triaged_batch(
     lean_dir: Path = LEAN_DIR,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    """Validate and admit ``decision == 'admit'`` items into ``FrontierMined/Admissions.lean`` and ``catalogue.json``."""
+    """Append reviewed declarations once. Existing definitions are owned by their authors."""
     if isinstance(decisions_payload, dict):
         raw_items = decisions_payload.get("decisions") or decisions_payload.get("candidates") or []
     elif isinstance(decisions_payload, list):
@@ -1791,7 +1912,9 @@ def admit_triaged_batch(
 
     # Append def blocks right before `end TopologyByExample.OpenProblems.FrontierMined`
     end_idx = updated_lean.rindex(end_marker)
-    prefix = updated_lean[:end_idx].rstrip() + "\n\n"
+    prefix = updated_lean[:end_idx]
+    if not prefix.endswith("\n\n"):
+        prefix += "\n"
     suffix = updated_lean[end_idx:]
 
     admitted_summary: list[dict[str, Any]] = []
@@ -1940,22 +2063,48 @@ def _lower_prose_preserving_math(text: str) -> str:
     return "".join(p if p.startswith("$") and p.endswith("$") else p.lower() for p in parts)
 
 
+_IMPORT_CANDIDATE_RE = re.compile(r"import\s+(TopologyByExample\.[A-Za-z0-9_.]+)")
+
+
 def _modules_transitively_importing(lean_dir: Path, target_module: str) -> set[str]:
     """Return all ``TopologyByExample.*`` modules that transitively import ``target_module``."""
-    imp_re = re.compile(r"^(?:public\s+)?import\s+(TopologyByExample\.[A-Za-z0-9_.]+)", re.M)
     rev_graph: dict[str, set[str]] = {}
     root = lean_dir / "TopologyByExample"
     if not root.is_dir():
         return set()
-    for lean_file in root.rglob("*.lean"):
-        rel = lean_file.relative_to(lean_dir).with_suffix("")
-        mod = ".".join(rel.parts)
-        try:
-            text = lean_file.read_text(encoding="utf-8")
-        except OSError:
-            continue
-        for dep in imp_re.findall(text):
-            rev_graph.setdefault(dep, set()).add(mod)
+    try:
+        from ._query import scan_lean_dir_imports as _native_scan
+    except ImportError:
+        _native_scan = None
+    if _native_scan is not None:
+        for rel, imps in _native_scan(str(root), [], []):
+            mod = "TopologyByExample." + rel.removesuffix(".lean").replace("/", ".")
+            for imp in imps:
+                if imp.startswith("TopologyByExample."):
+                    rev_graph.setdefault(imp, set()).add(mod)
+    else:
+        for lean_file in root.rglob("*.lean"):
+            rel = lean_file.relative_to(lean_dir).with_suffix("")
+            mod = ".".join(rel.parts)
+            try:
+                text = lean_file.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            # An import is ``^(?:public\s+)?import\s+(TopologyByExample\.[A-Za-z0-9_.]+)`` (multiline),
+            # but that pattern has no literal prefix and is tried at every line of every file. Find
+            # the candidates by the literal instead, and keep those at the start of a line, alone or
+            # after ``public`` (itself at the start of a line) and whitespace.
+            for m in _IMPORT_CANDIDATE_RE.finditer(text):
+                start = m.start()
+                if start and text[start - 1] != "\n":
+                    end = start
+                    while end and text[end - 1].isspace():
+                        end -= 1
+                    if end == start or not text.startswith("public", max(end - 6, 0), end) or end < 6:
+                        continue
+                    if end > 6 and text[end - 7] != "\n":
+                        continue
+                rev_graph.setdefault(m.group(1), set()).add(mod)
     visited: set[str] = {target_module}
     stack = [target_module]
     while stack:
@@ -2074,7 +2223,10 @@ def mine_monograph_rows(
     target_studies = (
         list(studies)
         if studies
-        else sorted(p.parent.name for p in cert_dir.glob("*/manifest.json"))
+        else sorted(
+            {p.parent.name for p in cert_dir.glob("*/manifest.json")}
+            | {sid for sid, sl in content.slices.items() if sl.sparse is not None}
+        )
     )
 
     used_lean_names: set[str] = set(existing.existing_short_names)
@@ -2092,14 +2244,24 @@ def mine_monograph_rows(
     try:
         for sid in target_studies:
             manifest = cert_dir / sid / "manifest.json"
-            if not manifest.is_file():
-                continue
-            data = json.loads(manifest.read_text(encoding="utf-8"))
-            props: list[str] = list(data["properties"])
-            ambient: list[str] = list(data.get("ambient") or ())
-            cands: list[str] = list(data["candidate_patterns"])
-            raw_wits = data["witnesses"]
-            wits: list[str] = [w["pattern"] if isinstance(w, dict) else w for w in raw_wits]
+            if manifest.is_file():
+                data = json.loads(manifest.read_text(encoding="utf-8"))
+                props: list[str] = list(data["properties"])
+                ambient: list[str] = list(data.get("ambient") or ())
+                cands: list[str] = list(data["candidate_patterns"])
+                raw_wits = data["witnesses"]
+                wits: list[str] = [w["pattern"] if isinstance(w, dict) else w for w in raw_wits]
+            else:
+                from .sparse_studies import enumerate_candidates, load_witnesses_config
+
+                sl = content.slices.get(sid)
+                if sl is None or sl.sparse is None or not sl.sparse.witnesses_path.is_file():
+                    continue
+                props = list(sl.properties)
+                ambient = list(sl.ambient)
+                cands = list(enumerate_candidates(content, props, ambient=ambient))
+                config = load_witnesses_config(sl.sparse.witnesses_path, props)
+                wits = [w["pattern"] for w in config["witnesses"]]
             wit_set = set(wits)
             open_rows = [c for c in cands if c not in wit_set]
 

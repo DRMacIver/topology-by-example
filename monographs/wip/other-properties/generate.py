@@ -8,13 +8,11 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
-from pysat.solvers import Solver
 
 MONOGRAPH_DIR = Path(__file__).resolve().parent
 ROOT = MONOGRAPH_DIR.parents[2]
@@ -75,6 +73,9 @@ PROP_SHORT = {
 }
 
 OP_DISPLAY = {
+    "alexandroff-duplicate": "D",
+    "indiscrete-double": r"(-)\times I_2",
+    "pathless-graph": r"P_G",
     "sum": r"\oplus",
     "product": r"\times",
     "wedge": r"\vee",
@@ -89,6 +90,11 @@ OP_DISPLAY = {
 }
 
 AXIOM_SHORT = {
+    "~ch": r"$\neg\mathsf{CH}$",
+    "martins-axiom-sigma-centred": r"$\mathsf{MA}_{\sigma}$",
+    "martins-axiom-aleph-one": r"$\mathsf{MA}_{\aleph_1}$",
+    "nsv-tower": r"$\mathsf{NSV}$",
+    "vidnyanszky-coanalytic-induction": r"$\mathrm{VCI}$",
     "binary-souslin-tree": r"$\mathsf{ST}$",
     "diamond": r"$\diamondsuit$",
     "bounding-number-aleph-one": r"$\mathfrak{b}=\aleph_1$",
@@ -107,88 +113,35 @@ def display_space_name(sid: str, fallback: str) -> str:
     return SPACE_NAME_OVERRIDES.get(sid, fallback)
 
 
+_TEX_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
+_TEX_UNICODE_MAP = {'–': '--', '—': '---', '’': "'", '‘': '`', '“': '``', '”': "''", 'é': "\\'e", 'è': '\\`e', 'á': "\\'a", 'í': "\\'\\i{}", 'ó': "\\'o", 'ö': '\\"o', 'ő': '\\H{o}', 'ü': '\\"u', 'ä': '\\"a', 'č': '\\v{c}', 'Č': '\\v{C}', 'ć': "\\'c", 'ł': '\\l{}', 'ś': "\\'s", 'ń': "\\'n", 'ż': '\\.z', 'ã': '\\~a', '×': '$\\times$', 'ℕ': '$\\mathbb{N}$', 'ℝ': '$\\mathbb{R}$', 'ℚ': '$\\mathbb{Q}$', 'ℤ': '$\\mathbb{Z}$', 'ω': '$\\omega$', 'σ': '$\\sigma$', 'π': '$\\pi$', 'α': '$\\alpha$', 'β': '$\\beta$', 'ℵ': '$\\aleph$', '₁': '$_1$', '₀': '$_0$', '≤': '$\\le$', '≥': '$\\ge$', '≠': '$\\ne$', '∞': '$\\infty$', '◇': '$\\diamondsuit$', 'Λ': '$\\Lambda$', 'Ψ': '$\\Psi$', 'κ': '$\\kappa$', 'δ': '$\\delta$', 'ě': '\\v{e}', 'š': '\\v{s}', 'ž': '\\v{z}', 'ř': '\\v{r}', 'ů': '\\r{u}', 'ᵒ': '$^{o}$', 'ᵈ': '$^{d}$', '⊤': '$\\top$', '⊥': '$\\bot$', '→': '$\\to$', '⊕': '$\\oplus$', '₂': '$_2$', '₃': '$_3$', '₄': '$_4$', '₅': '$_5$', '₆': '$_6$', '∈': '$\\in$', '∅': '$\\emptyset$', '·': '$\\cdot$'}
+_TEX_MULTI_REPLACE = [('⁻¹', '$^{-1}$')]
+_TEX_TEXT_TRANS = str.maketrans({
+    "\\": r"\textbackslash\{\}",
+    "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    **_TEX_UNICODE_MAP,
+})
+
+
 def tex_escape(text: str) -> str:
-    parts = re.split(r"(\$[^$]+\$)", text)
+    if "$" not in text:
+        res = text.translate(_TEX_TEXT_TRANS)
+        for u, rep in _TEX_MULTI_REPLACE:
+            if u in res:
+                res = res.replace(u, rep)
+        assert res.isascii(), f"Non-ASCII remained after tex_escape: {res!r}"
+        return res
+    parts = _TEX_MATH_SPLIT_RE.split(text)
     out = []
-    unicode_map = {
-        "–": "--",
-        "—": "---",
-        "’": "'",
-        "‘": "`",
-        "“": "``",
-        "”": "''",
-        "é": r"\'e",
-        "è": r"\`e",
-        "á": r"\'a",
-        "í": r"\'\i{}",
-        "ó": r"\'o",
-        "ö": r'\"o',
-        "ő": r"\H{o}",
-        "ü": r'\"u',
-        "ä": r'\"a',
-        "č": r"\v{c}",
-        "Č": r"\v{C}",
-        "ć": r"\'c",
-        "ł": r"\l{}",
-        "ś": r"\'s",
-        "ń": r"\'n",
-        "ż": r"\.z",
-        "ã": r"\~a",
-        "×": r"$\times$",
-        "ℕ": r"$\mathbb{N}$",
-        "ℝ": r"$\mathbb{R}$",
-        "ℚ": r"$\mathbb{Q}$",
-        "ℤ": r"$\mathbb{Z}$",
-        "ω": r"$\omega$",
-        "σ": r"$\sigma$",
-        "π": r"$\pi$",
-        "α": r"$\alpha$",
-        "β": r"$\beta$",
-        "ℵ": r"$\aleph$",
-        "₁": r"$_1$",
-        "₀": r"$_0$",
-        "≤": r"$\le$",
-        "≥": r"$\ge$",
-        "≠": r"$\ne$",
-        "∞": r"$\infty$",
-        "◇": r"$\diamondsuit$",
-        "Λ": r"$\Lambda$",
-        "Ψ": r"$\Psi$",
-        "κ": r"$\kappa$",
-        "δ": r"$\delta$",
-        "ě": r"\v{e}",
-        "š": r"\v{s}",
-        "ž": r"\v{z}",
-        "ř": r"\v{r}",
-        "ů": r"\r{u}",
-        "ᵒ": "$^{o}$",
-        "ᵈ": "$^{d}$",
-        "⊤": r"$\top$",
-        "⊥": r"$\bot$",
-        "→": r"$\to$",
-        "⊕": r"$\oplus$",
-        "₂": "$_2$",
-        "₃": "$_3$",
-        "₄": "$_4$",
-        "₅": "$_5$",
-        "₆": "$_6$",
-        "∈": r"$\in$",
-        "∅": r"$\emptyset$",
-        "⁻¹": "$^{-1}$",
-        "·": r"$\cdot$",
-    }
     for i, part in enumerate(parts):
-        if i % 2 == 1:
+        if i & 1:
             out.append(part)
             continue
-        p = part.replace("\\", r"\textbackslash{}")
-        for ch, rep in [
-            ("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_"),
-            ("{", r"\{"), ("}", r"\}"), ("~", r"\textasciitilde{}"), ("^", r"\textasciicircum{}"),
-        ]:
-            p = p.replace(ch, rep)
-        for u, rep in unicode_map.items():
-            p = p.replace(u, rep)
+        p = part.translate(_TEX_TEXT_TRANS)
+        for u, rep in _TEX_MULTI_REPLACE:
+            if u in p:
+                p = p.replace(u, rep)
         assert p.isascii(), f"Non-ASCII remained after tex_escape: {p!r}"
         out.append(p)
     return "".join(out)
@@ -346,7 +299,7 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
         r"\small",
         r"\begin{tabular}{@{}lrrrrr@{}}",
         r"\toprule",
-        r"\textbf{Earlier collection} & \textbf{Props} & \textbf{$\ZFC$} & \textbf{Cond.} & \textbf{Projected} & \textbf{In Vol.~1?} \\",
+        r"\textbf{Earlier collection} & \textbf{Props} & \textbf{$\ZFC$} & \textbf{Cond.} & \textbf{Candidates} & \textbf{In Vol.~1?} \\",
         r"\midrule",
     ]
     vol1_props = set(c.slices["connectedness-separation-covering"].properties)
@@ -387,6 +340,9 @@ def generate_operator_table(c, m) -> str:
             walk(parse_expr(w["recipe"]))
 
     notes = {
+        "indiscrete-double": "Replace every point by a two-point indiscrete fibre",
+        "pathless-graph": "Join points of a dense subset by copies of a pathless continuum",
+        "alexandroff-duplicate": "Preserves and reflects compactness and countable compactness",
         "product": "Finite Cartesian product $X \\times Y$; adds projection reflection for $\\mathrm{CC}$",
         "sum": "Finite disjoint union $X \\oplus Y$; preserves/reflects all 24 properties other than $\\mathrm{C}$ and $\\mathrm{P}$ (nonempty summands)",
         "indiscrete-loop-blowup": "Wedge with $S^1$ + doubled antipode; preserves/reflects all 8 new properties",
@@ -507,11 +463,11 @@ def generate_conditional_appendix(c, cond_by_pat, space_names) -> str:
         rec_s = format_recipe_tex(rec, space_names)
         rows.append((ax_s, rec_s, pat))
     lines = [
-        "% Auto-generated appendix of the 51 conditional-only witnesses",
+        "% Auto-generated appendix of the conditional-only witnesses",
         f"This appendix lists all {len(rows)} conditional-only 26-property profiles currently witnessed under explicit set-theoretic assumptions beyond $\\ZFC$ (with no $\\ZFC$ witness recorded in this draft).",
         "",
         r"\begingroup\scriptsize",
-        r"\begin{longtable}{@{}r l p{9.5cm}@{}}",
+        r"\begin{longtable}{@{}r p{2.7cm} p{8.8cm}@{}}",
         r"\toprule",
         r"\textbf{\#} & \textbf{Axiom} & \textbf{Witness construction} \\",
         r"\midrule",
@@ -542,16 +498,16 @@ def generate_spaces_appendix(c, m, cond_by_pat, space_names) -> str:
     all_spaces = sorted(zfc_spaces | cond_spaces, key=lambda sid: (0 if sid in zfc_spaces else 1, space_names[sid].lower(), sid))
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists all {len(all_spaces)} base spaces appearing in the {len(m['witnesses']):,} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ base spaces) and {len(cond_by_pat):,} conditional-only witnesses ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {n_cond_zfc} $\\ZFC$ spaces used as partners in conditional constructions), with their canonical Lean~4 identifiers.",
+        f"This appendix lists all {len(all_spaces)} catalogue spaces appearing in the {len(m['witnesses']):,} $\\ZFC$ witnesses ({len(zfc_spaces)} $\\ZFC$ named spaces) and {len(cond_by_pat):,} conditional-only witnesses ({len(extra_only)} additional spaces appearing only in conditional recipes: {n_cond_ax} requiring axioms beyond $\\ZFC$ and {n_cond_zfc} $\\ZFC$ spaces used as partners in conditional constructions), with their Lean carrier types or catalogue identifiers.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r p{5.4cm} l p{5.5cm}@{}}",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endfirsthead",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endhead",
         r"\bottomrule",
@@ -600,7 +556,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"The 26-property candidate cover uses the full canonical Lean~4 implication library to restrict every topological space to {len(m['candidate_patterns']):,} candidate combinations. The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 26 study properties (additional multi-step exclusions pass through auxiliary properties such as $R_0$, Fr\\'echet--Urysohn, sequential, completely metrizable, and paracompact, and are checked automatically in \\texttt{{TopologyByExample.Slices.OtherProperties.CandidateCoverage}}).",
+        f"SAT projection using the verified implications and further exclusions restricts every topological space to {len(m['candidate_patterns']):,} candidate combinations. The table below lists all {len(direct)} unconditional catalogue implications stated directly within the 26 study properties (additional multi-step exclusions pass through auxiliary properties such as $R_0$, Fr\\'echet--Urysohn, sequential, completely metrizable, and paracompact and are included in the SAT projection).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r p{5.0cm} p{5.8cm} p{2.8cm}@{}}",
@@ -692,15 +648,17 @@ def generate_bib(bib_entries: list[dict]) -> str:
 def build_all() -> dict[str, str]:
     c = load_content()
     sl = c.slices[STUDY_ID]
-    m = json.loads((ROOT / "content" / "certificates" / STUDY_ID / "manifest.json").read_text(encoding="utf-8"))
+    m = c.slices[STUDY_ID].sparse.manifest
     props = m["properties"]
     space_names = {sid: display_space_name(sid, sp.name) for sid, sp in c.spaces.items()}
 
+    unconditional = {w["pattern"] for w in m["witnesses"]}
     cond_by_pat: dict[str, tuple[str, tuple[str, ...]]] = {}
     for cr in sl.sparse.conditional_recipes:
         word, _ = recipe_pattern(c, props, cr.recipe, cr.axioms)
         pat = row_str(word, len(props))
-        cond_by_pat[pat] = (cr.recipe, cr.axioms)
+        if pat not in unconditional:
+            cond_by_pat[pat] = (cr.recipe, cr.axioms)
 
     outputs = {
         "meta.tex": generate_meta(),

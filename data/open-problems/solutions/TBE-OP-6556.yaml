@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6556
+resolution: proved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op6556"
+points: 120
+notes: >-
+  In the marked product of the punctured oscillating fan and the tree over the
+  natural numbers, remove a product of two zero-dimensional exceptional sets.
+  The remaining space is a union of two zero-dimensional parts. The markers
+  still force rigidity, and adding the common apex preserves the dimension
+  bound and makes the fixed-point-free fan a retract.

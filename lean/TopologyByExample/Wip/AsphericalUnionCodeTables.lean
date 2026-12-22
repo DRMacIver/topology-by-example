@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.AsphericalUnionAmalgam
 public import TopologyByExample.Wip.AsphericalUnionCode
-public import TopologyByExample.Wip.FiniteT0FullPi1CertBridge
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 
 /-!
 # Order embeddings, anti-isomorphisms and labellings of codes given by tables

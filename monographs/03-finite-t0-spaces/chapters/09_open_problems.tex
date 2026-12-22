@@ -83,7 +83,7 @@ Although \cref{prop:x93-acyclic} settles twenty-eight of the thirty-two study pr
 
 \begin{openproblem}[Fundamental group and asphericity of $X_{93}$]
 \label{open:22851dff}
-Let $G = \langle a, b \mid AbbAbAABBA,\; AAAbbABAbaB \rangle = \pi_1(X_{93})$.
+Let $G = \langle a, b \mid AbbAbAABBA,\allowbreak\; AAAbbABAbaB \rangle = \pi_1(X_{93})$.
 \begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
   \item Is $G$ trivial (equivalently, is $X_{93}$ simply connected, or is $G$ abelian)?
   \item Is $G$ finite?
@@ -105,7 +105,7 @@ Consequently, out of the $2^4 = 16$ formal truth assignments to questions (1)--(
 \toprule
 (1) $G = 1$ & (2) Finite $G$ & (3) Torsion-free $G$ & (4) Aspherical & Geometric / group-theoretic scenario \\
 \midrule
-$\mathbf{T}$ & $\mathbf{T}$ & $\mathbf{T}$ & $\mathbf{T}$ & Weakly contractible ($X_{93} \simeq *$) \\
+$\mathbf{T}$ & $\mathbf{T}$ & $\mathbf{T}$ & $\mathbf{T}$ & Weakly contractible ($|\Ord(X_{93})| \simeq *$) \\
 $\mathbf{F}$ & $\mathbf{T}$ & $\mathbf{F}$ & $\mathbf{F}$ & Nontrivial finite perfect group $G$ \\
 $\mathbf{F}$ & $\mathbf{F}$ & $\mathbf{F}$ & $\mathbf{F}$ & Infinite perfect group $G$ with torsion \\
 $\mathbf{F}$ & $\mathbf{F}$ & $\mathbf{T}$ & $\mathbf{F}$ & Infinite torsion-free perfect $G$ with $\pi_2(X_{93}) \neq 0$ \\
@@ -122,13 +122,15 @@ Extensive computational attacks have left \cref{open:22851dff} completely undeci
   \item \emph{Finite quotients:} Exhaustive permutation-representation searches found no noncommuting homomorphic images of $G$ in symmetric groups $S_d$ for $8 \le d \le 15$, and no transitive noncommuting actions for $16 \le d \le 18$. (Since $G$ is perfect, any nontrivial homomorphism into $S_d$ has nonabelian image; in particular $G$ has no quotient isomorphic to $A_5, \mathrm{PSL}_2(7), A_6, \dots, A_{18}$ or any transitive perfect permutation group of degree $\le 18$.)
   \item \emph{Literature boundary:} The complete census of short balanced presentations of perfect groups by Havas and Ramsay \cite{havas-ramsay2003} extends through total relator length $17$, whereas $X_{93}$ has total relator length $10 + 11 = 21$.
 \end{enumerate}
-Resolving \cref{open:22851dff}---for example by exhibiting a nontrivial finite quotient of $G$ of degree $\ge 19$, finding a linear representation over a finite field, applying small-cancellation or curvature tests to a Tietze-equivalent presentation, or closing a coset enumeration---remains an attractive open challenge in combinatorial group theory \cite{lyndon-schupp1977}. Note also that if $G = 1$, deciding whether the balanced presentation $\langle a, b \mid AbbAbAABBA,\; AAAbbABAbaB \rangle$ is Andrews--Curtis trivial (collapsible to $\langle a, b \mid a, b \rangle$ via elementary Nielsen/conjugation moves) would test whether $|\Ord(X_{93})|$ is $3$-deformable to a point, while if $G \neq 1$ and $X_{93}$ is non-aspherical, $X_{93}$ would add to the small collection of concrete balanced $2$-complexes witnessing the failure of Whitehead's asphericity conjecture in the acyclic regime \cite{dyer-vasquez1973}.
+Resolving \cref{open:22851dff}---for example by exhibiting a nontrivial finite quotient of $G$ of degree $\ge 19$, finding a linear representation over a finite field, applying small-cancellation or curvature tests to a Tietze-equivalent presentation, or closing a coset enumeration---remains an attractive open challenge in combinatorial group theory \cite{lyndon-schupp1977}. Note also that if $G = 1$, deciding whether the balanced presentation $\langle a, b \mid AbbAbAABBA,\; AAAbbABAbaB \rangle$ is Andrews--Curtis trivial (collapsible to $\langle a, b \mid a, b \rangle$ via elementary Nielsen/conjugation moves) would test whether $|\Ord(X_{93})|$ is $3$-deformable to a point. Non-asphericity alone would leave Whitehead's asphericity
+conjecture untouched. A counterexample would also require the complex
+to occur as a subcomplex of an aspherical two-dimensional complex.
 \end{remark}
 
 \section{Quantitative Minimality Questions Across the 2,260 Profiles}
 \label{sec:minimality-open}
 
-While \cref{thm:global-2260} completely settles the \emph{existence} problem for all thirty-two properties---proving that every one of the $2{,}260$ consistent profiles admits a finite $T_0$ witness of cardinality at most $987$, with $1{,}976$ profiles realised in fewer than $200$ points---the \emph{quantitative} minimality problem remains wide open for most non-elementary profiles and homotopy types.
+While \cref{thm:global-2260} completely settles the \emph{existence} problem for all thirty-two properties---proving that every one of the $2{,}260$ consistent profiles admits a finite $T_0$ witness of cardinality at most $987$, with at least $1{,}984$ profiles realised in fewer than $200$ points---the \emph{quantitative} minimality problem remains wide open for most non-elementary profiles and homotopy types.
 
 \begin{openproblem}[Minimal finite $T_0$ models with the fixed-point property]
 \label{open:min-fpp-surfaces}
@@ -138,6 +140,18 @@ For a given finite CW-complex $K$---such as the $2$-sphere $S^2$ ($\chi = 2$), t
   \item Is $23$ the exact minimum cardinality of a finite $T_0$ model of the Klein bottle $K^2$ with the fixed-point property?
 \end{enumerate}
 \end{openproblem}
+
+For a finitely presented group $G$ write $\mu_{\pi_1}(G)$ for the
+smallest size of a connected finite $T_0$ realisation of $G$.
+By \cref{const:pres-complex,thm:pres-complex} any presentation without
+empty words gives the upper bound $1+3m+\sum_j(4L_j+1)$. We have
+$\mu_{\pi_1}(\Z)=4$ (a connected order on fewer points is contractible)
+and $\mu_{\pi_1}(\Z/2)=13$. In fact thirteen is the least size for
+\emph{any} nonfree fundamental group by \cref{thm:twelve-free,thm:minimal-rp2}.
+For an integrally acyclic space on at most twelve points, freeness and
+$H_1=0$ force trivial fundamental group, and \cref{thm:hurewicz-acyclic}
+then forces asphericity. This gives $13\le n_{\mathrm{ac}}\le84$ in
+the next question.
 
 \begin{openproblem}[Minimum cardinality of an integrally acyclic, non-aspherical finite $T_0$ space]
 \label{open:min-acyclic-nonasph}
@@ -150,27 +164,36 @@ For each of the $2{,}260$ realised $32$-property profiles $r$, let $\mu(r) = \mi
 \[
   \max_{r} \mu(r) \;\le\; 987,
 \]
-with $1{,}976$ of the $2{,}260$ profiles satisfying $\mu(r) < 200$. How sharply can the global maximum $\max_r \mu(r)$ be reduced? In particular, is every one of the $2{,}260$ profiles realisable by a finite $T_0$ space of at most $300$ points (or even $200$ points)?
+with at least $1{,}984$ of the $2{,}260$ profiles satisfying $\mu(r) < 200$. How sharply can the global maximum $\max_r \mu(r)$ be reduced? In particular, is every one of the $2{,}260$ profiles realisable by a finite $T_0$ space of at most $300$ points (or even $200$ points)?
 \end{openproblem}
 
-Substantial reductions in $\max_r \mu(r)$ would likely come from two directions: (i) finding smaller base models for the torsion-homology, aspherical, $H_1 = 0$ seam cores (currently $416$ to $634$ points before rigid/semiregular lifting), and (ii) designing direct symmetry-breaking decorations that avoid the $2\times$ to $3\times$ cardinality overhead of general-purpose product-layer orbit separation (\cref{thm:op-product}(4c)) and full rigid semiregular completion (\cref{prop:sparse-semireg}(2)--(3)).
+The sparse products of \cref{thm:sparse-product} reduce $66$ catalogue
+sizes, saving $7{,}716$ points in total. Of these, $52$ use a sparse
+product directly and $14$ inherit a saving through fans or disjoint unions. The largest witness still has
+$987$ points. Further reductions must reach that profile. One place
+to look is the large aspherical bases with $H_1=0$ and torsion in
+higher homology, before decorations are added.
 
 \begin{remark}[Benchmark upper bounds vs.\ minima without the fixed-point property]
-To frame \cref{open:min-fpp-surfaces,open:min-acyclic-nonasph,open:minimax-2260} quantitatively, the table below records the sharpest known cardinalities in the present monograph alongside classical minimal finite $T_0$ models without the fixed-point property \cite{barmak-minian2007,barmak2011}:
+To frame \cref{open:min-fpp-surfaces,open:min-acyclic-nonasph,open:minimax-2260} quantitatively, the table below records the sizes attained here, with exact minima only where a lower bound has been given \cite{barmak-minian2007,barmak2011,cianci-ottina}:
 \begin{center}
 \small
-\begin{tabular}{lcc l}
+\setlength{\tabcolsep}{2.5pt}\begin{tabular}{@{}lccl@{}}
 \toprule
 Target class / homotopy type & Without fixed-pt & With fixed-pt (bound) & Status \\
 \midrule
-$2$-sphere $S^2$ & $6$ ($\Sigma C_4$, exact) & open & Minimal fixed-point model unknown \\
-$2$-torus $T^2$ & $16$ (\cref{prop:torus-16}) & open & Minimal fixed-point model unknown \\
-Klein bottle $K^2$ & $16$ (\cref{prop:klein-16-24}) & $23$ (\cref{thm:klein-23}) & Is $23$ exact minimum? \\
-Genus-$2$ surface $\Sigma_2$ & $46$ (\cref{ex:genus2-46}) & open & Minimal fixed-point model unknown \\
+$2$-sphere $S^2$ & $6$ (exact) & $\ge7$ & Minimum unknown \\
+$2$-torus $T^2$ & $16$ (exact) & $\ge17$ & Minimum unknown \\
+Klein bottle $K^2$ & $16$ (exact) & $17$--$23$ & Is $23$ exact minimum? \\
+Genus-$2$ surface $\Sigma_2$ & $\le46$ (\cref{ex:genus2-46}) & open & Minimal fixed-point model unknown \\
 Acyclic, non-aspherical & $84$ (\cref{thm:acyclic84}) & $84$ (automatic) & Is $n_{\mathrm{ac}} < 50$ possible? \\
 Worst of $2{,}260$ profiles & --- & $987$ & Is $\max_r \mu(r) \le 300$? \\
 \bottomrule
 \end{tabular}
 \end{center}
-Notice that for $S^2$, $T^2$, $K^2$, and $\Sigma_2$, the classical minimal finite $T_0$ models all admit fixed-point-free automorphisms (or beat-retract onto a fixed-point-free core), so achieving the fixed-point property forces genuine extra combinatorial complexity beyond the homotopy-minimal core. By contrast, every integrally acyclic finite $T_0$ space automatically satisfies the fixed-point property by \cref{thm:lefschetz-finite}, so the minimality problem for acyclic non-aspherical spaces (\cref{open:min-acyclic-nonasph}) is purely a question of minimising the size of a finite poset with $\tilde{H}_*(X; \Z) = 0$ and $\pi_n(X) \neq 0$ for some $n \ge 2$.
+The unique six-point sphere fails $\HFPP$, so a fixed-point model
+needs at least seven points. By \cref{prop:surface-free} the analogous
+minimum for each of the torus and the Klein bottle is at least seventeen.
+The example in \cref{thm:klein-23} leaves the interval $[17,23]$ for
+the latter. Finally, every integrally acyclic finite $T_0$ space automatically satisfies the fixed-point property by \cref{thm:lefschetz-finite}, so the minimality problem for acyclic non-aspherical spaces (\cref{open:min-acyclic-nonasph}) is purely a question of minimising the size of a finite poset with $\tilde{H}_*(X; \Z) = 0$ and $\pi_n(X) \neq 0$ for some $n \ge 2$.
 \end{remark}

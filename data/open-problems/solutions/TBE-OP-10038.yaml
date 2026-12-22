@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10038
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10038.curated100Frontier10038
+notes: >-
+  Below the ultrafilter tree on the finite lists of naturals (a countable crowded T₁ space) put a
+  copy of the Stone–Čech compactification of the lists. The space is compact, hence weakly locally
+  compact; the tree is a nonempty countable open set without isolated points, so the space is not
+  Baire; and it is sequentially discrete, using thin sets of lists and that βℕ has no nontrivial
+  convergent sequence. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution with two layers over the Stone space of the
+  regular open algebra of the Cantor set; Claude Opus 5.5 repaired it with the space above and
+  formalized it. An earlier formalization attempt skipped the problem; this retry succeeded.
+  Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

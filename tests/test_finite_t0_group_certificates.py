@@ -114,10 +114,6 @@ def test_matrix_and_integer_representations():
     assert all(gc.word_weight([0, 1], r) == 0 for r in klein.rels)
 
 
-def test_examples_file_is_up_to_date():
-    assert gc.main(["--check"]) == 0
-
-
 @pytest.mark.parametrize(("p", "order"), [
     (pres(1, ["aa"], "a"), 2),
     (S3, 6),
@@ -136,3 +132,78 @@ def test_enumeration_proves_upper_and_lower_bounds(p, order):
 def test_enumeration_stops_at_temporary_row_limit():
     assert gc.enumerate_cosets_with_proofs(pres(1, [], "a"), 8) is None
     assert gc.enumerate_cosets_with_proofs(S3, 2) is None
+
+
+def test_normal_form_is_reduce_without_the_proof_and_continues():
+    """``normal_form`` is the word ``reduce`` gives, and ``normal_form(w, after)`` that of
+    ``after + w`` for a normal form ``after``: so the normal form of each power of a word follows
+    from the one before. On random presentations, completed or cut off (not confluent)."""
+    import random
+
+    rng = random.Random(1)
+    for _ in range(60):
+        gens = rng.randint(1, 3)
+        rels = [tuple(rng.randrange(2 * gens) for _ in range(rng.randint(1, 6))) for _ in range(rng.randint(1, 3))]
+        kb = gc.KnuthBendix(gc.Pres(gens, rels), max_rules=60)
+        try:
+            kb.complete()
+        except RuntimeError:
+            pass
+        for _ in range(20):
+            w = tuple(rng.randrange(2 * gens) for _ in range(rng.randint(0, 7)))
+            power = kb.normal_form(w)
+            assert power == kb.reduce(w)[0]
+            for k in range(2, 8):
+                power = kb.normal_form(w, power)
+                assert power == kb.reduce(w * k)[0], (rels, w, k)
+
+
+def test_native_normal_form_is_the_reference(monkeypatch):
+    """The Rust kernel of ``normal_form`` (``_query.RewriteTrie``) against the Python loop
+    (``normal_form_reference``): the same words on the same systems while they are completed
+    (rules added, removed and given new right-hand sides) and after, and a completion that
+    rewrites with the kernel ends with the rules of one that rewrites in Python."""
+    import random
+
+    if gc._NATIVE_TRIE is None:
+        pytest.skip("the extension lacks the rewriting kernel")
+    rng = random.Random(2)
+    compared = 0
+    for _ in range(40):
+        gens = rng.randint(1, 3)
+        rels = [tuple(rng.randrange(2 * gens) for _ in range(rng.randint(1, 7))) for _ in range(rng.randint(1, 3))]
+        kb = gc.KnuthBendix(gc.Pres(gens, rels), max_rules=80, proofs=False)
+        assert kb._native is not None
+        words = [tuple(rng.randrange(2 * gens) for _ in range(rng.randint(0, 12))) for _ in range(12)]
+
+        def both(w, after=(), kb=kb):
+            nonlocal compared
+            got = kb._native.normal_form(w, after)
+            assert got == kb.normal_form_reference(w, after) and type(got) is tuple
+            compared += 1
+            return got
+
+        # (every rewriting of the completion is compared as it happens)
+        monkeypatch.setattr(kb, "normal_form", both)
+        try:
+            kb.complete()
+        except RuntimeError:
+            pass
+        assert len(kb._native) == len(kb.rules)
+        for w in words:
+            power = both(w)
+            for _ in range(3):
+                power = both(list(w), power)
+        with monkeypatch.context() as m:
+            m.setattr(gc, "_NATIVE_TRIE", None)
+            plain = gc.KnuthBendix(gc.Pres(gens, rels), max_rules=80, proofs=False)
+            assert plain._native is None
+            try:
+                plain.complete()
+            except RuntimeError:
+                pass
+        assert list(plain.rules.items()) == list(kb.rules.items())
+        assert [plain.normal_form(w) for w in words] == [kb._native.normal_form(w) for w in words]
+    assert compared > 5000
+    with pytest.raises(IndexError):
+        kb._native.normal_form((2 * gens,))

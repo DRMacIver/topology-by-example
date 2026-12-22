@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0FastPunctured
-import TopologyByExample.Slices.FiniteT0.DismantleCode
+import TopologyByExample.Slices.FiniteT0.BundlePart04
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

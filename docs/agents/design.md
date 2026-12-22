@@ -118,6 +118,12 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). The decisions 
   relevant to the active study. Missing cells need no placeholder or researched open
   problem and are published as currently unknown. Proved values retain the Lean boundary;
   a study witness still requires proofs of all coordinates it claims.
+- **Stored values may be derivable** (owner decision, 18 December 2026). Storing a value that the
+  theorems also derive is harmless so long as its proof is stored and rechecked, while computing a
+  full closure every time is costly. The earlier rule "derived values are never stored" was not the
+  owner's intent: the preference behind it is about prose, not wanting pages that say "X because it
+  is Hausdorff" for every strictly weaker separation property. `tools/redundant_values.py` is a
+  report, not a check; do not prune derivable values on its output alone.
 - **Inspiration:** Tao's Equational Theories Project: exhaustive resolution,
   Lean as ground truth, and a dashboard of open questions.
 
@@ -126,6 +132,13 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). The decisions 
 Decisions the owner made in conversation while the studies and the grid were built, recorded here so that every
 agent has them.
 
+- **An arc is an embedding** (owner, 2026-12-16). "Arc connected" and "locally arc connected" mean joined by
+  embeddings of `[0, 1]` (π-Base P95, P96). The Steen–Seebach notion, joined by continuous injections of
+  `[0, 1]`, is "injectively path connected" and "locally injectively path connected" (π-Base P38, P43), with a
+  terminology note on its property page; the `steen-seebach` cross-ids of those two properties keep the book's
+  ids. The injective notions stay the main properties of the studies (the embedded notions are secondary);
+  promoting the embedded ones is a separate decision. The two agree in Hausdorff spaces, so prose says "arc"
+  only for an embedding (or for an injective path in a Hausdorff space) and "injective path" otherwise.
 - **Homeomorphic spaces share one row and one page**, whether or not the homeomorphism is proved: a second
   presentation of the same space adds no example. When a source lists a space homeomorphic to one we have, record
   the source entry (cross-id) on the existing row and say on its page that the other presentation is the same

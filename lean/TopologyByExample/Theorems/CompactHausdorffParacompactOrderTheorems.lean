@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.Compact
 public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.OmegaBounded
+public import TopologyByExample.Theorems.SparseTwin003
 
 /-!
 # Paracompactness, ccc, perfect normality, and compact linearly ordered spaces

@@ -5,12 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Analysis.Normed.Operator.NNNorm
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
-public import TopologyByExample.Theorems.NestedSubcontinua
+public import TopologyByExample.Theorems.TinyBundle008
 
 /-!
 # The pseudo-arc and its properties

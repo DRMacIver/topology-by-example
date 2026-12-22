@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6293
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op6293
+points: 120
+notes: >-
+  A Boolean subgroup of a cube of weight greater than the continuum has
+  periodic homeomorphisms by diagonalization and interpolation. It has no
+  countable dense subset, so countable dense homogeneity is vacuous.

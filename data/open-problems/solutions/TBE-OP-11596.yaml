@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11596
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FinitePseudoArcPowers.op11596
+notes: >-
+  The disjoint sum of all positive finite powers of the pseudo-arc is σ-compact
+  and countable-dimensional. Its compact summands have unbounded dimension and
+  every path is constant.

@@ -1,233 +1,300 @@
 % Auto-generated base-space inventory
-This appendix lists all 216 base spaces appearing in the 3,171 $\ZFC$ witnesses (207 $\ZFC$ base spaces) and 51 conditional-only witnesses (9 additional spaces appearing only in conditional recipes: 5 requiring axioms beyond $\ZFC$ and 4 $\ZFC$ spaces used as partners in conditional constructions), with their canonical Lean~4 identifiers.
+This appendix lists all 283 catalogue spaces appearing in the 3,503 $\ZFC$ witnesses (250 $\ZFC$ named spaces) and 241 conditional-only witnesses (33 additional spaces appearing only in conditional recipes: 28 requiring axioms beyond $\ZFC$ and 5 $\ZFC$ spaces used as partners in conditional constructions), with their Lean carrier types or catalogue identifiers.
 
 \begingroup\scriptsize
 \begin{longtable}{@{}r p{5.4cm} l p{5.5cm}@{}}
 \toprule
-\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\
+\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\
+\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-1 & $\omega_1$ tail extension of the Bernstein connected set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailBernstein} \\
-2 & $\omega_1$ tail extension of the Bernstein connected set times an indiscrete pair plus a point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailBernsteinIndiscrete} \\
-3 & $\omega_1$ tail extension of the indiscrete loop blow-up of the Hewitt star & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailHewittStarIndiscreteLoop} \\
-4 & $\omega_1$ tail extension of the Kirch space times an indiscrete pair plus a point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailKirchIndiscrete} \\
-5 & Alexandroff duplicate of the Cantor set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AlexandroffDuplicateCantor.\allowbreak{}Space} \\
-6 & Alexandroff plank & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AlexandroffPlank} \\
-7 & Alexandroff square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AlexandroffSquare} \\
-8 & Altered long ray & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AlteredLongRay} \\
-9 & Appert space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Appert} \\
-10 & Arcless hereditarily decomposable continuum & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SineInsertionConstruction.\allowbreak{}Space} \\
-11 & Arens square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ArensSquare} \\
-12 & Arens--Fort space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ArensFort} \\
-13 & Baire space & $\ZFC$ & \texttt{Nat -> Nat} \\
-14 & Bernstein's connected set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BernsteinPlane.\allowbreak{}carrier} \\
-15 & Bernstein--Niemytzki corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BernsteinNiemytzkiCorkscrew.\allowbreak{}Space} \\
-16 & Bing's Example G & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BingExampleG.\allowbreak{}Space} \\
-17 & Bing's Example H & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BingExampleH.\allowbreak{}Space} \\
-18 & Bouquet of pseudo-arcs over the split interval & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SplitIntervalPseudoArc.\allowbreak{}Space} \\
-19 & Butterfly space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Butterfly} \\
-20 & Cantor cube of weight $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CantorCubeTwoToC.\allowbreak{}Space} \\
-21 & Cantor set & $\ZFC$ & \texttt{Nat -> Bool} \\
-22 & Circle & $\ZFC$ & \texttt{Circle} \\
-23 & Circle with a doubled convergent sequence & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CircleDoubledSequence} \\
-24 & Circle with two origins & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CircleTwoOrigins} \\
-25 & Closed extension of the countable power of the first uncountable ordinal & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedExtension (Nat -> TopologyByExample.\allowbreak{}OmegaOne)} \\
-26 & Closed extension of the first uncountable ordinal & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedExtension TopologyByExample.\allowbreak{}OmegaOne} \\
-27 & Closed infinite broom & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedInfiniteBroom} \\
-28 & Closed interval with two isolated points & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IntervalTwoPoints.\allowbreak{}Space} \\
-29 & Closed long ray & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}LongRay} \\
-30 & Closed ordinal space $[0, \mathfrak{c}^+]$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedOrdinalCPlus.\allowbreak{}Space} \\
-31 & Closed ordinal space $[0, \omega_1]$ & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}OmegaOne} \\
-32 & Closed upper half-plane & $\ZFC$ & \texttt{Real x Set.\allowbreak{}Ico (0 : Real) 1} \\
-33 & Closed-ray topology on a countable set with a least and a greatest element, not conversely well-ordered & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpperSet (Set.\allowbreak{}Icc (0 : Rat) 1)} \\
-34 & Closed-ray topology on a set with a least element in which every countable subset is bounded & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpperSet TopologyByExample.\allowbreak{}OmegaOne} \\
-35 & Cocountable fibre attachment & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CocountableFibre.\allowbreak{}RealSpace} \\
-36 & Cocountable topology on an uncountable set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CocountableTopology Real} \\
-37 & Cofinite topology on a countably infinite set & $\ZFC$ & \texttt{CofiniteTopology Nat} \\
-38 & Cofinite topology on a set of at least continuum size & $\ZFC$ & \texttt{CofiniteTopology Real} \\
-39 & Collapsed Erd\H{o}s dispersion space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CollapsedErdosInfinity} \\
-40 & Column-limit grid & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ColumnLimitGrid} \\
-41 & Compact uncountable star & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompactUncountableStar} \\
-42 & Compact-transversal Cantor strip & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClopenTransversalSeed.\allowbreak{}Space} \\
-43 & Compactified Cantor-fibre dispersion space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompactDispersionCantor} \\
-44 & Compactified Cantor-fibre dispersion space with an attached open point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AttachedCompactDispersionCantor} \\
-45 & Complement of the fourteen-set example & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosureComplementSubsets.\allowbreak{}ComplementSpace} \\
-46 & Complete arc space over Balogh's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Balogh.\allowbreak{}Arcs} \\
-47 & Complete Bernstein space over Balogh's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Balogh.\allowbreak{}Bernstein} \\
-48 & Complete Bernstein space over Bing's Example H & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BingHBernsteinSpace} \\
-49 & Complete Erd\H{o}s dispersion space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompleteErdosInfinity} \\
-50 & Complete Erd\H{o}s space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompleteErdos} \\
-51 & Concentric circles & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ConcentricCircles} \\
-52 & Cone over the lexicographic square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ConeLexicographicSquare} \\
-53 & Connected Eberlein comb & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ConnectedEberleinComb.\allowbreak{}Space} \\
-54 & Continuum power of the real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RealsContinuumPower} \\
-55 & Continuum power of the unit interval & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ContinuumCube} \\
-56 & Convergent sequence of non-Hausdorff compact spaces & $\ZFC$ & \texttt{OnePoint (OnePoint TopologyByExample.\allowbreak{}SequentialFan x Nat)} \\
-57 & Countable bouquet of circles & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CountableBouquet} \\
-58 & Countable complement extension topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CountableComplementExtension} \\
-59 & Countable nested interval model & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpper NatOrderDual x WithTopology Bool top} \\
-60 & Countable power of an uncountable discrete space & $\ZFC$ & \texttt{Nat -> WithDiscreteTopology Real} \\
-61 & Countable power of the first uncountable ordinal & $\ZFC$ & \texttt{Nat -> TopologyByExample.\allowbreak{}OmegaOne} \\
-62 & Countable power of the Franklin--Rajagopalan space & $\ZFC$ & \texttt{Nat -> TopologyByExample.\allowbreak{}FranklinRajagopalan} \\
-63 & Countable power of the line with two origins & $\ZFC$ & \texttt{Nat -> TopologyByExample.\allowbreak{}LineWithOrigins Bool} \\
-64 & Countable-cofinality ordinals up to $\omega_1 \cdot \omega$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}CountableCofinalityOrdinalsSpace} \\
-65 & Countably infinite discrete space & $\ZFC$ & \texttt{Nat} \\
-66 & Countably infinite indiscrete space & $\ZFC$ & \texttt{WithTopology (Nat) top} \\
-67 & Deleted diameter topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedDiameter} \\
-68 & Deleted Dieudonn\'e plank & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedDieudonnePlank} \\
-69 & Deleted integer topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedIntegerContinuum.\allowbreak{}Space} \\
-70 & Deleted radius topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedRadius} \\
-71 & Deleted rational Bernstein--Niemytzki corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}DeletedRatNiemytzkiCorkscrew} \\
-72 & Deleted sequence of intervals topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedSequenceOfIntervals} \\
-73 & Deleted Tychonoff corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedTychonoffCorkscrew.\allowbreak{}Space} \\
-74 & Deleted Tychonoff plank & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedTychonoffPlank} \\
-75 & Disjoint union of finite cubes & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DisjointCubes} \\
-76 & Dispersion Cantor chain with an attached open point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AttachedDispersionCantorChain} \\
-77 & Divisor topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DivisorTopology} \\
-78 & Double arrow space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DoubleArrow} \\
-79 & Double of Solomon's scattered space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ScatteredDoubleSolomon.\allowbreak{}Space} \\
-80 & Double origin plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DoubleOriginPlane} \\
-81 & Double pointed cocountable topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CocountableTopology Real x WithTopology Bool top} \\
-82 & Double pointed reals & $\ZFC$ & \texttt{Real x WithTopology Bool top} \\
-83 & Doubled discrete real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DoubledDiscreteReals.\allowbreak{}Space} \\
-84 & Either--or topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension (WithDiscreteTopology Real) + Bool} \\
-85 & Ellentuck topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Ellentuck} \\
-86 & Eventually-zero real sequences & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FiniteSupportSequences} \\
-87 & Everywhere doubled line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}EverywhereDoubledLine} \\
-88 & Excluded point topology on a countable set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension Bool} \\
-89 & Excluded point topology on an uncountable set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension (WithDiscreteTopology Real)} \\
-90 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
-91 & Finite-support power of the closed ordinal interval & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FiniteSupportOrdinalPower.\allowbreak{}Space} \\
-92 & First uncountable ordinal & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOne} \\
-93 & First uncountable ordinal times the continuum cube & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOne x TopologyByExample.\allowbreak{}ContinuumCube} \\
-94 & Fort space on an uncountable set & $\ZFC$ & \texttt{OnePoint (WithDiscreteTopology Real)} \\
-95 & Fortissimo space glued to Sierpi\'nski space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FortissimoSierpinski} \\
-96 & Fortissimo space of cardinality $\aleph_1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Fortissimo TopologyByExample.\allowbreak{}FortissimoCardinalities.\allowbreak{}AlephOne} \\
-97 & Fortissimo space on an uncountable set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Fortissimo Real} \\
-98 & Franklin--Rajagopalan space with a point at infinity & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalanPoint} \\
-99 & Free ultrafilter topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}UltrafilterTopology (Filter.\allowbreak{}hyperfilter Nat)} \\
-100 & Gao's space of binary functions & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Gao.\allowbreak{}Space} \\
-101 & Gillman--Jerison's $\Lambda$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}GillmanJerisonLambda} \\
-102 & Golomb space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}GolombSpace} \\
-103 & Helly space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Helly.\allowbreak{}Space} \\
-104 & Hewitt condensation of the complete arc space over Rudin's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}HewittCondensedRudinArc} \\
-105 & Hewitt condensation of the uniform cone over Bernstein's connected set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}HewittCondensedBernsteinCone} \\
-106 & Hewitt star indiscrete loop & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}HewittStarIndiscreteLoop} \\
-107 & Hewitt's condensed corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}HewittCondensedCorkscrew.\allowbreak{}Space} \\
-108 & Hjalmar Ekdal topology & $\ZFC$ & \texttt{Nat x Prop} \\
-109 & Indiscrete irrational extension of the real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IndiscreteIrrationalExtension} \\
-110 & Infinite broom & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}InfiniteBroom} \\
-111 & Initial part of the Franklin--Rajagopalan space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalanInitial} \\
-112 & Integer broom & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IntegerBroom} \\
-113 & Integer chain of cofinite naturals & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CofiniteNatChain} \\
-114 & Interlocking interval topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}InterlockingInterval} \\
-115 & Irregular lattice topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IrregularLattice} \\
-116 & Join of the cofinite and left ray topologies on $\omega_1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CofiniteLeftRayOmegaOne} \\
-117 & Join of the cofinite and left ray topologies on the rationals & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CofiniteLeftRayRat} \\
-118 & Join of the cofinite and modified right ray topologies on $\omega_1+1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CofiniteRightRayOmegaOnePlusOne} \\
-119 & Kat\v{e}tov's subspace of $\beta$$\mathbb{N}$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KatetovSubspace (Filter.\allowbreak{}hyperfilter Nat)} \\
-120 & Khalimsky line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KhalimskyLine} \\
-121 & Khalimsky topology on $\omega_1 + 1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KhalimskyOmegaOne} \\
-122 & Kirch space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KirchSpace} \\
-123 & Knaster--Kuratowski bouquet over the countable non-Urysohn space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KnasterNonUrysohnBouquet} \\
-124 & Knaster--Kuratowski fan with an attached open point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AttachedDispersionFan} \\
-125 & Lattice with two limit points & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}TwoLimitLattice} \\
-126 & Left ray topology on $\omega_1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LeftRay} \\
-127 & Lexicographic Dowker cone & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LexicographicDowkerCone} \\
-128 & Lexicographically ordered Hilbert cube & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LexicographicHilbertCube} \\
-129 & Lexicographically ordered unit square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LexicographicSquare} \\
-130 & Line with countably infinitely many origins & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LineWithOrigins Nat} \\
-131 & Long circle & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}OpenLongRay} \\
-132 & Long lexicographic product & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LongLexicographicProduct} \\
-133 & Long lexicographic ray & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LongLexicographicRay} \\
-134 & Long line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LongLine} \\
-135 & Long ray times the continuum cube & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LongRay x TopologyByExample.\allowbreak{}ContinuumCube} \\
-136 & Metric fan & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MetricFan} \\
-137 & Michael line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MichaelLine} \\
-138 & Misra's $E_0$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MisraE0} \\
-139 & Misra's Urysohn subspace & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MisraSubspace} \\
-140 & Modified Fort space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ModifiedFort Real} \\
-141 & Modified telophase space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ModifiedTelophase} \\
-142 & Moore's ZFC L-space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}MooreZfcLSpace} \\
-143 & Nested rectangles & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}NestedRectangles} \\
-144 & Niemytzki plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Niemytzki} \\
-145 & Novak space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}NovakSpace.\allowbreak{}Carrier} \\
-146 & One-point compactification of disjoint finite cubes & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompactCubes} \\
-147 & One-point compactification of the Hewitt condensation over the Bernstein cone & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpcHewittCondensedBernsteinCone} \\
-148 & One-point compactification of the Hewitt condensation over the comb space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpcHewittCondensedComb} \\
-149 & One-point compactification of the rational sequence topology & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}RationalSequence} \\
-150 & One-point compactification of the rationals & $\ZFC$ & \texttt{OnePoint Rat} \\
-151 & One-point space & $\ZFC$ & \texttt{Unit} \\
-152 & Open long ray & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenLongRay} \\
-153 & Open-natural extension of Bernstein's connected set times the two-point indiscrete space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenNatBernsteinIndiscrete} \\
-154 & Overlapping interval topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OverlappingInterval} \\
-155 & Plane with rational pairs removed & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IrrationalCoordinatePlane} \\
-156 & Pointed rational extension of the real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PointedRationalExtension} \\
-157 & Poset with two zeros & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PosetTwoZeros} \\
-158 & Product of discrete naturals and their one-point compactification & $\ZFC$ & \texttt{Nat x OnePoint Nat} \\
-159 & Product of the Franklin--Rajagopalan space with its one-point compactification & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalan x OnePoint TopologyByExample.\allowbreak{}FranklinRajagopalan} \\
-160 & Punctured open interval & $\ZFC$ & \texttt{Real + Real} \\
-161 & Radial interval topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RadialInterval} \\
-162 & Radial metric & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RadialMetric} \\
-163 & Radial plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RadialPlane} \\
-164 & Rational extension of the plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RationalExtensionPlane} \\
-165 & Rational numbers & $\ZFC$ & \texttt{Rat} \\
-166 & Rationals with a focal point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension Rat} \\
-167 & Real line & $\ZFC$ & \texttt{Real} \\
-168 & Real line with a cocountable point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RealsCocountablePoint} \\
-169 & Right order reals times the discrete reals & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpper Real x WithDiscreteTopology Real} \\
-170 & Right order topology on $\mathbb{R}$ & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpper Real} \\
-171 & Rubin-Schori-Walsh space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RSWSpace} \\
-172 & Rudin's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RudinDowker.\allowbreak{}Space} \\
-173 & Scott's modified Arens square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ScottArensSquare} \\
-174 & Sequentially compact non-Urysohn Hausdorff space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}SeqCompactNonUrysohnHausdorff} \\
-175 & Sequentially compact Tychonoff corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}SeqCompactTychonoffCorkscrew} \\
-176 & Sierpi\'nski space & $\ZFC$ & \texttt{Prop} \\
-177 & Solomon's scattered space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SolomonScattered} \\
-178 & Sorgenfrey line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SorgenfreyLine} \\
-179 & Sorgenfrey plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SorgenfreyLine x TopologyByExample.\allowbreak{}SorgenfreyLine} \\
-180 & Stone--\v{C}ech compactification of the natural numbers & $\ZFC$ & \texttt{Ultrafilter Nat} \\
-181 & Stone--\v{C}ech remainder of $[0, \infty) \times [0, 1]^{2^{\mathfrak{c}}}$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BetaHalfLineHighWeightRemainder.\allowbreak{}Space} \\
-182 & Strong parallel line topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}StrongParallelLine} \\
-183 & Strong ultrafilter topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}StrongUltrafilter} \\
-184 & Successors of countable limit ordinals & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DiscreteSourceCardinalities.\allowbreak{}OrdinalSpace} \\
-185 & Sum of a point and the Sierpi\'nski space & $\ZFC$ & \texttt{Unit + Prop} \\
-186 & Sum of a point and the two-point indiscrete space & $\ZFC$ & \texttt{Unit + WithTopology Bool top} \\
-187 & Sum of four real lines & $\ZFC$ & \texttt{(Real + Real) + (Real + Real)} \\
-188 & Sum of the countable power of the Franklin--Rajagopalan space and the one-point compactification of the rational sequence topology & $\ZFC$ & \texttt{(Nat -> TopologyByExample.\allowbreak{}FranklinRajagopalan) + OnePoint TopologyByExample.\allowbreak{}RationalSequence} \\
-189 & Sum of the Franklin--Rajagopalan space and the one-point compactification of the rational sequence topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalan + OnePoint TopologyByExample.\allowbreak{}RationalSequence} \\
-190 & Sum of the initial part of the Franklin--Rajagopalan space and the countably infinite discrete space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalanInitial + Nat} \\
-191 & The all-pairs Misra limit & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MisraAllPairs.\allowbreak{}Limit} \\
-192 & The deleted ordinal square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedOrdinalSquare} \\
-193 & The MAD $\Psi$-space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MADPsiSpace} \\
-194 & The original fourteen-set example & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosureComplementSubsets.\allowbreak{}OriginalSpace} \\
-195 & The Stone--\v{C}ech remainder of the natural numbers & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}StoneCechRemainder} \\
-196 & Three-point space with open sets $\emptyset$, \{0, 1\} and the whole space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension (WithTopology Bool top)} \\
-197 & Three-point space with open sets $\emptyset$, \{0\} and the whole space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedExtension (WithTopology Bool top)} \\
-198 & Topologist's sine curve chain & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Spaces.\allowbreak{}TopologistsSineCurveChain.\allowbreak{}Space} \\
-199 & Two-point indiscrete space & $\ZFC$ & \texttt{WithTopology Bool top} \\
-200 & Tychonoff corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}TychonoffCorkscrew.\allowbreak{}Space} \\
-201 & Ultrafilter bridge tree over Balogh's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BridgeProfiles.\allowbreak{}BaloghOnly} \\
-202 & Ultrafilter bridge tree over the Tychonoff plank & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BridgeProfiles.\allowbreak{}Plank} \\
-203 & Uncountable discrete space & $\ZFC$ & \texttt{WithDiscreteTopology Real} \\
-204 & Uncountable particular point topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedExtension (WithDiscreteTopology Real)} \\
-205 & Uniform cone over the Tychonoff corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}UniformConeCorkscrew.\allowbreak{}Space} \\
-206 & Van Douwen's anti-Hausdorff Fr\'echet space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}VanDouwen.\allowbreak{}Space TopologyByExample.\allowbreak{}MADSlicing.\allowbreak{}labelledFamily} \\
-207 & Vaughan's space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}VaughanSpace} \\
-208 & A compact Suslin interval & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinProductCone.\allowbreak{}Interval required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
-209 & A nowhere-separable Suslin line & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinLine.\allowbreak{}Space required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
-210 & Erd\H{o}s norm-graph extension & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ErdosNormExtension} \\
-211 & Erd\H{o}s space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ErdosSpace} \\
-212 & Euclidean plane & $\ZFC$ & \texttt{Real x Real} \\
-213 & Nyikos's diamond Dowker space & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}NyikosDowker.\allowbreak{}Space required\_pos\_diamond} \\
-214 & The Cantor cone with Suslin height & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinCantorCone.\allowbreak{}ConditionalSpace required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
-215 & Todor\v{c}evi\'c's strong S-space & $\mathfrak{b}=\aleph_1$ & \texttt{TopologyByExample.\allowbreak{}TodorcevicStrongSSpace} \\
-216 & Unit interval & $\ZFC$ & \texttt{unitInterval} \\
+1 & $\omega_1$ tail extension of $\mathbb{Q}$ times an indiscrete pair & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailRationalsIndiscrete} \\
+2 & $\omega_1$ tail extension of the Bernstein connected set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailBernstein} \\
+3 & $\omega_1$ tail extension of the Bernstein connected set times an indiscrete pair plus a point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailBernsteinIndiscrete} \\
+4 & $\omega_1$ tail extension of the comb space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailComb} \\
+5 & $\omega_1$ tail extension of the indiscrete loop blow-up of the Hewitt star & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailHewittStarIndiscreteLoop} \\
+6 & $\omega_1$ tail extension of the Kirch space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailKirch} \\
+7 & $\omega_1$ tail extension of the Kirch space times an indiscrete pair plus a point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailKirchIndiscrete} \\
+8 & $\omega_1$ tail extension of the Nov\'ak space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailNovak} \\
+9 & $\omega_1$ tail extension of the Nov\'ak space times an indiscrete pair plus a point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailNovakIndiscrete} \\
+10 & $\omega_1$ tail extension of the two-zero poset times an indiscrete pair & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOneTailPosetIndiscrete} \\
+11 & Alexandroff duplicate of the Cantor set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AlexandroffDuplicateCantor.\allowbreak{}Space} \\
+12 & Alexandroff plank & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AlexandroffPlank} \\
+13 & Alexandroff square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AlexandroffSquare} \\
+14 & Altered long ray & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AlteredLongRay} \\
+15 & Appert space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Appert} \\
+16 & Arcless frame & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SineFrame.\allowbreak{}Frame} \\
+17 & Arcless hereditarily decomposable continuum & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SineInsertionConstruction.\allowbreak{}Space} \\
+18 & Arens square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ArensSquare} \\
+19 & Arens--Fort space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ArensFort} \\
+20 & Baire space & $\ZFC$ & \texttt{Nat -> Nat} \\
+21 & Bernstein graph over the continuum Cantor cube & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DenseBernsteinGraph.\allowbreak{}onDense TopologyByExample.\allowbreak{}CantorCubeContinuum.\allowbreak{}Space} \\
+22 & Bernstein's connected set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BernsteinPlane.\allowbreak{}carrier} \\
+23 & Bernstein--Niemytzki corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BernsteinNiemytzkiCorkscrew.\allowbreak{}Space} \\
+24 & Bing's Example G & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BingExampleG.\allowbreak{}Space} \\
+25 & Bing's Example H & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BingExampleH.\allowbreak{}Space} \\
+26 & Bouquet of pseudo-arcs over the split interval & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SplitIntervalPseudoArc.\allowbreak{}Space} \\
+27 & Branch-closed Noetherian space on the binary tree & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AlmostDisjointNoetherianNat} \\
+28 & Butterfly space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Butterfly} \\
+29 & Cantor cube of weight $2^{\mathfrak{c}}$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CantorCubeTwoToC.\allowbreak{}Space} \\
+30 & Cantor set & $\ZFC$ & \texttt{Nat -> Bool} \\
+31 & Circle & $\ZFC$ & \texttt{Circle} \\
+32 & Circle power indexed by the subsets of the real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LargeCirclePower.\allowbreak{}Space} \\
+33 & Circle with a doubled convergent sequence & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CircleDoubledSequence} \\
+34 & Circle with two origins & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CircleTwoOrigins} \\
+35 & Closed extension of the countable power of the first uncountable ordinal & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedExtension (Nat -> TopologyByExample.\allowbreak{}OmegaOne)} \\
+36 & Closed extension of the first uncountable ordinal & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedExtension TopologyByExample.\allowbreak{}OmegaOne} \\
+37 & Closed infinite broom & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedInfiniteBroom} \\
+38 & Closed interval with two isolated points & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IntervalTwoPoints.\allowbreak{}Space} \\
+39 & Closed long ray & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}LongRay} \\
+40 & Closed ordinal space $[0, \mathfrak{c}^+]$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedOrdinalCPlus.\allowbreak{}Space} \\
+41 & Closed ordinal space $[0, \omega_1]$ & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}OmegaOne} \\
+42 & Closed upper half-plane & $\ZFC$ & \texttt{Real x Set.\allowbreak{}Ico (0 : Real) 1} \\
+43 & Closed-ray topology on a countable set with a least and a greatest element, not conversely well-ordered & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpperSet (Set.\allowbreak{}Icc (0 : Rat) 1)} \\
+44 & Closed-ray topology on a set with a least element in which every countable subset is bounded & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpperSet TopologyByExample.\allowbreak{}OmegaOne} \\
+45 & Cocountable fibre attachment & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CocountableFibre.\allowbreak{}RealSpace} \\
+46 & Cocountable sequence wedge with $\mathfrak c$ arms & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ExceptionWedge.\allowbreak{}Space Real true (TopologyByExample.\allowbreak{}ExceptionWedge.\allowbreak{}origin false)} \\
+47 & Cocountable topology on an uncountable set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CocountableTopology Real} \\
+48 & Cofinite extension of Nov\'ak's space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Spaces.\allowbreak{}NovakCofiniteExtension.\allowbreak{}Space} \\
+49 & Cofinite sequence wedge with $\mathfrak c$ arms & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ExceptionWedge.\allowbreak{}Space Real false (TopologyByExample.\allowbreak{}ExceptionWedge.\allowbreak{}origin false)} \\
+50 & Cofinite topology on a countably infinite set & $\ZFC$ & \texttt{CofiniteTopology Nat} \\
+51 & Cofinite topology on a set of at least continuum size & $\ZFC$ & \texttt{CofiniteTopology Real} \\
+52 & Collapsed Erd\H{o}s dispersion space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CollapsedErdosInfinity} \\
+53 & Column-limit grid & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ColumnLimitGrid} \\
+54 & Comb of sine continuum networks & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}NetworkAttachment.\allowbreak{}Comb} \\
+55 & Compact uncountable star & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompactUncountableStar} \\
+56 & Compact-transversal Cantor strip & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClopenTransversalSeed.\allowbreak{}Space} \\
+57 & Compactified Cantor-fibre dispersion space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompactDispersionCantor} \\
+58 & Compactified Cantor-fibre dispersion space with an attached open point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AttachedCompactDispersionCantor} \\
+59 & Complement of the fourteen-set example & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosureComplementSubsets.\allowbreak{}ComplementSpace} \\
+60 & Complete arc space over Balogh's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Balogh.\allowbreak{}Arcs} \\
+61 & Complete Bernstein space over Balogh's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Balogh.\allowbreak{}Bernstein} \\
+62 & Complete Bernstein space over Bing's Example H & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BingHBernsteinSpace} \\
+63 & Complete Bernstein space over Rudin's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RudinBernsteinSpace} \\
+64 & Complete Bernstein space over Scott's modified Arens square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ScottArensBernsteinSpace} \\
+65 & Complete Erd\H{o}s dispersion space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompleteErdosInfinity} \\
+66 & Complete Erd\H{o}s space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompleteErdos} \\
+67 & Concentric circles & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ConcentricCircles} \\
+68 & Cone over the lexicographic square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ConeLexicographicSquare} \\
+69 & Connected Eberlein comb & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ConnectedEberleinComb.\allowbreak{}Space} \\
+70 & Continuum power of the real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RealsContinuumPower} \\
+71 & Continuum power of the unit interval & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ContinuumCube} \\
+72 & Convergent sequence of non-Hausdorff compact spaces & $\ZFC$ & \texttt{OnePoint (OnePoint TopologyByExample.\allowbreak{}SequentialFan x Nat)} \\
+73 & Countable bouquet of circles & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CountableBouquet} \\
+74 & Countable chain of the gated $\beta\mathbb{N}$ fan & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompactChainSpaces.\allowbreak{}ChainGatedFan} \\
+75 & Countable chain of the gated continuum & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompactChainSpaces.\allowbreak{}ChainGated} \\
+76 & Countable chain of the pathless circle cone over the Franklin--Rajagopalan--slalom product & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PathlessCircleConeChains.\allowbreak{}Slalom} \\
+77 & Countable complement extension topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CountableComplementExtension} \\
+78 & Countable nested interval model & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpper NatOrderDual x WithTopology Bool top} \\
+79 & Countable power of an uncountable discrete space & $\ZFC$ & \texttt{Nat -> WithDiscreteTopology Real} \\
+80 & Countable power of the first uncountable ordinal & $\ZFC$ & \texttt{Nat -> TopologyByExample.\allowbreak{}OmegaOne} \\
+81 & Countable power of the Franklin--Rajagopalan space & $\ZFC$ & \texttt{Nat -> TopologyByExample.\allowbreak{}FranklinRajagopalan} \\
+82 & Countable power of the line with two origins & $\ZFC$ & \texttt{Nat -> TopologyByExample.\allowbreak{}LineWithOrigins Bool} \\
+83 & Countable-cofinality ordinals up to $\omega_1 \cdot \omega$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}CountableCofinalityOrdinalsSpace} \\
+84 & Countably infinite discrete space & $\ZFC$ & \texttt{Nat} \\
+85 & Countably infinite indiscrete space & $\ZFC$ & \texttt{WithTopology (Nat) top} \\
+86 & Cube of the pathless circle limit & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Pathless.\allowbreak{}Cube} \\
+87 & Cylinder over the circle power indexed by the subsets of the real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CirclePowerCylinder.\allowbreak{}Space (Set Real)} \\
+88 & Deleted Bernstein--Niemytzki corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BernsteinNiemytzkiCorkscrew.\allowbreak{}Deleted} \\
+89 & Deleted diameter topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedDiameter} \\
+90 & Deleted Dieudonn\'e plank & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedDieudonnePlank} \\
+91 & Deleted integer topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedIntegerContinuum.\allowbreak{}Space} \\
+92 & Deleted radius topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedRadius} \\
+93 & Deleted rational Bernstein--Niemytzki corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}DeletedRatNiemytzkiCorkscrew} \\
+94 & Deleted sequence of intervals topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedSequenceOfIntervals} \\
+95 & Deleted Tychonoff corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedTychonoffCorkscrew.\allowbreak{}Space} \\
+96 & Deleted Tychonoff plank & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedTychonoffPlank} \\
+97 & Dense arcless comb & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ArclessComb.\allowbreak{}DenseComb} \\
+98 & Dense segment fan & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DenseSegmentFan.\allowbreak{}Space} \\
+99 & Disjoint union of finite cubes & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DisjointCubes} \\
+100 & Dispersion Cantor chain with an attached open point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AttachedDispersionCantorChain} \\
+101 & Divisor topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DivisorTopology} \\
+102 & Double arrow space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DoubleArrow} \\
+103 & Double arrow square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DoubleArrow x TopologyByExample.\allowbreak{}DoubleArrow} \\
+104 & Double of Solomon's scattered space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ScatteredDoubleSolomon.\allowbreak{}Space} \\
+105 & Double origin plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DoubleOriginPlane} \\
+106 & Double pointed cocountable topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CocountableTopology Real x WithTopology Bool top} \\
+107 & Double pointed reals & $\ZFC$ & \texttt{Real x WithTopology Bool top} \\
+108 & Doubled discrete real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DoubledDiscreteReals.\allowbreak{}Space} \\
+109 & Either--or topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension (WithDiscreteTopology Real) + Bool} \\
+110 & Ellentuck topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Ellentuck} \\
+111 & Eventually-zero real sequences & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FiniteSupportSequences} \\
+112 & Everywhere doubled line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}EverywhereDoubledLine} \\
+113 & Excluded point topology on a countable set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension Bool} \\
+114 & Excluded point topology on an uncountable set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension (WithDiscreteTopology Real)} \\
+115 & Finite discrete space with at least two points & $\ZFC$ & \texttt{Bool} \\
+116 & Finite-support power of the closed ordinal interval & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FiniteSupportOrdinalPower.\allowbreak{}Space} \\
+117 & Finite-support real power with index set of cardinality $\mathfrak c$ & $\ZFC$ & \texttt{(TopologyByExample.\allowbreak{}FiniteRealPower Real)} \\
+118 & First uncountable ordinal & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOne} \\
+119 & First uncountable ordinal times the continuum cube & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OmegaOne x TopologyByExample.\allowbreak{}ContinuumCube} \\
+120 & Fort space on an uncountable set & $\ZFC$ & \texttt{OnePoint (WithDiscreteTopology Real)} \\
+121 & Fortissimo space glued to Sierpi\'nski space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FortissimoSierpinski} \\
+122 & Fortissimo space of cardinality $\aleph_1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Fortissimo TopologyByExample.\allowbreak{}FortissimoCardinalities.\allowbreak{}AlephOne} \\
+123 & Fortissimo space on an uncountable set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Fortissimo Real} \\
+124 & Franklin triangles & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinTriangles.\allowbreak{}K} \\
+125 & Franklin--Rajagopalan space with a point at infinity & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalanPoint} \\
+126 & Free ultrafilter topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}UltrafilterTopology (Filter.\allowbreak{}hyperfilter Nat)} \\
+127 & Gao's space of binary functions & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Gao.\allowbreak{}Space} \\
+128 & Gated continuum & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Gated.\allowbreak{}Space} \\
+129 & Gillman--Jerison's $\Lambda$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}GillmanJerisonLambda} \\
+130 & Golomb space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}GolombSpace} \\
+131 & Helly space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Helly.\allowbreak{}Space} \\
+132 & Hewitt condensation of the complete arc space over Rudin's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}HewittCondensedRudinArc} \\
+133 & Hewitt condensation of the uniform cone over Bernstein's connected set & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}HewittCondensedBernsteinCone} \\
+134 & Hewitt star indiscrete loop & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}HewittStarIndiscreteLoop} \\
+135 & Hewitt's condensed corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}HewittCondensedCorkscrew.\allowbreak{}Space} \\
+136 & Hjalmar Ekdal topology & $\ZFC$ & \texttt{Nat x Prop} \\
+137 & Indiscrete irrational extension of the real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IndiscreteIrrationalExtension} \\
+138 & Infinite broom & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}InfiniteBroom} \\
+139 & Initial part of the Franklin--Rajagopalan space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalanInitial} \\
+140 & Integer broom & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IntegerBroom} \\
+141 & Integer chain of cofinite naturals & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CofiniteNatChain} \\
+142 & Interlocking interval topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}InterlockingInterval} \\
+143 & Irregular lattice topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IrregularLattice} \\
+144 & Join of the cofinite and left ray topologies on $\omega_1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CofiniteLeftRayOmegaOne} \\
+145 & Join of the cofinite and left ray topologies on the rationals & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CofiniteLeftRayRat} \\
+146 & Join of the cofinite and modified right ray topologies on $\omega_1+1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CofiniteRightRayOmegaOnePlusOne} \\
+147 & Kat\v{e}tov's subspace of $\beta$$\mathbb{N}$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KatetovSubspace (Filter.\allowbreak{}hyperfilter Nat)} \\
+148 & Khalimsky line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KhalimskyLine} \\
+149 & Khalimsky topology on $\omega_1 + 1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KhalimskyOmegaOne} \\
+150 & Kirch space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KirchSpace} \\
+151 & Knaster--Kuratowski bouquet over the countable non-Urysohn space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}KnasterNonUrysohnBouquet} \\
+152 & Knaster--Kuratowski fan with an attached open point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}AttachedDispersionFan} \\
+153 & Knaster--Kuratowski quotient fan over Moore's L-space times the rationals & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MooreRationalFan.\allowbreak{}Space} \\
+154 & Lattice with two limit points & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}TwoLimitLattice} \\
+155 & Left ray topology on $\omega_1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LeftRay} \\
+156 & Lexicographic Dowker cone & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LexicographicDowkerCone} \\
+157 & Lexicographically ordered Hilbert cube & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LexicographicHilbertCube} \\
+158 & Lexicographically ordered unit square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LexicographicSquare} \\
+159 & Line with countably infinitely many origins & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LineWithOrigins Nat} \\
+160 & Long circle & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}OpenLongRay} \\
+161 & Long lexicographic product & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LongLexicographicProduct} \\
+162 & Long lexicographic ray & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LongLexicographicRay} \\
+163 & Long line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LongLine} \\
+164 & Long ray times the continuum cube & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LongRay x TopologyByExample.\allowbreak{}ContinuumCube} \\
+165 & Metric fan & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MetricFan} \\
+166 & Michael line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MichaelLine} \\
+167 & Misra's $E_0$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MisraE0} \\
+168 & Misra's Urysohn subspace & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MisraSubspace} \\
+169 & Modified Fort space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ModifiedFort Real} \\
+170 & Modified telophase space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ModifiedTelophase} \\
+171 & Moore's ZFC L-space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}MooreZfcLSpace} \\
+172 & Nested rectangles & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}NestedRectangles} \\
+173 & Niemytzki plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Niemytzki} \\
+174 & Novak space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}NovakSpace.\allowbreak{}Carrier} \\
+175 & One-point compactification of disjoint finite cubes & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}CompactCubes} \\
+176 & One-point compactification of the Hewitt condensation over the Bernstein cone & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpcHewittCondensedBernsteinCone} \\
+177 & One-point compactification of the Hewitt condensation over the comb space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpcHewittCondensedComb} \\
+178 & One-point compactification of the rational sequence topology & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}RationalSequence} \\
+179 & One-point compactification of the rationals & $\ZFC$ & \texttt{OnePoint Rat} \\
+180 & One-point space & $\ZFC$ & \texttt{Unit} \\
+181 & Open long ray & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenLongRay} \\
+182 & Open-natural extension of Bernstein's connected set times the two-point indiscrete space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenNatBernsteinIndiscrete} \\
+183 & Overlapping interval topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OverlappingInterval} \\
+184 & Plane with rational pairs removed & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}IrrationalCoordinatePlane} \\
+185 & Pointed rational extension of the real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PointedRationalExtension} \\
+186 & Poset with two zeros & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PosetTwoZeros} \\
+187 & Product of discrete naturals and their one-point compactification & $\ZFC$ & \texttt{Nat x OnePoint Nat} \\
+188 & Product of the Franklin--Rajagopalan space with its one-point compactification & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalan x OnePoint TopologyByExample.\allowbreak{}FranklinRajagopalan} \\
+189 & Product of the pathless circle limit and its diagonal quotient & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PathlessQuotient.\allowbreak{}Space} \\
+190 & Punctured fourth power of the pathless circle limit & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Pathless.\allowbreak{}Punctured} \\
+191 & Punctured open interval & $\ZFC$ & \texttt{Real + Real} \\
+192 & Radial interval topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RadialInterval} \\
+193 & Radial metric & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RadialMetric} \\
+194 & Radial plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RadialPlane} \\
+195 & Rational extension of the plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RationalExtensionPlane} \\
+196 & Rational numbers & $\ZFC$ & \texttt{Rat} \\
+197 & Rationals with a focal point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension Rat} \\
+198 & Real line & $\ZFC$ & \texttt{Real} \\
+199 & Real line with a cocountable point & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RealsCocountablePoint} \\
+200 & Right order reals times the discrete reals & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpper Real x WithDiscreteTopology Real} \\
+201 & Right order topology on $\mathbb{R}$ & $\ZFC$ & \texttt{Topology.\allowbreak{}WithUpper Real} \\
+202 & Rubin-Schori-Walsh space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RSWSpace} \\
+203 & Rudin's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}RudinDowker.\allowbreak{}Space} \\
+204 & Scattered product of $[0, 1]$ and $\omega_1$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ScatteredOmegaOneInterval} \\
+205 & Scattered product of $[0, 1]$ and $\omega_1$ with two top points & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ScatteredOmegaOneDoubleTop} \\
+206 & Scott's modified Arens square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ScottArensSquare} \\
+207 & Sequence porcupine over the real line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Porcupine.\allowbreak{}Sequences} \\
+208 & Sequentially compact non-Urysohn Hausdorff space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}SeqCompactNonUrysohnHausdorff} \\
+209 & Sequentially compact Tychonoff corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenProblemFrontierSpaces.\allowbreak{}SeqCompactTychonoffCorkscrew} \\
+210 & Sharp uniform metric bridge bouquet over the deleted rational Bernstein--Niemytzki corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}LiphamSharp.\allowbreak{}UniformRatCorkscrew} \\
+211 & Sierpi\'nski space & $\ZFC$ & \texttt{Prop} \\
+212 & Sine continuum network & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SineContinuumNetwork.\allowbreak{}Space} \\
+213 & Solomon's scattered space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SolomonScattered} \\
+214 & Sorgenfrey line & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SorgenfreyLine} \\
+215 & Sorgenfrey plane & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}SorgenfreyLine x TopologyByExample.\allowbreak{}SorgenfreyLine} \\
+216 & Stone--\v{C}ech compactification of the natural numbers & $\ZFC$ & \texttt{Ultrafilter Nat} \\
+217 & Stone--\v{C}ech remainder of $[0, \infty) \times [0, 1]^{2^{\mathfrak{c}}}$ & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BetaHalfLineHighWeightRemainder.\allowbreak{}Space} \\
+218 & Strong parallel line topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}StrongParallelLine} \\
+219 & Strong ultrafilter topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}StrongUltrafilter} \\
+220 & Successors of countable limit ordinals & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DiscreteSourceCardinalities.\allowbreak{}OrdinalSpace} \\
+221 & Sum of a point and the Sierpi\'nski space & $\ZFC$ & \texttt{Unit + Prop} \\
+222 & Sum of a point and the two-point indiscrete space & $\ZFC$ & \texttt{Unit + WithTopology Bool top} \\
+223 & Sum of four real lines & $\ZFC$ & \texttt{(Real + Real) + (Real + Real)} \\
+224 & Sum of the countable power of the Franklin--Rajagopalan space and the one-point compactification of the rational sequence topology & $\ZFC$ & \texttt{(Nat -> TopologyByExample.\allowbreak{}FranklinRajagopalan) + OnePoint TopologyByExample.\allowbreak{}RationalSequence} \\
+225 & Sum of the Franklin--Rajagopalan space and the one-point compactification of the rational sequence topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalan + OnePoint TopologyByExample.\allowbreak{}RationalSequence} \\
+226 & Sum of the initial part of the Franklin--Rajagopalan space and the countably infinite discrete space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalanInitial + Nat} \\
+227 & The all-pairs Misra limit & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MisraAllPairs.\allowbreak{}Limit} \\
+228 & The Bernstein subset of the meagre Peng--Wu vector space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PengWuBernstein.\allowbreak{}Space} \\
+229 & The colimit power of the gated continuum & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}GatedBetaFan.\allowbreak{}ColimitGated} \\
+230 & The deleted ordinal square & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}DeletedOrdinalSquare} \\
+231 & The fuzzy tower compactum & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FuzzyTower.\allowbreak{}Space} \\
+232 & The MAD $\Psi$-space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MADPsiSpace} \\
+233 & The meagre Peng--Wu vector space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PengWuVec.\allowbreak{}Meagre} \\
+234 & The original fourteen-set example & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosureComplementSubsets.\allowbreak{}OriginalSpace} \\
+235 & The Peng--Wu group & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PengWu.\allowbreak{}Space} \\
+236 & The Stone--\v{C}ech remainder of the natural numbers & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}StoneCechRemainder} \\
+237 & Three-point space with open sets $\emptyset$, \{0, 1\} and the whole space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension (WithTopology Bool top)} \\
+238 & Three-point space with open sets $\emptyset$, \{0\} and the whole space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedExtension (WithTopology Bool top)} \\
+239 & Topologist's sine curve chain & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Spaces.\allowbreak{}TopologistsSineCurveChain.\allowbreak{}Space} \\
+240 & Two-point indiscrete space & $\ZFC$ & \texttt{WithTopology Bool top} \\
+241 & Tychonoff corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}TychonoffCorkscrew.\allowbreak{}Space} \\
+242 & Ultrafilter bridge tree over Balogh's Dowker space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BridgeProfiles.\allowbreak{}BaloghOnly} \\
+243 & Ultrafilter bridge tree over the Tychonoff plank & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}BridgeProfiles.\allowbreak{}Plank} \\
+244 & Uncountable discrete space & $\ZFC$ & \texttt{WithDiscreteTopology Real} \\
+245 & Uncountable particular point topology & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ClosedExtension (WithDiscreteTopology Real)} \\
+246 & Uniform cone over the Tychonoff corkscrew & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}UniformConeCorkscrew.\allowbreak{}Space} \\
+247 & Unit interval & $\ZFC$ & \texttt{unitInterval} \\
+248 & Upper-set space of a rational affine group & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}Spaces.\allowbreak{}AffineOrder.\allowbreak{}Point} \\
+249 & Van Douwen's anti-Hausdorff Fr\'echet space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}VanDouwen.\allowbreak{}Space TopologyByExample.\allowbreak{}MADSlicing.\allowbreak{}labelledFamily} \\
+250 & Vaughan's space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}VaughanSpace} \\
+251 & A compact Suslin interval & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinProductCone.\allowbreak{}Interval required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
+252 & A nowhere-separable Suslin line & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinLine.\allowbreak{}Space required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
+253 & A small countably compact subspace of Fedorchuk's compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}SmallFedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
+254 & Alexandroff duplicate of Fedorchuk's compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}FedorchukDuplicate.\allowbreak{}Space required\_pos\_diamond} \\
+255 & Completely normal first-countable compact S-space under CH & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}LuzinCompactS.\allowbreak{}Space required\_pos\_ch} \\
+256 & Connected completely normal first-countable compact S-space under CH & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}LuzinCombCompact.\allowbreak{}Space required\_pos\_ch} \\
+257 & Connected Fedorchuk compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}ConnectedFedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
+258 & Connected one-point compactification of the Kunen line on the unit interval under CH & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}ConeKunenLine.\allowbreak{}Space required\_pos\_ch} \\
+259 & Diamond scattered interval double-fibre quotient & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Conj3ScatteredNormalZD.\allowbreak{}SpaceNotTS required\_pos\_diamond} \\
+260 & Diamond scattered interval single-fibre quotient & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Conj3ScatteredNormalZD.\allowbreak{}SpaceTS required\_pos\_diamond} \\
+261 & Erd\H{o}s norm-graph extension & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ErdosNormExtension} \\
+262 & Erd\H{o}s space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ErdosSpace} \\
+263 & Euclidean plane & $\ZFC$ & \texttt{Real x Real} \\
+264 & Fedorchuk's compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Fedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
+265 & Filippov's blown-up disk & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}FilippovDisk required\_pos\_ch} \\
+266 & Kunen's Corson compactum & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}KunenChCorson.\allowbreak{}Space required\_pos\_ch} \\
+267 & Miller attachment of the diamond scattered compactification & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}S2MillerRefinements.\allowbreak{}MillerDiamondCompact required\_pos\_diamond} \\
+268 & Miller attachment of the diamond scattered sum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}S2MillerRefinements.\allowbreak{}MillerDiamondSum required\_pos\_diamond} \\
+269 & Miller attachment of Todor\v{c}evi\'c's strong S-space & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}S2MillerRefinements.\allowbreak{}MillerTodorcevicStrongS required\_pos\_ch} \\
+270 & Miller cone blow-up over Nyikos's diamond Dowker space & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}MillerNyikosBlowUp required\_pos\_diamond} \\
+271 & Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\mathbb{N}$ compactification & $\mathsf{MA}_{\aleph_1}$, $\mathsf{NSV}$ & \texttt{TopologyByExample.\allowbreak{}NsvGammaNCompact.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_aleph\_2d\_one required\_pos\_nsv\_2d\_tower} \\
+272 & Nyikos's diamond Dowker space & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}NyikosDowker.\allowbreak{}Space required\_pos\_diamond} \\
+273 & One-point compactification of the Cantor-tree Mr\'owka space on a Q-set & $\mathsf{MA}_{\sigma}$, $\neg\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}MrowkaQSetCompact.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_sigma\_2d\_centred required\_neg\_ch} \\
+274 & Punctured Fedorchuk compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}PuncturedFedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
+275 & Scattered plane with one line collapsed & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}CHScattered.\allowbreak{}Single required\_pos\_ch} \\
+276 & Scattered plane with two lines collapsed & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}CHScattered.\allowbreak{}Double required\_pos\_ch} \\
+277 & Suslin double arrow & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinDoubleArrow.\allowbreak{}ConditionalSpace required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
+278 & The Cantor cone with Suslin height & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinCantorCone.\allowbreak{}ConditionalSpace required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
+279 & Todor\v{c}evi\'c's strong S-space & $\mathfrak{b}=\aleph_1$ & \texttt{TopologyByExample.\allowbreak{}TodorcevicStrongSSpace} \\
+280 & Torus & $\ZFC$ & \texttt{Circle x Circle} \\
+281 & Tychonoff plank & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}OmegaOne x Set.\allowbreak{}Iio (Ordinal.\allowbreak{}omega0 + 1 : Ordinal.\allowbreak{}\{0\})} \\
+282 & Zero-dimensional Gruenhage--Nyikos square $D(Q)^2$ & $\mathsf{MA}_{\sigma}$, $\neg\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}GruenhageNyikosZd.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_sigma\_2d\_centred required\_neg\_ch} \\
+283 & Zero-dimensional Parovi\v{c}enko compactification of $\mathbb{N}$ with Suslin remainder & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinParovicenkoZeroDim.\allowbreak{}Space required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
 \end{longtable}
 \endgroup

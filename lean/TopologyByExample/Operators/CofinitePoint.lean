@@ -5,7 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CoreCompactTransfers
+public import TopologyByExample.Spaces.RadialPlane
+public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.Indiscrete
+public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.TinyBundle026
+public import TopologyByExample.Theorems.TinyBundle048
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Adjoining a point with cofinite neighbourhoods
@@ -48,7 +54,8 @@ instance [Countable X] : Countable (CofinitePoint X) :=
     intro x y
     cases x <;> cases y <;> simp [code]).countable
 
-private theorem base_injective : Function.Injective (base : X → CofinitePoint X) :=
+/-- The inclusion of the original space into its cofinite-point extension is injective. -/
+theorem base_injective : Function.Injective (base : X → CofinitePoint X) :=
   fun _ _ ↦ base.inj
 
 /-- Adding one point preserves and reflects countability. -/

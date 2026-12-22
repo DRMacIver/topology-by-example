@@ -3,9 +3,11 @@ name: Open extension of the one-point space
 construction:
   operator: open-extension
   args: [one-point-space]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OpenExtension Unit"
-  module: TopologyByExample.Operators.OpenExtension
+  module: TopologyByExample.Operators.SparseTwin001
 forms:
   subject: the open extension of the one-point space
 ---
@@ -15,4 +17,4 @@ The space is the [open extension](../../operators/open-extension.md) of the [one
 
 ## Description
 
-The one-point space is [arc connected](../../properties/arc-connected.md) and [locally arc connected](../../properties/locally-arc-connected.md), while its open extension is [not arc connected](../../theorems/open-extension-not-arc-connected-of-totally-path-disconnected.md) and hence [not locally arc connected](../../theorems/open-extension-locally-arc-connected.md).
+The one-point space is [injectively path connected](../../properties/injectively-path-connected.md) and [locally injectively path connected](../../properties/locally-injectively-path-connected.md), while its open extension is [not injectively path connected](../../theorems/open-extension-not-injectively-path-connected-of-totally-path-disconnected.md) and hence [not locally injectively path connected](../../theorems/open-extension-locally-injectively-path-connected.md).

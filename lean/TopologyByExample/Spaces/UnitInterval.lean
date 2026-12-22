@@ -8,10 +8,6 @@ module
 import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
-public import Mathlib.Topology.Connected.PathConnected
-public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.UnitInterval
 
 /-!
 # The unit interval

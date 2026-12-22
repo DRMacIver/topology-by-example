@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.NovakTightness
-public import TopologyByExample.Theorems.LinesWithOrigins
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Doubling a nonprincipal point of Novák's space

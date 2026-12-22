@@ -1,0 +1,25 @@
+problem_id: TBE-OP-11115
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_11115"
+    forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under binary-souslin-tree (witnessed by `compact-suslin-interval`)."
+    points: 5
+  - resolution: proved
+    date: "2026-12-19"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IteratedBingSolutions.tbe_op_11115
+    points: 5
+    notes: >-
+      The uniform cone over the iterated Bing space is perfectly normal and
+      has the fixed-point property. It has the countable chain condition
+      and cardinality above two to the continuum, ruling out submetrizability.

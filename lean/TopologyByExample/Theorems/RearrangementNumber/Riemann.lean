@@ -5,12 +5,9 @@ Authors: Vinicius de Oliveira Rodrigues, David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.RearrangementNumber.Series
-public import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Tactic
 public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Logic.Equiv.Fintype
-public import Mathlib.Data.Finset.Sort
-public import Mathlib.Tactic
+public import TopologyByExample.Theorems.SparseTwin005
 
 /-!
 # Riemann

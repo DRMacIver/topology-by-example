@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6001
+resolution: disproved
+date: '2026-12-14'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NiemytzkiCompactOpen.op6001
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/842
+notes: 'No: composition fails at the identity for the Niemytzki plane. The result is proved for any subspace
+  of the Niemytzki plane containing the open upper half-plane and the origin p. Homeomorphisms of the
+  plane fixing everything below a positive height lift to the subspace. With L the slanted segment {(10y,
+  y) : 0 <= y <= 1/100} and U = {p} together with the tangent disc of radius 1, a square push inside a
+  small tangent disc D(0, s) moves a point of L down to a point far from D(0, s/4), and a second square
+  push missing the given compact set moves it out of U; both pass every compact-open test near the identity.
+  Not checked by a human. Not claimed as new.'
+points: 20

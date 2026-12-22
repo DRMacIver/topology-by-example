@@ -41,9 +41,9 @@
 {# A study's combinations: the minimal impossible combinations (after the diagram of
    ``hierarchy``), the decide control, the combinations that occur, and those whose status is
    open or independent of ZFC. ``h`` is the heading level of its sections. #}
-{% macro study(sid, h=2) %}
+{% macro study(sid, h=2, made=none) %}
 {% if site.c.slices[sid].sparse %}
-{{ sparse_study(sid, h) }}
+{{ sparse_study(sid, h, made) }}
 {% else %}
 {% set s = site.c.slices[sid] %}
 {% set st = site.studies[sid] %}
@@ -133,7 +133,7 @@
   <p class="example">{% if o.kind == "witness" or site.drafts %}{{ site.expr_html(o.expression, root) }}{% if o.rv.requires and not o.basic %} <span class="req">(assuming {% for a in o.rv.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}{% endif %}{% if o.kind != "witness" %} {{ site.mark_html("expected") }}{{ site.awaiting_html(o.awaiting) }}{% endif %}</p>
   <p class="combo-values">{{ site.values_html(sid, o.rv.values) }}</p>
   {% if site.c.slices[sid].sparse and o.kind == "witness" %}
-    <p>{{ site.see_lean("slice-witness", sid ~ "/" ~ o.rv.row, root, "Proof") }}</p>
+    <p>{{ site.sparse_proofs(sid, o.rv, root) }}</p>
     {% for cd in site.studies[sid].sparse_conditionals.get(o.rv.row, []) if cd.witness_kind == "witness" %}
       <p>{{ site.conditional_html(cd, root) }}</p>
     {% endfor %}
@@ -142,9 +142,9 @@
 {% endmacro %}
 
 {# ``groups`` (optional): the columns in groups, (``ColumnGroup``, properties), labelled above them. #}
-{% macro matrix(spaces, props, caption, cap_id, groups=none) %}
+{% macro matrix(spaces, props, caption, cap_id, groups=none, made=none) %}
 {% set ns = namespace(open=false, expected=false) %}
-{% for sid in spaces %}{% for p in props %}{% set cell = site.cell.get((sid, p)) %}{% if cell is none or cell.value == "unknown" %}{% set ns.open = true %}{% elif cell.status != "lean" %}{% set ns.expected = true %}{% endif %}{% endfor %}{% endfor %}
+{% if made %}{% set ns.open = made.open %}{% set ns.expected = made.expected %}{% else %}{% for sid in spaces %}{% for p in props %}{% set cell = site.cell.get((sid, p)) %}{% if cell is none or cell.value == "unknown" %}{% set ns.open = true %}{% elif cell.status != "lean" %}{% set ns.expected = true %}{% endif %}{% endfor %}{% endfor %}{% endif %}
 {% if ns.open %}<p class="legend nv-legend" role="note">{{ site.value_html("unknown") }}: no verified value is recorded. Researched questions link to the <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>.</p>{% endif %}
 {{ nv_legend(false, ns.expected) }}
 <div class="table-scroll{% if groups %} matrix-scroll{% endif %}" role="region" aria-labelledby="{{ cap_id }}" tabindex="0">
@@ -154,6 +154,8 @@
   <thead>{% if groups %}<tr class="groups"><th scope="col" class="corner" rowspan="2">Space</th>{% for g, ps in groups %}<th scope="colgroup" colspan="{{ ps|length }}" class="group">{{ site.group_label(g, root) }}</th>{% endfor %}</tr>
     <tr>{% else %}<tr><th scope="col" class="corner">Space</th>{% endif %}{% for p in props %}{{ vhead("property", p) }}{% endfor %}</tr></thead>
   <tbody>
+  {% if made %}
+{{ made.rows }}{% else %}
   {% for kind, sid in site.grouped_rows(spaces) %}
     {% if kind == "family" %}
     <tr class="family-row"><th scope="rowgroup" colspan="{{ props|length + 1 }}">{{ site.link("family", sid, root) }}</th></tr>
@@ -166,6 +168,7 @@
     </tr>
     {% endif %}
   {% endfor %}
+  {% endif %}
   </tbody>
 </table>
 </div>
@@ -225,7 +228,11 @@
 {% macro algorithm(sid) %}
 {% if site.c.slices[sid].sparse %}
 {% set ss = site.study_summary(sid) %}
-{% if ss.coverage_verified %}Every space has one of the {{ ss.candidates }} candidate combinations. The {{ ss.occurring }} displayed examples give a lower bound; hence between {{ ss.occurring }} and {{ ss.candidates }} combinations occur. {{ site.see_lean("slice-correctness", sid, root, "Classification") }} · {{ site.see_lean("slice-coverage", sid, root, "Coverage") }} · {{ site.see_lean("slice-bounds", sid, root, "Bounds") }}.{% else %}The candidate cover has not yet been verified.{% endif %}
+{% if ss.coverage_verified and site.c.slices[sid].sparse.manifest.get("external_sat") %}
+A SAT solver enumerated the {{ ss.candidates }} combinations compatible with the proved implications.
+The examples establish that at least {{ ss.occurring }} combinations occur.
+The enumeration and the construction of examples are checked outside Lean using the formalized theorems and examples.
+{% elif ss.coverage_verified %}Every space has one of the {{ ss.candidates }} candidate combinations. The {{ ss.occurring }} displayed examples give a lower bound; hence between {{ ss.occurring }} and {{ ss.candidates }} combinations occur. {{ site.see_lean("slice-correctness", sid, root, "Classification") }} · {{ site.see_lean("slice-coverage", sid, root, "Coverage") }} · {{ site.see_lean("slice-bounds", sid, root, "Bounds") }}.{% else %}The candidate cover has not yet been verified.{% endif %}
 {% else %}
 {% set ss = site.study_summary(sid) %}
 {% if site.slice_algorithm(sid) %}
@@ -317,8 +324,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 {% endif %}
 </section>
 {% endif %}
-{% for oid in site.c.operators|sort %}
-{% set ots = ts|selectattr("operator", "equalto", oid)|list %}
+{% for oid, ots in site.theorems_by_operator(ts) %}
 {% if ots %}
 <section data-filter-group aria-labelledby="tg-op-{{ oid }}-{{ h }}">
 <{{ hx }} id="tg-op-{{ oid }}-{{ h }}">Constructions: {{ site.link("operator", oid, root) }} <span class="group-count">{{ ots|length }}</span></{{ hx }}>
@@ -448,7 +454,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 <p>The number of combinations occurring in ZFC lies between {{ ss.realised.min }} and {{ ss.realised.max }}. Each conditional example below states its own additional assumptions.</p>
 {% endmacro %}
 
-{% macro sparse_study(sid, h=2) %}
+{% macro sparse_study(sid, h=2, made=none) %}
 {% set s = site.c.slices[sid] %}{% set st = site.studies[sid] %}{% set ss = site.study_summary(sid) %}{% set hx = "h" ~ h %}
 {% set hy = site.hierarchy(sid, root) %}
 <div class="study sparse-study" data-study="{{ sid }}">
@@ -475,23 +481,23 @@ Each answer is checked individually; the decision procedure as a whole is not ye
     <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations with examples in ZFC</{{ hx }}>
     <p>Each example has exactly the indicated properties.</p>
     <form class="filters js-only" aria-label="Filter the combinations that occur"><fieldset class="f-props"><legend>Fix properties</legend>{% for p in s.properties %}<label><span>{{ site.name("property", p) }}</span><select data-index="{{ loop.index0 }}"><option value="">either</option><option value="1">has</option><option value="0">lacks</option></select></label>{% endfor %}</fieldset><p class="count" aria-live="polite"></p></form>
-    <ul class="occ-list">{% for o in st.occurring %}{{ occurrence(sid, o) }}{% endfor %}</ul>
+    <ul class="occ-list">{% if made %}{{ made.occurring }}{% else %}{% for o in st.occurring %}{{ occurrence(sid, o) }}{% endfor %}{% endif %}</ul>
   </section>
-  {% if st.independent %}<section aria-labelledby="ind-{{ sid }}"><{{ hx }} id="ind-{{ sid }}">Combinations independent of ZFC</{{ hx }}><ul>{% for rv in st.independent %}<li id="i-{{ sid }}-{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}</ul></section>{% endif %}
+  {% if st.independent %}<section aria-labelledby="ind-{{ sid }}"><{{ hx }} id="ind-{{ sid }}">Combinations independent of ZFC</{{ hx }}><ul>{% if made %}{{ made.independent }}{% else %}{% for rv in st.independent %}<li id="i-{{ sid }}-{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}{% endif %}</ul></section>{% endif %}
   {% set conditional_rows = site.sparse_conditional_rows(sid) %}
   {% if conditional_rows %}<section class="conditional-combos" aria-labelledby="conditional-{{ sid }}"><{{ hx }} id="conditional-{{ sid }}">Examples under additional assumptions</{{ hx }}>
     <p>These {{ conditional_rows|length }} further combinations have examples under the assumptions stated for each one. These results do not establish existence in ZFC or independence from ZFC.</p>
-    <ul class="conditional-list">{% for rv in conditional_rows %}<li id="conditional-{{ sid }}-{{ rv.row }}" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}</ul>
+    <ul class="conditional-list">{% if made %}{{ made.conditional }}{% else %}{% for rv in conditional_rows %}<li id="conditional-{{ sid }}-{{ rv.row }}" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}{% endif %}</ul>
   </section>{% endif %}
   {% set conditional_refutations = site.sparse_conditionally_refuted_rows(sid) %}
   {% if conditional_refutations %}<section class="conditional-refutations" aria-labelledby="conditional-refutations-{{ sid }}"><{{ hx }} id="conditional-refutations-{{ sid }}">Impossibility under additional assumptions</{{ hx }}>
     <p>These {{ conditional_refutations|length }} combinations are impossible under the stated assumptions. Their status in ZFC is not settled here.</p>
-    <ul>{% for rv in conditional_refutations %}<li id="conditional-refutation-{{ sid }}-{{ rv.row }}" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}</ul>
+    <ul>{% if made %}{{ made.refuted }}{% else %}{% for rv in conditional_refutations %}<li id="conditional-refutation-{{ sid }}-{{ rv.row }}" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}{% endif %}</ul>
   </section>{% endif %}
   {% set unresolved_rows = site.sparse_unresolved_rows(sid) %}
   {% if unresolved_rows %}<section class="open-combos" aria-labelledby="open-{{ sid }}"><{{ hx }} id="open-{{ sid }}">The {{ unresolved_rows|length }} remaining candidates</{{ hx }}>
     <p>Researched open questions link to their problem pages. An unresolved combination without such a link records a gap here; it makes no claim about what is known in the literature.</p>
-    <ul class="open-list">{% for rv in unresolved_rows %}<li id="o-{{ sid }}-{{ rv.row }}" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}</ul>
+    <ul class="open-list">{% if made %}{{ made.unresolved }}{% else %}{% for rv in unresolved_rows %}<li id="o-{{ sid }}-{{ rv.row }}" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}{% endif %}</ul>
   </section>{% endif %}
 </div>
 {% endmacro %}

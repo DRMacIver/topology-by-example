@@ -8,7 +8,7 @@ conditions:
     lean_proof: "⟨TopologyByExample.CountableErdosStar.tip⟩"
 lean:
   type: TopologyByExample.CountableErdosStar.Space
-  module: TopologyByExample.Spaces.ErdosStars
+  module: TopologyByExample.Spaces.LeafBundle021
 forms:
   subject: the countable-dimensional Erdős star
 ---

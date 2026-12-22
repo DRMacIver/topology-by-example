@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ScottDefinitions
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Theorems.DispersionPoint
 
 /-!
 # Open Problems from the *SPM Bulletin* and Curated arXiv Surveys
@@ -120,11 +118,11 @@ belonging to `ℬ`. -/
 abbrev ChooseCovers {X : Type u} (𝒜 ℬ : Set (Set (Set X))) : Prop :=
   ∀ 𝒰 ∈ 𝒜, ∃ 𝒱 ⊆ 𝒰, 𝒱 ∈ ℬ
 
-/-- Open `ω`-groupable covers `O_{ω-gp}` of `X`. -/
+/-- Open `Ωᵍᵖ` covers in the single-member sense of Simon--Tsaban, before Theorem 19. -/
 abbrev openOmegaGroupableCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
-  {𝒰 | IsOpenCover 𝒰 ∧ ∃ P : ℕ → Set (Set X),
-    (∀ n, (P n).Finite ∧ P n ⊆ 𝒰) ∧ Pairwise (fun i j => Disjoint (P i) (P j)) ∧
-    ∀ F : Finset X, ∃ n, (F : Set X) ⊆ ⋃₀ (P n)}
+  {𝒰 | 𝒰 ∈ omegaCovers X ∧ ∃ P : ℕ → Set (Set X),
+    (∀ n, (P n).Finite ∧ (P n).Nonempty) ∧ Pairwise (fun i j => Disjoint (P i) (P j)) ∧
+    (⋃ n, P n) = 𝒰 ∧ ∀ F : Finset X, ∀ᶠ n in atTop, ∃ U ∈ P n, (F : Set X) ⊆ U}
 
 /-- Open `γ`-groupable covers `O_{γ-gp}` of `X`. -/
 abbrev openGammaGroupableCovers (X : Type u) [TopologicalSpace X] : Set (Set (Set X)) :=
@@ -187,7 +185,7 @@ abbrev HasPytkeevProperty (X : Type u) [TopologicalSpace X] : Prop :=
       ∀ U : Set X, IsOpen U → x ∈ U → ∃ n, B n ⊆ U
 
 /-- A space `X` has the *Reznichenko property* (weakly Fréchet-Urysohn) if whenever
-`x ∈ closure A`, there is a pairwise disjoint sequence of finite subsets of `A` every
+`x ∈ closure A` and `x ∉ A`, there is a pairwise disjoint sequence of finite subsets of `A` every
 neighborhood of `x` meets all but finitely many of. -/
 abbrev HasReznichenkoProperty (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ (A : Set X) (x : X), x ∈ closure A → x ∉ A →
@@ -292,11 +290,14 @@ abbrev AreMEquivalent (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] : P
     (∀ (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H]
       (g : Y → H), Continuous g → ∃! ψ : G →* H, Continuous ψ ∧ ∀ y, ψ (iY y) = g y)
 
-/-- A dcpo `P` is *meet-continuous* if it has binary infima and binary inf distributes over
-directed suprema. -/
-abbrev IsMeetContinuousDCPO (P : Type u) [SemilatticeInf P] : Prop :=
+/-- A dcpo `P` is *meet-continuous* (Kou, Liu and Luo) if whenever `x ≤ sup D` for a nonempty
+directed set `D`, the point `x` lies in the Scott closure of `↓x ∩ ↓D`: every Scott open set
+containing `x` contains some `y ≤ x` lying below an element of `D`. The definition applies to
+arbitrary dcpos, which need not have binary meets. -/
+abbrev IsMeetContinuousDCPO (P : Type u) [PartialOrder P] : Prop :=
   IsDCPO P ∧ ∀ (x : P) (D : Set P) (s : P),
-    D.Nonempty → DirectedOn (· ≤ ·) D → IsLUB D s → IsLUB ((fun d => x ⊓ d) '' D) (x ⊓ s)
+    D.Nonempty → DirectedOn (· ≤ ·) D → IsLUB D s → x ≤ s →
+      ∀ U : Set P, IsScottOpen U → x ∈ U → ∃ y ∈ U, y ≤ x ∧ ∃ d ∈ D, y ≤ d
 
 /-- A complete lattice `B` is *Boolean* (distributive and complemented). -/
 abbrev IsCompleteBooleanLattice (B : Type u) [CompleteLattice B] : Prop :=
@@ -1124,7 +1125,7 @@ def XuZhaoCompleteBooleanAlgebraNonSoberScott : Prop :=
 /-- Whether every meet-continuous dcpo with a core-compact Scott space is sober
 [xu-zhao-2020-well-filtered-sober-problems, Question 3.13]. -/
 def XuZhaoMeetContinuousCoreCompactScottSober : Prop :=
-  ∀ (P : Type) [SemilatticeInf P] (t : TopologicalSpace P),
+  ∀ (P : Type) [PartialOrder P] (t : TopologicalSpace P),
     IsMeetContinuousDCPO P → IsScottTopology t →
     @IsCoreCompactSpace P t → @IsSoberSpace P t
 
@@ -1788,10 +1789,11 @@ def DikranjanShakhmatovNilpotentMGroupConnectedTopology : Prop :=
 /-! ## 6. Homogeneity, Compacta, and C(K) (Carlson, Marciszewski, Koszmider, B.-N.–Sobota) -/
 
 /-- Carlson–Ridderbos problem: whether `|Homeo(X)| ≤ 2^{c(X)·πχ(X)}` for every Hausdorff
-space `X` [carlson-2020-homogeneous-cardinality-survey, Question 8.1]. -/
+space `X` [carlson-2020-homogeneous-cardinality-survey, Question 8.1]. Cardinal functions are
+taken to be infinite, as usual: the exponent is `max ℵ₀ (c(X) · πχ(X))`. -/
 def CarlsonRidderbosAutohomeoCardBoundCellularityPiCharacter : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [T2Space X],
-    #(X ≃ₜ X) ≤ (2 : Cardinal.{0}) ^ (topCellularity X * topPiCharacter X)
+    #(X ≃ₜ X) ≤ (2 : Cardinal.{0}) ^ max ℵ₀ (topCellularity X * topPiCharacter X)
 
 /-- Bella–Carlson problem: whether `|X| ≤ 2^{wt(X)}` for every homogeneous compact
 Hausdorff space `X` [carlson-2020-homogeneous-cardinality-survey, Question 8.2]. -/
@@ -2107,9 +2109,10 @@ def HartVanMillSubspaceBetweenKappaAndBetaKappaPowerDuality : Prop :=
 
 /-! ## 10. Selection Principles and Special Sets of Reals (Tsaban 2003 & 2006) -/
 
-/-- Whether every `𝔟`-scale space (a subset of `ℕ^ℕ` of size `𝔟` well-ordered by `<*` and
-unbounded, union the eventually zero sequences) satisfies `S₁(Γ, Γ)`
-[tsaban-2003-selection-milestone, Problem 6.1]. -/
+/-- Whether every `𝔟`-scale space satisfies `S₁(Γ, Γ)` [tsaban-2003-selection-milestone,
+Problem 6.1]. A `𝔟`-scale space is the subspace `{f_α : α < 𝔟} ∪ Q` of `(ℕ ∪ {∞})^ℕ`, where
+`⟨f_α : α < 𝔟⟩` is an unbounded `≤*`-increasing sequence of strictly increasing functions and
+`Q` is the set of sequences that are eventually `∞` and strictly increasing before that. -/
 def TsabanBScaleSpaceSatisfiesS1GammaGamma : Prop :=
   ∀ f : boundingNumber.ord.ToType → (ℕ → ℕ),
     Injective f → (∀ i, StrictMono (f i)) →
@@ -2233,8 +2236,9 @@ def TsabanZfcSpaceUndeterminedDenseSelectionGame : Prop :=
         (∀ n, τ ((List.range (n + 1)).map D) ∈ D n) ∧
         Dense (range (fun n => τ ((List.range (n + 1)).map D))))
 
-/-- Tsaban's conjecture: whether `S₁({O_n}, T)` is strictly stronger than `S₁(Ω, T)` for
-subsets of `ℝ` [tsaban-2003-selection-milestone, Conjecture 13.5]. -/
+/-- Tsaban's conjecture: `S₁({O_n}, T)` is strictly stronger than `S₁(Ω, T)` for subsets of `ℝ`
+[tsaban-2003-selection-milestone, Conjecture 13.5; Type C (Consistency)]. Is it consistent that
+some `X ⊆ ℝ` satisfies `S₁(Ω, T)` but not `S₁({O_n}, T)`? -/
 def TsabanS1OnTauStrictlyStrongerThanS1OmegaTau : Prop :=
   ∃ X : Set ℝ,
     SelectionS1 (omegaCovers ↥X) (tauCovers ↥X) ∧ ¬ SelectionS1On (tauCovers ↥X)
@@ -2252,7 +2256,7 @@ def TsabanRamseyOmegaPartitionEquivS1OmegaOmega : Prop :=
           ∀ U ∈ 𝒱₁, ∀ V ∈ 𝒱₂, c U V = a ∨ c U V = b
 
 /-- Sakai's problem: whether `C_p(X)` has the Reznichenko property if and only if `X` has
-`(Ω choose O_{ω-gp})` for Tychonoff spaces `X` [tsaban-2003-selection-milestone,
+`(Ω choose Ωᵍᵖ)` for Tychonoff spaces `X` [tsaban-2003-selection-milestone,
 Problem 16.1]. -/
 def TsabanSakaiReznichenkoCpEquivOmegaChooseOmegaGroupable : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [T35Space X],

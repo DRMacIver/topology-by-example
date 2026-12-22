@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4292
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.bounding
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH rules out the required condition 𝔠 > ℵ₁. This proves consistency of the negation.
+  It remains to establish consistency of the full conjunction, including this cardinal
+  requirement.

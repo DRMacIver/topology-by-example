@@ -5,13 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Instances.Nat
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.ForcingBaseTwin092
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.SierpinskiContinuum
 
 /-!
 # Compact T₁ dispersion-free biconnected spaces from a free ultrafilter

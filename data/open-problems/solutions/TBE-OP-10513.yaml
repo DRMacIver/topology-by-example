@@ -1,0 +1,18 @@
+problem_id: TBE-OP-10513
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10513.curated100Frontier10513
+notes: >-
+  Close the principal ultrafilters on a set of size 2^2^𝔠 under p-limits for a free ultrafilter p on
+  ℕ. The closure is countably compact with more than 2^𝔠 points; at most 𝔠 of its points contain a
+  given countable set, while an infinite compact subset of the Stone–Čech compactification has at
+  least 2^𝔠 points, so every compact subset is finite and the space is anticompact. The proof uses
+  no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution; Claude Opus 5.5 formalized it, following Astra's witness. An earlier formalization
+  attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the
+  Lean.
+points: 10

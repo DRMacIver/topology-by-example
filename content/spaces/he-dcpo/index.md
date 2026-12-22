@@ -15,7 +15,7 @@ references:
 
 This variant of He's construction has a rational height $h(x)$ increasing
 weakly up the order and an ordinal rank $r(x)$ decreasing weakly.
-The topology is the Scott topology. We first specify markers controlling
+The topology is the [Scott topology](../../glossary/scott-topology.md). We first specify markers controlling
 the ranks that can occur above a point, then describe the points.
 
 ### Ranks and markers

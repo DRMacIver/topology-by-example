@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWComplexExclusions
+public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-import Mathlib.Topology.TietzeExtension
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Paracompactness of CW-complexes

@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Topology.Order.WithTop
 import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Spaces.OmegaOne
 import TopologyByExample.Theorems.Compactness
-import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.WellOrder
+import TopologyByExample.Theorems.SparseTwin003
+import TopologyByExample.Theorems.SparseTwin004
 
 /-!
 # The countable power `ω₁^ℕ` of the first uncountable ordinal

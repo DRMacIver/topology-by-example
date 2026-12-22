@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11230
+resolution: proved
+side: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op11230"
+points: 10
+notes: >-
+  Take the uniform-height cone on the ordinal interval through omega-one with its endpoint doubled. The cone is arc connected and has unique sequential limits. Coherence would descend to its noncoherent base.

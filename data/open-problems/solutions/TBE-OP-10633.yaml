@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10633
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.OrderedSumFrontier.row10633
+points: 10
+notes: >-
+  The ordered sum of the double arrow and the closed unit interval
+  inherits the obstruction to submetrizability from the double arrow.
+  Its interval summand prevents countable dense homogeneity.

@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ClopenDispersionTreeCuts
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.ClopenFunctionSpaceTree
+public import TopologyByExample.Theorems.SparseTwin045
 
 /-!
 # A Polish dispersion-point space with no countable clopen pi-base in its puncture

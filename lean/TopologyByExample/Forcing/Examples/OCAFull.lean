@@ -5,7 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Examples.OCAModel
+public import TopologyByExample.Forcing.Examples.OCADefs
+
+/-!
+# Full Open Coloring Axiom inside a Countable Transitive Model
+
+Extracted from `Forcing.Layer022` so unrelated forcing layers do not wait on `OCAModel`.
+
+This file was refactored by Antigravity (Google's AI model) working under the
+direction of David R. MacIver.
+-/
+
+-- Source: TopologyByExample.Forcing.Examples.OCAFull
+section _Consolidated_001
 
 /-!
 # The full Open Coloring Axiom inside a transitive model
@@ -127,7 +139,7 @@ private theorem realize_ocaOpenPairF {fs B x y : ℕ} {ρ : ℕ → ZFSet.{u}}
   simp only [envCons_zero, envCons_succ]
 
 
-private theorem realize_ocaSigmaK1HomF {w fs X B : ℕ} {ρ : ℕ → ZFSet.{u}}
+private theorem realize_ocaSigmaK1HomF_full {w fs X B : ℕ} {ρ : ℕ → ZFSet.{u}}
     (hw : ρ w = ZFSet.omega.{u}) (hfs : ρ fs = finSeqs ZFSet.omega.{u})
     (hXM : ρ X ∈ M) (hBM : ρ B ∈ M) :
     Realize M (ocaSigmaK1HomF w fs X B) ρ ↔ OCASigmaK1HomIn M (ρ X) (ρ B) := by
@@ -364,3 +376,6 @@ theorem satisfies_ocaSentence {M : Set ZFSet.{u}} [TransitiveModel M] :
 end OCAFullDefs
 
 end TopologyByExample.Forcing
+
+end
+end _Consolidated_001

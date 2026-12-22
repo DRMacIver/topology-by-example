@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1747
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalDenseTower.extension
+points: 30
+notes: Under CH enumerate all sets of rationals and build a descending tower modulo finite sets of dense
+  sets avoiding each nowhere dense set in turn. Dense pseudointersections at countable stages use a countable
+  basis. Sets almost disjoint from some tower member form the required proper P-ideal. Consistency of
+  nonexistence remains open.
+side: consistent
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent

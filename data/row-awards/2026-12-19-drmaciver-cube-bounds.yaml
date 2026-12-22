@@ -1,0 +1,16 @@
+id: 2026-12-19-drmaciver-cube-bounds
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+scope: all
+base_snapshot: 2026-12-19-0033-126773dfe
+head_snapshot: 2026-12-19-0734-efd557876
+delta_bits_mature: 0.364600
+delta_bits_cooldown: 0.0
+points: 1093
+commit: efd557876
+notes: >-
+  Closed-point retractions, dispersion sets, path components, quasi-sobriety,
+  dimension, Menger strategies and finite path images in #1054, #1056,
+  #1057, #1059 and #1064 account for the full interval.

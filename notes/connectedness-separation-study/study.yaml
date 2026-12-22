@@ -14,10 +14,10 @@ properties:
   - perfectly-normal
   - connected
   - path-connected
-  - arc-connected
+  - injectively-path-connected
   - locally-connected
   - locally-path-connected
-  - locally-arc-connected
+  - locally-injectively-path-connected
   - biconnected
   - has-dispersion-point
   - strongly-connected

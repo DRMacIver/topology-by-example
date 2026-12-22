@@ -1,0 +1,26 @@
+problem_id: TBE-OP-7352
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7352"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-cone`)."
+    points: 15
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7184
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.HereditarilySeparableLindelof.op7352_iff_op7184"
+    points: 15
+    notes: >-
+      A completely regular hereditarily separable space that is not hereditarily Lindelöf has a non-Lindelöf
+      subspace, which is again completely regular and hereditarily separable; conversely a non-Lindelöf space is
+      not hereditarily Lindelöf. So the two existence statements are equivalent.

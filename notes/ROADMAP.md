@@ -1,26 +1,26 @@
 # Roadmap: current state and outstanding work
 
-Maintained 13 December 2026. Cardinal functions updated 15 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
+Maintained 21 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
 ## Current verified state
 
-The project has evolved from its initial counterexample catalogue into an integrated,
-Lean 4-verified library spanning focused-category monographs, machine-checked forcing models,
-cardinal functions, an open-problems desk, and two formalised foundational textbooks.
+The project has evolved from its initial counterexample catalogue into a Lean 4-verified library,
+interactive query toolset, monograph series, standalone journal, open-problems desk, and internal
+Tier-2 textbook lemma pool.
 
 | Component | Current verified scale |
 | --- | --- |
-| Canonical spaces at the Volume 4 audit | **949** entries (898 individual spaces and 51 members of 13 parameterised families) |
-| Canonical properties | **302** (68 main, 234 supporting) |
-| Canonical theorems | **3,250** (all Lean-verified) |
-| Operators / axioms / consistency regimes | **16** operators / **21** set-theoretic axioms / **16** certified joint-consistency regimes |
-| Monographs | **13** (4 numbered volumes, 1 companion work, 8 WIP monographs) |
-| Pinned source differences | **86** (Steen & Seebach 2e and π-Base) |
-| Open problems desk | **6,600** formalized Lean 4 problems across 10 domains (**1,678** recorded solutions) |
-| Lean 4 library (`TopologyByExample`) | **5,817** files, **~2.68M** lines (`Forcing/`: 187k, `Cardinals/`: 22.7k, `OpenProblems/`: 639k, `Slices/`: 921k, `Spaces/`: 299k, `Theorems/`: 340k, `Generated/`: 234k), plus imported proof subpackages (`HilbertSmith/`: 106k, `Vaught/`: 215k, `OAI/`: 12.8k) |
-| Tier-2 formalised textbooks (`lean/Textbooks/`) | **Engelking** (87 files, 159k lines, 8,636 decls) + **Halbeisen** (67 files, 96k lines, 3,318 decls), 0 `sorry`/axioms |
+| Canonical spaces | **2,771** individual spaces and **38** parameterised families |
+| Canonical properties | **312** |
+| Canonical theorems | **10,043** |
+| Operators / axioms / consistency regimes | **106** operators / **27** set-theoretic axioms / **17** recorded joint-consistency regimes |
+| Monographs & Journal | **13** monographs (4 numbered volumes, 1 companion work, 8 WIP monographs) + **104** papers in `journal/`, including the [December series](journal-december/README.md) and [papers 95–104](compact-tests-and-actions/README.md) |
+| Interactive query engine | Browser/WASM & CLI first-order engine (`rust/tbe-query-core/`, `find.html`) over the verified library |
+| Open problems desk | **11,517** entries. The ledger has **6,579** solved, **230** merged, **493** with one side settled and **4,215** open without a partial award. |
+| Lean 4 library (`TopologyByExample`) | **5,311** files outside `Wip/`, about **2.95M** lines |
+| Experimental Tier-2 textbook formalisations (`lean/Textbooks/`) | **Engelking** Ch. 1–8 (88 files, ~159k lines, 8,636 decls; 0/29 bridges proved) + **Halbeisen** (68 files, ~96k lines, 3,318 decls; 1,113 of 1,898 items, unbridged), 0 `sorry`/axioms, not independently statement-audited |
 
 The [theorem pipeline](../docs/theory-pipeline.md) checks potential implications
 and named-space facts, recomputes the study and catalogue consequences and
@@ -32,34 +32,35 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 
 ### Monograph series status
 
-1. **Volume 1 — *Separation, Connectedness, and Covering*** (`monographs/01-separation-connectedness-covering/`, `v0.3.3`, slice `connectedness-separation-covering`):
+1. **Volume 1 — *Separation, Connectedness, and Covering*** (`monographs/01-separation-connectedness-covering/`, `v0.5.0`, slice `connectedness-separation-covering`):
    - **Complete** classification of 30 central properties over arbitrary topological spaces.
-   - 104 exclusion theorems leave **1,467** candidate profiles: **1,448** realised in ZFC and **19** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
-   - Supersedes the earlier 28-property incomplete seventh study and includes the canonical CH complete metric biconnected construction (`Spaces/CompleteMetricBiconnected`).
-2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.17.3`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
+   - 104 exclusion theorems leave **1,467** candidate profiles: **1,456** realised in ZFC and **11** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
+   - Supersedes the earlier 28-property incomplete seventh study and gives both metrizable biconnected profiles without dispersion points in ZFC (`Spaces/CantorTreeBiconnected`).
+2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.23.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
    - Classifies 28 cardinal, convergence, hereditary, Banach-space (Corson, Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and structural properties.
-   - Of **598** candidates, **189** have unconditional witnesses (179 in the generated study and ten in `CompactExtraProfiles`). Of the **273** other witnessed profiles, **205** have opposing exclusions and **68** lack opposing exclusions in certified models. Models of Dow and of Dow and Tall give **41** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). Nine use the two-column matrix principle in the Cohen model (`CompactCohen`). This leaves **27** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
+   - Of **598** candidates, **192** have unconditional witnesses (188 in the study and ten in `CompactExtraProfiles`, with six in both). Of the **270** other witnessed profiles, **217** have opposing exclusions in certified models, including nine additional cases via the [two-column principle](../content/axioms/cohen-two-columns.md) in the Cohen model. Products with the slalom compactum replace three Suslin-tree constructions. MA(ℵ₁) gives separability for radial ccc compacta and excludes three further profiles. This leaves **53** without a certified exclusion. Models of Dow and of Dow and Tall give **32** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). This leaves **21** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
    - The separable continuum of `CompactOscillation` admits no nontrivial convergent sequence. Three pointed cones using it give unconditional connected profiles containing a copy of $\beta\mathbb{N}$.
-   - All **136** candidates without certified witnesses have conditional exclusions. Of these, 127 use ordinary forcing models and 9 use Model 12 relative to a supercompact cardinal, including six non-ccc completely normal Efimov profiles. The joint hypotheses of Model 12 also give sequentiality of countably tight compacta.
+   - All **136** candidates without certified witnesses have conditional exclusions. Of these, 130 use ordinary forcing models. The remaining six non-ccc completely normal Efimov profiles use Model 12 relative to a supercompact cardinal. The joint hypotheses of Model 12 also give sequentiality of countably tight compacta.
    - Reserving one terminal child at each split in the Fedorchuk system yields a large hereditarily separable sequentially compact space under diamond. The opposite implication uses MA(ℵ₁). LargeSequentialProfiles checks TBE-OP-4844 (former triple 7) and all twenty-four large, countably tight, sequentially compact profiles of weight at most the continuum, including the connected completely normal ones via the interval construction.
-   - Dow's random-real model gives external witnesses for triples 1 and 5 (TBE-OP-4522 and TBE-OP-4836). The topological reductions in `SmallTightProfiles` and `SmallEfimov` cover fourteen complete profiles. Including published models gives **260** two-sided, **27** witness-only and **122** exclusion-only cases. Four triples still lack witnesses.
+   - Dow's random-real model gives external witnesses for triples 1 and 5 (TBE-OP-4522 and TBE-OP-4836). The topological reductions in `SmallTightProfiles` and `SmallEfimov` cover fourteen complete profiles. Including published models gives **263** two-sided, **21** witness-only and **122** exclusion-only cases. Four triples still lack witnesses.
    - See [the v0.9.0 frontier audit](compact-hausdorff-study/frontier-audit-v0.9.0.md) and [the v0.3.0 handoff note](compact-hausdorff-study/handoff-v0.3.0.md) for historical progression.
 3. **Volume 3 — [*Finite T0 Spaces*](../monographs/03-finite-t0-spaces/)** covers the classification of 32 properties of finite spaces.
 4. **Volume 4 — [*Cardinal Functions of Topological Spaces*](../monographs/04-cardinal-functions/)** (v1.0.0)
    - All 15 functions appear on individual spaces and family members with proof links, bounds and unknowns. The 15 December audit found 10,315 exact values. All applicable values are known for 543 entries, including every family member. The [finite classification](https://topologybyexample.com/cardinals/index.html#finite) includes values without a countable minimum for all 26 finite examples and a realisability test.
    - The [web companion](https://topologybyexample.com/cardinals/classic-six.html) and the book use the same checked list of 2,854 orders. Exactly 304 occur under GCH. We have unconditional examples for 303. The simultaneous counts of 2,822, 2,850 and 2,854 have distinct hypotheses. See [the model arguments](cardinal-functions/spectrum/) for the two relative results.
    - TBE-OP-11191 asks for the remaining unconditional construction. TBE-OP-11192 covers the formalisation of the common ground model for the 32 high-power cases. TBE-OP-11193 through TBE-OP-11199 cover specific space calculations and model questions. See [the calculations](cardinal-functions/examples/).
-5. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.0`):
+5. **Companion Work — *Set Theory by Example*** (`monographs/companions/set-theory-by-example/`, `v0.5.2`):
    - Backed by `lean/TopologyByExample/Forcing/` (51 files, 187,380 lines) and `lean/TopologyByExample/Axioms/` (15 files, 6,507 lines).
    - Covers 22 set-theoretic axioms + supercompact cardinals, van Douwen's diagram, $\Delta$-system lemma, $\diamondsuit$-to-Souslin, $\mathsf{MA}$, Ketonen's $P$-point theorem, Luzin sets, internal $H(\theta)$, Axiom A, Laver forcing, countable-support iterated proper forcing with Shelah's preservation theorem and $\aleph_2$-p.i.c., and internal ultrapowers with Laver's diamond.
-   - Constructs **15 flagship countable transitive models of ZFC** (including Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257 / 330** simultaneous-satisfiability cells, proves syntactic ZFC independence for **19 core axioms** plus syntactic relative consistency of $\mathsf{PFA}$ from a supercompact cardinal, and certifies **16 / 16 (100%)** of `content/consistency.yaml`.
+   - Constructs **15 countable transitive models of ZFC** (within Lean's universe hierarchy, including Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner's $\mathsf{PFA}$ model from a supercompact cardinal), verifies **257 / 330** simultaneous-satisfiability cells, proves unprovability in the library's first-order ZFC calculus (proved sound for transitive models) for **19 core axiom sentences** plus relative consistency of $\mathsf{PFA}$ from a supercompact cardinal, and certifies **16 / 16 (100%)** of `content/consistency.yaml` (see `Forcing/Bridge/Basic.lean` for the exact scope of these certificates).
 6. **Work-in-progress monographs (`monographs/wip/`):**
-   - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, `v0.7.1`, `ambient: [t0]`): 23 properties of $T_0$ spaces, **1,426 / 1,510 (94.4%)** witnessed in ZFC with **0** unresolved pairs and 6 complete layers (Hausdorff, Alexandroff, algebraic domains, continuous domains, spectral spaces, stably compact spaces), plus formalisations of Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC, Day–Kelly, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem.
-   - ***Polish Spaces*** (`polish-spaces`, `v0.5.1`, `ambient: [completely-metrizable, separable]`): 31 properties, **2,660** candidates, **262** ZFC witnesses across all 6 dimension strata (closing discrete, scattered, zero-dimensional, linearly orderable and real-embeddable strata), formalising Herrlich, Brouwer, Alexandroff–Urysohn, Hurewicz–Tumarkin, Whyburn, Ungar/Effros, Milnor's hairy ball, Keller's Hilbert cube homogeneity, Bing's pseudo-arc homogeneity, Rubin–Schori–Walsh, and Pol's compactum.
-   - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.13.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **3,257** candidates, **203** ZFC witnesses, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, orbit and stabiliser obstructions for CDH spaces, and van Mill’s translation subgroup theorem. Both [van Mill’s group](../content/spaces/van-mill-boolean-group/index.md) and its [rigid puncture](../content/spaces/punctured-van-mill-group/index.md) are settled across 258 of the 302 canonical properties (including all 23 study properties).
+   - ***Non-Hausdorff Topology and Domain Theory*** (`non-hausdorff-domain-theory`, `v0.9.0`, `ambient: [t0]`): 23 properties of $T_0$ spaces, **1,494 / 1,506 (99.2%)** witnessed in ZFC with **0** unresolved pairs and 8 complete layers (finite, Hausdorff, Alexandrov, algebraic domains, continuous domains, spectral spaces, stably compact spaces, Noetherian), plus formalisations of Hofmann–Mislove, Hofmann–Lawson, Xi–Lawson, Erné's ABC, Day–Kelly, Nachbin–Hochster patch duality, and Kleene's fixed-point theorem. The [twelve remaining profiles](../content/slices/non-hausdorff-domain-theory.md) all require a Scott dcpo that fails well-filteredness.
+   - ***Polish Spaces*** (`polish-spaces`, `v0.23.0`, `ambient: [completely-metrizable, separable]`): 31 properties, **2,333** candidates, **1,123** ZFC witnesses across all 6 dimension strata (closing discrete, scattered, zero-dimensional, linearly orderable and real-embeddable strata), formalising Herrlich, Brouwer, Alexandroff–Urysohn, Hurewicz–Tumarkin, Whyburn, Ungar/Effros, [countable dispersion and dimension in locally connected contractible spaces](../content/theorems/polish-locally-connected-contractible-dispersion-dimension.md), [countable dispersion under the fixed-point property](../journal/00081-polish-trees/article.md), clopen separators in CDH spaces and rigid attachments over bases with cut points, [open endpoint maps in path connected Polish groups](../content/theorems/polish-group-path-connected-implies-locally-path-connected.md), [recognition of the line at a cut point](../content/theorems/homogeneous-polish-cut-point-characterisation.md), [strong 2-homogeneity for connected CDH spaces](../content/theorems/connected-polish-cdh-implies-strongly-2-homogeneous.md), [point swaps in homogeneous CDH spaces](../content/theorems/homogeneous-polish-cdh-implies-bihomogeneous.md), [arcs](../content/theorems/locally-compact-group-arc.md) and [Hilbert cubes](../content/theorems/locally-compact-group-hilbert-cube.md) in locally compact groups, Milnor's hairy ball, Keller's Hilbert cube homogeneity, Bing's pseudo-arc homogeneity, the [arcless frame](../content/spaces/arcless-frame/index.md), [doubles away from dispersion points](../content/operators/dispersion-double.md), [marked railway trees](../content/operators/marked-railway.md), [dispersion cycles](../content/operators/dispersion-cycle.md), [rigid trees of pseudo-arcs](../content/operators/arcless-attachment.md), [frame attachments](../content/operators/frame-attachment.md) and their [nowhere locally compact variants](../content/operators/pruned-frame-attachment.md), [compatible groups under countable dispersion](../content/theorems/homogeneous-polish-dispersion-admits-group.md), the [complete rationally branching tree](../content/spaces/complete-q-branching-tree/index.md), [repeated dense attachments](../content/operators/dense-attachment.md), Rubin–Schori–Walsh, Pol’s compactum, its [arcless resolution](../content/spaces/arcless-pol-compactum/index.md) and [Peano extension](../content/spaces/peano-pol-compactum/index.md), and [weak infinite dimension in products](../content/theorems/product-weakly-infinite-dimensional-countable-dimensional.md).
+   - ***Biconnected Polish Spaces*** (`biconnected-polish-spaces`, `v0.2.0`). The [study](../content/slices/biconnected-polish-spaces.md) has **12 / 125** witnesses, including three profiles obtained with triple copies of rigid spaces.
+   - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.24.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **2,962** candidates, **2,080** ZFC witnesses and **882** unresolved candidates, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, strong 2-homogeneity of connected compact metrizable CDH spaces, orbit and stabiliser obstructions, van Mill’s translation subgroup theorem and the structure of homeomorphisms crossing clopen partitions. The [72 minimal questions](homeomorphism-groups-study/obstructions.md) cover every remaining candidate, with examples for all 369 single-condition deletions. All 34 rigid profiles are realised. Both [van Mill’s group](../content/spaces/van-mill-boolean-group/index.md) and its [rigid puncture](../content/spaces/punctured-van-mill-group/index.md) have all 23 study properties settled.
    - ***[Weak Separation and Compact Subsets](../monographs/wip/weak-separation/)*** (`weak-separation`, `v0.2.0`) covers all 249 candidate profiles of 15 properties under diamond. There are 218 ZFC constructions and 10 opposite outcomes under diamond versus PFA with $\mathfrak t=\mathfrak c$ (relative to a supercompact on the latter side). The 21 remaining conditional profiles [reduce to four by finite sums](weak-separation-overnight.md).
-   - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.1.1`): 19 algebraic, dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis (**1,228** candidates, **16** ZFC witnesses, Hurewicz and Mayer–Vietoris homology obstructions, and 1-dimensional finite connected graph classification).
-   - ***Other Properties*** (`other-properties`, `v0.3.1`): 26-property merge of the six earlier smaller studies (**3,171** ZFC + **51** conditional out of **5,226** candidates).
+   - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.8.0`): 19 algebraic, dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis (**443** candidates, **315** ZFC witnesses, top homology of homogeneous complexes, Hurewicz and Mayer–Vietoris homology obstructions, and 1-dimensional finite connected graph classification).
+   - ***Other Properties*** (`other-properties`, `v0.5.0`): 26-property merge of the six earlier smaller studies (**3,503** ZFC + **49** conditional out of **5,226** candidates).
 
 ### Finite spaces study
 
@@ -101,20 +102,27 @@ witnesses are computed and have no Lean certificates.
 
 ### Open problems desk & literature infrastructure
 
-- **Open Problems desk (`notes/open-problems-survey/`, `lean/TopologyByExample/OpenProblems/`, `data/open-problems/solutions/`):** 6,600 formalized open problems across 10 domains, with 1,678 recorded resolutions (420 literature formalisations, 778 proofs, 450 disproofs and 30 independence results), public leaderboard, Agent FAQ, and `tools/pick_problem.py` sampler.
-- **Tier-2 Textbooks (`lean/Textbooks/`):** Consolidated Engelking (*General Topology*, Chapters 1–8) and Halbeisen (*Combinatorial Set Theory*, Chapters 1–29), built with `--wfail` in `.github/workflows/textbooks.yml` and indexed by `tools/lean_index.py`.
+- **Open Problems desk & Journal**. The catalogue includes 4,835 literature entries, 81 with both literature and classification provenance, 6,289 mined from classification gaps and 312 classification questions. See [the survey](open-problems-survey/), [the solution records](../data/open-problems/solutions/) and [the journal](../journal/).
+- **Experimental Tier-2 Textbooks (`lean/Textbooks/`):** Consolidated bulk AI formalisations of Engelking (*General Topology*, Chapters 1–8; 0/29 bridges proved) and Halbeisen (*Combinatorial Set Theory*, 1,113 of 1,898 items; unbridged), built with `--wfail` in `.github/workflows/textbooks.yml` and indexed by `tools/lean_index.py` (not independently statement-audited).
 - **Reference indexes:** The 2,828-entry textbook index (`notes/literature-index/README.md`) and wider 39,435-entry reference index across 47 sources (`notes/reference-index/README.md`; query via `uv run tools/reference_index.py find --text 'TERMS'`).
 
 ## Active priorities & next milestones
 
 1. **Public visibility & site parity:** Keep the published site, `README.md`, monograph landing pages, Lean library browser, and space groupings aligned with the verified theory (including web companion pages for *Set Theory by Example* and *Cardinal Functions*, interactive axiom/model tables, and direct links from `axioms/` to formal forcing certificates).
 2. **Maturing WIP monographs toward numbered volumes:**
-   - **Volume 2 (*Compact Hausdorff Spaces*):** Certify the external Dow and Dow–Tall models for the remaining conditional exclusions and resolve the 27 witness-only and 122 exclusion-only cases (including the four remaining triples without witnesses) in `v0.17.3`.
+   - **Volume 2 (*Compact Hausdorff Spaces*):** Certify the external Dow and Dow–Tall models for the remaining conditional exclusions and resolve the 21 witness-only and 122 exclusion-only cases (including the four remaining triples without witnesses) in `v0.23.0`. See the [per-profile bounty index](compact-hausdorff-study/obstructions.md) and TBE-OP-11589 for the joint model behind fourteen published examples.
    - **Proposed volume (*Continua*, `ambient: [compact, connected, t2]`):** Build directly on Volume 2's compact Hausdorff machinery (see [monograph-series-roadmap.md](monograph-series-roadmap.md#3-volume-3-prospectus-continua-metric-and-non-metric)).
    - For *Non-Hausdorff & Domain Theory*, *Polish Spaces* and *Homeomorphism Groups*, pursue the remaining cases using operator transfers, textbook theorems (`tools/lean_index.py harvest`) and targeted ZFC or conditional constructions. Promote *Non-Hausdorff & Domain Theory* when ready.
-3. **Open Problems desk & forcing extensions:** Continue accepting and producing kernel-verified solutions in `lean/TopologyByExample/OpenProblems/Solutions/` + `data/open-problems/solutions/`, expanding `TopologyByExample/Forcing/` to fill remaining simultaneous-satisfiability cells in *Set Theory by Example* (73 / 330 remaining) and support Type C independence proofs.
+3. **Open Problems desk & forcing extensions:** Continue accepting and producing kernel-verified solutions in `lean/TopologyByExample/OpenProblems/Resolved/` + `data/open-problems/solutions/`, expanding `TopologyByExample/Forcing/` to fill remaining simultaneous-satisfiability cells in *Set Theory by Example* (73 / 330 remaining) and support Type C independence proofs.
 4. **Tier-2 textbook bridges:** Prove `Bridge.lean` equivalences in `lean/Textbooks/Engelking/` and `Halbeisen/` on demand whenever harvesting a theorem resolves a study candidate or open problem.
-5. **Partial-profile policy:** Continue prioritising study-relevant coordinates for new spaces without forcing full-grid settlement; leave missing facts honestly as "currently unknown" and distinguish researched open problems from unformalised gaps.
+5. **Lipham spaces under V = L (owner, 2026-12-18; first pass done, paused):** groundwork for a
+   complete theory of nondegenerate T1 biconnected spaces without a dispersion point, using ZFC
+   and the formalised consequences of V = L. Every free unit literal is settled except
+   `uniquely-homogeneous` (TBE-OP-11259) and the four properties the owner excluded; about 13,100
+   pairs remain open, clustered on compactness and countability hubs. State, obstructions and
+   next steps: [the programme note](lipham-spaces-study/vl-programme.md). Next: pick an owner-chosen
+   pair subset; countable Hausdorff examples; lemma KL (TBE-OP-5173).
+6. **Partial-profile policy:** Continue prioritising study-relevant coordinates for new spaces without forcing full-grid settlement; leave missing facts honestly as "currently unknown" and distinguish researched open problems from unformalised gaps.
 
 ### Later plans
 
@@ -151,5 +159,8 @@ One full finishing gate covers each substantial integrated batch: `uv run pytest
 ---
 
 This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
-and Gemini (Google's AI model), working under the direction of David R. MacIver, who reviews it
-and is responsible for it.
+and Gemini (Google's AI model), working under the direction of David R. MacIver.
+
+The Homeomorphism Groups v0.23.0 update was written by Codex (OpenAI’s AI model) under the direction of Deklan Webster.
+
+The compact tests, marked spaces and composition laws update was written by Codex (OpenAI's AI model) under the direction of David R. MacIver.

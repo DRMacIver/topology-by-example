@@ -1,0 +1,11 @@
+problem_id: TBE-OP-10401
+resolution: proved
+points: 10
+date: '2026-12-16'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TheoryEngineBatch.op10401
+notes: Proved in ZFC via the theory engine by propagating verified topological implications
+  from `TBE-OP-10173`.

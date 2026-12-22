@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1113
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactCpImages.hereditarilySeparable_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Restriction to a countable dense set bounds the number of continuous real
+  functions by the continuum. Under CH the cardinal obstruction of Tkachenko
+  and Tkachuk, Topology and its Applications 149 (2005), Proposition 3.19,
+  therefore rules out a nonmetrizable compact Hausdorff image.

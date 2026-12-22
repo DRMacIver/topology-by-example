@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.UniformConeMetacompact
-public import TopologyByExample.Theorems.UniformConeProduct
-public import TopologyByExample.Theorems.UniformConeCategory
 public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.SeparationVariants
-public import TopologyByExample.Theorems.Connectedness
-public import Mathlib.Analysis.Real.Cardinality
+import TopologyByExample.Theorems.TinyBundle009
 
 /-!
 # The uniform cone over the Tychonoff corkscrew
@@ -36,7 +31,8 @@ instance : Nontrivial Space :=
     (UniformCone.of_ne_apex _).symm⟩⟩
 
 /-- Joining through the apex gives arcs between distinct points. -/
-theorem arcConnectedSpace : ArcConnectedSpace Space := UniformCone.arcConnectedSpace
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space
+    := UniformCone.injectivelyPathConnectedSpace
 
 /-- The closed height-one copy obstructs functional Hausdorffness. -/
 theorem not_functionallyHausdorffSpace : ¬FunctionallyHausdorffSpace Space := by

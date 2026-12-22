@@ -4,7 +4,7 @@ status: lean
 lean: TopologyByExample.WeakHilbert.not_linearlyOrderable
 ---
 Suppose a linear order induces the weak topology. Because the space is
-[arc connected](arc-connected.md) (and hence connected), this order has no
+[injectively path connected](injectively-path-connected.md) (and hence connected), this order has no
 adjacent pair: such a pair $a < b$ would give a separation by the open
 rays $\{x : x < b\}$ and $\{x : x > a\}$. Because $H$ is
 [separable](separable.md), choose a countable dense subset. Every nonempty

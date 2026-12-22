@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import Mathlib.Topology.Covering.FundamentalGroupCircle
-import Mathlib.Topology.Order.IntermediateValue
 public import TopologyByExample.Theorems.Connectedness
 
 /-!

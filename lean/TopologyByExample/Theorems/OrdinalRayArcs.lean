@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ArcConnectedExamples
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.ClosedRayTopologies
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable path images in ray topologies on the first uncountable ordinal
@@ -24,11 +24,12 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample
 
 /-- If every continuous map from the unit interval has countable range, a nondiscrete
-space is neither arc connected nor locally arc connected. -/
-theorem not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
+space is neither injectively path connected nor locally injectively path connected. -/
+theorem not_injectivelyPathConnected_and_not_locally_of_countable_ranges
     {X : Type*} [TopologicalSpace X]
     (h : ∀ f : unitInterval → X, Continuous f → (range f).Countable)
-    (hd : ¬ DiscreteTopology X) : ¬ ArcConnectedSpace X ∧ ¬ LocallyArcConnectedSpace X := by
+    (hd : ¬ DiscreteTopology X) : ¬ InjectivelyPathConnectedSpace X ∧
+        ¬ LocallyInjectivelyPathConnectedSpace X := by
   have noArc {x y : X} (p : Path x y) : ¬ Function.Injective p := by
     intro hi
     let := (h p p.continuous).to_subtype
@@ -91,31 +92,32 @@ private theorem not_discrete_of_upper {X : Type*} [LinearOrder X] [TopologicalSp
   intro _
   exact hab.ne' (h (isOpen_discrete ({a} : Set X)) hab.le (mem_singleton _))
 
-/-- Neither form of arc connectedness holds for the right open-ray topology on the
+/-- Neither form of injective path connectedness holds for the right open-ray topology on the
 first uncountable ordinal. -/
-theorem right : ¬ ArcConnectedSpace (WithUpper OmegaOne) ∧
-    ¬ LocallyArcConnectedSpace (WithUpper OmegaOne) :=
-  not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
+theorem right : ¬ InjectivelyPathConnectedSpace (WithUpper OmegaOne) ∧
+    ¬ LocallyInjectivelyPathConnectedSpace (WithUpper OmegaOne) :=
+  not_injectivelyPathConnected_and_not_locally_of_countable_ranges
     (countable_range_upper (OrderIso.refl OmegaOne) (fun _ ↦ isOpen_Ioi))
     (not_discrete_of_upper
       (show (⊥ : OmegaOne) < Order.succ (⊥ : OmegaOne) from Order.lt_succ _)
       Topology.IsUpper.isUpperSet_of_isOpen)
 
-/-- Neither form of arc connectedness holds for the upper set topology on the first
+/-- Neither form of injective path connectedness holds for the upper set topology on the first
 uncountable ordinal. -/
-theorem closedRay : ¬ ArcConnectedSpace (WithUpperSet OmegaOne) ∧
-    ¬ LocallyArcConnectedSpace (WithUpperSet OmegaOne) :=
-  not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
+theorem closedRay : ¬ InjectivelyPathConnectedSpace (WithUpperSet OmegaOne) ∧
+    ¬ LocallyInjectivelyPathConnectedSpace (WithUpperSet OmegaOne) :=
+  not_injectivelyPathConnected_and_not_locally_of_countable_ranges
     (countable_range_upper (OrderIso.refl OmegaOne)
       (fun a ↦ Topology.IsUpperSet.isOpen_iff_isUpperSet.mpr (IsUpperSet.Ioi a)))
     (not_discrete_of_upper
       (show (⊥ : OmegaOne) < Order.succ (⊥ : OmegaOne) from Order.lt_succ _)
       Topology.IsUpperSet.isOpen_iff_isUpperSet.mp)
 
-/-- Neither form of arc connectedness holds for the left ray topology on the first
+/-- Neither form of injective path connectedness holds for the left ray topology on the first
 uncountable ordinal. -/
-theorem left : ¬ ArcConnectedSpace LeftRay ∧ ¬ LocallyArcConnectedSpace LeftRay :=
-  not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
+theorem left : ¬ InjectivelyPathConnectedSpace LeftRay ∧
+    ¬ LocallyInjectivelyPathConnectedSpace LeftRay :=
+  not_injectivelyPathConnected_and_not_locally_of_countable_ranges
     countable_range_left (fun _ ↦ LeftRay.not_t1Space inferInstance)
 
 end OrdinalRayArcs

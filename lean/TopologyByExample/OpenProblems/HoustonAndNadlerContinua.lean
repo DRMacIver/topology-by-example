@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Spaces.BucketHandle
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.Dendrites
-public import TopologyByExample.Theorems.Metacompactness
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
 # Open Pure-Topology Problems from the *Houston Problem Book* and *Continuum Theory*
@@ -945,13 +942,14 @@ def KuperbergPseudoArcNotPseudoContractible : Prop :=
 /-- Ingram's Problem 35 [cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem 35, p.
 373; Type A (ZFC)]. If `f : X → Y` is a continuous surjection of metric continua, `Y = H ∪ K` for
 subcontinua `H, K` with `f` confluent over both `H` and `K`, and `H ∩ K` is a non-cutting end
-continuum of both `H` and `K`, must `f` be confluent? -/
+continuum of both `H` and `K`, must `f` be confluent? Here `H ∩ K` does not cut `H` or `K`:
+both `H \ K` and `K \ H` are connected. -/
 def IngramConfluentMapGluingEndContinuum : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (H K : Set Y),
     IsMetricContinuum X → IsMetricContinuum Y → Continuous f → Surjective f →
     IsCompact H → IsConnected H → IsCompact K → IsConnected K → H ∪ K = univ →
     IsCompact (H ∩ K) → IsConnected (H ∩ K) → (H ∩ K).Nonempty →
-    IsConnected (H ∩ K)ᶜ →
+    IsConnected (H \ K) → IsConnected (K \ H) →
     (∀ A B : Set Y, IsCompact A → IsConnected A → A ⊆ H → H ∩ K ⊆ A →
       IsCompact B → IsConnected B → B ⊆ H → H ∩ K ⊆ B → A ⊆ B ∨ B ⊆ A) →
     (∀ A B : Set Y, IsCompact A → IsConnected A → A ⊆ K → H ∩ K ⊆ A →
@@ -1894,6 +1892,21 @@ def LelekMonotoneRetractionDiskToCircleAlmostEverywhereValueContinuous : Prop :=
       Tendsto ys atTop (𝓝 y) → (∀ n, r (xs n) = ys n) →
       MapClusterPt x atTop xs → r x = y}.Finite
 
+/-- Lelek's Problem 216 with continuum fibres (follow-up to
+`LelekMonotoneRetractionDiskToCircleAlmostEverywhereValueContinuous`)
+[cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem 216, p. 397; Type A (ZFC)].
+Does there exist a (not necessarily continuous) monotone retraction `r : D² → S¹`, each of whose
+fibres `r⁻¹(y)` is a continuum (closed and connected), for which all but finitely many points of
+`S¹` are values of continuity? -/
+def LelekMonotoneRetractionDiskToCircleContinuumFibresAlmostEverywhereValueContinuous : Prop :=
+  ∃ r : ↥closedTwoDiskSet → ↥unitCirclePlaneSet,
+    (∀ y : ↥unitCirclePlaneSet, r ⟨y.val, le_of_eq y.property⟩ = y) ∧
+    (∀ y : ↥unitCirclePlaneSet, IsClosed (r ⁻¹' {y}) ∧ IsConnected (r ⁻¹' {y})) ∧
+    {y : ↥unitCirclePlaneSet | ¬ ∀ (ys : ℕ → ↥unitCirclePlaneSet) (xs : ℕ → ↥closedTwoDiskSet)
+      (x : ↥closedTwoDiskSet),
+      Tendsto ys atTop (𝓝 y) → (∀ n, r (xs n) = ys n) →
+      MapClusterPt x atTop xs → r x = y}.Finite
+
 /-- Lelek's Problem 217 [cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem 217, p.
 397; Type A (ZFC)]. For every `n ≥ 3`, do there exist a finite-dimensional separable metric space
 `X` and a finite-dimensional metric compactification `cX` such that every metric compactification
@@ -2113,11 +2126,39 @@ def MayerLelekFanContinuousEndpointPairIdentificationUnique : Prop :=
       x = y ∨ ∃ n, (x = a₂ n ∧ y = b₂ n) ∨ (x = b₂ n ∧ y = a₂ n)) →
     Nonempty (Y₁ ≃ₜ Y₂)
 
+/-- Mayer's Problem 22 conjecture for upper semicontinuous identifications (follow-up to
+`MayerLelekFanContinuousEndpointPairIdentificationUnique`)
+[cook-ingram-kuperberg-lelek-minc-1995-continua, Ch. 8 (Mayer), Problem 22, pp. 151–152; Type A
+(ZFC)]. A decomposition of Lelek's fan that pairs the points of two disjoint countable dense sets
+of endpoints is never continuous in the sense of an open quotient map: the saturation of a small
+open neighbourhood of `a n` would be open, and would meet a small neighbourhood of `b n` in a
+nonempty countable open set, which a nondegenerate continuum does not have. Here the quotient maps
+are only required to be closed, that is, the
+decompositions are upper semicontinuous with Hausdorff quotients: are any two such quotients
+homeomorphic? -/
+def MayerLelekFanUscEndpointPairIdentificationUnique : Prop :=
+  ∀ (L Y₁ Y₂ : Type) [TopologicalSpace L] [TopologicalSpace Y₁] [TopologicalSpace Y₂]
+      (π₁ : L → Y₁) (π₂ : L → Y₂) (a₁ b₁ a₂ b₂ : ℕ → L),
+    IsLelekFan L →
+    T2Space Y₁ → Continuous π₁ → IsClosedMap π₁ → Surjective π₁ →
+    T2Space Y₂ → Continuous π₂ → IsClosedMap π₂ → Surjective π₂ →
+    Injective a₁ → Injective b₁ → Disjoint (range a₁) (range b₁) →
+    Dense (range a₁) → Dense (range b₁) →
+    (∀ n, IsArcEndpoint (a₁ n) ∧ IsArcEndpoint (b₁ n)) →
+    (∀ x y : L, π₁ x = π₁ y ↔
+      x = y ∨ ∃ n, (x = a₁ n ∧ y = b₁ n) ∨ (x = b₁ n ∧ y = a₁ n)) →
+    Injective a₂ → Injective b₂ → Disjoint (range a₂) (range b₂) →
+    Dense (range a₂) → Dense (range b₂) →
+    (∀ n, IsArcEndpoint (a₂ n) ∧ IsArcEndpoint (b₂ n)) →
+    (∀ x y : L, π₂ x = π₂ y ↔
+      x = y ∨ ∃ n, (x = a₂ n ∧ y = b₂ n) ∨ (x = b₂ n ∧ y = a₂ n)) →
+    Nonempty (Y₁ ≃ₜ Y₂)
+
 /-- Barge–Swanson Span Problem [cook-ingram-kuperberg-lelek-minc-1995-continua, Ch. 11
-(Barge–Swanson), p. 192; Type A (ZFC)]. Does every planar simple closed curve `Γ ⊆ ℝ²` have span
-equal to symmetric span (`σ(Γ) = s(Γ)`)? -/
+(Barge–Swanson), p. 192; Type A (ZFC)]. Does every simple closed curve `Γ` in the Euclidean plane
+have span equal to symmetric span (`σ(Γ) = s(Γ)`)? Span is measured in the Euclidean metric. -/
 def BargeSwansonPlanarSimpleClosedCurveSpanEqualsSymmetricSpan : Prop :=
-  ∀ Γ : Set (ℝ × ℝ), Nonempty (↥Γ ≃ₜ Circle) →
+  ∀ Γ : Set (EuclideanSpace ℝ (Fin 2)), Nonempty (↥Γ ≃ₜ Circle) →
     ∀ ε : ℝ, 0 < ε → HasSpanGe ↥Γ ε →
       ∀ δ : ℝ, 0 < δ → δ < ε → HasSymSpanGe ↥Γ δ
 

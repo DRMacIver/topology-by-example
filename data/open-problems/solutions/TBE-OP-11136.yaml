@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11136
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.SymmetricDoubleLine.op11136"
+points: 10
+notes: >-
+  Double every real coordinate. A neighbourhood of either point contains
+  both points at all sufficiently close distinct coordinates. Translations
+  and label swaps act transitively. A locally finite refinement on the
+  projection of any subspace lifts to one on the subspace by using at most
+  two sets per index. Two sections over the compact unit interval can
+  agree precisely on (0,1], giving a noncompact intersection.

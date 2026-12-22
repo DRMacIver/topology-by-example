@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11523
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PowerFixedPoints.op11523
+points: 10
+notes: >-
+  Multiply the large power of the pseudo-arc by the real projective plane.
+  Homeomorphisms induce homeomorphisms of the base and hence preserve a
+  projective fibre. The projective factor supplies an element of infinite
+  order.

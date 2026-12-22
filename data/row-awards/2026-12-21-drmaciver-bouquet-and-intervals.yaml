@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-bouquet-and-intervals
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-0742-30528527e
+head_snapshot: 2026-12-21-0823-cbf83534d
+delta_bits_mature: 0.005176933795858929
+points: 15
+commit: cbf83534d
+notes: >-
+  David R. MacIver directed the rigid bouquet and related space properties
+  in #1432 and the shared intervals, rooted fork and telescope results in
+  #1433. These were the only changes to the counting inputs in this
+  interval. #1431 recorded an earlier award. The connected sheets in
+  #1434 landed after the measurement.

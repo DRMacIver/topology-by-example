@@ -28,14 +28,6 @@ Certificate data are streams of 16-bit fields packed into limbs of 19 fields, th
 Lean decoder (`certOf`) reads; the soundness theorems hold for any decoded data, so the encoding
 needs no proof. With `--manifest` it measures (and with `--verify` replays in Python) every beat
 core of the components of the witnesses in `work/finite-poset-study/full32-witnesses-final.json`;
-`--examples` writes the Lean data of the worked examples.
-
-The fast format (`...CertFast.lean`, soundness in `...CertFastSound.lean`, homology values in
-`...CertValues.lean`) refers to chains by index and packs every table into a few natural numbers;
-the identity at a chain is checked through one packed integer (`FastCertificate`, replayed in
-Python by `FastCertificate.replay`). `--fast-dir DIR` writes one Lean module per core of the
-witnesses (`fast_module`), and with `--fast-report FILE` compiles each with `lake env lean` and
-records the outcome, wall time and peak memory.
 """
 
 from __future__ import annotations
@@ -419,39 +411,6 @@ def limbs(fields: list[int]) -> list[int]:
     return out
 
 
-def lean_list(values: list[int], indent: str = "  ") -> str:
-    if not values:
-        return "[]"
-    return "[\n" + ",\n".join(f"{indent}{x}" for x in values) + "]"
-
-
-def lean_certificate(name: str, down: Order, doc: str, threshold: int = 500) -> str:
-    """Lean definitions of the code and the certificate data of a poset, in the namespace
-    `name`."""
-    cert = Certificates(down, threshold)
-    assert len(down) < 1 << FIELD_BITS
-    cert.verify()
-    out = [f"namespace {name}\n", f"/-- {doc} -/",
-           f"def code : Code := ⟨{lean_list(list(down))}, by decide +kernel⟩\n"]
-    for L in range(cert.top + 1):
-        out.append(f"/-- The homotopy on the chains with {L} point{'' if L == 1 else 's'}. -/")
-        out.append(f"def h{L} : List ℕ := {lean_list(limbs(h_fields(cert, L)))}\n")
-    cases = "\n".join(f"  | {L} => h{L}" for L in range(cert.top + 1))
-    out.append("/-- The homotopy data by level. -/")
-    out.append(f"def hData : ℕ → List ℕ\n{cases}\n  | _ => []\n")
-    out.append("/-- The blocks of the reduced complex. -/")
-    out.append(f"def blockData : List ℕ := {lean_list(limbs(block_fields(cert)))}\n")
-    out.append("/-- The certificate. -/")
-    out.append("def cert : Cert := certOf code hData blockData\n")
-    out.append(f"/-- The chains have fewer than {cert.top + 1} points. -/")
-    out.append(f"def top : ℕ := {cert.top + 1}\n")
-    out.append(f"end {name}\n")
-    return "\n".join(out)
-
-
-# ---------------------------------------------------------------- fast format
-
-
 def pack(values, width: int) -> int:
     """Pack nonnegative values into fields of `width` bits, the first one lowest."""
     x = 0
@@ -612,188 +571,6 @@ class FastCertificate:
                 "trivial_h1": cert.exact(2)}
 
 
-def lean_nat(x: int, indent: str = "    ") -> str:
-    """A natural number literal; past 256 bits, `ofLimbs` of 256-bit limbs, one per line."""
-    if x <= 9:
-        return str(x)
-    if x < 1 << 256:
-        return hex(x)
-    limbs = []
-    while x:
-        limbs.append(hex(x & ((1 << 256) - 1)))
-        x >>= 256
-    return "ofLimbs [\n" + ",\n".join(indent + "  " + limb for limb in limbs) + "]"
-
-
-def wrap(items: list[str], indent: str, width: int = 88) -> str:
-    """Comma-separated items, wrapped at `width` columns, continuation lines at `indent`."""
-    lines, line = [], ""
-    for k, item in enumerate(items):
-        piece = item + ("," if k + 1 < len(items) else "")
-        if line and len(indent) + len(line) + 1 + len(piece) > width:
-            lines.append(line)
-            line = piece
-        else:
-            line = f"{line} {piece}" if line else piece
-    lines.append(line)
-    return ("\n" + indent).join(lines)
-
-
-def lean_fcell(c: dict, indent: str = "    ") -> str:
-    z = wrap([f"({j}, {a})" for j, a in c["z"]], indent + "  ")
-    return (f"⟨[{z}],\n{indent} {lean_nat(c['supp'], indent + ' ')},\n"
-            f"{indent} {lean_nat(c['vals'], indent + ' ')}⟩")
-
-
-def lean_fast_certificate(name: str, down: Order, doc: str, threshold: int = 500,
-                          chunk: int = 400) -> tuple[str, FastCertificate]:
-    """Lean definitions of the code and the fast certificate of a poset, in the namespace `name`,
-    with the kernel checks split into declarations of at most `chunk` rows, the proof that they
-    pass (`ok`) and the homology values of the space (`agrees`)."""
-    fc = FastCertificate(down, threshold)
-    out = [f"namespace {name}\n", f"/-- {doc} -/",
-           f"def code : Code := ⟨{lean_list(list(down))}, by decide +kernel⟩\n"]
-    for L, lv in enumerate(fc.levels):
-        out.append(f"/-- Level {L}: the chains with {L} point{'' if L == 1 else 's'}. -/")
-        out.append(f"def lv{L} : FLevel where")
-        for key in ("nl", "mt", "ft", "hoff", "hent", "kh"):
-            out.append(f"  {key} := {lean_nat(lv[key], '  ')}")
-        out.append(f"  kφ := {lv['kphi']}")
-        for key, cells in (("frees", [lean_fcell(c) for c in lv["frees"]]),
-                           ("pairs", [f"({v}, {lean_fcell(c, '     ')})" for v, c in lv["pairs"]]),
-                           ("bcells", [lean_fcell(c) for c in lv["bcells"]])):
-            out.append(f"  {key} := [" + "".join("\n    " + c + ("," if k + 1 < len(cells) else "")
-                                               for k, c in enumerate(cells)) + "]")
-        out[-1] += "\n"
-    top = fc.top
-    out.append("/-- The certificate. -/")
-    out.append(f"def cert : FCert := ⟨{fc.W}, [{', '.join(f'lv{L}' for L in range(top))}]⟩\n")
-    out.append("theorem top_ok : topOK code (llen cert.levels) = true := by decide +kernel\n")
-    out.append("theorem valid_ok : lall (validT code) (allTuples code) = true := by "
-               "decide +kernel\n")
-    out.append("theorem bcells_ok : Nat.beq (llen (cert.lvl 0).bcells) 0 = true := by "
-               "decide +kernel\n")
-    for L in range(top):
-        out.append(f"theorem tuples_ok_{L} : tuplesOK code (cert.lvl ({L} - 1)) (cert.lvl {L}) "
-                   f"{L} = "
-                   "true := by\n  decide +kernel\n")
-    prev = "allBelow_zero"
-    for L in range(top):
-        out.append(f"theorem tuples_upto_{L + 1} : allBelow {L + 1} (fun L ↦ tuplesOK code "
-                   "(cert.lvl (L - 1)) (cert.lvl L) L) =\n    true :=\n"
-                   f"  allBelow_succ tuples_ok_{L} {prev}\n")
-        prev = f"tuples_upto_{L + 1}"
-    out.append("theorem global_ok : cert.globalOK code = true :=\n  Bool.and_intro "
-               f"(Bool.and_intro (Bool.and_intro top_ok valid_ok) bcells_ok) {prev}\n")
-    for L, lv in enumerate(fc.levels):
-        out.append(f"theorem level_ok_{L} : cert.levelOK {L} = true := by decide +kernel\n")
-        starts = list(range(0, lv["nl"], chunk)) or [0]
-        for k, s0 in enumerate(starts):
-            m = min(chunk, lv["nl"] - s0)
-            out.append(f"theorem rows_ok_{L}_{k} : cert.rowsOK {L} {s0} {m} = true := "
-                       "by decide +kernel\n")
-        prev = f"rows_ok_{L}_0"
-        for k in range(1, len(starts)):
-            end = min(starts[k] + chunk, lv["nl"])
-            out.append(f"theorem rows_ok_{L}_upto_{k} : cert.rowsOK {L} 0 {end} = true :=\n"
-                       f"  FCert.rowsOK_join {prev} rows_ok_{L}_{k} rfl rfl\n")
-            prev = f"rows_ok_{L}_upto_{k}"
-        out.append(f"theorem rows_ok_{L} : cert.rowsOK {L} 0 {lv['nl']} = true :=\n  {prev}\n")
-    prev = "allBelow_zero"
-    for L in range(top):
-        out.append(f"theorem levels_upto_{L + 1} : allBelow {L + 1} (fun L ↦ cert.levelOK L && "
-                   "cert.rowsOK L 0 (cert.lvl L).nl) =\n    true :=\n"
-                   f"  allBelow_succ (Bool.and_intro level_ok_{L} rows_ok_{L}) {prev}\n")
-        prev = f"levels_upto_{L + 1}"
-    out.append("/-- All the checks. -/")
-    out.append(f"theorem ok : cert.ok code = true :=\n  Bool.and_intro global_ok {prev}\n")
-    hv = fc.homology()
-    vals = ", ".join("true" if hv[k] else "false" for k in
-                     ("acyclic", "rationally_acyclic", "torsion_free", "trivial_h1"))
-    out.append("theorem low_ok : lall Block.lowOK (cert.toCert code).blocks = true := "
-               "by decide +kernel\n")
-    out.append(f"theorem values : HomologyValues.ofCert (cert.toCert code) = ⟨{vals}⟩ := by\n"
-               "  decide +kernel\n")
-    out.append("/-- The homology values of the space. -/")
-    out.append(f"theorem agrees : (⟨{vals}⟩ : HomologyValues).Agrees code.Space :=\n"
-               "  values ▸ HomologyValues.agrees_ofCert (FCert.sound ok) low_ok\n")
-    out.append(f"end {name}\n")
-    return "\n".join(out), fc
-
-
-FAST_HEADER = """/-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
--/
-module
-
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
-
-/-!
-# {title}
-
-Generated by `uv run tools/finite_t0_homology_certificates.py`; do not edit by hand.
-
-{what}
-
-The generator was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
--/
-
-@[expose] public section
-
-namespace TopologyByExample.FinitePoset.HomologyCert
-
-open Code
-
--- The tables are generated data, long by nature (as in the other generated files).
-set_option linter.longDeclaration false
-
-"""
-
-
-def fast_module(name: str, down: Order, title: str, what: str, threshold: int = 500,
-                chunk: int = 400) -> tuple[str, FastCertificate]:
-    """A whole Lean module with the fast certificate of a poset."""
-    body, fc = lean_fast_certificate(name, down, what[0].upper() + what[1:] + ".", threshold,
-                                     chunk)
-    import textwrap
-    what_text = textwrap.fill(
-        f"A fast homology certificate (`TopologyByExample.Wip.FiniteT0FullHomologyCertFast`) for "
-        f"{what}, checked by the kernel in chunks, and the four homology values of its space "
-        "(`agrees`).", 100)
-    text = (FAST_HEADER.format(title=title, what=what_text) + body
-            + "end TopologyByExample.FinitePoset.HomologyCert\n")
-    return text, fc
-
-
-def lean_ident(name: str) -> str:
-    """A Lean identifier from a witness name."""
-    out = "".join(ch if ch.isalnum() else "_" for ch in name)
-    return "Core_" + out.strip("_")
-
-
-def check_fast_module(path: Path, lean_dir: Path, timeout: int = 600) -> dict:
-    """Compile a generated module with `lake env lean`; time and memory of the run."""
-    import resource
-    import subprocess
-    start = time.time()
-    try:
-        proc = subprocess.run(["lake", "env", "lean", "-DElab.async=false", str(path.resolve())],
-                              check=False, cwd=lean_dir, capture_output=True, text=True, timeout=timeout)
-        ok, err = proc.returncode == 0, (proc.stdout + proc.stderr)[-2000:]
-    except subprocess.TimeoutExpired:
-        ok, err = False, f"timeout after {timeout} s"
-    after = resource.getrusage(resource.RUSAGE_CHILDREN)
-    rss = after.ru_maxrss if sys.platform == "darwin" else after.ru_maxrss * 1024
-    return {"ok": ok, "seconds": round(time.time() - start, 2),
-            "max_rss_gb": round(rss / 2 ** 30, 2), "error": "" if ok else err}
-
-
-# ---------------------------------------------------------------- witnesses
-
-
 def components_and_cores(path: Path):
     sys.path.insert(0, str(Path(__file__).parent))
     from finite_poset_constructions import order_from_cover_list
@@ -826,33 +603,6 @@ def measure(down: Order, threshold: int = 500) -> dict:
     return row
 
 
-EXAMPLES_HEADER = """/-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
--/
-module
-
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertBasic
-
-/-!
-# Certificate data for the worked examples
-
-Generated by `uv run tools/finite_t0_homology_certificates.py --examples`; do not edit by hand.
-The certificates are checked, and their consequences drawn, in
-`TopologyByExample.Wip.FiniteT0FullHomologyCertExamples`.
-
-The generator was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
--/
-
-@[expose] public section
-
-namespace TopologyByExample.FinitePoset.HomologyCert.Examples
-
-"""
-
-
 def example_posets() -> list[tuple[str, Order, str]]:
     """The worked examples: the four-point circle and the face poset of the six-vertex
     projective plane."""
@@ -863,14 +613,6 @@ def example_posets() -> list[tuple[str, Order, str]]:
              "The face poset of the six-vertex projective plane.")]
 
 
-def examples_file() -> str:
-    parts = [EXAMPLES_HEADER]
-    for name, down, doc in example_posets():
-        parts.append(lean_certificate(name, down, doc))
-    parts.append("end TopologyByExample.FinitePoset.HomologyCert.Examples\n")
-    return "\n".join(parts)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--witnesses", type=Path,
@@ -879,21 +621,9 @@ def main() -> None:
     parser.add_argument("--verify", action="store_true", help="replay certificates in Python")
     parser.add_argument("--threshold", type=int, default=500,
                         help="largest fill-in of h allowed for one elimination")
-    parser.add_argument("--examples", type=Path,
-                        help="write the Lean data file of the worked examples here")
-    parser.add_argument("--fast-dir", type=Path,
-                        help="write a fast-certificate module for every core into this directory")
-    parser.add_argument("--fast-report", type=Path,
-                        help="with --fast-dir: compile each module, write timings here (JSON)")
-    parser.add_argument("--lean-dir", type=Path, default=Path("lean"))
-    parser.add_argument("--only", help="with --fast-dir: comma-separated witness names")
-    parser.add_argument("--fast-module", type=Path,
-                        help="write the fast-certificate module of the core of the one witness "
-                             "named by --only here, with namespace --name")
-    parser.add_argument("--name", help="with --fast-module: the namespace of the certificate")
     args = parser.parse_args()
-    if args.examples:
-        args.examples.write_text(examples_file(), encoding="utf-8")
+    if not args.manifest:
+        parser.error("--manifest is required")
     if args.manifest:
         cores = components_and_cores(args.witnesses)
         rows = []
@@ -906,45 +636,6 @@ def main() -> None:
         rows.sort(key=lambda r: (r["points"], r["chains"]))
         args.manifest.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
         print(f"{len(rows)} cores", file=sys.stderr)
-    if args.fast_dir:
-        fast_all(args)
-    if args.fast_module:
-        cores = components_and_cores(args.witnesses)
-        [(down, entry)] = [kv for kv in cores.items() if kv[1]["witness"] == args.only]
-        text, _ = fast_module(args.name, down, f"Fast homology certificate: {args.only}",
-                              f"the beat core of the space of `{args.only}`", args.threshold)
-        args.fast_module.write_text(text, encoding="utf-8")
-
-
-def fast_all(args) -> None:
-    """Emit (and with `--fast-report`, compile) a fast certificate for every core."""
-    cores = components_and_cores(args.witnesses)
-    only = set(args.only.split(",")) if args.only else None
-    args.fast_dir.mkdir(parents=True, exist_ok=True)
-    report = []
-    for down, entry in sorted(cores.items(), key=lambda kv: len(all_tuples(kv[0]))):
-        if only and entry["witness"] not in only:
-            continue
-        ident = lean_ident(entry["witness"])
-        row = {"witness": entry["witness"], "module": ident, "points": len(down)}
-        try:
-            text, fc = fast_module(ident, down, f"Fast homology certificate: {entry['witness']}",
-                                   f"the beat core of a component of `{entry['witness']}`",
-                                   args.threshold)
-        except Exception as exc:  # noqa: BLE001 - reported, not hidden
-            row.update(ok=False, error=f"generator: {exc!r}")
-            report.append(row)
-            continue
-        path = args.fast_dir / f"{ident}.lean"
-        path.write_text(text, encoding="utf-8")
-        row.update(chains=sum(lv["nl"] for lv in fc.levels), W=fc.W, bytes=len(text),
-                   homology=fc.homology())
-        if args.fast_report:
-            row.update(check_fast_module(path, args.lean_dir))
-            print(row["witness"], row["ok"], row["seconds"], row["max_rss_gb"], file=sys.stderr)
-        report.append(row)
-    if args.fast_report:
-        args.fast_report.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

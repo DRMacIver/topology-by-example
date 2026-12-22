@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9988
+resolution: proved
+date: '2026-12-18'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex / local agent
+model: GPT-6 / Qwen3.8-27B
+lean_declaration: TopologyByExample.OpenProblems.Solutions.compactTotallyDisconnectedNotBaire
+notes: >-
+  Direct application of Deklan Webster's CantorDoubledFinitePoints example for
+  TBE-OP-10619. The construction already proves compactness, stronger than the
+  weak local compactness required there, as well as total disconnectedness and
+  failure of the Baire property. Qwen3.8-27B selected the problem.
+  Codex found the match during review and applied the three existing theorems.
+points: 10

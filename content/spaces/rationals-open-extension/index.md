@@ -1,6 +1,8 @@
 ---
 name: Rationals with a focal point
 aliases: [open extension of the rationals, rationals extended by a focal point]
+forms:
+  subject: the open extension of the rationals
 cross_ids:
   pi-base: S000050
 construction:
@@ -10,7 +12,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OpenExtension ℚ"
-  module: TopologyByExample.Operators.OpenExtension
+  module: TopologyByExample.Operators.SparseTwin001
 ---
 ## Definition
 

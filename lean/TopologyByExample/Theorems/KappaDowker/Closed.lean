@@ -6,7 +6,6 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.KappaDowker.Limit
-public import TopologyByExample.Theorems.KappaDowker.Defs
 
 /-!
 # The κ-Dowker family of Rudin's κ-Dowker space

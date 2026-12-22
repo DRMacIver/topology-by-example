@@ -1,27 +1,32 @@
-"""From a single-carrier proof graph to ordinary Lean terms.
-
-A signed edge records the *original* orientation of a theorem. During proof
-search any literal of its clause can be the goal. The renderer applies the
-original theorem, introducing a contradiction when following an edge backwards.
-Only the subgraph needed by the requested conclusions is emitted.
-"""
+"""Read catalogue propositions and trace the signed rules used in a deduction."""
 from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import re
 
 from . import REPO_ROOT
+try:
+    from ._query import UnitPropagator as _NATIVE_UNIT_PROP
+    from ._query import parse_lean_def_bodies as _NATIVE_PARSE_DEF_BODIES
+    from ._query import stat_fingerprint as _NATIVE_STAT_FP
+except ImportError:
+    _NATIVE_UNIT_PROP = None
+    _NATIVE_PARSE_DEF_BODIES = None
+    _NATIVE_STAT_FP = None
 from .content import Content, Literal
-from .content_lean import _implication, _lit, needed_hand_written_modules
 from .expand_open_problems import (
     MINED_SUPPLEMENTS, synthesize_existence_prop, synthesize_space_property_prop,
 )
-from .open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
+from .open_problems import (
+    DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions,
+    read_catalogue_json, read_catalogue_target_stubs_fast,
+)
 
 PROFILE_PREFIXES = tuple(module.removesuffix("s") for module in MINED_SUPPLEMENTS
-                         if module.endswith("Profiles")) + ("Curated100Frontier",)
+                         if module.endswith("Profiles")) + ("Curated100Frontier", "RankedTriple")
 CELL = re.compile(r"Partial-match space cell \(([\w-]+) / ([\w-]+)\)")
 EXISTS = "∃ (X : Type) (_ : TopologicalSpace X), "
 
@@ -30,10 +35,29 @@ def compact(text):
     return " ".join(text.split())
 
 
-def targets(content, problems, source):
-    """Match whole generated propositions, including ambient study hypotheses."""
-    bodies = {name: compact(body) for name, body in re.findall(
-        r"^def (\w+) : Prop :=\s*(.*?)(?=\n\s*\n|\Z)", source, re.M | re.S)}
+_DEF_BODY_RE = re.compile(r"^def (\w+) : Prop :=\s*(.*?)(?=\n\s*\n|\Z)", re.M | re.S)
+_PARSED_BODIES_CACHE: dict[tuple[str, int, int], dict[str, str]] = {}
+
+
+def _parse_bodies(source: str) -> dict[str, str]:
+    return {name: compact(body) for name, body in _DEF_BODY_RE.findall(source)}
+
+
+def _read_bodies_cached(path: Path) -> dict[str, str]:
+    st = os.stat(path)
+    key = (str(path), st.st_mtime_ns, st.st_size)
+    hit = _PARSED_BODIES_CACHE.get(key)
+    if hit is not None:
+        return hit
+    bodies = _parse_bodies(path.read_text())
+    if len(_PARSED_BODIES_CACHE) >= 256:
+        _PARSED_BODIES_CACHE.clear()
+    _PARSED_BODIES_CACHE[key] = bodies
+    return bodies
+
+
+def _literal_tokens(content):
+    """Each property literal's generated text, and the pattern consuming one of them."""
     literals = {}
     for pid, prop in content.properties.items():
         if prop.lean:
@@ -42,8 +66,25 @@ def targets(content, problems, source):
                 literals[lit.removeprefix(EXISTS)] = (pid, sign)
     # The ccc predicate itself contains a conjunction. Consume entire generated
     # literals instead of splitting those predicates at their internal connective.
-    token = re.compile("(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True)))
-                       + r")(?= ∧ |$)")
+    compound = tuple(k for k in literals if " ∧ " in k)
+    token = (
+        re.compile("(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True))) + r")(?= ∧ |$)")
+        if compound else None
+    )
+    return literals, token, compound
+
+
+def targets(content, problems, source, tokens=None, *, _bodies=None):
+    """Match whole generated propositions, including ambient study hypotheses.
+
+    ``tokens`` is ``_literal_tokens(content)``, for a caller that reads several sources."""
+    bodies = _bodies if _bodies is not None else _parse_bodies(source)
+    tok = tokens or _literal_tokens(content)
+    if len(tok) == 2:
+        literals, token = tok
+        compound = tuple(k for k in literals if " ∧ " in k)
+    else:
+        literals, token, compound = tok
     rows, cells, skipped = {}, {}, []
     for item in problems:
         name = item["lean_name"].split(".")[-1]
@@ -55,10 +96,17 @@ def targets(content, problems, source):
                 cells[pid] = (sid, prop)
                 continue
         elif "RowMUA" in name or name.startswith(PROFILE_PREFIXES):
-            parts = token.findall(body)
-            if parts and body == EXISTS + " ∧ ".join(parts):
-                rows[pid] = [literals[p] for p in parts]
-                continue
+            if body.startswith(EXISTS):
+                raw_parts = body[len(EXISTS):].split(" ∧ ")
+                mapped = [literals.get(p) for p in raw_parts]
+                if mapped and all(m is not None for m in mapped):
+                    rows[pid] = mapped
+                    continue
+                if token is not None and any(c in body for c in compound):
+                    parts = token.findall(body)
+                    if parts and body == EXISTS + " ∧ ".join(parts):
+                        rows[pid] = [literals[p] for p in parts]
+                        continue
         else:
             continue
         skipped.append(pid)
@@ -76,7 +124,7 @@ class Rule:
     source: str
     premises: tuple[Literal, ...]
     conclusion: Literal | None
-    proof: str
+    reference: str
     imports: tuple[str, ...]
     kind: str = 'signature'
 
@@ -86,14 +134,6 @@ class Rule:
     @property
     def forbidden(self):
         return self.premises + (() if self.conclusion is None else (opposite(self.conclusion),))
-
-    def render(self, content, name):
-        args = ' '.join(f"(h{i} : {_lit(content, *lit, 'X')})" for i, lit in enumerate(self.premises))
-        result = _lit(content, *self.conclusion, 'X') if self.conclusion else 'False'
-        level = '' if self.small_only else ' u'
-        return (f'theorem {name} (X : Type{level}) [TopologicalSpace X] {args} :\n'
-                f'    {result} := {self.proof}\n')
-
 
 def canonical_rules(content):
     """Avoid assumptions that would be lost on a single unguarded carrier."""
@@ -129,92 +169,43 @@ def propagate(rules, seed):
             return facts
 
 
-def _tuple(terms):
-    if not terms:
-        raise ValueError('Empty conjunction')
-    return terms[0] if len(terms) == 1 else '⟨' + ', '.join(terms) + '⟩'
+@dataclass(frozen=True)
+class Trace:
+    inputs: tuple[Literal, ...]
+    steps: tuple[tuple[Literal, Rule], ...]
+
+    @property
+    def modules(self):
+        return tuple(sorted({module for _, rule in self.steps for module in rule.imports}))
+
+    @property
+    def dependencies(self):
+        return tuple(dict.fromkeys(rule.source for _, rule in self.steps))
 
 
-def conjunction(content, wanted):
-    return ' ∧\n    '.join(f"({_lit(content, *l, 'X')})" for l in wanted)
-
-
-def reconstruct(content, seed, wanted, *, extra=(), name='deriveProfile', universe='', used_inputs=None):
-    """Produce a self-contained implication, its imports and dependency list.
-
-    Explicit arguments to wrappers avoid depending on unrelated local instances.
-    Helper names are local to this block and stable under unrelated additions.
-    """
-    facts = propagate([*canonical_rules(content), *extra], seed)
-    return _render_derivation(content, seed, wanted, facts, name, universe, used_inputs=used_inputs)
-
-
-def _render_derivation(content, seed, wanted, facts, name, universe, conflict=None, used_inputs=None):
-    names = {lit: f'h{i}' for i, lit in enumerate(seed)}
-    helpers, steps, modules = {}, [], set()
-
+def trace(facts, seed, wanted):
+    """Trace the first justification backwards, preserving input and deduction order."""
     used = set()
-
-    def prove(lit):
-        used.add(lit)
-        if lit in names:
-            return names[lit]
-        rule = facts.get(lit)
-        if not rule:
+    todo = list(wanted)
+    while todo:
+        lit = todo.pop()
+        if lit in used:
+            continue
+        if lit not in facts:
             raise ValueError(f'No reconstruction for {lit}')
-        term = apply_rule(rule, lit)
-        names[lit] = f'h{len(names)}'
-        steps.append(f"  have {names[lit]} : {_lit(content, *lit, 'X')} := {term}")
-        return names[lit]
+        used.add(lit)
+        if rule := facts[lit]:
+            todo.extend(x for x in rule.forbidden if x != opposite(lit))
+    return Trace(tuple(lit for lit in seed if lit in used),
+                 tuple((lit, r) for lit, r in facts.items() if lit in used and r))
 
-    def apply_rule(rule, lit=None):
-        if rule not in helpers:
-            tag = f'{name}Rule{len(helpers)}'
-            if rule.kind == 'canonical':
-                t = content.theorems[rule.source]
-                decl = '\n'.join(_implication(content, t)).replace('example ', f'theorem {tag} ', 1)
-            else:
-                decl = rule.render(content, tag)
-            modules.update(rule.imports)
-            helpers[rule] = tag, decl
-        tag = helpers[rule][0]
-        missing = opposite(lit) if lit else None
-        args = ['hx' if b == missing else prove(b) for b in rule.premises]
-        term = f"(@{tag} X t {' '.join(args)})"
-        if lit != rule.conclusion:
-            if rule.conclusion:
-                neg = prove(opposite(rule.conclusion))
-                term = f'{neg} {term}' if rule.conclusion[1] else f'{term} {neg}'
-            if lit:
-                term = ('Classical.byContradiction ' if lit[1] else '') + f'(fun hx ↦ {term})'
-        return term
 
-    terms = apply_rule(conflict) if conflict else _tuple([prove(lit) for lit in wanted])
-    result = 'False' if conflict else conjunction(content, wanted)
-    # The caller supplies the original profile in catalogue order. A smaller
-    # conclusion may use only part of it, leaving some binders intentionally unused.
-    args = ' '.join(f"({'' if l in used else '_'}h{i} : {_lit(content, *l, 'X')})"
-                    for i, l in enumerate(seed))
-    if any(rule.small_only for rule in helpers):
-        universe = ''
-    body = '\n'.join(decl for _, decl in helpers.values())
-    body += f'\ntheorem {name} (X : Type{universe}) [t : TopologicalSpace X] {args} :\n'
-    body += f'    {result} := by\n'
-    body += ''.join(step + '\n' for step in steps) + f'  exact {terms}\n'
-    modules.update(needed_hand_written_modules(body))
-    if used_inputs is not None:
-        used_inputs.update(used.intersection(seed))
-    return sorted(modules), body, [r.source for r in helpers]
+def reconstruct(content, seed, wanted, *, extra=()):
+    return trace(propagate([*canonical_rules(content), *extra], seed), seed, wanted)
 
 
 def failed_literal(content, seed, goal, extra):
-    """Turn a refutation of seed + ¬goal into a reusable implication template.
-
-    Deletion minimization is local to this unit-propagation proof. The template
-    is still a proposal and must pass the ordinary Lean checker before reuse.
-    """
-    from textwrap import indent
-
+    """Minimize the inputs for a unit-propagation conflict with the negated goal."""
     rules = [*canonical_rules(content), *extra]
     negative = opposite(goal)
 
@@ -232,57 +223,110 @@ def failed_literal(content, seed, goal, extra):
     initial = conflict(core)
     if initial is None:
         return None
-    needed = set()
-    stack = list(initial.rule.forbidden)
-    while stack:
-        lit = stack.pop()
-        if lit in needed:
-            continue
-        needed.add(lit)
-        reason = initial.facts[lit]
-        if reason:
-            stack.extend(x for x in reason.forbidden if x != opposite(lit))
-    core = [x for x in core if x in needed]
+    core = list(trace(initial.facts, core, initial.rule.forbidden).inputs)
     for premise in core.copy():
         trial = [x for x in core if x != premise]
         if conflict(trial):
             core = trial
     final = conflict(core)
-    imports, block, deps = _render_derivation(
-        content, [*core, negative], (), final.facts, 'deny', ' u', final.rule)
-    small_only = any(r.small_only and r.source in deps for r in rules)
-    if small_only:
-        # Nested 'have' declarations share the ambient universe parameters.
-        block = block.replace('(X : Type u)', '(X : Type)')
-    local = re.sub(r'^theorem ', 'have ', block.strip(), flags=re.M)
-    args = ' '.join(f'h{i}' for i in range(len(core)))
-    finish = f'deny X {args}' if not goal[1] else f'Classical.byContradiction (deny X {args})'
-    proof = 'by\n' + indent(local, '  ') + '\n  exact ' + finish
-    return Rule(' / '.join(deps), tuple(core), goal, proof, tuple(imports), 'refutation', small_only)
+    steps = trace(final.facts, core, final.rule.forbidden)
+    reasons = [r for _, r in steps.steps] + [final.rule]
+    deps = dict.fromkeys(r.source for r in reasons)
+    modules = tuple(sorted({m for r in reasons for m in r.imports}))
+    return Rule(' / '.join(deps), tuple(core), goal, '', modules, 'refutation',
+                any(r.small_only for r in reasons))
 
 
 def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByExample/OpenProblems"):
     """Read generated problems in their own modules so short names cannot collide."""
     rows, cells, skipped = {}, {}, []
+    by_mod: dict[str, list] = {}
+    for p in problems:
+        by_mod.setdefault(p["lean_module"], []).append(p)
     paths = sorted((directory / "FrontierMined").glob("*.lean"))
     paths.extend(directory / f"{name}.lean" for name in MINED_SUPPLEMENTS)
+    needed: list[tuple[Path, list]] = []
     for path in paths:
         module = ".".join(path.relative_to(directory).with_suffix("").parts)
-        subset = [p for p in problems if p["lean_module"] == f"TopologyByExample.OpenProblems.{module}"]
+        subset = by_mod.get(f"TopologyByExample.OpenProblems.{module}")
         if subset:
-            found, named, rest = targets(content, subset, path.read_text())
-            rows.update(found)
-            cells.update(named)
-            skipped.extend(rest)
+            needed.append((path, subset))
+    if not needed:
+        return rows, cells, skipped
+    if _NATIVE_PARSE_DEF_BODIES is not None:
+        to_read: list[tuple[str, tuple[str, int, int]]] = []
+        for path, _ in needed:
+            st = os.stat(path)
+            key = (str(path), st.st_mtime_ns, st.st_size)
+            if key not in _PARSED_BODIES_CACHE:
+                to_read.append((str(path), key))
+        if to_read:
+            parsed_all = _NATIVE_PARSE_DEF_BODIES([p for p, _ in to_read])
+            if len(_PARSED_BODIES_CACHE) + len(to_read) >= 256:
+                _PARSED_BODIES_CACHE.clear()
+            for (_, key), pairs in zip(to_read, parsed_all):
+                _PARSED_BODIES_CACHE[key] = dict(pairs)
+    tokens = _literal_tokens(content)
+    for path, subset in needed:
+        found, named, rest = targets(content, subset, "", tokens, _bodies=_read_bodies_cached(path))
+        rows.update(found)
+        cells.update(named)
+        skipped.extend(rest)
     return rows, cells, skipped
 
 
+_CATALOGUE_TARGETS_CACHE: dict[tuple, tuple] = {}
+
+
 def catalogue_targets(content):
-    problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text())['problems']
+    roots = [
+        str(DEFAULT_CATALOGUE_PATH),
+        str(DEFAULT_SOLUTIONS_PATH),
+        str(REPO_ROOT / "lean/TopologyByExample/OpenProblems/FrontierMined"),
+        *(str(REPO_ROOT / "lean/TopologyByExample/OpenProblems" / f"{name}.lean") for name in MINED_SUPPLEMENTS),
+    ]
+    # Fast per-content memo keyed by root mtimes/sizes so repeated calls across studies on
+    # the same Content object don't re-stat 7,000+ solution files 30 times.
+    fast_stamp = []
+    for r in roots:
+        try:
+            st = os.stat(r)
+            fast_stamp.append((r, st.st_mtime_ns, st.st_size))
+        except OSError:
+            pass
+    fast_key = (tuple(fast_stamp), len(content.properties), len(content.spaces))
+    local_hit = content.__dict__.get("_recon_catalogue_targets")
+    if local_hit is not None and local_hit[0] == fast_key:
+        return local_hit[1]
+    fp = None
+    if _NATIVE_STAT_FP is not None:
+        try:
+            fp = _NATIVE_STAT_FP("recon-cat", [r for r in roots if os.path.exists(r)])
+        except OSError:
+            fp = None
+    key = (
+        fp,
+        tuple(sorted((pid, prop.lean) for pid, prop in content.properties.items() if prop.lean)),
+        tuple(sorted((sid, repr(sp.lean)) for sid, sp in content.spaces.items() if sp.lean)),
+    ) if fp is not None else None
+    if key is not None and key in _CATALOGUE_TARGETS_CACHE:
+        res = _CATALOGUE_TARGETS_CACHE[key]
+        content.__dict__["_recon_catalogue_targets"] = (fast_key, res)
+        return res
+    problems = read_catalogue_target_stubs_fast(DEFAULT_CATALOGUE_PATH)
+    if problems is None:
+        problems = read_catalogue_json(DEFAULT_CATALOGUE_PATH)['problems']
     rows, cells, skipped = generated_targets(content, problems)
     # Half awards (one direction consistent) leave a problem open.
-    records = {r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH) if not r.is_half}
-    return rows, cells, records, skipped
+    records = ({r.problem_id: r for r in load_solutions(DEFAULT_SOLUTIONS_PATH) if not r.is_half}
+               if (rows or cells) else {})
+    res = (rows, cells, records, skipped)
+    if key is not None:
+        if len(_CATALOGUE_TARGETS_CACHE) >= 8:
+            _CATALOGUE_TARGETS_CACHE.clear()
+        _CATALOGUE_TARGETS_CACHE[key] = res
+    content.__dict__["_recon_catalogue_targets"] = (fast_key, res)
+    return res
 
 
 def catalogue_rows(content):
@@ -302,33 +346,89 @@ def existence_profile(content: Content, problem_id: str) -> list[Literal]:
     return _solution(content, problem_id)[0]
 
 
-def can_reconstruct(content, problem_id, wanted):
-    seed = existence_profile(content, problem_id)
+def _canonical_unit_propagator(content):
+    """Cached native UnitPropagator + variable map for canonical_rules(content)."""
+    if _NATIVE_UNIT_PROP is None:
+        return None
+    cached = content.__dict__.get("_recon_unit_prop")
+    if cached is not None and cached[0] is content.theorems and cached[1] == len(content.theorems):
+        return cached[2]
+    var: dict[str, int] = {}
+    clauses: list[list[int]] = []
+    has_unit = False
+    for r in canonical_rules(content):
+        forb = r.forbidden
+        if len(forb) <= 1:
+            has_unit = True
+        cl = []
+        for p, sign in forb:
+            v = var.get(p)
+            if v is None:
+                v = len(var) + 1
+                var[p] = v
+            # forbidden literal (p, sign) means clause contains opposite(p, sign)
+            cl.append(-v if sign else v)
+        clauses.append(cl)
+    if has_unit:
+        # Rare edge case with root units: fall back to exact Python propagate.
+        entry = None
+    else:
+        entry = (_NATIVE_UNIT_PROP(clauses), var)
+    content.__dict__["_recon_unit_prop"] = (content.theorems, len(content.theorems), entry)
+    return entry
+
+
+def can_reconstruct(content, problem_id, wanted, *, catalogue=None):
+    seed, _ = _solution(content, problem_id, catalogue)
+    fast = _canonical_unit_propagator(content)
+    if fast is not None:
+        prop, var = fast
+        seed_set = set(seed)
+        if any((p, not s) in seed_set for p, s in seed_set):
+            raise ValueError('Contradictory seed')
+        assumptions = []
+        untracked = set()
+        for p, s in seed_set:
+            v = var.get(p)
+            if v is not None:
+                assumptions.append(v if s else -v)
+            else:
+                untracked.add((p, s))
+        ok, derived = prop.propagate(assumptions)
+        if not ok:
+            # Raise exact UnitConflict via reference propagate.
+            return set(wanted) <= propagate(canonical_rules(content), seed).keys()
+        derived_set = set(derived)
+        for p, s in wanted:
+            v = var.get(p)
+            if v is None:
+                if (p, s) not in untracked:
+                    return False
+            else:
+                if (v if s else -v) not in derived_set:
+                    return False
+        return True
     return set(wanted) <= propagate(canonical_rules(content), seed).keys()
+
+
+_SOLUTION_MODULE_CACHE: dict[str, set[str]] | None = None
 
 
 def solution_module(declaration):
     """Resolve nested namespaces without assuming the solution filename is its ID."""
+    global _SOLUTION_MODULE_CACHE
     parts = declaration.split('.')
     for end in range(len(parts) - 1, 3, -1):
         path = REPO_ROOT / 'lean' / Path(*parts[:end]).with_suffix('.lean')
         if path.is_file():
             return '.'.join(parts[:end])
-    from .lean_index import DEFAULT_CACHE, LeanIndex
-    matches = {d.module for d in LeanIndex.build(cache_path=DEFAULT_CACHE).declarations
-               if d.name == declaration}
+    if _SOLUTION_MODULE_CACHE is None:
+        from .lean_index import DEFAULT_CACHE, LeanIndex
+        cache: dict[str, set[str]] = {}
+        for d in LeanIndex.build(cache_path=DEFAULT_CACHE).declarations:
+            cache.setdefault(d.name, set()).add(d.module)
+        _SOLUTION_MODULE_CACHE = cache
+    matches = _SOLUTION_MODULE_CACHE.get(declaration, set())
     if len(matches) != 1:
         raise ValueError(f'Cannot resolve solution module for {declaration}')
     return next(iter(matches))
-
-
-def existence_proof(content, problem_id, wanted, *, extra=(), catalogue=None):
-    """Return module names, helper declarations and a proof of the requested existential."""
-    seed, declaration = _solution(content, problem_id, catalogue)
-    imports, body, _ = reconstruct(content, seed, wanted, extra=extra)
-    module = getattr(catalogue[1][problem_id], 'module', None) if catalogue else None
-    imports = sorted(set(imports) | {module or solution_module(declaration)})
-    variables = [f'a{i}' for i in range(len(seed))]
-    proof = (f"by\n  obtain ⟨X, t, {', '.join(variables)}⟩ := {declaration}\n"
-             f"  exact ⟨X, t, deriveProfile X {' '.join(variables)}⟩")
-    return imports, body, proof

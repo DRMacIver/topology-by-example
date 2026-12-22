@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CountableCoreExample
-public import TopologyByExample.Theorems.PolishSpacesProperties
+public import TopologyByExample.Spaces.TinyBundle010
 
 /-!
 # Further properties of the countable branch space

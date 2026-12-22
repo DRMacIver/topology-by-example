@@ -69,45 +69,110 @@ class CardinalTables:
         for rule in cf.RULES:
             if rule.needs:
                 self.explanations[cf.NS + rule.theorem] = f"Bound on {cf.SYMBOLS[rule.left]}"
+        from ..content import prefetch_space_rows
+        prefetch_space_rows(published, published.spaces)
+        space_data = []
+        contexts = []
         for sid in published.spaces:
             items = direct.get(sid, ())
             facts = cf.premises(published, sid)
+            only = witness_only(published, sid)
+            gen_facts = None
+            contexts.append((facts, items))
+            if published.spaces[sid].family and (only or items):
+                gen_facts = frozenset(lit for lit in facts if lit.removeprefix("~") not in only)
+                contexts.append((gen_facts, ()))
+            space_data.append((sid, items, facts, only, gen_facts))
+        cf.prefetch_profiles(contexts)
+        val_cache: dict[int, tuple[cf.Value, str | None, frozenset[str], frozenset[str]]] = {}
+        order_between_cache: dict[int, tuple[cf.Order, set[str]]] = {}
+        ch_cov_cache: dict[tuple[str, ...], bool] = {}
+        le_eq = {"≤", "="}
+        aleph1_c = {"aleph1", "c"}
+        for sid, items, facts, only, gen_facts in space_data:
             self.relative[sid] = tuple(item for item in items if not set(item[:3]).intersection(cf.CONSTANTS))
             if "finite" in facts:
                 self.finite.add(sid)
                 self.used.add((sid, "finite"))
             p = cf.profile(facts, items)
-            only = witness_only(published, sid)
-            if published.spaces[sid].family and (only or items):
+            if gen_facts is not None:
                 # Prefer a proof from the hypotheses of the entire family
                 # whenever it yields the same displayed value or bounds.
-                general = cf.profile(frozenset(
-                    lit for lit in facts if lit.removeprefix("~") not in only))
+                general = cf.profile(gen_facts)
                 p = cf.Profile(p.order, {
                     key: general.values[key] if v.label(key) == general.values[key].label(key) else v
                     for key, v in p.values.items()})
             self.profiles[sid] = p
             names = {item[-1] for item in items} if published.spaces[sid].family else set()
             req = space_requirements(published, sid)
+            req_ch = ch_cov_cache.get(req)
+            if req_ch is None:
+                req_ch = ch_cov_cache[req] = consistency_covered(published, (*req, "ch"))
+            between = None
+            if req_ch:
+                oid = id(p.order)
+                ohit = order_between_cache.get(oid)
+                if ohit is None or ohit[0] is not p.order:
+                    cmp = p.order.compare
+                    bset = {k for k in cf.FUNCTIONS if cmp("aleph1", k) in le_eq and cmp(k, "c") in le_eq}
+                    ohit = order_between_cache[oid] = (p.order, bset)
+                between = ohit[1]
+            has_not_t1 = "~t1" in facts
+            used_add = self.used.add
+            counts = self.counts
             for key, v in p.values.items():
-                if v.exact:
-                    self.counts[key] += 1
-                if (not v.domain and v.exact not in {"aleph1", "c"}
-                        and p.order.compare("aleph1", key) in {"≤", "="}
-                        and p.order.compare(key, "c") in {"≤", "="}
-                        and consistency_covered(published, (*req, "ch"))):
+                vid = id(v)
+                vhit = val_cache.get(vid)
+                if vhit is None or vhit[0] is not v:
+                    proof = v.proof
+                    vhit = val_cache[vid] = (
+                        v,
+                        v.exact,
+                        frozenset(f.removeprefix("~") for f in proof.facts),
+                        frozenset(proof.results),
+                    )
+                _, exact, props, results = vhit
+                if exact:
+                    counts[key] += 1
+                if between is not None and not v.domain and exact not in aleph1_c and key in between:
                     self.ch.add((sid, key))
-                proof = v.proof
-                props = {f.removeprefix("~") for f in proof.facts}
-                if v.domain and "~t1" in facts:
-                    props.add("t1")
-                if props & only or names.intersection(proof.results):
+                if v.domain and has_not_t1:
+                    if "t1" not in props:
+                        props = props | {"t1"}
+                if (only and not props.isdisjoint(only)) or (names and not names.isdisjoint(results)):
                     self.witness.add((sid, key))
-                self.used.update((sid, pid) for pid in props)
+                for pid in props:
+                    used_add((sid, pid))
 
     def comparisons(self, sid: str) -> str:
         """Row-major matrix. Keep incomparable or inapplicable pairs unknown."""
         p = self.profiles[sid]
-        bad = {k for k, v in p.values.items() if v.domain}
-        return "".join("?" if a in bad or b in bad else p.order.compare(a, b)
-                       for a in self.keys for b in self.keys)
+        keys = self.keys
+        # (spaces with the same verified premises share an order: its matrix is made once)
+        held = self.__dict__.setdefault("_matrices", {})
+        hit = held.get(id(p.order))
+        if hit is None or hit[0] is not p.order:
+            order = p.order
+            closure = getattr(order, "_closure", None)
+            if closure is not None and not getattr(order, "_live", True) and hasattr(closure, "comparison_matrix"):
+                key_idx = self.__dict__.get("_key_indices")
+                if key_idx is None:
+                    from ..cardinals import _INDEX
+                    key_idx = self.__dict__["_key_indices"] = [_INDEX.get(k, -1) for k in keys]
+                mat = closure.comparison_matrix(key_idx)
+            else:
+                compare = order.compare
+                mat = "".join([compare(a, b) for a in keys for b in keys])
+            hit = held[id(order)] = (order, mat)
+        matrix = hit[1]
+        unknown = {k for k, v in p.values.items() if v.domain}
+        if not unknown:
+            return matrix
+        bad = [k in unknown for k in keys]
+        marks = iter(matrix)
+        return "".join(["?" if a or b else x for a in bad for b, x in zip(bad, marks)])
+
+    def warm_matrices(self) -> None:
+        """Pre-populate the order comparison matrix cache once before forking workers."""
+        for sid in self.profiles:
+            self.comparisons(sid)

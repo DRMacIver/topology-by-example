@@ -5,11 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Ultrafilter.Defs
-public import TopologyByExample.Spaces.RudinPart04
+import Mathlib.Order.CompletePartialOrder
+public import TopologyByExample.Spaces.RudinPart01
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
+import TopologyByExample.Spaces.RudinPart02
+import TopologyByExample.Theorems.NormalCountablyMetacompact
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
 
 /-!
 # Ultrafilter closed extension of Rudin's Dowker space

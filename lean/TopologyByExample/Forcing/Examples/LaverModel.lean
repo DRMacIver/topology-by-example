@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Iteration.CountableSupport
+public import TopologyByExample.Forcing.Iteration.SmallFamilies
 public import TopologyByExample.Forcing.Proper.Laver
-public import TopologyByExample.Forcing.Examples.CohenCardinals
-public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-public import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
 # Model 11: The Laver Model (Pure `Con(ZFC)`)
@@ -34,11 +32,12 @@ of Laver forcing in `LaverProper.lean`.
 - `laverIterPoset_isProper`: `laverIterPoset M` is proper (by Shelah's preservation theorem).
 - `laverIterPoset_hasAleph2CC`: under `CH`, `laverIterPoset M` has the `ℵ₂`-chain condition
   (by Shelah's `ℵ₂`-p.i.c. theorem).
+- `laverIter_catch_aleph1_set` captures the whole family of at most ℵ₁ reals at one stage.
 - `exists_ctm_model11_laver`: existence of a countable transitive model `M₁₁` of ZFC satisfying
   `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`, `¬ CH`, `¬ (𝔟 = ℵ₁)` (hence `𝔟 = 𝔠 = ℵ₂`), and `¬ (2^𝔠 ≥ ℵ_ω)`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -3872,9 +3871,8 @@ private theorem laverIter_exists_stage_containing_aleph1_conds (M : CTM.{u})
   exact hRestrEq ▸ csIterP_restrict_mem (laverIterSpec M) (isOrdinal_aleph2In.mem hα2)
     (hTrans h2M hα2) h2M hp2
 
-/-- **Catching Lemma**: every `ℵ₁`-sized family `F ⊆ omegaFunsIn M[G]` in the Laver extension is
-contained in `omegaFunsIn M[G_α]` for some stage `α ∈ ω₂^M`. -/
-theorem laverIter_catch_aleph1_family (M : CTM.{u}) (hCH : CHIn M.carrier)
+/-- The family as a set belongs to one intermediate model. -/
+theorem laverIter_catch_aleph1_set (M : CTM.{u}) (hCH : CHIn M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (laverIterPoset M) G)
     {F : ZFSet.{u}}
     (hFMG : F ∈ (M.extend (laverIterPoset M) hG).carrier)
@@ -3888,9 +3886,7 @@ theorem laverIter_catch_aleph1_family (M : CTM.{u}) (hCH : CHIn M.carrier)
     ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier),
       let hαIn := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα
       let hGα := laverStageGeneric_isGeneric M hαIn hG
-      haveI : TransitiveModel (M.extend (csIterPoset M (laverIterSpec M) hαIn) hGα).carrier :=
-        (M.extend (csIterPoset M (laverIterSpec M) hαIn) hGα).model
-      F ⊆ omegaFunsIn (M.extend (csIterPoset M (laverIterSpec M) hαIn) hGα).carrier := by
+      F ∈ (M.extend (csIterPoset M (laverIterSpec M) hαIn) hGα).carrier := by
   have : TransitiveModel M.carrier := M.model
   have hTrans := TransitiveModel.trans (M := M.carrier)
   let P2 := laverIterPoset M
@@ -3903,9 +3899,12 @@ theorem laverIter_catch_aleph1_family (M : CTM.{u}) (hCH : CHIn M.carrier)
   have hDomM : ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}) ∈
       M.carrier := TransitiveModel.prod_mem h1M hWW
   rcases ZFSet.eq_empty_or_nonempty F with rfl | ⟨f₀, hf₀⟩
-  · exact ⟨∅, isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
+  · refine ⟨∅, isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
       (isOrdinal_aleph1In.isTransitive _ (mem_cardSuccIn_of_isOrdinal hW isOrdinal_omega)
-        ZFSet.omega_zero), fun _ h => (ZFSet.notMem_empty _ h).elim⟩
+        ZFSet.omega_zero), ?_⟩
+    dsimp only
+    exact subset_genericExtension _ (laverStageGeneric_isGeneric M _ hG).one_mem
+      (TransitiveModel.empty_mem M.carrier)
   have h1Eq : aleph1In MG = aleph1In M.carrier :=
     proper_and_aleph2CC_preserves_alephNat M P2 (laverIterPoset_isProper M)
       (laverIterPoset_hasAleph2CC M hCH) hG 1
@@ -3963,81 +3962,70 @@ theorem laverIter_catch_aleph1_family (M : CTM.{u}) (hCH : CHIn M.carrier)
   let Gα := laverStageGeneric M hαIn G
   have hGα : IsGeneric Pα Gα := laverStageGeneric_isGeneric M hαIn hG
   have : TransitiveModel (M.extend Pα hGα).carrier := (M.extend Pα hGα).model
-  refine ⟨α, hα2, fun f hfF => ?_⟩
-  obtain ⟨ξ, hξ1, hξf⟩ := heSurj f hfF
-  have hfFunc : ZFSet.IsFunc ZFSet.omega.{u} ZFSet.omega.{u} f := (mem_omegaFunsIn.mp (hFSub hfF)).2
-  -- Build a `P_α`-name `τ_ξ` for `f`!
-  have h0M : (∅ : ZFSet.{u}) ∈ M.carrier := TransitiveModel.empty_mem M.carrier
-  have hCkDef := definable2_check (M := M.carrier) h0M
-  obtain ⟨CkWW, hCkWWM, hCkWWMem⟩ := TransitiveModel.replacement_of_definable hCkDef hWW fun x hx =>
-    ⟨check ∅ x, ⟨check_mem h0M (hTrans hWW hx), rfl⟩, fun _ ⟨_, h⟩ => h⟩
-  let τ := ZFSet.sep (fun z => ∃ nk ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u},
-    ∃ c ∈ CkWW, ∃ p ∈ Pα.P, c = check ∅ nk ∧ p ∈ apply Fmap (ZFSet.pair ξ nk) ∧ z = ZFSet.pair c p)
-    (ZFSet.prod CkWW Pα.P)
-  have hτM : τ ∈ M.carrier := by
-    have hD1 : Definable1 M.carrier (fun z =>
-        ∃ nk ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}, ∃ c ∈ CkWW, ∃ p ∈ Pα.P,
-          c = check ∅ nk ∧
-          (∃ pr ∈ ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}),
-            pr = ZFSet.pair ξ nk ∧ ∃ A ∈ antichainsIn M.carrier P2,
-              ZFSet.pair pr A ∈ Fmap ∧ p ∈ A) ∧ z = ZFSet.pair c p) :=
-      (DefinablePred.bex_const hTrans hWW (DefinablePred.bex_const hTrans hCkWWM
-        (DefinablePred.bex_const hTrans Pα.P_mem
-          ((hCkDef.reindex (fun | 0 => 2 | _ => 1)).and
-            ((DefinablePred.bex_const hTrans hDomM
-              (((Delta0Pred.isPair hTrans TransitiveModel.nonempty 0 4 1).spec (hTrans h1M hξ1)
-                  |>.toDefinable).and
-                (DefinablePred.bex_const hTrans (antichainsIn_mem P2)
-                  ((Delta0Pred.pair_mem_const hTrans TransitiveModel.nonempty hFmapM
-                    1 0).toDefinable.and
-                    (PureDelta0.mem 2 0).toPureFormula.toDefinablePred)))).and
-              (Delta0Pred.isPair hTrans TransitiveModel.nonempty 1 0 3).toDefinable))))).of_iff
-        fun _ _ => by simp only [Function.comp_apply, envCons_zero, envCons_succ]
-    refine TransitiveModel.sep_mem_of_definable (hD1.of_iff fun ρ _ => ?_)
-      (TransitiveModel.prod_mem hCkWWM Pα.P_mem)
-    refine exists_congr fun nk => and_congr_right fun hnk => exists_congr fun c =>
-      and_congr_right fun _ => exists_congr fun p => and_congr_right fun _ =>
-      and_congr_right fun _ => and_congr ?_ Iff.rfl
-    constructor
-    · rintro ⟨pr, _, rfl, A, _, hprA, hpA⟩
-      exact (apply_eq_of_mem (isFunction_of_isFunc hFmapFunc) hprA).symm ▸ hpA
-    · intro hpA
-      have hpr := ZFSet.pair_mem_prod.mpr ⟨hξ1, hnk⟩
-      exact ⟨_, hpr, rfl, apply Fmap _, apply_mem_codomain hFmapFunc hpr,
-        pair_apply_mem (isFunction_of_isFunc hFmapFunc) (dom_eq_of_isFunc hFmapFunc ▸ hpr), hpA⟩
-  have hτName : IsName Pα.P τ := by
-    rw [isName_iff]; intro z hz
-    obtain ⟨_, nk, _, c, _, p, hpP, rfl, _, rfl⟩ := ZFSet.mem_sep.mp hz
-    exact ⟨_, p, rfl, hpP, isName_check Pα.one_mem_P nk⟩
-  refine mem_omegaFunsIn.mpr ⟨⟨τ, hτM, hτName, ?_⟩, hfFunc⟩
-  have h0Gα : (∅ : ZFSet.{u}) ∈ Gα := hGα.one_mem
-  ext nk; rw [mem_val]
-  constructor
-  · rintro ⟨c, p, hMem, hpGα, rfl⟩
-    obtain ⟨_, nk', hnk', c', _, p', _, rfl, hpF, hEq⟩ := ZFSet.mem_sep.mp hMem
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hEq
-    rw [val_check h0Gα nk']
-    have hInE : ZFSet.pair ξ nk' ∈ Erel := by
+  let N := (M.extend Pα hGα).carrier
+  have hsub : M.carrier ⊆ N := subset_genericExtension Pα hGα.one_mem
+  have hEN : Erel ∈ N := by
+    apply mem_of_nice_support (hsub hDomM) (hsub hFmapM) hFmapFunc
+      (genericSet_mem_genericExtension Pα hGα.toIsFilter) (G := G) (X := Erel)
+      ZFSet.sep_subset
+    · intro z hz
       rw [← hσVal]
-      exact (hFmapVal _ (ZFSet.pair_mem_prod.mpr ⟨hξ1, hnk'⟩) G hG).mpr ⟨p, hpF, hpGα.2⟩
-    obtain ⟨_, _, _, _, _, hE, f', _, hξf', hnkf'⟩ := ZFSet.mem_sep.mp hInE
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hE
-    exact (isFunction_of_isFunc heFunc).2 ξ f' f hξf' hξf ▸ hnkf'
-  · intro hnkf
-    have hnkWW : nk ∈ ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u} := hfFunc.1 hnkf
-    have hInE : ZFSet.pair ξ nk ∈ val G σ := by
-      rw [hσVal]
-      exact ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ1, hnkWW⟩, ξ, hξ1, nk, hnkWW, rfl,
-        f, hfF, hξf, hnkf⟩
-    obtain ⟨p, hpF, hpG⟩ := (hFmapVal _ (ZFSet.pair_mem_prod.mpr ⟨hξ1, hnkWW⟩) G hG).mp hInE
-    have hpAll : p ∈ AllConds := ZFSet.mem_sUnion.mpr ⟨apply Fmap (ZFSet.pair ξ nk),
-      mem_ran.mpr ⟨_, pair_apply_mem (isFunction_of_isFunc hFmapFunc)
-        (dom_eq_of_isFunc hFmapFunc ▸ ZFSet.pair_mem_prod.mpr ⟨hξ1, hnkWW⟩)⟩, hpF⟩
-    have hpPα : p ∈ Pα.P := hAllSubPα hpAll
-    have hcCk : check ∅ nk ∈ CkWW :=
-      (hCkWWMem _).mpr ⟨check_mem h0M (hTrans hWW hnkWW), nk, hnkWW, rfl⟩
-    exact ⟨check ∅ nk, p, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hcCk, hpPα⟩,
-      nk, hnkWW, check ∅ nk, hcCk, p, hpPα, rfl, hpF, rfl⟩, ⟨hpPα, hpG⟩, val_check h0Gα nk⟩
+      exact hFmapVal z hz G hG
+    intro p hp
+    rw [mem_genericSet hGα.subset]
+    exact ⟨fun hg ↦ ⟨hAllSubPα hp, hg⟩, fun h ↦ h.2⟩
+  have hEq (ξ : ZFSet.{u}) (hξ : ξ ∈ aleph1In M.carrier)
+      (f : ZFSet.{u}) (hf : f ∈ F) (hpair : ZFSet.pair ξ f ∈ e) :
+      ∀ x ∈ ZFSet.prod ZFSet.omega ZFSet.omega, x ∈ f ↔ ZFSet.pair ξ x ∈ Erel := by
+    intro x hx
+    refine ⟨fun h ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hξ, hx⟩, ξ, hξ, x, hx,
+      rfl, f, hf, hpair, h⟩, fun h ↦ ?_⟩
+    obtain ⟨_, _, _, _, _, he, g, _, hg, hxg⟩ := ZFSet.mem_sep.mp h
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+    exact (isFunction_of_isFunc heFunc).2 ξ g f hg hpair ▸ hxg
+  refine ⟨α, hα2, family_mem_of_sections (hsub h1M) (hsub hWW) hEN fun f ↦ ?_⟩
+  constructor
+  · intro hf
+    obtain ⟨ξ, hξ, hpair⟩ := heSurj f hf
+    exact ⟨(mem_omegaFunsIn.mp (hFSub hf)).2.1, ξ, hξ, hEq ξ hξ f hf hpair⟩
+  rintro ⟨hf, ξ, hξ, hfx⟩
+  obtain ⟨g, hg, -⟩ := heFunc.2 ξ hξ
+  have hgF := (ZFSet.pair_mem_prod.mp (heFunc.1 hg)).2
+  have hgf : g = f := by
+    ext x
+    constructor
+    · intro hx
+      have hx' := (mem_omegaFunsIn.mp (hFSub hgF)).2.1 hx
+      exact (hfx x hx').mpr ((hEq ξ hξ g hgF hg x hx').mp hx)
+    intro hx
+    exact (hEq ξ hξ g hgF hg x (hf hx)).mpr ((hfx x (hf hx)).mp hx)
+  exact hgf ▸ hgF
+
+/-- **Catching Lemma**: every `ℵ₁`-sized family `F ⊆ omegaFunsIn M[G]` in the Laver extension is
+contained in `omegaFunsIn M[G_α]` for some stage `α ∈ ω₂^M`. -/
+theorem laverIter_catch_aleph1_family (M : CTM.{u}) (hCH : CHIn M.carrier)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (laverIterPoset M) G)
+    {F : ZFSet.{u}}
+    (hFMG : F ∈ (M.extend (laverIterPoset M) hG).carrier)
+    (hFSub : haveI : TransitiveModel (M.extend (laverIterPoset M) hG).carrier :=
+        (M.extend (laverIterPoset M) hG).model
+      F ⊆ omegaFunsIn (M.extend (laverIterPoset M) hG).carrier)
+    (hFInj1 : haveI : TransitiveModel (M.extend (laverIterPoset M) hG).carrier :=
+        (M.extend (laverIterPoset M) hG).model
+      HasInjectionIn (M.extend (laverIterPoset M) hG).carrier F
+        (aleph1In (M.extend (laverIterPoset M) hG).carrier)) :
+    ∃ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier),
+      let hαIn := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα
+      let hGα := laverStageGeneric_isGeneric M hαIn hG
+      haveI : TransitiveModel (M.extend (csIterPoset M (laverIterSpec M) hαIn) hGα).carrier :=
+        (M.extend (csIterPoset M (laverIterSpec M) hαIn) hGα).model
+      F ⊆ omegaFunsIn (M.extend (csIterPoset M (laverIterSpec M) hαIn) hGα).carrier := by
+  obtain ⟨α, hα, hF⟩ := laverIter_catch_aleph1_set M hCH hG hFMG hFSub hFInj1
+  let hαIn := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hα
+  let hGα := laverStageGeneric_isGeneric M hαIn hG
+  have := (M.extend (csIterPoset M (laverIterSpec M) hαIn) hGα).model
+  exact ⟨α, hα, fun _ hf ↦ mem_omegaFunsIn.mpr
+    ⟨TransitiveModel.trans hF hf, (mem_omegaFunsIn.mp (hFSub hf)).2⟩⟩
 
 /-- **Model 11 (The Laver Model, Pure `Con(ZFC)`)**:
 forcing over a countable transitive model `M_L ⊨ ZFC + V = L` with the length-`ω₂^L`

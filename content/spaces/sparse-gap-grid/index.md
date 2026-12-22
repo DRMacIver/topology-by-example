@@ -1,6 +1,8 @@
 ---
 name: Sparse diagonal grid
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨⟨0, 0⟩⟩⟩"}
 lean:
   type: TopologyByExample.Spaces.SparseGapGrid.X
   module: TopologyByExample.Spaces.SparseGapGrid

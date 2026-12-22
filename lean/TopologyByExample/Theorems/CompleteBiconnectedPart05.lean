@@ -5,16 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Connected.Basic
-public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Semicontinuity.Basic
 public import TopologyByExample.Theorems.CompleteBiconnectedPart04
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Complete metric biconnected space theorems (part 5)

@@ -1,0 +1,30 @@
+id: 2026-12-22-chain-and-counterexamples
+date: '2026-12-22'
+scope: all
+base_snapshot: 2026-12-21-2318-550973bc9
+head_snapshot: 2026-12-22-0011-c4991e37f
+delta_bits_mature: 0.004538231852897923
+points: 13
+steps:
+- number: 1518
+  createdAt: '2026-12-21T23:35:21Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Claude Code
+  model: Claude Opus 5.6
+  after:
+    commit: 92efec027
+    n_props: 312
+    u_zfc: 6387425325896263323
+    u_cons: 1551777088351097754
+    l_zfc: 480942993310
+    l_cons: 615786895263
+  points: 0
+- number: 1519
+  createdAt: '2026-12-21T23:54:09Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Antigravity
+  model: Gemini
+  points: 13
+notes: 'Mixed bounds attribution for #1518 (Claude Code) and #1519 (Antigravity) merged in #1522.'

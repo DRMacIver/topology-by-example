@@ -1,8 +1,6 @@
 {% extends "base.html" %}
 {% set cat = site.catalogue %}
-{% set res_counts = cat.resolution_counts() %}
-{% set contribs = cat.contributor_leaderboard() %}
-{% set agents = cat.agent_leaderboard() %}
+{% set res_counts, contribs, agents = site.catalogue_boards() %}
 {% set page_links = site.resolved_log_pagination(page_num, total_pages) %}
 {% block title %}Verified resolutions log{% if page_num > 1 %} (page {{ page_num }} of {{ total_pages }}){% endif %}{% endblock %}
 
@@ -46,7 +44,7 @@
 </nav>
 
 <h1>Verified resolutions log{% if page_num > 1 %} <span class="muted">(page {{ page_num }} of {{ total_pages }})</span>{% endif %}</h1>
-<p class="lede">Chronological log of open problems with proofs or disproofs mechanically verified by the Lean 4 kernel (newest first). See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a> for contributor and model standings, or <a href="{{ root }}problems/leaderboard.html#claim-credit">how to claim credit</a>.</p>
+<p class="lede">Chronological log of formalised entries (combining literature-sourced problems and classification-frontier conjectures) whose Lean 4 statements have proofs, refutations, or conditional certificates checked by the Lean 4 kernel (newest first). Kernel acceptance verifies the formal statement as written, not novelty or faithfulness to a printed source; flagship results with human-readable proofs are published in the {% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %}. See the <a href="{{ root }}problems/leaderboard.html">leaderboard</a> for contributor and model standings, or <a href="{{ root }}problems/leaderboard.html#claim-credit">how to claim credit</a>.</p>
 
 <ul class="op-metrics" aria-label="Resolution summary">
   <li><strong>{{ "{:,}".format(total_solved) }}</strong><span>verified solved</span></li>

@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Compact
+public import TopologyByExample.Theorems.SparseTwin080
 
 /-!
 # A space satisfying the hypothesis of Morita's conjecture M(b) is perfectly normal

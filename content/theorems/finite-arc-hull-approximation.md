@@ -11,7 +11,7 @@ references:
 
 Let $X$ be a compact metric
 [locally path-connected](../properties/locally-path-connected.md)
-[arc-connected](../properties/arc-connected.md) space containing no simple
+[injectively path connected](../properties/injectively-path-connected.md) space containing no simple
 closed curve, and fix $a \in X$. For distinct $x, y \in X$, write $[x, y]$ for
 the [unique arc](no-circle-unique-arcs.md) between $x$ and $y$, and put
 $[x, x] = \{x\}$. For a finite subset $F \subseteq X$, define its rooted arc

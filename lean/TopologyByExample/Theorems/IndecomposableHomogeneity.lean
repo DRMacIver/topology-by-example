@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Composants
-public import TopologyByExample.Theorems.HomeomorphismGroupCore
+public import TopologyByExample.Theorems.TinyBundle045
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Indecomposable continua and strong local homogeneity

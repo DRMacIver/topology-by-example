@@ -10,7 +10,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → ℚ"
-  module: TopologyByExample.Spaces.RationalsPower
+  module: TopologyByExample.Spaces.PowerCardinalities
 forms:
   subject: the countable power of the rationals
 ---

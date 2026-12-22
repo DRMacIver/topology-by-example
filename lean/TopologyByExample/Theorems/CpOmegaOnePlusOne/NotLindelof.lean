@@ -5,10 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.Algebra.Indicator
-public import TopologyByExample.Theorems.CpDefinitions
-public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Spaces.OmegaOnePlusOne
+public import TopologyByExample.Theorems.TinyBundle011
+import Mathlib.Tactic.TypeStar
 
 /-!
 # `C_p([0, ω₁])` is not Lindelöf
@@ -176,4 +175,3 @@ theorem not_lindelofSpace_pointwiseFunctionSpace :
     ((Homeomorph.lindelofSpace_iff PointwiseFunctionSpace.homeomorphSubtype).1 h)
 
 end TopologyByExample.CpOrdinal
-

@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SeparationVariants
+import TopologyByExample.Theorems.SparseTwin083
 
 /-!
 # The altered long ray

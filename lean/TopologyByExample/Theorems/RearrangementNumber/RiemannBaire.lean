@@ -6,7 +6,6 @@ Authors: Vinicius de Oliveira Rodrigues, David R. MacIver
 module
 
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
-public import Mathlib.Topology.Order.LiminfLimsup
 
 /-!
 # A rearrangement with unbounded partial sums

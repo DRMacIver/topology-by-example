@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2225
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaireResolvableCH.op2225
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the real line has size ℵ₁. Every nonempty open subspace is resolved by restricting the rationals and irrationals. Consistency of nonexistence and the ZFC question remain open.

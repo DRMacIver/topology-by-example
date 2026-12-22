@@ -5,11 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.KannanConvergence
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SmallClasses
 import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # A countable rigid, totally separated space

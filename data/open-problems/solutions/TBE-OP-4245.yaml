@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4245
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12B.compactT2WeightAlephOneDichotomy_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Half-award consistency resolution under GCH: every countable compact Hausdorff space has countable
+  weight and every T_1 space satisfies |X| <= 2^{w(X)}, so w(X) = aleph_1 forces aleph_1 <= |X| <=
+  2^{aleph_1} = aleph_2 under GCH, hence |X| = aleph_1 or |X| = 2^{aleph_1}.

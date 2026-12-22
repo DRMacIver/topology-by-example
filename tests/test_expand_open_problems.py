@@ -180,6 +180,10 @@ def test_lean_prop_synthesizers(toy_content):
     assert "∃ (X : Type) (_ : TopologicalSpace X)," in ex
     assert "¬(" in ex
 
+    assert "Nontrivial X" in synthesize_existence_prop(toy_content, [], ["nontrivial"])
+    with pytest.raises(ValueError, match="Unknown condition"):
+        synthesize_existence_prop(toy_content, [], ["unknown"])
+
     im = synthesize_implication_prop(toy_content, [("alpha", True)], ("gamma", True), ["nonempty"])
     assert "∀ (X : Type) [TopologicalSpace X]," in im
     assert "Nonempty X" in im
@@ -370,6 +374,10 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
     assert loaded.by_id["TBE-OP-0011"].importance_score == 78
     assert loaded.by_id["TBE-OP-0011"].points == 30
 
+    # A later admission must preserve edits to an earlier statement.
+    edited = updated_lean.replace("TopologicalSpace X), True", "TopologicalSpace X), (True)")
+    assert edited != updated_lean
+    lean_path.write_text(edited, encoding="utf-8")
     # Re-admitting the same lean_name is rejected
     with pytest.raises(ValueError, match="already exists"):
         admit_triaged_batch(
@@ -416,18 +424,18 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
         lean_dir=tmp_path,
     )
     assert fu_res["admitted_count"] == 1
+    assert edited.split(f"end {FRONTIER_NAMESPACE}")[0] in lean_path.read_text()
     loaded_fu = load_open_problems_catalogue(cat_path, sol_dir)
     fu_id = fu_res["admitted"][0]["id"]
     assert loaded_fu.by_id[fu_id].follow_up_to == "TBE-OP-0010"
     assert [e.id for e in loaded_fu.follow_ups("TBE-OP-0010")] == [fu_id]
 
 
-def test_frontier_skips_canonical_partial_profile_witnesses() -> None:
+def test_frontier_skips_canonical_partial_profile_witnesses(real_content) -> None:
     """Frontier mining must skip tuples already witnessed by a canonical space with a partial profile."""
-    from topology_by_example.content import load_content
     from topology_by_example.expand_open_problems import mine_candidate_batch
 
-    content = load_content(Path("content"))
+    content = real_content
     batch = mine_candidate_batch(
         content,
         sources=("frontier",),
@@ -450,9 +458,8 @@ def test_frontier_skips_canonical_partial_profile_witnesses() -> None:
     }) not in queries
 
 
-def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path) -> None:
+def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path, real_content) -> None:
     """Verify math-preserving lowercasing, quantified conjunct parenthesization, and idempotent coverage."""
-    from topology_by_example.content import load_content
     from topology_by_example.expand_open_problems import (
         _lower_prose_preserving_math,
         mine_monograph_rows,
@@ -463,7 +470,7 @@ def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path) -> None:
         r"contains a copy of $\beta\mathbb{N}$"
     )
 
-    content = load_content(Path("content"))
+    content = real_content
     # countable-chain-condition expands to a ∀-expression and must be parenthesized in ∃ conjuncts
     prop_str = synthesize_existence_prop(
         content,

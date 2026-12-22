@@ -33,12 +33,11 @@ other active parcels before developing a foundation. Cross-parcel needs go to th
 coordinator, who either exposes the existing interface or assigns it to one owner.
 
 Workers build their changed module endpoints and run only relevant focused checks. One
-scratch-generated content check covers the complete parcel. The coordinator owns the
+check of the original claims against the compiled modules covers the complete parcel. The coordinator owns the
 global gates and applies the [change matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget):
 one full pytest for a completed executable/content batch; one incremental own-library `lake build --wfail`
 and lint when Lean inputs changed (a clean build only as `lean.md` says); inventory/certificate checks only for relevant
-mathematical changes. Default pytest already covers content validation, generated-file
-freshness and strict/draft site builds, so do not repeat those standalone checks on the
+mathematical changes. Default pytest already covers content validation, study replay and strict/draft site builds, so do not repeat those standalone checks on the
 same inputs. Preserve Lean caches during development and reuse successful clean evidence
 for identical Lean inputs. Documentation-only changes do not trigger executable checks.
 Record commands, relevant input fingerprints, results and log locations. Rerun affected
@@ -74,7 +73,7 @@ already integrated space must not remain an apparent unfinished work item.
 3. **Parallel workers.** Mathematical workers write only under `staging/` (`staging/spaces/<id>/`, `staging/families/<id>/`,
    `staging/theory/<parcel>/`) and in its own `lean/TopologyByExample/Wip/<Name>.lean`, builds only its own modules
    (`lake build TopologyByExample.Wip.<Name>`), and **never runs a state-changing git command** (no commit, add,
-   stash, reset or checkout). Shared and generated files (`content/`, `data/`, the generated Lean files,
+   stash, reset or checkout). Shared and generated files (`content/`, `data/`, the library root,
    `lean/TopologyByExample.lean`, `lean/README.md`) are left to the integrator; what they need goes in the
    hand-back. Tooling workers may edit an explicit coordinator-assigned list of source,
    template and test paths; this exception does not grant ownership of shared content or generated files.
@@ -94,13 +93,14 @@ already integrated space must not remain an apparent unfinished work item.
    For a mathematical content batch this normally means one `lake build --wfail` and lint (see `lean.md` for when a clean build is still needed),
    plus one default full pytest (including content, generators and strict/draft site).
    Reuse unaffected evidence and fix and rerun affected failures; do not repeat the same checks through other commands.
-9. **Land and continue:** after local verification, push the branch, open a pull request
-   (`gh pr create`) and set it to merge (`gh pr merge --merge --auto`, or `--squash`/`--rebase` as
-   appropriate; `main` is protected and accepts changes only through pull requests once both Checks
-   jobs pass), record the pull request and
-   Checks/Pages run links, release the freeze and continue the next ready parcel immediately.
-   Check CI at natural coordinator checkpoints, never with a blocking watch or an idle polling
-   loop. Investigate failures while unrelated work continues; pause only dependent integration.
+9. **Land and continue:** after local verification, push the branch and open a pull request
+   (`gh pr create`). Do **not** use `gh pr merge --auto`: branch protection on `main` is disabled,
+   so `--auto` merges immediately without waiting for CI. Record the pull request and
+   Checks/Pages run links, release the freeze, and continue the next ready parcel immediately.
+   Check CI at natural coordinator checkpoints (never with a blocking watch or an idle polling
+   loop), and merge manually (`gh pr merge <PR> --merge`, or `--squash`/`--rebase` as appropriate)
+   once all Checks pass. Investigate failures while unrelated work continues; pause only dependent
+   integration.
    Report the last observed result, including pending at handoff, without waiting to do more
    goal work. Keep plan-only follow-ups for the next substantial push.
 
@@ -114,13 +114,13 @@ contents and proceeds, and the owner gives feedback from the published site.
   spaces), and check every cross-id it writes.
 - Every asserted value is a named Lean statement of the property's content expression, `status: lean` with
   `lean: <declaration>` (or `lean: instance`). Keep every Lean type a named `def`.
-- **Assert the minimal set**: start from `remaining <id>`'s suggestion and edit it to the natural facts; prefer the
-  strongest natural negative fact; record a secondary fact where it factors a proof; never store a derived value;
+- **Assert the natural facts**: start from `remaining <id>`'s suggestion and edit it to the natural facts; prefer the
+  strongest natural negative fact; record a secondary fact where it factors a proof; do not add a value whose only proof is an implication from
+  another value (a derivable value with its own direct proof may stay);
   a general argument is a theorem, not part of a value proof.
-- **Before handing back**, run `new_space.py <id> --check` for each row, and **run the real generator on a scratch
-  copy** of `content/` with the staged records added, adding imports of the worker's `Wip` modules, and build its
-  output; then delete the scratch file. The statement shapes the generator writes (universes, binders, how a
-  condition is bound) have broken hand-tested code before. The recipe is in any batch-3 parcel brief.
+- **Before handing back**, run `new_space.py <id> --check` for each row and build the staged
+  Lean modules. Use `catalogue.run_checks` on the original claims with the compiled `Wip` modules
+  as additional imports. Check the universes, binders and conditions recorded for each claim.
 - Lean: no errors, no warnings, no `sorry`, standard axioms only, Mathlib style, every declaration documented.
   Coordinate build use with the coordinator; do not start competing full builds or clear caches.
 - **Hand-back**: rows finished; for each, the values asserted with their declarations, facts and results; what
@@ -138,7 +138,7 @@ contents and proceeds, and the owner gives feedback from the published site.
   page's own values, its results, results on linked pages, and classical homeomorphisms stated as such with a
   verified reference: no claim that two spaces are not homeomorphic unless a result proves it, and no "unlike X"
   comparison that is not a pair of proved values.
-- **Run the real generator** on a scratch copy before handing back (above).
+- **Check the staged claims** against the compiled modules before handing back.
 - **Keep a notebook.** A long-running worker keeps a short notebook under `work/<batch>-<parcel>/` (gitignored):
   the plan, decisions, and a progress log appended after each step, so that it can be resumed after an
   interruption. Ask workers for concrete deliverables in stages (results, lemmas, constructions, a short status

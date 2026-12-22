@@ -1,0 +1,94 @@
+id: TBE-J-00072
+slug: finite-responses-single-choices
+title: "Reducing Finite-Choice Strategies to Single-Choice Strategies in Target Covering Games"
+short_title: "Single choices from finite responses in covering games"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Selection Principles & Games"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+open_problems: []
+spaces:
+  - fort-uncountable
+lean_declarations:
+  - TopologyByExample.CoverGames.Targets.strategic_iff
+  - TopologyByExample.CoverGames.Targets.kind_iff
+  - TopologyByExample.CoverGames.strategic_one_of_target_selection
+  - TopologyByExample.CoverGames.Selection.compress
+  - TopologyByExample.CoverGames.Selection.single_iff
+  - TopologyByExample.CoverGames.Selection.escapes_of_win
+  - TopologyByExample.CoverGames.Selection.selection_of_escapes
+  - TopologyByExample.CoverGames.adaptive_selection
+  - TopologyByExample.CoverGames.Selection.win_iff_point
+  - TopologyByExample.CoverGames.Selection.escapes_of_selection
+  - TopologyByExample.CoverGames.Selection.strategic_iff
+  - TopologyByExample.CoverGames.Selection.strategic_iff_of_refinement
+  - TopologyByExample.CoverGames.Selection.filter_strategic_iff
+  - TopologyByExample.CoverGames.Targets.winFor_iff_upper
+  - TopologyByExample.CoverGames.Targets.ban_iff
+  - TopologyByExample.CoverGames.Targets.cofinal_iff
+  - TopologyByExample.CoverGames.Targets.escapes
+  - TopologyByExample.CoverGames.Targets.escapes_iff
+  - TopologyByExample.CoverGames.Targets.specializes_iff
+  - TopologyByExample.CoverGames.Selection.markov_iff
+  - TopologyByExample.CoverGames.Selection.markov_single_iff
+  - TopologyByExample.CoverGames.Targets.markov_iff
+  - TopologyByExample.CoverGames.Targets.markov_t1_iff
+  - TopologyByExample.CoverGames.Targets.fort_obstruction
+  - TopologyByExample.CoverGames.select_compact_tuples
+  - TopologyByExample.CoverGames.omegaRothberger_of_rothberger_kRothberger
+summary: >-
+  Proves for an arbitrary family of target subsets of a topological space
+  that a winning single-choice strategy exists if and only if a winning
+  finite-choice strategy and the single-choice selection principle both hold,
+  with extensions to filter games, Markov strategies, and the implication
+  from Rothberger plus $k$-Rothberger to $\omega$-Rothberger.
+abstract: >-
+  Let $X$ be a topological space and $\mathcal{T} \subseteq \mathcal{P}(X)$
+  an arbitrary family of target subsets. At each turn of the single-choice
+  covering game $G_1(\mathcal{A})$, the first player presents a nonempty
+  family of open sets (either allowing or forbidding $X$ itself as a member)
+  containing each target in some single member, and the second player selects
+  one member, aiming to cover all targets in the same sense. We prove that
+  the second player has a winning strategy in $G_1(\mathcal{A})$ if and only
+  if the second player has a winning strategy in the corresponding
+  finite-choice game $G_{\mathrm{fin}}(\mathcal{A})$ and the non-strategic
+  selection principle $S_1(\mathcal{A})$ holds. The proof factors into an
+  abstract finite-block compression theorem—collecting an entire candidate
+  finite response over finitely many single-choice turns—and a topological
+  adaptive-selection theorem for labelled open covers in the spirit of
+  Pawlikowski, applied to $\mathcal{T}$ endowed with the upper Vietoris
+  topology. We extend the equivalence to intersection-closed families of
+  filters, give an exact characterization of single-choice Markov strategies
+  via neighbourhood kernels (showing by the uncountable Fort space that the
+  main equivalence fails for Markov strategies), and prove that every space
+  that is both Rothberger and $k$-Rothberger is $\omega$-Rothberger.
+novelty_note: >-
+  This article characterizes winning single-choice strategies in target
+  covering games over arbitrary families of subsets via finite-choice
+  strategies and the selection principle $S_1$, extends the framework to
+  filter games, characterizes single-choice Markov strategies, and proves
+  that every Rothberger and $k$-Rothberger space is $\omega$-Rothberger.
+  The selection-principle framework follows Scheepers (1996) and the
+  topological adaptive-selection step follows Pawlikowski (1994); related
+  studies of target, bornological, hyperspace, lattice, and convergence-space
+  covering games appear in Clontz (2018), Caruvana and Holshouser (2020,
+  2021, 2022), Mezabarba (2021, 2026), Caruvana, Clontz, and Holshouser
+  (2024), Chandra, Das, and Alam (2025), and Mezabarba and Monteiro (2026).
+  All proofs here are self-contained; as always, no priority claim is made
+  beyond the checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00072-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00072-v1.0.0.pdf"

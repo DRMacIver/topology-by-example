@@ -22,8 +22,8 @@ with respect to $r$, while the glued point $x_0 = 1$ remains a closed point.
 ## Notes
 
 When $X$ has a closed point, $\operatorname{Tail}(X)$ is never
-[T₀](../properties/t0.md), never [arc connected](../properties/arc-connected.md),
-never [locally arc connected](../properties/locally-arc-connected.md), never
+[T₀](../properties/t0.md), never [injectively path connected](../properties/injectively-path-connected.md),
+never [locally injectively path connected](../properties/locally-injectively-path-connected.md), never
 [strongly connected](../properties/strongly-connected.md), never
 [totally path disconnected](../properties/totally-path-disconnected.md), never
 [hyperconnected](../properties/hyperconnected.md), never

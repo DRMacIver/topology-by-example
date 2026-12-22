@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countably paracompact submetrizable spaces are regular

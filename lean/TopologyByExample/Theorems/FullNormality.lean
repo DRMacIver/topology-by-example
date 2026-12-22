@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 import TopologyByExample.Theorems.HomeomorphInvariance
-import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.ShrinkingLemma
 public import Mathlib.Topology.Compactness.Paracompact
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Point-star refinements

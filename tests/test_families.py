@@ -11,7 +11,7 @@ from test_site import leanify
 
 from topology_by_example.content import (applicable_family_values, condition_closure, grid, inherited_values,
                                          load_content, space_row, validate_content, witness_only)
-from topology_by_example.content_lean import render
+from topology_by_example.catalogue import families
 from topology_by_example.site import build_site
 
 FIXTURE = Path(__file__).parent / "fixtures" / "content"
@@ -169,20 +169,12 @@ def test_member_fields_are_for_members(fam):
 
 def test_lean_check(fam):
     c = load_content(leanify(fam))
-    text = render(c)
-    # the family: its space, the implication between its conditions, each value under its conditions
-    assert "noncomputable example (X : Type u) : TopologicalSpace (Toy X) := inferInstance" in text
-    assert "example (X : Type u) (h_huge : Huge X) : Big X :=\n    Toy.big_of_huge h_huge" not in text
-    assert "example (X : Type u) [h_huge : Huge X] : Big X :=\n    Toy.big_of_huge h_huge" in text
-    assert "-- Family value toy-family/alpha: alpha = true when big" in text
-    assert "example (X : Type u) [h_big : Big X] :\n    ToyAlpha (Toy X) :=\n    Toy.decl" in text
-    # the member: the witness satisfies the hypothesis, and each inherited value holds for every
-    # parameter of the hypothesis, deriving the value's condition through the implication
-    assert "example : Huge HugeToy :=\n    inferInstance" in text
-    assert ("example (X : Type u) [h_huge : Huge X] :\n    ToyAlpha (Toy X) := by\n"
-            "  have h_big : Big X := Toy.big_of_huge h_huge\n  exact Toy.decl") in text
-    # a member's own values are checked at its witness's type, as any space's
-    assert "-- mem-b: alpha = false\nexample : ¬(ToyAlpha (Toy PlainToy)) :=" in text
+    claims = list(families(c))
+    assert any(r["target"] == ["topology", "Toy X"] for r in claims)
+    assert any(r["vars"][-1] == ["inst", "h_huge", "Huge X"] and r["target"] == "Big X"
+               for r in claims if r["vars"])
+    assert any(r["proof"] == "Toy.decl" and r["target"] == ["at", "ToyAlpha X", "Toy X"] for r in claims)
+    assert any(r["target"] == ["assign", "Huge X", "X", "HugeToy"] for r in claims)
 
 
 def test_site_family_page(fam, tmp_path):

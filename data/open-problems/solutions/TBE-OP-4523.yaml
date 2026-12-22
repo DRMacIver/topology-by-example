@@ -1,0 +1,31 @@
+problem_id: TBE-OP-4523
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_4523"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `efimov-non-tight-sep-zd`)."
+    points: 10
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0001
+    negated: true
+    date: "2026-12-21"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.EfimovOrdinalResolution.op4523_iff_not_op0001"
+    points: 350
+    notes: >-
+      Any counterexample to Efimov's problem gives one of uncountable tightness.
+      Resolve each countable ordinal by a copy of the compactum, using distinct
+      labels on clopen blocks below that ordinal to prevent convergence across
+      fibres. An embedded copy of βℕ would have an infinite closed subset in a
+      single fibre, hence give a copy of βℕ in the original space. The projection
+      onto the closed ordinal interval forces uncountable tightness. This leaves
+      the existence of a model with no Efimov spaces open.

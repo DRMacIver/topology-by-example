@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CountableOrdinalSpaces
+public import TopologyByExample.Theorems.SparseTwin015
 
 /-!
 # The ordinal space up to the second limit ordinal

@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CofiniteTopology
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.SierpinskiContinuum
-public import TopologyByExample.Theorems.WithTopology
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The cofinite topology on the natural numbers

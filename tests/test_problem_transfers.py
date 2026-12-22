@@ -10,13 +10,12 @@ def test_compound_transfer_reverses_assumptions_and_tracks_unused_inputs():
     content = load_content(Path(__file__).parent / 'fixtures/content')
     a, b, c = ('alpha', True), ('beta', True), ('gamma', False)
     conclusion = ('$nested', False)
-    names = {'x': 'StrongerHypotheses', 'y': 'WeakerHypotheses'}
     shapes = {k: Shape('complex single prefix', True, facts)
               for k, facts in [('x', (a, c, conclusion)), ('y', (b, conclusion))]}
-    proof, info = transfer(content, [], names, shapes, 'x', 'y', 'residual', {})
+    info = transfer(content, [], shapes, 'x', 'y', 'residual')
     assert (info['source'], info['target']) == ('y', 'x')
     assert info['unused'] == ['~gamma'] and info['dependencies']
-    assert '(h : WeakerHypotheses) : StrongerHypotheses' in proof
+    assert info['inputs_from'] == 'x' and 'certificate' not in info
 
 
 def test_counterexample_polarity_both_directions():

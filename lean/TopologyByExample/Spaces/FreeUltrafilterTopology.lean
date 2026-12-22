@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.SparseTwin003
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
 
 /-!
 # The free ultrafilter topology

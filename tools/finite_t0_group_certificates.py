@@ -1,6 +1,6 @@
 """Kernel-checkable certificates for finitely presented groups.
 
-Generates the data checked by `lean/TopologyByExample/Wip/FiniteT0FullGroupCert*.lean`:
+Computes the mathematical data used in `lean/TopologyByExample/Wip/FiniteT0FullGroupCert*.lean`:
 
 * derivations (tables of lemmas, each a product of conjugates of relators and earlier lemmas),
   found by Knuth--Bendix completion with proofs over the shortlex order;
@@ -16,18 +16,23 @@ Words are tuples of letters: `2*s` is generator `s`, `2*s+1` its inverse. A fact
 Lean checker exactly (stack-based free reduction), so a certificate accepted here is accepted by
 `decide +kernel` (up to resource limits).
 
-Usage: uv run tools/finite_t0_group_certificates.py [--out FILE] [--check] [--big]
+Run the group certificate tests with pytest.
 """
 
 from __future__ import annotations
 
-import argparse
 import heapq
 import itertools
-import sys
-from collections import defaultdict, deque
+from collections import OrderedDict, defaultdict, deque
 from dataclasses import dataclass, field
 from pathlib import Path
+
+try:  # the Rust kernel of `KnuthBendix.normal_form` (the script also runs without the package)
+    from topology_by_example._query import RewriteTrie as _NATIVE_TRIE
+    from topology_by_example._query import kb_complete as _NATIVE_KB_COMPLETE
+except ImportError:
+    _NATIVE_TRIE = None
+    _NATIVE_KB_COMPLETE = None
 
 CHUNK = 16
 
@@ -202,41 +207,123 @@ def shortlex_key(w: Word):
 class KnuthBendix:
     """Rules lhs -> rhs, each with factors whose product freely equals lhs * rhs^-1."""
 
-    def __init__(self, pres: Pres, deriv: Derivation | None = None, max_rules: int = 5000):
+    def __init__(self, pres: Pres, deriv: Derivation | None = None, max_rules: int = 5000,
+                 proofs: bool = True):
         self.pres = pres
+        #: without proofs, completion runs the same rewriting and ends with the same rules (the
+        #: proofs never steer it), but every proof is empty and no lemma is recorded: for a caller
+        #: that only wants normal forms (`normal_form`, `normal_forms`), not `reduce`'s factors,
+        #: `membership` or `deriv`
+        self.proofs = proofs
         self.deriv = deriv if deriv is not None else Derivation(pres)
         self.rules: dict[Word, tuple[Word, list[Factor]]] = {}
         self.max_rules = max_rules
+        #: the most rules `complete` has had when it checked the number against ``max_rules``
+        self.peak_rules = 0
         self.lengths: set[int] = set()
+        #: the left-hand sides read backwards, as a trie: a node is a list indexed by the letter,
+        #: holding None, the next node or, where a whole left-hand side has been read, that
+        #: left-hand side itself (a tuple). No left-hand side lies inside another (`complete`
+        #: keeps them so), so a whole one is never a proper suffix of another: it ends its branch.
+        #: Kept by add_rule and remove_rule, which leave no empty node below the root.
+        self.suffixes: list = [None] * (2 * pres.gens)
+        #: a word as a string in which "is a subword of" is `in` (one character for each letter)
+        self._text = bytes if 2 * pres.gens <= 256 else lambda w: "".join(map(chr, w))
+        #: for each left-hand side: its text, its proper nonempty prefixes and its proper nonempty
+        #: suffixes (kept by add_rule and remove_rule; they find the overlaps of two rules)
+        self._affixes: dict[Word, tuple[object, frozenset[Word], frozenset[Word]]] = {}
+        #: the rules once more, in the Rust kernel that computes `normal_form` (None without it:
+        #: `normal_form_reference` then does); kept by add_rule, remove_rule and `complete`'s
+        #: interreduction, each right after the change to `rules`. (A time limit that interrupts
+        #: `complete` between the two leaves the kernel one change behind: its rules are still
+        #: consequences of the relators, so its normal forms are still words equal in the group.)
+        self._native = _NATIVE_TRIE(2 * pres.gens) if _NATIVE_TRIE is not None else None
 
     # rewriting ---------------------------------------------------------------
     def rule_factor(self, lhs: Word, conj: Word) -> list[Factor]:
         rhs, proof = self.rules[lhs]
         return [(conj + c, s, neg) for (c, s, neg) in proof] if proof else []
 
-    def reduce(self, w) -> tuple[Word, list[Factor]]:
-        """Return (nf, factors) with w = prod(factors) * nf freely."""
-        out: list[int] = []
+    def reduce(self, w, after: Word = ()) -> tuple[Word, list[Factor]]:
+        """Return (nf, factors) with w = prod(factors) * nf freely. Each letter is appended in
+        turn, and the shortest left-hand side the word then ends with is rewritten.
+
+        With ``after``, a word with no left-hand side in it, the same for ``after + w``: reading
+        ``after`` rewrites nothing, so the rewriting starts from it (as in :meth:`normal_form`)."""
+        if not self.proofs:
+            return self.normal_form(w, after), []
+        out: list[int] = list(after)
         todo = list(reversed(w))
         factors: list[Factor] = []
-        lengths = sorted(self.lengths)
+        suffixes, rules = self.suffixes, self.rules
         while todo:
-            out.append(todo.pop())
-            for L in lengths:
-                if L > len(out):
-                    break
-                key = tuple(out[-L:])
-                if key in self.rules:
-                    rhs, _ = self.rules[key]
-                    prefix = tuple(out[:-L])
-                    factors.extend(self.rule_factor(key, prefix))
-                    del out[-L:]
+            x = todo.pop()
+            out.append(x)
+            node = suffixes[x]
+            if node is None:
+                continue
+            i = len(out) - 1
+            while True:
+                if node.__class__ is tuple:
+                    rhs, proof = rules[node]
+                    if proof:
+                        prefix = tuple(out[:i])
+                        factors.extend([(prefix + c, s, neg) for (c, s, neg) in proof])
+                    del out[i:]
                     todo.extend(reversed(rhs))
+                    break
+                if not i:
+                    break
+                i -= 1
+                node = node[out[i]]
+                if node is None:
                     break
         return tuple(out), factors
 
+    def normal_form(self, w, after: Word = ()) -> Word:
+        """The normal form :meth:`reduce` gives, without the factors: the same rewriting, and none
+        of the bookkeeping of the proof (which copies the word so far at every step).
+
+        With ``after``, a normal form of this system, the normal form of ``after + w``: what the
+        rewriting has once it has read a word with normal form ``after`` is ``after`` itself (the
+        word it keeps has no left-hand side in it), so the normal form of a power wⁿ is
+        ``normal_form(w, after)`` with ``after`` that of wⁿ⁻¹, without rewriting it again.
+
+        Computed by the Rust kernel (``_query.RewriteTrie``) where the extension is there, and by
+        :meth:`normal_form_reference`, the same loop in Python, where it is not."""
+        if self._native is not None:
+            return self._native.normal_form(w, after)
+        return self.normal_form_reference(w, after)
+
+    def normal_form_reference(self, w, after: Word = ()) -> Word:
+        """:meth:`normal_form` in Python: the reference for the kernel."""
+        out: list[int] = list(after)
+        todo = list(reversed(w))
+        suffixes, rules = self.suffixes, self.rules
+        while todo:
+            x = todo.pop()
+            out.append(x)
+            node = suffixes[x]
+            if node is None:
+                continue
+            i = len(out) - 1
+            while True:
+                if node.__class__ is tuple:
+                    del out[i:]
+                    todo.extend(reversed(rules[node][0]))
+                    break
+                if not i:
+                    break
+                i -= 1
+                node = node[out[i]]
+                if node is None:
+                    break
+        return tuple(out)
+
     # completion ---------------------------------------------------------------
     def materialize(self, lhs: Word, rhs: Word, proof: list[Factor]) -> list[Factor]:
+        if not self.proofs:
+            return []
         target = lhs + inv_word(rhs)
         if free_reduce(target) == () and not proof:
             return []
@@ -249,13 +336,52 @@ class KnuthBendix:
     def add_rule(self, lhs: Word, rhs: Word, proof: list[Factor]) -> None:
         self.rules[lhs] = (rhs, proof)
         self.lengths.add(len(lhs))
+        cuts = range(1, len(lhs))
+        self._affixes[lhs] = (self._text(lhs), frozenset(lhs[:i] for i in cuts),
+                              frozenset(lhs[i:] for i in cuts))
+        node = self.suffixes
+        for letter in lhs[:0:-1]:
+            if node[letter] is None:
+                node[letter] = [None] * len(node)
+            node = node[letter]
+            assert node.__class__ is list, "a left-hand side inside another"
+        assert node[lhs[0]].__class__ is not list, "a left-hand side inside another"
+        node[lhs[0]] = lhs
+        if self._native is not None:
+            self._native.set(lhs, rhs)
 
     def remove_rule(self, lhs: Word) -> None:
+        # (the trie first: whatever interrupts this, a left-hand side in the trie is a rule)
+        path = [self.suffixes]
+        for letter in lhs[:0:-1]:
+            path.append(path[-1][letter])
+        for node, letter in zip(reversed(path), lhs):
+            node[letter] = None
+            if any(child is not None for child in node):
+                break
         del self.rules[lhs]
+        del self._affixes[lhs]
         self.lengths = {len(k) for k in self.rules}
+        if self._native is not None:
+            self._native.remove(lhs)
 
     def complete(self, *, until: tuple[Word, ...] = ()) -> None:
         """Optionally stop once the requested words have proofs, even for infinite groups."""
+        if (
+            not self.proofs
+            and not until
+            and _NATIVE_KB_COMPLETE is not None
+            and self._native is not None
+            and "normal_form" not in self.__dict__
+            and not self.rules
+        ):
+            rules, peak = _NATIVE_KB_COMPLETE(
+                self.pres.gens, [list(r) for r in self.pres.rels], self.max_rules
+            )
+            self.peak_rules = max(self.peak_rules, peak)
+            for lhs, rhs in rules:
+                self.add_rule(tuple(lhs), tuple(rhs), [])
+            return
         k = self.pres.gens
         for l in range(2 * k):
             self.add_rule((l, inv_letter(l)), (), [])
@@ -270,6 +396,8 @@ class KnuthBendix:
         while pending:
             if until and all(self.membership(w) is not None for w in until):
                 return
+            if len(self.rules) > self.peak_rules:
+                self.peak_rules = len(self.rules)
             if len(self.rules) > self.max_rules:
                 raise RuntimeError("Knuth-Bendix: too many rules")
             _, _, u, v, proof = heapq.heappop(pending)
@@ -285,37 +413,43 @@ class KnuthBendix:
                 lhs, rhs, pr = v2, u2, inverse_factors(p)
             pr = self.materialize(lhs, rhs, pr)
             # interreduce
-            for other in list(self.rules):
-                if other == lhs:
-                    continue
+            text, affixes = self._text, self._affixes
+            lhs_text, n = text(lhs), len(lhs)
+            for other in [o for o, a in affixes.items() if len(o) > n and lhs_text in a[0]]:
                 orhs, oproof = self.rules[other]
-                if any(other[i:i + len(lhs)] == lhs for i in range(len(other) - len(lhs) + 1)):
-                    self.remove_rule(other)
-                    push_eq(other, orhs, oproof)
+                self.remove_rule(other)
+                push_eq(other, orhs, oproof)
             self.add_rule(lhs, rhs, pr)
-            for other in list(self.rules):
-                orhs, oproof = self.rules[other]
-                if any(orhs[i:i + len(lhs)] == lhs for i in range(len(orhs) - len(lhs) + 1)):
+            for other, (orhs, oproof) in list(self.rules.items()):
+                if len(orhs) >= n and lhs_text in text(orhs):
                     nf, f = self.reduce(orhs)
                     newp = self.materialize(other, nf, oproof + f)
                     self.rules[other] = (nf, newp)
-            # critical pairs with every rule (both orders)
-            for other in list(self.rules):
-                for (l1, l2) in ((lhs, other), (other, lhs)):
-                    if l1 not in self.rules or l2 not in self.rules:
-                        continue
-                    for ov in range(1, min(len(l1), len(l2))):
-                        if l1[-ov:] == l2[:ov]:
-                            self.critical(l1, l2, ov, push_eq)
+                    if self._native is not None:
+                        self._native.set(other, nf)
+            # critical pairs with every rule (both orders), the shortest overlap first: an overlap
+            # of l1 then l2 is a proper suffix of l1 that is a proper prefix of l2
+            _, lhs_prefixes, lhs_suffixes = affixes[lhs]
+            for other, (_, prefixes, suffixes) in list(affixes.items()):
+                common = lhs_suffixes & prefixes
+                if common:
+                    for ov in sorted(map(len, common)):
+                        self.critical(lhs, other, ov, push_eq)
+                common = suffixes & lhs_prefixes
+                if common:
+                    for ov in sorted(map(len, common)):
+                        self.critical(other, lhs, ov, push_eq)
 
     def critical(self, l1: Word, l2: Word, ov: int, push_eq) -> None:
         r1, _ = self.rules[l1]
         r2, _ = self.rules[l2]
         x = l1[:len(l1) - ov]
         z = l2[ov:]
-        n1, f1 = self.reduce(r1 + z)
+        # r1 is a normal form, and so is x: no left-hand side lies inside another (`complete`
+        # removes those), so none lies in a proper prefix of l1. Neither is read again.
+        n1, f1 = self.reduce(z, r1)
         p1 = self.rule_factor(l1, ()) + f1
-        n2, f2 = self.reduce(x + r2)
+        n2, f2 = self.reduce(r2, x)
         p2 = self.rule_factor(l2, x) + f2
         if n1 != n2:
             push_eq(n1, n2, inverse_factors(p1) + p2)
@@ -334,7 +468,7 @@ class KnuthBendix:
             i += 1
             for l in range(2 * self.pres.gens):
                 x = w + (l,)
-                nf, _ = self.reduce(x)
+                nf = self.normal_form(x)
                 if nf == x and x not in seen:
                     seen.add(x)
                     nfs.append(x)
@@ -347,6 +481,40 @@ def complete(pres: Pres) -> KnuthBendix:
     kb = KnuthBendix(pres)
     kb.complete()
     return kb
+
+
+#: the latest systems of `normal_form_system`, by (generators, relators): (system, confluent)
+_NORMAL_FORM_SYSTEMS: OrderedDict[tuple, tuple[KnuthBendix, bool]] = OrderedDict()
+
+
+def normal_form_system(gens: int, rels, max_rules: int) -> tuple[KnuthBendix, bool]:
+    """A Knuth–Bendix system without proofs for ⟨gens | rels⟩, completed with at most
+    ``max_rules`` rules, and whether completion finished (the system is confluent); when it did
+    not, the rules it had when it stopped (consequences of the relators all the same). The
+    system is for `normal_form` and `normal_forms` only, and is shared: do not change it.
+
+    Completion is deterministic, so the latest results are kept and a presentation that several
+    rules ask about in turn is completed once: a system is used again for a bound under which the
+    same run would have gone the same way (a finished run for any bound it never exceeded, an
+    unfinished one for the same bound). A run that an exception interrupts is not kept."""
+    key = (gens, tuple(tuple(r) for r in rels))
+    hit = _NORMAL_FORM_SYSTEMS.get(key)
+    if hit is not None:
+        kb, confluent = hit
+        if kb.peak_rules <= max_rules if confluent else kb.max_rules == max_rules:
+            _NORMAL_FORM_SYSTEMS.move_to_end(key)
+            return hit
+    kb = KnuthBendix(Pres(gens, list(key[1])), max_rules=max_rules, proofs=False)
+    confluent = True
+    try:
+        kb.complete()
+    except RuntimeError:
+        confluent = False
+    _NORMAL_FORM_SYSTEMS[key] = (kb, confluent)
+    _NORMAL_FORM_SYSTEMS.move_to_end(key)
+    while len(_NORMAL_FORM_SYSTEMS) > 16:
+        _NORMAL_FORM_SYSTEMS.popitem(last=False)
+    return kb, confluent
 
 
 # ---------------------------------------------------------------------------
@@ -796,84 +964,6 @@ def subst(images: list[Word], w) -> Word:
 # Lean emission
 
 
-def lean_word(w) -> str:
-    return "[" + ", ".join(map(str, w)) + "]"
-
-
-def lean_factor(f: Factor) -> str:
-    c, s, neg = f
-    return f"⟨{lean_word(c)}, {s}, {'true' if neg else 'false'}⟩"
-
-
-def lean_factors(fs: list[Factor]) -> str:
-    return "[" + ", ".join(lean_factor(f) for f in fs) + "]"
-
-
-def lean_pres(p: Pres) -> str:
-    return f"⟨{p.gens}, [{', '.join(lean_word(r) for r in p.rels)}]⟩"
-
-
-def wrap(items: list[str], indent: str = "    ", width: int = 100) -> str:
-    """Join items with ', ' and wrap lines at `width`."""
-    lines = []
-    cur = indent
-    for k, it in enumerate(items):
-        piece = it + ("," if k + 1 < len(items) else "")
-        if len(cur) + len(piece) + 1 > width and cur.strip():
-            lines.append(cur.rstrip())
-            cur = indent
-        cur += piece + " "
-    if cur.strip():
-        lines.append(cur.rstrip())
-    return "\n".join(lines)
-
-
-def lean_list(items: list[str], indent: str = "    ") -> str:
-    if not items:
-        return "[]"
-    return "[\n" + wrap(items, indent) + "]"
-
-
-def lean_derivation(d: Derivation) -> str:
-    table = d.table()
-    chunks = [table[i:i + CHUNK] for i in range(0, len(table), CHUNK)]
-    chunk_txt = [lean_list([lean_word(w) for w in c], "      ") for c in chunks]
-    lemma_txt = [lean_factors(fs) for fs in d.lemma_factors]
-    return "⟨" + lean_list(chunk_txt, "    ") + ",\n  " + lean_list(lemma_txt, "    ") + "⟩"
-
-
-def long_line_safe(text: str) -> str:
-    """Break lines longer than 100 characters at ', ' (else at a space), never inside
-    `decide +kernel`."""
-    out = []
-    for line in text.replace("decide +kernel", "decide\0+kernel").split("\n"):
-        while len(line) > 100:
-            indent = len(line) - len(line.lstrip())
-            cut = line.rfind(", ", indent + 1, 99)
-            if cut > 0:
-                head, rest = line[:cut + 1], line[cut + 2:]
-            else:
-                cut = line.rfind(" ", indent + 1, 100)
-                if cut <= 0:
-                    break
-                head, rest = line[:cut], line[cut + 1:]
-            out.append(head.rstrip())
-            line = " " * (indent + 4 if indent == 0 else indent + 2) + rest
-        out.append(line)
-    return "\n".join(out).replace("\0", " ")
-
-
-def no_long_decl(text: str) -> str:
-    """Prefix a declaration of more than 150 lines with an option disabling the length linter."""
-    if text.count("\n") > 150:
-        return "set_option linter.longDeclaration false in\n" + text
-    return text
-
-
-# ---------------------------------------------------------------------------
-# Certificate bundles and the examples file
-
-
 class Bundle:
     """A presentation, its Knuth--Bendix completion and the claims made against it."""
 
@@ -900,175 +990,10 @@ class Bundle:
         self.deriv, self.final = self.kb.deriv.pruned(self.claims)
         assert check_derivation(self.deriv)
 
-    def fs(self, idx: int) -> str:
-        assert self.deriv is not None
-        return lean_factors(self.final[idx])
-
-
-class Emitter:
-    def __init__(self) -> None:
-        self.parts: list = []
-
-    def add(self, text: str) -> None:
-        self.parts.append(text)
-
-    def later(self, fn) -> None:
-        """Text that needs the finalized derivations."""
-        self.parts.append(fn)
-
-    def render(self) -> str:
-        out = []
-        for p in self.parts:
-            out.append(p() if callable(p) else p)
-        return long_line_safe("\n".join(out))
-
-
-def emit_bundle(em: Emitter, b: Bundle, doc: str) -> None:
-    n = b.name
-    em.add(f"/-- {doc} -/\ndef {n} : Pres := {lean_pres(b.pres)}\n")
-
-    def deriv_text():
-        b.finalize()
-        return (no_long_decl(f"/-- A derivation for `{n}`. -/\ndef {n}Deriv : Derivation :=\n  "
-                             f"{lean_derivation(b.deriv)}\n") + "\n"
-                f"theorem {n}Deriv_check : {n}Deriv.check {n} = true := by decide +kernel\n")
-    em.later(deriv_text)
-
-
 def bundle_coset_table(b: Bundle) -> tuple[CosetTable, list[list[int]]]:
     t = coset_table(b.kb)
     ids = [[b.claim_factors(fs) for _, fs in row] for row in t.edges]
     return t, ids
-
-
-def lean_coset_table_ids(b: Bundle, t: CosetTable, ids) -> str:
-    rows = [lean_list([f"({j}, {b.fs(i)})" for (j, _), i in zip(row, idrow)], "      ")
-            for row, idrow in zip(t.edges, ids)]
-    return "⟨" + lean_list([lean_word(w) for w in t.reps], "    ") + ",\n  " + lean_list(rows, "    ") + "⟩"
-
-
-def lean_nat(n: int) -> str:
-    """A numeral, split into 64-bit chunks with `ofChunks` when long."""
-    if n < 1 << 64:
-        return str(n)
-    chunks = []
-    while n:
-        chunks.append(n & ((1 << 64) - 1))
-        n >>= 64
-    return "ofChunks " + lean_list([str(c) for c in chunks], "      ")
-
-
-def lean_perm_rep(r: PermRep) -> str:
-    fwd = lean_list([lean_nat(r.packed(p)) for p in r.fwd], "    ")
-    bwd = lean_list([lean_nat(r.packed(q)) for q in r.bwd], "    ")
-    return f"⟨{r.deg}, {r.width},\n  {fwd},\n  {bwd}⟩"
-
-
-def emit_perm_rep(em: Emitter, name: str, pres_name: str, r: PermRep, doc: str) -> None:
-    em.add(f"/-- {doc} -/\ndef {name} : PermRep :=\n  {lean_perm_rep(r)}\n\n"
-           f"theorem {name}_check : {name}.check {pres_name} = true := by decide +kernel\n")
-
-
-def emit_order(em: Emitter, b: Bundle) -> None:
-    """|G| = n from the normal forms (upper bound) and the regular representation (lower)."""
-    n = b.name
-    t, ids = bundle_coset_table(b)
-    r = relabel_bfs(regular_rep(t, b.pres.gens))
-    assert check_perm_rep(b.pres, r)
-    tree = transitivity_tree(r)
-    assert tree is not None and r.deg == len(t.reps)
-    em.later(lambda: no_long_decl(f"/-- The normal forms of `{n}`, closed under right "
-                                  f"multiplication. -/\ndef {n}Table : CosetTable :=\n  "
-                                  f"{lean_coset_table_ids(b, t, ids)}\n"))
-    emit_perm_rep(em, f"{n}Regular", n, r, f"The regular representation of `{n}`.")
-    em.add(f"/-- A transitivity tree for `{n}Regular`. -/\ndef {n}Tree : List (ℕ × ℕ) :=\n  "
-           f"{lean_list([f'({p}, {l})' for p, l in tree], '    ')}\n\n"
-           f"theorem {n}_card : Finite {n}.Group ∧ Nat.card {n}.Group = {r.deg} :=\n"
-           f"  card_eq_of_cosetTable_permRep {n}Deriv_check (T := {n}Table) (by decide +kernel)\n"
-           f"    {n}Regular_check (tree := {n}Tree) (by decide +kernel) (by decide +kernel)\n")
-
-
-def emit_abelian(em: Emitter, b: Bundle) -> None:
-    n = b.name
-    k = b.pres.gens
-    pairs = [(a, c, b.claim(comm_word(a, c))) for a in range(k) for c in range(a + 1, k)]
-    em.later(lambda: (f"theorem {n}_mul_comm (x y : {n}.Group) : x * y = y * x :=\n"
-                      f"  mul_comm_of_abelianCheck {n}Deriv_check (cl := "
-                      f"{lean_list([f'({a}, {c}, {b.fs(i)})' for a, c, i in pairs], '    ')})\n"
-                      f"    (by decide +kernel) x y\n"))
-
-
-def emit_trivial(em: Emitter, b: Bundle) -> None:
-    n = b.name
-    ids = [b.claim((2 * s,)) for s in range(b.pres.gens)]
-    em.later(lambda: (f"theorem {n}_subsingleton : Subsingleton {n}.Group :=\n"
-                      f"  subsingleton_of_trivialCheck {n}Deriv_check (cl := "
-                      f"{lean_list([b.fs(i) for i in ids], '    ')})\n"
-                      f"    (by decide +kernel)\n"))
-
-
-def emit_perfect(em: Emitter, b: Bundle, bc: Bundle) -> None:
-    """`bc` is the bundle of `b.pres.with_commutators()`, named `{b.name}Ab`."""
-    n = b.name
-    ids = [bc.claim((2 * s,)) for s in range(b.pres.gens)]
-    em.later(lambda: (f"theorem {n}_perfect : commutator {n}.Group = ⊤ :=\n"
-                      f"  commutator_eq_top_of_trivialCheck_withComm (D := {bc.name}Deriv)\n"
-                      f"    (by decide +kernel) (cl := "
-                      f"{lean_list([bc.fs(i) for i in ids], '    ')})\n"
-                      f"    (by decide +kernel)\n"))
-
-
-def emit_nonabelian(em: Emitter, n: str, rep: str, r: PermRep, u: Word, v: Word) -> None:
-    i = next(i for i in range(r.deg) if r.trace(u + v, i) != r.trace(v + u, i))
-    em.add(f"theorem {n}_not_commute :\n    {n}.elem {lean_word(u)} * {n}.elem {lean_word(v)} ≠ "
-           f"{n}.elem {lean_word(v)} * {n}.elem {lean_word(u)} :=\n"
-           f"  PermRep.not_commute {rep}_check (i := {i}) (by decide) (by decide +kernel)\n")
-
-
-def emit_torsion(em: Emitter, b: Bundle, rep: str, r: PermRep, w: Word, e: int) -> None:
-    n = b.name
-    i = next(i for i in range(r.deg) if r.trace(w, i) != i)
-    idx = b.claim(w * e)
-    em.later(lambda: (f"theorem {n}_not_torsionFree : ¬ TorsionFree {n}.Group :=\n"
-                      f"  PermRep.not_torsionFree {rep}_check {n}Deriv_check (w := {lean_word(w)})"
-                      f" (e := {e})\n    (by decide) (fs := {b.fs(idx)})\n"
-                      f"    (by decide +kernel) (i := {i}) (by decide) (by decide +kernel)\n"))
-
-
-def emit_infinite_z(em: Emitter, n: str, pres: Pres, weights: list[int], w: Word) -> None:
-    assert all(word_weight(weights, r) == 0 for r in pres.rels) and word_weight(weights, w) != 0
-    ws = ", ".join(str(x) for x in weights)
-    em.add(f"/-- A homomorphism from `{n}` onto a subgroup of `ℤ`. -/\n"
-           f"def {n}Z : ZRep := ⟨[{ws}]⟩\n\n"
-           f"theorem {n}Z_check : {n}Z.check {n} = true := by decide +kernel\n\n"
-           f"theorem {n}_not_isOfFinOrder : ¬ IsOfFinOrder ({n}.elem {lean_word(w)}) :=\n"
-           f"  ZRep.not_isOfFinOrder {n}Z_check (by decide +kernel)\n\n"
-           f"theorem {n}_infinite : Infinite {n}.Group :=\n"
-           f"  ZRep.infinite {n}Z_check (w := {lean_word(w)}) (by decide +kernel)\n")
-
-
-def lean_m2(m) -> str:
-    return "⟨" + ", ".join(str(x) for x in m) + "⟩"
-
-
-def emit_infinite_mat(em: Emitter, n: str, pres: Pres, fwd, w: Word) -> None:
-    bwd = []
-    for (a, b_, c, d) in fwd:
-        det = a * d - b_ * c
-        assert det in (1, -1)
-        bwd.append((d * det, -b_ * det, -c * det, a * det))
-    for r in pres.rels:
-        assert word_mat(fwd, bwd, r) == ID2
-    m = word_mat(fwd, bwd, w)
-    assert all(x > 0 for x in m), m
-    em.add(f"/-- A representation of `{n}` by integer matrices. -/\n"
-           f"def {n}Mat : MatRep :=\n  ⟨[{', '.join(lean_m2(x) for x in fwd)}],\n"
-           f"    [{', '.join(lean_m2(x) for x in bwd)}]⟩\n\n"
-           f"theorem {n}Mat_check : {n}Mat.check {n} = true := by decide +kernel\n\n"
-           f"theorem {n}_not_isOfFinOrder : ¬ IsOfFinOrder ({n}.elem {lean_word(w)}) :=\n"
-           f"  MatRep.not_isOfFinOrder {n}Mat_check (by decide +kernel)\n\n"
-           f"theorem {n}_infinite : Infinite {n}.Group :=\n"
-           f"  MatRep.infinite {n}Mat_check (w := {lean_word(w)}) (by decide +kernel)\n")
 
 
 def positive_word(fwd, gens: int, max_len: int = 8) -> Word:
@@ -1081,194 +1006,6 @@ def positive_word(fwd, gens: int, max_len: int = 8) -> Word:
             if all(x > 0 for x in word_mat(fwd, bwd, w)):
                 return tuple(w)
     raise ValueError("no positive word")
-
-
-def emit_tietze(em: Emitter, name: str, bp: Bundle, bq: Bundle, fwd: list[Word], bwd: list[Word]) -> None:
-    p, q = bp.pres, bq.pres
-    fr = [bq.claim(subst(fwd, r)) for r in p.rels]
-    br = [bp.claim(subst(bwd, r)) for r in q.rels]
-    fb = [bp.claim(subst(bwd, fwd[s]) + (2 * s + 1,)) for s in range(p.gens)]
-    bb = [bq.claim(subst(fwd, bwd[s]) + (2 * s + 1,)) for s in range(q.gens)]
-
-    def text():
-        def fl(ids):
-            return lean_list([bp.fs(i) if b is bp else "" for i in ids], "    ")
-        return (f"/-- A Tietze isomorphism between `{p_name}` and `{q_name}`. -/\n"
-                f"def {name} : Tietze :=\n"
-                f"  ⟨{lean_list([lean_word(w) for w in fwd], '    ')},\n"
-                f"  {lean_list([lean_word(w) for w in bwd], '    ')},\n"
-                f"  {lean_list([bq.fs(i) for i in fr], '    ')},\n"
-                f"  {lean_list([bp.fs(i) for i in br], '    ')},\n"
-                f"  {lean_list([bp.fs(i) for i in fb], '    ')},\n"
-                f"  {lean_list([bq.fs(i) for i in bb], '    ')}⟩\n\n"
-                f"theorem {name}_check : {name}.check {p_name} {q_name} {p_name}Deriv {q_name}Deriv = true"
-                f" := by\n  decide +kernel\n\n"
-                f"/-- The isomorphism `{p_name}.Group ≃* {q_name}.Group`. -/\n"
-                f"def {name}Equiv : {p_name}.Group ≃* {q_name}.Group :=\n"
-                f"  Tietze.mulEquiv {p_name}Deriv_check {q_name}Deriv_check {name}_check\n")
-    p_name, q_name = bp.name, bq.name
-    em.later(text)
-
-
-HEADER = """/-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
--/
-module
-
-public import TopologyByExample.Wip.FiniteT0FullGroupCertRep
-
-/-!
-# Worked examples of kernel-checked group certificates
-
-Generated by `tools/finite_t0_group_certificates.py`; do not edit by hand. Each presentation comes
-with a derivation (found by Knuth--Bendix completion with proofs) and certificates of its order,
-commutativity, torsion and finiteness, all checked by `decide +kernel`:
-
-* `cyclic2`, `cyclic3`: the cyclic groups of orders 2 and 3;
-* `trivialGroup`: `⟨a, b | a⁻¹ b a = b², b⁻¹ a b = a²⟩`, which is trivial;
-* `sym3`, `coxeterA2`: the symmetric group `S₃` (order 6, nonabelian) in two presentations, with a
-  Tietze isomorphism;
-* `freeAbelian2`, `zTimesZ2`: `ℤ²` and `ℤ × ℤ/2` (abelian, infinite);
-* `klein`, `kleinXY`: the Klein-bottle group `⟨a, b | b a b⁻¹ a⟩` (nonabelian, infinite) and
-  `⟨x, y | x² y²⟩`, with a Tietze isomorphism;
-* `free1`, `free2`, `free3`: free groups of ranks 1, 2, 3 (infinite; nonabelian for rank ≥ 2);
-* `z2FreeZ3`: `ℤ/2 ∗ ℤ/3 = ⟨a, b | a², b³⟩` (infinite via integer matrices, nonabelian, torsion);
-* `binaryIcosahedral`: `⟨s, t | (st)² = s³ = t⁵⟩`, of order 120, perfect and nonabelian, with an
-  element of order 6;
-* `triangle235`: `⟨s, t | s² = t³ = (st)⁵⟩`, of order 2280 (this presentation does not define the
-  binary icosahedral group: its abelianisation is `ℤ/19`).
-
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
--/
-
-@[expose] public section
-
-namespace TopologyByExample.GroupCert.Examples
-
-open TopologyByExample.GroupCert
-"""
-
-FOOTER = """
-end TopologyByExample.GroupCert.Examples
-"""
-
-
-def build_examples(include_big: bool = False) -> str:
-    em = Emitter()
-    em.add(HEADER)
-
-    def P(gens, rels, names):
-        return Pres(gens, [parse_word(r, names) for r in rels], names)
-
-    # Z/2, Z/3
-    for n_, rels, w, e in (("cyclic2", ["aa"], "a", 2), ("cyclic3", ["aaa"], "a", 3)):
-        em.add(f"/-! ### `{n_}` -/\n")
-        b = Bundle(n_, P(1, rels, "a"))
-        emit_bundle(em, b, f"The cyclic group `⟨a | a^{e}⟩`.")
-        emit_order(em, b)
-        emit_abelian(em, b)
-        emit_torsion(em, b, f"{n_}Regular", relabel_bfs(regular_rep(coset_table(b.kb), 1)),
-                     parse_word(w, "a"), e)
-
-    # a trivial group
-    em.add("/-! ### A trivial group -/\n")
-    tg = Bundle("trivialGroup", P(2, ["AbaBB", "BabAA"], "ab"))
-    emit_bundle(em, tg, "`⟨a, b | a⁻¹ b a = b², b⁻¹ a b = a²⟩`, a presentation of the trivial group.")
-    emit_trivial(em, tg)
-
-    # S3, two presentations
-    em.add("/-! ### The symmetric group `S₃` -/\n")
-    sym3 = Bundle("sym3", P(2, ["aa", "bbb", "abab"], "ab"))
-    emit_bundle(em, sym3, "`S₃ = ⟨a, b | a², b³, (ab)²⟩`.")
-    emit_order(em, sym3)
-    r3 = relabel_bfs(regular_rep(coset_table(sym3.kb), 2))
-    emit_nonabelian(em, "sym3", "sym3Regular", r3, (0,), (2,))
-    emit_torsion(em, sym3, "sym3Regular", r3, (2,), 3)
-    cox = Bundle("coxeterA2", P(2, ["ss", "tt", "ststst"], "st"))
-    emit_bundle(em, cox, "`S₃ = ⟨s, t | s², t², (st)³⟩`, the Coxeter presentation.")
-    # a = s, b = s t  (b^3 = (st)^3, ab = s s t = t, (ab)^2 = t^2);  s = a, t = a b
-    emit_tietze(em, "sym3Coxeter", sym3, cox, [parse_word("s", "st"), parse_word("st", "st")],
-                [parse_word("a", "ab"), parse_word("Ab", "ab")])
-
-    # Z^2 and Z x Z/2
-    em.add("/-! ### `ℤ²` and `ℤ × ℤ/2` -/\n")
-    z2 = Bundle("freeAbelian2", P(2, ["abAB"], "ab"))
-    emit_bundle(em, z2, "`ℤ² = ⟨a, b | [a, b]⟩`.")
-    emit_abelian(em, z2)
-    emit_infinite_z(em, "freeAbelian2", z2.pres, [1, 0], (0,))
-    zz2 = Bundle("zTimesZ2", P(2, ["abAB", "bb"], "ab"))
-    emit_bundle(em, zz2, "`ℤ × ℤ/2 = ⟨a, b | [a, b], b²⟩`.")
-    emit_abelian(em, zz2)
-    emit_infinite_z(em, "zTimesZ2", zz2.pres, [1, 0], (0,))
-    rz2 = perm_rep(2, [[0, 1], [1, 0]])
-    assert check_perm_rep(zz2.pres, rz2)
-    emit_perm_rep(em, "zTimesZ2Sign", "zTimesZ2", rz2, "`ℤ × ℤ/2 → ℤ/2`, the second factor.")
-    emit_torsion(em, zz2, "zTimesZ2Sign", rz2, (2,), 2)
-
-    # Klein bottle
-    em.add("/-! ### The Klein-bottle group -/\n")
-    kl = Bundle("klein", P(2, ["baBa"], "ab"))
-    emit_bundle(em, kl, "The Klein-bottle group `⟨a, b | b a b⁻¹ a⟩`.")
-    emit_infinite_z(em, "klein", kl.pres, [0, 1], (2,))
-    rk = perm_rep(3, [[1, 2, 0], [0, 2, 1]])  # a -> 3-cycle, b -> reflection: dihedral S3
-    assert check_perm_rep(kl.pres, rk)
-    emit_perm_rep(em, "kleinDihedral", "klein", rk, "The Klein-bottle group onto `S₃`.")
-    emit_nonabelian(em, "klein", "kleinDihedral", rk, (0,), (2,))
-    kxy = Bundle("kleinXY", P(2, ["xxyy"], "xy"))
-    emit_bundle(em, kxy, "The Klein-bottle group as `⟨x, y | x² y²⟩`.")
-    # x = b, y = b^-1 a^-1 ... found below by search
-    fwd_k, bwd_k = find_klein_tietze(kl, kxy)
-    emit_tietze(em, "kleinTietze", kl, kxy, fwd_k, bwd_k)
-
-    # free groups
-    em.add("/-! ### Free groups -/\n")
-    for r_ in (1, 2, 3):
-        fb = Bundle(f"free{r_}", Pres(r_, [], "abc"[:r_]))
-        emit_bundle(em, fb, f"The free group of rank {r_}.")
-        emit_infinite_z(em, f"free{r_}", fb.pres, [1] + [0] * (r_ - 1), (0,))
-        if r_ >= 2:
-            rf = perm_rep(3, [[1, 2, 0], [1, 0, 2]] + [[0, 1, 2]] * (r_ - 2))
-            emit_perm_rep(em, f"free{r_}Sym3", f"free{r_}", rf, f"The free group of rank {r_} onto `S₃`.")
-            emit_nonabelian(em, f"free{r_}", f"free{r_}Sym3", rf, (0,), (2,))
-
-    # Z/2 * Z/3
-    em.add("/-! ### `ℤ/2 ∗ ℤ/3` -/\n")
-    m23 = Bundle("z2FreeZ3", P(2, ["aa", "bbb"], "ab"))
-    emit_bundle(em, m23, "`ℤ/2 ∗ ℤ/3 = ⟨a, b | a², b³⟩`.")
-    fwd_m = [(-1, 0, 0, 1), (0, -1, 1, -1)]
-    emit_infinite_mat(em, "z2FreeZ3", m23.pres, fwd_m, positive_word(fwd_m, 2))
-    rm = perm_rep(3, [[1, 0, 2], [1, 2, 0]])
-    assert check_perm_rep(m23.pres, rm)
-    emit_perm_rep(em, "z2FreeZ3Sym3", "z2FreeZ3", rm, "`ℤ/2 ∗ ℤ/3` onto `S₃`.")
-    emit_nonabelian(em, "z2FreeZ3", "z2FreeZ3Sym3", rm, (0,), (2,))
-    emit_torsion(em, m23, "z2FreeZ3Sym3", rm, (0,), 2)
-
-    # binary icosahedral
-    em.add("/-! ### The binary icosahedral group -/\n")
-    bi = Bundle("binaryIcosahedral", P(2, ["ststSSS", "sssTTTTT"], "st"))
-    emit_bundle(em, bi, "The binary icosahedral group `⟨s, t | (st)² = s³ = t⁵⟩`.")
-    emit_order(em, bi)
-    rbi = relabel_bfs(regular_rep(coset_table(bi.kb), 2))
-    emit_nonabelian(em, "binaryIcosahedral", "binaryIcosahedralRegular", rbi, (0,), (2,))
-    emit_torsion(em, bi, "binaryIcosahedralRegular", rbi, (0,), 6)
-    bia = Bundle("binaryIcosahedralAb", bi.pres.with_commutators())
-    em.add("/-- The abelianisation of `binaryIcosahedral`. -/\n"
-           "abbrev binaryIcosahedralAb : Pres := binaryIcosahedral.withComm\n")
-    em.later(lambda: (bia.finalize(), f"/-- A derivation for `binaryIcosahedralAb`. -/\n"
-                      f"def binaryIcosahedralAbDeriv : Derivation :=\n  {lean_derivation(bia.deriv)}\n")[1])
-    emit_perfect(em, bi, bia)
-
-    if include_big:
-        em.add("/-! ### A presentation of order 2280 -/\n")
-        tr = Bundle("triangle235", P(2, ["ssTTT", "tttSTSTSTSTST"], "st"))
-        emit_bundle(em, tr, "`⟨s, t | s² = t³ = (ts)⁵⟩` (order 2280).")
-        emit_order(em, tr)
-
-    em.add(FOOTER)
-    return em.render()
 
 
 def find_klein_tietze(kl: Bundle, kxy: Bundle) -> tuple[list[Word], list[Word]]:
@@ -1292,29 +1029,3 @@ def find_klein_tietze(kl: Bundle, kxy: Bundle) -> tuple[list[Word], list[Word]]:
                                 for s in range(2)):
                         return fwd, bwd
     raise ValueError("no Tietze maps found")
-
-
-DEFAULT_OUT = Path(__file__).resolve().parents[1] / "lean" / "TopologyByExample" / "Wip" / \
-    "FiniteT0FullGroupCertExamples.lean"
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", type=Path, help=f"write the Lean examples file (default {DEFAULT_OUT.name})")
-    parser.add_argument("--check", action="store_true", help="verify the examples file is up to date")
-    parser.add_argument("--big", action="store_true",
-                        help="include the order-2280 stress test (several minutes of kernel time)")
-    args = parser.parse_args(argv)
-    text = build_examples(include_big=args.big)
-    out = args.out or DEFAULT_OUT
-    if args.check:
-        if not out.exists() or out.read_text() != text:
-            print(f"{out} is out of date", file=sys.stderr)
-            return 1
-        return 0
-    out.write_text(text)
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-import all TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
+public import TopologyByExample.Spaces.SparseTwin025
+import all TopologyByExample.Spaces.SparseTwin025
 
 /-!
 # Countably many homeomorphisms of the rational co-line plane

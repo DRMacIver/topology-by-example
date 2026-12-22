@@ -1,0 +1,120 @@
+id: TBE-J-00083
+slug: deleted-squares
+title: "Nonseparable Compacta with Functionally Countable Deleted Squares"
+short_title: "Compacta with functionally countable deleted squares"
+version: "2.0.0"
+date: "2026-12-20"
+domain: '$C_p$-Theory & Function Spaces'
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and GPT-6.3 Astra"
+contributors:
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed both constructions and the original proofs answering Tkachuk's questions"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the matching criterion, generalisations, and formalisation"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the supporting proof of Mycielski's theorem"
+open_problems:
+  - TBE-OP-0439
+  - TBE-OP-0827
+  - TBE-OP-3184
+  - TBE-OP-2716
+spaces: []
+lean_declarations:
+  - TopologyByExample.DeletedSquare.MatchingsAccumulate.countable_cover
+  - TopologyByExample.DeletedSquare.thin_values
+  - TopologyByExample.DeletedSquare.MatchingsAccumulate.countable_support
+  - TopologyByExample.DeletedSquare.HasCountableSupport.countable_range
+  - TopologyByExample.DeletedSquare.MatchingsAccumulate.countable_range
+  - TopologyByExample.DeletedSquare.MatchingsAccumulate.countable_range_metrizable
+  - TopologyByExample.DeletedSquare.uncountable_range_of_locally_finite
+  - TopologyByExample.DeletedSquare.matchingsAccumulate_of_countable_range
+  - TopologyByExample.DeletedSquare.countable_range_iff
+  - TopologyByExample.DeletedSquare.countable_support_of_separable
+  - TopologyByExample.DeletedSquare.dense_isolated
+  - TopologyByExample.DeletedSquare.countable_support_of_baire
+  - TopologyByExample.DeletedSquare.countable_range_iff_of_baire
+  - TopologyByExample.DeletedSquare.PsiCompact.isOpen_pt
+  - TopologyByExample.DeletedSquare.PsiCompact.isDiscrete_pt
+  - TopologyByExample.DeletedSquare.PsiCompact.compact_block
+  - TopologyByExample.DeletedSquare.PsiCompact.clopen_block
+  - TopologyByExample.DeletedSquare.PsiCompact.hausdorff
+  - TopologyByExample.DeletedSquare.PsiCompact.dense_pt
+  - TopologyByExample.DeletedSquare.PsiCompact.tendsto_pt
+  - TopologyByExample.DeletedSquare.PsiCompact.tendsto_id_star
+  - TopologyByExample.DeletedSquare.PsiCompact.not_ccc
+  - TopologyByExample.DeletedSquare.PsiCompact.not_separable
+  - TopologyByExample.DeletedSquare.PsiCompact.nonmetrizable
+  - TopologyByExample.DeletedSquare.PsiCompact.matchingsAccumulate
+  - TopologyByExample.DeletedSquare.PsiCompact.countable_support
+  - TopologyByExample.DeletedSquare.PsiCompact.deleted_square
+  - TopologyByExample.DeletedSquare.exists_family
+  - TopologyByExample.DeletedSquare.PsiCompact.not_tendsto_star
+  - TopologyByExample.DeletedSquare.PsiCompact.not_frechet
+  - TopologyByExample.DeletedSquare.example_space
+  - TopologyByExample.DeletedSquare.PsiCompact.frechet_of_finite_fibres
+  - TopologyByExample.DeletedSquare.PsiCompact.frechet
+  - TopologyByExample.DeletedSquare.matching_sample
+  - TopologyByExample.DeletedSquare.frechet_sequences
+  - TopologyByExample.DeletedSquare.exists_frechet_family
+  - TopologyByExample.DeletedSquare.frechet_example_space
+  - TopologyByExample.BiconnectedGroups.mycielski_in
+summary: >-
+  Constructs in ZFC two compact Hausdorff spaces with uncountably many isolated
+  points whose deleted squares admit only countable-range continuous maps into
+  any Hausdorff space with a $G_\delta$ diagonal—one Fréchet–Urysohn and one
+  not—answering Problems 75–77 of V. V. Tkachuk, and characterizes this
+  behaviour for Hausdorff Baire spaces with a cocountable-neighbourhood point.
+abstract: >-
+  We construct in $\mathsf{ZFC}$ two compact Hausdorff spaces with uncountably
+  many isolated points—hence nonseparable, nonmetrizable, and of uncountable
+  cellularity—such that every continuous real-valued function on the deleted
+  square $X^2 \setminus \Delta_X$ has countable range. One space is
+  Fréchet–Urysohn and the other is not, answering Problems 75–77 of V. V.
+  Tkachuk (2023) as well as the Fréchet–Urysohn restriction of Problem 76. More
+  generally, for any Hausdorff space $X$ possessing a point $p$ every
+  neighbourhood of which has countable complement, we show that if a dense
+  subset $D \subseteq X \setminus \{p\}$ has the property that every
+  uncountable matching in $D$ (a family of off-diagonal pairs in $D^2$ with
+  pairwise distinct first coordinates and pairwise distinct second coordinates)
+  accumulates off the diagonal, then every
+  continuous map from $X^2 \setminus \Delta_X$ into a Hausdorff space with a
+  $G_\delta$ diagonal has countable support—outside a countable set of indices,
+  any two rows agree wherever both are defined and likewise for columns—and
+  therefore has countable range. When $X$ is in addition a Baire space, this
+  matching-accumulation condition on the isolated points of $X$ is both
+  necessary and sufficient for $X^2 \setminus \Delta_X$ to be functionally
+  countable. Both compacta are realized as compactified generalized Mrówka
+  spaces over $\mathbb{R}$, using a maximal almost disjoint family of subsets
+  of $\mathbb{R}$ that have only finitely many points on at least one side of
+  every real cut for the non-Fréchet–Urysohn example and a Mycielski-type
+  sampling recursion with distinct Euclidean limits for the Fréchet–Urysohn
+  example.
+novelty_note: >-
+  This paper settles in $\mathsf{ZFC}$ Problems 75, 76, and 77 (TBE-OP-0439,
+  TBE-OP-0827, TBE-OP-3184) from V. V. Tkachuk, *$C_p$-theory in 2022*,
+  Questions Answers Gen. Topology 41 (2023), 75–133 (p. 120), together with the
+  Fréchet–Urysohn restriction of Problem 76 (TBE-OP-2716). Earlier work on
+  functionally countable deleted squares includes Tkachuk (2021) for Corson
+  compacta, Examples 7.11–7.12 in Tkachuk (2023) for $\sigma$-compact and
+  consistent separable compact examples, Xuan, Song, and Shi (2020) on diagonal
+  properties of generalized Mrówka spaces, and Gutiérrez-Domínguez and
+  Hernández-Gutiérrez (2023) on linearly ordered topological spaces (Problem 78,
+  TBE-OP-3172). Literature searches located no prior published examples or
+  matching characterization of this kind; no claim of priority is made beyond
+  the checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00083-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00083-v1.0.0.pdf

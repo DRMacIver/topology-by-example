@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10897
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AntipodalHomotopy.op10897
+points: 20
+notes: >-
+  Identify antipodes in the space of nonzero real sequences. The punctured product
+  contracts using the right shift and double covers the quotient.
+  The aspherical quotient has fundamental group of order two.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1769
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.borel_countability_equiv"
+forcing_declaration: "TopologyByExample.Forcing.dominatingNumberEqAleph1IndependentOfZFC"
+points: 30
+notes: >-
+  If 𝔡 exceeds ℵ₁ then any set of ℵ₁ reals witnesses the failure of both Borel
+  countability assertions. This proves the positive consistency direction of
+  their equivalence, using the negative side of the certificate for 𝔡 = ℵ₁.

@@ -1,5 +1,10 @@
 ---
-value: unknown
-problem: compact-hausdorff-efimov-and-fedorchuk-questions
+value: true
+status: lean
+lean: TopologyByExample.SplitIntervalPseudoArc.separableSpace
 ---
-Whether this space satisfies [Separable](../../properties/separable.md) is recorded as an [open question](../../problems/compact-hausdorff-efimov-and-fedorchuk-questions.md).
+The [split interval](../double-arrow/separable.md) is separable, as is
+the [pseudo-arc](../pseudo-arc/index.md), a subspace of the plane.
+The product of countable dense subsets is countable and dense in the
+product, and its image under the quotient map is dense in the bouquet.
+$\blacksquare$

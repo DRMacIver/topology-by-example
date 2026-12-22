@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.DoubleEndpointUS
+public import TopologyByExample.Spaces.TinyBundle011
 public import TopologyByExample.Spaces.StoneCechNaturals
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Splitting a free ultrafilter in the Stone–Čech compactification of the naturals

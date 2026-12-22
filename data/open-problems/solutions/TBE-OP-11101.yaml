@@ -1,13 +1,25 @@
 problem_id: TBE-OP-11101
-resolution: literature_resolution
-side: consistent_not
-date: '2026-12-15'
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op11101_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 10
-notes: >-
-  Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and Baire category on closed subspaces proves every countable compact T2 (hence Corson compact) space is scattered.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: '2026-12-15'
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesCountableCH.not_op11101_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      Half-award CH refutation: under CH (c = aleph_1), |X| < c forces X countable, and Baire category on closed subspaces proves every countable compact T2 (hence Corson compact) space is scattered.
+  - resolution: disproved
+    side: disproved
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.SmallCompactQuestions.not_op11101"
+    points: 10
+    notes: >-
+      In a countably compact Urysohn space a nonempty perfect set yields a binary tree of nonempty perfect sets with disjoint siblings. Thus any such space of size below the continuum is scattered. Corson compacta satisfy both hypotheses.

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-8591
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8591.curated100Frontier8591
+notes: >-
+  Take the functions f : ℝ → (ℕ → Bool) that are constant, with value the level of f, off a
+  countable set, with the pointwise topology refined by the sets L n of functions whose level has
+  its first nonzero coordinate at index at least n. Each L n is dense open and their intersection is
+  empty, so the space is not a Baire space; it is sequentially compact, since a sequence is
+  controlled by its restrictions to one countable set and its levels, which lie in a compact
+  metrizable space; and it is totally separated, being finer than the pointwise topology; so it is
+  countably compact and Hausdorff. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's idea of eventually constant functions with a level refinement, in a co-countable
+  variant over ℝ with Cantor-space levels. An earlier formalization attempt skipped the problem;
+  this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

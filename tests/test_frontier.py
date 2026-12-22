@@ -464,10 +464,8 @@ def test_not_comparable_without_cross_ids(tmp_path):
 
 
 @pytest.mark.integration
-def test_real_data_invariants():
-    from topology_by_example.content import CONTENT_DIR
-
-    c = load_content(CONTENT_DIR)
+def test_real_data_invariants(real_content):
+    c = real_content
     # These invariants concern the unconditional closure and its minimal gaps.
     # Conditional witness annotations have separate synthetic coverage above.
     # The base spaces alone (no constructions) and pairs of literals: enough for the gaps and the

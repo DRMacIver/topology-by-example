@@ -5,16 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.WellFounded
-public import Mathlib.Topology.Order.LowerUpperTopology
+import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.LeftRay
-public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.RightOrderTopologies
-public import TopologyByExample.Theorems.SizeThreeGapResolutions
+import TopologyByExample.Spaces.LexicographicSquare
 
 /-!
 # High-leverage resolutions for the curated 100-property frontier
@@ -23,9 +21,10 @@ Elementary theorems and rigidity facts closing top-impact hubs in the curated 10
 size $\le 3$ frontier:
 
 * `TopologyByExample.subsingleton_rigidSpace`: every subsingleton space is rigid.
-* `TopologyByExample.anticompact_arcConnected_subsingleton`: an anticompact arc-connected space
+* `TopologyByExample.anticompact_injectivelyPathConnected_subsingleton`: an anticompact
+arc-connected space
   is a subsingleton.
-* `TopologyByExample.arcConnected_not_hasNontrivialConvergentSequence_subsingleton`: an
+* `TopologyByExample.injectivelyPathConnected_not_hasNontrivialConvergentSequence_subsingleton`: an
   arc-connected space without a nontrivial convergent sequence is a subsingleton.
 * `TopologyByExample.finite_wellFilteredSpace`: every finite topological space is well-filtered.
 * `TopologyByExample.closedRayOmegaOne_rigidSpace`,
@@ -50,24 +49,26 @@ theorem subsingleton_rigidSpace {X : Type u} [TopologicalSpace X] [Subsingleton 
     RigidSpace X :=
   ⟨fun _ ↦ Homeomorph.ext fun _ ↦ Subsingleton.elim _ _⟩
 
-/-- Every anticompact arc-connected space is a subsingleton. -/
-theorem anticompact_arcConnected_subsingleton {X : Type u} [TopologicalSpace X]
-    [AnticompactSpace X] [ArcConnectedSpace X] : Subsingleton X := by
+/-- Every anticompact injectively path connected space is a subsingleton. -/
+theorem anticompact_injectivelyPathConnected_subsingleton {X : Type u} [TopologicalSpace X]
+    [AnticompactSpace X] [InjectivelyPathConnectedSpace X] : Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
   by_contra hxy
-  obtain ⟨p, hp_inj⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨p, hp_inj⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   have hfin : (range p).Finite :=
     AnticompactSpace.finite_of_isCompact (range p) (isCompact_range p.continuous)
   have hinf : (range p).Infinite := Set.infinite_range_of_injective hp_inj
   exact hinf hfin
 
-/-- Every arc-connected space with no nontrivial convergent sequence is a subsingleton. -/
-theorem arcConnected_not_hasNontrivialConvergentSequence_subsingleton {X : Type u}
-    [TopologicalSpace X] [ArcConnectedSpace X] (hno : ¬ HasNontrivialConvergentSequence X) :
+/-- Every injectively path connected space with no nontrivial convergent sequence is a subsingleton.
+-/
+theorem injectivelyPathConnected_not_hasNontrivialConvergentSequence_subsingleton {X : Type u}
+    [TopologicalSpace X] [InjectivelyPathConnectedSpace X]
+        (hno : ¬ HasNontrivialConvergentSequence X) :
     Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
   by_contra hxy
-  obtain ⟨p, hp_inj⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨p, hp_inj⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   apply hno
   let u : ℕ → unitInterval := fun n ↦
     ⟨1 / ((n : ℝ) + 1), by positivity, by

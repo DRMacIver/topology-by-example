@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.LinesWithOrigins
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Points that cannot be told apart by regular open sets

@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
+import Mathlib.Tactic.Lemma
 
 /-!
 # Rudin's cyclic monotonically normal space

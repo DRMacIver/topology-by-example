@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0DualIncidence
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertHodge
+public import TopologyByExample.Slices.FiniteT0.HomologyCertificatesPart01
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

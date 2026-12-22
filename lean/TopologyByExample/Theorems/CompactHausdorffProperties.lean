@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Topology.Covering.Basic
 public import TopologyByExample.Prelude
 public import TopologyByExample.Theorems.HomeomorphInvariance
 

@@ -5,9 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
+public import TopologyByExample.Spaces.SparseTwin013
+public import TopologyByExample.Spaces.SparseTwin015
 public import TopologyByExample.Theorems.CountableClosed
-public import TopologyByExample.Spaces.Branch
-public import TopologyByExample.Spaces.BranchCard
 
 /-!
 # Open copies of the labelled tree

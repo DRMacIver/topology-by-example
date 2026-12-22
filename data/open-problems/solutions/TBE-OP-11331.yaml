@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11331
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.FrontierMined.rswOnePoint_11331"
+points: 10
+notes: >-
+  Compactify two copies of the Rubin–Schori–Walsh space with one point. Disjoint shrinkings
+  on compact subsets of the original space give dimension at most one. The compactification
+  is semi-Hausdorff and KC, and its embedded copy prevents countable dimension.

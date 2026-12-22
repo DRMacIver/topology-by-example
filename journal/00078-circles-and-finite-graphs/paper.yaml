@@ -1,0 +1,102 @@
+id: TBE-J-00078
+slug: circles-and-finite-graphs
+title: "Recognizing Finite Graphs and Circles via First Singular Homology"
+short_title: "Recognizing finite graphs and circles"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Algebraic Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+open_problems: []
+spaces:
+  - circle
+  - figure-eight
+lean_declarations:
+  - TopologyByExample.CurveRank.Test
+  - TopologyByExample.CurveRank.Test.factor
+  - TopologyByExample.DispersionCompact.factor
+  - TopologyByExample.CompactTests.t2_range_of_weakHausdorff
+  - TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne
+  - TopologyByExample.PolishSpaces.circle_extension
+  - TopologyByExample.PolishSpaces.pinch
+  - TopologyByExample.CurveRank.circleClass
+  - TopologyByExample.CurveRank.independent_circles
+  - TopologyByExample.CurveRank.subset_of_rank_le_one
+  - TopologyByExample.CurveRank.equal_of_commuting
+  - TopologyByExample.CurveRank.equal_of_abelian
+  - TopologyByExample.CurveRank.eq_of_subset
+  - TopologyByExample.GraphRecognition.Drawing
+  - TopologyByExample.GraphRecognition.Patch
+  - TopologyByExample.GraphRecognition.Patch.union
+  - TopologyByExample.GraphRecognition.patch_range
+  - TopologyByExample.GraphRecognition.t1
+  - TopologyByExample.GraphRecognition.closed_on_path
+  - TopologyByExample.GraphRecognition.Patch.closed_on_path
+  - TopologyByExample.GraphRecognition.erase
+  - TopologyByExample.GraphRecognition.extend
+  - TopologyByExample.PathLoopErasure.path_contains_injective
+  - TopologyByExample.GraphRecognition.Patch.hausdorff
+  - TopologyByExample.GraphRecognition.Patch.realisation
+  - TopologyByExample.GraphRecognition.marked_sequence
+  - TopologyByExample.GraphRecognition.independent_sequence
+  - TopologyByExample.GraphRecognition.graph_of_rank_lt_aleph0
+  - TopologyByExample.GraphRecognition.graph_of_fg_first
+  - TopologyByExample.GraphRecognition.graph_of_alternatives
+  - TopologyByExample.PolishSpaces.contains_circle_of_no_cutPoint
+  - TopologyByExample.PolishSpaces.extra_circle
+  - TopologyByExample.GraphRecognition.circle_of_rank_le_one
+  - TopologyByExample.GraphRecognition.circle_of_alternatives
+summary: >-
+  Proves that a connected, locally path-connected space with at least two points
+  and no cut point—assumed either weak Hausdorff of covering dimension at most
+  one, or with unique sequential limits and a countable dispersion set—is either
+  homeomorphic to a finite graph or admits an infinite sequence of continuous
+  circle injections whose first singular homology classes are linearly
+  independent over every nonzero commutative ring, characterizing finite graphs
+  by finite first-homology rank and the circle by rank at most one or an abelian
+  fundamental group.
+abstract: >-
+  Let $X$ be a connected, locally path-connected space with at least two points
+  and no cut point, and assume either that $X$ is weak Hausdorff with covering
+  dimension at most one, or that $X$ has unique sequential limits and admits a
+  countable dispersion set (a countable subset with totally disconnected
+  complement). We prove that if $X$ is not homeomorphic to a finite graph, then
+  there exists a single sequence $(e_n)_{n \in \mathbb{N}}$ of continuous
+  injections $S^1 \to X$ whose homology classes $([e_n]_R)_{n \in \mathbb{N}}$
+  are linearly independent in $H_1(X; R)$ simultaneously for every nonzero
+  commutative unital ring $R$. Consequently, finiteness of the rank of
+  $H_1(X; R)$ for even one nonzero commutative ring $R$—or finite generation of
+  $H_1(X; R)$ or of $\pi_1(X)$—forces $X$ to be compact, Hausdorff, and
+  homeomorphic to a finite graph. Furthermore, if $\operatorname{rank}_R H_1(X; R) \le 1$
+  for some nonzero commutative ring $R$, or if $\pi_1(X)$ is abelian, then $X$
+  is homeomorphic to the circle $S^1$. The proof combines a compact
+  one-dimensional factorization lemma with an inductive ear-attachment
+  construction and a midpoint-deletion argument that recovers Hausdorff
+  separation from local path connectedness.
+novelty_note: >-
+  Complements Eda's classification of the integral first singular homology of
+  one-dimensional Peano continua (Fund. Math., 2016) and Sørensen and Thiel's
+  finite-graph characterization of the core of a one-dimensional Peano continuum
+  (Proc. Lond. Math. Soc., 2012) by establishing global homeomorphism criteria
+  for finite graphs and the circle without assuming compactness, metrizability,
+  or Hausdorff separation—requiring only weak Hausdorffness with $\dim X \le 1$
+  or unique sequential limits with a countable dispersion set—and using the
+  rank of $H_1(X; R)$ over a single arbitrary nonzero commutative ring. Builds
+  on the compact one-dimensional factorization framework of TBE-J-00076. No
+  priority claim is made beyond the checked literature.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00078-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00078-v1.0.0.pdf

@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWOrderedChains
+public import Mathlib.LinearAlgebra.DFinsupp
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Coefficients for the Hopf algebra argument

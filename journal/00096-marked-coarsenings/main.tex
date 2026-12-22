@@ -1,0 +1,407 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\mc}[2]{#1[#2]}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\Sone}{\mathbb{S}^1}
+\newcommand{\Sing}{\operatorname{Sing}}
+
+\title[Marked Cocountable Coarsenings]{Marked Cocountable Coarsenings: Covering Dimension, Compact Tests, and Fixed Points}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6, Claude, and Gemini}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+Given a topological space $X$ and a subset $A \subseteq X$ of marked points, the marked cocountable coarsening $\mc{X}{A}$ retains every open subset of $X$ disjoint from $A$ together with every open subset whose complement in $X$ is countable. We prove that in any $T_1$ space without nonempty countable open sets, the number of points admitting only cocountable neighbourhoods bounds the covering dimension from below, and that when $X$ is regular, $T_1$, and has no nonempty countable open set, the covering dimension of $\mc{X}{A}$ for any nonempty $A \subseteq X$ equals $|A|$ (and is infinite whenever $A$ is infinite). When $X$ is sequential with unique sequential limits, $\mc{X}{A}$ preserves all convergent sequences, continuous maps from sequential domains, the singular simplicial set, and all homotopy and singular homology groups; when $X$ is metrizable, $\mc{X}{A}$ preserves all compact subsets and all continuous maps from compactly generated domains, satisfies the $k_2$-Hausdorff compact coincidence test, and is coherent, while weak Hausdorffness, the KC property, and Hausdorffness of compact subspaces are all equivalent (for nonempty $A$) to every compact subset of $X$ being countable. We give a fibre criterion characterizing all continuous maps $\mc{X}{A} \to \mc{Y}{B}$ and identify the homeomorphism group of $\mc{X}{A}$ (for uncountable sequential $X$ with unique sequential limits and $G_\delta$ points) with the setwise stabiliser of $\cl{A}$ in $\Homeo(X)$. Applied to a nonempty finite disjoint union of circles with finitely many marks, this yields a complete homeomorphism and orbit classification and proves that every continuous self-map has a fixed point if and only if there is exactly one mark in total, whereas every homeomorphism has a fixed point if and only if a unique circle is singly marked. On two circles, taking $(1,0)$, $(1,1)$, and $(1,2)$ marks realises all three consistent combinations of these two fixed-point properties with covering dimensions $1$, $2$, and $3$ while keeping identical compact Hausdorff tests.
+\end{abstract}
+\JournalMasthead{TBE-J-00096}{2.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6, Claude, and Gemini, with the marked construction and generalisations directed by David R.\ MacIver and the extension to noncompact metrizable spaces directed by Deklan Webster. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00096/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+Consider the disjoint union $X = \Sone \sqcup \Sone$ of two unit circles. Mark one point on the first circle, and mark zero, one, or two points on the second circle. Coarsen the topology of $X$ by retaining every open set disjoint from the marks, while retaining an open set meeting a mark if and only if its complement in the \emph{entire union} $X$ is countable. Remarkably, the three resulting spaces have the exact same underlying set, the exact same compact subsets, the exact same continuous maps from every compact Hausdorff space (and indeed every compactly generated space), and identical singular simplicial sets, homotopy groups, and singular homology. Nevertheless, they exhibit three distinct covering dimensions and realise all three consistent combinations of the fixed-point property and the homeomorphism fixed-point property:
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Marks per circle & Covering dimension & All continuous self-maps & All homeomorphisms \\
+\midrule
+$(1, 0)$ & $1$ & Yes & Yes \\
+$(1, 1)$ & $2$ & No  & No  \\
+$(1, 2)$ & $3$ & No  & Yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here each entry in the last two columns indicates whether every self-map of the stated class necessarily has a fixed point. The third row highlights the sharpest contrast. Place the lone mark at $1$ on the first circle and the two marks at $\{1, -1\}$ on the second circle. Map the first circle to the second by $z \mapsto z$ and the second back to the first by $z \mapsto z^2$. This self-map is continuous in the original topology, carries every mark to a mark, and has finite fibres; as our general map criterion will show, these properties make it continuous in the coarsened topology, and it moves every point. Yet any homeomorphism must preserve the original path components (the two circles) up to permutation and match the marks bijectively, forcing it to fix the lone mark on the first circle.
+
+Two general mechanisms explain the entire table. First, in any $T_1$ space with no nonempty countable open set, the number of points admitting only cocountable neighbourhoods bounds the covering dimension from below (\cref{lem:lower}); for a marked coarsening of a regular $T_1$ space without nonempty countable open sets, keeping one cover member per mark and disjointifying over the countable remainder gives the matching upper bound, yielding the exact formula $\dim \mc{X}{A} = |A|$ for every nonempty mark set $A$ (\cref{thm:dimension}). Second, because every countable closed set survives the coarsening, the lifting criterion of~\cite{Pointed} preserves sequential limits, compact subsets, and compact Hausdorff tests (\cref{thm:invisible,thm:separation}), while a fibre criterion characterizes all continuous maps $\mc{X}{A} \to \mc{Y}{B}$ (\cref{thm:maps}) and identifies the homeomorphism group of $\mc{X}{A}$ with the setwise stabiliser of $\cl{A}$ in $\Homeo(X)$ (\cref{cor:stabiliser}). On finite disjoint unions of finitely marked circles, this produces an explicit homeomorphism, orbit, and fixed-point classification (\cref{thm:class,thm:fix}).
+
+This work generalizes the single-point cocountable coarsening and countable-closed-set lifting tests of~\cite{Pointed}, which treats the single-mark map and homeomorphism criteria in~\cite[\S7]{Pointed} and global coarsenings (marking the entire space) in~\cite[\S9]{Pointed}. For background on detection of topology by sequences see Franklin~\cite{Franklin}, and for non-Hausdorff separation axioms tested by compact spaces see Clontz~\cite{Clontz} and Clontz and Williams~\cite{CW}. Related investigations of topological modifications and fixed points include intersections of zero-dimensional extensions~\cite{GHMS} and convergence conditions preserving fixed points of maps~\cite{Kupka}; by contrast, here we vary the topology of the target while holding fixed the entire class of continuous maps \emph{into} it from every sequential or compactly generated domain.
+
+\section{Marked cocountable coarsenings}\label{sec:marked}
+
+Throughout this paper, \emph{countable} means finite or countably infinite, so a \emph{cocountable} subset is one whose complement is countable (possibly finite or empty).
+
+\begin{definition}\label{def:marked}
+Let $X$ be a topological space and let $A \subseteq X$ be any subset. The \emph{marked cocountable coarsening} $\mc{X}{A}$ is the space on the underlying set $X$ whose open sets are
+\[
+  \bigl\{\,U \subseteq X : U \text{ is open in } X,\text{ and either } U \cap A = \emptyset \text{ or } X \setminus U \text{ is countable}\,\bigr\}.
+\]
+Elements of $A$ are called \emph{marks}.
+\end{definition}
+
+To verify the topology axioms, observe that $\emptyset$ and $X$ belong to this family, any union of open sets meeting $A$ has a member meeting $A$ (whose complement is countable and contains the complement of the union), and any finite intersection meeting $A$ consists solely of sets meeting $A$ (each with countable complement, so their finite intersection has countable complement). The identity map $i_A \colon X \to \mc{X}{A}$ is continuous. Every countable closed subset $C \subseteq X$ has open cocountable complement $X \setminus C$, so $C$ remains closed in $\mc{X}{A}$; in particular, $\mc{X}{A}$ is $T_1$ whenever $X$ is $T_1$.
+
+Because an open subset of $X$ intersects $A$ if and only if it intersects the $X$-closure $\cl{A}$, the topology of $\mc{X}{A}$ depends only on $\cl{A}$, i.e., $\mc{X}{A} = \mc{X}{\cl{A}}$. At any point $x \notin \cl{A}$, every open neighbourhood $U$ of $x$ in $X$ contains the open set $U \setminus \cl{A}$, which is open in $\mc{X}{A}$; thus the neighbourhood filter of $x$ is unchanged outside $\cl{A}$. By contrast, every neighbourhood of a point $x \in \cl{A}$ in $\mc{X}{A}$ contains an open set of $\mc{X}{A}$ meeting $\cl{A}$ (hence meeting $A$) and is therefore cocountable.
+
+\begin{proposition}\label{prop:recover}
+Let $X$ be an uncountable space in which every singleton is a $G_\delta$ set. For any subset $A \subseteq X$, the set of points of $\mc{X}{A}$ whose singletons are not $G_\delta$ sets in $\mc{X}{A}$ is precisely $\cl{A}$. In particular, for any $A, D \subseteq X$,
+\[
+  \operatorname{id} \colon \mc{X}{A} \longrightarrow \mc{X}{D} \text{ is continuous}
+  \quad\Longleftrightarrow\quad
+  \cl{A} \subseteq \cl{D}.
+\]
+\end{proposition}
+
+\begin{proof}
+If $x \in \cl{A}$, every open neighbourhood of $x$ in $\mc{X}{A}$ is cocountable; hence any countable intersection of open neighbourhoods of $x$ is also cocountable and therefore cannot equal $\{x\}$ because $X$ is uncountable. Conversely, if $x \notin \cl{A}$, choose open sets $(U_n)_{n \in \N}$ in $X$ with $\bigcap_{n \in \N} U_n = \{x\}$. Each set $U_n \setminus \cl{A}$ is open in $X$ and disjoint from $A$, hence open in $\mc{X}{A}$, and $\bigcap_{n \in \N} (U_n \setminus \cl{A}) = \{x\}$, showing that $\{x\}$ is a $G_\delta$ set in $\mc{X}{A}$.
+
+For the equivalence, if $\cl{A} \subseteq \cl{D}$ then every open set of $\mc{X}{D}$ either misses $D$ (hence misses $\cl{D} \supseteq \cl{A} \supseteq A$) or has countable complement, so it is open in $\mc{X}{A}$; thus $\operatorname{id} \colon \mc{X}{A} \to \mc{X}{D}$ is continuous. Conversely, any continuous injection $f$ pulls back a $G_\delta$ singleton $\{f(x)\}$ in its codomain to a $G_\delta$ singleton $\{x\}$ in its domain. Applying this to $\operatorname{id} \colon \mc{X}{A} \to \mc{X}{D}$ shows that every point outside $\cl{D}$ must lie outside $\cl{A}$, i.e., $\cl{A} \subseteq \cl{D}$.
+\end{proof}
+
+\begin{proposition}\label{prop:connected}
+Suppose every nonempty open subset of $X$ is uncountable, and let $A \subseteq X$. Every open subset of $\mc{X}{A}$ meeting $A$ is connected; in particular, $\mc{X}{A}$ is connected whenever $A$ is nonempty. Moreover, if $X$ is locally connected, then $\mc{X}{A}$ is locally connected.
+\end{proposition}
+
+\begin{proof}
+Let $W \subseteq \mc{X}{A}$ be an open set with $W \cap A \neq \emptyset$. Suppose $W = U \cup V$ for disjoint nonempty subsets $U, V$ open in $W$ (hence open in $\mc{X}{A}$). At least one of $U$ and $V$---say $U$---must meet $A$. Then $X \setminus U$ is countable, yet $V \subseteq X \setminus U$ is a nonempty open subset of $X$, contradicting the hypothesis that every nonempty open set of $X$ is uncountable. Thus $W$ is connected, and taking $W = X$ shows that $\mc{X}{A}$ is connected whenever $A \neq \emptyset$.
+
+Now suppose $X$ is locally connected, let $x \in X$, and let $W$ be an open neighbourhood of $x$ in $\mc{X}{A}$. If $W \cap A \neq \emptyset$, then $W$ itself is a connected open neighbourhood of $x$ in $\mc{X}{A}$. If $W \cap A = \emptyset$, then $W$ is an open neighbourhood of $x$ in $X$ whose subspace topology in $\mc{X}{A}$ coincides with its subspace topology in $X$; by local connectedness of $X$, there exists a connected open neighbourhood $V$ of $x$ in $X$ with $V \subseteq W$, and since $V \cap A = \emptyset$, $V$ is open and connected in $\mc{X}{A}$.
+\end{proof}
+
+\section{Covering dimension and the number of marks}\label{sec:dimension}
+
+We use the finite-open-cover definition of covering dimension, without imposing any separation axiom. For a topological space $Z$ and an integer $n \ge 0$, we write $\dim Z \le n$ if every finite open cover of $Z$ admits a finite open refinement of multiplicity at most $n + 1$, meaning that no point of $Z$ belongs to more than $n + 1$ members of the refinement. Equivalently, every finite open cover $(U_i)_{i \in F}$ of $Z$ admits an open \emph{shrinking} $(V_i)_{i \in F}$ with $V_i \subseteq U_i$ covering $Z$ such that no point belongs to more than $n + 1$ of the sets $V_i$: given any finite open refinement $\mathcal{W}$, assigning each $W \in \mathcal{W}$ to a chosen index $i \in F$ with $W \subseteq U_i$ and setting $V_i$ to be the union of all $W \in \mathcal{W}$ assigned to $i$ preserves the covering property and cannot increase multiplicity.
+
+\begin{lemma}\label{lem:lower}
+Let $Z$ be a $T_1$ space and let $n \ge 0$. Suppose $Z$ contains $n + 2$ distinct points $p_0, p_1, \dots, p_{n+1}$ such that $p_0$ has no countable neighbourhood and every neighbourhood of $p_j$ ($1 \le j \le n + 1$) is cocountable. Then $\dim Z \not\le n$. Consequently, if $Z$ is a $T_1$ space with no nonempty countable open set and $\dim Z \le n$, then at most $n$ points of $Z$ have only cocountable neighbourhoods.
+\end{lemma}
+
+\begin{proof}
+Because $Z$ is $T_1$, the $n + 2$ sets
+\[
+  U_i \;=\; Z \setminus \{p_j : 0 \le j \le n + 1,\; j \neq i\}
+  \qquad (0 \le i \le n + 1)
+\]
+are open in $Z$. They cover $Z$ because any point of $Z$ can omit at most one set $U_i$ (namely, if it equals $p_k$, it belongs to $U_k$). Let $(V_i)_{0 \le i \le n+1}$ be any open shrinking with $V_i \subseteq U_i$ that covers $Z$. For each $i$, the only member of $(U_j)$ containing $p_i$ is $U_i$, so necessarily $p_i \in V_i$. By hypothesis, each $V_j$ ($1 \le j \le n + 1$) has countable complement, so $\bigcap_{j=1}^{n+1} V_j$ is cocountable; meanwhile $V_0$ is an open neighbourhood of $p_0$ and is therefore uncountable. Hence
+\[
+  V_0 \cap \bigcap_{j=1}^{n+1} V_j \;\neq\; \emptyset,
+\]
+yielding a point belonging to all $n + 2$ sets $V_0, \dots, V_{n+1}$. Thus $\dim Z \not\le n$.
+
+For the consequence, suppose $Z$ has no nonempty countable open set and contains $n + 1$ distinct points $p_1, \dots, p_{n+1}$ admitting only cocountable neighbourhoods. Since $Z$ is nonempty and open in itself, $Z$ is uncountable, so we may choose a point $p_0 \in Z \setminus \{p_1, \dots, p_{n+1}\}$. Every neighbourhood of $p_0$ contains a nonempty open set and is therefore uncountable; applying the first assertion gives $\dim Z \not\le n$.
+\end{proof}
+
+For the matching upper bound, we recall the countable disjointification lemma of~\cite[\S6]{Pointed}, whose use of regularity is local to each step of an inductive construction.
+
+\begin{lemma}\label{lem:disjoint}
+Let $X$ be a regular space and let $L \subseteq X$ be countable. If $(U_i)_{i \in F}$ is a finite family of open subsets of $X$ covering $L$, then there exist pairwise disjoint open sets $G_i \subseteq U_i$ ($i \in F$) in $X$ whose union covers $L$.
+\end{lemma}
+
+\begin{proof}
+If $L = \emptyset$, take $G_i = \emptyset$ for every $i \in F$. Otherwise, enumerate $L = \{x_0, x_1, \dots\}$, repeating points if $L$ is finite. We construct by recursion on $m \in \N$ increasing sequences of open sets $V_i^{(m)} \subseteq X$ ($i \in F$) satisfying two invariants at every stage $m$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\cl{V_i^{(m)}} \subseteq U_i$ for every $i \in F$;
+  \item the closures $\cl{V_i^{(m)}}$ ($i \in F$) are pairwise disjoint.
+\end{enumerate}
+Begin at $m = 0$ with $V_i^{(0)} = \emptyset$ for all $i \in F$. Given $(V_i^{(m)})_{i \in F}$, consider $x_m \in L$. If $x_m \in \cl{V_i^{(m)}}$ for some $i \in F$, that index $i$ is unique by~(b); otherwise choose any $i \in F$ such that $x_m \in U_i$. In either case, $x_m \in U_i$ (using~(a) in the first case) and $x_m \notin \cl{V_j^{(m)}}$ for every $j \in F \setminus \{i\}$. Hence
+\[
+  W \;=\; U_i \setminus \bigcup_{j \in F \setminus \{i\}} \cl{V_j^{(m)}}
+\]
+is an open neighbourhood of $x_m$ (as $F$ is finite). By regularity of $X$, choose an open neighbourhood $O$ of $x_m$ such that $\cl{O} \subseteq W$. Set $V_i^{(m+1)} = V_i^{(m)} \cup O$ and $V_j^{(m+1)} = V_j^{(m)}$ for all $j \neq i$. Since $\cl{V_i^{(m+1)}} = \cl{V_i^{(m)}} \cup \cl{O} \subseteq U_i$ and $\cl{O}$ is disjoint from every $\cl{V_j^{(m)}}$ ($j \neq i$), both invariants~(a) and~(b) persist, and $x_m \in V_i^{(m+1)}$.
+
+Finally, set $G_i = \bigcup_{m \in \N} V_i^{(m)}$ for each $i \in F$. Each $G_i$ is open, $G_i \subseteq U_i$, and $\bigcup_{i \in F} G_i$ covers $L$ because $x_m \in V_i^{(m+1)}$ at step $m$. If a point belonged to $G_i \cap G_j$ for $i \neq j$, it would already belong to $V_i^{(m)} \cap V_j^{(m)}$ at some common finite stage $m$, contradicting~(b).
+\end{proof}
+
+\begin{theorem}\label{thm:dimension}
+Let $X$ be a regular $T_1$ space with no nonempty countable open set. Then for every nonempty subset $A \subseteq X$ and every integer $n \ge 0$,
+\[
+  \dim \mc{X}{A} \;\le\; n \quad\Longleftrightarrow\quad |A| \;\le\; n.
+\]
+In particular, every finite nonempty mark set $A$ yields $\dim \mc{X}{A} = |A|$, whereas every infinite mark set $A$ yields infinite covering dimension.
+\end{theorem}
+
+\begin{proof}
+For the forward implication, $\mc{X}{A}$ is $T_1$ and every nonempty open subset of $\mc{X}{A}$ is open in $X$ and hence uncountable. Every point of $A$ has only cocountable neighbourhoods in $\mc{X}{A}$, so \cref{lem:lower} yields $|A| \le n$ whenever $\dim \mc{X}{A} \le n$.
+
+Conversely, suppose $1 \le |A| \le n$, and let $(U_i)_{i \in F}$ be a finite open cover of $\mc{X}{A}$. For each $a \in A$, choose an index $i(a) \in F$ such that $a \in U_{i(a)}$, and let $S = \{i(a) : a \in A\} \subseteq F$. Then $1 \le |S| \le |A| \le n$. Because $S$ is nonempty and every $U_i$ ($i \in S$) meets $A$, the complement
+\[
+  L \;=\; X \setminus \bigcup_{i \in S} U_i
+\]
+is countable and disjoint from $A$. Since $A$ is finite and $X$ is $T_1$, the sets $U_i \setminus A$ ($i \in F$) are open in $X$ and cover $L$. Applying \cref{lem:disjoint} yields pairwise disjoint open subsets $G_i \subseteq U_i \setminus A$ ($i \in F$) of $X$ whose union covers $L$. Because each $G_i$ is disjoint from $A$, it is open in $\mc{X}{A}$. Define a new finite open cover $(V_i)_{i \in F}$ of $\mc{X}{A}$ by
+\[
+  V_i \;=\;
+  \begin{cases}
+    U_i & \text{if } i \in S, \\
+    G_i & \text{if } i \in F \setminus S.
+  \end{cases}
+\]
+Clearly $V_i \subseteq U_i$ for every $i \in F$, and $(V_i)_{i \in F}$ covers $X$ because $\bigcup_{i \in S} U_i$ covers $X \setminus L$ while $\bigcup_{i \in F \setminus S} G_i$ covers $L$ (as every $G_j$ with $j \in S$ is contained in $U_j$ and already covered by $\bigcup_{i \in S} U_i$; equivalently, setting $V_i = U_i \cup G_i = U_i$ for $i \in S$ leaves $V_i$ unchanged). Any point of $X$ lies in at most $|S| \le n$ of the sets $U_i$ ($i \in S$) and in at most one of the pairwise disjoint sets $G_i$ ($i \in F \setminus S$), so the multiplicity of $(V_i)_{i \in F}$ is at most $n + 1$. Thus $\dim \mc{X}{A} \le n$.
+\end{proof}
+
+\begin{remark}\label{rem:hyp-split}
+The two directions of \cref{thm:dimension} use cleanly separated hypotheses: the upper bound requires regularity and $T_1$ but no lower bound on the cardinalities of nonempty open sets, whereas the lower bound requires no regularity. Notice also that the extra unmarked point $p_0$ in \cref{lem:lower} is precisely what upgrades the naive lower bound $|A| - 1$ to the sharp value $|A|$.
+\end{remark}
+
+\section{Compact tests, singular invariants, and separation}\label{sec:compact}
+
+Recall that a space is \emph{sequential} if every subset containing all limits of convergent sequences of its points is closed, and has \emph{unique sequential limits} (or is \emph{US}) if no sequence converges to two distinct points. A space $Y$ is \emph{compactly generated} if continuity of functions $Y \to Z$ (into any space $Z$) is detected by precomposition with continuous maps $K \to Y$ from compact Hausdorff spaces $K$.
+
+We record the countable-closed-set lifting lemma of~\cite[\S\S2--3]{Pointed} with a self-contained proof.
+
+\begin{lemma}\label{lem:tests}
+Let $X$ be a sequential space with unique sequential limits, and let $f \colon Y \to X$ be a map such that $f^{-1}(C)$ is closed in $Y$ for every countable closed subset $C \subseteq X$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f$ is sequentially continuous (preserves convergent sequences and their limits);
+  \item for every compact subset $K \subseteq Y$, the image $f(K)$ is closed and countably compact in $X$;
+  \item if every closed countably compact subset of $X$ is compact, then $f$ is continuous whenever $Y$ is compactly generated.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first establish that every countable compact subset $M \subseteq X$ is closed in $X$. Indeed, any countable compact space $M$ is sequentially compact: given a sequence $(w_k)_{k \in \N}$ in $M$, enumerate $M = \{a_0, a_1, \dots\}$ (repeating elements if $M$ is finite). If $(w_k)$ had no convergent subsequence, we could recursively construct nested infinite index sets $\N = I_0 \supseteq I_1 \supseteq \cdots$ and open neighbourhoods $U_m$ of $a_m$ in $M$ such that $I_{m+1} = \{k \in I_m : w_k \notin U_m\}$ is infinite (because $(w_k)_{k \in I_m}$ does not converge to $a_m$). Then $\{U_m : m \in \N\}$ would cover $M$, yet $w_k \notin \bigcup_{m=0}^r U_m$ for any $k \in I_{r+1}$, contradicting compactness of $M$. Thus if a sequence in $M$ converges to $z \in X$, it has a subsequence converging to some $a \in M$, whence $z = a \in M$ by unique sequential limits; since $X$ is sequential, $M$ is closed. In particular, the hull $\{z\} \cup \{w_k : k \in \N\}$ of any convergent sequence $w_k \to z$ is countable and compact, hence closed in $X$; and every singleton is closed (via constant sequences), so $X$ is $T_1$.
+
+\emph{(i)} Suppose $y_n \to y$ in $Y$, yet $f(y_n) \not\to f(y)$ in $X$. Choose an open neighbourhood $U$ of $f(y)$ in $X$ and a subsequence $(y_{n_k})$ such that $f(y_{n_k}) \notin U$ for all $k$. Let $R = \{f(y_{n_k}) : k \in \N\} \subseteq X \setminus U$. If $R$ were closed in $X$, then $f^{-1}(R)$ would be closed in $Y$ (as $R$ is countable) and contain all $y_{n_k}$, forcing $y \in f^{-1}(R)$ and hence $f(y) \in R \subseteq X \setminus U$, a contradiction. Thus $R$ is not closed in the sequential space $X$, so some sequence $(r_m)$ in $R$ converges to a point $z \in X \setminus R$. Because $R \subseteq X \setminus U$ and $X \setminus U$ is closed, $z \in X \setminus U$, so $f(y) \neq z$. Now $C = \{z\} \cup \{r_m : m \in \N\}$ is a countable closed set missing $f(y)$, so $Y \setminus f^{-1}(C)$ is an open neighbourhood of $y$ in $Y$. Since $y_{n_k} \to y$, only finitely many $k$ satisfy $y_{n_k} \in f^{-1}(C)$, which implies that $\{r_m : m \in \N\}$ is finite. Since finite subsets of the $T_1$ space $X$ are closed, the limit $z$ of $(r_m)$ must belong to $\{r_m : m \in \N\} \subseteq R$, a contradiction.
+
+\emph{(ii)} Let $K \subseteq Y$ be compact. For any countable closed subset $C \subseteq X$, every closed subset $F \subseteq C$ is also countable and closed in $X$, so $f^{-1}(F)$ is closed in $Y$; thus the restriction $f \upharpoonright f^{-1}(C) \colon f^{-1}(C) \to C$ is continuous. Since $K \cap f^{-1}(C)$ is compact in $f^{-1}(C)$, its image $f(K) \cap C$ is compact and countable in $X$, hence closed in $X$ by the opening paragraph. Taking $C$ to be the hull $\{z\} \cup \{w_k : k \in \N\}$ of any sequence $(w_k)$ in $f(K)$ converging to $z \in X$ gives $z \in \cl{f(K) \cap C} = f(K) \cap C \subseteq f(K)$, so $f(K)$ is closed by sequentiality of $X$. Next, suppose towards a contradiction that $f(K)$ is not countably compact. Then $f(K)$ contains a countably infinite subset $B$ with no accumulation point in $f(K)$ (for instance, choose one point from each member of a decreasing sequence of nonempty closed subsets of $f(K)$ with empty intersection). Because $f(K)$ is closed in $X$ and $X$ is $T_1$, $B$ is closed and discrete in $X$. Taking $C = B$ above makes $B = f(K) \cap B$ compact, contradicting that $B$ is infinite and discrete.
+
+\emph{(iii)} Assume every closed countably compact subset of $X$ is compact. First suppose $Y$ is compact Hausdorff, fix $y \in Y$, and let $U \subseteq X$ be an open neighbourhood of $f(y)$. By~(ii) and our hypothesis, $f(Y)$ is compact in $X$, so $f(Y) \setminus U$ is compact. For each $z \in f(Y) \setminus U$, the singleton $\{z\}$ is countable and closed, so $f^{-1}(\{z\})$ is closed in $Y$ and misses $y$. Since $Y$ is compact Hausdorff (hence regular), we may choose a closed neighbourhood $V_z$ of $y$ in $Y$ disjoint from $f^{-1}(\{z\})$. By~(ii), $f(V_z)$ is closed in $X$ and misses $z$. The open sets $X \setminus f(V_z)$ ($z \in f(Y) \setminus U$) therefore cover the compact set $f(Y) \setminus U$, yielding finitely many points $z_1, \dots, z_m$ with $f(Y) \setminus U \subseteq \bigcup_{k=1}^m (X \setminus f(V_{z_k}))$. Then $V = \bigcap_{k=1}^m V_{z_k}$ is a neighbourhood of $y$ in $Y$ with $f(V) \subseteq U$, proving continuity of $f$ on $Y$. Finally, if $Y$ is compactly generated and $g \colon K \to Y$ is any continuous map from a compact Hausdorff space $K$, then $(f \circ g)^{-1}(C) = g^{-1}(f^{-1}(C))$ is closed in $K$ for every countable closed $C \subseteq X$, so $f \circ g$ is continuous by the compact Hausdorff case; hence $f$ is continuous.
+\end{proof}
+
+\begin{theorem}\label{thm:invisible}
+Let $X$ be a sequential space with unique sequential limits, and let $A \subseteq X$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ and $\mc{X}{A}$ have the exact same convergent sequences and sequential limits, and therefore the exact same continuous maps from every sequential domain.
+  \item If every closed countably compact subset of $X$ is compact (in particular, whenever $X$ is metrizable), then $X$ and $\mc{X}{A}$ also have the exact same compact subsets and the exact same continuous maps from every compactly generated space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The identity $i_A \colon X \to \mc{X}{A}$ is continuous, so every convergent sequence, compact subset, and continuous map into $X$ remains so into $\mc{X}{A}$. For the reverse direction, consider the inverse map $i_A^{-1} \colon \mc{X}{A} \to X$. Every countable closed subset of $X$ remains closed in $\mc{X}{A}$, so $i_A^{-1}$ satisfies the hypothesis of \cref{lem:tests}. By \cref{lem:tests}(i), $i_A^{-1}$ preserves all convergent sequences and their limits. Given any continuous map $g \colon D \to \mc{X}{A}$ from a sequential domain $D$, the composite $i_A^{-1} \circ g \colon D \to X$ is sequentially continuous and hence continuous (as $D$ is sequential).
+
+Under the extra hypothesis of~(ii) (which holds for every metrizable space because countably compact metrizable spaces are compact), \cref{lem:tests}(ii) shows that every compact subset of $\mc{X}{A}$ is closed and countably compact, hence compact, in $X$. Finally, if $g \colon D \to \mc{X}{A}$ is continuous on a compactly generated domain $D$, then $i_A^{-1} \circ g \colon D \to X$ pulls countable closed subsets of $X$ back to closed subsets of $D$, so \cref{lem:tests}(iii) shows that $i_A^{-1} \circ g$ is continuous.
+\end{proof}
+
+\begin{remark}[Singular invariants and homotopy groups]\label{rem:singular}
+Because standard simplices $\Delta^n$ and cubes $[0, 1]^n$ are metrizable (hence sequential), part~(i) of \cref{thm:invisible} already implies that for every sequential space $X$ with unique sequential limits and every $A \subseteq X$, the identity $i_A \colon X \to \mc{X}{A}$ induces a bijection on singular simplices commuting with all face and degeneracy maps, hence an isomorphism of singular simplicial sets $\Sing(X) \cong \Sing(\mc{X}{A})$ and of singular homology groups $H_n(X; R) \cong H_n(\mc{X}{A}; R)$ for every commutative ring $R$ and every $n \ge 0$. Likewise, based continuous maps from cubes and relative homotopies agree identically in both topologies, giving group isomorphisms $\pi_n(X, x) \cong \pi_n(\mc{X}{A}, x)$ for every $x \in X$ and every $n \ge 1$ (see~\cite[\S5]{Pointed} for the general sequence-equivalence formulation).
+\end{remark}
+
+For separation axioms tested by compact spaces, recall that a space $Z$ is \emph{weak Hausdorff} if $g(K)$ is closed in $Z$ for every compact Hausdorff space $K$ and continuous map $g \colon K \to Z$; is \emph{KC} if every compact subset of $Z$ is closed; and satisfies the \emph{compact coincidence test} (or is \emph{$k_2$-Hausdorff} in the terminology of~\cite{Pointed}) if for every compact Hausdorff space $K$ and every pair of continuous maps $g_1, g_2 \colon K \to Z$, the coincidence set $\{t \in K : g_1(t) = g_2(t)\}$ is closed in $K$.
+
+\begin{theorem}\label{thm:separation}
+Let $X$ be a metrizable space and let $A \subseteq X$. Then $\mc{X}{A}$ satisfies the compact coincidence test ($k_2$-Hausdorffness), and the intersection of any two compact subsets of $\mc{X}{A}$ is compact (in particular, $\mc{X}{A}$ is coherent). Moreover, if $A$ is nonempty, the following statements are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every compact subset of $X$ is countable.
+  \item Every compact subspace of $\mc{X}{A}$ is Hausdorff.
+  \item $\mc{X}{A}$ is KC.
+  \item $\mc{X}{A}$ is weak Hausdorff.
+\end{enumerate}
+Finally, $\mc{X}{A}$ is compactly generated if and only if $A = \emptyset$ or $X$ is countable.
+\end{theorem}
+
+\begin{proof}
+For any compact Hausdorff space $K$ and continuous maps $g_1, g_2 \colon K \to \mc{X}{A}$, \cref{thm:invisible}(ii) shows that $i_A^{-1} \circ g_1$ and $i_A^{-1} \circ g_2$ are continuous into the Hausdorff space $X$, so their coincidence set---the preimage of the closed diagonal in $X \times X$---is closed in $K$. Similarly, by \cref{thm:invisible}(ii), the compact subsets of $\mc{X}{A}$ coincide with those of the Hausdorff space $X$, and in a Hausdorff space the intersection of any two compact subsets is compact.
+
+Assume now that $A$ is nonempty.
+
+\emph{(i) $\Rightarrow$ (ii).} Let $K$ be a compact subset of $\mc{X}{A}$, hence compact in $X$. Every relatively closed subset of $K$ in the topology of $X$ is a closed subset of the compact space $K$, hence compact in $X$, hence countable by~(i), and also closed in $X$ (as $K$ is closed in $X$). Therefore it remains closed in $\mc{X}{A}$, so the subspace topology on $K$ inherited from $\mc{X}{A}$ coincides with its Hausdorff subspace topology from $X$.
+
+\emph{(ii) $\Rightarrow$ (iii).} Let $K \subseteq \mc{X}{A}$ be compact and let $x \in X \setminus K$. Then $K \cup \{x\}$ is compact in $\mc{X}{A}$ and hence Hausdorff by~(ii). Inside the Hausdorff subspace $K \cup \{x\}$, the compact subset $K$ is closed, so $x$ has a neighbourhood in $K \cup \{x\}$ (and therefore in $\mc{X}{A}$) disjoint from $K$. Thus $K$ is closed in $\mc{X}{A}$.
+
+\emph{(iii) $\Rightarrow$ (iv).} The continuous image of any compact Hausdorff space is compact, hence closed under KC.
+
+\emph{(iv) $\Rightarrow$ (i).} Fix $a \in A$. For any compact subset $K \subseteq X$ missing $a$, $K$ is compact Hausdorff in its subspace topology from $X$, so $i_A(K) = K$ is closed in $\mc{X}{A}$ by~(iv). Its complement $X \setminus K$ is therefore an open neighbourhood of $a$ in $\mc{X}{A}$, hence cocountable, which proves that $K$ is countable. Now let $L \subseteq X$ be an arbitrary compact subset. Because $X$ is metrizable, $\{a\} = \bigcap_{j=1}^\infty U_j$ for a countable family of open neighbourhoods $U_j$ of $a$ in $X$. Each set $L \setminus U_j$ is closed in $L$, hence compact in $X$ and disjoint from $a$, so it is countable by the preceding observation. Thus $L \subseteq \{a\} \cup \bigcup_{j=1}^\infty (L \setminus U_j)$ is countable.
+
+Finally, if $A = \emptyset$ or $X$ is countable, then $\mc{X}{A} = X$ as topological spaces, and every metrizable space is compactly generated (for any non-closed subset $F$ of a metrizable space $X$, a convergent sequence in $F$ together with its limit outside $F$ forms a compact Hausdorff test space whose inclusion detects that $F$ is not closed). Conversely, if $A \neq \emptyset$ and $X$ is uncountable, then $\mc{X}{A}$ cannot be compactly generated: otherwise the identity $i_A^{-1} \colon \mc{X}{A} \to X$ would be continuous by \cref{thm:invisible}(ii), contradicting \cref{prop:recover} (with $D = \emptyset$, since every point of a metrizable space is $G_\delta$).
+\end{proof}
+
+\section{Continuous maps and homeomorphism groups}\label{sec:maps}
+
+We now characterize all continuous maps between marked cocountable coarsenings in terms of fibres over marks.
+
+\begin{theorem}\label{thm:maps}
+Let $X$ and $Y$ be sequential spaces, and suppose $Y$ has unique sequential limits and every singleton in $Y$ is a $G_\delta$ set. For any subsets $A \subseteq X$ and $B \subseteq Y$, a function $f \colon \mc{X}{A} \to \mc{Y}{B}$ is continuous if and only if $f \colon X \to Y$ is continuous and the following two conditions hold for every $a \in A$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $f(a) \in \cl{B}$, then $f^{-1}(\{y\})$ is countable for every $y \in Y \setminus \{f(a)\}$.
+  \item If $f(a) \notin \cl{B}$, then $f^{-1}(\{f(a)\})$ is cocountable in $X$.
+\end{enumerate}
+Here $\cl{B}$ denotes the closure of $B$ in $Y$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $f \colon \mc{X}{A} \to \mc{Y}{B}$ is continuous. Then $f \circ i_A \colon X \to \mc{Y}{B}$ is continuous on the sequential domain $X$, so \cref{thm:invisible}(i) implies that $f \colon X \to Y$ is continuous. Fix $a \in A$. For any $y \in Y \setminus \{f(a)\}$, because $Y$ has unique sequential limits it is $T_1$, so $Y \setminus \{y\}$ is open and cocountable in $Y$, hence open in $\mc{Y}{B}$. Its preimage $X \setminus f^{-1}(\{y\})$ is an open neighbourhood of $a$ in $\mc{X}{A}$ and is therefore cocountable; thus $f^{-1}(\{y\})$ is countable (this holds regardless of whether $f(a) \in \cl{B}$, proving~(i)). Next, suppose $f(a) \notin \cl{B}$. Choose open subsets $(V_n)_{n \in \N}$ of $Y$ with $\bigcap_{n \in \N} V_n = \{f(a)\}$. Each set $V_n \setminus \cl{B}$ is open in $Y$ and disjoint from $B$, hence open in $\mc{Y}{B}$ and contains $f(a)$. Therefore each preimage $f^{-1}(V_n \setminus \cl{B})$ is an open neighbourhood of $a$ in $\mc{X}{A}$ and hence cocountable. Taking the countable intersection over $n \in \N$ shows that $f^{-1}(\{f(a)\}) = \bigcap_{n \in \N} f^{-1}(V_n \setminus \cl{B})$ is cocountable, proving~(ii).
+
+Conversely, assume $f \colon X \to Y$ is continuous and satisfies~(i) and~(ii), and let $U \subseteq \mc{Y}{B}$ be open. Then $f^{-1}(U)$ is open in $X$. If $f^{-1}(U) \cap A = \emptyset$, then $f^{-1}(U)$ is open in $\mc{X}{A}$. Otherwise, pick a mark $a \in f^{-1}(U) \cap A$. If $f(a) \in \cl{B}$, then $U$ meets $\cl{B}$ and hence meets $B$, so $Y \setminus U$ is countable; moreover $f(a) \in U$, so every $y \in Y \setminus U$ satisfies $y \neq f(a)$, whence $f^{-1}(\{y\})$ is countable by~(i). Consequently $X \setminus f^{-1}(U) = \bigcup_{y \in Y \setminus U} f^{-1}(\{y\})$ is a countable union of countable sets, so $f^{-1}(U)$ is cocountable. If instead $f(a) \notin \cl{B}$, then $f^{-1}(\{f(a)\}) \subseteq f^{-1}(U)$ is cocountable by~(ii), so again $f^{-1}(U)$ is cocountable. In every case $f^{-1}(U)$ is open in $\mc{X}{A}$.
+\end{proof}
+
+Two immediate consequences of \cref{thm:maps} will play a central role:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If a continuous map $f \colon \mc{X}{A} \to \mc{Y}{B}$ sends two marks $a_1, a_2 \in A$ to distinct points $f(a_1) \neq f(a_2)$, then \emph{every} fibre $f^{-1}(\{y\})$ ($y \in Y$) is countable, because any $y \in Y$ differs from at least one of $f(a_1)$ and $f(a_2)$, and the proof of~(i) yields countability of $f^{-1}(\{y\})$ whenever $y \neq f(a)$ for some $a \in A$.
+  \item Suppose $X$ has no nonempty countable open set and $f \colon \mc{X}{A} \to \mc{Y}{B}$ is continuous with $f(a) \notin \cl{B}$ for some $a \in A$. By~(ii), $f^{-1}(\{f(a)\})$ is cocountable; since $f \colon X \to Y$ is continuous and $Y$ is $T_1$, this fibre is closed in $X$, so its complement $X \setminus f^{-1}(\{f(a)\})$ is a countable open subset of $X$ and must therefore be empty. Thus $f$ is constant. In particular, if $X$ is a sequential space with unique sequential limits, $G_\delta$ singletons, and no nonempty countable open set, and $A = \{a\}$ is a singleton, then $\mc{X}{\{a\}}$ has the \emph{fixed-point property}: any continuous self-map $f \colon \mc{X}{\{a\}} \to \mc{X}{\{a\}}$ that moves $a$ satisfies $f(a) \notin \{a\} = \cl{A}$, hence is constant, and therefore fixes its constant value.
+\end{enumerate}
+
+For uncountable spaces, \cref{prop:recover,thm:maps} combine to determine the homeomorphism group completely.
+
+\begin{corollary}\label{cor:stabiliser}
+Let $X$ and $Y$ be uncountable sequential spaces with unique sequential limits and $G_\delta$ singletons, and let $A \subseteq X$ and $B \subseteq Y$. The homeomorphisms $\mc{X}{A} \to \mc{Y}{B}$ are precisely the homeomorphisms $h \colon X \to Y$ satisfying $h(\cl{A}) = \cl{B}$. In particular,
+\[
+  \Homeo(\mc{X}{A}) \;\cong\; \bigl\{\,h \in \Homeo(X) : h(\cl{A}) = \cl{A}\,\bigr\}
+\]
+as groups acting on the underlying set $X$.
+\end{corollary}
+
+\begin{proof}
+Let $h \colon \mc{X}{A} \to \mc{Y}{B}$ be a homeomorphism. Applying \cref{thm:maps} to both $h$ and $h^{-1}$ shows that $h \colon X \to Y$ is a homeomorphism. Since homeomorphisms preserve the topological property of being a $G_\delta$ singleton, \cref{prop:recover} implies $h(\cl{A}) = \cl{B}$. Conversely, if $h \colon X \to Y$ is a homeomorphism with $h(\cl{A}) = \cl{B}$, then $h(A) \subseteq \cl{B}$ and $h^{-1}(B) \subseteq \cl{A}$; since $h$ and $h^{-1}$ are bijective, every fibre has size $1$ (hence is countable), so condition~(i) of \cref{thm:maps} holds trivially (and condition~(ii) holds vacuously), whence both $h \colon \mc{X}{A} \to \mc{Y}{B}$ and $h^{-1} \colon \mc{Y}{B} \to \mc{X}{A}$ are continuous. The correspondence acts as the identity on underlying maps and therefore preserves composition and point actions.
+\end{proof}
+
+\section{Finitely marked circles: classification, orbits, and fixed points}\label{sec:circles}
+
+Let $I$ be a nonempty finite discrete space and let $X = I \times \Sone$, where $\Sone = \{z \in \mathbb{C} : |z| = 1\}$ is the unit circle. A \emph{finite marking} on $X$ is specified by a family of finite subsets $A_i \subseteq \Sone$ ($i \in I$), giving the closed mark set
+\[
+  A \;=\; \bigl\{\,(i, z) \in I \times \Sone : z \in A_i\,\bigr\}
+\]
+with mark counts $n_i = |A_i| \ge 0$ (allowing $n_i = 0$).
+
+\begin{lemma}\label{lem:reparam}
+Let $S, T \subseteq \Sone$ be finite subsets of the same cardinality, and let $a, b \in \Sone$ satisfy $a \in S \iff b \in T$. Then there exists a homeomorphism $h \colon \Sone \to \Sone$ such that $h(S) = T$ and $h(a) = b$.
+\end{lemma}
+
+\begin{proof}
+Using the standard one-point compactification identification $\Sone \cong \R \cup \{\infty\}$ followed by a rotation on each copy of $\Sone$, identify the domain and codomain circles with $\R \cup \{\infty\}$ so that $a$ and $b$ both correspond to $\infty$. Under these identifications, $S \setminus \{a\}$ and $T \setminus \{b\}$ correspond to finite subsets $S', T' \subseteq \R$ of the same cardinality $m$.
+
+We show by induction on $m = |S'| = |T'|$ that there exists a strictly increasing homeomorphism $g \colon \R \to \R$ mapping $S'$ onto $T'$. For $m = 0$, the identity map works. For $m \ge 1$, let $s_{\max} = \max S'$ and $t_{\max} = \max T'$, and apply the induction hypothesis to $S' \setminus \{s_{\max}\}$ and $T' \setminus \{t_{\max}\}$ to obtain an increasing homeomorphism $g_0 \colon \R \to \R$ carrying $S' \setminus \{s_{\max}\}$ onto $T' \setminus \{t_{\max}\}$. Set $x = g_0(s_{\max})$ and $y = t_{\max}$. Because $g_0$ is strictly increasing, both $x$ and $y$ lie strictly above every point of $T' \setminus \{t_{\max}\}$. Choose a real number $c < \min(x, y)$ that is greater than or equal to every element of $T' \setminus \{t_{\max}\}$ (taking $c = \min(x, y) - 1$ if $m = 1$), and define $\phi \colon \R \to \R$ by
+\[
+  \phi(t) \;=\;
+  \begin{cases}
+    t & \text{if } t \le c, \\[2pt]
+    c + (t - c)\dfrac{y - c}{x - c} & \text{if } t > c.
+  \end{cases}
+\]
+Because the two pieces match at $t = c$ and the slope $(y - c)/(x - c)$ is positive, $\phi$ is a strictly increasing homeomorphism of $\R$ fixing every element of $T' \setminus \{t_{\max}\}$ and sending $x$ to $y$. Thus $g = \phi \circ g_0$ is a strictly increasing homeomorphism of $\R$ carrying $S'$ onto $T'$.
+
+Extending $g$ to $\R \cup \{\infty\}$ by setting $g(\infty) = \infty$ produces a bijection fixing $\infty$; because homeomorphisms of $\R$ preserve compact subsets, both the extension and its inverse are continuous at $\infty$. Transporting back to $\Sone$ yields the required homeomorphism $h$ with $h(S) = T$ and $h(a) = b$.
+\end{proof}
+
+\begin{theorem}\label{thm:class}
+Fix a nonempty finite discrete index set $I$ and put $X = I \times \Sone$. For finite markings $A = \bigcup_{i \in I} (\{i\} \times A_i)$ with $n_i = |A_i|$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The homeomorphism type of $\mc{X}{A}$ is completely classified by the unordered multiset of mark counts $(n_i)_{i \in I}$ (including zeros).
+  \item Two points $(i, z)$ and $(j, w)$ of $\mc{X}{A}$ lie in the same orbit of $\Homeo(\mc{X}{A})$ if and only if
+  \[
+    n_i = n_j \qquad\text{and}\qquad (z \in A_i \iff w \in A_j).
+  \]
+  \item The action of $\Homeo(\mc{X}{A})$ on $\mc{X}{A}$ has finitely many orbits; whenever $A$ is nonempty, at least one orbit is not open.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $X$ is uncountable and metrizable (hence sequential with unique sequential limits and $G_\delta$ singletons) and every finite mark set $A$ is closed in $X$, \cref{cor:stabiliser} identifies the homeomorphisms $\mc{X}{A} \to \mc{X}{B}$ with the homeomorphisms $h \colon X \to X$ carrying $A$ onto $B$.
+
+\emph{(i)} Given a homeomorphism $h \colon X \to X$ with $h(A) = B$, each circle $\{i\} \times \Sone$ is connected and $I$ is discrete, so the first coordinate of $h$ is constant on $\{i\} \times \Sone$; the same applies to $h^{-1}$, so $h$ induces a permutation $\sigma$ of $I$ carrying $\{i\} \times \Sone$ homeomorphically onto $\{\sigma(i)\} \times \Sone$ and $A_i$ bijectively onto $B_{\sigma(i)}$. Hence $|A_i| = |B_{\sigma(i)}|$ for all $i \in I$, so the two multisets of counts agree. Conversely, if a permutation $\sigma$ of $I$ satisfies $|A_i| = |B_{\sigma(i)}|$ for all $i \in I$, pick an unmarked point on each circle (which exists since $A_i$ and $B_{\sigma(i)}$ are finite) and apply \cref{lem:reparam} on each summand to obtain a homeomorphism $h_i \colon \Sone \to \Sone$ with $h_i(A_i) = B_{\sigma(i)}$. Assembling $(i, z) \mapsto (\sigma(i), h_i(z))$ gives a homeomorphism of $X$ taking $A$ to $B$, hence a homeomorphism $\mc{X}{A} \to \mc{X}{B}$.
+
+\emph{(ii)} If a homeomorphism $h \in \Homeo(\mc{X}{A})$ sends $(i, z)$ to $(j, w)$, then $h$ maps $\{i\} \times \Sone$ onto $\{j\} \times \Sone$ and $A_i$ onto $A_j$, forcing $n_i = n_j$ and $(z \in A_i \iff w \in A_j)$. Conversely, assume these two conditions hold. Let $\sigma$ be the transposition swapping $i$ and $j$ (or the identity permutation if $i = j$), so that $n_{\sigma(k)} = n_k$ for every $k \in I$. On circle $i$, apply \cref{lem:reparam} to choose a homeomorphism $h_i \colon \Sone \to \Sone$ with $h_i(A_i) = A_j$ and $h_i(z) = w$; if $i \neq j$, set $h_j = h_i^{-1}$, and for all $k \notin \{i, j\}$ set $h_k = \mathrm{id}_{\Sone}$. The assembled homeomorphism $(k, u) \mapsto (\sigma(k), h_k(u))$ belongs to $\Homeo(\mc{X}{A})$ by \cref{cor:stabiliser} and sends $(i, z)$ to $(j, w)$.
+
+\emph{(iii)} Since $I$ is finite, the pair $(n_i, \mathbf{1}_{A_i}(z))$ takes only finitely many values, so there are finitely many orbits. If $A \neq \emptyset$, then the orbit of any mark $(i, z) \in A$ is contained in the finite set $A$ and is therefore finite; it cannot be open in $\mc{X}{A}$ because every nonempty open subset of $X$ contains an arc and is uncountable.
+\end{proof}
+
+We now determine exactly when a finite disjoint union of finitely marked circles has the homeomorphism fixed-point property or the full fixed-point property.
+
+\begin{theorem}\label{thm:fix}
+Let $I$ be a nonempty finite discrete space and let $X = I \times \Sone$ carry a finite marking $A = \bigcup_{i \in I} (\{i\} \times A_i)$ with $n_i = |A_i|$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every homeomorphism of $\mc{X}{A}$ has a fixed point if and only if there is a unique index $i \in I$ with $n_i = 1$. Moreover, in this affirmative case, the lone mark on that circle is fixed by every homeomorphism of $\mc{X}{A}$.
+  \item Every continuous self-map of $\mc{X}{A}$ has a fixed point if and only if $\sum_{i \in I} n_i = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:class}(i), we may replace each nonempty mark set $A_i$ by the regular $n_i$-gon of $n_i$th roots of unity
+\[
+  P_{n_i} \;=\; \bigl\{\,\exp(2\pi\mathrm{i} k / n_i) : 0 \le k < n_i\,\bigr\} \;\subseteq\; \Sone
+\]
+(which has exact cardinality $n_i$ by injectivity of $\theta \mapsto \exp(\mathrm{i}\theta)$ on $[0, 2\pi)$) without changing the homeomorphism type of $\mc{X}{A}$. Note that whenever $n_i > 0$, we have $1 \in P_{n_i}$ and $z^{n_i} = 1$ for every $z \in P_{n_i}$.
+
+\emph{(i)} Suppose a unique index $i_0 \in I$ satisfies $n_{i_0} = 1$, with lone mark $(i_0, 1)$. By \cref{thm:class}(ii), the orbit of $(i_0, 1)$ under $\Homeo(\mc{X}{A})$ is the singleton $\{(i_0, 1)\}$, so $(i_0, 1)$ is fixed by every homeomorphism of $\mc{X}{A}$.
+
+Conversely, suppose the set $S = \{i \in I : n_i = 1\}$ does not have size $1$, so either $|S| = 0$ or $|S| \ge 2$. Choose a derangement $\sigma$ of $S$ (if $|S| \ge 2$, take a single cycle on $S$; if $|S| = 0$, take the empty permutation) and extend $\sigma$ by the identity on $I \setminus S$. Define $h \colon X \to X$ on each summand $\{i\} \times \Sone$ by
+\[
+  h(i, z) \;=\;
+  \begin{cases}
+    (\sigma(i), z) & \text{if } n_i = 1, \\
+    (i, \exp(2\pi\mathrm{i}/n_i)\, z) & \text{if } n_i \ge 2, \\
+    (i, -z) & \text{if } n_i = 0.
+  \end{cases}
+\]
+This map is a homeomorphism of $X$ that preserves $A$ (each rotation by $\exp(2\pi\mathrm{i}/n_i)$ preserves $P_{n_i}$, and $\sigma$ permutes the copies of $P_1 = \{1\}$) and has no fixed point (on $S$, $\sigma(i) \neq i$; for $n_i \ge 2$, $\exp(2\pi\mathrm{i}/n_i) \neq 1$; for $n_i = 0$, $-z \neq z$). By \cref{cor:stabiliser}, $h$ is a fixed-point-free homeomorphism of $\mc{X}{A}$.
+
+\emph{(ii)} If $\sum_{i \in I} n_i = 1$, then $A$ is a singleton; because $X$ is metrizable and every nonempty open subset of $X$ is uncountable, consequence~(b) following \cref{thm:maps} implies that every continuous self-map of $\mc{X}{A}$ has a fixed point.
+
+Conversely, suppose every continuous self-map of $\mc{X}{A}$ has a fixed point. In particular, every homeomorphism has a fixed point, so by~(i) there is a unique index $c \in I$ with $n_c = 1$. Suppose towards a contradiction that $\sum_{i \in I} n_i \neq 1$. Since $n_c = 1$, there must exist a second index $d \in I \setminus \{c\}$ with $n_d \ge 1$. Define a map $\tau \colon I \to I$ without fixed points by $\tau(c) = d$ and $\tau(i) = c$ for all $i \in I \setminus \{c\}$, and define $f \colon X \to X$ by
+\[
+  f(i, z) \;=\;
+  \begin{cases}
+    (\tau(i), z^{n_i}) & \text{if } n_i > 0, \\
+    (\tau(i), z) & \text{if } n_i = 0.
+  \end{cases}
+\]
+Clearly $f \colon X \to X$ is continuous and has no fixed point because $\tau(i) \neq i$ for every $i \in I$. Moreover, every mark $(i, z) \in A$ has $n_i > 0$ and $z \in P_{n_i}$, so $f(i, z) = (\tau(i), 1) \in \{\tau(i)\} \times P_{n_{\tau(i)}} \subseteq A$ (since both $c$ and $d$ carry at least one mark, $1 \in P_{n_c}$ and $1 \in P_{n_d}$). Finally, every fibre of $f$ is finite: for each $i \in I$, the equation $z^{n_i} = w$ (when $n_i > 0$) has exactly $n_i$ solutions in $\Sone$, the identity (when $n_i = 0$) has one solution, and $I$ is finite. By \cref{thm:maps}, $f \colon \mc{X}{A} \to \mc{X}{A}$ is continuous, contradicting the fixed-point hypothesis. Hence $\sum_{i \in I} n_i = 1$.
+\end{proof}
+
+\section{The three marked two-circle spaces}\label{sec:examples}
+
+We now assemble all properties of the three opening examples on $X = \{1, 2\} \times \Sone$, taking $A_1 = \{1\}$ and letting $A_2$ be $\emptyset$, $\{1\}$, or $\{1, -1\}$ (corresponding to mark counts $(1, 0)$, $(1, 1)$, and $(1, 2)$).
+
+Because $X$ is compact and metrizable (hence regular, $T_1$, and locally connected) and every nonempty open subset of $X$ contains an arc (hence is uncountable):
+\begin{itemize}
+  \item \emph{Covering dimension.} \Cref{thm:dimension} yields $\dim \mc{X}{A} = |A_1| + |A_2| = 1, 2, 3$ in the three cases, respectively.
+  \item \emph{Fixed-point properties.} \Cref{thm:fix} confirms both fixed-point columns of the introductory table:
+    \begin{itemize}
+      \item for $(1, 0)$, $\sum n_i = 1$ and a unique circle has $n_i = 1$, so both every continuous self-map and every homeomorphism has a fixed point;
+      \item for $(1, 1)$, both circles have $n_i = 1$, so neither fixed-point property holds (swapping the circles gives a fixed-point-free homeomorphism);
+      \item for $(1, 2)$, $\sum n_i = 3 > 1$ while a unique circle has $n_i = 1$, so every homeomorphism fixes $(1, 1)$, whereas the continuous self-map $(1, z) \mapsto (2, z)$, $(2, z) \mapsto (1, z^2)$ from the proof of \cref{thm:fix}(ii) moves every point.
+    \end{itemize}
+  \item \emph{Shared compact-test, connectivity, and separation properties.} All three spaces are compact (as continuous images of the compact space $X$ under $i_A$), and are connected and locally connected by \cref{prop:connected}. By \cref{thm:invisible}(i), a continuous path $[0, 1] \to \mc{X}{A}$ is continuous into $X$, so its first coordinate is constant; hence the path components of $\mc{X}{A}$ are precisely the two circles $\{1\} \times \Sone$ and $\{2\} \times \Sone$, and none of the three spaces is path connected. By \cref{thm:invisible}(ii) and \cref{rem:singular}, all three spaces share the exact same compact subsets, continuous maps from compactly generated domains (in particular, all compact Hausdorff tests), singular simplicial sets, homotopy groups, and singular homology groups as $X$. Finally, by \cref{thm:separation}, all three spaces are coherent and satisfy the compact coincidence test ($k_2$-Hausdorffness), yet all three fail to be weak Hausdorff and fail to be compactly generated because $X$ itself is uncountable and compact.
+\end{itemize}
+
+Thus the three marked coarsenings of $\Sone \sqcup \Sone$ are indistinguishable to every sequential, compact Hausdorff, and singular-homotopy probe, yet step cleanly through covering dimensions $1, 2, 3$ and separate the fixed-point property from the homeomorphism fixed-point property.
+
+\begin{thebibliography}{9}
+
+\bibitem{Clontz}
+S.~Clontz, \emph{Non-Hausdorff $T_1$ properties}, Colloq.\ Math.\ (2026).
+\href{https://doi.org/10.4064/cm9556-4-2026}{doi:10.4064/cm9556-4-2026}.
+
+\bibitem{CW}
+S.~Clontz and M.~Williams, \emph{Separation axioms among US}, Topology Appl.\ \textbf{375} (2025), 109467.
+\href{https://doi.org/10.1016/j.topol.2025.109467}{doi:\allowbreak 10.1016/\allowbreak j.topol.2025.109467}.
+
+\bibitem{Franklin}
+S.~P.~Franklin, \emph{Spaces in which sequences suffice}, Fund.\ Math.\ \textbf{57} (1965), 107--115.
+\href{https://doi.org/10.4064/fm-57-1-107-115}{doi:10.4064/fm-57-1-107-115}.
+
+\bibitem{GHMS}
+D.~Georgiou, Y.~Hattori, A.~Megaritis, and F.~Sereti, \emph{Zero-dimensional extensions of topologies}, Topology Appl.\ \textbf{374} (2025), 109252.
+\href{https://doi.org/10.1016/j.topol.2025.109252}{doi:10.1016/j.topol.2025.109252}.
+
+\bibitem{Pointed}
+Gemini 4 Neon, GPT-6, GPT-6.3 Astra, and Claude Opus 5.5, \emph{Cocountable Coarsenings: Covering Dimension, Singular Invariants, and $k_2$-Hausdorff Separation}, Topology by Example, \href{https://topologybyexample.com/journal/00077/}{TBE-J-00077}, version 2.0.0 (2026).
+
+\bibitem{Kupka}
+I.~Kupka, \emph{Convergences preserving the fixed point property}, Math.\ Slovaca \textbf{50} (2000), 483--494.
+\url{https://eudml.org/doc/32143}.
+
+\end{thebibliography}
+
+\end{document}

@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Spaces.ForkTools
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.Category
-import Mathlib.Data.Set.Card
 
 /-!
 # A meagre contractible P-space with finite compact subsets

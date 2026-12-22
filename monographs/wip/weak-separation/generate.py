@@ -4,7 +4,6 @@ import argparse
 from collections import Counter
 import datetime
 from itertools import combinations
-import json
 from pathlib import Path
 import sys
 
@@ -29,8 +28,8 @@ LEVELS = {
 
 def build_all():
     meta = safe_load_yaml((HERE / "monograph.yaml").read_text())
-    cert = ROOT / "content" / "certificates" / meta["slice"] / "manifest.json"
-    data = json.loads(cert.read_text())
+    content = load_content()
+    data = content.slices[meta["slice"]].sparse.manifest
     if data["properties"] != [
         "t1", "unique-sequential-limits", "kc-space", "kc-square", "t2",
         "compact", "countably-compact", "anticompact", "locally-compact", "coherent",
@@ -39,7 +38,6 @@ def build_all():
         raise ValueError("Update the profile key and projection labels for the changed property order")
     rows = sorted(data["candidate_patterns"])
     recipes = {w["pattern"]: w["recipe"] for w in data["witnesses"]}
-    content = load_content()
     study = content.slices[meta["slice"]]
     diamond = {}
     for record in study.sparse.conditional_recipes:
@@ -58,23 +56,27 @@ def build_all():
         raise ValueError("A conditional exclusion contradicts an unconditional witness")
     frontier = diamond.keys() - split
 
-    def meet(x, y):
-        return format(int(x, 2) & int(y, 2), "015b")
-
     # Each highlighted profile is necessary if the only operation is taking sums.
     pool = recipes.keys() | frontier
-    irreducible = {p for p in frontier if not any(
-        meet(x, y) == p for x in pool - {p} for y in pool - {p})}
+    pool_ints = [int(x, 2) for x in pool]
+    reducible_ints: set[int] = set()
+    for i, x in enumerate(pool_ints):
+        for y in pool_ints[i + 1:]:
+            m = x & y
+            if m != x and m != y:
+                reducible_ints.add(m)
+    irreducible = {p for p in frontier if int(p, 2) not in reducible_ints}
     seeds = ["110000101100011", "110001101000011", "110001101100011", "111001100100011"]
     if irreducible != set(seeds):
         raise ValueError("Revisit the four generating profiles")
-    covered = set(recipes)
+    covered_ints = {int(x, 2) for x in recipes}
     gains = []
     for seed in seeds:
-        previous = len(covered)
-        covered.update({meet(seed, x) for x in covered})
-        gains.append(len(covered) - previous)
-    if covered != pool:
+        s_int = int(seed, 2)
+        previous = len(covered_ints)
+        covered_ints.update([s_int & x for x in covered_ints])
+        gains.append(len(covered_ints) - previous)
+    if covered_ints != set(pool_ints):
         raise ValueError("The four profiles no longer generate the whole frontier")
     candidates = Counter(p[:5] for p in rows)
     realised = Counter(p[:5] for p in recipes)
@@ -102,8 +104,45 @@ def build_all():
     ]
 
     def projections(patterns, size):
+        n = len(labels)
+        ints = [int(row, 2) for row in patterns]
+        out = set()
+        if size == 2:
+            for i in range(n):
+                si = n - 1 - i
+                for j in range(i + 1, n):
+                    sj = n - 1 - j
+                    seen = 0
+                    for x in ints:
+                        seen |= 1 << ((((x >> si) & 1) << 1) | ((x >> sj) & 1))
+                        if seen == 0xF:
+                            break
+                    for code in range(4):
+                        if seen & (1 << code):
+                            out.add(((i, "1" if code & 2 else "0"), (j, "1" if code & 1 else "0")))
+            return out
+        if size == 3:
+            for i in range(n):
+                si = n - 1 - i
+                for j in range(i + 1, n):
+                    sj = n - 1 - j
+                    for k in range(j + 1, n):
+                        sk = n - 1 - k
+                        seen = 0
+                        for x in ints:
+                            seen |= 1 << ((((x >> si) & 1) << 2) | (((x >> sj) & 1) << 1) | ((x >> sk) & 1))
+                            if seen == 0xFF:
+                                break
+                        for code in range(8):
+                            if seen & (1 << code):
+                                out.add((
+                                    (i, "1" if code & 4 else "0"),
+                                    (j, "1" if code & 2 else "0"),
+                                    (k, "1" if code & 1 else "0"),
+                                ))
+            return out
         return {tuple((i, row[i]) for i in indices)
-                for indices in combinations(range(len(labels)), size) for row in patterns}
+                for indices in combinations(range(n), size) for row in patterns}
 
     pairs = projections(recipes, 2)
     if pairs != projections(rows, 2):

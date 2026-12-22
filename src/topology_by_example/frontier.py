@@ -215,26 +215,60 @@ class Theory:
 
     def __init__(self, c: Content, min_status: str = "lean", assume: Iterable[str] = ()):
         axioms = axiom_closure(c, assume)
-        self.var: dict[str, int] = {}
-        for p in c.properties:
-            self._v(p)
+        var: dict[str, int] = {p: i + 1 for i, p in enumerate(c.properties)}
+        self.var = var
         self.theorems: list[str] = []
-        self.solver = Solver(name="g4")
+        clauses: list[list[int]] = []
         from .content import induced_implications
 
+        def get_v(name: str) -> int:
+            x = var.get(name)
+            if x is None:
+                x = var[name] = len(var) + 1
+            return x
+
+        min_rank = STATUS_RANK[min_status]
+        rank_get = STATUS_RANK.get
+        theorems_append = self.theorems.append
+        clauses_append = clauses.append
         # the content's implications, and the clauses its characterisations induce
-        for t in list(c.theorems.values()) + induced_implications(c, axioms):
-            if t.kind != "implication" or not _good(t.status, min_status) or not set(t.axioms) <= axioms:
+        for t in (*c.theorems.values(), *induced_implications(c, axioms)):
+            if t.kind != "implication":
                 continue
-            lits = [self._lit(p, v) for p, v in t.implication_clause()]
-            lits += [-self._v("?" + cid) for _role, cid in t.conditions]
-            self.solver.add_clause(lits)
-            self.theorems.append(t.id)
+            r = rank_get(t.status)
+            if r is None or r < min_rank:
+                continue
+            t_ax = t.axioms
+            if t_ax and not all(a in axioms for a in t_ax):
+                continue
+            lits = [-(var[p] if p in var else get_v(p)) if v else (var[p] if p in var else get_v(p)) for p, v in t.hypotheses]
+            if t.conclusion is not None:
+                cp, cv = t.conclusion
+                cx = var[cp] if cp in var else get_v(cp)
+                lits.append(cx if cv else -cx)
+            if t.conditions:
+                for _role, cid in t.conditions:
+                    lits.append(-get_v("?" + cid))
+            clauses_append(lits)
+            theorems_append(t.id)
         # A condition's implied_by literals each imply it (Lean-verified by the generated check).
+        props = c.properties
         for cond in c.conditions.values():
+            cid_v = None
             for p, v in cond.implied_by:
-                if p in c.properties:
-                    self.solver.add_clause([-self._lit(p, v), self._v("?" + cond.id)])
+                if p in props:
+                    if cid_v is None:
+                        cid_v = get_v("?" + cond.id)
+                    px = var[p]
+                    clauses_append([-px if v else px, cid_v])
+        try:
+            from ._query import SatSolver as _NativeSat
+        except ImportError:
+            _NativeSat = None
+        if _NativeSat is not None:
+            self.solver = _NativeSat(clauses)
+        else:
+            self.solver = Solver(name="g4", bootstrap_with=clauses)
         self.calls = 0
 
     def _v(self, name: str) -> int:
@@ -313,15 +347,15 @@ class _Bits:
     """Bit positions: for property i, 2i (true) and 2i+1 (false); then one per side condition."""
 
     def __init__(self, c: Content):
-        self.prop = {p: i for i, p in enumerate(c.properties)}
+        self.prop_names = tuple(c.properties)
+        self.prop = {p: i for i, p in enumerate(self.prop_names)}
         n = len(self.prop)
         self.cond = {cid: 2 * n + i for i, cid in enumerate(sorted(c.conditions))}
 
     def of(self, c: Content, subject: str, row: Row, min_status: str) -> int:
-        out = 0
-        for p, d in row.derivations.items():
-            if p in self.prop and _good(d.status, min_status):
-                out |= 1 << (2 * self.prop[p] + (0 if d.value else 1))
+        min_rank = STATUS_RANK[min_status]
+        out = row.frontier_mask(self.prop_names, self.prop, min_rank, False)
+        assert out is not None
         for cid, st in established_conditions(c, subject).items():
             if cid in self.cond and _good(st, min_status):
                 out |= 1 << self.cond[cid]
@@ -361,8 +395,57 @@ class _CandidateEvaluator:
         self.implications = c.implications(axioms) + induced_implications(c, axioms)
         self.inputs: dict[Expr, tuple[int, frozenset[str]] | None] = {}
         self.programs: dict[tuple, tuple | None] = {}
+        self.program_raws: dict[tuple, tuple | None] = {}
+        self._implication_bits: dict[Any, list[int] | None] = {}
+        self._implication_prefixes: dict[Any, tuple | None] = {}
+        self._implications_own = all(role in (None, "result") for t in self.implications
+                                     for role, _ in t.conditions)
+        self._implication_conds = frozenset(cid for t in self.implications for _, cid in t.conditions)
+        self._uncond_implications = [t for t in self.implications if not t.conditions]
+        self._cond_implications = [t for t in self.implications if t.conditions]
+        self._uncond_imp_bits: Any = _MISSING
+        self._uncond_imp_prefix: Any = _MISSING
+        self._transfers_cache: dict[str, tuple[Theorem, ...]] = {}
+        self._op_needed_conds: dict[str, frozenset[str]] = {}
+        self._compiled_core: dict[tuple, tuple | None] = {}
         self._cond_snap: dict | None = None
         self._op_conds: dict[str, tuple[tuple[str, str], ...] | None] = {}
+
+    def _transfers(self, op: str) -> tuple[Theorem, ...]:
+        hit = self._transfers_cache.get(op)
+        if hit is None:
+            hit = self._transfers_cache[op] = tuple(self.c.transfers(op, self.axioms))
+        return hit
+
+    def _op_needed(self, op: str) -> frozenset[str]:
+        hit = self._op_needed_conds.get(op)
+        if hit is None:
+            hit = self._op_needed_conds[op] = frozenset(
+                cid for t in self._transfers(op) for _, cid in t.conditions
+            )
+        return hit
+
+    def _active_transfer_mask(self, op: str, conditions: tuple[frozenset[str], ...]) -> int:
+        """Bitmask of conditional transfer theorems of ``op`` whose side conditions hold under ``conditions``."""
+        cache = self.__dict__.setdefault("_op_cond_specs", {})
+        specs = cache.get(op)
+        if specs is None:
+            role_map = {None: 0, "result": 0, "arg1": 1, "arg2": 2}
+            specs = []
+            for i, t in enumerate(self._transfers(op)):
+                if t.conditions:
+                    specs.append((1 << i, tuple((role_map.get(r, -1), cid) for r, cid in t.conditions)))
+            specs = tuple(specs)
+            cache[op] = specs
+        n_conds = len(conditions)
+        mask = 0
+        for bit, cond_pairs in specs:
+            for r_idx, cid in cond_pairs:
+                if r_idx < 0 or r_idx >= n_conds or cid not in conditions[r_idx]:
+                    break
+            else:
+                mask |= bit
+        return mask
 
     def _cond_rules(self, op: str) -> tuple[tuple[str, str], ...] | None:
         if self._cond_snap != CONDITION_TRANSFERS:
@@ -391,11 +474,13 @@ class _CandidateEvaluator:
         else:
             row = node.row
             conditions = established_conditions(self.c, row.subject)
-            supported = all(_good(d.status, self.min_status) for d in row.derivations.values())
-            supported &= all(_good(st, self.min_status) for st in conditions.values())
-            state = sum(1 << (2 * self.bits.prop[p] + (not d.value))
-                        for p, d in row.derivations.items() if p in self.bits.prop)
-            res = (state, frozenset(conditions)) if supported else None
+            min_rank = STATUS_RANK[self.min_status]
+            supported = all(_good(st, self.min_status) for st in conditions.values())
+            if supported:
+                state_opt = row.frontier_mask(self.bits.prop_names, self.bits.prop, min_rank, True)
+                res = (state_opt, frozenset(conditions)) if state_opt is not None else None
+            else:
+                res = None
         self.inputs[node.expr] = res
         return res
 
@@ -408,106 +493,726 @@ class _CandidateEvaluator:
         key = (op, conditions)
         if key in self.programs:
             return self.programs[key]
-        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
-        clauses = []
-        for t in self.implications + self.c.transfers(op, self.axioms):
-            applicable = all(role in roles and cid in conditions[roles[role]]
-                             for role, cid in t.conditions)
-            source = ([tuple((None, p, v) for p, v in t.implication_clause())]
-                      if t.kind == "implication" else t.clauses)
-            for clause in source:
-                if (t.kind == "implication" or t.clause_conditions(clause)) and not applicable:
-                    continue
-                if not _good(t.status, self.min_status):
-                    self.programs[key] = None
-                    return None
-                if any(role not in roles or p not in self.bits.prop for role, p, _ in clause):
-                    self.programs[key] = None
-                    return None
-                indices = [roles[role] * self.width + 2 * self.bits.prop[p] + (not v)
-                           for role, p, v in clause]
-                if len(set(indices)) != len(indices):
-                    # The reference evaluator counts repeated unknown literals separately.
-                    self.programs[key] = None
-                    return None
-                clauses.append(sum(1 << i for i in indices))
-        unit_known = 0
-        bin_adj: list[int] = [0] * (len(conditions) * self.width)
-        long_clauses_list: list[int] = []
-        seen_long: set[int] = set()
-        for clause in clauses:
-            if not clause:
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
+        core_key = (op, own, self._active_transfer_mask(op, conditions))
+        core = self._compiled_core.get(core_key, _MISSING)
+        if core is not _MISSING:
+            if core is None:
                 self.programs[key] = None
                 return None
-            rem = clause & (clause - 1)
-            if not rem:
-                unit_known |= clause
-            elif not (rem & (rem - 1)):
-                a = (clause & -clause).bit_length() - 1
-                b = rem.bit_length() - 1
-                bin_adj[a ^ 1] |= 1 << b
-                bin_adj[b ^ 1] |= 1 << a
-            elif clause not in seen_long:
-                seen_long.add(clause)
-                long_clauses_list.append(clause)
+            cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+            if core[0] == "native":
+                prog = ("native", core[1], cond_mask, core[3], core[4])
+            else:
+                prog = (*core[:9], cond_mask, {})
+            self.programs[key] = prog
+            return prog
+        delta_cache = self.__dict__.get("_compiled_compact_delta")
+        if delta_cache is not None and core_key in delta_cache:
+            delta = delta_cache[core_key]
+            if delta is None:
+                self.programs[key] = None
+                self._compiled_core[core_key] = None
+                return None
+            n_lits, prefix, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits = delta
+            native_pref = self._native_prefix(prefix)
+            if native_pref is not None:
+                native = native_pref.compile(
+                    n_lits, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits
+                )
+                cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+                prog = ("native", native, cond_mask, None, n_lits)
+                self.programs[key] = prog
+                self._compiled_core[core_key] = prog
+                return prog
+        compact_cache = self.__dict__.get("_compiled_compact")
+        if compact_cache is not None and core_key in compact_cache:
+            compact = compact_cache[core_key]
+            if compact is None:
+                self.programs[key] = None
+                self._compiled_core[core_key] = None
+                return None
+            try:
+                from . import _query as _q
+                _native_prog = getattr(_q, "FrontierProgram", None)
+            except Exception:
+                _native_prog = None
+            if _native_prog is not None:
+                n_lits, unit_lits, bin_edges, long_starts, long_lits = compact
+                native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+                cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+                prog = ("native", native, cond_mask, None, n_lits)
+                self.programs[key] = prog
+                self._compiled_core[core_key] = prog
+                return prog
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        # The implications' clauses are about the constructed space alone, so (where their
+        # conditions are too) they are the same for every operator and arguments' conditions.
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
+        more = None if clauses is None else self._transfer_clause_bits(op, conditions, roles, core_key[2])
+        if more is None:
+            self.programs[key] = None
+            self._compiled_core[core_key] = None
+            return None
+        prog = self._compile(key, conditions, clauses, more, own)
+        self._compiled_core[core_key] = prog
+        return prog
+
+    def _encoded_transfers(self, op: str, n_conds: int, roles):
+        """Pre-encode each transfer theorem of ``op`` once for ``n_conds`` roles."""
+        ecache = self.__dict__.setdefault("_encoded_transfers_cache", {})
+        ekey = (op, n_conds)
+        hit = ecache.get(ekey)
+        if hit is not None:
+            return hit
+        prop_get = self.bits.prop.get
+        roles_get = roles.get
+        width = self.width
+        min_rank = STATUS_RANK[self.min_status]
+        rank_get = STATUS_RANK.get
+        encoded = []
+        for i, t in enumerate(self._transfers(op)):
+            bit = (1 << i) if t.conditions else 0
+            t_ok = rank_get(t.status, -1) >= min_rank
+            uncond_lits: list[tuple[int, ...]] | None = []
+            cond_lits: list[tuple[int, ...]] | None = []
+            for clause in t.clauses:
+                is_c = bool(t.clause_conditions(clause))
+                if not t_ok:
+                    if is_c:
+                        cond_lits = None
+                    else:
+                        uncond_lits = None
+                    continue
+                target = cond_lits if is_c else uncond_lits
+                if target is None:
+                    continue
+                n_cl = len(clause)
+                if n_cl == 2:
+                    r0, p0, v0 = clause[0]
+                    r1, p1, v1 = clause[1]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    ri1 = roles_get(r1)
+                    pi1 = prop_get(p1)
+                    if ri0 is None or pi0 is None or ri1 is None or pi1 is None:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    l0 = ri0 * width + 2 * pi0 + (not v0)
+                    l1 = ri1 * width + 2 * pi1 + (not v1)
+                    if l0 == l1:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    target.append((l0, l1) if l0 < l1 else (l1, l0))
+                elif n_cl == 1:
+                    r0, p0, v0 = clause[0]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    if ri0 is None or pi0 is None:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    target.append((ri0 * width + 2 * pi0 + (not v0),))
+                else:
+                    lits: list[int] = []
+                    bad = False
+                    for role, p, v in clause:
+                        r_idx = roles_get(role)
+                        p_idx = prop_get(p)
+                        if r_idx is None or p_idx is None:
+                            bad = True
+                            break
+                        lit = r_idx * width + 2 * p_idx + (not v)
+                        if lit in lits:
+                            bad = True
+                            break
+                        lits.append(lit)
+                    if bad:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    lits.sort()
+                    target.append(tuple(lits))
+            encoded.append((bit, uncond_lits, cond_lits))
+        # Pre-flatten all unconditional clauses once.
+        base_clauses: list[tuple[int, ...]] | None = []
+        cond_entries: list[tuple[int, list[tuple[int, ...]] | None]] = []
+        for bit, ul, cl in encoded:
+            if ul is None:
+                base_clauses = None
+                break
+            if ul:
+                base_clauses.extend(ul)
+            if cl is None or cl:
+                cond_entries.append((bit, cl))
+        res = (base_clauses, cond_entries)
+        ecache[ekey] = res
+        return res
+
+    def _transfer_clause_bits(self, op: str, conditions: tuple[frozenset[str], ...], roles, act_mask: int):
+        cache = self.__dict__.setdefault("_transfer_bits_cache", {})
+        tkey = (op, act_mask)
+        hit = cache.get(tkey, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        base_clauses, cond_entries = self._encoded_transfers(op, len(conditions), roles)
+        if base_clauses is None:
+            cache[tkey] = None
+            return None
+        if not cond_entries:
+            cache[tkey] = base_clauses
+            return base_clauses
+        res = list(base_clauses)
+        for bit, cl in cond_entries:
+            if bit == 0 or (act_mask & bit):
+                if cl is None:
+                    cache[tkey] = None
+                    return None
+                res.extend(cl)
+        cache[tkey] = res
+        return res
+
+    def _native_prefix(self, prefix: tuple):
+        """Return a cached native ``_query.FrontierPrefix`` for ``prefix``, or None if unavailable."""
+        cache = self.__dict__.setdefault("_native_prefix_cache", {})
+        pid = id(prefix)
+        hit = cache.get(pid, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        try:
+            from . import _query as _q
+            cls = getattr(_q, "FrontierPrefix", None)
+        except Exception:
+            cls = None
+        if cls is None:
+            cache[pid] = None
+            return None
+        _, _, _, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
+        res = cls(p_unit_lits, p_bin_edges, p_long_starts, p_long_lits)
+        cache[pid] = res
+        return res
+
+    def _program_compact_delta(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
+        """Return ``(n_lits, prefix, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits)``
+        keeping the shared implication ``prefix`` uncopied across operators."""
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
+        core_key = (op, own, self._active_transfer_mask(op, conditions))
+        delta_cache = self.__dict__.setdefault("_compiled_compact_delta", {})
+        hit = delta_cache.get(core_key, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
+        more = None if clauses is None else self._transfer_clause_bits(op, conditions, roles, core_key[2])
+        if more is None:
+            delta_cache[core_key] = None
+            return None
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            delta_cache[core_key] = None
+            return None
+        prefix_long = prefix[2]
         n_lits = len(conditions) * self.width
-        bin_closure = [1 << lit for lit in range(n_lits)]
-        for lit in range(n_lits):
-            adj = bin_adj[lit]
-            if not adj:
+        extra_units: list[int] = []
+        extra_bin_edges: list[tuple[int, int]] = []
+        extra_long_starts: list[int] = [0]
+        extra_long_lits: list[int] = []
+        seen_long: set[tuple[int, ...]] = set()
+        for clause in more:
+            n_cl = len(clause)
+            if n_cl == 0:
+                delta_cache[core_key] = None
+                return None
+            if n_cl == 1:
+                extra_units.append(clause[0])
+            elif n_cl == 2:
+                a, b = clause
+                extra_bin_edges.append((a ^ 1, b))
+                extra_bin_edges.append((b ^ 1, a))
+            elif clause not in prefix_long and clause not in seen_long:
+                seen_long.add(clause)
+                extra_long_lits.extend(clause)
+                extra_long_starts.append(len(extra_long_lits))
+        res = (n_lits, prefix, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits)
+        delta_cache[core_key] = res
+        return res
+
+    def _program_compact(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
+        """Return compact clause arrays ``(n_lits, unit_lits, bin_edges, long_starts, long_lits)``
+        for ``(op, conditions)`` without materializing dense bitset closure tables."""
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
+        core_key = (op, own, self._active_transfer_mask(op, conditions))
+        compact_cache = self.__dict__.setdefault("_compiled_compact", {})
+        hit = compact_cache.get(core_key, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
+        more = None if clauses is None else self._transfer_clause_bits(op, conditions, roles, core_key[2])
+        if more is None:
+            compact_cache[core_key] = None
+            return None
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            compact_cache[core_key] = None
+            return None
+        _, _, prefix_long, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
+        n_lits = len(conditions) * self.width
+        unit_lits = list(p_unit_lits)
+        bin_edges = list(p_bin_edges)
+        long_starts = list(p_long_starts)
+        long_lits = list(p_long_lits)
+        seen_long: set[tuple[int, ...]] = set()
+        for clause in more:
+            n_cl = len(clause)
+            if n_cl == 0:
+                compact_cache[core_key] = None
+                return None
+            if n_cl == 1:
+                unit_lits.append(clause[0])
+            elif n_cl == 2:
+                a, b = clause
+                bin_edges.append((a ^ 1, b))
+                bin_edges.append((b ^ 1, a))
+            elif clause not in prefix_long and clause not in seen_long:
+                seen_long.add(clause)
+                long_lits.extend(clause)
+                long_starts.append(len(long_lits))
+        res = (n_lits, unit_lits, bin_edges, long_starts, long_lits)
+        compact_cache[core_key] = res
+        return res
+
+    def _imp_clause_bits(self, conditions: tuple[frozenset[str], ...], roles) -> list[int] | None:
+        """Bitsets for ``self.implications``, computing unconditional implications once."""
+        if self._uncond_imp_bits is _MISSING:
+            self._uncond_imp_bits = self._clause_bits(self._uncond_implications, conditions, roles)
+        base = self._uncond_imp_bits
+        if base is None:
+            return None
+        if not self._cond_implications:
+            return base
+        extra = self._clause_bits(self._cond_implications, conditions, roles)
+        if extra is None:
+            return None
+        return base + extra if extra else base
+
+    def _clause_lits(self, theorems, conditions: tuple[frozenset[str], ...], roles) -> list[tuple[int, ...]] | None:
+        """The clauses of ``theorems`` that apply under ``conditions``, as tuples of distinct literal
+        indices; None where the ordinary evaluator is needed."""
+        clauses: list[tuple[int, ...]] = []
+        prop_idx = self.bits.prop
+        prop_get = prop_idx.get
+        roles_get = roles.get
+        width = self.width
+        min_rank = STATUS_RANK[self.min_status]
+        rank_get = STATUS_RANK.get
+        for t in theorems:
+            t_conds = t.conditions
+            if t_conds:
+                applicable = True
+                for role, cid in t_conds:
+                    r_idx = roles_get(role)
+                    if r_idx is None or cid not in conditions[r_idx]:
+                        applicable = False
+                        break
+            else:
+                applicable = True
+            if t.kind == "implication":
+                if not applicable:
+                    continue
+                if rank_get(t.status, -1) < min_rank:
+                    return None
+                raw = t.implication_clause()
+                n_raw = len(raw)
+                if n_raw == 2:
+                    p0, v0 = raw[0]
+                    p1, v1 = raw[1]
+                    i0 = prop_get(p0)
+                    i1 = prop_get(p1)
+                    if i0 is None or i1 is None:
+                        return None
+                    l0 = 2 * i0 + (not v0)
+                    l1 = 2 * i1 + (not v1)
+                    if l0 == l1:
+                        return None
+                    clauses.append((l0, l1) if l0 < l1 else (l1, l0))
+                elif n_raw == 1:
+                    p0, v0 = raw[0]
+                    i0 = prop_get(p0)
+                    if i0 is None:
+                        return None
+                    clauses.append((2 * i0 + (not v0),))
+                else:
+                    lits: list[int] = []
+                    for p, v in raw:
+                        idx = prop_get(p)
+                        if idx is None:
+                            return None
+                        lit = 2 * idx + (not v)
+                        if lit in lits:
+                            return None
+                        lits.append(lit)
+                    lits.sort()
+                    clauses.append(tuple(lits))
                 continue
-            closed = (1 << lit) | adj
-            todo = adj
-            while todo:
-                low = todo & -todo
-                todo ^= low
-                nxt = bin_adj[low.bit_length() - 1] & ~closed
-                if nxt:
-                    closed |= nxt
-                    todo |= nxt
-            bin_closure[lit] = closed
-        long_clauses = tuple(long_clauses_list)
-        # Bitmask of long clauses containing each literal: knowing `lit` satisfies them,
-        # falsifying `lit` (i.e. knowing `lit ^ 1`) wakes them.
-        lit_clauses = [0] * n_lits
-        for j, clause in enumerate(long_clauses):
-            cbit = 1 << j
-            todo = clause
-            while todo:
-                bit = todo & -todo
-                lit_clauses[bit.bit_length() - 1] |= cbit
-                todo ^= bit
-        sat_closure = [0] * n_lits
-        wake_closure = [0] * n_lits
-        for lit in range(n_lits):
-            s_mask = 0
-            w_mask = 0
-            todo = bin_closure[lit]
+            t_ok = rank_get(t.status, -1) >= min_rank
+            for clause in t.clauses:
+                if t.clause_conditions(clause) and not applicable:
+                    continue
+                if not t_ok:
+                    return None
+                n_cl = len(clause)
+                if n_cl == 2:
+                    r0, p0, v0 = clause[0]
+                    r1, p1, v1 = clause[1]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    ri1 = roles_get(r1)
+                    pi1 = prop_get(p1)
+                    if ri0 is None or pi0 is None or ri1 is None or pi1 is None:
+                        return None
+                    l0 = ri0 * width + 2 * pi0 + (not v0)
+                    l1 = ri1 * width + 2 * pi1 + (not v1)
+                    if l0 == l1:
+                        return None
+                    clauses.append((l0, l1) if l0 < l1 else (l1, l0))
+                elif n_cl == 1:
+                    r0, p0, v0 = clause[0]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    if ri0 is None or pi0 is None:
+                        return None
+                    clauses.append((ri0 * width + 2 * pi0 + (not v0),))
+                else:
+                    lits = []
+                    for role, p, v in clause:
+                        r_idx = roles_get(role)
+                        p_idx = prop_get(p)
+                        if r_idx is None or p_idx is None:
+                            return None
+                        lit = r_idx * width + 2 * p_idx + (not v)
+                        if lit in lits:
+                            return None
+                        lits.append(lit)
+                    lits.sort()
+                    clauses.append(tuple(lits))
+        return clauses
+
+    def _clause_bits(self, theorems, conditions: tuple[frozenset[str], ...], roles) -> list[tuple[int, ...]] | None:
+        return self._clause_lits(theorems, conditions, roles)
+
+    @staticmethod
+    def _lits_to_bits(lits: tuple[int, ...]) -> int:
+        bits = 0
+        for lit in lits:
+            bits |= 1 << lit
+        return bits
+
+    @staticmethod
+    def _extend_prefix(
+        clauses: list[tuple[int, ...]],
+        unit_known: int,
+        bin_adj: dict[int, int],
+        long_clauses: dict[tuple[int, ...], int],
+        unit_lits: list[int],
+        bin_edges: list[tuple[int, int]],
+        long_starts: list[int],
+        long_lits: list[int],
+    ) -> tuple | None:
+        for clause in clauses:
+            n_cl = len(clause)
+            if n_cl == 0:
+                return None
+            if n_cl == 1:
+                a = clause[0]
+                unit_known |= 1 << a
+                unit_lits.append(a)
+            elif n_cl == 2:
+                a, b = clause
+                bin_adj[a ^ 1] = bin_adj.get(a ^ 1, 0) | (1 << b)
+                bin_adj[b ^ 1] = bin_adj.get(b ^ 1, 0) | (1 << a)
+                bin_edges.append((a ^ 1, b))
+                bin_edges.append((b ^ 1, a))
+            elif clause not in long_clauses:
+                long_clauses[clause] = len(long_clauses)
+                long_lits.extend(clause)
+                long_starts.append(len(long_lits))
+        return (unit_known, bin_adj, long_clauses, unit_lits, bin_edges, long_starts, long_lits)
+
+    def _implication_prefix(self, own: Any, clauses: list[int]) -> tuple | None:
+        """The part of a program that comes from the implications' clauses alone, which every
+        program with the same ``own`` conditions shares: the unit literals, the binary clauses'
+        adjacency, the distinct long clauses in order, and the long clauses each literal occurs in
+        (the last three sparse, by literal). None where a clause is empty."""
+        hit = self._implication_prefixes.get(own, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        base_bits = self._uncond_imp_bits
+        if base_bits is not _MISSING and base_bits is not None and clauses is base_bits:
+            if self._uncond_imp_prefix is _MISSING:
+                self._uncond_imp_prefix = self._extend_prefix(
+                    base_bits, 0, {}, {}, [], [], [0], []
+                )
+            self._implication_prefixes[own] = self._uncond_imp_prefix
+            return self._uncond_imp_prefix
+        if base_bits is not _MISSING and base_bits is not None and len(clauses) >= len(base_bits):
+            if self._uncond_imp_prefix is _MISSING:
+                self._uncond_imp_prefix = self._extend_prefix(
+                    base_bits, 0, {}, {}, [], [], [0], []
+                )
+            bp = self._uncond_imp_prefix
+            if bp is None:
+                self._implication_prefixes[own] = None
+                return None
+            extra = clauses[len(base_bits):]
+            if not extra:
+                self._implication_prefixes[own] = bp
+                return bp
+            prefix = self._extend_prefix(
+                extra, bp[0], dict(bp[1]), dict(bp[2]),
+                list(bp[3]), list(bp[4]), list(bp[5]), list(bp[6]),
+            )
+            self._implication_prefixes[own] = prefix
+            return prefix
+        prefix = self._extend_prefix(clauses, 0, {}, {}, [], [], [0], [])
+        self._implication_prefixes[own] = prefix
+        return prefix
+
+    def _program_raw(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
+        """Compile only the raw little-endian closure byte buffers (no Python int unpacking)
+        when the Rust kernel is available; returns ``None`` if unavailable or inconsistent."""
+        key = (op, conditions)
+        if key in self.program_raws:
+            return self.program_raws[key]
+        try:
+            from . import _query as _q
+            _native_fc = getattr(_q, "compile_frontier_closure", None)
+        except Exception:
+            _native_fc = None
+        if _native_fc is None:
+            return None
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
+        more = None if clauses is None else self._clause_bits(self._transfers(op), conditions, roles)
+        if more is None:
+            self.program_raws[key] = None
+            return None
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            self.program_raws[key] = None
+            return None
+        _unit_known, _prefix_adj, prefix_long, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
+        n_lits = len(conditions) * self.width
+        unit_lits = list(p_unit_lits)
+        bin_edges = list(p_bin_edges)
+        long_clauses_tuples: list[tuple[int, ...]] = list(prefix_long)
+        long_starts = list(p_long_starts)
+        long_lits = list(p_long_lits)
+        seen_long: set[tuple[int, ...]] = set()
+        for clause in more:
+            n_cl = len(clause)
+            if n_cl == 0:
+                self.program_raws[key] = None
+                return None
+            if n_cl == 1:
+                unit_lits.append(clause[0])
+            elif n_cl == 2:
+                a, b = clause
+                bin_edges.append((a ^ 1, b))
+                bin_edges.append((b ^ 1, a))
+            elif clause not in prefix_long and clause not in seen_long:
+                seen_long.add(clause)
+                long_clauses_tuples.append(clause)
+                long_lits.extend(clause)
+                long_starts.append(len(long_lits))
+        raw = _native_fc(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+        to_bits = self._lits_to_bits
+        res = (n_lits, tuple(to_bits(c) for c in long_clauses_tuples), raw)
+        self.program_raws[key] = res
+        return res
+
+    def _compile(self, key: tuple, conditions: tuple[frozenset[str], ...], clauses: list[tuple[int, ...]],
+                 more: list[tuple[int, ...]], own: Any) -> tuple | None:
+        """Compile the implications' ``clauses`` (shared by every program with the same ``own``
+        conditions, and compiled once for them) followed by the operator's own clauses ``more``."""
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            self.programs[key] = None
+            return None
+        unit_known, prefix_adj, prefix_long, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
+        n_lits = len(conditions) * self.width
+        unit_lits = list(p_unit_lits)
+        bin_edges = list(p_bin_edges)
+        long_clauses_tuples: list[tuple[int, ...]] = list(prefix_long)
+        long_starts = list(p_long_starts)
+        long_lits = list(p_long_lits)
+        seen_long: set[tuple[int, ...]] = set()
+        try:
+            from . import _query as _q
+            _native_prog = getattr(_q, "FrontierProgram", None)
+            _native_fc = getattr(_q, "compile_frontier_closure", None)
+        except Exception:
+            _native_prog = None
+            _native_fc = None
+        if _native_prog is not None:
+            native_pref = self._native_prefix(prefix)
+            if native_pref is not None:
+                extra_units: list[int] = []
+                extra_bin_edges: list[tuple[int, int]] = []
+                extra_long_starts: list[int] = [0]
+                extra_long_lits: list[int] = []
+                for clause in more:
+                    n_cl = len(clause)
+                    if n_cl == 0:
+                        self.programs[key] = None
+                        return None
+                    if n_cl == 1:
+                        extra_units.append(clause[0])
+                    elif n_cl == 2:
+                        a, b = clause
+                        extra_bin_edges.append((a ^ 1, b))
+                        extra_bin_edges.append((b ^ 1, a))
+                    elif clause not in prefix_long and clause not in seen_long:
+                        seen_long.add(clause)
+                        extra_long_lits.extend(clause)
+                        extra_long_starts.append(len(extra_long_lits))
+                native = native_pref.compile(
+                    n_lits, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits
+                )
+            else:
+                for clause in more:
+                    n_cl = len(clause)
+                    if n_cl == 0:
+                        self.programs[key] = None
+                        return None
+                    if n_cl == 1:
+                        unit_lits.append(clause[0])
+                    elif n_cl == 2:
+                        a, b = clause
+                        bin_edges.append((a ^ 1, b))
+                        bin_edges.append((b ^ 1, a))
+                    elif clause not in prefix_long and clause not in seen_long:
+                        seen_long.add(clause)
+                        long_lits.extend(clause)
+                        long_starts.append(len(long_lits))
+                native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+            cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+            prog = ("native", native, cond_mask, None, n_lits)
+            self.programs[key] = prog
+            return prog
+        for clause in more:
+            n_cl = len(clause)
+            if n_cl == 0:
+                self.programs[key] = None
+                return None
+            if n_cl == 1:
+                a = clause[0]
+                unit_known |= 1 << a
+                unit_lits.append(a)
+            elif n_cl == 2:
+                a, b = clause
+                bin_edges.append((a ^ 1, b))
+                bin_edges.append((b ^ 1, a))
+            elif clause not in prefix_long and clause not in seen_long:
+                seen_long.add(clause)
+                long_clauses_tuples.append(clause)
+                long_lits.extend(clause)
+                long_starts.append(len(long_lits))
+        to_bits = self._lits_to_bits
+        long_clauses = tuple(to_bits(c) for c in long_clauses_tuples)
+        if _native_fc is not None:
+            lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b = _native_fc(
+                n_lits, unit_lits, bin_edges, long_starts, long_lits
+            )
+            from_bytes = int.from_bytes
+            unit_closed = from_bytes(uc_b, "little")
+            unit_sat = from_bytes(us_b, "little")
+            unit_wake = from_bytes(uw_b, "little")
+            bin_closure = tuple(from_bytes(bc_b[i * lit_b : (i + 1) * lit_b], "little") for i in range(n_lits))
+            if cl_b:
+                sat_closure = tuple(from_bytes(sc_b[i * cl_b : (i + 1) * cl_b], "little") for i in range(n_lits))
+                wake_closure = tuple(from_bytes(wc_b[i * cl_b : (i + 1) * cl_b], "little") for i in range(n_lits))
+            else:
+                sat_closure = (0,) * n_lits
+                wake_closure = (0,) * n_lits
+        else:
+            bin_adj: list[int] = [0] * n_lits
+            for u, v in bin_edges:
+                bin_adj[u] |= 1 << v
+            lit_clauses = [0] * n_lits
+            for j in range(len(long_clauses)):
+                cbit = 1 << j
+                for idx in range(long_starts[j], long_starts[j + 1]):
+                    lit_clauses[long_lits[idx]] |= cbit
+            bin_closure_l = [1 << lit for lit in range(n_lits)]
+            sat_closure_l = [0] * n_lits
+            wake_closure_l = [0] * n_lits
+            for lit in range(n_lits):
+                s_mask = lit_clauses[lit]
+                w_mask = lit_clauses[lit ^ 1]
+                adj = bin_adj[lit]
+                if adj:
+                    closed = (1 << lit) | adj
+                    todo = adj
+                    while todo:
+                        low = todo & -todo
+                        idx = low.bit_length() - 1
+                        if idx < lit:
+                            done = bin_closure_l[idx]
+                            closed |= done
+                            todo &= ~done
+                            s_mask |= sat_closure_l[idx]
+                            w_mask |= wake_closure_l[idx]
+                            continue
+                        todo ^= low
+                        s_mask |= lit_clauses[idx]
+                        w_mask |= lit_clauses[idx ^ 1]
+                        nxt = bin_adj[idx] & ~closed
+                        if nxt:
+                            closed |= nxt
+                            todo |= nxt
+                    bin_closure_l[lit] = closed
+                sat_closure_l[lit] = s_mask
+                wake_closure_l[lit] = w_mask
+            unit_closed = unit_known
+            unit_sat = 0
+            unit_wake = 0
+            todo = unit_known
             while todo:
                 low = todo & -todo
                 idx = low.bit_length() - 1
-                s_mask |= lit_clauses[idx]
-                w_mask |= lit_clauses[idx ^ 1]
+                unit_closed |= bin_closure_l[idx]
+                unit_sat |= sat_closure_l[idx]
+                unit_wake |= wake_closure_l[idx]
                 todo ^= low
-            sat_closure[lit] = s_mask
-            wake_closure[lit] = w_mask
-        unit_closed = unit_known
-        unit_sat = 0
-        unit_wake = 0
-        todo = unit_known
-        while todo:
-            low = todo & -todo
-            idx = low.bit_length() - 1
-            unit_closed |= bin_closure[idx]
-            unit_sat |= sat_closure[idx]
-            unit_wake |= wake_closure[idx]
-            todo ^= low
+            bin_closure = tuple(bin_closure_l)
+            sat_closure = tuple(sat_closure_l)
+            wake_closure = tuple(wake_closure_l)
         positives = ((1 << n_lits) - 1) // 3
         pos_shifted = positives << 1
         cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
         prog = (
             unit_closed, unit_sat, unit_wake,
-            tuple(bin_closure), tuple(sat_closure), tuple(wake_closure),
+            bin_closure, sat_closure, wake_closure,
             long_clauses, positives, pos_shifted, cond_mask,
             {},  # (role_idx, arg_bits) -> (closed_known, sat_mask, wake_mask)
         )
@@ -550,6 +1255,20 @@ class _CandidateEvaluator:
         program = self._program(op, (conditions,) + arg_conditions)
         if program is None:
             return None
+        if program[0] == "native":
+            _, native, cond_mask, _, _ = program
+            w = self.width
+            wb = (w + 7) // 8 or 1
+            if len(args) == 2:
+                arg_bytes = [in0[0].to_bytes(wb, "little"), in1[0].to_bytes(wb, "little")]
+            elif len(args) == 1:
+                arg_bytes = [in0[0].to_bytes(wb, "little")]
+            else:
+                arg_bytes = [x[0].to_bytes(wb, "little") for x in inputs]
+            out_bytes = native.apply(w, arg_bytes)
+            if out_bytes is None:
+                return None
+            return (int.from_bytes(out_bytes, "little") & self.mask) | cond_mask
         (
             unit_closed, unit_sat, unit_wake,
             bin_closure, sat_closure, wake_closure,
@@ -844,8 +1563,15 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     #: `has_bit[j]` for every bit `j` present in `kept_bits_by_slot[i]`. Both refinement checks
     #: (`admissible`) and subsumption scans (`add`) reduce to C-speed bitwise ops on Python ints.
     total_bits = 2 * len(bits.prop) + len(bits.cond)
+    nbytes = max(1, (total_bits + 7) // 8)
+    try:
+        from . import _query as _q
+        _native_cls = getattr(_q, "BitsetFrontier", None)
+    except ImportError:
+        _native_cls = None
+    native_frontier = _native_cls(total_bits) if _native_cls is not None else None
     kept_bits_by_slot: list[int] = []
-    has_bit: list[int] = [0] * total_bits
+    has_bit: list[int] = [] if native_frontier is not None else [0] * total_bits
     alive = 0
     all_seen_bits = 0
     retired: list[Node] = []  # kept for a while, then dominated by a later (larger) construction
@@ -856,6 +1582,11 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
         nonlocal dominated
         if b in kept:
             return False
+        if native_frontier is not None:
+            if not native_frontier.admissible(b.to_bytes(nbytes, "little")):
+                dominated += 1
+                return False
+            return True
         # b & ~k == 0 for some known k: refined by a known space
         if b:
             if b & ~all_seen_bits:
@@ -877,6 +1608,14 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     def add(n: Node) -> None:
         nonlocal dominated, all_seen_bits, alive
         nb = n.bits
+        if native_frontier is not None:
+            _, retired_slots = native_frontier.add(nb.to_bytes(nbytes, "little"))
+            for slot in retired_slots:
+                retired.append(kept.pop(kept_bits_by_slot[slot]))
+                dominated += 1
+            kept_bits_by_slot.append(nb)
+            kept[nb] = n
+            return
         sub = alive
         rem = all_seen_bits & ~nb
         while rem and sub:
@@ -908,12 +1647,19 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
             has_bit[low.bit_length() - 1] |= sbit
             rem ^= low
 
-    level0 = []
-    for sid, sp in c.spaces.items():
+    from .content import prefetch_space_rows
+
+    valid_sids = []
+    for sid in c.spaces:
         try:
             validate_recipe(c, sid, axioms)
         except ConditionalRecipe:
             continue
+        valid_sids.append(sid)
+    if not axioms:
+        prefetch_space_rows(c, valid_sids)
+    level0 = []
+    for sid in valid_sids:
         row = space_row(c, sid, axioms)
         if row.contradictions:
             contradictions += [f"{sid}: {m}" for m in row.contradictions]
@@ -922,7 +1668,7 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     for n in sorted(level0, key=lambda n: n.text):
         if admissible(n.bits):
             add(n)
-    ops = sorted((o for o in c.operators.values() if not o.stub and o.arity in (1, 2)), key=lambda o: o.id)
+    ops = sorted((o for o in c.operators.values() if not o.stub and o.arity in (1, 2)), key=lambda o: o.id) if max_depth > 0 else []
     sym = {o.id: o.arity == 2 and symmetric_operator(c, o.id, axioms) for o in ops}
     evaluations = 0
     levels = 0
@@ -1035,6 +1781,10 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
     best: dict[tuple[int, int], Node] = {}
     prop_shifts: list[tuple[int, int, int]] | None = None
     cached_map: dict[str, int] | None = None
+    pmap_cache: tuple[dict[str, int], list[int | None], dict[str, int]] | None = None
+    p_to_out = {p: i for i, p in enumerate(props)}
+    n_props = len(props)
+    min_rank = STATUS_RANK.get(min_status)
     for n in nodes:
         if n._row is None and n._bits_prop is not None:
             if n._bits_prop is not cached_map:
@@ -1052,14 +1802,47 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
                     pos |= out_bit
                     neg |= out_bit
         else:
-            pos = neg = 0
-            for i, p in enumerate(props):
-                d = n.row.derivations.get(p)
-                if d is not None and _good(d.status, min_status):
-                    if d.value:
-                        pos |= 1 << i
-                    else:
-                        neg |= 1 << i
+            row = n.row
+            state = row.__dict__
+            if "derivations" not in state and "_native" in state and min_rank is not None:
+                given, result, prop_index, _ = state["_native"]
+                if not hasattr(result, "frontier_pos_neg"):
+                    pos = neg = 0
+                    for i, p in enumerate(props):
+                        d = row.derivations.get(p)
+                        if d is not None and _good(d.status, min_status):
+                            if d.value:
+                                pos |= 1 << i
+                            else:
+                                neg |= 1 << i
+                else:
+                    if pmap_cache is None or pmap_cache[0] is not prop_index:
+                        inv = [None] * len(prop_index)
+                        for p, ti in prop_index.items():
+                            oi = p_to_out.get(p)
+                            if oi is not None:
+                                inv[ti] = oi
+                        pmap_cache = (prop_index, inv, p_to_out)
+                    _, inv, _ = pmap_cache
+                    pb, nb = result.frontier_pos_neg(inv, n_props, min_rank)
+                    pos = int.from_bytes(pb, "little")
+                    neg = int.from_bytes(nb, "little")
+                    if given:
+                        for p, d in given.items():
+                            if p not in prop_index and (oi := p_to_out.get(p)) is not None and _good(d.status, min_status):
+                                if d.value:
+                                    pos |= 1 << oi
+                                else:
+                                    neg |= 1 << oi
+            else:
+                pos = neg = 0
+                for i, p in enumerate(props):
+                    d = row.derivations.get(p)
+                    if d is not None and _good(d.status, min_status):
+                        if d.value:
+                            pos |= 1 << i
+                        else:
+                            neg |= 1 << i
         k = (pos, neg)
         if k not in best or (n.size, n.text) < (best[k].size, best[k].text):
             best[k] = n
@@ -1444,7 +2227,7 @@ def _annotate_problems(c: Content, an: Analysis, theory: Theory) -> None:
                 r = rows[sid]
                 others = [(p, b) for p, b in cmb.literals if p != q]
                 ms = an.options.min_status
-                if all((d := r.derivations.get(p)) is not None and d.value == b and _good(d.status, ms)
+                if all((k := r.known(p)) is not None and k[0] == b and _good(k[1], ms)
                        for p, b in others):
                     cmb.problems.append({"cell": f"{sid}/{q}", "problem": v.problem})
 
@@ -1475,11 +2258,11 @@ def _annotate_sources(c: Content, an: Analysis, src: Sources) -> None:
         r = our_row(sid)
         out = []
         for p, v in lits:
-            d = r.derivations.get(p)
-            if d is None or not _good(d.status, an.options.min_status):
+            k = r.known(p)
+            if k is None or not _good(k[1], an.options.min_status):
                 out.append(f"{p}: unknown here")
-            elif d.value != v:
-                out.append(f"{p}: we say {'true' if d.value else 'false'}")
+            elif k[0] != v:
+                out.append(f"{p}: we say {'true' if k[0] else 'false'}")
         return out
 
     for cmb in an.combinations:

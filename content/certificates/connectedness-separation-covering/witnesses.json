@@ -1,7 +1,5 @@
 {
   "format": "topology-by-example.sparse-witnesses.v1",
-  "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
   "witnesses": [
     {
       "pattern": "000000000000000000000000000000",
@@ -1676,6 +1674,10 @@
       "recipe": "sum(stationary-graph-double-quotient, sum(one-point-compactification(mad-psi-space), balogh-dowker))"
     },
     {
+      "pattern": "111111111000000000011001000000",
+      "recipe": "sum(scattered-rank-double-quotient, balogh-dowker)"
+    },
+    {
       "pattern": "111110000000000000011101000000",
       "recipe": "sum(irregular-lattice, solomon-scattered)"
     },
@@ -1690,6 +1692,10 @@
     {
       "pattern": "111111110000000000011101000000",
       "recipe": "sum(stationary-graph-single-quotient, sum(one-point-compactification(mad-psi-space), balogh-dowker))"
+    },
+    {
+      "pattern": "111111111000000000011101000000",
+      "recipe": "sum(scattered-rank-single-quotient, balogh-dowker)"
     },
     {
       "pattern": "111111100000000000011111000000",
@@ -3500,6 +3506,14 @@
       "recipe": "sum(stationary-graph-double-quotient, one-point-compactification(mad-psi-space))"
     },
     {
+      "pattern": "111111111000000000011001000100",
+      "recipe": "sum(scattered-rank-double-quotient, omega-one)"
+    },
+    {
+      "pattern": "111111111100000000011001000100",
+      "recipe": "scattered-rank-double-quotient"
+    },
+    {
       "pattern": "111110000000000000011101000100",
       "recipe": "irregular-lattice"
     },
@@ -3514,6 +3528,14 @@
     {
       "pattern": "111111110000000000011101000100",
       "recipe": "sum(stationary-graph-single-quotient, one-point-compactification(mad-psi-space))"
+    },
+    {
+      "pattern": "111111111000000000011101000100",
+      "recipe": "sum(scattered-rank-single-quotient, omega-one)"
+    },
+    {
+      "pattern": "111111111100000000011101000100",
+      "recipe": "scattered-rank-single-quotient"
     },
     {
       "pattern": "111111100000000000011111000100",
@@ -4588,6 +4610,10 @@
       "recipe": "bernstein-connected-set"
     },
     {
+      "pattern": "111111111110000010010000010101",
+      "recipe": "cantor-tree-biconnected-set"
+    },
+    {
       "pattern": "111111111110000011010000010101",
       "recipe": "knaster-kuratowski-fan"
     },
@@ -4630,6 +4656,10 @@
     {
       "pattern": "111111111110000000010000011101",
       "recipe": "product(complete-erdos-dispersion-space, pseudo-arc)"
+    },
+    {
+      "pattern": "111111111110000010010000011101",
+      "recipe": "cantor-tree-metric-amalgam"
     },
     {
       "pattern": "111111111110000011010000011101",

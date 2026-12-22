@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7979
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactSequenceIntersections.op7979"
+points: 10
+notes: >-
+  Every compact subspace is sequentially compact, by passing to the separable
+  closure of each sequence. Sequential discreteness excludes injective
+  convergent sequences and implies T1, so compact subsets are finite and closed.

@@ -6,10 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Baire.Lemmas
+import TopologyByExample.Theorems.ConnectednessExtremes
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Six ZFC locally connected Lipham spaces
@@ -98,9 +96,9 @@ instance instTopologicalSpace : TopologicalSpace CompactUniformUltrafilterOmegaO
     by_cases hemp : U₁ ∩ U₂ = ∅
     · exact Or.inl hemp
     · rcases h₁ with rfl | ⟨hu₁, hf₁⟩
-      · simp at hemp
+      · simp only [empty_subset, inf_of_le_left, not_true_eq_false] at hemp
       · rcases h₂ with rfl | ⟨hu₂, hf₂⟩
-        · simp at hemp
+        · simp only [empty_subset, inf_of_le_right, not_true_eq_false] at hemp
         · refine Or.inr ⟨Filter.inter_mem hu₁ hu₂, fun hinf ↦ ?_⟩
           rw [preimage_inter, compl_inter]
           exact (hf₁ hinf.1).union (hf₂ hinf.2)
@@ -127,7 +125,7 @@ instance t1Space : T1Space CompactUniformUltrafilterOmegaOne := by
       fun h ↦ (h rfl).elim⟩
   | core p =>
     have hpre : core ⁻¹' ({core p}ᶜ : Set CompactUniformUltrafilterOmegaOne) = {p}ᶜ := by
-      ext q; simp
+      ext q; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, core.injEq]
     exact Or.inr ⟨hpre ▸ UniformUltrafilterOmegaOne.mem_ultra_of_countable_compl
       (by rw [compl_compl]; exact countable_singleton p),
       fun _ ↦ by rw [hpre, compl_compl]; exact finite_singleton p⟩
@@ -324,9 +322,9 @@ instance instTopologicalSpace : TopologicalSpace LindelofUniformUltrafilterOmega
     by_cases hemp : U₁ ∩ U₂ = ∅
     · exact Or.inl hemp
     · rcases h₁ with rfl | ⟨hu₁, hc₁⟩
-      · simp at hemp
+      · simp only [empty_subset, inf_of_le_left, not_true_eq_false] at hemp
       · rcases h₂ with rfl | ⟨hu₂, hc₂⟩
-        · simp at hemp
+        · simp only [empty_subset, inf_of_le_right, not_true_eq_false] at hemp
         · refine Or.inr ⟨Filter.inter_mem hu₁ hu₂, fun hinf ↦ ?_⟩
           rw [preimage_inter, compl_inter]
           exact (hc₁ hinf.1).union (hc₂ hinf.2)
@@ -353,7 +351,7 @@ instance t1Space : T1Space LindelofUniformUltrafilterOmegaOne := by
       fun h ↦ (h rfl).elim⟩
   | core p =>
     have hpre : core ⁻¹' ({core p}ᶜ : Set LindelofUniformUltrafilterOmegaOne) = {p}ᶜ := by
-      ext q; simp
+      ext q; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, core.injEq]
     exact Or.inr ⟨hpre ▸ UniformUltrafilterOmegaOne.mem_ultra_of_countable_compl
       (by rw [compl_compl]; exact countable_singleton p),
       fun _ ↦ by rw [hpre, compl_compl]; exact countable_singleton p⟩
@@ -602,9 +600,9 @@ instance instTopologicalSpace : TopologicalSpace SigmaCompactUniformUltrafilterO
     by_cases hemp : U₁ ∩ U₂ = ∅
     · exact Or.inl hemp
     · rcases h₁ with rfl | ⟨hu₁, hf₁⟩
-      · simp at hemp
+      · simp only [empty_subset, inf_of_le_left, not_true_eq_false] at hemp
       · rcases h₂ with rfl | ⟨hu₂, hf₂⟩
-        · simp at hemp
+        · simp only [empty_subset, inf_of_le_right, not_true_eq_false] at hemp
         · refine Or.inr ⟨Filter.inter_mem hu₁ hu₂, fun k hk ↦ ?_⟩
           have hsub : {α : OmegaOne | core (α, k) ∉ U₁ ∩ U₂} ⊆
               {α : OmegaOne | core (α, k) ∉ U₁} ∪ {α : OmegaOne | core (α, k) ∉ U₂} :=
@@ -635,11 +633,13 @@ instance t1Space : T1Space SigmaCompactUniformUltrafilterOmegaOne := by
   | tip m =>
     refine Or.inr ⟨Filter.mem_of_superset Filter.univ_mem (fun _ _ h ↦ by cases h),
       fun k _ ↦ by
-        have : {α : OmegaOne | core (α, k) ∉ ({tip m}ᶜ : Set _)} = ∅ := by ext α; simp
+        have : {α : OmegaOne | core (α, k) ∉ ({tip m}ᶜ : Set _)} = ∅ := by ext α; simp only [
+            mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true, not_true_eq_false,
+            ofPred_false, mem_empty_iff_false]
         rw [this]; exact finite_empty⟩
   | core p =>
     have hpre : core ⁻¹' ({core p}ᶜ : Set SigmaCompactUniformUltrafilterOmegaOne) = {p}ᶜ := by
-      ext q; simp
+      ext q; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, core.injEq]
     refine Or.inr ⟨hpre ▸ UniformUltrafilterOmegaOne.mem_ultra_of_countable_compl
       (by rw [compl_compl]; exact countable_singleton p), fun k _ ↦ ?_⟩
     exact (finite_singleton p.1).subset fun α hα ↦ by
@@ -929,9 +929,10 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace SigmaCompactUniformUltrafilter
       have hpre_sub : h.symm '' K ⊆ range core := by
         rintro _ ⟨x, hxK, rfl⟩
         obtain ⟨y, hy, rfl⟩ := hKsub hxK
-        simpa using hy
+        simpa only [Homeomorph.symm_apply_apply, mem_range] using hy
       have hpre_fin := hcomp_core_fin _ hpre_comp hpre_sub
-      have heq : K = h '' (h.symm '' K) := by ext x; simp
+      have heq : K = h '' (h.symm '' K) := by ext x; simp only [mem_image,
+          exists_exists_and_eq_and, Homeomorph.apply_symm_apply, exists_eq_right]
       rw [heq]; exact hpre_fin.image h
     have hgood_fin : {α : OmegaOne | core (α, 0) ∈ h '' range core}.Finite := by
       have hinj : Function.Injective (fun α : OmegaOne ↦ core (α, 0)) :=
@@ -971,9 +972,9 @@ instance instTopologicalSpace : TopologicalSpace NonHomogeneousUniformUltrafilte
     by_cases hemp : U₁ ∩ U₂ = ∅
     · exact Or.inl hemp
     · rcases h₁ with rfl | ⟨hu₁, hf₁⟩
-      · simp at hemp
+      · simp only [empty_subset, inf_of_le_left, not_true_eq_false] at hemp
       · rcases h₂ with rfl | ⟨hu₂, hf₂⟩
-        · simp at hemp
+        · simp only [empty_subset, inf_of_le_right, not_true_eq_false] at hemp
         · refine Or.inr ⟨Filter.inter_mem hu₁ hu₂, fun hinf ↦ ?_⟩
           have hsub : {α : OmegaOne | core (α, 0) ∉ U₁ ∩ U₂} ⊆
               {α : OmegaOne | core (α, 0) ∉ U₁} ∪ {α : OmegaOne | core (α, 0) ∉ U₂} :=
@@ -1006,7 +1007,7 @@ instance t1Space : T1Space NonHomogeneousUniformUltrafilterOmegaOne := by
       fun h ↦ (h rfl).elim⟩
   | core p =>
     have hpre : core ⁻¹' ({core p}ᶜ : Set NonHomogeneousUniformUltrafilterOmegaOne) = {p}ᶜ := by
-      ext q; simp
+      ext q; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, core.injEq]
     refine Or.inr ⟨hpre ▸ UniformUltrafilterOmegaOne.mem_ultra_of_countable_compl
       (by rw [compl_compl]; exact countable_singleton p), fun _ ↦ ?_⟩
     exact (finite_singleton p.1).subset fun α hα ↦ by
@@ -1230,9 +1231,10 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace NonHomogeneousUniformUltrafilt
       have hpre_sub : h.symm '' K ⊆ range core := by
         rintro _ ⟨x, hxK, rfl⟩
         obtain ⟨y, hy, rfl⟩ := hKsub hxK
-        simpa using hy
+        simpa only [Homeomorph.symm_apply_apply, mem_range] using hy
       have hpre_fin := hcomp_core_fin _ hpre_comp hpre_sub
-      have heq : K = h '' (h.symm '' K) := by ext x; simp
+      have heq : K = h '' (h.symm '' K) := by ext x; simp only [mem_image,
+          exists_exists_and_eq_and, Homeomorph.apply_symm_apply, exists_eq_right]
       rw [heq]; exact hpre_fin.image h
     have hgood_fin : {α : OmegaOne | core (α, 0) ∈ h '' range core}.Finite := by
       have hinj : Function.Injective (fun α : OmegaOne ↦ core (α, 0)) :=
@@ -1268,9 +1270,9 @@ instance instTopologicalSpace : TopologicalSpace UltrafilterBaireExtension where
     by_cases hemp : U₁ ∩ U₂ = ∅
     · exact Or.inl hemp
     · rcases h₁ with rfl | ⟨hu₁, hs₁⟩
-      · simp at hemp
+      · simp only [empty_subset, inf_of_le_left, not_true_eq_false] at hemp
       · rcases h₂ with rfl | ⟨hu₂, hs₂⟩
-        · simp at hemp
+        · simp only [empty_subset, inf_of_le_right, not_true_eq_false] at hemp
         · exact Or.inr ⟨Filter.inter_mem hu₁ hu₂, hs₁.inter hs₂⟩
   isOpen_sUnion S hS := by
     by_cases hemp : ⋃₀ S = ∅
@@ -1293,12 +1295,14 @@ instance t1Space : T1Space UltrafilterBaireExtension := by
   refine ⟨fun x ↦ isOpen_compl_iff.mp ?_⟩
   cases x with
   | nat m =>
-    have hnat : nat ⁻¹' ({nat m}ᶜ : Set UltrafilterBaireExtension) = {m}ᶜ := by ext n; simp
+    have hnat : nat ⁻¹' ({nat m}ᶜ : Set UltrafilterBaireExtension) = {m}ᶜ := by ext n; simp only [
+        preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, nat.injEq]
     have hseq : seq ⁻¹' ({nat m}ᶜ : Set UltrafilterBaireExtension) = Set.univ := by ext f; simp
     exact Or.inr ⟨hnat ▸ hyperfilter_le_cofinite (mem_cofinite.mpr (by simp)), hseq ▸ isOpen_univ⟩
   | seq f₀ =>
     have hnat : nat ⁻¹' ({seq f₀}ᶜ : Set UltrafilterBaireExtension) = Set.univ := by ext n; simp
-    have hseq : seq ⁻¹' ({seq f₀}ᶜ : Set UltrafilterBaireExtension) = {f₀}ᶜ := by ext f; simp
+    have hseq : seq ⁻¹' ({seq f₀}ᶜ : Set UltrafilterBaireExtension) = {f₀}ᶜ := by ext f; simp only [
+        preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, seq.injEq]
     exact Or.inr ⟨hnat ▸ Filter.univ_mem, hseq ▸ isClosed_singleton.isOpen_compl⟩
 
 instance preirreducibleSpace : PreirreducibleSpace UltrafilterBaireExtension := by
@@ -1331,7 +1335,9 @@ theorem biconnectedSpace : BiconnectedSpace UltrafilterBaireExtension := by
       let V : Set UltrafilterBaireExtension := {nat n}ᶜ
       have hUo : IsOpen U := Or.inr ⟨Filter.mem_of_superset hA fun k hk ↦ Or.inr ⟨k, hk, rfl⟩,
         by
-          have : seq ⁻¹' U = ∅ := by ext f; simp [U]
+          have : seq ⁻¹' U = ∅ := by ext f; simp only [preimage_compl, mem_preimage,
+              mem_insert_iff, reduceCtorEq, mem_image, mem_compl_iff, and_false, exists_const,
+              or_self, mem_empty_iff_false, U]
           rw [this]; exact isOpen_empty⟩
       have hVo : IsOpen V := isClosed_singleton.isOpen_compl
       have hcov : P ⊆ U ∪ V := fun u _ ↦ by
@@ -1362,11 +1368,15 @@ theorem biconnectedSpace : BiconnectedSpace UltrafilterBaireExtension := by
           let V : Set UltrafilterBaireExtension := nat '' (nat ⁻¹' Pᶜ) ∪ seq '' Wᶜ
           have hUo : IsOpen U := Or.inr ⟨Filter.mem_of_superset hA fun m hm ↦ Or.inl ⟨m, hm, rfl⟩,
             by
-              have : seq ⁻¹' U = W := by ext h; simp [U]
+              have : seq ⁻¹' U = W := by ext h; simp only [preimage_compl, preimage_union,
+                  mem_union, mem_preimage, mem_image, mem_compl_iff, reduceCtorEq, and_false,
+                  exists_const, seq.injEq, exists_eq_right, false_or, U]
               rw [this]; exact hWo⟩
           have hVo : IsOpen V := Or.inr ⟨Filter.mem_of_superset hA fun m hm ↦ Or.inl ⟨m, hm, rfl⟩,
             by
-              have : seq ⁻¹' V = Wᶜ := by ext h; simp [V]
+              have : seq ⁻¹' V = Wᶜ := by ext h; simp only [preimage_compl, preimage_union,
+                  mem_union, mem_preimage, mem_image, mem_compl_iff, reduceCtorEq, and_false,
+                  exists_const, seq.injEq, exists_eq_right, false_or, V]
               rw [this]; exact hWco⟩
           have hcov : P ⊆ U ∪ V := fun u huP ↦ by
             cases u with
@@ -1395,10 +1405,13 @@ theorem not_hasDispersionPoint : ¬HasDispersionPoint UltrafilterBaireExtension 
   have hne : nat ⁻¹' ({p}ᶜ : Set UltrafilterBaireExtension) ∈ (hyperfilter ℕ : Filter ℕ) := by
     cases p with
     | nat q =>
-      have : nat ⁻¹' ({nat q}ᶜ : Set UltrafilterBaireExtension) = {q}ᶜ := by ext n; simp
+      have : nat ⁻¹' ({nat q}ᶜ : Set UltrafilterBaireExtension) = {q}ᶜ := by ext n; simp only [
+          preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, nat.injEq]
       rw [this]; exact hyperfilter_le_cofinite (mem_cofinite.mpr (by simp))
     | seq f =>
-      have : nat ⁻¹' ({seq f}ᶜ : Set UltrafilterBaireExtension) = Set.univ := by ext n; simp
+      have : nat ⁻¹' ({seq f}ᶜ : Set UltrafilterBaireExtension) = Set.univ := by ext n; simp only [
+          preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff, reduceCtorEq,
+          not_false_eq_true, mem_univ]
       rw [this]; exact Filter.univ_mem
   have hApc : IsPreconnected A := by
     intro U V hUo hVo _ ⟨_, _, hxU⟩ ⟨_, _, hyV⟩
@@ -1456,12 +1469,15 @@ theorem not_sigmaCompactSpace : ¬SigmaCompactSpace UltrafilterBaireExtension :=
     rw [← isOpen_compl_iff]
     have hpre : (range seq)ᶜ = range nat := by
       ext x; cases x with
-      | nat n => simp
-      | seq f => simp
+      | nat n => simp only [mem_compl_iff, mem_range, reduceCtorEq, exists_const,
+          not_false_eq_true, nat.injEq, exists_eq]
+      | seq f => simp only [mem_compl_iff, mem_range, seq.injEq, exists_eq, not_true_eq_false,
+          reduceCtorEq, exists_const]
     rw [hpre]
     exact Or.inr ⟨Filter.mem_of_superset Filter.univ_mem fun n _ ↦ ⟨n, rfl⟩,
       by
-        have : seq ⁻¹' range nat = ∅ := by ext f; simp
+        have : seq ⁻¹' range nat = ∅ := by ext f; simp only [mem_preimage, mem_range, reduceCtorEq,
+            exists_const, mem_empty_iff_false]
         rw [this]; exact isOpen_empty⟩
   have hseq_comp : ∀ K : Set UltrafilterBaireExtension, IsCompact K → IsCompact (seq ⁻¹' K) := by
     intro K hK
@@ -1470,7 +1486,9 @@ theorem not_sigmaCompactSpace : ¬SigmaCompactSpace UltrafilterBaireExtension :=
     let W : ι → Set UltrafilterBaireExtension := fun i ↦ range nat ∪ seq '' V i
     have hWo : ∀ i, IsOpen (W i) := fun i ↦ Or.inr ⟨Filter.mem_of_superset Filter.univ_mem
       fun n _ ↦ Or.inl ⟨n, rfl⟩, by
-        have : seq ⁻¹' W i = V i := by ext f; simp [W]
+        have : seq ⁻¹' W i = V i := by ext f; simp only [preimage_union, mem_union, mem_preimage,
+            mem_range, reduceCtorEq, exists_const, mem_image, seq.injEq, exists_eq_right, false_or,
+            W]
         rw [this]; exact hVo i⟩
     have hWcov : K ∩ range seq ⊆ ⋃ i, W i := by
       rintro _ ⟨hxK, ⟨f, rfl⟩⟩
@@ -1506,7 +1524,8 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace UltrafilterBaireExtension := b
   obtain ⟨h, hh⟩ := hhom.out (nat 0) (seq fun _ ↦ 0)
   have hrco : IsOpen (range nat) := Or.inr ⟨Filter.mem_of_superset Filter.univ_mem
     fun n _ ↦ ⟨n, rfl⟩, by
-      have : seq ⁻¹' range nat = ∅ := by ext f; simp
+      have : seq ⁻¹' range nat = ∅ := by ext f; simp only [mem_preimage, mem_range, reduceCtorEq,
+          exists_const, mem_empty_iff_false]
       rw [this]; exact isOpen_empty⟩
   have hVo : IsOpen (h '' range nat) := h.isOpenMap _ hrco
   have h0V : seq (fun _ ↦ 0) ∈ h '' range nat := ⟨nat 0, ⟨0, rfl⟩, hh⟩
@@ -1528,7 +1547,7 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace UltrafilterBaireExtension := b
       cases hc1 : c₁ k <;> cases hc2 : c₂ k <;> simp [hc1, hc2] at hval ⊢
     have hemb_mem : ∀ c, emb c ∈ seq ⁻¹' (h '' range nat) := fun c ↦ hsub fun i hi ↦ by
       have hilt : i < N := Nat.lt_succ_of_le (Finset.le_sup (f := id) hi)
-      simpa [emb, hilt] using (hu i hi).2
+      simpa only [hilt, ↓reduceIte, emb] using (hu i hi).2
     have hcntB : Countable (ℕ → Bool) := by
       have : Countable (seq ⁻¹' (h '' range nat) : Set _) := hseq_cnt.to_subtype
       exact Function.Injective.countable
@@ -1608,9 +1627,9 @@ instance instTopologicalSpace : TopologicalSpace UltrafilterHalfCompactExtension
     by_cases hemp : U₁ ∩ U₂ = ∅
     · exact Or.inl hemp
     · rcases h₁ with rfl | ⟨hu₁, hf₁⟩
-      · simp at hemp
+      · simp only [empty_subset, inf_of_le_left, not_true_eq_false] at hemp
       · rcases h₂ with rfl | ⟨hu₂, hf₂⟩
-        · simp at hemp
+        · simp only [empty_subset, inf_of_le_right, not_true_eq_false] at hemp
         · refine Or.inr ⟨Filter.inter_mem hu₁ hu₂, fun hinf ↦ ?_⟩
           have hsub : A \ nat ⁻¹' (U₁ ∩ U₂) ⊆ (A \ nat ⁻¹' U₁) ∪ (A \ nat ⁻¹' U₂) := by
             intro n ⟨hnA, hn⟩
@@ -1651,7 +1670,8 @@ instance t1Space : T1Space UltrafilterHalfCompactExtension := by
   | nat m =>
     have hpre : nat ⁻¹' ({nat m}ᶜ : Set UltrafilterHalfCompactExtension) = {m}ᶜ := by ext n; simp
     refine Or.inr ⟨hpre ▸ hyperfilter_le_cofinite (mem_cofinite.mpr (by simp)), fun _ ↦ ?_⟩
-    exact (finite_singleton m).subset fun n ⟨_, hn⟩ ↦ by simpa [hpre] using hn
+    exact (finite_singleton m).subset fun n ⟨_, hn⟩ ↦ by simpa only [mem_singleton_iff, hpre,
+        mem_compl_iff, Decidable.not_not] using hn
 
 instance preirreducibleSpace : PreirreducibleSpace UltrafilterHalfCompactExtension := by
   refine ⟨fun U V hUo hVo ⟨_, _, hxU⟩ ⟨_, _, hyV⟩ ↦ ?_⟩
@@ -1850,9 +1870,10 @@ theorem not_homogeneousSpace : ¬HomogeneousSpace UltrafilterHalfCompactExtensio
       have hpre_sub : h.symm '' K ⊆ range nat := by
         rintro _ ⟨x, hxK, rfl⟩
         obtain ⟨y, hy, rfl⟩ := hKsub hxK
-        simpa using hy
+        simpa only [Homeomorph.symm_apply_apply, mem_range] using hy
       have hpre_fin := hcomp_nat_fin _ hpre_comp hpre_sub
-      have heq : K = h '' (h.symm '' K) := by ext x; simp
+      have heq : K = h '' (h.symm '' K) := by ext x; simp only [mem_image,
+          exists_exists_and_eq_and, Homeomorph.apply_symm_apply, exists_eq_right]
       rw [heq]; exact hpre_fin.image h
     have hgood_fin : (A ∩ nat ⁻¹' (h '' range nat)).Finite :=
       (hKfin.preimage nat_injective.injOn).subset fun n hn ↦ Or.inr ⟨n, hn, rfl⟩

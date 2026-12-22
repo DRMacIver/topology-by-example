@@ -1,0 +1,28 @@
+{
+  "marker": "closed-infinite-broom",
+  "changes": {
+    "alpha-3": "open-extension(countable-bouquet-of-circles)",
+    "baire": "rationals-open-extension",
+    "cardinality-at-most-2-to-c": "open-extension(product(closed-extension-discrete-supercontinuum,unit-interval))",
+    "coherent": "open-extension(circle-two-origins)",
+    "collectionwise-hausdorff": "product(four-point-y-poset,unit-interval)",
+    "contains-beta-nat": "open-extension(product(stone-cech-naturals,unit-interval))",
+    "countable-dimensional": "open-extension(arcless-pol-compactum)",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "product(punctured-open-interval-open-extension,descending-comb)",
+    "cozero-complemented": "long-circle",
+    "density-at-most-c": "open-extension(countable-power(cantor-set-plus-discrete-power-set-reals))",
+    "finite-dimensional": "cube-bouquet",
+    "finite-fundamental-group": "circle",
+    "finitely-generated-homology": "product(discrete-naturals,real-line)",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "k2-space": "open-extension(product(appert-space,unit-interval))",
+    "markov-menger": "long-line",
+    "open-path-components": "closed-topologists-sine-curve",
+    "t-d": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "manifold-product-simple-t-two",
+    "weakly-locally-compact": "countable-metric-hedgehog",
+    "well-filtered": "product(closed-ray-bounded-rationals,unit-interval)"
+  }
+}

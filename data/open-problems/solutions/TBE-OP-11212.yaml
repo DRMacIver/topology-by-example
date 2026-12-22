@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11212
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.HighArcs.op11212"
+points: 10
+notes: >-
+  Append a countable finite-support tail to a product of real lines. A nonempty
+  open set is product-open in the subspace and contains all points with a
+  nonzero tail coordinate sufficiently far out. Any two such sets meet, and
+  interpolation with a bump in a fresh coordinate joins any two of their points
+  by an embedded arc. The zero-tail stage retains a copy of the ultrafilter
+  space on the naturals via evaluation on continuous real-valued functions.
+  Hyperconnectedness implies extremal disconnectedness.

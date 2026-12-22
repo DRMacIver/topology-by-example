@@ -5,18 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.Algebra.InfiniteSum.Module
-public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.SplittingNumber
+import Mathlib.Tactic.Linter.HaveILetI
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Fedorchuk (1977) compacta under `𝔰 = ℵ₁ ∧ 2^{ℵ₁} = 𝔠`
@@ -186,7 +177,7 @@ private theorem closedEmbedding_pi_zeroDimensional {J A : Type} {Y : J → Type}
       (by
         rintro _ ⟨F, t, ht, rfl⟩
         have hEq : Set.pi (F : Set J) t = ⋂ i ∈ F, (fun g : ∀ i, Y i ↦ g i) ⁻¹' t i := by
-          ext g; simp
+          ext g; simp only [Set.mem_pi, SetLike.mem_coe, mem_iInter, mem_preimage]
         rw [hEq]
         exact isClopen_biInter_finset fun i hi ↦ (ht i hi).preimage (continuous_apply i)) ?_
     refine isTopologicalBasis_of_isOpen_of_nhds
@@ -499,16 +490,17 @@ private theorem resNbhd_inter_same {Z F : Type} {h : Z → Z → F} {p : Z}
   ext ⟨q, s⟩
   simp only [mem_inter_iff, resNbhd, mem_ofPred_eq]
   by_cases hqp : q = p
-  · subst hqp; simp
-  · simp [hqp, and_assoc, and_left_comm]
+  · subst hqp; simp only [true_and, ne_eq, not_true_eq_false, false_and, and_false, or_false]
+  · simp only [hqp, false_and, ne_eq, not_false_eq_true, true_and, false_or, and_left_comm,
+      and_assoc]
 
 private theorem resNbhd_univ_eq {Z F : Type} {h : Z → Z → F} {p : Z} {U : Set Z} (hp : p ∈ U) :
     resNbhd h p U Set.univ = Prod.fst ⁻¹' U := by
   ext ⟨q, s⟩
   simp only [resNbhd, mem_ofPred_eq, mem_univ, and_true, mem_preimage]
   by_cases hqp : q = p
-  · subst hqp; simp [hp]
-  · simp [hqp]
+  · subst hqp; simp only [hp, ne_eq, not_true_eq_false, and_false, or_false]
+  · simp only [hqp, ne_eq, not_false_eq_true, and_true, false_or]
 
 section WatsonResolution
 
@@ -594,7 +586,8 @@ private theorem isEmbedding_fiber_resTop [T1Space Z] {h : Z → Z → F}
   · intro hSo
     refine ⟨resNbhd h p Set.univ S, isOpen_resNbhd isOpen_univ (mem_univ p) hSo, ?_⟩
     ext t
-    simp [resNbhd]
+    simp only [resNbhd, mem_univ, ne_eq, true_and, preimage_ofPred_eq, not_true_eq_false,
+        false_and, or_false, ofPred_mem_eq]
   · rintro ⟨G, hGo, rfl⟩
     refine isOpen_iff_forall_mem_open.2 fun t ht ↦ ?_
     obtain ⟨B, ⟨q, U, V, hUo, hqU, hVo, rfl⟩, hptB, hBG⟩ := hB.isOpen_iff.1 hGo (p, t) ht
@@ -711,10 +704,11 @@ private theorem isClopen_resNbhd {h : Z → Z → F} {p : Z} {U : Set Z} {V : Se
     simp only [mem_compl_iff, mem_union, mem_preimage, resNbhd, mem_ofPred_eq]
     by_cases hqp : q = p
     · subst hqp
-      simp [hpU]
+      simp only [true_and, hpU, ne_eq, not_true_eq_false, false_and, and_false, or_false, false_or]
     · by_cases hqU : q ∈ U
-      · simp [hqp, hqU]
-      · simp [hqp, hqU]
+      · simp only [hqp, false_and, hqU, ne_eq, not_false_eq_true, true_and, false_or,
+          not_true_eq_false]
+      · simp only [hqp, false_and, hqU, ne_eq, not_false_eq_true, true_and, or_self, or_false]
   rw [hEq]
   have h1 : @IsOpen (Z × F) (resTop h) (Prod.fst ⁻¹' Uᶜ) :=
     continuous_fst_resTop.isOpen_preimage Uᶜ hUcl.isClosed.isOpen_compl
@@ -1091,7 +1085,8 @@ private theorem stage_limit_isClosedEmbedding
         ∀ (α γ : Iio β) (h : α.val ≤ γ.val), restrict h (f γ) = f α} =
         ⋂ (α : Iio β) (γ : Iio β) (h : α.val ≤ γ.val),
           {f : ∀ α : Iio β, Carrier X₀ F α.val | restrict h (f γ) = f α} := by
-      ext f; simp
+      ext f; simp only [Subtype.coe_le_coe, Subtype.forall, mem_Iio, Subtype.mk_le_mk,
+          mem_ofPred_eq, iInter_coe_set, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun α ↦ isClosed_iInter fun γ ↦ isClosed_iInter fun h ↦ ?_
     exact isClosed_eq ((hcont α γ h).comp (continuous_apply γ)) (continuous_apply α)
@@ -1150,7 +1145,7 @@ private theorem topTop_isClosedEmbedding
         ∀ (α γ : OmegaOne) (h : α ≤ γ), restrict h (f γ) = f α} =
         ⋂ (α : OmegaOne) (γ : OmegaOne) (h : α ≤ γ),
           {f : ∀ α : OmegaOne, Carrier X₀ F α | restrict h (f γ) = f α} := by
-      ext f; simp
+      ext f; simp only [mem_ofPred_eq, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun α ↦ isClosed_iInter fun γ ↦ isClosed_iInter fun h ↦ ?_
     exact isClosed_eq ((hcont α γ h).comp (continuous_apply γ)) (continuous_apply α)
@@ -1429,7 +1424,7 @@ private theorem topTop_not_ccc
   have hcnt : (range O).Countable :=
     hccc (range O) (by rintro _ ⟨p, rfl⟩; exact ⟨hO_open p, hO_ne p⟩) hdisj
   have hXcnt : (Set.univ : Set X₀).Countable := by
-    have : Set.univ = O ⁻¹' (range O) := by ext p; simp
+    have : Set.univ = O ⁻¹' (range O) := by ext p; simp only [mem_univ, preimage_range]
     rw [this]
     exact hcnt.preimage hO_inj
   exact not_countable (Set.countable_univ_iff.1 hXcnt)
@@ -1539,7 +1534,7 @@ private theorem zdBasis_spec (α : OmegaOne) (τ : TopologicalSpace (Carrier (�
   classical
   by_cases hα : α = ⊥
   · have hEq : zdBasis α τ p = fun n ↦ {q | ∀ k < n, q.1 k = p.1 k} := by
-      funext n; simp [zdBasis, hα]
+      funext n; simp only [zdBasis, hα, ↓reduceIte]
     rw [hEq, hbot_eq hα]
     let : TopologicalSpace (Carrier (ℕ → Bool) Bool α) :=
       @instTopologicalSpaceProd (ℕ → Bool) (Iio α → Bool) _ Pi.topologicalSpace
@@ -1990,7 +1985,7 @@ private theorem exists_continuous_zero_iff_eq {Z : Type} [TopologicalSpace Z]
     rw [hqp]
     apply Subtype.ext
     change g p = 0
-    simp [g, hf0]
+    simp only [one_div, inv_pow, hf0, mul_zero, tsum_zero, g]
 
 /-- Continuous piecewise-linear interpolation of `c : ℤ → ℝ` across unit intervals `[k, k + 1]`. -/
 private def pwLinear (c : ℤ → ℝ) (x : ℝ) : ℝ :=
@@ -2114,12 +2109,12 @@ private theorem oscVal_eq_of_even_floor (A : Set ℕ) (shift : Bool) {t : ℝ} {
     unfold oscCoeff
     have hnonneg : (0 : ℤ) ≤ 2 * (n : ℤ) := by omega
     have htoNat : (2 * (n : ℤ)).toNat / 2 = n := by omega
-    simp [hnonneg, htoNat]
+    simp only [hnonneg, htoNat, true_and]
   have h2 : oscCoeff A (2 * (n : ℤ) + 1) = if n ∈ A then 1 else 0 := by
     unfold oscCoeff
     have hnonneg : (0 : ℤ) ≤ 2 * (n : ℤ) + 1 := by omega
     have htoNat : (2 * (n : ℤ) + 1).toNat / 2 = n := by omega
-    simp [hnonneg, htoNat]
+    simp only [hnonneg, htoNat, true_and]
   rw [h1, h2]
   by_cases hn : n ∈ A
   · rw [ite_eq_left hn, ite_eq_left hn]
@@ -2435,7 +2430,7 @@ private theorem connTop_not_hasNontrivialConvergentSequence
       have hfin : ({k : ℕ | Even (m k)}).Finite := Set.not_infinite.1 he
       refine (Set.infinite_univ.sdiff hfin).mono fun k hk ↦ ?_
       have hodd : Odd (m k) := Nat.not_even_iff_odd.1 hk.2
-      simpa using hodd.add_one
+      simpa only [↓reduceIte, mem_ofPred_eq] using hodd.add_one
   obtain ⟨shift, hpar_inf⟩ := hparity
   let idxSeq : ℕ → ℕ := fun k ↦ (m k + if shift then 1 else 0) / 2
   let A : Set ℕ := idxSeq '' {k : ℕ | Even (m k + if shift then 1 else 0)}
@@ -2673,7 +2668,8 @@ theorem not_ccc
   refine topTop_not_ccc (zdStepH hs) (eTagZd (Sum.inr (Sum.inr ()))) {true}
     (isOpen_discrete _) true rfl ?_ (zdTop_continuous_toResTop hs)
   intro p q hqp
-  simp [zdStepH, zdFamily, hqp]
+  simp only [zdStepH, hqp, ↓reduceIte, zdFamily, Equiv.symm_apply_apply, mem_empty_iff_false,
+      decide_false, mem_singleton_iff, Bool.false_eq_true, not_false_eq_true]
 
 /-- `Fedorchuk77Zd.Space hs h2` has no nontrivial convergent sequence. -/
 theorem not_hasNontrivialConvergentSequence
@@ -2927,12 +2923,12 @@ theorem not_countablyTightSpace
     cases b with
     | true =>
       have hEq : (fun x : Space hs h2 ↦ decide (x ∈ O ξ)) ⁻¹' {true} = O ξ := by
-        ext x; simp
+        ext x; simp only [mem_preimage, mem_singleton_iff, decide_eq_true_eq]
       rw [hEq]
       exact (hO_clop ξ).isOpen
     | false =>
       have hEq : (fun x : Space hs h2 ↦ decide (x ∈ O ξ)) ⁻¹' {false} = (O ξ)ᶜ := by
-        ext x; simp
+        ext x; simp only [mem_preimage, mem_singleton_iff, decide_eq_false_iff_not, mem_compl_iff]
       rw [hEq]
       exact (hO_clop ξ).isClosed.isOpen_compl
   have hΦ_seq : ∀ (n : ℕ) (ξ : OmegaOne),
@@ -2951,7 +2947,7 @@ theorem not_countablyTightSpace
           restrictTop ⊥ (fun _ ↦ false, fun _ ↦ false) := by
         intro heq
         have hv := congrFun (Prod.ext_iff.1 heq).1 n
-        simp [restrictTop, sepSeq] at hv
+        simp only [restrictTop, sepSeq, decide_true, Bool.true_eq_false] at hv
       have hfd : zdFirstDiff ⊥ (stageTop (zdStepH hs) ⊥)
           (restrictTop ⊥ (fun _ ↦ false, fun _ ↦ false))
           (restrictTop ⊥ (sepSeq hs h2 n).toProd) = n := by
@@ -2960,7 +2956,7 @@ theorem not_countablyTightSpace
           hinv.2.1 hinv.2.2.1 hinv.2.2.2.1 (fun _ ↦ stageTop_bot (zdStepH hs)) ?_ ?_
         · simp only [zdBasis, ↓reduceIte, mem_ofPred_eq, restrictTop, sepSeq]
           intro k hk
-          simp [Nat.ne_of_lt hk]
+          simp only [Nat.ne_of_lt hk, decide_false]
         · simp only [zdBasis, ↓reduceIte, mem_ofPred_eq, restrictTop, sepSeq, not_forall]
           exact ⟨n, Nat.lt_succ_self n, by simp⟩
       simp only [resNbhd, mem_ofPred_eq, mem_univ, true_and, mem_singleton_iff, hne,
@@ -2972,7 +2968,8 @@ theorem not_countablyTightSpace
           (restrictTop ⊥ (fun _ ↦ false, fun _ ↦ false))
           (restrictTop ⊥ (sepSeq hs h2 n).toProd) ∈ zdFamily hs (γOf ξ))) = true ↔ _
       rw [ite_eq_right hne, hfd]
-      simp [γOf, zdFamily, indepFamily]
+      simp only [zdFamily, Equiv.symm_apply_apply, indepFamily, mem_ofPred_eq, Bool.decide_eq_true,
+          γOf]
     cases hval : denseCantorSeq n ξ with
     | true =>
       simp only [Φ, decide_eq_true_eq]

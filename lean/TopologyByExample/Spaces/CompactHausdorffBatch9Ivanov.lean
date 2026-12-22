@@ -5,25 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
-public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.DiamondLadders
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Ivanov-type diamond compacta with hereditarily separable squares
@@ -227,7 +211,7 @@ private theorem isClosed_agree {F : Type} [TopologicalSpace F] [T2Space F]
     IsClosed {x : Ambient F | Agree α x p} := by
   have hEq : {x : Ambient F | Agree α x p} = proj α ⁻¹' {proj α p} := by
     ext x
-    simp [agree_iff_proj_eq]
+    simp only [agree_iff_proj_eq, mem_ofPred_eq, mem_preimage, mem_singleton_iff]
   rw [hEq]
   exact isClosed_singleton.preimage (continuous_proj α)
 
@@ -259,7 +243,7 @@ private theorem exists_box_below {F : Type} [TopologicalSpace F] {α : StageOrd}
       exact hu₀ ξ₀.val ξ₀.property
     · exact (Finset.notMem_empty _ hmem).elim
   · let z : Ambient F := fun ξ ↦ if ξ < α then y ξ else x ξ
-    have hzy : Agree α z y := fun ξ hξ ↦ by simp [z, hξ]
+    have hzy : Agree α z y := fun ξ hξ ↦ by simp only [hξ, ↓reduceIte, z]
     rw [← hUsat hzy]
     apply hI₀
     intro ξ hξ
@@ -273,7 +257,8 @@ private theorem isOpen_box {F : Type} [TopologicalSpace F] {α : StageOrd} (I : 
     IsOpen {y : Ambient F | ∀ ξ ∈ I, y ξ.val ∈ u ξ} := by
   have hEq : {y : Ambient F | ∀ ξ ∈ I, y ξ.val ∈ u ξ} =
       ⋂ ξ ∈ I, (fun y : Ambient F ↦ y ξ.val) ⁻¹' (u ξ) := by
-    ext y; simp
+    ext y; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, iInter_coe_set, mem_iInter,
+        mem_preimage]
   rw [hEq]
   exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).preimage (continuous_apply ξ.val)
 
@@ -755,7 +740,7 @@ private theorem isClosed_partialX {F : Type} [TopologicalSpace F] (FD : FiberDat
         Agree γ.val x (Fst γ.val (lt_of_lt_of_le γ.property hβα)).1 ∨
         x γ.val = (Fst γ.val (lt_of_lt_of_le γ.property hβα)).2 x} := by
     ext x
-    simp [partialX]
+    simp only [partialX, mem_ofPred_eq, iInter_coe_set, mem_Iio, mem_iInter]
   rw [hEq]
   refine isClosed_iInter fun γ ↦ ?_
   rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
@@ -2303,7 +2288,8 @@ private theorem fiber_subset_closure_of_decode1D {F : Type} [TopologicalSpace F]
   let β : StageOrd := max (Order.succ α₀) (Order.succ (I.sup id))
   let B : Set (Ambient F) := {z : Ambient F | ∀ ξ ∈ I, z ξ ∈ u ξ}
   have hBo : IsOpen B := by
-    have hEq : B = ⋂ ξ ∈ I, (fun z : Ambient F ↦ z ξ) ⁻¹' (u ξ) := by ext z; simp [B]
+    have hEq : B = ⋂ ξ ∈ I, (fun z : Ambient F ↦ z ξ) ⁻¹' (u ξ) := by ext z; simp only [
+        mem_ofPred_eq, mem_iInter, mem_preimage, B]
     rw [hEq]
     exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).1.preimage (continuous_apply ξ)
   have hBsat : SatBelow β B := fun y₁ y₂ hy ↦ by
@@ -2378,7 +2364,7 @@ private def branchRec {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : Iv
 private theorem branchRec_bot {F : Type} [TopologicalSpace F] {FD : FiberData F}
     (D : IvanovData FD) (lam : StageOrd) (y : Ambient F) (s : StageOrd → Bool) :
     branchRec D lam y s ⊥ = ⟨lam, y⟩ := by
-  unfold branchRec; rw [wellFounded_lt.fix_eq]; simp
+  unfold branchRec; rw [wellFounded_lt.fix_eq]; simp only [↓reduceDIte]
 
 private theorem branchRec_limit {F : Type} [TopologicalSpace F] {FD : FiberData F}
     (D : IvanovData FD) (lam : StageOrd) (y : Ambient F) (s : StageOrd → Bool)
@@ -2819,7 +2805,8 @@ private theorem hereditarilySeparableSpace_XSet {F : Type} [TopologicalSpace F] 
     have hVo : IsOpen V := by
       have hEq : V = ⋂ ξ : I,
           (fun v : Iio δ → F ↦ v ⟨ξ.val.val, Order.lt_succ_of_le
-            (Finset.le_sup (f := Subtype.val) ξ.property)⟩) ⁻¹' (u ξ.val) := by ext v; simp [V]
+            (Finset.le_sup (f := Subtype.val) ξ.property)⟩) ⁻¹' (u ξ.val) := by ext v; simp only [
+                Subtype.forall, mem_Iio, mem_ofPred_eq, mem_iInter, mem_preimage, V]
       rw [hEq]
       exact isOpen_iInter_of_finite fun ξ ↦ (hu ξ.val ξ.property).1.preimage (continuous_apply _)
     have : Countable (Iio δ) := (countable_Iio_stageOrd δ).to_subtype
@@ -2987,7 +2974,8 @@ private theorem exists_basisIdx_below {F : Type} [TopologicalSpace F] (FD : Fibe
   obtain ⟨I, u, hu, hIu⟩ := exists_box_below hUo hUsat hwU
   let V : Set (Iio α → F) := {q | ∀ ξ ∈ I, q ξ ∈ u ξ}
   have hVo : IsOpen V := by
-    have hEq : V = ⋂ ξ ∈ I, (fun q : Iio α → F ↦ q ξ) ⁻¹' (u ξ) := by ext q; simp [V]
+    have hEq : V = ⋂ ξ ∈ I, (fun q : Iio α → F ↦ q ξ) ⁻¹' (u ξ) := by ext q; simp only [
+        Subtype.forall, mem_Iio, mem_ofPred_eq, iInter_coe_set, mem_iInter, mem_preimage, V]
     rw [hEq]
     exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).1.preimage (continuous_apply ξ)
   obtain ⟨B₀, hB₀, hmemB₀, hB₀sub⟩ :=
@@ -3128,10 +3116,12 @@ private theorem fiberProd_subset_closure_of_base {F : Type} [TopologicalSpace F]
   let B₁ : Set (Ambient F) := {w : Ambient F | ∀ ξ ∈ I₁, w ξ ∈ u₁ ξ}
   let B₂ : Set (Ambient F) := {w : Ambient F | ∀ ξ ∈ I₂, w ξ ∈ u₂ ξ}
   have hB₁o : IsOpen B₁ := by
-    have hEq : B₁ = ⋂ ξ ∈ I₁, (fun w : Ambient F ↦ w ξ) ⁻¹' (u₁ ξ) := by ext w; simp [B₁]
+    have hEq : B₁ = ⋂ ξ ∈ I₁, (fun w : Ambient F ↦ w ξ) ⁻¹' (u₁ ξ) := by ext w; simp only [
+        mem_ofPred_eq, mem_iInter, mem_preimage, B₁]
     rw [hEq]; exact isOpen_biInter_finset fun ξ hξ ↦ (hu₁ ξ hξ).1.preimage (continuous_apply ξ)
   have hB₂o : IsOpen B₂ := by
-    have hEq : B₂ = ⋂ ξ ∈ I₂, (fun w : Ambient F ↦ w ξ) ⁻¹' (u₂ ξ) := by ext w; simp [B₂]
+    have hEq : B₂ = ⋂ ξ ∈ I₂, (fun w : Ambient F ↦ w ξ) ⁻¹' (u₂ ξ) := by ext w; simp only [
+        mem_ofPred_eq, mem_iInter, mem_preimage, B₂]
     rw [hEq]; exact isOpen_biInter_finset fun ξ hξ ↦ (hu₂ ξ hξ).1.preimage (continuous_apply ξ)
   have hB₁sat : SatBelow β B₁ := fun y₁ y₂ hy ↦ by
     simp only [B₁, mem_ofPred_eq]
@@ -4109,13 +4099,13 @@ private theorem hereditarilySeparableSpace_prod_XSet {F : Type} [TopologicalSpac
     have hV₁o : IsOpen V₁ := by
       have hEq : V₁ = ⋂ ξ : I₁, (fun q : Iio δ → F ↦ q ⟨ξ.val.val, (Order.lt_succ_of_le
         (Finset.le_sup (f := Subtype.val) ξ.property)).trans_le (le_max_left _ _)⟩) ⁻¹' u₁ ξ.val :=
-        by ext q; simp [V₁]
+        by ext q; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, mem_iInter, mem_preimage, V₁]
       rw [hEq]
       exact isOpen_iInter_of_finite fun ξ ↦ (hu₁ ξ.val ξ.property).1.preimage (continuous_apply _)
     have hV₂o : IsOpen V₂ := by
       have hEq : V₂ = ⋂ ξ : I₂, (fun q : Iio δ → F ↦ q ⟨ξ.val.val, (Order.lt_succ_of_le
         (Finset.le_sup (f := Subtype.val) ξ.property)).trans_le (le_max_right _ _)⟩) ⁻¹' u₂ ξ.val :=
-        by ext q; simp [V₂]
+        by ext q; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, mem_iInter, mem_preimage, V₂]
       rw [hEq]
       exact isOpen_iInter_of_finite fun ξ ↦ (hu₂ ξ.val ξ.property).1.preimage (continuous_apply _)
     have : Countable (Iio δ) := (countable_Iio_stageOrd δ).to_subtype
@@ -4218,7 +4208,7 @@ private theorem isPreconnected_stepFiber {F : Type} [TopologicalSpace F] [Precon
     have hrange : range f = {x : Ambient F | x ∈ XStage D (Order.succ α) ∧ Agree α x y} := by
       ext x; constructor
       · rintro ⟨t, rfl⟩
-        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp [f, hξ]
+        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp only [hξ, ↓reduceDIte, f]
         refine ⟨fun β hβ ↦ ?_, hag⟩
         rcases eq_or_lt_of_le (Order.le_of_lt_succ hβ) with rfl | hβα
         · exact Or.inl (agree_trans hag hyp)
@@ -4242,7 +4232,7 @@ private theorem isPreconnected_stepFiber {F : Type} [TopologicalSpace F] [Precon
     have hrange : range f = {x : Ambient F | x ∈ XStage D (Order.succ α) ∧ Agree α x y} := by
       ext x; constructor
       · rintro ⟨t, rfl⟩
-        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp [f, hξ]
+        have hag : Agree α (f t) y := fun ξ hξ ↦ by simp only [hξ, ↓reduceDIte, f]
         refine ⟨fun β hβ ↦ ?_, hag⟩
         rcases eq_or_lt_of_le (Order.le_of_lt_succ hβ) with rfl | hβα
         · right; dsimp only [f]; simp only [lt_irrefl, ↓reduceDIte]
@@ -4268,7 +4258,8 @@ private theorem isPreconnected_XStage {F : Type} [TopologicalSpace F] [Preconnec
   refine wellFounded_lt.induction (C := fun α ↦ IsPreconnected (XStage D α)) α fun α ih ↦ ?_
   by_cases hbot : α = ⊥
   · subst hbot
-    have huniv : XStage D ⊥ = Set.univ := by ext x; simp [XStage]
+    have huniv : XStage D ⊥ = Set.univ := by ext x; simp only [XStage, not_lt_bot,
+        IsEmpty.forall_iff, implies_true, ofPred_true, mem_univ]
     rw [huniv]; exact isPreconnected_univ
   · by_cases hlim : IsSuccLimit α
     · have hEq : XStage D α = ⋂ β : Iio α, XStage D β.val := by
@@ -4388,13 +4379,13 @@ private theorem dCantor_le_one (a b : Cantor) : dCantor a b ≤ 1 := by
     _ = 1 := htsum
 
 private theorem dCantor_self (a : Cantor) : dCantor a a = 0 := by
-  simp [dCantor]
+  simp only [dCantor, one_div, inv_pow, ↓reduceIte, mul_zero, tsum_zero]
 
 private theorem dCantor_symm (a b : Cantor) : dCantor a b = dCantor b a := by
   unfold dCantor; congr 1; funext k
   by_cases h : a k = b k
-  · simp [h]
-  · simp [h, Ne.symm h]
+  · simp only [one_div, inv_pow, h, ↓reduceIte, mul_zero]
+  · simp only [one_div, inv_pow, h, ↓reduceIte, mul_one, Ne.symm h]
 
 private theorem dCantor_triangle (a b c : Cantor) : dCantor a c ≤ dCantor a b + dCantor b c := by
   unfold dCantor
@@ -4449,7 +4440,9 @@ private def cantorMetricData : MetricFiberData Cantor where
   dF_eq_zero := dCantor_eq_zero
   continuous_dF_left := continuous_dCantor_left
   mk_le_continuum := by
-    calc #Cantor = 2 ^ ℵ₀ := by simp [Cantor]
+    calc #Cantor = 2 ^ ℵ₀ := by simp only [Cantor, Cardinal.mk_pi, Cardinal.mk_fintype,
+        Fintype.card_bool, Nat.cast_ofNat, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
+        Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
       _ = 𝔠 := Cardinal.two_power_aleph0
       _ ≤ 𝔠 := le_rfl
   pt0 := fun _ ↦ false
@@ -4518,7 +4511,9 @@ private def cantorFiberData : FiberData Cantor where
       {y : Ambient Cantor | ∀ q ∈ Fz z, y q.1.val q.2 = z.val q.1.val q.2}
     have hCclop : ∀ z : A, IsClopen (Cfun z) := fun z ↦ by
       have hEq : Cfun z = ⋂ q ∈ Fz z,
-          (fun y : Ambient Cantor ↦ y q.1.val q.2) ⁻¹' {z.val q.1.val q.2} := by ext y; simp [Cfun]
+          (fun y : Ambient Cantor ↦ y q.1.val q.2) ⁻¹' {z.val q.1.val q.2} := by ext y; simp only [
+              Prod.forall, Subtype.forall, mem_Iio, mem_ofPred_eq, mem_iInter, mem_preimage,
+              mem_singleton_iff, Cfun]
       rw [hEq]
       exact (Fz z).finite_toSet.isClopen_biInter fun q _ ↦
         (isClopen_discrete _).preimage ((continuous_apply q.2).comp (continuous_apply q.1.val))

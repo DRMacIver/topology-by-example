@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.Dowker
 
 /-!
 # The Knaster–Kuratowski bouquet over Nyikos's diamond Dowker space

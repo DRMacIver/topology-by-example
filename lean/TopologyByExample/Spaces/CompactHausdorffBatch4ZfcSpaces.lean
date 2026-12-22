@@ -5,36 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Regular
-import Mathlib.Order.ConditionallyCompleteLattice.WithTop
-import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.ExtremallyDisconnected
 import Mathlib.Topology.InductiveDimension.Functions
-import Mathlib.Topology.MetricSpace.CantorScheme
-import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.WithTop
-import Mathlib.Topology.Separation.Regular
-import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
-import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongRay
-import TopologyByExample.Theorems.CompactHausdorffClasses
+public import TopologyByExample.Spaces.RadialPlane
 import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
-import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-import TopologyByExample.Theorems.CompactHausdorffTransfers
-import TopologyByExample.Theorems.Connectedness
-import TopologyByExample.Theorems.Disconnectedness
-import TopologyByExample.Theorems.OnePointWithTop
-import TopologyByExample.Theorems.OrderTopology
-public import TopologyByExample.Theorems.ProdLex
 
 /-!
 # Batch 4 ZFC compact Hausdorff spaces
@@ -119,7 +96,7 @@ theorem separableSpace : SeparableSpace Space := by
           exact abs_pos.2 (sub_ne_zero.2 (Finset.ne_of_mem_erase hsG))
         · exact Finset.min'_le img _ (Finset.mem_image_of_mem _ hs)
       · rw [Finset.not_nonempty_iff_eq_empty] at hG
-        exact ⟨1, zero_lt_one, fun s hs ↦ False.elim (by simp [hG] at hs)⟩
+        exact ⟨1, zero_lt_one, fun s hs ↦ False.elim (by simp only [hG, Finset.notMem_empty] at hs)⟩
     obtain ⟨ε, hεpos, hεle⟩ := hε
     obtain ⟨q₁, hq₁l, hq₁r⟩ := exists_rat_btwn (sub_lt_self r hεpos)
     obtain ⟨q₂, hq₂l, hq₂r⟩ := exists_rat_btwn (lt_add_of_pos_right r hεpos)
@@ -370,7 +347,7 @@ theorem isLUB_sSup' (s : Set Cantor) : IsLUB s (sSup s) := by
     subst h
     have hEq : sSup (∅ : Set Cantor) = botPt := by
       change (if h' : (∅ : Set Cantor).Nonempty then _ else botPt) = botPt
-      simp
+      simp only [Set.not_nonempty_empty, ↓reduceDIte]
     rw [hEq]
     exact isLUB_empty_iff.2 fun c ↦ zero_le_val c
 
@@ -393,7 +370,7 @@ theorem isGLB_sInf' (s : Set Cantor) : IsGLB s (sInf s) := by
     subst h
     have hEq : sInf (∅ : Set Cantor) = topPt := by
       change (if h' : (∅ : Set Cantor).Nonempty then _ else topPt) = topPt
-      simp
+      simp only [Set.not_nonempty_empty, ↓reduceDIte]
     rw [hEq]
     exact isGLB_empty_iff.2 fun c ↦ val_le_one c
 
@@ -546,7 +523,7 @@ theorem exists_ne_in_Ioo {c : Cantor} {a b : ℝ} (ha : a < c.val) (hb : c.val <
     have hmn : m ≠ n := fun h ↦ hnF (h ▸ hm)
     simpa only [y, hmn, ite_false] using (ht m hm).2
   have hyne : e y ≠ c := fun h ↦ by
-    have h1 : y = e.symm c := by simpa using congrArg e.symm h
+    have h1 : y = e.symm c := by simpa only [Homeomorph.symm_apply_apply] using congrArg e.symm h
     have h2 := congrFun h1 n
     simp only [y, ite_true] at h2
     cases h3 : e.symm c n <;> simp [h3] at h2
@@ -1033,7 +1010,7 @@ theorem not_countableChainCondition :
       rintro _ ⟨α₁, rfl⟩ _ ⟨α₂, rfl⟩ hne'
       exact hdisj fun heq ↦ hne' (heq ▸ rfl))
   have hCcnt : (Set.univ : Set ClosedOrdinalCPlus.CPlus).Countable :=
-    countable_of_injective_of_countable_image hU_inj.injOn (by simpa using hcnt)
+    countable_of_injective_of_countable_image hU_inj.injOn (by simpa only [image_univ] using hcnt)
   have : Countable ClosedOrdinalCPlus.CPlus := countable_univ_iff.1 hCcnt
   exact ClosedOrdinalCPlus.CPlus.not_card_le_continuum
     (Cardinal.mk_le_aleph0.trans Cardinal.aleph0_lt_continuum.le)
@@ -1900,8 +1877,14 @@ theorem repMin_injective : Injective repMin := fun q₁ q₂ h ↦ by
   rw [← (repMin_mem_and_repMax_mem q₁).1, ← (repMin_mem_and_repMax_mem q₂).1, h]
 
 /-- Linear order on `Space` pulled back along `repMin`. -/
-instance instLinearOrder : LinearOrder Space :=
+instance (priority := high) instLinearOrder : LinearOrder Space :=
   LinearOrder.lift' repMin repMin_injective
+
+instance (priority := high) instLESpace : LE Space := instLinearOrder.toLE
+instance (priority := high) instLTSpace : LT Space := instLinearOrder.toLT
+instance (priority := high) instPreorderSpace : Preorder Space := instLinearOrder.toPreorder
+instance (priority := high) instPartialOrderSpace : PartialOrder Space :=
+  instLinearOrder.toPartialOrder
 
 /-- `proj` is monotone. -/
 theorem monotone_proj : Monotone proj := fun f g hfg ↦ by
@@ -2057,14 +2040,14 @@ theorem nontrivial : Nontrivial Space := by
   · classical
     let m : LexicographicCubeKappa.Space := ⟨fun i ↦ decide (i = (⊥ : KappaIdx))⟩
     have hbotm : (⊥ : LexicographicCubeKappa.Space) < m :=
-      ⟨⊥, fun β hβ ↦ False.elim (not_lt_of_ge bot_le hβ), rfl, by simp [m]⟩
+      ⟨⊥, fun β hβ ↦ False.elim (not_lt_of_ge bot_le hβ), rfl, by simp only [decide_true, m]⟩
     have hmtop : m < ⊤ :=
       ⟨Order.succ (⊥ : KappaIdx), fun β hβ ↦ by
         have hβbot : β = ⊥ := le_antisymm (Order.le_of_lt_succ hβ) bot_le
         subst hβbot
-        simp [m]
+        simp only [decide_true, Bool.true_eq, m]
         rfl,
-        by simp [m, ne_of_gt (Order.lt_succ (⊥ : KappaIdx))], rfl⟩
+        by simp only [ne_of_gt (Order.lt_succ (⊥ : KappaIdx)), decide_false, m], rfl⟩
     have hmem : m ∈ Ioo (⊥ : LexicographicCubeKappa.Space) ⊤ := ⟨hbotm, hmtop⟩
     rw [hemp] at hmem
     exact hmem
@@ -2196,7 +2179,8 @@ def μ : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)
 
 /-- `μ Set.univ = 1`. -/
 theorem μ_univ : μ Set.univ = 1 := by
-  simp [μ, Real.volume_Icc]
+  simp only [μ, MeasurableSet.univ, Measure.restrict_apply, subset_univ, inf_of_le_right,
+      Real.volume_Icc, sub_zero, ENNReal.ofReal_one]
 
 /-- `μ` is a finite measure. -/
 instance instIsFiniteMeasure : IsFiniteMeasure μ :=
@@ -2327,7 +2311,8 @@ theorem sup_eq_right_of_le {a b : MeasureAlg} (hab : le a b) : sup a b = b := by
   change (rep a ∪ rep b : Set ℝ) =ᵐ[μ] rep b
   rw [ae_eq_set]
   refine ⟨?_, by rw [Set.sdiff_eq_empty.2 subset_union_right, measure_empty]⟩
-  have hEq : (rep a ∪ rep b) \ rep b = rep a \ rep b := by ext x; simp
+  have hEq : (rep a ∪ rep b) \ rep b = rep a \ rep b := by ext x; simp only [sup_sdiff_right_self,
+      Set.mem_sdiff]
   rw [hEq]
   exact hab
 
@@ -2360,7 +2345,7 @@ theorem exists_lub (A : Set MeasureAlg) :
     rintro r ⟨T, _, _, rfl⟩
     have hle : μ (⋃ a ∈ T, rep a) ≤ μ Set.univ := measure_mono (subset_univ _)
     rw [μ_univ] at hle
-    exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using hle)
+    exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa only [ENNReal.ofReal_one] using hle)
   let M : ℝ := sSup C
   have hpick : ∀ n : ℕ, ∃ T : Set MeasureAlg, T ⊆ A ∧ T.Countable ∧
       M - 1 / ((n : ℝ) + 1) < (μ (⋃ a ∈ T, rep a)).toReal := by
@@ -2397,7 +2382,7 @@ theorem exists_lub (A : Set MeasureAlg) :
       congr 1
       congr 1
       ext x
-      simp [E]
+      simp only [mem_union, mem_iUnion, exists_prop, mem_insert_iff, iUnion_iUnion_eq_or_left, E]
     have hgeM : M ≤ (μ (rep a ∪ E)).toReal := by
       rw [← hEM]
       exact ENNReal.toReal_mono (measure_ne_top μ _) (measure_mono subset_union_right)
@@ -2571,7 +2556,7 @@ private theorem isClosed_space_carrier :
     have hEq : {φ : MeasureAlg → Bool | ∀ a b, φ (MeasureAlg.sup a b) = (φ a || φ b)} =
         ⋂ a : MeasureAlg, ⋂ b : MeasureAlg,
           {φ : MeasureAlg → Bool | φ (MeasureAlg.sup a b) = (φ a || φ b)} := by
-      ext φ; simp
+      ext φ; simp only [mem_ofPred_eq, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun a ↦ isClosed_iInter fun b ↦
       isClosed_eq (continuous_apply _) ?_
@@ -2583,7 +2568,7 @@ private theorem isClosed_space_carrier :
     have hEq : {φ : MeasureAlg → Bool | ∀ a b, φ (MeasureAlg.inf a b) = (φ a && φ b)} =
         ⋂ a : MeasureAlg, ⋂ b : MeasureAlg,
           {φ : MeasureAlg → Bool | φ (MeasureAlg.inf a b) = (φ a && φ b)} := by
-      ext φ; simp
+      ext φ; simp only [mem_ofPred_eq, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun a ↦ isClosed_iInter fun b ↦
       isClosed_eq (continuous_apply _) ?_
@@ -2593,7 +2578,7 @@ private theorem isClosed_space_carrier :
   have h5 : IsClosed {φ : MeasureAlg → Bool | ∀ a, φ (MeasureAlg.compl a) = !φ a} := by
     have hEq : {φ : MeasureAlg → Bool | ∀ a, φ (MeasureAlg.compl a) = !φ a} =
         ⋂ a : MeasureAlg, {φ : MeasureAlg → Bool | φ (MeasureAlg.compl a) = !φ a} := by
-      ext φ; simp
+      ext φ; simp only [mem_ofPred_eq, mem_iInter]
     rw [hEq]
     refine isClosed_iInter fun a ↦
       isClosed_eq (continuous_apply _)
@@ -2628,7 +2613,7 @@ theorem clopen_mono {a b : MeasureAlg} (hab : MeasureAlg.le a b) : clopen a ⊆ 
   have hval := φ.property.2.2.1 a b
   rw [hsup, hφ] at hval
   change φ.val b = true
-  simpa using hval
+  simpa only [Bool.true_or] using hval
 
 /-- `clopen (inf a b) = clopen a ∩ clopen b`. -/
 theorem clopen_inf (a b : MeasureAlg) : clopen (MeasureAlg.inf a b) = clopen a ∩ clopen b := by
@@ -2741,8 +2726,9 @@ theorem isTopologicalBasis_clopen : IsTopologicalBasis (range clopen) := by
       have hφa' : φ ∈ clopen a' := by
         dsimp only [a']
         cases h : φ.val a
-        · simp [clopen, φ.property.2.2.2.2, h]
-        · simp [clopen, h]
+        · simp only [clopen, Bool.false_eq_true, ↓reduceIte, mem_ofPred_eq, φ.property.2.2.2.2, h,
+            Bool.not_false]
+        · simp only [clopen, ↓reduceIte, mem_ofPred_eq, h]
       refine ⟨MeasureAlg.inf a' c, ?_, fun ψ hψ b hb ↦ ?_⟩
       · rw [clopen_inf]
         exact ⟨hφa', hφc⟩
@@ -2784,7 +2770,7 @@ theorem extremallyDisconnected : ExtremallyDisconnected Space := ⟨fun U hUo �
         have hcomp : MeasureAlg.compl (MeasureAlg.compl b) = b := by
           rw [← MeasureAlg.mk_rep b]
           apply Quotient.sound
-          simp [compl_compl]
+          simp only [compl_compl, Setoid.refl]
         rw [hcomp, clopen_inf] at hψ
         exact hdisj ⟨ψ, hbW hψ.2, haA hψ.1⟩
       have hs_le : MeasureAlg.le s (MeasureAlg.compl b) := hs_lub (MeasureAlg.compl b) hdisj'
@@ -2836,7 +2822,8 @@ theorem countableChainCondition :
           ∑ U ∈ G, μ (MeasureAlg.rep (a U)) = μ (⋃ U ∈ G, MeasureAlg.rep (a U)) := by
         intro G
         induction G using Finset.induction_on with
-        | empty => simp
+        | empty => simp only [Finset.sum_empty, Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+            measure_empty]
         | @insert U G' hUG' ih =>
           rw [Finset.sum_insert hUG', ih, Finset.set_biUnion_insert]
           have hmeasG' : MeasurableSet (⋃ V ∈ G', MeasureAlg.rep (a V)) :=
@@ -2901,7 +2888,8 @@ private theorem exists_dyadic_interval_mem (φ : Space) :
       refine ⟨by rw [Set.sdiff_univ, measure_empty], ?_⟩
       change volume.restrict (Icc (0 : ℝ) 1) (Set.univ \ Icc (0 : ℝ) 1) = 0
       rw [Measure.restrict_apply (MeasurableSet.univ.diff measurableSet_Icc)]
-      have hemp : (Set.univ \ Icc (0 : ℝ) 1) ∩ Icc (0 : ℝ) 1 = ∅ := by ext x; simp
+      have hemp : (Set.univ \ Icc (0 : ℝ) 1) ∩ Icc (0 : ℝ) 1 = ∅ := by ext x; simp only [
+          inf_sdiff_self_left, bot_eq_empty, mem_empty_iff_false]
       rw [hemp, measure_empty]
     rw [htop]
     exact φ.property.2.1
@@ -2981,7 +2969,8 @@ theorem not_separableSpace : ¬SeparableSpace Space := by
     have hle1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal (1 / 2) := h1.le.trans hμE_le
     have hle_real : (1 : ℝ) ≤ 1 / 2 := by
       have := ENNReal.toReal_mono ENNReal.ofReal_ne_top hle1
-      simpa using this
+      simpa only [one_div, ge_iff_le, ENNReal.toReal_one, Nat.ofNat_pos, ENNReal.ofReal_inv_of_pos,
+          ENNReal.ofReal_ofNat, ENNReal.toReal_inv, ENNReal.toReal_ofNat] using this
     linarith
   obtain ⟨φ, hφ⟩ := exists_mem_clopen hcompl_ne
   obtain ⟨ψ, hψcl, hψD⟩ := hDd.inter_open_nonempty

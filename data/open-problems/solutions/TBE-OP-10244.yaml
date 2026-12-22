@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10244
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactSequenceIntersections.op10244"
+points: 10
+notes: >-
+  In every hereditarily Lindelöf space compact sets are sequentially compact.
+  Two successive extractions give a common limit in the intersection by
+  uniqueness. The intersection is then countably compact and Lindelöf, hence
+  compact.

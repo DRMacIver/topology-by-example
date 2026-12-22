@@ -5,14 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.ClosedSetMetricCollapse
+public import TopologyByExample.Theorems.SparseTwin045
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.ClopenTransversalSeed
-public import TopologyByExample.Theorems.DispersionPoint
-public import TopologyByExample.Theorems.PolishSpacesProperties
-import TopologyByExample.Spaces.ClopenTransversalSeed
-import TopologyByExample.Spaces.RSWPol
-import TopologyByExample.Theorems.ClosedSetMetricCollapse
 
 /-!
 # TBE-OP-4922: a Polish space with a dispersion point and covering dimension above one

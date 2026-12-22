@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.Morita.Balogh.Lemma32
+import TopologyByExample.Theorems.Morita.Balogh.Ctrl
 
 /-!
 # Balogh's spaces: homogeneity of the chosen column (Proposition 4.1, Main Lemma 4.2)

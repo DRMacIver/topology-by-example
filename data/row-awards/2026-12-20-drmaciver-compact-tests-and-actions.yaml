@@ -1,0 +1,20 @@
+id: 2026-12-20-drmaciver-compact-tests-and-actions
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-20-1106-69521217b
+head_snapshot: 2026-12-20-1351-ef9fd1849
+delta_bits_mature: 0.200678
+delta_bits_cooldown: 0.0
+points: 602
+commit: ef9fd1849
+pr: 1370
+notes: >-
+  David R. MacIver directed the work in #1370. The intervening commit
+  0f569288f recorded only the previous snapshot. On the same 312 properties,
+  the covering game laws, group and Euler refinements and additional spaces
+  increased the ZFC lower bound by 19,070,516,536. Seven implications
+  reduced the upper bounds. The nine open problem awards are separate.

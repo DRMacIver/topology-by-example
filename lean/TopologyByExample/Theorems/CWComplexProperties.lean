@@ -5,25 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Abelian
-public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.Algebra.Category.ModuleCat.Ulift
-public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
-public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
 public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Topology.CWComplex.Classical.Basic
 public import Mathlib.Topology.Homotopy.HSpaces
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TopologyByExample.Prelude
-public import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!
 # CW-complex and algebraic topology properties

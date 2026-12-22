@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2547
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.wideLindelof
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a regular hereditarily Lindelöf subspace of a Cantor cube has
+  weight greater than the continuum. This leaves the ZFC question open.

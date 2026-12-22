@@ -43,17 +43,19 @@ theorem ultraconnectedSpace : UltraconnectedSpace OpenNatSierpinskiCircle := inf
 /-- `OpenNatSierpinskiCircle` is completely normal. -/
 theorem completelyNormalSpace : CompletelyNormalSpace OpenNatSierpinskiCircle := inferInstance
 
-/-- `OpenNatSierpinskiCircle` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace OpenNatSierpinskiCircle := inferInstance
+/-- `OpenNatSierpinskiCircle` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace OpenNatSierpinskiCircle
+    := inferInstance
 
 /-- `OpenNatSierpinskiCircle` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace OpenNatSierpinskiCircle :=
   OpenNatExtension.locallyPathConnectedSpace_iff.2 inferInstance
 
-/-- `OpenNatSierpinskiCircle` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace OpenNatSierpinskiCircle :=
-  OpenNatExtension.not_locallyArcConnectedSpace_of_not
-    SierpinskiCircle.not_locallyArcConnectedSpace
+/-- `OpenNatSierpinskiCircle` is not locally injectively path connected. -/
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    OpenNatSierpinskiCircle :=
+  OpenNatExtension.not_locallyInjectivelyPathConnectedSpace_of_not
+    SierpinskiCircle.not_locallyInjectivelyPathConnectedSpace
 
 /-- `OpenNatSierpinskiCircle` is not countably metacompact. -/
 theorem not_countablyMetacompactSpace : ¬CountablyMetacompactSpace OpenNatSierpinskiCircle :=

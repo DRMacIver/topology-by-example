@@ -1,0 +1,18 @@
+id: 2026-12-20-deklanw-compact-pytkeev
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+scope: all
+base_snapshot: 2026-12-20-extension-products-1c0d31a10
+head_snapshot: 2026-12-20-compact-pytkeev-36b60382b
+delta_bits_mature: 0.045593791
+delta_bits_cooldown: 0.0
+points: 136
+commit: 36b60382b
+notes: >-
+  Three Pytkeev criteria in spaces of countable tightness exclude
+  199,705,386,244,488,604 additional ZFC profiles and 61,348,936,973,645,736 profiles
+  from the consistency upper bound. The proof uses compact subsets of
+  open subspaces or a decreasing sequence of open neighbourhoods.

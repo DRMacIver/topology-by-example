@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Analysis.Real.Cardinality
 import Mathlib.SetTheory.Cardinal.Cofinality.Club
 import Mathlib.SetTheory.Cardinal.Pigeonhole
-public import Mathlib.Analysis.Real.Cardinality
-public import TopologyByExample.Theorems.StationaryGraphFrame
+public import TopologyByExample.Theorems.SparseTwin008
 
 /-!
 # Stationary colour classes on a successor cardinal

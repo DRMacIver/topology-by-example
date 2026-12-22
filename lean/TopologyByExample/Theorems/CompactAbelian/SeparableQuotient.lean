@@ -5,10 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.CompactAbelian.Independent
 public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientOnto
-public import TopologyByExample.Theorems.CompactAbelian.SeparableQuotientDense
-public import Mathlib.SetTheory.Cardinal.Continuum
+public import TopologyByExample.Theorems.SparseTwin007
+public import TopologyByExample.Theorems.SparseTwin010
 
 /-!
 # Separable quotients with uncountably many characters

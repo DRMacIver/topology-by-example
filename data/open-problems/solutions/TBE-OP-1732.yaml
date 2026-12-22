@@ -1,0 +1,30 @@
+problem_id: TBE-OP-1732
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12C.existsNonButterflyPointBetaNatRemainder_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Half-award independence resolution (consistent_not) under CH (c = aleph_1): the clopen partition
+      U union V = N* \ {p} with p in cl(U) intersect cl(V) shows cl(U) intersect cl(V) = {p}, so every
+      point of N* is a butterfly point under CH.
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0136
+    negated: true
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ButterflyPoints.existsNonButterflyPoint_iff_not_puncturedBetaNatAlwaysNonNormal
+    points: 30
+    notes: >-
+      In a normal extremally disconnected T₁ space deleting a point destroys
+      normality exactly when that point is a butterfly point. Removing the
+      isolated points of βℕ preserves the butterfly criterion at free ultrafilters.

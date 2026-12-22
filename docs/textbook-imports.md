@@ -1,9 +1,11 @@
 # Two-Tier Bulk Textbook Imports & Book-Formalization Guide
 
-Bulk formalizations of whole textbooks (such as Engelking's *General Topology*, already
-imported under `lean/Textbooks/Engelking/`) are imported **raw**, kernel-checked once,
-and connected to the canonical library through a thin semantic shim—rather than rewritten
-upfront to Mathlib polish.
+Bulk AI-generated formalizations of textbooks (such as Engelking's *General Topology* and
+Halbeisen's *Combinatorial Set Theory*, imported under `lean/Textbooks/`) are imported **raw**,
+kernel-checked once (with zero `sorry` and zero extra axioms, outside Mathlib's standard linter
+set and without independent line-by-line statement audits against the printed books), and
+connected to the canonical library on demand through a thin semantic shim — rather than rewritten
+upfront to Mathlib polish or presented as audited textbook editions.
 
 ---
 
@@ -140,6 +142,9 @@ uv run tools/textbook_import.py scaffold <book-id> \
   --from-dir lean/Textbooks/<Book>
 ```
 
+The scaffold creates `Bridge.lean` once. Even with `--overwrite`, the tool only
+replaces the manifest and preserves existing bridge proofs.
+
 Then review and curate `lean/Textbooks/<Book>/manifest.yaml` against `<Book>/Glossary/`:
 - Record `provenance` (`origin`, `source_toolchain`, `source_mathlib`, errata summary) and
   `dialect_notes`.
@@ -166,11 +171,12 @@ into per-chapter modules, with the per-item build output still in place and the 
 declaration dump taken first (`tools/textbook_pipeline/checks/`):
 
 ```sh
-uv run tools/consolidate_textbook.py --lib <Book> --src lean/Textbooks --in-place \
+uv run tools/consolidate_textbook.py --lib <Book> --src lean/Textbooks --map work/modules.json \
   --no-merge <Book>.Glossary --max-lines 6000 [--group-depth 1] \
   [--ilean-dir <per-item build output>] [--standalone <Item> | --exceptions FILE]
 ```
 
+The tool only reports a plan. Apply any agreed moves by hand.
 Then rebuild with `--wfail`, take the "after" dump and the axiom audit, and accept only if the
 dump is identical and the audit is clean (guideline 7 above). Write the manifest's
 `provenance.notes` to say the tree was consolidated.
@@ -243,8 +249,7 @@ in `manifest.yaml` once compiled under the pinned toolchain) and promote individ
 theorems into `content/theorems/` when they actually pay off—for example, resolving a
 study candidate, unlocking unknown grid cells, or supplying a needed transfer rule. When
 promoting a theorem into canonical `content/theorems/`, follow `docs/agents/content.md`
-(regenerate `ContentCheck.lean` and any affected sparse study bundle, and run `content check`
-plus `lake build`).
+and run the [catalogue and study checks](verification.md).
 
 ---
 

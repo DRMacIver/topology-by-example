@@ -4,6 +4,7 @@ equivalence merges (survivor choice, chains, cycles) and the bonus ledger."""
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -15,6 +16,8 @@ from topology_by_example.open_problems import (
     half_points,
     load_open_problems_catalogue,
     problem_points,
+    read_catalogue_json_digest,
+    read_catalogue_meta_fast,
 )
 
 
@@ -78,6 +81,7 @@ def test_half_award_leaves_the_problem_open_and_pays_half(tmp_path):
     p = cat.by_id["TBE-OP-0001"]
     assert (p.state, p.is_solved, p.is_half_solved, p.paid, p.rating) == ("half", False, True, 30, 60)
     assert p.points == p.remaining_points == 30 and p.solution is None
+    assert p.remaining_consistency_target == "a model in which the statement holds"
     assert (cat.solved_count, cat.half_count, cat.open_count) == (0, 1, 2)
     assert [x.id for x in filter_problems(cat, status="open")] == ["TBE-OP-0001", "TBE-OP-0002"]
     assert [x.id for x in filter_problems(cat, status="half")] == ["TBE-OP-0001"]
@@ -87,6 +91,25 @@ def test_half_award_leaves_the_problem_open_and_pays_half(tmp_path):
     assert (agent.agent, agent.half, agent.points) == ("M1", 1, 30)
 
 
+def test_catalogue_edit_with_unchanged_size_and_timestamp(tmp_path):
+    pid = "TBE-OP-0001"
+    fx = Fixture(tmp_path, [_problem(pid)])
+    fx.rate(pid, "B", "D1")
+    before = fx.cat.stat()
+    assert fx.load().by_id[pid].rating == 15
+    _, old_digest = read_catalogue_json_digest(fx.cat)
+
+    fx.rate(pid, "B", "D2")
+    os.utime(fx.cat, ns=(before.st_atime_ns, before.st_mtime_ns))
+    assert fx.cat.stat().st_size == before.st_size
+    assert fx.load().by_id[pid].rating == 30
+    data, digest = read_catalogue_json_digest(fx.cat)
+    assert digest != old_digest and data["problems"][0]["difficulty"] == "D2"
+    fast = read_catalogue_meta_fast(fx.cat)
+    if fast is not None:
+        assert fast[1] == digest
+
+
 def test_rerating_between_halves_and_the_remainder_lint(tmp_path):
     fx = Fixture(tmp_path, [_problem("TBE-OP-0001")])
     fx.awards("TBE-OP-0001", {"side": "consistent", "points": 30})
@@ -94,6 +117,7 @@ def test_rerating_between_halves_and_the_remainder_lint(tmp_path):
     fx.rate("TBE-OP-0001", "B", "D4")
     p = fx.load().by_id["TBE-OP-0001"]
     assert (p.rating, p.paid, p.points) == (120, 30, 90)
+    assert p.remaining_consistency_target == "a model in which the statement fails"
     fx.awards("TBE-OP-0001", {"side": "consistent", "points": 30},
               {"side": "consistent_not", "points": 90, "contributor": "Bob", "date": "2026-12-20"})
     cat = fx.load()
@@ -255,7 +279,8 @@ def test_site_shows_half_solved_merged_and_bonus_items(tmp_path):
                                                    open_problems_solutions=sol_path), with_sources=False)
     half = (out / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
     assert "Half solved" in half and "Negation consistent with ZFC" in half
-    assert "1080 points remaining (rated 2160)" in half and "remaining <strong>1080</strong> points" in half
+    assert "certify a model in which the statement holds" in half
+    assert "1,080 points remaining (bounty 2,160)" in half and "remaining <strong>1080</strong> points" in half
     assert "Consistency certificate" in half and "Bonus awards" in half
     assert "The other half of an earlier full award." in half
     assert "Equivalent problems merged into this one" in half and "tbe-op-0002.html" in half
@@ -263,7 +288,8 @@ def test_site_shows_half_solved_merged_and_bonus_items(tmp_path):
     assert "Resolved by equivalence" in merged and "the negation of" in merged
     assert "Consistent with ZFC" in merged  # the survivor's known side, flipped
     lb = (out / "problems" / "leaderboard.html").read_text(encoding="utf-8")
-    assert "Half-solved problems" in lb and "2,360" in lb and "2,180" in lb
+    assert "Half-solved problems" in lb and "status=half" in lb and "2,360" in lb and "2,180" in lb
+    assert "How scoring works" in lb
     assert "Bonus awards" not in lb and "incl. 1,080 bonus" not in lb
     assert "The other half of an earlier full award." not in lb
     dom = (out / "problems" / "domain" / "set-theoretic-topology.html").read_text(encoding="utf-8")

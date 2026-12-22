@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Topology.Semicontinuity.Basic
-public import TopologyByExample.Operators.CofinitePoint
-public import TopologyByExample.Operators.DuplicateTransfers
-public import TopologyByExample.Theorems.DomainTheoryCore
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Order.Interval.Set.Infinite
+public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # The join of the cofinite and left ray topologies on the rationals

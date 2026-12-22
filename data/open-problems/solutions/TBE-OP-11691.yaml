@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11691
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalLongWedges.cube"
+points: 20
+notes: >-
+  The wedge of the long ray, the Sierpiński square and the continuum cube is countably
+  compact. The ray prevents sigma compactness, the square prevents regularity and
+  complete normality, and the cube prevents sequential compactness.

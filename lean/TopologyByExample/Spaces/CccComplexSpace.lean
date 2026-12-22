@@ -6,7 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Morita.LemmaG
+public import TopologyByExample.Theorems.TinyBundle004
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Chain-condition complexes and non-metrizable ccc Corson compacta

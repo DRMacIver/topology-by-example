@@ -7,11 +7,8 @@ module
 
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.ZeroSets
-import Mathlib.Topology.Algebra.Indicator
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Topology.Metrizable.Basic
-import Mathlib.Topology.Separation.PerfectlyNormal
+public import TopologyByExample.Theorems.SparseTwin005
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Cozero complements and separation by zero sets

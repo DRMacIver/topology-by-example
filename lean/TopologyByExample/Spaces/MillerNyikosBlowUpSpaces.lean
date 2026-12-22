@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.Sum
-public import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
+public import TopologyByExample.Spaces.NonUrysohn
+public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Theorems.MillerConeBlowUp
+public import TopologyByExample.Theorems.MillerConeBlowUpBlocks
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Eight non-countably-metacompact dispersion-free biconnected spaces under diamond

@@ -20,10 +20,24 @@ IMPORT = re.compile(
 )
 
 
+def header_lines(source, chunk=4096):
+    """The lines of ``source`` as ``source.splitlines()`` gives them, split a piece at a time
+    (each piece ends at a line feed, so the lines are the same): a reader of the header stops
+    after the imports, without splitting the thousands of lines below them."""
+    start = 0
+    while start < len(source):
+        end = source.find("\n", start + chunk)
+        if end < 0:
+            yield from source[start:].splitlines()
+            return
+        yield from source[start:end + 1].splitlines()
+        start = end + 1
+
+
 def imports(source):
     """Read local imports from the header, skipping nested Lean comments."""
     depth = 0
-    for line in source.splitlines():
+    for line in header_lines(source):
         code = []
         for part in re.split(r"(/-|-/|--)", line):
             if part == "/-":
@@ -44,6 +58,22 @@ def imports(source):
 
 
 def graph(lean=Path("lean")):
+    try:
+        from ._query import scan_lean_dir_imports as _native_scan
+    except ImportError:
+        _native_scan = None
+    if _native_scan is not None:
+        edges = {}
+        root_file = lean / f"{ROOT}.lean"
+        if root_file.is_file():
+            edges[ROOT] = set(imports(root_file.read_text()))
+        sub_root = lean / ROOT
+        if sub_root.is_dir():
+            prefix = ROOT + "."
+            for rel, imps in _native_scan(str(sub_root), [], ["Wip"]):
+                mod = ROOT + "." + rel.removesuffix(".lean").replace("/", ".")
+                edges[mod] = {imp for imp in imps if imp == ROOT or imp.startswith(prefix)}
+        return edges
     files = [lean / f"{ROOT}.lean", *(lean / ROOT).rglob("*.lean")]
     return {
         ".".join(p.relative_to(lean).with_suffix("").parts): set(imports(p.read_text()))

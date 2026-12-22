@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
-public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
+public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Theorems.Separation
-public import TopologyByExample.Spaces.SingleUltrafilter
-public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.UltrafilterHalfCorkscrew
 
 /-!
 # A perfectly normal ultrafilter bridge

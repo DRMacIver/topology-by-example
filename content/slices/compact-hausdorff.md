@@ -34,7 +34,7 @@ properties:
 - connected
 order: 9
 sparse:
-  certificate: certificates/compact-hausdorff/manifest.json
+  witnesses: certificates/compact-hausdorff/witnesses.json
   allow_unresolved: true
   conditional_recipes:
   - recipe: compact-suslin-interval
@@ -907,11 +907,6 @@ sparse:
     - martins-axiom-sigma-centred
     - ~ch
     - sigma-centred-nsv-tower
-lean:
-  module: TopologyByExample.Slices.CompactHausdorff.StudyClassification
-  correctness: TopologyByExample.Slices.CompactHausdorff.Classification.classify_correct
-  coverage: TopologyByExample.Slices.CompactHausdorff.Classification.topology_cover
-  bounds: TopologyByExample.Slices.CompactHausdorff.Classification.bounds
 ---
 This collection investigates twenty-eight properties of
 [compact](../properties/compact.md) [Hausdorff](../properties/t2.md) spaces, organised into five
@@ -951,15 +946,24 @@ restrict every compact Hausdorff space to a cover of 598 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 179 of the 598 candidate combinations are currently realised by the examples listed below,
+In ZFC, 185 of the 598 candidate combinations are realised by the examples listed below,
 built from individual compact Hausdorff spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md), [countable powers](../operators/countable-power.md),
 and [one-point compactifications](../operators/one-point-compactification.md).
 
+For example, take the [quotient of $\beta\mathbb N$ identifying two remainder points](../spaces/beta-nat-identified-pair/index.md).
+Adding the [gated $\beta\mathbb N$-fan](../spaces/gated-beta-fan/index.md) by disjoint sum
+gives a separable example. A further summand, the
+[Stone space of the Lebesgue measure algebra](../spaces/measure-algebra-stone-space/index.md),
+destroys separability while preserving the countable chain condition.
+Taking the [large gated continuum](../spaces/large-gated-continuum/index.md) instead
+of the fan and the Stone space gives an example of weight greater than $\mathfrak c$.
+None of the three sums has a nontrivial convergent sequence.
+
 ## Conditional examples
 
-Two hundred and fifty-nine further candidate combinations are realised under additional
+Two hundred and fifty-three further candidate combinations are realised under additional
 set-theoretic assumptions:
 
 - three under [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md) together with the
@@ -1011,7 +1015,7 @@ set-theoretic assumptions:
   [separable](../spaces/fedorchuk-77-sep-zd/index.md), and
   [connected](../spaces/fedorchuk-77-conn/index.md) pullback-resolution compacta, and the
   [irreducible Suslin–Fedorchuk 1977 zero-dimensional compactum](../spaces/irred-suslin-fedorchuk-77/index.md);
-- one hundred and thirty-seven under [the diamond principle](../axioms/diamond.md), built from the
+- one hundred and thirty-one under [the diamond principle](../axioms/diamond.md), built from the
   [one-point compactification of Ostaszewski’s space](../spaces/ostaszewski-compactification/index.md),
   the [connected Ostaszewski compactum](../spaces/connected-ostaszewski-compactum/index.md),
   [Fedorchuk’s compactum](../spaces/fedorchuk-compactum/index.md), the
@@ -1025,11 +1029,10 @@ set-theoretic assumptions:
 
 ## Status of the classification
 
-This classification is partial where genuine open problems of set-theoretic topology remain: 179 of
-the 598 candidate combinations are realised in ZFC, 259 are realised conditionally under explicit
-additional set-theoretic assumptions (131 of which are also refuted under opposing consistent
-axioms, establishing strict independence from ZFC), and 160 candidate combinations remain
-unresolved. Of those 160 unresolved combinations, 154 are refuted under consistent extensions of
-ZFC—139 under axioms consistent with ZFC alone and 15 under the Proper Forcing Axiom—so none of
-them can exist in ZFC; the remaining 6 are non-ccc completely normal Efimov combinations of
-uncountable tightness.
+A conditional example can have an obstruction under different set-theoretic
+assumptions. For instance, under the
+[two-column principle with coded initial families](../axioms/cohen-two-columns.md)
+a separable compact Hausdorff space of cardinality greater than the continuum
+[must contain a copy of $\beta\mathbb N$](../theorems/cohen-large-separable-compactum-contains-beta-nat.md).
+Thus in this model a large separable compactum cannot be an Efimov space.
+The classification remains partial.

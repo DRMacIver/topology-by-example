@@ -13,10 +13,10 @@ properties:
 - perfectly-normal
 - connected
 - path-connected
-- arc-connected
+- injectively-path-connected
 - locally-connected
 - locally-path-connected
-- locally-arc-connected
+- locally-injectively-path-connected
 - biconnected
 - has-dispersion-point
 - strongly-connected
@@ -33,19 +33,13 @@ properties:
 - paracompact
 order: 7
 sparse:
-  certificate: certificates/connectedness-separation-covering/manifest.json
+  witnesses: certificates/connectedness-separation-covering/witnesses.json
   allow_unresolved: true
   conditional_recipes:
   - recipe: compact-suslin-interval
     axioms:
     - binary-souslin-tree
   - recipe: complete-metric-biconnected-space
-    axioms:
-    - ch
-  - recipe: scattered-plane-two-line-quotient
-    axioms:
-    - ch
-  - recipe: scattered-plane-line-quotient
     axioms:
     - ch
   - recipe: filippov-disk
@@ -187,12 +181,6 @@ sparse:
   - recipe: sum(diamond-scattered-interval-double-quotient, mysior-space)
     axioms:
     - diamond
-  - recipe: sum(scattered-plane-two-line-quotient, balogh-dowker)
-    axioms:
-    - ch
-  - recipe: sum(scattered-plane-two-line-quotient, omega-one)
-    axioms:
-    - ch
   - recipe: sum(diamond-scattered-interval-double-quotient, sum(deleted-tychonoff-plank,
       nyikos-diamond-dowker))
     axioms:
@@ -209,12 +197,6 @@ sparse:
   - recipe: sum(diamond-scattered-interval-quotient, deleted-tychonoff-plank)
     axioms:
     - diamond
-  - recipe: sum(scattered-plane-line-quotient, balogh-dowker)
-    axioms:
-    - ch
-  - recipe: sum(scattered-plane-line-quotient, omega-one)
-    axioms:
-    - ch
   - recipe: sum(diamond-scattered-interval-quotient, sum(tychonoff-plank, nyikos-diamond-dowker))
     axioms:
     - diamond
@@ -373,11 +355,6 @@ sparse:
   - recipe: wedge(suslin-line, arcless-hereditarily-decomposable-continuum)
     axioms:
     - binary-souslin-tree
-lean:
-  module: TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification
-  correctness: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct
-  coverage: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.topology_cover
-  bounds: TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.bounds
 ---
 This study considers thirty properties together, organised into five groups:
 
@@ -388,10 +365,10 @@ This study considers thirty properties together, organised into five groups:
   [normal](../properties/normal.md), [completely normal](../properties/completely-normal.md) and
   [perfectly normal](../properties/perfectly-normal.md);
 - six global and local connectedness properties: [connected](../properties/connected.md),
-  [path connected](../properties/path-connected.md), [arc connected](../properties/arc-connected.md),
+  [path connected](../properties/path-connected.md), [injectively path connected](../properties/injectively-path-connected.md),
   [locally connected](../properties/locally-connected.md),
   [locally path connected](../properties/locally-path-connected.md) and
-  [locally arc connected](../properties/locally-arc-connected.md);
+  [locally injectively path connected](../properties/locally-injectively-path-connected.md);
 - three stronger forms of connectedness: [biconnected](../properties/biconnected.md),
   [having a dispersion point](../properties/has-dispersion-point.md) and
   [strongly connected](../properties/strongly-connected.md);
@@ -414,8 +391,8 @@ properties occur in a topological space.
 
 Beyond the hierarchies within each group, many theorems link properties across groups.
 Separation axioms sharpen connectedness and constrain biconnected spaces:
-[Hausdorff path connected spaces are arc connected](../theorems/hausdorff-path-connected-implies-arc-connected.md),
-[Hausdorff locally path connected spaces are locally arc connected](../theorems/hausdorff-locally-path-connected-implies-locally-arc-connected.md),
+[Hausdorff path connected spaces are injectively path connected](../theorems/hausdorff-path-connected-implies-injectively-path-connected.md),
+[Hausdorff locally path connected spaces are locally injectively path connected](../theorems/hausdorff-locally-path-connected-implies-locally-injectively-path-connected.md),
 [T₁ biconnected spaces are totally path disconnected](../theorems/t1-biconnected-implies-totally-path-disconnected.md),
 [non-T₁ dispersion-free biconnected spaces are finite](../theorems/not-t1-biconnected-not-dispersion-implies-finite.md)
 and
@@ -423,7 +400,7 @@ and
 Local structure also interacts strongly with biconnectedness and disconnectedness:
 [locally connected biconnected spaces are strongly connected](../theorems/biconnected-locally-connected-implies-strongly-connected.md),
 [path connected biconnected spaces are strongly connected](../theorems/biconnected-path-connected-implies-strongly-connected.md),
-[locally arc connected biconnected spaces are discrete](../theorems/biconnected-locally-arc-connected-implies-discrete.md)
+[locally injectively path connected biconnected spaces are discrete](../theorems/biconnected-locally-injectively-path-connected-implies-discrete.md)
 and
 [T₁ locally connected biconnected spaces are hyperconnected](../theorems/t1-locally-connected-biconnected-implies-hyperconnected.md);
 likewise,
@@ -471,8 +448,8 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 1,448 of the 1,467 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 1,448 and 1,467.
+In ZFC, 1,456 of the 1,467 candidate combinations are realised by the examples listed below. The
+number of combinations occurring in ZFC therefore lies between 1,456 and 1,467.
 
 Two of these non-paracompact, non-Hausdorff biconnected combinations differ only in countable
 metacompactness: the ultrafilter attachment of the punctured Knaster–Kuratowski fan
@@ -486,7 +463,7 @@ zero-dimensional scattered example that fails countable metacompactness. Its com
 [arc space](../spaces/balogh-arc-space/index.md), complete
 [Bernstein space](../spaces/balogh-bernstein-space/index.md) and
 [Knaster–Kuratowski bouquet](../spaces/knaster-balogh-bouquet/index.md) keep that failure
-while being, respectively, arc connected and locally arc connected; connected and locally
+while being, respectively, injectively path connected and locally injectively path connected; connected and locally
 connected with every path constant; and biconnected with a dispersion point. The [real line with a lower-ray positive
 half](../spaces/mixed-ray/index.md) provides a non-Hausdorff example with the same failure.
 
@@ -528,33 +505,41 @@ point have no disjoint neighbourhoods.
 gives a compact, perfectly normal, nonmetrizable connected space in which every path
 is constant. Each other level contains a copy of the split interval.
 
-Nineteen further candidate combinations are realised under additional set-theoretic
-assumptions (none requires $\diamondsuit$):
+The scattered rank space has two closed fibres with no clopen separator. Collapsing
+[one fibre](../spaces/scattered-rank-single-quotient/index.md) gives a perfectly normal
+scattered space that is totally separated and has no clopen base. Collapsing
+[both fibres separately](../spaces/scattered-rank-double-quotient/index.md) gives a
+perfectly normal scattered space that fails total separation. Summing either space with
+the [countable ordinals](../spaces/omega-one/index.md) or [Balogh’s Dowker space](../spaces/balogh-dowker/index.md)
+gives four further combinations, all completely normal and none perfectly normal.
 
-- ten under [the continuum hypothesis](../axioms/ch.md), built from
-  [Miller's biconnected set](../spaces/miller-biconnected-set/index.md), the
-  [the complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md),
-  [Filippov's disk](../spaces/filippov-disk/index.md), and the refined plane with
-  [one line](../spaces/scattered-plane-line-quotient/index.md) or
-  [two lines](../spaces/scattered-plane-two-line-quotient/index.md) collapsed, together with
-  disjoint sums formed with ZFC spaces, among them the
-  [countable ordinals](../spaces/omega-one/index.md) and
-  [Balogh’s Dowker space](../spaces/balogh-dowker/index.md);
-- nine under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+Both metrizable biconnected combinations without a dispersion point occur in ZFC.
+The [Cantor tree biconnected set](../spaces/cantor-tree-biconnected-set/index.md)
+is separable and admits no complete metric compatible with its topology.
+The [Cantor tree metric amalgam](../spaces/cantor-tree-metric-amalgam/index.md)
+is completely metrizable and nonseparable.
+
+Eleven further candidate combinations are realised under additional set-theoretic
+assumptions. All eleven are compact, locally connected, perfectly normal and
+nonmetrizable.
+
+- Two under [the continuum hypothesis](../axioms/ch.md) come from
+  [Filippov's disk](../spaces/filippov-disk/index.md) and its disjoint sum with the unit interval.
+- Nine under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   built from [the compact Suslin interval](../spaces/compact-suslin-interval/index.md), together with
   disjoint sums with the unit interval or themselves, the product of the compact Suslin interval
   with the unit interval, and uniform-height cones and indiscrete blow-ups.
 
 Some combinations realised by these constructions also have examples in ZFC; each such
-combination is counted once, among the 1,448 realised in ZFC.
+combination is counted once, among the 1,456 realised in ZFC.
 
 Each conditional example below states the additional assumption it uses. Such examples do not
 establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-Every one of the 1,467 candidate combinations is realised either in ZFC (1,448 combinations) or
-under an explicit set-theoretic assumption beyond ZFC (19 combinations). No candidate combination
-is left without an example, but for the 19
+Every one of the 1,467 candidate combinations is realised either in ZFC (1,456 combinations) or
+under an explicit set-theoretic assumption beyond ZFC (11 combinations). No candidate combination
+is left without an example, but for the 11
 conditional combinations this page gives no example in ZFC and does not establish independence
 from ZFC.

@@ -7,20 +7,19 @@ module
 
 public import Mathlib.Topology.AlexandrovDiscrete
 public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.ClosedExtension
+public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Slices.S3
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.RationalSequenceCompactification
-public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.StoneCechNaturals
-import TopologyByExample.Theorems.SeqCompactProduct
+public import TopologyByExample.Spaces.TinyBundle004
+import TopologyByExample.Theorems.CompactnessVariants
+import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # The third study (countability and compactness), unconditionally

@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Cardinals.Basic
-public import TopologyByExample.Spaces.ArensSpace
-public import TopologyByExample.Spaces.MengerNonSigmaCompactRealSet
-public import TopologyByExample.Theorems.EventualBounds
+public import TopologyByExample.Spaces.SparseTwin006
+public import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

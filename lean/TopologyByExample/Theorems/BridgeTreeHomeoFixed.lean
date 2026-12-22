@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedBridgeTree
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Fixed points of homeomorphisms of bridge trees

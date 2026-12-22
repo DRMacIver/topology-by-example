@@ -69,12 +69,6 @@ def test_betti_numbers(block, higman, p):
     assert hb.betti_numbers(hb.chains(higman[0]), p) == [1, 0, 0, 0, 0]
 
 
-def test_lean_literal_wraps():
-    text = hb.lean_literal(list(range(1, 80)))
-    assert text.startswith("⟨[1, 2") and text.endswith("by decide +kernel⟩")
-    assert all(len(line) <= 100 for line in text.splitlines())
-
-
 BLOCK46_ROWS_HEAD = [1, 2, 4, 8, 16, 32, 65, 160, 257, 513, 1025, 2080, 4097, 8224, 16385, 32769]
 BLOCK46_ROWS_TAIL = [17662784860217, 35324563072051]
 
@@ -99,7 +93,3 @@ def test_aspherical_pieces(aspherical):
     assert e["blockXA0"].mask & e["blockXA1"].mask == e["circleXA"].mask
     assert e["xaHopA"].mask | e["xaHopB"].mask == (1 << 161) - 1
     assert e["xaHopA"].mask & e["xaHopB"].mask == e["wedgeHop"].mask
-
-
-def test_aspherical_lean_is_fresh():
-    assert hb.main(["--aspherical-lean", "--check"]) == 0

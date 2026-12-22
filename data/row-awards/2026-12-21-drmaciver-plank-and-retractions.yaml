@@ -1,0 +1,18 @@
+id: 2026-12-21-drmaciver-plank-and-retractions
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-0636-c25457f47
+head_snapshot: 2026-12-21-0742-30528527e
+delta_bits_mature: 0.014346260461842064
+points: 43
+commit: 30528527e
+notes: >-
+  David R. MacIver directed the punctured Fort product in #1425, the
+  closed-point retractions, tagged fan and pseudocompact telescope in
+  #1427, and the suspension and private extension laws and new space
+  properties in #1429. The intervening award in #1426 covered an earlier
+  measurement. The rigid bouquet in #1432 landed after this snapshot's
+  measured commit.

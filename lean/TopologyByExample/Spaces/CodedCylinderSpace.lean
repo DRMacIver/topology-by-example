@@ -6,14 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.ClopenBox
-public import Mathlib.Topology.MetricSpace.PiNat
-public import Mathlib.Topology.Semicontinuity.Basic
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.DuplicateTransfers
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.DomainTheoryCore
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # A countable second countable core-compact space without local compactness

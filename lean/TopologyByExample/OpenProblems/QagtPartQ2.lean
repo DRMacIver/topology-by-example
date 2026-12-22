@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import TopologyByExample.Theorems.Metacompactness
 
 /-!
 # Open Problems from *Questions and Answers in General Topology* (Part Q, Batch 2)
@@ -2314,11 +2313,11 @@ def MegaritisUniversalT0WeightTauIndLeNBoundedKernel : Prop :=
         ∃ e : X → T, IsEmbedding e
 
 /-- Universal `T₀`-space with limit `ind = α` and `K(X) = ∅` [qagt-v35n2-p77-megaritis, Question
-5.4, p. 85; Type A (ZFC)]. For every nonzero limit ordinal `α` and infinite `τ`, is there a
+5.4, p. 85; Type A (ZFC)]. For every nonzero limit ordinal `α < τ⁺` and infinite `τ`, is there a
 universal `T₀`-space with `w(X) ≤ τ`, `ind(X) = α`, and `K(X) = ∅`? -/
 def MegaritisUniversalT0WeightTauLimitIndEmptyKernel : Prop :=
   ∀ (α : Ordinal.{0}) (τ : Cardinal.{0}),
-    0 < α → (∀ β < α, β + 1 < α) → ℵ₀ ≤ τ →
+    0 < α → (∀ β < α, β + 1 < α) → ℵ₀ ≤ τ → α < (Order.succ τ).ord →
     ∃ (T : Type) (_ : TopologicalSpace T),
       T0Space T ∧ topWeight T ≤ τ ∧ TransfiniteSmallIndEq α T ∧
       dimKernelTransfinite α T = ∅ ∧

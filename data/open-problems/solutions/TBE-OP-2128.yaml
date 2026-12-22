@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2128
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinCardinalPremises.dowker
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  A binary Souslin tree directly supplies the conclusion. The opposite direction
+  requires the specified Dowker space in a model without binary Souslin trees.

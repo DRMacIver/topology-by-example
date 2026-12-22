@@ -1,0 +1,25 @@
+problem_id: TBE-OP-7003
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7003"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
+    points: 15
+  - resolution: proved
+    date: "2026-12-19"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IteratedBingSolutions.tbe_op_7003
+    points: 15
+    notes: >-
+      Perfect normality and the countable chain condition hold on the iterated
+      Bing space. Its closed discrete bottom level prevents full T₄. This gives
+      a ZFC witness.

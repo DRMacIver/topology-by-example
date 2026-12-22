@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11635
+resolution: proved
+points: 120
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.KinoshitaCombProducts.op11635"
+notes: >-
+  Multiply the Kinoshita compactum of TBE-OP-5386 by the compact comb and the Hilbert
+  cube. Failure of local connectedness follows from the open projection onto the comb.
+  A closed copy of the Hilbert cube forces infinite dimension. Acting on the Kinoshita
+  coordinate gives a fixed-point-free map.

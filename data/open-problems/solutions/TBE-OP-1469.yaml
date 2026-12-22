@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1469
+resolution: consistent
+side: consistent_not
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op1469
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: Under CH the pointwise group of continuous integer-valued functions on Todorčević’s
+  strong S-space has hereditarily Lindelöf finite powers. This implies countable spread
+  of C_p(X) for each subspace X of the group. Take X to be the whole group. The countably
+  supported functions approximate the constant one, but no countable subfamily does.
+  This settles the negative consistency direction of the unconditional statement.
+  The positive direction and the question under MA plus failure of CH (TBE-OP-11169)
+  remain open.

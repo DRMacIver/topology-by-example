@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0ReductionCollapse
-public import TopologyByExample.Wip.FiniteT0FullAsphericalCertGraph
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 
 /-!
 # Simplicial collapses to graphs

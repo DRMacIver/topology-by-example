@@ -5,10 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # A hereditarily paracompact scattered space with no countable dispersion set

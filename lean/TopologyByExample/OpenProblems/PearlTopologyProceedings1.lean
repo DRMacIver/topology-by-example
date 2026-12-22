@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Submetrizable
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
 # Open Problems from Pearl (2003), *Problems from Topology Proceedings* (Part 1)
@@ -541,6 +538,19 @@ def PearlA13NatCompactClosedEmbedExponentDiffersReal : Prop :=
     sInf {κ : Cardinal.{0} | ∃ (ι : Type) (e : X → (ι → ℕ)), #ι = κ ∧ IsClosedEmbedding e} ≠
     sInf {κ : Cardinal.{0} | ∃ (ι : Type) (e : X → (ι → ℝ)), #ι = κ ∧ IsClosedEmbedding e}
 
+/-- van Douwen's question comparing infinite closed-embedding exponents (follow-up to
+`PearlA13NatCompactClosedEmbedExponentDiffersReal`) [pearl-2003-topology-proceedings-problems,
+Contributed Problems A13, p. 8; Type A (ZFC)]. Does there exist an `ℕ`-compact Tychonoff space `X`
+whose closed-embedding exponents into `ℕ` and into `ℝ` differ when both are counted as at least
+`ℵ₀`, that is, `max(ℵ₀, Exp_ℕ(X)) ≠ max(ℵ₀, Exp_ℝ(X))`? -/
+def PearlA13NatCompactClosedEmbedInfiniteExponentDiffersReal : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T35Space X ∧ (∃ (ι : Type) (e : X → (ι → ℕ)), IsClosedEmbedding e) ∧
+    max ℵ₀ (sInf {κ : Cardinal.{0} | ∃ (ι : Type) (e : X → (ι → ℕ)), #ι = κ ∧
+      IsClosedEmbedding e}) ≠
+    max ℵ₀ (sInf {κ : Cardinal.{0} | ∃ (ι : Type) (e : X → (ι → ℝ)), #ι = κ ∧
+      IsClosedEmbedding e})
+
 /-- van Douwen's question on zero-dimensional compact preimages of the same cardinality
 [pearl-2003-topology-proceedings-problems, Contributed Problems A14, p. 8; Type A (ZFC)]. Is
 every nonempty compact Hausdorff space a continuous image of a zero-dimensional compact
@@ -787,11 +797,12 @@ def PearlB26FeeblyCompactRcPerfectNonnormalZfc : Prop :=
 
 /-- Borges's question on complete metric condensations of topologically complete submetrizable
 spaces [pearl-2003-topology-proceedings-problems, Contributed Problems B31, p. 12;
-Type A (ZFC)]. If `(X, t)` is Dieudonné-complete and submetrizable, does `X` admit a coarser
+Type A (ZFC)]. If `(X, t)` is topologically complete in the sense of Čech (a Tychonoff space that
+is a `G_δ` in its Stone–Čech compactification) and submetrizable, does `X` admit a coarser
 completely metrizable topology? -/
 def PearlB31DieudonneCompleteSubmetrizableCompleteMetric : Prop :=
   ∀ (X : Type) [t : TopologicalSpace X],
-    (∃ u : UniformSpace X, u.toTopologicalSpace = t ∧ @CompleteSpace X u) →
+    T35Space X → IsGδ (range (stoneCechUnit : X → StoneCech X)) →
     SubmetrizableSpace X →
     ∃ t' : TopologicalSpace X, t ≤ t' ∧ @IsCompletelyMetrizableSpace X t'
 
@@ -1564,9 +1575,10 @@ def PearlF40TwoDimContractibleContinuumFpfHomeo : Prop :=
 
 /-- Hagopian's problem on products of simply connected plane continua with `[0, 1]`
 [pearl-2003-topology-proceedings-problems, Contributed Problems F42, p. 30; Type A (ZFC)]. If
-`M` is a simply connected plane continuum, does `M × [0, 1]` have the fixed-point property? -/
+`M` is a simply connected plane continuum (arcwise connected, with every loop null-homotopic),
+does `M × [0, 1]` have the fixed-point property? -/
 def PearlF42SimplyConnectedPlaneContinuumTimesArcFPP : Prop :=
-  ∀ M : Set (ℝ × ℝ), IsMetricContinuum ↥M →
+  ∀ M : Set (ℝ × ℝ), IsMetricContinuum ↥M → PathConnectedSpace ↥M →
     (∀ γ : Circle → ↥M, Continuous γ →
       ∃ (x₀ : ↥M) (H : Circle × unitInterval → ↥M),
         Continuous H ∧ (∀ z, H (z, 0) = γ z) ∧ ∀ z, H (z, 1) = x₀) →
@@ -1744,6 +1756,22 @@ must it be 2-homogeneous? -/
 def PearlG31HomogeneousCompactMetricLcInfTwoHomog : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     CompactSpace X → MetrizableSpace X → IsHomogeneousSpace X →
+    (∀ (k : ℕ) (x : X) (U : Set X), IsOpen U → x ∈ U →
+      ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
+        let Sk := {v : Fin (k + 1) → ℝ // Finset.univ.sum (fun i => (v i) ^ 2) = 1}
+        let Dk := {v : Fin (k + 1) → ℝ // Finset.univ.sum (fun i => (v i) ^ 2) ≤ 1}
+        ∀ g : Sk → ↥V, Continuous g →
+          ∃ G : Dk → ↥U, Continuous G ∧
+            ∀ v : Sk, (G ⟨v.val, le_of_eq v.property⟩).val = (g v).val) →
+    IsTwoHomogeneous X
+
+/-- Garity's problem on `LC^∞` homogeneous continua being 2-homogeneous
+[pearl-2003-topology-proceedings-problems, Contributed Problems G31 & H40, pp. 33 & 37
+(follow-up to TBE-OP-1229); Type A (ZFC)]. If a homogeneous metric continuum is locally
+`n`-connected for every `n`, must it be 2-homogeneous? -/
+def PearlG31HomogeneousContinuumLcInfTwoHomog : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    CompactSpace X → MetrizableSpace X → ConnectedSpace X → IsHomogeneousSpace X →
     (∀ (k : ℕ) (x : X) (U : Set X), IsOpen U → x ∈ U →
       ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
         let Sk := {v : Fin (k + 1) → ℝ // Finset.univ.sum (fun i => (v i) ^ 2) = 1}
@@ -2146,6 +2174,23 @@ def PearlH39HomogCompactMetricLcNDimLtNPlusTwo : Prop :=
           ∃ G : Dk → ↥U, Continuous G ∧
             ∀ v : Sk, (G ⟨v.val, le_of_eq v.property⟩).val = (g v).val
 
+/-- Garity's problem on low-dimensional `LC^n` homogeneous continua that are not 2-homogeneous
+[pearl-2003-topology-proceedings-problems, Contributed Problems H39 & R11, pp. 37 & 53
+(follow-up to TBE-OP-4307); Type A (ZFC)]. Does there exist `n : ℕ` and a homogeneous metric
+continuum of covering dimension at most `n + 1` that is locally `n`-connected yet not
+2-homogeneous? -/
+def PearlH39HomogContinuumLcNDimLtNPlusTwo : Prop :=
+  ∃ (n : ℕ) (X : Type) (_ : TopologicalSpace X),
+    CompactSpace X ∧ MetrizableSpace X ∧ ConnectedSpace X ∧ IsHomogeneousSpace X ∧
+    CoveringDimLe (n + 1) X ∧ ¬ IsTwoHomogeneous X ∧
+    ∀ (k : ℕ), k ≤ n → ∀ (x : X) (U : Set X), IsOpen U → x ∈ U →
+      ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧
+        let Sk := {v : Fin (k + 1) → ℝ // Finset.univ.sum (fun i => (v i) ^ 2) = 1}
+        let Dk := {v : Fin (k + 1) → ℝ // Finset.univ.sum (fun i => (v i) ^ 2) ≤ 1}
+        ∀ g : Sk → ↥V, Continuous g →
+          ∃ G : Dk → ↥U, Continuous G ∧
+            ∀ v : Sk, (G ⟨v.val, le_of_eq v.property⟩).val = (g v).val
+
 /-- Rogers's characterization problem for the Hilbert cube among homogeneous contractible
 continua [pearl-2003-topology-proceedings-problems, Contributed Problems I8, p. 38;
 Type A (ZFC)]. Is every nondegenerate homogeneous contractible metric continuum homeomorphic to
@@ -2398,11 +2443,16 @@ def PearlL24RFactorizableGroupIsWeaklyLindelof : Prop :=
 
 /-- Tkachenko's problem on products of countably tight `ℝ`-factorizable groups with compact
 groups [pearl-2003-topology-proceedings-problems, Contributed Problems L29, p. 42;
-Type A (ZFC)]. If `G` is a countably tight `ℝ`-factorizable Hausdorff group and `K` is a
-compact Hausdorff group, must `G × K` be `ℝ`-factorizable? -/
+Type A (ZFC)]. If `G` is an `ℝ`-factorizable Hausdorff group of countable `o`-tightness and `K` is
+a compact Hausdorff group, must `G × K` be `ℝ`-factorizable? Countable `o`-tightness: whenever a
+point lies in the closure of the union of a family of open sets, it lies in the closure of the
+union of a countable subfamily. -/
 def PearlL29CountablyTightRFactTimesCompactRFact : Prop :=
   ∀ (G K : Type) [Group G] [Group K] [TopologicalSpace G] [TopologicalSpace K],
-    IsTopologicalGroup G → T2Space G → CountablyTightSpace G → IsRFactorizableGroup G →
+    IsTopologicalGroup G → T2Space G →
+    (∀ 𝒰 : Set (Set G), (∀ U ∈ 𝒰, IsOpen U) → ∀ x ∈ closure (⋃₀ 𝒰),
+      ∃ 𝒱 ⊆ 𝒰, 𝒱.Countable ∧ x ∈ closure (⋃₀ 𝒱)) →
+    IsRFactorizableGroup G →
     IsTopologicalGroup K → T2Space K → CompactSpace K → IsRFactorizableGroup (G × K)
 
 /-- Tkachenko's problem on products of Lindelöf groups with precompact groups

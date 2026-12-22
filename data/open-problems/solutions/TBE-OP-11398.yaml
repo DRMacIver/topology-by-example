@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11398
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CoarseSign.op11398"
+points: 10
+notes: >-
+  Coarsen at one point of the antipodal quotient of punctured real sequence space by
+  requiring its neighbourhoods to be cocountable. This gives dimension at most one while
+  preserving the homotopy groups of the metrizable quotient.

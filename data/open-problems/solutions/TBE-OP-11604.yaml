@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11604
+resolution: proved
+points: 180
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SineInsertionFixedPoints.op11604"
+notes: >-
+  The sine-insertion limit is a nondegenerate arcless metric continuum with a
+  countable dispersion set. For each self-map, terminality of coordinate fibres
+  and boundary bumping produce a subcontinuum nested with its image in a fibre
+  at every stage. Compactness then supplies a common coincidence point for all
+  coordinate projections, hence a fixed point.

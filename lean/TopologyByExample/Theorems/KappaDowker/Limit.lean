@@ -5,8 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.KappaDowker.Basic
-public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.SparseTwin070
 
 /-!
 # Chains of length `λ_α` and their limits in Rudin's κ-Dowker space

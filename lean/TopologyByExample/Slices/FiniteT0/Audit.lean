@@ -5,19 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Slices.FiniteT0.AsphericalAbelian
-public import TopologyByExample.Slices.FiniteT0.AsphericalFree
-public import TopologyByExample.Slices.FiniteT0.Exclusion
-public import TopologyByExample.Slices.FiniteT0.Components
-public import TopologyByExample.Slices.FiniteT0.DimensionRules
-public import TopologyByExample.Slices.FiniteT0.HomologyBridge
-public import TopologyByExample.Slices.FiniteT0.Homology
-public import TopologyByExample.Slices.FiniteT0.Symmetry
-public import TopologyByExample.Slices.FiniteT0.UpperBoundClauses
-public import TopologyByExample.Slices.FiniteT0.VanKampenCover
-public import TopologyByExample.Slices.FiniteT0.Aspherical.BouquetHomology
-public import TopologyByExample.Slices.FiniteT0.Aspherical.TorusComparison
+public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
 
 /-!
 # Finite T₀ exclusion audit

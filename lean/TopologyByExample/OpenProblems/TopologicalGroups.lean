@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Definitions
 public import TopologyByExample.OpenProblems.Opit2Ch38To55
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import TopologyByExample.Spaces.SorgenfreyLine
 
 /-!
 # Open Problems in Topological Groups and Topological Algebra

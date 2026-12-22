@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
-public import TopologyByExample.Theorems.PSpaces
 
 /-!
 # The Knaster–Kuratowski bouquet over Rudin's Dowker space

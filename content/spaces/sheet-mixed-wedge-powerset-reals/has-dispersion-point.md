@@ -1,0 +1,7 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.SheetMixedWedge.hasDispersionPoint
+lean_proof: "TopologyByExample.SheetMixedWedge.hasDispersionPoint (κ := Set ℝ)"
+---
+The wedge of two connected spaces is connected, and deleting the wedge point yields a disjoint union of two open totally disconnected punctured summands. $\blacksquare$

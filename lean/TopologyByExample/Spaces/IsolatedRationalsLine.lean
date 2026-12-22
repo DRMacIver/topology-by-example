@@ -5,12 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.Submetrizable
+public import Mathlib.Topology.Algebra.Module.Cardinality
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Instances.Rat
+public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # The real line with isolated rationals and closed countable sets of irrationals

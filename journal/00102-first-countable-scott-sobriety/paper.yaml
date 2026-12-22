@@ -1,0 +1,91 @@
+id: TBE-J-00102
+slug: first-countable-scott-sobriety
+title: "Nested Compact Sets and Sobriety of First-Countable Coherent Scott Spaces"
+short_title: "Nested compact sets and Scott sobriety"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Non-Hausdorff Topology & Domain Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+    bib_role: "director"
+open_problems:
+  - TBE-OP-6122
+  - TBE-OP-6123
+  - TBE-OP-6128
+  - TBE-OP-6129
+spaces: []
+lean_declarations:
+  - TopologyByExample.FirstScott.nonempty_inter
+  - TopologyByExample.FirstScott.soberSpace
+  - TopologyByExample.FirstScott.soberSpace_of_coreCompact
+  - TopologyByExample.FirstScott.meets_opens
+  - TopologyByExample.FirstScott.rows
+  - TopologyByExample.FirstScott.increasing
+  - TopologyByExample.SecondScott.survivors
+  - TopologyByExample.SecondScott.extend
+  - TopologyByExample.SecondScott.survivors_antitone
+  - TopologyByExample.SecondScott.survivors_nonempty
+  - TopologyByExample.OmegaOne.bddAbove_of_countable
+  - TopologyByExample.CoherentFirstLocal.directed_limits
+  - TopologyByExample.CoherentFirstLocal.locallyCompactSpace_of_dSpace
+  - TopologyByExample.CoreCompactSpace.interpolate
+  - TopologyByExample.wayBelowOpen_biUnion
+  - TopologyByExample.specLE_iff_forall_isOpen
+  - TopologyByExample.mem_saturation_iff
+  - TopologyByExample.IsCompact.saturation
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6122
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6123
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6128
+  - TopologyByExample.OpenProblems.Solutions.FirstScott.not_op6129
+summary: >-
+  Proves in $\mathsf{ZFC}$ that every first-countable, coherent, locally
+  compact (or core-compact) Scott space of a directed complete partial order is
+  sober. The main step is a nested compact intersection theorem requiring
+  neither local compactness nor core-compactness, established by selecting
+  finite nondecreasing rows via countable-ordinal survival ranks and taking
+  greatest ultrafilter limits column by column.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that every first-countable, coherent, locally
+  compact Scott space of a directed complete partial order is sober, where
+  coherence means that the intersection of any two compact saturated sets is
+  compact. The same conclusion holds under core-compactness in place of local
+  compactness. The core intermediate theorem requires neither local compactness
+  nor core-compactness: in any closed subspace $A$ of a first-countable coherent
+  Scott dcpo, every sequence $(K_i)_{i \ge 0}$ of nonempty compact subsets of
+  $A$ satisfying $K_{i+1} \subseteq \operatorname{int}_A K_i$ for all $i \ge 0$
+  has nonempty intersection. Adapting the countable-ordinal survival ranks of He
+  and Zhang, we select finite nondecreasing rows of increasing lengths using
+  countable local bases at the chosen entries so that each entry either lies
+  below all later entries in its column or has an open neighbourhood disjoint
+  from them. Applying a single free ultrafilter across all columns produces
+  greatest column limits forming a nondecreasing sequence whose supremum belongs
+  to every $K_i$.
+novelty_note: >-
+  This paper settles the coherent case of He's Problem 4.6 (arXiv:2612.04077v1;
+  refining Question 3.14 of Xu and Zhao, 2021) and excludes the four coherent
+  frontier profiles TBE-OP-6122, TBE-OP-6123, TBE-OP-6128, and TBE-OP-6129
+  originating in Topology by Example's non-Hausdorff domain theory study. The
+  proof adapts the lower-bound and countable-ordinal rank method of He and Zhang
+  (arXiv:2610.17759v1) and draws on the directed ultrafilter-limit and
+  local-compactness arguments of TBE-J-00068 (related to Goubault-Larrecq, 2023,
+  and TBE-J-00095), complementing He's meet-continuous sobriety theorem
+  (arXiv:2611.25901v2) and Chen's non-sober core-compact meet-continuous example
+  (arXiv:2610.22033v1). No prior published proof of the coherent first-countable
+  case was located; as always, no priority claim is made beyond the checked
+  references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00102-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00102-v1.0.0.pdf"

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0600
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.SuslinCardinals.op0600
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 90
+notes: >-
+  From a binary Souslin tree use the nonseparable compact interval from
+  Spaces.CompactSuslinInterval. Its perfect normality gives hereditary Lindelöfness, hence
+  countable spread and cellularity. For each linked family of opens take the supremum of
+  their infima. Every closed interval containing a member contains this point. A σ-linked
+  base would thus give a countable dense set. A map onto the cube is impossible by
+  countable tightness.

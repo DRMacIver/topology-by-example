@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11630
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DeletedEuclideanSum.op11630
+points: 120
+notes: >-
+  Delete a countable dense set from each Euclidean space of dimension at
+  least two and take the sum. Each punctured ball remains connected, and
+  two-colour matching gives countable dense homogeneity. A homeomorphism
+  sending a point of a sufficiently large cube into the first summand would
+  send the entire connected cube there, contradicting its dimension.

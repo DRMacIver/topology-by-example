@@ -236,7 +236,6 @@ def test_real_catalogue_and_solutions_load():
     )
     solved_ids = {s.problem_id for s in cat.solutions}
     assert solved_ids <= set(cat.by_id)
-    # The five one-sided awards reopened on 2026-12-14 are halves, which leave their problems open.
     # A problem is half solved when its awards all show the same one direction consistent (both
     # directions together settle it as independent) and it is not a model question, which one
     # award on its named side closes in full.
@@ -246,8 +245,20 @@ def test_real_catalogue_and_solutions_load():
     half = {pid for pid, sides in sides_by_problem.items()
             if len(sides) == 1 and sides <= {"consistent", "consistent_not"}
             and not cat.by_id[pid].is_model_question}
-    assert half == {p.id for p in cat.problems if p.is_half_solved} >= {
-        "TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269", "TBE-OP-0297", "TBE-OP-0555"}
+    assert half == {p.id for p in cat.problems if p.is_half_solved}
+    # Four of the five questions reopened on 2026-12-14 now have ZFC answers.
+    # The fifth merged into the Boolean group question. All five retain their
+    # original consistency awards.
+    for pid in ("TBE-OP-0012", "TBE-OP-0152", "TBE-OP-0269"):
+        assert {"consistent_not", "disproved"} <= sides_by_problem[pid]
+        assert cat.by_id[pid].is_solved
+    assert {"consistent", "proved"} <= sides_by_problem["TBE-OP-0297"]
+    assert cat.by_id["TBE-OP-0297"].is_solved
+    assert sides_by_problem["TBE-OP-0555"] == {"consistent", "equivalent"}
+    merged = cat.by_id["TBE-OP-0555"]
+    assert merged.is_merged
+    assert merged.solution.equivalent_to == "TBE-OP-0324"
+    assert "TBE-OP-0324" in half
     assert cat.solved_count == len(solved_ids - half)
     assert cat.open_count == cat.total - cat.solved_count
     assert sum(r.solved for r in cat.contributor_leaderboard()) == cat.solved_count
@@ -486,6 +497,92 @@ def test_pick_problem_cli_formats(tmp_path, capsys):
     assert "lake build --wfail" in prompt_out
 
 
+def test_bounds_tooltips_keep_every_digit_of_large_counts(tmp_path, monkeypatch):
+    import shutil
+
+    from test_site import FIXTURE, leanify
+    from topology_by_example import scoring
+
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    upper, conditional = 2**62 + 17, 2**60 + 3
+    scope = scoring.ScopeBounds(
+        n_props=64, u_zfc=upper + 5, u_cons=conditional + 7, l_zfc_named=1,
+        u_zfc_reduced=upper, u_cons_reduced=conditional,
+    )
+    snapshot = scoring.BoundsSnapshot(
+        id="large", date="2026-12-20", commit="abc", label="Large", main=scope, all_props=scope,
+    )
+    monkeypatch.setattr(scoring, "load_row_awards", lambda path: [])
+    monkeypatch.setattr(scoring, "load_bounds_history", lambda path: [snapshot])
+    out = tmp_path / "site"
+    build_site(out, content_dir, config=SiteConfig(
+        lean_dir=None, open_problems_catalogue=cat_path, open_problems_solutions=sol_path,
+    ), with_sources=False)
+    page = (out / "problems" / "bounds.html").read_text()
+    assert f'title="{upper:,} combinations"' in page
+    assert f"U_ZFC = {upper + 5:,} " in page
+    assert f"U_eff = {upper:,} " in page
+    assert f"U_cons,eff = {conditional:,} " in page
+
+
+@pytest.mark.parametrize("shared", [False, True])
+def test_leaderboard_explains_totals_and_links_to_awards(tmp_path, monkeypatch, shared):
+    import shutil
+    from dataclasses import replace
+
+    from test_site import FIXTURE, leanify
+    from topology_by_example import scoring
+
+    content_dir = leanify(shutil.copytree(FIXTURE, tmp_path / "content"))
+    cat_path, sol_path = _make_fixture_catalogue(tmp_path)
+    awards = [
+        scoring.RowAward(id="curves", date="2026-12-18", contributor="Ada Lovelace", scope="all",
+                         base_snapshot="a", head_snapshot="b", delta_bits_mature=0.125,
+                         delta_bits_cooldown=0, points=375, model="Claude Opus / GPT-5"),
+        scoring.RowAward(id="fans", date="2026-12-18", contributor="Grace Hopper", scope="all",
+                         base_snapshot="b", head_snapshot="c", delta_bits_mature=0.25,
+                         delta_bits_cooldown=0, points=750, model="GPT-5"),
+    ]
+    if shared:
+        # Both credits link to the same ledger file.
+        shares = tuple(replace(a, id="shared", prs=(n,)) for n, a in enumerate(awards, 71))
+        awards = [replace(awards[0], id="shared", contributor="Shared", model=None, points=1125,
+                          delta_bits_mature=0.375, head_snapshot="c", shares=shares)]
+    monkeypatch.setattr(scoring, "load_row_awards", lambda path: awards)
+    small = scoring.ScopeBounds(2, 4, 4, 1)
+    snapshot = scoring.BoundsSnapshot(
+        id="new", date="2026-12-18", commit="abc", label="Pending", main=small,
+        all_props=scoring.ScopeBounds(3, 8, 8, 1), pending=("alpha",), scored=small,
+    )
+    monkeypatch.setattr(scoring, "load_bounds_history", lambda path: [snapshot])
+    out = tmp_path / "site"
+    build_site(out, content_dir, config=SiteConfig(
+        lean_dir=None, open_problems_catalogue=cat_path, open_problems_solutions=sol_path,
+        source_base_url="https://example.org/source",
+    ), with_sources=False)
+    page = (out / "problems" / "leaderboard.html").read_text()
+    bounds = (out / "problems" / "bounds.html").read_text()
+    assert "2 properties counted for awards" in bounds and "3 properties" in bounds
+    assert "properties/alpha.html" in bounds
+    assert "cooldown" not in bounds
+    contributors, models = page.split('<h2 id="agents-h">')
+    assert "Bounds bits" not in page and "Bounties</th>" not in page and "Bonuses</th>" not in page
+    assert contributors.index("Grace Hopper") < contributors.index("Ada Lovelace")
+    assert "<strong>750</strong>" in contributors and "<strong>575</strong>" in contributors
+    assert "0.125000 bits" in contributors and "<dd>375</dd>" in contributors
+    assert "resolved/index.html?contributor=Ada%20Lovelace" in contributors
+    assert "resolved/index.html?agent=Claude%20Opus" in models
+    assert "Claude Opus / GPT-5" in models and "Claude Opus / GPT-5" not in contributors
+    for section in (contributors, models):
+        if shared:
+            assert section.count('href="https://example.org/source/data/row-awards/shared.yaml"') == 2
+            assert section.count("· #71") == section.count("· #72") == 1
+        else:
+            assert section.count('href="https://example.org/source/data/row-awards/curves.yaml"') == 1
+            assert section.count('href="https://example.org/source/data/row-awards/fans.yaml"') == 1
+
+
 def test_open_problems_site_fixture_build(tmp_path):
     import shutil
 
@@ -506,10 +603,12 @@ def test_open_problems_site_fixture_build(tmp_path):
     )
     # Every page renders with valid HTML and zero broken internal links/anchors.
 
-    # The sidebar counts open problems. Secondary links belong to the problems section.
+    # The sidebar puts Progress (Bounds & bounties, Leaderboard, Open problems, Resolved log, FAQ) top-level.
     home = (out_dir / "index.html").read_text(encoding="utf-8")
+    assert '<p class="nav-heading" id="nav-progress">Progress</p>' in home
     assert 'Open problems <span class="nav-count">2</span>' in home
-    assert 'href="problems/leaderboard.html"' not in home
+    assert 'href="problems/bounds.html"' in home
+    assert 'href="problems/leaderboard.html"' in home
 
     # Solved problem page displays verified resolution banner, credit, and labels pre-resolution notes.
     p3 = (out_dir / "problems" / "tbe-op-0003.html").read_text(encoding="utf-8")
@@ -522,7 +621,7 @@ def test_open_problems_site_fixture_build(tmp_path):
 
     # Open Type C problem shows forcing policy, current Status notes label, and Lean statement block.
     p1 = (out_dir / "problems" / "tbe-op-0001.html").read_text(encoding="utf-8")
-    assert "Difficulty D5" in p1 and "2160 points" in p1
+    assert "Difficulty D5" in p1 and "Bounty: 2,160 points" in p1
     assert "The obstacle persists." in p1
     assert "Forcing policy" in p1
     assert "<strong>Status notes:</strong>" in p1
@@ -549,7 +648,8 @@ def test_open_problems_site_fixture_build(tmp_path):
     assert 'id="op-difficulty"' in prob_idx
     assert 'id="op-pager"' in prob_idx
     faq = (out_dir / "problems" / "faq.html").read_text()
-    assert 'id="ratings"' in faq and "<td>2160</td>" in faq
+    assert 'id="ratings"' in faq and "fixed bounty" in faq and "Combinatorial bounds" in faq
+    assert 'id="property-admission"' in faq and "cooldown" not in faq
     assert 'id="op-pager-bottom"' in prob_idx
 
     # Leaderboard renders contributor and agent standings, and links out to the resolved log
@@ -750,13 +850,17 @@ def test_site_js_open_problems_helpers():
     script = f"""
     const s = require({json.dumps(str(js_path))});
     const list = [
-      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", difficulty:"D5", accessible:0.1, flagship:540, ty:"consistency", p:"literature", st:"open", au:"Efimov", src:"s", ln:"Efimov"}},
-      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", difficulty:"D2", accessible:100, flagship:60, ty:"zfc", p:"frontier-mined", st:"open", au:"", src:"s", ln:"Bnd"}},
-      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", difficulty:"unknown", ty:"zfc", p:"frontier-mined", st:"solved", au:"", src:"s", ln:"Slv"}}
+      {{i:"TBE-OP-0001", t:"Efimov", d:"set-theoretic-topology", dl:"Set", g:"S", difficulty:"D5", points:2160, accessible:0.1, flagship:540, ty:"consistency", p:"literature", st:"open", state:"half", au:"Efimov", src:"s", ln:"Efimov"}},
+      {{i:"TBE-OP-0002", t:"Boundary", d:"compacta-homogeneity", dl:"Comp", g:"B", difficulty:"D2", points:60, accessible:100, flagship:60, ty:"zfc", p:"frontier-mined", st:"open", state:"open", au:"", src:"s", ln:"Bnd"}},
+      {{i:"TBE-OP-0003", t:"Solved one", d:"frontier-mined", dl:"Front", g:"C", difficulty:"unknown", points:10, ty:"zfc", p:"frontier-mined", st:"solved", state:"solved", au:"", src:"s", ln:"Slv"}}
     ];
     const easy = s.filterOpenProblems(list, {{status:"all", order:"easy"}});
     const hard = s.filterOpenProblems(list, {{status:"all", order:"hard"}});
     if (easy[0] !== list[1] || hard[0] !== list[0] || hard[2] !== list[2]) throw new Error("difficulty order");
+    const halfOnly = s.filterOpenProblems(list, {{status:"half"}});
+    if (halfOnly.length !== 1 || halfOnly[0].i !== "TBE-OP-0001") throw new Error("half filter failed");
+    const unsolvedOnly = s.filterOpenProblems(list, {{status:"unsolved"}});
+    if (unsolvedOnly.length !== 1 || unsolvedOnly[0].i !== "TBE-OP-0002") throw new Error("unsolved filter failed");
     const rated = s.filterOpenProblems(list, {{difficulty:"D5"}});
     if (rated.length !== 1 || rated[0] !== list[0]) throw new Error("difficulty filter failed");
     if (s.pickWeightedProblem(list.slice(0, 2), "accessible", () => 0.01) !== list[1]) throw new Error("bias");
@@ -782,6 +886,14 @@ def test_site_js_open_problems_helpers():
     if (p2 !== "[1,2,3,null,20]") throw new Error("paginationItems start failed: " + p2);
     const p3 = JSON.stringify(s.paginationItems(10, 20));
     if (p3 !== "[1,null,8,9,10,11,12,null,20]") throw new Error("paginationItems mid failed: " + p3);
+    const yt = s.boundsNiceTicks(23.6, 68.5, 6);
+    if (yt.min !== 20 || yt.max !== 70 || yt.ticks.length < 4) throw new Error("boundsNiceTicks failed");
+    const t0 = Date.parse("2026-12-17T00:00:00Z");
+    const t1 = Date.parse("2026-12-17T18:30:00Z");
+    const rng = s.boundsFormatUtcRange(t0, t1);
+    if (!rng.includes("2026-12-17") || !rng.includes("UTC")) throw new Error("boundsFormatUtcRange failed: " + rng);
+    const tks = s.boundsUtcTicks(t0, t1);
+    if (tks.length < 3 || !tks[0].label.includes(":")) throw new Error("boundsUtcTicks intraday failed");
     console.log("OK");
     """
     res = subprocess.run([node_bin, "-e", script], check=True, capture_output=True, text=True)

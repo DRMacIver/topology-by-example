@@ -5,20 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Baire.Lemmas
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.WeightBounds
+public import TopologyByExample.Theorems.TinyBundle067
+import TopologyByExample.Spaces.FranklinRajagopalanPower
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Main-property closures for the ultrafilter corkscrew trees and Miller attachments
@@ -239,7 +230,7 @@ theorem millerAttach_not_sequentiallyDiscreteSpace :
         ext y
         simp only [mem_singleton_iff, Metric.mem_ball]
         constructor
-        · rintro rfl; simpa using hr
+        · rintro rfl; simpa only [dist_self] using hr
         · intro hy
           have hyne : y ≠ millerOffSeedPoint hCH := by
             intro heq
@@ -360,7 +351,7 @@ theorem millerAttach_not_limitPointCompact [T2Space D] :
   have hbuild_ge : ∀ n : ℕ, g (build 0) + n ≤ g (build n) := by
     intro n
     induction n with
-    | zero => simp
+    | zero => simp only [CharP.cast_eq_zero, add_zero, Std.le_refl]
     | succ k ih =>
       have := hbuild_step k
       push_cast
@@ -562,11 +553,12 @@ theorem millerAttach_card_eq_continuum {D : Type}
           invFun := fun x ↦ if hx : x = millerOffSeedPoint hCH then .inr () else .inl ⟨x, hx⟩
           left_inv := by
             rintro (⟨x, hx⟩ | ⟨⟩)
-            · simp [hx]
-            · simp
+            · simp only [ne_eq, Sum.elim_inl, hx, ↓reduceDIte]
+            · simp only [ne_eq, Sum.elim_inr, ↓reduceDIte]
           right_inv := fun x ↦ by
             by_cases hx : x = millerOffSeedPoint hCH <;> simp [hx] }
-      simpa using mk_congr e
+      simpa only [mk_sum, lift_eq_id, id_eq, mk_fintype, Fintype.card_unique,
+          Nat.cast_one] using mk_congr e
     have hge : 𝔠 ≤ #(Punctured hCH) := by
       by_contra hlt
       push Not at hlt
@@ -724,7 +716,9 @@ private theorem chart_one_ne_topPt (p : UltrafilterPlank) (n : ℕ) : chart 1 p 
     (HalfCorkscrew.point.inj h).1
   have hp : p = UltrafilterPlank.mkNat OnePoint.infty n := (HalfCorkscrew.point.inj h).2
   subst hp
-  simp [slot, UltrafilterPlank.mkNat, UltrafilterPlank.H, UltrafilterPlank.K] at hslot
+  simp only [slot, UltrafilterPlank.H, UltrafilterPlank.mkNat, mem_ofPred_eq, reduceCtorEq,
+      ↓reduceIte, UltrafilterPlank.K, Nat.reduceAdd, Order.lt_two_iff, zero_le, Nat.div_self,
+      zero_add, Nat.reduceDiv, one_ne_zero] at hslot
 
 /-- Wrap `chart 1 p` as an element of `HalfCorkscrew.Ord`. -/
 private def ordChart1 (p : UltrafilterPlank) : HalfCorkscrew.Ord :=
@@ -763,7 +757,8 @@ theorem uct_not_countableChainCondition :
             OnePoint.some '' Ioo a (Order.succ (Order.succ a)) := by
           ext x
           cases x with
-          | infty => simp
+          | infty => simp only [mem_singleton_iff, OnePoint.infty_ne_coe, Order.Ioo_succ_right,
+              mem_image, mem_Ioc, OnePoint.coe_ne_infty, and_false, exists_const]
           | coe c =>
             simp only [mem_singleton_iff, mem_image, mem_Ioo, OnePoint.coe_eq_coe]
             constructor
@@ -780,7 +775,8 @@ theorem uct_not_countableChainCondition :
           Subtype.val ⁻¹'
             ({OnePoint.some (Order.succ a)} ×ˢ {UltrafilterNat.ofNat 0}) := by
         ext ⟨⟨x, u⟩, _⟩
-        simp [UltrafilterPlank.mkNat, Subtype.ext_iff]
+        simp only [UltrafilterPlank.mkNat, mem_singleton_iff, Subtype.ext_iff, Prod.mk.injEq,
+            singleton_prod_singleton, mem_preimage]
       rw [heq]
       exact (h1.prod h2).preimage continuous_subtypeVal
     · have hemp : chart k ⁻¹' {(pt a).val} = ∅ := by
@@ -792,10 +788,12 @@ theorem uct_not_countableChainCondition :
         subst hy
         have hnotH :
             UltrafilterPlank.mkNat (OnePoint.some (Order.succ a)) 0 ∉ UltrafilterPlank.H := by
-          simp [UltrafilterPlank.mkNat, UltrafilterPlank.H]
+          simp only [UltrafilterPlank.H, UltrafilterPlank.mkNat, mem_ofPred_eq, reduceCtorEq,
+              not_false_eq_true]
         have hnotK :
             UltrafilterPlank.mkNat (OnePoint.some (Order.succ a)) 0 ∉ UltrafilterPlank.K := by
-          simp [UltrafilterPlank.mkNat, UltrafilterPlank.K]
+          simp only [UltrafilterPlank.K, UltrafilterPlank.mkNat, mem_ofPred_eq,
+              OnePoint.coe_ne_infty, not_false_eq_true]
         simp only [slot, hnotH, hnotK, ↓reduceIte] at hslot
         exact hk hslot
       rw [hemp]
@@ -832,7 +830,8 @@ theorem uct_not_countableChainCondition :
                 UltrafilterCorkscrewTree.child_mem_descHull hw
                   (by rintro ⟨n, hn⟩; exact p.property.2 n hn.symm)⟩)
         rw [hpre]
-        simpa [topPts] using (isClosed_topPts Set.univ).isOpen_compl
+        simpa only [isOpen_compl_iff, topPts,
+            image_univ] using (isClosed_topPts Set.univ).isOpen_compl
       · by_cases hw0 : w = .apex 0
         · subst hw0
           have hpre : UltrafilterCorkscrewTree.copy (.apex 0) ⁻¹' U a = {(pt a).val} := by
@@ -1343,7 +1342,8 @@ theorem uct_not_countablyParacompactSpace :
     refine ⟨?_, fun w ↦ UltrafilterCorkscrewTree.isClosed_copy_preimage_apex_image w {n}ᶜ⟩
     have : UltrafilterCorkscrewTree.base (B := B) ⁻¹'
         (UltrafilterCorkscrewTree.apex (B := B) '' ({n}ᶜ : Set ℕ)) = ∅ := by
-      ext b; simp
+      ext b; simp only [mem_preimage, mem_image, mem_compl_iff, mem_singleton_iff, reduceCtorEq,
+          and_false, exists_const, mem_empty_iff_false]
     rw [this]; exact isClosed_empty
   have hUcov : ⋃ n : ℕ, U n = Set.univ := by
     refine eq_univ_of_forall fun x ↦ mem_iUnion.mpr ?_
@@ -1419,7 +1419,8 @@ theorem uct_not_countablyParacompactSpace :
     have hcompl : ({n : ℕ | UltrafilterPlank.mkNat (OnePoint.some β) n ∈ f ⁻¹' O₀})ᶜ ∈ freeU :=
       mem_freeU_of_cofinite (by simpa using hfin)
     have hemp : (∅ : Set ℕ) ∈ (freeU : Filter ℕ) := by
-      simpa using Filter.inter_mem hA hcompl
+      simpa only [empty_notMem, mem_preimage, inf_compl_self,
+          bot_eq_empty] using Filter.inter_mem hA hcompl
     exact Filter.empty_notMem (freeU : Filter ℕ) hemp
   have hsub_fin : (fun n ↦ (⟨v n, hvV n⟩ : V)) ''
       {n : ℕ | UltrafilterPlank.mkNat (OnePoint.some β) n ∈ f ⁻¹' O₀} ⊆
@@ -1521,8 +1522,10 @@ private theorem isClosedEmbedding_embOmegaOne (B : Type) [TopologicalSpace B] :
             have hcompl : (OnePoint.some '' F ∪ {OnePoint.infty})ᶜ = OnePoint.some '' Fᶜ := by
               ext x
               cases x with
-              | infty => simp
-              | coe a => simp
+              | infty => simp only [union_singleton, mem_compl_iff, mem_insert_iff, mem_image,
+                  OnePoint.coe_ne_infty, and_false, exists_const, or_false, not_true_eq_false]
+              | coe a => simp only [union_singleton, mem_compl_iff, mem_insert_iff,
+                  OnePoint.coe_ne_infty, mem_image, OnePoint.some_eq_iff, exists_eq_right, false_or]
             rw [hcompl]
             exact OnePoint.isOpenEmbedding_coe.isOpenMap _ hFc.isOpen_compl
           exact (hFcl_op.prod UltrafilterNat.isClosed_singleton_infty).preimage
@@ -1537,7 +1540,7 @@ private theorem isClosedEmbedding_embOmegaOne (B : Type) [TopologicalSpace B] :
             have hy_eq := (HalfCorkscrew.point.inj hy).2
             subst hy_eq
             have hH : UltrafilterPlank.mkCoe a .infty ∈ UltrafilterPlank.H := rfl
-            simp [slot, hH] at hslot
+            simp only [slot, hH, ↓reduceIte, Nat.reduceDiv] at hslot
             omega
           rw [hemp]; exact isClosed_empty
       · rcases hy with ⟨_, ⟨a, _, rfl⟩, hzy⟩
@@ -1545,7 +1548,7 @@ private theorem isClosedEmbedding_embOmegaOne (B : Type) [TopologicalSpace B] :
         have hy_eq := (HalfCorkscrew.point.inj hzy).2
         subst hy_eq
         have hH : UltrafilterPlank.mkCoe a .infty ∈ UltrafilterPlank.H := rfl
-        simp [slot, hH] at hslot
+        simp only [slot, hH, ↓reduceIte, Nat.reduceDiv] at hslot
         omega
     · by_cases hwF : w ∈ embOmegaOne B '' F
       · have hpre :

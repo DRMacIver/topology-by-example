@@ -5,14 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TodorcevicStrongS
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Batch 7 Parcel B (Part 3): Nyikos–Bella `CH` radial scattered separable compactum
@@ -376,10 +370,10 @@ theorem exists_cotowerData (hCH : Cardinal.continuum.{0} = aleph 1) :
         intro n k
         dsimp only [c, r]
         cases h1 : enum n with
-        | none => simp
+        | none => simp only [empty_subset, inf_of_le_left, finite_empty]
         | some β =>
           cases h2 : enum k with
-          | none => simp
+          | none => simp only [empty_subset, inf_of_le_right, finite_empty]
           | some γ => exact hCR_prev β.val (mem_Iio.1 β.property) γ.val (mem_Iio.1 γ.property)
       have hcoinf : ∀ m, (((⋃ n ≤ m, c n) ∪ (⋃ k ≤ m, r k))ᶜ).Infinite := by
         intro m
@@ -470,7 +464,7 @@ theorem exists_cotowerData (hCH : Cardinal.continuum.{0} = aleph 1) :
             have hdisj : Disjoint V (R α) := (hCRV.mono_left subset_union_right).symm
             rw [hdisj.inter_eq]; exact finite_empty
           · obtain ⟨k, hk⟩ := henum_surj ⟨γ.val, mem_Iio.2 hlt⟩
-            have hrk : r k = R γ.val := by simp [r, hk]
+            have hrk : r k = R γ.val := by simp only [hk, r]
             exact hrk ▸ hV_r k
         refine (hVinf.sdiff hV_R).mono fun x hx hxU ↦ ?_
         rcases hxU with hxC | hxR
@@ -560,18 +554,18 @@ def lowC (D : CotowerData) : WithBot OmegaOne → Set ℕ
 theorem lowC_almostSubset {g g' : WithBot OmegaOne} (h : g ≤ g') :
     (lowC D g \ lowC D g').Finite := by
   induction g with
-  | bot => simp
+  | bot => simp only [lowC_bot, empty_sdiff, finite_empty]
   | coe γ =>
     induction g' with
     | bot => exact absurd h (by simp)
     | coe δ =>
       rcases eq_or_lt_of_le (WithBot.coe_le_coe.1 h) with rfl | hlt
-      · simp
+      · simp only [lowC_coe, _root_.sdiff_self, bot_eq_empty, finite_empty]
       · exact D.C_almostSubset hlt
 
 theorem C_almostSubset_le {α β : OmegaOne} (h : α ≤ β) : (D.C α \ D.C β).Finite := by
   rcases eq_or_lt_of_le h with rfl | hlt
-  · simp
+  · simp only [_root_.sdiff_self, bot_eq_empty, finite_empty]
   · exact D.C_almostSubset hlt
 
 /-- Basic open-compact neighbourhood `B(g, α, F)` of `idx α`. -/
@@ -581,11 +575,13 @@ def basic (D : CotowerData) (g : WithBot OmegaOne) (α : OmegaOne) (F : Finset �
 
 @[simp] theorem idx_mem_basic {g : WithBot OmegaOne} {α β : OmegaOne} {F : Finset ℕ} :
     idx β ∈ basic D g α F ↔ g < β ∧ β ≤ α := by
-  simp [basic]
+  simp only [basic, mem_union, mem_image, mem_ofPred_eq, idx_inj, exists_eq_right, Set.mem_sdiff,
+      SetLike.mem_coe, nat_ne_idx, and_false, exists_const, or_false]
 
 @[simp] theorem nat_mem_basic {g : WithBot OmegaOne} {α : OmegaOne} {F : Finset ℕ} {n : ℕ} :
     nat n ∈ basic D g α F ↔ n ∈ D.C α ∧ n ∉ lowC D g ∧ n ∉ F := by
-  simp [basic, and_assoc]
+  simp only [basic, mem_union, mem_image, mem_ofPred_eq, idx_ne_nat, and_false, exists_const,
+      Set.mem_sdiff, SetLike.mem_coe, and_assoc, nat_inj, ↓existsAndEq, and_true, false_or]
 
 theorem basic_anti {g : WithBot OmegaOne} {α : OmegaOne} {F F' : Finset ℕ} (h : F ⊆ F') :
     basic D g α F' ⊆ basic D g α F := by
@@ -594,7 +590,7 @@ theorem basic_anti {g : WithBot OmegaOne} {α : OmegaOne} {F F' : Finset ℕ} (h
   | nat n =>
     simp only [nat_mem_basic] at hx ⊢
     exact ⟨hx.1, hx.2.1, fun hn ↦ hx.2.2 (h hn)⟩
-  | idx β => simpa using hx
+  | idx β => simpa only [idx_mem_basic] using hx
 
 theorem exists_basic_subset {g g' : WithBot OmegaOne} {α β : OmegaOne}
     (hg : g ≤ g') (hβα : β ≤ α) (F : Finset ℕ) :
@@ -664,7 +660,7 @@ theorem isOpen_singleton_nat (n : ℕ) : IsOpen ({nat n} : Set (LocalSpace D)) :
 
 theorem isOpen_image_nat (S : Set ℕ) : IsOpen (nat '' S : Set (LocalSpace D)) := by
   have hEq : (nat '' S : Set (LocalSpace D)) = ⋃ n ∈ S, {nat n} := by
-    ext x; simp [eq_comm]
+    ext x; simp only [mem_image, eq_comm, mem_iUnion, mem_singleton_iff, exists_prop]
   rw [hEq]
   exact isOpen_biUnion fun n _ ↦ isOpen_singleton_nat n
 
@@ -880,7 +876,7 @@ theorem dense_range_nat (D : CotowerData) : Dense (range (nat : ℕ → LocalSpa
     obtain ⟨⟨g, F⟩, hgα, hsub⟩ := (hasBasis_nhds_idx α).mem_iff.1 (hUo.mem_nhds hx)
     have hinf : (D.C α \ lowC D g).Infinite := by
       cases g with
-      | bot => simpa using D.C_infinite α
+      | bot => simpa only [lowC_bot, sdiff_empty] using D.C_infinite α
       | coe γ => exact D.C_strict (WithBot.coe_lt_coe.1 hgα)
     obtain ⟨n, ⟨hnC, hng⟩, hnF⟩ := (hinf.sdiff F.finite_toSet).nonempty
     exact ⟨nat n, hsub (nat_mem_basic.2 ⟨hnC, hng, hnF⟩), n, rfl⟩

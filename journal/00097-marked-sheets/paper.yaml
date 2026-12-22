@@ -1,0 +1,198 @@
+id: TBE-J-00097
+slug: marked-sheets
+title: "Finite Sums of Rigid Spaces and Homeomorphism Groups of One-Point Connectifications"
+short_title: "Finite sums of rigid spaces and one-point connectifications"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Continua & Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude Opus 5.5"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude Opus 5.5"
+contributors:
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the marked tree construction, the dense-branch criterion, and the tree dimension arguments"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the sheet actions, dimension transfer, and the fixed-point argument for dyadic Erdős space"
+open_problems: []
+spaces:
+  - marker-tree-nat-triple
+  - marker-tree-cut-triple
+  - marker-tree-sum-triple
+  - marker-tree-rsw-triple
+  - rsw-two-coordinate-section
+  - rsw-section-sum
+  - rsw-space
+lean_declarations:
+  - TopologyByExample.HasDispersionPoint.biconnectedSpace
+  - TopologyByExample.BiconnectedSpace.subsingleton_or_subsingleton
+  - TopologyByExample.RigidSpace.clopen_partial_identity
+  - TopologyByExample.RigidSpace.fst_eq
+  - TopologyByExample.RigidSpace.same_orbit_iff
+  - TopologyByExample.RigidSpace.continuous_inverse_evaluation
+  - TopologyByExample.RigidSpace.act
+  - TopologyByExample.RigidSpace.permAt
+  - TopologyByExample.RigidSpace.continuous_permAt
+  - TopologyByExample.RigidSpace.act_permAt
+  - TopologyByExample.RigidSpace.isLocallyConstant_permAt
+  - TopologyByExample.RigidSpace.actionEquiv
+  - TopologyByExample.RigidSpace.actionEquiv_symm_apply
+  - TopologyByExample.RigidSpace.map_fibre
+  - TopologyByExample.RigidSpace.cancelDiscrete
+  - TopologyByExample.MarkedSheets.separating_retractions
+  - TopologyByExample.MarkedSheets.exponent_eq
+  - TopologyByExample.MarkedSheets.finite_closure_of_power
+  - TopologyByExample.MarkedSheets.finite_closure
+  - TopologyByExample.MarkedSheets.split_product
+  - TopologyByExample.MarkedSheets.uncountable_of_split
+  - TopologyByExample.MarkedSheets.pow_factorial
+  - TopologyByExample.MarkedSheets.locallyConstant_abelian_iff
+  - TopologyByExample.MarkedSheets.abelian_iff
+  - TopologyByExample.MarkedSheets.exponent_three
+  - TopologyByExample.MarkedSheets.exponent_three_locallyConstant
+  - TopologyByExample.NormInfinityExtension.isGδ_extension
+  - TopologyByExample.NormInfinityExtension.isSeparable_extension
+  - TopologyByExample.NormInfinityExtension.punctured
+  - TopologyByExample.NormInfinityExtension.isClosedEmbedding_incl_comp
+  - TopologyByExample.NormInfinityExtension.hasDispersionPoint
+  - TopologyByExample.fixes_dispersion_point
+  - TopologyByExample.MarkedSheets.restrictEquiv
+  - TopologyByExample.MarkedSheets.norm_sheets_map
+  - TopologyByExample.MarkedSheets.fullGroup
+  - TopologyByExample.MarkedSheets.fullGroup_apply
+  - TopologyByExample.MarkedSheets.same_orbit_incl_iff
+  - TopologyByExample.MarkedSheets.compactOpen_of_sheets
+  - TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
+  - TopologyByExample.CompleteErdosInfinity.constant_of_moves_point
+  - TopologyByExample.CompleteErdosInfinity.fixedPointProperty_of_dense_branches
+  - TopologyByExample.CompleteErdosInfinity.fixedPointProperty_of_dense_maps
+  - TopologyByExample.MarkerPiece.piece
+  - TopologyByExample.MarkerPiece.ncard_R
+  - TopologyByExample.MarkerPiece.norm_le_of_mem_R
+  - TopologyByExample.MarkerPiece.norm_embed_sub_c0_le
+  - TopologyByExample.MarkerPiece.isGδ_piece
+  - TopologyByExample.MarkerPiece.isSeparable_piece
+  - TopologyByExample.MarkerPiece.exists_ne_near
+  - TopologyByExample.MarkerPiece.sep
+  - TopologyByExample.MarkerPiece.insep
+  - TopologyByExample.PolishBaseEmbedding.exists_isGδ_embedding
+  - TopologyByExample.MarkerSpace.data
+  - TopologyByExample.MarkerSpace.isGδ_W
+  - TopologyByExample.MarkerSpace.isSeparable_W
+  - TopologyByExample.MarkerSpace.norm_rootEmb
+  - TopologyByExample.MarkerSpace.isClosedEmbedding_rootEmb
+  - TopologyByExample.MarkerTree.Marking.qclass_eq_marker
+  - TopologyByExample.MarkerTree.Marking.qclass_eq_singleton
+  - TopologyByExample.MarkerTree.Marking.eq_refl
+  - TopologyByExample.MarkerSpace.rigidSpace_W
+  - TopologyByExample.MarkerSpace.finite_qclass
+  - TopologyByExample.MarkerSpace.totallyDisconnectedSpace_W
+  - TopologyByExample.MarkerSpace.exists_norm_gt
+  - TopologyByExample.MarkerSpace.locallyFinite_S
+  - TopologyByExample.MarkerSpace.isClopen_C
+  - TopologyByExample.MarkerSpace.dense_erdosBranch
+  - TopologyByExample.MarkedSheets.discrete_retract
+  - TopologyByExample.MarkedSheets.Space
+  - TopologyByExample.MarkedSheets.groupEquiv
+  - TopologyByExample.MarkedSheets.groupEquiv_apply
+  - TopologyByExample.MarkedSheets.split_symmetric_product
+  - TopologyByExample.MarkedSheets.unbounded_clopen
+  - TopologyByExample.MarkedSheets.map_point
+  - TopologyByExample.MarkedSheets.compactOpenHomeoGroup
+  - TopologyByExample.MarkedSheets.abelianHomeomorphismGroup_iff
+  - TopologyByExample.MarkedSheets.not_countableHomeomorphismGroup
+  - TopologyByExample.MarkedSheets.fixedPointProperty
+  - TopologyByExample.MarkedSheets.constant_of_moves_point
+  - TopologyByExample.PolishSpaces.coveringDimLe_of_iUnion_isClosed
+  - TopologyByExample.MarkedSheets.coveringDimLe_of_zero_cover
+  - TopologyByExample.PolishSpaces.weaklyInfiniteDimensional_of_countable_union
+  - TopologyByExample.MarkerSpace.level_phiV
+  - TopologyByExample.MarkerSpace.kadec_phiV
+  - TopologyByExample.MarkerSpace.exists_cover_carrierR
+  - TopologyByExample.MarkerSpace.coveringDimLe_W_iff
+  - TopologyByExample.MarkerSpace.countableDimensionalSpace_W
+  - TopologyByExample.MarkerSpace.weaklyInfiniteDimensionalSpace_W_iff
+  - TopologyByExample.MarkedSheets.isClosedEmbedding_base
+  - TopologyByExample.MarkedSheets.closed_cover
+  - TopologyByExample.MarkedSheets.not_coveringDimLe_zero
+  - TopologyByExample.MarkedSheets.coveringDimLe_iff
+  - TopologyByExample.MarkedSheets.countableDimensionalSpace_iff
+  - TopologyByExample.MarkedSheets.weaklyInfiniteDimensionalSpace_iff
+  - TopologyByExample.MarkedSheets.coveringDimLe_cube
+  - TopologyByExample.MarkedSheets.cut_coordinate_map
+  - TopologyByExample.MarkedSheets.coveringDimLe_cut
+  - TopologyByExample.FiniteRSW.not_coveringDimLe
+  - TopologyByExample.FiniteRSW.cut_totallySeparated
+  - TopologyByExample.FiniteRSW.not_finiteDimensional
+  - TopologyByExample.FiniteRSW.sum_totallySeparated
+  - TopologyByExample.rswSpace_completelyMetrizable
+  - TopologyByExample.rswSpace_totallySeparated
+  - TopologyByExample.rswSpace_not_weaklyInfiniteDimensional
+  - TopologyByExample.MarkedSheets.infinite_cut
+  - TopologyByExample.MarkedSheets.dimension_of_cut
+  - TopologyByExample.MarkedSheets.tripleProperties
+  - TopologyByExample.MarkedSheets.exists_exact_dimension
+  - TopologyByExample.MarkedSheets.exists_countable_dimension
+  - TopologyByExample.MarkedSheets.exists_strongly_infinite_dimension
+  - TopologyByExample.MarkedSheets.MarkerTripleNat.dimension
+summary: >-
+  Determines the homeomorphism group of any disjoint sum of copies of a rigid
+  space without separation hypotheses, proves cancellation of nonempty finite
+  discrete factors, gives a criterion for extending the full homeomorphism
+  group across a one-point connectification, and constructs biconnected Polish
+  spaces of every positive finite or infinite dimension class with the
+  fixed-point property and uncountable nonabelian locally finite homeomorphism
+  groups of exponent six.
+abstract: >-
+  We prove that without any separation hypotheses, every homeomorphism of a
+  disjoint sum $X \times I$ of copies of a rigid topological space $X$
+  (indexed by an arbitrary discrete space $I$) preserves the first coordinate
+  and permutes each fibre $\{x\} \times I$. For finite $I$, this identifies the
+  full homeomorphism group $\mathrm{Homeo}(X \times I)$ with the group
+  $\mathrm{LC}(X, \mathrm{Sym}(I))$ of locally constant maps into the finite
+  symmetric group, and yields cancellation of nonempty finite discrete factors
+  whenever one base is rigid: $Y \times I \cong X \times I$ implies $Y \cong X$.
+  We then establish a norm-growth criterion ensuring that adjoining a point at
+  infinity to a subset of a normed space preserves its entire homeomorphism
+  group and makes the compact-open topology on $\mathrm{Homeo}((W \times I_n)^+)$
+  a group topology. Applying these results to marked railway trees $W(Z)$ over
+  infinite totally separated Polish spaces $Z$, we construct for every $n \ge 1$
+  a biconnected Polish space $P_n(Z)$ with a dispersion point $p$, the
+  fixed-point property, and full homeomorphism group $\mathrm{LC}(W(Z), S_n)$
+  fixing $p$ with $n$-point orbits elsewhere; for $n = 3$, this group is
+  uncountable, nonabelian, locally finite, residually finite, and of exponent
+  six. Moreover, $\dim P_n(Z) \le d$ if and only if $d \ge 1$ and $\dim Z \le d$,
+  and countable dimensionality and weak infinite dimensionality of $P_n(Z)$ are
+  each equivalent to the corresponding property of $Z$. Using explicit
+  totally separated Polish root spaces, we realise every positive finite
+  covering dimension, unbounded countable dimension, and strong infinite
+  dimension with the same fixed-point and homeomorphism-group properties.
+novelty_note: >-
+  This article characterizes the homeomorphism group of an arbitrary disjoint
+  sum of copies of a rigid topological space without separation axioms, proves
+  cancellation of nonempty finite discrete factors when one base is rigid,
+  gives a criterion for preserving the full homeomorphism group under a
+  one-point connectification, and applies these tools to marked railway trees
+  to build biconnected Polish spaces with the fixed-point property, prescribed
+  covering or infinite dimension, and homeomorphism group
+  $\mathrm{LC}(W(Z), S_n)$. Background on Boolean powers of groups appears in
+  Neumann and Yamamuro (1965), Lawrence (1981), and Apps (1982), with the rigid
+  Stone space case discussed by YCor (2018) and the two-sheet complete Boolean
+  algebra comparison by Monk (2018). Related results on homeomorphism-group
+  realisations appear in Kannan and Rajagopalan (1972), on one-point
+  connectifications of Erdős spaces in Abry, Dijkstra, and van Mill (2007), and
+  on dimension-theoretic codings in Rubin, Schori, and Walsh (1979) and Pol
+  (1981). All proofs here are self-contained; no claim of priority is made
+  beyond the cited literature.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00097-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00097-v1.0.0.pdf"

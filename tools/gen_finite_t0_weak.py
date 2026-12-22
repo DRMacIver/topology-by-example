@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).parent))
 import gen_finite_t0_finite_pi as finite  # noqa: E402
 import gen_finite_t0_free_pi as free  # noqa: E402
-import gen_finite_t0_graphs as graphs  # noqa: E402
 import gen_finite_t0_mixed as mixed  # noqa: E402
 import gen_finite_t0_witnesses as projected  # noqa: E402
 from finite_poset_search import Order  # noqa: E402
@@ -193,11 +191,6 @@ ROWS: dict[int, Order] = {
 }
 
 
-def header(imports: list[str], title: str, description: str) -> str:
-    return graphs.header(imports, title, description).replace("gen_finite_t0_graphs.py",
-                                                            "gen_finite_t0_weak.py")
-
-
 def weak_cores() -> list[Order]:
     from finite_t0_reduce import height
 
@@ -210,108 +203,22 @@ def weak_cores() -> list[Order]:
     return result
 
 
-def trace(down: Order, mask: int) -> tuple[int, str] | None:
+def trace(down: Order, mask: int) -> tuple[int, list[tuple[int, int]]] | None:
     """Dismantle a nonempty subspace to one point using the ambient labels."""
     labels = projected.bits(mask)
     steps, core = projected.dismantle(projected.restrict(down, labels))
     if core.bit_count() != 1:
         return None
     survivor = labels[core.bit_length() - 1]
-    return survivor, projected.pair_list((labels[x], labels[y]) for x, y in steps)
+    return survivor, [(labels[x], labels[y]) for x, y in steps]
 
 
-def proof(down: Order) -> str:
+def weak_point(down: Order):
     full = (1 << len(down)) - 1
     for x, up in enumerate(projected.ups_of(down)):
         masks = [up ^ (1 << x), full ^ (1 << x)]
         checks = [trace(down, m) for m in masks]
         if None in checks:
             continue
-        lines = [f"  apply Code.agrees_of_weak_point ⟨{x}, by decide⟩"]
-        for m, (y, steps) in zip(masks, checks, strict=True):
-            check = ("by simp only [Set.mem_Ioi, lt_iff_le_not_ge]; decide +kernel"
-                     if m == masks[0] else "by decide +kernel")
-            lines.append(f"""  · exact Code.contractible_mask_realization hu (m := {m})
-      ({check})
-      ⟨{y}, by decide⟩ (steps := {steps}) (by decide +kernel)""")
-        return "\n".join(lines)
+        return x, checks
     raise ValueError("no strict upper set and complement both dismantle to points")
-
-
-def generate_cores(cores: list[Order]) -> str:
-    body = [header(["ReducedWeakPoint"], "Weakly contractible cores",
-                   """A point with dismantlable strict upper set has dismantlable complement
-in each of these spaces. Rational acyclicity gives the fixed-point property."""),
-            """namespace TopologyByExample.FinitePoset.ReducedWeakCores
-"""]
-    for i, c in enumerate(cores):
-        body.append(projected.wrap(f"""/-- A weakly contractible core on {len(c)} points. -/
-def weak{i}Code : Code := ⟨{projected.nat_list(c)}, by decide +kernel⟩
-
-theorem weak{i}_agrees : HomotopyValues.contractible.Agrees weak{i}Code.Space := by
-  have hu : weak{i}Code.upsOK {projected.nat_list(projected.ups_of(c))} = true := by decide +kernel
-{proof(c)}
-
-/-- The nine homotopy coordinates of the core. -/
-def weak{i}Data : ComponentHomotopyData weak{i}Code := ⟨.contractible, weak{i}_agrees⟩
-
-/-- Short name for the fixed-point certificate. -/
-abbrev core{i:02d} := weak{i}Code
-
-theorem core{i:02d}_fpp : OrderFixedPointProperty core{i:02d}.Space :=
-  fixedPointProperty_iff.mp (Code.fixedPointProperty_of_agrees weak{i}_agrees rfl)
-"""))
-    body.append("end TopologyByExample.FinitePoset.ReducedWeakCores\n")
-    return "\n".join(body)
-
-
-def generate_rows(index: int, cores: list[Order]) -> str:
-    namespace = f"TopologyByExample.FinitePoset.{PREFIX}{index}"
-    body = [header([mixed.PREFIX, PREFIX + "Cores"], f"Weak point reductions, part {index + 1}",
-                   """The partitions reduce each component to a previously certified space
-or to a core with a weak point and dismantlable complement."""),
-            f"""namespace {namespace}
-
-open MapSearch Pi1Cert.Examples ReducedWeakCores
-"""]
-    named = free.previous() + [(f"weak{i}", c) for i, c in enumerate(cores)]
-    fixed = tuple(projected.CoreClass(i, c) for i, c in enumerate(cores))
-    return finite.row_body(body, namespace, named, ROWS, list(ROWS)[index::PARTS],
-                           try_squares=True, fixed=fixed)
-
-
-def aggregate() -> str:
-    parts = [f"{PREFIX}{i}" for i in range(PARTS)]
-    result = header(parts, "Weak point reductions",
-                    "Check the cumulative list of words for repetitions.")
-    return mixed.combine(result, PREFIX, parts + [mixed.PREFIX], mixed.count() + len(ROWS))
-
-
-def generate() -> dict[Path, str]:
-    cores = weak_cores()
-    base = "FiniteT0" + PREFIX
-    files = {finite.DIRECTORY / f"{base}Cores.lean": generate_cores(cores)}
-    for i in range(PARTS):
-        files[finite.DIRECTORY / f"{base}{i}.lean"] = generate_rows(i, cores)
-    files[finite.DIRECTORY / f"{base}.lean"] = aggregate()
-    return files
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--study", type=Path)
-    args = parser.parse_args()
-    if args.study:
-        finite.check_snapshot(args.study, ROWS)
-    for path, text in generate().items():
-        if args.check:
-            if not path.exists() or path.read_text() != text:
-                raise SystemExit(f"stale generated file {path}")
-        elif not path.exists() or path.read_text() != text:
-            path.write_text(text)
-    print(f"{len(ROWS)} full words using {len(weak_cores())} additional cores")
-
-
-if __name__ == "__main__":
-    main()

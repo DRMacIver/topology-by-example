@@ -1,0 +1,27 @@
+problem_id: TBE-OP-1342
+awards:
+- resolution: literature_resolution
+  side: consistent
+  date: '2026-12-16'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Antigravity
+  model: Gemini 4 Neon
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineIndependence.op1342_of_diamond
+  forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+  notes: Consistent positive direction under diamond via the square of Ivanov zero-dimensional
+    compactum (non-sequentially-compact countably tight compact Hausdorff space);
+    discovered automatically by the topological space query engine.
+  points: 30
+- resolution: literature_resolution
+  side: consistent_not
+  date: '2026-12-16'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Antigravity
+  model: Gemini 4 Neon
+  lean_declaration: TopologyByExample.OpenProblems.Solutions.QueryEngineIndependence.not_op1342_of_pfa_tower
+  forcing_declaration: TopologyByExample.Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact
+  notes: Consistent negative direction under PFA + (t = c) (relative to a supercompact
+    cardinal) via Balogh sequentiality theorem; completes the independence proof.
+  points: 30

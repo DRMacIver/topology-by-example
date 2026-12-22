@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.KModifiedHewittBernsteinTPD.Space
-  module: TopologyByExample.Spaces.KModifiedHewittBernsteinTPD
+  module: TopologyByExample.Spaces.SparseTwin040
 forms:
   subject: the K-modified Hewitt condensed Bernstein TPD corkscrew
 ---

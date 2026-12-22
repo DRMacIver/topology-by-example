@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [locally-relatively-compact]
 conclusion: weakly-locally-compact
 status: lean
-lean: instance
+lean: TopologyByExample.LocallyRelativelyCompactSpace.weaklyLocallyCompactSpace
 cross_ids:
   pi-base: [T000007]
 ---

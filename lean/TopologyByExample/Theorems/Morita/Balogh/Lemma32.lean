@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.Morita.Balogh.Prop31
+import TopologyByExample.Theorems.Morita.Balogh.Ctrl
 
 /-!
 # Balogh's spaces: the reflection lemma (Lemma 3.2)

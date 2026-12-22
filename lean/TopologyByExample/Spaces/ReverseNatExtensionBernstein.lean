@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.TinyBundle003
 public import TopologyByExample.Theorems.RayExtensions
 
 /-!
@@ -44,11 +44,12 @@ theorem ultraconnectedSpace : UltraconnectedSpace ReverseNatExtensionBernstein :
 /-- `ReverseNatExtensionBernstein` is completely normal. -/
 theorem completelyNormalSpace : CompletelyNormalSpace ReverseNatExtensionBernstein := inferInstance
 
-/-- `ReverseNatExtensionBernstein` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace ReverseNatExtensionBernstein := by
+/-- `ReverseNatExtensionBernstein` is not injectively path connected. -/
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    ReverseNatExtensionBernstein := by
   let _ : TotallyPathDisconnectedSpace BernsteinPlane.carrier :=
     BernsteinPlane.totally_path_disconnected
-  exact ReverseNatExtension.not_arcConnectedSpace
+  exact ReverseNatExtension.not_injectivelyPathConnectedSpace
 
 /-- `ReverseNatExtensionBernstein` is locally connected. -/
 theorem locallyConnectedSpace : LocallyConnectedSpace ReverseNatExtensionBernstein := by

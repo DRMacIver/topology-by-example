@@ -5,15 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Compactness.CountablyCompact
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.GDelta.Basic
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import TopologyByExample.Spaces.OmegaOne
-import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SmallClasses
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Right order topologies

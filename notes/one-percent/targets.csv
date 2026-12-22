@@ -1,0 +1,259 @@
+rank,hits,profiles,percentage,family,excluded_conjunction
+1,5981,53232,11.2357,compact-unions,k1-space k-menger ~sigma-compact
+2,4936,53232,9.2726,compact-unions,k-menger countable-tightness ~sigma-compact
+3,4780,53232,8.9796,compact-unions,k1-space k-menger ~markov-menger
+4,4780,53232,8.9796,compact-unions,k1-space k-menger ~sigma-relatively-compact
+5,3895,53232,7.317,compact-unions,k-menger countable-tightness ~markov-menger
+6,3895,53232,7.317,compact-unions,k-menger countable-tightness ~sigma-relatively-compact
+7,3564,53232,6.6952,compact-unions,k2-space k-menger ~sigma-compact
+8,3216,53232,6.0415,path-homology,torsion-free-fundamental-group fixed-point-property path-connected ~simply-connected
+9,3191,53232,5.9945,single-k-choices,k-menger subparacompact ~strategically-k-rothberger
+10,2958,53232,5.5568,compact-unions,k1-space k-rothberger ~sigma-compact
+11,2854,53232,5.3614,compact-unions,k2-space k-menger ~markov-menger
+12,2854,53232,5.3614,compact-unions,k2-space k-menger ~sigma-relatively-compact
+13,2750,53232,5.1661,single-k-choices,k-menger countably-paracompact ~strategically-k-rothberger
+14,2730,53232,5.1285,compact-tests,k1-space semiregular pseudoradial ~k2-space
+15,2533,53232,4.7584,diagonal-size,cardinality-less-than-2-to-c k-lindelof countable-spread ~weight-at-most-c
+16,2496,53232,4.6889,compact-unions,k-rothberger countable-tightness ~sigma-compact
+17,2426,53232,4.5574,omega-covers,omega-lindelof pseudocompact countably-metacompact ~omega-menger
+18,2426,53232,4.5574,omega-covers,omega-lindelof pseudocompact metacompact ~omega-menger
+19,2425,53232,4.5555,path-homology,torsion-free-fundamental-group fixed-point-property locally-path-connected ~simply-connected
+20,2359,53232,4.4315,compact-unions,k1-space k-rothberger ~markov-menger
+21,2359,53232,4.4315,compact-unions,k1-space k-rothberger ~sigma-relatively-compact
+22,2350,53232,4.4146,sequences,pseudoradial countable-tightness k2-space ~sequential
+23,2328,53232,4.3733,path-homology,torsion-free-fundamental-group fixed-point-property ~trivial-first-homology
+24,2285,53232,4.2925,normal-refinements,normal countable-extent open-components ~strongly-collectionwise-normal
+25,2218,53232,4.1667,path-homology,torsion-free-fundamental-group fixed-point-property ~abelian-fundamental-group
+26,2199,53232,4.131,countable-refinements,countably-paracompact submetacompact ~metacompact
+27,2193,53232,4.1197,sequential-size,weight-at-most-c pseudoradial t0 countable-chain-condition ~cardinality-at-most-c
+28,2174,53232,4.084,diagonal-size,cardinality-less-than-2-to-c strategically-menger countable-spread ~weight-at-most-c
+29,2106,53232,3.9563,compact-neighbourhoods,k1-space k-menger second-category nowhere-locally-compact
+30,2069,53232,3.8868,path-homology,torsion-free-fundamental-group fixed-point-property injectively-path-connected ~simply-connected
+31,2038,53232,3.8285,sequential-size,below-measurable density-at-most-c pseudoradial ~cardinality-at-most-2-to-c
+32,2024,53232,3.8022,path-homology,h-space torsion-free-homology ~torsion-free-fundamental-group
+33,1982,53232,3.7233,compact-unions,k-rothberger countable-tightness ~markov-menger
+34,1982,53232,3.7233,compact-unions,k-rothberger countable-tightness ~sigma-relatively-compact
+35,1955,53232,3.6726,countable-refinements,countably-metacompact meta-lindelof t1 ~metacompact
+36,1840,53232,3.4566,diagonal-size,cardinality-at-most-c k-lindelof countable-spread ~weight-at-most-c
+37,1839,53232,3.4547,sequential-size,below-measurable pseudoradial countable-chain-condition ~cardinality-at-most-2-to-c
+38,1835,53232,3.4472,normal-refinements,collectionwise-normal countable-extent open-components ~strongly-collectionwise-normal
+39,1822,53232,3.4228,sequential-size,weight-at-most-c pseudoradial t0 countable-tightness ~cardinality-at-most-c
+40,1806,53232,3.3927,compact-tests,closed-retracts unique-sequential-limits ~coherent
+41,1791,53232,3.3645,countable-refinements,countably-metacompact meta-lindelof semiregular ~metacompact
+42,1777,53232,3.3382,omega-covers,lindelof pseudocompact ~omega-lindelof
+43,1773,53232,3.3307,compact-unions,k2-space k-rothberger ~sigma-compact
+44,1716,53232,3.2236,local-arcs,locally-injectively-path-connected lc-one semi-hausdorff ~locally-arc-connected
+45,1710,53232,3.2124,local-arcs,locally-path-connected semi-hausdorff semiregular ~locally-arc-connected
+46,1710,53232,3.2124,local-arcs,t1 locally-path-connected semiregular ~locally-arc-connected
+47,1694,53232,3.1823,single-k-choices,k-menger subparacompact ~k-rothberger
+48,1691,53232,3.1767,diagonal-size,cardinality-less-than-2-to-c countable-spread countable-pi-character ~weight-at-most-c
+49,1667,53232,3.1316,compact-neighbourhoods,k-menger second-category countable-tightness nowhere-locally-compact
+50,1632,53232,3.0658,omega-covers,lindelof pseudocompact countably-metacompact t1 ~omega-menger
+51,1632,53232,3.0658,omega-covers,lindelof pseudocompact metacompact t1 ~omega-menger
+52,1632,53232,3.0658,omega-covers,pseudocompact countable-extent metacompact t1 ~omega-menger
+53,1609,53232,3.0226,diagonal-size,cardinality-less-than-2-to-c k-menger countable-spread ~weight-at-most-c
+54,1586,53232,2.9794,diagonal-size,density-at-most-c k-lindelof countable-spread countable-pi-character ~weight-at-most-c
+55,1568,53232,2.9456,diagonal-size,cardinality-at-most-c strategically-menger countable-spread ~weight-at-most-c
+56,1537,53232,2.8874,countable-refinements,meta-lindelof subparacompact ~metacompact
+57,1534,53232,2.8817,normal-refinements,normal countable-chain-condition open-components ~strongly-collectionwise-normal
+58,1505,53232,2.8272,compact-tests,closed-retracts semiregular ~coherent
+59,1503,53232,2.8235,orbits,connected countable-dense-homogeneous quasi-sober countable-homeomorphism-group ~t1
+60,1494,53232,2.8066,path-homology,fixed-point-property torsion-free-homology ~trivial-first-homology
+61,1477,53232,2.7746,compact-tests,semiregular pseudoradial countable-tightness ~k2-space
+62,1442,53232,2.7089,compact-tests,k1-space closed-retracts semiregular ~kc-space
+63,1427,53232,2.6807,normal-refinements,normal countable-extent countable-chain-condition ~strongly-collectionwise-normal
+64,1421,53232,2.6694,compact-neighbourhoods,k-menger second-category countable-pi-character nowhere-locally-compact
+65,1420,53232,2.6676,orbits,connected countable-dense-homogeneous quasi-sober countable-homeomorphism-group ~r0
+66,1414,53232,2.6563,compact-unions,k2-space k-rothberger ~markov-menger
+67,1414,53232,2.6563,compact-unions,k2-space k-rothberger ~sigma-relatively-compact
+68,1408,53232,2.645,diagonal-size,density-at-most-c strategically-menger countable-spread countable-pi-character ~weight-at-most-c
+69,1389,53232,2.6093,sequential-size,weight-at-most-c separable pseudoradial t0 ~cardinality-at-most-c
+70,1371,53232,2.5755,diagonal-size,cardinality-less-than-2-to-c rothberger countable-chain-condition ~weight-at-most-c
+71,1368,53232,2.5699,omega-covers,pseudocompact countable-extent metacompact ~omega-lindelof
+72,1343,53232,2.5229,compact-tests,k2-hausdorff well-filtered ~coherent
+73,1340,53232,2.5173,compact-tests,closed-retracts well-filtered semiregular ~kc-space
+74,1339,53232,2.5154,single-k-choices,k-menger countably-paracompact ~k-rothberger
+75,1333,53232,2.5041,network-refinements,meta-lindelof k1-space countably-metacompact ~submetacompact
+76,1308,53232,2.4572,discrete-subspaces,pseudocompact countably-paracompact t1 ~countable-extent
+77,1293,53232,2.429,sequential-size,below-measurable countable-tightness countable-chain-condition ~cardinality-at-most-2-to-c
+78,1291,53232,2.4252,sequential-size,below-measurable density-at-most-c countable-tightness ~cardinality-at-most-2-to-c
+79,1276,53232,2.3971,compact-tests,semiregular pseudoradial countable-spread ~k2-space
+80,1273,53232,2.3914,path-homology,h-space fixed-point-property ~trivial-first-homology
+81,1269,53232,2.3839,countable-refinements,meta-lindelof submetacompact t1 ~metacompact
+82,1266,53232,2.3783,normal-refinements,collectionwise-normal countable-chain-condition ~strongly-collectionwise-normal
+83,1258,53232,2.3632,local-arcs,locally-injectively-path-connected lc t1 ~locally-arc-connected
+84,1237,53232,2.3238,compact-neighbourhoods,k2-space k-menger second-category nowhere-locally-compact
+85,1234,53232,2.3182,diagonal-size,cardinality-at-most-c countable-spread countable-pi-character ~weight-at-most-c
+86,1224,53232,2.2994,local-arcs,locally-injectively-path-connected semi-hausdorff unique-sequential-limits ~locally-arc-connected
+87,1224,53232,2.2994,local-arcs,locally-path-connected semi-hausdorff unique-sequential-limits ~locally-arc-connected
+88,1211,53232,2.2749,convergence,weakly-first-countable t1 open-components ~alpha-1
+89,1185,53232,2.2261,local-arcs,lc-one semi-hausdorff semiregular ~locally-arc-connected
+90,1185,53232,2.2261,local-arcs,lc-one t1 semiregular ~locally-arc-connected
+91,1183,53232,2.2223,diagonal-size,cardinality-at-most-c k-menger countable-spread ~weight-at-most-c
+92,1178,53232,2.213,countable-refinements,countably-paracompact subparacompact ~metacompact
+93,1168,53232,2.1942,normal-refinements,normal countably-paracompact open-components ~strongly-collectionwise-normal
+94,1159,53232,2.1773,local-arcs,lc semi-hausdorff ~locally-arc-connected
+95,1153,53232,2.166,convergence,weakly-first-countable t1 open-path-components ~alpha-1
+96,1126,53232,2.1153,diagonal-size,cardinality-less-than-2-to-c countable-chain-condition semiregular ~weight-at-most-c
+97,1098,53232,2.0627,scott-covers,scott menger ~hemicompact
+98,1098,53232,2.0627,scott-covers,scott menger ~markov-k-menger
+99,1097,53232,2.0608,path-homology,h-space fixed-point-property path-connected ~simply-connected
+100,1097,53232,2.0608,local-arcs,locally-injectively-path-connected semi-hausdorff semiregular ~locally-arc-connected
+101,1097,53232,2.0608,local-arcs,locally-injectively-path-connected t1 semiregular ~locally-arc-connected
+102,1091,53232,2.0495,compact-neighbourhoods,k1-space k-rothberger second-category nowhere-locally-compact
+103,1088,53232,2.0439,path-homology,h-space connected ~abelian-fundamental-group
+104,1083,53232,2.0345,compact-unions,markov-menger k-menger pseudoradial ~sigma-compact
+105,1083,53232,2.0345,compact-unions,sigma-relatively-compact k-menger pseudoradial ~sigma-compact
+106,1080,53232,2.0289,countable-refinements,meta-lindelof submetacompact semiregular ~metacompact
+107,1068,53232,2.0063,diagonal-size,cardinality-less-than-2-to-c k-lindelof hereditarily-lindelof ~weight-at-most-c
+108,1068,53232,2.0063,compact-tests,closed-retracts sober semiregular ~kc-space
+109,1063,53232,1.9969,compact-tests,closed-retracts semiregular pseudoradial ~kc-space
+110,1062,53232,1.995,countable-refinements,countably-metacompact meta-lindelof weakly-locally-compact ~metacompact
+111,1062,53232,1.995,countable-refinements,countably-metacompact para-lindelof ~metacompact
+112,1059,53232,1.9894,compact-tests,closed-retracts semiregular countable-tightness ~kc-space
+113,1057,53232,1.9856,network-refinements,submetacompact countably-paracompact ~meta-lindelof
+114,1036,53232,1.9462,compact-tests,k2-hausdorff sober ~coherent
+115,1029,53232,1.933,sequential-size,below-measurable separable ~cardinality-at-most-2-to-c
+116,1025,53232,1.9255,compact-tests,k1-space closed-retracts semiregular ~k3-space
+117,1012,53232,1.9011,diagonal-size,density-at-most-c k-menger countable-spread countable-pi-character ~weight-at-most-c
+118,1004,53232,1.8861,scott-covers,markov-menger k-rothberger ~sigma-compact
+119,1004,53232,1.8861,compact-unions,sigma-relatively-compact k-rothberger ~sigma-compact
+120,1000,53232,1.8786,compact-neighbourhoods,k-menger frechet-urysohn alpha-4 ~weakly-locally-compact
+121,990,53232,1.8598,compact-tests,k1-space closed-retracts gdelta-points ~k3-space
+122,984,53232,1.8485,diagonal-size,cardinality-at-most-c rothberger countable-chain-condition ~weight-at-most-c
+123,977,53232,1.8354,convergence,weakly-first-countable semi-hausdorff open-components ~first-countable
+124,976,53232,1.8335,discrete-subspaces,pseudocompact pseudonormal ~countable-extent
+125,972,53232,1.826,compact-tests,k2-space closed-retracts pseudoradial ~k3-space
+126,970,53232,1.8222,compact-neighbourhoods,second-category alpha-4 sigma-compact nowhere-locally-compact
+127,969,53232,1.8203,local-arcs,lc-one k2-hausdorff ~locally-arc-connected
+128,968,53232,1.8185,discrete-subspaces,pseudocompact countably-metacompact collectionwise-hausdorff ~countable-extent
+129,966,53232,1.8147,scott-covers,scott omega-menger ~hemicompact
+130,966,53232,1.8147,scott-covers,scott omega-menger ~markov-k-menger
+131,966,53232,1.8147,convergence,weakly-first-countable t1 locally-path-connected ~alpha-1
+132,960,53232,1.8034,local-arcs,lc-one semi-hausdorff ~locally-injectively-path-connected
+133,959,53232,1.8015,sequential-size,weight-at-most-c pseudoradial t0 countable-spread ~cardinality-at-most-c
+134,958,53232,1.7997,discrete-subspaces,pseudocompact countably-paracompact subparacompact ~countable-extent
+135,943,53232,1.7715,compact-neighbourhoods,k1-space second-category sigma-compact nowhere-locally-compact
+136,932,53232,1.7508,diagonal-size,density-at-most-c countable-pi-character hereditarily-lindelof ~weight-at-most-c
+137,928,53232,1.7433,convergence,weakly-first-countable semi-hausdorff open-path-components ~first-countable
+138,921,53232,1.7302,compact-neighbourhoods,k-menger semiregular second-category nowhere-locally-compact
+139,913,53232,1.7151,sequential-size,weight-at-most-c sequential t0 ~cardinality-at-most-c
+140,882,53232,1.6569,diagonal-size,cardinality-at-most-c k-lindelof hereditarily-lindelof ~weight-at-most-c
+141,871,53232,1.6362,compact-neighbourhoods,k-rothberger second-category countable-tightness nowhere-locally-compact
+142,864,53232,1.6231,compact-tests,closed-retracts semiregular unique-sequential-limits ~kc-space
+143,864,53232,1.6231,compact-tests,k2-space closed-retracts countable-tightness ~k3-space
+144,863,53232,1.6212,compact-tests,k2-hausdorff closed-retracts ~coherent
+145,861,53232,1.6174,network-refinements,meta-lindelof countably-paracompact ~submetacompact
+146,851,53232,1.5987,compact-tests,k2-space well-filtered t1 ~k3-space
+147,847,53232,1.5911,compact-tests,unique-sequential-limits gdelta-points ~coherent
+148,839,53232,1.5761,countable-refinements,countably-paracompact meta-lindelof semiregular ~metacompact
+149,835,53232,1.5686,diagonal-size,cardinality-less-than-2-to-c strategically-menger hereditarily-lindelof ~weight-at-most-c
+150,828,53232,1.5555,local-arcs,locally-injectively-path-connected semi-hausdorff k2-hausdorff ~locally-arc-connected
+151,828,53232,1.5555,local-arcs,locally-path-connected semi-hausdorff k2-hausdorff ~locally-arc-connected
+152,824,53232,1.5479,local-arcs,lc-one semi-hausdorff unique-sequential-limits ~locally-arc-connected
+153,820,53232,1.5404,compact-tests,closed-retracts unique-sequential-limits gdelta-points ~kc-space
+154,818,53232,1.5367,path-homology,h-space fixed-point-property locally-path-connected ~simply-connected
+155,814,53232,1.5292,path-homology,torsion-free-fundamental-group fixed-point-property arc-connected ~simply-connected
+156,812,53232,1.5254,compact-tests,k2-space closed-retracts semiregular ~kc-space
+157,808,53232,1.5179,normal-refinements,normal countably-paracompact open-components ~collectionwise-normal
+158,807,53232,1.516,diagonal-size,cardinality-less-than-2-to-c rothberger countable-spread ~weight-at-most-c
+159,805,53232,1.5122,compact-exhaustion,k-menger gdelta-points ~hemicompact
+160,804,53232,1.5104,compact-tests,well-filtered semiregular unique-sequential-limits ~coherent
+161,801,53232,1.5047,scott-covers,markov-menger countably-metacompact k-menger ~sigma-compact
+162,801,53232,1.5047,scott-covers,markov-menger metacompact k-menger ~sigma-compact
+163,798,53232,1.4991,compact-exhaustion,k-menger gdelta-points ~markov-k-menger
+164,780,53232,1.4653,countable-refinements,countably-paracompact meta-lindelof t1 ~metacompact
+165,777,53232,1.4596,convergence,weakly-first-countable semi-hausdorff locally-path-connected ~first-countable
+166,768,53232,1.4427,scott-covers,scott strategically-menger ~hemicompact
+167,768,53232,1.4427,scott-covers,scott strategically-menger ~markov-k-menger
+168,761,53232,1.4296,countable-refinements,countably-paracompact para-lindelof ~paracompact
+169,759,53232,1.4258,sequential-size,below-measurable density-at-most-c countable-spread ~cardinality-at-most-2-to-c
+170,753,53232,1.4146,sequential-size,below-measurable density-at-most-c radial ~cardinality-at-most-2-to-c
+171,741,53232,1.392,convergence,weakly-first-countable t1 open-components ~alpha-2
+172,739,53232,1.3883,scott-covers,scott menger ~sigma-compact
+173,737,53232,1.3845,diagonal-size,countable-spread semiregular ~weight-at-most-c
+174,723,53232,1.3582,compact-neighbourhoods,k-rothberger second-category countable-pi-character nowhere-locally-compact
+175,723,53232,1.3582,compact-tests,k2-hausdorff countable-tightness ~coherent
+176,720,53232,1.3526,normal-refinements,shrinking open-components ~strongly-collectionwise-normal
+177,720,53232,1.3526,convergence,weakly-first-countable semi-hausdorff ~alpha-1
+178,709,53232,1.3319,convergence,weakly-first-countable t1 open-path-components ~alpha-2
+179,706,53232,1.3263,sequential-size,weight-at-most-c radial t0 countable-chain-condition ~cardinality-at-most-c
+180,703,53232,1.3206,normal-refinements,collectionwise-normal countable-spread ~strongly-collectionwise-normal
+181,703,53232,1.3206,normal-refinements,normal countable-spread ~strongly-collectionwise-normal
+182,702,53232,1.3188,countable-refinements,countably-metacompact meta-lindelof locally-relatively-compact ~metacompact
+183,701,53232,1.3169,scott-covers,core-compact k-menger ~markov-k-menger
+184,699,53232,1.3131,compact-neighbourhoods,k-menger second-category sigma-compact nowhere-locally-compact
+185,698,53232,1.3112,discrete-subspaces,pseudocompact submetacompact collectionwise-hausdorff ~countable-extent
+186,696,53232,1.3075,sequential-size,below-measurable radial countable-chain-condition ~cardinality-at-most-2-to-c
+187,696,53232,1.3075,sequential-size,weight-at-most-c pseudoradial t1 countable-chain-condition ~cardinality-at-most-c
+188,695,53232,1.3056,path-homology,h-space fixed-point-property injectively-path-connected ~simply-connected
+189,692,53232,1.3,selection-games,k-menger gdelta-points ~strategically-k-rothberger
+190,692,53232,1.3,compact-tests,k1-space closed-retracts gdelta-points ~k2-space
+191,686,53232,1.2887,network-refinements,meta-lindelof countably-metacompact t1 ~submetacompact
+192,684,53232,1.2849,diagonal-size,gdelta-points k-lindelof ~weight-at-most-c
+193,682,53232,1.2812,diagonal-size,cardinality-at-most-c strategically-menger hereditarily-lindelof ~weight-at-most-c
+194,682,53232,1.2812,local-arcs,lc t1 ~locally-injectively-path-connected
+195,673,53232,1.2643,local-arcs,locally-injectively-path-connected weak-hausdorff ~locally-arc-connected
+196,673,53232,1.2643,local-arcs,locally-path-connected weak-hausdorff ~locally-arc-connected
+197,668,53232,1.2549,compact-tests,k1-space closed-retracts semiregular ~k2-space
+198,663,53232,1.2455,countable-refinements,para-lindelof t1 semiregular ~metacompact
+199,660,53232,1.2399,diagonal-size,cardinality-less-than-2-to-c countable-pi-character hereditarily-lindelof ~weight-at-most-c
+200,659,53232,1.238,compact-neighbourhoods,core-compact semiregular ~weakly-locally-compact
+201,659,53232,1.238,compact-neighbourhoods,k2-space k-rothberger second-category nowhere-locally-compact
+202,658,53232,1.2361,diagonal-size,cardinality-less-than-2-to-c k-menger hereditarily-lindelof ~weight-at-most-c
+203,658,53232,1.2361,compact-unions,strategically-menger gdelta-points ~markov-menger
+204,658,53232,1.2361,compact-unions,strategically-menger gdelta-points ~sigma-relatively-compact
+205,656,53232,1.2323,compact-tests,coherent closed-retracts gdelta-points ~kc-space
+206,655,53232,1.2305,compact-tests,k2-space sober r0 ~k3-space
+207,655,53232,1.2305,compact-tests,k2-space sober t1 ~k3-space
+208,652,53232,1.2248,sequential-size,below-measurable pseudoradial countable-spread ~cardinality-at-most-2-to-c
+209,650,53232,1.2211,countable-refinements,meta-lindelof submetacompact weakly-locally-compact ~metacompact
+210,645,53232,1.2117,compact-tests,closed-retracts semiregular gdelta-points ~kc-space
+211,644,53232,1.2098,compact-tests,k1-space semiregular unique-sequential-limits ~coherent
+212,642,53232,1.206,path-homology,h-space fixed-point-property ~torsion-free-fundamental-group
+213,635,53232,1.1929,compact-tests,semiregular unique-sequential-limits pseudoradial ~kc-space
+214,633,53232,1.1891,compact-unions,k-menger gdelta-points ~sigma-compact
+215,631,53232,1.1854,compact-tests,sober semiregular unique-sequential-limits ~coherent
+216,630,53232,1.1835,compact-tests,weak-hausdorff closed-retracts ~kc-space
+217,628,53232,1.1797,diagonal-size,cardinality-at-most-c countable-chain-condition semiregular ~weight-at-most-c
+218,623,53232,1.1703,sequential-size,density-at-most-c pseudoradial unique-sequential-limits countable-chain-condition ~cardinality-at-most-c
+219,623,53232,1.1703,compact-tests,k2-hausdorff closed-retracts gdelta-points ~kc-space
+220,619,53232,1.1628,path-homology,abelian-fundamental-group fixed-point-property path-connected torsion-free-homology ~simply-connected
+221,617,53232,1.1591,scott-covers,scott rothberger ~hemicompact
+222,617,53232,1.1591,scott-covers,scott rothberger ~markov-k-menger
+223,616,53232,1.1572,scott-covers,scott menger ~markov-menger
+224,615,53232,1.1553,countable-refinements,countably-metacompact meta-lindelof sigma-locally-finite-network ~metacompact
+225,615,53232,1.1553,countable-refinements,countably-paracompact submetacompact locally-relatively-compact ~paracompact
+226,615,53232,1.1553,countable-refinements,countably-paracompact submetacompact locally-relatively-compact ~strongly-paracompact
+227,615,53232,1.1553,countable-refinements,countably-paracompact submetacompact weakly-locally-compact ~paracompact
+228,615,53232,1.1553,countable-refinements,countably-paracompact submetacompact weakly-locally-compact ~strongly-paracompact
+229,615,53232,1.1553,single-k-choices,k-menger k3-space ~strategically-k-rothberger
+230,613,53232,1.1516,local-arcs,lc unique-sequential-limits ~locally-arc-connected
+231,613,53232,1.1516,local-arcs,locally-path-connected semi-hausdorff semiregular ~locally-injectively-path-connected
+232,613,53232,1.1516,local-arcs,t1 locally-path-connected semiregular ~locally-injectively-path-connected
+233,612,53232,1.1497,compact-neighbourhoods,second-category countable-tightness sigma-compact nowhere-locally-compact
+234,611,53232,1.1478,diagonal-size,cardinality-at-most-c rothberger countable-spread ~weight-at-most-c
+235,611,53232,1.1478,compact-neighbourhoods,k-menger core-compact alpha-4 ~weakly-locally-compact
+236,607,53232,1.1403,scott-covers,scott omega-menger ~sigma-compact
+237,607,53232,1.1403,convergence,weakly-first-countable frechet-urysohn t1 ~alpha-1
+238,606,53232,1.1384,discrete-subspaces,pseudocompact para-lindelof t1 ~countable-extent
+239,606,53232,1.1384,convergence,weakly-first-countable t1 locally-path-connected ~alpha-2
+240,601,53232,1.129,countable-refinements,para-lindelof submetacompact ~metacompact
+241,594,53232,1.1159,discrete-subspaces,pseudocompact collectionwise-hausdorff closed-discrete-continuum
+242,585,53232,1.099,compact-tests,k2-hausdorff pseudoradial ~coherent
+243,582,53232,1.0933,compact-neighbourhoods,k-menger second-category sequential nowhere-locally-compact
+244,570,53232,1.0708,compact-neighbourhoods,k2-space second-category sigma-compact nowhere-locally-compact
+245,569,53232,1.0689,diagonal-size,gdelta-points countable-extent countable-pi-character ~weight-at-most-c
+246,562,53232,1.0558,compact-unions,k-menger gdelta-points ~markov-menger
+247,562,53232,1.0558,compact-unions,k-menger gdelta-points ~sigma-relatively-compact
+248,560,53232,1.052,diagonal-size,gdelta-points strategically-menger ~weight-at-most-c
+249,557,53232,1.0464,sequential-size,weight-at-most-c pseudoradial t1 countable-tightness ~cardinality-at-most-c
+250,551,53232,1.0351,compact-tests,closed-retracts sequential ~k3-space
+251,551,53232,1.0351,normal-refinements,shrinking open-components ~collectionwise-normal
+252,549,53232,1.0313,diagonal-size,cardinality-at-most-c k-menger hereditarily-lindelof ~weight-at-most-c
+253,549,53232,1.0313,local-arcs,locally-injectively-path-connected semiregular unique-sequential-limits ~locally-arc-connected
+254,549,53232,1.0313,local-arcs,locally-path-connected semiregular unique-sequential-limits ~locally-arc-connected
+255,545,53232,1.0238,sequential-size,below-measurable density-at-most-c sequential ~cardinality-at-most-2-to-c
+256,544,53232,1.0219,sequential-size,below-measurable sequential countable-chain-condition ~cardinality-at-most-2-to-c
+257,534,53232,1.0032,compact-neighbourhoods,k1-space k-menger core-compact ~weakly-locally-compact
+258,534,53232,1.0032,network-refinements,sigma-locally-finite-network countably-metacompact ~submetacompact

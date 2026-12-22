@@ -1,0 +1,161 @@
+id: TBE-J-00089
+slug: boolean-functions
+title: "Sequential Spaces of Two-Valued Functions and Their Countable Powers"
+short_title: "Sequential spaces of two-valued functions"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "$C_p$-Theory & Function Spaces"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.2 Astra"
+  - "Claude Fable 5.2"
+  - "Claude Opus"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the tree proof, formal solutions, and product, selection, and generation theorems"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the identification of the compact cube counterexample and the earlier indexed selection and subgroup arguments"
+open_problems:
+  - TBE-OP-1473
+  - TBE-OP-1110
+spaces: [cantor-cube-continuum]
+lean_declarations:
+  - TopologyByExample.PointwiseFunctionSpace.sequential_power_iff_countable
+  - TopologyByExample.PointwiseFunctionSpace.strict_bool_power
+  - TopologyByExample.PointwiseFunctionSpace.frechet_and_sequential_power_bool
+  - TopologyByExample.PointwiseFunctionSpace.strict_pi_of_sequential
+  - TopologyByExample.PointwiseFunctionSpace.sequential_iff_gerlitsNagy_clopen
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_sequential_developable
+  - TopologyByExample.PointwiseFunctionSpace.clopenHomeomorph
+  - TopologyByExample.PointwiseFunctionSpace.gerlitsNagy_clopen_of_sequential
+  - TopologyByExample.PointwiseFunctionSpace.strict_of_sequential
+  - TopologyByExample.StrictlyFrechetUrysohn.inducing
+  - TopologyByExample.PointwiseFunctionSpace.strict_of_gerlitsNagy
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_gerlitsNagy_developable
+  - TopologyByExample.StrictlyFrechetUrysohn.frechet
+  - TopologyByExample.SelectionPrinciples.GerlitsNagy.of_continuous_surjective
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.of_surjective
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.of_ranges
+  - TopologyByExample.SelectionPrinciples.exists_open_uniform_power
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.pi
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.pi_fin
+  - TopologyByExample.SelectionPrinciples.IsEventualSelectionSet.exists_infinite_thinning
+  - TopologyByExample.SelectionPrinciples.IsEventualSelectionSet.exists_thinning_step
+  - TopologyByExample.SelectionPrinciples.exists_infinite_thinning_of_forall
+  - TopologyByExample.SelectionPrinciples.omegaGamma_of_monotone
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.of_monotone
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.of_operations
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.subgroup_closure
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.addSubgroup_closure
+  - TopologyByExample.PointwiseFunctionSpace.strict_subgroup_closure
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.diagonal
+  - TopologyByExample.StrictlyFrechetUrysohn
+  - TopologyByExample.PointwiseFunctionSpace.not_countablyTight_cp_power
+  - TopologyByExample.PointwiseFunctionSpace.not_countablyTight_power
+  - TopologyByExample.PointwiseFunctionSpace.strict_pi_of_gerlitsNagy
+  - TopologyByExample.PointwiseFunctionSpace.piTargetHomeomorph
+  - TopologyByExample.Develop.developable_pi
+  - TopologyByExample.SelectionPrinciples.selectionS1_of_omegaGamma
+  - TopologyByExample.SelectionPrinciples.range_mem_gammaCovers_of_eventually
+  - TopologyByExample.SelectionPrinciples.omegaGamma_iff_selectionS1
+  - TopologyByExample.SelectionPrinciples.mem_omegaCovers_of_forall_finset_subset
+  - TopologyByExample.SelectionPrinciples.isEventualSelectionSet_univ_of_omegaGamma
+  - TopologyByExample.SelectionPrinciples.IsGammaCover.exists_injective_seq
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_gerlitsNagy
+  - TopologyByExample.SelectionPrinciples.OmegaGamma.eventually_mem
+  - TopologyByExample.PointwiseFunctionSpace.sequential_bool_of_sequential
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_sequential_of_zeroDimensional
+  - TopologyByExample.PointwiseFunctionSpace.continuous_postcomp
+  - TopologyByExample.PointwiseFunctionSpace.isClosedEmbedding_postcomp
+  - TopologyByExample.PointwiseFunctionSpace.postcomp
+  - TopologyByExample.PointwiseFunctionSpace.omega_of_zeroDimensional
+  - TopologyByExample.PointwiseFunctionSpace.not_countablyTight_of_discrete
+  - TopologyByExample.PointwiseFunctionSpace.compact_of_discrete
+  - TopologyByExample.PointwiseFunctionSpace.frechet_iff_gerlitsNagy_of_zeroDimensional
+  - TopologyByExample.PointwiseFunctionSpace.countable_clopen_choices
+  - TopologyByExample.PointwiseFunctionSpace.frechet_or_exists_clopen
+  - TopologyByExample.PointwiseFunctionSpace.omega_of_sequential_bool
+  - TopologyByExample.PointwiseFunctionSpace.lindelof_of_sequential_bool
+  - TopologyByExample.PointwiseFunctionSpace.local_clopen_selections
+  - TopologyByExample.PointwiseFunctionSpace.clopen_diagonal
+  - TopologyByExample.PointwiseFunctionSpace.diagonal_of_schedules
+  - TopologyByExample.PointwiseFunctionSpace.DiagonalTree.Indices
+  - TopologyByExample.PointwiseFunctionSpace.DiagonalTree.diagonal
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_sequential_bool
+  - TopologyByExample.PointwiseFunctionSpace.ClopenReflection
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_sequential_bool_any
+  - TopologyByExample.PointwiseFunctionSpace.zeroDimensionalSpace_clopenTopology
+  - TopologyByExample.PointwiseFunctionSpace.clopenTopologyHomeomorph
+  - TopologyByExample.PointwiseFunctionSpace.local_clopen_diagonal
+  - TopologyByExample.PointwiseFunctionSpace.frechet_of_clopen_choices
+  - TopologyByExample.PointwiseFunctionSpace.clopen_schedules
+  - TopologyByExample.PointwiseFunctionSpace.exists_convergent_diagonal
+  - TopologyByExample.PointwiseFunctionSpace.exists_mem_of_mem_closure
+  - TopologyByExample.PointwiseFunctionSpace.exists_finset_nhds
+  - TopologyByExample.PointwiseFunctionSpace.continuous_eval
+  - TopologyByExample.Develop.metric
+  - TopologyByExample.CompactHausdorff.sequential_countablyTight
+  - TopologyByExample.PointwiseFunctionSpace.discreteHomeomorph
+  - TopologyByExample.CoverGames.countableSubcover_omega_iff_lindelof_fin
+  - TopologyByExample.OpenProblems.TkachukCpOpenProblems.zeroDimCpBoolSequentialImpliesFrechet
+  - TopologyByExample.OpenProblems.TkachukCpOpenProblems.not_zeroDimCpBoolKSpaceImpliesFrechet
+summary: >-
+  Proves in ZFC that whenever $C_p(X, \mathbf{2})$ is sequential, it and all
+  its countable powers are strictly Fréchet–Urysohn, settling questions of
+  Gabriyelyan–Osipov and Tkachuk, while showing that uncountable powers and
+  the $k$-space analogue fail.
+abstract: >-
+  For an arbitrary topological space $X$, we prove that if the space
+  $C_p(X, \mathbf{2})$ of continuous two-valued functions with the topology of
+  pointwise convergence is sequential, then $C_p(X, \mathbf{2})$ and every
+  countable power $C_p(X, \mathbf{2})^I$ are strictly Fréchet–Urysohn, whereas
+  for nonempty $X$ no uncountable power has countable tightness. This settles
+  affirmatively both questions of Gabriyelyan and Osipov (Problem 3.11, 2020)
+  for arbitrary domains and answers the sequentiality question of Tkachuk
+  (Open Problem 4.8.5, 2014). The core argument constructs a countably
+  branching tree of subsequence selections guided by local clopen limits and
+  extracts a single branch yielding a diagonal convergent sequence. Passing to
+  the clopen reflection $X_c$, we show that sequentiality of $C_p(X, Y)$ for
+  any nontrivial $T_1$ space $Y$ forces $X_c$ to have the Gerlits–Nagy
+  $\gamma$-property, which in turn implies that $\prod_{i \in I} C_p(X, Z_i)$
+  is strictly Fréchet–Urysohn for every countable family $(Z_i)_{i \in I}$ of
+  developable spaces whenever either $X$ or every $Z_i$ is zero-dimensional.
+  In contrast, for an uncountable discrete space $D$, $C_p(D, \mathbf{2}) =
+  \mathbf{2}^D$ is compact (hence a $k$-space) yet lacks countable tightness.
+  Finally, we establish without separation assumptions that the
+  $\gamma$-property is preserved by generating a space from a continuous image
+  under countably many continuous binary operations, and in particular passes
+  from a subspace of a topological group to the subgroup it generates.
+novelty_note: >-
+  This paper answers affirmatively in $\mathsf{ZFC}$ both questions of
+  Gabriyelyan and Osipov (*Topology Appl.* 279, 2020, Problem 3.11;
+  arXiv:2004.05321v1) for arbitrary domains, as well as the sequentiality
+  clause of V. V. Tkachuk's Open Problem 4.8.5 (*A $C_p$-Theory Problem Book:
+  Special Features of Function Spaces*, Springer, 2014; TBE-OP-1473), while
+  recording the negative answer to the $k$-space clause (TBE-OP-1110). The
+  countable-power implication starting from the Fréchet–Urysohn property on
+  zero-dimensional $T_1$ spaces was established by Gabriyelyan and Osipov
+  (2020, Corollary 3.6), and the compact cube counterexample for the $k$-space
+  question already appears in Choban and Dumbrăveanu (*ROMAI J.* 17, 2021,
+  Example 2.1; cf. Corollary 2.1 for noncompact metric targets). The
+  permanence theorem for algebraic generation in the final section extends
+  Jordan's theorem on increasing unions and subgroup-generation results of
+  Orenshtein and Tsaban (*Trans. Amer. Math. Soc.* 363, 2011, Theorems 2.8
+  and 5.2; arXiv:0906.5136v3) without separation assumptions. Literature
+  searches across zbMATH Open, Crossref, and arXiv located no prior published
+  proof that sequentiality of $C_p(X, \mathbf{2})$ implies the
+  Fréchet–Urysohn property; as always, no priority claim is made beyond the
+  checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00089-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00089-v1.0.0.pdf"

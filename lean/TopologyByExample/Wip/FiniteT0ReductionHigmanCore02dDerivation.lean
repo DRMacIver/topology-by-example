@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.FiniteT0ReductionHigmanCore02dInput
-public import TopologyByExample.Wip.FiniteT0FullHigmanPres
+public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01
 
 /-!
 # Relator derivations for Higman core 02d4159672

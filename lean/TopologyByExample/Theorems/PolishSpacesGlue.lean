@@ -6,15 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.DisjointCubes
-public import TopologyByExample.Spaces.RigidDendrite
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+public import TopologyByExample.Spaces.HyperbolicRegionProperties
+public import TopologyByExample.Spaces.RationalTangentDisc
 public import TopologyByExample.Theorems.PolishSpacesClassic1
-public import TopologyByExample.Theorems.PolishSpacesClassic2
-public import TopologyByExample.Theorems.PolishSpacesClassic3
-public import TopologyByExample.Theorems.PolishSpacesCompactDim
-public import TopologyByExample.Theorems.PolishSpacesOperators
-public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesZeroDimChar
+import TopologyByExample.Theorems.PolishSpacesBrouwerDim
+import TopologyByExample.Theorems.PolishSpacesCompactDim
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Glue theorems and cross-module corollaries for the Polish spaces study
@@ -116,7 +114,7 @@ theorem scattered_t1_rigid_discrete
     obtain ⟨x₁, hx₁ne, U₁, hU₁o, hU₁eq⟩ := exists_isolated_in_of_scattered hne1
     rw [mem_compl_iff, mem_singleton_iff] at hx₁ne
     have hx₁open : IsOpen ({x₁} : Set X) := by
-      have hEq : U₁ \ {x₀} = {x₁} := by simpa [sdiff_eq] using hU₁eq
+      have hEq : U₁ \ {x₀} = {x₁} := by simpa only [sdiff_eq] using hU₁eq
       rw [← hEq]
       exact hU₁o.sdiff isClosed_singleton
     classical
@@ -129,11 +127,17 @@ theorem scattered_t1_rigid_discrete
         ext z
         by_cases hz0 : z = x₀
         · subst hz0
-          simp [e, Equiv.swap_apply_left, Ne.symm hx₁ne]
+          simp only [mem_preimage, Equiv.swap_apply_left, mem_union, Set.mem_sdiff, mem_insert_iff,
+              mem_singleton_iff, Ne.symm hx₁ne, or_false, not_true_eq_false, and_false,
+              mem_ite_empty_right, and_true, false_or, e]
         · by_cases hz1 : z = x₁
           · subst hz1
-            simp [e, Equiv.swap_apply_right, hx₁ne]
-          · simp [e, Equiv.swap_apply_of_ne_of_ne hz0 hz1, hz0, hz1]
+            simp only [mem_preimage, Equiv.swap_apply_right, mem_union, Set.mem_sdiff,
+                mem_insert_iff, hx₁ne, mem_singleton_iff, or_true, not_true_eq_false, and_false,
+                mem_ite_empty_right, or_self, and_true, false_or, e]
+          · simp only [mem_preimage, Equiv.swap_apply_of_ne_of_ne hz0 hz1, mem_union,
+              Set.mem_sdiff, mem_insert_iff, hz0, mem_singleton_iff, hz1, or_self,
+              not_false_eq_true, and_true, mem_ite_empty_right, and_false, or_false, e]
       rw [heq]
       refine ((hUo.sdiff (isClosed_singleton.union isClosed_singleton)).union ?_).union ?_
       · split_ifs <;> [exact hx₀open; exact isOpen_empty]
@@ -177,7 +181,7 @@ private theorem cube_puncture_isPreconnected {n : ℕ} (hn : 2 ≤ n) (p : Fin n
   let c : Fin n → unitInterval := fun i ↦ if (p i : ℝ) < (1 / 2 : ℝ) then 1 else 0
   have hc_ne : ∀ i, c i ≠ p i := by
     intro i hEq
-    dsimp [c] at hEq
+    dsimp only [one_div, c] at hEq
     split_ifs at hEq with hlt
     · have : (1 : ℝ) = (p i : ℝ) := congrArg Subtype.val hEq
       linarith
@@ -207,8 +211,8 @@ private theorem cube_puncture_isPreconnected {n : ℕ} (hn : 2 ≤ n) (p : Fin n
             nlinarith [t.property.1, t.property.2, (a k).property.1, (a k).property.2,
               (m k).property.1, (m k).property.2]⟩
       refine ⟨⟨⟨γ, continuous_pi fun k ↦ Continuous.subtype_mk (by fun_prop) _⟩, ?_, ?_⟩, ?_⟩
-      · ext k; simp [γ]
-      · ext k; simp [γ]
+      · ext k; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, γ]
+      · ext k; simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, γ]
       · intro t hEq
         have hk : (γ t i₀ : ℝ) = (p i₀ : ℝ) := congrArg (fun f ↦ (f i₀ : ℝ)) hEq
         have hmi : m i₀ = a i₀ := Function.update_self i₀ (a i₀) c
@@ -223,8 +227,8 @@ private theorem cube_puncture_isPreconnected {n : ℕ} (hn : 2 ≤ n) (p : Fin n
             nlinarith [t.property.1, t.property.2, (m k).property.1, (m k).property.2,
               (c k).property.1, (c k).property.2]⟩
       refine ⟨⟨⟨γ, continuous_pi fun k ↦ Continuous.subtype_mk (by fun_prop) _⟩, ?_, ?_⟩, ?_⟩
-      · ext k; simp [γ]
-      · ext k; simp [γ]
+      · ext k; simp only [Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero, γ]
+      · ext k; simp only [Icc.coe_one, sub_self, zero_mul, one_mul, zero_add, γ]
       · intro t hEq
         have hk : (γ t j₀ : ℝ) = (p j₀ : ℝ) := congrArg (fun f ↦ (f j₀ : ℝ)) hEq
         have hmj : m j₀ = c j₀ := Function.update_of_ne hj₀ (a i₀) c
@@ -307,7 +311,8 @@ private theorem not_cdh_of_unique_cut_component
       · exact ⟨1, rfl⟩
     obtain ⟨t, rfl⟩ := hq'
     have hto : IsOpen ({t} : Set unitInterval) := by
-      have : e ⁻¹' {e t} = {t} := by ext s; simp [he.injective.eq_iff]
+      have : e ⁻¹' {e t} = {t} := by ext s; simp only [mem_preimage, mem_singleton_iff,
+          he.injective.eq_iff]
       rw [← this]
       exact hqo.preimage he.continuous
     have hnhd : ({t} : Set unitInterval) ∈ 𝓝 t := hto.mem_nhds rfl
@@ -594,7 +599,7 @@ theorem compactCubes_not_countableDenseHomogeneous :
         rw [hcomp_infty] at hz ⊢
         rw [mem_singleton_iff] at hz
         subst hz
-        simp [isPreconnected_empty]
+        simp only [_root_.sdiff_self, bot_eq_empty, isPreconnected_empty]
       | coe u =>
         rcases u with ⟨n, f⟩
         have hn : n ≠ 0 := by
@@ -634,7 +639,7 @@ theorem closedHalfPlane_finiteDimensional :
         have h1 : (1 : ℝ) - (t : ℝ) ≠ 0 := ne_of_gt (sub_pos.2 t.property.2)
         have h2 : (1 : ℝ) + (t : ℝ) / (1 - (t : ℝ)) = 1 / (1 - (t : ℝ)) := by
           field_simp [h1]; ring
-        dsimp [φ, ψ]
+        dsimp only [ψ, φ]
         rw [h2]
         field_simp [h1]
       right_inv := fun s ↦ by
@@ -643,7 +648,7 @@ theorem closedHalfPlane_finiteDimensional :
         have h1 : (1 : ℝ) + (s : ℝ) ≠ 0 := by linarith
         have h2 : (1 : ℝ) - (s : ℝ) / (1 + (s : ℝ)) = 1 / (1 + (s : ℝ)) := by
           field_simp [h1]; ring
-        dsimp [φ, ψ]
+        dsimp only [φ, ψ]
         rw [h2]
         field_simp [h1]
       continuous_toFun := Continuous.subtype_mk

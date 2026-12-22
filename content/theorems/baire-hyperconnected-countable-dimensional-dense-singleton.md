@@ -1,10 +1,12 @@
 ---
 name: Dense singletons in Baire hyperconnected countable-dimensional spaces
-kind: general
-concerns:
-  properties: [baire, hyperconnected, countable-dimensional, separable]
+kind: implication
+hypotheses: [baire, hyperconnected, countable-dimensional]
+conditions: [nonempty]
+conclusion: has-generic-point
 status: lean
 lean: TopologyByExample.exists_dense_singleton_of_baire_preirreducible_countableDimensional
+lean_proof: TopologyByExample.HasGenericPoint.iff_dense.mpr TopologyByExample.exists_dense_singleton_of_baire_preirreducible_countableDimensional
 ---
 ## Statement
 

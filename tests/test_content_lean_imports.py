@@ -19,6 +19,24 @@ def test_root_qualified_declarations_ignore_enclosing_namespace(tmp_path):
         ) == ["TopologyByExample.Theorems.Arithmetic"]
 
 
+def test_ending_noncomputable_section_preserves_enclosing_namespace(tmp_path):
+    path = tmp_path / "TopologyByExample" / "Spaces" / "Bouquet.lean"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "namespace TopologyByExample.Bouquet\n"
+        "noncomputable section\n"
+        "def point : Unit := ()\n"
+        "end\n"
+        "@[expose] public noncomputable section More\n"
+        "end More\n"
+        "theorem split : True := trivial\n"
+        "end TopologyByExample.Bouquet\n"
+    )
+    assert needed_hand_written_modules(
+        "TopologyByExample.Bouquet.split", tmp_path, include_core_instances=False
+    ) == ["TopologyByExample.Spaces.Bouquet"]
+
+
 def test_triple_imports_select_the_lemma_and_the_corollary_shard(tmp_path):
     folder = tmp_path / "TopologyByExample" / "ForbiddenTriples"
     (folder / "Generated").mkdir(parents=True)

@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Order.Group.Pointwise.Interval
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.PolishSpacesProperties
 

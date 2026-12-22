@@ -5,9 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.SeparationAndHomogeneity
-public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.SparseTwin024
 
 /-!
 # Closed `G_δ` sets inside closures of countable sets

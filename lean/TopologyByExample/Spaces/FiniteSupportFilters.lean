@@ -7,11 +7,10 @@ module
 
 public import TopologyByExample.Spaces.FiniteSupportExtension
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
-public import TopologyByExample.Theorems.AntiSequential
-public import TopologyByExample.Theorems.PSpaces
 import TopologyByExample.Theorems.CompactHausdorffCore
-import Mathlib.Order.Minimal
-import Mathlib.Topology.Baire.Lemmas
+public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.SparseTwin016
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Finite support extensions of two ultrafilter spaces

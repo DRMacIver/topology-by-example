@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2948
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OmegaOneCoverBounds.op2948
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH each closed set of size at most the continuum is Lindelöf by applying the cover hypothesis after reducing a cover to one member per point. The closed set in the cardinal closing-off theorem therefore exhausts X. Consistency of a counterexample remains open.

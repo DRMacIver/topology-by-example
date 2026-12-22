@@ -1,0 +1,19 @@
+problem_id: TBE-OP-10804
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10804.curated100Frontier10804
+notes: >-
+  Replace each rational q of the real line by a finite chain of length encode q + 2, keep each
+  irrational, order lexicographically, and take the upper topology. A homeomorphism is an order
+  automorphism, which preserves the chains and their lengths and so fixes every point: the space is
+  rigid. Above every point lies an injective continuous copy of the real line, so it is locally arc
+  connected; and the whole space is directed without a largest element, so it is not a d-space. The
+  proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed
+  natural-language resolution; Claude Opus 5.5 formalized it, following Astra's witness. An earlier
+  formalization attempt skipped the problem; this retry succeeded. Separate Claude Opus 5.5 sessions
+  reviewed the Lean.
+points: 10

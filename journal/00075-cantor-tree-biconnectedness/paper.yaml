@@ -1,0 +1,130 @@
+id: TBE-J-00075
+slug: cantor-tree-biconnectedness
+title: "A Complete Metric Biconnected Space Without a Dispersion Point in ZFC"
+short_title: "A complete metric biconnected space in ZFC"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Continua & Dimension Theory"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude Opus"
+  - "Claude Opus 5.5"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Claude Opus, and Claude Opus 5.5"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the ZFC construction, the light-map criterion, and the earlier complete-metric construction"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the earlier application of the CH construction to Lipham's complete-metric question"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the formalisation of the common-point property for the complete example (with Claude Opus 5.5)"
+open_problems:
+  - TBE-OP-1186
+  - TBE-OP-0169
+spaces:
+  - cantor-tree-biconnected-set
+  - cantor-tree-metric-amalgam
+lean_declarations:
+  - TopologyByExample.MetricZFC.exists_plan
+  - TopologyByExample.MetricZFC.amalgam_no_dispersion
+  - TopologyByExample.MetricZFC.amalgam_not_separable
+  - TopologyByExample.MetricZFC.Complete.biconnected_no_dispersion
+  - TopologyByExample.MetricZFC.Complete.isConnected_compl_finite
+  - TopologyByExample.MetricZFC.isTotallyDisconnected_of_isSeparable
+  - TopologyByExample.MetricZFC.Complete.isTotallyDisconnected_of_isSeparable
+  - TopologyByExample.isTotallyDisconnected_of_light_of_isLindelof_sdiff
+  - TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_punctiform_zeroDimensional
+  - TopologyByExample.MetricZFC.planar_no_dispersion
+  - TopologyByExample.MetricZFC.planar_not_complete
+  - TopologyByExample.WidelyConnectedSpace.of_isPreconnected
+  - TopologyByExample.WidelyConnectedSpace.compl_finite
+  - TopologyByExample.WidelyConnectedSpace.isConnected_compl_finite
+  - TopologyByExample.MetricZFC.Plan.widelyConnectedSpace
+  - TopologyByExample.MetricZFC.Plan.biconnectedSpace
+  - TopologyByExample.MetricZFC.Plan.meet
+  - TopologyByExample.MetricZFC.Plan.witness
+  - TopologyByExample.LiphamDoubled.planar_coreIntersection
+  - TopologyByExample.LiphamDoubled.amalgam_coreIntersection
+  - TopologyByExample.LiphamDoubled.amalgamCore_countable
+  - TopologyByExample.LiphamDoubled.amalgam_hasCountableDispersionSet
+  - TopologyByExample.coreIntersection_of_light
+  - TopologyByExample.MetricAmalgam.map_eq_core_iff
+  - TopologyByExample.MetricZFC.Complete.carrier_core_intersection
+  - TopologyByExample.MillerPlane.exists_connectedComponent_separatesPoints
+  - TopologyByExample.MillerPlane.isPreconnected_of_inter_closed_connected_separators
+  - TopologyByExample.MetricZFC.refine_map
+  - TopologyByExample.MetricZFC.Bundle.child
+  - TopologyByExample.MetricZFC.exists_tree
+  - TopologyByExample.MetricZFC.Tree.hasBranches
+  - TopologyByExample.MetricZFC.scheme_of_branches
+  - TopologyByExample.MetricZFC.tests_residual
+  - TopologyByExample.MetricZFC.thin_codes
+  - TopologyByExample.MetricZFC.fresh
+  - TopologyByExample.MetricZFC.residual
+  - TopologyByExample.MetricZFC.nonempty_prepared
+  - TopologyByExample.MetricZFC.Prepared.witness
+  - TopologyByExample.MetricZFC.Scheme.exists_plan
+  - TopologyByExample.Conj5ThinSeed.actualStripData
+  - TopologyByExample.Conj5ThinSeed.actual_vertical_bound
+  - TopologyByExample.Conj5ThinSeed.StripData.generic_ray_constant
+  - TopologyByExample.Conj5ThinSeed.StripData.traceLaws
+  - TopologyByExample.Conj5ThinSeed.StripData.detects_ports
+  - TopologyByExample.Conj5CantorHomeomorph.exists_relative_homeomorph
+  - TopologyByExample.Conj5ThinSeed.exists_obstructing_homeomorph
+  - TopologyByExample.MetricZFC.Complete.exists_obstructing_parametrization
+  - TopologyByExample.MetricZFC.Complete.infinitely_many_obstructions
+  - TopologyByExample.MetricAmalgam.isometry_core
+  - TopologyByExample.MetricAmalgam.isClosed_range_core
+  - TopologyByExample.MetricAmalgam.isometry_ofPiece
+  - TopologyByExample.MetricAmalgam.lipschitz_map
+  - TopologyByExample.MetricAmalgam.isTotallyDisconnected_fiber
+  - TopologyByExample.MetricAmalgam.isTotallyDisconnected_compl_core
+summary: >-
+  Constructs in ZFC a complete metric biconnected space without a dispersion
+  point, answering Lipham's complete-metric question unconditionally via a
+  countable tree of compact bundles and complete-metric amalgamation.
+abstract: >-
+  We construct in $\mathsf{ZFC}$ a nondegenerate complete metric space $X$
+  containing a countably infinite closed discrete subset $D_X$ such that
+  $X \setminus F$ is connected for every finite $F \subset X$, every two
+  nondegenerate connected subsets of $X$ meet in $D_X$, and every separable
+  subspace of $X$ is totally disconnected. In particular, $X$ is a
+  nonseparably connected, biconnected complete metric space without a
+  dispersion point, answering unconditionally the complete-metric question
+  from D. S. Lipham's 2016 dissertation. The construction begins by building
+  in $\mathsf{ZFC}$ a separable, widely connected, biconnected planar set $M$
+  inside the Knaster bucket-handle continuum, removing the continuum
+  hypothesis from Miller's 1937 framework by drawing all separating graphs
+  from branches of a single countable tree of compact bundles. Along any
+  nonvertical separating continuum, a Borel selector and Baire-category
+  coding argument produce continuum many candidate points in distinct
+  composants of which each earlier graph excludes at most one. We then
+  amalgamate totally disconnected Polish pieces along $D_X$ using Cantor
+  witnesses in $M$, and deduce total disconnectedness of all separable
+  subspaces from a general light-map criterion into regular $T_1$ punctiform
+  spaces.
+novelty_note: >-
+  This paper settles in $\mathsf{ZFC}$ D. S. Lipham's question on the
+  existence of a completely metrizable biconnected space without a dispersion
+  point (2016 dissertation, §2.2, Question 1; TBE-OP-1186), removing the
+  continuum hypothesis from the nonseparable complete-metric construction of
+  TBE-J-00002. It builds on Miller's 1937 planar biconnected construction,
+  the jump-graph method of Dijkstra and Lipham (2021), and the terminology of
+  Banakh, Vovk, and Wójcik (2009) on nonseparably connected complete metric
+  spaces. Lipham's separable (Polish) question (2018, §7, Question 1;
+  TBE-OP-0169) remains open in $\mathsf{ZFC}$. No prior $\mathsf{ZFC}$
+  construction of a completely metrizable biconnected space without a
+  dispersion point was located in our literature checks; no priority claim is
+  made beyond the checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00075-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00075-v1.0.0.pdf"

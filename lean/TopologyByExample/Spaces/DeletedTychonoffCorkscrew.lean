@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.TychonoffCorkscrew
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
 
 /-!
 # The deleted Tychonoff corkscrew

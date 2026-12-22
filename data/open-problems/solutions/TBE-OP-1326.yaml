@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1326
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OmegaOneBaireTwoCH.embeds
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+notes: >-
+  Under CH well order Cantor space with order type ω₁. Send each countable ordinal
+  to the indicator of its strict initial segment and the last point to the constant one.
+  The countable cuts have Baire class two and each evaluation is continuous.
+  Existence in ZFC and consistency of nonexistence remain unsettled.
+points: 30

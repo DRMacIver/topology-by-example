@@ -5,9 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Irreducible
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.Metacompactness
 
@@ -34,8 +31,10 @@ point-finite open refinement, so the space is not countably metacompact.
 * `TopologyByExample.CofiniteWithDiscreteTail`: the space `ℝ ⊕ ℕ` with the topology above.
 * `TopologyByExample.CofiniteWithDiscreteTail.t1Space`: the space is T₁.
 * `TopologyByExample.CofiniteWithDiscreteTail.preirreducibleSpace`: the space is hyperconnected.
-* `TopologyByExample.CofiniteWithDiscreteTail.arcConnectedSpace`: the space is arc connected.
-* `TopologyByExample.CofiniteWithDiscreteTail.locallyArcConnectedSpace`: the space is locally arc
+* `TopologyByExample.CofiniteWithDiscreteTail.injectivelyPathConnectedSpace`: the space is arc
+connected.
+* `TopologyByExample.CofiniteWithDiscreteTail.locallyInjectivelyPathConnectedSpace`: the space is
+locally arc
   connected.
 * `TopologyByExample.CofiniteWithDiscreteTail.not_biconnectedSpace`: the space is not biconnected.
 * `TopologyByExample.CofiniteWithDiscreteTail.not_countablyMetacompactSpace`: the space is not
@@ -166,9 +165,10 @@ theorem continuous_of_injective_interior {γ : I → CofiniteWithDiscreteTail}
     exact (hfin.image inl).preimage hγ.injOn
   exact hfin_pre.isClosed
 
-/-- Every open subset of `CofiniteWithDiscreteTail` is arc connected in its subspace topology. -/
-theorem arcConnectedSpace_of_isOpen {U : Set CofiniteWithDiscreteTail} (hU : IsOpen U) :
-    ArcConnectedSpace U := by
+/-- Every open subset of `CofiniteWithDiscreteTail` is injectively path connected in its subspace
+topology. -/
+theorem injectivelyPathConnectedSpace_of_isOpen {U : Set CofiniteWithDiscreteTail} (hU : IsOpen U) :
+    InjectivelyPathConnectedSpace U := by
   classical
   refine ⟨fun x y hxy ↦ ?_⟩
   have hU_ne : U.Nonempty := ⟨x.val, x.property⟩
@@ -223,27 +223,30 @@ theorem arcConnectedSpace_of_isOpen {U : Set CofiniteWithDiscreteTail} (hU : IsO
   · exact Subtype.ext (by simp [f, g])
   · exact Subtype.ext (by simp [f, g])
 
-/-- The space is arc connected. -/
-instance : ArcConnectedSpace CofiniteWithDiscreteTail :=
-  (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.univ CofiniteWithDiscreteTail)).1
-    (arcConnectedSpace_of_isOpen isOpen_univ)
+/-- The space is injectively path connected. -/
+instance : InjectivelyPathConnectedSpace CofiniteWithDiscreteTail :=
+  (Homeomorph.injectivelyPathConnectedSpace_iff (Homeomorph.Set.univ CofiniteWithDiscreteTail)).1
+    (injectivelyPathConnectedSpace_of_isOpen isOpen_univ)
 
-/-- The space is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace CofiniteWithDiscreteTail := inferInstance
+/-- The space is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace CofiniteWithDiscreteTail
+    := inferInstance
 
-/-- Every open set is arc connected, so the space is locally arc connected. -/
-instance : LocallyArcConnectedSpace CofiniteWithDiscreteTail where
-  exists_open _ U hU hx := ⟨U, hU, hx, Subset.rfl, arcConnectedSpace_of_isOpen hU⟩
+/-- Every open set is injectively path connected, so the space is locally injectively path
+connected. -/
+instance : LocallyInjectivelyPathConnectedSpace CofiniteWithDiscreteTail where
+  exists_open _ U hU hx := ⟨U, hU, hx, Subset.rfl, injectivelyPathConnectedSpace_of_isOpen hU⟩
 
-/-- The space is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace CofiniteWithDiscreteTail :=
+/-- The space is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace
+    CofiniteWithDiscreteTail :=
   inferInstance
 
 /-- The space is not biconnected, because it is arc connected and has at least two points. -/
 theorem not_biconnectedSpace : ¬BiconnectedSpace CofiniteWithDiscreteTail := by
   intro _
   have : Subsingleton CofiniteWithDiscreteTail :=
-    BiconnectedSpace.subsingleton_of_arcConnectedSpace
+    BiconnectedSpace.subsingleton_of_injectivelyPathConnectedSpace
   exact not_subsingleton CofiniteWithDiscreteTail inferInstance
 
 /-- The countable open cover `U n = range inl ∪ {inr n}` has no point-finite open refinement, so

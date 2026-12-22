@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11734
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LocallyCompactCombWedges.nonseparable"
+points: 10
+notes: >-
+  Wedge the cone on the lexicographic square with the compact comb and the real line.
+  The cone is nonseparable and fails perfect normality. The comb rules out local
+  connectedness and the line rules out sequential compactness.

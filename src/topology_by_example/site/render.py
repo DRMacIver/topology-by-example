@@ -20,16 +20,31 @@ unterminated math span or a formula that fails the lint.
 
 from __future__ import annotations
 
+import functools
+import os
 import posixpath
 import re
+import stat
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable, Iterable
 from xml.etree import ElementTree as ET
 
 import markdown
 from latex2mathml.converter import convert as latex_to_mathml
 from markupsafe import Markup
 
+from .. import _query
+
+
+#: Convert Markdown with the Rust port of a subset of Python-Markdown where it applies (it hands
+#: anything else back); ``tests/test_native_site.py`` compares the two.
+NATIVE_MARKDOWN = True
+#: the Rust port of :func:`extract_math`, when the extension has it
+_NATIVE_EXTRACT = getattr(_query, "extract_math", None)
+#: the whole of :meth:`Renderer.body` for a text of that subset (``_query.body_html``: the
+#: mathematics cut out, the conversion, the links by what :meth:`Renderer._links` gives, the
+#: mathematics put back), when the extension has it
+_NATIVE_BODY = getattr(_query, "body_html", None)
 
 #: Returned by a link resolver for a target this build does not list: the link becomes plain text.
 EXCLUDED = object()
@@ -45,6 +60,15 @@ _TOKEN_RE = re.compile(r"@@TBXMATH(\d+)@@")
 
 def extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
     """Replace math spans by placeholder tokens. Returns (text, [(latex, display), ...])."""
+    if "$" not in text:
+        return text, []  # nothing else is changed
+    if NATIVE_MARKDOWN and _NATIVE_EXTRACT is not None:
+        return _NATIVE_EXTRACT(text, where, SiteError)
+    return _extract_math(text, where)
+
+
+def _extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
+    """:func:`extract_math` in Python (the reference for the native port)."""
     out: list[str] = []
     spans: list[tuple[str, bool]] = []
     i, n = 0, len(text)
@@ -101,12 +125,18 @@ def extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
 
 
 _VALID_TEX: set[str] = set()
+#: the native acceptor of plain formulas (None: every formula goes to the parser)
+_PLAIN_TEX = getattr(_query, "plain_tex", None)
 
 
 def lint_tex(latex: str, where: str) -> None:
     """Fail on obviously broken TeX: unbalanced braces or environments, or anything
     ``latex2mathml`` cannot parse."""
     if latex in _VALID_TEX:
+        return
+    if _PLAIN_TEX is not None and _PLAIN_TEX(latex):
+        # of the small grammar the parser is known to take (``tbe_kernels::texlint``)
+        _VALID_TEX.add(latex)
         return
     depth = 0
     i = 0
@@ -137,6 +167,31 @@ def lint_tex(latex: str, where: str) -> None:
     _VALID_TEX.add(latex)
 
 
+def valid_formulas(texts: Iterable[str]) -> set[str]:
+    """The formulas of ``texts`` that :func:`lint_tex` accepts. :func:`accept_formulas` of them
+    spares the processes that render the pages from each parsing the same formulas; a formula
+    that is not accepted is linted where it is rendered, and fails there."""
+    out: set[str] = set()
+    for text in texts:
+        try:
+            spans = extract_math(text, "")[1]
+        except SiteError:
+            continue
+        for latex, _ in spans:
+            if latex not in out:
+                try:
+                    lint_tex(latex, "")
+                except SiteError:
+                    continue
+                out.add(latex)
+    return out
+
+
+def accept_formulas(formulas: Iterable[str]) -> None:
+    """Record formulas :func:`lint_tex` has accepted (in another process)."""
+    _VALID_TEX.update(formulas)
+
+
 def math_html(latex: str, display: bool, where: str) -> str:
     """The HTML for one formula: TeX between MathJax's delimiters, inside a ``math`` element."""
     lint_tex(latex, where)
@@ -146,13 +201,16 @@ def math_html(latex: str, display: bool, where: str) -> str:
     return f'<span class="math">\\({tex}\\)</span>'
 
 
+_DISPLAY_P_RE = re.compile(r"<p>\s*(@@TBXMATH\d+@@)\s*</p>")
+
+
 def restore_math(html: str, spans: list[tuple[str, bool]], where: str) -> str:
     def sub(m: re.Match) -> str:
         latex, display = spans[int(m.group(1))]
         return math_html(latex, display, where)
 
     # a display formula alone in a paragraph: drop the paragraph so the block is not inside <p>
-    html = re.sub(r"<p>\s*(@@TBXMATH\d+@@)\s*</p>", r"\1", html)
+    html = _DISPLAY_P_RE.sub(r"\1", html)
     return _TOKEN_RE.sub(sub, html)
 
 
@@ -215,12 +273,20 @@ def _tex_group(latex: str, i: int) -> tuple[str, int]:
     return latex[i], i + 1
 
 
+_TEX_WS_RE = re.compile(r"\s+")
+_TEX_TEXT_CACHE: dict[str, str] = {}
+_PLAIN_TEXT_CACHE: dict[str, str] = {}
+
+
 def tex_to_text(latex: str, where: str = "math") -> str:
     """A readable plain-text rendering of a short TeX formula, for places that cannot hold markup:
     ``G_\\delta`` → "Gδ", ``\\omega_1`` → "ω₁", ``2^{\\mathfrak{t}} \\le \\mathfrak{c}`` → "2^𝔱 ≤ 𝔠",
     ``X^{\\mathbb{N}}`` → "X^ℕ". Subscripts and superscripts become Unicode sub/superscript
     characters where every character has one; otherwise a subscript is written inline and a
     superscript after "^". An unknown command is an error (never a backslash in the output)."""
+    cached = _TEX_TEXT_CACHE.get(latex)
+    if cached is not None:
+        return cached
     out: list[str] = []
     i = 0
     while i < len(latex):
@@ -257,16 +323,55 @@ def tex_to_text(latex: str, where: str = "math") -> str:
             continue
         out.append(ch)
         i += 1
-    return re.sub(r"\s+", " ", "".join(out)).strip()
+    res = _TEX_WS_RE.sub(" ", "".join(out)).strip()
+    if len(_TEX_TEXT_CACHE) < 16384:
+        _TEX_TEXT_CACHE[latex] = res
+    return res
+
+
+_PLAIN_EMPH_RE = re.compile(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)")
+_PLAIN_SPACE_RE = re.compile(r"[ \t]+")
 
 
 def plain_text(text: str, where: str = "text") -> str:
     """A one-line string with inline TeX (a record's name) as plain text: each ``$…$`` span by
     :func:`tex_to_text`, the rest as written (Markdown emphasis markers dropped)."""
+    cached = _PLAIN_TEXT_CACHE.get(text)
+    if cached is not None:
+        return cached
+    if "$" not in text and "*" not in text and "_" not in text:
+        if "\t" not in text and "  " not in text:
+            res = text.strip()
+        else:
+            res = _PLAIN_SPACE_RE.sub(" ", text).strip()
+        if len(_PLAIN_TEXT_CACHE) < 16384:
+            _PLAIN_TEXT_CACHE[text] = res
+        return res
     stripped, spans = extract_math(text, where)
-    stripped = re.sub(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)", r"\1", stripped)
-    out = _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), stripped)
-    return re.sub(r"[ \t]+", " ", out).strip()
+    if "*" in stripped or "_" in stripped:
+        stripped = _PLAIN_EMPH_RE.sub(r"\1", stripped)
+    out = (
+        _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), stripped)
+        if spans
+        else stripped
+    )
+    if "\t" not in out and "  " not in out:
+        res = out.strip()
+    else:
+        res = _PLAIN_SPACE_RE.sub(" ", out).strip()
+    if len(_PLAIN_TEXT_CACHE) < 16384:
+        _PLAIN_TEXT_CACHE[text] = res
+    return res
+
+
+_ABSOLUTE_URL = re.compile(r"^[a-z][a-z0-9+.-]*:")
+#: a link as the native Markdown conversion writes it (``tbe_kernels::md::LINK_OPEN``)
+_NATIVE_LINK = re.compile("\x02([^\x03]+)\x03(.*?)\x02\x03", re.S)
+
+
+def _escape_attr(value: str) -> str:
+    """An attribute value as Python-Markdown's serializer writes it."""
+    return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
 class _LinkAndHeading(markdown.treeprocessors.Treeprocessor):
@@ -308,6 +413,44 @@ _INLINE_LINK_RE = re.compile(
 _URL_SCHEME_RE = re.compile(r"^[a-z][a-z0-9+.-]*:")
 
 
+@functools.lru_cache(maxsize=None)
+def _resolved_directory(directory: str) -> Path:
+    parent, name = os.path.split(directory)
+    if parent and parent != directory and name and name not in (".", ".."):
+        try:
+            if not stat.S_ISLNK(os.lstat(directory).st_mode):
+                return _resolved_directory(parent) / name
+        except OSError:
+            pass
+    return Path(directory).resolve()
+
+
+@functools.lru_cache(maxsize=None)
+def _plain_files(directory: str) -> frozenset[str]:
+    """The names in ``directory`` that are not symbolic links (one reading of the directory, for
+    all its files)."""
+    try:
+        with os.scandir(directory) as entries:
+            return frozenset([e.name for e in entries if not e.is_symlink()])
+    except OSError:
+        return frozenset()
+
+
+def _resolved_parent(path: Path) -> Path:
+    """``path.resolve().parent``. A build asks it of every body with a link, tens of thousands
+    of files in a few hundred directories: where the file is not itself a symbolic link, its
+    directory is resolved (once) instead."""
+    directory, name = os.path.split(path)
+    if name in _plain_files(directory):
+        return _resolved_directory(directory)
+    try:
+        if not stat.S_ISLNK(os.lstat(path).st_mode):
+            return _resolved_directory(str(path.parent))
+    except OSError:
+        pass
+    return path.resolve().parent
+
+
 class Renderer:
     """Renders content bodies for pages.
 
@@ -317,30 +460,121 @@ class Renderer:
     """
 
     def __init__(self, content_root: Path, repo_root: Path,
-                 content_url: Callable[[str], str | None], source_url: Callable[[str, str], str]):
+                 content_url: Callable[[str], str | None], source_url: Callable[[str, str], str],
+                 *, symlink_free_root: Path | None = None):
         self.content_root = content_root.resolve()
         self.repo_root = repo_root.resolve()
         self.content_url = content_url
         self.source_url = source_url
+        self._symlink_free_root = symlink_free_root
+        self._raw_content_prefix = (
+            str(content_root).rstrip("/") + "/" if symlink_free_root is not None else ""
+        )
+        self._resolved_content_prefix = (
+            str(self.content_root).rstrip("/") + "/" if symlink_free_root is not None else ""
+        )
         self._link_proc = _LinkAndHeading(None, lambda h: h, 0)
         self._md_body = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", _Ext(self._link_proc)])
         self._md_plain = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
         self._md_inline = markdown.Markdown()
 
+    def _base(self, source_file: Path, where: str) -> Path:
+        """The directory the links of a body of ``source_file`` (``where``, as text) start from."""
+        bases = self.__dict__.setdefault("_bases", {})
+        base = bases.get(where)
+        if base is None:
+            sfr = self.__dict__.get("_symlink_free_root")
+            if sfr is not None:
+                s = str(source_file)
+                if ".." not in s:
+                    if s.startswith(self._resolved_content_prefix):
+                        base = bases[where] = source_file.parent
+                        return base
+                    if s.startswith(self._raw_content_prefix):
+                        rel = s[len(self._raw_content_prefix):]
+                        slash = rel.rfind("/")
+                        base = bases[where] = (
+                            self.content_root / rel[:slash] if slash >= 0 else self.content_root
+                        )
+                        return base
+            base = bases[where] = _resolved_parent(source_file)
+        return base
+
+    def _links(self, source_file: Path, root: str, where: str) -> tuple[Any, ...]:
+        """For the native conversion of a body (``_query.body_html``): the links already resolved
+        for bodies of this file's directory on pages at depth ``root``, each target as written to
+        the start of its ``<a>`` tag, and a function that resolves another as :meth:`_resolver`
+        does (and adds it to them), giving None for a target this build does not list. Such a
+        target is asked again by each body, which records it; any other resolves the same for
+        every body of the directory."""
+        base = self._base(source_file, where)
+        cur_where = self.__dict__.get("_cur_where")
+        if cur_where is None:
+            cur_where = self.__dict__["_cur_where"] = [where]
+        else:
+            cur_where[0] = where
+        links_cache = self.__dict__.setdefault("_links_tuples", {})
+        cached = links_cache.get((base, root))
+        if cached is not None:
+            return cached
+        known = self.__dict__.setdefault("_link_starts", {}).setdefault((base, root), {})
+        # ... and those resolved for any body on pages at this depth, by the content file they
+        # lead to (its path below the content root): the native conversion works out where a
+        # link of another directory leads and finds it here
+        pages = self.__dict__.setdefault("_page_starts", {}).setdefault(root, {})
+        targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
+        content_root = str(self.content_root)
+        inside = self.__dict__.get("_inside")
+        if inside is None:
+            inside = self.__dict__["_inside"] = content_root.rstrip("/") + "/"
+        base_str = str(base)
+
+        def start(href: str) -> str | None:
+            resolve = self._resolver(source_file, root, cur_where[0])
+            target = resolve(href)
+            if target is EXCLUDED:
+                return None
+            out = f'<a href="{_escape_attr(target)}">'
+            if "@@TBXMATH" not in href:  # (a formula's token means another formula in another body)
+                known[href] = out
+                if "#" not in href:
+                    hit = targets.get(href)
+                    if hit is not None and hit[1] is not None and hit[0] is None:
+                        pages[hit[1]] = out
+            return out
+
+        tup = (known, start, base_str, inside, pages)
+        links_cache[(base, root)] = tup
+        return tup
+
     def _resolver(self, source_file: Path, root: str, where: str) -> Callable[[str], str]:
-        base = source_file.resolve().parent
+        base = self._base(source_file, where)
+        # where a link's path leads from this directory (the file and, if it is content, its
+        # path relative to the content root): the same for every body of the directory
+        targets = self.__dict__.setdefault("_targets", {}).setdefault(base, {})
+        content_root = str(self.content_root)
+        inside = content_root.rstrip("/") + "/"
 
         def resolve(href: str) -> str:
-            if re.match(r"^[a-z][a-z0-9+.-]*:", href) or href.startswith("//"):
+            if _ABSOLUTE_URL.match(href) or href.startswith("//"):
                 return href  # absolute URL
             if href.startswith("#"):
                 raise SiteError(f"{where}: in-page link {href!r} has no target in the generated page")
             path, _, frag = href.partition("#")
-            target = Path(posixpath.normpath(str(base / path)))
-            try:
-                rel = target.relative_to(self.content_root).as_posix()
-            except ValueError:
-                rel = None
+            hit = targets.get(path)
+            if hit is None:
+                # (the path below the content root, as ``Path.relative_to`` gives it, on text)
+                name = posixpath.normpath(posixpath.join(str(base), path))
+                if name.startswith(inside) and not name.startswith("//"):
+                    hit = targets[path] = (None, name[len(inside):])
+                else:
+                    target = Path(name)
+                    try:
+                        rel = target.relative_to(self.content_root).as_posix()
+                    except ValueError:
+                        rel = None
+                    hit = targets[path] = (target, rel)
+            target, rel = hit
             if rel is not None:
                 page = self.content_url(rel)
                 if page is EXCLUDED:
@@ -363,11 +597,30 @@ class Renderer:
     def body(self, text: str, source_file: Path, root: str, shift: int = 0) -> Markup:
         """Render a Markdown body from ``source_file`` for a page at depth ``root`` ("" or "../")."""
         where = str(source_file)
+        if NATIVE_MARKDOWN and _NATIVE_BODY is not None:
+            done = _NATIVE_BODY(text, where, shift, _VALID_TEX, self._links, source_file, root, SiteError)
+            if done is not None:
+                html, spans = done
+                return Markup(html if spans is None else restore_math(html, spans, where))
         stripped, spans = extract_math(text, where)
-        self._link_proc.resolve = self._resolver(source_file, root, where)
-        self._link_proc.shift = shift
-        self._md_body.reset()
-        html = self._md_body.convert(stripped)
+        html = _query.markdown_links(stripped, shift) if NATIVE_MARKDOWN and _NATIVE_BODY is None else None
+        if html is None:
+            self._link_proc.resolve = self._resolver(source_file, root, where)
+            self._link_proc.shift = shift
+            self._md_body.reset()
+            html = self._md_body.convert(stripped)
+        elif "\x02" in html:
+            # the native conversion leaves each link's target to be resolved, as the tree
+            # processor does for Python-Markdown, in the order of the text
+            resolve = self._resolver(source_file, root, where)
+
+            def link(m: re.Match) -> str:
+                target = resolve(m.group(1))
+                if target is EXCLUDED:
+                    return f'<span class="excluded-ref">{m.group(2)}</span>'
+                return f'<a href="{_escape_attr(target)}">{m.group(2)}</a>'
+
+            html = _NATIVE_LINK.sub(link, html)
         return Markup(restore_math(html, spans, where))
 
     def content_links(self, text: str, source_file: Path) -> list[str]:
@@ -377,7 +630,31 @@ class Renderer:
         if "](" not in text and "]:" not in text:
             return []
         where = str(source_file)
-        base = source_file.resolve().parent
+        base = _resolved_parent(source_file)
+        root = Path(self.content_root)
+
+        def relative(href: str) -> str | None:
+            """The link's target relative to the content root; ``None`` for one outside it."""
+            target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
+            try:
+                return target.relative_to(root).as_posix()
+            except ValueError:
+                return None
+
+        if os.name == "posix" and root.is_absolute():
+            # (the same on plain strings: a body has many links, and the site tens of thousands)
+            base_s, root_s = str(base), posixpath.normpath(str(root))
+            inside = root_s.rstrip("/") + "/"
+
+            def relative(href: str) -> str | None:  # noqa: F811
+                path = href.partition("#")[0]
+                target = posixpath.normpath(path if path.startswith("/") else f"{base_s}/{path}")
+                if target.startswith("//"):
+                    target = "/" + target.lstrip("/")
+                if target == root_s:
+                    return "."
+                return target[len(inside):] if target.startswith(inside) else None
+
         stripped, _ = extract_math(text, where)
         # Fast path when no reference links, backslash-escaped brackets, or indented code blocks
         # are present; matches Python-Markdown's link extraction identically without running the
@@ -389,11 +666,7 @@ class Renderer:
             for m in _INLINE_LINK_RE.finditer(cleaned):
                 href = m.group(1) or m.group(2)
                 if not (_URL_SCHEME_RE.match(href) or href.startswith(("//", "#"))):
-                    target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
-                    try:
-                        rel = target.relative_to(self.content_root).as_posix()
-                    except ValueError:
-                        rel = None
+                    rel = relative(href)
                     if rel is not None and rel not in out:
                         out.append(rel)
             return out
@@ -401,11 +674,7 @@ class Renderer:
 
         def collect(href: str) -> str:
             if not (_URL_SCHEME_RE.match(href) or href.startswith(("//", "#"))):
-                target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
-                try:
-                    rel = target.relative_to(self.content_root).as_posix()
-                except ValueError:
-                    rel = None
+                rel = relative(href)
                 if rel is not None and rel not in out:
                     out.append(rel)
             return href
@@ -420,8 +689,10 @@ class Renderer:
         """Render Markdown that is not a content body (a Lean docstring): mathematics typeset,
         links left as written."""
         stripped, spans = extract_math(text, where)
-        self._md_plain.reset()
-        html = self._md_plain.convert(stripped)
+        html = _query.markdown(stripped) if NATIVE_MARKDOWN else None
+        if html is None:
+            self._md_plain.reset()
+            html = self._md_plain.convert(stripped)
         return Markup(restore_math(html, spans, where))
 
     def inline(self, text: str, where: str) -> Markup:
@@ -433,8 +704,10 @@ class Renderer:
         if hit is not None:
             return hit
         stripped, spans = extract_math(text, where)
-        self._md_inline.reset()
-        html = self._md_inline.convert(stripped)
+        html = _query.markdown(stripped) if NATIVE_MARKDOWN else None
+        if html is None:
+            self._md_inline.reset()
+            html = self._md_inline.convert(stripped)
         html = re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S)
         out = cache[text] = Markup(restore_math(html, spans, where))
         return out
@@ -463,6 +736,8 @@ _NOTATION_SINGLE = set("*+•∞#∘′'")
 _NOTATION_PROTECT = re.compile(
     r"https?://\S+|[A-Za-z]\w*(?:\.[A-Za-z_]\w*)+\b|(?<![^\W_])[a-z][a-z0-9]*(?:_[a-z][a-z0-9]*)+(?![^\W_])")
 _NOTATION_WORD = re.compile(r"[A-Za-z]+")
+_NOTATION_ARG_WORD = re.compile(r"[-+−]?[^\W_]+")
+_NOTATION_ESC_CH = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}
 
 
 def _protected(token: str) -> bool:
@@ -481,96 +756,175 @@ def _notation_arg(s: str, i: int) -> tuple[str, int] | None:
     if i >= len(s):
         return None
     ch = s[i]
-    if ch in "{(":
+    if ch == "{" or ch == "(":
         close = "}" if ch == "{" else ")"
         depth = 0
         for j in range(i, len(s)):
-            depth += (s[j] == ch) - (s[j] == close)
-            if depth == 0:
-                return (s[i + 1:j] if ch == "{" else s[i:j + 1]), j + 1
+            c = s[j]
+            if c == ch:
+                depth += 1
+            elif c == close:
+                depth -= 1
+                if depth == 0:
+                    return (s[i + 1:j] if ch == "{" else s[i:j + 1]), j + 1
         return None
     if ch == "|":
         j = s.find("|", i + 1)
         return (s[i:j + 1], j + 1) if j > i + 1 and " " not in s[i:j] else None
-    m = re.match(r"[-+−]?[^\W_]+", s[i:])
-    if m:
-        return m.group(0), i + m.end()
+    m = _NOTATION_ARG_WORD.match(s, i)
+    if m is not None:
+        return m.group(0), m.end()
     if ch in _NOTATION_SINGLE:
         return ch, i + 1
     return None
 
 
+_NOTATION_OPS_BY_CH: dict[str, tuple[tuple[str, str], ...]] = {}
+for _op in _NOTATION_OPS:
+    _NOTATION_OPS_BY_CH.setdefault(_op[0][0], ())
+    _NOTATION_OPS_BY_CH[_op[0][0]] += (_op,)
+
+
+def _esc_html_str(t: str) -> str:
+    if "&" in t:
+        t = t.replace("&", "&amp;")
+    if "<" in t:
+        t = t.replace("<", "&lt;")
+    if ">" in t:
+        t = t.replace(">", "&gt;")
+    if '"' in t:
+        t = t.replace('"', "&quot;")
+    return t
+
+
 def _notation(s: str, html: bool) -> str:
     out: list[str] = []
+    out_append = out.append
     i, n = 0, len(s)
-    esc = (lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")) \
-        if html else (lambda t: t)
+    ops_by_ch = _NOTATION_OPS_BY_CH
+    words = _NOTATION_WORDS
+    protect_match = _NOTATION_PROTECT.match
+    word_match = _NOTATION_WORD.match
+    esc_ch = _NOTATION_ESC_CH.get
     while i < n:
         ch = s[i]
         prev = s[i - 1] if i else " "
         if ch == "`":
             j = s.find("`", i + 1)
             if j > i + 1:
-                out.append(_notation(s[i + 1:j], html))
+                out_append(_notation(s[i + 1:j], html))
                 i = j + 1
                 continue
-        if ch in "_^" and not prev.isspace():
+        if (ch == "_" or ch == "^") and not prev.isspace():
             arg = _notation_arg(s, i + 1)
             if arg is not None:
                 inner = _notation(arg[0], html)
                 if html:
                     tag = "sub" if ch == "_" else "sup"
-                    out.append(f"<{tag}>{inner}</{tag}>")
+                    out_append(f"<{tag}>{inner}</{tag}>")
                 else:
                     table = _SUB if ch == "_" else _SUP
                     if inner and all(c in table for c in inner):
-                        out.append("".join(table[c] for c in inner))
+                        out_append("".join(table[c] for c in inner))
                     elif ch == "_" and (len(inner) == 1 or inner.isalnum()):
-                        out.append(inner)
+                        out_append(inner)
                     elif ch == "_":
-                        out.append(f"_({inner})")
+                        out_append(f"_({inner})")
                     elif len(inner) == 1 or (inner[0] + inner[-1]) in ("()", "||"):
-                        out.append("^" + inner)
+                        out_append("^" + inner)
                     else:
-                        out.append(f"^({inner})")
+                        out_append(f"^({inner})")
                 i = arg[1]
                 continue
-        if not (prev.isalnum() or prev in "_."):
-            m = _NOTATION_PROTECT.match(s, i)
-            if m and _protected(m.group(0)):
-                out.append(esc(m.group(0)))
+        if ("A" <= ch <= "Z" or "a" <= ch <= "z") and not (prev.isalnum() or prev == "_" or prev == "."):
+            m = protect_match(s, i)
+            if m is not None and _protected(m.group(0)):
+                tok = m.group(0)
+                out_append(_esc_html_str(tok) if html else tok)
                 i = m.end()
                 continue
-        op = next((o for o in _NOTATION_OPS if s.startswith(o[0], i)), None)
-        if op is not None:
-            out.append(op[1])
-            i += len(op[0])
-            continue
-        if ch.isalpha() and not prev.isalnum():
-            m = _NOTATION_WORD.match(s, i)
-            if m:
+        cands = ops_by_ch.get(ch)
+        if cands is not None:
+            matched_op = None
+            for o in cands:
+                if s.startswith(o[0], i):
+                    matched_op = o
+                    break
+            if matched_op is not None:
+                out_append(matched_op[1])
+                i += len(matched_op[0])
+                continue
+        if ("A" <= ch <= "Z" or "a" <= ch <= "z") and not prev.isalnum():
+            m = word_match(s, i)
+            if m is not None:
                 word = m.group(0)
-                nxt = s[m.end()] if m.end() < n else " "
-                out.append(_NOTATION_WORDS[word] if word in _NOTATION_WORDS and not nxt.isalnum() else esc(word))
-                i = m.end()
+                end = m.end()
+                nxt = s[end] if end < n else " "
+                out_append(words[word] if word in words and not nxt.isalnum() else word)
+                i = end
                 continue
-        out.append(esc(ch))
+        out_append(esc_ch(ch, ch) if html else ch)
         i += 1
     return "".join(out)
+
+
+class _NotationClasses(dict):
+    """For ``str.translate``: each character to one whose code says what the native renderer needs
+    to know of it (bit 0: ``isalnum``; bit 2: ``isspace``), so that it need not know Unicode."""
+
+    def __missing__(self, code: int) -> int:
+        ch = chr(code)
+        cls = self[code] = 64 + ch.isalnum() + 4 * ch.isspace()
+        return cls
+
+
+_NOTATION_CLASSES = _NotationClasses()
+_NATIVE_NOTATION = _query.Notation(_NOTATION_WORDS) if hasattr(_query, "Notation") else None
+
+
+def _notation_html(text: str) -> str:
+    if _NATIVE_NOTATION is None:
+        return _notation(text, html=True)
+    return _NATIVE_NOTATION.html(text, text.translate(_NOTATION_CLASSES))
 
 
 def notation_html(text: str, where: str = "text") -> Markup:
     """HTML for a catalogue string (see above); ``$...$`` spans are typeset by MathJax."""
     stripped, spans = extract_math(text, where) if "$" in text else (text, [])
-    html = _notation(stripped, html=True)
+    html = _notation_html(stripped)
     return Markup(restore_math(html, spans, where) if spans else html)
 
 
 def notation_text(text: str, where: str = "text") -> str:
     """The same as plain text (Unicode sub/superscripts where they exist), for ``<title>``, the
     search index and other places that cannot hold markup."""
+    hit = _NOTATION_TEXTS.get(text)
+    if hit is not None:
+        return hit
+    if _NATIVE_NOTATION_TEXT is not None and "$" not in text:
+        out = _NATIVE_NOTATION_TEXT.text(text)
+        if out is not None:  # (None: one the reference raises for)
+            _NOTATION_TEXTS[text] = out
+            return out
+    return _notation_text(text, where)
+
+
+def _notation_text(text: str, where: str = "text") -> str:
+    """:func:`notation_text` in Python (the reference for the native port, and what renders a
+    text with mathematics)."""
     stripped, spans = extract_math(text, where) if "$" in text else (text, [])
     out = _notation(stripped, html=False)
     if spans:
         out = _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), out)
-    return re.sub(r"[ \t]+", " ", out).strip()
+    out = _NOTATION_TEXTS[text] = re.sub(r"[ \t]+", " ", out).strip()
+    return out
+
+
+#: the native form of :func:`notation_text` (``tbe_site::notation::notation_text``), when the
+#: extension has it; ``tests/test_native_site.py`` compares it with :func:`_notation_text`
+_NATIVE_NOTATION_TEXT = (_query.NotationText(_NOTATION_WORDS, list(_NOTATION_OPS), "".join(sorted(_NOTATION_SINGLE)),
+                                             _SUB, _SUP) if hasattr(_query, "NotationText") else None)
+
+#: :func:`notation_text` of each string asked for (``where`` only names the string in an error,
+#: which the first rendering raises): a problem's title is asked for on several pages
+_NOTATION_TEXTS: dict[str, str] = {}

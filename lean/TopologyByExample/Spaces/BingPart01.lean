@@ -5,18 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.InductiveDimension.Classes
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.CollectionwiseNormal
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.Metacompactness
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
-public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.TinyBundle018
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Bing's Examples G and H and derived spaces (part 1)

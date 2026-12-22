@@ -5,8 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Compactness.Compact
-public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.HewittBaseCondensation
 
 /-!
@@ -151,22 +149,22 @@ theorem continuous_fromUnitInterval (b : Bool) : Continuous (fromUnitInterval b)
   · rw [ContinuousAt, tendsto_nhds]
     intro U hU hmem
     have hbU : origin b ∈ U := by
-      simpa [fromUnitInterval, ht] using hmem
+      simpa only [fromUnitInterval, ht, ↓reduceDIte] using hmem
     obtain ⟨ε, hε, hs⟩ := hU.1 b hbU
     have hnhds : Metric.ball t ε ∈ 𝓝 t := Metric.ball_mem_nhds t hε
     filter_upwards [hnhds] with s hs_ball
     rw [Metric.mem_ball, Subtype.dist_eq, Real.dist_eq, ht, sub_zero,
       abs_of_nonneg s.property.1] at hs_ball
     by_cases hs0 : (s : ℝ) = 0
-    · simpa [fromUnitInterval, hs0] using hbU
+    · simpa only [mem_preimage, fromUnitInterval, hs0, ↓reduceDIte] using hbU
     · refine hs (fromUnitInterval b s) ?_ ?_
-      · simpa [fromUnitInterval, hs0, proj] using hs_ball
-      · simp [fromUnitInterval, hs0]
+      · simpa only [proj, fromUnitInterval, hs0, ↓reduceDIte, Subtype.coe_eta] using hs_ball
+      · simp only [fromUnitInterval, hs0, ↓reduceDIte, ne_eq, reduceCtorEq, not_false_eq_true]
   · rw [ContinuousAt, tendsto_nhds]
     intro U hU hmem
     have ht_pos : 0 < (t : ℝ) := lt_of_le_of_ne t.property.1 (Ne.symm ht)
     let tp : Ioc (0 : ℝ) 1 := ⟨t.val, ht_pos, t.property.2⟩
-    have htpU : pos tp ∈ U := by simpa [fromUnitInterval, ht, tp] using hmem
+    have htpU : pos tp ∈ U := by simpa only [fromUnitInterval, ht, ↓reduceDIte] using hmem
     obtain ⟨ε, hε, hs⟩ := hU.2 tp htpU
     let δ : ℝ := min ε ((t : ℝ) / 2)
     have hδ : 0 < δ := lt_min hε (half_pos ht_pos)
@@ -177,7 +175,7 @@ theorem continuous_fromUnitInterval (b : Bool) : Continuous (fromUnitInterval b)
       linarith
     have hs0 : (s : ℝ) ≠ 0 := hs_pos.ne'
     have hmem' := hs ⟨s.val, hs_pos, s.property.2⟩ (lt_of_lt_of_le hs_ball (min_le_left _ _))
-    simpa [fromUnitInterval, hs0] using hmem'
+    simpa only [mem_preimage, fromUnitInterval, hs0, ↓reduceDIte] using hmem'
 
 /-- `TelophaseBase` is T₁. -/
 instance t1Space : T1Space TelophaseBase := by
@@ -308,15 +306,15 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace TelophaseBase := 
         let γ : Path (origin b) (pos t) :=
           { toFun := fun s ↦ fromUnitInterval b (scale s)
             continuous_toFun := (continuous_fromUnitInterval b).comp hscale_cont
-            source' := by simp [fromUnitInterval, scale]
+            source' := by simp only [fromUnitInterval, Icc.coe_zero, zero_mul, ↓reduceDIte, scale]
             target' := by
               have htne : t.val ≠ 0 := t.property.1.ne'
-              have h1 : (scale 1 : ℝ) = t.val := by simp [scale]
+              have h1 : (scale 1 : ℝ) = t.val := by simp only [Icc.coe_one, one_mul, scale]
               simp [fromUnitInterval, h1, htne] }
         refine ⟨γ, fun s ↦ ?_⟩
         by_cases hs0 : (scale s : ℝ) = 0
         · change fromUnitInterval b (scale s) ∈ V
-          simpa [fromUnitInterval, hs0] using hxV
+          simpa only [fromUnitInterval, hs0, ↓reduceDIte] using hxV
         · change fromUnitInterval b (scale s) ∈ V
           simp only [fromUnitInterval, hs0, ↓reduceDIte]
           refine ⟨?_, fun hEq ↦ by cases hEq⟩
@@ -332,7 +330,7 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace TelophaseBase := 
       subst hts
       refine ⟨ε - |t.val - t₀.val|, sub_pos.mpr hsε, fun u hu ↦ ⟨u, rfl, ?_⟩⟩
       have htri : |u.val - t₀.val| ≤ |u.val - t.val| + |t.val - t₀.val| := by
-        simpa [sub_add_sub_cancel] using abs_add_le (u.val - t.val) (t.val - t₀.val)
+        simpa only [sub_add_sub_cancel] using abs_add_le (u.val - t.val) (t.val - t₀.val)
       linarith
     have hxV : pos t₀ ∈ V := ⟨t₀, rfl, by simpa using hε⟩
     have hVO : V ⊆ O := fun _ ⟨s, hEq, hsε⟩ ↦ hEq ▸ hs s hsε
@@ -356,7 +354,8 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace TelophaseBase := 
         { toFun := fun s ↦ pos (segFun s)
           continuous_toFun := continuous_pos.comp hseg_cont
           source' := by
-            apply congrArg pos; apply Subtype.ext; simp [segFun]
+            apply congrArg pos; apply Subtype.ext; simp only [Icc.coe_zero, sub_zero, one_mul,
+                zero_mul, add_zero, segFun]
           target' := by
             apply congrArg pos; apply Subtype.ext; simp [segFun] }
       refine ⟨γ, fun s ↦ ⟨segFun s, rfl, ?_⟩⟩
@@ -520,15 +519,16 @@ theorem stronglyConnectedSpace : StronglyConnectedSpace HewittTelophase := by
       apply hnon_origin
       · intro hEq
         have := base_injective hEq
-        simp [fromUnitInterval, hne0] at this
+        simp only [fromUnitInterval, hne0, ↓reduceDIte, reduceCtorEq] at this
       · intro hEq
         have := base_injective hEq
-        simp [fromUnitInterval, hne0] at this
+        simp only [fromUnitInterval, hne0, ↓reduceDIte, reduceCtorEq] at this
     have ht1 : Tendsto (fun n ↦ f (γ (a n))) atTop (𝓝 (f (γ 0))) :=
       ((f.continuous.comp hγ_cont).tendsto 0).comp ha_tend
     have ht2 : Tendsto (fun n ↦ f (γ (a n))) atTop (𝓝 (f anchorPt)) := by
-      simp [hfa]
-    have hγ0 : γ 0 = base starAttach (.origin b) := by simp [γ, fromUnitInterval]
+      simp only [hfa, tendsto_const_nhds_iff]
+    have hγ0 : γ 0 = base starAttach (.origin b) := by simp only [fromUnitInterval,
+        Icc.coe_eq_zero, ↓reduceDIte, γ]
     rw [hγ0] at ht1
     exact tendsto_nhds_unique ht1 ht2
   have hconst (z : HewittTelophase) : f z = f anchorPt := by
@@ -548,14 +548,14 @@ theorem pathPreconnectedSpace : PathPreconnectedSpace HewittTelophase := by
       refine ⟨{
         toFun := fun t ↦ base starAttach (fromUnitInterval false t)
         continuous_toFun := continuous_base.comp (continuous_fromUnitInterval false)
-        source' := by simp [fromUnitInterval]
+        source' := by simp only [fromUnitInterval, Icc.coe_zero, ↓reduceDIte]
         target' := by simp [fromUnitInterval, anchorPt, anchorBase, onePt] }⟩
     · by_cases ht : z = base starAttach (.origin true)
       · subst ht
         refine ⟨{
           toFun := fun t ↦ base starAttach (fromUnitInterval true t)
           continuous_toFun := continuous_base.comp (continuous_fromUnitInterval true)
-          source' := by simp [fromUnitInterval]
+          source' := by simp only [fromUnitInterval, Icc.coe_zero, ↓reduceDIte]
           target' := by simp [fromUnitInterval, anchorPt, anchorBase, onePt] }⟩
       · by_cases hz : z = anchorPt
         · subst hz; exact Joined.refl _
@@ -598,10 +598,10 @@ private theorem tip_mem_starEndTail_iff (b c : Bool) : tip c ∈ starEndTail b �
   have hpos : tip true ∈ starEndTail true := h.choose_spec.choose_spec.2.2.2.1
   have hdisj := disjoint_starEndTail
   cases b <;> cases c
-  · simp [hneg]
-  · simp [disjoint_right.mp hdisj hpos]
-  · simp [disjoint_left.mp hdisj hneg]
-  · simp [hpos]
+  · simp only [hneg]
+  · simp only [disjoint_right.mp hdisj hpos, Bool.true_eq_false]
+  · simp only [disjoint_left.mp hdisj hneg, Bool.false_eq_true]
+  · simp only [hpos]
 
 private theorem disjoint_grow {U₀ V₀ : Set TelophaseBase}
     {S₁ S₂ : (TelophaseBase ⊕ ℝ) → Set BernsteinNiemytzkiCorkscrew.Space}
@@ -700,7 +700,7 @@ private theorem t2_sep_base_cork (p : TelophaseBase) (i₀ : TelophaseBase ⊕ �
       cases c
       · exact dsf.notMem_of_mem_right hf
       · exact dst.notMem_of_mem_right ht
-    · simp [hi]
+    · simp only [hi, ↓reduceIte, mem_empty_iff_false, not_false_eq_true]
   have hTo (i : TelophaseBase ⊕ ℝ) (c : Bool) : IsOpen (T i c) := by
     dsimp only [T]
     by_cases hi : i = i₀
@@ -716,7 +716,7 @@ private theorem t2_sep_base_cork (p : TelophaseBase) (i₀ : TelophaseBase ⊕ �
   · dsimp only [S₂, T]
     by_cases hi : i = i₀
     · simp only [hi, ↓reduceIte]; cases c <;> assumption
-    · simp [hi]
+    · simp only [hi, ↓reduceIte, empty_disjoint]
   · dsimp only [T]
     by_cases hi : i = i₀
     · simp only [hi, ↓reduceIte]; exact dft
@@ -784,7 +784,7 @@ private theorem t2_separation_of_ne_origin (b : Bool) {x y : HewittTelophase}
             cases c
             · exact d1f.notMem_of_mem_right hf
             · exact d1t.notMem_of_mem_right ht
-          · simp [h]
+          · simp only [h, ↓reduceIte, mem_empty_iff_false, not_false_eq_true]
         have hS₂_tip (i : TelophaseBase ⊕ ℝ) (c : Bool) : tip c ∉ S₂ i := by
           dsimp only [S₂]
           by_cases h : i = i₁
@@ -792,7 +792,7 @@ private theorem t2_separation_of_ne_origin (b : Bool) {x y : HewittTelophase}
             cases c
             · exact d2f.notMem_of_mem_right hf
             · exact d2t.notMem_of_mem_right ht
-          · simp [h]
+          · simp only [h, ↓reduceIte, mem_empty_iff_false, not_false_eq_true]
         have hTo (i : TelophaseBase ⊕ ℝ) (c : Bool) : IsOpen (T i c) := by
           dsimp only [T]
           by_cases h : i = i₁
@@ -859,7 +859,7 @@ private theorem t2_separation_of_ne_origin (b : Bool) {x y : HewittTelophase}
             cases c
             · exact d1f.notMem_of_mem_right hf₁
             · exact d1t.notMem_of_mem_right ht₁
-          · simp [h1]
+          · simp only [h1, ↓reduceIte, mem_empty_iff_false, not_false_eq_true]
         have hS₂_tip (i : TelophaseBase ⊕ ℝ) (c : Bool) : tip c ∉ S₂ i := by
           dsimp only [S₂]
           by_cases h2 : i = i₂
@@ -868,7 +868,7 @@ private theorem t2_separation_of_ne_origin (b : Bool) {x y : HewittTelophase}
             cases c
             · exact d2f.notMem_of_mem_right hf₂
             · exact d2t.notMem_of_mem_right ht₂
-          · simp [h2]
+          · simp only [h2, ↓reduceIte, mem_empty_iff_false, not_false_eq_true]
         have hTo (i : TelophaseBase ⊕ ℝ) (c : Bool) : IsOpen (T i c) := by
           dsimp only [T]
           by_cases h1 : i = i₁
@@ -887,7 +887,7 @@ private theorem t2_separation_of_ne_origin (b : Bool) {x y : HewittTelophase}
             (fun i ↦ by
               dsimp only [S₁, S₂]
               by_cases h1 : i = i₁
-              · subst h1; simp [hi]
+              · subst h1; simp only [↓reduceIte, hi, disjoint_empty]
               · simp [h1])
             (fun i c ↦ by
               dsimp only [S₁, T]
@@ -917,9 +917,11 @@ private theorem t2Space_compl_origin (b : Bool) :
     hU.preimage continuous_subtypeVal, hV.preimage continuous_subtypeVal,
     hxU, hyV, hUV.preimage Subtype.val⟩
 
-/-- `HewittTelophase` is locally arc connected: the complements of the two origins are open
-Hausdorff locally path connected (hence locally arc connected) subspaces covering the space. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HewittTelophase := by
+/-- `HewittTelophase` is locally injectively path connected: the complements of the two origins are
+open Hausdorff locally path connected (hence locally injectively path connected) subspaces covering
+the space. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace HewittTelophase
+    := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
   have hcover : x ≠ base starAttach (.origin true) ∨ x ≠ base starAttach (.origin false) := by
     by_cases h : x = base starAttach (.origin true)
@@ -930,15 +932,16 @@ theorem locallyArcConnectedSpace : LocallyArcConnectedSpace HewittTelophase := b
       cases this
     · exact Or.inl h
   have hopen_lac (b : Bool) (hxb : x ≠ base starAttach (.origin (!b))) :
-      ∃ V : Set HewittTelophase, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := by
+      ∃ V : Set HewittTelophase, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := by
     let S : Set HewittTelophase := {z | z ≠ base starAttach (.origin (!b))}
     have hS_open : IsOpen S := isOpen_compl_singleton
     let _ : T2Space S := t2Space_compl_origin b
     let _ : LocallyPathConnectedSpace S :=
       hS_open.isOpenEmbedding_subtypeVal.locallyPathConnectedSpace
-    let _ : LocallyArcConnectedSpace S := locallyArcConnectedSpace_of_t2_locallyPathConnected
+    let _ : LocallyInjectivelyPathConnectedSpace S
+        := locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
     obtain ⟨V', hV'_open, hxV', hV'U, hV'_arc⟩ :=
-      LocallyArcConnectedSpace.exists_open (⟨x, hxb⟩ : S) (Subtype.val ⁻¹' U)
+      LocallyInjectivelyPathConnectedSpace.exists_open (⟨x, hxb⟩ : S) (Subtype.val ⁻¹' U)
         (hU.preimage continuous_subtypeVal) hxU
     have hval_open : IsOpenEmbedding (Subtype.val : S → HewittTelophase) :=
       hS_open.isOpenEmbedding_subtypeVal
@@ -1064,7 +1067,7 @@ private theorem isOpen_starTailGrow_singleton_sdiff {b₀ : TelophaseBase}
       · rintro ⟨b, hb, ht⟩
         cases b
         · exact (hanchor_not hb).elim
-        · simpa [hb] using ht
+        · simpa only [hb, ↓reduceIte] using ht
       · intro ht
         by_cases hpos : anchor starAttach i true ∈
             grow starAttach {b₀} (fun _ ↦ ∅) (fun _ ↦ starEndTail)
@@ -1147,12 +1150,12 @@ private theorem exists_hit_pos_of_origin_to_gt (b : Bool)
     have hta : t ≠ a := by
       intro h; subst h
       have heq := eq_of_mem_starTailGrow_singleton hp₁_reach (hEq ▸ Reached.baseSeed _ rfl)
-      have : (proj p₁ : ℝ) = s.val := by simp [heq, proj]
+      have : (proj p₁ : ℝ) = s.val := by simp only [proj, heq]
       rcases hcross with ⟨h1, _⟩ | ⟨h1, _⟩ <;> linarith
     have htc : t ≠ c := by
       intro h; subst h
       have heq := eq_of_mem_starTailGrow_singleton hp₂_reach (hEq ▸ Reached.baseSeed _ rfl)
-      have : (proj p₂ : ℝ) = s.val := by simp [heq, proj]
+      have : (proj p₂ : ℝ) = s.val := by simp only [proj, heq]
       rcases hcross with ⟨_, h2⟩ | ⟨_, h2⟩ <;> linarith
     exact hno t ⟨lt_of_le_of_ne ht.1 hta.symm, lt_of_le_of_ne ht.2 htc⟩ hEq
   have hpart : ∀ t ∈ Icc a c, γ t ∈ O_L ∨ γ t ∈ O_R ∪ O_C := by
@@ -1195,9 +1198,9 @@ private theorem exists_hit_pos_of_origin_to_gt (b : Bool)
     (fun t ht ↦ hpart t ht) hne1 hne2
   exact hdisj.le_bot ⟨ht1, ht2⟩
 
-/-- `HewittTelophase` is not arc connected: no injective path joins `base (origin false)` to
-`base (origin true)`. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace HewittTelophase := by
+/-- `HewittTelophase` is not injectively path connected: no injective path joins
+`base (origin false)` to `base (origin true)`. -/
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace HewittTelophase := by
   intro hArc
   have hne : base starAttach (.origin false) ≠ base starAttach (.origin true) := fun h ↦ by
     have := base_injective h

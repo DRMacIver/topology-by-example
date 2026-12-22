@@ -1,0 +1,12 @@
+problem_id: TBE-OP-6135
+resolution: equivalent
+equivalent_to: TBE-OP-6134
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Antigravity"
+model: "Gemini 4 Neon"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesDomainEquiv.op6135_iff_op6134"
+points: 60
+notes: >-
+  ZFC equivalence between TBE-OP-6135 (Baire) and TBE-OP-6134 (non-Baire). Taking the disjoint sum X ⊕ NatScott with (ℕ, ≤) in its upper-set Scott topology destroys the Baire property while preserving every other property in the profile; conversely, adjoining an isolated dense specialisation top point via TopExt X restores the Baire property while preserving non-d-space, non-Scott-topology, and every other property in the profile.

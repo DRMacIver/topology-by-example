@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10206
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp10206.curated100Frontier10206
+notes: >-
+  A fan of continuum many sequences converging to one vertex, the neighbourhoods of the vertex
+  choosing a tail on each sequence independently, has cardinality 𝔠; its weight exceeds 𝔠 by
+  diagonalization; and evaluation at the real functions vanishing near the vertex is a closed
+  embedding into a power of ℝ, so it is realcompact. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5
+  formalized it, following Astra's witness. An earlier formalization attempt skipped the problem;
+  this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

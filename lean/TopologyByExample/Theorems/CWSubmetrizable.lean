@@ -5,9 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CWNormal
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+import Mathlib.Topology.Algebra.Module.ModuleTopology
+public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.Submetrizable
-import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.Tactic.TypeStar
 
 /-!
 # CW-complexes are submetrizable

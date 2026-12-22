@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
 public import Mathlib.Analysis.InnerProductSpace.Basic
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Recent Progress in General Topology II (Hušek and van Mill, 2002)
@@ -1776,7 +1773,8 @@ def KuleszaSubadditiveSequencePowerDimensionRealization : Prop :=
 /-- E. Pol / Pol--Toruńczyk (Section 7C, p. 406): For every `n : ℕ`, does there exist a
 countable-dimensional hereditarily indecomposable metrizable continuum `X` whose set `B^∞(X)`
 (the complement of the union of all nontrivial finite-dimensional subcontinua of `X`) has
-covering dimension equal to `n`? -/
+covering dimension equal to `n`? Since the empty set has dimension `-1`, `B^∞(X)` is required to be
+nonempty. -/
 def PolHereditarilyIndecomposableCountableDimBingComplementDimN : Prop :=
   ∀ n : ℕ,
     ∃ (X : Type) (_ : TopologicalSpace X),
@@ -1785,7 +1783,7 @@ def PolHereditarilyIndecomposableCountableDimBingComplementDimN : Prop :=
         {x : X | ∃ K : Set X, IsClosed K ∧ IsConnected K ∧ (∃ a ∈ K, ∃ b ∈ K, a ≠ b) ∧
           (∃ m : ℕ, CoveringDimLe m K) ∧ x ∈ K}
       let BInf : Set X := finDimSubcontinuaᶜ
-      CoveringDimLe n BInf ∧ (n = 0 ∨ ¬ CoveringDimLe (n - 1) BInf)
+      BInf.Nonempty ∧ CoveringDimLe n BInf ∧ (n = 0 ∨ ¬ CoveringDimLe (n - 1) BInf)
 
 /-- Pol--Toruńczyk (Section 10C, p. 408): For every countable ordinal `α < ω₁`, does there
 exist a compact metric space `X` with `ind X = Ind X = α`? -/

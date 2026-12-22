@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2148
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CardinalObstructions.chain
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  CH falsifies the premise. The opposite side requires failure of CH and absence of
+  the specified chain in one model.

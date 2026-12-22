@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11724
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.DoubleOriginProduct.op11724"
+points: 10
+notes: >-
+  Take the double-origin plane times the countable power of the real line and the
+  continuum cube. The first two factors form a second countable space and the last
+  is compact. The three factors obstruct Urysohn separation, σ-compactness and
+  first countability respectively.

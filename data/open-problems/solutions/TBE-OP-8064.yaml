@@ -1,0 +1,24 @@
+problem_id: TBE-OP-8064
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsMisc.tbe_op_8064"
+    forcing_declaration: "TopologyByExample.Forcing.model9SplittingAleph1AndPowerAleph1ConsistentWithZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under splitting-number-aleph-one, continuum-power-aleph-one (witnessed by `fedorchuk-77-conn`)."
+    points: 5
+  - resolution: equivalent
+    equivalent_to: TBE-OP-7194
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.SmallCompactQuestions.op8064_iff_op7194"
+    points: 5
+    notes: >-
+      An infinite compact subspace of a sequentially discrete space of size continuum must itself have cardinality continuum, by sequential compactness below that threshold. Conversely, a σ-compact space with only finite compact subsets would be countable.

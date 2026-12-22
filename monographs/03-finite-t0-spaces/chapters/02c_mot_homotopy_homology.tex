@@ -181,7 +181,7 @@ strictly increasing chains $x_0 < x_1 < \cdots < x_k$ in $P$. In 1966, Michael
 McCord~\cite{mccord1966} proved (see \cref{thm:mccord} in
 \cref{ch:obstructions-stong-mccord}) that the natural map
 $\mu_P \colon |\Ord(P)| \to P$ sending a point in the open simplex
-$(x_0 < \cdots < x_k)$ to its minimum vertex $x_0$ is a \emph{weak homotopy
+$(x_0 < \cdots < x_k)$ to its maximum vertex $x_k$ is a \emph{weak homotopy
 equivalence}: it induces bijections on $\pi_0$, isomorphisms on all homotopy
 groups $\pi_n$ ($n \ge 1$), and isomorphisms on all singular homology groups
 $H_n(-; A)$ for every abelian group $A$. Consequently:
@@ -362,7 +362,7 @@ and not an $H$-space!
 \caption{Families~4 and~5 profiles ($6 + 5$ properties) on benchmark finite
 $T_0$ spaces.}
 \label{tab:family45-examples}
-\begin{tabular}{lcccccc|ccccc}
+\setlength{\tabcolsep}{5pt}\begin{tabular}{lcccccc|ccccc}
 \toprule
 Space & $H$-sp. & $\mathrm{SC}$ & $\mathrm{Asph}$ & $\mathrm{Ab}\pi_1$ & $\mathrm{Fin}\pi_1$ & $\mathrm{TF}\pi_1$ & $\mathrm{Acyc}$ & $\Q\text{-Acyc}$ & $\mathrm{TF}H$ & $H_1=0$ & $\chi=0$ \\
 \midrule
@@ -394,7 +394,7 @@ Part~\ref{part:obstructions}.
 
 \begin{figure}[htbp]
   \centering
-  \input{generated/fig_implication_hasse}
+  \resizebox{\linewidth}{!}{\input{generated/fig_implication_hasse}}
   \caption{Direct implications among the thirty-two study properties of finite
   $T_0$ spaces. Navy boxes denote point-set, order, connectedness, and symmetry
   properties (Families~1--3); teal boxes denote homotopy and homology

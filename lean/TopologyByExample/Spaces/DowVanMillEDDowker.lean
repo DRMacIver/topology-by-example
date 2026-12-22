@@ -5,9 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.SeparationAndHomogeneity
-public import TopologyByExample.Spaces.RudinPart02
 public import TopologyByExample.Spaces.DowVanMillEDDowker.Main
+public import TopologyByExample.Theorems.SparseTwin024
 
 /-!
 # An extremally disconnected Dowker space

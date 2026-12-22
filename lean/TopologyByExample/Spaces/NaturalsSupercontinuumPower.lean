@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DiscreteNaturalsPower
-public import TopologyByExample.Theorems.NaturalsPowerMetacompact
-public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Theorems.TinyBundle049
+import TopologyByExample.Theorems.DiscreteNaturalsPower
 
 /-!
 # The power of the discrete naturals indexed by the power set of the interval

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5091
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op5091
+points: 20
+notes: >-
+  Apply the reduction to an infinite strongly locally homogeneous space with
+  periodic homeomorphisms, using a Boolean subgroup of a cube.

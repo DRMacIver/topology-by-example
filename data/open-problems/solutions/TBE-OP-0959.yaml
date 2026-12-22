@@ -1,0 +1,28 @@
+problem_id: TBE-OP-0959
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0959
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 30
+    notes: >-
+      Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+      It has size ℵ₁ and is perfectly normal. Countable compactness and realcompactness would
+      imply compactness, a contradiction.
+  - resolution: proved
+    date: "2026-12-20"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.ScatteredRank.op0959
+    points: 30
+    notes: >-
+      In the perfectly normal scattered rank space of size continuum, every countable list of
+      predictions can be realised at arbitrarily high ranks. A filter escaping all bounded
+      ranks makes every continuous real function eventually constant.

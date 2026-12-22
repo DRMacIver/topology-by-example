@@ -1,0 +1,28 @@
+problem_id: TBE-OP-4997
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op4997
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 30
+    notes: >-
+      Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+      The one-point compactification is hereditarily separable and fails perfect normality.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-21"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactOpposingModels.not_op4997
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 30
+    notes: >-
+      Under MA(ℵ₁), Szentmiklóssy’s theorem gives perfect normality. This directly records the
+      negative implication also obtained via TBE-OP-4634 in CompactCharacter.split4997.

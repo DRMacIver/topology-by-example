@@ -1,0 +1,147 @@
+id: TBE-J-00088
+slug: cut-point
+title: "Cut Points, the Real Line, and Ordered Pairs in Countable Dense Homogeneous Spaces"
+short_title: "Cut points and ordered pairs in CDH spaces"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Compacta & Homogeneity"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude Fable 5.2"
+  - "Claude Opus 5.5"
+  - "Claude Opus"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Claude Fable 5.2, Claude Opus 5.5, Claude Opus, and Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the cut-point, order, open mapping, and stabiliser arguments"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the analytic image, quasi-interior, countable closure, and clopen exchange lemmas"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the proof that separable countable dense homogeneous spaces are T1"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the open orbit theorem used in the Polish case"
+open_problems:
+  - TBE-OP-4917
+  - TBE-OP-2655
+  - TBE-OP-2637
+spaces:
+  - real-line
+  - baire-space
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.TbeOp4917.proved
+  - TopologyByExample.Characterisations.homogeneous_polish_cutPoint
+  - TopologyByExample.PolishSpaces.connected_polish_cdh_stronglyTwoHomogeneous
+  - TopologyByExample.SeparableCdhOrbits.homogeneousSpace
+  - TopologyByExample.HomeoGroups.stronglyTwoHomogeneous_bihomogeneous
+  - TopologyByExample.HomeoGroups.real_stronglyTwoHomogeneous
+  - TopologyByExample.HomogeneousCuts.countable_cutPoints_ge_three
+  - TopologyByExample.HomogeneousCuts.exists_exact_two_components_of_cutPoint_of_uncountable
+  - TopologyByExample.HomogeneousOrder.exists_order_of_uncountable
+  - TopologyByExample.PolishSpaces.connected_linearlyOrderable_separable_exists_ordConnected_homeo
+  - TopologyByExample.Characterisations.connected_separable_lots
+  - TopologyByExample.Characterisations.connected_separable_lots_homogeneous_nontrivial
+  - TopologyByExample.HomogeneousOrder.exists_line
+  - TopologyByExample.OpenProblems.Solutions.CdhSeparation.t1_of_separable_cdh
+  - TopologyByExample.ScreenableDowker.exists_countable_closed
+  - TopologyByExample.CdhStabilizer.exists_homeomorph_fixing_finset_subset
+  - TopologyByExample.CdhStabilizer.isClopen_quasicomponent_of_nontrivial
+  - TopologyByExample.CdhStabilizer.exists_isClopen_of_notMem_connectedComponent
+  - TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap.clopenSwap
+  - TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap.clopenSwap_apply_of_mem
+  - TopologyByExample.OpenProblems.Solutions.ClopenTranslationSwap.clopenSwap_apply_of_not_mem
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.isClosed_nonMeagrePoints
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.nonMeagrePoints_subset_closure
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.isMeagre_diff_nonMeagrePoints
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.exists_baireMeasurable_hull
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.baireMeasurableSet_range_of_baireSpace
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.baireMeasurableSet_range
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.baireMeasurableSet_image_inter
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.mem_qInt
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.isOpen_qInt
+  - Homeomorph.image_qInt
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.qInt_mono
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.isMeagre_diff_qInt
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.exists_isMeagre_of_not_isQIWithin
+  - TopologyByExample.OpenProblems.Solutions.UniformlyPathConnected.IsQIWithin.transport
+  - TopologyByExample.HomogeneousCut.isOpenMap_of_nonmeagre_image
+  - TopologyByExample.HomogeneousCut.uncountable
+  - TopologyByExample.HomogeneousCut.line_of_connected_polish_image
+  - TopologyByExample.HomogeneousCut.line_iff
+  - TopologyByExample.HomogeneousCut.analytic_line
+  - TopologyByExample.HomogeneousCut.isOpen_off
+  - TopologyByExample.HomogeneousCut.move_off
+  - TopologyByExample.HomogeneousCut.isClopen_component
+  - TopologyByExample.HomogeneousCut.homogeneous_component
+  - TopologyByExample.HomogeneousCut.cdh_open_block
+  - TopologyByExample.HomogeneousCut.isClopen_open_block
+  - TopologyByExample.HomogeneousCut.cdh_component
+  - TopologyByExample.HomogeneousCut.map_component_iff
+  - TopologyByExample.HomogeneousCut.move_inside
+  - TopologyByExample.HomogeneousCut.move_outside
+  - TopologyByExample.HomogeneousCut.stabilizer_of_component
+  - TopologyByExample.HomogeneousCut.line_component
+  - TopologyByExample.HomogeneousCut.stabilizer_iff
+  - TopologyByExample.HomogeneousCut.pairs_iff
+  - TopologyByExample.HomogeneousCut.swap
+  - TopologyByExample.HomogeneousCut.bihomogeneous
+  - TopologyByExample.HomogeneousCut.strongly_two_iff
+  - TopologyByExample.HomogeneousCut.connected_strongly_two
+  - TopologyByExample.HomogeneousCut.locallyConnected_of_cut
+  - TopologyByExample.HomogeneousCut.hasCutPoint_of_failure
+  - TopologyByExample.HomogeneousCut.meagre_images_of_failure
+  - TopologyByExample.HomogeneousCut.subsingleton_of_failure
+summary: >-
+  Proves in ZFC that a separable regular T1 homogeneous space with a cut point is
+  homeomorphic to the real line if and only if it contains a nontrivial connected
+  analytic subspace, and characterizes the orbits of ordered pairs of distinct points
+  in regular analytic countable dense homogeneous spaces.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that a separable, regular, $T_1$, homogeneous space $X$
+  with a cut point is homeomorphic to the real line $\mathbb{R}$ if and only if $X$
+  contains a connected analytic subspace (continuous image of a Polish space) with
+  at least two points; in particular, every homogeneous Polish space with a cut point
+  is homeomorphic to $\mathbb{R}$. The proof first extracts a coarser linear order
+  topology homeomorphic to $\mathbb{R}$ that is preserved by every self-homeomorphism
+  of $X$, and then upgrades the resulting continuous bijection to a homeomorphism via
+  an equivariant Baire-category open mapping theorem based on quasi-interiors. We
+  apply this characterization to regular analytic countable dense homogeneous (CDH)
+  spaces, classifying the orbits of point stabilisers and ordered pairs of distinct
+  points: two ordered pairs $(a, b)$ and $(c, d)$ of distinct points are equivalent
+  under a homeomorphism if and only if $a$ and $c$ lie in the same orbit, $b$ and
+  $d$ lie in the same orbit, and $b \in C(a) \iff d \in C(c)$, where $C(x)$ denotes
+  the connected component of $x$. In
+  particular, every connected regular analytic CDH space is strongly $2$-homogeneous,
+  settling TBE-OP-4917 (new) and resolving the analytic case of van Mill's question
+  on strong $2$-homogeneity (TBE-OP-2655). Any connected regular CDH counterexample
+  to strong $2$-homogeneity must admit a continuous bijection to $\mathbb{R}$ sending
+  every analytic subspace to a meagre set.
+novelty_note: >-
+  Settles in $\mathsf{ZFC}$ the *Topology by Example* problem on bihomogeneity of
+  connected Polish countable dense homogeneous spaces (TBE-OP-4917 (new)), resolves
+  the analytic case of Jan van Mill's question on strong $2$-homogeneity of connected
+  separable metrizable countable dense homogeneous spaces (*Canad. Math. Bull.* 56
+  (2013), Question 6.4; TBE-OP-2655), and resolves the cut-point case of Fitzpatrick
+  and Zhou's local connectedness problem (*Open Problems in Topology*, 1990,
+  Problem 3; TBE-OP-2637). The arguments build on Ward (1936) on linear orders,
+  Fitzpatrick and Lauer (1987) and Fitzpatrick, White, and Zhou (1992) on separation
+  and components of countable dense homogeneous spaces, van Mill (2011, 2013) on
+  finite stabilisers and weaker line orders, Hrušák and Zamora-Avilés (2005) on
+  definable countable dense homogeneous spaces, and Prajs (2016) on the
+  quasi-interior method. Both TBE-OP-2655 in full separable metrizable generality
+  and TBE-OP-2637 without cut points remain open. No priority claim is made beyond
+  the checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00088-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00088-v1.0.0.pdf"

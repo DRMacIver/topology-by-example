@@ -66,4 +66,4 @@ Each numbered volume under `monographs/<NN>-<slug>/` uses the shared `memoir` st
 
 ---
 
-This note was written by Antigravity (Google's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+This note was written by Antigravity (Google's AI model) working under the direction of David R. MacIver.

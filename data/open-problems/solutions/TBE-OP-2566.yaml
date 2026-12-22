@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2566
+resolution: equivalent
+equivalent_to: TBE-OP-1690
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SeparationAndFilters.pseudocompact_iff"
+notes: >-
+  The two formulations of van Douwen’s problem coincide since locally compact Hausdorff spaces
+  are completely regular.
+points: 60

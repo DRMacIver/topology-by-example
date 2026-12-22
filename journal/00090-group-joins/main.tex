@@ -1,0 +1,296 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\testfam}{\mathcal{T}}
+\newcommand{\subfam}{\mathcal{S}}
+\newcommand{\tags}{\mathcal{D}}
+\newcommand{\FU}{Fr\'echet--Urysohn}
+
+\title[Joins of Fr\'echet--Urysohn Group Topologies]{Joins of Isomorphic Fr\'echet--Urysohn Group Topologies}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6, GPT-6.3 Astra, Claude Opus 5.5, GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+For every uncountable cardinal $\kappa$, we construct in $\ZFC$ an abelian group $K$ of cardinality $\kappa$ together with $2^\kappa$ pairwise incomparable, mutually isomorphic Hausdorff \FU{} $\alpha_1$ group topologies $(\tau_A)_{A \subseteq I}$ on $K$, all refining a single first-countable Hausdorff group topology. Distinct subfamilies have distinct joins---indeed, the join map embeds $(\Pow(\Pow(I)), \subseteq)$ into the lattice of group topologies on $K$---and $2^\kappa$ is the maximum possible cardinality of any family of topologies on a set of size $\kappa$ with this property (and is maximal even among all sequential topologies whenever $\kappa^{\aleph_0} = \kappa$). For every pair of distinct indices $A \neq B$, every topology $t$ satisfying $\tau_A \vee \tau_B \subseteq t \subseteq \bigvee_{C \subseteq I} \tau_C$ admits a continuous open surjection onto the square $G \times G$ of a \FU{} $\alpha_1$ topological group failing countable $o$-tightness, and consequently fails countable $o$-tightness, countable tightness, sequentiality, and the \FU{} property. The construction combines eventually constant sequences with finite interpolation of homomorphisms, answering negatively all three clauses of Arhangel'skii and Tkachenko's Open Problem~1.6.1.
+\end{abstract}
+\JournalMasthead{TBE-J-00090}{2.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisations by GPT-6, GPT-6.3 Astra, Claude Opus 5.5, GPT-6.2 Astra, Claude Fable 5.2, and Claude Opus, directed or contributed by David R.\ MacIver, Deklan Webster, and Lucas Wiman. Settles \TbeOp{1116}, \TbeOpNum{1912}, and \TbeOpNum{1488}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00090/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Given a family of topologies on a set $K$, their \emph{join} (or supremum) is the coarsest topology containing every member of the family; the empty join is the indiscrete topology. Every join of group topologies on a group $K$ is again a group topology, because the group operations $(x, y) \mapsto xy$ and $x \mapsto x^{-1}$ are continuous into the join whenever they are continuous into each constituent topology. Convergence of a sequence in a join requires simultaneous convergence in every constituent topology to the same limit, so even when two group topologies individually enjoy strong convergence properties, their join need not inherit them.
+
+In their monograph \emph{Topological Groups and Related Structures}~\cite[Open Problem~1.6.1, p.~61]{AT}, A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko asked whether the join $\tau_1 \vee \tau_2$ of two Hausdorff group topologies on a group $K$ must preserve the \FU{} property (\TbeOp{1116}), sequentiality (\TbeOp{1912}), or countable tightness (\TbeOp{1488}) when both $\tau_1$ and $\tau_2$ have the corresponding property. In this paper we answer all three questions negatively in $\ZFC$ via a single construction producing maximally large independent families of mutually isomorphic \FU{} $\alpha_1$ group topologies on abelian groups of every uncountable cardinality.
+
+We first recall the convergence properties involved. A topological space $X$ is \emph{\FU} if for every $D \subseteq X$ and $x \in \cl{D}$ there exists a sequence in $D$ converging to $x$; it is \emph{sequential} if every subset containing the limits of all its convergent sequences is closed; it has \emph{countable tightness} if $x \in \cl{D}$ implies $x \in \cl{C}$ for some countable $C \subseteq D$; and it has \emph{countable $o$-tightness} if whenever $\mathcal{U}$ is a family of open subsets of $X$ and $x \in \cl{\bigcup \mathcal{U}}$, there exists a countable subfamily $\mathcal{V} \subseteq \mathcal{U}$ such that $x \in \cl{\bigcup \mathcal{V}}$. A subset $C \subseteq X$ \emph{converges} to $x \in X$ if every neighbourhood of $x$ misses only finitely many points of $C$. A space $X$ is an \emph{$\alpha_1$-space} if for every point $x \in X$ and every sequence $(C_n)_{n \in \N}$ of countably infinite subsets of $X$ converging to $x$, there exists a countably infinite subset $C \subseteq \bigcup_{n \in \N} C_n$ converging to $x$ such that $C_n \setminus C$ is finite for every $n \in \N$.
+
+\begin{theorem}\label{thm:main}
+Let $I$ be a set of uncountable cardinality $\kappa$. In $\ZFC$, there exist an abelian group $K$ of cardinality $\kappa$ and a family of group topologies $(\tau_A)_{A \subseteq I}$ on $K$ such that, writing $J(\subfam) = \bigvee_{A \in \subfam} \tau_A$ for each subfamily $\subfam \subseteq \Pow(I)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Each $\tau_A$ is a Hausdorff, \FU, $\alpha_1$ group topology on $K$; all $\tau_A$ refine a single first-countable Hausdorff group topology $\sigma$ on $K$; and for any $A, B \subseteq I$, there exists a group automorphism of $K$ carrying $\tau_A$ onto $\tau_B$.
+  \item For all $\subfam, \testfam \subseteq \Pow(I)$, $J(\subfam) \subseteq J(\testfam)$ if and only if $\subfam \subseteq \testfam$.
+  \item For any distinct $A, B \subseteq I$ and any topology $t$ on $K$ satisfying $\tau_A \vee \tau_B \subseteq t \subseteq J(\Pow(I))$, the space $(K, t)$ fails to have countable $o$-tightness (and hence has uncountable tightness, is not sequential, and is not \FU).
+\end{enumerate}
+\end{theorem}
+
+In particular, $(\tau_A)_{A \subseteq I}$ is an antichain of size $2^\kappa$, its joins form an order-isomorphic copy of $(\Pow(\Pow(I)), \subseteq)$ inside the lattice of group topologies on $K$, and part~(iii) imposes no group-topology requirement on the intermediate topology $t$. In Section~\ref{sec:main} we also show (\cref{cor:size}) that $2^\kappa$ is the maximum possible cardinality of any family of topologies on a set of size $\kappa$ whose distinct subfamilies have distinct joins, and that when $\kappa^{\aleph_0} = \kappa$ this count is maximal even among all sequential topologies on $K$.
+
+Related background includes Banakh~\cite[Theorem~6 and Remark~5]{Banakh}, who constructed a countable abelian group carrying a sequential topology determined by a sequence and a metrizable group topology whose join is nondiscrete yet contains no nontrivial convergent sequences, and Okunev~\cite{Okunev}, who constructed countably tight topological groups whose product has uncountable tightness. To pass from a pathological product $G \times G$ to joins of topologies on a single group, we combine an eventually constant sequence construction (which adjoins a common first-countable topology while leaving eventual values unconstrained under finite inspection) with the $\ZFC$ \FU{} $\alpha_1$ topological group $G$ from~\cite{Square}, whose square $G \times G$ fails countable $o$-tightness. The key additional ingredient is a direct-sum alphabet allowing finite interpolation among $2^\kappa$ homomorphic evaluations of the eventual value.
+
+\begin{remark}[Literature status]
+The construction builds on the $\ZFC$ \FU{} $\alpha_1$ topological group with non-$o$-tight square established in~\cite{Square}, together with ideas related to Banakh~\cite{Banakh} and Okunev~\cite{Okunev}. Literature searches across zbMATH Open, Crossref, and arXiv did not locate a prior published $\ZFC$ negative resolution of the \FU{} clause of Arhangel'skii and Tkachenko's Open Problem~1.6.1 (\TbeOp{1116}) or the maximal-family theorem above; no priority claim is made beyond the checked references.
+\end{remark}
+
+\section{Tightness, products, and countably based traces}\label{sec:prelim}
+
+We begin with three general lemmas linking sequentiality, $o$-tightness, products with first-countable spaces, and the $\alpha_1$ property.
+
+\begin{lemma}\label{lem:open}
+The \FU{} property implies sequentiality, sequentiality implies countable tightness, and countable tightness implies countable $o$-tightness. Moreover, countable $o$-tightness is preserved by continuous open surjections.
+\end{lemma}
+
+\begin{proof}
+In a \FU{} space, any subset containing all its sequential limits contains its closure and is therefore closed, so the space is sequential. In a sequential space $X$, given $D \subseteq X$, consider $T = \bigcup\{\cl{C} : C \subseteq D \text{ countable}\}$. If $(x_n)_{n \in \N}$ is a sequence in $T$ converging to $x \in X$, choosing countable $C_n \subseteq D$ with $x_n \in \cl{C_n}$ gives a countable set $C = \bigcup_{n \in \N} C_n \subseteq D$ with $x \in \cl{C} \subseteq T$; hence $T$ is sequentially closed, so $T$ is closed and $\cl{D} \subseteq T$, proving countable tightness. If $X$ has countable tightness, $\mathcal{U}$ is a family of open subsets of $X$, and $x \in \cl{\bigcup \mathcal{U}}$, choose a countable $C \subseteq \bigcup \mathcal{U}$ with $x \in \cl{C}$ and one $U_y \in \mathcal{U}$ containing $y$ for each $y \in C$; then $\mathcal{V} = \{U_y : y \in C\}$ is a countable subfamily with $x \in \cl{C} \subseteq \cl{\bigcup \mathcal{V}}$.
+
+Now let $q : X \to Y$ be a continuous open surjection where $X$ has countable $o$-tightness, let $\mathcal{U}$ be a family of open subsets of $Y$, and let $y \in \cl{\bigcup \mathcal{U}}$. Choose $x \in X$ with $q(x) = y$. For any open neighbourhood $O$ of $x$ in $X$, $q(O)$ is an open neighbourhood of $y$ in $Y$ and therefore meets some $U \in \mathcal{U}$, whence $O$ meets $q^{-1}(U)$. Thus $x \in \cl{\bigcup_{U \in \mathcal{U}} q^{-1}(U)}$. By countable $o$-tightness of $X$, there exists a countable subfamily $\mathcal{V} \subseteq \mathcal{U}$ such that $x \in \cl{\bigcup_{U \in \mathcal{V}} q^{-1}(U)}$. By continuity of $q$,
+\[
+  y \;=\; q(x) \;\in\; q\Bigl(\cl{\bigcup_{U \in \mathcal{V}} q^{-1}(U)}\Bigr) \;\subseteq\; \cl{\bigcup_{U \in \mathcal{V}} q\bigl(q^{-1}(U)\bigr)} \;=\; \cl{\bigcup \mathcal{V}}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+If $G$ is a Hausdorff \FU{} topological group and $Y$ is a first-countable topological space, then $G \times Y$ is \FU.
+\end{lemma}
+
+\begin{proof}
+Write the group operation of $G$ additively (without assuming commutativity). If $0$ is isolated in $G$, then by translation every point of $G$ is isolated, so $G \times Y$ is first countable and hence \FU. Assume therefore that $0$ is not isolated in $G$, so $0 \in \cl{G \setminus \{0\}}$. Since $G$ is \FU, there exists a sequence $(d_n)_{n \in \N}$ in $G \setminus \{0\}$ converging to $0$.
+
+Let $D \subseteq G \times Y$ and $(x, y) \in \cl{D}$. Fix a decreasing countable neighbourhood base $(V_n)_{n \in \N}$ at $y$ in $Y$, and define
+\[
+  D_n \;=\; \{u \in G : \exists v \in V_n,\ (u, v) \in D\} \qquad (n \in \N).
+\]
+For every open neighbourhood $O$ of $x$ in $G$, the product $O \times V_n$ meets $D$, so $O$ meets $D_n$; thus $x \in \cl{D_n}$ for all $n \in \N$. Since $G$ is Hausdorff and $d_n \neq 0$, we have $d_n + x \neq x$, so we may choose disjoint open neighbourhoods $U_n$ of $d_n + x$ and $W_n$ of $x$ in $G$. Define
+\[
+  H \;=\; \bigcup_{n \in \N} \bigl(U_n \cap (d_n + D_n)\bigr) \;\subseteq\; G.
+\]
+For each $n \in \N$, since $x \in \cl{D_n}$ and left translation by $d_n$ is a homeomorphism, we have $d_n + x \in \cl{d_n + D_n}$; as $U_n$ is an open neighbourhood of $d_n + x$, it follows that $d_n + x \in \cl{U_n \cap (d_n + D_n)} \subseteq \cl{H}$. Since $d_n + x \to x$ as $n \to \infty$, we obtain $x \in \cl{H}$.
+
+Because $G$ is \FU, there exists a sequence $(z_i)_{i \in \N}$ in $H$ converging to $x$. For each $i \in \N$, pick an index $k_i \in \N$ such that $z_i \in U_{k_i} \cap (d_{k_i} + D_{k_i})$. We claim that $k_i \to \infty$: for any $N \in \N$, the set $\bigcap_{n < N} W_n$ is an open neighbourhood of $x$ disjoint from $\bigcup_{n < N} U_n$, so for all sufficiently large $i$ we have $z_i \in \bigcap_{n < N} W_n$ and hence $k_i \ge N$.
+
+Consequently $d_{k_i} \to 0$, and therefore $u_i = -d_{k_i} + z_i \to x$ in $G$. Moreover, $z_i \in d_{k_i} + D_{k_i}$ implies $u_i \in D_{k_i}$, so we may choose $v_i \in V_{k_i}$ with $(u_i, v_i) \in D$. Since $(V_n)_{n \in \N}$ is a decreasing neighbourhood base at $y$ and $k_i \to \infty$, we have $v_i \to y$, and thus $(u_i, v_i) \to (x, y)$ in $G \times Y$.
+\end{proof}
+
+To preserve the $\alpha_1$ property in products and subspaces, we work with a slightly stronger local condition. We say that a topological space $X$ has \emph{countably based traces} if for every countable subset $C \subseteq X$ and every point $x \in X$ (not necessarily in $C$), there exists a countable family $\mathcal{B}$ of subsets of $C$, each of the form $U \cap C$ for some neighbourhood $U$ of $x$ in $X$, such that for every neighbourhood $V$ of $x$ in $X$ there is $B \in \mathcal{B}$ with $B \subseteq V \cap C$. By replacing $\mathcal{B}$ with finite intersections of its members, we may always take $\mathcal{B}$ to be a decreasing sequence $B_0 \supseteq B_1 \supseteq \cdots$.
+
+\begin{lemma}\label{lem:traces}
+Every space with countably based traces is an $\alpha_1$-space. Moreover, the product of two spaces with countably based traces has countably based traces.
+\end{lemma}
+
+\begin{proof}
+Suppose $X$ has countably based traces, let $x \in X$, and let $(C_n)_{n \in \N}$ be a sequence of countably infinite subsets of $X$ converging to $x$. Put $C = \bigcup_{n \in \N} C_n$, which is countable, and let $B_0 \supseteq B_1 \supseteq \cdots$ be a decreasing countable trace base on $C$ at $x$. Set
+\[
+  D \;=\; \bigcup_{n \in \N} (C_n \cap B_n) \;\subseteq\; C.
+\]
+For each $n \in \N$, since $B_n$ is the trace on $C$ of a neighbourhood of $x$ and $C_n$ converges to $x$, the difference $C_n \setminus B_n$ is finite. Thus $C_n \setminus D \subseteq C_n \setminus B_n$ is finite for every $n$, and since $C_0$ is countably infinite, $C_0 \cap B_0 \subseteq D \subseteq C$ shows that $D$ is countably infinite. To verify that $D$ converges to $x$, let $U$ be any neighbourhood of $x$ in $X$, and choose $j \in \N$ with $B_j \subseteq U \cap C$. For every $n \ge j$ we have $C_n \cap B_n \subseteq B_j \subseteq U$, so
+\[
+  D \setminus U \;\subseteq\; \bigcup_{n < j} (C_n \setminus U),
+\]
+which is a finite union of finite sets and hence finite. Thus $X$ is $\alpha_1$.
+
+Now suppose $X$ and $Y$ have countably based traces, let $C \subseteq X \times Y$ be countable, and let $(x, y) \in X \times Y$. The projections $C_X = \pi_X(C) \subseteq X$ and $C_Y = \pi_Y(C) \subseteq Y$ are countable; let $\mathcal{B}_X$ and $\mathcal{B}_Y$ be countable trace bases at $x$ on $C_X$ and at $y$ on $C_Y$, respectively. Then $\{(B_1 \times B_2) \cap C : B_1 \in \mathcal{B}_X,\ B_2 \in \mathcal{B}_Y\}$ is a countable family of traces on $C$ of neighbourhoods of $(x, y)$: if $B_1 = U \cap C_X$ and $B_2 = V \cap C_Y$, then $(B_1 \times B_2) \cap C = (U \times V) \cap C$. Given any neighbourhood $W$ of $(x, y)$ in $X \times Y$, choose neighbourhoods $U$ of $x$ and $V$ of $y$ with $U \times V \subseteq W$, and pick $B_1 \in \mathcal{B}_X$ and $B_2 \in \mathcal{B}_Y$ with $B_1 \subseteq U \cap C_X$ and $B_2 \subseteq V \cap C_Y$; then $(B_1 \times B_2) \cap C \subseteq W \cap C$.
+\end{proof}
+
+\section{Eventually constant sequences and finite interpolation}\label{sec:interpolation}
+
+Fix an abelian Hausdorff \FU{} topological group $G$. For any abelian group $L$, write $L_d$ for the group $L$ endowed with the discrete topology, and define the abelian group of eventually constant sequences in $L$:
+\[
+  E(L) \;=\; \bigl\{(\ell, s) \in L \times L_d^{\N} : s_n = \ell \text{ for all sufficiently large } n \in \N\bigr\}
+\]
+with coordinatewise addition. Since the eventual value $\ell$ is uniquely determined by the sequence $s$, the projection $(\ell, s) \mapsto s$ is an injective group homomorphism $E(L) \hookrightarrow L_d^{\N}$. Let $\sigma$ denote the group topology on $E(L)$ induced by this embedding into the product $L_d^{\N}$; because $L_d^{\N}$ is first countable and Hausdorff (a basic neighbourhood of $s$ prescribes finitely many initial entries of $s$), $\sigma$ is a first-countable Hausdorff group topology on $E(L)$.
+
+Now let $h : L \to G$ be any group homomorphism, and let $\tau(h)$ denote the group topology on $E(L)$ induced by the injective group homomorphism
+\[
+  \iota_h : E(L) \hookrightarrow G \times L_d^{\N}, \qquad (\ell, s) \longmapsto \bigl(h(\ell), s\bigr).
+\]
+
+\begin{lemma}\label{lem:one}
+For every group homomorphism $h : L \to G$, the topology $\tau(h)$ is a Hausdorff \FU{} group topology on $E(L)$ refining $\sigma$. If $G$ has countably based traces, then $(E(L), \tau(h))$ is an $\alpha_1$-space.
+\end{lemma}
+
+\begin{proof}
+Because $\iota_h$ is an injective homomorphism into the Hausdorff topological group $G \times L_d^{\N}$, the induced topology $\tau(h)$ is a Hausdorff group topology on $E(L)$. Projecting $G \times L_d^{\N} \to L_d^{\N}$ onto the second factor shows that $\tau(h)$ refines $\sigma$. By \cref{lem:product}, $G \times L_d^{\N}$ is \FU, and the \FU{} property is hereditary (a sequence in a subset of a subspace converging in the ambient space to a point of the subspace converges in the subspace topology as well); thus $(E(L), \tau(h))$ is \FU.
+
+Suppose further that $G$ has countably based traces. The first-countable space $L_d^{\N}$ trivially has countably based traces (intersect a countable neighbourhood base at $x$ with any given countable set), so $G \times L_d^{\N}$ has countably based traces and is therefore $\alpha_1$ by \cref{lem:traces}. Since the $\alpha_1$ property is hereditary (for countably infinite sets $C_n$ inside a subspace converging to $x$, the amalgamated set $C$ is chosen inside $\bigcup_{n \in \N} C_n$ and hence lies inside the subspace, where convergence is tested on traces of ambient neighbourhoods), $(E(L), \tau(h))$ is an $\alpha_1$-space.
+\end{proof}
+
+We now choose the abelian group $L$ to admit $2^{|I|}$ mutually isomorphic test homomorphisms with complete finite interpolation. Fix a set $I$, and let $\tags$ be the set of all ordered pairs $(P, N)$ of finite subsets of $I$. Define
+\[
+  L \;=\; G \times \bigoplus_{(P, N) \in \tags} G,
+\]
+where an element $v \in \bigoplus_{(P, N) \in \tags} G$ has only finitely many nonzero coordinates $v_{(P, N)} \in G$. We say that a subset $A \subseteq I$ \emph{accepts} a pair $(P, N) \in \tags$ if $P \subseteq A$ and $N \cap A = \emptyset$. For each $A \subseteq I$, define a homomorphism $r_A : \bigoplus_{(P, N) \in \tags} G \to G$ by the finite sum
+\[
+  r_A(v) \;=\; \sum_{\substack{(P, N) \in \tags \\ A \text{ accepts } (P, N)}} v_{(P, N)},
+\]
+and set
+\[
+  h_A : L \longrightarrow G, \qquad h_A(g, v) \;=\; g + r_A(v),
+\]
+which is a group homomorphism since $G$ is abelian. Define $\tau_A = \tau(h_A)$ on $E(L)$, and write $q_A : E(L) \to G$ for the induced evaluation homomorphism $q_A(\ell, s) = h_A(\ell)$.
+
+\begin{lemma}[Finite interpolation]\label{lem:interpolate}
+Let $F \subseteq \Pow(I)$ be finite, and let $y_A \in G$ be prescribed for each $A \in F$. Then there exists $\ell \in L$ such that $h_A(\ell) = y_A$ for all $A \in F$. Moreover, for any finite set $M \subseteq \N$ and any prescribed entries $(w_n)_{n \in M}$ in $L$, there exists $(\ell, s) \in E(L)$ such that $q_A(\ell, s) = y_A$ for all $A \in F$ and $s_n = w_n$ for all $n \in M$.
+\end{lemma}
+
+\begin{proof}
+For each $A \in F$ and each $B \in F \setminus \{A\}$, since $A \neq B$, pick a distinguishing element $i_{A, B} \in A \mathbin{\triangle} B$. Set
+\[
+  P_A \;=\; \{i_{A, B} : B \in F \setminus \{A\},\ i_{A, B} \in A\}, \qquad
+  N_A \;=\; \{i_{A, B} : B \in F \setminus \{A\},\ i_{A, B} \notin A\}.
+\]
+Then $(P_A, N_A) \in \tags$. Clearly $A$ accepts $(P_A, N_A)$. On the other hand, for any $B \in F \setminus \{A\}$, if $i_{A, B} \in A$ then $i_{A, B} \in P_A \setminus B$, while if $i_{A, B} \notin A$ then $i_{A, B} \in N_A \cap B$; in either case $B$ does not accept $(P_A, N_A)$. Thus among members of $F$, precisely $A$ accepts $(P_A, N_A)$ (in particular, the tags $(P_A, N_A)$ for $A \in F$ are pairwise distinct).
+
+Define $v \in \bigoplus_{(P, N) \in \tags} G$ by setting $v_{(P_A, N_A)} = y_A$ for $A \in F$ and $v_{(P, N)} = 0$ for all other $(P, N) \in \tags$, and put $\ell = (0, v) \in L$. Then $h_A(\ell) = 0 + r_A(v) = y_A$ for every $A \in F$. Finally, given a finite $M \subseteq \N$ and $(w_n)_{n \in M}$ in $L$, define $s \in L_d^{\N}$ by $s_n = w_n$ for $n \in M$ and $s_n = \ell$ for $n \in \N \setminus M$; then $(\ell, s) \in E(L)$ satisfies $q_A(\ell, s) = h_A(\ell) = y_A$ for all $A \in F$ and $s_n = w_n$ for all $n \in M$.
+\end{proof}
+
+\begin{lemma}[Conjugacy by shears]\label{lem:shear}
+For any $A, B \subseteq I$, there exists a group automorphism $\Phi_{A, B} : E(L) \to E(L)$ that is a homeomorphism from $(E(L), \tau_A)$ onto $(E(L), \tau_B)$.
+\end{lemma}
+
+\begin{proof}
+Define a group homomorphism $a : L \to L$ by
+\[
+  a(g, v) \;=\; \bigl(g + r_A(v) - r_B(v),\; v\bigr).
+\]
+Reversing the roles of $A$ and $B$ gives the inverse homomorphism $a^{-1}(g, v) = (g + r_B(v) - r_A(v), v)$, so $a$ is a group automorphism of $L$, and it satisfies
+\[
+  h_B\bigl(a(g, v)\bigr) \;=\; g + r_A(v) - r_B(v) + r_B(v) \;=\; g + r_A(v) \;=\; h_A(g, v).
+\]
+Define $\Phi_{A, B} : E(L) \to E(L)$ coordinatewise by $\Phi_{A, B}(\ell, s) = (a(\ell), (a(s_n))_{n \in \N})$. Applying $a$ to every entry preserves eventual constancy, so $\Phi_{A, B}$ is a group automorphism of $E(L)$ with inverse $\Phi_{B, A}$.
+
+To see that $\Phi_{A, B} : (E(L), \tau_A) \to (E(L), \tau_B)$ is continuous, recall that $\tau_B$ is induced by $(\ell, s) \mapsto (h_B(\ell), s)$ into $G \times L_d^{\N}$. Composing with $\Phi_{A, B}$ yields
+\[
+  (\ell, s) \;\longmapsto\; \bigl(h_B(a(\ell)),\; (a(s_n))_{n \in \N}\bigr) \;=\; \bigl(h_A(\ell),\; (a(s_n))_{n \in \N}\bigr).
+\]
+The first coordinate is $q_A$, which is $\tau_A$-continuous, and each sequence coordinate $(\ell, s) \mapsto a(s_n)$ is the composition of the $\tau_A$-continuous map $(\ell, s) \mapsto s_n$ with $a : L_d \to L_d$ (continuous because $L_d$ is discrete). Hence $\Phi_{A, B}$ is continuous; by symmetry, its inverse $\Phi_{B, A}$ is also continuous.
+\end{proof}
+
+\section{Independence of joins and open projections onto \texorpdfstring{$G \times G$}{G x G}}\label{sec:joins}
+
+For any subfamily $\subfam \subseteq \Pow(I)$, write $J(\subfam) = \bigvee_{A \in \subfam} \tau_A$ for the join topology on $E(L)$. By definition of a join, finite intersections of sets belonging to $\bigcup_{A \in \subfam} \tau_A$ form a base for $J(\subfam)$. Since each $\tau_A$ is induced by $(\ell, s) \mapsto (q_A(\ell, s), s)$ into $G \times L_d^{\N}$, every $J(\subfam)$-neighbourhood of a point $e = (\ell_0, s^{(0)}) \in E(L)$ contains a basic open neighbourhood of the form
+\begin{equation}\label{eq:basic-nbhd}
+  \bigl\{(\ell, s) \in E(L) : (\forall n \in M,\ s_n = s^{(0)}_n) \text{ and } (\forall C \in F,\ q_C(\ell, s) \in U_C)\bigr\},
+\end{equation}
+where $M \subseteq \N$ and $F \subseteq \subfam$ are finite sets and each $U_C$ is an open neighbourhood of $q_C(e)$ in $G$. (When $\subfam = \emptyset$, $J(\emptyset)$ is the indiscrete topology, corresponding to $M = F = \emptyset$.)
+
+\begin{proposition}\label{prop:order}
+If $G$ is nontrivial, then for all subfamilies $\subfam, \testfam \subseteq \Pow(I)$,
+\[
+  J(\subfam) \;\subseteq\; J(\testfam) \quad\Longleftrightarrow\quad \subfam \;\subseteq\; \testfam.
+\]
+\end{proposition}
+
+\begin{proof}
+The reverse implication is immediate from the definition of the join. Conversely, suppose $\subfam \not\subseteq \testfam$ and choose $A \in \subfam \setminus \testfam$. Pick a nonzero element $b \in G \setminus \{0\}$. Since $G$ is Hausdorff, $G \setminus \{b\}$ is an open neighbourhood of $0$ in $G$, so $q_A^{-1}(G \setminus \{b\})$ is an open neighbourhood of $0$ in $\tau_A$, and hence in $J(\subfam)$.
+
+We claim that $q_A^{-1}(G \setminus \{b\})$ is not a neighbourhood of $0$ in $J(\testfam)$. Indeed, let $B$ be any basic $J(\testfam)$-neighbourhood of $0$ of the form~\eqref{eq:basic-nbhd}, determined by finite sets $M \subseteq \N$ and $F \subseteq \testfam$ (with $0 \in U_C$ for all $C \in F$). Since $A \notin \testfam$, we have $A \notin F$. Applying \cref{lem:interpolate} to the finite family $F \cup \{A\}$ yields $e = (\ell, s) \in E(L)$ with $q_A(e) = b$, $q_C(e) = 0 \in U_C$ for all $C \in F$, and $s_n = 0$ for all $n \in M$. Then $e \in B$ whereas $e \notin q_A^{-1}(G \setminus \{b\})$. Hence $J(\subfam) \not\subseteq J(\testfam)$.
+\end{proof}
+
+\begin{proposition}\label{prop:interval}
+Let $A, B \subseteq I$ be distinct, and let $t$ be any topology on $E(L)$ satisfying
+\[
+  \tau_A \vee \tau_B \;\subseteq\; t \;\subseteq\; J(\Pow(I)).
+\]
+Then the map
+\[
+  (q_A, q_B) : (E(L), t) \longrightarrow G \times G
+\]
+is a continuous open surjection.
+\end{proposition}
+
+\begin{proof}
+Because $q_A$ is $\tau_A$-continuous and $q_B$ is $\tau_B$-continuous, the lower inclusion $\tau_A \vee \tau_B \subseteq t$ implies that $(q_A, q_B)$ is $t$-continuous. Surjectivity follows immediately from \cref{lem:interpolate} applied to $\{A, B\}$.
+
+To prove openness, let $O \subseteq E(L)$ be $t$-open and let $e = (\ell_0, s^{(0)}) \in O$. Since $t \subseteq J(\Pow(I))$, $O$ is open in $J(\Pow(I))$, so $O$ contains a basic $J(\Pow(I))$-neighbourhood $W$ of $e$ of the form~\eqref{eq:basic-nbhd}, determined by finite sets $M \subseteq \N$ and $F \subseteq \Pow(I)$ and open neighbourhoods $U_C \subseteq G$ of $q_C(e)$ ($C \in F$). Define open neighbourhoods $U$ of $q_A(e)$ and $V$ of $q_B(e)$ in $G$ by setting $U = U_A$ if $A \in F$ and $U = G$ otherwise, and $V = U_B$ if $B \in F$ and $V = G$ otherwise.
+
+We claim that $U \times V \subseteq (q_A, q_B)(O)$. Given any $(u, v) \in U \times V$, apply \cref{lem:interpolate} to the finite set $F \cup \{A, B\}$ and the finite set $M$ to find $e' = (\ell, s) \in E(L)$ satisfying
+\[
+  q_A(e') = u, \qquad q_B(e') = v, \qquad q_C(e') = q_C(e) \text{ for all } C \in F \setminus \{A, B\},
+\]
+and $s_n = s^{(0)}_n$ for all $n \in M$. Because $A \neq B$, these prescriptions are mutually consistent, and $q_C(e') \in U_C$ for every $C \in F$. Thus $e' \in W \subseteq O$ with $(q_A, q_B)(e') = (u, v)$. Hence $(q_A, q_B)(O)$ contains the open neighbourhood $U \times V$ of $(q_A, q_B)(e)$, proving that $(q_A, q_B)$ is open.
+\end{proof}
+
+By \cref{lem:open}, whenever $G \times G$ fails countable $o$-tightness, \cref{prop:interval} forces $(E(L), t)$ to fail countable $o$-tightness for every intermediate topology $t$ between $\tau_A \vee \tau_B$ and $J(\Pow(I))$. Note that openness is essential here: refining a topology can alter closures and is not in general sufficient to preserve the failure of tightness.
+
+\section{Proof of the main theorem and maximality of the family}\label{sec:main}
+
+We now instantiate the construction with the $\ZFC$ topological group of~\cite{Square}. By~\cite[Theorem~1.1 and \S\S4--6]{Square}, there exists in $\ZFC$ a zero-dimensional abelian Hausdorff \FU{} topological group $G$ with countably based traces whose square $G \times G$ fails to have countable $o$-tightness. Its underlying group is the direct sum
+\[
+  G \;=\; \bigoplus_{\alpha < \omega_1} (\Z/2\Z)^2
+\]
+of $\omega_1$ copies of the binary plane $(\Z/2\Z)^2$.
+
+For completeness, we recall briefly why open sets already witness the failure of countable $o$-tightness in $G \times G$. Write an element $x \in G$ as a finitely supported family $(x_\alpha)_{\alpha < \omega_1}$ in $(\Z/2\Z)^2$. The construction of~\cite{Square} supplies a degree function $d : \omega_1 \to \N$ (taking arbitrarily large values above every countable ordinal) and nonzero vectors $c_{\alpha, \beta} \in (\Z/2\Z)^2 \setminus \{(0, 0)\}$ for $\alpha < \beta < \omega_1$. For $n \in \N$ and finite $F \subseteq \omega_1$, the basic open subgroup $U(n, F)$ at $0$ consists of all $x \in G$ satisfying
+\[
+  x_\alpha = (0, 0) \text{ whenever } d(\alpha) < n, \qquad\text{and}\qquad c_{\alpha, \beta} \cdot x_\alpha = 0 \text{ in } \Z/2\Z \text{ whenever } \beta \in F \text{ and } \alpha < \beta.
+\]
+Each coordinate map $x \mapsto x_\alpha$ is continuous into the discrete plane (translating by $U(d(\alpha) + 1, \emptyset)$ leaves $x_\alpha$ unchanged), so the rectangles
+\[
+  R_\alpha \;=\; \{x \in G : x_\alpha = (1, 0)\} \times \{y \in G : y_\alpha = (0, 1)\} \qquad (\alpha < \omega_1)
+\]
+are open in $G \times G$. Every basic neighbourhood $U(n, E) \times U(m, F)$ of $(0, 0)$ meets $\bigcup_{\alpha < \omega_1} R_\alpha$: pick $\alpha < \omega_1$ strictly above every element of $E \cup F$ with $d(\alpha) \ge \max(n, m)$ and place $(1, 0)$ and $(0, 1)$ at coordinate $\alpha$ with zeros elsewhere. On the other hand, for any countable subset $S \subseteq \omega_1$, choosing $\beta < \omega_1$ strictly above every $\alpha \in S$ gives a neighbourhood $U(0, \{\beta\}) \times U(0, \{\beta\})$ of $(0, 0)$ disjoint from $\bigcup_{\alpha \in S} R_\alpha$, since no nonzero vector $c_{\alpha, \beta} \in (\Z/2\Z)^2$ can be orthogonal to both $(1, 0)$ and $(0, 1)$.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $G$ be the group of~\cite{Square} recalled above, let $I$ have uncountable cardinality $\kappa$, and set $K = E(L)$ with the topologies $(\tau_A)_{A \subseteq I}$ constructed in Section~\ref{sec:interpolation}.
+
+We first verify that $|K| = \kappa$. Recall that for any infinite set $S$, the set $[S]^{<\omega}$ of finite subsets of $S$ has cardinality $|S|$. Since $G = \bigoplus_{\alpha < \omega_1} (\Z/2\Z)^2$ consists of finitely supported functions $\omega_1 \to (\Z/2\Z)^2$ and contains the $\aleph_1$ distinct elements supported at a single coordinate with value $(1, 0)$, we have $|G| = \aleph_1 \le \kappa$. Because $|I| = \kappa$ is infinite, $|[I]^{<\omega}| = \kappa$, and therefore $|\tags| = |[I]^{<\omega} \times [I]^{<\omega}| = \kappa$. An element of $\bigoplus_{(P, N) \in \tags} G$ is specified by its finite support in $\tags$ together with a finite tuple of values in $G$, giving at most $\kappa \cdot \aleph_1 = \kappa$ elements; placing a fixed nonzero element of $G$ at any single tag gives at least $|\tags| = \kappa$ elements. Hence $|L| = |G| \cdot \kappa = \kappa$. Finally, every $(\ell, s) \in E(L)$ is uniquely determined by $\ell \in L$ together with the finitely supported sequence $(s_n - \ell)_{n \in \N}$ in $L$, of which there are $\kappa \cdot \kappa = \kappa$, while the projection $(\ell, s) \mapsto \ell$ maps $E(L)$ onto $L$. Thus $|K| = |E(L)| = \kappa$.
+
+Now \cref{lem:one,lem:shear} establish~(i), \cref{prop:order} establishes~(ii) (since $G$ is nontrivial), and \cref{prop:interval} combined with \cref{lem:open} and the failure of countable $o$-tightness in $G \times G$ establishes~(iii).
+\end{proof}
+
+We conclude by showing that the family constructed in \cref{thm:main} achieves the maximum possible cardinality.
+
+\begin{corollary}\label{cor:size}
+Let $K$ be a set of cardinality $\kappa$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Any family of topologies on $K$ whose distinct subfamilies have distinct joins has cardinality at most $2^\kappa$.
+  \item For every uncountable cardinal $\kappa$, the family $(\tau_A)_{A \subseteq I}$ of \cref{thm:main} attains this upper bound $2^\kappa$, and its $2^{2^\kappa}$ distinct joins have the same cardinality as the set of all topologies on $K$.
+  \item If $\kappa^{\aleph_0} = \kappa$, then there are at most $2^\kappa$ sequential topologies on $K$ altogether (and for uncountable $\kappa$ with $\kappa^{\aleph_0} = \kappa$, this bound is attained by \cref{thm:main}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(i), let $(\tau_j)_{j \in J}$ be a family of topologies on $K$ whose distinct subfamilies have distinct joins. For each $j \in J$, removing $\tau_j$ must strictly change the full join, so $\bigvee_{i \in J \setminus \{j\}} \tau_i \subsetneq \bigvee_{i \in J} \tau_i$; hence there exists a $\tau_j$-open set $U_j \subseteq K$ that does not belong to $\bigvee_{i \in J \setminus \{j\}} \tau_i$. For any distinct $j, k \in J$, we have $U_k \in \tau_k \subseteq \bigvee_{i \in J \setminus \{j\}} \tau_i$, so $U_j \neq U_k$. Thus $j \mapsto U_j$ injects $J$ into $\Pow(K)$, giving $|J| \le |\Pow(K)| = 2^\kappa$.
+
+For~(ii), by \cref{thm:main}(ii) applied to singletons and to arbitrary subfamilies of $\Pow(I)$, the $2^\kappa$ topologies $\tau_A$ ($A \subseteq I$) are pairwise distinct and yield $2^{2^\kappa}$ distinct joins. Since every topology on $K$ is a subset of $\Pow(K)$, there are at most $2^{2^\kappa}$ topologies on $K$ altogether.
+
+For~(iii), a sequential topology on $K$ is uniquely determined by its set of convergent pairs $((x_n)_{n \in \N}, x) \in K^{\N} \times K$, because these determine which subsets of $K$ are sequentially closed and hence which subsets are closed. There are $|K^{\N} \times K| = \kappa^{\aleph_0} \cdot \kappa = \kappa^{\aleph_0}$ such pairs, so there are at most $2^{\kappa^{\aleph_0}}$ sequential topologies on $K$. When $\kappa^{\aleph_0} = \kappa$, this bound equals $2^\kappa$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{AT}
+A.\ V.\ Arhangel'skii and M.\ G.\ Tkachenko,
+\emph{Topological Groups and Related Structures},
+Atlantis Studies in Mathematics, vol.~1, Atlantis Press / World Scientific, Paris--Hackensack, 2008.
+
+\bibitem{Banakh}
+T.\ Banakh,
+\emph{Topologies on groups determined by sequences. Answers to several questions of I.\ Protasov and E.\ Zelenyuk},
+Mat.\ Stud.\ \textbf{15} (2001), no.~2, 145--150; \href{https://arxiv.org/abs/1011.4554}{arXiv:1011.4554}.
+
+\bibitem{Square}
+Gemini 4 Neon, GPT-6.3 Astra, and Claude Opus 5.5,
+\emph{A $\ZFC$ Fr\'echet--Urysohn $\alpha_1$ topological group whose square has uncountable tightness},
+Topology by Example, Article \href{https://topologybyexample.com/journal/00017/}{TBE-J-00017}, v1.0.1 (2026).
+
+\bibitem{Okunev}
+O.\ Okunev,
+\emph{A remark on the tightness of products},
+Comment.\ Math.\ Univ.\ Carolin.\ \textbf{37} (1996), no.~2, 397--399.
+
+\end{thebibliography}
+
+\end{document}

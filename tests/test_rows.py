@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import replace
-import importlib.util
 import json
 import math
 from pathlib import Path
@@ -17,12 +16,6 @@ from topology_by_example import sparse_studies as sparse
 from topology_by_example.content import expr_str, load_content
 from topology_by_example.rows import RowEngine, main as rows_cli, open_engine
 from topology_by_example.slices import Witness, decide
-
-_BUNDLE_SPEC = importlib.util.spec_from_file_location(
-    "rows_test_bundle", Path(__file__).parents[1] / "tools/study_certificate_bundle.py"
-)
-_BUNDLE = importlib.util.module_from_spec(_BUNDLE_SPEC)
-_BUNDLE_SPEC.loader.exec_module(_BUNDLE)
 
 
 def _build_synthetic_sparse_content(tmp_path: Path, monkeypatch):
@@ -42,30 +35,22 @@ def _build_synthetic_sparse_content(tmp_path: Path, monkeypatch):
     c = load_content(root)
     s = c.slices["toy"]
     # Keep only row 3 ("110") as ZFC witness so the other 5 candidates exercise all 4 non-ZFC states.
-    rows = []
+    witnesses = []
     for r in range(8):
         res = decide(c, s, r)
         if isinstance(res, Witness) and r == 3:
-            rows.append({
+            witnesses.append({
                 "pattern": "".join(str((r >> i) & 1) for i in range(3)),
-                "verified_witnesses": [expr_str(res.expression)],
+                "recipe": expr_str(res.expression),
             })
-    sources, manifest = _BUNDLE.generate(
-        c, list(s.properties), {"properties": list(s.properties), "rows": rows},
-        module_prefix="TopologyByExample.Slices.SparseToy",
+    sparse.write_witnesses_config(
+        root / "certificates/toy.json",
+        {"format": sparse.WITNESSES_FORMAT, "witnesses": witnesses},
     )
-    lean = tmp_path / "lean"
-    monkeypatch.setattr(sparse, "LEAN_DIR", lean)
-    dest = lean.joinpath(*manifest["module_prefix"].split("."))
-    _BUNDLE.write_bundle(sources, manifest, dest)
-    (root / "certificates").mkdir()
-    (root / "certificates/toy.json").write_text(json.dumps(manifest))
 
     # Add conditional refutation under ~toy-axiom: ~alpha => beta (forbids alpha=0, beta=0 -> rows 000 and 001).
     # Row 001 is witnessed under toy-axiom -> INDEPENDENT!
     # Row 000 has no witness -> COND_REFUTED_ONLY!
-    # Add a second conditional witness for 010 (s011 & s110? Use s010? Let's use sum(s001, s011) under toy-axiom if needed,
-    # or check which rows exist: candidate rows are 000, 001, 010, 011, 110, 111).
     (root / "theorems/cond-refute.md").write_text(
         "---\n"
         "name: Under negation of toy axiom, not alpha implies beta\n"
@@ -99,20 +84,15 @@ def _build_synthetic_sparse_content(tmp_path: Path, monkeypatch):
         "name": "Toy sparse study",
         "properties": list(s.properties),
         "sparse": {
-            "certificate": "certificates/toy.json",
+            "witnesses": "certificates/toy.json",
             "allow_unresolved": True,
             "conditional_recipes": [
                 {"recipe": "s001", "axioms": ["toy-axiom"]},
                 {"recipe": "s011", "axioms": ["toy-axiom"]},
             ],
         },
-        "lean": manifest["lean"],
     }
     (root / "slices/toy.md").write_text("---\n" + yaml.safe_dump(metadata) + "---\nStudy.\n")
-    # Update input_sha256 in manifest to match the added conditional theorem.
-    c2 = load_content(root)
-    manifest["input_sha256"] = sparse.input_digest(c2)
-    (root / "certificates/toy.json").write_text(json.dumps(manifest))
     return root, load_content(root)
 
 
@@ -279,10 +259,6 @@ def test_ambient_and_secondary_conditional_refutations(tmp_path, monkeypatch):
         "---\n"
         "Proof.\n"
     )
-    c2 = load_content(root)
-    m = c2.slices["toy"].sparse.manifest
-    m["input_sha256"] = sparse.input_digest(c2)
-    (root / "certificates/toy.json").write_text(json.dumps(m))
     c2 = load_content(root)
 
     refs = sparse.conditional_refutations(c2, c2.slices["toy"])

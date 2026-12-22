@@ -70,7 +70,7 @@ or <a href="{{ root }}cardinals/classic-six.html">explore the orders of the Clas
 {% if lean_roles %}
 <section aria-labelledby="lean-backing-h">
   <h2 id="lean-backing-h">See it in Lean</h2>
-  <p>Every theorem, model construction, and verification certificate reported in this monograph is checked in Lean; browse its formalisation in the Lean library:</p>
+  <p>Every theorem, model construction, and verification certificate reported as verified in this monograph is checked by the Lean 4 kernel; expository prose and contextual remarks are AI-generated and not mechanically checked (see <a href="{{ root }}about.html#authorship">verification boundaries</a>). Browse the formalisation in the Lean library:</p>
   <ul class="item-list">
   {% for role, label, count in lean_roles %}
     <li><a href="{{ root }}lean/index.html#role-{{ role }}">{{ label }}</a> <span class="item-note">{{ count }} module{{ "s" if count != 1 }}</span></li>

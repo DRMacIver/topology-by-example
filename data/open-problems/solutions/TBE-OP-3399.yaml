@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3399
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoarseMatchingCH.comparison
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+notes: >-
+  Every finitary relation admits two infinite separated sets. Given any countable
+  family of infinite sets, a partial matching meeting every ordered pair of
+  members infinitely often defeats separation. Thus Σ̂ is uncountable, while
+  the family of all nontrivial cellular finitary relations witnesses the
+  continuum upper bound on the left. CH gives the desired comparison.
+  The ZFC inequality and the consistency of its failure remain unsettled.
+points: 30

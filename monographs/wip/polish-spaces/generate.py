@@ -2,13 +2,12 @@
 of Topology by Example WIP: Polish Spaces.
 
 Reads canonical data from content/, data/sources/index.yaml, and
-content/certificates/polish-spaces/manifest.json.
+content/certificates/polish-spaces/witnesses.json.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
 import re
 import sys
 from pathlib import Path
@@ -100,16 +99,23 @@ OP_DISPLAY = {
     "sum": r"\oplus",
     "product": r"\times",
     "wedge": r"\vee",
+    "dense-attachment": r"\mathcal{D}",
+    "pruned-frame-attachment": r"\mathcal{F}_{*}",
+    "frame-attachment": r"\mathcal{F}",
+    "arcless-attachment": r"\mathcal{A}",
+    "marked-railway": r"\mathcal{W}",
+    "dispersion-cycle": r"\Gamma",
+    "dispersion-double": r"\Delta",
+    "rigid-attachment": r"\mathcal{R}",
+    "punctured-rigid-attachment": r"\mathcal{N}",
     "uniform-cone": r"\mathrm{Cone}",
     "countable-power": r"(-)^{\omega}",
     "one-point-compactification": r"\alpha",
 }
 
 
-def tex_escape(text: str) -> str:
-    parts = re.split(r"(\$[^$]+\$)", text)
-    out = []
-    unicode_map = {
+_TEX_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
+_TEX_UNICODE_MAP = {
         "\u2013": "--",
         "\u2014": "---",
         "\u2019": "'",
@@ -209,23 +215,26 @@ def tex_escape(text: str) -> str:
         "\U0001d51f": r"$\mathfrak{b}$",
         "\U0001d531": r"$\mathfrak{t}$",
         "\u25c7": r"$\diamondsuit$",
+        "\u2113": r"$\ell$",
     }
-    for i, part in enumerate(parts):
-        if i % 2 == 1:
-            for u, rep in unicode_map.items():
-                if u in part:
-                    part = part.replace(u, rep.strip("$"))
-            out.append(part)
-        else:
-            s = part
-            s = s.replace("\\", r"\textbackslash{}")
-            s = s.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#")
-            s = s.replace("_", r"\_").replace("{", r"\{").replace("}", r"\}")
-            s = s.replace("^", r"\textasciicircum{}").replace("~", r"\textasciitilde{}")
-            for u, rep in unicode_map.items():
-                s = s.replace(u, rep)
-            out.append(s)
-    res = "".join(out)
+_TEX_TEXT_TRANS = str.maketrans({
+    "\\": r"\textbackslash\{\}",
+    "&": r"\&", "%": r"\%", "#": r"\#", "_": r"\_",
+    "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+    **_TEX_UNICODE_MAP,
+})
+_TEX_MATH_TRANS = str.maketrans({u: rep.strip("$") for u, rep in _TEX_UNICODE_MAP.items()})
+
+
+def tex_escape(text: str) -> str:
+    if "$" not in text:
+        res = text.translate(_TEX_TEXT_TRANS)
+    else:
+        parts = _TEX_MATH_SPLIT_RE.split(text)
+        res = "".join(
+            part.translate(_TEX_MATH_TRANS if i & 1 else _TEX_TEXT_TRANS)
+            for i, part in enumerate(parts)
+        )
     assert res.isascii(), f"Non-ASCII remained in tex_escape: {res!r}"
     return res
 
@@ -316,7 +325,7 @@ def generate_summary_tables(c, m) -> str:
         r"Category & Profiles & Share of candidates \\",
         r"\midrule",
         f"Candidate cover (after $\\ZFC$ exclusion theorems) & {n_cands:,} & 100.0\\% \\\\",
-        f"Realised in $\\ZFC$ (verified in Lean~4) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
+        f"Realised in $\\ZFC$ (verified by replay) & {n_zfc:,} & {100.0 * n_zfc / n_cands:.2f}\\% \\\\",
         f"Remaining unresolved candidates & {n_unres:,} & {100.0 * n_unres / n_cands:.2f}\\% \\\\",
         r"\bottomrule",
         r"\end{tabular}",
@@ -602,7 +611,7 @@ def generate_zfc_appendix(c, m, space_names) -> str:
     witnesses = m["witnesses"]
     lines = [
         "% Auto-generated ZFC witness table",
-        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified Polish space profiles currently certified in {lean_code_tex('TopologyByExample.Slices.PolishSpaces.AllWitnessRows')}. Each 31-bit string records truth values in the canonical property order of Table~\\ref{{tab:polish-property-coverage}}.",
+        f"This appendix lists all {len(witnesses)} $\\ZFC$-verified Polish space profiles obtained by replaying constructions with the verified library. Each 31-bit string records truth values in the canonical property order of Table~\\ref{{tab:polish-property-coverage}}.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r l >{\raggedright\arraybackslash}p{5.8cm}@{}}",
@@ -633,16 +642,16 @@ def generate_spaces_appendix(c, m, space_names) -> str:
     all_spaces = sorted(zfc_spaces, key=lambda sid: (space_names[sid].lower(), sid))
     lines = [
         "% Auto-generated base-space inventory",
-        f"This appendix lists the {len(all_spaces)} base Polish spaces appearing in the {len(m['witnesses'])} verified $\\ZFC$ witnesses, together with their canonical Lean~4 carrier types.",
+        f"This appendix lists the {len(all_spaces)} catalogue spaces appearing in the {len(m['witnesses'])} verified $\\ZFC$ witnesses, together with their Lean carrier types or catalogue identifiers.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{5.2cm} l >{\raggedright\arraybackslash}p{5.5cm}@{}}",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endfirsthead",
         r"\toprule",
-        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean declaration} \\",
+        r"\textbf{\#} & \textbf{Space} & \textbf{Axioms} & \textbf{Lean carrier or catalogue ID} \\",
         r"\midrule",
         r"\endhead",
         r"\bottomrule",
@@ -692,7 +701,7 @@ def generate_theorems_appendix(c, m) -> str:
 
     lines = [
         "% Auto-generated exclusion theorem list",
-        f"Under the ambient Polish hypotheses $\\mathrm{{CMet}} \\land \\mathrm{{Sep}}$, the canonical Lean~4 implication library restricts all Polish spaces to {len(m['candidate_patterns']):,} candidate combinations (verified in {lean_code_tex('TopologyByExample.Slices.PolishSpaces.CandidateCoverage')}). The table below lists all {len(direct)} unconditional Lean-verified implication theorems stated directly within the 31 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_1$, $T_2$, second countability, complete normality, and the Baire property).",
+        f"Under the ambient Polish hypotheses $\\mathrm{{CMet}} \\land \\mathrm{{Sep}}$, the verified implications and further exclusions restrict all Polish spaces to {len(m['candidate_patterns']):,} candidate combinations by projection onto the study properties. The table below lists all {len(direct)} unconditional catalogue implications stated directly within the 31 study properties and ambient hypotheses (additional multi-step exclusions pass through auxiliary properties such as $T_1$, $T_2$, second countability, complete normality, and the Baire property).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.4cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}",
@@ -782,7 +791,7 @@ def generate_bib(bib_entries: list[dict]) -> str:
 
 def build_all() -> dict[str, str]:
     c = load_content()
-    m = json.loads((ROOT / "content" / "certificates" / STUDY_ID / "manifest.json").read_text(encoding="utf-8"))
+    m = c.slices[STUDY_ID].sparse.manifest
     space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     outputs = {

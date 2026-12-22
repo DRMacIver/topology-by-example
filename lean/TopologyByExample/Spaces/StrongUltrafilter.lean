@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Spaces.StoneCechNaturals
 
 /-!

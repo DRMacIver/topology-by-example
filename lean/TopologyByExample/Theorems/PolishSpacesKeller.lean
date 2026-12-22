@@ -5,14 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.Basic
-public import Mathlib.Topology.MetricSpace.Contracting
-public import Mathlib.Topology.Metrizable.CompletelyMetrizable
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Order.Basic
-public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import TopologyByExample.Theorems.SparseTwin085
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Keller's theorem and the symmetry profile of the Hilbert cube
@@ -79,7 +75,7 @@ private lemma pl3_self {a : ℝ} (ha1 : -3 < a) (ha2 : a < 3) (s : ℝ) : pl3 a 
     field_simp [hne]; ring
 
 private lemma pl3_neg_three {a b : ℝ} (ha : -3 < a) : pl3 a b (-3) = -3 := by
-  simp [pl3, ha.le]
+  simp only [pl3, ha.le, ↓reduceIte, neg_add_cancel, zero_mul, zero_div, add_zero]
 
 private lemma pl3_three {a b : ℝ} (ha : a < 3) : pl3 a b 3 = 3 := by
   have hnot : ¬(3 ≤ a) := not_le.2 ha
@@ -291,7 +287,7 @@ private lemma rotSqAux_norm {a b : ℝ} (ha1 : -3 < a) (ha2 : a < 3) (hb1 : -3 <
   dsimp only [rotSqAux]
   set r := max |p.1| |p.2|
   split_ifs with hr
-  · simp [hr]
+  · simp only [abs_zero, max_self, hr]
   · have hr_pos : 0 < r := lt_of_le_of_ne (le_trans (abs_nonneg _) (le_max_left _ _)) (Ne.symm hr)
     have hu : |p.1 / r| ≤ 1 := by
       rw [abs_div, abs_of_pos hr_pos, div_le_one hr_pos]; exact le_max_left _ _
@@ -358,8 +354,9 @@ private lemma continuous_rotSqAux_param {α : Type*} [TopologicalSpace α]
   · rw [Metric.continuousAt_iff']
     intro ε hε
     have hval : rotSqAux (a x₀) (b x₀) (p x₀) = (0, 0) := by
-      simp [rotSqAux, rFun] at hr0 ⊢
-      simp [hr0]
+      simp only [rotSqAux, ite_eq_left_iff, Prod.mk.injEq, mul_eq_zero, rFun] at hr0 ⊢
+      simp only [hr0, not_true_eq_false, div_zero, sub_zero, mul_zero, true_or, and_self,
+          implies_true]
     have hnhd : {x : α | rFun x < ε} ∈ 𝓝 x₀ :=
       (isOpen_lt hrFun_cont continuous_const).mem_nhds (by simpa [hr0] using hε)
     filter_upwards [hnhd] with x hx
@@ -395,7 +392,7 @@ private lemma continuous_rotSqAux_param {α : Type*} [TopologicalSpace α]
         (hrFun_cont.continuousAt.mul (continuous_snd.continuousAt.comp he))
     refine hg_at.congr ?_
     filter_upwards [hopen] with x hx
-    simp [g, rotSqAux, rFun, hx.ne']
+    simp only [rotSqAux, hx.ne', ↓reduceIte, g, rFun]
 
 /-- Piecewise-linear radial homeomorphism of `[-1, 1]²` (and of `ℝ²`) fixing the left triangle
 `{p | p.1 ≤ -|p.2|}` pointwise and shifting the remaining three boundary edges by `pl3 a b`. -/
@@ -487,7 +484,7 @@ private lemma rotSq_gt_diag {a b : ℝ} (ha1 : -3 < a) (ha2 : a < 3) (hb1 : -3 <
 private lemma rotSq_inv {a b : ℝ} (ha1 : -3 < a) (ha2 : a < 3) (hb1 : -3 < b) (hb2 : b < 3)
     (p : ℝ × ℝ) : rotSq b a (rotSq a b p) = p := by
   by_cases hp : p.1 ≤ -|p.2|
-  · simp [rotSq, hp]
+  · simp only [rotSq, hp, ↓reduceIte]
   · push Not at hp
     have hq : -|(rotSq a b p).2| < (rotSq a b p).1 := rotSq_gt_diag ha1 ha2 hb1 hb2 hp
     have hnot_p : ¬(p.1 ≤ -|p.2|) := not_le.2 hp
@@ -508,7 +505,7 @@ private lemma rotSq_inv {a b : ℝ} (ha1 : -3 < a) (ha2 : a < 3) (hb1 : -3 < b) 
       exact div_lt_div_of_pos_right hp hr_pos
     have hq_eq : rotSq a b p = (r * (edgePt (pl3 a b ((2 - p.1 / r) * (p.2 / r)))).1,
         r * (edgePt (pl3 a b ((2 - p.1 / r) * (p.2 / r)))).2) := by
-      simp [rotSq, hnot_p, rotSqAux, r, hr_pos.ne']
+      simp only [rotSq, hnot_p, ↓reduceIte, rotSqAux, hr_pos.ne', r]
     conv_lhs => rw [rotSq, ite_eq_right hnot_q, rotSqAux]
     dsimp only
     rw [hnorm_q, ite_eq_right hr_pos.ne', hq_eq]
@@ -521,7 +518,7 @@ private lemma rotSq_fst_gt_neg_one {a b : ℝ} (ha1 : -3 < a) (ha2 : a < 3) (hb1
     (hb2 : b < 3) {p : ℝ × ℝ} (hnorm : max |p.1| |p.2| ≤ 1) (hp1 : -1 < p.1) :
     -1 < (rotSq a b p).1 := by
   by_cases h : p.1 ≤ -|p.2|
-  · simp [rotSq, h, hp1]
+  · simp only [rotSq, h, ↓reduceIte, hp1]
   · push Not at h
     have hq := rotSq_gt_diag ha1 ha2 hb1 hb2 h
     have hqn : max |(rotSq a b p).1| |(rotSq a b p).2| ≤ 1 := by
@@ -616,7 +613,7 @@ private lemma pushSquareRaw_inv {ε a b : ℝ} (hε0 : 0 < ε) (hε4 : ε < 1 / 
     have hq1 : -1 ≤ q.1 ∧ q.1 ≤ 1 := abs_le.1 ((le_max_left _ _).trans hq_norm)
     have hx' : ε - ε * q.1 ≤ 2 * ε := by nlinarith
     have hstep1 : pushSquareRaw ε a b p = (ε - ε * q.1, (q.2 + 1) / 2) := by
-      simp [pushSquareRaw, h1, q]
+      simp only [pushSquareRaw, h1, ↓reduceIte, q]
     rw [hstep1]
     simp only [pushSquareRaw, hx', ↓reduceIte]
     have harg1 : (ε - (ε - ε * q.1)) / ε = q.1 := by field_simp [hε0.ne']; ring
@@ -628,7 +625,7 @@ private lemma pushSquareRaw_inv {ε a b : ℝ} (hε0 : 0 < ε) (hε4 : ε < 1 / 
   · push Not at h1
     by_cases h2 : p.1 ≤ 1 - 2 * ε
     · have hnot1 : ¬(p.1 ≤ 2 * ε) := not_le.2 h1
-      simp [pushSquareRaw, hnot1, h2]
+      simp only [pushSquareRaw, hnot1, ↓reduceIte, h2]
     · push Not at h2
       have hnot1 : ¬(p.1 ≤ 2 * ε) := not_le.2 h1
       have hnot2 : ¬(p.1 ≤ 1 - 2 * ε) := not_le.2 h2
@@ -643,7 +640,7 @@ private lemma pushSquareRaw_inv {ε a b : ℝ} (hε0 : 0 < ε) (hε4 : ε < 1 / 
       have hx'_gt2 : 1 - 2 * ε < (1 - ε) + ε * q.1 := by nlinarith
       have hx'_gt1 : 2 * ε < (1 - ε) + ε * q.1 := by linarith
       have hstep1 : pushSquareRaw ε a b p = ((1 - ε) + ε * q.1, (q.2 + 1) / 2) := by
-        simp [pushSquareRaw, hnot1, hnot2, q]
+        simp only [pushSquareRaw, hnot1, ↓reduceIte, hnot2, q]
       rw [hstep1]
       simp only [pushSquareRaw, not_le.2 hx'_gt1, not_le.2 hx'_gt2, ↓reduceIte]
       have harg1 : ((1 - ε) + ε * q.1 - (1 - ε)) / ε = q.1 := by
@@ -928,18 +925,18 @@ private def coordPush (n m : ℕ) (hnm : n ≠ m) (ε : ℝ) (hε0 : 0 < ε) (h�
       have hpair : (fwd z n, fwd z m) = φ (z n, z m) := by
         ext <;> simp [fwd, hnm.symm]
       by_cases hkn : k = n
-      · subst hkn; simp [inv, hpair]
+      · subst hkn; simp only [↓reduceIte, hpair, Homeomorph.symm_apply_apply, inv]
       · by_cases hkm : k = m
-        · subst hkm; simp [inv, hkn, hpair]
-        · simp [inv, fwd, hkn, hkm]
+        · subst hkm; simp only [hkn, ↓reduceIte, hpair, Homeomorph.symm_apply_apply, inv]
+        · simp only [hkn, ↓reduceIte, hkm, inv, fwd]
     right_inv := fun z ↦ funext fun k ↦ by
       have hpair : (inv z n, inv z m) = φ.symm (z n, z m) := by
         ext <;> simp [inv, hnm.symm]
       by_cases hkn : k = n
-      · subst hkn; simp [fwd, hpair]
+      · subst hkn; simp only [↓reduceIte, hpair, Homeomorph.apply_symm_apply, fwd]
       · by_cases hkm : k = m
-        · subst hkm; simp [fwd, hkn, hpair]
-        · simp [fwd, inv, hkn, hkm]
+        · subst hkm; simp only [hkn, ↓reduceIte, hpair, Homeomorph.apply_symm_apply, fwd]
+        · simp only [hkn, ↓reduceIte, hkm, fwd, inv]
     continuous_toFun := continuous_pi fun k ↦ by
       by_cases hkn : k = n
       · simp only [fwd, ite_eq_left hkn]
@@ -1077,7 +1074,8 @@ private lemma dist_le_two_mul_half_pow' {α X : Type*} [MetricSpace X]
     ∀ m d a, dist (f m a) (f (m + d) a) ≤ 2 * (1 / 2 : ℝ) ^ m * (1 - (1 / 2 : ℝ) ^ d) := by
   intro m d
   induction d with
-  | zero => intro a; simp
+  | zero => intro a; simp only [add_zero, dist_self, one_div, inv_pow, pow_zero, sub_self,
+      mul_zero, Std.le_refl]
   | succ d ih =>
     intro a
     have h1 := ih a
@@ -1206,7 +1204,7 @@ private lemma isotopy_step {Q : Type} [MetricSpace Q] [CompactSpace Q] (e : Q �
       _ = 1 / (M + 1 : ℝ) := by field_simp [hpos.ne']
   let φ : I → (Q ≃ₜ Q) := fun t ↦ e.trans ((coordPush n m hnm ε hε0 hε4 t).trans e.symm)
   have he_φ : ∀ t z, e (φ t z) = coordPush n m hnm ε hε0 hε4 t (e z) := fun t z ↦ by
-    simp [φ, Homeomorph.trans_apply]
+    simp only [Homeomorph.trans_apply, Homeomorph.apply_symm_apply, φ]
   have hφ_disp : ∀ t z, dist (φ t z) z < δ := by
     intro t z
     refine hM (φ t z) z fun i hiM ↦ ?_
@@ -1229,8 +1227,8 @@ private lemma isotopy_step {Q : Type} [MetricSpace Q] [CompactSpace Q] (e : Q �
             (continuous_coordPush_inv n m hnm ε hε0 hε4 continuous_fst
               (e.continuous.comp continuous_snd))
         exact s.hcont_inv.comp (continuous_fst.prodMk h2)
-      hleft := fun t x ↦ by simp [s.hleft]
-      hright := fun t y ↦ by simp [s.hright]
+      hleft := fun t x ↦ by simp only [Homeomorph.symm_apply_apply, s.hleft]
+      hright := fun t y ↦ by simp only [s.hright, Homeomorph.apply_symm_apply]
       hzero := fun x ↦ by
         have hs0 : s.fwd (0, x) = x := s.hzero x
         change φ 0 (s.fwd (0, x)) = x
@@ -1261,7 +1259,8 @@ private lemma isotopy_step {Q : Type} [MetricSpace Q] [CompactSpace Q] (e : Q �
     · rcases hv1.eq_or_lt with h1 | h1
       · exact Or.inr (Or.inl h1)
       · right; right
-        have hm : marginPos v = min v (1 - v) / 2 := by simp [marginPos, h0, h1]
+        have hm : marginPos v = min v (1 - v) / 2 := by simp only [marginPos, h0, h1, and_self,
+            ↓reduceIte]
         rw [hm] at hεx
         exact ⟨by linarith [min_le_left v (1 - v)], by linarith [min_le_right v (1 - v)]⟩
   refine ⟨s', ?_, ?_, ?_, ?_, ?_⟩
@@ -1389,9 +1388,9 @@ private theorem exists_isotopy_to_pseudoInterior_metric {Q : Type} [MetricSpace 
       (hFQ_cont.comp (continuous_fst.prodMk (e.symm.continuous.comp continuous_snd))),
     e.continuous.comp
       (hGQ_cont.comp (continuous_fst.prodMk (e.symm.continuous.comp continuous_snd))),
-    fun t x ↦ by simp [F, G, hleftQ],
+    fun t x ↦ by simp only [Homeomorph.symm_apply_apply, hleftQ, Homeomorph.apply_symm_apply, G, F],
     fun t y ↦ by simp [F, G, hrightQ],
-    fun x ↦ by simp [F, hzeroQ],
+    fun x ↦ by simp only [hzeroQ, Homeomorph.apply_symm_apply, F],
     fun n ↦ by
       change 0 < (e (FQ (1, pQ)) n : ℝ) ∧ (e (FQ (1, pQ)) n : ℝ) < 1
       rw [hlim_coord n pQ]; exact (hspec n).2.2.2.1,
@@ -1532,7 +1531,7 @@ private def swapUnitInterval (u v : I) (hu : 0 < (u : ℝ) ∧ (u : ℝ) < 1)
     (hv : 0 < (v : ℝ) ∧ (v : ℝ) < 1) :
     { h : I ≃ₜ I // h u = v ∧ h v = u } := by
   by_cases huv : u = v
-  · exact ⟨Homeomorph.refl I, by simp [huv]⟩
+  · exact ⟨Homeomorph.refl I, by simp only [huv, Homeomorph.refl_apply, id_eq, and_self]⟩
   · have hmk : ∀ (a b : I), 0 < (a : ℝ) → (a : ℝ) < (b : ℝ) → (b : ℝ) < 1 →
         { h : I ≃ₜ I // h a = b ∧ h b = a } := fun a b ha0 hab hb1 ↦
       let f : I → I := fun x ↦
@@ -1714,11 +1713,13 @@ private lemma exists_isotopy_center_to (y : ℕ → I) :
   have hL_right : ∀ t z, L (t, Linv (t, z)) = z := fun t z ↦ funext fun k ↦ Subtype.ext <|
     pl01_inv (hm_int k t).1 (hm_int k t).2 (by norm_num) (by norm_num) _
   have hL_zero : ∀ z, L (0, z) = z := fun z ↦ funext fun k ↦ Subtype.ext <| by
-    have hm0 : m k 0 = 1 / 2 := by simp [m]
+    have hm0 : m k 0 = 1 / 2 := by simp only [one_div, Icc.coe_zero, sub_zero, one_mul, zero_mul,
+        add_zero, m]
     change pl01 (1 / 2) (m k 0) (z k) = (z k : ℝ)
     rw [hm0, pl01_self (by norm_num) (by norm_num)]
   have hL_one : L (1, cubeCenter) = w := funext fun k ↦ Subtype.ext <| by
-    have hm1 : m k 1 = (w k : ℝ) := by simp [m]
+    have hm1 : m k 1 = (w k : ℝ) := by simp only [one_div, Icc.coe_one, sub_self, zero_mul,
+        one_mul, zero_add, m]
     change pl01 (1 / 2) (m k 1) (1 / 2) = (w k : ℝ)
     rw [hm1, pl01_at_a (by norm_num)]
   have hHinv_zero : ∀ z, Hinv (0, z) = z := fun z ↦ by
@@ -1729,10 +1730,10 @@ private lemma exists_isotopy_center_to (y : ℕ → I) :
   refine ⟨Ψ, Ψinv,
     hHinv_cont.comp (continuous_fst.prodMk hL_cont),
     hLinv_cont.comp (continuous_fst.prodMk hH_cont),
-    fun t z ↦ by simp [Ψ, Ψinv, hH_right, hL_left],
-    fun t z ↦ by simp [Ψ, Ψinv, hL_right, hH_left],
-    fun z ↦ by simp [Ψ, hL_zero, hHinv_zero],
-    by simp [Ψ, hL_one, w, hH_left]⟩
+    fun t z ↦ by simp only [hH_right, hL_left, Ψinv, Ψ],
+    fun t z ↦ by simp only [hL_right, hH_left, Ψ, Ψinv],
+    fun z ↦ by simp only [hHinv_zero, hL_zero, Ψ],
+    by simp only [hL_one, hH_left, Ψ, w]⟩
 
 /-- Local Banach-perturbation bump homeomorphism on a finite cube `Fin N → unitInterval` centered
 at `(1/2, ..., 1/2)` and supported inside the open `L∞`-ball of radius `r ≤ 1 / 4`. -/
@@ -1775,7 +1776,7 @@ private lemma finCube_bump {N : ℕ} {r : ℝ} (hr0 : 0 < r) (hr4 : r ≤ 1 / 4)
   have hT_contr : ∀ w, ContractingWith (1 / 2 : ℝ≥0) (T w) := fun w ↦ by
     refine ⟨by norm_num, LipschitzWith.of_dist_le_mul fun z₁ z₂ ↦ ?_⟩
     rw [dist_eq_norm, dist_eq_norm]
-    have heq : T w z₁ - T w z₂ = -(bump z₁ • v - bump z₂ • v) := by dsimp [T]; abel
+    have heq : T w z₁ - T w z₂ = -(bump z₁ • v - bump z₂ • v) := by dsimp only [T]; abel
     rw [heq, norm_neg]
     exact hbump_lip z₁ z₂
   let gE : (Fin N → ℝ) → (Fin N → ℝ) := fun w ↦ (hT_contr w).fixedPoint (T w)
@@ -1784,7 +1785,7 @@ private lemma finCube_bump {N : ℕ} {r : ℝ} (hr0 : 0 < r) (hr4 : r ≤ 1 / 4)
     change gE w + bump (gE w) • v = w
     exact (eq_add_of_sub_eq hfix).symm
   have hleftE : ∀ z, gE (fE z) = z := fun z ↦ by
-    have hfix : IsFixedPt (T (fE z)) z := by change fE z - bump z • v = z; dsimp [fE]; abel
+    have hfix : IsFixedPt (T (fE z)) z := by change fE z - bump z • v = z; dsimp only [fE]; abel
     exact ((hT_contr (fE z)).fixedPoint_unique hfix).symm
   have hfE_cont : Continuous fE := continuous_id.add (hbump_cont.smul continuous_const)
   have hgE_cont : Continuous gE := by
@@ -1805,7 +1806,7 @@ private lemma finCube_bump {N : ℕ} {r : ℝ} (hr0 : 0 < r) (hr4 : r ≤ 1 / 4)
   have hfE_out : ∀ z, r ≤ ‖z - cE‖ → fE z = z := fun z hz ↦ by
     have h1 : 1 ≤ ‖z - cE‖ / r := (one_le_div hr0).2 hz
     have hb0 : bump z = 0 := max_eq_left (by linarith)
-    simp [fE, hb0]
+    simp only [hb0, zero_smul, add_zero, fE]
   have hgE_out : ∀ w, r ≤ ‖w - cE‖ → gE w = w := fun w hw ↦ by
     calc gE w = gE (fE w) := by rw [hfE_out w hw]
       _ = w := hleftE w
@@ -1824,7 +1825,7 @@ private lemma finCube_bump {N : ℕ} {r : ℝ} (hr0 : 0 < r) (hr4 : r ≤ 1 / 4)
   have hball_unit : ∀ u : Fin N → ℝ, ‖u - cE‖ < r → ∀ i, 0 ≤ u i ∧ u i ≤ 1 := fun u hu i ↦ by
     have hi : |u i - 1 / 2| < r := by
       have := (norm_le_pi_norm (u - cE) i).trans_lt hu
-      simpa [cE, Real.norm_eq_abs] using this
+      simpa only [one_div, gt_iff_lt, Pi.sub_apply, Real.norm_eq_abs, cE] using this
     rw [abs_lt] at hi
     exact ⟨by linarith, by linarith⟩
   have hfE_unit : ∀ (z : Fin N → I) (i : Fin N),
@@ -1855,9 +1856,10 @@ private lemma finCube_bump {N : ℕ} {r : ℝ} (hr0 : 0 < r) (hr4 : r ≤ 1 / 4)
         ((continuous_apply i).comp (hgE_cont.comp hemb_cont)).subtype_mk _ }
   refine ⟨h, funext fun i ↦ Subtype.ext ?_, fun z ⟨i, hi⟩ ↦ funext fun j ↦ Subtype.ext ?_⟩
   · change cE i + bump cE • v i = (y i : ℝ)
-    have hbc : bump cE = 1 := by simp [bump]
+    have hbc : bump cE = 1 := by simp only [sub_self, norm_zero, zero_div, sub_zero, zero_le_one,
+        sup_of_le_right, bump]
     rw [hbc]
-    simp [v, yE, cE]
+    simp only [one_div, Pi.sub_apply, smul_eq_mul, one_mul, add_sub_cancel, cE, v, yE]
   · change fE (emb z) j = (z j : ℝ)
     have hnorm : r ≤ ‖emb z - cE‖ :=
       hi.trans (by simpa [emb, cE, Real.norm_eq_abs] using norm_le_pi_norm (emb z - cE) i)
@@ -1907,14 +1909,15 @@ private lemma hilbertCube_local_bump_center (U : Set (ℕ → I)) (hUo : IsOpen 
   let V : Set (ℕ → I) := {z | ∀ i : Fin N, |(z i.val : ℝ) - 1 / 2| < r / 2}
   have hVo : IsOpen V := by
     have heq : V = ⋂ i : Fin N, {z : ℕ → I | |(z i.val : ℝ) - 1 / 2| < r / 2} := by
-      ext z; simp [V]
+      ext z; simp only [one_div, mem_ofPred_eq, mem_iInter, V]
     rw [heq]
     exact isOpen_iInter_of_finite fun i ↦ isOpen_lt
       (((continuous_subtypeVal.comp (continuous_apply i.val)).sub continuous_const).abs)
       continuous_const
   have hcV : cubeCenter ∈ V := fun i ↦ by
     change |(1 / 2 : ℝ) - 1 / 2| < r / 2
-    simpa using half_pos hr_pos
+    simpa only [one_div, sub_self, abs_zero, Nat.ofNat_pos,
+        div_pos_iff_of_pos_right] using half_pos hr_pos
   have hVU : V ⊆ U := fun z hz ↦ hWU fun i ↦ lt_trans (hz i) (half_lt_self hr_pos)
   refine ⟨V, hVo, hcV, hVU, fun y hy ↦ ?_⟩
   let proj : (ℕ → I) → (Fin N → I) := fun z i ↦ z i.val
@@ -1925,16 +1928,16 @@ private lemma hilbertCube_local_bump_center (U : Set (ℕ → I)) (hUo : IsOpen 
       invFun := fun z k ↦ if hk : k < N then bCube.symm (proj z) ⟨k, hk⟩ else z k
       left_inv := fun z ↦ funext fun k ↦ by
         have hp : proj (fun j ↦ if hj : j < N then bCube (proj z) ⟨j, hj⟩ else z j) =
-            bCube (proj z) := funext fun i ↦ by simp [proj, i.isLt]
+            bCube (proj z) := funext fun i ↦ by simp only [i.isLt, ↓reduceDIte, Fin.eta, proj]
         by_cases hk : k < N
-        · simp [hk, hp, proj]
-        · simp [hk]
+        · simp only [hk, ↓reduceDIte, hp, Homeomorph.symm_apply_apply, proj]
+        · simp only [hk, ↓reduceDIte]
       right_inv := fun z ↦ funext fun k ↦ by
         have hp : proj (fun j ↦ if hj : j < N then bCube.symm (proj z) ⟨j, hj⟩ else z j) =
-            bCube.symm (proj z) := funext fun i ↦ by simp [proj, i.isLt]
+            bCube.symm (proj z) := funext fun i ↦ by simp only [i.isLt, ↓reduceDIte, Fin.eta, proj]
         by_cases hk : k < N
-        · simp [hk, hp, proj]
-        · simp [hk]
+        · simp only [hk, ↓reduceDIte, hp, Homeomorph.apply_symm_apply, proj]
+        · simp only [hk, ↓reduceDIte]
       continuous_toFun := continuous_pi fun k ↦ by
         by_cases hk : k < N
         · simp only [hk, ↓reduceDIte]
@@ -1967,7 +1970,7 @@ private lemma hilbertCube_local_bump_center (U : Set (ℕ → I)) (hUo : IsOpen 
     have hnorm : ‖emb (proj y) - cE‖ ≤ r / 2 := by
       rw [pi_norm_le_iff_of_nonneg (by positivity)]
       intro i
-      simpa [emb, proj, cE, Real.norm_eq_abs] using (hy i).le
+      simpa only [one_div, Pi.sub_apply, Real.norm_eq_abs, emb, proj, cE] using (hy i).le
     have hle : 2 * ‖emb (proj y) - cE‖ / r ≤ 1 := by
       rw [div_le_one hr_pos]; linarith
     rw [min_eq_left (by linarith), max_eq_right zero_le_one]
@@ -1987,28 +1990,28 @@ private lemma hilbertCube_local_bump_center (U : Set (ℕ → I)) (hUo : IsOpen 
       invFun := fun z k ↦ if k < N then z k else Ψinv (lam (proj z), shift z) (k - N)
       left_inv := fun z ↦ funext fun k ↦ by
         have hp : proj (fun j ↦ if j < N then z j else Ψ (lam (proj z), shift z) (j - N)) =
-            proj z := funext fun i ↦ by simp [proj, i.isLt]
+            proj z := funext fun i ↦ by simp only [i.isLt, ↓reduceIte, proj]
         have hs : shift (fun j ↦ if j < N then z j else Ψ (lam (proj z), shift z) (j - N)) =
             Ψ (lam (proj z), shift z) := funext fun j ↦ by
           have hnot : ¬(N + j < N) := by omega
-          simp [shift, hnot]
+          simp only [hnot, ↓reduceIte, add_tsub_cancel_left, shift]
         by_cases hk : k < N
-        · simp [hk]
+        · simp only [hk, ↓reduceIte]
         · simp only [hk, ↓reduceIte, hp, hs, hΨ_left]
           have hadd : N + (k - N) = k := by omega
-          simp [shift, hadd]
+          simp only [hadd, shift]
       right_inv := fun z ↦ funext fun k ↦ by
         have hp : proj (fun j ↦ if j < N then z j else Ψinv (lam (proj z), shift z) (j - N)) =
-            proj z := funext fun i ↦ by simp [proj, i.isLt]
+            proj z := funext fun i ↦ by simp only [i.isLt, ↓reduceIte, proj]
         have hs : shift (fun j ↦ if j < N then z j else Ψinv (lam (proj z), shift z) (j - N)) =
             Ψinv (lam (proj z), shift z) := funext fun j ↦ by
           have hnot : ¬(N + j < N) := by omega
-          simp [shift, hnot]
+          simp only [hnot, ↓reduceIte, add_tsub_cancel_left, shift]
         by_cases hk : k < N
-        · simp [hk]
+        · simp only [hk, ↓reduceIte]
         · simp only [hk, ↓reduceIte, hp, hs, hΨ_right]
           have hadd : N + (k - N) = k := by omega
-          simp [shift, hadd]
+          simp only [hadd, shift]
       continuous_toFun := continuous_pi fun k ↦ by
         by_cases hk : k < N
         · simp only [hk, ↓reduceIte]; exact continuous_apply k
@@ -2031,17 +2034,17 @@ private lemma hilbertCube_local_bump_center (U : Set (ℕ → I)) (hUo : IsOpen 
       rw [hpc, hbCube_c]
     have hHead_shift : shift (hHead cubeCenter) = cubeCenter := funext fun j ↦ by
       have hnot : ¬(N + j < N) := by omega
-      simp [shift, hHead_apply, hnot, cubeCenter]
+      simp only [hHead_apply, hnot, ↓reduceDIte, cubeCenter, one_div, shift]
     simp only [Homeomorph.trans_apply]
     change (if k < N then hHead cubeCenter k else
         Ψ (lam (proj (hHead cubeCenter)), shift (hHead cubeCenter)) (k - N)) = y k
     by_cases hk : k < N
     · simp only [hk, ↓reduceIte]
       have := congrFun hHead_proj ⟨k, hk⟩
-      simpa [proj] using this
+      simpa only using this
     · simp only [hk, ↓reduceIte, hHead_proj, hHead_shift, hlam_y, hΨ_one]
       have hadd : N + (k - N) = k := by omega
-      simp [shift, hadd]
+      simp only [hadd, shift]
   · have hzW : z ∉ W := fun hzW ↦ hzU (hWU hzW)
     have hHead_z : hHead z = z := funext fun k ↦ by
       rw [hHead_apply]
@@ -2049,15 +2052,15 @@ private lemma hilbertCube_local_bump_center (U : Set (ℕ → I)) (hUo : IsOpen 
       · have hex : ∃ i : Fin N, r ≤ |(proj z i : ℝ) - 1 / 2| := by
           by_contra hall; push Not at hall; exact hzW hall
         simp only [hk, ↓reduceDIte, hbCube_out (proj z) hex, proj]
-      · simp [hk]
+      · simp only [hk, ↓reduceDIte]
     simp only [Homeomorph.trans_apply, hHead_z]
     funext k
     change (if k < N then z k else Ψ (lam (proj z), shift z) (k - N)) = z k
     by_cases hk : k < N
-    · simp [hk]
+    · simp only [hk, ↓reduceIte]
     · simp only [hk, ↓reduceIte, hlam_out z hzW, hΨ_zero]
       have hadd : N + (k - N) = k := by omega
-      simp [shift, hadd]
+      simp only [hadd, shift]
 
 /-- **Countable dense homogeneity of the Hilbert cube**: any two countable dense subsets of
 `ℕ → unitInterval` are equivalent under an autohomeomorphism. -/

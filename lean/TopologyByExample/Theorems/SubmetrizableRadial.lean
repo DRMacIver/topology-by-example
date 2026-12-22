@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Submetrizable
-public import Mathlib.Topology.Separation.GDelta
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Radial spaces with Gδ points

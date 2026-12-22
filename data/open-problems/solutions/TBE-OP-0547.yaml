@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0547
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinSelectiveSeparation.not_productive
+forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+notes: >-
+  Under CH take the two sets of integer sequences given by LuzinPair.exists_borel_pair.
+  On each, indicators of finite intersections of coordinate bounds form a countable
+  regular space. Single selection for Borel ω-covers gives selective separability via
+  agreement with each target function. In the product the full sumset defeats
+  finite selections of functions with bounded support in coordinate n.
+  Consistency of productivity remains open.
+points: 90

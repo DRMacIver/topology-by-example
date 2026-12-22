@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.HighDimDispersionPartition
+public import TopologyByExample.Spaces.TinyBundle021
 import all TopologyByExample.Spaces.HighDimDispersionPolishSpace
 public import TopologyByExample.Theorems.ErdosInfinityFixed
 

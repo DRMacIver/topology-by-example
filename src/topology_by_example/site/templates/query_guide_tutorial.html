@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% from "_query_guide.html" import try_example with context %}
+{% block title %}Tutorial · Query language handbook{% endblock %}
+{% block main %}
+<h1>1. Tutorial: From first queries to quantifiers</h1>
+<div class="prose">
+<p>This tutorial walks through the query language in eight short steps. Click <strong>Run in Query Engine →</strong> on any example to inspect its English proof, Lean&nbsp;4 proof, and linked catalogue entries.</p>
+
+<h2>Step 1: Asking whether a space exists</h2>
+<p>To ask whether there is a topological space satisfying a combination of properties, introduce a space variable with <code>exists(x, ...)</code> and combine predicates with <code>&amp;</code> (or <code>and</code>), <code>|</code> (or <code>or</code>), and <code>~</code> (or <code>!</code>, <code>not</code>):</p>
+
+{{ try_example(
+  "exists(x, connected(x) & compact(x))",
+  "Returns YES with a witness space and proof."
+) }}
+
+{{ try_example(
+  "exists(x, compact(x) & t2(x) & ~normal(x))",
+  "Returns NO with the exact chain of verified theorems that makes this combination impossible."
+) }}
+
+<p>Property names follow the catalogue’s identifiers (such as <code>t2</code>, <code>first-countable</code>, <code>locally-compact</code>, <code>path-connected</code>, <code>metrizable</code>) as well as common aliases (<code>hausdorff</code>, <code>T2</code>, <code>compact</code>). If you mistype a name, the parser highlights the exact token and suggests close matches.</p>
+
+<h2>Step 2: Asking whether a universal theorem holds</h2>
+<p>Use <code>forall(x, ...)</code> and implication <code>-&gt;</code> (or biconditional <code>&lt;-&gt;</code>) to test general laws:</p>
+
+{{ try_example(
+  "forall(x, compact(x) & t2(x) -> normal(x))",
+  "Returns YES with a formal derivation from the theorem graph."
+) }}
+
+{{ try_example(
+  "forall(x, regular(x) & separable(x) -> normal(x))",
+  "Returns NO together with a concrete counterexample space that is regular and separable but not normal."
+) }}
+
+<h2>Step 3: Relating two or more spaces</h2>
+<p>You can bind several variables at once — <code>exists(x, y, ...)</code> or <code>forall(x, y, ...)</code> — and relate them with embeddings, subspaces, continuous surjections, and homeomorphisms. Relations can be written in either <strong>predicate-call</strong> or <strong>infix</strong> form:</p>
+
+{{ try_example(
+  "exists(x, y, ~connected(x) & compact(y) & embeds(x, y))",
+  "Predicate-call form: finds a disconnected space embedding into a compact space."
+) }}
+
+{{ try_example(
+  "forall(x, y, metrizable(y) & x embeds in y -> metrizable(x))",
+  "Infix form: verifies that metrizability is hereditary."
+) }}
+
+<p>Both embeddings and continuous surjections accept qualifiers such as <code>closed</code>, <code>open</code>, <code>dense</code>, <code>clopen</code> (for embeddings/subspaces) and <code>open</code>, <code>closed</code>, <code>quotient</code>, <code>perfect</code>, <code>proper</code>, <code>monotone</code>, <code>cell-like</code>, <code>light</code>, <code>finite-to-one</code> (for surjections):</p>
+
+{{ try_example(
+  "forall(x, y, compact(y) & embeds(closed, x, y) -> compact(x))",
+  "Closed subspaces of compact spaces are compact."
+) }}
+
+{{ try_example(
+  "forall(x, y, surjects(proper, x, y) -> surjects(closed, x, y))",
+  "Every proper surjection is a closed continuous surjection."
+) }}
+
+<p>Note the infix prepositions: write <code>x embeds in y</code> (or <code>x embeds closed in y</code>), <code>x surjects onto y</code> (or <code>x surjects open onto y</code>), <code>x contains dense y</code>, and <code>x is continuous image of y</code> (or <code>x ~= y</code> for homeomorphism).</p>
+
+<h2>Step 4: Named spaces, constructions, and families</h2>
+<p>Any named space from the catalogue can appear directly in a query — including short aliases such as <code>R</code> (real line), <code>I</code> (unit interval <code>[0, 1]</code>), <code>Q</code> (rationals), <code>N</code> (countable discrete space), <code>S1</code> (circle), <code>omega_1</code>, <code>beta-nat</code>, and <code>cantor-set</code> (see the <a href="{{ root }}query-guide/syntax.html#named-spaces">full list of named spaces and shorthands</a>). You can build spaces with products <code>x * y</code>, disjoint sums <code>x + y</code>, powers <code>x^aleph_0</code>, and named operators such as <code>alexandroff-duplicate(x)</code>, <code>vietoris(x)</code>, <code>cp(x)</code>, and <code>ck(x)</code>:</p>
+
+{{ try_example(
+  "exists(x, ~compact(x) & compact(one-point-compactification(x)))",
+  "Finds a non-compact space whose one-point compactification is compact."
+) }}
+
+{{ try_example(
+  "forall(x, compact(x) & metrizable(x) & ~empty-space-property(x) -> surjects(cantor-set, x))",
+  "Alexandroff–Hausdorff: every nonempty compact metrizable space is a continuous image of the Cantor set."
+) }}
+
+<p>You can also test membership in a parametrized family with <code>x in discrete</code> (or <code>in_family(x, ordinal)</code>), or construct a family instance directly such as <code>discrete(aleph_1)</code>:</p>
+
+{{ try_example(
+  "exists(x, x in discrete & ~compact(x))",
+  "Finds an infinite discrete space (in the discrete family) that is not compact."
+) }}
+
+<h2>Step 5: Cardinal invariants and covering dimension</h2>
+<p>Compare cardinal functions (such as cardinality <code>|x|</code>, weight <code>w(x)</code>, density <code>d(x)</code>, cellularity <code>c(x)</code>, Lindelöf degree <code>L(x)</code>, character <code>chi(x)</code>, tightness <code>t(x)</code>, network weight <code>nw(x)</code>) against constants like <code>aleph_0</code>, <code>aleph_1</code>, <code>aleph_2</code>, <code>c</code> (continuum), or against another space’s invariant:</p>
+
+{{ try_example(
+  "exists(x, compact(x) & t2(x) & separable(x) & ~metrizable(x) & w(x) = aleph_1)",
+  "Finds a compact Hausdorff separable non-metrizable space of weight ℵ₁."
+) }}
+
+{{ try_example(
+  "forall(x, t2(x) & separable(x) -> |x| <= 2^c)",
+  "Pospíšil’s cardinal bound: every separable Hausdorff space has cardinality at most 2^𝔠."
+) }}
+
+<p>Natural-number invariants include covering dimension <code>dim(x)</code>, inductive dimensions <code>ind(x)</code> and <code>Ind(x)</code>, and sequential order <code>so(x)</code>, together with <code>inf</code>:</p>
+
+{{ try_example(
+  "exists(x, compact(x) & metrizable(x) & dim(x) <= 1 & connected(x))",
+  "Finds a compact connected metrizable space of covering dimension at most 1."
+) }}
+
+<h2>Step 6: Alternating quantifiers (∃∀ and ∀∃)</h2>
+<p>Quantifiers can alternate arbitrarily. The engine handles both witness construction inside <code>∀</code> (using structural constructions like closed extensions, uniform cones, Alexandroff duplicates, and discrete spaces of size <code>2^|x|</code>) and refutation of inner universal clauses:</p>
+
+{{ try_example(
+  "exists(x, ~countable(x) & forall(y, metrizable(y) -> ~embeds(x, y)))",
+  "∃∀: finds an uncountable space that embeds into no metrizable space."
+) }}
+
+{{ try_example(
+  "forall(x, exists(y, embeds(closed, x, y) & |y| > |x|))",
+  "∀∃: proves every space embeds as a closed subspace of a strictly larger space (x + discrete(2^|x|))."
+) }}
+
+<h2>Step 7: Arbitrary indexed products</h2>
+<p>Bind an arbitrary family of spaces with <code>f : family</code>, quantify over its members with <code>x in f</code>, and refer to the product space as <code>prod(f)</code>:</p>
+
+{{ try_example(
+  "forall(f : family, forall(x in f, compact(x)) -> compact(prod(f)))",
+  "Tychonoff’s theorem: an arbitrary product of compact spaces is compact."
+) }}
+
+<h2>Step 8: Axioms beyond ZFC</h2>
+<p>Prefix a query with <code>assuming ... :</code> to fix axioms or cardinal arithmetic in the ambient set-theoretic model — or leave them off and let the engine discover independence automatically:</p>
+
+{{ try_example(
+  "assuming c = aleph_2: |omega_1| < |I|",
+  "Fixes 𝔠 = ℵ₂ in the model, settling |ω₁| < |I| to YES."
+) }}
+
+{{ try_example(
+  "diamond -> ch",
+  "Inline model-axiom proposition: proves ◊ implies CH directly from the verified axiom graph."
+) }}
+
+<nav class="qg-pager" aria-label="Handbook navigation">
+  <a href="{{ root }}query-guide/index.html">← Handbook overview</a>
+  <a href="{{ root }}query-guide/syntax.html">Next: 2. Language reference →</a>
+</nav>
+</div>
+{% endblock %}

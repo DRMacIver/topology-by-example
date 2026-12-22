@@ -1,29 +1,45 @@
 \chapter{Current ZFC Coverage and Sub-Study Projections}
 \label{ch:zfc-coverage}
 
-With the thirty-four new operator transfer theorems of \cref{ch:operators} in place, our Lean-verified sparse certificate (\texttt{TopologyByExample.\allowbreak{}Slices.\allowbreak{}OtherProperties.\allowbreak{}StudyClassification}) establishes:
+Each verified witness determines a distinct combination of truth values.
+Every realisable combination also satisfies the projected implications. Thus
 \[
-  3{,}073 \;\le\; \card{\text{realisable 26-property profiles in }\ZFC} \;\le\; 5{,}233,
+  3{,}503 \;\le\; \card{\text{realisable 26-property profiles in }\ZFC} \;\le\; 5{,}226.
 \]
-using $184$ $\ZFC$ base spaces combined through eight active operators (\texttt{product}, \texttt{sum}, \texttt{indiscrete-loop-blowup}, \texttt{wedge}, \texttt{uniform-cone}, \texttt{open-extension}, \texttt{closed-extension}, and \texttt{countable-power}).
+The constructions use $250$ named spaces and eleven operators
+(\cref{tab:wip-operators}). For a sum of two nonempty spaces, connectedness
+and path connectedness both fail. Each of the other twenty-four properties
+holds exactly when both summands have it. Thus one can form the coordinatewise
+intersection of the two lists of positive properties and delete those two
+connectedness properties. Iterating this operation starting from $3{,}218$
+witnesses adds $155$ combinations. Applying further constructions, including
+indiscrete doubles and graphs with pathless edges, gives another $130$.
 
 \section{Regime-by-Regime Breakdown}
 
 \input{generated/summary_tables}
 
-\cref{tab:wip-regimes} partitions the $5{,}233$ candidate combinations in three orthogonal ways---by metrizability and compactness, by connectedness, and by separation level---revealing where current $\ZFC$ coverage is already nearly complete and where the bulk of the $2{,}109$ unresolved candidates reside:
+\Cref{tab:wip-regimes} groups the same $5{,}226$ candidates in three
+ways. The first grouping separates four cases by metrizability and compactness.
+All $50$ metrizable candidates have examples. The sum of the dense segment
+fan and the circle supplies the last one. It is a disconnected, locally
+connected, $\sigma$-compact metrizable space which fails both local path
+connectedness and weak local compactness. For compact
+non-metrizable spaces, $497$ of $662$ candidates have unconditional examples
+and a further $46$ have conditional examples. Among non-metrizable spaces
+that fail countable compactness, $2{,}213$ of $2{,}886$ have unconditional examples.
 
-\begin{itemize}
-  \item \textbf{Metrizable spaces ($47 / 53$, $88.7\%$ $\ZFC$):} Nearly all metrizable combinations are already realised in $\ZFC$. As noted in \cref{rem:pibase-diff}, three of the six unresolved metrizable candidates are actually \emph{impossible} (connected, weakly locally compact, non-$\sigma$-compact metrizable spaces do not exist); the remaining three are separable, second countable, $\sigma$-compact, non-$\mathrm{WLC}$ metrizable connectedness combinations ($\mathrm{C} \land \mathrm{LC} \land \neg\mathrm{P}$, $\neg\mathrm{C} \land \mathrm{LC} \land \neg\mathrm{P}$, and $\mathrm{P} \land \mathrm{LC} \land \neg\mathrm{LP}$).
-  \item \textbf{Compact non-metrizable spaces ($444 / 664$, $66.9\%$ $\ZFC$):} Two-thirds of compact non-metrizable profiles are realised in $\ZFC$, with $12$ further profiles all realised conditionally under $\ST$ from the compact Suslin interval and the Cantor cone with Suslin height.
-  \item \textbf{Non-countably-compact non-metrizable spaces ($1{,}931 / 2{,}888$, $66.9\%$ $\ZFC$):} This is the largest single regime; two-thirds of its candidates are already witnessed in $\ZFC$ via disjoint sums, products, wedges, blow-ups, and cones.
-  \item \textbf{Countably compact non-compact spaces ($651 / 1{,}628$, $40.0\%$ $\ZFC$):} This regime has the lowest $\ZFC$ coverage ($970$ unresolved candidates), reflecting both genuine set-theoretic obstructions (Nyikos's Problem~1 and Vaughan's question in the separable first-countable sub-regime) and the fact that many connected or locally connected countably compact non-compact combinations have not yet been systematically targeted.
-  \item \textbf{By separation level:} Coverage is highest in the $T_1 \setminus T_2$ ($81.2\%$) and $T_0 \setminus T_1$ ($74.9\%$) strata, where cofinite, cocountable, right-order, and extension constructions interact cleanly with wedges and blow-ups, and lowest in regular non-normal $T_2$ ($38.7\%$) and normal $T_2$ ($40.8\%$), where normality and regularity interact tightly with separability, Lindel\"ofness, and countable compactness.
-\end{itemize}
+Countably compact non-compact spaces account for $817$ of the $1{,}482$
+candidates without examples. This case has the lowest proportion of unconditional
+examples in the first grouping, with $743$ of $1{,}628$ candidates realised.
+A different distinction appears in the separation grouping. Of the
+$T_1$ candidates that fail $T_2$, $89.4\%$ have unconditional examples.
+Among regular non-normal $T_2$ candidates, the corresponding proportion is $50.3\%$.
 
 \section{Preservation of the Six Earlier Collections}
 
-A key sanity requirement when retiring the six older smaller collections from the published site is that nothing already established in them is lost. \cref{tab:wip-projections} projects the $3{,}073$ $\ZFC$ witnesses and $51$ conditional witnesses of our 26-property study onto each of the six earlier property sets:
+\Cref{tab:wip-projections} projects the $3{,}503$ unconditional witnesses and
+$241$ conditional witnesses onto the six earlier property sets.
 
 \begin{itemize}
   \item All four complete earlier collections---\textbf{S1} ($20/20$), \textbf{compactness} ($22/22$), \textbf{separation} ($19/19$), and \textbf{connectedness} ($41/41$)---project with $100\%$ $\ZFC$ coverage.

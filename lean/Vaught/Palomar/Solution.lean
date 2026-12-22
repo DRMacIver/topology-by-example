@@ -6,7 +6,7 @@ Authors: Cameron Freer, Deklan Webster
 -/
 module
 
-public import VaughtConjecture.Knight.ExpansionDomainEndpoint
+public import VaughtConjecture.Layer159
 
 /-!
 # Proof of the independent infinitary counterexample statement

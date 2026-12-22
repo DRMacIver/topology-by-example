@@ -2,16 +2,19 @@
 record has a page, the front page presents the studies and content/home.md, and each study's
 page agrees with the slice algorithm."""
 
+import functools
 import html as html_lib
-import hashlib
 import json
+import os
 import re
+import time
 from pathlib import Path
-from urllib.parse import unquote
+from typing import NamedTuple
 
 import pytest
 
-from topology_by_example.content import facts, iter_records, parse_expr
+from topology_by_example import _query
+from topology_by_example.content import facts, iter_records, no_collection, parse_expr
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site import build as site_build
@@ -22,18 +25,183 @@ from topology_by_example.slices import (Witness, decide, pretty, row_str)
 SPARSE_STUDY = "connectedness-separation-covering"
 
 
+def _build(real_site_dir, content=None):
+    # The builder turns the cyclic collector off while it makes its model, whose millions of
+    # objects are kept; here it stays off to the end of the build, where this process renders its
+    # share of the pages and writes the data beside the rendering processes (2.5 s of collections
+    # that free next to nothing, measured 2026-12-20).
+    with no_collection():
+        # Reuse the incremental site cache locally between runs, but skip writing the ~1.2 GB
+        # ephemeral cache on fresh CI runners unless TBX_SITE_CACHE is explicitly requested.
+        default_cache = "0" if os.environ.get("CI") else "1"
+        return build_site(real_site_dir("strict"), config=SiteConfig(strict=True), scan_resources=True,
+                          incremental=os.environ.get("TBX_SITE_CACHE", default_cache) != "0", content=content)
+
+
+class SitePages(NamedTuple):
+    """What a test of the built pages alone reads of the build: it needs no model of the site, so
+    under pytest-xdist it can run in another process than the one that built."""
+
+    out: Path
+    #: ``BuildResult.checked_pages`` and ``BuildResult.external_resources`` of the build
+    checked_pages: int
+    external_resources: tuple[str, ...] | None
+
+
+def _shared_dir(tmp_path_factory) -> Path | None:
+    """In a pytest-xdist worker, the directory of this run where the building worker says how its
+    build went (a sibling of the workers' base temporary directories, so it is new with every
+    run); None in a run of one process."""
+    if not os.environ.get("PYTEST_XDIST_WORKER"):
+        return None
+    shared = tmp_path_factory.getbasetemp().parent / "tbx-site-build"
+    shared.mkdir(exist_ok=True)
+    return shared
+
+
+def _write(path: Path, data: dict) -> None:
+    tmp = path.with_name(f"{path.name}.{os.getpid()}")
+    tmp.write_text(json.dumps(data), encoding="utf-8")
+    os.replace(tmp, path)  # readers see the whole file or none
+
+
+def _lock(path: Path, *, wait: bool):
+    """An exclusive lock on ``path``, as an open file (closing it, or the death of the process,
+    releases it); None if ``wait`` is false and another process holds it, or where there are no
+    such locks. (A lock of the process, ``lockf``, and not of the open file, ``flock``: the
+    processes a build forks to render inherit the file, and would hold a ``flock`` after the
+    builder was killed.)"""
+    try:
+        import fcntl
+    except ImportError:  # no such lock: a waiting test finds a dead builder by its time limit only
+        return None
+    handle = path.open("a")
+    try:
+        fcntl.lockf(handle, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+    except OSError:
+        handle.close()
+        return None
+    return handle
+
+
+def _release_built(result, real_content=None) -> None:
+    """Drop the built Site model after test_site_data.py finishes so subsequent modules in a
+    serial run do not carry ~2 GB of site/scan/cell/Derivation objects across later tests or forks."""
+    import ctypes
+    import gc
+    import sys
+
+    _family_page.cache_clear()
+    site = getattr(result, "_site", None)
+    if site is not None:
+        site.__dict__.clear()
+        result._site = None
+    if getattr(result, "pages", None):
+        result.pages.clear()
+    if real_content is not None:
+        # Keep the lightweight native RowResult handles on real_content._rows while releasing
+        # the ~800k materialized Python Derivation objects populated during Site._compute.
+        for row in real_content._rows.values():
+            if "_native" in row.__dict__:
+                row.__dict__.pop("derivations", None)
+    gc.collect(0)
+    if sys.platform.startswith("linux"):
+        try:
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+        except OSError:
+            pass
+
+
 @pytest.fixture(scope="module")
-def built(tmp_path_factory):
+def built(real_site_dir, tmp_path_factory, real_content):
     """The publishing build. The builder checks its links (failing on any problem) and, asked to,
-    scans what its pages load from the same parse of each page."""
-    return build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True),
-                      scan_resources=True)
+    scans what its pages load from the same parse of each page. The build is kept between runs
+    and made again only when one of its inputs has changed.
+
+    Under pytest-xdist it also tells the other workers how the build went, for ``site_pages``:
+    it holds ``lock`` from before ``started`` exists until ``done.json`` does."""
+    shared = _shared_dir(tmp_path_factory)
+    if shared is None:
+        result = _build(real_site_dir, real_content)
+        try:
+            yield result
+        finally:
+            _release_built(result, real_content)
+        return
+    held = _lock(shared / "lock", wait=True)
+    result = None
+    try:
+        (shared / "started").touch()
+        try:
+            result = _build(real_site_dir, real_content)
+        except BaseException as e:
+            _write(shared / "done.json", {"ok": False, "error": f"{type(e).__name__}: {e}"[:2000]})
+            raise
+        resources = result.external_resources
+        _write(shared / "done.json", {
+            "ok": True, "out": str(result.out), "checked_pages": result.checked_pages,
+            "external_resources": None if resources is None else list(resources)})
+    finally:
+        if held is not None:
+            held.close()
+    try:
+        yield result
+    finally:
+        _release_built(result, real_content)
+
+
+def _builder_expected(session) -> bool:
+    """Whether a test of this run, outside the group of the tests of the pages alone, has the
+    build made (in whichever worker its group is sent to)."""
+    from conftest import SITE_PAGES_GROUP, _group
+
+    return any("built" in item.fixturenames and _group(item.nodeid) != SITE_PAGES_GROUP
+               for item in session.items)
+
+
+@pytest.fixture(scope="module")
+def site_pages(request, tmp_path_factory) -> SitePages:
+    """The built site for a test that reads only its pages (the tests of the group
+    ``conftest.SITE_PAGES_GROUP``, which pytest-xdist may run in another worker than ``built``,
+    after the other groups). There is one build in a run: where another test of the run has it
+    made, this waits for it (at most ``$TBX_SITE_WAIT`` seconds, 900 unless set) and fails if it
+    failed or if its process died; otherwise (one process, or only these tests selected) the
+    build is made here."""
+    shared = _shared_dir(tmp_path_factory)
+    if shared is None or not _builder_expected(request.session):
+        result = request.getfixturevalue("built")
+        return SitePages(result.out, result.checked_pages, result.external_resources)
+    done, limit = shared / "done.json", float(os.environ.get("TBX_SITE_WAIT", "900"))
+    start = time.monotonic()
+    while not done.exists():
+        if (shared / "started").exists() and (free := _lock(shared / "lock", wait=False)) is not None:
+            free.close()
+            if done.exists():  # finished between the two looks
+                break
+            pytest.fail("the process building the real site (the fixture `built`) ended without "
+                        "reporting a result", pytrace=False)
+        if time.monotonic() - start > limit:
+            pytest.fail(f"no build of the real site after {limit:.0f} s (the fixture `built` of "
+                        "another worker makes it)", pytrace=False)
+        time.sleep(0.1)
+    report = json.loads(done.read_text(encoding="utf-8"))
+    if not report["ok"]:
+        pytest.fail(f"the build of the real site failed in another worker: {report['error']}", pytrace=False)
+    resources = report["external_resources"]
+    return SitePages(Path(report["out"]), report["checked_pages"],
+                     None if resources is None else tuple(resources))
 
 
 @pytest.fixture(scope="module")
 def content(built):
     """Everything in content/, as the builder loaded it (not a second load)."""
     return built.site.all
+
+
+@functools.cache
+def _family_page(path: Path) -> str:
+    """A family's page, read once for all its members (and for every test that reads them)."""
+    return path.read_text(encoding="utf-8")
 
 
 def space_html(built, sid: str) -> str:
@@ -43,7 +211,7 @@ def space_html(built, sid: str) -> str:
     sp = built.site.c.spaces[sid]
     if sp.family is None:
         return (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
-    html = (built.out / "families" / f"{sp.family}.html").read_text(encoding="utf-8")
+    html = _family_page(built.out / "families" / f"{sp.family}.html")
     start = html.index(f'<section class="member" id="m-{sid}"')
     ends = [i for i in (html.find('<section class="member"', start + 1),
                         html.find('<section class="references" aria-labelledby="refs-h">', start),
@@ -51,17 +219,76 @@ def space_html(built, sid: str) -> str:
     return html[start:min(ends)].replace(f"m-{sid}-", "")
 
 
-@pytest.mark.integration
-def test_links_resolve(built):
-    # The builder checked every page of this output (it fails on any problem).
-    assert built.checked_pages == sum(1 for _ in built.out.rglob("*.html")) > 1000
+def _fork_verify(items: list, check_fn, *, max_workers: int = 4) -> None:
+    """Run read-only parity assertions across forked workers when running serially on POSIX.
+    Every item is checked identically; under pytest-xdist or without fork, runs serially."""
+    n_workers = min(max_workers, os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or len(items) < n_workers * 4
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        for item in items:
+            check_fn(item)
+        return
+    chunks = [items[i::n_workers] for i in range(n_workers)]
+    children: list[tuple[int, int]] = []
+    for chunk in chunks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            err = ""
+            try:
+                for item in chunk:
+                    check_fn(item)
+            except BaseException as exc:
+                err = f"{type(exc).__name__}: {exc}"
+            try:
+                if err:
+                    os.write(w_fd, err.encode("utf-8", errors="replace"))
+            finally:
+                os.close(w_fd)
+                os._exit(1 if err else 0)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    errors: list[str] = []
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        if status != 0:
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            errors.append(msg or f"worker exited with status {status}")
+    if errors:
+        raise AssertionError("; ".join(errors))
 
 
 @pytest.mark.integration
-def test_self_contained(built):
-    """Viewing the real site loads nothing from another host (MathJax and its font are vendored).
-    (The scan, ``external_resources`` of the output, is made with the builder's link check.)"""
-    assert built.external_resources == ()
+def test_native_pages_match_python(built, monkeypatch):
+    """Pages the build rendered with its Rust kernels are byte for byte the pages the Python
+    reference implementations render (a sample of every kind of page, and of the Lean pages)."""
+    from topology_by_example.site import render
+
+    site = built.site
+    monkeypatch.setattr(site_build, "NATIVE_HIGHLIGHT", False)
+    monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
+    monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
+    specs = site.page_specs()
+    sample = specs[::80] + [s for s in specs if s[1] == "lean_module.html"][::50]
+    assert len(sample) > 200
+    out = built.out
+    # Sort descending by rendered file size so strided worker chunks balance heavy pages evenly.
+    sample.sort(key=lambda s: os.path.getsize(out / s[0]), reverse=True)
+
+    def _check_page(spec):
+        path, template, args = spec
+        assert (out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
+
+    _fork_verify(sample, _check_page)
 
 
 @pytest.mark.integration
@@ -71,7 +298,7 @@ def test_every_record_has_a_page(built, content):
     c = built.site.c
     assert not (built.out / "studies").exists()
     spaces = {sid: sp for sid, sp in c.spaces.items() if sp.family is None}
-    for d, table in (("properties", content.properties), ("spaces", spaces),
+    for d, table in (("glossary", content.glossary), ("properties", content.properties), ("spaces", spaces),
                      ("theorems", c.theorems), ("constructions", content.operators),
                      ("axioms", content.axioms), ("problems", content.open_problems),
                      ("families", c.families)):
@@ -81,10 +308,11 @@ def test_every_record_has_a_page(built, content):
     for sid in c.slices:
         assert (built.out / built.site.page_path("slice", sid)).is_file(), sid
     # a member of a family has no page of its own: a section of its family's page
+    scans = built.site.scans
     for sid, sp in c.spaces.items():
         if sp.family is not None:
             assert not (built.out / "spaces" / f"{sid}.html").exists(), sid
-            assert f'id="m-{sid}"' in (built.out / "families" / f"{sp.family}.html").read_text(encoding="utf-8")
+            assert f"m-{sid}" in scans[f"families/{sp.family}.html"].ids, sid
     assert set(c.main_properties) == set(content.main_properties)
     assert (built.out / "problems" / "index.html").is_file()
 
@@ -145,22 +373,25 @@ def test_implications_page(built, content):
             if p in graph[a]:
                 graph[a].update(graph[p])
     assert all(p not in graph[p] for p in graph)
+    scans = built.site.scans
+    imp_links = {href for href, _ in scans["implications/index.html"].links}
     for d in ov.diagrams:
         svg = re.search(rf'<svg class="dag-svg" id="dag-properties-{d.key}".*?</svg>', page, re.S).group(0)
         nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
         assert sorted(nodes) == sorted(set(d.representative.values()))
+        node_set = set(nodes)
         for pid, rep in d.representative.items():
-            text = (built.out / "properties" / f"{pid}.html").read_text(encoding="utf-8")
-            assert f'href="../implications/index.html#dag-properties-{d.key}-node-{rep}"' in text
+            want_href = f"../implications/index.html#dag-properties-{d.key}-node-{rep}"
+            assert any(href == want_href for href, _ in scans[f"properties/{pid}.html"].links)
         edges = re.findall(r'<a class="dag-edge[^"]*" href="\.\./theorems/([a-z0-9-]+)\.html"', svg)
         assert edges == d.theorems
         for tid in d.theorems + d.other + d.outside:
             a, b = (representatives[p] for p in expected[tid])
-            assert f'href="../theorems/{tid}.html"' in page
+            assert f"../theorems/{tid}.html" in imp_links
             if tid in d.outside:
-                assert (a in nodes) != (b in nodes)
+                assert (a in node_set) != (b in node_set)
             else:
-                assert a in nodes and b in nodes
+                assert a in node_set and b in node_set
             if tid in d.theorems:
                 assert a != b and not any(b in graph[mid] for mid in graph[a])
 
@@ -225,37 +456,43 @@ def _check_browser_decisions(site):
     """The decide control's in-browser procedure (static/site.js, run with Node) gives the package's
     answer on every dense combination and sparse candidate, plus complement probes, in the
     built site; the embedded answers agree with the checked results."""
+    models = {}
+    rows_arg = {}
+    study_meta = {}
     for sid in site.studies:
         s = site.full.slices[sid]
         lookup = site.decide_model(sid, "", "lookup")
+        models[sid] = site.decide_model(sid, "", "computed")
         if s.sparse is not None:
-            # Every explicit candidate plus three complement probes. Reuse the
-            # site's checked result table instead of rehashing 25 MB of source
-            # and revalidating the complete manifest for each query.
             candidates = s.sparse.candidates
             outside = [r for r in range(min(1 << len(s.properties), len(candidates) + 3))
                        if r not in candidates][:3]
             codes = list(candidates.values()) + [row_str(r, len(s.properties)) for r in outside]
             assert len(codes) == len(candidates) + len(outside) and outside
-            got = decide_in_node({sid: site.decide_model(sid, "", "computed")}, rows={sid: codes})[sid]
+            rows_arg[sid] = codes
+            study_meta[sid] = (s, lookup, candidates, outside, codes)
+        else:
+            study_meta[sid] = (s, lookup, None, None, None)
+
+    all_got = decide_in_node(models, rows=rows_arg or None)
+    for sid, (s, lookup, candidates, outside, codes) in study_meta.items():
+        got = all_got[sid]
+        if s.sparse is not None:
             assert got == {code: lookup['answers'].get(code, lookup['outside']) for code in codes}
             assert len(lookup['answers']) == len(candidates) and lookup['mode'] == 'sparse'
             for r, outcome in site._results[sid].items():
-                actual = got[candidates[r]]['kind']
-                if outcome.kind in ('unresolved', 'open'):
-                    cds = site.studies[sid].sparse_conditionals.get(candidates[r], [])
-                    if any(cd.witness_kind == 'witness' for cd in cds):
+                code = candidates[r]
+                expected = outcome.kind
+                if expected in ('unresolved', 'open'):
+                    # The browser also reports verified one-sided results under extra axioms.
+                    results = site.studies[sid].sparse_conditionals.get(code, [])
+                    if any(cd.witness_kind == 'witness' for cd in results):
                         expected = 'conditional'
-                    elif any(cd.refutation_kind == 'refuted' for cd in cds):
+                    elif any(cd.refutation_kind == 'refuted' for cd in results):
                         expected = 'conditional-refuted'
-                    else:
-                        expected = outcome.kind
-                    assert actual == expected
-                else:
-                    assert actual == outcome.kind
+                assert got[code]['kind'] == expected, (sid, code)
             assert all(got[row_str(r, len(s.properties))]['kind'] == 'refuted' for r in outside)
             continue
-        got = decide_in_node({sid: site.decide_model(sid, "", "computed")})[sid]
         assert got == lookup["answers"], sid
         for r in range(2 ** len(s.properties)):
             res, d = decide(site.full, s, r), lookup["answers"][row_str(r, len(s.properties))]
@@ -297,115 +534,48 @@ def test_sparse_study_resolution_counts_and_assumptions(built):
 
 
 @pytest.mark.integration
-def test_sparse_recipe_proof_links_and_exact_certificate_downloads(built):
-    """Each selected recipe reaches its own proof, with all certificate anchors preserved.
-
-    Read each large output and raw source once, never once per linked witness.
-    """
+def test_sparse_study_explains_the_verification_boundary(built):
     site = built.site
-    sparse = site.c.slices[SPARSE_STUDY].sparse
-    manifest = sparse.manifest
-    prefix, declarations = manifest['module_prefix'], manifest['declarations']
-    shard_files = sorted(k for k in manifest['source_sha256'] if k.startswith('WitnessShard'))
-    expected = {
-        prefix + ('.CandidateTable' if 'CandidateTable.lean' in manifest['source_sha256']
-                  else '.CandidateCoverage'): {declarations['candidates']},
-        prefix + '.AllWitnessRows': {
-            declarations['row'], declarations['realised'], declarations['witness_rows'],
-        } if shard_files else {
-            declarations['row'], declarations['realised'], declarations['witness_rows'],
-            *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in manifest['witnesses']),
-        },
-        prefix + '.StudyClassification': {
-            declarations['classify'], *(manifest['lean'][k] for k in ('correctness', 'coverage', 'bounds')),
-        },
-    }
-    if shard_files:
-        from topology_by_example.sparse_studies import partition_witness_shards
-        for sf in shard_files:
-            expected[prefix + '.' + Path(sf).stem] = set()
-        pattern_to_shard = partition_witness_shards(manifest['witnesses'], len(shard_files))
-        for w in manifest['witnesses']:
-            shard_idx = pattern_to_shard[w['pattern']]
-            expected[f"{prefix}.WitnessShard{shard_idx:02d}"].add(
-                f"{prefix}.Witnesses.realises{w['proof_index']}"
-            )
-    for extra in manifest['source_sha256']:
-        mod_name = prefix + '.' + Path(extra).stem
-        expected.setdefault(mod_name, set())
-    all_certificate_mods = set()
-    for s in site.c.slices.values():
-        if s.sparse is not None:
-            m = s.sparse.manifest
-            p = m['module_prefix']
-            for extra in m['source_sha256']:
-                all_certificate_mods.add(p + '.' + Path(extra).stem)
-    assert {m.name for m in site.lean_modules if m.certificate_mode and not m.compact} == all_certificate_mods
-    sections = {}
-    for name, endpoints in expected.items():
-        mod = site.lean_module[name]
-        assert mod.endpoint_names == endpoints
-        page = (built.out / mod.page).read_text(encoding='utf-8')
-        sections[mod.page] = dict(re.findall(r'<section class="lean-decl" id="([^"]+)"(.*?)</section>', page, re.S))
-        assert set(sections[mod.page]) == endpoints
-        assert page.count('class="lean lean-statement"') == len(endpoints)
-        assert 'class="lean-proof"' not in page
-        ids = set(re.findall(r'\bid="([^"]+)"', page))
-        assert {d.anchor for d in mod.decls} <= ids
-        index = re.search(r'<table class="lean lean-declaration-index">(.*?)</table>', page, re.S).group(1)
-        assert len(re.findall(r'<tr(?: |>)', index)) == len(mod.decls) + 1
-        for decl in mod.endpoints:
-            code = re.search(r'<pre class="lean lean-statement"><code>(.*?)</code></pre>',
-                             sections[mod.page][decl.anchor], re.S).group(1)
-            assert html_lib.unescape(re.sub(r'<[^>]+>', '', code)).strip() == decl.statement.strip()
-        raw = (built.out / mod.raw_page).read_bytes()
-        assert raw == mod.raw_bytes()
-        assert hashlib.sha256(raw).hexdigest() == manifest['source_sha256'][Path(mod.raw_page).name]
-        assert raw == site.lean_dir.joinpath(*name.split('.')).with_suffix('.lean').read_bytes()
-        links = re.findall(r'<a href="([^"]+)" download>', page)
-        assert len(links) == 1
-        assert ((built.out / mod.page).parent / links[0]).resolve() == (built.out / mod.raw_page).resolve()
+    for sid, study in site.c.slices.items():
+        if not study.sparse:
+            continue
+        page = (built.out / site.page_path("slice", sid)).read_text()
+        assert "SAT solver" in page and "outside Lean" in page
+        assert "AllWitnessRows" not in page
+        assert "slice-witness" not in {kind for kind, _ in site.lean_links}
+        for i, recipe in enumerate(study.sparse.conditional_recipes):
+            assert any(cd.witness == parse_expr(recipe.recipe) and cd.witness_requires == recipe.axioms
+                       for group in site.studies[sid].sparse_conditionals.values() for cd in group)
 
-    study_page = (built.out / site.page_path('slice', SPARSE_STUDY)).read_text(encoding='utf-8')
-    occurrence_items = dict(re.findall(rf'<li id="c-{SPARSE_STUDY}-([01]+)"(.*?)</li>', study_page, re.S))
-    for witness in manifest['witnesses']:
-        key = ('slice-witness', f"{SPARSE_STUDY}/{witness['pattern']}")
-        target, anchor = site.lean_links[key]
-        assert anchor == f"{prefix}.Witnesses.realises{witness['proof_index']}"
-        assert anchor in sections[target]
-        item = occurrence_items[witness['pattern']]
-        assert f'href="{site.lean_href(*key, "../")}"' in item
-    conditional_page = (built.out / 'lean/Generated/SliceCheck.html').read_text(encoding='utf-8')
-    conditional_anchors = set(re.findall(r'<section class="lean-decl" id="([^"]+)"', conditional_page))
-    conditional_items = dict(re.findall(rf'<li id="conditional-{SPARSE_STUDY}-([01]+)"(.*?)</li>', study_page, re.S))
-    for i, recipe in enumerate(sparse.conditional_recipes):
-        key = ('slice-conditional-witness', f'{SPARSE_STUDY}/{i}')
-        target, anchor = site.lean_links[key]
-        assert target == 'lean/Generated/SliceCheck.html'
-        assert anchor == f'TopologyByExample.Generated.SliceCheck.«sparse.{SPARSE_STUDY}».conditionalWitness{i}'
-        assert anchor in conditional_anchors
-        # Check the actual recipe association, not just existence of an arbitrary proof link.
-        matching = [code for code, records in site.studies[SPARSE_STUDY].sparse_conditionals.items()
-                    if any(cd.proof_key == key[1] and cd.witness == parse_expr(recipe.recipe)
-                           and cd.witness_requires == recipe.axioms for cd in records)]
-        assert len(matching) == 1
-        row = matching[0]
-        item = occurrence_items[row] if row in occurrence_items else conditional_items[row]
-        assert f'href="{site.lean_href(*key, "../")}"' in item
-        for axiom in recipe.axioms:
-            assert f'href="../axioms/{axiom}.html"' in item
+
+@pytest.mark.integration
+def test_sparse_named_witnesses_link_to_their_solution_proofs(built):
+    site = built.site
+    page = (built.out / site.page_path("slice", "homeomorphism-groups")).read_text()
+    for number in (5698, 5700, 5724):
+        key = f"TBE-OP-{number}"
+        entry = site.catalogue.by_id[key]
+        assert f'{entry.page_path}">' in page and f'({key})</a>' in page
 
 
 @pytest.mark.integration
 def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
     assert {p for st in c.slices.values() if not st.ambient for p in st.properties} <= set(c.main_properties)
-    for sid in c.spaces:
-        html = space_html(built, sid)
-        for pid in c.main_properties:
-            assert f'id="p-{pid}"' in html
-        for cell in built.site.shown_facts[sid]:
-            assert f'id="p-{cell.property}"' in html
+    main_props = list(c.main_properties)
+    scans = built.site.scans
+    shown_facts = built.site.shown_facts
+    for sid, sp in c.spaces.items():
+        if sp.family is None:
+            ids = scans[f"spaces/{sid}.html"].ids
+            prefix = "p-"
+        else:
+            ids = scans[f"families/{sp.family}.html"].ids
+            prefix = f"m-{sid}-p-"
+        for pid in main_props:
+            assert f"{prefix}{pid}" in ids, (sid, pid)
+        for cell in shown_facts[sid]:
+            assert f"{prefix}{cell.property}" in ids, (sid, cell.property)
 
 
 def _facts_listed(html: str) -> list[str]:
@@ -419,17 +589,38 @@ def test_facts_section_follows_the_scope_rule(built):
     theorems), its directly proved negative and independent facts, and the open questions a recorded problem asks, in
     the order of content.facts."""
     c = built.site.c
+    by_space: dict[str, list] = {sid: [] for sid in c.spaces}
+    for cell in built.site.fact_cells:
+        if cell.space in by_space:
+            by_space[cell.space].append(cell)
+    standalone = [sid for sid, sp in c.spaces.items() if sp.family is None]
+    listed_by_sid = dict(
+        zip(
+            standalone,
+            _query.site_facts_listed([str(built.out / "spaces" / f"{sid}.html") for sid in standalone]),
+            strict=True,
+        )
+    )
+    by_family: dict[str, list[str]] = {}
+    for sid, sp in c.spaces.items():
+        if sp.family is not None:
+            by_family.setdefault(sp.family, []).append(sid)
+    if by_family:
+        fam_jobs = [(str(built.out / "families" / f"{fid}.html"), sids) for fid, sids in by_family.items()]
+        for (_, sids), res_list in zip(fam_jobs, _query.site_family_facts_listed(fam_jobs), strict=True):
+            for sid, listed in zip(sids, res_list, strict=True):
+                listed_by_sid[sid] = listed
     seen_negative_derived = False
     for sid in c.spaces:
-        html = space_html(built, sid)
+        listed = listed_by_sid[sid]
         want = []
-        for cell in facts(c, sid):
+        for cell in by_space[sid]:
             direct = cell.derivation is not None and cell.derivation.asserted
             if cell.value in ("true", "independent") or (cell.value == "false" and direct) or cell.explained:
                 want.append(cell.property)
             elif cell.value == "false":
                 seen_negative_derived = True
-        assert _facts_listed(html) == want, sid
+        assert listed == want, sid
     assert seen_negative_derived  # the rule is not vacuous (e.g. the lexicographic square is not finite)
 
 
@@ -465,25 +656,58 @@ def _ref_items(html: str) -> list[str] | None:
     return [html_lib.unescape(re.sub(r"<[^>]+>", "", li)) for li in re.findall(r"<li>(.*?)</li>", sec.group(1), re.S)]
 
 
+def _section_at(html: str, opening: str) -> str:
+    """The first section of ``html`` whose tag starts with ``opening``, to the first ``</section>``
+    after it (as ``re.search(opening + ".*?</section>", html, re.S)`` finds it)."""
+    start = html.index(opening)
+    return html[start:html.index("</section>", start + len(opening)) + len("</section>")]
+
+
 @pytest.mark.integration
 def test_references_sections_match_record_references(built, content):
     ctx = load_reference_context()
     kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "constructions",
-             "Axiom": "axioms", "Slice": "studies", "Problem": "problems", "Family": "families"}
+             "Axiom": "axioms", "Slice": "studies", "Problem": "problems", "Family": "families",
+             "GlossaryEntry": "glossary"}
     checked = 0
+    spaces_seen = []
     content = built.site.c
+    records = []
+    jobs = []
+    family_spaces = []
+    out_str = str(built.out)
     for rec in iter_records(content):
         kind = type(rec).__name__
-        refs = record_references(rec, ctx)
         if kind in ("Value", "SpaceResult", "FamilyValue", "FamilyResult"):
             continue  # shown with the proof or the result (below)
         if kind == "Space":
-            html = space_html(built, rec.id)
+            spaces_seen.append(rec.id)
+            if rec.family is not None:
+                family_spaces.append(rec)
+                continue
+            path = f"{out_str}/spaces/{rec.id}.html"
+            openings = [f'<section class="cell-detail" id="p-{pid}"' for pid in rec.values]
+            openings += [f'<section class="result-detail" id="r-{rid}"' for rid in rec.results]
         elif kind == "Slice":
-            html = (built.out / built.site.page_path("slice", rec.id)).read_text(encoding="utf-8")
+            path = f"{out_str}/{built.site.page_path('slice', rec.id)}"
+            openings = []
         else:
-            html = (built.out / kinds[kind] / f"{rec.id}.html").read_text(encoding="utf-8")
-        items = _ref_items(html)
+            path = f"{out_str}/{kinds[kind]}/{rec.id}.html"
+            openings = []
+        records.append((rec, kind))
+        jobs.append((path, openings))
+
+    inspected = _query.site_references_inspect(jobs)
+    for (rec, kind), (items, counts) in zip(records, inspected, strict=True):
+        if kind == "Space":
+            idx = 0
+            for pid, v in rec.values.items():
+                assert counts[idx] == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+                idx += 1
+            for rid, r in rec.results.items():
+                assert counts[idx] == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+                idx += 1
+        refs = record_references(rec, ctx)
         if not refs:
             assert items is None, rec.id
             continue
@@ -493,23 +717,58 @@ def test_references_sections_match_record_references(built, content):
             if r.source == "steen-seebach-2e":
                 assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
         checked += 1
+    if family_spaces:
+        fam_groups: dict[str, list] = {}
+        for rec in family_spaces:
+            fam_groups.setdefault(rec.family, []).append(rec)
+        fam_jobs = [
+            (
+                str(built.out / "families" / f"{fid}.html"),
+                [
+                    (
+                        rec.id,
+                        [f'<section class="cell-detail" id="m-{rec.id}-p-{pid}"' for pid in rec.values]
+                        + [f'<section class="result-detail" id="m-{rec.id}-r-{rid}"' for rid in rec.results],
+                    )
+                    for rec in recs
+                ],
+            )
+            for fid, recs in fam_groups.items()
+        ]
+        for recs, fam_res in zip(fam_groups.values(), _query.site_family_references_inspect(fam_jobs), strict=True):
+            for rec, (items, counts) in zip(recs, fam_res, strict=True):
+                idx = 0
+                for pid, v in rec.values.items():
+                    assert counts[idx] == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+                    idx += 1
+                for rid, r in rec.results.items():
+                    assert counts[idx] == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+                    idx += 1
+                refs = record_references(rec, ctx)
+                if not refs:
+                    assert items is None, rec.id
+                    continue
+                assert items is not None and len(items) == len(refs), rec.id
+                for item, r in zip(items, refs):
+                    assert r.locator in item, (rec.id, item)
+                    if r.source == "steen-seebach-2e":
+                        assert item.startswith("Steen and Seebach, Counterexamples in Topology, 2nd ed. (1978), "), item
+                checked += 1
     assert checked > 10
-    # a value's references are shown with its proof
-    for sid, sp in content.spaces.items():
-        html = space_html(built, sid)
-        for pid, v in sp.values.items():
-            refs = record_references(v, ctx)
-            sec = re.search(rf'<section class="cell-detail" id="p-{pid}".*?</section>', html, re.S).group(0)
-            assert sec.count('<div class="proof-refs">') == (1 if refs else 0), (sid, pid)
-        for rid, r in sp.results.items():
-            refs = record_references(r, ctx)
-            sec = re.search(rf'<section class="result-detail" id="r-{rid}".*?</section>', html, re.S).group(0)
-            assert sec.count('<div class="proof-refs">') == (1 if refs else 0), (sid, rid)
+    assert sorted(spaces_seen) == sorted(content.spaces)  # every space's values and results were checked
 
 
 #: pages where Lean and the sources may be discussed: About, Bibliography, Errata, the Lean library,
 #: and the open-problems challenge desk (which explicitly displays Lean statements and CLI commands)
 _EXEMPT = ("about.html", "bibliography.html", "errata.html")
+
+
+def _is_query_tool_page(rel: Path) -> bool:
+    """True for the interactive query tool and its handbook pages, which render query-language
+    syntax examples in ``<code>`` elements (still scanned below for Lean identifiers)."""
+    return rel.as_posix() in ("find.html", "query.html") or (
+        bool(rel.parts) and rel.parts[0] == "query-guide"
+    )
 
 
 def _is_open_problems_desk_page(rel: Path) -> bool:
@@ -520,7 +779,7 @@ def _is_open_problems_desk_page(rel: Path) -> bool:
     if len(rel.parts) >= 3 and rel.parts[1] in ("domain", "resolved"):
         return True
     name = rel.name
-    return name in ("index.html", "leaderboard.html", "faq.html") or name.startswith("tbe-op-")
+    return name in ("index.html", "leaderboard.html", "bounds.html", "faq.html") or name.startswith("tbe-op-")
 
 def _reader_text(html: str) -> str:
     """The visible text of a page's main content, without its References section."""
@@ -536,30 +795,30 @@ _IDENT_TRIGGER = re.compile(r"[a-z][A-Z]|[A-Z][0-9]")
 @pytest.mark.integration
 def test_no_lean_identifiers_on_reader_pages(built, content):
     """Reader-facing pages name no Lean declaration and show no code: the site links each item to
-    its Lean instead. Pages are read one at a time and compared word by word."""
+    its Lean instead."""
     site = built.site
-    names = set(site.lean_decl) | set(site.mathlib_decls)
+    lean_names = site.lean_decl.non_tbe_names() if hasattr(site.lean_decl, "non_tbe_names") else site.lean_decl
+    names = set(lean_names) | set(site.mathlib_decls)
     names |= {p.lean for p in content.properties.values() if p.lean}
     names |= {o.lean for o in content.operators.values() if o.lean}
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
-    # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names
-    names = {n for n in names if "." in n or _IDENT_TRIGGER.search(n)}
-    word = re.compile(r"[\w.'«»]+")
-    rules = [re.compile(r"\bTopologyByExample\.|\bCounterexamples\.[A-Z]"), re.compile(r"×ₗ")]
-    checked = 0
-    for rel in site.scans:
-        if (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
-                or _is_open_problems_desk_page(Path(rel))):
-            continue
-        html = (built.out / rel).read_text(encoding="utf-8")
-        assert "<code>" not in html.split('<main id="main" tabindex="-1">', 1)[1], rel
-        text = _reader_text(html)
-        for r in rules:
-            m = r.search(text)
-            assert m is None, (rel, r.pattern, m and text[max(0, m.start() - 60):m.end() + 60])
-        found = {w.strip(".") for w in set(word.findall(text))} & names
-        assert not found, (rel, sorted(found))
-        checked += 1
+    # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names.
+    # Anything starting with "TopologyByExample." is already flagged by the namespace rule.
+    names = {n for n in names if not n.startswith("TopologyByExample.") and ("." in n or _IDENT_TRIGGER.search(n))}
+    out_str = str(built.out)
+    pages = [rel for rel in site.scans
+             if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
+                     or _is_open_problems_desk_page(Path(rel)))]
+    # the Rust kernel reads the pages in parallel: the visible text of each one's main content
+    # (as _reader_text), its words among the names, and the library's namespaces
+    found = _query.reader_page_findings([f"{out_str}/{rel}" for rel in pages], sorted(names))
+    for rel, hit in zip(pages, found):
+        assert hit is not None, rel
+        code, rule, words = hit
+        assert not code or _is_query_tool_page(Path(rel)), rel
+        assert rule is None, (rel, rule)
+        assert not words, (rel, words)
+    checked = len(pages)
     assert checked > 50
 
 
@@ -678,51 +937,33 @@ def test_front_page_and_navigation(built, content):
 
 
 @pytest.mark.integration
-def test_generated_lean_modules_are_compact(built):
-    """The generated check modules get compact pages: every declaration the site links to, from a
-    content page or from code or a docstring shown on any Lean page, shown as on a full page
-    (statement, proof collapsed, its links), an index of every declaration (each keeping its anchor)
-    and the exact source as a download. Every link to a declaration of a compact page lands on a
-    shown declaration."""
-    import os
-
+def test_lean_pages_link_to_original_terms(built):
     site = built.site
-    compact = {m.page: m for m in site.lean_modules if m.compact}
-    assert {m.name for m in compact.values()} == {
-        m.name for m in site.lean_modules if m.name.startswith(site_build.COMPACT_PREFIX)}
-    check = site.lean_module["TopologyByExample.Generated.ContentCheck.Core"]
-    assert check.compact and check.endpoints
-    html = (built.out / check.page).read_text(encoding="utf-8")
-    assert "Statements referred to on this site" in html and 'id="declaration-index"' in html
-    assert (built.out / check.raw_page).read_bytes() == (site.repo_root / check.path).read_bytes()
-    assert all(f'id="{d.anchor}"' in html for d in check.decls)
-    shown = {}
-    for page in compact:
-        text = (built.out / page).read_text(encoding="utf-8")
-        shown[page] = dict(re.findall(r'<section class="lean-decl" id="([^"]+)"(.*?)</section>', text, re.S))
-    # a shown statement keeps its proof, collapsed as on a full page, with its links
-    slice_check = site.lean_module["TopologyByExample.Generated.SliceCheck"]
-    with_proof = [d for d in slice_check.endpoints if d.proof and not site.show_body_inline(d)]
-    assert with_proof
-    for d in with_proof:
-        sec = shown[slice_check.page][d.anchor]
-        assert '<details class="lean-proof">' in sec and re.search(r'<details class="lean-proof">.*<a href=', sec, re.S)
-    # every link to a declaration of a compact page, from any page, lands on a shown declaration
-    anchors = {page: {d.anchor for d in m.decls} for page, m in compact.items()}
-    missed, followed = [], 0
-    for rel, scan in site.scans.items():
-        parent = os.path.dirname(rel)
-        for link, _line in scan.links:
-            path, sep, frag = link.partition("#")
-            if not sep or ":" in path:
-                continue
-            target = os.path.normpath(os.path.join(parent, path)) if path else rel
-            frag = unquote(frag)
-            if target in compact and frag in anchors[target]:
-                followed += 1
-                if frag not in shown[target]:
-                    missed.append((rel, target, frag))
-    assert followed > 1000 and missed == []
+    assert not any(m.name.startswith("TopologyByExample.Generated.") for m in site.lean_modules)
+    out_str = str(built.out)
+    check_items: list[tuple[str, list[str]]] = []
+    pages: list[str] = []
+    for page, terms in site.terms.items():
+        ids = site.scans[page].ids
+        assert all(anchor in ids for anchor in terms)
+        pages.append(page)
+        check_items.append((f"{out_str}/{page}", [term for _, term in terms.values()]))
+    native_check = getattr(_query, "check_pages_contain_terms", None)
+    if native_check is not None:
+        misses = native_check(check_items)
+        for idx, missing in misses:
+            raw = (built.out / pages[idx]).read_text(encoding="utf-8")
+            still = [term for term in missing if html_lib.escape(term) not in raw]
+            if still:
+                unescaped = html_lib.unescape(raw)
+                assert all(term in unescaped for term in still)
+    else:
+        for page, (_, term_list) in zip(pages, check_items):
+            raw = (built.out / page).read_text(encoding="utf-8")
+            missing = [term for term in term_list if term not in raw and html_lib.escape(term) not in raw]
+            if missing:
+                unescaped = html_lib.unescape(raw)
+                assert all(term in unescaped for term in missing)
 
 
 @pytest.mark.integration
@@ -769,7 +1010,18 @@ def test_cardinal_functions(built):
     assert t.unfloored["empty-space"].values == dict.fromkeys(t.functions, 0)
     assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
     assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
+    assert t.unfloored["disc-face-space"].parameters == (84, 84, 27, 15, 42, 15)
+    assert t.unfloored["rigid-nine-point-order"].parameters == (9, 9, 3, 2, 3, 2)
+    assert t.unfloored["rigid-six-point-order"].parameters == (6, 6, 3, 3, 3, 3)
     assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
+    assert t.unfloored["nonzero-sign-triples"].parameters == (26, 26, 8, 6, 12, 6)
+    assert t.unfloored["antipodal-sign-triples"].parameters == (13, 13, 4, 3, 6, 3)
+    assert t.unfloored["two-pole-antipodal-sign-triples"].parameters == (15, 15, 4, 2, 6, 2)
+    assert t.unfloored["two-pole-three-point-discrete"].parameters == (5, 5, 3, 2, 3, 2)
+    assert t.unfloored["sign-triple-symmetry-quotient"].parameters == (2197, 2197, 64, 27, 648, 27)
+    assert t.unfloored["marked-higman-order"].parameters == (13202, 161, 17, 32, 72, 0)
+    assert t.unfloored["pointed-higman-order"].parameters == (233289, 483, 322, 32, 322, 1)
+    assert t.unfloored["odd-higman-order"].parameters == (234255, 483, 322, 32, 322, 0)
     for sid, raw in t.unfloored.items():
         assert set(raw.values) == set(t.functions)
         assert len(raw.comparisons()) == len(t.functions) ** 2
@@ -879,3 +1131,87 @@ def test_cardinal_monograph(built):
     html = (built.out / book.page_href).read_text(encoding="utf-8")
     assert 'href="../cardinals/classic-six.html"' in html
     assert 'href="../cardinals/index.html"' in html
+
+
+@pytest.mark.integration
+def test_glossary_page_and_concepts(built, content):
+    """The unified glossary covers concepts, properties, spaces, families, constructions, cardinal
+    functions and axioms, and spaces such as nat-top-scott link to standalone concept definitions."""
+    assert len(content.glossary) >= 40
+    index_html = (built.out / "glossary" / "index.html").read_text(encoding="utf-8")
+    assert 'id="glossary-browser"' in index_html
+    assert 'src="../static/glossary-index.js"' in index_html
+
+    js_text = (built.out / "static" / "glossary-index.js").read_text(encoding="utf-8")
+    assert js_text.startswith("window.TBX_GLOSSARY = ") and js_text.endswith(";\n")
+    payload = json.loads(js_text[len("window.TBX_GLOSSARY = "):-2])
+    kinds = {e["k"] for e in payload["entries"]}
+    assert kinds == {"concept", "property", "space", "family", "construction", "cardinal", "axiom"}
+    assert sum(1 for e in payload["entries"] if e["k"] == "concept") == len(content.glossary)
+
+    nat_scott = (built.out / "spaces" / "nat-top-scott.html").read_text(encoding="utf-8")
+    assert 'href="../glossary/scott-topology.html"' in nat_scott
+    assert 'href="../glossary/dcpo.html"' in nat_scott
+
+    scott_page = (built.out / "glossary" / "scott-topology.html").read_text(encoding="utf-8")
+    assert "Where it is used" in scott_page
+    assert 'href="../spaces/nat-top-scott.html"' in scott_page
+
+
+def test_cell_markup_matches_python_builders(built):
+    """The native cell table's markup is what the Python builders of ``views.py`` make, on a
+    sample of the real spaces (members of families and constructed spaces among them), of the
+    properties and of the theorems. It reads the builder's own site, and runs last: making the
+    reference records links in the site's exclusions."""
+    from test_native_site import _assert_cell_markup_matches
+
+    from topology_by_example.site import views
+
+    if not views.NATIVE_CELLS:
+        pytest.skip("the extension has no cell table")
+    site = built.site
+    c = site.c
+    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
+    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
+    assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), list(c.properties)[::9],
+                                       list(c.theorems)[::25]) > 300
+
+
+# The tests of the built pages alone (``conftest.SITE_PAGES_GROUP``: see ``site_pages``).
+
+@pytest.mark.integration
+def test_native_scan_matches_html_parser(site_pages):
+    """The Rust scanner the build checks its pages with gives the same scan as ``html.parser``
+    (its reference) on the real pages, without handing any back (a sample of real pages)."""
+    from topology_by_example.site import check
+
+    html_files = []
+    for root, _, names in os.walk(site_pages.out):
+        for n in names:
+            if n.endswith(".html"):
+                html_files.append(os.path.join(root, n))
+    html_files.sort()
+    sample = html_files[::20]
+    # Sort descending by file size so strided worker chunks balance large pages evenly.
+    sample.sort(key=os.path.getsize, reverse=True)
+
+    def _check_scan(path: str) -> None:
+        text = Path(path).read_text(encoding="utf-8")
+        page = check._native_parse(text, True)
+        assert page is not None, path
+        assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path
+
+    _fork_verify(sample, _check_scan)
+
+
+@pytest.mark.integration
+def test_links_resolve(site_pages):
+    # The builder checked every page of this output (it fails on any problem).
+    assert site_pages.checked_pages == sum(1 for _ in site_pages.out.rglob("*.html")) > 1000
+
+
+@pytest.mark.integration
+def test_self_contained(site_pages):
+    """Viewing the real site loads nothing from another host (MathJax and its font are vendored).
+    (The scan, ``external_resources`` of the output, is made with the builder's link check.)"""
+    assert site_pages.external_resources == ()

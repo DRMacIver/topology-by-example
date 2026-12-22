@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8718
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op8718"
+points: 10
+notes: >-
+  Every isolated point of a connected scattered space with a dispersion point
+  specializes to the dispersion point. A fixed-point-free map would have to send
+  that dense set to a single point incomparable with the dispersion point.
+  Continuity then forces this image point to be fixed.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11038
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp11038.curated100Frontier11038
+notes: >-
+  The finite modifications of the universal tuple in a power of the Tychonoff corkscrew form a
+  homogeneous regular space; changing one coordinate embeds the corkscrew, whose two ends are not
+  separated by a continuous real function, so the space is not completely regular. The proof uses no
+  hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language
+  resolution with a power of Mysior's space; Claude Opus 5.5 repaired it with the Tychonoff
+  corkscrew in the same construction and formalized it. An earlier formalization attempt skipped the
+  problem; this retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -1,80 +1,70 @@
 {% extends "base.html" %}
-{% import "_macros.html" as m with context %}
-{% set p = rec %}
-{% block title %}{{ site.plain("property", rid) }}{% endblock %}
+{# Rendered from a view (views.property_view): the template calls nothing of the builder. #}
+{% block title %}{{ view.title_text }}{% endblock %}
 {% block main %}
-{{ m.crumb("properties/index.html", "Properties") }}
-<h1>{{ site.name("property", rid) }}</h1>
-{% for diagram in site.implications.diagrams if rid in diagram.properties %}
-{% if loop.first %}<p class="diagram-link">Implication diagrams · {% endif %}<a href="{{ root }}implications/index.html#dag-properties-{{ diagram.key }}-node-{{ diagram.representative[rid] }}">{{ diagram.label }}</a>{% if loop.last %}</p>{% else %} · {% endif %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ root }}index.html">Home</a><span class="crumb-sep" aria-hidden="true"> › </span><a href="{{ root }}properties/index.html">Properties</a></nav>
+
+<h1>{{ view.name }}</h1>
+{% for diagram in view.diagrams %}
+{% if loop.first %}<p class="diagram-link">Implication diagrams · {% endif %}<a href="{{ root }}implications/index.html#dag-properties-{{ diagram.key }}-node-{{ diagram.node }}">{{ diagram.label }}</a>{% if loop.last %}</p>{% else %} · {% endif %}
 {% endfor %}
-{% set shown = site.shown_aliases(p.name, p.aliases) %}{% if shown %}<p class="aliases">Also: {% for a in shown %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
-{% if site.lean_href("property", rid, root) %}<p class="see-lean-line">{{ site.see_lean("property", rid, root) }}</p>{% endif %}
+{% if view.aliases %}<p class="aliases">Also: {% for a in view.aliases %}{{ a }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+{% if view.see_lean is not none %}<p class="see-lean-line">{{ view.see_lean }}</p>{% endif %}
 
 <div class="prose">
-{{ site.body(p.body, p.path, root) }}
+{{ view.body }}
 </div>
 
-{% if p.main %}
+{% if view.main %}
 <section aria-labelledby="ex-h">
   <h2 id="ex-h">Examples</h2>
-  {% for value in (true, false) %}{% set xs, total = site.property_examples(rid, value) %}
-  <p class="examples"><span class="examples-label">Spaces that {{ site.predicate(rid, value, form="plural") }}</span> ({{ total }}){% if xs %}: {% for cell in xs %}{{ site.link("space", cell.space, root) }}{% if not loop.last %}; {% endif %}{% endfor %}{% if total > xs|length %}; and {{ total - xs|length }} more, <a href="#col-h">in the table below</a>{% endif %}.{% else %}: none here yet.{% endif %}</p>
+  {% for x in view.examples %}
+  <p class="examples"><span class="examples-label">Spaces that {{ x.predicate }}</span> ({{ x.total }}){% if x.spaces %}: {% for s in x.spaces %}{{ s }}{% if not loop.last %}; {% endif %}{% endfor %}{% if x.more > 0 %}; and {{ x.more }} more, <a href="#col-h">in the table below</a>{% endif %}.{% else %}: none here yet.{% endif %}</p>
   {% endfor %}
 </section>
 {% endif %}
 
-{% set ts = site.theorems_for_property(rid) %}
-{% if ts %}
+{% if view.theorems is not none %}
 <section aria-labelledby="thm-h">
-  <h2 id="thm-h">Theorems <span class="group-count">{{ ts|length }}</span></h2>
-  {% if ts|length > 8 %}{{ m.filter_box("prop-theorems", "theorems") }}{% endif %}
-  <div id="prop-theorems">{{ m.theorem_groups(ts, h=3, intro=false) }}</div>
+  <h2 id="thm-h">Theorems <span class="group-count">{{ view.theorems.count }}</span></h2>
+  {% if view.theorems.filter is not none %}{{ view.theorems.filter }}{% endif %}
+  <div id="prop-theorems">{{ view.theorems.groups }}</div>
 </section>
 {% endif %}
 
-{% if p.main %}
+{% if view.main %}
 <section aria-labelledby="col-h">
   <h2 id="col-h">Every space</h2>
-  {{ m.filter_box("col-table", "spaces") }}
+  {{ view.filter }}
   <div class="table-scroll" id="col-table" role="region" aria-labelledby="col-cap" tabindex="0">
   <table class="detail">
-    <caption id="col-cap" class="sr-only">{{ site.name("property", rid) }}: its value on every space, and how it is known</caption>
+    <caption id="col-cap" class="sr-only">{{ view.name }}: its value on every space, and how it is known</caption>
     <thead><tr><th scope="col">Space</th><th scope="col">Value</th><th scope="col">How</th></tr></thead>
     <tbody>
-    {% for sid in site.space_order %}{% set cell = site.cell[(sid, rid)] %}
-      <tr data-filter="{{ site.filter_text('space', sid) }}"><th scope="row"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ rid) }}">{{ site.name("space", sid) }}</a></th>
-      <td>{{ site.value_html(cell.value) }}</td>
-      <td>{{ m.how(cell, false) }}</td>
-      </tr>
-    {% endfor %}
-    </tbody>
+{{ view.rows }}    </tbody>
   </table>
   </div>
 </section>
 
-{% set sls = site.slices_with_property(rid) %}
-{% if sls %}
+{% if view.slices %}
 <section aria-labelledby="sl-h"><h2 id="sl-h">Studied with</h2>
-<ul>{% for s in sls %}<li>{{ site.link("slice", s.id, root) }}</li>{% endfor %}</ul></section>
+<ul>{% for s in view.slices %}<li>{{ s }}</li>{% endfor %}</ul></section>
 {% endif %}
 {% else %}
-{% set has = site.spaces_with_fact(rid, true) %}
-{% set lacks = site.spaces_with_fact(rid, false) %}
 <section aria-labelledby="spaces-h">
   <h2 id="spaces-h">Spaces</h2>
   <p>This property is used in proofs along the way; it is not one of the properties of the systematic tables, so
   only the spaces for which a proof needs it are listed.</p>
-  {% if has %}
-  <h3>Spaces that {{ site.predicate(rid, true, form="plural") }}</h3>
-  <ul>{% for cell in has %}<li><a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ rid) }}">{{ site.name("space", cell.space) }}</a> <span class="muted">({{ site.how_text(cell) }})</span>{{ site.draft_html(cell.status) }}</li>{% endfor %}</ul>
+  {% if view.has is not none %}
+  <h3>Spaces that {{ view.has_predicate }}</h3>
+  <ul>{{ view.has }}</ul>
   {% endif %}
-  {% if lacks %}
-  <h3>Spaces that {{ site.predicate(rid, false, form="plural") }}</h3>
-  <ul>{% for cell in lacks %}<li><a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ rid) }}">{{ site.name("space", cell.space) }}</a>{{ site.draft_html(cell.status) }}</li>{% endfor %}</ul>
+  {% if view.lacks is not none %}
+  <h3>Spaces that {{ view.lacks_predicate }}</h3>
+  <ul>{{ view.lacks }}</ul>
   {% endif %}
-  {% if not has and not lacks %}<p>None yet.</p>{% endif %}
+  {% if view.has is none and view.lacks is none %}<p>None yet.</p>{% endif %}
 </section>
 {% endif %}
-{{ m.references(p) }}
+{{ view.references }}
 {% endblock %}

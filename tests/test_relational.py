@@ -14,9 +14,9 @@ def test_dyadic_cube_obstructions_and_fixed_codomain():
     }
     real = next(r for r in rules if r.premises == (('embeddable-in-real-line', True),)
                 and r.conclusion == ('metrizable', True))
-    assert 'hf.metrizableSpace' in real.proof
+    assert 'hf.metrizableSpace' in real.transfer.reference
     assert 'real-line' in real.source
-    assert all('{hp}' not in r.proof and '{empty}' not in r.proof for r in rules)
+    assert all(r.transfer.reference and r.fact.reference and r.edge.reference for r in rules)
 
 
 def test_closed_copy_uses_both_side_conditions():
@@ -25,13 +25,13 @@ def test_closed_copy_uses_both_side_conditions():
     rule, = compose([edge], FACTS, closed)
     assert rule.premises == (('contains-beta-nat', True), ('t2', True))
     assert rule.conclusion == ('sequentially-compact', False)
-    assert 'isClosedEmbedding' in rule.proof
+    assert rule.closed_by_compactness
     assert not list(compose([edge], [f for f in FACTS if f.prop != 'compact'], closed))
     assert not list(compose([edge], [replace(f, space='other') if f.prop == 'compact' else f
                                      for f in FACTS], closed))
     direct, = compose([replace(edge, kind='closed')], FACTS, closed)
     assert direct.premises == edge.premises
-    assert 'isClosedEmbedding' not in direct.proof
+    assert not direct.closed_by_compactness
 
 
 def test_continuous_image_has_empty_branch_and_no_embedding_transfers():
@@ -42,18 +42,18 @@ def test_continuous_image_has_empty_branch_and_no_embedding_transfers():
         ('separable', True), ('countable-chain-condition', True), ('lindelof', True),
         ('cardinality-at-most-c', True),
     }
-    assert all('IsEmpty X' in r.proof and 'hsurj' in r.proof for r in rules)
-    assert not list(compose([image], FACTS, [replace(t, on_empty=None) for t in TRANSFERS]))
+    assert all(r.edge.needs_nonempty and r.transfer.on_empty for r in rules)
+    assert not list(compose([image], FACTS, [replace(t, on_empty=False) for t in TRANSFERS]))
 
 
 def test_custom_transfer_uses_contrapositive_on_proper_endpoint():
-    image = Map('image', 'X', 'fixed', (('p', True),), '  obtain ⟨f, hf, hsurj⟩ := h0.out\n', 'A')
-    rule = Transfer('image', 'q', 'r', 'lemma hf hsurj {hp}', 'B')
+    image = Map('image', 'X', 'fixed', (('p', True),), 'image-witness', 'A')
+    rule = Transfer('image', 'q', 'r', 'lemma', 'B')
     failure = Fact('fixed', 'r', False, 'failure', 'C')
     proposal, = compose([image], [failure], [rule])
     assert proposal.conclusion == ('q', False)
     assert proposal.imports == ('A', 'B', 'C')
-    assert 'failure (lemma hf hsurj hp)' in proposal.proof
+    assert proposal.fact == failure and proposal.transfer == rule
     for bad in [replace(failure, sign=True), replace(failure, prop='q'), replace(failure, space='other')]:
         assert not list(compose([image], [bad], [rule]))
     with pytest.raises(ValueError, match='one variable endpoint'):
@@ -62,13 +62,13 @@ def test_custom_transfer_uses_contrapositive_on_proper_endpoint():
 
 def test_interval_witnesses_use_opposite_directions_and_distinct_guards():
     rules = [r for r in implications() if 'unit-interval' in r.source]
-    small = {r.premises: r.proof for r in rules if r.conclusion == ('cardinality-less-than-c', False)}
+    small = {r.premises: r for r in rules if r.conclusion == ('cardinality-less-than-c', False)}
     assert len(small) == 2
     arc = small[(('t2', True), ('totally-path-disconnected', False))]
-    assert 'closedArc h1' in arc and 'hf.isEmbedding' in arc and 'hf.injective' in arc
+    assert arc.edge.reference.endswith('closedArc') and arc.transfer.kind == 'embedding'
     onto = small[(('functionally-hausdorff', True), ('totally-disconnected', False))]
-    assert 'ontoInterval h1' in onto and 'smallOfSurjective hsurj' in onto
-    assert all('closedArc' in r.proof for r in rules if r.conclusion == ('anticompact', False))
+    assert onto.edge.reference.endswith('ontoInterval') and onto.transfer.kind == 'image'
+    assert all(r.edge.reference.endswith('closedArc') for r in rules if r.conclusion == ('anticompact', False))
 
 
 def test_large_discrete_subspace_retains_closedness_for_lindelof():

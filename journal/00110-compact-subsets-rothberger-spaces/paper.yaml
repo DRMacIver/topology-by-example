@@ -1,0 +1,111 @@
+id: TBE-J-00110
+slug: compact-subsets-rothberger-spaces
+title: "Compact Subsets, Cardinality Thresholds, and Tuple Selections in Rothberger Spaces"
+short_title: "Compact subsets and selections in Rothberger spaces"
+version: "1.0.0"
+date: "2026-12-20"
+domain: "Selection Principles & Games"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on Rothberger compacta, tuple selections, and covering strategies"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the formalisation of the countably compact binary-splitting lemma"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.RothbergerCompact.Small
+  - TopologyByExample.RothbergerCompact.countable_of_small
+  - TopologyByExample.RothbergerCompact.countable
+  - TopologyByExample.RothbergerCompact.countable_space
+  - TopologyByExample.RothbergerCompact.pathless
+  - TopologyByExample.RothbergerCompact.tight
+  - TopologyByExample.t1Space_of_gdeltaPoints
+  - TopologyByExample.countablyTight_of_compact_tests
+  - PreconnectedSpace.constant_of_countable
+  - TopologyByExample.CompactSplitting.of_splitting
+  - TopologyByExample.CoverGames.select_small_compact
+  - TopologyByExample.CoverGames.rothberger_of_small_sigmaCompact
+  - TopologyByExample.CoverGames.rothberger_of_kRothberger_compact_selections
+  - TopologyByExample.CoverGames.rothberger_of_small_kRothberger
+  - TopologyByExample.CoverGames.select_compact_tuples
+  - TopologyByExample.CoverGames.omegaRothberger_of_rothberger_kRothberger
+  - TopologyByExample.CoverGames.strategic_one_of_compact_selections
+  - TopologyByExample.CoverGames.menger_lindelof
+  - TopologyByExample.CoverGames.strategic_rothberger_of_strategic_menger
+  - TopologyByExample.SatE.isCompact_of_finite_dense_of_paracompact
+  - TopologyByExample.paracompactSpace_of_lindelofSpace_of_countablyParacompactSpace
+  - TopologyByExample.CoverGames.strategic_one_of_small_countablyParacompact
+  - TopologyByExample.CoverGames.compact_of_finite_dense
+  - TopologyByExample.CollectionwiseHausdorffSpace.exists_open_meets_finitely
+  - TopologyByExample.CollectionwiseHausdorffSpace.ClosureCriteria.dSpace
+  - TopologyByExample.CoverGames.strategic_one_of_small_cwh
+summary: >-
+  Proves that compact subsets of Rothberger spaces with $G_\delta$ points
+  are countable and that a compact subset failing ambient Rothberger
+  selections has cardinality at least $\mathfrak{c}$. Below that cardinality,
+  strategic Menger implies strategic Rothberger for countably paracompact
+  spaces and for collectionwise Hausdorff $D$-spaces.
+abstract: >-
+  We study the interplay between compact subsets, cardinality thresholds, and
+  covering selection principles in arbitrary topological spaces without
+  Hausdorff or regularity assumptions. First, if $X$ is a Rothberger space in
+  which every singleton is a $G_\delta$ set and $K \subseteq X$ is covered by
+  finitely many members of every countable open cover of $X$ (in particular, if
+  $K$ is compact), then $K$ is countable. The proof uses a two-stage
+  combinatorial separation argument: after closing an assumed uncountable set
+  under remainders of countable covers, a first Rothberger selection produces an
+  infinite-multiplicity open cover sequence $(U_n)$ with a growth bound $F$
+  forbidding pairwise $F$-separated finite subcovers, while a second Rothberger
+  selection on $(m+1)$-fold intersections of $F^2$-separated sets yields a
+  forbidden finite subcover by a greedy choice. As consequences, every
+  Rothberger space with $G_\delta$ points is totally path disconnected, is
+  countable if it is $\sigma$-relatively compact, and has countable tightness if
+  it is a $k_1$-space. Second, with no separation axiom whatsoever, any compact
+  subset $K \subseteq X$ on which single selections from ambient open covers
+  fail contains a binary splitting tree of closed subsets and hence satisfies
+  $|K| \ge \mathfrak{c}$. Consequently, every $\sigma$-compact space and every
+  $k$-Rothberger space of cardinality strictly less than $\mathfrak{c}$ is
+  Rothberger. Third, we present the compact-tuple selection theorem showing that
+  every space that is both Rothberger and $k$-Rothberger is $\omega$-Rothberger.
+  Finally, combining compact single selections with a Telgársky-style tree of
+  Menger response closures and the strategy-reduction theorem of TBE-J-00072, we
+  show that a strategically Menger space is strategically Rothberger whenever
+  closed sets satisfying a dense-finite covering condition are compact and every
+  compact set admits ambient single selections; in particular, below cardinality
+  $\mathfrak{c}$, every strategically Menger space that is either countably
+  paracompact or a collectionwise Hausdorff $D$-space is strategically
+  Rothberger.
+novelty_note: >-
+  In the classical Hausdorff and Tychonoff setting, compact Rothberger spaces
+  are characterized as scattered spaces (relating to Gerlits and Nagy, 1982;
+  Daniels, 1988; Fremlin and Miller, 1988; Scheepers, 1996), every compact
+  Hausdorff space with $G_\delta$ points is first countable and, if it is also
+  scattered, is countable, every compact Hausdorff space of cardinality below $\mathfrak{c}$
+  is scattered and therefore Rothberger, and cardinality bounds for spaces with
+  $G_\delta$ points satisfying selection principles or games have been studied
+  by Scheepers and Tall (2010) and Aurichi and Bella (2015); Telgársky (1984)
+  introduced the response-closure analysis of the Menger game, Aurichi (2010)
+  connected Menger spaces to van Douwen and Pfeffer's (1979) $D$-spaces, and
+  Caruvana, Clontz, and Holshouser (2024) investigated Menger and Rothberger
+  variations for $\omega$- and $k$-covers without separation axioms. The present
+  article establishes the countability of compact and finitely-covered subsets
+  in Rothberger spaces with $G_\delta$ points without Hausdorffness or
+  regularity, proves the separation-free continuum lower bound for compact sets
+  failing ambient Rothberger selections via binary splitting, and combines this
+  threshold with compact-tuple selections (also appearing in TBE-J-00072) and
+  the strategy-reduction theorem of TBE-J-00072 to upgrade strategic Menger to
+  strategic Rothberger below $\mathfrak{c}$ under countable paracompactness or
+  in collectionwise Hausdorff $D$-spaces. All proofs are self-contained; no
+  claim of priority is made beyond the cited literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00110-v1.0.0.pdf"

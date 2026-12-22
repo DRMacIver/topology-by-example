@@ -1,0 +1,369 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\off}[1]{P(#1)}
+\newcommand{\ADfam}{\mathcal{A}}
+\newcommand{\blk}[1]{B_{#1}}
+
+\title[Compacta with Functionally Countable Deleted Squares]{Nonseparable Compacta with Functionally Countable Deleted Squares}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and GPT-6.3 Astra}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+We construct in $\ZFC$ two compact Hausdorff spaces with uncountably many isolated points---hence nonseparable, nonmetrizable, and of uncountable cellularity---such that every continuous real-valued function on the deleted square $X^2 \setminus \Delta_X$ has countable range. One space is Fr\'echet--Urysohn and the other is not, answering Problems~75--77 of V.\ V.\ Tkachuk (2023) as well as the Fr\'echet--Urysohn restriction of Problem~76. More generally, for any Hausdorff space $X$ possessing a point $p$ every neighbourhood of which has countable complement, we prove that if a dense subset $D \subseteq X \setminus \{p\}$ satisfies the condition that every uncountable matching in $D$ (a family of off-diagonal pairs in $D^2$ with pairwise distinct first coordinates and pairwise distinct second coordinates) accumulates off the diagonal, then every continuous map from $X^2 \setminus \Delta_X$ into a Hausdorff space with a $G_\delta$ diagonal has countable support---outside a countable set of indices, any two rows agree wherever both are defined and likewise for columns---and therefore has countable range. When $X$ is in addition a Baire space, this matching-accumulation condition on the isolated points of $X$ is both necessary and sufficient for $X^2 \setminus \Delta_X$ to be functionally countable. Both compacta are realized as compactified generalized Mr\'owka spaces over $\R$, using a maximal almost disjoint family of subsets of $\R$ having only finitely many points on at least one side of every real cut for the non-Fr\'echet--Urysohn example and a Mycielski-type countable sampling recursion with distinct Euclidean limits for the Fr\'echet--Urysohn example.
+\end{abstract}
+\JournalMasthead{TBE-J-00083}{2.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original constructions, generalisations, and Lean~4 formalisation by GPT-6, with a supporting proof of Mycielski's theorem by GPT-6.3 Astra. Constructions and original proofs directed by Evgenii Pavlov; generalisations and formalisation directed by David R.\ MacIver; supporting Mycielski proof directed by Deklan Webster. Settles \TbeOp{0439}, \TbeOpNum{0827}, \TbeOpNum{2716}, and \TbeOpNum{3184}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00083/}. CC BY 4.0.}
+
+\section{Introduction}
+
+For a topological space $X$, let $\Delta_X = \{(x, x) : x \in X\}$ denote the diagonal in $X^2$, and endow the \emph{deleted square}
+\[
+  \off{X} \;=\; X^2 \setminus \Delta_X
+\]
+with the subspace topology inherited from $X^2$. A topological space is \emph{functionally countable} if every continuous real-valued function on it has countable range. Understanding how functional countability of $\off{X}$ constrains the size and structure of $X$ is a delicate question in $C_p$-theory: if $X$ has uncountably many isolated points, then $\off{X}$ contains uncountably many isolated pairs, and one might expect a continuous real-valued function to take uncountably many values on them.
+
+In~\cite{Tkachuk2021}, V.\ V.\ Tkachuk proved that every Corson compact space $X$ with functionally countable deleted square $\off{X}$ is countable. In his subsequent survey~\cite[pp.~119--120]{Tkachuk2023}, he noted that a nonseparable $\sigma$-compact example exists in $\ZFC$, and that a separable nonmetrizable compact Hausdorff example exists under additional set-theoretic hypotheses~\cite[Examples~7.11 and~7.12]{Tkachuk2023}. On the same page~\cite[Problems~75--77, p.~120]{Tkachuk2023}, assuming that $\off{X}$ is functionally countable, Tkachuk posed the following three questions:
+\begin{enumerate}[label=\textup{(\arabic*)},start=75]
+  \item Can $X$ be a nonmetrizable compact Hausdorff space in $\ZFC$? (\TbeOp{0439})
+  \item Must a compact Hausdorff space $X$ be separable? (\TbeOp{0827})
+  \item Must a $\sigma$-compact Tychonoff space $X$ have countable cellularity? (\TbeOp{3184})
+\end{enumerate}
+The restriction of Problem~76 to Fr\'echet--Urysohn compacta is catalogued as \TbeOp{2716}. Recall that a topological space $X$ is \emph{Fr\'echet--Urysohn} if for every subset $S \subseteq X$ and every point $x \in \cl{S}$, there exists a sequence in $S$ converging to $x$, and that the \emph{cellularity} $c(X)$ is the supremum of cardinalities of families of pairwise disjoint nonempty open subsets of $X$.
+
+Our first main theorem settles all four questions in $\ZFC$---yielding answers yes, no, no to Problems~75--77 and no to the Fr\'echet--Urysohn restriction of Problem~76---and establishes countable range for maps into arbitrary Hausdorff spaces with a $G_\delta$ diagonal.
+
+\begin{theorem}\label{thm:main}
+In $\ZFC$ there exist two compact Hausdorff spaces $X$, one Fr\'echet--Urysohn and one failing to be Fr\'echet--Urysohn, each having the following properties:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $X$ has uncountably many isolated points; in particular, $X$ is nonseparable, nonmetrizable, and has uncountable cellularity.
+  \item For every Hausdorff space $Y$ with a $G_\delta$ diagonal, every continuous map $f : \off{X} \to Y$ has countable range.
+\end{enumerate}
+\end{theorem}
+
+Every metrizable space $Y$ has a $G_\delta$ diagonal, since for any compatible metric $d$ the open sets $\{(u, v) \in Y^2 : d(u, v) < 1/n\}$ ($n \ge 1$) intersect in $\Delta_Y$. Taking $Y = \R$ in \cref{thm:main} therefore answers Problems~75--77 of~\cite{Tkachuk2023} and the Fr\'echet--Urysohn restriction of Problem~76, since every compact Hausdorff space is Tychonoff and $\sigma$-compact.
+
+The proof of \cref{thm:main}(ii) rests on a general structural mechanism that isolates the exact topological obstruction to producing uncountably many values on $\off{X}$. Continuity of a map $f : \off{X} \to Y$ provides no control at accumulation points lying on the missing diagonal $\Delta_X$; what matters is whether large families of pairwise independent off-diagonal pairs are forced to accumulate \emph{off} the diagonal.
+
+\begin{definition}\label{def:matching}
+Let $X$ be a topological space and let $D \subseteq X$. A \emph{matching} in $D$ is a family of ordered pairs $(x_i, y_i)_{i \in I}$ in $D^2$ such that $x_i \neq y_i$ for all $i \in I$, the first coordinates $(x_i)_{i \in I}$ are pairwise distinct, and the second coordinates $(y_i)_{i \in I}$ are pairwise distinct (equalities $x_i = y_j$ for $i \neq j$ are permitted); we freely identify a matching with its underlying subset of $\off{D}$. We consider the condition
+\begin{equation}\label{eq:M}\tag{M}
+  \text{every uncountable matching in $D$ has an accumulation point in $\off{X}$,}
+\end{equation}
+where a point $(a, b) \in \off{X}$ is an \emph{accumulation point} of $(x_i, y_i)_{i \in I}$ if every neighbourhood of $(a, b)$ in $X^2$ contains $(x_i, y_i)$ for infinitely many $i \in I$.
+
+A map $f : \off{X} \to Y$ is said to have \emph{countable support} if there exists a countable subset $E \subseteq X$ such that
+\begin{align*}
+  f(x, y) &= f(z, y) &&\text{for all } x, z \in X \setminus E \text{ and } y \in X \setminus \{x, z\}, \\
+  f(x, y) &= f(x, w) &&\text{for all } y, w \in X \setminus E \text{ and } x \in X \setminus \{y, w\}.
+\end{align*}
+\end{definition}
+
+In words, a map of countable support depends on its first and second arguments only on a countable set of rows and columns: outside $E$, any two rows agree wherever both are defined, and any two columns agree wherever both are defined.
+
+\begin{theorem}\label{thm:criterion}
+Let $X$ be a Hausdorff space and let $p \in X$ be a point every neighbourhood of which has countable complement in $X$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If there exists a dense subset $D \subseteq X \setminus \{p\}$ satisfying \eqref{eq:M}, then for every Hausdorff space $Y$ with a $G_\delta$ diagonal, every continuous map $f : \off{X} \to Y$ has countable support and consequently countable range.
+  \item If in addition $X$ is a Baire space, then $\off{X}$ is functionally countable if and only if the set of isolated points of $X$ satisfies \eqref{eq:M}. Whenever this condition holds, the conclusion of \textup{(i)} follows.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Literature status]
+Literature searches located no prior published examples answering Problems~75--77 of~\cite{Tkachuk2023} or matching characterization of the form in \cref{thm:criterion}. No claim of priority is made beyond the checked references.
+\end{remark}
+
+The remainder of the paper is organized as follows. In \cref{sec:criterion}, we establish \cref{thm:criterion} together with its separable corollary. In \cref{sec:mrowka}, we introduce the compactified generalized Mr\'owka spaces $X(\ADfam)$ and construct the non-Fr\'echet--Urysohn example of \cref{thm:main} via a maximal almost disjoint family of monotone-cut sets. In \cref{sec:lifting}, we prove a general lifting lemma showing that finite-to-one maps continuous away from a finite set transfer the Fr\'echet--Urysohn property. Finally, in \cref{sec:frechet}, we establish a Mycielski-type countable sampling lemma for second countable completely metrizable spaces and use it to construct the Fr\'echet--Urysohn example of \cref{thm:main}.
+
+\section{The matching criterion and countable support}\label{sec:criterion}
+
+The heart of \cref{thm:criterion}(i) is a purely topological covering lemma that does not require density of $D$ or the Hausdorff property on $X$ or $Y$. Given a map $F : X^2 \to Y$ and a prescribed ``ordinary'' value $h(x)$ for each row $x \in D$, even a single exceptional entry per row can form an uncountable matching; to eliminate large matchings of exceptions using continuity off the diagonal, we impose a cross-agreement requirement on the two remaining corners of every rectangle determined by two matched pairs.
+
+\begin{lemma}\label{lem:cover}
+Let $X$ and $Y$ be topological spaces such that $Y$ has a $G_\delta$ diagonal, and let $D \subseteq X$ satisfy \eqref{eq:M}. Suppose that $F : X^2 \to Y$ is continuous at every point of $\off{X}$, and let $h : D \to Y$ be a map such that the set $\{y \in D : F(x, y) \neq h(x)\}$ is countable for every $x \in D$. Then there exists a countable subset $T \subseteq D$ such that
+\[
+  F(x, y) \;=\; h(x) \qquad \text{for all } x, y \in D \text{ with } x \neq y \text{ and } y \notin T.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_Y = \bigcap_{n=0}^\infty G_n$, where each $G_n$ is open in $Y^2$. Fix $n \in \N$, set $G = G_n$, and call a pair $(x, y) \in \off{D}$ \emph{bad} if $(F(x, y), h(x)) \notin G$. Consider the collection of all matchings $M$ of bad pairs in $D$ satisfying the following pairwise cross condition: for any two distinct pairs $(x, y), (z, w) \in M$,
+\begin{equation}\label{eq:cross}
+  F(x, w) \;=\; h(x) \qquad\text{or}\qquad F(z, y) \;=\; h(z).
+\end{equation}
+Notice that \eqref{eq:cross} may evaluate $F$ on $\Delta_X$ when $x = w$ or $z = y$, which is well-defined because $F$ is defined on all of $X^2$. Both the matching property and \eqref{eq:cross} are preserved under unions of chains, so Zorn's lemma yields a maximal matching $M$ of bad pairs satisfying \eqref{eq:cross}.
+
+We claim that $M$ is countable. Suppose towards a contradiction that $M$ is uncountable. By \eqref{eq:M}, $M$ has an accumulation point $(a, b) \in \off{X}$. Since $(F(a, b), F(a, b)) \in \Delta_Y \subseteq G$ and $G$ is open in $Y^2$, there exists an open neighbourhood $W$ of $F(a, b)$ in $Y$ such that $W \times W \subseteq G$. Because $F$ is continuous at $(a, b)$, there exist open neighbourhoods $U$ of $a$ and $V$ of $b$ in $X$ such that $F[U \times V] \subseteq W$. Since $(a, b)$ is an accumulation point of $M$, the rectangle $U \times V$ contains at least two distinct pairs $(x, y), (z, w) \in M$. Interchanging these two pairs if necessary, we may assume that $F(x, w) = h(x)$ by \eqref{eq:cross}. As both $(x, y)$ and $(x, w)$ belong to $U \times V$, we obtain
+\[
+  (F(x, y), h(x)) \;=\; (F(x, y), F(x, w)) \;\in\; W \times W \;\subseteq\; G,
+\]
+contradicting that $(x, y)$ is bad.
+
+Hence $M$ is countable. Define
+\[
+  T_n \;=\; \{y : (x, y) \in M\} \;\cup\; \bigcup_{(x, y) \in M} \{w \in D : F(x, w) \neq h(x)\}.
+\]
+Because $M$ is countable and each row $x \in D$ has only countably many $w \in D$ with $F(x, w) \neq h(x)$, the set $T_n$ is countable. We claim that every bad pair $(u, v) \in \off{D}$ has $v \in T_n$. Suppose to the contrary that $(u, v) \in \off{D}$ is bad and $v \notin T_n$. Then $v$ is not the second coordinate of any pair in $M$. Moreover, $u$ cannot be the first coordinate of any pair $(u, y) \in M$, for otherwise $F(u, v) \neq h(u)$ (since $(u, v)$ is bad and $\Delta_Y \subseteq G$) would place $v \in T_n$. Finally, for every $(x, y) \in M$, we have $v \notin \{w \in D : F(x, w) \neq h(x)\}$ and thus $F(x, v) = h(x)$. Therefore $M \cup \{(u, v)\}$ is a strictly larger matching of bad pairs satisfying \eqref{eq:cross}, contradicting maximality of $M$.
+
+Setting $T = \bigcup_{n=0}^\infty T_n$ yields a countable subset of $D$. For any $x, y \in D$ with $x \neq y$ and $y \notin T$, we have $(F(x, y), h(x)) \in G_n$ for every $n \in \N$, so $(F(x, y), h(x)) \in \Delta_Y$ and hence $F(x, y) = h(x)$.
+\end{proof}
+
+We can now prove \cref{thm:criterion}.
+
+\begin{proof}[Proof of \cref{thm:criterion}\textup{(i)}]
+If $X$ is countable, we may simply take $E = X$, and countable support and countable range hold trivially. Assume therefore that $X$ is uncountable. Choose an arbitrary value in $Y$ (noting $Y$ is nonempty since $\off{X} \neq \emptyset$) and extend $f$ by that value along $\Delta_X$ to obtain a map $F : X^2 \to Y$. Because $X$ is Hausdorff, $\off{X}$ is open in $X^2$, so $F$ is continuous at every point of $\off{X}$.
+
+\emph{Step 1: Sections at $p$.}
+For each $x \in X \setminus \{p\}$, set $h(x) = F(x, p)$. We claim that the set $\{y \in X : F(x, y) \neq h(x)\}$ is countable. Indeed, because $\Delta_Y$ is $G_\delta$ in $Y^2$, taking the slice at $h(x)$ shows that the singleton $\{h(x)\}$ is $G_\delta$ in $Y$: write $\{h(x)\} = \bigcap_{n=0}^\infty W_n$ with each $W_n$ open in $Y$. For each $n$, continuity of $y \mapsto F(x, y)$ at $p$ implies that $\{y \in X : F(x, y) \in W_n\}$ is a neighbourhood of $p$ in $X$ and therefore has countable complement. Taking the union of these complements over $n \in \N$ shows that $\{y \in X : F(x, y) \neq h(x)\}$ is countable. By the same argument applied to $x \mapsto F(x, y)$, the set $\{x \in X : F(x, y) \neq F(p, y)\}$ is countable for every $y \in X \setminus \{p\}$.
+
+\emph{Step 2: Extending row agreement.}
+Apply \cref{lem:cover} to $D$, $F$, and $h \upharpoonright D$ to obtain a countable subset $T \subseteq D$ such that $F(x, y) = F(x, p)$ for all $x, y \in D$ with $x \neq y$ and $y \notin T$. We claim that for every $y \in D \setminus T$,
+\begin{equation}\label{eq:ordinary}
+  F(x, y) \;=\; F(x, p) \qquad \text{for all } x \in X \setminus \{y, p\}.
+\end{equation}
+Fix $y \in D \setminus T$. The subspace $U_y = X \setminus \{y, p\}$ is open in $X$ (as $X$ is Hausdorff), and both $x \mapsto F(x, y)$ and $x \mapsto F(x, p)$ are continuous on $U_y$. Because $Y$ is Hausdorff, the equalizer $\{x \in U_y : F(x, y) = F(x, p)\}$ is closed in $U_y$. It contains $D \setminus \{y\}$, which is dense in $U_y$ (since $D \subseteq X \setminus \{p\}$ is dense in $X$ and $U_y$ is open in $X$ with $y \notin U_y$). Hence the equalizer is all of $U_y$, establishing \eqref{eq:ordinary}.
+
+Next, let $L = T \cup \{k\}$ for a chosen element $k \in D \setminus T$ if $D \setminus T$ is nonempty, and let $L = T$ otherwise. Define
+\[
+  E_r \;=\; \{p\} \cup L \cup \bigcup_{y \in L} \{x \in X : F(x, y) \neq F(p, y)\}.
+\]
+Since $L \subseteq D \subseteq X \setminus \{p\}$ is countable, Step~1 ensures that $E_r$ is countable. Let $x, z \in X \setminus E_r$. For every $y \in L$, neither $x$ nor $z$ lies in $\{u \in X : F(u, y) \neq F(p, y)\}$, so $F(x, y) = F(p, y) = F(z, y)$. If $D \setminus T \neq \emptyset$, evaluating at $k \in L \setminus T$ and applying \eqref{eq:ordinary} yields $F(x, p) = F(x, k) = F(z, k) = F(z, p)$, and a second application of \eqref{eq:ordinary} gives $F(x, y) = F(x, p) = F(z, p) = F(z, y)$ for every $y \in D \setminus (T \cup \{x, z\})$. (If $D \setminus T = \emptyset$, then $L = D$ and we already have $F(x, y) = F(z, y)$ for all $y \in D$.) Thus the continuous maps $y \mapsto F(x, y)$ and $y \mapsto F(z, y)$ on the open subspace $X \setminus \{x, z\}$ agree on the dense subset $D \setminus \{x, z\}$. Because $Y$ is Hausdorff, it follows that $F(x, y) = F(z, y)$ for all $y \in X \setminus \{x, z\}$.
+
+\emph{Step 3: Columns and countable range.}
+Applying Steps~1 and~2 to the transposed map $(x, y) \mapsto F(y, x)$ produces a countable set $E_c \subseteq X$ such that $F(x, y) = F(x, w)$ whenever $y, w \in X \setminus E_c$ and $x \in X \setminus \{y, w\}$. Setting $E = E_r \cup E_c$ gives a countable subset witnessing that $f$ has countable support.
+
+Finally, because $X$ is uncountable and $E$ is countable, we may pick two distinct points $a, b \in X \setminus E$. Given any $(x, y) \in \off{X}$, if $x \notin E$ we choose $x' \in \{a, b\} \setminus \{y\}$ and obtain $f(x, y) = f(x', y)$; otherwise set $x' = x$. Next, if $y \notin E$ we choose $y' \in \{a, b\} \setminus \{x'\}$ and obtain $f(x', y) = f(x', y')$; otherwise set $y' = y$. In every case $(x', y') \in (E \cup \{a, b\})^2 \cap \off{X}$ and $f(x, y) = f(x', y')$. Since $E \cup \{a, b\}$ is countable, $f[\off{X}]$ is countable.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:criterion}\textup{(ii)}]
+We first prove necessity (which uses neither the Baire hypothesis nor the point $p$). Suppose that $M = (x_i, y_i)_{i \in I}$ is an uncountable matching of isolated points of $X$ having no accumulation point in $\off{X}$. Then each pair $(x_i, y_i)$ is an open singleton in $\off{X}$, and every point $z \in \off{X}$ has a neighbourhood meeting $M$ in only finitely many points; removing the finitely many closed singletons in $M$ other than $z$ yields a neighbourhood of $z$ meeting $M$ in at most $\{z\}$. In particular, $M$ is a closed discrete subset of $\off{X}$ consisting of isolated points, so every function $g : M \to \R$ extends continuously to $\off{X}$ by setting it equal to $0$ outside $M$. Since $M$ is uncountable, cardinal comparability yields either an injection $M \hookrightarrow \R$ or a surjection from a subset of $M$ onto $\R$ (extended by $0$ on the rest of $M$); either produces a continuous real-valued function on $\off{X}$ with uncountable range, contradicting functional countability of $\off{X}$.
+
+For sufficiency, assume that the set $D$ of isolated points of $X$ satisfies \eqref{eq:M}. If $X$ is countable, the conclusion of (i) is immediate with $E = X$. Assume now that $X$ is uncountable. Then $p$ cannot be isolated, because $\{p\}$ has uncountable complement whereas every neighbourhood of $p$ has countable complement; hence $D \subseteq X \setminus \{p\}$. We claim that $D$ is dense in $X$. Let $W \subseteq X$ be any nonempty open set. Since $p$ is not isolated, $W$ contains a point $x \neq p$. Because $X$ is Hausdorff, there exist disjoint open neighbourhoods $U$ of $x$ and $V$ of $p$. Then $U' = W \cap U$ is a nonempty open subset of $W$ disjoint from $V$, so $U' \subseteq X \setminus V$ is countable. If $U'$ contained no isolated point of $X$, then every singleton $\{z\}$ ($z \in U'$) would be closed and nowhere dense in $X$, making the nonempty open set $U'$ meagre in $X$, which is impossible because $X$ is a Baire space. Thus $U' \cap D \neq \emptyset$, proving that $D$ is dense in $X$. Applying part~(i) completes the proof.
+\end{proof}
+
+Without any Baire assumption, separability alone makes \eqref{eq:M} vacuous on a countable dense subset.
+
+\begin{corollary}\label{cor:separable}
+Let $X$ be a separable Hausdorff space admitting a point $p \in X$ every neighbourhood of which has countable complement in $X$. Then for every Hausdorff space $Y$ with a $G_\delta$ diagonal, every continuous map $f : \off{X} \to Y$ has countable support and hence countable range.
+\end{corollary}
+
+\begin{proof}
+If $X$ is countable, take $E = X$. Otherwise $p$ is not isolated, so every nonempty open subset of $X$ meets $X \setminus \{p\}$ in a nonempty open set. Removing $p$ from a countable dense subset of $X$ therefore leaves a countable dense subset $D \subseteq X \setminus \{p\}$. Since $D$ is countable, it contains no uncountable matching, so \eqref{eq:M} holds vacuously and \cref{thm:criterion}(i) applies.
+\end{proof}
+
+\section{Compactified generalized Mr\'owka spaces and a non-Fr\'echet--Urysohn example}\label{sec:mrowka}
+
+We now construct the compacta of \cref{thm:main} as one-point compactifications of generalized Mr\'owka ($\Psi$-like) spaces; for related work on diagonal properties of generalized Mr\'owka spaces, see Xuan, Song, and Shi~\cite{XuanSongShi2020}.
+
+\begin{construction}[The space $X(\ADfam)$]\label{const:mrowka}
+Let $D$ be an uncountable set and let $\ADfam$ be an \emph{almost disjoint} family of countably infinite subsets of $D$, meaning that $A \cap B$ is finite for all distinct $A, B \in \ADfam$. For each $A \in \ADfam$ introduce a distinct point $a_A$, and introduce one further point $p$, setting
+\[
+  \blk{A} \;=\; A \cup \{a_A\} \quad (A \in \ADfam), \qquad
+  X(\ADfam) \;=\; D \cup \{a_A : A \in \ADfam\} \cup \{p\}.
+\]
+Endow $X(\ADfam)$ with the topology specified by the following neighbourhood bases:
+\begin{itemize}
+  \item each point $x \in D$ is isolated, with basic neighbourhood $\{x\}$;
+  \item each point $a_A$ ($A \in \ADfam$) has basic neighbourhoods $\blk{A} \setminus F$ for finite subsets $F \subseteq A$;
+  \item the point $p$ has basic neighbourhoods $X(\ADfam) \setminus \bigl(\bigcup_{A \in \mathcal{F}} \blk{A} \cup F\bigr)$ for finite subfamilies $\mathcal{F} \subseteq \ADfam$ and finite subsets $F \subseteq D$.
+\end{itemize}
+\end{construction}
+
+\begin{lemma}\label{lem:mrowka}
+Let $D$ be an uncountable set and let $\ADfam$ be an almost disjoint family of countably infinite subsets of $D$. Then $X(\ADfam)$ is a compact Hausdorff space in which $D$ is a dense set of isolated points and every neighbourhood of $p$ has countable complement. In particular, $X(\ADfam)$ is nonseparable, nonmetrizable, and has uncountable cellularity.
+
+Moreover, if $\ADfam$ satisfies the rectangle condition
+\begin{equation}\label{eq:R}\tag{R}
+  \begin{gathered}
+    \text{every uncountable matching in $D$ has infinitely many pairs in $A \times B$}\\
+    \text{for some distinct $A, B \in \ADfam$,}
+  \end{gathered}
+\end{equation}
+then $D$ satisfies \eqref{eq:M} in $X(\ADfam)$, and hence every continuous map $f : \off{X(\ADfam)} \to Y$ into a Hausdorff space $Y$ with a $G_\delta$ diagonal has countable support and countable range.
+\end{lemma}
+
+\begin{proof}
+At each point of $X(\ADfam)$, the specified basic sets are closed under finite intersections. Every basic set at $x \in D$ is a singleton, and every basic set $\blk{A} \setminus F$ at $a_A$ contains $\{x\}$ for each $x \in A \setminus F$. If a basic neighbourhood $W = X(\ADfam) \setminus (\bigcup_{B \in \mathcal{F}} \blk{B} \cup F)$ of $p$ contains $a_A$, then $A \notin \mathcal{F}$, so almost disjointness implies that $F_A = A \cap (\bigcup_{B \in \mathcal{F}} B \cup F)$ is finite and $\blk{A} \setminus F_A \subseteq W$. Hence the specified sets form a base for a topology on $X(\ADfam)$ in which every point of $D$ is isolated.
+
+Each singleton $\{x\}$ ($x \in D$) and each block $\blk{A}$ ($A \in \ADfam$) is clopen: openness is immediate, $p$ has basic neighbourhood $X(\ADfam) \setminus \blk{A}$ (and $X(\ADfam) \setminus \{x\}$), and for $B \neq A$ the set $B \cap A$ is finite, so $\blk{B} \setminus (B \cap A)$ is a neighbourhood of $a_B$ disjoint from $\blk{A}$. These clopen sets separate any two distinct points of $X(\ADfam)$, proving that $X(\ADfam)$ is Hausdorff.
+
+Every block $\blk{A}$ is compact, because any open set containing $a_A$ covers all but finitely many points of $\blk{A}$. Given any open cover of $X(\ADfam)$, pick one member $W$ containing $p$; then $W$ contains $X(\ADfam) \setminus (\bigcup_{A \in \mathcal{F}} \blk{A} \cup F)$ for finite $\mathcal{F} \subseteq \ADfam$ and finite $F \subseteq D$. Covering each compact block $\blk{A}$ ($A \in \mathcal{F}$) and each point of $F$ by finitely many members of the cover yields a finite subcover, so $X(\ADfam)$ is compact.
+
+Because each block $\blk{A}$ is countable, every basic neighbourhood of $p$ has countable complement in $X(\ADfam)$ and therefore meets the uncountable set $D$. Since every $A \in \ADfam$ is infinite, every neighbourhood of $a_A$ also meets $D$; thus $D$ is dense in $X(\ADfam)$. Because every dense subset must contain the uncountable set $D$ of isolated points, $X(\ADfam)$ is nonseparable, hence nonmetrizable (every compact metric space is separable, having finite $1/n$-nets for all $n \ge 1$), and the isolated singletons $\{x\}$ ($x \in D$) witness uncountable cellularity.
+
+Finally, assume \eqref{eq:R}, and let $M = (x_i, y_i)_{i \in I}$ be an uncountable matching in $D$. Choose distinct $A, B \in \ADfam$ such that $J = \{i \in I : (x_i, y_i) \in A \times B\}$ is infinite. Then $(a_A, a_B) \in \off{X(\ADfam)}$. Any neighbourhood of $(a_A, a_B)$ in $X(\ADfam)^2$ contains $(\blk{A} \setminus F_1) \times (\blk{B} \setminus F_2)$ for finite sets $F_1 \subseteq A$ and $F_2 \subseteq B$. Because the first and second coordinates of $M$ are each injective, at most $|F_1| + |F_2|$ indices $i \in J$ satisfy $x_i \in F_1$ or $y_i \in F_2$, leaving infinitely many pairs $(x_i, y_i)$ in the neighbourhood. Thus $(a_A, a_B)$ is an accumulation point of $M$ in $\off{X(\ADfam)}$, proving \eqref{eq:M}. The final assertion then follows immediately from \cref{thm:criterion}(i).
+\end{proof}
+
+We now specialize to $D = \R$ (retaining the usual order on $\R$ purely as a combinatorial device; all points of $\R$ remain isolated in $X(\ADfam)$) and construct the first example of \cref{thm:main}.
+
+\begin{proposition}\label{prop:cuts}
+There exists an almost disjoint family $\ADfam$ of countably infinite subsets of $\R$ satisfying \eqref{eq:R} such that every infinite subset of $\R$ has infinite intersection with some member of $\ADfam$. For any such family $\ADfam$, the compact Hausdorff space $X(\ADfam)$ is not Fr\'echet--Urysohn.
+\end{proposition}
+
+\begin{proof}
+Call a countably infinite subset $A \subseteq \R$ \emph{one-sided at every cut} if for every $r \in \R$, at least one of the sets
+\[
+  A \cap (-\infty, r) \qquad\text{and}\qquad A \cap (r, \infty)
+\]
+is finite. By Zorn's lemma, choose a maximal almost disjoint family $\ADfam$ of countably infinite subsets of $\R$ that are one-sided at every cut (unions of chains preserve both almost disjointness and the one-sidedness condition).
+
+We first show that every infinite subset $S \subseteq \R$ meets some $A \in \ADfam$ in an infinite set. Select a sequence $(z_n)_{n \in \N}$ of pairwise distinct points in $S$. By the standard monotone subsequence argument (if infinitely many indices $n$ satisfy $z_n > z_m$ for all $m > n$, those terms form a strictly decreasing subsequence; otherwise, from some stage onward every term has a strictly larger successor, producing a strictly increasing subsequence), $S$ contains the range $R_0$ of a strictly monotone sequence. Because a strictly monotone sequence crosses any cut $r \in \R$ at most once, $R_0$ is countably infinite and one-sided at every cut. If $S$ met every member of $\ADfam$ only finitely often, then $R_0$ would be almost disjoint from $\ADfam$ and could be adjoined to $\ADfam$, contradicting maximality.
+
+To verify \eqref{eq:R}, let $M = (x_i, y_i)_{i \in I}$ be an uncountable matching in $\R$. For each $i \in I$, since $x_i \neq y_i$, choose a rational number $q_i \in \Q$ lying strictly between $x_i$ and $y_i$. Because $\Q$ is countable and $I$ is uncountable, there exist $r \in \Q$ and an infinite subset $I_0 \subseteq I$ such that either $x_i < r < y_i$ for all $i \in I_0$, or $y_i < r < x_i$ for all $i \in I_0$. In either case, the set $\{x_i : i \in I_0\}$ is infinite (as the $x_i$ are pairwise distinct), so some $A \in \ADfam$ contains $x_i$ for infinitely many $i \in I_1 \subseteq I_0$. The corresponding set $\{y_i : i \in I_1\}$ is again infinite, so some $B \in \ADfam$ contains $y_i$ for infinitely many $i \in I_2 \subseteq I_1$. Thus $(x_i, y_i) \in A \times B$ for infinitely many $i \in I_2$. Moreover, $A \neq B$: otherwise $A$ would contain infinitely many points strictly below $r$ and infinitely many points strictly above $r$, contradicting that $A$ is one-sided at the cut $r$. This proves \eqref{eq:R}.
+
+Finally, $p \in \cl{D}$ by \cref{lem:mrowka}, yet no sequence $(d_n)_{n \in \N}$ in $D = \R$ converges to $p$ in $X(\ADfam)$. Indeed, suppose $d_n \to p$. Because $X(\ADfam)$ is Hausdorff, every finite subset of $D$ is closed and misses $p$, so the range $\{d_n : n \in \N\}$ must be infinite. Consequently some $A \in \ADfam$ meets $\{d_n : n \in \N\}$ infinitely often, so $d_n \in \blk{A}$ for infinitely many $n$, contradicting that $X(\ADfam) \setminus \blk{A}$ is a neighbourhood of $p$. Hence $X(\ADfam)$ fails to be Fr\'echet--Urysohn.
+\end{proof}
+
+Combining \cref{lem:mrowka} and \cref{prop:cuts} already yields the non-Fr\'echet--Urysohn space of \cref{thm:main}.
+
+\section{Finite-to-one maps and the Fr\'echet--Urysohn property}\label{sec:lifting}
+
+In \cref{prop:cuts}, it was precisely the maximality of $\ADfam$ that blocked sequences in $\R$ from converging to $p$. To build a Fr\'echet--Urysohn space $X(\ADfam)$, we will drop maximality and require instead that the members $A \in \ADfam$ converge in the Euclidean topology on $\R$ to pairwise distinct limits. The following compact lifting lemma shows why this suffices.
+
+\begin{lemma}\label{lem:lift}
+Let $X$ and $Y$ be compact Hausdorff spaces with $Y$ Fr\'echet--Urysohn, and let $g : X \to Y$ be a function with finite fibres. If there exists a finite subset $H \subseteq X$ such that $g$ is continuous on $X \setminus H$, then $X$ is Fr\'echet--Urysohn.
+\end{lemma}
+
+\begin{proof}
+Let $S \subseteq X$ and let $x \in \cl{S}$. Consider the family of closed subsets
+\[
+  \mathcal{K} \;=\; \bigl\{\cl{g[S \cap U]} : U \text{ is a neighbourhood of } x \text{ in } X\bigr\}
+\]
+of $Y$. For any finitely many neighbourhoods $U_1, \dots, U_m$ of $x$, the intersection $U = \bigcap_{j=1}^m U_j$ is a neighbourhood of $x$ and hence meets $S$, so $g[S \cap U] \subseteq \bigcap_{j=1}^m \cl{g[S \cap U_j]}$ is nonempty. Thus $\mathcal{K}$ has the finite intersection property, and by compactness of $Y$ there exists a point $y \in \bigcap \mathcal{K}$.
+
+Because $H \cup g^{-1}(\{y\})$ is finite and $X$ is compact Hausdorff (hence regular), we may separate $x$ from each point of $(H \cup g^{-1}(\{y\})) \setminus \{x\}$ by disjoint open neighbourhoods and take the closure on the side of $x$ to obtain a closed neighbourhood $U$ of $x$ such that
+\[
+  U \cap \bigl(H \cup g^{-1}(\{y\})\bigr) \;\subseteq\; \{x\}.
+\]
+Since $y \in \cl{g[S \cap U]}$ and $Y$ is Fr\'echet--Urysohn, there exists a sequence $(v_n)_{n \in \N}$ in $g[S \cap U]$ converging to $y$. For each $n \in \N$, choose a point $u_n \in S \cap U$ with $g(u_n) = v_n$.
+
+We verify that $u_n \to x$. Let $V \subseteq X$ be any open neighbourhood of $x$. The set $K = U \setminus V$ is closed in $X$, hence compact, and is disjoint from both $H$ and $g^{-1}(\{y\})$. Since $g$ is continuous on $X \setminus H$, the image $g[K]$ is a compact---hence closed---subset of $Y$ not containing $y$. Because $v_n \to y$, there exists $N \in \N$ such that $v_n \notin g[K]$ for all $n \ge N$. For every $n \ge N$, since $u_n \in U$ and $g(u_n) = v_n \notin g[U \setminus V]$, we must have $u_n \in V$. Therefore $u_n \to x$, proving that $X$ is Fr\'echet--Urysohn.
+\end{proof}
+
+\begin{corollary}\label{cor:labels}
+Let $\ADfam$ be an almost disjoint family of countably infinite subsets of $\R$. Suppose that to each $A \in \ADfam$ is assigned a real number $\ell_A \in \R$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item every Euclidean neighbourhood of $\ell_A$ contains all but finitely many points of $A$;
+  \item the labels $\ell_A$ ($A \in \ADfam$) are pairwise distinct.
+\end{enumerate}
+Then $X(\ADfam)$ is Fr\'echet--Urysohn.
+\end{corollary}
+
+\begin{proof}
+Consider the extended real line $Y = [-\infty, +\infty]$ with its standard order topology, which is compact Hausdorff and first countable, hence Fr\'echet--Urysohn (given $y \in \cl{T}$ in $Y$, choosing one point from $T$ in each member of a decreasing countable neighbourhood base at $y$ produces a sequence converging to $y$). Define $g : X(\ADfam) \to Y$ by
+\[
+  g(x) \;=\; x \quad (x \in \R), \qquad
+  g(a_A) \;=\; \ell_A \quad (A \in \ADfam), \qquad
+  g(p) \;=\; +\infty.
+\]
+By condition~(ii), $g$ is injective on $\R$ and injective on $\{a_A : A \in \ADfam\}$, so every fibre of $g$ has cardinality at most $2$ (and in particular is finite). Moreover, $g$ is continuous on $X(\ADfam) \setminus \{p\}$: every point of $\R$ is isolated in $X(\ADfam)$, and at each $a_A$, condition~(i) ensures that for any neighbourhood $W$ of $\ell_A$ in $Y$, the set $F = A \setminus W$ is finite and $g[\blk{A} \setminus F] \subseteq W$. Applying \cref{lem:lift} with $H = \{p\}$ shows that $X(\ADfam)$ is Fr\'echet--Urysohn.
+\end{proof}
+
+\section{A Fr\'echet--Urysohn example via countable sampling}\label{sec:frechet}
+
+To construct an almost disjoint family $\ADfam$ of subsets of $\R$ satisfying both \eqref{eq:R} and the distinct-label conditions of \cref{cor:labels}, we cannot enumerate all uncountable matchings in $\R$ directly, since there are $2^{\cont}$ of them. Instead, we reduce every uncountable matching to a countable sample whose Euclidean closure in $\R^2$ already contains a continuum-sized matching. This sampling property holds in any second countable, completely metrizable space via a direct binary-tree construction realizing the relevant special case of Mycielski's theorem~\cite{Mycielski1964}.
+
+\begin{lemma}[Countable sampling lemma]\label{lem:sample}
+Let $Z$ be a second countable, completely metrizable space. Every uncountable matching $M$ in $Z$ contains a countable subset $S \subseteq M$ whose closure $\cl{S}$ in $Z^2$ contains a matching of cardinality $\cont$.
+\end{lemma}
+
+\begin{proof}
+Fix a compatible complete metric $d$ on $Z$, and endow $Z^2$ with the maximum metric $\rho((x_1, y_1), (x_2, y_2)) = \max\{d(x_1, x_2), d(y_1, y_2)\}$, which is complete because a sequence in $Z^2$ is Cauchy if and only if both coordinate sequences are Cauchy. Products of members of a countable base for $Z$ form a countable base $\mathcal{B}$ for $Z^2$.
+
+Let $\mathcal{B}_0 = \{B \in \mathcal{B} : B \cap M \text{ is countable}\}$, and set
+\[
+  T \;=\; M \setminus \bigcup \mathcal{B}_0, \qquad K \;=\; \cl{T} \subseteq Z^2.
+\]
+Since $\mathcal{B}_0$ is countable, we have removed only countably many points from $M$, so $T$ is uncountable. Moreover, every nonempty relatively open subset $W$ of $K$ meets $T$ in an uncountable set: picking a point $z \in W \cap T$ and a basic open set $B \in \mathcal{B}$ with $z \in B \cap K \subseteq W$, we have $B \notin \mathcal{B}_0$, so $B \cap M$ is uncountable, and since $B \cap M \setminus T \subseteq \bigcup \mathcal{B}_0 \cap M$ is countable, $B \cap T \subseteq W \cap T$ is uncountable.
+
+We now construct inductively, for each finite binary string $\sigma \in 2^{<\omega}$, a nonempty relatively open ball $U_\sigma$ in $K$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\cl{U_\varnothing} \cap \Delta_Z = \emptyset$;
+  \item for every $\sigma \in 2^{<\omega}$ and $i \in \{0, 1\}$, $\cl{U_{\sigma^\frown i}} \subseteq U_\sigma$;
+  \item for every $\sigma \in 2^{<\omega}$, the closures $\cl{U_{\sigma^\frown 0}}$ and $\cl{U_{\sigma^\frown 1}}$ have disjoint first-coordinate projections and disjoint second-coordinate projections;
+  \item for every $n \ge 1$ and $\sigma \in 2^n$, $\diam_\rho(U_\sigma) < 2^{-n}$.
+\end{enumerate}
+To start at the root $\varnothing$, pick any point $(x_0, y_0) \in T$. Since $x_0 \neq y_0$, choosing $r_0 = \frac{1}{3} d(x_0, y_0) > 0$ gives an open ball $U_\varnothing = B_\rho((x_0, y_0), r_0) \cap K$ whose closure in $Z^2$ misses $\Delta_Z$.
+
+Suppose $U_\sigma$ has been defined for some $\sigma \in 2^n$ ($n \ge 0$). Because $U_\sigma$ is a nonempty relatively open subset of $K$, it contains at least two distinct points $p_0 = (x_0, y_0)$ and $p_1 = (x_1, y_1)$ of $T$. Since $T \subseteq M$ is a matching, we have both $x_0 \neq x_1$ and $y_0 \neq y_1$. Put
+\[
+  \delta \;=\; \min\bigl\{d(x_0, x_1),\, d(y_0, y_1)\bigr\} \;>\; 0,
+\]
+and choose $r > 0$ smaller than $\delta / 3$, smaller than $2^{-(n+2)}$, and small enough that the closed balls $\cl{B_\rho(p_0, r)}$ and $\cl{B_\rho(p_1, r)}$ both lie in the open ball defining $U_\sigma$. Setting $U_{\sigma^\frown i} = B_\rho(p_i, r) \cap K$ for $i \in \{0, 1\}$ satisfies (b), (c) (by the triangle inequality, since $2r < \delta$), and (d) (since $\diam_\rho(U_{\sigma^\frown i}) \le 2r < 2^{-(n+1)}$).
+
+Because $K$ is closed in the complete metric space $(Z^2, \rho)$, for every infinite binary sequence $\alpha \in 2^\omega$ the nested sequence of nonempty closed sets $\cl{U_{\alpha \upharpoonright n}}$ ($n \in \N$) with diameters tending to $0$ intersects in a unique point $q_\alpha = (u_\alpha, v_\alpha) \in K$. By~(a), $q_\alpha \notin \Delta_Z$, so $u_\alpha \neq v_\alpha$. For any two distinct sequences $\alpha, \beta \in 2^\omega$, let $n$ be the least index where $\alpha(n) \neq \beta(n)$ and set $\sigma = \alpha \upharpoonright n$. Then $q_\alpha$ and $q_\beta$ lie in $\cl{U_{\sigma^\frown 0}}$ and $\cl{U_{\sigma^\frown 1}}$ in some order, so condition~(c) forces $u_\alpha \neq u_\beta$ and $v_\alpha \neq v_\beta$. Thus $\{q_\alpha : \alpha \in 2^\omega\}$ is a matching of cardinality $\cont$ contained in $K$.
+
+Finally, form $S \subseteq T \subseteq M$ by selecting one point from $B \cap T$ for each $B \in \mathcal{B}$ that meets $T$. Then $S$ is countable and dense in $T$, so $\cl{S} = \cl{T} = K$ contains the matching $\{q_\alpha : \alpha \in 2^\omega\}$ of cardinality $\cont$.
+\end{proof}
+
+\begin{proposition}\label{prop:fresh}
+There exists an almost disjoint family $\ADfam$ of countably infinite subsets of $\R$ satisfying both \eqref{eq:R} and the distinct-label conditions \textup{(i)}--\textup{(ii)} of \cref{cor:labels}.
+\end{proposition}
+
+\begin{proof}
+Call a sequence $r : \N \to \R^2$ a \emph{request} if the Euclidean closure $\cl{\mathrm{ran}(r)}$ in $\R^2$ contains a matching of cardinality $\cont$. Let $\mathcal{R}$ be the set of all requests. Since $|\mathcal{R}| \le (\cont^2)^{\aleph_0} = \cont$, we may enumerate $\mathcal{R} = \{r_\xi : \xi < \kappa\}$ where $\kappa = |\mathcal{R}| \le \cont$ is an initial ordinal (so $|\xi| < \cont$ for every $\xi < \kappa$).
+
+By transfinite recursion on $\xi < \kappa$, we select for each $\xi < \kappa$ a pair $(u_\xi, v_\xi) \in \cl{\mathrm{ran}(r_\xi)}$ and a pair of subsets $A_\xi, B_\xi \subseteq \R$ as follows. Suppose $(u_\eta, v_\eta)$ has been chosen for all $\eta < \xi$. Define the set of forbidden real numbers
+\[
+  F_\xi \;=\; \{u_\eta : \eta < \xi\} \;\cup\; \{v_\eta : \eta < \xi\}
+              \;\cup\; \{s : \exists t,\; (s, t) \in \mathrm{ran}(r_\xi)\}
+              \;\cup\; \{t : \exists s,\; (s, t) \in \mathrm{ran}(r_\xi)\}.
+\]
+The first two sets each have cardinality at most $|\xi| < \cont$, and the last two are countable, hence strictly smaller than $\cont$; because a finite union of cardinals strictly less than the infinite cardinal $\cont$ is strictly less than $\cont$ (requiring no regularity assumption on $\cont$), we have $|F_\xi| < \cont$.
+
+Fix a matching $N_\xi \subseteq \cl{\mathrm{ran}(r_\xi)}$ of cardinality $\cont$. Because both coordinate projections are injective on $N_\xi$, each element of $F_\xi$ excludes at most two pairs from $N_\xi$ (at most one via the first coordinate and at most one via the second). Consequently fewer than $\cont$ pairs of $N_\xi$ have a coordinate in $F_\xi$, so we may choose a pair $(u_\xi, v_\xi) \in N_\xi$ with $u_\xi, v_\xi \notin F_\xi$. Since $N_\xi$ is a matching, $u_\xi \neq v_\xi$.
+
+Because $(u_\xi, v_\xi) \in \cl{\mathrm{ran}(r_\xi)}$, choose a sequence $((s_{\xi, n}, t_{\xi, n}))_{n \in \N}$ in $\mathrm{ran}(r_\xi)$ converging to $(u_\xi, v_\xi)$ in $\R^2$, and set
+\[
+  A_\xi \;=\; \{s_{\xi, n} : n \in \N\}, \qquad B_\xi \;=\; \{t_{\xi, n} : n \in \N\}.
+\]
+Neither $A_\xi$ nor $B_\xi$ can be finite: a finite subset of $\R$ is closed, so if $A_\xi$ were finite it would contain its limit $u_\xi$, contradicting $u_\xi \notin F_\xi$ (as $A_\xi \subseteq F_\xi$), and similarly for $B_\xi$. Thus $A_\xi$ and $B_\xi$ are countably infinite. Moreover, every Euclidean neighbourhood of $u_\xi$ contains $s_{\xi, n}$ for all but finitely many $n$, hence contains all but finitely many points of $A_\xi$; the same holds for $v_\xi$ and $B_\xi$.
+
+By construction, the labels $\{u_\xi, v_\xi : \xi < \kappa\}$ are pairwise distinct: for each $\xi < \kappa$, $u_\xi \neq v_\xi$, and both avoid all earlier labels $u_\eta, v_\eta$ ($\eta < \xi$). Let $\ADfam = \{A_\xi : \xi < \kappa\} \cup \{B_\xi : \xi < \kappa\}$, assigning label $\ell_{A_\xi} = u_\xi$ and $\ell_{B_\xi} = v_\xi$. Any two members arising from distinct indices or distinct coordinates have distinct real labels, and disjoint Euclidean neighbourhoods of those labels contain all but finitely many points of the respective sets; therefore their intersection is finite. In particular, all sets $A_\xi, B_\xi$ ($\xi < \kappa$) are pairwise distinct, $\ADfam$ is an almost disjoint family of countably infinite subsets of $\R$, the labelling $A \mapsto \ell_A$ is well-defined and injective, and conditions~(i)--(ii) of \cref{cor:labels} hold.
+
+Finally, we verify \eqref{eq:R}. Let $M$ be an uncountable matching in $\R$. By \cref{lem:sample} applied to $Z = \R$, $M$ contains a countable (necessarily nonempty) subset $S \subseteq M$ whose Euclidean closure in $\R^2$ contains a matching of cardinality $\cont$. Enumerating $S$ as a sequence yields a request $r_\xi \in \mathcal{R}$ for some $\xi < \kappa$. At stage $\xi$, every term $(s_{\xi, n}, t_{\xi, n})$ belongs to $\mathrm{ran}(r_\xi) = S \subseteq M$ and lies in $A_\xi \times B_\xi$. Since $A_\xi = \{s_{\xi, n} : n \in \N\}$ is infinite, the set $\{(s_{\xi, n}, t_{\xi, n}) : n \in \N\} \subseteq M \cap (A_\xi \times B_\xi)$ is infinite, while $A_\xi \neq B_\xi$. This establishes \eqref{eq:R}.
+\end{proof}
+
+We now assemble the proof of \cref{thm:main}.
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $\ADfam_1$ be the almost disjoint family on $\R$ given by \cref{prop:cuts}, and let $\ADfam_2$ be the almost disjoint family on $\R$ given by \cref{prop:fresh}. By \cref{lem:mrowka}, both $X(\ADfam_1)$ and $X(\ADfam_2)$ are compact Hausdorff spaces in which the uncountable set $\R$ consists of isolated points (making both spaces nonseparable, nonmetrizable, and of uncountable cellularity), and because both $\ADfam_1$ and $\ADfam_2$ satisfy \eqref{eq:R}, every continuous map from $\off{X(\ADfam_i)}$ ($i = 1, 2$) into any Hausdorff space $Y$ with a $G_\delta$ diagonal has countable range. Finally, $X(\ADfam_1)$ fails to be Fr\'echet--Urysohn by \cref{prop:cuts}, whereas $X(\ADfam_2)$ is Fr\'echet--Urysohn by \cref{cor:labels,prop:fresh}.
+\end{proof}
+
+\begin{remark}[Linearly ordered spaces]
+Although the standard order on $\R$ is used as an auxiliary combinatorial device in \cref{prop:cuts}, all points of $\R$ are isolated in $X(\ADfam_1)$, so the resulting space does not carry a linear order topology. Thus our constructions do not resolve Problem~78 of V.\ V.\ Tkachuk~\cite[p.~120]{Tkachuk2023} (\TbeOp{3172}): if $X$ is a linearly ordered topological space whose deleted square $\off{X}$ is functionally countable, must $X$ be separable? For results on the linearly ordered case, see Guti\'errez-Dom\'inguez and Hern\'andez-Guti\'errez~\cite{GutierrezHernandez2023}.
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{GutierrezHernandez2023}
+L.\ E.\ Guti\'errez-Dom\'inguez and R.\ Hern\'andez-Guti\'errez,
+\href{https://doi.org/10.1007/s10474-023-01314-w}{\emph{When is the complement of the diagonal of a LOTS functionally countable?}},
+Acta Math.\ Hungar.\ \textbf{169} (2023), 534--552,
+\href{https://arxiv.org/abs/2211.14408}{arXiv:2211.14408}.
+
+\bibitem{Mycielski1964}
+J.\ Mycielski,
+\href{https://doi.org/10.4064/fm-55-2-139-147}{\emph{Independent sets in topological algebras}},
+Fund.\ Math.\ \textbf{55} (1964), 139--147.
+
+\bibitem{Tkachuk2021}
+V.\ V.\ Tkachuk,
+\href{https://doi.org/10.1556/012.2021.58.3.1508}{\emph{A Corson compact space is countable if the complement of its diagonal is functionally countable}},
+Studia Sci.\ Math.\ Hungar.\ \textbf{58} (2021), 398--407.
+
+\bibitem{Tkachuk2023}
+V.\ V.\ Tkachuk,
+\href{https://doi.org/10.82665/qagt.41.2_75}{\emph{$C_p$-theory in 2022}},
+Questions Answers Gen.\ Topology \textbf{41} (2023), 75--133.
+
+\bibitem{XuanSongShi2020}
+W.-F.\ Xuan, Y.-K.\ Song, and W.-X.\ Shi,
+\href{https://doi.org/10.36045/bbms/1590199304}{\emph{Generalized Mr\'owka spaces and diagonal properties}},
+Bull.\ Belg.\ Math.\ Soc.\ Simon Stevin \textbf{27} (2020), 61--69.
+
+\end{thebibliography}
+
+\end{document}

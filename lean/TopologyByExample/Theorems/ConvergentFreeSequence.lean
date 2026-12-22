@@ -5,9 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
 public import TopologyByExample.Theorems.Sapirovskii.Mapping
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Convergent free sequences of length `ω₁`

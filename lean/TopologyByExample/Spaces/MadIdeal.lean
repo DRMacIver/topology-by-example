@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.KCSquare
-public import Mathlib.Analysis.Real.Cardinality
 
 /-!
 # A hereditarily separable space with KC square and more than `2 ^ 𝔠` points

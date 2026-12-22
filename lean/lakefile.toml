@@ -32,6 +32,11 @@ name = "TopologyByExample"
 # so concurrent open-problem PRs never conflict on a shared import aggregator.
 globs = [
   "TopologyByExample",
+  "TopologyByExample.StudyCertificates",
+  "TopologyByExample.Theorems.+",
+  "TopologyByExample.Spaces.+",
+  "TopologyByExample.Operators.+",
+  "TopologyByExample.Axioms.+",
   "TopologyByExample.OpenProblems",
   "TopologyByExample.OpenProblems.+",
 ]
@@ -66,4 +71,12 @@ leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mat
 name = "TauCeti"
 srcDir = "HilbertSmith"
 globs = ["TauCeti.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+# The proof of Glasner's problem uses the upstream libraries' elaboration
+# settings and Lean's default linters. Only the theorem's dependencies are included.
+[[lean_lib]]
+name = "Glasner"
+srcDir = "Farhangi"
+globs = ["Glasner.+", "Katznelson.+", "NilBohr.+"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }

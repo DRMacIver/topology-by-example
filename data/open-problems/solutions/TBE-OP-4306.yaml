@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4306
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoHomogeneousProductObstruction.disproved
+points: 60
+notes: >-
+  Verifies the example in issue 46. Every nonempty product with two copies
+  of the line contains distinct points in a connected line. Their images
+  cannot have different discrete coordinates. This rules out 2-homogeneity
+  even when the other factor is allowed to be arbitrary and nonempty.

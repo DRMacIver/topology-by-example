@@ -6,23 +6,11 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Order.Filter.Cofinite
-public import Mathlib.Order.Filter.Ultrafilter.Basic
-public import Mathlib.Order.Ideal
-public import Mathlib.SetTheory.Cardinal.Cofinality.Club
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Cardinal.Regular
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.Instances.Real.Lemmas
-public import Mathlib.Topology.MetricSpace.PiNat
 public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.ClubGuessingStar
-public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Theorems.DiamondLadders
-public import TopologyByExample.Theorems.EventualBounds
-public import TopologyByExample.Theorems.SplittingNumber
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Combinatorial set theory foundation: cardinal characteristics and set-theoretic principles
@@ -145,8 +133,8 @@ def HasSFIP (F : Set (Set ℕ)) : Prop :=
 /-- Every member of a family with the SFIP is infinite. -/
 theorem HasSFIP.infinite {F : Set (Set ℕ)} (h : HasSFIP F) {x : Set ℕ} (hx : x ∈ F) :
     x.Infinite := by
-  have hG := h {x} (by simpa using hx)
-  simpa using hG
+  have hG := h {x} (by simpa only [Finset.coe_singleton, singleton_subset_iff] using hx)
+  simpa only [Finset.mem_singleton, iInter_iInter_eq_left] using hG
 
 /-- `S` is an infinite *pseudo-intersection* of `F` when `S` is infinite and `S ⊆* A` for every
 `A ∈ F`. -/
@@ -357,14 +345,14 @@ private lemma prefixCode_injective (f : ℕ → ℕ) : Function.Injective (prefi
   intro n m h
   have hl : prefixList f n = prefixList f m := Encodable.encode_injective h
   have hlen := congrArg List.length hl
-  simpa [prefixList] using hlen
+  simpa only [prefixList, List.length_map, List.length_range] using hlen
 
 private lemma prefixCode_eq_imp {f g : ℕ → ℕ} {k m : ℕ} (h : prefixCode f k = prefixCode g m) :
     k = m ∧ ∀ j < m, g j = f j := by
   have hl : prefixList f k = prefixList g m := Encodable.encode_injective h
   have hkm : k = m := by
     have hlen := congrArg List.length hl
-    simpa [prefixList] using hlen
+    simpa only [prefixList, List.length_map, List.length_range] using hlen
   refine ⟨hkm, fun j hj ↦ ?_⟩
   have hjk : j < k := lt_of_lt_of_eq hj hkm.symm
   have h2 : (prefixList f k)[j]? = (prefixList g m)[j]? := by rw [hl]
@@ -453,7 +441,7 @@ theorem pseudoIntersectionNumber_le_towerNumber :
   have hSFIP : HasSFIP (range T) := by
     intro G hG
     rcases G.eq_empty_or_nonempty with rfl | hne
-    · simpa using infinite_univ
+    · simpa only [Finset.notMem_empty, iInter_of_empty, iInter_univ] using infinite_univ
     have hex : ∀ x : G, ∃ i, T i = x.val := fun x ↦ hG x.property
     choose idx hidx using hex
     let S : Finset towerLength.ToType := G.attach.image idx
@@ -554,7 +542,7 @@ theorem towerNumber_le_boundingNumber : TopologyByExample.towerNumber ≤ boundi
   have hFne : F.Nonempty := by
     by_contra h
     rw [not_nonempty_iff_eq_empty] at h
-    exact hFunb ⟨fun _ ↦ 0, by simp [h]⟩
+    exact hFunb ⟨fun _ ↦ 0, by simp only [h, mem_empty_iff_false, IsEmpty.forall_iff, implies_true]⟩
   let ι : Type := (#F).ord.ToType
   have hιcard : #ι = #F := Cardinal.mk_ord_toType _
   obtain ⟨e⟩ := Cardinal.eq.1 hιcard
@@ -628,7 +616,7 @@ theorem towerNumber_le_boundingNumber : TopologyByExample.towerNumber ≤ boundi
   apply hFunb
   refine ⟨fun k ↦ Nat.nth (· ∈ Y) (k + 1), fun g hg ↦ ?_⟩
   let α : ι := e.symm ⟨g, hg⟩
-  have hfα : f α = g := by simp [f, α]
+  have hfα : f α = g := by simp only [Equiv.apply_symm_apply, f, α]
   obtain ⟨B, ⟨hBinf, hBgap⟩, hYB⟩ := hYP α
   obtain ⟨M, hM⟩ := hYB.bddAbove
   filter_upwards [eventually_ge_atTop (M + 1)] with k hk
@@ -696,7 +684,7 @@ theorem towerNumber_le_splittingNumber : TopologyByExample.towerNumber ≤ split
   obtain ⟨Y, hY, hYP⟩ := exists_pseudoIntersection_of_step (hιcard.symm ▸ hlt) P hstep
   obtain ⟨x, hxS, hxsp⟩ := hS.2 Y hY
   let α : ι := e.symm ⟨x, hxS⟩
-  have hsα : s α = x := by simp [s, α]
+  have hsα : s α = x := by simp only [Equiv.apply_symm_apply, s, α]
   obtain ⟨B, hPB, hYB⟩ := hYP α
   dsimp only [P] at hPB
   rw [hsα] at hPB
@@ -838,7 +826,7 @@ private def stairSeq (f : ℕ → ℕ) : ℕ → ℕ
   | k + 1 => f (stairSeq f k) + stairSeq f k + 1
 
 private lemma stairSeq_strictMono (f : ℕ → ℕ) : StrictMono (stairSeq f) :=
-  strictMono_nat_of_lt_succ fun n ↦ by dsimp [stairSeq]; omega
+  strictMono_nat_of_lt_succ fun n ↦ by dsimp only [stairSeq]; omega
 
 private def stairSet (f : ℕ → ℕ) : Set ℕ :=
   {m | ∃ j, stairSeq f (2 * j) ≤ m ∧ m < stairSeq f (2 * j + 1)}
@@ -860,7 +848,7 @@ private lemma stairSet_splits {f : ℕ → ℕ} {y : Set ℕ} (hy : y.Infinite)
     refine ⟨Nat.nth (· ∈ y) (stairSeq f k), Nat.nth_mem_of_infinite hy _,
       (Nat.nth_strictMono hy).id_le _, ?_⟩
     have h1 := hN (stairSeq f k) (le_trans hk ((stairSeq_strictMono f).id_le k))
-    dsimp [stairSeq]
+    dsimp only [stairSeq]
     omega
   constructor
   · refine infinite_of_forall_exists_gt fun M ↦ ?_
@@ -911,7 +899,7 @@ private lemma cumCols_inter_finite (z : Set ℕ) (E : ℕ → Set ℕ) (hz : z.F
     (hE : ∀ j k, j ≠ k → (E j ∩ E k).Finite) (n : ℕ) :
     ∀ j, n ≤ j → (E j ∩ cumCols z E n).Finite := by
   induction n with
-  | zero => intro j _; simp [cumCols]
+  | zero => intro j _; simp only [cumCols, empty_subset, inf_of_le_right, finite_empty]
   | succ n ih =>
     intro j hj
     have hsub : E j ∩ cumCols z E (n + 1) ⊆
@@ -961,7 +949,7 @@ theorem boundingNumber_le_almostDisjointNumber : boundingNumber ≤ almostDisjoi
         · exact hAAD.1 x hx
       · rcases hx with rfl | hx <;> rcases hy with rfl | hy
         · exact absurd rfl hxy
-        · simp [AlmostDisjoint, hzdisj y hy]
+        · simp only [AlmostDisjoint, hzdisj y hy, finite_empty]
         · rw [AlmostDisjoint, inter_comm, hzdisj x hx]; exact finite_empty
         · exact hAAD.2 x hx y hy hxy
     have hzA : z ∈ A := hmax (insert z A) hAD' (subset_insert z A) ▸ mem_insert z A
@@ -1457,7 +1445,8 @@ theorem pseudoIntersectionNumber_eq_continuum_of_maSigmaCentred
       have h := hs (p.E.image Subtype.val) fun z hz ↦ by
         obtain ⟨y, -, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hz)
         exact y.property
-      simpa [Finset.set_biInter_finset_image] using h
+      simpa only [iInter_coe_set, Finset.mem_image, Subtype.exists, exists_and_right,
+          exists_eq_right, iInter_exists] using h
     obtain ⟨T, hT, hTcard⟩ := (hA.sdiff p.s.finite_toSet).exists_subset_card_eq (n + 1)
     refine ⟨⟨p.s ∪ T, insert x p.E⟩, ⟨Finset.mem_insert_self _ _, ?_⟩, Finset.subset_union_left,
       Finset.subset_insert _ _, fun m hm hmp y hy ↦ ?_⟩
@@ -1468,7 +1457,7 @@ theorem pseudoIntersectionNumber_eq_continuum_of_maSigmaCentred
       exact mem_iInter₂.1 (hT (Finset.mem_coe.2 hmT)).1 y hy
   have hDcard : #D < 𝔠 :=
     calc #D ≤ #(↥F × ℕ) := Cardinal.mk_range_le
-      _ = #F * ℵ₀ := by simp [Cardinal.mk_prod]
+      _ = #F * ℵ₀ := by simp only [mk_prod, lift_eq_id, id_eq, mk_eq_aleph0]
       _ < 𝔠 := Cardinal.mul_lt_of_lt Cardinal.aleph0_le_continuum hlt Cardinal.aleph0_lt_continuum
   obtain ⟨G, hGf, hmeet⟩ := hMA #D hDcard (PCond F) (pCond_sigmaCentred F) D hD le_rfl
   refine ⟨{n | ∃ p ∈ G, n ∈ p.s}, ?_, fun x hx ↦ ?_⟩
@@ -1505,10 +1494,10 @@ private instance instPreorderCodeCond (A B : Set (Set ℕ)) : Preorder (CodeCond
       · exact h2.2.2 m hm hmq z (h1.2.1 hz) hzB hmz⟩
 
 private instance instNonemptyCodeCond (A B : Set (Set ℕ)) : Nonempty (CodeCond A B) :=
-  ⟨⟨∅, ∅, fun _ hz ↦ by simp at hz⟩⟩
+  ⟨⟨∅, ∅, fun _ hz ↦ by simp only [Finset.notMem_empty] at hz⟩⟩
 
 private lemma code_exists (hMA : MartinsAxiomSigmaCentredFull) {A B : Set (Set ℕ)}
-    (hA : IsAlmostDisjointFamily A) (hcard : #A < 𝔠) :
+    (hA : CardinalCharacteristics.IsAlmostDisjointFamily A) (hcard : #A < 𝔠) :
     ∃ c : Set ℕ, ∀ x ∈ A, (c ∩ x).Infinite ↔ x ∈ B := by
   classical
   have hσ : IsSigmaCentred (CodeCond A B) := by
@@ -1530,7 +1519,7 @@ private lemma code_exists (hMA : MartinsAxiomSigmaCentredFull) {A B : Set (Set �
   have hD : ∀ d ∈ D, IsUpperSet d ∧ IsCofinal d := by
     rintro _ ⟨⟨⟨x, hxA⟩, n⟩, rfl⟩
     by_cases hxB : x ∈ B
-    · have hfx : f (⟨x, hxA⟩, n) = codeDS x n := by simp [f, hxB]
+    · have hfx : f (⟨x, hxA⟩, n) = codeDS x n := by simp only [hxB, ↓reduceIte, f]
       rw [hfx]
       refine ⟨fun _ _ hpq ⟨m, hm, hmx, hnm⟩ ↦ ⟨m, hpq.1 hm, hmx, hnm⟩, fun p ↦ ?_⟩
       have hfin : ({k | ∃ z ∈ p.G, z ∉ B ∧ k ∈ x ∧ k ∈ z} : Set ℕ).Finite := by
@@ -1545,7 +1534,7 @@ private lemma code_exists (hMA : MartinsAxiomSigmaCentredFull) {A B : Set (Set �
       rcases Finset.mem_insert.1 hk with rfl | hk'
       · exact hmK ⟨z, hz, hzB, hmx, hkz⟩
       · exact (hkp hk').elim
-    · have hfx : f (⟨x, hxA⟩, n) = codeDG x := by simp [f, hxB]
+    · have hfx : f (⟨x, hxA⟩, n) = codeDG x := by simp only [hxB, ↓reduceIte, f]
       rw [hfx]
       refine ⟨fun _ _ hpq hp ↦ hpq.2.1 hp, fun p ↦ ?_⟩
       refine ⟨⟨p.s, insert x p.G, fun z hz ↦ (Finset.mem_insert.1 hz).elim
@@ -1553,12 +1542,12 @@ private lemma code_exists (hMA : MartinsAxiomSigmaCentredFull) {A B : Set (Set �
         Finset.subset_insert _ _, fun _ hm hmp ↦ (hmp hm).elim⟩
   have hDlt : #D < 𝔠 :=
     calc #D ≤ #(↥A × ℕ) := Cardinal.mk_range_le
-      _ = #A * ℵ₀ := by simp [Cardinal.mk_prod]
+      _ = #A * ℵ₀ := by simp only [mk_prod, lift_eq_id, id_eq, mk_eq_aleph0]
       _ < 𝔠 := Cardinal.mul_lt_of_lt Cardinal.aleph0_le_continuum hcard Cardinal.aleph0_lt_continuum
   obtain ⟨G, hGf, hmeet⟩ := hMA #D hDlt (CodeCond A B) hσ D hD le_rfl
   refine ⟨{k | ∃ p ∈ G, k ∈ p.s}, fun x hxA ↦ ⟨fun hinf ↦ ?_, fun hxB ↦ ?_⟩⟩
   · by_contra hxB
-    obtain ⟨p, hpG, hxp⟩ := hmeet (codeDG x) ⟨(⟨x, hxA⟩, 0), by simp [f, hxB]⟩
+    obtain ⟨p, hpG, hxp⟩ := hmeet (codeDG x) ⟨(⟨x, hxA⟩, 0), by simp only [hxB, ↓reduceIte, f]⟩
     refine hinf (p.s.finite_toSet.subset ?_)
     rintro k ⟨⟨r, hrG, hkr⟩, hkx⟩
     obtain ⟨t, -, hrt, hpt⟩ := hGf.2.1 r hrG p hpG
@@ -1566,7 +1555,7 @@ private lemma code_exists (hMA : MartinsAxiomSigmaCentredFull) {A B : Set (Set �
     exact hpt.2.2 k (hrt.1 hkr) hkp x hxp hxB hkx
   · refine infinite_of_forall_exists_gt fun a ↦ ?_
     obtain ⟨p, hpG, m, hm, hmx, hma⟩ :=
-      hmeet (codeDS x (a + 1)) ⟨(⟨x, hxA⟩, a + 1), by simp [f, hxB]⟩
+      hmeet (codeDS x (a + 1)) ⟨(⟨x, hxA⟩, a + 1), by simp only [hxB, ↓reduceIte, f]⟩
     exact ⟨m, ⟨⟨p, hpG, hm⟩, hmx⟩, by omega⟩
 
 end MASigmaCentredTwoPow
@@ -1578,7 +1567,7 @@ theorem two_pow_eq_continuum_of_maSigmaCentred (hMA : MartinsAxiomSigmaCentredFu
   classical
   obtain ⟨A, hMAD, hAcard⟩ := exists_mad_family_card_continuum
   obtain ⟨A', hA'sub, hA'card⟩ := Cardinal.le_mk_iff_exists_subset.1 (hAcard ▸ hlt.le)
-  have hA' : IsAlmostDisjointFamily A' :=
+  have hA' : CardinalCharacteristics.IsAlmostDisjointFamily A' :=
     ⟨fun x hx ↦ hMAD.2.1.1 x (hA'sub hx),
      fun x hx y hy hxy ↦ hMAD.2.1.2 x (hA'sub hx) y (hA'sub hy) hxy⟩
   have hcode : ∀ B' : Set ↥A', ∃ c : Set ℕ, ∀ x ∈ A', (c ∩ x).Infinite ↔ x ∈ Subtype.val '' B' :=
@@ -1706,10 +1695,10 @@ theorem not_existsBinarySouslinTree_of_maAlephOne (hMA : MartinsAxiomKappa ℵ�
     dsimp only [off]
     split_ifs with h
     · have hr : (T.right (b α)).val α = 1 := by
-        simpa [hbht α] using T.right_value (b α)
+        simpa only [hbht α] using T.right_value (b α)
       rw [hr, h]; norm_num
     · have hl : (T.left (b α)).val α = -1 := by
-        simpa [hbht α] using T.left_value (b α)
+        simpa only [Int.reduceNeg, hbht α] using T.left_value (b α)
       rw [hl]
       have hαlt : α < T.height (b (Order.succ α)) := by rw [hbht]; exact Order.lt_succ α
       rcases T.binary (b (Order.succ α)) α hαlt with h1 | h1
@@ -1788,15 +1777,15 @@ private lemma restrictSeq_self {α : I} {f : I → ℤ} (hf : IsBinSeq α f) :
     restrictSeq α f = f := by
   funext γ
   by_cases hγ : γ < α
-  · simp [restrictSeq, hγ]
-  · simp [restrictSeq, hγ, hf.2 γ (not_lt.1 hγ)]
+  · simp only [restrictSeq, hγ, ↓reduceIte]
+  · simp only [restrictSeq, hγ, ↓reduceIte, hf.2 γ (not_lt.1 hγ)]
 
 private lemma restrictSeq_restrictSeq {α β : I} (hβα : β ≤ α) (f : I → ℤ) :
     restrictSeq β (restrictSeq α f) = restrictSeq β f := by
   funext γ
   by_cases hγ : γ < β
-  · simp [restrictSeq, hγ, hγ.trans_le hβα]
-  · simp [restrictSeq, hγ]
+  · simp only [restrictSeq, hγ, ↓reduceIte, hγ.trans_le hβα]
+  · simp only [restrictSeq, hγ, ↓reduceIte]
 
 private lemma isBinSeq_unique_height {α β : I} {f : I → ℤ} (h1 : IsBinSeq α f)
     (h2 : IsBinSeq β f) : α = β := by
@@ -1824,8 +1813,8 @@ private lemma restrictSeq_update {β : I} {f : I → ℤ} (hf : IsBinSeq β f) (
     restrictSeq β (Function.update f β e) = f := by
   funext γ
   by_cases hγ : γ < β
-  · simp [restrictSeq, hγ, Function.update_of_ne hγ.ne]
-  · simp [restrictSeq, hγ, hf.2 γ (not_lt.1 hγ)]
+  · simp only [restrictSeq, hγ, ↓reduceIte, Function.update_of_ne hγ.ne]
+  · simp only [restrictSeq, hγ, ↓reduceIte, hf.2 γ (not_lt.1 hγ)]
 
 /-- A Diamond sequence for subsets of `I × ℕ`: every subset `S ⊆ I × ℕ` is guessed at
 stationarily many nonzero limit stages. -/
@@ -1954,13 +1943,13 @@ private lemma exists_limit_branch {α : I} (hlim : IsSuccLimit α)
       have hi : ξ < (chain i).1.val := (hchain_cof ξ hξα).choose_spec
       rcases le_total i j with hij | hji
       · have h := congrFun (hchain_coh hij) ξ
-        simpa [restrictSeq, hi] using h.symm
+        simpa only [restrictSeq, hi, ↓reduceIte] using h.symm
       · have h := congrFun (hchain_coh hji) ξ
-        simpa [restrictSeq, hξ] using h
+        simpa only [restrictSeq, hξ, ↓reduceIte] using h
     · simp only [restrictSeq, hξ, ↓reduceIte]
       exact ((hgood.1 _ _ _).2 ξ (not_lt.1 hξ)).symm
   have hf_bin : IsBinSeq α f := by
-    refine ⟨fun ξ hξ ↦ ?_, fun ξ hξ ↦ by simp [f, not_lt.2 hξ]⟩
+    refine ⟨fun ξ hξ ↦ ?_, fun ξ hξ ↦ by simp only [not_lt.2 hξ, ↓reduceDIte, f]⟩
     obtain ⟨j, hj⟩ := hchain_cof ξ hξ
     have h := congrFun (hf_agree j) ξ
     simp only [restrictSeq, hj, ↓reduceIte] at h
@@ -2045,15 +2034,15 @@ private lemma diamondTreeNode_inv (g : I → Set (I × ℕ)) (α : I) :
     by_cases hbot : α = ⊥
     · subst hbot
       have heq : diamondTreeNode g ⊥ = fun _ _ ↦ 0 := by
-        rw [diamondTreeNode_eq]; simp [diamondTreeStep]
+        rw [diamondTreeNode_eq]; simp only [diamondTreeStep, ↓reduceDIte]
       refine ⟨fun k ↦ by rw [heq]; exact ⟨fun _ h ↦ (not_lt_bot h).elim, fun _ _ ↦ rfl⟩,
         fun β hβ k ↦ ?_, fun β hβ n ↦ ?_⟩
       · have hβ0 : β = ⊥ := le_bot_iff.1 hβ
         subst hβ0
-        exact ⟨0, by rw [heq]; funext γ; simp [restrictSeq, not_lt_bot]⟩
+        exact ⟨0, by rw [heq]; funext γ; simp only [restrictSeq, not_lt_bot, ↓reduceIte]⟩
       · have hβ0 : β = ⊥ := le_bot_iff.1 hβ
         subst hβ0
-        exact ⟨0, by rw [heq]; funext γ; simp [restrictSeq, not_lt_bot]⟩
+        exact ⟨0, by rw [heq]; funext γ; simp only [restrictSeq, not_lt_bot, ↓reduceIte]⟩
     · by_cases hlim : IsSuccLimit α
       · have heq : diamondTreeNode g α =
             (exists_limit_level hlim (fun β _ ↦ diamondTreeNode g β) hpg (g α)).choose := by
@@ -2133,11 +2122,11 @@ private lemma diamondTreeNode_split (g : I → Set (I × ℕ)) (β : I) (n : ℕ
     rw [heq]
     have h1 : 2 * n % 2 = 0 := by omega
     have h2 : 2 * n / 2 = n := by omega
-    simp [h1, h2]
+    simp only [h1, ↓reduceIte, h2, Int.reduceNeg]
   · refine ⟨2 * n + 1, ?_⟩
     rw [heq]
     have h2 : (2 * n + 1) / 2 = n := by omega
-    simp [h2]
+    simp only [Nat.mul_add_mod_self_left, Nat.mod_succ, one_ne_zero, ↓reduceIte, h2]
 
 private lemma diamondTreeNode_seal (g : I → Set (I × ℕ)) {α : I} (hlim : IsSuccLimit α)
     (hpred : IsPredenseAt α (fun β _ ↦ diamondTreeNode g β) (g α)) (k : ℕ) :
@@ -2302,19 +2291,20 @@ theorem existsBinarySouslinTree_of_diamond (hD : OrdinalCombinatorics.Diamond) :
     · rintro ⟨hle, hres⟩
       refine ⟨hle, fun a ha ↦ ?_⟩
       have := congrFun hres a
-      simpa [restrictSeq, ha] using this.symm
+      simpa only [restrictSeq, ha, ↓reduceIte] using this.symm
     · rintro ⟨hle, hag⟩
       refine ⟨hle, ?_⟩
       funext a
       by_cases ha : a < htI s
-      · simp [restrictSeq, ha, hag a ha]
-      · simp [restrictSeq, ha, (hhtI_bin s).2 a (not_lt.1 ha)]
+      · simp only [restrictSeq, ha, ↓reduceIte, hag a ha]
+      · simp only [restrictSeq, ha, ↓reduceIte, (hhtI_bin s).2 a (not_lt.1 ha)]
   -- Transport `Tset` from `I` to `TopologyByExample.OmegaOne` via `omegaOneEquiv`.
   let toNode (f : I → ℤ) : Lex (TopologyByExample.OmegaOne → ℤ) := toLex (f ∘ omegaOneEquiv)
   have htoNode_inj : Function.Injective toNode := fun f g h ↦ by
     funext x
     have h' := congrFun (congrArg ofLex h) (omegaOneEquiv.symm x)
-    simpa [toNode] using h'
+    simpa only [Pi.ofLex_apply, Pi.toLex_apply, Function.comp_apply, OrderIso.apply_symm_apply,
+        toNode] using h'
   let nodes : Set (Lex (TopologyByExample.OmegaOne → ℤ)) := toNode '' Tset
   let liftT (t : nodes) : Tset := ⟨t.property.choose, t.property.choose_spec.1⟩
   have hlift_eq (t : nodes) : toNode (liftT t).val = t.val := t.property.choose_spec.2
@@ -2335,18 +2325,18 @@ theorem existsBinarySouslinTree_of_diamond (hD : OrdinalCombinatorics.Diamond) :
       have h1 := hag (omegaOneEquiv.symm a) (by
         change omegaOneEquiv.symm a < omegaOneEquiv.symm (htI (liftT s))
         exact omegaOneEquiv.symm.lt_iff_lt.2 ha)
-      simpa [hht_val] using h1
+      simpa only [hht_val, OrderIso.apply_symm_apply] using h1
     · rintro ⟨hle, hag⟩
       refine ⟨omegaOneEquiv.symm.le_iff_le.2 hle, fun a ha ↦ ?_⟩
       rw [hht_val s a, hht_val t a]
       exact hag (omegaOneEquiv a) (by
         have : omegaOneEquiv a < omegaOneEquiv (ht s) := omegaOneEquiv.lt_iff_lt.2 ha
-        simpa [ht] using this)
+        simpa only [gt_iff_lt, OrderIso.apply_symm_apply, ht] using this)
   have hmk_ht (f : Tset) :
       ht ⟨toNode f.val, ⟨f.val, f.property, rfl⟩⟩ = omegaOneEquiv.symm (htI f) := by
     have heq : liftT ⟨toNode f.val, ⟨f.val, f.property, rfl⟩⟩ = f :=
       Subtype.ext (htoNode_inj (hlift_eq ⟨toNode f.val, ⟨f.val, f.property, rfl⟩⟩))
-    simp [ht, heq]
+    simp only [heq, ht]
   refine ⟨{
     nodes := nodes
     nonempty := ⟨toNode (node ⊥ 0), node ⊥ 0, ⟨⊥, 0, rfl⟩, rfl⟩
@@ -2355,25 +2345,25 @@ theorem existsBinarySouslinTree_of_diamond (hD : OrdinalCombinatorics.Diamond) :
       rw [hht_val]
       have ha' : omegaOneEquiv a < htI (liftT t) := by
         have := omegaOneEquiv.lt_iff_lt.2 ha
-        simpa [ht] using this
+        simpa only [gt_iff_lt, OrderIso.apply_symm_apply, ht] using this
       exact (hhtI_bin (liftT t)).1 _ ha'
     zero := fun t a ha ↦ by
       rw [hht_val]
       have ha' : htI (liftT t) ≤ omegaOneEquiv a := by
         have := omegaOneEquiv.le_iff_le.2 ha
-        simpa [ht] using this
+        simpa only [ge_iff_le, OrderIso.apply_symm_apply, ht] using this
       exact (hhtI_bin (liftT t)).2 _ ha'
     initial := fun t a ha ↦ by
       obtain ⟨β, n, htn⟩ := (liftT t).property
       have hht : htI (liftT t) = β := hhtI_eq htn
       have haβ : omegaOneEquiv a ≤ β := by
         have := omegaOneEquiv.le_iff_le.2 ha
-        simpa [ht, hht] using this
+        simpa only [ge_iff_le, hht, OrderIso.apply_symm_apply, ht] using this
       obtain ⟨m, hm⟩ := (hInv β).2.1 (omegaOneEquiv a) haβ n
       let f : Tset := ⟨node (omegaOneEquiv a) m, ⟨omegaOneEquiv a, m, rfl⟩⟩
       let s : nodes := ⟨toNode f.val, ⟨f.val, f.property, rfl⟩⟩
       have hfht : htI f = omegaOneEquiv a := hhtI_eq (f := f) rfl
-      refine ⟨s, by simp [s, hmk_ht f, hfht], (hpre_iff s t).2 ?_⟩
+      refine ⟨s, by simp only [hmk_ht f, hfht, OrderIso.symm_apply_apply, s], (hpre_iff s t).2 ?_⟩
       have hls : liftT s = f := Subtype.ext (htoNode_inj (hlift_eq s))
       rw [hls]
       exact ⟨by rw [hfht, hht]; exact haβ, by rw [hfht, ← htn]; exact hm.symm⟩
@@ -2395,7 +2385,7 @@ theorem existsBinarySouslinTree_of_diamond (hD : OrdinalCombinatorics.Diamond) :
         rw [hk]
         exact restrictSeq_update ((hInv β).1 n) e
       · rw [hht_val s (ht t), hls]
-        have hβ : omegaOneEquiv (ht t) = β := by simp [ht, hht]
+        have hβ : omegaOneEquiv (ht t) = β := by simp only [hht, OrderIso.apply_symm_apply, ht]
         rw [hβ]
         change diamondTreeNode g (Order.succ β) k β = e
         rw [hk, Function.update_self]
@@ -2404,13 +2394,13 @@ theorem existsBinarySouslinTree_of_diamond (hD : OrdinalCombinatorics.Diamond) :
       have hht : htI (liftT t) = β := hhtI_eq htn
       have hβa : β ≤ omegaOneEquiv a := by
         have := omegaOneEquiv.le_iff_le.2 ha
-        simpa [ht, hht] using this
+        simpa only [ge_iff_le, hht, OrderIso.apply_symm_apply, ht] using this
       obtain ⟨k, hk⟩ := (hInv (omegaOneEquiv a)).2.2 β hβa n
       let f : Tset := ⟨node (omegaOneEquiv a) k, ⟨omegaOneEquiv a, k, rfl⟩⟩
       let s : nodes := ⟨toNode f.val, ⟨f.val, f.property, rfl⟩⟩
       have hfht : htI f = omegaOneEquiv a := hhtI_eq (f := f) rfl
       have hls : liftT s = f := Subtype.ext (htoNode_inj (hlift_eq s))
-      refine ⟨s, by simp [s, hmk_ht f, hfht], (hpre_iff t s).2 ?_⟩
+      refine ⟨s, by simp only [hmk_ht f, hfht, OrderIso.symm_apply_apply, s], (hpre_iff t s).2 ?_⟩
       rw [hls]
       exact ⟨by rw [hht, hfht]; exact hβa, by rw [hht, ← htn]; exact hk⟩
     antichains := fun A hA ↦ by
@@ -2614,7 +2604,7 @@ private lemma card_GsetP_lt (G : Set (Set ℕ)) (hG : #G < 𝔠)
     Cardinal.lift_lt.2 (Cardinal.lt_ord.1 hβ)
   have hR : #{w | ∃ γ < β, w = xs γ} < 𝔠 := by
     have hset : {w | ∃ γ < β, w = xs γ} = range (fun γ : Iio β ↦ xs γ.val) := by
-      ext w; simp [eq_comm]
+      ext w; simp only [mem_ofPred_eq, mem_range, eq_comm, Subtype.exists, mem_Iio, exists_prop]
     rw [hset]
     have h := Cardinal.mk_range_le_lift (f := fun γ : Iio β ↦ xs γ.val)
     rw [Ordinal.cardinalMk_Iio, Cardinal.lift_lift] at h
@@ -2648,8 +2638,8 @@ theorem existsPPointUltrafilter_of_dominatingNumber_eq_continuum (hd : dominatin
       change Filter.GenerateSets G s at hs
       rw [Filter.mem_cofinite]
       induction hs with
-      | basic h => obtain ⟨p, rfl⟩ := h; simp
-      | univ => simp
+      | basic h => obtain ⟨p, rfl⟩ := h; simp only [compl_compl, finite_singleton]
+      | univ => simp only [compl_univ, finite_empty]
       | superset _ hst ih => exact ih.subset (compl_subset_compl.2 hst)
       | inter _ _ ih1 ih2 => rw [compl_inter]; exact ih1.union ih2
     · intro hs
@@ -2672,7 +2662,8 @@ theorem existsPPointUltrafilter_of_dominatingNumber_eq_continuum (hd : dominatin
       rw [← Cardinal.power_def, Cardinal.mk_set, Cardinal.mk_nat, Cardinal.two_power_aleph0,
         Cardinal.continuum_power_aleph0]
     have hle : Cardinal.lift.{1} #(ℕ → Set ℕ) ≤ Cardinal.lift.{0} #(Iio (Cardinal.ord 𝔠)) := by
-      rw [hc, Ordinal.cardinalMk_Iio, Cardinal.card_ord]; simp
+      rw [hc, Ordinal.cardinalMk_Iio, Cardinal.card_ord]; simp only [lift_continuum,
+          Cardinal.lift_uzero, Std.le_refl]
     obtain ⟨ι⟩ := Cardinal.lift_mk_le'.1 hle
     refine ⟨fun β ↦ if h : ∃ σ, (ι σ).val = β then h.choose else fun _ ↦ ∅, fun σ ↦
       ⟨(ι σ).val, (ι σ).property, ?_⟩⟩
@@ -2688,7 +2679,7 @@ theorem existsPPointUltrafilter_of_dominatingNumber_eq_continuum (hd : dominatin
     rw [WellFounded.fix_eq]
     congr 2
     ext w
-    simp [FamP]
+    simp only [exists_prop, mem_union, mem_ofPred_eq, FamP]
   have hfree := famP_free hnd G E hF0 xs hxs
   let finF : Filter ℕ := Filter.generate (G ∪ range xs)
   have hfam_sub (β : Ordinal.{0}) : FamP G xs β ⊆ G ∪ range xs := by
@@ -2725,7 +2716,7 @@ theorem existsPPointUltrafilter_of_dominatingNumber_eq_continuum (hd : dominatin
       have hxsβ : xs β = (claim_pseudo _ hP.1 hP.2.1 hP.2.2.1 hnd (E β)
           (fun n ↦ Filter.GenerateSets.basic (hP.2.2.2 n))).choose := by
         rw [hxs β]; dsimp only [pickX]; rw [dite_eq_left hP]
-      have hfin : (xs β \ s).Finite := by rw [hxsβ]; simpa [hEβ] using hsp.1 0
+      have hfin : (xs β \ s).Finite := by rw [hxsβ]; simpa only [hEβ, forall_const] using hsp.1 0
       have hx : xs β ∈ finF := Filter.GenerateSets.basic (Or.inr ⟨β, rfl⟩)
       have hc : (xs β \ s)ᶜ ∈ finF :=
         gen_mono subset_union_left (hcof0 _ (by rw [compl_compl]; exact hfin))
@@ -2937,10 +2928,10 @@ theorem isNowhereDense_singleton_baire (f : ℕ → ℕ) : IsNowhereDense ({f} :
   have hg : Tendsto g atTop (nhds x) := tendsto_pi_nhds.2 fun k ↦
     tendsto_const_nhds.congr' <| by
       filter_upwards [eventually_gt_atTop k] with n hn
-      simp [g, Function.update_of_ne (ne_of_gt hn).symm]
+      simp only [Function.update_of_ne (ne_of_gt hn).symm, g]
   obtain ⟨n, hn⟩ := (hg.eventually hnhds).exists
   have := congrFun (mem_singleton_iff.1 hn) n
-  simp [g] at this
+  simp only [Function.update_self, Nat.add_eq_left, one_ne_zero, g] at this
 
 /-- **CH implies the existence of a Luzin set in the Baire space `ℕ → ℕ`**. -/
 theorem existsLuzinSet_of_ch (hCH : Cardinal.continuum.{0} = ℵ₁) : ExistsLuzinSet :=

@@ -1,0 +1,213 @@
+id: TBE-J-00077
+slug: cocountable-coarsening
+title: "Cocountable Coarsenings: Covering Dimension, Singular Invariants, and $k_2$-Hausdorff Separation"
+short_title: "Cocountable coarsenings and singular invariants"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Algebraic Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "GPT-6.3 Astra"
+  - "Claude Opus 5.5"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, GPT-6.3 Astra, and Claude Opus 5.5"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the pointed construction, generalisations, and formalisation"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the choice of cone and the proof of uniqueness of its sequential limits"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the global Hilbert cube construction and its original proofs"
+open_problems:
+  - TBE-OP-9391
+  - TBE-OP-11223
+  - TBE-OP-11224
+  - TBE-OP-11225
+  - TBE-OP-11226
+spaces:
+  - omega-one-plus-one-doubled-endpoint
+  - sphere
+  - cocountable-coarsening-sphere
+  - real-projective-plane
+  - cocountable-coarsening-real-projective-plane
+lean_declarations:
+  - TopologyByExample.seqCompactSpace_of_compactSpace_of_countable
+  - TopologyByExample.isSeqCompact_of_isCompact_countable
+  - TopologyByExample.isClosed_of_isSeqCompact_unique
+  - TopologyByExample.isClosed_of_isCompact_countable_unique
+  - TopologyByExample.t1Space_of_uniqueSequentialLimitsSpace
+  - TopologyByExample.seqContinuous_of_countable_closed_preimages
+  - TopologyByExample.continuous_iff_countable_closed_preimages
+  - TopologyByExample.isClosed_image_of_countable_closed_preimages
+  - TopologyByExample.continuousOn_preimage_of_countable_closed_preimages
+  - TopologyByExample.isCompact_image_of_countable_closed_preimages
+  - TopologyByExample.CocountableAt.isClosed_val_preimage
+  - TopologyByExample.CocountableAt.continuousOn_val
+  - TopologyByExample.CocountableAt.seqContinuous_val_of_sequential
+  - TopologyByExample.CocountableAt.tendsto_iff_of_sequential
+  - TopologyByExample.CocountableAt.continuous_val_comp_of_sequential
+  - TopologyByExample.CocountableAt.uniqueSequentialLimits_of_sequential
+  - TopologyByExample.CocountableAt.isClosed_of_isCompact
+  - TopologyByExample.CocountableAt.isCompact_iff_of_countable
+  - TopologyByExample.CocountableAt.isCompact_iff_of_compact
+  - TopologyByExample.isCountablyCompact_image_of_countable_closed_preimages
+  - TopologyByExample.isCompact_image_of_countable_closed_preimages_of_lindelof
+  - TopologyByExample.isCompact_of_countablyCompact_metrizable
+  - TopologyByExample.continuous_of_compact_of_countable_closed_preimages
+  - TopologyByExample.continuous_of_compactlyGenerated_of_countable_closed_preimages
+  - TopologyByExample.isCompact_image_iff_of_countable_closed_images
+  - TopologyByExample.continuous_comp_iff_of_countable_closed_images
+  - TopologyByExample.CocountableAt.kTwoHausdorff_of_metrizable
+  - TopologyByExample.CocountableOpens.kTwoHausdorff_of_metrizable
+  - TopologyByExample.kTwoHausdorff_of_countable_closed_preimages
+  - TopologyByExample.CompactTests.t2_k1h
+  - TopologyByExample.CompactTests.k1h_k2h
+  - TopologyByExample.CompactTests.k2h_us
+  - TopologyByExample.CocountableAt.kTwoHausdorff_of_lindelof
+  - TopologyByExample.CocountableOpens.kTwoHausdorff_of_lindelof
+  - TopologyByExample.CompactTests.kTwoHausdorff_iff_kernel
+  - TopologyByExample.Collapse.mk_eq_mk_iff
+  - TopologyByExample.Collapse.isQuotientMap_mk
+  - TopologyByExample.Collapse.isClosedMap_mk
+  - TopologyByExample.Collapse.t1Space
+  - TopologyByExample.Collapse.normalSpace
+  - TopologyByExample.DensityCollapse.isOpen_iff
+  - TopologyByExample.DensityCollapse.hausdorff
+  - TopologyByExample.DensityCollapse.isClosed_val_preimage
+  - TopologyByExample.DensityCollapse.kTwoHausdorff
+  - TopologyByExample.extendedRealLineWithReentry_kTwoHausdorff
+  - TopologyByExample.CompactTests.KTwoHausdorff.of_injective
+  - TopologyByExample.CompactTests.KTwoHausdorff.of_open_chart
+  - TopologyByExample.UniformCone.kTwoHausdorff_iff
+  - TopologyByExample.WithOrigins.not_kTwoHausdorff
+  - TopologyByExample.WithOrigins.uniqueSequentialLimitsSpace
+  - TopologyByExample.OmegaOnePlusOneDoubledEndpoint.compactSpace
+  - TopologyByExample.OmegaOnePlusOneDoubledEndpoint.uniqueSequentialLimitsSpace
+  - TopologyByExample.UniformCone.isClosedEmbedding_base
+  - TopologyByExample.UniformCone.compactSpace_iff
+  - TopologyByExample.PolishSpaces.uniformCone_contractible
+  - TopologyByExample.UniformConeSequentialLimits.uniqueSequentialLimitsSpace_uniformCone
+  - TopologyByExample.UniformCone.doubledEndpoint
+  - TopologyByExample.SeqEquiv.ofCountableClosed
+  - TopologyByExample.SeqEquiv.continuous_comp
+  - TopologyByExample.SeqEquiv.mapEquiv
+  - TopologyByExample.SeqEquiv.loopEquiv
+  - TopologyByExample.SeqEquiv.homotopyEquiv
+  - TopologyByExample.SeqEquiv.homotopyMulEquiv
+  - TopologyByExample.SeqEquiv.fundamentalEquiv
+  - TopologyByExample.SeqEquiv.singularIso
+  - TopologyByExample.SeqEquiv.homEquiv
+  - TopologyByExample.CocountableAt.seqEquiv
+  - TopologyByExample.CocountableAt.homotopyMulEquivOfSequential
+  - TopologyByExample.CocountableAt.homEquivOfSequential
+  - TopologyByExample.disjoint_open_refinement_of_countable
+  - TopologyByExample.CocountableAt.dimAtMostOne_of_regular
+  - TopologyByExample.CocountableAt.continuous_between_iff
+  - TopologyByExample.CocountableAt.coarsen
+  - TopologyByExample.CocountableAt.homeomorphic_iff_of_sequential
+  - TopologyByExample.CocountableAt.constant_of_moves_of_baire
+  - TopologyByExample.CocountableAt.fixed_and_connected_of_baire
+  - TopologyByExample.CocountableAt.compact
+  - TopologyByExample.CocountableAt.countable_of_gdelta
+  - TopologyByExample.CocountableAt.countable_of_sequential
+  - TopologyByExample.CocountableAt.countable_of_weakHausdorff
+  - TopologyByExample.CocountableAt.fixedPoint_of_preconnected
+  - TopologyByExample.CocountableAt.not_sequential_not_weakHausdorff
+  - TopologyByExample.PolishSpaces.fixedPointProperty_preconnected
+  - TopologyByExample.HomogeneousCuts.uncountable_of_baire
+  - TopologyByExample.PolishSpaces.not_coveringDimLe_fin_unitInterval
+  - TopologyByExample.PolishSpaces.not_dimAtMostOneSpace_unitInterval_sq
+  - TopologyByExample.CWManifolds.euclSphere_not_coveringDimLe_one
+  - TopologyByExample.singularHomologyEuclSphereTopEquiv
+  - TopologyByExample.CWManifolds.euclSphere_not_aspherical
+  - TopologyByExample.CWManifolds.euclSphere_simplyConnected
+  - TopologyByExample.RealProjectivePlane.ofSphere_eq_iff
+  - TopologyByExample.RealProjectivePlane.compactSpace
+  - TopologyByExample.RealProjectivePlane.isClosedEmbedding_proj
+  - TopologyByExample.RealProjectivePlane.metrizableSpace
+  - TopologyByExample.RealProjectivePlane.pathPreconnectedSpace
+  - TopologyByExample.isQuotientCoveringMap_ofSphere
+  - TopologyByExample.CWManifolds.realProjectivePlane_fundamentalGroupMulEquiv
+  - TopologyByExample.CWManifolds.realProjectivePlane_abelianFundamentalGroup
+  - TopologyByExample.CWComplexes.abelianFundamentalGroupMulEquivH1
+  - TopologyByExample.CocountableAt.sphere
+  - TopologyByExample.CocountableAt.sphereHomology
+  - TopologyByExample.CocountableAt.projectivePlane
+  - TopologyByExample.CocountableOpens.continuous_of
+  - TopologyByExample.CocountableOpens.isClosed_val_preimage
+  - TopologyByExample.CocountableOpens.seqEquiv
+  - TopologyByExample.CocountableOpens.uniqueSequentialLimits
+  - TopologyByExample.CocountableOpens.countable_of_embedding
+  - TopologyByExample.CocountableOpens.no_interval
+  - TopologyByExample.CocountableOpens.movingFibre
+  - TopologyByExample.CocountableOpens.countable_movingFibre
+  - TopologyByExample.CocountableOpens.continuous_family
+  - TopologyByExample.CocountableOpens.continuous_family_iff
+  - TopologyByExample.CocountableOpens.Hilbert.contractible
+  - TopologyByExample.CocountableOpens.Hilbert.path_connected
+  - TopologyByExample.CocountableOpens.Hilbert.nontrivial_open
+  - TopologyByExample.CocountableOpens.Hilbert.not_arc_open
+  - TopologyByExample.CocountableOpens.Hilbert.locally_path
+  - TopologyByExample.CocountableOpens.Hilbert.not_arc
+  - TopologyByExample.CocountableOpens.Hilbert.not_local
+  - TopologyByExample.CocountableOpens.Hilbert.properties
+summary: >-
+  Shows that pointed and global cocountable coarsenings preserve all singular
+  simplices, homotopy groups, and singular homology while lowering covering
+  dimension to at most one, classifies maps between pointed coarsenings,
+  resolves both parts of Lattenero's Open Problem 7.1 on $k_2$-Hausdorff spaces,
+  and exhibits a contractible, locally path-connected space with unique
+  sequential limits and no arcs.
+abstract: >-
+  For a topological space $X$ and a marked point $p \in X$, the pointed
+  cocountable coarsening $\mathcal{C}_p(X)$ retains all open sets not containing
+  $p$ together with those open neighbourhoods of $p$ that have countable
+  complement, while the global cocountable coarsening $\mathcal{G}(X)$ retains
+  only the empty set and the open sets with countable complement. We prove that
+  if $X$ is regular and $T_1$, then $\dim \mathcal{C}_p(X) \le 1$, whereas if
+  $X$ is sequential with unique sequential limits, both coarsenings preserve all
+  convergent sequences, all continuous maps from sequential domains, the
+  singular simplicial set, all homotopy groups, and all singular homology groups.
+  More generally, we establish a continuity criterion via preimages of countable
+  closed sets that lifts maps from compactly generated domains whenever every
+  closed countably compact subset of the target is compact, and therefore
+  preserves the $k_2$-Hausdorff property. This criterion answers the first part
+  of Lattenero's Open Problem 7.1 by showing that the extended real line with
+  reentry is $k_2$-Hausdorff, while the uniform-height cone over $[0,\omega_1]$
+  with doubled endpoint answers the second part by providing a compact,
+  contractible, path-connected space with unique sequential limits that is not
+  $k_2$-Hausdorff. We also classify continuous maps between pointed coarsenings,
+  deducing that coarsened spheres $S^d$ ($d \ge 2$) drop to covering dimension
+  at most one and acquire the fixed-point property while keeping their top
+  homology and non-asphericity, and that coarsening $\mathbb{R}\mathrm{P}^2$
+  preserves its order-two torsion in $\pi_1$ and $H_1$. Finally, we characterize
+  joint continuity of families $T \times \mathcal{G}(X) \to \mathcal{G}(Y)$ and
+  apply it to show that the global cocountable coarsening of the Hilbert cube is
+  contractible, locally path connected, $k_2$-Hausdorff, and contains no arc.
+novelty_note: >-
+  Settles both questions in Open Problem 7.1 of Damián Rafael Lattenero,
+  *The Extended Real Line with Reentry: A Compact Path-Connected US-not-KC
+  Space* (arXiv:2603.03228v6, 2026), strengthening his Theorem 5.5 for
+  first-countable compact Hausdorff domains to unrestricted compact Hausdorff
+  domains and exhibiting a compact contractible US space that fails to be
+  $k_2$-Hausdorff. Also resolves the newly posed open questions
+  TBE-OP-9391 (on contractible US spaces that are not KC) and
+  TBE-OP-11223–TBE-OP-11226 (on path-connected, simply connected, contractible,
+  and locally path-connected US spaces without arcs), and complements the
+  weak-Hausdorff dimension theorem of TBE-J-00076 by showing that uniqueness of
+  sequential limits and even $k_2$-Hausdorffness do not suffice in place of weak
+  Hausdorffness. No prior published resolution of either question in Lattenero's
+  Open Problem 7.1 was located; no priority claim is made beyond the checked
+  literature.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00077-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00077-v1.0.0.pdf

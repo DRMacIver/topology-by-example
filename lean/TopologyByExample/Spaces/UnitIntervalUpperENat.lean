@@ -5,8 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.ArcJoining
-public import TopologyByExample.Theorems.ArcPathTools
+public import TopologyByExample.Theorems.TinyBundle011
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
@@ -175,8 +174,8 @@ theorem arcJoined_of_le {x y : X} (hxy : x.2 ≤ y.2) : ArcJoined x y := by
   · obtain ⟨α, hα⟩ := exists_injective_path_I hst
     exact ⟨labelled α hxy, injective_labelled hα hxy⟩
 
-/-- `X` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace X := by
+/-- `X` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace X := by
   refine ⟨fun x y hne => ?_⟩
   rcases le_total x.2 y.2 with h | h
   · exact arcJoined_of_le h hne

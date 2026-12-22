@@ -6,15 +6,9 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Analysis.Complex.Cardinality
-import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Topology.Separation.Hausdorff
-public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Spaces.Circle
-public import Mathlib.Topology.DiscreteSubset
-public import TopologyByExample.Theorems.Submetrizable
-import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import TopologyByExample.Spaces.RadialMetric
+public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # The wheel without its hub

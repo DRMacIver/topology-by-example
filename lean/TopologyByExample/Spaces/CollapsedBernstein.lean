@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BernsteinConnectedSet
-public import TopologyByExample.Theorems.ClosedDiscreteSubset
-public import TopologyByExample.Theorems.CollapseDispersion
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Collapsing a closed discrete set in Bernstein's connected set

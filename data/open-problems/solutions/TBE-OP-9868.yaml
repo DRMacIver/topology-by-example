@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9868
+resolution: equivalent
+equivalent_to: TBE-OP-9247
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CuratedProfilePairs.op9868
+points: 10
+notes: >-
+  Apply the local path to arc argument of 9421. A KC square suffices for the
+  required uniqueness of sequential limits.

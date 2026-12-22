@@ -19,5 +19,3 @@ def test_support_masks():
             assert m >> v & 1
             simplex = tuple(x for x in reversed(range(len(c))) if m >> x & 1)
             assert cert.z[i][simplex]
-
-

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2117
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FailureOfContinuumPremises.moore
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Failure of CH rules out the required GCH by considering the power set of a countably
+  infinite set. Consistency of the full conjunction under GCH remains to be
+  established.

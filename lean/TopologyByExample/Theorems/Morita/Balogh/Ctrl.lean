@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Balogh.Setup
+public import TopologyByExample.Theorems.SparseTwin077
 
 /-!
 # Balogh's construction: the lists of requests and of control triples

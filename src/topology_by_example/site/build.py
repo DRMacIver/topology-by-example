@@ -10,25 +10,37 @@ template variable, and (after writing) any internal link or anchor that does not
 
 from __future__ import annotations
 
+import collections
 import contextlib
+from concurrent.futures import Future, ThreadPoolExecutor
 import dataclasses
 import functools
-import hashlib
+import itertools
 import json
 import math
 import os
+import posixpath
 import re
+import select
 import shutil
+import signal
+import sys
+import threading
+import time
 import unicodedata
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable, Iterator
 from urllib.parse import urlsplit
 
-from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
+from jinja2 import BytecodeCache, Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
+from jinja2.compiler import CodeGenerator
+from jinja2.runtime import Context
 from markupsafe import Markup, escape
 
-from .. import REPO_ROOT, SOURCES_DIR
+from .. import REPO_ROOT, SOURCES_DIR, _query
+from ..journal import JournalPaper, discover_journal_papers
 from ..content import space_requirements
 from ..content import (
     BOOKS,
@@ -37,6 +49,7 @@ from ..content import (
     Content,
     Expr,
     Forms,
+    GLOSSARY_TOPICS,
     HOME_FILE,
     RESULTS_DIR,
     Theorem,
@@ -51,6 +64,7 @@ from ..content import (
     load_content,
     member_order_key,
     space_row,
+    theorem_bits,
     validate_content,
 )
 from ..slices import (ImpossibleCombination, Independent, Open, Refuted, SolutionExpression, Unresolved, Witness, check_slice,
@@ -63,8 +77,6 @@ from ..open_problems import (
     TIER_DESCRIPTIONS,
     TIER_POINTS,
     problem_points,
-    DEFAULT_CATALOGUE_PATH,
-    DEFAULT_SOLUTIONS_PATH,
     OpenProblemEntry,
     OpenProblemsCatalogue,
     SolutionRecord,
@@ -75,16 +87,141 @@ from ..open_problems import (
     SIDE_LABELS,
 )
 from ..problem_links import consequences, link_proofs, negate, read_links
-from .check import PageScan, check_output, scan_text
+from . import check as _check
+from .check import PageScan, check_output, native_page, scan_text
+from .glossary import (
+    GLOSSARY_KINDS,
+    GLOSSARY_TOPIC_LABELS,
+    GlossaryItem,
+    build_glossary_items,
+    glossary_client_data,
+)
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
-from .lean_pages import (COMPACT_PREFIX, CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, compact_module,
+from . import native, views
+from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, _decl_from_native
+from .lean_pages import (COMPACT_PREFIX, LIBRARY, ROLES, Decl, Module, compact_module,
                          fragment, highlight, is_content_check_module, load_library, write_certificate_sources)
-from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
+from .publish import (Exclusions, RowClass, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
-from .render import EXCLUDED, Renderer, SiteError, math_html, notation_html, notation_text, plain_text
+from .render import (EXCLUDED, Renderer, SiteError, accept_formulas, math_html, notation_html, notation_text,
+                     plain_text, valid_formulas)
 from ..yaml_load import safe_load_yaml
+
+class _LazyDeclMap(collections.abc.Mapping):
+    """Mapping from full Lean declaration name to ``(Module, Decl)`` backed by ``_query.LeanLibrary``.
+
+    Avoids materializing ~200,000 Python ``Decl`` objects during site builds: containment and
+    ``(page, anchor)`` lookups stay in Rust, and individual ``Decl`` instances are constructed
+    and cached only when requested.
+    """
+
+    __slots__ = ("_lib", "_modules", "_released", "_cache")
+
+    def __init__(self, lib, modules: list[Module], *, release_nondef_proofs: bool) -> None:
+        self._lib = lib
+        self._modules = modules
+        self._released = release_nondef_proofs
+        self._cache: dict[str, tuple[Module, Decl]] = {}
+
+    def __contains__(self, key: object) -> bool:
+        if not isinstance(key, str):
+            return False
+        return key in self._cache or self._lib.contains_decl(key)
+
+    def __getitem__(self, key: str) -> tuple[Module, Decl]:
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        loc = self._lib.lookup_decl(key)
+        if loc is None:
+            raise KeyError(key)
+        mod_idx, item_idx = loc
+        mod = self._modules[mod_idx]
+        released = self._released and not mod.certificate_mode
+        raw = self._lib.decl_at(mod_idx, item_idx, released)
+        res = (mod, _decl_from_native(raw, released))
+        self._cache[key] = res
+        return res
+
+    def get(self, key: str, default=None):
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit
+        loc = self._lib.lookup_decl(key)
+        if loc is None:
+            return default
+        mod_idx, item_idx = loc
+        mod = self._modules[mod_idx]
+        released = self._released and not mod.certificate_mode
+        raw = self._lib.decl_at(mod_idx, item_idx, released)
+        res = (mod, _decl_from_native(raw, released))
+        self._cache[key] = res
+        return res
+
+    def lookup_page_anchor(self, key: str) -> tuple[str, str] | None:
+        hit = self._cache.get(key)
+        if hit is not None:
+            return hit[0].page, hit[1].anchor
+        loc = self._lib.lookup_anchor(key)
+        if loc is None:
+            return None
+        mod_idx, anchor = loc
+        return self._modules[mod_idx].page, anchor
+
+    def decl_hrefs(self) -> dict[str, str]:
+        return self._lib.decl_hrefs([m.page for m in self._modules])
+
+    def __len__(self) -> int:
+        return self._lib.decl_count()
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._lib.decl_names())
+
+    def non_tbe_names(self) -> list[str]:
+        return self._lib.non_tbe_decl_names()
+
+    def __reduce__(self):
+        out: dict[str, tuple[Module, Decl]] = {}
+        for m in self._modules:
+            for d in m.decls:
+                if d.name:
+                    out.setdefault(d.name, (m, d))
+        return (dict, (out,))
+
+
+#: Highlight Lean code with the Rust port of :func:`.lean_pages.highlight`'s fast path (the Python
+#: one is kept as its reference: ``tests/test_native_site.py`` compares the two).
+NATIVE_HIGHLIGHT = True
+
+#: Whether the Rust renderer renders the Lean module pages (:mod:`.native`), which
+#: ``tests/test_site_data.py`` compares with the pages Jinja renders. Read when the site is made.
+NATIVE_LEAN_PAGES = True
+#: whether the pages whose templates read only a view (``native.VIEW_TEMPLATES``) are rendered by
+#: the Rust renderer
+NATIVE_VIEW_PAGES = hasattr(_query, "PageRenderer")
+#: render open-problem catalogue pages natively in Rust (`tbe_site::catalogue`)
+NATIVE_CATALOGUE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "CataloguePages")
+#: render theorem pages natively in Rust (`tbe_site::theorem`)
+NATIVE_THEOREM_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "TheoremPages")
+#: render standalone space pages natively in Rust (`tbe_site::space`)
+NATIVE_SPACE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "SpacePages")
+#: render property pages natively in Rust (`tbe_site::property`)
+NATIVE_PROPERTY_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "PropertyPages")
+#: render family pages natively in Rust (`tbe_site::family`)
+NATIVE_FAMILY_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "FamilyPages")
+#: whether the Rust renderer also renders the templates that read the builder itself, asking it
+#: what Jinja would ask (``native.live_html``): then Jinja renders no page of a build (but those
+#: of ``native.JINJA_TEMPLATES``, where the Lean module pages are not the native renderer's)
+NATIVE_LIVE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query.PageRenderer, "render_live")
+
+#: whether a build in one process hands each page it renders to a thread of the extension that
+#: writes and scans it (``_query.PageSink``) while the next is rendered
+PAGE_SINK = hasattr(_query, "PageSink")
+
+#: how many pages rendered from views a build in one process hands to the native renderer at once
+VIEW_BATCH = 256
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
@@ -130,6 +267,19 @@ def _is_url(src: str) -> bool:
 
 _HAS_MATH = re.compile(r'class=\\?"math[ \\"]')
 
+
+def _has_math(html: str) -> bool:
+    """Whether :data:`_HAS_MATH` matches (by plain searches, which are much faster on a large page)."""
+    for prefix in ('class="math', 'class=\\"math'):
+        i = html.find(prefix)
+        while i >= 0:
+            i += len(prefix)
+            if html[i:i + 1] in (" ", "\\", '"'):
+                return True
+            i = html.find(prefix, i)
+    return False
+
+
 #: Display notation for operators in witness expressions: an infix symbol by operator id (as the
 #: prose writes them: $X \sqcup Y$, $X \times Y$). An operator without one is written as
 #: ``Name(arg, ...)``.
@@ -154,21 +304,60 @@ DECIDE_LOOKUP_MAX = 8
 
 KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
              "operator": "operators", "axiom": "axioms", "slice": "slices", "problem": "problems",
-             "family": "families"}
+             "family": "families", "glossary": "glossary"}
 #: where each kind's pages are in the built site (named as the reader meets them: a slice is a
 #: "monograph", an operator a "construction"); ``KIND_DIRS`` are the directories of content/
 OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "monographs"}
 
+#: the table of the listed content that holds each kind of record
+_RECORD_TABLES = {"property": "properties", "space": "spaces", "theorem": "theorems", "operator": "operators",
+                  "axiom": "axioms", "slice": "slices", "problem": "open_problems", "family": "families",
+                  "glossary": "glossary"}
+
+
+def _memo(method):
+    """Remember a :class:`Site` method's results by its arguments, for one that depends on nothing
+    but them and the finished model (the pages ask the same names, links and phrases hundreds of
+    thousands of times). An error is raised again by each call; unhashable arguments are not
+    remembered. Each rendering process has its own memory (it is not pickled)."""
+    name = method.__name__
+
+    @functools.wraps(method)
+    def remembered(self, *args, **kwargs):
+        key = (args, tuple(kwargs.items())) if kwargs else args
+        try:
+            cache = self.__dict__["_memos"][name]
+        except KeyError:
+            cache = self.__dict__.setdefault("_memos", {}).setdefault(name, {})
+        try:
+            return cache[key]
+        except KeyError:
+            out = cache[key] = method(self, *args, **kwargs)
+            return out
+        except TypeError:  # an unhashable argument
+            return method(self, *args, **kwargs)
+
+    return remembered
+
+
 #: The sidebar: groups of destinations, in order. Each destination is (page, label, kind whose
 #: count is shown or None); the pages of a kind's directory count as that destination's section.
 NAV_GROUPS = (
-    ("Catalogue", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
+    ("Catalogue", (("glossary/index.html", "Glossary", "glossary"),
+                   ("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
                    ("cardinals/index.html", "Cardinal functions", None),
                    ("theorems/index.html", "Theorems", "theorem"),
                    ("constructions/index.html", "Constructions", "operator"))),
     ("Explore", (("grid.html", "The grid", None), ("implications/index.html", "Implications", None),
-                 ("find.html", "Find an example", None))),
-    ("Research", (("monographs/index.html", "Monographs", "slice"), ("problems/index.html", "Open problems", "problem"),
+                 ("find.html", "Find & query", None),
+                 ("query-guide/index.html", "Query handbook", None))),
+    ("Progress", (("problems/bounds.html", "Bounds", "bounds"),
+                  ("problems/leaderboard.html", "Leaderboard", "leaderboard"),
+                  ("problems/index.html", "Open problems", "problem"),
+                  ("problems/resolved/index.html", "Resolved log", "resolved"),
+                  ("problems/faq.html", "Agent FAQ", "faq"))),
+    ("Research", (("journal/index.html", "Journal", "journal"),
+                  ("monographs/index.html", "Monographs", "slice"),
                   ("axioms/index.html", "Axioms beyond ZFC", "axiom"), ("lean/index.html", "The Lean library", None))),
     ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
                ("errata.html", "Errata", None))),
@@ -286,6 +475,9 @@ class SiteConfig:
     #: directory holding monograph source metadata (``monographs/*/monograph.yaml`` and ``wip/*/``);
     #: ``"auto"`` uses ``repo_root / "monographs"`` when ``monographs_dir`` is set
     monographs_source_dir: Path | str | None = "auto"
+    #: directory holding journal articles (``journal/<NNNNN>-<slug>/paper.yaml``);
+    #: ``"auto"`` uses ``repo_root / "journal"`` for the repository's own ``content/``
+    journal_dir: Path | str | None = "auto"
     #: path to the formalized open-problems catalogue JSON (``"auto"`` loads
     #: ``notes/open-problems-survey/catalogue.json`` for the repository's own ``content/``)
     open_problems_catalogue: Path | str | None = "auto"
@@ -362,16 +554,17 @@ def load_sources() -> Sources:
     from ..compare_pibase import load_pinned as load_pibase_disagreements
     from ..crosswalk import STEEN_SEEBACH_PIBASE
 
-    refs = load_references()
+    bib = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
+    book_sources = {b: load_source(SOURCES_DIR / b) for b in BOOKS}
+    refs = load_references(book_sources=book_sources, index=bib)
     pinned = load_pinned()
     notes = {d["subject"]: d.get("note", "") for d in pinned if d.get("source") == "grid"}
-    bib = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
     pbs = SOURCES_DIR / "pi-base" / "snapshot.yaml"
     mls = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--mathlib" / "snapshot.yaml"
     return Sources(
         refs=refs,
-        books=book_claims(),
-        book_sources={b: load_source(SOURCES_DIR / b) for b in BOOKS},
+        books=book_claims(book_sources=book_sources),
+        book_sources=book_sources,
         bibliography=bib,
         pinned_notes=notes,
         pinned_differences=pinned,
@@ -391,7 +584,7 @@ def load_sources() -> Sources:
 CITATION_GROUPS = ("space", "theorem", "other")
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Citation:
     """A place on the site whose prose links to a record: ``href`` (from the site root, with the
     anchor of the proof or result where there is one) and the reader-facing ``label``."""
@@ -550,21 +743,122 @@ class StudyView:
         return sorted(out.items())
 
 
+@contextlib.contextmanager
+def _no_collection() -> Iterator[None]:
+    """Without the cyclic garbage collector, for a computation that makes millions of objects it
+    keeps (the model's rows): every collection in between walks them all again, which was a
+    quarter of the time of computing the model. What becomes garbage meanwhile is freed by
+    reference counting, or by the collector afterwards."""
+    import gc
+
+    was = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if was:
+            gc.enable()
+
+
+class _CompiledTemplates(BytecodeCache):
+    """The compiled templates, kept for the life of the process: every :class:`Site` has its own
+    environment (its globals name the site), and without this each one would parse and compile
+    every template it uses again, which is most of the time of a small build. A template whose
+    source has changed is compiled again (the bucket's checksum is of the source)."""
+
+    def __init__(self) -> None:
+        self.codes: dict[str, tuple[str, object]] = {}
+
+    def load_bytecode(self, bucket) -> None:
+        known = self.codes.get(bucket.key)
+        if known is not None and known[0] == bucket.checksum:
+            bucket.code = known[1]
+
+    def dump_bytecode(self, bucket) -> None:
+        self.codes[bucket.key] = (bucket.checksum, bucket.code)
+
+
+_COMPILED = _CompiledTemplates()
+
+
+class _Templates(CodeGenerator):
+    """Jinja's code generator, writing a value under autoescaping through the environment's
+    ``escape_out`` (:func:`_query.escape_out`: the same text as ``markupsafe.escape`` gives, not
+    wrapped in a new ``Markup``) where it has one. A page writes a few thousand values."""
+
+    def _output_child_pre(self, node, frame, finalize) -> None:
+        if frame.eval_ctx.autoescape and not frame.eval_ctx.volatile and _ESCAPE_OUT is not None:
+            self.write("environment.escape_out(")
+            if finalize.src is not None:
+                self.write(finalize.src)
+        else:
+            super()._output_child_pre(node, frame, finalize)
+
+
+_ESCAPE_OUT = getattr(_query, "escape_out", None)
+
+#: the functions of the bound methods a template has called that take no context, evaluation
+#: context or environment from Jinja (:class:`_Calls`)
+_PLAIN_METHODS: set = set()
+
+
+class _Calls(Context):
+    """Jinja's template context, calling a plain bound method (every ``site.…(…)`` of a template)
+    directly: ``Context.call`` asks of each call anew whether the callable wants the context,
+    which is a good part of a page with thousands of calls."""
+
+    def call(__self, __obj, *args, **kwargs):  # noqa: N805 (Jinja's signature)
+        if type(__obj) is _MethodType:
+            function = __obj.__func__
+            if function in _PLAIN_METHODS:
+                if kwargs:
+                    kwargs.pop("_block_vars", None)
+                    kwargs.pop("_loop_vars", None)
+                try:
+                    return __obj(*args, **kwargs)
+                except StopIteration:
+                    return __self.environment.undefined(
+                        "value was undefined because a callable raised a StopIteration exception")
+            if not hasattr(function, "jinja_pass_arg"):
+                _PLAIN_METHODS.add(function)
+        return Context.call(__self, __obj, *args, **kwargs)
+
+
+_MethodType = type(_COMPILED.load_bytecode)
+
+
+#: the Rust kernel's closure of the facts under the premises of derivations
+#: (:meth:`Site._compute_facts`, whose loop is the reference), if the extension has it
+_FACT_CLOSURE = getattr(_query, "fact_closure", None)
+_COMPUTE_FACTS = getattr(_query, "compute_facts", None)
+#: ``Renderer.content_links`` of many bodies at once (``tbe_kernels::mdlinks``), which leaves to
+#: it the bodies it does not read as that does; None: each body is read by it (the reference)
+_CONTENT_LINKS = getattr(_query, "content_links", None)
+_CONTENT_CITATION_KEYS = getattr(_query, "content_citation_keys", None)
+#: the threads that read the links of the bodies (:meth:`Site._body_links`)
+LINK_THREADS = 4
+
+
 class Site:
     """The site model. ``full`` is the whole content; ``c`` is what the site lists: in a
     publishing build, the Lean-verified part (:func:`.publish.lean_only`, restricted to listed
     spaces); with ``drafts``, everything."""
 
     def __init__(self, c: Content, out_dir: Path, config: SiteConfig, sources: Sources,
-                 repo_root: Path = REPO_ROOT):
+                 repo_root: Path = REPO_ROOT, *, aside: bool = False, validated: bool = False):
+        #: compute independent parts of the model in forked processes (:func:`_aside`)
+        self._aside = aside
+        #: the caller validates ``c`` as it is (``validate_content``, before or meanwhile) and
+        #: fails if it has problems: what that checks is not checked again here
+        self._validated = validated
         #: everything in content/ (for resolving links to items a build leaves out)
         self.all = c
         self.drafts = config.drafts
         #: what this build starts from: everything with drafts; otherwise without the slices in
         #: progress (``publish.publishable``)
         self.full = c if config.drafts else publishable(c)
-        if self.full is not c and "_rows" in c.__dict__:
-            self.full.__dict__["_rows"] = c._rows
+        if self.full is not c:
+            self.full.share_derived_caches(c)
         self.out = out_dir.resolve()
         self.config = config
         self.monographs: list[MonographEntry] = []
@@ -574,6 +868,17 @@ class Site:
         self.monograph_by_slice: dict[str, MonographEntry] = {}
         self.monograph_by_id: dict[str, MonographEntry] = {}
         self.standalone_monographs: list[MonographEntry] = []
+        self.journal_papers: list[JournalPaper] = []
+        j_dir_cfg = config.journal_dir
+        if j_dir_cfg == "auto":
+            candidate_j = repo_root.resolve() / "journal"
+            j_dir = candidate_j if (c.root.resolve() == CONTENT_DIR.resolve() and candidate_j.is_dir()) else None
+        else:
+            j_dir = Path(j_dir_cfg).resolve() if j_dir_cfg is not None else None
+            if j_dir is not None and not j_dir.is_dir():
+                raise SiteError(f"journal directory not found: {j_dir_cfg}")
+        if j_dir is not None:
+            self.journal_papers = discover_journal_papers(j_dir, require_pdfs=False)
         pdf_dir: Path | None = None
         if config.monographs_dir is not None:
             pdf_dir = Path(config.monographs_dir).resolve()
@@ -668,10 +973,38 @@ class Site:
                 sol_path = self.repo_root / "data" / "open-problems" / "solutions"
         else:
             sol_path = Path(sol_cfg).resolve() if sol_cfg is not None else None
-        self.catalogue: OpenProblemsCatalogue | None = (
-            load_open_problems_catalogue(cat_path, sol_path, self.repo_root)
-            if cat_path is not None else None
-        )
+        self.catalogue: OpenProblemsCatalogue | None = None
+
+        def catalogue() -> None:
+            self.catalogue = (
+                load_open_problems_catalogue(cat_path, sol_path, self.repo_root)
+                if cat_path is not None else None
+            )
+            from ..scoring import (
+                DEFAULT_BOUNTIES_REL,
+                DEFAULT_CATALOGUE_BOUNTIES_REL,
+                DEFAULT_ROW_AWARDS_REL,
+                DEFAULT_SNAPSHOTS_REL,
+                load_bounties,
+                load_bounds_history,
+                load_catalogue_bounties,
+                load_row_awards,
+                resolve_all_bounties,
+                row_credits,
+            )
+            if self.catalogue is not None:
+                self.bounds_history = load_bounds_history(self.repo_root / DEFAULT_SNAPSHOTS_REL)
+                standalone_b = load_bounties(self.repo_root / DEFAULT_BOUNTIES_REL)
+                b_since, cat_b = load_catalogue_bounties(self.repo_root / DEFAULT_CATALOGUE_BOUNTIES_REL)
+                self.bounties = resolve_all_bounties(
+                    self.catalogue, standalone_b, cat_b, bounty_since=b_since
+                )
+                self.row_awards = list(row_credits(load_row_awards(self.repo_root / DEFAULT_ROW_AWARDS_REL)))
+            else:
+                self.bounds_history = []
+                self.bounties = []
+                self.row_awards = []
+
         self.mathlib_decls = {}
         if sources.refs is not None and sources.refs.mathlib_crosswalk is not None:
             from ..content import mathlib_declarations
@@ -684,54 +1017,132 @@ class Site:
         self.scans: dict[str, PageScan] = {}
         self._staging: Path | None = None
         self._scan_resources = False
+        self._data_written = False
         self.exclusions = Exclusions()
-        self._load_lean()
-        self.answer_paths = {}
-        self.answer_proofs = {}
-        if self.catalogue and cat_cfg == 'auto' and self.lean_dir:
-            names = {p.id: p.lean_name for p in self.catalogue.problems}
-            report = read_links(names, (d for _, d in self.lean_decl.values()))
-            records = {p.id: p.solution.resolution for p in self.catalogue.problems
-                       if p.solution is not None}
-            self.answer_proofs = link_proofs(report)
-            for hub in consequences(report, records)['hubs']:
-                self.answer_paths[hub['id']] = hub['if_proved']
-                self.answer_paths[negate(hub['id'])] = hub['if_disproved']
-        self._compute()
+
+        def lean() -> None:
+            # (the catalogue of open problems and its bounties too: the model's other processes
+            # read neither, nor does what this one does before they are started).
+            # Run _load_lean (whose parse_lean_files releases the GIL in Rust) concurrently with
+            # catalogue() + scoring on the main thread, joining before lean() returns so no thread
+            # survives past _compute().
+            if self.lean_dir is not None and cat_path is not None:
+                lean_err: list[BaseException] = []
+
+                def _run_lean() -> None:
+                    try:
+                        self._load_lean()
+                    except BaseException as exc:  # noqa: BLE001
+                        lean_err.append(exc)
+
+                t = threading.Thread(target=_run_lean, name="load-lean")
+                t.start()
+                try:
+                    catalogue()
+                finally:
+                    t.join()
+                if lean_err:
+                    raise lean_err[0]
+            else:
+                catalogue()
+                self._load_lean()
+            self.answer_paths = {}
+            self.answer_proofs = {}
+            if self.catalogue and cat_cfg == 'auto' and self.lean_dir:
+                from ..problem_links import MODULE as _LINKS_MODULE
+                names = {p.id: p.lean_name for p in self.catalogue.problems}
+                link_decls = (
+                    d
+                    for m in self.lean_modules
+                    if m.name == _LINKS_MODULE or m.name.startswith(_LINKS_MODULE + ".")
+                    for d in m.decls
+                )
+                report = read_links(names, link_decls)
+                records = {p.id: p.solution.resolution for p in self.catalogue.problems
+                           if p.solution is not None}
+                self.answer_proofs = link_proofs(report)
+                for hub in consequences(report, records)['hubs']:
+                    self.answer_paths[hub['id']] = hub['if_proved']
+                    self.answer_paths[negate(hub['id'])] = hub['if_disproved']
+
+        # (the model's other processes do not read the library: it is loaded while they work)
+        with _no_collection():  # (for a caller that builds a Site itself)
+            self._compute(lean)
         self._compute_citations()
         self._resolve_lean_links()
         if not config.full_lean_pages:
             self._compact_lean_modules()
-        # Only a module's own page shows its proofs: each is read again when that page renders.
+        self._adopt_conditional_proofs()
+        # Only a module's own page shows its proofs: each is read again when that page renders
+        # (the native renderer keeps them, for it renders the module pages here).
+        if NATIVE_LEAN_PAGES and self.lean_modules:
+            if all("_native_lib" in m.__dict__ and not m.compact and not m.certificate_mode for m in self.lean_modules):
+                self._native_lean_proofs = True
+            else:
+                self._native_lean_proofs = native.lean_proofs(self)
         for m in self.lean_modules:
             m.release_proofs()
 
     def _init_rendering(self) -> None:
-        """The body renderer and the template environment (not pickled: :meth:`__getstate__`)."""
-        self.renderer = Renderer(self.all.root, self.repo_root, self.content_url, self.source_url)
-        self.env = Environment(
+        """The body renderer (not pickled: :meth:`__getstate__`); :attr:`env` is built lazily."""
+        self.renderer = Renderer(
+            self.all.root, self.repo_root, self.content_url, self.source_url,
+            symlink_free_root=getattr(self.all, "_symlink_free_root", None),
+        )
+        self.__dict__.pop("env", None)
+
+    @functools.cached_property
+    def env(self) -> Environment:
+        env = Environment(
             loader=PackageLoader("topology_by_example.site", "templates"),
             autoescape=select_autoescape(["html"]),
             undefined=StrictUndefined,
             trim_blocks=True,
             lstrip_blocks=True,
+            auto_reload=False,  # (a build reads each template once: no check of its file per page)
+            bytecode_cache=_COMPILED,
         )
-        self.env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK,
-                                LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
-        self.env.filters["json_script"] = json_script
-        self.env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
+        env.context_class = _Calls
+        if _ESCAPE_OUT is not None:
+            env.code_generator_class = _Templates
+            env.escape_out = _ESCAPE_OUT
+        env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK,
+                           LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
+        env.filters["json_script"] = json_script
+        env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
         # the open-problems catalogue's informal notation (``X_i``, ``2^{aleph_0}``): render.notation_html
-        self.env.filters["notation"] = notation_html
+        env.filters["notation"] = notation_html
         # what an open-problem award establishes ("consistent_not" → "Negation consistent with ZFC")
-        self.env.filters["side_label"] = lambda side: SIDE_LABELS.get(side, side)
-        self.env.filters["notation_text"] = notation_text
+        env.filters["side_label"] = lambda side: SIDE_LABELS.get(side, side)
+        env.filters["notation_text"] = notation_text
+        return env
+
+    def _memo_table(self, name: str) -> dict:
+        """The table ``name`` of what this process remembers of the finished model (as
+        :func:`_memo`'s: not pickled)."""
+        try:
+            return self.__dict__["_memos"][name]
+        except KeyError:
+            return self.__dict__.setdefault("_memos", {}).setdefault(name, {})
+
+    @property
+    def _cell_reasons(self) -> dict:
+        return self._memo_table("cell_reason")
+
+    @property
+    def _reasons(self) -> dict:
+        return self._memo_table("reason")
 
     def __getstate__(self) -> dict:
         """For a page-rendering worker started without ``fork``: everything but the renderer and the
         template environment, which :meth:`__setstate__` makes afresh."""
         state = dict(self.__dict__)
-        for k in ("renderer", "env", "_theorem_uses_index", "_space_examples_index", "_axiom_derived_values",
-                  "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache"):
+        for k in ("renderer", "env", "_theorem_uses_index", "_theorem_witnessed_index",
+                  "_theorem_impossible_index", "_example_table", "_space_examples_index", "_axiom_derived_values",
+                  "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_resolvers", "_witnessed_li_cache",
+                  "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
+                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
+                  "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread"):
             state.pop(k, None)
         return state
 
@@ -741,8 +1152,242 @@ class Site:
 
     # ----- computed views
 
-    def _compute(self) -> None:
+    #: what :meth:`_compute_studies` sets
+    _STUDY_STATE = ("rows", "studies", "_theorem_sets", "_results", "_sparse_status")
+
+    def _compute_studies(self, slice_ids: list[str] | None = None) -> None:
+        """Decide every study's combinations and make their views. Needs the listed content
+        (``self.c``) but not the grid, and nothing else needs the rows it derives (those of every
+        example), so :meth:`_compute` may run it in another process."""
+        full, c, ex = self.full, self.c, self.exclusions
+        self.rows: dict[str, list[RowView]] = {}
+        self.studies: dict[str, StudyView] = {}
+        self._theorem_sets: dict[tuple[str, ...], tuple[str, ...]] = {}
+        self._results: dict[str, dict[int, Any]] = {}
+        self._sparse_status: dict[str, dict] = {}
+        all_digest = all_laws = None  # input_digest(self.all) and its laws, for every sparse study
+        pub_recon_cat = full_recon_cat = None
+        target_ids = sorted(full.slices) if slice_ids is None else slice_ids
+        sparse_slices = [full.slices[sid] for sid in target_ids if full.slices[sid].sparse is not None]
+        shared_sparse_checked: dict | None = None
+        if len(sparse_slices) >= 2:
+            from ..sparse_studies import (input_digest, laws_of, prefetch_projections,
+                                          prefetch_recipes, solution_ids)
+            if not self._validated:
+                all_digest = input_digest(self.all)
+                try:
+                    all_laws = laws_of(self.all, all_digest)
+                except (ValueError, IndexError, KeyError, TypeError):
+                    all_laws = None
+                if all_laws is not None:
+                    prefetch_projections(self.all, sparse_slices, all_laws)
+            batch_recipes = []
+            for s in sparse_slices:
+                for w in s.sparse.witnesses.values():
+                    if not solution_ids(w["recipe"]):
+                        batch_recipes.append((w["recipe"], ()))
+                for entry in s.sparse.conditional_recipes:
+                    batch_recipes.append((entry.recipe, entry.axioms))
+            shared_sparse_checked = prefetch_recipes(full, batch_recipes)
+        for sid in target_ids:
+            s = full.slices[sid]
+            sparse_refutations = None
+            solutions = None
+            if s.sparse is not None:
+                from ..reconstruction import catalogue_rows
+                from ..sparse_studies import (check_sparse, conditional_refutations, input_digest,
+                                              laws_of, proof_problems, solution_catalogue, sparse_status)
+                if self._validated:
+                    # (validate_content makes this check of each sparse study of the content)
+                    bad = []
+                else:
+                    if all_digest is None:
+                        all_digest = input_digest(self.all)
+                        try:
+                            all_laws = laws_of(self.all, all_digest)
+                        except (ValueError, IndexError, KeyError, TypeError):
+                            all_laws = None  # each study then says what is wrong with them
+                    bad = proof_problems(self.all, s, self.lean_dir, all_digest, all_laws)
+                if bad:
+                    raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
+                if pub_recon_cat is None:
+                    pub_recon_cat = catalogue_rows(self.pub)
+                solutions = solution_catalogue(self.pub, s.sparse.witnesses.values(), base_catalogue=pub_recon_cat)
+                if self.pub is full or self._pub_matches_full:
+                    full_solutions = solutions
+                else:
+                    if full_recon_cat is None:
+                        full_recon_cat = catalogue_rows(full)
+                    full_solutions = solution_catalogue(full, s.sparse.witnesses.values(), base_catalogue=full_recon_cat)
+                report = check_sparse(
+                    full,
+                    s,
+                    lean_dir=self.lean_dir,
+                    prechecked_problems=bad,
+                    catalogue=full_solutions,
+                    prefetched=shared_sparse_checked,
+                )
+                if s.lean is None and not s.sparse.manifest.get("external_sat"):
+                    ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
+                for problem in report.problems:
+                    ex.rows_expected.append((sid, "certificate", "verification", problem))
+                sparse_refutations = conditional_refutations(full, s)
+                self._sparse_status[sid] = sparse_status(full, s, report, refutations=sparse_refutations)
+            else:
+                report = check_slice(full, s)
+            self._results[sid] = report.results
+            imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
+            bits = self._impossible_bits(s, imp)
+            # When pub matches full with all spaces listed and check_sparse reported no problems,
+            # every unconditional sparse witness of s was already revalidated against the exact same
+            # verified material in check_sparse above.
+            verified_sparse = (
+                s.sparse is not None
+                and self._pub_matches_full
+                and not report.problems
+                and (s.lean is not None or bool(s.sparse.manifest.get("external_sat")))
+            )
+            views = [
+                self._row_view(s, r, res, imp, bits, solutions=solutions,
+                               verified_sparse_witness=verified_sparse and isinstance(res, Witness) and not res.requires)
+                for r, res in report.results.items()
+            ]
+            views.sort(key=lambda v: v.row, reverse=True)
+            self.rows[sid] = views
+            if self.c._rows is not full._rows:
+                # Prefetch operator-node expression rows on self.c in batch so _study_view's
+                # _used_theorems does not re-evaluate thousands of witness trees serially.
+                from ..content import prefetch_rows
+                to_prefetch = []
+                for v in views:
+                    if (v.kind == "witness" or (self.drafts and v.kind == "expected" and v.direction == "witness")):
+                        e = v.expression
+                        if e is not None and not isinstance(e, (str, SolutionExpression)):
+                            ax = sorted({a for x in expr_leaves(e) for a in space_requirements(full, x)})
+                            to_prefetch.append((e, ax))
+                if to_prefetch:
+                    prefetch_rows(self.c, to_prefetch, threads=2 if slice_ids is not None else None)
+            self.studies[sid] = self._study_view(s, views, imp, sparse_refutations=sparse_refutations)
+            for v in views:
+                if v.kind == "expected":
+                    ex.rows_expected.append((sid, v.row, v.direction, ", ".join(f"{k} {i}" for k, i in v.awaiting)))
+                elif v.kind == "open":
+                    res = report.results[int(v.row[::-1], 2)]
+                    if isinstance(res, Unresolved) and s.sparse is not None and s.sparse.allow_unresolved:
+                        ex.rows_unresolved.append((sid, v.row))
+                    else:
+                        ex.rows_open.append((sid, v.row))
+                    if isinstance(res, Open):
+                        ex.rows_explained.append((sid, v.row, res.problem))
+            # If recipes were not prefetched in one shared batch across studies, trim after each study.
+            if shared_sparse_checked is None:
+                for content in (full, self.pub, c):
+                    content._rows.trim_expressions(EXPRESSION_ROWS_KEPT)
+        if shared_sparse_checked is not None:
+            for content in (full, self.pub, c):
+                content._rows.trim_expressions(EXPRESSION_ROWS_KEPT)
+
+    def _studies_aside(self) -> Callable[[], None]:
+        """Start :meth:`_compute_studies` (in forked processes, if the build allows); the function
+        returned finishes it: this model then holds what it sets."""
+        if not self._aside:
+            return self._compute_studies
+        ex = self.exclusions
+        names = [f.name for f in dataclasses.fields(ex) if isinstance(getattr(ex, f.name), list)]
+        all_sids = sorted(self.full.slices)
+        from .parallel import default_jobs
+        cpus = os.process_cpu_count() or 1
+        # Pre-warm catalogue_rows once before forking so study workers share it via copy-on-write
+        # instead of each re-computing reconstruction targets.
+        if any(self.full.slices[sid].sparse is not None for sid in all_sids):
+            try:
+                from ..reconstruction import catalogue_rows
+                catalogue_rows(self.pub)
+                if self.pub is not self.full and not self._pub_matches_full:
+                    catalogue_rows(self.full)
+            except Exception:  # noqa: BLE001
+                pass
+        # On 4-vCPU CI runners, cap study workers at 2 so 2 study workers + 1 case worker + parent
+        # fill all 4 cores cleanly without 8-way oversubscription.
+        max_study_workers = 2 if cpus <= 4 else 4
+        n_workers = min(max_study_workers, max(2, default_jobs()), max(1, len(all_sids)))
+        if n_workers <= 1 or len(all_sids) <= 4:
+            buckets = [all_sids]
+        else:
+            # Balance studies heaviest-first (LPT) across workers by witness/property weight
+            # so large sparse studies like homeomorphism-groups don't cluster in one bucket.
+            def _study_weight(sid: str) -> int:
+                sl = self.full.slices[sid]
+                if sl.sparse is not None:
+                    return 200 + len(sl.sparse.manifest.get("witnesses", ())) + len(sl.sparse.conditional_recipes) * 10
+                return 20 + len(sl.properties) * 5
+
+            buckets = [[] for _ in range(n_workers)]
+            loads = [0] * n_workers
+            for sid in sorted(all_sids, key=lambda s: (-_study_weight(s), s)):
+                k = min(range(n_workers), key=loads.__getitem__)
+                buckets[k].append(sid)
+                loads[k] += _study_weight(sid)
+            buckets = [sorted(b) for b in buckets if b]
+
+        worker_threads = max(1, (os.process_cpu_count() or 1) // max(1, len(buckets)))
+
+        def make_task(chunk: list[str]):
+            def task():
+                from .. import content as _cmod
+                _cmod.ROW_THREADS = worker_threads
+                before = {n: len(getattr(ex, n)) for n in names}
+                self._compute_studies(chunk)
+                return ({k: getattr(self, k) for k in self._STUDY_STATE},
+                        {n: getattr(ex, n)[k:] for n, k in before.items() if len(getattr(ex, n)) > k})
+            return task
+
+        waits = [(chunk, _aside(make_task(chunk))) for chunk in buckets]
+
+        def finish() -> None:
+            results = []
+            for chunk, wait in waits:
+                done = wait()
+                if done is None:  # a process failed: fall back to running all studies here
+                    self._compute_studies()
+                    return
+                results.append((chunk, done[0]))
+            self.rows = {}
+            self.studies = {}
+            self._theorem_sets = {}
+            self._results = {}
+            self._sparse_status = {}
+            # Merge per-study dicts in deterministic sorted(full.slices) order.
+            by_sid_state: dict[str, tuple[dict[str, Any], dict[str, list]]] = {}
+            for _, (state, excluded) in results:
+                self._theorem_sets.update(state["_theorem_sets"])
+                for sid in state["rows"]:
+                    by_sid_state[sid] = (state, excluded)
+            for sid in all_sids:
+                state, _ = by_sid_state[sid]
+                self.rows[sid] = state["rows"][sid]
+                self.studies[sid] = state["studies"][sid]
+                self._results[sid] = state["_results"][sid]
+                if sid in state["_sparse_status"]:
+                    self._sparse_status[sid] = state["_sparse_status"][sid]
+            # Merge exclusions ordered by study id (each item's first element is sid).
+            for n in names:
+                merged: list = []
+                for _, (_, excluded) in results:
+                    merged.extend(excluded.get(n, ()))
+                if merged:
+                    sid_rank = {sid: i for i, sid in enumerate(all_sids)}
+                    merged.sort(key=lambda item: sid_rank.get(item[0], len(all_sids)) if isinstance(item, tuple) and item else len(all_sids))
+                    getattr(ex, n).extend(merged)
+
+        return finish
+
+    def _compute(self, meanwhile: Callable[[], None]) -> None:
+        """The model. ``meanwhile`` is work of this process that the other processes of the model
+        do not need: it is done while they run (first, if there are none)."""
         full = self.full
+        if not self._aside:
+            meanwhile()
         ex = self.exclusions
         order = self._space_order(full)
         # Verified values and formal carriers, including partial space profiles.
@@ -766,6 +1411,7 @@ class Site:
             not ex.theorems and not ex.values and not ex.results
             and not any(sc.status != "lean" for sp in full.spaces.values() for sc in sp.conditions.values())
         )
+        self._pub_matches_full = pub_matches_full and not ex.spaces
         if pub_matches_full:
             pub.share_derived_caches(full)
         if self.drafts:
@@ -780,14 +1426,102 @@ class Site:
             else:
                 self.c._rows.update(pub._rows)  # rows already derived from the Lean-verified material
         c = self.c
+        # the rows in ZFC, which the grid and (where there are several) every process of the
+        # model read: derived together, on the kernel's threads, before any process is started
+        from ..content import _theory_table, prefetch_space_rows
+
+        prefetch_space_rows(c, c.spaces)
+        if self._aside:
+            for sid in c.spaces:
+                space_row(c, sid)
+            # Warm the Rust TheoryTable + induced clauses for both c and full before forking
+            # _studies_aside and derived_case_table workers so they share them via copy-on-write.
+            if getattr(c, "theorems", None):
+                _theory_table(c, True)
+                if full._combine_cache is not c._combine_cache:
+                    _theory_table(full, True)
+        studies_done = self._studies_aside()
+
+        def cardinal_tables():
+            from .cardinals import CardinalTables
+            return CardinalTables(self.all, c) if (c.root / "cardinals.yaml").exists() else None
+
+        # (in this process even where others work: handing the tables over, tens of megabytes,
+        # takes as long as making them)
+        cardinals_done = cardinal_tables
+        if self._aside and self._native_links_root() is None:
+            # the links of every body, which the citations are made from when the rest of the
+            # model is there (most of their time, and none of it needs the model)
+            self._links_aside = _aside(lambda: [self.renderer.content_links(text, path)
+                                                for text, path in self._bodies(c)])
+        if self._aside:
+            # the rows under each axiom, which decide the values that are independent, are most
+            # of the work of the grid and the facts: other processes derive them, this one the
+            # rows in ZFC meanwhile
+            from ..content import adopt_derived_cases, derived_case_table
+
+            cpus = os.process_cpu_count() or 1
+            case_procs = 1 if cpus <= 4 else CASE_PROCESSES
+            case_threads = max(1, cpus // max(1, case_procs * 2))
+            parts = [list(c.spaces)[k::case_procs] for k in range(case_procs)]
+
+            def _run_cases(part):
+                from .. import content as _cmod
+                _cmod.ROW_THREADS = case_threads
+                return derived_case_table(c, part)
+
+            waits = [_aside(lambda part=part: _run_cases(part)) for part in parts]
+            # Start the native Rust markdown link extractor on a background thread ONLY AFTER
+            # all _aside processes have forked, so it overlaps with meanwhile()/grid()/cardinals.
+            _links_root = self._native_links_root()
+            if _links_root is not None:
+                _bodies = list(self._bodies(c))
+                _texts = [text for text, _ in _bodies]
+                _paths = [str(path) for _, path in _bodies]
+                _sf = getattr(c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
+                _symlink_free = _sf is not None and str(_sf) == _links_root
+                _links_box: list[Any] = []
+                _links_err: list[BaseException] = []
+
+                def _run_native_links() -> None:
+                    try:
+                        n_thr = min(LINK_THREADS, os.process_cpu_count() or 1)
+                        if _CONTENT_CITATION_KEYS is not None:
+                            _links_box.append((
+                                "keys",
+                                _CONTENT_CITATION_KEYS(_texts, _paths, _links_root, n_thr, _symlink_free),
+                            ))
+                        else:
+                            _links_box.append((
+                                "rels",
+                                _CONTENT_LINKS(_texts, _paths, _links_root, n_thr, _symlink_free),
+                            ))
+                    except BaseException as exc:  # noqa: BLE001
+                        _links_err.append(exc)
+
+                _links_thread = threading.Thread(target=_run_native_links, name="content-links")
+                _links_thread.start()
+                self._links_thread = (_links_thread, _bodies, _links_box, _links_err)
+            meanwhile()
+            # Overlap CardinalTables + read-only caches while waiting for derived_case_table
+            # and study processes on the other cores (none of these read axiom cases).
+            self.cardinals = cardinals_done()
+            cardinals_done = None
+            _ = self.implications
+            if not isinstance(self.lean_decl, _LazyDeclMap):
+                _ = self.lean_decl_hrefs
+            for part, cases_done in zip(parts, waits):
+                done = cases_done()
+                adopt_derived_cases(c, part, derived_case_table(c, part) if done is None else done[0])
         self.cells: list[Cell] = grid(c, self.src.refs, self.src.books)
         self.cell = {(x.space, x.property): x for x in self.cells}
         # facts (values of secondary properties): all of them can be premises of a derivation
         self.fact_cells = all_facts(c)
         self.cell.update({(x.space, x.property): x for x in self.fact_cells})
-        from .cardinals import CardinalTables
-        self.cardinals = CardinalTables(self.all, c) if (c.root / "cardinals.yaml").exists() else None
+        if cardinals_done is not None:
+            self.cardinals = cardinals_done()
         self._compute_facts()
+        self._proofs_aside = self._conditional_proofs_aside()
         # --strict checks each published study's coordinates, not unrelated profile gaps.
         required_cells = {(sid, p) for sl in full.slices.values() if sl.sparse is None
                           for sid in self._slice_closure(full, sl) for p in sl.properties}
@@ -806,48 +1540,7 @@ class Site:
         self.space_order = [s for s in self._display_order(c, order) if s in c.spaces]
         self.space_groups = self._space_groups()
         self.family_order = list(dict.fromkeys(c.spaces[s].family for s in self.space_order if c.spaces[s].family))
-        self.rows: dict[str, list[RowView]] = {}
-        self.studies: dict[str, StudyView] = {}
-        self._theorem_sets: dict[tuple[str, ...], tuple[str, ...]] = {}
-        self._results: dict[str, dict[int, Any]] = {}
-        self._sparse_status: dict[str, dict] = {}
-        for sid, s in sorted(full.slices.items()):
-            sparse_refutations = None
-            if s.sparse is not None:
-                from ..sparse_studies import check_sparse, conditional_refutations, proof_problems, sparse_status
-                bad = proof_problems(self.all, s, self.lean_dir)
-                if bad:
-                    raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
-                report = check_sparse(full, s, lean_dir=self.lean_dir, prechecked_problems=bad)
-                if s.lean is None:
-                    ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
-                for problem in report.problems:
-                    ex.rows_expected.append((sid, "certificate", "verification", problem))
-                sparse_refutations = conditional_refutations(full, s)
-                self._sparse_status[sid] = sparse_status(full, s, report, refutations=sparse_refutations)
-            else:
-                report = check_slice(full, s)
-            self._results[sid] = report.results
-            imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
-            views = [self._row_view(s, r, res, imp) for r, res in report.results.items()]
-            views.sort(key=lambda v: v.row, reverse=True)
-            self.rows[sid] = views
-            self.studies[sid] = self._study_view(s, views, imp, sparse_refutations=sparse_refutations)
-            for v in views:
-                if v.kind == "expected":
-                    ex.rows_expected.append((sid, v.row, v.direction, ", ".join(f"{k} {i}" for k, i in v.awaiting)))
-                elif v.kind == "open":
-                    res = report.results[int(v.row[::-1], 2)]
-                    if isinstance(res, Unresolved) and s.sparse is not None and s.sparse.allow_unresolved:
-                        ex.rows_unresolved.append((sid, v.row))
-                    else:
-                        ex.rows_open.append((sid, v.row))
-                    if isinstance(res, Open):
-                        ex.rows_explained.append((sid, v.row, res.problem))
-            # The rows of this study's examples are not wanted again until its pages render,
-            # which derives the few it shows.
-            for content in (full, self.pub, c):
-                content._rows.trim_expressions(EXPRESSION_ROWS_KEPT)
+        studies_done()
         for content in (full, self.pub, c):
             content._rows.max_expressions = EXPRESSION_ROWS_KEPT
         published = [x for x in c.slices if not c.slices[x].in_progress]
@@ -1107,26 +1800,45 @@ class Site:
                 "f": f"{self.filter_text('property', pid)} | {gname}",
             })
         scores = self.space_coolness_scores
+        # The loop over every cell (spaces x properties: a million) is the kernel's
+        # (``_query.grid_rows``), which gives each space's letters, its independent columns and
+        # its expected ones; the loop written out below is its reference.
+        from ..content_lean import kb_reference
+
+        grid_rows = None if kb_reference() else getattr(_query, "grid_rows", None)
+        rows = None
+        if grid_rows is not None:
+            rows = grid_rows(self.cell, list(self.space_order), list(all_props),
+                             [self.c.properties[pid].main for pid in all_props], self._shown_fact_keys,
+                             GRID_CLASS, {v: ch.upper() for v, ch in GRID_CLASS.items()}, bool(self.drafts))
         spaces_out = []
-        for sid in self.space_order:
+        for row, sid in enumerate(self.space_order):
             chars: list[str] = []
             exp: list[int] = []
             # Keep cases from distinct axiom regimes separate, even when they concern one space.
             cases: dict[tuple[str, ...], list[int]] = {}
-            for ci, pid in enumerate(all_props):
-                cell = self.cell.get((sid, pid))
-                v = cell.value if cell is not None else "unknown"
-                ch = GRID_CLASS[v]
-                if not self.c.properties[pid].main and not self.has_fact_anchor(sid, pid):
-                    ch = ch.upper()
-                chars.append(ch)
-                if v == "independent" and cell is not None:
-                    record = self.c.spaces[sid].values.get(pid)
-                    for case in (record.cases if record else cell.cases):
-                        if case.status == "lean":
-                            cases.setdefault(tuple(sorted(case.axioms)), []).append(2 * ci + int(case.value))
-                if self.drafts and cell is not None and v != "unknown" and cell.status != "lean":
-                    exp.append(ci)
+            if rows is not None:
+                letters, independent, exp = rows[row]
+                chars.append(letters)
+            else:
+                independent = []
+                for ci, pid in enumerate(all_props):
+                    cell = self.cell.get((sid, pid))
+                    v = cell.value if cell is not None else "unknown"
+                    ch = GRID_CLASS[v]
+                    if not self.c.properties[pid].main and not self.has_fact_anchor(sid, pid):
+                        ch = ch.upper()
+                    chars.append(ch)
+                    if v == "independent" and cell is not None:
+                        independent.append(ci)
+                    if self.drafts and cell is not None and v != "unknown" and cell.status != "lean":
+                        exp.append(ci)
+            for ci in independent:
+                pid = all_props[ci]
+                record = self.c.spaces[sid].values.get(pid)
+                for case in (record.cases if record else self.cell[sid, pid].cases):
+                    if case.status == "lean":
+                        cases.setdefault(tuple(sorted(case.axioms)), []).append(2 * ci + int(case.value))
             reqs = [self.axiom_literal_plain(a) for a in space_requirements(self.c, sid)]
             entry: dict[str, Any] = {
                 "i": sid,
@@ -1272,35 +1984,71 @@ class Site:
     def _compute_facts(self) -> None:
         """The facts each space page lists, and the facts it shows a section for: the listed ones
         plus every fact a shown derivation uses as a premise (so that every premise link resolves)."""
+        secondary = {pid for pid, p in self.c.properties.items() if not p.main}
+        if _COMPUTE_FACTS is not None:
+            extra_keys = (
+                [key for key in sorted(self.cardinals.used) if key[1] in secondary]
+                if self.cardinals else []
+            )
+            self.listed_facts, self.shown_facts, self._shown_fact_keys = _COMPUTE_FACTS(
+                self.fact_cells, self.cells, self.cell, list(self.c.spaces), secondary, extra_keys,
+            )
+            return
         self.listed_facts: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
+        listed_facts = self.listed_facts
         for x in self.fact_cells:
-            if self.fact_listed(x):
-                self.listed_facts[x.space].append(x)
+            # (:meth:`fact_listed`, of hundreds of thousands of cells)
+            value = x.value
+            if (value == "true" or value == "independent" or (value == "unknown" and x.explained)
+                    or (value == "false" and (d := x.derivation) is not None and d.theorem is None)):
+                listed_facts[x.space].append(x)
         shown = {(x.space, x.property) for xs in self.listed_facts.values() for x in xs}
+        listed_keys = set(shown)
         todo = [x for x in self.cells] + [x for xs in self.listed_facts.values() for x in xs]
         if self.cardinals:
             for key in sorted(self.cardinals.used):
                 if key not in shown and not self.c.properties[key[1]].main:
                     shown.add(key)
                     todo.append(self.cell[key])
+        cell = self.cell
+        secondary = {pid for pid, p in self.c.properties.items() if not p.main}
+        if _FACT_CLOSURE is not None:
+            # (the loop below, over every cell and the premises of its derivation, in the kernel)
+            _FACT_CLOSURE(todo, shown, cell, secondary)
+            todo = []
         while todo:
             x = todo.pop()
             d = x.derivation
-            if d is None or d.asserted:
+            if d is None or d.theorem is None:  # (no derivation, or asserted)
                 continue
-            for subj, q, _ in d.premises:
-                key = (subj, q)
-                if key not in shown and key in self.cell and not self.c.properties[q].main:
-                    shown.add(key)
-                    todo.append(self.cell[key])
+            for premise in d.premises:
+                # (most premises are main properties, which are not facts)
+                if premise[1] in secondary:
+                    key = premise[:2]
+                    if key not in shown and key in cell:
+                        shown.add(key)
+                        todo.append(cell[key])
         self.shown_facts: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
-        by_space: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
-        for x in self.fact_cells:
-            by_space.setdefault(x.space, []).append(x)
+        # A space shows its listed facts, then its other facts among ``shown``, in their order:
+        # few spaces have any (the premises found above, the cardinal functions' facts), and a
+        # space has one cell for a property, so those are looked for in their spaces alone.
+        more: dict[str, set[str]] = {}
+        for sid, pid in shown - listed_keys:
+            more.setdefault(sid, set()).add(pid)
+        rest: dict[str, list[Cell]] = {sid: [] for sid in more}
+        if more:
+            for x in self.fact_cells:
+                pids = more.get(x.space)
+                if pids is not None and x.property in pids:
+                    rest[x.space].append(x)
         for sid in self.c.spaces:
             listed = self.listed_facts[sid]
-            rest = [x for x in by_space[sid] if (sid, x.property) in shown and x not in listed]
-            self.shown_facts[sid] = listed + rest
+            if sid in more:
+                # (a cell by itself: comparing the cells' fields finds the same ones, at length)
+                ids = {id(x) for x in listed}
+                self.shown_facts[sid] = listed + [x for x in rest[sid] if id(x) not in ids]
+            else:
+                self.shown_facts[sid] = list(listed)
         self._shown_fact_keys = {(sid, x.property) for sid, xs in self.shown_facts.items() for x in xs}
 
     def has_fact_anchor(self, sid: str, pid: str) -> bool:
@@ -1308,64 +2056,222 @@ class Site:
 
     # ----- citations: which shown prose links to which record
 
-    def _citing_places(self) -> Iterable[tuple[Citation, str, Path, tuple[str, str] | None]]:
-        """Every body this build shows, as (the place, its text, its file, the record it belongs to
-        when that record can be cited): space pages (the description, each result, each proof shown),
-        theorem pages, then the other pages; each group in the order the site lists it."""
+    def _citing_places(self, only: dict[tuple[int, int], Any] | None = None) -> Iterable[tuple[Callable[[], Citation], str, Path, tuple[str, str] | None]]:
+        """Every body this build shows, as (a function that makes the place, its text, its file,
+        the record it belongs to when that record can be cited): space pages (the description, each
+        result, each proof shown), theorem pages, then the other pages; each group in the order the
+        site lists it. (Most bodies cite nothing, so their places are never made.)"""
         c = self.c
+        only_body_ids = {k[0] for k in only} if only is not None else None
+        prop_rank: dict[str, int] | None = None
         for sid in self.space_order:
             sp = c.spaces[sid]
-            sname = self.name("space", sid)
-            yield (Citation("space", self.href("space", sid), sname, sid, Markup("the description of the space")),
-                   sp.body, sp.path, None)
-            for r in sp.results.values():
-                rname = self.result_name(r)
-                yield (Citation("space", self.href("space", sid, self.result_anchor(r.id)),
-                                Markup("{} — {}").format(sname, rname), sid, Markup("“{}”").format(rname)),
-                       r.body, r.path, ("result", r.key))
-            for cell in self.cells_for_space(sid) + self.shown_facts[sid]:
-                v = sp.values.get(cell.property)
-                if v is None:
-                    continue
-                p = cell.property
-                if cell.value in ("true", "false"):
-                    what = self.predicate(p, cell.value == "true")
-                    local = Markup("the proof that {}").format(self.predicate(p, cell.value == "true", subject="it"))
-                elif cell.value == "independent":
-                    what = Markup("{}: independent of ZFC").format(self.name("property", p))
-                    local = Markup("the proofs of the cases of whether {} (independent of ZFC)").format(
-                        self.predicate(p, True, subject="it"))
+            sname = None
+            if (only_body_ids is not None and id(sp.body) in only_body_ids and (id(sp.body), id(sp.path)) in only) or (
+                only_body_ids is None and ("](" in sp.body or "]:" in sp.body)
+            ):
+                sname = self.name("space", sid)
+                yield ((lambda sid=sid, sname=sname: Citation(
+                            "space", self.href("space", sid), sname, sid, Markup("the description of the space"))),
+                       sp.body, sp.path, None)
+            if sp.results:
+                for r in sp.results.values():
+                    if only_body_ids is not None:
+                        if id(r.body) not in only_body_ids or (id(r.body), id(r.path)) not in only:
+                            continue
+                    elif "](" not in r.body and "]:" not in r.body:
+                        continue
+                    if sname is None:
+                        sname = self.name("space", sid)
+                    def result_place(sid=sid, sname=sname, r=r) -> Citation:
+                        rname = self.result_name(r)
+                        return Citation("space", self.href("space", sid, self.result_anchor(r.id)),
+                                        Markup(f"{sname} — {rname}"), sid, Markup(f"“{rname}”"))
+
+                    yield result_place, r.body, r.path, ("result", r.key)
+            if sp.values:
+                if only_body_ids is not None:
+                    val_links = None
+                    for p, v in sp.values.items():
+                        if id(v.body) in only_body_ids and (id(v.body), id(v.path)) in only:
+                            if val_links is None:
+                                val_links = {}
+                            val_links[p] = v
                 else:
-                    what = Markup("{}: an open question").format(self.name("property", p))
-                    local = Markup("the open question whether {}").format(self.predicate(p, True, subject="it"))
-                yield (Citation("space", self.href("space", sid, f"p-{p}"), Markup("{} — {}").format(sname, what),
-                                sid, local),
-                       v.body, v.path, None)
+                    val_links = {p: v for p, v in sp.values.items() if "](" in v.body or "]:" in v.body}
+                if val_links:
+                    if prop_rank is None:
+                        prop_rank = {p: i for i, p in enumerate(self.property_order)}
+                    ordered_main = sorted((p for p in val_links if p in prop_rank), key=prop_rank.__getitem__)
+                    for p in ordered_main:
+                        v = val_links[p]
+                        cell = self.cell[(sid, p)]
+                        if sname is None:
+                            sname = self.name("space", sid)
+
+                        def value_place(sid=sid, sname=sname, cell=cell) -> Citation:
+                            p = cell.property
+                            if cell.value in ("true", "false"):
+                                what = self.predicate(p, cell.value == "true")
+                                local = Markup(f"the proof that {self.predicate(p, cell.value == 'true', subject='it')}")
+                            elif cell.value == "independent":
+                                what = Markup(f"{self.name('property', p)}: independent of ZFC")
+                                local = Markup(f"the proofs of the cases of whether {self.predicate(p, True, subject='it')} (independent of ZFC)")
+                            else:
+                                what = Markup(f"{self.name('property', p)}: an open question")
+                                local = Markup(f"the open question whether {self.predicate(p, True, subject='it')}")
+                            return Citation("space", self.href("space", sid, f"p-{p}"), Markup(f"{sname} — {what}"),
+                                            sid, local)
+
+                        yield value_place, v.body, v.path, None
+                    for cell in self.shown_facts[sid]:
+                        v = val_links.get(cell.property)
+                        if v is None:
+                            continue
+                        if sname is None:
+                            sname = self.name("space", sid)
+
+                        def value_place_f(sid=sid, sname=sname, cell=cell) -> Citation:
+                            p = cell.property
+                            if cell.value in ("true", "false"):
+                                what = self.predicate(p, cell.value == "true")
+                                local = Markup(f"the proof that {self.predicate(p, cell.value == 'true', subject='it')}")
+                            elif cell.value == "independent":
+                                what = Markup(f"{self.name('property', p)}: independent of ZFC")
+                                local = Markup(f"the proofs of the cases of whether {self.predicate(p, True, subject='it')} (independent of ZFC)")
+                            else:
+                                what = Markup(f"{self.name('property', p)}: an open question")
+                                local = Markup(f"the open question whether {self.predicate(p, True, subject='it')}")
+                            return Citation("space", self.href("space", sid, f"p-{p}"), Markup(f"{sname} — {what}"),
+                                            sid, local)
+
+                        yield value_place_f, v.body, v.path, None
         for fid in self.family_order:
             f = c.families[fid]
-            fname = self.name("family", fid)
-            yield (Citation("space", self.href("family", fid), fname, fid, Markup("the description of the family")),
-                   f.body, f.path, None)
+            fname = None
+            if (only is None or (id(f.body), id(f.path)) in only) and ("](" in f.body or "]:" in f.body):
+                fname = self.name("family", fid)
+                yield ((lambda fid=fid, fname=fname: Citation(
+                            "space", self.href("family", fid), fname, fid, Markup("the description of the family"))),
+                       f.body, f.path, None)
             for r in f.results.values():
-                rname = self.result_name(r)
-                yield (Citation("space", self.href("family", fid, self.result_anchor(r.id)),
-                                Markup("{} — {}").format(fname, rname), fid, Markup("“{}”").format(rname)),
-                       r.body, r.path, ("result", r.key))
+                if only is not None and (id(r.body), id(r.path)) not in only:
+                    continue
+                if "](" not in r.body and "]:" not in r.body:
+                    continue
+                if fname is None:
+                    fname = self.name("family", fid)
+                def family_result_place(fid=fid, fname=fname, r=r) -> Citation:
+                    rname = self.result_name(r)
+                    return Citation("space", self.href("family", fid, self.result_anchor(r.id)),
+                                    Markup("{} — {}").format(fname, rname), fid, Markup("“{}”").format(rname))
+
+                yield family_result_place, r.body, r.path, ("result", r.key)
             for v in f.values.values():
-                what = self.family_value_phrase(v)
-                yield (Citation("space", self.href("family", fid, self.family_value_anchor(v.id)),
-                                Markup("{} — {}").format(fname, what), fid, Markup("the proof that {}").format(what)),
-                       v.body, v.path, None)
+                if only is not None and (id(v.body), id(v.path)) not in only:
+                    continue
+                if "](" not in v.body and "]:" not in v.body:
+                    continue
+                if fname is None:
+                    fname = self.name("family", fid)
+                def family_value_place(fid=fid, fname=fname, v=v) -> Citation:
+                    what = self.family_value_phrase(v)
+                    return Citation("space", self.href("family", fid, self.family_value_anchor(v.id)),
+                                    Markup("{} — {}").format(fname, what), fid,
+                                    Markup("the proof that {}").format(what))
+
+                yield family_value_place, v.body, v.path, None
         for t in self.sorted_theorems():
-            yield Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id)), t.body, t.path, ("theorem", t.id)
+            if (only_body_ids is not None and id(t.body) in only_body_ids and (id(t.body), id(t.path)) in only) or (
+                only_body_ids is None and ("](" in t.body or "]:" in t.body)
+            ):
+                yield ((lambda t=t: Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id))),
+                       t.body, t.path, ("theorem", t.id))
         others = ([("slice", "Monograph", s, c.slices[s]) for s in self.study_order(c.slices)]
                   + [("problem", "Open problem", p.id, p) for p in self.problems_sorted()]
                   + [("operator", "Construction", o, c.operators[o]) for o in sorted(c.operators)]
                   + [("axiom", "Axiom", a, c.axioms[a]) for a in sorted(c.axioms)]
-                  + [("property", "Property", p, c.properties[p]) for p in sorted(c.properties)])
+                  + [("property", "Property", p, c.properties[p]) for p in sorted(c.properties)]
+                  + [("glossary", "Concept", g, c.glossary[g]) for g in sorted(c.glossary)])
         for kind, word, rid, rec in others:
-            yield (Citation("other", self.href(kind, rid), Markup("{}: {}").format(word, self.name(kind, rid))),
-                   rec.body, rec.path, (kind, rid))
+            if (only is None or (id(rec.body), id(rec.path)) in only) and ("](" in rec.body or "]:" in rec.body):
+                yield ((lambda kind=kind, word=word, rid=rid: Citation(
+                            "other", self.href(kind, rid), Markup("{}: {}").format(word, self.name(kind, rid)))),
+                       rec.body, rec.path, (kind, rid))
+
+    @staticmethod
+    def _bodies(c: Content) -> Iterator[tuple[str, Path]]:
+        """Every body :meth:`_citing_places` may show that might contain a Markdown link, with its file."""
+        for holders in (c.spaces, c.families):
+            for holder in holders.values():
+                b = holder.body
+                if "]" in b and ("](" in b or "]:" in b):
+                    yield b, holder.path
+                for r in holder.results.values():
+                    b = r.body
+                    if "]" in b and ("](" in b or "]:" in b):
+                        yield b, r.path
+                for v in holder.values.values():
+                    b = v.body
+                    if "]" in b and ("](" in b or "]:" in b):
+                        yield b, v.path
+        for records in (c.theorems, c.slices, c.open_problems, c.operators, c.axioms, c.properties, c.glossary):
+            for rec in records.values():
+                b = rec.body
+                if "]" in b and ("](" in b or "]:" in b):
+                    yield b, rec.path
+
+    def _native_links_root(self) -> str | None:
+        """The content root as the native reader of links takes it (:data:`_CONTENT_LINKS`); None
+        where ``Renderer.content_links`` reads every body itself."""
+        root = Path(self.renderer.content_root)
+        if _CONTENT_LINKS is None or os.name != "posix" or not root.is_absolute():
+            return None
+        return posixpath.normpath(str(root))
+
+    def _body_links(self) -> Callable[[str, Path], list[str]]:
+        """``renderer.content_links``, which takes of each body what was found already, if it
+        was: by the native reader of every body at once (:data:`_CONTENT_LINKS`), or by another
+        process (``_links_aside``, of :meth:`_compute`)."""
+        links = self.renderer.content_links
+        root = self._native_links_root()
+        if root is not None:
+            bg = self.__dict__.pop("_links_thread", None)
+            if bg is not None:
+                t, bodies, box, errs = bg
+                t.join()
+                if errs:
+                    raise errs[0]
+                mode, found = box[0]
+                if mode == "keys":
+                    # Not expected when called through _body_links directly; fall back to _CONTENT_LINKS
+                    found = _CONTENT_LINKS([text for text, _ in bodies], [str(path) for _, path in bodies], root,
+                                           min(LINK_THREADS, os.process_cpu_count() or 1))
+            else:
+                bodies = list(self._bodies(self.c))
+                _sf = getattr(self.c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
+                symlink_free = _sf is not None and str(_sf) == root
+                found = _CONTENT_LINKS([text for text, _ in bodies], [str(path) for _, path in bodies], root,
+                                       min(LINK_THREADS, os.process_cpu_count() or 1), symlink_free)
+            # (by the objects themselves: the places hold the bodies and paths the records do)
+            by_object = {(id(text), id(path)): x for (text, path), x in zip(bodies, found) if x is not None}
+
+            def native_links(text: str, path: Path) -> list[str]:
+                hit = by_object.get((id(text), id(path)))
+                return links(text, path) if hit is None else hit
+
+            return native_links
+        wait = self.__dict__.pop("_links_aside", None)
+        done = wait() if wait is not None else None
+        if done is None:
+            return links
+        held = dict(zip(self._bodies(self.c), done[0]))
+
+        def body_links(text: str, path: Path) -> list[str]:
+            found = held.get((text, path))
+            return links(text, path) if found is None else found
+
+        return body_links
 
     def _compute_citations(self) -> None:
         """For each record a body links to (``(kind, id)``; a result about a space is ``("result",
@@ -1373,8 +2279,104 @@ class Site:
         shown prose counts, so in a publishing build a link from excluded material is not listed."""
         dirs = {v: k for k, v in KIND_DIRS.items()}
         self._citations: dict[tuple[str, str], list[Citation]] = {}
-        for place, text, path, own in self._citing_places():
-            for rel in self.renderer.content_links(text, path):
+        listed: dict[tuple[str, str], set[Citation]] = {}  # the same places, to find one in
+        root = self._native_links_root()
+        if root is not None and _CONTENT_CITATION_KEYS is not None:
+            bg = self.__dict__.pop("_links_thread", None)
+            if bg is not None:
+                t, bodies, box, errs = bg
+                t.join()
+                if errs:
+                    raise errs[0]
+                mode, found = box[0]
+            else:
+                bodies = list(self._bodies(self.c))
+                _sf = getattr(self.c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
+                symlink_free = _sf is not None and str(_sf) == root
+                mode = "keys"
+                found = _CONTENT_CITATION_KEYS(
+                    [text for text, _ in bodies],
+                    [str(path) for _, path in bodies],
+                    root, min(LINK_THREADS, os.process_cpu_count() or 1), symlink_free,
+                )
+            if mode == "keys":
+                # Only bodies with non-empty citation keys or fallback (None) are present in found;
+                # every body in `_citing_places()` is a subset of `bodies`, so bodies absent from
+                # `keys_by_obj` are known to have zero citation keys.
+                keys_by_obj: dict[tuple[int, int], list[tuple[str, str]] | None] = {}
+                for idx, val in found:
+                    text_i, path_i = bodies[idx]
+                    keys_by_obj[(id(text_i), id(path_i))] = val
+                fallback_links = self.renderer.content_links
+                citations = self._citations
+                for make, text, path, own in self._citing_places(only=keys_by_obj):
+                    keys = keys_by_obj[(id(text), id(path))]
+                    if keys is not None:
+                        place = None
+                        for key in keys:
+                            if key == own:
+                                continue
+                            if place is None:
+                                place = make()
+                            lst = citations.get(key)
+                            if lst is None:
+                                citations[key] = [place]
+                            elif lst[-1] is place or lst[-1] == place:
+                                continue
+                            else:
+                                seen = listed.get(key)
+                                if seen is None:
+                                    if len(lst) < 4:
+                                        if place in lst:
+                                            continue
+                                        lst.append(place)
+                                    else:
+                                        seen = listed[key] = set(lst)
+                                        if place not in seen:
+                                            seen.add(place)
+                                            lst.append(place)
+                                elif place not in seen:
+                                    seen.add(place)
+                                    lst.append(place)
+                        continue
+                    place = None
+                    for rel in fallback_links(text, path):
+                        parts = rel.removesuffix(".md").split("/")
+                        if len(parts) == 2 and parts[0] in dirs and parts[0] != "spaces":
+                            key = (dirs[parts[0]], parts[1])
+                        elif len(parts) == 4 and parts[0] in ("spaces", "families") and parts[2] == RESULTS_DIR:
+                            key = ("result", f"{parts[1]}/{parts[3]}")
+                        else:
+                            continue
+                        if key == own:
+                            continue
+                        if place is None:
+                            place = make()
+                        lst = citations.get(key)
+                        if lst is None:
+                            citations[key] = [place]
+                        elif lst[-1] == place:
+                            continue
+                        else:
+                            seen = listed.get(key)
+                            if seen is None:
+                                if len(lst) < 4:
+                                    if place in lst:
+                                        continue
+                                    lst.append(place)
+                                else:
+                                    seen = listed[key] = set(lst)
+                                    if place not in seen:
+                                        seen.add(place)
+                                        lst.append(place)
+                            elif place not in seen:
+                                seen.add(place)
+                                lst.append(place)
+                return
+        content_links = self._body_links()
+        for make, text, path, own in self._citing_places():
+            place = None
+            for rel in content_links(text, path):
                 parts = rel.removesuffix(".md").split("/")
                 if len(parts) == 2 and parts[0] in dirs and parts[0] != "spaces":
                     key = (dirs[parts[0]], parts[1])
@@ -1384,9 +2386,12 @@ class Site:
                     continue
                 if key == own:
                     continue
-                xs = self._citations.setdefault(key, [])
-                if place not in xs:
-                    xs.append(place)
+                if place is None:
+                    place = make()
+                seen = listed.setdefault(key, set())
+                if place not in seen:
+                    seen.add(place)
+                    self._citations.setdefault(key, []).append(place)
 
     def citations(self, kind: str, rid: str, skip: Iterable[str] = ()) -> list[tuple[str, list[Citation]]]:
         """Where the prose of the shown pages cites a record, as (group, places) for each non-empty
@@ -1398,17 +2403,25 @@ class Site:
 
     def spaces_with_fact(self, pid: str, value: bool) -> list[Cell]:
         """The listed spaces whose Facts section lists the secondary property ``pid`` with ``value``."""
-        want = "true" if value else "false"
-        return [x for sid in self.space_order for x in self.listed_facts.get(sid, [])
-                if x.property == pid and x.value == want]
+        return self._spaces_with_fact.get((pid, "true" if value else "false"), [])
+
+    @functools.cached_property
+    def _spaces_with_fact(self) -> dict[tuple[str, str], list[Cell]]:
+        out: dict[tuple[str, str], list[Cell]] = {}
+        for sid in self.space_order:
+            for x in self.listed_facts.get(sid, []):
+                out.setdefault((x.property, x.value), []).append(x)
+        return out
 
     @staticmethod
     def _space_order(c: Content) -> list[str]:
         out: list[str] = []
+        seen_out: set[str] = set()
 
         def add(sid: str) -> None:
-            if sid in out or sid not in c.spaces:
+            if sid in seen_out or sid not in c.spaces:
                 return
+            seen_out.add(sid)
             for a in c.spaces[sid].args:
                 add(a)
             out.append(sid)
@@ -1419,14 +2432,20 @@ class Site:
         for sid in sorted(c.spaces):
             add(sid)
         # the members of a family together, where the first of them comes
+        by_fam: dict[str, list[str]] = {}
+        for sid in out:
+            fam = c.spaces[sid].family
+            if fam is not None:
+                by_fam.setdefault(fam, []).append(sid)
         grouped: list[str] = []
+        seen_fam: set[str] = set()
         for sid in out:
             fam = c.spaces[sid].family
             if fam is None:
                 grouped.append(sid)
-            elif sid not in grouped:
-                grouped += sorted((m for m in out if c.spaces[m].family == fam),
-                                  key=lambda m: member_order_key(c.spaces[m]))
+            elif fam not in seen_fam:
+                seen_fam.add(fam)
+                grouped.extend(sorted(by_fam[fam], key=lambda m: member_order_key(c.spaces[m])))
         return grouped
 
     @staticmethod
@@ -1439,13 +2458,24 @@ class Site:
             return grouped
         # the named groups of content/space-groups.yaml, in order (a family by its members), then
         # the spaces in no group, in the order above
+        grouped_set = set(grouped)
+        by_fam: dict[str, list[str]] = {}
+        for sid in grouped:
+            fam = c.spaces[sid].family
+            if fam is not None:
+                by_fam.setdefault(fam, []).append(sid)
         named: list[str] = []
+        seen_named: set[str] = set()
         for g in c.space_groups:
             for x in g.entries:
-                for sid in grouped:
-                    if (sid == x or c.spaces[sid].family == x) and sid not in named:
+                if x in grouped_set and x not in seen_named:
+                    seen_named.add(x)
+                    named.append(x)
+                for sid in by_fam.get(x, ()):
+                    if sid not in seen_named:
+                        seen_named.add(sid)
                         named.append(sid)
-        return named + [sid for sid in grouped if sid not in named]
+        return named + [sid for sid in grouped if sid not in seen_named]
 
     def _space_groups(self) -> list[tuple[RowGroup, list[str]]]:
         """The listed spaces by the named groups of ``content/space-groups.yaml`` (in its order, a
@@ -1484,14 +2514,40 @@ class Site:
         missing = [t for t in e.theorems if self.full.theorems[t].status != "lean"]
         return ImpossibleView(e, not missing, [("theorem", t) for t in missing])
 
-    def _row_view(self, s, r: int, res, imp: list[ImpossibleView] | None = None) -> RowView:
+    @staticmethod
+    def _impossible_bits(s, imp: list[ImpossibleView]) -> list[tuple[int, int]] | None:
+        """For each of a study's impossible combinations, the bits of a row it fixes and their
+        values (a row contains it when ``row & mask == want``), as ``violated_by`` keeps them:
+        every row of the study is asked of every combination. None where one keeps none."""
+        bits = []
+        for x in imp:
+            x.entry.violated_by(s, 0)
+            over = x.entry.__dict__.get("_over")
+            if over is None or over[0] is not s.properties:
+                return None
+            bits.append((over[1], over[2]))
+        return bits
+
+    def _row_view(self, s, r: int, res, imp: list[ImpossibleView] | None = None,
+                  bits: list[tuple[int, int]] | None = None, *, solutions=None,
+                  verified_sparse_witness: bool = False) -> RowView:
         n = len(s.properties)
         rs = row_str(r, n)
         values = [ch == "1" for ch in rs]
-        cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res)
+        if verified_sparse_witness:
+            cls = RowClass("witness")
+        else:
+            cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res,
+                               checked_study=s if solutions is not None else None, catalogue=solutions)
         entry = None
         if imp is not None:
-            entry = next((i for i, x in enumerate(imp) if x.entry.violated_by(s, r)), None)
+            if bits is not None:
+                for i, (mask, want) in enumerate(bits):
+                    if r & mask == want:
+                        entry = i
+                        break
+            else:
+                entry = next((i for i, x in enumerate(imp) if x.entry.violated_by(s, r)), None)
             if isinstance(res, Refuted):
                 if entry is None:
                     raise SiteError(f"study {s.id}: combination {rs} is impossible but contains none of the "
@@ -1630,40 +2686,77 @@ class Site:
         """The open problems that ask whether a combination of the study occurs, as (key, problem
         id, the problem's combination in study order) for each of a problem's combinations that
         is over the study's properties and contained in ``row``."""
-        idx = {p: i for i, p in enumerate(s.properties)}
-        out = []
-        for pid in sorted(self.c.open_problems):
-            pr = self.c.open_problems[pid]
-            if pr.status != "open":
-                continue
-            for k, cl in enumerate(pr.combinations):
-                if not all(p in idx for p, _ in cl):
+        # (asked for every open combination of a study: the problems' combinations over the
+        # study's properties are found once, each with the characters it needs of a row)
+        table = self._memo_table("problem_combinations")
+        prepared = table.get(s.id)
+        if prepared is None:
+            idx = {p: i for i, p in enumerate(s.properties)}
+            prepared = table[s.id] = []
+            for pid in sorted(self.c.open_problems):
+                pr = self.c.open_problems[pid]
+                if pr.status != "open":
                     continue
-                if all((row[idx[p]] == "1") == v for p, v in cl):
+                for k, cl in enumerate(pr.combinations):
+                    if not all(p in idx for p, _ in cl):
+                        continue
                     key = pid if len(pr.combinations) == 1 else f"{pid}-{k + 1}"
-                    out.append((key, pid, tuple(sorted(cl, key=lambda lit: idx[lit[0]]))))
-        return out
+                    prepared.append((key, pid, tuple(sorted(cl, key=lambda lit: idx[lit[0]])),
+                                     [(idx[p], v) for p, v in cl]))
+        return [(key, pid, lits) for key, pid, lits, wanted in prepared
+                if all((row[i] == "1") == v for i, v in wanted)]
 
     def _used_theorems(self, e: Expr) -> tuple[str, ...]:
         """The theorems used at a witness's operator nodes, sorted."""
         if isinstance(e, SolutionExpression):
             return ()
         c = self.c
-        axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
-        used: set[str] = set()
-
-        def walk(node: Expr) -> None:
+        full = self.full
+        reqs_cache = self._memo_table("space_reqs")
+        op_nodes = []
+        ax_set: set[str] | None = None
+        todo = [e]
+        while todo:
+            node = todo.pop()
             if isinstance(node, str):
-                return
-            for d in evaluate(c, node, axioms).derivations.values():
-                if d.theorem:
-                    used.add(d.theorem)
-            for a in node[1]:
-                walk(a)
-
-        walk(e)
-        ids = tuple(sorted(used))
-        return self._theorem_sets.setdefault(ids, ids)
+                r = reqs_cache.get(node)
+                if r is None:
+                    r = reqs_cache[node] = space_requirements(full, node)
+                if r:
+                    if ax_set is None:
+                        ax_set = set(r)
+                    else:
+                        ax_set.update(r)
+            else:
+                op_nodes.append(node)
+                todo.extend(node[1])
+        if not op_nodes:
+            return ()
+        axioms = sorted(ax_set) if ax_set else ()
+        rows = [evaluate(c, node, axioms) for node in op_nodes]
+        # (many examples use the same theorems: each set is sorted once)
+        sets = self._memo_table("used_theorems")
+        # (of every derivation of the rows, hundreds for each of thousands of examples: the
+        # kernel that derived them says which, as a set of bits, without making them)
+        native = theorem_bits(rows)
+        if native is not None:
+            ids = sets.get(native)
+            if ids is None:
+                raw_ids = native[1].theorem_ids(native[0])
+                ids = raw_ids if type(raw_ids) is tuple else tuple(raw_ids)
+                ids = sets[native] = self._theorem_sets.setdefault(ids, ids)
+            return ids
+        used: set[str] = set()
+        for row in rows:
+            used.update(row.derived_theorems())
+        used.discard(None)  # (an asserted value has no theorem)
+        used.discard("")
+        key = frozenset(used)
+        ids = sets.get(key)
+        if ids is None:
+            ids = tuple(sorted(used))
+            ids = sets[key] = self._theorem_sets.setdefault(ids, ids)
+        return ids
 
     def listed(self, kind: str, rid: str) -> bool:
         try:
@@ -1683,12 +2776,10 @@ class Site:
         return f"{d}/{rid}.html"
 
     def record(self, kind: str, rid: str):
-        table = {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
-                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
-                 "problem": self.c.open_problems, "family": self.c.families}[kind]
-        if rid not in table:
+        rec = getattr(self.c, _RECORD_TABLES[kind]).get(rid)
+        if rec is None:
             raise SiteError(f"reference to unknown {kind} {rid!r}")
-        return table[rid]
+        return rec
 
     def href(self, kind: str, rid: str, fragment: str | None = None) -> str:
         rec = self.record(kind, rid)
@@ -1711,8 +2802,18 @@ class Site:
         return f"m-{sid}" + (f"-{fragment}" if fragment else "")
 
     def members(self, fid: str) -> list[str]:
-        """The listed members of a family, in the order of the spaces list."""
-        return [s for s in self.space_order if self.c.spaces[s].family == fid]
+        """The listed members of a family, in the order of the spaces list (one list, shared: not
+        to be changed)."""
+        return self._members.get(fid) or []
+
+    @functools.cached_property
+    def _members(self) -> dict[str, list[str]]:
+        out: dict[str, list[str]] = {}
+        for s in self.space_order:
+            fam = self.c.spaces[s].family
+            if fam is not None:
+                out.setdefault(fam, []).append(s)
+        return out
 
     def grouped_rows(self, spaces: Iterable[str]) -> list[tuple[str, str]]:
         """Rows of a table of spaces, with a heading row (``("family", id)``) before the first
@@ -1752,6 +2853,26 @@ class Site:
         if not cell.witness_only:
             return Markup("")
         return Markup(' <span class="witness-only">(shown for this example only)</span>')
+
+    def theorems_by_operator(self, theorems: Iterable[Theorem]) -> list[tuple[str, list[Theorem]]]:
+        """The theorems about each construction, in the order given, the constructions in the
+        order of their ids (``theorem_groups`` in ``_macros.html``): one pass over the theorems,
+        where the template would make one for every construction."""
+        groups: dict[str, list[Theorem]] = {}
+        for t in theorems:
+            if t.operator is not None:
+                groups.setdefault(t.operator, []).append(t)
+        return [(oid, groups[oid]) for oid in sorted(self.c.operators) if oid in groups]
+
+    def derived_uses_html(self, cells: list[Cell], root: str) -> Markup:
+        """The items of a theorem page's list of the values it gives (``theorem.html``): the
+        space, and what it is shown to be, linked to the proof on the space's page."""
+        link, href, predicate, draft = self.link, self.href, self.predicate, self.draft_html
+        return Markup("".join(
+            f'    <li>{link("space", cell.space, root)}: '
+            f'<a href="{escape(root)}{escape(href("space", cell.space, "p-" + cell.property))}">'
+            f'{escape(predicate(cell.property, cell.value == "true", subject="it"))}</a> {draft(cell.status)}</li>\n'
+            for cell in cells))
 
     def witness_only_count(self, sid: str) -> int:
         return sum(1 for p in self.property_order if self.cell[(sid, p)].witness_only)
@@ -1860,13 +2981,20 @@ class Site:
                 out.append((o, self.predicates(items, root=root)))
         return out
 
+    @functools.cached_property
+    def _hypothesis_phrases(self) -> dict[tuple[str, frozenset[str]], str]:
+        out: dict[tuple[str, frozenset[str]], str] = {}
+        for sp in self.full.spaces.values():
+            if sp.family and sp.hypothesis_phrase:
+                out.setdefault((sp.family, frozenset(sp.hypothesis)), sp.hypothesis_phrase)
+        return out
+
     def when_html(self, fid: str, when) -> Markup:
         """Conditions of a family in words: a member's ``hypothesis_phrase`` where its hypothesis is
         exactly these conditions ("$X$ is countably infinite"), else their statements joined."""
         f = self.full.families[fid]
-        phrase = next((sp.hypothesis_phrase for sp in self.full.spaces.values()
-                       if sp.family == fid and sp.hypothesis_phrase and set(sp.hypothesis) == set(when)), None)
-        if phrase is not None and when:
+        phrase = self._hypothesis_phrases.get((fid, frozenset(when))) if when else None
+        if phrase is not None:
             return self.renderer.inline(phrase, f"family {fid}")
         return _and_list([self.renderer.inline(f.conditions[x].statement, f"family {fid}") for x in when])
 
@@ -1943,7 +3071,8 @@ class Site:
         """A body link to an item the full content has but this build does not list."""
         table = {"property": self.all.properties, "space": self.all.spaces, "theorem": self.all.theorems,
                  "operator": self.all.operators, "axiom": self.all.axioms, "slice": self.all.slices,
-                 "problem": self.all.open_problems, "family": self.all.families}[kind]
+                 "problem": self.all.open_problems, "family": self.all.families,
+                 "glossary": self.all.glossary}[kind]
         if rid not in table:
             return None
         if (self._current_body, rel) not in self.exclusions.links:
@@ -1960,6 +3089,7 @@ class Site:
 
     # ----- names and links (used by templates)
 
+    @_memo
     def name(self, kind: str, rid: str) -> Markup:
         if kind == "slice" and rid in self.monograph_by_slice:
             return Markup(escape(self.monograph_by_slice[rid].short_title))
@@ -1970,6 +3100,7 @@ class Site:
         """A result's short title (it has no page of its own: it is a section of its space's page)."""
         return self.renderer.inline(r.name, f"result {r.key}")
 
+    @_memo
     def plain(self, kind: str, rid: str) -> str:
         """A name as plain text, for places that cannot hold markup (the ``<title>`` element,
         ``title=`` attributes): its TeX rendered as Unicode text ($G_\\delta$ as "Gδ")."""
@@ -1978,8 +3109,14 @@ class Site:
         return plain_text(self.record(kind, rid).name, f"{kind} {rid}")
 
     def link(self, kind: str, rid: str, root: str, fragment: str | None = None, text: Any = None) -> Markup:
+        if fragment is None and text is None:
+            return self._plain_link(kind, rid, root)
         label = self.name(kind, rid) if text is None else text
         return Markup(f'<a href="{escape(root + self.href(kind, rid, fragment))}">{escape(label)}</a>')
+
+    @_memo
+    def _plain_link(self, kind: str, rid: str, root: str) -> Markup:
+        return Markup(f'<a href="{escape(root + self.href(kind, rid))}">{escape(self.name(kind, rid))}</a>')
 
     def study_link_lower(self, sid: str, root: str, fragment: str | None = None) -> Markup:
         """A link to a study named inside a sentence, after "the study of": its name with a
@@ -2002,9 +3139,16 @@ class Site:
     def space_subject(self, sid: str, initial: bool = False) -> Markup:
         """A space as the subject of a sentence ("the Sorgenfrey line"): its recorded
         ``forms.subject``, else its name."""
-        sp = self.full.spaces[sid]
-        text = sp.subject or sp.name
-        return self.renderer.inline(_cap(text) if initial else text, f"space {sid}")
+        memo = self.__dict__.get("_space_subject_memo")
+        if memo is None:
+            memo = self._space_subject_memo = self._memo_table("space_subject")
+        key = (sid, True) if initial else sid
+        out = memo.get(key)
+        if out is None:
+            sp = self.full.spaces[sid]
+            text = sp.subject or sp.name
+            out = memo[key] = self.renderer.inline(_cap(text) if initial else text, f"space {sid}")
+        return out
 
     def space_subject_link(self, sid: str, root: str) -> Markup:
         if sid in self.c.spaces:
@@ -2022,10 +3166,19 @@ class Site:
     def arg_subject(self, sid: str, initial: bool = False) -> Markup:
         """A space as an argument of a construction, inside a sentence ("the two-point discrete
         space"): a member's ``example_name``, else :meth:`space_subject`."""
-        ex = self._example_name(sid)
-        if ex is None:
-            return self.space_subject(sid, initial)
-        return self.renderer.inline(_cap(ex) if initial else ex, f"space {sid}")
+        memo = self.__dict__.get("_arg_subject_memo")
+        if memo is None:
+            memo = self._arg_subject_memo = self._memo_table("arg_subject")
+        key = (sid, True) if initial else sid
+        out = memo.get(key)
+        if out is None:
+            ex = self._example_name(sid)
+            if ex is None:
+                out = self.space_subject(sid, initial)
+            else:
+                out = self.renderer.inline(_cap(ex) if initial else ex, f"space {sid}")
+            memo[key] = out
+        return out
 
     def arg_subject_link(self, sid: str, root: str, initial: bool = False) -> Markup:
         """:meth:`arg_subject`, linked to the space's page (a member's section of its family's page)."""
@@ -2046,20 +3199,20 @@ class Site:
         """Display assumptions inherited through named constructions as well as direct ones."""
         return space_requirements(self.full, sid)
 
-    def construction_html(self, op: str, args, root: str, initial: bool = False) -> Markup:
-        """A construction in words, from the operator's ``phrase`` (or "the <name> of ..."), its
-        arguments named as arguments (:meth:`arg_subject_link`, or a nested expression), and the
-        operator's noun (between the article and "of") linked to its page: "the countable power of
-        the two-point discrete space", "the product of $[0, \\omega_1]$ and the convergent sequence";
-        a product of a space with itself is its square (:data:`SQUARE_OPERATORS`)."""
+    def _construction_template(self, op: str, is_square: bool, root: str | None, initial: bool) -> tuple:
+        """Compiled operator construction template: a tuple of ``(arg_idx, first)`` or ``(None, html_str)``.
+        When ``root is None``, omits the operator's link (for :meth:`expr_text`)."""
+        tcache = self._memo_table("construction_tmpl")
+        tkey = (op, is_square, root, initial)
+        hit = tcache.get(tkey)
+        if hit is not None:
+            return hit
         rec = self.full.operators[op]
-        template = rec.phrase_template()
-        if op in SQUARE_OPERATORS and len(args) == 2 and args[0] == args[1]:
-            template = SQUARE_OPERATORS[op]  # "the square of X", not "the product of X and X"
+        template = SQUARE_OPERATORS[op] if is_square else rec.phrase_template()
         parts = _ARG_SPLIT.split(template)
-        out: list[str] = []
+        compiled: list[tuple[int | None, Any]] = []
 
-        def inline(text: str) -> str:  # the renderer trims; the spaces between the parts are kept
+        def inline(text: str) -> str:
             lead, core, trail = _STRIP_WS.fullmatch(text).groups()
             inner = self.renderer.inline(core, f"operator {op}") if core else ""
             return f"{escape(lead)}{inner}{escape(trail)}"
@@ -2067,32 +3220,94 @@ class Site:
         for chunk in parts:
             m = _ARG_NUM.fullmatch(chunk)
             if m:
-                a = args[int(m.group(1)) - 1]
-                first = initial and not out
-                out.append(str(self.arg_subject_link(a, root, first) if isinstance(a, str)
-                               else self.expr_html(a, root, top=False, arg=True)))
+                compiled.append((int(m.group(1)) - 1, initial and not compiled))
                 continue
             if not chunk:
                 continue
-            text = _cap(chunk) if initial and not out else chunk
-            lm = _OP_NOUN.fullmatch(text) if not out else None
+            text = _cap(chunk) if initial and not compiled else chunk
+            lm = _OP_NOUN.fullmatch(text) if not compiled else None
             if lm and op in self.c.operators:
                 art = escape(lm.group(1)) if lm.group(1) else ""
-                out.append(f"{art}{self.link('operator', op, root, text=Markup(inline(lm.group(2))))}{inline(lm.group(3))}")
+                if root is not None:
+                    piece = f"{art}{self.link('operator', op, root, text=Markup(inline(lm.group(2))))}{inline(lm.group(3))}"
+                else:
+                    piece = f"{art}{inline(lm.group(2))}{inline(lm.group(3))}"
+                compiled.append((None, piece))
             else:
-                out.append(inline(text))
-        return Markup("".join(out))
+                compiled.append((None, inline(text)))
+        res = tcache[tkey] = tuple(compiled)
+        return res
+
+    def construction_html(self, op: str, args, root: str, initial: bool = False) -> Markup:
+        """A construction in words, from the operator's ``phrase`` (or "the <name> of ..."), its
+        arguments named as arguments (:meth:`arg_subject_link`, or a nested expression), and the
+        operator's noun (between the article and "of") linked to its page: "the countable power of
+        the two-point discrete space", "the product of $[0, \\omega_1]$ and the convergent sequence";
+        a product of a space with itself is its square (:data:`SQUARE_OPERATORS`)."""
+        cache = self._memo_table("construction_html")
+        key = (op, tuple(args), root, initial)
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
+        is_square = op in SQUARE_OPERATORS and len(args) == 2 and args[0] == args[1]
+        compiled = self._construction_template(op, is_square, root, initial)
+        out: list[str] = []
+        for idx, val in compiled:
+            if idx is None:
+                out.append(val)
+            else:
+                a = args[idx]
+                out.append(str(self.arg_subject_link(a, root, val) if isinstance(a, str)
+                               else self.expr_html(a, root, top=False, arg=True)))
+        res = cache[key] = Markup("".join(out))
+        return res
+
+    def _construction_text(self, op: str, args, initial: bool = False) -> str:
+        """Like :meth:`construction_html`, without any ``<a>`` links (for :meth:`expr_text`)."""
+        cache = self._memo_table("construction_text")
+        key = (op, tuple(args), initial)
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
+        is_square = op in SQUARE_OPERATORS and len(args) == 2 and args[0] == args[1]
+        compiled = self._construction_template(op, is_square, None, initial)
+        out: list[str] = []
+        for idx, val in compiled:
+            if idx is None:
+                out.append(val)
+            else:
+                a = args[idx]
+                if isinstance(a, str):
+                    out.append(str(self.arg_subject(a, val)))
+                else:
+                    out.append(self._expr_text_inner(a, top=False, arg=True))
+        res = cache[key] = "".join(out)
+        return res
 
     def _item(self, kind: str, rid: str, value: bool) -> tuple[Forms, bool, str, str]:
         """A literal for :meth:`predicates`: a property or side condition, with its value."""
-        forms = self.full.conditions[rid].forms if kind == "condition" else self.forms(rid)
-        return forms, value, kind, rid
+        try:
+            memo = self._item_memo
+        except AttributeError:
+            memo = self._item_memo = self._memo_table("item")
+        key = (kind, rid, value)
+        out = memo.get(key)
+        if out is None:
+            forms = self.full.conditions[rid].forms if kind == "condition" else self.forms(rid)
+            out = memo[key] = (forms, value, kind, rid)
+        return out
 
     def _form_html(self, item, text: str, root: str | None) -> Markup:
         _, _, kind, rid = item
-        out = self.renderer.inline(text, f"{kind} {rid}")
-        if root is not None and kind == "property":
-            out = Markup(f'<a href="{escape(root + self.href("property", rid))}">{out}</a>')
+        if root is None or kind != "property":
+            return self.renderer.inline(text, f"{kind} {rid}")
+        # (a form of a property, linked: the same in every statement that has it)
+        held = self._memo_table("form_html")
+        key = (rid, text, root)
+        out = held.get(key)
+        if out is None:
+            out = held[key] = Markup(f'<a href="{escape(root + self.href("property", rid))}">'
+                                     f'{self.renderer.inline(text, f"{kind} {rid}")}</a>')
         return out
 
     def predicates(self, items, plural: bool = False, root: str | None = None) -> Markup:
@@ -2100,7 +3315,27 @@ class Site:
         separable", "is Lindelöf and metrizable", "is separable but not second countable", "is
         separable but does not have countable extent", "is nonempty and not compact" (a side condition
         joins with "and"). Copular forms ("is <adjective>") share the verb; the others are given in full. ``items`` are (forms, value, kind, id) (:meth:`_item`);
-        with ``root``, each property links to its page."""
+        with ``root``, each property links to its page. Remembered by the literals (the forms are
+        those of the property or side condition named): the reasons of thirty thousand values are
+        a few thousand predicates of different subjects."""
+        memo = self.__dict__.get("_predicates_memo")
+        if memo is None:
+            memo = self._predicates_memo = self._memo_table("predicates")
+        n_items = len(items)
+        if n_items == 1:
+            x0 = items[0]
+            key = (((x0[2], x0[3], x0[1]),), plural, root)
+        elif n_items == 2:
+            x0, x1 = items[0], items[1]
+            key = (((x0[2], x0[3], x0[1]), (x1[2], x1[3], x1[1])), plural, root)
+        else:
+            key = (tuple((x[2], x[3], x[1]) for x in items), plural, root)
+        out = memo.get(key)
+        if out is None:
+            out = memo[key] = self._predicates(items, plural, root)
+        return out
+
+    def _predicates(self, items, plural: bool, root: str | None) -> Markup:
         cop = "are" if plural else "is"
         pos = [x for x in items if x[1]]
         neg = [x for x in items if not x[1]]
@@ -2135,19 +3370,50 @@ class Site:
         """Literals about several subjects, as clauses joined by "and": ``groups`` is a list of
         (subject, items). Subjects with the same literals share a plural clause ("$X$ and $Y$ are
         nonempty")."""
+        n_groups = len(groups)
+        if n_groups == 1:
+            subj, items = groups[0]
+            word = subject_html(subj) if subject_html else subj
+            pred = self.predicates(items, False, root)
+            return Markup(f"{word} {pred}" if type(word) is Markup or isinstance(word, Markup) else f"{escape(word)} {pred}")
+        if n_groups == 2:
+            s0, it0 = groups[0]
+            s1, it1 = groups[1]
+            same = len(it0) == len(it1)
+            if same:
+                for a, b in zip(it0, it1):
+                    if a[2] != b[2] or a[3] != b[3] or a[1] != b[1]:
+                        same = False
+                        break
+            w0 = subject_html(s0) if subject_html else s0
+            w1 = subject_html(s1) if subject_html else s1
+            if type(w0) is not Markup and not isinstance(w0, Markup):
+                w0 = escape(w0)
+            if type(w1) is not Markup and not isinstance(w1, Markup):
+                w1 = escape(w1)
+            if same:
+                pred = self.predicates(it0, True, root)
+                return Markup(f"{w0} and {w1} {pred}")
+            p0 = self.predicates(it0, False, root)
+            p1 = self.predicates(it1, False, root)
+            return Markup(f"{w0} {p0} and {w1} {p1}")
         merged: list[tuple[list, list]] = []
+        merged_keys: list[list] = []
         for subj, items in groups:
             key = [(x[2], x[3], x[1]) for x in items]
-            for m in merged:
-                if [(x[2], x[3], x[1]) for x in m[1]] == key:
-                    m[0].append(subj)
+            for idx, mkey in enumerate(merged_keys):
+                if mkey == key:
+                    merged[idx][0].append(subj)
                     break
             else:
                 merged.append(([subj], list(items)))
+                merged_keys.append(key)
         out = []
         for subjects, items in merged:
             words = [subject_html(s) if subject_html else s for s in subjects]
-            out.append(Markup("{} {}").format(_and_list(words), self.predicates(items, len(subjects) > 1, root)))
+            pred = self.predicates(items, len(subjects) > 1, root)
+            lhs = _and_list(words)
+            out.append(Markup(f"{lhs} {pred}" if isinstance(lhs, Markup) else f"{escape(lhs)} {pred}"))
         return _and_list(out)
 
     def literal_html(self, pid: str, value: bool, root: str, initial: bool = False) -> Markup:
@@ -2168,20 +3434,38 @@ class Site:
         the full derivation (:meth:`step_conditions`) still lists it."""
         d = cell.derivation
         t = self.full.theorems[d.theorem]
+        premises = d.premises
+        if not t.conditions:
+            if len(premises) == 1:
+                subj, q, val = premises[0]
+                return [(subj, [self._item("property", q, val)])]
+            prem: dict[str, list] = {}
+            for subj, q, val in dict.fromkeys(premises):
+                prem.setdefault(subj, []).append(self._item("property", q, val))
+            return list(prem.items())
         sp = self.full.spaces[cell.space]
-        prem: dict[str, list] = {}
+        prem = {}
         lits: dict[str, set] = {}
-        for subj, q, val in dict.fromkeys(d.premises):
+        for subj, q, val in (premises if len(premises) <= 1 else dict.fromkeys(premises)):
             prem.setdefault(subj, []).append(self._item("property", q, val))
             lits.setdefault(subj, set()).add((q, val))
+        cond_implied = self.__dict__.get("_cond_implied_by")
+        if cond_implied is None:
+            cond_implied = self._cond_implied_by = {
+                cid: frozenset(cond.implied_by) for cid, cond in self.full.conditions.items()
+            }
         conds: dict[str, list] = {}
         for role, cid in self._step_theorem_conditions(cell):
             subj = cell.space if role in (None, "result") else sp.args[int(role[3:]) - 1]
-            if lits.get(subj, set()) & set(self.full.conditions[cid].implied_by):
+            subj_lits = lits.get(subj)
+            if subj_lits is not None and not subj_lits.isdisjoint(cond_implied[cid]):
                 continue
             item = self._item("condition", cid, True)
-            if item not in conds.setdefault(subj, []):
-                conds[subj].append(item)
+            lst = conds.get(subj)
+            if lst is None:
+                conds[subj] = [item]
+            elif item not in lst:
+                lst.append(item)
         order = list(prem) + [s for s in conds if s not in prem]
         return [(s, conds.get(s, []) + prem.get(s, [])) for s in order]
 
@@ -2194,7 +3478,7 @@ class Site:
         d = cell.derivation
         t = self.full.theorems[d.theorem]
         sp = self.full.spaces.get(cell.space)
-        if t.kind != "transfer" or t.forward_lean is None or sp is None or sp.operator != t.operator:
+        if t.kind != "transfer" or t.forward_lean is None or t.rule != "iff-all" or sp is None or sp.operator != t.operator:
             return t.conditions
         roles = {"result": cell.space, **{f"arg{i}": a for i, a in enumerate(sp.args, start=1)}}
         step = {(s, q, not v) for s, q, v in d.premises} | {(cell.space, cell.property, cell.value == "true")}
@@ -2212,16 +3496,291 @@ class Site:
         d = cell.derivation
         if d is None or d.asserted or cell.value == "independent":
             return None
+        # (a value's reason is asked for wherever the value is a premise: remembered by the cell,
+        # which the memo holds so that its identity stays its own)
+        memos = self.__dict__.get("_memos")
+        cells = memos.get("cell_reason") if memos is not None else None
+        if cells is None:
+            cells = self._cell_reasons
+        cid = id(cell)
+        hit = cells.get(cid)
+        if hit is not None and hit[0] is cell:
+            return hit[1]
+        out = self._reason_of(cell)
+        cells[cid] = (cell, out)
+        return out
+
+    def _reason_of(self, cell: Cell) -> Markup:
+        d = cell.derivation
+        # A step all about the space itself, by a theorem whose side conditions are the space's,
+        # reads the same for every space ("because it is separable"): by its theorem and premises.
+        # Likewise any conditionless step (including transfer theorems) depends only on the theorem
+        # and its premises with own-space normalized to None.
+        key = None
+        space, premises = cell.space, d.premises
+        n_prem = len(premises)
+        tid = d.theorem
+        if n_prem == 1:
+            p0 = premises[0]
+            if p0[0] == space:
+                try:
+                    own = self._own_conditions
+                except AttributeError:
+                    own = self._own_conditions = self._memo_table("own_conditions")
+                ok = own.get(tid)
+                if ok is None:
+                    t = self.full.theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    try:
+                        reasons_1 = self._reasons_1
+                    except AttributeError:
+                        reasons_1 = self._reasons_1 = self._memo_table("reasons_1")
+                    k1 = (tid, p0[1], p0[2])
+                    hit = reasons_1.get(k1)
+                    if hit is not None:
+                        return hit
+                    out = self._reason(cell)
+                    reasons_1[k1] = out
+                    return out
+                return self._reason(cell)
+            try:
+                no_cond = self._no_conditions
+            except AttributeError:
+                no_cond = self._no_conditions = self._memo_table("no_conditions")
+            has_no_cond = no_cond.get(tid)
+            if has_no_cond is None:
+                has_no_cond = no_cond[tid] = not self.full.theorems[tid].conditions
+            if has_no_cond:
+                key = (tid, None, (p0,))
+                hit = self._reasons.get(key)
+                if hit is not None:
+                    return hit
+            out = self._reason(cell)
+            if key is not None:
+                self._reasons[key] = out
+            return out
+        if n_prem == 0:
+            all_own = True
+        else:
+            all_own = True
+            for x in premises:
+                if x[0] != space:
+                    all_own = False
+                    break
+        if all_own:
+            try:
+                own = self._own_conditions
+            except AttributeError:
+                own = self._own_conditions = self._memo_table("own_conditions")
+            ok = own.get(tid)
+            if ok is None:
+                t = self.full.theorems[tid]
+                ok = own[tid] = (t.kind != "transfer"
+                                 and all(role in (None, "result") for role, _ in t.conditions))
+            if ok:
+                key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                hit = self._reasons.get(key)
+                if hit is not None:
+                    return hit
+        else:
+            try:
+                no_cond = self._no_conditions
+            except AttributeError:
+                no_cond = self._no_conditions = self._memo_table("no_conditions")
+            has_no_cond = no_cond.get(tid)
+            if has_no_cond is None:
+                has_no_cond = no_cond[tid] = not self.full.theorems[tid].conditions
+            if has_no_cond:
+                key = (tid, None, tuple((None if s == space else s, q, v) for s, q, v in premises))
+                hit = self._reasons.get(key)
+                if hit is not None:
+                    return hit
+        out = self._reason(cell)
+        if key is not None:
+            self._reasons[key] = out
+        return out
+
+    def _reasons_batch(self, entries, cell_map) -> list[Markup]:
+        """Same as ``[self._reason_of(cell_map[(sid, pid)]) for sid, pid, _ in entries]``,
+        hoisting memo-table lookups out of the 400k-cell loop."""
+        own = self._memo_table("own_conditions")
+        self._own_conditions = own
+        reasons_1 = self._memo_table("reasons_1")
+        self._reasons_1 = reasons_1
+        no_cond = self._memo_table("no_conditions")
+        self._no_conditions = no_cond
+        reasons = self._reasons
+        theorems = self.full.theorems
+        compute = self._reason
+        own_get = own.get
+        r1_get = reasons_1.get
+        nc_get = no_cond.get
+        r_get = reasons.get
+        out: list[Markup] = []
+        append = out.append
+        for sid, pid, _ in entries:
+            cell = cell_map[(sid, pid)]
+            d = cell.derivation
+            premises = d.premises
+            n_prem = len(premises)
+            tid = d.theorem
+            if n_prem == 1:
+                p0 = premises[0]
+                if p0[0] == sid:
+                    ok = own_get(tid)
+                    if ok is None:
+                        t = theorems[tid]
+                        ok = own[tid] = (t.kind != "transfer"
+                                         and all(role in (None, "result") for role, _ in t.conditions))
+                    if ok:
+                        k1 = (tid, p0[1], p0[2])
+                        hit = r1_get(k1)
+                        if hit is None:
+                            hit = reasons_1[k1] = compute(cell)
+                        append(hit)
+                    else:
+                        append(compute(cell))
+                    continue
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, (p0,))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    append(hit)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (tid, "c", (p0,), tuple(
+                            (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                            for r, cid in t.conditions
+                        ))
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        append(hit)
+                    else:
+                        append(compute(cell))
+                continue
+            if n_prem == 0:
+                all_own = True
+            else:
+                all_own = True
+                for x in premises:
+                    if x[0] != sid:
+                        all_own = False
+                        break
+            if all_own:
+                ok = own_get(tid)
+                if ok is None:
+                    t = theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    append(hit)
+                else:
+                    append(compute(cell))
+            else:
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    append(hit)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (
+                            tid,
+                            "c",
+                            tuple((None if s == sid else s, q, v) for s, q, v in premises),
+                            tuple(
+                                (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                                for r, cid in t.conditions
+                            ),
+                        )
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        append(hit)
+                    else:
+                        append(compute(cell))
+        return out
+
+    def _reason(self, cell: Cell) -> Markup:
+        d = cell.derivation
+        premises = d.premises
+        n_prem = len(premises)
+        if not self.full.theorems[d.theorem].conditions:
+            if n_prem == 1:
+                subj, q, val = premises[0]
+                word = _IT_MARKUP if subj == cell.space else self.arg_subject(subj)
+                pred_memo = self.__dict__.get("_predicates_memo")
+                if pred_memo is None:
+                    pred_memo = self._predicates_memo = self._memo_table("predicates")
+                pkey = ((("property", q, val),), False, None)
+                pred = pred_memo.get(pkey)
+                if pred is None:
+                    pred = pred_memo[pkey] = self._predicates((self._item("property", q, val),), False, None)
+                return Markup(f"because {word} {pred}")
+            if n_prem == 2:
+                (s0, q0, v0), (s1, q1, v1) = premises
+                if s0 != s1:
+                    w0 = _IT_MARKUP if s0 == cell.space else self.arg_subject(s0)
+                    w1 = _IT_MARKUP if s1 == cell.space else self.arg_subject(s1)
+                    pred_memo = self.__dict__.get("_predicates_memo")
+                    if pred_memo is None:
+                        pred_memo = self._predicates_memo = self._memo_table("predicates")
+                    if q0 == q1 and v0 == v1:
+                        pkey = ((("property", q0, v0),), True, None)
+                        pred = pred_memo.get(pkey)
+                        if pred is None:
+                            pred = pred_memo[pkey] = self._predicates((self._item("property", q0, v0),), True, None)
+                        return Markup(f"because {w0} and {w1} {pred}")
+                    pk0 = ((("property", q0, v0),), False, None)
+                    p0 = pred_memo.get(pk0)
+                    if p0 is None:
+                        p0 = pred_memo[pk0] = self._predicates((self._item("property", q0, v0),), False, None)
+                    pk1 = ((("property", q1, v1),), False, None)
+                    p1 = pred_memo.get(pk1)
+                    if p1 is None:
+                        p1 = pred_memo[pk1] = self._predicates((self._item("property", q1, v1),), False, None)
+                    return Markup(f"because {w0} {p0} and {w1} {p1}")
+                if q0 != q1 or v0 != v1:
+                    word = _IT_MARKUP if s0 == cell.space else self.arg_subject(s0)
+                    pred_memo = self.__dict__.get("_predicates_memo")
+                    if pred_memo is None:
+                        pred_memo = self._predicates_memo = self._memo_table("predicates")
+                    pkey = ((("property", q0, v0), ("property", q1, v1)), False, None)
+                    pred = pred_memo.get(pkey)
+                    if pred is None:
+                        pred = pred_memo[pkey] = self._predicates(
+                            (self._item("property", q0, v0), self._item("property", q1, v1)), False, None
+                        )
+                    return Markup(f"because {word} {pred}")
         groups = self._step_groups(cell)
         if not groups:
             return Markup("by the theorem “{}”").format(self.full_name("theorem", d.theorem))
-        subject = lambda s: Markup("it") if s == cell.space else self.arg_subject(s)  # noqa: E731
+        subject = lambda s: _IT_MARKUP if s == cell.space else self.arg_subject(s)  # noqa: E731
         clauses = self.clauses_html(groups, subject_html=subject)
         if all(x[2] == "condition" for _, items in groups for x in items):
             # only side conditions ("the summands are nonempty"): name the theorem, or the reason
             # would read as if being nonempty were the cause
-            return Markup("by the theorem “{}”, since {}").format(self.full_name("theorem", d.theorem), clauses)
-        return Markup("because {}").format(clauses)
+            return Markup(f'by the theorem “{escape(self.full_name("theorem", d.theorem))}”, since {clauses}')
+        return Markup(f"because {clauses}")
 
     def how_text(self, cell: Cell, initial: bool = False) -> Markup:
         """How a value is known, for a reader: the reason of a derived value, else "proved
@@ -2268,7 +3827,7 @@ class Site:
         if t.kind == "general":
             return self.name("theorem", t.id)
         if t.kind == "characterisation":
-            return Markup("If {} {}, then it is homeomorphic to {}.").format(
+            return _mf("If {} {}, then it is homeomorphic to {}.",
                 _var("X"), self.predicates(self._hypothesis_items(t), root=root),
                 _or_to_list([self.space_subject_link(s, root) for s in t.spaces]))
         if t.kind == "implication":
@@ -2276,8 +3835,8 @@ class Site:
             hyps += [self._item("property", p, v) for p, v in t.hypotheses]
             x = _var("X")
             if t.conclusion is None:
-                return Markup("No space {}.").format(self.predicates(hyps, root=root))
-            return Markup("If {} {}, then it {}.").format(
+                return _mf("No space {}.", self.predicates(hyps, root=root))
+            return _mf("If {} {}, then it {}.",
                 x, self.predicates(hyps, root=root), self.predicates([self._item("property", *t.conclusion)], root=root))
         vars_ = _variables(self.c.operators[t.operator].arity)
         by_role: dict[str, list] = {}
@@ -2299,11 +3858,11 @@ class Site:
             item = [self._item("property", t.rule_property, True)]
             args = _and_list([_var(v) for v in vars_])
             many = self.predicates(item, plural=len(vars_) > 1, root=root)
-            fwd = Markup("If {} {}, then {} {}.").format(args, many, result, self.predicates(item, root=root))
+            fwd = _mf("If {} {}, then {} {}.", args, many, result, self.predicates(item, root=root))
             hyp = self.clauses_html(list(by_role.items()) + [("result", item)], root, subj)
-            return Markup("{} Conversely, if {}, then {} {}.").format(fwd, hyp, args, many)
+            return _mf("{} Conversely, if {}, then {} {}.", fwd, hyp, args, many)
         conds = self.clauses_html(list(by_role.items()), subject_html=subj)
-        return Markup("Assume that {}. {}").format(conds, body)
+        return _mf("Assume that {}. {}", conds, body)
 
     def _hypothesis_items(self, t: Theorem) -> list:
         """An implication's or characterisation's side conditions and hypotheses, as items for
@@ -2311,18 +3870,46 @@ class Site:
         return ([self._item("condition", cid, True) for _, cid in t.conditions]
                 + [self._item("property", p, v) for p, v in t.hypotheses])
 
+    @functools.cached_property
+    def _characterisations(self) -> list[Theorem]:
+        return [t for t in self.sorted_theorems() if t.kind == "characterisation"]
+
+    @functools.cached_property
+    def _characterisations_by_space(self) -> dict[str, list[Theorem]]:
+        by: dict[str, list[Theorem]] = {}
+        for t in self._characterisations:
+            for sid in t.spaces:
+                by.setdefault(sid, []).append(t)
+        return by
+
     def characterisations_of(self, sid: str, root: str) -> list[tuple[str, Markup]]:
         """The characterisations this build shows that list the space, each as (theorem id, a
         sentence: "Every space that has at most one point is homeomorphic to this space or to the
         empty space")."""
+        ts = self._characterisations_by_space.get(sid)
+        if not ts:
+            return []
         out = []
-        for t in self.sorted_theorems():
-            if t.kind != "characterisation" or sid not in t.spaces:
-                continue
+        for t in ts:
             others = [Markup("this space")] + [self.space_subject_link(s, root) for s in t.spaces if s != sid]
-            out.append((t.id, Markup("Every space that {} is homeomorphic to {}.").format(
+            out.append((t.id, _mf("Every space that {} is homeomorphic to {}.",
                 self.predicates(self._hypothesis_items(t), root=root), _or_to_list(others))))
         return out
+
+    @functools.cached_property
+    def _induced_by_char(self) -> dict[str, list]:
+        out: dict[str, list] = {}
+        for x in induced_clauses(self.c):
+            out.setdefault(x.characterisation, []).append(x)
+        order = self._prop_order_idx
+        default = len(order)
+        for xs in out.values():
+            xs.sort(key=lambda x: order.get(x.property, default))
+        return out
+
+    @functools.cached_property
+    def _prop_order_idx(self) -> dict[str, int]:
+        return {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
 
     def characterisation_consequences(self, tid: str, root: str) -> Markup | None:
         """What a characterisation gives (its induced clauses in this build), as a lead sentence and
@@ -2331,11 +3918,9 @@ class Site:
         that has at most one point has them too:", then one item per group ("<study>: it is first
         countable, ..."). None if it gives nothing."""
         t = self.c.theorems[tid]
-        xs = [x for x in induced_clauses(self.c) if x.characterisation == tid]
+        xs = self._induced_by_char.get(tid)
         if not xs:
             return None
-        order = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
-        xs.sort(key=lambda x: order.get(x.property, len(order)))
         value = {x.property: x.value for x in xs}
         groups: list[tuple[Markup, list[str]]] = []
         for g, ps in self.property_groups:
@@ -2352,10 +3937,10 @@ class Site:
             "have" if len(t.spaces) > 1 else "has",
             self.predicates(self._hypothesis_items(t), root=root))
         items = Markup("").join(
-            Markup("<li>{}: it {}.</li>").format(
+            _mf("<li>{}: it {}.</li>",
                 label, self.predicates([self._item("property", p, value[p]) for p in ps], root=root))
             for label, ps in groups)
-        return Markup("<p>{}</p>\n<ul>{}</ul>").format(lead, items)
+        return _mf("<p>{}</p>\n<ul>{}</ul>", lead, items)
 
     def _transfer_html(self, t: Theorem, root: str, conditions: dict[str, list] | None = None) -> Markup:
         """A transfer theorem's clauses as sentences. A clause reads as "If <hypotheses>, then
@@ -2374,10 +3959,10 @@ class Site:
             args = _and_list([_var(v) for v in vars_])
             both = "both " if op.arity == 2 else ("all of " if op.arity > 2 else "")
             if t.rule == "iff-all":
-                return Markup("{} {} if and only if {}{} {}.").format(result, one, both, args, many) if op.arity > 1 \
-                    else Markup("{} {} if and only if {} {}.").format(result, one, args, one)
-            return Markup("If {}{} {}, then {} {}.").format(both, args, many, result, one) if op.arity > 1 \
-                else Markup("If {} {}, then {} {}.").format(args, one, result, one)
+                return _mf("{} {} if and only if {}{} {}.", result, one, both, args, many) if op.arity > 1 \
+                    else _mf("{} {} if and only if {} {}.", result, one, args, one)
+            return _mf("If {}{} {}, then {} {}.", both, args, many, result, one) if op.arity > 1 \
+                else _mf("If {} {}, then {} {}.", args, one, result, one)
         parts = []
 
         def subj(role: str) -> Markup:
@@ -2405,14 +3990,14 @@ class Site:
             for r, items in (conditions or {}).items():
                 hyps.setdefault(r, []).extend(items)
             hyp = self.clauses_html(list(hyps.items()), root, subj)
-            con = Markup(" or ").join(Markup("{} {}").format(subj(r), self.predicates([self._item("property", p, v)],
+            con = Markup(" or ").join(_mf("{} {}", subj(r), self.predicates([self._item("property", p, v)],
                                                                                     root=root)) for r, p, v in concl)
             if hyps and concl:
-                parts.append(Markup("If {}, then {}.").format(hyp, con))
+                parts.append(_mf("If {}, then {}.", hyp, con))
             elif concl:
-                parts.append(Markup("{}.").format(_cap_html(con)))
+                parts.append(_mf("{}.", _cap_html(con)))
             else:
-                parts.append(Markup("It is never the case that {}.").format(hyp))
+                parts.append(_mf("It is never the case that {}.", hyp))
         return Markup(" ").join(parts)
 
     def _transfer_iff_html(self, t: Theorem, root: str, subj) -> Markup | None:
@@ -2466,17 +4051,17 @@ class Site:
                 return list(by.items())
 
             _, pid = next(iter(props))
-            p_html = Markup("{} {}").format(subj("result"), self.predicates([self._item("property", pid, sense)],
+            p_html = _mf("{} {}", subj("result"), self.predicates([self._item("property", pid, sense)],
                                                                              root=root))
             q_html = self.clauses_html(groups(q_lits), root, subj)
             if not common and not extra:
-                return Markup("{} if and only if {}.").format(p_html, q_html)
+                return _mf("{} if and only if {}.", p_html, q_html)
             fwd_order = [lit for lit in t.clauses[[i for i in range(len(cls)) if i != ifs[0]][0]] if lit in common]
             extra_order = [lit for lit in t.clauses[ifs[0]] if lit in extra]
             if_hyp = self.clauses_html(groups(q_lits + [(r, p, not v) for r, p, v in extra_order]), root, subj)
             only_hyp = self.clauses_html(groups([(r, p, not v) for r, p, v in fwd_order]) +
                                          [("result", [self._item("property", pid, sense)])], root, subj)
-            return Markup("If {}, then {}. Conversely, if {}, then {}.").format(if_hyp, p_html, only_hyp, q_html)
+            return _mf("If {}, then {}. Conversely, if {}, then {}.", if_hyp, p_html, only_hyp, q_html)
         return None
 
     def operator_formula(self, oid: str, vars_: list[str]) -> Markup:
@@ -2515,13 +4100,18 @@ class Site:
             return re.sub(r"\s+", " ", re.sub(r"^the\s+", "", html_unescape(t).strip().lower()))
         return norm(words) == norm(re.sub(r"<[^>]+>", "", str(self.name("space", sid))))
 
+    @_memo
     def expr_html(self, e: Expr, root: str, top: bool = True, arg: bool = False) -> Markup:
         """A witness expression: a space by its name, linked; an argument of a construction (``arg``)
         by :meth:`arg_name` (a member by its example); sums and products infix ("A ⊔ B"), other
         constructions in words (:meth:`construction_html`), bracketed when not ``top``."""
         if isinstance(e, SolutionExpression):
-            entry = self.catalogue.by_id.get(e.problem_id) if self.catalogue else None
-            label = Markup("the witness for {}").format(e.problem_id)
+            from ..content import parse_expr
+            e = parse_expr(e.recipe)
+        if isinstance(e, tuple) and e[0] == "solution":
+            pid = e[1][0].upper()
+            entry = self.catalogue.by_id.get(pid) if self.catalogue else None
+            label = Markup("the witness for {}").format(pid)
             return Markup('<a href="{}">{}</a>').format(root + entry.page_path, label) if entry else label
         if isinstance(e, str):
             label = self.arg_name(e) if arg else None
@@ -2542,13 +4132,38 @@ class Site:
         words = self.construction_html(op, args, root, initial=top)
         return words if top else Markup(f"({words})")
 
+    def _expr_text_inner(self, e: Expr, top: bool = True, arg: bool = False) -> str:
+        if isinstance(e, SolutionExpression):
+            from ..content import parse_expr
+            e = parse_expr(e.recipe)
+        if isinstance(e, tuple) and e[0] == "solution":
+            pid = e[1][0].upper()
+            return f"the witness for {escape(pid)}"
+        if isinstance(e, str):
+            label = self.arg_name(e) if arg else None
+            if e in self.c.spaces:
+                return str(label if label is not None else self.name("space", e))
+            return str(label if label is not None else self.full_name("space", e))
+        op, args = e
+        if op in INFIX:
+            parts = []
+            for a in args:
+                if not isinstance(a, str) and a[0] == op and op in ASSOCIATIVE:
+                    parts.append(self._expr_text_inner(a, top=True, arg=True))
+                else:
+                    parts.append(self._expr_text_inner(a, top=False, arg=True))
+            inner = f" {INFIX[op]} ".join(parts)
+            return inner if top else f"({inner})"
+        words = self._construction_text(op, args, initial=top)
+        return words if top else f"({words})"
+
     def expr_text(self, e: Expr) -> Markup:
         """An expression without its links (for use as the text of one link), mathematics kept."""
         cache = self.__dict__.setdefault("_expr_text_cache", {})
         hit = cache.get(e)
         if hit is not None:
             return hit
-        out = cache[e] = Markup(_STRIP_ANCHOR_RE.sub("", str(self.expr_html(e, ""))))
+        out = cache[e] = Markup(self._expr_text_inner(e, top=True, arg=False))
         return out
 
     def witnessed_items_html(self, sid: str, occurring: list[OccurringView], root: str) -> Markup:
@@ -2583,6 +4198,7 @@ class Site:
         return Markup('<span class="nv nv-{}"><span class="nv-mark" aria-hidden="true">{}</span> {}</span>').format(
             state, mark, text or label)
 
+    @_memo
     def value_html(self, value: str, compact: bool = False) -> Markup:
         glyph = {"true": "✓", "false": "✗", "independent": "⊥", "unknown": "?"}[value]
         word = GRID_WORD[value]
@@ -2591,32 +4207,120 @@ class Site:
                           ).format(value, glyph, word)
         return Markup('<span class="val val-{}"><span aria-hidden="true">{}</span> {}</span>').format(value, glyph, word)
 
+    def _conditional_proofs_aside(self) -> list[Callable[[], tuple[Any] | None]]:
+        """Start making, in other processes, the derivations of the conditional values the pages
+        of the spaces show (:meth:`conditional_proof_html`): each needs the rows of its space and
+        of the spaces it is built from under the axioms of its case, which the processes that
+        found the cases derived and this one has not. (Nothing without :func:`_aside`: a page
+        then makes its own.)"""
+        if not self._aside:
+            return []
+        keys = []
+        for cell in itertools.chain(self.cells, *self.shown_facts.values()):
+            if cell.cases and not (cell.value == "independent" and self.c.spaces[cell.space].values.get(cell.property)):
+                sp = self.c.spaces[cell.space]
+                page = self.page_path("space", cell.space) if sp.family is None else self.page_path("family", sp.family)
+                keys += [(cell.space, cell.property, cs.axioms, "../" * page.count("/")) for cs in cell.cases]
+        # (the proofs of a space together: they share its rows)
+        part = {sid: k % CASE_PROCESSES for k, sid in enumerate(dict.fromkeys(key[0] for key in keys))}
+        parts = [[key for key in keys if part[key[0]] == k] for k in range(CASE_PROCESSES)]
+        return [_aside(lambda todo=todo: {key: str(self._conditional_proof(*key)) for key in todo})
+                for todo in parts if todo]
+
+    def _adopt_conditional_proofs(self) -> None:
+        """Take what :meth:`_conditional_proofs_aside` started (a process that failed leaves its
+        derivations to the pages, which raise what it raised)."""
+        held: dict[tuple, str] = {}
+        for wait in self.__dict__.pop("_proofs_aside", None) or ():
+            try:
+                done = wait()
+            except SiteError:
+                continue
+            if done is not None:
+                held.update(done[0])
+        if held:
+            self._conditional_proofs = held
+
     def conditional_proof_html(self, sid, pid, axioms, root):
         """The complete existing derivation of one conditional value, with proof links."""
+        held = self.__dict__.get("_conditional_proofs")
+        if held is not None:
+            hit = held.get((sid, pid, axioms, root))
+            if hit is not None:
+                return Markup(hit)
+        return self._conditional_proof(sid, pid, axioms, root)
+
+    def _conditional_proof(self, sid, pid, axioms, root) -> Markup:
         from ..content import space_row
+
+        sub_cache = self.__dict__.get("_cond_proof_sub")
+        if sub_cache is None:
+            sub_cache = self.__dict__["_cond_proof_sub"] = {}
+        ctx_cache = sub_cache.get((axioms, root))
+        if ctx_cache is None:
+            ctx_cache = sub_cache[(axioms, root)] = {}
+
+        esc_root = str(escape(root))
+        theorems = self.c.theorems
+        rows_cache: dict[str, Any] = {}
+        subj_cache = self.__dict__.get("_cond_subj_cache")
+        if subj_cache is None:
+            subj_cache = self.__dict__["_cond_subj_cache"] = {}
+        subj_root = subj_cache.get(root)
+        if subj_root is None:
+            subj_root = subj_cache[root] = {}
+        pred_cache = self.__dict__.get("_cond_pred_cache")
+        if pred_cache is None:
+            pred_cache = self.__dict__["_cond_pred_cache"] = {}
+        thm_link_cache = self.__dict__.get("_cond_thm_link_cache")
+        if thm_link_cache is None:
+            thm_link_cache = self.__dict__["_cond_thm_link_cache"] = {}
+        thm_root = thm_link_cache.get(root)
+        if thm_root is None:
+            thm_root = thm_link_cache[root] = {}
 
         def proof(space, prop, seen):
             key = (space, prop)
             if key in seen:
                 raise SiteError(f"cyclic conditional proof: {space}/{prop}")
-            d = space_row(self.c, space, axioms).derivations[prop]
-            assertion = Markup("{} {}").format(self.arg_subject_link(space, root),
-                self.predicate(prop, d.value, subject=""))
+            hit = ctx_cache.get(key)
+            if hit is not None:
+                return hit
+            row = rows_cache.get(space)
+            if row is None:
+                row = rows_cache[space] = space_row(self.c, space, axioms)
+            d = row.derivation(prop)
+            if d is None:
+                raise KeyError(prop)
+            sl = subj_root.get(space)
+            if sl is None:
+                sl = subj_root[space] = str(escape(self.arg_subject_link(space, root)))
+            pkey = (prop, d.value)
+            pr = pred_cache.get(pkey)
+            if pr is None:
+                pr = pred_cache[pkey] = str(escape(self.predicate(prop, d.value, subject="")))
+            assertion = f"{sl} {pr}"
             if d.asserted:
-                link = Markup('<a href="{}{}">the proof</a>').format(
-                    root, self.href("space", space, "p-" + prop))
-                return Markup("{} ({})").format(assertion, link)
-            steps = [Markup("<li>{}</li>").format(proof(subj, p, seen | {key}))
-                     for subj, p, _ in dict.fromkeys(d.premises)]
-            branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
-                               d, False, {}, [])
-            for subj, cid in self.step_conditions(branch_cell):
-                steps.append(Markup("<li>{}</li>").format(
-                    self.condition_html(subj, cid, self.arg_subject_link(subj, root))))
-            return Markup('{} by “{}”<ul>{}</ul>').format(assertion,
-                self.link("theorem", d.theorem, root), Markup("").join(steps))
+                out = (f'{assertion} (<a href="{esc_root}{escape(self.href("space", space, "p-" + prop))}">'
+                       f'the proof</a>)')
+                ctx_cache[key] = out
+                return out
+            next_seen = seen | {key}
+            steps = [f"<li>{proof(subj, p, next_seen)}</li>" for subj, p, _ in dict.fromkeys(d.premises)]
+            thm = theorems.get(d.theorem)
+            if thm is not None and thm.conditions:
+                branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
+                                   d, False, {}, [])
+                for subj, cid in self.step_conditions(branch_cell):
+                    steps.append(f"<li>{escape(self.condition_html(subj, cid, self.arg_subject_link(subj, root)))}</li>")
+            tl = thm_root.get(d.theorem)
+            if tl is None:
+                tl = thm_root[d.theorem] = str(escape(self.link("theorem", d.theorem, root)))
+            out = f'{assertion} by “{tl}”<ul>{"".join(steps)}</ul>'
+            ctx_cache[key] = out
+            return out
 
-        return proof(sid, pid, set())
+        return Markup(proof(sid, pid, set()))
 
     @staticmethod
     def how_word(cell: Cell) -> str:
@@ -2635,51 +4339,38 @@ class Site:
     def _load_lean(self) -> None:
         """Parse the Lean library (if this build presents one) and index its declarations."""
         self.lean_modules: list[Module] = []
-        self.lean_decl: dict[str, tuple[Module, Decl]] = {}  # full name -> (module, declaration)
+        self.lean_decl: collections.abc.Mapping[str, tuple[Module, Decl]] = {}  # full name -> (module, declaration)
         self.lean_module: dict[str, Module] = {}
+        self.terms = {}
         self.check_anchor: dict[tuple[str, str], tuple[str, str]] = {}  # content subject -> (page, anchor)
         self.decl_uses: dict[tuple[str, str], list[tuple[Markup, str]]] = {}  # (module, anchor) -> uses
         if self.lean_dir is None:
             return
-        certificates = {}
-        for s in self.full.slices.values():
-            if s.sparse is None:
-                continue
-            m = s.sparse.manifest
-            prefix, d = m['module_prefix'], m['declarations']
-            base = prefix.replace('.', '/') + '/'
-            table_source = ('CandidateTable.lean' if 'CandidateTable.lean' in m['source_sha256']
-                            else 'CandidateCoverage.lean')
-            certificates[base + table_source] = {d['candidates']}
-            shard_files = sorted(k for k in m['source_sha256'] if k.startswith('WitnessShard'))
-            if shard_files:
-                from ..sparse_studies import partition_witness_shards
-                certificates[base + 'AllWitnessRows.lean'] = {
-                    d['row'], d['realised'], d['witness_rows']}
-                shard_count = len(shard_files)
-                for sf in shard_files:
-                    certificates[base + sf] = set()
-                pattern_to_shard = partition_witness_shards(m['witnesses'], shard_count)
-                for w in m['witnesses']:
-                    shard_idx = pattern_to_shard[w['pattern']]
-                    certificates[base + f'WitnessShard{shard_idx:02d}.lean'].add(
-                        f"{prefix}.Witnesses.realises{w['proof_index']}")
-            else:
-                certificates[base + 'AllWitnessRows.lean'] = {
-                    d['row'], d['realised'], d['witness_rows'],
-                    *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in m['witnesses'])}
-            certificates[base + 'StudyClassification.lean'] = {
-                d['classify'], *(m['lean'][k] for k in ('correctness', 'coverage', 'bounds'))}
-            for extra in m['source_sha256']:
-                if base + extra not in certificates:
-                    certificates[base + extra] = set()
-        self.lean_modules = load_library(self.lean_dir, self.repo_root, certificates=certificates)
+        # the real library's parsed modules are kept from one build to the next
+        parse_cache = None
+        if os.environ.get("TBX_SITE_CACHE", "1") != "0" and self.lean_dir == CONTENT_DIR.resolve().parent / "lean":
+            parse_cache = CONTENT_DIR.resolve().parent / "work" / "site-cache" / "lean-parse.pkl"
+        self.lean_modules = load_library(
+            self.lean_dir, self.repo_root, parse_cache=parse_cache, release_nondef_proofs=NATIVE_LEAN_PAGES
+        )
+        if self.lean_modules and "_native_lib" in self.lean_modules[0].__dict__:
+            lib = self.lean_modules[0].__dict__["_native_lib"][0]
+            if all(m.__dict__.get("_native_lib") == (lib, i) for i, m in enumerate(self.lean_modules)):
+                for m in self.lean_modules:
+                    self.lean_module[m.name] = m
+                self.lean_decl = _LazyDeclMap(lib, self.lean_modules, release_nondef_proofs=NATIVE_LEAN_PAGES)
+                for skind, skey, mod_idx, anchor in lib.check_anchors():
+                    self.check_anchor[(skind, skey)] = (self.lean_modules[mod_idx].page, anchor)
+                return
+        lean_decl: dict[str, tuple[Module, Decl]] = {}
+        self.lean_decl = lean_decl
         for m in self.lean_modules:
             self.lean_module[m.name] = m
+            is_cc = is_content_check_module(m.name)
             for d in m.decls:
                 if d.name:
-                    self.lean_decl.setdefault(d.name, (m, d))
-                if is_content_check_module(m.name) and d.subject is not None:
+                    lean_decl.setdefault(d.name, (m, d))
+                if is_cc and d.subject is not None:
                     self.check_anchor[d.subject] = (m.page, d.anchor)
 
     def _compact_lean_modules(self) -> None:
@@ -2736,20 +4427,75 @@ class Site:
                            else (self.repo_root / m.path).read_bytes())
 
     def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str) -> tuple[str, str] | None:
-        """(module page, anchor) for a content item proved by ``name`` (a declaration, or
-        ``instance``): our declaration if it is one, else the item's statement in the generated
-        content check. A build with a Lean library fails if neither exists."""
+        """Prefer the defining declaration, then the exact expression in the record."""
         if self.lean_dir is None:
             return None
-        if name and name != "instance" and name in self.lean_decl:
-            m, d = self.lean_decl[name]
-            return m.page, d.anchor
+        if name and name != "instance":
+            if isinstance(self.lean_decl, _LazyDeclMap):
+                hit = self.lean_decl.lookup_page_anchor(name)
+                if hit is not None:
+                    return hit
+            elif name in self.lean_decl:
+                m, d = self.lean_decl[name]
+                return m.page, d.anchor
         if name and name.startswith(LIBRARY + ".") and name not in self.lean_decl and name not in self.lean_module:
             raise SiteError(f"{where}: Lean declaration {name!r} is not in the Lean library under {self.lean_dir}")
         if subject is not None and subject in self.check_anchor:
             return self.check_anchor[subject]
-        raise SiteError(f"{where}: no Lean declaration {name!r} and no statement of it in {CONTENT_CHECK} "
-                        "(regenerate it with tools/gen_content_check.py)")
+        if name in self.mathlib_decls:
+            return None
+        raise SiteError(f"{where}: missing Lean declaration or original proof field {name!r}")
+
+    def _index_terms(self):
+        """Display original terms that do not have a local declaration page."""
+        lazy = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
+        def add(kind, key, term):
+            if not term or (kind, key) in self.check_anchor:
+                return
+            if lazy is not None:
+                hit = lazy.lookup_page_anchor(term)
+                if hit is not None:
+                    self.check_anchor[kind, key] = hit
+                    return
+            elif term in self.lean_decl:
+                module, decl = self.lean_decl[term]
+                self.check_anchor[kind, key] = module.page, decl.anchor
+                return
+            page = f"lean/terms/{kind}.html"
+            anchor = f"{kind}-{key.replace('/', '--')}"
+            self.terms.setdefault(page, {})[anchor] = (key, term)
+            self.check_anchor[kind, key] = page, anchor
+
+        def proof(kind, key, record):
+            if record.status == "lean":
+                term = record.lean_proof or record.lean
+                add(kind, key, "inferInstance" if term == "instance" else term)
+
+        c = self.c
+        for group in (c.properties, c.operators, c.axioms):
+            for key, record in group.items():
+                add("item", key, record.lean)
+        for tid, theorem in c.theorems.items():
+            proof("theorem", tid, theorem)
+        for sid, space in c.spaces.items():
+            if space.lean:
+                add("space", sid, space.lean["type"])
+            for pid, value in space.values.items():
+                key = f"{sid}/{pid}"
+                if value.value == "independent":
+                    for k, case in enumerate(value.cases, 1):
+                        proof("case", f"{key}/{k}", case)
+                else:
+                    proof("value", key, value)
+            for result in space.results.values():
+                add("result", result.key, result.lean)
+        for fid, family in c.families.items():
+            if family.lean:
+                add("family", fid, family.lean["space"])
+            for v in family.values.values():
+                proof("family-value", v.key, v)
+            for result in family.results.values():
+                add("result", result.key, result.lean)
 
     def _resolve_lean_links(self) -> None:
         """Every "See it in Lean" target of the listed content, computed once (so that a missing
@@ -2759,79 +4505,118 @@ class Site:
             return
         c = self.c
 
+        self._index_terms()
+
+        seen_uses: dict[tuple[str, str], set[tuple[Markup, str]]] = {}
+
+        lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
+        pred_phrase = self._predicate_phrase
+        pred_cache: dict[tuple[str, bool], str] = {}
+        lean_target = self._lean_target
+        decl_uses = self.decl_uses
+        lean_links = self.lean_links
+
         def add(key, target, label: Markup, href: str) -> None:
             if target is None:
                 return
-            self.lean_links[key] = target
-            self.decl_uses.setdefault(target, []).append((label, href))
+            lean_links[key] = target
+            pair = (label, href)
+            lst = decl_uses.get(target)
+            if lst is None:
+                decl_uses[target] = [pair]
+                return
+            seen = seen_uses.get(target)
+            if seen is None:
+                if len(lst) < 4:
+                    if pair not in lst:
+                        lst.append(pair)
+                else:
+                    seen = seen_uses[target] = set(lst)
+                    if pair not in seen:
+                        seen.add(pair)
+                        lst.append(pair)
+            elif pair not in seen:
+                seen.add(pair)
+                lst.append(pair)
+
+        def cached_pred(pid: str, pos: bool) -> str:
+            pk = (pid, pos)
+            hit = pred_cache.get(pk)
+            if hit is None:
+                hit = pred_cache[pk] = pred_phrase(pid, pos, None, "singular", True)
+            return hit
 
         for tid, t in c.theorems.items():
             if t.status == "lean":
-                add(("theorem", tid), self._lean_target(t.lean, ("item", tid), f"theorem {tid}"),
-                    Markup("Theorem: {}").format(self.name("theorem", tid)), self.href("theorem", tid))
+                add(("theorem", tid), lean_target(t.lean, ("theorem", tid), f"theorem {tid}"),
+                    Markup(f"Theorem: {self.name('theorem', tid)}"), f"theorems/{tid}.html")
         for sid, sp in c.spaces.items():
             if sp.lean:
                 typ, mod = sp.lean.get("type"), sp.lean.get("module")
-                if typ in self.lean_decl:
+                if lazy_decl is not None and typ and (hit := lazy_decl.lookup_page_anchor(typ)) is not None:
+                    target = hit
+                elif lazy_decl is None and typ in self.lean_decl:
                     target = (self.lean_decl[typ][0].page, self.lean_decl[typ][1].anchor)
                 elif mod in self.lean_module:
                     target = (self.lean_module[mod].page, "")
                 else:
-                    target = self._lean_target(None, ("item", sid), f"space {sid}")
-                add(("space", sid), target, Markup("Space: {}").format(self.name("space", sid)), self.href("space", sid))
+                    target = lean_target(None, ("space", sid), f"space {sid}")
+                add(("space", sid), target, Markup(f"Space: {self.name('space', sid)}"), self.href("space", sid))
+            sp_subj_esc = None
+            sp_prop_prefix = None
             for pid, v in sp.values.items():
                 if v.value == "independent":
                     for k, cs in enumerate(v.cases, start=1):
                         if cs.status == "lean":
+                            if sp_subj_esc is None:
+                                sp_subj_esc = escape(self.space_subject(sid, initial=True))
+                                sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
+                                                  else f"{self.href('space', sid)}#p-")
                             key = f"{sid}/{pid}/{k}"
-                            add(("case", key), self._lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
-                                Markup("{} (assuming {})").format(
-                                    self.predicate(pid, cs.value, subject=self.space_subject(sid, initial=True)),
-                                    Markup(", ").join(self.axiom_literal_markup(a) for a in cs.axioms)),
-                                self.href("space", sid, f"p-{pid}"))
+                            pred = f"{sp_subj_esc} {cached_pred(pid, bool(cs.value))}"
+                            axs = ", ".join(str(self.axiom_literal_markup(a)) for a in cs.axioms)
+                            add(("case", key), lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
+                                Markup(f"{pred} (assuming {axs})"),
+                                f"{sp_prop_prefix}{pid}")
                 elif v.status == "lean":
+                    if sp_subj_esc is None:
+                        sp_subj_esc = escape(self.space_subject(sid, initial=True))
+                        sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
+                                          else f"{self.href('space', sid)}#p-")
+                    phrase = cached_pred(pid, v.bool_value is not False)
                     add(("value", f"{sid}/{pid}"),
-                        self._lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
-                        self.predicate(pid, v.bool_value is not False, subject=self.space_subject(sid, initial=True)),
-                        self.href("space", sid, f"p-{pid}"))
-            from ..content import derived_cases
-            for pid in c.properties:
-                for k, cs in enumerate(derived_cases(c, sid, pid), start=1):
-                    if cs.status == "lean":
-                        key = f"{sid}/{pid}/{cs.axioms[0]}"
-                        add(("derived-case", key), self._lean_target(None, ("derived-case", key),
-                            f"derived case {key}"), self.predicate(pid, cs.value,
-                            subject=self.space_subject(sid, initial=True)),
-                            self.href("space", sid, f"p-{pid}"))
+                        lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
+                        Markup(f"{sp_subj_esc} {phrase}"),
+                        f"{sp_prop_prefix}{pid}")
             for r in sp.results.values():
                 if r.status == "lean":
                     add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"spaces/{r.key}"),
-                        Markup("{}: {}").format(self.name("space", sid), self.result_name(r)),
+                        Markup(f"{self.name('space', sid)}: {self.result_name(r)}"),
                         self.href("space", sid, self.result_anchor(r.id)))
         for fid, f in c.families.items():
             if f.lean is None:
                 continue
             mod = f.lean.get("module")
             target = ((self.lean_module[mod].page, "") if mod in self.lean_module
-                      else self._lean_target(None, ("item", fid), f"family {fid}"))
-            add(("family", fid), target, Markup("Family: {}").format(self.name("family", fid)), self.href("family", fid))
+                      else self._lean_target(None, ("family", fid), f"family {fid}"))
+            add(("family", fid), target, Markup(f"Family: {self.name('family', fid)}"), self.href("family", fid))
             for v in f.values.values():
                 if v.status == "lean":
                     add(("family-value", v.key), self._lean_target(v.lean, ("family-value", v.key), f"families/{v.key}"),
-                        Markup("{}: {}").format(self.name("family", fid), self.family_value_phrase(v)),
+                        Markup(f"{self.name('family', fid)}: {self.family_value_phrase(v)}"),
                         self.href("family", fid, self.family_value_anchor(v.id)))
             for r in f.results.values():
                 if r.status == "lean":
                     add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"families/{r.key}"),
-                        Markup("{}: {}").format(self.name("family", fid), self.result_name(r)),
+                        Markup(f"{self.name('family', fid)}: {self.result_name(r)}"),
                         self.href("family", fid, self.result_anchor(r.id)))
         for sid, sp in c.spaces.items():
             if sp.family is None:
                 continue
             # a value taken from the family: its check for every parameter of the member's hypothesis
             for p, fv in inherited_values(c, sid).items():
-                if fv.status == "lean" and ("value", f"{sid}/{p}") in self.check_anchor:
-                    add(("value", f"{sid}/{p}"), self._lean_target(None, ("value", f"{sid}/{p}"), f"spaces/{sid}/{p}"),
+                if fv.status == "lean" and ("family-value", fv.key) in self.lean_links:
+                    add(("value", f"{sid}/{p}"), self.lean_links["family-value", fv.key],
                         self.predicate(p, fv.value, subject=self.space_subject(sid, initial=True)),
                         self.href("space", sid, f"p-{p}"))
         for pid, p in c.properties.items():
@@ -2864,20 +4649,6 @@ class Site:
                 m, d = self.lean_decl[name]
                 add(("slice-" + role, sid), (m.page, d.anchor),
                     Markup(labels[role]).format(self.name("slice", sid)), self.href("slice", sid))
-            if s.sparse is not None:
-                prefix = s.sparse.manifest['module_prefix']
-                endpoints = [("slice-witness", f"{sid}/{w['pattern']}",
-                              f"{prefix}.Witnesses.realises{w['proof_index']}")
-                             for w in s.sparse.manifest['witnesses']]
-                endpoints += [("slice-conditional-witness", f"{sid}/{i}",
-                               f"TopologyByExample.Generated.SliceCheck.«sparse.{sid}».conditionalWitness{i}")
-                              for i, _ in enumerate(s.sparse.conditional_recipes)]
-                for kind, key, name in endpoints:
-                    if name not in self.lean_decl:
-                        raise SiteError(f"slice {sid}: witness declaration {name!r} is not in the Lean library")
-                    m, d = self.lean_decl[name]
-                    add((kind, key), (m.page, d.anchor),
-                        Markup("An example for {}").format(self.name("slice", sid)), self.href("slice", sid))
             for k, cr in enumerate(s.conditional, start=1):
                 assuming = Markup(", ").join(self.axiom_literal_markup(a) for a in cr.axioms)
                 for role, name in (("completeness", cr.completeness), ("count", cr.count)):
@@ -2915,27 +4686,44 @@ class Site:
         href = self.lean_href(kind, rid, root)
         if href is None:
             return Markup("")
-        return Markup('<a class="see-lean" href="{}">{}</a>').format(href, text)
+        return Markup(f'<a class="see-lean" href="{escape(href)}">{escape(text)}</a>')
 
     def predicate(self, pid: str, value: bool, subject: Any = None, root: str | None = None,
                   initial: bool = False, form: str = "singular") -> Markup:
-        """A property as a predicate of a space, from its recorded forms: "is (not) compact",
-        "satisfies (does not satisfy) the countable chain condition". With ``subject``, the clause
-        starts with it; without one, the predicate stands alone, as the adjective where there is
-        one ("Compact", "Not regular") and else in full ("Has countable extent"). With ``root``, the
-        phrase links to the property's page. ``form`` "plural" gives the predicate for a plural
-        subject ("are compact", "have countable extent")."""
+        # the few fixed subjects ("it", "this space", none) are asked for again and again
+        if subject is None or (type(subject) is str and len(subject) < 16):
+            return self._predicate_fixed(pid, value, subject, root, initial, form)
+        return self._predicate(pid, value, subject, root, initial, form)
+
+    @_memo
+    def _predicate_fixed(self, pid, value, subject, root, initial, form) -> Markup:
+        return self._predicate(pid, value, subject, root, initial, form)
+
+    @_memo
+    def _predicate_phrase(self, pid: str, value: bool, root: str | None, form: str, has_subject: bool) -> Markup:
         if form not in ("singular", "plural"):
             raise ValueError(f"unknown form {form!r}")
         f = self.forms(pid)
-        if subject is None and form == "singular" and f.adjective:
+        if not has_subject and form == "singular" and f.adjective:
             text = f.adjective if value else f"not {f.adjective}"
         else:
             text = f.verb(value, plural=form == "plural")
         phrase = self.renderer.inline(text, f"property {pid}")
         if root is not None:
             phrase = Markup(f'<a href="{escape(root + self.href("property", pid))}">{phrase}</a>')
-        if subject is not None and subject != "":
+        return phrase
+
+    def _predicate(self, pid: str, value: bool, subject: Any, root: str | None, initial: bool,
+                   form: str) -> Markup:
+        """A property as a predicate of a space, from its recorded forms: "is (not) compact",
+        "satisfies (does not satisfy) the countable chain condition". With ``subject``, the clause
+        starts with it; without one, the predicate stands alone, as the adjective where there is
+        one ("Compact", "Not regular") and else in full ("Has countable extent"). With ``root``, the
+        phrase links to the property's page. ``form`` "plural" gives the predicate for a plural
+        subject ("are compact", "have countable extent")."""
+        has_subject = subject is not None
+        phrase = self._predicate_phrase(pid, value, root, form, has_subject)
+        if has_subject and subject != "":
             return Markup(f"{escape(subject)} {phrase}")
         return _cap_html(phrase) if initial else phrase
 
@@ -2947,18 +4735,72 @@ class Site:
         res = resolvers.get(root)
         if res is not None:
             return res
-        lookup = self._lean_lookup
         frag_cache: dict[str, str] = {}
+        decls = self.lean_decl
+        if isinstance(decls, _LazyDeclMap):
+            pa_cache = self.__dict__.setdefault("_lean_lookup_pa_cache", {})
+            prefix_cache = self.__dict__.setdefault("_lean_prefix_cache", {})
+            lookup_pa = decls.lookup_page_anchor
+            mathlib_get = self.mathlib_decls.get
+            mathlib_url = self.mathlib_module_url
+            _miss = object()
 
-        def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
-            target = lookup(ident, namespace, opens)
-            if isinstance(target, tuple):
-                m, d = target
-                f = frag_cache.get(d.anchor)
-                if f is None:
-                    f = frag_cache[d.anchor] = fragment(d.anchor)
-                return root + m.page + "#" + f
-            return target
+            def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+                key = (ident, namespace, opens)
+                target = pa_cache.get(key, _miss)
+                if target is _miss:
+                    if ident.startswith("_root_."):
+                        bare = ident[7:]
+                        target = lookup_pa(bare)
+                        if target is None:
+                            hit = mathlib_get(bare)
+                            if hit is not None:
+                                target = mathlib_url(hit.module) or None
+                    else:
+                        pkey = (namespace, opens)
+                        prefixes = prefix_cache.get(pkey)
+                        if prefixes is None:
+                            ns = namespace.split(".") if namespace else []
+                            prefixes = tuple(
+                                [".".join(ns[:k]) + "." for k in range(len(ns), 0, -1)]
+                                + [f"{o}." for o in reversed(opens)]
+                                + [""]
+                            )
+                            prefix_cache[pkey] = prefixes
+                        target = None
+                        for pre in prefixes:
+                            hit = lookup_pa(pre + ident if pre else ident)
+                            if hit is not None:
+                                target = hit
+                                break
+                        if target is None:
+                            for pre in prefixes:
+                                hit = mathlib_get(pre + ident if pre else ident)
+                                if hit is not None:
+                                    url = mathlib_url(hit.module)
+                                    if url:
+                                        target = url
+                                        break
+                    pa_cache[key] = target
+                if isinstance(target, tuple):
+                    page, anchor = target
+                    f = frag_cache.get(anchor)
+                    if f is None:
+                        f = frag_cache[anchor] = fragment(anchor)
+                    return root + page + "#" + f
+                return target
+        else:
+            lookup = self._lean_lookup
+
+            def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+                target = lookup(ident, namespace, opens)
+                if isinstance(target, tuple):
+                    m, d = target
+                    f = frag_cache.get(d.anchor)
+                    if f is None:
+                        f = frag_cache[d.anchor] = fragment(d.anchor)
+                    return root + m.page + "#" + f
+                return target
 
         resolvers[root] = resolve
         return resolve
@@ -2995,7 +4837,57 @@ class Site:
         return res
 
     def lean_code(self, code: str, root: str, namespace: str, opens: tuple[str, ...], self_href: str | None = None) -> Markup:
+        if NATIVE_HIGHLIGHT:
+            out = self._native_highlighter.highlight(code, root, namespace, list(opens), self_href)
+            if out is not None:
+                return Markup(out)
         return highlight(code, self.lean_resolver(root), namespace, opens, self_href)
+
+    def _native_decls_arg(self):
+        if isinstance(self.lean_decl, _LazyDeclMap):
+            return (self.lean_decl._lib, [m.page for m in self.lean_decl._modules])
+        return self.lean_decl_hrefs
+
+    @functools.cached_property
+    def _native_highlighter(self):
+        """The Rust port of :func:`highlight`'s fast path, with :meth:`_lean_lookup`'s tables:
+        each of our declarations' page and fragment, and each Mathlib declaration's URL."""
+        mathlib = {}
+        for name, hit in self.mathlib_decls.items():
+            url = self.mathlib_module_url(hit.module)
+            if url:
+                mathlib[name] = url
+        return _query.LeanHighlighter(sorted(_FAST_WORD_KWS), sorted(_FAST_ERR_KWS), list(FAST_OPS),
+                                      self._native_decls_arg(), mathlib)
+
+    @property
+    def lean_decl_hrefs(self) -> dict[str, str]:
+        """Each of our declarations' page and fragment, below the root, by its full name (made
+        once: the native highlighter and the native renderer of the Lean pages each copy it)."""
+        held = self.__dict__.get("_lean_decl_hrefs")
+        if held is None:
+            if isinstance(self.lean_decl, _LazyDeclMap):
+                held = self.lean_decl.decl_hrefs()
+            else:
+                pages: dict[int, str] = {}
+                native_fn = getattr(_query, "lean_decl_hrefs", None)
+                if native_fn is not None:
+                    items = []
+                    for name, (m, d) in self.lean_decl.items():
+                        page = pages.get(id(m))
+                        if page is None:
+                            page = pages[id(m)] = m.page + "#"
+                        items.append((name, page, d.anchor))
+                    held = native_fn(items)
+                else:
+                    held = {}
+                    for name, (m, d) in self.lean_decl.items():
+                        page = pages.get(id(m))
+                        if page is None:
+                            page = pages[id(m)] = m.page + "#"
+                        held[name] = page + fragment(d.anchor)
+            self.__dict__["_lean_decl_hrefs"] = held
+        return held
 
     def lean_doc(self, text: str, root: str, namespace: str = "", opens: tuple[str, ...] = (), top: bool = False) -> Markup:
         """A Lean docstring as prose: Markdown, mathematics typeset, identifiers in code linked.
@@ -3161,6 +5053,105 @@ class Site:
             return None
         return f"{self.config.source_base_url.rstrip('/')}/{rel}"
 
+    @property
+    def journal_papers_newest_first(self) -> list[JournalPaper]:
+        return sorted(self.journal_papers, key=lambda p: (p.date, int(p.number)), reverse=True)
+
+    def _link_open_problems(self, rendered: Markup, root: str) -> Markup:
+        if self.catalogue is None or "TBE-OP-" not in rendered:
+            return rendered
+        parts = re.split(r"(<a\b[^>]*>.*?</a>|<[^>]+>)", str(rendered), flags=re.DOTALL | re.IGNORECASE)
+        for i in range(0, len(parts), 2):
+            if "TBE-OP-" in parts[i]:
+                parts[i] = re.sub(
+                    r"\bTBE-OP-\d{4,5}\b",
+                    lambda m: (
+                        f'<a href="{escape(root + pe.page_path)}">{m.group(0)}</a>'
+                        if (pe := self.journal_problem_entry(m.group(0))) is not None
+                        else m.group(0)
+                    ),
+                    parts[i],
+                )
+        return Markup("".join(parts))
+
+    def journal_article_body(self, paper: JournalPaper, root: str) -> Markup:
+        text = paper.article_md.read_text(encoding="utf-8")
+        return self._link_open_problems(self.body(text, paper.article_md, root), root)
+
+    def journal_inline(self, text: str, ctx: str = "journal", root: str | None = None) -> Markup:
+        rendered = self.renderer.inline(text, ctx)
+        return self._link_open_problems(rendered, root) if root is not None else rendered
+
+    def journal_source_url(self, paper: JournalPaper) -> str | None:
+        if not self.config.source_base_url:
+            return None
+        try:
+            rel = paper.tex_main.resolve().relative_to(self.repo_root.resolve()).as_posix()
+        except ValueError:
+            return None
+        return f"{self.config.source_base_url.rstrip('/')}/{rel}"
+
+    def journal_lean_href(self, decl_name: str, root: str) -> str | None:
+        target = self.lean_decl.get(decl_name)
+        if target is None:
+            return None
+        m, d = target
+        return root + m.page + "#" + fragment(d.anchor)
+
+    def journal_problem_entry(self, problem_id: str) -> OpenProblemEntry | None:
+        if self.catalogue is None:
+            return None
+        return self.catalogue.by_id.get(problem_id)
+
+    def journal_problems_heading(self, paper: JournalPaper) -> str:
+        noun = "open problems" if len(paper.open_problems) != 1 else "open problem"
+        entries = [
+            pe for pid in paper.open_problems
+            if (pe := self.journal_problem_entry(pid)) is not None
+        ]
+        if entries and any(pe.state in ("open", "half") for pe in entries):
+            return f"Partially resolves {noun}"
+        return f"Resolves {noun}"
+
+    @staticmethod
+    def _short_surname(name: str) -> str:
+        clean = re.sub(r",?\s+Jr\.?$", "", name.strip()).strip()
+        parts = clean.split()
+        if not parts:
+            return clean
+        if len(parts) >= 2 and parts[-2].lower() in {"van", "von", "de", "di", "da", "del", "la", "le"}:
+            return f"{parts[-2]} {parts[-1]}"
+        return parts[-1]
+
+    def journal_problem_origin(self, pe: OpenProblemEntry) -> str:
+        if pe.provenance in ("frontier-mined", "classification") or any(
+            a.startswith("Topology by Example") for a in pe.origin_authors
+        ):
+            return "new"
+        surnames: list[str] = []
+        for a in pe.origin_authors:
+            s = self._short_surname(a)
+            if s and s not in surnames:
+                surnames.append(s)
+        if not surnames:
+            return ""
+        if len(surnames) == 1:
+            return surnames[0]
+        if len(surnames) == 2:
+            return f"{surnames[0]} & {surnames[1]}"
+        if len(surnames) == 3:
+            return f"{surnames[0]}, {surnames[1]} & {surnames[2]}"
+        return f"{surnames[0]} et al."
+
+    def journal_problem_citation(self, pe: OpenProblemEntry) -> str:
+        origin = self.journal_problem_origin(pe)
+        if origin == "new":
+            return "new"
+        loc = pe.locator.strip()
+        if origin and loc:
+            return f"{origin}; {loc}"
+        return origin or loc
+
     def _theorem_highlight_card(self, entry, root: str) -> dict[str, Any] | None:
         """Render one curated theorem highlight, or ``None`` if the theorem is not published."""
         t = self.c.theorems.get(entry.theorem)
@@ -3305,41 +5296,55 @@ class Site:
     # ----- references (the bottom of every page)
 
     def references(self, rec) -> list[RenderedReference]:
-        return record_references(rec, self.src.ref_ctx)
+        """A record's references (one list for a record, shared: not to be changed). The
+        bibliography asks them of every record and each page of its own again."""
+        held = self._memo_table("references")
+        hit = held.get(id(rec))
+        if hit is not None and hit[0] is rec:
+            return hit[1]
+        out = record_references(rec, self.src.ref_ctx)
+        held[id(rec)] = (rec, out)
+        return out
 
     def reference_html(self, r: RenderedReference, root: str | None = None) -> Markup:
         """A conventional citation: "Steen and Seebach, <cite>Counterexamples in Topology</cite>,
         2nd ed. (1978), Example 48"; a π-Base entry as a link, with its name. When ``root`` is
         given and the source is in the bibliography, links to ``bibliography.html#bib-<id>``."""
-        note = Markup("")
+        inline = self.renderer.inline
+        note = ""
         if r.note:
-            note = Markup(' <span class="ref-note">({})</span>').format(self.renderer.inline(r.note, "reference note"))
+            note = f' <span class="ref-note">({escape(inline(r.note, "reference note"))})</span>'
         bib_href = (f"{root}bibliography.html#bib-{r.source}"
                     if root is not None and self.bib_entry(r.source) is not None else None)
         if r.source == "pi-base":
-            src_lbl = Markup('<a href="{}">π-Base</a>').format(bib_href) if bib_href else Markup("π-Base")
-            loc = Markup('<a href="{}">{}</a>').format(r.url, r.locator) if r.url else Markup("{}").format(r.locator)
+            src_lbl = f'<a href="{escape(bib_href)}">π-Base</a>' if bib_href else "π-Base"
+            loc = f'<a href="{escape(r.url)}">{escape(r.locator)}</a>' if r.url else escape(r.locator)
             name = self.pibase_name(r.locator[:1], r.locator) if r.locator[:1] in ("P", "S") else None
-            named = Markup(": {}").format(self.renderer.inline(name, f"π-Base {r.locator}")) if name else Markup("")
-            return Markup("{}, {}{}{}").format(src_lbl, loc, named, note)
-        head = Markup("{}").format(r.short_authors)
+            named = f': {escape(inline(name, f"π-Base {r.locator}"))}' if name else ""
+            return Markup(f"{src_lbl}, {loc}{named}{note}")
+        head = str(escape(r.short_authors))
         if r.title:
-            cite = Markup("<cite>{}</cite>").format(r.title)
+            cite = f"<cite>{escape(r.title)}</cite>"
             if bib_href:
-                cite = Markup('<a href="{}">{}</a>').format(bib_href, cite)
-            head += Markup(", {}").format(cite)
+                cite = f'<a href="{escape(bib_href)}">{cite}</a>'
+            head = f"{head}, {cite}"
         elif bib_href:
-            head = Markup('<a href="{}">{}</a>').format(bib_href, head)
+            head = f'<a href="{escape(bib_href)}">{head}</a>'
         if r.short_edition:
-            head += Markup(", {}").format(r.short_edition)
+            head += f", {escape(r.short_edition)}"
         if r.year:
-            head += Markup(" ({})").format(r.year)
-        return Markup("{}, {}{}").format(head, r.locator, note)
+            head += f" ({escape(r.year)})"
+        return Markup(f"{head}, {escape(r.locator)}{note}")
 
     # ----- sources
 
     def bib_entry(self, sid: str) -> dict | None:
-        return next((e for e in self.src.bibliography if e.get("id") == sid), None)
+        table = self._memo_table("bib_entry")
+        if not table:
+            for e in self.src.bibliography:
+                table.setdefault(e.get("id"), e)  # (the first of an id, as a search of the list finds)
+            table.setdefault(_NO_ENTRY, None)  # (made, also when the bibliography is empty)
+        return table.get(sid)
 
     def bib_label(self, sid: str) -> str:
         e = self.bib_entry(sid)
@@ -3448,18 +5453,25 @@ class Site:
             shref = self.href("space", sp_id)
             for r in self.references(sp):
                 add(r.source, "space", shref, sname, r.locator)
+            # (a place's label is made where it has a reference: few proofs have their own)
             for res in sp.results.values():
+                refs = self.references(res)
+                if not refs:
+                    continue
                 rhref = self.href("space", sp_id, self.result_anchor(res.id))
-                rlabel = Markup("{} — {}").format(sname, self.result_name(res))
-                for r in self.references(res):
+                rlabel = _mf("{} — {}", sname, self.result_name(res))
+                for r in refs:
                     add(r.source, "space", rhref, rlabel, r.locator)
             for cell in self.cells_for_space(sp_id) + self.shown_facts[sp_id]:
                 v = sp.values.get(cell.property)
                 if v is None:
                     continue
+                refs = self.references(v)
+                if not refs:
+                    continue
                 vhref = self.href("space", sp_id, f"p-{cell.property}")
-                vlabel = Markup("{} — {}").format(sname, self.name("property", cell.property))
-                for r in self.references(v):
+                vlabel = _mf("{} — {}", sname, self.name("property", cell.property))
+                for r in refs:
                     add(r.source, "space", vhref, vlabel, r.locator)
 
         # 2. Families (description, results, values)
@@ -3470,14 +5482,20 @@ class Site:
             for r in self.references(f):
                 add(r.source, "space", fhref, fname, r.locator)
             for res in f.results.values():
+                refs = self.references(res)
+                if not refs:
+                    continue
                 rhref = self.href("family", fid, self.result_anchor(res.id))
-                rlabel = Markup("{} — {}").format(fname, self.result_name(res))
-                for r in self.references(res):
+                rlabel = _mf("{} — {}", fname, self.result_name(res))
+                for r in refs:
                     add(r.source, "space", rhref, rlabel, r.locator)
             for v in f.values.values():
+                refs = self.references(v)
+                if not refs:
+                    continue
                 vhref = self.href("family", fid, self.family_value_anchor(v.id))
-                vlabel = Markup("{} — {}").format(fname, self.family_value_phrase(v))
-                for r in self.references(v):
+                vlabel = _mf("{} — {}", fname, self.family_value_phrase(v))
+                for r in refs:
                     add(r.source, "space", vhref, vlabel, r.locator)
 
         # 3. Properties, theorems, operators, axioms, content open problems, slices
@@ -3530,7 +5548,7 @@ class Site:
         if self.catalogue is not None:
             for entry in self.catalogue.problems:
                 if entry.source_id in by_src:
-                    label = Markup("<code>{}</code>: {}").format(entry.id, notation_html(entry.title, entry.id))
+                    label = Markup(f"<code>{escape(entry.id)}</code>: {escape(notation_html(entry.title, entry.id))}")
                     add(entry.source_id, "problem", entry.page_path, label, entry.locator)
 
         # 6. Core site pages (About, Errata, Lean library)
@@ -3750,9 +5768,28 @@ class Site:
     # ----- uses
 
     @functools.cached_property
-    def _theorem_uses_index(self) -> tuple[dict[str, list], dict[str, list], dict[str, list]]:
-        imp_by_tid: dict[str, list[tuple[str, list[ImpossibleView]]]] = {}
+    def _theorem_witnessed_index(self) -> dict[str, list[tuple[str, list[OccurringView]]]]:
+        """For each theorem, the examples of each study whose properties it works out. (The
+        native table of the examples, ``views.example_table``, makes this index of its own for
+        the pages it lists them on: this one is its reference.)"""
         wit_by_tid: dict[str, list[tuple[str, list[OccurringView]]]] = {}
+        for sid, st in self.studies.items():
+            # (a few thousand examples, each using a few hundred theorems: millions of pairs)
+            study_wit: dict[str, list[OccurringView]] = collections.defaultdict(list)
+            for o in st.occurring:
+                for tid in o.used_theorems:
+                    study_wit[tid].append(o)
+            for tid, used in study_wit.items():
+                wit_by_tid.setdefault(tid, []).append((sid, used))
+        return wit_by_tid
+
+    def theorem_witnessed(self, tid: str) -> list[tuple[str, list[OccurringView]]]:
+        """The examples of combinations that occur whose properties a theorem works out, by study."""
+        return self._theorem_witnessed_index.get(tid, [])
+
+    @functools.cached_property
+    def _theorem_impossible_index(self) -> dict[str, list[tuple[str, list[ImpossibleView]]]]:
+        imp_by_tid: dict[str, list[tuple[str, list[ImpossibleView]]]] = {}
         for sid, st in self.studies.items():
             study_imp: dict[str, list[ImpossibleView]] = {}
             for x in st.impossible + st.conditional:
@@ -3761,13 +5798,60 @@ class Site:
                         study_imp.setdefault(tid, []).append(x)
             for tid, hits in study_imp.items():
                 imp_by_tid.setdefault(tid, []).append((sid, hits))
-            study_wit: dict[str, list[OccurringView]] = {}
-            for o in st.occurring:
-                for tid in o.used_theorems:
-                    study_wit.setdefault(tid, []).append(o)
-            for tid, used in study_wit.items():
-                wit_by_tid.setdefault(tid, []).append((sid, used))
+        return imp_by_tid
+
+    def theorem_impossible(self, tid: str) -> list[tuple[str, list[ImpossibleView]]]:
+        """The minimal impossible combinations a theorem rules out (alone or as a step of a
+        chain), by study."""
+        return self._theorem_impossible_index.get(tid, [])
+
+    @functools.cached_property
+    def _theorem_uses_index(self) -> dict[str, list[Cell]]:
+        """For each theorem, the values of spaces it gives. (The native cell table,
+        ``views.cell_table``, has this index of its own: this one is its reference.)"""
         der_by_tid: dict[str, list[Cell]] = {}
+        n_main = len(self.property_order)
+        c_spaces = list(self.c.spaces)
+        if (
+            n_main
+            and len(self.cells) == len(c_spaces) * n_main
+            and len(self.space_order) == len(c_spaces)
+            and tuple(self.property_order) == tuple(self.c.main_properties)
+        ):
+            # Walk spaces in `space_order` and properties in `property_order` + `secondary_properties`
+            # so every list is built directly in canonical order without sorting 600k cells.
+            space_pos = {sid: i * n_main for i, sid in enumerate(c_spaces)}
+            cells = self.cells
+            shown = self.shown_facts
+            sec_rank = {p: i for i, p in enumerate(self.c.secondary_properties)}
+            get = der_by_tid.get
+            for sid in self.space_order:
+                base = space_pos[sid]
+                for x in cells[base : base + n_main]:
+                    d = x.derivation
+                    if d is not None:
+                        tid = d.theorem
+                        if tid is not None:
+                            lst = get(tid)
+                            if lst is None:
+                                der_by_tid[tid] = [x]
+                            else:
+                                lst.append(x)
+                xs = shown.get(sid)
+                if xs:
+                    if len(xs) > 1:
+                        xs = sorted(xs, key=lambda x: sec_rank[x.property])
+                    for x in xs:
+                        d = x.derivation
+                        if d is not None:
+                            tid = d.theorem
+                            if tid is not None:
+                                lst = get(tid)
+                                if lst is None:
+                                    der_by_tid[tid] = [x]
+                                else:
+                                    lst.append(x)
+            return der_by_tid
         for x in self.cells:
             if x.derivation is not None and x.derivation.theorem is not None:
                 der_by_tid.setdefault(x.derivation.theorem, []).append(x)
@@ -3775,22 +5859,32 @@ class Site:
             for x in xs:
                 if x.derivation is not None and x.derivation.theorem is not None:
                     der_by_tid.setdefault(x.derivation.theorem, []).append(x)
-        space_rank = {s: i for i, s in enumerate(self.space_order)}
+        # by space, then by property (in the grid's order), those of one cell as they came: one
+        # number for a value, and a list is sorted only where its numbers are out of order
         prop_rank = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
+        width = len(prop_rank)
+        space_rank = {s: i * width for i, s in enumerate(self.space_order)}
         for xs in der_by_tid.values():
-            xs.sort(key=lambda x: (space_rank[x.space], prop_rank[x.property]))
-        return imp_by_tid, wit_by_tid, der_by_tid
+            if len(xs) > 1:
+                ranks = [space_rank[x.space] + prop_rank[x.property] for x in xs]
+                if sorted(ranks) != ranks:
+                    xs[:] = [xs[i] for i in sorted(range(len(xs)), key=ranks.__getitem__)]
+        return der_by_tid
+
+    def theorem_cited(self, tid: str) -> bool:
+        """Whether the prose of the shown pages cites the theorem."""
+        return bool(self._citations.get(("theorem", tid)))
 
     def theorem_uses(self, tid: str) -> dict:
-        """Where a theorem is used: the minimal impossible combinations it rules out (alone or as a
-        step of a chain), the examples of combinations that occur whose properties it works out,
-        and the values of spaces it gives."""
-        imp_by_tid, wit_by_tid, der_by_tid = self._theorem_uses_index
-        impossible = imp_by_tid.get(tid, [])
-        witnessed = wit_by_tid.get(tid, [])
-        derived = der_by_tid.get(tid, [])
-        derived_hrefs = [self.href("space", x.space, f"p-{x.property}") for x in derived]
-        return {"impossible": impossible, "witnessed": witnessed, "derived": derived, "derived_hrefs": derived_hrefs}
+        """Where a theorem is used: the minimal impossible combinations it rules out
+        (:meth:`theorem_impossible`) and the values of spaces it gives. (The examples of
+        combinations that occur whose properties it works out are :meth:`theorem_witnessed`.)"""
+        derived = self._theorem_uses_index.get(tid, [])
+        # (where the values it gives are, for the places that cite it to leave out: asked of a
+        # theorem that is cited only)
+        derived_hrefs = ([self.href("space", x.space, f"p-{x.property}") for x in derived]
+                         if self.theorem_cited(tid) else [])
+        return {"impossible": self.theorem_impossible(tid), "derived": derived, "derived_hrefs": derived_hrefs}
 
     @property
     def grid_totals(self) -> dict:
@@ -3800,7 +5894,29 @@ class Site:
         return [self.cell[(sid, p)] for p in self.property_order]
 
     def spaces_built_with(self, oid: str) -> list[str]:
-        return [s for s in self.space_order if self.c.spaces[s].operator == oid]
+        """The listed spaces built with a construction, in the order of the spaces list."""
+        return self._spaces_by_operator.get(oid, [])
+
+    @functools.cached_property
+    def _spaces_by_operator(self) -> dict[str, list[str]]:
+        out: dict[str, list[str]] = {}
+        for s in self.space_order:
+            op = self.c.spaces[s].operator
+            if op is not None:
+                out.setdefault(op, []).append(s)
+        return out
+
+    def theorems_of_operator(self, oid: str) -> list[Theorem]:
+        """The theorems about a construction, in the order of :meth:`sorted_theorems`."""
+        return self._theorems_of_operator.get(oid, [])
+
+    @functools.cached_property
+    def _theorems_of_operator(self) -> dict[str, list[Theorem]]:
+        out: dict[str, list[Theorem]] = {}
+        for t in self.sorted_theorems():
+            if t.operator is not None:
+                out.setdefault(t.operator, []).append(t)
+        return out
 
     @functools.cached_property
     def _space_examples_index(self) -> dict[str, list[tuple[str, list[OccurringView]]]]:
@@ -3817,18 +5933,49 @@ class Site:
                 by_space.setdefault(sid, []).append((x, used))
         return by_space
 
+    @functools.cached_property
+    def _space_uses_index(self) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+        """For each space, the studies it is a basic example of and the listed spaces built from
+        it, each in the order the site lists them."""
+        slices: dict[str, list[str]] = {}
+        for x in sorted(self.c.slices):
+            for sid in dict.fromkeys(self.c.slices[x].base_spaces):
+                slices.setdefault(sid, []).append(x)
+        built: dict[str, list[str]] = {}
+        for s in self.space_order:
+            for sid in dict.fromkeys(self.c.spaces[s].args):
+                built.setdefault(sid, []).append(s)
+        return slices, built
+
     def space_uses(self, sid: str) -> dict:
-        slices = [x for x in sorted(self.c.slices) if sid in self.c.slices[x].base_spaces]
-        built = [s for s in self.space_order if sid in self.c.spaces[s].args]
+        slices, built = self._space_uses_index
         examples = self._space_examples_index.get(sid, [])
-        return {"slices": slices, "built": built, "examples": examples}
+        return {"slices": list(slices.get(sid, ())), "built": list(built.get(sid, ())), "examples": examples}
 
     # ----- navigation, the front page, and leading on from a page
 
     def _table(self, kind: str) -> dict:
         return {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
-                "problem": self.c.open_problems, "family": self.c.families}[kind]
+                "problem": self.c.open_problems, "family": self.c.families,
+                "glossary": self.c.glossary}[kind]
+
+    @staticmethod
+    def nav_is_here(item: dict[str, Any], page_path: str) -> bool:
+        """True when ``page_path`` belongs to sidebar item ``item``."""
+        path = item["path"]
+        kind = item.get("kind")
+        if kind in ("bounds", "leaderboard", "faq"):
+            return page_path == path
+        if kind == "resolved":
+            return page_path.startswith("problems/resolved/")
+        if kind == "problem":
+            if not page_path.startswith("problems/"):
+                return False
+            if page_path in ("problems/bounds.html", "problems/leaderboard.html", "problems/faq.html"):
+                return False
+            return not page_path.startswith("problems/resolved/")
+        return page_path.split("/")[0] == item["section"]
 
     @functools.cached_property
     def nav_groups(self) -> list[tuple[str, list[dict]]]:
@@ -3836,6 +5983,7 @@ class Site:
         section (the first component of the pages that belong to it), count and, for the studies,
         each study as a child (page, name)."""
         out = []
+        catalogue_only = {"bounds", "leaderboard", "resolved", "faq"}
         for heading, items in NAV_GROUPS:
             xs = []
             for path, label, kind in items:
@@ -3843,28 +5991,53 @@ class Site:
                     continue
                 if path.startswith("lean/") and not self.lean_modules:
                     continue
-                if kind == "slice":
+                if kind == "journal" and not self.journal_papers:
+                    continue
+                if kind in catalogue_only and self.catalogue is None:
+                    continue
+                if kind == "journal":
+                    children = [(p.page_href, f"{p.id}: {p.short_title}") for p in self.journal_papers_newest_first]
+                elif kind == "slice":
                     if self.monographs:
                         children = [(m.page_href, m.short_title) for m in self.monographs if m.page_href]
                     else:
                         children = [(self.href("slice", s), self.name("slice", s))
                                     for s in self.study_order(self.c.slices)]
-                elif kind == "problem" and self.catalogue is not None:
+                elif path == "query-guide/index.html":
                     children = [
-                        ("problems/leaderboard.html", "Leaderboard"),
-                        ("problems/resolved/index.html", "Resolved log"),
-                        ("problems/faq.html", "Agent FAQ"),
+                        ("query-guide/tutorial.html", "1. Tutorial"),
+                        ("query-guide/syntax.html", "2. Language reference"),
+                        ("query-guide/axioms-and-models.html", "3. Axioms & models"),
+                        ("query-guide/examples.html", "4. Worked examples"),
                     ]
                 else:
                     children = []
-                count = ((len(self.monographs) if self.monographs else len(self.c.slices))
-                         if kind == "slice" else
-                         (self.catalogue.open_count if kind == "problem" and self.catalogue is not None
-                          else (len(self.src.bibliography) if kind == "bibliography" and self.src.bibliography
-                                else (len(self._table(kind)) if kind and kind != "bibliography" else None))))
-                xs.append({"path": path, "label": label, "section": path.split("/")[0],
+                if kind == "journal":
+                    count = len(self.journal_papers)
+                elif kind == "slice":
+                    count = len(self.monographs) if self.monographs else len(self.c.slices)
+                elif kind == "glossary":
+                    c = self.c
+                    count = (len(c.glossary) + len(c.properties) + len(c.families)
+                             + len(self.space_order) + len(c.operators)
+                             + (len(self.cardinals.functions) if self.cardinals is not None else 0)
+                             + len(c.axioms))
+                elif kind == "problem":
+                    count = self.catalogue.open_count if self.catalogue is not None else len(self._table(kind))
+                elif kind == "resolved":
+                    count = self.catalogue.solved_count if self.catalogue is not None else None
+                elif kind in ("bounds", "leaderboard", "faq"):
+                    count = None
+                elif kind == "bibliography":
+                    count = len(self.src.bibliography) if self.src.bibliography else None
+                elif kind:
+                    count = len(self._table(kind))
+                else:
+                    count = None
+                xs.append({"path": path, "label": label, "kind": kind, "section": path.split("/")[0],
                            "count": count, "children": children})
-            out.append((heading, xs))
+            if xs:
+                out.append((heading, xs))
         return out
 
     @functools.cached_property
@@ -3881,6 +6054,7 @@ class Site:
                 "theorems": len(self.c.theorems),
                 "studies": len(self.c.slices),
                 "monographs": len(self.monographs) if self.monographs else len(self.c.slices),
+                "journal_papers": len(self.journal_papers),
                 "constructions": len(self.c.operators),
                 "axioms": len(self.c.axioms),
                 "open_problems": (self.catalogue.open_count if self.catalogue is not None
@@ -3931,6 +6105,29 @@ class Site:
         """The listed spaces built from others by a construction, in the order of the spaces list."""
         return [s for s in self.space_order if self.c.spaces[s].operator]
 
+    @functools.cached_property
+    def _near_spaces(self) -> dict[str, list[tuple[int, str]]]:
+        """For each listed space with every main value known, the listed spaces (as (position in
+        the spaces list, id)) whose main values differ from its in at most ``SIMILAR_MAX_DIFF``
+        properties: the candidates :meth:`similar_spaces` examines."""
+        order = self.space_order
+        codes: dict[str, int] = {}
+        rows = []
+        for s in order:
+            vals = [self.cell[(s, p)].value for p in self.property_order]
+            rows.append(None if "unknown" in vals else bytes(codes.setdefault(v, len(codes)) for v in vals))
+        near = _query.near_rows(rows, SIMILAR_MAX_DIFF)
+        return {
+            s: sorted(((d, j, order[j]) for j, d in near[i]), key=lambda x: (x[0], x[1]))
+            for i, s in enumerate(order)
+            if rows[i] is not None
+        }
+
+    @_memo
+    def _main_values(self, sid: str) -> tuple[str, ...]:
+        """A space's values of the main properties, in their order."""
+        return tuple([self.cell[(sid, p)].value for p in self.property_order])
+
     def similar_spaces(self, sid: str) -> list[tuple[str, list[tuple[str, str]]]]:
         """The spaces most like ``sid``: those whose values of the main properties differ from its
         values in at most ``SIMILAR_MAX_DIFF`` properties, fewest differences first (then in the
@@ -3938,22 +6135,43 @@ class Site:
         with the differences, as (property,
         the other space's value)."""
         props = self.property_order
-        mine = [self.cell[(sid, p)].value for p in props]
+        row = self._main_values
+        mine = row(sid)
         if "unknown" in mine:
             return []
-        out = []
         siblings = set(self.siblings(sid))  # compared on the family's page already
+        near = self._near_spaces.get(sid)
+        if near is not None:
+            # _near_spaces already computed and sorted diff counts in Rust; select top SIMILAR_MAX
+            # before materialising per-property diff lists.
+            seen: set[str] = set()
+            picked = []
+            spaces = self.c.spaces
+            for _, _, o in near:
+                if o == sid or o in siblings:
+                    continue
+                fam = spaces[o].family
+                if fam is not None:
+                    if fam in seen:
+                        continue
+                    seen.add(fam)
+                theirs = row(o)
+                picked.append((o, [(p, v) for p, v, m in zip(props, theirs, mine) if v != m]))
+                if len(picked) >= SIMILAR_MAX:
+                    break
+            return picked
+        out = []
         for i, o in enumerate(self.space_order):
             if o == sid or o in siblings:
                 continue
-            if any(self.cell[(o, p)].value == "unknown" for p in props):
+            theirs = row(o)
+            if "unknown" in theirs:
                 continue
-            diff = [(p, self.cell[(o, p)].value) for p, m in zip(props, mine) if self.cell[(o, p)].value != m]
+            diff = [(p, v) for p, v, m in zip(props, theirs, mine) if v != m]
             if len(diff) <= SIMILAR_MAX_DIFF:
                 out.append((len(diff), i, o, diff))
         out.sort(key=lambda x: (x[0], x[1]))
-        # one member of a family at most (the closest): its family's page compares the others
-        seen: set[str] = set()
+        seen = set()
         picked = []
         for _, _, o, d in out:
             fam = self.c.spaces[o].family
@@ -3968,20 +6186,39 @@ class Site:
         """How a space like another differs from it, from :meth:`similar_spaces`."""
         if not diff:
             return Markup("the same value of every property in the table")
+        cache = self.__dict__.get("_diff_html_cache")
+        if cache is None:
+            cache = self.__dict__["_diff_html_cache"] = {}
+        key = (tuple(diff), root)
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
         if all(v in ("true", "false") for _, v in diff):
-            return Markup("the same except that it {}").format(
+            res = Markup("the same except that it {}").format(
                 self.predicates([self._item("property", p, v == "true") for p, v in diff], root=root))
-        return Markup("the same except in {}").format(
-            _and_list([self.link("property", p, root, text=self.renderer.inline(self.prop_phrase(p), f"property {p}"))
-                       for p, _ in diff]))
+        else:
+            res = Markup("the same except in {}").format(
+                _and_list([self.link("property", p, root, text=self.renderer.inline(self.prop_phrase(p), f"property {p}"))
+                           for p, _ in diff]))
+        cache[key] = res
+        return res
 
     def property_examples(self, pid: str, value: bool) -> tuple[list[Cell], int]:
         """A few listed spaces with this value of a main property, those whose page proves it
         directly first (at most ``EXAMPLES_MAX``), and how many there are in all."""
         want = "true" if value else "false"
-        cells = [self.cell[(s, pid)] for s in self.space_order if self.cell[(s, pid)].value == want]
-        direct = [x for x in cells if x.derivation is not None and x.derivation.asserted]
-        return (direct + [x for x in cells if x not in direct])[:EXAMPLES_MAX], len(cells)
+        cell = self.cell
+        cells = [x for x in [cell[(s, pid)] for s in self.space_order] if x.value == want]
+        # (the first few only: the rest are counted, not compared)
+        direct = [x for x in cells if x.derivation is not None and x.derivation.asserted][:EXAMPLES_MAX]
+        rest: list[Cell] = []
+        if len(direct) < EXAMPLES_MAX:
+            for x in cells:
+                if not (x.derivation is not None and x.derivation.asserted):
+                    rest.append(x)
+                    if len(direct) + len(rest) == EXAMPLES_MAX:
+                        break
+        return direct + rest, len(cells)
 
     def study_neighbours(self, sid: str) -> tuple[str | None, str | None]:
         """The studies before and after ``sid`` in :meth:`study_order`."""
@@ -3989,6 +6226,7 @@ class Site:
         i = order.index(sid)
         return (order[i - 1] if i > 0 else None, order[i + 1] if i + 1 < len(order) else None)
 
+    @_memo
     def filter_text(self, kind: str, rid: str) -> str:
         """What a listing's filter box matches an item against: its name and aliases, as text."""
         rec = self.record(kind, rid)
@@ -3999,33 +6237,110 @@ class Site:
         """A family's entry in the spaces list is matched by its names and its members'."""
         return " | ".join([self.filter_text("family", fid)] + [self.filter_text("space", s) for s in self.members(fid)])
 
+    @functools.cached_property
+    def glossary_items(self) -> list[GlossaryItem]:
+        """Unified glossary entries across concepts, properties, spaces, families, constructions,
+        cardinal functions and axioms."""
+        return build_glossary_items(self)
+
+    @property
+    def glossary_kinds(self) -> tuple[tuple[str, str], ...]:
+        return GLOSSARY_KINDS
+
+    @property
+    def glossary_topics(self) -> tuple[tuple[str, str], ...]:
+        return GLOSSARY_TOPICS
+
+    @staticmethod
+    def glossary_topic_label(slug: str) -> str:
+        return GLOSSARY_TOPIC_LABELS.get(slug, slug)
+
+    def glossary_kind_counts(self) -> dict[str, int]:
+        counts = {k: 0 for k, _ in GLOSSARY_KINDS}
+        for item in self.glossary_items:
+            counts[item.kind] = counts.get(item.kind, 0) + 1
+        return counts
+
+    def glossary_topic_counts(self) -> dict[str, int]:
+        counts = {slug: 0 for slug, _ in GLOSSARY_TOPICS}
+        for item in self.glossary_items:
+            for t in item.topics:
+                counts[t] = counts.get(t, 0) + 1
+        return counts
+
+    def glossary_by_letter(self) -> list[tuple[str, list[GlossaryItem]]]:
+        buckets: dict[str, list[GlossaryItem]] = {}
+        for item in self.glossary_items:
+            buckets.setdefault(item.letter, []).append(item)
+        letters = sorted((k for k in buckets if k != "#")) + (["#"] if "#" in buckets else [])
+        return [(letter, buckets[letter]) for letter in letters]
+
+    def glossary_client_data(self) -> dict[str, Any]:
+        return glossary_client_data(self.glossary_items)
+
+    @functools.cached_property
+    def glossary_has_math(self) -> bool:
+        return any(
+            bool(_HAS_MATH.search(str(item.name_html))) or bool(_HAS_MATH.search(str(item.summary_html)))
+            for item in self.glossary_items
+        )
+
     def search_index(self) -> list[dict]:
         """The pages the sidebar's "find a page" box looks through: kind, name, aliases, href (from
         the site root)."""
         out = []
-        for kind, label in (("space", "Space"), ("family", "Family of spaces"), ("property", "Property"),
-                            ("slice", "Monograph"), ("theorem", "Theorem"), ("operator", "Construction"),
-                            ("problem", "Open problem"), ("axiom", "Axiom")):
-            ids = (self.space_order if kind == "space" else self.family_order if kind == "family"
-                   else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower()))
-            for rid in ids:
-                rec = self.record(kind, rid)
+        fam_label_cache: dict[str, str] = {}
+        for kind, label in (("glossary", "Concept"), ("space", "Space"), ("family", "Family of spaces"),
+                            ("property", "Property"), ("slice", "Monograph"), ("theorem", "Theorem"),
+                            ("operator", "Construction"), ("problem", "Open problem"), ("axiom", "Axiom")):
+            table = self._table(kind)
+            monos = self.monograph_by_slice if kind == "slice" else None
+            if kind == "space":
+                items = [(rid, table[rid], plain_text(table[rid].name, f"space {rid}")) for rid in self.space_order]
+            elif kind == "family":
+                items = [(rid, table[rid], plain_text(table[rid].name, f"family {rid}")) for rid in self.family_order]
+            elif monos is not None:
+                items = [
+                    (rid, rec, monos[rid].short_title if rid in monos else plain_text(rec.name, f"slice {rid}"))
+                    for rid, rec in table.items()
+                ]
+                items.sort(key=lambda x: x[2].lower())
+            else:
+                items = [(rid, rec, plain_text(rec.name, f"{kind} {rid}")) for rid, rec in table.items()]
+                items.sort(key=lambda x: x[2].lower())
+            kind_dir = OUT_DIRS[kind] if kind not in ("space", "slice") else None
+            for rid, rec, plain_name in items:
                 fam = getattr(rec, "family", None) if kind == "space" else None
-                out.append({"k": f"Space, in the family “{self.plain('family', fam)}”" if fam else label,
-                            "n": self.plain(kind, rid), "h": self.href(kind, rid),
-                            "a": [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]})
+                if fam:
+                    k_label = fam_label_cache.get(fam)
+                    if k_label is None:
+                        k_label = fam_label_cache[fam] = f"Space, in the family “{self.plain('family', fam)}”"
+                else:
+                    k_label = label
+                href = f"{kind_dir}/{rid}.html" if kind_dir is not None else self.href(kind, rid)
+                aliases = getattr(rec, "aliases", ()) or ()
+                out.append({"k": k_label,
+                            "n": plain_name, "h": href,
+                            "a": [plain_text(a, f"{kind} {rid}") for a in aliases] if aliases else []})
         for mono in self.standalone_monographs:
             if mono.page_href:
                 out.append({"k": "Monograph", "n": mono.full_title, "h": mono.page_href,
                             "a": [mono.title, mono.short_title, mono.id]})
+        for paper in self.journal_papers:
+            out.append({"k": f"Journal ({paper.id})", "n": paper.title, "h": paper.page_href,
+                        "a": [paper.id, paper.short_title, paper.slug, paper.domain,
+                              *paper.open_problems, *(c.name for c in paper.contributors)]})
         if self.catalogue is not None:
-            out.append({"k": "Open problems", "n": "Open problems leaderboard",
-                        "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings"]})
-            out.append({"k": "Open problems", "n": "Verified resolutions log",
+            out.append({"k": "Progress", "n": "Leaderboard",
+                        "h": "problems/leaderboard.html", "a": ["leaderboard", "credits", "standings", "points"]})
+            out.append({"k": "Progress", "n": "Combinatorial bounds",
+                        "h": "problems/bounds.html",
+                        "a": ["bounds", "bounties", "progress", "obstructions", "row scoring", "dag"]})
+            out.append({"k": "Progress", "n": "Verified resolutions log",
                         "h": "problems/resolved/index.html",
                         "a": ["resolved", "resolutions", "solved", "log", "proofs"]})
-            out.append({"k": "Open problems", "n": "Agent FAQ: proving open problems",
-                        "h": "problems/faq.html", "a": ["faq", "agent", "how to prove", "pick problem"]})
+            out.append({"k": "Progress", "n": "Agent FAQ: contributing proofs & closing bounds",
+                        "h": "problems/faq.html", "a": ["faq", "agent", "how to prove", "pick problem", "bounds"]})
             for dom, label, _, _, _, _ in self.catalogue_domains():
                 out.append({"k": "Open problems domain", "n": notation_text(label),
                             "h": f"problems/domain/{dom}.html", "a": [dom]})
@@ -4034,40 +6349,85 @@ class Site:
                     out.append({"k": f"Open problem (Tier S · {p.id})", "n": notation_text(p.title, p.id),
                                 "h": p.page_path,
                                 "a": [p.id, p.title, p.short_lean_name, *p.origin_authors]})
+        out.append({"k": "Page", "n": "Glossary", "h": "glossary/index.html",
+                    "a": ["concepts", "definitions", "terms", "index"]})
         out.append({"k": "Page", "n": "Bibliography", "h": "bibliography.html",
                     "a": ["references", "sources", "books", "papers", "citations"]})
         return out
 
     @functools.cached_property
     def _axiom_derived_values(self) -> dict[str, list[tuple[str, str]]]:
-        from ..content import derived_cases
+        from ..content import derived_case_table
         by_axiom: dict[str, list[tuple[str, str]]] = {}
+        table = derived_case_table(self.c, self.space_order)
+        if not table:
+            return by_axiom
+        by_space: dict[str, dict[str, Any]] = {}
+        for (sid, pid), cases in table.items():
+            if cases:
+                by_space.setdefault(sid, {})[pid] = cases
         for sid in self.space_order:
+            per_prop = by_space.get(sid)
+            if not per_prop:
+                continue
             for pid in self.c.properties:
-                cases = derived_cases(self.c, sid, pid)
+                cases = per_prop.get(pid)
                 if not cases:
                     continue
                 for aid in {a.lstrip("~") for cs in cases for a in cs.axioms}:
                     by_axiom.setdefault(aid, []).append((sid, pid))
         return by_axiom
 
-    def axiom_uses(self, aid: str) -> dict:
-        def mentions(lits) -> bool:
-            return any(a.lstrip("~") == aid for a in lits)
+    @functools.cached_property
+    def _spaces_requiring(self) -> dict[str, list[str]]:
+        """For each axiom, the listed spaces whose construction assumes it or its negation, in the
+        order of the spaces list."""
+        out: dict[str, list[str]] = {}
+        for s in self.space_order:
+            for aid in dict.fromkeys(a.lstrip("~") for a in space_requirements(self.c, s)):
+                out.setdefault(aid, []).append(s)
+        return out
 
+    @functools.cached_property
+    def _axiom_mentions(self) -> dict[str, dict[str, list]]:
+        """For each axiom, what names it or its negation (:meth:`axiom_uses`, but the values that
+        are derived and the places that cite it): the model read once, for all the axioms."""
+        c = self.c
+        out: dict[str, dict[str, list]] = {}
+
+        def note(lits: Any, key: str, item: Any) -> None:
+            for aid in dict.fromkeys([a.lstrip("~") for a in lits]):
+                out.setdefault(aid, {}).setdefault(key, []).append(item)
+
+        for t in c.theorems.values():
+            note(t.axioms, "theorems", t.id)
+            if t.axiom_implication:
+                note(t.axiom_implication, "relations", t.id)
+        for s in self.space_order:
+            sp = c.spaces[s]
+            for p, v in sp.values.items():
+                note([a for cs in v.cases for a in cs.axioms], "values", (s, p))
+            for x in sp.results.values():
+                note(x.axioms, "results", x)
+        for p, pr in c.open_problems.items():
+            note(pr.axioms, "problems", p)
+        for x, sl in c.slices.items():
+            note([a for cr in sl.conditional for a in cr.axioms], "slices", x)
+        for r in c.consistency:
+            note(r.axioms, "consistency", r)
+        return out
+
+    def axiom_uses(self, aid: str) -> dict:
+        found = self._axiom_mentions.get(aid, {})
         out = {
-            "theorems": sorted(t.id for t in self.c.theorems.values() if mentions(t.axioms)),
-            "spaces": [s for s in self.space_order if mentions(space_requirements(self.c, s))],
-            "values": [(s, p) for s in self.space_order for p, v in self.c.spaces[s].values.items()
-                       if any(mentions(cs.axioms) for cs in v.cases)],
-            "results": [self.c.spaces[s].results[r] for s in self.space_order for r, x in self.c.spaces[s].results.items()
-                        if mentions(x.axioms)],
-            "problems": sorted(p for p, pr in self.c.open_problems.items() if mentions(pr.axioms)),
-            "slices": self.study_order([x for x, sl in self.c.slices.items()
-                                        if any(mentions(cr.axioms) for cr in sl.conditional)]),
-            "relations": sorted(t.id for t in self.c.theorems.values()
-                                if t.axiom_implication and mentions(t.axiom_implication)),
-            "consistency": [r for r in self.c.consistency if mentions(r.axioms)],
+            "theorems": sorted(found.get("theorems", ())),
+            "spaces": self._spaces_requiring.get(aid, []),
+            "values": list(found.get("values", ())),
+            "results": list(found.get("results", ())),
+            "problems": sorted(found.get("problems", ())),
+            "slices": self.study_order(list(found.get("slices", ()))),
+            "relations": sorted(found.get("relations", ())),
+            "consistency": list(found.get("consistency", ())),
         }
         # the places listed above, so that the prose citations of the axiom do not repeat them
         out["values"] += self._axiom_derived_values.get(aid, [])
@@ -4131,6 +6491,213 @@ class Site:
     tier_descriptions = TIER_DESCRIPTIONS
     problem_points = staticmethod(problem_points)
 
+    @property
+    def latest_bounds_snapshot(self):
+        return self.bounds_history[-1] if self.bounds_history else None
+
+    @functools.cached_property
+    def bounty_by_id(self):
+        return {b.id: b for b in self.bounties}
+
+    @property
+    def open_bounties(self):
+        return [b for b in self.bounties if b.status in ("open", "half_claimed")]
+
+    @property
+    def featured_bounties(self):
+        """Standalone study-sink bounties plus all open/half-claimed Tier S & Tier A bounties."""
+        return [
+            b
+            for b in self.open_bounties
+            if b.is_standalone or b.tier in ("S", "A")
+        ]
+
+    @property
+    def bounty_summary_by_study(self):
+        """Aggregate open/half-claimed bounties by study slice (plus main-68 / other)."""
+        groups: dict[str, dict[str, Any]] = {}
+        for b in self.open_bounties:
+            valid_study = b.study if (b.study and b.study in self.c.slices) else None
+            key = valid_study if valid_study else ("__main__" if b.in_main else "__other__")
+            g = groups.setdefault(
+                key,
+                {
+                    "key": key,
+                    "study": valid_study,
+                    "priority": b.priority_study if valid_study else False,
+                    "count": 0,
+                    "points": 0,
+                    "tier_sa": 0,
+                    "standalone": 0,
+                    "bounties": [],
+                },
+            )
+            g["count"] += 1
+            g["points"] += b.remaining_points
+            if b.tier in ("S", "A"):
+                g["tier_sa"] += 1
+            if b.is_standalone:
+                g["standalone"] += 1
+            g["bounties"].append(b)
+        return sorted(groups.values(), key=lambda g: (-g["points"], -g["count"], g["key"]))
+
+    @property
+    def total_open_bounty_points(self) -> int:
+        return sum(b.remaining_points for b in self.open_bounties)
+
+    @property
+    def scoring_points_per_bit(self) -> int:
+        from ..scoring import POINTS_PER_BIT
+        return POINTS_PER_BIT
+
+    def unified_leaderboard(self):
+        from ..scoring import compute_unified_leaderboard
+        return compute_unified_leaderboard(self.catalogue, self.row_awards, self.bounties)
+
+    def unified_model_leaderboard(self):
+        from ..scoring import compute_unified_model_leaderboard
+        return compute_unified_model_leaderboard(self.catalogue, self.row_awards, self.bounties)
+
+    def bounties_for_study(self, sid: str):
+        return [b for b in self.bounties if b.study == sid and b.status in ("open", "half_claimed")]
+
+    @property
+    def open_problem_bounty_pool(self) -> int:
+        if self.catalogue is None:
+            return 0
+        return sum(p.remaining_points for p in self.catalogue.problems if not p.is_solved)
+
+    def study_progress_rows(self) -> list[dict[str, Any]]:
+        """Per-study combinatorial bounds summary for the Bounds page."""
+        latest = self.latest_bounds_snapshot
+        if latest is None:
+            return []
+        out: list[dict[str, Any]] = []
+        for sid in self.study_order(self.c.slices):
+            sb = latest.studies.get(sid)
+            if sb is None:
+                continue
+            pct = (
+                100.0
+                if sb.log2_u_zfc_eff <= 0
+                else min(100.0, max(0.0, 100.0 * sb.log2_l_zfc / sb.log2_u_zfc_eff))
+            )
+            out.append(
+                {
+                    "sid": sid,
+                    "sb": sb,
+                    "progress_pct": round(pct, 1),
+                }
+            )
+        return out
+
+    @staticmethod
+    def compact_num(n: float | int) -> Markup:
+        val = float(n)
+        if val >= 1e12:
+            mant, exp = f"{val:.2e}".split("e")
+            return Markup(f"{mant} × 10<sup>{int(exp)}</sup>")
+        if val >= 1e9:
+            return Markup(f"{val / 1e9:.2f}B")
+        if val >= 1e6:
+            return Markup(f"{val / 1e6:.2f}M")
+        if val >= 1e4:
+            return Markup(f"{val:,.0f}")
+        return Markup(f"{int(round(val)):,}")
+
+    @staticmethod
+    def _compact_plain(n: float | int) -> str:
+        val = float(n)
+        if val >= 1e12:
+            mant, exp = f"{val:.2e}".split("e")
+            return f"{mant} × 10^{int(exp)}"
+        if val >= 1e9:
+            return f"{val / 1e9:.2f}B"
+        if val >= 1e6:
+            return f"{val / 1e6:.2f}M"
+        if val >= 1e4:
+            return f"{val:,.0f}"
+        return f"{int(round(val)):,}"
+
+    def bounds_svg(self, scope: str = "all", title: str | None = None) -> Markup:
+        from ..scoring import render_bounds_svg
+        snaps_sb: list[tuple[Any, Any]] = []
+        for snap in self.bounds_history:
+            if scope == "main":
+                sb = snap.main
+            elif scope == "all":
+                sb = snap.all_props
+            else:
+                sb = snap.studies.get(scope)
+            if sb is not None:
+                snaps_sb.append((snap, sb))
+        if not snaps_sb:
+            return Markup("")
+        pts = [(snap.date, f"{snap.date} ({snap.label})", sb) for snap, sb in snaps_sb]
+        chart_title = title or (
+            "All tracked properties — combinatorial bounds over time"
+            if scope == "all"
+            else ("Core property subset (main) — combinatorial bounds over time" if scope == "main"
+                  else f"{self.plain('slice', scope)} — bounds over time")
+        )
+        h = 330 if scope in ("main", "all") else 260
+        svg_html = render_bounds_svg(pts, title=chart_title, width=820, height=h)
+        if len(snaps_sb) < 2:
+            return Markup(svg_html)
+
+        target_n_props = max(sb.n_props for _, sb in snaps_sb)
+        js_points = []
+        # History is in integration order. A branch can bring in snapshots
+        # captured before the latest main snapshot. Draw these as a vertical
+        # step, retaining their capture times and every measured value.
+        plot_ts = ""
+        for snap, sb in snaps_sb:
+            plot_ts = max(plot_ts, snap.effective_timestamp)
+            pad = max(0, target_n_props - sb.n_props)
+            js_points.append(
+                {
+                    "ts": plot_ts,
+                    "captured": snap.effective_timestamp,
+                    "label": snap.label,
+                    "n": sb.n_props,
+                    "pad": pad,
+                    "uZfc": round(sb.log2_u_zfc + pad, 4),
+                    "uEff": round(sb.log2_u_zfc_eff + pad, 4),
+                    "uCons": round(sb.log2_u_cons_eff + pad, 4),
+                    "lZfc": round(sb.log2_l_zfc, 4),
+                    "uRaw": self._compact_plain(sb.u_zfc_eff),
+                    "lRaw": self._compact_plain(sb.l_zfc_eff),
+                    "gap": round(max(0.0, (sb.log2_u_zfc_eff + pad) - sb.log2_l_zfc), 4),
+                }
+            )
+        payload = {
+            "title": chart_title,
+            "width": 820,
+            "height": h,
+            "targetN": target_n_props,
+            "points": js_points,
+        }
+        json_str = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
+        return Markup(
+            '<div class="bounds-interactive" data-bounds-chart>'
+            '<div class="bounds-toolbar" hidden>'
+            '<div class="bounds-presets" role="group" aria-label="Time range">'
+            '<button type="button" data-range="all" class="is-active">All</button>'
+            '<button type="button" data-range="7d">7d</button>'
+            '<button type="button" data-range="48h">48h</button>'
+            '<button type="button" data-range="24h">24h</button>'
+            '</div>'
+            '<span class="bounds-range-label">Drag on chart to zoom · UTC</span>'
+            '<button type="button" class="bounds-reset" hidden>Reset zoom</button>'
+            '</div>'
+            '<div class="bounds-stage">'
+            f'{svg_html}'
+            '<div class="bounds-tooltip" hidden></div>'
+            '</div>'
+            f'<script type="application/json" class="bounds-chart-data">{json_str}</script>'
+            '</div>'
+        )
+
     def catalogue_domains(self) -> list[tuple[str, str, int, int, int, int]]:
         """Each domain in ``self.catalogue`` as ``(slug, label, total, open, solved, tier_s)``,
         sorted by total problem count descending."""
@@ -4160,16 +6727,20 @@ class Site:
 
     def catalogue_citation_html(self, entry: OpenProblemEntry, root: str) -> Markup:
         assert self.catalogue is not None
-        cit = self.catalogue.source_citation(entry.source_id)
-        base = cit.formatted("")
-        if self.bib_entry(entry.source_id) is not None:
-            head = Markup('<a href="{}bibliography.html#bib-{}">{}</a>').format(
-                root, entry.source_id, notation_html(base, entry.id)
-            )
-        else:
-            head = notation_html(base, entry.id)
+        # (a source's part of the citation is the same for each of its problems)
+        heads = self._memo_table("catalogue_citation_head")
+        head = heads.get((entry.source_id, root))
+        if head is None:
+            cit = self.catalogue.source_citation(entry.source_id)
+            base = cit.formatted("")
+            if self.bib_entry(entry.source_id) is not None:
+                head = Markup(f'<a href="{escape(root)}bibliography.html#bib-{escape(entry.source_id)}">'
+                              f'{notation_html(base, entry.id)}</a>')
+            else:
+                head = notation_html(base, entry.id)
+            heads[entry.source_id, root] = head
         if entry.locator:
-            return Markup("{}, {}").format(head, notation_html(entry.locator, entry.id))
+            return Markup(f"{head}, {notation_html(entry.locator, entry.id)}")
         return head
 
     def catalogue_consequences(self, pid, root):
@@ -4213,6 +6784,18 @@ class Site:
         raw = extract_lean_declaration_source(entry, self.repo_root)
         return self.lean_code(raw, root, entry.lean_module, ())
 
+    def catalogue_lean_code(self, entry: OpenProblemEntry, root: str) -> views.LeanCode:
+        """Lazy syntax-highlighted Lean 4 statement for ``entry`` (highlighted directly in Rust
+        by the native view renderer with a vouched HTML scan region, or via :meth:`lean_code` for Jinja)."""
+        target = self.lean_decl.get(entry.lean_name)
+        if target is not None:
+            m, d = target
+            code = d.statement + (d.proof or "")
+            return views.LeanCode(self, code, root, d.namespace, d.opens,
+                                  root + m.page + "#" + fragment(d.anchor))
+        raw = extract_lean_declaration_source(entry, self.repo_root)
+        return views.LeanCode(self, raw, root, entry.lean_module, (), None)
+
     def catalogue_prompt(self, entry: OpenProblemEntry) -> str:
         assert self.catalogue is not None
         cit = self.catalogue.source_citation(entry.source_id)
@@ -4228,6 +6811,13 @@ class Site:
             src,
             follow_up_parent=self.catalogue.follow_up_parent(entry),
         )
+
+    @_memo
+    def catalogue_boards(self) -> tuple[dict[str, int], list, list]:
+        """The catalogue's resolution counts and its leaderboards of contributors and of agents:
+        the same on every page of the log of resolved problems (``problems_resolved.html``)."""
+        cat = self.catalogue
+        return cat.resolution_counts(), cat.contributor_leaderboard(), cat.agent_leaderboard()
 
     def catalogue_neighbours(self, entry: OpenProblemEntry) -> tuple[OpenProblemEntry | None, OpenProblemEntry | None]:
         if self.catalogue is None:
@@ -4347,9 +6937,23 @@ class Site:
         return [s for s in sorted(self.c.slices.values(), key=lambda s: s.id) if pid in s.properties]
 
     def theorems_for_property(self, pid: str) -> list[Theorem]:
-        return [t for t in self.sorted_theorems() if pid in t.properties()]
+        return self._theorems_by_property.get(pid, [])
+
+    @functools.cached_property
+    def _theorems_by_property(self) -> dict[str, list[Theorem]]:
+        out: dict[str, list[Theorem]] = {}
+        for t in self.sorted_theorems():
+            for p in t.properties():
+                out.setdefault(p, []).append(t)
+        return out
 
     def sorted_theorems(self) -> list[Theorem]:
+        """Every theorem: the implications first, then by operator and id (one list, shared:
+        not to be changed)."""
+        return self._sorted_theorems
+
+    @functools.cached_property
+    def _sorted_theorems(self) -> list[Theorem]:
         return sorted(self.c.theorems.values(), key=lambda t: (t.kind != "implication", t.operator or "", t.id))
 
     @functools.cached_property
@@ -4462,8 +7066,17 @@ class Site:
         return [t for t in self.sorted_theorems()
                 if t.kind == "transfer" and t.operator in ops and t.properties() <= props]
 
+    def slice_made(self, sid: str, root: str) -> dict[str, Any] | None:
+        """The long lists of a study's page, made at once (``views_slice.made``); None where the
+        template's loops make them."""
+        from . import views_slice
+
+        return views_slice.made(self, sid, root)
+
+    @_memo
     def slice_spaces(self, sid: str) -> list[str]:
-        """The listed base spaces of a slice and the spaces they are built from, in order."""
+        """The listed base spaces of a slice and the spaces they are built from, in order (one
+        list, shared: not to be changed)."""
         s = self.c.slices[sid]
         need: set[str] = set()
 
@@ -4594,7 +7207,7 @@ class Site:
             "sparse": sparse is not None,
             "candidates": len(sparse.candidates) if sparse is not None else 0,
             "outside": st.total - len(sparse.candidates) if sparse is not None else 0,
-            "coverage_verified": s.lean is not None,
+            "coverage_verified": bool(s.lean or (s.sparse and s.sparse.manifest.get("external_sat"))),
             "unresolved": sum(isinstance(r, Unresolved) for r in self._results[sid].values()),
             "researched_open": sum(isinstance(r, Open) for r in self._results[sid].values()),
             "n": st.n, "total": st.total,
@@ -4749,18 +7362,37 @@ class Site:
 
     def values_html(self, sid: str, values: list[bool]) -> Markup:
         """A full combination as two short lists: the properties it has and those it lacks."""
-        props = self.c.slices[sid].properties
-        def names(want: bool) -> list[Markup]:
-            return [self.renderer.inline(self.prop_phrase(p), f"property {p}") for p, v in zip(props, values) if v == want]
-        has, lacks = names(True), names(False)
-        parts = []
+        phrases_cache = self.__dict__.get("_value_phrases_fast")
+        if phrases_cache is None:
+            phrases_cache = self.__dict__["_value_phrases_fast"] = {}
+        phrases = phrases_cache.get(sid)
+        if phrases is None:
+            phrases = phrases_cache[sid] = tuple(self._value_phrases(sid))
+        has = [x for x, v in zip(phrases, values) if v == True]  # noqa: E712
+        lacks = [x for x, v in zip(phrases, values) if v == False]  # noqa: E712
+        if has and lacks:
+            return Markup(
+                '<span class="has"><span class="sign" aria-hidden="true">✓</span>'
+                f'<span class="sr-only">Has: </span>{", ".join(has)}</span> '
+                '<span class="lacks"><span class="sign" aria-hidden="true">✗</span>'
+                f'<span class="sr-only">Lacks: </span>{", ".join(lacks)}</span>'
+            )
         if has:
-            parts.append(Markup('<span class="has"><span class="sign" aria-hidden="true">✓</span>'
-                                '<span class="sr-only">Has: </span>{}</span>').format(Markup(", ").join(has)))
+            return Markup(
+                '<span class="has"><span class="sign" aria-hidden="true">✓</span>'
+                f'<span class="sr-only">Has: </span>{", ".join(has)}</span>'
+            )
         if lacks:
-            parts.append(Markup('<span class="lacks"><span class="sign" aria-hidden="true">✗</span>'
-                                '<span class="sr-only">Lacks: </span>{}</span>').format(Markup(", ").join(lacks)))
-        return Markup(" ").join(parts)
+            return Markup(
+                '<span class="lacks"><span class="sign" aria-hidden="true">✗</span>'
+                f'<span class="sr-only">Lacks: </span>{", ".join(lacks)}</span>'
+            )
+        return Markup("")
+
+    @_memo
+    def _value_phrases(self, sid: str) -> list[str]:
+        """Each property of a study as :meth:`values_html` names it (markup), in the study's order."""
+        return [str(self.renderer.inline(self.prop_phrase(p), f"property {p}")) for p in self.c.slices[sid].properties]
 
     def conditional_html(self, cd: Conditional, root: str) -> Markup:
         """What is known about an open combination under extra axioms."""
@@ -4785,12 +7417,16 @@ class Site:
         return Markup(" ").join(out)
 
     def problem_open_combinations(self, pid: str) -> list[tuple[str, int]]:
-        """The listed studies whose combinations are open because of the problem, with how many."""
+        """Count matching combinations displayed in each study's open section."""
         out = []
         for sid in self.study_order(self.c.slices):
-            k = len({v.row for g in self.studies[sid].open if g.problem == pid for v in g.rows})
-            if k:
-                out.append((sid, k))
+            rows = {v.row for g in self.studies[sid].open if g.problem == pid for v in g.rows}
+            if rows and self.c.slices[sid].sparse:
+                # Sparse studies display one-sided results in separate sections.
+                # The open section may even be absent.
+                rows.intersection_update(v.row for v in self.sparse_unresolved_rows(sid))
+            if rows:
+                out.append((sid, len(rows)))
         return out
 
     # ----- the "decide a combination" control
@@ -4918,47 +7554,93 @@ class Site:
             model["answers"] = {v.row: self.decision(sid, v, model) for v in self.rows[sid]}
         return model
 
+    def sparse_proofs(self, sid: str, rv: RowView, root: str) -> Markup:
+        """Link matching signed catalogue proofs, including independently derivable facts."""
+        held = self._memo_table("sparse_proofs")
+        ckey = (sid, rv.row, root)
+        hit = held.get(ckey)
+        if hit is not None:
+            return hit
+        from ..reuse_evidence import named_support
+
+        links = [self.see_lean("slice-witness", f"{sid}/{rv.row}", root, "Proof")]
+        if isinstance(rv.expression, str) and self.catalogue:
+            study = self.full.slices[sid]
+            prop_sets = self._memo_table("sparse_prop_sets")
+            prop_set = prop_sets.get(sid)
+            if prop_set is None:
+                prop_set = prop_sets[sid] = set(study.properties) | set(study.ambient)
+            sup_cache = self._memo_table("sparse_named_support")
+            sup_key = (sid, rv.expression)
+            sup = sup_cache.get(sup_key)
+            if sup is None:
+                sup = sup_cache[sup_key] = named_support(self.pub, rv.expression, prop_set)
+            if sup:
+                signs = dict(zip(study.properties, rv.values, strict=True))
+                signs.update(dict.fromkeys(study.ambient, True))
+                by_id = self.catalogue.by_id
+                for key, prop, truth in sup:
+                    if signs[prop] != truth:
+                        continue
+                    entry = by_id[key]
+                    links.append(Markup(f'<a href="{escape(root + entry.page_path)}">{self.name("property", prop)} ({escape(key)})</a>'))
+        out = held[ckey] = Markup(" · ").join(link for link in links if link)
+        return out
+
     def sparse_decision(self, sid: str, rv: RowView, root: str) -> dict:
-        """A checked candidate outcome; unmatched candidates are not literature claims."""
-        s = self.full.slices[sid]
+        """A checked candidate outcome; unmatched candidates are not literature claims. (One
+        dictionary for a combination, shared by the page's lists and its decide control: not to
+        be changed.)"""
+        held = self._memo_table("sparse_decision")
+        key = (sid, rv.row, root)
+        out = held.get(key)
+        if out is None:
+            out = held[key] = self._sparse_decision(sid, rv, root)
+        return out
+
+    def _sparse_decision(self, sid: str, rv: RowView, root: str) -> dict:
         res = self._results[sid][int(rv.row[::-1], 2)]
         kind = "unresolved" if isinstance(res, Unresolved) else rv.kind
         if isinstance(res, Witness):
-            text = Markup("Occurs: for example {}.").format(self.expr_html(res.expression, root))
-            text += Markup(' ') + self.see_lean('slice-witness', f'{sid}/{rv.row}', root, 'Proof')
+            text = f"Occurs: for example {self.expr_html(res.expression, root)}. {self.sparse_proofs(sid, rv, root)}"
         elif isinstance(res, Independent):
             cds = self.studies[sid].sparse_conditionals.get(rv.row, [])
-            text = Markup("Independent of ZFC. ") + Markup(' ').join(
-                self.conditional_html(cd, root) for cd in cds
+            text = "Independent of ZFC. " + " ".join(
+                str(self.conditional_html(cd, root)) for cd in cds
                 if cd.witness_kind == 'witness' or cd.refutation_kind == 'refuted')
         elif isinstance(res, Open):
-            text = Markup("Open: whether this combination occurs is {}.").format(self.link("problem", res.problem, root))
+            text = f"Open: whether this combination occurs is {self.link('problem', res.problem, root)}."
         else:
-            text = Markup("Unresolved: no example or refutation is recorded here. Its status in the literature has not been established.")
+            text = "Unresolved: no example or refutation is recorded here. Its status in the literature has not been established."
         if rv.kind == "expected":
-            text = self.mark_html("expected") + self.awaiting_html(rv.awaiting)
+            text = f"{self.mark_html('expected')}{self.awaiting_html(rv.awaiting)}"
         elif isinstance(res, (Open, Unresolved)):
             cds = self.studies[sid].sparse_conditionals.get(rv.row, [])
-            verified = [cd for cd in cds if cd.witness_kind == 'witness' or cd.refutation_kind == 'refuted']
-            if verified:
-                kind = ('conditional' if any(cd.witness_kind == 'witness' for cd in verified)
-                        else 'conditional-refuted')
-                text = Markup(' ').join(self.conditional_html(cd, root) for cd in verified)
-                text += Markup(' Existence in ZFC is not established here.' if kind == 'conditional'
-                               else ' Its status in ZFC is not established here.')
-                if isinstance(res, Open):
-                    text += Markup(' See {}.').format(self.link('problem', res.problem, root))
-            else:
-                for cd in cds:
-                    text += Markup(' ') + self.conditional_html(cd, root)
-        return {"kind": kind, "direction": rv.direction, "html": str(text)}
+            if cds:
+                verified = [cd for cd in cds if cd.witness_kind == 'witness' or cd.refutation_kind == 'refuted']
+                if verified:
+                    kind = ('conditional' if any(cd.witness_kind == 'witness' for cd in verified)
+                            else 'conditional-refuted')
+                    text = " ".join(str(self.conditional_html(cd, root)) for cd in verified)
+                    text += (' Existence in ZFC is not established here.' if kind == 'conditional'
+                             else ' Its status in ZFC is not established here.')
+                    if isinstance(res, Open):
+                        text += f" See {self.link('problem', res.problem, root)}."
+                else:
+                    for cd in cds:
+                        text += f" {self.conditional_html(cd, root)}"
+        return {"kind": kind, "direction": rv.direction, "html": text}
 
     def sparse_decide_model(self, sid: str, root: str) -> dict:
         s = self.full.slices[sid]
-        covered = s.lean is not None
-        text = (Markup("Impossible: every space has one of the candidate combinations in this study. ")
-                + self.see_lean("slice-coverage", sid, root, "Coverage proof") if covered else
-                Markup("Unresolved: the candidate cover is not yet verified."))
+        covered = bool(s.lean or (s.sparse and s.sparse.manifest.get("external_sat")))
+        if not covered:
+            text = Markup("Unresolved: the candidate cover is not yet verified.")
+        elif s.sparse.manifest.get("external_sat"):
+            text = Markup("This combination contradicts the proved implications used in the SAT enumeration.")
+        else:
+            text = (Markup("Impossible: every space has one of the candidate combinations in this study. ")
+                    + self.see_lean("slice-coverage", sid, root, "Coverage proof"))
         return {"mode": "sparse", "study": sid, "n": len(s.properties),
                 "answers": {v.row: self.sparse_decision(sid, v, root) for v in self.rows[sid]},
                 "outside": {"kind": "refuted" if covered else "unresolved", "html": str(text)}}
@@ -5020,11 +7702,42 @@ class Site:
     # ----- rendering
 
     def body(self, text: str, path: Path, root: str, shift: int = 0) -> Markup:
-        self._current_body = str(path.relative_to(self.full.root)) if path.is_relative_to(self.full.root) else str(path)
+        if not text or not text.strip():
+            return Markup("")
+        # (the name of a file is asked for with each of its bodies, at every depth)
+        # (by its text: most bodies are files of their own, and a path is slow to hash and to
+        # compare by its parts)
+        names = self._memo_table("body_names")
+        where = str(path)
+        name = names.get(where)
+        if name is None:
+            inside = self.__dict__.get("_body_root")
+            if inside is None:
+                inside = self.__dict__["_body_root"] = str(self.full.root) + os.sep
+            if where.startswith(inside) and len(inside) > 2:
+                name = where[len(inside):]
+            else:
+                base = self.full.root
+                name = str(path.relative_to(base)) if path.is_relative_to(base) else where
+            names[where] = name
+        self._current_body = name
         return self.renderer.body(text, path, root, shift)
 
     def render_html(self, path: str, template: str, **ctx: Any) -> str:
-        """The HTML of the page at ``path``."""
+        """The HTML of the page at ``path``: the native renderer's, reading this builder as Jinja
+        would (``native.live_html``), or Jinja's (:meth:`render_html_jinja`, the reference)."""
+        if not NATIVE_LIVE_PAGES or template in native.JINJA_TEMPLATES:
+            return self.render_html_jinja(path, template, **ctx)
+        root = "../" * path.count("/")
+        html = native.live_html(self, path, template, ctx)
+        return self._mathjax(
+            html, root,
+            force=(path == "grid.html" and self.grid_has_math)
+            or (path == "glossary/index.html" and self.glossary_has_math),
+        )
+
+    def render_html_jinja(self, path: str, template: str, **ctx: Any) -> str:
+        """The HTML of the page at ``path`` as Jinja renders it."""
         root = "../" * path.count("/")
         module = ctx.get("module") if template == "lean_module.html" else None
         try:
@@ -5032,24 +7745,48 @@ class Site:
                 html = self.env.get_template(template).render(root=root, page_path=path, **ctx)
         except TemplateError as exc:
             raise SiteError(f"{path}: template {template}: {exc.__class__.__name__}: {exc}") from exc
-        return self._mathjax(html, root, force=(path == "grid.html" and self.grid_has_math))
+        return self._mathjax(
+            html, root,
+            force=(path == "grid.html" and self.grid_has_math)
+            or (path == "glossary/index.html" and self.glossary_has_math),
+        )
 
     def write_page(self, path: str, html: str) -> PageScan:
         """Write a rendered page into the output being built and return its scan for the site check."""
         assert self._staging is not None, "prepare_output() comes before rendering"
-        p = self._staging / path
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(html, encoding="utf-8")
+        with open(self._page_file(path), "w", encoding="utf-8") as f:
+            f.write(html)
         return scan_text(html, self._scan_resources)
+
+    def _page_file(self, path: str) -> str:
+        """The file of a page in the output being built, its directory made."""
+        directory, _, name = path.rpartition("/")
+        made = self.__dict__.setdefault("_made_dirs", {})
+        base = made.get((self._staging, directory))
+        if base is None:
+            (self._staging / directory).mkdir(parents=True, exist_ok=True)
+            base = made[self._staging, directory] = os.path.join(self._staging, directory)
+        return os.path.join(base, name)
+
+    def render_and_write(self, path: str, template: str, ctx: dict[str, Any]) -> PageScan:
+        """Render, write, and scan a non-view page, using the single-call Rust live writer when available."""
+        if NATIVE_LIVE_PAGES and template not in native.JINJA_TEMPLATES and self._staging is not None:
+            force = ((path == "grid.html" and self.grid_has_math)
+                     or (path == "glossary/index.html" and self.glossary_has_math))
+            scan = native.write_live_page(self, path, template, ctx, self._staging, self._scan_resources, force)
+            if scan is not None:
+                return scan
+            return scan_file(self._staging / path, self._scan_resources)
+        return self.write_page(path, self.render_html(path, template, **ctx))
 
     def render(self, path: str, template: str, **ctx: Any) -> None:
         if path in self.scans:
             raise SiteError(f"two pages at {path}")
-        self.scans[path] = self.write_page(path, self.render_html(path, template, **ctx))
+        self.scans[path] = self.render_and_write(path, template, ctx)
 
     def _mathjax(self, html: str, root: str, *, force: bool = False) -> str:
         """Load MathJax on a page that has mathematics (including in data a script inserts)."""
-        has = force or bool(_HAS_MATH.search(html))
+        has = force or _has_math(html)
         head, note = "", ""
         if has:
             src, integrity = self.config.mathjax
@@ -5063,11 +7800,44 @@ class Site:
                     f'<script defer src="{escape(src)}"{sri}></script>')
             note = ('<noscript><p class="noscript-note">The mathematics on this page is shown as TeX source; '
                     "it is typeset by MathJax, which needs JavaScript.</p></noscript>")
-        for marker, text in (("<!--MATHJAX-->", head), ("<!--MATHJAX-NOSCRIPT-->", note)):
-            if html.count(marker) != 1:
-                raise SiteError(f"template marker {marker} must occur exactly once")
-            html = html.replace(marker, text)
-        return html
+        # one copy of the page (they are large): the markers come in this order
+        a, b = "<!--MATHJAX-->", "<!--MATHJAX-NOSCRIPT-->"
+        i = html.find(a)
+        j = html.find(b, i + len(a)) if i >= 0 else -1
+        if i < 0 or j < 0 or html.find(a, i + len(a)) >= 0 or html.find(b, j + len(b)) >= 0 or html.find(b, 0, i) >= 0:
+            for marker in (a, b):
+                if html.count(marker) != 1:
+                    raise SiteError(f"template marker {marker} must occur exactly once")
+            return html.replace(a, head).replace(b, note)
+        return "".join((html[:i], head, html[i + len(a):j], note, html[j + len(b):]))
+
+    def query_space_shorthands(self) -> list[dict[str, Any]]:
+        """Built-in shorthand space aliases accepted by the query engine, for the language reference."""
+        entries = [
+            (("R", "ℝ", "reals"), "real-line"),
+            (("I",), "unit-interval"),
+            (("Q", "ℚ", "rationals"), "rationals"),
+            (("N", "ℕ", "nat"), "discrete-naturals"),
+            (("R2",), "plane"),
+            (("S1",), "circle"),
+            (("S2",), "sphere"),
+            (("S3",), "three-sphere"),
+            (("RP2",), "real-projective-plane"),
+            (("cantor",), "cantor-set"),
+            (("sierpinski",), "sierpinski-space"),
+            (("sorgenfrey",), "sorgenfrey-line"),
+            (("beta-nat", "beta-n", "betan"), "stone-cech-naturals"),
+            (("omega_1", "omega1", "w1"), "omega-one"),
+            (("omega_1_plus_1",), "omega-one-plus-one"),
+            (("long-line", "alexandroff-line"), "long-line"),
+            (("point", "singleton"), "one-point-space"),
+            (("empty-space",), "empty-space"),
+        ]
+        out: list[dict[str, Any]] = []
+        for aliases, sid in entries:
+            if sid in self.c.spaces:
+                out.append({"aliases": aliases, "id": sid})
+        return out
 
     def page_specs(self) -> list[tuple[str, str, Any]]:
         """Every page, in the order the build renders them: (path, template, a function giving the
@@ -5078,21 +7848,35 @@ class Site:
             ("index.html", "index.html",
              lambda: {"study_ids": self.front_studies, "featured": self.home_featured()}),
             ("about.html", "about.html", dict),
-            ("bibliography.html", "bibliography.html", dict),
+            ("bibliography.html", "bibliography.html", functools.partial(self._view_args, views.bibliography_view, "")),
             ("grid.html", "grid.html", dict),
             ("implications/index.html", "implications.html", dict),
             ("find.html", "find.html", dict),
+            ("query.html", "query.html", dict),
+            ("query-guide/index.html", "query_guide_index.html", dict),
+            ("query-guide/tutorial.html", "query_guide_tutorial.html", dict),
+            ("query-guide/syntax.html", "query_guide_syntax.html",
+             lambda: {
+                 "space_shorthands": self.query_space_shorthands(),
+                 "named_space_ids": sorted(self.c.spaces),
+             }),
+            ("query-guide/axioms-and-models.html", "query_guide_axioms.html", dict),
+            ("query-guide/examples.html", "query_guide_examples.html", dict),
             ("errata.html", "errata.html", dict),
         ]
         if self.cardinals:
-            specs.append(("cardinals/index.html", "cardinals.html", dict))
+            # (the rows of its table of every function on every space are made as a view's are)
+            specs.append(("cardinals/index.html", "cardinals.html",
+                          lambda: {"rows": views.cardinal_rows(self, "../")}))
             specs.append(("cardinals/classic-six.html", "classic_six.html", dict))
-            for key, function in self.cardinals.functions.items():
+            for key in self.cardinals.functions:
                 specs.append((f"cardinals/{key}.html", "cardinal.html",
-                              functools.partial(dict, key=key, function=function)))
-        for fid, f in c.families.items():
-            specs.append((self.page_path("family", fid), "family.html", functools.partial(dict, rid=fid, rec=f)))
-        for kind, table, tmpl in (("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),
+                              functools.partial(self._view_args, views.cardinal_view, key, "../")))
+        for fid in c.families:
+            specs.append((self.page_path("family", fid), "family.html",
+                          functools.partial(self._record_args, "family", fid)))
+        for kind, table, tmpl in (("glossary", c.glossary, "glossary.html"),
+                                  ("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),
                                   ("theorem", c.theorems, "theorem.html"), ("operator", c.operators, "operator.html"),
                                   ("axiom", c.axioms, "axiom.html"), ("slice", c.slices, "slice.html"),
                                   ("problem", c.open_problems, "problem.html")):
@@ -5100,7 +7884,20 @@ class Site:
             for rid in table:
                 if kind == "space" and table[rid].family is not None:
                     continue  # a member of a family is a section of the family's page
+                if kind == "theorem":
+                    specs.append((self.page_path(kind, rid), tmpl, functools.partial(self._theorem_args, rid)))
+                    continue
+                if kind == "space":
+                    specs.append((self.page_path(kind, rid), tmpl, functools.partial(self._space_args, rid)))
+                    continue
+                if kind in views.RECORD_VIEWS:
+                    specs.append((self.page_path(kind, rid), tmpl, functools.partial(self._record_args, kind, rid)))
+                    continue
                 specs.append((self.page_path(kind, rid), tmpl, functools.partial(dict, rid=rid, rec=table[rid])))
+        if self.journal_papers:
+            specs.append(("journal/index.html", "list_journal.html", dict))
+            for paper in self.journal_papers:
+                specs.append((paper.page_href, "journal_paper.html", functools.partial(dict, paper=paper)))
         for mono in self.standalone_monographs:
             if mono.page_href:
                 specs.append((mono.page_href, "monograph.html", functools.partial(dict, mono=mono)))
@@ -5109,6 +7906,7 @@ class Site:
                                   functools.partial(dict, mono=mono)))
         if self.catalogue is not None:
             specs.append(("problems/leaderboard.html", "problems_leaderboard.html", dict))
+            specs.append(("problems/bounds.html", "problems_bounds.html", dict))
             specs.append(("problems/faq.html", "problems_faq.html", dict))
             res_pages = self.resolved_log_pages()
             total_res_pages = len(res_pages)
@@ -5130,19 +7928,293 @@ class Site:
                 ))
             for dom in self.catalogue.by_domain:
                 specs.append((f"problems/domain/{dom}.html", "problems_domain.html",
-                              functools.partial(dict, domain_slug=dom)))
+                              functools.partial(self._view_args, views.problems_domain_view, dom, "../../")))
             for entry in self.catalogue.problems:
                 specs.append((entry.page_path, "catalogue_problem.html",
-                              functools.partial(dict, entry=entry)))
+                              functools.partial(self._catalogue_problem_args, entry)))
         if self.lean_modules:
             specs.append(("lean/index.html", "lean_index.html", dict))
+            for path, terms in self.terms.items():
+                specs.append((path, "lean_terms.html", functools.partial(dict, terms=terms)))
             for mod in self.lean_modules:
                 specs.append((mod.page, "lean_module.html", functools.partial(dict, module=mod)))
         return specs
 
+    def _view_args(self, make: Callable[..., dict[str, Any]], *args: Any) -> dict[str, Any]:
+        """The arguments of a page that reads the view ``make`` gives of ``args``."""
+        return {"view": make(self, *args)}
+
+    def _theorem_args(self, rid: str) -> dict[str, Any]:
+        root = "../" * self.page_path("theorem", rid).count("/")
+        return {"view": views.theorem_view(self, rid, root)}
+
+    def _space_args(self, rid: str) -> dict[str, Any]:
+        root = "../" * self.page_path("space", rid).count("/")
+        return {"v": views.space_view(self, rid, root)}
+
+    def _record_args(self, kind: str, rid: str) -> dict[str, Any]:
+        """The view of the page of a record of ``kind`` (``views.RECORD_VIEWS``)."""
+        root = "../" * self.page_path(kind, rid).count("/")
+        return {"view": views.RECORD_VIEWS[kind](self, rid, root)}
+
+    @property
+    def view_strings(self) -> views.StringTable:
+        """The strings the long lists of this process's views are made of (``views.Pieces``)."""
+        table = self.__dict__.get("_view_strings")
+        if table is None:
+            table = self.__dict__["_view_strings"] = views.StringTable()
+        return table
+
+    def _catalogue_problem_args(self, entry: OpenProblemEntry) -> dict[str, Any]:
+        root = "../" * entry.page_path.count("/")
+        return {"view": views.catalogue_problem_view(self, entry, root)}
+
+    def _use_native_catalogue(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_CATALOGUE_PAGES
+            and self.catalogue is not None
+            and bool(self.catalogue.problems)
+        )
+
+    def _use_native_theorems(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_THEOREM_PAGES
+            and views.NATIVE_CELLS
+            and views.NATIVE_EXAMPLES
+            and len(self.c.theorems) >= 64
+        )
+
+    def _use_native_spaces(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_SPACE_PAGES
+            and views.NATIVE_CELLS
+            and views.NATIVE_EXAMPLES
+            and sum(1 for sp in self.c.spaces.values() if sp.family is None) >= 64
+        )
+
+    def _use_native_properties(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_PROPERTY_PAGES
+            and views.NATIVE_CELLS
+            and len(self.c.properties) >= 32
+        )
+
+    def _use_native_families(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_FAMILY_PAGES
+            and views.NATIVE_CELLS
+            and views.NATIVE_EXAMPLES
+            and len(self.c.families) >= 8
+        )
+
+    def _has_native_pages(self) -> bool:
+        return (
+            self.__dict__.get("_native_lean_proofs") is not None
+            or self._use_native_catalogue()
+            or self._use_native_theorems()
+            or self._use_native_spaces()
+            or self._use_native_properties()
+            or self._use_native_families()
+        )
+
+    def python_page_specs(self) -> list[tuple[str, str, Any]]:
+        """The pages Jinja renders here: :meth:`page_specs` but those of :meth:`build_native_pages`."""
+        specs = self.page_specs()
+        skip: set[str] = set()
+        if self.__dict__.get("_native_lean_proofs") is not None:
+            skip.add("lean_module.html")
+        if self._use_native_catalogue():
+            skip.add("catalogue_problem.html")
+        if self._use_native_theorems():
+            skip.add("theorem.html")
+        if self._use_native_spaces():
+            skip.add("space.html")
+        if self._use_native_properties():
+            skip.add("property.html")
+        if self._use_native_families():
+            skip.add("family.html")
+        if skip:
+            specs = [s for s in specs if s[1] not in skip]
+        return specs
+
+    def is_view_page(self, template: str) -> bool:
+        """Whether pages of ``template`` are rendered natively from their views."""
+        return NATIVE_VIEW_PAGES and template in native.VIEW_TEMPLATES
+
+    def write_view_pages(self, pages: list[tuple[str, str, dict[str, Any]]], parallel: bool) -> list[PageScan]:
+        """Render natively, write and scan ``pages`` (path, template, arguments); their scans."""
+        assert self._staging is not None, "prepare_output() comes before rendering"
+        out = []
+        for path, scan in native.render_view_pages(self, pages, self._staging, self._scan_resources, parallel):
+            if scan is None:
+                scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+            out.append(scan)
+        return out
+
+    def start_native_pages(self) -> Callable[[], None]:
+        """Start rendering, writing and scanning the pages the Rust renderer renders
+        (:mod:`.native`), in another thread; what is returned waits for them and records their
+        scans."""
+        assert self._staging is not None, "prepare_output() comes before rendering"
+        include_lean = self.__dict__.get("_native_lean_proofs") is not None
+        include_catalogue = self._use_native_catalogue()
+        include_theorems = self._use_native_theorems()
+        include_spaces = self._use_native_spaces()
+        include_properties = self._use_native_properties()
+        include_families = self._use_native_families()
+        if not include_lean and not include_catalogue and not include_theorems and not include_spaces and not include_properties and not include_families:
+            return lambda: None
+        rendered = native.start_native_pages(
+            self,
+            self._staging,
+            self._scan_resources,
+            include_lean=include_lean,
+            include_catalogue=include_catalogue,
+            include_theorems=include_theorems,
+            include_spaces=include_spaces,
+            include_properties=include_properties,
+            include_families=include_families,
+        )
+
+        def finish() -> None:
+            scans, excluded_links = rendered()
+            for path, scan in scans.items():
+                if path in self.scans:
+                    raise SiteError(f"two pages at {path}")
+                if scan is None:
+                    scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+                self.scans[path] = scan
+            for item in excluded_links:
+                if item not in self.exclusions.links:
+                    self.exclusions.links.append(item)
+
+        return finish
+
+    def build_native_pages(self) -> None:
+        """Render, write and scan the pages the Rust renderer renders (:mod:`.native`)."""
+        self.start_native_pages()()
+
     def build_pages(self) -> None:
-        for path, template, args in self.page_specs():
-            self.render(path, template, **args())
+        specs = self.python_page_specs()
+        ex = self.exclusions
+        # Small/synthetic builds (< 64 pages) run synchronously without spawning OS threads
+        # (ThreadPoolExecutor + PageSink) whose startup/teardown exceeds rendering time.
+        if len(specs) < 64 and not self._has_native_pages():
+            fields = [f.name for f in dataclasses.fields(ex)]
+            views_buf: list[tuple[str, str, dict[str, Any]]] = []
+            recorded: dict[str, dict[str, list]] = {}
+            for path, _, _ in specs:
+                if path in self.scans:
+                    raise SiteError(f"two pages at {path}")
+                self.scans[path] = None  # type: ignore[assignment]
+            for path, template, args in specs:
+                if self.is_view_page(template):
+                    before = [len(getattr(ex, name)) for name in fields]
+                    views_buf.append((path, template, args()))
+                    for name, n in zip(fields, before):
+                        current = getattr(ex, name)
+                        if len(current) > n:
+                            recorded.setdefault(path, {})[name] = current[n:]
+                            del current[n:]
+            if views_buf:
+                for path, scan in native.render_view_pages(self, views_buf, self._staging, self._scan_resources, False):
+                    if scan is None:
+                        scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+                    self.scans[path] = scan
+            for path, template, args in specs:
+                if self.is_view_page(template):
+                    for name, items in recorded.pop(path, {}).items():
+                        current = getattr(ex, name)
+                        for x in items:
+                            if name != "links" or x not in current:
+                                current.append(x)
+                else:
+                    self.scans[path] = self.render_and_write(path, template, args())
+            return
+        # the native renderer's threads render the Lean library's pages while this one renders
+        # the rest (each page under the lock the native renderer's questions wait for)
+        finish_native = self.start_native_pages()
+        # a thread of the extension writes and scans each page while the next is rendered
+        sink = _query.PageSink(self._scan_resources) if PAGE_SINK and _check.NATIVE_SCAN else None
+        sunk: list[str] = []
+        # the pages rendered from views are rendered by the native renderer, a batch at a time,
+        # on a thread that takes the batches in order
+        views: list[tuple[str, str, dict[str, Any]]] = []
+        batches: list[Future] = []
+        view_thread = ThreadPoolExecutor(1, thread_name_prefix="view-pages")
+
+        def send_views() -> None:
+            if views:
+                with native.HOST_LOCK:
+                    render = native.start_view_pages(self, list(views), self._staging, self._scan_resources, True)
+                views.clear()
+                batches.append(view_thread.submit(render))
+
+        fields = [f.name for f in dataclasses.fields(ex)]
+        recorded: dict[str, dict[str, list]] = {}  # what making a view appended to the exclusions
+        try:
+            for path, _, _ in specs:
+                if path in self.scans:
+                    raise SiteError(f"two pages at {path}")
+                self.scans[path] = None  # type: ignore[assignment]  # filled below
+            # The views first, so that the native renderer has their pages while this thread
+            # renders the others. What a view records in the exclusions is taken out again and
+            # put back where the page stands among the others, as ``parallel.render_pages`` does.
+            for path, template, args in specs:
+                if self.is_view_page(template):
+                    before = [len(getattr(ex, name)) for name in fields]
+                    with native.HOST_LOCK:
+                        views.append((path, template, args()))
+                    for name, n in zip(fields, before):
+                        current = getattr(ex, name)
+                        if len(current) > n:
+                            recorded.setdefault(path, {})[name] = current[n:]
+                            del current[n:]
+                    if len(views) >= VIEW_BATCH:
+                        send_views()
+            send_views()
+            for path, template, args in specs:
+                if self.is_view_page(template):
+                    for name, items in recorded.pop(path, {}).items():
+                        current = getattr(ex, name)
+                        for x in items:
+                            if name != "links" or x not in current:  # (a link is recorded once)
+                                current.append(x)
+                elif sink is None:
+                    with native.HOST_LOCK:
+                        self.scans[path] = self.write_page(path, self.render_html(path, template, **args()))
+                else:
+                    with native.HOST_LOCK:
+                        html = self.render_html(path, template, **args())
+                    sink.submit(self._page_file(path), html)
+                    sunk.append(path)
+            for batch in batches:
+                for path, scan in batch.result():
+                    if scan is None:  # one the native scanner leaves to Python
+                        scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
+                    self.scans[path] = scan
+        except BaseException:
+            for finish in (finish_native, *([sink.finish] if sink is not None else []),
+                           lambda: view_thread.shutdown(wait=True, cancel_futures=True)):
+                try:
+                    finish()  # (not left writing into a directory that is being removed)
+                except BaseException:
+                    pass
+            raise
+        if sink is not None:
+            for path, scan in zip(sunk, sink.finish(), strict=True):
+                if scan is None:  # one the native scanner leaves to Python
+                    self.scans[path] = scan_text((self._staging / path).read_text(encoding="utf-8"),
+                                                 self._scan_resources)
+                else:
+                    self.scans[path] = PageScan.of(native_page(scan))
+        view_thread.shutdown()
+        finish_native()
 
     def prepare_output(self, scan_resources: bool = False) -> None:
         """Check that the output directory may be replaced, and start a fresh staging directory
@@ -5160,6 +8232,7 @@ class Site:
         staging.mkdir(parents=True)
         self._staging = staging
         self._scan_resources = scan_resources
+        self._data_written = False
         self.scans = {}
 
     def discard_output(self) -> None:
@@ -5168,27 +8241,74 @@ class Site:
             shutil.rmtree(self._staging, ignore_errors=True)
             self._staging = None
 
-    def write(self) -> list[Path]:
-        """Add everything but the pages to the staged output, and move it into place."""
-        assert self._staging is not None, "prepare_output() comes before write()"
-        final, out = self.out, self._staging
+    def write_data(self) -> None:
+        """Add everything but the pages to the staged output (once: :meth:`write` does it if the
+        build has not, as the parallel build does while its workers render)."""
+        assert self._staging is not None, "prepare_output() comes before write_data()"
+        if self._data_written:
+            return
+        self._data_written = True
+        out = self._staging
         (out / MARKER).write_text("Generated by python -m topology_by_example.site build; cleared on rebuild.\n")
-        written = [final / rel for rel in sorted(self.scans)]
         static = Path(__file__).parent / "static"
-        shutil.copytree(static, out / "static")
+        static_out = out / "static"
+        copy_files = getattr(_query, "copy_files", None)
+        copy_pairs: list[tuple[str, str]] = []
+        if os.environ.get("TBX_SITE_SYMLINK_VENDOR") == "1" and (static / "vendor").is_dir():
+            static_out.mkdir(parents=True, exist_ok=True)
+            for entry in static.iterdir():
+                dst = static_out / entry.name
+                if entry.name == "vendor":
+                    dst.symlink_to(entry.resolve(), target_is_directory=True)
+                elif entry.is_dir():
+                    copy_tree = getattr(_query, "copy_tree", None)
+                    if copy_tree is not None:
+                        copy_tree(str(entry), str(dst))
+                    else:
+                        shutil.copytree(entry, dst)
+                else:
+                    dst.symlink_to(entry.resolve())
+        else:
+            copy_tree = getattr(_query, "copy_tree", None)
+            if copy_tree is not None:
+                copy_tree(str(static), str(static_out))
+            else:
+                shutil.copytree(static, static_out)
         # the index the sidebar's "find a page" box loads when first used (a script, not JSON, so
         # that it loads from file:// too)
-        (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + json_script(self.search_index()) + ";\n",
+        # (each file is :func:`json_script` of its data: the same text, written by the kernel
+        # where it is there and the data is of the kinds it writes)
+        from ..content_lean import kb_reference
+
+        dumps = None if kb_reference() else getattr(_query, "json_dumps", None)
+
+        def script(data: Any) -> str:
+            text = dumps(data, sort_keys=True, ensure_ascii=False, script=True) if dumps is not None else None
+            return str(json_script(data)) if text is None else text
+
+        (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + script(self.search_index()) + ";\n",
                                         encoding="utf-8")
-        (out / GRID_DATA).write_text("window.TBX_GRID = " + json_script(self.grid_client_data()) + ";\n",
+        (out / GRID_DATA).write_text("window.TBX_GRID = " + script(self.grid_client_data()) + ";\n",
                                      encoding="utf-8")
+        from ..query_kb import compile_kb_json
+
+        (out / QUERY_KB).write_text(
+            compile_kb_json(
+                self.c,
+                lean_only=not self.drafts,
+                include_open_problems=self.catalogue is not None,
+            ),
+            encoding="utf-8",
+        )
+        (out / GLOSSARY_INDEX).write_text("window.TBX_GLOSSARY = " + script(self.glossary_client_data()) + ";\n",
+                                          encoding="utf-8")
         if self.catalogue is not None:
             (out / PROBLEMS_INDEX).write_text(
-                "window.TBX_PROBLEMS = " + json_script(self.catalogue_client_index()) + ";\n",
+                "window.TBX_PROBLEMS = " + script(self.catalogue_client_index()) + ";\n",
                 encoding="utf-8",
             )
             (out / RESOLVED_INDEX).write_text(
-                "window.TBX_RESOLVED = " + json_script(self.catalogue_resolved_index()) + ";\n",
+                "window.TBX_RESOLVED = " + script(self.catalogue_resolved_index()) + ";\n",
                 encoding="utf-8",
             )
         write_certificate_sources(self.lean_modules, out)
@@ -5197,18 +8317,70 @@ class Site:
             mono_out.mkdir(parents=True, exist_ok=True)
             for m in self.monographs:
                 if m.pdf_src is not None and m.pdf_href is not None:
-                    shutil.copy2(m.pdf_src, out / m.pdf_href)
+                    copy_pairs.append((str(m.pdf_src), str(out / m.pdf_href)))
                     if m.id == "04-cardinal-functions":
-                        shutil.copy2(m.pdf_src, mono_out / "cardinal-invariants.pdf")
+                        copy_pairs.append((str(m.pdf_src), str(mono_out / "cardinal-invariants.pdf")))
+        if self.journal_papers:
+            all_bib_parts: list[str] = []
+            for paper in self.journal_papers:
+                bib_dst = out / paper.bib_href
+                bib_dst.parent.mkdir(parents=True, exist_ok=True)
+                latest_bib = paper.bibtex()
+                bib_dst.write_text(latest_bib, encoding="utf-8")
+                all_bib_parts.append(latest_bib)
+                for rel in paper.versions:
+                    rel_bib_dst = out / rel.bib_href
+                    rel_bib_dst.parent.mkdir(parents=True, exist_ok=True)
+                    rel_bib_dst.write_text(
+                        paper.bibtex(version=rel.version, date=rel.date),
+                        encoding="utf-8",
+                    )
+                    if rel.pdf_src is not None:
+                        copy_pairs.append((str(rel.pdf_src), str(out / rel.pdf_href)))
+            (out / "journal" / "topology-by-example.bib").write_text(
+                "\n".join(all_bib_parts), encoding="utf-8"
+            )
+        if copy_pairs:
+            if copy_files is not None:
+                copy_files(copy_pairs)
+            else:
+                for src_p, dst_p in copy_pairs:
+                    dst_path = Path(dst_p)
+                    dst_path.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src_p, dst_path)
+
+    def write(self) -> list[Path]:
+        """Add everything but the pages to the staged output, and move it into place."""
+        assert self._staging is not None, "prepare_output() comes before write()"
+        self.write_data()
+        final, out = self.out, self._staging
+        written = [final / rel for rel in sorted(self.scans)]
         if final.exists():
-            shutil.rmtree(final)
-        out.rename(final)
+            # the previous output is moved aside and deleted while the build goes on (its check):
+            # :meth:`finish_cleanup` waits for that
+            previous = final.with_name(f".{final.name}.previous")
+            if previous.exists():
+                shutil.rmtree(previous)
+            final.rename(previous)
+            out.rename(final)
+            self._cleanup = threading.Thread(target=shutil.rmtree, args=(previous,), kwargs={"ignore_errors": True})
+            self._cleanup.start()
+        else:
+            out.rename(final)
         self._staging = None
         return written
+
+    def finish_cleanup(self) -> None:
+        """Wait for the previous output, which :meth:`write` replaced, to be deleted."""
+        t = self.__dict__.pop("_cleanup", None)
+        if t is not None:
+            t.join()
 
 
 SEARCH_INDEX = "static/search-index.js"
 GRID_DATA = "static/grid-data.js"
+QUERY_KB = "static/query-kb.json"
+GLOSSARY_INDEX = "static/glossary-index.js"
 PROBLEMS_INDEX = "static/problems-index.js"
 RESOLVED_INDEX = "static/resolved-index.js"
 
@@ -5243,6 +8415,10 @@ _STRIP_ANCHOR_RE = re.compile(r"</?a\b[^>]*>")
 _CAP_HTML_RE = re.compile(r"^((?:<[^>]+>)*)([a-z])")
 
 
+#: a key no bibliography entry has (``Site.bib_entry``)
+_NO_ENTRY = object()
+
+
 def _and_list(items: list[Markup]) -> Markup:
     n = len(items)
     if n == 0:
@@ -5252,6 +8428,16 @@ def _and_list(items: list[Markup]) -> Markup:
     if n == 2:
         return Markup(f"{escape(items[0])} and {escape(items[1])}")
     return Markup(", ".join(str(escape(x)) for x in items[:-1]) + f" and {escape(items[-1])}")
+
+
+def _mf(template: str, *args: Any) -> Markup:
+    """``Markup(template).format(*args)``, which escapes each argument that is not markup: made
+    as plain text where every argument is markup already (the statements of the theorems, of
+    phrases that are)."""
+    for a in args:
+        if type(a) is not Markup:
+            return Markup(template).format(*args)
+    return Markup(template.format(*args))
 
 
 def _or_to_list(items: list[Markup]) -> Markup:
@@ -5280,9 +8466,14 @@ def _cap(text: str) -> str:
     return text[0].upper() + text[1:] if text and "a" <= text[0] <= "z" else text
 
 
+_IT_MARKUP = Markup("it")
+
+
 def _cap_html(text: Markup) -> Markup:
     """Capitalise the first Latin letter of HTML text, after any leading tags."""
     s = str(text)
+    if s and "a" <= s[0] <= "z":
+        return Markup(s[0].upper() + s[1:])
     m = _CAP_HTML_RE.match(s)
     return Markup(s[:m.start(2)] + m.group(2).upper() + s[m.end(2):]) if m else Markup(s)
 
@@ -5323,21 +8514,184 @@ def _expr_leaves(e: Expr) -> Iterable[str]:
 class BuildResult:
     out: Path
     pages: list[Path]
-    site: Site
+    #: the site model; None for a build whose output was current, which loads the cached model
+    #: when :attr:`site` is first read
+    _site: Site | None
     #: the HTML pages the check of the output scanned and whose links it resolved (``check.check_output``)
     checked_pages: int = 0
     #: with ``scan_resources``: what the output would load from another host
     #: (``check.external_resources``, from the same parse of each page as the check)
     external_resources: tuple[str, ...] | None = None
+    site_loader: Callable[[], Site] | None = field(default=None, repr=False)
+    cached_exclusions: list[str] | None = field(default=None, repr=False)
+
+    @property
+    def site(self) -> Site:
+        if self._site is None:
+            assert self.site_loader is not None
+            self._site = self.site_loader()
+        return self._site
+
+    def exclusion_lines(self) -> list[str]:
+        """What was left out as not yet verified in Lean (``Exclusions.lines``)."""
+        if self._site is None and self.cached_exclusions is not None:
+            return self.cached_exclusions
+        return self.site.exclusions.lines()
 
     @property
     def exclusions(self) -> Exclusions:
         return self.site.exclusions
 
 
+#: the processes that derive the rows under each axiom for a model computed with ``aside``
+CASE_PROCESSES = 2
+
+#: a content of at least this many spaces is validated in a process of its own (:func:`build_site`)
+VALIDATE_ASIDE_MIN_SPACES = 200
+
+
+#: the collector's first threshold while a build in one process renders (Python's own is 2000)
+RENDER_GC_THRESHOLD = 100_000
+#: how long the rendering thread runs before it gives way to a waiting thread (seconds)
+RENDER_SWITCH_INTERVAL = 0.0005
+
+#: how long a forked process of the model may take before it is given up (seconds); the tasks
+#: take a few seconds each
+ASIDE_TIMEOUT = 600.0
+
+
+def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
+    """Start ``task()`` in a forked process, which shares this one's memory as it is now. The
+    function returned waits for it and gives ``(its result,)``; it raises the :class:`SiteError`
+    the task raised, and gives None if the process failed in any other way (the caller then runs
+    the task itself, which raises what it raised). Whatever the task changes is lost with its
+    process: only the result comes back."""
+    import pickle
+
+    r, w = os.pipe()
+    with warnings.catch_warnings():
+        # (CPython warns of a fork while other threads run: see parallel.start_method)
+        warnings.simplefilter("ignore", DeprecationWarning)
+        pid = os.fork()
+    if pid == 0:
+        code = 1
+        try:
+            from .parallel import die_with_parent
+
+            die_with_parent()
+            os.close(r)
+            try:
+                out: tuple = (True, task())
+            except SiteError as exc:
+                out = (False, str(exc))
+            with os.fdopen(w, "wb") as f:
+                pickle.dump(out, f, protocol=pickle.HIGHEST_PROTOCOL)
+            code = 0
+        finally:
+            os._exit(code)
+    os.close(w)
+    done: list = []
+
+    def finish():
+        if not done:
+            chunks: list[bytes] = []
+            deadline = time.monotonic() + ASIDE_TIMEOUT
+            with os.fdopen(r, "rb", buffering=0) as f:
+                while True:
+                    left = deadline - time.monotonic()
+                    if left <= 0 or not select.select([f], [], [], left)[0]:
+                        os.kill(pid, signal.SIGKILL)  # stuck: the caller does the task itself
+                        chunks = []
+                        break
+                    chunk = f.read(1 << 20)
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+            _, status = os.waitpid(pid, 0)
+            data = b"".join(chunks)
+            done.append(pickle.loads(data) if status == 0 and data else None)
+        if done[0] is None:
+            return None
+        ok, value = done[0]
+        if not ok:
+            raise SiteError(value)
+        return (value,)
+
+    return finish
+
+
+def _data_aside(site: Site) -> Callable[..., None]:
+    """Start :meth:`Site.write_data` in a forked process; the function returned waits for it
+    (and that is all it does, called with False: for a build that has failed). What it appended
+    to the exclusions is appended then, after what was recorded meanwhile, as if it had run then
+    (so :func:`.parallel.render_pages` does with its ``meanwhile``)."""
+    ex = site.exclusions
+    names = [f.name for f in dataclasses.fields(ex) if isinstance(getattr(ex, f.name), list)]
+
+    def task() -> dict[str, list]:
+        before = {name: len(getattr(ex, name)) for name in names}
+        site.write_data()
+        return {name: getattr(ex, name)[n:] for name, n in before.items() if len(getattr(ex, name)) > n}
+
+    wait = _aside(task)
+
+    def finish(adopt: bool = True) -> None:
+        if not adopt:
+            try:
+                wait()
+            except SiteError:
+                pass
+            return
+        done = wait()
+        if done is None:  # the process failed: here it fails with its error
+            if site._staging is not None:
+                shutil.rmtree(site._staging / "static", ignore_errors=True)
+            site.write_data()
+            return
+        site._data_written = True
+        for name, items in done[0].items():
+            current = getattr(ex, name)
+            current.extend(x for x in items if name != "links" or x not in current)
+
+    return finish
+
+
+def _prose(c: Content) -> Iterator[str]:
+    """The bodies of the content's records, of their results and of their values."""
+    for records in (c.spaces, c.theorems, c.properties, c.families, c.operators, c.axioms, c.slices):
+        for r in records.values():
+            if getattr(r, "body", None):
+                yield r.body
+            for res in getattr(r, "results", {}).values():
+                if getattr(res, "body", None):
+                    yield res.body
+            values = getattr(r, "values", None)  # (a space's values, a family's)
+            for v in (values.values() if isinstance(values, dict) else values or ()):
+                if getattr(v, "body", None):
+                    yield v.body
+
+
+def _laps() -> Callable[[str], None]:
+    """With ``TBX_SITE_TIMING`` set, a function that prints the time since its last call (or since
+    this one) under a name, to stderr: where a build's time goes."""
+    import sys
+
+    if not os.environ.get("TBX_SITE_TIMING"):
+        return lambda name: None
+    last = [time.perf_counter()]
+
+    def lap(name: str) -> None:
+        now = time.perf_counter()
+        print(f"[site] {name}: {now - last[0]:.1f}s", file=sys.stderr, flush=True)
+        last[0] = now
+
+    return lap
+
+
 def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, config: SiteConfig | None = None,
                sources: Sources | None = None, with_sources: bool = True, jobs: int | None = None,
-               scan_resources: bool = False) -> BuildResult:
+               scan_resources: bool = False, *, incremental: bool = False,
+               cache_dir: Path | str | None = None, content: Content | None = None) -> BuildResult:
     """Build the site into ``out_dir``. ``sources`` defaults to the real source layers (or none,
     with ``with_sources=False``, e.g. for a synthetic fixture). The result's ``exclusions`` says
     what was left out as not yet verified in Lean.
@@ -5345,41 +8699,213 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     ``jobs`` processes render and check the pages (:mod:`.parallel`; the output is the same for
     any number). By default, :func:`.parallel.default_jobs`, for a site of at least
     :data:`.parallel.PARALLEL_MIN_PAGES` pages; ``jobs=1`` renders in this process. With
-    ``scan_resources``, the result also has ``external_resources`` of the output."""
+    ``scan_resources``, the result also has ``external_resources`` of the output.
+
+    When ``incremental`` is true and ``sources`` is not overridden, the build caches the computed
+    :class:`Site` model, per-page link-check scans, and input fingerprints under ``cache_dir``
+    (defaulting to ``work/site-cache/<key>/``) so edits to journal articles, templates, or static
+    assets re-render only the affected pages."""
+    from . import incremental as inc_mod
     from . import parallel
 
     if jobs is not None and jobs < 1:
         raise SiteError(f"jobs must be at least 1 (got {jobs})")
     config = config or SiteConfig()
-    c = load_content(content_dir)
-    if sources is None:
-        sources = load_sources() if with_sources else Sources()
-    problems = validate_content(c, sources.refs)
-    if problems:
-        raise SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
-                        + "\n  ".join(problems))
-    site = Site(c, Path(out_dir), config, sources)
-    if config.strict and site.exclusions.unverified:
-        raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
-                        + "\n  ".join(site.exclusions.lines()))
-    if jobs is None:
-        jobs = parallel.default_jobs() if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES else 1
-    site.prepare_output(scan_resources)
-    try:
-        if jobs == 1:
-            site.build_pages()
+    out_path = Path(out_dir)
+    content_path = Path(content_dir)
+    use_cache = incremental and sources is None
+    resolved_cache: Path | None = None
+    fingerprints: dict[str, Any] | None = None
+    if use_cache:
+        resolved_cache = (
+            Path(cache_dir).resolve() if cache_dir is not None
+            else inc_mod.default_cache_dir(out_path, content_path, config, with_sources)
+        )
+        hit = inc_mod.try_incremental_build(
+            out_path, content_path, config, with_sources, jobs, scan_resources,
+            cache_dir=resolved_cache,
+        )
+        if hit is not None:
+            return hit
+        # taken before the build reads its inputs: an edit made while it runs is seen by the next
+        fingerprints = inc_mod.compute_fingerprints(content_path, config, with_sources,
+                                                    stat_cache=inc_mod._stat_cache(resolved_cache))
+    lap = _laps()
+    # (loading, validating and the model make objects that are kept: see _no_collection)
+    with _no_collection():
+        c = content if content is not None else load_content(content_path)
+        if sources is None:
+            sources = load_sources() if with_sources else Sources()
+        lap("load")
+        def invalid(problems: list[str]) -> SiteError:
+            return SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
+                             + "\n  ".join(problems))
+
+        if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
+            # Warm the solutions and reconstruction catalogue-target caches once before forking so
+            # validate_content, _studies_aside, and catalogue() share the parsed awards and mined
+            # targets via copy-on-write instead of each re-reading thousands of files.
+            try:
+                from ..open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
+                if DEFAULT_SOLUTIONS_PATH.is_dir():
+                    load_solutions(DEFAULT_SOLUTIONS_PATH)
+                from ..reconstruction import catalogue_targets
+                catalogue_targets(c)
+            except Exception:  # noqa: BLE001
+                pass
+            # the rows in ZFC, which validation and every process of the model read, are derived
+            # once, before the processes start (an invalid content may fail here: validation
+            # then says why)
+            try:
+                from ..content import prefetch_space_rows
+                prefetch_space_rows(c, c.spaces)
+                for sid in c.spaces:
+                    space_row(c, sid)
+            except Exception:  # noqa: BLE001
+                pass
+            # a large content is validated by another process while this one computes the model
+            wait = _aside(lambda: validate_content(c, sources.refs))
+            validated = lambda: validate_content(c, sources.refs) if (done := wait()) is None else done[0]  # noqa: E731
+            # ... and another parses every formula of the prose once, for all the rendering processes
+            formulas = _aside(lambda: valid_formulas(_prose(c)))
         else:
-            parallel.render_pages(site, jobs)
-        pages = site.write()
+            problems = validate_content(c, sources.refs)
+            if problems:
+                raise invalid(problems)
+            validated = None
+        try:
+            site = Site(c, out_path, config, sources, aside=validated is not None, validated=True)
+        except BaseException:
+            problems = validated() if validated is not None else []
+            if problems:  # the model of an invalid content may well fail: say what is invalid
+                raise invalid(problems) from None
+            raise
+        # The content and the model are read from here on, never freed: they are set aside (as
+        # for rendering, below) while the collector is still off, whose first collection would
+        # otherwise walk all of them (seconds, with millions of objects made since the last).
+        import gc
+
+        gc.freeze()
+    lap("model")
+    try:
+        if validated is not None:
+            problems = validated()
+            if problems:
+                raise invalid(problems)
+            linted = formulas()
+            if linted is not None:
+                accept_formulas(linted[0])
+        if config.strict and site.exclusions.unverified:
+            raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
+                            + "\n  ".join(site.exclusions.lines()))
+        if jobs is None:
+            if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES:
+                jobs = parallel.default_jobs()
+                if not os.environ.get(parallel.JOBS_ENV, "").strip() and len(site.python_page_specs()) <= 1500:
+                    jobs = min(jobs, 2)
+            else:
+                jobs = 1
     except BaseException:
-        site.discard_output()
+        gc.unfreeze()
         raise
-    # every page was scanned as it was rendered: the check only resolves the links
-    check = check_output(site.out, site.scans, scan_resources)
-    if check.problems:
-        raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
-    return BuildResult(site.out, pages, site, check.pages,
-                       None if check.resources is None else tuple(check.resources))
+    import contextlib
+
+    with contextlib.ExitStack() as frozen:
+        frozen.callback(gc.unfreeze)
+        site.prepare_output(scan_resources)
+        # Compact duplicate links in Rust before IPC/check_output: mode 2 (per-dir + self-link
+        # verification) for non-cached full builds, mode 1 (per-page dedup) for incremental cache.
+        site._compact_links_mode = 1 if use_cache else 2
+        if jobs != 1 and parallel.start_method() == "fork":
+            # Warm read-only caches once before forking so every rendering worker shares them via
+            # copy-on-write instead of rebuilding Lean decl hrefs, near-space rows, implications,
+            # the Lean syntax highlighter, and the native cell/example tables four separate times.
+            _ = site.nav_groups
+            _ = site.implications
+            if not isinstance(site.lean_decl, _LazyDeclMap):
+                _ = site.lean_decl_hrefs
+            # Warm _near_spaces (read by both family.html workers and native space_pages) and
+            # glossary_items (read by both list_glossary.html/glossary workers and _data_aside).
+            _ = site._near_spaces
+            _ = site.glossary_items
+            _ = site._native_highlighter
+            _ = site._theorem_impossible_index
+            _ = site._induced_by_char
+            _ = site._space_examples_index
+            _ = site._axiom_derived_values
+            if site.cardinals is not None:
+                site.cardinals.warm_matrices()
+            ct = views.cell_table(site)
+            if ct is None:
+                _ = site._theorem_uses_index
+            et = views.example_table(site)
+            if et is None:
+                _ = site._theorem_witnessed_index
+            else:
+                for sid, st in site.studies.items():
+                    if st.occurring:
+                        et.items(sid, "../", list(range(len(st.occurring))))
+        try:
+            # the model is read, never freed: the collector need not walk it for every page, nor
+            # (all of it, at once) before the build is over
+            gc.freeze()
+            frozen.callback(gc.unfreeze)
+            # ... and a page makes tens of thousands of short-lived containers, hardly any of
+            # them in cycles: the collector looks at them a fraction as often
+            frozen.callback(gc.set_threshold, *gc.get_threshold())
+            gc.set_threshold(RENDER_GC_THRESHOLD, *gc.get_threshold()[1:])
+            # the native renderer's threads ask this process for what they leave to Python
+            # (a few thousand short questions): each waits for this thread to give way, which
+            # by default it does every 5 ms, so their pages would finish long after its own
+            frozen.callback(sys.setswitchinterval, sys.getswitchinterval())
+            sys.setswitchinterval(RENDER_SWITCH_INTERVAL)
+            # (in the parent of rendering processes too: it renders the native pages meanwhile)
+            if jobs == 1:
+                # the data files need none of the pages: where the parts of the model had
+                # processes of their own, another writes them while this one renders
+                data_done = _data_aside(site) if validated is not None and parallel.start_method() == "fork" else None
+                try:
+                    site.build_pages()
+                except BaseException:
+                    if data_done is not None:
+                        data_done(False)  # (not left writing into a directory that is being removed)
+                    raise
+                if data_done is not None:
+                    data_done()
+            else:
+                # the workers render while this process renders the native pages; the data files
+                # are written by a process of their own where one may be forked (as above), and
+                # otherwise by this one after its pages
+                data_done = _data_aside(site) if validated is not None and parallel.start_method() == "fork" else None
+                try:
+                    parallel.render_pages(site, jobs, meanwhile=site.build_native_pages if data_done is not None
+                                          else lambda: (site.build_native_pages(), site.write_data()))
+                except BaseException:
+                    if data_done is not None:
+                        data_done(False)
+                    raise
+                if data_done is not None:
+                    data_done()
+            lap("render")
+            with _no_collection():  # (the data files and the link check make objects, no garbage)
+                pages = site.write()
+        except BaseException:
+            site.discard_output()
+            raise
+        lap("write")
+        # every page was scanned as it was rendered: the check only resolves the links
+        try:
+            with _no_collection():
+                check = check_output(site.out, site.scans, scan_resources)
+        finally:
+            site.finish_cleanup()
+        lap("check")
+        if check.problems:
+            raise SiteError(f"{len(check.problems)} problem(s) in the built site:\n  " + "\n  ".join(check.problems[:50]))
+        resources = None if check.resources is None else tuple(check.resources)
+        if use_cache and resolved_cache is not None and fingerprints is not None:
+            inc_mod.save_cache(resolved_cache, site, fingerprints, checked_pages=check.pages, resources=resources)
+        return BuildResult(site.out, pages, site, check.pages, resources)
 
 
 __all__ = ["BuildResult", "SiteConfig", "SiteError", "Sources", "build_site", "load_sources", "grid_totals"]

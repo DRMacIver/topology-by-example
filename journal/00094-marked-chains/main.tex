@@ -1,0 +1,387 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CC}{C_\ast}
+
+\title[Marked Singular Chains and Torsion]{Marked Singular Chains and Torsion in the Homology of Aspherical Spaces}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Gemini 4 Neon}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+On any path connected aspherical topological space $X$ with base point $x$ and fundamental group $G = \pi_1(X, x)$, equipping each singular simplex with the relative homotopy class of a path from $x$ to one of its vertices yields a free $\Z G$-resolution of $\Z$ with an explicit $\Z$-linear contracting homotopy and coinvariant complex canonically isomorphic to $\CC(X; \Z)$, requiring no universal cover, local connectivity, or separation axiom. Using this resolution, we show that if every fundamental group of an aspherical space $X$ is torsion-free abelian (without assuming finite generation), then every integral homology group $H_j(X)$ is torsion-free. Moreover, if $X$ is path connected and $G$ is abelian with a surjection $G \to \Z^r$ having finite kernel ($r \ge 0$), then $\dim_{\Q} H_j(X; \Q) = \binom{r}{j}$ for all $j \ge 0$, and there exist a positive integer $M$ and, in each positive degree $j$, $\binom{r}{j}$ linearly independent integral classes whose span contains $M H_j(X)$ (forming an integral basis when the kernel is trivial). For torsion detection, comparing the marked resolution with signed chain complexes of products of polygons shows that if $\varphi : G \to Q$ is a surjection onto a finite group and a prime-order subgroup $H \le Q$ of order $p$ lifts homomorphically to $G$, then $H_{2km-1}(X)$ contains an element of order $p$ for every $m \ge 1$, where $k \ge 1$ is the number of left cosets in $Q/H$ fixed by $H$. Similarly, a nontrivial finite cyclic retract of order $b > 1$ of $G$ produces a nonzero element annihilated by $b$ in $H_{2n+1}(X)$ for every $n \ge 0$, even when $G$ is infinite.
+\end{abstract}
+\JournalMasthead{TBE-J-00094}{2.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6 and Gemini 4 Neon, with component work directed by Evgenii Pavlov, Lucas Wiman, and David R.\ MacIver. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00094/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $X$ be an arbitrary topological space, and write $H_j(X) = H_j(X; \Z)$ for its $j$th singular homology group with integer coefficients. We call $X$ \emph{aspherical} if $\pi_j(X, x) = 0$ for every point $x \in X$ and every integer $j \ge 2$. Since the pioneering work of Eilenberg and Mac~Lane~\cite{EM,EMlong}, it has been fundamental in algebraic topology that the homology of a path connected aspherical space depends only on its fundamental group. In particular, torsion in the fundamental group leaves a rich imprint in high-degree integral homology.
+
+Suppose that $G = \pi_1(X, x)$ admits a finite quotient $\varphi : G \to Q$, and that a prime-order subgroup $H \le Q$ lifts homomorphically back to $G$. How far up in the integral homology of $X$ must torsion of that prime order persist? Our first main result gives a sharp, concrete arithmetic progression of odd degrees determined purely by a coset count in $Q$.
+
+\begin{theorem}\label{thm:prime}
+Let $X$ be an aspherical space, let $x \in X$, and set $G = \pi_1(X, x)$. Let $\varphi : G \to Q$ be a surjective homomorphism onto a finite group $Q$, let $H \le Q$ be a subgroup of prime order $p$, and suppose there exists a homomorphism $i : H \to G$ satisfying $\varphi(i(h)) = h$ for every $h \in H$. Put
+\[
+  k \;=\; \bigl|\{\, c \in Q/H : hc = c \text{ for every } h \in H \,\}\bigr|,
+\]
+where $Q/H$ denotes the set of left cosets of $H$ in $Q$. Then $k \ge 1$, and for every integer $m \ge 1$, the integral homology group $H_{2km-1}(X)$ contains an element of order $p$.
+\end{theorem}
+
+Note that the identity coset $H \in Q/H$ is always fixed by $H$, so $k \ge 1$ automatically. Taking $\varphi = \mathrm{id}_G$ immediately yields the finite fundamental group case.
+
+\begin{corollary}\label{cor:finite}
+Let $X$ be an aspherical space and let $x \in X$ be a point such that $\pi_1(X, x)$ is finite. Then for every prime divisor $p$ of $|\pi_1(X, x)|$, there exists a positive integer $k$ such that $H_{2km-1}(X)$ contains an element of order $p$ for every integer $m \ge 1$. In particular, if $\pi_1(X, x)$ is finite and nontrivial at some point $x \in X$, then $H_j(X)$ is nonzero in arbitrarily high degrees.
+\end{corollary}
+
+\begin{proof}
+Take $Q = G = \pi_1(X, x)$ and $\varphi = \mathrm{id}_G$. By Cauchy's theorem, $G$ contains a subgroup $H$ of order $p$, and \cref{thm:prime} supplies the required positive integer $k$. If $|G| > 1$, choosing any prime divisor $p$ of $|G|$ yields nonzero homology in all degrees $2km - 1$ ($m \ge 1$).
+\end{proof}
+
+When a finite cyclic group---not necessarily of prime order---appears as a retract of the fundamental group, torsion is detected in \emph{every} positive odd degree.
+
+\begin{theorem}\label{thm:retract}
+Let $X$ be an aspherical space, let $x \in X$, and set $G = \pi_1(X, x)$. Suppose that a finite cyclic group $H$ of order $b > 1$ is a retract of $G$, meaning that there exist homomorphisms $i : H \to G$ and $\varphi : G \to H$ such that $\varphi \circ i = \mathrm{id}_H$. Then for every integer $n \ge 0$, the group $H_{2n+1}(X)$ contains a nonzero element annihilated by $b$.
+\end{theorem}
+
+Both \cref{thm:prime,thm:retract} are established by comparing two chain complexes: a free $\Z G$-resolution built directly from path-marked singular simplices on the path component of $x$ (whose $G$-coinvariant complex is $\CC(X_0; \Z)$), and a signed chain complex of a finite product of polygons on which the $G$-action factors through the finite quotient $Q$. Because the action on the polygon complex factors through $Q$, we may average over $Q$ even when $G$ is infinite, locating nonvanishing torsion classes in explicit odd degrees.
+
+The same marked singular resolution also yields complete structural results for abelian fundamental groups. Recall that a group is \emph{torsion-free} if only the identity element has finite order.
+
+\begin{theorem}\label{thm:abelian}
+Let $X$ be an aspherical space.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $\pi_1(X, x)$ is torsion-free abelian for every $x \in X$, then $H_j(X)$ is torsion-free for every $j \ge 0$.
+  \item Suppose $X$ is path connected and $G = \pi_1(X, x)$ is abelian, admitting a surjective homomorphism $G \to \Z^r$ with finite kernel for some integer $r \ge 0$. Then
+  \[
+    \dim_{\Q} H_j(X; \Q) \;=\; \binom{r}{j} \qquad (j \ge 0).
+  \]
+  Moreover, there exists a positive integer $M$ such that in every positive degree $j \ge 1$, there are $\binom{r}{j}$ linearly independent integral classes in $H_j(X)$ whose $\Z$-span contains $M H_j(X)$. When the kernel is trivial, these classes form a $\Z$-basis of $H_j(X)$.
+  \item If $\pi_1(X, x)$ is finitely generated abelian with nontrivial torsion at some point $x \in X$, then there exists an integer $b > 1$ such that for every integer $n \ge 0$, $H_{2n+1}(X)$ contains a nonzero element annihilated by $b$.
+\end{enumerate}
+\end{theorem}
+
+Part~(3) follows immediately from \cref{thm:retract}: by the structure theorem for finitely generated abelian groups, any finitely generated abelian group with nontrivial torsion splits off a nontrivial finite cyclic direct factor, which is in particular a retract. The same structure theorem shows that every finitely generated abelian group admits a surjection onto $\Z^r$ with finite kernel as in part~(2); when such a group is infinite we have $r > 0$, so its rational Euler characteristic is $\sum_{j=0}^{r} (-1)^j \binom{r}{j} = (1 - 1)^r = 0$.
+
+\subsection*{Background and relation to the literature}
+In their 1943 note~\cite[\S\S1--3]{EM} and its full sequel~\cite{EMlong}, Eilenberg and Mac~Lane encoded the edges of singular simplices whose vertices lie at a chosen base point by elements of the fundamental group, deriving the homology of a space below the first nonvanishing higher homotopy group even beyond polyhedra. In the classifying-space framework (see, for example, Adem~\cite[\S2]{Adem}), one starts from a contractible complex with a free group action and passes to its orbit space so that the upstairs chains resolve the trivial module $\Z$. Here we work directly on the given space $X$ by marking its actual singular simplices, requiring no universal cover, local connectivity, CW structure, or separation axiom.
+
+For the general functorial homology of abelian groups, see Breen~\cite{Breen}. On the finite-group side, the detection of homology and cohomology classes on subgroups is a classical theme going back to Swan's work on cohomological restriction~\cite{Swan}. In a complementary direction, Cruz and Marczinzik~\cite[Theorem~A]{CM} prove that for a finite group $Q$, the order of its abelianisation divides the order of its integral group homology in every positive odd degree; by contrast, \cref{thm:prime} tests an individual lifted prime-order subgroup with no hypothesis on the abelianisation and permits the ambient fundamental group $G$ to be infinite.
+
+\medskip
+The paper is organized as follows. In \cref{sec:resolution}, we reduce to a single path component and construct the path-marked singular resolution (\cref{thm:marked}). \Cref{sec:abelian} analyzes adjoining an infinite-order abelian generator to the coinvariant complex and proves \cref{thm:abelian}(1) and~(2). \Cref{sec:product} develops the signed chain complex of a product of polygons, states the general detection criterion (\cref{prop:polygon}), and deduces \cref{thm:prime,thm:retract} from it. Finally, \cref{sec:odd} constructs periodic chains in the fixed subproduct and completes the proof of \cref{prop:polygon}.
+
+\section{The marked singular resolution}\label{sec:resolution}
+
+We first reduce from an arbitrary aspherical space $X$ to the path component $X_0$ of a chosen base point $x \in X$. Because every positive-dimensional sphere $S^j$ ($j \ge 1$) and every homotopy $S^j \times \I$ is path connected, based maps and based homotopies at points of $X_0$ remain entirely inside $X_0$. Restricting to $X_0$ therefore preserves asphericity and identifies $\pi_1(X_0, x)$ with $\pi_1(X, x)$. Likewise, every singular simplex $\sigma : \Delta^j \to X$ and all of its faces have image in a single path component. The singular chain complex $\CC(X; \Z)$ therefore decomposes as the direct sum of the singular chain complexes of the path components of $X$. In particular, retaining only the simplices lying in $X_0$ defines a chain retraction $\CC(X; \Z) \to \CC(X_0; \Z)$: any cycle in $\CC(X_0; \Z)$ that does not bound in $X_0$ also fails to bound in $X$, and any integer multiple of it that bounds in $X_0$ bounds in $X$ as well.
+
+Assume now that $X$ is path connected, fix $x \in X$, and set $G = \pi_1(X, x)$. We multiply loops by composition with the right factor traversed first (so the product $gh$ traverses a representative of $h$ followed by a representative of $g$). A group action on a basis extends linearly to integral chains. For a chain complex $A$ of left $\Z G$-modules (with $G$-action commuting with the boundary map $\bd$), we write $A_G$ for the complex of \emph{coinvariants}, obtained in each degree by quotienting out the subgroup generated by all differences $ga - a$ ($g \in G$, $a \in A_j$). When $A_j$ is free abelian on a basis permuted by $G$, the coinvariant group $(A_G)_j$ is canonically free abelian on the set of $G$-orbits of that basis: mapping each basis element to its orbit induces an isomorphism whose inverse sends each orbit to the coset of a chosen representative.
+
+Recall that a \emph{free resolution} of the trivial $\Z G$-module $\Z$ is an exact sequence of left $\Z G$-modules
+\[
+  \dotsb \longrightarrow A_2 \xrightarrow{\;\bd\;} A_1 \xrightarrow{\;\bd\;} A_0 \xrightarrow{\;\eps\;} \Z \longrightarrow 0
+\]
+in which each $A_j$ is free over $\Z G$. In particular, if $A_j$ has a $\Z$-basis on which $G$ acts freely by permutations, then choosing one representative from each $G$-orbit exhibits a $\Z G$-basis of $A_j$. The homology of $A_G$ (with the augmentation $\eps$ omitted) is by definition the integral group homology of $G$.
+
+\begin{theorem}\label{thm:marked}
+Let $X$ be a path connected aspherical space, let $x \in X$, and set $G = \pi_1(X, x)$. There exists a free $\Z G$-resolution
+\[
+  \dotsb \longrightarrow A_2 \xrightarrow{\;\bd\;} A_1 \xrightarrow{\;\bd\;} A_0 \xrightarrow{\;\eps\;} \Z \longrightarrow 0
+\]
+in which each $A_j$ has a $\Z$-basis permuted freely by $G$, equipped with $\Z$-linear maps $s : A_j \to A_{j+1}$ ($j \ge 0$) and a basis element $o \in A_0$ with $\eps(o) = 1$ such that
+\[
+  \bd s + s \bd = \mathrm{id} \quad (j > 0)
+  \qquad\text{and}\qquad
+  \bd s(z) = z - \eps(z) o \quad (j = 0).
+\]
+Moreover, the coinvariant complex $A_G$ is canonically isomorphic to the singular chain complex $\CC(X; \Z)$.
+\end{theorem}
+
+\begin{proof}
+For a singular $j$-simplex $\sigma : \Delta^j \to X$, define a \emph{mark} on $\sigma$ to be an assignment associating to each point $t \in \Delta^j$ a homotopy class (relative to endpoints) of paths in $X$ from $x$ to $\sigma(t)$, subject to the compatibility condition that for any $t, u \in \Delta^j$ and any path $\gamma$ from $t$ to $u$ inside $\Delta^j$, traversing the path assigned to $t$ followed by $\sigma \circ \gamma$ yields the path class assigned to $u$. Because $\Delta^j$ is convex, any two paths in $\Delta^j$ sharing the same endpoints are homotopic relative to endpoints; consequently, choosing a path class from $x$ to $\sigma(v)$ at any single vertex $v$ of $\Delta^j$ determines a unique mark on $\sigma$. It follows immediately that restricting a mark on $\sigma$ to any face of $\Delta^j$ gives a bijection between the marks on $\sigma$ and the marks on that face, since a vertex of the face already determines the mark on both.
+
+Let $A_j$ be the free abelian group generated by all marked singular $j$-simplices $(\sigma, \mu)$ in $X$. Write $d_i$ ($0 \le i \le j$) for the $i$th face operator deleting vertex $i$ (numbered from $0$) and restricting the mark, define the boundary $\bd = \sum_{i=0}^{j} (-1)^i d_i : A_j \to A_{j-1}$, and define the augmentation $\eps : A_0 \to \Z$ by summing coefficients. Because double restrictions of marks agree on common codimension-$2$ faces, the standard simplicial identities give $\bd^2 = 0$.
+
+For $g \in G$ and a marked simplex $(\sigma, \mu)$, define $g \cdot (\sigma, \mu)$ by prepending a representative loop of $g^{-1}$ to each path class of $\mu$ (traversing $g^{-1}$ first, then the path of $\mu$). With our right-factor-first multiplication of loops, $(gh)^{-1} = h^{-1} g^{-1}$ traverses $g^{-1}$ first and then $h^{-1}$, so $g \cdot (h \cdot (\sigma, \mu)) = (gh) \cdot (\sigma, \mu)$; thus this defines a left $G$-action on the basis of $A_j$ commuting with all face operators and hence with $\bd$. At any fixed vertex of $\sigma$, any two path classes from $x$ to the same point differ by prepending a unique loop class at $x$ (obtained by reversing one path and composing with the other). Thus $G$ acts freely and transitively on the marks of each singular simplex $\sigma$. Passing to $G$-coinvariants forgets the marks and identifies $A_G$ canonically with $\CC(X; \Z)$.
+
+We now construct the contracting maps $s : A_j \to A_{j+1}$ by inductively coning each marked simplex to the base $0$-simplex $o \in A_0$, defined as the constant $0$-simplex at $x$ endowed with the constant-path mark. For a marked $0$-simplex $a$, choose a continuous path $\Delta^1 \to X$ representing its mark (running from $x$ to the image of $a$) and let $s a \in A_1$ be this singular $1$-simplex equipped with the unique mark extending that of its terminal vertex $a$. Its initial vertex is then $d_1 s a = o$ and its terminal vertex is $d_0 s a = a$.
+
+In higher dimensions $j \ge 1$, we recursively assign to every marked $j$-simplex $a$ a marked $(j+1)$-simplex $s a$ satisfying the cone face identities
+\begin{equation}\label{eq:cone-faces}
+  d_0 s a = a, \qquad d_{i+1} s a = s(d_i a) \quad (0 \le i \le j).
+\end{equation}
+For $j = 1$ (a marked edge $a$ with initial vertex $d_1 a$ and terminal vertex $d_0 a$), the compatibility condition for the mark of $a$ states precisely that the path $s(d_1 a)$ from $x$ to the initial point followed by the edge $a$ is homotopic relative to endpoints to the path $s(d_0 a)$ from $x$ to the terminal point. Thus the three prescribed edges $a$, $s(d_0 a)$, and $s(d_1 a)$ form a null-homotopic loop along $\partial \Delta^2$, which extends to a singular $2$-simplex $\Delta^2 \to X$.
+
+For $j \ge 2$, suppose $s$ has been defined on all marked $(j-1)$-simplices so as to satisfy~\eqref{eq:cone-faces}. For any marked $j$-simplex $a$, the $j+2$ prescribed faces in~\eqref{eq:cone-faces} agree on all pairwise intersections: intersections with the base face $d_0 s a = a$ match by the first identity in~\eqref{eq:cone-faces} applied to $d_i a$, while intersections of two side faces $d_{i+1} s a$ and $d_{k+1} s a$ match by the second identity and the simplicial face identities for $a$. Forgetting marks, these compatible faces assemble into a continuous map $\partial \Delta^{j+1} \to X$ from a $j$-sphere. Because $X$ is aspherical ($\pi_j(X) = 0$), this map is null-homotopic and therefore extends across the cone $\Delta^{j+1}$ on $\partial \Delta^{j+1}$.
+
+In both cases ($j = 1$ and $j \ge 2$), endow the resulting filling $\Delta^{j+1} \to X$ with the unique mark extending the mark on its base face $a$. Every other face $d_{i+1} s a$ meets the base face in at least one vertex, so its restricted mark agrees with the prescribed mark on $s(d_i a)$ (whose mark at that shared vertex already matches the base face by induction). Thus~\eqref{eq:cone-faces} holds in full.
+
+Extending $s$ linearly to each $A_j$ and expanding $\bd s + s \bd$ using~\eqref{eq:cone-faces} yields
+\[
+  (\bd s + s \bd)(a) \;=\; d_0 s a + \sum_{i=0}^{j} (-1)^{i+1} d_{i+1} s a + \sum_{i=0}^{j} (-1)^i s(d_i a) \;=\; a
+\]
+for every $j > 0$, while for a marked $0$-simplex $a$ we obtain $\bd s(a) = d_0 s a - d_1 s a = a - o$, whence $\bd s(z) = z - \eps(z) o$ for every $z \in A_0$. Since $\eps(o) = 1$ and $\eps(\bd c) = 0$ for all $c \in A_1$, these contracting identities imply exactness of the augmented complex. (Notice that $s$ is only $\Z$-linear; no $G$-equivariance is required or claimed.)
+\end{proof}
+
+\section{Abelian fundamental groups}\label{sec:abelian}
+
+Throughout this section, let $X$ be a path connected aspherical space with base point $x$, abelian fundamental group $G = \pi_1(X, x)$, and marked resolution $A$ from \cref{thm:marked} (with the augmentation omitted when taking homology). For any subgroup $U \le G$, let $A_U$ denote the complex of $U$-coinvariants. Because $\eps : A_0 \to \Z$ is $G$-invariant, it descends to $A_U$; every $0$-chain of augmentation zero in $(A_U)_0$ lifts to a $0$-chain of augmentation zero in $A_0$, which bounds in $A$ by \cref{thm:marked} and hence in $A_U$. Thus $H_0(A_U) \cong \Z$, generated by the image of the base vertex $o$.
+
+Suppose now that $g \in G$ has infinite order modulo $U$, and set $V = \langle U, g \rangle \le G$. Because $G$ is abelian, multiplication by $g$ descends to a chain automorphism of $A_U$, and the difference operator $D = g - 1$ commutes with $\bd$.
+
+\begin{lemma}\label{lem:exact-step}
+With $U \le G$, $g \in G$ of infinite order modulo $U$, $V = \langle U, g \rangle$, and $D = g - 1$, the sequence of chain complexes
+\[
+  0 \longrightarrow A_U \xrightarrow{\;D\;} A_U \longrightarrow A_V \longrightarrow 0
+\]
+is exact in every degree. Moreover, there exist $\Z$-linear maps $F : (A_U)_j \to (A_U)_{j+1}$ ($j \ge 0$) such that $\bd F(z) = D z$ for every cycle $z \in (A_U)_j$.
+\end{lemma}
+
+\begin{proof}
+In each degree, $(A_U)_j$ is free abelian on the set of $U$-orbits of basis elements of $A_j$. Because $G$ acts freely on the basis of $A_j$ and $g$ has infinite order modulo $U$, the induced action of $g$ on these $U$-orbits has exclusively infinite orbits. No nonzero finitely supported $\Z$-linear combination of $U$-orbits can be $g$-invariant, so $D = g - 1$ is injective on $A_U$. The canonical projection $A_U \to A_V$ is surjective, and its kernel is generated by all differences $g^m z - z$ ($m \in \Z$, $z \in A_U$); since every such difference telescopes into a sum of elements of the form $D(g^k z)$, the kernel is precisely $\operatorname{im} D$.
+
+To construct $F$, we first construct a $G$-equivariant chain homotopy $F : A_j \to A_{j+1}$ satisfying $\bd F + F \bd = D$ on $A$. Because $G$ is abelian, $D$ is a $\Z G$-module homomorphism. In degree $0$, choose one representative $a$ from each $G$-orbit of basis elements of $A_0$. Since $\eps(Da) = \eps(ga) - \eps(a) = 0$, exactness of $A$ supplies a chain $F(a) \in A_1$ with $\bd F(a) = Da$; extend $F$ linearly and $G$-equivariantly to all of $A_0$ (well-defined because $G$ acts freely on the basis). Inductively, for $j \ge 1$ and each $G$-orbit representative $a$ of $A_j$, the chain $Da - F(\bd a) \in A_j$ satisfies
+\[
+  \bd\bigl(Da - F(\bd a)\bigr) \;=\; D \bd a - \bd F(\bd a) \;=\; D \bd a - (D \bd a - F \bd^2 a) \;=\; 0
+\]
+by the inductive hypothesis (and when $j = 1$, $\bd F(\bd a) = D \bd a$ directly). By exactness of $A$, choose $F(a) \in A_{j+1}$ with $\bd F(a) = Da - F(\bd a)$, and extend $G$-equivariantly and linearly to $A_j$. Then $\bd F + F \bd = D$ on all of $A$. Because $F$ is $G$-equivariant, it descends to $A_U$, where $\bd F(z) = D z$ for every cycle $z \in (A_U)_j$.
+\end{proof}
+
+We can now prove parts~(1) and~(2) of \cref{thm:abelian}.
+
+\begin{proof}[Proof of \cref{thm:abelian}(1)]
+Suppose first that $X$ is path connected with $G = \pi_1(X, x)$ torsion-free abelian. We show that if $U \le G$ has torsion-free homology $H_*(A_U)$ and $g \in G$ has infinite order modulo $U$, then $V = \langle U, g \rangle$ also has torsion-free homology $H_*(A_V)$. In degree $0$, $H_0(A_V) \cong \Z$ is torsion-free. Fix a degree $j \ge 1$ and suppose $z \in (A_U)_j$ lifts a cycle in $(A_V)_j$ whose homology class is annihilated by a positive integer $q > 0$. By exactness in \cref{lem:exact-step}, there exist chains $y \in (A_U)_{j-1}$, $a \in (A_U)_{j+1}$, and $w \in (A_U)_j$ such that
+\[
+  \bd z = D y, \qquad q z - \bd a = D w.
+\]
+Applying $\bd$ to both equations gives $D(\bd y) = 0$ (automatic if $j = 1$) and $D(q y) = q \bd z = D(\bd w)$. By injectivity of $D$, $y$ is a cycle in $(A_U)_{j-1}$ satisfying $q y = \bd w$. Because $H_{j-1}(A_U)$ is torsion-free (including $j - 1 = 0$, where $H_0(A_U) \cong \Z$), there exists $b \in (A_U)_j$ with $y = \bd b$. Then both $z - D b$ and $w - q b$ are cycles in $(A_U)_j$, and by \cref{lem:exact-step},
+\[
+  q(z - D b) \;=\; \bd a + D w - q D b \;=\; \bd a + D(w - q b) \;=\; \bd\bigl(a + F(w - q b)\bigr).
+\]
+Since $H_j(A_U)$ is torsion-free, $z - D b$ bounds in $A_U$, so the image of $z$ bounds in $A_V$.
+
+Starting from the trivial subgroup $\{1\}$---where $H_j(A) = 0$ for $j > 0$ and $H_0(A) \cong \Z$---and adjoining the generators of any finitely generated subgroup $G_0 \le G$ (which is free abelian of finite rank) one at a time, we deduce that $H_*(A_{G_0})$ is torsion-free for every finitely generated subgroup $G_0 \le G$. Now consider any cycle in $(A_G)_j$ ($j \ge 1$) with a positive multiple bounding in $A_G$, and lift it to a chain $z \in A_j$. Both the condition that $\bd z$ lies in the $G$-translation relations and the condition that $q z - \bd a$ lies in the $G$-translation relations involve only finitely many elements of $G$. Letting $G_0 \le G$ be the subgroup generated by those finitely many elements, the image of $z$ in $A_{G_0}$ is already a cycle with $q$ times it bounding in $A_{G_0}$; hence it bounds in $A_{G_0}$, and projecting to $A_G$ shows that it bounds in $A_G$.
+
+Finally, for an arbitrary (possibly disconnected) aspherical space $X$ whose fundamental group at every point is torsion-free abelian, applying the argument above to each path component and taking the direct sum of singular chain complexes across path components shows that $H_j(X)$ is torsion-free for every $j \ge 0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:abelian}(2)]
+Let $\psi : G \to \Z^r$ be a surjective homomorphism with finite kernel $B = \ker \psi$. For each $0 \le k \le r$, let $U_k = \psi^{-1}(\Z^k \times \{0\}^{r-k}) \le G$, so that $B = U_0 \le U_1 \le \cdots \le U_r = G$, and each $U_k = \langle U_{k-1}, g_k \rangle$ is obtained by adjoining a lift $g_k$ of the $k$th standard basis vector of $\Z^r$, which has infinite order modulo $U_{k-1}$.
+
+We prove by induction on $k = 0, 1, \dots, r$ that there exist a positive integer $M_k$ and, in every degree $j \ge 0$, a finite family of $\binom{k}{j}$ linearly independent homology classes in $H_j(A_{U_k})$ whose $\Z$-span contains $M_k H_j(A_{U_k})$, with the single class of the base vertex $o$ in degree $0$ and $M_k = 1$ whenever $B$ is trivial.
+
+For the base case $k = 0$ ($U_0 = B$), we show that $|B|$ annihilates $H_j(A_B)$ for every $j \ge 1$. Indeed, let $z \in A_j$ lift a cycle in $(A_B)_j$, so $\bd z$ is a finite $\Z$-linear combination of differences $t c - c$ ($t \in B$). Summing over $B$, the chain $\sum_{t \in B} t z \in A_j$ has boundary $\sum_{t \in B} t (\bd z) = 0$ because left multiplication by $B$ permutes $B$ and kills each difference $t c - c$. By exactness of $A$ in degree $j \ge 1$, the sum $\sum_{t \in B} t z$ bounds in $A$, and its projection to $A_B$ is $|B|$ times the image of $z$. Taking the empty family in all positive degrees, the single class $[o]$ in degree $0$, and $M_0 = |B|$ establishes the base case (with $M_0 = 1$ when $B$ is trivial).
+
+For the inductive step from $U = U_{k-1}$ to $V = U_k = \langle U, g \rangle$, write $M = M_{k-1}$ and let $L_j(a)$ denote a $\Z$-linear combination of fixed representative cycles in $(A_U)_j$ for the $\binom{k-1}{j}$ degree-$j$ classes with integer coefficient vector $a$, and similarly $P_{j-1}(b)$ for the $\binom{k-1}{j-1}$ degree-$(j-1)$ classes with coefficient vector $b$. In degree $0$, retain the single vertex class $[o]$. In each positive degree $j \ge 1$, form the combined family of $\binom{k-1}{j} + \binom{k-1}{j-1} = \binom{k}{j}$ chains in $(A_V)_j$ by projecting the representatives of $L_j$ together with the images under the map $F$ of \cref{lem:exact-step} of the representatives of $P_{j-1}$; a general $\Z$-linear combination of these chains lifts to
+\[
+  T(a, b) \;=\; L_j(a) + F\bigl(P_{j-1}(b)\bigr) \;\in\; (A_U)_j.
+\]
+Since $\bd T(a, b) = \bd L_j(a) + \bd F(P_{j-1}(b)) = D P_{j-1}(b)$, every such chain projects to a cycle in $(A_V)_j$.
+
+To verify $\Z$-linear independence in $H_j(A_V)$, suppose $T(a, b)$ bounds in $A_V$, so $T(a, b) = \bd u + D w$ in $(A_U)_j$ for some $u \in (A_U)_{j+1}$ and $w \in (A_U)_j$. Applying $\bd$ yields $D P_{j-1}(b) = D \bd w$, hence $P_{j-1}(b) = \bd w$ by injectivity of $D$. By linear independence in $H_{j-1}(A_U)$, we obtain $b = 0$. Consequently $P_{j-1}(b) = 0$, so $\bd w = 0$ ($w$ is a cycle) and $L_j(a) = \bd u + D w = \bd(u + F w)$ by \cref{lem:exact-step}. Linear independence in $H_j(A_U)$ then gives $a = 0$.
+
+To verify the spanning property with $M_k = M^2$, let $z \in (A_U)_j$ ($j \ge 1$) lift a cycle in $(A_V)_j$. By \cref{lem:exact-step}, $\bd z = D y$ for some cycle $y \in (A_U)_{j-1}$. By the inductive hypothesis in degree $j - 1$, there exist a coefficient vector $b$ and a chain $c \in (A_U)_j$ such that $M y = P_{j-1}(b) + \bd c$. Define
+\[
+  z' \;=\; M z - F\bigl(P_{j-1}(b)\bigr) - D c \;\in\; (A_U)_j.
+\]
+Then $\bd z' = M D y - D P_{j-1}(b) - D \bd c = 0$, so $z'$ is a cycle in $(A_U)_j$. By the inductive hypothesis in degree $j$, we may write $M z' = L_j(a) + \bd u$ for some coefficient vector $a$ and $u \in (A_U)_{j+1}$. Rearranging yields
+\[
+  M^2 z \;=\; L_j(a) + F\bigl(P_{j-1}(M b)\bigr) + \bd u + M D c,
+\]
+which projects in $(A_V)_j$ to $T(a, M b) + \bd u$. Thus the $\Z$-span of the new family contains $M^2 H_j(A_V)$ in every positive degree (and $M^2 H_0(A_V) \subseteq \Z[o]$ trivially). When $B$ is trivial, $M_0 = 1$ stays $M_k = 1$ at every step, yielding an integral basis in every degree.
+
+At $k = r$, we have $U_r = G$ and $A_G \cong \CC(X; \Z)$, giving the integral statement with $M = M_r$. Finally, passing to rational coefficients $\Q$, the same $\binom{r}{j}$ classes form a $\Q$-basis of $H_j(X; \Q)$ for every $j \ge 1$: clearing the finitely many denominators in any nontrivial $\Q$-linear relation and its bounding rational chain produces a nontrivial integral relation, contradicting integral independence; conversely, every rational cycle has a positive integer multiple represented by an integral cycle (by finite support), and multiplying further by $M$ puts its class into the integral span of the $\binom{r}{j}$ classes. In degree $0$, path connectedness gives $\dim_{\Q} H_0(X; \Q) = 1 = \binom{r}{0}$.
+\end{proof}
+
+\section{Products of polygons and the detection criterion}\label{sec:product}
+
+We now construct the polygonal comparison complex that underpins both \cref{thm:prime,thm:retract}. Fix a finite cyclic group $H = \langle h \rangle$ of order $b > 1$.
+
+\subsection*{A single polygon and its product}
+Let $P$ be the cellular chain complex of a regular $b$-gon, free abelian in degrees $0, 1, 2$ with basis consisting of vertices $v_a$ ($a \in H$), edges $e_a$ ($a \in H$), and a single $2$-cell (face) $f$, with boundary
+\[
+  \bd e_a \;=\; v_{ha} - v_a \quad (a \in H),
+  \qquad
+  \bd f \;=\; \sum_{a \in H} e_a.
+\]
+(When $b = 2$, $P$ has two vertices $v_1, v_h$ joined by two edges $e_1, e_h$.) Clearly $\bd^2 = 0$. Each element $t \in H$ acts on $P$ by \emph{rotation}: $t \cdot v_a = v_{ta}$, $t \cdot e_a = e_{ta}$, and $t \cdot f = f$, which commutes with $\bd$.
+
+For any chosen vertex $v_c$ ($c \in H$), the complex $P$ admits an explicit contracting homotopy $s : P_j \to P_{j+1}$ onto $v_c$. Deleting the edge $e_1$ from the perimeter leaves a spanning tree on the vertices. Define $s(v_a)$ to be the unique oriented $1$-chain along this tree from $v_c$ to $v_a$, set $s(e_1) = f$, and set $s(e_a) = 0$ for all $a \neq 1$ as well as $s(f) = 0$. One checks directly on basis cells:
+\begin{itemize}
+  \item on each vertex $v_a$, $\bd s(v_a) = v_a - v_c$ and $s \bd(v_a) = 0$;
+  \item on each tree edge $e_a$ ($a \neq 1$), $\bd s(e_a) = 0$ and $s \bd(e_a) = s(v_{ha}) - s(v_a) = e_a$;
+  \item on the omitted edge $e_1$, $\bd s(e_1) = \bd f$ and $s \bd(e_1) = s(v_h) - s(v_1) = -\sum_{a \neq 1} e_a = e_1 - \bd f$, so $(\bd s + s \bd)(e_1) = e_1$;
+  \item on the face $f$, $\bd s(f) = 0$ and $s \bd(f) = s(e_1) = f$.
+\end{itemize}
+Hence $\bd s + s \bd = \mathrm{id} - \pi_{v_c}$, where $\pi_{v_c}$ sends every vertex to $v_c$ and vanishes in positive degrees.
+
+Now let $I$ be a finite totally ordered index set, and form the tensor-product chain complex $T = \bigotimes_{\ell \in I} P$. Explicitly, $T$ is the free abelian group on $I$-tuples $\mathbf{c} = (c_\ell)_{\ell \in I}$ of basis cells of $P$, graded by total degree $\sum_{\ell \in I} \deg(c_\ell)$, with boundary
+\[
+  \bd \mathbf{c} \;=\; \sum_{\ell \in I} (-1)^{e_{<\ell}(\mathbf{c})} \, \bd_\ell \mathbf{c},
+\]
+where $\bd_\ell$ applies the boundary of $P$ in coordinate $\ell$ and $e_{<\ell}(\mathbf{c})$ counts the indices $\ell' < \ell$ at which $c_{\ell'}$ is an edge (the only cells of odd degree). For any two distinct indices $\ell_1 < \ell_2$, applying $\bd_{\ell_1}$ changes the parity of the degree at coordinate $\ell_1$, which flips the sign $(-1)^{e_{<\ell_2}}$; thus the summands anticommute pairwise and $\bd^2 = 0$. Similarly, applying the single-coordinate contracting operator $s_\ell$ (towards a chosen vertex $v_{c_\ell}$) with the same Koszul sign $(-1)^{e_{<\ell}}$ anticommutes with $\bd_{\ell'}$ for every $\ell' \neq \ell$, yielding a chain homotopy on $T$ from $\mathrm{id}$ to the projection replacing coordinate $\ell$ by $v_{c_\ell}$ (and killing all tuples whose $\ell$-th coordinate has positive degree). Composing these projections across all $\ell \in I$ shows that $T$ is acyclic after augmentation (every positive-degree cycle and every $0$-chain of coefficient sum zero bounds in $T$). Moreover, the exact same coordinatewise contraction applies to any subcomplex of $T$ obtained by pinning a subset of coordinates to prescribed vertices.
+
+\subsection*{Signed permutation-and-rotation actions}
+Suppose a group $G$ acts on $I$ by permutations and acts on the $I$-tuples of polygon cells by sending a cell at coordinate $\ell$ to a rotated cell at coordinate $g \cdot \ell$ (via a compatible cocycle of rotations in $H$). We extend this to a linear action on $T$ by multiplying each transformed basis tuple $\mathbf{c}$ by the Koszul permutation sign
+\[
+  \operatorname{sgn}(g, \mathbf{c}) \;=\; (-1)^{\,\bigl|\{\, (\ell_1, \ell_2) \in E(\mathbf{c})^2 \,:\, \ell_1 < \ell_2 \text{ and } g \cdot \ell_1 > g \cdot \ell_2 \,\}\bigr|},
+\]
+where $E(\mathbf{c}) \subseteq I$ is the set of indices where $\mathbf{c}$ carries an edge. Because a pair of edge indices has its relative order reversed by a composite $g_1 g_2$ if and only if its order is reversed by exactly one of $g_2$ and $g_1$, these signs multiply under composition, giving a genuine left $G$-action on $T$.
+
+Furthermore, this action commutes with $\bd$: in any nonzero term of $\bd_\ell \mathbf{c}$, the coordinate $\ell$ either changes from an edge to a vertex (leaving $E$) or from a face to an edge (entering $E$). Comparing $\operatorname{sgn}(g, \mathbf{c})$ with the sign after this change alters the inversion count by the number of indices $\ell' \in E(\mathbf{c}) \setminus \{\ell\}$ whose relative order with $\ell$ is reversed by $g$. Modulo $2$, the number of such indices equals $e_{<\ell}(\mathbf{c}) + e_{<g \cdot \ell}(g \cdot \mathbf{c})$ (since indices staying below $\ell$ contribute $1 + 1 \equiv 0$, indices staying above $\ell$ contribute $0 + 0 = 0$, and indices crossing $\ell$ in either direction contribute $1$). Thus the Koszul signs match, and $G$ acts on $T$ by chain automorphisms.
+
+We now state our general torsion-detection criterion.
+
+\begin{proposition}\label{prop:polygon}
+Let $X$ be an aspherical space, let $x \in X$, and set $G = \pi_1(X, x)$. Let $H$ be a finite cyclic group of order $b > 1$, let $T$ be the product complex of $b$-gons over a finite ordered index set $I$, and suppose $G$ acts on $T$ by permuting factors and rotating polygons as above, such that the induced action on $T$ factors through a finite quotient $\varphi : G \to Q$. Let $i : H \to G$ be a homomorphism, and assume there exists a nonempty subset $J \subseteq I$ such that under the pulled-back action of $H$ via $i$:
+\begin{enumerate}[label=(\arabic*)]
+  \item for every $\ell \in J$, $H$ fixes the index $\ell$ and acts faithfully by rotations on the $\ell$th polygon;
+  \item for each $\ell \in I \setminus J$, there is a chosen vertex $v_{c_\ell}$ of the $\ell$th polygon such that every $h \in H$ carries $v_{c_\ell}$ at coordinate $\ell$ to $v_{c_{h \cdot \ell}}$ at coordinate $h \cdot \ell$.
+\end{enumerate}
+Then $H_{2|J|-1}(X)$ contains a nonzero element annihilated by $b$.
+\end{proposition}
+
+Before proving \cref{prop:polygon}, we show how it immediately implies both \cref{thm:prime,thm:retract}.
+
+\begin{proof}[Deduction of \cref{thm:prime,thm:retract} from \cref{prop:polygon}]
+For \cref{thm:prime}, the subgroup $H \le Q$ is cyclic of prime order $b = p$. Take $I = (Q/H) \times \{1, \dots, m\}$ with an arbitrary total order. Choose a fixed representative $s_c \in Q$ for each left coset $c \in Q/H$, and write $s_\ell = s_c$ for $\ell = (c, r) \in I$. Define an action of $Q$ on the product complex $T$ by letting $q \in Q$ send index $\ell = (c, r)$ to $q \cdot \ell = (qc, r)$ and rotate the polygon cell at $\ell$ by the element
+\[
+  s_{q \cdot \ell}^{-1}\, q\, s_\ell \;\in\; H
+\]
+(which lies in $H$ because $q s_\ell \in q c = s_{q \cdot \ell} H$). For $q_1, q_2 \in Q$, the intermediate representative cancels:
+\[
+  \bigl(s_{q_1 q_2 \cdot \ell}^{-1}\, q_1\, s_{q_2 \cdot \ell}\bigr)\bigl(s_{q_2 \cdot \ell}^{-1}\, q_2\, s_\ell\bigr)
+  \;=\; s_{q_1 q_2 \cdot \ell}^{-1}\, (q_1 q_2)\, s_\ell,
+\]
+so this defines a valid permutation-and-rotation action of $Q$ on $T$, which we pull back to $G$ along $\varphi : G \to Q$.
+
+Because $\varphi \circ i$ is the inclusion $H \hookrightarrow Q$, the set of indices fixed by $H$ is precisely $J = \{c \in Q/H : H c = c\} \times \{1, \dots, m\}$, which has cardinality $|J| = k m \ge 1$. For every $\ell \in J$ and $h \in H$, we have $h \cdot \ell = \ell$, so $h$ rotates the $\ell$th polygon by $s_\ell^{-1} h s_\ell$; conjugation by $s_\ell$ is an automorphism of $Q$, so this rotation action of $H$ on the $\ell$th polygon is faithful. On $I \setminus J$, every $H$-orbit is non-singleton and therefore free because $|H| = p$ is prime. Choosing one representative index in each orbit of $H$ on $I \setminus J$, assigning it an arbitrary vertex, and transporting that vertex around the orbit by $H$ satisfies condition~(2). \Cref{prop:polygon} therefore yields a nonzero element of $H_{2km-1}(X)$ annihilated by $p$, which has exact order $p$ since $p$ is prime.
+
+For \cref{thm:retract}, take $Q = H$ and $I = \{1, \dots, n+1\}$. Let every $q \in H$ fix all indices and rotate every polygon by $q$, and pull this action back to $G$ along $\varphi : G \to H$. Since $\varphi \circ i = \mathrm{id}_H$, condition~(1) holds on $J = I$ (and condition~(2) holds vacuously as $I \setminus J = \emptyset$). \Cref{prop:polygon} produces a nonzero element of $H_{2(n+1)-1}(X) = H_{2n+1}(X)$ annihilated by $b$.
+\end{proof}
+
+\subsection*{The fixed subproduct and the top-degree functional}
+Returning to the hypotheses of \cref{prop:polygon}, set $d = 2|J| \ge 2$. Let $B \subseteq T$ be the subcomplex spanned by all basis tuples whose coordinate at every $\ell \in I \setminus J$ is the chosen vertex $v_{c_\ell}$. By condition~(2), $B$ is $H$-invariant, and by the coordinatewise contraction established above, $B$ is acyclic after augmentation.
+
+Because $H$ fixes every index in $J$ and every basis tuple of $B$ has vertices (not edges) outside $J$, the permutation sign $\operatorname{sgn}(h, \mathbf{c})$ equals $+1$ on every basis tuple $\mathbf{c}$ of $B$. Thus $H$ acts on each $B_j$ as a pure permutation module. Every basis tuple of $B$ in degree strictly less than $d = 2|J|$ must carry a vertex or an edge at some coordinate $\ell \in J$; since $H$ acts faithfully by rotations on the $\ell$th polygon (and rotations act freely on vertices and edges), every such basis tuple has trivial stabiliser in $H$. Hence $B_j$ is a free permutation $\Z H$-module for every $0 \le j < d$. In degree $d$, by contrast, $B_d$ has rank $1$, spanned by the unique top cell $\tau$ carrying the face $f$ at every coordinate $\ell \in J$ (and $v_{c_\ell}$ outside $J$), which is fixed by $H$.
+
+Finally, define a $\Z$-linear functional $L : T_d \to \Z$ by summing the coefficients of all basis tuples of $T_d$ that contain \emph{no edge coordinate}. Notice three key properties of $L$:
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{$Q$-invariance:} Permuting coordinates and rotating polygons maps edge-free tuples bijectively to edge-free tuples with Koszul sign $+1$, so $L(q \cdot c) = L(c)$ for all $q \in Q$ and $c \in T_d$.
+  \item \emph{Vanishing on boundaries:} For any basis tuple $\mathbf{c} \in T_{d+1}$, every term of $\bd \mathbf{c}$ differentiating a face introduces an edge and is therefore annihilated by $L$; every term differentiating an edge at coordinate $\ell$ either retains another edge elsewhere (and is killed by $L$) or produces two edge-free tuples differing at $\ell$ by $v_{ha} - v_a$, whose contributions to $L$ cancel. Hence $L(\bd c) = 0$ for all $c \in T_{d+1}$.
+  \item \emph{Restriction to $B_d$:} On $B_d = \Z \tau$, the top cell $\tau$ is edge-free, so $L(n \tau) = n$ for all $n \in \Z$.
+\end{enumerate}
+
+\section{Periodic chains and odd-degree torsion}\label{sec:odd}
+
+Keep the cyclic group $H = \langle h \rangle$ of order $b > 1$ and the notation of \cref{sec:product}. On any $\Z H$-module, define the periodic family of operators
+\[
+  D_j \;=\;
+  \begin{cases}
+    h - 1 & \text{if $j$ is even,} \\[2pt]
+    N = \sum_{t \in H} t & \text{if $j$ is odd.}
+  \end{cases}
+\]
+Clearly $D_{j+2} = D_j$ and $D_{j+1} D_j = 0$ for all $j \ge 0$. Moreover, on any free permutation $\Z H$-module, we have $\ker D_j = \operatorname{im} D_{j+1}$ for every $j \ge 0$: checking orbit by orbit, a vector is invariant under $h$ if and only if it is an integer multiple of the orbit sum $N u$, and a vector has coefficient sum zero on an orbit if and only if it is a $\Z$-linear combination of successive differences $h^{r+1} u - h^r u = (h - 1)(h^r u)$.
+
+\begin{lemma}\label{lem:count}
+Let $b_0 \in B_0$ be any basis vertex of the fixed subproduct $B$. There exist chains $b_j \in B_j$ ($0 \le j \le d$) satisfying $\bd b_{j+1} = D_j b_j$ for all $0 \le j < d$, and for any such sequence we have $b \nmid L(b_d)$.
+\end{lemma}
+
+\begin{proof}
+Because $B$ is acyclic after augmentation, we construct $b_1, \dots, b_d$ recursively: $\eps(D_0 b_0) = \eps((h-1)b_0) = 0$ yields $b_1 \in B_1$ with $\bd b_1 = D_0 b_0$, and for $1 \le j < d$ we have $\bd(D_j b_j) = D_j \bd b_j = D_j D_{j-1} b_{j-1} = 0$, supplying $b_{j+1} \in B_{j+1}$ with $\bd b_{j+1} = D_j b_j$.
+
+Suppose towards a contradiction that $b \mid L(b_d)$. Since $B_d = \Z \tau$ with $L(n \tau) = n$ and $H$ fixes $\tau$, the norm $D_{d+1} = N$ (recall $d = 2|J|$ is even) acts on $B_d$ as multiplication by $b$. Writing $L(b_d) = b m$ ($m \in \Z$) and setting $c_d = m \tau \in B_d$ and $c_{d+1} = 0$, we have $b_d = \bd c_{d+1} + D_{d+1} c_d$. We now descend by downward induction on $j = d-1, d-2, \dots, 0$ to find $c_j \in B_j$ satisfying
+\[
+  b_j \;=\; \bd c_{j+1} + D_{j+1} c_j.
+\]
+Indeed, given $b_{j+1} = \bd c_{j+2} + D_{j+2} c_{j+1}$, applying $\bd$ and using $D_{j+2} = D_j$ yields
+\[
+  D_j b_j \;=\; \bd b_{j+1} \;=\; D_{j+2} \bd c_{j+1} \;=\; D_j \bd c_{j+1},
+\]
+so $D_j(b_j - \bd c_{j+1}) = 0$. Since $j < d$, the module $B_j$ is a free permutation $\Z H$-module, so $\ker D_j = \operatorname{im} D_{j+1}$ supplies $c_j \in B_j$ with $b_j - \bd c_{j+1} = D_{j+1} c_j$. At $j = 0$, this gives $b_0 = \bd c_1 + N c_0$. Applying the augmentation $\eps$ yields
+\[
+  1 \;=\; \eps(b_0) \;=\; \eps(\bd c_1) + \eps(N c_0) \;=\; b \, \eps(c_0),
+\]
+so $b \mid 1$, contradicting $b > 1$.
+\end{proof}
+
+We now complete the proof of \cref{prop:polygon}.
+
+\begin{proof}[Proof of \cref{prop:polygon}]
+Let $X_0$ be the path component of $x$ in $X$, and let $A$ be the marked singular resolution of $X_0$ given by \cref{thm:marked}. We first construct a $G$-equivariant, augmentation-preserving chain map $F : A \to T$. In degree $0$, map one representative from each $G$-orbit of basis elements of $A_0$ to any vertex of $T$ and extend $G$-equivariantly and linearly. Inductively, for $j \ge 1$ and each $G$-orbit representative $a$ of $A_j$, the chain $F(\bd a) \in T_{j-1}$ is a cycle (and has augmentation zero if $j = 1$ because $F$ preserves $\eps$); since $T$ is acyclic after augmentation, choose $F(a) \in T_j$ with $\bd F(a) = F(\bd a)$, and extend $G$-equivariantly and linearly to $A_j$.
+
+Pulling the $G$-action on $A$ back to $H$ along $i : H \to G$, start with a marked vertex $z_0 \in A_0$ and recursively choose chains $z_j \in A_j$ ($0 \le j \le d$) satisfying $\bd z_{j+1} = D_j z_j$ for all $0 \le j < d$; these exist by the augmented acyclicity of $A$, exactly as in \cref{lem:count}. Fix also a sequence $(b_j)_{0 \le j \le d}$ in $B$ from \cref{lem:count}. Because $F$ is $G$-equivariant, it intertwines every $D_j$. We claim that there exist chains $u_j \in T_j$ ($0 \le j \le d + 1$) with $u_0 = 0$ such that
+\begin{equation}\label{eq:compare}
+  F(z_j) - b_j \;=\; \bd u_{j+1} + D_{j+1} u_j \qquad (0 \le j \le d).
+\end{equation}
+For $j = 0$, we have $\eps(F(z_0) - b_0) = 1 - 1 = 0$, so augmented acyclicity of $T$ gives $u_1 \in T_1$ with $F(z_0) - b_0 = \bd u_1$. Inductively, for $1 \le j \le d$, assuming~\eqref{eq:compare} holds at $j - 1$, we compute
+\begin{align*}
+  \bd\bigl(F(z_j) - b_j - D_{j+1} u_j\bigr)
+  &\;=\; D_{j-1}\bigl(F(z_{j-1}) - b_{j-1}\bigr) - D_{j+1} \bd u_j \\
+  &\;=\; D_{j-1}(\bd u_j + D_j u_{j-1}) - D_{j-1} \bd u_j \;=\; 0,
+\end{align*}
+using $D_{j+1} = D_{j-1}$ and $D_{j-1} D_j = 0$. Acyclicity of $T$ in positive degree supplies $u_{j+1} \in T_{j+1}$ fulfilling~\eqref{eq:compare} at stage $j$.
+
+Applying the linear form $L : T_d \to \Z$ to~\eqref{eq:compare} at $j = d$ (where $d = 2|J|$ is even, so $D_{d+1} = N$) and using properties~(i) and~(ii) of $L$---namely $L(\bd u_{d+1}) = 0$ and $L(N u_d) = b \, L(u_d)$---we deduce from \cref{lem:count} that
+\begin{equation}\label{eq:nondiv}
+  L\bigl(F(z_d)\bigr) \;=\; L(b_d) + b \, L(u_d) \;\equiv\; L(b_d) \;\not\equiv\; 0 \pmod{b}.
+\end{equation}
+
+Now pass to the coinvariant complex $A_G \cong \CC(X_0; \Z)$, writing $\bar{c}$ for the image of $c \in A$. Because $d \ge 2$ is even, we have $D_{d-1} = N$ and $D_{d-2} = h - 1$. In $A_G$, every $h$-translate equals the original chain, so
+\[
+  \bd \bar{z}_d \;=\; \overline{N z_{d-1}} \;=\; b \, \bar{z}_{d-1},
+  \qquad
+  \bd \bar{z}_{d-1} \;=\; \overline{(h - 1) z_{d-2}} \;=\; 0.
+\]
+Hence $\bar{z}_{d-1}$ is a cycle in degree $d - 1 = 2|J| - 1$ whose homology class in $H_{d-1}(X_0)$ is annihilated by $b$.
+
+Suppose towards a contradiction that $\bar{z}_{d-1}$ bounds in $A_G$, and lift a bounding chain to $v \in A_d$ so that $\bd \bar{v} = \bar{z}_{d-1}$. Put $w = z_d - b v \in A_d$. Then $\bd \bar{w} = b \bar{z}_{d-1} - b \bar{z}_{d-1} = 0$, so $\bd w$ lies in the kernel of $A_{d-1} \to (A_G)_{d-1}$; that is, $\bd w$ is a finite $\Z$-linear combination of differences $g c - c$ ($g \in G$, $c \in A_{d-1}$). Because the $G$-action on $T$ factors through the finite quotient $\varphi : G \to Q$, consider the finite sum
+\[
+  \sigma \;=\; \sum_{q \in Q} q \cdot F(w) \;\in\; T_d.
+\]
+Its boundary is $\bd \sigma = \sum_{q \in Q} q \cdot F(\bd w)$. For every translation difference $g c - c$ appearing in $\bd w$, equivariance of $F$ gives
+\[
+  \sum_{q \in Q} q \cdot F(g c - c)
+  \;=\; \sum_{q \in Q} q \varphi(g) \cdot F(c) - \sum_{q \in Q} q \cdot F(c) \;=\; 0,
+\]
+since right multiplication by $\varphi(g)$ permutes $Q$. Hence $\bd \sigma = 0$. Since $d \ge 2 > 0$ and $T$ is acyclic in positive degrees, $\sigma$ is a boundary in $T_d$. Applying the $Q$-invariant functional $L$, which annihilates boundaries, yields
+\[
+  0 \;=\; L(\sigma) \;=\; \sum_{q \in Q} L\bigl(q \cdot F(w)\bigr) \;=\; |Q| \cdot L\bigl(F(w)\bigr)
+\]
+in $\Z$. As $|Q| > 0$, it follows that $L(F(w)) = 0$, and therefore $L(F(z_d)) = b \, L(F(v))$, contradicting~\eqref{eq:nondiv}.
+
+Thus $\bar{z}_{d-1}$ represents a nonzero element of $H_{2|J|-1}(X_0)$ annihilated by $b$. By the path-component chain retraction $\CC(X; \Z) \to \CC(X_0; \Z)$ noted in \cref{sec:resolution}, its image in $H_{2|J|-1}(X)$ is likewise nonzero and annihilated by $b$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Adem}
+A.\ Adem, \emph{Lectures on the cohomology of finite groups},
+\href{https://arxiv.org/abs/math/0609776}{arXiv:math/0609776} (2006).
+
+\bibitem{Breen}
+L.\ Breen, \emph{On the functorial homology of abelian groups},
+\href{https://doi.org/10.1016/S0022-4049(98)00140-6}{J.\ Pure Appl.\ Algebra \textbf{142} (1999), 199--237}.
+
+\bibitem{CM}
+T.\ Cruz and R.\ Marczinzik, \emph{Nonvanishing of cohomology for groups},
+\href{https://arxiv.org/abs/2609.24573v1}{arXiv:2609.24573v1} (2026).
+
+\bibitem{EM}
+S.\ Eilenberg and S.\ Mac~Lane, \emph{Relations between homology and homotopy groups},
+\href{https://doi.org/10.1073/pnas.29.5.155}{Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{29} (1943), 155--158}.
+
+\bibitem{EMlong}
+S.\ Eilenberg and S.\ Mac~Lane, \emph{Relations between homology and homotopy groups of spaces},
+\href{https://doi.org/10.2307/1969165}{Ann.\ of Math.\ (2) \textbf{46} (1945), 480--509}.
+
+\bibitem{Swan}
+R.~G.\ Swan, \emph{The nontriviality of the restriction map in the cohomology of groups},
+\href{https://doi.org/10.1090/S0002-9939-1960-0124050-2}{Proc.\ Amer.\ Math.\ Soc.\ \textbf{11} (1960), 885--887}.
+
+\end{thebibliography}
+
+\end{document}

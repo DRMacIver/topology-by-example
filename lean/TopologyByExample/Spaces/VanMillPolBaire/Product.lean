@@ -5,8 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
+public import Mathlib.Order.CompletePartialOrder
 public import TopologyByExample.Spaces.VanMillPolBaire.Basic
-public import TopologyByExample.Theorems.EngelkingIntegration
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Products of sequence spaces with disjoint supremum sets are not Baire

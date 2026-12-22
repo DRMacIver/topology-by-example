@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.Networks
-public import TopologyByExample.Theorems.CWComplexExclusions
 import TopologyByExample.Spaces.StarMetrization
 import TopologyByExample.Theorems.CWSubmetrizable
 import TopologyByExample.Theorems.NetworkValues
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countable k-networks for CW-complexes of countable extent

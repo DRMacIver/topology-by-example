@@ -5,12 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.BetaNatRemainder
-public import TopologyByExample.Theorems.Sapirovskii.Basic
-public import Mathlib.Topology.MetricSpace.HausdorffAlexandroff
-public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Analysis.Complex.Tietze
-public import Mathlib.Topology.Compactification.StoneCech
+public import TopologyByExample.Theorems.TinyBundle053
+public import TopologyByExample.Theorems.Sapirovskii.Basic
 
 /-!
 # Dyadic systems, Cantor cubes and Tychonoff cubes

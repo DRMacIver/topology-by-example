@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6112
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScottLayerProfiles.secondCountable
+points: 120
+notes: >-
+  Order rooted hereditary families of finite sets with no infinite branch
+  by reverse inclusion. Finite tests for absent sets generate the Scott
+  topology. Every nonempty open set contains all sufficiently high levels,
+  yet countably many dense open tests have empty intersection. The space
+  is irreducible without a generic point, so first countability excludes
+  well-filteredness. A countable discrete summand ensures noncompactness.

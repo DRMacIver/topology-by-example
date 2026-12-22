@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
-public import TopologyByExample.Spaces.FortissimoCardinalities
-public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Operators.Product
-public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Cohen's modified ordinal product

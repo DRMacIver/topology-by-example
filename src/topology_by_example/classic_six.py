@@ -1,6 +1,6 @@
 """Classic Six profile accounting shared by the book and the site.
 
-The input is the self-checking Lean export, including the candidate lists.
+The input is the tab-separated data export, including the candidate lists.
 These views never try to reconstruct rank membership from a space's known
 properties or from hand-maintained totals.
 """
@@ -11,7 +11,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-EXPORT = Path("lean/TopologyByExample/Generated/CardinalRanks.lean")
+EXPORT = Path("data/cardinal-ranks.tsv")
 NS = "TopologyByExample.Cardinals."
 SYMBOLS = ("ℵ₀", "𝔠", "c", "d", "w", "L", "χ", "|X|")
 QUANTITIES = ("Countable infinity", "Continuum", "Cellularity", "Density", "Weight",
@@ -115,24 +115,24 @@ class Row:
         return None
 
 
-_BLOCK = re.compile(r'^  unless profileDigits (.+?) == String.join \[\n((?:  "[0-7]+",?\n?)+)\] do$', re.M)
-
-
 def read_lists(path: Path) -> dict[str, frozenset[str]]:
     source = path.read_text(encoding="utf-8")
     out = {}
-    for name, body in _BLOCK.findall(source):
-        code = "".join(re.findall(r'"([0-7]+)"', body))
-        if name in out or len(code) % 8:
+    for line in source.splitlines():
+        name, _, code = line.partition("\t")
+        if name in out or not re.fullmatch(r"[0-7]+", code) or len(code) % 8:
             raise ValueError(f"Invalid list of ranks in {name}")
         rows = frozenset(code[i:i + 8] for i in range(0, len(code), 8))
         if len(rows) * 8 != len(code):
             raise ValueError(f"Repeated rank in {name}")
         out[name] = rows
     expected = {"zfcCandidates", "schObstructions", "chCandidates", "gchCandidates", *WITNESSES}
-    if out.keys() != expected or len(out) != source.count("run_cmd do"):
+    if out.keys() != expected:
         raise ValueError(f"Unexpected Classic Six rank lists in {path}: {expected ^ out.keys()}")
     return out
+
+
+_LEDGER_CACHE: dict[tuple[str, int, int], Ledger] = {}
 
 
 class Ledger:
@@ -142,7 +142,28 @@ class Ledger:
     exclusions = EXCLUSIONS
     namespace = NS
 
-    def __init__(self, root: Path):
+    def __new__(cls, root: Path):
+        export = root / EXPORT
+        try:
+            st = export.stat()
+            key = (str(export.resolve()), st.st_mtime_ns, st.st_size)
+        except OSError:
+            key = None
+        if key is not None:
+            cached = _LEDGER_CACHE.get(key)
+            if cached is not None:
+                return cached
+        obj = super().__new__(cls)
+        obj._init_ledger(root)
+        if key is not None:
+            _LEDGER_CACHE[key] = obj
+        return obj
+
+    def __reduce__(self):
+        # Restore the site's snapshot without reading the export or mutating a cached Ledger.
+        return object.__new__, (type(self),), vars(self)
+
+    def _init_ledger(self, root: Path):
         lists = read_lists(root / EXPORT)
         candidates = lists["zfcCandidates"]
         ch, gch = lists["chCandidates"], lists["gchCandidates"]

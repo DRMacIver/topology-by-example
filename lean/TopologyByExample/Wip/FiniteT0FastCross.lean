@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0ReductionAsphericalGluing
-public import TopologyByExample.Theorems.CWComplexOperators
+public import TopologyByExample.Slices.FiniteT0.BundlePart12
+public import TopologyByExample.Theorems.SparseTwin031
 public import TopologyByExample.Theorems.CWCompact1D
 
 /-!

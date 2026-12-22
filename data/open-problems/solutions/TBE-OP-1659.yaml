@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1659
+resolution: equivalent
+equivalent_to: TBE-OP-0251
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PrajsSphere.op1659
+points: 60
+notes: >-
+  Stereographic projection identifies the one-point compactification of the plane with
+  the coordinate sphere. Evaluating the final map of a contraction at 1 recovers its
+  constant value, identifying the two simple-connectivity hypotheses.

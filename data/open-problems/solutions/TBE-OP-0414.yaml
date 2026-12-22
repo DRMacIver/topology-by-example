@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0414
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsMisc.tbe_op_0414"
+forcing_declaration: "TopologyByExample.Forcing.pfaTowerAleph2ConsistentRelativeToSupercompact"
+notes: "Surfaced automatically by the Topological Space Query Engine; consistent under pfa, tower-number-continuum (proved via anticompact-compact-implies-finite, not-has-nontrivial-convergent-sequence-t1-implies-sequentially-discrete, pfa-tower-anticompact)."
+points: 90

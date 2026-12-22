@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PathlessConeRegular
-public import TopologyByExample.Theorems.PathlessConeConnected
-public import TopologyByExample.Theorems.PathlessConeDowker
-public import TopologyByExample.Spaces.RudinPart04
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
-public import TopologyByExample.Theorems.PathlessConeLocal
 public import TopologyByExample.Spaces.RudinPart01
+public import TopologyByExample.Theorems.TinyBundle028
+public import TopologyByExample.Theorems.TinyBundle034
+import TopologyByExample.Spaces.RudinPart03
 
 /-!
 # The lexicographic cone over Rudin's Dowker space

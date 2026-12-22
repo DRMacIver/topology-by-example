@@ -5,10 +5,43 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CompleteErdosInfinity
-public import TopologyByExample.Spaces.CompleteErdosProperties
-public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import TopologyByExample.Spaces.TinyBundle014
+public import TopologyByExample.Theorems.TinyBundle029
+
+/-!
+# `TopologyByExample.Spaces.CompleteErdosInfinityProperties`
+
+Sparse DAG bundle of 2 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Spaces.CompleteErdosProperties
+section _Consolidated_001
+
+/-!
+# Chart properties of the dyadic Erdős space
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+namespace TopologyByExample.CompleteErdosSpace
+
+/-- The dyadic Erdős space is not sigma-compact. -/
+theorem not_sigmaCompactSpace : ¬SigmaCompactSpace CompleteErdosSpace := by
+  intro h
+  exact not_zeroDimensionalSpace SigmaCompactSeparation.zeroDimensionalSpace_of_sigmaCompactSpace
+
+end TopologyByExample.CompleteErdosSpace
+
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Spaces.CompleteErdosInfinityProperties
+section _Consolidated_002
 
 /-!
 # Compactness and symmetry properties of the complete Erdős dispersion-point space
@@ -241,3 +274,6 @@ theorem not_abelianHomeomorphismGroup :
   exact (sq_pos_of_pos (NormInfinity.height_pos (basisPoint 0).val)).ne' hpt
 
 end TopologyByExample.CompleteErdosInfinity
+
+end
+end _Consolidated_002

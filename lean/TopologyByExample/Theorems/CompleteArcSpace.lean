@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.Convex.PathConnected
-public import Mathlib.Topology.Metrizable.Basic
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.PathToArc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The complete arc space over a topological space
@@ -33,8 +31,8 @@ lie in `W`.
   `TopologyByExample.CompleteArcSpace.pathConnectedSpace`,
   `TopologyByExample.CompleteArcSpace.connectedSpace`,
   `TopologyByExample.CompleteArcSpace.locallyPathConnectedSpace`,
-  `TopologyByExample.CompleteArcSpace.arcConnectedSpace`,
-  `TopologyByExample.CompleteArcSpace.locallyArcConnectedSpace`: connectedness and local
+  `TopologyByExample.CompleteArcSpace.injectivelyPathConnectedSpace`,
+  `TopologyByExample.CompleteArcSpace.locallyInjectivelyPathConnectedSpace`: connectedness and local
   connectedness properties of `CompleteArcSpace X`.
 * `TopologyByExample.CompleteArcSpace.not_countablyMetacompactSpace_of_not`,
   `TopologyByExample.CompleteArcSpace.not_completelyNormalSpace_of_not`,
@@ -780,9 +778,10 @@ instance pathConnectedSpace [Nonempty X] : PathConnectedSpace (CompleteArcSpace 
 /-- `CompleteArcSpace X` is connected whenever `X` is nonempty. -/
 instance connectedSpace [Nonempty X] : ConnectedSpace (CompleteArcSpace X) := inferInstance
 
-/-- `CompleteArcSpace X` is arc connected whenever `X` is Hausdorff. -/
-instance arcConnectedSpace [T2Space X] : ArcConnectedSpace (CompleteArcSpace X) :=
-  arcConnectedSpace_of_t2_pathPreconnected
+/-- `CompleteArcSpace X` is injectively path connected whenever `X` is Hausdorff. -/
+instance injectivelyPathConnectedSpace [T2Space X] : InjectivelyPathConnectedSpace
+    (CompleteArcSpace X) :=
+  injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
 /-- `CompleteArcSpace X` is locally path connected. -/
 instance locallyPathConnectedSpace : LocallyPathConnectedSpace (CompleteArcSpace X) := by
@@ -881,9 +880,10 @@ instance locallyPathConnectedSpace : LocallyPathConnectedSpace (CompleteArcSpace
 /-- `CompleteArcSpace X` is locally connected. -/
 instance locallyConnectedSpace : LocallyConnectedSpace (CompleteArcSpace X) := inferInstance
 
-/-- `CompleteArcSpace X` is locally arc connected whenever `X` is Hausdorff. -/
-instance locallyArcConnectedSpace [T2Space X] : LocallyArcConnectedSpace (CompleteArcSpace X) :=
-  locallyArcConnectedSpace_of_t2_locallyPathConnected
+/-- `CompleteArcSpace X` is locally injectively path connected whenever `X` is Hausdorff. -/
+instance locallyInjectivelyPathConnectedSpace [T2Space X] : LocallyInjectivelyPathConnectedSpace
+    (CompleteArcSpace X) :=
+  locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-! ### Closed-hereditary negative transfers -/
 

@@ -1,0 +1,56 @@
+name: Download wave artifacts with retry
+description: >-
+  Download wave shard artifacts via actions/download-artifact@v4 with automatic
+  retry on transient GitHub Actions artifact eventual-consistency 404 errors.
+inputs:
+  pattern:
+    description: Artifact name pattern to download
+    required: true
+  path:
+    description: Destination directory
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: dl1
+      continue-on-error: true
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.path }}
+        merge-multiple: true
+
+    - name: Retry artifact download (attempt 2)
+      id: dl2
+      if: steps.dl1.outcome != 'success'
+      continue-on-error: true
+      shell: bash
+      run: |
+        echo "::warning::Artifact download (${{ inputs.pattern }}) failed on attempt 1; waiting 4s before retry..."
+        rm -rf "${{ inputs.path }}"
+        sleep 4
+
+    - id: dl2_run
+      if: steps.dl1.outcome != 'success'
+      continue-on-error: true
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.path }}
+        merge-multiple: true
+
+    - name: Retry artifact download (attempt 3)
+      if: steps.dl1.outcome != 'success' && steps.dl2_run.outcome != 'success'
+      shell: bash
+      run: |
+        echo "::warning::Artifact download (${{ inputs.pattern }}) failed on attempt 2; waiting 8s before final retry..."
+        rm -rf "${{ inputs.path }}"
+        sleep 8
+
+    - id: dl3_run
+      if: steps.dl1.outcome != 'success' && steps.dl2_run.outcome != 'success'
+      uses: actions/download-artifact@v4
+      with:
+        pattern: ${{ inputs.pattern }}
+        path: ${{ inputs.path }}
+        merge-multiple: true

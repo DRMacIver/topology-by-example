@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4331
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ParanormalMooreModel.op4331"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 30
+notes: >-
+  Model 7a supplies a nonmetrizable normal Moore space by TBE-OP-0953. Extend the index function of a discrete sequence of closed sets by Tietze. The inverse images of locally finite intervals isolating each index give the required open sets. Consistency of metrizability for all such spaces remains open.

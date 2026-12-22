@@ -5,8 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.DeLaVega.GdeltaDensity
-public import TopologyByExample.Theorems.CompactTightPiWeight
+public import TopologyByExample.Theorems.SparseTwin049
 
 /-!
 # Closed subspaces of density at most `𝔠` in countably tight compacta

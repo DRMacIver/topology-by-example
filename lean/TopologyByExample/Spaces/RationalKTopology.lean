@@ -5,15 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Instances.Irrational
-public import Mathlib.Topology.Instances.Rat
-public import Mathlib.Topology.Metrizable.Basic
-public import Mathlib.Topology.Connected.LocallyConnected
-public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Collectionwise
-public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
-public import TopologyByExample.Theorems.LocalProperties
 
 /-!
 # The rational K-topology on the real line

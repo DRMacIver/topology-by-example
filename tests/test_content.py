@@ -13,6 +13,8 @@ from pathlib import Path
 import pytest
 from study_fixtures import forms
 
+from topology_by_example import _query
+from topology_by_example import content as content_mod
 from topology_by_example.content import (
     ConditionalResult,
     Derivation,
@@ -32,7 +34,8 @@ from topology_by_example.content import (
     space_row,
     validate_content,
 )
-from topology_by_example.content_lean import _render_slice, render, render_slices, slice_lean_name
+from topology_by_example.content_lean import slice_lean_name
+from topology_by_example import catalogue
 from topology_by_example.slices import (
     Independent,
     Refuted,
@@ -149,8 +152,18 @@ def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
                 assert copied is not original, f.name
     # A new memo or stateful attribute must be added here deliberately, after deciding what
     # scratch_copy should do with it: these are left empty on the copy and recomputed.
+    # (``_front`` and ``_dirs`` hold files/listings read ahead while the content loads, and are
+    # empty afterwards; ``_symlink_free_root`` records that the loaded tree had no symlinks and
+    # is cleared on scratch copies in case a test edits files; ``_projection_laws`` holds the
+    # laws of the sparse studies' check with the digest of the content they were made of, so a
+    # copy that is then edited makes its own)
     assert {f.name for f in fields if not f.init} == {
-        "_induced", "_combine_cache", "_combine_pool", "_char_by_space"}
+        "_induced", "_combine_cache", "_char_by_space", "_front", "_dirs",
+        "_symlink_free_root", "_projection_laws"}
+    assert scratch._projection_laws is None
+    assert toy._front == {} == scratch._front
+    assert toy._dirs == {} == scratch._dirs
+    assert scratch._symlink_free_root is None
     memos = set(vars(toy)) - {f.name for f in fields}
     assert "_rows" in memos and memos <= {"_rows", "_derived_case_cache", "_axiom_cache"}
     assert scratch._induced is None
@@ -399,7 +412,7 @@ def test_side_conditions(copy):
                                        "construction: base\nconditions:\n  - {condition: nonempty, status: proved}\n"))
     c = load_content(copy)
     assert any("gamma-implies-beta is violated" in x for x in space_row(c, "s001").contradictions)
-    assert "[Nonempty X] :" in render(c)  # the condition is a hypothesis of the theorem's statement
+    assert any(["inst", "c1", "Nonempty X"] in claim["vars"] for claim in catalogue.laws(c))
 
 
 def test_side_condition_implied_by(copy):
@@ -411,10 +424,9 @@ def test_side_condition_implied_by(copy):
     c = load_content(copy)
     assert validate_content(c) == []
     assert c.conditions["nonempty"].implied_by == (("alpha", False),)
-    out = render(c)
-    assert "-- nonempty is implied by ~alpha" in out
-    assert f"    (¬({c.properties['alpha'].lean})) → (Nonempty X) :=\n    fun h ↦ Foo.proof h" in out.replace(
-        "(X : Type u) [TopologicalSpace X] :\n", "")
+    r = next(r for r in catalogue.direct(c) if r["label"] == "alpha/nonempty")
+    assert r["target"] == ["implies", ["not", c.properties["alpha"].lean], "Nonempty X"]
+    assert r["proof"] == "fun h ↦ Foo.proof h"
     # a proof is required, unknown properties and malformed literals are refused
     write(copy / "conditions.yaml", f"- id: nonempty\n  lean: Nonempty X\n  {forms}\n  implied_by: [~alpha]\n")
     assert any("implied_by_proof" in x for x in load_content(copy).problems)
@@ -434,7 +446,7 @@ def test_general_theorem(copy):
     assert validate_content(c) == []
     t = c.theorems["big-theorem"]
     assert t.properties() == {"alpha"} and t.id not in {i.id for i in c.implications()}
-    assert "assert_standard_axioms Foo.bar" in render(c)
+    assert catalogue.declaration("Foo.bar") in catalogue.laws(c)
     write(copy / "theorems" / "bad.md", "---\nname: Bad\nkind: general\nhypotheses: [alpha]\nstatus: proved\n---\nx\n")
     assert any("not a field of a general theorem" in p for p in load_content(copy).problems)
 
@@ -620,25 +632,14 @@ def test_compare_pinned():
 
 def test_render_slices(toy):
     assert slice_lean_name("s1") == "S1" and slice_lean_name("big-slice") == "BigSlice"
-    assert "-- slice toy: no Lean module TopologyByExample.Slices.Toy" in render_slices(toy, lean_dir=FIXTURE)
-    text = "\n".join(_render_slice(toy, toy.slices["toy"]))
-    assert "(TopologyByExample.Slices.Toy.prop 0).Holds X ↔" in text
-    assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text
-    assert text.count("    (![") == 8
-    assert "example : TopologyByExample.Slices.Toy.data.top = 0 := rfl" in text
-    # both checks of the full table are emitted, and go through the kernel (the elaborator's `decide`
-    # exceeds the recursion limit on a 512-row table)
-    assert "example : toyTable.map (·.1.toList) = (Row.all 3).map Row.toList :=" in text
-    assert text.count("decide +kernel") == 2
-    assert ("example : toyTable.all (fun e ↦ TopologyByExample.Slices.Toy.data.solve e.1 == e.2) = true := by\n"
-            "  decide +kernel") in text
+    assert len(check_slice(toy, toy.slices["toy"]).results) == 8
 
 
-def test_render_lean(toy):
-    text = render(toy, lean_dir=FIXTURE)  # no hand-written modules there
-    assert "example (X : Type u) [TopologicalSpace X] [ToyAlpha X] :\n    ToyBeta X :=\n    inferInstance" in text
-    assert "-- sum-alpha: status proved" in text
-    assert "TopologicalSpace (X ⊕ Y)" in text
+def test_original_claims(toy):
+    laws = list(catalogue.laws(toy))
+    assert any(["inst", "h1", "ToyAlpha X"] in r["vars"] and r["target"] == "ToyBeta X"
+               and r["proof"] == "inferInstance" for r in laws)
+    assert not any(r["label"] == "sum-alpha" for r in laws)
 
 
 def test_clause_sets_compared_by_logical_equivalence():
@@ -861,14 +862,9 @@ def test_theory_projection_guard_fails(copy):
 def test_render_lean_named_implication_with_non_class_hypothesis(copy):
     _secondary(copy, "delta", "∀ s : Set X, s.Countable")
     _implication(copy, "alpha-delta-implies-beta", "alpha, delta", "beta", "lean", "lean: Toy.foo\n")
-    text = render(load_content(copy), lean_dir=FIXTURE)
-    assert ("example (X : Type u) [TopologicalSpace X] [ToyAlpha X] (h2 : ∀ s : Set X, s.Countable) :\n"
-            "    ToyBeta X :=\n    Toy.foo h2") in text
-    assert "open Set Filter Topology Cardinal" in text
-
-
-# ---------------------------------------------------------------------------
-# Results about a single space
+    r = next(r for r in catalogue.laws(load_content(copy)) if r["proof"] == "Toy.foo")
+    assert r["args"] == ["h2"]
+    assert r["vars"][-1] == ["hyp", "h2", "∀ s : Set X, s.Countable"]
 
 
 def test_space_results(toy, copy):
@@ -877,16 +873,14 @@ def test_space_results(toy, copy):
     r = sp.results["toy-lemma"]
     assert r.key == "s110/toy-lemma" and r.status == "proved" and r.order is None and r.axioms == ()
     assert r in list(iter_records(toy))
-    assert "-- Result" not in render(toy, lean_dir=FIXTURE)  # only lean-status results are checked
+    assert catalogue.declaration("Toy.lemma") not in catalogue.facts(toy)
     idx = copy / "spaces" / "s110" / "index.md"
     idx.write_text(idx.read_text().replace("lean: null", "lean: {type: Toy, module: Toy}"))
     f = copy / "spaces" / "s110" / "results" / "toy-lemma.md"
     f.write_text(f.read_text().replace("status: proved", "status: lean\nlean: Toy.lemma"))
     c = load_content(copy)
     assert validate_content(c) == []
-    text = render(c, lean_dir=FIXTURE)
-    assert ("-- Result s110/toy-lemma: A toy lemma about $s_{110}$\nnoncomputable example := @Toy.lemma\n"
-            "assert_standard_axioms Toy.lemma") in text
+    assert catalogue.declaration("Toy.lemma") in catalogue.facts(c)
 
 
 def test_space_result_schema_errors(copy):
@@ -1188,62 +1182,10 @@ def test_render_lean_independent_cases(copy):
                  .replace("value: true, status: proved", "value: true, status: lean, lean: Toy.c2, lean_proof: \"fun h ↦ Toy.c2 h\""))
     c = load_content(copy)
     assert validate_content(c) == []
-    text = render(c, lean_dir=FIXTURE)
-    assert ("-- Case 1 of s001/beta: toy-axiom → beta = false\n"
-            "example : (True) → (¬(ToyBeta Toy001)) :=\n    Toy.c1") in text
-    assert ("-- Case 2 of s001/beta: ~toy-axiom → beta = true\n"
-            "example : (¬(True)) → (ToyBeta Toy001) :=\n    fun h ↦ Toy.c2 h") in text
-    assert "-- s001: beta = independent" not in text
-
-
-def test_render_slice_with_a_chain(copy):
-    """A chain is a clause of the Lean data like any other, keyed by its theorem ids; its
-    hypotheses are listed in order of first appearance along the chain."""
-    from topology_by_example.content_lean import slice_clauses
-
-    sf.chain_study(copy)
-    c = load_content(copy)
-    text = "\n".join(_render_slice(c, c.slices["toy"]))
-    assert f"    ⟨[0], some 1⟩ -- 0: {sf.CHAIN_KEY}" in text
-    assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text  # no open rows: the full table
-    assert f"refuted by {sf.CHAIN_KEY}" in text
-    # first appearance along the chain, not slice order: gamma, then alpha
-    (copy / "theorems" / "alpha-implies-delta.md").unlink()
-    sf.implication(copy, "gamma-alpha-implies-delta", "gamma, alpha", "delta")
-    sf.set_slice(copy, "[alpha-implies-delta, delta-implies-beta]", "[gamma-alpha-implies-delta, delta-implies-beta]")
-    c = load_content(copy)
-    assert validate_content(c) == []
-    (x, hyps, concl), = [e for e in slice_clauses(c, c.slices["toy"]) if e[0].chain]
-    assert x.order == ("gamma", "alpha", "beta") and (hyps, concl) == ([2, 0], 1)
-
-
-def test_render_slice_with_open_rows(copy):
-    """A study with open rows: the module's open rows are checked against the content's, the
-    Python result on every row is a compact table compared with `solveExcept` by kernel
-    evaluation, and the `lean` field's theorems have the shapes with the open rows set aside."""
-    sf.open_study(copy)
-    sf.set_slice(copy, "top_space: top\n", "top_space: top\nlean:\n  module: TopologyByExample.Slices.Toy.Complete\n"
-                 "  correctness: Toy.correct\n  completeness: Toy.complete\n")
-    c = load_content(copy)
-    s = c.slices["toy"]
-    text = "\n".join(_render_slice(c, s))
-    ns = "TopologyByExample.Slices.Toy"
-    assert (f"example : {ns}.openRows.map Row.toList = [\n    [false, false, false],\n    [false, false, true]\n"
-            "    ] := by decide") in text
-    assert "def toyTable : List OutcomeCode := [" in text
-    assert "    .open, -- 000: open (toy-problem)" in text
-    assert "    .refuted 0, -- 100: refuted by alpha-implies-beta" in text
-    assert "    .witness [0] -- 111: witness" in text
-    assert "    .witness [1, 2], -- 010: witness" in text
-    assert (f"example : (Row.all 3).map (fun r ↦ ({ns}.data.solveExcept {ns}.openRows r).code {ns}.data) =\n"
-            "    toyTable := by") in text
-    assert "decide +kernel" in text
-    assert f"({ns}.data.solveExcept {ns}.openRows r).Correct {ns}.data {ns}.openRows {ns}.prop B r :=" in text
-    assert "  ⟨_, fun r ↦ Toy.correct (r := r)⟩" in text
-    assert f"example : ∀ r : Row 3, r ∉ {ns}.openRows →" in text
-    assert "  fun r hr ↦ Toy.complete (r := r) hr" in text
-    assert "#print axioms Toy.complete" in text
-    assert "Outcome 3" not in text
+    cases = [r for r in catalogue.facts(c) if r["label"].startswith("s001/beta")]
+    assert [r["proof"] for r in cases] == ["Toy.c1", "fun h ↦ Toy.c2 h"]
+    assert cases[0]["target"] == ["implies", "True", ["not", ["at", "ToyBeta X", "Toy001"]]]
+    assert cases[1]["target"] == ["implies", ["not", "True"], ["at", "ToyBeta X", "Toy001"]]
 
 
 def test_conditional_results_of_a_study(copy):
@@ -1293,26 +1235,6 @@ def test_problem_lean_list_and_axiom_negation(copy):
     assert c.axioms["toy-axiom"].negation == "the toy axiom fails"
     p.write_text(p.read_text().replace("{declaration: Toy.result, statement:", "{declaration: Toy.result, what:"))
     assert any("'lean' must be a list of {declaration" in x for x in load_content(copy).problems)
-
-
-def test_conditional_and_count_in_the_slice_check(copy):
-    """The generated slice check states each conditional result with the axioms' statements as
-    hypotheses, the count under them, and checks the axioms they use."""
-    from topology_by_example.content_lean import _render_conditional, _render_count
-
-    sf.conditional_study(copy)
-    sf.set_slice(copy, "conditional_spaces: [s001]",
-                 "conditional_spaces: [s001]\nconditional:\n  - axioms: [toy-axiom]\n    completeness: Toy.complete\n"
-                 "    count: Toy.count\n")
-    c = load_content(copy)
-    text = "\n".join(_render_conditional(c, c.slices["toy"], "Ns", 3, 5))
-    assert "example : (True) → ∀ r : Row 3,\n    ((∃ X : TopCat.{u}, Realises Ns.prop X r) ↔ Ns.data.Consistent r) :=\n" \
-           "  fun h₁ r ↦ Toy.complete h₁ (r := r)" in text
-    assert "example : (True) → {r : Row 3 | ∃ X : TopCat.{u}, Realises Ns.prop X r}.ncard = 5 :=\n" \
-           "  fun h₁ ↦ Toy.count h₁" in text
-    assert "#print axioms Toy.complete" in text and "#print axioms Toy.count" in text
-    # without axioms, a study with open rows bounds the count
-    assert _render_count("Ns", 3, 5, 2, "Toy.n")[0].endswith(".ncard ∈ Set.Icc 3 5 :=")
 
 
 # ---------------------------------------------------------------------------
@@ -1482,7 +1404,7 @@ def test_incompatible_inherited_requirements_are_rejected(copy):
     assert any('pair/index.md' in p and 'jointly consistent' in p for p in problems)
 
 
-def test_generator_binds_required_axioms_for_dependent_types_and_proofs(copy):
+def test_verifier_binds_required_axioms_for_dependent_types_and_proofs(copy):
     from topology_by_example.content_lean import required_axiom_name
 
     write(copy / 'axioms' / 'ch.md', TOY_AXIOM)
@@ -1492,10 +1414,9 @@ def test_generator_binds_required_axioms_for_dependent_types_and_proofs(copy):
     sp.lean = {'type': 'ConditionalSpace required_pos_ch', 'module': 'ConditionalSpace'}
     v = sp.values['gamma']
     v.status, v.lean, v.lean_proof = 'lean', 'conditionalGamma', 'conditionalGamma required_pos_ch'
-    out = render(c, lean_dir=FIXTURE)
-    assert 'example (required_pos_ch : True) : TopologicalSpace (ConditionalSpace required_pos_ch)' in out
-    assert 'conditionalGamma required_pos_ch' in out
-    assert 'set_option linter.unusedVariables false\n' in out
+    r = next(r for r in catalogue.facts(c) if r["label"] == "s001/gamma")
+    assert r["vars"] == [["hyp", "required_pos_ch", "True"]]
+    assert r["proof"] == v.lean_proof
     assert required_axiom_name('~ch') == 'required_neg_ch'
     assert required_axiom_name('a-b') != required_axiom_name('a_2d_b')
 
@@ -1555,5 +1476,437 @@ def test_views_that_share_derived_caches_share_grounded_clauses(toy):
     row = space_row(toy, "s011")
     assert space_row(view, "s011") is row
     assert view._combine_cache is toy._combine_cache and toy._combine_cache
-    entries = list(toy._combine_cache.values())
-    assert all(cl in toy._combine_pool for entry in entries for cl in entry[0])
+
+
+def test_glossary_loading_and_validation(copy):
+    gdir = copy / "glossary"
+    write(
+        gdir / "scott-topology.md",
+        "---\n"
+        "name: Scott topology\n"
+        "aliases: [Scott-open set]\n"
+        "topics: [order-and-domain]\n"
+        "summary: The topology on a poset of upward-closed sets inaccessible by directed suprema.\n"
+        "---\n"
+        "## Definition\n\n"
+        "A subset is Scott-open if it is upward-closed and meets every directed set whose supremum lies in it.\n",
+    )
+    c = load_content(copy)
+    assert "scott-topology" in c.glossary
+    g = c.glossary["scott-topology"]
+    assert g.name == "Scott topology" and g.aliases == ("Scott-open set",)
+    assert g.topics == ("order-and-domain",)
+    assert g in list(iter_records(c))
+    assert validate_content(c) == []
+
+    # Invalid topic, duplicate id with property, multiline summary, missing topics
+    write(
+        gdir / "bad-topic.md",
+        "---\nname: Bad\ntopics: [nonexistent-topic]\nsummary: One line.\n---\n## Definition\n\nBody.\n",
+    )
+    write(
+        gdir / "alpha.md",
+        "---\nname: Collides\ntopics: [basics]\nsummary: Collides with property alpha.\n---\n## Definition\n\nBody.\n",
+    )
+    write(
+        gdir / "multi-summary.md",
+        "---\nname: Multi\ntopics: [basics]\nsummary: |\n  Line one.\n  Line two.\n---\n## Definition\n\nBody.\n",
+    )
+    write(
+        gdir / "empty-topics.md",
+        "---\nname: NoTopics\ntopics: []\nsummary: One line.\n---\n## Definition\n\nBody.\n",
+    )
+    c2 = load_content(copy)
+    probs = validate_content(c2)
+    assert any("unknown glossary topic 'nonexistent-topic'" in p for p in probs)
+    assert any("id 'alpha' is used by both a property and a glossary" in p for p in probs)
+    assert any("glossary 'summary' must be a single line" in p for p in probs)
+    assert any("'topics' must be a non-empty list" in p for p in probs)
+
+
+# ---------------------------------------------------------------------------
+# The native readers and kernels of the loader against their references
+
+
+def _same_content(a, b) -> bool:
+    return all(getattr(a, f.name) == getattr(b, f.name) for f in dataclasses.fields(a) if f.compare)
+
+
+def test_load_is_the_same_without_the_tree_reader(copy, monkeypatch):
+    from topology_by_example import yaml_load
+
+    # some files the tree reader leaves to the reference, and some it must not misread
+    write(copy / "properties" / "crlf.md", "---\r\nname: X\r\n---\r\nBody\r\n")
+    write(copy / "properties" / "no-front.md", "name: X\n")
+    write(copy / "properties" / "sequence.md", "---\n- a\n---\n")
+    write(copy / "properties" / ".hidden.md", "---\nname: Hidden\n---\n")
+    write(copy / "spaces" / "stray.md", "---\nname: X\n---\n")
+    write(copy / "spaces" / "pair" / "notes" / "x.md", "x")
+    write(copy / "spaces" / "pair" / "results" / "note.txt", "x")
+    write(copy / "spaces" / "pair" / "results" / "r.md", "---\nname: R\nstatus: lean\nlean: A.b\n---\n\n Text \u3000\n")
+    native = load_content(copy)
+    assert not native._front
+    monkeypatch.setattr(yaml_load, "_NATIVE_TREE", None)
+    reference = load_content(copy)
+    assert native.problems == reference.problems and len(native.problems) >= 6
+    assert _same_content(native, reference)
+    assert native.spaces["pair"].results["r"].body == "Text\n"
+
+
+def test_native_candidate_projection_is_the_sat_solvers(monkeypatch):
+    import random
+
+    from topology_by_example import sparse_studies
+
+    if sparse_studies._NATIVE_PROJECTOR is None:
+        pytest.skip("the extension is not built")
+    rng = random.Random(20261220)
+    cases = []
+    for round_ in range(150):
+        names = [f"p{i}" for i in range(rng.randint(1, 9))]
+        var = {p: i for i, p in enumerate(names, 1)}
+        clauses = [[rng.choice([1, -1]) * rng.randint(1, len(names)) for _ in range(rng.randint(1, 4))]
+                   for _ in range(rng.randint(0, 14))]
+        if round_ % 3 == 0:  # implications of one set of hypotheses, as a characterisation gives
+            body = [-rng.randint(1, len(names)) for _ in range(rng.randint(1, 3))]
+            clauses += [[*body, rng.choice([1, 1, -1]) * rng.randint(1, len(names))] for _ in range(rng.randint(3, 6))]
+        pool = names + ["new", "newer"]
+        properties = [rng.choice(pool) for _ in range(rng.randint(0, 5))]
+        ambient = [rng.choice(pool) for _ in range(rng.choice([0, 0, 1, 2]))]
+        cases.append((var, clauses, properties, ambient))
+
+    def outcomes():
+        out = []
+        for var, clauses, properties, ambient in cases:
+            for limit in (100000, 2):
+                try:
+                    out.append(sparse_studies.enumerate_candidates(
+                        None, properties, ambient=ambient, theory=(var, clauses), candidate_limit=limit))
+                except ValueError as exc:
+                    out.append(str(exc))
+        return out
+
+    native = outcomes()
+    monkeypatch.setattr(sparse_studies, "_PROJECTION_BUDGET", 0)  # the search gives up: the solver is asked
+    assert outcomes() == native
+    monkeypatch.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
+    assert outcomes() == native
+    assert any(isinstance(o, str) for o in native) and sum(len(o) > 1 for o in native if isinstance(o, list)) > 50
+
+
+@dataclasses.dataclass
+class _Record:
+    id: str
+    lean: object
+    values: object
+    name: str = "presentation only"
+    _memo: object = None
+
+
+def test_native_digest_text_is_the_references(toy, monkeypatch):
+    import hashlib
+    import json
+    import random
+
+    from topology_by_example import sparse_studies
+
+    if sparse_studies._NATIVE_JSON is None:
+        pytest.skip("the extension is not built")
+
+    def reference(value):
+        return json.dumps(sparse_studies._mathematical(value), sort_keys=True, separators=(",", ":"),
+                          ensure_ascii=False).encode("utf-8")
+
+    def native(value):
+        return sparse_studies._NATIVE_JSON(value, sparse_studies._record_fields)
+
+    rng = random.Random(20261220)
+    strings = ["", "a", "é", "\U0001f600", 'q"uote', "back\\slash", "\n\r\t\b\f", "\x00\x01\x1f\x7f\x80", "\u2028\u2029",
+               "</script>", "ключ", "a b"]
+
+    def value(depth=0):
+        kind = rng.randrange(11 if depth < 4 else 5)
+        if kind == 0:
+            return rng.choice(strings) + rng.choice(strings)
+        if kind == 1:
+            return rng.choice([0, -1, 7, 2**63 - 1, -2**63, 2**80, -10**30])
+        if kind == 2:
+            return rng.choice([True, False])
+        if kind in (3, 4):
+            return None
+        if kind in (5, 6):
+            return [value(depth + 1) for _ in range(rng.randint(0, 4))]
+        if kind == 7:
+            return tuple(value(depth + 1) for _ in range(rng.randint(0, 4)))
+        if kind in (8, 9):
+            return {rng.choice(strings) + str(rng.randint(0, 9)): value(depth + 1) for _ in range(rng.randint(0, 4))}
+        return _Record(rng.choice(strings), value(depth + 1), value(depth + 1), "n", value(depth + 1))
+
+    for _ in range(400):
+        v = value()
+        assert native(v) == reference(v), v
+    # what the kernel leaves to the reference
+    class Text(str):
+        pass
+
+    for odd in (1.5, {1, 2}, frozenset(), {1: "a"}, {("a",): 1}, Text("a"), "\ud800", {"\ud800": 1}, Path("a"), b"a",
+                _Record, object()):
+        assert native(odd) is None, odd
+        assert native({"a": [odd]}) is None, odd
+    deep = []
+    for _ in range(100):
+        deep = [deep]
+    assert native(deep) is None
+    # the digest of a content either way
+    digest = sparse_studies.input_digest(toy)
+    from topology_by_example.profile_clauses import checked_clauses
+    from topology_by_example.reuse_evidence import named_facts
+
+    numbers = {p: i for i, p in enumerate(sorted(toy.properties), 1)}
+    extra = {"profile_clauses": list(checked_clauses(toy, numbers)), "named_evidence": list(named_facts(toy))}
+    assert digest == hashlib.sha256(
+        reference({**{k: getattr(toy, k) for k in sparse_studies._DIGESTED}, **extra})).hexdigest()
+    monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
+    assert sparse_studies.input_digest(toy) == digest
+    toy.property_order.append(1.5)  # a value the kernel declines
+    declined = sparse_studies.input_digest(toy)
+    monkeypatch.undo()
+    assert sparse_studies.input_digest(toy) == declined != digest
+
+
+def test_parse_expr_errors_and_nesting():
+    assert parse_expr("a") == "a"
+    assert parse_expr("f(a)") == ("f", ("a",))
+    assert parse_expr("f(g(a, b), h(c), d)") == ("f", (("g", ("a", "b")), ("h", ("c",)), "d"))
+    for bad in ("", "f(a", "f(a,", "f(a b)", "f(a))", "a b", "f()"):
+        with pytest.raises((ValueError, IndexError)):
+            parse_expr(bad)
+
+
+def test_space_requirements_follow_arguments_once(toy):
+    from topology_by_example.content import space_requirements
+
+    def reference(sid):
+        seen, out = set(), set()
+
+        def visit(name):
+            if name in seen or name not in toy.spaces:
+                return
+            seen.add(name)
+            out.update(toy.spaces[name].requires)
+            for arg in toy.spaces[name].args:
+                visit(arg)
+
+        visit(sid)
+        return tuple(sorted(out))
+
+    toy.spaces["s110"].requires = ("b", "a")
+    toy.spaces["s001"].requires = ("c", "a")
+    toy.spaces["top"].requires = ("d",)
+    toy.spaces["pair"].args = ("s110", "s001", "s110", "pair", "missing")  # repeated, cyclic, unknown
+    for sid in [*toy.spaces, "missing"]:
+        assert space_requirements(toy, sid) == reference(sid), sid
+    assert space_requirements(toy, "pair") == ("a", "b", "c")
+    assert space_requirements(toy, "s110") == ("a", "b")
+
+
+def test_row_memo_goes_with_the_rows(toy):
+    from topology_by_example.content import _row_memo
+
+    row = evaluate(toy, parse_expr("sum(s011, s110)"))
+    memo = _row_memo(toy)
+    assert "sum(s011, s110)" in memo and _row_memo(toy) is memo
+    toy._rows.clear()
+    assert _row_memo(toy) == {} and _row_memo(toy) is not memo
+    again = evaluate(toy, parse_expr("sum(s011, s110)"))
+    assert again is not row and again == row
+
+
+def test_slice_theorems_are_the_implications_over_the_slice(toy):
+    from topology_by_example.slices import slice_theorems
+
+    for s in toy.slices.values():
+        props = set(s.properties)
+        for zfc in (True, False):
+            assert slice_theorems(toy, s, zfc) == [
+                t for t in toy.theorems.values()
+                if t.kind == "implication" and t.unconditional and t.properties() <= props and t.zfc == zfc]
+
+
+# --- the grid's cells, the derived cases and the rows of examples by the Rust kernel
+# (``content.NATIVE_GRID``, ``content.BATCH_ROWS``): the Python loops are the reference
+
+
+def _cell_tuples(cells):
+    return list(cells)
+
+
+def _cells_both_ways(monkeypatch, c, ask):
+    """``ask(c)`` with the kernel's cells and with the reference's (their derived cases are kept
+    apart on the content, so one content serves both)."""
+    out = []
+    for native in (True, False):
+        monkeypatch.setattr(content_mod, "NATIVE_GRID", native)
+        out.append(ask(c))
+    return out
+
+
+@pytest.mark.skipif(not content_mod.NATIVE_GRID, reason="the extension has no row_cells")
+def test_native_cells_agree_on_the_fixture(toy, monkeypatch):
+    def ask(c):
+        return (_cell_tuples(grid(c)), _cell_tuples(all_facts(c)),
+                [_cell_tuples(facts(c, sid, (a,))) for sid in c.spaces for a in c.axioms],
+                list(content_mod.derived_case_table(c, c.spaces).items()),
+                [content_mod.derived_cases(c, sid, pid) for sid in c.spaces for pid in c.properties])
+
+    native, reference = _cells_both_ways(monkeypatch, toy, ask)
+    assert native == reference and len(native[0]) == len(toy.spaces) * len(toy.main_properties)
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(not content_mod.NATIVE_GRID, reason="the extension has no row_cells")
+def test_native_cells_agree_on_real_content(real_content, monkeypatch):
+    # (a sample of the spaces, on a content of its own that reads the rows already derived:
+    # what the kernel's cells keep of their derived cases is not what another test left)
+    c = dataclasses.replace(real_content)
+    c.__dict__["_rows"] = real_content._rows
+    sample = list(c.spaces)[::12]
+    secondary = list(c.secondary_properties)
+
+    def ask(c):
+        return (_cell_tuples(grid(c, spaces=sample)),
+                [_cell_tuples(facts(c, sid, _secondary=secondary)) for sid in sample],
+                [_cell_tuples(facts(c, sid, ("ch",))) for sid in sample[::10]],
+                list(content_mod.derived_case_table(c, sample).items()))
+
+    native, reference = _cells_both_ways(monkeypatch, c, ask)
+    assert native == reference
+    assert native[3] and any(x.value == "independent" for x in native[0])
+
+
+@pytest.mark.skipif(not hasattr(_query, "fact_closure"), reason="the extension has no fact_closure")
+def test_fact_closure_follows_the_premises(toy):
+    cells = grid(toy) + all_facts(toy)
+    cell = {(x.space, x.property): x for x in cells}
+    secondary = set(toy.secondary_properties)
+    # the reference: Site._compute_facts
+    shown, todo = set(), list(cells)
+    while todo:
+        d = todo.pop().derivation
+        if d is None or d.theorem is None:
+            continue
+        for premise in d.premises:
+            if premise[1] in secondary and premise[:2] not in shown and premise[:2] in cell:
+                shown.add(premise[:2])
+                todo.append(cell[premise[:2]])
+    found: set = set()
+    _query.fact_closure(list(cells), found, cell, secondary)
+    assert found == shown
+
+
+@pytest.mark.skipif(not hasattr(_query, "compute_facts"), reason="the extension has no compute_facts")
+def test_compute_facts_checks_premise_shape():
+    from types import SimpleNamespace
+
+    derivation = SimpleNamespace(theorem="example", premises=(("space",),))
+    with pytest.raises(IndexError):
+        _query.compute_facts([], [SimpleNamespace(derivation=derivation)], {}, [], set(), [])
+
+
+def _prefetched_and_not(monkeypatch, make, expressions):
+    """The rows of the expressions (each with its axioms), derived together and one by one, and
+    the keys of the rows each way kept."""
+    out = []
+    for batch in (True, False):
+        monkeypatch.setattr(content_mod, "BATCH_ROWS", batch)
+        c = make()
+        content_mod.prefetch_rows(c, expressions)
+        kept = sum(content_mod._expression_key(k) for k in c._rows)
+        assert bool(kept) == batch
+        rows = []
+        for e, axioms in expressions:
+            try:
+                rows.append(evaluate(c, e, axioms))
+            except (KeyError, ValueError) as exc:
+                rows.append(repr(exc))
+        out.append((rows, [k for k in c._rows if content_mod._expression_key(k)]))
+    return out
+
+
+def _same_derived_rows(a, b):
+    assert len(a) == len(b)
+    for x, y in zip(a, b):
+        if isinstance(x, str) or isinstance(y, str):
+            assert x == y
+            continue
+        assert (x.subject, x.contradictions) == (y.subject, y.contradictions)
+        assert list(x.derivations.items()) == list(y.derivations.items())
+
+
+@pytest.mark.skipif(not content_mod.BATCH_ROWS, reason="the extension has no derive_rows")
+def test_prefetched_rows_agree_on_the_fixture(monkeypatch):
+    spaces = list(load_content(FIXTURE).spaces)
+    expressions = [(("sum", (a, b)), ()) for a in spaces for b in spaces[:3]]
+    expressions += [(("sum", (a, ("sum", (a, b)))), ()) for a in spaces[:3] for b in spaces[:2]]
+    expressions += [(("sum", (spaces[0], "no-such-space")), ()), (("no-such-operator", (spaces[0],)), ())]
+    (together, kept), (alone, kept_alone) = _prefetched_and_not(monkeypatch, lambda: load_content(FIXTURE), expressions)
+    _same_derived_rows(together, alone)
+    assert kept == kept_alone and any(not isinstance(row, str) and row.derivations for row in together)
+
+
+@pytest.mark.skipif(not content_mod.ROW_FACTS, reason="the extension's derive_rows takes no facts")
+def test_prefetched_space_rows_agree_on_the_fixture(monkeypatch):
+    """The rows of the spaces derived together (each from its own values and the rows of its
+    arguments) are those ``space_row`` derives one by one."""
+    rows = []
+    for batch in (True, False):
+        monkeypatch.setattr(content_mod, "ROW_FACTS", batch)
+        c = load_content(FIXTURE)
+        before = len(c._rows)
+        content_mod.prefetch_space_rows(c, [*c.spaces, "no-such-space"])
+        assert (len(c._rows) - before >= len(c.spaces)) == batch
+        rows.append([space_row(c, sid) for sid in c.spaces])
+    _same_derived_rows(*rows)
+    assert any(row.derivations for row in rows[0]) and any(c.spaces[sid].args for sid in c.spaces)
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(not content_mod.BATCH_ROWS, reason="the extension has no derive_rows")
+def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
+    from topology_by_example.sparse_studies import solution_id
+
+    expressions = []
+    for s in real_content.slices.values():
+        if s.sparse is not None and s.sparse.manifest is not None:
+            from topology_by_example.catalogue_recipes import solution_ids
+
+            # (a recipe that names a solution is evaluated on a content with its carrier)
+            recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_ids(w["recipe"])]
+            expressions += [(parse_expr(r), ()) for r in recipes[::40]]
+            expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::10]]
+    assert len(expressions) > 100
+
+    # Warm immutable TheoryTable & induced clauses once so batch and serial share them
+    # while keeping each run's `_rows` cache completely empty.
+    content_mod._theory_table(real_content, True)
+    content_mod._theory_table(real_content, False)
+
+    def make():  # (the records of the session's content, with rows of its own)
+        c = dataclasses.replace(real_content)
+        c._combine_cache = real_content._combine_cache
+        c._induced = real_content._induced
+        return c
+
+    monkeypatch.setattr(content_mod, "ROW_THREADS", 2)
+    monkeypatch.setattr(content_mod, "_THREADED_ROWS_MIN", 8)
+    (together, kept), (alone, kept_alone) = _prefetched_and_not(monkeypatch, make, expressions)
+    _same_derived_rows(together[::5], alone[::5])
+    assert kept == kept_alone
+    # the theorems of the rows, as the kernel's bits and as the rows say them
+    compared = 0
+    for x, y in zip(together, alone):
+        bits = content_mod.theorem_bits([x])
+        if "(" in x.subject and not x.contradictions:  # (a row the kernel derived, given no fact)
+            assert tuple(bits[1].theorem_ids(bits[0])) == tuple(sorted(y.derived_theorems()))
+            compared += 1
+    assert compared > 100

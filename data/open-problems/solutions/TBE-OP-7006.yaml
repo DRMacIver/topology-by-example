@@ -1,0 +1,24 @@
+problem_id: TBE-OP-7006
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_7006"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
+    points: 30
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0557
+    date: "2026-12-21"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PerfectNormalityReductions.op7006
+    points: 30
+    notes: >-
+      The Kolmogorov quotient retains local compactness, perfect normality and failure of paracompactness. Perfect normality and T₀ imply Hausdorffness. Both existence assertions already have consistency proofs. Their ZFC status remains open.

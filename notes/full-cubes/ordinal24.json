@@ -1,0 +1,28 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "aspherical": "complex-projective-plane",
+    "baire": "open-extension(bernstein-connected-set)",
+    "collectionwise-hausdorff": "four-point-y-poset",
+    "contains-beta-nat": "open-extension(closed-extension(ordinal-layers))",
+    "countable-dimensional": "power-nat-scott",
+    "countable-pi-character": "open-extension-many-chains-top-scott",
+    "countably-metacompact": "closed-extension-descending-comb",
+    "cozero-complemented": "real-line-sierpinski-wedge",
+    "density-at-most-c": "open-extension(circle-plus-discrete-power-set-reals)",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "discrete-naturals",
+    "hemicompact": "long-line",
+    "k2-space": "open-extension(fortissimo-chain)",
+    "locally-connected": "closed-infinite-broom",
+    "pseudoradial": "open-extension(split-chain)",
+    "quasi-sober": "closed-ray-bounded-rationals",
+    "semilocally-contractible": "pinched-long-strip",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-homology": "perfect-prism-three-degree-arc",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "countable-star",
+    "weakly-locally-simply-connected": "earring-torus"
+  }
+}

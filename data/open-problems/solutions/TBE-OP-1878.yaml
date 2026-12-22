@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1878
+resolution: equivalent
+equivalent_to: TBE-OP-1577
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ReflexiveAbelianRepresentations.op1878
+points: 60
+notes: >-
+  Bundle each linear isometry as a continuous linear map, or take its underlying function.
+  Extensionality preserves injectivity of the representation in both directions.

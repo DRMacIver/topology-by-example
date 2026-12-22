@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
+import Mathlib.Algebra.Order.Ring.Star
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.RectangleIVT
 
 /-!
 # The real line with thin sets removable

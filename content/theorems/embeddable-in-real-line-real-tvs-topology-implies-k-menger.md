@@ -15,7 +15,7 @@ If a space $X$ [is embeddable in the real line](../properties/embeddable-in-real
 
 ## Proof
 
-$X$ [is arc connected](real-tvs-topology-implies-arc-connected.md), [is path connected](arc-connected-implies-path-connected.md), and [is connected](path-connected-implies-connected.md). It follows that $X$ [is locally compact](connected-embeddable-in-real-line-implies-locally-compact.md), [is weakly locally compact](locally-compact-implies-weakly-locally-compact.md), and [is metrizable](embeddable-in-real-line-implies-metrizable.md).
+$X$ [is injectively path connected](real-tvs-topology-implies-injectively-path-connected.md), [is path connected](injectively-path-connected-implies-path-connected.md), and [is connected](path-connected-implies-connected.md). It follows that $X$ [is locally compact](connected-embeddable-in-real-line-implies-locally-compact.md), [is weakly locally compact](locally-compact-implies-weakly-locally-compact.md), and [is metrizable](embeddable-in-real-line-implies-metrizable.md).
 
 It follows that $X$ [is σ-compact](connected-locally-compact-metrizable-implies-sigma-compact.md), [is hemicompact](weakly-locally-compact-sigma-compact-implies-hemicompact.md), and [is Markov k-Rothberger](hemicompact-implies-markov-k-rothberger.md). It follows that $X$ [is Markov k-Menger](markov-k-rothberger-implies-markov-k-menger.md) and [is strategically k-Menger](markov-k-menger-implies-strategically-k-menger.md).
 

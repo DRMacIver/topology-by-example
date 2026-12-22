@@ -1,0 +1,26 @@
+problem_id: TBE-OP-4820
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCH.tbe_op_4820"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under ch (witnessed by `nyikos-bella-ch-radial`)."
+    points: 10
+  - resolution: equivalent
+    equivalent_to: TBE-OP-1776
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.RadialCompactumCellularity.op4820_iff_op1776"
+    points: 10
+    notes: >-
+      Countable cellularity (`topCellularity X ≤ ℵ₀`) is the same as the explicit countable chain
+      condition on families of pairwise disjoint nonempty open sets, so the two statements ask for
+      the same compact Hausdorff radial non-Fréchet–Urysohn spaces.

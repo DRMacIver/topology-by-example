@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.NagataSmirnov
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Spaces.MichaelLine
-public import Mathlib.Topology.Separation.AlexandrovDiscrete
+public import TopologyByExample.Theorems.LocalProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Pseudometrizability and partition topologies

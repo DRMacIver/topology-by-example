@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Spaces.ClopenDispersionTree
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.PSpaces
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Sharpenings and Counterexamples from Open-Problem Triage Batch 4

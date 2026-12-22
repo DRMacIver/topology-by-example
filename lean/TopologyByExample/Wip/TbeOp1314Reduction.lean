@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Lucas Wiman
 -/
 module
-public import TopologyByExample.OpenProblems.Solutions.TbeOp1750.Upper
+public import TopologyByExample.OpenProblems.Resolved.Opit1MobiOrderedCpMauldin
 public import Mathlib.RingTheory.Algebraic.Basic
 public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 

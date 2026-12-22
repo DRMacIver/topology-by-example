@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.FortSpaces
-import TopologyByExample.Theorems.Katetov
-import TopologyByExample.Theorems.PlankNotNormal
+import TopologyByExample.Theorems.TinyBundle019
+public import TopologyByExample.Theorems.SparseTwin015
 
 /-!
 # The Tychonoff plank

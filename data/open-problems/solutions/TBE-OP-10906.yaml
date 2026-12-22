@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10906
+resolution: proved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RigidHomotopy.op10906
+points: 20
+notes: >-
+  Attach finite chains of different lengths along a dense sequence in the sum of
+  a figure-eight and a projective plane. The sum is a retract of the rigid extension.
+  The projective plane obstructs asphericity.

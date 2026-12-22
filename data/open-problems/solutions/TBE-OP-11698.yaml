@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11698
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalLongWedges.compact_plank"
+points: 10
+notes: >-
+  The closed long ray times the long circle is compact Hausdorff, with a nonnormal
+  subspace given by removing the top of the first factor. Take the wedge with the long
+  ray to prevent sigma compactness while preserving sequential compactness.

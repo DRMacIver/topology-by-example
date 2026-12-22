@@ -1,0 +1,24 @@
+{
+  "marker": "binary-prefix",
+  "changes": {
+    "alpha-1": "countable-star",
+    "collectionwise-hausdorff": "product(khalimsky-line,unit-interval)",
+    "countable-extent": "aronszajn-window-cone",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "density-at-most-c": "open-extension(compact-supercontinuum-star)",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "dyadic-telescope",
+    "has-isolated-point": "descending-comb",
+    "k2-space": "product(shared-fortissimo-interval,descending-comb)",
+    "locally-connected": "closed-infinite-broom",
+    "radial": "open-extension(product(long-circle,unit-interval))",
+    "semilocally-contractible": "countable-power-long-ray",
+    "semiregular": "chen-dcpo",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": true
+}

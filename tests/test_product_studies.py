@@ -4,9 +4,7 @@ fixture (tests/study_fixtures.py)."""
 
 from __future__ import annotations
 
-import dataclasses
 import json
-import re
 import shutil
 from pathlib import Path
 
@@ -20,7 +18,6 @@ from topology_by_example.content import (
     load_content,
     validate_content,
 )
-from topology_by_example.content_lean import _render_conditional, _render_slice
 from topology_by_example.slices import (
     Refuted,
     Witness,
@@ -202,18 +199,6 @@ def test_cli_shows_products(copy, capsys):
 # The generator
 
 
-def test_generator_for_a_product_study(product):
-    ns = "TopologyByExample.Slices.Toy"
-    s = dataclasses.replace(product.slices["toy"], lean={
-        "module": f"{ns}.Complete", "correctness": f"{ns}.solve_correct_library",
-        "completeness": f"{ns}.exists_topCat_realises_iff_consistent"})
-    text = "\n".join(_render_slice(product, s))
-    # the shared tree: product witnesses are written with `Expr.node`, read through `.prod`
-    assert "(![false, true, false], .witness (.node (.base 1) (.base 2))), -- 010: witness" in text
-    assert "(![false, false, false], .witness (.node (.node (.base 1) (.base 2)) (.base 3))), -- 000: witness" in text
-    assert f"    ({ns}.data.solve r).CorrectBy .prod {ns}.data {ns}.prop B r :=" in text
-
-
 # ---------------------------------------------------------------------------
 # Conditional results with exceptions
 
@@ -261,43 +246,3 @@ def test_exception_validation(copy):
     sf.set_slice(copy, "    except: {combinations: [[delta]], lean: Toy.exceptRows}\n",
                  "    except: {combinations: [[gamma]]}\n")
     assert any("'except' of a conditional result is {combinations" in p for p in load_content(copy).problems)
-
-
-def test_generator_for_a_conditional_result_with_exceptions(copy):
-    c = load_content(sf.exception_study(copy))
-    s = c.slices["toy"]
-    text = "\n".join(_render_conditional(c, s, "Ns", 3, 6))
-    assert text == "\n".join([
-        "",
-        "/-! ### Results assuming axioms beyond ZFC -/",
-        "",
-        "-- completeness assuming toy-axiom, except on the open rows Toy.exceptRows: Toy.completeExcept",
-        "-- The rows it leaves out are the content's open rows with one of its 'except' combinations (in any order):",
-        "-- 001",
-        "example : List.Perm (Toy.exceptRows.map Row.toList) [",
-        "    [false, false, true]",
-        "    ] := by decide +kernel",
-        "example : (True) → ∀ r : Row 3, r ∉ Toy.exceptRows →",
-        "    ((∃ X : TopCat.{u}, Realises Ns.prop X r) ↔ Ns.data.Consistent r) :=",
-        "  fun h₁ r hr ↦ Toy.completeExcept h₁ (r := r) hr",
-        "/-- info: 'Toy.completeExcept' depends on axioms: [propext, Classical.choice, Quot.sound] -/",
-        "#guard_msgs (whitespace := lax) in",
-        "#print axioms Toy.completeExcept",
-        "-- the count assuming toy-axiom: Toy.countExcept",
-        "example : (True) → {r : Row 3 | ∃ X : TopCat.{u}, Realises Ns.prop X r}.ncard ∈ Set.Icc 5 6 :=",
-        "  fun h₁ ↦ Toy.countExcept h₁",
-        "/-- info: 'Toy.countExcept' depends on axioms: [propext, Classical.choice, Quot.sound] -/",
-        "#guard_msgs (whitespace := lax) in",
-        "#print axioms Toy.countExcept",
-    ])
-    # the same with the open rows passed in, as `_render_slice` does
-    assert "\n".join(_render_conditional(c, s, "Ns", 3, 6, [0, 4])) == text
-
-
-def test_generator_keeps_the_all_rows_shape(copy):
-    c = load_content(sf.exception_study(copy, ""))
-    s = c.slices["toy"]
-    text = "\n".join(_render_conditional(c, s, "Ns", 3, 6))
-    assert "  fun h₁ r ↦ Toy.completeExcept h₁ (r := r)" in text and "List.Perm" not in text
-    assert ".ncard = 6 :=" in text
-    assert re.search(r"r ∉", text) is None

@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotLindelof
-public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.SparseTwin085
 
 /-!
 # `C_p([0, ω₁])` is not realcompact

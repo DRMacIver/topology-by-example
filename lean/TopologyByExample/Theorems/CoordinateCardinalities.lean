@@ -5,24 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ExactCardinalityTransfers
-public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.AlexandroffPlank
 public import TopologyByExample.Spaces.ButterflySpace
-public import TopologyByExample.Spaces.HalfDisc
-public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.DeletedDiameter
-public import TopologyByExample.Spaces.DeletedRadius
-public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ConcentricCircles
-public import TopologyByExample.Spaces.RationalSequence
-public import TopologyByExample.Spaces.StrongParallelLine
-public import TopologyByExample.Spaces.Mysior
-public import TopologyByExample.Spaces.ThomasPlank
-public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.EverywhereDoubledLine
+public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Spaces.SparseTwin027
+public import TopologyByExample.Spaces.SparseTwin051
+public import TopologyByExample.Spaces.StrongParallelLine
+public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
-public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Theorems.TinyBundle027
 
 /-!
 # Cardinalities of spaces with real coordinates

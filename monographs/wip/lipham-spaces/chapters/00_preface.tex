@@ -5,17 +5,17 @@ A \emph{Lipham space} is a nondegenerate ($|X| \ge 2$), $T_1$, biconnected topol
 no dispersion point. The terminology honours David~S.\ Lipham, whose question~\cite{lipham-2018-fm}
 asks whether any such space can be Polish (separable and completely metrizable).
 
-Rather than attacking the Polish case head-on---where no example is known and no refutation is in
-hand---this work-in-progress monograph works from the ground up. We fix the ambient category of
-Lipham spaces and classify nineteen properties that are forced by a hypothetical Polish Lipham
-space (the separation ladder from $T_2$ to perfect normality, first and second countability,
-separability, metrizability, complete metrizability, Lindel\"ofness, paracompactness, Baireness,
-countable dispersion sets, compactness, $\sigma$-compactness, and local connectedness) together
-with homogeneity and countable dense homogeneity.
+Under $V=L$ the answer is yes. The construction of
+Rodrigues~\cite{rodrigues-2026-polish-biconnected-vl} uses Vidny\'anszky's
+coanalytic induction principle~\cite{vidnyanszky-2014}. The question
+of existence in $\ZFC$ alone remains.
 
-Because the repository already contains sixty-seven Lipham spaces spanning ZFC ultrafilter,
-Swingle, and normal Hausdorff bridge-tree constructions alongside $\mathsf{CH}$ and $\diamondsuit$
-metrizable and completely metrizable spaces, this framing turns the road toward (or away from) a
-Polish Lipham space into a sequence of concrete, incremental classification frontiers. Every
-implication theorem, candidate bound, and witness profile reported as verified is machine-checked
-in Lean~4.
+We study nineteen properties. Seventeen have fixed values on Polish Lipham
+spaces. The remaining two, homogeneity and countable dense homogeneity,
+ask how much symmetry a Polish example can have. A modification of
+Rodrigues's space gives a nonhomogeneous example under the same assumption.
+
+The tables distinguish constructions in $\ZFC$ from additional results
+available under $V=L$. The underlying implications and properties of the
+examples are proved in Lean~4. Boolean satisfiability and evaluation of the
+constructions give the profile counts.

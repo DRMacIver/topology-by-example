@@ -5,13 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.SorgenfreyLine
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.ClosedRetracts
-public import TopologyByExample.Theorems.CountableComplementMetacompact
-public import TopologyByExample.Theorems.OnePointCompactification
-public import Mathlib.Topology.Algebra.Module.Cardinality
+public import TopologyByExample.Theorems.TinyBundle031
 
 /-!
 # A sequentially discrete space with a dispersion point

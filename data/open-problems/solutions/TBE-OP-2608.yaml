@@ -1,0 +1,30 @@
+problem_id: TBE-OP-2608
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.not_gamma_additive"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under CH construct two sets of integer sequences with full sumset, each
+      admitting single selections for countable Borel ω-covers. Both admit finite
+      selection from open γ-covers to ω-covers, but coordinate bounds obstruct it
+      on their union. Embed the example in the reals.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.Miller.gamma_additive"
+    forcing_declaration: "TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC"
+    points: 30
+    notes: >-
+      In the Miller model each summand is Menger, so mixed products are Menger and
+      the union has finite ω-selection. Restrict to open γ-covers.

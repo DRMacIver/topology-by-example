@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
-public import Mathlib.Topology.NoetherianSpace
+public import TopologyByExample.Spaces.RealsCocountablePoint
+public import TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 
 /-!
 # Sobriety and finiteness conditions on right order spaces and real intervals

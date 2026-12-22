@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11729
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CofiniteOrdinalLayer.cone_product"
+points: 20
+notes: >-
+  Multiply the first uncountable ordinal with a real cofinite layer by the uniform
+  cone on the countable cofinite space. The cone is locally connected, but local path
+  connectedness would force the countable cofinite space to be path connected. The
+  product is sequentially compact and projects onto a space that fails sigma
+  compactness.

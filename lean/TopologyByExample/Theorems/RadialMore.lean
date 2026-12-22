@@ -5,34 +5,21 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DoubleJonesConnected
-public import TopologyByExample.Theorems.Develop
-public import TopologyByExample.Theorems.SierpinskiContinuum
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Spaces.KTopology
-public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
-public import TopologyByExample.Spaces.CocountableReals
-public import TopologyByExample.Spaces.SineCurves
-public import TopologyByExample.Spaces.Brooms
-public import TopologyByExample.Spaces.NestedAngles
-public import TopologyByExample.Spaces.InfiniteCage
-public import TopologyByExample.Spaces.WheelDetachedSpokes
-public import TopologyByExample.Spaces.RealsCocountablePoint
-public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.ArensFort
-public import TopologyByExample.Spaces.LongRay
-public import TopologyByExample.Spaces.LongCircle
-public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
-public import TopologyByExample.Spaces.FortissimoSierpinski
-public import TopologyByExample.Spaces.FortissimoCardinalities
-public import TopologyByExample.Spaces.OmegaOnePlusOnePlusReverseOmega
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
-public import TopologyByExample.Spaces.DeletedTychonoffPlank
-public import TopologyByExample.Spaces.DeletedDieudonnePlank
-public import TopologyByExample.Spaces.TychonoffCorkscrew
+public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
-public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
+public import TopologyByExample.Spaces.FortissimoSierpinski
+public import TopologyByExample.Spaces.InfiniteCage
+public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
+public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.NaturalsContinuumPower
+public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
+public import TopologyByExample.Spaces.SparseTwin022
+public import TopologyByExample.Spaces.SparseTwin052
+public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Theorems.DoubleJonesConnected
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Local bases, transfinite convergence and countable closed partitions

@@ -1,0 +1,39 @@
+id: 2026-12-21-drmaciver-star-and-ray
+date: '2026-12-21'
+scope: all
+base_snapshot: 2026-12-21-0915-137ed2582
+head_snapshot: 2026-12-21-1008-dbfad2f41
+delta_bits_mature: 0.01744855433094017
+points: 52
+steps:
+- number: 1369
+  createdAt: '2026-12-20T12:38:36Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Antigravity
+  after:
+    commit: 39f5474f1
+    n_props: 312
+    u_zfc: 6509239200343020295
+    u_cons: 1603259811256754717
+    l_zfc: 269023811778
+    l_cons: 353530951403
+  points: 0
+- number: 1441
+  createdAt: '2026-12-21T09:19:33Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+- number: 1443
+  createdAt: '2026-12-21T09:37:30Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+  depends_on:
+  - 1441
+  points: 52
+notes: 'The snapshot at 39f5474f1 after the Rust port in #1369 gave lower witness counts than the preceding
+  record. Adaptive counts depend on the search tree. No points accrue for recovering that loss. The doubled
+  star and Bing dimension result in #1441, followed by the long ray with paired poles, chain with limits
+  and product theorem in #1443, earned 52 points beyond the record. The journal and ledger changes supplied
+  no additional counting inputs.'

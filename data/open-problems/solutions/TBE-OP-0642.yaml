@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0642
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactCpImages.metrizable_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Tkachenko and Tkachuk, Topology and its Applications 149 (2005),
+  Proposition 3.19. The inequality 𝔠 < 2^ℵ₁ follows from CH. A compact
+  Hausdorff space of size at most 𝔠 has at most 𝔠 continuous real functions,
+  whereas a nonmetrizable compact Hausdorff image would have at least 2^ℵ₁
+  points by finite interpolation on a delta system of supports.

@@ -25,8 +25,10 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from collections.abc import Collection
 from datetime import date
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -45,7 +47,7 @@ if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from topology_by_example.construct import Refutations
-from topology_by_example.content import Content, load_content, space_requirements, space_row
+from topology_by_example.content import Content, established_conditions, load_content, space_requirements, space_row
 from topology_by_example.content_lean import _expr, _lit, needed_hand_written_modules
 from topology_by_example.expand_open_problems import (
     DEFAULT_CATALOGUE_PATH,
@@ -103,7 +105,7 @@ HOMEO_PROPS = {"homogeneous", "rigid", "countable-dense-homogeneous", "admits-to
 DIM_HOMOTOPY_PROPS = {
     "zero-dimensional", "cw-complex", "contractible", "simply-connected", "fixed-point-property",
     "aspherical", "abelian-fundamental-group", "torsion-free-fundamental-group",
-    "arc-connected", "locally-arc-connected", "path-connected", "locally-path-connected", "biconnected",
+    "injectively-path-connected", "locally-injectively-path-connected", "path-connected", "locally-path-connected", "biconnected",
 }
 COMPACT_PROPS = {
     "compact", "sequentially-compact", "countably-compact", "pseudocompact",
@@ -132,14 +134,16 @@ def state_layout(n_props: int) -> tuple[int, int, int, int, int]:
 
 
 def int_to_u64s(val: int, n_words: int) -> list[int]:
-    mask = (1 << 64) - 1
-    return [(val >> (64 * i)) & mask for i in range(n_words)]
+    raw = (val & ((1 << (64 * n_words)) - 1)).to_bytes(8 * n_words, "little")
+    return list(struct.unpack(f"<{n_words}Q", raw))
 
 
 def compile_engine(
     n_props: int,
     max_clause_words: int = 64,
     cache_dir: Path | None = None,
+    *,
+    opt_level: str = "-O3",
 ) -> Path:
     """Compile ``frontier_closure_engine.c`` for ``n_props`` into ``cache_dir`` (cached by hash)."""
     if cache_dir is None:
@@ -147,12 +151,13 @@ def compile_engine(
     cache_dir.mkdir(parents=True, exist_ok=True)
     src_hash = hashlib.sha256(ENGINE_SRC.read_bytes()).hexdigest()[:10]
     cw = max(64, max_clause_words)
-    bin_path = cache_dir / f"frontier_closure_engine_p{n_props}_c{cw}_{src_hash}"
+    opt_tag = opt_level.lstrip("-")
+    bin_path = cache_dir / f"frontier_closure_engine_p{n_props}_c{cw}_{opt_tag}_{src_hash}"
     if bin_path.exists():
         return bin_path
     cc = os.environ.get("CC", "cc")
     cmd = [
-        cc, "-O3", "-Wall", "-Wextra",
+        cc, opt_level, "-Wall", "-Wextra",
         f"-DN_PROPS={n_props}",
         f"-DMAX_CLAUSE_WORDS={cw}",
         "-pthread",
@@ -163,8 +168,48 @@ def compile_engine(
     return bin_path
 
 
-def export_closure_data(content: Content, out_dir: Path) -> tuple[Path, Path]:
-    """Export compiled base spaces and operator programs to ``closure_data.bin`` and ``meta.json``."""
+def _result_conditions(rules, args):
+    return frozenset(
+        cid for cid, rule in rules
+        if rule == "always" or (
+            all(cid in cs for cs in args) if rule == "all" else any(cid in cs for cs in args)
+        )
+    )
+
+
+def _condition_table(conds, inputs, operators):
+    """Map four-bit state codes to condition sets, including every operator output."""
+    if len(conds) <= 4:
+        # Old archives index directly by mask and have at least four slots.
+        return [frozenset(cid for i, cid in enumerate(conds) if (m >> i) & 1)
+                for m in range(1 << max(2, len(conds)))]
+    if len(conds) > 64:
+        raise ValueError("condition sets must fit in a 64-bit word")
+    sets = {frozenset(), *inputs}
+    while len(sets) <= 16:
+        new = {_result_conditions(rules, args)
+               for arity, rules in operators if rules is not None
+               for args in itertools.product(sets, repeat=arity)}
+        if new <= sets:
+            return sorted(sets, key=lambda cs: (len(cs), sorted(cs)))
+        sets.update(new)
+    raise ValueError("more than 16 reachable condition sets for four-bit state codes")
+
+
+def _condition_codes(masks):
+    # With zero or one condition the four-slot legacy table repeats entries.
+    # Use the first slot, just like the mask itself and the cluster reader.
+    codes = {}
+    for i, cs in enumerate(masks):
+        codes.setdefault(cs, i)
+    return codes
+
+
+def export_closure_data(content: Content, out_dir: Path, *,
+                        operators: Collection[str] | None = None) -> tuple[Path, Path]:
+    """Export compiled base spaces and operator programs to ``closure_data.bin`` and ``meta.json``.
+
+    ``operators`` restricts the export to those operator ids (a test checks the engine on a few)."""
     t0 = time.perf_counter()
     out_dir.mkdir(parents=True, exist_ok=True)
     cl0 = closure(content, max_depth=0)
@@ -174,116 +219,228 @@ def export_closure_data(content: Content, out_dir: Path) -> tuple[Path, Path]:
     props = list(content.properties)
     conds = sorted(content.conditions)
     n_props = len(props)
-    if len(conds) > 2:
-        raise ValueError(f"Expected at most 2 conditions for 2-bit mask, got {conds}")
     w, _nw_lits, nw, _lit_last_mask, _last_mask = state_layout(n_props)
-    cond_idx = {cid: i for i, cid in enumerate(conds)}
 
     ops = sorted(
-        (o for o in content.operators.values() if not o.stub and o.arity in (1, 2)),
+        (o for o in content.operators.values() if not o.stub and o.arity in (1, 2)
+         and (operators is None or o.id in operators)),
         key=lambda o: o.id,
     )
 
-    def mask_to_fset(m: int) -> frozenset[str]:
-        return frozenset(cid for i, cid in enumerate(conds) if (m >> i) & 1)
-
-    def fset_to_mask(fs: frozenset[str]) -> int:
-        m = 0
-        for cid in fs:
-            m |= 1 << cond_idx[cid]
-        return m
-
     base_nodes = cl0.nodes
-    n_cond_masks = 1 << len(conds)
+    initial = {ev._input(n)[1] for n in base_nodes}
+    # Consistency-specific runs may start from additional named spaces.
+    initial.update(frozenset(cid for cid, status in established_conditions(content, sid).items()
+                             if status == "lean") for sid in content.spaces)
+    masks = _condition_table(conds, initial, [(o.arity, ev._cond_rules(o.id)) for o in ops])
+    n_cond_masks = len(masks)
+    code = _condition_codes(masks)
+
+    def result_code(state):
+        return code[frozenset(cid for cid in conds if (state >> bits.cond[cid]) & 1)]
+
     programs = []
     op_meta = []
     max_lw = 0
     max_cw = 0
+    prefix_pack_cache: dict[int, tuple] = {}
     for o in ops:
         rules = ev._cond_rules(o.id)
         if rules is None:
             continue
         prog_ids = []
-        if o.arity == 1:
-            for m0 in range(4):
-                cs0 = mask_to_fset(m0 & (n_cond_masks - 1))
-                res_c = frozenset(cid for cid, r in rules if r == "always" or cid in cs0)
-                prog = ev._program(o.id, (res_c, cs0))
-                assert prog is not None
-                prog_ids.append(len(programs))
-                programs.append((o.id, 1, fset_to_mask(res_c), prog))
-        else:
-            for m0 in range(4):
-                cs0 = mask_to_fset(m0 & (n_cond_masks - 1))
-                for m1 in range(4):
-                    cs1 = mask_to_fset(m1 & (n_cond_masks - 1))
-                    res_c = frozenset(
-                        cid for cid, r in rules
-                        if r == "always" or (
-                            (cid in cs0 and cid in cs1) if r == "all" else (cid in cs0 or cid in cs1)
+        # Input conditions affect the result mask or enable transfer/implication clauses.
+        # Reuse the program whenever the result mask and enabled clause sets match.
+        seen = {}
+        imp_conds = ev._implication_conds
+        compact_pack_cache: dict[int, tuple] = {}
+        for args in itertools.product(masks, repeat=o.arity):
+            result = _result_conditions(rules, args)
+            cond_tuple = (result, *args)
+            own = (result & imp_conds) if ev._implications_own else cond_tuple
+            act_mask = ev._active_transfer_mask(o.id, cond_tuple)
+            dedup_key = (code[result], own, act_mask)
+            if dedup_key not in seen:
+                delta = ev._program_compact_delta(o.id, cond_tuple)
+                if delta is not None and delta[0] <= 0xFFFF:
+                    cid_obj = id(delta)
+                    packed = compact_pack_cache.get(cid_obj)
+                    if packed is None:
+                        import array
+                        n_lits_c, pref, e_units, e_bins, e_lstarts, e_llits = delta
+                        # Reuse packed bytes for the shared implication prefix across programs.
+                        pref_id = id(pref)
+                        pp = prefix_pack_cache.get(pref_id)
+                        if pp is None:
+                            _, _, _, pu, pb, pls, pll = pref
+                            pu_a = array.array("H", pu)
+                            pb_a = array.array("H", itertools.chain.from_iterable(pb))
+                            pls_a = array.array("I", pls)
+                            pll_a = array.array("H", pll)
+                            if sys.byteorder != "little":
+                                pu_a.byteswap(); pb_a.byteswap(); pls_a.byteswap(); pll_a.byteswap()
+                            pp = prefix_pack_cache[pref_id] = (
+                                len(pu), len(pb), len(pls) - 1, len(pll),
+                                pu_a.tobytes(), pb_a.tobytes(), pls_a.tobytes(), pll_a.tobytes(),
+                            )
+                        nu_p, nb_p, nlong_p, nll_p, pu_b, pb_b, pls_b, pll_b = pp
+                        if e_units:
+                            u_tail = array.array("H", e_units)
+                            if sys.byteorder != "little":
+                                u_tail.byteswap()
+                            u_bytes = pu_b + u_tail.tobytes()
+                        else:
+                            u_bytes = pu_b
+                        if e_bins:
+                            b_tail = array.array("H", itertools.chain.from_iterable(e_bins))
+                            if sys.byteorder != "little":
+                                b_tail.byteswap()
+                            b_bytes = pb_b + b_tail.tobytes()
+                        else:
+                            b_bytes = pb_b
+                        if len(e_lstarts) > 1:
+                            ls_tail = array.array("I", (nll_p + x for x in e_lstarts[1:]))
+                            ll_tail = array.array("H", e_llits)
+                            if sys.byteorder != "little":
+                                ls_tail.byteswap(); ll_tail.byteswap()
+                            ls_bytes = pls_b + ls_tail.tobytes()
+                            ll_bytes = pll_b + ll_tail.tobytes()
+                        else:
+                            ls_bytes = pls_b
+                            ll_bytes = pll_b
+                        packed = compact_pack_cache[cid_obj] = (
+                            n_lits_c, nlong_p + (len(e_lstarts) - 1),
+                            nu_p + len(e_units), nb_p + len(e_bins), nll_p + len(e_llits),
+                            u_bytes, b_bytes, ls_bytes, ll_bytes,
                         )
-                    )
-                    prog = ev._program(o.id, (res_c, cs0, cs1))
+                    seen[dedup_key] = len(programs)
+                    programs.append((o.id, o.arity, code[result], "compact", packed))
+                else:
+                    prog = ev._program(o.id, cond_tuple)
                     assert prog is not None
-                    prog_ids.append(len(programs))
-                    programs.append((o.id, 2, fset_to_mask(res_c), prog))
+                    seen[dedup_key] = len(programs)
+                    programs.append((o.id, o.arity, code[result], False, prog))
+            prog_ids.append(seen[dedup_key])
         op_meta.append({"id": o.id, "arity": o.arity, "prog_ids": prog_ids})
 
     bin_path = out_dir / "closure_data.bin"
     with bin_path.open("wb") as f:
         f.write(struct.pack("<6I", n_props, len(conds), len(base_nodes), len(op_meta), len(programs), nw))
+        state_mask = (1 << (64 * nw)) - 1
         for n in base_nodes:
             state, cs = ev._input(n)
-            words = int_to_u64s(state, nw)
-            f.write(struct.pack(f"<{nw}QI", *words, fset_to_mask(cs)))
+            f.write((state & state_mask).to_bytes(8 * nw, "little") + struct.pack("<I", code[cs]))
+        if len(conds) > 4:
+            f.write(struct.pack("<I", n_cond_masks))
+            for cs in masks:
+                f.write(struct.pack("<Q", sum(1 << i for i, cid in enumerate(conds) if cid in cs)))
         for om in op_meta:
-            pids = om["prog_ids"] + [0] * (16 - len(om["prog_ids"]))
-            f.write(struct.pack("<I16I", om["arity"], *pids))
-        for _op_id, arity, res_cm, prog in programs:
-            (
-                unit_closed, unit_sat, unit_wake,
-                bin_closure, sat_closure, wake_closure,
-                long_clauses, _positives, _pos_shifted, _cond_mask, _arg_cache,
-            ) = prog
-            n_lits = (1 + arity) * w
-            n_long = len(long_clauses)
-            n_lit_words = (n_lits + 63) // 64
-            n_clause_words = max(1, (n_long + 63) // 64)
-            max_lw = max(max_lw, n_lit_words)
-            max_cw = max(max_cw, n_clause_words)
-            f.write(struct.pack("<6I", arity, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
-            f.write(struct.pack(f"<{n_lit_words}Q", *int_to_u64s(unit_closed, n_lit_words)))
-            f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(unit_sat, n_clause_words)))
-            f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(unit_wake, n_clause_words)))
-            for x in bin_closure:
-                f.write(struct.pack(f"<{n_lit_words}Q", *int_to_u64s(x, n_lit_words)))
-            for x in sat_closure:
-                f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(x, n_clause_words)))
-            for x in wake_closure:
-                f.write(struct.pack(f"<{n_clause_words}Q", *int_to_u64s(x, n_clause_words)))
-            for x in long_clauses:
-                f.write(struct.pack(f"<{n_lit_words}Q", *int_to_u64s(x, n_lit_words)))
+            pids = om["prog_ids"] + [0] * (n_cond_masks ** 2 - len(om["prog_ids"]))
+            f.write(struct.pack(f"<I{n_cond_masks ** 2}I", om["arity"], *pids))
+        long_bytes_cache: dict[tuple[int, int], bytes] = {}
+        for _op_id, arity, res_cm, is_raw, prog in programs:
+            if is_raw == "compact":
+                n_lits, n_long, n_unit, n_bin, n_ll, u_b, b_b, ls_b, ll_b = prog
+                n_lit_words = (n_lits + 63) // 64
+                n_clause_words = max(1, (n_long + 63) // 64)
+                max_lw = max(max_lw, n_lit_words)
+                max_cw = max(max_cw, n_clause_words)
+                f.write(struct.pack("<6I", arity | 0x80000000, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
+                f.write(struct.pack("<3I", n_unit, n_bin, n_ll))
+                f.write(u_b)
+                f.write(b_b)
+                f.write(ls_b)
+                f.write(ll_b)
+            elif is_raw:
+                n_lits, long_clauses, (lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b) = prog
+                is_prepacked_long = (
+                    type(long_clauses) is tuple
+                    and len(long_clauses) == 2
+                    and type(long_clauses[0]) is int
+                    and type(long_clauses[1]) is bytes
+                )
+                n_long = long_clauses[0] if is_prepacked_long else len(long_clauses)
+                n_lit_words = (n_lits + 63) // 64
+                n_clause_words = max(1, (n_long + 63) // 64)
+                max_lw = max(max_lw, n_lit_words)
+                max_cw = max(max_cw, n_clause_words)
+                f.write(struct.pack("<6I", arity, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
+                lit_bytes = 8 * n_lit_words
+                clause_bytes = 8 * n_clause_words
+                assert lit_b == lit_bytes
+                f.write(uc_b)
+                if cl_b == clause_bytes:
+                    f.write(us_b)
+                    f.write(uw_b)
+                    f.write(bc_b)
+                    f.write(sc_b)
+                    f.write(wc_b)
+                else:
+                    zero_cl = bytes(clause_bytes)
+                    f.write(zero_cl)
+                    f.write(zero_cl)
+                    f.write(bc_b)
+                    f.write(bytes(clause_bytes * n_lits))
+                    f.write(bytes(clause_bytes * n_lits))
+                if is_prepacked_long:
+                    f.write(long_clauses[1])
+                else:
+                    lb_key = (id(long_clauses), lit_bytes)
+                    lb = long_bytes_cache.get(lb_key)
+                    if lb is None:
+                        lb = long_bytes_cache[lb_key] = b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses])
+                    f.write(lb)
+            else:
+                (
+                    unit_closed, unit_sat, unit_wake,
+                    bin_closure, sat_closure, wake_closure,
+                    long_clauses, _positives, _pos_shifted, _cond_mask, _arg_cache,
+                ) = prog
+                n_lits = (1 + arity) * w
+                n_long = len(long_clauses)
+                n_lit_words = (n_lits + 63) // 64
+                n_clause_words = max(1, (n_long + 63) // 64)
+                max_lw = max(max_lw, n_lit_words)
+                max_cw = max(max_cw, n_clause_words)
+                f.write(struct.pack("<6I", arity, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
+                # Each bitset is written as little-endian 64-bit words, which is its little-endian
+                # byte string: one conversion a bitset, not one a word. (``to_bytes`` raises on a
+                # value that does not fit, where the engine's layout would be violated anyway.)
+                lit_bytes = 8 * n_lit_words
+                clause_bytes = 8 * n_clause_words
+                f.write(unit_closed.to_bytes(lit_bytes, "little"))
+                f.write(unit_sat.to_bytes(clause_bytes, "little"))
+                f.write(unit_wake.to_bytes(clause_bytes, "little"))
+                f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in bin_closure]))
+                f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in sat_closure]))
+                f.write(b"".join([x.to_bytes(clause_bytes, "little") for x in wake_closure]))
+                f.write(b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses]))
 
+    # Test each condition mask that occurs, including rare side conditions
+    # whose carriers need not occur among the first few named spaces.
+    sample_indices = {}
+    for i, node in enumerate(base_nodes):
+        sample_indices.setdefault(ev._input(node)[1], i)
     samples = []
     for op_i, om in enumerate(op_meta):
         op_id = om["id"]
         if om["arity"] == 1:
-            for a_i in range(min(5, len(base_nodes))):
+            for a_i in sorted(set(range(min(5, len(base_nodes)))) | set(sample_indices.values())):
                 res = ev.apply(op_id, (base_nodes[a_i],))
                 if res is not None:
                     state = res & ((1 << w) - 1)
-                    cm = sum((1 << ci) for ci, cid in enumerate(conds) if (res >> bits.cond[cid]) & 1)
+                    cm = result_code(res)
                     samples.append({"op": op_i, "args": [a_i], "words": int_to_u64s(state, nw), "cm": cm})
                 else:
                     samples.append({"op": op_i, "args": [a_i], "none": True})
         else:
-            lim = min(3, len(base_nodes))
-            for a_i in range(lim):
-                for b_i in range(lim):
+            indices = sorted(set(range(min(3, len(base_nodes)))) | set(sample_indices.values()))
+            for a_i in indices:
+                for b_i in indices:
                     res = ev.apply(op_id, (base_nodes[a_i], base_nodes[b_i]))
                     if res is not None:
                         state = res & ((1 << w) - 1)
-                        cm = sum((1 << ci) for ci, cid in enumerate(conds) if (res >> bits.cond[cid]) & 1)
+                        cm = result_code(res)
                         samples.append({"op": op_i, "args": [a_i, b_i], "words": int_to_u64s(state, nw), "cm": cm})
                     else:
                         samples.append({"op": op_i, "args": [a_i, b_i], "none": True})
@@ -296,6 +453,7 @@ def export_closure_data(content: Content, out_dir: Path) -> tuple[Path, Path]:
         "max_cw": max_cw,
         "props": props,
         "conds": conds,
+        "condition_sets": [sorted(cs) for cs in masks],
         "ops": [om["id"] for om in op_meta],
         "base_spaces": [n.text for n in base_nodes],
         "samples": samples,
@@ -441,7 +599,7 @@ def run_closure(work_dir: Path, threads: int = 12, content: Content | None = Non
         off += rec_sz
         ws = list(vals[:nw])
         cm = vals[nw]
-        ws[nw - 1] = (ws[nw - 1] & last_mask) | ((cm & 3) << 60)
+        ws[nw - 1] = (ws[nw - 1] & last_mask) | ((cm & 15) << 60)
         d0_buf.extend(struct.pack(f"<{nw}Q", *ws))
     (work_dir / "d0_states.bin").write_bytes(d0_buf)
 
@@ -787,7 +945,12 @@ def run_cluster(
                 if pid in prop_idx and row.derivations[pid].status == "lean":
                     i = prop_idx[pid]
                     bits |= 1 << (2 * i if val else 2 * i + 1)
-            cm = 3 if sid not in ("empty-space", "one-point-space") else (1 if sid == "one-point-space" else 0)
+            conditions = established_conditions(content, sid)
+            if "condition_sets" in meta:
+                cm = meta["condition_sets"].index(
+                    [cid for cid in meta["conds"] if conditions.get(cid) == "lean"])
+            else:
+                cm = sum(1 << i for i, cid in enumerate(meta["conds"]) if conditions.get(cid) == "lean")
             ws = int_to_u64s(bits, nw)
             ws[nw - 1] = (ws[nw - 1] & last_mask) | (cm << 60)
             buf.extend(struct.pack(f"<{nw}Q", *ws))
@@ -1112,26 +1275,13 @@ def run_admit(
     def sat_implies(assump_lits: list[tuple[str, bool]], target_lit: tuple[str, bool]) -> bool:
         return ref.refute(assump_lits + [(target_lit[0], not target_lit[1])]) is not None
 
-    small_existing = [eq[0] for eq in idx.existing_queries if not eq[1] and len(eq[0]) <= 5]
-
-    def is_covered(lits: list[tuple[str, bool]]) -> bool:
-        if idx.query_already_covered(lits):
-            return True
-        q1 = tuple(sorted(set(lits)))
-        for q2 in small_existing:
-            if all(ref.refute((*q1, (p, not v))) is not None for p, v in q2) and all(
-                ref.refute((*q2, (p, not v))) is not None for p, v in q1
-            ):
-                return True
-        return False
-
     seen_norm: set[tuple[tuple[tuple[str, bool], ...], tuple[str, ...]]] = set()
     admitted_items: list[dict] = []
     skipped_existing = skipped_post_norm_dup = normalized_nt = normalized_ne = 0
 
     for cand in raw_cands:
         lits = [(n[1:], False) if n.startswith("~") else (n, True) for n in cand["rep_names"]]
-        if is_covered(lits):
+        if idx.query_already_covered(lits, ref) is not None:
             skipped_existing += 1
             continue
         norm_lits, conds = normalize_nontrivial(lits, sat_implies)
@@ -1150,6 +1300,7 @@ def run_admit(
             "conds": sorted(conds),
         })
 
+    ref.close()
     stats = {
         "raw": len(raw_cands),
         "skipped_existing": skipped_existing,
@@ -1189,6 +1340,11 @@ def run_admit(
     shard_size = math.ceil(len(admitted_items) / max(1, shards))
     new_cat_entries: list[dict] = []
     shard_modules: list[str] = []
+    # Shards are ordinary source once admitted. Always allocate fresh names.
+    shard_pattern = re.compile(re.escape(shard_prefix) + r"(\d+)")
+    existing_numbers = (int(m[1]) for p in SHARD_DIR.glob("*.lean") if (m := shard_pattern.fullmatch(p.stem)))
+    next_shard = 1 + max(existing_numbers, default=0)
+    new_sources: dict[Path, str] = {}
     next_id_num = max_id_num + 1
     next_rank = max_rank + 1
 
@@ -1196,7 +1352,7 @@ def run_admit(
         chunk = admitted_items[s_idx * shard_size : (s_idx + 1) * shard_size]
         if not chunk:
             continue
-        shard_num = s_idx + 1
+        shard_num = next_shard + s_idx
         mod_short = f"{shard_prefix}{shard_num:02d}"
         mod_full = f"{FRONTIER_NAMESPACE}.{mod_short}"
         shard_modules.append(mod_full)
@@ -1334,13 +1490,16 @@ def run_admit(
             next_rank += 1
 
         prefix += "end TopologyByExample.OpenProblems.FrontierMined\n"
-        shard_path.write_text(prefix, encoding="utf-8")
-        print(f"Wrote {shard_rel} ({len(chunk)} defs)", flush=True)
+        new_sources[shard_path] = prefix
 
     root_text = OPEN_PROBLEMS_ROOT.read_text(encoding="utf-8")
     anchor = "public import TopologyByExample.OpenProblems.FrontierMined.Admissions"
     if anchor not in root_text:
         raise RuntimeError(f"Could not find {anchor!r} in {OPEN_PROBLEMS_ROOT}")
+    for path, source in new_sources.items():
+        with path.open("x", encoding="utf-8") as stream:
+            stream.write(source)
+        print(f"Wrote {path.relative_to(REPO_ROOT)}", flush=True)
     new_root_imports = [f"public import {m}" for m in shard_modules if f"public import {m}" not in root_text]
     if new_root_imports:
         root_text = root_text.replace(anchor, anchor + "\n" + "\n".join(new_root_imports), 1)

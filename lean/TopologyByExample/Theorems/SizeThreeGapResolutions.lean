@@ -5,23 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.MetricSpace.Polish
-public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.CWStar
-public import TopologyByExample.Spaces.CountableMetricHedgehog
-public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.ArcPathTools
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.NagataSmirnov
-public import TopologyByExample.Theorems.PolishSpacesExamples
+public import TopologyByExample.Spaces.SparseTwin024
+public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.SizeTwoGapResolutions
-public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Resolutions of elementary size-3 main-68 frontier gaps
@@ -51,36 +40,38 @@ universe u v
 
 /-! ### 1. Anticompact + (locally) arc connected -/
 
-/-- An anticompact arc-connected space has at most one point, since any injective path from
-`[0, 1]` has an infinite compact range. -/
-theorem subsingleton_of_anticompact_arcConnected {X : Type u} [TopologicalSpace X]
-    [AnticompactSpace X] [ArcConnectedSpace X] : Subsingleton X := by
+/-- An anticompact injectively path connected space has at most one point, since any injective path
+from `[0, 1]` has an infinite compact range. -/
+theorem subsingleton_of_anticompact_injectivelyPathConnected {X : Type u} [TopologicalSpace X]
+    [AnticompactSpace X] [InjectivelyPathConnectedSpace X] : Subsingleton X := by
   refine ⟨fun x y ↦ ?_⟩
   by_contra hxy
-  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hxy
+  obtain ⟨p, hp⟩ := InjectivelyPathConnectedSpace.exists_injective_path x y hxy
   have hcomp : IsCompact (range p) := isCompact_range p.continuous
   have hfin : (range p).Finite := AnticompactSpace.finite_of_isCompact (range p) hcomp
   have hinf : (range p).Infinite := infinite_range_of_injective hp
   exact hinf hfin
 
-/-- Every anticompact arc-connected space is discrete (in fact, a subsingleton). -/
-theorem discreteTopology_of_anticompact_arcConnected {X : Type u} [TopologicalSpace X]
-    [AnticompactSpace X] [ArcConnectedSpace X] : DiscreteTopology X := by
-  have : Subsingleton X := subsingleton_of_anticompact_arcConnected
+/-- Every anticompact injectively path connected space is discrete (in fact, a subsingleton). -/
+theorem discreteTopology_of_anticompact_injectivelyPathConnected {X : Type u} [TopologicalSpace X]
+    [AnticompactSpace X] [InjectivelyPathConnectedSpace X] : DiscreteTopology X := by
+  have : Subsingleton X := subsingleton_of_anticompact_injectivelyPathConnected
   infer_instance
 
-/-- Every anticompact locally arc-connected space is discrete. -/
-theorem discreteTopology_of_anticompact_locallyArcConnected {X : Type u} [TopologicalSpace X]
-    [AnticompactSpace X] [LocallyArcConnectedSpace X] : DiscreteTopology X := by
+/-- Every anticompact locally injectively path connected space is discrete. -/
+theorem discreteTopology_of_anticompact_locallyInjectivelyPathConnected {X : Type u}
+    [TopologicalSpace X]
+    [AnticompactSpace X] [LocallyInjectivelyPathConnectedSpace X] : DiscreteTopology X := by
   rw [discreteTopology_iff_isOpen_singleton]
   intro x
-  obtain ⟨V, hVo, hxV, _, hVarc⟩ := LocallyArcConnectedSpace.exists_open x univ isOpen_univ trivial
-  have : ArcConnectedSpace V := hVarc
+  obtain ⟨V, hVo, hxV, _, hVarc⟩
+      := LocallyInjectivelyPathConnectedSpace.exists_open x univ isOpen_univ trivial
+  have : InjectivelyPathConnectedSpace V := hVarc
   have : AnticompactSpace V := ⟨fun K hK ↦ by
     have hK' : IsCompact (((↑) : V → X) '' K) := hK.image continuous_subtypeVal
     have hfin := AnticompactSpace.finite_of_isCompact _ hK'
     exact hfin.of_finite_image Subtype.val_injective.injOn⟩
-  have : Subsingleton V := subsingleton_of_anticompact_arcConnected (X := V)
+  have : Subsingleton V := subsingleton_of_anticompact_injectivelyPathConnected (X := V)
   have hVeq : V = {x} := by
     ext y
     constructor
@@ -154,7 +145,7 @@ theorem metacompactSpace_of_sigmaCompact_kc {X : Type u} [TopologicalSpace X]
   let V : Set (Set X) := ⋃ n : ℕ, (fun u : Set X ↦ u \ P n) '' (F n : Set (Set X))
   refine ⟨V, ?_, ?_, ?_, ?_⟩
   · rintro v hv
-    obtain ⟨n, u, huF, rfl⟩ := by simpa [V] using hv
+    obtain ⟨n, u, huF, rfl⟩ := by simpa only [mem_iUnion, mem_image, SetLike.mem_coe, V] using hv
     exact (hUo u (hFU n u huF)).sdiff (hPcl n)
   · ext x
     simp only [mem_sUnion, mem_univ, iff_true]
@@ -171,7 +162,7 @@ theorem metacompactSpace_of_sigmaCompact_kc {X : Type u} [TopologicalSpace X]
     have hsub : {v : V | x ∈ (v : Set X)} ⊆
         Subtype.val ⁻¹' (⋃ n ≤ m, (fun u : Set X ↦ u \ P n) '' (F n : Set (Set X))) := by
       rintro ⟨v, hv⟩ hxv
-      obtain ⟨n, u, huF, rfl⟩ := by simpa [V] using hv
+      obtain ⟨n, u, huF, rfl⟩ := by simpa only [mem_iUnion, mem_image, SetLike.mem_coe, V] using hv
       have hnm : n ≤ m := by
         by_contra hlt
         have hmlt : m < n := Nat.lt_of_not_ge hlt
@@ -181,7 +172,7 @@ theorem metacompactSpace_of_sigmaCompact_kc {X : Type u} [TopologicalSpace X]
       (finite_le_nat m).biUnion fun n _ ↦ (F n).finite_toSet.image _
     exact (hfin_rhs.preimage Subtype.val_injective.injOn).subset hsub
   · rintro v hv
-    obtain ⟨n, u, huF, rfl⟩ := by simpa [V] using hv
+    obtain ⟨n, u, huF, rfl⟩ := by simpa only [mem_iUnion, mem_image, SetLike.mem_coe, V] using hv
     exact ⟨u, hFU n u huF, sdiff_subset⟩
 
 /-! ### 5. Regular + σ-locally finite base ⇒ paracompact -/
@@ -577,13 +568,14 @@ abbrev L1SuperContinuum : Type := lp (fun _ : SizeTwoGapResolutions.SuperContinu
 theorem l1SuperContinuum_completelyMetrizable :
     IsCompletelyMetrizableSpace L1SuperContinuum := inferInstance
 
-/-- `L1SuperContinuum` is arc connected (every normed real vector space is). -/
-theorem l1SuperContinuum_arcConnected : ArcConnectedSpace L1SuperContinuum := by
+/-- `L1SuperContinuum` is injectively path connected (every normed real vector space is). -/
+theorem l1SuperContinuum_injectivelyPathConnected : InjectivelyPathConnectedSpace L1SuperContinuum
+    := by
   refine ⟨fun x y hxy ↦ ?_⟩
   refine ⟨⟨⟨fun t ↦ (1 - (t : ℝ)) • x + (t : ℝ) • y, ?_⟩, ?_, ?_⟩, ?_⟩
   · fun_prop
-  · simp
-  · simp
+  · simp only [Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero]
+  · simp only [Icc.coe_one, sub_self, zero_smul, one_smul, zero_add]
   · intro s t hst
     apply Subtype.ext
     have hdiff : ((t : ℝ) - (s : ℝ)) • (y - x) = 0 := by
@@ -596,9 +588,10 @@ theorem l1SuperContinuum_arcConnected : ArcConnectedSpace L1SuperContinuum := by
     · linarith
     · exact (hxy (sub_eq_zero.mp hyx).symm).elim
 
-/-- `L1SuperContinuum` is locally arc connected (every normed real vector space is). -/
-theorem l1SuperContinuum_locallyArcConnected : LocallyArcConnectedSpace L1SuperContinuum :=
-  locallyArcConnectedSpace_of_normedSpace
+/-- `L1SuperContinuum` is locally injectively path connected (every normed real vector space is). -/
+theorem l1SuperContinuum_locallyInjectivelyPathConnected : LocallyInjectivelyPathConnectedSpace
+    L1SuperContinuum :=
+  locallyInjectivelyPathConnectedSpace_of_normedSpace
 
 /-- `L1SuperContinuum` has cardinality strictly greater than `2^𝔠`, via the basis vectors
 `lp.single 1 i 1`. -/
@@ -610,7 +603,8 @@ theorem l1SuperContinuum_not_cardinalityAtMostTwoToC :
     intro i j hij
     by_contra hne
     have h1 := congrArg (fun f : L1SuperContinuum ↦ f i) hij
-    simp [lp.single_apply, hne] at h1
+    simp only [lp.single_apply, Pi.single_eq_same, ne_eq, hne, not_false_eq_true,
+        Pi.single_eq_of_ne, one_ne_zero] at h1
   have hle' : Cardinal.mk SizeTwoGapResolutions.SuperContinuum ≤ 2 ^ continuum :=
     le_trans (Cardinal.mk_le_of_injective hinj) hle
   exact SizeTwoGapResolutions.superContinuum_not_cardinalityAtMostTwoToContinuum hle'
@@ -624,7 +618,7 @@ theorem countable_of_ch_cardinalityLessThanContinuum
     (h : Cardinal.mk X < Cardinal.continuum.{u}) : Countable X := by
   have hCHu : Cardinal.continuum.{u} = Cardinal.aleph.{u} 1 := by
     have := congrArg Cardinal.lift.{u, 0} hCH
-    simpa [Cardinal.lift_continuum, Cardinal.lift_aleph] using this
+    simpa only [lift_continuum, lift_aleph, Ordinal.lift_one] using this
   rw [hCHu, ← Cardinal.succ_aleph0] at h
   exact Cardinal.mk_le_aleph0_iff.mp (Order.lt_succ_iff.mp h)
 

@@ -6,9 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.BiconnectedGroups.Recursion
-import Mathlib.LinearAlgebra.Countable
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Tactic.Linarith
 
 /-!
 # Prescribing the trace of a rational span on a parabola

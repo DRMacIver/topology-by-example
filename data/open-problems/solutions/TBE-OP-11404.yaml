@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11404
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SignMultiplication.op11404"
+points: 10
+notes: >-
+  Use the cofinite extension of the antipodal sign quotient. A priority ordering with a
+  distinguished lowest point gives a continuous multiplication with strict unit. The
+  original path component supplies torsion.

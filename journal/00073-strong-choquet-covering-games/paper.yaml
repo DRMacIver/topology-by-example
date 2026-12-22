@@ -1,0 +1,116 @@
+id: TBE-J-00073
+slug: strong-choquet-covering-games
+title: "Strong Choquet Spaces, Scattering, and the Menger and Rothberger Games"
+short_title: "Strong Choquet spaces and covering games"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Selection Principles & Games"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+open_problems: []
+spaces:
+  - cofinite-reals
+  - cocountable-reals
+lean_declarations:
+  - TopologyByExample.choquet_menger_iff
+  - TopologyByExample.choquet_strategicallyMenger_iff
+  - TopologyByExample.choquet_rothberger_iff_of_regular
+  - TopologyByExample.choquet_strategicallyRothberger_iff_of_regular
+  - TopologyByExample.choquet_rothberger_iff
+  - TopologyByExample.choquet_strategicallyRothberger_iff
+  - TopologyByExample.CoverGames.Wins.selection
+  - TopologyByExample.CoverGames.Wins.finite
+  - TopologyByExample.CoverGames.menger_lindelof
+  - TopologyByExample.CoverGames.adaptive_selection
+  - TopologyByExample.SatE.exists_relative_dense_of_choquet
+  - TopologyByExample.paracompactSpace_of_regularSpace_of_lindelofSpace
+  - TopologyByExample.SatE.isCompact_of_finite_dense_of_paracompact
+  - TopologyByExample.StronglyChoquetSpace.cScattered_of_menger
+  - TopologyByExample.scatteredSpace_iff_exists_isolated
+  - TopologyByExample.ScatteredBy.exists_piece
+  - TopologyByExample.scatteredBy_inseparable_iff
+  - TopologyByExample.scattered_separationQuotient_iff
+  - TopologyByExample.StronglyChoquetSpace.scattered_quotient_of_rothberger
+  - TopologyByExample.StronglyChoquetSpace.scattered_of_rothberger
+  - TopologyByExample.scatteredBy_iff_rank
+  - TopologyByExample.StronglyChoquetSpace.tactic
+  - TopologyByExample.StronglyChoquetSpace.of_countablyCompact_pieces
+  - TopologyByExample.CScattered.stronglyChoquet
+  - TopologyByExample.StronglyChoquetSpace.of_scattered_quotient
+  - TopologyByExample.metacompactSpace_of_paracompactSpace
+  - TopologyByExample.countablyMetacompactSpace_of_metacompactSpace
+  - TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
+  - TopologyByExample.closed_piece_induction
+  - TopologyByExample.CoverGames.strategic_of_relative_selections
+  - TopologyByExample.CScattered.strategicallyMenger
+  - TopologyByExample.CoverGames.strategicallyRothberger_of_scattered_quotient
+  - TopologyByExample.CoverGames.strategicallyRothberger_of_scattered
+  - TopologyByExample.CoverGames.strategicallyRothberger_of_choquet
+  - TopologyByExample.CofiniteTopology.choquet_games
+  - TopologyByExample.CocountableTopology.choquet_games
+  - TopologyByExample.StronglyChoquetSpace.small_complements
+  - TopologyByExample.StronglyChoquetSpace.cocountable
+  - TopologyByExample.CocountableTopology.anticompactSpace
+  - TopologyByExample.CoverGames.cofinite_space
+  - TopologyByExample.CoverGames.cocountable
+  - TopologyByExample.ScatteredBy.countable_cover
+  - TopologyByExample.CScattered.alster
+  - TopologyByExample.StronglyChoquetSpace.alster_of_menger
+  - TopologyByExample.CScattered.sigmaCompact
+  - TopologyByExample.ScatteredSpace.countable_of_gdelta_points
+summary: >-
+  Characterises regular strongly Choquet Menger spaces as Lindelöf $C$-scattered
+  spaces, and regular Hausdorff (more generally, countably metacompact $R_1$)
+  strongly Choquet Rothberger spaces via scatteredness of the Kolmogorov quotient,
+  showing in every case that the selection principle is equivalent to a winning
+  strategy for the second player in the corresponding covering game.
+abstract: >-
+  We characterise the interaction between the strong Choquet game and the Menger
+  and Rothberger covering properties. A regular space is strongly Choquet and
+  Menger if and only if it is Lindelöf and $C$-scattered—meaning that every
+  nonempty closed subset has a nonempty relatively open subset with compact
+  closure—and if and only if it is strongly Choquet and the second player has a
+  winning strategy in the Menger game. For regular Hausdorff spaces, replacing
+  Menger by Rothberger replaces $C$-scatteredness by scatteredness; more
+  generally, in any countably metacompact $R_1$ space, being strongly Choquet and
+  Rothberger is equivalent to being Lindelöf with a scattered Kolmogorov quotient
+  and to being strongly Choquet with a winning Rothberger strategy for the second
+  player. The forward implications combine an adaptive selection lemma with plays
+  of the strong Choquet game whose marked points are confined to an arbitrary
+  nonempty subset. The converses use an ordinal rank characterisation of
+  scatteredness by an arbitrary family of subsets to build strong Choquet
+  strategies, together with a closed-set induction principle on Lindelöf
+  countably metacompact spaces that produces winning covering strategies as well
+  as a separation-free countable subcover theorem for families of $G_\delta$ sets.
+  The cofinite and cocountable topologies on an uncountable set show that $T_1$
+  cannot replace $R_1$ or regularity.
+novelty_note: >-
+  The classical game characterisations of the Menger and Rothberger properties
+  via the absence of a winning strategy for the first player are due to Hurewicz
+  (1926) and Pawlikowski (1994), with lattice-theoretic treatments studied by
+  Mezabarba (2021). Related interactions between covering principles and
+  Banach–Mazur or Choquet games have been investigated by Scheepers (2007) and
+  Yengulalp (2016), and for regular Hausdorff spaces the Alster property
+  consequence of a winning Menger strategy for the second player follows from
+  Aurichi and Dias (2013). This paper presents a self-contained framework via
+  adaptive selections, ordinal ranks, and closed-set induction, establishing the
+  characterisations for regular strongly Choquet Menger spaces and countably
+  metacompact $R_1$ strongly Choquet Rothberger spaces together with the
+  separation-free $G_\delta$ subcover theorem. No priority claim is made beyond
+  the checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00073-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00073-v1.0.0.pdf

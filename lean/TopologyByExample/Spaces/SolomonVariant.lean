@@ -5,9 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.SolomonVariantLevels
-public import TopologyByExample.Theorems.CountablyMetacompactProducts
-import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Theorems.TinyBundle027
+public import TopologyByExample.Theorems.TinyBundle042
+import TopologyByExample.Operators.OnePoint
+import TopologyByExample.Spaces.SolomonScattered
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A countably metacompact variant of Solomon's space

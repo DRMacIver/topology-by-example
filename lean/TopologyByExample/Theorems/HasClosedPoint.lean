@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.OpenExtension
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.PathlessConeTransfers
-import Mathlib.Order.Zorn
+public import TopologyByExample.Theorems.SparseTwin085
+public import TopologyByExample.Theorems.TinyBundle039
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Spaces with a closed point

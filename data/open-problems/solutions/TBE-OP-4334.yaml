@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4334
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BisequentialDiscreteCover.completeFibers
+points: 60
+notes: >-
+  As observed in Issue 46, projection from a discrete copy of the
+  target works for any space. This proves the stated question with
+  continuous surjections and gives no conclusion for more restrictive map classes.

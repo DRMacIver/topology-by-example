@@ -5,9 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FastEmbed
-public import TopologyByExample.Wip.FiniteT0FastPerm
-public import TopologyByExample.Wip.FiniteT0FullCode
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 
 /-!
 # Reducing the bundle attachment

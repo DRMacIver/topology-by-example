@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import TopologyByExample.Theorems.CountableDispersionSet
-public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Polish spaces

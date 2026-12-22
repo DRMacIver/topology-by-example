@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Theorems.DomainTheoryProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Coherence of retracts

@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.MADPsiSpace
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A first-countable Tychonoff space with no embedding into a Fréchet-Urysohn group

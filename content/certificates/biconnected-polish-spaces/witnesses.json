@@ -1,11 +1,53 @@
 {
   "format": "topology-by-example.sparse-witnesses.v1",
-  "module_prefix": "TopologyByExample.Slices.BiconnectedPolishSpaces",
-  "shared_theory_module": "TopologyByExample.Generated.StudyTheory",
   "witnesses": [
     {
-      "pattern": "111110000100",
-      "recipe": "complete-erdos-dispersion-space"
+      "recipe": "marker-tree-rsw-double",
+      "pattern": "100000001100"
+    },
+    {
+      "recipe": "marker-tree-rsw-rigid",
+      "pattern": "100001111100"
+    },
+    {
+      "recipe": "marker-tree-sum-double",
+      "pattern": "100110001100"
+    },
+    {
+      "recipe": "marker-tree-sum-rigid",
+      "pattern": "100111111100"
+    },
+    {
+      "recipe": "marker-tree-cut-double",
+      "pattern": "101110001100"
+    },
+    {
+      "recipe": "marker-tree-cut-rigid",
+      "pattern": "101111111100"
+    },
+    {
+      "recipe": "complete-erdos-dispersion-space",
+      "pattern": "111110000100"
+    },
+    {
+      "recipe": "marker-tree-nat-double",
+      "pattern": "111110001100"
+    },
+    {
+      "recipe": "marker-tree-nat-rigid",
+      "pattern": "111111111100"
+    },
+    {
+      "recipe": "marker-tree-rsw-triple",
+      "pattern": "100000000100"
+    },
+    {
+      "recipe": "marker-tree-cut-triple",
+      "pattern": "101110000100"
+    },
+    {
+      "recipe": "marker-tree-sum-triple",
+      "pattern": "100110000100"
     }
   ]
 }

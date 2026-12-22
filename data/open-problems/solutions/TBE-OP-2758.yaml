@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2758
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalSpikeRefinements.disproved
+points: 60
+notes: >-
+  Remove the zero function and cover by requiring a single nonzero coordinate. For
+  each of a sequence of summable heights take a Δ-system of finite neighbourhood
+  tests at spikes on the isolated successors. One can choose spikes at strictly
+  increasing indices, each missing all the other tests. Their continuous sum lies
+  in infinitely many distinct refinement members. This rules out hereditary
+  metacompactness and leaves intact the metacompactness of the full space.

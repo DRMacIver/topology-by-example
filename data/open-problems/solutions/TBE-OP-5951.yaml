@@ -1,0 +1,20 @@
+problem_id: TBE-OP-5951
+resolution: disproved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.BridgeTreeInversion.op5951
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/878
+notes: Inversion is discontinuous on the homeomorphism group of the ultrafilter bridge tree over the deleted
+  Tychonoff plank, and the proof works for every base space. A homeomorphism of the bridge fixing its
+  ports acts on the tree by relabelling the bridge at the root and carrying each subtree along. Endpoint-preserving
+  similarities of a Cantor cylinder near the leg over 3^-k/4 give a "hotel" homeomorphism of two rows
+  of the root bridge that keeps heights. A compact set meets the ordinary points of only finitely many
+  bridges and only finitely many rows near the legs close to 0, so for a suitable second row and large
+  k the relabelled hotel satisfies any finitely many compact-open conditions satisfied by the identity.
+  Its inverse still moves a point of a fixed compact set of first-level vertices out of the open union
+  of the subtrees above the first row. The proof uses no hypothesis beyond ZFC. Not checked by a human.
+  Not claimed as new.
+points: 20

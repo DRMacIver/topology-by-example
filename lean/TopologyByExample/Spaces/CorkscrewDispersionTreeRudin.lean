@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RudinPart04
-public import TopologyByExample.Theorems.NormalCountablyMetacompact
-public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.CorkscrewDispersionTree
+import TopologyByExample.Theorems.NormalCountablyMetacompact
 
 /-!
 # The Tychonoff corkscrew dispersion tree over Rudin's Dowker space
@@ -95,10 +93,11 @@ theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace CorkscrewDispersionT
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace
   exact CorkscrewDispersionTree.not_pathPreconnectedSpace
 
-/-- `CorkscrewDispersionTreeRudin` is not arc connected. -/
-theorem not_arcConnectedSpace : ¬ArcConnectedSpace CorkscrewDispersionTreeRudin := by
+/-- `CorkscrewDispersionTreeRudin` is not injectively path connected. -/
+theorem not_injectivelyPathConnectedSpace : ¬InjectivelyPathConnectedSpace
+    CorkscrewDispersionTreeRudin := by
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace
-  exact CorkscrewDispersionTree.not_arcConnectedSpace
+  exact CorkscrewDispersionTree.not_injectivelyPathConnectedSpace
 
 /-- `CorkscrewDispersionTreeRudin` is not locally connected. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace CorkscrewDispersionTreeRudin := by
@@ -111,11 +110,11 @@ theorem not_locallyPathConnectedSpace :
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace
   exact CorkscrewDispersionTree.not_locallyPathConnectedSpace
 
-/-- `CorkscrewDispersionTreeRudin` is not locally arc connected. -/
-theorem not_locallyArcConnectedSpace :
-    ¬LocallyArcConnectedSpace CorkscrewDispersionTreeRudin := by
+/-- `CorkscrewDispersionTreeRudin` is not locally injectively path connected. -/
+theorem not_locallyInjectivelyPathConnectedSpace :
+    ¬LocallyInjectivelyPathConnectedSpace CorkscrewDispersionTreeRudin := by
   have : TotallySeparatedSpace RudinDowker.Space := PSpace.totallySeparatedSpace
-  exact CorkscrewDispersionTree.not_locallyArcConnectedSpace
+  exact CorkscrewDispersionTree.not_locallyInjectivelyPathConnectedSpace
 
 /-- `CorkscrewDispersionTreeRudin` is biconnected. -/
 theorem biconnectedSpace : BiconnectedSpace CorkscrewDispersionTreeRudin := by

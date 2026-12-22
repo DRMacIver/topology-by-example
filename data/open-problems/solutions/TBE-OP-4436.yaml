@@ -1,0 +1,11 @@
+problem_id: TBE-OP-4436
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KappaStratifiableCozero.stronglyZeroDimensional
+points: 60
+notes: >-
+  The intersection condition in κ-stratifiability for κ uncountable makes every Gδ open. Each finite cozero cover is therefore already a clopen cover.

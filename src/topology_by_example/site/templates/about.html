@@ -4,10 +4,15 @@
 {% block main %}
 <h1>About this project</h1>
 <div class="prose">
-<p><strong>{{ site.config.title }}</strong> is a formalised, modernised and expanded successor to Lynn Arthur Steen and
-J. Arthur Seebach, Jr.’s <cite>Counterexamples in Topology</cite>. Its aim is a complete theory of topology over a
-chosen set of properties: for every true/false assignment to them, either an example space that realises it or a
-proof that none exists. It also builds on <a href="#pi-base-credit">π-Base</a>, as the next section explains.</p>
+<p><strong>{{ site.config.title }}</strong> is a formalised, modernised, and expanded successor to Lynn Arthur Steen and
+J. Arthur Seebach, Jr.’s <cite>Counterexamples in Topology</cite>. Its aim is to map which combinations of topological
+properties and cardinal invariants are possible, impossible, or still unresolved — surfacing genuinely new open problems
+alongside working through existing ones — and to give mathematicians better interactive tools (such as
+<a href="{{ root }}find.html">Find &amp; query</a> and the {% if site.monographs %}<a href="{{ root }}monographs/index.html">monographs</a>{% else %}monographs{% endif %}) for
+exploring the space of what is possible and finding new research directions. Standalone, human-readable mathematical
+papers for flagship results and open-problem resolutions are published in the
+{% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %}. The project also builds on <a href="#pi-base-credit">π-Base</a>, as
+the next section explains.</p>
 
 <h2 id="pi-base-credit">What this project owes π-Base</h2>
 {% set pb = site.pibase_counts %}
@@ -56,11 +61,11 @@ procedure takes a combination of their values and looks for a theorem that rules
 example built from a few basic examples{% set cg = site.combine_groups() %}{% for g in cg %}{% if loop.first %} as their {{ g.words.name }}{% if loop.length > 1 %} ({% endif %}{% else %}as their {{ g.words.name }} in {% for sid in g.studies %}{{ site.link("slice", sid, root) }}{% if not loop.last %}{{ " and " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %}{{ "; " if not loop.last else ")" }}{% endif %}{% endfor %}. Every build checks each answer: every refutation really violates its theorem, and every example really has exactly the stated combination of values. Some monographs are complete (up to explicit conditional results); others are published explicitly as partial classifications where open problems remain or work is still in progress, showing the verified examples, conditional results (with their extra assumptions stated) and remaining unresolved candidates separately. Leaving a candidate unresolved records only a gap in this catalogue, not an open problem in the literature.</p>
 {% set stbe = site.monograph_by_id.get("set-theory-by-example") %}
 {% set card_mono = site.monograph_by_id.get("04-cardinal-functions") %}
-<p><strong>Axioms beyond ZFC and machine-checked forcing.</strong> Everything is proved in ZFC, the usual foundation, unless it says otherwise. A
+<p id="forcing-scope"><strong>Axioms beyond ZFC and machine-checked forcing.</strong> Everything is proved in ZFC, the usual foundation, unless it says otherwise. A
 result that needs more, such as the continuum hypothesis, ⋄<sub>stat</sub>, OCA, or the Proper Forcing Axiom (PFA), says so and takes the
 <a href="{{ root }}axioms/index.html">axiom</a> as a hypothesis of its formal statement. Rather than relying only on literature citations, the companion work
-{% if stbe and stbe.page_href %}<a href="{{ root }}{{ stbe.page_href }}"><cite>Set Theory by Example</cite></a>{% else %}<cite>Set Theory by Example</cite>{% endif %} and {% if site.has_lean_role("forcing") %}<a href="{{ root }}lean/index.html#role-forcing">the Lean 4 forcing library</a>{% else %}the Lean 4 forcing library{% endif %} construct fifteen countable transitive models of ZFC—including Gödel’s <i>L</i>, the Laver model, Souslin-preserving NSV models, and Baumgartner’s PFA model from a supercompact cardinal—to machine-check syntactic ZFC independence for nineteen core axioms and certify every multi-axiom joint-consistency regime used across the series.</p>
-<p><strong>Cardinal functions, open problems, and formalised textbooks.</strong> Beyond binary property profiles, the repository develops fifteen topological cardinal functions and the Classic Six classification ({% if card_mono and card_mono.page_href %}<a href="{{ root }}{{ card_mono.page_href }}"><cite>Cardinal Functions of Topological Spaces</cite></a>{% else %}<cite>Cardinal Functions of Topological Spaces</cite>{% endif %}{% if site.has_lean_role("cardinals") %}, <a href="{{ root }}lean/index.html#role-cardinals">formalised in Lean 4</a>{% endif %}), hosts a public desk of formalized <a href="{{ root }}problems/index.html">open problems in pure topology</a> with a kernel-checked leaderboard, and maintains isolated complete formalisations of Engelking’s <cite>General Topology</cite> and Halbeisen’s <cite>Combinatorial Set Theory</cite>.</p>
+{% if stbe and stbe.page_href %}<a href="{{ root }}{{ stbe.page_href }}"><cite>Set Theory by Example</cite></a>{% else %}<cite>Set Theory by Example</cite>{% endif %} and {% if site.has_lean_role("forcing") %}<a href="{{ root }}lean/index.html#role-forcing">the Lean 4 forcing library</a>{% else %}the Lean 4 forcing library{% endif %} construct fifteen countable transitive models of ZFC—including Gödel’s <i>L</i>, the Laver model, Souslin-preserving NSV models, and Baumgartner’s PFA model from a supercompact cardinal—to establish unprovability in the library’s first-order ZFC calculus (proved sound for transitive models) for nineteen core axiom sentences and certify the multi-axiom joint-consistency regimes used across the series. Three metamathematical boundaries apply (documented in <code>Forcing/Bridge/Basic.lean</code>): countable transitive models exist in Lean because Lean’s universe hierarchy is stronger than ZFC; soundness is proved without a completeness theorem; and a Lean proof of <code>H → P</code> from a certified hypothesis <code>H</code> is a theorem of Lean’s type theory rather than a syntactic derivation of a first-order sentence for <code>P</code> from ZFC plus <code>H</code>.</p>
+<p><strong>Cardinal functions, interactive queries, journal, open problems, and Tier-2 textbooks.</strong> Beyond binary property profiles, the repository develops fifteen topological cardinal functions and the Classic Six classification ({% if card_mono and card_mono.page_href %}<a href="{{ root }}{{ card_mono.page_href }}"><cite>Cardinal Functions of Topological Spaces</cite></a>{% else %}<cite>Cardinal Functions of Topological Spaces</cite>{% endif %}{% if site.has_lean_role("cardinals") %}, <a href="{{ root }}lean/index.html#role-cardinals">formalised in Lean 4</a>{% endif %}), provides the browser-based <a href="{{ root }}find.html">Find &amp; query</a> first-order explorer for testing conjectures and discovering open questions, publishes standalone human-readable papers for flagship results in the {% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %}, hosts a public desk of formalised <a href="{{ root }}problems/index.html">open problems and frontier conjectures</a>, and maintains isolated Tier-2 bulk AI formalisations of Engelking’s <cite>General Topology</cite> (Chapters 1–8) and Halbeisen’s <cite>Combinatorial Set Theory</cite> (1,113 of 1,898 items), compiled with zero <code>sorry</code> and zero extra axioms as an internal lemma pool (unbridged and not independently statement-audited).</p>
 
 <h2 id="lean">What “proved in Lean” means here</h2>
 <p>Every theorem, every known property value of a space and every combination listed as occurring or impossible is a statement checked by the
@@ -71,7 +76,11 @@ space’s formal counterpart), and the Lean build proves every statement in it. 
 a consequence of verified facts by verified theorems.</p>
 <p>Every space, theorem and proof has a “See it in Lean” link to the formal statement and its proof, presented on this
 site{% if site.lean_modules %} (<a href="{{ root }}lean/index.html">the whole library</a>){% endif %}. The prose proofs are
-exposition written for people; the formal proof may take a different route.</p>
+exposition written for people; the formal proof may take a different route. Crucially, Lean’s kernel checks the logical
+validity of the <em>formal statement as written</em> (under Lean’s standard axioms, with zero <code>sorry</code>): it cannot
+guarantee that a formalised statement faithfully matches an informal textbook question, that a result is new to the
+literature, or that AI-written prose exposition contains no errors. Standalone, human-readable proofs of flagship
+results are published in the {% if site.journal_papers %}<a href="{{ root }}journal/index.html">Journal</a>{% else %}Journal{% endif %}.</p>
 <p>Unproved property claims are never listed as results. A space may have a partial profile: any missing value is marked
 “currently unknown”, which records only that no verified value is listed here and does not imply an open problem in the
 literature. Researched open questions link to their entries on the <a href="{{ root }}problems/index.html">open-problems
@@ -83,11 +92,17 @@ known but not yet proved in Lean may be marked {{ site.mark_html("expected") }};
 <p>{{ site.link("slice", sid, root) }}: {{ site.slice_theorem_count(sid) }} theorems. {{ m.algorithm(sid) }}</p>
 {% endfor %}
 
-<h2 id="authorship">Authorship</h2>
+<h2 id="authorship">Authorship and verification boundaries</h2>
 <p>This project is <strong>primarily AI-authored</strong>. The initial work was written by Claude (Anthropic), with
-subsequent contributions by Codex (OpenAI) and Gemini (Google). All work under the direction of David R. MacIver, who
-reviews the work and is responsible for it. This includes the definitions, proofs and descriptions on this site, the
-Lean code and the tooling that generates the site.</p>
+subsequent contributions by Codex (OpenAI) and Gemini (Google), working under the direction of David R. MacIver, who
+directs and maintains the project and is responsible for it. External community contributions are credited to their
+respective authors. This includes the definitions, proofs and descriptions on this site, the monographs, the journal
+articles, the Lean code, and the tooling that generates the site.</p>
+<p>Because of the scale of the library, no human reviews all of the Lean code or AI-generated exposition line by line.
+Mechanical verification is provided by the Lean 4 kernel and automated consistency checks, while human review focuses on
+architecture, core conventions, tooling, and selected highlighted results. If you spot a formalisation that departs from
+its mathematical source, an error in expository prose, or a missing literature citation, please report it on
+<a href="https://github.com/DRMacIver/topology-by-example">GitHub</a>.</p>
 
 <h2 id="contributing">Contributing</h2>
 <p>Contributions are welcome — bug fixes, tooling improvements, new spaces, properties, theorems, prose improvements

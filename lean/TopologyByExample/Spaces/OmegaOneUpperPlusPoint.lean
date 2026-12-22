@@ -6,8 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.PSpaces
 
 /-!
 # `[0, ω₁)` with upper-set topology and an extra point

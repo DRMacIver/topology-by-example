@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0556
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_0556"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `luzin-levels`)."
+points: 90

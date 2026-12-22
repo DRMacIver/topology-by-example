@@ -360,6 +360,12 @@ def reidemeister_schreier_h1(gens: int, rels: Sequence[Word], table: list[list[i
 
 # ---------------------------------------------------------------- coset enumeration (R12)
 
+try:  # the Rust kernel of `coset_enumerate` (the script also runs without the package)
+    from topology_by_example._query import todd_coxeter as _NATIVE_COSETS
+except ImportError:
+    _NATIVE_COSETS = None
+
+
 def coset_enumerate(gens: int, rels: Sequence[Word], subgens: Sequence[Word],
                     limit: int = 50000) -> list[list[int]] | None:
     """Coset table of H = ⟨subgens⟩ in ⟨gens | rels⟩ by HLT with coincidences (as
@@ -369,7 +375,18 @@ def coset_enumerate(gens: int, rels: Sequence[Word], subgens: Sequence[Word],
     enumeration is the action on the cosets of H itself, so [G : H] = len(table) (soundness of
     coset enumeration: every coincidence is a consequence of the relators and the subgroup
     generators; Todd–Coxeter 1936, Holt–Eick–O'Brien, Handbook of Computational Group Theory,
-    ch. 5; not checked against the source)."""
+    ch. 5; not checked against the source).
+
+    Computed by the Rust kernel (``_query.todd_coxeter``) where the extension is there: the
+    procedure of :func:`coset_enumerate_reference` step for step, so the same table."""
+    if _NATIVE_COSETS is not None:
+        return _NATIVE_COSETS(gens, [list(w) for w in rels], limit, [list(w) for w in subgens])
+    return coset_enumerate_reference(gens, rels, subgens, limit)
+
+
+def coset_enumerate_reference(gens: int, rels: Sequence[Word], subgens: Sequence[Word],
+                              limit: int = 50000) -> list[list[int]] | None:
+    """:func:`coset_enumerate` in Python: the reference for the kernel."""
     L = 2 * gens
     table: list[list[int]] = [[-1] * L]
     parent = [0]
@@ -639,10 +656,37 @@ def star_graph(rels: Sequence[Word]) -> list[tuple[int, int, int, int]]:
     return out
 
 
+try:
+    from topology_by_example._query import lp_feasible as _native_lp_feasible
+except ImportError:
+    _native_lp_feasible = None
+
+
 def lp_feasible(A_le: list[list[Fraction]], b_le: list[Fraction], A_ge: list[list[Fraction]],
                 b_ge: list[Fraction], m: int) -> list[Fraction] | None:
     """An exact point x ≥ 0 with A_le x ≤ b_le (b_le ≥ 0) and A_ge x ≥ b_ge (b_ge ≥ 0), by the
     two-phase simplex method over the rationals with Bland's rule; None if infeasible."""
+    if _native_lp_feasible is not None:
+        try:
+            def _to_pair(v) -> tuple[int, int]:
+                if isinstance(v, Fraction):
+                    return (v.numerator, v.denominator)
+                if isinstance(v, int):
+                    return (v, 1)
+                f = Fraction(v)
+                return (f.numerator, f.denominator)
+
+            res = _native_lp_feasible(
+                [[_to_pair(v) for v in row] for row in A_le],
+                [_to_pair(v) for v in b_le],
+                [[_to_pair(v) for v in row] for row in A_ge],
+                [_to_pair(v) for v in b_ge],
+                m,
+            )
+        except OverflowError:
+            res = "overflow"
+        if res != "overflow":
+            return None if res is None else [Fraction(n, d) for n, d in res]
     rows = []      # each row: coefficients over all columns, rhs
     nle, nge = len(A_le), len(A_ge)
     # columns: x (m), slack for ≤ (nle), surplus for ≥ (nge), artificial for ≥ (nge)
@@ -666,15 +710,16 @@ def lp_feasible(A_le: list[list[Fraction]], b_le: list[Fraction], A_ge: list[lis
     art = set(range(m + nle + nge, ncol))
     # Phase 1: minimise the sum of artificials, i.e. maximise −Σ art.
     cost = [Fraction(-1) if j in art else Fraction(0) for j in range(ncol)]
+    # reduced costs: c_j − c_B B⁻¹ A_j (tableau form: rows already B⁻¹A), kept through the pivots
+    # as one more row of the tableau (the same numbers as computing them afresh for each basis)
+    red_cost = list(cost)
+    for (r, _), bj in zip(rows, basis):
+        cb = cost[bj]
+        if cb:
+            for j in range(ncol):
+                if r[j]:
+                    red_cost[j] -= cb * r[j]
     for _ in range(10000):
-        # reduced costs: c_j − c_B B⁻¹ A_j (tableau form: rows already B⁻¹A)
-        red_cost = list(cost)
-        for (r, _), bj in zip(rows, basis):
-            cb = cost[bj]
-            if cb:
-                for j in range(ncol):
-                    if r[j]:
-                        red_cost[j] -= cb * r[j]
         enter = next((j for j in range(ncol) if red_cost[j] > 0 and j not in basis), None)
         if enter is None:
             break
@@ -686,13 +731,23 @@ def lp_feasible(A_le: list[list[Fraction]], b_le: list[Fraction], A_ge: list[lis
         i = min((bj, i) for q, bj, i in ratios if q == best)[1]
         r, rhs = rows[i]
         piv = r[enter]
-        r = [v / piv for v in r]
-        rhs = rhs / piv
-        rows[i] = [r, rhs]
+        # (the tableau is mostly zeros, and exact arithmetic on them is the cost: only the
+        # columns where the pivot row is not zero change)
+        if piv != 1:
+            r = [v / piv if v else v for v in r]
+            rhs = rhs / piv
+            rows[i] = [r, rhs]
+        support = [(j, c) for j, c in enumerate(r) if c]
         for k in range(len(rows)):
             if k != i and rows[k][0][enter]:
                 f = rows[k][0][enter]
-                rows[k] = [[a - f * c for a, c in zip(rows[k][0], r)], rows[k][1] - f * rhs]
+                new = list(rows[k][0])
+                for j, c in support:
+                    new[j] -= f * c
+                rows[k] = [new, rows[k][1] - f * rhs if rhs else rows[k][1]]
+        f = red_cost[enter]
+        for j, c in support:
+            red_cost[j] -= f * c
         basis[i] = enter
     if any(bj in art and rhs != 0 for (_, rhs), bj in zip(rows, basis)):
         return None

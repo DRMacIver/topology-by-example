@@ -1,0 +1,167 @@
+id: TBE-J-00091
+slug: katowice
+title: "The Katowice Theorem and Local Homeomorphisms of Discrete Stone–Čech Remainders"
+short_title: "The Katowice theorem and discrete Stone–Čech remainders"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Stone–Čech Remainders & Ultrafilters"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original Katowice proof by GPT-6.3 Astra and local homeomorphism results by GPT-6"
+contributors:
+  - name: "Vinicius de Oliveira Rodrigues"
+    role: "Contributed the original Katowice proof"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the earlier CH proof"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the exposition and local homeomorphism results"
+open_problems:
+  - TBE-OP-0068
+spaces:
+  - stone-cech-remainder
+  - omega-one-remainder
+lean_declarations:
+  - PaperOmegaStar.katowice_general
+  - PaperOmegaStar.katowice_remainders
+  - PaperOmegaStar.katowice_cardinal
+  - PaperOmegaStar.katowice
+  - TopologyByExample.omegaOneRemainder_not_homeomorphic
+  - TopologyByExample.OpenProblems.Solutions.Katowice.op0068
+  - TopologyByExample.DiscreteRemainder.homeomorphic_iff
+  - TopologyByExample.DiscreteRemainder.orderIsoOfRepresentatives
+  - TopologyByExample.DiscreteRemainder.restrictModFinIso
+  - TopologyByExample.DiscreteRemainder.modFin_reduction
+  - TopologyByExample.DiscreteRemainder.modFin_iso_iff
+  - TopologyByExample.DiscreteRemainder.mk_eq_of_modFin_iso
+  - PaperOmegaStar.mem_freeUltrafilterSet_iff
+  - PaperOmegaStar.freeUltrafiltersCompact
+  - PaperOmegaStar.ultrafilterStoneCech
+  - PaperOmegaStar.ultrafilterStoneCech_pure
+  - PaperOmegaStar.freeUltrafilterRemainder
+  - PaperOmegaStar.remainderEquiv
+  - PaperOmegaStar.clopenOfSet_le_iff
+  - PaperOmegaStar.clopenOfSet_surjective
+  - PaperOmegaStar.modFinClopens
+  - PaperOmegaStar.clopensPullback
+  - TopologyByExample.DiscreteRemainder.closure_principals
+  - TopologyByExample.DiscreteRemainder.extension_intersection
+  - TopologyByExample.DiscreteRemainder.patch
+  - TopologyByExample.DiscreteRemainder.isClopen_patch
+  - TopologyByExample.DiscreteRemainder.exists_patch
+  - TopologyByExample.DiscreteRemainder.exists_patch_subset
+  - TopologyByExample.DiscreteRemainder.infinite_of_mem
+  - TopologyByExample.DiscreteRemainder.injectionHomeomorph
+  - TopologyByExample.DiscreteRemainder.patchHomeomorph
+  - TopologyByExample.DiscreteRemainder.exists_openEmbedding
+  - TopologyByExample.DiscreteRemainder.patch_homeomorphic_iff
+  - PaperOmegaStar.modFinMk_eq_iff
+  - PaperOmegaStar.modFinMk_le_iff
+  - PaperOmegaStar.modFinMk_surjective
+  - PaperOmegaStar.RepIso.ofOrderIso
+  - PaperOmegaStar.RepIso.finite_iff
+  - PaperOmegaStar.RepIso.inter
+  - PaperOmegaStar.RepIso.finite_inter_iff
+  - PaperOmegaStar.RepIso.restrict
+  - PaperOmegaStar.RepIso.symm
+  - PaperOmegaStar.RepIso.reindex
+  - PaperOmegaStar.noSmallerRepIso_of_core
+  - PaperOmegaStar.cardinal_eq_of_repIso_of_core
+  - PaperOmegaStar.lift_cardinal_eq_of_repIso_of_core
+  - PaperOmegaStar.omegaOne_iio_countable
+  - PaperOmegaStar.omegaOne_uncountable
+  - PaperOmegaStar.omegaOne_countable_bdd
+  - PaperOmegaStar.omegaOne_countable_prod_bdd
+  - PaperOmegaStar.omegaOneProdEquiv
+  - PaperOmegaStar.partitionIn
+  - PaperOmegaStar.partitionNat
+  - PaperOmegaStar.partitionFibers
+  - PaperOmegaStar.partitionFibersOfInfinite
+  - PaperOmegaStar.liftPartitionFibers
+  - PaperOmegaStar.fiberTransfer
+  - PaperOmegaStar.tailSeparation
+  - PaperOmegaStar.gridComparison
+  - PaperOmegaStar.diagonalContradiction
+  - PaperOmegaStar.noGridRepIso
+  - PaperOmegaStar.katowice_grid
+  - PaperOmegaStar.no_repIso_omegaOne
+  - TopologyByExample.DiscreteRemainder.minMember
+  - TopologyByExample.DiscreteRemainder.exists_minMember
+  - TopologyByExample.DiscreteRemainder.minMember_le
+  - TopologyByExample.DiscreteRemainder.minMember_le_total
+  - TopologyByExample.DiscreteRemainder.uniform_iff
+  - TopologyByExample.DiscreteRemainder.exists_uniform
+  - TopologyByExample.DiscreteRemainder.exists_minimal_patch
+  - TopologyByExample.DiscreteRemainder.clopen_basis_iff
+  - TopologyByExample.DiscreteRemainder.minMember_openPartialHomeomorph
+  - TopologyByExample.DiscreteRemainder.minMember_localHomeomorph
+  - TopologyByExample.DiscreteRemainder.uniform_homeomorph_iff
+  - TopologyByExample.DiscreteRemainder.exists_maximal_in_patch
+  - TopologyByExample.DiscreteRemainder.isGreatest_minMember_image_patch
+  - TopologyByExample.DiscreteRemainder.mk_le_of_localHomeomorph
+  - TopologyByExample.DiscreteRemainder.no_localHomeomorph_omegaOne
+  - TopologyByExample.DiscreteRemainder.exists_localHomeomorph_iff
+  - TopologyByExample.DiscreteRemainder.exists_openEmbedding_iff
+  - TopologyByExample.DiscreteRemainder.openEmbedding_of_patch
+  - TopologyByExample.DiscreteRemainder.exists_localHomeomorph_range_iff
+  - TopologyByExample.DiscreteRemainder.exists_openEmbedding_range_iff
+  - TopologyByExample.DiscreteRemainder.exists_surjective_localHomeomorph_iff
+summary: >-
+  Proves in ZFC the Katowice theorem—that the Stone–Čech remainders of two
+  infinite discrete spaces are homeomorphic if and only if the spaces have
+  equal cardinality—and classifies the images of local homeomorphisms
+  between discrete remainders.
+abstract: >-
+  For a discrete space $X$, write $X^* = \beta X \setminus X$ for its
+  Stone–Čech remainder. We give a self-contained $\mathsf{ZFC}$ proof of the
+  Katowice theorem: for infinite discrete spaces $X$ and $Y$, the remainders
+  $X^*$ and $Y^*$ are homeomorphic if and only if the quotient orders
+  $\mathcal{P}(X)/\mathrm{Fin}$ and $\mathcal{P}(Y)/\mathrm{Fin}$ of subsets
+  modulo finite sets are isomorphic, if and only if $|X| = |Y|$. The proof
+  reduces the general problem to the pair $(\omega, \omega_1)$ by
+  minimal-cardinal restriction, transfers an assumed order isomorphism
+  between $\mathcal{P}(\omega \times \omega_1)/\mathrm{Fin}$ and
+  $\mathcal{P}(\omega)/\mathrm{Fin}$ to a row-preserving comparison of
+  function ranges on columns via a tail-separation argument, and derives a
+  contradiction by a diagonal choice dominating all functions on a tail.
+  Applying this classification to clopen neighbourhoods, we prove that for
+  every free ultrafilter $p \in X^*$, the minimum cardinality
+  $m(p) = \min\{|A| : A \in p\}$ is determined by the homeomorphism types of
+  clopen neighbourhoods of $p$ in $X^*$, and is consequently preserved by
+  every local homeomorphism. It follows that for an infinite set $X$, an
+  arbitrary set $Y$, and a subset $U \subseteq Y^*$, there exists a local
+  homeomorphism $X^* \to Y^*$ with image $U$ if and only if there exists an
+  open embedding $X^* \to Y^*$ with image $U$, if and only if $U = B^*$ for
+  some $B \subseteq Y$ of cardinality $|X|$. In particular, a local
+  homeomorphism $X^* \to Y^*$ exists if and only if $|X| \le |Y|$, and when
+  $Y$ is also infinite, a surjective local homeomorphism exists if and only
+  if $|X| = |Y|$.
+novelty_note: >-
+  This paper presents a self-contained $\mathsf{ZFC}$ proof of Marian
+  Turzański's Katowice problem for discrete spaces—settling in particular
+  A. Szymański's question on whether $\omega^*$ and $\omega_1^*$ can be
+  homeomorphic (TBE-OP-0068; *Open Problems in Topology II*, 2007, Ch. 10,
+  Problem 12 and Ch. 24, Problem 1)—together with a complete classification
+  of local homeomorphisms and their images between Stone–Čech remainders of
+  discrete spaces. Earlier partial results include Frankiewicz (1977), who
+  reduced the general problem to distinguishing $\omega^*$ and $\omega_1^*$,
+  and Balcar and Frankiewicz (1978), who separated all distinct uncountable
+  cardinals; see Chodounský, Dow, Hart, and de Vries (2016) and Hart (2019)
+  for historical accounts. Related work on cardinality preservation for
+  quotient orders and on open maps between remainders includes Larson and
+  McKenney (2015) and Lupini (2026). Literature searches across zbMATH Open,
+  Crossref, OpenAlex, and arXiv located no prior published $\mathsf{ZFC}$
+  resolution of TBE-OP-0068; as always, no priority claim is made beyond the
+  checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00091-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00091-v1.0.0.pdf"

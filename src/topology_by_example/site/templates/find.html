@@ -1,21 +1,88 @@
 {% extends "base.html" %}
-{% block title %}Find an example{% endblock %}
+{% block title %}Find &amp; query{% endblock %}
 {% block main %}
-<h1>Find an example</h1>
-<p>Choose properties a space must have or must lack. Leave everything else unspecified.</p>
-<noscript>Enable JavaScript to search combinations, or browse the <a href="grid.html">grid</a> and the <a href="monographs/index.html">monographs</a>.</noscript>
-<div id="finder" class="js-only">
-  <div class="criteria">
-    <label for="find-property">Add a property</label>
-    <input id="find-property" type="search" autocomplete="off" placeholder="Search by name or alias">
-    <button type="button" id="find-jump">Skip to results</button>
-    <ul id="find-options" aria-label="Available properties"></ul>
+<h1>Find &amp; query</h1>
+<p class="query-lead">Pick properties in the builder or edit the query directly — results update automatically as you type or toggle properties.
+  <a href="{{ root }}query-guide/tutorial.html">Tutorial</a> ·
+  <a href="{{ root }}query-guide/index.html">Handbook</a> ·
+  <a href="{{ root }}query-guide/examples.html">Worked examples</a>
+</p>
+<noscript>Enable JavaScript to search combinations or run queries, or browse the <a href="grid.html">grid</a>, the <a href="monographs/index.html">monographs</a>, and the <a href="query-guide/index.html">query language handbook</a>.</noscript>
+
+<div id="query-app" class="js-only"
+     data-root="{{ root }}"
+     data-worker="{{ root }}static/query-worker.js"
+     data-wasm="{{ root }}static/wasm/tbe_query_wasm.js"
+     data-kb="{{ root }}static/query-kb.json">
+
+  <form id="query-form" class="query-form">
+    <div class="query-label-row">
+      <label for="query-input"><strong>Query</strong></label>
+      <span id="query-live-status" class="query-shortcut" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="query-input" class="query-textarea" rows="2" spellcheck="false"
+              placeholder="Pick properties below, or type any query (e.g. exists(x, compact(x) &amp; t2(x) &amp; ~metrizable(x) &amp; w(x) = aleph_1))"></textarea>
+    <div class="query-controls">
+      <label class="query-control-label">Construction depth
+        <select id="query-depth">
+          <option value="1">1</option>
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+        </select>
+      </label>
+      <label class="query-control-label"><input type="checkbox" id="query-sweep" checked> Check consistent axiom extensions</label>
+      <button type="button" id="query-clear" class="op-btn op-btn-sm">Clear</button>
+    </div>
+  </form>
+
+  <div id="finder" class="js-only" data-managed-by="query-ui">
+    <div class="criteria">
+      <label for="find-property">Property builder</label>
+      <div id="builder-var-bar" class="q-var-bar" hidden></div>
+      <input id="find-property" type="search" autocomplete="off" placeholder="Search properties by name or alias">
+      <button type="button" id="find-jump">Skip to results</button>
+      <ul id="find-options" aria-label="Available properties"></ul>
+    </div>
+    <div class="answers">
+      <div id="find-selected" aria-label="Selected properties" role="group"></div>
+      <div id="find-panel">
+        <p id="find-status" role="status" tabindex="-1"></p>
+        <div id="find-results"></div>
+      </div>
+      <div id="query-panel" hidden>
+        <p id="query-status" class="query-status" role="status" aria-live="polite" tabindex="-1"></p>
+        <div id="query-output" class="query-output"></div>
+      </div>
+    </div>
   </div>
-  <div class="answers">
-    <div id="find-selected" aria-label="Selected properties" role="group"></div>
-    <p id="find-status" role="status" tabindex="-1"></p>
-    <div id="find-results"></div>
-  </div>
+
+  <section class="query-examples-section" aria-label="Starter examples">
+    <h2 class="query-examples-heading">Try a query</h2>
+    <div class="query-examples-bar">
+      <button type="button" class="query-example op-btn op-btn-sm" data-query="forall(x, compact(x) &amp; t2(x) -> normal(x))">Compact T₂ ⇒ normal</button>
+      <button type="button" class="query-example op-btn op-btn-sm" data-query="exists(x, y, ~connected(x) &amp; compact(y) &amp; embeds(x, y))">Pair with embedding</button>
+      <button type="button" class="query-example op-btn op-btn-sm" data-query="exists(x, ~countable(x) &amp; forall(y, metrizable(y) -> ~embeds(x, y)))">∃∀ non-metrizable-embeddable</button>
+      <button type="button" class="query-example op-btn op-btn-sm" data-query="forall(x, exists(y, embeds(closed, x, y) &amp; |y| > |x|))">∀∃ larger closed extension</button>
+      <button type="button" class="query-example op-btn op-btn-sm" data-query="exists(x, compact(x) &amp; t2(x) &amp; separable(x) &amp; ~metrizable(x) &amp; w(x) = aleph_1)">Weight = ℵ₁</button>
+      <button type="button" class="query-example op-btn op-btn-sm" data-query="|omega_1| < |I|">Independent cardinal comparison</button>
+      <button type="button" class="query-example op-btn op-btn-sm" data-query="assuming c = aleph_2: |omega_1| < |I|">Model constraint (c = ℵ₂)</button>
+      <button type="button" class="query-example op-btn op-btn-sm" data-query="exists(x, biconnected(x) &amp; polish(x) &amp; dispersion-free(x) &amp; size(x) > 1)">Polish biconnected (V = L)</button>
+    </div>
+  </section>
+
+  <details class="query-cheatsheet">
+    <summary>Quick syntax reference (<a href="{{ root }}query-guide/syntax.html">full handbook</a>)</summary>
+    <ul>
+      <li><strong>Quantifiers:</strong> <code>exists(x, ...)</code>, <code>exists(x, y, ...)</code>, <code>forall(x, ...)</code>, <code>exists(card k, ...)</code>, <code>forall(n : nat, ...)</code>, <code>forall(f : family, ...)</code></li>
+      <li><strong>Connectives:</strong> <code>&amp;</code> (<code>and</code>), <code>|</code> (<code>or</code>), <code>~</code> (<code>not</code>), <code>-&gt;</code>, <code>&lt;-&gt;</code></li>
+      <li><strong>Predicates:</strong> <code>compact(x)</code>, <code>~metrizable(x)</code>, <code>x in discrete</code>, <code>w(x) &lt;= aleph_1</code>, <code>|x| = c</code>, <code>dim(x) &lt;= 1</code></li>
+      <li><strong>Relations:</strong> <code>embeds(x, y)</code>, <code>embeds(closed, x, y)</code>, <code>x embeds closed in y</code>, <code>contains(dense, x, R)</code>, <code>surjects(proper, x, y)</code>, <code>x surjects onto y</code>, <code>homeo(x, y)</code></li>
+      <li><strong>Constructions &amp; families:</strong> <code>x * y</code>, <code>x + y</code>, <code>x^aleph_0</code>, <code>prod(f)</code>, <code>vietoris(x)</code>, <code>ck(x)</code>, <code>discrete(aleph_1)</code></li>
+      <li><strong>Model constraints &amp; axioms:</strong> prefix with <code>assuming ch: ...</code>, <code>assuming c = aleph_2, pfa: ...</code>, <code>assuming b &lt; d: ...</code>, or write axioms directly inside formulas (<code>diamond -&gt; ch</code>, <code>ch -&gt; |omega_1| = |I|</code>)</li>
+    </ul>
+  </details>
 </div>
+
 <script defer src="static/grid-data.js"></script>
+<script defer src="{{ root }}static/query-ui.js"></script>
 {% endblock %}

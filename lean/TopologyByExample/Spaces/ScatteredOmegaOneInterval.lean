@@ -5,12 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SpecializationPairs
 
 /-!

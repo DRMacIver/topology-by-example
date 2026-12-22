@@ -1,0 +1,142 @@
+% Shared preamble for articles in the "Topology by Example" journal.
+% Standard mathematical journal / arXiv-style amsart layout.
+% Compiled with pdflatex + bibtex using only packages available in CI TinyTeX.
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{newpxtext}
+\usepackage{newpxmath}
+\usepackage[protrusion=true,expansion=true]{microtype}
+
+\usepackage[
+  paper=a4paper,
+  left=28mm,
+  right=28mm,
+  top=26mm,
+  bottom=26mm
+]{geometry}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+\definecolor{linknavy}{HTML}{1B3A5C}
+\definecolor{accentteal}{HTML}{1F5C5C}
+\definecolor{boxbg}{HTML}{F7F8FA}
+\definecolor{boxrule}{HTML}{B8C4D4}
+\definecolor{mutedink}{HTML}{4A5568}
+
+\usepackage{aliascnt}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linknavy,
+  citecolor=accentteal,
+  urlcolor=linknavy,
+  bookmarksnumbered=true
+]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.5em
+
+% Theorem environments (numbered within sections)
+\newcommand{\newsharedtheorem}[2]{%
+  \newaliascnt{#1}{theorem}%
+  \newtheorem{#1}[#1]{#2}%
+  \aliascntresetthe{#1}%
+  \crefname{#1}{#2}{#2s}%
+  \Crefname{#1}{#2}{#2s}%
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\crefname{theorem}{Theorem}{Theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+\newsharedtheorem{proposition}{Proposition}
+\newsharedtheorem{lemma}{Lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+
+\theoremstyle{definition}
+\newsharedtheorem{definition}{Definition}
+\newsharedtheorem{construction}{Construction}
+\newsharedtheorem{example}{Example}
+
+\theoremstyle{remark}
+\newsharedtheorem{remark}{Remark}
+\newsharedtheorem{openproblem}{Open Question}
+
+% Unnumbered first-page footnote for authorship, contributor credit, and citation.
+% Uses \@footnotetext so it stays in vertical mode and introduces no blank line.
+\makeatletter
+\newcommand{\JournalFootnote}[1]{%
+  \begingroup
+  \let\@makefnmark\relax
+  \let\@thefnmark\relax
+  \@footnotetext{\footnotesize #1}%
+  \endgroup
+}
+% Tighten amsart's generous 34pt post-abstract skip before the first section.
+\def\@setabstracta{%
+  \ifvoid\abstractbox
+  \else
+    \skip@20\p@ \advance\skip@-\lastskip
+    \advance\skip@-\baselineskip \vskip\skip@
+    \box\abstractbox
+    \prevdepth\z@
+    \vskip-14\p@
+  \fi
+}
+\makeatother
+
+% Masthead helper printed at the top of page 1 before \maketitle
+\newcommand{\JournalMasthead}[3]{%
+  \thispagestyle{plain}%
+  \vspace*{-12mm}%
+  \noindent{\sffamily\footnotesize\bfseries\color{linknavy} TOPOLOGY BY EXAMPLE}%
+  \hfill{\sffamily\footnotesize\color{mutedink} Article #1 \;\textperiodcentered\; Version #2 \;\textperiodcentered\; #3}\par
+  \vspace{2pt}%
+  \noindent{\color{boxrule}\hrule height 0.6pt}%
+  \vspace{8mm}%
+}
+
+% Clickable links to catalogued open problems on topologybyexample.com
+\newcommand{\TbeOp}[1]{\href{https://topologybyexample.com/problems/tbe-op-#1.html}{\texttt{TBE-OP-#1}}}
+\newcommand{\TbeOpNum}[1]{\href{https://topologybyexample.com/problems/tbe-op-#1.html}{\texttt{#1}}}
+
+% Standard mathematical notation
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\I}{[0,1]}
+\newcommand{\cont}{\mathfrak{c}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\bd}{\partial}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\card}[1]{|#1|}
+\newcommand{\pow}[1]{\mathcal{P}(#1)}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\VL}{\mathsf{V{=}L}}
+\newcommand{\Cp}[1]{C_p(#1)}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Ind}{\operatorname{Ind}}
+
+\setlist[itemize]{itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}

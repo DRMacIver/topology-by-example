@@ -6,16 +6,11 @@ Authors: David R. MacIver
 module
 
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Separation.Connected
 import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Paracompactness
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Spaces with several origins, and the lines with several origins

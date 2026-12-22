@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.IndiscretePair
-public import TopologyByExample.Spaces.NestedInterval
+public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OpcRationalsSquare
-public import TopologyByExample.Spaces.IndiscreteSums
+public import TopologyByExample.Spaces.LeafBundle010
 
 /-!
 # Countability of existing spaces

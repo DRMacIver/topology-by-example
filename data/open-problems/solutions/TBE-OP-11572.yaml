@@ -1,0 +1,30 @@
+problem_id: TBE-OP-11572
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: '2026-12-20'
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.AlphaImplications.not_halfOne
+    forcing_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp0798.chConsistent
+    points_waived: true
+    points: 0
+    notes: >-
+      The matrix with both ultrafilter tests already witnesses failure under
+      CH. The full bounty remains for completing the resolution.
+  - resolution: literature_resolution
+    side: consistent
+    date: '2026-12-22'
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.AlphaImplications.halfOne_of_laver
+    forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+    points: 120
+    notes: >-
+      Every α₁.₅ space is α₂, so Dow’s implication in the Laver model
+      gives α₁. Together with the CH matrix this completes the split
+      by certified hypotheses, recorded in AlphaImplications.halfOneSplit.

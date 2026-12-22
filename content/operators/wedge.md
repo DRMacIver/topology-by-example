@@ -31,10 +31,10 @@ separation property from [T₀](../properties/t0.md) through
 [perfectly normal](../properties/perfectly-normal.md), as well as
 [connectedness](../properties/connected.md),
 [path connectedness](../properties/path-connected.md),
-[arc connectedness](../properties/arc-connected.md),
+[injective path connectedness](../properties/injectively-path-connected.md),
 [local connectedness](../properties/locally-connected.md),
 [local path connectedness](../properties/locally-path-connected.md),
-[local arc connectedness](../properties/locally-arc-connected.md),
+[local injective path connectedness](../properties/locally-injectively-path-connected.md),
 [ultraconnectedness](../properties/ultraconnected.md),
 [strong connectedness](../properties/strongly-connected.md),
 [total path disconnectedness](../properties/totally-path-disconnected.md),

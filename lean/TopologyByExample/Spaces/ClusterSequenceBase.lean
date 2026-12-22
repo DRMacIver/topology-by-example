@@ -5,20 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Module.Submodule.Ker
-public import Mathlib.RingTheory.Noetherian.Basic
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.MetricSpace.Basic
-public import TopologyByExample.Spaces.CWManifoldLandmarks
-public import TopologyByExample.Theorems.CWComplexProperties
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.CompactTests
-public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.EmbeddedArcs
-public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.LocalProperties
-public import TopologyByExample.Theorems.PolishSpacesProperties
-public import TopologyByExample.Theorems.SingularHomologyMayerVietoris
+public import TopologyByExample.Theorems.SingularHomologyBase
+import TopologyByExample.Spaces.CWCircleBase
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Shared infrastructure for cofinite-cluster and absorbing-point topologies
@@ -249,7 +241,8 @@ instance instT1Space : T1Space (ClusterSpace data) := by
   refine ⟨fun x ↦ ?_⟩
   rw [← isOpen_compl_iff, isOpen_iff]
   have hpre : ClusterSpace.mk (data := data) ⁻¹' ({x}ᶜ) = {x.val}ᶜ := by
-    ext y; simp [ClusterSpace.ext_iff]
+    ext y; simp only [preimage_compl, mem_compl_iff, mem_preimage, mem_singleton_iff,
+        ClusterSpace.ext_iff]
   rw [hpre]
   refine ⟨isClosed_singleton.isOpen_compl, fun _ ↦ ?_, fun _ ↦ ?_⟩
   · exact (finite_singleton x.val).subset (fun y hy ↦ by simpa using hy.2)
@@ -425,11 +418,12 @@ theorem not_kTwoHausdorff (data : ClusterData E) :
       have := data.d_injective (congrArg ClusterSpace.val h)
       omega
     | coe n =>
-      simp [onePointMap]
+      simp only [onePointMap, mem_ofPred_eq, mem_compl_iff, mem_singleton_iff,
+          OnePoint.coe_ne_infty, not_false_eq_true]
   rw [heq, isClosed_compl_iff] at hcl
   have huniv : IsCompact (univ : Set ℕ) := by
     have := ((OnePoint.isOpen_iff_of_mem (mem_singleton (∞ : OnePoint ℕ))).mp hcl).2
-    simpa [Set.preimage_compl] using this
+    simpa only [OnePoint.coe_preimage_infty, compl_empty] using this
   exact Set.infinite_univ huniv.finite_of_discrete
 
 /-- `ClusterSpace data` is not locally Hausdorff. -/
@@ -806,7 +800,8 @@ private theorem semiregular_at_d (data : ClusterData E) {x₀ : E} {W : Set (Clu
     rw [← isOpen_compl_iff]
     have hcompl : (ClusterSpace.mk (data := data) '' (C₀ ∪ F))ᶜ =
         ClusterSpace.mk '' (C₀ ∪ F)ᶜ := by
-      ext ⟨u⟩; simp
+      ext ⟨u⟩; simp only [mem_compl_iff, mem_image, mem_union, mk.injEq, exists_eq_right, not_or,
+          compl_sup, mem_inter_iff]
     rw [hcompl]
     refine isOpen_image_mk (hC₀cl.union hfin.isClosed).isOpen_compl ?_ ?_
     · rintro ⟨u, hu, ⟨n, rfl⟩⟩
@@ -901,7 +896,8 @@ private theorem semiregular_at_outside (data : ClusterData E)
     have hcompl : (ClusterSpace.mk (data := data) ''
         (Metric.closedBall x₀ r ∪ {data.z}))ᶜ =
         ClusterSpace.mk '' (Metric.closedBall x₀ r ∪ {data.z})ᶜ := by
-      ext ⟨u⟩; simp
+      ext ⟨u⟩; simp only [union_singleton, image_insert_eq, mem_compl_iff, mem_insert_iff,
+          mk.injEq, mem_image, mem_closedBall, exists_eq_right, not_or, not_le]
     rw [hcompl]
     refine isOpen_image_mk (Metric.isClosed_closedBall.union isClosed_singleton).isOpen_compl
       ?_ (fun hz ↦ (hz (Or.inr rfl)).elim)
@@ -928,7 +924,8 @@ private theorem semiregular_at_outside (data : ClusterData E)
         rw [← isOpen_compl_iff]
         have hcompl : (ClusterSpace.mk (data := data) '' Metric.closedBall x₀ r)ᶜ =
             ClusterSpace.mk '' (Metric.closedBall x₀ r)ᶜ := by
-          ext ⟨u⟩; simp
+          ext ⟨u⟩; simp only [mem_compl_iff, mem_image, mem_closedBall, mk.injEq, exists_eq_right,
+              not_le]
         rw [hcompl]
         refine isOpen_image_mk Metric.isClosed_closedBall.isOpen_compl ?_
           (fun _ ↦ by simp [hBempty])
@@ -1005,7 +1002,8 @@ theorem semiregularSpace (data : ClusterData E)
             rw [← isOpen_compl_iff]
             have hcompl : (ClusterSpace.mk (data := data) '' Metric.closedBall data.z r)ᶜ =
                 ClusterSpace.mk '' (Metric.closedBall data.z r)ᶜ := by
-              ext ⟨u⟩; simp
+              ext ⟨u⟩; simp only [mem_compl_iff, mem_image, mem_closedBall, mk.injEq,
+                  exists_eq_right, not_le]
             rw [hcompl]
             refine isOpen_image_mk Metric.isClosed_closedBall.isOpen_compl ?_
               (fun _ ↦ by simp [hBempty])

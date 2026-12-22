@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0DualAspherical
 public import TopologyByExample.Wip.FiniteT0DualDeck
-public import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionCover
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

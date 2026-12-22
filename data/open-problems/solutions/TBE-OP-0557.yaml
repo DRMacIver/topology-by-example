@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0557
+resolution: literature_resolution
+side: consistent
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0557
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+  Its local compactness and perfect normality are accompanied by failure of
+  paracompactness, since paracompact countably compact spaces are compact.

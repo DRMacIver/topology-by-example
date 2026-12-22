@@ -5,20 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.NoetherianSpace
-import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CompactUltrafilterSpaces
-public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Basic
-public import TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
-public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.IntegerBroom
-import all TopologyByExample.Spaces.CompactT1NonCompactOpenHomeoSpace
-import all TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
+public import TopologyByExample.Spaces.SparseTwin024
+public import TopologyByExample.Spaces.SparseTwin025
+import all TopologyByExample.Spaces.SparseTwin025
+import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
+public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Noetherian spaces and subspaces

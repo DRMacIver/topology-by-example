@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11219
+resolution: proved
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineBatch01.curated100Frontier11219"
+notes: >-
+  Witnessed in ZFC by the uniform-height cone over the cofinite topology on Set (Set R), which is embedded-arc-connected, hereditarily Lindelof, and has cardinality exceeding 2^c (hence weight exceeding c). Found by the topological space query engine.
+points: 10

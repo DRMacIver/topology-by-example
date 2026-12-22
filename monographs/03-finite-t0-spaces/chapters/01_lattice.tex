@@ -1,0 +1,46 @@
+\subsection*{Coordinates and the lattice of opens}
+
+Write $\mathbb S=\{0<1\}$ for the Sierpi\'nski space. A continuous map
+to $\mathbb S$ is the characteristic function of an open set. Thus a
+finite poset $P$ embeds in $\mathbb S^P$ by
+\[
+       x\longmapsto \bigl(\mathbf{1}_{p\le x}\bigr)_{p\in P}.
+\]
+Indeed the inverse images of the positive coordinate tests are precisely
+the principal opens, and they form a basis distinguishing the points.
+Already $C_4$ (two minima below two maxima) shows what this description
+can forget. It embeds in a contractible cube, although its own order
+complex is a circle. A retract would have to be contractible as well.
+
+One can keep all the opens and remember their relations. Write
+$\mathcal O(P)$ for the bounded distributive lattice of upper sets
+under inclusion. Its nonzero join-irreducibles are exactly the
+$\up{p}$, ordered as $P^{\mathrm{op}}$. Indeed every open is the union
+of its principal opens, and a union containing $p$ has a summand
+containing $\up{p}$. Conversely, in a finite distributive lattice
+each join-irreducible $j$ is join-prime by distributivity of $j\wedge(-)$.
+Every element is a join of such elements by induction. Taking the
+join-irreducibles below an element therefore identifies the lattice
+with all lower sets of its join-irreducibles, including the empty set.
+This is finite Birkhoff duality.
+
+\begin{proposition}\label{prop:open-lattice}
+Every bounded lattice homomorphism $h:\mathcal O(Q)\to\mathcal O(P)$
+is inverse image along a unique continuous map $P\to Q$.
+\end{proposition}
+\begin{proof}
+For $x\in P$, intersect the opens $U$ with $x\in h(U)$. The intersection
+still has this property by finiteness and preservation of meets and top.
+It is nonempty and join-irreducible by preservation of bottom and unions,
+so equals $\up{f(x)}$ for a unique $f(x)\in Q$. Thus
+$x\in h(U)$ exactly when $f(x)\in U$, giving continuity and uniqueness.
+\end{proof}
+
+In particular disjoint union gives the product of the two open lattices,
+whereas topological product gives their coproduct among finite bounded
+distributive lattices. The latter assertion also follows from the
+universal property by representing the target lattice as $\mathcal O(R)$
+by Birkhoff duality and pairing the two corresponding maps from $R$.
+The complemented elements are precisely the clopens, hence the unions
+of connected components. This distinction between components and
+product factors will recur in \cref{cor:product-aut}.

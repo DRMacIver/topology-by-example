@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.VanMillEberlein.Basic
+public import TopologyByExample.Spaces.SparseTwin017
 
 /-!
 # Van Mill's space is Corson compact

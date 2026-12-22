@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1006
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.op1006_of_borelConjecture"
+forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+points: 30
+notes: >-
+  In the Laver model a Tychonoff space with Pytkeev real function space is a
+  γ-space, hence Menger.

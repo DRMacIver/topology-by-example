@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DoubleJonesProperties
-public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CoordinateCardinalities
-public import TopologyByExample.Theorems.DoubleJonesMetacompact
-public import Mathlib.Topology.Separation.PerfectlyNormal
+import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Theorems.TinyBundle010
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Thomas's corkscrew

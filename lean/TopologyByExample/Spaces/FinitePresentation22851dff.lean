@@ -5,10 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0FullPi1CertBridge
-public import TopologyByExample.Wip.FiniteT0ReductionGroupPerfectCandidate
-public import TopologyByExample.Wip.HurewiczAcyclicProof
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
+public import TopologyByExample.Theorems.PromotedHurewiczAcyclicProof
 
 /-!
 # The fundamental group of finite-space candidate 22851dff

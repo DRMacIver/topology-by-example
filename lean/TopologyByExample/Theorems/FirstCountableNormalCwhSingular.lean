@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.FirstCountableNormalCwh
 public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Theorems.TinyBundle071
 
 /-!
 # The singular step of Tall's induction under GCH

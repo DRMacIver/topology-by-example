@@ -11,11 +11,19 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from collections.abc import Callable, Iterator, Sequence
+import heapq
 from itertools import combinations, product
 import json
 from math import gcd
 from pathlib import Path
 from typing import NamedTuple
+
+try:
+    from topology_by_example._query import poset_refinement as _NATIVE_REFINEMENT
+    from topology_by_example._query import poset_upper_sets as _NATIVE_UPPER_SETS
+except ImportError:
+    _NATIVE_REFINEMENT = None
+    _NATIVE_UPPER_SETS = None
 
 # Row i is the bit set of points <= i, including i itself. Search states use
 # a linear extension as their labelling.
@@ -56,6 +64,8 @@ def bits(mask: int) -> Iterator[int]:
 
 
 def upper_sets(order: Order) -> Order:
+    if _NATIVE_UPPER_SETS is not None and len(order) <= 64:
+        return tuple(_NATIVE_UPPER_SETS(list(order)))
     rows = [0] * len(order)
     for point, lower in enumerate(order):
         for below in bits(lower):
@@ -79,6 +89,8 @@ def ideal_extensions(order: Order) -> Iterator[Order]:
 
 def refinement(order: Order, upper: Order) -> tuple[tuple[int, ...], ...]:
     """Group points by a deterministic isomorphism-invariant color."""
+    if _NATIVE_REFINEMENT is not None and len(order) <= 64:
+        return tuple(tuple(g) for g in _NATIVE_REFINEMENT(list(order), list(upper)))
     colors = (0,) * len(order)
     while True:
         signatures = [
@@ -207,21 +219,26 @@ def automorphisms(down: Order, up: Order, *, fixed_point_free: bool = False,
         if not pending:
             yield tuple(image)
             return
-        point = min(bits(pending), key=lambda i: choices[i].bit_count())
+        # the first pending point with the fewest choices
+        point, fewest, left = -1, n + 1, pending
+        while left:
+            bit = left & -left
+            left ^= bit
+            i = bit.bit_length() - 1
+            count = choices[i].bit_count()
+            if count < fewest:
+                point, fewest = i, count
         rest = pending ^ (1 << point)
+        # the pending points below the point, above it and unrelated to it
+        below, above = down[point] & rest, up[point] & rest
+        others = [(i, 0 if below >> i & 1 else 1 if above >> i & 1 else 2) for i in bits(rest)]
         for target in bits(choices[point]):
             image[point] = target
             available = ~(1 << target)
+            allowed = (down[target] & available, up[target] & available, unrelated[target] & available)
             restricted = choices.copy()
-            for other in bits(rest):
-                other_bit = 1 << other
-                if down[point] & other_bit:
-                    allowed = down[target]
-                elif up[point] & other_bit:
-                    allowed = up[target]
-                else:
-                    allowed = unrelated[target]
-                restricted[other] &= allowed & available
+            for other, relation in others:
+                restricted[other] &= allowed[relation]
             yield from extend(restricted, rest)
 
     yield from extend(domains, whole)
@@ -500,8 +517,48 @@ def automorphism_properties(down: Order, up: Order, *,
         if seen > enumeration_limit:
             raise _EnumerationLimit
 
+    try:
+        from topology_by_example._query import (
+            poset_aut_group as _native_aut_group,
+            poset_find_first_aut as _native_first_aut,
+        )
+    except ImportError:
+        _native_aut_group = _native_first_aut = None
+
     order = None
     generators: list[Order] = []
+    if check_budget is None and _native_aut_group is not None and n > 0:
+        blocks = refinement(down, up)
+        init_all = [0] * n
+        init_fpf = [0] * n
+        for block in blocks:
+            mask = sum(1 << i for i in block)
+            for i in block:
+                init_all[i] = mask
+                init_fpf[i] = mask ^ (1 << i)
+        kind, _g, _p = _native_aut_group(n, down, up, init_all, enumeration_limit)
+        if kind == "rigid":
+            return True, True, n > 0
+        if kind in ("abelian", "nonabelian"):
+            abelian = kind == "abelian"
+            first_fpf = _native_first_aut(n, down, up, init_fpf)
+            return False, abelian, first_fpf is None
+        # kind == "limit": fall through to automorphism_generators
+        generators, lengths = automorphism_generators(down, up, check_budget=check_budget)
+        rigid = not generators
+        abelian = all(all(g[h[i]] == h[g[i]] for i in range(n))
+                      for k, g in enumerate(generators) for h in generators[:k])
+        order = 1
+        for length in lengths:
+            order *= length
+        if rigid:
+            return True, True, n > 0
+        if order <= ENUMERATION_LIMIT:
+            return False, abelian, not _has_fixed_point_free_element(generators, order, n,
+                                                                     check_budget=check_budget)
+        first_fpf = _native_first_aut(n, down, up, init_fpf)
+        return False, abelian, first_fpf is None
+
     try:
         rigid, pair = automorphism_group(down, up, check_budget=bounded)
         abelian = pair is None
@@ -592,22 +649,53 @@ def order_complex(points: int, down: Order) -> set[int]:
 
 
 def simplicial_core(simplices: set[int]) -> set[int]:
-    """Use elementary collapses to keep the algebraic computations small."""
+    """Use elementary collapses to keep the algebraic computations small.
+
+    Each step collapses a free face (a face of exactly one remaining simplex) into that simplex:
+    of the simplices with a free face the least, and of its free faces the one missing its least
+    point. The cofaces of each face are kept up to date, and the free faces wait in a heap in
+    that order (an entry that is no longer free is skipped when it comes up)."""
     remaining = set(simplices)
-    while True:
-        cofaces: dict[int, list[int]] = {}
-        for simplex in sorted(remaining):
-            for point in bits(simplex):
-                face = simplex ^ (1 << point)
-                if face:
-                    cofaces.setdefault(face, []).append(simplex)
-        for face, extensions in cofaces.items():
-            if len(extensions) == 1:
-                remaining.remove(face)
-                remaining.remove(extensions[0])
-                break
-        else:
-            return remaining
+    cofaces: dict[int, set[int]] = {}
+    for simplex in remaining:
+        rest = simplex
+        while rest:
+            bit = rest & -rest
+            rest ^= bit
+            face = simplex ^ bit
+            if face:
+                found = cofaces.get(face)
+                if found is None:
+                    cofaces[face] = {simplex}
+                else:
+                    found.add(simplex)
+    free = []
+    for face, extensions in cofaces.items():
+        if len(extensions) == 1:
+            (simplex,) = extensions
+            free.append((simplex, (simplex ^ face).bit_length() - 1))
+    heapq.heapify(free)
+    while free:
+        simplex, point = heapq.heappop(free)
+        face = simplex ^ (1 << point)
+        extensions = cofaces[face]
+        if len(extensions) != 1 or simplex not in extensions:
+            continue
+        remaining.remove(face)
+        remaining.remove(simplex)
+        for removed in (face, simplex):
+            rest = removed
+            while rest:
+                bit = rest & -rest
+                rest ^= bit
+                below = removed ^ bit
+                if below:
+                    extensions = cofaces[below]
+                    extensions.discard(removed)
+                    if len(extensions) == 1:
+                        (other,) = extensions
+                        heapq.heappush(free, (other, (other ^ below).bit_length() - 1))
+    return remaining
 
 
 def boundary_rank_and_torsion(matrix: list[list[int]], width: int) -> tuple[int, bool]:
@@ -616,6 +704,17 @@ def boundary_rank_and_torsion(matrix: list[list[int]], width: int) -> tuple[int,
     Divisibility between diagonal entries is unnecessary: rank and whether
     the cokernel has torsion are invariant under the row/column operations.
     """
+    try:
+        from topology_by_example._query import boundary_rank_and_torsion as _native_brt
+    except ImportError:
+        _native_brt = None
+    if _native_brt is not None:
+        try:
+            res = _native_brt(matrix, width)
+            if res is not None:
+                return res
+        except OverflowError:
+            pass
     rank = 0
     torsion = False
     height = len(matrix)
@@ -729,10 +828,17 @@ def fundamental_presentation(simplices: set[int]) -> tuple[set[int], list[Word]]
         if word:
             relators.append(word)
 
+    # (which letter a relator gives depends on the relator alone, so it is found once per
+    # relator, and a substitution rewrites only the relators that have the letter)
+    eliminable: dict[Word, int | None] = {}
     while True:
         for index, word in enumerate(relators):
-            multiplicity = Counter(abs(symbol) for symbol in word)
-            symbol = next((symbol for symbol in word if multiplicity[abs(symbol)] == 1), None)
+            if word in eliminable:
+                symbol = eliminable[word]
+            else:
+                multiplicity = Counter(abs(symbol) for symbol in word)
+                symbol = eliminable[word] = next(
+                    (symbol for symbol in word if multiplicity[abs(symbol)] == 1), None)
             if symbol is not None:
                 break
         else:
@@ -746,7 +852,7 @@ def fundamental_presentation(simplices: set[int]) -> tuple[set[int], list[Word]]
         relators.pop(index)
         relators = [
             reduced for word in relators
-            if (reduced := reduce_word(
+            if (reduced := word if symbol not in word and -symbol not in word else reduce_word(
                 replacement for letter in word
                 for replacement in substitutions.get(letter, (letter,))
             ))
@@ -826,9 +932,36 @@ def decoration_values(down: Order, up: Order | None = None, *,
     abelian homeomorphism group, homeomorphism fixed-point property) are None.
     """
     n = len(down)
-    whole = (1 << n) - 1
     if up is None:
         up = upper_sets(down)
+    if with_automorphisms:
+        rigid, abelian_aut, homeo_fixed = automorphism_properties(down, up, check_budget=check_budget)
+    else:
+        rigid = abelian_aut = homeo_fixed = None
+    try:
+        from topology_by_example._query import poset_decoration_flags as _native_flags
+    except ImportError:
+        _native_flags = None
+    if _native_flags is not None:
+        (
+            discrete, indiscrete, empty, size_one, almost_discrete, uniquely_homogeneous,
+            normal, completely_normal, semiregular, extremally_disconnected, dim_at_most_one,
+            connected, hereditarily_connected, hyperconnected, ultraconnected, biconnected_v,
+            has_dispersion_point,
+        ) = _native_flags(n, down, up)
+        return {
+            "discrete": discrete, "indiscrete": indiscrete, "empty": empty, "size-one": size_one,
+            "almost-discrete": almost_discrete, "uniquely-homogeneous": uniquely_homogeneous,
+            "rigid": rigid, "abelian-homeomorphism-group": abelian_aut,
+            "normal": normal, "completely-normal": completely_normal,
+            "semiregular": semiregular, "extremally-disconnected": extremally_disconnected,
+            "dim-at-most-one": dim_at_most_one, "connected": connected,
+            "hereditarily-connected": hereditarily_connected, "hyperconnected": hyperconnected,
+            "ultraconnected": ultraconnected, "biconnected": biconnected_v,
+            "has-dispersion-point": has_dispersion_point,
+            "homeomorphism-fixed-point-property": homeo_fixed,
+        }
+    whole = (1 << n) - 1
     adjacency = tuple(lower | upper for lower, upper in zip(down, up, strict=True))
     connected = next(connected_components(adjacency, whole), 0) == whole
     minima = sum(1 << i for i, lower in enumerate(down) if lower.bit_count() == 1)
@@ -853,10 +986,6 @@ def decoration_values(down: Order, up: Order | None = None, *,
         interior = sum(1 << i for i, row in enumerate(up) if row & closure == row)
         return interior == upper
 
-    if with_automorphisms:
-        rigid, abelian_aut, homeo_fixed = automorphism_properties(down, up, check_budget=check_budget)
-    else:
-        rigid = abelian_aut = homeo_fixed = None
     return {
         "discrete": discrete, "indiscrete": n <= 1, "empty": n == 0, "size-one": n == 1,
         "almost-discrete": n - maxima.bit_count() == 1,

@@ -5,8 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.UpperBoundClauses
+public import TopologyByExample.Slices.FiniteT0.UpperBoundMaps
 public import TopologyByExample.Slices.FiniteT0.Witnesses
+
+/-!
+# `TopologyByExample.Slices.FiniteT0.UpperBoundFinal`
+
+Exact count of 230 realised projected finite T₀ rows.
+
+This file was refactored by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+-- Source: TopologyByExample.Slices.FiniteT0.UpperBoundFinal
+section _Consolidated_004
 
 /-!
 # Exactly 230 projected finite T₀ rows
@@ -27,3 +38,7 @@ theorem ncard_realisedProjections : realisedProjections.ncard = 230 :=
   le_antisymm ncard_realisedProjections_le Witnesses.le_ncard_realisedProjections
 
 end TopologyByExample.FinitePoset.UpperBound
+
+end
+
+end _Consolidated_004

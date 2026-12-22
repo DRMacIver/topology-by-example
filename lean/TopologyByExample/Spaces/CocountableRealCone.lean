@@ -5,18 +5,14 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.CocountableReals
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.PolishSpacesOperators
+public import TopologyByExample.Theorems.SparseTwin046
 public import TopologyByExample.Theorems.UniformConeTransfers
 import TopologyByExample.Operators.CoreProductTransfers
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.HyperconnectedSobriety
-import TopologyByExample.Theorems.Indiscrete
-import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.UniformConeMetacompact
-import TopologyByExample.Theorems.WeakSeparationSum
+import TopologyByExample.Theorems.SparseTwin068
+import TopologyByExample.Theorems.SparseTwin085
+import TopologyByExample.Theorems.TinyBundle028
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Uniform cones with KC square

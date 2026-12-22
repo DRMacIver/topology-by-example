@@ -1,0 +1,18 @@
+id: 2026-12-20-deklanw-fan-selection
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+scope: all
+base_snapshot: 2026-12-20-unique-limits-0fc013d3e
+head_snapshot: 2026-12-20-fan-selection-7bf03eb1a
+delta_bits_mature: 0.078222743
+delta_bits_cooldown: 0.0
+points: 234
+commit: 7bf03eb1a
+notes: >-
+  Eight implications on strong fan tightness, point stabilizers and torsion
+  in dimension at most one exclude 275,012,616,993,922,175 ZFC profiles and
+  83,760,073,038,470,028 profiles from the consistency upper bound. Both
+  witness counts are recomputed with the same construction families.

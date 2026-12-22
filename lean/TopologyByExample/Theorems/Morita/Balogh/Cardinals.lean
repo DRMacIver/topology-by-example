@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Defs
-public import TopologyByExample.Theorems.KappaDowker.Cardinals
+public import TopologyByExample.Theorems.SparseTwin070
+public import TopologyByExample.Theorems.SparseTwin080
 
 /-!
 # Cardinal bookkeeping for Balogh's nonshrinking-cover spaces

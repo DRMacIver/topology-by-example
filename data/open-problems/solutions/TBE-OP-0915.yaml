@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0915
+resolution: literature_resolution
+side: consistent
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CookPlanePartition.cook_of_ma
+forcing_declaration: TopologyByExample.Forcing.martinAxiomSigmaCentredIndependentOfZFC
+points: 90
+notes: >-
+  Under Martin's axiom for σ-centred orders, every partition of the plane into
+  compact sets has at least continuum many pieces. A path meeting two pieces
+  induces a nontrivial closed partition of the interval. Removing the interiors
+  leaves a nonempty compact set on which the pieces are nowhere dense. Its
+  nonempty relatively open sets form a σ-centred order by separability.
+  For the interval theorem under full MA, see the closing remark crediting
+  Booth and Weiss in A. W. Miller, Covering 2^ω with ω₁ disjoint closed sets,
+  Kleene Symposium (1980), 415–421, https://people.math.wisc.edu/~awmille1/res/cov.pdf.
+  The weaker hypothesis used here also holds with continuum ℵ₂ in Model 7a.
+  This gives one consistency direction. The ZFC question remains open.

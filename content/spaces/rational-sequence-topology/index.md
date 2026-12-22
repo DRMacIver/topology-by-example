@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RationalSequence
-  module: TopologyByExample.Spaces.RationalSequence
+  module: TopologyByExample.Spaces.SparseTwin051
 references:
   - {source: steen-seebach-2e, locator: "Example 65"}
 forms:

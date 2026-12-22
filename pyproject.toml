@@ -31,15 +31,23 @@ requires = ["maturin>=1.7,<2.0"]
 build-backend = "maturin"
 
 [tool.maturin]
+manifest-path = "rust/tbe-query-py/Cargo.toml"
 python-source = "src"
-manifest-path = "rust/tbe-rows-py/Cargo.toml"
-module-name = "topology_by_example._rows_rs"
-features = ["pyo3/extension-module"]
-profile = "release"
+module-name = "topology_by_example._query"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra -n auto --dist loadgroup"
 markers = [
     "integration: validates the full canonical content, source layers, or generated site (excluded by -m 'not integration')",
+]
+
+[tool.uv]
+# Rebuild the Rust extension (topology_by_example._query) whenever its sources change.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "rust/Cargo.toml" },
+    { file = "rust/Cargo.lock" },
+    { file = "rust/*/Cargo.toml" },
+    { file = "rust/*/src/**/*.rs" },
 ]

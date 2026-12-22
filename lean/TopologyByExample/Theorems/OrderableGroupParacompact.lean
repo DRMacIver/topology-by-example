@@ -5,12 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.FirstCountableGroup
 public import TopologyByExample.Theorems.Refinements
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import Mathlib.Topology.Algebra.OpenSubgroup
-public import Mathlib.Topology.Order.LeftRightNhds
-public import Mathlib.SetTheory.Cardinal.Arithmetic
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Orderable topological groups are hereditarily paracompact

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1787
+resolution: literature_resolution
+side: consistent
+date: "2026-12-17"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Antigravity"
+model: "Gemini"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsCardinalAndEfimov.tbe_op_1787"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+notes: "Surfaced by the topological space query engine after fixing axiom-sweep pre-filtering and cardinal-bridge separation scoring; witnessed by the cube of Kunen's CH ccc Corson compactum."
+points: 30

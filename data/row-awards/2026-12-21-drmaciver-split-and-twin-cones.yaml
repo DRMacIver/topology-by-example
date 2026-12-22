@@ -1,0 +1,16 @@
+id: 2026-12-21-drmaciver-split-and-twin-cones
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-0552-fb8646f6f
+head_snapshot: 2026-12-21-0636-c25457f47
+delta_bits_mature: 0.10280643919772814
+points: 308
+commit: c25457f47
+notes: >-
+  David R. MacIver directed the negative splitting and tagged space
+  constructions in #1421 and the joined cones in #1423. These were the
+  only changes to the counting inputs between the two measurements.
+  The intervening award in #1422 recorded an earlier gain.

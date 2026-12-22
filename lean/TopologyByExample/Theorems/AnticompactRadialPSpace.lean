@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Theorems.CompactHausdorffProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Anticompact radial spaces are P-spaces

@@ -23,6 +23,23 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: michael-1981-selections
+  kind: reference
+  authors: [Ernest Michael]
+  title: Continuous selections and countable sets
+  year: 1981
+  journal: Fundamenta Mathematicae
+  volume: 111
+  pages: 1–10
+  doi: 10.4064/fm-111-1-1-10
+
+- id: lattenero-reentry
+  kind: reference
+  authors: [Damián Rafael Lattenero]
+  title: "The Extended Real Line with Reentry: A Compact Path-Connected US-not-KC Space"
+  year: 2026
+  url: https://arxiv.org/abs/2603.03228v6
+
 - id: miller-1937-biconnected
   kind: reference
   authors: [Edwin W. Miller]
@@ -178,6 +195,15 @@
     "S.W." (April 1970). The EPUB has no printed page numbers: cite by section
     number, item number and exercise label.
 
+- id: shulman-2008-set-theory
+  kind: reference
+  authors: [Michael A. Shulman]
+  title: Set theory for category theory
+  year: 2008
+  url: https://arxiv.org/abs/0810.1279
+  notes: >-
+    Section 9 states that the existence of a measurable cardinal implies
+    the failure of the axiom of constructibility.
 - id: godel-1940
   kind: reference
   authors:
@@ -196,6 +222,12 @@
     (back-historical-notes.txt) credit it with the consistency of the
     (generalized) continuum hypothesis with the axioms of set theory.
 
+- id: juhasz-soukup-szentmiklossy-1996-cohen
+  kind: reference
+  authors: [István Juhász, Lajos Soukup, Zoltán Szentmiklóssy]
+  title: Combinatorial principles from adding Cohen reals
+  year: 1996
+  url: https://arxiv.org/abs/math/9605211
 - id: cohen-1963
   kind: reference
   authors:
@@ -247,6 +279,15 @@
     point b. Received 3 March 1980, revised 6 May 1980; MSC (1970) 54D10,
     54C30. The space formalised here (mysior-space) is the paper's space,
     with the extra point a written as infinity.
+
+- id: bardyla-supina-zdomskyy-functional
+  kind: reference
+  authors: [Serhii Bardyla, Jaroslav Šupina, Lyubomyr Zdomskyy]
+  title: Ideal approach to convergence in functional spaces
+  year: 2023
+  publisher: arXiv
+  url: https://arxiv.org/abs/2111.05049
+  notes: "Version 3, 11 May 2023. Theorem 3.1 and its application to the Pytkeev property."
 
 - id: bardyla-nyikos-zdomskyy-2025
   kind: reference
@@ -470,6 +511,13 @@
     Page 556 restates Roy’s construction with positive line numbers and gives
     the boundary neighbourhoods on lines one and two explicitly.
 
+- id: hatcher-algebraic-topology
+  kind: reference
+  authors: [Allen Hatcher]
+  title: Algebraic Topology
+  year: 2002
+  publisher: Cambridge University Press
+  url: https://pi.math.cornell.edu/~hatcher/AT/ATch3.pdf#page=52
 - id: hart-2023-modified-cocountable
   kind: reference
   authors: [K. P. Hart]
@@ -730,6 +778,12 @@
   notes: The publisher’s primary PDF was checked, especially §4. It gives Simon’s
     finite-function independent linked matrix and the finite-column OK-filter recursion.
     The row-lifted initial filter used here is proved directly.
+- id: hoehn-maldonado-garcia-2025-graphs
+  kind: reference
+  authors: [Logan C. Hoehn, Hugo Adrian Maldonado-Garcia]
+  title: Combinatorial n-od covers of graphs
+  year: 2025
+  url: https://arxiv.org/abs/2506.11979
 - id: hart-van-mill-2025
   kind: reference
   authors:
@@ -778,6 +832,14 @@
     characterization by the Boolean Cantor and Du Bois-Reymond separation conditions
     for perfect zero-dimensional compact spaces. CH is a standing hypothesis on p. 36.
     The equivalent F-space/G-delta formulation is checked in Handbook chapter 11, §1.2.
+
+- id: simon-tsaban-2006-pytkeev
+  kind: reference
+  authors: [Petr Simon, Boaz Tsaban]
+  title: On the Pytkeev property in spaces of continuous functions
+  year: 2006
+  publisher: arXiv
+  url: https://arxiv.org/abs/math/0606270
 
 - id: simon-1971-rudin
   kind: reference
@@ -1102,6 +1164,16 @@
   notes: arXiv preprint arXiv:1208.5424v2 (version dated 28 Mar 2015); the title page prints the author
     line as 'M. MALLIARIS AND S. SHELAH AND S. SHELAH'.
 
+- id: miller-1980-disjoint-closed-sets
+  kind: reference
+  authors:
+    - Arnold W. Miller
+  title: 'Covering $2^\omega$ with $\omega_1$ disjoint closed sets'
+  year: 1980
+  notes: >-
+    In The Kleene Symposium (J. Barwise, H. J. Keisler and K. Kunen, eds.), Studies in Logic and the
+    Foundations of Mathematics 101, North-Holland, pp. 415-421.
+
 - id: miller-1995-descriptive-set-theory-forcing
   kind: reference
   authors:
@@ -1325,6 +1397,27 @@
   publisher: Topology and its Applications 35, 137–152
   url: https://doi.org/10.1016/0166-8641(90)90099-N
 
+- id: van-mill-2008-rigid-open
+  kind: reference
+  authors: [Jan van Mill]
+  title: A countable dense homogeneous space with a dense rigid open subspace
+  year: 2008
+  journal: Fundamenta Mathematicae
+  volume: 201
+  pages: 91–98
+  doi: 10.4064/fm201-1-3
+  url: https://doi.org/10.4064/fm201-1-3
+- id: van-mill-2013-n-homogeneity
+  kind: reference
+  authors: [Jan van Mill]
+  title: On Countable Dense and n-homogeneity
+  year: 2013
+  journal: Canadian Mathematical Bulletin
+  volume: 56
+  number: 4
+  pages: 860–869
+  doi: 10.4153/CMB-2011-201-0
+  url: https://doi.org/10.4153/CMB-2011-201-0
 - id: van-mill-2013-unique-homogeneity
   kind: reference
   authors: [Jan van Mill]
@@ -1456,6 +1549,17 @@
     Preprint arXiv:2609.40191. Gives a countable meet-continuous complete
     lattice with sober Scott space that is not C_σ-determined. Used in
     TBE-OP-2255.
+
+- id: gruenhage-2011-d-spaces
+  kind: reference
+  authors: [Gary Gruenhage]
+  title: A survey of D-spaces
+  year: 2011
+  publisher: American Mathematical Society
+  url: https://webhome.auburn.edu/~gruengf/papers/dsurv5.pdf
+  notes: >-
+    Set Theory and its Applications, Contemporary Mathematics 533, pp. 13–28.
+    Locators refer to the linked manuscript.
 
 - id: tsaban-2026-d-space
   kind: reference
@@ -1623,6 +1727,22 @@
   year: 2003
   series: Encyclopedia of Mathematics and its Applications, vol. 93
   publisher: Cambridge University Press, Cambridge
+- id: tao-2011-gleason
+  kind: reference
+  authors: [Terence Tao]
+  title: Gleason’s lemma
+  year: 2011
+  url: https://terrytao.wordpress.com/2011/07/12/gleasons-lemma/
+- id: hofmann-morris-2000-dimension
+  kind: reference
+  authors: [Karl H. Hofmann, Sidney A. Morris]
+  title: Transitive Actions of Compact Groups and Topological Dimension
+  year: 2000
+  journal: Journal of Algebra
+  volume: 234
+  pages: 454–479
+  doi: 10.1006/jabr.2000.8543
+  url: https://www.sidneymorris.net/Morris125.pdf
 - id: hart-van-mill-simon-2014-recent-progress-iii
   kind: reference
   authors:
@@ -1634,6 +1754,15 @@
   publisher: Atlantis Press / Springer
   isbn: 978-94-6239-023-2
   notes: Third survey volume covering post-OPIT-II progress and updated open problem lists (2002-2013)
+- id: kuperberg-1990-knaster
+  kind: reference
+  authors: [Krystyna Kuperberg]
+  title: On the bihomogeneity problem of Knaster
+  year: 1990
+  journal: Transactions of the American Mathematical Society
+  volume: 321
+  pages: 129–143
+
 - id: hrusak-van-mill-2018-cdh-open-problems
   kind: reference
   authors:
@@ -1716,6 +1845,18 @@
   year: 2021
   url: https://arxiv.org/abs/2103.03153
   notes: Two problems concerning Eberlein compacta
+- id: markov-1945-free-topological-groups
+  kind: reference
+  authors:
+  - A. A. Markov
+  title: On free topological groups
+  year: 1945
+  journal: Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya
+  volume: 9
+  number: 1
+  pages: 3–64
+  url: https://www.mathnet.ru/eng/im3627
+  notes: In Russian, with an English summary.
 - id: mauldin-schlee-1989-borel-selections
   kind: reference
   authors:
@@ -2598,6 +2739,15 @@
   publisher: Birkhäuser
   isbn: 978-3-7643-8528-6
   notes: Definitive monograph on minimal walks, rho-functions, S/L spaces, and Aronszajn trees
+- id: sakai-2003-function-spaces
+  kind: reference
+  authors: [Masami Sakai]
+  title: The Pytkeev property and the Reznichenko property in function spaces
+  edition: null
+  year: 2003
+  publisher: Note di Matematica 22 (2), 43–52
+  isbn: null
+  url: https://ese-journals.unisalento.it/index.php/notemat/article/download/i15900932v22n2p43/985
 - id: tsaban-2003-selection-milestone
   kind: reference
   authors:
@@ -2770,6 +2920,16 @@
     From a combinatorial principle of V = L, a first countable paranormal
     space with a closed discrete set that is not a regular G-delta; p. 222-223
     discuss Watson's theorem on countably paracompact spaces.
+- id: laver-1976-borel
+  kind: reference
+  authors: [Richard Laver]
+  title: On the consistency of Borel's conjecture
+  year: 1976
+  journal: Acta Mathematica
+  volume: 137
+  pages: 151–169
+  doi: 10.1007/BF02392416
+
 - id: lawrence-1996-box-product-uncountably-many-real-lines
   kind: reference
   authors: [L. Brian Lawrence]
@@ -2796,6 +2956,14 @@
     Consistently, every compact space whose square is hereditarily normal is
     metrizable (Corollary 6.6, from SA_ω₁ followed by forcing with a coherent
     Souslin tree).
+- id: goldstern-judah-shelah-1993-strong-measure-zero
+  kind: reference
+  authors: [Martin Goldstern, Haim Judah, Saharon Shelah]
+  title: Strong measure zero sets without Cohen reals
+  year: 1993
+  publisher: The Journal of Symbolic Logic 58, 1323–1341
+  doi: 10.2307/2275146
+  url: https://shelah.logic.at/files/95913/438.pdf
 - id: blass-shelah-1987-simple-p-points-rk-directed
   kind: reference
   authors: [Andreas Blass, Saharon Shelah]
@@ -2895,6 +3063,53 @@
   publisher: Advances in Mathematics 335, 170–179
   doi: 10.1016/j.aim.2018.06.016
   url: https://arxiv.org/abs/1806.10385
+- id: caruvana-clontz-holshouser-2024-selection
+  kind: reference
+  authors: [Christopher Caruvana, Steven Clontz, Jared Holshouser]
+  title: On traditional Menger and Rothberger variations
+  year: 2024
+  journal: Applied General Topology
+  volume: '25'
+  number: '2'
+  pages: 519–552
+  doi: 10.4995/agt.2024.21437
+  url: https://arxiv.org/abs/2403.19789
+- id: mathoverflow-510750
+  kind: reference
+  authors: [Christopher Sorg]
+  title: Answer to “Is countable box product of real lines a cozero complemented space?”
+  publisher: MathOverflow
+  year: 2026
+  url: https://mathoverflow.net/a/510750
+- id: clontz-dow-2018-almost-compatible
+  kind: reference
+  authors: [Steven Clontz, Alan Dow]
+  title: Almost compatible functions and infinite length games
+  year: 2018
+  journal: Rocky Mountain Journal of Mathematics
+  doi: 10.1216/RMJ-2018-48-2-463
+  url: https://webpages.charlotte.edu/adow/InfiniteGames.pdf
+- id: tsaban-zdomskyy-2016-amalgamation
+  kind: reference
+  authors: [Boaz Tsaban, Lyubomyr Zdomskyy]
+  title: Arhangel’skiĭ sheaf amalgamations in topological groups
+  year: 2016
+  journal: Fundamenta Mathematicae
+  doi: 10.4064/fm994-1-2016
+  url: https://u.cs.biu.ac.il/~tsaban/Pdf/PublishedBackUp/ArhanGpsBU.pdf
+- id: yajima-1989-shrinking
+  kind: reference
+  authors: [Yukinobu Yajima]
+  title: The shrinking property of Σ-products
+  year: 1989
+  journal: Tsukuba Journal of Mathematics
+  url: https://scispace.com/pdf/the-shrinking-property-of-sigma-products-2pre69y97m.pdf
+- id: nyikos-screenable-dowker
+  kind: reference
+  authors: [Peter Nyikos]
+  title: Some screenable, σ-relatively discrete Dowker spaces
+  year: null
+  url: https://citeseerx.ist.psu.edu/document?doi=c80bb78f74412ea0862c63b5c6c12ba3b3c186ef&repid=rep1&type=pdf
 - id: pikul-2020-locally-ordered
   kind: reference
   authors: [Piotr Pikul]
@@ -2903,3 +3118,305 @@
   publisher: Reports on Mathematical Logic 55, 113–141
   doi: 10.4467/20842589RM.20.006.12438
   url: https://rml.tcs.uj.edu.pl/rml-55/06-Pikul.pdf
+- id: friedl-nagel-orson-powell-2025
+  kind: reference
+  authors: [Stefan Friedl, Matthias Nagel, Patrick Orson, Mark Powell]
+  title: The foundations of four-manifold theory in the topological category
+  year: 2025
+  journal: NYJM Monographs
+  url: https://nyjm.albany.edu/m/2025/6p.pdf
+- id: hart-junnila-van-mill-1985
+  kind: reference
+  authors: [Klaas Pieter Hart, Heikki Junnila, Jan van Mill]
+  title: A Dowker group
+  year: 1985
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  url: https://www.dml.cz/bitstream/handle/10338.dmlcz/106416/CommentatMathUnivCarol_026-1985-4_16.pdf
+- id: balogh-rudin-1992
+  kind: reference
+  authors: [Zoltán Balogh, Mary Ellen Rudin]
+  title: Monotone normality
+  year: 1992
+  journal: Topology and its Applications
+  doi: 10.1016/0166-8641(92)90066-9
+  url: https://www.sciencedirect.com/science/article/pii/0166864192900669
+- id: clontz-gruenhage-2014
+  kind: reference
+  authors: [Steven Clontz, Gary Gruenhage]
+  title: Proximal compact spaces are Corson compact
+  year: 2014
+  journal: Topology and its Applications
+  doi: 10.1016/j.topol.2014.05.010
+  url: https://www.sciencedirect.com/science/article/pii/S0166864114002223
+- id: tkachuk-2024
+  kind: reference
+  authors: [V. V. Tkachuk]
+  title: A compact space K is Corson compact if and only if Cₚ(K) has a dense lc-scattered subspace
+  year: 2024
+  journal: Journal of Mathematical Analysis and Applications
+  doi: 10.1016/j.jmaa.2023.127992
+  url: https://www.sciencedirect.com/science/article/abs/pii/S0022247X23009952
+- id: mccord-1966-finite-spaces
+  kind: reference
+  authors: [Michael C. McCord]
+  title: Singular homology groups and homotopy groups of finite topological spaces
+  year: 1966
+  journal: Duke Mathematical Journal
+  volume: 33
+  pages: 465–474
+  doi: 10.1215/S0012-7094-66-03352-7
+- id: barmak-2011-finite-spaces
+  kind: reference
+  authors: [Jonathan A. Barmak]
+  title: Algebraic Topology of Finite Topological Spaces and Applications
+  year: 2011
+  publisher: Springer
+  notes: Lecture Notes in Mathematics 2032
+  doi: 10.1007/978-3-642-22003-6
+
+- id: mathse-5012078
+  kind: reference
+  authors: [David Gao]
+  title: "High-level overview and detailed proof that monotonically normal spaces are countably paracompact"
+  edition: null
+  year: 2024
+  publisher: Mathematics Stack Exchange
+  isbn: null
+  url: https://math.stackexchange.com/questions/5012078/high-level-overview-and-detailed-proof-that-monotonically-normal-spaces-are-coun
+  notes: Answer posted on 16 December 2024. The proof here uses sequences indexed by lower bounds on ranks.
+
+- id: mack-directed-covers
+  kind: reference
+  authors: [John Mack]
+  title: Directed covers and paracompact spaces
+  edition: null
+  year: 1967
+  publisher: Canadian Journal of Mathematics 19
+  isbn: null
+  doi: 10.4153/CJM-1967-059-0
+  url: https://doi.org/10.4153/CJM-1967-059-0
+
+- id: choodnovsky-1978
+  kind: reference
+  authors: [D. V. Choodnovsky]
+  title: Sequentially continuous mappings of product spaces
+  edition: null
+  year: 1978
+  publisher: "Séminaire Maurey-Schwartz, exposé 4, École Polytechnique"
+  isbn: null
+  url: https://www.numdam.org/item/SAF_1977-1978____A3_0/
+
+- id: borodulin-nadzieja-inamdar-2017-measures-slaloms
+  kind: reference
+  authors: [Piotr Borodulin-Nadzieja, Tanmay Inamdar]
+  title: Measures and slaloms
+  edition: null
+  year: 2017
+  publisher: "Fundamenta Mathematicae 239, 149–176"
+  isbn: null
+  doi: 10.4064/fm318-10-2016
+  url: https://www.impan.pl/shop/en/publication/transaction/download/product/91800
+
+- id: banakh-et-al-suslinian-number
+  kind: reference
+  authors: [T. Banakh, V. V. Fedorchuk, J. Nikiel, M. Tuncali]
+  title: The Suslinian number and other cardinal invariants of continua
+  edition: null
+  year: 2009
+  publisher: arXiv
+  isbn: null
+  url: https://arxiv.org/abs/0903.0813
+
+- id: swardson-1984-closed-sets
+  kind: reference
+  authors: [Mary Anne Swardson]
+  title: The character of certain closed sets
+  year: 1984
+  journal: Canadian Journal of Mathematics
+  volume: 36
+  pages: 38–57
+  url: https://doi.org/10.4153/CJM-1984-004-1
+
+- id: wage-1976-extremally-disconnected
+  kind: reference
+  authors: [Michael L. Wage]
+  title: Extremally disconnected S-spaces
+  year: 1976
+  journal: Topology Proceedings
+  volume: 1
+  pages: 181–185
+  url: https://topology.nipissingu.ca/tp/reprints/v01/tp01019s.pdf
+
+- id: fitzpatrick-white-zhou-1992
+  kind: reference
+  authors: [Ben Fitzpatrick Jr., James M. S. White, Zhou Hao-xuan]
+  title: Homogeneity and σ-discrete sets
+  year: 1992
+  journal: Topology and its Applications
+  volume: 44
+  pages: 143–147
+  doi: 10.1016/0166-8641(92)90086-F
+
+- id: hevessy-2024-cdh
+  kind: reference
+  authors: [Michal Hevessy]
+  title: Countable dense homogeneous spaces
+  year: 2024
+  publisher: Charles University
+  url: https://dspace.cuni.cz/handle/20.500.11956/207845
+  notes: Master's thesis.
+
+- id: eda-kawamura-2000
+  kind: reference
+  authors: [Katsuya Eda, Kazuhiro Kawamura]
+  title: The singular homology of the Hawaiian earring
+  year: 2000
+  journal: Journal of the London Mathematical Society
+  volume: 62
+  pages: 305–310
+  url: https://people.math.rochester.edu/faculty/doug/otherpapers/eda-kawamura2.pdf
+
+- id: burke-1970-p-spaces
+  kind: reference
+  authors: [Dennis K. Burke]
+  title: On p-spaces and wΔ-spaces
+  year: 1970
+  journal: Pacific Journal of Mathematics
+  volume: 35
+  url: https://msp.org/pjm/1970/35-2/pjm-v35-n2-p04-s.pdf
+
+- id: nyikos-1978-two-problems
+  kind: reference
+  authors: [Peter J. Nyikos]
+  title: A survey of two problems
+  year: 1978
+  journal: Topology Proceedings
+  volume: 3
+  pages: 461–471
+  url: https://topology.nipissingu.ca/tp/reprints/v03/tp03210.pdf
+
+- id: rodrigues-katowice
+  kind: reference
+  authors: [Vinicius de Oliveira Rodrigues]
+  title: The Katowice problem for discrete spaces
+  year: 2026
+  notes: Manuscript communicated privately. Vinicius de Oliveira Rodrigues obtained the original proof by prompting Astra 6.3.
+
+- id: miller-tsaban-zdomskyy-products
+  kind: reference
+  authors:
+  - Arnold W. Miller
+  - Boaz Tsaban
+  - Lyubomyr Zdomskyy
+  title: 'Selective covering properties of product spaces, II: γ spaces'
+  edition: arXiv version 1310.8622v4
+  year: 2018
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/1310.8622v4
+  notes: Theorem 3.2 and the proof of Theorem 4.2 give stronger results for countable Borel ω-covers. The free coordinates in Definition 3.3 are used here for open covers.
+
+- id: arhangelskii-bella-fan-tightness
+  kind: reference
+  authors: ["A. V. Arhangel'skii", Angelo Bella]
+  title: Countable fan-tightness versus countable tightness
+  year: 1996
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 37
+  issue: 3
+  pages: 565–576
+  url: https://dml.cz/handle/10338.dmlcz/118863
+
+- id: farhangi-katznelson-2026
+  kind: reference
+  authors: [Sohail Farhangi]
+  title: Extensions of Katznelson’s Question and a hierarchy of recurrence properties
+  year: 2026
+  url: https://github.com/Sohail-Farhangi/Extensions-of-Katznelsons-Question-and-a-hierarchy-of-recurrence-properties/tree/f1505581dfffdf5140bb9b40c9d9a3554d103c19
+  notes: Proof project for the manuscript of 16 December 2026. The project credits OpenAI Codex with producing the formal proofs.
+
+- id: monothetic-glasner-2026
+  kind: reference
+  authors: [OpenAI Codex]
+  title: A monothetic Polish group answering Glasner’s question
+  year: 2026
+  url: https://github.com/Sohail-Farhangi/Lean-Certificates/tree/edd249e3a16cdc65c8fc4aa1650309e15cfd32ec
+  notes: Sohail Farhangi maintains the proof project for this research note of 16 December 2026.
+
+- id: ginsburg-sands-1979
+  kind: reference
+  authors: [John Ginsburg, Bill Sands]
+  title: Minimal infinite topological spaces
+  year: 1979
+  publisher: American Mathematical Monthly 86, 574–576
+  url: https://doi.org/10.1080/00029890.1979.11994858
+  notes: Crossref record checked. The selection proof was consulted in Benham et al., §2.
+- id: benham-et-al-ginsburg-sands-2024
+  kind: reference
+  authors: [Heidi Benham, Andrew DeLapo, Damir D. Dzhafarov, Reed Solomon, Java Darleen Villano]
+  title: The Ginsburg–Sands theorem and computability theory
+  year: 2024
+  publisher: arXiv
+  url: https://arxiv.org/abs/2402.05990v2
+  notes: Checked Theorem 1.1 and the account of the selection proof in §2.
+- id: matthews-mcmaster-1994
+  kind: reference
+  authors: [P. T. Matthews, T. B. M. McMaster]
+  title: A viewpoint on minimality in topology
+  year: 1994
+  publisher: Irish Mathematical Society Bulletin 32, 7–16
+  url: https://doi.org/10.33232/bims.0032.7.16
+  notes: Checked the definitions on pp. 8–9, the classification on p. 9 and Problem 1 on p. 15 in the original issue.
+- id: brian-toronto-2014
+  kind: reference
+  authors: [William Rea Brian]
+  title: The Toronto problem
+  year: 2014
+  publisher: Topology and its Applications 162, 76–90
+  url: https://doi.org/10.1016/j.topol.2013.11.009
+  notes: Checked Theorem 6.1 and Corollary 6.2 in the author’s manuscript and publication data in Crossref.
+
+- id: orenshtein-tsaban-2011
+  kind: reference
+  authors: [Tal Orenshtein, Boaz Tsaban]
+  title: Linear σ-additivity and some applications
+  year: 2011
+  journal: Transactions of the American Mathematical Society
+  volume: 363
+  pages: 3621–3637
+  url: https://arxiv.org/abs/0906.5136v3
+  notes: Checked the proofs of Theorems 2.8 and 5.2 in the preprint.
+
+- id: dias-scheepers-2015-selective
+  kind: reference
+  authors: [Rodrigo R. Dias, Marion Scheepers]
+  title: Selective games on binary relations
+  year: 2015
+  journal: Topology and its Applications
+  volume: 192
+  pages: 58–83
+  doi: 10.1016/j.topol.2015.05.071
+  url: https://arxiv.org/abs/1405.4929
+  notes: Checked the product results in sections 4 and 5 of the preprint and the publication data in Crossref.
+
+- id: dow-1990-two-classes
+  kind: reference
+  authors: [Alan Dow]
+  title: Two classes of Fréchet–Urysohn spaces
+  year: 1990
+  journal: Proceedings of the American Mathematical Society
+  doi: 10.1090/S0002-9939-1990-0975638-7
+  url: https://doi.org/10.1090/S0002-9939-1990-0975638-7
+- id: miller-tsaban-laver
+  kind: reference
+  authors: [Arnold W. Miller, Boaz Tsaban]
+  title: Point-cofinite covers in the Laver model
+  edition: arXiv version 0910.4063v2
+  year: 2010
+  url: https://arxiv.org/abs/0910.4063v2
+- id: mira-tall-analytic-ideals
+  kind: reference
+  authors: [Mira]
+  title: No tall analytic ideal is Ramsey
+  url: https://github.com/Mira-Cult/math/tree/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/set-theory/tall-analytic-ideals/lean
+  licence: MIT

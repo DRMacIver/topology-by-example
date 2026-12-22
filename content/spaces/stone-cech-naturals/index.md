@@ -17,7 +17,7 @@ forms:
 ---
 ## Definition
 
-An *ultrafilter* on $\mathbb{N}$ is a family $u$ of subsets of $\mathbb{N}$ that
+An *[ultrafilter](../../glossary/filter-and-ultrafilter.md)* on $\mathbb{N}$ is a family $u$ of subsets of $\mathbb{N}$ that
 does not contain $\emptyset$, contains every superset of each of its members and
 the intersection of any two of its members, and contains, for every
 $A \subseteq \mathbb{N}$, either $A$ or $\mathbb{N} \setminus A$. Let

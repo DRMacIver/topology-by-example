@@ -5,11 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.DoubleEndpointUS
-public import TopologyByExample.Operators.GapTransfers
-public import TopologyByExample.Theorems.UniformCone
-public import TopologyByExample.Theorems.DomainTheoryCore
+public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A contractible space with unique sequential limits that is not KC

@@ -6,14 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Theorems.CompactnessVariants
-public import TopologyByExample.Theorems.HahnMazurkiewicz
-public import TopologyByExample.Theorems.MetricSigmaBasis
-public import TopologyByExample.Theorems.WeightBounds
-import Mathlib.Analysis.Real.Cardinality
-import Mathlib.Topology.Compactification.OnePoint.Basic
-import TopologyByExample.Theorems.CardinalityBounds
-import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.TinyBundle067
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A nonseparable completely metrizable rigid space
@@ -97,10 +91,12 @@ abbrev Fiber (t : I) := ↥({puncture t}ᶜ : Set RigidSquare)
 /-- The disjoint sum of all punctures along the left edge. -/
 abbrev Space := Σ t, Fiber t
 
-private theorem puncture_injective : Injective puncture :=
+/-- The height of the missing point determines the puncture parameter. -/
+theorem puncture_injective : Injective puncture :=
   fun _ _ he ↦ congrArg (fun x : RigidSquare ↦ x.val.1.2) he
 
-private theorem connected_fiber (t : I) : ConnectedSpace (Fiber t) := by
+/-- The rigid square remains connected after deleting the marked point on its left edge. -/
+theorem connected_fiber (t : I) : ConnectedSpace (Fiber t) := by
   let b : I × I → RigidSquare := RigidAttachment.baseIncl
   let B := b '' ({((0 : I), t)}ᶜ : Set (I × I))
   have hB : IsPreconnected B :=
@@ -120,7 +116,8 @@ private theorem connected_fiber (t : I) : ConnectedSpace (Fiber t) := by
   · let a (z : RigidSubtree n) : RigidSquare :=
       ⟨(squareDenseSeq n, z.val), Or.inr ⟨n, rfl, z.property⟩⟩
     have hne : squareDenseSeq n ≠ (0, t) := fun h ↦
-      (dyadic_pos (Nat.unpair n).1).ne' (congrArg (fun u : I × I ↦ (u.1 : ℝ)) h)
+      (RigidDendriteConstruction.dyadic_pos (Nat.unpair n).1).ne'
+        (congrArg (fun u : I × I ↦ (u.1 : ℝ)) h)
     have htree : range a ⊆ {puncture t}ᶜ := by
       rintro _ ⟨z, rfl⟩ h
       exact hne (congrArg RigidAttachment.baseRetract h)
@@ -180,18 +177,18 @@ theorem locallyRelativelyCompactSpace : LocallyRelativelyCompactSpace Space :=
   inferInstance
 
 /-- The summands are open in a locally connected compact metric space. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   let := RigidSquare.compactSpace
   let := RigidSquare.metrizableSpace
   let := RigidSquare.locallyConnectedSpace
-  let : ∀ t, LocallyArcConnectedSpace (Fiber t) :=
-    fun _ ↦ Peano.locallyArcConnectedSpace_open isOpen_compl_singleton
+  let : ∀ t, LocallyInjectivelyPathConnectedSpace (Fiber t) :=
+    fun _ ↦ Peano.locallyInjectivelyPathConnectedSpace_open isOpen_compl_singleton
   let := metrizableSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- The sum is locally connected. -/
 theorem locallyConnectedSpace : LocallyConnectedSpace Space :=
-  let := locallyArcConnectedSpace
+  let := locallyInjectivelyPathConnectedSpace
   inferInstance
 
 private theorem uncountable_interval : Uncountable I := by

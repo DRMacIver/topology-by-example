@@ -1,0 +1,18 @@
+problem_id: TBE-OP-8998
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8998.curated100Frontier8998
+notes: >-
+  Remove from βℕ a free ultrafilter p that is a weak P-point of the remainder, and let the proper
+  closed sets be the closed subsets of βℕ missing p. The space is T₁ and not well-filtered (the
+  traces of the basic clopen neighbourhoods of p), sequentially discrete, and has the fixed-point
+  property, using Katětov's theorem that a map of ℕ fixing an ultrafilter U is the identity on a set
+  in U, proved here. The proof uses no hypothesis beyond ZFC. Not claimed as new. GPT-6.3 Astra
+  wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it, following Astra's
+  witness. An earlier formalization attempt skipped the problem; this retry succeeded. Separate
+  Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

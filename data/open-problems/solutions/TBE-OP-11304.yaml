@@ -1,0 +1,30 @@
+problem_id: TBE-OP-11304
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LadderFan.triple192
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 5
+    notes: >-
+      Under diamond the ladder fan is Fréchet–Urysohn, zero-dimensional and
+      strategically Rothberger. Its compact subsets are countable, so it
+      cannot be σ-compact. Regularity then excludes σ-relative compactness
+      and a Markov Menger strategy.
+  - resolution: proved
+    side: proved
+    date: "2026-12-19"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.FanCorollaries.compactFan"
+    points: 5
+    notes: >-
+      In ZFC the fan with Bernstein labels is Fréchet–Urysohn and strategically
+      Rothberger. Every compact subset is countable, so regularity precludes
+      a countable cover by relatively compact sets.

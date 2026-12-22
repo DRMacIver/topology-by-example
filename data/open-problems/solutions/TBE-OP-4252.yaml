@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4252
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterContinuumSides.gap
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The premise requires the negation of CH, so the implication holds under CH. This leaves the Hausdorff gap construction under MA and the negation of CH unresolved.

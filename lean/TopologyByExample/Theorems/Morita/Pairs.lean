@@ -5,8 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.DowkerAlephTwo.Ordinals
-public import TopologyByExample.Theorems.Morita.LemmaG
+public import TopologyByExample.Theorems.TinyBundle004
 
 /-!
 # Products with Bing's Example H and uncountable families of compact pairs

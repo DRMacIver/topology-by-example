@@ -5,12 +5,56 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.HarvestedImplications
-public import TopologyByExample.Theorems.WeightBounds
-public import TopologyByExample.Theorems.CountablyCompactGDelta
-public import TopologyByExample.Theorems.SeparationQuotientWeight
 import TopologyByExample.Theorems.CompactPerfectlyNormalSeparable
-import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.HarvestedImplications
+public import TopologyByExample.Theorems.TinyBundle067
+
+/-!
+# `TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight`
+
+Sparse DAG bundle of 2 module(s) preserving tree sparsity for parallel builds.
+
+This file was consolidated by Antigravity (Google's AI model) working under the
+direction of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+-- Source: TopologyByExample.Theorems.SeparationQuotientWeight
+section _Consolidated_001
+
+/-!
+# Weight of the separation quotient
+
+A base of the separation quotient pulls back to a base of the space of no greater cardinality.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+Deklan Webster.
+-/
+
+public section
+
+open Set TopologicalSpace Cardinal
+
+namespace SeparationQuotient
+
+universe u
+
+variable {X : Type u} [TopologicalSpace X]
+
+/-- A base of the separation quotient pulls back to a base of the space, so a bound on the
+weight of the quotient is a bound on the weight of the space. -/
+theorem weightAtMostContinuum_of_weightAtMostContinuum
+    [h : TopologyByExample.WeightAtMostContinuum (SeparationQuotient X)] :
+    TopologyByExample.WeightAtMostContinuum X := by
+  obtain ⟨B, hB, hc⟩ := h.out
+  exact ⟨⟨preimage mk '' B, isInducing_mk.isTopologicalBasis hB, mk_image_le.trans hc⟩⟩
+
+end SeparationQuotient
+
+end
+end _Consolidated_001
+
+-- Source: TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
+section _Consolidated_002
 
 /-!
 # Cardinality and weight of countably compact perfectly normal spaces
@@ -68,3 +112,6 @@ theorem weightAtMostContinuum_of_countablyCompactSpace_of_perfectlyNormalSpace
   exact SeparationQuotient.weightAtMostContinuum_of_weightAtMostContinuum
 
 end TopologyByExample
+
+end
+end _Consolidated_002

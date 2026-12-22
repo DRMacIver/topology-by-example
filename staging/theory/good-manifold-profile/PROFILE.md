@@ -8,12 +8,12 @@ This parcel proves consequences of actual `StageData D`, an origin topology
 `OriginProfile G S`, and `SurfaceControl D P`. It does not construct these data,
 assert the existence of the surface, publish a new space, or count study gains.
 
-The implementation is `TopologyByExample.Spaces.GoodManifoldStudy`. Its two
+The implementation is `TopologyByExample.Spaces.GoodManifoldPart04`. Its two
 declarations are in the namespace `TopologyByExample.GoodManifold.SurfaceControl`:
 
 - `study_facts H` gives the six direct facts below.
-- `study_profile H` gives all 28 property expressions in the exact order of
-  `notes/connectedness-separation-study/study.yaml`.
+- `study_profile H` gives the first 28 property expressions of
+  `content/slices/connectedness-separation-covering.md` in order.
 
 Both take the actual surface control `H` as an explicit argument. The club
 guessing sequence and stationary partition are parameters, not new axioms.
@@ -25,8 +25,8 @@ guessing sequence and stationary partition are parameters, not new axioms.
 | Hausdorff | true | `StageData.local_properties`, from coherent open plane stages |
 | Normal | true | `SurfaceControl.normalSpace` |
 | Completely normal | false | `OriginStageData.not_completelyNormalSpace` |
-| Arc connected | true | the `StageData.Space` instance, joining points within one plane stage |
-| Locally arc connected | true | the `StageData.Space` instance, using open plane charts |
+| Injectively path connected | true | the `StageData.Space` instance, joining points within one plane stage |
+| Locally injectively path connected | true | the `StageData.Space` instance, using open plane charts |
 | Countably metacompact | false | `OriginStageData.not_countablyMetacompactSpace` |
 
 These six are inclusion-minimal for coverage of all 28 coordinates under the
@@ -39,15 +39,15 @@ No additional countable-chain-condition fact is needed.
 
 The surface is T₀, T₁, Hausdorff, Urysohn, functionally Hausdorff, regular,
 completely regular, and normal. It is not completely normal or perfectly normal.
-It is connected, path connected, arc connected, locally connected, locally path
-connected, and locally arc connected. It is not biconnected, has no dispersion
+It is connected, path connected, injectively path connected, locally connected, locally path
+connected, and locally injectively path connected. It is not biconnected, has no dispersion
 point, and is not strongly connected. It is not totally path disconnected,
 totally disconnected, totally separated, zero-dimensional, scattered, discrete,
 metrizable, completely metrizable, or countably metacompact.
 
 The proof uses the existing general theorems. Normality and Hausdorffness give
 the remaining positive separation properties. Failure of complete normality
-excludes a singleton space. Arc connectedness then excludes biconnectedness,
+excludes a singleton space. Injective path connectedness then excludes biconnectedness,
 scatteredness, and total path disconnectedness. Dispersion points imply
 biconnectedness. Strong connectedness together with functional Hausdorffness
 would force a singleton. Connected zero-dimensional spaces are indiscrete,
@@ -56,14 +56,10 @@ properties follow by their existing implications.
 
 ## Validation and integration
 
-`check_profile.py` runs the real content renderer on a fresh temporary copy containing
-only a conditional test client with these six values. It generates the literal
-six-value checks, a proof of all 28 properties using the generator's own
-deduction proof writer, and a check of `study_profile` against the exact generated
-conjunction. The test client's type is `D.Space`; its checks are enclosed in
-explicit parameters `D`, `P`, and `H`. The temporary records are not a proposed
-space admission. Each run copies the current canonical content into a new
-directory and removes that copy after writing its check and report.
+`check_profile.py` reads the six direct facts, computes their closure and checks
+inclusion minimality. The catalogue verifier checks the two conjunctions against
+the compiled `study_facts` and `study_profile` theorems with explicit parameters
+`D`, `P` and `H`. The script writes only a JSON report.
 
 After existence is proved, the integrator should add only these six direct
 values to the actual surface. The other 22 values are obtained by existing

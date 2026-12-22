@@ -5,10 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.ErdosClopen
-public import TopologyByExample.Theorems.NormInfinityEmbedding
+public import TopologyByExample.Spaces.TinyBundle005
 public import TopologyByExample.Theorems.DispersionPoint
-public import Mathlib.Topology.Baire.Lemmas
 
 /-!
 # Erdős space with a point at infinity

@@ -5,13 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Order.IntermediateValue
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UnitInterval
-public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # The Khalimsky sequence interval
@@ -336,7 +330,7 @@ private theorem line_subset_of_partition {U V : Set KhalimskySequenceInterval}
     rw [hkeq]
     clear hle hn hkeq
     induction n with
-    | zero => simpa using hk₀
+    | zero => simpa only [Nat.cast_zero, add_zero] using hk₀
     | succ n ih =>
       have : k₀ + ↑(n + 1) = (k₀ + ↑n) + 1 := by push_cast; ring
       rw [this]
@@ -346,7 +340,7 @@ private theorem line_subset_of_partition {U V : Set KhalimskySequenceInterval}
     rw [hkeq]
     clear hle hn hkeq
     induction n with
-    | zero => simpa using hk₀
+    | zero => simpa only [Nat.cast_zero, sub_zero] using hk₀
     | succ n ih =>
       have : k₀ - ↑(n + 1) = (k₀ - ↑n) - 1 := by push_cast; ring
       rw [this]
@@ -922,8 +916,9 @@ theorem paracompactSpace : ParacompactSpace KhalimskySequenceInterval := by
     | none => exact (hso (a_of (seq σ none))).2.2.1 σ none (ha_of (seq σ none))
     | some n =>
       by_cases hn : Nseq σ ≤ n
-      · simpa [hn] using (hso (a_of (seq σ none))).2.2.1 σ (some n) (hNseq σ n hn)
-      · simpa [hn] using (hso (a_of (seq σ (some n)))).2.2.1 σ (some n) (ha_of (seq σ (some n)))
+      · simpa only [hn, ↓reduceIte] using (hso (a_of (seq σ none))).2.2.1 σ (some n) (hNseq σ n hn)
+      · simpa only [hn,
+          ↓reduceIte] using (hso (a_of (seq σ (some n)))).2.2.1 σ (some n) (ha_of (seq σ (some n)))
   choose Kseq hKseq using hseq_tail
   refine ⟨CoverIdx, coverSet Ktop Nseq Kseq, ?_, ?_, locallyFinite_coverSet Ktop Nseq Kseq, ?_⟩
   · intro idx
@@ -978,7 +973,7 @@ theorem paracompactSpace : ParacompactSpace KhalimskySequenceInterval := by
       · exact ha_of (seq σ none)
       · exact hNseq σ n hn
       · exact hKseq σ none k hk
-      · simpa [hn] using hKseq σ (some n) k hk
+      · simpa only [hn, ↓reduceIte] using hKseq σ (some n) k hk
     | seqSome σ n =>
       dsimp only [coverSet]
       split_ifs with hn
@@ -986,7 +981,7 @@ theorem paracompactSpace : ParacompactSpace KhalimskySequenceInterval := by
         rintro x (rfl | ⟨k, rfl, hk⟩)
         · exact ha_of (seq σ (some n))
         · have hnot : ¬ Nseq σ ≤ n := not_le.mpr hn
-          simpa [hnot] using hKseq σ (some n) k hk
+          simpa only [hnot, ↓reduceIte] using hKseq σ (some n) k hk
       · exact ⟨a_of (top 0), empty_subset _⟩
     | mid σ i k =>
       dsimp only [coverSet]

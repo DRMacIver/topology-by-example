@@ -8,8 +8,7 @@ module
 public import Mathlib.Order.CompleteLattice.PiLex
 public import TopologyByExample.Spaces.LexicographicSquare
 import TopologyByExample.Spaces.UnitInterval
-public import TopologyByExample.Theorems.ChartCardinality
-import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # The lexicographically ordered Hilbert cube

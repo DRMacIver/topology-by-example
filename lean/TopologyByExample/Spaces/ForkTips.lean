@@ -6,9 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.ForkTools
-public import TopologyByExample.Theorems.FortissimoSpaces
 import TopologyByExample.Theorems.OrderMore
-import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.SparseTwin046
 
 /-!
 # A contractible space with a nondiscrete open subspace of tips

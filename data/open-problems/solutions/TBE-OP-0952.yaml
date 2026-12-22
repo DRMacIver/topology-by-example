@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0952
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalMooreConsequences.op0952"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 30
+notes: >-
+  The normal nonmetrizable Moore plane in Model 7a refutes the premise. This verifies the written implication without deducing collectionwise normality. The opposite half needs a model satisfying the normal Moore conjecture with a first-countable normal T₁ counterexample.

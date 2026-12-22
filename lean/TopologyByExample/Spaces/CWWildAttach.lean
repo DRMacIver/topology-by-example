@@ -5,9 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWThetaProductsStick
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Spaces.CWWildOrbits
+public import TopologyByExample.Theorems.PolishSpacesAtlasBase
+import TopologyByExample.Spaces.CWWildWedge
+import Mathlib.Tactic.Lemma
 
 /-!
 # Attaching the oscillating cylinder at a vertex

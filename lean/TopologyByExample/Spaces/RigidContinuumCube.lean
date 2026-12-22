@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ContinuumCube
-public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Rigid continuum cube
@@ -80,7 +80,7 @@ theorem t2Space : T2Space Space :=
 
 /-- `Space` is rigid. -/
 theorem rigidSpace : RigidSpace Space := by
-  have : ArcConnectedSpace ContinuumCube := ContinuumCube.arcConnectedSpace
+  have : InjectivelyPathConnectedSpace ContinuumCube := ContinuumCube.injectivelyPathConnectedSpace
   have : ConnectedSpace ContinuumCube := inferInstance
   have : Nontrivial ContinuumCube :=
     ⟨⟨fun _ ↦ 0, fun _ ↦ 1, fun h ↦ zero_ne_one (congrFun h 0)⟩⟩

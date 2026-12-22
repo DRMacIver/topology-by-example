@@ -5,12 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Cardinals.StandardCompact
 public import TopologyByExample.Cardinals.StandardDominatingOne
-public import TopologyByExample.Cardinals.Subspaces
-public import TopologyByExample.Spaces.LongSpaceCardinalities
+public import TopologyByExample.Spaces.AlteredLongRay
+public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongRationalRay
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Spaces.LongCircle
 
 /-!
 # The long line and its relatives

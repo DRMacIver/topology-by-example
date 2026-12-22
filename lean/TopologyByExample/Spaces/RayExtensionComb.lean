@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CombSpace
+public import TopologyByExample.Spaces.SparseTwin001
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.RayExtensions
 
@@ -44,9 +44,10 @@ theorem ultraconnectedSpace : UltraconnectedSpace RayExtensionComb := inferInsta
 /-- `RayExtensionComb` is completely normal. -/
 theorem completelyNormalSpace : CompletelyNormalSpace RayExtensionComb := inferInstance
 
-/-- `RayExtensionComb` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace RayExtensionComb := by
-  let _ : ArcConnectedSpace CombSpace := arcConnectedSpace_of_t2_pathPreconnected
+/-- `RayExtensionComb` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RayExtensionComb := by
+  let _ : InjectivelyPathConnectedSpace CombSpace
+      := injectivelyPathConnectedSpace_of_t2_pathPreconnected
   exact inferInstance
 
 /-- `RayExtensionComb` is not locally connected. -/

@@ -1,0 +1,57 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.Proper.LaverSlalom
+
+/-!
+# Narrowing a coloured Laver antichain
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing
+
+/-- Keep the protected nodes and narrow a predense antichain both to a countable
+set of conditions and to a bounded list of colours. -/
+theorem laver_narrow_antichain {M : Set ZFSet.{u}} [TransitiveModel M]
+    {T A : ZFSet.{u}} (hT : IsLaverTree M T) (n : ℕ)
+    (hA : A ∈ M) (ha : (laverPoset M).IsAntichain A)
+    (hd : IsPredenseBelow (laverPoset M) A T)
+    {ι : Type*} [Finite ι] (D : ι → ZFSet.{u}) (hD : ∀ i, D i ∈ M)
+    (hs : ∀ i, D i ⊆ A) (hcov : ∀ a ∈ A, ∃ i, a ∈ D i) :
+    ∃ S, LaverLeAt M (zfNat n) S T ∧
+      ∃ C ∈ M, IsCountableIn M C ∧ ∃ f : Fin (laverWidth n) → ι,
+        ∀ a ∈ A, (laverPoset M).Compat S a → a ∈ C ∧ ∃ j, a ∈ D (f j) := by
+  let P := laverPoset M
+  obtain ⟨U, hu, hut, hc⟩ := laver_axiomA_compat hT (zfNat_mem_omega n) hA ha
+  have hle := laverPoset_le_iff.mpr ⟨hut.1, hut.2.1, hut.2.2.1⟩
+  let Q (V) := ∃ i, IsPredenseBelow P (D i) V
+  obtain ⟨S, hS, F, hF, hpred⟩ := laver_keep_pieces hut.1 n (P := Q) fun V hv _ hstem ↦ by
+    refine laver_pure_predense (laverPoset_le_iff.mp hv).1 hstem D hD fun R hr ↦ ?_
+    obtain ⟨a, ha, h⟩ := hd R ((hr.trans hv).trans hle)
+    obtain ⟨i, hi⟩ := hcov a ha
+    exact ⟨i, a, hi, h⟩
+  choose f hf using fun i ↦ (hF i).2
+  have hsu := laverPoset_le_iff.mpr ⟨hS.1, hS.2.1, hS.2.2.1⟩
+  refine ⟨S, LaverLeAt.trans (zfNat_mem_omega n) hS hut, ZFSet.sep (fun a ↦ P.Compat U a) A,
+    TransitiveModel.sep_mem_of_definable
+      (((P.delta0_compat 0 1).spec hut.1.1).toDefinable.of_iff fun _ _ ↦ Iff.rfl) hA, hc, f, ?_⟩
+  rintro a haA ⟨R, hr, hrs, hra⟩
+  refine ⟨ZFSet.mem_sep.mpr ⟨haA, R, hr, hrs.trans hsu, hra⟩, ?_⟩
+  obtain ⟨j, W, -, hwr, hwj⟩ := hpred R hrs
+  obtain ⟨b, hb, V, hv, hvw, hvb⟩ := hf j W hwj
+  have he : a = b := by
+    by_contra hne
+    exact ha.2 a haA b (hs _ hb) hne ⟨V, hv, (hvw.trans hwr).trans hra, hvb⟩
+  exact ⟨j, he.symm ▸ hb⟩
+
+end TopologyByExample.Forcing

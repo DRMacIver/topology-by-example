@@ -7,7 +7,7 @@ module
 
 public import Mathlib.GroupTheory.HNNExtension
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Wip.FiniteT0FullGroupCertRep
+public import TopologyByExample.Slices.FiniteT0.PromotedCorePart03
 import Mathlib.Tactic.Group
 
 /-!

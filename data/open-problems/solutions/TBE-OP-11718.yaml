@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11718
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LocallyCompactCombWedges.line"
+points: 20
+notes: >-
+  Take the sum of the Prüfer half-plane and the real line. This disconnects the space
+  while retaining nonnormality, regularity, local connectedness, first countability
+  and local compactness.

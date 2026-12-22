@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Spaces.CompleteMetricBiconnected
 
 /-!

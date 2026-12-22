@@ -1,0 +1,128 @@
+id: TBE-J-00071
+slug: fortissimo-memory
+title: "Limited-Information Strategies in the Menger and Rothberger Games on Powers of the Fortissimo Space"
+short_title: "Limited-information covering games on Fortissimo powers"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Selection Principles & Games"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the proofs and formalisation"
+    bib_role: "director"
+open_problems: []
+spaces:
+  - fortissimo-aleph-one
+  - fortissimo-square
+lean_declarations:
+  - TopologyByExample.FortissimoSquare.not_twoMarkov
+  - TopologyByExample.Fortissimo.power_pairSchedule
+  - TopologyByExample.Fortissimo.power_reuses
+  - TopologyByExample.CoverGames.WinsBounded.countable
+  - TopologyByExample.CoverGames.two_iff_finite_visibility
+  - TopologyByExample.CoverGames.WinsWith.finite_power
+  - TopologyByExample.CoverGames.winsWith_productSchedule
+  - TopologyByExample.CoverGames.Reads
+  - TopologyByExample.CoverGames.WinsWith
+  - TopologyByExample.CoverGames.winsWith_iff_finitely_coverable
+  - TopologyByExample.CoverGames.WinsWith.history
+  - TopologyByExample.CoverGames.WinsWith.current
+  - TopologyByExample.CoverGames.WinsWith.finite
+  - TopologyByExample.CoverGames.WinsWith.two
+  - TopologyByExample.CoverGames.two_of_window
+  - TopologyByExample.CoverGames.WinsBounded
+  - TopologyByExample.CoverGames.WinsWith.countable
+  - TopologyByExample.CoverGames.winsWith_iff_countable
+  - TopologyByExample.CoverGames.markov_of_countable
+  - TopologyByExample.OmegaOne.countable_Iio
+  - TopologyByExample.OmegaOne.bddAbove_of_countable
+  - TopologyByExample.OmegaOne.coherentSeq
+  - TopologyByExample.OmegaOne.coherentSeq_spec
+  - TopologyByExample.Fortissimo.twoMarkov
+  - TopologyByExample.Fortissimo.power_twoMarkov_single
+  - TopologyByExample.Fortissimo.not_bounded_two
+  - TopologyByExample.SatX3.wins_of_surjective
+  - TopologyByExample.Fortissimo.power_not_twoMarkov
+  - TopologyByExample.Fortissimo.collapse_surjection
+  - TopologyByExample.Fortissimo.to_omegaOne
+  - TopologyByExample.Fortissimo.power_not_twoMarkov_of_uncountable
+  - TopologyByExample.CoverGames.productSchedule
+  - TopologyByExample.CoverGames.productSchedule_spec
+  - TopologyByExample.CoverGames.strategic_pi_of_cocountable
+  - TopologyByExample.CoverGames.strategic_of_finite_powers
+  - TopologyByExample.Fortissimo.anticompactSpace
+  - TopologyByExample.CoverGames.anticompact_pi
+  - TopologyByExample.Fortissimo.power_schedule
+  - TopologyByExample.Fortissimo.power_wins
+  - TopologyByExample.CoverGames.Wins.countable
+  - TopologyByExample.CoverGames.pairSchedule
+  - TopologyByExample.CoverGames.pairSchedule_spec
+  - TopologyByExample.CoverGames.WinsWith.map
+  - TopologyByExample.Fortissimo.pairSchedule_factor
+  - TopologyByExample.CoverGames.compact_power_neighbourhood
+  - TopologyByExample.CoverGames.Wins.finite_power
+  - TopologyByExample.CoverGames.Wins.points
+  - TopologyByExample.Fortissimo.not_twoMarkov_targets
+  - TopologyByExample.Fortissimo.reuses_for_targets
+  - TopologyByExample.CoverGames.sigmaRelative_of_markov
+  - TopologyByExample.CoverGames.countable_image
+  - TopologyByExample.Fortissimo.power_not_markov
+  - TopologyByExample.CoverGames.compact_of_power
+  - TopologyByExample.CoverGames.compact_of_infinite_power
+  - TopologyByExample.Fortissimo.power_not_menger
+summary: >-
+  Shows that the square of the Fortissimo space of cardinality $\aleph_1$
+  answers negatively a question of Clontz and Dow on $2$-Markov Menger
+  strategies, while every positive finite power admits a Rothberger win
+  consulting only the current cover and one cover at a preassigned index.
+abstract: >-
+  S. Clontz and A. Dow asked whether a full-information winning strategy for
+  the second player in the Menger game can always be replaced by a $2$-Markov
+  strategy—one consulting only the inning number and the last two covers. We
+  show that the square $L^2$ of the Fortissimo space $L$ of cardinality
+  $\aleph_1$ (the one-point Lindelöfification of a discrete space of size
+  $\aleph_1$) gives a negative answer: whereas the second player has a
+  $2$-Markov winning strategy in the Menger game on $L$, no winning strategy
+  on $L^d$ ($d \ge 2$) exists under any prescribed schedule that eventually
+  forgets each cover. By contrast, on every positive finite power $L^d$, the
+  second player wins even the Rothberger game—as well as the corresponding
+  single-choice games for $\omega$-covers and $k$-covers—while consulting only
+  two covers per inning, namely the current cover and a single earlier cover
+  at an index fixed in advance by a pairing schedule. We also prove that for
+  any $T_1$ space, a winning Menger strategy on an eventually forgetting
+  schedule with response sizes bounded by a preassigned function
+  $m : \mathbb{N} \to \mathbb{N}$ forces the space to be countable; in
+  particular, every $2$-Markov Menger win on $L$ has unbounded response sizes
+  in some inning. Finally, we establish power-transfer theorems showing that
+  even on the single factor $L(A)$ (for any uncountable $A$), neither the
+  $\omega$-cover nor the $k$-cover game admits a finite-choice win under an
+  eventually forgetting schedule, and that no infinite power $L(A)^I$ is
+  Menger.
+novelty_note: >-
+  This article answers a question of S. Clontz (2017) and S. Clontz and
+  A. Dow (2018) asking whether every strategically Menger space is $2$-Markov
+  Menger, showing that the square of the Fortissimo space of cardinality
+  $\aleph_1$ is a counterexample while every finite power admits a Rothberger
+  win consulting two covers on a fixed nonconsecutive schedule. The
+  single-factor $2$-Markov strategy builds on the almost-compatible functions
+  of Scheepers (1991) and Clontz–Dow (2018), and the block-grouping reduction
+  extends Clontz's (2017) reduction for fixed-width windows to arbitrary
+  schedules that eventually forget each cover. No prior published resolution
+  of Clontz and Dow's $2$-Markov question or of the two-cover pairing
+  strategy on finite powers of the Fortissimo space was located in our
+  literature checks; as always, no priority claim is made beyond the checked
+  references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00071-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00071-v1.0.0.pdf"

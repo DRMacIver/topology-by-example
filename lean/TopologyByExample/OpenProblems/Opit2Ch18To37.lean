@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.Dendrites
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
 # Remaining Open Pure-Topology Problems from *Open Problems in Topology II*, Chapters 18–37
@@ -2200,7 +2199,7 @@ def KnasterDendroidEpsilonRetractionOntoSubtree : Prop :=
       (∀ t : ↥T, r t.val = t) ∧ ∀ t : ↥T, ∀ x₁ x₂ : X, r x₁ = t → r x₂ = t → dist x₁ x₂ < ε
 
 /-- Semi-confluent images of dendrites onto order-3 discrete-ramification dendrites
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 8, p. 321; Type A (ZFC)]. Let
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 8, p. 323; Type A (ZFC)]. Let
 `Y` be a dendrite whose ramification points all have order 3 and form a discrete set. If a dendrite
 `X` maps onto `Y` by a semi-confluent continuous surjection, must `X` contain a homeomorphic copy
 of `Y`? -/
@@ -2218,7 +2217,7 @@ def CharatonikSemiConfluentDendriteContainsOrderThreeTarget : Prop :=
       ∃ e : Y → X, IsEmbedding e
 
 /-- Discreteness of ramification points from the monotone copy property in dendrites
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 10, p. 321; Type A (ZFC)]. If a
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 10, p. 323; Type A (ZFC)]. If a
 dendrite `Y` has the property that every dendrite mapping monotonically onto `Y` contains a copy of
 `Y`, must `Y` either be an arc or have a discrete set of ramification points? -/
 def CharatonikMonotoneCopyPropertyDendriteDiscreteRamification : Prop :=
@@ -2228,7 +2227,7 @@ def CharatonikMonotoneCopyPropertyDendriteDiscreteRamification : Prop :=
     Nonempty (Y ≃ₜ unitInterval) ∨ IsDiscrete {p : Y | IsRamificationPoint p}
 
 /-- Tree self-map with infinite non-wandering set and finite periodic set
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 12, p. 322; Type A (ZFC)]. Do
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 12, p. 324; Type A (ZFC)]. Do
 there exist a finite tree `X` and a continuous map `f : X → X` whose non-wandering set `Ω(f)` is
 infinite while its set of periodic points `P(f)` is finite? -/
 def CharatonikIllanesTreeMapInfiniteNonwanderingFinitePeriodic : Prop :=
@@ -2238,7 +2237,7 @@ def CharatonikIllanesTreeMapInfiniteNonwanderingFinitePeriodic : Prop :=
     {x : X | ∃ n : ℕ, 0 < n ∧ f^[n] x = x}.Finite
 
 /-- Cardinality equality between periodic and non-wandering sets on finite trees
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 13, p. 322; Type A (ZFC)]. For
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 13, p. 324; Type A (ZFC)]. For
 every finite tree `X` and every continuous map `f : X → X`, does `#P(f) = #Ω(f)` hold? -/
 def CharatonikIllanesTreeMapPeriodicCardEqualsNonwanderingCard : Prop :=
   ∀ (X : Type) [TopologicalSpace X] (f : X → X), IsFiniteTreeSpace X → Continuous f →
@@ -2246,7 +2245,7 @@ def CharatonikIllanesTreeMapPeriodicCardEqualsNonwanderingCard : Prop :=
     #({x : X | ∀ U : Set X, IsOpen U → x ∈ U → ∃ y ∈ U, ∃ n : ℕ, 0 < n ∧ f^[n] y ∈ U} : Set X)
 
 /-- Conjecture characterizing dendrites isolated under monotone mappings
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 16 / Conjecture 3.7, p. 323;
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 16 / Conjecture 3.7, p. 325;
 Type A (ZFC)]. Is a dendrite `X` isolated with respect to monotone surjections if and only if its
 set of ramification points is finite? -/
 def CharatonikDendriteMonotoneIsolatedIffFiniteRamification : Prop :=
@@ -2257,7 +2256,7 @@ def CharatonikDendriteMonotoneIsolatedIffFiniteRamification : Prop :=
       {p : X | IsRamificationPoint p}.Finite)
 
 /-- Heath–Nall problem on `≤ 2`-to-1 maps from indecomposable continua onto dendroids
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 18, p. 324; Type A (ZFC)]. Does
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 18, p. 326; Type A (ZFC)]. Does
 there exist an indecomposable metric continuum `I` admitting a continuous surjection onto a
 dendroid `X` whose point-preimages all have cardinality at most 2? -/
 def HeathNallIndecomposableTwoOrOneToOneOntoDendroid : Prop :=
@@ -2267,7 +2266,7 @@ def HeathNallIndecomposableTwoOrOneToOneOntoDendroid : Prop :=
     ∀ y : X, ∀ a b c : I, f a = y → f b = y → f c = y → a = b ∨ a = c ∨ b = c
 
 /-- Minc's characterization of hereditarily decomposable chainable continua via `≤ 2`-to-1 maps
-onto dendroids [pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 19, p. 324;
+onto dendroids [pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 19, p. 326;
 Type A (ZFC)]. Is a chainable metric continuum hereditarily decomposable if and only if it admits
 a continuous surjection onto a dendroid whose point-preimages have cardinality at most 2? -/
 def MincChainableHereditarilyDecomposableIffTwoOrOneToOneDendroid : Prop :=
@@ -2278,7 +2277,7 @@ def MincChainableHereditarilyDecomposableIffTwoOrOneToOneDendroid : Prop :=
         ∀ y : Y, ∀ a b c : X, f a = y → f b = y → f c = y → a = b ∨ a = c ∨ b = c)
 
 /-- Nonemptiness of the kernel of steadiness for non-contractible dendroids
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 21, p. 325; Type A (ZFC)]. Does
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 21, p. 327; Type A (ZFC)]. Does
 every non-contractible dendroid have a nonempty kernel of steadiness `K(X)`? -/
 def CharatonikIllanesNonContractibleDendroidNonemptyKernelOfSteadiness : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsDendroid X → ¬ IsContractibleSpace X →
@@ -2286,7 +2285,7 @@ def CharatonikIllanesNonContractibleDendroidNonemptyKernelOfSteadiness : Prop :=
       ∃ y : X, H (y, 1) = x
 
 /-- Existence of a homotopically fixed subset implying a homotopically steady subset in dendroids
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 22(a), p. 325; Type A (ZFC)]. If
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 22(a), p. 327; Type A (ZFC)]. If
 a dendroid contains a nonempty proper homotopically fixed subset, must it contain a nonempty
 homotopically steady subset? -/
 def CharatonikIllanesHomotopicallyFixedImpliesSteadyInDendroid : Prop :=
@@ -2299,7 +2298,7 @@ def CharatonikIllanesHomotopicallyFixedImpliesSteadyInDendroid : Prop :=
         ∀ b ∈ B, ∃ y : X, H (y, 1) = b
 
 /-- Contractibility of the quotient of a dendroid by its kernel of steadiness
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 23, p. 325; Type A (ZFC)]. If a
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 23, p. 327; Type A (ZFC)]. If a
 dendroid `X` has a nondegenerate kernel of steadiness `K(X)`, must the quotient space `X / K(X)` be
 contractible? -/
 def CharatonikDendroidQuotientByKernelOfSteadinessContractible : Prop :=
@@ -2312,7 +2311,7 @@ def CharatonikDendroidQuotientByKernelOfSteadinessContractible : Prop :=
       IsContractibleSpace Y
 
 /-- Pointwise smoothness implying hereditary contractibility for dendroids
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 25, p. 326; Type A (ZFC)]. Must
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 25, p. 328; Type A (ZFC)]. Must
 every pointwise smooth dendroid be hereditarily contractible? -/
 def CzubaPointwiseSmoothDendroidHereditarilyContractible : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsDendroid X →
@@ -2326,7 +2325,7 @@ def CzubaPointwiseSmoothDendroidHereditarilyContractible : Prop :=
     ∀ K : Set X, IsCompact K → IsConnected K → K.Nonempty → IsContractibleSpace ↥K
 
 /-- Fixed-point property for symmetric products `F_n(X)` of dendroids
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 27, p. 326; Type A (ZFC)]. Does
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 27, p. 328; Type A (ZFC)]. Does
 the `n`-th symmetric product `F_n(X)` have the fixed-point property for every dendroid `X` and
 every `n ≥ 1`? -/
 def NadlerDendroidSymmetricProductFpp : Prop :=
@@ -2334,7 +2333,7 @@ def NadlerDendroidSymmetricProductFpp : Prop :=
     HasFixedPointProperty (SymmetricProductSpace X n)
 
 /-- Vietoris retraction for dendroids with the Property of Kelley [pearl-2007-open-problems-ii,
-Ch. 35 (Martínez–Martínez), Problem 32, p. 328; Type A (ZFC)]. Does every dendroid `X` with the
+Ch. 35 (Martínez–Martínez), Problem 32, p. 330; Type A (ZFC)]. Does every dendroid `X` with the
 Property of Kelley admit a continuous retraction `r : 2^X → X` (`r({x}) = x`)? -/
 def CharatonikKelleyDendroidAdmitsVietorisRetraction : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsDendroid X → HasPropertyOfKelley X →
@@ -2342,7 +2341,7 @@ def CharatonikKelleyDendroidAdmitsVietorisRetraction : Prop :=
       F.val = {x} → r F = x
 
 /-- Dendroid admitting a mean but no retraction from `2^X` onto `X` [pearl-2007-open-problems-ii,
-Ch. 35 (Martínez–Martínez), Problem 34, p. 328; Type A (ZFC)]. Does there exist a dendroid `X`
+Ch. 35 (Martínez–Martínez), Problem 34, p. 330; Type A (ZFC)]. Does there exist a dendroid `X`
 that admits a mean yet admits no continuous retraction `2^X → X`? -/
 def CharatonikDendroidMeanWithoutVietorisRetraction : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), IsDendroid X ∧ HasMean X ∧
@@ -2350,7 +2349,7 @@ def CharatonikDendroidMeanWithoutVietorisRetraction : Prop :=
       F.val = {x} → r F = x
 
 /-- Uniform arcwise connectedness of dendroids admitting a mean [pearl-2007-open-problems-ii,
-Ch. 35 (Martínez–Martínez), Problem 35, p. 328; Type A (ZFC)]. Must every dendroid admitting a
+Ch. 35 (Martínez–Martínez), Problem 35, p. 330; Type A (ZFC)]. Must every dendroid admitting a
 mean be uniformly arcwise connected? -/
 def CharatonikDendroidWithMeanUniformlyArcwiseConnected : Prop :=
   ∀ (X : Type) [MetricSpace X], IsDendroid X → HasMean X →
@@ -2362,13 +2361,13 @@ def CharatonikDendroidWithMeanUniformlyArcwiseConnected : Prop :=
           dist (e a) (e b) < ε
 
 /-- Existence of a mean on dendroids with the Property of Kelley [pearl-2007-open-problems-ii,
-Ch. 35 (Martínez–Martínez), Problem 36, p. 328; Type A (ZFC)]. Does every dendroid with the
+Ch. 35 (Martínez–Martínez), Problem 36, p. 330; Type A (ZFC)]. Does every dendroid with the
 Property of Kelley admit a mean? -/
 def CharatonikKelleyDendroidAdmitsMean : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsDendroid X → HasPropertyOfKelley X → HasMean X
 
 /-- Means implying associative means on Peano continua [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 37(a), p. 329; Type A (ZFC)]. Does every locally connected metric
+(Martínez–Martínez), Problem 37(a), p. 331; Type A (ZFC)]. Does every locally connected metric
 continuum admitting a mean also admit an associative mean? -/
 def CharatonikPeanoContinuumMeanImpliesAssociativeMean : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsPeanoContinuum X → HasMean X →
@@ -2376,7 +2375,7 @@ def CharatonikPeanoContinuumMeanImpliesAssociativeMean : Prop :=
       (∀ x y, m (x, y) = m (y, x)) ∧ ∀ x y z, m (x, m (y, z)) = m (m (x, y), z)
 
 /-- Associative means characterizing ARs among Peano continua [pearl-2007-open-problems-ii,
-Ch. 35 (Martínez–Martínez), Problem 37(b), p. 329; Type A (ZFC)]. Must every locally connected
+Ch. 35 (Martínez–Martínez), Problem 37(b), p. 331; Type A (ZFC)]. Must every locally connected
 metric continuum admitting an associative mean be an absolute retract? -/
 def CharatonikPeanoContinuumAssociativeMeanImpliesAr : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsPeanoContinuum X →
@@ -2385,26 +2384,26 @@ def CharatonikPeanoContinuumAssociativeMeanImpliesAr : Prop :=
     IsAbsoluteRetractCompactMetric X
 
 /-- Bell–Watson problem on means for selectible dendroids [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 39(a), p. 329; Type A (ZFC)]. Does every selectible dendroid admit a
+(Martínez–Martínez), Problem 39(a), p. 331; Type A (ZFC)]. Does every selectible dendroid admit a
 mean? -/
 def BellWatsonSelectibleDendroidAdmitsMean : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsDendroid X → IsSelectibleContinuum X → HasMean X
 
 /-- Bell–Watson problem on means for contractible dendroids [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 39(b), p. 329; Type A (ZFC)]. Does every contractible dendroid admit
+(Martínez–Martínez), Problem 39(b), p. 331; Type A (ZFC)]. Does every contractible dendroid admit
 a mean? -/
 def BellWatsonContractibleDendroidAdmitsMean : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsDendroid X → IsContractibleSpace X → HasMean X
 
 /-- Planar contractible non-selectible dendroid [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 41(a), p. 330; Type A (ZFC)]. Does there exist a planar contractible
+(Martínez–Martínez), Problem 41(a), p. 332; Type A (ZFC)]. Does there exist a planar contractible
 dendroid that is not selectible? -/
 def CharatonikPlanarContractibleNonSelectibleDendroid : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     IsDendroid X ∧ IsPlanarSpace X ∧ IsContractibleSpace X ∧ ¬ IsSelectibleContinuum X
 
 /-- Hereditarily contractible non-selectible dendroid [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 41(b), p. 330; Type A (ZFC)]. Does there exist a hereditarily
+(Martínez–Martínez), Problem 41(b), p. 332; Type A (ZFC)]. Does there exist a hereditarily
 contractible dendroid that is not selectible? -/
 def CharatonikHereditarilyContractibleNonSelectibleDendroid : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
@@ -2412,28 +2411,28 @@ def CharatonikHereditarilyContractibleNonSelectibleDendroid : Prop :=
     ∀ K : Set X, IsCompact K → IsConnected K → K.Nonempty → IsContractibleSpace ↥K
 
 /-- Contractible non-selectible fan [pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez),
-Problem 41(c), p. 330; Type A (ZFC)]. Does there exist a contractible fan that is not selectible?
+Problem 41(c), p. 332; Type A (ZFC)]. Does there exist a contractible fan that is not selectible?
 -/
 def CharatonikContractibleNonSelectibleFan : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     IsFanSpace X ∧ IsContractibleSpace X ∧ ¬ IsSelectibleContinuum X
 
 /-- Open continuous selections on finite trees [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 42, p. 330; Type A (ZFC)]. Does every finite tree `X` admit an open
+(Martínez–Martínez), Problem 42, p. 332; Type A (ZFC)]. Does every finite tree `X` admit an open
 continuous selection on `C(X)`? -/
 def MackowiakFiniteTreeAdmitsOpenSelection : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsFiniteTreeSpace X →
     ∃ s : SubcontinuumHyperspace X → X, Continuous s ∧ IsOpenMap s ∧ ∀ K, s K ∈ K.val.val
 
 /-- Non-locally-connected dendroid admitting an open continuous selection
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 43, p. 330; Type A (ZFC)]. Can a
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 43, p. 332; Type A (ZFC)]. Can a
 non-locally-connected dendroid `X` admit an open continuous selection on `C(X)`? -/
 def MackowiakNonLocallyConnectedDendroidOpenSelection : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), IsDendroid X ∧ ¬ LocallyConnectedSpace X ∧
     ∃ s : SubcontinuumHyperspace X → X, Continuous s ∧ IsOpenMap s ∧ ∀ K, s K ∈ K.val.val
 
 /-- Selection space `Σ(D)` of a dendrite homeomorphic to `ℓ²` (`ℝ^ℕ`)
-[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 44, p. 330; Type A (ZFC)]. For
+[pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez), Problem 44, p. 332; Type A (ZFC)]. For
 every nondegenerate dendrite `D`, is the space `Σ(D)` of continuous selections on `C(D)` (with the
 compact-open topology) homeomorphic to `ℝ^ℕ` (equivalently `ℓ²`)? -/
 def MartinezDendriteSelectionSpaceHomeoHilbertSpace : Prop :=
@@ -2441,7 +2440,7 @@ def MartinezDendriteSelectionSpaceHomeoHilbertSpace : Prop :=
     Nonempty ({s : C(SubcontinuumHyperspace D, D) // ∀ K, s K ∈ K.val.val} ≃ₜ (ℕ → ℝ))
 
 /-- Common continuous model for the class of all dendroids [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 45, p. 331; Type A (ZFC)]. Does there exist a dendroid `M` that maps
+(Martínez–Martínez), Problem 45, p. 333; Type A (ZFC)]. Does there exist a dendroid `M` that maps
 continuously onto every dendroid? -/
 def MartinezCommonModelForDendroids : Prop :=
   ∃ (M : Type) (_ : TopologicalSpace M), IsDendroid M ∧
@@ -2449,7 +2448,7 @@ def MartinezCommonModelForDendroids : Prop :=
       ∃ f : M → X, Continuous f ∧ Surjective f
 
 /-- Common continuous model for the class of all fans [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 45, p. 331; Type A (ZFC)]. Does there exist a fan `M` that maps
+(Martínez–Martínez), Problem 45, p. 333; Type A (ZFC)]. Does there exist a fan `M` that maps
 continuously onto every fan? -/
 def MartinezCommonModelForFans : Prop :=
   ∃ (M : Type) (_ : TopologicalSpace M), IsFanSpace M ∧
@@ -2457,14 +2456,14 @@ def MartinezCommonModelForFans : Prop :=
       ∃ f : M → X, Continuous f ∧ Surjective f
 
 /-- Existence of a universal fan [pearl-2007-open-problems-ii, Ch. 35 (Martínez–Martínez),
-Problem 46, p. 331; Type A (ZFC)]. Does there exist a fan `U` into which every fan embeds
+Problem 46, p. 333; Type A (ZFC)]. Does there exist a fan `U` into which every fan embeds
 topologically? -/
 def MartinezUniversalFan : Prop :=
   ∃ (U : Type) (_ : TopologicalSpace U), IsFanSpace U ∧
     ∀ (X : Type) [TopologicalSpace X], IsFanSpace X → ∃ e : X → U, IsEmbedding e
 
 /-- Existence of a universal uniformly arcwise connected dendroid [pearl-2007-open-problems-ii,
-Ch. 35 (Martínez–Martínez), Problem 46, p. 331; Type A (ZFC)]. Does there exist a uniformly
+Ch. 35 (Martínez–Martínez), Problem 46, p. 333; Type A (ZFC)]. Does there exist a uniformly
 arcwise connected dendroid into which every uniformly arcwise connected dendroid embeds? -/
 def MartinezUniversalUniformlyArcwiseConnectedDendroid : Prop :=
   ∃ (U : Type) (_ : MetricSpace U), IsDendroid U ∧ IsUniformlyPathConnected U ∧
@@ -2472,7 +2471,7 @@ def MartinezUniversalUniformlyArcwiseConnectedDendroid : Prop :=
       ∃ e : X → U, IsEmbedding e
 
 /-- Dendroid whose endpoint set is not `G_{δσδ}` [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 49, p. 331; Type A (ZFC)]. Does there exist a dendroid `X` whose set
+(Martínez–Martínez), Problem 49, p. 333; Type A (ZFC)]. Does there exist a dendroid `X` whose set
 of endpoints `E(X)` fails to be a `G_{δσδ}`-set? -/
 def LelekDendroidEndpointsNotGDeltaSigmaDelta : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X), IsDendroid X ∧
@@ -2480,7 +2479,7 @@ def LelekDendroidEndpointsNotGDeltaSigmaDelta : Prop :=
       {p : X | IsEndpointInDendroid p} = ⋂ i, ⋃ j, ⋂ k, U i j k
 
 /-- Preservation of planability of dendroids under open mappings [pearl-2007-open-problems-ii,
-Ch. 35 (Martínez–Martínez), Problem 50, p. 331; Type A (ZFC)]. If `X` is a planar dendroid and
+Ch. 35 (Martínez–Martínez), Problem 50, p. 334; Type A (ZFC)]. If `X` is a planar dendroid and
 `f : X → Y` is an open continuous surjection onto a dendroid `Y`, must `Y` be planar? -/
 def MackowiakOpenImagePlanarDendroidPlanar : Prop :=
   ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),
@@ -2488,7 +2487,7 @@ def MackowiakOpenImagePlanarDendroidPlanar : Prop :=
     IsPlanarSpace Y
 
 /-- Union of two disjoint closed shore subsets of a dendroid [pearl-2007-open-problems-ii, Ch. 35
-(Martínez–Martínez), Problem 51, p. 332; Type A (ZFC)]. If `A` and `B` are disjoint closed shore
+(Martínez–Martínez), Problem 51, p. 334; Type A (ZFC)]. If `A` and `B` are disjoint closed shore
 subsets of a metric dendroid `X`, must `A ∪ B` also be a shore subset of `X`? -/
 def IllanesUnionTwoDisjointClosedShoreSetsIsShore : Prop :=
   ∀ (X : Type) [MetricSpace X], IsDendroid X → ∀ A B : Set X,

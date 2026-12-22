@@ -5,10 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Topology.Separation.GDelta
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Hereditarily Lindelöf spaces: criteria and the passage to perfect normality

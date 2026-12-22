@@ -1,0 +1,119 @@
+id: TBE-J-00079
+slug: sections-and-circle-products
+title: "Continuous Sections and Circle Factors of Topological Groups"
+short_title: "Continuous sections and circle factors"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Gemini"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Gemini 4 Neon, and Gemini"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the original proof of contraction along arcs"
+open_problems: []
+spaces:
+  - circle
+lean_declarations:
+  - TopologyByExample.existsUnique_homeomorph_snd
+  - TopologyByExample.DispersionCosets.HasLoop
+  - TopologyByExample.DispersionCosets.extend_section
+  - TopologyByExample.DispersionCosets.exists_section
+  - TopologyByExample.DispersionCosets.relative_basis_of_closed
+  - TopologyByExample.DispersionCosets.regular_image
+  - TopologyByExample.DispersionCosets.extend_section_of_closed
+  - TopologyByExample.DispersionCosets.regular_cosets
+  - TopologyByExample.DispersionCosets.relative_basis_of_subgroup
+  - TopologyByExample.DispersionCosets.extend_coset_section
+  - TopologyByExample.DispersionCosets.product_of_section
+  - TopologyByExample.DispersionCosets.product_of_closed
+  - TopologyByExample.DispersionCosets.countable_cosets
+  - TopologyByExample.DispersionCosets.countable_group
+  - TopologyByExample.DispersionCosets.classify
+  - TopologyByExample.DispersionCosets.component_circle
+  - TopologyByExample.DispersionCosets.quotient
+  - TopologyByExample.DispersionCosets.circle_product
+  - TopologyByExample.DispersionCosets.component_eq
+  - TopologyByExample.DispersionCosets.discrete_product
+  - TopologyByExample.DispersionCosets.connected
+  - TopologyByExample.DispersionCosets.products
+  - TopologyByExample.DispersionCosets.loop_of_not_finite
+  - TopologyByExample.DispersionCosets.hasLoop_iff
+  - TopologyByExample.DispersionCosets.quotient_unique
+  - TopologyByExample.DispersionCosets.countable_products_iff
+  - TopologyByExample.DispersionCosets.products_iff
+  - TopologyByExample.CurveRank.Test
+  - TopologyByExample.CurveRank.Test.factor
+  - TopologyByExample.CurveRank.Test.contract_loop
+  - TopologyByExample.CurveRank.exists_circle
+  - TopologyByExample.CurveRank.independent_circles
+  - TopologyByExample.CurveRank.range_eq_of_class_eq
+  - TopologyByExample.CurveRank.range_eq_of_homotopic
+  - TopologyByExample.CurveRank.image_circle_of_homotopic_id
+  - TopologyByExample.CurveRank.pathComponent_translate
+  - TopologyByExample.CurveRank.group_component_circle
+  - TopologyByExample.NoSimpleClosedCurve.contractibleSpace
+  - TopologyByExample.LocalHomotopy.loop_contracts_of_no_circle
+  - TopologyByExample.PolishSpaces.circle_extension
+  - TopologyByExample.PolishSpaces.pinch
+  - TopologyByExample.PolishSpaces.sigmaCompact_regular_t1_hasCountableDispersionSet_dimAtMostOne
+  - TopologyByExample.PolishSpaces.circle_hasCountableDispersionSet
+  - TopologyByExample.PolishSpaces.prod_hasCountableDispersionSet_of_cds_countable_td
+  - TopologyByExample.CWManifolds.circle_not_finiteFundamentalGroup
+  - TopologyByExample.SierpinskiRationals.nonempty_homeomorph_rat
+  - TopologyByExample.CountableSelection.isOpenMap_graph
+  - TopologyByExample.CountableSelection.extend
+  - TopologyByExample.CountableSelection.michael
+summary: >-
+  Proves that every closed first-countable subgroup of countable index splits
+  off as a topological factor via continuous coset sections, and classifies
+  Hausdorff topological groups with an essential loop and a countable
+  dispersion set as precisely the products $S^1 \times Y$ with $Y$ a countable
+  Hausdorff topological group.
+abstract: >-
+  Let $G$ be a topological group and let $H \le G$ be a closed, first-countable
+  subgroup of countable index, not necessarily normal. We prove that every
+  continuous section over a closed subset of the left coset space $G/H$ extends
+  to a continuous section over all of $G/H$; in particular, $G$ is homeomorphic
+  to $H \times (G/H)$ as a topological space. The proof rests on a general
+  section-extension theorem for open surjections onto countable,
+  zero-dimensional $T_1$ spaces whose domain satisfies a countable
+  neighbourhood-base condition relative to the projection, which also yields a
+  relative version of Michael's selection theorem for countable regular $T_1$
+  domains. Combining this splitting theorem with a homological rigidity theorem
+  for embedded circles, we classify all Hausdorff topological groups that
+  contain an essential loop and admit a countable dispersion set (a countable
+  subset with totally disconnected complement): their underlying topological
+  spaces are precisely the products $S^1 \times Y$, where $Y$ is the underlying
+  space of a countable Hausdorff topological group. In every such group the
+  connected components coincide with the path components and are homeomorphic
+  to $S^1$, the second factor $Y$ is uniquely determined up to homeomorphism by
+  the quotient $G/G_0$ by the identity component $G_0$, and in the first-countable case the possible factors $Y$
+  are precisely the nonempty finite discrete spaces, discrete $\mathbb{N}$, and
+  $\mathbb{Q}$.
+novelty_note: >-
+  E. Michael (Fund. Math. 111, 1981, Theorem 1.1) proved continuous selection
+  extension for countable regular $T_1$ domains and first-countable ranges;
+  related continuous-section results for locally compact metrizable group
+  extensions appear in H. Sahleh (Int. J. Contemp. Math. Sci. 2, 2007, 885–890).
+  This paper relaxes first-countability of the ambient range to a countable
+  neighbourhood base relative to the projection, allowing applications to closed
+  first-countable subgroups of countable index in arbitrary topological groups
+  and yielding the classification of Hausdorff topological groups with an
+  essential loop and a countable dispersion set. No priority claim is made
+  beyond the checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00079-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: Initial published release.
+    pdf: releases/TBE-J-00079-v1.0.0.pdf

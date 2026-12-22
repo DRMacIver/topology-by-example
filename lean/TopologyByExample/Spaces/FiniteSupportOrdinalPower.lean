@@ -6,12 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
-public import TopologyByExample.Spaces.OmegaOnePlusOne
-public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Theorems.OrdinalCardinalities
-public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Submetrizable
-public import TopologyByExample.Theorems.Category
+import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 
 /-!
 # The finite-support subspace of the countable power of the closed ordinal interval

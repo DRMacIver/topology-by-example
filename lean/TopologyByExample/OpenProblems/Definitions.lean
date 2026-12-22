@@ -5,25 +5,23 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BetaNatRemainder
-public import TopologyByExample.Theorems.SoberAndWellFiltered
-public import TopologyByExample.Theorems.SeparationAndHomogeneity
-public import TopologyByExample.Theorems.CardinalInvariantDefinitions
-public import TopologyByExample.Theorems.SmallDiagonal
+public import TopologyByExample.Theorems.TinyBundle053
+public import TopologyByExample.Theorems.SparseTwin024
+public import TopologyByExample.Theorems.SparseTwin013
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.CpDefinitions
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
+public import TopologyByExample.Theorems.TinyBundle011
+public import TopologyByExample.Theorems.SparseTwin062
 public import Mathlib.Analysis.SpecialFunctions.Bernstein
 public import Mathlib.MeasureTheory.Covering.Besicovitch
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.CategoryTheory.Category.Init
-public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.Diamond
-public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.ClubGuessingStar
+public import TopologyByExample.Axioms.SetTheoryFoundation
+public import TopologyByExample.Axioms.BinarySouslinTree
+public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Theorems.SelectionCovers
+public import TopologyByExample.Theorems.SparseTwin006
 public import Mathlib.Topology.CompactOpen
 public import Mathlib.Topology.ContinuousMap.Algebra
 

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11603
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PolCubeRetract.op11603
+points: 180
+notes: >-
+  Clip coordinates successively in the Hilbert cube, fixing Pol’s compactum.
+  Every added point of the retract has finite support. A countable union
+  argument gives weak infinite dimension. The retract inherits local
+  connectedness and the fixed-point property from the cube.

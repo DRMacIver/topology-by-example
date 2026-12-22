@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniversalDendrite
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Non-rigidity of Ważewski's universal dendrite
@@ -66,8 +66,9 @@ private local instance instMetricSpaceSpace : MetricSpace Space := metrizableSpa
 private local instance instLocallyPathConnectedSpaceSpace : LocallyPathConnectedSpace Space :=
   LocallyConnectedPaths.locallyPathConnectedSpace
 
-private local instance instArcConnectedSpaceSpace : ArcConnectedSpace Space :=
-  Peano.arcConnectedSpace
+private local instance instInjectivelyPathConnectedSpaceSpace : InjectivelyPathConnectedSpace Space
+    :=
+  Peano.injectivelyPathConnectedSpace
 
 private theorem retainedPorts_dense : Dense retainedPorts := by
   rw [dense_iff_inter_open]
@@ -85,7 +86,7 @@ private theorem retainedPorts_dense : Dense retainedPorts := by
     have hy : y ∈ ({x} : Set Space) := huniv ▸ mem_univ y
     exact hyx hy
   obtain ⟨z, hzV, hzx⟩ := hVex
-  obtain ⟨f, hf⟩ := ArcConnectedSpace.exists_injective_path x z hzx.symm
+  obtain ⟨f, hf⟩ := InjectivelyPathConnectedSpace.exists_injective_path x z hzx.symm
   have hfr : range f ⊆ V := by
     rw [range_eq_arcHull noCircle f hf]
     exact arcHull_subset hVc.isPreconnected hxV hzV
@@ -220,10 +221,10 @@ private def BFStage.symm {a b : Space} (S : BFStage a b) : BFStage b a where
     have h : S.e ⟨a, root_mem_finiteArcHull a S.V₁⟩ = ⟨b, root_mem_finiteArcHull b S.V₂⟩ :=
       Subtype.ext S.e_root
     have := congrArg (fun z => (S.e.symm z).val) h
-    simpa using this.symm
+    simpa only [Homeomorph.symm_apply_apply] using this.symm
   e_marks y := by
     have h := S.e_marks (S.e.symm y)
-    simpa using h.symm
+    simpa only [Homeomorph.apply_symm_apply] using h.symm
 
 /-- The backward continuous retraction-composition `Space → Space` of a stage. -/
 private def BFStage.bwd {a b : Space} (S : BFStage a b) : C(Space, Space) := S.symm.fwd
@@ -283,7 +284,7 @@ private theorem gateMap_equiv_comm {a b : Space} (S S' : BFStage a b)
     apply Subtype.ext
     rw [hext v₀ (finiteArcHull_mono a h1 v₀.property)]
     change (S'.e v).val = (S.e (S.e.symm ⟨(S'.e v).val, hz_T₂⟩)).val
-    simp
+    simp only [Homeomorph.apply_symm_apply]
   have hvT₁ : v.val ∈ T₁ := by
     rw [hv_eq]
     exact v₀.property
@@ -363,7 +364,7 @@ private theorem extend_one_notMem {a b : Space} (ha : a ∈ retainedPorts)
     have hcov : HasFiniteArcCover T₂ := hasFiniteArcCover_finiteArcHull noCircle b S.V₂
     have := hcov.finite_componentTrace_image ⟨Subtype.val, continuous_subtypeVal⟩
       Subtype.val_injective (S.e p).val
-    simpa [Subtype.range_val] using this
+    simpa only [ContinuousMap.coe_mk, Subtype.range_coe_subtype, ofPred_mem_eq] using this
   obtain ⟨q', hq'P, hq'ne, g', hg'inj, hg'avoid, hg'small⟩ :=
     exists_short_arc_avoiding noCircle retainedPorts_meets (S.e p).val hT₂_fin hε
   have hg'_gate : IsGate T₂ q' (S.e p).val := by
@@ -598,11 +599,11 @@ private theorem exists_initial_fullStage {a b : Space} (ha : a ∈ retainedPorts
           invFun := fun _ => ⟨a, root_mem_finiteArcHull a ∅⟩
           left_inv := fun x => Subtype.ext (by
             have hx : x.val ∈ ({a} : Set Space) := by
-              simpa [finiteArcHull_empty] using x.property
+              simpa only [mem_singleton_iff, finiteArcHull_empty] using x.property
             exact hx.symm)
           right_inv := fun y => Subtype.ext (by
             have hy : y.val ∈ ({b} : Set Space) := by
-              simpa [finiteArcHull_empty] using y.property
+              simpa only [mem_singleton_iff, finiteArcHull_empty] using y.property
             exact hy.symm)
           continuous_toFun := continuous_const
           continuous_invFun := continuous_const }
@@ -610,7 +611,7 @@ private theorem exists_initial_fullStage {a b : Space} (ha : a ∈ retainedPorts
       e_marks := fun x => by
         have hx : x.val = a := by
           have : x.val ∈ ({a} : Set Space) := by
-            simpa [finiteArcHull_empty] using x.property
+            simpa only [mem_singleton_iff, finiteArcHull_empty] using x.property
           exact this
         rw [hx]
         exact ⟨fun _ => hb, fun _ => ha⟩ }
@@ -687,7 +688,7 @@ private theorem exists_next_fullStage {a b : Space} (ha : a ∈ retainedPorts)
       have h := h12ext (P.stage.e.symm y) (finiteArcHull_mono a hS₂V₁ (P.stage.e.symm y).property)
       have h' : (S₂.e ⟨(P.stage.e.symm y).val,
           finiteArcHull_mono a hS₂V₁ (P.stage.e.symm y).property⟩).val = y.val := by
-        simpa [Homeomorph.apply_symm_apply] using h
+        simpa only [Homeomorph.apply_symm_apply] using h
       have heq : S₂.e ⟨(P.stage.e.symm y).val,
           finiteArcHull_mono a hS₂V₁ (P.stage.e.symm y).property⟩ =
           ⟨y.val, hy⟩ := Subtype.ext h'
@@ -708,7 +709,8 @@ private theorem exists_next_fullStage {a b : Space} (ha : a ∈ retainedPorts)
           finiteTreeRetraction noCircle a P.stage.V₁ x :=
         Subtype.ext (h1.trans (congrArg Subtype.val hcomp))
       have h4 := congrArg (fun z => (P.stage.e z).val) h3
-      simpa [BFStage.fwd, P.stage.e.apply_symm_apply] using h4
+      simpa only [BFStage.fwd, ContinuousMap.comp_apply, Homeomorph.coe_toContinuousMap,
+          ContinuousMap.coe_mk, P.stage.e.apply_symm_apply] using h4
     have hclose := P.cod_close (S₂.fwd x)
     rw [hret] at hclose
     exact (dist_comm _ _).trans_lt hclose
@@ -747,11 +749,11 @@ theorem exists_homeomorph_sending {a b : Space} (ha : a ∈ retainedPorts) (hb :
   obtain ⟨f, hf⟩ := exists_tendsto_of_geometric u fun n => by
     have h := (hfwd n (P n)).le
     rw [dist_comm] at h
-    simpa using h
+    simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, div_self, one_div, ge_iff_le] using h
   obtain ⟨g, hg⟩ := exists_tendsto_of_geometric v fun n => by
     have h := (hbwd n (P n)).le
     rw [dist_comm] at h
-    simpa using h
+    simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, div_self, one_div, ge_iff_le] using h
   have hmono₁ : ∀ m n, m ≤ n → (P m).stage.V₁ ⊆ (P n).stage.V₁ := fun m n hmn => by
     induction n, hmn using Nat.le_induction with
     | base => exact Subset.rfl
@@ -801,7 +803,7 @@ theorem exists_homeomorph_sending {a b : Space} (ha : a ∈ retainedPorts) (hb :
           finiteArcHull_mono a (hmono₁ m n hmn) ((P m).stage.e.symm y).property⟩ =
           ⟨y.val, hy⟩ := Subtype.ext (by simpa using hx)
       have h2 := congrArg (fun z => ((P n).stage.e.symm z).val) h1
-      simpa using h2.symm
+      simpa only [Homeomorph.symm_apply_apply] using h2.symm
     exact tendsto_nhds_unique hpt (tendsto_const_nhds.congr' (hev.mono fun _ h => h.symm))
   have hdense₁ : Dense (⋃ m, finiteArcHull a (P m).stage.V₁) := by
     rw [Metric.dense_iff]
@@ -809,7 +811,8 @@ theorem exists_homeomorph_sending {a b : Space} (ha : a ∈ retainedPorts) (hb :
     obtain ⟨m, hm⟩ : ∃ m : ℕ, 1 / (2 : ℝ) ^ (m + 1) < r := by
       obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one hr (by norm_num : (1 : ℝ) / 2 < 1)
       exact ⟨m, by
-        have h1 : (1 : ℝ) / (2 : ℝ) ^ (m + 1) = ((1 : ℝ) / 2) ^ (m + 1) := by simp
+        have h1 : (1 : ℝ) / (2 : ℝ) ^ (m + 1) = ((1 : ℝ) / 2) ^ (m + 1) := by simp only [one_div,
+            inv_pow]
         rw [h1]
         exact (pow_le_pow_of_le_one (by positivity) (by norm_num) (Nat.le_succ m)).trans_lt hm⟩
     let z := finiteTreeRetraction noCircle a (P m).stage.V₁ x
@@ -820,7 +823,8 @@ theorem exists_homeomorph_sending {a b : Space} (ha : a ∈ retainedPorts) (hb :
     obtain ⟨m, hm⟩ : ∃ m : ℕ, 1 / (2 : ℝ) ^ (m + 1) < r := by
       obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one hr (by norm_num : (1 : ℝ) / 2 < 1)
       exact ⟨m, by
-        have h1 : (1 : ℝ) / (2 : ℝ) ^ (m + 1) = ((1 : ℝ) / 2) ^ (m + 1) := by simp
+        have h1 : (1 : ℝ) / (2 : ℝ) ^ (m + 1) = ((1 : ℝ) / 2) ^ (m + 1) := by simp only [one_div,
+            inv_pow]
         rw [h1]
         exact (pow_le_pow_of_le_one (by positivity) (by norm_num) (Nat.le_succ m)).trans_lt hm⟩
     let z := finiteTreeRetraction noCircle b (P m).stage.V₂ y

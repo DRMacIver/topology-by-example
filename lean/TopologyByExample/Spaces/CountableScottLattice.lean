@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CountableScottLattice.Closed
-public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Theorems.ScottCompleteLattice
+public import TopologyByExample.Spaces.SparseTwin013
+public import TopologyByExample.Theorems.DomainTheoryProperties
 
 /-!
 # A nonsober countable Scott lattice

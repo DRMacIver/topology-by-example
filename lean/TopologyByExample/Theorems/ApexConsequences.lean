@@ -6,9 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Theorems.CountableClosed
-public import Mathlib.Topology.NoetherianSpace
-import Mathlib.Topology.Separation.AlexandrovDiscrete
-import Mathlib.Topology.Connected.TotallyDisconnected
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Obstructions in one-point extensions

@@ -6,9 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
-public import TopologyByExample.Theorems.HomeomorphismGroupProperties
-public import TopologyByExample.Theorems.ClopenHomeoGroup
-public import TopologyByExample.Theorems.CompactOpenHomeoProducts
+import TopologyByExample.Theorems.TinyBundle062
 
 /-!
 # The deleted rational Bernstein–Niemytzki corkscrew

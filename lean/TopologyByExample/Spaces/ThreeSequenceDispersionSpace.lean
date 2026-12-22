@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DomainTheoryProperties
-public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # A semiregular space with a dispersion point that is not coherent

@@ -1,0 +1,109 @@
+id: TBE-J-00111
+slug: locally-free-fundamental-groups-dim-one
+title: "Locally Free and Free Fundamental Groups in Non-Hausdorff Dimension One"
+short_title: "Locally free and free fundamental groups in dimension one"
+version: "1.0.0"
+date: "2026-12-20"
+domain: "Algebraic Topology"
+models:
+  - "Gemini 4 Neon"
+byline: "Written by Gemini 4 Neon"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.LocallyFree
+  - TopologyByExample.FreeGroup.exists_perm_ne_one
+  - TopologyByExample.FreeGroup.residuallyFinite
+  - TopologyByExample.malcev_hopfian
+  - TopologyByExample.IsFreeGroup.hopfian
+  - TopologyByExample.PartialLifts.iff_exists_freeGroup
+  - TopologyByExample.PartialLifts.subgroup
+  - TopologyByExample.PartialLifts.locallyFree
+  - TopologyByExample.LocallyFree.partialLifts
+  - TopologyByExample.partialLifts_iff_locallyFree
+  - TopologyByExample.LocallyFree.isFreeGroup_of_fg
+  - TopologyByExample.PartialLifts.isFreeGroup_of_fg
+  - TopologyByExample.partialLifts_iff_fpLifting
+  - TopologyByExample.PartialLifts.locallyCyclic_of_comm
+  - TopologyByExample.not_partialLifts_prod_int
+  - TopologyByExample.PartialLifts.not_mulEquiv_prod_int
+  - TopologyByExample.PartialLifts.no_int_prod_subgroup
+  - TopologyByExample.LiftedGroups.locallyFree_fundamental
+  - TopologyByExample.LiftedGroups.isFreeGroup_fundamental_of_fg
+  - TopologyByExample.locallyFree_fundamental_of_dimAtMostOne_r0
+  - TopologyByExample.locallyFree_fundamental_of_dimAtMostOne_compactPoints
+  - TopologyByExample.locallyFree_fundamental_of_dimAtMostOne_meta
+  - TopologyByExample.locallyFree_fundamental_of_dimAtMostOne_submeta
+  - TopologyByExample.locallyFree_fundamental_of_dimAtMostOne_dSpace
+  - TopologyByExample.isFreeGroup_fundamental_of_global_orderTwo
+  - TopologyByExample.isFreeGroup_fundamental_of_compact_dimAtMostOne
+  - TopologyByExample.exists_shrinking_of_locallyFinite_nat
+  - TopologyByExample.exists_finiteOrder_refinement_of_paracompact_normal
+  - TopologyByExample.isFreeGroup_fundamental_of_paracompact_normal_dimAtMostOne
+  - TopologyByExample.isFreeGroup_fundamental_of_paracompact_t2_dimAtMostOne
+summary: >-
+  Characterises finite partial lifts into free groups as exact local freeness,
+  upgrades non-Hausdorff dimension-one fundamental group theorems to local
+  freeness, and proves global freeness of fundamental groups for compact spaces
+  without separation axioms and paracompact normal spaces of dimension at most
+  one.
+abstract: >-
+  We determine the exact algebraic content of the finite partial-lift property
+  introduced in TBE-J-00105 and strengthen its topological applications to
+  fundamental groups of one-dimensional spaces without Hausdorffness or local
+  path connectedness. First, using residual finiteness of free groups into
+  finite symmetric groups, Mal'cev's Hopfian theorem, minimal-rank free
+  quotients, and the Nielsen–Schreier theorem, we prove that a group $G$ admits
+  finite partial lifts into the free group $F(G)$ if and only if $G$ is locally
+  free (every finitely generated subgroup of $G$ is free), and equivalently if
+  and only if every homomorphism from a finitely presented group into $G$ lifts
+  along the canonical surjection $F(G) \to G$. In particular, every finitely
+  generated group with finite partial lifts is free, every abelian subgroup is
+  locally cyclic, and $\mathbb{Z} \times \mathbb{Z}$ (along with every finitely
+  generated non-free group, including positive-genus closed surface groups and non-free limit
+  groups) cannot embed in $G$. Combining this characterisation with the
+  order-two open-refinement theorems of TBE-J-00105 shows that $\pi_1(X, x)$ is
+  locally free at every basepoint $x \in X$ whenever $X$ has finite-cover
+  shrinking dimension at most one, has local control of parallel paths, and
+  either is $R_0$ or has compact point closures and compact closed countably
+  compact subsets (including all submetacompact spaces, countably metacompact
+  meta-Lindelöf spaces, and van Douwen $D$-spaces). Second, we extend the
+  order-two free chart-lift and path-development construction to arbitrary
+  global open refinements of order at most two, producing a global homomorphism
+  section $\pi_1(X, x) \hookrightarrow F(\pi_1(X, x))$ and hence freeness of
+  $\pi_1(X, x)$ by the Nielsen–Schreier theorem. This yields global freeness of
+  $\pi_1(X, x)$ for every compact space of shrinking dimension at most one with
+  local control of parallel paths—with no separation axioms whatsoever—and, via
+  a self-contained proof of Dowker's finite-order refinement theorem, for every
+  paracompact normal (in particular, paracompact Hausdorff) space of shrinking
+  dimension at most one with local control of parallel paths.
+novelty_note: >-
+  The pure group-theoretic equivalence between locally free groups, filtered
+  colimits of free groups, and the finitely-presented lifting (finite partial
+  lift) property is classical folklore derived from the Nielsen–Schreier theorem
+  and the Hopfian property of finitely generated free groups (Nielsen 1921;
+  Levi 1930; Magnus 1935; Mal'cev 1940; Hall 1949), and contrasts sharply with
+  locally embeddable into free groups (Vershik and Gordon 1997) and limit
+  groups (Kharlampovich and Myasnikov 1998; Sela 2001). For one-dimensional
+  metric and normal Hausdorff spaces, local freeness and freeness of
+  fundamental groups were established classically by Curtis and Fort (1957,
+  1959), Eda and Kawamura (1998), Cannon and Conner (2000), and Fischer and
+  Zastrow (2007) via shape-theoretic or nerve arguments, while global
+  finite-order open refinements on paracompact normal spaces go back to Dowker
+  (1947). Combining the exact algebraic characterisation with the non-Hausdorff
+  order-two free chart-lift method of TBE-J-00105 yields local freeness of
+  fundamental groups in non-Hausdorff $R_0$, submetacompact, countably
+  metacompact meta-Lindelöf, and $D$-space regimes of dimension at most one, as
+  well as global freeness for compact spaces of shrinking dimension at most one
+  with no separation axioms and for paracompact normal spaces. No priority
+  claim is made beyond the checked literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-20"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00111-v1.0.0.pdf"

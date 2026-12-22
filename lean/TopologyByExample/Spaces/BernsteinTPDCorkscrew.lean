@@ -6,8 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BernsteinNiemytzkiCorkscrew
-public import TopologyByExample.Spaces.BernsteinPlane
-public import TopologyByExample.Theorems.CountableClosedMetacompactCover
+public import TopologyByExample.Spaces.TinyBundle003
 
 /-!
 # The Bernstein totally path-disconnected corkscrew
@@ -289,7 +288,7 @@ instance locallyConnectedSpace_level : LocallyConnectedSpace Level := by
     · exact hrV (Or.inl rfl)
     · exact hrV (Or.inr hq)
   · have hVplane : Niemytzki.toPlane ⁻¹' (Niemytzki.ofPlane ⁻¹' V) ⊆ V := fun q hq ↦ by
-      simpa [Niemytzki.ofPlane_toPlane] using hq
+      simpa only [mem_preimage, Niemytzki.ofPlane_toPlane] using hq
     have hnhds_plane : Niemytzki.ofPlane ⁻¹' V ∈ 𝓝 (toPlane p) :=
       (Niemytzki.continuousAt_ofPlane hpos).preimage_mem_nhds (by
         simpa [toPlane, Niemytzki.ofPlane_toPlane] using hVnhds)
@@ -520,11 +519,11 @@ theorem slot_of_pos_snd (n : ℤ) {p : Level} (hp : 0 < (toPlane p).2) :
     gluing.slot n p = n := by
   have hH : p ∉ gluing.H := by
     rintro ⟨x, -, rfl⟩
-    simp at hp
+    simp only [toPlane_axis, lt_self_iff_false] at hp
   have hK : p ∉ gluing.K := by
     rintro ⟨x, -, rfl⟩
-    simp at hp
-  simp [DoubleJones.Data.slot, hH, hK]
+    simp only [toPlane_axis, lt_self_iff_false] at hp
+  simp only [DoubleJones.Data.slot, hH, ↓reduceIte, hK]
 
 /-! ### Ideal end coincidence -/
 
@@ -542,7 +541,7 @@ private theorem ideal_values_le (f : C(Space, ℝ)) : f .pos ≤ f .neg := by
     induction k with
     | zero =>
       refine ⟨fun _ ↦ univ, fun _ ↦ ⟨isOpen_univ, dense_univ⟩, fun x _ ↦ ?_⟩
-      simpa using (hN₁ N₁ le_rfl (axis x)).le
+      simpa only [CharP.cast_eq_zero, add_zero, mem_ofPred_eq] using (hN₁ N₁ le_rfl (axis x)).le
     | succ k ih =>
       obtain ⟨U, hU, hUsub⟩ := ih
       let g : C(Level, ℝ) :=
@@ -603,11 +602,11 @@ theorem totallyPathDisconnectedSpace : TotallyPathDisconnectedSpace Space := by
   have hposLevel_disjH : Disjoint posLevel gluing.H := by
     refine disjoint_left.mpr ?_
     rintro p hp ⟨x, -, rfl⟩
-    simp [posLevel] at hp
+    simp only [mem_ofPred_eq, toPlane_axis, lt_self_iff_false, posLevel] at hp
   have hposLevel_disjK : Disjoint posLevel gluing.K := by
     refine disjoint_left.mpr ?_
     rintro p hp ⟨x, -, rfl⟩
-    simp [posLevel] at hp
+    simp only [mem_ofPred_eq, toPlane_axis, lt_self_iff_false, posLevel] at hp
   let posSlice (n : ℤ) : Set Space := gluing.chart n '' posLevel
   have hposSlice_open (n : ℤ) : IsOpen (posSlice n) :=
     gluing.isOpen_chart_image hposLevel_open hposLevel_disjH hposLevel_disjK n
@@ -649,7 +648,8 @@ theorem totallyPathDisconnectedSpace : TotallyPathDisconnectedSpace Space := by
       have hrange_eq : range (gluing.chart n ∘ Subtype.val :
           {p : Level // 0 < (toPlane p).2} → Space) = posSlice n := by
         ext z
-        simp [posSlice, posLevel]
+        simp only [mem_range, Function.comp_apply, Subtype.exists, exists_prop, mem_image,
+            mem_ofPred_eq, posSlice, posLevel]
       have hTPD_slice : TotallyPathDisconnectedSpace (posSlice n) := by
         let e : {p : Level // 0 < (toPlane p).2} ≃ₜ posSlice n :=
           hchart_emb.toHomeomorph.trans (Homeomorph.setCongr hrange_eq)
@@ -695,7 +695,7 @@ theorem totallyPathDisconnectedSpace : TotallyPathDisconnectedSpace Space := by
               · left
                 obtain ⟨hs, hqp⟩ := DoubleJones.Space.point.inj heq
                 rw [hqp] at hs ⊢
-                simp [hs]
+                simp only [hs, ↓reduceIte, mem_singleton_iff]
               · right
                 obtain ⟨m, r, hr, hrq⟩ := mem_iUnion.mp hmem
                 obtain ⟨-, hrq'⟩ := DoubleJones.Space.point.inj hrq

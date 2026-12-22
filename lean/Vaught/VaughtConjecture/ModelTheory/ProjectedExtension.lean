@@ -6,7 +6,7 @@ Authors: Cameron Freer, Deklan Webster
 -/
 module
 
-public import InfinitaryLogic.Scott.GradedMatching
+public import InfinitaryLogic.Scott.Part01
 
 /-! # Projected finite-template extension systems
 

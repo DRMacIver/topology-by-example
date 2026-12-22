@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3282
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.TwoThinMatchingGroup.op3282"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH assign each finite coloring of the naturals a separate almost-disjoint support. Swaps within one infinite monochromatic part obstruct a thin cover. Each finite list of words in these generators preserves pairs away from finitely many points. Consistency of nonexistence remains open.

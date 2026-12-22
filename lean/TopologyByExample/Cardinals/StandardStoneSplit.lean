@@ -5,11 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Cardinals.StandardStoneValues
-public import TopologyByExample.Cardinals.StandardStoneCompact
-public import TopologyByExample.Spaces.DoubleUltrafilter
-public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
+public import TopologyByExample.Cardinals.TinyBundle007
 import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Spaces.BetaNWithOpenPointOverTwoUltrafilters
+public import TopologyByExample.Spaces.DoubleUltrafilter
 
 /-!
 # Doubling a free ultrafilter and adjoining a point over two ultrafilters

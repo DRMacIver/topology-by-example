@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.Balogh.NbhdBase
+public import TopologyByExample.Theorems.SparseTwin076
 
 /-!
 # Balogh's spaces: the system of complete neighbourhoods (definitions)

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-7316
+resolution: equivalent
+equivalent_to: TBE-OP-4886
+negated: true
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RealcompactProfileEquivalences.localArc_iff"
+notes: >-
+  Local arc connectedness without injective convergent sequences forces discreteness. Thus
+  realcompactness follows below every measurable cardinal. Conversely a non-realcompact
+  discrete space witnesses the assertion.
+points: 30

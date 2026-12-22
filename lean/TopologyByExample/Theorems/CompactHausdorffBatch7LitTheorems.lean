@@ -5,16 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Finset.Sort
 public import TopologyByExample.Axioms.SetTheoryFoundation
-public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Spaces.TodorcevicStrongS
-public import TopologyByExample.Theorems.CompactHausdorffCore
-public import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Spaces.CompactHausdorffBatch7ScatteredRadial
+import TopologyByExample.Theorems.CompactHausdorffOperatorTransfers
+import Mathlib.Tactic.Lemma
 
 /-!
 # Batch 7 literature theorems for compact Hausdorff spaces
@@ -44,8 +38,8 @@ topology:
    * Corollaries under `𝔱 = 𝔠`, `𝔭 = 𝔠`, `MA(σ-centred)`, and `2^{ℵ₁} ≠ 𝔠`: every compact
      Hausdorff space of cardinality at most `𝔠` is sequentially compact.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and updated by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -134,7 +128,7 @@ theorem scattered_not_hereditarilySeparable_exists_discrete_omegaOne {X : Type u
     induction α using WellFoundedLT.induction with
     | ind α ih =>
       have hCeq : (range fun β : Iio α ↦ (seq β.val).1) = x '' Iio α := by
-        ext z; simp [x]
+        ext z; simp only [mem_range, Subtype.exists, mem_Iio, exists_prop, mem_image, x]
       have hCsub : x '' Iio α ⊆ S := by
         rintro _ ⟨β, hβα, rfl⟩
         exact (ih β (mem_Iio.1 hβα)).1.1
@@ -363,6 +357,165 @@ private lemma sapCond_ccc {X : Type u} [TopologicalSpace X]
 
 end SapirovskiiMA
 
+/-- The sampling step in the MA argument. Each new countable sample can be
+restricted to a dense set prescribed by the previous samples. This also lets
+us control the fibres of a map when working with radial compacta. -/
+private theorem ma_sample {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+    (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable)
+    (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1))
+    {O : Set X} (hOo : IsOpen O) (hOne : O.Nonempty)
+    (hOnosep : ∀ V ⊆ O, IsOpen V → V.Nonempty → ¬SeparableSpace V)
+    (good : Set X → Set X) (hg : ∀ C : Set X, C.Countable → Dense (good C)) :
+    ∃ (E : OmegaOne → Set X) (z : X), (∀ α, (E α).Countable) ∧
+      (∀ α, E α ⊆ O ∩ good (⋃ β : Iio α, E β.val)) ∧ z ∈ closure (⋃ α, E α) ∧
+      ∀ C ⊆ ⋃ α, E α, C.Countable → z ∉ closure C := by
+  classical
+  let pick (V C : Set X) : Set X :=
+    if h : (V ∩ good C).Nonempty then {h.choose} else ∅
+  -- Transfinite recursion of length `ω₁` building `(U α : ℕ → Set X, E α : Set X)`.
+  let recStep (α : OmegaOne) (f : ∀ β < α, (ℕ → Set X) × Set X) : (ℕ → Set X) × Set X :=
+    let elem (i : Iio α × ℕ) : Set X := (f i.1.val i.1.property).1 i.2
+    let prev := ⋃ β : Iio α, (f β.val β.property).2
+    let E := ⋃ S : Finset (Iio α × ℕ), pick (O ∩ ⋂ i ∈ S, elem i) prev
+    let Dlt : Set X := E ∪ ⋃ β : Iio α, (f β.val β.property).2
+    let U : ℕ → Set X :=
+      if hcnt : Dlt.Countable then
+        Classical.choose (exists_dense_open_seq_avoiding_countable hccc hOo hOne hOnosep hcnt)
+      else fun _ ↦ O
+    (U, E)
+  let seq : OmegaOne → (ℕ → Set X) × Set X := wellFounded_lt.fix recStep
+  have hseq_eq : ∀ α : OmegaOne, seq α = recStep α (fun β _ ↦ seq β) :=
+    fun α ↦ wellFounded_lt.fix_eq recStep α
+  let U : OmegaOne → ℕ → Set X := fun α ↦ (seq α).1
+  let E : OmegaOne → Set X := fun α ↦ (seq α).2
+  have hEeq : ∀ α : OmegaOne, E α = ⋃ S : Finset (Iio α × ℕ),
+      pick (O ∩ ⋂ i ∈ S, U i.1.val i.2) (⋃ β : Iio α, E β.val) := by
+    intro α
+    change (seq α).2 = _
+    rw [hseq_eq α]
+  have hEcnt : ∀ α : OmegaOne, (E α).Countable := by
+    intro α
+    have : Countable (Iio α) := (OmegaOne.countable_Iio α).to_subtype
+    rw [hEeq α]
+    refine countable_iUnion fun S ↦ ?_
+    unfold pick
+    split_ifs
+    · exact countable_singleton _
+    · exact countable_empty
+  have hDlt_cnt : ∀ α : OmegaOne, (E α ∪ ⋃ β : Iio α, E β.val).Countable := by
+    intro α
+    have : Countable (Iio α) := (OmegaOne.countable_Iio α).to_subtype
+    exact (hEcnt α).union (countable_iUnion fun β ↦ hEcnt β.val)
+  have hU_spec : ∀ α : OmegaOne,
+      (∀ n, IsOpen (U α n) ∧ (U α n).Nonempty ∧
+        closure (U α n) ⊆ O \ closure (E α ∪ ⋃ β : Iio α, E β.val)) ∧
+      ∀ W ⊆ O, IsOpen W → W.Nonempty → ∃ n, (W ∩ U α n).Nonempty := by
+    intro α
+    have hcnt := hDlt_cnt α
+    have hUeq : U α =
+        Classical.choose (exists_dense_open_seq_avoiding_countable hccc hOo hOne hOnosep hcnt) := by
+      change (seq α).1 = _
+      rw [hseq_eq α]
+      dsimp only [recStep]
+      rw [← hEeq α, dite_eq_left hcnt]
+    rw [hUeq]
+    exact Classical.choose_spec
+      (exists_dense_open_seq_avoiding_countable hccc hOo hOne hOnosep hcnt)
+  -- Apply `MA(ℵ₁)` to `SapCond O U`.
+  have : Nonempty (SapCond O U) := ⟨⟨∅, by simpa using hOne⟩⟩
+  have hCCC : SetTheory.CCC (SapCond O U) :=
+    sapCond_ccc hccc hOo (fun α n ↦ (hU_spec α).1 n |>.1)
+  let dset (α : OmegaOne) : Set (SapCond O U) := {p | ∃ n : ℕ, (α, n) ∈ p.S}
+  let 𝒟 : Set (Set (SapCond O U)) := range dset
+  have h𝒟 : ∀ d ∈ 𝒟, IsUpperSet d ∧ IsCofinal d := by
+    rintro _ ⟨α, rfl⟩
+    refine ⟨fun p q hpq ⟨n, hn⟩ ↦ ⟨n, hpq hn⟩, fun p ↦ ?_⟩
+    have hWp_open : IsOpen (O ∩ ⋂ i ∈ p.S, U i.1 i.2) :=
+      hOo.inter (isOpen_biInter_finset fun i _ ↦ (hU_spec i.1).1 i.2 |>.1)
+    obtain ⟨n, z, hzW, hzU⟩ := (hU_spec α).2 _ inter_subset_left hWp_open p.hne
+    have hne' : (O ∩ ⋂ i ∈ insert (α, n) p.S, U i.1 i.2).Nonempty := by
+      refine ⟨z, hzW.1, mem_iInter₂.2 fun i hi ↦ ?_⟩
+      rcases Finset.mem_insert.1 hi with rfl | hip
+      · exact hzU
+      · exact mem_iInter₂.1 hzW.2 i hip
+    exact ⟨⟨insert (α, n) p.S, hne'⟩, ⟨n, Finset.mem_insert_self _ _⟩, Finset.subset_insert _ _⟩
+  have h𝒟_card : #𝒟 ≤ aleph 1 :=
+    (Cardinal.mk_range_le).trans (le_of_eq TodorcevicStrongSSpace.cardinality)
+  obtain ⟨G, hGfilt, hGmeet⟩ := hMA (SapCond O U) hCCC 𝒟 h𝒟 h𝒟_card
+  -- Find a point avoiding the closure of every countable subsample.
+  let D : Set X := ⋃ α : OmegaOne, E α
+  have hmeetD : ∀ p : SapCond O U, ((O ∩ ⋂ i ∈ p.S, U i.1 i.2) ∩ D).Nonempty := by
+    intro p
+    have hbdd : ∃ γ : OmegaOne, ∀ i ∈ p.S, i.1 < γ := by
+      rcases p.S.eq_empty_or_nonempty with hemp | hne
+      · exact ⟨⊥, fun i hi ↦ (Finset.notMem_empty i (hemp ▸ hi)).elim⟩
+      · let m := (p.S.image Prod.fst).max' (hne.image _)
+        refine ⟨Order.succ m, fun i hi ↦ lt_of_le_of_lt ?_ (Order.lt_succ m)⟩
+        exact Finset.le_max' _ _ (Finset.mem_image_of_mem _ hi)
+    obtain ⟨γ, hγ⟩ := hbdd
+    let S' : Finset (Iio γ × ℕ) :=
+      p.S.attach.image fun i ↦ (⟨i.val.1, mem_Iio.2 (hγ i.val i.property)⟩, i.val.2)
+    have hIntEq : (O ∩ ⋂ i ∈ S', U i.1.val i.2) = (O ∩ ⋂ i ∈ p.S, U i.1 i.2) := by
+      ext z
+      simp only [mem_inter_iff, mem_iInter, S', Finset.mem_image, Finset.mem_attach, true_and,
+        Subtype.exists]
+      constructor
+      · rintro ⟨hzO, h⟩
+        refine ⟨hzO, fun i hi ↦ h (⟨i.1, mem_Iio.2 (hγ i hi)⟩, i.2) ⟨i, hi, rfl⟩⟩
+      · rintro ⟨hzO, h⟩
+        refine ⟨hzO, fun j ⟨i, hi, hji⟩ ↦ ?_⟩
+        subst hji
+        exact h i hi
+    have hne' : (O ∩ ⋂ i ∈ S', U i.1.val i.2).Nonempty := hIntEq.symm ▸ p.hne
+    have hOp : IsOpen (O ∩ ⋂ i ∈ S', U i.1.val i.2) :=
+      hOo.inter (isOpen_biInter_finset fun i _ ↦ ((hU_spec i.1.val).1 i.2).1)
+    have hgood := (hg _ ((hDlt_cnt γ).mono subset_union_right)).inter_open_nonempty _ hOp hne'
+    refine ⟨hgood.choose, hIntEq ▸ hgood.choose_spec.1, mem_iUnion.2 ⟨γ, ?_⟩⟩
+    rw [hEeq γ]
+    exact mem_iUnion.2 ⟨S', by simp only [pick, dite_eq_left hgood, mem_singleton_iff]⟩
+  have hdir : Directed (· ⊇ ·) (fun p : G ↦ closure ((O ∩ ⋂ i ∈ p.val.S, U i.1 i.2) ∩ D)) := by
+    intro p₁ p₂
+    obtain ⟨q, hqG, hp₁q, hp₂q⟩ := hGfilt.2.1 p₁.val p₁.property p₂.val p₂.property
+    refine ⟨⟨q, hqG⟩, closure_mono (inter_subset_inter_left _ (inter_subset_inter_right _ ?_)),
+      closure_mono (inter_subset_inter_left _ (inter_subset_inter_right _ ?_))⟩
+    · exact biInter_subset_biInter_left hp₁q
+    · exact biInter_subset_biInter_left hp₂q
+  have : Nonempty G := hGfilt.1.to_subtype
+  obtain ⟨z, hz⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
+    (fun p : G ↦ closure ((O ∩ ⋂ i ∈ p.val.S, U i.1 i.2) ∩ D)) hdir
+    (fun p ↦ (hmeetD p.val).mono subset_closure)
+    (fun _ ↦ isClosed_closure.isCompact) (fun _ ↦ isClosed_closure)
+  have hzD : z ∈ closure D := by
+    obtain ⟨p₀, hp₀G⟩ := hGfilt.1
+    exact closure_mono inter_subset_right (mem_iInter.1 hz ⟨p₀, hp₀G⟩)
+  refine ⟨E, z, hEcnt, ?_, hzD, ?_⟩
+  · intro α
+    rw [hEeq α]
+    apply iUnion_subset
+    intro S
+    unfold pick
+    split
+    · rename_i h
+      exact singleton_subset_iff.mpr ⟨h.choose_spec.1.1, h.choose_spec.2⟩
+    · exact empty_subset _
+  intro C hCD hCcnt hzC
+  have hCidx : ∀ c : C, ∃ α : OmegaOne, c.val ∈ E α := fun c ↦ mem_iUnion.1 (hCD c.property)
+  choose idx hidx using hCidx
+  have hidx_cnt : (range idx).Countable := by
+    have : Countable C := hCcnt.to_subtype
+    exact countable_range idx
+  obtain ⟨α, hα⟩ := omegaOne_exists_gt_of_countable hidx_cnt
+  have hCsub : C ⊆ E α ∪ ⋃ β : Iio α, E β.val := fun c hc ↦
+    Or.inr (mem_iUnion.2 ⟨⟨idx ⟨c, hc⟩, mem_Iio.2 (hα _ (mem_range_self _))⟩, hidx ⟨c, hc⟩⟩)
+  have hzF : z ∈ closure (E α ∪ ⋃ β : Iio α, E β.val) := closure_mono hCsub hzC
+  obtain ⟨p, hpG, n, hn⟩ := hGmeet (dset α) ⟨α, rfl⟩
+  have hzU : z ∈ closure (U α n) := by
+    have hsub : (O ∩ ⋂ i ∈ p.S, U i.1 i.2) ∩ D ⊆ U α n :=
+      inter_subset_left.trans (inter_subset_right.trans (biInter_subset_of_mem hn))
+    exact closure_mono hsub (mem_iInter.1 hz ⟨p, hpG⟩)
+  exact ((hU_spec α).1 n |>.2.2 hzU).2 hzF
+
 /-- **Šapirovskiĭ (1972) / Juhász (1971)**: under `MA(ℵ₁)`, every compact Hausdorff space with the
 countable chain condition and countable tightness is separable. -/
 theorem maAlephOne_compact_t2_ccc_countablyTight_separable {X : Type u} [TopologicalSpace X]
@@ -372,7 +525,7 @@ theorem maAlephOne_compact_t2_ccc_countablyTight_separable {X : Type u} [Topolog
     (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) : SeparableSpace X := by
   classical
   by_contra hns
-  -- Step 1: Extract a nonempty open `O ⊆ X` with no nonempty separable open subset.
+  -- Extract a nonempty open `O ⊆ X` with no nonempty separable open subset.
   let ℱsep : Set (Set (Set X)) :=
     {ℳ | (∀ V ∈ ℳ, IsOpen V ∧ V.Nonempty ∧ SeparableSpace V) ∧ ℳ.PairwiseDisjoint id}
   obtain ⟨ℳsep, hℳmax⟩ : ∃ ℳ, Maximal (· ∈ ℱsep) ℳ := by
@@ -426,145 +579,10 @@ theorem maAlephOne_compact_t2_ccc_countablyTight_separable {X : Type u} [Topolog
         · exact (hVdisj U hU).symm
         · exact hℳmax.1.2 hU hU' hne
     exact hVnot (hℳmax.2 hins (subset_insert V ℳsep) (mem_insert V ℳsep))
-  -- Step 2: Transfinite recursion of length `ω₁` building `(U α : ℕ → Set X, E α : Set X)`.
-  let recStep (α : OmegaOne) (f : ∀ β < α, (ℕ → Set X) × Set X) : (ℕ → Set X) × Set X :=
-    let elem (i : Iio α × ℕ) : Set X := (f i.1.val i.1.property).1 i.2
-    let pick (S : Finset (Iio α × ℕ)) : Set X :=
-      if h : (O ∩ ⋂ i ∈ S, elem i).Nonempty then {Classical.choose h} else ∅
-    let E : Set X := ⋃ S : Finset (Iio α × ℕ), pick S
-    let Dlt : Set X := E ∪ ⋃ β : Iio α, (f β.val β.property).2
-    let U : ℕ → Set X :=
-      if hcnt : Dlt.Countable then
-        Classical.choose (exists_dense_open_seq_avoiding_countable hccc hOo hOne hOnosep hcnt)
-      else fun _ ↦ O
-    (U, E)
-  let seq : OmegaOne → (ℕ → Set X) × Set X := wellFounded_lt.fix recStep
-  have hseq_eq : ∀ α : OmegaOne, seq α = recStep α (fun β _ ↦ seq β) :=
-    fun α ↦ wellFounded_lt.fix_eq recStep α
-  let U : OmegaOne → ℕ → Set X := fun α ↦ (seq α).1
-  let E : OmegaOne → Set X := fun α ↦ (seq α).2
-  have hEeq : ∀ α : OmegaOne, E α = ⋃ S : Finset (Iio α × ℕ),
-      (if h : (O ∩ ⋂ i ∈ S, U i.1.val i.2).Nonempty then {Classical.choose h} else ∅) := by
-    intro α
-    change (seq α).2 = _
-    rw [hseq_eq α]
-  have hEcnt : ∀ α : OmegaOne, (E α).Countable := by
-    intro α
-    have : Countable (Iio α) := (OmegaOne.countable_Iio α).to_subtype
-    rw [hEeq α]
-    refine countable_iUnion fun S ↦ ?_
-    split_ifs
-    · exact countable_singleton _
-    · exact countable_empty
-  have hDlt_cnt : ∀ α : OmegaOne, (E α ∪ ⋃ β : Iio α, E β.val).Countable := by
-    intro α
-    have : Countable (Iio α) := (OmegaOne.countable_Iio α).to_subtype
-    exact (hEcnt α).union (countable_iUnion fun β ↦ hEcnt β.val)
-  have hU_spec : ∀ α : OmegaOne,
-      (∀ n, IsOpen (U α n) ∧ (U α n).Nonempty ∧
-        closure (U α n) ⊆ O \ closure (E α ∪ ⋃ β : Iio α, E β.val)) ∧
-      ∀ W ⊆ O, IsOpen W → W.Nonempty → ∃ n, (W ∩ U α n).Nonempty := by
-    intro α
-    have hcnt := hDlt_cnt α
-    have hUeq : U α =
-        Classical.choose (exists_dense_open_seq_avoiding_countable hccc hOo hOne hOnosep hcnt) := by
-      change (seq α).1 = _
-      rw [hseq_eq α]
-      dsimp only [recStep]
-      have hcnt' : ((⋃ S : Finset (Iio α × ℕ),
-          if h : (O ∩ ⋂ i ∈ S, U i.1.val i.2).Nonempty then {Classical.choose h} else ∅) ∪
-          ⋃ β : Iio α, E β.val).Countable := hEeq α ▸ hcnt
-      change (if h : ((⋃ S : Finset (Iio α × ℕ),
-          if h : (O ∩ ⋂ i ∈ S, U i.1.val i.2).Nonempty then {Classical.choose h} else ∅) ∪
-          ⋃ β : Iio α, E β.val).Countable then _ else _) = _
-      rw [dite_eq_left_of_eq_true (eq_true hcnt')]
-      congr 1
-      simp only [hEeq α]
-      rfl
-    rw [hUeq]
-    exact Classical.choose_spec
-      (exists_dense_open_seq_avoiding_countable hccc hOo hOne hOnosep hcnt)
-  -- Step 3: Apply `MA(ℵ₁)` to `SapCond O U`.
-  have : Nonempty (SapCond O U) := ⟨⟨∅, by simpa using hOne⟩⟩
-  have hCCC : SetTheory.CCC (SapCond O U) :=
-    sapCond_ccc hccc hOo (fun α n ↦ (hU_spec α).1 n |>.1)
-  let dset (α : OmegaOne) : Set (SapCond O U) := {p | ∃ n : ℕ, (α, n) ∈ p.S}
-  let 𝒟 : Set (Set (SapCond O U)) := range dset
-  have h𝒟 : ∀ d ∈ 𝒟, IsUpperSet d ∧ IsCofinal d := by
-    rintro _ ⟨α, rfl⟩
-    refine ⟨fun p q hpq ⟨n, hn⟩ ↦ ⟨n, hpq hn⟩, fun p ↦ ?_⟩
-    have hWp_open : IsOpen (O ∩ ⋂ i ∈ p.S, U i.1 i.2) :=
-      hOo.inter (isOpen_biInter_finset fun i _ ↦ (hU_spec i.1).1 i.2 |>.1)
-    obtain ⟨n, z, hzW, hzU⟩ := (hU_spec α).2 _ inter_subset_left hWp_open p.hne
-    have hne' : (O ∩ ⋂ i ∈ insert (α, n) p.S, U i.1 i.2).Nonempty := by
-      refine ⟨z, hzW.1, mem_iInter₂.2 fun i hi ↦ ?_⟩
-      rcases Finset.mem_insert.1 hi with rfl | hip
-      · exact hzU
-      · exact mem_iInter₂.1 hzW.2 i hip
-    exact ⟨⟨insert (α, n) p.S, hne'⟩, ⟨n, Finset.mem_insert_self _ _⟩, Finset.subset_insert _ _⟩
-  have h𝒟_card : #𝒟 ≤ aleph 1 :=
-    (Cardinal.mk_range_le).trans (le_of_eq TodorcevicStrongSSpace.cardinality)
-  obtain ⟨G, hGfilt, hGmeet⟩ := hMA (SapCond O U) hCCC 𝒟 h𝒟 h𝒟_card
-  -- Step 4: Compactness + countable tightness yields a contradiction.
-  let D : Set X := ⋃ α : OmegaOne, E α
-  have hmeetD : ∀ p : SapCond O U, ((O ∩ ⋂ i ∈ p.S, U i.1 i.2) ∩ D).Nonempty := by
-    intro p
-    have hbdd : ∃ γ : OmegaOne, ∀ i ∈ p.S, i.1 < γ := by
-      rcases p.S.eq_empty_or_nonempty with hemp | hne
-      · exact ⟨⊥, fun i hi ↦ (Finset.notMem_empty i (hemp ▸ hi)).elim⟩
-      · let m := (p.S.image Prod.fst).max' (hne.image _)
-        refine ⟨Order.succ m, fun i hi ↦ lt_of_le_of_lt ?_ (Order.lt_succ m)⟩
-        exact Finset.le_max' _ _ (Finset.mem_image_of_mem _ hi)
-    obtain ⟨γ, hγ⟩ := hbdd
-    let S' : Finset (Iio γ × ℕ) :=
-      p.S.attach.image fun i ↦ (⟨i.val.1, mem_Iio.2 (hγ i.val i.property)⟩, i.val.2)
-    have hIntEq : (O ∩ ⋂ i ∈ S', U i.1.val i.2) = (O ∩ ⋂ i ∈ p.S, U i.1 i.2) := by
-      ext z
-      simp only [mem_inter_iff, mem_iInter, S', Finset.mem_image, Finset.mem_attach, true_and,
-        Subtype.exists]
-      constructor
-      · rintro ⟨hzO, h⟩
-        refine ⟨hzO, fun i hi ↦ h (⟨i.1, mem_Iio.2 (hγ i hi)⟩, i.2) ⟨i, hi, rfl⟩⟩
-      · rintro ⟨hzO, h⟩
-        refine ⟨hzO, fun j ⟨i, hi, hji⟩ ↦ ?_⟩
-        subst hji
-        exact h i hi
-    have hne' : (O ∩ ⋂ i ∈ S', U i.1.val i.2).Nonempty := hIntEq.symm ▸ p.hne
-    refine ⟨Classical.choose hne', hIntEq ▸ Classical.choose_spec hne', mem_iUnion.2 ⟨γ, ?_⟩⟩
-    rw [hEeq γ]
-    refine mem_iUnion.2 ⟨S', ?_⟩
-    simp only [hne', ↓reduceDIte, mem_singleton_iff]
-  have hdir : Directed (· ⊇ ·) (fun p : G ↦ closure ((O ∩ ⋂ i ∈ p.val.S, U i.1 i.2) ∩ D)) := by
-    intro p₁ p₂
-    obtain ⟨q, hqG, hp₁q, hp₂q⟩ := hGfilt.2.1 p₁.val p₁.property p₂.val p₂.property
-    refine ⟨⟨q, hqG⟩, closure_mono (inter_subset_inter_left _ (inter_subset_inter_right _ ?_)),
-      closure_mono (inter_subset_inter_left _ (inter_subset_inter_right _ ?_))⟩
-    · exact biInter_subset_biInter_left hp₁q
-    · exact biInter_subset_biInter_left hp₂q
-  have : Nonempty G := hGfilt.1.to_subtype
-  obtain ⟨z, hz⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
-    (fun p : G ↦ closure ((O ∩ ⋂ i ∈ p.val.S, U i.1 i.2) ∩ D)) hdir
-    (fun p ↦ (hmeetD p.val).mono subset_closure)
-    (fun _ ↦ isClosed_closure.isCompact) (fun _ ↦ isClosed_closure)
-  have hzD : z ∈ closure D := by
-    obtain ⟨p₀, hp₀G⟩ := hGfilt.1
-    exact closure_mono inter_subset_right (mem_iInter.1 hz ⟨p₀, hp₀G⟩)
-  obtain ⟨C, hCD, hCcnt, hzC⟩ := CountablyTightSpace.out D z hzD
-  have hCidx : ∀ c : C, ∃ α : OmegaOne, c.val ∈ E α := fun c ↦ mem_iUnion.1 (hCD c.property)
-  choose idx hidx using hCidx
-  have hidx_cnt : (range idx).Countable := by
-    have : Countable C := hCcnt.to_subtype
-    exact countable_range idx
-  obtain ⟨α, hα⟩ := omegaOne_exists_gt_of_countable hidx_cnt
-  have hCsub : C ⊆ E α ∪ ⋃ β : Iio α, E β.val := fun c hc ↦
-    Or.inr (mem_iUnion.2 ⟨⟨idx ⟨c, hc⟩, mem_Iio.2 (hα _ (mem_range_self _))⟩, hidx ⟨c, hc⟩⟩)
-  have hzF : z ∈ closure (E α ∪ ⋃ β : Iio α, E β.val) := closure_mono hCsub hzC
-  obtain ⟨p, hpG, n, hn⟩ := hGmeet (dset α) ⟨α, rfl⟩
-  have hzU : z ∈ closure (U α n) := by
-    have hsub : (O ∩ ⋂ i ∈ p.S, U i.1 i.2) ∩ D ⊆ U α n :=
-      inter_subset_left.trans (inter_subset_right.trans (biInter_subset_of_mem hn))
-    exact closure_mono hsub (mem_iInter.1 hz ⟨p, hpG⟩)
-  exact ((hU_spec α).1 n |>.2.2 hzU).2 hzF
+  obtain ⟨E, z, _, _, hz, havoid⟩ :=
+    ma_sample hccc hMA hOo hOne hOnosep (fun _ ↦ univ) (fun _ _ ↦ dense_univ)
+  obtain ⟨C, hC, hc, hzC⟩ := CountablyTightSpace.out (⋃ α, E α) z hz
+  exact havoid C hC hc hzC
 
 /-! ## Part 3: Szentmiklóssy (1980, Theorem 2.2) — `MA(ℵ₁) ⊢ Cmp ∧ T₂ ∧ hSep ⇒ T₆*` -/
 
@@ -600,9 +618,9 @@ private theorem pi_fin_countablyTight_of_compact_t2 {X : Type u} [TopologicalSpa
     refine ⟨e '' C, ?_, hCcnt.image _, ?_⟩
     · rintro _ ⟨y, hyC, rfl⟩
       obtain ⟨a, haA, rfl⟩ := hCA hyC
-      simpa using haA
+      simpa only [Homeomorph.apply_symm_apply] using haA
     · have := e.image_closure C ▸ mem_image_of_mem e hCcl
-      simpa using this
+      simpa only [Homeomorph.apply_symm_apply] using this
 
 /-- If a space is not hereditarily Lindelöf, it contains a right-separated `ω₁`-sequence
 `x : OmegaOne → X` with open neighbourhoods `U α ∋ x α` avoiding `x β` for all `β > α`. -/
@@ -865,7 +883,7 @@ private theorem exists_omegaOne_petals_of_uncountable_antichain {X : Type u} [To
       exact Finset.disjoint_left.1 (hA₂_disj s.val s.property t.val t.property hvalne)
         (ha s) (hEq ▸ ha t)
     have hIic_cnt : (Iic γ).Countable := by
-      have : Iic γ = insert γ (Iio γ) := by ext b; simp [le_iff_eq_or_lt]
+      have : Iic γ = insert γ (Iio γ) := by ext b; simp only [mem_Iic, le_iff_eq_or_lt, insert_Iio]
       rw [this]
       exact (OmegaOne.countable_Iio γ).insert γ
     have : Countable (Iic γ) := hIic_cnt.to_subtype
@@ -961,7 +979,7 @@ private theorem szentCond_ccc {X : Type u} [TopologicalSpace X] [CompactSpace X]
   have hq_all : q ∈ closure (range z) := by
     have hbot : q ∈ closure (z '' Ici (⊥ : OmegaOne)) := mem_iInter.1 hq ⊥
     have hIci : Ici (⊥ : OmegaOne) = Set.univ := eq_univ_of_forall fun _ ↦ mem_Ici.2 bot_le
-    simpa [hIci] using hbot
+    simpa only [hIci, image_univ] using hbot
   obtain ⟨C, hCz, hCcnt, hqC⟩ := CountablyTightSpace.out (range z) q hq_all
   have hpick : ∀ c : C, ∃ ξ : OmegaOne, z ξ = c.val := fun c ↦ hCz c.property
   choose idx hidx using hpick
@@ -1249,15 +1267,15 @@ private def towerSucc (α : towerLength.ToType) : towerLength.ToType :=
 
 private lemma towerBot_le (α : towerLength.ToType) : towerBot ≤ α := by
   rw [← towerOrd_le_towerOrd]
-  simp [towerBot]
+  simp only [towerBot, towerOrd_mk, zero_le]
 
 private lemma lt_towerSucc (α : towerLength.ToType) : α < towerSucc α := by
   rw [← towerOrd_lt_towerOrd]
-  simp [towerSucc]
+  simp only [towerSucc, succ_eq_add_one, towerOrd_mk, lt_add_iff_pos_right, lt_one_iff]
 
 private lemma towerSucc_le_iff {α β : towerLength.ToType} : towerSucc α ≤ β ↔ α < β := by
   rw [← towerOrd_le_towerOrd, ← towerOrd_lt_towerOrd]
-  simp [towerSucc]
+  simp only [towerSucc, succ_eq_add_one, towerOrd_mk, add_one_le_iff, towerOrd_lt_towerOrd]
 
 private lemma towerSucc_injective : Injective towerSucc := by
   intro α β hEq
@@ -1382,7 +1400,7 @@ theorem two_pow_towerNumber_le_mk_of_compact_t2_not_seqCompact {X : Type u} [Top
       by_cases h0 : α = towerBot
       · subst h0
         have hEq : A towerBot f = Set.univ := by
-          dsimp only [A]; rw [WellFounded.fix_eq]; simp
+          dsimp only [A]; rw [WellFounded.fix_eq]; simp only [↓reduceDIte]
         rw [hEq]
         refine ⟨infinite_univ, fun β hβ ↦ ?_, fun β hβ ↦ ?_⟩
         · have : β = towerBot := le_antisymm hβ (towerBot_le β)

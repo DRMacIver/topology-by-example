@@ -5,13 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Order.Filter.Cocardinal
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.KCSquare
-public import TopologyByExample.Theorems.UniqueSequentialLimits
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Theta spaces: many arcs between two points, with filtered neighbourhoods
@@ -113,7 +111,8 @@ instance : TopologicalSpace (TP F) where
   isOpen_sUnion S hS := by
     refine ⟨fun i ↦ ?_, fun ⟨u, hu, hxu⟩ ↦ ((hS u hu).2.1 hxu).mono (subset_sUnion_of_mem hu),
       fun ⟨u, hu, hyu⟩ ↦ ((hS u hu).2.2 hyu).mono (subset_sUnion_of_mem hu)⟩
-    have : sl (⋃₀ S) i = ⋃ u ∈ S, sl u i := by ext; simp [sl]
+    have : sl (⋃₀ S) i = ⋃ u ∈ S, sl u i := by ext; simp only [sl, mem_sUnion, mem_ofPred_eq,
+        mem_iUnion, exists_prop]
     rw [this]
     exact isOpen_biUnion fun u hu ↦ (hS u hu).1 i
 
@@ -150,7 +149,7 @@ theorem br_zero (i : ι) : br (F := F) i ⟨0, by simp⟩ = x := by simp [br]
 theorem br_one (i : ι) : br (F := F) i ⟨1, by simp⟩ = y := by simp [br]
 
 theorem br_mem (i : ι) (t : J) : br (F := F) i ⟨t, t.property.1.le, t.property.2.le⟩ = b i t := by
-  simp [br, t.property.1.ne', t.property.2.ne]
+  simp only [br, t.property.1.ne', ↓reduceDIte, t.property.2.ne, Subtype.coe_eta]
 
 theorem br_eq_x {i : ι} {t : Icc (0 : ℝ) 1} : br (F := F) i t = x ↔ (t : ℝ) = 0 := by
   unfold br
@@ -168,7 +167,7 @@ theorem br_eq_b' {i j : ι} {t : Icc (0 : ℝ) 1} {s : J} :
     exact fun _ h ↦ s.property.1.ne' (h ▸ h₀)
   · simp only [false_iff, not_and]
     exact fun _ h ↦ s.property.2.ne (h ▸ h₁)
-  · simp [Subtype.ext_iff]
+  · simp only [b.injEq, Subtype.ext_iff]
 
 /-- Equal points on two closed arcs are a common end point, or the same point of one arc. -/
 theorem br_eq_br {i j : ι} {s t : Icc (0 : ℝ) 1} (h : br (F := F) i s = br j t) :
@@ -192,7 +191,7 @@ theorem br_injective (i : ι) : Function.Injective (br (F := F) i) := by
 theorem continuous_br (i : ι) : Continuous (br (F := F) i) := by
   refine continuous_def.2 fun U hU ↦ isOpen_iff_forall_mem_open.2 fun t ht ↦ ?_
   by_cases h₀ : (t : ℝ) = 0
-  · have hx : x ∈ U := by simpa [br, h₀] using ht
+  · have hx : x ∈ U := by simpa only [mem_preimage, br, h₀, ↓reduceDIte] using ht
     obtain ⟨ε, hε, hεU⟩ := (hU.2.1 hx).1 i
     refine ⟨{s | (s : ℝ) < min ε 1}, fun s hs ↦ ?_,
       isOpen_lt continuous_subtypeVal continuous_const, by
@@ -201,12 +200,12 @@ theorem continuous_br (i : ι) : Continuous (br (F := F) i) := by
         exact lt_min hε one_pos⟩
     have hs' : (s : ℝ) < min ε 1 := hs
     by_cases hs₀ : (s : ℝ) = 0
-    · simpa [br, hs₀] using hx
+    · simpa only [mem_preimage, br, hs₀, ↓reduceDIte] using hx
     · have hs₁ : (s : ℝ) ≠ 1 := by linarith [min_le_right ε 1]
       simp only [mem_preimage, br, hs₀, hs₁, ↓reduceDIte]
       exact hεU _ (hs'.trans_le (min_le_left _ _))
   by_cases h₁ : (t : ℝ) = 1
-  · have hy : y ∈ U := by simpa [br, h₁] using ht
+  · have hy : y ∈ U := by simpa only [mem_preimage, br, h₁, one_ne_zero, ↓reduceDIte] using ht
     obtain ⟨ε, hε, hεU⟩ := (hU.2.2 hy).1 i
     refine ⟨{s | max (1 - ε) 0 < (s : ℝ)}, fun s hs ↦ ?_,
       isOpen_lt continuous_const continuous_subtypeVal, by
@@ -216,14 +215,14 @@ theorem continuous_br (i : ι) : Continuous (br (F := F) i) := by
     have hs' : max (1 - ε) 0 < (s : ℝ) := hs
     by_cases hs₁ : (s : ℝ) = 1
     · have hs₀ : (s : ℝ) ≠ 0 := by rw [hs₁]; norm_num
-      simpa [br, hs₀, hs₁] using hy
+      simpa only [mem_preimage, br, hs₁, one_ne_zero, ↓reduceDIte] using hy
     · have hs₀ : (s : ℝ) ≠ 0 := by linarith [le_max_right (1 - ε) 0]
       simp only [mem_preimage, br, hs₀, hs₁, ↓reduceDIte]
       exact hεU _ ((le_max_left _ _).trans_lt hs')
   · set t' : J := ⟨t, lt_of_le_of_ne t.property.1 (Ne.symm h₀), lt_of_le_of_ne t.property.2 h₁⟩
       with ht'
     have htU : b i t' ∈ U := by
-      simpa [br, h₀, h₁] using ht
+      simpa only [mem_preimage, br, h₀, ↓reduceDIte, h₁] using ht
     obtain ⟨W, hW, hWsl⟩ := isOpen_induced_iff.1 (hU.1 i)
     have htW : (t : ℝ) ∈ W := by
       have : t' ∈ sl U i := htU
@@ -241,13 +240,13 @@ theorem continuous_br (i : ι) : Continuous (br (F := F) i) := by
 theorem lt_add_mul_sub {lo a c r : ℝ} (ha : lo < a) (hc : lo < c) (h0 : 0 ≤ r) (h1 : r ≤ 1) :
     lo < a + r * (c - a) := by
   rcases h0.eq_or_lt with rfl | h0
-  · simpa using ha
+  · simpa only [zero_mul, add_zero] using ha
   · nlinarith [mul_pos h0 (sub_pos.2 hc), mul_nonneg (sub_nonneg.2 h1) (sub_pos.2 ha).le]
 
 theorem add_mul_sub_lt {hi a c r : ℝ} (ha : a < hi) (hc : c < hi) (h0 : 0 ≤ r) (h1 : r ≤ 1) :
     a + r * (c - a) < hi := by
   rcases h0.eq_or_lt with rfl | h0
-  · simpa using ha
+  · simpa only [zero_mul, add_zero] using ha
   · nlinarith [mul_pos h0 (sub_pos.2 hc), mul_nonneg (sub_nonneg.2 h1) (sub_pos.2 ha).le]
 
 /-- The affine path in `[0, 1]` from `a` to `c`. -/
@@ -256,8 +255,8 @@ noncomputable def aff (a c : Icc (0 : ℝ) 1) : Path a c where
     constructor <;> nlinarith [a.property.1, a.property.2, c.property.1, c.property.2,
       s.property.1, s.property.2]⟩
   continuous_toFun := by fun_prop
-  source' := by ext; simp
-  target' := by ext; simp
+  source' := by ext; simp only [Icc.coe_zero, zero_mul, add_zero]
+  target' := by ext; simp only [Icc.coe_one, one_mul, add_sub_cancel]
 
 theorem aff_apply (a c : Icc (0 : ℝ) 1) (s : unitInterval) :
     ((aff a c s : Icc (0 : ℝ) 1) : ℝ) = a + s * (c - a) := rfl
@@ -326,7 +325,7 @@ theorem flip_flip (p : TP F) : flip (flip p) = p := by
   cases p with
   | x => rfl
   | y => rfl
-  | b i t => simp [flip]
+  | b i t => simp only [flip, sub_sub_cancel, Subtype.coe_eta]
 
 theorem continuous_flip : Continuous (flip (F := F)) := by
   refine continuous_def.2 fun U hU ↦ ⟨fun i ↦ ?_, fun hx ↦ ?_, fun hy ↦ ?_⟩
@@ -418,7 +417,8 @@ theorem toB_mem_star {U : Set (TP F)} {i : ι} {t : J} (ht : b i t ∈ star U) (
     simp only [aff_apply]
     nlinarith [t.property.1, s.property.2]
 
-instance arcConnectedSpace_star (U : Set (TP F)) : ArcConnectedSpace (star U) := by
+instance injectivelyPathConnectedSpace_star (U : Set (TP F)) : InjectivelyPathConnectedSpace
+    (star U) := by
   refine ⟨fun p q hpq ↦ ?_⟩
   obtain ⟨p, hp⟩ := p
   obtain ⟨q, hq⟩ := q
@@ -493,9 +493,9 @@ instance arcConnectedSpace_star (U : Set (TP F)) : ArcConnectedSpace (star U) :=
         nlinarith [t.property.2, (σ r).property.2, (σ r).property.1, t.property.1]
       · exact (hij h₁).elim
 
-instance : LocallyArcConnectedSpace (TP F) := by
+instance : LocallyInjectivelyPathConnectedSpace (TP F) := by
   have atX : ∀ U : Set (TP F), IsOpen U → x ∈ U →
-      ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ArcConnectedSpace V := fun U hU hx ↦
+      ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ InjectivelyPathConnectedSpace V := fun U hU hx ↦
     ⟨star U, isOpen_star hU hx, Or.inl rfl, star_subset hx, inferInstance⟩
   refine ⟨fun p U hU hp ↦ ?_⟩
   cases p with
@@ -511,7 +511,7 @@ instance : LocallyArcConnectedSpace (TP F) := by
         exact ⟨fun ⟨r, hr, hrq⟩ ↦ by rw [← hrq]; simpa [flipHomeomorph, flip_flip] using hr,
           fun h ↦ ⟨flip q, h, flip_flip q⟩⟩
       rw [← he]
-      exact arcConnectedSpace_of_homeomorph (flipHomeomorph.image V) hVa
+      exact injectivelyPathConnectedSpace_of_homeomorph (flipHomeomorph.image V) hVa
   | b i t =>
     obtain ⟨W, hW, hWsl⟩ := isOpen_induced_iff.1 (hU.1 i)
     have htW : (t : ℝ) ∈ W := by
@@ -891,14 +891,14 @@ theorem b_mem_cutR {i j : ι} {t : J} {r : ℝ} :
 theorem isOpen_cutL (j : ι) (r : ℝ) : IsOpen (cutL (F := F) j r) := by
   refine isOpen_arcs _ fun i ↦ ?_
   by_cases h : i = j
-  · simpa [h] using isOpen_lt continuous_subtypeVal (continuous_const (y := r))
-  · simp [h]
+  · simpa only [h, forall_const] using isOpen_lt continuous_subtypeVal (continuous_const (y := r))
+  · simp only [h, IsEmpty.forall_iff, ofPred_true, isOpen_univ]
 
 theorem isOpen_cutR (j : ι) (r : ℝ) : IsOpen (cutR (F := F) j r) := by
   refine isOpen_arcs _ fun i ↦ ?_
   by_cases h : i = j
-  · simpa [h] using isOpen_lt (continuous_const (y := r)) continuous_subtypeVal
-  · simp [h]
+  · simpa only [h, true_and] using isOpen_lt (continuous_const (y := r)) continuous_subtypeVal
+  · simp only [h, false_and, ofPred_false, isOpen_empty]
 
 theorem disjoint_cut (j : ι) (r : ℝ) : Disjoint (cutL (F := F) j r) (cutR j r) := by
   refine Set.disjoint_left.2 ?_
@@ -967,13 +967,13 @@ theorem tendsto_of_tendsto_end {k : ℕ → ι} {p : TP F} (hp : p = x ∨ p = y
       isOpen_ux (by rwa [compl_compl]) fun _ ↦ by norm_num
     filter_upwards [h (hU.mem_nhds x_mem_ux)] with n hn
     rcases b_mem_ux.1 hn with h | h
-    · simpa using h
+    · simpa only [mem_preimage, mem_compl_iff, not_not] using h
     · exact absurd h (lt_irrefl _)
   · have hU : IsOpen (uy (F := F) Aᶜ fun _ ↦ 1 / 2) :=
       isOpen_uy (by rwa [compl_compl]) fun _ ↦ by norm_num
     filter_upwards [h (hU.mem_nhds y_mem_uy)] with n hn
     rcases b_mem_uy.1 hn with h | h
-    · simpa using h
+    · simpa only [mem_preimage, mem_compl_iff, not_not] using h
     · exact absurd h (lt_irrefl _)
 
 end TP
@@ -1027,6 +1027,6 @@ theorem cocountable_compl_mem (C : Set ℝ) (hC : C.Countable) : Cᶜ ∈ (cocou
 theorem cocountable_neBot : (cocountable : Filter ℝ).NeBot := by
   refine ⟨fun h ↦ Cardinal.not_countable_real ?_⟩
   have h' : (∅ : Set ℝ) ∈ (cocountable : Filter ℝ) := h.symm ▸ mem_bot
-  simpa using mem_cocountable.1 h'
+  simpa only [compl_empty] using mem_cocountable.1 h'
 
 end TopologyByExample.ThetaSpace

@@ -22,6 +22,8 @@ from typing import Any, Sequence
 
 import yaml
 
+from .yaml_load import safe_load_yaml
+
 from . import REPO_ROOT
 from .content import CONTENT_DIR, Content, load_content
 from .lean_index import (
@@ -307,7 +309,10 @@ def scaffold_textbook(
         f"end {pascal}.Bridge",
         "",
     ]
-    bridge_path.write_text("\n".join(bridge_lines), encoding="utf-8")
+    # --overwrite refreshes the manifest only. The bridge is a starting point for authored proofs.
+    if not bridge_path.exists():
+        with bridge_path.open("x", encoding="utf-8") as stream:
+            stream.write("\n".join(bridge_lines))
 
     return {
         "id": slug,
@@ -328,7 +333,7 @@ def check_manifest(
     errors: list[str] = []
     if not manifest_path.is_file():
         return [f"manifest not found: {manifest_path}"]
-    data = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    data = safe_load_yaml(manifest_path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return ["manifest must be a YAML mapping"]
     for req in ("id", "name", "lean_lib", "tier"):
@@ -395,7 +400,7 @@ def list_textbooks(lean_root: Path = LEAN_ROOT) -> list[dict[str, Any]]:
             "has_bridge": (sub / "Bridge.lean").is_file(),
         }
         if manifest_path.is_file():
-            data = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}
+            data = safe_load_yaml(manifest_path.read_text(encoding="utf-8")) or {}
             meta["id"] = data.get("id")
             meta["name"] = data.get("name")
             bridges = data.get("bridges") or []
@@ -422,7 +427,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_scaf.add_argument("--name", required=True, help="Human-readable book title")
     p_scaf.add_argument("--source", help="Bibliography source id (default: book_id)")
     p_scaf.add_argument("--from-dir", type=Path, help="Pre-populate bridge suggestions by auditing this path")
-    p_scaf.add_argument("--overwrite", action="store_true")
+    p_scaf.add_argument("--overwrite", action="store_true", help="Replace only the manifest, preserving Bridge.lean")
 
     p_chk = sub.add_parser("check", help="Validate a textbook manifest.yaml")
     p_chk.add_argument("manifest", type=Path, help="Path to manifest.yaml")

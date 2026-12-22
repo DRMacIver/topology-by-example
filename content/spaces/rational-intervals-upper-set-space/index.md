@@ -3,7 +3,7 @@ name: Rational open intervals upper-set space
 construction: base
 lean:
   type: TopologyByExample.Spaces.RationalIntervalsUpperSetSpace.Interval
-  module: TopologyByExample.Spaces.RationalIntervalsUpperSetSpace
+  module: TopologyByExample.Spaces.SparseTwin037
 forms:
   subject: the rational open intervals upper-set space
 ---

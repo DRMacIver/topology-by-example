@@ -1,0 +1,17 @@
+{
+  "marker": "binary-prefix",
+  "changes": {
+    "cozero-complemented": "wedge-cylinder",
+    "finitely-generated-homology": "product(pseudocompact-dyadic-telescope,indiscrete-pair)",
+    "has-isolated-point": "branch-tip-private",
+    "limit-point-compact": "incidence-star-times-interval",
+    "pseudocompact": "double-pointed-reals",
+    "semilocally-contractible": "pinched-long-strip",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "countable-power(branching-rational-ray)",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": true
+}

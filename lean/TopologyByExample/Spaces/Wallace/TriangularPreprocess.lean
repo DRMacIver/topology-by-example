@@ -6,8 +6,9 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.Wallace.MathlibFoundations
-public import TopologyByExample.Spaces.Wallace.FiniteCombinatorics
+public import TopologyByExample.Spaces.SparseTwin012
+public import TopologyByExample.Spaces.SparseTwin015
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Triangular coding and block preprocessing

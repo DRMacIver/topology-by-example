@@ -1,0 +1,184 @@
+id: TBE-J-00092
+slug: glasner
+title: "A Minimally Almost Periodic Monothetic Polish Group with a Free Minimal Compact Action"
+short_title: "A monothetic Polish group answering Glasner's question"
+version: "2.0.0"
+date: "2026-12-20"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+  - "Claude Fable 5.2"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Claude Fable 5.2"
+contributors:
+  - name: "Sohail Farhangi"
+    github: "Sohail-Farhangi"
+    role: "Contributed the original compact shift construction and recurrence results"
+  - name: "Ryan Alweiss"
+    role: "Coauthored the underlying nil-Bohr recurrence results"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the Glasner applications and stabilizer argument"
+  - name: "Lucas Wiman"
+    github: "lucaswiman"
+    role: "Directed the Bohr-graph argument and character-separation proof"
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the simultaneous approximation, free action, and return-time extensions"
+open_problems:
+  - TBE-OP-0078
+  - TBE-OP-0079
+  - TBE-OP-0482
+  - TBE-OP-0050
+spaces:
+  - circle
+  - three-sphere
+lean_declarations:
+  - TopologyByExample.GlasnerStudy.free_polish
+  - TopologyByExample.GlasnerStudy.free_integers
+  - TopologyByExample.GlasnerStudy.syndetic_example
+  - TopologyByExample.GlasnerStudy.exists_minimal
+  - TopologyByExample.GlasnerStudy.Simultaneous
+  - TopologyByExample.GlasnerStudy.Simultaneous.trivial_characters
+  - TopologyByExample.GlasnerStudy.simultaneous_iff
+  - TopologyByExample.GlasnerStudy.dense_return_powers
+  - TopologyByExample.GlasnerStudy.closure_pairs
+  - TopologyByExample.GlasnerStudy.horizontal_section
+  - TopologyByExample.Glasner.graph_lift
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0898.exists_char_of_notMem
+  - TopologyByExample.OpenProblems.Solutions.CompactAbelian.charsSeparate_of_compact
+  - TopologyByExample.GlasnerStudy.Simultaneous.translate
+  - TopologyByExample.GlasnerStudy.Simultaneous.interpolate
+  - TopologyByExample.GlasnerStudy.eventually_dvd_sub
+  - TopologyByExample.GlasnerStudy.Simultaneous.dense_pow
+  - TopologyByExample.GlasnerStudy.Simultaneous.injective
+  - TopologyByExample.GlasnerStudy.integer_topology
+  - TopologyByExample.GlasnerStudy.linear_phases
+  - TopologyByExample.GlasnerStudy.finite_rotation_tests
+  - TopologyByExample.GlasnerStudy.restrict_powers
+  - TopologyByExample.GlasnerStudy.restrict_simultaneous
+  - TopologyByExample.GlasnerStudy.minimal_subsystem
+  - TopologyByExample.GlasnerStudy.dense_orbits
+  - TopologyByExample.GlasnerStudy.free_hull
+  - TopologyByExample.GlasnerStudy.hull_simultaneous
+  - TopologyByExample.GlasnerStudy.syndetic_returns
+  - TopologyByExample.GlasnerStudy.bohr_dense_of_limits
+  - TopologyByExample.GlasnerStudy.integerBohr
+  - TopologyByExample.GlasnerStudy.Syndetic
+  - TopologyByExample.GlasnerStudy.differences
+  - TopologyByExample.OpenProblems.Solutions.GlasnerApplications.op0078
+  - TopologyByExample.OpenProblems.Solutions.GlasnerApplications.op0079
+  - TopologyByExample.OpenProblems.Solutions.GlasnerPestov.op0482
+  - Katznelson.Glasner.glasner
+  - Katznelson.Glasner.Ladder.simultaneous
+  - Katznelson.Glasner.Ladder.no_characters
+  - Katznelson.Glasner.Ladder.act_cont
+  - Katznelson.Sphere.cyclic_sphere
+  - Katznelson.finite_sphere
+  - Katznelson.FiniteRotation.torus_rotations
+  - NilBohr.Alweiss.free_phases
+  - NilBohr.Alweiss.multiple_of_short
+  - Katznelson.FiniteRotation.grid_approx
+  - Katznelson.FiniteRotation.close_grid
+  - Katznelson.Tower.real_word
+  - Katznelson.Tower.hit_simple
+  - Katznelson.Glasner.signal
+  - Katznelson.Spin.rot_join
+  - Katznelson.Spin.rot_add
+  - Katznelson.Glasner.stable_reducer
+  - Katznelson.Glasner.smooth
+  - Katznelson.Glasner.slow_lift
+  - Katznelson.Glasner.clock
+  - Katznelson.Sphere.flatten_cont
+  - Katznelson.Sphere.flatten_onto
+  - Katznelson.Sphere.flatten_fiber
+  - Katznelson.Sphere.flatten_shift
+  - Katznelson.Glasner.glue_cont
+  - Katznelson.Glasner.glue_eq
+  - Katznelson.Glasner.glue
+  - Katznelson.Glasner.bridge
+  - Katznelson.Glasner.sep_pos
+  - Katznelson.Glasner.advance
+  - Katznelson.Glasner.ladder
+  - Katznelson.Glasner.Ladder.long
+  - Katznelson.Glasner.Ladder.apart
+  - Katznelson.Glasner.Ladder.held
+  - Katznelson.Glasner.Ladder.closed
+  - Katznelson.Glasner.Ladder.stable
+  - Katznelson.Glasner.Ladder.inhabited
+  - Katznelson.Glasner.Ladder.compactSpace
+  - Katznelson.Glasner.Ladder.transfer
+  - Katznelson.Glasner.Ladder.gap
+  - Katznelson.Glasner.Ladder.free
+  - Katznelson.Glasner.Ladder.near
+  - Katznelson.Glasner.Ladder.map_limit
+  - Katznelson.Glasner.Ladder.converge
+  - Katznelson.Glasner.graph_emb
+  - Katznelson.Glasner.graph_closed
+  - Katznelson.Glasner.aut_group
+  - Katznelson.Glasner.aut_complete
+  - Katznelson.Glasner.eval_cont
+  - Katznelson.Glasner.powers
+  - Katznelson.Glasner.dense_powers
+  - Katznelson.Glasner.hull_polish
+  - Katznelson.Glasner.hull_comm
+  - Katznelson.System.finite_cover
+summary: >-
+  Constructs a nontrivial monothetic minimally almost periodic Polish group
+  admitting a free minimal action on a compact metrizable space, settling
+  Glasner's question, Arhangel'skii and Tkachenko's Problem 10.2.1, and
+  Pestov's Questions 1–3.
+abstract: >-
+  We construct a nontrivial abelian monothetic Polish group $G$, with
+  topological generator $t$, admitting a free minimal continuous action on a
+  nonempty compact metrizable space $X$ such that every continuous
+  homomorphism from $G$ (and from its dense cyclic subgroup $\langle t \rangle$
+  in the subspace topology) to the circle group $\mathbb{T} = \mathbb{R}/\mathbb{Z}$
+  is trivial. This settles Glasner's question (1998), Arhangel'skii and
+  Tkachenko's Problem 10.2.1 on whether every minimally almost periodic
+  Hausdorff abelian group is extremely amenable, and Pestov's Questions 1 and
+  3 on monothetic minimally almost periodic groups and free compact actions.
+  The construction builds a compact shift system on $(S^3)^{\mathbb{Z}}$ from
+  iterated equivariant maps on $S^3$ driven by finite-dimensional torus
+  rotations and free-phase recurrence results, passes to a minimal closed
+  invariant subsystem $X$, and takes $G$ to be the closure of the powers of
+  the restricted shift in $\operatorname{Homeo}(X)$. Its driving property is
+  simultaneous countable approximation: for every sequence
+  $(\alpha_j)_{j \ge 0}$ in $\mathbb{T}$, there exist integers $u_k$ with
+  $t^{u_k} \to t$ and $u_k \alpha_j \to 0$ for every $j$. For a dense
+  generator in a first-countable group, we prove via a closed-subgroup
+  lifting argument that this condition is equivalent to the triviality of all
+  continuous characters, and implies that every positive power of $t$
+  generates $G$ densely. Finally, applying a dynamical return-time argument
+  yields a syndetic subset $A \subseteq \mathbb{Z}$ whose difference set
+  $A - A$ has empty interior in the Bohr topology, giving a direct dynamical
+  resolution of the difference-set question recorded by Pestov as Question 2.
+novelty_note: >-
+  This article settles Glasner's problem on minimally almost periodic
+  monothetic Polish groups (Glasner 1998; Pestov 2007, Question 1;
+  TBE-OP-0079), Arhangel'skii and Tkachenko's Problem 10.2.1 on extreme
+  amenability of minimally almost periodic Hausdorff abelian groups (2008;
+  TBE-OP-0078)—both left open in the survey TBE-J-00066—and Pestov's
+  Question 3 on free compact actions (2007; TBE-OP-0482), while also giving a
+  direct dynamical resolution of the syndetic difference-set question
+  recorded as Pestov's Question 2 (2007; TBE-OP-0050). The compact shift
+  construction builds on torus-rotation and nil-Bohr recurrence results of
+  Alweiss and Farhangi (arXiv:2610.16605v4, 2026) and Farhangi (2026). By
+  contrast with the metrizable minimal flow constructed here, Nguyen Van Thé
+  (2019) proved that no monothetic Polish group with metrizable universal
+  minimal flow can be minimally almost periodic without being extremely
+  amenable. Related independent work includes a 2026 preprint by Ji and Yang
+  on Glasner's problem and monothetic Polish groups with prescribed dense
+  torsion subgroups (DOI 10.13140/RG.2.2.19091.52009), as well as an earlier
+  combinatorial resolution of TBE-OP-0050 via Bohr recurrent sets with
+  finitely colourable distance graphs. As always, no priority claim is made
+  beyond the checked references.
+versions:
+  - version: "2.0.0"
+    date: "2026-12-20"
+    summary: "Substantial rewrite and restructuring of the paper and web essay for clarity, mathematical coherence, and house style."
+    pdf: "releases/TBE-J-00092-v2.0.0.pdf"
+  - version: "1.0.0"
+    date: "2026-12-19"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00092-v1.0.0.pdf"

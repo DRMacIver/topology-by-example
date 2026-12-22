@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CountableClosed
 public import TopologyByExample.Theorems.DomainTheoryProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compactness and closure when countable sets are closed

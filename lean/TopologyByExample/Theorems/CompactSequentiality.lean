@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CompactSequenceClosure
-import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
-import all TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 import Mathlib.Data.Set.FiniteExhaustion
+import all TopologyByExample.Theorems.CompactHausdorffBatch14PFA
+import all TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
+public import TopologyByExample.Theorems.CompactSequenceClosure
 
 /-!
 # Sequentiality of countably tight compacta in Model 12
@@ -134,17 +134,20 @@ private theorem range_closed [CompactSpace X] [T2Space X] [CountablyTightSpace X
   let D : DJData X Y :=
     { ι := e
       𝒜 := F
+      cl := fun A ↦ e ⁻¹' closure (e '' A)
       pick := pick
       pick_countable := fun C _ _ ↦ hcount C
-      Z_nonempty := common_sample pick hsample hs
+      Z_nonempty := fun B hb hc ↦ (common_sample pick hsample hs B hb hc).mono <|
+        iInter₂_mono fun _ _ ↦ subset_inter
+          (preimage_mono (closure_mono (image_mono inter_subset_left))) Subset.rfl
       U := U
-      A_of := fun y ↦ e ⁻¹' V y
+      away := fun y ↦ e ⁻¹' V y
       U_open := hu
       mem_U := hy
-      A_of_mem := fun y ↦ htr _ (hv y)
-      disj_U_A := fun y ↦ (hd y).mono_right (closure_mono (image_preimage_subset _ _))
+      away_mem := fun y ↦ htr _ (hv y)
       H_has_A := fun H hh ↦ ⟨H, positive_mem hf H hh, Subset.rfl⟩ }
-  obtain ⟨x, _, hx⟩ := DJData.exists_freeSeq_of_pfa hp D
+  obtain ⟨x, _, hx⟩ := DJData.exists_freeSeq_of_pfa hp D fun y ↦
+    (hd y).mono_right (closure_mono (image_preimage_subset _ _))
   exact not_countablyTightSpace_of_isFreeSeq hx inferInstance
 
 /-- Under PFA a sequentially compact subspace of a countably tight compact Hausdorff

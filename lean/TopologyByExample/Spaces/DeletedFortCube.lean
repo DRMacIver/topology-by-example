@@ -5,11 +5,9 @@ Authors: Lucas Wiman
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Operators.Product
 import TopologyByExample.Theorems.FortSpaces
+public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # TBE-OP-4910: a zero-dimensional space of covering dimension greater than one

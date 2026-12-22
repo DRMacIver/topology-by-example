@@ -5,14 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
+public import Mathlib.Analysis.Normed.Lp.lpSpace
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.UniqueSequentialLimits
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Topology.Sober
-public import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Sequences
 
 /-!
 # `ℓ²(ω₁)` with the small sets closed

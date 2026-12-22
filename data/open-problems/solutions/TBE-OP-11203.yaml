@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11203
+resolution: proved
+date: "2026-12-16"
+contributor: "David R. MacIver"
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TreeExamples.op11203
+points: 10
+notes: >-
+  In the binary tree with countable deletions at the leaves, points of rational height
+  below one form a countable dispersion set. The tree is connected by embedded arcs. A
+  radial submetrizable space is Fréchet–Urysohn, whereas the tree fails even countable
+  tightness.

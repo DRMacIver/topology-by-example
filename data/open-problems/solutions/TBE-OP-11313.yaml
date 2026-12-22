@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11313
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.FrontierMined.tower_11313"
+points: 10
+notes: >-
+  Use the tower of free ultrafilters of Juhász as in Aurichi and Bella, arXiv:1711.03217,
+  Example 7. Deleting the bottom level exposes a large discrete open subspace. Each
+  remaining level is relatively compact, all compact sets are finite and every point is a
+  Gδ.

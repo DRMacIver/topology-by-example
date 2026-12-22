@@ -28,13 +28,7 @@ properties:
 - finite
 order: 12
 sparse:
-  certificate: certificates/homeomorphism-groups/manifest.json
-  allow_unresolved: true
-lean:
-  module: TopologyByExample.Slices.HomeomorphismGroups.StudyClassification
-  correctness: TopologyByExample.Slices.HomeomorphismGroups.Classification.classify_correct
-  coverage: TopologyByExample.Slices.HomeomorphismGroups.Classification.topology_cover
-  bounds: TopologyByExample.Slices.HomeomorphismGroups.Classification.bounds
+  witnesses: certificates/homeomorphism-groups/witnesses.json
 ---
 This work-in-progress collection investigates twenty-three properties centred on
 the autohomeomorphism group $\operatorname{Homeo}(X)$ of a [$T_0$](../properties/t0.md)
@@ -65,18 +59,18 @@ topological space, organised into four groups:
   [metrizable](../properties/metrizable.md), [discrete](../properties/discrete.md), and
   [finite](../properties/finite.md).
 
-Under the ambient $T_0$ hypothesis, implications among these twenty-three properties
-— including Arens's compact-open topological group theorems, Ford's strong local
-homogeneity theorem, finite-orbit and open-orbit obstructions, and subsingleton
-collapses — restrict every $T_0$ space to a cover of 3293 candidate combinations.
+In compact connected metrizable spaces, countable dense homogeneity
+[implies strong $2$-homogeneity](../theorems/compact-connected-metrizable-cdh-implies-strongly-2-homogeneous.md).
+After one point has been moved, its stabiliser can move the second point
+anywhere in the complement.
 
-For example, a [countable homeomorphism group and finitely many orbits force countability](../theorems/countable-homeo-finitely-many-orbits-implies-countable.md).
+A [countable homeomorphism group and finitely many orbits force countability](../theorems/countable-homeo-finitely-many-orbits-implies-countable.md).
 Under countable dense homogeneity this forces [discreteness](../theorems/countable-not-discrete-not-cdh.md),
 and then the countable homeomorphism group forces [finiteness](../theorems/discrete-countable-homeo-implies-finite.md).
 
 ## Examples in ZFC
 
-In ZFC, 93 of the 3293 candidate combinations are currently realised by named $T_0$
+The examples include named $T_0$
 spaces and operator constructions built from them, spanning finite and discrete models
 ([two-point discrete space](../spaces/finite-discrete/index.md),
 [three-point discrete space](../spaces/three-point-discrete/index.md),
@@ -111,9 +105,59 @@ and square to the identity, yet the group has
 [cardinality continuum](../spaces/van-mill-boolean-group/results/cardinality.md).
 Removing a point leaves a [rigid space](../spaces/punctured-van-mill-group/rigid.md).
 
+## Homeomorphisms of sums
+
+Two [rigid](../properties/rigid.md) spaces can have a
+[sum with a countably infinite discrete group](../theorems/finite-chain-swaps.md).
+A point can cross between summands precisely when it has a
+[matching clopen neighbourhood](../theorems/sum-clopen-match.md)
+on the other side. This gives criteria for
+[rigidity](../theorems/sum-clopen-match-rigid.md) and
+[commutativity](../theorems/sum-clopen-match-abelian.md).
+For two rigid summands the group is precisely the family of
+[matching clopen sets under symmetric difference](../theorems/sum-rigid-group-matching-clopens.md).
+If the group is abelian, each orbit crossing the partition consists of
+[exactly two points](../theorems/abelian-clopen-orbit-pair.md).
+
+The [possible inverse images of a summand](../theorems/sum-clopen-traces.md)
+also control the size of the group. When each summand has only finitely
+many clopen sets, the group of the sum is
+[finite](../theorems/sum-finite-clopens-finite-homeomorphism-group.md)
+or [torsion](../theorems/sum-finite-clopens-torsion-homeomorphism-group.md)
+exactly when both summand groups have the corresponding property.
+When each summand has at most countably many clopen sets, the group
+of the sum is [countable](../theorems/sum-countable-clopens-countable-homeomorphism-group.md)
+if and only if both summand groups are countable.
+
+There is another way to control this group. If just one summand is
+connected, the subgroup preserving both summands has
+[at most two double cosets](../theorems/sum-connected-double-cosets.md).
+In particular, [finiteness](../theorems/sum-connected-finite-homeomorphism-group.md)
+and [countability](../theorems/sum-connected-countable-homeomorphism-group.md)
+pass from both groups to the group of the sum. So do
+[torsion](../theorems/sum-connected-torsion-homeomorphism-group.md)
+and [continuity of the group operations](../theorems/sum-connected-compact-open-homeo-group.md)
+in the compact-open topology.
+Having finitely many orbits [passes to any sum of two spaces](../theorems/sum-finitely-many-orbits.md).
+A connected summand gives the [converse](../theorems/sum-connected-finitely-many-orbits.md).
+
 ## Status of the classification
 
-This is a work-in-progress partial classification: 93 of the 3293 candidate combinations
-are realised in ZFC and 3200 candidate combinations remain unresolved. An unresolved
-candidate records only the absence of an example or refutation here, not an open problem
-in the literature.
+The classification is partial. A combination left unresolved may still
+have a known example or obstruction in the literature.
+
+Each unanswered combination entails a shorter existence question.
+For instance, if the group is countably infinite and the space is
+[strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
+then one already has to decide whether
+[these two requirements can hold together](../problems/countably-many-symmetries-local-homogeneity.md).
+Finiteness, countability and local homogeneity give three separate tests.
+Dropping infinitude allows a singleton. Dropping countability allows
+an infinite discrete space. Dropping local homogeneity allows the
+[affine order](../spaces/affine-order/index.md), where the homeomorphisms
+are precisely the left translations of a countably infinite group.
+
+For every question used here, every proper subcollection of its signed
+conditions has an example, keeping $T_0$ throughout. An example for the
+question itself may realise only one of many possible combinations.
+A proof of impossibility rules out all of them.

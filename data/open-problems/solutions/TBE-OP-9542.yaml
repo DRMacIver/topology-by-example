@@ -1,0 +1,19 @@
+problem_id: TBE-OP-9542
+resolution: proved
+date: "2026-12-18"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactComplementOrdinals.op9542
+points: 10
+notes: >-
+  Give the weak P-point deletion the compact-complement topology, then
+  take the upper Vietoris space of finite subsets. Union supplies a
+  common specialization. A convergent sequence of finite sets uses
+  only countably many points, with compact closure in the original
+  topology, so convergence lifts to the original hyperspace, which
+  admits no injective convergent sequence. Well-filteredness would
+  descend along the singleton map by saturating images of compact
+  saturated sets. It would then imply compactness before the change of
+  topology by testing finite intersections of closed sets.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4062
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CleavableGCH.density_eq
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+notes: >-
+  A subset of X is coded by its image under a cleaving map and the restriction
+  of the map to a dense set. Under GCH this bounds the cardinality of X by
+  the maximum of continuum and density, giving equality with density if
+  the size exceeds continuum. Consistency of a counterexample remains open.
+points: 30

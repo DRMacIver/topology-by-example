@@ -5,17 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.SorgenfreyLine
-import TopologyByExample.Spaces.SorgenfreyPlane
-public import TopologyByExample.Theorems.SpaceProperties.ArclessDispersion
-public import TopologyByExample.Theorems.SpaceProperties.CofinitePowerCoherent
+public import TopologyByExample.Theorems.TinyBundle058
 public import TopologyByExample.Theorems.SpaceProperties.DeletedPlankRadial
 public import TopologyByExample.Theorems.SpaceProperties.LineTwoOriginsPowerArc
-public import TopologyByExample.Theorems.SpaceProperties.MysiorCantorBendixson
-public import TopologyByExample.Theorems.SpaceProperties.NatProdOpcHomeo
-public import TopologyByExample.Theorems.SpaceProperties.OpcSumNatHomeo
 public import TopologyByExample.Theorems.SpaceProperties.OpenLongRayHomeo
-public import TopologyByExample.Theorems.SpaceProperties.PseudoArcPowerDim
+public import TopologyByExample.Theorems.TinyBundle025
+public import TopologyByExample.Theorems.SparseTwin075
 
 /-!
 # Newly proved properties of canonical and operator-constructed spaces
@@ -85,10 +80,10 @@ theorem countablePower_sorgenfreyLine_not_countablyParacompact :
   exact SorgenfreyLine.not_countablyParacompactSpace_prod
     (hleft.isClosedEmbedding hr he).countablyParacompactSpace
 
-/-- The countable power of the line with two origins is arc-connected. -/
-theorem countablePower_lineTwoOrigins_arcConnected :
-    ArcConnectedSpace (ℕ → LineWithOrigins Bool) :=
-  TopologyByExample.SpaceProperties.LineTwoOriginsPowerArc.arcConnectedSpace
+/-- The countable power of the line with two origins is injectively path connected. -/
+theorem countablePower_lineTwoOrigins_injectivelyPathConnected :
+    InjectivelyPathConnectedSpace (ℕ → LineWithOrigins Bool) :=
+  TopologyByExample.SpaceProperties.LineTwoOriginsPowerArc.injectivelyPathConnectedSpace
 
 /-- `ℕ × OnePoint ℕ` does not have a compact-open topological homeomorphism group. -/
 theorem nat_prod_onePointNat_not_compactOpenHomeoGroup :

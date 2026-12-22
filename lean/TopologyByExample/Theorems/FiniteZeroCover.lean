@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PolishSpacesAtlasV3
-import all TopologyByExample.Theorems.PolishSpacesAtlasV3
+public import TopologyByExample.Theorems.PolishSpacesAtlasBase
+import all TopologyByExample.Theorems.PolishSpacesAtlasBase
 
 /-!
 # Finite covers by zero-dimensional subspaces
@@ -22,6 +22,22 @@ public section
 open Set TopologicalSpace
 
 namespace TopologyByExample.PolishSpaces
+
+/-- A space is a finite union of zero-dimensional subspaces. -/
+@[expose] def HasFiniteZeroCover (X : Type*) [TopologicalSpace X] : Prop :=
+  ∃ (ι : Type) (_ : Finite ι) (U : ι → Set X), (⋃ i, U i) = univ ∧ ∀ i, ZeroDimensionalSpace (U i)
+
+theorem hasFiniteZeroCover_of_union {X : Type*} [TopologicalSpace X] {ι : Type} [Finite ι]
+    (S : Set X) (U : ι → Set X) (hcov : S ∪ ⋃ i, U i = univ) (hS : ZeroDimensionalSpace S)
+    (hU : ∀ i, ZeroDimensionalSpace (U i)) : HasFiniteZeroCover X := by
+  refine ⟨Option ι, inferInstance, fun o ↦ o.elim S U, eq_univ_of_forall fun x ↦ ?_, ?_⟩
+  · have hx : x ∈ S ∪ ⋃ i, U i := by rw [hcov]; trivial
+    rcases hx with h | h
+    · exact mem_iUnion.2 ⟨none, h⟩
+    · obtain ⟨i, hi⟩ := mem_iUnion.1 h
+      exact mem_iUnion.2 ⟨some i, hi⟩
+  · rintro (_ | i)
+    exacts [hS, hU i]
 
 /-- A separable metric space covered by finitely many zero-dimensional subspaces
 has finite covering dimension. -/

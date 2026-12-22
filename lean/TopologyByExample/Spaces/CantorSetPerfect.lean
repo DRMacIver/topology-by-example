@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.InfiniteProductNoIsolatedPoints
+public import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # The Cantor set has no isolated points

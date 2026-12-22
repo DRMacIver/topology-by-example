@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.DerivedSet
-public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.TietzeExtension
-import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Variants of compactness

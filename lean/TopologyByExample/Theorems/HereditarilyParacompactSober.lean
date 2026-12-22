@@ -5,9 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Theorems.InfiniteNoetherianSubset
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.SparseTwin002
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 
 /-!

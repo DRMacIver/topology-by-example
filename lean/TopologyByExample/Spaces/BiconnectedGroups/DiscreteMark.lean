@@ -6,7 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.BiconnectedGroups.Parabola
-import Mathlib.Topology.DiscreteSubset
 
 /-!
 # Closed discrete sets from prescribed coordinates

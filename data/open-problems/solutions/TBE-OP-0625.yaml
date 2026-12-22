@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0625
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RegularClubTowers.allRegular
+points: 90
+notes: Under GCH enumerate all subsets of κ in κ⁺ steps. At each step diagonally intersect the earlier
+  clubs and intersect with a club missing κ points of the current set when it has size κ. This tower
+  gives the upper bound, and diagonal pseudointersections give the matching lower bound for every regular
+  uncountable κ. Consistency of a failure at some κ remains open.
+side: consistent
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC

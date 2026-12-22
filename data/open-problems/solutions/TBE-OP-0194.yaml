@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0194
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-15"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12A.uncountableCardinalUniformUltrafilterSmallCharacter_not_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Half-award independence resolution (consistent_not) under GCH: a transfinite disjoint-pair
+  construction proves in ZFC that every uniform ultrafilter p on an infinite cardinal kappa
+  satisfies kappa^+ <= chi(p, beta kappa); under GCH (2^kappa = kappa^+), no uniform
+  ultrafilter has character < 2^kappa.

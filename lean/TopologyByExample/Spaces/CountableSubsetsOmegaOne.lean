@@ -6,9 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.VanMillPolBaire.BaireStationary
-public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
-public import TopologyByExample.Theorems.Paracompactness
-public import Mathlib.Topology.Separation.CompletelyRegular
+public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # The countable subsets of ω₁, and a product failing countable metacompactness

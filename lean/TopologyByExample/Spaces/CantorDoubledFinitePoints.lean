@@ -5,9 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Connected.TotallyDisconnected
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Topology.Metrizable.Basic
+import Mathlib.Topology.NoetherianSpace
 
 /-!
 # A compact totally disconnected space that is not Baire

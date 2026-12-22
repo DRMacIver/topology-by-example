@@ -5,11 +5,10 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.UnitInterval
-public import Mathlib.Topology.Connected.PathConnected
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.DomainTheoryProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A locally arc connected space with a countable dispersion set that is not well-filtered
@@ -80,7 +79,7 @@ instance : TopologicalSpace Bouquet where
   isOpen_sUnion S hS := by
     refine ⟨fun n ↦ ?_, fun m hm ↦ ?_⟩
     · have : {s : Ioo (0 : ℝ) 1 | arc n s ∈ ⋃₀ S} = ⋃ U ∈ S, {s | arc n s ∈ U} := by
-        ext s; simp
+        ext s; simp only [mem_sUnion, mem_ofPred_eq, mem_iUnion, exists_prop]
       rw [this]
       exact isOpen_biUnion fun U hU ↦ (hS U hU).1 n
     · obtain ⟨U, hUS, hU⟩ := mem_sUnion.1 hm
@@ -102,41 +101,44 @@ noncomputable def phi (n a b : ℕ) (t : I) : Bouquet :=
     arc n ⟨t, lt_of_le_of_ne t.property.1 (Ne.symm h0), lt_of_le_of_ne t.property.2 h1⟩
 
 /-- The path map starts at origin `a`. -/
-theorem phiZero (n a b : ℕ) : phi n a b 0 = origin a := by simp [phi]
+theorem phiZero (n a b : ℕ) : phi n a b 0 = origin a := by simp only [phi, Icc.coe_zero,
+    ↓reduceDIte]
 
 /-- The path map ends at origin `b`. -/
-theorem phiOne (n a b : ℕ) : phi n a b 1 = origin b := by simp [phi]
+theorem phiOne (n a b : ℕ) : phi n a b 1 = origin b := by simp only [phi, Icc.coe_one, one_ne_zero,
+    ↓reduceDIte]
 
 /-- In the interior, the path map runs along the interval `n`. -/
 theorem phiMid (n a b : ℕ) (t : I) (h : (t : ℝ) ∈ Ioo (0 : ℝ) 1) :
     phi n a b t = arc n ⟨t, h⟩ := by
-  simp [phi, h.1.ne', h.2.ne]
+  simp only [phi, h.1.ne', ↓reduceDIte, h.2.ne]
 
 /-- The path map is continuous: the collars of the interval `n` lie in every
 neighbourhood of an origin. -/
 theorem continuousPhi (n a b : ℕ) : Continuous (phi n a b) := by
   refine continuous_def.2 fun U hU ↦ Metric.isOpen_iff.2 fun t ht ↦ ?_
   by_cases h0 : (t : ℝ) = 0
-  · have hmem : origin a ∈ U := by simpa [phi, h0] using ht
+  · have hmem : origin a ∈ U := by simpa only [mem_preimage, phi, h0, ↓reduceDIte] using ht
     obtain ⟨δ, hδ, hc⟩ := (hU.2 a hmem).2.2 n
     refine ⟨min δ (1 / 2), lt_min hδ (by norm_num), fun t' ht' ↦ ?_⟩
     have hd : |(t' : ℝ) - t| < min δ (1 / 2) := ht'
     rw [h0, sub_zero, abs_of_nonneg t'.property.1] at hd
     by_cases h0' : (t' : ℝ) = 0
-    · simpa [phi, h0'] using hmem
+    · simpa only [mem_preimage, phi, h0', ↓reduceDIte] using hmem
     · have hmid : (t' : ℝ) ∈ Ioo (0 : ℝ) 1 :=
         ⟨lt_of_le_of_ne t'.property.1 (Ne.symm h0'), by linarith [min_le_right δ (1 / 2)]⟩
       change phi n a b t' ∈ U
       rw [phiMid n a b t' hmid]
       exact hc _ (Or.inl (hd.trans_le (min_le_left _ _)))
   by_cases h1 : (t : ℝ) = 1
-  · have hmem : origin b ∈ U := by simpa [phi, h1] using ht
+  · have hmem : origin b ∈ U := by simpa only [mem_preimage, phi, h1, one_ne_zero,
+      ↓reduceDIte] using ht
     obtain ⟨δ, hδ, hc⟩ := (hU.2 b hmem).2.2 n
     refine ⟨min δ (1 / 2), lt_min hδ (by norm_num), fun t' ht' ↦ ?_⟩
     have hd : |(t' : ℝ) - t| < min δ (1 / 2) := ht'
     rw [h1, abs_sub_comm, abs_of_nonneg (by linarith [t'.property.2])] at hd
     by_cases h1' : (t' : ℝ) = 1
-    · simpa [phi, h1'] using hmem
+    · simpa only [mem_preimage, phi, h1', one_ne_zero, ↓reduceDIte] using hmem
     · have hmid : (t' : ℝ) ∈ Ioo (0 : ℝ) 1 :=
         ⟨by linarith [min_le_right δ (1 / 2)], lt_of_le_of_ne t'.property.2 h1'⟩
       change phi n a b t' ∈ U
@@ -166,7 +168,8 @@ instance : T1Space Bouquet := by
     refine ⟨fun n ↦ ?_, fun m _ ↦ ⟨(finite_singleton m₀).subset fun k hk ↦ ?_,
       ⟨0, fun n _ s h ↦ by cases h⟩, fun n ↦ ⟨1, one_pos, fun s _ h ↦ by cases h⟩⟩⟩
     · convert isOpen_univ
-      simp
+      simp only [mem_compl_iff, mem_singleton_iff, reduceCtorEq, not_false_eq_true, mem_eq_mem,
+          mem_univ]
     · simp only [mem_ofPred_eq, mem_compl_iff, mem_singleton_iff, not_not] at hk
       cases hk
       rfl
@@ -177,9 +180,10 @@ instance : T1Space Bouquet := by
     · by_cases hn : n = n₀
       · subst hn
         convert (isClosed_singleton (x := s₀)).isOpen_compl
-        simp
+        simp only [mem_compl_iff, mem_singleton_iff, arc.injEq, true_and, mem_eq_mem]
       · convert isOpen_univ
-        simp [hn]
+        simp only [mem_compl_iff, mem_singleton_iff, arc.injEq, hn, false_and, not_false_eq_true,
+            mem_eq_mem, mem_univ]
     · cases h
       rcases hs with hs | hs
       · linarith [min_le_left (s₀ : ℝ) (1 - s₀)]
@@ -209,7 +213,8 @@ theorem isCompactTailSet (j : ℕ) : IsCompact (tailSet j) := by
 /-- Every subset of the $T_1$ space `Bouquet` is saturated. -/
 theorem isSaturatedOfT1 (S : Set Bouquet) : IsSaturated S :=
   isSaturated_iff_forall_specLE.2 fun a ha b hab ↦ by
-    have hEq : a = b := by simpa [SpecLE] using hab
+    have hEq : a = b := by simpa only [SpecLE, finite_singleton, Finite.isClosed,
+        IsClosed.closure_eq, mem_singleton_iff] using hab
     exact hEq ▸ ha
 
 /-- The tails of the origins are a decreasing family of nonempty compact saturated sets with empty
@@ -416,7 +421,7 @@ theorem spoke (k n : ℕ) (s : Ioo (0 : ℝ) 1) : ∃ p : Path (origin k) (arc n
       ((s : ℝ) ≤ 1 / 2 → (v : ℝ) ≤ s) ∧ (1 / 2 < (s : ℝ) → (s : ℝ) ≤ v) := by
   have hs : (s : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨s.property.1.le, s.property.2.le⟩
   by_cases hhalf : (s : ℝ) ≤ 1 / 2
-  · have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
+  · have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp only [mem_Icc, Std.le_refl, zero_le_one, and_self]
     refine ⟨⟨segPath n k (k + 1) 0 s, (segPathZero h0 hs).trans (phiZero' _ _ _),
       (segPathOne h0 hs).trans (phiMid' _ _ _ _)⟩,
       segPathInjective (by omega) h0 hs s.property.1.ne,
@@ -426,7 +431,7 @@ theorem spoke (k n : ℕ) (s : Ioo (0 : ℝ) 1) : ∃ p : Path (origin k) (arc n
     · nlinarith [t.property.2, s.property.2, t.property.1]
     · refine Or.inr ⟨v, h, fun _ ↦ ?_, fun h' ↦ (not_lt.2 hhalf h').elim⟩
       rw [e]; nlinarith [t.property.2, s.property.1, t.property.1]
-  · have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
+  · have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp only [mem_Icc, zero_le_one, Std.le_refl, and_self]
     refine ⟨⟨segPath n (k + 1) k 1 s, (segPathZero h1 hs).trans (phiOne' _ _ _),
       (segPathOne h1 hs).trans (phiMid' _ _ _ _)⟩,
       segPathInjective (by omega) h1 hs s.property.2.ne',
@@ -441,8 +446,8 @@ theorem spoke (k n : ℕ) (s : Ioo (0 : ℝ) 1) : ∃ p : Path (origin k) (arc n
 theorem originPath (n : ℕ) {k k' : ℕ} (hkk : k ≠ k') : ∃ p : Path (origin k) (origin k'),
     Function.Injective p ∧ ∀ t, p t = origin k ∨ p t = origin k' ∨
       ∃ v : Ioo (0 : ℝ) 1, p t = arc n v := by
-  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
-  have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp
+  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp only [mem_Icc, Std.le_refl, zero_le_one, and_self]
+  have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp only [mem_Icc, zero_le_one, Std.le_refl, and_self]
   refine ⟨⟨segPath n k k' 0 1, (segPathZero h0 h1).trans (phiZero' _ _ _),
     (segPathOne h0 h1).trans (phiOne' _ _ _)⟩, segPathInjective hkk h0 h1 zero_ne_one, fun t ↦ ?_⟩
   rcases segPathCases (n := n) (a := k) (b := k') h0 h1 t with ⟨h, -⟩ | ⟨h, -⟩ | ⟨v, h, -⟩
@@ -477,10 +482,11 @@ theorem intervalPath (n : ℕ) {s₁ s₂ : Ioo (0 : ℝ) 1} (hne : s₁ ≠ s�
   · linarith
   · exact ⟨v, h, e ▸ hmin, e ▸ hmax⟩
 
-/-- A set is arc connected if any two distinct points are joined by an injective path in it. -/
-theorem arcConnectedSpaceOfPaths {X : Type*} [TopologicalSpace X] (V : Set X)
+/-- A set is injectively path connected if any two distinct points are joined by an injective path
+in it. -/
+theorem injectivelyPathConnectedSpaceOfPaths {X : Type*} [TopologicalSpace X] (V : Set X)
     (h : ∀ x ∈ V, ∀ y ∈ V, x ≠ y → ∃ p : Path x y, Function.Injective p ∧ ∀ t, p t ∈ V) :
-    ArcConnectedSpace V := by
+    InjectivelyPathConnectedSpace V := by
   refine ⟨fun x y hxy ↦ ?_⟩
   obtain ⟨p, hp, hpV⟩ := h x x.property y y.property fun e ↦ hxy (Subtype.ext e)
   exact ⟨⟨⟨fun t ↦ ⟨p t, hpV t⟩, p.continuous.subtype_mk _⟩, Subtype.ext p.source,
@@ -498,14 +504,14 @@ theorem spokeOrigin {k : ℕ} {y : Bouquet} {p : Path (origin k) y} (hp : Functi
   hp (h.trans p.source.symm)
 
 /-- Small intervals and the basic neighbourhoods of the origins are arc connected. -/
-instance : LocallyArcConnectedSpace Bouquet := by
+instance : LocallyInjectivelyPathConnectedSpace Bouquet := by
   refine ⟨fun x U hU hxU ↦ ?_⟩
   cases x with
   | arc n s =>
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (hU.1 n) s hxU
     refine ⟨arc n '' Metric.ball s ε, isOpenMapArc n _ Metric.isOpen_ball,
       ⟨s, Metric.mem_ball_self hε, rfl⟩, fun _ ⟨s', hs', h⟩ ↦ h ▸ hball hs',
-      arcConnectedSpaceOfPaths _ ?_⟩
+      injectivelyPathConnectedSpaceOfPaths _ ?_⟩
     rintro _ ⟨s₁, hs₁, rfl⟩ _ ⟨s₂, hs₂, rfl⟩ hne
     have hne' : s₁ ≠ s₂ := fun h ↦ hne (h ▸ rfl)
     obtain ⟨p, hp, hpv⟩ := intervalPath n hne'
@@ -557,7 +563,7 @@ instance : LocallyArcConnectedSpace Bouquet := by
             {s : Ioo (0 : ℝ) 1 | (s : ℝ) < δ' n} ∪ {s : Ioo (0 : ℝ) 1 | 1 - δ' n < s} := by
           ext s
           change good n s ↔ _
-          simp [good, hn]
+          simp only [hn, false_or, mem_union, mem_ofPred_eq, good]
         rw [this]
         exact (isOpen_lt continuous_subtypeVal continuous_const).union
           (isOpen_lt continuous_const continuous_subtypeVal)
@@ -582,7 +588,7 @@ instance : LocallyArcConnectedSpace Bouquet := by
       rcases hpv t with h | ⟨v, h, h1, h2⟩
       · rw [h]; exact hk
       · rw [h]; exact hspokeV hk hs v h1 h2
-    refine ⟨V, hVopen, hxU, hVU, arcConnectedSpaceOfPaths V ?_⟩
+    refine ⟨V, hVopen, hxU, hVU, injectivelyPathConnectedSpaceOfPaths V ?_⟩
     intro x hx y hy hxy
     cases x with
     | origin k =>

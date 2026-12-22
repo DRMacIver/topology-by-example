@@ -20,7 +20,7 @@ import json
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-import yaml
+from .yaml_load import safe_load_yaml
 
 from . import REPO_ROOT
 from .content import CONTENT_DIR, Content, STATUS_RANK, load_content
@@ -127,7 +127,7 @@ def render_space_taxonomy(
         profiles = all_space_profiles(content, min_status="lean")
 
     groups_path = content.root / "space-groups.yaml"
-    groups = yaml.safe_load(groups_path.read_text(encoding="utf-8")) if groups_path.is_file() else []
+    groups = safe_load_yaml(groups_path.read_text(encoding="utf-8")) if groups_path.is_file() else []
 
     lines = [
         "# Space Taxonomy & Rare-Property Index",

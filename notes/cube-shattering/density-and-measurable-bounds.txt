@@ -1,0 +1,14 @@
+normal-weakly-lindelof-collectionwise-hausdorff-extent
+r0-finite-dimensional-density-abelian-homeomorphism-group-below-measurable
+r0-finite-dimensional-density-countable-homeomorphism-group-below-measurable
+r0-finite-dimensional-density-has-countable-dispersion-set-below-measurable
+r0-finite-dimensional-density-locally-countable-below-measurable
+r0-finite-dimensional-density-no-convergent-sequence-below-measurable
+r0-finite-dimensional-density-torsion-homeomorphism-group-below-measurable
+semiregular-density-abelian-homeomorphism-group-below-measurable
+semiregular-density-countable-homeomorphism-group-below-measurable
+semiregular-density-has-countable-dispersion-set-below-measurable
+semiregular-density-locally-countable-below-measurable
+semiregular-density-no-convergent-sequence-below-measurable
+semiregular-density-torsion-homeomorphism-group-below-measurable
+t1-finite-dimensional-density-below-measurable

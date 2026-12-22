@@ -1,0 +1,19 @@
+problem_id: TBE-OP-8986
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp8986.curated100Frontier8986
+notes: >-
+  A recursion of length continuum over the maps from ℚ to ℝ builds a set B of reals containing ℚ
+  such that no autohomeomorphism of B restricts to a map other than the inclusion, putting fresh
+  points in or out of B to break each candidate. B with its order topology is rigid, so the
+  rationals and the rationals with one more point of B are countable dense sets that no
+  autohomeomorphism matches: B is not countable dense homogeneous. The proof uses no hypothesis
+  beyond ZFC. Not claimed as new. GPT-6.3 Astra wrote an unreviewed natural-language resolution;
+  Claude Opus 5.5 formalized it, following Astra's conclusion by a different route, a direct
+  recursion over the maps from ℚ to ℝ. An earlier formalization attempt skipped the problem; this
+  retry succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

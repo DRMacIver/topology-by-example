@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.CountableScottSobriety
 public import TopologyByExample.Spaces.ManyChainsTop
+public import TopologyByExample.Theorems.SparseTwin047
 
 /-!
 # A countable coherent sober Scott space which is not Baire

@@ -5,12 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import Mathlib.Topology.WithTopology
-public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CompactHausdorffBatch4ZfcTheorems
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.ErdosFamilyCompleteness
-public import TopologyByExample.Theorems.MetricSigmaBasis
 
 /-!
 # Erdős stars over discrete label spaces

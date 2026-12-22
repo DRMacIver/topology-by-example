@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11684
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 30
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparableCubeExamples.op11684
+notes: >-
+  Add an isolated component to the punctured continuum cube.
+  Nonnormality of the regular cube puncture excludes σ-compactness.

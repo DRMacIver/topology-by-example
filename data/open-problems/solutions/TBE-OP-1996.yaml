@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1996
+resolution: consistent
+side: consistent
+date: "2026-12-19"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.TbeOp1996.of_ch"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  The countable Boolean group obtained from an uncountable γ-subspace under
+  CH is a Hausdorff topological group and hence a regular paratopological
+  group. It is Fréchet–Urysohn and fails first countability.

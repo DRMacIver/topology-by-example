@@ -42,7 +42,7 @@ import time
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
-from . import REPO_ROOT, _rows_rs
+from . import REPO_ROOT, _query as _rows_rs
 from .content import (
     CONTENT_DIR,
     Content,

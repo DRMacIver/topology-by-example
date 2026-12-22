@@ -41,8 +41,11 @@ import contextlib
 import dataclasses
 import hashlib
 import html
+import os
+import pickle
 import re
 import sys
+import time
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
@@ -52,6 +55,21 @@ from urllib.parse import quote
 from markupsafe import Markup, escape as escape_markup
 from pygments.lexers import get_lexer_by_name
 from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, String
+
+try:
+    from .._query import blake3_hex as _native_blake3_hex
+    from .._query import load_lean_library as _native_load_lean_library
+    from .._query import parse_lean_files as _native_parse_lean_files
+    from .._query import parse_lean_library as _native_parse_lean_library
+    from .._query import parse_lean_module as _native_parse_lean_module
+except ImportError:
+    _native_blake3_hex = None
+    _native_load_lean_library = None
+    _native_parse_lean_files = None
+    _native_parse_lean_library = None
+    _native_parse_lean_module = None
+
+NATIVE_LEAN_PARSE = _native_parse_lean_files is not None
 
 LIBRARY = "TopologyByExample"
 CONTENT_CHECK = f"{LIBRARY}.Generated.ContentCheck"
@@ -115,7 +133,7 @@ RELEASED = _ReleasedProof()
 DEFINITION_KINDS = ("def", "abbrev", "opaque")
 
 
-@dataclass
+@dataclass(slots=True)
 class Decl:
     kind: str
     name: str | None  # fully qualified; None for an example or an anonymous instance
@@ -133,17 +151,12 @@ class Decl:
     #: ("theorem"|"property"|"space"|"operator", id) or ("value", "space/property")
     subject: tuple[str, str] | None = None
 
-    def __post_init__(self) -> None:
-        # one string per kind and per namespace, not one per declaration
-        self.kind = sys.intern(self.kind)
-        self.namespace = sys.intern(self.namespace)
-
     @property
     def short(self) -> str | None:
         return self.name.rsplit(".", 1)[-1] if self.name else None
 
 
-@dataclass
+@dataclass(slots=True)
 class Item:
     kind: str  # "doc" (a module docstring), "decl", "context" (variable, notation, ...)
     text: str = ""
@@ -151,9 +164,6 @@ class Item:
     line: int = 0
     namespace: str = ""
     opens: tuple[str, ...] = ()
-
-    def __post_init__(self) -> None:
-        self.namespace = sys.intern(self.namespace)
 
 
 @dataclass
@@ -185,7 +195,12 @@ class Module:
         if self.source_file is None:
             raise ValueError(f"module has no source: {self.name}")
         data = self.source_file.read_bytes()
-        if hashlib.sha256(data).hexdigest() != self.source_sha256:
+        expected = self.source_sha256
+        if expected is not None and expected.startswith("b3:") and _native_blake3_hex is not None:
+            actual = "b3:" + _native_blake3_hex(data)
+        else:
+            actual = hashlib.sha256(data).hexdigest()
+        if actual != expected:
             raise ValueError(f"{self.path} changed while the site was being built")
         return data
 
@@ -196,9 +211,15 @@ class Module:
         few proofs, keep theirs."""
         if self.source_file is None or self.certificate_mode or self.proofs_released:
             return
-        for d in self.decls:
-            if d.proof is not None and d.kind not in DEFINITION_KINDS:
-                d.proof = RELEASED
+        d = self.__dict__
+        if "_lazy" in d and "items" not in d:
+            lib, idx, _ = d["_lazy"]
+            d["_lazy"] = (lib, idx, True)
+            self.proofs_released = True
+            return
+        for decl in self.decls:
+            if decl.proof is not None and decl.kind not in DEFINITION_KINDS:
+                decl.proof = RELEASED
         self.proofs_released = True
 
     @contextlib.contextmanager
@@ -221,6 +242,26 @@ class Module:
             for d, _ in released:
                 d.proof = RELEASED
 
+    def __getattr__(self, attr: str):
+        if attr == "items":
+            lazy = self.__dict__.pop("_lazy", None)
+            if lazy is not None:
+                lib, idx, released = lazy
+                items = _items_from_native(lib.module_items(idx, released), released)
+                self.__dict__["items"] = items
+                return items
+        raise AttributeError(f"{type(self).__name__!r} object has no attribute {attr!r}")
+
+    def __getstate__(self) -> dict:
+        if "_lazy" in self.__dict__ and "items" not in self.__dict__:
+            _ = self.items
+        state = self.__dict__.copy()
+        state.pop("_native_lib", None)
+        state.pop("_lazy", None)
+        state.pop("_first_doc", None)
+        state.pop("_decls_cache", None)
+        return state
+
     def is_endpoint(self, d: Decl) -> bool:
         """Is the declaration's statement shown on a certificate-mode page?"""
         return d.name in self.endpoint_names or d.anchor in self.endpoint_anchors
@@ -238,7 +279,11 @@ class Module:
     @property
     def page(self) -> str:
         """The page's path relative to the site root."""
-        return "lean/" + "/".join(self.name.split(".")[1:]) + ".html"
+        d = self.__dict__
+        p = d.get("_page")
+        if p is None:
+            p = d["_page"] = "lean/" + "/".join(self.name.split(".")[1:]) + ".html"
+        return p
 
     @property
     def raw_page(self) -> str | None:
@@ -252,6 +297,14 @@ class Module:
 
     @property
     def title(self) -> str:
+        d = self.__dict__
+        if "_lazy" in d and "items" not in d:
+            doc = d.get("_first_doc")
+            if doc is not None:
+                m = re.match(r"\s*#\s+(.+)", doc)
+                if m:
+                    return m.group(1).strip()
+            return self.name
         for i in self.items:
             if i.kind == "doc":
                 m = re.match(r"\s*#\s+(.+)", i.text)
@@ -263,6 +316,14 @@ class Module:
     @property
     def summary(self) -> str | None:
         """The first paragraph of the module docstring after its title."""
+        d = self.__dict__
+        if "_lazy" in d and "items" not in d:
+            doc = d.get("_first_doc")
+            if doc is None:
+                return None
+            text = re.sub(r"^\s*#\s+.+\n", "", doc, count=1).strip()
+            para = text.split("\n\n", 1)[0].strip()
+            return para if para and not para.startswith("#") else None
         for i in self.items:
             if i.kind == "doc":
                 text = re.sub(r"^\s*#\s+.+\n", "", i.text, count=1).strip()
@@ -688,6 +749,67 @@ def _parse_large_certificate(text: str, name: str, path: str, endpoint_names: fr
                   text.encode("utf-8"))
 
 
+def _decl_from_native(entry: tuple, released: bool) -> Decl:
+    proof = entry[9]
+    if released and type(proof) is bool:
+        proof = RELEASED if proof else None
+    return Decl(
+        entry[1], entry[2], entry[3], entry[4], entry[5], entry[6],
+        entry[7], entry[8], proof, entry[10], entry[11],
+    )
+
+
+def _items_from_native(raw_items: list, released: bool) -> list[Item]:
+    items: list[Item] = []
+    append = items.append
+    for entry in raw_items:
+        tag = entry[0]
+        if tag == 0:
+            append(Item("doc", entry[1], line=entry[2]))
+        elif tag == 1:
+            append(Item("context", entry[1], line=entry[2], namespace=entry[3], opens=entry[4]))
+        else:
+            d = _decl_from_native(entry, released)
+            append(Item("decl", decl=d, line=entry[4], namespace=entry[5], opens=entry[6]))
+    return items
+
+
+def _module_from_native(
+    raw: tuple,
+    raw_source: bytes | None = None,
+    source_file: Path | None = None,
+    *,
+    release_nondef_proofs: bool = False,
+    native_lib: tuple | None = None,
+) -> Module:
+    name, path, imports, raw_items, role, cert_mode, endpoints, sha = raw
+    released = release_nondef_proofs and not cert_mode
+    items = _items_from_native(raw_items, released)
+    m = Module(name, path, imports, items, role, cert_mode, frozenset(endpoints), raw_source, source_file, sha or None,
+               proofs_released=released)
+    if native_lib is not None:
+        m.__dict__["_native_lib"] = native_lib
+    return m
+
+
+def _module_from_native_lazy(
+    meta: tuple,
+    source_file: Path,
+    *,
+    release_nondef_proofs: bool,
+    native_lib: tuple,
+) -> Module:
+    name, path, imports, role, cert_mode, endpoints, sha, first_doc = meta
+    released = release_nondef_proofs and not cert_mode
+    m = Module(name, path, imports, [], role, cert_mode, frozenset(endpoints), None, source_file, sha or None,
+               proofs_released=released)
+    del m.__dict__["items"]
+    m.__dict__["_native_lib"] = native_lib
+    m.__dict__["_lazy"] = (native_lib[0], native_lib[1], released)
+    m.__dict__["_first_doc"] = first_doc
+    return m
+
+
 def parse_module(text: str, name: str, path: str, *,
                  certificate_endpoints: Collection[str] | None = None) -> Module:
     """Parse a module, optionally retaining only explicit certificate endpoints.
@@ -703,6 +825,16 @@ def parse_module(text: str, name: str, path: str, *,
     endpoint_names = frozenset(certificate_endpoints or ())
     if any(not isinstance(endpoint, str) or not endpoint for endpoint in endpoint_names):
         raise ValueError("certificate endpoint names must be nonempty strings")
+    if NATIVE_LEAN_PARSE and _native_parse_lean_module is not None:
+        raw = _native_parse_lean_module(
+            text, name, path, list(endpoint_names) if certificate_mode else None
+        )
+        return _module_from_native(raw, text.encode("utf-8") if certificate_mode else None)
+    return _parse_module_python(text, name, path, certificate_mode=certificate_mode, endpoint_names=endpoint_names)
+
+
+def _parse_module_python(text: str, name: str, path: str, *,
+                         certificate_mode: bool, endpoint_names: frozenset[str]) -> Module:
     if certificate_mode and len(text) >= _FAST_CERT_THRESHOLD:
         fast = _parse_large_certificate(text, name, path, endpoint_names)
         if fast is not None:
@@ -787,9 +919,11 @@ def parse_module(text: str, name: str, path: str, *,
                     full = dname[len("_root_."):]
                 else:
                     full = f"{scope.namespace}.{dname}" if scope.namespace else dname
-            label = pending_label if kw == "example" else None
+            is_evidence = (kw == "theorem" and (dname or "").startswith("cert")
+                           and is_content_check_module(name))
+            label = pending_label if kw == "example" or is_evidence else None
             subject = _subject(label) if (label and is_content_check_module(name)) else None
-            if full:
+            if full and not subject:
                 anchor = anchor_for(full, line)
             elif subject:
                 prefix = {"result": "check-result-", "case": "check-case-",
@@ -885,8 +1019,85 @@ def _doc_text(s: str, opener: str) -> str:
 HOLDING_DIRS = ("Wip",)
 
 
+def _load_module(job: tuple[Path, str, str, Collection[str] | None], data: bytes | None = None) -> Module:
+    path, name, repo_rel, endpoints = job
+    if data is None:
+        data = path.read_bytes()
+    module = parse_module(data.decode("utf-8"), name, repo_rel, certificate_endpoints=endpoints)
+    module.raw_source = None
+    module.source_file = path
+    module.source_sha256 = hashlib.sha256(data).hexdigest()
+    return module
+
+
+#: a file changed this recently (ns) is read whatever its time and size were when last read: a
+#: second change within the clock's step would show the same ones
+_STAT_SETTLE_NS = 2_000_000_000
+
+
+def _load_modules_cached(jobs: list[tuple[Path, str, str, Collection[str] | None]], cache: Path) -> list[Module]:
+    """``[_load_module(job) for job in jobs]``, taking from the file ``cache`` the modules whose
+    source (and name, and place, and endpoints) it has parsed before with this parser, and
+    writing it again if it lacked any. A module is a function of exactly those.
+
+    The cache also keeps, by path, the size, modification time and digest of each file when it
+    was read (a stat cache, as the build's fingerprints have: ``tbe_kernels::fingerprint``): a
+    file with the same size and time is taken to have the same bytes, and is not read (175 MB of
+    them, and their digests, otherwise, for a library that has not changed)."""
+    parser = hashlib.sha256(Path(__file__).read_bytes() + sys.version.encode()).hexdigest()
+    cached: dict = {}
+    stats: dict[str, tuple[int, int, str]] = {}
+    try:
+        with cache.open("rb") as f:
+            stored = pickle.load(f)
+        if stored.get("parser") == parser:
+            cached = stored["modules"]
+            stats = stored.get("stats") or {}
+    except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ImportError, IndexError, KeyError,
+            TypeError, ValueError):
+        cached = {}
+        stats = {}
+    sources: list[bytes | None] = []
+    keys = []
+    seen: dict[str, tuple[int, int, str]] = {}
+    settled = time.time_ns() - _STAT_SETTLE_NS
+    for path, name, repo_rel, endpoints in jobs:
+        where = str(path)
+        st = os.stat(path)
+        known = stats.get(where)
+        if known is not None and known[0] == st.st_size and known[1] == st.st_mtime_ns:
+            data, digest = None, known[2]
+        else:
+            data = path.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+        if st.st_mtime_ns < settled:
+            seen[where] = (st.st_size, st.st_mtime_ns, digest)
+        sources.append(data)
+        keys.append((name, repo_rel, digest, None if endpoints is None else tuple(endpoints)))
+    out: list[Module | None] = [cached.get(key) for key in keys]
+    todo = [i for i, m in enumerate(out) if m is None]
+    for i in todo:
+        out[i] = _load_module(jobs[i], sources[i])
+    if todo or seen != stats:
+        try:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            tmp = cache.with_name(f"{cache.name}.{os.getpid()}.tmp")
+            with tmp.open("wb") as f:  # before the caller changes the modules
+                pickle.dump({"parser": parser, "modules": dict(zip(keys, out)), "stats": seen}, f,
+                            pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, cache)
+        except OSError:
+            pass
+    for (path, *_), module in zip(jobs, out):
+        assert module is not None
+        module.source_file = path
+    return out  # type: ignore[return-value]
+
+
 def load_library(lean_dir: Path, repo_root: Path, *,
-                 certificates: Mapping[str, Collection[str]] | None = None) -> list[Module]:
+                 certificates: Mapping[str, Collection[str]] | None = None,
+                 parse_cache: Path | None = None,
+                 release_nondef_proofs: bool = False) -> list[Module]:
     """Every module of the library under ``lean_dir/TopologyByExample/``, sorted by name, except
     those in a holding directory (:data:`HOLDING_DIRS`).
 
@@ -894,6 +1105,9 @@ def load_library(lean_dir: Path, repo_root: Path, *,
     fully-qualified endpoint names. Missing/invalid registrations fail; ordinary
     modules are unaffected regardless of their size. This is a presentation
     registration, not verification evidence or a substitute for manifest checks.
+
+    ``parse_cache`` names a file that keeps the parsed modules from one call to the next
+    (:func:`_load_modules_cached`).
     """
     certificates = dict(certificates or {})
     for key in certificates:
@@ -910,25 +1124,116 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         if certificates:
             raise ValueError("registered certificate modules have no Lean library")
         return out
-    for path in sorted(root.rglob("*.lean")):
-        rel = path.relative_to(lean_dir)
-        if ".lake" in rel.parts or (len(rel.parts) > 2 and rel.parts[1] in HOLDING_DIRS):
-            continue
-        name = ".".join(rel.with_suffix("").parts)
+    if NATIVE_LEAN_PARSE and _native_load_lean_library is not None:
+        cert_lists: dict[str, list[str]] | None = None
+        if certificates:
+            cert_lists = {}
+            for key, endpoints in certificates.items():
+                if isinstance(endpoints, (str, bytes)):
+                    raise ValueError("certificate endpoints must be a collection of declaration names")
+                ep_list = list(endpoints)
+                if any(not isinstance(ep, str) or not ep for ep in ep_list):
+                    raise ValueError("certificate endpoint names must be nonempty strings")
+                cert_lists[key] = ep_list
+        lib, metas, file_paths, has_compact = _native_load_lean_library(
+            str(lean_dir), str(repo_root), cert_lists, release_nondef_proofs
+        )
+        do_release = release_nondef_proofs and not has_compact
+        return [
+            _module_from_native_lazy(meta, Path(fp), release_nondef_proofs=do_release, native_lib=(lib, idx))
+            for idx, (meta, fp) in enumerate(zip(metas, file_paths))
+        ]
+    jobs: list[tuple[Path, str, str, Collection[str] | None]] = []
+    repo_resolved = repo_root.resolve()
+
+    def repo_relative(path: Path, resolved: Path) -> str:
         try:
-            repo_rel = path.resolve().relative_to(repo_root.resolve()).as_posix()
+            return resolved.relative_to(repo_resolved).as_posix()
         except ValueError:
-            repo_rel = path.as_posix()
-        registered = rel.as_posix() in certificates
-        data = path.read_bytes()
-        module = parse_module(data.decode("utf-8"), name, repo_rel,
-            certificate_endpoints=certificates[rel.as_posix()] if registered else None)
+            return path.as_posix()
+
+    # Walk with os.scandir so we never stat() non-symlink .lean files or descend into
+    # holding / .lake / Generated/Recipes directories.
+    lean_files: list[tuple[str, Path, tuple[str, ...], bool]] = []
+
+    def _scan(dir_path: str, rel_parts: tuple[str, ...]) -> None:
+        with os.scandir(dir_path) as it:
+            entries = sorted(it, key=lambda e: e.name)
+        for entry in entries:
+            ename = entry.name
+            if ename == ".lake":
+                continue
+            if entry.is_dir(follow_symlinks=True):
+                if len(rel_parts) == 1 and ename in HOLDING_DIRS:
+                    continue
+                if rel_parts == (LIBRARY, "Generated") and ename == "Recipes":
+                    continue
+                _scan(entry.path, (*rel_parts, ename))
+            elif ename.endswith(".lean"):
+                parts = (*rel_parts, ename)
+                rel = "/".join(parts)
+                lean_files.append((rel, Path(entry.path), parts, entry.is_symlink()))
+
+    _scan(str(root), (LIBRARY,))
+    directories: dict[Path, tuple[Path, str | None]] = {}
+    for rel, path, parts, is_sym in lean_files:
+        name = ".".join((*parts[:-1], parts[-1][:-5]))
+        if is_sym:
+            repo_rel = repo_relative(path, path.resolve())
+        else:
+            parent = path.parent
+            known = directories.get(parent)
+            if known is None:
+                resolved = parent.resolve()
+                try:
+                    inside = resolved.relative_to(repo_resolved).as_posix()
+                except ValueError:
+                    inside = None
+                known = directories[parent] = (resolved, inside)
+            if known[1] is None:
+                repo_rel = path.as_posix()
+            else:
+                repo_rel = path.name if known[1] == "." else f"{known[1]}/{path.name}"
+        registered = rel in certificates
         if registered:
-            found.add(rel.as_posix())
-        module.raw_source = None
-        module.source_file = path
-        module.source_sha256 = hashlib.sha256(data).hexdigest()
-        out.append(module)
+            found.add(rel)
+        jobs.append((path, name, repo_rel, certificates[rel] if registered else None))
+    if NATIVE_LEAN_PARSE and _native_parse_lean_files is not None:
+        # Sort by module name before parsing so LeanLibrary's module indices match the
+        # sorted output order and first-wins declaration indexing matches `setdefault`.
+        jobs.sort(key=lambda j: j[1])
+        native_jobs = [
+            (
+                str(path),
+                name,
+                repo_rel,
+                None if endpoints is None else list(endpoints),
+            )
+            for path, name, repo_rel, endpoints in jobs
+        ]
+        # Validate endpoints match parse_module's rules before calling Rust.
+        for _, _, _, endpoints in jobs:
+            if endpoints is not None:
+                if isinstance(endpoints, (str, bytes)):
+                    raise ValueError("certificate endpoints must be a collection of declaration names")
+                if any(not isinstance(ep, str) or not ep for ep in endpoints):
+                    raise ValueError("certificate endpoint names must be nonempty strings")
+        if _native_parse_lean_library is not None:
+            do_release = release_nondef_proofs and not any(
+                name.startswith(COMPACT_PREFIX) for _, name, _, _ in jobs
+            )
+            lib, metas = _native_parse_lean_library(native_jobs, do_release)
+            out = [
+                _module_from_native_lazy(meta, job[0], release_nondef_proofs=do_release, native_lib=(lib, idx))
+                for idx, (meta, job) in enumerate(zip(metas, jobs))
+            ]
+        else:
+            parsed = _native_parse_lean_files(native_jobs)
+            out = [_module_from_native(raw, None, job[0]) for raw, job in zip(parsed, jobs)]
+    elif not isinstance(parse_cache, Path):
+        out = [_load_module(job) for job in jobs]
+    else:
+        out = _load_modules_cached(jobs, parse_cache)
     missing = certificates.keys() - found
     if missing:
         raise ValueError("registered certificate modules not found: " + ", ".join(sorted(missing)))
@@ -1050,7 +1355,8 @@ _FAST_WORD_KWS = frozenset(
 _FAST_ERR_KWS = frozenset(("sorry", "admit"))
 _FAST_KW_HTML = {w: f'<span class="lk">{w}</span>' for w in _FAST_WORD_KWS}
 _FAST_LO_HTML = {w: f'<span class="lo">{_escape_token(w)}</span>' for w in (*_LEXER.operators, *_LEXER.punctuation)}
-_FAST_ALL_OPS = sorted(set((*_LEXER.operators, *_LEXER.punctuation)), key=len, reverse=True)
+FAST_OPS = tuple(sorted(set((*_LEXER.operators, *_LEXER.punctuation))))
+_FAST_ALL_OPS = sorted(FAST_OPS, key=len, reverse=True)
 _FAST_PREFIX_CHARS = {w[0] for w in _FAST_ALL_OPS if len(w) > 1}
 _FAST_SIMPLE_OPS = "".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) == 1 and w not in _FAST_PREFIX_CHARS)
 _FAST_COMPLEX_OPS = "|".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) > 1 or w in _FAST_PREFIX_CHARS)
@@ -1132,17 +1438,24 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     lo_html = _FAST_LO_HTML
     esc = _escape_token
     fallback_needed = False
+    ident_cache: dict[str, str] = {}
+    ident_cache_get = ident_cache.get
 
     def _repl(m: re.Match[str]) -> str:
         nonlocal fallback_needed
         idx = m.lastindex
         v = m.group()
         if idx == 1:
+            hit = ident_cache_get(v)
+            if hit is not None:
+                return hit
             if "." not in v:
                 h = kw_html.get(v)
                 if h is not None:
+                    ident_cache[v] = h
                     return h
                 if v in err_kws:
+                    ident_cache[v] = v
                     return v
                 if not v.isidentifier():
                     km = _FAST_KW_PREFIX_RE.match(v)
@@ -1151,7 +1464,9 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                         return ""
                 href = resolve(v, namespace, opens)
                 ev = esc(v) if "'" in v else v
-                return f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+                res = f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+                ident_cache[v] = res
+                return res
             segs = v.split(".")
             for seg in segs:
                 if seg in word_kws or seg in err_kws:
@@ -1173,8 +1488,11 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                 rest = v[len(head):]
                 ehead = esc(head) if "'" in head else head
                 erest = esc(rest) if "'" in rest else rest
-                return f'<a href="{esc(href)}">{ehead}</a>{erest}'
-            return esc(v) if "'" in v else v
+                res = f'<a href="{esc(href)}">{ehead}</a>{erest}'
+            else:
+                res = esc(v) if "'" in v else v
+            ident_cache[v] = res
+            return res
         if idx == 2 or idx == 4:
             return lo_html[v]
         if idx == 5:
@@ -1184,9 +1502,14 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
         if idx == 6:
             return f'<span class="ls">{esc(v)}</span>'
         if idx == 7:
+            hit = ident_cache_get(v)
+            if hit is not None:
+                return hit
             href = resolve(v, namespace, opens)
             ev = esc(v) if "'" in v else v
-            return f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+            res = f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+            ident_cache[v] = res
+            return res
         return f'<span class="lo">{esc(v)}</span>'
 
     rendered = _FAST_TOKEN_RE.sub(_repl, code)
@@ -1195,8 +1518,14 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     return Markup(rendered.rstrip("\n"))
 
 
+#: an anchor :func:`fragment` leaves as it is (most are)
+_PLAIN_FRAGMENT = re.compile(r"[A-Za-z0-9._\-'~]*").fullmatch
+
+
 def fragment(anchor: str) -> str:
     """An anchor as a URL fragment (percent-encoding non-ASCII characters)."""
+    if _PLAIN_FRAGMENT(anchor):
+        return anchor
     return quote(anchor, safe="._-'~")
 
 

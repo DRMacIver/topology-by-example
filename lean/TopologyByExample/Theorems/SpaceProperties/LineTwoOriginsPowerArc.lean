@@ -5,8 +5,13 @@ Authors: Evgenii Pavlov
 -/
 module
 
+import Mathlib.Algebra.EuclideanDomain.Basic
+import Mathlib.Algebra.EuclideanDomain.Field
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Normed.Order.Lattice
 public import TopologyByExample.Theorems.ArcConnectedness
-public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.LinesWithOrigins
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Arc connectedness of the countable power of the line with two origins
@@ -245,8 +250,13 @@ theorem exists_embedded_path (p q : ℕ → LineWithOrigins Bool) (hpq : p ≠ q
     obtain ⟨k, hk⟩ : ∃ k, p k ≠ q k := by simpa only [Function.ne_iff] using hpq
     exact same_projections p q h k hk
 
-/-- The countable power of the line with two origins is arc-connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace (ℕ → LineWithOrigins Bool) := by
+/-- The countable power of the line with two origins is arc connected. -/
+theorem arcConnectedSpace : ArcConnectedSpace (ℕ → LineWithOrigins Bool) :=
+  ⟨exists_embedded_path⟩
+
+/-- The countable power of the line with two origins is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace (ℕ → LineWithOrigins Bool)
+    := by
   constructor
   intro p q hpq
   obtain ⟨γ, hγ⟩ := exists_embedded_path p q hpq

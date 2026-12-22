@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6394
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyHomeo2Dinf.tbe_op_6394
+notes: >-
+  Constructed a connected Hausdorff countable space X = ℤ × ℤ whose full homeomorphism
+  group is ℤ × D_∞ using the coarse 4-color 2-way contact graph topology on the rigid
+  grid graph (horizontal step-1 edges and vertical step-1/2 edges, plus a killing
+  witness eliminating horizontal reflection). Because all compact subsets of the coarse
+  topology are finite, the compact-open topology makes Homeo(X) a topological group,
+  realizing a connected Hausdorff homogeneous space that is neither bihomogeneous nor
+  uniquely homogeneous with countable non-abelian non-torsion Homeo(X) without HFPP.

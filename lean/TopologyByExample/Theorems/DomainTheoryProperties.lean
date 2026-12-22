@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Order.ScottTopology
-public import Mathlib.Topology.Sober
 public import Mathlib.Topology.Specialization
 public import Mathlib.Topology.Spectral.Basic
-public import Mathlib.Topology.Spectral.Prespectral
 public import TopologyByExample.Theorems.HomeomorphInvariance
 
 /-!

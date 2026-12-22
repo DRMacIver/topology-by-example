@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11636
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DeletedEuclideanSum.op11636
+points: 180
+notes: >-
+  In the sum of Euclidean spaces of dimensions at least two, remove a
+  countable dense set from every summand. Two-colour matching works in
+  each summand and there are no compact neighbourhoods. Fixing the first
+  coordinate outside the deleted projection leaves cubes of unbounded
+  dimension, while the sum remains countable dimensional.

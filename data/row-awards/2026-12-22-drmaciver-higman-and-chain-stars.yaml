@@ -1,0 +1,18 @@
+id: 2026-12-22-drmaciver-higman-and-chain-stars
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.6
+scope: all
+base_snapshot: 2026-12-22-0011-c4991e37f
+head_snapshot: 2026-12-22-0104-fad689890
+delta_bits_mature: 0.002151
+points: 6
+commit: fad689890
+notes: >-
+  David R. MacIver directed the rigid Higman order torsion triples (#1520),
+  finite-subset order/limits torsion spaces (#1521), and rigid contractible
+  non-weakly-Lindelof chain stars (#1523), landed via #1524 and #1528.
+  These supplied all changes to the global counting inputs between these
+  measurements (#1527 changed only Rust/Python performance code).

@@ -6,22 +6,21 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Separation.GDelta
-public import TopologyByExample.Spaces.ArensSpace
+import Mathlib.Topology.WithTopology
 public import TopologyByExample.Spaces.CircleTwoOrigins
-public import TopologyByExample.Spaces.CofiniteReal
-public import TopologyByExample.Spaces.CompactComplement
-public import TopologyByExample.Spaces.DeletedDiameter
-public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.NiemytzkiPlane
-public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Spaces.SparseTwin005
+public import TopologyByExample.Spaces.SparseTwin006
+public import TopologyByExample.Spaces.SparseTwin027
+public import TopologyByExample.Spaces.SparseTwin051
 public import TopologyByExample.Spaces.Telophase
-public import TopologyByExample.Theorems.PropertyCombinations
+public import TopologyByExample.Theorems.SparseTwin053
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Developments and symmetric neighbourhood systems
@@ -188,7 +187,7 @@ private theorem distance {Z : Type*} (B : ℕ → Z → Set Z) (hr : ∀ n x, x 
     simp only [d, dite_eq_right he, dite_eq_right (Ne.symm he), heq]
   · intro x y
     by_cases he : x = y
-    · simp [d, he]
+    · simp only [one_div, he, ↓reduceDIte, d]
     · simp only [d, dite_eq_right he, iff_false_intro he]
       simp only [iff_false]
       positivity
@@ -317,9 +316,9 @@ theorem t1 [Symmetrizable X] : T1Space X := by
   obtain ⟨n, hn⟩ := not_forall.mp (mt (hd x y) hx)
   exact ⟨n, subset_compl_singleton_iff.mpr hn⟩
 
-/-- Small metric balls give a development. -/
-theorem metric [MetrizableSpace X] : Developable X := by
-  let := metrizableSpaceMetric X
+/-- Small pseudometric balls give a development. -/
+theorem pseudometric [PseudoMetrizableSpace X] : Developable X := by
+  let := pseudoMetrizableSpacePseudoMetric X
   refine ⟨fun n x ↦ Metric.ball x (1 / (n + 1 : ℝ)), fun n x ↦
     ⟨Metric.isOpen_ball, Metric.mem_ball_self (by positivity)⟩, ?_⟩
   intro x U hu
@@ -329,6 +328,9 @@ theorem metric [MetrizableSpace X] : Developable X := by
   rw [Metric.mem_ball, dist_comm] at hy
   rw [Metric.mem_ball] at hz ⊢
   exact (dist_triangle _ y _).trans_lt (by linarith)
+
+/-- Every metrizable space is developable. -/
+theorem metric [MetrizableSpace X] : Developable X := pseudometric
 
 private theorem indexed {ι : Type*} [Countable ι] [Nonempty ι] (V : ι → X → Set X)
     (ho : ∀ i x, IsOpen (V i x) ∧ x ∈ V i x)
@@ -756,12 +758,12 @@ theorem indiscrete : Developable IndiscreteRationalExtension := by
     apply hv
     change f x ∈ interior (f.symm ⁻¹' U)
     exact mem_interior_iff_mem_nhds.mpr (mem_of_superset hs fun y hy ↦
-      hsu (show f.symm y ∈ f ⁻¹' s by simpa using hy))
+      hsu (show f.symm y ∈ f ⁻¹' s by simpa only [mem_preimage, Equiv.apply_symm_apply] using hy))
   have he : U = f ⁻¹' V ∪ (U \ f ⁻¹' V) := by
     have h : f ⁻¹' V ⊆ U := fun x hx ↦ by
       change f x ∈ interior (f.symm ⁻¹' U) at hx
       have hy : f x ∈ f.symm ⁻¹' U := interior_subset hx
-      simpa using hy
+      simpa only [mem_preimage, Equiv.symm_apply_apply] using hy
     exact (union_sdiff_self.trans (union_eq_self_of_subset_left h)).symm
   have hg : IsGδ Uᶜ := by
     rw [he, compl_union, ← preimage_compl]

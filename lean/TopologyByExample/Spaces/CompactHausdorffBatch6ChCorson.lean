@@ -5,17 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Topology.Compactness.Compact
-public import Mathlib.Topology.Separation.Basic
-public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
-public import TopologyByExample.Theorems.CountableChainCondition
-public import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.Separation
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Kunen's 1981 CH ccc, perfectly normal, non-metrizable Corson compactum
@@ -121,7 +112,7 @@ private theorem agree_mono {β α : OmegaOne} (hβα : β ≤ α) {x y : Ambient
   ⟨h.1, fun ξ hξ ↦ h.2 ξ (lt_of_lt_of_le hξ hβα)⟩
 
 private theorem agree_truncate (α : OmegaOne) (x : Ambient) : Agree α (truncate α x) x :=
-  ⟨rfl, fun ξ hξ ↦ by simp [truncate, hξ]⟩
+  ⟨rfl, fun ξ hξ ↦ by simp only [truncate, Bool.ite_false_right, hξ, decide_true, Bool.true_and]⟩
 
 private theorem satBelow_mono {β α : OmegaOne} (hβα : β ≤ α) {S : Set Ambient}
     (hS : SatBelow β S) : SatBelow α S :=
@@ -192,7 +183,8 @@ private theorem isClopenBelow_biUnion_finset {α : OmegaOne} {ι : Type*} (F : F
     IsClopenBelow α (⋃ i ∈ F, S i) := by
   classical
   induction F using Finset.induction_on with
-  | empty => simpa using isClopenBelow_empty α
+  | empty => simpa only [Finset.notMem_empty, iUnion_of_empty,
+      iUnion_empty] using isClopenBelow_empty α
   | insert a s has ih =>
     rw [Finset.set_biUnion_insert]
     exact isClopenBelow_union (hS a (Finset.mem_insert_self a s))
@@ -221,8 +213,8 @@ private theorem satBelow_slice {α : OmegaOne} (b : Bool) {S : Set Ambient}
   apply hS
   refine ⟨hxy.1, fun ξ hξ ↦ ?_⟩
   rcases eq_or_lt_of_le (Order.le_of_lt_succ hξ) with rfl | hlt
-  · simp
-  · simp [Function.update_of_ne (ne_of_lt hlt), hxy.2 ξ hlt]
+  · simp only [update_self]
+  · simp only [Function.update_of_ne (ne_of_lt hlt), hxy.2 ξ hlt]
 
 private theorem isClopenBelow_slice {α : OmegaOne} (b : Bool) {S : Set Ambient}
     (hS : IsClopenBelow (Order.succ α) S) : IsClopenBelow α (slice α b S) :=
@@ -254,7 +246,8 @@ private theorem isClopen_cyl (I : Finset (ℕ × Bool)) (J : Finset (OmegaOne ×
   have hEq : cyl I J =
       (⋂ p ∈ I, (fun x : Ambient ↦ x.1 p.1) ⁻¹' {p.2}) ∩
       (⋂ q ∈ J, (fun x : Ambient ↦ x.2 q.1) ⁻¹' {q.2}) := by
-    ext x; simp [cyl]
+    ext x; simp only [cyl, Prod.forall, Bool.forall_bool, mem_ofPred_eq, mem_inter_iff, mem_iInter,
+        mem_preimage, mem_singleton_iff]
   rw [hEq]
   refine (I.finite_toSet.isClopen_biInter fun p _ ↦ ?_).inter
     (J.finite_toSet.isClopen_biInter fun q _ ↦ ?_)
@@ -296,7 +289,7 @@ private theorem exists_cyl_below_subset {α : OmegaOne} {x : Ambient} {U : Set A
     J₀.attach.biUnion fun ξ ↦ if h : ξ.val < α then {⟨ξ.val, h⟩} else ∅
   refine ⟨I, J, fun y ⟨hyI, hyJ⟩ ↦ ?_⟩
   let z : Ambient := (y.1, fun ξ ↦ if ξ < α then y.2 ξ else x.2 ξ)
-  have hzy : Agree α z y := ⟨rfl, fun ξ hξ ↦ by simp [z, hξ]⟩
+  have hzy : Agree α z y := ⟨rfl, fun ξ hξ ↦ by simp only [hξ, ↓reduceIte, z]⟩
   rw [← hUsat hzy]
   refine hsub ⟨hyI, fun q hq ↦ ?_⟩
   rcases Finset.mem_image.1 hq with ⟨ξ, hξJ₀, rfl⟩
@@ -461,7 +454,8 @@ private theorem IsContentBelow.biUnion_finset_le {α : OmegaOne} {Y : Set Ambien
     ν (⋃ i ∈ F, C i) ≤ ∑ i ∈ F, ν (C i) := by
   classical
   induction F using Finset.induction_on with
-  | empty => simp [hν.empty]
+  | empty => simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, hν.empty,
+      Finset.sum_empty, Std.le_refl]
   | insert a s has ih =>
     rw [Finset.set_biUnion_insert, Finset.sum_insert has]
     have h1 := hν.union_le (hC a (Finset.mem_insert_self a s))
@@ -476,7 +470,8 @@ private theorem IsContentBelow.biUnion_finset_eq {α : OmegaOne} {Y : Set Ambien
     ν (⋃ i ∈ F, C i) = ∑ i ∈ F, ν (C i) := by
   classical
   induction F using Finset.induction_on with
-  | empty => simp [hν.empty]
+  | empty => simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, hν.empty,
+      Finset.sum_empty]
   | insert a s has ih =>
     rw [Finset.set_biUnion_insert, Finset.sum_insert has]
     have hdisj_a : Disjoint (C a) (⋃ i ∈ s, C i) := by
@@ -514,11 +509,11 @@ private theorem outerMeasure_nonempty {α : OmegaOne} {Y : Set Ambient} {ν : Se
     dsimp only [C]; split_ifs
     · exact isClopenBelow_univ α
     · exact isClopenBelow_empty α
-  have hcov : S ⊆ ⋃ n, C n := fun x _ ↦ mem_iUnion.2 ⟨0, by simp [C]⟩
+  have hcov : S ⊆ ⋃ n, C n := fun x _ ↦ mem_iUnion.2 ⟨0, by simp only [↓reduceIte, mem_univ, C]⟩
   have hsum : Summable (fun n ↦ ν (C n)) := by
     refine summable_of_ne_finset_zero (s := {0}) fun n hn ↦ ?_
     simp only [Finset.mem_singleton] at hn
-    simp [C, hn, hν.empty]
+    simp only [hn, ↓reduceIte, hν.empty, C]
   exact ⟨∑' n, ν (C n), C, hC, hcov, hsum, rfl⟩
 
 private theorem outerMeasure_nonneg {α : OmegaOne} {Y : Set Ambient} {ν : Set Ambient → ℝ}
@@ -547,15 +542,15 @@ private theorem outerMeasure_clopen {α : OmegaOne} {Y : Set Ambient} {ν : Set 
       dsimp only [D]; split_ifs
       · exact hC
       · exact isClopenBelow_empty α
-    have hcov : C ⊆ ⋃ n, D n := fun x hx ↦ mem_iUnion.2 ⟨0, by simpa [D] using hx⟩
+    have hcov : C ⊆ ⋃ n, D n := fun x hx ↦ mem_iUnion.2 ⟨0, by simpa only [↓reduceIte, D] using hx⟩
     have hsum : Summable (fun n ↦ ν (D n)) := by
       refine summable_of_ne_finset_zero (s := {0}) fun n hn ↦ ?_
       simp only [Finset.mem_singleton] at hn
-      simp [D, hn, hν.empty]
+      simp only [hn, ↓reduceIte, hν.empty, D]
     have hval : ∑' n, ν (D n) = ν C := by
       rw [tsum_eq_single 0]
-      · simp [D]
-      · intro n hn; simp [D, hn, hν.empty]
+      · simp only [↓reduceIte, D]
+      · intro n hn; simp only [hn, ↓reduceIte, hν.empty, D]
     exact (outerMeasure_le_tsum hν hD hcov hsum).trans_eq hval
   · refine le_csInf (outerMeasure_nonempty hν C) ?_
     rintro _ ⟨D, hD, hcov, hsum, rfl⟩
@@ -656,16 +651,21 @@ private theorem outerMeasure_union_le {α : OmegaOne} {Y : Set Ambient} {ν : Se
   have hsum : Summable (fun k ↦ outerMeasure α ν (U k)) := by
     refine summable_of_ne_finset_zero (s := {0, 1}) fun k hk ↦ ?_
     match k with
-    | 0 => simp at hk
-    | 1 => simp at hk
+    | 0 => simp only [Finset.mem_insert, Finset.mem_singleton, zero_ne_one, or_false,
+        not_true_eq_false] at hk
+    | 1 => simp only [Finset.mem_insert, one_ne_zero, Finset.mem_singleton, or_true,
+        not_true_eq_false] at hk
     | _ + 2 => exact outerMeasure_empty hν
   have hval : ∑' k, outerMeasure α ν (U k) = outerMeasure α ν S + outerMeasure α ν T := by
     rw [tsum_eq_sum (s := {0, 1})]
-    · simp [U]
+    · simp only [Finset.mem_singleton, zero_ne_one, not_false_eq_true, Finset.sum_insert,
+        Finset.sum_singleton, U]
     · intro k hk
       match k with
-      | 0 => simp at hk
-      | 1 => simp at hk
+      | 0 => simp only [Finset.mem_insert, Finset.mem_singleton, zero_ne_one, or_false,
+          not_true_eq_false] at hk
+      | 1 => simp only [Finset.mem_insert, one_ne_zero, Finset.mem_singleton, or_true,
+          not_true_eq_false] at hk
       | _ + 2 => exact outerMeasure_empty hν
   rw [hEq, ← hval]
   exact outerMeasure_iUnion_le hν U hsum
@@ -683,13 +683,13 @@ private theorem outerMeasure_iUnion_eq_zero {α : OmegaOne} {Y : Set Ambient} {�
       exact mem_iUnion.2 ⟨n, hxi⟩
     apply le_antisymm _ (outerMeasure_nonneg hν _)
     have hsum : Summable (fun n : ℕ ↦ outerMeasure α ν (S (e n))) := by
-      simp [hS]
+      simp only [hS, summable_zero]
     calc outerMeasure α ν (⋃ i, S i)
         ≤ outerMeasure α ν (⋃ n : ℕ, S (e n)) := outerMeasure_mono hν hsub
       _ ≤ ∑' n : ℕ, outerMeasure α ν (S (e n)) := outerMeasure_iUnion_le hν _ hsum
-      _ = 0 := by simp [hS]
+      _ = 0 := by simp only [hS, tsum_zero]
   · have : IsEmpty ι := not_nonempty_iff.1 hne
-    simp [outerMeasure_empty hν]
+    simp only [iUnion_of_empty, outerMeasure_empty hν]
 
 /-- Every clopen set below `α` is Carathéodory-measurable for `outerMeasure α ν`. -/
 private theorem outerMeasure_caratheodory_clopen {α : OmegaOne} {Y : Set Ambient}
@@ -769,7 +769,7 @@ private theorem outerMeasure_sdiff_add_inter_closed {α : OmegaOne} {Y : Set Amb
       · intro hx
         obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset
           (hA.1.isOpen.sdiff hKc) (satBelow_sdiff hA.2 hKsat) hx
-        exact mem_iUnion.2 ⟨n, by simp [B, hnsub, hxn]⟩
+        exact mem_iUnion.2 ⟨n, by simp only [hnsub, ↓reduceIte, hxn, B]⟩
       · intro hx
         rcases mem_iUnion.1 hx with ⟨n, hxn⟩
         exact hBsub n hxn
@@ -948,7 +948,7 @@ private theorem exists_dependsOnFirst {C : Set Ambient} (hC : IsClopenBelow ⊥ 
     have hJe : J = ∅ := by
       ext ξ
       exact False.elim (not_lt_bot (mem_Iio.1 ξ.property))
-    simpa [hJe] using hsub
+    simpa only [ge_iff_le, hJe, Finset.image_empty] using hsub
   choose I hI using hcov
   let U : C → Set Ambient := fun x ↦ cyl ((I x).image fun n ↦ (n, x.val.1 n)) ∅
   have hUopen : ∀ x : C, IsOpen (U x) := fun x ↦ (isClopen_cyl _ _).isOpen
@@ -1018,7 +1018,8 @@ private theorem coinCount_succ {N : ℕ} {C : Set Ambient} (hN : DependsOnFirst 
   have hS₂ : coinCount N C = S₂.card := by
     unfold coinCount; convert rfl
   rw [hS₁, hS₂, hcard, Finset.card_product]
-  simp [mul_comm]
+  simp only [Fintype.univ_bool, Finset.mem_singleton, Bool.true_eq_false, not_false_eq_true,
+      Finset.card_insert_of_notMem, Finset.card_singleton, Nat.reduceAdd, mul_comm]
 
 private theorem coinRatio_eq_of_le {N M : ℕ} {C : Set Ambient} (hN : DependsOnFirst N C)
     (hNM : N ≤ M) : coinRatio M C = coinRatio N C := by
@@ -1057,11 +1058,14 @@ private theorem isContentBelow_fairCoinContent :
   empty := by
     have h0 : DependsOnFirst 0 ∅ := fun _ _ _ ↦ Iff.rfl
     rw [fairCoinContent_eq h0]
-    simp [coinRatio, coinCount]
+    simp only [coinRatio, coinCount, Finset.univ_unique, mem_empty_iff_false, Finset.filter_false,
+        Finset.card_empty, CharP.cast_eq_zero, pow_zero, div_one]
   univ := by
     have h0 : DependsOnFirst 0 Set.univ := fun _ _ _ ↦ Iff.rfl
     rw [fairCoinContent_eq h0]
-    simp [coinRatio, coinCount]
+    simp only [coinRatio, coinCount, Finset.univ_unique, mem_univ, Finset.filter_true,
+        Finset.card_singleton, Nat.cast_one, pow_zero, ne_eq, one_ne_zero, not_false_eq_true,
+        div_self]
   add_disjoint C₁ C₂ hC₁ hC₂ hdisj := by
     classical
     obtain ⟨N₁, hN₁⟩ := exists_dependsOnFirst hC₁
@@ -1083,7 +1087,8 @@ private theorem isContentBelow_fairCoinContent :
       intro w hw1 hw2
       exact disjoint_left.1 hdisj (Finset.mem_filter.1 hw1).2 (Finset.mem_filter.1 hw2).2
     have hun : (Finset.univ.filter fun w : Fin N → Bool ↦ padFin N w ∈ C₁ ∪ C₂) = f1 ∪ f2 := by
-      ext w; simp [f1, f2]
+      ext w; simp only [mem_union, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union,
+          f1, f2]
     have hc1 : coinCount N C₁ = f1.card := by unfold coinCount; convert rfl
     have hc2 : coinCount N C₂ = f2.card := by unfold coinCount; convert rfl
     have hc12 : coinCount N (C₁ ∪ C₂) = (f1 ∪ f2).card := by
@@ -1140,15 +1145,15 @@ private theorem outerMeasure_cantorFiber_eq_zero (c : Cantor) :
         constructor
         · intro hw
           funext i
-          simpa [padFin, i.isLt] using hw i.val i.isLt
+          simpa only [padFin, i.isLt, ↓reduceDIte, Fin.eta] using hw i.val i.isLt
         · rintro rfl i hi
-          simp [padFin, hi]
+          simp only [padFin, dite_eq_ite, Bool.ite_false_right, hi, decide_true, Bool.true_and]
       rw [hf, Finset.card_singleton]
     calc outerMeasure ⊥ fairCoinContent {x : Ambient | x.1 = c}
         ≤ outerMeasure ⊥ fairCoinContent C := outerMeasure_mono isContentBelow_fairCoinContent hsub
       _ = fairCoinContent C := outerMeasure_clopen isContentBelow_fairCoinContent hCcl
       _ = coinRatio N C := fairCoinContent_eq hdep
-      _ = (1 / 2 : ℝ) ^ N := by simp [coinRatio, hcnt, one_div]
+      _ = (1 / 2 : ℝ) ^ N := by simp only [coinRatio, hcnt, Nat.cast_one, one_div, inv_pow]
   by_contra hnot
   have hpos : 0 < outerMeasure ⊥ fairCoinContent {x : Ambient | x.1 = c} :=
     lt_of_not_ge hnot
@@ -1277,7 +1282,8 @@ private theorem isContentBelow_succ {γ : OmegaOne} {Yγ Cγ : Set Ambient} {ν�
     have h3 := outerMeasure_nonneg hνγ (slice γ true B ∩ Cγ)
     linarith
   empty := by
-    simp [succContent, slice_empty, outerMeasure_empty hνγ]
+    simp only [succContent, slice_empty, empty_sdiff, outerMeasure_empty hνγ, one_div,
+        empty_subset, inf_of_le_left, mul_zero, add_zero]
   univ := by
     dsimp only [succContent]
     rw [slice_univ, slice_univ]
@@ -1407,12 +1413,12 @@ private def nullUnion (D : KunenData) (α : OmegaOne) : Set Ambient :=
 private theorem stageY_bot (D : KunenData) : stageY D ⊥ = Set.univ := by
   dsimp only [stageY, stage]
   rw [WellFounded.fix_eq]
-  simp
+  simp only [↓reduceIte]
 
 private theorem stageNu_bot (D : KunenData) : stageNu D ⊥ = fairCoinContent := by
   dsimp only [stageNu, stage]
   rw [WellFounded.fix_eq]
-  simp
+  simp only [↓reduceIte]
 
 private theorem stageY_succ (D : KunenData) (γ : OmegaOne) :
     stageY D (Order.succ γ) = succY γ (stageY D γ) (stageC D γ) := by
@@ -1528,7 +1534,8 @@ private theorem stageInv_all (D : KunenData) : ∀ α : OmegaOne, StageInv D α 
               exact (satBelow_succY hγ.Y_sat hγ.C_sat (agree_truncate _ x)).2 hx
             · have hβγ : β ≤ γ := Order.le_of_lt_succ hlt
               refine Or.inl ⟨hγ.truncate_mem β hβγ x hx, ?_⟩
-              simp [truncate, not_lt.2 hβγ]
+              simp only [truncate, Bool.ite_false_right, mem_ofPred_eq, not_lt.2 hβγ, decide_false,
+                  Bool.false_and]
           · intro β hβ B hB
             rcases hβ.eq_or_lt with rfl | hlt
             · rw [stageNu_succ]
@@ -1684,7 +1691,7 @@ private theorem countable_support_XSet (D : KunenData) {x : Ambient} (hx : x ∈
     {γ : OmegaOne | x.2 γ = true}.Countable := by
   let F : Set Ambient := {y : Ambient | y.1 = x.1}
   have hFc : IsClosed F := isClosed_singleton.preimage continuous_fst
-  have hFsat : SatBelow ⊥ F := fun _ _ hxy ↦ by simp [F, hxy.1]
+  have hFsat : SatBelow ⊥ F := fun _ _ hxy ↦ by simp only [mem_ofPred_eq, hxy.1, F]
   obtain ⟨β, _, hβeq⟩ := exists_stage_schedClosed_eq D hFc hFsat ⊥
   have hnull : outerMeasure β (stageNu D β) (schedClosed D β) = 0 := by
     rw [hβeq]
@@ -1711,7 +1718,7 @@ private theorem not_separableSpace_XSet (D : KunenData) : ¬ SeparableSpace (XSe
       schedClosed D β = {y : Ambient | y.1 = s.val.val.1} := fun s ↦ by
     let F : Set Ambient := {y : Ambient | y.1 = s.val.val.1}
     have hFc : IsClosed F := isClosed_singleton.preimage continuous_fst
-    have hFsat : SatBelow ⊥ F := fun _ _ hxy ↦ by simp [F, hxy.1]
+    have hFsat : SatBelow ⊥ F := fun _ _ hxy ↦ by simp only [mem_ofPred_eq, hxy.1, F]
     obtain ⟨β, _, hβ⟩ := exists_stage_schedClosed_eq D hFc hFsat ⊥
     exact ⟨β, hβ⟩
   choose βOf hβOf using hstage
@@ -1731,7 +1738,8 @@ private theorem not_separableSpace_XSet (D : KunenData) : ¬ SeparableSpace (XSe
     exact Or.inr ⟨((stageInv_all D α).C_sat hz0y).2 hyC, Function.update_self α true y.2⟩
   let z : XSet D := ⟨truncate (Order.succ α) z0, truncate_mem_XSet D hz0Y⟩
   have hzα : z.val.2 α = true := by
-    simp [z, truncate, z0]
+    simp only [truncate, lt_succ_iff, Bool.ite_false_right, Std.le_refl, decide_true, update_self,
+        Bool.and_self, z, z0]
   let W : Set (XSet D) := {x : XSet D | x.val.2 α = true}
   have hWo : IsOpen W := by
     change IsOpen ((fun x : XSet D ↦ x.val.2 α) ⁻¹' {true})
@@ -1830,7 +1838,8 @@ private theorem ccc_XSet (D : KunenData) :
         ∑ s ∈ G, stageNu D β (BOf s) = stageNu D β (⋃ s ∈ G, BOf s) := by
       intro G hGF
       induction G using Finset.induction_on with
-      | empty => simp [(stageInv_all D β).nu_content.empty]
+      | empty => simp only [Finset.sum_empty, Finset.notMem_empty, iUnion_of_empty, iUnion_empty,
+          (stageInv_all D β).nu_content.empty]
       | insert a t hat ih =>
         have haF : a ∈ F := hGF (Finset.mem_insert_self a t)
         have htF : t ⊆ F := fun s hs ↦ hGF (Finset.mem_insert_of_mem hs)
@@ -1867,7 +1876,7 @@ private theorem ccc_XSet (D : KunenData) :
     have htot_ge : ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1)) ≤ ∑ s ∈ F, stageNu D β (BOf s) := by
       calc ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1))
           = (F.card : ℝ) * (1 / ((n : ℝ) + 1)) := by rw [hFcard]
-        _ = ∑ _ ∈ F, (1 / ((n : ℝ) + 1)) := by simp
+        _ = ∑ _ ∈ F, (1 / ((n : ℝ) + 1)) := by simp only [one_div, Finset.sum_const, nsmul_eq_mul]
         _ ≤ ∑ s ∈ F, stageNu D (αOf s) (BOf s) := Finset.sum_le_sum fun s hs ↦ hFsub hs
         _ = ∑ s ∈ F, stageNu D β (BOf s) := Finset.sum_congr rfl fun s hs ↦
             ((stageInv_all D β).nu_extends (αOf s) (Finset.le_sup (f := αOf) hs)
@@ -1895,7 +1904,8 @@ private theorem isContentBelow_sum_biUnion {α : OmegaOne} {Y : Set Ambient} {ν
     ν (⋃ i ∈ t, f i) = ∑ i ∈ t, ν (f i) := by
   classical
   induction t using Finset.induction_on with
-  | empty => simp [hν.empty]
+  | empty => simp only [Finset.notMem_empty, iUnion_of_empty, iUnion_empty, hν.empty,
+      Finset.sum_empty]
   | insert a s has ih =>
     rw [Finset.sum_insert has, Finset.set_biUnion_insert]
     have hdisj' : Disjoint (f a) (⋃ i ∈ s, f i) := by
@@ -1938,7 +1948,7 @@ private theorem sum_prod_content_le_one {β : OmegaOne} {Y : Set Ambient} {ν : 
   have hatom_cl : ∀ σ, IsClopenBelow β (atom σ) := fun σ ↦ by
     have hEq : atom σ = ⋂ p ∈ (Finset.univ : Finset (ι × Fin k)),
         if σ p then B p.1 p.2 else (B p.1 p.2)ᶜ := by
-      ext x; simp [atom]
+      ext x; simp only [mem_iInter, Prod.forall, Finset.mem_univ, iInter_true, atom]
     rw [hEq]
     refine isClopenBelow_biInter_finset Finset.univ fun p _ ↦ ?_
     cases σ p
@@ -1965,7 +1975,7 @@ private theorem sum_prod_content_le_one {β : OmegaOne} {Y : Set Ambient} {ν : 
       refine ⟨fun p ↦ decide (x ∈ B p.1 p.2), mem_iInter.2 fun p ↦ ?_⟩
       by_cases hx : x ∈ B p.1 p.2 <;> simp [hx]
     rw [← isContentBelow_sum_biUnion hν Finset.univ (fun σ _ ↦ hatom_cl σ)
-      (by simpa using hatom_disj), huniv, hν.univ]
+      (by simpa only [Finset.coe_univ] using hatom_disj), huniv, hν.univ]
   have hB_eq_sum : ∀ (s : ι) (i : Fin k),
       ν (B s i) = ∑ σ : ι × Fin k → Bool, if σ (s, i) = true then ν (atom σ) else 0 := by
     intro s i
@@ -1978,7 +1988,7 @@ private theorem sum_prod_content_le_one {β : OmegaOne} {Y : Set Ambient} {ν : 
         refine ⟨fun q ↦ decide (x ∈ B q.1 q.2), by simp [hx], mem_iInter.2 fun q ↦ ?_⟩
         by_cases hq : x ∈ B q.1 q.2 <;> simp [hq]
       · rintro ⟨σ, hσp, hxσ⟩
-        simpa [hσp] using mem_iInter.1 hxσ (s, i)
+        simpa only [hσp, ↓reduceIte] using mem_iInter.1 hxσ (s, i)
     rw [hBeq, isContentBelow_sum_biUnion hν _ (fun σ _ ↦ hatom_cl σ)
       (hatom_disj.subset (subset_univ _)), Finset.sum_filter]
   let wt : (Fin k → (ι × Fin k → Bool)) → ℝ := fun τ ↦ ∏ i : Fin k, ν (atom (τ i))
@@ -1999,7 +2009,7 @@ private theorem sum_prod_content_le_one {β : OmegaOne} {Y : Set Ambient} {ν : 
             if ∀ i : Fin k, τ i (s, i) = true then wt τ else 0 :=
             Finset.sum_congr rfl fun τ _ ↦ by
               by_cases hall : ∀ i : Fin k, τ i (s, i) = true
-              · simp [hall, wt]
+              · simp only [hall, ↓reduceIte, implies_true, wt]
               · simp only [hall, ↓reduceIte]
                 push Not at hall
                 obtain ⟨i₀, hi₀⟩ := hall
@@ -2018,14 +2028,14 @@ private theorem sum_prod_content_le_one {β : OmegaOne} {Y : Set Ambient} {ν : 
       (hν.support _ (hatom_cl (τ i))).1 (hpos_i i)
     choose x hxA hxY using hpt
     refine hdisj s₁ s₂ hne x hxY (fun i ↦ ?_) (fun i ↦ ?_)
-    · simpa [h1 i] using mem_iInter.1 (hxA i) (s₁, i)
-    · simpa [h2 i] using mem_iInter.1 (hxA i) (s₂, i)
+    · simpa only [h1 i, ↓reduceIte] using mem_iInter.1 (hxA i) (s₁, i)
+    · simpa only [h2 i, ↓reduceIte] using mem_iInter.1 (hxA i) (s₂, i)
   have hsum_all : ∑ τ : Fin k → (ι × Fin k → Bool), wt τ = 1 := by
     have h1 : (∏ _ : Fin k, ∑ σ : ι × Fin k → Bool, ν (atom σ)) =
         ∑ τ : Fin k → (ι × Fin k → Bool), wt τ := by
       simpa [wt] using (Fintype.prod_sum (fun (_ : Fin k) (σ : ι × Fin k → Bool) ↦ ν (atom σ)))
     rw [← h1]
-    simp [hsum_atoms]
+    simp only [hsum_atoms, Finset.prod_const_one]
   calc ∑ s : ι, ∏ i : Fin k, ν (B s i)
       = ∑ s : ι, ∑ τ : Fin k → (ι × Fin k → Bool),
           if ∀ i : Fin k, τ i (s, i) = true then wt τ else 0 :=
@@ -2034,11 +2044,11 @@ private theorem sum_prod_content_le_one {β : OmegaOne} {Y : Set Ambient} {ν : 
           if ∀ i : Fin k, τ i (s, i) = true then wt τ else 0 := Finset.sum_comm
     _ ≤ ∑ τ : Fin k → (ι × Fin k → Bool), wt τ := Finset.sum_le_sum fun τ _ ↦ by
         by_cases h0 : wt τ = 0
-        · rw [h0]; simp
+        · rw [h0]; simp only [ite_self, Finset.sum_const_zero, Std.le_refl]
         · by_cases hex : ∃ s : ι, ∀ i : Fin k, τ i (s, i) = true
           · obtain ⟨s₀, hτ₀⟩ := hex
             rw [Finset.sum_eq_single s₀]
-            · simp [hτ₀]
+            · simp only [hτ₀, implies_true, ↓reduceIte, Std.le_refl]
             · intro s _ hne
               split_ifs with hτ
               · exact hdisj_wt s s₀ hne τ hτ hτ₀
@@ -2111,7 +2121,7 @@ private theorem ccc_fin_pi_XSet (D : KunenData) (k : ℕ) :
         ∑ s ∈ F, ∏ i : Fin k, stageNu D β (BOf s i) := by
       calc ((n + 2 : ℕ) : ℝ) * (1 / ((n : ℝ) + 1))
           = (F.card : ℝ) * (1 / ((n : ℝ) + 1)) := by rw [hFcard]
-        _ = ∑ _ ∈ F, (1 / ((n : ℝ) + 1)) := by simp
+        _ = ∑ _ ∈ F, (1 / ((n : ℝ) + 1)) := by simp only [one_div, Finset.sum_const, nsmul_eq_mul]
         _ ≤ ∑ s ∈ F, ∏ i : Fin k, stageNu D (αOf s i) (BOf s i) :=
             Finset.sum_le_sum fun s hs ↦ hFsub hs
         _ = ∑ s ∈ F, ∏ i : Fin k, stageNu D β (BOf s i) :=
@@ -2220,7 +2230,8 @@ private theorem secondCountable_of_nowhereDense (D : KunenData) {A : Set (XSet D
       rw [stageY_succ]
       exact Or.inr ⟨((stageInv_all D β).C_sat hz0y).2 hyC, Function.update_self β true y.2⟩
     let z : XSet D := ⟨truncate (Order.succ β) z0, truncate_mem_XSet D hz0Y⟩
-    have hzβ : z.val.2 β = true := by simp [z, truncate, z0]
+    have hzβ : z.val.2 β = true := by simp only [truncate, lt_succ_iff, Bool.ite_false_right,
+        Std.le_refl, decide_true, update_self, Bool.and_self, z, z0]
     let G : Set (XSet D) := {x : XSet D | x.val.2 β = true}
     have hGo : IsOpen G := by
       change IsOpen ((fun x : XSet D ↦ x.val.2 β) ⁻¹' {true})
@@ -2381,7 +2392,8 @@ private theorem corsonCompactSpace_XSet (D : KunenData) : CorsonCompactSpace (XS
     · refine Or.inr ⟨α, ?_, rfl⟩
       by_contra hf
       have hbf : x.val.2 α = false := Bool.eq_false_iff.2 hf
-      simp [e, hbf] at hs
+      simp only [ne_eq, mem_ofPred_eq, hbf, Bool.false_eq_true, ↓reduceIte, not_true_eq_false,
+          e] at hs
   exact ((countable_range Sum.inl).union ((countable_support_XSet D x.property).image _)).mono hsub
 
 /-! ### Kunen's 1981 space (`Type 0`) and all 28 Compact Hausdorff properties -/

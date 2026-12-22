@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
-public import TopologyByExample.Spaces.VaughanSpace
-public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
+public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
+public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!
 # Further spaces of cardinality aleph one

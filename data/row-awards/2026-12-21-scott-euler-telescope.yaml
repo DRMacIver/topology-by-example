@@ -1,0 +1,38 @@
+id: 2026-12-21-scott-euler-telescope
+date: '2026-12-21'
+scope: all
+base_snapshot: 2026-12-21-0115-370a748d9
+head_snapshot: 2026-12-21-0155-e5b863ffa
+delta_bits_mature: 0.00035132867853349126
+points: 1
+steps:
+- number: 1396
+  createdAt: '2026-12-21T01:06:52Z'
+  contributor: Deklan Webster
+  github: deklanw
+  agent: Codex
+  after:
+    commit: c50ce617e
+    n_props: 312
+    u_zfc: 6512626783569658453
+    u_cons: 1604730672860318465
+    l_zfc: 221022171886
+    l_cons: 294780610727
+  points: 0
+- number: 1397
+  createdAt: '2026-12-21T01:14:04Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+- number: 1399
+  createdAt: '2026-12-21T01:35:45Z'
+  depends_on:
+  - 1397
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+  points: 1
+notes: 'Counted Deklan Webster''s Scott space and eight study witnesses first, at c50ce617e on 370a748d9.
+  David R. MacIver''s pseudocompact Higman ray and Euler construction in #1397 preceded the dyadic telescope
+  in #1399. Although #1397 landed separately before #1398 merged #1396, the checkpoint follows PR opening
+  order. The award from #1398 and snapshot append at e5b863ffa did not change the counted inputs.'

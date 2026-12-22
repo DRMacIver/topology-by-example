@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Clopen
-public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.PolSpace
 public import TopologyByExample.Theorems.LocalProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Metrizable initial segments of Pol's space

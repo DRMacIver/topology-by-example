@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11209
+resolution: proved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.BranchEndpointProfiles.op11209"
+points: 10
+notes: >-
+  Adjoin endpoints to a tree with finite levels below height one. Each endpoint
+  chooses one of two directions for each infinite binary word. Distinct
+  endpoints disagree on a word, giving rays that span a Hausdorff subspace
+  containing an arc between them. The rational levels below one form a countable
+  dispersion set. A Cantor cube of endpoints contains a copy of the ultrafilter
+  space on the naturals via the characteristic functions of ultrafilters.

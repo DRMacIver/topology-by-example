@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11105
+resolution: disproved
+date: '2026-12-15'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RadialChains.op11105
+points: 10
+notes: >-
+  In a hereditarily connected space all open sets are comparable. Each point
+  therefore has a well-ordered decreasing neighbourhood base.
+  Every completely normal hyperconnected space is hereditarily connected, hence radial.

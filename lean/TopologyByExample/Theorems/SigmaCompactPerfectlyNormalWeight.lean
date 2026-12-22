@@ -6,11 +6,6 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
-public import Mathlib.Topology.Compactness.SigmaCompact
-import TopologyByExample.Theorems.Separation
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.SetTheory.Cardinal.Arithmetic
-import Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Perfectly normal σ-compact spaces have weight at most `𝔠`

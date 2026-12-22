@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4520
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinMetricFibres.op4520
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 10
+notes: >-
+  In a compact Suslin interval, for each closed K mark countably many
+  convex open sets covering its complement. Cuts at the marks separate
+  points of K belonging to opposite sides of a clopen partition. Compactness
+  expresses each clopen as a finite union of finite intersections of
+  these rays, giving only countably many possibilities. This proves
+  negative consistency. Positive consistency remains open.

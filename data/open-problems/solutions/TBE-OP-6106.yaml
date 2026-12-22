@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6106
+resolution: proved
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.LiftHulls.op6106
+points: 120
+notes: >-
+  A sum of the lift space and the Scott chain of type omega plus one
+  is a d-space. Its top in the new summand is not locally closed.
+  The old summand prevents local compactness and the Scott property.

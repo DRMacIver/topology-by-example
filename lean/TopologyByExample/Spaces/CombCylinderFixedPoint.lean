@@ -6,7 +6,6 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
-public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 
 /-!
 # Fixed points on the comb cylinder and the rigid compact comb attachment

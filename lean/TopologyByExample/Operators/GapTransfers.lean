@@ -5,19 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Homotopy.Contractible
-public import TopologyByExample.Operators.ClosedExtension
-public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Theorems.CardinalityTransfers
-public import TopologyByExample.Theorems.ClosedDiscreteContinuum
-public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import TopologyByExample.Theorems.HasClosedPoint
-public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationContractions
-public import TopologyByExample.Theorems.UniformCone
+import TopologyByExample.Theorems.TinyBundle026
 
 /-!
 # Additional operator transfer theorems
@@ -150,12 +140,11 @@ theorem cardinalityAtMostTwoToContinuum_of_wedge [TopologicalSpace X] [Topologic
     (mk_le_of_injective WedgeAt.inr_injective).trans h⟩
 
 /-- A disjoint sum has cardinality less than `𝔠` iff both summands do. -/
-theorem cardinalityLessThanContinuum_sum_iff :
-    #(X ⊕ Y) < (𝔠 : Cardinal.{u}) ↔ #X < 𝔠 ∧ #Y < 𝔠 := by
-  refine ⟨fun h ↦ ⟨(mk_le_of_injective Sum.inl_injective).trans_lt h,
-      (mk_le_of_injective Sum.inr_injective).trans_lt h⟩, fun ⟨hX, hY⟩ ↦ ?_⟩
-  rw [mk_sum, lift_id, lift_id]
-  exact add_lt_of_lt aleph0_le_continuum hX hY
+theorem cardinalityLessThanContinuum_sum_iff {X : Type u} {Y : Type v} :
+    #(X ⊕ Y) < 𝔠 ↔ #X < 𝔠 ∧ #Y < 𝔠 := by
+  rw [mk_sum, ← lift_lt_continuum.{u, v} (c := #X), ← lift_lt_continuum.{v, u} (c := #Y)]
+  exact ⟨fun h ↦ ⟨(self_le_add_right _ _).trans_lt h, (self_le_add_left _ _).trans_lt h⟩,
+    fun ⟨hX, hY⟩ ↦ add_lt_of_lt aleph0_le_continuum hX hY⟩
 
 /-- A product of nonempty spaces has cardinality less than `𝔠` iff both factors do. -/
 theorem cardinalityLessThanContinuum_prod_iff {X : Type u} {Y : Type v}

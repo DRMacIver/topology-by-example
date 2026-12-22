@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.MetricSpace.Polish
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Theorems.Category
-public import TopologyByExample.Theorems.GridProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The strong parallel line topology

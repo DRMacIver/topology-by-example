@@ -1,0 +1,11 @@
+problem_id: TBE-OP-9393
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RefinedDenseSets.op9393
+points: 10
+notes: >-
+  The refined real line of TBE-OP-9019 is separable and fails sequentiality.

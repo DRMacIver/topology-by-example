@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3480
+resolution: disproved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalCompactCover.not_preserved
+points: 60
+notes: >-
+  As in Issue 46, take the topological sum of all compact subspaces of
+  the rationals. The sum is completely metrizable and the natural map
+  covers every compact subset by its corresponding summand, while
+  the rationals are not completely metrizable. This refutes the recorded
+  formulation.

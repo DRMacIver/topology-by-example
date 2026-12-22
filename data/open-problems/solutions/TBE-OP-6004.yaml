@@ -1,0 +1,19 @@
+problem_id: TBE-OP-6004
+resolution: proved
+date: '2026-12-15'
+contributor: Lucas Wiman
+github: lucaswiman
+agent: Claude Code
+model: Claude Opus 5.5
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RadialIntervalCompactOpen.op6004
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/847
+notes: 'Yes: composition and inversion are continuous on the homeomorphism group of the radial interval
+  topology with the compact-open topology, although the space is not locally compact (and evaluation is
+  not jointly continuous at the origin). Every homeomorphism fixes the origin, the only point without
+  a countable neighbourhood base. The segment from the origin to p is the intersection of all connected
+  sets containing both ends, so a homeomorphism maps it onto the segment from the origin to the image
+  of p; and a compact set lies in finitely many such segments. Hence the homeomorphisms near a given h0
+  (pinned by where they send finitely many points) map a compact set into a fixed compact set, and their
+  images of a fixed compact set cover it; in a Hausdorff space these two facts give continuity of composition
+  and of inversion. The proof uses no hypothesis beyond ZFC. Not checked by a human. Not claimed as new.'
+points: 20

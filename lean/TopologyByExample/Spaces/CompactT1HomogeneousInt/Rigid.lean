@@ -5,7 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.CompactT1HomogeneousInt.Basic
+public import TopologyByExample.Spaces.SparseTwin024
 
 /-!
 # Every homeomorphism of `Space` is a translation

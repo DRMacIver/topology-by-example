@@ -5,12 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.RudinPart01
+public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
-import TopologyByExample.Theorems.DenseSubspaces
-import TopologyByExample.Theorems.NormalCountablyMetacompact
+import Mathlib.Order.CompletePartialOrder
 
 /-!
 # Rudin's Dowker and related spaces (part 4)
@@ -261,11 +260,12 @@ theorem preconnectedSpace : PreconnectedSpace RudinArcSpace := inferInstance
 /-- `RudinArcSpace` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace RudinArcSpace := inferInstance
 
-/-- `RudinArcSpace` is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace RudinArcSpace := inferInstance
+/-- `RudinArcSpace` is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace RudinArcSpace := inferInstance
 
-/-- `RudinArcSpace` is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace RudinArcSpace := inferInstance
+/-- `RudinArcSpace` is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace RudinArcSpace
+    := inferInstance
 
 end RudinArcSpace
 

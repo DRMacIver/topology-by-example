@@ -1,0 +1,18 @@
+problem_id: TBE-OP-9536
+resolution: proved
+date: '2026-12-15'
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code
+model: Claude Opus 5.5 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp9536.curated100Frontier9536
+notes: >-
+  Glue two copies of βℕ along the principal ultrafilters; the result is T₁ and maps onto βℕ with
+  fibres of at most two points. Its hyperspace of finite subsets with the upper Vietoris topology is
+  ultraconnected; it has no injective convergent sequence, by projection to βℕ; and it is not
+  coherent, since the empty set with the singletons of either copy is compact and saturated, but
+  their intersection is not compact. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+  GPT-6.3 Astra wrote an unreviewed natural-language resolution; Claude Opus 5.5 formalized it,
+  following Astra's witness. An earlier formalization attempt skipped the problem; this retry
+  succeeded. Separate Claude Opus 5.5 sessions reviewed the Lean.
+points: 10

@@ -177,3 +177,6 @@ wedge(connected-lexicographic-cube-kappa, arcless-hereditarily-decomposable-cont
 wedge(helly-space, long-circle)
 wedge(long-circle, uniform-cone(fort-two-to-c))
 wedge(uniform-cone(double-arrow), wedge(compact-supercontinuum-star, long-circle))
+sum(product(slalom-compactum, compact-franklin-rajagopalan), unit-interval)
+product(slalom-compactum, compact-franklin-rajagopalan)
+uniform-cone(product(slalom-compactum, compact-franklin-rajagopalan))

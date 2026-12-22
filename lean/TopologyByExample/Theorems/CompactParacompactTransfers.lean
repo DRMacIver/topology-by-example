@@ -5,17 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.ProductTransfers
-public import TopologyByExample.Operators.Wedge
-public import TopologyByExample.Theorems.Dowker
-public import TopologyByExample.Theorems.DowkerCompactProduct
-public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Theorems.PathlessConeTransfers
-public import TopologyByExample.Theorems.PerfectSecondCountableProduct
-public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.UniformConeTransfers
+import TopologyByExample.Theorems.SparseTwin003
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Compactness, paracompactness, and perfect normality operator transfers

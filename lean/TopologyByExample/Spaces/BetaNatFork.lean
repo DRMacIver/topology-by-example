@@ -5,11 +5,9 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Theorems.CompactHausdorffClasses
-public import TopologyByExample.Theorems.FullNormality
-public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Spaces.UpperVietorisFinite
+public import TopologyByExample.Theorems.DomainTheoryProperties
+public import TopologyByExample.Theorems.FullNormality
 
 /-!
 # A fully T₄ non-coherent space without nontrivial convergent sequences

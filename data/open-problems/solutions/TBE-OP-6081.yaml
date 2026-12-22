@@ -1,0 +1,19 @@
+problem_id: TBE-OP-6081
+resolution: equivalent
+equivalent_to: TBE-OP-6080
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.AbelianProfileComponents.op6081_iff_op6080"
+points: 60
+notes: >-
+  A swap supported near two orbit points cannot fix a third point of the same
+  orbit because the homeomorphism group is abelian. Hence an orbit meets at
+  most two components, so the components form a finite clopen partition.
+  Moving an infinite component off itself would force at most one point per
+  orbit in it. Restrict to an invariant nonmetrizable component with the
+  original separability status. Among these torsion examples countable dense
+  homogeneity is equivalent to nonseparability. Conversely adjoin two isolated
+  points and interchange them together with a fixed-point-free map.

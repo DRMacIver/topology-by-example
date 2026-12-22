@@ -7,6 +7,7 @@ module
 
 import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.DomainTheoryProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Countability of first-countable Noetherian d-spaces

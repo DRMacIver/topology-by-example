@@ -5,7 +5,7 @@ construction:
   args: [klein-bottle, real-projective-plane]
 lean:
   type: "TopologyByExample.CWKleinBottle × TopologyByExample.RealProjectivePlane"
-  module: TopologyByExample.Spaces.CWKleinProducts
+  module: TopologyByExample.Spaces.LeafBundle003
 forms:
   subject: the product of the Klein bottle and the real projective plane
 ---

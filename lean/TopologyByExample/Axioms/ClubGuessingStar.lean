@@ -5,7 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.RudinPart03
 public import TopologyByExample.Theorems.DiamondLadders
+public import TopologyByExample.Theorems.SparseTwin009
+public import TopologyByExample.Theorems.SparseTwin085
+public import TopologyByExample.Theorems.TinyBundle001
 
 /-!
 # Club guessing by cofinal intersections

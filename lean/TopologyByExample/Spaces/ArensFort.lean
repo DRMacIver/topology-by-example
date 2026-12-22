@@ -5,20 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Order.Filter.Curry
-public import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.DiscreteSubset
-public import Mathlib.Topology.Separation.Regular
-import Mathlib.Topology.Sequences
-import TopologyByExample.Theorems.Category
-import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
 import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeparationVariants
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 /-!
 # The Arens–Fort space

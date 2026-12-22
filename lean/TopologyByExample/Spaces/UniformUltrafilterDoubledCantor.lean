@@ -6,10 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
-public import Mathlib.Topology.Connected.LocallyConnected
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Compactness.SigmaCompact
-public import Mathlib.Topology.Baire.Lemmas
 
 /-!
 # Uniform ultrafilter doubled Cantor space

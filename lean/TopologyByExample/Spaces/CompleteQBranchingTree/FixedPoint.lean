@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.CompleteQBranchingTree.Basic
+public import TopologyByExample.Spaces.SparseTwin013
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

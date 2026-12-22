@@ -6,9 +6,8 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.ErdosProfile
-public import TopologyByExample.Spaces.ErdosProperties
+public import TopologyByExample.Spaces.SparseTwin006
 public import TopologyByExample.Theorems.TotallySeparatedInversion
-import Mathlib.Topology.Baire.LocallyCompactRegular
 
 /-!
 # Compact-open inversion on the two Erdős spaces

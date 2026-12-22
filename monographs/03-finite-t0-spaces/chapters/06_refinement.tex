@@ -1,0 +1,182 @@
+\subsection*{What an automorphism can do to a product}
+
+The two factors of $C_4\times C_4$ are interchangeable. This is the
+only extra source of symmetry once a connected finite space has been
+factored as far as possible. Call a non-singleton poset \emph{directly
+indecomposable} if every binary product decomposition has a singleton
+factor. Connectedness below means connectedness by finite zigzags of
+comparabilities, even for infinite orders.
+
+\begin{theorem}[Hashimoto's strict refinement theorem, {\cite[p.~13]{farley1996}}]
+\label{thm:strict-refinement}
+Given an order isomorphism $e:A\times B\to C\times D$ between
+nonempty connected orders, there are splittings
+\[
+ A=U\times V,\qquad B=W\times Z,\qquad
+ C=U\times W,\qquad D=V\times Z
+\]
+up to order isomorphism, in which $e$ interchanges the two middle
+coordinates.
+\end{theorem}
+\begin{proof}
+Write $g=e^{-1}$. In a rectangle with corners $(c,d),(c',d),(c,d'),(c',d')$
+where $c\le c'$ and $d\le d'$, the outer corners are the meet and join
+of the middle two. The same holds after applying $g$, and meets and
+joins that exist in a product are computed coordinatewise. Thus if the
+$A$-coordinate of $g$ is constant on one horizontal side, it is constant
+on the opposite side. For instance if the bottom side is constant, the
+top right coordinate is the join of two comparable elements, hence is
+the top left coordinate. Use the meet for the converse.
+
+Transport coordinate selection across $e$ by putting
+$m(x,y)=g((ex)_C,(ey)_D)$. We claim that $m(x,y)_A$ depends only on
+$x_A,y_A$. Indeed, for $x=(a,b)\le x'=(a,b')$, the point $m(x',x)$
+lies between $x$ and $x'$. Thus $g$ has constant $A$-coordinate on the
+horizontal side joining $ex$ to $((ex')_C,(ex)_D)$. Move this side along
+a zigzag in $D$ to the height $(ey)_D$. This proves invariance under a
+comparable change of $b$, hence under an arbitrary change by connectedness
+of $B$. Interchanging $C,D$ proves independence of $y_B$ as well.
+The symmetric argument handles the $B$-coordinate.
+
+The resulting monotone operation $s$ on $A$ satisfies
+$s(a,a)=a$ and $s(s(a,b),s(c,d))=s(a,d)$, inherited from $m$.
+Fix $o\in A$. Then $a\mapsto(s(a,o),s(o,a))$ identifies $A$ with
+the product of the two images, with monotone inverse $(u,v)\mapsto s(u,v)$.
+Split $B$ likewise. In these coordinates $m$ selects $U,W$ from the
+first input and $V,Z$ from the second. Fixing the second input of $m$
+therefore identifies $C$ with $U\times W$, and fixing the first identifies
+$D$ with $V\times Z$. These identifications give the stated formula for $e$.
+\end{proof}
+
+\begin{corollary}\label{cor:product-aut}
+Every nonempty connected finite poset $X$ is a product
+$\prod_D D^{k_D}$ of pairwise nonisomorphic connected directly
+indecomposable types $D$, with uniquely determined multiplicities. Then
+\[
+ \Aut(X)\cong\prod_{k_D>0}\bigl(\Aut(D)^{k_D}\rtimes S_{k_D}\bigr).
+\]
+Here $S_k$ permutes the $k$ copies. In particular connected $P,Q$
+with no common nontrivial direct factor satisfy
+$\Aut(P\times Q)\cong\Aut(P)\times\Aut(Q)$.
+\end{corollary}
+\begin{proof}
+Split nontrivial products recursively, decreasing cardinality. The
+singleton is the empty product. Compare two resulting lists by refining
+the first factor of one against each factor of the other in turn.
+By \cref{thm:strict-refinement} one of $U,V$ in its splitting $U\times V$
+must be a singleton at each step. It eventually matches one indecomposable factor on the
+other list, and the given map splits off an isomorphism of the matched
+pair. Induct on the remaining list. Conversely all permutations of equal
+factors and independent factor automorphisms act, with the stated
+composition law.
+\end{proof}
+
+Thus rigidity requires rigid factors without repetitions. Abelianness
+requires abelian factor groups, and only rigid factors may repeat, at
+most twice. Indeed a transposition fails to commute with a nonidentity
+automorphism in just one copy, and $S_3$ is nonabelian. In contrast,
+$\HFPP$ holds exactly when it holds on every factor. Along a permutation
+cycle the fixed-point equations reduce to finding a fixed point of the
+composite around that cycle, after which all its other coordinates are
+determined. A fixed-point-free involution exists exactly when some
+factor admits one, since a two-cycle of an involution always admits a
+fixed tuple. For disconnected spaces first group the connected components
+by isomorphism type and apply the disjoint-union rule to them.
+
+\begin{remark}[Cancellation]
+If $P\times R\cong Q\times R$ for finite orders with $R$ nonempty,
+then $P\cong Q$ (compare \cite[p.~376]{farley2001}). On any finite
+set of variables prescribe a list of comparisons $x_i\le x_j$.
+The number of assignments in a product multiplies and the count in
+$R$ is positive by constant assignments, so $P,Q$ give equal counts.
+This remains true with any list of forbidden comparisons by
+inclusion-exclusion. Prescribing and forbidding exactly the comparisons
+of $P$ therefore gives an order embedding of $P$ in $Q$, since the
+identity works in $P$. The cardinalities agree, so this is an isomorphism.
+\end{remark}
+
+For $F=C_4$ or $\Sigma C_4$ the two minima have identical strict
+upper sets. In a product of two nontrivial connected orders both
+coordinates of a minimal pair can be increased separately. A second
+minimum below both increases would lie below their meet, the original
+minimum, which is impossible. Thus $F$ is directly indecomposable.
+A rigid $P$ cannot have $F$ as a factor. Consequently for connected
+rigid $P$ every automorphism of $F\times P$ has the form
+$\alpha\times\mathrm{id}_P$, even without semiregularity. By comparison
+the $16$-point torus $C_4\times C_4$ has $4^2\cdot2=32$ automorphisms
+and their group is nonabelian.
+
+\subsection*{Marking just one fibre}
+
+\begin{theorem}\label{thm:sparse-product}
+Let $F$ be as above, $f=|F|$, and let $P$ be nonempty and semiregular
+with $n$ points and $m$ maxima. Add an upper leaf over each point of
+\[
+ (F\setminus\max F)\times\max P .
+\]
+The result is semiregular, has $fn+(f-2)m$ points and $fm$ maxima,
+and admits a fixed-point-free involution. If $P$ is connected and rigid
+with $n>1$, fix a nonmaximal $p_0\in P$ and add one more upper leaf
+over one member of each two-point level of $F\times\{p_0\}$.
+The result is rigid and semiregular with
+\[
+ fn+(f-2)m+f/2\quad\text{points and}\quad fm+f/2\quad\text{maxima}.
+\]
+Both constructions retract by beat deletions to $F\times P$ and
+preserve its condition $\dim\le1$. For nonnormal $P$ the marked
+construction therefore gives the same profile as
+\cref{thm:op-product}(4c).
+\end{theorem}
+\begin{proof}
+Each leaf has a greatest strict predecessor. The old maxima still have
+at least two lower covers, so the leaves are precisely the down-beat
+maxima. Their anchors are distinct and nonmaximal, giving the counts.
+For semiregularity it suffices to separate $x\not\le y$ by a maximal
+element above $y$ and not above $x$. For old points $x=(a,p),y=(b,q)$
+with $p\not\le q$ take a maximum of $P$ separating them and any maximum
+of $F$ above $b$. If $a\not\le b$ and $b$ is maximal, use $(b,r)$
+for any maximal $r\ge q$. Otherwise, when $a\not\le b$ and $b$ is
+nonmaximal, use the leaf over $(b,r)$. If $y$ is a leaf, use $y$
+itself. If only $x$ is a leaf, take an old maximum above $y$.
+
+The first set of anchors is invariant under coordinatewise automorphisms,
+so the simultaneous level swap extends freely and noncommuting
+automorphisms of $P$ still lift. Every automorphism restricts to the
+old product, faithfully because the anchors distinguish the leaves.
+For connected rigid $P$ the corollary makes this restriction uniform on
+all fibres. One can also see uniformity directly from
+\cref{thm:op-product}(4a): for $p\le q$ the two images of $(a,p),(a,q)$
+have comparable first coordinates in a single antichain level, hence
+the same first coordinate. Propagate along zigzags. The marks at $p_0$
+now prevent every level swap.
+
+The set of minima below a leaf is exactly the set below its anchor,
+so the bound of two minima per point is unchanged. In the nonnormal
+case some $p$ has at least two minima below it, giving at least four
+below $(t,p)$ for $t$ maximal in $F$. This is where nonnormality matters.
+If $P$ is connected and normal, it has a least element, so the
+sparse construction keeps $\dim\le1$. The lower leaves in (4c) instead
+supply additional minima below old maxima.
+
+For nonnormal $P$ both rigid constructions are connected and have
+dimension greater than one. Both have multiple minima and multiple
+maxima, so neither is normal, extremally disconnected, hyperconnected
+or ultraconnected. Each contains two disjoint comparable pairs, so no
+single point can meet every such pair. This excludes a dispersion point
+and hence biconnectedness by \cref{thm:obs-conn-bic-dp}.
+Both are semiregular and rigid
+with more than one point, hence have abelian automorphism group and
+$\HFPP$ but fail homogeneity. Both fail $\FPP$ by retraction onto
+$F\times P$. The homotopy, homology and Euler properties agree by the
+beat retractions. These facts give the same profile.
+\end{proof}
+
+The catalogue uses the sparse recipes for connected nonnormal
+semiregular inputs, with a rigid input for the marked version.
+For $\Sigma C_4$ it also selects non-aspherical inputs. These
+restrictions on the recipes are stronger than the hypotheses needed
+to count leaves. For example, in \cref{app:combinations} the $8$-point input with
+$4$ maxima in row~1464 gives row~1705 on $32+8+2=42$ points
+instead of $88$. For row~1853 the $54$-point input in row~1867 has
+$22$ maxima. With $F=\Sigma C_4$ the cost is $324+88+3=415$
+instead of $928$.

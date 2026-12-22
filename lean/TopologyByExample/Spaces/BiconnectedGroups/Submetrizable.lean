@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.BiconnectedGroups.Example
 public import TopologyByExample.Theorems.Submetrizable
+import Mathlib.Tactic.TypeStar
 
 /-!
 # A coarser metrizable topology on the biconnected group

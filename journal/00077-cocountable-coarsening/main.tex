@@ -1,0 +1,474 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Cmark}[2]{\mathcal{C}_{#1}(#2)}
+\newcommand{\Glob}[1]{\mathcal{G}(#1)}
+\newcommand{\RP}{\mathbb{R}\mathrm{P}^2}
+\newcommand{\sing}{\operatorname{Sing}}
+
+\title[Cocountable Coarsenings and Singular Invariants]{Cocountable Coarsenings: Covering Dimension, Singular Invariants, and $k_2$-Hausdorff Separation}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6, GPT-6.3 Astra, and Claude Opus 5.5}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+For a topological space $X$ and a marked point $p \in X$, the pointed cocountable coarsening $\Cmark{p}{X}$ retains all open sets not containing $p$ together with those open neighbourhoods of $p$ that have countable complement, while the global cocountable coarsening $\Glob{X}$ retains only the empty set and the open sets with countable complement. We prove that if $X$ is regular and $T_1$, then $\dim \Cmark{p}{X} \le 1$, whereas if $X$ is sequential with unique sequential limits, both coarsenings preserve all convergent sequences, all continuous maps from sequential domains, the singular simplicial set, all homotopy groups, and all singular homology groups. More generally, we establish a continuity criterion via preimages of countable closed sets that lifts maps from compactly generated domains whenever every closed countably compact subset of the target is compact, and therefore preserves the $k_2$-Hausdorff property. This criterion answers the first part of Lattenero's Open Problem~7.1 by showing that the extended real line with reentry is $k_2$-Hausdorff, while the uniform-height cone over $[0,\omega_1]$ with doubled endpoint answers the second part by providing a compact, contractible, path-connected space with unique sequential limits that is not $k_2$-Hausdorff. We also classify continuous maps between pointed coarsenings, deducing that coarsened spheres $S^d$ ($d \ge 2$) drop to covering dimension at most one and acquire the fixed-point property while retaining their top homology and non-asphericity, and that coarsening $\RP$ preserves its order-two torsion in $\pi_1$ and $H_1$. Finally, we characterize joint continuity of families $T \times \Glob{X} \to \Glob{Y}$ and apply it to show that the global cocountable coarsening of the Hilbert cube is contractible, locally path connected, $k_2$-Hausdorff, and contains no arc.
+\end{abstract}
+\JournalMasthead{TBE-J-00077}{2.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6, GPT-6.3 Astra, and Claude Opus 5.5. Directed by David R.\ MacIver, with contributions directed by Deklan Webster (cone construction) and Evgenii Pavlov (global Hilbert cube contraction). Settles \TbeOp{9391}, \TbeOpNum{11223}, \TbeOpNum{11224}, \TbeOpNum{11225}, and \TbeOpNum{11226}. Original proof contributors had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00077/}. CC BY 4.0.}
+
+\section{Introduction}
+
+Let $X$ be a topological space and let $p \in X$. Define two coarser topologies on the underlying set of $X$ as follows:
+\begin{itemize}
+  \item the \emph{pointed cocountable coarsening} $\Cmark{p}{X}$ retains every open subset of $X$ not containing $p$, and retains an open neighbourhood $U$ of $p$ if and only if $X \setminus U$ is countable;
+  \item the \emph{global cocountable coarsening} $\Glob{X}$ retains only $\emptyset$ and those open subsets of $X$ whose complement is countable.
+\end{itemize}
+Both families are closed under arbitrary unions (if a union contains $p$, or is nonempty, then at least one member does, and its complement already bounds the complement of the union) and under finite intersections (the complement of a finite intersection is a finite union of complements), so both $\Cmark{p}{X}$ and $\Glob{X}$ are well-defined topologies coarser than $X$.
+
+When $X$ is an uncountable discrete space, $\Cmark{p}{X}$ and $\Glob{X}$ recover the Fortissimo topology and the countable complement topology, respectively~\cite[Examples~25 and~20]{SS}; for a different cocountable modification tailored to sequential limits, see Hart~\cite{Hart}. In this paper we apply both coarsenings to spaces rich in convergent sequences---such as compact manifolds and the Hilbert cube---and determine precisely which topological and algebraic invariants survive while covering dimension, separation, and self-maps change dramatically.
+
+Recall that a space is \emph{sequential} if every subset containing all limits of convergent sequences of its points is closed, and has \emph{unique sequential limits} (or is \emph{US}) if no sequence converges to two distinct points. Every metric space is sequential (via balls of radius $1/n$), and every Hausdorff space has unique sequential limits. Our first main result summarizes the invariance properties of both coarsenings alongside the dimension drop of $\Cmark{p}{X}$.
+
+\begin{theorem}\label{thm:overview}
+Let $X$ be a sequential space with unique sequential limits, and let $p \in X$. In both $\Cmark{p}{X}$ and $\Glob{X}$, the following hold:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item The convergent sequences and their limits, all continuous maps from sequential domains, all singular simplices, and all homotopies of based cubes relative to their boundaries coincide with those of $X$.
+  \item For every basepoint $x \in X$ and every $n \ge 1$, the homotopy groups $\pi_n(-, x)$ are isomorphic to $\pi_n(X, x)$; for every commutative unital ring $R$ and every $n \ge 0$, the singular homology groups $H_n(-; R)$ are isomorphic to $H_n(X; R)$.
+  \item Every subset compact in the coarsening is closed in $X$. If $X$ is compact, then the compact subsets of the coarsening coincide with those of $X$.
+\end{enumerate}
+Independently of the sequential hypotheses, if $X$ is regular and $T_1$, then $\dim \Cmark{p}{X} \le 1$.
+\end{theorem}
+
+The algebraic-topological invariance in \cref{thm:overview} stems from the fact that both coarsenings preserve all countable closed sets, whereas the dimension estimate (using the finite open cover definition of covering dimension made explicit in \cref{sec:dimension}) exploits the fact that any open cover member containing $p$ leaves only a countable remainder.
+
+In \cref{sec:countable-closed,sec:lifting} we develop a general continuity criterion based on preimages of countable closed sets and upgrade it to compactly generated domains, showing that coarsenings preserving countable closed sets also preserve the $k_2$-Hausdorff separation property whenever closed countably compact sets in the original space are compact. In \cref{sec:lattenero} we apply this criterion and a uniform-height cone construction to answer both parts of Lattenero's Open Problem~7.1~\cite{Lattenero} affirmatively, settling also \TbeOp{9391}~(new). After recording the singular-simplicial and homotopy transfers in \cref{sec:singular} and proving the covering-dimension bound in \cref{sec:dimension}, we classify all continuous maps between pointed coarsenings in \cref{sec:maps} and obtain a sharp fixed-point characterization. In \cref{sec:examples} we apply these results to spheres $S^d$ ($d \ge 2$) and the real projective plane $\RP$, producing compact $k_2$-Hausdorff spaces of covering dimension at most one with nontrivial higher homotopy, top homology, and order-two torsion---demonstrating that neither uniqueness of sequential limits nor the $k_2$-Hausdorff condition can replace weak Hausdorffness in~\cite{Tests}. Finally, in \cref{sec:global,sec:cube} we establish an exact criterion for joint continuity of families $T \times \Glob{X} \to \Glob{Y}$ and apply it to construct a contraction of the globally coarsened Hilbert cube $\Glob{Q}$, showing that $\Glob{Q}$ is contractible, locally path connected, $k_2$-Hausdorff, and free of arcs, which resolves \TbeOp{11223}, \TbeOpNum{11224}, \TbeOpNum{11225}, and \TbeOpNum{11226}~(new).
+
+\section{Sequential continuity and countable closed sets}\label{sec:countable-closed}
+
+A map $f \colon Y \to X$ is \emph{sequentially continuous} if $u_n \to u$ in $Y$ implies $f(u_n) \to f(u)$ in $X$. On a sequential domain $Y$, every sequentially continuous map is continuous, because the preimage of any closed set contains all its sequential limits. For background on sequential spaces and coreflections see Franklin~\cite{Franklin}, Baron~\cite{Baron}, and Engelking~\cite[\S 1.6]{Engelking}; on spaces in which compact-like subsets are closed, see Hong~\cite{Hong}.
+
+\begin{lemma}\label{lem:seqcompact}
+Every countable compact space is sequentially compact. Moreover, in a sequential space with unique sequential limits, every sequentially compact subset is closed.
+\end{lemma}
+
+\begin{proof}
+Let $K$ be a countable compact space, and suppose towards a contradiction that a sequence $(x_k)_{k \ge 0}$ in $K$ has no convergent subsequence. Enumerate $K = \{a_0, a_1, \dots\}$, repeating points if $K$ is finite. We construct by recursion a nested sequence of infinite index sets $\N = I_0 \supseteq I_1 \supseteq \cdots$ and open neighbourhoods $U_n$ of $a_n$ in $K$ as follows. Given an infinite set $I_n \subseteq \N$, the subsequence $(x_k)_{k \in I_n}$ cannot converge to $a_n$, so there exists an open neighbourhood $U_n$ of $a_n$ such that $I_{n+1} = \{k \in I_n : x_k \notin U_n\}$ is infinite. Then $\{U_n : n \in \N\}$ is an open cover of $K$, yet for every $m \ge 0$ any $k \in I_{m+1}$ satisfies $x_k \notin \bigcup_{n=0}^{m} U_n$, contradicting compactness of $K$.
+
+For the second assertion, let $S$ be a sequentially compact subset of a sequential space $X$ with unique sequential limits, and let $(y_n)$ be a sequence in $S$ converging to $y \in X$. By sequential compactness of $S$, a subsequence $(y_{n_k})$ converges to some $z \in S$. Since $y_{n_k} \to y$ as well, uniqueness of sequential limits gives $y = z \in S$. Because $X$ is sequential, $S$ is closed.
+\end{proof}
+
+\begin{theorem}\label{thm:test}
+Let $X$ be a sequential space with unique sequential limits, and let $Y$ be any topological space. Suppose $f \colon Y \to X$ satisfies
+\begin{equation}\label{eq:countable}
+  f^{-1}(D) \text{ is closed in } Y \quad \text{for every countable closed set } D \subseteq X.
+\end{equation}
+Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $f$ is sequentially continuous; in particular, if $Y$ is sequential, then $f$ is continuous if and only if \eqref{eq:countable} holds.
+  \item For every compact subset $K \subseteq Y$, the image $f(K)$ is closed and countably compact in $X$.
+  \item If $K \subseteq Y$ is compact and $f(K)$ is countable, then $f(K)$ is compact in $X$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Observe first that $X$ is $T_1$: a constant sequence $(x)$ converges to any point in $\cl{\{x\}}$, so unique sequential limits force every singleton (and hence every finite subset) to be sequentially closed, and therefore closed.
+
+\emph{(i)} Suppose towards a contradiction that $u_n \to u$ in $Y$ while $(f(u_n))$ fails to converge to $f(u)$ in $X$. Then there is a closed set $F \subseteq X$ with $f(u) \notin F$ containing infinitely many terms $f(u_n)$. Passing to a subsequence, we may assume $f(u_n) \in F$ for all $n$. Let $B = \{f(u_n) : n \in \N\} \subseteq F$. Note that $B$ is countable; if $B$ were closed in $X$, then \eqref{eq:countable} would imply that $f^{-1}(B)$ is closed in $Y$, and since $u_n \in f^{-1}(B)$ for all $n$ we would obtain $u \in f^{-1}(B)$, contradicting $f(u) \notin F$.
+
+Since $B$ is not closed and $X$ is sequential, there exists a sequence $(w_k)$ in $B$ converging to a point $z \in X \setminus B$; necessarily $z \in F$ as $F$ is closed. The set
+\[
+  D \;=\; \{z\} \cup \{w_k : k \in \N\} \;\subseteq\; F
+\]
+is countable and compact (any open neighbourhood of $z$ contains all but finitely many $w_k$), hence closed in $X$ by \cref{lem:seqcompact}. By \eqref{eq:countable}, $f^{-1}(D)$ is closed in $Y$ and does not contain $u$ (as $f(u) \notin F \supseteq D$). Since $u_n \to u$, there exists $N$ such that $f(u_n) \notin D$ for all $n \ge N$. Consequently every $w_k$ belongs to the finite set $\{f(u_0), \dots, f(u_{N-1})\}$, which is closed because $X$ is $T_1$; hence its limit $z$ also belongs to $\{f(u_0), \dots, f(u_{N-1})\} \subseteq B$, contradicting $z \notin B$. Thus $f$ is sequentially continuous. When $Y$ is sequential, sequential continuity is equivalent to continuity, and continuity trivially implies \eqref{eq:countable}.
+
+\emph{(ii) and (iii)} Fix a compact subset $K \subseteq Y$. For any countable closed subset $D \subseteq X$, the restriction $f \upharpoonright f^{-1}(D) \colon f^{-1}(D) \to D$ is continuous: for any closed $F \subseteq X$, the set $D \cap F$ is countable and closed in $X$, so its preimage $f^{-1}(D) \cap f^{-1}(F)$ is closed in $f^{-1}(D)$ by \eqref{eq:countable}. Since $K \cap f^{-1}(D)$ is closed in $K$ and hence compact, its image
+\[
+  f(K) \cap D \;=\; f\bigl(K \cap f^{-1}(D)\bigr)
+\]
+is compact in $D$ and therefore in $X$. Because $f(K) \cap D$ is also countable, \cref{lem:seqcompact} shows that $f(K) \cap D$ is closed in $X$.
+
+Now let $(y_n)$ be a sequence in $f(K)$ converging to $x \in X$. Taking $D = \{x\} \cup \{y_n : n \in \N\}$, which is countable and compact hence closed by \cref{lem:seqcompact}, we deduce that $f(K) \cap D$ is closed in $X$ and contains every $y_n$, so $x \in f(K) \cap D \subseteq f(K)$. Since $X$ is sequential, $f(K)$ is closed in $X$. If $f(K)$ is countable, taking $D = f(K)$ immediately shows that $f(K)$ is compact, proving (iii).
+
+It remains to verify that $f(K)$ is countably compact, meaning that every countable open cover of $f(K)$ has a finite subcover. Suppose towards a contradiction that $(U_n)_{n \ge 0}$ is a countable open cover of $f(K)$ with no finite subcover. For each $n \ge 0$, choose $x_n \in f(K) \setminus \bigcup_{k \le n} U_k$, and put $D = \{x_n : n \ge 0\}$. Each $U_m$ meets $D$ in at most the finite set $\{x_0, \dots, x_{m-1}\}$, so $D$ must be infinite (otherwise a finite subfamily of $(U_n)$ would cover $D$ and hence some $x_n$ would lie in $\bigcup_{k \le n} U_k$, contradiction). Moreover, since $X$ is $T_1$, for any $y \in f(K)$ choosing $U_m \ni y$ and deleting $(U_m \cap D) \setminus \{y\}$ produces an open neighbourhood of $y$ meeting $D$ in at most $\{y\}$. Thus $D$ has no accumulation point in $f(K)$, and since $f(K)$ is closed in $X$, $D$ is closed and discrete in $X$. Applying the paragraph above to this countable closed set $D$ forces $f(K) \cap D = D$ to be compact, contradicting that $D$ is infinite and discrete.
+\end{proof}
+
+\begin{corollary}\label{cor:coarser}
+Let $X$ be a sequential space with unique sequential limits, and let $Y$ be the underlying set of $X$ equipped with any coarser topology in which every countable closed subset of $X$ remains closed. Then $X$ and $Y$ have the same convergent sequences and limits; every compact subset of $Y$ is closed and countably compact in $X$; and $X$ and $Y$ have the same countable compact subsets, even when $X$ is not compact.
+\end{corollary}
+
+\begin{proof}
+The forward identity $X \to Y$ is continuous, and the reverse identity $Y \to X$ satisfies \eqref{eq:countable}, so \cref{thm:test} implies that both topologies share the same convergent sequences and limits, and that every compact subset of $Y$ is closed and countably compact in $X$. Moreover, on any countable closed subset $D \subseteq X$, the subspace topologies of $X$ and $Y$ agree because every relatively closed subset of $D$ in $X$ is countable and closed in $X$, hence closed in $Y$. If $K \subseteq Y$ is countable and compact, then $K$ is compact in $X$ by \cref{thm:test}(iii); conversely, compactness in $X$ passes to the coarser topology $Y$.
+\end{proof}
+
+Both coarsenings $\Cmark{p}{X}$ and $\Glob{X}$ retain every countable closed subset of $X$: if $D \subseteq X$ is countable and closed, then $X \setminus D$ is open in $X$ with countable complement, hence open in both $\Cmark{p}{X}$ and $\Glob{X}$. When $X$ is compact, every closed subset of $X$ is compact and remains compact in any coarser topology, so \cref{cor:coarser} proves \cref{thm:overview}(iii).
+
+\section{Lifting continuous maps from compact Hausdorff spaces}\label{sec:lifting}
+
+When the image of a map satisfying \eqref{eq:countable} is known to be compact, we can upgrade sequential continuity to full continuity on arbitrary compact regular domains---even when those domains are far from sequential. Recall that a space is \emph{regular} if every neighbourhood of a point contains a closed neighbourhood of that point.
+
+\begin{lemma}\label{lem:compactdomain}
+Under the hypotheses of \cref{thm:test}, if $Y$ is compact and regular and $f(Y)$ is compact in $X$, then $f \colon Y \to X$ is continuous.
+\end{lemma}
+
+\begin{proof}
+Fix $y \in Y$ and an open neighbourhood $U \subseteq X$ of $f(y)$. For each $z \in f(Y) \setminus U$, the singleton $\{z\}$ is countable and closed in $X$ (as $X$ is $T_1$), so $f^{-1}(z)$ is closed in $Y$ by \eqref{eq:countable} and does not contain $y$. By regularity of $Y$, choose a closed neighbourhood $S_z$ of $y$ in $Y$ disjoint from $f^{-1}(z)$. Each $S_z$ is compact, so $f(S_z)$ is closed in $X$ by \cref{thm:test}(ii) and misses $z$. The sets $X \setminus f(S_z)$ therefore form an open cover of the closed (hence compact) subset $f(Y) \setminus U$ of $f(Y)$. Choosing a finite subcover $X \setminus f(S_{z_1}), \dots, X \setminus f(S_{z_m})$, the intersection $S = \bigcap_{k=1}^{m} S_{z_k}$ is a neighbourhood of $y$ in $Y$ satisfying $f(S) \subseteq U$.
+\end{proof}
+
+A space $Y$ is \emph{compactly generated} if a map $f \colon Y \to X$ into any space $X$ is continuous whenever $f \circ g$ is continuous for every continuous map $g \colon K \to Y$ from a compact Hausdorff space $K$ (this includes all compact Hausdorff spaces via $g = \mathrm{id}_Y$).
+
+\begin{theorem}\label{thm:compacttests}
+Suppose $X$ is a sequential space with unique sequential limits in which every closed countably compact subset is compact. If $Y$ is compactly generated and $f \colon Y \to X$ satisfies \eqref{eq:countable}, then $f$ is continuous. In particular, every coarsening of $X$ retaining all countable closed sets has the same compact subsets as $X$ and the same continuous maps from every compactly generated domain.
+\end{theorem}
+
+\begin{proof}
+Let $g \colon K \to Y$ be continuous from a compact Hausdorff space $K$. Then $f \circ g \colon K \to X$ satisfies \eqref{eq:countable}, so $(f \circ g)(K)$ is closed and countably compact in $X$ by \cref{thm:test}(ii), hence compact by hypothesis. Since $K$ is compact Hausdorff (in particular compact and regular), \cref{lem:compactdomain} shows that $f \circ g$ is continuous. Because $Y$ is compactly generated, $f$ is continuous. Applying this to the reverse identity $Y' \to X$ for any coarsening $Y'$ retaining all countable closed sets yields equality of continuous maps from compactly generated domains, while \cref{cor:coarser} together with the compactness hypothesis identifies the compact subsets.
+\end{proof}
+
+Note that the hypothesis that every closed countably compact subset of $X$ is compact holds whenever $X$ is Lindelöf (closed subsets inherit the Lindelöf property, and a Lindelöf countably compact space is compact) and whenever $X$ is metrizable (in a metric space, countable compactness implies sequential compactness by first countability, which is equivalent to compactness).
+
+We now connect \cref{thm:compacttests} to weaker separation axioms between Hausdorffness and uniqueness of sequential limits; see Clontz~\cite{Clontz} and Clontz--Williams~\cite{CW} for background. A space $X$ is \emph{$k_2$-Hausdorff} if for every compact Hausdorff space $K$ and every pair of continuous maps $f, g \colon K \to X$, the coincidence set $\{x \in K : f(x) = g(x)\}$ is closed in $K$. Equivalently, for every compact Hausdorff space $K$ and continuous map $f \colon K \to X$, the kernel $\{(x, y) \in K^2 : f(x) = f(y)\}$ is closed in $K^2$: indeed, the kernel is the coincidence set of $f \circ \pi_1$ and $f \circ \pi_2$ on $K^2$, and conversely the coincidence set of $f, g \colon K \to X$ is the preimage of the kernel of $f \sqcup g \colon K \sqcup K \to X$ under $x \mapsto (\iota_1(x), \iota_2(x))$, where $\iota_1, \iota_2 \colon K \to K \sqcup K$ denote the two canonical summand inclusions. Recall also that $X$ is \emph{KC} if every compact subset of $X$ is closed, and \emph{weak Hausdorff} if the image of every continuous map from a compact Hausdorff space into $X$ is closed. Every Hausdorff space is KC, every KC space is weak Hausdorff, and every weak Hausdorff space is $k_2$-Hausdorff: if $X$ is weak Hausdorff and $f, g \colon K \to X$ are continuous from a compact Hausdorff space $K$, then the continuous map $h = f \sqcup g \colon K \sqcup K \to X$ sends every closed (hence compact Hausdorff) subset of $K \sqcup K$ to a closed subset of $X$, so $h(K \sqcup K)$ is compact Hausdorff (as a quotient of $K \sqcup K$ by a closed relation, or directly because disjoint closed subsets of $h(K \sqcup K)$ have disjoint preimages in the normal space $K \sqcup K$, giving disjoint open neighbourhoods whose images under the closed map $h$ separate them); since the diagonal of the Hausdorff space $h(K \sqcup K)$ is closed, $\{x \in K : f(x) = g(x)\}$ is closed in $K$. Finally, every $k_2$-Hausdorff space has unique sequential limits: if a sequence $(x_n)$ converges to both $a$ and $b$, the two continuous maps on the compact convergent sequence $\{0\} \cup \{1/n : n \ge 1\}$ sending $1/n \mapsto x_n$ and $0 \mapsto a$ or $0 \mapsto b$ agree on $\{1/n : n \ge 1\}$, so their closed coincidence set must also contain $0$, forcing $a = b$.
+
+\begin{corollary}\label{cor:diagonal}
+Let $X$ be a sequential $k_2$-Hausdorff space in which every closed countably compact subset is compact. Then every coarsening of $X$ retaining all countable closed sets is $k_2$-Hausdorff.
+\end{corollary}
+
+\begin{proof}
+Let $Y$ be such a coarsening, and let $f, g \colon K \to Y$ be continuous maps from a compact Hausdorff space $K$. Since $X$ is $k_2$-Hausdorff it has unique sequential limits, so \cref{thm:compacttests} implies that $f$ and $g$ are continuous into $X$, where their coincidence set is closed.
+\end{proof}
+
+\section{Resolution of Lattenero's questions on \texorpdfstring{$k_2$}{k2}-Hausdorff spaces}\label{sec:lattenero}
+
+In~\cite[Open Problem~7.1]{Lattenero}, Damián Rafael Lattenero asked two questions:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Is the extended real line with reentry $k_2$-Hausdorff?
+  \item Does there exist a compact, path-connected space with unique sequential limits that fails to be $k_2$-Hausdorff?
+\end{enumerate}
+We answer both questions affirmatively.
+
+\subsection{The extended real line with reentry}
+
+Let $Z$ be a topological space and $A \subseteq Z$ a nonempty closed subset. Let $q \colon Z \to Z/A$ be the ordinary quotient collapsing $A$ to a single point $*$. The \emph{density modification} of $Z/A$~\cite[Definition~5.1]{Lattenero} is the coarser topology on $Z/A$ that retains every open set missing $*$, and retains an open neighbourhood $U$ of $*$ in $Z/A$ if and only if $q^{-1}(U)$ is dense in $Z$. Since the intersection of two dense open sets is dense, this defines a topology. Taking $Z = [-\infty, +\infty]$ with its order topology and $A = \{-\infty, 0, +\infty\}$ yields the \emph{extended real line with reentry}~\cite[Definition~2.1]{Lattenero}.
+
+\begin{theorem}\label{thm:reentry}
+Let $Z$ be a compact Hausdorff, sequential space without isolated points, and let $A \subseteq Z$ be a nonempty closed subset. Then the density modification of $Z/A$ is $k_2$-Hausdorff. In particular, the extended real line with reentry is $k_2$-Hausdorff.
+\end{theorem}
+
+\begin{proof}
+Consider first the ordinary quotient $Z/A$. The map $q \colon Z \to Z/A$ is closed, since for any closed $C \subseteq Z$ its saturation $q^{-1}(q(C))$ is either $C$ (if $C \cap A = \emptyset$) or $C \cup A$ (if $C \cap A \neq \emptyset$), both closed in $Z$. Hence $Z/A$ is compact, and distinct fibres of $q$ are disjoint closed sets in the normal space $Z$, so they admit disjoint open neighbourhoods $V_1, V_2$ in $Z$; the sets $(Z/A) \setminus q(Z \setminus V_i)$ ($i = 1, 2$) are then disjoint open neighbourhoods in $Z/A$, showing that $Z/A$ is Hausdorff. Moreover, $Z/A$ is sequential: if $S \subseteq Z/A$ is sequentially closed, then $q^{-1}(S)$ is sequentially closed in $Z$ by continuity of $q$, hence closed in $Z$, so $S$ is closed in $Z/A$.
+
+Now let $D \subseteq Z/A$ be countable and closed. If $* \in D$, then $(Z/A) \setminus D$ misses $*$ and therefore remains open in the density modification. If $* \notin D$, then $q$ is injective on $q^{-1}(D)$, so $q^{-1}(D)$ is a countable subset of $Z$. Since $Z$ is Hausdorff without isolated points, every singleton in $Z$ is closed with empty interior; by the Baire category theorem for the compact Hausdorff space $Z$, the countable union $q^{-1}(D)$ has empty interior in $Z$. Hence $q^{-1}((Z/A) \setminus D) = Z \setminus q^{-1}(D)$ is dense in $Z$, so $(Z/A) \setminus D$ remains open in the density modification. Thus the density modification retains every countable closed subset of the compact Hausdorff sequential space $Z/A$, and \cref{cor:diagonal} shows that it is $k_2$-Hausdorff. The extended real line $[-\infty, +\infty]$ is compact, metrizable (hence Hausdorff and sequential), and has no isolated points, so its density modification over $\{-\infty, 0, +\infty\}$ is $k_2$-Hausdorff.
+\end{proof}
+
+\begin{remark}
+For the extended real line with reentry, Lattenero established the closed-kernel property for first-countable compact Hausdorff domains and noted a referee's suggestion that it might hold in full generality~\cite[Theorem~5.5 and Remark~5.6]{Lattenero}. \Cref{thm:reentry} confirms this unrestricted statement by shifting the countability condition from the domain to the target via \cref{thm:compacttests}, so that the compact Hausdorff domain is required only to supply closed neighbourhoods.
+\end{remark}
+
+\subsection{The uniform-height cone over a doubled endpoint}
+
+For any topological space $B$, the \emph{uniform-height cone} $C_u(B)$ is the disjoint union $(B \times (0, 1]) \sqcup \{v\}$, topologized so that $B \times (0, 1]$ is an open subspace with the product topology and a neighbourhood basis at the apex $v$ consists of the sets $\{v\} \cup (B \times (0, \varepsilon))$ for $\varepsilon > 0$. Define the \emph{height function} $h \colon C_u(B) \to [0, 1]$ by $h(v) = 0$ and $h(b, t) = t$; clearly $h$ is continuous.
+
+\begin{proposition}\label{prop:conetest}
+For any topological space $B$, the uniform-height cone $C_u(B)$ is $k_2$-Hausdorff if and only if $B$ is $k_2$-Hausdorff.
+\end{proposition}
+
+\begin{proof}
+Observe first that the $k_2$-Hausdorff property pulls back along any continuous injection $\iota \colon X \to Y$: if $f, g \colon K \to X$ are continuous from a compact Hausdorff space $K$, then $\{x \in K : f(x) = g(x)\} = \{x \in K : \iota(f(x)) = \iota(g(x))\}$ is closed. Applying this to the continuous injection $b \mapsto (b, 1)$ from $B$ into $C_u(B)$ proves the forward implication.
+
+For the converse, we prove a general criterion: if $X$ admits a continuous map $h \colon X \to Z$ into a Hausdorff space $Z$ and an open $k_2$-Hausdorff subspace $U \subseteq X$ containing every nonsingleton fibre of $h$, then $X$ is $k_2$-Hausdorff. Indeed, let $f, g \colon K \to X$ be continuous from a compact Hausdorff space $K$, and let $x \in K$ lie in the closure of $E = \{y \in K : f(y) = g(y)\}$. Because $Z$ is Hausdorff, $h \circ f$ and $h \circ g$ agree on $\cl{E}$, so $h(f(x)) = h(g(x))$. Suppose towards a contradiction that $f(x) \neq g(x)$. Then both $f(x)$ and $g(x)$ lie in a nonsingleton fibre of $h$, hence in the open set $U$. By regularity of $K$, choose a closed neighbourhood $W$ of $x$ in $K$ such that $f(W) \subseteq U$ and $g(W) \subseteq U$. Since $W$ is compact Hausdorff and $U$ is $k_2$-Hausdorff, $E \cap W$ is closed in $W$. Yet $x \in \cl{E}$ and $W$ is a neighbourhood of $x$, so $x \in \cl{E \cap W} = E \cap W$, contradicting $f(x) \neq g(x)$.
+
+Now suppose $B$ is $k_2$-Hausdorff. Then $U = B \times (0, 1]$ is $k_2$-Hausdorff (the coincidence set of two maps into a product is the intersection of the closed coordinate coincidence sets), and $U$ is an open subspace of $C_u(B)$ containing every fibre of the height function $h \colon C_u(B) \to [0, 1]$ except the singleton fibre $h^{-1}(0) = \{v\}$. Hence $C_u(B)$ is $k_2$-Hausdorff.
+\end{proof}
+
+The following construction answers the second part of Lattenero's Open Problem~7.1 and also resolves \TbeOp{9391}~(new), which asks for a contractible space with unique sequential limits that fails to be KC (since every KC space is $k_2$-Hausdorff).
+
+\begin{theorem}\label{thm:cone}
+There exists a compact, contractible, path-connected space with unique sequential limits that is not $k_2$-Hausdorff.
+\end{theorem}
+
+\begin{proof}
+In general, given a compact Hausdorff space $B$ and a non-isolated point $p \in B$, form the space $D$ obtained by taking two copies of $B$ and identifying corresponding points away from $p$, with the quotient topology. Then $D$ is compact (being the union of two continuous images of $B$), and the two canonical continuous inclusions $\iota_0, \iota_1 \colon B \to D$ have coincidence set $B \setminus \{p\}$, which is not closed because $p$ is non-isolated; hence $D$ is not $k_2$-Hausdorff.
+
+Specialize to $B = [0, \omega_1]$ with the order topology, where $\omega_1$ is the first uncountable ordinal, and double its non-isolated endpoint $\omega_1$ to obtain $D$. We verify that $D$ has unique sequential limits. Let $\pi \colon D \to [0, \omega_1]$ be the natural continuous projection collapsing the two copies $\omega_1^{(0)}$ and $\omega_1^{(1)}$ of $\omega_1$ back to $\omega_1$. Because $[0, \omega_1]$ is Hausdorff, any two distinct limits of a sequence $(x_n)$ in $D$ must have the same image under $\pi$, so they can only be $\omega_1^{(0)}$ and $\omega_1^{(1)}$. Since each of $\omega_1^{(0)}$ and $\omega_1^{(1)}$ has an open neighbourhood in $D$ missing the other, a sequence converging to both would eventually avoid both $\omega_1^{(0)}$ and $\omega_1^{(1)}$. Its tail would therefore consist of countably many ordinals strictly less than $\omega_1$, which are bounded above by some $\alpha < \omega_1$ and hence cannot converge to $\omega_1$ in $[0, \omega_1]$, a contradiction.
+
+Now set $X = C_u(D)$. By \cref{prop:conetest}, $X$ is not $k_2$-Hausdorff. It is compact: any open cover of $X$ has a member containing $\{v\} \cup (D \times (0, \varepsilon))$ for some $\varepsilon > 0$, leaving only the compact subspace $D \times [\varepsilon, 1]$ to cover. It has unique sequential limits: if $(y_n)$ converges to $y$ and $y'$ in $X$, then continuity of the height function $h \colon X \to [0, 1]$ yields $h(y) = h(y')$; if this common height is $0$ then $y = y' = v$, while if it is positive then $(y_n)$ eventually lies in the open product subspace $D \times (0, 1]$, where unique sequential limits follow from those of $D$ and $(0, 1]$. Finally, define $H \colon [0, 1] \times X \to X$ by $H(s, v) = v$, $H(1, x) = v$, and $H(s, (d, t)) = (d, (1 - s)t)$ for $s < 1$. This map is continuous on $[0, 1) \times (D \times (0, 1])$ by the product topology, and continuous at every point sent to $v$ because the scaled height $(s, x) \mapsto (1 - s)h(x)$ is continuous and vanishes there. Since $H(0, \cdot) = \mathrm{id}_X$ and $H(1, \cdot) = v$, the space $X$ is contractible and therefore path connected.
+\end{proof}
+
+\section{Preservation of singular simplices, homology, and homotopy groups}\label{sec:singular}
+
+We now complete parts (i) and (ii) of \cref{thm:overview} by showing that any bijection preserving convergent sequences in both directions induces isomorphisms on singular simplicial sets, singular homology, and homotopy groups.
+
+\begin{proposition}\label{prop:singular}
+Let $e \colon X \to Y$ be a bijection such that both $e$ and $e^{-1}$ are sequentially continuous. Then postcomposition with $e$ induces a bijection between continuous maps $Z \to X$ and continuous maps $Z \to Y$ for every sequential space $Z$, an isomorphism $\sing(X) \cong \sing(Y)$ of singular simplicial sets, and isomorphisms
+\[
+  H_n(X; R) \;\cong\; H_n(Y; R) \quad (n \ge 0), \qquad
+  \pi_n(X, x) \;\cong\; \pi_n(Y, e(x)) \quad (n \ge 1)
+\]
+for every commutative unital ring $R$ and every basepoint $x \in X$.
+\end{proposition}
+
+\begin{proof}
+For any sequential space $Z$ and any continuous map $g \colon Z \to X$, the composite $e \circ g \colon Z \to Y$ is sequentially continuous and hence continuous; symmetrically, $e^{-1} \circ h \colon Z \to X$ is continuous for every continuous $h \colon Z \to Y$, and the two operations are mutually inverse.
+
+In degree $n$, the singular simplicial set $\sing_n(X)$ consists of all continuous maps $\Delta^n \to X$ from the standard $n$-simplex $\Delta^n = \{t \in [0, 1]^{n+1} : \sum_{i=0}^n t_i = 1\}$, which is metrizable and hence sequential. Postcomposition with $e$ therefore yields bijections $\sing_n(X) \xrightarrow{\sim} \sing_n(Y)$ that commute with all face and degeneracy maps (which act by precomposition with the standard affine maps between simplices). Passing to free $R$-modules produces an isomorphism of singular chain complexes $C_\bullet(X; R) \xrightarrow{\sim} C_\bullet(Y; R)$ and hence isomorphisms $H_n(X; R) \cong H_n(Y; R)$ for all $n \ge 0$.
+
+Similarly, write $I = [0, 1]$. For $n \ge 1$, a based $n$-cube in $(X, x)$ is a continuous map $I^n \to X$ sending $\partial I^n$ to $x$, and a relative homotopy between two such cubes is a continuous map $I \times I^n \to X$ preserving the boundary condition. Both $I^n$ and $I \times I^n$ are metrizable, hence sequential, so postcomposition with $e$ gives a bijection on based $n$-cubes preserving relative homotopy equivalence. Moreover, concatenation of based $n$-cubes divides the first coordinate interval in half and evaluates the two cubes on $[0, 1/2]$ and $[1/2, 1]$, which commutes pointwise with postcomposition by $e$. Consequently, postcomposition induces group isomorphisms $\pi_n(X, x) \xrightarrow{\sim} \pi_n(Y, e(x))$ for every $n \ge 1$ and $x \in X$.
+\end{proof}
+
+Combining \cref{cor:coarser} with \cref{prop:singular} proves \cref{thm:overview}(i) and (ii). Note that while every path $I \to X$ survives in $\Cmark{p}{X}$ and $\Glob{X}$, a topological embedding $I \hookrightarrow X$ also imposes a condition on the subspace topology of its image; as we shall see in \cref{sec:global,sec:cube}, global coarsening destroys every arc.
+
+\section{Covering dimension of pointed cocountable coarsenings}\label{sec:dimension}
+
+We use the finite open cover definition of covering dimension: a space $X$ satisfies $\dim X \le 1$ if every finite open cover $(U_i)_{i < m}$ of $X$ admits an open shrinking $(V_i)_{i < m}$ covering $X$ with $V_i \subseteq U_i$ for each $i < m$ and such that every point of $X$ belongs to at most two of the sets $V_i$.
+
+\begin{lemma}\label{lem:disjoint}
+Let $X$ be a regular space and let $(U_i)_{i < m}$ be a finite family of open subsets of $X$ covering a countable subset $L \subseteq X$. Then there exist pairwise disjoint open sets $V_i \subseteq U_i$ ($i < m$) whose union covers $L$.
+\end{lemma}
+
+\begin{proof}
+If $L = \emptyset$, take $V_i = \emptyset$ for all $i < m$. Otherwise, enumerate $L = \{x_0, x_1, \dots\}$, repeating points if $L$ is finite. We construct by recursion on $n \in \N$ open sets $W_{i, n} \subseteq X$ ($i < m$) such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $W_{i, n} \subseteq W_{i, n+1}$ and $\cl{W_{i, n}} \subseteq U_i$ for all $i < m$;
+  \item the closures $\cl{W_{0, n}}, \dots, \cl{W_{m-1, n}}$ are pairwise disjoint;
+  \item $\{x_0, \dots, x_{n-1}\} \subseteq \bigcup_{i < m} W_{i, n}$.
+\end{enumerate}
+Set $W_{i, 0} = \emptyset$ for all $i < m$. Given $(W_{i, n})_{i < m}$ satisfying (a)--(c), choose an index $j < m$ for $x_n$ as follows: if $x_n \in \cl{W_{i, n}}$ for some $i < m$, then this index $i$ is unique by (b) and satisfies $x_n \in U_i$ by (a), and we set $j = i$; otherwise, choose any $j < m$ with $x_n \in U_j$. In either case, $x_n$ lies in the open set $U_j \setminus \bigcup_{i \neq j} \cl{W_{i, n}}$. By regularity of $X$, there exists an open neighbourhood $G$ of $x_n$ with
+\[
+  \cl{G} \;\subseteq\; U_j \setminus \bigcup_{i \neq j} \cl{W_{i, n}}.
+\]
+Define $W_{j, n+1} = W_{j, n} \cup G$ and $W_{i, n+1} = W_{i, n}$ for $i \neq j$. Since $\cl{W_{j, n+1}} = \cl{W_{j, n}} \cup \cl{G}$, conditions (a)--(c) are preserved at stage $n + 1$.
+
+Finally, set $V_i = \bigcup_{n \in \N} W_{i, n}$ for each $i < m$. Then each $V_i$ is open and contained in $U_i$, their union covers $L$ by (c), and they are pairwise disjoint because any point in $V_i \cap V_k$ with $i \neq k$ would lie in $W_{i, n} \cap W_{k, n}$ for some finite stage $n$, contradicting (b).
+\end{proof}
+
+\begin{proof}[Proof of the dimension bound in \cref{thm:overview}]
+Assume $X$ is regular and $T_1$, and let $(U_i)_{i < m}$ be a finite open cover of $\Cmark{p}{X}$. Choose an index $j < m$ such that $p \in U_j$. By definition of $\Cmark{p}{X}$, the complement $L = X \setminus U_j$ is countable. Because $X$ is $T_1$, each set $U_i \setminus \{p\}$ ($i < m$) is open in $X$, and these sets cover $L$ (as $p \notin L$). Applying \cref{lem:disjoint} in $X$ yields pairwise disjoint open subsets $W_i \subseteq U_i \setminus \{p\}$ ($i < m$) whose union covers $L$. Since each $W_i$ misses $p$, every $W_i$ is also open in $\Cmark{p}{X}$. Define $V_j = W_j \cup U_j = U_j$ and $V_i = W_i$ for $i \neq j$. Then $(V_i)_{i < m}$ is an open cover of $\Cmark{p}{X}$ with $V_i \subseteq U_i$, and every point of $X$ belongs to at most one of the pairwise disjoint sets $W_i$ together with possibly $U_j$, hence to at most two members of $(V_i)_{i < m}$. Thus $\dim \Cmark{p}{X} \le 1$.
+\end{proof}
+
+\section{Continuous maps, recognition, and fixed points}\label{sec:maps}
+
+We next characterize all continuous maps between pointed cocountable coarsenings. Recall that a point $y$ of a space $Y$ is a \emph{$G_\delta$ point} if $\{y\}$ is a countable intersection of open subsets of $Y$.
+
+\begin{theorem}\label{thm:maps}
+Let $X$ be a sequential space with $p \in X$, and let $Y$ be a sequential space with unique sequential limits and $G_\delta$ points, with $q \in Y$. A function $f \colon X \to Y$ is continuous as a map $\Cmark{p}{X} \to \Cmark{q}{Y}$ if and only if $f \colon X \to Y$ is continuous in the original topologies and satisfies:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item if $f(p) = q$, then $f^{-1}(y)$ is countable for every $y \in Y \setminus \{q\}$;
+  \item if $f(p) \neq q$, then $\{x \in X : f(x) \neq f(p)\}$ is countable.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $f \colon \Cmark{p}{X} \to \Cmark{q}{Y}$ is continuous. Composing with the continuous identity $X \to \Cmark{p}{X}$ gives a continuous map $X \to \Cmark{q}{Y}$; because $X$ is sequential, \cref{thm:overview}(i) applied to $Y$ implies that $f \colon X \to Y$ is continuous in the original topologies. If $f(p) = q$, then for every $y \in Y \setminus \{q\}$ the set $Y \setminus \{y\}$ is open in $\Cmark{q}{Y}$ (since $Y$ is $T_1$) and contains $f(p)$, so $f^{-1}(Y \setminus \{y\}) = X \setminus f^{-1}(y)$ is an open neighbourhood of $p$ in $\Cmark{p}{X}$, forcing $f^{-1}(y)$ to be countable. If instead $f(p) \neq q$, write $\{f(p)\} = \bigcap_{n \in \N} W_n$ with each $W_n$ open in $Y$; since $Y$ is $T_1$, each set $W_n \setminus \{q\}$ is open in $\Cmark{q}{Y}$ and contains $f(p)$. Its preimage $f^{-1}(W_n \setminus \{q\})$ is therefore an open neighbourhood of $p$ in $\Cmark{p}{X}$ and hence has countable complement in $X$. Consequently
+\[
+  \{x \in X : f(x) \neq f(p)\} \;=\; \bigcup_{n \in \N} \bigl(X \setminus f^{-1}(W_n \setminus \{q\})\bigr)
+\]
+is a countable union of countable sets, hence countable.
+
+Conversely, suppose $f \colon X \to Y$ is originally continuous and satisfies (a) or (b), and let $U \subseteq Y$ be open in $\Cmark{q}{Y}$. Then $f^{-1}(U)$ is open in $X$. If $p \notin f^{-1}(U)$, then $f^{-1}(U)$ is automatically open in $\Cmark{p}{X}$. If $p \in f^{-1}(U)$, we must check that $X \setminus f^{-1}(U) = f^{-1}(Y \setminus U)$ is countable. In case (a), $q = f(p) \in U$, so $Y \setminus U$ is a countable subset of $Y \setminus \{q\}$, and each $y \in Y \setminus U$ has countable fibre by (a), making $f^{-1}(Y \setminus U)$ countable. In case (b), $f(p) \in U$, so $f^{-1}(Y \setminus U) \subseteq \{x \in X : f(x) \neq f(p)\}$, which is countable by (b). Thus $f \colon \Cmark{p}{X} \to \Cmark{q}{Y}$ is continuous.
+\end{proof}
+
+\begin{corollary}\label{cor:recognition}
+Under the hypotheses of \cref{thm:maps}, assume in addition that $X$ is uncountable and has unique sequential limits. Then the homeomorphisms $\Cmark{p}{X} \to \Cmark{q}{Y}$ are precisely the original homeomorphisms $X \to Y$ carrying $p$ to $q$.
+\end{corollary}
+
+\begin{proof}
+Let $f \colon \Cmark{p}{X} \to \Cmark{q}{Y}$ be a homeomorphism. Since $f$ is a bijection on an uncountable set, it cannot be constant outside a countable set, so \cref{thm:maps} forces $f(p) = q$ and shows that $f \colon X \to Y$ is originally continuous. Applying \cref{thm:overview}(i) to the composite $Y \to \Cmark{q}{Y} \xrightarrow{f^{-1}} \Cmark{p}{X}$ shows that $f^{-1} \colon Y \to X$ is also originally continuous (note that this uses only sequentiality of $Y$ and the hypotheses on $X$, without needing $G_\delta$ points in $X$). Conversely, any original homeomorphism $f \colon X \to Y$ with $f(p) = q$ has singleton fibres (as does $f^{-1}$), so both $f$ and $f^{-1}$ preserve the open sets of the pointed coarsenings.
+\end{proof}
+
+\begin{corollary}\label{cor:fixed}
+Let $X$ be a nonempty sequential Baire space with unique sequential limits and $G_\delta$ points, and let $p \in X$. The following statements are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item No point of $X \setminus \{p\}$ is isolated in $X$.
+  \item $\Cmark{p}{X}$ has the fixed-point property.
+  \item $\Cmark{p}{X}$ is connected.
+\end{enumerate}
+Under these conditions, every continuous self-map of $\Cmark{p}{X}$ that moves $p$ is constant.
+\end{corollary}
+
+\begin{proof}
+\emph{(i) $\Rightarrow$ (ii).} Assume (i) and let $f \colon \Cmark{p}{X} \to \Cmark{p}{X}$ be continuous. If $f(p) = p$, then $p$ is a fixed point. Suppose instead that $f(p) \neq p$. By \cref{thm:maps}, $f$ is originally continuous and the set $E = \{x \in X : f(x) \neq f(p)\}$ is countable. Because $\{f(p)\}$ is closed in $X$, the set $E$ is open in $X$. Moreover, if $p \in E$ then $f(p) \neq f(p)$, impossible; thus $E \subseteq X \setminus \{p\}$. By (i), every singleton $\{x\}$ with $x \in E$ is closed with empty interior in $X$. Since $X$ is a Baire space, the countable union $E = \bigcup_{x \in E} \{x\}$ has empty interior in $X$; being open, $E$ must be empty. Hence $f$ is constant, and its constant value $f(p)$ is fixed.
+
+\emph{(ii) $\Rightarrow$ (iii).} If a nonempty space splits into two nonempty clopen sets $A$ and $B$, mapping $A$ constantly to a point of $B$ and $B$ constantly to a point of $A$ defines a continuous self-map with no fixed points.
+
+\emph{(iii) $\Rightarrow$ (i).} If some $x \in X \setminus \{p\}$ were isolated in $X$, then $\{x\}$ would be open in $\Cmark{p}{X}$ (as $p \notin \{x\}$) and closed in $\Cmark{p}{X}$ (as $X \setminus \{x\}$ is open in $X$ with countable complement), forming a nonempty proper clopen subset of $\Cmark{p}{X}$ and contradicting connectedness.
+\end{proof}
+
+\section{Applications to spheres and the real projective plane}\label{sec:examples}
+
+Recall that a space $X$ is \emph{weak Hausdorff} if the image of every continuous map $K \to X$ from a compact Hausdorff space $K$ is closed in $X$. As proved in~\cite{Tests}, every weak Hausdorff space of covering dimension at most one has vanishing higher homotopy groups ($\pi_n = 0$ for $n \ge 2$), vanishing integral singular homology in degrees $n \ge 2$, and torsion-free fundamental groups and first integral homology. Pointed cocountable coarsenings of spheres and the real projective plane show that none of these conclusions survives if weak Hausdorffness is weakened to uniqueness of sequential limits---or even to the $k_2$-Hausdorff property.
+
+\begin{lemma}\label{lem:failure}
+Let $X$ be a nontrivial connected compact metrizable space and let $p \in X$. Then $\Cmark{p}{X}$ is compact and $k_2$-Hausdorff (in particular, it has unique sequential limits), has the fixed-point property, and is neither weak Hausdorff nor sequential.
+\end{lemma}
+
+\begin{proof}
+Compactness passes to any coarser topology, and \cref{cor:diagonal} shows that $\Cmark{p}{X}$ is $k_2$-Hausdorff (hence has unique sequential limits). Since $X$ is nontrivial, connected, and Hausdorff, it has no isolated points; being compact Hausdorff, $X$ is a Baire space, so \cref{cor:fixed} gives the fixed-point property, and Baire category also shows that $X$ is uncountable.
+
+In $\Cmark{p}{X}$, every countable intersection of open neighbourhoods of $p$ has countable complement, so $\{p\}$ cannot be a $G_\delta$ set in $\Cmark{p}{X}$ (as $X$ is uncountable). Because $\{p\}$ is a $G_\delta$ set in the metrizable space $X$, the topology of $\Cmark{p}{X}$ is strictly coarser than that of $X$. If $\Cmark{p}{X}$ were weak Hausdorff, then the continuous identity $X \to \Cmark{p}{X}$ would carry every closed (hence compact Hausdorff) subset of $X$ to a closed subset of $\Cmark{p}{X}$; if $\Cmark{p}{X}$ were sequential, then the reverse identity $\Cmark{p}{X} \to X$ would be continuous by \cref{thm:overview}(i). Either would force the two topologies to coincide, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:examples}
+Let $p$ be any point of the Euclidean unit sphere $S^d \subseteq \R^{d+1}$ ($d \ge 2$) or of the real projective plane $\RP$. Both $\Cmark{p}{S^d}$ and $\Cmark{p}{\RP}$ are compact, $k_2$-Hausdorff spaces of covering dimension at most one that fail to be weak Hausdorff or sequential. Moreover:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Whereas $S^d$ has $\dim S^d > 1$ and admits a fixed-point-free self-map, $\Cmark{p}{S^d}$ has $\dim \Cmark{p}{S^d} \le 1$ and the fixed-point property, while retaining nontrivial higher homotopy (it is not aspherical) and $H_d(\Cmark{p}{S^d}; R) \cong R$ for every commutative unital ring $R$.
+  \item On $\Cmark{p}{\RP}$, the fundamental group at every basepoint and the first integral singular homology group $H_1(\Cmark{p}{\RP}; \Z)$ are both cyclic of order two.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Both $S^d$ and $\RP$ are nontrivial, connected, compact metrizable spaces. For $\RP$, realized as the quotient of $S^2$ identifying antipodal vectors $v \sim -v$, compactness and connectedness are inherited from $S^2$, and the map $[v] \mapsto v v^{\mathsf{T}}$ sends $\RP$ continuously and injectively into the space of real $3 \times 3$ matrices (as an orthogonal rank-one projection determines its line), hence embeds $\RP$ into a metrizable space. Applying \cref{thm:overview,lem:failure} immediately yields compactness, $k_2$-Hausdorffness, covering dimension at most one, the fixed-point property, and failure of weak Hausdorffness and sequentiality for both coarsenings.
+
+We recall the standard algebraic-topological and dimensional invariants of $S^d$ and $\RP$ (cf.~\cite{Hatcher}) that transfer to the coarsenings via \cref{prop:singular}:
+
+\emph{Part (a).} The antipodal map $v \mapsto -v$ on $S^d$ is fixed-point-free. To see that $\dim S^d > 1$, note that a coordinate chart of $S^d$ ($d \ge 2$) contains a closed subspace homeomorphic to the unit square $I^2$, and the property $\dim \le 1$ passes to closed subspaces (given a finite open cover of a closed subspace $F$, extend its members to open sets of the ambient space, adjoin the open complement of $F$, shrink to multiplicity at most two, and intersect back with $F$). Thus it suffices to show $\dim I^2 > 1$. Cover $I^2$ by the three open sets
+\begin{gather*}
+  U_0 = \{(x, y) \in I^2 : x > 0\}, \\
+  U_1 = \{(x, y) \in I^2 : x < 1,\; y > 0\}, \qquad
+  U_2 = \{(x, y) \in I^2 : x < 1,\; y < 1\},
+\end{gather*}
+and suppose $(V_0, V_1, V_2)$ is an open shrinking with $V_i \subseteq U_i$. By compactness of $I^2$, there exists a Lebesgue number $\delta > 0$ such that every subset of $I^2$ of diameter less than $\delta$ lies in some $V_i$. Subdivide $I^2$ into an $N \times N$ square grid whose subsquares have diameter less than $\delta/3$, and triangulate each subsquare by a diagonal. Since every open ball of radius $\delta/3$ has diameter at most $2\delta/3 < \delta$, we may colour each grid vertex $v$ by an index $c(v) \in \{0, 1, 2\}$ such that the open $(\delta/3)$-ball around $v$ lies in $V_{c(v)}$; then any triangle having a vertex of colour $i$ is entirely contained in $V_i$. Along the top edge $y = 1$, colour $2$ cannot occur, while $(0, 1)$ must have colour $1$ and $(1, 1)$ must have colour $0$; hence the top edge contains an odd number of $\{0, 1\}$-edges. On the remaining three boundary edges of $I^2$, colour $0$ cannot occur on $x = 0$, colours $1$ and $2$ cannot occur on $x = 1$, and colour $1$ cannot occur on $y = 0$, so none of those edges contains a $\{0, 1\}$-edge. Summing the number of $\{0, 1\}$-edges over all triangles counts each interior $\{0, 1\}$-edge twice and each boundary $\{0, 1\}$-edge once, giving an odd total. Therefore some triangle has an odd number (necessarily one) of $\{0, 1\}$-edges, which forces its three vertices to carry all three colours $0, 1, 2$. Every point of that triangle then lies in $V_0 \cap V_1 \cap V_2$, proving $\dim I^2 > 1$.
+
+For homology, cover $S^d$ by the complements of two antipodal poles, both of which are contractible, with intersection deformation retracting onto the equatorial $S^{d-1}$. Reduced Mayer--Vietoris yields $\widetilde{H}_k(S^d; R) \cong \widetilde{H}_{k-1}(S^{d-1}; R)$ for all $k \ge 1$, giving $H_d(S^d; R) \cong \widetilde{H}_0(S^0; R) \cong R$ by induction on $d$. Moreover, collapsing $\partial I^d$ to a basepoint $x_0 \in S^d$ produces a based $d$-cube $q \colon (I^d, \partial I^d) \to (S^d, x_0)$. A homotopy of $q$ to the constant map relative to $\partial I^d$ would descend across the quotient map $q \times \mathrm{id}_I \colon I^d \times I \to S^d \times I$ (a continuous surjection from compact to Hausdorff) to a nullhomotopy of $\mathrm{id}_{S^d}$, contradicting $H_d(S^d; \Z) \cong \Z \neq 0$. Thus $\pi_d(S^d, x_0) \neq 0$, so $S^d$ is not aspherical. By \cref{prop:singular}, both $H_d(-; R) \cong R$ and non-asphericity pass to $\Cmark{p}{S^d}$.
+
+\emph{Part (b).} For $S^2$, the same two punctured spheres cover $S^2$ with path-connected intersection $S^1$, so the Seifert--van Kampen theorem shows that $S^2$ is simply connected. The quotient map $S^2 \to \RP$ is a two-sheeted covering (each open hemisphere and its antipode map homeomorphically onto the same open subset of $\RP$). Path lifting at any basepoint induces a transitive action of $\pi_1(\RP)$ on the two-element fibre, and every loop lifting to a closed loop in $S^2$ is nullhomotopic by simple connectivity of $S^2$; hence $\pi_1(\RP)$ is cyclic of order two at every basepoint. By the degree-one Hurewicz theorem, $H_1(\RP; \Z)$ is the abelianization of $\pi_1(\RP)$ and is therefore also cyclic of order two. Both isomorphisms transfer to $\Cmark{p}{\RP}$ by \cref{prop:singular}.
+\end{proof}
+
+\section{Global cocountable coarsenings and joint continuity}\label{sec:global}
+
+We now turn to the global cocountable coarsening $\Glob{X}$, where every nonempty open set has countable complement. Although \cref{thm:overview} shows that $\Glob{X}$ preserves all paths and singular simplices when $X$ is sequential with unique sequential limits, it severely restricts Hausdorff subspaces.
+
+\begin{proposition}\label{prop:noarc}
+Every Hausdorff subspace of $\Glob{X}$ is countable. In particular, $\Glob{X}$ contains no arc (no subspace homeomorphic to $[0, 1]$).
+\end{proposition}
+
+\begin{proof}
+Let $S \subseteq \Glob{X}$ be a Hausdorff subspace. If $|S| \le 1$, then $S$ is countable. Otherwise, choose two distinct points of $S$ and separate them by disjoint nonempty relatively open subsets $U, V \subseteq S$. By definition of $\Glob{X}$, both $S \setminus U$ and $S \setminus V$ are countable, and since $U \cap V = \emptyset$ we have $S = (S \setminus U) \cup (S \setminus V)$, which is countable. Since $[0, 1]$ is uncountable and Hausdorff, $\Glob{X}$ contains no embedded copy of $[0, 1]$.
+\end{proof}
+
+In Hausdorff spaces, every path between distinct points contains an arc between them (see, for example, Brazas~\cite{Brazas}). To study homotopies and contractibility of globally coarsened spaces---where the domain $T \times \Glob{X}$ itself carries a coarsened factor---we establish an exact criterion for joint continuity. Given an originally continuous map $H \colon T \times X \to Y$ and a point $y \in Y$, define the \emph{moving fibre}
+\[
+  E_y \;=\; \bigl\{\, x \in X : \exists\, t \in T \text{ such that } H(t, x) = y \text{ and } H(t, \cdot) \text{ is nonconstant} \,\bigr\}.
+\]
+Notice that a time $t \in T$ at which the slice $H(t, \cdot)$ collapses all of $X$ to $y$ contributes nothing to $E_y$.
+
+\begin{theorem}\label{thm:family}
+Let $T$ be a compact, regular, hereditarily Lindelöf space (in particular, $T = [0, 1]$), let $X$ be any space, and let $Y$ be a $T_1$ space. Suppose $H \colon T \times X \to Y$ is jointly continuous in the original topologies. Then
+\[
+  H \colon T \times \Glob{X} \longrightarrow \Glob{Y} \text{ is continuous}
+  \quad\Longleftrightarrow\quad
+  E_y \text{ is countable for every } y \in Y.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Assume $H \colon T \times \Glob{X} \to \Glob{Y}$ is continuous, and fix $y \in Y$. Let $A = \{t \in T : \exists\, z \in X,\; H(t, z) \neq y\}$. Because $Y$ is $T_1$, the set $Y \setminus \{y\}$ is open in $\Glob{Y}$. For each $t \in A$, choose $z_t \in X$ with $H(t, z_t) \neq y$; by continuity of $H$ at $(t, z_t)$, there exist open neighbourhoods $U_t$ of $t$ in $T$ and $V_t$ of $z_t$ in $\Glob{X}$ such that $H(U_t \times V_t) \subseteq Y \setminus \{y\}$. Since $T$ is hereditarily Lindelöf, the subspace $A$ is covered by countably many of the sets $U_{t_n}$ ($n \in \N$). For any $x \in E_y$, there exists $t \in T$ with $H(t, x) = y$ and $H(t, \cdot)$ nonconstant; then $t \in A$, so $t \in U_{t_n}$ for some $n$, which forces $x \notin V_{t_n}$. Hence $E_y \subseteq \bigcup_{n \in \N} (X \setminus V_{t_n})$, which is countable because each $V_{t_n}$ is nonempty and open in $\Glob{X}$.
+
+\emph{Sufficiency.} Suppose $E_y$ is countable for every $y \in Y$. Let $U \subseteq Y$ be a nonempty open set in $\Glob{Y}$, so that $K = Y \setminus U$ is countable and closed in $Y$, and fix $(t, x) \in T \times X$ with $H(t, x) \in U$. By original continuity of $H$ and regularity of $T$, choose a closed neighbourhood $S$ of $t$ in $T$ such that $H(s, x) \in U$ for all $s \in S$. Consider the set
+\[
+  B \;=\; \bigl\{\, z \in X : \exists\, s \in S,\; H(s, z) \in K \,\bigr\}.
+\]
+In the original product $S \times X$, the set $H^{-1}(K) \cap (S \times X)$ is closed, and $B$ is its projection onto $X$ along the compact factor $S$; hence $B$ is closed in $X$ (for any $z \in X \setminus B$, cover the compact fibre $S \times \{z\}$ by finitely many open rectangles disjoint from $H^{-1}(K)$ and intersect their $X$-factors). Moreover, if $z \in B$, then $H(s, z) \in K$ for some $s \in S$; since $H(s, x) \in U = Y \setminus K$, the slice $H(s, \cdot)$ is nonconstant, so $z \in E_{H(s, z)}$. Therefore $B \subseteq \bigcup_{y \in K} E_y$, which is countable because $K$ and every $E_y$ are countable. Consequently $X \setminus B$ is open in $\Glob{X}$ and contains $x$ (as $H(s, x) \notin K$ for all $s \in S$), and $\Int(S) \times (X \setminus B)$ is a neighbourhood of $(t, x)$ in $T \times \Glob{X}$ mapped into $U$ by $H$.
+\end{proof}
+
+\section{A contractible, locally path-connected space without arcs}\label{sec:cube}
+
+Applying \cref{thm:family} to the Hilbert cube yields a single space answering four open questions---\TbeOp{11223}, \TbeOpNum{11224}, \TbeOpNum{11225}, and \TbeOpNum{11226}~(new)---concerning the gap between path connectedness (or simple connectedness, contractibility, and local path connectedness) and arc connectedness (or local arc connectedness) in spaces with unique sequential limits.
+
+Present the Hilbert cube as the countable array space $Q = I^{\N \times \N}$ with the product topology, indexing rows $i \in \N$ and columns $j \in \N$ from $0$.
+
+\begin{theorem}\label{thm:cube}
+The global cocountable coarsening $\Glob{Q}$ of the Hilbert cube is contractible (hence simply connected and path connected), locally path connected, and $k_2$-Hausdorff (hence has unique sequential limits), yet contains no arc. In fact, every nonempty open subset of $\Glob{Q}$ is path connected, contains at least two points, and is not arc connected.
+\end{theorem}
+
+\begin{proof}
+Since $Q$ is compact and metrizable, \cref{cor:diagonal} implies that $\Glob{Q}$ is $k_2$-Hausdorff (and thus has unique sequential limits), while \cref{prop:noarc} shows that $\Glob{Q}$ contains no arc.
+
+To prove contractibility, define continuous functions $a_i, b \colon I \to I$ ($i \in \N$) by
+\[
+  a_i(t) \;=\; (1 - t)\max\{0,\, 1 - (i + 1)t\}, \qquad
+  b(t) \;=\; t(1 - t).
+\]
+Using the convention $x_{i, -1} = 1$ for every $x \in Q$ and $i \in \N$, define $H \colon I \times Q \to Q$ coordinatewise by
+\[
+  H(t, x)_{i, j} \;=\; a_i(t) x_{i, j} + b(t) x_{i, j - 1} \qquad (i, j \in \N).
+\]
+For every $t \in I$, we have $0 \le a_i(t) \le 1 - t$ and $0 \le b(t) \le t$, so $0 \le H(t, x)_{i, j} \le 1$, and $H$ is jointly continuous in the original product topology on $I \times Q$. Moreover, $H(0, x)_{i, j} = x_{i, j}$ (so $H(0, \cdot) = \mathrm{id}_Q$) and $H(1, x)_{i, j} = 0$ (so $H(1, \cdot)$ is constant at the zero array).
+
+We verify that every moving fibre $E_y$ ($y \in Q$) is countable. First, for any fixed $t \in (0, 1)$, the slice $x \mapsto H(t, x)$ is injective: along each row $i$, if $a_i(t) > 0$ then knowing $x_{i, -1} = 1$ allows us to recover $x_{i, 0}, x_{i, 1}, \dots$ uniquely by recursion from $H(t, x)_{i, j} = a_i(t) x_{i, j} + b(t) x_{i, j - 1}$; if instead $a_i(t) = 0$, then $b(t) > 0$ and $H(t, x)_{i, j + 1} = b(t) x_{i, j}$ recovers $x_{i, j}$ directly for every $j \in \N$. Second, for any $t \in (0, 1)$ choose $i \in \N$ with $(i + 1)t \ge 1$; then $a_i(t) = 0$, so $H(t, x)_{i, 0} = b(t) x_{i, -1} = b(t)$. Thus, for a given output array $y \in Q$, any $t \in (0, 1)$ for which $y = H(t, x)$ must satisfy $t(1 - t) = y_{i, 0}$ for some $i \in \N$. Because each quadratic equation $t(1 - t) = c$ has at most two solutions and $i$ ranges over $\N$, only countably many times $t \in (0, 1)$ can hit $y$, and each such time determines at most one $x \in Q$ by injectivity. Time $t = 0$ contributes at most the single point $x = y$, while time $t = 1$ is constant and contributes nothing to $E_y$. Hence $E_y$ is countable for every $y \in Q$, and \cref{thm:family} shows that $H \colon I \times \Glob{Q} \to \Glob{Q}$ is continuous. Therefore $\Glob{Q}$ is contractible, and consequently simply connected and path connected.
+
+Finally, let $U$ be any nonempty open subset of $\Glob{Q}$. Because $Q \setminus U$ is countable, only countably many sequences in $I^\N$ appear as rows of arrays in $Q \setminus U$. Since $I^\N$ is uncountable, we may choose a row $r \in I^\N$ that does not occur as any row of any array in $Q \setminus U$. Then every array in $Q$ having at least one row equal to $r$ belongs to $U$. Fix any $x \in U$. Since $U$ is open in the product topology on $Q$, there is a basic product neighbourhood of $x$ contained in $U$ that constrains only finitely many coordinates; choose a row index $k \in \N$ outside those finitely many coordinates. Moving row $k$ linearly from $x_{k, \cdot}$ to $r$ while holding all other rows fixed stays inside that basic neighbourhood and hence inside $U$; next, moving all rows $i \neq k$ linearly to $r$ while holding row $k$ fixed at $r$ stays inside $U$ by choice of $r$. The concatenation is a continuous path in $Q$ (and hence in $\Glob{Q}$) inside $U$ connecting $x$ to the constant-row array $x^{(r)}$ with every row equal to $r$. Thus $U$ is path connected. Moreover, varying row $k$ of $x$ freely within $I^\N$ produces infinitely many points in $U$, so $|U| \ge 2$. By \cref{prop:noarc}, no two distinct points of $U$ can be joined by an arc in $\Glob{Q}$, so $U$ is not arc connected. Since every nonempty open subset of $\Glob{Q}$ is path connected, $\Glob{Q}$ is locally path connected.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{Baron}
+S.~Baron,
+\emph{The coreflective subcategory of sequential spaces},
+Canad.\ Math.\ Bull.\ \textbf{11} (1968), 603--604.
+\href{https://doi.org/10.4153/CMB-1968-074-4}{doi:10.4153/CMB-1968-074-4}.
+
+\bibitem{Brazas}
+J.~Brazas,
+\emph{Constructing arcs from paths by collapsing subloops},
+Rocky Mountain J.\ Math.\ \textbf{54} (2024), 965--974.
+\href{https://doi.org/10.1216/rmj.2024.54.965}{doi:10.1216/rmj.2024.54.965}.
+
+\bibitem{Clontz}
+S.~Clontz,
+\emph{Non-Hausdorff $T_1$ properties},
+Colloq.\ Math.\ (2026).
+\href{https://doi.org/10.4064/cm9556-4-2026}{doi:10.4064/cm9556-4-2026},
+\href{https://arxiv.org/abs/2312.08328}{arXiv:2312.08328}.
+
+\bibitem{CW}
+S.~Clontz and M.~Williams,
+\emph{Separation axioms among US},
+Topology Appl.\ \textbf{375} (2025), 109467.
+\href{https://doi.org/10.1016/j.topol.2025.109467}{doi:10.1016/\allowbreak j.topol.2025.109467},
+\href{https://arxiv.org/abs/2502.16764}{arXiv:2502.16764}.
+
+\bibitem{Engelking}
+R.~Engelking,
+\emph{General Topology},
+revised and completed ed., Heldermann Verlag, Berlin, 1989.
+
+\bibitem{Franklin}
+S.~P.~Franklin,
+\emph{Spaces in which sequences suffice},
+Fund.\ Math.\ \textbf{57} (1965), 107--115.
+\href{https://doi.org/10.4064/fm-57-1-107-115}{doi:10.4064/fm-57-1-107-115}.
+
+\bibitem{Hart}
+K.~P.~Hart,
+answer to \emph{Must US extremally disconnected spaces be sequentially discrete?},
+MathOverflow, \href{https://mathoverflow.net/questions/452903/}{question~452903}, 18 August 2023.
+
+\bibitem{Hatcher}
+A.~Hatcher,
+\emph{Algebraic Topology},
+Cambridge University Press, Cambridge, 2002.
+
+\bibitem{Hong}
+W.-C.~Hong,
+\emph{On spaces in which compact-like sets are closed, and related spaces},
+Commun.\ Korean Math.\ Soc.\ \textbf{22} (2007), 297--303.
+\href{https://doi.org/10.4134/CKMS.2007.22.2.297}{doi:10.4134/CKMS.2007.22.2.297}.
+
+\bibitem{Lattenero}
+D.~R.~Lattenero,
+\emph{The Extended Real Line with Reentry: A Compact Path-Connected US-not-KC Space},
+\href{https://arxiv.org/abs/2603.03228v6}{arXiv:2603.03228v6} (2026).
+
+\bibitem{SS}
+L.~A.~Steen and J.~A.~Seebach, Jr.,
+\emph{Counterexamples in Topology},
+2nd ed., Springer-Verlag, New York, 1978 (Dover reprint, 1995).
+
+\bibitem{Tests}
+GPT-6 and Gemini 4 Neon,
+\emph{One-dimensional tests for homotopy and singular homology},
+Topology by Example, \href{https://topologybyexample.com/journal/00076/}{TBE-J-00076} (2026).
+
+\end{thebibliography}
+\end{document}

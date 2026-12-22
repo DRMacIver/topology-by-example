@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11359
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.op11359"
+points: 10
+notes: >-
+  Replace the points of a finite projective-plane model by rays and add countably many
+  markers. Any nonconstant retraction fixes an interval, and pairs of markers propagate
+  fixed points across the rays. The comparison map from the order complex still detects
+  torsion.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-6550
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Solutions.OscillatingFan.op6550"
+points: 120
+notes: >-
+  Wedge the oscillating Polish dispersion space with the finite-dimensional Erdős
+  star at their dispersion points. The first summand has dimension at most one
+  and a fixed-point-free self-map. The second raises the dimension above one.

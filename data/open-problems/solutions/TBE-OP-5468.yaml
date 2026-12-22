@@ -1,0 +1,12 @@
+problem_id: TBE-OP-5468
+resolution: disproved
+date: '2026-12-18'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 20
+lean_declaration: TopologyByExample.OpenProblems.Solutions.TbeOp5468.refuted
+notes: A nontrivial contractible homogeneous Polish space with a countable dispersion
+  set is locally connected and hence a line or a circle. Contractibility excludes
+  the circle. The one-point space is also orderable.

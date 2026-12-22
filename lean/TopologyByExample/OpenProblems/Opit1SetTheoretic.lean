@@ -6,8 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Open Problems in Topology I (1990), Part I: Set-Theoretic Topology
@@ -410,7 +408,7 @@ def TallFirstCountableShaninSeparable : Prop :=
 /-! ### 4. Watson's Wishes (Ch. 4) -/
 
 /-- Normal non-CWH space of character `ℵ₂` under CH [van-mill-reed-1990-open-problems, Ch. 4
-(Watson), Problem 1, p. 38; Type B (Conditional)]. Does CH imply the existence of a normal `T₁`
+(Watson), Problem 1, p. 40; Type B (Conditional)]. Does CH imply the existence of a normal `T₁`
 space of character `ℵ₂` that is not collectionwise Hausdorff? -/
 def WatsonChNormalNonCwhCharAlephTwo : Prop :=
   Cardinal.continuum.{0} = (ℵ₁ : Cardinal.{0}) →
@@ -820,7 +818,7 @@ def WatsonBaumgartnerBaRealAlephTwo : Prop :=
     ∃ h : ℝ ≃ₜ ℝ, h '' A = B
 
 /-- Does `BA(ℝ^n, κ)` imply `BA⁺(ℝ^n, κ)` for `n ≥ 2`? [van-mill-reed-1990-open-problems, Ch. 4
-(Watson), Problem 73, p. 59; Type A (ZFC)]. -/
+(Watson), Problem 73, p. 61; Type A (ZFC)]. -/
 def WatsonBaImpliesBaPlusEuclidean : Prop :=
   ∀ (n : ℕ) (ι : Type), 2 ≤ n → (ℵ₁ : Cardinal.{0}) ≤ #ι → #ι ≤ (𝔠 : Cardinal.{0}) →
     (∀ A B : Set (Fin n → ℝ),
@@ -833,7 +831,7 @@ def WatsonBaImpliesBaPlusEuclidean : Prop :=
       ∃ h : (Fin n → ℝ) ≃ₜ (Fin n → ℝ), ∀ i, h '' (A i) = B i
 
 /-- Spectrum of complement counts in the lattice of topologies [van-mill-reed-1990-open-problems,
-Ch. 4 (Watson), Problem 89, p. 62; Type A (ZFC)]. For every infinite `X` of size `κ`, is the set of
+Ch. 4 (Watson), Problem 89, p. 64; Type A (ZFC)]. For every infinite `X` of size `κ`, is the set of
 possible numbers of lattice complements of topologies on `X` given by Watson's cardinal formula? -/
 def WatsonLatticeComplementsCardinalitySpectrum : Prop :=
   ∀ (X : Type), Infinite X →
@@ -847,7 +845,7 @@ def WatsonLatticeComplementsCardinalitySpectrum : Prop :=
         (∃ μ : Cardinal.{0}, μ ≤ #X ∧ ν = (#X) ^ μ))
 
 /-- Minimum cardinality of a self-`T₁`-complementary Hausdorff space
-[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 92, p. 63; Type C (Consistency)]. Is it
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 92, p. 65; Type C (Consistency)]. Is it
 consistent that every Hausdorff space homeomorphic to a `T₁`-complement of itself has cardinality at
 least `𝔠⁺`? -/
 def WatsonSelfT1ComplementHausdorffCardAboveContinuum : Prop :=
@@ -914,7 +912,7 @@ def WatsonSmallInfiniteMaximalMutuallyComplementary : Prop :=
     ¬ ∃ s : TopologicalSpace X, s ∉ ℱ ∧ ∀ t ∈ ℱ, s ⊓ t = ⊥ ∧ s ⊔ t = ⊤
 
 /-- Countable graph universality of the complementation graph on `ℕ`
-[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 101, p. 65; Type A (ZFC)]. Does the
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 101, p. 67; Type A (ZFC)]. Does the
 complementation graph of topologies on `ℕ` embed every countable simple graph as an induced
 subgraph? -/
 def WatsonComplementationGraphUniversalCountable : Prop :=
@@ -924,7 +922,7 @@ def WatsonComplementationGraphUniversalCountable : Prop :=
       ∀ u v, E u v ↔ (f u ⊓ f v = ⊥ ∧ f u ⊔ f v = ⊤)
 
 /-- Embedding bounded lattices into topology lattices [van-mill-reed-1990-open-problems, Ch. 4
-(Watson), Problem 104, p. 65; Type A (ZFC)]. Does every bounded lattice embed into the lattice of
+(Watson), Problem 104, p. 67; Type A (ZFC)]. Does every bounded lattice embed into the lattice of
 topologies on some set `X`, sending `0` to the indiscrete topology and `1` to the discrete topology?
 -/
 def WatsonBoundedLatticeEmbedsTopologyLattice : Prop :=
@@ -949,6 +947,24 @@ def WatsonChLargeSmallFamiliesOmegaOne : Prop :=
     (∀ A : Set TopologyByExample.OmegaOne, ¬ A.Countable → ∃ B ∈ L, B ⊆ A) ∧
     (∀ A ∈ S, ∀ B ⊆ A, B.Infinite → B ∈ S)
 
+/-- Watson's LARGE/SMALL families on `[ω₁]^ω` under CH, with `SMALL` nonempty (follow-up to
+`WatsonChLargeSmallFamiliesOmegaOne`) [van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem
+106, p. 66; Type B (Conditional)]. The printed conditions hold trivially when `SMALL` is empty and
+`LARGE` consists of all countably infinite sets; this version asks for a nonempty `SMALL`, so that
+by the first condition every member of `LARGE` contains a member of `SMALL`. -/
+def WatsonChLargeSmallFamiliesOmegaOneNonemptySmall : Prop :=
+  Cardinal.continuum.{0} = (ℵ₁ : Cardinal.{0}) →
+  ∃ L S : Set (Set TopologyByExample.OmegaOne),
+    S.Nonempty ∧
+    (∀ A ∈ L, A.Countable ∧ A.Infinite) ∧
+    (∀ A ∈ S, A.Countable ∧ A.Infinite) ∧
+    (∀ A ∈ L, ∀ B ∈ S, ∃ C ∈ S, C ⊆ A \ B) ∧
+    (∀ A : ℕ → Set TopologyByExample.OmegaOne, (∀ n, A n ∈ S) →
+      ∃ F : ℕ → Finset TopologyByExample.OmegaOne,
+        (⋃ n, A n \ (F n : Set TopologyByExample.OmegaOne)) ∈ S) ∧
+    (∀ A : Set TopologyByExample.OmegaOne, ¬ A.Countable → ∃ B ∈ L, B ⊆ A) ∧
+    (∀ A ∈ S, ∀ B ⊆ A, B.Infinite → B ∈ S)
+
 /-- LOTS with `σ`-discrete cellularity and no `σ`-closed-discrete dense subset
 [van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 107, p. 66; Type A (ZFC)]. Does there
 exist in ZFC a LOTS whose every disjoint open family is `σ`-discrete, yet having no
@@ -962,7 +978,7 @@ def WatsonLotsSigmaDiscreteOpenNoSigmaDiscreteDense : Prop :=
     ¬ ∃ D : ℕ → Set X, (∀ n, IsClosed (D n) ∧ IsDiscrete (D n)) ∧ Dense (⋃ n, D n)
 
 /-- Space whose nondegenerate connected subsets are exactly the cofinite sets
-[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 108, p. 67; Type A (ZFC)]. Does there
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 108, p. 69; Type A (ZFC)]. Does there
 exist an infinite topological space `X` where a subset with at least two points is connected iff it
 is cofinite? -/
 def WatsonConnectedSubsetsExactlyCofinite : Prop :=
@@ -970,7 +986,7 @@ def WatsonConnectedSubsetsExactlyCofinite : Prop :=
     Infinite X ∧ ∀ S : Set X, S.Nontrivial → (IsConnected S ↔ Sᶜ.Finite)
 
 /-- Tychonoff space whose nondegenerate connected subsets are the cofinite sets
-[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 108, p. 67; Type A (ZFC)]. Does there
+[van-mill-reed-1990-open-problems, Ch. 4 (Watson), Problem 108, p. 69; Type A (ZFC)]. Does there
 exist an infinite Tychonoff space where a subset with at least two points is connected iff it is
 cofinite? -/
 def WatsonTychonoffConnectedSubsetsExactlyCofinite : Prop :=
@@ -1297,10 +1313,11 @@ def HartVanMillSmallCharUltrafilterNoPPointBelow : Prop :=
 /-- Intersection of a strictly decreasing chain of copies of `βℕ` [van-mill-reed-1990-open-problems,
 Ch. 7 (Hart-van Mill), Question 74, p. 118; Type A (ZFC)]. If `κ ≤ 𝔠` has uncountable cofinality and
 `(X_α)` is a strictly decreasing `κ`-chain of copies of `βℕ` in `ℕ*`, must `K = ⋂_α X_α` contain a
-point not accumulating any countable discrete subset of `K`? -/
+point not accumulating any countable discrete subset of `K`? The index set has order type `κ`. -/
 def HartVanMillDecreasingBetaNatChainWeakPPointInIntersection : Prop :=
   ∀ (I : Type) [LinearOrder I] [WellFoundedLT I] (X : I → Set BetaNatRemainder),
-    #I ≤ (𝔠 : Cardinal.{0}) → (ℵ₀ : Cardinal.{0}) < (Cardinal.ord #I).cof →
+    #I ≤ (𝔠 : Cardinal.{0}) → Ordinal.type (α := I) (· < ·) = (Cardinal.ord #I) →
+    (ℵ₀ : Cardinal.{0}) < (Cardinal.ord #I).cof →
     (∀ i, Nonempty (X i ≃ₜ Ultrafilter ℕ)) →
     (∀ i j, i < j → X j ⊂ X i) →
     ∃ p ∈ ⋂ i, X i, ∀ D : Set BetaNatRemainder,

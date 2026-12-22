@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% import "_macros.html" as m with context %}
-{% set sp = rec %}
-{% block title %}{{ site.plain("space", rid) }}{% endblock %}
+{# Rendered from a view (views.space_view, as v): the template calls nothing of the builder. #}
+{% block title %}{{ v.title_text }}{% endblock %}
 {% block main %}
-{{ m.crumb("spaces/index.html", "Spaces") }}
-<h1>{{ site.name("space", rid) }}</h1>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ root }}index.html">Home</a><span class="crumb-sep" aria-hidden="true"> › </span><a href="{{ root }}spaces/index.html">Spaces</a></nav>
+
+<h1>{{ v.name }}</h1>
 {% include "_space_body.html" %}
 {% endblock %}

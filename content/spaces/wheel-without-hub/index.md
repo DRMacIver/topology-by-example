@@ -33,8 +33,8 @@ intervals $\{ru : a < r < b\}$ containing it as a neighbourhood base.
 ## Description
 
 The wheel without its hub is [completely metrizable](completely-metrizable.md),
-[arc connected](arc-connected.md) and
-[locally arc connected](locally-arc-connected.md), and has
+[injectively path connected](injectively-path-connected.md) and
+[locally injectively path connected](locally-injectively-path-connected.md), and has
 [cardinality $\mathfrak{c}$](cardinality-c.md). It is
 [not weakly locally compact](weakly-locally-compact.md): every neighbourhood
 of a rim point contains a Euclidean open arc on nearby interior circles,

@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Slices.FiniteT0.Aspherical.Acyclicity
-public import TopologyByExample.Slices.FiniteT0.Aspherical.BouquetRank
-public import TopologyByExample.Slices.FiniteT0.Euler
-public import TopologyByExample.Slices.FiniteT0.Homology
+public import TopologyByExample.Slices.FiniteT0.BundlePart05
+public import TopologyByExample.Slices.FiniteT0.BundlePart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart02
 
 /-!
 # Homology obstruction from another aspherical model

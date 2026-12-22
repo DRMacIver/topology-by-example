@@ -1,0 +1,30 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "alpha-1": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension(saturated-rational-grid)",
+    "cardinality-at-most-2-to-c": "indiscrete-supercontinuum",
+    "coherent": "open-extension(telophase)",
+    "collectionwise-hausdorff": "product(four-point-y-poset,unit-interval)",
+    "compact-open-homeo-group": "open-extension(countable-metric-hedgehog)",
+    "countable-dimensional": "hilbert-cube",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "product(particular-point-countable,indiscrete-pair)",
+    "density-at-most-c": "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "finitely-generated-fundamental-group": "product(aspherical-higman-chain,indiscrete-pair)",
+    "finitely-many-orbits": "circle-cross-sphere-oscillating-wedge",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "k2-space": "open-extension(shared-fortissimo-interval)",
+    "locally-connected": "closed-infinite-broom",
+    "meta-lindelof": "double-ray",
+    "pseudocompact": "closed-half-plane",
+    "quasi-sober": "product(private-extension(open-extension(right-order-integers)),unit-interval)",
+    "radial": "open-extension(product(long-circle,unit-interval))",
+    "semilocally-contractible": "long-circle",
+    "torsion-free-fundamental-group": "circle-wedge-icosahedral-complex-cross-three-sphere-cylinder",
+    "torsion-free-homology": "circle-cross-octonion-automorphism-group",
+    "weakly-lindelof": "doubled-star",
+    "weakly-locally-simply-connected": "pinched-circle"
+  },
+  "euler": true
+}

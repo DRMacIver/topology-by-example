@@ -5,12 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Theorems.DoubleJonesConnected
-public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
-public import TopologyByExample.Theorems.BernsteinRecursion
-public import TopologyByExample.Theorems.CardinalityBounds
-public import Mathlib.Analysis.Real.Cardinality
+import TopologyByExample.Theorems.PathToArc
+public import Mathlib.Tactic.Linter.HaveILetI
 
 /-!
 # The Bernstein–Niemytzki corkscrew and its deleted variant
@@ -126,7 +123,7 @@ theorem cardinal_targetSet (t : Target) : #(targetSet t) = continuum := by
         right α (n + 1) < right α n ∧
         Icc (left α (n + 1)) (right α (n + 1)) ⊆ (t.1 n).val := by
       have hinit : Fin.init (fun i : Fin (n + 1) ↦ α i) = fun i : Fin n ↦ α i := by
-        ext i; simp [Fin.init]
+        ext i; simp only [Fin.init, Fin.val_castSucc]
       have hrec : cell (n + 1) (fun i ↦ α i) = treeNext (t.1 n) (cell n (fun i ↦ α i)) (α n) := by
         change treeNext (t.1 n) (cell n (Fin.init (fun i ↦ α i))) (α (Fin.last n)) = _
         rw [hinit, Fin.val_last]
@@ -178,13 +175,13 @@ theorem cardinal_targetSet (t : Target) : #(targetSet t) = continuum := by
           treeNext (t.1 n) (cell n (fun i ↦ α i)) (α n) := by
         change treeNext (t.1 n) (cell n (Fin.init (fun i ↦ α i))) (α (Fin.last n)) = _
         have hinit : Fin.init (fun i : Fin (n + 1) ↦ α i) = fun i : Fin n ↦ α i := by
-          ext i; simp [Fin.init]
+          ext i; simp only [Fin.init, Fin.val_castSucc]
         rw [hinit, Fin.val_last]
       have hrecB : cell (n + 1) (fun i ↦ β i) =
           treeNext (t.1 n) (cell n (fun i ↦ α i)) (β n) := by
         change treeNext (t.1 n) (cell n (Fin.init (fun i ↦ β i))) (β (Fin.last n)) = _
         have hinit : Fin.init (fun i : Fin (n + 1) ↦ β i) = fun i : Fin n ↦ α i := by
-          ext i; simp [Fin.init, hn_eq i]
+          ext i; simp only [Fin.init, Fin.val_castSucc, hn_eq i]
         rw [hinit, Fin.val_last]
       have hgap := (treeNext_spec (t.1 n) (cell n (fun i ↦ α i))).2.2.1
       have pA := hpt_mem_Icc α (n + 1)
@@ -242,7 +239,8 @@ private theorem cardinal_denseOpen_le : #DenseOpen ≤ continuum := by
 /-- There are at most continuum many recursion targets. -/
 theorem cardinal_target_le : #Target ≤ continuum := by
   have h1 : #(ℕ → DenseOpen) ≤ continuum := by
-    calc #(ℕ → DenseOpen) = #DenseOpen ^ ℵ₀ := by simp
+    calc #(ℕ → DenseOpen) = #DenseOpen ^ ℵ₀ := by simp only [mk_pi, prod_const, lift_eq_id, id_eq,
+        mk_eq_aleph0]
       _ ≤ continuum ^ ℵ₀ := power_le_power_right cardinal_denseOpen_le
       _ = continuum := by
         rw [← two_power_aleph0, ← power_mul, aleph0_mul_aleph0]
@@ -426,7 +424,7 @@ theorem exists_dense_open_iInter_le (g : C(Niemytzki, ℝ)) (a : ℝ) {S : Set �
 /-- The `x`-axis embedding into the Niemytzki plane is injective. -/
 theorem axisPt_injective : Function.Injective Niemytzki.axisPt := fun x y h ↦ by
   have := congrArg (fun p ↦ p.toPlane.1) h
-  simpa using this
+  simpa only [Niemytzki.toPlane_axisPt] using this
 
 /-- Every subset of the `x`-axis is closed in the Niemytzki plane. -/
 theorem isClosed_axisPt_image (A : Set ℝ) : IsClosed (Niemytzki.axisPt '' A) := by
@@ -485,7 +483,8 @@ private theorem ideal_values_le (f : C(Space, ℝ)) : f .pos ≤ f .neg := by
     induction k with
     | zero =>
       refine ⟨fun _ ↦ univ, fun _ ↦ ⟨isOpen_univ, dense_univ⟩, fun x _ ↦ ?_⟩
-      simpa using (hN₁ N₁ le_rfl (Niemytzki.axisPt x)).le
+      simpa only [CharP.cast_eq_zero, add_zero,
+          mem_ofPred_eq] using (hN₁ N₁ le_rfl (Niemytzki.axisPt x)).le
     | succ k ih =>
       obtain ⟨U, hU, hUsub⟩ := ih
       let g : C(Niemytzki, ℝ) :=
@@ -550,12 +549,12 @@ theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace Space := by
     by_cases hwH : w ∈ gluing.H
     · obtain ⟨x, -, rfl⟩ := hwH
       have hgw : g (Niemytzki.axisPt x) = 1 := hgax (by simp [Niemytzki.axis])
-      simp [hgw]
+      simp only [hgw, unitInterval.symm_one, Icc.coe_zero, ite_self]
     · by_cases hwK : w ∈ gluing.K
       · obtain ⟨x, -, rfl⟩ := hwK
         have hgw : g (Niemytzki.axisPt x) = 1 := hgax (by simp [Niemytzki.axis])
-        simp [hgw]
-      · simp [DoubleJones.Data.slot, hwH, hwK]
+        simp only [hgw, unitInterval.symm_one, Icc.coe_zero, ite_self]
+      · simp only [DoubleJones.Data.slot, hwH, ↓reduceIte, hwK, unitInterval.coe_symm_eq]
   have hf_cont : Continuous fFun := by
     refine continuous_def.mpr fun U hU ↦
       gluing.isOpen_iff.mpr ⟨fun j ↦ ?_, fun h0 ↦ ⟨-1, fun j hj w ↦ ?_⟩,
@@ -573,15 +572,16 @@ theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace Space := by
     · change fFun (gluing.chart j w) ∈ U
       rw [hf_chart]
       have hj' : j ≠ 0 := by omega
-      simpa [hj'] using (show (0 : ℝ) ∈ U from h0)
+      simpa only [hj', ↓reduceIte] using (show (0 : ℝ) ∈ U from h0)
     · change fFun (gluing.chart j w) ∈ U
       rw [hf_chart]
       have hj' : j ≠ 0 := by omega
-      simpa [hj'] using (show (0 : ℝ) ∈ U from h0)
+      simpa only [hj', ↓reduceIte] using (show (0 : ℝ) ∈ U from h0)
   have heq := h.apply_eq_apply ⟨fFun, hf_cont⟩ (gluing.chart 0 p₀) .pos
   change fFun (gluing.chart 0 p₀) = fFun .pos at heq
   rw [hf_chart] at heq
-  simp [fFun, hgp] at heq
+  simp only [↓reduceIte, hgp, unitInterval.symm_zero, Icc.coe_one, unitInterval.coe_symm_eq,
+      one_ne_zero, fFun] at heq
 
 /-! ### Full corkscrew properties -/
 
@@ -615,15 +615,15 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Space := by
   let _ : PathConnectedSpace Niemytzki := PathPreconnectedSpace.pathConnectedSpace
   exact gluing.locallyPathConnectedSpace gluing_H_nonempty gluing_K_nonempty
 
-/-- The Bernstein–Niemytzki corkscrew is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace Space := by
+/-- The Bernstein–Niemytzki corkscrew is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Space := by
   let _ := pathConnectedSpace
-  exact arcConnectedSpace_of_t2_pathPreconnected
+  exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
-/-- The Bernstein–Niemytzki corkscrew is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space := by
+/-- The Bernstein–Niemytzki corkscrew is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space := by
   let _ := locallyPathConnectedSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- The Bernstein–Niemytzki corkscrew is countably metacompact. -/
 theorem countablyMetacompactSpace : CountablyMetacompactSpace Space := by
@@ -674,15 +674,15 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Deleted := by
   exact DoubleJones.Data.DeletedSpace.locallyPathConnectedSpace gluing
     gluing_H_nonempty gluing_K_nonempty
 
-/-- The deleted Bernstein–Niemytzki corkscrew is arc connected. -/
-theorem arcConnectedSpace : ArcConnectedSpace Deleted := by
+/-- The deleted Bernstein–Niemytzki corkscrew is injectively path connected. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace Deleted := by
   let _ := pathConnectedSpace
-  exact arcConnectedSpace_of_t2_pathPreconnected
+  exact injectivelyPathConnectedSpace_of_t2_pathPreconnected
 
-/-- The deleted Bernstein–Niemytzki corkscrew is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Deleted := by
+/-- The deleted Bernstein–Niemytzki corkscrew is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Deleted := by
   let _ := locallyPathConnectedSpace
-  exact locallyArcConnectedSpace_of_t2_locallyPathConnected
+  exact locallyInjectivelyPathConnectedSpace_of_t2_locallyPathConnected
 
 /-- The deleted Bernstein–Niemytzki corkscrew is countably metacompact. -/
 theorem countablyMetacompactSpace : CountablyMetacompactSpace Deleted := by

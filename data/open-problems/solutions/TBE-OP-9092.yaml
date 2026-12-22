@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9092
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Antigravity
+model: Gemini 4 Neon
+date: '2026-12-15'
+points: 10
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AgyProfilesWave13C.op9092
+notes: >-
+  Proved in ZFC via the topological cone over DoubledOmegaOne (Iio ω₁ with two co-bounded top
+  points): contractible hence simply connected, unique sequential limits transferred from
+  DoubledOmegaOne via the continuous height map and punctured horizontal projection, and non-KC
+  because the top slice of Iio ω₁ ∪ {inr false} is compact yet has (inr true, 1) in its closure.

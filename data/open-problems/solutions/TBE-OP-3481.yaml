@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3481
+resolution: disproved
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaReapingCoordinates.disproved
+points: 60
+notes: >-
+  Formalises the coordinate-splitting argument recorded in the issue 46 review. A countable
+  family of coordinates splits every uncountable subset at some coordinate. The σ-reaping
+  infimum in this statement is therefore over the empty set and equals zero. The ordinary
+  infimum is positive. This concerns the catalogue definition only. The cited related
+  result does not specify an alternative σ-reaping number.

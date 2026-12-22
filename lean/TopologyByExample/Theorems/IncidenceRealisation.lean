@@ -5,9 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.TinyBundle063
 public import TopologyByExample.Theorems.UltrafilterIncidenceActions
-public import TopologyByExample.Spaces.IncidenceExamples
 
 /-!
 # Shared facts for realising profiles with incidence spaces

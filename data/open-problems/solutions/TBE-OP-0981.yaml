@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0981
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RemainderEmbeddingConsequences.op0981"
+forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+points: 30
+notes: >-
+  Under CH the closed P-set embedding theorem applied to a singleton gives a nonempty ccc closed P-set in the remainder. Consistency of nonexistence remains open.

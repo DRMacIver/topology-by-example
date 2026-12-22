@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.IntegerShiftRigidSpace.Point
-  module: TopologyByExample.Spaces.IntegerShiftRigidSpace
+  module: TopologyByExample.Spaces.LeafBundle016
 forms:
   subject: the integer-shift chain of rigid squares
 ---

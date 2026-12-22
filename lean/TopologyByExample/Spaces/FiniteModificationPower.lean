@@ -5,7 +5,6 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

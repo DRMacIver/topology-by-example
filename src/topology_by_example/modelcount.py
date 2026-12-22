@@ -24,6 +24,13 @@ from pysat.solvers import Solver
 
 from .pibase import And, Atom, Formula, Or, PiTheorem, negate
 
+try:
+    from ._query import count_models as _native_count_models
+except ImportError:
+    _native_count_models = None
+
+NATIVE_MODELCOUNT = _native_count_models is not None
+
 Clause = tuple[int, ...]
 
 
@@ -169,6 +176,10 @@ class Counter:
 
 
 def count_models(clauses: Sequence[Clause], nvars: int, project: Iterable[int] | None = None) -> tuple[int, Stats]:
+    if NATIVE_MODELCOUNT and _native_count_models is not None:
+        proj = None if project is None else list(project)
+        n, nodes, hits, sats = _native_count_models([list(c) for c in clauses], nvars, proj)
+        return n, Stats(nodes=nodes, cache_hits=hits, sat_calls=sats)
     sys.setrecursionlimit(max(sys.getrecursionlimit(), 20000))
     c = Counter(clauses, nvars, project)
     n = c.count()

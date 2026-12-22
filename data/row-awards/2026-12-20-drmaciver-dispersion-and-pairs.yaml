@@ -1,0 +1,19 @@
+id: 2026-12-20-drmaciver-dispersion-and-pairs
+date: "2026-12-20"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-20-1351-ef9fd1849
+head_snapshot: 2026-12-20-1709-3dc0c955d
+delta_bits_mature: 0.024945825360056517
+points: 74
+commit: 3dc0c955d
+pr: 1373
+notes: >-
+  David R. MacIver directed the dispersion profile families in #1368 and
+  the spaces and implications for directed property pairs in #1371.
+  Both entered the count through #1373. The earlier snapshot update,
+  the display and ledger changes in #1372 and the journal revisions in
+  #1367 added no inputs to the global count.

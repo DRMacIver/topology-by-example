@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0815
+resolution: literature_resolution
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProductiveLindelofProjection.op0815
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH, project the closed relation of coordinatewise lower bounds on first cover indices to the countable power of the compactified natural numbers. Bounding each compact piece of this σ-compact projection at a separate coordinate gives the Menger selections.

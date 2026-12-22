@@ -8,10 +8,8 @@ module
 public import TopologyByExample.Wip.FiniteT0SmallHolonomy
 public import TopologyByExample.Wip.FiniteT0Periodic
 import TopologyByExample.Wip.FiniteT0ReducedWeakPoint
-import TopologyByExample.Wip.FiniteT0FullAsphericalCertProduct
-import TopologyByExample.Wip.FiniteT0FullAsphericalCertGraph
-public import TopologyByExample.Wip.FiniteT0FullHomologyCertValues
-import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionFinite
+import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
+public import TopologyByExample.Slices.FiniteT0.BundlePart11
 import TopologyByExample.Wip.FiniteT0FullAsphericalTorsionTorus
 import TopologyByExample.Crosswalk.AssertDecl
 

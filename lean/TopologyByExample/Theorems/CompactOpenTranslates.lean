@@ -5,10 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.ClopenLocalHomogeneity
-public import TopologyByExample.Theorems.ClopenComposition
 public import TopologyByExample.Theorems.TotallySeparatedInversion
-public import Mathlib.Topology.Algebra.Group.Basic
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Permuting the translates of a compact open set

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1735
+resolution: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderClopenAvoidance.novak
+points: 30
+notes: In the square every nonempty Gδ has interior. A decreasing family of nonempty clopens therefore
+  avoids any ℵ₁ nowhere dense sets. Under GCH this matches the upper bound on the remainder from its
+  singleton cover. Consistency of a strict drop remains open.
+side: consistent_not
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC

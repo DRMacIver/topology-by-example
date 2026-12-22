@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2600
+resolution: literature_resolution
+side: proved
+date: '2026-12-19'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: Astra 6.3 / GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Katowice.op2600
+points: 60
+notes: >-
+  The implication holds vacuously because the Katowice theorem refutes Axiom Ω in ZFC.
+  Vinicius de Oliveira Rodrigues obtained the original proof by prompting Astra 6.3
+  (The Katowice problem for discrete spaces). Codex ported the supplied Lean development
+  and applied it to this statement under David R. MacIver's direction.

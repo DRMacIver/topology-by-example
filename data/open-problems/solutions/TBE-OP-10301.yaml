@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10301
+resolution: disproved
+date: "2026-12-18"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactSequenceIntersections.op10301"
+points: 10
+notes: >-
+  The closure of the range of each sequence is compact, separable and
+  hereditarily paracompact. It is therefore hereditarily Lindelöf and hence
+  sequentially compact.

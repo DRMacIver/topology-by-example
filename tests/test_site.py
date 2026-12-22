@@ -45,8 +45,14 @@ def leanify(root: Path, keep: tuple[str, ...] = ()) -> Path:
 
 
 def _copy_fixture(tmp_path, name: str = "content") -> Path:
+    from topology_by_example import _query
+
     dest = tmp_path / name
-    shutil.copytree(FIXTURE, dest)
+    copy_tree = getattr(_query, "copy_tree", None)
+    if copy_tree is not None:
+        copy_tree(str(FIXTURE), str(dest))
+    else:
+        shutil.copytree(FIXTURE, dest)
     return dest
 
 
@@ -65,6 +71,31 @@ def built(tmp_path_factory, lean_content):
 def built_raw(tmp_path_factory):
     """The fixture as it is: only alpha-implies-beta is Lean-verified."""
     return build_site(tmp_path_factory.mktemp("raw") / "site", FIXTURE, with_sources=False)
+
+
+@pytest.mark.parametrize("scope", ["all", "study"])
+def test_bounds_chart_preserves_integration_order(scope):
+    from topology_by_example.scoring import BoundsSnapshot, ScopeBounds
+
+    site = object.__new__(site_build.Site)
+    site.bounds_history = []
+    times = ["18:59", "19:29", "16:41", "17:16", "21:13"]
+    captures = [f"2026-12-18T{time}:00Z" for time in times]
+    for i, ts in enumerate(captures):
+        # Include a real increase at the end. Only the time axis should change.
+        bound = ScopeBounds(10, [512, 256, 128, 64, 128][i], 32, 2 ** i)
+        site.bounds_history.append(BoundsSnapshot(
+            id=str(i), date=ts[:10], timestamp=ts, commit="", label=times[i],
+            main=bound, all_props=bound, studies={"study": bound},
+        ))
+
+    html = str(site.bounds_svg(scope, title="Bounds"))
+    payload = html.split('class="bounds-chart-data">')[1].split("</script>")[0]
+    points = json.loads(payload)["points"]
+    assert [p["ts"] for p in points] == [captures[i] for i in (0, 1, 1, 1, 4)]
+    assert [p["captured"] for p in points] == captures
+    assert [p["uEff"] for p in points] == [9, 8, 7, 6, 7]
+    assert [p["lZfc"] for p in points] == [0, 1, 2, 3, 4]
 
 
 def test_every_record_has_a_page(built, lean_content):
@@ -620,10 +651,11 @@ def test_vendored_mathjax_is_the_pinned_release():
         assert json.loads((VENDOR / d / "package.json").read_text())["version"] == "4.1.3"
 
 
-def test_site_is_self_contained(tmp_path):
+def test_site_is_self_contained(tmp_path, monkeypatch):
     """No page or stylesheet loads anything from another host, every local resource a page names
     exists, and everything MathJax fetches at run time (resolved from the script's own location)
     is in the output."""
+    monkeypatch.delenv("TBX_SITE_SYMLINK_VENDOR", raising=False)
     content = _copy_fixture(tmp_path)
     p = content / "properties" / "alpha.md"
     p.write_text(p.read_text() + "\nInline $\\mathbb{R}$ and\n\n$$\\mathcal{K}$$\n")
@@ -806,37 +838,14 @@ def test_lean_highlight_escapes_tokens_and_links():
     assert own.links == [] and "".join(own.text) == code.rstrip("\n")
 
 
-def _toy_lean(root: Path, content: Path, drop: str | None = None) -> Path:
-    """A Lean library for the fixture: one hand-written module with the declaration that proves
-    alpha-implies-beta, and a generated content check stating every other lean-status item."""
-    from topology_by_example.content import load_content
-
-    c = load_content(content)
+def _toy_lean(root: Path, content: Path) -> Path:
+    """One handwritten theorem. The remaining proofs live in the records."""
     lib = root / "lean" / "TopologyByExample"
     (lib / "Spaces").mkdir(parents=True)
-    (lib / "Generated").mkdir(parents=True)
     (lib / "Spaces" / "Toy.lean").write_text(
         "/-!\n# Toy spaces\n\nThe toy library; see `TopologyByExample.Toy.alpha_beta`.\n-/\n\n"
         "namespace TopologyByExample.Toy\n\n/-- Alpha implies beta. -/\ntheorem alpha_beta : True := by\n  trivial\n\n"
         "end TopologyByExample.Toy\n")
-    lines = ["/-!\n# Check\n-/\n", "namespace TopologyByExample.Generated.ContentCheck\n"]
-    for pid in c.properties:
-        lines.append(f"-- {pid}\nexample : Prop := True\n")
-    for oid in c.operators:
-        lines.append(f"-- {oid}\nexample : Prop := True\n")
-    for sid, sp in c.spaces.items():
-        lines.append(f"-- {sid}\nexample : Prop := True\n")
-        for pid, v in sp.values.items():
-            if v.status == "lean" and f"{sid}/{pid}" != drop:
-                lines.append(f"-- {sid}: {pid} = {v.value}\nexample : True := TopologyByExample.Toy.alpha_beta\n")
-        for r in sp.results.values():
-            if r.status == "lean" and r.key != drop:
-                lines.append(f"-- Result {r.key}: {r.name}\nexample : True := trivial\n")
-    for tid, t in c.theorems.items():
-        if t.status == "lean" and tid != drop:
-            lines.append(f"-- {tid}: {t.name}\nexample : True := trivial\n")
-    lines.append("end TopologyByExample.Generated.ContentCheck\n")
-    (lib / "Generated" / "ContentCheck.lean").write_text("\n".join(lines))
     return root / "lean"
 
 
@@ -856,20 +865,15 @@ def test_lean_pages_and_see_it_in_lean(tmp_path):
     page = (out / "theorems" / "alpha-implies-beta.html").read_text(encoding="utf-8")
     assert '<a class="see-lean" href="../lean/Spaces/Toy.html#TopologyByExample.Toy.alpha_beta">See it in Lean</a>' in page
     s110 = (out / "spaces" / "s110.html").read_text(encoding="utf-8")
-    assert 'href="../lean/Generated/ContentCheck.html#check-s110--alpha"' in s110
-    check = (out / "lean" / "Generated" / "ContentCheck.html").read_text(encoding="utf-8")
-    assert 'id="check-s110--alpha"' in check and 'id="check-sum-alpha"' in check
-    # a result about a space: its "See it in Lean" goes to its statement in the check
-    assert 'href="../lean/Generated/ContentCheck.html#check-result-s110--toy-lemma"' in s110
-    assert 'id="check-result-s110--toy-lemma"' in check
-    # every "See it in Lean" link lands on a declaration block (or a module page)
+    assert 'href="../lean/terms/value.html#value-s110--alpha"' in s110
+    assert 'href="../lean/terms/result.html#result-s110--toy-lemma"' in s110
     for p in out.rglob("*.html"):
         for href in re.findall(r'class="see-lean" href="([^"]+)"', p.read_text(encoding="utf-8")):
             path, _, frag = href.partition("#")
             target = (p.parent / path).resolve()
             assert target.is_file(), (p, href)
             if frag:
-                assert f'<section class="lean-decl" id="{frag}"' in target.read_text(encoding="utf-8"), (p, href)
+                assert f'id="{frag}"' in target.read_text(encoding="utf-8"), (p, href)
     # without a library (the default for a fixture) there are no Lean pages and no links
     plain = build_site(tmp_path / "plain", content, with_sources=False)
     assert not (plain.out / "lean").exists()
@@ -883,10 +887,6 @@ def test_missing_lean_declaration_fails_the_build(tmp_path):
     lean = _toy_lean(tmp_path, content)
     with pytest.raises(SiteError, match="no_such_theorem"):
         build_site(tmp_path / "site", content, SiteConfig(lean_dir=lean), with_sources=False)
-    content2 = leanify(_copy_fixture(tmp_path, "content2"))
-    lean2 = _toy_lean(tmp_path / "b", content2, drop="sum-alpha")
-    with pytest.raises(SiteError, match="sum-alpha"):
-        build_site(tmp_path / "site2", content2, SiteConfig(lean_dir=lean2), with_sources=False)
 
 
 def test_facts(tmp_path):
@@ -1519,7 +1519,7 @@ def test_every_page_has_the_site_menu_and_landmarks(built, tmp_path):
     study = (built.out / "monographs" / "toy.html").read_text(encoding="utf-8")
     nav = re.search(r'<nav id="site-nav".*?</nav>', study, re.S).group(0)
     assert 'href="../monographs/toy.html" aria-current="page"' in nav  # the study itself, under Studies
-    for heading in ("Catalogue", "Explore", "Research", "About"):
+    for heading in ("Catalogue", "Explore", "Progress", "Research", "About"):
         assert f'<p class="nav-heading" id="nav-{heading.lower()}">{heading}</p>' in nav
     # a page without the menu is reported by the checker
     (tmp_path / "bare.html").write_text('<html><body><main id="main"><p>x</p></main></body></html>')
@@ -1941,7 +1941,7 @@ def test_reason_leaves_out_conditions_the_clause_does_not_use(tmp_path):
     two sentences; a theorem without the field still names its conditions, and the converse
     direction (a value false because a factor's is) names them too. The forward direction is
     checked in Lean with no condition."""
-    from topology_by_example.content_lean import render
+    from topology_by_example.catalogue import laws
     from topology_by_example.content import validate_content
 
     content = _square_of_s011(tmp_path)
@@ -1958,9 +1958,10 @@ def test_reason_leaves_out_conditions_the_clause_does_not_use(tmp_path):
     assert re.search(r"If \\\(X\\\) and \\\(Y\\\) are beta, then \\\(X \\times Y\\\) is beta\. Conversely, if "
                      r"\\\(X\\\) and \\\(Y\\\) are nonempty and \\\(X \\times Y\\\) is beta, then \\\(X\\\) and "
                      r"\\\(Y\\\) are beta\.", thm), thm
-    lean = render(c)
-    assert ("example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [ToyBeta X] [ToyBeta Y] :\n"
-            "    ToyBeta (X × Y) :=\n    inferInstance") in lean
+    forward = next(r for r in laws(c) if r["label"] == "product-beta/forward")
+    assert forward["proof"] == "inferInstance"
+    assert [v[1] for v in forward["vars"]] == ["X", "t", "Y", "ty", "h1", "h2"]
+    assert forward["target"][1] == "ToyBeta X"
     # a forward_lean on anything but a Lean-verified iff-all theorem with conditions is refused
     gamma = content / "theorems" / "product-gamma.md"
     gamma.write_text(gamma.read_text().replace("conditions: [arg1.nonempty, arg2.nonempty]\n", "")
@@ -2171,8 +2172,72 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
     """Workers started with ``fork``, as from the command line: in a fresh single-threaded process
     (a pytest-xdist worker has another thread, so it would not fork). The output, and the first
     error of a failing build, are those of the serial build."""
+    import os
     import subprocess
     import sys
+    import threading
+
+    if "fork" not in __import__("multiprocessing").get_all_start_methods():
+        pytest.skip("no fork on this platform")
+
+    # When running serially in a single-threaded process, avoid spawning a fresh Python interpreter
+    # (which re-imports the whole package) and run the 3 independent fork checks concurrently.
+    from topology_by_example.site import parallel
+
+    single_threaded = False
+    if not os.environ.get("PYTEST_XDIST_WORKER") and threading.active_count() == 1:
+        try:
+            import _thread
+            single_threaded = _thread._count() == 0
+        except (ImportError, AttributeError):
+            pass
+
+    if single_threaded:
+        saved_fork = os.environ.pop("TBX_SITE_FORK", None)
+        try:
+            assert parallel.start_method() == "fork", parallel.start_method()
+            tasks = [
+                (tmp_path / "False", lambda d: _check_parallel_matches_serial(d, False)),
+                (tmp_path / "True", lambda d: _check_parallel_matches_serial(d, True)),
+                (tmp_path / "error", _check_first_error),
+            ]
+            children: list[tuple[int, int]] = []
+            for d, fn in tasks:
+                d.mkdir()
+                r_fd, w_fd = os.pipe()
+                pid = os.fork()
+                if pid == 0:
+                    os.close(r_fd)
+                    err = ""
+                    try:
+                        assert parallel.start_method() == "fork", parallel.start_method()
+                        fn(d)
+                    except BaseException as exc:
+                        err = f"{type(exc).__name__}: {exc}"
+                    try:
+                        if err:
+                            os.write(w_fd, err.encode("utf-8", errors="replace"))
+                    finally:
+                        os.close(w_fd)
+                        os._exit(1 if err else 0)
+                os.close(w_fd)
+                children.append((pid, r_fd))
+            errors: list[str] = []
+            for pid, r_fd in children:
+                parts = []
+                while data := os.read(r_fd, 65536):
+                    parts.append(data)
+                os.close(r_fd)
+                _, status = os.waitpid(pid, 0)
+                if status != 0:
+                    msg = b"".join(parts).decode("utf-8", errors="replace")
+                    errors.append(msg or f"worker exited with status {status}")
+            if errors:
+                raise AssertionError("; ".join(errors))
+            return
+        finally:
+            if saved_fork is not None:
+                os.environ["TBX_SITE_FORK"] = saved_fork
 
     script = (
         "import sys; from pathlib import Path\n"
@@ -2188,8 +2253,6 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
         "d.mkdir()\n"
         "test_site._check_first_error(d)\n"
     )
-    if "fork" not in __import__("multiprocessing").get_all_start_methods():
-        pytest.skip("no fork on this platform")
     subprocess.run([sys.executable, "-c", script], check=True, timeout=600)
 
 
@@ -2361,3 +2424,115 @@ def test_scan_text_ignores_template_syntax_in_code():
     )
     assert "unrendered template syntax in the text" not in scan_text(page.format("")).problems
     assert "unrendered template syntax in the text" in scan_text(page.format("<p>{{ name }}</p>")).problems
+
+
+def test_glossary_pages_backlinks_and_index(tmp_path):
+    """Standalone glossary concepts get their own pages with backlinks, appear in quick-find
+    search, and join properties, spaces, constructions and axioms in the unified glossary."""
+    content = leanify(_copy_fixture(tmp_path))
+    gdir = content / "glossary"
+    gdir.mkdir()
+    (gdir / "scott-topology.md").write_text(
+        "---\n"
+        "name: Scott topology\n"
+        "aliases: [Scott-open set]\n"
+        "topics: [order-and-domain]\n"
+        "summary: Upward-closed sets inaccessible by directed suprema.\n"
+        "---\n"
+        "## Definition\n\n"
+        "The Scott topology on a poset is related to [alpha](../properties/alpha.md).\n",
+        encoding="utf-8",
+    )
+    # Link to the glossary page from a space's prose
+    s011 = content / "spaces" / "s011" / "index.md"
+    s011.write_text(
+        s011.read_text(encoding="utf-8")
+        + "\nSee [Scott topology](../../glossary/scott-topology.md).\n",
+        encoding="utf-8",
+    )
+    res = build_site(tmp_path / "site", content, with_sources=False)
+
+    # Individual concept page exists and records backlinks from s011
+    concept_html = (res.out / "glossary" / "scott-topology.html").read_text(encoding="utf-8")
+    assert "<h1>Scott topology</h1>" in concept_html
+    assert "Scott-open set" in concept_html
+    assert 'href="../glossary/index.html#topic-order-and-domain"' in concept_html
+    assert 'href="../properties/alpha.html"' in concept_html
+    assert "Where it is used" in concept_html
+    assert 'href="../spaces/s011.html"' in concept_html
+
+    # Space page resolves relative link to glossary concept
+    s011_html = (res.out / "spaces" / "s011.html").read_text(encoding="utf-8")
+    assert 'href="../glossary/scott-topology.html"' in s011_html
+
+    # Unified glossary page and client data include concepts, properties, spaces, constructions
+    index_html = (res.out / "glossary" / "index.html").read_text(encoding="utf-8")
+    assert 'id="glossary-browser"' in index_html
+    assert 'id="topic-order-and-domain"' in index_html
+    assert 'id="kind-concept"' in index_html
+    assert 'src="../static/glossary-index.js"' in index_html
+    assert 'href="../glossary/scott-topology.html"' in index_html  # no-JS static fallback
+
+    js_text = (res.out / "static" / "glossary-index.js").read_text(encoding="utf-8")
+    assert js_text.startswith("window.TBX_GLOSSARY = ") and js_text.endswith(";\n")
+    payload = json.loads(js_text[len("window.TBX_GLOSSARY = "):-2])
+    by_kind = {}
+    for e in payload["entries"]:
+        by_kind.setdefault(e["k"], []).append(e["n"])
+    assert "Scott topology" in by_kind["concept"]
+    assert "Alpha" in by_kind["property"]
+    assert len(by_kind["construction"]) == len(res.site.c.operators)
+    assert len(by_kind["space"]) == len(res.site.c.spaces)
+
+    # Quick-find search index includes glossary concepts and the Glossary page itself
+    search_text = (res.out / "static" / "search-index.js").read_text(encoding="utf-8")
+    search_items = json.loads(search_text[len("window.TBX_SEARCH = "):-2])
+    hrefs = {x["h"] for x in search_items}
+    assert "glossary/scott-topology.html" in hrefs
+    assert "glossary/index.html" in hrefs
+
+
+@needs_node
+def test_glossary_faceted_search_in_node():
+    """The browser's faceted search helpers (filterGlossaryEntries, glossaryFacetCounts) match
+    names/aliases/summaries, rank exact matches first, and compute disjunctive facet counts."""
+    from topology_by_example.site.jscheck import glossary_filter_in_node
+
+    entries = [
+        {"k": "concept", "kl": "Concept", "n": "Dcpo", "a": ["directed-complete partial order"],
+         "l": "D", "h": "glossary/dcpo.html", "t": ["order-and-domain"],
+         "s": "A poset where directed sets have suprema."},
+        {"k": "concept", "kl": "Concept", "n": "Scott topology", "a": ["Scott-open"],
+         "l": "S", "h": "glossary/scott-topology.html", "t": ["order-and-domain"],
+         "s": "Upward-closed sets inaccessible by directed suprema."},
+        {"k": "property", "kl": "Main property", "n": "Compact", "a": [],
+         "l": "C", "h": "properties/compact.html", "t": ["compactness"],
+         "s": "Every open cover has a finite subcover."},
+        {"k": "space", "kl": "Space", "n": "Scott topology on ω + 1", "a": [],
+         "l": "S", "h": "spaces/nat-top-scott.html", "t": ["order-and-domain"],
+         "s": "Ordinal ω + 1 equipped with its Scott topology."},
+        {"k": "construction", "kl": "Construction", "n": "Product", "a": [],
+         "l": "P", "h": "constructions/product.html", "t": ["basics"],
+         "s": "Cartesian product with the product topology."},
+    ]
+    res = glossary_filter_in_node(entries, [
+        # 1. Text search ranks exact name match ahead of prefix/substring matches
+        {"q": "scott topology", "kinds": [], "topics": [], "letter": "", "sort": "alpha"},
+        # 2. Alias match
+        {"q": "directed-complete", "kinds": [], "topics": [], "letter": "", "sort": "alpha"},
+        # 3. Disjunctive facet counts: kind=concept preserves topic counts for concepts,
+        #    while kind counts ignore the active kind filter
+        {"q": "", "kinds": ["concept"], "topics": [], "letter": "", "sort": "alpha"},
+        # 4. Combining topic + kind + letter
+        {"q": "", "kinds": ["concept", "space"], "topics": ["order-and-domain"], "letter": "S", "sort": "alpha"},
+        # 5. Sort by kind
+        {"q": "", "kinds": [], "topics": [], "letter": "", "sort": "kind"},
+    ])
+    assert res[0]["names"] == ["Scott topology", "Scott topology on ω + 1"]
+    assert res[1]["names"] == ["Dcpo"]
+    assert res[2]["names"] == ["Dcpo", "Scott topology"]
+    assert res[2]["counts"]["kinds"] == {"concept": 2, "property": 1, "space": 1, "construction": 1}
+    assert res[2]["counts"]["topics"] == {"order-and-domain": 2}
+    assert res[3]["names"] == ["Scott topology", "Scott topology on ω + 1"]
+    assert res[3]["counts"]["letters"] == {"D": 1, "S": 2}
+    assert res[4]["names"] == ["Dcpo", "Scott topology", "Compact", "Product", "Scott topology on ω + 1"]

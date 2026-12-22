@@ -6,6 +6,7 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Theorems.Morita.Balogh.Models
+import TopologyByExample.Theorems.Morita.Balogh.Ctrl
 
 /-!
 # Balogh's spaces: the control triple of the non-refinement argument (Proposition 3.1)

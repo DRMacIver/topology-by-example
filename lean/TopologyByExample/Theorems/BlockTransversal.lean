@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.IncidenceTopology
-import all TopologyByExample.Spaces.IncidenceTopology
+public import TopologyByExample.Spaces.SparseTwin037
+import all TopologyByExample.Spaces.SparseTwin037
 
 /-!
 # A transversal avoiding the identity block

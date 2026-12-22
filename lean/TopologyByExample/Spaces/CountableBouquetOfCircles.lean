@@ -6,11 +6,8 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Algebra.Module.Cardinality
-public import Mathlib.Topology.Connected.LocallyPathConnected
-public import Mathlib.Topology.Instances.Int
-public import TopologyByExample.Spaces.Earring
-public import TopologyByExample.Theorems.Connectedness
-public import TopologyByExample.Theorems.CollapseQuotient
+public import TopologyByExample.Spaces.SparseTwin018
+public import TopologyByExample.Theorems.SparseTwin008
 
 /-!
 # The countable bouquet of circles

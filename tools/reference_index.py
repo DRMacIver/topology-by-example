@@ -23,6 +23,7 @@ import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import difflib
+import functools
 import hashlib
 import json
 import os
@@ -183,8 +184,15 @@ def letters(text):
     return sum(ch.isalpha() for ch in text)
 
 
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[\"'(\[]?[A-Z])")
+_SENTENCE_ABBREV_RE = re.compile(
+    r"(?:\b(?:e\.g|i\.e|cf|resp|Thm|Prop|Def|Ex|Cor|Lem|Ch|Sec|"
+    r"vol|no|pp?|Fig|St|Mr|Dr|al|viz|etc)\.|\b[A-Z]\.)$"
+)
+
+
 def words(text):
-    return re.findall(r"\S+", text)
+    return text.split()
 
 
 def page_name(n):
@@ -204,11 +212,12 @@ def sentences(text):
     text = text.strip()
     if not text:
         return []
-    parts = re.split(r"(?<=[.!?])[\"')\]]*\s+(?=[\"'(\[]?[A-Z])", text)
+    parts = _SENTENCE_SPLIT_RE.split(text)
+    if len(parts) == 1:
+        return parts
     merged = []
     for part in parts:
-        if merged and re.search(r"(?:\b(?:e\.g|i\.e|cf|resp|Thm|Prop|Def|Ex|Cor|Lem|Ch|Sec|"
-                                r"vol|no|pp?|Fig|St|Mr|Dr|al|viz|etc)\.|\b[A-Z]\.)$", merged[-1]):
+        if merged and _SENTENCE_ABBREV_RE.search(merged[-1]):
             merged[-1] += " " + part
         else:
             merged.append(part)
@@ -632,6 +641,18 @@ def expected_labels(chunk_blocks):
                 found.setdefault(label, []).append(n)
     return [dict(label=label, pdf_page=pages[0], pages=sorted(set(pages)))
             for label, pages in found.items()]
+
+
+@functools.lru_cache(maxsize=4)
+def bibliography_ids(text):
+    """The source ids of a bibliography (the text of data/sources/index.yaml): parsed once per
+    text, as one run checks the index against it several times."""
+    try:
+        from topology_by_example.yaml_load import safe_load_yaml
+        data = safe_load_yaml(text)
+    except ImportError:
+        data = yaml.safe_load(text)
+    return frozenset(e["id"] for e in data)
 
 
 def bibliography():
@@ -1500,7 +1521,7 @@ def cmd_assemble(args):
         current[sid] = dict(file=rec["name"], format=rec["format"], pages=rec["pages"],
                             sha256=rec["sha256"], other_copies=sorted(others))
     write_json(path, dict(sorted(current.items())))
-    known = {e["id"] for e in yaml.safe_load(SOURCES_YAML.read_text(encoding="utf-8"))}
+    known = bibliography_ids(SOURCES_YAML.read_text(encoding="utf-8"))
     entries = []
     for sid, candidates in sorted(by_source.items()):
         ident = candidates[0][1]
@@ -1554,7 +1575,7 @@ def local_names(work, index=None):
         return []
     ids = set()
     if SOURCES_YAML.exists():
-        ids |= {e["id"] for e in yaml.safe_load(SOURCES_YAML.read_text(encoding="utf-8"))}
+        ids |= bibliography_ids(SOURCES_YAML.read_text(encoding="utf-8"))
     if index is not None and (Path(index) / "sources").exists():
         ids |= {p.name.split(".")[0] for p in (Path(index) / "sources").iterdir()}
     names = set()
@@ -1569,6 +1590,30 @@ def local_names(work, index=None):
     return sorted(names)
 
 
+def longest_literal_pattern(literals):
+    """A pattern matching, at each position, the longest of ``literals`` that starts there: what the
+    alternation of the literals, longest first, matches. It is written as a trie (shared prefixes are
+    factored out, and each optional continuation is greedy), so that a position is rejected on its first
+    characters instead of after every literal has been tried; on the tracked index that is several times
+    quicker than the plain alternation."""
+    trie = {}
+    for literal in literals:
+        node = trie
+        for ch in literal:
+            node = node.setdefault(ch, {})
+        node[""] = {}
+
+    def emit(node):
+        branches = [re.escape(ch) + emit(sub) for ch, sub in sorted(node.items()) if ch]
+        if not branches:
+            return ""
+        if "" in node:  # a literal ends here: what follows is optional, and taken when it matches
+            return "(?:" + "|".join(branches) + ")?"
+        return branches[0] if len(branches) == 1 else "(?:" + "|".join(branches) + ")"
+
+    return emit(trie)
+
+
 def check_index(index, names):
     report = Report()
     sources_dir = index / "sources"
@@ -1578,10 +1623,32 @@ def check_index(index, names):
     if sources_dir.exists():
         known |= {p.name.split(".")[0] for p in sources_dir.iterdir()}
     if SOURCES_YAML.exists():
-        known |= {e["id"] for e in yaml.safe_load(SOURCES_YAML.read_text(encoding="utf-8"))}
-    id_pattern = re.compile("|".join(re.escape(i) for i in sorted(known, key=len, reverse=True))) if known else None
-    for path in sorted(index.rglob("*")):
-        if path.is_file():
+        known |= bibliography_ids(SOURCES_YAML.read_text(encoding="utf-8"))
+    try:
+        from topology_by_example._query import (
+            check_reference_index_jsonl as _native_check_jsonl,
+            scan_reference_index_files as _native_scan_ref,
+        )
+    except ImportError:
+        _native_scan_ref = None
+        _native_check_jsonl = None
+    all_files = [p for p in sorted(index.rglob("*")) if p.is_file()]
+    if _native_scan_ref is not None and all_files:
+        hits = _native_scan_ref(
+            [str(p) for p in all_files],
+            sorted(known),
+            list(names),
+            [sources_dir in p.parents for p in all_files],
+        )
+        for idx_i, leak_count, telltale_pats in hits:
+            path = all_files[idx_i]
+            for _ in range(leak_count):
+                report.error(f"{path.relative_to(index)} contains the local file name of a reference copy; remove it")
+            for pat in telltale_pats:
+                report.error(f"{path.relative_to(index)} contains {pat!r}, which looks like a file name")
+    else:
+        id_pattern = re.compile(longest_literal_pattern(known)) if known else None
+        for path in all_files:
             text = path.read_text(encoding="utf-8", errors="replace").lower()
             stripped = id_pattern.sub(" ", text) if id_pattern else text
             for name in names:
@@ -1594,7 +1661,7 @@ def check_index(index, names):
                         report.error(f"{path.relative_to(index)} contains {pattern.pattern!r}, which looks like a file name")
     if not sources_dir.exists():
         return report
-    ids = set()
+    jsonl_specs = []
     for path in sorted(sources_dir.glob("*.json")):
         sid = path.stem
         try:
@@ -1612,30 +1679,45 @@ def check_index(index, names):
         if not items_path.exists():
             report.error(f"{path.name}: no {items_path.name}")
             continue
-        for n, line in enumerate(items_path.read_text(encoding="utf-8").splitlines(), 1):
-            where = f"{items_path.name}:{n}"
-            try:
-                item = json.loads(line)
-            except json.JSONDecodeError:
-                report.error(f"{where}: invalid JSON")
-                continue
-            iid = item.get("id", "")
-            if iid in ids:
-                report.error(f"{where}: duplicate id {iid}")
-            ids.add(iid)
-            if not re.fullmatch(rf"{re.escape(sid)}:\d+:\d+", iid) or item.get("source_id") != sid:
-                report.error(f"{where}: id must be {sid}:<pdf_page>:<n> and source_id {sid}")
-            if item.get("kind") not in ITEM_KINDS:
-                report.error(f"{where}: invalid kind {item.get('kind')!r}")
-            page = item.get("pdf_page")
-            if type(page) is not int or not 1 <= page <= pages:
-                report.error(f"{where}: pdf_page {page!r} outside 1-{pages}")
-            quote = item.get("quote", "")
-            if not isinstance(quote, str) or len(words(quote)) > QUOTE_WORDS or len(sentences(quote)) > 1:
+        jsonl_specs.append((sid, str(items_path), int(pages)))
+    if _native_check_jsonl is not None and jsonl_specs:
+        native_errs, quote_checks = _native_check_jsonl(
+            jsonl_specs, list(ITEM_KINDS), QUOTE_WORDS, SUMMARY_WORDS
+        )
+        for msg in native_errs:
+            report.error(msg)
+        for where, quote in quote_checks:
+            if len(sentences(quote)) > 1:
                 report.error(f"{where}: quote must be one sentence of at most {QUOTE_WORDS} words")
-            summary = item.get("summary")
-            if not isinstance(summary, str) or not summary.strip() or len(words(summary)) > SUMMARY_WORDS:
-                report.error(f"{where}: summary must be non-empty, at most {SUMMARY_WORDS} words")
+    else:
+        ids = set()
+        for sid, items_path_str, pages in jsonl_specs:
+            items_path = Path(items_path_str)
+            iid_re = re.compile(rf"{re.escape(sid)}:\d+:\d+")
+            for n, line in enumerate(items_path.read_text(encoding="utf-8").splitlines(), 1):
+                where = f"{items_path.name}:{n}"
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError:
+                    report.error(f"{where}: invalid JSON")
+                    continue
+                iid = item.get("id", "")
+                if iid in ids:
+                    report.error(f"{where}: duplicate id {iid}")
+                ids.add(iid)
+                if not iid_re.fullmatch(iid) or item.get("source_id") != sid:
+                    report.error(f"{where}: id must be {sid}:<pdf_page>:<n> and source_id {sid}")
+                if item.get("kind") not in ITEM_KINDS:
+                    report.error(f"{where}: invalid kind {item.get('kind')!r}")
+                page = item.get("pdf_page")
+                if type(page) is not int or not 1 <= page <= pages:
+                    report.error(f"{where}: pdf_page {page!r} outside 1-{pages}")
+                quote = item.get("quote", "")
+                if not isinstance(quote, str) or len(words(quote)) > QUOTE_WORDS or len(sentences(quote)) > 1:
+                    report.error(f"{where}: quote must be one sentence of at most {QUOTE_WORDS} words")
+                summary = item.get("summary")
+                if not isinstance(summary, str) or not summary.strip() or len(words(summary)) > SUMMARY_WORDS:
+                    report.error(f"{where}: summary must be non-empty, at most {SUMMARY_WORDS} words")
     for path in sorted(sources_dir.glob("*.items.jsonl")):
         if not (sources_dir / (path.name.removesuffix(".items.jsonl") + ".json")).exists():
             report.error(f"{path.name}: no matching source file")

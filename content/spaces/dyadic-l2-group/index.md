@@ -1,6 +1,8 @@
 ---
 name: The dyadic ℓ²-group
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DyadicL2Group
   module: TopologyByExample.Spaces.DyadicL2Group

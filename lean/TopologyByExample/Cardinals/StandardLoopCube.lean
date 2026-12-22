@@ -6,8 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.StandardCubeValues
-public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 import TopologyByExample.Crosswalk.AssertDecl
+public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 
 /-!
 # The continuum cube with a loop, duplicate point and natural extension

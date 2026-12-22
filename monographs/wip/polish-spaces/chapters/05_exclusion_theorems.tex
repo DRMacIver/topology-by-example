@@ -1,14 +1,11 @@
 \chapter{Formalised Exclusion Theory}
 \label{chap:exclusions}
 
-Between Version~0.1.0 and Version~\MonographVersion, the Lean~4 implication library for Polish
-spaces expanded from $49$ foundational theorems ($13{,}566$ candidates) to $82$ direct $\ZFC$
-implication theorems inside the 31-property alphabet (together with auxiliary implications passing
-through separation, countability, and Baire category), reducing the candidate cover by $78.4\%$ to
-\PolishCandCount\ profiles. Every result stated as a Theorem in this chapter is machine-checked in
-Lean~4 without axioms beyond $\ZFC$ (and compiled into the sparse candidate certificate
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Slices.\allowbreak{}PolishSpaces.\allowbreak{}CandidateCoverage});
-\Cref{app:theorems} provides the full mechanical index.
+Under the Polish hypotheses the implication theorems leave \PolishCandCount\
+candidate profiles from the original cover of $13{,}566$.
+\Cref{app:theorems} lists the direct implications among the study
+properties. Other deductions pass through auxiliary properties such as
+first countability, a hypothesis in the Hilbert cube theorem for groups.
 
 \section{Core Structural Implications}
 
@@ -212,7 +209,7 @@ and on its closed superspace $\R^{\N}$. $\blacksquare$
 \section{The Hurewicz--Tumarkin Dimension Decomposition}
 
 A major single-theorem candidate reduction comes from
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesDimDecomp},
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}Polish\allowbreak{}Spaces\allowbreak{}DimDecomp},
 which closes the gap between finite covering dimension and countable dimensionality---eliminating
 $3{,}304$ candidates in a single step ($7{,}151 \to 3{,}847$) and automatically deciding
 $\mathrm{CD}$ and $\mathrm{WID}$ for every finite-dimensional Polish space in the library.
@@ -248,9 +245,9 @@ S_F$ into countably many zero-dimensional subspaces $S_F$. $\blacksquare$
 \label{sec:small-strata-closures}
 
 Version~0.3.0 added two further exclusion modules,
-\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}PolishSpacesSmallStrata}
-and \texttt{PolishSpacesExclusionsV3} (together with the $\mathrm{CDH}$ isolated-point theorem in
-\texttt{Spaces.RigidAttachments}), shrinking the candidate cover by an additional $427$ profiles
+\texttt{Topology\allowbreak{}ByExample.\allowbreak{}Theorems.\allowbreak{}Polish\allowbreak{}Spaces\allowbreak{}SmallStrata}
+and \texttt{PolishSpaces\allowbreak{}ExclusionsV3} (together with the $\mathrm{CDH}$ isolated-point theorem in
+\texttt{Spaces.\allowbreak{}RigidAttachments}), shrinking the candidate cover by an additional $427$ profiles
 ($3{,}847 \to 3{,}420$) and completely closing the discrete, scattered, and
 zero-dimensional Polish sectors.
 
@@ -332,6 +329,105 @@ $d(x, y) < \delta$ admits $h \in \mathrm{Homeo}(X)$ with $h(x) = y$ and $d(h, \m
 $\mathrm{Homeo}(X)$ \cite{ungar-1975,ungar-1978}, any two points in a connected component can be
 exchanged by an autohomeomorphism (yielding bihomogeneity), and the connected components of a small
 neighbourhood are open (yielding local connectedness). $\blacksquare$
+
+\section{Countable dispersion and dimension in contractible spaces}
+
+\begin{theorem}\label{thm:polish-arc-dimension}
+For a locally connected contractible Polish space $X$, the following
+conditions are equivalent.
+\begin{enumerate}
+  \item $X$ has a countable dispersion set.
+  \item $\dim X\le 1$.
+  \item $X$ contains no simple closed curve.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $X$ contains a circle. Under (1), the image of a nullhomotopy
+of this circle is compact and inherits a countable dispersion set.
+It therefore has dimension at most one. The circle extension theorem
+extends the inverse parametrisation to this image, giving a contraction
+of the circle in itself. Under (2) the same extension is available on
+all of $X$. Either hypothesis thus gives (3).
+
+Assume (3). By complete metrizability and local connectedness, $X$ is
+locally path connected. Any two distinct points are joined by a unique
+arc. Moreover, every connected set containing its endpoints contains
+the arc. Indeed, if an interior point were missing, the endpoints would
+lie in the same component of its complement. This open component is
+path connected and would supply another arc. Write $[a,b]$ for the
+arc, allowing $[a,a]=\{a\}$.
+
+To prove (1), fix a countable basis. For each pair of basic open sets
+choose, if possible, a point common to all connected sets meeting both.
+If a connected set contains distinct points $x,y$, take disjoint
+connected open neighbourhoods $U,V$ of $x,y$. Some point of $[x,y]$
+lies outside $U\cup V$. It belongs to every connected set meeting
+both $U$ and $V$, since adjoining $U$ and $V$ to that set gives a
+connected set containing $x$ and $y$. Choose basic neighbourhoods of
+$x,y$ inside $U,V$ respectively. The point selected for this pair
+belongs to the original connected set, as required.
+
+To prove (2), choose continuous functions $g_n:X\to[0,1]$ so that for
+every compact $K$ in an open $V$, one of them vanishes on $K$ and
+equals one outside $V$. Indeed, for each such pair choose finite
+unions $A,B$ of basic open sets with
+$K\subseteq A\subseteq\overline A\subseteq B\subseteq V$.
+Urysohn functions for the countably many possible pairs
+$\overline A,X\setminus B$ suffice.
+
+Fix $r\in X$ and define a height by
+\[
+  h(x)=\sum_{n\ge0}2^{-n}\max_{z\in[r,x]}g_n(z).
+\]
+Each maximum varies continuously. When $x,y$ lie in a connected open
+set on which $g_n$ has small oscillation, the arc $[x,y]$ stays there.
+Use $[r,y]\subseteq [r,x]\cup[x,y]$ and the reverse comparison.
+The series converges uniformly, so $h$ is continuous.
+
+For every open $V$ containing $[r,x]$ there exists $\delta>0$ such that
+\[
+  y\notin V,\quad w\in[r,x]\cap[r,y]
+  \quad\Longrightarrow\quad h(y)-h(w)\ge\delta .
+\]
+Indeed, take $\delta=2^{-n}$ for the function separating $[r,x]$ from
+$X\setminus V$. Its maximum increases from zero to one between $w$ and
+$y$, and no other maximum decreases. Applying this to a proper initial
+subarc and the complement of the final point shows that $h$ increases
+strictly on every arc starting at $r$.
+
+Given an open neighbourhood $U$ of $x$, the compact set $[r,x]\setminus U$
+lies below some height $t<h(x)$. Apply the estimate to
+$V=U\cup\{h<t\}$. Choose $\varepsilon>0$ with $2\varepsilon<\delta$
+and $h(x)-\varepsilon>t$. The component of $x$ in the strip
+$\{|h-h(x)|<\varepsilon\}$ lies in $U$. For any $y$ in this component,
+$[x,y]$ lies in the strip and meets $[r,x]\cap[r,y]$, since these
+two closed arcs cover $[x,y]$ and contain its respective endpoints.
+At any such meeting point $w$, we have $h(y)-h(w)<\delta$.
+Thus $y\in V$ and hence $y\in U$.
+
+Finally split $X$ into the points of rational and irrational height.
+In either part, shrink the strip using endpoints of the other kind.
+The strip has clopen trace, as does each component, open by local
+connectedness and closed in the strip. These traces form a clopen basis
+in each part. A separable metric space covered by two zero-dimensional
+subspaces has dimension at most one.
+\end{proof}
+
+The same three tests apply to a locally connected Polish space with
+the fixed-point property, even if contractibility is unknown.
+Here the difficult direction starts with a countable dispersion set
+$D$. Given two distinct points outside $D$, a single point of $D$
+separates them. Indeed, if each point of $D$ could be avoided by a path
+between the two, the fixed-point property would allow the successive
+detours to be made locally. Completeness then yields a compact connected
+set joining the two points outside $D$, a contradiction. In particular
+there can be no circle, since two points on it outside $D$ can be
+joined on the circle after any single point of $D$ is removed.
+For the local detour argument, the compactness step and the proof that
+each of the three conditions implies contractibility, see
+\href{https://topologybyexample.com/journal/00081/}{\emph{Fixed points,
+dispersion and circles in Polish spaces}}, Theorems~1.1 and~1.2.
 
 \section{Countable dispersion sets and symmetry}
 
@@ -423,3 +519,347 @@ $V\setminus\{x\}$, so it contains a point of the dense set on each side.
 The path chosen for these two points in the basic neighbourhood passes
 through $x$. Thus countably many compact path images cover $X$, a
 contradiction by the Baire category theorem. $\blacksquare$
+
+\begin{theorem}
+Every nonempty homogeneous locally connected Polish space with a
+countable dispersion set admits a compatible topological group structure.
+\end{theorem}
+
+\noindent\emph{Proof.}
+If some point is isolated, homogeneity makes the space discrete and
+separability makes it countable. It then carries a cyclic group structure.
+
+Assume there are no isolated points. The argument just given for
+local cut points only used this assumption, homogeneity, local
+connectedness, countable dispersion and Polishness. In the countable
+cover by paths, choose arcs between distinct points instead. The
+same separation forces each point to lie on a chosen arc. By Baire
+category some closed arc has nonempty interior. Remove the two endpoints
+from this interior. The resulting open set is nonempty since there
+are no isolated points, and is homeomorphic to an open subset of $\R$.
+Homogeneity supplies such charts everywhere.
+
+Each component is open, so the classification of connected
+second-countable Hausdorff one-manifolds identifies it with the
+line or the circle. Fix one component $C$. Homogeneity supplies a
+homeomorphism onto $C$ from every other component. Since the components
+are open, these maps identify the entire space with $I\times C$ for
+a discrete index set $I$, countable by separability. Take a cyclic
+group structure on $I$ and the usual group structure on the line or
+circle. Their product gives the required group. $\blacksquare$
+
+\section{Arcs and cubes in compact groups}
+
+A compact Polish group with a nontrivial connected component contains
+an arc. If its covering dimension is infinite it contains a closed copy
+of the Hilbert cube. These conclusions also follow from the dimension
+theorem for homogeneous spaces of compact groups
+\cite[Theorem~3.9]{hofmann-morris-2000-dimension}. We explain a direct
+construction that keeps track of the arcs inside closed subgroups.
+
+Let $H$ be a closed subgroup of a compact Hausdorff group $G$ and
+suppose the identity component of $H$ is nontrivial. Choose a continuous
+finite-dimensional unitary representation $\rho$ of $G$ that detects a
+nonidentity element of this component. The real part of the trace
+therefore ranges over a nondegenerate interval on the component.
+There are only countably many sums of roots of unity, so for some element
+$g$ the matrix $\rho(g)$ has an eigenvalue $w$ of infinite order.
+Its eigenline is invariant under all powers of $g$ and hence under
+$A=\overline{\langle g\rangle}$. The scalar action of this compact
+abelian group on the line gives a character $\chi$ with $\chi(g)=w$.
+
+Send $\chi$ to $1$ and extend this assignment to a homomorphism
+$u$ from the discrete dual of $A$ to $\R$ by divisibility. For
+each real $t$, the character $\lambda\mapsto\exp(it u(\lambda))$
+of this dual is evaluation at a point of $A$ by compact abelian
+duality. The point varies continuously with $t$ since evaluation
+embeds $A$ into a product of circles. On $[0,1]$ even the chosen
+representation distinguishes its values, by the eigenline.
+
+Now let $G$ be infinite-dimensional and first countable. The common
+kernel of any finite family of representations has a nontrivial
+identity component. Otherwise the map to the matrix entries has totally
+disconnected fibres and the dimension bound for light maps makes $G$
+finite-dimensional. Fix a countable base of open identity neighbourhoods
+and begin with $H_0=G$. Choose an arc in $H_n$ as above.
+Intersect $H_n$ with the kernel of its detector and with finitely many
+further kernels to obtain $H_{n+1}$ inside the $n$th basic identity
+neighbourhood. This is possible by separation and compactness outside
+that neighbourhood.
+
+For a point of the Hilbert cube multiply the first $n$ arc values in
+order, then take the left coset of $H_n$ with this representative.
+The nested compact cosets have exactly one common point since the
+subgroups have trivial intersection. The resulting map has closed
+graph and compact target, hence is continuous. At the first differing
+coordinate the corresponding detector separates the products after
+cancellation of the common prefix. This gives a closed embedding.
+Consequently total path disconnectedness implies total disconnectedness
+in compact Polish groups, and weak infinite dimensionality implies
+finite dimension since it passes to closed subspaces and fails for the
+Hilbert cube.
+
+\section{Passing to locally compact groups}
+
+Both embedding conclusions extend to locally compact Polish groups
+\cite[Theorem~4.2]{hofmann-morris-2000-dimension}. Here is how the
+compact case and estimates on powers give the two obstructions.
+
+\paragraph{Arcs.}
+Suppose the identity component is nontrivial. If some compact subgroup
+has a nontrivial identity component, it already supplies the arc.
+Otherwise all compact subgroups are totally disconnected. Comparing
+escape times gives the following estimate. Given a compact identity neighbourhood $K$ and a
+symmetric closed identity neighbourhood $U$, there is an integer $m>0$
+such that for $x$ sufficiently close to $1$ and all integers $r\geq 0$,
+\[
+  x^j\in K\ (0\leq j\leq mr) \quad\Longrightarrow\quad x^r\in U.
+\]
+We can choose $K$ so that arbitrarily close to $1$ there are elements
+whose powers leave $K$. Indeed, all elements with powers in a sufficiently
+small neighbourhood belong to a fixed compact subgroup. If this subgroup
+were open it would contain the identity component, a contradiction.
+
+Take limits along an ultrafilter on these escaping elements tending to $1$.
+Let $n=n(x)$ be the last index before first exit. Then $n$ tends to
+infinity, and $f(t)=\lim_x x^{\lfloor nt\rfloor}$ exists in $K$ for
+$0\leq t\leq 1$. The escape estimate with
+$r=|\lfloor nt\rfloor-\lfloor ns\rfloor|$ gives continuity.
+Indeed, when $|t-s|<1/(2m)$ we eventually have
+$r\leq n|t-s|+1\leq n/m$. Closedness and symmetry give
+$f(s)^{-1}f(t)\in U$. The endpoint $f(1)=\lim_x x^{n+1}$ is outside the
+interior of $K$. The resulting path contains an arc.
+
+\paragraph{Cubes.}
+Suppose there is no closed Hilbert cube. Trapping gives a compact subgroup
+$H$ containing every element whose nonnegative powers stay in a fixed
+identity neighbourhood. In $H$ there are arbitrarily small totally disconnected
+closed subgroups detected by powers. Such a subgroup consists exactly
+of the elements whose nonnegative powers all lie in a suitable open
+neighbourhood of the subgroup in $H$. Kernels of finite-dimensional
+unitary representations have this property by repeated squaring near
+the identity matrix. The property persists under finite intersections.
+If no such subgroup inside some identity neighbourhood were totally
+disconnected, the nested coset construction could start in that
+neighbourhood and continue inside $H$. Choose a totally disconnected
+subgroup $N$ of this kind inside the interior of the trapping
+neighbourhood. Lift its detecting neighbourhood to an open set $W$ in
+the whole group, shrinking it within the trapping neighbourhood. Then
+\[
+ N=\{x:x^j\in W\text{ for every }j\geq 0\}.
+\]
+Indeed, the condition on powers forces $x$ into $H$ and then into $N$. By compactness,
+conjugation by any element sufficiently near $1$ carries $N$ into $W$
+and hence into $N$. Apply this also to the inverse. The normaliser $A$
+is thus open. The quotient $A/N$ has no small subgroups, as is seen by
+projecting an open identity neighbourhood $V$ in $A$ with $VN\subseteq W$.
+
+For a locally compact Hausdorff group without small subgroups,
+average a continuous cutoff function against Haar measure with weights
+built from products of small neighbourhoods. Sampling finitely many
+translates of these averages gives maps of a compact identity neighbourhood
+into a fixed finite cube with arbitrarily small fibre components. Monotone--light factorisation and the dimension bound
+for light maps now bound its covering dimension by that of the cube.
+Translates give the same bound on the whole group by the countable
+closed sum theorem and separability in the Polish case.
+
+Apply this to $A/N$, which is locally compact, Hausdorff and second
+countable since $N$ is closed and the projection is open. On any compact identity neighbourhood inside $A$
+the quotient map has totally disconnected fibres, so the light map
+bound applies once more. Thus the original group has finite covering
+dimension. This proves the Hilbert cube assertion by contraposition.
+
+\section{Finite stabilisers and locally connected CDH spaces}
+
+A connected, locally connected Polish CDH space is strongly
+$2$-homogeneous \cite[Corollary~5.5]{van-mill-2013-n-homogeneity}.
+Thus any ordered pair of distinct points can be carried to any other
+by a homeomorphism. This holds vacuously for spaces of size at most one.
+Otherwise the space is homogeneous. If one point cuts the space, every
+point does, and the cut-point characterisation gives the real line.
+An affine map then moves the two points as prescribed.
+
+In the remaining case first move the first point to its destination $p$.
+For a Tychonoff separable CDH space without isolated points, the
+orbits of the pointwise stabiliser of a finite set are open in its
+complement \cite[Corollary~3.3]{van-mill-2013-n-homogeneity}.
+The complement of $\{p\}$ is connected,
+so consists of one orbit. This moves the second point while fixing $p$.
+
+Even a disconnected homogeneous locally connected Polish CDH space is
+bihomogeneous. Its components are clopen and inherit the CDH property.
+Within one component extend a swap by the identity. For points in
+different components, restrict a homeomorphism carrying the first point
+to the second to the first component, use its inverse on the second,
+and fix all remaining components.
+
+\section{Open endpoint maps in Polish groups}
+
+\begin{theorem}
+A path connected Polish group is locally path connected.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be such a group. Give the space of continuous paths $[0,1]\to G$
+the compact-open topology and pointwise multiplication. This is a Polish
+group. Indeed, uniform convergence for a compatible complete metric on
+$G$ gives a complete metric on the path space, and the compact-open
+topology is second countable. The paths starting at the identity form
+a closed subgroup $P$.
+
+The endpoint map $e\colon P\to G$ is a continuous homomorphism.
+Path connectedness makes it surjective. Thus $P$ acts transitively
+on $G$ by $\gamma\cdot x=e(\gamma)x$. By the open mapping theorem
+for Polish group actions \cite{effros-1965}, the orbit map at the
+identity is open. This orbit map is $e$.
+
+Given an open neighbourhood $U$ of the identity, the paths in $P$
+with image in $U$ form an open set by compactness of the interval.
+Their endpoints form precisely the path component of the identity
+in $U$, which is therefore open. Translation gives the same conclusion
+at every point, and these open path components give a neighbourhood
+basis.
+\end{proof}
+
+In particular, a path connected Polish space that fails to be locally
+connected cannot support a compatible group operation.
+
+\section{Recognising the line from a cut point}
+\label{sec:polish-homogeneous-cuts}
+
+\begin{theorem}
+A connected homogeneous Polish space with a cut point is homeomorphic to $\R$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be such a space and fix a countable dense subset $D$.
+There are only countably many points whose removal leaves a partition
+into three nonempty open sets. Choose a point of $D$ in each part.
+The resulting triple determines the deleted point $p$. Each part with
+$p$ adjoined is connected, since a separation would extend to one of
+$X$ by putting the other parts on the side containing $p$. For any
+other proposed cut, the two parts missing that cut, together with $p$,
+would therefore keep two of the marked points together.
+
+By homogeneity every point is a cut point. As a nontrivial connected
+Polish space, $X$ has no isolated points and is uncountable by the Baire
+category theorem. Thus no puncture admits a three-part partition.
+The two open sets of any separation of a puncture must themselves be
+connected. Call these the sides at the deleted point. Two sides missing
+a common point are nested or disjoint. Indeed, a side together with its
+endpoint is connected and stays on one side of any cut that it misses.
+
+\emph{Separating pairs.}
+Suppose some pair cannot be separated by a third point. By homogeneity
+each $p$ has such a partner $q$. Label the sides at $p$ by $L,R$ and
+those at $q$ by $A,B$, with $q\in R$ and $p\in A$. Choose
+$a,b,c\in D$ in $L,R\cap A,B$ respectively. The middle choice is
+possible since $p$ is in the closure of $R$. Also $L\subseteq A$ and
+$B\subseteq R$. Again the triple determines $p$. For another candidate
+$p'$ the corresponding $R'$ contains $b,c$, so it contains $q$ by
+connectedness. If $p'\in R$, then $L\cup\{p\}$ lies on the side of
+$p'$ containing $a$. This separates $p$ from $q$. Hence $p'\notin R$
+and likewise $p\notin R'$. But then $R'$ is connected, misses $p$
+and contains $c$, so $R'\subseteq R$, and likewise $R\subseteq R'$.
+Their common boundary is both $\{p\}$ and $\{p'\}$. Thus the assignment
+of triples to points is injective, contradicting uncountability.
+
+\emph{Separating triples.}
+Fix $p$. Call a side far from $p$ if the opposite side contains $p$.
+Every point other than $p$ lies in a far side by the preceding argument.
+The union of all far sides containing a fixed $a\ne p$ is clopen in
+$X\setminus\{p\}$ by nesting. It follows that two points on the same side
+at $p$ lie together in some far side.
+
+Suppose no member of a triple of distinct points $a,b,c$ separates the
+other two. At every point $p$ some side contains two of the triple.
+By the preceding paragraph $p$ has an open side neighbourhood with two
+of the triple on the opposite side. The union of all sides containing
+$a$ with $b,c$ on the opposite side is open, contains $a$, and excludes
+$b$. For a point outside this union take the side neighbourhood just
+obtained. It misses $a$ and shares an omitted point with each side in the union.
+Nesting therefore makes it disjoint from the union. This contradicts
+connectedness.
+
+\emph{The order.}
+Choose left and right at a fixed origin. At any other point call the
+side containing the origin the right side if the point lies to the left
+of the origin, and the left side otherwise. Two distinct points on the same
+side of the origin are comparable by which one separates the other
+from the origin. Points on opposite sides are separated by the origin.
+Nesting gives transitivity, so these choices give a linear order with
+the prescribed open rays. The order topology is coarser. It is connected
+and separable, and every homeomorphism of $X$ still acts by homeomorphisms
+since it carries sides to sides. Thus the ordered space is homogeneous
+and hence homeomorphic to $\R$ by the classification of connected
+separable ordered spaces.
+
+\emph{Equality of topologies.}
+Write $f\colon X\to\R$ for the resulting continuous bijection. For a set
+$E\subseteq\R$ write $Q(E)$ for the union of open intervals on which
+$E$ is comeagre. If $E$ has the Baire property then $E\setminus Q(E)$
+is meagre. For each open $U\subseteq X$, the image $f(U)$ is analytic
+and has the Baire property. Taking $U$ in a countable base, choose
+$f(x)$ outside the union of these meagre exceptions. Thus $f(x)$ belongs
+to $Q(f(U))$ for every open neighbourhood $U$ of $x$. Homogeneity and
+preservation of sides transport this assertion to every point.
+
+Take an open neighbourhood $W$ of $x$ whose closure lies in $U$.
+The open neighbourhood $Q(f(W))$ of $f(x)$ misses
+$Q(f(X\setminus\overline W))$, since the two images are disjoint
+and cannot both be comeagre on a nonempty interval. It follows that
+$Q(f(W))\subseteq f(\overline W)\subseteq f(U)$. Hence $f$ is open.
+\end{proof}
+
+\begin{corollary}
+Every connected countable dense homogeneous Polish space is strongly
+$2$-homogeneous and hence bihomogeneous.
+\end{corollary}
+
+\begin{proof}
+The homeomorphism orbits are open, so in the nonempty case the space is
+homogeneous. If it has a cut point, apply the theorem and use affine maps
+on the line. Otherwise, after moving the first point to its target, the
+stabiliser of that target is transitive on the connected puncture and
+can move the second point as prescribed.
+\end{proof}
+
+\begin{corollary}
+A homogeneous countable dense homogeneous Polish space with a component
+containing two distinct points is bihomogeneous.
+\end{corollary}
+
+\begin{proof}
+By homogeneity every component contains at least two points. The
+component theorem for second-countable countable dense homogeneous spaces
+makes each component clopen and countable dense homogeneous. Each is
+Polish since it is closed, so the preceding corollary supplies point
+swaps within a component. Extend such a swap by the identity elsewhere.
+
+For points in different components, take a homeomorphism carrying the
+first point to the second. Use it on the first component, its inverse on
+the second and the identity on the rest of the space.
+\end{proof}
+
+\subsection{Clopen separators}
+
+In a separable CDH space, let $Q$ be the intersection of the clopen
+neighbourhoods of $x$. Every point of $Q$ has the same clopen
+neighbourhoods as $x$, by taking complements. If $Q$ has at least two
+points and $y$ belongs to its boundary, choose $p\in Q$ different from
+$y$. Every homeomorphism fixing $p$ preserves $Q$ and hence its boundary.
+But the boundary of this closed set is nowhere dense. The finite
+stabiliser theorem allows us to move $y$ into a countable dense subset
+of its complement while fixing $p$, a contradiction.
+
+Thus each nontrivial quasicomponent is clopen. It is connected, since
+otherwise a clopen part containing $x$ would miss some of $Q$. The
+quasicomponents therefore coincide with the components. In particular
+a totally disconnected separable CDH space is totally separated.
+
+Together with the preceding corollary this shows that every homogeneous
+Polish CDH space is bihomogeneous. In the remaining, totally disconnected
+case, choose a homeomorphism carrying one of two distinct points to the
+other. By total separation and continuity, we can shrink a clopen
+neighbourhood of the first point until it misses its image. Exchange
+these clopen sets by the given map and its inverse, fixing the rest.

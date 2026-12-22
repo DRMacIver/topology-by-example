@@ -5,13 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedObstructions
-public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.KhalimskyLine
-public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.Pseudocircle
+public import TopologyByExample.Spaces.SparseTwin029
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Biconnectedness obstructions from disjoint specialization pairs

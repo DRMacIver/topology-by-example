@@ -5,11 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Bridge.Universe
-public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Generic
-public import TopologyByExample.Forcing.Examples.SquareOmegaOne.Sentence
-public import TopologyByExample.Theorems.SquareSequence.Walk
+public import TopologyByExample.Forcing.Layer031
+public import TopologyByExample.Theorems.SparseTwin064
 
 /-!
 # The closure-free square principle on `ω₂`: faithfulness and consistency

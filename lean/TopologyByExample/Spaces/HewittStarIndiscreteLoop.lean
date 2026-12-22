@@ -5,10 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import TopologyByExample.Spaces.Circle
-import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.HasClosedPoint
 public import TopologyByExample.Theorems.HewittBaseCondensation
 
@@ -137,7 +133,7 @@ private theorem stronglyConnectedSpace_base : StronglyConnectedSpace BaseSpace :
         tendsto_inv_atTop_zero.comp h1
       have hdiv : Tendsto (fun n : ℕ ↦ 1 / ((n : ℝ) + 4)) atTop (𝓝 0) :=
         hinv.congr fun n ↦ (one_div _).symm
-      have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp
+      have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp only [Circle.exp_zero]
       rw [← h0]
       exact (Circle.exp.continuous.tendsto 0).comp hdiv
     have hfa : ∀ n : ℕ, f (base starAttach (a n)) = f anchorPt := by
@@ -148,14 +144,14 @@ private theorem stronglyConnectedSpace_base : StronglyConnectedSpace BaseSpace :
       have hlt : (1 : ℝ) - 0 < 2 * Real.pi := by linarith [Real.two_le_pi]
       have hmem : 1 / ((n : ℝ) + 4) ∈ Icc (0 : ℝ) 1 :=
         ⟨by positivity, div_le_one_of_le₀ (by linarith) (by positivity)⟩
-      have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp
+      have h0 : Circle.exp (0 : ℝ) = (1 : Circle) := by simp only [Circle.exp_zero]
       have heq := Circle.exp_injOn_Icc hlt hmem ⟨le_rfl, zero_le_one⟩ (ha1.trans h0.symm)
       have hpos : (0 : ℝ) < 1 / ((n : ℝ) + 4) := by positivity
       linarith
     have ht1 : Tendsto (fun n ↦ f (base starAttach (a n))) atTop (𝓝 (f blownPt)) :=
       ((f.continuous.comp continuous_base).tendsto 1).comp ha_tend
     have ht2 : Tendsto (fun n ↦ f (base starAttach (a n))) atTop (𝓝 (f anchorPt)) := by
-      simp [hfa]
+      simp only [hfa, tendsto_const_nhds_iff]
     exact tendsto_nhds_unique ht1 ht2
   have hconst (z : BaseSpace) : f z = f anchorPt := by
     by_cases hz : z = blownPt
@@ -194,7 +190,7 @@ private theorem exists_clean_copy (z : Attachable) (a b : BaseSpace) :
             Finset.card_le_card (Finset.image_subset_iff.mpr fun c _ ↦ hsub c)
     have hle2 : ({idxOf a, idxOf b} : Finset (Option (Circle ⊕ ℝ))).card ≤ 2 :=
       Finset.card_le_two
-    simp at hcard
+    simp only [Fintype.card_fin] at hcard
     omega
   obtain ⟨c, hca, hcb⟩ := hbad
   refine ⟨f c, by simp [f], ?_, ?_⟩
@@ -222,14 +218,16 @@ private theorem copy_injective_of_clean {i : Circle ⊕ ℝ}
     | pos => exact (hclean k₁ w₁ (congrArg Condensed.toRaw hEq).symm).elim
     | point k₂ w₂ => have := congrArg Condensed.toRaw hEq; cases this; rfl
 
-private theorem arcConnectedSpace_base : ArcConnectedSpace BaseSpace := by
+private theorem injectivelyPathConnectedSpace_base : InjectivelyPathConnectedSpace BaseSpace := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have hneg_pos : (DoubleJones.Space.neg : BernsteinNiemytzkiCorkscrew.Space) ≠ .pos :=
     fun h ↦ by cases h
   obtain ⟨pUp, hpUp⟩ :=
-    BernsteinNiemytzkiCorkscrew.arcConnectedSpace.exists_injective_path .neg .pos hneg_pos
+    BernsteinNiemytzkiCorkscrew.injectivelyPathConnectedSpace.exists_injective_path .neg .pos
+        hneg_pos
   obtain ⟨pDown, hpDown⟩ :=
-    BernsteinNiemytzkiCorkscrew.arcConnectedSpace.exists_injective_path .pos .neg hneg_pos.symm
+    BernsteinNiemytzkiCorkscrew.injectivelyPathConnectedSpace.exists_injective_path .pos .neg
+        hneg_pos.symm
   have hbase_to_cork (u : Circle) (j : Circle ⊕ ℝ) (k : ℤ) (w : Niemytzki) :
       ∃ p : Path (base starAttach u) ⟨.cork j k w⟩, Function.Injective p := by
     let z : BaseSpace := ⟨.cork j k w⟩
@@ -245,7 +243,8 @@ private theorem arcConnectedSpace_base : ArcConnectedSpace BaseSpace := by
     by_cases hu : u = (-1 : Circle)
     · subst hu
       exact ⟨q₂, hq₂⟩
-    · obtain ⟨c, hc⟩ := arcConnectedSpace_circle.exists_injective_path u (-1 : Circle) hu
+    · obtain ⟨c, hc⟩ := injectivelyPathConnectedSpace_circle.exists_injective_path u
+        (-1 : Circle) hu
       let q₁ : Path (base starAttach u) anchorPt := c.map continuous_base
       have hq₁ : Function.Injective q₁ := base_injective.comp hc
       have hmeet : ∀ s t : unitInterval, q₁ s = q₂ t → s = 1 ∧ t = 0 := by
@@ -276,7 +275,7 @@ private theorem arcConnectedSpace_base : ArcConnectedSpace BaseSpace := by
     cases ry with
     | base v =>
       have huv : u ≠ v := fun h ↦ hxy (congrArg (base starAttach) h)
-      obtain ⟨c, hc⟩ := arcConnectedSpace_circle.exists_injective_path u v huv
+      obtain ⟨c, hc⟩ := injectivelyPathConnectedSpace_circle.exists_injective_path u v huv
       exact ⟨c.map continuous_base, base_injective.comp hc⟩
     | cork j k w => exact hbase_to_cork u j k w
   | cork j₁ k₁ w₁ =>
@@ -439,8 +438,8 @@ theorem not_completelyRegularSpace : ¬CompletelyRegularSpace HewittStarIndiscre
     have hEq : ({of anchorPt} : Set HewittStarIndiscreteLoop) = proj ⁻¹' {anchorPt} := by
       ext z
       cases z with
-      | of x => simp [proj, of_injective.eq_iff]
-      | twin => simp [proj, blownPt_ne_anchorPt]
+      | of x => simp only [mem_singleton_iff, of_injective.eq_iff, mem_preimage, proj]
+      | twin => simp only [mem_singleton_iff, reduceCtorEq, mem_preimage, proj, blownPt_ne_anchorPt]
     rw [hEq]
     exact isClosed_singleton.preimage continuous_proj
   have hnot : of blownPt ∉ ({of anchorPt} : Set HewittStarIndiscreteLoop) := fun h ↦
@@ -470,17 +469,17 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace HewittStarIndiscre
     ext t
     dsimp only [Function.comp_def, qFun]
     by_cases h0 : t = 0
-    · simp [h0]
+    · simp only [h0, ↓reduceIte, Path.source]
     · by_cases h1 : t = 1
-      · simp [h1]
-      · simp [h0, h1, proj]
+      · simp only [h1, one_ne_zero, ↓reduceIte, Path.target]
+      · simp only [proj, h0, ↓reduceIte, h1]
   have hq_cont : Continuous qFun := by
     rw [continuous_induced_rng]
     simpa only [hproj_q] using p.continuous
   let q : Path x y :=
     { toFun := qFun
       continuous_toFun := hq_cont
-      source' := by simp [qFun]
+      source' := by simp only [↓reduceIte, qFun]
       target' := by
         have h10 : (1 : unitInterval) ≠ 0 := one_ne_zero
         simp [qFun, h10] }
@@ -490,9 +489,9 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace HewittStarIndiscre
   rw [this]
   exact hp t
 
-/-- `HewittStarIndiscreteLoop` is arc connected: `of blownPt` and `twin` are joined by an injective
-loop around `Circle`, and all other pairs lift injective paths in `BaseSpace`. -/
-theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
+/-- `HewittStarIndiscreteLoop` is injectively path connected: `of blownPt` and `twin` are joined by
+an injective loop around `Circle`, and all other pairs lift injective paths in `BaseSpace`. -/
+theorem injectivelyPathConnectedSpace : InjectivelyPathConnectedSpace HewittStarIndiscreteLoop := by
   have hloop : ∃ p : Path (of blownPt) twin, Function.Injective p := by
     let loopFun : unitInterval → HewittStarIndiscreteLoop :=
       fun t ↦ if t = 1 then twin else of (base starAttach (Circle.exp (2 * Real.pi * (t : ℝ))))
@@ -506,7 +505,7 @@ theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
         simp only [↓reduceIte]
         rw [hcoe1, mul_one, Circle.exp_two_pi]
         rfl
-      · simp [h1, proj]
+      · simp only [proj, h1, ↓reduceIte]
     have hcont : Continuous loopFun := by
       rw [continuous_induced_rng, hproj_loop]
       exact continuous_base.comp (Circle.exp.continuous.comp
@@ -516,7 +515,7 @@ theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
         continuous_toFun := hcont
         source' := by
           have h01 : (0 : unitInterval) ≠ 1 := zero_ne_one
-          simp [loopFun, h01, blownPt]
+          simp only [h01, ↓reduceIte, Icc.coe_zero, mul_zero, Circle.exp_zero, blownPt, loopFun]
         target' := by simp [loopFun] }
     refine ⟨p, fun s t hEq ↦ ?_⟩
     by_cases hs : s = 1
@@ -524,11 +523,11 @@ theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
       · exact hs.trans ht.symm
       · exfalso
         change loopFun s = loopFun t at hEq
-        simp [loopFun, hs, ht] at hEq
+        simp only [hs, ↓reduceIte, ht, reduceCtorEq, loopFun] at hEq
     · by_cases ht : t = 1
       · exfalso
         change loopFun s = loopFun t at hEq
-        simp [loopFun, hs, ht] at hEq
+        simp only [hs, ↓reduceIte, ht, reduceCtorEq, loopFun] at hEq
       · have h' : Circle.exp (2 * Real.pi * (s : ℝ)) = Circle.exp (2 * Real.pi * (t : ℝ)) := by
           change loopFun s = loopFun t at hEq
           simp only [loopFun, hs, ht, ↓reduceIte] at hEq
@@ -562,34 +561,37 @@ theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
     cases y with
     | of v =>
       have huv : u ≠ v := fun h ↦ hxy (congrArg of h)
-      obtain ⟨p, hp⟩ := arcConnectedSpace_base.exists_injective_path u v huv
+      obtain ⟨p, hp⟩ := injectivelyPathConnectedSpace_base.exists_injective_path u v huv
       exact ⟨p.map continuous_of, of_injective.comp hp⟩
     | twin =>
       by_cases hu : u = blownPt
       · subst hu; exact hloop
-      · obtain ⟨p, hp⟩ := arcConnectedSpace_base.exists_injective_path u blownPt hu
+      · obtain ⟨p, hp⟩ := injectivelyPathConnectedSpace_base.exists_injective_path u blownPt hu
         let qFun : unitInterval → HewittStarIndiscreteLoop :=
           fun t ↦ if t = 1 then twin else of (p t)
         have hproj_q : proj ∘ qFun = p := by
           ext t
           dsimp only [Function.comp_def, qFun]
           by_cases h1 : t = 1
-          · simp [h1, proj]
-          · simp [h1, proj]
+          · simp only [proj, h1, ↓reduceIte, Path.target]
+          · simp only [proj, h1, ↓reduceIte]
         have hcont : Continuous qFun := by
           rw [continuous_induced_rng, hproj_q]; exact p.continuous
         let q : Path (of u) twin :=
           { toFun := qFun
             continuous_toFun := hcont
-            source' := by have h01 : (0 : unitInterval) ≠ 1 := zero_ne_one; simp [qFun, h01]
+            source' := by have h01 : (0 : unitInterval) ≠ 1 := zero_ne_one; simp only [h01,
+                ↓reduceIte, Path.source, qFun]
             target' := by simp [qFun] }
         refine ⟨q, fun s t hEq ↦ ?_⟩
         by_cases hs : s = 1
         · by_cases ht : t = 1
           · exact hs.trans ht.symm
-          · exfalso; change qFun s = qFun t at hEq; simp [qFun, hs, ht] at hEq
+          · exfalso; change qFun s = qFun t at hEq; simp only [hs, ↓reduceIte, ht, reduceCtorEq,
+              qFun] at hEq
         · by_cases ht : t = 1
-          · exfalso; change qFun s = qFun t at hEq; simp [qFun, hs, ht] at hEq
+          · exfalso; change qFun s = qFun t at hEq; simp only [hs, ↓reduceIte, ht, reduceCtorEq,
+              qFun] at hEq
           · change qFun s = qFun t at hEq
             simp only [qFun, hs, ht, ↓reduceIte] at hEq
             exact hp (of_injective hEq)
@@ -601,29 +603,32 @@ theorem arcConnectedSpace : ArcConnectedSpace HewittStarIndiscreteLoop := by
       · subst hv
         obtain ⟨p, hp⟩ := hloop
         exact ⟨p.symm, fun s t h ↦ by simpa using congrArg unitInterval.symm (hp h)⟩
-      · obtain ⟨p, hp⟩ := arcConnectedSpace_base.exists_injective_path blownPt v (Ne.symm hv)
+      · obtain ⟨p, hp⟩ := injectivelyPathConnectedSpace_base.exists_injective_path blownPt v
+          (Ne.symm hv)
         let qFun : unitInterval → HewittStarIndiscreteLoop :=
           fun t ↦ if t = 0 then twin else of (p t)
         have hproj_q : proj ∘ qFun = p := by
           ext t
           dsimp only [Function.comp_def, qFun]
           by_cases h0 : t = 0
-          · simp [h0, proj]
-          · simp [h0, proj]
+          · simp only [proj, h0, ↓reduceIte, Path.source]
+          · simp only [proj, h0, ↓reduceIte]
         have hcont : Continuous qFun := by
           rw [continuous_induced_rng, hproj_q]; exact p.continuous
         let q : Path twin (of v) :=
           { toFun := qFun
             continuous_toFun := hcont
-            source' := by simp [qFun]
+            source' := by simp only [↓reduceIte, qFun]
             target' := by have h10 : (1 : unitInterval) ≠ 0 := one_ne_zero; simp [qFun, h10] }
         refine ⟨q, fun s t hEq ↦ ?_⟩
         by_cases hs : s = 0
         · by_cases ht : t = 0
           · exact hs.trans ht.symm
-          · exfalso; change qFun s = qFun t at hEq; simp [qFun, hs, ht] at hEq
+          · exfalso; change qFun s = qFun t at hEq; simp only [hs, ↓reduceIte, ht, reduceCtorEq,
+              qFun] at hEq
         · by_cases ht : t = 0
-          · exfalso; change qFun s = qFun t at hEq; simp [qFun, hs, ht] at hEq
+          · exfalso; change qFun s = qFun t at hEq; simp only [hs, ↓reduceIte, ht, reduceCtorEq,
+              qFun] at hEq
           · change qFun s = qFun t at hEq
             simp only [qFun, hs, ht, ↓reduceIte] at hEq
             exact hp (of_injective hEq)
@@ -704,10 +709,10 @@ private theorem tip_mem_starEndTail_iff (b c : Bool) : tip c ∈ starEndTail b �
   have hpos : tip true ∈ starEndTail true := h.choose_spec.choose_spec.2.2.2.1
   have hdisj := disjoint_starEndTail
   cases b <;> cases c
-  · simp [hneg]
-  · simp [disjoint_right.mp hdisj hpos]
-  · simp [disjoint_left.mp hdisj hneg]
-  · simp [hpos]
+  · simp only [hneg]
+  · simp only [disjoint_right.mp hdisj hpos, Bool.true_eq_false]
+  · simp only [disjoint_left.mp hdisj hneg, Bool.false_eq_true]
+  · simp only [hpos]
 
 private def starTailGrow (V : Set Circle) : Set BaseSpace :=
   grow starAttach V (fun _ ↦ ∅) (fun _ ↦ starEndTail)
@@ -801,7 +806,7 @@ private theorem isOpen_starTailGrow_singleton_sdiff {b₀ : Circle} (hb₀ : b�
       · rintro ⟨b, hb, ht⟩
         cases b
         · exact (hanchor_not hb).elim
-        · simpa [hb] using ht
+        · simpa only [hb, ↓reduceIte] using ht
       · intro ht
         by_cases hpos : anchor starAttach i true ∈
             grow starAttach {b₀} (fun _ ↦ ∅) (fun _ ↦ starEndTail)
@@ -882,7 +887,7 @@ private theorem exists_cut_point_of_cross {γH : unitInterval → BaseSpace}
   have hp_ne_neg : p_s ≠ (-1 : Circle) := fun hEq ↦ by
     have hre : (p_s : ℂ).re = (-1 : ℝ) := by
       have := congrArg (fun z : Circle ↦ (z : ℂ).re) hEq
-      simpa using this
+      simpa only [Circle.coe_neg, Circle.coe_one, Complex.neg_re, Complex.one_re] using this
     linarith
   let L : Set Circle := {z ∈ rightSemi | (z : ℂ).im < s}
   let R : Set Circle := {z ∈ rightSemi | s < (z : ℂ).im}
@@ -949,8 +954,9 @@ private theorem exists_cut_point_of_cross {γH : unitInterval → BaseSpace}
     (fun t ht ↦ hpart t ht) hne1 hne2
   exact hdisj.le_bot ⟨ht1, ht2⟩
 
-/-- `HewittStarIndiscreteLoop` is not locally arc connected at `of blownPt`. -/
-theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace HewittStarIndiscreteLoop := by
+/-- `HewittStarIndiscreteLoop` is not locally injectively path connected at `of blownPt`. -/
+theorem not_locallyInjectivelyPathConnectedSpace : ¬LocallyInjectivelyPathConnectedSpace
+    HewittStarIndiscreteLoop := by
   intro hLAC
   let W₀ : Set BaseSpace := starTailGrow rightSemi
   have hW₀_open : IsOpen W₀ := isOpen_starTailGrow isOpen_rightSemi
@@ -994,7 +1000,7 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace HewittStarIndi
     | of x =>
       have hx : x = blownPt := by
         have : proj (γ mid) = blownPt := hmem
-        simpa [hγm, proj] using this
+        simpa only [proj, hγm] using this
       exact hmid_ne0 (hγ_inj (hγm.trans ((congrArg of hx).trans hγ0.symm)))
     | twin =>
       exact hmid_ne1 (hγ_inj (hγm.trans hγ1.symm))
@@ -1023,15 +1029,15 @@ theorem not_locallyArcConnectedSpace : ¬LocallyArcConnectedSpace HewittStarIndi
     | of x =>
       have : x = base starAttach (Circle.exp (Real.arcsin s)) := by
         change proj (γ t) = _ at hEq
-        simpa [hγt, proj] using hEq
+        simpa only [proj, hγt] using hEq
       exact congrArg of this
     | twin =>
       exfalso
       change proj (γ t) = _ at hEq
       rw [hγt] at hEq
       exact hp_ne1 (base_injective hEq).symm
-  have h0im : (r 0 : ℂ).im = 0 := by rw [hr0]; simp
-  have h1im : (r 1 : ℂ).im = 0 := by rw [hr1]; simp
+  have h0im : (r 0 : ℂ).im = 0 := by rw [hr0]; simp only [Circle.coe_one, Complex.one_im]
+  have h1im : (r 1 : ℂ).im = 0 := by rw [hr1]; simp only [Circle.coe_one, Complex.one_im]
   have hcross1 : ((r 0 : ℂ).im < s ∧ s < (r mid : ℂ).im) ∨
       (s < (r 0 : ℂ).im ∧ (r mid : ℂ).im < s) := by
     rw [h0im]
@@ -1057,8 +1063,8 @@ theorem hasClosedPoint : HasClosedPoint HewittStarIndiscreteLoop := by
   have hpre : proj ⁻¹' ({anchorPt} : Set BaseSpace) = {of anchorPt} := by
     ext x
     cases x with
-    | of y => simp [proj]
-    | twin => simp [proj, blownPt_ne_anchorPt]
+    | of y => simp only [mem_preimage, proj, mem_singleton_iff, of.injEq]
+    | twin => simp only [mem_preimage, proj, mem_singleton_iff, blownPt_ne_anchorPt, reduceCtorEq]
   rw [← hpre]
   exact isClosed_singleton.preimage continuous_induced_dom
 

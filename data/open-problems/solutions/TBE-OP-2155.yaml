@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2155
+resolution: consistent
+side: consistent_not
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TrivialRemainderActions.generators
+forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+points: 30
+notes: >-
+  Under PFA, consistent relative to a supercompact cardinal, every autohomeomorphism
+  of ℕ* is trivial. This rules out the required nontrivial map. The positive direction
+  requires such a map together with the other stated conditions in a single model.

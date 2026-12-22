@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import Mathlib.Analysis.InnerProductSpace.Basic
-public import TopologyByExample.Theorems.Metacompactness
-public import TopologyByExample.Theorems.Submetrizable
 
 /-!
 # Open Pure-Topology Problems from *Recent Progress in General Topology III* (Part 2)
@@ -1659,7 +1657,7 @@ operator `T : C(F(𝒜)) → C(F(𝒜))` decomposes as `cI + S` where `range S` 
 Banach-isomorphic to `c₀`? -/
 def KoszmiderZfcPsiCompactFewOperators : Prop :=
   ∃ (𝒜 : Set (Set ℕ)) (K : Type) (_ : TopologicalSpace K) (infPt : K),
-    IsAlmostDisjointFamily 𝒜 ∧ ¬ 𝒜.Countable ∧ CompactSpace K ∧ T2Space K ∧
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 ∧ ¬ 𝒜.Countable ∧ CompactSpace K ∧ T2Space K ∧
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ infPt} (psiTopology 𝒜) _) ∧
     ∀ T : C(K, ℝ) → C(K, ℝ), IsBoundedLinearCK T →
       ∃ (c : ℝ) (i : C(OnePoint ℕ, ℝ) → C(K, ℝ)),
@@ -1677,7 +1675,8 @@ consistent. -/
 def KoszmiderMaSmallEqualCardAdIsomorphicCf : Prop :=
   ∀ (𝒜 𝒜' : Set (Set ℕ)) (K K' : Type) [TopologicalSpace K] [TopologicalSpace K']
     (p : K) (p' : K'),
-    IsAlmostDisjointFamily 𝒜 → IsAlmostDisjointFamily 𝒜' →
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 →
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜' →
     #𝒜 = #𝒜' → #𝒜 < Cardinal.continuum.{0} →
     CompactSpace K → T2Space K → CompactSpace K' → T2Space K' →
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ p} (psiTopology 𝒜) _) →
@@ -1691,7 +1690,7 @@ must `C(F(𝒜))` be Banach-isomorphic to `C(F(𝒜)) × C(F(𝒜))`? The source
 statement here drops that hypothesis, so a proof from it shows the statement consistent. -/
 def KoszmiderMaSmallAdCfIsomorphicSquare : Prop :=
   ∀ (𝒜 : Set (Set ℕ)) (K : Type) [TopologicalSpace K] (p : K),
-    IsAlmostDisjointFamily 𝒜 → #𝒜 < Cardinal.continuum.{0} →
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 → #𝒜 < Cardinal.continuum.{0} →
     CompactSpace K → T2Space K →
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ p} (psiTopology 𝒜) _) →
     AreBanachIsomorphicCK K (K ⊕ K)
@@ -1703,7 +1702,8 @@ Type A (ZFC)]. Do there exist in ZFC two AD families `𝒜` and `𝒜'` of equal
 def KoszmiderZfcEqualCardAdNonisomorphicCf : Prop :=
   ∃ (𝒜 𝒜' : Set (Set ℕ)) (K K' : Type) (_ : TopologicalSpace K) (_ : TopologicalSpace K')
     (p : K) (p' : K'),
-    IsAlmostDisjointFamily 𝒜 ∧ IsAlmostDisjointFamily 𝒜' ∧ #𝒜 = #𝒜' ∧
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 ∧
+    CardinalCharacteristics.IsAlmostDisjointFamily 𝒜' ∧ #𝒜 = #𝒜' ∧
     CompactSpace K ∧ T2Space K ∧ CompactSpace K' ∧ T2Space K' ∧
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜) {x : K // x ≠ p} (psiTopology 𝒜) _) ∧
     Nonempty (@Homeomorph (ℕ ⊕ 𝒜') {x : K' // x ≠ p'} (psiTopology 𝒜') _) ∧
@@ -1723,7 +1723,7 @@ def JuhaszZfcCountableFrechetUncountablePiWeight : Prop :=
 family on `ℕ` of size `ℵ₁` extends to a MAD family by adding at most `ℵ₁` many sets? -/
 def FuchinoGeschkeSoukupAPlusAlephOneEqualsAlephOneLtContinuum : Prop :=
   ℵ₁ < Cardinal.continuum.{0} ∧
-  ∀ 𝒜 : Set (Set ℕ), IsAlmostDisjointFamily 𝒜 → #𝒜 = ℵ₁ →
+  ∀ 𝒜 : Set (Set ℕ), CardinalCharacteristics.IsAlmostDisjointFamily 𝒜 → #𝒜 = ℵ₁ →
     ∃ ℬ : Set (Set ℕ), #ℬ ≤ ℵ₁ ∧ IsMADFamily (𝒜 ∪ ℬ)
 
 /-! ## Section 6: Repovš & Semenov — Continuous Selections of Multivalued Mappings -/
@@ -1898,10 +1898,10 @@ def GerlitsNagyMetricSigmaPropertyImpliesGammaSpace : Prop :=
 
 /-- Removing `ω`-shrinkability in the Reznichenko characterization of `C_p(X)`
 [hart-van-mill-simon-2014-recent-progress-iii, Sakai--Scheepers, Sec. 4.5 (after Theorem 4.48,
-Sakai), p. 768; Type A (ZFC)]. For a Tychonoff space `X`, if `C_p(X)` has the Reznichenko
+Sakai), p. 772; Type A (ZFC)]. For a Tychonoff space `X`, if `C_p(X)` has the Reznichenko
 (weakly Fréchet--Urysohn) property, must every open `ω`-cover `𝒰` of `X` (not only
-`ω`-shrinkable ones) admit pairwise disjoint finite subfamilies `ℱ_n ⊆ 𝒰` such that
-`{⋃₀ ℱ_n | n}` is an `ω`-cover of `X`? -/
+`ω`-shrinkable ones) admit disjoint finite blocks `ℱ_n ⊆ 𝒰` such that every finite subset of
+`X` is contained in one member of each sufficiently late block? -/
 def SakaiReznichenkoCpRemoveOmegaShrinkable : Prop :=
   ∀ (X : Type) [TopologicalSpace X],
     T35Space X →
@@ -1914,11 +1914,11 @@ def SakaiReznichenkoCpRemoveOmegaShrinkable : Prop :=
     ∀ 𝒰 ∈ omegaCovers X,
       ∃ ℱ : ℕ → Set (Set X),
         (∀ n, (ℱ n).Finite ∧ ℱ n ⊆ 𝒰) ∧ Pairwise (fun m n => Disjoint (ℱ m) (ℱ n)) ∧
-        IsOmegaCover (range (fun n => ⋃₀ ℱ n))
+        ∀ F : Finset X, ∀ᶠ n in atTop, ∃ U ∈ ℱ n, (F : Set X) ⊆ U
 
 /-- Removing `ω`-shrinkability in the Pytkeev characterization of `C_p(X)`
 [hart-van-mill-simon-2014-recent-progress-iii, Sakai--Scheepers, Sec. 4.5 (after Theorem 4.48,
-Sakai), p. 768; Type A (ZFC)]. For a Tychonoff space `X`, if `C_p(X)` has the Pytkeev property,
+Sakai), p. 772; Type A (ZFC)]. For a Tychonoff space `X`, if `C_p(X)` has the Pytkeev property,
 must every open `ω`-cover `𝒰` of `X` (not only `ω`-shrinkable ones) admit infinite subfamilies
 `𝒰_n ⊆ 𝒰` such that `{⋂₀ 𝒰_n | n}` is an `ω`-cover of `X`? -/
 def SakaiPytkeevCpRemoveOmegaShrinkable : Prop :=
@@ -2359,7 +2359,7 @@ that both `N` and `G/N` are 2-pseudocompact, must `G` be 2-pseudocompact? -/
 def TkachenkoTwoPseudocompactThreeSpaceHausdorffParatop : Prop :=
   ∀ (G Q : Type) [Group G] [TopologicalSpace G] [Group Q] [TopologicalSpace Q]
     (N : Subgroup G) (π : G →* Q),
-    IsParatopologicalGroup G → T2Space G → IsParatopologicalGroup Q → T2Space Q →
+    IsParatopologicalGroup G → T2Space G → IsParatopologicalGroup Q →
     Continuous π → IsOpenMap π → Surjective π → (∀ g : G, g ∈ N ↔ π g = 1) →
     IsClosed (N : Set G) → IsTwoPseudocompact N → IsTwoPseudocompact Q →
     IsTwoPseudocompact G
@@ -2371,8 +2371,7 @@ such that both `N` and `G/N` are 2-pseudocompact, must `G` be 2-pseudocompact? -
 def TkachenkoTwoPseudocompactThreeSpaceRegularParatop : Prop :=
   ∀ (G Q : Type) [Group G] [TopologicalSpace G] [Group Q] [TopologicalSpace Q]
     (N : Subgroup G) (π : G →* Q),
-    IsParatopologicalGroup G → RegularSpace G → T1Space G →
-    IsParatopologicalGroup Q → RegularSpace Q → T1Space Q →
+    IsParatopologicalGroup G → RegularSpace G → T1Space G → IsParatopologicalGroup Q →
     Continuous π → IsOpenMap π → Surjective π → (∀ g : G, g ∈ N ↔ π g = 1) →
     IsClosed (N : Set G) → IsTwoPseudocompact N → IsTwoPseudocompact Q →
     IsTwoPseudocompact G

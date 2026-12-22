@@ -5,8 +5,11 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.KleinBottle
-public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+public import Mathlib.Topology.MetricSpace.Contracting
+public import TopologyByExample.Spaces.SparseTwin042
+import TopologyByExample.Theorems.PolishSpacesCDHAndTail
+import TopologyByExample.Theorems.SparseTwin085
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Klein bottle is countable dense homogeneous

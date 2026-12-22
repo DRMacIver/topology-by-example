@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4037
+resolution: equivalent
+equivalent_to: TBE-OP-2039
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PearlEquivalentStatements.hyperspace_iff
+points: 60
+notes: >-
+  As observed in issue 46, both formulations use the same Jones set function
+  and the same hyperspaces. The implication remains open.

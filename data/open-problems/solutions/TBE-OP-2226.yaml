@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2226
+resolution: equivalent
+equivalent_to: TBE-OP-1277
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PerfectImagesOfMZero.gruenhage"
+points: 60
+notes: >-
+  An M₀ basis gives every open set as a countable union of clopens, hence normality. The perfect image is normal too. There the finite cozero and finite open cover tests for dimension zero agree by shrinking and Urysohn’s lemma.

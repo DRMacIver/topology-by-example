@@ -5,8 +5,7 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Theorems.Morita.ChibaPrzymusinskiRudin.BingSpace
-public import TopologyByExample.Theorems.Morita.Pairs
+public import TopologyByExample.Theorems.SparseTwin078
 
 /-!
 # Chiba–Przymusiński–Rudin, Proposition 1: the separation and the sets `V_σ`

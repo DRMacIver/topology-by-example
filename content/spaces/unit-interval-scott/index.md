@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-The closed unit interval $[0, 1]$ equipped with the Scott topology of its usual linear order: the open sets are $\emptyset$, $[0, 1]$, and the open upper rays $(a, 1]$ for $a \in [0, 1)$.
+The closed unit interval $[0, 1]$ equipped with the [Scott topology](../../glossary/scott-topology.md) of its usual linear order: the open sets are $\emptyset$, $[0, 1]$, and the open upper rays $(a, 1]$ for $a \in [0, 1)$.
 
 ## Description
 

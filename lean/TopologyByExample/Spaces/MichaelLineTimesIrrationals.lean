@@ -5,11 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Group.FunctionSeries
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.MetricSpace.PiNat
-public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Spaces.MichaelLine
+public import TopologyByExample.Theorems.Paracompactness
 
 /-!
 # The Michael line times the irrationals

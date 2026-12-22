@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0078
+resolution: literature_resolution
+side: disproved
+date: "2026-12-19"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.GlasnerApplications.op0078
+points: 540
+notes: >-
+  This disproves the fixed-point assertion even for a monothetic Polish group.
+  The group has trivial continuous character group and acts continuously
+  on a nonempty compact metrizable space with its generator moving every
+  point. Port and application of A monothetic Polish group answering
+  Glasner’s question, produced by OpenAI Codex and maintained by Sohail
+  Farhangi, theorem Katznelson.Glasner.glasner (16 December 2026).
+  https://github.com/Sohail-Farhangi/Lean-Certificates/tree/edd249e3a16cdc65c8fc4aa1650309e15cfd32ec

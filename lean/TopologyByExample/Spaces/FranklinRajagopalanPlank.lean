@@ -6,23 +6,13 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.GDelta.MetrizableSpace
-public import Mathlib.Topology.Metrizable.Basic
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.FranklinRajagopalan
-import TopologyByExample.Theorems.Category
 import TopologyByExample.Theorems.Compactness
 import TopologyByExample.Theorems.CompactnessVariants
-import TopologyByExample.Theorems.ConnectednessExtremes
-import TopologyByExample.Theorems.CountableChainCondition
-import TopologyByExample.Theorems.Disconnectedness
-public import TopologyByExample.Theorems.GridProperties
-import TopologyByExample.Theorems.Paracompactness
-import TopologyByExample.Theorems.PlankNotNormal
-import TopologyByExample.Theorems.SeparationVariants
-import TopologyByExample.Theorems.SeqCompactProduct
+import TopologyByExample.Theorems.SparseTwin007
+import TopologyByExample.Theorems.SparseTwin009
 
 /-!
 # The product of the Franklin–Rajagopalan space with its one-point compactification

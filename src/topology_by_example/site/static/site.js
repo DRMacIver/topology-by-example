@@ -1658,7 +1658,13 @@
     var prov = opts.prov || "";
     var st = opts.status || "open";
     var rows = list.filter(function (x) {
-      if (st !== "all" && x.st !== st) return false;
+      if (st === "half") {
+        if (x.state !== "half") return false;
+      } else if (st === "unsolved") {
+        if ((x.state || x.st) !== "open") return false;
+      } else if (st !== "all" && x.st !== st) {
+        return false;
+      }
       if (tier && x.g !== tier) return false;
       if (opts.difficulty && x.difficulty !== opts.difficulty) return false;
       if (domain && x.d !== domain) return false;
@@ -1828,11 +1834,12 @@
           var domHref = esc(root + "problems/domain/" + x.d + ".html");
           var au = x.au ? '<span class="op-authors"> — ' + esc(x.au) + "</span>" : "";
           var stLabel = x.stl || (x.st === "solved" ? "Solved" : "Open");
+          var ptsCell = (x.points != null ? Number(x.points).toLocaleString() : "");
           return (
             "<tr>" +
             '<td class="op-cell-id"><a href="' + href + '"><code>' + esc(x.i) + "</code></a></td>" +
             '<td><span class="op-pill op-pill-tier op-tier-' + esc(x.g.toLowerCase()) + '">' + esc(x.g) + "</span></td>" +
-            "<td>" + esc(x.difficulty === "unknown" ? "Unrated" : x.difficulty) + "</td><td>" + esc(x.points) + "</td>" +
+            "<td>" + esc(x.difficulty === "unknown" ? "Unrated" : x.difficulty) + "</td><td>" + ptsCell + "</td>" +
             '<td><a href="' + href + '">' + (x.th || esc(x.t)) + "</a>" + au + "</td>" +
             '<td><a href="' + domHref + '">' + (x.dlh || esc(x.dl)) + "</a></td>" +
             '<td><span class="op-pill op-pill-type">' + esc(x.tyl) + "</span></td>" +
@@ -1872,6 +1879,27 @@
       if (!el) return;
       el.addEventListener(el.tagName === "INPUT" ? "input" : "change", apply);
     });
+    if (typeof URLSearchParams === "function" && window.location && window.location.search) {
+      var params = new URLSearchParams(window.location.search);
+      var setIfValid = function (el, val) {
+        if (!el || val == null || val === "") return;
+        if (el.tagName === "SELECT") {
+          for (var i = 0; i < el.options.length; i++) {
+            if (el.options[i].value === val) { el.value = val; return; }
+          }
+        } else {
+          el.value = val;
+        }
+      };
+      setIfValid(qEl, params.get("q"));
+      setIfValid(tierEl, params.get("tier"));
+      setIfValid(difficultyEl, params.get("difficulty"));
+      setIfValid(domEl, params.get("domain"));
+      setIfValid(typeEl, params.get("type"));
+      setIfValid(provEl, params.get("prov"));
+      setIfValid(statusEl, params.get("status"));
+      setIfValid(orderEl, params.get("order"));
+    }
     if (randBtn) {
       randBtn.addEventListener("click", function () {
         var pool = filtered;
@@ -2166,6 +2194,10 @@
     });
     possible.sort(function (a, b) { return a.unknown.length - b.unknown.length; });
     return { examples, conditional, possible, proof };
+  }
+  if (typeof window !== "undefined") {
+    window.TBX_FIND_EXAMPLES = findExamples;
+    window.TBX_COMPUTE_DETERMINED = computeDeterminedByPins;
   }
 
   function initFinder(box) {
@@ -2565,6 +2597,912 @@
   }
 
 
+  /* ---------- Interactive zoomable UTC bounds chart ---------- */
+
+  var BOUNDS_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+  function boundsNiceTicks(lo, hi, targetTicks) {
+    targetTicks = targetTicks || 6;
+    if (!(hi > lo)) {
+      hi = lo + 1.0;
+    }
+    var span = hi - lo;
+    var raw = span / Math.max(2, targetTicks);
+    var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var step = 10 * mag;
+    var mults = [1, 2, 2.5, 5, 10];
+    for (var i = 0; i < mults.length; i++) {
+      if (mults[i] * mag >= raw - 1e-12) { step = mults[i] * mag; break; }
+    }
+    var tMin = Math.floor(lo / step) * step;
+    var tMax = Math.ceil(hi / step) * step;
+    if (tMin < 0 && lo >= 0) tMin = 0;
+    if (tMax <= tMin) tMax = tMin + step;
+    var ticks = [];
+    var cur = tMin;
+    while (cur <= tMax + step * 1e-6 && ticks.length < 24) {
+      ticks.push(Math.round(cur * 1e6) / 1e6);
+      cur += step;
+    }
+    return { min: tMin, max: tMax, ticks: ticks };
+  }
+
+  function boundsFormatUtcFull(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()) +
+      " " + pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes()) + " UTC";
+  }
+
+  function boundsFormatUtcRange(tMin, tMax) {
+    var d0 = new Date(tMin);
+    var d1 = new Date(tMax);
+    var sameDay = d0.getUTCFullYear() === d1.getUTCFullYear() &&
+      d0.getUTCMonth() === d1.getUTCMonth() &&
+      d0.getUTCDate() === d1.getUTCDate();
+    if (sameDay) {
+      return d0.getUTCFullYear() + "-" + pad2(d0.getUTCMonth() + 1) + "-" + pad2(d0.getUTCDate()) +
+        " · " + pad2(d0.getUTCHours()) + ":" + pad2(d0.getUTCMinutes()) + "–" +
+        pad2(d1.getUTCHours()) + ":" + pad2(d1.getUTCMinutes()) + " UTC";
+    }
+    var spanHours = (tMax - tMin) / 3600000;
+    if (spanHours <= 72) {
+      return BOUNDS_MONTHS[d0.getUTCMonth()] + " " + d0.getUTCDate() + " " +
+        pad2(d0.getUTCHours()) + ":" + pad2(d0.getUTCMinutes()) + " – " +
+        BOUNDS_MONTHS[d1.getUTCMonth()] + " " + d1.getUTCDate() + " " +
+        pad2(d1.getUTCHours()) + ":" + pad2(d1.getUTCMinutes()) + " UTC";
+    }
+    return d0.getUTCFullYear() + "-" + pad2(d0.getUTCMonth() + 1) + "-" + pad2(d0.getUTCDate()) +
+      " – " + d1.getUTCFullYear() + "-" + pad2(d1.getUTCMonth() + 1) + "-" + pad2(d1.getUTCDate()) + " UTC";
+  }
+
+  function boundsUtcTicks(tMin, tMax) {
+    var span = tMax - tMin;
+    if (!(span > 0)) return [];
+    var MIN = 60000;
+    var HOUR = 3600000;
+    var DAY = 86400000;
+    var steps = [
+      15 * MIN, 30 * MIN, 1 * HOUR, 2 * HOUR, 3 * HOUR, 4 * HOUR, 6 * HOUR, 12 * HOUR,
+      1 * DAY, 2 * DAY, 3 * DAY, 5 * DAY, 7 * DAY, 14 * DAY, 30 * DAY
+    ];
+    var step = steps[steps.length - 1];
+    for (var i = 0; i < steps.length; i++) {
+      if (span / steps[i] <= 6.5) { step = steps[i]; break; }
+    }
+    var first = Math.ceil(tMin / step) * step;
+    var out = [];
+    var d0 = new Date(tMin);
+    var d1 = new Date(tMax);
+    var sameDay = d0.getUTCFullYear() === d1.getUTCFullYear() &&
+      d0.getUTCMonth() === d1.getUTCMonth() &&
+      d0.getUTCDate() === d1.getUTCDate();
+    for (var t = first; t <= tMax + 1000 && out.length < 12; t += step) {
+      var d = new Date(t);
+      var lbl;
+      if (step < DAY) {
+        var hhmm = pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes());
+        if (sameDay) {
+          lbl = hhmm;
+        } else if (d.getUTCHours() === 0 && d.getUTCMinutes() === 0) {
+          lbl = BOUNDS_MONTHS[d.getUTCMonth()] + " " + d.getUTCDate();
+        } else {
+          lbl = (out.length === 0 ? BOUNDS_MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + " " : "") + hhmm;
+        }
+      } else {
+        lbl = BOUNDS_MONTHS[d.getUTCMonth()] + " " + d.getUTCDate();
+      }
+      out.push({ t: t, label: lbl });
+    }
+    if (!out.length) {
+      out.push({ t: tMin, label: boundsFormatUtcFull(tMin).slice(5, 16) });
+      out.push({ t: tMax, label: boundsFormatUtcFull(tMax).slice(5, 16) });
+    }
+    return out;
+  }
+
+  function boundsInterpAt(pts, field, tQuery) {
+    if (!pts.length) return 0;
+    if (tQuery < pts[0].t) return pts[0][field];
+    if (tQuery >= pts[pts.length - 1].t) return pts[pts.length - 1][field];
+    for (var i = 1; i < pts.length; i++) {
+      if (pts[i].t > tQuery) {
+        var a = pts[i - 1], b = pts[i];
+        var dt = b.t - a.t;
+        if (!(dt > 0)) return b[field];
+        var frac = (tQuery - a.t) / dt;
+        return a[field] + frac * (b[field] - a[field]);
+      }
+    }
+    return pts[pts.length - 1][field];
+  }
+
+  function initBoundsChart(rootEl) {
+    var dataEl = rootEl.querySelector(".bounds-chart-data");
+    var stage = rootEl.querySelector(".bounds-stage");
+    var toolbar = rootEl.querySelector(".bounds-toolbar");
+    var rangeLabel = rootEl.querySelector(".bounds-range-label");
+    var resetBtn = rootEl.querySelector(".bounds-reset");
+    var tooltip = rootEl.querySelector(".bounds-tooltip");
+    if (!dataEl || !stage) return;
+
+    var cfg;
+    try { cfg = JSON.parse(dataEl.textContent || "{}"); } catch (e) { return; }
+    var rawPts = cfg.points || [];
+    if (rawPts.length < 2) return;
+
+    var pts = rawPts.map(function (p) {
+      var t = Date.parse(p.ts);
+      return {
+        captured: Date.parse(p.captured || p.ts),
+        t: isNaN(t) ? 0 : t,
+        label: p.label,
+        n: p.n,
+        pad: p.pad || 0,
+        uZfc: p.uZfc,
+        uEff: p.uEff,
+        uCons: p.uCons,
+        lZfc: p.lZfc,
+        uRaw: p.uRaw,
+        lRaw: p.lRaw,
+        gap: p.gap
+      };
+    });
+
+    var fullMin = pts[0].t;
+    var fullMax = pts[pts.length - 1].t;
+    if (!(fullMax > fullMin)) return;
+
+    var W = cfg.width || 820;
+    var H = cfg.height || 330;
+    var ml = 52, mr = 168, mt = 42, mb = 38;
+    var pw = W - ml - mr;
+    var ph = H - mt - mb;
+    var clipId = "bounds-clip-" + Math.random().toString(36).slice(2, 9);
+
+    var viewMin = fullMin;
+    var viewMax = fullMax;
+    var activePreset = "all";
+    var dragging = false;
+    var dragStartX = 0;
+    var dragCurX = 0;
+
+    if (toolbar) toolbar.hidden = false;
+
+    var presetBtns = Array.prototype.slice.call(rootEl.querySelectorAll(".bounds-presets button"));
+    var fullSpan = fullMax - fullMin;
+    var presetDur = {
+      "7d": 7 * 86400000,
+      "48h": 48 * 3600000,
+      "24h": 24 * 3600000
+    };
+    presetBtns.forEach(function (btn) {
+      var key = btn.getAttribute("data-range");
+      if (key !== "all" && presetDur[key]) {
+        if (fullSpan <= presetDur[key] * 1.05) {
+          btn.hidden = true;
+        }
+      }
+      btn.addEventListener("click", function () {
+        if (key === "all") {
+          setView(fullMin, fullMax, "all");
+        } else if (presetDur[key]) {
+          setView(Math.max(fullMin, fullMax - presetDur[key]), fullMax, key);
+        }
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        setView(fullMin, fullMax, "all");
+      });
+    }
+
+    function isZoomed() {
+      return viewMin > fullMin + 1000 || viewMax < fullMax - 1000;
+    }
+
+    function setView(t0, t1, preset) {
+      var minSpan = Math.max(60000, fullSpan * 0.002);
+      if (t1 - t0 < minSpan) {
+        var mid = 0.5 * (t0 + t1);
+        t0 = Math.max(fullMin, mid - minSpan * 0.5);
+        t1 = Math.min(fullMax, mid + minSpan * 0.5);
+      }
+      viewMin = Math.max(fullMin, t0);
+      viewMax = Math.min(fullMax, t1);
+      activePreset = preset || null;
+      render();
+    }
+
+    function escSvg(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    var currentScale = null;
+
+    function render() {
+      var t0 = viewMin, t1 = viewMax;
+      var span = Math.max(1, t1 - t0);
+      var xOf = function (t) { return ml + pw * ((t - t0) / span); };
+
+      // Collect y-values visible inside [t0, t1] (including boundary interpolations)
+      var visY = [
+        boundsInterpAt(pts, "uZfc", t0), boundsInterpAt(pts, "uZfc", t1),
+        boundsInterpAt(pts, "uEff", t0), boundsInterpAt(pts, "uEff", t1),
+        boundsInterpAt(pts, "uCons", t0), boundsInterpAt(pts, "uCons", t1),
+        boundsInterpAt(pts, "lZfc", t0), boundsInterpAt(pts, "lZfc", t1)
+      ];
+      var visPts = [];
+      for (var i = 0; i < pts.length; i++) {
+        if (pts[i].t >= t0 - 1000 && pts[i].t <= t1 + 1000) {
+          visPts.push(pts[i]);
+          visY.push(pts[i].uZfc, pts[i].uEff, pts[i].uCons, pts[i].lZfc);
+        }
+      }
+      var yLo = Math.min.apply(null, visY);
+      var yHi = Math.max.apply(null, visY);
+      var yt = boundsNiceTicks(yLo, yHi, 6);
+      var yMin = yt.min, yMax = yt.max;
+      var yOf = function (v) { return mt + ph * (1.0 - (v - yMin) / (yMax - yMin)); };
+
+      var endUEff = boundsInterpAt(pts, "uEff", t1);
+      var endUZfc = boundsInterpAt(pts, "uZfc", t1);
+      var endUCons = boundsInterpAt(pts, "uCons", t1);
+      var endLZfc = boundsInterpAt(pts, "lZfc", t1);
+      var showUEff = Math.abs(endUZfc - endUEff) > 0.05;
+      var showUCons = pts.some(function (p) { return Math.abs(p.uEff - p.uCons) > 0.05; });
+
+      function polyStr(field) {
+        return pts.map(function (p) { return xOf(p.t).toFixed(1) + "," + yOf(p[field]).toFixed(1); }).join(" ");
+      }
+
+      var topPts = pts.map(function (p) { return xOf(p.t).toFixed(1) + "," + yOf(p.uEff).toFixed(1); });
+      var botPts = pts.slice().reverse().map(function (p) { return xOf(p.t).toFixed(1) + "," + yOf(p.lZfc).toFixed(1); });
+      var gapPoly = '<polygon points="' + topPts.concat(botPts).join(" ") +
+        '" fill="#0f766e" fill-opacity="0.07" stroke="none"/>';
+
+      var grid = [];
+      yt.ticks.forEach(function (val) {
+        var yp = yOf(val);
+        var lbl = Math.abs(val - Math.round(val)) < 1e-6 ? String(Math.round(val)) : val.toFixed(1);
+        grid.push('<line x1="' + ml + '" y1="' + yp.toFixed(1) + '" x2="' + (ml + pw) + '" y2="' + yp.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.10"/>');
+        grid.push('<text x="' + (ml - 9) + '" y="' + (yp + 3.5).toFixed(1) + '" text-anchor="end" font-size="11" fill="currentColor" opacity="0.62">' + lbl + '</text>');
+      });
+
+      var xTicks = boundsUtcTicks(t0, t1);
+      var xLabels = [];
+      xTicks.forEach(function (tk) {
+        var xp = xOf(tk.t);
+        if (xp < ml - 2 || xp > ml + pw + 2) return;
+        xLabels.push('<line x1="' + xp.toFixed(1) + '" y1="' + (mt + ph) + '" x2="' + xp.toFixed(1) + '" y2="' + (mt + ph + 4) + '" stroke="currentColor" stroke-opacity="0.28"/>');
+        xLabels.push('<line x1="' + xp.toFixed(1) + '" y1="' + mt + '" x2="' + xp.toFixed(1) + '" y2="' + (mt + ph) + '" stroke="currentColor" stroke-opacity="0.05"/>');
+        var anchor = xp < ml + 28 ? "start" : (xp > ml + pw - 28 ? "end" : "middle");
+        xLabels.push('<text x="' + xp.toFixed(1) + '" y="' + (mt + ph + 19) + '" text-anchor="' + anchor + '" font-size="11" fill="currentColor" opacity="0.65">' + escSvg(tk.label) + '</text>');
+      });
+      var utcAxisNote = (t1 - t0) <= 36 * 3600000 ? "UTC" : "";
+      if (utcAxisNote) {
+        xLabels.push('<text x="' + (ml + pw) + '" y="' + (mt + ph + 33) + '" text-anchor="end" font-size="9.5" fill="currentColor" opacity="0.52">Time of day (UTC)</text>');
+      }
+
+      var lines = [];
+      if (showUEff) {
+        lines.push('<polyline fill="none" stroke="#b91c1c" stroke-opacity="0.40" stroke-width="1.5" stroke-dasharray="3,3" points="' + polyStr("uZfc") + '"/>');
+        lines.push('<polyline fill="none" stroke="#b91c1c" stroke-width="2.3" points="' + polyStr("uEff") + '"/>');
+      } else {
+        lines.push('<polyline fill="none" stroke="#b91c1c" stroke-width="2.3" points="' + polyStr("uZfc") + '"/>');
+      }
+      if (showUCons) {
+        lines.push('<polyline fill="none" stroke="#6d28d9" stroke-width="1.8" stroke-dasharray="5,3" points="' + polyStr("uCons") + '"/>');
+      }
+      lines.push('<polyline fill="none" stroke="#0f766e" stroke-width="2.5" points="' + polyStr("lZfc") + '"/>');
+
+      var dots = [];
+      visPts.forEach(function (p, idx) {
+        var xp = xOf(p.t);
+        var isEnd = idx === visPts.length - 1;
+        var r = isEnd ? 3.6 : 2.2;
+        dots.push('<circle cx="' + xp.toFixed(1) + '" cy="' + yOf(p.uEff).toFixed(1) + '" r="' + r + '" fill="#b91c1c"/>');
+        if (showUCons && (isEnd || Math.abs(p.uEff - p.uCons) > 0.05)) {
+          dots.push('<circle cx="' + xp.toFixed(1) + '" cy="' + yOf(p.uCons).toFixed(1) + '" r="' + (isEnd ? 3.0 : 2.0) + '" fill="#6d28d9"/>');
+        }
+        dots.push('<circle cx="' + xp.toFixed(1) + '" cy="' + yOf(p.lZfc).toFixed(1) + '" r="' + r + '" fill="#0f766e"/>');
+      });
+
+      var rawCallouts = [
+        { y: yOf(endUEff), color: "#b91c1c", name: showUEff ? "Upper bound (eff.)" : "Upper bound (ZFC)", val: endUEff.toFixed(2) + " bits" }
+      ];
+      if (showUCons) {
+        rawCallouts.push({ y: yOf(endUCons), color: "#6d28d9", name: "Consistent bound", val: endUCons.toFixed(2) + " bits" });
+      }
+      rawCallouts.push({ y: yOf(endLZfc), color: "#0f766e", name: "Witness closure", val: endLZfc.toFixed(2) + " bits" });
+      rawCallouts.sort(function (a, b) { return a.y - b.y; });
+
+      var placedY = [];
+      var minSep = 34;
+      rawCallouts.forEach(function (c, i) {
+        var yp = Math.max(mt + 8, Math.min(mt + ph - 12, c.y));
+        if (i > 0 && yp - placedY[i - 1] < minSep) yp = placedY[i - 1] + minSep;
+        placedY.push(yp);
+      });
+      for (var k = placedY.length - 1; k >= 0; k--) {
+        if (k === placedY.length - 1) placedY[k] = Math.min(mt + ph - 4, placedY[k]);
+        else if (placedY[k + 1] - placedY[k] < minSep) placedY[k] = placedY[k + 1] - minSep;
+      }
+
+      var callouts = [];
+      var xRight = ml + pw;
+      var xLbl = xRight + 10;
+      rawCallouts.forEach(function (c, i) {
+        var yl = placedY[i];
+        if (Math.abs(yl - c.y) > 2.5) {
+          callouts.push('<line x1="' + (xRight + 2).toFixed(1) + '" y1="' + c.y.toFixed(1) + '" x2="' + (xLbl - 3).toFixed(1) + '" y2="' + yl.toFixed(1) + '" stroke="' + c.color + '" stroke-opacity="0.45" stroke-width="1"/>');
+        }
+        callouts.push('<text x="' + xLbl + '" y="' + (yl - 1).toFixed(1) + '" font-size="11.5" font-weight="600" fill="' + c.color + '">' + escSvg(c.name) + '</text>');
+        callouts.push('<text x="' + xLbl + '" y="' + (yl + 12).toFixed(1) + '" font-size="11" fill="currentColor" opacity="0.72">' + escSvg(c.val) + '</text>');
+      });
+
+      var endGap = Math.max(0, endUEff - endLZfc);
+      var subText = "Gap: " + endGap.toFixed(2) + " bits" + (isZoomed() ? " (zoomed)" : "");
+
+      var svgStr =
+        '<svg class="bounds-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H +
+        '" role="img" aria-label="' + escSvg(cfg.title || "Combinatorial bounds over time") + '">' +
+        '<defs><clipPath id="' + clipId + '"><rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '"/></clipPath></defs>' +
+        '<text x="' + ml + '" y="22" font-size="13.5" font-weight="600" fill="currentColor">' + escSvg(cfg.title || "") + '</text>' +
+        '<text x="' + xRight + '" y="22" text-anchor="end" font-size="11.5" font-weight="500" fill="currentColor" opacity="0.65">' + escSvg(subText) + '</text>' +
+        '<text x="15" y="' + (mt + ph / 2).toFixed(1) + '" transform="rotate(-90 15 ' + (mt + ph / 2).toFixed(1) + ')" text-anchor="middle" font-size="10.5" fill="currentColor" opacity="0.58">log₂ count (bits)</text>' +
+        grid.join("") +
+        '<g clip-path="url(#' + clipId + ')">' + gapPoly + lines.join("") + dots.join("") + '</g>' +
+        '<line x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (mt + ph) + '" stroke="currentColor" stroke-opacity="0.28"/>' +
+        '<line x1="' + ml + '" y1="' + (mt + ph) + '" x2="' + xRight + '" y2="' + (mt + ph) + '" stroke="currentColor" stroke-opacity="0.28"/>' +
+        xLabels.join("") +
+        callouts.join("") +
+        '<line class="bounds-crosshair" x1="0" y1="' + mt + '" x2="0" y2="' + (mt + ph) + '" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3,3" visibility="hidden"/>' +
+        '<circle class="bounds-hl-u" cx="0" cy="0" r="5" fill="none" stroke="#b91c1c" stroke-width="2" visibility="hidden"/>' +
+        '<circle class="bounds-hl-l" cx="0" cy="0" r="5" fill="none" stroke="#0f766e" stroke-width="2" visibility="hidden"/>' +
+        '<rect class="bounds-brush" x="0" y="' + mt + '" width="0" height="' + ph + '" fill="#0f766e" fill-opacity="0.16" stroke="#0f766e" stroke-width="1" visibility="hidden"/>' +
+        '<rect class="bounds-hit" x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '" fill="transparent" style="cursor:crosshair"/>' +
+        '</svg>';
+
+      var oldSvg = stage.querySelector("svg.bounds-chart");
+      if (oldSvg) {
+        oldSvg.outerHTML = svgStr;
+      } else {
+        stage.insertAdjacentHTML("afterbegin", svgStr);
+      }
+
+      currentScale = { t0: t0, t1: t1, span: span, xOf: xOf, yOf: yOf, showUCons: showUCons };
+
+      if (rangeLabel) {
+        rangeLabel.textContent = isZoomed()
+          ? boundsFormatUtcRange(t0, t1)
+          : (boundsFormatUtcRange(t0, t1) + " · Drag to zoom");
+      }
+      if (resetBtn) resetBtn.hidden = !isZoomed();
+      presetBtns.forEach(function (btn) {
+        var key = btn.getAttribute("data-range");
+        btn.classList.toggle("is-active", key === activePreset);
+      });
+
+      bindSvgEvents();
+    }
+
+    function svgXFromEvent(svg, evt) {
+      var rect = svg.getBoundingClientRect();
+      if (!(rect.width > 0)) return ml;
+      var raw = ((evt.clientX - rect.left) / rect.width) * W;
+      return Math.max(ml, Math.min(ml + pw, raw));
+    }
+
+    function bindSvgEvents() {
+      var svg = stage.querySelector("svg.bounds-chart");
+      var hit = svg && svg.querySelector(".bounds-hit");
+      var brush = svg && svg.querySelector(".bounds-brush");
+      var xhair = svg && svg.querySelector(".bounds-crosshair");
+      var hlU = svg && svg.querySelector(".bounds-hl-u");
+      var hlL = svg && svg.querySelector(".bounds-hl-l");
+      if (!svg || !hit) return;
+
+      function hideHover() {
+        if (xhair) xhair.setAttribute("visibility", "hidden");
+        if (hlU) hlU.setAttribute("visibility", "hidden");
+        if (hlL) hlL.setAttribute("visibility", "hidden");
+        if (tooltip) tooltip.hidden = true;
+      }
+
+      function showHover(sx, sy) {
+        if (!currentScale) return;
+        var tCursor = currentScale.t0 + ((sx - ml) / pw) * currentScale.span;
+        var best = null, bestDist = Infinity, bestY = Infinity;
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i];
+          if (p.t < currentScale.t0 - 1000 || p.t > currentScale.t1 + 1000) continue;
+          var d = Math.abs(p.t - tCursor);
+          // Several snapshots can share an x coordinate. Follow the
+          // nearest marker vertically, preferring the latest on ties.
+          var dy = Math.min(Math.abs(currentScale.yOf(p.uEff) - sy),
+            Math.abs(currentScale.yOf(p.lZfc) - sy),
+            currentScale.showUCons ? Math.abs(currentScale.yOf(p.uCons) - sy) : Infinity);
+          if (d < bestDist || (d === bestDist && dy <= bestY)) {
+            bestDist = d;
+            bestY = dy;
+            best = p;
+          }
+        }
+        if (!best) { hideHover(); return; }
+        var px = currentScale.xOf(best.t);
+        var pyU = currentScale.yOf(best.uEff);
+        var pyL = currentScale.yOf(best.lZfc);
+        if (xhair) {
+          xhair.setAttribute("x1", px.toFixed(1));
+          xhair.setAttribute("x2", px.toFixed(1));
+          xhair.setAttribute("visibility", "visible");
+        }
+        if (hlU) {
+          hlU.setAttribute("cx", px.toFixed(1));
+          hlU.setAttribute("cy", pyU.toFixed(1));
+          hlU.setAttribute("visibility", "visible");
+        }
+        if (hlL) {
+          hlL.setAttribute("cx", px.toFixed(1));
+          hlL.setAttribute("cy", pyL.toFixed(1));
+          hlL.setAttribute("visibility", "visible");
+        }
+        if (tooltip) {
+          var consRow = currentScale.showUCons
+            ? '<div class="bt-row"><span><span class="bt-swatch" style="background:#6d28d9"></span>Consistent</span><strong>' + best.uCons.toFixed(2) + 'b</strong></div>'
+            : "";
+          tooltip.innerHTML =
+            '<div class="bt-time">Captured ' + escSvg(boundsFormatUtcFull(best.captured)) + '</div>' +
+            '<div class="bt-label">' + escSvg(best.label) + '</div>' +
+            '<div class="bt-row"><span><span class="bt-swatch" style="background:#b91c1c"></span>Upper</span><strong>' + best.uEff.toFixed(2) + 'b (' + escSvg(best.uRaw) + ')</strong></div>' +
+            consRow +
+            '<div class="bt-row"><span><span class="bt-swatch" style="background:#0f766e"></span>Witnessed</span><strong>' + best.lZfc.toFixed(2) + 'b (' + escSvg(best.lRaw) + ')</strong></div>' +
+            '<div class="bt-row"><span>Gap</span><strong>' + best.gap.toFixed(2) + ' bits</strong></div>';
+          tooltip.hidden = false;
+          var stRect = stage.getBoundingClientRect();
+          var svgRect = svg.getBoundingClientRect();
+          var tipW = tooltip.offsetWidth || 190;
+          var relX = (px / W) * svgRect.width + (svgRect.left - stRect.left);
+          var leftPos = relX + 14;
+          if (leftPos + tipW > stRect.width - 8) leftPos = Math.max(8, relX - tipW - 14);
+          tooltip.style.left = leftPos.toFixed(0) + "px";
+          tooltip.style.top = "10px";
+        }
+      }
+
+      hit.addEventListener("pointerdown", function (evt) {
+        if (evt.button !== 0) return;
+        dragging = true;
+        dragStartX = svgXFromEvent(svg, evt);
+        dragCurX = dragStartX;
+        hideHover();
+        if (hit.setPointerCapture) {
+          try { hit.setPointerCapture(evt.pointerId); } catch (e) {}
+        }
+        if (brush) {
+          brush.setAttribute("x", dragStartX.toFixed(1));
+          brush.setAttribute("width", "0");
+          brush.setAttribute("visibility", "visible");
+        }
+        evt.preventDefault();
+      });
+
+      hit.addEventListener("pointermove", function (evt) {
+        var sx = svgXFromEvent(svg, evt);
+        if (dragging) {
+          dragCurX = sx;
+          var x0 = Math.min(dragStartX, dragCurX);
+          var x1 = Math.max(dragStartX, dragCurX);
+          if (brush) {
+            brush.setAttribute("x", x0.toFixed(1));
+            brush.setAttribute("width", (x1 - x0).toFixed(1));
+          }
+          if (rangeLabel && currentScale) {
+            var ta = currentScale.t0 + ((x0 - ml) / pw) * currentScale.span;
+            var tb = currentScale.t0 + ((x1 - ml) / pw) * currentScale.span;
+            rangeLabel.textContent = boundsFormatUtcRange(ta, tb);
+          }
+        } else {
+          var rect = svg.getBoundingClientRect();
+          showHover(sx, (evt.clientY - rect.top) * H / rect.height);
+        }
+      });
+
+      function finishDrag() {
+        if (!dragging) return;
+        dragging = false;
+        if (brush) brush.setAttribute("visibility", "hidden");
+        var x0 = Math.min(dragStartX, dragCurX);
+        var x1 = Math.max(dragStartX, dragCurX);
+        if (x1 - x0 >= 10 && currentScale) {
+          var ta = currentScale.t0 + ((x0 - ml) / pw) * currentScale.span;
+          var tb = currentScale.t0 + ((x1 - ml) / pw) * currentScale.span;
+          setView(ta, tb, null);
+        } else if (rangeLabel && currentScale) {
+          rangeLabel.textContent = isZoomed()
+            ? boundsFormatUtcRange(currentScale.t0, currentScale.t1)
+            : (boundsFormatUtcRange(currentScale.t0, currentScale.t1) + " · Drag to zoom");
+        }
+      }
+
+      hit.addEventListener("pointerup", finishDrag);
+      hit.addEventListener("pointercancel", finishDrag);
+      hit.addEventListener("pointerleave", function () {
+        if (!dragging) hideHover();
+      });
+      hit.addEventListener("dblclick", function () {
+        setView(fullMin, fullMax, "all");
+      });
+    }
+
+    render();
+  }
+
+  // ----- unified glossary with faceted search
+
+  var GLOSSARY_KIND_ORDER = {
+    concept: 0,
+    property: 1,
+    construction: 2,
+    cardinal: 3,
+    axiom: 4,
+    family: 5,
+    space: 6
+  };
+
+  function glossaryEntryMatchesQuery(entry, q) {
+    if (!q) return true;
+    var hay = entry.n + " | " + (entry.a ? entry.a.join(" | ") : "") + " | " + (entry.s || "") + " | " + (entry.kl || "") + " | " + (entry.sub || "");
+    return matches(hay, q);
+  }
+
+  function glossaryQueryRank(entry, q) {
+    var fq = fold(q);
+    var fn = fold(entry.n);
+    if (fn === fq) return 0;
+    if (fn.indexOf(fq) === 0) return 1;
+    if (entry.a && entry.a.some(function (a) { return fold(a) === fq; })) return 2;
+    if (entry.a && entry.a.some(function (a) { return fold(a).indexOf(fq) === 0; })) return 3;
+    if (fn.indexOf(fq) >= 0) return 4;
+    if (entry.a && entry.a.some(function (a) { return fold(a).indexOf(fq) >= 0; })) return 5;
+    if (matches(entry.n + " | " + (entry.a ? entry.a.join(" | ") : ""), q)) return 6;
+    return 7;
+  }
+
+  function glossaryMatchesFacet(entry, opts, ignore) {
+    var q = (opts.q || "").trim();
+    if (q && !glossaryEntryMatchesQuery(entry, q)) return false;
+    if (ignore !== "kind" && opts.kinds && opts.kinds.length) {
+      if (opts.kinds.indexOf(entry.k) < 0) return false;
+    }
+    if (ignore !== "topic" && opts.topics && opts.topics.length) {
+      var ts = entry.t || [];
+      if (!opts.topics.some(function (t) { return ts.indexOf(t) >= 0; })) return false;
+    }
+    if (ignore !== "letter" && opts.letter) {
+      if (entry.l !== opts.letter) return false;
+    }
+    return true;
+  }
+
+  function filterGlossaryEntries(entries, opts) {
+    opts = opts || {};
+    var q = (opts.q || "").trim();
+    var sort = opts.sort || "alpha";
+    var hits = entries.filter(function (e) { return glossaryMatchesFacet(e, opts, null); });
+    if (q) {
+      return hits.map(function (e, idx) {
+        return { e: e, r: glossaryQueryRank(e, q), idx: idx };
+      }).sort(function (a, b) {
+        if (a.r !== b.r) return a.r - b.r;
+        if (sort === "kind") {
+          var ka = GLOSSARY_KIND_ORDER[a.e.k] !== undefined ? GLOSSARY_KIND_ORDER[a.e.k] : 99;
+          var kb = GLOSSARY_KIND_ORDER[b.e.k] !== undefined ? GLOSSARY_KIND_ORDER[b.e.k] : 99;
+          if (ka !== kb) return ka - kb;
+        }
+        return a.idx - b.idx;
+      }).map(function (x) { return x.e; });
+    }
+    if (sort === "kind") {
+      return hits.map(function (e, idx) { return { e: e, idx: idx }; }).sort(function (a, b) {
+        var ka = GLOSSARY_KIND_ORDER[a.e.k] !== undefined ? GLOSSARY_KIND_ORDER[a.e.k] : 99;
+        var kb = GLOSSARY_KIND_ORDER[b.e.k] !== undefined ? GLOSSARY_KIND_ORDER[b.e.k] : 99;
+        if (ka !== kb) return ka - kb;
+        return a.idx - b.idx;
+      }).map(function (x) { return x.e; });
+    }
+    return hits;
+  }
+
+  function glossaryFacetCounts(entries, opts) {
+    opts = opts || {};
+    var kinds = {};
+    var topics = {};
+    var letters = {};
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (glossaryMatchesFacet(e, opts, "kind")) {
+        kinds[e.k] = (kinds[e.k] || 0) + 1;
+      }
+      if (glossaryMatchesFacet(e, opts, "topic")) {
+        var ts = e.t || [];
+        for (var j = 0; j < ts.length; j++) {
+          topics[ts[j]] = (topics[ts[j]] || 0) + 1;
+        }
+      }
+      if (glossaryMatchesFacet(e, opts, "letter")) {
+        letters[e.l] = (letters[e.l] || 0) + 1;
+      }
+    }
+    return { kinds: kinds, topics: topics, letters: letters };
+  }
+
+  function initGlossaryBrowser(sec) {
+    var root = sec.getAttribute("data-root") || "";
+    var form = document.getElementById("glossary-controls");
+    var qEl = document.getElementById("glossary-q");
+    var sortEl = document.getElementById("glossary-sort");
+    var resetBtn = document.getElementById("glossary-reset");
+    var countEl = document.getElementById("glossary-count");
+    var countBottomEl = document.getElementById("glossary-count-bottom");
+    var pagerTop = document.getElementById("glossary-pager-top");
+    var pagerBottom = document.getElementById("glossary-pager-bottom");
+    var toolbarBottom = document.getElementById("glossary-toolbar-bottom");
+    var resultsEl = document.getElementById("glossary-results");
+    var kindButtons = Array.prototype.slice.call(sec.querySelectorAll('[data-facet="kind"]'));
+    var topicButtons = Array.prototype.slice.call(sec.querySelectorAll('[data-facet="topic"]'));
+    var letterButtons = Array.prototype.slice.call(sec.querySelectorAll('[data-letter]'));
+    var pageSize = 60;
+
+    var state = { q: "", kinds: [], topics: [], letter: "", sort: "alpha" };
+    var page = 0;
+    var data = null;
+    var topicLabels = {};
+    var kindLabels = {};
+
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+
+    function parseLocation() {
+      var next = { q: "", kinds: [], topics: [], letter: "", sort: "alpha" };
+      var hash = (window.location.hash || "").replace(/^#/, "");
+      var validKinds = {};
+      var validTopics = {};
+      kindButtons.forEach(function (b) { validKinds[b.getAttribute("data-value")] = true; });
+      topicButtons.forEach(function (b) { validTopics[b.getAttribute("data-value")] = true; });
+      if (hash.indexOf("topic-") === 0) {
+        var slug = hash.slice(6);
+        if (validTopics[slug]) next.topics = [slug];
+      } else if (hash.indexOf("kind-") === 0) {
+        var k = hash.slice(5);
+        if (validKinds[k]) next.kinds = [k];
+      } else if (hash && hash.indexOf("=") >= 0) {
+        var hp = new URLSearchParams(hash);
+        if (hp.get("q")) next.q = hp.get("q");
+        if (hp.get("kind")) next.kinds = hp.get("kind").split(",").filter(function (x) { return validKinds[x]; });
+        if (hp.get("topic")) next.topics = hp.get("topic").split(",").filter(function (x) { return validTopics[x]; });
+        if (hp.get("letter")) next.letter = hp.get("letter");
+        if (hp.get("sort") === "kind") next.sort = "kind";
+      } else if (typeof URLSearchParams !== "undefined" && window.location.search) {
+        var sp = new URLSearchParams(window.location.search);
+        if (sp.get("q")) next.q = sp.get("q");
+        if (sp.get("kind")) next.kinds = sp.get("kind").split(",").filter(function (x) { return validKinds[x]; });
+        if (sp.get("topic")) next.topics = sp.get("topic").split(",").filter(function (x) { return validTopics[x]; });
+        if (sp.get("letter")) next.letter = sp.get("letter");
+        if (sp.get("sort") === "kind") next.sort = "kind";
+      }
+      state = next;
+      if (qEl) qEl.value = state.q;
+      if (sortEl) sortEl.value = state.sort;
+    }
+
+    function syncHash() {
+      if (!window.history || !window.history.replaceState) return;
+      var parts = [];
+      if (state.q.trim()) parts.push("q=" + encodeURIComponent(state.q.trim()));
+      if (state.kinds.length) parts.push("kind=" + encodeURIComponent(state.kinds.join(",")));
+      if (state.topics.length) parts.push("topic=" + encodeURIComponent(state.topics.join(",")));
+      if (state.letter) parts.push("letter=" + encodeURIComponent(state.letter));
+      if (state.sort && state.sort !== "alpha") parts.push("sort=" + encodeURIComponent(state.sort));
+      var target = window.location.pathname + (parts.length ? "#" + parts.join("&") : "");
+      try { window.history.replaceState(null, "", target); } catch (e) {}
+    }
+
+    function hasActiveFilters() {
+      return Boolean(state.q.trim() || state.kinds.length || state.topics.length || state.letter || state.sort !== "alpha");
+    }
+
+    function updateFacetUI(counts) {
+      kindButtons.forEach(function (btn) {
+        var v = btn.getAttribute("data-value");
+        var active = state.kinds.indexOf(v) >= 0;
+        var n = counts.kinds[v] || 0;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("is-active", active);
+        btn.classList.toggle("is-empty", !active && n === 0);
+        var span = btn.querySelector(".glossary-chip-count");
+        if (span) span.textContent = n.toLocaleString();
+      });
+      topicButtons.forEach(function (btn) {
+        var v = btn.getAttribute("data-value");
+        var active = state.topics.indexOf(v) >= 0;
+        var n = counts.topics[v] || 0;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("is-active", active);
+        btn.classList.toggle("is-empty", !active && n === 0);
+        var span = btn.querySelector(".glossary-chip-count");
+        if (span) span.textContent = n.toLocaleString();
+      });
+      letterButtons.forEach(function (btn) {
+        var v = btn.getAttribute("data-letter");
+        var active = state.letter === v;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("is-active", active);
+        if (v) {
+          var n = counts.letters[v] || 0;
+          btn.disabled = !active && n === 0;
+        }
+      });
+      if (resetBtn) resetBtn.hidden = !hasActiveFilters();
+    }
+
+    function renderEntry(x) {
+      var nameHtml = x.nh || esc(x.n);
+      var badges = '<span class="glossary-kind-badge glossary-kind-' + esc(x.k) + '">' + esc(x.kl) + "</span>";
+      if (x.sub && x.k === "space") {
+        badges += ' <span class="item-note">(' + esc(x.sub) + ")</span>";
+      } else if (x.sub && (x.k === "cardinal" || x.k === "axiom")) {
+        badges += ' <span class="glossary-symbol">' + esc(x.sub) + "</span>";
+      }
+      var aliasHtml = "";
+      if (x.a && x.a.length) {
+        aliasHtml = ' <span class="glossary-aliases">also ' + esc(x.a.slice(0, 4).join("; ")) + "</span>";
+      }
+      var topicHtml = "";
+      if (x.t && x.t.length) {
+        topicHtml = '<div class="glossary-entry-topics">' + x.t.map(function (slug) {
+          return '<button type="button" class="glossary-topic-tag" data-pick-topic="' + esc(slug) + '">' + esc(topicLabels[slug] || slug) + "</button>";
+        }).join("") + "</div>";
+      }
+      var summaryHtml = x.s ? "<dd>" + (x.sh || esc(x.s)) + topicHtml + "</dd>" : (topicHtml ? "<dd>" + topicHtml + "</dd>" : "");
+      return '<div class="glossary-entry"><dt><a href="' + esc(root + x.h) + '">' + nameHtml + "</a> " + badges + aliasHtml + "</dt>" + summaryHtml + "</div>";
+    }
+
+    var currentHits = [];
+
+    function goToPage(targetZero, scrollUp) {
+      page = targetZero;
+      renderPage();
+      if (scrollUp) scrollIntoViewIfAbove(document.getElementById("glossary-toolbar-top"));
+    }
+
+    function renderPage() {
+      var total = currentHits.length;
+      var pages = Math.max(1, Math.ceil(total / pageSize));
+      if (page >= pages) page = pages - 1;
+      if (page < 0) page = 0;
+      var start = page * pageSize;
+      var slice = currentHits.slice(start, start + pageSize);
+      if (!total) {
+        countEl.textContent = "No matching entries.";
+        resultsEl.innerHTML = '<p class="glossary-empty">No glossary entries match the current filters.</p>';
+      } else {
+        var pageSuffix = pages > 1 ? " (page " + (page + 1) + " of " + pages + ")" : "";
+        countEl.textContent = "Showing " + (start + 1) + "–" + (start + slice.length) + " of " + total.toLocaleString() + " entr" + (total === 1 ? "y" : "ies") + pageSuffix + ".";
+        var html = "";
+        if (state.sort === "kind" && !state.q.trim()) {
+          var lastKind = null;
+          for (var i = 0; i < slice.length; i++) {
+            var item = slice[i];
+            if (item.k !== lastKind) {
+              if (lastKind !== null) html += "</dl>";
+              html += '<h2 class="glossary-group-heading">' + esc(kindLabels[item.k] || item.kl) + '</h2><dl class="glossary-list">';
+              lastKind = item.k;
+            }
+            html += renderEntry(item);
+          }
+          if (lastKind !== null) html += "</dl>";
+        } else {
+          html = '<dl class="glossary-list">' + slice.map(renderEntry).join("") + "</dl>";
+        }
+        resultsEl.innerHTML = html;
+        if (resultsEl.querySelector(".math")) typeset(resultsEl);
+      }
+      renderPaginationBar(pagerTop, page, pages, function (p) { goToPage(p, false); });
+      if (toolbarBottom) {
+        toolbarBottom.hidden = pages <= 1;
+        if (countBottomEl) countBottomEl.textContent = "Page " + (page + 1) + " of " + pages;
+        renderPaginationBar(pagerBottom, page, pages, function (p) { goToPage(p, true); });
+      }
+    }
+
+    function apply(resetPage) {
+      if (!data) return;
+      if (resetPage !== false) page = 0;
+      var entries = data.entries || [];
+      var counts = glossaryFacetCounts(entries, state);
+      updateFacetUI(counts);
+      currentHits = filterGlossaryEntries(entries, state);
+      renderPage();
+    }
+
+    function toggleIn(arr, val) {
+      var idx = arr.indexOf(val);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(val);
+    }
+
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); });
+    if (qEl) qEl.addEventListener("input", function () { state.q = qEl.value; syncHash(); apply(true); });
+    if (sortEl) sortEl.addEventListener("change", function () { state.sort = sortEl.value; syncHash(); apply(true); });
+    kindButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        toggleIn(state.kinds, btn.getAttribute("data-value"));
+        syncHash();
+        apply(true);
+      });
+    });
+    topicButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        toggleIn(state.topics, btn.getAttribute("data-value"));
+        syncHash();
+        apply(true);
+      });
+    });
+    letterButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.letter = btn.getAttribute("data-letter") || "";
+        syncHash();
+        apply(true);
+      });
+    });
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        state = { q: "", kinds: [], topics: [], letter: "", sort: "alpha" };
+        if (qEl) qEl.value = "";
+        if (sortEl) sortEl.value = "alpha";
+        syncHash();
+        apply(true);
+      });
+    }
+    resultsEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-pick-topic]");
+      if (!btn) return;
+      var slug = btn.getAttribute("data-pick-topic");
+      if (slug) {
+        state.topics = [slug];
+        syncHash();
+        apply(true);
+      }
+    });
+    window.addEventListener("hashchange", function () {
+      parseLocation();
+      apply(true);
+    });
+
+    function start() {
+      data = window.TBX_GLOSSARY;
+      if (!data) {
+        countEl.textContent = "Glossary index could not be loaded.";
+        return;
+      }
+      (data.topics || []).forEach(function (pair) { topicLabels[pair[0]] = pair[1]; });
+      (data.kinds || []).forEach(function (pair) { kindLabels[pair[0]] = pair[1]; });
+      parseLocation();
+      apply(true);
+    }
+
+    if (window.TBX_GLOSSARY) start();
+    else window.addEventListener("load", start);
+  }
+
+
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll("#finite-test"), initFiniteTest);
     Array.prototype.forEach.call(document.querySelectorAll(".cardinal-controls"), initCardinals);
@@ -2573,7 +3511,7 @@
     if (diagrams) initDiagramBrowser(diagrams);
     initContents();
     var finder = document.getElementById("finder");
-    if (finder) {
+    if (finder && finder.dataset.managedBy !== "query-ui") {
       if (window.TBX_GRID) initFinder(finder);
       else window.addEventListener("load", function () {
         if (window.TBX_GRID) initFinder(finder);
@@ -2588,6 +3526,8 @@
     Array.prototype.forEach.call(document.querySelectorAll(".grid-panel"), initDynamicGrid);
     Array.prototype.forEach.call(document.querySelectorAll(".op-browser"), initProblemBrowser);
     Array.prototype.forEach.call(document.querySelectorAll(".op-resolved-browser"), initResolvedBrowser);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-bounds-chart]"), initBoundsChart);
+    Array.prototype.forEach.call(document.querySelectorAll(".glossary-browser"), initGlossaryBrowser);
     Array.prototype.forEach.call(document.querySelectorAll(".study"), function (block) {
       initDecide(block, initFilter(block));
     });
@@ -2608,8 +3548,13 @@
       computeGridView: computeGridView,
       filterOpenProblems: filterOpenProblems,
       filterResolvedLog: filterResolvedLog,
+      filterGlossaryEntries: filterGlossaryEntries,
+      glossaryFacetCounts: glossaryFacetCounts,
       paginationItems: paginationItems,
-      pickWeightedProblem: pickWeightedProblem
+      pickWeightedProblem: pickWeightedProblem,
+      boundsNiceTicks: boundsNiceTicks,
+      boundsUtcTicks: boundsUtcTicks,
+      boundsFormatUtcRange: boundsFormatUtcRange
     };
   }
   if (typeof document === "undefined") return;

@@ -5,13 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-public import Mathlib.Topology.Metrizable.Uniformity
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Sharpenings and Counterexamples from Open-Problem Triage Batch 7

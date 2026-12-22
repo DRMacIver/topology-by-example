@@ -29,7 +29,6 @@ from .content import (
     load_content, parse_expr,
 )
 from .construction_knowledge import lean_only_content
-from .construction_lean import render_witnesses
 from .construction_agenda import FairAgenda, StateAntichain
 from .construction_queries import _load_study_inventory, load_recipe_file, parse_recipe, format_summary
 from .frontier import Node, _Bits, _CandidateEvaluator, _apply, _expr_size
@@ -48,36 +47,107 @@ def _defer_sigint():
         signal.pthread_sigmask(signal.SIG_SETMASK, previous)
 
 
+_PRIMITIVE_TYPES = (str, int, float, bool, type(None))
+_DC_FIELDS: dict[type, tuple[str, ...]] = {}
+
+
 def _jsonable(value):
-    if is_dataclass(value):
-        return {f.name: _jsonable(getattr(value, f.name)) for f in fields(value)
-                if not f.name.startswith('_')}
+    cls = type(value)
+    if cls in _PRIMITIVE_TYPES:
+        return value
+    if cls is dict:
+        return {k if type(k) is str else str(k): _jsonable(v) for k, v in value.items()}
+    if cls is tuple or cls is list:
+        return [_jsonable(v) for v in value]
+    if cls is set or cls is frozenset:
+        return sorted((_jsonable(v) for v in value), key=str)
+    dc = _DC_FIELDS.get(cls)
+    if dc is not None:
+        return {name: _jsonable(getattr(value, name)) for name in dc}
+    if is_dataclass(value) and not isinstance(value, type):
+        dc = tuple(f.name for f in fields(cls) if not f.name.startswith('_'))
+        _DC_FIELDS[cls] = dc
+        return {name: _jsonable(getattr(value, name)) for name in dc}
+    if isinstance(value, Path):
+        return str(value)
     if isinstance(value, dict):
         return {str(k): _jsonable(v) for k, v in value.items()}
     if isinstance(value, (tuple, list)):
         return [_jsonable(v) for v in value]
     if isinstance(value, (set, frozenset)):
         return sorted((_jsonable(v) for v in value), key=str)
-    if isinstance(value, Path):
-        return str(value)
     return value
+
+
+_FILE_BYTES_CACHE: dict[str, tuple[tuple[int, int, int], bytes]] = {}
+
+
+def _cached_read_bytes(path: Path) -> bytes:
+    key = str(path)
+    st = path.stat()
+    stamp = (st.st_mtime_ns, st.st_size, st.st_ino)
+    hit = _FILE_BYTES_CACHE.get(key)
+    if hit is not None and hit[0] == stamp:
+        return hit[1]
+    data = path.read_bytes()
+    if len(_FILE_BYTES_CACHE) >= 512:
+        _FILE_BYTES_CACHE.clear()
+    _FILE_BYTES_CACHE[key] = (stamp, data)
+    return data
+
+
+_PKG_DIR = str(Path(__file__).parent)
+_PKG_PY_DIGEST_CACHE: tuple[Any, bytes] | None = None
+_CONDITION_TRANSFERS_BYTES = json.dumps(
+    sorted((cid, op, rule) for (cid, op), rule in CONDITION_TRANSFERS.items())
+).encode()
+
+
+def _pkg_py_digest() -> bytes:
+    global _PKG_PY_DIGEST_CACHE
+    entries = []
+    with os.scandir(_PKG_DIR) as it:
+        for entry in it:
+            name = entry.name
+            if name.endswith('.py'):
+                st = entry.stat()
+                entries.append((name, st.st_mtime_ns, st.st_size, st.st_ino, entry.path))
+    entries.sort()
+    sig = tuple((name, mtime, size, ino) for name, mtime, size, ino, _ in entries)
+    if _PKG_PY_DIGEST_CACHE is not None and _PKG_PY_DIGEST_CACHE[0] == sig:
+        return _PKG_PY_DIGEST_CACHE[1]
+    h = hashlib.sha256()
+    for name, _, _, _, path in entries:
+        h.update(name.encode())
+        h.update(_cached_read_bytes(Path(path)))
+    out = h.digest()
+    _PKG_PY_DIGEST_CACHE = (sig, out)
+    return out
+
+
+try:
+    from ._query import json_dumps as _NATIVE_JSON_DUMPS
+except ImportError:
+    _NATIVE_JSON_DUMPS = None
 
 
 def fingerprint(content):
     """Conservatively invalidate on content or evaluator/search implementation changes."""
-    digest = hashlib.sha256(json.dumps(_jsonable(content), sort_keys=True).encode())
+    jc = _jsonable(content)
+    dumped = (_NATIVE_JSON_DUMPS(jc, sort_keys=True, ensure_ascii=True, compact=False, script=False)
+              if _NATIVE_JSON_DUMPS is not None else None)
+    if dumped is None:
+        dumped = json.dumps(jc, sort_keys=True)
+    digest = hashlib.sha256(dumped.encode())
     digest.update(json.dumps({name: list(getattr(content, name))
                               for name in ('properties', 'theorems', 'operators', 'axioms',
                                            'spaces', 'conditions', 'families')}).encode())
-    digest.update(json.dumps(sorted((cid, op, rule) for (cid, op), rule
-                                    in CONDITION_TRANSFERS.items())).encode())
-    for path in sorted(Path(__file__).parent.glob('*.py')):
-        digest.update(path.name.encode())
-        digest.update(path.read_bytes())
+    digest.update(_CONDITION_TRANSFERS_BYTES)
+    digest.update(_pkg_py_digest())
     for name in ('lean-toolchain', 'lake-manifest.json'):
         path = content.root.parent / 'lean' / name
         if path.exists():
-            digest.update(path.read_bytes())
+            digest.update(_cached_read_bytes(path))
     return digest.hexdigest()
 
 
@@ -101,25 +171,40 @@ class Refutations:
     """Canonical implication clauses with selector-labelled SAT explanations."""
 
     def __init__(self, content, assume):
-        self.solver = Solver(name='g4')
+        try:
+            from ._query import SatSolver as _NativeSat
+        except ImportError:
+            _NativeSat = None
         self.variables = {p: i + 1 for i, p in enumerate(content.properties)}
         for cid in content.conditions:
             self.variables['?' + cid] = len(self.variables) + 1
         self.selectors = {}
         self.clauses = {}
         axioms = set(assume)
+        batch = []
+        base_n = len(self.variables)
         for theorem in list(content.theorems.values()) + induced_implications(content, assume):
             if (theorem.kind != 'implication' or theorem.status != 'lean'
                     or not set(theorem.axioms) <= axioms):
                 continue
             clause = [self.literal(p, v) for p, v in theorem.implication_clause()]
             clause += [-self.variables['?' + cid] for _, cid in theorem.conditions]
-            self.add(clause, {'theorem': theorem.id, 'assumptions': list(theorem.axioms)})
+            selector = base_n + len(self.selectors) + 1
+            self.selectors[selector] = {'theorem': theorem.id, 'assumptions': list(theorem.axioms)}
+            self.clauses[selector] = clause
+            batch.append([-selector, *clause])
         for cid, condition in content.conditions.items():
             for p, v in condition.implied_by:
                 if p in content.properties:
-                    self.add([-self.literal(p, v), self.variables['?' + cid]],
-                             {'condition': cid, 'implied_by': [p, v]})
+                    clause = [-self.literal(p, v), self.variables['?' + cid]]
+                    selector = base_n + len(self.selectors) + 1
+                    self.selectors[selector] = {'condition': cid, 'implied_by': [p, v]}
+                    self.clauses[selector] = clause
+                    batch.append([-selector, *clause])
+        if _NativeSat is not None:
+            self.solver = _NativeSat(batch)
+        else:
+            self.solver = Solver(name='g4', bootstrap_with=batch)
         if not self.solver.solve(assumptions=list(self.selectors)):
             self.close()
             raise ValueError('canonical implication theory is inconsistent in this context')
@@ -397,7 +482,6 @@ class ConstructionSearch:
                 json.dump(data, handle, indent=2)
                 handle.write('\n')
                 handle.flush()
-                os.fsync(handle.fileno())
             temporary.replace(path)
         finally:
             if temporary is not None:
@@ -518,8 +602,6 @@ def main(argv=None):
     parser.add_argument('--saturate', action='store_true', help='continue beyond answered queries')
     parser.add_argument('--near', type=int, default=5)
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--lean-output', type=Path, help='emit Lean witness proofs; compile separately')
-    parser.add_argument('--lean-manifest', type=Path, help='save witness declaration mapping (requires --lean-output)')
     args = parser.parse_args(argv)
     search = None
     can_checkpoint = False
@@ -530,12 +612,10 @@ def main(argv=None):
     try:
         if args.output and args.cache and args.output.resolve() == args.cache.resolve():
             raise ValueError('report output and search cache must be different files')
-        if args.lean_manifest and not args.lean_output:
-            raise ValueError('--lean-manifest requires --lean-output')
-        outputs = [p.resolve() for p in (args.output, args.cache, args.lean_output, args.lean_manifest) if p]
+        outputs = [p.resolve() for p in (args.output, args.cache) if p]
         inputs = {p.resolve() for p in (args.queries, args.study_inventory, args.recipes_file) if p}
         if len(set(outputs)) != len(outputs) or inputs.intersection(outputs):
-            raise ValueError('output, cache, proof, manifest and input files must be different files')
+            raise ValueError('output, cache and input files must be different files')
         if args.cache and args.cache.with_suffix(args.cache.suffix + '.lock').resolve() in inputs | set(outputs):
             raise ValueError('cache lock must be a different file from inputs and outputs')
         if args.cache:
@@ -586,20 +666,6 @@ def main(argv=None):
         results = [dict(query=text, **search.answer(q, near=args.near)) for text, q in zip(texts, queries)]
         if args.cache:
             search.save(args.cache)
-        proof = None
-        if args.lean_output:
-            progress({'phase': 'exporting_lean'})
-            witnesses = [dict(query_index=i, recipe=result['recipe'], assignment=queries[i])
-                         for i, result in enumerate(results) if result['status'] == 'witness']
-            source, manifest = render_witnesses(content, witnesses, assume=args.assume)
-            args.lean_output.parent.mkdir(parents=True, exist_ok=True)
-            args.lean_output.write_text(source)
-            if args.lean_manifest:
-                args.lean_manifest.parent.mkdir(parents=True, exist_ok=True)
-                args.lean_manifest.write_text(json.dumps(manifest, indent=2) + '\n')
-            proof = dict(status='generated-unchecked', source=str(args.lean_output),
-                         source_sha256=hashlib.sha256(source.encode()).hexdigest(),
-                         manifest=manifest)
         opportunities = {}
         for index, result in enumerate(results):
             for item in result.get('near_misses', []):
@@ -623,7 +689,7 @@ def main(argv=None):
                   'inventory': {'counts': inventory.counts, 'skipped_recipes': inventory.skipped_recipes,
                                 'stale_witnesses': inventory.stale_witnesses}
                                if inventory is not None else None,
-                  'lean_proof': proof, 'results': results}
+                  'results': results}
         output = format_summary(report) if args.format == 'text' else json.dumps(report, indent=2) + '\n'
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)

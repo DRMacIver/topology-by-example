@@ -5,13 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import Mathlib.Topology.ContinuousMap.Bounded.Basic
-public import Mathlib.Topology.UrysohnsLemma
-public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
-public import TopologyByExample.Theorems.PolishSpacesProperties
+import Batteries.Linter.Basic
+import Batteries.Linter.Misc
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Contractibility on the real line and countable-dimensional decomposition

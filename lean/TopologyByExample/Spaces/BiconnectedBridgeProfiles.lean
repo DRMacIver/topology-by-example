@@ -5,17 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedBridgeTree
-public import TopologyByExample.Theorems.BiconnectedBridgeTreeNonmetric
-public import TopologyByExample.Theorems.BiconnectedBridgeTreeRegularity
-public import TopologyByExample.Theorems.BiconnectedBridgeCover
-public import TopologyByExample.Theorems.BiconnectedBridgeTransfersSeparation
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
-public import TopologyByExample.Spaces.TychonoffPlank
-public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
-public import TopologyByExample.Theorems.SumCountablyMetacompact
-public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Theorems.TinyBundle059
+public import TopologyByExample.Theorems.TinyBundle053
 
 /-!
 # Biconnected bridge trees over classical spaces

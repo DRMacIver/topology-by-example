@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Separation.GDelta
+import Mathlib.Tactic.TypeStar
 
 /-!
 # Indiscrete spaces

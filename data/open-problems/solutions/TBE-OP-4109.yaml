@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4109
+resolution: proved
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UniversalDescent.op4109
+points: 60
+notes: >-
+  Pull back along a product projection with an isolated tag for each convergence pair.
+  The single-ultrafilter topology from the solution of TBE-OP-3077 lets these tags
+  converge to an extra point. In every lifted convergence to a tagged point, the
+  ultrafilter and point tags agree. This recovers the prescribed joint ultrafilter.

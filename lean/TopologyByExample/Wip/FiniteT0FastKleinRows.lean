@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.FiniteT0FastPerfectRows
 public import TopologyByExample.Wip.FiniteT0FastKlein
-public import TopologyByExample.Wip.FiniteT0FastFixedRows
+public import TopologyByExample.Slices.FiniteT0.FixedPointModelsPart02
 
 /-!
 # A free involution with torsion in homology and nonzero Euler characteristic

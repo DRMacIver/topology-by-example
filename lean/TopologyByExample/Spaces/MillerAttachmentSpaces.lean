@@ -5,18 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.BiconnectedFiniteRemoval
-
-public import Mathlib.Data.Nat.Pairing
-public import TopologyByExample.Spaces.KModifiedMiller
-public import TopologyByExample.Spaces.ArensFort
-public import TopologyByExample.Spaces.ArensSquare
-public import TopologyByExample.Spaces.ScottArensSquare
-public import TopologyByExample.Spaces.MADPsiSpace
-public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
-public import TopologyByExample.Theorems.Separation
-import TopologyByExample.Theorems.SeqCompactProduct
+public import TopologyByExample.Spaces.KModifiedMiller
+public import TopologyByExample.Spaces.MADPsiSpace
+public import TopologyByExample.Spaces.SparseTwin007
+import TopologyByExample.Spaces.FranklinRajagopalanPower
+import Mathlib.Tactic.TypeStar
 
 /-!
 # The Miller separable-remainder attachment functor
@@ -227,7 +221,8 @@ theorem collar_inter {U₁ U₂ : Set D} {ε₁ ε₂ s₁ s₂ : ℝ}
       collar (hCH := hCH) (U₁ ∩ U₂) (min ε₁ ε₂) (min s₁ s₂) := by
   ext w
   cases w with
-  | rem d => simp [collar]
+  | rem d => simp only [collar, ne_eq, Metric.mem_ball, exists_and_left, mem_inter_iff,
+      mem_ofPred_eq, lt_min_iff]
   | old z =>
     simp only [mem_inter_iff, mem_collar_old, Metric.mem_ball, lt_min_iff]
     constructor
@@ -252,7 +247,8 @@ theorem isOpen_old_preimage_collar (U : Set D) (ε s : ℝ) :
       Subtype.val ⁻¹' (Metric.ball (millerOffSeedPoint hCH) ε ∩
         ⋃ n : ℕ, ⋃ (_ : denseMem U n), ⋃ k : ℕ, slotBall hCH n k s) := by
     ext z
-    simp [collar, mem_iUnion]
+    simp only [collar, ne_eq, Metric.mem_ball, exists_and_left, preimage_ofPred_eq, mem_ofPred_eq,
+        preimage_inter, preimage_iUnion, mem_inter_iff, mem_preimage, mem_iUnion, exists_prop]
   rw [heq]
   refine (Metric.isOpen_ball.inter ?_).preimage continuous_subtypeVal
   exact isOpen_iUnion fun n ↦ isOpen_iUnion fun _ ↦ isOpen_iUnion fun k ↦ Metric.isOpen_ball
@@ -302,7 +298,7 @@ theorem isOpenEmbedding_old : IsOpenEmbedding (MillerAttach.old (hCH := hCH) (D 
   · intro V hV
     refine isOpen_iff.mpr ⟨?_, fun _ hd ↦ by rcases hd with ⟨x, -, hx⟩; cases hx⟩
     convert hV
-    ext x; simp
+    ext x; simp only [mem_preimage, mem_image, old.injEq, exists_eq_right]
 
 /-- `MillerAttach.rem` is a closed embedding of `D`. -/
 theorem isClosedEmbedding_rem : IsClosedEmbedding (MillerAttach.rem (hCH := hCH) (D := D)) := by
@@ -494,8 +490,9 @@ theorem isTotallyDisconnected_proj_fiber [TotallyDisconnectedSpace D] (m : Mille
         range MillerAttach.rem := by
       ext w
       cases w with
-      | old x => simp [proj, x.property]
-      | rem _ => simp [proj]
+      | old x => simp only [mem_preimage, proj, ne_eq, mem_singleton_iff, x.property, mem_range,
+          reduceCtorEq, exists_false]
+      | rem _ => simp only [mem_preimage, proj, mem_singleton_iff, mem_range, rem.injEq, exists_eq]
     rw [hfib]
     intro s hs hsc x hx y hy
     let t : Set D := MillerAttach.rem ⁻¹' s
@@ -629,10 +626,11 @@ theorem old_mem_closure_collar {U : Set D} {ε s : ℝ}
   by_cases hnU : denseMem U nk.1
   · refine ⟨hnU, ?_⟩
     have heq : (⋃ (_ : denseMem U nk.1), slotBall hCH nk.1 nk.2 s) =
-        slotBall hCH nk.1 nk.2 s := by simp [hnU]
+        slotBall hCH nk.1 nk.2 s := by simp only [hnU, iUnion_true]
     rw [heq] at hm'
     exact closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall hm'
-  · have hemp : (⋃ (_ : denseMem U nk.1), slotBall hCH nk.1 nk.2 s) = ∅ := by simp [hnU]
+  · have hemp : (⋃ (_ : denseMem U nk.1), slotBall hCH nk.1 nk.2 s) = ∅ := by simp only [hnU,
+      iUnion_of_empty]
     rw [hemp, closure_empty] at hm'
     exact hm'.elim
 
@@ -660,7 +658,7 @@ theorem t2Space [T2Space D] : T2Space (MillerAttach hCH D) := by
       have hv : dist v.val z.val < ε := Metric.mem_ball.mp hvB
       rwa [dist_comm] at hv
     have h2 : dist v.val (millerOffSeedPoint hCH) < ε := Metric.mem_ball.mp hwV.1
-    dsimp [ε] at h1 h2
+    dsimp only [ne_eq, ε] at h1 h2
     linarith
   cases x with
   | old z₁ =>
@@ -722,7 +720,7 @@ theorem t25Space [T25Space D] : T25Space (MillerAttach hCH D) := by
         have hu : dist u.val z.val < ε := Metric.mem_ball.mp huB
         rwa [dist_comm] at hu
       have h2 : dist u.val (millerOffSeedPoint hCH) < ε := Metric.mem_ball.mp hvC.1
-      dsimp [ε] at h1 h2
+      dsimp only [ne_eq, ε] at h1 h2
       linarith [dist_pos.mpr z.property]
     | old v =>
       have hvV : dist v.val (millerOffSeedPoint hCH) ≤ ε :=
@@ -742,7 +740,7 @@ theorem t25Space [T25Space D] : T25Space (MillerAttach hCH D) := by
         exact not_lt_of_gt huG (Metric.mem_ball.mp hu'B)
       have htri := dist_triangle z.val v.val (millerOffSeedPoint hCH)
       rw [dist_comm z.val v.val] at htri
-      dsimp [ε] at hvU hvV
+      dsimp only [ne_eq, ε] at hvU hvV
       linarith [dist_pos.mpr z.property]
   cases x with
   | old z₁ =>
@@ -1021,7 +1019,7 @@ theorem continuous_bumpLift (f : C(D, ℝ)) {ε s : ℝ} (hε : 0 < ε) (hs : 0 
       have hzA : z.val ∈ (ann hCH).annulus (Nat.pair n k) :=
         slotBall_subset_annulus (((half_le_self hs.le).trans hsle).trans (by norm_num)) hzb
       rw [bumpLift_old_of_mem_annulus f ε s hzA, bumpLift_rem]
-      have heval : evalDense f n = f y := by simp [evalDense, hseq]
+      have heval : evalDense f n = f y := by simp only [evalDense, hseq]
       rw [heval]
       have hrpos : 0 < s * (ann hCH).rad (Nat.pair n k) := mul_pos hs ((ann hCH).rad_pos _)
       have hdiv_lt : 2 * dist z.val ((ann hCH).center (Nat.pair n k)) /
@@ -1043,11 +1041,11 @@ theorem continuous_bumpLift (f : C(D, ℝ)) {ε s : ℝ} (hε : 0 < ε) (hs : 0 
           1 - dist z.val (millerOffSeedPoint hCH) / ε := max_eq_right hcut_nonneg
       rw [hbump, mul_one, hcut_eq]
       have hfn_diff : |f y - f d| < η / 2 := by
-        simpa [Real.dist_eq] using (Metric.mem_ball.mp hyV)
+        simpa only [Real.dist_eq] using (Metric.mem_ball.mp hyV)
       have hfn_bound : |f y| ≤ M := by
         have htri : |f y| ≤ |f y - f d| + |f d| := by
-          simpa [sub_add_cancel] using abs_add_le (f y - f d) (f d)
-        dsimp [M]
+          simpa only [sub_add_cancel] using abs_add_le (f y - f d) (f d)
+        dsimp only [M]
         linarith
       have hratio : dist z.val (millerOffSeedPoint hCH) / ε < η / (2 * M) := by
         rw [div_lt_iff₀ hε]
@@ -1322,7 +1320,7 @@ private theorem exists_open_cover_rem_disjoint_closure {A B : Set (MillerAttach 
           have hvlt : dist v.val ((ann hCH).center (Nat.pair n k)) <
               (s d hd / 2) * (ann hCH).rad (Nat.pair n k) := Metric.mem_ball.mp hvb
           have htri := dist_triangle z.val v.val ((ann hCH).center (Nat.pair n k))
-          dsimp [ρ]
+          dsimp only [ne_eq, ρ]
           linarith
       obtain ⟨ρ, hρ, hρfar⟩ := hfar
       let G : Set (MillerAttach hCH D) :=
@@ -1334,7 +1332,8 @@ private theorem exists_open_cover_rem_disjoint_closure {A B : Set (MillerAttach 
         mem_closure_iff.mp hwcl G hGo ⟨z, ⟨hzA, Metric.mem_ball_self hρ⟩, rfl⟩
       obtain ⟨d, hd, hvd⟩ := mem_iUnion₂.mp hvW
       have h1 := hρfar d hd v hvd hvA
-      have h2 : dist z.val v.val < ρ := by simpa [dist_comm] using Metric.mem_ball.mp hvρ
+      have h2 : dist z.val v.val < ρ := by simpa only [ne_eq,
+          dist_comm] using Metric.mem_ball.mp hvρ
       linarith
     · push Not at hexA
       obtain ⟨δ, hδ, N, hN⟩ := (ann hCH).eventually_disjoint_annulus z.property
@@ -1386,12 +1385,12 @@ private theorem exists_disjoint_open_of_countable_covers {X : Type*} [Topologica
     (hUo n).sdiff (isClosed_biUnion_finset (s := Finset.range (n + 1))
       (f := fun k ↦ closure (V k)) (fun _ _ ↦ isClosed_closure) |> fun hc ↦ by
         convert hc using 1
-        ext x; simp)
+        ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range, Order.lt_add_one_iff])
   have hHo : IsOpen H := isOpen_iUnion fun n ↦
     (hVo n).sdiff (isClosed_biUnion_finset (s := Finset.range (n + 1))
       (f := fun k ↦ closure (U k)) (fun _ _ ↦ isClosed_closure) |> fun hc ↦ by
         convert hc using 1
-        ext x; simp)
+        ext x; simp only [mem_iUnion, exists_prop, Finset.mem_range, Order.lt_add_one_iff])
   refine ⟨G, H, hGo, hHo, ?_, ?_, ?_⟩
   · intro a ha
     obtain ⟨n, han⟩ := mem_iUnion.mp (hAU ha)
@@ -1608,7 +1607,7 @@ theorem countablyMetacompactSpace [CountablyMetacompactSpace D] :
   · exfalso
     have h := hU ▸ mem_univ
       (MillerAttach.old ⟨(ann hCH).center 0, (ann hCH).center_ne_base 0⟩ : MillerAttach hCH D)
-    simp at h
+    simp only [sUnion_empty, ne_eq, mem_empty_iff_false] at h
   obtain ⟨u, hu⟩ := hUc.exists_eq_range hUne
   have hu_mem (n : ℕ) : u n ∈ U := hu ▸ mem_range_self n
   have hu_open (n : ℕ) : IsOpen (u n) := hUo _ (hu_mem n)

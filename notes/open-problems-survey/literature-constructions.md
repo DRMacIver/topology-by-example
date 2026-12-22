@@ -18,7 +18,7 @@ intersection. Countability then gives a minimal infinite closed set. That set mu
 the original topology and hence closed in both. The only infinite common closed set is the whole
 space, which contradicts crowdedness. This formalizes the negative result of Tkachenko, Tkachuk,
 Wilson and Yaschenko with an explicit countable minimization argument.
-[Lean proof](../../lean/TopologyByExample/OpenProblems/Solutions/TbeOp1298.lean) · [Theorem 3.6](https://doi.org/10.1090/S0002-9939-99-04984-9)
+[Lean proof](../../lean/TopologyByExample/OpenProblems/Resolved/SetTheoreticFlagship.lean) · [Theorem 3.6](https://doi.org/10.1090/S0002-9939-99-04984-9)
 
 ## Simple four-ods
 
@@ -27,35 +27,45 @@ proofs. For the positive direction, coordinates of a surjective inverse sequence
 and separate points. The pairs of points at least ε apart form a compact set, covered by the
 increasing sequence of open sets on which a coordinate distinguishes the pair. One coordinate
 therefore distinguishes all such pairs. This gives the small-fiber surjection onto the four-od in
-the exact metric used by the catalogue. [Graph-like inverse limits](../../lean/TopologyByExample/OpenProblems/Solutions/GraphLikeLimits.lean)
+the exact metric used by the catalogue. [Graph-like inverse limits](../../lean/TopologyByExample/OpenProblems/Resolved/Opit1GeneralContinuaAlgCp.lean)
 
 For the negative direction, Lemma 7.4 of Hoehn and Maldonado-Garcia gives a finite obstruction.
 At n = 3 the marked graph has a hub and four arms of eight vertices each. Lean rules out every
 combinatorial cover into the infinite triod when δ ≤ 1/3. A bound on how far an eight-step walk can
 travel reduces the unbounded target to a finite enumeration checked by the kernel.
-[Marked four-od obstruction](../../lean/TopologyByExample/OpenProblems/Solutions/IngramWordThree.lean) · [Primary paper, §7](https://arxiv.org/html/2506.11979v1#S7)
+[Marked four-od obstruction](../../lean/TopologyByExample/Theorems/Consolidated/GeneralLayer020.lean) · [Primary paper, §7](https://arxiv.org/html/2506.11979v1#S7)
 
-For a connected family of correctly marked eight-edge walks, the parity argument also proves
-that old vertices with the same image have the same original mark. Applying this to every
-successive subdivision still requires a bridge from its geometric covers to the walk hypotheses.
-[Collision theorem](../../lean/TopologyByExample/OpenProblems/Solutions/IngramExpansionParity.lean)
+The [star-cover theorem](../../content/theorems/marked-graph-star-cover.md)
+turns an open star cover of sufficiently small coordinate oscillation on
+a marked graph into a combinatorial cover. For the prescribed
+[eight-edge expansions](../../content/theorems/marked-graph-expansion.md)
+of a connected graph, the assignment to the subdivided triod can be chosen
+so that old vertices with the same image have the same original mark.
+On the [single marked four-od](../../content/theorems/marked-four-od-triod-collision.md),
+every continuous map to the planar triod identifies two points whose
+coordinate vectors differ by at least 1/3 in the sup norm. For a fixed
+continuous observable on the inverse limit and a compact triod target,
+a uniform lower bound of this kind [passes to the limit](../../content/theorems/inverse-limit-fibre-lower-bound.md)
+if, at arbitrarily late stages, every continuous map to the triod composed
+with the stage projection satisfies the bound.
 
 To settle 3324 one still needs bonding maps, the arc description of nondegenerate proper
 subcontinua, and a proof that arbitrarily fine triod approximations would induce a forbidden
 cover after expansion. Once 3324 is proved, 2035 follows because a continuum whose proper
 nondegenerate subcontinua are arcs is atriodic. A separate implication specializes 2048 at n = 3
 by identifying the planar and coordinate models of each od. The full hierarchy in 2048 needs
-all n ≥ 2. [Atriodicity](../../lean/TopologyByExample/OpenProblems/Solutions/OdLikeAtriodic.lean) · [Planar models](../../lean/TopologyByExample/OpenProblems/Solutions/OdLikePlanarModels.lean)
+all n ≥ 2. [Atriodicity](../../lean/TopologyByExample/OpenProblems/Resolved/Opit1GeneralContinuaAlgCpPart02.lean) · [Planar models](../../lean/TopologyByExample/OpenProblems/Resolved/MultiCatLayer055.lean)
 
 ## Countable dense homogeneity
 
-Van Mill's construction starts with pairwise disjoint embedded Hilbert cubes whose embedding maps
-are dense in the space of self-maps of the Hilbert cube. The explicit copies here are closed
-Z-sets. Their complement is dense, Polish and contractible, and each compact subset of it is
-a Z-set in the ambient cube. The later matching of dense families and the construction of a
-connected rigid open subspace still need proofs. A connected countable dense homogeneous
-metrizable space with a connected nonhomogeneous open subspace would refute 1345, 1331 and 3036.
-[Cube construction](../../lean/TopologyByExample/OpenProblems/Solutions/VanMillCubes.lean) · [Implications](../../lean/TopologyByExample/OpenProblems/Solutions/HomogeneityImplications.lean) · [Van Mill’s paper](https://doi.org/10.4064/fm201-1-3)
+[Van Mill's remainder](../../content/spaces/van-mill-remainder/index.md)
+is a connected Polish countable dense homogeneous space with a
+[dense connected rigid open subspace](../../content/spaces/van-mill-remainder/results/rigid-open-subspace.md).
+Controlled Z-set extensions match the removed cubes and the prescribed
+countable dense subsets. The rigidity argument distinguishes the points of a dense sequence by the
+number of complementary pieces accumulating at them. This gives negative
+answers to 1345, 1331 and 3036.
+[Construction](../../lean/TopologyByExample/Theorems/UnknotVanMill.lean) · [Rigidity](../../lean/TopologyByExample/Theorems/UnknotRigid.lean) · [Applications](../../lean/TopologyByExample/OpenProblems/Resolved/FitzpatrickZhou.lean) · [Van Mill’s paper](https://doi.org/10.4064/fm201-1-3)
 
 ## Pol's light-map question
 

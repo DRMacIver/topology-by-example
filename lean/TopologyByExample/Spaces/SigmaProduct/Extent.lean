@@ -6,8 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.Spaces.SigmaProduct.FiniteDiscrete
-public import TopologyByExample.Theorems.CardinalInvariantDefinitions
-public import TopologyByExample.Theorems.TopologicalGroupDefinitions
+public import TopologyByExample.Theorems.SparseTwin005
+public import TopologyByExample.Theorems.SparseTwin024
 
 /-!
 # Extent and `ℝ`-factorizability of Σ-products

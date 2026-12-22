@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.CrossFan
+public import TopologyByExample.Spaces.VaughanSpace
 
 /-!
 # A countably compact Fréchet–Urysohn space with KC square which is not Hausdorff

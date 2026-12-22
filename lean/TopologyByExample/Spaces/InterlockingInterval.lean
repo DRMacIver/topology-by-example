@@ -5,13 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Order.Filter.Finite
-public import Mathlib.Topology.AlexandrovDiscrete
-public import Mathlib.Topology.Baire.Lemmas
-public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Instances.Real.Lemmas
-public import TopologyByExample.Theorems.AlexandrovSpaces
-public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.SparseTwin015
 
 /-!
 # The interlocking interval topology

@@ -1,10 +1,9 @@
 \chapter{Constructions and Examples}
 \label{chap:atlas}
 
-To realise the \CwCandCount\ allowed combinations of properties, this chapter combines
-constructions on CW-complexes, with their effect on the properties, with a list of compact
-connected CW-complexes serving as examples. Each statement in this chapter has a complete
-Lean~4 proof using only Lean's standard axioms.
+The examples in \Cref{app:zfc} realise \CwZfcCount\ of the \CwCandCount\ candidate profiles.
+Two useful operations are taking products and attaching an interval. The latter can change
+the action of the homeomorphism group while preserving the homotopy type.
 
 \section{Whitehead's Product Theorem and Homotopy--Homology Transfers}
 
@@ -99,3 +98,1521 @@ of its orbit set. Attaching the oscillating cylinder instead retains the same
 homotopy type and again forces a fixed point for every homeomorphism, but now
 the orbit set is infinite. Both attachments still allow fixed-point-free
 continuous maps obtained by retracting to the torus and translating there.
+
+\section{Acyclic factors and four ways to change the symmetries}
+\label{sec:acyclic-products}
+
+Let $K$ denote the acyclic binary icosahedral complex, and put $W=K\vee K$.
+Let $A$ be the acyclic order complex on 84 vertices with Higman fundamental
+group. Its numbers of simplices, starting with the vertices, are
+$84,515,781,437,88$. The four positive-degree integral boundary matrices
+have ranks $83,432,349,88$ respectively, with all nonzero Smith entries
+equal to one. Collapsing a maximal tree in the edge presentation and
+eliminating generators by the triangle relations gives
+\[
+ \pi_1(A)=\langle x_i\ (i\in\Z/4)\mid
+ x_{i+1}x_i x_{i+1}^{-1}=x_i^2\rangle .
+\]
+This group is infinite, nonabelian and torsion-free. Indeed the first two
+relations amalgamate two copies of the group
+$\langle u,v\mid vuv^{-1}=u^2\rangle$ over the shared infinite cyclic
+subgroup. In this amalgam $x_0$ and $x_2$ freely generate, by normal form.
+The last two relations give a second amalgam with the same free subgroup.
+Amalgamating along it gives the displayed group. Finite-order elements
+are conjugate into vertex groups, first in these amalgams and then in
+the ascending HNN extension of $\Z$ defining each two-generator group.
+
+Write $R=\mathbb{RP}^2$, $T=\Sigma R$ and $P=\mathbb{CP}^2$.
+The factor $T$ is simply connected and has just one nonzero reduced
+integral homology group, $\Z/2$ in degree two. In particular passing
+from $A$ to $A\times T$ introduces torsion while preserving rational
+acyclicity and the fundamental group. Multiplication by $S^2$ gives
+Euler characteristic two, and multiplication by $S^3$ gives zero.
+
+\begin{table}[htbp]
+\centering
+\caption{Thirty-one profiles from products with acyclic factors.
+An arc or one oscillating cylinder is attached at a vertex $v$ of $Y$.
+For a pair, identify the left base endpoints with $(v,0)$ and $(v,1)$
+in the prism over $Y$.}
+\label{tab:acyclic-products}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Products $Y$ & Constructions & Profiles \\
+\midrule
+$B\times S^n$, $B=A,A\times T$, $n=2,3$ & All four & 16 \\
+$B\times P$, $B=A,A\times T$ & Arc or one cylinder & 4 \\
+$A\times T,\ K\times R,\ K\times T$ & Prism or one cylinder & 6 \\
+$K\times S^1$ & Arc & 1 \\
+$W\times T\times S^n$, $n=2,3$ & Arc & 2 \\
+$W\times R\times P,\ W\times T\times P$ & Arc & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first line of \Cref{tab:acyclic-products} the sphere is a retract.
+Its antipodal map supplies a fixed-point-free continuous map in each
+case. Nevertheless the two decisions about homeomorphisms are independent.
+
+\begin{itemize}
+\item The prism $Y\times[0,1]$ and the space with an arc have finitely
+many orbits. Each factor admits a finite triangulation. After subdividing
+at the marked coordinate, homeomorphisms fixing the vertex act transitively
+within each open simplex, by coning and extending over cofaces.
+An oscillating cylinder gives infinitely many orbits, even in the pair.
+The gluing points are exactly the cut points in these cylinder attachments.
+Any homeomorphism taking one non-gluing point of a cylinder to another
+point of that cylinder preserves the cylinder, as is seen by deleting
+its gluing point and then taking the closure of the corresponding component.
+\item An arc or a single cylinder forces every homeomorphism to fix the
+gluing point. For the prism, with or without the pair of cylinders, choose
+a continuous family $g_s$ of homeomorphisms of the sphere with $g_0$ fixing
+the marked coordinate and $g_1$ antipodal. On $S^2$ rotate through $\pi s$
+in a plane containing that direction and negate the orthogonal coordinate.
+On $S^3\subset\mathbb C^2$ multiply by $e^{i\pi s}$. Acting trivially on
+the other factors, the map
+\[
+ (y,t)\longmapsto (g_{1-|2t-1|}(y),1-t)
+\]
+exchanges the marked ends and extends by exchanging the two cylinders.
+A fixed point would lie at height $1/2$, where $g_1$ has none.
+\end{itemize}
+
+The rationally acyclic products in the third line give Lefschetz number
+one. In the lines involving $P$ the rational cohomology ring is
+$\Q[u]/(u^3)$ with $|u|=2$, even after the attachments. A self-map sending
+$u$ to $du$ has Lefschetz number $1+d+d^2>0$. This proves the fixed-point
+property in each of those cases.
+
+To distinguish the lines, the $A$ products have infinite torsion-free
+fundamental group. The two $K$ products in the third line have finite
+fundamental group, and the last three lines have infinite fundamental
+group with torsion. In those last lines the circle contributes free first
+homology, $R$ contributes torsion in degree one and $T$ contributes torsion
+in degree two. The fixed-point property separates the products with $P$
+from those with a sphere. Within each line, finiteness of the fundamental
+group, vanishing of the Euler characteristic, the two tests for integral
+homology and the two decisions about homeomorphisms separate the choices.
+
+\section{Torsion in the group and in homology}
+
+Let $L=S^1\vee S^2$. With $K$ and $T$ as in \Cref{sec:acyclic-products},
+consider the four bases below. The group $G$ is binary icosahedral.
+\begin{center}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+$B$ & $\pi_1(B)$ & $H_1(B;\Z)$ & Torsion in $H_*(B;\Z)$ \\
+\midrule
+$L$ & $\Z$ & $\Z$ & No \\
+$L\times T$ & $\Z$ & $\Z$ & Yes \\
+$M$ & $\Z\times\Z/2$ & $\Z\times\Z/2$ & Yes \\
+$L\vee K$ & $\Z*G$ & $\Z$ & No \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $M$ is the order complex of a poset on $0,\ldots,27$. In order from
+$5$ to $27$, the sets of immediate predecessors are as follows. We write
+$01$ for $\{0,1\}$ and use commas inside braces for larger labels.
+\[
+\begin{array}{l}
+01,\ 03,\ 03,\ 12,\ 23,\ 23,\ 24,\ 24,\ 14,\ 14,\ 34,\ 34,\ 012,\\
+\{8,12,13\},\ \{9,11,15\},\ \{10,11,16\},\ \{12,14,17\},\\
+\{5,6,13,15\},\ \{5,7,14,15\},\ \{8,9,14,16\},\\
+\{6,13,16,17\},\ \{7,14,16,17\},\ \{10,13,15,17\}.
+\end{array}
+\]
+Take the breadth-first tree of the comparability graph from $0$, visiting
+neighbours in increasing order. Set its edge labels equal to the identity
+and write $a=g_{2,8}$ and $b=g_{3,7}$. Repeatedly solve the triangle
+equations $g_{ij}g_{jk}=g_{ik}$ whenever two labels are known, scanning
+in lexicographic order. This labels all 103 edges. The only nontrivial
+relators after cyclic reduction come from $(4,11,19)$ and $(4,16,26)$
+and are $b^{-1}a^{-1}b^{-3}a^{-1}$ and $ab^{-1}a^{-1}b$. Thus $b$ and
+$ab^2$ commute and the latter has order two, with no further relations.
+
+The other three lines follow by van Kampen, abelianisation and the homology
+of a wedge or product. In particular $T$ contributes torsion in degree two
+while $G$ contributes none to the abelianisation. Each base has Euler
+characteristic one, by the wedge and product formulae and the count
+$28-103+76=1$ for $M$.
+
+Now take $B\times S^2$ and make each of the four modifications of
+\Cref{sec:acyclic-products}. The sphere is a retract, so the fixed-point
+property fails. The Euler characteristic is two, and the tests in the
+table are unchanged. The four choices of the pair
+$(\mathrm{FinO},\mathrm{HFPP})$ therefore give sixteen distinct profiles.
+
+\section{An octahedron in the universal cover}
+
+The acyclic complex $A$ of \Cref{sec:acyclic-products} has an infinite,
+torsion-free fundamental group. These facts leave its asphericity
+undecided. We can detect a sphere by passing to its universal cover.
+
+The vertices are numbered from $0$ to $83$. The first 25 are minimal.
+The table lists the immediate predecessors of each remaining vertex.
+\begin{center}\footnotesize
+\begin{tabular}{@{}rllrl@{}}
+\toprule
+$v$ & Predecessors & \qquad & $v$ & Predecessors \\
+\midrule
+25 & $ 0,24 $ & & 54 & $ 20,23 $ \\
+26 & $ 2,14 $ & & 55 & $ 20,24 $ \\
+27 & $ 1,16 $ & & 56 & $ 21,23 $ \\
+28 & $ 8,24 $ & & 57 & $ 22,23 $ \\
+29 & $ 10,17 $ & & 58 & $ 21,23 $ \\
+30 & $ 12,14 $ & & 59 & $ 22,23 $ \\
+31 & $ 11,15 $ & & 60 & $ 20,24 $ \\
+32 & $ 13,15 $ & & 61 & $ 21,22,24 $ \\
+33 & $ 11,17 $ & & 62 & $ 55,60 $ \\
+34 & $ 12,17 $ & & 63 & $ 6,9,52 $ \\
+35 & $ 13,17 $ & & 64 & $ 0,10,51,52 $ \\
+36 & $ 11,24 $ & & 65 & $ 56,57,58,59 $ \\
+37 & $ 0,3,16 $ & & 66 & $ 49,50,52,55 $ \\
+38 & $ 4,5,16 $ & & 67 & $ 48,52,53,56 $ \\
+39 & $ 1,11,12 $ & & 68 & $ 12,48,51,53,59 $ \\
+40 & $ 9,12,13 $ & & 69 & $ 15,52,53,57,58 $ \\
+41 & $ 3,4,9 $ & & 70 & $ 7,16,49,50,51,60 $ \\
+42 & $ 2,5,17 $ & & 71 & $ 54,55,56,57,61 $ \\
+43 & $ 1,10,15 $ & & 72 & $ 54,58,59,60,61 $ \\
+44 & $ 11,13,14 $ & & 73 & $ 62,65,71,72 $ \\
+45 & $ 3,5,6,8 $ & & 74 & $ 62,65,66,67,68,69,70 $ \\
+46 & $ 2,4,7,13 $ & & 75 & $ 25,28,37,41,43,47,63,69 $ \\
+47 & $ 7,8,10,14 $ & & 76 & $ 27,29,30,33,43,44,68,70 $ \\
+48 & $ 18,23 $ & & 77 & $ 26,31,32,34,36,40,42,47,70 $ \\
+49 & $ 18,20 $ & & 78 & $ 6,72 $ \\
+50 & $ 19,24 $ & & 79 & $ 8,72 $ \\
+51 & $ 18,19 $ & & 80 & $ 9,14,15,16,17,71,72 $ \\
+52 & $ 18,19 $ & & 81 & $ 35,38,41,42,44,47,63,78,79 $ \\
+53 & $ 19,21,22 $ & & 82 & $ 25,27,29,31,39,40,41,42,44,45,46,47,64,67,68,69,78,80 $ \\
+83 & \multicolumn{4}{l}{$26,28,30,32,33,34,35,36,37,38,39,43,45,46,63,64,66,70,79,80$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take the breadth-first tree from
+vertex $56$, ordering neighbours increasingly. Label tree edges by $1$
+and put
+\[
+ (g_{45,83},g_{46,83},g_{11,83},g_{18,83})=(x_0,x_1,x_2^{-1},x_3).
+\]
+Scan triangles in lexicographic order, using $g_{ij}g_{jk}=g_{ik}$
+to label a third edge immediately whenever two labels are known. After
+nine scans all edges are labelled. Among chains $a<b<c<d$, the initial
+label $g_{ab}$ is trivial in 425 cases. In the other twelve, $(a,b)$
+is $(20,49)$ or $(24,50)$ and the label is $t=x_3^{-1}$.
+
+Take the octahedron with opposite pairs $(20,24),(55,60),(62,80)$.
+The edge labels on it are trivial. Over $\mathbb F_3$ take one variable
+$u_{abc}$ per triangle and impose a row for each tetrahedron,
+\[
+ \epsilon_{ab}u_{bcd}-u_{acd}+u_{abd}-u_{abc}=0,
+ \qquad \epsilon_{ab}=
+ \begin{cases}
+ -1 & \text{if }g_{ab}=t,\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+The matrix has rank 348 by elimination modulo three. Adjoining the eight
+coordinate rows of the octahedron raises the rank to 356. Thus we can
+give $u$ value one on $(24,60,80)$ and zero on the other seven faces.
+
+Lift the sphere. The labels integrate on the universal cover to vertex
+values $q$, with $q(\tilde b)=q(\tilde a)g_{ab}$. This follows by
+simple connectivity and the triangle relations. Start with $q=1$ at
+the lift of $55$ in the sphere. Since $t$ has infinite order, setting
+$w(t^n)=(-1)^n$ and $w(g)=0$ off $\langle t\rangle$ gives a function
+with $w(gt)=-w(g)$. Then $w(q(\tilde a))u_{abc}$ on each lifted
+triangle is a cocycle by the tetrahedron equations. Its value on the
+lifted sphere is $\pm1$. Thus the universal cover has nonzero second
+homology and $A$ is not aspherical.
+
+Use $A$ itself and its prism with one oscillating cylinder attached at a
+vertex. These have the same homotopy type and both have the fixed-point
+property by acyclicity. The first has finitely many homeomorphism orbits
+by triangulation. The second has infinitely many by the cut point argument
+of \Cref{sec:acyclic-products}, since the prism has no cut point.
+
+\section{An aspherical product with torsion in homology}
+
+Give a torus the product cellulation of a four-edge circle and a two-edge
+circle. Divide by the simultaneous half-turn in the first circle and
+reflection fixing the two vertices in the second. The result is a Klein
+bottle, with a cellulation by four rectangles. Subdivide barycentrically
+and wedge a circle to it at a vertex. Call the resulting complex $D$.
+It is aspherical. Its universal cover is a tree of planes and lines joined
+at points. Each finite subtree gives a contractible union, and the image
+of a sphere lies in such a union by local finiteness and compactness.
+The Klein bottle contributes a summand of order two in first homology,
+by abelianising $\langle a,b\mid aba^{-1}=b^{-1}\rangle$.
+
+Let $\Theta$ be the theta graph with branch vertices $p,q$. Both $D$ and
+$\Theta$ have Euler characteristic $-1$. Thus $Y=D\times\Theta$ has
+Euler characteristic one. It is aspherical, with torsion in homology
+and an infinite nonabelian fundamental group. Cycling the three edges
+of $\Theta$ and interchanging $p$ and $q$ gives a homeomorphism without
+fixed points.
+
+As in \Cref{sec:acyclic-products}, attach an arc or one oscillating
+cylinder, or take the prism with or without two oscillating cylinders.
+In the paired case use $(v,p,0)$ and $(v,q,1)$, where $v$ is a vertex
+of $D$. The graph symmetry combined with reflection in the interval
+exchanges these points, so extends by interchanging the cylinders.
+This gives all four combinations of $\mathrm{FinO}$ and $\mathrm{HFPP}$,
+with FPP false throughout since the graph is a retract.
+
+\section{Completing the acyclic cases}
+
+A second finite complex $E$ has the same homology and fundamental group
+as $A$ but is aspherical. It is convenient to describe the construction
+before the subdivision into simplices.
+
+Write $C$ for the face order of a four-edge circle. Its vertices are $c_i$
+and the edge $d_i$ joins $c_i$ to $c_{i+1}$, with indices modulo four.
+Let $J$ have order $0<1>2<3>4$. Take four copies of $C\times J$, indexed
+by $b\in\Z/4$, and one extra point $v$. For each $b$ put
+$z_j=(b-1,c_0,j)$. The six points $v,z_0,\ldots,z_4$ form the suborder
+$L_b$ with $v<z_0,z_4$ and the comparisons of $J$ on the $z_j$.
+Use the following two maps to $L_b$.
+\[
+\begin{array}{c|cccccccc}
+ & c_0 & d_0 & c_1 & d_1 & c_2 & d_2 & c_3 & d_3\\
+\hline
+ f_0 & v & z_1 & z_2 & z_3 & v & v & v & v\\
+ f_4 & v & z_1 & z_2 & z_3 & v & z_1 & z_2 & z_3
+\end{array}
+\]
+Adjoin the comparisons $f_j(c)<(b,c,j)$ for $c\in C$ and $j=0,4$,
+and take transitive closure. The complex $E$ is the order complex of
+these $1+4\cdot 40=161$ points.
+
+Each block consists of the $b$th copy and $L_b$. Its order complex
+is a union of two subcomplexes. The first uses $L_b$ and levels
+$0,1,3,4$. Lower levels $1,3$ to $0,4$ respectively and then send the
+end levels to $L_b$ by $f_0,f_4$. These order maps decrease each point,
+so give a homotopy retraction. The second subcomplex uses levels $1,2,3$
+and similarly retracts to level $2$. The intersection consists of the
+two circles at levels $1,3$. The maps to level $2$ both have degree one.
+In the order complex of $L_b$, sending $z_0,z_4$ to $v$ collapses
+the triangles $[v,z_0,z_1]$ and $[v,z_4,z_3]$ onto the corresponding
+edges of the circle $S_b=(v,z_1,z_2,z_3,v)$. After this retraction
+the two maps to $S_b$ have degrees one and two, by the displayed table.
+
+It follows that the block is aspherical. Its universal cover is a tree
+of contractible pieces meeting along contractible lifts of circles,
+since all four circle maps induce injections on fundamental groups.
+Van Kampen gives the group $\langle a,t\mid tat^{-1}=a^2\rangle$.
+Here $a$ runs round $S_b$ and the stable letter $t$ runs round
+$S_{b+1}$, oriented to conjugate $a$ to its square. The abelianisation
+is infinite cyclic on $t$. There is no higher homology, since the two
+columns in the Mayer--Vietoris map on first homology are $(1,-1)$ and
+$(2,-1)$.
+
+Combine blocks $0,1$ and blocks $2,3$ separately. In each pair the
+intersection retracts to a circle representing the stable letter in
+the first block and the base generator in the second. The two pairs
+meet in $L_0\vee L_2$, which retracts to $S_0\vee S_2$.
+The fundamental group injections follow from the amalgam normal forms
+in \Cref{sec:acyclic-products}. Thus the same tree argument gives
+asphericity at both steps, and the resulting fundamental group is
+Higman's group. In each pair only the second stable letter survives
+in positive homology. The classes of $S_0,S_2$ map to generators of
+the two different cyclic summands. Mayer--Vietoris now gives acyclicity.
+
+As with $A$, take both $E$ and a prism over $E$ with one oscillating
+cylinder attached. Once again these have the fixed-point property and
+differ in finiteness of their orbit sets. They realise the last two
+acyclic profiles. All twelve acyclic candidates occur.
+
+\section{Torsion from a Klein bottle and a torus}
+\label{sec:torsion-prisms}
+
+Reverse the order defining $E$ and call the resulting order $H$. This
+leaves the order complex unchanged. Let $F$ be the face order of a
+two-edge circle with vertices $a_0,a_1$ and edges $b_0,b_1$. The map
+$i:F\to H$ taking these four elements, in order, to $z_1,z_3,z_2,v$
+of $L_1$ identifies the circle with $S_1$. In particular it induces an
+injection on fundamental groups. Write $p:C\to F$ for the double
+covering given by reducing indices modulo two on both vertices and edges.
+
+For order maps $f:W\to X$ and $g:W\to Z$ form $M(f,g)$ on the disjoint
+union of $X,Z,W$. Keep the given orders and add
+\[
+ x<w \iff x\le f(w),\qquad z<w \iff z\le g(w)
+ \qquad(x\in X,\ z\in Z,\ w\in W).
+\]
+Every chain lies in one of $X\sqcup W$ and $Z\sqcup W$. The two
+subcomplexes retract onto the two targets by sending $w$ to $f(w)$
+or $g(w)$, respectively. These are decreasing order maps and hence
+give homotopy retractions fixing the targets. The intersection is the
+order complex of $W$. Thus this union has the homotopy type of the
+double mapping cylinder of the two realised maps. Indeed the retraction
+homotopies give maps from the two ordinary mapping cylinders, agreeing
+on the middle copy of $|W|$. Each map is a homotopy equivalence and
+the gluing is along subcomplexes. In particular, aspherical terms and
+injections on fundamental groups give an aspherical union by the tree
+argument above. We use $|X\times Z|=|X|\times |Z|$ via the usual
+triangulation of products of simplices by chains in a grid.
+
+Take the sixteen-element face order of the Klein bottle used for $D$
+before wedging on the extra circle. Projection to the first circle
+modulo the half-turn has a section $s$ at the fixed vertex $a_0$ of the
+reflection. Form $U_1=|M(s,i)|$ on $16+161+4=181$ vertices.
+The section splits the projection on fundamental groups. In the
+abelianisation $\Z\oplus\Z/2$ of the Klein bottle group its class
+generates a free direct summand. Thus $U_1$ is aspherical and
+Mayer--Vietoris leaves just $\Z/2$ in degree one in reduced homology.
+
+For torsion one degree higher form
+\[
+ Q=M(\mathrm{id}_C\times i,p\times\mathrm{id}_F),\qquad
+ U_2=|M(t,i)|,\qquad t(a)=(a,a_0)\in F\times F\subseteq Q.
+\]
+The second order has $8\cdot161+16+32+161+4=1501$ elements.
+In $Q$ the two maps out of $C\times F$ induce injections on
+fundamental groups. Projection to $F$ by the first coordinate on the
+torus and by $p$ on the first coordinate elsewhere splits $t$.
+Thus both gluings give aspherical complexes.
+
+On first homology the two columns for $Q$ are $(1,-2,0)$ and
+$(0,0,-1)$ in the bases of $C\times H$ and $F\times F$. The cokernel
+is infinite cyclic on the horizontal torus class. In degree two the
+map sends $1$ to $-2$ in the torus summand. Its cokernel gives
+$H_2(|Q|;\Z)=\Z/2$. Injectivity gives vanishing in degrees at least three. The final
+attachment kills precisely the horizontal generator, leaving
+$\widetilde H_2(U_2;\Z)=\Z/2$ as the only nonzero reduced group.
+
+Both fundamental groups contain Higman's group and are torsion-free
+by compact asphericity. Take the four bases
+\[
+ U_1,\quad U_2,\quad U_1\times\Sigma\mathbb{RP}^2,\quad
+ U_1\times\mathbb{CP}^2.
+\]
+The last two cease to be aspherical since their simply connected
+second factors are noncontractible retracts. The first three bases
+are rationally acyclic. On the last, rational cohomology is generated
+by the degree-two class of the plane, so every self-map has Lefschetz
+number $1+d+d^2>0$ for its multiplier $d$ on that class.
+Take the prism over each base, either alone or with one oscillating
+cylinder attached at a vertex. The same cohomology calculations apply
+to both choices and give the fixed-point property. The bare prism has
+finitely many orbits by the product action. Interior and boundary points
+over an open top cell have different local homology. The attachment
+has a unique cut point and infinitely many orbits as in
+\Cref{sec:acyclic-products}.
+
+\section{Aspherical complexes with the homology of spheres}
+
+Let $\tau$ be the half-turn of $F$ interchanging the two vertices and
+the two edges. The order defining
+\[
+ B_2=|M(i,i\circ\tau)|
+\]
+has $161+161+4=326$ elements. As before the injections on fundamental
+groups give asphericity. The two halves are acyclic and the intersection
+is a circle. Mayer--Vietoris gives the integral homology of $S^2$.
+Interchanging the two copies of $H$ and applying $\tau$ in the middle
+defines an order involution moving every element.
+
+For a three-dimensional homology class first adjoin $F$ to $H\times H$
+by the comparisons
+\[
+ (x,y)<u \iff x\le i(u)\ \text{and}\ y\le i(\tau u)\qquad(u\in F).
+\]
+Call the resulting order $Z$. Sending each $u$ to the pair on the right
+retracts $Z$ onto $H\times H$. Thus $|Z|$ is acyclic and aspherical,
+and projection to the first factor shows that $F$ still injects on
+fundamental groups. Now set
+\[
+ B_3=|(F\times Z)\cup(Z\times F)|\subseteq |Z\times Z|.
+\]
+The order has $8(161^2+4)-16=207384$ elements. Both rectangles
+are upper sets, so every chain lies in one of them. Their intersection
+is a torus and its fundamental group injects into both rectangle
+groups. This proves asphericity. The two projections of the torus give
+an isomorphism from its first homology to the sum of the first homology
+groups of the rectangles, up to a sign. Each rectangle has the homology
+of a circle. Thus the torus fundamental class gives the only nonzero
+reduced homology group of $B_3$, an infinite cyclic group in degree three.
+
+On $Z$ interchange the two factors of $H\times H$ and apply $\tau$
+on $F$. Acting in both coordinates of $B_3$ moves every vertex
+because at least one coordinate is in $F$. For both $B_2$ and $B_3$
+the involution on the realisation is free. The support of a fixed point
+would be a nonempty invariant chain, and an order automorphism of a
+finite chain fixes all its elements.
+
+For $d=2,3$ take $Y=B_d$ or $B_d\times U_2$. In the tables the latter product
+is labelled $B_d\times D$, with $D=U_2$. The extra factor introduces
+integral torsion, preserves the Euler characteristic and leaves first
+homology zero. Both choices are aspherical and have nontrivial perfect
+fundamental group, since simple connectivity would imply contractibility.
+Extend the free involution over $U_2$ by the identity.
+
+In $Y\times[0,1]$ use the following four choices. Take the prism alone,
+attach an arc at $(x,0)$, attach one oscillating cylinder at a vertex,
+or attach two at $(x,0)$ and $(y,1)$, where $x,y$ are vertices exchanged
+by the free involution. The involution and reflection of the interval
+act freely on the prism and extend to the paired attachment. In the
+single attachments every homeomorphism fixes the attaching point by
+the cut point arguments of \Cref{sec:acyclic-products}. All four
+retract onto $Y$, so none has the fixed-point property. Exactly the
+two choices without cylinders have finitely many orbits. These four
+choices for each of the four bases give sixteen distinct profiles.
+
+\section{A bundle over the real projective plane}
+
+Write $R=\mathbb{RP}^2$. The quotient
+\[
+ B=(S^2\times R\times R)/\bigl((x,a,b)\sim(-x,b,a)\bigr)
+\]
+is a connected closed six-manifold. Projection to $[x]$ has fibre
+$R\times R$, with a local lift of $[x]$ ordering the two factors.
+Give each projective plane its usual three cells. Lift each base
+characteristic map to a closed hemisphere and take its product with
+the two fibre characteristic maps, followed by the quotient. This
+gives $27$ cells. Over an open base cell the lift picks a unique
+representative. On the boundary at least one dimension drops, and a
+change of lift preserves the sum of the two fibre dimensions.
+Compactness and Hausdorffness give the weak topology.
+
+The simply connected covering space $(S^2)^3$ has two independent
+sign changes in the last two coordinates and the symmetry
+$(x,y,z)\mapsto(-x,z,y)$. These generate a group of order eight acting
+transitively on each fibre. It is dihedral, since the last symmetry
+interchanges the two sign changes by conjugation. Its image under the
+permutation of the last two coordinates detects an element of order two
+in first homology.
+
+By the rational K\"unneth formula, a section $x\mapsto(x,a,a)$ of the
+first projection induces a homology isomorphism onto the double cover
+$S^2\times R\times R$. Its composite with the covering map factors
+through $R$. Hence the covering map kills all positive rational homology.
+Composing with transfer gives twice the identity downstairs, so $B$
+is rationally acyclic.
+
+Take $B$ alone and its products with $S^2,S^3,\mathbb{CP}^2$.
+All four are homogeneous by connectedness and Euclidean charts, and
+all have the same fundamental group. Their Euler characteristics
+are $1,2,0,3$ respectively. The sphere products have a fixed-point-free
+homeomorphism by the antipodal map. The other two have the fixed-point
+property by rational acyclicity and the projective plane calculation,
+respectively.
+
+\section{Two surfaces made from six squares}
+
+Draw three edges $e_0,e_1,e_2$ from $P$ to $Q$ and call the graph
+$\Theta$. Let $C_j$ be the circle omitting $e_j$. Join two copies of
+$\Theta$ with the three cylinders $C_j\times[0,1]$, matching the
+labels at both ends. A second surface results from reversing the
+parameter on both edges at the right end of cylinder zero. Write $\tau$
+for parameter reversal and $s$ for the permutation of edges $1,2$
+preserving parameters.
+
+There are four vertices, twelve edges and six squares. Every edge
+belongs to two squares. At each vertex the horizontal direction $e_i$
+and the vertical direction of cylinder $j$ bound a corner precisely
+when $i\ne j$. Thus the link is a hexagon. Both complexes are closed
+connected surfaces, hence homogeneous, and have Euler characteristic
+$-2$. Each $C_j$ is a retract of $\Theta$, by mapping the omitted
+edge onto either remaining edge. The circle injections therefore
+give asphericity by the tree of spaces argument. Projection along the
+circles onto a fresh copy of $\Theta$ induces a surjection onto a free
+group of rank two. Indeed one can follow each cylinder longitudinally
+from $P$ to $P$, traversing an edge from $P$ to $Q$ at the same time
+in the reversed cylinder.
+
+Put $u=e_1-e_2$, $v=e_2-e_0$, $w=e_0-e_1$ in the cycle group of
+$\Theta$. The Mayer--Vietoris map on first homology has columns
+\[
+ (u,-u),\quad(v,-v),\quad(w,-w),
+\]
+with $(u,u)$ replacing the first in the twisted case. The last two
+columns identify the two copies of the cycle group since $v,w$ form
+a basis. The remaining relation is zero or $2u=0$. The kernel in
+degree zero has rank two, from the three cylinders joining the same
+two ends. Thus first homology is $\mathbb Z^4$ or
+$\mathbb Z^3\oplus\mathbb Z/2$, respectively. Second homology,
+the kernel of the displayed map, is $\mathbb Z$ or zero.
+
+In the first surface exchange the ends by $s\tau$ and reflect the
+interval while applying $s\tau$ on the circles. In the second exchange
+the ends by $s$, again reflecting the interval, and use $s$ on the two
+exchanged cylinders and $s\tau$ on cylinder zero. The twist makes the
+two prescriptions agree at the seams. In both surfaces only the middle
+circle of cylinder zero could contain a fixed point, and $s\tau$ acts
+there by a half-turn.
+
+The two surfaces and their products with $S^2$ give four profiles.
+The sphere removes asphericity and preserves the distinction in
+integral torsion. Multiplying the first surface by $\mathbb{RP}^2$
+also removes asphericity and introduces an element of order two in
+the fundamental group. The free involutions extend over all three
+products by the identity.
+
+\section{Monodromy over the circle}
+
+Consider the two quotients
+\[
+ T=(S^1\times S^2)/((z,x)\sim(-z,-x)),\qquad
+ M=(\mathbb R\times (S^1)^3)/((t,y)\sim(t+1,c(y))),
+\]
+where $c$ cycles the three factors. Projection to $z^2$ or to
+$t\bmod 1$ gives a locally trivial bundle. Both total spaces are
+closed connected manifolds and hence homogeneous. Both admit
+fixed-point-free homeomorphisms, given by negating $x$ in $T$ and
+adding $1/2$ to $t$ in $M$.
+
+Lift the projective cells of $\mathbb{RP}^1$ to both sheets of $S^1$
+and those of $\mathbb{RP}^2$ to one hemisphere in each dimension of
+$S^2$. Their products give twelve cells in $T$, as the preferred lift
+in the second factor specifies a unique representative on each open
+cell. On the boundary at least one cell dimension drops.
+The universal cover $\mathbb R\times S^2$ has generator
+$(t,x)\mapsto(t+1,-x)$, using $z=\exp(\pi i t)$. In particular
+the action on second homology is multiplication by $-1$. This rules
+out an H-space structure. Indeed lift multiplication to the universal
+cover, choosing the lift $\widetilde\mu$ for which
+$\widetilde\mu(\tilde e,\tilde e)=\tilde e$ at the chosen lift of the unit.
+Both restrictions at $\tilde e$ are homotopic to the identity relative
+to $\tilde e$, by lifting the unit homotopies. Move the first input
+along a path from $\tilde e$ to $d\tilde e$ for a deck transformation
+$d$. The homotopy ends at
+\[
+ \widetilde\mu(d\tilde e,x)=d\widetilde\mu(\tilde e,x).
+\]
+Both sides lift the same map and agree at $x=\tilde e$ by the
+lifted right unit homotopy. Hence $d$ is homotopic to the identity.
+
+In degrees two and three the involution of the double cover
+$S^1\times S^2$ acts by $-1$ on rational homology. Transfer embeds
+the rational homology of $T$ in the invariant part, so both groups
+downstairs vanish. Torsion-free integral homology would therefore
+vanish in both degrees as well, contradicting the mod-two fundamental
+class by the universal coefficient theorem.
+
+In $M$ take the eight product cells of the fibre at time zero and
+their products with the open time interval. The time-one identification
+permutes fibre cells of like dimension, giving cell counts $1,4,6,4,1$.
+The universal cover is $\mathbb R^4$. Its deck group is generated by
+integral fibre translations and the time shift with cyclic permutation.
+This gives the nonabelian semidirect product $\mathbb Z^3\rtimes\mathbb Z$.
+
+Cover the base by the images of $(-1/2,1/2)$ and $(0,1)$. The two
+components of their overlap give the Mayer--Vietoris map
+\[
+ (u,v)\longmapsto (u+v,-c_*u-v)
+\]
+on two copies of fibre homology. Its cokernel is that of $c_*-1$.
+In degrees one and two use the cyclically ordered coordinate circles
+and coordinate tori, orienting the latter in orders $(1,2),(2,3),(3,1)$.
+Then $c_*$ cycles a basis. It is the identity in degrees zero and
+three. The cokernels are free in all degrees, as are the kernels, so
+$M$ has torsion-free homology. The product $M\times S^2$ preserves
+this property, the fundamental group and the vanishing Euler
+characteristic, while losing asphericity.
+
+\section{A simply connected group with torsion in homology}
+
+We need a compact connected CW group whose fundamental group is
+trivial but whose integral homology has torsion. We shall construct
+one with eight cells and find an element of order two in degree five.
+
+\subsection*{Frames of octonions}
+
+On the orthogonal sum $\mathbb O=\mathbb H\oplus\mathbb H$ of two
+quaternion spaces use the multiplication
+\[
+ (a,b)(c,d)=(ac-\bar d b,\,da+b\bar c).
+\]
+Its unit is $1=(1,0)$. The norm is multiplicative, since the two
+cross terms cancel by
+$\operatorname{Re}(ac\bar b d)=\operatorname{Re}(dac\bar b)$.
+Let $G_2$ consist of the linear isometries preserving the unit and
+multiplication. It is a closed subgroup of the orthogonal group.
+
+Call a vector imaginary if it is perpendicular to $1$. A frame
+consists of orthonormal imaginary vectors $i,j,k$ with $k$ also
+perpendicular to $ij$. Put $d=ij$. In the ordered list
+\[
+ 1,\ i,\ j,\ d,\ k,\ ik,\ jk,\ dk
+\]
+number the imaginary entries from one to seven. This is an orthonormal
+basis with a multiplication table independent of the frame. Each
+imaginary entry squares to $-1$. The triples
+\[
+ 123,\quad145,\quad246,\quad347,\quad257,\quad176,\quad365
+\]
+mean that the first entry times the second gives the third, with the
+same rule cyclically and a change of sign on reversing a pair.
+
+Here are details that avoid assuming associativity. Polarising the
+norm identity first in the right input and then in the left shows
+that left multiplication by an imaginary unit is orthogonal and
+skew-adjoint. Thus it squares to minus the identity, and the left
+multiplications by two perpendicular imaginary units anticommute.
+The corresponding assertions hold on the right. These identities
+give the first four basis vectors and their quaternion table.
+Right multiplication by $k$ sends them to an orthonormal list in
+their orthogonal complement, by skew-adjointness on the left and
+closure of the quaternion span. The last three triples follow from
+$i(jk)=-i(kj)=k(ij)=-dk$, $j(ik)=-i(jk)$ and $d(jk)=-j(dk)$,
+using the same perpendicular-pair identities for cyclic permutations.
+
+Fix a reference frame $(p,q,r)$. Sending its basis to any frame
+basis defines an automorphism by bilinearity, and the images of
+$p,q,r$ determine it. Evaluation thus gives a homeomorphism from
+$G_2$ to the frame space by compactness. The choices of $i$ form
+$S^6$, those of $j$ for $i=p$ form $S^5$, and the choices of $k$
+with the first two fixed form $S^3$. Writing $H$ for the stabiliser
+of $p$ and $K$ for that of $q$ in $H$, we obtain bundles
+\[
+ K\cong S^3 \longrightarrow H\longrightarrow S^5,\qquad
+ H\longrightarrow G_2\longrightarrow S^6 .
+\]
+
+To see the local product structure, take $i$ near $p$, project $q$
+perpendicularly to $i$ in the imaginary space and normalise to get
+$j$. Then project $r$ off the span of $1,i,j,ij$ and normalise to
+get $k$. The projections are nonzero near the reference frame. For
+the other orbit map keep $i=p$ and use the last step alone.
+
+For either action we can use a section near the pole $u$ to
+construct one over the complement of $-u$. For $x\ne -u$ set $m=(u+x)/\|u+x\|$. Both
+distances from $m$ to the endpoints are at most
+$\|x-u\|/\sqrt{2}$. If $s$ is a section on a ball of radius $\rho$
+about $u$, then
+\[
+ s(m)\,s\bigl(s(m)^{-1}x\bigr)
+\]
+is a section for $\|x-u\|<\sqrt{2}\rho$, still omitting $-u$.
+Iterate and translate the resulting chart to the opposite pole.
+Over each chart the group elements above $x$ are uniquely the
+section at $x$ times an element of the stabiliser. Each piece
+therefore retracts to its fibre, and the intersection has the
+homotopy type of the equator times the fibre. Starting with $K$,
+van Kampen gives simple connectivity of $H$ and then of $G_2$.
+
+\subsection*{Lifting the cells}
+
+Use one vertex $-u$ and one top cell on each base sphere. A
+characteristic map $\phi$ of the top cell lifts over its whole
+closed cube. Indeed, write $n,s$ for the sections off $-u,u$
+respectively. Take a smaller concentric cube containing the unique
+preimage of $u$ in its interior. Use $n\phi$ on this cube and
+\[
+ L(x)=s(\phi(x))\,s(\phi(z))^{-1}n(\phi(z))
+\]
+outside it, where $z$ is the radial projection onto the smaller
+cube's boundary. The last two factors together fix $u$ and the
+formulas agree on the seam.
+
+Use the cells of the fibre over the vertex, then multiply the lift
+of the top cell by each fibre characteristic map. The interiors
+give charts by the bundle description. In the first bundle this
+gives cells of dimensions $0,3,5,8$. In the second the dimensions
+are
+\[
+ 0,\ 3,\ 5,\ 6,\ 8,\ 9,\ 11,\ 14 .
+\]
+A fibre boundary lowers dimension. On the base boundary the image
+is in the fibre over the vertex. The only issue is the boundary of
+the six-cell, which must miss the open eight-cell of that fibre.
+
+In coordinates on this fibre deform the boundary map into its
+five-skeleton. In the open eight-cell use coordinates $z$ in the
+unit ball for the maximum norm. Extend the coordinates of the
+boundary map from the inverse image of the closed half-ball to
+the ambient six-dimensional space by Tietze's theorem. Approximate
+uniformly on this compact inverse image by a smooth map with
+error below $1/8$. The smooth image has measure zero in dimension
+eight, so translate by less than $1/8$ to miss the origin.
+Use the translated map on $\|z\|\le 1/4$ and interpolate back to
+the original on $1/4\le\|z\|\le1/2$. The error is less than
+$1/4$, so interpolation on the annulus misses zero and stays in
+the cell. This change is a homotopy supported inside the cell.
+Radial projection now deforms the map off the open cell, fixing
+the boundary.
+
+Let $a$ be a lift of $-u$ and $h_0$ the vertex of $H$. Apply the
+deformation to $f_0=a^{-1}L|_{\partial}$ and call it $f_t$.
+In a collar use the adjusted lift $L(f_0^{-1}f_t)h_0^{-1}$,
+running from $t=0$ to $1$ towards the boundary and using the
+collar projection to evaluate the $f_t$. Inside use $Lh_0^{-1}$.
+Multiplication by $h_0$ now gives the desired boundary $af_1$.
+The finite collection of compact characteristic cubes gives the
+weak topology since the target is Hausdorff.
+
+\subsection*{Why a factor of two occurs}
+
+First compute with the two charts of $H\to S^5$. The pieces have
+the homology of $S^3$, so Mayer--Vietoris identifies $H_5(H)$
+with $H_4(S^4\times S^3)$, using integral coefficients throughout.
+Projection to the first factor induces an isomorphism in degree
+four. Naturality of the boundary therefore gives an isomorphism
+$H_5(H)\to H_5(S^5)$ under the orbit map.
+
+For $G_2\to S^6$ the transition on the equator
+$Q=S^5\subset p^\perp$ is $x\mapsto s(x)^{-1}n(x)\in H$.
+We calculate its degree after evaluation at $q$. Write $R_v$
+for reflection in the hyperplane perpendicular to $v$ in the
+imaginary space. Compare the two sections with the orthogonal maps
+\[
+ N(x)=R_{p+x}R_p,\qquad S(x)=R_{p-x}.
+\]
+Both take $p$ to $x$ on their respective domains. The maps
+$N(x)^{-1}n(x)$ and $s(x)^{-1}S(x)$ fix $p$ and extend over
+the corresponding hemispheres. Contracting each to a constant
+changes the projected transition by a homotopy. Up to a fixed
+orthogonal map it now has the form
+\[
+ F(x)=S(x)^{-1}N(x)w=w-2\langle x,w\rangle x
+\]
+for a fixed $w\in Q$. The last equality follows by applying the
+two reflections and using $\|p\pm x\|^2=2$.
+
+On $\langle x,w\rangle=0$ the value is $w$. Collapse this equator
+to a point and use the splitting of the fifth homology of the
+resulting wedge. Thus $F_*$ is the sum of the maps induced by
+$F_+$ and $F_-$, each agreeing with $F$ on its own hemisphere
+and constant $w$ on the other. The positive half map never fixes
+$x$, since on its own hemisphere
+$\langle x,F(x)\rangle=-\langle x,w\rangle\le0$.
+Normalised straight-line interpolation takes it to the antipodal
+map. On $S^5$ the antipodal map is homotopic to the identity by
+complex rotation in $\mathbb C^3$. Since $F_-(x)=F_+(-x)$, each
+half contributes one. The projected transition consequently has
+degree $\pm2$.
+
+Use the northern trivialisation of the intersection in the
+Mayer--Vietoris sequence for $G_2$. In degree five its homology
+is the direct sum of the two axes of $Q\times H$. The fibre axis
+maps isomorphically to the northern group. The equatorial axis
+maps to zero there and onto twice the southern group by the
+transition calculation and the isomorphism for $H$. Thus the
+intersection of the image with the southern axis is precisely
+$2\mathbb Z$. Exactness injects the quotient $\mathbb Z/2$ of
+that axis into $H_5(G_2)$.
+
+\subsection*{Eleven uses of the group}
+
+Both $G_2$ and $S^1\times G_2$ are homogeneous groups with torsion
+in homology. Their fundamental groups are trivial and infinite
+cyclic respectively. The equally homogeneous $G_2\times S^2$ is
+simply connected but admits no H-space structure, since the
+two-sphere is a retract. In all three cases the Euler characteristic
+vanishes, as is already clear for $G_2$ from its eight cells.
+
+For either group $G$ we need two vertices exchanged by a
+fixed-point-free homeomorphism. There need be only one vertex in
+the chosen CW structure. Instead work on $G\times[0,1]$ and use
+a path $\gamma$ in $G$ from the identity to another element. The map
+\[
+ (g,t)\longmapsto\bigl(\gamma(4t(1-t))g,1-t\bigr)
+\]
+exchanges the two copies of any vertex at the ends. It is invertible
+by reflection and inverse translation, and on the middle level
+translation moves every point. Now form a second prism and use
+the same four attachments as for $B_2$ and $B_3$, including the
+choice of no attachment. Each group here is a connected manifold of
+dimension at least two by the bundle charts. Removing a point
+leaves it connected, so local chart moves supported away from
+that point make its stabiliser transitive on the complement.
+Together with the interval factors this gives only finitely many
+orbits for the bare prism and the arc attachment.
+
+Each resulting space $Z$ is homotopy equivalent to $G$, with maps
+$r\colon Z\to G$ and $i\colon G\to Z$. To see why it is an H-space,
+choose a vertex $e$ and start with
+$i(r(x)r(e)^{-1}r(y))$. Both restrictions along the axes through
+$e$ are $ir$. Use the same homotopy to the identity on both axes
+and extend over $Z\times Z$ by the homotopy extension property.
+The final multiplication has strict unit $e$. None of the eight
+spaces is homogeneous. The two choices
+of fundamental group, the two possibilities for finiteness of the
+orbit set and the two possibilities for fixed points of
+homeomorphisms distinguish the eight examples.
+
+\section{An aspherical complex with a nonzero cup square}
+
+The complex $B_2$ has the homology of a two-sphere and gave examples with a free involution.
+We now join the two axes in its square so that every continuous
+self-map of the resulting complex has a fixed point.
+
+Write $B$ for the order defining $B_2$ and put $b=a_0$
+in its middle circle. Let $f$ send the two copies of $B$ in
+$B\sqcup B$ to $(x,b)$ and $(b,x)$ in $B\times B$, respectively.
+Let $g$ send both by the identity to $B$. In the double cylinder
+$T=M(f,g)$ use the circle $\sigma$ sending $a_0,a_1$ to $(b,b)$ and
+$b$ at the ends and $b_0,b_1$ to the first and second copies of
+$b$ in the middle. Its image is
+a retract, by collapsing each end to its vertex and each intervening
+copy of $B$ to its edge. With $i$ the original inclusion of the
+circle in the acyclic Higman complex, write for this section
+\[
+ Q=|M(\sigma,i)|.
+\]
+
+The two cylinders of $T$ join aspherical spaces along aspherical
+spaces by maps injective on fundamental groups. For a direct check
+that the end groups inject, take the double cover with sheets
+numbered zero and one. Switch sheets only in attaching the second
+cylinder at the right. The left end on sheet zero is a retract of
+the cover. Use the swap on the other left end and send the two
+right ends into the two axes, in order. These prescriptions agree
+along both cylinders. To retract to the right end on sheet zero,
+use the first and second projections on the two left ends and
+send the other right end to $b$. Thus the end groups inject
+already downstairs. The same holds for each intervening copy of
+$B$, by its identification with a right end up to homotopy.
+Consequently in the universal cover the pieces over both ends
+and both overlap components have contractible components.
+Mayer--Vietoris gives vanishing homology in degrees at least two,
+so simple connectivity and Hurewicz give contractibility.
+Thus $|T|$ is aspherical. The tree of spaces argument applies
+again to $Q$ since the circle retract and the inclusion $i$ both
+induce injections on fundamental groups.
+
+In degree two the Mayer--Vietoris map for $T$ is
+\[
+ \mathbb Z^2\longrightarrow\mathbb Z^2\oplus\mathbb Z,\qquad
+ (a,b')\longmapsto (a,b',-a-b').
+\]
+Its cokernel is infinite cyclic, with both axes representing the
+same generator. Its injectivity gives vanishing in degree three.
+The product accounts for an infinite cyclic group in degree four.
+The only other positive homology is infinite cyclic in degree one,
+from the kernel in degree zero. The section $\sigma$ represents a
+generator, since its projection has degree one. Thus the last
+gluing kills precisely first homology. We obtain
+\[
+ H_j(Q;\mathbb Z)=
+ \begin{cases}
+ \mathbb Z & j=0,2,4,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+
+Let $x$ generate $H^2(Q;\mathbb Q)$. On the product $B_2\times B_2$
+its restriction is $u+v$, where $u,v$ are the pullbacks of the same
+generator from the two factors. Hence $x^2$ restricts to $2uv\ne0$.
+For a self-map inducing multiplication by $d$ on $H^2$, naturality
+of the cup product gives multiplication by $d^2$ on $H^4$.
+The Lefschetz number is
+\[
+ 1+d+d^2=(d+1/2)^2+3/4>0.
+\]
+This proves the fixed-point property. The same calculation works
+for a product with any rationally acyclic compact CW-complex,
+since projection induces an isomorphism of rational cohomology
+rings. It does not require the self-map to preserve the factors.
+
+Take $Q$, $Q\times U_1$ and $Q\times U_2$, using the Klein bottle
+and torus attachments respectively. All three bases are aspherical
+and have Euler characteristic three. The first has torsion-free
+integral homology. The other two have their first torsion in degrees
+one and two, respectively. Take a prism over each base, with or
+without a single oscillating cylinder. The interval preserves the
+rational calculation and the cylinder preserves the fixed-point
+property by the wedge argument. This gives six aspherical profiles,
+distinguished by first homology, torsion in integral homology and
+finiteness of the orbit set.
+
+\section{A closed manifold around a finite order}
+
+A useful way to pass from a finite complex to a homogeneous one
+preserves its fundamental group and detects exactly whether its integral
+homology has torsion. We give the construction, including the dimension
+and Euler characteristic of the resulting manifold.
+
+Let $P$ be a finite order with nonempty connected realisation $|P|$.
+Add four unused vertices to $P$ if its cardinality is odd and five
+otherwise, giving a set $V$ of odd cardinality $N$. Let $K$ consist
+of the chains of $P$, including the empty chain, viewed as subsets
+of $V$. Its Alexander dual is
+\[
+ K^*=\{B\subseteq V\mid V\setminus B\notin K\}.
+\]
+Take the order of pairs of disjoint nonempty sets $(A,B)$ with
+$A\in K$ and $B\in K^*$, ordered by inclusion in both coordinates.
+Write $M(P)$ for its realisation. This is a finite simplicial complex.
+
+\subsection*{Charts}
+
+Send each pair to the difference of the characteristic functions of
+$A$ and $B$, extending linearly on simplices. The image consists of
+the vectors $x$ with maximum $1$, minimum $-1$, positive support in
+$K$ and negative support in $K^*$. Indeed, along a chain no coordinate
+changes sign, and the smallest pair ensures both extremes occur.
+Conversely, for $0<t\le 1$ take the pair
+\[
+ (\{i\mid x_i\ge t\},\{i\mid x_i\le -t\}).
+\]
+These pairs form a chain. Weight each by the length of the interval
+of thresholds giving it. This recovers $x$ and is forced, since the
+nonzero absolute coordinate values are just the successive partial
+sums of the weights starting at the largest pair. Thus the map is a
+continuous bijection from a compact space to a Hausdorff space and
+hence a homeomorphism.
+
+Fix such an $x$ and partition $V$ into the positive, negative and zero
+blocks $E,F,Z$ of $x$. The last is nonempty because $E$ is a face
+and $E\cup Z$ is not. Near $x$, keep the signs on $E,F$ and require
+all coordinates on $Z$ to lie strictly between $-1$ and $1$.
+The conditions on a nearby $y$ now read
+\[
+ \max_E y=1,\qquad \min_F y=-1,\qquad
+ \max_{\substack{A\subseteq Z\\E\cup A\notin K}}\min_{i\in A}y_i=0 .
+\]
+Indeed the last maximum is nonpositive exactly when the positive
+support is a face, and nonnegative exactly when the nonnegative
+support is a nonface. Each statistic is continuous and increases by
+$c$ when $c$ is added throughout its block. Use coordinate differences
+from one chosen coordinate in each block as parameters. Given the
+differences, first put the three chosen coordinates at zero, then
+translate each block to attain its required statistic. This continuous
+inverse obeys the strict inequalities on an open neighbourhood of
+the original parameters. Thus $M(P)$ is a closed manifold of
+dimension $N-3$.
+
+\subsection*{Paths and loops}
+
+The first projection has target the order of nonempty faces of $K$,
+whose realisation subdivides $|P|$. Fix an unused vertex $g$.
+Every set of at most three elements belongs to $K^*$, as its
+complement contains an unused vertex. Thus $A\mapsto(A,\{g\})$
+gives a section. Every vertex can reach the section by an edge
+path, holding $A$ fixed and using the sequence
+\[
+ B\supseteq\{i\}\subseteq\{i,g\}\supseteq\{g\},\qquad i\in B .
+\]
+Consequently the manifold is connected, hence homogeneous.
+
+Two choices $i,j$ give homotopic paths relative to the endpoints,
+by comparison with the path through $\{i,j\}$ and $\{i,j,g\}$.
+Each step gives a commutative square of order relations, filled
+by the two triangles along the diagonal from least to greatest.
+For an edge of comparable pairs use a common $i$ from the smaller
+second coordinate. The same squares deform this edge into the
+section, moving its endpoints along the specified paths.
+Every based loop at a vertex of the section can be represented by
+an edge loop. The endpoint paths now cancel up to homotopy, and
+the basepoint path is constant. Hence the section induces a
+surjection on fundamental groups. The projection splits it, giving
+$\pi_1 M(P)\cong\pi_1|P|$.
+
+\subsection*{Euler characteristic}
+
+On any finite order the weights whose sum on each principal lower
+set is one add up to the Euler characteristic. Indeed the alternating
+sum of nonempty chains grouped by greatest element gives such
+weights, uniquely determined by induction. On the face order use
+$w(A)=(-1)^{\#A-1}$ and on pairs use $w(A)w(B)$. The lower set
+identities follow from the binomial theorem. With no restriction
+$B\in K^*$, summing over all nonempty $B$ disjoint from each $A$
+would therefore give $\chi(|P|)$. The excluded terms have
+$C=V\setminus B$ a nonempty face. Summing over nonempty $A\subseteq C$
+gives $w(B)=-w(C)$ since $N$ is odd. Subtracting gives
+\[
+ \chi(M(P))=2\chi(|P|).
+\]
+
+\subsection*{Integral torsion and Alexander duality}
+
+Let $V$ be a finite nonempty linearly ordered set and $K$ a proper
+downward-closed family of subsets containing $\varnothing$. Put
+$K^*=\{s\subseteq V\mid V\setminus s\notin K\}$ and let $F(K)$ be the
+order of nonempty faces. We show that acyclicity and torsion freedom
+of integral homology each pass from $|F(K)|$ to $|F(K^*)|$.
+
+Let $C$ be free abelian on all subsets of $V$, including the empty
+set, and let $M$ be spanned by the faces of $K$. Write $r_s(i)$ for
+the number of elements of $s$ below $i$. The augmented boundary
+$d[s]=\sum_{i\in s}(-1)^{r_s(i)}[s\setminus\{i\}]$ preserves $M$.
+Put $Z=\ker(d|_M)$ and $B=dM$. Since $d$ lowers cardinality by one,
+$Z/B$ is the direct sum of the reduced homology groups of $K$.
+These compute the reduced homology of $|F(K)|$ by barycentric subdivision.
+The degree $-1$ group is zero unless there are no nonempty faces,
+when it is infinite cyclic. Thus acyclicity means $Z=B$, and torsion
+freedom means that $B$ is saturated in $Z$, so $nz\in B$ with
+$z\in Z$ and $n>0$ implies $z\in B$.
+
+Identify $C$ with its integral dual by sending $[s]$ to
+$(-1)^{\sum_{i\in s}r_V(i)}$ times the coordinate functional at
+$V\setminus s$. This carries $d$ to $\phi\mapsto\phi d$.
+Indeed, on testing the two expressions for $[s]$ against $[t]$,
+both vanish unless $t=(V\setminus s)\cup\{i\}$ for some $i\in s$.
+Then $r_s(i)+r_t(i)=r_V(i)$, so the two boundary signs differ by
+the factor $(-1)^{r_V(i)}$ contributed by $i$ in the identification.
+The chains of $K^*$ correspond to the
+functionals vanishing on $M$, which we call relative.
+
+In either case $B$ is saturated even in $M$, since $nx\in B$
+implies $n\,dx=0$ and hence $dx=0$. Thus $M/B$ is finitely generated
+and torsion-free, hence free, so there is a projection $p\colon M\to B$.
+Also $B$ is free, giving a section $j\colon B\to M$ of $d$.
+Any functional $u$ on $M$ vanishing on $Z$ therefore satisfies
+$u=\lambda d$ with $\lambda=ujp$, since $x-j(dx)\in Z$.
+
+Let $\phi$ be a relative cocycle. Coning at a vertex of the full
+simplex gives $dh+hd=1$, so $\psi=\phi h$ satisfies $\psi d=\phi$.
+If $Z=B$, then $\psi$ vanishes on $Z$ because $\phi$ vanishes on $M$.
+For the torsion assertion suppose $n\phi=\chi d$ with $n>0$ and
+$\chi$ relative. Again $\psi$ vanishes on $Z$, since for $z\in Z$
+we have $n\psi(z)=\chi dh(z)=\chi(z)=0$.
+In both cases write $\psi|_M=\lambda d$ as above and extend $\lambda$
+by zero on the remaining basis elements of $C$. Now $\psi-\lambda d$
+is relative and still has coboundary $\phi$. Signed complement gives
+the required filling in $K^*$, proving both assertions.
+
+\subsection*{Torsion in the manifold}
+
+Drop the two face conditions from the pair order. The same threshold
+construction identifies the ambient realisation with all vectors of
+maximum $1$ and minimum $-1$. This is a sphere of dimension $N-2$.
+Indeed take differences from one fixed coordinate and normalise to
+unit length in $\mathbb R^{N-1}$. In reverse, restore the fixed
+coordinate as zero, then rescale and translate to obtain both extremes.
+
+Work on the ambient finite order with lower sets open. Its homology
+agrees with that of its realisation by the finite space comparison
+theorem, since reversing the order leaves the simplices unchanged.
+Two open sets impose respectively $A\in K$ and $B\in K^*$. They cover,
+since $A\notin K$ implies $V\setminus B\notin K$. Their intersection
+has the homology of $M(P)$.
+
+For either open set, project to the constrained face. The preimage
+of the principal lower set of $C$ is contractible. Adjoin
+$V\setminus C$ to the unconstrained coordinate, shrink that coordinate
+to $V\setminus C$, then enlarge the constrained face to $C$.
+These are successive comparisons of order maps with the preceding
+map, starting at the identity and ending at a constant. The finite
+space fibre theorem thus identifies the homology with that of the
+corresponding face order.
+
+Both open sets map trivially to the ambient order on positive
+homology. Indeed for $L=K$ or $K^*$ replace $L$ by its cone
+$\{C\mid C\setminus\{i\}\in L\}$. Choose $i$ unused for $K$ and an
+original vertex for $K^*$. Then $V\setminus\{i\}\notin L$ in each
+case. The enlarged family is still proper, so the same projection
+argument applies, now with contractible target.
+
+Suppose $|P|$ has torsion-free integral homology. So does the dual
+face order by the preceding calculation. By Mayer--Vietoris any
+torsion class of positive degree in the intersection comes from the
+ambient sphere under the connecting map. This map is injective by
+the vanishing just proved, and the homology of a sphere is free.
+Thus the class vanishes. Conversely, torsion in $|P|$ survives by
+the section. We have proved
+\[
+ H_*(M(P);\mathbb Z)\text{ is torsion-free}
+ \quad\Longleftrightarrow\quad
+ H_*(|P|;\mathbb Z)\text{ is torsion-free}.
+\]
+
+\subsection*{Eighteen products}
+
+Let $I,W,H$ denote the orders for the acyclic binary icosahedral
+complex, its wedge with a second copy and the acyclic Higman complex
+on 84 vertices. Use $C$ for the order of a four-edge circle wedged
+at a maximal vertex to the boundary of an octahedron. More explicitly
+use ordinal sums of two and three two-element antichains respectively
+and identify one maximal point of each. Let $D$ be the order of
+nonempty faces of the triangulated real projective plane with two
+new incomparable points below all the faces. Its realisation is the
+suspension of the projective plane. For example use the triangles
+\[
+ 012,\ 013,\ 024,\ 134,\ 234,\ 125,\ 035,\ 235,\ 045,\ 145 .
+\]
+Each link is a five-cycle, and the resulting connected closed surface
+has Euler characteristic one.
+
+All six orders $I,W,H,C,C\times I,D$ have Euler characteristic one.
+The fundamental groups for the first three are perfect and nonabelian.
+The first is finite, the second is infinite with torsion and the third
+is infinite without torsion. The group for $C$ is infinite cyclic.
+Taking the product with $I$ adds the binary icosahedral direct factor
+without affecting homology. The suspension is simply connected and
+has second homology of order two, by suspension and the cellular
+boundary of degree two on the projective plane.
+
+Put $T=M(D)$ and $R=\mathbb{RP}^2$. Form $S^d\times Y$ using the table.
+\[
+\begin{array}{ll}
+ d & Y\\ \hline
+ 2,3 & M(I),\ M(W),\ M(H),\ M(C\times I)\\
+ 2,3 & M(I)\times T,\ M(W)\times T,\ M(H)\times T\\
+ 2 & M(C),\ T,\ M(C)\times T,\ M(C)\times R
+\end{array}
+\]
+The factor $T$ provides homology torsion without changing the
+fundamental group. The factor $R$ adds a cyclic direct factor of
+order two. All the choices of $Y$ have nonzero Euler characteristic,
+so the product has Euler characteristic zero exactly for $d=3$.
+The sphere preserves the fundamental group and the presence or
+absence of homology torsion by the product formula. It supplies
+a fixed-point-free homeomorphism and rules out asphericity.
+For $d=2$ its retraction rules out an H-space structure. For $d=3$
+the nonabelian fundamental group does so. All eighteen products
+are compact connected homogeneous CW-complexes.
+
+\section{Fixed points with negative Euler characteristic}
+
+Let $P=\mathbb{CP}^2$ and take its suspension $X=\Sigma P$, collapsing
+the two ends of $P\times[0,1]$ separately. The cells of $P$ have
+dimensions $0,2,4$. Their products with the open interval, together
+with the two poles, give a finite CW structure on $X$. Mayer--Vietoris
+for the complements of the poles shifts reduced homology up one degree.
+Indeed each complement contracts to the other pole and the overlap
+retracts onto the equator. Thus
+\[
+ H_j(X;\mathbb Z)=
+ \begin{cases}
+ \mathbb Z & j=0,3,5,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+ \qquad \chi(X)=-1.
+\]
+For a continuous self-map $f$ write $r,s$ for the integral multipliers
+in degrees three and five. The Lefschetz number is $1-r-s$, since
+clearing denominators in a rational cycle gives the same multipliers
+over the rationals. We shall show that $r$ and $s$ have the same
+parity, so this number is odd.
+
+Work over $\mathbb F_2$. A singular cochain assigns a scalar to each
+simplex of its degree and extends linearly to chains. Its coboundary
+$\delta$ evaluates it on the boundary. A cocycle represents zero
+precisely when it vanishes on every cycle. Indeed, in that case its
+value on a chain defines a functional of the boundary of that chain,
+which extends linearly to all chains one degree lower. Conversely a
+coboundary vanishes on cycles. Likewise every functional on homology
+is represented by a cocycle, by extending from cycles.
+
+\subsection*{Three shuffles on the projective line}
+
+We first show that every nonzero class in $H^2(P;\mathbb F_2)$ has
+nonzero cup square. For cochains $a,b$ of degrees $p,q$ write
+$a[i_0,\ldots,i_p]$ for evaluation on the indicated face of the
+simplex in question. The ordinary cup product evaluates as
+\[
+ (a\smile b)[0,\ldots,p+q]
+     =a[0,\ldots,p]\,b[p,\ldots,p+q].
+\]
+Summing over the omitted vertex gives the Leibniz rule, with the two
+extra terms at the cut cancelling.
+
+Put $L=\mathbb{CP}^1\cong S^2$. Multiplication of binary linear
+forms up to scalar gives a continuous symmetric map
+\[
+ \mu\colon L\times L\longrightarrow P,\qquad
+ ([a:b],[c:d])\longmapsto[ac:ad+bc:bd].
+\]
+The product is nonzero and its coefficients vary continuously in
+each pair of affine charts. For $o=[0:1]$ the map
+$i([a:b])=\mu([a:b],o)=[0:a:b]$ includes the line at infinity of the first chart. The plane is obtained
+by attaching a four-cell to this line, so $i$ induces an isomorphism
+in second homology.
+
+Let $a$ be a two-cocycle on $P$ representing a nonzero class.
+Choose a two-cycle $z$ on $L$ with $(i^*a)(z)=1$. We may take all
+vertices of its triangles to be $o$. Puncture the sphere away from
+$o$ and the finitely many vertices. In plane coordinates contract
+towards $o$, multiplying the time parameter by a continuous function
+equal to one on the vertices and zero outside a large disc. This
+extends over the puncture by the identity. Applying the final map to
+$z$ preserves its class.
+
+For each ordered pair of triangles $(u,v)$ in $z$ take three
+four-simplices
+\[
+ A=1122,\qquad B=1212,\qquad C=1221.
+\]
+A word gives a path from $(0,0)$ in the grid of vertex indices,
+each letter advancing the indicated coordinate by one. Map the vertices
+of the standard simplex to the successive grid points, extend affinely
+into the product of standard simplices, then apply $u\times v$ and
+$\mu$. Use the same convention for products involving edges.
+
+The sum of these four-simplices is a cycle. Write $A_j$ for the face
+omitting vertex $j$, counting from zero, and use primes for exchange
+of $u,v$. We have $A_2=B_2$, $B_3=C_3$ and $B_1=C'_1$, the last
+by symmetry of $\mu$. The remaining faces group as follows after
+exchanging the inputs in the primed terms. Here $d_j$ deletes vertex $j$.
+\[
+\begin{array}{c|ccc}
+ &j=0&j=1&j=2\\ \hline
+ 122\text{ on }(d_j u,v) & A_0&A_1&C_4\\
+ 112\text{ on }(u,d_j v) & C'_0&A_3&A_4\\
+ 121\text{ on }(u,d_j v) & B'_0&C_2&B_4
+\end{array}
+\]
+Each row sums to zero over the ordered pairs because $\partial z=0$.
+
+The front and back triangles of $A$ give the value
+$(i^*a)(u)(i^*a)(v)$ for $a\smile a$. The front triangles of $B,C$
+agree. Their back triangles are $12,21$ on the last edges of $u,v$.
+Fix the second edge $e$. Evaluating $a$ on the sum of $12,21$ with
+second input $e$ gives a one-cochain in the first edge. It is closed.
+Indeed, evaluate $\delta a=0$ on the three tetrahedra $112,121,211$
+of the prism over a triangle with second input $e$. The internal
+triangles occur twice and the end triangles agree since both endpoints
+of $e$ are $o$. The remaining triangles give the one-cochain on the
+boundary. Since $H_1(L;\mathbb F_2)=0$, it vanishes on every edge
+with equal endpoints. Thus the contributions of $B,C$ cancel and
+the square evaluates on the whole cycle to $(i^*a)(z)^2=1$.
+
+\subsection*{A square on the suspension}
+
+On $X$ the ordinary square of a class of degree three would land in
+degree six. For cochains of positive degrees $p,q$ use the cup-one
+product, of degree $p+q-1$,
+\[
+ (a\smile_1 b)[0,\ldots,p+q-1]
+ =\sum_{i=0}^{p-1}
+ a[0,\ldots,i,i+q,\ldots,p+q-1]\,b[i,\ldots,i+q].
+\]
+Both products commute with pullback. We need the identity
+\[
+ \delta(a\smile_1 b)
+   =\delta a\smile_1 b+a\smile_1\delta b+a\smile b+b\smile a.
+\]
+In the first term on the right, omissions strictly outside the
+interval used by $b$ account for the corresponding omissions on
+the left. In the second term, omissions strictly inside the interval
+account for the rest. When $\delta a$ omits the left endpoint of
+the interval, extend the interval one place to the left and omit
+that new endpoint in $\delta b$. The two terms cancel. The right
+endpoints pair by extending to the right. At the two ends where
+extension is impossible the ordinary products remain.
+
+For a three-cocycle $c$ and a two-cochain $b$ put
+\[
+ Q(c)=c\smile_1 c,\qquad
+ D(b)=b\smile_1\delta b+b\smile b .
+\]
+The identity gives $\delta Q(c)=0$ and $\delta D(b)=Q(\delta b)$.
+In fact
+\[
+ Q(c+\delta b)+Q(c)
+   =\delta\bigl(D(b)+c\smile_1 b+b\smile_1 c\bigr).
+\]
+Thus $Q$ induces a natural operation from degree three to degree
+five, the second Steenrod square in degree three.
+
+Let $c$ represent the nonzero degree-three class of $X$. On the two
+open cones choose primitives $b,d$ of $c$. Their sum on the overlap
+is a two-cocycle representing a nonzero class. To see this, subdivide
+a cycle on which $c$ takes value one until it splits as $u+v$ with
+one chain in each cone. Subdivision preserves the class. The common
+boundary $w=\partial u=\partial v$ lies in the overlap, and
+$(b+d)(w)=c(u+v)=1$.
+
+On the overlap $\delta b=\delta d$, so the same product identities give
+\[
+ D(b)+D(d)+(b+d)\smile(b+d)=\delta\bigl((b+d)\smile_1 d\bigr).
+\]
+The overlap retracts by deformation to $P$. By the calculation there,
+$D(b)+D(d)$ represents a nonzero class. Yet $D(b)$ and $D(d)$ are
+local primitives of $Q(c)$. If $Q(c)$ had a global primitive, adding
+its restrictions to these local primitives would give cocycles on
+the two contractible cones. Both would be exact, making their sum
+exact on the overlap. This proves $[Q(c)]\ne0$.
+
+\subsection*{Parity of the two multipliers}
+
+Every mod-two cycle in degree three or five lifts to an integral cycle.
+Indeed an integral lift $t$ of the chain has $\partial t=2u$, with
+$\partial u=0$ since integral chains have no torsion. The preceding
+integral homology group is zero, so $u=\partial v$ and $t-2v$ is
+a cycle lifting the given one. Consequently $f$ acts on mod-two
+homology, and dually on cohomology, by the reductions of $r,s$.
+The two cohomology groups are one-dimensional. Naturality gives
+\[
+ f^*[Q(c)]=[Q(f^*c)] .
+\]
+The left side is zero exactly when $s$ is even. The right side is
+zero exactly when $r$ is even, since $Q$ carries zero to zero and
+the unique nonzero class to a nonzero class. Thus $1-r-s$ is odd.
+The Lefschetz fixed-point theorem gives a fixed point of $f$.
+
+\section{The fixed-point property at Euler characteristic zero}
+
+Let $N=\Sigma\mathbb{CP}^2$ be the space of the preceding section.
+Wedging on a copy of $N$ lowers the Euler characteristic by two.
+We shall construct a simply connected finite complex of Euler
+characteristic eight with the fixed-point property. Four copies of
+$N$ will then bring the Euler characteristic to zero.
+
+\subsection*{Four sphere classes with one relation}
+
+We use the double cylinder $M(f,g)$ of finite orders from
+\Cref{sec:torsion-prisms}. Homology and fundamental groups of orders
+in this section refer to their realisations. The two parts of the
+cylinder retract up to homotopy onto the targets and intersect in the
+source. Thus the map from the intersection in Mayer--Vietoris is
+$(f_*,-g_*)$. In particular the two maps from the source into the
+union through the targets agree on homology. When the targets are
+simply connected and the source is path connected, van Kampen gives
+simple connectivity of the union.
+
+Let $S$ consist of three successive layers
+$\{0,1\},\{2,3\},\{4,5\}$, with points in one layer incomparable
+and every point below every point of each higher layer. Its order
+complex is the boundary of an octahedron. Set $o=5$ and choose a
+generator $z$ of $H_2(S;\mathbb Z)$. Form $Y$ with layers
+$\{0,1,2,3,4\},\{5,6\},\{7,8\}$. Let $E(a,b)\colon S\to Y$ send the
+bottom pair to $a,b$ and the remaining vertices in order to $5,6,7,8$.
+Use the five maps
+\[
+ E_1=E(0,1),\quad E_2=E(1,2),\quad E_3=E(2,3),\quad
+ E_4=E(3,4),\quad E_5=E(4,0)
+\]
+and write $e_i=(E_i)_*z$.
+
+The first four spheres build $Y$ in succession. Each after the first
+meets the preceding union in the suborder on the shared bottom point
+and the upper four vertices. Its realisation is a cone. These
+subcomplexes cover because a chain contains at most one bottom point.
+Thus $Y$ is simply connected, its second homology has integral basis
+$e_1,e_2,e_3,e_4$, and its other positive homology groups vanish.
+
+For $1\le j\le4$, map $Y$ back to $S$ by sending the bottom indices
+less than $j$ to $0$ and the rest to $1$, matching the upper layers
+as before. The composite with $E_j$ is the identity, and with each
+other $E_i$ for $1\le i\le4$ it factors through a cone. These maps
+read the four coordinates. Each is the identity after $E(0,4)$,
+so $E(0,4)_*z=e_1+e_2+e_3+e_4$. Interchanging the two bottom
+vertices of $S$ reverses the orientation, being a reflection of
+the octahedron. Hence
+\[
+ e_1+e_2+e_3+e_4+e_5=0.
+\]
+
+Let $A=M(o,o)$, using the maps from a singleton selecting $o$ in
+two copies of $S$. This order has thirteen elements. It is simply
+connected and its positive homology is the direct sum from the two
+spheres. For order maps $a,b$ out of $S$ with $a(o)=b(o)$ write
+$[a,b]$ for the map on $A$ sending the middle point to that common
+value. Now form
+\[
+ Z=M\bigl([E_4,E_5],[\mathrm{id}_S,\mathrm{id}_S]\bigr)
+\]
+with targets $Y,S$. In degree two the two generators of the source
+map to $(e_4,-z)$ and $(e_5,-z)$. These are independent, so no third
+homology appears. Passing to the quotient identifies $e_4$ and $e_5$
+with $z$. Eliminating $z$ and then $e_3$ leaves an integral basis
+$v_1,v_2,v_4$, where $v_i$ is the image of $e_i$. Thus
+\[
+ v_3=-v_1-v_2-2v_4.
+\]
+This simply connected order has $9+6+13=28$ elements and no other
+positive homology.
+
+\subsection*{Four products of spheres}
+
+Starting at $B=Z$, use the directions $i=4,3,2,1$ in turn.
+Let $u\colon S\to B$ be $E_i$ followed by the inclusions through
+$Y$ and $Z$ to the current stage. Replace $B$ by
+\[
+ M\bigl([\alpha,\beta],[u,u]\bigr),\qquad
+ \alpha(x)=(x,o),\qquad \beta(x)=(o,x),
+\]
+with targets $S\times S$ and $B$. The two axes give a basis
+in degree two of the realised product $S^2\times S^2$. Thus
+$[\alpha,\beta]$ induces an isomorphism in that degree.
+Mayer--Vietoris shows that the inclusion of $B$ preserves second
+homology isomorphically, with both axes now representing $v_i$.
+In degree four the product adds one free summand, since the source
+has zero homology in degrees three and four. Injectivity in degree
+two precludes third homology. Simple connectivity persists and all
+remaining positive groups stay zero.
+
+Write $P$ for the resulting order and $X=|P|$. We have
+\[
+ \#P=28+4(36+13)=224,\qquad
+ H_2(X;\mathbb Z)\cong\mathbb Z^3,\qquad H_4(X;\mathbb Z)\cong\mathbb Z^4 .
+\]
+In particular $\chi(X)=8$. The reason for attaching products along
+both axes is that each $v_i$ can now be detected by squaring a
+degree-two class.
+
+\subsection*{The four squares}
+
+Use rational coefficients and view a linear functional $\lambda$ on
+$H_2(X)$ as a cohomology class. Let $w_i$ be the image of $z\times z$
+in $H_4(X)$ from the product attached in direction $i$. On that product
+$\lambda$ pulls back to $\lambda(v_i)$ times the sum of the two
+coordinate generators dual to the axes. Their individual squares
+vanish, and either order of their product pairs to one with $z\times z$.
+Hence
+\[
+ \langle\lambda^2,w_i\rangle=2\lambda(v_i)^2 .
+\]
+For $\lambda$ with coordinates $(a,b,c)$ dual to $v_1,v_2,v_4$, the
+four values after division by two are
+\[
+ a^2,\qquad b^2,\qquad (a+b+2c)^2,\qquad c^2.
+\]
+These quadratic forms are independent. The coefficient of $ab$
+first forces the third coefficient of any relation to vanish, leaving
+three independent coordinate squares. Thus $w_1,\ldots,w_4$ form
+a rational basis.
+
+For a continuous self-map of $X$ let $F,G$ be the induced maps in
+degrees two and four. Write $Fv_i=(x,y,t)$ and let $(r,s,k,u)$ be
+the $i$th column of $G$ in the basis just found. The coordinates
+$x,y,t$ are integers since the chosen basis in degree two is integral.
+By naturality, pairing $\lambda^2$ with $Gw_i$ gives
+\[
+ (ax+by+ct)^2=ra^2+sb^2+k(a+b+2c)^2+uc^2.
+\]
+Comparing coefficients gives
+\[
+ xy=k,\quad xt=yt=2k,\qquad
+ r=x^2-k,\quad s=y^2-k,\quad u=t^2-4k.
+\]
+If $k=0$, at most one of $x,y,t$ is nonzero. If $k\ne0$, then
+$x=y$ and $t=2x$, so $Fv_i=-xv_3$ and $Gw_i=x^2w_3$.
+In either case there is an integer matrix $D$ with at most one
+nonzero entry in each column such that
+\[
+ Fv_i=\sum_j D_{ji}v_j,\qquad Gw_i=\sum_j D_{ji}^2 w_j .
+\]
+
+\subsection*{The trace and the wedge}
+
+The map $\mathbb Q^4\to H_2(X;\mathbb Q)$ sending the standard
+basis to the four directions has kernel spanned by
+$q=(1,1,1,2)^{\mathsf T}$. The matrix $D$ induces $F$ on the
+quotient, so $Dq=hq$ for an integer $h$, read off from the first
+coordinate. Taking traces on the line and the quotient gives
+$\operatorname{tr} F=\operatorname{tr}D-h$. The Lefschetz number is
+therefore
+\[
+ 1-h+\sum_{i=1}^4 (D_{ii}+D_{ii}^2).
+\]
+Each summand is nonnegative by integrality. If $h\le0$ the number
+is positive. If $h>0$, every row has a nonzero entry by $Dq=hq$.
+There are only four columns and each supports at most one entry,
+so each row and column has exactly one. Any nonzero diagonal entry
+must equal $h$, giving a lower bound $1+h^2$. If the diagonal is
+zero, the fourth column has its nonzero entry in a row $j\ne4$.
+Then $2D_{j4}=h$. In this case the Lefschetz number is $1-h$,
+nonzero because $h$ is even. The Lefschetz fixed-point theorem
+now gives the fixed-point property of $X$.
+
+Finally identify a vertex of $X$ with one pole of each of four
+copies of $N$. This finite wedge is a compact simply connected
+CW-complex of Euler characteristic
+\[
+ 8+4(-1-1)=0 .
+\]
+Let $p$ be the common point and $f$ any continuous self-map.
+If $f(p)\ne p$, choose the summand containing $f(p)$. Restrict $f$
+to that summand and retract the other summands to $p$. The resulting
+self-map has a fixed point by the fixed-point property of the
+summand. It cannot be $p$, and the retraction has singleton fibres
+away from $p$, so it is a fixed point of $f$ itself. Thus the wedge
+has the fixed-point property even though the Lefschetz number of
+its identity map is zero.

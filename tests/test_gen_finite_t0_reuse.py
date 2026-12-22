@@ -15,5 +15,3 @@ def test_forced_products():
     assert p.forced_products(poset)
     # A discrete triple admits noncommuting permutations.
     assert not p.forced_products(p.cert.Poset((1, 2, 4)))
-
-

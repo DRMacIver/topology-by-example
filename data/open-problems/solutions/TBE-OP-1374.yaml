@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1374
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SeparableExtentAndRadiality.op1374"
+forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+points: 30
+notes: >-
+  The Model 7a plane over a Q-set admits a countable dense star kernel for every open cover and has a closed discrete boundary of size ℵ₁. Consistency of nonexistence remains open.

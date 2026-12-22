@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1704
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HusekCompactCH.sequential
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the Hušek bound excludes injective convergent sequences of length ω₁,
+  so every countable set has first-countable closure. Applying the library's
+  free sequence theorem and Juhász–Szentmiklóssy argument gives countable
+  tightness, hence sequentiality. This settles the positive consistency side.
+  The opposite consistency direction remains open.

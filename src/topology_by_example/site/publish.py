@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 
 from ..content import space_requirements
 from ..content import Content, Expr, evaluate
+from ..profile_seeds import witness_values as _witness_values
 from ..slices import Independent, Open, Refuted, SolutionExpression, Unresolved, Witness
 
 
@@ -72,7 +73,8 @@ def lean_only(c: Content) -> Content:
         for fid, f in c.families.items()
     }
     return dataclasses.replace(c, spaces=spaces, theorems=theorems, properties=dict(c.properties),
-                               slices=dict(c.slices), problems=list(c.problems), families=families)
+                               slices=dict(c.slices), problems=list(c.problems), families=families,
+                               glossary=dict(c.glossary))
 
 
 @dataclass
@@ -185,11 +187,24 @@ class RowClass:
 def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr, axioms=()) -> bool:
     """Do the Lean-verified material and listed spaces give ``e`` exactly ``row``, under the
     axioms its spaces require (and ``axioms``, those of a conditional witness)?"""
-    if not all(x in listed for x in expr_leaves(e)):
+    if isinstance(e, str):
+        if e not in listed:
+            return False
+        req = space_requirements(pub, e)
+        ax = sorted(set(req) | set(axioms)) if axioms else (sorted(req) if req else ())
+    else:
+        leaves = expr_leaves(e)
+        if not all(x in listed for x in leaves):
+            return False
+        ax_set = {a for x in leaves for a in space_requirements(pub, x)}
+        if axioms:
+            ax_set.update(axioms)
+        ax = sorted(ax_set) if ax_set else ()
+    ev = evaluate(pub, e, ax)
+    if ev.contradictions or len(props) != len(row):
         return False
-    axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(pub, x)} | set(axioms))
-    ev = evaluate(pub, e, axioms)
-    return not ev.contradictions and all(ev.get(p) == (ch == "1") for p, ch in zip(props, row))
+    values = _witness_values(pub, e, ev, props)
+    return all(values.get(p) == (ch == "1") for p, ch in zip(props, row))
 
 
 def witness_awaiting(full: Content, listed: set[str], e: Expr, axioms=()) -> list[tuple[str, str]]:
@@ -224,11 +239,12 @@ def _unformalised(full: Content, ref: Refuted) -> list[tuple[str, str]]:
     if ref.certificate is not None:
         s = full.slices[ref.certificate]
         from ..sparse_studies import proof_problems
-        return [] if s.lean is not None and not proof_problems(full, s) else [("slice", s.id)]
+        return [] if (s.lean or s.sparse.manifest.get("external_sat")) and not proof_problems(full, s) else [("slice", s.id)]
     return [("theorem", t) for t in ref.theorems if full.theorems[t].status != "lean"]
 
 
-def classify_row(full: Content, pub: Content, listed: set[str], props, row: str, res) -> RowClass:
+def classify_row(full: Content, pub: Content, listed: set[str], props, row: str, res, *,
+                 checked_study=None, catalogue=None) -> RowClass:
     if isinstance(res, Refuted):
         missing = _unformalised(full, res)
         if not missing:
@@ -236,13 +252,14 @@ def classify_row(full: Content, pub: Content, listed: set[str], props, row: str,
         return RowClass("expected", "refuted", missing)
     if isinstance(res, Witness):
         if isinstance(res.expression, SolutionExpression):
-            from ..sparse_studies import check_witness, proof_problems, solution_id, word
+            from ..sparse_studies import check_witness, proof_problems, word
             study = full.slices[res.expression.study]
             witness = study.sparse.witnesses.get(word(row)) if study.sparse else None
             if (witness and not res.requires and tuple(props) == tuple(study.properties)
-                    and solution_id(witness["recipe"]) == res.expression.problem_id
-                    and study.lean is not None and not proof_problems(full, study)):
-                check_witness(pub, study, witness)
+                    and witness["recipe"] == res.expression.recipe
+                    and (study.lean or study.sparse.manifest.get("external_sat"))
+                    and (study is checked_study or not proof_problems(full, study))):
+                check_witness(pub, study, witness, catalogue=catalogue)
                 return RowClass("witness")
             return RowClass("expected", "witness", [("slice", study.id)])
         # a witness's own axioms matter only for a conditional witness (from conditional spaces)

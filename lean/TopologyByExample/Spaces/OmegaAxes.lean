@@ -5,10 +5,9 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Theorems.BooleanAxes
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.BlockChain
-public import Mathlib.SetTheory.Cardinal.Continuum
+public import TopologyByExample.Theorems.BooleanAxes
 
 /-!
 # Boolean incidence axes indexed by the countable ordinals

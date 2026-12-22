@@ -5,10 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Metrizable.Urysohn
-public import TopologyByExample.Spaces.ScottArensSquare
-public import TopologyByExample.Theorems.ClosedCountablyCompactCover
+public import TopologyByExample.Spaces.SparseTwin007
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
+public import TopologyByExample.Theorems.SparseTwin044
 
 /-!
 # The complete Bernstein space over Scott's modified Arens square

@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [completely-regular, t0]
 conclusion: functionally-hausdorff
 status: lean
-lean: instance
+lean: TopologyByExample.functionallyHausdorffSpace_of_completelyRegularSpace_of_t0Space
 cross_ids:
   pi-base: [T000114, T000151]
 ---

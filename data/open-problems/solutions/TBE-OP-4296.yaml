@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4296
+resolution: consistent
+side: consistent
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinRegularClosed.op4296
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  A compact Suslin interval is nonseparable and feebly compact. Regularity
+  and hereditary Lindelöfness let us express each open set as a countable
+  union of closures of open sets contained in it. This gives the positive
+  consistency direction. A ZFC example or the opposite consistency
+  direction remains open.

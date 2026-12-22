@@ -17,4 +17,4 @@ The [countable power](../../operators/countable-power.md) $X^{\mathbb{N}}$ of th
 
 ## Description
 
-Although the two-point indiscrete space has only two points and is not locally arc connected, its countable power is an indiscrete space of cardinality $\mathfrak{c}$ and is therefore [locally arc connected](locally-arc-connected.md). Thus local arc connectedness is not reflected by countable powers.
+Although the two-point indiscrete space has only two points and is not locally injectively path connected, its countable power is an indiscrete space of cardinality $\mathfrak{c}$ and is therefore [locally injectively path connected](locally-injectively-path-connected.md). Thus local injective path connectedness is not reflected by countable powers.

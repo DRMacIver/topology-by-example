@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1567
+resolution: equivalent
+equivalent_to: TBE-OP-0664
+date: "2026-12-15"
+contributor: "Evgenii Pavlov"
+github: "ep599"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.FreeGroupStratifiability.op1567
+points: 60
+notes: >-
+  Reorder the hypotheses of the universal property of the Markov free group and
+  move the Tychonoff assumption out of the definition of freeness.

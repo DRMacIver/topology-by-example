@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10845
+resolution: proved
+date: "2026-12-19"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ConnectedAndConeWitnesses.cone_not_sequential"
+notes: >-
+  The uniform cone over Bing’s Example H is perfectly normal with the fixed-point property.
+  Its closed base obstructs sequentiality, since sequential spaces have countable tightness.
+points: 10

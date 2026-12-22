@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.Definitions
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Spaces.PseudoArc
-public import TopologyByExample.Theorems.Dendrites
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
 # Open Problems in Continuum Theory, Vietoris Hyperspaces, and Classical Dimension Theory
@@ -299,14 +298,14 @@ def HyperspaceFPPSubcontinuaIffVietoris : Prop :=
       HasFixedPointProperty (VietorisHyperspace X))
 
 /-- Fixed-point property for `C(X)` of dendroids [pearl-2007-open-problems-ii, Ch. 35
-(Charatonik et al.), Problem 27, p. 326; Type A (ZFC)]. Does the hyperspace `C(X)` of
+(Charatonik et al.), Problem 27, p. 328; Type A (ZFC)]. Does the hyperspace `C(X)` of
 subcontinua have the fixed-point property for every dendroid `X`? -/
 def DendroidSubcontinuaHyperspaceFPP : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsDendroid X →
     HasFixedPointProperty (SubcontinuaHyperspace X)
 
 /-- Fixed-point property for `2^X` of dendroids [pearl-2007-open-problems-ii, Ch. 35
-(Charatonik et al.), Problem 27, p. 326; Type A (ZFC)]. Does the Vietoris hyperspace `2^X` have
+(Charatonik et al.), Problem 27, p. 328; Type A (ZFC)]. Does the Vietoris hyperspace `2^X` have
 the fixed-point property for every dendroid `X`? -/
 def DendroidVietorisHyperspaceFPP : Prop :=
   ∀ (X : Type) [TopologicalSpace X], IsDendroid X →

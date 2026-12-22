@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11725
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOrdinalTailWedges.op11725"
+points: 20
+notes: >-
+  Add a right-order ordinal tail to the sine continuum network, then take
+  its open extension. Wedge this space with the noncompact chain of sine
+  curves. The tail excludes second countability and the chain excludes
+  path connectedness.

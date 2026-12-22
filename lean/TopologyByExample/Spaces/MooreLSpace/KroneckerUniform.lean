@@ -5,8 +5,8 @@ Authors: Lucas Wiman
 -/
 module
 
-public import TopologyByExample.Spaces.MooreLSpace.Interface
-public import TopologyByExample.Spaces.MooreLSpace.Kronecker
+public import TopologyByExample.Spaces.SparseTwin014
+public import TopologyByExample.Spaces.SparseTwin032
 
 /-!
 # Uniform Kronecker theorem and an `ω₁`-indexed independent family in the circle

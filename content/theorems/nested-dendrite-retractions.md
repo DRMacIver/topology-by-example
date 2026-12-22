@@ -9,7 +9,7 @@ references:
 ---
 ## Statement
 
-Let $X$ be a [locally path connected](../properties/locally-path-connected.md) Hausdorff [arc connected](../properties/arc-connected.md) space containing no [simple closed curve](no-circle-unique-arcs.md), and let $K \subseteq L$ be nonempty closed connected subsets of $X$. Then the [first-point retractions](dendrite-first-point-map-continuous.md) $r_K$ and $r_L$ satisfy
+Let $X$ be a [locally path connected](../properties/locally-path-connected.md) Hausdorff [injectively path connected](../properties/injectively-path-connected.md) space containing no [simple closed curve](no-circle-unique-arcs.md), and let $K \subseteq L$ be nonempty closed connected subsets of $X$. Then the [first-point retractions](dendrite-first-point-map-continuous.md) $r_K$ and $r_L$ satisfy
 $$r_K(r_L(x)) = r_K(x) \qquad (x \in X).$$
 
 ## Proof

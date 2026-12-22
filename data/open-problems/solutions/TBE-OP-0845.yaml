@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0845
+resolution: consistent
+side: consistent
+date: '2026-12-20'
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSCpNetwork.op0845
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: Under CH compactify Todorčević’s strong S-space by one point. The finite powers
+  remain hereditarily separable by projecting from the products used for TBE-OP-7763.
+  The pointwise function space is then hereditarily Lindelöf by thinning evaluation
+  tuples. A countable network would give a countable separating family on the compactum,
+  making it second countable and forcing the original space to be Lindelöf. The ZFC
+  existence question remains open.

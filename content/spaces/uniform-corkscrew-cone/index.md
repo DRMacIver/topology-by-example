@@ -20,6 +20,6 @@ Define the *height function* $h : C(X) \to [0, 1]$ by $h(v) = 0$ and $h(x, t) = 
 
 ## Description
 
-The uniform cone over the Tychonoff corkscrew is [regular](regular.md), [Hausdorff](t2.md), [arc connected](arc-connected.md), [pseudocompact](pseudocompact.md), [countably metacompact](countably-metacompact.md), and of [second category](second-category.md), and has [cardinality $\mathfrak{c}$](cardinality-c.md).
+The uniform cone over the Tychonoff corkscrew is [regular](regular.md), [Hausdorff](t2.md), [injectively path connected](injectively-path-connected.md), [pseudocompact](pseudocompact.md), [countably metacompact](countably-metacompact.md), and of [second category](second-category.md), and has [cardinality $\mathfrak{c}$](cardinality-c.md).
 
 Its closed height-one copy of the Tychonoff corkscrew prevents it from being [functionally Hausdorff](functionally-hausdorff.md) (and hence [completely regular](../../theorems/completely-regular-t0-implies-functionally-hausdorff.md)), [countably paracompact](countably-paracompact.md), [metacompact](metacompact.md), or [first countable](first-countable.md). It is also [not locally connected](locally-connected.md), fails the [countable chain condition](countable-chain-condition.md), and is [not strongly connected](strongly-connected.md) because the height function is continuous and nonconstant.

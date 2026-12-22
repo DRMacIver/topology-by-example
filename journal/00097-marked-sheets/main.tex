@@ -1,0 +1,620 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\DeclareMathOperator{\Homeo}{Homeo}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\LC}{LC}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\wt}{\varphi}
+
+\title[Finite Sums of Rigid Spaces and Connectifications]{Finite Sums of Rigid Spaces and Homeomorphism Groups of One-Point Connectifications}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Claude Opus 5.5}}
+\date{20 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove that without any separation hypotheses, every homeomorphism of a disjoint sum $X \times I$ of copies of a rigid topological space $X$ (indexed by an arbitrary discrete space $I$) preserves the first coordinate and permutes each fibre $\{x\} \times I$. For finite $I$, this identifies the full homeomorphism group $\Homeo(X \times I)$ with the group $\LC(X, \Sym(I))$ of locally constant maps into the finite symmetric group, and yields cancellation of nonempty finite discrete factors whenever one base is rigid: $Y \times I \cong X \times I$ implies $Y \cong X$. We then establish a norm-growth criterion ensuring that adjoining a point at infinity to a subset of a normed space preserves its entire homeomorphism group and makes the compact-open topology on $\Homeo((W \times I_n)^+)$ a group topology. Applying these results to marked railway trees $W(Z)$ over infinite totally separated Polish spaces $Z$, we construct for every $n \ge 1$ a biconnected Polish space $P_n(Z)$ with a dispersion point $p$, the fixed-point property, and full homeomorphism group $\LC(W(Z), S_n)$ fixing $p$ with $n$-point orbits elsewhere; for $n = 3$, this group is uncountable, nonabelian, locally finite, residually finite, and of exponent six. Moreover, $\dim P_n(Z) \le d$ if and only if $d \ge 1$ and $\dim Z \le d$, and countable dimensionality and weak infinite dimensionality of $P_n(Z)$ are each equivalent to the corresponding property of $Z$. Using explicit totally separated Polish root spaces, we realise every positive finite covering dimension, unbounded countable dimension, and strong infinite dimension with the same fixed-point and homeomorphism-group properties.
+\end{abstract}
+\JournalMasthead{TBE-J-00097}{2.0.0}{2026-12-20}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI); original proofs and Lean~4 formalisation by GPT-6 and Claude Opus 5.5, with work directed by Deklan Webster (marked tree construction, dense-branch criterion, and tree dimension arguments) and David R.\ MacIver (sheet actions, dimension transfer, and the dyadic Erd\H{o}s space fixed-point argument). Neither human contributor had any involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00097/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A topological space $X$ is called \emph{rigid} if its only self-homeomorphism is the identity map. Taking a disjoint union $X \times I$ of copies of a nonempty rigid space $X$ indexed by a discrete space $I$ immediately introduces obvious symmetries: over any clopen subset of $X$, one may apply a permutation of the index set $I$ while leaving the complement fixed. A natural question is whether a homeomorphism of $X \times I$ can also alter the underlying base coordinate in $X$, or whether rigidity forces every homeomorphism to act strictly fibrewise.
+
+In this paper we show that rigidity completely controls the action on $X \times I$ without any separation hypotheses on $X$ and for an arbitrary (possibly infinite) discrete space $I$. The key is a short clopen-exchange lemma (\cref{lem:partial}): any pair of continuous self-maps of a rigid space restricting to inverse homeomorphisms between two clopen sets must coincide with the identity on a single common clopen set. Consequently, every homeomorphism of $X \times I$ preserves the first coordinate and induces a continuous family of permutations of the fibres (\cref{thm:fibres}). When $I$ is finite, this identifies $\Homeo(X \times I)$ with the group $\LC(X, \Sym(I))$ of locally constant functions from $X$ to the finite symmetric group $\Sym(I)$---the Boolean power of $\Sym(I)$ over the clopen algebra of $X$, in the tradition of Neumann and Yamamuro~\cite{NY}, Lawrence~\cite{Lawrence}, and Apps~\cite{Apps} (for rigid Stone spaces the finite-sheet identification is also noted in~\cite{YCor}, and the two-sheet case for complete Boolean algebras is discussed in~\cite{Monk}). A direct corollary is a cancellation theorem (\cref{thm:cancel}): if $I$ is nonempty and finite, $X$ is rigid, and $Y$ is an arbitrary topological space with $Y \times I \cong X \times I$, then $Y \cong X$.
+
+We then ask whether this exact local permutation symmetry can survive connectification and coexist with strong global rigidity properties such as biconnectedness and the fixed-point property. General realisation theorems for homeomorphism groups of Hausdorff spaces go back to Kannan and Rajagopalan~\cite[Theorem~2]{KR}, who embed spaces into extensions with prescribed homeomorphism groups. Here we determine the entire homeomorphism group and orbit structure of a specific one-point connectification $Y^+$ of a subset $Y$ of a real normed space, obtained by adjoining a point $p$ at infinity via the bounded embedding $y \mapsto ((1 + \|y\|)^{-2}y, (1 + \|y\|)^{-1})$. When every homeomorphism of $Y^+$ fixes $p$ and every $g \in \Homeo(Y)$ satisfies $\|y\| \le \|g(y)\| + 1$, restriction to the puncture $Y^+ \setminus \{p\}$ yields a group isomorphism $\Homeo(Y^+) \cong \Homeo(Y)$ (\cref{thm:extend}). For finite sheet sums $(W \times I_n)^+$ over a rigid normed subspace $W$ with bounded sheet heights, the full homeomorphism group is $\LC(W, S_n)$, and the compact-open topology on it is automatically a group topology.
+
+To apply this criterion, we recall some standard definitions. A \emph{dispersion point} of a connected space is a point whose complement is totally disconnected (meaning every connected subset of the complement has at most one point). A connected space is \emph{biconnected} if it contains no two disjoint connected subsets each having at least two points; any connected space with a dispersion point is automatically biconnected, because any two connected subsets with at least two points must both contain the dispersion point. A space is \emph{Polish} if it is separable and completely metrizable, and \emph{totally separated} if any two distinct points can be separated by a clopen set.
+
+Using a self-contained construction of the marked railway tree $W(Z)$ over any infinite totally separated Polish space $Z$, built from pieces modelled on dyadic complete Erd\H{o}s space $\E$ (whose one-point connectifications were studied by Abry, Dijkstra, and van Mill~\cite[\S4]{ADM}), we form the one-point connectification $P_n(Z) = (W(Z) \times I_n)^+$ for every integer $n \ge 1$. Our main application (\cref{thm:main,thm:dimension,cor:examples}) shows that:
+\begin{itemize}
+  \item $P_n(Z)$ is a nondegenerate biconnected Polish space with dispersion point $p$ and the fixed-point property; in fact, every nonconstant continuous map from $P_n(Z)$ into any $T_1$ space $T$ carries $p$ to any point of $T$ whose complement is totally disconnected.
+  \item $\Homeo(P_n(Z)) \cong \LC(W(Z), S_n)$ as an abstract group, and the compact-open topology makes it a topological group. Every homeomorphism fixes $p$, while the remaining orbits are precisely the $n$-point fibres. The group is locally finite, residually finite, has the same exponent as $S_n$, contains $S_n^{\N}$ as a retract, is uncountable for $n \ge 2$, and is nonabelian for $n \ge 3$ (with exact exponent $6$ when $n = 3$).
+  \item For every integer $d \ge 0$, the covering dimension satisfies $\dim P_n(Z) \le d$ if and only if $d \ge 1$ and $\dim Z \le d$; moreover, $P_n(Z)$ is countable-dimensional (respectively, weakly infinite-dimensional) if and only if $Z$ has the same property.
+\end{itemize}
+By taking $Z$ to be explicit totally separated Polish spaces based on the coding constructions of Rubin, Schori, and Walsh~\cite{RSW} and Pol~\cite{Pol}, we obtain biconnected Polish spaces with the fixed-point property and uncountable, nonabelian, locally finite homeomorphism group of exponent $6$ in every positive finite dimension $d \ge 1$, in unbounded countable dimension, and outside the class of weakly infinite-dimensional spaces.
+
+The paper is organized as follows. \Cref{sec:clopen-cancel} establishes the clopen-exchange lemma, the full sheet-action theorem, and discrete-factor cancellation. \Cref{sec:lc-groups} derives the algebraic properties of $\LC(X, G)$. \Cref{sec:connectification} introduces the norm-infinity connectification $Y^+$ and proves the extension and compact-open group-topology theorem. \Cref{sec:erdos-fp} proves the fixed-point criterion via dense dyadic Erd\H{o}s branches. \Cref{sec:marked-tree} constructs the marked railway tree $W(Z)$ and proves \cref{thm:main}. \Cref{sec:dimension} establishes the dimension transfer theorem (\cref{thm:dimension}), and \Cref{sec:realising-dim} constructs the totally separated Polish root spaces realising every dimension class (\cref{cor:examples}).
+
+\section{Clopen restrictions, sheet actions, and cancellation}\label{sec:clopen-cancel}
+
+For a topological space $X$, write $\Homeo(X)$ for the group of self-homeomorphisms of $X$ under composition ($fg = f \circ g$), and for a set $I$, write $\Sym(I)$ for its symmetric group. When $G$ is a group, write $\LC(X, G)$ for the group of locally constant maps $X \to G$ with pointwise multiplication. Throughout this section, $I$ denotes a discrete topological space (possibly infinite). Inside the product $X \times I$, the clopen subsets $X \times \{i\}$ ($i \in I$) are called \emph{sheets}, and the subsets $\{x\} \times I$ ($x \in X$) are called \emph{fibres}. No separation axioms are assumed on $X$.
+
+\begin{lemma}\label{lem:partial}
+Let $D$ and $R$ be clopen subsets of a rigid topological space $X$. Suppose there exist continuous maps $f_1, f_2 : X \to X$ that restrict to mutually inverse homeomorphisms $f : D \to R$ and $f^{-1} : R \to D$. Then $D = R$ and $f = \mathrm{id}_D$.
+\end{lemma}
+
+\begin{proof}
+Set $A = D \setminus R$. Since $D$ and $R$ are clopen in $X$, $A$ is clopen in $X$. Moreover, $f(A) = R \cap f_2^{-1}(A)$ is clopen in $R$ and hence clopen in $X$, and $A \cap f(A) = \emptyset$ because $f(A) \subseteq R$ whereas $A \cap R = \emptyset$. Therefore $X$ is partitioned into the three clopen sets $A$, $f(A)$, and $X \setminus (A \cup f(A))$. Define $h : X \to X$ by
+\[
+  h(x) \;=\;
+  \begin{cases}
+    f(x) & \text{if } x \in A, \\
+    f^{-1}(x) & \text{if } x \in f(A), \\
+    x & \text{otherwise.}
+  \end{cases}
+\]
+Because $h$ is continuous on each piece of a clopen partition and satisfies $h \circ h = \mathrm{id}_X$, it is a self-homeomorphism of $X$. By rigidity of $X$, $h = \mathrm{id}_X$. Since $A$ and $f(A)$ are disjoint, this forces $A = \emptyset$, so $D \subseteq R$. Applying the same argument with the roles of $f$ and $f^{-1}$ reversed yields $R \subseteq D$, whence $D = R$.
+
+Finally, define $\tilde{f} : X \to X$ to agree with $f$ on $D$ and with the identity on $X \setminus D$. Since $D$ and $X \setminus D$ are clopen and $\tilde{f}$ has a continuous inverse defined analogously using $f^{-1}$, we have $\tilde{f} \in \Homeo(X)$. Rigidity gives $\tilde{f} = \mathrm{id}_X$, and therefore $f = \mathrm{id}_D$.
+\end{proof}
+
+\begin{theorem}\label{thm:fibres}
+Let $X$ be a rigid topological space and let $I$ be a discrete space. Every $g \in \Homeo(X \times I)$ has the unique form
+\[
+  g(x, i) \;=\; (x, \sigma_x(i)) \qquad (x \in X,\; i \in I),
+\]
+where $\sigma_x \in \Sym(I)$ for each $x \in X$ and the map $x \mapsto \sigma_x(i)$ is continuous for each $i \in I$. Conversely, every such family $(\sigma_x)_{x \in X}$ defines a homeomorphism of $X \times I$. When $I$ is nonempty, the fibres $\{x\} \times I$ are precisely the orbits of $\Homeo(X \times I)$. When $I$ is finite, this correspondence gives a group isomorphism
+\[
+  \Homeo(X \times I) \;\cong\; \LC(X, \Sym(I)).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $g \in \Homeo(X \times I)$, and write $\pi_1 : X \times I \to X$ and $\pi_2 : X \times I \to I$ for the coordinate projections. Fix $i, j \in I$, and define
+\[
+  D \;=\; \{\, x \in X : \pi_2(g(x, i)) = j \,\}, \qquad
+  R \;=\; \{\, y \in X : \pi_2(g^{-1}(y, j)) = i \,\}.
+\]
+Because $I$ is discrete, both $D$ and $R$ are clopen in $X$. The continuous maps $f_1(x) = \pi_1(g(x, i))$ and $f_2(y) = \pi_1(g^{-1}(y, j))$ from $X$ to $X$ restrict to mutually inverse homeomorphisms between $D$ and $R$. By \cref{lem:partial}, $D = R$ and $f_1(x) = x$ for every $x \in D$. Since $j \in I$ was arbitrary, we obtain $\pi_1(g(x, i)) = x$ for all $(x, i) \in X \times I$.
+
+Applying the same argument to $g^{-1}$ shows that $g^{-1}$ also preserves the first coordinate. Thus for each $x \in X$, the map $\sigma_x : I \to I$ defined by $\sigma_x(i) = \pi_2(g(x, i))$ is a bijection with inverse $j \mapsto \pi_2(g^{-1}(x, j))$, so $\sigma_x \in \Sym(I)$. Uniqueness of $(\sigma_x)_{x \in X}$ is immediate from evaluating $g(x, i)$. For each fixed $i \in I$, the map $x \mapsto \sigma_x(i)$ is continuous as the composite of $x \mapsto (x, i)$, $g$, and $\pi_2$.
+
+Conversely, let $(\sigma_x)_{x \in X}$ be a family in $\Sym(I)$ such that $x \mapsto \sigma_x(i)$ is continuous for each $i \in I$, and define $g(x, i) = (x, \sigma_x(i))$. Clearly $g$ is bijective with inverse $g^{-1}(x, j) = (x, \sigma_x^{-1}(j))$. On each open sheet $X \times \{i\}$, both coordinates of $g$ are continuous, so $g$ is continuous on $X \times I$. For the inverse, fix $j, i \in I$; the set $\{x \in X : \sigma_x^{-1}(j) = i\} = \{x \in X : \sigma_x(i) = j\}$ is open in $X$ by continuity of $x \mapsto \sigma_x(i)$. Hence $x \mapsto \sigma_x^{-1}(j)$ is continuous for every $j \in I$, so $g^{-1}$ is continuous as well, giving $g \in \Homeo(X \times I)$.
+
+When $I$ is nonempty, every homeomorphism preserves fibres by the first part, while the constant permutations $(x, i) \mapsto (x, \tau(i))$ ($\tau \in \Sym(I)$) act transitively on each fibre $\{x\} \times I$; thus the fibres are precisely the point orbits.
+
+Finally, assume $I$ is finite. For any $x_0 \in X$ and $i \in I$, continuity of $x \mapsto \sigma_x(i)$ into discrete $I$ gives an open neighbourhood $U_i$ of $x_0$ on which $\sigma_x(i) = \sigma_{x_0}(i)$. The finite intersection $\bigcap_{i \in I} U_i$ is an open neighbourhood of $x_0$ on which $x \mapsto \sigma_x$ is constant, so $x \mapsto \sigma_x$ belongs to $\LC(X, \Sym(I))$. Conversely, every locally constant map $X \to \Sym(I)$ has continuous evaluations at each $i \in I$. Evaluating a composite of two such homeomorphisms at $(x, i)$ yields
+\[
+  (x, \tau_x(\sigma_x(i))) \;=\; (x, (\tau_x \sigma_x)(i)),
+\]
+so the correspondence is a group isomorphism $\Homeo(X \times I) \cong \LC(X, \Sym(I))$.
+\end{proof}
+
+\begin{theorem}\label{thm:cancel}
+Let $I$ be a nonempty finite discrete space, let $X$ be a rigid topological space, and let $Y$ be an arbitrary topological space. If $Y \times I$ is homeomorphic to $X \times I$, then $Y$ is homeomorphic to $X$.
+\end{theorem}
+
+\begin{proof}
+Let $e : Y \times I \to X \times I$ be a homeomorphism. Fix $y \in Y$ and $i, j \in I$, and let $\tau \in \Sym(I)$ be a permutation with $\tau(i) = j$. The homeomorphism $s : (y', k) \mapsto (y', \tau(k))$ of $Y \times I$ carries $(y, i)$ to $(y, j)$. Conjugating by $e$ gives $e \circ s \circ e^{-1} \in \Homeo(X \times I)$, which preserves the first coordinate by \cref{thm:fibres}. Therefore $e(y, i)$ and $e(y, j) = (e \circ s \circ e^{-1})(e(y, i))$ have the same first coordinate in $X$.
+
+Thus $e$ maps each fibre $\{y\} \times I$ injectively into a single fibre $\{f(y)\} \times I$ for a uniquely determined $f(y) \in X$. Since $I$ is finite, each restriction $\{y\} \times I \to \{f(y)\} \times I$ is surjective as well. Because $e$ is a bijection between $Y \times I$ and $X \times I$ sending fibres onto fibres, the induced map $f : Y \to X$ is a bijection, with $e^{-1}$ mapping $\{x\} \times I$ onto $\{f^{-1}(x)\} \times I$. Fixing any index $i_0 \in I$, we have $f(y) = \pi_1(e(y, i_0))$ and $f^{-1}(x) = \pi_1(e^{-1}(x, i_0))$, showing that both $f$ and $f^{-1}$ are continuous. Hence $Y \cong X$.
+\end{proof}
+
+\section{Algebraic structure of locally constant groups}\label{sec:lc-groups}
+
+When $G$ is a finite group, an element $f \in \LC(X, G)$ is completely determined by the clopen partition $\{f^{-1}(\{g\}) : g \in G\}$ of $X$ (allowing empty parts). This realizes $\LC(X, G)$ as the Boolean power of $G$ over the Boolean algebra of clopen subsets of $X$. The following properties explain how $\LC(X, G)$ can simultaneously be uncountable, nonabelian, locally finite, and of small finite exponent.
+
+Recall that a group is \emph{locally finite} if every finitely generated subgroup is finite, and \emph{residually finite} if for any two distinct elements there is a homomorphism into a finite group separating them. The \emph{exponent} of a group is the least positive integer $m$ such that $g^m = 1$ for every element $g$ (when such an integer exists).
+
+\begin{proposition}\label{prop:power}
+Let $X$ be a nonempty topological space and let $G$ be a finite group. Then $\LC(X, G)$ has the same exponent as $G$, is locally finite, and is residually finite. Moreover, if there exist a map $s : \N \to X$ and a locally constant map $r : X \to \N$ satisfying $r \circ s = \mathrm{id}_\N$, then the unrestricted direct product $G^{\N}$ is a retract of $\LC(X, G)$; in particular, $\LC(X, G)$ is uncountable whenever $|G| \ge 2$.
+\end{proposition}
+
+\begin{proof}
+For each $x \in X$, evaluation $\mathrm{ev}_x : \LC(X, G) \to G$, $f \mapsto f(x)$, is a surjective homomorphism with right inverse sending $g \in G$ to the constant function $c_g \in \LC(X, G)$. Any two distinct elements of $\LC(X, G)$ differ at some $x \in X$ and are therefore separated by $\mathrm{ev}_x$, proving residual finiteness. For any integer $m > 0$, the identity $f^m = 1$ holds for all $f \in \LC(X, G)$ if and only if $g^m = 1$ for all $g \in G$ (one direction uses constant functions, since $X \neq \emptyset$, and the other follows by pointwise evaluation). Hence $\LC(X, G)$ and $G$ have the same exponent.
+
+To verify local finiteness, let $F \subseteq \LC(X, G)$ be a finite subset and let $H = \langle F \rangle$ be the subgroup it generates. Define a map $\chi : X \to G^F$ by $\chi(x) = (f(x))_{f \in F}$. Since $G$ and $F$ are finite, the image $\chi(X)$ is finite. Every generator $f \in F$ is constant on each fibre of $\chi$, and this property is preserved under pointwise multiplication and inversion; thus every element of $H$ is constant on each fibre of $\chi$. Selecting one representative from each nonempty fibre embeds $H$ as a subgroup of $G^{\chi(X)}$, which is finite.
+
+Finally, suppose $s : \N \to X$ and locally constant $r : X \to \N$ satisfy $r \circ s = \mathrm{id}_\N$. For any sequence $a \in G^{\N}$, the composite $a \circ r$ is locally constant, defining a homomorphism $\iota : G^{\N} \to \LC(X, G)$. The homomorphism $\rho : \LC(X, G) \to G^{\N}$ given by $\rho(f) = f \circ s$ satisfies $\rho(\iota(a)) = a \circ r \circ s = a$, exhibiting $G^{\N}$ as a retract of $\LC(X, G)$. When $|G| \ge 2$, the product $G^{\N}$ is uncountable, so $\LC(X, G)$ is uncountable as well.
+\end{proof}
+
+\begin{corollary}\label{cor:sym}
+Let $X$ be a nonempty topological space and let $n \ge 1$. Then $\LC(X, S_n)$ is abelian if and only if $n \le 2$. Every element of $\LC(X, S_n)$ has order dividing $n!$. For $n = 3$, the exponent of $\LC(X, S_3)$ is $6$.
+\end{corollary}
+
+\begin{proof}
+Because $X$ is nonempty, constant functions embed $S_n$ into $\LC(X, S_n)$, while pointwise evaluation tests commutativity at each point. Thus $\LC(X, S_n)$ is abelian if and only if $S_n$ is abelian, which holds precisely when $n \le 2$ (for $n \ge 3$, the transpositions $(0\;1)$ and $(1\;2)$ do not commute). By Lagrange's theorem, every element of $S_n$ satisfies $\sigma^{n!} = 1$, so by \cref{prop:power} every element of $\LC(X, S_n)$ has order dividing $n!$. In $S_3$, a transposition has order $2$ and a $3$-cycle (the product of $(0\;1)$ and $(1\;2)$) has order $3$, so the exponent of $S_3$, and hence of $\LC(X, S_3)$, is $6$.
+\end{proof}
+
+\section{One-point connectifications and extending homeomorphisms}\label{sec:connectification}
+
+Let $B$ be a real normed space. Throughout this paper, every finite product of real normed spaces carries the maximum norm $\|(u, v)\| = \max(\|u\|, \|v\|)$. For a subset $Y \subseteq B$, define $h : B \to (0, 1]$ and $F : B \to B \times \R$ by
+\[
+  h(y) \;=\; \frac{1}{1 + \|y\|}, \qquad F(y) \;=\; \bigl(h(y)^2 y,\; h(y)\bigr),
+\]
+and define the \emph{norm-infinity extension} $Y^+ \subseteq B \times \R$ by
+\[
+  Y^+ \;=\; \{p\} \cup F(Y), \qquad p \;=\; (0, 0).
+\]
+Since $\|h(y)^2 y\| = h(y) \cdot \frac{\|y\|}{1 + \|y\|} < h(y)$, we have $\|F(y)\| = h(y) > 0$ for every $y \in B$. In particular, $p \notin F(B)$, and $F$ is a topological embedding of $B$ into $B \times \R$ with continuous inverse $(u, t) \mapsto u / t^2$ on $F(B)$. Note that $Y^+$ depends on the chosen embedding of $Y$ into $B$, and a subset of $Y$ is bounded in $B$ if and only if its image under $F$ stays at positive distance from $p$.
+
+\begin{lemma}\label{lem:plus}
+Let $Y$ be a subset of a Banach space $B$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $Y$ is separable and $G_\delta$ in $B$, then $Y^+$ is Polish.
+  \item For every bounded closed subset $K$ of $Y$, the image $F(K)$ is closed in $Y^+$.
+  \item If $Y$ is totally disconnected and every nonempty clopen subset of $Y$ is unbounded in $B$, then $p$ is a dispersion point of $Y^+$ (in particular, $Y^+$ is connected and biconnected), and every homeomorphism of $Y^+$ fixes $p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Consider the closed subset of the Banach space $B \times \R$ defined by
+\[
+  C \;=\; \bigl\{\,(u, t) \in B \times \R : 0 \le t \le 1,\; \|u\| = t - t^2\,\bigr\}.
+\]
+We claim that $C = F(B) \cup \{p\}$. For any $y \in B$, we have $0 < h(y) \le 1$ and $\|h(y)^2 y\| = h(y)^2 (h(y)^{-1} - 1) = h(y) - h(y)^2$, so $F(y) \in C$; clearly $p = (0, 0) \in C$. Conversely, if $(u, t) \in C$ has $t = 0$, then $\|u\| = 0$, so $(u, t) = p$. If $t > 0$, put $y = u / t^2$; then $\|y\| = (t - t^2)/t^2 = t^{-1} - 1$, so $h(y) = t$ and $F(y) = (u, t)$.
+
+Because $F : B \to C \setminus \{p\}$ is a homeomorphism and $Y$ is $G_\delta$ in $B$, the image $F(Y)$ is $G_\delta$ in the open subspace $C \setminus \{p\}$ of $C$, and hence $G_\delta$ in $C$. In a metric space, adjoining a single point to a $G_\delta$ set preserves the $G_\delta$ property (writing $F(Y) = \bigcap_n U_n$ with a decreasing sequence $U_0 \supseteq U_1 \supseteq \cdots$ of open sets in $C$, we have $F(Y) \cup \{p\} = \bigcap_n (U_n \cup B_C(p, 1/(n+1)))$). Thus $Y^+$ is a $G_\delta$ subset of the complete metric space $C$, and is therefore completely metrizable by Alexandrov's theorem. Separability of $Y^+$ follows immediately from separability of $Y$.
+
+(ii) Let $K \subseteq Y$ be closed in $Y$ and bounded in $B$, say $\|y\| \le M$ for all $y \in K$. Then $\|F(y)\| = h(y) \ge (1 + M)^{-1} > 0$ for all $y \in K$, so $p \notin \cl{F(K)}$. Since $F(K)$ is closed in $F(Y) = Y^+ \setminus \{p\}$, it follows that $F(K)$ is closed in $Y^+$.
+
+(iii) Suppose $Y$ is totally disconnected and every nonempty clopen subset of $Y$ is unbounded. Let $U \subseteq Y^+$ be clopen with $p \notin U$. Because $U$ is closed in $Y^+$ and avoids $p$, there exists $\delta > 0$ such that $\|F(y)\| = h(y) \ge \delta$ for all $F(y) \in U$; hence $F^{-1}(U)$ is a bounded clopen subset of $Y$, which must be empty. Thus $Y^+$ is connected. Since $Y^+ \setminus \{p\} = F(Y) \cong Y$ is totally disconnected, $p$ is a dispersion point of $Y^+$, and hence $Y^+$ is biconnected.
+
+Now suppose toward a contradiction that some $g \in \Homeo(Y^+)$ satisfies $g(p) = q \neq p$. In particular, $Y$ is nonempty, so $Y^+$ is a connected metric space with at least two points; the continuous distance function $z \mapsto d(z, p)$ maps $Y^+$ onto a connected subset of $\R$ containing $0$ and $d(q, p) > 0$, so $Y^+$ has more than two points. Hence $Y^+ \setminus \{p\}$ has at least two points and, being totally disconnected, is disconnected. Choose a separation of $Y^+ \setminus \{p\}$ into two disjoint nonempty relatively clopen sets, and let $D$ be the piece that does not contain $q$. We claim that $D \cup \{p\}$ is connected: if $D \cup \{p\} = U_1 \sqcup U_2$ were a separation into disjoint nonempty relatively clopen sets with $p \in U_1$, then $U_2 \subseteq D$ would be open in $Y^+ \setminus \{p\}$ (hence open in $Y^+$) and closed in the closed subset $D \cup \{p\}$ of $Y^+$ (hence closed in $Y^+$), contradicting connectedness of $Y^+$. Since $D$ is nonempty, $D \cup \{p\}$ is a connected subset of $Y^+ \setminus \{q\}$ with at least two points. Yet $g$ maps the totally disconnected space $Y^+ \setminus \{p\}$ homeomorphically onto $Y^+ \setminus \{q\}$, a contradiction. Therefore every $g \in \Homeo(Y^+)$ fixes $p$.
+\end{proof}
+
+\begin{theorem}\label{thm:extend}
+Let $Y$ be a subset of a real normed space $B$. Suppose that every homeomorphism of $Y^+$ fixes $p$, and that
+\[
+  \|y\| \;\le\; \|g(y)\| + 1 \qquad (y \in Y,\; g \in \Homeo(Y)).
+\]
+Then restriction to the puncture $Y^+ \setminus \{p\} \cong Y$ induces a group isomorphism $\Homeo(Y^+) \cong \Homeo(Y)$.
+
+In particular, let $W$ be a rigid subset of a real normed space $B_0$, let $n \ge 1$, put $I_n = \{0, \dots, n - 1\}$, and embed $W \times I_n$ in $B_0 \times \R$ by $(x, i) \mapsto (x, i/n)$. If every homeomorphism of $P = (W \times I_n)^+$ fixes $p$, then $\Homeo(P) \cong \LC(W, S_n)$ as abstract groups, acting off $p$ as in \cref{thm:fibres}. Moreover, the compact-open topology makes $\Homeo(P)$ a topological group.
+\end{theorem}
+
+\begin{proof}
+Because every homeomorphism of $Y^+$ fixes $p$, conjugation by the embedding $F : Y \to Y^+ \setminus \{p\}$ defines an injective group homomorphism $\Homeo(Y^+) \to \Homeo(Y)$. To prove surjectivity, take any $g \in \Homeo(Y)$ and extend $F \circ g \circ F^{-1}$ to a bijection $\hat{g} : Y^+ \to Y^+$ by setting $\hat{g}(p) = p$. Clearly $\hat{g}$ is continuous on the open subset $F(Y)$. To verify continuity at $p$, fix $\varepsilon > 0$ and take $y \in Y$ with $\|F(y)\| = h(y) < (2 + \varepsilon^{-1})^{-1}$, so that $\|y\| > 1 + \varepsilon^{-1}$. By hypothesis, $\|g(y)\| \ge \|y\| - 1 > \varepsilon^{-1}$, whence $\|\hat{g}(F(y))\| = h(g(y)) < \varepsilon$. Thus $\hat{g}$ is continuous at $p$. Applying the same estimate to $g^{-1} \in \Homeo(Y)$ shows that $\hat{g}^{-1}$ is also continuous at $p$, so $\hat{g} \in \Homeo(Y^+)$.
+
+Now consider the sheet embedding $(x, i) \mapsto (x, i/n)$ of $W \times I_n$ into $B_0 \times \R$. By \cref{thm:fibres}, every $g \in \Homeo(W \times I_n)$ has the form $g(x, i) = (x, \sigma_x(i))$ with $x \mapsto \sigma_x$ in $\LC(W, S_n)$. Under the maximum norm on $B_0 \times \R$, since $i/n \in [0, 1]$, we have
+\[
+  \|(x, i/n)\| \;=\; \max(\|x\|, i/n) \;\le\; \max(\|x\|, 1) \;\le\; \|x\| + 1 \;\le\; \|(x, \sigma_x(i)/n)\| + 1.
+\]
+Hence the norm-growth hypothesis holds automatically, and the first part together with \cref{thm:fibres} identifies $\Homeo(P)$ with $\LC(W, S_n)$.
+
+It remains to show that the compact-open topology makes $\Homeo(P)$ a topological group. Write $[K, U] = \{g \in \Homeo(P) : g(K) \subseteq U\}$ for the subbasic open sets ($K \subseteq P$ compact, $U \subseteq P$ open). For any compact set $K \subseteq P$, let $L = \bigcup_{\tau \in S_n} \hat{\tau}(K)$, where $\hat{\tau} \in \Homeo(P)$ is the constant sheet permutation corresponding to $\tau \in S_n$. Since $S_n$ is finite, $L$ is a compact subset of $P$ containing $K$. Moreover, by \cref{thm:fibres} every orbit of $\Homeo(P)$ is contained in the set of images under constant permutations, so $L$ is $\Homeo(P)$-invariant: $g(L) = L$ for every $g \in \Homeo(P)$.
+
+For inversion, let $K \subseteq P$ be compact and $U \subseteq P$ be open, with associated compact invariant set $L \supseteq K$. Since $P$ is metrizable (hence Hausdorff), $L \setminus U$ is compact and $P \setminus K$ is open. We verify that for every $g \in \Homeo(P)$,
+\[
+  g^{-1} \in [K, U] \quad\Longleftrightarrow\quad g \in [L \setminus U, P \setminus K].
+\]
+Indeed, if $g^{-1}(K) \subseteq U$ and $z \in L \setminus U$, then $g(z) \notin K$ (otherwise $z = g^{-1}(g(z)) \in U$), so $g(L \setminus U) \subseteq P \setminus K$. Conversely, if $g(L \setminus U) \subseteq P \setminus K$ and $w \in K$, then $g^{-1}(w) \in L$ by invariance of $L$; if $g^{-1}(w) \notin U$, then $g^{-1}(w) \in L \setminus U$ and hence $w = g(g^{-1}(w)) \in P \setminus K$, a contradiction. Thus $g^{-1}(K) \subseteq U$. This proves continuity of inversion.
+
+For composition, suppose $fg \in [K, U]$, so that $g(K)$ is a compact subset of the open set $f^{-1}(U)$. By regularity of the metric space $P$, choose an open set $V \subseteq P$ such that $g(K) \subseteq V \subseteq \cl{V} \subseteq f^{-1}(U)$. Then $L \cap \cl{V}$ is compact, $f \in [L \cap \cl{V}, U]$, and $g \in [K, V]$. For any $f' \in [L \cap \cl{V}, U]$ and $g' \in [K, V]$, invariance of $L$ gives $g'(K) \subseteq g'(L) = L$, so $g'(K) \subseteq L \cap V \subseteq L \cap \cl{V}$ and therefore $f'(g'(K)) \subseteq U$. Thus composition is continuous as well.
+\end{proof}
+
+\section{A dyadic \texorpdfstring{Erd\H{o}s}{Erdos} space criterion for the fixed-point property}\label{sec:erdos-fp}
+
+Following the study of one-point connectifications of Erd\H{o}s spaces in Abry, Dijkstra, and van Mill~\cite[\S4]{ADM}, we work with the dyadic model of complete Erd\H{o}s space,
+\[
+  \E \;=\; \bigl\{\, w \in \ell^2 : w_i \in \{0\} \cup \{2^{-k} : k \in \N\} \text{ for every } i \in \N \,\bigr\},
+\]
+where $\N = \{0, 1, 2, \dots\}$. Because $\{0\} \cup \{2^{-k} : k \in \N\}$ is closed in $\R$, the subspace $\E$ is closed in $\ell^2$ (hence complete), and any two distinct points of $\E$ are separated by a clopen condition on a single coordinate (so $\E$ is totally separated). The following lemma strengthens the classical fixed-point property of $\E^+$ to maps into arbitrary $T_1$ targets with a totally disconnected puncture.
+
+\begin{lemma}\label{lem:erdos}
+Every nonempty clopen subset of $\E$ is unbounded in $\ell^2$. Consequently, if $T$ is a $T_1$ space and $b \in T$ is a point whose complement $T \setminus \{b\}$ is totally disconnected, then every continuous map $f : \E^+ \to T$ with $f(p) \neq b$ is constant.
+\end{lemma}
+
+\begin{proof}
+Let $U \subseteq \E$ be nonempty and clopen, and suppose toward a contradiction that $U$ is bounded in $\ell^2$. Since finitely supported points are dense in $\E$ and $U$ is open, $U$ contains some point $u_N$ supported on the first $N$ coordinates ($0 \le i < N$). Writing $e_k$ for the $k$th standard unit vector in $\ell^2$, we recursively define a sequence $(u_k)_{k \ge N}$ in $U$ supported on coordinates $< k$. Given $u_k \in U$, openness of $U$ ensures that $u_k + 2^{-j} e_k \in U$ for all sufficiently large $j \in \N$; choose the largest $d_k \in \{2^{-j} : j \in \N\}$ such that $u_{k+1} = u_k + d_k e_k \in U$. Since $\|u_{k+1}\|^2 = \|u_N\|^2 + \sum_{i=N}^k d_i^2$ and $U$ is bounded, the series $\sum_{k=N}^\infty d_k^2$ converges. Therefore $(u_k)_{k \ge N}$ is Cauchy in $\ell^2$ and converges to a limit $u_\infty \in \E$; since $U$ is closed, $u_\infty \in U$. On the other hand, $d_k \to 0$, so for all sufficiently large $k$ we have $d_k \le 1/2$, whence $2 d_k \in \{2^{-j} : j \in \N\}$ and maximality of $d_k$ gives $u_k + 2 d_k e_k \notin U$. Yet $\|(u_k + 2 d_k e_k) - u_\infty\| \le \|u_k - u_\infty\| + 2 d_k \to 0$, contradicting openness of $U$. Hence $U$ is unbounded.
+
+Now let $T$ be a $T_1$ space, $b \in T$ a point with $T \setminus \{b\}$ totally disconnected, and $f : \E^+ \to T$ a continuous map with $q = f(p) \neq b$. Identify $\E$ with $\E^+ \setminus \{p\}$ via $F$, and put $A = f^{-1}(\{b\})$. Because $T$ is $T_1$, the singleton $\{b\}$ is closed in $T$, so $A$ is closed in $\E^+$ and avoids $p$; thus $A$ is a closed bounded subset of $\E$.
+
+Observe first that whenever $V \subseteq \E$ is clopen and disjoint from $A$, we have $f \equiv q$ on $V$. Indeed, $V \cup \{p\}$ is connected: any nonempty clopen subset of $V \cup \{p\}$ missing $p$ would be closed in $V \cup \{p\}$ (hence closed and bounded in $\E$) and open in $V$ (hence open in $\E$), contradicting the first part of the lemma. Therefore $f(V \cup \{p\})$ is a connected subset of $T \setminus \{b\}$ containing $q$, which forces $f(V) \subseteq \{q\}$.
+
+Suppose toward a contradiction that $A$ is nonempty. We claim that for every clopen set $V \subseteq \E$ meeting $A$ and every $\eta > 0$, there exists a clopen subset $V' \subseteq V$ meeting $A$ such that $\diam(A \cap V') \le 2\sqrt{2\eta}$. Let $M = \sup\{\|a\|^2 : a \in A \cap V\} < \infty$, and choose $a \in A \cap V$ with $\|a\|^2 > M - \eta$. Pick a finite set $F_0 \subseteq \N$ of indices such that $a_i > 0$ for all $i \in F_0$ and $\sum_{i \notin F_0} a_i^2 < \eta$, and define
+\[
+  V' \;=\; \{\, w \in V : w_i = a_i \text{ for all } i \in F_0 \,\}.
+\]
+Because each positive dyadic value $a_i$ is isolated in $\{0\} \cup \{2^{-k} : k \in \N\}$, the set $V'$ is clopen in $\E$, and $a \in A \cap V'$. For every $w \in A \cap V'$, we have $\sum_{i \in F_0} w_i^2 = \sum_{i \in F_0} a_i^2 > \|a\|^2 - \eta > M - 2\eta$ while $\|w\|^2 \le M$, so $\sum_{i \notin F_0} w_i^2 < 2\eta$. Consequently, for any $w, w' \in A \cap V'$,
+\[
+  \|w - w'\| \;=\; \Bigl(\sum_{i \notin F_0} (w_i - w'_i)^2\Bigr)^{1/2} \;\le\; \Bigl(\sum_{i \notin F_0} w_i^2\Bigr)^{1/2} + \Bigl(\sum_{i \notin F_0} (w'_i)^2\Bigr)^{1/2} \;<\; 2\sqrt{2\eta},
+\]
+proving the claim.
+
+Iterating this shrinking procedure produces a nested sequence of clopen sets $\E = V_0 \supseteq V_1 \supseteq \cdots$ such that each $A \cap V_n$ is nonempty and closed in the complete space $\E$, with $\diam(A \cap V_n) \to 0$. By Cantor's intersection theorem, there is a point $x \in \bigcap_{n \in \N} (A \cap V_n)$. Since $T$ is $T_1$ and $f(x) = b \neq q$, the set $T \setminus \{q\}$ is open, so continuity of $f$ yields $\varepsilon > 0$ such that $f(B_\E(x, \varepsilon)) \subseteq T \setminus \{q\}$. Choose a finite set $F_1 \subseteq \N$ of positive coordinates of $x$ with $\sum_{i \notin F_1} x_i^2 < (\varepsilon/4)^2$, and choose $r > \|x\|$ close enough to $\|x\|$ that $r^2 - \|x\|^2 < (\varepsilon/4)^2$. Put $U = \{w \in \E : w_i = x_i \text{ for all } i \in F_1\}$, a clopen neighbourhood of $x$ in $\E$. For every $w \in U$ with $\|w\| \le r$, we have
+\[
+  \sum_{i \notin F_1} w_i^2 \;=\; \|w\|^2 - \sum_{i \in F_1} x_i^2 \;\le\; r^2 - \bigl(\|x\|^2 - (\varepsilon/4)^2\bigr) \;<\; 2(\varepsilon/4)^2,
+\]
+and hence $\|w - x\| < (\sqrt{2} + 1)\varepsilon/4 < \varepsilon$, so $w \in B_\E(x, \varepsilon)$.
+
+Now pick $n \in \N$ large enough that $\diam(A \cap V_n) < (r - \|x\|)/2$, and set $V = U \cap V_n$. Then $V$ is a clopen neighbourhood of $x$, and every $a \in A \cap V$ satisfies $\|a\| \le \|x\| + \|a - x\| < (\|x\| + r)/2$. There must exist a point $y \in V$ with $\|y\| = r$: otherwise $\{w \in V : \|w\| < r\} = \{w \in V : \|w\| \le r\}$ would be a nonempty bounded clopen subset of $\E$ (containing $x$), contradicting the first part of the lemma. Because $\|y\| = r > (\|x\| + r)/2$, we may fix a finite set $F_2 \subseteq \N$ of positive coordinates of $y$ such that $(\sum_{i \in F_2} y_i^2)^{1/2} > (\|x\| + r)/2$. Then $W = \{w \in V : w_i = y_i \text{ for all } i \in F_2\}$ is a clopen neighbourhood of $y$ in $\E$ whose points all have norm exceeding $(\|x\| + r)/2$, so $W \cap A = \emptyset$. By our earlier observation, $f(y) = q$. On the other hand, $y \in V \subseteq U$ and $\|y\| = r$, so $y \in B_\E(x, \varepsilon)$ and $f(y) \neq q$, a contradiction.
+
+Thus $A = \emptyset$. Applying the earlier observation to $V = \E$ yields $f(w) = q$ for all $w \in \E$, so $f$ is constant.
+\end{proof}
+
+\begin{corollary}\label{cor:branches}
+Let $T$ be a $T_1$ space and let $b \in T$ be a point whose complement $T \setminus \{b\}$ is totally disconnected. Suppose there exists a family of continuous maps $\E^+ \to T$, each sending $p$ to $b$, such that the union of their images together with $\{b\}$ is dense in $T$. Then every continuous self-map of $T$ has a fixed point; indeed, every continuous self-map moving $b$ is constant.
+\end{corollary}
+
+\begin{proof}
+Let $g : T \to T$ be continuous. If $g(b) = b$, then $b$ is a fixed point. Suppose instead that $g(b) \neq b$. For every map $\gamma : \E^+ \to T$ in the given family, the composite $g \circ \gamma : \E^+ \to T$ sends $p$ to $g(b) \neq b$ and is therefore constant with value $g(b)$ by \cref{lem:erdos}. Hence the closed set $g^{-1}(\{g(b)\})$ (closed because $T$ is $T_1$) contains $\{b\}$ and the image of every map in the family. By density, $g^{-1}(\{g(b)\}) = T$, so $g$ is constant and fixes its unique value $g(b)$.
+\end{proof}
+
+\section{The marked railway tree and connectified sheet spaces}\label{sec:marked-tree}
+
+We now construct a rigid, totally disconnected, separable $G_\delta$ space $W(Z)$ over an arbitrary infinite totally separated Polish space $Z$ and prove our main realisation theorem. Recall that a \emph{quasi-component} of a topological space is an equivalence class under the relation of belonging to exactly the same clopen sets. The building blocks of $W(Z)$ attach small finite quasi-components of distinct cardinalities---called \emph{markers}---so that every homeomorphism is forced to preserve each marker and hence, by density, to be the identity.
+
+\subsection{A building block with a prescribed finite marker}
+
+For each integer $m \ge 2$, set $s = m^{-2}$ and $j_k = 1 + (k \bmod (m - 1)) \in \{1, \dots, m - 1\}$ for $k \in \N$. Working in the Banach space $E = (\ell^2 \times \R) \times \R \times \R$ equipped with the maximum norm (and recalling $F, h$ from \cref{sec:connectification} on $\ell^2$), define for each $k \in \N$ the map $\Phi_k : \E \to E$ by
+\[
+  \Phi_k(w) \;=\; s\Bigl(F(w) - F(0),\; j_k\bigl(1 - h(w)\bigr),\; \frac{1}{k+1}\Bigr),
+\]
+and form the \emph{bridge}
+\[
+  B_m \;=\; \{0\} \cup \bigl\{\, s(-F(0), j, 0) : 1 \le j < m \,\bigr\} \cup \bigcup_{k \in \N} \Phi_k(\E) \;\subseteq\; E.
+\]
+The images $\Phi_k(\E)$ are the \emph{floors} of $B_m$, and the $m - 1$ points $s(-F(0), j, 0)$ ($1 \le j < m$) are its \emph{ends}. Inside $\ell^2 \times E$, define the \emph{piece} $Q_m^*$ and its \emph{marker} $R_m^*$ by
+\[
+  Q_m^* \;=\; (\E \times \{0\}) \cup (\{0\} \times B_m), \qquad
+  R_m^* \;=\; \{0\} \cup \bigl\{\, (0, s(-F(0), j, 0)) : 1 \le j < m \,\bigr\}.
+\]
+Notice that $R_m^*$ has cardinality exactly $m$, consisting of the origin $0 \in \ell^2 \times E$ together with the $m - 1$ ends of the bridge $\{0\} \times B_m$.
+
+\begin{lemma}\label{lem:piece}
+For every integer $m \ge 2$, the piece $Q_m^*$ is separable, $G_\delta$ in $\ell^2 \times E$, and has no isolated point. Its only nonsingleton quasi-component is $R_m^*$, which has cardinality $m$, and every point of $R_m^*$ has norm at most $1/m$.
+\end{lemma}
+
+\begin{proof}
+To see that $Q_m^*$ is $G_\delta$ in $\ell^2 \times E$, restrict first to the closed subset where the final $\R$-coordinate of $E$ lies in the closed set $\{0\} \cup \{s/(k+1) : k \in \N\}$. On the closed slice where this coordinate is $0$, the intersection with $Q_m^*$ is $(\E \times \{0\}) \cup R_m^*$, which is closed because $\E$ is closed in $\ell^2$ and $R_m^*$ is finite. On each positive slice $t = s/(k+1)$ ($k \in \N$), the intersection with $Q_m^*$ is $\{0\} \times \Phi_k(\E)$. Since $F(\E)$ is $G_\delta$ in $\ell^2 \times \R$ by \cref{lem:plus}(i) (as $\E$ is closed in $\ell^2$) and the second $E$-coordinate is determined continuously from the first by $\lambda = s j_k (1 - h(w))$ (with $h(w)$ the $\R$-coordinate of $F(w)$), each floor $\{0\} \times \Phi_k(\E)$ is $G_\delta$ in its slice. Because the slices are closed and form a countable cover of the restricted space, the complement of $Q_m^*$ is a countable union of $F_\sigma$ sets, so $Q_m^*$ is $G_\delta$. Separability follows immediately since $Q_m^*$ is a countable union of copies of $\E$ and a finite set.
+
+No point of $\E$ is isolated in $\E$ (one may add $2^{-r} e_N$ for arbitrarily large $N$ and $r$), so no point of $\E \times \{0\}$ or of any floor $\{0\} \times \Phi_k(\E)$ is isolated in $Q_m^*$. For each end $(0, s(-F(0), j, 0))$ ($1 \le j < m$), choosing $w \in \E$ with $\|w\| \to \infty$ along the subsequence $k \to \infty$ with $j_k = j$ yields $h(w) \to 0$, $F(w) \to 0$, and hence $(0, \Phi_k(w)) \to (0, s(-F(0), j, 0))$; thus the ends are not isolated either.
+
+Next we determine the quasi-components of $Q_m^*$. Let $U$ be any clopen neighbourhood of $0$ in $Q_m^*$. Since $(0, \Phi_k(0)) = (0, (0, 0, s/(k+1))) \to 0$ as $k \to \infty$, there exists $k_0$ such that $(0, \Phi_k(0)) \in U$ for all $k \ge k_0$. For each $k \ge k_0$, the preimage $\Phi_k^{-1}(\{y \in B_m : (0, y) \in U\})$ is a nonempty clopen subset of $\E$ (as $0$ belongs to it), hence unbounded by \cref{lem:erdos}. Fixing any $j \in \{1, \dots, m - 1\}$, we may pick for each $k \ge k_0$ with $j_k = j$ a point $w_k \in \E$ with $\|w_k\| \ge k$ and $(0, \Phi_k(w_k)) \in U$. Letting $k \to \infty$ along this residue class gives $(0, \Phi_k(w_k)) \to (0, s(-F(0), j, 0))$, so closedness of $U$ puts every end in $U$. Thus all $m$ points of $R_m^*$ lie in the same quasi-component of $Q_m^*$.
+
+Conversely, every point outside $R_m^*$ is separated from every other point of $Q_m^*$ by a clopen set. Each floor $\{0\} \times \Phi_k(\E)$ is clopen in $Q_m^*$ (isolated by the last coordinate $s/(k+1)$) and homeomorphic to the totally separated space $\E$, so any floor point can be separated from any other point of $Q_m^*$. If $(w, 0) \in \E \times \{0\}$ has $w \neq 0$, then some coordinate $w_i$ is a positive dyadic number $2^{-r}$, and the clopen condition that the $i$th coordinate of the $\ell^2$-factor equals $2^{-r}$ separates $(w, 0)$ from all points of $\{0\} \times B_m$ as well as from any point of $\E \times \{0\}$ differing at coordinate $i$ (and any two distinct points of $\E \times \{0\}$ differ at some coordinate). Therefore $R_m^*$ is the unique nonsingleton quasi-component of $Q_m^*$.
+
+Finally, $\|F(0)\| = \|(0, 1)\| = 1$, so for $1 \le j < m$ we have
+\[
+  \|s(-F(0), j, 0)\| \;=\; s \max(1, j, 0) \;=\; \frac{j}{m^2} \;\le\; \frac{m - 1}{m^2} \;<\; \frac{1}{m},
+\]
+and $\|0\| = 0 \le 1/m$.
+\end{proof}
+
+\subsection{Assembling the marked railway tree}
+
+Let $Z$ be an infinite totally separated Polish space. Equip $Z$ with a compatible complete metric; the Kuratowski isometric embedding $z \mapsto (d(z, z_n) - d(z_0, z_n))_{n \in \N}$ (for a countable dense sequence $(z_n)$ in $Z$) embeds $Z$ as a closed subset of $\ell^\infty$. Composing with the homeomorphism $u \mapsto u / (1 + \|u\|)$ of $\ell^\infty$ onto its open unit ball produces a copy $Q_\varnothing$ of $Z$ that is relatively closed in the open unit ball of $\ell^\infty$, and hence $G_\delta$ and bounded in $\ell^\infty$. Set $R_\varnothing = \varnothing$.
+
+Let $\N^{<\omega}$ be the set of finite sequences (nodes) of natural numbers, with the empty sequence $\varnothing$ as the root, and write $\nu k$ for the child obtained by appending $k \in \N$ to $\nu$. Assign to the nonroot nodes $\nu \in \N^{<\omega} \setminus \{\varnothing\}$ pairwise distinct integers $m(\nu) \ge 2$ (for example, $2$ plus an injective natural-number coding of $\N^{<\omega}$), and associate to each nonroot node $\nu$ the piece $Q_\nu = Q_{m(\nu)}^*$ and marker $R_\nu = R_{m(\nu)}^*$. View all pieces as subsets of the single Banach space
+\[
+  V \;=\; \ell^\infty \times (\ell^2 \times E)
+\]
+by placing $Q_\varnothing$ in the first factor $\ell^\infty \times \{0\}$ and each $Q_\nu$ ($\nu \neq \varnothing$) in the second factor $\{0\} \times (\ell^2 \times E)$.
+
+For each node $\nu \in \N^{<\omega}$, choose a sequence of pairwise distinct \emph{attachment points} $(a_\nu(k))_{k \in \N}$ in $Q_\nu$ as follows:
+\begin{itemize}
+  \item at the root $\nu = \varnothing$, let $(a_\varnothing(k))_{k \in \N}$ be an enumeration without repetition of a countable dense subset of $Q_\varnothing$ (which exists because $Z$ is infinite and separable);
+  \item at each nonroot node $\nu \neq \varnothing$, choose $(a_\nu(k))_{k \in \N}$ in $Q_\nu \setminus R_\nu$ so that every tail $\{a_\nu(k) : k \ge N\}$ is dense in $Q_\nu$ (which is possible by \cref{lem:piece}, since $Q_\nu$ is separable with no isolated points and $R_\nu$ is finite: enumerate a countable base of nonempty open sets, repeating each infinitely often, and inductively pick a fresh point from $Q_\nu \setminus R_\nu$ in the current basic open set).
+\end{itemize}
+Notice in particular that for every nonroot node $\nu$ and every $k \in \N$, we have $a_\nu(k) \neq 0$ because $0 \in R_\nu$.
+
+Consider the Banach space $\ell^1(\N^{<\omega}, V)$ of absolutely summable families $x = (x_\nu)_{\nu \in \N^{<\omega}}$ in $V$ with norm $\|x\| = \sum_{\nu} \|x_\nu\|$. Define the \emph{marked railway tree} $W = W(Z) \subseteq \ell^1(\N^{<\omega}, V)$ by
+\[
+  W(Z) \;=\; \bigl\{\, x = (x_\nu) \in \ell^1(\N^{<\omega}, V) : (\forall \nu,\; x_\nu \in Q_\nu) \text{ and } (\forall \nu, k,\; x_{\nu k} \neq 0 \implies x_\nu = a_\nu(k)) \,\bigr\}.
+\]
+We say that $x \in W$ \emph{passes} a node $\nu$ if for every strict prefix $\mu$ of $\nu$ with next letter $k$ (so $\mu k$ is a prefix of $\nu$), we have $x_\mu = a_\mu(k)$. Because nonroot attachment points are nonzero, whenever $x_\nu \neq 0$ for a nonroot node $\nu$, induction up to the root shows that $x$ passes $\nu$; moreover, by injectivity of $k \mapsto a_\mu(k)$, the set of nodes passed by $x$ forms a chain in $\N^{<\omega}$ starting at $\varnothing$. For any node $\nu$ and any $u \in Q_\nu$, write $v_\nu(u) \in W$ for the point that passes $\nu$, takes coordinate $u$ at $\nu$, and takes coordinate $0$ at all nodes outside the strict ancestors of $\nu$ and $\nu$ itself. In particular, $v_{\nu k}(0) = v_\nu(a_\nu(k))$.
+
+\begin{proposition}\label{prop:tree}
+Let $Z$ be an infinite totally separated Polish space. The marked railway tree $W = W(Z)$ is a rigid, totally disconnected, separable $G_\delta$ subset of $\ell^1(\N^{<\omega}, V)$. It contains a bounded closed copy of $Z$ and admits a map $s : \N \to W$ and a locally constant map $r : W \to \N$ with $r \circ s = \mathrm{id}_\N$. Furthermore, every nonempty clopen subset of $W$ is unbounded in $\ell^1(\N^{<\omega}, V)$.
+\end{proposition}
+
+\begin{proof}
+For each node $\nu$, the coordinate projection $x \mapsto x_\nu$ is continuous; hence $\{x : x_\nu \in Q_\nu\}$ is $G_\delta$ in $\ell^1(\N^{<\omega}, V)$ (by \cref{lem:piece} and the $G_\delta$ property of $Q_\varnothing$), and each attachment implication $x_{\nu k} \neq 0 \implies x_\nu = a_\nu(k)$ defines a closed subset $\{x : x_{\nu k} = 0\} \cup \{x : x_\nu = a_\nu(k)\}$. As a countable intersection of $G_\delta$ and closed sets, $W$ is $G_\delta$ in $\ell^1(\N^{<\omega}, V)$.
+
+Every $x \in W$ is the limit in $\ell^1$-norm of its finite truncations along its chain of passed nodes, each of which belongs to $v_\nu(Q_\nu)$ for some $\nu \in \N^{<\omega}$. Therefore $\bigcup_{\nu \in \N^{<\omega}} v_\nu(Q_\nu)$ is dense in $W$. Since each $v_\nu(Q_\nu) \cong Q_\nu$ is separable, $W$ is separable. In fact, the union of the \emph{nonroot} copies $\bigcup_{\nu \neq \varnothing} v_\nu(Q_\nu)$ is already dense in $W$, because $v_\varnothing(a_\varnothing(k)) = v_{(k)}(0)$ for every $k$ and $\{a_\varnothing(k)\}$ is dense in $Q_\varnothing$. The root copy $v_\varnothing(Q_\varnothing) = \{x \in W : x_\nu = 0 \text{ for all } \nu \neq \varnothing\}$ is closed in $W$, isometric to $Q_\varnothing \cong Z$, and bounded (contained in the unit ball).
+
+Next we show that the nonsingleton quasi-components of $W$ are precisely the finite sets $v_\nu(R_\nu)$ for $\nu \neq \varnothing$. First, for any $\nu \neq \varnothing$ and any clopen set $U \subseteq W$, the preimage $v_\nu^{-1}(U)$ is clopen in $Q_\nu$ and therefore either contains $R_\nu$ or is disjoint from $R_\nu$ by \cref{lem:piece}; hence $v_\nu(R_\nu)$ lies inside a single quasi-component of $W$. Conversely, suppose $x, y \in W$ are distinct points belonging to the same quasi-component of $W$. Their root coordinates $x_\varnothing, y_\varnothing \in Q_\varnothing$ must agree, since $Q_\varnothing \cong Z$ is totally separated and the root projection is continuous. Let $\nu \neq \varnothing$ be a node with $x_\nu \neq y_\nu$. By continuity of the coordinate projection onto $Q_\nu$ and \cref{lem:piece}, both $x_\nu$ and $y_\nu$ must lie in the unique nonsingleton quasi-component $R_\nu$. In particular, at least one of $x_\nu, y_\nu$ is nonzero, so at least one of $x, y$---say $x$---passes $\nu$. At every strict ancestor $\mu$ of $\nu$ (with next letter $k$), $x_\mu = a_\mu(k)$ lies outside $R_\mu$ (if $\mu \neq \varnothing$, by choice of attachment points; if $\mu = \varnothing$, because $R_\varnothing = \varnothing$). Since $x_\mu$ and $y_\mu$ lie in the same quasi-component of $Q_\mu$, we must have $y_\mu = x_\mu = a_\mu(k)$ for every strict ancestor $\mu$ of $\nu$. Hence both $x$ and $y$ pass $\nu$. Because $x_\nu, y_\nu \in R_\nu$ avoid all attachment points $a_\nu(k)$, neither $x$ nor $y$ can have any nonzero coordinate at any child of $\nu$. Thus $x = v_\nu(x_\nu)$ and $y = v_\nu(y_\nu)$ both belong to $v_\nu(R_\nu)$. This proves that every quasi-component of $W$ is either a singleton or of the form $v_\nu(R_\nu)$ ($\nu \neq \varnothing$). Since every quasi-component is finite and $W$ is Hausdorff, every connected subset of $W$ has at most one point, so $W$ is totally disconnected.
+
+To prove rigidity, let $g \in \Homeo(W)$. Since $g$ permutes the quasi-components of $W$ preserving cardinality, and the sets $v_\nu(R_\nu)$ ($\nu \neq \varnothing$) have pairwise distinct cardinalities $m(\nu) \ge 2$, we have $g(v_\nu(R_\nu)) = v_\nu(R_\nu)$ for every $\nu \neq \varnothing$. Fix any nonroot node $\mu \neq \varnothing$ and any point $u \in Q_\mu$. Since every tail of $(a_\mu(k))_{k \in \N}$ is dense in $Q_\mu$, there is a strictly increasing sequence $k_0 < k_1 < \cdots$ such that $a_\mu(k_r) \to u$ in $Q_\mu$. For each $r$, the point $v_\mu(a_\mu(k_r)) = v_{\mu k_r}(0)$ lies in $v_{\mu k_r}(R_{\mu k_r})$, so $g(v_\mu(a_\mu(k_r)))$ also lies in $v_{\mu k_r}(R_{\mu k_r})$. By \cref{lem:piece}, the diameter of $v_{\mu k_r}(R_{\mu k_r})$ is at most $2 / m(\mu k_r)$, which tends to $0$ as $r \to \infty$ (since the integers $m(\mu k_r)$ are pairwise distinct). Thus
+\[
+  \|g(v_\mu(a_\mu(k_r))) - v_\mu(a_\mu(k_r))\| \;\le\; \frac{2}{m(\mu k_r)} \;\longrightarrow\; 0.
+\]
+By continuity of $g$, taking $r \to \infty$ gives $g(v_\mu(u)) = v_\mu(u)$. Because $\bigcup_{\mu \neq \varnothing} v_\mu(Q_\mu)$ is dense in $W$, we conclude that $g = \mathrm{id}_W$.
+
+To construct the discrete retract, for each $k \in \N$ let $S_k \subseteq W$ consist of all $x \in W$ whose coordinate $x_{(k)}$ at the $k$th child of the root has first coordinate in $\ell^2$ equal to $1$ (viewing $Q_{(k)} \subseteq \ell^2 \times E$). Each $S_k$ is nonempty (containing $v_{(k)}((e_0, 0))$, suppressing the $\ell^\infty$-zero) and clopen in $W$ (since $1$ is isolated in $\{0\} \cup \{2^{-r} : r \in \N\}$ and coordinate projections are continuous). For $x \in S_k$ we have $x_{(k)} \neq 0$, hence $x_\varnothing = a_\varnothing(k)$; by injectivity of $a_\varnothing$, the sets $S_k$ ($k \in \N$) are pairwise disjoint. Moreover, the family $(S_k)_{k \in \N}$ is locally finite: given $x \in W$, summability gives a finite set $F_0 \subseteq \N$ such that $\|x_{(k)}\| < 1/2$ for all $k \notin F_0$, and for any $y \in W$ with $\|y - x\| < 1/2$ and $k \notin F_0$ we have $\|y_{(k)}\| \le \|x_{(k)}\| + \|y - x\| < 1$, so $y \notin S_k$. Because $(S_k)$ is a locally finite family of clopen sets, every union of a subfamily is clopen. Defining $r : W \to \N$ by $r(x) = k$ for $x \in S_k$ and $r(x) = 0$ for $x \notin \bigcup_{k \in \N} S_k$ gives a locally constant map, and choosing any $s(k) \in S_k$ yields $r \circ s = \mathrm{id}_\N$.
+
+Finally, let $U \subseteq W$ be nonempty and clopen. The points $v_\nu(0)$ for nodes $\nu$ of length at least $2$ are precisely the points $v_\mu(a_\mu(k))$ for $\mu \neq \varnothing$ and $k \in \N$; by density of attachment points in nonroot pieces and density of nonroot copies in $W$, these points are dense in $W$. Pick such a node $\nu$ with $v_\nu(0) \in U$, and consider the continuous map $\gamma_\nu : \E \to W$ defined by $\gamma_\nu(w) = v_\nu((0, (w, 0)))$ (placing $w \in \E$ in the $\E \times \{0\}$ part of $Q_\nu$). Then $\gamma_\nu^{-1}(U)$ is a nonempty clopen subset of $\E$ (containing $0$), hence unbounded in $\ell^2$ by \cref{lem:erdos}. Since $\|\gamma_\nu(w)\| \ge \|w\|$ for every $w \in \E$, it follows that $U$ is unbounded in $\ell^1(\N^{<\omega}, V)$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $Z$ be an infinite totally separated Polish space and let $n \ge 1$. Form $P_n(Z) = (W(Z) \times I_n)^+$ using the height embedding $(x, i) \mapsto (x, i/n)$ of \cref{thm:extend}. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $P_n(Z)$ is a nondegenerate biconnected Polish space with dispersion point $p$ and the fixed-point property.
+  \item $\Homeo(P_n(Z)) \cong \LC(W(Z), S_n)$ as an abstract group, and the compact-open topology makes $\Homeo(P_n(Z))$ a topological group. Every homeomorphism fixes $p$, and the remaining orbits are precisely the $n$-point fibres.
+  \item $\Homeo(P_n(Z))$ is locally finite, residually finite, has the same exponent as $S_n$, contains $S_n^{\N}$ as a retract, is uncountable for $n \ge 2$, and is nonabelian for $n \ge 3$ (of exponent $6$ for $n = 3$).
+  \item If $T$ is any $T_1$ space and $b \in T$ has totally disconnected complement, then every nonconstant continuous map $f : P_n(Z) \to T$ satisfies $f(p) = b$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $W(Z)$ is separable, totally disconnected, and $G_\delta$ in a Banach space (\cref{prop:tree}), the finite product $W(Z) \times I_n$ is also separable, totally disconnected, and $G_\delta$ in the product Banach space (a connected subset of $W(Z) \times I_n$ projects to a connected subset of each factor and therefore has at most one point). Moreover, any nonempty clopen subset of $W(Z) \times I_n$ meets some sheet $W(Z) \times \{i\}$ in a nonempty clopen set and is therefore unbounded by \cref{prop:tree}. Since $Z$ is nonempty, $W(Z) \times I_n$ is nonempty, so $P_n(Z)$ is nondegenerate. Applying \cref{lem:plus} shows that $P_n(Z)$ is a biconnected Polish space with dispersion point $p$ fixed by every homeomorphism.
+
+Parts~(ii) and~(iii) now follow directly from \cref{thm:extend}, \cref{prop:tree} (rigidity and the discrete retract onto $\N$), \cref{prop:power}, and \cref{cor:sym}.
+
+For part~(iv) and the fixed-point property, recall from the end of the proof of \cref{prop:tree} that for each node $\nu$ of length at least $2$, we have the embedding $\gamma_\nu : \E \to W(Z)$ with $\|\gamma_\nu(w)\| \ge \|w\|$ and $\gamma_\nu(0) = v_\nu(0)$. For each such $\nu$ and each sheet index $i \in I_n$, define $\Gamma_{\nu, i} : \E^+ \to P_n(Z)$ by sending $p \mapsto p$ and $F(w) \mapsto F(\gamma_\nu(w), i/n)$. Since $\|(\gamma_\nu(w), i/n)\| \ge \|\gamma_\nu(w)\| \ge \|w\|$, we have $h(\gamma_\nu(w), i/n) \le h(w)$, which gives continuity of $\Gamma_{\nu, i}$ at $p$ (and continuity off $p$ is immediate). Because the points $v_\nu(0)$ ($\nu$ of length $\ge 2$) are dense in $W(Z)$, the union of the images of all $\Gamma_{\nu, i}$ is dense in $P_n(Z) \setminus \{p\}$, hence dense in $P_n(Z)$. By \cref{cor:branches}, $P_n(Z)$ has the fixed-point property. Finally, if $f : P_n(Z) \to T$ is continuous into a $T_1$ space $T$ with $b \in T$ having totally disconnected complement and $f(p) \neq b$, then by \cref{lem:erdos} each composite $f \circ \Gamma_{\nu, i}$ is constant with value $f(p)$; thus the closed set $f^{-1}(\{f(p)\})$ contains the dense union of their images, so $f$ is constant.
+\end{proof}
+
+\section{Covering dimension and infinite-dimensional properties}\label{sec:dimension}
+
+We use Lebesgue covering dimension: $\dim X \le d$ means that every finite open cover of $X$ admits a finite open shrinking (an open refinement indexed by the same set, with each member contained in the corresponding original member) covering $X$ with order at most $d + 1$ (every point belongs to at most $d + 1$ members). A space is \emph{zero-dimensional} if it has a base of clopen sets (equivalent to $\dim X \le 0$ for nonempty separable metric spaces), and \emph{countable-dimensional} if it is a countable union of zero-dimensional subspaces. A space $X$ is \emph{weakly infinite-dimensional} if for every sequence $((A_i, B_i))_{i \in \N}$ of pairs of disjoint closed subsets of $X$, there exist closed partitions $L_i$ between $A_i$ and $B_i$ (meaning $X \setminus L_i = U_i \sqcup V_i$ for disjoint open sets $U_i \supseteq A_i$ and $V_i \supseteq B_i$) such that $\bigcap_{i \in \N} L_i = \emptyset$; note that every finite-dimensional (and indeed every countable-dimensional) separable metric space is weakly infinite-dimensional.
+
+Recall the classical countable closed sum theorem for separable metric spaces: if a separable metric space $X$ is covered by countably many closed subspaces of covering dimension at most $d$, then $\dim X \le d$ (and in particular, a countable closed cover by zero-dimensional subspaces is zero-dimensional). We also record two standard decomposition facts with self-contained proofs.
+
+\begin{lemma}\label{lem:covers}
+Let $X$ be a separable metric space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $X$ is a union of $d + 1$ zero-dimensional subspaces ($d \ge 0$), then $\dim X \le d$.
+  \item If $X$ is a countable union of weakly infinite-dimensional subspaces, then $X$ is weakly infinite-dimensional.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $X = \bigcup_{m=0}^d Z_m$ with each $Z_m$ zero-dimensional, and let $\{U_1, \dots, U_k\}$ be a finite open cover of $X$. Fix $m \in \{0, \dots, d\}$. Since $Z_m$ is second-countable and zero-dimensional, its trace cover $\{U_j \cap Z_m\}$ admits a countable refinement $(C_r)_{r \in \N}$ by relatively clopen subsets of $Z_m$. Setting $C'_r = C_r \setminus \bigcup_{q < r} C_q$ makes the refinement pairwise disjoint and relatively clopen. Grouping the sets $C'_r$ according to an assigned index $j \in \{1, \dots, k\}$ with $C'_r \subseteq U_j \cap Z_m$ yields a pairwise disjoint partition $Z_m = \bigsqcup_{j=1}^k E_{m, j}$ into relatively clopen subsets with $E_{m, j} \subseteq U_j$.
+
+For each $j \in \{1, \dots, k\}$, define an open subset $W_{m, j} \subseteq U_j$ as follows: if $E_{m, j} = \emptyset$, set $W_{m, j} = \emptyset$; if $\bigcup_{j' \neq j} E_{m, j'} = \emptyset$, set $W_{m, j} = U_j$; otherwise set
+\[
+  W_{m, j} \;=\; \Bigl\{\, x \in U_j : d(x, E_{m, j}) < d\Bigl(x, \bigcup_{j' \neq j} E_{m, j'}\Bigr) \,\Bigr\}.
+\]
+Because the sets $E_{m, j}$ are pairwise disjoint and relatively closed in $Z_m$, we have $E_{m, j} \subseteq W_{m, j}$, and the sets $W_{m, 1}, \dots, W_{m, k}$ are pairwise disjoint open sets covering $Z_m$. Setting $W_j = \bigcup_{m=0}^d W_{m, j} \subseteq U_j$ ($1 \le j \le k$) yields an open shrinking of $\{U_1, \dots, U_k\}$ covering $X$: each $x \in X$ belongs to at most one $W_{m, j}$ for each $m$, hence to at most $d + 1$ of the sets $W_j$.
+
+(ii) Write $X = \bigcup_{r \in \N} S_r$ with each $S_r$ weakly infinite-dimensional, and let $((A_i, B_i))_{i \in \N}$ be a sequence of pairs of disjoint closed subsets of $X$. Partition $\N$ into infinitely many infinite subsets $N_r$ ($r \in \N$), assigning the pairs indexed by $N_r$ to $S_r$. For each $r \in \N$ and each $i \in N_r$, by normality of $X$ choose disjoint closed neighbourhoods $A'_i$ of $A_i$ and $B'_i$ of $B_i$ in $X$. Because $S_r$ is weakly infinite-dimensional, the pairs $(A'_i \cap S_r, B'_i \cap S_r)$ ($i \in N_r$) admit relative partitions $L_i^{\mathrm{rel}} = S_r \setminus (U_i^{\mathrm{rel}} \sqcup V_i^{\mathrm{rel}})$ with $\bigcap_{i \in N_r} L_i^{\mathrm{rel}} = \emptyset$, where $U_i^{\mathrm{rel}} \supseteq A'_i \cap S_r$ and $V_i^{\mathrm{rel}} \supseteq B'_i \cap S_r$ are disjoint relatively open subsets of $S_r$.
+
+For each $i \in N_r$, the sets $A_i \cup U_i^{\mathrm{rel}}$ and $B_i \cup V_i^{\mathrm{rel}}$ are separated in $X$ (neither meets the closure of the other): $U_i^{\mathrm{rel}}$ and $V_i^{\mathrm{rel}}$ are disjoint and relatively open in $S_r$, $A_i$ lies in the interior of $A'_i$ which is disjoint from $V_i^{\mathrm{rel}} \subseteq S_r \setminus A'_i$, and symmetrically $B_i$ lies in the interior of $B'_i$ which is disjoint from $U_i^{\mathrm{rel}}$. Since the metric space $X$ is completely normal, there exist disjoint open sets $U_i, V_i \subseteq X$ containing $A_i \cup U_i^{\mathrm{rel}}$ and $B_i \cup V_i^{\mathrm{rel}}$, respectively. The closed partition $L_i = X \setminus (U_i \cup V_i)$ separates $A_i$ and $B_i$ and satisfies $L_i \cap S_r \subseteq L_i^{\mathrm{rel}}$. Consequently $\bigcap_{i \in \N} L_i$ is disjoint from every $S_r$, and is therefore empty.
+\end{proof}
+
+We now show that the entire part of the marked railway tree $W(Z)$ lying over the countable set of root attachment points has covering dimension at most $1$ by decomposing it into two zero-dimensional subspaces.
+
+\begin{lemma}\label{lem:cutdown}
+Let $W'$ be the subspace of $W(Z)$ consisting of all points whose root coordinate belongs to the countable set $\{a_\varnothing(k) : k \in \N\}$ of root attachment points. Then $W'$ is the union of two zero-dimensional subspaces.
+\end{lemma}
+
+\begin{proof}
+Write an arbitrary element $u \in V = \ell^\infty \times (\ell^2 \times ((\ell^2 \times \R) \times \R \times \R))$ as $u = (z, (w, (g, \lambda, t)))$ with $z \in \ell^\infty$, $w \in \ell^2$, $g \in \ell^2 \times \R$, and $\lambda, t \in \R$. Define the Lipschitz weight $\wt : V \to [0, \infty)$ and, for each node $\nu \in \N^{<\omega}$, the \emph{subtree weight} $\rho_\nu : W \to [0, \infty)$ by
+\[
+  \wt(u) \;=\; \|z\| + \|w\| + |\lambda| + |t|, \qquad
+  \rho_\nu(x) \;=\; \sum_{\mu \text{ extending } \nu} \wt(x_\mu),
+\]
+where the sum ranges over all nodes $\mu$ having $\nu$ as a prefix (including $\mu = \nu$). Note that $\wt(u) \le 4\|u\|$ on $V$, so $\rho_\nu$ is $4$-Lipschitz (hence continuous) on $W$. Moreover, on every piece $Q_\mu$ we have $\|u\| \le \wt(u)$: this is immediate on $Q_\varnothing$ and on $\E \times \{0\}$, while on a floor $\Phi_k(w)$ of $B_m$ we have $\|F(w) - F(0)\| = \max(h(w)^2\|w\|, 1 - h(w)) = 1 - h(w) \le j_k(1 - h(w))$ (since $j_k \ge 1$), so $\|g\| \le |\lambda|$, and the same inequality holds at each end $s(-F(0), j, 0)$ since $\|F(0)\| = 1 \le j$.
+
+Let $\tilde{Q}_\varnothing = \{a_\varnothing(k) : k \in \N\}$ and $\tilde{Q}_\nu = Q_\nu$ for $\nu \neq \varnothing$. We establish two local properties of each piece $\tilde{Q}_\nu$:
+\begin{enumerate}[label=(\alph*)]
+  \item For every $r \in \R$, the union $\{u \in \tilde{Q}_\nu : \wt(u) = r\} \cup \{a_\nu(k) : k \in \N\}$ is zero-dimensional.
+  \item If $u \in \tilde{Q}_\nu$ has irrational weight $a = \wt(u) \notin \Q$, then for every $\eta > 0$ there exist a clopen neighbourhood $U$ of $u$ in $\tilde{Q}_\nu$ and $\delta > 0$ such that every $v \in U$ satisfies
+  \[
+    \wt(v) > a - \eta \qquad\text{and}\qquad \bigl(\wt(v) < a + \delta \implies \|u - v\| < \eta\bigr).
+  \]
+\end{enumerate}
+For $\nu = \varnothing$, both (a) and (b) are immediate because $\tilde{Q}_\varnothing$ is countable (hence zero-dimensional) and $\wt$ is continuous. Fix $\nu \neq \varnothing$. In $\E \subseteq \ell^2$, the norm is lower semicontinuous with respect to coordinatewise convergence, and coordinatewise convergence combined with convergence of norms implies norm convergence (a Kadec--Klee property: fixing a finite head capturing nearly all of $\|w\|^2$ bounds the tail squared norm of nearby points). Consequently, each norm sphere $\{w \in \E : \|w\| = c\}$ embeds homeomorphically via its coordinate map into the zero-dimensional product $(\{0\} \cup \{2^{-k} : k \in \N\})^\N$, so every norm sphere in $\E$ is zero-dimensional. On the $\E \times \{0\}$ part of $Q_\nu$, we have $\wt((w, 0)) = \|w\|$. On each floor $\{0\} \times \Phi_k(\E)$, the coordinate $t = s/(k+1)$ is constant and $|\lambda| = s j_k (1 - (1 + \|w\|)^{-1})$ is a strictly increasing continuous function of $\|w\|$, so each level set of $\wt$ on a floor is a single norm sphere of $\E$. Therefore $\{u \in Q_\nu : \wt(u) = r\} \cup \{a_\nu(k) : k \in \N\}$ is a countable union of relatively closed norm spheres (on $\E \times \{0\}$ and the floors) and singletons (the marker points and attachment points), which is zero-dimensional by the countable closed sum theorem, proving (a).
+
+For (b) at $\nu \neq \varnothing$, observe that every point of the marker $R_\nu$ has rational weight ($0$ at the origin, and $s j = j / m(\nu)^2 \in \Q$ at each end). Thus an irrational-weight point $u \in Q_\nu$ lies either in $(\E \setminus \{0\}) \times \{0\}$ or on a clopen floor $\{0\} \times \Phi_k(\E)$. In either case, $u$ is parameterized by a point $w \in \E$ (with $w \neq 0$ in the first case) and has a base of clopen coordinate-cylinder neighbourhoods $U$ inside $Q_\nu$ (fixing finitely many coordinates of $w$, including a positive coordinate when $u \in (\E \setminus \{0\}) \times \{0\}$ to stay away from $0$, and staying inside the clopen floor in the second case). Fixing a finite set of positive coordinates of $w$ carrying enough of $\|w\|^2$ ensures $\wt(v) > a - \eta$ on $U$. Moreover, for a sufficiently fine clopen coordinate cylinder $U$ around $u$ there exists $\delta > 0$ such that $v \in U$ and $\wt(v) < a + \delta$ imply $\|u - v\| < \eta$: otherwise, taking a shrinking sequence of clopen cylinders fixing all coordinates of $w$ in the limit and tolerances $\delta_n \to 0$ would yield a sequence $v_n \in Q_\nu$ whose parameters converge coordinatewise to $w$ with $\limsup \wt(v_n) \le \wt(u)$, hence (by lower semicontinuity of the norm) whose parameter norms converge to $\|w\|$, forcing $\|v_n - u\| \to 0$, a contradiction. This proves (b).
+
+Now observe how $\rho_\nu$ controls distances in $W$. For any node $\nu$, the set of points of $W$ passing $\nu$ is closed in $W$. If $x, y \in W$ both pass $\nu$, then all their coordinates outside the subtree rooted at $\nu$ are equal (prescribed by the attachment points along the ancestors of $\nu$, and $0$ off the path). Using $\|u\| \le \wt(u)$ on every piece, we obtain the two estimates
+\begin{align}
+  \|x - y\| &\;\le\; \|x_\nu - y_\nu\| + \bigl(\rho_\nu(x) - \wt(x_\nu)\bigr) + \bigl(\rho_\nu(y) - \wt(y_\nu)\bigr), \label{eq:tree-dist-1}\\
+  \|x - y\| &\;\le\; \rho_\nu(x) + \rho_\nu(y). \label{eq:tree-dist-2}
+\end{align}
+Moreover, if $\kappa$ is a prefix of $\nu$, then the difference $\rho_\kappa(x) - \rho_\nu(x)$ is constant across all $x \in W$ passing $\nu$, since it equals the sum of $\wt(a_\mu(k))$ along the fixed path from $\kappa$ to $\nu$.
+
+Partition $W' = A \sqcup B$, where $B$ consists of all $x \in W'$ for which there exists a node $\kappa$ passed by $x$ with $\rho_\kappa(x) \in \Q$, and $A = W' \setminus B$. We show that both $B$ and $A$ are zero-dimensional.
+
+\emph{Zero-dimensionality of $B$.} By the countable closed sum theorem, it suffices to show that for every fixed node $\kappa \in \N^{<\omega}$ and every rational $r \in \Q$, the closed subset
+\[
+  S \;=\; \{\, x \in W' : x \text{ passes } \kappa \text{ and } \rho_\kappa(x) = r \,\}
+\]
+is zero-dimensional. Fix $x \in S$ and $\varepsilon > 0$.
+
+\emph{Case 1: $x$ passes an infinite branch.} Choose a node $\nu$ extending $\kappa$ along this branch deep enough that $\rho_\nu(x) < \varepsilon / 2$ (possible by summability). On points $y \in S$ passing $\nu$, we have $\rho_\nu(y) = r - (\rho_\kappa(y) - \rho_\nu(y)) = \rho_\nu(x) > 0$ (strictly positive since $x$ continues past $\nu$ with nonzero nonroot attachment points). In fact, for any $y \in S$, passing $\nu$ is equivalent to $\rho_\nu(y) > 0$ when $\nu \neq \kappa$ (and automatic when $\nu = \kappa$): if $y$ does not pass $\nu$, then $y_\mu = 0$ for every $\mu$ extending $\nu$ (since a nonzero coordinate off the root forces passage to $\mu$ and hence to $\nu$), so $\rho_\nu(y) = 0$. Therefore $\{y \in S : y \text{ passes } \nu\} = \{y \in S : \rho_\nu(y) > 0\}$ is clopen in $S$, contains $x$, and by~\eqref{eq:tree-dist-2} lies inside the ball of radius $\varepsilon$ about $x$.
+
+\emph{Case 2: $x$ passes only finitely many nodes.} Let $\nu$ be the deepest node passed by $x$; if $\nu \neq \kappa$ and $x_\nu = 0$, replace $\nu$ by its parent (whose coordinate is a nonzero attachment point, so repeating if needed terminates at a node $\nu$ extending $\kappa$ with $x = v_\nu(x_\nu)$ and either $\nu = \kappa$ or $x_\nu \neq 0$). Since $x_\mu = 0$ for all strict extensions $\mu$ of $\nu$, we have $\rho_\nu(x) = \wt(x_\nu)$. For every $y \in S$ passing $\nu$, constancy of $\rho_\kappa - \rho_\nu$ gives $\rho_\nu(y) = \rho_\nu(x) = \wt(x_\nu)$, so either $y$ stops at $\nu$ (giving $\wt(y_\nu) = \wt(x_\nu)$) or $y$ continues to a child of $\nu$ (giving $y_\nu = a_\nu(k)$ for some $k$). In either case, $y_\nu$ belongs to the zero-dimensional set $L = \{u \in \tilde{Q}_\nu : \wt(u) = \wt(x_\nu)\} \cup \{a_\nu(k) : k \in \N\}$ of property~(a). Choose a clopen neighbourhood $U$ of $x_\nu$ in $L$ small enough that for every $u \in U$, $\|u - x_\nu\| < \varepsilon / 2$ and $|\wt(u) - \wt(x_\nu)| < \varepsilon / 2$, and additionally (when $\nu \neq \kappa$) $0 \notin U$. Set
+\[
+  N \;=\; \{\, y \in S : y \text{ passes } \nu \text{ and } y_\nu \in U \,\}.
+\]
+Because $U$ is closed in $L$ and passage to $\nu$ is closed, $N$ is closed in $S$. Because $U$ is open in $L$ and (when $\nu \neq \kappa$) $y_\nu \in U$ implies $y_\nu \neq 0$ which forces $y$ to pass $\nu$, $N$ is also open in $S$. For every $y \in N$, since $\rho_\nu(x) = \wt(x_\nu)$ and $\rho_\nu(y) = \wt(x_\nu)$, inequality~\eqref{eq:tree-dist-1} yields
+\[
+  \|x - y\| \;\le\; \|x_\nu - y_\nu\| + 0 + \bigl(\wt(x_\nu) - \wt(y_\nu)\bigr) \;<\; \varepsilon.
+\]
+Hence $S$ is zero-dimensional, and therefore $B$ is zero-dimensional.
+
+\emph{Zero-dimensionality of $A$.} Fix $x \in A$ and $\varepsilon > 0$. By definition of $A$, for every node $\nu$ passed by $x$, the subtree weight $\rho_\nu(x)$ is irrational (in particular strictly positive).
+
+\emph{Case 1: $x$ passes an infinite branch.} Choose a node $\nu$ passed by $x$ with $\rho_\nu(x) < \varepsilon / 2$, and pick a rational $q$ with $\rho_\nu(x) < q < \varepsilon / 2$. Consider
+\[
+  N \;=\; \{\, y \in A : y \text{ passes } \nu \text{ and } \rho_\nu(y) < q \,\}.
+\]
+Since no $y \in A$ passing $\nu$ can have $\rho_\nu(y) = q \in \Q$ or $\rho_\nu(y) = 0 \in \Q$, we have $N = \{y \in A : 0 < \rho_\nu(y) < q\} = \{y \in A : y \text{ passes } \nu \text{ and } \rho_\nu(y) \le q\}$ (when $\nu \neq \varnothing$; when $\nu = \varnothing$ passage is automatic). Thus $N$ is clopen in $A$, contains $x$, and lies inside the $\varepsilon$-ball about $x$ by~\eqref{eq:tree-dist-2}.
+
+\emph{Case 2: $x$ passes only finitely many nodes.} Let $\nu$ be the deepest node passed by $x$ with $x_\nu \neq 0$ (or $\nu = \varnothing$ if $x = v_\varnothing(x_\varnothing)$); then $x = v_\nu(x_\nu)$ and $\wt(x_\nu) = \rho_\nu(x) \notin \Q$. Apply property~(b) to $u = x_\nu$ with $a = \rho_\nu(x)$ and $\eta = \varepsilon / 3$ to obtain a clopen neighbourhood $U$ of $x_\nu$ in $\tilde{Q}_\nu$ and $\delta > 0$. Choose rationals $q_1, q_2 \in \Q$ with $0 < q_1 < a < q_2 < a + \min(\delta, \eta)$, and set
+\[
+  N \;=\; \{\, y \in A : y \text{ passes } \nu,\; y_\nu \in U,\; q_1 < \rho_\nu(y) < q_2 \,\}.
+\]
+Because $q_1 > 0$, any $y \in A$ with $\rho_\nu(y) > q_1$ has some nonzero coordinate in the subtree of $\nu$, which forces $y$ to pass $\nu$ (when $\nu \neq \varnothing$). Since $\rho_\nu(y) \notin \Q$ whenever $y \in A$ passes $\nu$, the inequalities $q_1 < \rho_\nu(y) < q_2$ and $q_1 \le \rho_\nu(y) \le q_2$ are equivalent on $\{y \in A : y \text{ passes } \nu\}$. Hence $N$ is clopen in $A$ and contains $x$. For every $y \in N$, we have $\wt(y_\nu) \le \rho_\nu(y) < q_2 < a + \delta$ and $y_\nu \in U$, so property~(b) gives $\|x_\nu - y_\nu\| < \eta$ and $\wt(y_\nu) > a - \eta$; consequently $\rho_\nu(y) - \wt(y_\nu) < (a + \eta) - (a - \eta) = 2\eta$. Inequality~\eqref{eq:tree-dist-1} then yields $\|x - y\| < \eta + 0 + 2\eta = \varepsilon$. Thus $A$ is zero-dimensional, completing the proof.
+\end{proof}
+
+\begin{theorem}\label{thm:dimension}
+Under the hypotheses of \cref{thm:main} ($Z$ infinite, totally separated, and Polish; $n \ge 1$), for every integer $d \ge 0$,
+\[
+  \dim P_n(Z) \le d \quad\Longleftrightarrow\quad d \ge 1 \text{ and } \dim Z \le d.
+\]
+Moreover, $P_n(Z)$ is countable-dimensional if and only if $Z$ is countable-dimensional, and $P_n(Z)$ is weakly infinite-dimensional if and only if $Z$ is weakly infinite-dimensional.
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:tree}, $W(Z)$ contains a bounded closed copy of $Z$ (the root copy $v_\varnothing(Q_\varnothing)$). Placed on sheet $0$, this gives a bounded closed copy of $Z$ in $W(Z) \times I_n$, and hence a closed copy of $Z$ in $P_n(Z)$ by \cref{lem:plus}(ii). Each of the three properties---$\dim(\cdot) \le d$, countable dimensionality, and weak infinite dimensionality---passes to closed subspaces: for covering dimension, extend a finite relative open cover of a closed subspace $K \subseteq X$ to $X$ by adjoining $X \setminus K$ to each member, take an order-$(d+1)$ shrinking, and restrict back to $K$; countable dimensionality is hereditary by intersecting with $K$; and for weak infinite dimensionality, disjoint closed pairs in $K$ are disjoint closed pairs in $X$, and partitions in $X$ restrict to partitions in $K$. Furthermore, $\dim P_n(Z) \le 0$ is impossible: because $P_n(Z)$ is nondegenerate and connected, picking two distinct points $x_1, x_2 \in P_n(Z)$ and taking an order-$1$ shrinking of the open cover $\{P_n(Z) \setminus \{x_1\}, P_n(Z) \setminus \{x_2\}\}$ would partition $P_n(Z)$ into two disjoint nonempty open sets. This proves all forward implications.
+
+For the reverse implications, first consider $W(Z)$. The root copy $K_0 = v_\varnothing(Q_\varnothing) \cong Z$ is closed in $W(Z)$, and every point of $W(Z) \setminus K_0$ has a nonzero coordinate at some child of the root, hence has root coordinate in $\{a_\varnothing(k) : k \in \N\}$ and therefore belongs to $W'$. Because $W(Z)$ is metrizable, the open set $W(Z) \setminus K_0$ is an $F_\sigma$ subset of $W(Z)$, say $W(Z) \setminus K_0 = \bigcup_{m \in \N} C_m$ with each $C_m$ closed in $W(Z)$ and contained in $W'$. By \cref{lem:cutdown} and \cref{lem:covers}(i), every subset of $W'$ is a union of two zero-dimensional subspaces and thus has covering dimension at most $1$. Therefore:
+\begin{itemize}
+  \item If $d \ge 1$ and $\dim Z \le d$, then $W(Z) = K_0 \cup \bigcup_{m \in \N} C_m$ is a countable closed cover by subspaces of covering dimension at most $d$, so $\dim W(Z) \le d$ by the countable closed sum theorem.
+  \item If $Z$ is countable-dimensional, then $W(Z) = K_0 \cup W'$ is a countable union of zero-dimensional subspaces, so $W(Z)$ is countable-dimensional.
+  \item If $Z$ is weakly infinite-dimensional, note that every zero-dimensional separable metric space is weakly infinite-dimensional (disjoint closed sets can be separated by clopen sets, giving empty partitions); hence $W(Z) = K_0 \cup W'$ is a union of three weakly infinite-dimensional subspaces, so $W(Z)$ is weakly infinite-dimensional by \cref{lem:covers}(ii).
+\end{itemize}
+
+Finally, we pass from $W(Z)$ to $P_n(Z) = (W(Z) \times I_n)^+$. Cover $P_n(Z)$ by the singleton $\{p\}$ together with the closed images $F(\{x \in W(Z) : \|x\| \le k\} \times \{i\})$ for $k \in \N$ and $i \in I_n$ (closed in $P_n(Z)$ by \cref{lem:plus}(ii)). Each of these countably many closed sets is homeomorphic to a closed subset of $W(Z)$ (or is a singleton), so it inherits $\dim \le d$, countable dimensionality, or weak infinite dimensionality from $W(Z)$. Applying the countable closed sum theorem (for $\dim \le d$), taking the union of the countable zero-dimensional decompositions (for countable dimensionality), or applying \cref{lem:covers}(ii) (for weak infinite dimensionality) transfers each property to $P_n(Z)$.
+\end{proof}
+
+\section{Realising every positive and infinite dimension}\label{sec:realising-dim}
+
+To realise every dimension regime via \cref{thm:main,thm:dimension}, we construct infinite totally separated Polish root spaces of every positive finite dimension, of unbounded countable dimension, and failing weak infinite dimension. We begin with a short upper-bound estimate.
+
+\begin{proposition}\label{prop:cube}
+Let $D$ be a zero-dimensional topological space and let $d \ge 0$. Every separable metrizable subspace of $\I^d \times D$ has covering dimension at most $d$.
+\end{proposition}
+
+\begin{proof}
+For $0 \le i \le d$, set $T_i = \Q + i\sqrt{2} \subseteq \R$. Because $\sqrt{2}$ is irrational, the sets $T_0, \dots, T_d$ are pairwise disjoint, and each is dense in $\R$. Every point $(t_1, \dots, t_d) \in \I^d$ has at most $d$ coordinates, so by the pigeonhole principle there is at least one index $i \in \{0, \dots, d\}$ such that $t_1, \dots, t_d \notin T_i$. Therefore the $d + 1$ sets
+\[
+  (\I \setminus T_i)^d \times D \qquad (0 \le i \le d)
+\]
+cover $\I^d \times D$. Because $T_i$ is dense, open intervals with endpoints in $T_i$ form a clopen base for $\I \setminus T_i$, so each $(\I \setminus T_i)^d \times D$ is zero-dimensional. Intersecting with any separable metrizable subspace $X \subseteq \I^d \times D$ covers $X$ by $d + 1$ zero-dimensional subspaces, whence $\dim X \le d$ by \cref{lem:covers}(i).
+\end{proof}
+
+For the lower bounds, we give a self-contained coding version of the constructions of Rubin, Schori, and Walsh~\cite{RSW} and Pol~\cite{Pol} so that its finite-dimensional sections are completely explicit. Put
+\[
+  H \;=\; \I^{\N}, \qquad C \;=\; \{0, 1\}^{\N \times \N \times \{0, 1\}}, \qquad S \;=\; \{0\} \cup \bigl\{\tfrac{1}{k+1} : k \in \N\bigr\},
+\]
+each with its standard compact metrizable product or subspace topology. Fix a countable open base $(O_k)_{k \in \N}$ for the compact metrizable space $H \times C \times S$. For each code $c \in C$ and each coordinate index $i \in \N$, define the open subsets of $H \times C \times S$
+\[
+  \widetilde{U}_i(c) \;=\; \bigcup_{c(i, k, 0) = 1} O_k, \qquad
+  \widetilde{V}_i(c) \;=\; \bigcup_{c(i, k, 1) = 1} O_k,
+\]
+and let $U_i(c), V_i(c) \subseteq H$ be their sections at $(c, 0)$:
+\[
+  U_i(c) \;=\; \{\, x \in H : (x, c, 0) \in \widetilde{U}_i(c) \,\}, \qquad
+  V_i(c) \;=\; \{\, x \in H : (x, c, 0) \in \widetilde{V}_i(c) \,\}.
+\]
+Call a code $c \in C$ \emph{admissible} if for every $i \in \N$, the open sets $U_i(c)$ and $V_i(c)$ are disjoint, $U_i(c)$ avoids the face $\{x \in H : x_i = 1\}$, and $V_i(c)$ avoids the face $\{x \in H : x_i = 0\}$.
+
+For every admissible $c \in C$, the closed subset
+\[
+  K_c \;=\; H \setminus \bigcup_{i \in \N} \bigl(U_i(c) \cup V_i(c)\bigr)
+\]
+is nonempty. Indeed, by compactness of $H$, it suffices to show that for every $m \ge 1$ there exists $x \in H$ avoiding $\bigcup_{i < m} (U_i(c) \cup V_i(c))$. Restrict to the finite cube $\I^m$ embedded in $H$ by setting $x_i = 0$ for $i \ge m$, write $U_i, V_i$ for the traces of $U_i(c), V_i(c)$ on $\I^m$, and let $d$ be the Euclidean metric on $\I^m$. Define a continuous map $g : \I^m \to \I^m$ whose $i$th coordinate ($0 \le i < m$) is
+\[
+  g_i(x) \;=\; \min\Bigl(1,\; \max\bigl(0,\; x_i + d(x, \I^m \setminus U_i) - d(x, \I^m \setminus V_i)\bigr)\Bigr).
+\]
+By Brouwer's fixed-point theorem, $g$ has a fixed point $x \in \I^m$. If $x \in U_i$, then $x \notin V_i$ (by disjointness) and $x_i < 1$ (since $U_i$ misses the face $x_i = 1$), so $d(x, \I^m \setminus U_i) > 0$ and $d(x, \I^m \setminus V_i) = 0$, giving $g_i(x) > x_i$, a contradiction. Similarly, if $x \in V_i$, then $x_i > 0$ and $g_i(x) < x_i$, a contradiction. Thus $x$ avoids all $U_i \cup V_i$ for $i < m$, and compactness gives $K_c \neq \emptyset$.
+
+For each admissible $c \in C$, let $x(c) \in K_c$ be the lexicographically smallest point of the nonempty compact set $K_c$, obtained by successively minimizing coordinate $x_0$, then $x_1$, and so on over the resulting nested nonempty compact slices. Define
+\begin{align*}
+  M &\;=\; \{\,(x(c), c, 0) : c \in C \text{ admissible}\,\}, \\
+  R_d &\;=\; \{\,(x, c, 0) \in M : x_i = 0 \text{ for all } i \ge d\,\} \qquad (d \ge 1).
+\end{align*}
+Finally, let $R \subseteq H \times C \times S$ be the union of $M$ with a sequence of points $(y_k, c_k, 1/(k+1))$ ($k \in \N$), one at each positive level of $S$, whose projections $(y_k, c_k) \in H \times C$ are chosen by interleaving a countable dense sequence in $H \times C$ with its images obtained by fixing a single coordinate of $H$ to $0$ or $1$, repeating every term infinitely often; in particular, $R$ is infinite and every positive-level point is isolated.
+
+\begin{proposition}\label{prop:sections}
+For every integer $d \ge 1$, the space $R_d$ is Polish, totally separated, and has covering dimension $\dim R_d = d$. The topological sum $\bigsqcup_{d \ge 1} R_d$ is Polish, totally separated, countable-dimensional, and not finite-dimensional. The space $R$ is Polish, totally separated, and not weakly infinite-dimensional.
+\end{proposition}
+
+\begin{proof}
+We first verify that $M$, each $R_d$, and $R$ are Polish and totally separated. A code $c \in C$ fails to be admissible if and only if there exist $i, k, l \in \N$ and $x \in H$ witnessing either $(x, c, 0) \in O_k \cap O_l$ with $c(i, k, 0) = c(i, l, 1) = 1$, or $(x, c, 0) \in O_k$ with $x_i = 1$ and $c(i, k, 0) = 1$, or $(x, c, 0) \in O_k$ with $x_i = 0$ and $c(i, k, 1) = 1$. Each of these conditions defines an open set in $H \times C$, whose projection onto $C$ is open; thus the set $C_{\mathrm{adm}}$ of admissible codes is closed in $C$. Similarly, the relation $x \in K_c$ defines a closed subset $K = \{(x, c) \in H \times C_{\mathrm{adm}} : x \in K_c\}$ of $H \times C$. A point $(x, c) \in K$ fails to satisfy $x = x(c)$ if and only if there exist $k, m \in \N$ and $y \in H$ such that $(y, c) \in K$, $y_j = x_j$ for all $j < k$, and $y_k + 1/(m+1) \le x_k$. For fixed $k, m \in \N$, this condition is closed in $H \times H \times C$, so its projection onto $H \times C$ is closed by compactness of $H$. Hence the set of non-minimal points of $K$ is $F_\sigma$ in $K$, proving that $M$ is $G_\delta$ in the compact metrizable space $H \times C \times S$. Each $R_d$ is closed in $M$ and therefore also $G_\delta$ in $H \times C \times S$. For $R$, the union $(H \times C \times \{0\}) \cup \{(y_k, c_k, 1/(k+1)) : k \in \N\}$ is closed in $H \times C \times S$ (every accumulation point of the sequence has $S$-coordinate $0$), and the complement of $R$ inside this closed set is $(H \times C \times \{0\}) \setminus M$, which is $F_\sigma$. Thus $M$, $R_d$, and $R$ are all $G_\delta$ subsets of a compact metrizable space, hence Polish.
+
+Because $x(c)$ is uniquely determined by $c$, the projection to the Cantor space $C$ is injective on $M$, separating any two distinct points of $M$ (and of $R_d$) by clopen sets; in $R$, every positive-level point $(y_k, c_k, 1/(k+1))$ is isolated (hence separated from every other point by a singleton clopen set). Thus $R_d$ and $R$ are totally separated, and the countable topological sum $\bigsqcup_{d \ge 1} R_d$ is also Polish and totally separated.
+
+For the dimension of $R_d$, the map $(x, c, 0) \mapsto ((x_0, \dots, x_{d-1}), c)$ embeds $R_d$ homeomorphically into $\I^d \times C$ (since $x_i = 0$ for $i \ge d$). Since $C$ is zero-dimensional, \cref{prop:cube} gives $\dim R_d \le d$ (and its proof covers $R_d$ by $d + 1$ zero-dimensional subspaces).
+
+To show that $\dim R_d \ge d$, suppose toward a contradiction that $\dim R_d \le d - 1$. We first deduce that the $d$ pairs of opposite face traces
+\[
+  A_i \;=\; \{\,(x, c, 0) \in R_d : x_i = 0\,\}, \qquad
+  B_i \;=\; \{\,(x, c, 0) \in R_d : x_i = 1\,\} \qquad (0 \le i < d)
+\]
+admit partitions $L_i$ in $R_d$ with $\bigcap_{i < d} L_i = \emptyset$. Consider the finite open cover $\{W_v : v \in \{0, 1\}^d\}$ of $R_d$ indexed by the vertices of the $d$-cube, where
+\[
+  W_v \;=\; \bigl\{\,(x, c, 0) \in R_d : x_i \neq 1 - v_i \text{ for all } 0 \le i < d\,\bigr\}.
+\]
+Since $\dim R_d \le d - 1$, this cover admits an open shrinking $\{W'_v : v \in \{0, 1\}^d\}$ of order at most $d$. Let $(\psi_v)_{v \in \{0, 1\}^d}$ be a continuous partition of unity on the metric space $R_d$ subordinate to $\{W'_v\}$ (for instance $\psi_v = \tilde{\psi}_v / \sum_w \tilde{\psi}_w$, where $\tilde{\psi}_v(z) = 1$ if $W'_v = R_d$ and $\tilde{\psi}_v(z) = d(z, R_d \setminus W'_v)$ otherwise). Write $o = (1/2, \dots, 1/2) \in \I^d$ for the centre of the cube. Choose perturbed points $p_v \in (0, 1)^d$ ($v \in \{0, 1\}^d$) inductively so that:
+\begin{itemize}
+  \item $p_v$ lies strictly on the same side as $v$ of every coordinate midplane $t_i = 1/2$ (that is, $(p_v)_i < 1/2$ if $v_i = 0$, and $(p_v)_i > 1/2$ if $v_i = 1$);
+  \item any at most $d$ of the vectors $p_v - o \in \R^d$ are linearly independent.
+\end{itemize}
+At each step, choosing $p_v$ requires only avoiding finitely many proper linear subspaces of $\R^d$ (the spans of at most $d - 1$ previously chosen vectors $p_w - o$) inside a nonempty open orthant about $v$, which is always possible. Now define the continuous map $f : R_d \to \I^d$ by $f(z) = \sum_{v} \psi_v(z) p_v$. For every $z \in R_d$, at most $d$ values $\psi_v(z)$ are nonzero (as $\{W'_v\}$ has order at most $d$), they are nonnegative, and they sum to $1$; by linear independence of the corresponding vectors $p_v - o$, we have $\sum_v \psi_v(z)(p_v - o) \neq 0$, so $f(z) \neq o$. Moreover, if $z \in A_i$ ($x_i = 0$), then $z \notin W_v$ whenever $v_i = 1$, so $\psi_v(z) = 0$ for all $v$ with $v_i = 1$ and hence $f(z)_i < 1/2$; symmetrically, if $z \in B_i$, then $f(z)_i > 1/2$. Therefore the sets $L_i = \{z \in R_d : f(z)_i = 1/2\}$ ($0 \le i < d$) are partitions between $A_i$ and $B_i$ in $R_d$ with $\bigcap_{i < d} L_i = f^{-1}(\{o\}) = \emptyset$.
+
+For each $0 \le i < d$, let $U_i^{\mathrm{rel}}, V_i^{\mathrm{rel}}$ be the disjoint relatively open sides of $L_i$ in $R_d$ containing $A_i$ and $B_i$, respectively. Because $H \times C \times S$ is completely normal (metrizable), $U_i^{\mathrm{rel}}$ and $V_i^{\mathrm{rel}}$ are separated in $H \times C \times S$ and therefore admit disjoint open neighbourhoods $G_i, H_i$ in $H \times C \times S$; intersecting $G_i$ and $H_i$ with open sets whose traces on $R_d$ are exactly $U_i^{\mathrm{rel}}$ and $V_i^{\mathrm{rel}}$, and then removing the closed faces $\{x_i = 1\}$ from $G_i$ and $\{x_i = 0\}$ from $H_i$ (which leaves their traces on $R_d$ unchanged, since $U_i^{\mathrm{rel}} \cap B_i = \emptyset$ and $V_i^{\mathrm{rel}} \cap A_i = \emptyset$), yields disjoint open sets $\widehat{U}_i, \widehat{V}_i \subseteq H \times C \times S$ such that $\widehat{U}_i$ avoids $\{x_i = 1\}$, $\widehat{V}_i$ avoids $\{x_i = 0\}$, and $\widehat{U}_i \cap R_d = U_i^{\mathrm{rel}}$, $\widehat{V}_i \cap R_d = V_i^{\mathrm{rel}}$. For $i \ge d$, set $\widehat{U}_i = \emptyset$ and $\widehat{V}_i = \{(x, c, s) \in H \times C \times S : x_i \neq 0\}$.
+
+Define a code $c \in C$ by setting $c(i, k, 0) = 1 \iff O_k \subseteq \widehat{U}_i$ and $c(i, k, 1) = 1 \iff O_k \subseteq \widehat{V}_i$. Because $(O_k)$ is a base, $\widetilde{U}_i(c) = \widehat{U}_i$ and $\widetilde{V}_i(c) = \widehat{V}_i$ for all $i \in \N$. Thus $c$ is admissible. By definition of $K_c$, the point $z = (x(c), c, 0) \in M$ lies outside $\widehat{U}_i \cup \widehat{V}_i$ for every $i \in \N$. For $i \ge d$, avoiding $\widehat{V}_i$ forces $x(c)_i = 0$, so $z \in R_d$. For $0 \le i < d$, avoiding $\widehat{U}_i \cup \widehat{V}_i$ gives $z \notin U_i^{\mathrm{rel}} \cup V_i^{\mathrm{rel}}$, whence $z \in \bigcap_{i < d} L_i$, contradicting $\bigcap_{i < d} L_i = \emptyset$. Therefore $\dim R_d = d$.
+
+The countable topological sum $\bigsqcup_{d \ge 1} R_d$ is a countable union of zero-dimensional subspaces (since each $R_d$ is covered by $d + 1$ zero-dimensional subspaces), so it is countable-dimensional; because it contains each $R_d$ as a closed subspace, it has no finite covering-dimension bound.
+
+Finally, suppose toward a contradiction that $R$ is weakly infinite-dimensional. Apply weak infinite dimensionality to the countable sequence of opposite face traces $A_i = \{(x, c, s) \in R : x_i = 0\}$ and $B_i = \{(x, c, s) \in R : x_i = 1\}$ ($i \in \N$) to obtain partitions $L_i$ in $R$ with $\bigcap_{i \in \N} L_i = \emptyset$. Exactly as above, extend the disjoint relatively open sides of each $L_i$ to disjoint open subsets $\widehat{U}_i, \widehat{V}_i$ of $H \times C \times S$ avoiding $\{x_i = 1\}$ and $\{x_i = 0\}$, respectively, and encode them by an admissible code $c \in C$. Then $z = (x(c), c, 0) \in M \subseteq R$ avoids every $\widehat{U}_i \cup \widehat{V}_i$ and therefore belongs to $\bigcap_{i \in \N} L_i$, a contradiction. Hence $R$ is not weakly infinite-dimensional.
+\end{proof}
+
+\begin{corollary}\label{cor:examples}
+For every integer $d \ge 1$, there exists a biconnected Polish space of covering dimension exactly $d$ with the fixed-point property and an uncountable, nonabelian, locally finite, residually finite homeomorphism group of exponent $6$ (acting as a topological group in the compact-open topology, fixing the dispersion point with $3$-point orbits elsewhere). The same fixed-point and homeomorphism-group properties also occur in a countable-dimensional biconnected Polish space with no finite covering-dimension bound, and in a biconnected Polish space that is not weakly infinite-dimensional.
+\end{corollary}
+
+\begin{proof}
+For each $d \ge 1$, the space $R_d$ has $\dim R_d = d \ge 1$ and is therefore infinite (every finite metric space has covering dimension $0$); similarly, $\bigsqcup_{d \ge 1} R_d$ and $R$ are infinite totally separated Polish spaces by \cref{prop:sections}. Taking $n = 3$ and applying \cref{thm:main,thm:dimension} to $Z = R_d$, $Z = \bigsqcup_{d \ge 1} R_d$, and $Z = R$, respectively, yields all three families of examples. (In dimension $d = 1$, taking the discrete root $Z = \N$ in $P_3(\N)$ gives an even simpler realisation.)
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{ADM}
+M.~Abry, J.~J.~Dijkstra, and J.~van Mill,
+\emph{On one-point connectifications},
+Topology Appl. \textbf{154} (2007), 725--733.
+\href{https://doi.org/10.1016/j.topol.2006.09.004}{doi:10.1016/j.topol.2006.09.004}.
+
+\bibitem{Apps}
+A.~B.~Apps,
+\emph{Boolean powers of groups},
+Math. Proc. Cambridge Philos. Soc. \textbf{91} (1982), 375--396.
+\href{https://doi.org/10.1017/S0305004100059442}{doi:10.1017/S0305004100059442}.
+
+\bibitem{KR}
+V.~Kannan and M.~Rajagopalan,
+\emph{On rigidity and groups of homeomorphisms},
+in \emph{General Topology and its Relations to Modern Analysis and Algebra~III},
+Academia, Prague, 1972, 231--234.
+\url{https://dml.cz/dmlcz/700735}.
+
+\bibitem{Lawrence}
+J.~Lawrence,
+\emph{Boolean powers of groups},
+Proc. Amer. Math. Soc. \textbf{82} (1981), 512--516.
+\href{https://doi.org/10.1090/S0002-9939-1981-0614869-7}{doi:10.1090/S0002-9939-1981-0614869-7}.
+
+\bibitem{Monk}
+D.~Monk,
+answer to \emph{Complete atomless Boolean algebras with abelian automorphism group},
+MathOverflow, 25 August 2018.
+\url{https://mathoverflow.net/a/309131}.
+
+\bibitem{NY}
+B.~H.~Neumann and S.~Yamamuro,
+\emph{Boolean powers of simple groups},
+J. Austral. Math. Soc. \textbf{5} (1965), 315--324.
+\href{https://doi.org/10.1017/S1446788700027749}{doi:10.1017/S1446788700027749}.
+
+\bibitem{Pol}
+R.~Pol,
+\emph{A weakly infinite-dimensional compactum which is not countable-dimensional},
+Proc. Amer. Math. Soc. \textbf{82} (1981), 634--636.
+\href{https://doi.org/10.2307/2043785}{doi:10.2307/2043785}.
+
+\bibitem{RSW}
+L.~R.~Rubin, R.~M.~Schori, and J.~J.~Walsh,
+\emph{New dimension-theory techniques for constructing infinite-dimensional examples},
+General Topology Appl. \textbf{10} (1979), 93--102.
+\href{https://doi.org/10.1016/0016-660X(79)90031-X}{doi:10.1016/0016-660X(79)90031-X}.
+
+\bibitem{YCor}
+YCor,
+answer to \emph{Complete atomless Boolean algebras with abelian automorphism group},
+MathOverflow, 26 August 2018.
+\url{https://mathoverflow.net/a/309149}.
+
+\end{thebibliography}
+\end{document}

@@ -7,8 +7,6 @@ module
 
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CompactHausdorffProperties
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.UnitInterval
 
 /-!
 # A locally arc connected Noetherian space that is not radial
@@ -278,9 +276,10 @@ theorem isCompact (S : Set Space) : IsCompact S := by
 theorem noetherianSpace : NoetherianSpace Space :=
   noetherianSpace_iff_isCompact.2 isCompact
 
-/-- Every open set is arc connected: two of its points are joined by an injective path through
-real points. -/
-theorem arcConnectedSpace_of_isOpen {U : Set Space} (hU : IsOpen U) : ArcConnectedSpace U := by
+/-- Every open set is injectively path connected: two of its points are joined by an injective path
+through real points. -/
+theorem injectivelyPathConnectedSpace_of_isOpen {U : Set Space}
+    (hU : IsOpen U) : InjectivelyPathConnectedSpace U := by
   classical
   refine ⟨fun a b hab ↦ ?_⟩
   have hne : U.Nonempty := ⟨a, a.property⟩
@@ -374,9 +373,9 @@ theorem arcConnectedSpace_of_isOpen {U : Set Space} (hU : IsOpen U) : ArcConnect
   · intro s t h
     exact hfinj (congrArg Subtype.val h)
 
-/-- The space is locally arc connected. -/
-theorem locallyArcConnectedSpace : LocallyArcConnectedSpace Space :=
-  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, arcConnectedSpace_of_isOpen hU⟩⟩
+/-- The space is locally injectively path connected. -/
+theorem locallyInjectivelyPathConnectedSpace : LocallyInjectivelyPathConnectedSpace Space :=
+  ⟨fun _ U hU hx ↦ ⟨U, hU, hx, subset_rfl, injectivelyPathConnectedSpace_of_isOpen hU⟩⟩
 
 /-- A real point lies in the closure of the natural-number points. -/
 theorem mem_closure_range_L (r : ℝ) : R r ∈ closure (range L) := by

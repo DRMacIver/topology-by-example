@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6286
+resolution: proved
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Solutions.PeriodicBooleanGroup.op6286
+points: 120
+notes: >-
+  Delete two points from the separable Boolean group. Each homeomorphism
+  extends to the whole group with locally constant displacement. Translation
+  can exchange the punctures without fixed points. A compatible group
+  would give a free action, impossible since two translations would agree
+  at a puncture and hence on a neighbourhood.

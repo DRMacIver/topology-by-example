@@ -4,14 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Topology.Compactness.Lindelof
-public import Mathlib.Analysis.Real.Cardinality
 
 public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.LinearAlgebra.Countable
-public import TopologyByExample.Spaces.MooreLSpace.Walks
+public import TopologyByExample.Spaces.SparseTwin049
 public import TopologyByExample.Theorems.PolishSpacesExamples
 
 /-!
