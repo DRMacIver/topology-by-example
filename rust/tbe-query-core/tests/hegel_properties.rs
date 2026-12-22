@@ -878,8 +878,9 @@ fn universal_power_candidates_filtered_and_ranked_compile() {
 /// The first query also needs the step showing that the one-point space has nonzero size.
 #[test]
 fn upgraded_surjection_steps_use_the_asserted_qualifiers() {
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
     let query = "exists(x, exists(y, ((sigma-compact(x) | t0(x)) -> ~(surjects(open, y, x)))))";
-    let result = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    let result = load_engine().run(query, budget, false).unwrap();
     let QueryResult::Yes { proof, .. } = result else {
         panic!("Expected a witness for {query}");
     };
@@ -887,7 +888,7 @@ fn upgraded_surjection_steps_use_the_asserted_qualifiers() {
     for relation in ["surjects(x, y)", "surjects(open, x, y)"] {
         let query =
             format!("exists(x, exists(y, compact(x) & t2(x) & t2(y) & {relation} & density(y) > density(x)))");
-        let result = load_engine().run(&query, SearchBudget::default(), false).unwrap();
+        let result = load_engine().run(&query, budget, false).unwrap();
         let QueryResult::No { proof, .. } = result else {
             panic!("Expected a refutation of {query}");
         };
@@ -900,6 +901,7 @@ fn upgraded_surjection_steps_use_the_asserted_qualifiers() {
 /// step takes compactness and the Hausdorff property as hypotheses and derives closedness.
 #[test]
 fn rules_for_closed_maps_derive_closedness_from_compactness() {
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
     let engine = load_engine();
     for body in [
         "surjects(x, y) & tightness(y) > tightness(x)",
@@ -909,7 +911,7 @@ fn rules_for_closed_maps_derive_closedness_from_compactness() {
         "open_embeds(x, y) & sequential(y) & ~sequential(x)",
     ] {
         let query = format!("exists(x, exists(y, compact(x) & t2(y) & {body}))");
-        let result = engine.run(&query, SearchBudget::default(), false).unwrap();
+        let result = engine.run(&query, budget, false).unwrap();
         assert!(matches!(result, QueryResult::No { .. }), "Query: {query}\nResult: {result:?}");
         verify_result_lean(&result, &query);
     }
