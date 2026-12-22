@@ -7,8 +7,8 @@ lean: TopologyByExample.ArtinianSpace.rigid_high_factor
 ---
 ## Statement
 
-Let $S$ and $M$ be nonempty finite [rigid](../properties/rigid.md)
-T₀ spaces. If the dimension of $M$ is greater than one, there is
+Let $S$ and $M$ be finite [rigid](../properties/rigid.md)
+T₀ spaces, with $S$ nonempty. If the dimension of $M$ is greater than one, there is
 a finite contractible T₀ space $C$ such that $S\times C$ is rigid
 and has dimension greater than one.
 

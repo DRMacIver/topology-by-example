@@ -36,7 +36,7 @@ The required factor can be built from any finite rigid T₀ space of
 dimension greater than one. -/
 theorem rigid_high_factor (S : Type u) {M : Type u} [TopologicalSpace S] [TopologicalSpace M]
     [Nonempty S] [Finite S] [T0Space S] [RigidSpace S]
-    [Nonempty M] [Finite M] [T0Space M] [RigidSpace M] (hd : ¬ DimAtMostOneSpace M) :
+    [Finite M] [T0Space M] [RigidSpace M] (hd : ¬ DimAtMostOneSpace M) :
     ∃ (C : Type u) (_ : TopologicalSpace C),
       Finite C ∧ T0Space C ∧ ContractibleSpace C ∧ RigidSpace (S × C) ∧
       ¬ DimAtMostOneSpace (S × C) := by
