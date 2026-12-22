@@ -47,7 +47,7 @@ to $X$, with the following properties.
 * The homeomorphism group of $Y$ is
   [uncountable](../properties/countable-homeomorphism-group.md).
   It is [torsion](../properties/torsion-homeomorphism-group.md)
-  if the group of $X$ is. For $n\geq 3$ it is nonabelian. For $n=2$
+  exactly when the group of $X$ is. For $n\geq 3$ it is nonabelian. For $n=2$
   and $X$ [rigid](../properties/rigid.md) it is
   [abelian](../properties/abelian-homeomorphism-group.md).
 * Retaining a point neither isolated nor closed ensures the
@@ -84,8 +84,8 @@ common point fail to commute. For $n=2$ over a rigid quotient every
 homeomorphism preserves every fibre, where there are at most two
 permutations, and these commute.
 
-Finally, if every homeomorphism of $X$ is periodic, some positive power
-of any given homeomorphism of $Y$ induces the identity on $X$. Its
-restriction to each fibre is a permutation of at most $n$ points, so
-raising this power to the power $n!$ gives the identity everywhere.
+Finally, every fibre has size at most $n$ and only finitely many have
+size different from $n$. Thus the
+[periodicity test for nearly constant fibre sizes](indiscrete-fibres-periodicity.md)
+applies.
 $\blacksquare$
