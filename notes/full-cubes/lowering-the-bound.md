@@ -1,6 +1,6 @@
 # What might lower the bound of 42
 
-These are leads and not results. The bound is [exact for the recorded theorems](projection-bound.md), so
+These are leads for improving the upper bound. The bound is [exact for the recorded theorems](projection-bound.md), so
 lowering it needs a new one. An implication that holds in a single model of ZFC is enough, since ZFC then
 cannot supply the missing space.
 
@@ -32,13 +32,21 @@ Two similar patterns fail, because ZFC has examples (paper).
 
 ## The first pattern and trees
 
-A tree with $\mathfrak c$ nodes and $2^{\mathfrak c}$ branches looks like a source of examples of the first pattern, so one might
-look for a model without such trees. Nobody has checked here that the trees give examples, or that they are the
-only source. If $2^{<\mathfrak c}=\mathfrak c$, the full binary tree of height $\mathfrak c$ is such a tree, so the model must have
-$2^{<\mathfrak c}>\mathfrak c$.
+A tree with at most $\mathfrak c$ nodes and at least $2^{\mathfrak c}$ maximal branches
+does give the first pattern. On its branches take the complements of the cones through single
+nodes as an open subbasis. The cones are nested or disjoint. The
+[laminar complements theorem](../../content/theorems/laminar-complements-and-branches.md)
+gives countable spread, weight at most $\mathfrak c$ and $T_1$, hence $T_D$.
+
+The converse holds within this construction if we allow trees whose predecessors are
+linearly ordered without requiring a well-order. It remains open here whether the first
+pattern forces such a tree for spaces in general. If $2^{<\mathfrak c}=\mathfrak c$,
+the full binary tree of height $\mathfrak c$ suffices, so a model excluding the pattern
+must have $2^{<\mathfrak c}>\mathfrak c$.
 
 Mitchell's work on trees with few branches was suggested as a starting point. That is from memory and has not
 been looked up. As we recall, his usual model has $\mathfrak c=2^{\aleph_1}=\aleph_2$. The full binary tree then remains, so that model would
 not be enough as it stands.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The laminar complements argument was added by Codex (OpenAI GPT-6) working under the direction of Evgenii Pavlov.
