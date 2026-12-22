@@ -8,6 +8,7 @@ import json
 import math
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
@@ -608,7 +609,12 @@ def test_study_row_cap_exceeds_every_study_upper_bound(real_content):
     # Both enumerations in the snapshot must use the cap, not a literal.
     src = inspect.getsource(scoring.SnapshotMeasurement)
     assert "max_rows=STUDY_ROW_CAP" in src and "limit=STUDY_ROW_CAP" in src
-    assert "if s.in_progress:" in src
+
+
+def test_snapshot_leaves_out_studies_in_progress():
+    slices = {sid: SimpleNamespace(in_progress=draft) for sid, draft in [("b", False), ("draft", True), ("a", False)]}
+    measurement = SimpleNamespace(content=SimpleNamespace(slices=slices))
+    assert scoring.SnapshotMeasurement._study_ids(measurement) == ["a", "b"]
 
 
 def _hist_snap(sid: str, u: int, n_props: int = 3) -> BoundsSnapshot:
