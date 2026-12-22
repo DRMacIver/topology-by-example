@@ -23,12 +23,12 @@ forms:
 ---
 ## Definition
 
-These are the [finite ordered sums of blocks](../../families/finite-ordered-sums-of-blocks/index.md) for which
+These are the [finite ordered sums of blocks](../../families/finite-ordered-sums-of-blocks/index.md) of words $A$ for which
 
 * no block with a greatest element is immediately followed by a block with a least element,
 * some block is infinite,
 * there is a first block, and it has a least element,
-* no last block with a greatest element exists,
+* there is no last block, or the last block has no greatest element,
 * no block other than the first has a least element,
 * at least two blocks are $\mathbb{Z}$, and
 * some block is $\omega$ or $\omega^*$.
@@ -45,9 +45,10 @@ other than a least one has an immediate predecessor, so the topology is the [Sco
 topology](../../families/finite-ordered-sums-of-blocks/values/scott.md).
 
 By the [description of the
-homeomorphisms](../../families/ordered-sums-of-blocks/results/homeomorphisms.md), a homeomorphism
-of the example maps each block to itself, and is given by independent translations of the two
-blocks $\mathbb{Z}$. The homeomorphism group is
+homeomorphisms](../../families/ordered-sums-of-blocks/results/homeomorphisms.md) and the result on
+[translations](../../families/ordered-sums-of-blocks/results/translations.md), a homeomorphism of
+the example maps each block to itself, and is given by independent translations of the two blocks
+$\mathbb{Z}$. The homeomorphism group is
 [countable](../../families/finite-ordered-sums-of-blocks/values/countable-homeomorphism-group.md);
 every point has a [nontrivial
 stabiliser](../../families/finite-ordered-sums-of-blocks/values/nontrivial-point-stabilizers.md);

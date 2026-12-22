@@ -22,7 +22,7 @@ forms:
 ---
 ## Definition
 
-These are the [finite ordered sums of blocks](../../families/finite-ordered-sums-of-blocks/index.md) for which
+These are the [finite ordered sums of blocks](../../families/finite-ordered-sums-of-blocks/index.md) of words $A$ for which
 
 * no block with a greatest element is immediately followed by a block with a least element,
 * some block is infinite,

@@ -27,7 +27,7 @@ forms:
 ---
 ## Definition
 
-These are the [ordered sums of blocks](../../families/ordered-sums-of-blocks/index.md) for which
+These are the [ordered sums of blocks](../../families/ordered-sums-of-blocks/index.md) $A+N\cdot\omega+Z\cdot\mathbb{Z}+B$ for which
 
 * no block with a greatest element is immediately followed by a block with a least element, and $B$
   is empty if $N$ and $Z$ are,

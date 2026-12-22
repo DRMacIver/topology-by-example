@@ -19,7 +19,7 @@ conditions:
     statement: "there is a last block, and it has a greatest element"
     lean: "(TopologyByExample.WordSum.Greatest A N ([] : List TopologyByExample.OrderBlock) B)"
   - id: no-greatest
-    statement: "no last block with a greatest element exists"
+    statement: "there is no last block, or the last block has no greatest element"
     lean: "(TopologyByExample.WordSum.NoGreatest A N ([] : List TopologyByExample.OrderBlock) B)"
   - id: no-later-least
     statement: "no block other than the first letter of $A$ has a least element"

@@ -23,7 +23,7 @@ forms:
 ---
 ## Definition
 
-These are the [ordered sums of blocks](../../families/omega-ordered-sums-of-blocks/index.md) for which
+These are the [ordered sums of blocks](../../families/omega-ordered-sums-of-blocks/index.md) $A+N\cdot\omega+B$ for which
 
 * no block with a greatest element is immediately followed by a block with a least element, and $B$
   is empty if $N$ is,
@@ -40,9 +40,10 @@ Every element other than a least one has an immediate predecessor, so the topolo
 topology](../../families/omega-ordered-sums-of-blocks/values/scott.md).
 
 By the [description of the
-homeomorphisms](../../families/ordered-sums-of-blocks/results/homeomorphisms.md), a homeomorphism
-of the example maps each block to itself, and is given by independent translations of the
-infinitely many blocks $\mathbb{Z}$. Some homeomorphism [has no fixed
+homeomorphisms](../../families/ordered-sums-of-blocks/results/homeomorphisms.md) and the result on
+[translations](../../families/ordered-sums-of-blocks/results/translations.md), a homeomorphism of
+the example maps each block to itself, and is given by independent translations of the infinitely
+many blocks $\mathbb{Z}$. Some homeomorphism [has no fixed
 point](../../families/omega-ordered-sums-of-blocks/values/not-homeomorphism-fixed-point-property.md)
 and the homeomorphism group is
 [abelian](../../families/omega-ordered-sums-of-blocks/values/abelian-homeomorphism-group.md) and

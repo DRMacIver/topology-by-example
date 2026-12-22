@@ -21,11 +21,11 @@ forms:
 ---
 ## Definition
 
-These are the [finite ordered sums of blocks](../../families/finite-ordered-sums-of-blocks/index.md) for which
+These are the [finite ordered sums of blocks](../../families/finite-ordered-sums-of-blocks/index.md) of words $A$ for which
 
 * no block with a greatest element is immediately followed by a block with a least element,
 * some block is infinite,
-* no last block with a greatest element exists,
+* there is no last block, or the last block has no greatest element,
 * some block other than the first has a least element, and
 * every block has a least element.
 

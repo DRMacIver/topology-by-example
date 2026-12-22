@@ -22,7 +22,7 @@ forms:
 ---
 ## Definition
 
-These are the [finite ordered sums of blocks](../../families/finite-ordered-sums-of-blocks/index.md) for which
+These are the [finite ordered sums of blocks](../../families/finite-ordered-sums-of-blocks/index.md) of words $A$ for which
 
 * no block with a greatest element is immediately followed by a block with a least element,
 * some block is infinite,
@@ -42,9 +42,10 @@ There is no least element, so the space is [not
 compact](../../families/finite-ordered-sums-of-blocks/values/not-compact.md).
 
 By the [description of the
-homeomorphisms](../../families/ordered-sums-of-blocks/results/homeomorphisms.md), a homeomorphism
-of the example maps each block to itself, and is given by independent translations of the two
-blocks $\mathbb{Z}$. The homeomorphism group is
+homeomorphisms](../../families/ordered-sums-of-blocks/results/homeomorphisms.md) and the result on
+[translations](../../families/ordered-sums-of-blocks/results/translations.md), a homeomorphism of
+the example maps each block to itself, and is given by independent translations of the two blocks
+$\mathbb{Z}$. The homeomorphism group is
 [abelian](../../families/finite-ordered-sums-of-blocks/values/abelian-homeomorphism-group.md);
 every point has a [nontrivial
 stabiliser](../../families/finite-ordered-sums-of-blocks/values/nontrivial-point-stabilizers.md);

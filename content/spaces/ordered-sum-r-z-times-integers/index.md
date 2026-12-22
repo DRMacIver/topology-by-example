@@ -26,13 +26,13 @@ forms:
 ---
 ## Definition
 
-These are the [ordered sums of blocks](../../families/ordered-sums-of-blocks/index.md) for which
+These are the [ordered sums of blocks](../../families/ordered-sums-of-blocks/index.md) $A+N\cdot\omega+Z\cdot\mathbb{Z}+B$ for which
 
 * no block with a greatest element is immediately followed by a block with a least element, and $B$
   is empty if $N$ and $Z$ are,
 * $N$ or $Z$ is nonempty, or some block is infinite,
 * $A$, $N$ and $Z$ are not all empty, and no first block with a least element exists,
-* no last block with a greatest element exists,
+* there is no last block, or the last block has no greatest element,
 * no block other than the first letter of $A$ has a least element,
 * $\mathbb{Z}$ is a letter of $Z$, and
 * some letter of $A$, $N$ or $B$ is not $\mathbb{Z}$.
