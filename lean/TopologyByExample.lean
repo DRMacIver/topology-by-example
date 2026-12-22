@@ -898,6 +898,7 @@ public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotNormal
 public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DenseFilterCountable
 public import TopologyByExample.Theorems.DenseGraphLaws
+public import TopologyByExample.Theorems.DenseGraphPerfectlyNormal
 public import TopologyByExample.Theorems.DenseGraphSizeLaws
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.DiscreteFamilyExpansions
@@ -1909,6 +1910,7 @@ public import TopologyByExample.Theorems.PathlessGraphLaws
 public import TopologyByExample.Theorems.PortBouquetLaws
 public import TopologyByExample.Theorems.ProductCovering
 public import TopologyByExample.Theorems.ProductFactors
+public import TopologyByExample.Theorems.ProductFrechetUrysohn
 public import TopologyByExample.Theorems.PseudonormalClosedPoints
 public import TopologyByExample.Theorems.PaintedLeaves
 public import TopologyByExample.Theorems.DoorSymmetry
@@ -3632,6 +3634,7 @@ public import TopologyByExample.Theorems.UniformConeReflections
 public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WFiltered
+public import TopologyByExample.Theorems.WSpaceTransfers
 public import TopologyByExample.Theorems.WatsonBlocks
 public import TopologyByExample.Theorems.WatsonBounds
 public import TopologyByExample.Theorems.WatsonSpectrum
