@@ -242,12 +242,7 @@ def _fork_count(items: list, check_chunk, *, max_workers: int = 4) -> int:
     return total
 
 
-@needs_native
-@pytest.mark.integration
-def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
-    """Whatever the Rust parser reads, it reads as ``yaml.safe_load`` does: on a sample of the
-    content's front matter (nearly all of which it reads) and on texts made from them by random
-    edits (a good half of which are still in its subset, most of the rest being errors)."""
+def _run_native_subset_real_and_mutations(*, max_workers: int = 4) -> None:
     native = yaml_load._NATIVE_SUBSET
     documents = list(_front_matters(60))
 
@@ -275,11 +270,159 @@ def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
                 assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
         return (n_real << 20) | n_mut
 
-    packed = _fork_count(tagged, _check_tagged)
+    packed = _fork_count(tagged, _check_tagged, max_workers=max_workers)
     read_real = packed >> 20
     read_mut = packed & ((1 << 20) - 1)
     assert read_real > 0.9 * len(documents) > 300
     assert read_mut > 300
+
+
+def _run_front_matter_tree_fuzz(tmp_path: Path, *, max_workers: int = 4) -> None:
+    rng = random.Random(20261220)
+    dirs = [tmp_path / f"d{k}" for k in range(7)]
+    for d in dirs:
+        d.mkdir(exist_ok=True)
+    paths = []
+    for i in range(1200):
+        lines = [rng.choice(_FRONT_LINES) for _ in range(rng.randint(0, 4))]
+        if rng.random() < 0.25:
+            lines.insert(rng.randrange(len(lines) + 1), rng.choice(_ODD_LINES))
+        text = (rng.choice(["---\n"] * 9 + ["", "--- \n", "\n---\n"]) + "".join(lines)
+                + rng.choice(["---\n"] * 9 + ["", "---", "--\n"])
+                + "".join(rng.choice(_BODY_PIECES) for _ in range(rng.randint(0, 6))))
+        path = dirs[i % 7] / f"f{i}.md"
+        path.write_bytes(text.encode("utf-8"))
+        paths.append(path)
+    tree = yaml_load.front_matter_tree(tmp_path)
+    assert set(tree) <= {str(p) for p in paths}
+
+    def _check_fuzz(chunk):
+        t = e = 0
+        for path in chunk:
+            expected = _split_outcome(path)
+            e += expected[0] == "error"
+            key = str(path)
+            if key in tree:
+                t += 1
+                assert expected == ("value", tree[key]), path.read_bytes()
+        return (t << 20) | e
+
+    packed = _fork_count(paths, _check_fuzz, max_workers=max_workers)
+    taken = packed >> 20
+    errors = packed & ((1 << 20) - 1)
+    assert taken > 300 and errors > 100
+
+
+def _run_front_matter_tree_content(*, max_workers: int = 4) -> None:
+    from topology_by_example.content import CONTENT_DIR, split_front_matter
+
+    tree = yaml_load.front_matter_tree(CONTENT_DIR)
+    files = _content_md_files()
+    assert set(tree) <= set(files)
+    assert len(tree) > 0.95 * len(files) > 1000
+    present = [path for path in files if path in tree]
+
+    def _check_paths(chunk):
+        for path in chunk:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            assert tree[path] == split_front_matter(text), path
+        return len(chunk)
+
+    _fork_count(present, _check_paths, max_workers=max_workers)
+
+
+@pytest.fixture(scope="module")
+def _bg_yaml_heavy(request, tmp_path_factory):
+    """Overlap the independent heavy YAML checks while the single-threaded PyO3 dict build
+    in `front_matter_tree(CONTENT_DIR)` runs, so 3 cores do not sit idle."""
+    import json as _json
+    import os
+    import traceback as _tb
+
+    names = {
+        item.originalname
+        for item in request.session.items
+        if item.fspath.basename == "test_yaml_load.py"
+    }
+    wanted = (
+        "test_native_subset_agrees_on_real_front_matter_and_its_mutations",
+        "test_front_matter_tree_fuzz",
+        "test_front_matter_tree_agrees_on_the_content",
+    )
+    if (
+        yaml_load._NATIVE_SUBSET is None
+        or yaml_load._NATIVE_TREE is None
+        or not all(w in names for w in wanted)
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or (os.process_cpu_count() or 1) < 3
+    ):
+        return None
+    # Warm the directory listing once before forking so all children share it copy-on-write.
+    _content_md_files()
+    fuzz_dir = tmp_path_factory.mktemp("yaml_fuzz")
+    tasks = [
+        ("subset", lambda: _run_native_subset_real_and_mutations(max_workers=1)),
+        ("fuzz", lambda: _run_front_matter_tree_fuzz(fuzz_dir, max_workers=1)),
+    ]
+    children = []
+    for key, fn in tasks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                fn()
+                payload = _json.dumps([True, ""]).encode("utf-8")
+            except BaseException:
+                payload = _json.dumps([False, _tb.format_exc()]).encode("utf-8")
+            view = memoryview(payload)
+            while view:
+                n = os.write(w_fd, view)
+                view = view[n:]
+            os.close(w_fd)
+            os._exit(0)
+        os.close(w_fd)
+        children.append((key, pid, r_fd))
+
+    # Run `front_matter_tree(CONTENT_DIR)` on the main thread concurrently with the 2 children,
+    # using 2 check workers so total active processes stays <= 4 on 4-vCPU CI.
+    content_res: tuple[bool, str]
+    try:
+        _run_front_matter_tree_content(max_workers=2)
+        content_res = (True, "")
+    except BaseException:
+        content_res = (False, _tb.format_exc())
+
+    out: dict[str, tuple[bool, str]] = {"content": content_res}
+    for key, pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        raw = b"".join(parts).decode("utf-8", errors="replace")
+        try:
+            ok, err = _json.loads(raw)
+            out[key] = (ok, err)
+        except Exception:
+            out[key] = (False, raw or f"worker exited with status {status}")
+    return out
+
+
+@needs_native
+@pytest.mark.integration
+def test_native_subset_agrees_on_real_front_matter_and_its_mutations(_bg_yaml_heavy):
+    """Whatever the Rust parser reads, it reads as ``yaml.safe_load`` does: on a sample of the
+    content's front matter (nearly all of which it reads) and on texts made from them by random
+    edits (a good half of which are still in its subset, most of the rest being errors)."""
+    if _bg_yaml_heavy is not None:
+        ok, err = _bg_yaml_heavy["subset"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _run_native_subset_real_and_mutations()
 
 
 # ---------------------------------------------------------------------------
@@ -355,64 +498,26 @@ _BODY_PIECES = ["Body.", "\n", " ", "\n---\n", "---", "\t", "\r\n", "\ufeff", "\
 
 
 @needs_tree
-def test_front_matter_tree_fuzz(tmp_path):
+def test_front_matter_tree_fuzz(tmp_path, _bg_yaml_heavy):
     """Whatever file the tree reader takes, it reads as ``split_front_matter`` does, and it takes
     none that the reference rejects."""
-    rng = random.Random(20261220)
-    dirs = [tmp_path / f"d{k}" for k in range(7)]
-    for d in dirs:
-        d.mkdir(exist_ok=True)
-    paths = []
-    for i in range(1200):
-        lines = [rng.choice(_FRONT_LINES) for _ in range(rng.randint(0, 4))]
-        if rng.random() < 0.25:
-            lines.insert(rng.randrange(len(lines) + 1), rng.choice(_ODD_LINES))
-        text = (rng.choice(["---\n"] * 9 + ["", "--- \n", "\n---\n"]) + "".join(lines)
-                + rng.choice(["---\n"] * 9 + ["", "---", "--\n"])
-                + "".join(rng.choice(_BODY_PIECES) for _ in range(rng.randint(0, 6))))
-        path = dirs[i % 7] / f"f{i}.md"
-        path.write_bytes(text.encode("utf-8"))
-        paths.append(path)
-    tree = yaml_load.front_matter_tree(tmp_path)
-    assert set(tree) <= {str(p) for p in paths}
-
-    def _check_fuzz(chunk):
-        t = e = 0
-        for path in chunk:
-            expected = _split_outcome(path)
-            e += expected[0] == "error"
-            key = str(path)
-            if key in tree:
-                t += 1
-                assert expected == ("value", tree[key]), path.read_bytes()
-        return (t << 20) | e
-
-    packed = _fork_count(paths, _check_fuzz)
-    taken = packed >> 20
-    errors = packed & ((1 << 20) - 1)
-    assert taken > 300 and errors > 100
+    if _bg_yaml_heavy is not None:
+        ok, err = _bg_yaml_heavy["fuzz"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _run_front_matter_tree_fuzz(tmp_path)
 
 
 @needs_tree
 @pytest.mark.integration
-def test_front_matter_tree_agrees_on_the_content():
-    import os
-    from topology_by_example.content import CONTENT_DIR, split_front_matter
-
-    tree = yaml_load.front_matter_tree(CONTENT_DIR)
-    files = _content_md_files()
-    assert set(tree) <= set(files)
-    assert len(tree) > 0.95 * len(files) > 1000
-    present = [path for path in files if path in tree]
-
-    def _check_paths(chunk):
-        for path in chunk:
-            with open(path, encoding="utf-8") as fh:
-                text = fh.read()
-            assert tree[path] == split_front_matter(text), path
-        return len(chunk)
-
-    _fork_count(present, _check_paths)
+def test_front_matter_tree_agrees_on_the_content(_bg_yaml_heavy):
+    if _bg_yaml_heavy is not None:
+        ok, err = _bg_yaml_heavy["content"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _run_front_matter_tree_content()
 
 
 @needs_tree

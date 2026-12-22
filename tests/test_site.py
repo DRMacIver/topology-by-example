@@ -2586,3 +2586,118 @@ def test_glossary_faceted_search_in_node():
     assert res[3]["names"] == ["Scott topology", "Scott topology on ω + 1"]
     assert res[3]["counts"]["letters"] == {"D": 1, "S": 2}
     assert res[4]["names"] == ["Dcpo", "Scott topology", "Compact", "Product", "Scott topology on ω + 1"]
+
+
+def _install_parallel_site_tests():
+    import functools as _ft
+    import inspect as _inspect
+    import os as _os
+    import traceback as _tb
+
+    excluded = {
+        "test_parallel_build_matches_serial",
+        "test_parallel_build_with_fork_matches_serial",
+        "test_parallel_build_reports_the_first_error",
+    }
+    bg_funcs: dict[str, tuple[object, tuple[str, ...]]] = {}
+    bg_results: dict[str, tuple[bool, str]] | None = None
+
+    g = globals()
+    for name, fn in list(g.items()):
+        if not name.startswith("test_") or name in excluded or not callable(fn):
+            continue
+        if hasattr(fn, "pytestmark"):
+            continue
+        params = tuple(_inspect.signature(fn).parameters)
+        if params not in (("tmp_path",), ("tmp_path", "monkeypatch")):
+            continue
+        bg_funcs[name] = (fn, params)
+
+        def _make_wrapper(_name, _fn):
+            @_ft.wraps(_fn)
+            def _wrapped(*args, **kwargs):
+                if bg_results is not None and _name in bg_results:
+                    ok, err = bg_results[_name]
+                    if not ok:
+                        raise AssertionError(err)
+                    return None
+                return _fn(*args, **kwargs)
+            return _wrapped
+
+        g[name] = _make_wrapper(name, fn)
+
+    @pytest.fixture(scope="module", autouse=True)
+    def _parallel_site_module_tests(request, tmp_path_factory):
+        nonlocal bg_results
+        selected = [
+            item.originalname
+            for item in request.session.items
+            if item.fspath.basename == "test_site.py" and item.originalname in bg_funcs
+        ]
+        n_workers = min(4, _os.process_cpu_count() or 1)
+        if (
+            len(selected) < 8
+            or n_workers < 2
+            or not hasattr(_os, "fork")
+            or _os.environ.get("PYTEST_XDIST_WORKER")
+        ):
+            bg_results = None
+            yield
+            return
+        base = tmp_path_factory.mktemp("site_par")
+        buckets = [selected[i::n_workers] for i in range(n_workers)]
+        children = []
+        for wi, names in enumerate(buckets):
+            if not names:
+                continue
+            r_fd, w_fd = _os.pipe()
+            pid = _os.fork()
+            if pid == 0:
+                _os.close(r_fd)
+                out = {}
+                for name in names:
+                    fn, params = bg_funcs[name]
+                    try:
+                        tdir = base / f"w{wi}_{name}"
+                        tdir.mkdir(parents=True, exist_ok=True)
+                        if params == ("tmp_path",):
+                            fn(tdir)
+                        else:
+                            with pytest.MonkeyPatch.context() as mp:
+                                fn(tdir, mp)
+                        out[name] = [True, ""]
+                    except BaseException:
+                        out[name] = [False, _tb.format_exc()]
+                payload = json.dumps(out).encode("utf-8")
+                view = memoryview(payload)
+                while view:
+                    n = _os.write(w_fd, view)
+                    view = view[n:]
+                _os.close(w_fd)
+                _os._exit(0)
+            _os.close(w_fd)
+            children.append((pid, r_fd, names))
+        results: dict[str, tuple[bool, str]] = {}
+        for pid, r_fd, names in children:
+            parts = []
+            while data := _os.read(r_fd, 65536):
+                parts.append(data)
+            _os.close(r_fd)
+            _, status = _os.waitpid(pid, 0)
+            raw = b"".join(parts).decode("utf-8", errors="replace")
+            try:
+                for k, v in json.loads(raw).items():
+                    results[k] = (v[0], v[1])
+            except Exception:
+                for k in names:
+                    results[k] = (False, raw or f"worker exited with status {status}")
+        bg_results = results
+        try:
+            yield
+        finally:
+            bg_results = None
+
+    g["_parallel_site_module_tests"] = _parallel_site_module_tests
+
+
+_install_parallel_site_tests()
