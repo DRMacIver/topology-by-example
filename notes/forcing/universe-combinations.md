@@ -6,14 +6,16 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 33 of the 101 occur.** The library's models give 16 of these. The other 17 come from
+**At least 33 of the 101 occur.** The library's models give 20 of these. The other 13 come from
 published models and from a few general ways of changing one property while keeping the rest.
 Six more models are placed only up to a short list of possibilities, and they add at least five
 further combinations. So **at least 38 occur, and 33 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
-Five of the library models, 9a to 9e, were added for this note. Lean proves most of their
-values, and the [section on random reals](#adding-many-random-reals) says which ones it does not.
+Nine of the library models were added for this note. Models 9a to 9e add
+[random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
+[raise the power of $\aleph_1$](#raising-the-power-of-aleph_1). Lean proves most of their values, and those two
+sections say which ones it does not.
 Everything else new here is an ordinary mathematical argument or a citation, not a Lean proof. The
 [sources section](#how-far-each-source-was-checked) says which publications I read.
 
@@ -49,15 +51,15 @@ An entry names a model. A dash marks an assignment not settled here.
 | 4 | > | 1 | > | 1 | > | | d | d | e | e | e | e |
 | 5 | 1 | > | > | > | > | | Hechler | – | Hechler | – | – | – |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
-| 6B | 1 | > | > | 1 | > | Borel | Laver | – | 11 | – | – | – |
-| 7 | 1 | 1 | > | > | > | | random it. | – | A | – | – | – |
+| 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
+| 7 | 1 | 1 | > | > | > | | A1 | – | A | – | – | – |
 | 8 | 1 | 1 | > | > | 1 | | 5b | – | 2, 3 | a | Cohen/$Q$ | a |
 | 9 | 1 | 1 | > | 1 | > | | 9c | – | 9b | – | – | – |
-| 10 | 1 | 1 | > | 1 | 1 | | Miller | – | 13 | – | – | – |
+| 10 | 1 | 1 | > | 1 | 1 | | 13a | – | 13 | – | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | f | f | f | f |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | c | c | b, c | c |
-| 12P | 1 | 1 | 1 | 1 | 1 | partition | short | – | B, short | – | b | – |
+| 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | b | – |
 
 Here r/MA means many random reals over a model of Martin's axiom, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters a to f each mark a
@@ -107,6 +109,15 @@ continuum, such as Mathias, Laver and Miller forcing. The chain condition and th
 $\aleph_1$ reals use only CH. It also covers finite-support iterations of length
 $\omega_2$ of definable ccc posets and measure algebras. It fails for iterations that
 must treat every subset of $\omega_1$, such as those for Martin's axiom or for $Q$-sets.
+
+**In Lean.** [`LargePower/Models.lean`](../../lean/TopologyByExample/Forcing/LargePower/Models.lean) does this for
+the finite-support iteration of random forcing (A1) and the countable-support iterations of
+Sacks (B1), Laver (11a) and Miller forcing (13a). In each it proves
+$\mathfrak c=\aleph_2<2^{\aleph_1}$ and that a Souslin tree survives. For A1 and B1 it also gives all five
+cardinals of the table. For 11a it gives Borel's conjecture and $\mathfrak b>\aleph_1$, and for 13a
+$\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$. Three facts used to place them are not
+proved in Lean: $\mathfrak s=\aleph_1$ in 11a, $\operatorname{non}(\mathcal M)=\aleph_1$ in 13a, and the
+partition of $[0,1]$ in B1. The Souslin trees in models 11 and 13 are now proved there as well.
 
 ### Removing $Q$-sets
 
@@ -321,8 +332,9 @@ $\mathrm{MA}(\aleph_1)$ implies $\operatorname{cov}(\mathcal N)>\aleph_1$.
   uncountable antichain in the tree would be traced by a decreasing $\omega_1$-sequence of conditions deciding
   its members, so it would already exist in the ground. Miyamoto's theorem on countable-support
   iterations finishes the argument.
-* **Laver (6B).** This is model 11, whose Souslin tree was treated in the
-  [earlier note](topological-extremes.md). For the power row only the ground changes.
+* **Laver (6B).** These are models 11 and 11a. Lean proves that a countable-support iteration of
+  Laver or Miller forcing keeps every Souslin tree of the ground, by the argument
+  [below](#souslin-trees-under-laver-and-miller-forcing).
 * **Fischer–Steprāns (3).** Their Theorem 6.5 with $\kappa=\aleph_1$ gives
   $\mathfrak b=\aleph_1<\mathfrak s=\aleph_2$ by a finite-support iteration of length $\omega_2$. Its steps
   add Cohen reals or are $\sigma$-centred, so $\operatorname{cov}(\mathcal M)=\aleph_2$ and a free ground
@@ -331,14 +343,31 @@ $\mathrm{MA}(\aleph_1)$ implies $\operatorname{cov}(\mathcal N)>\aleph_1$.
 * **Hechler (5).** The finite-support iteration of Hechler forcing of length $\omega_2$ has
   $\operatorname{add}(\mathcal M)=\aleph_2$, and $\mathfrak s=\aleph_1$ by Baumgartner and Dordal. The posets
   are $\sigma$-centred and Suslin, so the third method removes $Q$-sets.
-* **Iterated random forcing (7).** This is model A. Finite-support iterations of Suslin ccc
-  posets over CH keep $\mathfrak s=\aleph_1$ by Judah and Shelah, so again the power row needs only a
-  different ground.
-* **Miller (10).** This is model 13. The small uniformity number gives a parametrised diamond and hence a
-  Souslin tree, by Theorems 4.7 and 7.12 of
-  [Moore, Hrušák and Džamonja](https://arxiv.org/abs/math/0608641), in both rows.
+* **Iterated random forcing (7).** These are models A and A1.
+* **Miller (10).** These are models 13 and 13a. Here too a ground Souslin tree survives.
 * **Sacks (12P).** Model B has the partition by Theorems 6.6 and 7.6 of the same paper. The first note left
   this blank.
+
+### Souslin trees under Laver and Miller forcing
+
+Let $S$ be a Souslin tree and $D$ a dense set of pairs $(q,x)$, where $q$ is a condition and $x\in S$. Suppose
+that $D$ is closed under extending $x$. Given a condition $p$, a fusion level $n$ and a node $x_0$, we want an
+$x\ge x_0$ and a $q\le_np$ such that the conditions $c$ with $(c,x)\in D$ are predense below $q$. Such a $q$ can be
+improved by the usual fusion argument to make countably many of these $c$ enough. An iteration of any length up to $\omega_2$
+then keeps $S$ Souslin, by induction on its length.
+
+A Souslin tree is $\omega$-distributive. So for countably many upward closed subsets of $S$, some
+$x\ge x_0$ settles all of them: either $x$ is in the subset, or no extension of $x$ is.
+
+* **Miller forcing.** There are countably many cones of $p$ in which a stronger tree may be chosen freely at level $n$.
+  In each cone the nodes $x$ paired in $D$ with some tree form a dense upward closed set. Take $x$ in all of
+  these sets and graft the trees together.
+* **Laver forcing.** For a node $t$ of $p$ let $W_t$ be the set of $x$ such that some tree below $p$ with stem $t$ has the
+  conditions paired with $x$ predense below it. Let $x$ settle all the sets $W_t$. If $x\notin W_t$ then $x\notin W_u$ for all but
+  finitely many successors $u$ of $t$ in $p$, since otherwise the trees for the successors could be joined. So if $x\notin W_t$ for a node $t$ past the stem,
+  there is a tree $r\le p$ with stem $t$ such that $x\notin W_u$ for every node $u$ of $r$ past $t$. Take $(q,y)\in D$ with
+  $q\le r$ and $y\ge x$, and let $u$ be the stem of $q$. Then $y\in W_u$, contradicting the choice of $x$. So $x$ lies in every
+  $W_t$, and finitely many trees with the stems needed at level $n$ can be joined.
 
 ## What remains
 
@@ -382,7 +411,7 @@ products, which the library already has.
 
 The [data file](universe-combinations.yaml) lists every entry. `uv run tools/universe_properties.py
 coverage` checks that the cells contain each of the 101 assignments exactly once, that no assignment
-is counted twice, computes how many more the partial results must add, and that all 23 library models are placed consistently with their known values.
+is counted twice, computes how many more the partial results must add, and that all 27 library models are placed consistently with their known values.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

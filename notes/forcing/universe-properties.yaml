@@ -521,13 +521,12 @@ rules:
 # or, for N and Pa, from the source named.
 recorded:
 - {property: E, holds: ['2', '3', '9', 9b, 9d, '11', '13', A, B]}
-- {property: O, fails: ['11', '13']}
-- {property: D, holds: ['11', '13']}
+- {property: D, holds: ['11', 11a, '13', 13a]}
 - {property: C, fails: ['7b']}
 - {property: R, holds: ['7b']}
-- {property: M, fails: ['13']}
-- {property: T, fails: ['10', '11', '13']}
+- {property: M, fails: ['13', 13a]}
+- {property: T, fails: ['10', '11']}
 - {property: N, fails: [B]}  # parametrized diamonds, cited in topological-extremes.md
 - {property: Z, fails: [9d, 9e]}  # universe-combinations.md, random reals keep sets of strong measure zero
 - {property: Pa, holds: ['9', 9a]}  # Miller 1980, cited in content/axioms/interval-aleph-one-closed-partition.md
-- {property: Pa, holds: [B]}  # Moore, Hrusak and Dzamonja, Theorems 6.6 and 7.6
+- {property: Pa, holds: [B, B1]}  # Moore, Hrusak and Dzamonja, Theorems 6.6 and 7.6

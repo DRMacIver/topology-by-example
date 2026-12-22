@@ -14,8 +14,8 @@ I recommend **27 properties**, in two groups.
 * **Thirteen have exact set-theoretic translations.** For these the first of
   the two planned steps is finished, and the question of which combinations
   occur is already one of pure set theory. The implications I know allow
-  **101 of the 8192** assignments. The 23 library models and the two extra
-  models of the earlier note realise at most 18 of them.
+  **101 of the 8192** assignments. The 27 library models and the two extra
+  models of the earlier note realise at most 22 of them.
 * **Fourteen are known to hold in some universe and fail in another**, with no
   exact translation yet. Here the reduction is the next job.
 
@@ -245,11 +245,15 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 | 9d | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | –\* | –\* | – | –\* | – |  |  | – |  |  |  |  | – |  |  | –\* |  |  |
 | 9e | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
 | 10 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | –\* | ✓ | ✓ | ✓ | –\* |  |  |  |  |  |  | –\* |  |  |  |
-| 11 | – | – | ✓\* | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | –\* | –\* | –\* | –\* |  |  | –\* |  |  |  |  | –\* |  |  | –\* | ✓ |  |
+| 11 | – | – | ✓\* | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | –\* | – | –\* | – |  |  | –\* |  |  |  |  | –\* |  |  | –\* | ✓ |  |
+| 11a | – | ✓ | ✓\* | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  | –\* |  |  | –\* | ✓ |  |
 | 12 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  | – | –\* |  | ✓ |
-| 13 | – | –\* | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | –\* | –\* | –\* | –\* |  | – | –\* |  |  |  |  | –\* |  |  | ✓ |  |  |
+| 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | –\* | – | –\* | – |  | – | –\* |  |  |  |  | –\* |  |  | ✓ |  |  |
+| 13a | – | ✓ | ✓\* | – | – | ✓ | – | –\* | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ |  | –\* |  |  | ✓ |  |  |
 | A | – | – | ✓ | – | – | ✓ | ✓ | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  | –\* |  |  |
+| A1 | – | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
 | B | – | – | ✓ | – | – | – | – | – | ✓\* | – | –\* | – | ✓\* | – | –\* | – | – |  |  |  |  | – |  |  | –\* |  |  |
+| B1 | – | ✓ | ✓ | – | – | – | – | – | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
 
 Every blank is something this note does not settle, and some may be answered in the literature.
 The columns A, B, V, Hp, F, Al and Tr are nearly empty because each has been tested only at two

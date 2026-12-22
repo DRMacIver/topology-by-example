@@ -520,6 +520,7 @@ def _model_values(row: Sequence[str]) -> dict[str, str]:
 # Forcing.Miller.CardinalsReaping and Forcing.Miller.Category.
 # MillerApproximationIn rules out CH and d=ℵ₁. For the negative entries
 # see Forcing.Miller.CardinalsReaping and Forcing.Miller.Cardinals.
+# The models with 2^ℵ₁ > ℵ₂ in LargePower.Models copy the entries which need only CH.
 # The Laver principles have ¬ BoundingNumberEqAleph1In as their second conjunct.
 FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
     ForcingModelSpec(
@@ -776,7 +777,8 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         ]),
     ),
     ForcingModelSpec(
-        # borelIn_laver and laverPrinciplesIn_laver apply to every generic here.
+        # borelIn_laver, laverPrinciplesIn_laver and
+        # laverIter_preserves_binarySouslinTree apply to every generic here.
         id="model11-laver",
         number="11",
         name="Laver model L[Laver_{ω₂}]",
@@ -786,7 +788,21 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "?", "?", "?", "?", "F",
-            "?", "?", "?", "?", "F", "?", "?", "?", "?", "?", "?", "T", "F", "T",
+            "?", "?", "?", "?", "F", "?", "T", "?", "?", "?", "?", "T", "F", "T",
+            "?", "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="model11a-laver-large-power",
+        number="11a",
+        name="Laver model over CH with 2^ℵ₁ > ℵ₂",
+        short_name="Laver, 2^ℵ₁ > ℵ₂",
+        lean_module="TopologyByExample.Forcing.LargePower.Models",
+        lean_theorem="exists_ctm_laver_large_power",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "F", "F", "?", "?", "?", "?", "F",
+            "?", "?", "?", "?", "F", "?", "T", "?", "?", "?", "?", "T", "F", "T",
             "?", "F", "F", "F",
         ]),
     ),
@@ -805,16 +821,31 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         ]),
     ),
     ForcingModelSpec(
+        # exists_ctm_miller_souslin gives the cardinal arithmetic and the tree.
         id="model13-miller",
         number="13",
-        name="Miller model over CH",
+        name="Miller model over L",
         short_name="Miller",
         lean_module="TopologyByExample.Forcing.Miller.Model",
         lean_theorem="exists_ctm_model13_miller",
         large_cardinal_assumption="",
         values=_model_values([
-            "F", "?", "?", "?", "?", "?", "T", "T", "F", "?", "F", "F",
-            "F", "F", "?", "F", "?", "?", "?", "?", "?", "?", "?", "?", "T", "F",
+            "F", "T", "F", "F", "?", "T", "T", "T", "F", "?", "F", "F",
+            "F", "F", "?", "F", "?", "?", "T", "?", "?", "?", "?", "?", "T", "F",
+            "T", "?", "?", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="model13a-miller-large-power",
+        number="13a",
+        name="Miller model over CH with 2^ℵ₁ > ℵ₂",
+        short_name="Miller, 2^ℵ₁ > ℵ₂",
+        lean_module="TopologyByExample.Forcing.LargePower.Models",
+        lean_theorem="exists_ctm_miller_large_power",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "F", "T", "T", "F", "?", "F", "F",
+            "F", "F", "?", "F", "?", "?", "T", "?", "?", "?", "?", "?", "T", "F",
             "T", "?", "?", "F",
         ]),
     ),
@@ -833,6 +864,20 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         ]),
     ),
     ForcingModelSpec(
+        id="modelA1-fs-random-large-power",
+        number="A1",
+        name="Finite-support iteration of random forcing with 2^ℵ₁ > ℵ₂",
+        short_name="FS random, 2^ℵ₁ > ℵ₂",
+        lean_module="TopologyByExample.Forcing.LargePower.Models",
+        lean_theorem="exists_ctm_fsRandom_large_power",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "F", "T", "T", "F", "T", "F", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "F", "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
         id="modelB-sacks",
         number="B",
         name="Countable-support iteration of Sacks forcing over L",
@@ -842,6 +887,20 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "T", "T", "T", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="modelB1-sacks-large-power",
+        number="B1",
+        name="Countable-support iteration of Sacks forcing with 2^ℵ₁ > ℵ₂",
+        short_name="Sacks, 2^ℵ₁ > ℵ₂",
+        lean_module="TopologyByExample.Forcing.LargePower.Models",
+        lean_theorem="exists_ctm_sacks_large_power",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "F", "T", "T", "F", "T", "F", "T",
             "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
             "T", "T", "T", "F",
         ]),

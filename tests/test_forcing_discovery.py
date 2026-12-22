@@ -60,7 +60,9 @@ def test_miller_principles_and_cardinal_characteristics():
             "meagre-covering-aleph-one",
         ]
     )
-    assert [m.id for m in res.pure_zfc_models] == ["model13-miller"]
+    assert [m.id for m in res.pure_zfc_models] == [
+        "model13-miller", "model13a-miller-large-power"
+    ]
     for opposite in (
         "ch",
         "~bounding-number-aleph-one",
@@ -85,7 +87,9 @@ def test_laver_principles_and_cardinal_characteristics():
     res = query_joint_consistency(
         ["laver-principles", "borel-conjecture", "~bounding-number-aleph-one", "~ch"]
     )
-    assert [m.id for m in res.pure_zfc_models] == ["model11-laver"]
+    assert [m.id for m in res.pure_zfc_models] == [
+        "model11-laver", "model11a-laver-large-power"
+    ]
     for opposite in ("ch", "bounding-number-aleph-one", "miller-principles"):
         assert not query_joint_consistency(["laver-principles", opposite]).certified_with_lc
     assert query_joint_consistency(["~laver-principles", "ch"]).certified_zfc
@@ -98,7 +102,9 @@ def test_laver_principles_and_cardinal_characteristics():
 
 def test_borel_conjecture_in_the_laver_model():
     res = query_joint_consistency(["borel-conjecture", "~ch", "continuum-aleph-two"])
-    assert [m.id for m in res.pure_zfc_models] == ["model11-laver"]
+    assert [m.id for m in res.pure_zfc_models] == [
+        "model11-laver", "model11a-laver-large-power"
+    ]
     assert not query_joint_consistency(["borel-conjecture", "ch"]).certified_with_lc
     assert "borel-conjecture" in detect_axioms_in_text("Assume Borel’s conjecture.")
     for text in (

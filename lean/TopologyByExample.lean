@@ -240,6 +240,7 @@ public import TopologyByExample.Forcing.Iteration.MixCondition
 public import TopologyByExample.Forcing.Iteration.MixFunction
 public import TopologyByExample.Forcing.Iteration.MixName
 public import TopologyByExample.Forcing.Iteration.MixPool
+public import TopologyByExample.Forcing.Iteration.PowerBounds
 public import TopologyByExample.Forcing.Iteration.Succ
 public import TopologyByExample.Forcing.Iteration.SuccBasic
 public import TopologyByExample.Forcing.Iteration.SuccFilter
@@ -280,6 +281,7 @@ public import TopologyByExample.Forcing.Laver.AgreementThinRealise
 public import TopologyByExample.Forcing.Laver.AgreementThinWidth
 public import TopologyByExample.Forcing.Laver.ExtractTable
 public import TopologyByExample.Forcing.Laver.LocalColors
+public import TopologyByExample.Forcing.Laver.Souslin
 public import TopologyByExample.Forcing.Laver.SparseAgreement
 public import TopologyByExample.Forcing.Laver.Stage
 public import TopologyByExample.Forcing.Laver.StageBasic
@@ -483,6 +485,7 @@ public import TopologyByExample.Forcing.Miller.RealName
 public import TopologyByExample.Forcing.Miller.Select
 public import TopologyByExample.Forcing.Miller.Sequence
 public import TopologyByExample.Forcing.Miller.Sites
+public import TopologyByExample.Forcing.Miller.Souslin
 public import TopologyByExample.Forcing.Miller.Spec
 public import TopologyByExample.Forcing.Miller.Stage
 public import TopologyByExample.Forcing.Miller.Stem
@@ -587,6 +590,10 @@ public import TopologyByExample.Forcing.TreeIteration.Schedule
 public import TopologyByExample.Forcing.TreeIteration.ScheduleChoice
 public import TopologyByExample.Forcing.TreeIteration.ScheduleFusion
 public import TopologyByExample.Forcing.TreeIteration.ScheduleHistory
+public import TopologyByExample.Forcing.TreeIteration.Souslin
+public import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
+public import TopologyByExample.Forcing.TreeIteration.SouslinPreserve
+public import TopologyByExample.Forcing.TreeIteration.SouslinStep
 public import TopologyByExample.Forcing.Soundness
 public import TopologyByExample.Operators.ChainExtension
 public import TopologyByExample.Operators.ChainExtensionCoherence

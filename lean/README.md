@@ -1996,6 +1996,13 @@ to integer sequences and to ordinal-length Rothberger games are in
 models, this gives every possible pattern of 𝔟 and 𝔡 at ℵ₁, both with 2^ℵ₁ = 𝔠
 and with 2^ℵ₁ > 𝔠.
 
+## Iterations with a large power of ℵ₁
+
+`Forcing/LargePower` starts from a model of CH with 2^ℵ₁ > ℵ₂ and a Souslin tree.
+`Models` iterates random, Sacks, Laver and Miller forcing over it, and obtains the usual
+cardinal invariants with 𝔠 = ℵ₂ < 2^ℵ₁. `Iteration/Continuum` proves 𝔠 ≤ ℵ₂ using only CH.
+Over GCH, `Iteration/PowerBounds` proves 2^ℵ₁ ≤ ℵ₂.
+
 ## Fusion in countable support iterations
 
 `Forcing/TreeIteration/Basic` gives a common interface for the Laver and
@@ -2010,6 +2017,11 @@ a finite set of coordinates while reducing the possible decisions and
 allows an arbitrary antichain of prefixes provided only countably
 many distinct continuations are needed. `Schedule` meets a sequence
 of requirements while eventually protecting every active coordinate.
+
+`Souslin` proves that these iterations keep Souslin trees, provided the iterand decides
+dense sets of pairs consisting of a condition and a node of the tree. `SouslinDistributive`
+chooses a node meeting countably many requirements. `Laver/Souslin` and `Miller/Souslin` check
+the condition on the iterand.
 
 ## Miller forcing
 
