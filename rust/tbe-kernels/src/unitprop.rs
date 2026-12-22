@@ -2645,8 +2645,7 @@ mod tests {
             vec![1, 2, 3], // triggers backward push to 11 -> 86 -> 91 & 92
             vec![-1, -2, -3],
         ];
-        // 20 profiles in `each` (>= 16 so partition activates; total_work = 4*20 < 256 unless >= 64)
-        // Make shared_list 16 entries so total_work = 16 * 20 = 320 >= 256.
+        // The partition needs 16 profiles and 256 pairs: 16 entries of `shared` and 21 profiles.
         let mut big_shared = Vec::new();
         for _ in 0..4 {
             big_shared.extend(shared_list.iter().cloned());
@@ -2664,6 +2663,10 @@ mod tests {
             }
             each.push(v);
         }
+        // Only a variable that some profile names is in S: this one names the whole chain.
+        each.push((11..=87).collect());
+        let in_s = p.compute_s_mask(&each, &big_shared, 90, &[], &[1, 2]);
+        assert!(p.split_internal_external(&in_s).is_some());
 
         let got = p
             .edge_bits_matrix_unique(&[], &big_shared, &each, 90, &[], &[1, 2])
@@ -2683,7 +2686,7 @@ mod tests {
         expected.sort();
         assert_eq!(got, expected);
 
-        // Also test edge_bits_multi_given_unique with 16 givens × 20 each (320 >= 256).
+        // Also test edge_bits_multi_given_unique with 16 givens.
         let givens: Vec<Vec<i32>> = big_shared.clone();
         let got_mg = p
             .edge_bits_multi_given_unique(&givens, &each, 90, &[], &[1, 2])
@@ -2700,5 +2703,121 @@ mod tests {
         }
         expected_mg.sort();
         assert_eq!(got_mg, expected_mg);
+    }
+
+    /// The matrix and the sweep over `givens`, on random clauses that are split, with results of
+    /// one word and of more, by one thread and by several, against one propagation for each pair.
+    #[test]
+    fn partitioned_sweeps_match_single_propagations() {
+        // The variables: the first argument, the second (S), then the result.
+        const FIRST: i32 = 12;
+        const SECOND: i32 = 60;
+        /// `v` and `v + CLASSES` are equivalent in S, so that these many values decide it.
+        const CLASSES: i32 = 6;
+        let mut state = 0x9E37_79B9_7F4A_7C15_u64;
+        let mut below = move |n: i32| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            ((state >> 33) % n as u64) as i32
+        };
+        let (mut forced_back, mut found) = (0, 0);
+        for round in 0..120 {
+            let n_targets = if round % 2 == 0 { 9 } else { 70 };
+            // a literal of a variable in lo + 1 ..= lo + n
+            let mut any = |lo: i32, n: i32| (lo + 1 + below(n)) * (1 - 2 * below(2));
+            let mut clauses: Vec<Vec<i32>> = Vec::new();
+            for v in FIRST + 1..=FIRST + SECOND - CLASSES {
+                clauses.push(vec![-v, v + CLASSES]);
+                clauses.push(vec![v, -v - CLASSES]);
+            }
+            for _ in 0..round % 3 {
+                clauses.push((0..3).map(|_| any(FIRST, SECOND)).collect());
+            }
+            let result = FIRST + SECOND;
+            for r in result + 1..=result + n_targets {
+                let (a, b) = (any(0, FIRST), any(FIRST, SECOND)); // r iff a = b
+                clauses.extend([
+                    vec![a, b, r],
+                    vec![-a, -b, r],
+                    vec![a, -b, -r],
+                    vec![-a, b, -r],
+                ]);
+            }
+            for _ in 0..round % 5 {
+                // from the first argument, or from the result too, back into S
+                clauses.push(vec![any(0, FIRST), any(FIRST, SECOND)]);
+                clauses.push(vec![
+                    any(0, FIRST),
+                    any(result, n_targets),
+                    any(FIRST, SECOND),
+                ]);
+            }
+            // Profiles that decide their argument, or leave out one value or two.
+            let mut profile = |lo: i32, n: i32, left_out: i32| -> Vec<i32> {
+                (lo + 1 + left_out..=lo + n)
+                    .map(|v| v * any(0, 1))
+                    .collect()
+            };
+            let outer: Vec<Vec<i32>> = (0..if round % 4 < 2 { 12 } else { 40 })
+                .map(|k| profile(0, FIRST, i32::from(k % 8 == 7)))
+                .collect();
+            let mut each: Vec<Vec<i32>> = (0..24).map(|k| profile(FIRST, CLASSES, k % 3)).collect();
+            each.push((FIRST + 1..=result).collect());
+            let given = if round % 3 == 0 {
+                vec![any(0, FIRST)]
+            } else {
+                Vec::new()
+            };
+            let ambient: Vec<i64> = if round % 6 == 5 {
+                vec![1, -2]
+            } else {
+                Vec::new()
+            };
+            let targets: Vec<i64> = (ambient.len() as i64 + 1..=i64::from(n_targets)).collect();
+            let offset = i64::from(result);
+
+            let mut p = UnitPropagator::new(&clauses).unwrap();
+            let in_s = p.compute_s_mask(&each, &outer, offset, &ambient, &targets);
+            let (_, mut external) = p.split_internal_external(&in_s).expect("they are split");
+            for (o, e) in outer.iter().zip(&each) {
+                let ok = external.assume_batch(o);
+                forced_back += usize::from(
+                    ok && external
+                        .assume_closed_s(&e.iter().map(|&l| code(l)).collect::<Vec<_>>(), &in_s)
+                        == AssumeSResult::TouchedS,
+                );
+                external.undo();
+            }
+            let mut expected = |matrix: bool| {
+                let mut all = Vec::new();
+                for o in &outer {
+                    for e in &each {
+                        let bits = if matrix {
+                            p.edge_bits(
+                                &given,
+                                &[&o[..], &e[..]].concat(),
+                                offset,
+                                &ambient,
+                                &targets,
+                            )
+                        } else {
+                            p.edge_bits(o, e, offset, &ambient, &targets)
+                        };
+                        all.extend(bits.unwrap());
+                    }
+                }
+                all.sort();
+                all.dedup();
+                all
+            };
+            let (matrix, sweep) = (expected(true), expected(false));
+            found += matrix.len() + sweep.len();
+            let got = p.edge_bits_matrix_unique(&given, &outer, &each, offset, &ambient, &targets);
+            assert_eq!(got, Ok(matrix), "matrix {round}");
+            let got = p.edge_bits_multi_given_unique(&outer, &each, offset, &ambient, &targets);
+            assert_eq!(got, Ok(sweep), "sweep {round}");
+        }
+        assert!(forced_back > 100 && found > 10_000, "{forced_back} {found}");
     }
 }

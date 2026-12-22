@@ -6,6 +6,7 @@ from __future__ import annotations
 import random
 
 import pytest
+from forked import exit_child
 from latex2mathml.converter import convert
 
 from topology_by_example import _query
@@ -396,12 +397,7 @@ def _fork_check_formulas(items: list[str], *, max_workers: int = 4, pool: _TexPo
                         assert parses(latex), latex
                 except BaseException as exc:
                     err = f"{type(exc).__name__}: {exc}"
-                try:
-                    if err:
-                        os.write(w_fd, err.encode("utf-8", errors="replace"))
-                finally:
-                    os.close(w_fd)
-                    os._exit(1 if err else 0)
+                exit_child(w_fd, err.encode("utf-8", errors="replace"), 1 if err else 0)
             os.close(w_fd)
             children.append((pid, r_fd))
         errors: list[str] = []

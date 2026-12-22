@@ -258,7 +258,7 @@ def _check_skipped_branches(content):
                 assert _row_values(branch) == b_vals, (sid, literal)
 
 
-def _check_native_kernels(content, digest, *, allow_fork=True):
+def _check_native_kernels(content, digest):
     from topology_by_example import sparse_studies
 
     if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
@@ -269,7 +269,7 @@ def _check_native_kernels(content, digest, *, allow_fork=True):
         mp.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
         mp.setattr(sparse_studies, "_NATIVE_JSON", None)
         n_workers = min(4, os.process_cpu_count() or 1)
-        if allow_fork and n_workers > 1 and len(studies) >= n_workers and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        if n_workers > 1 and len(studies) >= n_workers and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
             theory = sparse_studies.candidate_theory(content)
             children = []
             for k in range(n_workers):

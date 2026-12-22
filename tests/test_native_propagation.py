@@ -10,6 +10,7 @@ import random
 from pathlib import Path
 
 import pytest
+from forked import exit_child
 
 from topology_by_example import _query
 from topology_by_example import content as content_mod
@@ -177,15 +178,13 @@ def _fork_run(n_workers: int, work_fns: list) -> list[str]:
             if pid == 0:
                 gc.disable()
                 os.close(r_fd)
+                answer, status = "", 1
                 try:
-                    res = fn()
-                    os.write(w_fd, f"OK:{res}".encode("utf-8"))
-                    os.close(w_fd)
-                    os._exit(0)
+                    answer, status = f"OK:{fn()}", 0
                 except BaseException as exc:
-                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
-                    os.close(w_fd)
-                    os._exit(1)
+                    answer = f"ERR:{type(exc).__name__}: {exc}"
+                finally:
+                    exit_child(w_fd, answer.encode("utf-8", errors="replace"), status)
             os.close(w_fd)
             children.append((pid, r_fd))
         out: list[str] = []
