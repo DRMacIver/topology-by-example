@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 49 of the 101 occur, and Lean proves this for 48 of them.** The other one is CH with
+**At least 54 of the 101 occur, and Lean proves this for 53 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 Four more published models are placed only up to a short list of possibilities, and they add at least four
-further combinations. So **at least 53 occur, and 49 of them are identified**. What is left mostly
+further combinations. So **at least 58 occur, and 54 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -49,9 +49,9 @@ An entry names a model. A dash marks an assignment not settled here.
 
 | Cell | $\mathfrak s$ | $\mathfrak b$ | $\mathfrak d$ | cov | non | | power T | power S | plain T | plain S | $Q$ T | $Q$ S |
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
-| 1 | > | > | > | > | > | | 7b | – | tree | coherent tree | avoiding, Laver–Prikry | the same, trees |
+| 1 | > | > | > | > | > | | 7b | Mathias, Cohen/$R$ | tree | coherent tree | avoiding, Laver–Prikry | the same, trees |
 | 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
-| 2B | > | > | > | 1 | > | Borel | Mathias | – | Mathias | – | – | – |
+| 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | – | – |
 | 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | d | d | e | e | e | e |
 | 5 | 1 | > | > | > | > | | Hechler | – | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
@@ -60,7 +60,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 7 | 1 | 1 | > | > | > | | A1 | – | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | – | – |
-| 10 | 1 | 1 | > | 1 | 1 | | 13a | – | 13 | – | – | – |
+| 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | f | f | f | f |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | partition posets | – | b | – |
@@ -70,7 +70,7 @@ Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same
 restricted axiom described below, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters b, d, e and f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 49.
+counted among the 54.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -522,6 +522,18 @@ Take Cohen forcing for the other posets. A nonmeagre set of reals stays nonmeagr
 countable supports. This gives **cell 8, power S**, which is
 [proved in Lean](../../lean/TopologyByExample/Forcing/ProperModels/CohenModel.lean).
 
+Other posets give other cells, and by the collapse below each power row also gives the plain row.
+
+* Mathias reals at some stages and Cohen reals at others make all five cardinals larger than $\aleph_1$. This is **cell 1, power S**.
+* Mathias forcing alone gives **cell 2B, power S and plain S**. The Laver property holds between any two stages of the
+  iteration: it holds for Mathias forcing, holds trivially for $R$, and is preserved by countable supports. So $\operatorname{cov}(\mathcal M)=\aleph_1$, and
+  Borel's conjecture holds by the usual argument.
+* Miller forcing gives **cell 10, power S and plain S**. Here a nonmeagre set of size $\aleph_1$ is preserved, and the Laver property again gives
+  $\operatorname{cov}(\mathcal M)=\aleph_1$.
+
+These five are also
+[proved in Lean](../../lean/TopologyByExample/Forcing/Universe/RealisedSouslinFree.lean).
+
 ### Lowering the power of $\aleph_1$
 
 Suppose that $\mathfrak c=\aleph_2<2^{\aleph_1}$. Force with the partial functions of size at most $\aleph_1$ from $\omega_2$ to the power
@@ -532,8 +544,8 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 52 assignments not identified, 34 have Souslin's hypothesis and 18 a Souslin tree. By row, 17 are power,
-13 plain and 22 $Q$. Cell 2 is the only one with no model at all.
+Of the 47 assignments not identified, 29 have Souslin's hypothesis and 18 a Souslin tree. By row, 14 are power,
+11 plain and 22 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 

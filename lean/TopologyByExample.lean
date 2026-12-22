@@ -673,6 +673,9 @@ public import TopologyByExample.Forcing.ProperModels.Bounded
 public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.ProperModels.CohenModel
 public import TopologyByExample.Forcing.ProperModels.HechlerPoset
+public import TopologyByExample.Forcing.ProperModels.LaverPropertyModels
+public import TopologyByExample.Forcing.ProperModels.LimitStages
+public import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.Stem
@@ -881,6 +884,7 @@ public import TopologyByExample.Forcing.Universe.RealisedQSet
 public import TopologyByExample.Forcing.Universe.RealisedRandom
 public import TopologyByExample.Forcing.Universe.RealisedRandomMartin
 public import TopologyByExample.Forcing.Universe.RealisedSacks
+public import TopologyByExample.Forcing.Universe.RealisedSouslinFree
 public import TopologyByExample.Forcing.Universe.Rows
 public import TopologyByExample.Forcing.Universe.Splitting
 public import TopologyByExample.Operators.ChainExtension
