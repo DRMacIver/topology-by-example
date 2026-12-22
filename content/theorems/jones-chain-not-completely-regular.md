@@ -18,4 +18,4 @@ We apply the claim to $F(y)=(f([n,y]))_{n\in\mathbb Z}$, a continuous map to a c
 $$f([n,u])=f([n,v])=f([n+1,v])=f([n+1,u]).$$
 So $f([n,u])$ does not depend on $n$. The points $[n,u]$ converge to $+\infty$ as $n\to\infty$ and to $-\infty$ as $n\to-\infty$. Hence $f(+\infty)=f([0,u])=f(-\infty)$. $\blacksquare$
 
-In particular $J(Y,H,K)$ is not [completely regular](../properties/completely-regular.md), since the set $\{-\infty\}$ is closed. It is not [totally separated](../properties/totally-separated.md) either, because the characteristic function of an open and closed set is continuous.
+In particular $J(Y,H,K)$ is not [functionally Hausdorff](../properties/functionally-hausdorff.md). It is not [completely regular](../properties/completely-regular.md), since the set $\{-\infty\}$ is closed. It is not [totally separated](../properties/totally-separated.md) either, because the characteristic function of an open and closed set is continuous.

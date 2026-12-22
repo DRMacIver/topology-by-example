@@ -17,4 +17,4 @@ These sets are disjoint and closed in $L\times M$. The space is the [Jones chain
 
 ## Description
 
-The space is $T_1$ and [regular](regular.md), and [sequentially compact](sequentially-compact.md). It is [path connected](path-connected.md) and [locally path connected](locally-path-connected.md). It is [not completely regular](completely-regular.md), because every continuous real function takes the same value at the two ends. It is [not first countable](first-countable.md) and [not separable](separable.md).
+The space is $T_1$ and [regular](regular.md), and [sequentially compact](sequentially-compact.md). It is [path connected](path-connected.md) and [locally path connected](locally-path-connected.md). It is [not functionally Hausdorff](functionally-hausdorff.md) and [not completely regular](completely-regular.md), because every continuous real function takes the same value at the two ends. It is [not first countable](first-countable.md) and [not separable](separable.md).

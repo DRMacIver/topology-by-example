@@ -17,6 +17,6 @@ These sets are disjoint and closed in $Y$. The space is the [Jones chain](../../
 
 ## Description
 
-The space is $T_1$ and [regular](regular.md), [separable](separable.md) and [sequentially compact](sequentially-compact.md). It is [not completely regular](completely-regular.md), because every continuous real function takes the same value at the two ends. For the same reason it is [not totally separated](totally-separated.md), although it is [totally disconnected](totally-disconnected.md). It is [not first countable](first-countable.md).
+The space is $T_1$ and [regular](regular.md), [separable](separable.md) and [sequentially compact](sequentially-compact.md). It is [not functionally Hausdorff](functionally-hausdorff.md) and [not completely regular](completely-regular.md), because every continuous real function takes the same value at the two ends. For the same reason it is [not totally separated](totally-separated.md), although it is [totally disconnected](totally-disconnected.md). It is [not first countable](first-countable.md).
 
 The [upper half of the chain](../half-franklin-rajagopalan-chain/index.md) is totally separated and not completely regular.

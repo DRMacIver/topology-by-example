@@ -6,7 +6,9 @@ lean: TopologyByExample.surjective_stoneCechUnit
 ---
 ## Statement
 
-Let $X$ be a [pseudocompact](../properties/pseudocompact.md) [σ-compact](../properties/sigma-compact.md) space. Then the canonical map $e\colon X\to\beta X$ to the [Stone–Čech compactification](../glossary/stone-cech-compactification.md) of $X$ is surjective.
+For a space $X$ let $C(X,[0,1])$ be the set of continuous maps $X\to[0,1]$, let $e\colon X\to[0,1]^{C(X,[0,1])}$ be the map with $e(x)(f)=f(x)$, and let $\beta X$ be the closure of $e(X)$. The space $\beta X$ is compact and Hausdorff, and [every continuous map from $X$ to a compact Hausdorff space extends uniquely over $\beta X$](stone-cech-evaluation-extension.md). For [Tychonoff](../properties/tychonoff-space.md) $X$ it is the [Stone–Čech compactification](../glossary/stone-cech-compactification.md) of $X$.
+
+If $X$ is [pseudocompact](../properties/pseudocompact.md) and [σ-compact](../properties/sigma-compact.md), then the canonical map $e\colon X\to\beta X$ is surjective.
 
 ## Proof
 
@@ -16,4 +18,4 @@ So $x\mapsto1/f(e(x))$ is a continuous real function on $X$. It is bounded, beca
 
 ## Remarks
 
-If $X$ is also [functionally Hausdorff](../properties/functionally-hausdorff.md), then $e$ is injective: a continuous function $f\colon X\to[0,1]$ with $f(x)\ne f(y)$ extends to $\beta X$, so $e(x)\ne e(y)$. In this case $e$ is a continuous bijection from $X$ onto a compact Hausdorff space.
+If $X$ is also [functionally Hausdorff](../properties/functionally-hausdorff.md), then $e$ is injective: a continuous function $f\colon X\to[0,1]$ with $f(x)\ne f(y)$ [extends to $\beta X$](stone-cech-evaluation-extension.md), that is, $f=\tilde f\circ e$ with $\tilde f$ continuous, so $e(x)\ne e(y)$. In this case $e$ is a continuous bijection from $X$ onto a compact Hausdorff space.

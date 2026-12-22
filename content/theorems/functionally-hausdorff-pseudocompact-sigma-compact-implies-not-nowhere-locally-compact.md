@@ -1,5 +1,5 @@
 ---
-name: A functionally Hausdorff, pseudocompact, σ-compact space is not nowhere locally compact
+name: A nonempty functionally Hausdorff, pseudocompact, σ-compact space is not nowhere locally compact
 kind: implication
 hypotheses: [functionally-hausdorff, pseudocompact, sigma-compact]
 conclusion: ~nowhere-locally-compact

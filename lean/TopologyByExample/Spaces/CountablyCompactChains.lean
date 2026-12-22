@@ -186,6 +186,10 @@ theorem totallyDisconnectedSpace : TotallyDisconnectedSpace VaughanChain :=
 theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace VaughanChain :=
   DoubleJones.Data.not_completelyRegularSpace entangled
 
+/-- The Vaughan chain is not functionally Hausdorff. -/
+theorem not_functionallyHausdorffSpace : ¬ FunctionallyHausdorffSpace VaughanChain :=
+  DoubleJones.Data.not_functionallyHausdorffSpace entangled
+
 /-- The Vaughan chain is not totally separated. -/
 theorem not_totallySeparatedSpace : ¬ TotallySeparatedSpace VaughanChain :=
   DoubleJones.Data.not_totallySeparatedSpace entangled
@@ -254,6 +258,10 @@ theorem totallyDisconnectedSpace : TotallyDisconnectedSpace FranklinRajagopalanC
 function. -/
 theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace FranklinRajagopalanChain :=
   DoubleJones.Data.not_completelyRegularSpace entangled
+
+/-- The Franklin–Rajagopalan chain is not functionally Hausdorff. -/
+theorem not_functionallyHausdorffSpace : ¬ FunctionallyHausdorffSpace FranklinRajagopalanChain :=
+  DoubleJones.Data.not_functionallyHausdorffSpace entangled
 
 /-- The Franklin–Rajagopalan chain is not totally separated. -/
 theorem not_totallySeparatedSpace : ¬ TotallySeparatedSpace FranklinRajagopalanChain :=
@@ -340,6 +348,10 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace ConvexVaughanChain
 theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace ConvexVaughanChain :=
   DoubleJones.Data.not_completelyRegularSpace entangled
 
+/-- The convex Vaughan chain is not functionally Hausdorff. -/
+theorem not_functionallyHausdorffSpace : ¬ FunctionallyHausdorffSpace ConvexVaughanChain :=
+  DoubleJones.Data.not_functionallyHausdorffSpace entangled
+
 /-- The convex Vaughan chain is not separable. -/
 theorem not_separableSpace : ¬ SeparableSpace ConvexVaughanChain := by
   intro h
@@ -403,6 +415,10 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace CubeChain :=
 /-- The two ends of the cube chain are not separated by a continuous real function. -/
 theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace CubeChain :=
   DoubleJones.Data.not_completelyRegularSpace entangled
+
+/-- The cube chain is not functionally Hausdorff. -/
+theorem not_functionallyHausdorffSpace : ¬ FunctionallyHausdorffSpace CubeChain :=
+  DoubleJones.Data.not_functionallyHausdorffSpace entangled
 
 /-- The cube chain is not sequentially compact. -/
 theorem not_seqCompactSpace : ¬ SeqCompactSpace CubeChain := by
@@ -522,6 +538,10 @@ instance instCountablyCompactSpace : CountablyCompactSpace LongConeProduct :=
 /-- The two ends of the long cone chain are not separated by a continuous real function. -/
 theorem not_completelyRegularSpace : ¬ CompletelyRegularSpace LongConeChain :=
   DoubleJones.Data.not_completelyRegularSpace entangled
+
+/-- The long cone chain is not functionally Hausdorff. -/
+theorem not_functionallyHausdorffSpace : ¬ FunctionallyHausdorffSpace LongConeChain :=
+  DoubleJones.Data.not_functionallyHausdorffSpace entangled
 
 /-- The long cone chain is not first countable. -/
 theorem not_firstCountableTopology : ¬ FirstCountableTopology LongConeChain := fun _ ↦

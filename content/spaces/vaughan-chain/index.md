@@ -17,7 +17,7 @@ Let $V$ be [Vaughan's space](../vaughan-space/index.md), and let $H$ and $K$ be 
 
 ## Description
 
-The space is $T_1$ and [regular](regular.md), [first countable](first-countable.md) and [sequentially compact](sequentially-compact.md). It is [not completely regular](completely-regular.md), because [any open sets that contain $H$ and $K$ have closures that meet](results/closures-meet.md), and so every continuous real function takes the same value at the two ends.
+The space is $T_1$ and [regular](regular.md), [first countable](first-countable.md) and [sequentially compact](sequentially-compact.md). It is [not functionally Hausdorff](functionally-hausdorff.md) and [not completely regular](completely-regular.md), because [any open sets that contain $H$ and $K$ have closures that meet](results/closures-meet.md), and so every continuous real function takes the same value at the two ends.
 
 For the same reason it is [not totally separated](totally-separated.md), although it is [totally disconnected](totally-disconnected.md). It is [not separable](separable.md).
 

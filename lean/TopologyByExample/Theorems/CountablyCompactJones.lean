@@ -277,6 +277,13 @@ theorem not_totallySeparatedSpace [CountablyCompactSpace Y] (h : d.Entangled) :
   rw [(mem_iff_boolIndicator _ _).1 h1, (notMem_iff_boolIndicator _ _).1 h2] at this
   cases this
 
+/-- The double Jones space is not functionally Hausdorff, if the levels are countably compact and
+neighbourhoods of the two glued sets always have closures that meet. -/
+theorem not_functionallyHausdorffSpace [CountablyCompactSpace Y] (h : d.Entangled) :
+    ¬ FunctionallyHausdorffSpace (Space d) := fun ht ↦ by
+  obtain ⟨f, h0, h1⟩ := ht.exists_continuousMap Space.neg Space.pos (by simp)
+  exact zero_ne_one (h0.symm.trans ((apply_neg_eq_apply_pos h f.continuous).trans h1))
+
 /-- The half of the double Jones space is not completely regular either: the upper end cannot be
 separated from the copy of `H` on level `0`. -/
 theorem not_completelyRegularSpace_half [CountablyCompactSpace Y]
