@@ -1480,18 +1480,22 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     esc = _escape_token
     fallback_needed = False
     # Cache token -> HTML str (operators, keywords, unresolved identifiers) or
-    # (href, plain_escaped, linked_html) per (namespace, opens) on `resolve` so consecutive
-    # declarations in the same module/namespace dispatch ~92% of tokens in one dict.get().
+    # (href, plain_escaped, linked_html) per (namespace, opens) on `resolve` (bounded to 32
+    # scopes) so declarations across modules sharing scopes dispatch ~92% of tokens in one dict.get().
     scope_key = (namespace, opens)
-    cache_store = getattr(resolve, "_hl_scope_cache", None)
-    if cache_store is not None and cache_store[0] == scope_key:
-        ident_cache: dict[str, str | tuple[str, str, str]] = cache_store[1]
-    else:
-        ident_cache = dict(_FAST_STATIC_TOK_HTML)
+    cache_map = getattr(resolve, "_hl_scope_caches", None)
+    if cache_map is None:
+        cache_map = {}
         try:
-            resolve._hl_scope_cache = (scope_key, ident_cache)  # type: ignore[attr-defined]
+            resolve._hl_scope_caches = cache_map  # type: ignore[attr-defined]
         except AttributeError:
             pass
+    ident_cache: dict[str, str | tuple[str, str, str]] | None = cache_map.get(scope_key)
+    if ident_cache is None:
+        ident_cache = dict(_FAST_STATIC_TOK_HTML)
+        if len(cache_map) >= 32:
+            del cache_map[next(iter(cache_map))]
+        cache_map[scope_key] = ident_cache
     ident_cache_get = ident_cache.get
 
     def _repl(m: re.Match[str]) -> str:
