@@ -20,6 +20,7 @@
 - [pseudocircle, size, '=', '4', TopologyByExample.Cardinals.Sizes.pseudocircle]
 - [rigid-nine-point-order, size, '=', '9', TopologyByExample.RigidPoset.size]
 - [rigid-six-point-order, size, '=', '6', TopologyByExample.RigidSixPointOrder.size]
+- [shared-peak-two, size, '=', '5', TopologyByExample.Cardinals.Sizes.sharedPeakTwo]
 - [sierpinski-cube, size, '=', '8', TopologyByExample.Cardinals.Sizes.sierpinskiCube]
 - [sierpinski-square, size, '=', '4', TopologyByExample.Cardinals.Sizes.sierpinskiSquare]
 - [sign-triple-symmetry-quotient, size, '=', '2197', TopologyByExample.Cardinals.Unfloored.SignRanks.dihedral_size]
