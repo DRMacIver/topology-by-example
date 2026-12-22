@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov
 -/
 module
 
-public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.SparseTwin003
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.ConnectednessExtremes

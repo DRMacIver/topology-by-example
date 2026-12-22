@@ -13,4 +13,4 @@ Take two distinct endpoints $p_0, p_1$ joined by countably many open arcs indexe
 
 ## Description
 
-The hyperfilter theta space is [locally arc connected](locally-arc-connected.md), [has a countable dispersion set](has-countable-dispersion-set.md), and is [not sequential](sequential.md).
+The hyperfilter theta space is [locally injectively path connected](locally-injectively-path-connected.md), [has a countable dispersion set](has-countable-dispersion-set.md), and is [not sequential](sequential.md).

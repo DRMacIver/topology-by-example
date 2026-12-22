@@ -13,4 +13,4 @@ Let $X$ be the ordinal space $\omega_1 + 1$ with its top endpoint doubled. Take 
 
 ## Description
 
-The space is [arc connected](arc-connected.md), [locally arc connected](locally-arc-connected.md), and has [unique sequential limits](unique-sequential-limits.md), yet is [not coherent](coherent.md).
+The space is [injectively path connected](injectively-path-connected.md), [locally injectively path connected](locally-injectively-path-connected.md), and has [unique sequential limits](unique-sequential-limits.md), yet is [not coherent](coherent.md).

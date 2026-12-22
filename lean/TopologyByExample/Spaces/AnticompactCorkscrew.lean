@@ -7,7 +7,7 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Regular
 public import TopologyByExample.Spaces.OmegaOne
-public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.GridProperties
 
 /-!

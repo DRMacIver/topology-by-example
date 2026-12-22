@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import Mathlib.Topology.Compactness.LocallyFinite
-public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase

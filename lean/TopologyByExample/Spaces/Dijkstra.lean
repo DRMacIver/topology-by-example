@@ -9,8 +9,8 @@ public import Mathlib.Topology.Algebra.Order.Floor
 public import Mathlib.Topology.MetricSpace.Perfect
 public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.Baire.Lemmas
-public import TopologyByExample.Theorems.BernsteinRecursion
-public import TopologyByExample.Theorems.CompactBiconnectedObstructions
+public import TopologyByExample.Theorems.SparseTwin022
+public import TopologyByExample.Theorems.TinyBundle010
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.EngelkingIntegration
 public import TopologyByExample.Theorems.KCSquare

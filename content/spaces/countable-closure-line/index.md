@@ -3,7 +3,7 @@ name: "Real line with countable-closure deletions"
 construction: base
 lean:
   type: TopologyByExample.CountableClosureLine.RefinedLine
-  module: TopologyByExample.Spaces.CountableClosureLine
+  module: TopologyByExample.Spaces.SparseTwin016
 forms:
   subject: the real line with countable-closure deletions
 ---

@@ -13,4 +13,4 @@ Take two distinct endpoints $p_0, p_1$ joined by continuum many open arcs indexe
 
 ## Description
 
-The cocountable-filter theta space is [locally arc connected](locally-arc-connected.md), has [KC square](kc-square.md), and is [not Hausdorff](t2.md).
+The cocountable-filter theta space is [locally injectively path connected](locally-injectively-path-connected.md), has [KC square](kc-square.md), and is [not Hausdorff](t2.md).

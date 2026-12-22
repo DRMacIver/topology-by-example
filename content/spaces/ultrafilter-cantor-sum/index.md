@@ -3,7 +3,7 @@ name: "Ultrafilter-glued sum of ℕ and the Cantor space"
 construction: base
 lean:
   type: TopologyByExample.UltrafilterCantorSum.Space
-  module: TopologyByExample.Spaces.UltrafilterCantorSum
+  module: TopologyByExample.Spaces.SparseTwin004
 forms:
   subject: the ultrafilter-glued sum of $\mathbb{N}$ and the Cantor space
 ---

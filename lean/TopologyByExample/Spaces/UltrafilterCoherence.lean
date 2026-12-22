@@ -8,12 +8,12 @@ module
 public import TopologyByExample.Spaces.DoubleUltrafilter
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
-public import TopologyByExample.Theorems.CountableCoherentDirected
+public import TopologyByExample.Theorems.SparseTwin047
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
-public import TopologyByExample.Theorems.WeakConvergence
-public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Theorems.TinyBundle015
+public import TopologyByExample.Theorems.SparseTwin016
 
 /-!
 # A hyperconnected space with discrete convergent sequences

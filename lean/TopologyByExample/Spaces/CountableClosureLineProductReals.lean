@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Spaces.CountableClosureLine
+public import TopologyByExample.Spaces.SparseTwin016
 public import TopologyByExample.Theorems.CountableDispersionSet
 
 /-!

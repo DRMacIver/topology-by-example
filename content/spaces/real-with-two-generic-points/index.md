@@ -13,4 +13,4 @@ Adjoin two distinct points $g_0, g_1$ to the Euclidean real line $\mathbb{R}$, d
 
 ## Description
 
-The space is [arc connected](../../properties/arc-connected.md), [locally arc connected](locally-arc-connected.md), [not T₀](t0.md), and [has a countable dispersion set](has-countable-dispersion-set.md).
+The space is [injectively path connected](../../properties/injectively-path-connected.md), [locally injectively path connected](locally-injectively-path-connected.md), [not T₀](t0.md), and [has a countable dispersion set](has-countable-dispersion-set.md).

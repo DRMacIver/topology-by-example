@@ -6,7 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Spaces.ColumnRefinement
-public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.SubmetrizableRadial

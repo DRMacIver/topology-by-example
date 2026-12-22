@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.UniformSpace.Uniformizable
-public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.SparseTwin015
 public import TopologyByExample.Theorems.DomainTheoryCore
 public import TopologyByExample.Theorems.PolishSpacesCore
 public import TopologyByExample.Theorems.SeparationVariants

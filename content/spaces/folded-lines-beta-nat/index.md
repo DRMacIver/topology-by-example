@@ -13,4 +13,4 @@ Take the product $\mathbb{R} \times \beta\mathbb{N}$ and form the quotient ident
 
 ## Description
 
-The space is [T₁](t1.md), [arc connected](arc-connected.md), and [has a countable dispersion set](has-countable-dispersion-set.md), yet does [not have countable tightness](countable-tightness.md).
+The space is [T₁](t1.md), [injectively path connected](injectively-path-connected.md), and [has a countable dispersion set](has-countable-dispersion-set.md), yet does [not have countable tightness](countable-tightness.md).

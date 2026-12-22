@@ -6,7 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Spaces.DiscreteSupportExtension
-public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.CompactHausdorffCore
 public import TopologyByExample.Theorems.CountableChainCondition
 

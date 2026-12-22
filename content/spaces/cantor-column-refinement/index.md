@@ -9,7 +9,9 @@ forms:
 ---
 ## Definition
 
-Refine the topology of the Cantor set $C = \{0, 1\}^{\mathbb{N}}$ by the column-refinement frame, producing a finer topology on $C$ in which every compact subset is finite while continuous real-valued functions remain bounded.
+Let $C = \{0, 1\}^{\mathbb{N}}$ be the Cantor set. Choose a countable dense set $R \subseteq C$, a continuous injection $d \colon C \to C$ and an injection $e \colon \mathbb{N} \times C \times C \to C$ whose range misses both $R$ and the range of $d$, such that for every nonempty open $U \subseteq C$ and every $N$ there is $j \ge N$ with $e(j, b, t) \in U$ for all $b, t \in C$. For $b \in C$ the *column* at $b$ is $\{e(j, b, t) : j \in \mathbb{N},\ t \in C\}$; distinct columns are disjoint.
+
+Call $E \subseteq C$ *small* if $d^{-1}(E)$ is countable and there is $N$ such that $\{t : e(j, b, t) \in E\}$ is countable for all $j \ge N$ and all $b \in C$. In the refined topology a set $V \subseteq C$ is open if for every $x \in V$ there are an open set $U \ni x$ of the Cantor set and a small set $E$ with $x \notin E$ such that $V$ contains $U \setminus E$ if $x$ lies in no column, and contains the points of $U \setminus E$ in the column of $x$ otherwise.
 
 ## Description
 

@@ -1,8 +1,0 @@
----
-value: true
-status: lean
-lean: instance
----
-## Proof
-
-Every open star neighbourhood of an endpoint is arc connected, and every interior point of an arc has a local base of open intervals. $\blacksquare$

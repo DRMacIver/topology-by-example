@@ -735,7 +735,6 @@ public import TopologyByExample.Spaces.EvenTails
 public import TopologyByExample.Spaces.FoldedLines
 public import TopologyByExample.Spaces.LongDispersionCone
 public import TopologyByExample.Spaces.ManyOrigins
-public import TopologyByExample.Spaces.NonemptyFinsetReal
 public import TopologyByExample.Spaces.OddThreeSphere
 public import TopologyByExample.Spaces.DescendingTree
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
@@ -748,14 +747,14 @@ public import TopologyByExample.Spaces.QPlusNatChain
 public import TopologyByExample.Spaces.RationalRealScattered
 public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.RigidPoset
-public import TopologyByExample.Theorems.ArcConnectedDispersionSeparable
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactCountablyCompact
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactPseudocompact
+public import TopologyByExample.Theorems.BiconnectedNonT0Hyperconnected
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactRefinements
 public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
-public import TopologyByExample.Theorems.CountableUniqueSequentialCoherent
+public import TopologyByExample.Theorems.ExtremallyDisconnectedSeqCompactChain
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
@@ -772,6 +771,7 @@ public import TopologyByExample.Spaces.PointedThreeSphere
 public import TopologyByExample.Spaces.SierpinskiDensity
 public import TopologyByExample.Spaces.SierpinskiPowerGeneric
 public import TopologyByExample.Spaces.RealUpperFaces
+public import TopologyByExample.Spaces.RealUpperFacesHyperconnected
 public import TopologyByExample.Spaces.OddSupportBingH
 public import TopologyByExample.Spaces.CocountableHedgehog
 public import TopologyByExample.Spaces.MADRationalCylinder
@@ -4304,7 +4304,6 @@ public import TopologyByExample.Theorems.WedgeGames
 public import TopologyByExample.Theorems.WedgeGroups
 public import TopologyByExample.Theorems.WedgeHomology
 public import TopologyByExample.Theorems.WedgeRetracts
-public import TopologyByExample.Theorems.WeightDispersionCardinality
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellBasedPaths

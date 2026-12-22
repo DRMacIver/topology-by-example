@@ -9,7 +9,9 @@ forms:
 ---
 ## Definition
 
-Construct Dijkstra's metrizable dispersion-point space inside a cone of iterated triangular-wave orbits indexed by Baire space $\mathbb{N}^{\mathbb{N}}$ with identified origins, and refine its topology by allowing subsets supported on countably many height levels to be deleted from any neighbourhood.
+Let $w \colon \mathbb{R} \to [0, 1]$ be given by $w(0) = 1$ and $w(t) = |2\{1/t\} - 1|$ for $t \ne 0$, where $\{\cdot\}$ is the fractional part. Let $K$ be the set of pairs $(p, t) \in \mathbb{N}^{\mathbb{N}} \times \mathbb{R}$ with all pairs $(p, 0)$ identified to a single point, the *apex*. Give $K$ the coarsest topology for which the functions $(p, t) \mapsto w^n(t)$ for $n \ge 0$, and the functions sending $(p, t)$ to $t$ if $p_i = m$ and to $0$ otherwise, for $i, m \in \mathbb{N}$, are continuous. Then $K$ is separable and metrizable. The *height* of $(p, t)$ is $t$, and its *label* is $p$, the apex being given the label $0$.
+
+By a diagonal construction there is a dense set $S \subseteq K$ containing the apex, with only countably many points of each label, that meets every closed subset of $K$ on which $\mathfrak{c}$ many labels occur. Refine the subspace topology of $S$ as follows: a set $A \subseteq S$ is open if for every $x \in A$ there are an open set $V \ni x$ of the subspace $S$ and a countable set $E \subseteq \mathbb{R}$ such that every point of $V$ whose height is not in $E$ belongs to $A$.
 
 ## Description
 

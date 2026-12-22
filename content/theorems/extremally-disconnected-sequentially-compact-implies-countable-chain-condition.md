@@ -4,8 +4,8 @@ kind: implication
 hypotheses: [extremally-disconnected, sequentially-compact]
 conclusion: countable-chain-condition
 status: lean
-lean: TopologyByExample.ExtremallyDisconnectedChainCondition.countable_of_pairwiseDisjoint
-lean_proof: "fun S hS hd ↦ TopologyByExample.ExtremallyDisconnectedChainCondition.countable_of_pairwiseDisjoint S hS hd"
+lean: TopologyByExample.ExtremallyDisconnectedChainCondition.countable_of_pairwiseDisjoint_isOpen
+lean_proof: "fun S hS hd ↦ TopologyByExample.ExtremallyDisconnectedChainCondition.countable_of_pairwiseDisjoint_isOpen S hS hd"
 ---
 ## Statement
 

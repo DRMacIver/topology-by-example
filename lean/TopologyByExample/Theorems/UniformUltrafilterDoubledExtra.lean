@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
-public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Theorems.SparseTwin016
 public import Mathlib.Topology.Baire.CompleteMetrizable
 
 /-!
