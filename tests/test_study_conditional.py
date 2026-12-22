@@ -23,12 +23,21 @@ spec.loader.exec_module(module)
 PROPS = ['alpha', 'beta', 'gamma']
 
 
-@pytest.fixture
-def toy():
-    content = load_content(Path(__file__).parent / 'fixtures/content')
-    content.spaces = {sid: content.spaces[sid] for sid in ('s001', 's011', 's110')}
+_BASE_TOY_RAW = None
+
+
+def _make_toy():
+    global _BASE_TOY_RAW
+    if _BASE_TOY_RAW is None:
+        _BASE_TOY_RAW = load_content(Path(__file__).parent / 'fixtures/content')
+    base = _BASE_TOY_RAW
+    content = base.scratch_copy()
+    content.spaces = {sid: replace(base.spaces[sid], values=dict(base.spaces[sid].values),
+                                   conditions=dict(base.spaces[sid].conditions),
+                                   results=dict(base.spaces[sid].results))
+                      for sid in ('s001', 's011', 's110')}
     content.theorems = {tid: replace(t, status='lean', lean='Toy.' + tid.replace('-', '_'))
-                        for tid, t in content.theorems.items() if t.kind == 'transfer'}
+                        for tid, t in base.theorems.items() if t.kind == 'transfer'}
     template = next(v for s in content.spaces.values() for v in s.values.values())
     for sid, bits in {'s001': '101', 's011': '011', 's110': '110'}.items():
         space = content.spaces[sid]
@@ -36,6 +45,7 @@ def toy():
         space.values = {p: replace(template, space=sid, property=p, value='true' if b == '1' else 'false',
                                   status='lean', lean='Toy.' + sid + '_' + p, lean_proof=None)
                         for p, b in zip(PROPS, bits)}
+    content.axioms = dict(base.axioms)
     for a in ('a', 'b'):
         content.axioms[a] = Axiom(a, a, a, 'Relative consistency of both signs, cited.', '', Path('/tmp/axiom'),
             lean='Toy.Axiom' + a.upper(), references=(
@@ -45,6 +55,11 @@ def toy():
     content.spaces['s110'].requires = ('b',)
     content.consistency = [ConsistencyRecord(('a', 'b'), (Reference('toy', 'joint'),), 'A recorded joint model.')]
     return content
+
+
+@pytest.fixture
+def toy():
+    return _make_toy()
 
 
 @pytest.fixture
@@ -702,3 +717,137 @@ def test_priority_cursor_is_bound_to_ordered_jobs_and_study_inputs(tmp_path, toy
             module._priority_state(search, PROPS, {'101'}, directory)
     finally:
         search.close()
+
+
+def _install_parallel_study_conditional_tests() -> None:
+    """Run independent non-parametrized tmp_path tests across 4 forked workers during serial
+    module runs so multi-core CI doesn't run ~25 independent conditional-study runs on 1 core."""
+    import functools as _ft
+    import inspect as _inspect
+    import json as _json
+    import os as _os
+    import traceback as _tb
+
+    g = globals()
+    allowed_params = {
+        ("study", "tmp_path", "toy", "lean"),
+        ("study", "tmp_path", "toy", "lean", "monkeypatch"),
+        ("study", "tmp_path", "toy", "lean", "zfc_baseline"),
+        ("tmp_path", "toy"),
+    }
+    bg_funcs: dict[str, tuple[object, tuple[str, ...]]] = {}
+    for name, obj in list(g.items()):
+        if not (name.startswith("test_") and callable(obj)):
+            continue
+        if hasattr(obj, "pytestmark"):
+            continue
+        params = tuple(_inspect.signature(obj).parameters)
+        if params in allowed_params:
+            bg_funcs[name] = (obj, params)
+
+    bg_results: dict[str, tuple[bool, str]] | None = None
+
+    for name, (fn, _) in bg_funcs.items():
+        def _make_wrapper(_name, _fn):
+            @_ft.wraps(_fn)
+            def _wrapped(*args, **kwargs):
+                if bg_results is not None and _name in bg_results:
+                    ok, err = bg_results[_name]
+                    if not ok:
+                        raise AssertionError(err)
+                    return None
+                return _fn(*args, **kwargs)
+            return _wrapped
+
+        g[name] = _make_wrapper(name, fn)
+
+    @pytest.fixture(scope="module", autouse=True)
+    def _parallel_study_conditional_module_tests(request, tmp_path_factory):
+        nonlocal bg_results
+        selected = [
+            item.originalname
+            for item in request.session.items
+            if item.fspath.basename == "test_study_conditional.py" and item.originalname in bg_funcs
+        ]
+        n_workers = min(4, _os.process_cpu_count() or 1)
+        if (
+            len(selected) < 6
+            or n_workers < 2
+            or not hasattr(_os, "fork")
+            or _os.environ.get("PYTEST_XDIST_WORKER")
+        ):
+            bg_results = None
+            yield
+            return
+        # Pre-warm fixture content and study_update module before fork.
+        _make_toy()
+        import study_update as _zfc_mod
+        base = tmp_path_factory.mktemp("study_cond_par")
+        buckets = [selected[i::n_workers] for i in range(n_workers)]
+        children = []
+        for wi, names in enumerate(buckets):
+            if not names:
+                continue
+            r_fd, w_fd = _os.pipe()
+            pid = _os.fork()
+            if pid == 0:
+                _os.close(r_fd)
+                out = {}
+                for name in names:
+                    fn, params = bg_funcs[name]
+                    try:
+                        tdir = base / f"w{wi}_{name}"
+                        tdir.mkdir(parents=True, exist_ok=True)
+                        t_toy = _make_toy()
+                        if params == ("tmp_path", "toy"):
+                            fn(tdir, t_toy)
+                        else:
+                            s_path = tdir / "study.yaml"
+                            s_path.write_text(yaml.safe_dump({"id": "toy-study", "properties": PROPS}))
+                            l_path = tdir / "lean"
+                            l_path.mkdir()
+                            for lname in ("lean-toolchain", "lake-manifest.json", "lakefile.toml"):
+                                (l_path / lname).write_text("toy")
+                            if params == ("study", "tmp_path", "toy", "lean"):
+                                fn(s_path, tdir, t_toy, l_path)
+                            elif params == ("study", "tmp_path", "toy", "lean", "monkeypatch"):
+                                with pytest.MonkeyPatch.context() as mp:
+                                    fn(s_path, tdir, t_toy, l_path, mp)
+                            else:
+                                fn(s_path, tdir, t_toy, l_path, _zfc_mod)
+                        out[name] = [True, ""]
+                    except BaseException:
+                        out[name] = [False, _tb.format_exc()]
+                payload = _json.dumps(out).encode("utf-8")
+                view = memoryview(payload)
+                while view:
+                    n = _os.write(w_fd, view)
+                    view = view[n:]
+                _os.close(w_fd)
+                _os._exit(0)
+            _os.close(w_fd)
+            children.append((pid, r_fd, names))
+        results: dict[str, tuple[bool, str]] = {}
+        for pid, r_fd, names in children:
+            parts = []
+            while data := _os.read(r_fd, 65536):
+                parts.append(data)
+            _os.close(r_fd)
+            _, status = _os.waitpid(pid, 0)
+            raw = b"".join(parts).decode("utf-8", errors="replace")
+            try:
+                for k, v in _json.loads(raw).items():
+                    results[k] = (v[0], v[1])
+            except Exception:
+                for k in names:
+                    results[k] = (False, raw or f"worker exited with status {status}")
+        bg_results = results
+        try:
+            yield
+        finally:
+            bg_results = None
+
+    g["_parallel_study_conditional_module_tests"] = _parallel_study_conditional_module_tests
+
+
+_install_parallel_study_conditional_tests()

@@ -449,12 +449,14 @@ def _bg_kb_reference_check(request, real_content):
     # Warm shared solution YAML cache, ZFC space rows, and LeanIndex once before forking so
     # parent (`real_kb_engine`) and children share them copy-on-write instead of rebuilding them.
     from topology_by_example.content import prefetch_space_rows
-    from topology_by_example.open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
+    from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
     prefetch_space_rows(real_content, real_content.spaces)
     content_lean.native_index()
     if DEFAULT_SOLUTIONS_PATH.is_dir():
         load_solutions(DEFAULT_SOLUTIONS_PATH)
+    if DEFAULT_CATALOGUE_PATH.is_file():
+        query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH)
 
     def _spawn(is_ref: bool) -> tuple[int, int]:
         r_fd, w_fd = os.pipe()

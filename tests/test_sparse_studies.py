@@ -691,3 +691,120 @@ def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
 def test_invalid_solution_operand(text):
     with pytest.raises(ValueError, match="invalid solution recipe"):
         sparse.solution_ids(text)
+
+
+def _install_parallel_sparse_study_tests() -> None:
+    """Run independent non-parametrized (tmp_path, monkeypatch) tests across 4 forked workers
+    during serial module runs."""
+    import functools as _ft
+    import inspect as _inspect
+    import json as _json
+    import os as _os
+    import traceback as _tb
+
+    g = globals()
+    bg_funcs: dict[str, object] = {}
+    for name, obj in list(g.items()):
+        if not (name.startswith("test_") and callable(obj)):
+            continue
+        if hasattr(obj, "pytestmark"):
+            continue
+        if tuple(_inspect.signature(obj).parameters) == ("tmp_path", "monkeypatch"):
+            bg_funcs[name] = obj
+
+    bg_results: dict[str, tuple[bool, str]] | None = None
+
+    for name, fn in bg_funcs.items():
+        def _make_wrapper(_name, _fn):
+            @_ft.wraps(_fn)
+            def _wrapped(*args, **kwargs):
+                if bg_results is not None and _name in bg_results:
+                    ok, err = bg_results[_name]
+                    if not ok:
+                        raise AssertionError(err)
+                    return None
+                return _fn(*args, **kwargs)
+            return _wrapped
+
+        g[name] = _make_wrapper(name, fn)
+
+    @pytest.fixture(scope="module", autouse=True)
+    def _parallel_sparse_study_module_tests(request, tmp_path_factory):
+        nonlocal bg_results
+        selected = [
+            item.originalname
+            for item in request.session.items
+            if item.fspath.basename == "test_sparse_studies.py" and item.originalname in bg_funcs
+        ]
+        n_workers = min(4, _os.process_cpu_count() or 1)
+        if (
+            len(selected) < 6
+            or n_workers < 2
+            or not hasattr(_os, "fork")
+            or _os.environ.get("PYTEST_XDIST_WORKER")
+        ):
+            bg_results = None
+            yield
+            return
+        # Pre-warm all commonly used read-only fixture templates before fork.
+        for key in (
+            (False, False, None),
+            (True, False, None),
+            (False, True, None),
+            (False, True, True),
+            (False, False, True),
+        ):
+            _cached_fixture_dir(*key)
+        base = tmp_path_factory.mktemp("sparse_studies_par")
+        buckets = [selected[i::n_workers] for i in range(n_workers)]
+        children = []
+        for wi, names in enumerate(buckets):
+            if not names:
+                continue
+            r_fd, w_fd = _os.pipe()
+            pid = _os.fork()
+            if pid == 0:
+                _os.close(r_fd)
+                out = {}
+                for name in names:
+                    try:
+                        tdir = base / f"w{wi}_{name}"
+                        tdir.mkdir(parents=True, exist_ok=True)
+                        with pytest.MonkeyPatch.context() as mp:
+                            bg_funcs[name](tdir, mp)
+                        out[name] = [True, ""]
+                    except BaseException:
+                        out[name] = [False, _tb.format_exc()]
+                payload = _json.dumps(out).encode("utf-8")
+                view = memoryview(payload)
+                while view:
+                    n = _os.write(w_fd, view)
+                    view = view[n:]
+                _os.close(w_fd)
+                _os._exit(0)
+            _os.close(w_fd)
+            children.append((pid, r_fd, names))
+        results: dict[str, tuple[bool, str]] = {}
+        for pid, r_fd, names in children:
+            parts = []
+            while data := _os.read(r_fd, 65536):
+                parts.append(data)
+            _os.close(r_fd)
+            _, status = _os.waitpid(pid, 0)
+            raw = b"".join(parts).decode("utf-8", errors="replace")
+            try:
+                for k, v in _json.loads(raw).items():
+                    results[k] = (v[0], v[1])
+            except Exception:
+                for k in names:
+                    results[k] = (False, raw or f"worker exited with status {status}")
+        bg_results = results
+        try:
+            yield
+        finally:
+            bg_results = None
+
+    g["_parallel_sparse_study_module_tests"] = _parallel_sparse_study_module_tests
+
+
+_install_parallel_sparse_study_tests()

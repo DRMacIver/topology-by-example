@@ -8752,6 +8752,7 @@ class Site:
                 self.c,
                 lean_only=not self.drafts,
                 include_open_problems=self.catalogue is not None,
+                lean_dir=self.lean_dir,
             ),
             encoding="utf-8",
         )
