@@ -652,6 +652,12 @@ public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
+public import TopologyByExample.Spaces.DescendingTree
+public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
+public import TopologyByExample.Spaces.FiniteSubsetOrder.Upper
+public import TopologyByExample.Spaces.RigidPoset
+public import TopologyByExample.Theorems.ClosedExtensionStabilizers
+public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.ParticularFour
 public import TopologyByExample.Spaces.CocompactOrdinal

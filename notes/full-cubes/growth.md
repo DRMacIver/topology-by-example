@@ -2839,6 +2839,82 @@ twenty extensions remain open, so the best cube still has dimension 34.
 uv run pytest -n 0 tests/test_full_cubes.py -k chain_stars
 ```
 
+### Finite-set orders and trees
+
+Four further spaces and their sums and products address missing quadruples
+with finitely many homeomorphism orbits, or with the failure of the weak
+Lindelöf property. All four are ordered sets with the topology of the upper
+sets.
+
+* The four-level order used for the [large spaces with four
+  orbits](finite-subset-orders.md) can be given its upper sets as the topology.
+  This works over
+  [$\omega_1$](../../content/spaces/finite-subset-upper-sets/index.md) and over
+  a [larger ordinal](../../content/spaces/large-finite-subset-upper-sets/index.md).
+  The fundamental group is
+  [not finitely generated](../../content/spaces/finite-subset-upper-sets/finitely-generated-fundamental-group.md),
+  and the space is not weakly Lindelöf, coherent, countably metacompact or
+  finite-dimensional.
+* The finite subsets of an ordinal form a tree in which the parent of a set is
+  found by removing its least element. Make vertices minimal points, put an
+  edge above its two ends, and put one private point above each nonempty set.
+  This works over
+  [$\omega_1$](../../content/spaces/omega-one-finite-set-tree/index.md) and over a
+  [larger ordinal](../../content/spaces/large-finite-set-tree/index.md). The space is
+  [rigid](../../content/spaces/omega-one-finite-set-tree/rigid.md) by an
+  induction on least elements,
+  [contractible](../../content/spaces/omega-one-finite-set-tree/contractible.md),
+  semiregular, quasi-sober, metacompact and at most one-dimensional, but not
+  weakly Lindelöf.
+
+A sum with a space of the kind already in the catalogue keeps the
+homeomorphism group torsion and transfers its failing local or global
+properties. The recipes were chosen greedily from all sums and products of
+one of the four spaces with one of the 559 unconditional spaces having a
+torsion homeomorphism group. A second pass over the sums and products of
+two of those 559 spaces added ten more recipes.
+
+The replay from the empty cube with these recipes keeps all 768 triples full and
+validates **8,336 of 9,444** quadruples, up from 8,036. The number of missing
+assignments falls from 2,127 to 1,627. No larger cube is found.
+
+```sh
+uv run pytest -n 0 tests/test_full_cubes.py -k finite_set_orders
+```
+
+### Patterns on the forced properties
+
+The calculation behind the upper bound of 42 leaves 21 properties that every cube of
+that size must contain. Some assignments to three of these had no example. The next
+spaces supply seventeen of them that ask for a point fixed only by the
+identity or for an abelian homeomorphism group, and three more.
+
+* The [nine-point order](../../content/spaces/rigid-nine-point-order/index.md) $F$ is
+  connected and rigid and has Euler characteristic $-1$. For a connected rationally
+  acyclic $X$ the sum $X\sqcup F$ has Euler characteristic zero, and its homeomorphism group is
+  that of $X$ since $X$ and $F$ are not homeomorphic. Four choices of $X$ give eleven
+  assignments: the real-layered space, the sharp layered space, and the open and the closed
+  extensions of the rigid tree layer.
+* The [plane with blocks](../../content/spaces/paired-plane/index.md) is rigid and not
+  cozero complemented, and it is
+  [nowhere locally compact](../../content/spaces/paired-plane/nowhere-locally-compact.md).
+  This gives five assignments.
+* A [closed extension](../../content/theorems/closed-extension-nontrivial-point-stabilizers.md)
+  keeps point stabilizers, and it has a cut point if the original space is disconnected.
+  Applied to the sum of a point with the
+  [affine order](../../content/spaces/affine-order/index.md) or with the
+  [right order on the integers](../../content/spaces/right-order-integers/index.md), it gives two.
+* The only homeomorphisms of the finite-subset orders are translations, so no
+  homeomorphism but the identity fixes a point. This gives two.
+
+For the examples formed from sums, trivial point stabilizers also need a rule for the
+stabilizers of a sum with a rigid space. The search does not have this rule here, so the test below
+checks only the other signs of those rows.
+
+```sh
+uv run pytest -n 0 tests/test_full_cubes.py -k core_patterns
+```
+
 ### Products with a rigid Higman order
 
 Let $F$ be the [84-point order](../../content/spaces/acyclic-higman-order/index.md)

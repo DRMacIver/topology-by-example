@@ -165,6 +165,47 @@ ADDITIONAL += tuple(f"chain-extension({x})" for x in (
 ADDITIONAL += ("omega-one-chain-star", "large-chain-star",
                "sum(omega-one-chain-star,two-pole-three-point-discrete)",
                "sum(large-chain-star,two-pole-three-point-discrete)")
+# Four-level orders of finite sets with four orbits, and rigid trees of finite sets, with the
+# sums and products that keep the homeomorphism group torsion.
+ADDITIONAL += (
+    "finite-subset-upper-sets",
+    "large-finite-subset-upper-sets",
+    "omega-one-finite-set-tree",
+    "large-finite-set-tree",
+    "product(large-finite-subset-upper-sets,pointed-higman-order)",
+    "sum(finite-subset-upper-sets,incidence-abelian-torsion-plus-van-mill-boolean-group)",
+    "sum(large-finite-set-tree,discrete-three)",
+    "sum(finite-subset-upper-sets,incidence-fan)",
+    "sum(finite-subset-upper-sets,rigid-tree-layer)",
+    "sum(omega-one-finite-set-tree,rigid-countable-bouquet)",
+    "product(finite-subset-upper-sets,indiscrete-four)",
+    "sum(omega-one-finite-set-tree,opposite-ordinal-product)",
+    "sum(finite-subset-upper-sets,antipodal-sign-triples)",
+    "sum(omega-one-finite-set-tree,two-pole-three-point-discrete)",
+    "sum(finite-subset-upper-sets,finite-subset-order)",
+    "sum(large-finite-subset-upper-sets,periodic-incidence-sum)",
+    "sum(omega-one-finite-set-tree,antipodal-sign-triples)",
+    "sum(omega-one-finite-set-tree,asymmetric-suspension-of-hg-sum-53b027cfc4)",
+    "sum(omega-one-finite-set-tree,cofinite-point-rigid-square)",
+    "sum(omega-one-finite-set-tree,nested-interval)",
+    "sum(finite-subset-upper-sets,asymmetric-suspension-of-t2-torsion-non-compact-open-space)",
+    "sum(finite-subset-upper-sets,opposite-ordinal-product)",
+    "sum(omega-one-finite-set-tree,open-extension-rigid-tree-layer)",
+    "product(omega-one-finite-set-tree,discrete-three)",
+)
+# Sums and products of earlier spaces which fill further assignments of four properties.
+ADDITIONAL += (
+    "sum(antipodal-sign-triples,large-rigid-tree-2-to-2-to-c)",
+    "sum(antipodal-sign-triples,large-rigid-tree-2-to-c)",
+    "sum(asymmetric-suspension-of-hg-sum-53b027cfc4,boolean-incidence-sum)",
+    "sum(asymmetric-suspension-of-hg-sum-53b027cfc4,large-rigid-tree-2-to-2-to-c)",
+    "sum(closed-extension-of-two-copies-of-van-mill-boolean-group,two-pole-three-point-discrete)",
+    "sum(closed-extension-rigid-tree-layer,two-pole-three-point-discrete)",
+    "sum(five-point-diamond-with-leaf-times-indiscrete-pair,two-pole-three-point-discrete)",
+    "sum(large-rigid-tree-2-to-2-to-c,paired-plane)",
+    "sum(paired-plane,rigid-cardinal-tree)",
+    "product(projective-plane-face-order,pseudocircle-times-indiscrete-pair)",
+)
 # The 84-point Higman order is rigid and not an H-space. Its product with a T1
 # space keeps the homeomorphism group of the second factor.
 ADDITIONAL += tuple(f"product(acyclic-higman-order,{x})" for x in (
