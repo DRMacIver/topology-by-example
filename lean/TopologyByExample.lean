@@ -948,6 +948,9 @@ public import TopologyByExample.Spaces.AxisChain
 public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BabelCubeHomotopyGroups
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BaloghCondensations
+public import TopologyByExample.Spaces.Bouquets
+public import TopologyByExample.Spaces.ConnectedNoSequences
 public import TopologyByExample.Spaces.BaloghLayers
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BaseLevels
@@ -3158,6 +3161,7 @@ public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.ComponentCozero
 public import TopologyByExample.Theorems.ComponentHomology
 public import TopologyByExample.Theorems.ConnectedCoreCompact
+public import TopologyByExample.Theorems.CondensationLaws
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Consolidated.AffineRotations
