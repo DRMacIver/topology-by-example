@@ -304,8 +304,8 @@ In [`varied`](varied.py) reserve a set of sites for fibres of size
 $\kappa$, keep the marked singletons and give the rest doubletons.
 Over a [rigid frame](../../content/theorems/rigid-frame-three-sizes.md)
 reserve a second isolated point. For the moving examples extend the
-order by upper leaves over the nonmaximal points, with the old
-marking and the new leaves reserved. The original motion extends.
+order by upper leaves over the nonmaximal points, keeping the old
+marks and reserving the new leaves. The original motion extends.
 Keep the old cuts or eliminate them by taking a product with a
 nontrivial rooted marker. The last eight bits record isolated points,
 closed points, collectionwise Hausdorffness, the D-space condition,
@@ -525,8 +525,7 @@ In [`single-terminal(product(F,R),two,cut)`](marked_single.py) the
 rigid product has no closed points. Add
 [one terminal](../../content/theorems/artinian-rigid-single-terminal.md)
 or [two terminals](../../content/theorems/artinian-rigid-single-fork.md)
-according to the first bit. Choose the extra chain length to be zero
-for a cut and one otherwise.
+according to the first bit. Take $m=0$ for a cut and $m=1$ otherwise.
 [Double one closed point](../../content/theorems/artinian-double-closed-point.md).
 Only the exchange within that pair remains as a nonidentity symmetry.
 
@@ -773,7 +772,7 @@ where $R_1$ is compact, countable and coherent, retain all closed
 points if `one` is zero and just one via `middle` otherwise. In
 the latter case require $R_2$ to have no closed point and use
 [invariance on the quotient](../../content/theorems/sum-invariant-quotient.md).
-The products have no isolated points, distinguishing their sum
+The thickened products have no isolated points, distinguishing their sum
 from $D_2$.
 
 ## Constructions and hypotheses
