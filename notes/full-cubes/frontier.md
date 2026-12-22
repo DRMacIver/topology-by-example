@@ -36,7 +36,9 @@ The following are different searches.
   none, and rules out the local contractibility lead.
 * The bound 42 is [exact for the recorded theorems](projection-bound.md).
   Lowering it needs a new theorem. Excluding any one sign pattern on
-  the 21 properties listed there would give 41.
+  the 21 properties listed there would give 41, but an informal argument
+  finds a [space for every such pattern](core-cube.md) in ZFC, so a lower
+  bound has to come from other properties.
 * The tests of extensions below start with specific parents. Even exhausting
   those tests would leave the possibility of a larger cube elsewhere.
 

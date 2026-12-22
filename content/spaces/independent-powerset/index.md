@@ -12,8 +12,8 @@ forms:
 ## Definition
 
 Let $\mathcal A$ be a family of $2^{\mathfrak c}$ subsets of a set $D$ of cardinality
-$\mathfrak c$ such that no intersection of finitely many members is contained in a further
-member. One choice takes for $D$ the pairs $(F,\mathcal G)$ of a finite subset $F$ of
+$\mathfrak c$ that is *independent*, meaning that no intersection of finitely many members is
+contained in a further member. One choice takes for $D$ the pairs $(F,\mathcal G)$ of a finite subset $F$ of
 $\mathbb R$ and a finite family $\mathcal G$ of finite subsets of $\mathbb R$. For
 $S\subseteq\mathbb R$, let $A_S$ consist of the pairs with $S\cap F=G\cap F$ for some
 $G\in\mathcal G$, and let $\mathcal A$ be the family of all the sets $A_S$. Given finitely many
