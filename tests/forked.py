@@ -1,12 +1,17 @@
-"""How a process forked by a test ends, and a pool of such processes."""
+"""How a process forked by a test ends, a pool of such processes, and a test module that
+runs in one."""
 
 import contextlib
+import functools
 import json
 import os
 import select
 import traceback
-from collections.abc import Callable, Sequence
-from typing import NoReturn
+from collections.abc import Callable, Mapping, Sequence
+from pathlib import Path
+from typing import Any, NoReturn
+
+import pytest
 
 
 def exit_child(fd: int, payload: bytes, status: int = 0) -> NoReturn:
@@ -89,3 +94,48 @@ def run_pool(tasks: Sequence[Callable[[], object]], n_workers: int,
         for pid, _, _ in workers:
             os.waitpid(pid, 0)
     return results
+
+
+def share_module_tests(namespace: dict[str, Any], tests: Mapping[str, Callable[[Path], object]],
+                       warm: Callable[[], object], at_least: int = 6) -> None:
+    """Have the tests named in ``tests`` run in up to four forked processes when a run without
+    pytest-xdist has selected ``at_least`` of them; each reports what its own process found.
+
+    ``tests[name]`` runs the test in a directory of its own, making its fixtures itself, and
+    ``warm()`` makes before the fork what they all read. Called at the end of a test module with
+    its ``globals()``."""
+    found: dict[str, str] = {}  # test: its traceback, or "" if it passed
+
+    def reporting(name, test):
+        @functools.wraps(test)
+        def report(*args, **kwargs):
+            if name not in found:
+                return test(*args, **kwargs)
+            if found[name]:
+                raise AssertionError(found[name])
+        return report
+
+    for name in tests:
+        namespace[name] = reporting(name, namespace[name])
+
+    @pytest.fixture(scope="module", autouse=True)
+    def _shared_module_tests(request, tmp_path_factory):
+        path = Path(namespace["__file__"])
+        names = [item.originalname for item in request.session.items
+                 if item.path == path and item.originalname in tests]
+        n_workers = min(4, os.process_cpu_count() or 1)
+        if (len(names) >= at_least and n_workers >= 2 and hasattr(os, "fork")
+                and not os.environ.get("PYTEST_XDIST_WORKER")):
+            warm()
+            base = tmp_path_factory.mktemp(path.stem)
+
+            def run(name):
+                (base / name).mkdir()
+                tests[name](base / name)
+
+            results = run_pool([functools.partial(run, name) for name in names], n_workers)
+            found.update((name, error) for name, (error, _) in zip(names, results, strict=True))
+        yield
+        found.clear()
+
+    namespace["_shared_module_tests"] = _shared_module_tests

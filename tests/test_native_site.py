@@ -1046,6 +1046,8 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
         and hasattr(os, "fork")
         and not os.environ.get("PYTEST_XDIST_WORKER")
     ):
+        if theorems and hasattr(site, "_warm_theorem_subset"):
+            site._warm_theorem_subset(theorems)
         return _fork_sum(n_workers, _build_cell_markup_tasks(site, spaces, properties, theorems, n_workers))
     return _build_cell_markup_tasks(site, spaces, properties, theorems, 1)[0]()
 

@@ -96,3 +96,32 @@ os.waitpid(pid, 0)
 print(sorted(result_cache._process))
 """)
     assert out == "['tests/test_x.py']\n"
+
+
+def test_a_shared_module_reports_each_test(tmp_path):
+    """The tests that a module shares pass and fail as they would on their own, each in a
+    directory of its own, and one whose process ends has failed."""
+    (tmp_path / "test_shared.py").write_text("""
+import os
+os.process_cpu_count = lambda: 2
+from forked import share_module_tests
+def test_good(tmp_path):
+    assert not list(tmp_path.iterdir())
+    (tmp_path / "x").touch()
+def test_same(tmp_path):
+    test = test_good.__wrapped__
+    test(tmp_path)
+def test_bad(tmp_path):
+    raise ValueError("bad")
+def test_dies(tmp_path):
+    os._exit(0)
+names = ("test_good", "test_same", "test_bad", "test_dies")
+share_module_tests(globals(), {n: globals()[n] for n in names}, lambda: None, at_least=4)
+""", encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST")}
+    env["PYTHONPATH"] = str(Path(__file__).parent)
+    res = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q", "--rootdir", str(tmp_path),
+                          "-c", os.devnull, "--basetemp", str(tmp_path / "t"), "test_shared.py"],
+                         cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60, check=False)
+    assert res.returncode == 1 and "2 failed, 2 passed" in res.stdout, res.stdout + res.stderr
+    assert "ValueError: bad" in res.stdout and "ended before it answered" in res.stdout
