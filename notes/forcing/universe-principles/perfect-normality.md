@@ -5,9 +5,9 @@
 * **K**: every hereditarily separable compact Hausdorff space is perfectly normal.
 
 Labels. PROVED HERE: informal proof below, not in Lean. PUBLISHED (read): I read the statement; I say when I also read the proof.
-PUBLISHED (not read): known from an abstract or from another paper's report. LEAN: the declaration is named. GUESS.
-Sections 1-6 and 8 have had one independent check. **The first source for L with a coherent tree in section 7, and all of sections 9-13, have not been checked by anyone else.**
-LEAD: a value which rests on an axiom that is not formalised in the library. A lead does not count as realised.
+PUBLISHED (not read): known from an abstract or from another paper's report. LEAN: the declaration is named.
+LEAD: a value which rests on an axiom or a model that is not in the library, so it does not count as realised. "Unread" marks a proof that nobody here has read.
+A second reader has confirmed sections 1-6, 10 and 11. **Sections 7, 8, 9 (theorems 9.1-9.3) and 12 have had no second reader.**
 
 Conventions. Spaces are Hausdorff. HS and HL mean hereditarily separable and hereditarily Lindelöf. w1 is the first uncountable
 ordinal, c the continuum, FS and CS mean finite and countable support. SH is Souslin's hypothesis.
@@ -52,7 +52,7 @@ intersection Z\U_a. Finitely many V_{a,n} have an intersection which contains so
 As p>aleph1 there is an infinite A⊆D almost contained in every V_{a,n}. An accumulation point of A lies in no U_a, so A has none. This contradicts countable compactness. QED
 
 Only "p = aleph1 iff t = aleph1" is used, which is `content/theorems/pseudo-intersection-and-tower-at-aleph-one.md`.
-So **C => N** in the notation of `universe-properties.md`. The converse fails (section 7).
+So **C => N** in the notation of `universe-properties.md`. I know the failure of the converse only from leads (section 9).
 
 ## 2. The parametrized diamond for s^omega refutes N and K
 
@@ -152,62 +152,165 @@ forcing is Suslin ccc and codes are absolute, and collapsing S to its order type
 Apply the accumulation lemma to each at some stage. A condition q≤p that forces an accumulation point pulls back along the isomorphism. At limits of limits diamond gives A_d⊆d, and if this is not contained in a compact
 set, n(A_d) is added to the sets which the a_i must meet. The iteration has property K. Conclude as in Theorem G. QED
 
-## 7. L, N and K without MA(aleph1)
+## 7. A Souslin tree refutes K, and CH with a Souslin tree refutes N   (PROVED HERE, unchecked)
 
-* **CH does not refute N.** Eisworth, "CH and first countable, countably compact spaces", Topology Appl. 109 (2001): CH is consistent with a statement implying N.
-  PUBLISHED (abstract only). MHD say the same after Theorem 5.2, citing Eisworth and Roitman (read there), and so does Moore (reference in section 9), Remark 5.3 (read).
-* **CH + SH + not N is consistent.** MHD Theorem 6.2 with its proof (read): over a model of CH due to Hirschorn no measure algebra adds a Souslin tree, and w1 random reals give diamond(non(N)).
-* **MA_{aleph1}(S)[S] implies L.** Here S is a coherent Souslin tree, Martin's axiom holds for aleph1 dense sets in the ccc posets whose product with S is ccc, and one then forces with S. Larson and Tall, "Locally compact perfectly normal spaces"
-  (preprint), Lemma 8: such a forcing makes every first countable HL space HS. PUBLISHED (statement read; the proof is credited to Larson and Todorčević, "Katětov's problem", Trans. Amer. Math. Soc. 354 (2002), which I have not read). A compact HL space is
-  first countable, so L follows, with no large cardinal. The lemma is for every model of the axiom, and **the axiom and a model of it are in Lean**: `exists_ctm_martinAxiomFor_coherent` in `Forcing/CoherentTree/Models.lean`. Its extension by S is the
-  library's model of cell 1, plain S (`exists_ctm_noSouslin_noQSet`). So **L holds in that model**, and what remains to formalise is the lemma.
-* **One model of MA_{aleph1}(S)[S] also satisfies N and K, without large cardinals.** Tall, arXiv 1607.04370, Theorem 4.1: there is a model of MA_{aleph1}(S)[S] in which all propositions of a list hold. PUBLISHED (list and statement read). From the list:
-  - "Every countably compact, noncompact, first countable space contains a copy of w1" gives N, because perfect normality is hereditary and the limit ordinals are not a G_delta set in w1.
-  - Proposition 8.6, "a non-Lindelöf subspace of a countably tight compactum has an uncountable discrete subspace", gives K, because a compact HS space is countably tight and has no such subspace.
+**Theorem S.** Let there be a Souslin tree.
+(a) There is a first countable sub-Ostaszewski space. Its one-point compactification is a compact S-space, so **K fails**.
+(b) Under CH there is a perfectly normal, countably compact, noncompact space, so **N fails**.
 
-  The proof given is "an amalgamation" of four papers. That 8.6 needs no large cardinal is an assertion of Todorčević reported there, so **K is weakly supported**. The model also treats proper posets which are not ccc. So this says nothing
-  about N and K in the library's model, where **I do not know them**. To formalise it one needs that iteration, the extension by S, and the two propositions.
-* **PFA(S)[S] implies N and K (and L). LEAD.** This is the extension by S of a model in which PFA holds for the proper posets that keep S Souslin.
-  - N: Dow and Tall, arXiv 1607.04368, Theorem 2.1 (read, with its proof from their Theorem 1.1).
-  - K: Dow, "PFA(S) and countable tightness", p. 2 (read): there are no compact S-spaces, credited to Todorčević.
+Dow, "PFA(S) and countable tightness", p. 2, and Rinot and Shalev, arXiv 2104.09150, introduction (both read), report constructions of M. Dahroug which give (a), and Rinot and Shalev also report (b).
+Those constructions were not published. The proof below does not use them.
 
-  This is a better source for K. To count as realised it needs in Lean: the axiom PFA(S) for a coherent S; its model from a supercompact, by a countable-support iteration of proper posets that keep S Souslin (the library has PFA from a
-  supercompact, Model 12, but not this version); the extension by S; and proofs of the two topological conclusions there.
+*Tree.* Let S be a Souslin tree in which a node of limit level is determined by its predecessors and each node has infinitely many extensions at every higher limit level. (Prune the tree and restrict it to a club of levels.)
+The points of X are the nodes of limit level. S_γ is level γ, Y_γ the set of points of level <γ, cone(v) the set of nodes above v, pred(t) the set of points below t. The *blocks* of level γ are the sets S_γ∩cone(v) with v of level <γ.
+We define a topology on Y_γ by recursion on limit γ. It is locally compact, zero-dimensional, Hausdorff and second countable, and Y_β is open in Y_γ for β<γ. We keep:
+1. if t has level γ, a limit of limits, every neighbourhood of t contains all points of pred(t) from some level on;
+2. every point of level γ is in the closure of every block of lower level.
 
-So L, N, K together do not imply MA(aleph1), and N does not imply t>aleph1, on the strength of Tall's theorem. L alone does not, by the first of these points. For N the second point also follows from Eisworth's model.
+*Consequence of 1.* For a point s the set pred(s)∪{s} is compact, by induction on the level. So if pred(t)⊆Y_η, then pred(t) is closed in Y_η: a point of level β has the neighbourhood Y_{β+w}, which meets pred(t) in a compact set.
+If t≠u have level η, then pred(t)∩pred(u) has a greatest element, as nodes of limit level are determined by their predecessors. So pred(t)\pred(u) is closed in Y_η.
 
-## 8. Rules
+*First level.* It is discrete.
 
-LEAN: MA(aleph1) => L, N, K. Souslin tree => not L. Diamond => not N. b=aleph1 => not K.
-PROVED HERE: t>aleph1 => N. diamond(s^omega) => not K.
-PUBLISHED (read): diamond(s^omega) => not N. cof(N)=aleph1 => not L (Plebanek, arXiv 2012.01849, Theorem 1.2, statement read; the weakening from CH is credited to Kunen and van Mill).
-MA_{aleph1}(S)[S] => L (section 7).
-Reported, unpublished: Souslin tree => not K (section 12).
-In letters: `C => N`, `Co => L,N,K`, `L => O`, `K => Hu`, `BN => ~L`, and as a report `K => O`.
-Neither L => O nor K => Hu reverses: CH + SH has O without L, and 6b has Hu without K.
+*Adding level η>w.* Let S_η={t_l : l<w}. We partition Y_η into clopen noncompact sets Q_l, and give t_l the neighbourhoods {t_l}∪Q_l\W, W compact open in Y_η. Then Q_l∪{t_l} is compact and open, and Y_{η+w}=Y_η∪S_η has the properties above.
+Let Y_η be the disjoint union of compact open sets W_n.
+* *η=γ+w.* Choose the W_n such that each has at most one point of S_γ, which is closed and discrete in Y_η. Let each Q_l be a union of sets W_n, chosen such that Q_l meets each block of level γ in an infinite set. There are countably many blocks, so this is possible.
+  Then t_l is in the closure of each block of level γ and of each infinite set S_γ∩Q_l, whose points are in the closures of the lower blocks. So 2 holds, and 1 says nothing.
+* *η a limit of limits.* Put P_l=pred(t_l). For l≤n the sets W_n∩P_l\∪_{j<l}P_j are closed and disjoint. Extend them to a clopen partition G_{n,0},…,G_{n,n} of W_n, and let Q_l=∪_{n≥l}G_{n,l}. This contains P_l except for a compact set, which gives 1. As the points of P_l of level >β are in the closure of
+  each block of level β, 2 holds too.
 
----
+*Every uncountable Y⊆X has co-countable closure.* Let D be the set of v with Y∩cone(v) countable, and E the set of u with no v≥u in D. D∪E is dense, so it contains a countable maximal antichain. All nodes of high level are above one of its members. As Y is uncountable, the antichain has a member u∈E.
+For each α the points of Y above u of level >α are predense above u. So countably many of them are, and all nodes above u of high level are above one of these. Hence for a club of γ, Y∩pred(t) is cofinal in pred(t) for all t∈S_γ∩cone(u). For such a limit of limits γ,
+1 gives S_γ∩cone(u)⊆cl(Y), and 2 gives all points of level >γ. QED
 
-# The open rows
+Enumerate X in type w1, level by level and each level in type w. Then initial segments are open, and X is sub-Ostaszewski (section 3). This proves (a).
 
-Rows and cells are those of `notes/forcing/universe-combinations.md`. T means that there is a Souslin tree and S that there is none. "p, pl, Q" are the power, plain and Q rows.
-By the collapse used there, a power row with c=aleph2 gives the plain row by a forcing which adds no w1-sequences. A space on w1, or a compact space of weight aleph1, which refutes L, N or K keeps doing so.
+*(b)* Under CH let (D_ζ), ζ<w1, list the infinite countable subsets of X. When η=γ+w is added, choose the Q_l such that Q_0 also has infinitely many points of each D_ζ with ζ<η which is a closed discrete subset of Y_η. Such a set meets infinitely many W_n, so this is again a choice for countably many infinite sets.
+Then each D_ζ gets an accumulation point, and X is countably compact. A closed set is countable and compact, or co-countable. X is perfectly normal and not compact, as in Theorem G. QED
 
-## 9. Random reals over Martin's axiom: L holds, N and K fail
+**So in every row with a Souslin tree L and K fail, and N fails in "CH, T".** With t>aleph1 and a Souslin tree N holds, so (b) needs a hypothesis.
 
-Source: J. Tatch Moore, "Random forcing and (S) and (L)" (preprint of 26 September 2002; Topology Appl. 131 (2003)). PUBLISHED (read).
-* Theorem 5.1, credited to Todorčević: over MA(aleph1), after forcing with any measure algebra, a compact space which contains an L-space contains an uncountable free sequence. A compact HL space is first countable, so it has no such sequence.
-  Hence **L holds**. I read the statement, not Todorčević's proof ("Random set-mappings and separability of compacta", 1996).
-* Theorem 5.2, with proof (read): after forcing with a homogeneous nonseparable measure algebra there is a perfectly normal, countably compact, noncompact topology on w1, and a compact S-space. Hence **N and K fail**.
+*Attempt to replace CH by t=aleph1 or b=aleph1.* A countably compact X must catch 2^w sets D⊆Y_γ in w1 steps. Fix the finite-to-one trace of D on the sets W_n.
+(i) With a tower on w one wants the set of points of Y_γ with trace outside T_ξ to have compact closure for each ξ. This is impossible. For each ξ consider the set of l such that t_l is in that closure. These sets increase with ξ and their union is w or omits some l whose Q_l has a trace almost contained in every T_ξ. An increasing
+w1-sequence of subsets of w is constant from some point on, so some compact set contains S_γ or some Q_l has a pseudo-intersection as trace. (ii) With an unbounded family f_ξ and the sets below f_ξ in the partition (Q_l), a later point t is in the closure of the set below f_ξ for all large ξ, by the density in 2. So these sets do not get compact
+closures either. (iii) Keeping one proper map π_η:Y_η→w coherent modulo compact sets fails when a level is completed, since π must be almost constant on each of infinitely many Q_l. What is needed is a guess of the trace of D at stage η, as in section 12.
 
-These are the realising models of **cell 6, power S and plain S**. There s = cov(M) = non(N) = aleph1 < b. So
-**L does not imply N or K, and none of s, cov(M), non(N) = aleph1 refutes L.**
+## 8. Posets which destroy compact L-spaces and S-spaces   (PROVED HERE, unchecked)
+Let X be a compact L-space. As in the introduction choose left-separated points x_α, α<w1, put F_α=cl{x_β : β<α}, so that Z=∪F_α is compact, and choose open U_α∋x_α with U_α∩F_α=∅ and open V_α∋x_α with cl V_α⊆U_α.
+Let X be a compact S-space. Choose right-separated points x_α and open U_α∋x_α with x_β∉U_α for β>α, and V_α as before. In both cases a set a⊆w1 is *free* if x_β∉V_α for α≠β in a. An uncountable free set gives an uncountable discrete subspace, which is impossible in X.
+Let P_X be the set of finite free sets, ordered by reverse inclusion.
 
-The first aleph1 random reals can be taken last, so MHD 6.1 also gives not N and not K in cell 9, power S and plain S (random reals over a restricted axiom), and in cell 11P, power S and plain S, by a different model:
-add kappa random reals to Hirschorn's model of CH (section 7). As MHD report it, no measure algebra adds a Souslin tree there. A ground with CH gives cell 11P.
-kappa = 2^{aleph1} gives the plain row, and a suitable kappa of cofinality w1 (as for cell 6) the power row.
+**Lemma 8.1.** P_X is ccc, in ZFC. Moreover, let p_ξ=r∪a_ξ (ξ<w1) be conditions with the a_ξ of the same size, increasing and disjoint, and let E_0,…,E_{n-1}⊆w1 be uncountable. Then there are different ξ_v∈E_v such that the union of the p_{ξ_v} is a condition.
+*L-space.* Only x_β∈V_α with α<β can go wrong. For each v let D_v be a uniform ultrafilter on E_v and z^v_j=lim x_{a_ξ(j)} along D_v. All z^v_j are in one F_γ. Choose ξ_0∈E_0 with min a_{ξ_0}>γ. The points z^v_j are not in U_α for α∈a_{ξ_0}. So for D_v-almost all ξ no
+x_{a_ξ(j)} is in V_α. Choose ξ_1∈E_1 like this and larger, and so on. In each step finitely many sets of D_v are met.
+*S-space.* Now only x_β∈V_α with β<α can go wrong. X is countably tight, so X^m is countably tight, by a theorem of Malykhin (PUBLISHED, not read; quoted by Larson and Tall). With D_v as before, z^v_j∉∪U_α, since x_β∉U_α for β>α. Choose countable A_v⊆E_v with the point (z^v_j)_j in the closure
+of {(x_{a_ξ(j)})_j : ξ∈A_v}, successively for v=n-1,…,1, with A_{v-1} above A_v, and ultrafilters D'_v on A_v with the same limits. Take ξ_0∈E_0 above A_1. For α∈a_{ξ_0} no z^v_j is in cl V_α⊆U_α, so D'_v-almost all members of A_v are compatible with p_{ξ_0}.
+Choose ξ_1∈A_1 like this, then ξ_2∈A_2, and so on. QED
 
-## 10. A compact L-space from Cohen reals, without a Souslin tree   (PROVED HERE, unchecked)
+Some condition forces an uncountable free set, since singletons are conditions.
+
+**Theorem 8.2. L, N and K hold in every model of the mixed iteration**, so in the row "t>aleph1, SH, not MA(aleph1)". That model has a filling function f: for every uncountable E⊆w1 there are arbitrarily large n such that every v<n is f(ξ,n) for some ξ∈E. Martin's axiom holds there for aleph1 dense sets in all
+ccc posets of size aleph1 which keep f filling. So it suffices that **P_X keeps f filling**.
+Suppose p forces that an uncountable set Y and n0 are a counterexample. Take p_ξ≤p forcing ξ∈Y, for ξ in an uncountable E, with the p_ξ as in Lemma 8.1. Remove countably many ξ so that for each n and v the set E^n_v={ξ∈E : f(ξ,n)=v} is empty or uncountable. As f is filling, some n≥n0 has all E^n_v, v<n, nonempty.
+Lemma 8.1 gives a condition which forces ξ_v∈Y with f(ξ_v,n)=v for all v<n. Contradiction. QED
+N holds there by section 1. The row is realised in Lean (`Forcing/MixedIteration/Model.lean`). What has to be checked there is that the final model satisfies the axiom in the form used here, for all such posets of size aleph1, as the notes say.
+
+**A second poset.** Let X be a compact L-space, Z as above, and V_α^k, k<w, a decreasing neighbourhood base of x_α with cl V_α^k⊆U_α. The conditions of P*_X are pairs (a,H), a a finite function from w1 to w with x_β∉cl V_α^{a(α)} for α≠β in dom a, and H⊆Z finite. A stronger condition (a',H') has a'⊇a, H'⊇H, and
+H∩cl V_α^{a'(α)}=∅ for α∈dom a'\dom a. It is ccc and adds an uncountable discrete subspace: given aleph1 conditions with common parts removed, a point of H_ξ lies in some F_c, so in no U_α for α>c, and in the other direction use limits as in Lemma 8.1.
+
+**Lemma 8.3 (compactness).** Let p_ζ=(r∪a_ζ, H_r∪{z_ζ1,…,z_ζm}) be aleph1 conditions with min dom a_ζ increasing to w1, and let A be a countable maximal antichain. Then there is a finite Φ⊆A such that all but countably many p_ζ are compatible with a member of Φ.
+Proof. Let y_ζ∈Z^n list the points x_α, α∈dom a_ζ, and the z_ζi. For z∈Z^n the pair p_z=(r,H_r∪{z_1,…,z_n}) is a condition, so it is compatible with some q_z=(a,H)∈A. In particular z_i∉cl V_α^{a(α)} for α∈dom a\dom r. This holds for all y in a neighbourhood O_z of z. If y_ζ∈O_z and dom a_ζ is above
+some countable ordinal, then the U_α, α∈dom a_ζ, miss H, H_r and all points of a, and it follows that p_ζ is compatible with q_z. Z^n is compact, so finitely many O_z cover it. QED
+
+**Consequences.** P*_X preserves the following. In each case p_ζ are aleph1 conditions forcing a counterexample for the index ζ, with common parts as in the lemma.
+1. *An unbounded <*-increasing family (f_ζ), ζ<w1.* If p_ζ forces f_ζ(m)≤h(m) for m≥m0, apply the lemma to antichains deciding h(m). Let k(m) be the largest value decided by Φ_m. Then f_ζ(m)≤k(m) for m≥m0 and uncountably many ζ. Contradiction.
+2. *Block splitting:* sets a_ζ⊆w such that for each sequence of disjoint finite sets J_l, all but countably many a_ζ contain infinitely many J_l and miss infinitely many. Pass to a subsequence with min J_l≥l. If p_ζ forces a_ζ∩J_l≠∅ for l≥l0, let L_l be the union of the finitely many values of J_l decided in Φ_l. Then a_ζ meets all L_l, l≥l0. Thin out
+   the L_l so that they are disjoint. The other half is the same. The first aleph1 Cohen reals have this property, and it gives s=b=aleph1.
+3. *The sets which prevent Q-sets in cell 7:* points u_ξ∈2^w and A⊆w1 such that a closed set containing u_ξ for uncountably many ξ∈A contains u_η for some η∉A. Let p_ξ force u_ξ∈C, for uncountably many ξ∈A. Let C* be the set of (u,z)∈2^w×Z^n such that p_z forces u∈C. This is closed: if p_z does not
+   force u∈C, a condition from a countable antichain compatible with p_z forces C to miss a neighbourhood of u, and the same holds for nearby (u,z). For the p_ξ with large ξ, compatibility with such q is the same as for p_{y_ξ}, so (u_ξ,y_ξ)∈C*. The projection of C* to 2^w is closed, so contains some u_η with η∉A. Then a p_z forces u_η∈C, and
+   p_z is below the common part of the p_ξ. Contradiction.
+
+
+**Theorem 8.4. There is a universe in cell 7, plain S, in which L holds.** So **neither b=aleph1 nor s=aleph1 refutes L.** Start with GCH and aleph1 Cohen reals. Iterate w2 times with finite supports Cohen forcing, the posets with narrow sets, Souslin trees, and P*_X for all compact L-spaces X of weight aleph1 of the
+intermediate models (|Z|≤c=aleph1 there). Properties 2 and 3 are kept by P*_X, by countable posets, by trees, which add no reals, and at limits: at cofinality w the tail decides one value of each J_l over V[G_k], and those values already give a contradiction. For the narrow sets Lemma 8.3 holds in the same form for
+conditions (s,Y) with s and the width fixed: otherwise a cluster point of bad conditions is compatible with no member of the antichain. For 3 see the notes. So s=b=aleph1, there is no uncountable Q-set, and cov(M), non(M)>aleph1. There are no Souslin trees.
+*L holds.* A compact L-space has an image of weight aleph1 which is one: use functions separating cl V_α from the complement of U_α. It is a closed set in [0,1]^{w1}, given by aleph1 reals, and with its points x_α it appears at a stage below w2. There it is HL, because an uncountable right-separated family of basic open sets would persist.
+P*_X makes it not HL. QED
+*Cell 3.* Add the Mathias-Prikry posets of the notes, which keep an unbounded family of length w1, to an iteration with Souslin trees and P*_X. Property 1 gives b=aleph1<s with SH and L. I have not decided whether this universe has an uncountable Q-set, so **L holds in cell 3, plain S, or in cell 3, Q S.**
+
+## 9. L after forcing with a coherent Souslin tree, and after random reals   (PROVED HERE, unchecked)
+
+**Theorem 9.1. MA_{aleph1}(S)[S] implies L**, for every coherent Souslin tree S (nodes are functions on countable ordinals, and two nodes of one level differ at finitely many places). MA_{aleph1}(S) is Martin's axiom for aleph1 dense sets in the ccc posets P with P×S ccc.
+Published statement: Larson and Tall, "Locally compact perfectly normal spaces" (preprint), Lemma 8 (read), for first countable spaces, credited to Larson and Todorčević, "Katětov's problem". **Nobody here has read their proof**; the publisher's copy was refused. The proof below does not depend on it. No large cardinal and no closure of S under finite
+modification is used.
+
+Proof. Let s0 force that X, x_α, U_α, V_α are as in section 8 (L-space). As S adds no countable sequences, choose levels γ_α, strictly increasing, such that every node s≥s0 of level γ_α decides x_α∈V_β for all β<α, and decides for all finite c⊆α whether some x_β, β<w1, is in ∩_{δ∈c}V_δ.
+Let P be the set of finite functions p with p(α)≥s0 of level γ_α, such that if β<α and p(β)<p(α), then p(α) forces x_α∉V_β.
+*It is enough that P×S is ccc.* Then the axiom gives an uncountable function H all of whose finite parts are in P. Some t≥s0 forces that uncountably many H(α) are in the generic branch, as S is ccc. The corresponding x_α form an uncountable discrete set.
+*P×S is ccc.* Let (p_ξ,t_ξ) be an uncountable antichain. Pass to V[g], g a generic branch containing uncountably many t_ξ. So we have uncountably many pairwise incompatible p_ξ in V[g]. Remove the common part, and let p_ξ have values s_{ξ,i}, i<n, at α_{ξ,i}, with all levels increasing with ξ.
+Each s_{ξ,i} differs from g at a finite set D_{ξ,i}. By a Delta-system D_{ξ,i}=R_i∪D'_{ξ,i}, where the values on R_i do not depend on ξ and D'_{ξ,i} lies above the levels of all earlier p_ξ'. Let g_i be g changed on R_i. All its initial segments are in S, so it is an uncountable branch of a Souslin tree, and is generic. It contains s0.
+Take ξ<η. Incompatibility gives i,j with s_{ξ,i}<s_{η,j} and s_{η,j} forcing x_{α(η,j)}∈V_{α(ξ,i)}. Then s_{η,j} agrees with g_j up to all levels of p_ξ, so s_{ξ,i}⊂g_j.
+Let D be a uniform ultrafilter on the index set in V[g]. There are i,j and an uncountable Γ such that for ξ∈Γ this happens with i,j for D-almost all η. Let c be a finite subset of {α_{ξ,i} : ξ∈Γ}. For D-almost all η the node s_{η,j} forces that some x_β is in ∩_{δ∈c}V_δ. It extends the initial segment of g_j which decides this statement. So the statement is true
+in V[g_j]. Work there, with X compact and HL. The closed sets cl(V_δ)∩Z, δ=α_{ξ,i}, ξ∈Γ, have the finite intersection property. (Γ∈V[g]=V[g_j].) Let z be in all of them. Then z∈F_γ for some γ, while z∈U_δ for some δ>γ, and U_δ∩F_δ=∅. Contradiction. QED
+
+*In the library.* `exists_ctm_martinAxiomFor_coherent` in `Forcing/CoherentTree/Models.lean` gives a model of the axiom with a coherent tree (posets of size aleph1 suffice, and P has size aleph1), and `exists_ctm_noSouslin_noQSet` its extension by S. So **L holds in the Lean model of cell 1, plain S.**
+
+*K and N there.* The same proof shows that **MA_{aleph1}(S)[S] has no first countable compact S-space.** Use P with the condition "p(α) forces x_β∉V_α" for p(β)<p(α). X^{g_i} is sequentially compact and first countable, so some sequence ξ_k makes x_{α(ξ_k,i)} converge to a point outside ∪U_α for each relevant i. "This sequence converges to
+a point outside ∪U_α" is one statement, so is decided by an initial segment of g_j and hence by s_{η,j} for late η, which so cannot force infinitely many of its members into V_{α(η,j)}. For a compact S-space which is not first countable the limit is along an ultrafilter, and there are more than aleph1 statements to decide. This is where the proof of K stops.
+For N the limit points lie in ∪U_α, which covers the space of section 1, and there is no contradiction.
+* LEAD: Tall, arXiv 1607.04370, Theorem 4.1 (statement read): one model of MA_{aleph1}(S)[S] in which N and K hold as well, by its propositions PPI' and 8.6. The proof is an amalgamation of four papers, partly on the word of Todorčević. **Unread here.** The model treats further proper posets and is not in Lean.
+* LEAD: PFA(S)[S] implies N (Dow and Tall, arXiv 1607.04368, Theorem 2.1, read with proof from their Theorem 1.1) and K (Dow, "PFA(S) and countable tightness", p. 2, a report). To formalise: PFA(S) for a coherent S, its model from a supercompact by an iteration of proper posets which keep S Souslin, the extension by S, and the two conclusions.
+
+**Theorem 9.2 (Todorčević). If MA(aleph1) holds in V, then L holds after forcing with any measure algebra R.** Published: J. Tatch Moore, "Random forcing and (S) and (L)", Topology Appl. 131 (2003), Theorem 5.1 (statement read), credited to Todorčević, "Random set-mappings and separability of compacta" (1996). **Nobody here has read his proof.** Here is one.
+
+*Step 1. In V[G] there is no compact Z=∪_{α<w1}F_α, with F_α closed and increasing, with a Radon probability λ and ε>0 such that λ(Z\F_α)≥ε for all α.*
+In V the null ideal of 2^{w1} has covering number >aleph1. This persists: let N_ν (ν<w1) name Baire null sets, given by null sets N_ν⊆2^κ×2^{w1}. By Fubini the set of y∈2^{w1} such that y∈N_ν with positive probability is null. So some y∈V is in none of these, and it is forced to avoid all N_ν.
+Choose compact K_α⊆Z\F_α with λ(K_α)>ε/2. In the measure algebra of λ, restricted to a subalgebra generated by aleph1 elements, which embeds in that of 2^{w1}, let k_α be the element of K_α. The joins of {k_α : α≥γ} decrease with γ and are constant from some γ on, with value w of measure ≥ε/2. Choose Baire sets representing the k_α, and y in the set
+representing w that avoids aleph1 null sets: representatives of zero meets of finitely many k_α, and for each γ the difference of w and a countable join of k_α, α≥γ. Then {α : y∈k_α} is uncountable and its k_α have nonzero finite meets. So uncountably many K_α have the finite intersection property, and a common point is in no F_α. Contradiction.
+
+*Step 2.* In V let X, x_α, U_α, V_α be names as in section 8, with an L-space X forced by 1 (otherwise work below a condition). Let e(α,β)∈R be the truth value of x_β∈V_α, for α<β. Let R_β be the complete subalgebra generated by e(α,β), α<β; its metric is separable. Let P be the set of finite functions p with p(β)∈R_β, μ(p(β))>1/2, and
+p(β)∧e(α,β)=0 for α<β in dom p. A stronger condition has a larger domain and smaller values.
+*If P is ccc*, Martin's axiom gives an uncountable H⊆w1 and, for β∈H, the meet b_β of the values, of measure ≥1/2, with b_β∧e(α,β)=0 for α<β in H. Some condition of R forces that uncountably many b_β are in the generic filter. They give an uncountable discrete set.
+*Suppose P is not ccc.* Take an uncountable antichain with common part r, an initial segment, and other parts a_ξ of size n, increasing. By separability of R_β for β∈r we may suppose that the values at β differ by little, so that values at β of any two conditions have a meet of measure >1/2. We may suppose all values have measure >1/2+ε. For ξ<η, replacing p_η(β) by
+p_η(β) minus all e(α,β), α∈a_ξ, must fail for some β∈a_η. So there are i,j with μ(e(a_ξ(i),a_η(j)))≥ε/n=:ε'.
+Let D be a uniform ultrafilter on w1. Fix i,j and uncountable Γ such that for ξ∈Γ this holds for D-almost all η. For a name E of a subset of w1 let h_E∈L^∞(R) be given by ∫_c h_E=lim_D μ(c∧[η∈E]). In V[G] this defines a finitely additive probability m on the subsets of w1, m(E)=h_E(G), which vanishes on countable sets. Let E_ξ be the set of η with
+x_{a_η(j)}∈V_{a_ξ(i)}. For ξ∈Γ the integral of h_{E_ξ} is ≥ε', so h_{E_ξ}≥ε'/2 on a set of measure ≥ε'/2. So some condition forces m(E_ξ)≥ε'/2 for uncountably many ξ∈Γ. Let λ be the Radon probability on Z with ∫f dλ=∫f(x_{a_η(j)})dm(η) for continuous f. Then λ(Z\F_α)≥λ(cl V_α)≥ε'/2 for uncountably many α, so for all α. This contradicts step 1. QED
+
+
+*N and K.* Moore, Theorem 5.2 (read with proof): after forcing with a homogeneous nonseparable measure algebra over any model there is a perfectly normal, countably compact, noncompact topology on w1, and a compact S-space. So in **cell 6, power S and plain S**, whose Lean models are random reals over MA(aleph1), **L holds and N and K fail.**
+There s=cov(M)=non(N)=aleph1. So L does not imply N or K, and none of these three equalities refutes L.
+**Theorem 9.3. There is a universe in cell 9, plain S, and one in cell 9, power S, in which L holds.** So neither non(N)=aleph1 nor b=aleph1 refutes L, even together with s=cov(M)=aleph1.
+
+The ground V' for cell 9 is an FS iteration of length w2 over GCH of ccc posets of size aleph1 which keep an unbounded <*-increasing family B=(f_ζ), ζ<w1, unbounded. Then many random reals are added, by the measure algebra R (section "Random reals over a restricted Martin's axiom" of `universe-combinations.md`).
+P of theorem 9.2 may destroy B, and we use another poset, treated at some stage for each relevant name. The bookkeeping includes measure algebras of 2^{w1} and all posets of the Lean model, so SH and the cardinals are as there.
+
+*Setting.* Let W=V'[G] and suppose that X is a compact L-space there, of weight aleph1 (proof of 8.4), with x_α, F_α, U_α, V_α and Z=∪F_α⊆[0,1]^{w1}. Names for these use aleph1 coordinates of R and lie in a stage V_α of the iteration with CH. We work in V_α with the measure algebra R of 2^{w1} and its measure μ,
+below a condition forcing all this. Choose names of continuous g_β:Z→[0,1] which are 1 on V_β and 0 outside U_β. So g_β=0 on F_β.
+Let 𝕄 be the set of Radon measures ν on 2^{w1}×[0,1]^{w1}, concentrated on the name Z, whose projection to 2^{w1} is at most μ. It is compact in the weak* topology, and ν↦∫f dν is continuous on 𝕄 also for f(r,z) which are only measurable in r and continuous in z,
+because f can be approximated by continuous functions outside a set of small measure μ. A point x_β gives the measure ν_β=∫δ_{x_β(r)}dμ(r).
+(†) *For ν∈𝕄 in V_α, ν(Z\F_c) tends to 0 as c→w1.* Otherwise, by disintegration, some condition forces in W that ν_G is a measure with ν_G(Z\F_c)≥ε for all c<w1. This contradicts step 1 of 9.2, which only needs that the null ideal of 2^{w1} has covering number >aleph1 in V'.
+
+*The poset P\*\*.* A condition is (a,H): a⊆w1 finite, and H a finite set of triples (ν,θ,a0) with ν∈𝕄, θ≥0 rational, a0⊆a, such that
+∫∏_{γ∈a\a0}(1-g_γ)dν>θ for these triples, and ∫∏_{γ∈a\{β}}(1-g_γ)dν_β>1/2 for β∈a. The order is reverse inclusion of both parts.
+If A is the union of the sets a of a generic filter and β∈A, the infimum φ_β of the finite products of 1-g_γ(x_β), γ∈A\{β}, has ∫φ_β dμ≥1/2. So with probability ≥1/2 the point x_β is in no V_γ, γ∈A\{β}. If A is uncountable, some condition of R forces that uncountably many β∈A have this property, and X has an uncountable discrete subspace.
+
+*Coding.* Given aleph1 conditions, pass to p_ζ=(r∪a_ζ,H_ζ), with the a_ζ increasing. A triple (ν,θ,a0) may be replaced by (ν',θ,r∪a_ζ), where ν' is ν multiplied by the product over (r∪a_ζ)\a0. The points x_β, β∈r∪a_ζ, are treated in the same way with θ=1/2. So p_ζ is described by y_ζ∈𝕄^n and rationals θ_i, which we may take fixed, and there is a rational
+σ>0 such that all masses y_{ζ,i}(1) are at least θ_i+σ. Let C⊆𝕄^n be the compact set given by these inequalities.
+*ccc.* Let z be the limit of the y_ζ along a uniform ultrafilter. By (†) choose c with z_i(Z\F_c)<σ/2, and then ζ with min a_ζ>c. As g_γ=0 on F_c for γ∈a_ζ, we have ∫∏_{γ∈a_ζ}(1-g_γ)dz_i>θ_i. So this holds for y_ζ' for many ζ'>ζ. For large ζ' the factors from a_ζ' change the integrals for p_ζ by an arbitrarily small amount, by (†). So p_ζ and p_ζ' are compatible.
+*Lemma 8.3 holds for P\*\*.* Let 𝒜 be a countable maximal antichain and z∈C. Then p_z=(r,{(z_i,θ_i,r)}) is a condition (for β∈r the measure ν_β is among those listed), so some u_z=(a,H) is below p_z and a member q_z of 𝒜. The inequality ∫∏_{γ∈a\r}(1-g_γ)dz_i>θ_i holds for all y in a neighbourhood O_z of z.
+If y_ζ∈O_z and min a_ζ is large, then p_ζ and u_z are compatible: the inequalities for p_ζ hold by the choice of O_z, those for u_z by (†), and x_β∈F_{min a_ζ} for β∈a. Finitely many O_z cover C.
+So P\*\* keeps B unbounded, by consequence 1 in section 8.
+*Size.* P\*\* may have size aleph2. Let M be an elementary submodel of size aleph1 closed under countable sequences, which exists by CH. For P\*\*∩M the lemma holds as well, because its countable subsets are in M, and those which are maximal antichains in P\*\*∩M are so in P\*\*. By elementarity some condition in M forces A to be uncountable. We use P\*\*∩M.
+Then X has an uncountable discrete subspace in W, a contradiction. For the plain row add aleph2 random reals, and for the power row aleph_{w1} many, as in the notes. QED
+
+In these universes N and K fail: aleph1 random reals come last, and MHD 6.1 applies.
+
+*Cell 11P, power S and plain S*: add random reals to a model of CH in which no measure algebra adds a Souslin tree (Hirschorn, "Random trees under CH", Israel J. Math. 157 (2007), abstract only). Then N fails. The model is not in Lean: **LEAD**. The same model with w1 random reals gives CH + SH + not N (MHD Theorem 6.2): **LEAD**.
+
+*CH and N.* Eisworth, "CH and first countable, countably compact spaces", Topology Appl. 109 (2001): CH is consistent with a statement implying N. Abstract only, **unread, LEAD**. MHD (after Theorem 5.2) and Moore (Remark 5.3) say the same (read). By section 7 his model satisfies SH.
+So "CH, S" would have both values of N, on the strength of two leads.
+
+## 10. A compact L-space from Cohen reals, without a Souslin tree   (PROVED HERE, confirmed by a second reader)
 
 This decides L in rows with SH where cof(N)>aleph1.
 
@@ -215,8 +318,8 @@ This decides L in rows with SH where cof(N)>aleph1.
 posets Q_Y which make Y a relative F_sigma, or its complement a relative G_delta, by finite sets of requirements "[s]⊆U_n" and "x∉U_n (x∈Y)", for sets Y⊆V∩2^w. Then there is a compact L-space at the end.
 
 *The space.* Build an inverse system of compact metrizable zero-dimensional K_δ with probability measures μ_δ, δ<w1. K_0=2^w with the usual measure. At limits take inverse limits. Given K_δ, consider the countable poset C(K_δ) of
-pairs p=(C,F): C⊆K_δ is clopen, and F is a finite set of promises (V,η) with V clopen, η rational and μ_δ(C∩V)>η. Stronger conditions have smaller C and more promises. We start from the promise (K_δ,1/2). Let c_δ
-define a generic sequence of conditions, let N_δ be the intersection of its clopen sets, and put
+pairs p=(C,F): C⊆K_δ is clopen, and F is a finite set of promises (V,η) with V clopen, η rational and μ_δ(C∩V)>η. Stronger conditions have smaller C and more promises. We start from the promise (K_δ,1/2). Fix a map from finite strings to conditions such that every extension of the condition of a string is the condition of some longer string. So c_δ
+defines a generic sequence of conditions, let N_δ be the intersection of its clopen sets, and put
 K_{δ+1} = K_δ×{0} ∪ N_δ×{1}, dividing the measure on N_δ equally between the two copies. So μ_δ(N_δ∩V)≥η for each promise (V,η). Let K be the limit, and y_δ a real coding (K_ξ,μ_ξ), ξ≤δ, and the maps. With enumerations of all δ<w1 fixed in V we
 have y_δ∈V[c_ξ : ξ<δ].
 
@@ -236,8 +339,8 @@ have y_δ∈V[c_ξ : ξ<δ].
    s which some condition of the tail forces to be an initial segment of x, as in (i). QED
 
 *Consequence for K.* Let x be a closed subset of K_{ε0} in the last model, and write x_δ for its preimage in K_δ. **For all but countably many δ every nonempty relatively open subset of x_δ∩N_δ has positive measure.**
-Code x together with a sequence of clopen x^q⊇x with μ(x^q\x)<q. For U clopen in K_δ let D_U be the set of conditions (C,F) such that C∩U∩x_δ=∅, or some (V,η)∈F and rational q have μ_δ(V∩U∩x^q)-q>μ_δ(V)-η, where x^q also denotes the
-preimage. D_U is enumerable in x⊕y_δ. It is dense. If C∩U∩x_δ is null, remove from C a clopen set of small measure which covers it. If it is positive and θ<1 is small, take V clopen with
+Let the real x also code a sequence of clopen x^q⊇x with μ(x^q\x)<q, for rational q>0. For U clopen in K_δ let D_U be the set of conditions (C,F) such that C∩U∩x_δ=∅, or some (V,η)∈F and rational q have μ_δ(V∩U∩x^q)-q>μ_δ(V)-η, where x^q also denotes the
+preimage. D_U is enumerable in x⊕y_δ. (The index e depends on the place of ε0 in the enumeration of δ. (*) allows all e at once.) It is dense. If C∩U∩x_δ is null, remove from C a clopen set of small measure which covers it. If it is positive and θ<1 is small, take V clopen with
 C∩U∩x_δ⊆V⊆C∩U and μ(V∩x_δ)>(1-θ)μ(V), and add the promise (V,η) with θμ(V)<η<μ(V). By (*) the generic sequence meets D_U for all U, for all but countably many δ. In the second case
 μ(N_δ∩V)≥η and μ(V\(U∩x_δ))<η, so N_δ∩U∩x_δ has positive measure. In particular, if x is null then x_δ∩N_δ=∅ for all but countably many δ.
 
@@ -246,19 +349,26 @@ neighbourhoods meet x_{ε1} in positive measure. The preimages S_δ of S are sel
 set b from some stage δ≥ε1 meets P and misses F, so μ(b∩S_δ)>0 and μ(F_δ)<μ(x_δ), a contradiction. Next, x_{ε1}\S is a countable union of closed null sets, and each of them has preimages that miss N_δ from some stage on. Let ε be above all these stages. If z∈K has
 its image at stage ε in F_ε, then either z∈P⊆F, or z is the only point of K with that image, and z∈F. So F is the preimage of the closed subset F_ε of the metrizable space K_ε, and is a G_delta. QED
 
-**Rows.** *Cell 8, plain S*: over GCH add the c_δ and then iterate Cohen forcing and all Souslin trees for w2 steps. The argument in `universe-combinations.md` gives the row, and L fails. *Cell 8, Q S*: over GCH add the c_δ, and then iterate
-Cohen forcing, all Q_Y for Y⊆X=V∩2^w, and all Souslin trees. X is a Q-set, there are no Souslin trees, cov(M)=c=aleph2, and by (*) the c_δ are not meagre, so non(M)=aleph1. **L fails.** (The model proved in Lean uses more posets, and I have not
-checked it.) So SH, b=non(M)=aleph1 and cov(M)>aleph1 are consistent with not L, and not L does not imply cof(N)=aleph1.
+**The Lean models of cell 8.** They are not literally covered by the theorem, but L fails in them too.
+* *Cell 8, Q S* (`Forcing/QSetIteration/Model.lean`). The iterands are the `Settling` posets, which add no reals, and all `Linked` posets of size aleph1. These have a colouring c by integers and labels e(p)∈P(w)∩V such that, if t≤p, there is a finite O disjoint from e(p) for which every r with c(r)=c(p) and e(r)∩O=∅ is compatible with t.
+  The posets Q_Y and countable posets are of this kind. *Step for (\*).* Suppose that for uncountably many δ some p_δ forces δ to be bad for x, with a_δ and e, and fix the colour. Let z be the set of pairs (O,s) such that every r of this colour with label disjoint from O has an extension which forces s⊂x. Let D_δ be the union of the sets of strings enumerated
+  from s⊕a_δ⊕y_δ, over (O,s)∈z with O∩e(p_δ)=∅. As e(p_δ)∈V, this is a set of the kind considered in (\*) for z. It is dense: given u, some t≤p_δ forces a string extending u to be enumerated from some s⊂x, and the set O for t≤p_δ gives (O,s)∈z. By (\*) for z some δ has an initial segment of c_δ in D_δ, from some (O,s). Apply the definition of z to r=p_δ.
+  An extension of p_δ forces s⊂x, so c_δ meets the set. Contradiction.
+* *Cell 8, plain S* (`Forcing/SouslinFree/Model.lean`). The iteration starts from a constructible model without preliminary Cohen reals. Under CH write the reals as an increasing union of countable sets R_δ, where R_δ is the set of reals of a countable elementary submodel containing the construction before δ, and let c_δ∈V be Cohen over that submodel. Then y_δ∈R_δ,
+  and (\*) holds in V without the parameters a: a real x is in R_δ for all large δ. The step above with O=∅ and the limits preserve it, and the proof that K is HL and not HS uses only this. **So theorem L holds over every model of CH, without adding Cohen reals first.**
+
+So **L fails in cell 8, plain S and Q S**, and SH, b=non(M)=aleph1 and cov(M)>aleph1 are consistent with not L. Not L does not imply cof(N)=aleph1.
 
 **More rows from cof(N)=aleph1.** An iteration with the Sacks property over CH has cof(N)=aleph1, since old slaloms capture all new functions. The models of cells 12 and 12P with SH use partition posets, the coding posets and Sacks forcing, which have this
-property, with R or Souslin trees, which add no reals. So **L fails in all six S rows of cells 12 and 12P**, and under CH + SH.
+property, with R or Souslin trees, which add no reals. So **L fails in all six S rows of cells 12 and 12P**, and under CH + SH. The collapse for the plain rows adds no slaloms and no w1-sequences of slaloms.
+The Sacks property of these iterations is taken from the notes; for the power S rows I found no declaration for it in the library, and it is a separate item to formalise.
 
 *What is not decided.* A Souslin tree may add an uncountable right-separated sequence to a compact L-space. In Theorem L this is excluded because (*) speaks only about reals. (*) says that the c_δ form a Luzin set, so it fails once non(M)>aleph1.
 Without it I can still show the following. *If B is a Boolean algebra whose Stone space is HL and not HS, this remains true after any forcing with precaliber aleph1.* (A right-separated sequence is one with b_α∉ideal{b_β : β<α}. Take uncountably
-many centred conditions which decide members. Points witnessing "not HS" stay ultrafilters.) So sigma-centred posets are harmless, and the trees are the difficulty in cells 1, 3, 5 and 7.
+many centred conditions which decide members. Points witnessing "not HS" stay ultrafilters.) So sigma-centred posets are harmless, and the trees are the difficulty in cells 1, 3, 5 and 7. By theorem 8.4 there are also models of cell 7 in which L holds.
 For the CS iterations with R, limits of cofinality w are the difficulty: the fusion must treat uncountably many δ at once.
 
-## 11. Preservation of guessed spaces by Mathias forcing   (PROVED HERE, unchecked)
+## 11. Preservation of guessed spaces by Mathias forcing   (PROVED HERE, confirmed by a second reader)
 
 This covers models with s>aleph1, where diamond(s^omega) is false.
 
@@ -267,7 +377,7 @@ This covers models with s>aleph1, where diamond(s^omega) is false.
 countably many sets contained in no W_l, by elementarity. Given an elementary chain N_δ (δ<w1) of countable models, all subsets of w1 in its union can be coded by one subset of w1. So diamond lets us choose the a_i such that, for every such chain,
 stationarily many δ hit N_δ.
 
-**Lemma.** Let P be a CS iteration of Mathias forcing. If δ hits N, P∈N and p∈P∩N, then some N-generic q≤p forces that δ hits N[G].
+**Lemma.** Let P be a CS iteration of Mathias forcing. If δ hits N, P∈N and p∈P∩N, then some N-generic q≤p forces that δ hits N[G]. (As usual for countable supports, the induction treats, for α<β in N, an N-generic condition in P_α and a P_α-name in N for a condition of P_β whose restriction to α is in the generic filter.)
 Then in V[G] every closed unbounded E contains all δ+i for some δ, so it is co-countable. An infinite closed discrete set would be unbounded, so X is countably compact, and as in Theorem G it is perfectly normal, not compact, and refutes K.
 
 *One step.* We work over an intermediate model in which X is countably compact by the lemma for the earlier stages. As X is first countable it is sequentially compact. Mathias forcing is P(w)/fin followed by M(U), for the generic Ramsey ultrafilter U.
@@ -279,100 +389,147 @@ Then in V[G] every closed unbounded E contains all δ+i for some δ, so it is co
 
 *Limits.* In V[G_n] the set of z forced into E by extensions of the current condition is unbounded and in N[G_n]. Choose z in L_δ^i\W_l from it, and continue with a condition in N[G_n] that forces z∈E. QED
 
-So **N and K fail in cell 2B, power T and plain T** (the Mathias models over L and over model 5a, which satisfy diamond).
+So **N and K fail in cell 2B, power T** (Mathias forcing over model 5a, which satisfies diamond), and in **plain T** after the collapse, which adds no w1-sequences.
 
 *The poset R.* The rows S of cells 1, 2B, 4, 5, 6B, 10 and others use the poset R, which destroys all Souslin trees. I tried to prove the lemma for R. The generic sequence for R must avoid given branches b of length δ through trees in N. For a finite set s of nodes let Z_s be the set of z forced into E by a
-condition avoiding s. If Z_{b|γ} is unbounded for some γ<δ, it is in N, and δ hits it. But I cannot exclude that every Z_{b|γ} is countable while their union over γ<δ is unbounded in X_δ. For example, let E be the set of α such that the generic antichain has nodes below level α above every node of level less than α.
+condition avoiding s. If Z_{b|γ} is unbounded for some γ<δ, it is in N, and δ hits it. But I could not exclude that every Z_{b|γ} is countable while their union over γ<δ is unbounded in X_δ. For example, let E be the set of α such that the generic antichain has nodes below level α above every node of level less than α.
 A condition avoiding a node s puts into E no α above the level of s. The union depends on b and is not in N, so diamond does not guess it. The same difficulty arises for a Souslin tree of the ground used as an iterand. So these rows remain undecided.
 
 **Consequences of Theorem G for rows T.** Let P be any FS iteration of size aleph2 with property K over L[Add(w1,aleph3)]. The paragraph "Coordinates" applies, so N and K fail. This covers the power rows with a Souslin tree in cells
-1 (7b), 3 (Fischer-Steprāns, with sigma-centred steps), 5 (Hechler), 6 (9e), 7 (A1), 8 and 9, and by the collapse the plain rows T of the same cells.
-For *cell 8, Q T* the ground of the iteration has c=2^{aleph1}, and we argue differently, with the model of section 10 without the trees. Build X from the Cohen reals c_δ as in section 6, with a_i={k : c_δ(k)=i}. For E⊆w1 in V[c_ξ : ξ<w1] uncountable there is a club of δ with E∩δ∈V[c_ξ : ξ<δ] and not contained in a compact
+1 (7b), 3 (Fischer-Steprāns, with sigma-centred steps), 5 (Hechler), 6 (9e), 7 (A1), 8 and 9.
+*Plain rows T.* The models listed in the table of `universe-combinations.md` for the plain T rows of cells 1, 2B, 3, 5-12P end with forcing by a Souslin tree (`realised_of_pair`; directly in cells 11 and 12), and a Souslin tree does not have property K. The witness used here is therefore another model: the power T model of the cell after the collapse
+(`realised_withTree_of_power`). For cells 6, 8, 9 and 11P the listed models work as well. Let the last model be V[b][G], where b is a sequence of Cohen or random reals over V and G is generic for a Souslin tree of V. The tree adds no reals, so V[b][G]=V[G][b], and MHD 6.1 applies over V[G].
+
+For *cell 8, Q T* the ground of the iteration has c=2^{aleph1}, and we argue differently, with the model of section 10 without the trees. All its posets are sigma-centred. Build X from the Cohen reals c_δ as in section 6, with a_i={k : c_δ(k)=i}. For E⊆w1 in V[c_ξ : ξ<w1] uncountable there is a club of δ with E∩δ∈V[c_ξ : ξ<δ] and not contained in a compact
 subset of X_δ, so X is sub-Ostaszewski there, and stays so by section 3. By (*) of section 10, with y_δ a code of X_δ, a countable set with no accumulation point in any X_δ would have infinitely many members in L_δ^i for all large δ. So X is countably compact at the end, and
 **N fails**.
 In the *Q T rows of cells 1 and 5* the posets are sigma-centred with finite supports, so **K fails** by section 4. In the *T row with t>aleph1* K fails in 6b and 7a.
 
-## 12. Does a Souslin tree give a compact S-space?
+## 12. N in rows with a Souslin tree: only countable sets matter   (PROVED HERE, unchecked)
 
-I have no proof. Two papers report one by Dahroug, a student of W. Weiss in Toronto, which was never typed:
-* Dow, "PFA(S) and countable tightness", p. 2 (read): Rudin built an S-space from a Souslin tree and Dahroug made it compact.
-* Rinot and Shalev, arXiv 2104.09150, introduction (read): from a Souslin tree Dahroug constructed a first countable, locally compact, non-Lindelöf *O-space*, that is, an uncountable regular space whose uncountable open sets are co-countable; under CH it can be made countably compact and normal.
+In the space of section 7 the uncountable sets are controlled by the Souslin tree. So to keep X countably compact in an extension one only has to catch countable sets.
 
-An O-space is HS. So the one-point compactification of this space is HS and not HL, and the reported result does give **Souslin tree => not K**. Rinot and Shalev prove (Theorem C, statement read) only that a Souslin tree gives a
-normal, non-Lindelöf O-space. They do not claim that it is locally compact, so it cannot be used for K as it stands.
+*The guess.* Let V satisfy diamond. For each limit of limits δ fix an enumeration b_δ=(b(0),b(1),…) of δ. It determines, by a rule fixed in advance, an increasing sequence δ_n<δ with limit δ and an increasing sequence K_n of compact open sets with union Y_δ, such that δ_n and K_n are computed from b(0),…,b(n) (we code compact open sets by ordinals and repeat terms
+if necessary). Using diamond choose h_δ:w→w such that for every chain of countable elementary submodels N_δ, δ<w1, there are stationarily many δ=N_δ∩w1 with the following property: for all F∈N_δ, F:[w1]^{<w}→w, we have F(b_δ|n)≤h_δ(n) for almost all n. In an extension say that *δ escapes N*, for N∩w1=δ, if
+for all F:[w1]^{<w}→w in N there are infinitely many n with F(b_δ|n)≤h_δ(n).
 
-*What stops the obvious construction.* Let S be a Souslin tree and X have the points (b,i), with b∈S of limit level and i<w. Let X_b be the set of (b|γ,j) with γ limit and below the level of b. Give (b,i) the neighbourhoods {(b,i)}∪(g_b^{-1}(i)\C), where g_b:X_b→w is continuous and C⊆X_b compact. This is locally compact.
-If Y is uncountable, then for some s and a club of levels every b≥s of such a level has Y∩X_b not contained in a compact set, by the Souslin property. But one needs more: g_b^{-1}(i)∩Y must be unbounded in X_b for all i and most b.
-The functions g_b are chosen for all b at a level, before Y is known. With diamond we can guess Y. A Souslin tree alone guesses only through its antichains, so one would want to read g_b from the branch b in such a way that every uncountable Y gives dense open sets of nodes
-deciding "g_b=i at a point of Y beyond C". I found no such rule that also keeps g_b continuous for the topology being defined. This is a gap in my argument, not evidence against the report.
+*The space.* Fix in V enumerations e_γ of the sets Y_γ in type w. Let E_δ be the set of points x such that for some n, x∈Y_{δ_n}\K_n and e_{δ_i} gives x a number ≤h_δ(n) for some i≤n. It meets each K_m in a finite set. Build X as in section 7, with one change at the levels δ which are limits of limits. Let the W_n be K_0, K_1\K_0, …. For l≤n replace P_l∩W_n by (P_l\Y_{δ_l})∩W_n in the choice of the sets G_{n,l},
+and put all points of E_δ∩W_n which are in none of these closed sets into G_{n,0}. Q_l still contains a tail of P_l.
+*If D⊆Y_γ is infinite and E_δ∩D is infinite for some δ>γ, then D has an accumulation point.* A point of E_δ∩D in Q_l with l>0 has level ≥δ_l and <γ. So there are only finitely many such l, and some Q_l has infinitely many points of E_δ∩D. These have only finitely many members in each compact set K_m. So t_l is an accumulation point.
+
+**Theorem 12.1.** Let S be a Souslin tree of V, X as above, and W an extension of V with the same w1 in which S is Souslin. Suppose that for every D∈W there is a countable elementary submodel N∋X,D of some H(θ)^W such that δ=N∩w1 escapes N. Then N (the property) fails in W.
+Proof. By section 7 uncountable sets have co-countable closure in W. Let D⊆Y_γ be infinite without accumulation point. Then D meets each compact set in a finite set. For δ as above, F(b|n)=the least number under e_{δ_i} of a point of D outside K_n, where i≤n is least with γ≤δ_i, defines a function in N (with value 0 if there is no such i). As F(b|n)≤h_δ(n) for infinitely many n, E_δ∩D is infinite.
+So D has an accumulation point. X is countably compact, and the rest is as in Theorem G. QED
+
+**Lemma 12.2 (preservation).** Let P be a CS iteration of proper posets with the following one-step property: if δ escapes N, P∈N, p∈P∩N, then some N-generic q≤p forces that δ escapes N[G]. Then P has it too.
+Proof. Standard fusion along a sequence cofinal in sup(N∩length). At step n, with G_n given, the task is a name F∈N and a number m. In N[G_n] let Φ(s) be a value of F(s) forced by some extension of the present condition of the tail. As δ escapes N[G_n], some n'>m has Φ(b|n')≤h_δ(n'). Take the extension for s=b|n', which is in N[G_n]. QED
+
+*Posets with the one-step property.*
+1. *Posets which add no reals and are ccc, such as Souslin trees.* A function F:[w1]^{<w}→w is then given by names decided on countable sets. **This argument is not enough**: F can be a new object. But if W=V1[H] with H generic for such a poset over V1 and X is countably compact in V1, then it is so in W, because W has no new countable subsets of w1. So a last step of this kind is harmless.
+2. *Sacks and Miller forcing, and the partition posets.* Fusion: at each step there are countably many parts of the condition, each part is a condition in N, and it may be replaced by any stronger condition in N. For a part c and the name F let Φ_c(s) be a value of F(s) forced by some c'≤c. Choose n>m with Φ_c(b|n)≤h_δ(n) and the corresponding c'. Different parts may use different n.
+   For Miller trees the parts are the cones above the successors of the splitting nodes. For the partition posets fix a point y∈N of a part c. The parts of c are its intersections with the clopen annuli around y. In the limit condition q the points y chosen are dense. A member of the family that is not in N contains none of them, by point-countability, so it is nowhere dense in q.
+   Members in N are avoided by the parts at some step. So q is a condition. The generic real is none of the points y.
+3. *Wide trees.* Let all nodes of p beyond a level have at least 2k successors. Call a node t good if there are a finite tree of nodes above t with at least half of the successors at each node, and conditions with these end nodes as stems which decide a given integer name. If t is not good, more than half of its successors are not good, so the nodes which are not good form a condition above t.
+   An extension of it decides the name, and its stem is good. Contradiction. So all nodes t beyond that level are good, and there is a finite bound Φ(s) for the value of F(s) under a condition which keeps the first levels. Choose n with Φ(b|n)≤h_δ(n). Before the next step pass to a level beyond which the successor numbers have grown enough.
+4. *The poset with big families (Z,S).* Let T be a finite set of nodes of S and ν an integer name. *For every finite colouring of w and every k there is a finite z above k on which the colouring is constant, such that each s∈T has some x⊆z, for which a condition with stem s∪x and below (Z,S) decides ν, and z contains a member of Z.* For Z restricted to one of the colours is big. For each s an extension of the condition with stem s and this restricted family
+   decides ν. Its stem is s∪x with x in this colour. Take the union z of these x and of the corresponding members of Z. By compactness finitely many such z are enough for all colourings with k colours. So one step of the fusion adds a finite set of members z to the new family, and has a finite bound Φ(s) for all values of ν=F(s) which are decided at these z.
+   Prune S such that only the deciding x are allowed. At step i use the name max(F_0,…,F_i), and choose n with Φ(b|n)≤h_δ(n). The generic set passes infinitely many steps. So it treats every F_j infinitely often.
+
+**Rows.** In each case V satisfies diamond, a Souslin tree S of V survives, and the last step for the plain row is harmless: a collapse adds no w1-sequences, and in the plain rows of cells 11 and 12 one tree of a pair with ccc product is forced last, and X is built from the other.
+* *Cell 4, power T and plain T* (big families), *cell 11, plain and power T* (partition posets and wide trees), *cell 12, plain and power T* (partition posets): **N fails.**
+
+*Not finished.* The same method should give the Q T rows of cells 4, 9, 11, 11P, 12, 12P and perhaps 10. The one-step property has to be proved for the coding posets.
+* Cells 11, 11P, 12, 12P: a condition is a partial function undefined on almost all of some B_i. An extension which decides F(b|n) can lose points of the set B_δ needed in the limit. In the construction for cell 12P the next point z_{n+1} of B_δ is chosen after a bound h_{n+1}, and the library proves a preservation property for that situation (`PartitionQSet/Preserve.lean`). But it bounds almost all n, and
+  the partition posets do not preserve that version (otherwise a partition would survive). I have not proved the version for infinitely many n: an extension may also shrink B_i to a B_i' whose first elements miss points z_j with j>n.
+* Cell 9: the poset with large norms has a bounding fusion in N, but the limit must also treat the points x_ξ, ξ≥δ, which are not in N. The bound Φ(s) should be uniform over the finitely many possible restrictions of these points. Not written.
+* Cell 4, Q: the posets of cell 9 and the good families. For the latter a version of item 4 for norms is needed.
+* Cells 3 and 7, Q: finite supports. One wants the Cohen reals c_δ to stay unbounded over functions computed from a real and Y_δ. With labels a and the posets with narrow sets, the statement "this function is total" depends on the condition and the label together, and the compactness argument for narrow sets then does not apply.
+* Cells 1, 5, 2B, 6B, Q: here b>aleph1 and δ cannot escape. One would need the hitting property of section 5 or 11 for countable subsets of Y_γ and the avoiding, Laver-Prikry and measured posets.
 
 ## 13. Rows
 
-Values: "-" or "+" means that this value occurs in a universe with that row. "forced" means that it is proved for the whole row. "?" means that I know neither value. [r] marks a value which rests on the report in section 12.
-"Occurs" refers to the proofs and publications cited here. None of the values obtained in sections 9-13 is in Lean.
-In no single row have I established both values of any of the three properties. Where a value is given without "forced", I do not know whether the other also occurs.
+Rows and cells are those of `notes/forcing/universe-combinations.md`. T means that there is a Souslin tree and S that there is none. "p, pl, Q" are the power, plain and Q rows. A value means that it occurs in a universe with that row; "forced" that it is proved for the whole row; "?" that I know neither value.
+None of the values from sections 7-12 is in Lean. In no row have I established both values of one property; "CH, S" would have both values of N on the strength of leads.
 
 | Row | L | N | K |
 |---|---|---|---|
 | MA(aleph1) | + forced | + forced | + forced |
-| t>aleph1, T | - forced | + forced | - (6b, 7a) |
-| t>aleph1, S | ? | + forced | ? |
-| CH, T | - forced | - (1, 5a) | - forced |
-| CH, S | - forced | - (section 7) | - forced |
-| all other rows T | - forced | next table | next table |
-| 1 pl S | + (in the library's model) | + (another model, published) | + (another model, weakly supported; LEAD from PFA(S)[S]) |
-| 6 p S, 6 pl S | + | - | - |
+| t>aleph1, T | - forced | + forced | - forced |
+| t>aleph1, S | + (8.2) | + forced | + (8.2) |
+| CH, T | - forced | - forced | - forced |
+| CH, S | - forced | LEAD: - (Hirschorn's model), LEAD: + (Eisworth) | - forced |
+| all other rows T | - forced | next table | - forced |
+| 1 pl S | + (9.1) | LEAD + | LEAD + |
+| 6 p S, 6 pl S | + (9.2) | - | - |
+| 7 pl S | + (8.4) | ? | - forced |
+| 3 pl S or 3 Q S (one of them) | + (8.4) | ? | - forced |
 | 8 pl S, 8 Q S | - | ? | - forced |
+| 9 p S, 9 pl S | + (9.3) | - | - forced |
+| 11P p S, 11P pl S | ? | LEAD - | - forced |
 | 12 and 12P, all S rows | - | ? | - forced |
-| 9 p S, 9 pl S, 11P p S, 11P pl S | ? | - | - forced |
-| 8 p S; 9 Q S; 11P Q S; 3, 4, 7, 10 and 11, all S rows | ? | ? | - forced |
+| 7 p,Q S; 8 p S; 9 Q S; 11P Q S; 3 p S; 4, 10, 11, all S rows | ? | ? | - forced |
 | 1 p S, 1 Q S; 2B, 5 and 6B, all S rows | ? | ? | ? |
 
-Eisworth's model has CH and N. It lies in "CH, S" or in "CH, T", and I do not know in which, so both values of N occur in one of these two rows.
+| Rows with a Souslin tree | N |
+|---|---|
+| p, pl of every cell other than cell 2 | - |
+| 8 Q | - |
+| 1, 2B, 3, 4, 5, 6B, 7, 9, 10, 11, 11P, 12, 12P: Q | ? |
 
-| Rows with a Souslin tree | N | K |
-|---|---|---|
-| 1, 5: p, pl | - | - |
-| 1, 5: Q | ? | - |
-| 2B: p, pl | - | - |
-| 2B: Q | ? | ? (- [r]) |
-| 6, 6B: p, pl | - | - |
-| 6B: Q | ? | ? (- [r]) |
-| 3, 7, 8, 9, 10, 11P, 12P: p, pl | - | - forced |
-| 8: Q | - | - forced |
-| 4, 11, 12: p, pl, Q; 3, 7, 9, 10, 11P, 12P: Q | ? | - forced |
+Sources for p, pl: section 11 for 1, 2B, 3, 5-9; section 12 for 4, 11, 12; models 9, 9a, 11, 11a, 13, 13a, B, B1 for 11P, 6B, 10, 12P.
+The eight rows not known to occur (cell 2, and the Q rows of cell 6) are left out. If they occur, L and K fail in those with a Souslin tree.
 
-The eight rows not known to occur (cell 2, and the Q rows of cell 6) are left out. If they occur, L fails in those with a Souslin tree.
-For 10 and 12P the models are 13, 13a, B, B1, and for 11P they are 9 and 9a.
+**Which cardinals refute L?** Not s, b, cov(M) or non(N)=aleph1 (sections 8 and 9: cells 7, 6 and 9). cof(N)=aleph1 does. For **non(M)=aleph1** I know neither a proof nor a model of L; where it holds and L is decided, L fails. cov(N)=aleph1 I leave open as well: in cell 7 I did not compute it.
 
-**Do b, cov(M), cov(N), non(M) = aleph1 refute L?** cov(M)=aleph1 does not (section 9), and neither do s or non(N). For b, cov(N) and non(M) I know neither a proof nor a model of L with SH. If the null ideal of 2^{w1} has covering number aleph1, there is a nonseparable first
-countable Corson compactum supporting a measure (Kunen and van Mill, as reported in arXiv 1511.04979, Theorem 1.3, read there), but that theorem does not say that it is HL. Where non(M)=aleph1 and L is decided under SH, L fails.
+## 14. Rules
 
-## 14. Comparison with cell 2
+LEAN: MA(aleph1) => L, N, K. Souslin tree => not L. Diamond => not N. b=aleph1 => not K. CH => not L.
+PROVED HERE: t>aleph1 => N (confirmed). diamond(s^omega) => not K (confirmed). Souslin tree => not K. CH and a Souslin tree => not N.
+PUBLISHED (read): diamond(s^omega) => not N. cof(N)=aleph1 => not L (Plebanek, arXiv 2012.01849, Theorem 1.2; the weakening from CH is credited to Kunen and van Mill).
+In letters: `C => N`, `Co => L,N,K`, `L => O`, `K => O`, `K => Hu`, `BN => ~L`, `BN, ~O => ~N`.
+Not implied: L => N, L => K, L => Hu, L => Co, `C, O => Co`; and L, N, K together do not give MA(aleph1) (section 8). O does not give L (cell 8, or CH and SH). Hu does not give K (cell 6 with SH).
 
-For cell 2 no iteration is known even as a candidate: one needs dominating and unsplit reals without Cohen reals, while an uncountable strong measure zero set survives. The notes record several lines of attack which fail. The open items here differ in kind, because the rows are realised and the question is about one space.
-The comparisons below are my judgement.
+## 15. Log of attempts
 
-| Open item | What is missing | Compared with cell 2 |
-|---|---|---|
-| N in the S rows built with R; K in 1, 2B, 5, 6B with SH | the lemma of section 11 for R or for Souslin trees as iterands | one preservation lemma, with a known difficulty for the ground-model space. **Easier.** Another space, or R built together with X, may work |
-| N in the T rows of cells 4, 11, 12 and most Q rows | the lemma of section 11 for the posets with big families, wide trees, partition posets and coding posets | **Easier**, and probably routine for some of them (GUESS) |
-| L in 8 p S, 9, 10 with SH | (*) or a measure version of it at limits of countable supports; for 9, whether Todorčević's theorem survives when only the posets keeping b=aleph1 are allowed | **Easier** or comparable |
-| L in the remaining S rows | a compact L-space which Souslin trees or R do not destroy when non(M)>aleph1, or a proof of L | comparable: no candidate construction |
-| L and K for t>aleph1 with SH | whether posets destroying a given compact L- or S-space can keep the filling function of the mixed iteration; or an iteration protecting the space, in which every Souslin tree can still be destroyed | comparable |
-| b, cov(N) or non(M)=aleph1 => not L | a construction below cof(N)=aleph1, or a model | comparable |
-| N and K in the library's model of cell 1, plain S | whether the ccc version of the axiom suffices | **Easier** or comparable |
-| Souslin tree => not K | a written proof (section 12) | not open according to two papers, but unproved here |
+Session of 22 December 2026, times UTC. These are first attempts by one worker. **Nothing below is proposed as an open problem**: the recorded time is far below the 30 minutes on each side which the owner requires.
 
-So by the rule of the brief only the items called comparable can be left as open problems. The easier ones are unfinished work. I looked for sources on compact L-spaces, S-spaces and Souslin trees by web search and in the papers cited above. I do not claim that any
-of these questions is open in the literature, or that Theorem L or section 11 is new.
+The session ran from 23:36 to 23:46. The times are for the session as a whole, not for the single questions. Attempts made before 23:36 are recorded in sections 9-12 without times.
 
-## 15. Candidates for the working list
+**L when non(M)=aleph1 and SH (rows 8 p S; 10 S; and whether non(M)=aleph1 refutes L).**
+* *For not L.* Run section 10 with a nonmeagre set {n_α : α<w1} in place of the Cohen reals. For each closed set x one needs that the point used at stage δ is Cohen over x and y_δ for all but countably many δ. A nonmeagre set gives this for one α, and diamond(non(M)) gives it for stationarily many δ. At the other stages closed sets keep being split, and the space is not HL.
+  For 8 p S one also needs (*) at limits of cofinality w of countable supports. There a generic condition over one countable model must treat uncountably many bad δ, and only those with δ outside the model are at issue.
+* *For L.* Add P*_X or P** to the Cohen iteration. The relation {(u,z) : p_z forces u∈C} is closed with nowhere dense sections, but this does not bound its projection. In fact the side conditions H put each ground model point into the closed set of points that the later V_α avoid. So these posets may make the ground reals meagre. For the space of section 10 every
+  poset which destroys it must destroy (*). Next: P_X without side conditions, for spaces other than that one.
+
+**L in 5 S and 1 p,Q S.**
+* *For L.* Does P*_X keep s=aleph1 when b>aleph1? Let p_ζ force that a_ζ∩x is finite, for the splitting sets a_ζ of the Hechler models. Let X_z be the set of j which some extension of p_z forces into x. A late a_ζ splits X_z for a fixed z. But y_ζ depends on ζ, and the neighbourhood of z on which "j is possible" holds may shrink to z as j grows. Lemma 8.3 gives finite sets L_l not contained in
+  a_ζ, and after dominating reals this is no contradiction. The same point stops the proof that P*_X keeps a tower (1 Q S).
+* *For not L.* A compact L-space survives sigma-centred posets, so all depends on the Souslin trees used as iterands (section 10, end). Next: a space whose nonmetrizable null closed sets stay ground sets.
+
+**L in 11 and 11P S.** *For not L:* diamond over CH gives an L-space, and wide trees make the old reals meagre, so (*) fails, and cof(N)>aleph1. *For L:* the posets of section 8 add Cohen reals when iterated with finite supports, and with countable supports it is not shown that they are bounding. Not pursued.
+
+**L in 3 S.** By 8.4 it holds in a universe of this cell with SH and 2^{aleph1}=c. It remains to show that the Mathias-Prikry posets keep property 3 of section 8, which gives the plain row, or to add the Q-set posets, which gives the Q row. For the latter P*_X must keep the labelled form of "B is unbounded".
+
+**K in 1 p,Q S; 2B, 5, 6B S.**
+* *For K.* P_X is ccc for compact S-spaces and keeps f filling. For s=aleph1 (cell 5) I tried a splitting family that is filling: for uncountable E there is n such that all patterns on [n,2n) occur. A common extension then only shows that x misses [n,2n) for infinitely many n. That is no contradiction. The compactness lemma 8.3 fails for S-spaces: V_α, for late α, may contain earlier points, so compatibility with a
+  member of the antichain is not an open condition on the limit points.
+* *For not K.* The space of section 7 is destroyed together with its tree. A space from diamond is kept by sigma-centred posets, but a Souslin tree used as an iterand can add an uncountable set with small closure, and for R the obstacle is described in section 11.
+
+**N in the S rows.**
+* *For not N.* With the method of section 12 the countable sets are no difficulty for posets which add no reals. What remains is the uncountable sets under R or Souslin trees (section 11).
+* *For N.* The posets P_X need a compact space. For the space of section 1 the limits of the right-separated points lie in ∪U_α, so the proof of 8.1 gives nothing, and neither does 9.1.
+
+**K and N in the Lean model of 1 pl S.** See the end of theorem 9.1. For K one must decide more than aleph1 statements about limits along ultrafilters. Next: replace X by a first countable S-space obtained from it, or bound the character.
+
+## 16. Candidates for the working list
 
 1. diamond(s^omega), or diamond(non(M)) and diamond(non(N)): refute N and K, and separate models with equal cardinals.
-2. "There is a sub-Ostaszewski space": refutes K, is preserved by property K, and is compatible with MA(sigma-centred).
+2. "There is a sub-Ostaszewski space": refutes K, follows from a Souslin tree, is preserved by property K, and is compatible with MA(sigma-centred).
 3. cof(N)=aleph1: refutes L.
-4. "There is a compact L-space of weight aleph1": refutes L, is preserved by precaliber aleph1 (zero-dimensional case, section 10), and is compatible with SH and large cov(M).
-5. MA_{aleph1}(S)[S]: implies L with t=aleph1. I do not know whether it implies N or K. PFA(S)[S] implies all three, but is only a LEAD.
+4. "There is a compact L-space of weight aleph1": is preserved by precaliber aleph1 (zero-dimensional case), and is compatible with SH and large cov(M).
+5. MA_{aleph1}(S)[S]: implies L with t=aleph1.
+6. Martin's axiom for aleph1 dense sets in the ccc posets of size aleph1 which keep a filling function: implies L, N and K, and is compatible with the failure of MA(aleph1).
+
+*What to formalise first:* theorem S(a) with section 3 (all T rows for K); theorem 8.2, where the model and its axiom are already in Lean; theorem 9.1, where only the topological part is missing; then section 10 for cell 8.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
