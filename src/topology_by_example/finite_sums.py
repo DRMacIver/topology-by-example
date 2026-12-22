@@ -293,6 +293,28 @@ def count_cnf(rows: set[str], marker: int, *, project: Iterable[int] | None = No
     if not rows:
         return 0
     n = len(next(iter(rows)))
+    indices: list[int] | None = None
+    if project is not None:
+        indices = sorted(set(project))
+        if not indices or indices[0] < 0 or indices[-1] >= n:
+            raise ValueError("expected a nonempty projection onto output columns")
+    if 24 < n <= 256 and 0 <= marker <= 2:
+        try:
+            from ._query import (
+                count_finite_sums as _rust_count_finite_sums,
+                count_finite_sums_projected as _rust_count_finite_sums_projected,
+            )
+        except ImportError:
+            _rust_count_finite_sums = None
+            _rust_count_finite_sums_projected = None
+        if indices is None and _rust_count_finite_sums is not None:
+            val = _rust_count_finite_sums([(sorted(rows), int(marker))], False)[0]
+            if val is not None:
+                return val
+        elif indices is not None and _rust_count_finite_sums_projected is not None:
+            val = _rust_count_finite_sums_projected(sorted(rows), int(marker), indices)
+            if val is not None:
+                return val
     covers = [[] for _ in range(n)]
     clauses = [(n - j,) for j in range(marker)]
     if not marker and "0" * n not in rows:
@@ -305,11 +327,8 @@ def count_cnf(rows: set[str], marker: int, *, project: Iterable[int] | None = No
             if bit == "1":
                 covers[i].append(j)
     clauses.extend((-i, *cover) for i, cover in enumerate(covers, 1))
-    if project is None:
+    if indices is None:
         return exact_model_count(n + len(rows), clauses)[0]
-    indices = sorted(set(project))
-    if not indices or indices[0] < 0 or indices[-1] >= n:
-        raise ValueError("expected a nonempty projection onto output columns")
     return exact_model_count(n + len(rows), clauses, [i + 1 for i in indices])[0]
 
 

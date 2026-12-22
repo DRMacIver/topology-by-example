@@ -3765,6 +3765,19 @@ pub fn count_finite_sums(
     .map_err(PyValueError::new_err)
 }
 
+/// Projected certified finite-sum counter (`src/topology_by_example/finite_sums.py::count_cnf`).
+/// Returns `None` if the count overflows `u64` (caller falls back to exact CNF).
+#[pyfunction]
+pub fn count_finite_sums_projected(
+    py: Python<'_>,
+    rows: Vec<String>,
+    mandatory: usize,
+    project: Vec<usize>,
+) -> PyResult<Option<u64>> {
+    py.detach(|| tbe_kernels::finitesums::count_matrix_projected(&rows, mandatory, &project))
+        .map_err(PyValueError::new_err)
+}
+
 /// Exact two-phase rational simplex (`tools/finite_t0_rules_groups.py::lp_feasible`).
 /// Returns `"overflow"` on `i128` overflow, `None` if infeasible, or `list[(num, den)]` if feasible.
 #[pyfunction]
