@@ -110,16 +110,24 @@ def sum_laws(engine: OperatorEngine, target: Sequence[str]) -> dict[str, bool]:
             cached[1] = valid
             if not valid:
                 return {}
-        for p in missing:
-            a, b, z = (op.var_for(role, var[p]) for role in ("arg1", "arg2", "result"))
-            found: bool | None = None
-            if possible(z) and possible(-z):
-                for d in (1, -1):
-                    if (not possible(d * a, d * b, -d * z) and not possible(-d * a, d * z)
-                            and not possible(-d * b, d * z)):
-                        found = d == 1
-                        break
-            law_cache[p] = found
+        if len(missing) >= 4 and hasattr(solver, "sum_laws_batch"):
+            triples = [
+                (op.var_for("arg1", var[p]), op.var_for("arg2", var[p]), op.var_for("result", var[p]))
+                for p in missing
+            ]
+            for p, found in zip(missing, solver.sum_laws_batch(guard, triples), strict=True):
+                law_cache[p] = found
+        else:
+            for p in missing:
+                a, b, z = (op.var_for(role, var[p]) for role in ("arg1", "arg2", "result"))
+                found: bool | None = None
+                if possible(z) and possible(-z):
+                    for d in (1, -1):
+                        if (not possible(d * a, d * b, -d * z) and not possible(-d * a, d * z)
+                                and not possible(-d * b, d * z)):
+                            found = d == 1
+                            break
+                law_cache[p] = found
     return {p: val for p in target if (val := law_cache.get(p)) is not None}
 
 

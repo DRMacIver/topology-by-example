@@ -602,12 +602,22 @@ class ExistingOpenProblemsIndex:
                 prop_head_to_id.setdefault(head, pid)
                 prop_head_to_id.setdefault(short_head, pid)
 
-        # Space Lean type -> space_id lookup
+        # Space Lean type -> space_id lookup, indexed by longest Lean identifier token so
+        # non-query definitions only scan the ~1–3 candidate spaces whose anchor token appears.
         space_lean_to_id: dict[str, str] = {
             ty: sid
             for sid, sp in content.spaces.items()
             if (ty := _space_lean_type(sp))
         }
+        space_by_token: dict[str, list[tuple[str, str]]] = {}
+        space_no_token: list[tuple[str, str]] = []
+        for sp_lean, sid in space_lean_to_id.items():
+            toks = _HEAD_TOKEN_RE.findall(sp_lean)
+            if toks:
+                anc = max(toks, key=len)
+                space_by_token.setdefault(anc, []).append((sp_lean, sid))
+            else:
+                space_no_token.append((sp_lean, sid))
 
         if catalogue_path.is_file():
             cat_sig = _stat_sig(catalogue_path)
@@ -693,7 +703,13 @@ class ExistingOpenProblemsIndex:
                 flat = " ".join(body.split())
                 head_pids: list[str] | None = None
                 matching_prop_ids: list[str] | None = None
-                for sp_lean, sid in space_lean_to_id.items():
+                cand_spaces: list[tuple[str, str]] = list(space_no_token)
+                sbt_get = space_by_token.get
+                for tok in set(_HEAD_TOKEN_RE.findall(flat)):
+                    bucket = sbt_get(tok)
+                    if bucket is not None:
+                        cand_spaces.extend(bucket)
+                for sp_lean, sid in cand_spaces:
                     if sp_lean in flat:
                         if matching_prop_ids is None:
                             matching_prop_ids = [pid for pid, anc in prop_anchors if not anc or anc in flat]

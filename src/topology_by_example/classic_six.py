@@ -179,7 +179,8 @@ class Ledger:
             raise ValueError("The GCH profile partition has changed")
         if any(k in ch and v.assumption in {"large", "mixed"} for k, v in witness.items()):
             raise ValueError("A claimed gap profile is compatible with CH")
-        if any(k not in ch - gch and v.assumption == "power" for k, v in witness.items()):
+        ch_minus_gch = ch - gch
+        if any(k not in ch_minus_gch and v.assumption == "power" for k, v in witness.items()):
             raise ValueError("Power witnesses must satisfy the CH rule and fail the GCH rule")
         if ((lists["plateauChRanks"] | lists["peakChRanks"]) - (ch - gch)
                 or (lists["plateauGapRanks"] | lists["peakGapRanks"]) & ch):
