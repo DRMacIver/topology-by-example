@@ -52,6 +52,8 @@ open Set Topology Cardinal unitInterval
 
 namespace TopologyByExample
 
+universe u
+
 private local instance : LocallyPathConnectedSpace I :=
   (convex_Icc (0 : ℝ) 1).locallyPathConnectedSpace
 
@@ -388,7 +390,7 @@ theorem aleph_two_le_of_not_ch (h : ¬ (𝔠 : Cardinal.{0}) = ℵ₁) :
   mk_eq ▸ InitialOrdinal.aleph_two_le_of_not_ch h
 
 /-- The cardinality is `2 ^ 𝔠` under the generalized continuum hypothesis. -/
-theorem aleph_two_not_lt_of_gch.{u} (h : Cardinals.GCH.{u}) :
+theorem aleph_two_not_lt_of_gch (h : Cardinals.GCH.{u}) :
     ¬ #(_root_.CofiniteTopology (InitialOrdinal (aleph 2))) < 2 ^ 𝔠 :=
   mk_eq ▸ InitialOrdinal.aleph_two_not_lt_of_gch h
 
