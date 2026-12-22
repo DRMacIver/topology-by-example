@@ -209,6 +209,18 @@ When two inputs agree on the hypotheses and on the signs used in all
 mixed clauses, it suffices to try one of them. Each test uses the
 complete profile of its chosen quotient.
 
+In [`frame(X,w,c,p,K,ABHDSG)`](marked_frames.py) replace the rigid
+finite quotient $X$ by one with the designated points in the
+[marking theorem](../../content/theorems/rigid-quotient-marked-fibres.md).
+The replacement preserves the 32-bit word $w$, the cut point sign
+$c$, the pointed contraction sign $p$ and rigidity. The replay checks
+that these determine a unique complete finite T₀ profile, and
+`--proofs` checks each application of `frameWord` to its original
+finite input. The first five bits in the final argument are the
+choices of the marking theorem. The last records commutativity.
+In the finite case take fibre size two for $G=1$ and three for
+$G=0$. In the remaining cases use the cardinal in $K$.
+
 Over an infinite quotient without a cut point,
 [`middle(X,K,a,b,d)`](../../content/theorems/infinite-marked-indiscrete-fibres.md)
 uses singleton, doubleton or ordinary fibres according as each of

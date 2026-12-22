@@ -178,6 +178,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed
   point in the absence of isolated or closed points.
+  `ArtinianFiniteUnitMovingMinima` treats moving closed points when
+  no isolated points are present.
+  `ArtinianCountableFixed` uses least upper bounds of sequences to
+  obtain the homeomorphism fixed-point property under countable
+  compactness, coherence and rational acyclicity in the T₀ case.
   `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
   homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
   `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
@@ -240,6 +245,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   property and the four-point bound alongside the 32 finite coordinates.
   `ArtinianFiniteUnitFrameProduct` gives rigid products with short branches
   for use as quotients.
+  `ArtinianFiniteUnitFrameLower`, `ArtinianFiniteUnitFrameBranch`,
+  `ArtinianFiniteUnitFrameSites`, `ArtinianFiniteUnitFrameExistence` and
+  `ArtinianFiniteUnitFrameFinish` prepare such quotients with prescribed
+  isolated and closed points for fibre markings.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed

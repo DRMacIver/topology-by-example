@@ -25,6 +25,7 @@ import ends
 import finite
 import marked
 import marked_bounded
+import marked_frames
 import marked_infinite
 import marked_layers
 import marked_more
@@ -380,6 +381,8 @@ def main():
         ("uniform products", products.uniform),
         ("marked fibres", marked.marked),
         ("other finite quotient markings", marked_more.marked_more),
+        ("framed rigid quotients", lambda c, th, d: marked_frames.marked_frames(
+            c, th, d, proofs=args.proofs)),
         ("infinite quotient markings", marked_infinite.marked_infinite),
         ("retaining closed points", marked_layers.marked_layers),
         ("bounded finite fibres", marked_bounded.marked_bounded),

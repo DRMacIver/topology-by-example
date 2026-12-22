@@ -680,7 +680,12 @@ public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitCycle
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitDiagonal
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitDoubles
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitExtensions
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitFrameBranch
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitFrameExistence
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitFrameFinish
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitFrameLower
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitFrameProduct
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitFrameSites
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitLeaves
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMaps
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMarkers
@@ -1420,6 +1425,7 @@ public import TopologyByExample.Theorems.ArtinianClosedProduct
 public import TopologyByExample.Theorems.ArtinianCompactControl
 public import TopologyByExample.Theorems.ArtinianConstructions
 public import TopologyByExample.Theorems.ArtinianContractions
+public import TopologyByExample.Theorems.ArtinianCountableFixed
 public import TopologyByExample.Theorems.ArtinianCovers
 public import TopologyByExample.Theorems.ArtinianCoversBase
 public import TopologyByExample.Theorems.ArtinianCyclicOrder
@@ -1451,6 +1457,7 @@ public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreTorsion
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFrame
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFrameModels
 public import TopologyByExample.Theorems.ArtinianFiniteUnitMovingCut
+public import TopologyByExample.Theorems.ArtinianFiniteUnitMovingMinima
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianHSpace
 public import TopologyByExample.Theorems.ArtinianHomotopy
