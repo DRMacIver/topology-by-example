@@ -1,8 +1,13 @@
 """Order inference, verification boundaries, and finite cardinal conventions."""
+import re
+from pathlib import Path
+
 import pytest
 
-from topology_by_example.cardinals import NS, deduce, read_computations
+from topology_by_example.cardinals import BRIDGES, NS, RELATIONAL_CARDINAL_LAWS, deduce, read_computations
 from topology_by_example.content import Content
+
+LEAN = Path(__file__).resolve().parents[1] / "lean"
 
 
 def test_finite_sizes_are_not_floored():
@@ -230,3 +235,21 @@ def test_finite_calculator():
         assert.equal(f(6,5,5,5,5,5).possible, false);
         assert.equal(f(NaN,0,0,0,0,0).possible, undefined);
     """, str(source)], check=True)
+
+
+def test_cited_theorems_are_declared_in_the_module_given():
+    """An emitted proof imports just the given modules, so each must declare the theorem cited."""
+    from topology_by_example.query_kb import _make_mod_resolver
+
+    modules_for, _ = _make_mod_resolver()
+    cited = [(law.id, law.lean, [law.lean_module]) for law in RELATIONAL_CARDINAL_LAWS]
+    cited += [(prop, bridge.proof, modules_for(bridge.proof)) for prop, bridge in BRIDGES.items()]
+    missing = []
+    for source, text, modules in cited:
+        for theorem in re.findall(r"TopologyByExample\.[\w.]*\w", text):
+            name = re.sub(r"\.(mpr?|symm|trans|le|ge)$", "", theorem).rsplit(".", 1)[1]
+            declaration = re.compile(rf"^(?:protected )?(?:theorem|lemma) (?:\w+\.)*{re.escape(name)}\b", re.M)
+            files = [LEAN / (module.replace(".", "/") + ".lean") for module in modules if module]
+            if not any(declaration.search(f.read_text(encoding="utf-8")) for f in files):
+                missing.append((source, theorem, modules))
+    assert not missing
