@@ -84,6 +84,8 @@ kolmogorov-quotient acyclic basically-disconnected compact-open-basis ~countable
 kolmogorov-quotient core-compact countable-homeomorphism-group ~limit-point-compact pseudocompact pseudonormal
 kolmogorov-quotient countable-dimensional ~countably-compact countably-metacompact extremally-disconnected finitely-generated-homology pseudonormal torsion-homeomorphism-group
 kolmogorov-quotient abelian-homeomorphism-group closed-discrete-continuum compact-open-basis pseudocompact pseudonormal
+kolmogorov-quotient regular second-countable locally-compact locally-connected ~locally-path-connected
+kolmogorov-quotient regular second-countable locally-compact locally-connected connected ~path-connected
 """
 
 

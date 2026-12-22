@@ -641,14 +641,15 @@ def _subtract_pending(plain: ScopeBounds, th: TheoryCNF, eng: OperatorEngine,
         for row in closure_rows
     )
 
-    def settled(count, lower: int) -> int:
-        covered = count(cubes.excluded) - count(cubes.clauses)
-        return max(0, covered - max(0, lower - elsewhere))
+    def settled(upper: int, uncovered: int, lower: int) -> int:
+        return max(0, upper - uncovered - max(0, lower - elsewhere))
 
-    pending = settled(lambda cl: th.count_zfc(proj, extra_clauses=cl)[0], plain.l_zfc_eff)
+    pending = settled(
+        plain.u_zfc, th.count_zfc(proj, extra_clauses=cubes.pending)[0], plain.l_zfc_eff)
     # The consistent rows are a subset, so nothing pending in ZFC means nothing here.
     pending_cons = pending and settled(
-        lambda cl: th.count_all_conditional_union(proj, extra_clauses=cl)[0], plain.l_cons_eff)
+        plain.u_cons, th.count_all_conditional_union(proj, extra_clauses=cubes.pending)[0],
+        plain.l_cons_eff)
     return replace(
         plain, pending_rows=pending, collapsed_rows=pending,
         u_zfc_reduced=plain.u_zfc - pending, u_cons_reduced=plain.u_cons - pending_cons,

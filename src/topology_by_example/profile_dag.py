@@ -689,6 +689,9 @@ class CompiledOperator:
         return v if value else -v
 
 
+#: The verified theorem that the operators it concerns do not change the Kolmogorov quotient.
+SAME_QUOTIENT = "blow-ups-same-kolmogorov-quotient"
+
 _THEORY_COPIES_CACHE: dict[tuple[int, int, int], tuple[tuple[Clause, ...], frozenset[Clause], list[Clause]]] = {}
 
 
@@ -793,6 +796,12 @@ class OperatorEngine:
                     held = theory_copies[arity] = (zfc_set, s_list)
             return held
 
+        # A blow-up Y of X has the same Kolmogorov quotient as X, namely X itself when X is T0. So
+        # each theorem on the quotient also relates Y to X, with no theorem of its own.
+        same = self.content.theorems.get(SAME_QUOTIENT)
+        blow_ups = (set(same.concerns.get("operators", ())) - {"kolmogorov-quotient"}
+                    if same is not None and same.status == "lean" and "t0" in self.theory.var else set())
+
         for op_id, op in sorted(self.content.operators.items()):
             if only is not None and op_id not in only:
                 continue
@@ -809,7 +818,10 @@ class OperatorEngine:
                     if t.kind == "transfer" and t.status == "lean" and not t.axioms and t.operator:
                         by_op[t.operator].append(t)
             theorems = by_op.get(op_id, [])
-            if not theorems:
+            derived = [(t, False) for t in theorems]
+            if op_id in blow_ups:
+                derived += [(t, True) for t in by_op.get("kolmogorov-quotient", ())]
+            if not derived:
                 if op_cache is not None:
                     op_cache[op_id] = None
                 continue
@@ -835,7 +847,7 @@ class OperatorEngine:
             clauses: set[Clause] = set()  # the transfer clauses that the theory does not hold
 
             used = 0
-            for t in theorems:
+            for t, swapped in derived:
                 cond_lits: list[int] = []
                 ok = True
                 for targ, cond_name in (t.conditions or ()):
@@ -893,6 +905,16 @@ class OperatorEngine:
 
                 if raw_clauses:
                     used += 1
+                    if swapped:
+                        # The blow-up is the argument of the quotient and X, being T0, its result.
+                        # An unconditional equivalence passes through both quotients, so needs no T0.
+                        guard = [] if t.rule == "iff-all" and not cond_lits else [-self.theory.var["t0"]]
+                        swap = {0: res_off, 1: arg1_off}
+                        raw_clauses = [
+                            guard + [(1 if x > 0 else -1) * (swap[(abs(x) - 1) // n] + (abs(x) - 1) % n + 1)
+                                     for x in rc]
+                            for rc in raw_clauses
+                        ]
                     for rc in raw_clauses:
                         s = set(rc)
                         if s and not any(-x in s for x in s):
