@@ -3562,6 +3562,10 @@ def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | No
 CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any",
     (NONEMPTY, "attached-lines"): "all",
+    (NONEMPTY, "indiscrete-double"): "all",
+    (NONEMPTY, "private-extension"): "all",
+    (NONEMPTY, "countable-power"): "all",
+    (NONEMPTY, "kolmogorov-quotient"): "all",
     (NONEMPTY, "uniform-cone"): "always",
     (NONEMPTY, "wedge"): "always",
     (NONEMPTY, "indiscrete-tail-blowup"): "always",
@@ -3572,6 +3576,8 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "s3-decorated-suspension"): "always",
     (NONEMPTY, "two-pole-extension"): "always",
     (NONEMPTY, "closed-extension"): "always",
+    (NONEMPTY, "open-extension"): "always",
+    (NONEMPTY, "one-point-compactification"): "always",
 }
 
 _CONDITION_TRANSFERS_BY_OP: dict[str, tuple[tuple[str, str], ...]] = {}

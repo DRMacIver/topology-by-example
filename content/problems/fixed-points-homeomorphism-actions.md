@@ -6,7 +6,8 @@ literature_search: "We checked the study examples, the monograph bibliography an
 studies: [homeomorphism-groups]
 properties: [t0, countable-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, bihomogeneous, strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, t1, t2, compact, connected, metrizable]
 combinations:
-  - [homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, countable-dense-homogeneous, t1, connected]
+  - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, countable-dense-homogeneous, t1, connected]
+  - [homogeneous, ~bihomogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, countable-dense-homogeneous, t1, connected]
   - [~torsion-homeomorphism-group, homogeneous, homeomorphism-fixed-point-property, compact, ~metrizable]
   - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~connected]
   - [~compact-open-homeo-group, homogeneous, ~bihomogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous]
@@ -22,12 +23,16 @@ Each question asks for a single space satisfying all the conditions given.
 
 Is there a $T_0$ space that is homogeneous, has the homeomorphism fixed-point property, is
 not strongly locally homogeneous, is countable dense homogeneous, is $T_1$, and is
-connected?
+connected, and in addition either has a homeomorphism group that is topological in the
+compact-open topology or fails to be bihomogeneous?
 
-The long line has the required fixed points but also has local motions. A different approach
-is to make lines in a projective plane closed, allowing countable exceptional sets in the
-description of closed sets. One must recover the projective lines from the topology and rule
-out additional homeomorphisms.
+The product of a free ultrafilter space on a countable set with the long line shows that
+such a space exists without these extra conditions: it is bihomogeneous, and its homeomorphism
+group is not topological in the compact-open topology. Requiring either continuous group
+operations in the compact-open topology or failure of bihomogeneity rules out that product.
+A different approach is to make lines in a projective plane closed, allowing countable
+exceptional sets in the description of closed sets, though one must recover the projective
+lines from the topology and rule out additional homeomorphisms.
 
 ### A homeomorphism of infinite order on a nonmetrizable compact homogeneous space with fixed points
 

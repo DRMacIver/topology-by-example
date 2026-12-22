@@ -8360,6 +8360,10 @@
     {
       "pattern": "11111111111111111111111",
       "recipe": "one-point-space"
+    },
+    {
+      "pattern": "00000011001110101001000",
+      "recipe": "product(free-ultrafilter-topology, long-line)"
     }
   ]
 }
