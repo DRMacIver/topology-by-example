@@ -376,16 +376,21 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
         content_mod._python_shared(c, (), None, (), True)
         content_mod._python_shared(c, ("ch",), None, (), True)
 
-        # Partition spaces across workers: split the largest operators (sum/product) evenly and
-        # keep small operators and conditional-axiom requirement groups together so each
-        # `_python_shared` entry is built at most once.
-        by_op: dict[str | None, list[tuple[int, str]]] = {}
+        # Group ALL spaces with non-empty axiom requirements by requirement tuple so each
+        # conditional-axiom `_python_shared` table (27k clauses) is built on at most one worker
+        # (including operator spaces whose leaves require axioms).
+        by_req: dict[tuple[str, ...], list[tuple[int, str]]] = {}
+        plain_by_op: dict[str | None, list[tuple[int, str]]] = {}
         for item in indexed:
-            by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
+            req = content_mod.space_requirements(c, item[1])
+            if req:
+                by_req.setdefault(req, []).append(item)
+            else:
+                plain_by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
         chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
         loads = [0] * n_workers
-        none_items = by_op.pop(None, [])
-        large_ops = [op for op, items in by_op.items() if len(items) > 100]
+        plain_none = plain_by_op.pop(None, [])
+        large_ops = [op for op, items in plain_by_op.items() if len(items) > 100]
         # Pre-warm shared Python reference structures for split large operators before forking so
         # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
         for op in large_ops:
@@ -393,27 +398,20 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
             roles = tuple(f"arg{k}" for k in range(1, arity + 1))
             content_mod._python_shared(c, (), op, roles, True)
             content_mod._python_shared(c, ("ch",), op, roles, True)
+        for req_items in sorted(by_req.values(), key=len, reverse=True):
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].extend(req_items)
+            loads[target] += len(req_items) + 30
         for op in large_ops:
-            items = by_op.pop(op)
+            items = plain_by_op.pop(op)
             for k, item in enumerate(items):
                 w = k % n_workers
                 chunks[w].append(item)
                 loads[w] += 1
-        for op_items in sorted(by_op.values(), key=len, reverse=True):
+        for op_items in sorted(plain_by_op.values(), key=len, reverse=True):
             target = min(range(n_workers), key=loads.__getitem__)
             chunks[target].extend(op_items)
             loads[target] += len(op_items) + 10
-        # Keep non-operator spaces with the same non-empty axiom requirements on the same worker
-        # so conditional-axiom `_python_shared` tables (27k clauses each) are never built twice.
-        by_req: dict[tuple[str, ...], list[tuple[int, str]]] = {}
-        for item in none_items:
-            req = content_mod.space_requirements(c, item[1])
-            by_req.setdefault(req, []).append(item)
-        plain_none = by_req.pop((), [])
-        for req_items in sorted(by_req.values(), key=len, reverse=True):
-            target = min(range(n_workers), key=loads.__getitem__)
-            chunks[target].extend(req_items)
-            loads[target] += len(req_items) + 25
         for item in plain_none:
             target = min(range(n_workers), key=loads.__getitem__)
             chunks[target].append(item)
