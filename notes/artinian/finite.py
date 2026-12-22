@@ -7,7 +7,7 @@ from topology_by_example.finite_profiles import COORDINATES
 
 NS = "TopologyByExample.FinitePoset."
 MODULES = ["TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnit" + suffix
-           for suffix in ("Doubles", "Pairs", "Sum")]
+           for suffix in ("Doubles", "Pairs", "Sum", "Diagonal", "AsphericalSum")]
 
 
 def bit(word, name):
@@ -66,6 +66,10 @@ def extensions(words):
             # Vary the stabilizer without changing the prescribed algebraic invariants.
             augmented = decorate(w, False, bool(w & ABELIAN), semi, fixed)
             offer("forceStabilizersWord", (w,), augmented, cut, True)
+            if w & ABELIAN and not fixed:
+                for a in (False, True):
+                    moved = decorate(w, False, a, semi, False)
+                    offer("diagonalWord", (w,), moved, cut, False)
             if w & RIGID:
                 for g, a in ((False, False), (False, True), (True, True)):
                     marked = decorate(w, g, a, semi, True)
@@ -74,14 +78,22 @@ def extensions(words):
     # One summand has Euler characteristic zero, so the sign for the sum
     # equals the conjunction. The first summand can be marked independently.
     for w, u in product(rigid, repeat=2):
-        if not bit(w, "connected") or not ((w | u) & EULER):
+        if not bit(w, "connected"):
+            continue
+        zero = (w | u) & EULER
+        if not zero and (w != u or bit(w, "discrete") or not bit(w, "aspherical")
+                         or not bit(w, "finite-fundamental-group")):
             continue
         for a, semi in product((False, True), repeat=2):
             if semi and not u & SEMI:
                 continue
             left = decorate(w, False, a, semi, True)
             output = ((COMMON | RIGID | ABELIAN | EULER) & left & u) | (EITHER & (left | u))
-            offer("sumRigidWord", (w, u), output, False, False)
+            if zero:
+                offer("sumRigidWord", (w, u), output, False, False)
+            else:
+                # Both summands are aspherical with finite fundamental groups.
+                offer("sumRigidSelfWord", (w,), output, False, False)
     return results
 
 

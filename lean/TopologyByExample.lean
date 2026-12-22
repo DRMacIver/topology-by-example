@@ -668,9 +668,12 @@ public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
 public import TopologyByExample.Slices.Dispersion
 public import TopologyByExample.Slices.FiniteT0.Acyclic84Homology
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitAsphericalSum
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitColours
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitColumns
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitControl
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitCycle
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitDiagonal
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitDoubles
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitExtensions
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitLeaves
@@ -1388,6 +1391,7 @@ public import TopologyByExample.Theorems.ArtinianAlgebra
 public import TopologyByExample.Theorems.ArtinianAlgebraFixed
 public import TopologyByExample.Theorems.ArtinianAlgebraRetraction
 public import TopologyByExample.Theorems.ArtinianChains
+public import TopologyByExample.Theorems.ArtinianCompactControl
 public import TopologyByExample.Theorems.ArtinianConstructions
 public import TopologyByExample.Theorems.ArtinianContractions
 public import TopologyByExample.Theorems.ArtinianCovers
@@ -1399,6 +1403,7 @@ public import TopologyByExample.Theorems.ArtinianExtensions
 public import TopologyByExample.Theorems.ArtinianFibres
 public import TopologyByExample.Theorems.ArtinianFiniteUnit
 public import TopologyByExample.Theorems.ArtinianFiniteUnitBeat
+public import TopologyByExample.Theorems.ArtinianFiniteUnitComponents
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianHSpace
 public import TopologyByExample.Theorems.ArtinianHomotopy
@@ -1422,7 +1427,11 @@ public import TopologyByExample.Theorems.ArtinianOrdinalFibresPoints
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresSize
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresStabilizers
 public import TopologyByExample.Theorems.ArtinianOrdinalModels
+public import TopologyByExample.Theorems.ArtinianOrdinalTails
 public import TopologyByExample.Theorems.ArtinianPaths
+public import TopologyByExample.Theorems.ArtinianProductActions
+public import TopologyByExample.Theorems.ArtinianProductCovers
+public import TopologyByExample.Theorems.ArtinianProductFixed
 public import TopologyByExample.Theorems.ArtinianQuotient
 public import TopologyByExample.Theorems.ArtinianSize
 public import TopologyByExample.Theorems.ArtinianSplits
