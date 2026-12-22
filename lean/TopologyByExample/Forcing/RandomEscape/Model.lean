@@ -12,7 +12,7 @@ public import TopologyByExample.Forcing.FSRandom.Model
 # Escape together with the properties of Model A
 
 Use the same generic as in the construction of Model A for the escape
-theorem and all twelve conclusions about the extension.
+theorem and all thirteen conclusions about the extension.
 
 The assembly of Model A adapts the proof in `FSRandom.Model` written by
 Gemini (Google's AI model) under the direction of David R. MacIver.
@@ -38,7 +38,8 @@ theorem exists_model :
       ¬ MeagreCoveringEqAleph1In N.carrier ∧ ¬ DominatingNumberEqAleph1In N.carrier ∧
       ¬ ExistsSierpinskiSetIn N.carrier ∧ ¬ MeagreUniformityEqAleph1In N.carrier ∧
       ¬ ExistsLuzinSetIn N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
-      TowerNumberEqAleph1In N.carrier ∧ ExistsBinarySouslinTreeIn N.carrier := by
+      SplittingNumberEqAleph1In N.carrier ∧ TowerNumberEqAleph1In N.carrier ∧
+      ExistsBinarySouslinTreeIn N.carrier := by
   obtain ⟨M, _, hgch, _, hd⟩ := exists_ctm_constructible.{u}
   have hch := gchIn_implies_chIn hgch
   obtain ⟨T, ht, htree⟩ := diamondIn_implies_existsBinarySouslinTreeIn hd
@@ -58,6 +59,7 @@ theorem exists_model :
     fsRandom_not_meagreUniformityEqAleph1In M hb hbf hef hstage hgood hi hif hspec hg,
     fsRandom_not_existsLuzinSetIn M hb hbf hef hstage hgood hi hif hspec hg,
     fsRandom_boundingNumberEqAleph1In M hch hb hbf he hstage hg,
+    fsRandom_splittingNumberEqAleph1In M hch hb hbf he hstage hg,
     fsRandom_towerNumberEqAleph1In M hch hb hbf he hstage hg,
     ⟨T, subset_genericExtension P hg.one_mem ht,
       fsRandom_preserves_binarySouslinTree M hb hbf hs (ZFSet.mem_insert _ _) hg ht htree⟩⟩

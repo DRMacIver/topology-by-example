@@ -20,13 +20,16 @@ import all TopologyByExample.Forcing.FSRandom.BoundingSkolem
 This module proves that in the length-`ω₂` finite-support iteration of single-real random forcing
 over a countable transitive model `M ⊨ CH`:
 
-1. `fsRandom_boundingNumberEqAleph1In`: the ground-model reals `omegaFunsIn M` remain unbounded in
+* `fsRandom_ground_bound`: the old functions eventually below a single new function have a
+  common eventual bound in the ground model. This also gives preservation of splitting.
+* `fsRandom_boundingNumberEqAleph1In`: the ground-model reals `omegaFunsIn M` remain unbounded in
    `M[G]`, so `BoundingNumberEqAleph1In M[G]` (`𝔟 = ℵ₁`).
-2. `boundingNumberEqAleph1In_implies_towerNumberEqAleph1In`: the general ZFC inequality `𝔱 ≤ 𝔟`
+* `boundingNumberEqAleph1In_implies_towerNumberEqAleph1In`: the general ZFC inequality `𝔱 ≤ 𝔟`
    (`BoundingNumberEqAleph1In M → TowerNumberEqAleph1In M`).
-3. `fsRandom_towerNumberEqAleph1In`: consequently `TowerNumberEqAleph1In M[G]` (`𝔱 = ℵ₁`).
+* `fsRandom_towerNumberEqAleph1In`: consequently `TowerNumberEqAleph1In M[G]` (`𝔱 = ℵ₁`).
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The uniform bound was added by Codex (OpenAI's AI model) under the same direction.
 -/
 
 @[expose] public section
@@ -256,8 +259,8 @@ private theorem fsRnd_skolem_diag {M : Set ZFSet.{u}} [TransitiveModel M]
   obtain ⟨f, hfM, hfDom⟩ := fsRnd_exists_diag_fun hX₀M hX₀Cnt hX₀Pred
   exact ⟨f, hfM, fun U hUP h0U => hfDom U (ZFSet.mem_sep.mpr ⟨hUP, h0U⟩)⟩
 
-/-- Subhelper: transfinite induction on `α ≤ ω₂^M` showing that every `(α, U)` in the Skolem
-closure `X = ⋃ ran seq` is escaped by the diagonalizing function `f`. -/
+/-- Escaping the stage-zero names suffices to escape every name in the closure, by induction
+on the stage. The same closure works for all ground functions `f`. -/
 private theorem fsRnd_skolem_all_escapes (M : CTM.{u}) {book eBook U₀ seq f : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
@@ -274,12 +277,11 @@ private theorem fsRnd_skolem_all_escapes (M : CTM.{u}) {book eBook U₀ seq f : 
       fsRndSkolemStep M.carrier (fsIterLe M.carrier book (aleph2In M.carrier)) eBook U₀
         n (restrict seq n) (apply seq n))
     (hfW : ∀ m ∈ ZFSet.omega.{u}, apply f m ∈ ZFSet.omega.{u})
-    (hfDom : ∀ U ∈ TransitiveModel.powersetIn M.carrier
+    (hzero : ∀ U ∈ TransitiveModel.powersetIn M.carrier
         (ZFSet.prod (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})
           (fsDomain M.carrier (aleph2In M.carrier))),
       ZFSet.pair ∅ U ∈ ZFSet.sUnion (ran seq) →
-      ∃ N₀ ∈ ZFSet.omega.{u}, ∀ m ∈ ZFSet.omega.{u}, N₀ ⊆ m →
-        ∃ k ∈ apply f m, ZFSet.pair (ZFSet.pair m k) ∅ ∈ U) :
+      fsRndEscapes M.carrier (fsIterLe M.carrier book (aleph2In M.carrier)) f ∅ U) :
     let Ins2 := insert (aleph2In M.carrier) (aleph2In M.carrier)
     let PCont := TransitiveModel.powersetIn M.carrier
       (ZFSet.prod (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u})
@@ -312,7 +314,7 @@ private theorem fsRnd_skolem_all_escapes (M : CTM.{u}) {book eBook U₀ seq f : 
     · exact isOrdinal_aleph2In
     · exact isOrdinal_aleph2In.mem h
   by_cases hα0 : α = ∅
-  · subst hα0; exact fsRndEscapes_zero hBookM hBookFunc (hfDom U hUP hαUX)
+  · subst hα0; exact hzero U hUP hαUX
   obtain ⟨Y, hYR, hInY⟩ := ZFSet.mem_sUnion.mp hαUX
   obtain ⟨k, hkY⟩ := mem_ran.mp hYR
   have hkW := (ZFSet.pair_mem_prod.mp (hSeqFunc.1 hkY)).1
@@ -417,10 +419,10 @@ private theorem fsRnd_skolem_all_escapes (M : CTM.{u}) {book eBook U₀ seq f : 
               exact ZFSet.pair_mem_prod.mpr ⟨hmk, fsDomain_mono hβM aleph2In_mem hβSub2 hqβ⟩⟩
           exact ih β hβα (ZFSet.mem_insert_of_mem _ hβ2) _ hProjPCont (hNextSubX hInNext)
 
-/-- **Model A bounding number (`𝔟 = ℵ₁`)**: in the length-`ω₂` finite-support iteration of
-single-real random forcing over `M ⊨ CH`, the ground-model reals `omegaFunsIn M` remain unbounded
-in `M[G]`, so `BoundingNumberEqAleph1In M[G]`. -/
-theorem fsRandom_boundingNumberEqAleph1In (M : CTM.{u}) (hCH : CHIn M.carrier)
+/-- Every function in the extension has a ground-model bound for the ground-model functions
+it eventually dominates. A ground function escaping this bound escapes all stage-zero names
+in the countable closure and hence the original name. -/
+theorem fsRandom_ground_bound (M : CTM.{u})
     {book eBook : ZFSet.{u}}
     (hBookM : book ∈ M.carrier)
     (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
@@ -429,29 +431,18 @@ theorem fsRandom_boundingNumberEqAleph1In (M : CTM.{u}) (hCH : CHIn M.carrier)
       FSRandomStageWith M.carrier α (fsIterLe M.carrier book α) (apply book α) (apply eBook α))
     {G : Set ZFSet.{u}}
     (hG : IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
-      (ZFSet.mem_insert _ _)) G) :
-    BoundingNumberEqAleph1In (M.extend (fsIterPoset M.carrier book hBookM hBookFunc
-      (aleph2In M.carrier) (ZFSet.mem_insert _ _)) hG).carrier := by
+      (ZFSet.mem_insert _ _)) G) {g : ZFSet.{u}}
+    (hg : g ∈ omegaFunsIn (M.extend (fsIterPoset M.carrier book hBookM hBookFunc
+      (aleph2In M.carrier) (ZFSet.mem_insert _ _)) hG).carrier) :
+    ∃ b ∈ omegaFunsIn M.carrier, ∀ f ∈ omegaFunsIn M.carrier,
+      EventuallyLe f g → EventuallyLe f b := by
   have : TransitiveModel M.carrier := M.model
   have hTrans := TransitiveModel.trans (M := M.carrier)
   have hW : ZFSet.omega.{u} ∈ M.carrier := TransitiveModel.omega_mem
   have hWW := TransitiveModel.prod_mem hW hW
-  have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   let hω2Ins : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
     ZFSet.mem_insert _ _
   let P₂ := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier) hω2Ins
-  let MG := (M.extend P₂ hG).carrier
-  have : TransitiveModel MG := (M.extend P₂ hG).model
-  have hSubMG : M.carrier ⊆ MG := subset_genericExtension P₂ hG.one_mem
-  have hCCC₂ : HasCCC M.carrier P₂ := fsIter_hasCCC M hBookM hBookFunc _ hω2Ins
-  have h1Eq : aleph1In MG = aleph1In M.carrier := ccc_aleph1In_eq M P₂ hCCC₂ hG
-  have hInjM : HasInjectionIn M.carrier (omegaFunsIn M.carrier) (aleph1In M.carrier) :=
-    hasInjectionIn_trans omegaFunsIn_mem (TransitiveModel.powersetIn_mem hW) h1M
-      rnd_hasInjectionIn_omegaFunsIn_powerset hCH
-  refine ⟨omegaFunsIn M.carrier, hSubMG omegaFunsIn_mem,
-    h1Eq ▸ (let ⟨f, hfM, hfInj⟩ := hInjM; ⟨f, hSubMG hfM, hfInj⟩),
-    fun f hf => let ⟨hfM, hfF⟩ := mem_omegaFunsIn.mp hf; mem_omegaFunsIn.mpr ⟨hSubMG hfM, hfF⟩,
-    fun g hg => ?_⟩
   obtain ⟨U₀, hU₀M, hU₀Pred, hU₀Agree⟩ := fsRnd_exists_global_predenseName M hBookM hBookFunc hG hg
   let Ins2 := insert (aleph2In M.carrier) (aleph2In M.carrier)
   let Cont := ZFSet.prod (ZFSet.prod ZFSet.omega.{u} ZFSet.omega.{u}) P₂.P
@@ -466,16 +457,41 @@ theorem fsRandom_boundingNumberEqAleph1In (M : CTM.{u}) (hCH : CHIn M.carrier)
   obtain ⟨seq, hSeqFuns, hSeqStep⟩ :=
     fsRnd_exists_skolem_closure M hBookM hBookFunc heBookM heBookSpec hU₀M hU₀Pred
   obtain ⟨_, hSeqFunc⟩ := (TransitiveModel.mem_funsIn hW hPUnivM).mp hSeqFuns
-  obtain ⟨f, hfM, hfDom⟩ := fsRnd_skolem_diag hSeqFuns hSeqStep
+  obtain ⟨b, hbM, hbDom⟩ := fsRnd_skolem_diag hSeqFuns hSeqStep
+  refine ⟨b, hbM, fun f hfM hfg ↦ ?_⟩
+  by_contra hfb
   have hfW : ∀ m ∈ ZFSet.omega.{u}, apply f m ∈ ZFSet.omega.{u} :=
     fun m hm => apply_mem_codomain (mem_omegaFunsIn.mp hfM).2 hm
   have hU₀InX : ZFSet.pair (aleph2In M.carrier) U₀ ∈ ZFSet.sUnion (ran seq) :=
     ZFSet.mem_sUnion.mpr ⟨apply seq ∅, mem_ran.mpr ⟨∅, pair_apply_mem
       (isFunction_of_isFunc hSeqFunc) ((dom_eq_of_isFunc hSeqFunc).symm ▸ ZFSet.omega_zero)⟩,
       (hSeqStep ∅ ZFSet.omega_zero).2.2.1 rfl⟩
+  have hzero : ∀ U ∈ PCont, ZFSet.pair ∅ U ∈ ZFSet.sUnion (ran seq) →
+      fsRndEscapes M.carrier P₂.le f ∅ U := by
+    intro U hU hpair p hp n hn
+    obtain ⟨n₀, hn₀, hle⟩ := hbDom U hU hpair
+    obtain ⟨m, hm, hnm, k, hkb, hkU⟩ :
+        ∃ m ∈ ZFSet.omega, n ⊆ m ∧ ∃ k ∈ apply f m, ZFSet.pair (ZFSet.pair m k) ∅ ∈ U := by
+      by_contra h
+      obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
+      obtain ⟨j, rfl⟩ := mem_omega_iff.mp hn₀
+      refine hfb ⟨zfNat (max i j), zfNat_mem_omega _, fun m hm hmax ↦ ?_⟩
+      have hi : zfNat i ⊆ m := fun _ hz ↦ hmax (zfNat_subset_iff.mpr (le_max_left i j) hz)
+      have hj : zfNat j ⊆ m := fun _ hz ↦ hmax (zfNat_subset_iff.mpr (le_max_right i j) hz)
+      obtain ⟨k, hk, hpair'⟩ := hle m hm hj
+      rcases (isOrdinal_omega.mem (hfW m hm)).mem_trichotomous
+          (isOrdinal_omega.mem (apply_mem_codomain (mem_omegaFunsIn.mp hbM).2 hm)) with lt | eq | gt
+      · exact (isOrdinal_omega.mem
+          (apply_mem_codomain (mem_omegaFunsIn.mp hbM).2 hm)).isTransitive _ lt
+      · rw [eq]
+      · exact (h ⟨m, hm, hi, k, (isOrdinal_omega.mem (hfW m hm)).isTransitive _ gt hk, hpair'⟩).elim
+    have hp₂ : p ∈ P₂.P := fsDomain_mono (TransitiveModel.empty_mem M.carrier)
+      aleph2In_mem (ZFSet.empty_subset _) hp
+    exact ⟨m, hm, hnm, k, hkb, ∅, empty_mem_fsDomain (TransitiveModel.empty_mem M.carrier),
+      hkU, p, hp, P₂.le_refl _ hp₂, P₂.le_one _ hp₂⟩
   have hEscU₀ := fsRnd_skolem_all_escapes M hBookM hBookFunc heBookM heBookSpec
-    hSeqFuns hSeqStep hfW hfDom (aleph2In M.carrier) hω2Ins U₀ hU₀PCont hU₀InX
-  refine ⟨f, hfM, fun ⟨N, hNW, hDomG⟩ => ?_⟩
+    hSeqFuns hSeqStep hfW hzero (aleph2In M.carrier) hω2Ins U₀ hU₀PCont hU₀InX
+  obtain ⟨N, hNW, hDomG⟩ := hfg
   let DN := ZFSet.sep (fun q => ∃ m ∈ ZFSet.omega.{u}, N ⊆ m ∧ ∃ k ∈ apply f m,
       ∃ r ∈ P₂.P, ZFSet.pair (ZFSet.pair m k) r ∈ U₀ ∧ ZFSet.pair q r ∈ P₂.le) P₂.P
   have hDNM : DN ∈ M.carrier := by
@@ -522,6 +538,40 @@ theorem fsRandom_boundingNumberEqAleph1In (M : CTM.{u}) (hCH : CHIn M.carrier)
   have hkEq : k = apply g m := hU₀Agree m hmW k hkW r hr2 hInU hrG
   have hkG : k ∈ apply g m := hDomG m hmW hNm hkf
   exact ZFSet.mem_irrefl k (hkEq ▸ hkG)
+
+/-- **Model A bounding number (`𝔟 = ℵ₁`)**. The ground-model functions remain unbounded
+in the extension, since the successor of an eventual bound cannot itself lie below it. -/
+theorem fsRandom_boundingNumberEqAleph1In (M : CTM.{u}) (hCH : CHIn M.carrier)
+    {book eBook : ZFSet.{u}}
+    (hBookM : book ∈ M.carrier)
+    (hBookFunc : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
+    (heBookM : eBook ∈ M.carrier)
+    (heBookSpec : ∀ α ∈ aleph2In M.carrier,
+      FSRandomStageWith M.carrier α (fsIterLe M.carrier book α) (apply book α) (apply eBook α))
+    {G : Set ZFSet.{u}}
+    (hG : IsGeneric (fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier)
+      (ZFSet.mem_insert _ _)) G) :
+    BoundingNumberEqAleph1In (M.extend (fsIterPoset M.carrier book hBookM hBookFunc
+      (aleph2In M.carrier) (ZFSet.mem_insert _ _)) hG).carrier := by
+  let P := fsIterPoset M.carrier book hBookM hBookFunc (aleph2In M.carrier) (ZFSet.mem_insert _ _)
+  have hsub := subset_genericExtension P hG.one_mem
+  have hccc := fsIter_hasCCC M hBookM hBookFunc _ (ZFSet.mem_insert _ _)
+  have h1 := ccc_aleph1In_eq M P hccc hG
+  obtain ⟨e, he, hi⟩ := hasInjectionIn_trans omegaFunsIn_mem
+    (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph1In_mem
+    rnd_hasInjectionIn_omegaFunsIn_powerset hCH
+  refine ⟨omegaFunsIn M.carrier, hsub omegaFunsIn_mem, h1 ▸ ⟨e, hsub he, hi⟩, ?_, ?_⟩
+  · intro f hf
+    obtain ⟨hfM, hfF⟩ := mem_omegaFunsIn.mp hf
+    exact mem_omegaFunsIn.mpr ⟨hsub hfM, hfF⟩
+  intro g hg
+  obtain ⟨b, hb, hbound⟩ := fsRandom_ground_bound M hBookM hBookFunc heBookM heBookSpec hG hg
+  obtain ⟨f, hf, hs⟩ := rnd_exists_succ_fun hb
+  refine ⟨f, hf, fun h ↦ ?_⟩
+  obtain ⟨n, hn, hle⟩ := hbound f hf h
+  have hle' := hle n hn (fun _ hz ↦ hz)
+  rw [hs n hn] at hle'
+  exact ZFSet.mem_irrefl _ (hle' (ZFSet.mem_insert _ _))
 
 end FSRandomBounding
 

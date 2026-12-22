@@ -55,7 +55,7 @@ to $X$, with the following properties.
   If this point is omitted and either all closed points or none were
   retained, that property in $Y$ implies the same property in $X$.
 
-If $X$ has cut points and they are all isolated and nonclosed,
+If $X$ has a nonclosed isolated cut point,
 [retaining the non-closed isolated points](indiscrete-fibres-retain-isolated-cuts.md)
 ensures that $Y$ also has a cut point.
 

@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Polish Spaces
 subtitle: A Work-in-Progress Partial Classification of Thirty-One Properties of Polish Spaces
-version: "0.25.0"
+version: "0.25.1"
 date: "2026-12-22"
 slice: polish-spaces
 summary: >-
@@ -36,6 +36,6 @@ summary: >-
   the plane with rational pairs removed, the sum of Euclidean spaces,
   marked railway trees with and without their dispersion points,
   doubles joined away from their dispersion points, dispersion cycles, and rigid trees of pseudo-arcs and frames, including pruned trees---populate
-  all six dimension strata and leave 1,181 unresolved
+  all six dimension strata and leave 1,180 unresolved
   candidates organised by descriptive-set-theoretic complexity and classical
   research frontiers.

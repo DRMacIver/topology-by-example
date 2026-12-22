@@ -44,9 +44,9 @@ If any two images on this line have distinct first coordinates,
 they have the same second coordinate $v$, and all the other images
 on the line also have second coordinate $v$ by comparison with
 these two. But then the continuous map
-\[
+$$
  r\colon X\longrightarrow Y,\qquad u\longmapsto \pi_Y(e^{-1}(u,v))
-\]
+$$
 has the continuous right inverse $s(t)=\pi_X(e(x,t))$, a contradiction.
 
 Thus $e$ takes each vertical line into a vertical line. The same

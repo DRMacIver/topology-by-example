@@ -449,10 +449,17 @@ def _bg_kb_reference_check(request, real_content):
     ):
         yield None
         return
-    # Warm shared solution YAML cache once before fork so parent and children share it COW.
-    from topology_by_example.open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
+    # Warm shared solution YAML cache, ZFC space rows, and LeanIndex once before forking so
+    # parent (`real_kb_engine`) and children share them copy-on-write instead of rebuilding them.
+    from topology_by_example.content import prefetch_space_rows
+    from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
+
+    prefetch_space_rows(real_content, real_content.spaces)
+    content_lean.native_index()
     if DEFAULT_SOLUTIONS_PATH.is_dir():
         load_solutions(DEFAULT_SOLUTIONS_PATH)
+    if DEFAULT_CATALOGUE_PATH.is_file():
+        query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH)
 
     def _spawn(is_ref: bool) -> tuple[int, int]:
         r_fd, w_fd = os.pipe()
@@ -466,7 +473,8 @@ def _bg_kb_reference_check(request, real_content):
                     content_lean._DECL_SIGS_CACHE = {}
                     query_kb._READ = {}
                     query_kb._SIG_SCANS = {}
-                out = compile_kb_json(real_content, lean_only=False, use_cache=False)
+                with content_lean.one_module_listing():
+                    out = compile_kb_json(real_content, lean_only=False, use_cache=False)
                 b = out.encode("utf-8")
                 digest = hashlib.sha256(b).hexdigest()
                 n_spaces = len(json.loads(out)["spaces"]) if not is_ref else 0
@@ -507,7 +515,10 @@ def _bg_kb_reference_check(request, real_content):
 
 @pytest.fixture(scope="module")
 def real_kb_engine(real_content, _bg_kb_reference_check) -> QueryEngine:
-    return QueryEngine(compile_kb_json(real_content, lean_only=True, include_open_problems=True))
+    from topology_by_example import content_lean
+
+    with content_lean.one_module_listing():
+        return QueryEngine(compile_kb_json(real_content, lean_only=True, include_open_problems=True))
 
 
 @pytest.mark.integration

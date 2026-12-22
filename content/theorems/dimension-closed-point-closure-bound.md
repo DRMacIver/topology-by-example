@@ -16,9 +16,9 @@ point of $X$.
 
 Let $K_1,\ldots,K_m$ be such sets, with $m>0$, and take
 $y_i\in K_i\cap\overline{\{x\}}$ for every $i$. The open sets
-\[
+$$
 U_i=X\setminus\bigcup_{j\ne i} K_j
-\]
+$$
 cover $X$, since every point lies in at most one $K_j$.
 Each $y_i$ belongs only to $U_i$, so in any open shrinking $(V_i)$
 it must belong to $V_i$. Every neighbourhood of $y_i$ contains $x$,

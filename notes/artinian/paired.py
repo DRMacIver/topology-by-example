@@ -90,7 +90,13 @@ def conclusions(x, y, large):
 
 def paired(c, th, decisions, seeds=None):
     """Over a finite base X, use chains of length |X| + 2 at both minima."""
-    for page, decl in PAGES.items():
+    fields = (PSEUDO, "connected", "rigid", STAB, ABELIAN)
+    return multiply(c, th, decisions, PAGES, list(models()), fields, conclusions, seeds)
+
+
+def multiply(c, th, decisions, pages, partners, fields, facts, seeds=None):
+    """Apply products in batches, grouping by the first-factor signs needed by facts."""
+    for page, decl in pages.items():
         t = c.theorems[page]
         if (t.kind != "general" or t.status != "lean" or t.axioms
                 or t.lean != "TopologyByExample." + decl):
@@ -104,17 +110,15 @@ def paired(c, th, decisions, seeds=None):
         if x["empty-space-property"]:
             continue
         assert hyp == "zfc" and x[FINITE]
-        group[tuple(x[p] for p in (PSEUDO, "connected", "rigid", STAB, ABELIAN))].append(
-            (key, witness))
+        group[tuple(x[p] for p in fields)].append((key, witness))
     out = products.Decisions(th)
-    partners = list(models())
     with OperatorEngine(c, th, only={"product"}) as e:
         op = e.operators["product"]
         plan = e.slice_plan(th.all_props, ("artinian", "t0", "~finite"))
         for left in group.values():
             x = decode_profile(left[0][0], th.all_props)
             right = [e.arg_literals(y, op.arg2_offset) +
-                     e.arg_literals(conclusions(x, y, large), op.result_offset)
+                     e.arg_literals(facts(x, y, large), op.result_offset)
                      for y, large, _, _ in partners]
             inputs = [products.literals(key, th.nvars, op.arg1_offset) for key, _ in left]
             matrix = e.evaluate_edge_literals_matrix_indexed("product", inputs, right, plan)

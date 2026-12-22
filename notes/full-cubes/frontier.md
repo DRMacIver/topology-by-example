@@ -1,8 +1,56 @@
-# Where to resume the full-cube search
+# Where the full-cube search stopped
 
-For a cube larger than 34, first read the
-[sign patterns that ZFC cannot supply](exclusions/README.md). They rule out the
-two most promising sets of 35 properties, and no set of 35 is recommended now.
+**The search stopped on 22 December 2026 with the largest size known to lie
+between 34 and 42.** A maximum-size full cube has not been established.
+
+* **34 is reached.** We know [36 full cubes of size 34](maximality.md), and none of them
+  can be extended by any of the 312 recorded properties. For six of them
+  this assumes that the Proper Forcing Axiom is consistent, which is known
+  from a supercompact cardinal. The implications are in Lean, and combining them is a computation.
+* **43 is impossible**, by a [SAT calculation](projection-bound.md) on the recorded theorems.
+  These theorems cannot lower the bound further. There are some
+  [untested leads](lowering-the-bound.md) for new ones.
+* **No full cube of size 35 is known.** The closest one found
+  [lacks two spaces](beta-nat/README.md).
+
+"Paper" below means an informal proof that is not in Lean.
+
+## Sets of 35 one swap away
+
+A larger cube must use a different set of properties. These routes were tried.
+
+| Change to a 34-cube | Outcome |
+| --- | --- |
+| exchange radial for pseudoradial, add countable tightness | [ruled out](exclusions/README.md#two-sets-of-35-that-fail) by PFA, implication in Lean |
+| exchange countable metacompactness for countable paracompactness and submetacompactness | [ruled out](exclusions/README.md#two-sets-of-35-that-fail) by V = L, implication in Lean |
+| exchange countable tightness for pseudoradial and a copy of $\beta\mathbb N$ | open, [two spaces missing](beta-nat/README.md) |
+| exchange cardinality at most $2^{\mathfrak c}$ for exactly $2^{\mathfrak c}$ and a torsion homeomorphism group | open, about 24 spaces missing, and one for exactly $2^{\mathfrak c}$ |
+| exchange a closed discrete subset of size continuum for pseudonormal and D-space | open, about 25 spaces missing |
+
+The last four rows start from the [six cubes with countable tightness](maximality.md#six-cubes-with-countable-tightness).
+We tested the sets of 35 obtained from these by dropping one property and adding two.
+After the recorded theorems and the implications from PFA and V = L (some only on paper), only
+[14 sets](swaps35.json) remain, six in each of the third and fourth rows and two in the
+last. This list of exclusions was not checked separately, and the same test was not run
+from the other thirty cubes. Passing it does not show that a set is full.
+
+The numbers in the last two rows come from a search of 47,742 indexed products and
+extensions. Many of the values involved are unknown, not false, so the numbers may fall. In the
+fourth row the present sum construction also does not treat "exactly $2^{\mathfrak c}$" as a
+coordinate, which would need a new argument.
+
+A heuristic search further from the known cubes found nothing better. Its best sets lack
+at least four spaces, or two for variants of the third row, and have further unknown values.
+
+For the fourth row it was unclear whether the conditions exclude each other.
+They do not: ZFC has [a space with exactly $2^{\mathfrak c}$ points and a torsion homeomorphism
+group](torsion-size.md) with the main conditions (paper). It is not coherent,
+so it is not one of the spaces these six sets need.
+
+To resume, start with the two spaces for the third row. Test the
+missing patterns of any new candidate against PFA and V = L before looking for examples.
+
+## Counts and bounds
 
 The [34-cube](orbit-h34.json) gives $2^{34}=17{,}179{,}869{,}184$
 assignments. There are [twenty choices](growth.md#the-h-space-extension-to-34)
@@ -91,7 +139,7 @@ settled the consistency direction of TBE-OP-11337, and
 [a space built from chains of ultrafilters](../../lean/TopologyByExample/OpenProblems/Resolved/BetaNatPseudoradial.lean)
 now has all three properties in ZFC. The joins remain open. Each also
 needs witnesses that keep the other properties of its cube, and this
-space is not known to have them.
+space is not known to have them. See [what is still missing](beta-nat/README.md).
 
 ## The missing assignments of size four
 
@@ -166,10 +214,11 @@ for face in sorted(quadruples["gaps"], key=lambda g: -g["children"]):
 PY
 ```
 
-## Construction ideas to check next
+## Older construction ideas
 
-These are informal leads. They have contributed no witnesses or cuts to
-the counts above.
+These informal leads concern faces with a torsion homeomorphism group. No known
+34-cube can be extended by that property, so they matter only for a cube
+on other properties. They have contributed no witnesses or cuts to the counts above.
 
 1. **Look for variants of the stars of chains.** The
    [trees of finite sets](growth.md#finite-set-orders-and-trees) reverse the order of
@@ -187,8 +236,8 @@ the counts above.
 
 After each change, replay the smallest affected faces first. If a
 missing sign is impossible, prove the implication and feed it back
-before attempting any larger face containing it. If the search runs out
-of extensions of these parents, resume the unrestricted branch and
+before attempting any larger face containing it. The known 34-cubes have
+no extensions left, so a general search would resume the unrestricted branch and
 bound from smaller validated faces.
 
 This note was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under

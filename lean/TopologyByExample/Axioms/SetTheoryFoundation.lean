@@ -465,15 +465,14 @@ theorem pseudoIntersectionNumber_le_towerNumber :
     _ ≤ #towerLength.ToType := Cardinal.mk_range_le
     _ = TopologyByExample.towerNumber := TopologyByExample.mk_toType_towerLength
 
-/-- Transfinite tower-recursion helper: if `ι` is a well order of cardinality `< 𝔱` and at every
-stage `α` any infinite set `A` can be thinned to an infinite subset `B ⊆ A` with `A \ B` infinite
-satisfying `P α B`, then there is a single infinite set `Y` almost contained in a witness `B` of
-`P α` for every `α : ι`. -/
-private theorem exists_pseudoIntersection_of_step {ι : Type} [LinearOrder ι] [WellFoundedLT ι]
-    (hι : #ι < TopologyByExample.towerNumber) (P : ι → Set ℕ → Prop)
+/-- A strictly almost decreasing sequence meeting one requirement at each stage.
+Only the proper initial segments of the well order need have size less than 𝔱. -/
+theorem exists_almostDecreasing_of_step {ι : Type} [LinearOrder ι] [WellFoundedLT ι]
+    (hι : ∀ α : ι, #(Iio α) < TopologyByExample.towerNumber) (P : ι → Set ℕ → Prop)
     (hstep : ∀ (α : ι) (A : Set ℕ), A.Infinite →
       ∃ B ⊆ A, B.Infinite ∧ (A \ B).Infinite ∧ P α B) :
-    ∃ Y : Set ℕ, Y.Infinite ∧ ∀ α : ι, ∃ B : Set ℕ, P α B ∧ Y ⊆* B := by
+    ∃ seq : ι → Set ℕ, ∀ α : ι, (seq α).Infinite ∧ P α (seq α) ∧
+      ∀ β < α, seq α ⊆* seq β ∧ (seq β \ seq α).Infinite := by
   classical
   let stepFn (α : ι) (F : Set (Set ℕ)) : Set ℕ :=
     if h : HasPseudoIntersection F then
@@ -488,34 +487,41 @@ private theorem exists_pseudoIntersection_of_step {ι : Type} [LinearOrder ι] [
     ext A
     simp only [mem_ofPred_eq, mem_image, mem_Iio]
     constructor <;> rintro ⟨β, hβ, rfl⟩ <;> exact ⟨β, hβ, rfl⟩
-  have hvalid : ∀ α : ι, (seq α).Infinite ∧ P α (seq α) ∧
-      ∀ β < α, seq α ⊆* seq β ∧ (seq β \ seq α).Infinite := by
-    intro α
-    induction α using WellFoundedLT.induction with
-    | _ α ih =>
-      have hPI : HasPseudoIntersection (seq '' Iio α) := by
-        by_contra hno
-        have hTow : IsTower (fun β : Iio α ↦ seq β.val) :=
-          ⟨fun β ↦ (ih β.val β.property).1,
-           fun β γ hle ↦ by
-             rcases hle.eq_or_lt with rfl | hlt
-             · exact .rfl
-             · exact ((ih γ.val γ.property).2.2 β.val hlt).1,
-           fun β γ hlt ↦ ((ih γ.val γ.property).2.2 β.val hlt).2,
-           fun S hS ↦ by
-             by_contra! H
-             exact hno ⟨S, hS, by rintro _ ⟨β, hβ, rfl⟩; exact H ⟨β, hβ⟩⟩⟩
-        have hcard : TopologyByExample.towerNumber ≤ #(Iio α) :=
-          TopologyByExample.towerNumber_le_mk hTow
-        exact hι.not_ge (hcard.trans (Cardinal.mk_subtype_le _))
-      have hspec := (hstep α hPI.choose hPI.choose_spec.1).choose_spec
-      have heq : seq α = (hstep α hPI.choose hPI.choose_spec.1).choose := by
-        rw [seq_eq α]
-        simp only [stepFn, hPI, ↓reduceDIte]
-      rw [heq]
-      refine ⟨hspec.2.1, hspec.2.2.2, fun β hβ ↦ ?_⟩
-      have hA : hPI.choose ⊆* seq β := hPI.choose_spec.2 (seq β) (mem_image_of_mem _ hβ)
-      exact ⟨(almostSubset_of_subset hspec.1).trans hA, hA.infinite_sdiff hspec.2.2.1⟩
+  refine ⟨seq, fun α ↦ ?_⟩
+  induction α using WellFoundedLT.induction with
+  | _ α ih =>
+    have hPI : HasPseudoIntersection (seq '' Iio α) := by
+      by_contra hno
+      have hTow : IsTower (fun β : Iio α ↦ seq β.val) :=
+        ⟨fun β ↦ (ih β.val β.property).1,
+         fun β γ hle ↦ by
+           rcases hle.eq_or_lt with rfl | hlt
+           · exact .rfl
+           · exact ((ih γ.val γ.property).2.2 β.val hlt).1,
+         fun β γ hlt ↦ ((ih γ.val γ.property).2.2 β.val hlt).2,
+         fun S hS ↦ by
+           by_contra! H
+           exact hno ⟨S, hS, by rintro _ ⟨β, hβ, rfl⟩; exact H ⟨β, hβ⟩⟩⟩
+      have hcard : TopologyByExample.towerNumber ≤ #(Iio α) :=
+        TopologyByExample.towerNumber_le_mk hTow
+      exact (hι α).not_ge hcard
+    have hspec := (hstep α hPI.choose hPI.choose_spec.1).choose_spec
+    have heq : seq α = (hstep α hPI.choose hPI.choose_spec.1).choose := by
+      rw [seq_eq α]
+      simp only [stepFn, hPI, ↓reduceDIte]
+    rw [heq]
+    refine ⟨hspec.2.1, hspec.2.2.2, fun β hβ ↦ ?_⟩
+    have hA : hPI.choose ⊆* seq β := hPI.choose_spec.2 (seq β) (mem_image_of_mem _ hβ)
+    exact ⟨(almostSubset_of_subset hspec.1).trans hA, hA.infinite_sdiff hspec.2.2.1⟩
+
+/-- For fewer than 𝔱 many requirements the sequence has an infinite pseudo-intersection. -/
+private theorem exists_pseudoIntersection_of_step {ι : Type} [LinearOrder ι] [WellFoundedLT ι]
+    (hι : #ι < TopologyByExample.towerNumber) (P : ι → Set ℕ → Prop)
+    (hstep : ∀ (α : ι) (A : Set ℕ), A.Infinite →
+      ∃ B ⊆ A, B.Infinite ∧ (A \ B).Infinite ∧ P α B) :
+    ∃ Y : Set ℕ, Y.Infinite ∧ ∀ α : ι, ∃ B : Set ℕ, P α B ∧ Y ⊆* B := by
+  obtain ⟨seq, hvalid⟩ := exists_almostDecreasing_of_step
+    (fun _ ↦ (Cardinal.mk_subtype_le _).trans_lt hι) P hstep
   have hPIall : HasPseudoIntersection (range seq) := by
     by_contra hno
     have hTow : IsTower seq :=

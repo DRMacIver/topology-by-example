@@ -1022,14 +1022,20 @@ class _LazyDeclModules:
 _NATIVE_RESOLVE_MEMO: dict[int, tuple[Any, dict[str, list[str]], dict[tuple[str, tuple[str, ...]], list[str]]]] = {}
 
 
-def _make_mod_resolver():
+def _make_mod_resolver(lean_dir: Path | None = LEAN_DIR):
     """``(resolve, decl_to_mods)``: the function giving the modules a Lean expression needs, and
     the modules of each declaration (asked by ``get``).
 
     Both read the index the Rust kernel holds (:func:`.content_lean.native_index`), which
     answers without the Python tables being made; where it is not available, or for a text it
     leaves to Python (a letter of another script directly before a name), the tables of
-    ``_hand_written_index`` are read by the reference above. Initialized lazily on first use."""
+    ``_hand_written_index`` are read by the reference above. Initialized lazily on first use.
+    When ``lean_dir is None``, returns a no-op resolver without scanning the repository."""
+    if lean_dir is None:
+        def _empty_resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+            return sorted({m for m in extra if m}) if extra else []
+
+        return _empty_resolve, {}
     state: list[Any] = []
     fast_plain: list[dict[str, list[str]]] = []
     fast_extra: list[dict[tuple[str, tuple[str, ...]], list[str]]] = []
@@ -1039,9 +1045,9 @@ def _make_mod_resolver():
             return state[0]
         from .content_lean import native_index
 
-        index = native_index(LEAN_DIR)
+        index = native_index(lean_dir)
         if index is None:
-            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(lean_dir)
             py_resolve = _python_mod_resolver(decl_to_mods, space_ext)
             plain_memo: dict[str, list[str]] = {}
             extra_memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
@@ -1092,7 +1098,7 @@ def _make_mod_resolver():
                     found = native(text, ())
                     if found is None:
                         if not reference:
-                            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+                            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(lean_dir)
                             reference.append(_python_mod_resolver(decl_to_mods, space_ext))
                         found = reference[0](text, ())
                     plain_memo[text] = found
@@ -1104,7 +1110,7 @@ def _make_mod_resolver():
                 found = native(text, extra)
                 if found is None:
                     if not reference:
-                        decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+                        decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(lean_dir)
                         reference.append(_python_mod_resolver(decl_to_mods, space_ext))
                     found = reference[0](text, extra)
                 extra_memo[key] = found
@@ -1137,7 +1143,7 @@ def _make_mod_resolver():
             return
         from .content_lean import native_index
 
-        index = native_index(LEAN_DIR)
+        index = native_index(lean_dir)
         if index is None or not hasattr(index, "resolve_many_pairs"):
             return
         held = _NATIVE_RESOLVE_MEMO.get(id(index))
@@ -1229,12 +1235,23 @@ def _extract_exact_decl_sig(mod: str, full_decl: str,
 _SIG_SCANS: dict[tuple[str, str], tuple[tuple[int, int], str | None]] = {}
 
 
+_NS_LINE_RE = re.compile(r"^namespace\s+([A-Za-z0-9_.]+)")
+_SEC_LINE_RE = re.compile(
+    r"^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+|noncomputable\s+)*)section(?:\s+([A-Za-z0-9_.]+))?\s*$"
+)
+_END_LINE_RE = re.compile(r"^end(?:\s+([A-Za-z0-9_.]+))?\s*$")
+_STOP_SIG_RE = re.compile(r"(?::=|\bwhere\b)")
+
+
 def _scan_exact_decl_sig(path: Path, full_decl: str) -> str | None:
     """The signature of the theorem ``full_decl`` as the lines of the file ``path`` declare it."""
     text = path.read_text(encoding="utf-8", errors="ignore")
     # (a declaration found below is a line "theorem <name>" whose name ends with the last part
     # of ``full_decl``: most files asked about have no such line)
-    last = re.escape(full_decl.rsplit(".", 1)[-1])
+    last_plain = full_decl.rsplit(".", 1)[-1]
+    if last_plain not in text:
+        return None
+    last = re.escape(last_plain)
     if not re.search(rf"(?:theorem|lemma)\s+(?:[A-Za-z0-9_.']*\.)?{last}(?![A-Za-z0-9_.'])", text):
         return None
     lines = text.splitlines()
@@ -1243,19 +1260,16 @@ def _scan_exact_decl_sig(path: Path, full_decl: str) -> str | None:
     n = len(lines)
     for idx, raw_line in enumerate(lines):
         s = raw_line.strip()
-        m_ns = re.match(r"^namespace\s+([A-Za-z0-9_.]+)", s)
+        m_ns = _NS_LINE_RE.match(s)
         if m_ns:
             for seg in m_ns.group(1).split("."):
                 stack.append(("ns", seg))
             continue
-        m_sec = re.match(
-            r"^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+|noncomputable\s+)*)section(?:\s+([A-Za-z0-9_.]+))?\s*$",
-            s,
-        )
+        m_sec = _SEC_LINE_RE.match(s)
         if m_sec:
             stack.append(("sec", m_sec.group(1)))
             continue
-        m_end = re.match(r"^end(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
+        m_end = _END_LINE_RE.match(s)
         if m_end and stack:
             target_end = m_end.group(1)
             if target_end is None:
@@ -1283,7 +1297,7 @@ def _scan_exact_decl_sig(path: Path, full_decl: str) -> str | None:
             if " :=" in joined or joined.endswith(":=") or " where" in joined:
                 break
         joined = " ".join(" ".join(chunk).split())
-        m_stop = re.search(r"(?::=|\bwhere\b)", joined)
+        m_stop = _STOP_SIG_RE.search(joined)
         return joined[: m_stop.start()].strip() if m_stop else joined
     return None
 
@@ -1999,13 +2013,14 @@ def compile_kb(
     *,
     lean_only: bool = True,
     include_open_problems: bool = True,
+    lean_dir: Path | None = LEAN_DIR,
     _return_json: bool = False,
 ) -> Any:
     """Compile `content/` into a JSON-serializable Knowledge Base dictionary."""
     if content is None:
         content = load_content(CONTENT_DIR)
 
-    _mods_for, decl_to_mods = _make_mod_resolver()
+    _mods_for, decl_to_mods = _make_mod_resolver(lean_dir)
     _member_proof_cache: dict[str, Any] = {}
     allowed_statuses = {"lean"} if lean_only else {"lean", "proved", "claimed"}
     if hasattr(_mods_for, "prewarm") and not kb_reference():
@@ -2709,9 +2724,10 @@ def compile_kb_json(
     lean_only: bool = True,
     include_open_problems: bool = True,
     use_cache: bool = True,
+    lean_dir: Path | None = LEAN_DIR,
 ) -> str:
     cache_path: Path | None = None
-    if content is None and use_cache:
+    if content is None and use_cache and lean_dir == LEAN_DIR:
         try:
             key = _kb_inputs_stat_key(
                 lean_only=lean_only,
@@ -2728,6 +2744,7 @@ def compile_kb_json(
         content,
         lean_only=lean_only,
         include_open_problems=include_open_problems,
+        lean_dir=lean_dir,
         _return_json=True,
     )
     if cache_path is not None:

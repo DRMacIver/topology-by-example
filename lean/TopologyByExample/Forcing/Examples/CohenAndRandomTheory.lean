@@ -36,7 +36,8 @@ binary Souslin trees:
   table across Model 1 (`L`), Model 2 (Cohen), Model 9 (Random), and Model 4 (`MA(ℵ₁)`).
 
 This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. Codex (OpenAI's AI model) extended the two forcing profiles under
+the same direction.
 -/
 
 @[expose] public noncomputable section
@@ -3768,6 +3769,9 @@ theorem exists_ctm_model2_cohen_cichon_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧
+      PowerAleph1EqContinuumIn M.carrier ∧
+      ¬ PowerContinuumGeAlephOmegaIn M.carrier ∧
+      SplittingNumberEqAleph1In M.carrier ∧
       ExistsBinarySouslinTreeIn M.carrier ∧
       BoundingNumberEqAleph1In M.carrier ∧
       ¬ DominatingNumberEqAleph1In M.carrier ∧
@@ -3781,10 +3785,15 @@ theorem exists_ctm_model2_cohen_cichon_profile :
   have hCH₀ : CHIn M₀.carrier := gchIn_implies_chIn hGCH
   obtain ⟨S₀, hS₀M, hS₀⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD
   obtain ⟨G, hG, _⟩ := exists_generic M₀ poset poset.one_mem_P
-  obtain ⟨hC2, _, hNotCH, _⟩ := cohenPoset_aleph2_cardinal_axioms M₀ hGCH hG
+  obtain ⟨hC2, hP1, hNotCH, _⟩ := cohenPoset_aleph2_cardinal_axioms M₀ hGCH hG
+  have hPInj : HasInjectionIn M₀.carrier poset.P (aleph2In M₀.carrier) :=
+    hasInjectionIn_cohenPoset_card aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
+  obtain ⟨_, _, hNotPowGe⟩ := ccc_aleph2_poset_cardinal_bounds M₀ poset
+    (cohenPoset_hasCCC aleph2In_mem) hPInj hGCH hG
   have h1Sub : aleph1In M₀.carrier ⊆ κ := fun _ hx =>
     isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hx
-  exact ⟨M₀.extend poset hG, hNotCH, hC2,
+  exact ⟨M₀.extend poset hG, hNotCH, hC2, hP1, hNotPowGe,
+    cohenPoset_preserves_splitting_aleph1 M₀ hCH₀ aleph2In_mem hG,
     ⟨S₀, subset_genericExtension poset hG.one_mem hS₀M,
       cohenPoset_preserves_binarySouslinTree M₀ aleph2In_mem hG hS₀M hS₀⟩,
     cohenPoset_preserves_boundingNumberEqAleph1 M₀ hCH₀ aleph2In_mem hG,
@@ -3803,6 +3812,9 @@ theorem exists_ctm_model9_random_cichon_profile :
     ∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧
+      PowerAleph1EqContinuumIn M.carrier ∧
+      ¬ PowerContinuumGeAlephOmegaIn M.carrier ∧
+      SplittingNumberEqAleph1In M.carrier ∧
       ExistsBinarySouslinTreeIn M.carrier ∧
       BoundingNumberEqAleph1In M.carrier ∧
       DominatingNumberEqAleph1In M.carrier ∧
@@ -3830,11 +3842,16 @@ theorem exists_ctm_model9_random_cichon_profile :
   have h2Eq : aleph2In MG = aleph2In M₀.carrier := ccc_aleph2In_eq M₀ poset hccc hG
   have hRealsGe : HasInjectionIn MG (aleph2In MG) (TransitiveModel.powersetIn MG ZFSet.omega.{u}) :=
     h2Eq.symm ▸ randomPoset_adds_kappa_reals M₀ hκM hωκ hProdInj hG
-  obtain ⟨hRealsLe, _, _⟩ := ccc_aleph2_poset_cardinal_bounds M₀ poset hccc hPInj hGCH hG
+  obtain ⟨hRealsLe, hPow1Le, hNotPowGe⟩ :=
+    ccc_aleph2_poset_cardinal_bounds M₀ poset hccc hPInj hGCH hG
+  have hP1 : PowerAleph1EqContinuumIn MG :=
+    hasInjectionIn_trans (TransitiveModel.powersetIn_mem aleph1In_mem) aleph2In_mem
+      (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) hPow1Le hRealsGe
   have hC2 : ContinuumEqAleph2In MG := ⟨hRealsGe, hRealsLe⟩
   have hD1 : DominatingNumberEqAleph1In MG :=
     randomPoset_preserves_dominatingNumberEqAleph1 M₀ hκM hωκ hG hD1₀
-  exact ⟨M₀.extend poset hG, continuumEqAleph2In_implies_not_chIn hC2, hC2,
+  exact ⟨M₀.extend poset hG, continuumEqAleph2In_implies_not_chIn hC2, hC2, hP1, hNotPowGe,
+    dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hD1,
     ⟨S₀, subset_genericExtension poset hG.one_mem hS₀M,
       randomPoset_preserves_binarySouslinTree M₀ hκM hωκ hG hS₀M hS₀⟩,
     dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hD1, hD1,
@@ -3888,10 +3905,10 @@ theorem four_universes_cichon_separation :
   refine ⟨?_, ?_, ?_, ?_⟩
   · obtain ⟨M, _, _, _, _, _, hCov, hNon, hLuz, hSier⟩ := exists_ctm_model1_L_cichon_profile.{u}
     exact ⟨M, hCov, hNon, hSier, hLuz⟩
-  · obtain ⟨M, _, _, _, _, _, hNotCov, hNon, hLuz, hNotSier⟩ :=
+  · obtain ⟨M, _, _, _, _, _, _, _, _, hNotCov, hNon, hLuz, hNotSier⟩ :=
       exists_ctm_model2_cohen_cichon_profile.{u}
     exact ⟨M, hNotCov, hNon, hNotSier, hLuz⟩
-  · obtain ⟨M, _, _, _, _, _, hCov, hNotNon, hNotLuz, hSier⟩ :=
+  · obtain ⟨M, _, _, _, _, _, _, _, _, hCov, hNotNon, hNotLuz, hSier⟩ :=
       exists_ctm_model9_random_cichon_profile.{u}
     exact ⟨M, hCov, hNotNon, hSier, hNotLuz⟩
   · obtain ⟨M, _, _, _, _, _, _, hNotCov, hNotNon, hNotLuz, hNotSier⟩ :=

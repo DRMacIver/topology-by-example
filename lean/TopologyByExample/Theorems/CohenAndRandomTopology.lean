@@ -17,6 +17,7 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer025
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.TinyBundle002
+import TopologyByExample.Axioms.MeagreCovering
 import all TopologyByExample.Theorems.CoverGames
 
 /-!
@@ -351,49 +352,12 @@ theorem lindelof_rothberger_of_mk_lt_meagreCoveringNumber {X : Type u} [Topologi
   intro U hU
   choose u hu hucov using fun n ↦ exists_nat_subcover_of_lindelof (U n) (hU n)
   choose f hf using fun (x : X) (n : ℕ) ↦ hucov n x
-  let avoid (x : X) : Set (ℕ → ℕ) := {g | ∀ n, g n ≠ f x n}
-  have hmeag : ∀ x : X, IsMeagre (avoid x) := fun x ↦ by
-    apply IsNowhereDense.isMeagre
-    have hcl : IsClosed (avoid x) := by
-      have heq : avoid x = ⋂ n : ℕ, (fun g : ℕ → ℕ ↦ g n) ⁻¹' ({f x n}ᶜ : Set ℕ) := by
-        ext g; simp [avoid]
-      rw [heq]
-      exact isClosed_iInter fun n ↦
-        (isClosed_discrete ({f x n}ᶜ : Set ℕ)).preimage (continuous_apply n)
-    rw [IsNowhereDense, hcl.closure_eq, interior_eq_empty_iff_dense_compl]
-    intro g
-    rw [mem_closure_iff]
-    intro O hOo hgO
-    rw [isOpen_iff_mem_nhds] at hOo
-    have hnhds := hOo g hgO
-    rw [nhds_pi, Filter.mem_pi'] at hnhds
-    obtain ⟨I, t, ht, htsub⟩ := hnhds
-    let N := I.sup (fun i ↦ i + 1)
-    let g' : ℕ → ℕ := fun n ↦ if n = N then f x N else g n
-    refine ⟨g', htsub fun i hi ↦ ?_, ?_⟩
-    · have hiN : i ≠ N :=
-        (Nat.lt_of_lt_of_le (Nat.lt_succ_self i) (Finset.le_sup (f := fun j ↦ j + 1) hi)).ne
-      simp only [g', hiN, ite_false]
-      exact mem_of_mem_nhds (ht i)
-    · intro hav
-      exact hav N (by simp [g'])
-  let ℱ : Set (Set (ℕ → ℕ)) := range avoid
-  have hℱ_meag : ∀ A ∈ ℱ, IsMeagre A := by
-    rintro _ ⟨x, rfl⟩; exact hmeag x
-  have hℱ_lt : #ℱ < meagreCoveringNumber := range_card_lt_of_lift_lt avoid hcard
-  have hnot_cov : ⋃₀ ℱ ≠ univ :=
-    sUnion_ne_univ_of_mk_lt_meagreCoveringNumber hℱ_meag hℱ_lt
-  obtain ⟨g, hg⟩ : ∃ g : ℕ → ℕ, g ∉ ⋃₀ ℱ := by
-    by_contra! hall
-    exact hnot_cov (eq_univ_of_forall hall)
-  refine ⟨fun n ↦ u n (g n), fun n ↦ hu n (g n), fun x ↦ ?_⟩
-  have hnot_av : g ∉ avoid x := fun h ↦ hg (mem_sUnion.mpr ⟨avoid x, mem_range_self x, h⟩)
-  simp only [avoid, mem_ofPred_eq, not_forall, not_not] at hnot_av
-  obtain ⟨n, hn⟩ := hnot_av
-  refine ⟨n, ?_⟩
-  dsimp only
-  rw [hn]
-  exact hf x n
+  have h := hasCommonMatch_iff.mpr (range_card_lt_of_lift_lt f hcard)
+  obtain ⟨g, hg⟩ := h (range f) le_rfl Subtype.val
+  refine ⟨fun n ↦ u n (g n), fun n ↦ hu n _, fun x ↦ ?_⟩
+  obtain ⟨n, hn⟩ := hg ⟨f x, mem_range_self x⟩
+  change g n = f x n at hn
+  exact ⟨n, by simpa only [hn] using hf x n⟩
 
 /-- **Canonical implication (`~meagre-covering-aleph-one`)**: if `cov(ℳ) > ℵ₁`, every Lindelöf
 space of cardinality `ℵ₁` is Rothberger. -/
