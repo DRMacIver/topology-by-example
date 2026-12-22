@@ -4109,6 +4109,16 @@ public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.ParacompactStrategy
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
+public import TopologyByExample.Theorems.PartitionActionBounds
+public import TopologyByExample.Theorems.PartitionActions
+public import TopologyByExample.Theorems.PartitionDispersion
+public import TopologyByExample.Theorems.PartitionLarge
+public import TopologyByExample.Theorems.PartitionLocal
+public import TopologyByExample.Theorems.PartitionModels
+public import TopologyByExample.Theorems.PartitionPathOrbits
+public import TopologyByExample.Theorems.PartitionPatterns
+public import TopologyByExample.Theorems.PartitionSingletons
+public import TopologyByExample.Theorems.PartitionUniform
 public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathRefinement
 public import TopologyByExample.Theorems.PathToArc

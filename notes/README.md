@@ -20,6 +20,7 @@ differ. Each note opens with a one-line status. Keep them for the record; do not
 | Path | What it is | Status |
 |---|---|---|
 | [`artinian/`](artinian/README.md) | All 312 properties under the Artinian assumption, with an individual lookup, exclusion theorems and construction replay. | Classified, with explicit cardinal conditions. |
+| [`partitions/`](partitions/README.md) | Partition topologies on all 312 properties, with block constructions and lookup by signed properties. | Classified, including relative independence. |
 | `slice-2-compactness-research.md` | Research for the second study (compactness): candidate properties, witnesses, the base spaces, and the first look at merging it with S1 (which meets Nyikos's problem). | Finished: the study is published (`content/slices/compactness.md`). |
 | `slice-2/` | Scripts (`closure.py`, `base.py`) and data (`zfc_base_rows.csv`) for the closure and base rows of the merged eleven-property study; `lean-worklist.md`, the Lean work list for the compactness study. | Finished. |
 | `merged-study/` | Build plan (`plan.md`), analysis scripts and tables, and the hand-off files of each Lean parcel (`parcels/`) for the merged study of countability and compactness. | Finished: published as `content/slices/countability-and-compactness.md`. |
