@@ -3469,8 +3469,23 @@ generation and compute Euler characteristics without a compactness assumption.
 Its sets converging to the root are the sets meeting each branch in a finite set.
 `Spaces/OrdinalThreshold` gives an ω-Rothberger space in which every countable
 set is closed and the second player has no winning strategy in the Menger game.
+`Spaces/OrdinalThresholdSeparation` proves that it is strongly Choquet with groupable ω-subcovers,
+and not Hausdorff.
 `Spaces/PairedMoore` combines two copies of Moore’s construction with
-successive oscillation counts to separate Rothberger from ω-Lindelöf.
+successive oscillation counts to separate Rothberger from ω-Lindelöf, and
+`Spaces/PairedMooreSeparation` proves that it is Tychonoff.
+`Theorems/RetractGames` transfers winning strategies in the cover games and the
+strong Choquet game to retracts. `Operators/DuplicateGames` applies this to the
+Alexandroff duplicate, lifts the compact cover games and the strong Choquet game
+to it, and gives a criterion for its coherence. `Spaces/DuplicateHofmannLawson`
+obtains a semiregular coherent core-compact space that is not locally compact.
+`Spaces/RationalRows` adds one endpoint to the rationals for a sequence of rows,
+giving a sequential nowhere locally compact space with closed retracts that is
+not Hausdorff. `Spaces/RationalRowsNetwork` and `Spaces/RationalRowsSemiregular`
+give its countable k-network and its regular open base.
+`Theorems/LocallyCompactCoherentProduct` proves that a locally compact space
+times a k₁-space is a k₁-space, and `Theorems/ClosedRetractFactors` that closed
+retracts pass to factors.
 `Spaces/FortissimoProduct` gives a winning Rothberger strategy and shows
 that every 2-Markov Menger strategy fails on the product of the fortissimo
 spaces of sizes aleph one and aleph two.
@@ -3582,7 +3597,8 @@ order complex.
 `Spaces/PairAlphaGapFilter` puts the countable-deletion topology
 on filter members. It gives an anticompact ω-Rothberger space
 without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
-gives an anticompact ω-Menger example in ZFC.
+gives an anticompact ω-Menger example in ZFC, and `Spaces/PairAlphaGapSeparation`
+proves that it is T₁, uncountable, hyperconnected and nowhere locally compact.
 
 ## Spaces determined by one restrictive property
 
@@ -3612,3 +3628,75 @@ space to the neighbourhood filter of its nonisolated point, and `Spaces/Sierpins
 `Spaces/MetricStar` and `Spaces/MetricStarCardinals` define metrizable almost discrete spaces of prescribed cardinality.
 `Theorems/OneDimensionalManifolds` shows that a manifold of covering dimension at most one is discrete
 or locally homeomorphic to the real line.
+
+## Compactness and selection games: modules
+
+These modules support the study of selection games over T₀ spaces. Each module docstring describes its
+construction or its results.
+
+- `Operators/BernsteinExtension`: extensions by copies of a space with Bernstein exceptional sets.
+- `Operators/BernsteinExtensionCompact`: compact sets in the Bernstein extension.
+- `Operators/BernsteinExtensionKCovers`: Bernstein extensions without countable k-subcovers.
+- `Operators/BernsteinExtensionLaws`: separation, category and selection principles for the Bernstein extension.
+- `Operators/CocountableExtension`: extensions by uncountably many copies of a space.
+- `Operators/CocountableExtensionGames`: cover games on extensions by uncountably many copies.
+- `Operators/DuplicateSelections`: selection principles lift to the Alexandroff duplicate.
+- `Operators/ExtensionGames`: selection games on extensions by isolated points.
+- `Operators/PrivateCocountableExtension`: extensions by uncountably many private copies of a space.
+- `Spaces/ArensFortTriangle`: the Arens–Fort triangle.
+- `Spaces/BernsteinLadderTree`: the ladder tree with Bernstein exceptional sets.
+- `Spaces/BernsteinLadderTreeCovers`: covers of compact sets in the ladder tree with Bernstein exceptional sets.
+- `Spaces/BernsteinSequenceGames`: covers of compact sets in the Bernstein sequence space.
+- `Spaces/CantorCubeFaceLimits`: the Cantor cube with limit points for faces.
+- `Spaces/CantorCubeFaceSequences`: the Cantor cube with limits of sequences in faces.
+- `Spaces/CountableClosureGames`: games on the interval refined by deleting sets with countable closure.
+- `Spaces/CountableLadderTree`: the ladder tree with countable exceptional sets.
+- `Spaces/CountableLineFamily`: countable lines through every point.
+- `Spaces/CubeFaceSpaces`: limit points for faces of the Cantor cube.
+- `Spaces/DiamondFanProperties`: isolated points and limits in ladder fans.
+- `Spaces/EscapingStripProfile`: separation, covering and category in the descending strip.
+- `Spaces/FibredLimitCopies`: copies of a compact space with a fibre over each point of the interval.
+- `Spaces/IntervalLeaves`: an interval with uncountably many isolated points attached to each point.
+- `Spaces/IntervalTree`: a tree of countable ordinals with limits of the immediate successors.
+- `Spaces/IsolatedLimitCopies`: copies of a compact space with uncountably many isolated points.
+- `Spaces/LadderTree`: finite sequences of countable ordinals with a branch for each ladder.
+- `Spaces/LadderTreeCopies`: copies of a compactified tree converging along the ladder tree.
+- `Spaces/LineExtension`: the line extension of a countable T₁ space.
+- `Spaces/MadCofinite`: a maximal almost disjoint family with cofinite neighbourhoods.
+- `Spaces/MengerFilterBernsteinExtensions`: Bernstein extensions of a Menger filter with isolated points.
+- `Spaces/OpcArensSpace`: one-point compactification of Arens space.
+- `Spaces/OverlappingSequences`: overlapping convergent sequences.
+- `Spaces/PairedMooreCategory`: convergence and category in the paired Moore space.
+- `Spaces/PerfectSetLayers`: layers of points attached to disjoint perfect subsets of the Cantor space.
+- `Spaces/PerfectSetSequences`: a new limit of sequences which meet all perfect sets.
+- `Spaces/PrefixTree`: the compact space of finite and infinite binary words.
+- `Spaces/PrefixTreeEnd`: a new limit of sequences in the space of binary words.
+- `Spaces/RigidLineRows`: two isolated sequences at every point of a Noetherian space.
+- `Spaces/RigidLineSpace`: a Noetherian T₁ space whose nonconstant retractions are the identity.
+- `Spaces/SharedRay`: two arcs sharing a ray.
+- `Spaces/SpikedHurewiczSet`: Menger sets with countably many points added off a line.
+- `Spaces/UltrafilterCollapse`: two sequences with an ultrafilter point.
+- `Spaces/UltrafilterLevelsAnalytic`: the tower of free ultrafilters is not K-analytic.
+- `Spaces/WideSetLayers`: layers of points attached to wide subsets of a Cantor cube.
+- `Theorems/BaireChoquetProduct`: the product of a Baire space and a strongly Choquet space.
+- `Theorems/BoundedCoversProduct`: groupable ω-subcovers in products with Lindelöf P-spaces.
+- `Theorems/CompactProductGames`: compact cover games on products with a compact factor.
+- `Theorems/CompactSemiregularRothberger`: compact semiregular Rothberger spaces.
+- `Theorems/CompactlyAnalyticCountable`: k-analytic spaces in which countable sets are closed.
+- `Theorems/CompactlyAnalyticGroupable`: grouping ω-covers of compact-valued images of Baire space.
+- `Theorems/CompactlyAnalyticMeasure`: compact subsets of K-analytic spaces with large images.
+- `Theorems/CompactlyGeneratedLocallyCompactProduct`: products of locally compact and compactly generated spaces.
+- `Theorems/CopiesWithLimit`: copies of a compact space with a limit point.
+- `Theorems/CountableErrors`: games on spaces determined by a compact space up to countable sets.
+- `Theorems/FilterExtension`: extending a discrete space by points with prescribed filters.
+- `Theorems/FilterSubspaces`: Menger filters as subspaces of Cantor space.
+- `Theorems/FinerHausdorffTopology`: topologies with the same compact sets as a finer Hausdorff topology.
+- `Theorems/GroupableClosedSubspaces`: groupable ω-subcovers in closed subspaces.
+- `Theorems/GroupableSums`: groupable ω-subcovers of disjoint sums.
+- `Theorems/HurewiczGroupable`: groupable ω-subcovers from Hurewicz finite powers.
+- `Theorems/IsolatedLayers`: compact sets in spaces with a dense layer of isolated points.
+- `Theorems/PSpaceGroupable`: γ-subcovers in Lindelöf P-spaces.
+- `Theorems/PSpaceProductGames`: cover selection in products with a Lindelöf P-space.
+- `Theorems/ScatteredClosedRetracts`: closed retracts in scattered locally compact spaces.
+- `Theorems/SectionCompactTests`: compact generation and extensions by isolated points.
+- `Theorems/SectionGames`: selection games and extensions by isolated points.

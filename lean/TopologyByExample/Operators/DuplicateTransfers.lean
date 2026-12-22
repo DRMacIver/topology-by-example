@@ -282,7 +282,7 @@ theorem reflectFirstCountableTopology (h : FirstCountableTopology (AlexandroffDu
 
 omit [TopologicalSpace X] in
 /-- Duplicating a nonempty space gives a nonempty space. -/
-theorem nonempty [Nonempty X] : Nonempty (AlexandroffDuplicate X) :=
+instance nonempty [Nonempty X] : Nonempty (AlexandroffDuplicate X) :=
   ⟨inner (Classical.arbitrary X)⟩
 
 omit [TopologicalSpace X] in

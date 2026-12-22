@@ -1,6 +1,8 @@
 ---
 name: 'Novák’s space with a nonprincipal point doubled'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DoubleNovak.Space
   module: TopologyByExample.Spaces.DoubleNovak

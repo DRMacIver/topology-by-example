@@ -6,6 +6,11 @@ cross_ids:
 construction:
   operator: product
   args: [circle, circle]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - condition: nontrivial
+    status: lean
+    lean: "let _ := TopologyByExample.Circle.nontrivial; inferInstance"
 lean:
   type: Circle × Circle
   module: TopologyByExample.Spaces.Torus

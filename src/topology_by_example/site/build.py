@@ -5994,8 +5994,10 @@ class Site:
         return out
 
     def other_differences(self) -> list[dict]:
-        """Pinned differences that are not grid cells (e.g. a slice's theory against π-Base)."""
-        return [d for d in self.src.pinned_differences if d.get("source") != "grid"]
+        """Pinned differences that are not grid cells (e.g. a slice's theory against π-Base),
+        without those of the studies in progress that this build leaves out."""
+        return [d for d in self.src.pinned_differences
+                if d.get("source") != "grid" and d.get("slice") not in self.exclusions.in_progress]
 
     def errata_inconsistencies(self) -> list[dict]:
         """Cross-chart contradictions inside the book layer, with whether our grid settles them."""

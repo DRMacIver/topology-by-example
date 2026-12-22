@@ -1005,6 +1005,17 @@ def test_study_in_progress_is_left_out_of_publishing_builds(tmp_path):
     assert (out / "properties" / "delta.html").is_file()  # properties are always listed
     assert "delta" not in res.site.c.main_properties  # but not a column of the published grid
     assert res.exclusions.in_progress == ["later"]
+    # nor do the errata name it
+    res.site.src.pinned_differences = [{"slice": s, "source": "pi-base"} for s in ("later", "toy", None)]
+    assert [d["slice"] for d in res.site.other_differences()] == ["toy", None]
+
+
+def test_study_in_progress_keeps_the_columns_of_property_groups(tmp_path):
+    content = _with_study_in_progress(tmp_path)
+    (content / "property-groups.yaml").write_text("- {id: further, name: Further properties, properties: [delta]}\n")
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    assert res.exclusions.in_progress == ["later"]
+    assert "delta" in res.site.c.main_properties
 
 
 def test_study_in_progress_is_in_drafts_builds(tmp_path):

@@ -1,6 +1,8 @@
 ---
 name: Selector ladder
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨by constructor!⟩"}
 lean:
   type: TopologyByExample.SelectorLadder.Space
   module: TopologyByExample.Spaces.SelectorLadder
