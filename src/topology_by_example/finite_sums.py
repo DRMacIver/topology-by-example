@@ -151,7 +151,17 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
     if pending:
         base_sat = theory._get_native_zfc_sat() if hasattr(theory, "_get_native_zfc_sat") else None
         if base_sat is not None and hasattr(base_sat, "forced_literals"):
-            probe_vars = list(range(1, nvars + 1))
+            probe_vars = theory.__dict__.get("_forced_probe_vars")
+            if probe_vars is None:
+                probe_vars = theory.__dict__["_forced_probe_vars"] = list(range(1, nvars + 1))
+            lit_to_kv = theory.__dict__.get("_forced_lit_to_kv")
+            if lit_to_kv is None:
+                lit_to_kv = {}
+                for i, p in enumerate(all_props, 1):
+                    lit_to_kv[i] = (p, True)
+                    lit_to_kv[-i] = (p, False)
+                theory.__dict__["_forced_lit_to_kv"] = lit_to_kv
+            lit_get = lit_to_kv.__getitem__
             if len(pending) >= 4 and hasattr(base_sat, "forced_literals_batch"):
                 batch_known = [sorted([var[p] if v else -var[p] for p, v in row.items()]) for _, row in pending]
                 batch_res = base_sat.forced_literals_batch(batch_known, probe_vars)
@@ -159,11 +169,7 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
                     if res is None:
                         raise ValueError(f"inconsistent sum input: {row}")
                     result = dict(row)
-                    for l in res:
-                        idx = l if l > 0 else -l
-                        p = all_props[idx - 1]
-                        if p not in result:
-                            result[p] = l > 0
+                    result.update(map(lit_get, res))
                     cache[key] = result
             else:
                 for key, row in pending:
@@ -172,11 +178,7 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
                     if res is None:
                         raise ValueError(f"inconsistent sum input: {row}")
                     result = dict(row)
-                    for l in res:
-                        idx = l if l > 0 else -l
-                        p = all_props[idx - 1]
-                        if p not in result:
-                            result[p] = l > 0
+                    result.update(map(lit_get, res))
                     cache[key] = result
         else:
             import weakref

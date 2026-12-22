@@ -45,13 +45,8 @@ _CODE_FULL_RE = re.compile(
     r'(?:[^<]++|<span class="l[cknos]">[^<>\r\n]*+</span>'
     r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++">[^<\r\n]*+</a>)*+\Z'
 )
-_CODE_A_HREF = re.compile(r'<a (?:class="[^"<>&\'\r\n]*+" )?href="([^"<>&\'\r\n]++)">')
-# Single-line `<ul><li><a href="...">...</a></li>...</ul>` example/citation lists on theorem pages.
-_UL_LI_A_FULL_RE = re.compile(
-    r'(?:<li><a href="[^"<>&\'\r\n]++">(?:[^<\r\n]++|<(sup|sub|em|strong|i|b)>[^<\r\n]*+</\1>'
-    r'|<span class="[^<>"\r\n]*+">[^<>\r\n]*+</span>)*+</a></li>)++\Z'
-)
-_UL_A_HREF = re.compile(r'<a href="([^"]++)">')
+_SIMPLE_A_HREF = re.compile(r'<a href="([^"]++)"')
+_FAST_A_HREF = re.compile(r'<a (?:class="[^"]*" )?href="([^"]++)"')
 # Shared strictly-balanced possessive inline grammar (no `style=`, `src=`, `id=`, `<code>`,
 # `<pre>`, `<script>`, `<nav>`, `<main>`, comments, or `&` in hrefs).
 _SAFE_LEAF_SPAN = (
@@ -61,13 +56,12 @@ _SAFE_SPAN = (
     r'<span (?:aria-hidden="true"|class="[^"<>&\'\r\n]*+"(?: aria-hidden="true")?)>'
     r'(?:[^<]++|' + _SAFE_LEAF_SPAN + r')*+</span>'
 )
-_SAFE_A_HREF = re.compile(r'<a (?:class="[^"<>&\'\r\n]*+" )?href="([^"<>&\'\r\n]++)"')
 # The inside of `<p class="example">` and `<p class="how">`.
 _SAFE_P_INLINE_RE = re.compile(
     r'(?:[^<]++'
-    r'|' + _SAFE_SPAN +
     r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
     r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\1>)*+</a>'
+    r'|' + _SAFE_SPAN +
     r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\2>)*+\Z'
 )
 # Single-line `<p class="combo-values">...</p>` blocks on monograph pages (zero ids, zero links).
@@ -80,39 +74,52 @@ _COMBO_VALUES_RE = re.compile(
 # Derived-cell `<details class="derivation">...</details>` blocks on family and space pages.
 _DERIVATION_FULL_RE = re.compile(
     r'<summary>\s*<(h[34]) id="([^"<>&\'\r\n]++)">'
-    r'(?:[^<]++|' + _SAFE_SPAN +
+    r'(?:[^<]++'
     r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
     r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\3>)*+</a>'
+    r'|' + _SAFE_SPAN +
     r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\4>)*+'
     r'</\1>\s*</summary>'
     r'(?:\s*<p class="how">'
-    r'(?:[^<]++|' + _SAFE_SPAN +
+    r'(?:[^<]++'
     r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
     r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\5>)*+</a>'
+    r'|' + _SAFE_SPAN +
     r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\6>)*+'
     r'</p>)+'
     r'(?:\s*<ul class="(?:premises|cases)">(?:\s*<li>'
-    r'(?:[^<]++|' + _SAFE_SPAN +
+    r'(?:[^<]++'
     r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
     r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\7>)*+</a>'
+    r'|' + _SAFE_SPAN +
     r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\8>)*+'
     r'</li>)*+\s*</ul>)?\s*\Z'
 )
 # Table rows `<tr>...</tr>` / `<tr data-filter="...">...</tr>` on property, family, and domain pages.
-_TR_CELLS_RE = re.compile(
+_TR_CELLS_INNER = (
     r'\s*(?:<(th|td)(?: (?:class|scope)="[^"<>&\'\r\n]*+")?>'
-    r'(?:[^<]++|' + _SAFE_SPAN +
+    r'(?:[^<]++'
     r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
     r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\2>)*+</a>'
+    r'|' + _SAFE_SPAN +
     r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\3>)*+'
-    r'</\1>\s*)++\Z'
+    r'</\1>\s*)++'
+)
+_TR_CELLS_RE = re.compile(_TR_CELLS_INNER + r'\Z')
+_TBODY_ROWS_RE = re.compile(
+    r'\s*(?:<tr(?: (?:data-filter|class)="[^"<>&\'\r\n]*+")?>'
+    + _TR_CELLS_INNER
+    + r'</tr>\s*)++\Z'
 )
 # Safe `<ul>...</ul>` / `<ul class="...">...</ul>` lists (theorems, derived uses, facts, examples).
+# Fast-path common plain `<li><a href="...">text</a></li>` first before general inline list items.
 _UL_SAFE_LIST_RE = re.compile(
-    r'\s*(?:<li(?: (?:data-filter|class)="[^"<>&\'\r\n]*+")?>'
-    r'(?:[^<]++|' + _SAFE_SPAN +
+    r'\s*(?:<li><a href="[^"<>&\'\r\n]++">[^<]*+</a></li>\s*'
+    r'|<li(?: (?:data-filter|class)="[^"<>&\'\r\n]*+")?>'
+    r'(?:[^<]++'
     r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
     r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\1>)*+</a>'
+    r'|' + _SAFE_SPAN +
     r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\2>)*+'
     r'</li>\s*)++\Z'
 )
@@ -147,30 +154,38 @@ _BOILERPLATE_CACHE: dict[
 
 
 def _scan_safe_block_links(
-    rawdata: str, start: int, end: int, lineno: int
+    rawdata: str,
+    start: int,
+    end: int,
+    lineno: int,
+    *,
+    has_hash_main: bool = True,
+    has_a_class: bool = True,
 ) -> tuple[list[tuple[str, int]] | None, int]:
     """Extract ``(href, lineno)`` pairs from ``rawdata[start:end]`` (a regex-validated safe block);
     returns ``(None, lineno)`` if ``#main`` appears so landmark handling stays on the main parser path."""
     if rawdata.find("<a ", start, end) < 0:
         nl = rawdata.count("\n", start, end) if rawdata.find("\n", start, end) >= 0 else 0
         return [], lineno + nl
+    rx = _SIMPLE_A_HREF if (not has_a_class or rawdata.find('<a class="', start, end) < 0) else _FAST_A_HREF
     if rawdata.find("\n", start, end) < 0:
-        hrefs = _SAFE_A_HREF.findall(rawdata, start, end)
-        if "#main" in hrefs:
+        hrefs = rx.findall(rawdata, start, end)
+        if has_hash_main and "#main" in hrefs:
             return None, lineno
         return [(h, lineno) for h in hrefs], lineno
     out: list[tuple[str, int]] = []
+    append = out.append
     cur = lineno
     prev = start
     count_nl = rawdata.count
-    for m in _SAFE_A_HREF.finditer(rawdata, start, end):
+    for m in rx.finditer(rawdata, start, end):
         href = m.group(1)
-        if href == "#main":
+        if has_hash_main and href == "#main":
             return None, lineno
         pos = m.start()
         cur += count_nl("\n", prev, pos)
         prev = pos
-        out.append((href, cur))
+        append((href, cur))
     return out, cur + count_nl("\n", prev, end)
 
 
@@ -337,7 +352,7 @@ class Links:
         n = len(pairs)
         if not n:
             return cls("")
-        packed = "\0".join(f"{line}\0{href}" for href, line in pairs)
+        packed = "\0".join([f"{line}\0{href}" for href, line in pairs])
         if packed.count("\0") != n * 2 - 1:
             return pairs
         return cls(packed)
@@ -954,6 +969,8 @@ class _PageAndResources(_Page):
         starttagopen = _STARTTAGOPEN
         in_code = self.in_code
         in_script = self.in_script
+        page_has_hash_main = 'href="#main"' in rawdata
+        page_has_a_class = '<a class="' in rawdata
 
         while i < n:
             if self.cdata_elem:
@@ -1050,6 +1067,19 @@ class _PageAndResources(_Page):
                                     lineno = new_ln
                                     i = end_ft + 9
                                     continue
+                        if inner == "tbody" and not in_script and not in_code:
+                            end_tb = find("</tbody>", gt + 1)
+                            if end_tb > gt + 1:
+                                bstart = gt + 1
+                                if _TBODY_ROWS_RE.match(rawdata, bstart, end_tb) is not None:
+                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_tb, lineno, has_hash_main=page_has_hash_main, has_a_class=page_has_a_class)
+                                    if blk_links is not None:
+                                        if blk_links:
+                                            self.links.extend(blk_links)
+                                        lineno = new_lineno
+                                        text_append(_block_text(rawdata[bstart:end_tb]))
+                                        i = end_tb + 8
+                                        continue
                         if inner == "p" and not in_script and not in_code:
                             if rawdata.startswith("</p>", gt + 1):
                                 i = gt + 5
@@ -1058,7 +1088,7 @@ class _PageAndResources(_Page):
                             if end_p > gt + 1:
                                 bstart = gt + 1
                                 if _SAFE_P_INLINE_RE.match(rawdata, bstart, end_p) is not None:
-                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_p, lineno)
+                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_p, lineno, has_hash_main=page_has_hash_main, has_a_class=page_has_a_class)
                                     if blk_links is not None:
                                         if blk_links:
                                             self.links.extend(blk_links)
@@ -1071,7 +1101,7 @@ class _PageAndResources(_Page):
                             if end_tr > gt + 1:
                                 bstart = gt + 1
                                 if _TR_CELLS_RE.match(rawdata, bstart, end_tr) is not None:
-                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_tr, lineno)
+                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_tr, lineno, has_hash_main=page_has_hash_main, has_a_class=page_has_a_class)
                                     if blk_links is not None:
                                         if blk_links:
                                             self.links.extend(blk_links)
@@ -1083,19 +1113,8 @@ class _PageAndResources(_Page):
                             end_ul = find("</ul>", gt + 1)
                             if end_ul > gt + 1:
                                 bstart = gt + 1
-                                if (
-                                    rawdata.startswith('<li><a href="', bstart)
-                                    and find("\n", bstart, end_ul) < 0
-                                    and _UL_LI_A_FULL_RE.match(rawdata, bstart, end_ul) is not None
-                                ):
-                                    hrefs = _UL_A_HREF.findall(rawdata, bstart, end_ul)
-                                    if "#main" not in hrefs:
-                                        self.links.extend((h, lineno) for h in hrefs)
-                                        text_append(_block_text(rawdata[bstart:end_ul]))
-                                        i = end_ul + 5
-                                        continue
                                 if _UL_SAFE_LIST_RE.match(rawdata, bstart, end_ul) is not None:
-                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_ul, lineno)
+                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_ul, lineno, has_hash_main=page_has_hash_main, has_a_class=page_has_a_class)
                                     if blk_links is not None:
                                         if blk_links:
                                             self.links.extend(blk_links)
@@ -1213,9 +1232,10 @@ class _PageAndResources(_Page):
                                     ok_block = True
                                     prev = bstart
                                     count_nl = rawdata.count
-                                    for m in _CODE_A_HREF.finditer(rawdata, bstart, end_code):
+                                    code_rx = _SIMPLE_A_HREF if (not page_has_a_class or find('<a class="', bstart, end_code) < 0) else _FAST_A_HREF
+                                    for m in code_rx.finditer(rawdata, bstart, end_code):
                                         href = m.group(1)
-                                        if href == "#main":
+                                        if page_has_hash_main and href == "#main":
                                             ok_block = False
                                             break
                                         pos = m.start()
@@ -1367,7 +1387,7 @@ class _PageAndResources(_Page):
                                                 if end_ul > gt + 1:
                                                     bstart = gt + 1
                                                     if _UL_SAFE_LIST_RE.match(rawdata, bstart, end_ul) is not None:
-                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_ul, lineno)
+                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_ul, lineno, has_hash_main=page_has_hash_main, has_a_class=page_has_a_class)
                                                         if blk_links is not None:
                                                             if blk_links:
                                                                 self.links.extend(blk_links)
@@ -1391,7 +1411,7 @@ class _PageAndResources(_Page):
                                                 if end_p > gt + 1:
                                                     bstart = gt + 1
                                                     if _SAFE_P_INLINE_RE.match(rawdata, bstart, end_p) is not None:
-                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_p, lineno)
+                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_p, lineno, has_hash_main=page_has_hash_main, has_a_class=page_has_a_class)
                                                         if blk_links is not None:
                                                             if blk_links:
                                                                 self.links.extend(blk_links)
@@ -1405,7 +1425,7 @@ class _PageAndResources(_Page):
                                                     bstart = gt + 1
                                                     dm = _DERIVATION_FULL_RE.match(rawdata, bstart, end_det)
                                                     if dm is not None:
-                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_det, lineno)
+                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_det, lineno, has_hash_main=page_has_hash_main, has_a_class=page_has_a_class)
                                                         if blk_links is not None:
                                                             hid = dm.group(2)
                                                             if hid in ids:
@@ -1423,7 +1443,7 @@ class _PageAndResources(_Page):
                                                 if end_tr > gt + 1:
                                                     bstart = gt + 1
                                                     if _TR_CELLS_RE.match(rawdata, bstart, end_tr) is not None:
-                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_tr, lineno)
+                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_tr, lineno, has_hash_main=page_has_hash_main, has_a_class=page_has_a_class)
                                                         if blk_links is not None:
                                                             if blk_links:
                                                                 self.links.extend(blk_links)

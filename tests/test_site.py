@@ -892,6 +892,55 @@ def test_lean_highlight_escapes_tokens_and_links():
     assert own.links == [] and "".join(own.text) == code.rstrip("\n")
 
 
+def test_lean_highlight_agrees_with_pygments():
+    """The short ways of ``lean_pages.highlight`` write what Pygments' tokens give: on random
+    strings of what begins and ends comments, attributes and names. (What Pygments reads of a
+    keyword that touches a letter it does not know is left out: there they have always differed.)"""
+    import random
+
+    from topology_by_example.site import lean_pages
+
+    pages = {"Foo.bar": "a.html#x", "simp": "m.html", "bar": "b.html#q'", "Set.foo'": "c&d.html",
+             "ext": "e.html", "_x": "u.html", "x": "v.html"}
+
+    def resolve(ident, namespace, opens):
+        for prefix in (*([namespace + "."] if namespace else []), *(o + "." for o in opens), ""):
+            if prefix + ident in pages:
+                return pages[prefix + ident]
+        return None
+
+    def told(ident, namespace, opens):
+        return resolve(ident, namespace, opens)
+
+    told._all_tails = frozenset(name.rsplit(".", 1)[-1] for name in pages)
+    pieces = ["/-", "-/", "/--", "--", "/", "-", "@[", "]", "[", ",", ", ", " ", "\n", "\t", "a", "simp", "ext",
+              "Foo.bar", "bar", "_x", "_", "foo'", "high", "x", "1", "2.5", ".", "..", "'", "!", "?", "`x", "<-",
+              "λ", "ℕ", "α", "/\\", " by ", " def ", " sorry ", "@[simp]", "@[simp, ext]", "@[_x]", "@[simp ext]",
+              "@[simp, _x]", "@[ simp]", "@[simp,]", "/- a -/", "/-- b c/d-e -/", "/-/", "/--/", "/-!", "&", "<",
+              "Foo.", "⁻¹", "x₁"]
+    rng = random.Random(1671)
+    pygments, slow = lean_pages._highlight_pygments, 0
+
+    def counted(*args, **kwargs):
+        nonlocal slow
+        slow += 1
+        return pygments(*args, **kwargs)
+
+    cases = 20000
+    keyword = re.compile(r"\w(?:by|def|sorry)|(?:by|def|sorry)\w")
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(lean_pages, "_highlight_pygments", counted)
+        for n in range(cases):
+            code = "a " + "".join(rng.choice(pieces) for _ in range(rng.randint(1, 8))) + " b"
+            if keyword.search(code):
+                continue
+            at = (rng.choice(["", "Set", "Foo"]), rng.choice([(), ("Set",), ("Foo", "Set")]))
+            own = rng.choice([None, "m.html"])
+            assert (str(highlight(code, told if n % 2 else resolve, *at, own))
+                    == str(pygments(code, resolve, *at, own))), code
+    assert slow < cases * 2 // 3  # (the rest went a short way)
+
+
 def _toy_lean(root: Path, content: Path) -> Path:
     """One handwritten theorem. The remaining proofs live in the records."""
     lib = root / "lean" / "TopologyByExample"

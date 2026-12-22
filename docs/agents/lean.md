@@ -52,12 +52,16 @@ verifier scripts (`tools/prune_lean_cache.py`, `tools/lean_solution_lint.py`,
 After the build the job checks these inputs against the compiled declarations.
 When only the Counterexamples test's inputs change (`content/`,
 `data/`, `notes/open-problems-survey/`, the Python package outside `site/` and editorial/export
-helpers, `tools/lean_env_export.lean`, `pyproject.toml`, `uv.lock`), the job restores main's build
-of the base commit and runs that test without compiling or linting. The job also compiles the proofs
+helpers, `tools/lean_env_export.lean`, `pyproject.toml`, `uv.lock`), the job runs that test, which
+reads only Mathlib's sources, without compiling or linting. The job also compiles the proofs
 that the query engine emits in `rust/tbe-query-core/tests/hegel_properties.rs`, random queries included,
-after a build, and against main's library when only the engine changes. Theory discovery is not run in
-CI. Otherwise the job's steps are skipped and the required check still passes. On the warm path, a
-pull request mounts the SquashFS + OverlayFS dependency cache (`lean-sqfs-v6`, ~15–25s) and
+after a build, and against main's library when only the engine changes. In that case the base commit's
+cached build is used as restored. If main has not saved it (its run is unfinished, was superseded, or
+never ran, as for the bounds-snapshot commits), the job restores the newest other build, prunes deleted
+modules and runs an incremental `lake build --wfail` before the proofs, without linting; `decide-cold`
+applies as below, and a base that is too far ahead of the cache gets a full cold run. Theory discovery
+is not run in CI. Otherwise the job's steps are skipped and the required check still passes. On the warm
+path, a pull request mounts the SquashFS + OverlayFS dependency cache (`lean-sqfs-v6`, ~15–25s) and
 immediately restores main's cached build of the base commit if present, or failing that the newest
 matching cache on main, without waiting for an in-flight main run.
 
@@ -253,8 +257,9 @@ to avoid accidentally regressing either number.
 1. **Change detection (`lean-plan` in `.github/workflows/checks.yml`).**
    On pull requests, `lean-plan` diffs against the merge commit's first parent (`base`) using
    `build_paths` / `not_build`. Docs-, prose-, site-, journal-, and `lean/Textbooks/`-only PRs skip
-   Lean compilation and linting entirely. When Lean inputs do change, `lean-plan` compares `HEAD`
-   against the commit of `main`'s newest matching build cache (`lean-build-v1-...`).
+   Lean compilation and linting entirely. When Lean inputs do change, or an engine-only PR's base
+   commit has no cached build, `lean-plan` compares `HEAD` against the commit of `main`'s newest
+   matching build cache (`lean-build-v1-...`).
 2. **Warm incremental path (`cold=false`).**
    A single runner mounts the read-only SquashFS + OverlayFS dependency cache (`lean-sqfs-v6` via
    `.github/actions/restore-lean-deps/`, ~15–25s instead of ~86s tar unpack, prebuilt with

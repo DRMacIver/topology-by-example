@@ -178,10 +178,17 @@ def _derived_cited(site: Site, cells: Any, rid: str) -> list[str]:
     on = {x.space for x in places if x.space is not None}
     if not on:
         return []
-    spaces, href = site.c.spaces, site.href
-    if all(s in spaces for s in on):
-        return [href("space", s, f"p-{p}") for s, p in cells.derived_places(rid) if s in on]
-    return [href("space", s, f"p-{p}") for s, p in cells.derived_places(rid)]
+    sd = site.__dict__
+    pfx = sd.get("_view_space_p_href_prefix")
+    if pfx is None:
+        pfx = sd["_view_space_p_href_prefix"] = {
+            sid: (f"families/{sp.family}.html#m-{sid}-p-" if sp.family is not None else f"spaces/{sid}.html#p-")
+            for sid, sp in site.c.spaces.items()
+        }
+    if all(s in pfx for s in on):
+        return [pfx[s] + p for s, p in cells.derived_places(rid) if s in on]
+    href = site.href
+    return [pfx[s] + p if s in pfx else href("space", s, f"p-{p}") for s, p in cells.derived_places(rid)]
 
 
 def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
@@ -591,6 +598,9 @@ class _CellHost:
                 tid for tid, th in site.full.theorems.items()
                 if th.kind == "transfer" and th.forward_lean is not None
             }
+        fwd_cache = sd.get("_view_cond_fwd")
+        if fwd_cache is None:
+            fwd_cache = sd["_view_cond_fwd"] = {}
         step_conds = site._step_theorem_conditions
         cells = site.cell
         out: list[str] = []
@@ -607,9 +617,16 @@ class _CellHost:
                     append("")
                     continue
                 if tid in fwd_thms:
-                    if not step_conds(cell):
+                    t_conds = step_conds(cell)
+                    if not t_conds:
                         append("")
                         continue
+                    fkey = (a, tid, t_conds, root)
+                    fhit = fwd_cache.get(fkey)
+                    if fhit is None:
+                        fhit = fwd_cache[fkey] = _render_conditions_for(site, a, t_conds, root)
+                    append(fhit)
+                    continue
                 hit = thm_cache.get((a, tid, root))
                 if hit is not None:
                     append(hit)

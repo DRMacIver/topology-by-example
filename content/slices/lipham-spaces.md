@@ -218,7 +218,7 @@ If it is also first countable and Hausdorff, it is
 
 ## Examples in ZFC
 
-The examples below realise 77 distinct combinations in ZFC. The individual lists give exactly the properties each example has. Every property takes both truth values except second countability, which all these examples lack.
+The examples below realise 79 distinct combinations in ZFC. The individual lists give exactly the properties each example has. Every property takes both truth values except second countability, which all these examples lack.
 
 ### Ultrafilter topologies
 
@@ -346,6 +346,13 @@ Both are Hausdorff, and only the first is regular.
 - [Sequentially discrete thin bridge product over the one-point Lindelöfisation of $\omega_1$](../spaces/seq-thin-bridge-product-fortissimo-omega-one/index.md): Hausdorff, regular, completely regular, normal, Lindelöf, paracompact, countable dispersion set, countable dense homogeneous.
 - [Sequential refinement of the thin bridge product](../spaces/thin-bridge-product-sigma-reals-sequential-refinement/index.md): Hausdorff, Lindelöf, countable dispersion set, countable dense homogeneous.
 
+### Two spaces of second category
+
+Both are Lindelöf and of [second category](../properties/second-category.md), but contain a nonempty open meagre set. So neither is a Baire space, and [neither is homogeneous](../spaces/thin-rim-product-peng-wu/homogeneous.md).
+
+- [Thin bridge tree on the rim of a punctured fan](../spaces/thin-rim-tree/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, separable, Lindelöf, paracompact, countable dispersion set.
+- [Thin rim product over the Peng–Wu group plus an isolated point](../spaces/thin-rim-product-peng-wu/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, Lindelöf, paracompact, countable dispersion set, countable dense homogeneous.
+
 ## Examples beyond ZFC
 
 Under the [continuum hypothesis](../axioms/ch.md), three further candidate combinations are realised, again followed by exactly the properties each example has:
@@ -374,7 +381,7 @@ are separable, metrizable and nonhomogeneous.
 These two modifications do not decide homogeneity of the original space.
 The [Baire](../theorems/baire-lipham-cone-properties.md) and
 [non-Baire](../theorems/nonbaire-lipham-cone-properties.md) cone constructions
-give 48 further combinations under $V=L$. For example, the
+give 47 further combinations under $V=L$. For example, the
 [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) as fibre gives two
 separable first-countable completely regular nonnormal spaces which differ
 only in the Baire property among the nineteen properties. The countable power
@@ -441,8 +448,8 @@ if it is [homogeneous and Lindelöf](../theorems/gch-lindelof-homogeneous-locall
 
 ## Status of the classification
 
-Of the 668 combinations left by the ZFC obstructions, 77 are realised in
-ZFC. Under $V=L$, 69 further combinations are realised and 110 are
+Of the 668 combinations left by the ZFC obstructions, 79 are realised in
+ZFC. Under $V=L$, 67 further combinations are realised and 110 are
 excluded. This settles the locally connected case, with twelve distinct
 combinations, all realised in ZFC.
 
