@@ -1349,6 +1349,14 @@ public import TopologyByExample.Spaces.PeanoRecognitionPlane
 public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
 public import TopologyByExample.Theorems.AlephOneWeight
+public import TopologyByExample.Theorems.ArtinianActions
+public import TopologyByExample.Theorems.ArtinianActionsFibres
+public import TopologyByExample.Theorems.ArtinianCovers
+public import TopologyByExample.Theorems.ArtinianCoversBase
+public import TopologyByExample.Theorems.ArtinianFiniteness
+public import TopologyByExample.Theorems.ArtinianHSpace
+public import TopologyByExample.Theorems.ArtinianPaths
+public import TopologyByExample.Theorems.ArtinianSize
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
 public import TopologyByExample.Theorems.CutStabilizers
@@ -1359,6 +1367,7 @@ public import TopologyByExample.Theorems.CoreCompactFan
 public import TopologyByExample.Theorems.AlephOneCoherence
 public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
+public import TopologyByExample.Theorems.PseudonormalClosedPoints
 public import TopologyByExample.Theorems.PseudoradialKC
 public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
 public import TopologyByExample.Theorems.SemiHausdorffOrbits

@@ -119,6 +119,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   of spaces with few homeomorphism orbits.
   `Theorems/PytkeevSubsequences` proves the Pytkeev property using subsequences.
   `Theorems/StabilizerEvaluation` studies homeomorphism groups by evaluating at a point.
+  `Theorems/ArtinianCoversBase`, `ArtinianCovers`, `ArtinianFiniteness` and `ArtinianSize`
+  use induced topologies and finite dense subsets to study covering properties and cardinality.
+  `ArtinianActions` and `ArtinianActionsFibres` study orbits and indistinguishable points.
+  `ArtinianPaths` joins injective paths in P-spaces. `PseudonormalClosedPoints`
+  and `ArtinianHSpace` use clopen neighbourhoods to obtain focal points and homotopy units.
   `Theorems/AlphaSelection` treats products, open extensions and two examples.
   `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
   finite-sum count.
