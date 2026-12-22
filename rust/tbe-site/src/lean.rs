@@ -495,7 +495,7 @@ impl Ctx {
         let inline = full
             && has_proof
             && matches!(d.kind, "def" | "abbrev" | "opaque")
-            && memchr::memchr_iter(b'\n', d.proof.unwrap_or("").as_bytes()).count() <= 3;
+            && memchr::memchr_iter(b'\n', d.proof.unwrap_or("").as_bytes()).take(4).count() <= 3;
 
         out.push_str("  ");
         let pre_start = out.len();
@@ -1064,21 +1064,153 @@ impl Ctx {
         }
         let (buf, start, regions) = LEAN_PREFIX_BUF.with_borrow_mut(|prefix| {
             prefix.clear();
-            let mut regions = Vec::with_capacity(body_regions.len() + 3);
-            prefix.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
+            let mut regions = Vec::with_capacity(body_regions.len() + 4);
+            prefix.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n");
+            let head_start = prefix.len();
+            prefix.push_str("<head>\n<meta charset=\"utf-8\">\n");
             prefix.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
             prefix.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
+            let title_start_h = prefix.len();
             escape_into(prefix, title_plain);
             prefix.push_str(" (Lean) · ");
             escape_into(prefix, &self.title);
-            prefix.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
+            let title_end_h = prefix.len();
+            prefix.push_str("</title>\n<script>");
+            let js_data_off = (prefix.len() - head_start) as u32;
+            prefix.push_str("document.documentElement.classList.add(\"js\");</script>\n");
+            let css_off = (prefix.len() - head_start) as u32;
             prefix.push_str("<link rel=\"stylesheet\" href=\"");
             prefix.push_str(root);
-            prefix.push_str("static/style.css\">\n<script src=\"");
+            prefix.push_str("static/style.css\">\n");
+            let js_off = (prefix.len() - head_start) as u32;
+            prefix.push_str("<script src=\"");
             prefix.push_str(root);
             prefix.push_str("static/site.js\" defer></script>\n");
+            let mj_off = (prefix.len() - head_start) as u32;
             prefix.push_str(&mj_head);
-            prefix.push_str("\n</head>\n<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
+            prefix.push_str("\n</head>");
+            let head_end = prefix.len();
+            let title_bytes = &prefix.as_bytes()[title_start_h..title_end_h];
+            let mut title_ok = !title_bytes.iter().any(|&b| matches!(b, b'<' | b'{' | b'%' | b'\r'))
+                && !self.title.ends_with('{')
+                && !self.title.ends_with('%');
+            if title_ok && memchr::memchr(b'&', title_bytes).is_some() {
+                let mut pos = 0;
+                while let Some(rel) = memchr::memchr(b'&', &title_bytes[pos..]) {
+                    let tail = &title_bytes[pos + rel..];
+                    let ok_ent = tail.starts_with(b"&amp;")
+                        || tail.starts_with(b"&lt;")
+                        || tail.starts_with(b"&gt;")
+                        || tail.starts_with(b"&quot;")
+                        || tail.starts_with(b"&#34;")
+                        || tail.starts_with(b"&#39;");
+                    if !ok_ent {
+                        title_ok = false;
+                        break;
+                    }
+                    pos += rel + 1;
+                }
+            }
+            let mj_clean = if !page_has_math {
+                true
+            } else {
+                let mj_src_clean = !mathjax.src.bytes().any(|b| {
+                    matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'\n' | b'{' | b'%')
+                });
+                let cfg_clean = !mathjax.config_script.contains('\r')
+                    && !mathjax
+                        .config_script
+                        .as_bytes()
+                        .windows(8)
+                        .any(|w| w.eq_ignore_ascii_case(b"</script"));
+                let sri = mathjax.sri.as_str();
+                let sri_clean = sri.is_empty()
+                    || (!sri.contains(['<', '>', '\r', '\n', '\''])
+                        && !sri.contains("src")
+                        && !sri.contains("style")
+                        && !sri.contains("href"));
+                mj_src_clean && cfg_clean && sri_clean
+            };
+            if root_clean && title_ok && mj_clean {
+                use tbe_kernels::htmlscan::Resource;
+                let mut css_href = String::with_capacity(root.len() + 16);
+                css_href.push_str(root);
+                css_href.push_str("static/style.css");
+                let mut js_href = String::with_capacity(root.len() + 14);
+                js_href.push_str(root);
+                js_href.push_str("static/site.js");
+                let mut head_links = Vec::with_capacity(if page_has_math { 3 } else { 2 });
+                let mut head_res = Vec::with_capacity(if page_has_math { 5 } else { 3 });
+                head_res.push((
+                    Resource::Script {
+                        line: 0,
+                        text: "document.documentElement.classList.add(\"js\");".to_owned(),
+                    },
+                    js_data_off,
+                ));
+                if crate::engine::dedup_want_href(&css_href) {
+                    head_links.push((css_href.clone(), css_off));
+                }
+                head_res.push((
+                    Resource::Url {
+                        line: 0,
+                        url: css_href,
+                        what: "<link href>".to_owned(),
+                    },
+                    css_off,
+                ));
+                if crate::engine::dedup_want_href(&js_href) {
+                    head_links.push((js_href.clone(), js_off));
+                }
+                head_res.push((
+                    Resource::Url {
+                        line: 0,
+                        url: js_href,
+                        what: "<script src>".to_owned(),
+                    },
+                    js_off,
+                ));
+                if page_has_math {
+                    let cfg_off = mj_off + 8;
+                    let mj_src_off = cfg_off + mathjax.config_script.len() as u32 + 10;
+                    head_res.push((
+                        Resource::Script {
+                            line: 0,
+                            text: mathjax.config_script.clone(),
+                        },
+                        cfg_off,
+                    ));
+                    let mj_src = if mathjax.vendored {
+                        let mut s = String::with_capacity(root.len() + mathjax.src.len());
+                        s.push_str(root);
+                        s.push_str(&mathjax.src);
+                        s
+                    } else {
+                        mathjax.src.clone()
+                    };
+                    if crate::engine::dedup_want_href(&mj_src) {
+                        head_links.push((mj_src.clone(), mj_src_off));
+                    }
+                    head_res.push((
+                        Resource::Url {
+                            line: 0,
+                            url: mj_src,
+                            what: "<script src>".to_owned(),
+                        },
+                        mj_src_off,
+                    ));
+                }
+                regions.push(Region {
+                    start: head_start,
+                    end: head_end,
+                    links: head_links,
+                    ids: Vec::new(),
+                    landmarks: Vec::new(),
+                    resources: head_res,
+                    whole: true,
+                });
+            }
+            prefix.push_str("\n<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
             let hdr_start = prefix.len();
             prefix.push_str("<header class=\"site-header\">\n  ");
             let brand_off = (prefix.len() - hdr_start) as u32;
