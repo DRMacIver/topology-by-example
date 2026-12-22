@@ -48,7 +48,10 @@ ones. Results of the second pass:
 | `polish+countable` | 6 | 21 | 21 | | | 0 |
 | `partition-topology+homogeneous` | 66 | 79 | 30 | 40 | 9 | 0 |
 | `finitely-many-open-sets+homogeneous` | 16 | 27 | 15 | 10 | 2 | 0 |
-| `metrizable+countable` | 56 | 46 | 23 | | | 23 |
+| `metrizable+countable` | 56 | 32 | 32 | | | 0 |
+| `door+finite` | 33 | 20 | 20 | | | 0 |
+| `door+metrizable` | 6 | 41 | 17 | 20 | 4 | 0 |
+| `almost-discrete+locally-finite` | 23 | 27 | 15 | 10 | 2 | 0 |
 
 **Cofinite spaces.** For a cofinite space with at least two points, every homotopical property reduces to the existence of a nonconstant path. A cofinite space with at least
 $\mathfrak c$ points has one, and a countable one does not. Between these cardinalities it has one if $[0, 1]$ is a union
@@ -62,11 +65,24 @@ spaces `content/spaces/indiscrete-blocks-*` realise the pairs that the cardinali
 size see `existence-indiscrete-blocks-above-measurable`.
 
 **Countable metrizable spaces.** An infinite one has an uncountable, nonabelian homeomorphism group with an element of
-infinite order. A completely metrizable one is settled. The 23 open profiles belong to spaces that are not completely metrizable and have an
-isolated point. They differ only in five respects: open orbits (equivalently here, strong local homogeneity), the Baire property,
-finitely many orbits, the homeomorphism fixed-point property, and whether the homeomorphism group is topological in the
-compact-open topology. Of the 32 combinations 23 are allowed. The Baire property excludes open orbits here, which removes
-eight, and one more is excluded. What is needed is mainly examples.
+infinite order. If its homeomorphism group is topological in the compact-open topology, the space is compact or discrete, and if
+its orbits are open, there are at most two. The spaces that are not completely metrizable and have an isolated point then differ in
+four respects: open orbits, the Baire property, finitely many orbits and the homeomorphism fixed-point property. The remaining
+combinations are realised by sums of countable ordinal spaces with $\mathbb Q$ or with
+`content/spaces/rationals-with-isolated-points`, in which $\mathbb Q$ is the set of limit points of a dense set of isolated points.
+
+**Door spaces.** In a door space two nontrivial specialisations share their first or their second point. So a finite door
+space that is not discrete is the sum of a finite discrete space with a particular point topology or an excluded point topology. The
+theorems `content/theorems/door-*` on rigidity, abelian homeomorphism groups and point stabilizers exclude everything else. A metrizable door space is discrete or almost
+discrete, and the infinite ones are determined, as far as the properties here are concerned, by their cardinality and by whether the
+point that is not isolated has a compact or a countable neighbourhood. If it has neither, the examples are the stars
+`content/spaces/metric-star-*` and the post office metric. The profiles above a measurable cardinal are realised by
+`existence-almost-discrete-above-measurable`.
+
+**What is left near these classes.** Among the pairs of properties with at most 100 allowed profiles, `almost-discrete+second-countable` has 58
+unresolved profiles and `door+aleph-zero-space` has 81. An almost discrete second countable space is given by a filter with a
+countable base on a countable set, and these can be classified up to homeomorphism. A door $\aleph_0$-space need not be first
+countable, so its profiles depend on finer properties of filters on $\mathbb N$.
 
 ## The partition of the interval and random reals
 
