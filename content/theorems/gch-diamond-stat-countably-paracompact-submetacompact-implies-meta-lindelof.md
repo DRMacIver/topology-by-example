@@ -5,7 +5,7 @@ hypotheses: [countably-paracompact, submetacompact, countable-pi-character, dens
 conclusion: meta-lindelof
 axioms: [gch, diamond-for-stationary-systems]
 status: lean
-lean: TopologyByExample.DiamondMetaLindelof.metaLindelofSpace
+lean: TopologyByExample.DiamondStatUnivBridge.diamondMetaLindelof_metaLindelofSpace
 ---
 ## Statement
 

@@ -61,7 +61,7 @@ import sys
 
 from finite_poset_search import (
     PROPERTIES, Order, automorphisms, beat_core, bits, component_invariants, connected_components,
-    covers, evaluate, order_complex, simplicial_core, upper_sets,
+    covers, evaluate, homology as evaluator_homology, order_complex, simplicial_core, upper_sets,
 )
 
 # The 23 coordinates handled by the solver-guided search.
@@ -998,6 +998,32 @@ def integral_homology(simplices: set[int]) -> Homology:
                   for i, group in enumerate(chains)])
 
 
+def _integral_homology_poset(core: int, order: Order) -> Homology:
+    """Integral homology of the order complex of subposet `core` of `order`."""
+    try:
+        from topology_by_example import _query
+        fn = getattr(_query, "poset_reduced_homology_adj", None)
+    except ImportError:
+        fn = None
+    if fn is not None and core:
+        pts = list(bits(core))
+        idx = {p: i for i, p in enumerate(pts)}
+        strict_down = [
+            [idx[q] for q in bits(order[p] & core & ~(1 << p))]
+            for p in pts
+        ]
+        res = fn(strict_down)
+        if res is not None:
+            reduced = res[1:]
+            groups = []
+            for deg, (r, tors) in enumerate(reduced):
+                b = int(r) + (1 if deg == 0 else 0)
+                t = tuple(sorted(q for d in tors for q in _primary(int(d))))
+                groups.append((b, t))
+            return _trim(groups)
+    return integral_homology(simplicial_core(order_complex(core, order)))
+
+
 def computed_components(order: Order) -> list[Component]:
     """Invariants of each component computed from the order complex of its core."""
     n = len(order)
@@ -1006,12 +1032,16 @@ def computed_components(order: Order) -> list[Component]:
     out = []
     for component in connected_components(adjacency, (1 << n) - 1):
         core = beat_core(component, order, up)
-        homology = integral_homology(simplicial_core(order_complex(core, order)))
+        homology = _integral_homology_poset(core, order)
         inv = component_invariants(core, order)
         flags = [bool(t) for _, t in homology]
-        if (_trim([(b, ()) for b in inv.betti]) != _trim([(b, ()) for b, _ in homology])
-                or any(inv.torsion[len(flags):]) or flags != inv.torsion[:len(flags)]):
-            raise AssertionError("integral homology disagrees with the evaluator")
+        # (the two above may both come of one elimination in Rust: the evaluator's own way, by
+        # the diagonal form of each boundary matrix of the complex, must agree as well)
+        for betti, torsion in ((inv.betti, inv.torsion),
+                               evaluator_homology(simplicial_core(order_complex(core, order)))):
+            if (_trim([(b, ()) for b in betti]) != _trim([(b, ()) for b, _ in homology])
+                    or any(torsion[len(flags):]) or flags != list(torsion[:len(flags)])):
+                raise AssertionError("integral homology disagrees with the evaluator")
         group = Group("computed", inv.simply_connected, inv.abelian_fundamental_group,
                       inv.finite_fundamental_group, inv.torsion_free_fundamental_group)
         out.append(Component(homology, group, inv.aspherical, frozenset({"computed"})))

@@ -5,7 +5,7 @@ hypotheses: [normal, weakly-locally-compact, meta-lindelof, density-at-most-c]
 conclusion: collectionwise-hausdorff
 axioms: [diamond-for-stationary-systems]
 status: lean
-lean: TopologyByExample.SmallCoverCwh.collectionwiseHausdorff
+lean: TopologyByExample.DiamondStatUnivBridge.smallCoverCwh_collectionwiseHausdorff
 ---
 ## Statement
 

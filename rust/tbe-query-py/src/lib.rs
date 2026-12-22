@@ -413,6 +413,8 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::poset_decoration_flags, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::poset_refinement, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::poset_upper_sets, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_canonical, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_component_algebra, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::random_transitive_reps, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::simplify_presentation, m)?)?;
     m.add_class::<kernels::PyDistinctSumIndex>()?;
@@ -440,6 +442,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::markdown_links, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::stat_fingerprint, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::tree_digests, m)?)?;
+    m.add_class::<kernels::PyReaderNames>()?;
     m.add_function(wrap_pyfunction!(kernels::reader_page_findings, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::check_pages_contain_terms, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::site_facts_listed, m)?)?;
