@@ -670,7 +670,10 @@ placeholders (`'{arg1}^{\mathbb{N}}'`); optional `phrase`, the construction in w
 with a lower-case initial naming every argument (`"the product of {arg1} and {arg2}"`; default "the
 <name> of {arg1} and {arg2}"), which a built space's page and the lists use ("The countable power of
 the two-point discrete space"; the words between the article and "of" link to the operator's page);
-optional `stub: true` for a placeholder. Body: the definition.
+optional `stub: true` for a placeholder; optional `exchange` (arity 2, for a construction that does not
+depend on the order of its arguments): a Lean term proving `Nonempty (F X Y ≃ₜ F Y X)`, which the
+fixed verifier checks (`<id>/exchange`) and which the `exchange` of a transfer theorem uses.
+Body: the definition.
 
 ## Theorems: `theorems/<id>.md`
 
@@ -733,6 +736,12 @@ countable").
   The forward clause is then applied to every space, conditions or not (its status is the
   theorem's), and only the converse clauses need the conditions; the site's statement and reasons
   name the conditions only with the converse. Record it wherever such a declaration exists.
+
+  `exchange: true` (optional; only with explicit `clauses` of an operator that has an `exchange`)
+  says that the theorem also holds with its two arguments exchanged. Each clause
+  is then used in both orders, each with its own side conditions, while `lean` proves only the stated one: the other follows from
+  the operator's homeomorphism, so every property of the result must have a `lean_invariant`.
+  State the exchanged form in the body too ("The same holds with the two factors exchanged").
 
   The site states a transfer theorem from its clauses, one sentence per clause ("If $X^*$ is first
   countable, then $X$ is first countable"), except that clauses amounting to an equivalence are

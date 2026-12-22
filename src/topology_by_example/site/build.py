@@ -3971,6 +3971,10 @@ class Site:
                 return _mf("No space {}.", self.predicates(hyps, root=root))
             return _mf("If {} {}, then it {}.",
                 x, self.predicates(hyps, root=root), self.predicates([self._item("property", *t.conclusion)], root=root))
+        if t.stated is not None:
+            stated = dataclasses.replace(t, clauses=t.stated_clauses, conditions=t.stated_conditions, stated=None)
+            return _mf("{} The same holds with {} and {} exchanged.", self.statement_html(stated, root),
+                       *map(_var, _variables(2)))
         vars_ = _variables(self.c.operators[t.operator].arity)
         by_role: dict[str, list] = {}
         for role, cid in t.conditions:

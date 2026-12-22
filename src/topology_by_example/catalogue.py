@@ -260,7 +260,22 @@ def decisions(c):
             )
 
 
+def exchanges(c):
+    """The constructions that do not depend on the order of their arguments. With the invariance of
+    the properties of the result, these give the exchange of every law with ``exchange: true``."""
+    for op in c.operators.values():
+        if op.exchange:
+            swapped = op.lean.replace("{arg1}", "Y").replace("{arg2}", "X")
+            yield claim(
+                op.id + "/exchange",
+                spaces(2),
+                ["homeo", ["op", op.lean], swapped],
+                op.exchange,
+            )
+
+
 def laws(c):
+    yield from exchanges(c)
     for t in c.theorems.values():
         if t.status != "lean":
             continue
@@ -285,7 +300,7 @@ def laws(c):
         }
         conditions = [
             premise(f"c{i}", c.conditions[cid].lean, terms[r])
-            for i, (r, cid) in enumerate(t.conditions, 1)
+            for i, (r, cid) in enumerate(t.stated_conditions, 1)
         ]
         if not op:
             hs = [
@@ -339,7 +354,7 @@ def laws(c):
                     (pos if v else neg).append(prop(c.properties[p].lean, terms[role]))
                 return chain("implies", neg, chain("or", pos) if pos else "False")
 
-            goal = chain("and", map(clause, t.clauses))
+            goal = chain("and", map(clause, t.stated_clauses))
         yield evidence(t.id, base + conditions, goal, t, args)
 
 

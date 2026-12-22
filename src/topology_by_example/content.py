@@ -138,7 +138,7 @@ RESULTS_DIR = "results"
 CASE_KEYS = frozenset({"axioms", "value", "status", "lean", "lean_proof"})
 SOURCE_KEYS = frozenset({"source", "locator"})
 REFERENCE_KEYS = frozenset({"source", "locator", "note"})
-OPERATOR_KEYS = frozenset({"name", "arity", "lean", "notation", "phrase", "stub", "references"})
+OPERATOR_KEYS = frozenset({"name", "arity", "lean", "exchange", "notation", "phrase", "stub", "references"})
 AXIOM_KEYS = frozenset({"name", "abbreviation", "negation", "consistency", "lean", "references"})
 #: The ``note`` of an axiom's reference that cites the consistency of the axiom (relative to ZFC),
 #: and of its negation: a note starting with these words (case-insensitive).
@@ -146,9 +146,14 @@ CONSISTENCY_NOTE = "consistency"
 NEGATION_CONSISTENCY_NOTE = "consistency of the negation"
 THEOREM_KEYS = frozenset(
     {"name", "kind", "hypotheses", "conclusion", "operator", "property", "rule", "clauses",
-     "conditions", "forward_lean", "lean_universe", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof",
+     "conditions", "exchange", "forward_lean", "lean_universe", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof",
      "cross_ids", "sources", "references", "spaces"}
 )
+#: Mapping from theorem side conditions to canonical property literals.
+SIDE_CONDITION_LITERAL: dict[str, tuple[str, bool]] = {
+    "nonempty": ("empty-space-property", False),
+    "nontrivial": ("subsingleton", False),
+}
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
 SLICE_KEYS = frozenset({"name", "properties", "ambient", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
                         "order", "references", "chains", "conditional_spaces", "conditional", "combine", "sparse"})
@@ -350,6 +355,9 @@ class Operator:
     #: the construction in words, a noun phrase in {arg1}, {arg2}, ... with a lower-case initial
     #: ("the product of {arg1} and {arg2}"); None for "the <name> of <the arguments>"
     phrase: str | None = None
+    #: the Lean proof of ``Nonempty (F X Y ≃ₜ F Y X)`` for a binary construction F that does not
+    #: depend on the order of its arguments
+    exchange: str | None = None
 
     def phrase_template(self) -> str:
         """The construction in words, a template in {arg1}, {arg2}, ...: ``phrase``, else "the
@@ -731,6 +739,11 @@ class Theorem:
     shared_universe: bool = False
     #: the Lean proof is about spaces in `Type`, the universe in which the axioms are stated
     type_universe: bool = False
+    #: for a transfer that also holds with its arguments exchanged: the clauses and side conditions
+    #: it states, which its Lean proof is about; else None. ``clauses`` then has both orders. The
+    #: two orders need different side conditions unless these are symmetric, so ``clauses`` has
+    #: such conditions as hypotheses (:data:`SIDE_CONDITION_LITERAL`) and ``conditions`` does not.
+    stated: tuple[tuple[tuple[RoleLiteral, ...], ...], tuple[tuple[str | None, str], ...]] | None = None
 
     @property
     def zfc(self) -> bool:
@@ -747,6 +760,16 @@ class Theorem:
         if self.forward_lean is not None and self.rule == "iff-all" and tuple(clause) == self.clauses[0]:
             return ()
         return self.conditions
+
+    @property
+    def stated_clauses(self) -> tuple[tuple[RoleLiteral, ...], ...]:
+        """The clauses its Lean proof is about."""
+        return self.clauses if self.stated is None else self.stated[0]
+
+    @property
+    def stated_conditions(self) -> tuple[tuple[str | None, str], ...]:
+        """The side conditions its Lean proof assumes."""
+        return self.conditions if self.stated is None else self.stated[1]
 
     def implication_clause(self) -> tuple[Literal, ...]:
         """The implication as a disjunction of literals."""
@@ -1452,6 +1475,14 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
     return c
 
 
+_EXCHANGED = {"arg1": "arg2", "arg2": "arg1"}
+
+
+def _exchange_clause(clause: Sequence[RoleLiteral]) -> tuple[RoleLiteral, ...]:
+    """The clause with the two arguments exchanged."""
+    return tuple((_EXCHANGED.get(role, role), p, v) for role, p, v in clause)
+
+
 def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
     def prop(pid, meta, body, path):
         _check_keys(meta, PROPERTY_KEYS)
@@ -1482,7 +1513,10 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
             raise _Bad("'phrase' must be the construction in words with a lower-case initial, naming each argument "
                        "{arg1}, ... (\"the product of {arg1} and {arg2}\")")
         c.operators[oid] = Operator(oid, _str(meta, "name"), arity, _str(meta, "lean", required=False), stub, body, path,
-                                    _references(meta), _str(meta, "notation", required=False), phrase)
+                                    _references(meta), _str(meta, "notation", required=False), phrase,
+                                    _str(meta, "exchange", required=False))
+        if arity != 2 and "exchange" in meta:
+            raise _Bad("'exchange' goes with a construction of two arguments")
 
     def ax(aid, meta, body, path):
         _check_keys(meta, AXIOM_KEYS)
@@ -1612,6 +1646,23 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
                 if status != "lean":
                     raise _Bad("'forward_lean' needs 'status: lean'")
                 t.forward_lean = fl
+            exchange = meta.get("exchange", False)
+            if not isinstance(exchange, bool):
+                raise _Bad("'exchange' must be true or false")
+            if exchange:
+                if t.rule is not None:
+                    raise _Bad("'exchange' goes with 'clauses': a rule is the same for either order of the arguments")
+                t.stated = (t.clauses, t.conditions)
+                if {(_EXCHANGED.get(role, role), cid) for role, cid in t.conditions} != set(t.conditions):
+                    for _, cid in t.conditions:
+                        if cid not in SIDE_CONDITION_LITERAL:
+                            raise _Bad(f"'exchange' cannot be used with the condition {cid!r} on one argument")
+                    literals = [(role, *SIDE_CONDITION_LITERAL[cid]) for role, cid in t.conditions]
+                    needed = tuple((role, p, not v) for role, p, v in literals)
+                    t.clauses = tuple(needed + cl for cl in t.clauses)
+                    t.conditions = ()
+                seen = {frozenset(cl) for cl in t.clauses}
+                t.clauses += tuple(cl for cl in map(_exchange_clause, t.clauses) if frozenset(cl) not in seen)
         c.theorems[tid] = t
 
     def sl(sid, meta, body, path):
@@ -6795,6 +6846,15 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                     for role, _, _ in cl:
                         if role != "result" and int(role[3:]) > op.arity:
                             problems.append(f"{where}: {role} exceeds the arity {op.arity} of {op.id}")
+                if t.stated is not None:
+                    if op.exchange is None:
+                        problems.append(f"{where}: 'exchange' needs {op.id} to be the same for either order of its "
+                                        "arguments (its 'exchange')")
+                    if any(role == "result" for role, _ in t.stated_conditions):
+                        problems.append(f"{where}: 'exchange' cannot be used with a condition on the result")
+                    for pid in sorted({p for cl in t.clauses for role, p, _ in cl if role == "result"}):
+                        if pid in c.properties and c.properties[pid].lean_invariant is None:
+                            problems.append(f"{where}: 'exchange' needs {pid} to have a 'lean_invariant'")
         x = t.cross_ids
         pbs = x.get("pi-base") or []
         if not isinstance(pbs, list) or not all(isinstance(i, str) and PIBASE_T_RE.match(i) for i in pbs):
