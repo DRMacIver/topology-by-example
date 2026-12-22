@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ArtinianMarkedLayers
+public import TopologyByExample.Theorems.ArtinianMarkedCutBase
 public import TopologyByExample.Theorems.ArtinianMarkedInfiniteThree
 
 /-!
@@ -62,6 +63,7 @@ Optionally keep one middle point, forcing a fixed point even if the
 closed and isolated points are all moved by some symmetry. -/
 theorem realize_layers {κ : Cardinal.{u}} (hk : ℵ₀ ≤ κ) (A B H R : Prop) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y), Large X Y κ ∧
+      (A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ A ∨ (B ∧ ∃ x, IsClopen ({x} : Set X))) ∧
       (HasClosedPoint Y ↔ B ∧ HasClosedPoint X) ∧
       (VanDouwenDSpace Y ↔ B ∧ VanDouwenDSpace X) ∧
@@ -85,7 +87,9 @@ theorem realize_layers {κ : Cardinal.{u}} (hk : ℵ₀ ≤ κ) (A B H R : Prop)
     have hxd : x ≠ d := fun h' ↦ hnd (h' ▸ hx)
     simp [hs, S, I, hx, hxd]
   have hC := cwh_all h hc
-  refine ⟨Y, t, large h hk hm hme, ?_, ?_, dSpace_all h hc, hC,
+  refine ⟨Y, t, large h hk hm hme,
+    keep_isolated_cut h (fun x hA ho hn ↦ (hs x).mpr (Or.inl ⟨hA, ho, hn⟩)),
+    ?_, ?_, dSpace_all h hc, hC,
     paths_all h ha hna ?_ (hm a) ?_, pseudo_of_quotient h, ?_, ?_, ?_, ?_⟩
   · rw [h.endpoints.1]
     constructor

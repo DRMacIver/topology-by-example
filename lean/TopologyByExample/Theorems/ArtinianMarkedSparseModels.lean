@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ArtinianMarkedSparseOrbit
+public import TopologyByExample.Theorems.ArtinianMarkedCutBase
 
 /-!
 # Finitely many exceptional fibres and prescribed endpoint types
@@ -39,6 +40,7 @@ choices by retaining just one singleton in a suitable orbit. -/
 theorem realize_sparse {n : ℕ} (hn : 2 ≤ n) (A B P H : Prop)
     (hbad : P → ¬CollectionwiseHausdorffSpace X) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y), Sparse X Y n ∧
+      (A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ A ∨ (B ∧ ∃ x, IsClopen ({x} : Set X))) ∧
       (HasClosedPoint Y ↔ (B ∧ HasClosedPoint X) ∨ P) ∧
       (VanDouwenDSpace Y ↔ B ∧ VanDouwenDSpace X) ∧
@@ -73,7 +75,8 @@ theorem realize_sparse {n : ℕ} (hn : 2 ≤ n) (A B P H : Prop)
     simp [hs, S, hx]
   have hC (hB : B) (x : X) (hx : IsClosed ({x} : Set X)) : m x = 1 ↔ B :=
     iff_of_true ((hc x hx).mpr (Or.inl hB)) hB
-  refine ⟨Y, t, sparse h hn hr hf (hthick _ hd), ?_, ?_, ?_, ?_,
+  refine ⟨Y, t, sparse h hn hr hf (hthick _ hd),
+    keep_isolated_cut h (fun x hA ho hn ↦ (hs x).mpr (Or.inl ⟨hA, ho, hn⟩)), ?_, ?_, ?_, ?_,
     two_nontrivial h (hthick _ hd) (hthick _ he) hed, ?_, ?_⟩
   · rw [h.endpoints.1]
     constructor
