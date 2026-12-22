@@ -381,6 +381,9 @@ def t0_sums(c, th, decisions):
     t0 = 1 << (th.var["t0"] - 1)
     base = {k: v for k, v in decisions.items() if k & t0}
     out = join(c, th, base)
+    # A countable chain together with a finite summand can itself
+    # serve as the countable side of a sum with an uncountable chain.
+    base.update(out)
     out.update(join(c, th, base, countably_infinite=True))
     out.update(doubles(c, th, base, out))
     base.update(out)
