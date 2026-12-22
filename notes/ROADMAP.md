@@ -74,6 +74,16 @@ equivalent to existence of a measurable cardinal. This includes
 `python3 notes/artinian/classify.py` to check a key or to count
 completions of a partial assignment.
 
+### Partition topologies
+
+The [partition classification](partitions/README.md) covers all 312
+properties. Six implications exclude 627 of 1,327 starting candidates.
+The 700 survivors comprise 212 ZFC examples, 381 independent profiles
+using recorded consistency results and 107 requiring a measurable
+cardinal, of which 13 also require failure of CH. Use
+`uv run python -m notes.partitions.classify` with optional signed
+property identifiers to look up completions and their cardinal conditions.
+
 ### Finite spaces study
 
 The new [finite $T_0$ study](finite-spaces-study/initial-search.md) has 32 coordinates.
