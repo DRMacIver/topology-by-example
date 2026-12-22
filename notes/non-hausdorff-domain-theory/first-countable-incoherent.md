@@ -189,13 +189,87 @@ An example would follow from a consistent simultaneous definition with these two
 closedness of {d : d ≤ z} for each z, and the convergence argument of Proposition 1. None of this is
 established.
 
+## The depth-two test
+
+**Outcome.** With a corrected order, both missing properties (directed suprema, and separation of d
+from every point not above it) hold at depth two. But Proposition 4 shows
+that iterating this model cannot give an example, since it uses one compact metrizable topology on
+all the parameters.
+
+### The model
+
+Let M be a compact metric space, with a rank below κ assigned to each point. For z ∈ M let Λ(z) be
+the marker array of its rank. Put X_0 = M. Given X_n with a compact metrizable topology e, let D_{n+1}
+consist of all d = (x, u, k, g) with x ∈ X_n, u_i in the closed e-ball of radius 2^{-i} about x, k ∈ ℕ
+and g in a compact space of arrays, with exponents increasing with depth but below δ. Let
+X_{n+1} = X_n ∪ D_{n+1}. On D_{n+1} use coordinatewise convergence for fixed k, and let d_r → y ∈ X_n if
+k(d_r) → ∞ and x(d_r) → y. This is compact metrizable, and X_n is closed in it.
+
+Let b(g) be a strict upper bound for the ranks whose markers g contains. For d ∈ D_{n+1} let its rank be b(g),
+and let Λ(d) be the union of g and the markers of rank b(g). The children of d are x and the u_i with i ≥ k.
+
+**First order tried.** Put d < w if w is reached from d through children, kept or dropped, and Λ(w) ⊆ g.
+Directed suprema fail at depth two. Let x = (y, v, 0, h) ∈ D_1 drop its child w = v_0, so Λ(w) ⊄ h,
+and take g containing Λ(x) and Λ(w). The increasing sequence (x, u, k, g), k ∈ ℕ, has the
+upper bounds x and w. Its only possible supremum is x, and x ≰ w.
+
+**Corrected order.** Define d ≤ w for d = (x, u, k, g) recursively, if one of these holds:
+
+- some child c of d satisfies c ≤ w, and Λ(w) ⊆ g;
+- w = (x, u, k', g) with k' ≥ k, and either k' = k or Λ(x) ⊆ g.
+
+The child c need not itself lie above d. On M the order is equality.
+
+### What holds at depth two, and at every finite depth
+
+1. **It is a partial order.** If d ≤ w ≤ v then Λ(v) ⊆ Λ(w), and c ≤ w ≤ v for the child c. In the
+   first case the rank drops strictly.
+2. **{d : d ≤ w} is e-closed for each w.** Let d_r → d with d_r ≤ w by the first clause, through children c_r.
+   If the indices of the c_r are bounded and k is constant, pass to a limit child c. Then c ≤ w by induction on depth,
+   and Λ(w) ⊆ g since this is a closed condition. If the indices or the k(d_r) tend to infinity, then
+   c_r → x, so x ≤ w. This makes d ≤ w, or gives the claim directly if the limit is x. For
+   fixed w the second clause adds only finitely many points.
+3. **Directed suprema exist.** By the drop in rank, a directed set without a greatest member has a
+   cofinal part (x, u, k, g) for infinitely many k, with Λ(x) ⊆ g. An upper bound w outside the block is
+   above x or above u_i for arbitrarily large i. By (2), x ≤ w. So x is the supremum, and it is an e-limit.
+4. **Separation.** The e-open upper sets form a T₀ topology whose specialisation order is ≤, since the
+   complement of {d : d ≤ w} is one of them. So the open neighbourhoods of d intersect in ↑d.
+
+Not tested: whether this topology is first countable, whether it is the Scott topology, and local
+compactness. Depth two cannot be expected to have the last two, since points of the last level have no
+approximants below them.
+
+### Proposition 4: no single second-countable parameter topology
+
+*Let X be a topological space with topology τ, and e a second-countable topology on X with τ ⊆ e. Suppose that
+for every x in a τ-open V there is an e-compact B ⊆ V with ↑B a τ-neighbourhood of x. Then τ is second
+countable.*
+
+**Proof.** Let 𝒩 be the family of finite unions of members of a countable base for e, and consider
+the τ-interiors of ↑N for N ∈ 𝒩. Given x ∈ V choose B as above. Since V is e-open and B is
+e-compact, some N ∈ 𝒩 satisfies B ⊆ N ⊆ V. As V is an upper set, ↑N ⊆ V, and the interior of ↑N contains x. ∎
+
+By `TopologyByExample.SecondScott.soberSpace`, a nonsober Scott dcpo admits no such e. In the model above, the
+intended compact neighbourhoods of x are the sets ↑B with B = {(x, u, m, g) : u, g arbitrary}, and
+B is e-compact. So if iteration produced a locally compact Scott dcpo in this way, with e second
+countable, it would be sober. This applies whatever rule is used for dropping children and whatever
+set-theoretic hypotheses are assumed.
+
+### Consequence
+
+The parameters need a topology of uncountable weight, or topologies depending on x with no common
+second-countable refinement of this kind. He's space has the first feature: its parameters include
+membership bits for uncountably many points. Those bits are also what destroy first countability there.
+Any example has to separate these two effects.
+
 ## Next steps
 
-1. Give each compact neighbourhood of x a compact Hausdorff parameter space as part of the
-   data, to avoid the coordinatewise order. Then test the two missing properties on trees
-   of depth two before attempting the full definition.
-2. If they fail at depth two, look for a sobriety theorem that weakens the openness hypothesis of
-   Proposition 3 using the Scott topology.
+1. Look for a sobriety theorem. The natural statement to attack is whether a first-countable locally
+   compact Scott dcpo without a generic point can satisfy the conclusion of Proposition 2 at all, starting with
+   spaces in which every compact set K_i has a compact Hausdorff first-countable space of minimal points.
+2. For an example, start from a nonmetrizable first-countable compact parameter space, such as
+   a version of the double arrow space not from trees over
+   a metrizable base.
 3. Groups B and C (coherent, and not first countable) are untouched. He's space itself fails
    coherence, so it is not a witness for group B.
 
