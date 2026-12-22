@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 64 of the 101 occur, and Lean proves this for 63 of them.** The other one is CH with
+**At least 65 of the 101 occur, and Lean proves this for 64 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
@@ -60,7 +60,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
-| 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | wide trees | – | – | – |
+| 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | wide trees | – | coding, wide trees | – |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | partition posets | – | coding | – |
 | 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | – | – |
@@ -501,6 +501,10 @@ posets and the partition posets with countable supports, and treat every $Y$ and
 $\mathfrak d=\operatorname{non}(\mathcal M)=\aleph_1$, a Souslin tree of the ground model survives, and there is no partition. This gives **cell 12, $Q$ T**, and it is
 [proved in Lean](../../lean/TopologyByExample/Forcing/BoundedQSet/Realised.lean).
 
+If wide trees are used at the remaining stages, the old reals become meagre again and again, and all posets are still $\omega^\omega$-bounding. The sequence $B_i$
+keeps its property, as every new function is dominated by an old one. This gives **cell 11, $Q$ T**, also
+[proved in Lean](../../lean/TopologyByExample/Forcing/BoundedQSet/Uniformity.lean).
+
 ### Big families of finite sets
 
 For cell 4 we want $\mathfrak s>\aleph_1$ and $\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1$. Call a family $Z$ of nonempty finite subsets of $\omega$ *big* if for
@@ -566,8 +570,8 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 37 assignments not identified, 23 have Souslin's hypothesis and 14 a Souslin tree. By row, 9 are power,
-7 plain and 21 $Q$. Cell 2 is the only one with no model at all.
+Of the 36 assignments not identified, 23 have Souslin's hypothesis and 13 a Souslin tree. By row, 9 are power,
+7 plain and 20 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 

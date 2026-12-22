@@ -133,6 +133,7 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
 public import TopologyByExample.Forcing.AxiomConsistency
 public import TopologyByExample.Forcing.BoundedQSet.Avoid
+public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.BoundedQSet.Coding
 public import TopologyByExample.Forcing.BoundedQSet.Decide
 public import TopologyByExample.Forcing.BoundedQSet.Extend
@@ -147,6 +148,8 @@ public import TopologyByExample.Forcing.BoundedQSet.Slalom
 public import TopologyByExample.Forcing.BoundedQSet.Souslin
 public import TopologyByExample.Forcing.BoundedQSet.Spec
 public import TopologyByExample.Forcing.BoundedQSet.Step
+public import TopologyByExample.Forcing.BoundedQSet.Tasks
+public import TopologyByExample.Forcing.BoundedQSet.Uniformity
 public import TopologyByExample.Forcing.Bridge.AgreementIn
 public import TopologyByExample.Forcing.Bridge.AgreementInSyntax
 public import TopologyByExample.Forcing.Bridge.AgreementInBridge
