@@ -75,7 +75,7 @@ pub(crate) fn has_usual_references(html: &str) -> bool {
 /// Fast single-pass voucher for a balanced HTML block `[start..end]` inside `buf` containing only
 /// standard safe markup tags (`p`, `div`, `section`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `em`,
 /// `strong`, `code`, `span`, `h2`..`h6`, `blockquote`, `pre`, `details`, `summary`, `a`, `br`,
-/// `sub`, `sup`, `b`, `i`, `small`), no resources/landmarks/comments, no template-syntax hazards,
+/// `sub`, `sup`, `b`, `i`, `small`, and those of tables), no resources/landmarks/comments, no template-syntax hazards,
 /// and double-quoted ASCII-clean `href="..."` / `id="..."` attributes.
 ///
 /// Extracts all `href` links (filtering through `dedup_want_href`) and `id` values with exact
@@ -134,7 +134,8 @@ pub(crate) fn vouch_safe_html(buf: &str, start: usize, end: usize) -> Option<Reg
                 b"p" | b"div" | b"section" | b"ul" | b"ol" | b"li" | b"dl" | b"dt" | b"dd"
                     | b"em" | b"strong" | b"code" | b"span" | b"h2" | b"h3" | b"h4" | b"h5"
                     | b"h6" | b"blockquote" | b"pre" | b"details" | b"summary" | b"a" | b"sub"
-                    | b"sup" | b"b" | b"i" | b"small"
+                    | b"sup" | b"b" | b"i" | b"small" | b"table" | b"thead" | b"tbody"
+                    | b"caption" | b"tr" | b"th" | b"td"
             );
         if !ok_tag {
             return None;
@@ -2629,6 +2630,8 @@ mod tests {
             "<style>p {}</style>",
             "<!-- x -->",
             "<nav>x</nav>",
+            "<table><caption>x</caption><tr><th id=\"r\">{</th><td><a href=\"y.html\">x</a></td></tr></table>",
+            "<tr><td>%</td>",
         ];
         let (mut vouched, mut left) = (0, 0);
         for a in pieces {
