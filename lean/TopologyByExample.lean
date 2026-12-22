@@ -1767,6 +1767,7 @@ public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NoetherianMAD
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
+public import TopologyByExample.Spaces.NonHausdorffCounterexamples
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.NoncompactIncidence
 public import TopologyByExample.Spaces.NonseparableRigidCW
@@ -3069,6 +3070,7 @@ public import TopologyByExample.Theorems.EventuallyConstantFunctionallyHausdorff
 public import TopologyByExample.Theorems.ExceptionalClosedPoints
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExistingCharacterisations
+public import TopologyByExample.Theorems.ExistingSpaceProfileCompletions
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedTightness
 public import TopologyByExample.Theorems.FactorTransfers
@@ -3157,6 +3159,7 @@ public import TopologyByExample.Theorems.IncidenceNeighbours
 public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.IndecomposableHomogeneity
 public import TopologyByExample.Theorems.Indiscrete
+public import TopologyByExample.Theorems.IndiscreteProductTransfers
 public import TopologyByExample.Theorems.InseparableActions
 public import TopologyByExample.Theorems.InseparableStabilizers
 public import TopologyByExample.Theorems.IrregularLatticeLayers
@@ -3436,6 +3439,7 @@ public import TopologyByExample.Theorems.MengerProductSize
 public import TopologyByExample.Theorems.OneManifoldClassification
 public import TopologyByExample.Theorems.OpcSquare
 public import TopologyByExample.Theorems.OpenColouringFibres
+public import TopologyByExample.Theorems.OpenExtensionAndCoarseningTransfers
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenProblemSpaceProperties
 public import TopologyByExample.Theorems.OpenProblemSpacesMainClosures
