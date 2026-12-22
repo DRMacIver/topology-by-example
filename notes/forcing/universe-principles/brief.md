@@ -48,6 +48,8 @@ CH refutes Tr (`OpenProblems/Resolved/RemainderNontrivialUnderCH.lean`).
 - Search the library first: many implications are already in `content/theorems/` and `lean/TopologyByExample/`.
 - Do not edit tracked files, run git commands that change state, or run lake build, lake lint or pytest.
   Write only to your own file `work/universe-principles/<parcel>.md`, saving as you go so that you can be resumed.
+- Large cardinal axioms that are widely used in set theory are legitimate hypotheses for a model. State them, and
+  do without them only where that is easy.
 
 ## Report format
 A table (property x model: value, hypothesis used, status label); one section per hypothesis with its statement and
