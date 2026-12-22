@@ -108,10 +108,16 @@ class _Host:
             return md.convert(text)
 
     def highlight(self, code: str, root: str, namespace: str, opens: list[str], self_href: str | None) -> str:
+        from .build import NATIVE_HIGHLIGHT
         from .lean_pages import highlight
 
         with _HIGHLIGHT_LOCK:
-            resolver = self.site.lean_resolver(root)
+            hl = self.site.__dict__.get("_native_highlighter") if NATIVE_HIGHLIGHT else None
+            if hl is not None and hasattr(hl, "lookup"):
+                lookup = hl.lookup
+                resolver = lambda ident, ns, op: lookup(ident, root, ns, list(op))  # noqa: E731
+            else:
+                resolver = self.site.lean_resolver(root)
             return str(highlight(code, resolver, namespace, tuple(opens), self_href))
 
     def lean_doc(self, text: str, root: str, namespace: str, opens: list[str], top: bool) -> str:
@@ -742,13 +748,18 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
     ex_places: dict[str, dict[int, int]] = {}
 
     def _html_s(x: Any) -> str:
-        return str(x) if isinstance(x, Markup) else str(html_escape(x))
+        if isinstance(x, Markup):
+            return str(x)
+        if "&" not in x and "<" not in x and ">" not in x and '"' not in x and "'" not in x:
+            return x
+        return str(html_escape(x))
 
     link, inline, draft = site.link, site.renderer.inline, site.draft_html
     space_links = {sid: str(link("space", sid, root)) for sid in c.spaces}
     slice_links = {sid: str(link("slice", sid, root)) for sid in c.slices}
     lean_links_get = site.lean_links.get
     diff_html = site.difference_html
+    diff_html_cache: dict[Any, str] = {}
     site_plain = site.plain
     site_name = site.name
     site_reqs = site.space_requirements
@@ -779,6 +790,7 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
         card_tails = views._CARDINAL_TAILS
         card_rows_fast = views.CARDINAL_ROWS
         card_profile_rids: dict[Any, list[int]] = {}
+        card_vals_rids: dict[Any, list[int]] = {}
     space_meta: list[tuple[Any, ...]] = []
     for sp in standalone:
         sid = sp.id
@@ -807,9 +819,15 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
             has_wit = sid in ct_witness_spaces
             prof = ct_profiles[sid]
             rids: list[int] | None = None
+            vkey: Any = None
             if not has_ch and not has_wit:
                 pkey = (id(prof), id(raw) if raw is not None else 0, t1)
                 rids = card_profile_rids.get(pkey)
+                if rids is None and raw is None:
+                    vkey = (tuple(prof.values.items()), t1)
+                    rids = card_vals_rids.get(vkey)
+                    if rids is not None:
+                        card_profile_rids[pkey] = rids
             else:
                 pkey = None
             if rids is None:
@@ -839,6 +857,8 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
                     rids.append(idx)
                 if pkey is not None:
                     card_profile_rids[pkey] = rids
+                    if vkey is not None:
+                        card_vals_rids[vkey] = rids
             if card_rows_fast and not (
                 ct_relative[sid] or sid in ct_finite or sid in card_tails or ct_questions.get(sid)
             ):
@@ -903,10 +923,13 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
             uses_tuple = (u_slices, u_built, u_examples)
 
         sim_entries = similar_map.get(sid, ()) if similar_map is not None else site.similar_spaces(sid)
-        similar_html = [
-            f'{space_links[o]}: {diff_html(diff, root)}'
-            for o, diff in sim_entries
-        ]
+        similar_html = []
+        for o, diff in sim_entries:
+            dkey = tuple(diff)
+            dh = diff_html_cache.get(dkey)
+            if dh is None:
+                dh = diff_html_cache[dkey] = str(diff_html(diff, root))
+            similar_html.append(f"{space_links[o]}: {dh}")
         if sp.references or sp.cross_ids:
             references_html = [str(site_ref_html(r, root)) for r in site_refs(sp)]
         else:
@@ -1539,89 +1562,107 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
     pages, open-problem catalogue pages, and/or theorem pages) in background threads.
 
     Overlaps Python preparation of group N+1 with Rust rendering of group N, in two
-    lanes of one Rust thread pool at a time, each with at most half the processors."""
+    lanes of one Rust thread pool at a time, each with at most half the processors (the last
+    group all of them, if the other lane has ended)."""
     host = _Host(site)
     compact = getattr(site, "_compact_links_mode", 0)
-    threads: list[threading.Thread] = []
+    # Dynamic 2-lane work queue across distinct directories: launch `lean-pages` FIRST (0.06s
+    # prep, heaviest group) and `catalogue-pages` SECOND on half the cores each so both start
+    # immediately while the main thread preps `theorem`, `space`, `property`, and `family`.
+    # Whichever lane finishes first picks the next ready job, and when only one job remains and
+    # the other lane is done, it runs with all available cores (zero half-idle tail).
+    import collections
+
+    cpus = os.cpu_count() or 4
+    per_pool = min(6, max(1, cpus // 2))
+    full_pool = min(8, max(per_pool, cpus))
+    queue_lock = threading.Lock()
+    queue_cond = threading.Condition(queue_lock)
+    ready_jobs: collections.deque[tuple[str, Any, bool, dict[str, Any]]] = collections.deque()
+    prep_done = False
+    active_lanes = 0
     results: list[dict[str, Any]] = []
 
-    def launch(name: str, obj: Any, wait_for: list[threading.Thread], *,
-               has_excluded: bool = False, max_threads: int = 0) -> threading.Thread:
+    def _enqueue(name: str, obj: Any, *, has_excluded: bool = False) -> None:
         box: dict[str, Any] = {}
-        results.append(box)
+        with queue_cond:
+            results.append(box)
+            ready_jobs.append((name, obj, has_excluded, box))
+            queue_cond.notify()
 
-        def run() -> None:
-            for prev in wait_for:
-                prev.join()
+    def _lane_worker(lane_idx: int) -> None:
+        nonlocal active_lanes
+        while True:
+            with queue_cond:
+                while not ready_jobs and not prep_done:
+                    queue_cond.wait()
+                if not ready_jobs:
+                    return
+                name, obj, has_excluded, box = ready_jobs.popleft()
+                # If no more jobs are queued and no other lane is running, use all cores.
+                mt = full_pool if (prep_done and not ready_jobs and active_lanes == 0) else per_pool
+                active_lanes += 1
             try:
                 if has_excluded:
                     w, ex = obj.render(
-                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads, _SCAN_FACTORY
+                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, mt, _SCAN_FACTORY
                     )
                     box["written"] = w
                     box["excluded_links"] = ex
                 else:
                     box["written"] = obj.render(
-                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads, _SCAN_FACTORY
+                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, mt, _SCAN_FACTORY
                     )
             except BaseException as e:  # raised again by ``finish``, in the thread that waits
                 box["error"] = e
+            finally:
+                with queue_cond:
+                    active_lanes -= 1
 
-        t = threading.Thread(target=run, name=name)
+    n_lanes = 2 if cpus >= 2 else 1
+    threads = [threading.Thread(target=_lane_worker, args=(i,), name=f"native-lane-{i}") for i in range(n_lanes)]
+    for t in threads:
         t.start()
-        threads.append(t)
-        return t
 
-    # Run 2 balanced independent lanes across distinct directories (`lean -> space -> property`
-    # and `catalogue -> theorem -> family`). Launch `catalogue-pages` (pure Rust, zero GIL) and
-    # `lean-pages` (chars pre-learned in `PyLeanPages::new`, ~141 markdown fallbacks total)
-    # immediately on half the cores each so neither lane sits idle while the remaining groups prep.
-    cpus = os.cpu_count() or 4
-    per_pool = min(6, max(1, cpus // 2))
-    cat_thread: threading.Thread | None = None
-    if include_catalogue:
-        cat_obj = catalogue_pages(site)
-        cat_thread = launch("catalogue-pages", cat_obj, [], max_threads=per_pool)
-    lean_thread: threading.Thread | None = None
-    if include_lean:
-        proofs = site.__dict__.get("_native_lean_proofs")
-        if proofs is None:
-            raise SiteError("the Lean modules' proofs were released before the native renderer had them")
-        for depth in range(1, 5):
-            site.lean_resolver("../" * depth)
-        lean_obj = lean_pages(site, proofs)
-        lean_thread = launch("lean-pages", lean_obj, [], max_threads=per_pool)
-    content_url_map: Any = None
-    if (
-        (include_theorems or include_spaces or include_properties or include_families)
-        and hasattr(_query, "ContentUrlMap")
-    ):
-        with HOST_LOCK:
-            content_url_map = _query.ContentUrlMap(_native_content_url(site))
-    # (the pages prepared before are being rendered meanwhile, and their threads ask the host for
-    # docstrings and bodies: each group is prepared under the lock those questions wait for)
-    thm_thread: threading.Thread | None = None
-    if include_theorems:
-        with HOST_LOCK:
-            thm_obj = theorem_pages(site, content_url_map=content_url_map)
-        thm_wait = [cat_thread] if cat_thread is not None else []
-        thm_thread = launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=per_pool)
-    sp_thread: threading.Thread | None = None
-    if include_spaces:
-        with HOST_LOCK:
-            sp_obj = space_pages(site, content_url_map=content_url_map)
-        sp_wait = [lean_thread] if lean_thread is not None else []
-        sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
-    if include_properties:
-        with HOST_LOCK:
-            prop_obj = property_pages(site, content_url_map=content_url_map)
-        prop_wait = [sp_thread] if sp_thread is not None else ([lean_thread] if lean_thread is not None else [])
-        launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
-    if include_families:
-        with HOST_LOCK:
-            fam_obj = family_pages(site, content_url_map=content_url_map)
-        fam_wait = [thm_thread] if thm_thread is not None else ([cat_thread] if cat_thread is not None else [])
-        launch("family-pages", fam_obj, fam_wait, has_excluded=True, max_threads=per_pool)
+    try:
+        if include_lean:
+            proofs = site.__dict__.get("_native_lean_proofs")
+            if proofs is None:
+                raise SiteError("the Lean modules' proofs were released before the native renderer had them")
+            _enqueue("lean-pages", lean_pages(site, proofs))
+        # (the pages prepared before are being rendered meanwhile, and their threads ask the host
+        # for docstrings and bodies: each group is prepared under the lock those questions wait for)
+        if include_catalogue:
+            with HOST_LOCK:
+                cat_obj = catalogue_pages(site)
+            _enqueue("catalogue-pages", cat_obj)
+        content_url_map: Any = None
+        if (
+            (include_theorems or include_spaces or include_properties or include_families)
+            and hasattr(_query, "ContentUrlMap")
+        ):
+            with HOST_LOCK:
+                content_url_map = _query.ContentUrlMap(_native_content_url(site))
+        if include_theorems:
+            with HOST_LOCK:
+                thm_obj = theorem_pages(site, content_url_map=content_url_map)
+            _enqueue("theorem-pages", thm_obj, has_excluded=True)
+        if include_spaces:
+            with HOST_LOCK:
+                sp_obj = space_pages(site, content_url_map=content_url_map)
+            _enqueue("space-pages", sp_obj, has_excluded=True)
+        if include_properties:
+            with HOST_LOCK:
+                prop_obj = property_pages(site, content_url_map=content_url_map)
+            _enqueue("property-pages", prop_obj, has_excluded=True)
+        if include_families:
+            with HOST_LOCK:
+                fam_obj = family_pages(site, content_url_map=content_url_map)
+            _enqueue("family-pages", fam_obj, has_excluded=True)
+    finally:
+        with queue_cond:
+            prep_done = True
+            queue_cond.notify_all()
 
     def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:
         for t in threads:

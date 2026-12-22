@@ -24,8 +24,12 @@ This module implements the combinatorial bounds-and-scoring infrastructure for
      and earns **100% credit** (``ΔG`` bits).
    - A one-sided consistency exclusion or conditional space moves only the
      consistency side and earns **50% (half) credit**.
-   - A two-sided SCC collapse / symbolic reduction reduces ``U_ZFC_eff`` and
-     ``U_cons_eff`` and earns full credit for the collapsed rows.
+   - A row resolved *pending* other rows (its existence is equivalent to that
+     of a T0 row, see ``pending.py``) leaves ``U_ZFC_eff`` and ``U_cons_eff``
+     as if it had been excluded, and earns full credit. Witnessed rows stay in
+     both bounds.
+   - A two-sided SCC collapse between unresolved rows of a study also earns
+     full credit for the collapsed rows.
    - A one-way directed implication ``A -> B`` between two unresolved rows
      reduces the meta-``#SAT`` world count from ``2^2 = 4`` to ``3``, earning
      ``2 - log2(3) ≈ 0.415`` of an SCC collapse (fan-out proof and telescoping
@@ -35,7 +39,9 @@ This module implements the combinatorial bounds-and-scoring infrastructure for
    The public bounds cover every counted property. Awards track the reviewed set in
    data/bounds-history/properties.yaml. An admission measures the same theory
    on both sets. Progress on the old set earns credit, and the new measurement
-   starts the next comparison. Dates never affect the score.
+   starts the next comparison. Dates never affect the score. A change of
+   method (``before_recount``) is handled the same way, so that counting
+   pending rows earned nothing when it was introduced.
 
 3. **Curated Obstruction Bounties (`data/bounties/<ID>.yaml`)** and
    **Row-Resolution Awards (`data/row-awards/<ID>.yaml`)**:
@@ -64,6 +70,7 @@ from pysat.solvers import Solver
 
 from .content import Content
 from .open_problems import OpenProblemsCatalogue
+from .pending import pending_cubes
 from .profile_dag import (
     OperatorEngine,
     SpaceRowCache,
@@ -71,7 +78,6 @@ from .profile_dag import (
     assess_global_bounds,
     build_profile_dag,
     count_study_distinct_profiles,
-    discover_symbolic_reductions,
     exact_sum_semilattice_count,
     extract_theory_cnf,
     has_pyganak,
@@ -230,6 +236,10 @@ class ScopeBounds:
     scc_count: int | None = None
     effective_independent_rows: float | None = None
     collapsed_rows: int = 0
+    #: Unwitnessed rows equivalent to T0 rows. ``None`` in snapshots that predate the count.
+    pending_rows: int | None = None
+    #: Study rows ruled out by the transfer theorems for the T0 quotient.
+    quotient_excluded_rows: int = 0
     backend: str = "unknown"
     #: Properties kept by the best sum-semilattice lower bound, carried into the next
     #: snapshot as an additional projection to try alongside the full one.
@@ -347,6 +357,10 @@ class ScopeBounds:
             out["effective_independent_rows"] = round(self.effective_independent_rows, 4)
         if self.collapsed_rows:
             out["collapsed_rows"] = self.collapsed_rows
+        if self.pending_rows is not None:
+            out["pending_rows"] = self.pending_rows
+        if self.quotient_excluded_rows:
+            out["quotient_excluded_rows"] = self.quotient_excluded_rows
         out["backend"] = self.backend
         if self.semilattice_keep is not None:
             out["semilattice_keep"] = list(self.semilattice_keep)
@@ -373,6 +387,8 @@ class ScopeBounds:
                 else None
             ),
             collapsed_rows=int(raw.get("collapsed_rows", 0)),
+            pending_rows=int(raw["pending_rows"]) if raw.get("pending_rows") is not None else None,
+            quotient_excluded_rows=int(raw.get("quotient_excluded_rows", 0)),
             backend=str(raw.get("backend", "unknown")),
             semilattice_keep=(
                 tuple(str(x) for x in raw["semilattice_keep"])
@@ -401,6 +417,10 @@ class BoundsSnapshot:
     scored: ScopeBounds | None = None
     admitted: tuple[str, ...] = ()
     before_admission: ScopeBounds | None = None
+    # The same theory and properties measured without pending rows, at the
+    # snapshot that first counts them. ``before_admission`` plays this part
+    # if properties are admitted at the same time.
+    before_recount: ScopeBounds | None = None
     # Only the named historical expansions predating reviewed admission.
     legacy_change: bool = False
 
@@ -433,6 +453,8 @@ class BoundsSnapshot:
             out["admitted"] = list(self.admitted)
         if self.before_admission is not None:
             out["before_admission"] = self.before_admission.to_dict()
+        if self.before_recount is not None:
+            out["before_recount"] = self.before_recount.to_dict()
         if self.studies:
             out["studies"] = {sid: sb.to_dict() for sid, sb in sorted(self.studies.items())}
         if self.notes:
@@ -458,6 +480,9 @@ class BoundsSnapshot:
             admitted=_property_ids(raw.get("admitted", []), "admitted"),
             before_admission=(
                 ScopeBounds.from_dict(raw["before_admission"]) if raw.get("before_admission") else None
+            ),
+            before_recount=(
+                ScopeBounds.from_dict(raw["before_recount"]) if raw.get("before_recount") else None
             ),
             studies={sid: ScopeBounds.from_dict(sraw) for sid, sraw in studies_raw.items()},
             notes=str(raw.get("notes", "")),
@@ -594,6 +619,46 @@ def save_bounds_history(snapshots: Sequence[BoundsSnapshot], path: Path | str) -
     )
 
 
+def _subtract_pending(plain: ScopeBounds, th: TheoryCNF, eng: OperatorEngine,
+                      props: tuple[str, ...], closure_rows: Iterable[int]) -> ScopeBounds:
+    """Take the unwitnessed rows resolved pending T0 rows off both upper bounds.
+
+    A witnessed row counts in the lower bound, so it must stay in the upper one. Of the ``L``
+    witnessed rows, those of ``closure_rows`` outside every cube are known not to be resolved
+    this way. The others might be, and are left in place. The difference is negligible when
+    ``L`` is far below ``U``.
+
+    Rows that the transfer theorems exclude outright are not pending, and also stay. At this
+    scale the search finds only an arbitrary sample of them, which would make the bounds drift
+    between snapshots without any new theorem. The few that share a cube with pending rows are
+    counted with them, since they are resolved too.
+    """
+    cubes = pending_cubes(eng, props)
+    if not cubes.pending:
+        return replace(plain, pending_rows=0)
+    proj = None if len(props) == th.nvars else props
+    variables = [th.var[p] for p in props]
+    waiting = replace(cubes, excluded=())
+    elsewhere = sum(
+        not waiting.blocks({v if (row >> i) & 1 else -v for i, v in enumerate(variables)})
+        for row in closure_rows
+    )
+
+    def settled(upper: int, uncovered: int, lower: int) -> int:
+        return max(0, upper - uncovered - max(0, lower - elsewhere))
+
+    pending = settled(
+        plain.u_zfc, th.count_zfc(proj, extra_clauses=cubes.pending)[0], plain.l_zfc_eff)
+    # The consistent rows are a subset, so nothing pending in ZFC means nothing here.
+    pending_cons = pending and settled(
+        plain.u_cons, th.count_all_conditional_union(proj, extra_clauses=cubes.pending)[0],
+        plain.l_cons_eff)
+    return replace(
+        plain, pending_rows=pending, collapsed_rows=pending,
+        u_zfc_reduced=plain.u_zfc - pending, u_cons_reduced=plain.u_cons - pending_cons,
+    )
+
+
 def capture_bounds_snapshot(
     c: Content,
     *,
@@ -642,22 +707,17 @@ def capture_bounds_snapshot(
         main_props = tuple(p for p in all_ids if c.properties[p].main)
 
         def measure(props: tuple[str, ...], *, main: bool = False,
-                    prior: ScopeBounds | None = None) -> ScopeBounds:
+                    prior: ScopeBounds | None = None) -> tuple[ScopeBounds, ScopeBounds]:
+            """The bounds counting pending rows, and by the method used before that."""
             # Always use the full theory and all space facts. Project the counts,
             # including conditional contexts, reductions and witness families.
             rep = assess_global_bounds(
                 c, props, scope=f"{'main' if main else 'all'}-{len(props)}",
                 theory=th, engine=eng, space_rows=rows_cache,
-                run_symbolic_reductions=True, count_strata=False,
+                run_symbolic_reductions=False, count_strata=False,
                 run_unary_and_sum_closure=main and include_closure,
                 run_profile_families=include_closure, closure_cap=closure_cap,
             )
-            blocks = [r.blocking_clause for r in rep.symbolic_reductions]
-            u_cons_red = rep.u_cons
-            if blocks:
-                u_cons_red, _ = th.count_all_conditional_union(
-                    None if len(props) == th.nvars else props, extra_clauses=blocks
-                )
             named = max(rep.l_named_complete_zfc, rep.l_named_distinct_zfc)
             closure = rep.l_closure_zfc
             keep = None
@@ -665,7 +725,7 @@ def capture_bounds_snapshot(
             if not main:
                 # A witness count for a larger main set need not survive projection.
                 subset = tuple(p for p in main_props if p in props)
-                lower = main_bounds if subset == main_props else measure(subset, main=True)
+                lower = main_bounds if subset == main_props else measure(subset, main=True)[0]
                 closure = max(named, lower.l_zfc_eff, closure or 0)
                 if include_closure and has_pyganak():
                     prev_keep = prior.semilattice_keep if prior else None
@@ -677,25 +737,30 @@ def capture_bounds_snapshot(
                     keep = tuple(info.get("best_keep", ()))
                     semi_cons = info.get("conditional_count", 0)
             cond = rep.closure_lower_cons(closure or 0)
-            return ScopeBounds(
-                n_props=rep.n_props, u_zfc=rep.u_zfc, u_zfc_reduced=rep.u_zfc_reduced,
-                u_cons=rep.u_cons, u_cons_reduced=u_cons_red,
+            plain = ScopeBounds(
+                n_props=rep.n_props, u_zfc=rep.u_zfc, u_zfc_reduced=rep.u_zfc,
+                u_cons=rep.u_cons, u_cons_reduced=rep.u_cons,
                 l_zfc_named=named, l_zfc_closure=closure,
                 l_cons_named=max(rep.l_named_complete_cons, rep.l_named_distinct_cons),
                 l_cons_closure=max(cond or 0, semi_cons) if semi_cons else cond,
-                collapsed_rows=rep.u_zfc - rep.u_zfc_reduced if rep.u_zfc_reduced is not None else 0,
                 backend=rep.backend, semilattice_keep=keep,
             )
+            return _subtract_pending(plain, th, eng, props, rep.closure_rows), plain
 
-        main_bounds = measure(main_props, main=True)
-        all_bounds = scored = before = None
+        main_bounds = measure(main_props, main=True)[0]
+        all_bounds = scored = before = recount = None
         if include_all:
             prior = previous.scoring_bounds if previous else None
+            recounted = prior is not None and prior.pending_rows is None
             if admit:
-                before = measure(old, prior=prior)
+                before = measure(old, prior=prior)[recounted]
             if pending:
-                scored = measure(active, prior=before or prior)
-            all_bounds = measure(all_ids, prior=previous.all_props if previous else None)
+                scored, plain = measure(active, prior=before or prior)
+                all_bounds, _ = measure(all_ids, prior=previous.all_props if previous else None)
+            else:
+                all_bounds, plain = measure(all_ids, prior=previous.all_props if previous else None)
+            if recounted and not admit:
+                recount = plain
 
         studies: dict[str, ScopeBounds] = {}
         if include_studies:
@@ -717,17 +782,10 @@ def capture_bounds_snapshot(
                     binary_section_ops=("sum",),
                     max_section_spaces=10,
                 )
-                reds = discover_symbolic_reductions(
-                    eng, s.properties, s.ambient, count_collapsed=False
-                )
-                u_red = dag_rep.u_zfc
-                u_cons_s_red = dag_rep.u_cons
-                if reds:
-                    blocks = [r.blocking_clause for r in reds]
-                    u_red, _ = th.count_zfc(s.properties, ambient=s.ambient, extra_clauses=blocks)
-                    u_cons_s_red, _ = th.count_all_conditional_union(
-                        s.properties, ambient=s.ambient, extra_clauses=blocks
-                    )
+                # Only unwitnessed rows leave the upper bounds. The witnessed ones are
+                # still counted below.
+                u_red = dag_rep.u_zfc - len(dag_rep.pending) - len(dag_rep.excluded)
+                u_cons_s_red = dag_rep.u_cons - dag_rep.settled_cons
                 # Account for provably pairwise-distinct partial-profile spaces in the study
                 # (e.g. biconnected-polish-spaces where several ZFC spaces have partial profiles).
                 # When complete rows are enumerated, seed with all complete witnessed rows so
@@ -799,6 +857,8 @@ def capture_bounds_snapshot(
                         if not dag_rep.truncated
                         else max(0, dag_rep.u_zfc - u_red)
                     ),
+                    pending_rows=len(dag_rep.pending),
+                    quotient_excluded_rows=len(dag_rep.excluded),
                     backend=dag_rep.meta_backend if not dag_rep.truncated else main_bounds.backend,
                 )
 
@@ -814,6 +874,7 @@ def capture_bounds_snapshot(
         scored=scored,
         admitted=tuple(admit),
         before_admission=before,
+        before_recount=recount,
         studies=studies,
         notes=notes,
     )
@@ -880,7 +941,7 @@ def score_bounds_delta(
 
 
 def _previous_projection(previous: BoundsSnapshot, head: BoundsSnapshot) -> ScopeBounds:
-    """Head theory on the scoring set in force immediately before this step."""
+    """Head theory on the scoring set and by the method in force immediately before this step."""
     old = previous.scoring_bounds
     new = head.scoring_bounds
     if (head.legacy_change or new.n_props != old.n_props + len(head.admitted)
@@ -890,7 +951,18 @@ def _previous_projection(previous: BoundsSnapshot, head: BoundsSnapshot) -> Scop
             f"snapshot {head.id!r} changes the tracked property set without a matching "
             "admission and projection onto the previous set"
         )
-    return head.before_admission or new
+    before = head.before_admission or head.before_recount
+    recounted = (old.pending_rows is None) != (new.pending_rows is None)
+    if ((head.before_recount is not None) != (recounted and not head.admitted)
+            or (recounted and (new.pending_rows is None or before.pending_rows is not None))
+            or (before is not None and not recounted
+                and (before.pending_rows is None) != (old.pending_rows is None))
+            or (head.before_recount and head.before_recount.n_props != old.n_props)):
+        raise ValueError(
+            f"snapshot {head.id!r} changes how pending rows are counted without a matching "
+            "measurement by the previous method"
+        )
+    return before or new
 
 
 def score_award_interval(
@@ -904,8 +976,8 @@ def score_award_interval(
 ) -> ScoreDeltaReport:
     """Sum improvements to the record, rounding once for the whole interval.
 
-    An admission has two simultaneous measurements. Pay the improvement on the
-    previous set. Transfer any shortfall from the record to the expanded set so
+    An admission or a change of method has two simultaneous measurements. Pay the
+    improvement on the previous set by the previous method. Transfer any shortfall from the record to the expanded set so
     that restoring lost progress cannot pay again, even across an admission.
     """
     order = {s.id: i for i, s in enumerate(history)}
@@ -931,9 +1003,12 @@ def score_award_interval(
         base = bounds(history[bi])
         if any(bounds(s).n_props != base.n_props for s in history[bi:hi + 1]):
             raise ValueError(f"change of property count in scope {scope!r}")
+        if any((bounds(s).pending_rows is None) != (base.pending_rows is None) for s in history[bi:hi + 1]):
+            raise ValueError(f"change in the counting of pending rows in scope {scope!r}")
         record = base
         for s in reversed(history[:bi]):
-            if (scope != "main" and scope not in s.studies) or bounds(s).n_props != base.n_props:
+            if ((scope != "main" and scope not in s.studies) or bounds(s).n_props != base.n_props
+                    or (bounds(s).pending_rows is None) != (base.pending_rows is None)):
                 break
             if bounds(s).remaining_bits < record.remaining_bits:
                 record = bounds(s)
@@ -954,7 +1029,7 @@ def score_award_interval(
             gains.append(max(0.0, best - measured))
             additions.extend(snap.admitted)
         best = min(best, measured)
-        if snap.admitted:
+        if snap.admitted or snap.before_recount:
             best = max(0.0, snap.scoring_bounds.remaining_bits - (measured - best))
     return ScoreDeltaReport(
         date, points_per_bit, base_best, history[hi].scoring_bounds.remaining_bits,

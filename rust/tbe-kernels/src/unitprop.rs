@@ -23,6 +23,14 @@
 //! A literal is `±v` for a variable `v ≥ 1`; inside, `2 (v - 1)` for `v` and `2 (v - 1) + 1` for
 //! `-v`.
 
+/// Outcome of propagating a pre-closed `S`-profile against `external` clauses only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum AssumeSResult {
+    Ok,
+    Conflict,
+    TouchedS,
+}
+
 /// A clause set ready for propagations.
 #[derive(Debug, Clone)]
 pub struct UnitPropagator {
@@ -231,6 +239,385 @@ impl UnitPropagator {
             }
         }
         true
+    }
+
+    /// Like [`Self::run`], returning `AssumeSResult::TouchedS` if propagation derives a new
+    /// literal whose variable has `in_s[var] == true`. Watch lists remain valid on every exit.
+    fn run_checking_s(&mut self, head: &mut usize, in_s: &[bool]) -> AssumeSResult {
+        while *head < self.trail.len() {
+            let falsified = self.trail[*head] ^ 1;
+            *head += 1;
+            if let Some(bw) = self.bin_watches.get(falsified as usize) {
+                for &other in bw {
+                    let v_idx = (other >> 1) as usize;
+                    let a = self.assign[v_idx];
+                    let v = if other & 1 == 1 { -a } else { a };
+                    if v == -1 {
+                        return AssumeSResult::Conflict;
+                    } else if v == 0 {
+                        if in_s[v_idx] {
+                            return AssumeSResult::TouchedS;
+                        }
+                        self.assign[v_idx] = if other & 1 == 1 { -1 } else { 1 };
+                        self.trail.push(other);
+                    }
+                }
+            }
+            if self.watches[falsified as usize].is_empty() {
+                continue;
+            }
+            let mut list = std::mem::take(&mut self.watches[falsified as usize]);
+            let (mut i, mut j) = (0, 0);
+            let mut outcome = AssumeSResult::Ok;
+            while i < list.len() {
+                let (clause, blocker) = list[i];
+                i += 1;
+                if self.value(blocker) == 1 {
+                    list[j] = (clause, blocker);
+                    j += 1;
+                    continue;
+                }
+                let s = self.starts[clause as usize] as usize;
+                let e = self.starts[clause as usize + 1] as usize;
+                if self.lits[s] == falsified {
+                    self.lits.swap(s, s + 1);
+                }
+                let first = self.lits[s];
+                if self.value(first) == 1 {
+                    list[j] = (clause, first);
+                    j += 1;
+                    continue;
+                }
+                let mut moved = false;
+                for k in s + 2..e {
+                    if self.value(self.lits[k]) != -1 {
+                        self.lits.swap(s + 1, k);
+                        self.watches[self.lits[s + 1] as usize].push((clause, first));
+                        moved = true;
+                        break;
+                    }
+                }
+                if moved {
+                    continue;
+                }
+                list[j] = (clause, first);
+                j += 1;
+                if self.value(first) == -1 {
+                    while i < list.len() {
+                        list[j] = list[i];
+                        j += 1;
+                        i += 1;
+                    }
+                    outcome = AssumeSResult::Conflict;
+                } else {
+                    if in_s[(first >> 1) as usize] {
+                        while i < list.len() {
+                            list[j] = list[i];
+                            j += 1;
+                            i += 1;
+                        }
+                        outcome = AssumeSResult::TouchedS;
+                        break;
+                    }
+                    self.set(first);
+                }
+            }
+            list.truncate(j);
+            self.watches[falsified as usize] = list;
+            if outcome != AssumeSResult::Ok {
+                return outcome;
+            }
+        }
+        AssumeSResult::Ok
+    }
+
+    /// Place `closed_lits` (already closed & consistent under `internal` clauses on `S`) on the
+    /// trail and propagate `self` (which holds only `external` clauses).
+    fn assume_closed_s(&mut self, closed_lits: &[u32], in_s: &[bool]) -> AssumeSResult {
+        if !self.ok {
+            return AssumeSResult::Conflict;
+        }
+        let mut head = self.trail.len();
+        for &lit in closed_lits {
+            match self.value(lit) {
+                1 => {}
+                -1 => return AssumeSResult::Conflict,
+                _ => self.set(lit),
+            }
+        }
+        self.run_checking_s(&mut head, in_s)
+    }
+
+    /// Compute the variable mask `in_s` of variables appearing in `each` that are unassigned at
+    /// `self.assign`, absent from `excluded_lists`, and absent from shifted `ambient`/`targets`.
+    fn compute_s_mask(
+        &self,
+        each: &[Vec<i32>],
+        excluded_lists: &[Vec<i32>],
+        offset: i64,
+        ambient: &[i64],
+        targets: &[i64],
+    ) -> Vec<bool> {
+        let n_vars = self.assign.len();
+        let mut in_s = vec![false; n_vars];
+        for a in each {
+            for &l in a {
+                let v = (l.unsigned_abs() - 1) as usize;
+                if v < n_vars && self.assign[v] == 0 {
+                    in_s[v] = true;
+                }
+            }
+        }
+        for ex in excluded_lists {
+            for &l in ex {
+                let v = (l.unsigned_abs() - 1) as usize;
+                if v < n_vars {
+                    in_s[v] = false;
+                }
+            }
+        }
+        for &l in ambient {
+            let shifted = if l > 0 { l + offset } else { l - offset };
+            let v = shifted.unsigned_abs();
+            if v > 0 && (v as usize) <= n_vars {
+                in_s[(v - 1) as usize] = false;
+            }
+        }
+        for &t in targets {
+            let shifted = t + offset;
+            let v = shifted.unsigned_abs();
+            if v > 0 && (v as usize) <= n_vars {
+                in_s[(v - 1) as usize] = false;
+            }
+        }
+        in_s
+    }
+
+    /// Split clauses of `self` (compacted at `self.assign`) into:
+    /// - `internal`: clauses whose every unassigned literal has `in_s[var] == true`
+    /// - `external`: all remaining unsatisfied clauses (which contain at least one `!in_s` lit)
+    /// Returns `None` if fewer than 64 clauses belong to `internal`.
+    fn split_internal_external(&self, in_s: &[bool]) -> Option<(Self, Self)> {
+        let n_vars = self.assign.len();
+        let n_lits = 2 * n_vars;
+        let mut int_bin: Vec<Vec<u32>> = vec![Vec::new(); n_lits];
+        let mut ext_bin: Vec<Vec<u32>> = vec![Vec::new(); n_lits];
+        let mut int_clauses = 0usize;
+
+        for (lit, bw) in self.bin_watches.iter().enumerate() {
+            if lit < n_lits && self.value(lit as u32) == 0 {
+                let lit_in_s = in_s[lit >> 1];
+                for &other in bw {
+                    if self.value(other) != 1 {
+                        if lit_in_s && in_s[(other >> 1) as usize] {
+                            int_bin[lit].push(other);
+                            int_clauses += 1;
+                        } else {
+                            ext_bin[lit].push(other);
+                        }
+                    }
+                }
+            }
+        }
+        // Each binary clause was counted twice above; divide by 2 for clause count.
+        int_clauses /= 2;
+
+        let mut int_lits = Vec::new();
+        let mut int_starts = vec![0u32];
+        let mut int_watches: Vec<Vec<(u32, u32)>> = vec![Vec::new(); n_lits];
+
+        let mut ext_lits = Vec::new();
+        let mut ext_starts = vec![0u32];
+        let mut ext_watches: Vec<Vec<(u32, u32)>> = vec![Vec::new(); n_lits];
+
+        let mut rem: Vec<u32> = Vec::with_capacity(8);
+        let n_clauses = self.starts.len().saturating_sub(1);
+        let mut ok = self.ok;
+        for c in 0..n_clauses {
+            let s = self.starts[c] as usize;
+            let e = self.starts[c + 1] as usize;
+            let mut satisfied = false;
+            rem.clear();
+            for &l in &self.lits[s..e] {
+                match self.value(l) {
+                    1 => {
+                        satisfied = true;
+                        break;
+                    }
+                    0 => rem.push(l),
+                    _ => {}
+                }
+            }
+            if satisfied {
+                continue;
+            }
+            match rem.len() {
+                0 => {
+                    ok = false;
+                }
+                1 => {
+                    let u = rem[0];
+                    ext_bin[u as usize].push(u);
+                }
+                2 => {
+                    let a = rem[0];
+                    let b = rem[1];
+                    if in_s[(a >> 1) as usize] && in_s[(b >> 1) as usize] {
+                        int_bin[a as usize].push(b);
+                        int_bin[b as usize].push(a);
+                        int_clauses += 1;
+                    } else {
+                        ext_bin[a as usize].push(b);
+                        ext_bin[b as usize].push(a);
+                    }
+                }
+                _ => {
+                    if rem.iter().all(|&l| in_s[(l >> 1) as usize]) {
+                        let index = (int_starts.len() - 1) as u32;
+                        int_watches[rem[0] as usize].push((index, rem[1]));
+                        int_watches[rem[1] as usize].push((index, rem[0]));
+                        int_lits.extend_from_slice(&rem);
+                        int_starts.push(int_lits.len() as u32);
+                        int_clauses += 1;
+                    } else {
+                        let index = (ext_starts.len() - 1) as u32;
+                        ext_watches[rem[0] as usize].push((index, rem[1]));
+                        ext_watches[rem[1] as usize].push((index, rem[0]));
+                        ext_lits.extend_from_slice(&rem);
+                        ext_starts.push(ext_lits.len() as u32);
+                    }
+                }
+            }
+        }
+        if int_clauses < 64 {
+            return None;
+        }
+        let internal = UnitPropagator {
+            lits: int_lits,
+            starts: int_starts,
+            bin_watches: std::sync::Arc::new(int_bin),
+            watches: int_watches,
+            assign: self.assign.clone(),
+            trail: self.trail.clone(),
+            root: self.trail.len(),
+            ok: self.ok,
+            above: Vec::new(),
+        };
+        let external = UnitPropagator {
+            lits: ext_lits,
+            starts: ext_starts,
+            bin_watches: std::sync::Arc::new(ext_bin),
+            watches: ext_watches,
+            assign: self.assign.clone(),
+            trail: self.trail.clone(),
+            root: self.trail.len(),
+            ok,
+            above: Vec::new(),
+        };
+        Some((internal, external))
+    }
+
+    /// Compute which variables actually appear in any clause of `self` (`bin_watches` or `lits`).
+    fn used_vars(&self) -> Vec<bool> {
+        let mut used = vec![false; self.assign.len()];
+        for (lit, bw) in self.bin_watches.iter().enumerate() {
+            if !bw.is_empty() {
+                let v = lit >> 1;
+                if v < used.len() {
+                    used[v] = true;
+                }
+                for &other in bw {
+                    let ov = (other >> 1) as usize;
+                    if ov < used.len() {
+                        used[ov] = true;
+                    }
+                }
+            }
+        }
+        for &l in &self.lits {
+            let v = (l >> 1) as usize;
+            if v < used.len() {
+                used[v] = true;
+            }
+        }
+        used
+    }
+
+    /// Pre-close every profile in `each` once under `internal`, drop profiles that conflict on
+    /// `internal` alone, project each closed profile onto literals whose variables appear in
+    /// `ext_used` (or outside `in_s`), and group identical projected profiles together so the
+    /// external sweep evaluates each distinct projected profile at most once (while retaining
+    /// every original `each` index for exact fallback on `TouchedS`).
+    fn preclose_each_projected(
+        internal: &UnitPropagator,
+        in_s: &[bool],
+        ext_used: &[bool],
+        each: &[Vec<i32>],
+        nthreads: usize,
+    ) -> Vec<(Vec<u32>, Vec<usize>)> {
+        let base_root = internal.root;
+        let project = |trail_slice: &[u32]| -> Vec<u32> {
+            let mut proj: Vec<u32> = trail_slice
+                .iter()
+                .copied()
+                .filter(|&l| {
+                    let v = (l >> 1) as usize;
+                    v >= in_s.len() || !in_s[v] || ext_used[v]
+                })
+                .collect();
+            proj.sort_unstable();
+            proj
+        };
+        let raw_closed: Vec<Option<(Vec<u32>, usize)>> = if nthreads > 1 && each.len() >= 64 {
+            let chunk_size = each.len().div_ceil(nthreads);
+            let mut results: Vec<Option<(Vec<u32>, usize)>> = vec![None; each.len()];
+            std::thread::scope(|scope| {
+                for (c_idx, (out_chunk, in_chunk)) in results
+                    .chunks_mut(chunk_size)
+                    .zip(each.chunks(chunk_size))
+                    .enumerate()
+                {
+                    let base_idx = c_idx * chunk_size;
+                    scope.spawn(move || {
+                        let mut loc = internal.clone();
+                        for (off, (slot, assump)) in out_chunk.iter_mut().zip(in_chunk).enumerate() {
+                            if loc.assume_batch(assump) {
+                                *slot = Some((project(&loc.trail[base_root..]), base_idx + off));
+                            }
+                            loc.undo_to(base_root);
+                        }
+                    });
+                }
+            });
+            results
+        } else {
+            let mut loc = internal.clone();
+            each.iter()
+                .enumerate()
+                .map(|(idx, assump)| {
+                    let res = if loc.assume_batch(assump) {
+                        Some((project(&loc.trail[base_root..]), idx))
+                    } else {
+                        None
+                    };
+                    loc.undo_to(base_root);
+                    res
+                })
+                .collect()
+        };
+        let mut idx_map: rustc_hash::FxHashMap<Vec<u32>, usize> =
+            rustc_hash::FxHashMap::with_capacity_and_hasher(raw_closed.len(), Default::default());
+        let mut groups: Vec<(Vec<u32>, Vec<usize>)> = Vec::with_capacity(raw_closed.len());
+        for (proj, raw_idx) in raw_closed.into_iter().flatten() {
+            if let Some(&g_idx) = idx_map.get(&proj) {
+                groups[g_idx].1.push(raw_idx);
+            } else {
+                let g_idx = groups.len();
+                idx_map.insert(proj.clone(), g_idx);
+                groups.push((proj, vec![raw_idx]));
+            }
+        }
+        groups
     }
 
     /// Room for a variable the clauses do not mention (an assumption may name one).
@@ -642,7 +1029,330 @@ impl UnitPropagator {
             None
         };
         let work_prop: &mut UnitPropagator = compact.as_mut().unwrap_or(self);
-        let mut out: Vec<Vec<u8>> = if use_u64 {
+        // Exact internal/external partition: pre-close `each` once against pure-`S` clauses
+        // (e.g. the 27k arg2 theory clauses) so the `shared_list × each` loop walks only the
+        // small set of external/transfer clauses unless an external clause pushes back into `S`.
+        let split_opt = if total_work >= 256 && each.len() >= 16 {
+            let in_s = work_prop.compute_s_mask(each, shared_list, offset, ambient, targets);
+            work_prop
+                .split_internal_external(&in_s)
+                .map(|(internal, external)| {
+                    let ext_used = external.used_vars();
+                    let closed_each =
+                        Self::preclose_each_projected(&internal, &in_s, &ext_used, each, nthreads);
+                    (in_s, external, closed_each)
+                })
+        } else {
+            None
+        };
+        let mut out: Vec<Vec<u8>> = if let Some((in_s, ext_prop, closed_each)) = split_opt {
+            if use_u64 {
+                let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
+                let run_chunk = |sh_slice: &[Vec<i32>],
+                                 ext_base: &UnitPropagator,
+                                 full_base: &UnitPropagator| {
+                    let mut loc_ext = ext_base.clone();
+                    let mut loc_full: Option<UnitPropagator> = None;
+                    let mut local_found: rustc_hash::FxHashSet<u64> =
+                        rustc_hash::FxHashSet::default();
+                    let mut fallback: Vec<usize> = Vec::new();
+                    for shared in sh_slice {
+                        if loc_ext.assume_batch(shared) {
+                            let kept = loc_ext.trail.len();
+                            let sh_touched = loc_ext.trail[mark..kept]
+                                .iter()
+                                .any(|&l| in_s[(l >> 1) as usize]);
+                            if sh_touched {
+                                let full = loc_full.get_or_insert_with(|| full_base.clone());
+                                if full.assume_batch(shared) {
+                                    let f_kept = full.trail.len();
+                                    for (_, raw_indices) in &closed_each {
+                                        for &raw_idx in raw_indices {
+                                            if full.assume_batch(&each[raw_idx]) {
+                                                if let Some(bits) =
+                                                    full.read_edge_u64(&amb_checks, &tgt_vars)
+                                                {
+                                                    local_found.insert(bits);
+                                                }
+                                            }
+                                            full.undo_to(f_kept);
+                                        }
+                                    }
+                                }
+                                full.undo_to(mark);
+                            } else {
+                                fallback.clear();
+                                for (closed_lits, raw_indices) in &closed_each {
+                                    match loc_ext.assume_closed_s(closed_lits, &in_s) {
+                                        AssumeSResult::Ok => {
+                                            if let Some(bits) =
+                                                loc_ext.read_edge_u64(&amb_checks, &tgt_vars)
+                                            {
+                                                local_found.insert(bits);
+                                            }
+                                        }
+                                        AssumeSResult::Conflict => {}
+                                        AssumeSResult::TouchedS => {
+                                            fallback.extend_from_slice(raw_indices);
+                                        }
+                                    }
+                                    loc_ext.undo_to(kept);
+                                }
+                                if !fallback.is_empty() {
+                                    let full = loc_full.get_or_insert_with(|| full_base.clone());
+                                    if full.assume_batch(shared) {
+                                        let f_kept = full.trail.len();
+                                        for &raw_idx in &fallback {
+                                            if full.assume_batch(&each[raw_idx]) {
+                                                if let Some(bits) =
+                                                    full.read_edge_u64(&amb_checks, &tgt_vars)
+                                                {
+                                                    local_found.insert(bits);
+                                                }
+                                            }
+                                            full.undo_to(f_kept);
+                                        }
+                                    }
+                                    full.undo_to(mark);
+                                }
+                            }
+                        }
+                        loc_ext.undo_to(mark);
+                    }
+                    local_found
+                };
+                if nthreads <= 1 {
+                    found = run_chunk(shared_list, &ext_prop, work_prop);
+                } else {
+                    let ext_ref = &ext_prop;
+                    let full_ref = &*work_prop;
+                    let in_s_ref = &in_s;
+                    let ce_ref = &closed_each;
+                    let amb_ref = &amb_checks;
+                    let tgt_ref = &tgt_vars;
+                    let next_idx = std::sync::atomic::AtomicUsize::new(0);
+                    let n_shared = shared_list.len();
+                    let batch = (n_shared / (nthreads * 4)).clamp(1, 8);
+                    let parts: Vec<rustc_hash::FxHashSet<u64>> = std::thread::scope(|scope| {
+                        let next_ref = &next_idx;
+                        let handles: Vec<_> = (0..nthreads)
+                            .map(|_| {
+                                scope.spawn(move || {
+                                    let mut loc_ext = ext_ref.clone();
+                                    let mut loc_full: Option<UnitPropagator> = None;
+                                    let mut local_found: rustc_hash::FxHashSet<u64> =
+                                        rustc_hash::FxHashSet::default();
+                                    let mut fallback: Vec<usize> = Vec::new();
+                                    loop {
+                                        let start = next_ref.fetch_add(
+                                            batch,
+                                            std::sync::atomic::Ordering::Relaxed,
+                                        );
+                                        if start >= n_shared {
+                                            break;
+                                        }
+                                        let end = (start + batch).min(n_shared);
+                                        for shared in &shared_list[start..end] {
+                                            if loc_ext.assume_batch(shared) {
+                                                let kept = loc_ext.trail.len();
+                                                let sh_touched = loc_ext.trail[mark..kept]
+                                                    .iter()
+                                                    .any(|&l| in_s_ref[(l >> 1) as usize]);
+                                                if sh_touched {
+                                                    let full = loc_full
+                                                        .get_or_insert_with(|| full_ref.clone());
+                                                    if full.assume_batch(shared) {
+                                                        let f_kept = full.trail.len();
+                                                        for (_, raw_indices) in ce_ref {
+                                                            for &raw_idx in raw_indices {
+                                                                if full.assume_batch(&each[raw_idx])
+                                                                {
+                                                                    if let Some(bits) = full
+                                                                        .read_edge_u64(
+                                                                            amb_ref, tgt_ref,
+                                                                        )
+                                                                    {
+                                                                        local_found.insert(bits);
+                                                                    }
+                                                                }
+                                                                full.undo_to(f_kept);
+                                                            }
+                                                        }
+                                                    }
+                                                    full.undo_to(mark);
+                                                } else {
+                                                    fallback.clear();
+                                                    for (closed_lits, raw_indices) in ce_ref {
+                                                        match loc_ext
+                                                            .assume_closed_s(closed_lits, in_s_ref)
+                                                        {
+                                                            AssumeSResult::Ok => {
+                                                                if let Some(bits) = loc_ext
+                                                                    .read_edge_u64(
+                                                                        amb_ref,
+                                                                        tgt_ref,
+                                                                    )
+                                                                {
+                                                                    local_found.insert(bits);
+                                                                }
+                                                            }
+                                                            AssumeSResult::Conflict => {}
+                                                            AssumeSResult::TouchedS => {
+                                                                fallback
+                                                                    .extend_from_slice(raw_indices);
+                                                            }
+                                                        }
+                                                        loc_ext.undo_to(kept);
+                                                    }
+                                                    if !fallback.is_empty() {
+                                                        let full = loc_full.get_or_insert_with(
+                                                            || full_ref.clone(),
+                                                        );
+                                                        if full.assume_batch(shared) {
+                                                            let f_kept = full.trail.len();
+                                                            for &raw_idx in &fallback {
+                                                                if full.assume_batch(&each[raw_idx])
+                                                                {
+                                                                    if let Some(bits) = full
+                                                                        .read_edge_u64(
+                                                                            amb_ref, tgt_ref,
+                                                                        )
+                                                                    {
+                                                                        local_found.insert(bits);
+                                                                    }
+                                                                }
+                                                                full.undo_to(f_kept);
+                                                            }
+                                                        }
+                                                        full.undo_to(mark);
+                                                    }
+                                                }
+                                            }
+                                            loc_ext.undo_to(mark);
+                                        }
+                                    }
+                                    local_found
+                                })
+                            })
+                            .collect();
+                        handles
+                            .into_iter()
+                            .map(|h| h.join().expect("unitprop matrix worker panicked"))
+                            .collect()
+                    });
+                    for part in parts {
+                        found.extend(part);
+                    }
+                }
+                found
+                    .into_iter()
+                    .map(|b| b.to_le_bytes()[..n_bytes].to_vec())
+                    .collect()
+            } else {
+                let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
+                let chunk_size = shared_list.len().div_ceil(nthreads.max(1));
+                let ext_ref = &ext_prop;
+                let full_ref = &*work_prop;
+                let amb_ref = &amb_checks;
+                let tgt_ref = &tgt_vars;
+                let in_s_ref = &in_s;
+                let ce_ref = &closed_each;
+                let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = shared_list
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut loc_ext = ext_ref.clone();
+                                let mut loc_full: Option<UnitPropagator> = None;
+                                let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
+                                    rustc_hash::FxHashSet::default();
+                                let mut buf = vec![0u8; n_bytes];
+                                let mut fallback: Vec<usize> = Vec::new();
+                                for shared in chunk {
+                                    if loc_ext.assume_batch(shared) {
+                                        let kept = loc_ext.trail.len();
+                                        let sh_touched = loc_ext.trail[mark..kept]
+                                            .iter()
+                                            .any(|&l| in_s_ref[(l >> 1) as usize]);
+                                        if sh_touched {
+                                            let full =
+                                                loc_full.get_or_insert_with(|| full_ref.clone());
+                                            if full.assume_batch(shared) {
+                                                let f_kept = full.trail.len();
+                                                for (_, raw_indices) in ce_ref {
+                                                    for &raw_idx in raw_indices {
+                                                        if full.assume_batch(&each[raw_idx])
+                                                            && full.read_edge_buf(
+                                                                amb_ref, tgt_ref, &mut buf,
+                                                            )
+                                                            && !local_found.contains(buf.as_slice())
+                                                        {
+                                                            local_found.insert(buf.clone());
+                                                        }
+                                                        full.undo_to(f_kept);
+                                                    }
+                                                }
+                                            }
+                                            full.undo_to(mark);
+                                        } else {
+                                            fallback.clear();
+                                            for (closed_lits, raw_indices) in ce_ref {
+                                                match loc_ext
+                                                    .assume_closed_s(closed_lits, in_s_ref)
+                                                {
+                                                    AssumeSResult::Ok => {
+                                                        if loc_ext.read_edge_buf(
+                                                            amb_ref, tgt_ref, &mut buf,
+                                                        ) && !local_found.contains(buf.as_slice())
+                                                        {
+                                                            local_found.insert(buf.clone());
+                                                        }
+                                                    }
+                                                    AssumeSResult::Conflict => {}
+                                                    AssumeSResult::TouchedS => {
+                                                        fallback.extend_from_slice(raw_indices);
+                                                    }
+                                                }
+                                                loc_ext.undo_to(kept);
+                                            }
+                                            if !fallback.is_empty() {
+                                                let full = loc_full
+                                                    .get_or_insert_with(|| full_ref.clone());
+                                                if full.assume_batch(shared) {
+                                                    let f_kept = full.trail.len();
+                                                    for &raw_idx in &fallback {
+                                                        if full.assume_batch(&each[raw_idx])
+                                                            && full.read_edge_buf(
+                                                                amb_ref, tgt_ref, &mut buf,
+                                                            )
+                                                            && !local_found.contains(buf.as_slice())
+                                                        {
+                                                            local_found.insert(buf.clone());
+                                                        }
+                                                        full.undo_to(f_kept);
+                                                    }
+                                                }
+                                                full.undo_to(mark);
+                                            }
+                                        }
+                                    }
+                                    loc_ext.undo_to(mark);
+                                }
+                                local_found
+                            })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop matrix worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
+                found.into_iter().collect()
+            }
+        } else if use_u64 {
             let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
             if nthreads <= 1 {
                 for shared in shared_list {
@@ -808,7 +1518,274 @@ impl UnitPropagator {
         } else {
             1
         };
-        let mut out: Vec<Vec<u8>> = if use_u64 {
+        // Exact internal/external partition for multi-operator evaluation: split off the pure-`S`
+        // (arg1) theory clauses ONCE, pre-close `each` once, and skip per-operator `compact_at_mark`
+        // since other operators' guarded clauses already have their selector blocker satisfied.
+        let split_opt = if total_work >= 256 && each.len() >= 16 {
+            let in_s = self.compute_s_mask(each, givens, offset, ambient, targets);
+            self.split_internal_external(&in_s)
+                .map(|(internal, external)| {
+                    let ext_used = external.used_vars();
+                    let closed_each =
+                        Self::preclose_each_projected(&internal, &in_s, &ext_used, each, nthreads);
+                    (in_s, external, closed_each)
+                })
+        } else {
+            None
+        };
+        let mut out: Vec<Vec<u8>> = if let Some((in_s, ext_prop, closed_each)) = split_opt {
+            if use_u64 {
+                let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
+                let ext_ref = &ext_prop;
+                let full_ref = &*self;
+                let in_s_ref = &in_s;
+                let ce_ref = &closed_each;
+                let eval_one_given = |given: &[i32],
+                                      loc_ext: &mut UnitPropagator,
+                                      loc_full: &mut Option<UnitPropagator>,
+                                      local_found: &mut rustc_hash::FxHashSet<u64>| {
+                    let root_len = loc_ext.trail.len();
+                    if loc_ext.assume_batch(given) {
+                        let mark = loc_ext.trail.len();
+                        let g_touched = loc_ext.trail[root_len..mark]
+                            .iter()
+                            .any(|&l| in_s_ref[(l >> 1) as usize]);
+                        if g_touched {
+                            let full = loc_full.get_or_insert_with(|| full_ref.clone());
+                            if full.assume_batch(given) {
+                                if let Some((amb_checks, tgt_vars)) =
+                                    full.prepare_edge_checks(offset, ambient, targets)
+                                {
+                                    let f_mark = full.trail.len();
+                                    for (_, raw_indices) in ce_ref {
+                                        for &raw_idx in raw_indices {
+                                            if full.assume_batch(&each[raw_idx]) {
+                                                if let Some(bits) =
+                                                    full.read_edge_u64(&amb_checks, &tgt_vars)
+                                                {
+                                                    local_found.insert(bits);
+                                                }
+                                            }
+                                            full.undo_to(f_mark);
+                                        }
+                                    }
+                                }
+                            }
+                            full.undo();
+                        } else if let Some((amb_checks, tgt_vars)) =
+                            loc_ext.prepare_edge_checks(offset, ambient, targets)
+                        {
+                            let mut fallback: Vec<usize> = Vec::new();
+                            for (closed_lits, raw_indices) in ce_ref {
+                                match loc_ext.assume_closed_s(closed_lits, in_s_ref) {
+                                    AssumeSResult::Ok => {
+                                        if let Some(bits) =
+                                            loc_ext.read_edge_u64(&amb_checks, &tgt_vars)
+                                        {
+                                            local_found.insert(bits);
+                                        }
+                                    }
+                                    AssumeSResult::Conflict => {}
+                                    AssumeSResult::TouchedS => {
+                                        fallback.extend_from_slice(raw_indices);
+                                    }
+                                }
+                                loc_ext.undo_to(mark);
+                            }
+                            if !fallback.is_empty() {
+                                let full = loc_full.get_or_insert_with(|| full_ref.clone());
+                                if full.assume_batch(given) {
+                                    if let Some((f_amb, f_tgt)) =
+                                        full.prepare_edge_checks(offset, ambient, targets)
+                                    {
+                                        let f_mark = full.trail.len();
+                                        for &raw_idx in &fallback {
+                                            if full.assume_batch(&each[raw_idx]) {
+                                                if let Some(bits) =
+                                                    full.read_edge_u64(&f_amb, &f_tgt)
+                                                {
+                                                    local_found.insert(bits);
+                                                }
+                                            }
+                                            full.undo_to(f_mark);
+                                        }
+                                    }
+                                }
+                                full.undo();
+                            }
+                        }
+                    }
+                    loc_ext.undo();
+                };
+                if nthreads <= 1 {
+                    let mut loc_ext = ext_ref.clone();
+                    let mut loc_full: Option<UnitPropagator> = None;
+                    for given in givens {
+                        eval_one_given(given, &mut loc_ext, &mut loc_full, &mut found);
+                    }
+                } else {
+                    let next_idx = std::sync::atomic::AtomicUsize::new(0);
+                    let n_givens = givens.len();
+                    let parts: Vec<rustc_hash::FxHashSet<u64>> = std::thread::scope(|scope| {
+                        let next_ref = &next_idx;
+                        let handles: Vec<_> = (0..nthreads)
+                            .map(|_| {
+                                scope.spawn(move || {
+                                    let mut loc_ext = ext_ref.clone();
+                                    let mut loc_full: Option<UnitPropagator> = None;
+                                    let mut local_found: rustc_hash::FxHashSet<u64> =
+                                        rustc_hash::FxHashSet::default();
+                                    loop {
+                                        let idx = next_ref
+                                            .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                                        if idx >= n_givens {
+                                            break;
+                                        }
+                                        eval_one_given(
+                                            &givens[idx],
+                                            &mut loc_ext,
+                                            &mut loc_full,
+                                            &mut local_found,
+                                        );
+                                    }
+                                    local_found
+                                })
+                            })
+                            .collect();
+                        handles
+                            .into_iter()
+                            .map(|h| h.join().expect("unitprop multi_given worker panicked"))
+                            .collect()
+                    });
+                    for part in parts {
+                        found.extend(part);
+                    }
+                }
+                found
+                    .into_iter()
+                    .map(|b| b.to_le_bytes()[..n_bytes].to_vec())
+                    .collect()
+            } else {
+                let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
+                let ext_ref = &ext_prop;
+                let full_ref = &*self;
+                let in_s_ref = &in_s;
+                let ce_ref = &closed_each;
+                let chunk_size = givens.len().div_ceil(nthreads.max(1));
+                let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = givens
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut loc_ext = ext_ref.clone();
+                                let mut loc_full: Option<UnitPropagator> = None;
+                                let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
+                                    rustc_hash::FxHashSet::default();
+                                let mut buf = vec![0u8; n_bytes];
+                                for given in chunk {
+                                    let root_len = loc_ext.trail.len();
+                                    if loc_ext.assume_batch(given) {
+                                        let mark = loc_ext.trail.len();
+                                        let g_touched = loc_ext.trail[root_len..mark]
+                                            .iter()
+                                            .any(|&l| in_s_ref[(l >> 1) as usize]);
+                                        if g_touched {
+                                            let full =
+                                                loc_full.get_or_insert_with(|| full_ref.clone());
+                                            if full.assume_batch(given) {
+                                                if let Some((amb_checks, tgt_vars)) = full
+                                                    .prepare_edge_checks(offset, ambient, targets)
+                                                {
+                                                    let f_mark = full.trail.len();
+                                                    for (_, raw_indices) in ce_ref {
+                                                        for &raw_idx in raw_indices {
+                                                            if full.assume_batch(&each[raw_idx])
+                                                                && full.read_edge_buf(
+                                                                    &amb_checks,
+                                                                    &tgt_vars,
+                                                                    &mut buf,
+                                                                )
+                                                                && !local_found
+                                                                    .contains(buf.as_slice())
+                                                            {
+                                                                local_found.insert(buf.clone());
+                                                            }
+                                                            full.undo_to(f_mark);
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            full.undo();
+                                        } else if let Some((amb_checks, tgt_vars)) =
+                                            loc_ext.prepare_edge_checks(offset, ambient, targets)
+                                        {
+                                            let mut fallback: Vec<usize> = Vec::new();
+                                            for (closed_lits, raw_indices) in ce_ref {
+                                                match loc_ext
+                                                    .assume_closed_s(closed_lits, in_s_ref)
+                                                {
+                                                    AssumeSResult::Ok => {
+                                                        if loc_ext.read_edge_buf(
+                                                            &amb_checks,
+                                                            &tgt_vars,
+                                                            &mut buf,
+                                                        ) && !local_found.contains(buf.as_slice())
+                                                        {
+                                                            local_found.insert(buf.clone());
+                                                        }
+                                                    }
+                                                    AssumeSResult::Conflict => {}
+                                                    AssumeSResult::TouchedS => {
+                                                        fallback.extend_from_slice(raw_indices);
+                                                    }
+                                                }
+                                                loc_ext.undo_to(mark);
+                                            }
+                                            if !fallback.is_empty() {
+                                                let full = loc_full
+                                                    .get_or_insert_with(|| full_ref.clone());
+                                                if full.assume_batch(given) {
+                                                    if let Some((f_amb, f_tgt)) = full
+                                                        .prepare_edge_checks(
+                                                            offset, ambient, targets,
+                                                        )
+                                                    {
+                                                        let f_mark = full.trail.len();
+                                                        for &raw_idx in &fallback {
+                                                            if full.assume_batch(&each[raw_idx])
+                                                                && full.read_edge_buf(
+                                                                    &f_amb, &f_tgt, &mut buf,
+                                                                )
+                                                                && !local_found
+                                                                    .contains(buf.as_slice())
+                                                            {
+                                                                local_found.insert(buf.clone());
+                                                            }
+                                                            full.undo_to(f_mark);
+                                                        }
+                                                    }
+                                                }
+                                                full.undo();
+                                            }
+                                        }
+                                    }
+                                    loc_ext.undo();
+                                }
+                                local_found
+                            })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop multi_given worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
+                found.into_iter().collect()
+            }
+        } else if use_u64 {
             let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
             if nthreads <= 1 {
                 for given in givens {
@@ -1636,5 +2613,211 @@ mod tests {
         assert_eq!(uc, (1 << 0) | (1 << 2) | (1 << 3));
         assert_eq!(us, 1); // lit 2 & 3 satisfy clause 0
         assert_eq!(uw, 1); // lit 0 falsifies lit 1, waking clause 0
+    }
+
+    #[test]
+    fn internal_external_partition_matches_exact() {
+        // Build a synthetic binary-operator theory with >70 pure-S (arg2: vars 11..=90) clauses,
+        // arg1 (vars 1..=10), result (vars 91..=94), plus a backward-forcing clause that pushes
+        // a new literal into S (triggering the `TouchedS` fallback!).
+        let mut clauses: Vec<Vec<i32>> = Vec::new();
+        // 75 pure-S clauses on vars 11..=86: v -> v+1, plus long clause (-11, -12, 87)
+        for v in 11..86 {
+            clauses.push(vec![-v, v + 1]);
+        }
+        clauses.push(vec![-11, -12, 87]);
+        // Conflict on S: 88 & 89 -> false
+        clauses.push(vec![-88, -89]);
+        // Forward transfer: arg1(1) & arg2(86) -> res(91)
+        clauses.push(vec![-1, -86, 91]);
+        // Forward transfer: arg1(2) & arg2(87) -> res(92)
+        clauses.push(vec![-2, -87, 92]);
+        // Backward transfer (triggers TouchedS!): arg1(3) -> arg2(11), which via internal chain
+        // forces arg2(86), which with arg1(1) forces res(91)!
+        clauses.push(vec![-3, 11]);
+        // Direct arg2(86) -> res(92)
+        clauses.push(vec![-86, 92]);
+
+        let mut p = UnitPropagator::new(&clauses).unwrap();
+        let shared_list: Vec<Vec<i32>> = vec![
+            vec![1, -2, -3],
+            vec![1, 2, -3],
+            vec![1, 2, 3], // triggers backward push to 11 -> 86 -> 91 & 92
+            vec![-1, -2, -3],
+        ];
+        // The partition needs 16 profiles and 256 pairs: 16 entries of `shared` and 21 profiles.
+        let mut big_shared = Vec::new();
+        for _ in 0..4 {
+            big_shared.extend(shared_list.iter().cloned());
+        }
+        let mut each: Vec<Vec<i32>> = Vec::new();
+        for k in 0..20 {
+            let mut v = match k % 4 {
+                0 => vec![11, 12],
+                1 => vec![12],
+                2 => vec![88, 89], // conflicts on internal
+                _ => vec![-11, 12],
+            };
+            if k >= 4 {
+                v.push(90);
+            }
+            each.push(v);
+        }
+        // Only a variable that some profile names is in S: this one names the whole chain.
+        each.push((11..=87).collect());
+        let in_s = p.compute_s_mask(&each, &big_shared, 90, &[], &[1, 2]);
+        assert!(p.split_internal_external(&in_s).is_some());
+
+        let got = p
+            .edge_bits_matrix_unique(&[], &big_shared, &each, 90, &[], &[1, 2])
+            .unwrap();
+        let mut expected: Vec<Vec<u8>> = Vec::new();
+        for sh in &big_shared {
+            for e in &each {
+                let mut combined = sh.clone();
+                combined.extend_from_slice(e);
+                if let Some(bits) = p.edge_bits(&[], &combined, 90, &[], &[1, 2]).unwrap() {
+                    if !expected.contains(&bits) {
+                        expected.push(bits);
+                    }
+                }
+            }
+        }
+        expected.sort();
+        assert_eq!(got, expected);
+
+        // Also test edge_bits_multi_given_unique with 16 givens.
+        let givens: Vec<Vec<i32>> = big_shared.clone();
+        let got_mg = p
+            .edge_bits_multi_given_unique(&givens, &each, 90, &[], &[1, 2])
+            .unwrap();
+        let mut expected_mg: Vec<Vec<u8>> = Vec::new();
+        for g in &givens {
+            for e in &each {
+                if let Some(bits) = p.edge_bits(g, e, 90, &[], &[1, 2]).unwrap() {
+                    if !expected_mg.contains(&bits) {
+                        expected_mg.push(bits);
+                    }
+                }
+            }
+        }
+        expected_mg.sort();
+        assert_eq!(got_mg, expected_mg);
+    }
+
+    /// The matrix and the sweep over `givens`, on random clauses that are split, with results of
+    /// one word and of more, by one thread and by several, against one propagation for each pair.
+    #[test]
+    fn partitioned_sweeps_match_single_propagations() {
+        // The variables: the first argument, the second (S), then the result.
+        const FIRST: i32 = 12;
+        const SECOND: i32 = 60;
+        /// `v` and `v + CLASSES` are equivalent in S, so that these many values decide it.
+        const CLASSES: i32 = 6;
+        let mut state = 0x9E37_79B9_7F4A_7C15_u64;
+        let mut below = move |n: i32| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            ((state >> 33) % n as u64) as i32
+        };
+        let (mut forced_back, mut found) = (0, 0);
+        for round in 0..120 {
+            let n_targets = if round % 2 == 0 { 9 } else { 70 };
+            // a literal of a variable in lo + 1 ..= lo + n
+            let mut any = |lo: i32, n: i32| (lo + 1 + below(n)) * (1 - 2 * below(2));
+            let mut clauses: Vec<Vec<i32>> = Vec::new();
+            for v in FIRST + 1..=FIRST + SECOND - CLASSES {
+                clauses.push(vec![-v, v + CLASSES]);
+                clauses.push(vec![v, -v - CLASSES]);
+            }
+            for _ in 0..round % 3 {
+                clauses.push((0..3).map(|_| any(FIRST, SECOND)).collect());
+            }
+            let result = FIRST + SECOND;
+            for r in result + 1..=result + n_targets {
+                let (a, b) = (any(0, FIRST), any(FIRST, SECOND)); // r iff a = b
+                clauses.extend([
+                    vec![a, b, r],
+                    vec![-a, -b, r],
+                    vec![a, -b, -r],
+                    vec![-a, b, -r],
+                ]);
+            }
+            for _ in 0..round % 5 {
+                // from the first argument, or from the result too, back into S
+                clauses.push(vec![any(0, FIRST), any(FIRST, SECOND)]);
+                clauses.push(vec![
+                    any(0, FIRST),
+                    any(result, n_targets),
+                    any(FIRST, SECOND),
+                ]);
+            }
+            // Profiles that decide their argument, or leave out one value or two.
+            let mut profile = |lo: i32, n: i32, left_out: i32| -> Vec<i32> {
+                (lo + 1 + left_out..=lo + n)
+                    .map(|v| v * any(0, 1))
+                    .collect()
+            };
+            let outer: Vec<Vec<i32>> = (0..if round % 4 < 2 { 12 } else { 40 })
+                .map(|k| profile(0, FIRST, i32::from(k % 8 == 7)))
+                .collect();
+            let mut each: Vec<Vec<i32>> = (0..24).map(|k| profile(FIRST, CLASSES, k % 3)).collect();
+            each.push((FIRST + 1..=result).collect());
+            let given = if round % 3 == 0 {
+                vec![any(0, FIRST)]
+            } else {
+                Vec::new()
+            };
+            let ambient: Vec<i64> = if round % 6 == 5 {
+                vec![1, -2]
+            } else {
+                Vec::new()
+            };
+            let targets: Vec<i64> = (ambient.len() as i64 + 1..=i64::from(n_targets)).collect();
+            let offset = i64::from(result);
+
+            let mut p = UnitPropagator::new(&clauses).unwrap();
+            let in_s = p.compute_s_mask(&each, &outer, offset, &ambient, &targets);
+            let (_, mut external) = p.split_internal_external(&in_s).expect("they are split");
+            for (o, e) in outer.iter().zip(&each) {
+                let ok = external.assume_batch(o);
+                forced_back += usize::from(
+                    ok && external
+                        .assume_closed_s(&e.iter().map(|&l| code(l)).collect::<Vec<_>>(), &in_s)
+                        == AssumeSResult::TouchedS,
+                );
+                external.undo();
+            }
+            let mut expected = |matrix: bool| {
+                let mut all = Vec::new();
+                for o in &outer {
+                    for e in &each {
+                        let bits = if matrix {
+                            p.edge_bits(
+                                &given,
+                                &[&o[..], &e[..]].concat(),
+                                offset,
+                                &ambient,
+                                &targets,
+                            )
+                        } else {
+                            p.edge_bits(o, e, offset, &ambient, &targets)
+                        };
+                        all.extend(bits.unwrap());
+                    }
+                }
+                all.sort();
+                all.dedup();
+                all
+            };
+            let (matrix, sweep) = (expected(true), expected(false));
+            found += matrix.len() + sweep.len();
+            let got = p.edge_bits_matrix_unique(&given, &outer, &each, offset, &ambient, &targets);
+            assert_eq!(got, Ok(matrix), "matrix {round}");
+            let got = p.edge_bits_multi_given_unique(&outer, &each, offset, &ambient, &targets);
+            assert_eq!(got, Ok(sweep), "sweep {round}");
+        }
+        assert!(forced_back > 100 && found > 10_000, "{forced_back} {found}");
     }
 }

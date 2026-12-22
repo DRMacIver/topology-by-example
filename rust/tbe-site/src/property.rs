@@ -14,12 +14,12 @@ use std::sync::{Arc, Mutex};
 
 use rustc_hash::{FxHashMap, FxHashSet};
 use serde::Deserialize;
-use tbe_kernels::htmlscan::{vouch_block, Region, VouchedBlock};
+use tbe_kernels::htmlscan::{vouch_block, vouch_inline, Region, VouchedBlock};
 
 use crate::cells::{self, Spec as CellSpec};
 use crate::direct::{
     assemble_page, clear_skip_math, mark_direct_has_math, push_skip_math, take_body_buffer,
-    write_base_footer, write_escaped,
+    vouch_safe_html, write_base_footer, write_escaped,
 };
 use crate::engine::{
     ensure_parent_dirs_fds, has_math as html_has_math, page_dir, recycle, with_active_dedup,
@@ -147,8 +147,36 @@ impl PreVouched {
                 links,
                 ids: vb.ids.clone(),
                 landmarks: vb.landmarks.clone(),
+                resources: Vec::new(),
                 whole: true,
             });
+        }
+    }
+}
+
+struct PreVouchedItem {
+    html: String,
+    trimmed_len: usize,
+    links: Option<Box<[(Box<str>, u32)]>>,
+    has_math: bool,
+}
+
+impl PreVouchedItem {
+    fn new(html: String) -> Self {
+        let trimmed = html.trim_end_matches('\n');
+        let links = if trimmed.starts_with('<') && trimmed.ends_with('>') {
+            vouch_inline(trimmed)
+                .map(|ls| ls.into_iter().map(|(h, o)| (h.into_boxed_str(), o)).collect())
+        } else {
+            None
+        };
+        let trimmed_len = trimmed.len();
+        let has_math = html_has_math(&html);
+        Self {
+            html,
+            trimmed_len,
+            links,
+            has_math,
         }
     }
 }
@@ -161,6 +189,7 @@ impl PropertySite {
         nav: &VouchedNav,
         vouched_filter_thm: &PreVouched,
         vouched_filter_col: &PreVouched,
+        vouched_thm_items: &[PreVouchedItem],
         tex_lint: &TexLint,
         host: &dyn Host,
     ) -> Result<(String, usize, Vec<Region>, Vec<(String, String)>), RenderError> {
@@ -222,7 +251,9 @@ impl PropertySite {
         }
 
         // Body prose
-        out.push_str("\n<div class=\"prose\">\n");
+        out.push('\n');
+        let prose_start = out.len();
+        out.push_str("<div class=\"prose\">\n");
         let (body_html, body_ex) = render_content_body(
             &p.body,
             &p.path,
@@ -241,7 +272,11 @@ impl PropertySite {
             }
         }
         out.push_str(&body_html);
-        out.push_str("\n</div>\n\n");
+        out.push_str("\n</div>");
+        if let Some(reg) = vouch_safe_html(&out, prose_start, out.len()) {
+            regions.push(reg);
+        }
+        out.push_str("\n\n");
 
         // Examples (main properties only)
         if p.is_main {
@@ -286,16 +321,69 @@ impl PropertySite {
                 vouched_filter_thm.write_into(&mut out, &mut regions);
             }
             out.push_str("  <div id=\"prop-theorems\">");
+            let mut run_open = false;
+            let mut run_start = 0usize;
+            let mut run_end = 0usize;
+            let mut run_links: Vec<(String, u32)> = Vec::new();
+            let flush_run = |regions: &mut Vec<Region>,
+                             run_open: &mut bool,
+                             run_start: usize,
+                             run_end: usize,
+                             run_links: &mut Vec<(String, u32)>| {
+                if *run_open {
+                    regions.push(Region {
+                        start: run_start,
+                        end: run_end,
+                        links: std::mem::take(run_links),
+                        ids: Vec::new(),
+                        landmarks: Vec::new(),
+                        resources: Vec::new(),
+                        whole: true,
+                    });
+                    *run_open = false;
+                }
+            };
             for piece in &thm.pieces {
                 match piece {
                     TheoremGroupPiece::Item(idx) => {
-                        if let Some(s) = self.theorem_items.get(*idx as usize) {
-                            out.push_str(s);
+                        if let Some(item) = vouched_thm_items.get(*idx as usize) {
+                            let item_start = out.len();
+                            out.push_str(&item.html);
+                            if item.has_math {
+                                mark_direct_has_math();
+                            } else {
+                                push_skip_math(item_start, out.len());
+                            }
+                            if let Some(ref ls) = item.links {
+                                if !run_open {
+                                    run_start = item_start;
+                                    run_open = true;
+                                }
+                                let delta = (item_start - run_start) as u32;
+                                with_active_dedup(|mut dedup| {
+                                    for (h, o) in ls.iter() {
+                                        let keep = match dedup.as_deref_mut() {
+                                            Some(d) => d.want_href(h),
+                                            None => true,
+                                        };
+                                        if keep {
+                                            run_links.push((String::from(&**h), delta + *o));
+                                        }
+                                    }
+                                });
+                                run_end = item_start + item.trimmed_len;
+                            } else {
+                                flush_run(&mut regions, &mut run_open, run_start, run_end, &mut run_links);
+                            }
                         }
                     }
-                    TheoremGroupPiece::Raw(s) => out.push_str(s),
+                    TheoremGroupPiece::Raw(s) => {
+                        flush_run(&mut regions, &mut run_open, run_start, run_end, &mut run_links);
+                        out.push_str(s);
+                    }
                 }
             }
+            flush_run(&mut regions, &mut run_open, run_start, run_end, &mut run_links);
             out.push_str("</div>\n</section>\n");
         }
         out.push('\n');
@@ -487,6 +575,11 @@ impl PropertySite {
 
         let vouched_filter_thm = PreVouched::new(self.filter_theorems_html.clone());
         let vouched_filter_col = PreVouched::new(self.filter_col_html.clone());
+        let vouched_thm_items: Vec<PreVouchedItem> = self
+            .theorem_items
+            .iter()
+            .map(|s| PreVouchedItem::new(s.clone()))
+            .collect();
         let tex_lint = TexLint::default();
 
         let render_item = |i: usize| -> Result<(Written, Vec<(String, String)>), RenderError> {
@@ -499,6 +592,7 @@ impl PropertySite {
                     &nav,
                     &vouched_filter_thm,
                     &vouched_filter_col,
+                    &vouched_thm_items,
                     &tex_lint,
                     host,
                 )?;

@@ -27,7 +27,7 @@ changed no count.
 | of these, realised under CH | 747 |
 | realised under ◇ only | 699 |
 | failing under the Miller principles | 1,320 |
-| of these, realised under CH or ◇, hence independent | 486 |
+| of these, realised under CH or ◇, hence independent | 658 |
 | Gap | 1.12 bits |
 
 The recipes are sums, products and other constructions on named spaces. Repeated recipe search on fixed values
@@ -117,7 +117,7 @@ A construction in ZFC would have to work where the dichotomy holds.
 
 The [Miller principles](../../content/axioms/miller-principles.md) exclude 1,320 candidates, so none of these has an example in
 ZFC. An example under CH or ◇ makes such a candidate independent. The
-condensed Luzin sets do this for most of those without groupable ω-subcovers, and 486 of the 1,320 are now
+condensed Luzin sets do this for most of those without groupable ω-subcovers, and 658 of the 1,320 are now
 independent. The other 834 have no example under any axiom here. They contain one of these.
 
 | Combination | Candidates |

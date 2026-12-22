@@ -64,7 +64,7 @@ def bits(mask: int) -> Iterator[int]:
 
 
 def upper_sets(order: Order) -> Order:
-    if _NATIVE_UPPER_SETS is not None and len(order) <= 64:
+    if _NATIVE_UPPER_SETS is not None:
         return tuple(_NATIVE_UPPER_SETS(list(order)))
     rows = [0] * len(order)
     for point, lower in enumerate(order):
@@ -89,7 +89,7 @@ def ideal_extensions(order: Order) -> Iterator[Order]:
 
 def refinement(order: Order, upper: Order) -> tuple[tuple[int, ...], ...]:
     """Group points by a deterministic isomorphism-invariant color."""
-    if _NATIVE_REFINEMENT is not None and len(order) <= 64:
+    if _NATIVE_REFINEMENT is not None:
         return tuple(tuple(g) for g in _NATIVE_REFINEMENT(list(order), list(upper)))
     colors = (0,) * len(order)
     while True:
@@ -861,9 +861,22 @@ def fundamental_presentation(simplices: set[int]) -> tuple[set[int], list[Word]]
 
 def component_invariants(points: int, down: Order) -> ComponentInvariants:
     """Use McCord's weak equivalence with the realization of the order complex."""
-    simplices = simplicial_core(order_complex(points, down))
-    betti, torsion = homology(simplices)
-    generators, relators = fundamental_presentation(simplices)
+    native = None
+    try:
+        from topology_by_example import _query
+        fn = getattr(_query, "poset_component_algebra", None)
+    except ImportError:
+        fn = None
+    if fn is not None and down and points:
+        native = fn(len(down), down, points)
+    if native is not None:
+        betti, tors_divs, n_gens, relators = native
+        torsion = [bool(t) for t in tors_divs]
+    else:
+        simplices = simplicial_core(order_complex(points, down))
+        betti, torsion = homology(simplices)
+        generators, relators = fundamental_presentation(simplices)
+        n_gens = len(generators)
     first_betti = betti[1] if len(betti) > 1 else 0
     simply_connected = None
     abelian = None
@@ -871,7 +884,7 @@ def component_invariants(points: int, down: Order) -> ComponentInvariants:
     torsion_free = None
     aspherical = None
     if not relators:
-        rank = len(generators)
+        rank = n_gens
         simply_connected = finite = rank == 0
         abelian = rank <= 1
         torsion_free = True
@@ -881,7 +894,7 @@ def component_invariants(points: int, down: Order) -> ComponentInvariants:
         elif any(betti[2:]) or any(torsion):
             # A K(F_r,1) has the homotopy type of a wedge of circles.
             aspherical = False
-    elif len(generators) == 1:
+    elif n_gens == 1:
         order = gcd(*(len(word) for word in relators))
         simply_connected = torsion_free = order == 1
         abelian = finite = True

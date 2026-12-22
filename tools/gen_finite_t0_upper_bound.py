@@ -111,7 +111,17 @@ def satisfies(word: int, clause: tuple[tuple[int, bool], ...]) -> bool:
 
 
 def models(clauses) -> list[int]:
-    """All words below 2^N satisfying every clause, by bit-parallel big integers."""
+    """All words below 2^N satisfying every clause."""
+    try:
+        from topology_by_example import _query
+    except Exception:
+        _query = None
+    if _query is not None and hasattr(_query, "Projector"):
+        cnf = [[(i + 1) if b else -(i + 1) for i, b in cl] for cl in clauses]
+        proj = _query.Projector(N, cnf)
+        res = proj.project(list(range(1, N + 1)), [], 10_000, 10_000_000)
+        if isinstance(res, list):
+            return sorted(int(s[::-1], 2) for s in res)
     size = 1 << N
     every = (1 << size) - 1
 

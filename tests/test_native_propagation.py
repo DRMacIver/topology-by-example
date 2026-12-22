@@ -10,6 +10,7 @@ import random
 from pathlib import Path
 
 import pytest
+from forked import exit_child
 
 from topology_by_example import _query
 from topology_by_example import content as content_mod
@@ -165,43 +166,45 @@ def _outcome(f, *args):
 
 def _fork_run(n_workers: int, work_fns: list) -> list[str]:
     """Run independent check callables in forked children; return their OK payloads."""
+    import gc
     import os
 
+    gc.freeze()
     children: list[tuple[int, int]] = []
-    for fn in work_fns:
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            import gc
-            gc.disable()
+    try:
+        for fn in work_fns:
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(r_fd)
+                answer, status = "", 1
+                try:
+                    answer, status = f"OK:{fn()}", 0
+                except BaseException as exc:
+                    answer = f"ERR:{type(exc).__name__}: {exc}"
+                finally:
+                    exit_child(w_fd, answer.encode("utf-8", errors="replace"), status)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        out: list[str] = []
+        errors: list[str] = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
             os.close(r_fd)
-            try:
-                res = fn()
-                os.write(w_fd, f"OK:{res}".encode("utf-8"))
-                os.close(w_fd)
-                os._exit(0)
-            except BaseException as exc:
-                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
-                os.close(w_fd)
-                os._exit(1)
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    out: list[str] = []
-    errors: list[str] = []
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        msg = b"".join(parts).decode("utf-8", errors="replace")
-        if status != 0 or not msg.startswith("OK:"):
-            errors.append(msg or f"worker exited with status {status}")
-        else:
-            out.append(msg[3:])
-    if errors:
-        raise AssertionError("; ".join(errors))
-    return out
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0 or not msg.startswith("OK:"):
+                errors.append(msg or f"worker exited with status {status}")
+            else:
+                out.append(msg[3:])
+        if errors:
+            raise AssertionError("; ".join(errors))
+        return out
+    finally:
+        gc.unfreeze()
 
 
 def _can_fork_parallel() -> int:
@@ -237,6 +240,7 @@ class _SeedPool:
     """Persistent forked workers for parametrized random-seed checks (4 forks total instead of 80)."""
 
     def __init__(self, n_workers: int) -> None:
+        import gc
         import os
         import struct
 
@@ -245,42 +249,45 @@ class _SeedPool:
         self._bg_seeds: list[int] | None = None
         self._bg_in_flight: dict[int, tuple[int, int]] = {}
         self._bg_next: int = 0
-        for _ in range(n_workers):
-            in_r, in_w = os.pipe()
-            out_r, out_w = os.pipe()
-            pid = os.fork()
-            if pid == 0:
-                import gc
-                gc.disable()
-                os.close(in_w)
-                os.close(out_r)
-                for _, p_in_w, p_out_r in self.workers:
-                    os.close(p_in_w)
-                    os.close(p_out_r)
-                try:
-                    while True:
-                        hdr = _read_exact(in_r, 4)
-                        if len(hdr) < 4:
-                            break
-                        (seed,) = struct.unpack("!I", hdr)
-                        err = b""
-                        try:
-                            rng = random.Random(seed)
-                            for _ in range(500):
-                                facts, clauses, secondary, order, deferred, subj_of, roles = _random_case(rng)
-                                expected = _outcome(_reference, facts, clauses, secondary, order, deferred, subj_of)
-                                got = _outcome(_native, facts, clauses, secondary, order, deferred, subj_of, roles)
-                                assert got == expected, (facts, clauses, secondary, order, deferred, subj_of)
-                        except BaseException as exc:
-                            err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
-                        _write_all(out_w, struct.pack("!I", len(err)) + err)
-                finally:
-                    os.close(in_r)
-                    os.close(out_w)
-                    os._exit(0)
-            os.close(in_r)
-            os.close(out_w)
-            self.workers.append((pid, in_w, out_r))
+        gc.freeze()
+        try:
+            for _ in range(n_workers):
+                in_r, in_w = os.pipe()
+                out_r, out_w = os.pipe()
+                pid = os.fork()
+                if pid == 0:
+                    gc.disable()
+                    os.close(in_w)
+                    os.close(out_r)
+                    for _, p_in_w, p_out_r in self.workers:
+                        os.close(p_in_w)
+                        os.close(p_out_r)
+                    try:
+                        while True:
+                            hdr = _read_exact(in_r, 4)
+                            if len(hdr) < 4:
+                                break
+                            (seed,) = struct.unpack("!I", hdr)
+                            err = b""
+                            try:
+                                rng = random.Random(seed)
+                                for _ in range(500):
+                                    facts, clauses, secondary, order, deferred, subj_of, roles = _random_case(rng)
+                                    expected = _outcome(_reference, facts, clauses, secondary, order, deferred, subj_of)
+                                    got = _outcome(_native, facts, clauses, secondary, order, deferred, subj_of, roles)
+                                    assert got == expected, (facts, clauses, secondary, order, deferred, subj_of)
+                            except BaseException as exc:
+                                err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                            _write_all(out_w, struct.pack("!I", len(err)) + err)
+                    finally:
+                        os.close(in_r)
+                        os.close(out_w)
+                        os._exit(0)
+                os.close(in_r)
+                os.close(out_w)
+                self.workers.append((pid, in_w, out_r))
+        finally:
+            gc.unfreeze()
 
     def start_seeds(self, seeds: list[int]) -> None:
         """Start running `seeds` asynchronously across the worker pool so the main thread
@@ -416,17 +423,22 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
         # Pre-warm shared Python reference structures for split large operators before forking so
         # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
         for op in large_ops:
+            op_items = plain_by_op[op]
             arity = c.operators[op].arity
             roles = tuple(f"_a{k}" for k in range(arity))
+            has_ch = any(i % 5 == 0 for i, _ in op_items)
             content_mod._python_shared(c, (), op, roles, True)
-            content_mod._python_shared(c, ("ch",), op, roles, True)
-            if arity == 2:
+            if has_ch:
+                content_mod._python_shared(c, ("ch",), op, roles, True)
+            if arity == 2 and any(len(c.spaces[sid].args) == 2 and c.spaces[sid].args[0] == c.spaces[sid].args[1] for _, sid in op_items):
                 same_roles = ("_a0", "_a0")
                 content_mod._python_shared(c, (), op, same_roles, True)
-                content_mod._python_shared(c, ("ch",), op, same_roles, True)
-        # Pre-compute base spaces referenced as arguments of constructed spaces ONCE before
-        # forking so each of the 4 workers inherits their rows copy-on-write instead of all 4
-        # workers independently recomputing the same shared argument spaces.
+                if has_ch:
+                    content_mod._python_shared(c, ("ch",), op, same_roles, True)
+        # Pre-compute base spaces referenced as arguments of constructed spaces ONCE via Rust batch
+        # before forking (takes ~10ms instead of running Python reference checks serially on 1 core),
+        # so all 4 workers share their rows copy-on-write, then distribute their shadow checks
+        # across the 4 forked workers so every sampled base space is still checked against Python.
         referenced_args: set[str] = set()
         for sp in c.spaces.values():
             if sp.operator:
@@ -440,11 +452,21 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
                 pre_plain.append(item)
             else:
                 rest_plain.append(item)
-        for i, sid in pre_plain:
-            space_row(c, sid)
-            if i % 5 == 0:
-                space_row(c, sid, ("ch",))
+        saved_every = shadow.every
+        saved_batch = content_mod.BATCH_ROWS
+        shadow.every = 10**9
+        content_mod.BATCH_ROWS = True
+        try:
+            content_mod.prefetch_space_rows(c, [sid for _, sid in pre_plain])
+            ch_pre_sids = [sid for i, sid in pre_plain if i % 5 == 0]
+            if ch_pre_sids:
+                content_mod.prefetch_axiom_rows(c, {"ch": ch_pre_sids})
+        finally:
+            shadow.every = saved_every
+            content_mod.BATCH_ROWS = saved_batch
+        ch_closed = tuple(sorted(content_mod.axiom_closure(c, ("ch",))))
         plain_none = rest_plain
+        pre_chunks: list[list[tuple[int, str]]] = [pre_plain[k::n_workers] for k in range(n_workers)]
         pre_shadow = len(shadow)
         pre_comp = plain_clause_sets["compared"]
         pre_abs = plain_clause_sets["absent"]
@@ -473,11 +495,18 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
         if _prop_seed_pool is not None:
             _prop_seed_pool.finish_seeds()
 
-        def _worker(chunk):
+        def _worker(chunk, pre_chunk):
             def _run():
                 for i, sid in chunk:
                     space_row(c, sid)
                     if i % 5 == 0:
+                        space_row(c, sid, ("ch",))
+                # Also shadow-check this worker's share of pre-warmed base spaces.
+                for i, sid in pre_chunk:
+                    c._rows.pop((sid, (), True), None)
+                    space_row(c, sid)
+                    if i % 5 == 0:
+                        c._rows.pop((sid, ch_closed, True), None)
                         space_row(c, sid, ("ch",))
                 return (
                     f"{len(shadow) - pre_shadow}:"
@@ -486,7 +515,7 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
                 )
             return _run
 
-        results = _fork_run(n_workers, [_worker(chunk) for chunk in chunks])
+        results = _fork_run(n_workers, [_worker(chunk, pre_chunk) for chunk, pre_chunk in zip(chunks, pre_chunks)])
         n_shadow = pre_shadow + sum(int(r.split(":")[0]) for r in results)
         n_comp = pre_comp + sum(int(r.split(":")[1]) for r in results)
         n_abs = pre_abs + sum(int(r.split(":")[2]) for r in results)
@@ -583,18 +612,13 @@ def plain_clause_sets(monkeypatch):
             assert [n for n, here in zip(clause_lens, there) if here] \
                 == [len(cl[2]) for cl, here in zip(clauses, there) if here]
             ranks = content_mod.STATUS_RANK
+            r_get = ranks.get
+            cl_ranks = [r_get(cl[1], -1) if here else -1 for cl, here in zip(clauses, there)]
+            cl_ranks_nd = [-1 if (r < 0 or cl[0] in deferred) else r for r, cl in zip(cl_ranks, clauses)]
             for (level, phase), blocked in phase_blocked.items():
                 threshold = ranks[level]
-                if phase:
-                    expected = [
-                        not here or cl[1] not in ranks or ranks[cl[1]] < threshold
-                        for cl, here in zip(clauses, there)
-                    ]
-                else:
-                    expected = [
-                        not here or cl[1] not in ranks or ranks[cl[1]] < threshold or cl[0] in deferred
-                        for cl, here in zip(clauses, there)
-                    ]
+                src = cl_ranks if phase else cl_ranks_nd
+                expected = [r < threshold for r in src]
                 assert blocked == expected
             seen["compared"] += 1
             seen["absent"] += there.count(False)

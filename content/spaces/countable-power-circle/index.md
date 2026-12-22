@@ -7,6 +7,7 @@ construction:
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
   - {condition: nontrivial, status: lean, lean: TopologyByExample.GroupPowerCharts.torus_nontrivial}
+  - {condition: isotopy-slh, status: lean, lean: TopologyByExample.ProductIsotopySLH.countableTorus_isotopySLH}
 lean:
   type: "ℕ → Circle"
   module: TopologyByExample.Theorems.LeafBundle017
