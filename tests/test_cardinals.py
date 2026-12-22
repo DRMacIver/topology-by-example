@@ -253,3 +253,54 @@ def test_cited_theorems_are_declared_in_the_module_given():
             if not any(declaration.search(f.read_text(encoding="utf-8")) for f in files):
                 missing.append((source, theorem, modules))
     assert not missing
+
+
+def test_order_is_the_closure_of_what_was_added():
+    """Each comparison an order holds has the proof that joining its parts one by one gives, also
+    where it is added after others were read, with the same proof object, or closes a cycle."""
+    import random
+
+    from topology_by_example.cardinals import Order, Trail
+
+    def joined(*trails):
+        return Trail(*(tuple(dict.fromkeys(x for t in trails for x in getattr(t, part)))
+                       for part in ("facts", "results", "axioms")))
+
+    class Plain:
+        def __init__(self, order):
+            self.paths = dict(order.paths)
+
+        def add(self, a, b, proof, strict):
+            paths = self.paths
+            if (a, b) in paths and (paths[a, b][0] or not strict):
+                return
+            if (b, a) in paths and (strict or paths[b, a][0]):
+                raise ValueError
+            for x, px in [(x, p) for (x, y), p in paths.items() if y == a]:
+                for y, py in [(y, p) for (x_, y), p in paths.items() if x_ == b]:
+                    is_strict = strict or px[0] or py[0]
+                    if (x, y) not in paths or (is_strict and not paths[x, y][0]):
+                        paths[x, y] = is_strict, joined(px[1], proof, py[1])
+
+    rng = random.Random(20261222)
+    refused = 0
+    for _ in range(150):
+        order = Order()
+        plain = Plain(order)
+        names = rng.sample(sorted({a for a, _ in order.paths}), 7)
+        proofs = [Trail()] + [Trail(tuple(rng.sample("pqrstu", rng.randint(0, 3))), tuple(rng.sample("RST", rng.randint(0, 3))),
+                                    tuple(rng.sample("AB", rng.randint(0, 2)))) for _ in range(5)]
+        for _ in range(rng.randint(1, 25)):
+            (a, b), proof, strict = rng.sample(names, 2), rng.choice(proofs), rng.random() < 0.3
+            errors = []
+            for which in (order, plain):
+                try:
+                    which.add(a, b, proof, strict)
+                except ValueError:
+                    errors.append(which)
+            assert errors in ([], [order, plain])
+            refused += bool(errors)
+            if rng.random() < 0.5:
+                assert order.paths == plain.paths
+        assert order.paths == plain.paths
+    assert refused > 50

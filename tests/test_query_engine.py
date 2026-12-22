@@ -1701,6 +1701,91 @@ def test_catalogue_statement_shapes() -> None:
     assert query_kb._extract_profiles(shapes, set(), lits, {}, {}) == []
 
 
+def _shapes_agree(monkeypatch, meta) -> list:
+    """The kernels and the references find the same bodies and shapes (returned) of the statements."""
+    from topology_by_example import query_kb
+
+    shapes = {}
+    for reference in ("", "1"):
+        monkeypatch.setenv("TBX_KB_REFERENCE", reference)
+        monkeypatch.setenv("TBX_SITE_CACHE", "0")
+        monkeypatch.setattr(query_kb, "_READ", {})
+        shapes[reference] = query_kb._catalogue_bodies(meta), query_kb._catalogue_shapes(meta)
+    assert shapes[""] == shapes["1"]
+    return shapes[""][1]
+
+
+def test_native_catalogue_shapes_are_the_references(tmp_path, monkeypatch) -> None:
+    """Statements put together at random from the parts of the three shapes."""
+    import random
+    from collections import Counter
+
+    from topology_by_example import query_kb
+
+    pytest.importorskip("topology_by_example._query")
+    monkeypatch.setattr(query_kb, "REPO_ROOT", tmp_path)
+    rng = random.Random(20261222)
+
+    def pick(*choices):
+        return rng.choice(choices)
+
+    def sloppy(text):  # now and then a character is lost, doubled or changed
+        if text and rng.random() < 0.15:
+            i = rng.randrange(len(text))
+            text = text[:i] + pick("", text[i] * 2, *" ()[]:,X0¬∧→∨_{}.") + text[i + 1:]
+        return text.replace(" ", pick(" ", " ", "  ", "\n  ", "\t"))
+
+    def atom(v):
+        return pick("", "", "¬ ", "¬", "(¬ ") + pick("(", "", "") + pick("T2Space", "Foo", f"My{v}Prop", "α₁.Bar") + pick(
+            f" {v}", f" ({v} × {v})", f" {v}'", f" {v}{v} {v}", f" {v}_1", "") + pick(")", "", "")
+
+    def statement():
+        v = pick("X", "X", "Y", "α", "X₁", "Z_0", "X'")
+        w = pick(v, v, v, v, v, "X", "Y")
+        kind = pick("", " 0", "0", ".{0}", ".{1}", " ", "")
+        if (r := rng.random()) < 0.35:
+            return f"∃{pick(' ', '')}({v} : Type{kind}) (_ : TopologicalSpace {w}), " + pick(" ∧ ", "∧", " ∨ ", " ∧ ").join(
+                atom(v) for _ in range(rng.randint(1, 3)))
+        if r < 0.7:
+            left, right = pick("[]", "[]", "()", "[)")
+            return (f"∀ ({v} : Type{kind}) {left}{pick('', '', '_ : ', '_')}TopologicalSpace {w}{right}"
+                    + "".join(pick(" ", "") + pick(f"[T2Space {v}]", f"[Foo {v}]", "[]", "[Foo (X]")
+                              for _ in range(pick(0, 0, 1, 2)))
+                    + ", " + pick(" → ", "→").join(atom(v) + pick("", "", f" ∧ {atom(v)}") for _ in range(rng.randint(1, 3)))
+                    + pick("", f" ∨ {atom(v)}", " ∀ x, P x"))
+        return pick("", "¬ ", "¬¬ ", "¬ (", "(", "let n := 3; ") + pick("CompactSpace", "") + pick(" SomeSpace", " (Prod A B)", "")
+
+    (tmp_path / "A.lean").write_text("", encoding="utf-8")
+    meta, lines = {}, []
+    for i in range(6000):
+        meta[f"Q-{rng.randrange(10**6)}"] = {"lean_file": "B.lean", "lean_line": len(lines) + pick(1, 1, 1, 1, 1, 0, 2, 3)}
+        lines += (f"def P{i} : Prop :=" + pick(" ", "\n") + sloppy(statement())).split("\n") + pick([], [""], ["/-- doc -/"])
+    meta |= {"no-file": {}, "missing": {"lean_file": "C.lean", "lean_line": 1}, "empty": {"lean_file": "A.lean"},
+             "end": {"lean_file": "B.lean", "lean_line": len(lines) + 1},
+             "past": {"lean_file": "B.lean", "lean_line": len(lines) + 100}, "first": {"lean_file": "B.lean"}}
+    (tmp_path / "B.lean").write_text("\n".join(lines), encoding="utf-8")
+    kinds = Counter(s[2] for s in _shapes_agree(monkeypatch, meta))
+    assert min(kinds[k] for k in ("exists", "forall", "cell")) > 100
+    # a file that is no text is an error, not a file without statements
+    (tmp_path / "C.lean").write_bytes(b"def P : Prop := Foo \xff")
+    for reference in ("", "1"):
+        monkeypatch.setenv("TBX_KB_REFERENCE", reference)
+        monkeypatch.setattr(query_kb, "_READ", {})
+        with pytest.raises(ValueError):
+            query_kb._catalogue_bodies(meta)
+        with pytest.raises(ValueError):
+            query_kb._catalogue_shapes(meta)
+
+
+@pytest.mark.integration
+def test_native_real_catalogue_shapes_are_the_references(monkeypatch) -> None:
+    from topology_by_example import query_kb
+    from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH
+
+    pytest.importorskip("topology_by_example._query")
+    assert len(_shapes_agree(monkeypatch, query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH))) > 5_000
+
+
 def test_json_kernel_writes_what_json_writes() -> None:
     """``_query.json_dumps`` gives the text of ``json.dumps``, or declines."""
     from topology_by_example import _query

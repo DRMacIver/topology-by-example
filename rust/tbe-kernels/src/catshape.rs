@@ -221,10 +221,9 @@ pub fn parse_catalogue_shape(b: &str) -> Option<CatShape> {
 /// Extract whitespace-compacted body of a Lean `def` starting at 1-based `lean_line`,
 /// matching `query_kb._catalogue_bodies`.
 fn extract_body_from_lines(lines: &[&str], lean_line: usize, joined: &mut String, compacted: &mut String) -> bool {
-    let ln = lean_line.saturating_sub(1);
-    let end = lines.len().min(ln + 25);
     joined.clear();
-    for (k, &line) in lines[ln..end].iter().enumerate() {
+    // (none for a line past the end of the file, as Python's slices)
+    for (k, &line) in lines.iter().skip(lean_line.saturating_sub(1)).take(25).enumerate() {
         if k > 0
             && (line.starts_with("def ")
                 || line.starts_with("theorem ")
@@ -254,41 +253,59 @@ fn extract_body_from_lines(lines: &[&str], lean_line: usize, joined: &mut String
     true
 }
 
+/// `each` of every problem whose statement is found, with the statement's body (compacted): the
+/// files are read in parallel, and one that does not exist has no statements. The error is that
+/// of the first file that cannot be read.
+fn map_bodies<T: Send>(
+    repo_root: &Path,
+    file_jobs: &[(String, Vec<(String, usize)>)],
+    each: impl Fn(&str) -> Option<T> + Sync,
+) -> Result<Vec<(String, T)>, String> {
+    let chunks = par::map_indexed(file_jobs, 0, 2, |(rel, items)| {
+        let path = repo_root.join(rel);
+        let text = match std::fs::read_to_string(&path) {
+            Ok(text) => text,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+            Err(e) => return Err(format!("{}: {e}", path.display())),
+        };
+        let lines: Vec<&str> = text.lines().collect();
+        let mut out = Vec::with_capacity(items.len());
+        let mut joined = String::with_capacity(512);
+        let mut compacted = String::with_capacity(512);
+        for (qid, lean_line) in items {
+            if extract_body_from_lines(&lines, *lean_line, &mut joined, &mut compacted) {
+                if let Some(found) = each(&compacted) {
+                    out.push((qid.clone(), found));
+                }
+            }
+        }
+        Ok(out)
+    });
+    let mut flat = Vec::new();
+    for c in chunks {
+        flat.extend(c?);
+    }
+    Ok(flat)
+}
+
+/// `query_kb._catalogue_bodies`: the bodies of the statements, file by file.
+pub fn extract_catalogue_bodies_par(
+    repo_root: &Path,
+    file_jobs: &[(String, Vec<(String, usize)>)],
+) -> Result<Vec<(String, String)>, String> {
+    map_bodies(repo_root, file_jobs, |body| Some(body.to_owned()))
+}
+
 /// Parallel extractor for `query_kb._catalogue_shapes`: reads Lean statement files in parallel,
 /// extracts bodies and parses shapes directly without round-tripping body strings through Python,
 /// and returns `(qid, CatShape)` sorted by `qid`.
 pub fn extract_catalogue_shapes_par(
     repo_root: &Path,
     file_jobs: &[(String, Vec<(String, usize)>)],
-) -> Vec<(String, CatShape)> {
-    let chunks = par::map_indexed(file_jobs, 0, 2, |(rel, items)| {
-        let path = repo_root.join(rel);
-        let Ok(text) = std::fs::read_to_string(&path) else {
-            return Vec::new();
-        };
-        let lines: Vec<&str> = text.lines().collect();
-        if lines.is_empty() {
-            return Vec::new();
-        }
-        let mut out = Vec::with_capacity(items.len());
-        let mut joined = String::with_capacity(512);
-        let mut compacted = String::with_capacity(512);
-        for (qid, lean_line) in items {
-            if extract_body_from_lines(&lines, *lean_line, &mut joined, &mut compacted) {
-                if let Some(shape) = parse_catalogue_shape(&compacted) {
-                    out.push((qid.clone(), shape));
-                }
-            }
-        }
-        out
-    });
-    let total: usize = chunks.iter().map(Vec::len).sum();
-    let mut flat = Vec::with_capacity(total);
-    for c in chunks {
-        flat.extend(c);
-    }
+) -> Result<Vec<(String, CatShape)>, String> {
+    let mut flat = map_bodies(repo_root, file_jobs, parse_catalogue_shape)?;
     flat.sort_unstable_by(|a, b| a.0.cmp(&b.0));
-    flat
+    Ok(flat)
 }
 
 #[cfg(test)]

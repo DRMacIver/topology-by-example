@@ -457,7 +457,9 @@ _SLOTS: tuple[Any, ...] = (
 )
 
 
-def _render_conditions_for(site: Site, sid: str, tid: str, t_conds: Any, root: str) -> str:
+def _render_conditions_for(site: Site, sid: str, t_conds: Any, root: str) -> str:
+    """The side conditions ``t_conds`` of a step about a space, as items: an item is the same
+    wherever what it is made from is, so each is made once."""
     sd = site.__dict__
     held = sd.get("_view_conditions")
     if held is None:
@@ -509,14 +511,13 @@ def _conditions_html_thm(site: Site, sid: str, tid: str, root: str) -> str:
     if not t_conds:
         thm_cache[thm_key] = ""
         return ""
-    res = _render_conditions_for(site, sid, tid, t_conds, root)
+    res = _render_conditions_for(site, sid, t_conds, root)
     thm_cache[thm_key] = res
     return res
 
 
 def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
-    """The side conditions of the last step of a derived value, as items (:func:`_conditions`):
-    an item is the same wherever what it is made from is, so each is made once."""
+    """The side conditions of the last step of a derived value, as items (:func:`_conditions`)."""
     cell = site.cell[(sid, pid)]
     d = cell.derivation
     if d is None or d.asserted:
@@ -552,41 +553,8 @@ def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
         hit = thm_cache.get(thm_key)
         if hit is not None:
             return hit
-    held = sd.get("_view_conditions")
-    if held is None:
-        held = sd["_view_conditions"] = {}
-    how_cache = sd.get("_view_cond_how")
-    if how_cache is None:
-        how_cache = sd["_view_cond_how"] = {}
-    sp = full.spaces[sid]
-    drafts = bool(site.drafts)
-    out = []
-    seen_sc: set[tuple[str, str]] | None = set() if len(t_conds) > 1 else None
-    for role, cid in t_conds:
-        subj = sid if role in (None, "result") else sp.args[int(role[3:]) - 1]
-        if seen_sc is not None:
-            pair = (subj, cid)
-            if pair in seen_sc:
-                continue
-            seen_sc.add(pair)
-        info = how_cache.get((subj, cid))
-        if info is None:
-            how = ("proved directly" if cid in full.spaces[subj].conditions
-                   else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
-            status = site.condition_status(subj, cid) if drafts else "lean"
-            info = how_cache[(subj, cid)] = (how, status)
-        else:
-            how, status = info
-        key = ("condition", None if subj == sid else subj, cid, root, how, status != "lean")
-        item = held.get(key)
-        if item is None:
-            who = "this space" if subj == sid else site.arg_subject_link(subj, root)
-            item = held[key] = (f'        <li>{site.condition_html(subj, cid, who)} '
-                                f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
-        out.append(item)
-    res = out[0] if len(out) == 1 else "".join(out)
-    if thm_cache is not None:
-        thm_cache[thm_key] = res
+    res = _render_conditions_for(site, sid, t_conds, root)
+    thm_cache[thm_key] = res
     return res
 
 

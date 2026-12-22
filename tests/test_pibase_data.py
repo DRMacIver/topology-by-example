@@ -1,5 +1,6 @@
 """Data-integrity tests for the real pi-Base snapshot and the Steen & Seebach crosswalk."""
 
+import os
 import subprocess
 import sys
 
@@ -39,7 +40,7 @@ def _bg_importer_check(pb, request):
         and item.originalname == "test_snapshot_matches_importer"
         for item in request.session.items
     )
-    if not want_importer or not (CLONE / ".git").exists():
+    if not want_importer or not (CLONE / ".git").exists() or os.environ.get("PYTEST_XDIST_WORKER"):
         yield None
         return
     head = subprocess.run(

@@ -309,6 +309,8 @@ def candidate_projector(theory):
     return proj
 
 
+#: what the native search found: (projector, patterns) by the projector's id, the coordinates and
+#: ambient variables, the limit and the budget (with another budget it may leave it to the solver)
 _ENUM_CAND_CACHE: dict[tuple, tuple[object, tuple[str, ...]]] = {}
 
 
@@ -332,7 +334,7 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
 
     if projector is not None and type(candidate_limit) is int and 0 <= candidate_limit < 2**62:
         amb = [var[p] for p in ambient]
-        ckey = (id(projector), tuple(coords), tuple(amb), candidate_limit)
+        ckey = (id(projector), tuple(coords), tuple(amb), candidate_limit, _PROJECTION_BUDGET)
         hit = _ENUM_CAND_CACHE.get(ckey)
         if hit is not None and hit[0] is projector:
             return list(hit[1])
@@ -399,7 +401,7 @@ def enumerate_candidates_batch(
             if all(p in var for p in s.properties) and all(p in var for p in s.ambient):
                 coords = [var[p] for p in s.properties]
                 amb = [var[p] for p in s.ambient]
-                ckey = (id(projector), tuple(coords), tuple(amb), candidate_limit)
+                ckey = (id(projector), tuple(coords), tuple(amb), candidate_limit, _PROJECTION_BUDGET)
                 hit = _ENUM_CAND_CACHE.get(ckey)
                 if hit is not None and hit[0] is projector:
                     out[s.id] = list(hit[1])
@@ -886,18 +888,10 @@ def prefetch_recipes(c, recipes) -> dict:
     checked = {}
     ax_info: dict[tuple[str, ...], tuple[frozenset[str], set[str]] | None] = {}
     c_axioms = c.axioms
-    val_cache_key = ("validated-recipes", len(c.spaces), len(c.operators), len(c.axioms), len(c.theorems))
-    val_cache = c._combine_cache.get(val_cache_key)
-    if val_cache is None:
-        val_cache = c._combine_cache[val_cache_key] = {}
     for recipe, axioms in recipes:
         ax = axioms if type(axioms) is tuple else tuple(axioms)
         key = (recipe, ax)
         if key in checked:
-            continue
-        cached_expr = val_cache.get(key)
-        if cached_expr is not None:
-            checked[key] = cached_expr
             continue
         info = ax_info.get(ax)
         if info is None and ax not in ax_info:
@@ -925,7 +919,6 @@ def prefetch_recipes(c, recipes) -> dict:
             expression = parse_expr(recipe)
             validate_recipe(c, expression, ax, _done=done_spaces, _axioms=closed_ax)
             checked[key] = expression
-            val_cache[key] = expression
         except (ValueError, KeyError):
             pass  # (recipe_pattern says what is wrong with it)
     prefetch_rows(c, [(expression, key[1]) for key, expression in checked.items()])

@@ -1494,7 +1494,7 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     if ident_cache is None:
         ident_cache = dict(_FAST_STATIC_TOK_HTML)
         if len(cache_map) >= 32:
-            del cache_map[next(iter(cache_map))]
+            cache_map.pop(next(iter(cache_map)), None)
         cache_map[scope_key] = ident_cache
     ident_cache_get = ident_cache.get
 

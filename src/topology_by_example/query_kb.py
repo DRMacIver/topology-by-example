@@ -545,10 +545,19 @@ def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
 
 def _shapes_key(catalogue_digest: bytes, names: list[str]) -> str:
     """A digest of everything the shapes of the catalogue's statements are made from: the
-    catalogue's bytes (by their digest), each Lean file named and its bytes, and this module."""
+    catalogue's bytes (by their digest), each Lean file named and its bytes, this module, and the
+    extension that takes the statements apart (its time and size)."""
     global _OWN_SOURCE_DIGEST
     if _OWN_SOURCE_DIGEST is None:
-        _OWN_SOURCE_DIGEST = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20).digest()
+        own = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20)
+        try:
+            from . import _query
+
+            st = Path(_query.__file__).stat()
+            own.update(f"\0{st.st_mtime_ns}\0{st.st_size}".encode())
+        except (ImportError, OSError):
+            pass
+        _OWN_SOURCE_DIGEST = own.digest()
     h = hashlib.blake2b(digest_size=20)
     h.update(_OWN_SOURCE_DIGEST)
     h.update(catalogue_digest)

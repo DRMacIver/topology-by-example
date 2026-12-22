@@ -13,13 +13,16 @@ monographs/wip/<id>/):
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import importlib.util
+import os
 import re
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
+from forked import run_pool, run_test_beside
 from topology_by_example import REPO_ROOT
 from topology_by_example.monograph_bib import bib_keys as bib_keys_of, cited_keys
 from topology_by_example.yaml_load import safe_load_yaml
@@ -78,8 +81,93 @@ def test_monograph_manifests_valid():
         dt.date.fromisoformat(date_str)
 
 
-def _run_check_monograph_versions(tmp_path: Path) -> None:
-    import os
+@pytest.mark.integration
+def test_monograph_generated_files_up_to_date(real_content):
+
+    def shared():
+        """The generators' ``load_content()``: they only read the content, so the session's
+        one load of the real content serves them all (and what they derive stays on it)."""
+        return real_content
+
+    def _check_one(mdir: Path) -> None:
+        gen_path = mdir / "generate.py"
+        gen = _load_generator(gen_path)
+        if hasattr(gen, "load_content"):
+            gen.load_content = shared
+        expected = gen.build_all()
+        gen_dir = mdir / "generated"
+        for name, content in expected.items():
+            path = gen_dir / name
+            assert path.is_file(), f"Missing generated monograph file: {path}"
+            assert path.read_text(encoding="utf-8") == content, (
+                f"Stale monograph generated file {path.relative_to(REPO_ROOT)}; "
+                f"run `uv run python {gen_path.relative_to(REPO_ROOT)}`"
+            )
+
+    mdirs = [mdir for _meta, mdir in _discover_monographs() if (mdir / "generate.py").is_file()]
+    n_workers = min(4, len(mdirs), os.process_cpu_count() or 1)
+    if n_workers <= 1 or not hasattr(os, "fork") or os.environ.get("PYTEST_XDIST_WORKER"):
+        for mdir in mdirs:
+            _check_one(mdir)
+        return
+    # Warm derived ZFC rows once before fork so children share them copy-on-write.
+    from topology_by_example.content import prefetch_space_rows
+    prefetch_space_rows(real_content, real_content.spaces)
+    results = run_pool([functools.partial(_check_one, mdir) for mdir in mdirs], n_workers)
+    errors = [error for error, _ in results if error]
+    assert not errors, "\n".join(errors)
+
+
+def test_monograph_sources_are_pure_ascii():
+    bad = []
+    for path in sorted(MONOGRAPHS_DIR.rglob("*")):
+        if path.suffix not in {".tex", ".bib"}:
+            continue
+        data = path.read_bytes()
+        if not data.isascii():
+            bad.append(f"{path.relative_to(REPO_ROOT)}: {sum(b >= 128 for b in data)} non-ASCII byte(s)")
+    assert not bad, "\n".join(bad)
+
+
+def test_monograph_labels_and_citations_complete():
+    for meta, mdir in _discover_monographs():
+        chapters_dir = mdir / "chapters"
+        gen_dir = mdir / "generated"
+        all_text = "\n".join(p.read_text(encoding="utf-8") for p in sorted(chapters_dir.glob("*.tex")))
+
+        app_spaces = gen_dir / "appendix_spaces.tex"
+        if app_spaces.is_file():
+            expected_spaces = set(re.findall(r"\\hyperref\[sp:([^\]]+)\]", app_spaces.read_text(encoding="utf-8")))
+            found_spaces = Counter(re.findall(r"\\spacelabel\{([^}]+)\}", all_text))
+            missing_spaces = sorted(expected_spaces - set(found_spaces))
+            dup_spaces = sorted(k for k, v in found_spaces.items() if v > 1)
+            assert not missing_spaces, f"{meta['id']}: missing \\spacelabel for spaces: {missing_spaces}"
+            assert not dup_spaces, f"{meta['id']}: duplicate \\spacelabel definitions: {dup_spaces}"
+
+        app_theorems = gen_dir / "appendix_theorems.tex"
+        if app_theorems.is_file():
+            expected_thms = set(re.findall(r"\\ref\{thm:([^}]+)\}", app_theorems.read_text(encoding="utf-8")))
+            found_thms = Counter(re.findall(r"\\thmlabel\{([^}]+)\}", all_text))
+            missing_thms = sorted(expected_thms - set(found_thms))
+            dup_thms = sorted(k for k, v in found_thms.items() if v > 1)
+            assert not missing_thms, f"{meta['id']}: missing \\thmlabel for theorems: {missing_thms}"
+            assert not dup_thms, f"{meta['id']}: duplicate \\thmlabel definitions: {dup_thms}"
+
+        bib_parts = []
+        for bp in (gen_dir / "references.bib", mdir / "extra_refs.bib"):
+            if bp.is_file():
+                bib_parts.append(bp.read_text(encoding="utf-8"))
+        bib_keys = bib_keys_of("\n".join(bib_parts))
+        cited = cited_keys([all_text])
+        missing_cites = sorted(cited - bib_keys)
+        # the generated bibliography holds exactly the cited entries of data/sources/index.yaml
+        gen_bib_keys = bib_keys_of((gen_dir / "references.bib").read_text(encoding="utf-8"))
+        assert gen_bib_keys <= cited, f"{meta['id']}: uncited entries in references.bib: {sorted(gen_bib_keys - cited)}"
+        assert not missing_cites, f"{meta['id']}: undefined citation key(s): {missing_cites}"
+
+
+def test_check_monograph_versions(tmp_path):
+    """Any change to an existing monograph requires a strictly greater SemVer version."""
     import subprocess
 
     build_mod = _load_generator(MONOGRAPHS_DIR / "build.py")
@@ -143,191 +231,5 @@ def _run_check_monograph_versions(tmp_path: Path) -> None:
     assert build_mod.check_monograph_versions(base, root=tmp_path) == []
 
 
-@pytest.fixture(scope="module")
-def _monograph_bg_versions(request, tmp_path_factory):
-    """Run ``test_check_monograph_versions`` (18 git subprocesses in a temp dir) in a forked child
-    overlapping with ``test_monograph_generated_files_up_to_date`` during full-module serial runs."""
-    import os
-
-    names = {item.originalname for item in request.session.items}
-    if (
-        "test_check_monograph_versions" not in names
-        or "test_monograph_generated_files_up_to_date" not in names
-        or not hasattr(os, "fork")
-        or os.environ.get("PYTEST_XDIST_WORKER")
-        or (os.process_cpu_count() or 1) < 2
-    ):
-        yield None
-        return
-
-    tmp_dir = tmp_path_factory.mktemp("monograph_versions")
-    r_fd, w_fd = os.pipe()
-    pid = os.fork()
-    if pid == 0:
-        import gc
-        gc.disable()
-        os.close(r_fd)
-        err = ""
-        try:
-            _run_check_monograph_versions(tmp_dir)
-        except BaseException as exc:
-            err = f"{type(exc).__name__}: {exc}"
-        try:
-            if err:
-                os.write(w_fd, err.encode("utf-8", errors="replace"))
-        finally:
-            os.close(w_fd)
-            os._exit(1 if err else 0)
-    os.close(w_fd)
-    done: list[tuple[bool, str]] = []
-
-    def _collect() -> None:
-        if not done:
-            parts = []
-            while data := os.read(r_fd, 65536):
-                parts.append(data)
-            os.close(r_fd)
-            _, status = os.waitpid(pid, 0)
-            msg = b"".join(parts).decode("utf-8", errors="replace")
-            done.append((status == 0, msg or f"worker exited with status {status}"))
-        ok, msg = done[0]
-        if not ok:
-            raise AssertionError(msg)
-
-    try:
-        yield _collect
-    finally:
-        if not done:
-            try:
-                while os.read(r_fd, 65536):
-                    pass
-            finally:
-                os.close(r_fd)
-                os.waitpid(pid, 0)
-
-
-@pytest.mark.integration
-def test_monograph_generated_files_up_to_date(real_content, _monograph_bg_versions):
-    import os
-
-    def shared():
-        """The generators' ``load_content()``: they only read the content, so the session's
-        one load of the real content serves them all (and what they derive stays on it)."""
-        return real_content
-
-    def _check_one(mdir: Path) -> None:
-        gen_path = mdir / "generate.py"
-        gen = _load_generator(gen_path)
-        if hasattr(gen, "load_content"):
-            gen.load_content = shared
-        expected = gen.build_all()
-        gen_dir = mdir / "generated"
-        for name, content in expected.items():
-            path = gen_dir / name
-            assert path.is_file(), f"Missing generated monograph file: {path}"
-            assert path.read_text(encoding="utf-8") == content, (
-                f"Stale monograph generated file {path.relative_to(REPO_ROOT)}; "
-                f"run `uv run python {gen_path.relative_to(REPO_ROOT)}`"
-            )
-
-    mdirs = [mdir for _meta, mdir in _discover_monographs() if (mdir / "generate.py").is_file()]
-    n_workers = min(4, len(mdirs), os.process_cpu_count() or 1)
-    if n_workers <= 1 or not hasattr(os, "fork") or os.environ.get("PYTEST_XDIST_WORKER"):
-        for mdir in mdirs:
-            _check_one(mdir)
-        return
-    # Warm derived ZFC rows once before fork so children share them copy-on-write.
-    from topology_by_example.content import prefetch_space_rows
-    prefetch_space_rows(real_content, real_content.spaces)
-    # Put the heaviest monographs on distinct workers.
-    chunks = [mdirs[i::n_workers] for i in range(n_workers)]
-    children: list[tuple[int, int]] = []
-    for chunk in chunks:
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            import gc
-            gc.disable()
-            os.close(r_fd)
-            err = ""
-            try:
-                for mdir in chunk:
-                    _check_one(mdir)
-            except BaseException as exc:
-                err = f"{type(exc).__name__}: {exc}"
-            try:
-                if err:
-                    os.write(w_fd, err.encode("utf-8", errors="replace"))
-            finally:
-                os.close(w_fd)
-                os._exit(1 if err else 0)
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    errors: list[str] = []
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        if status != 0:
-            msg = b"".join(parts).decode("utf-8", errors="replace")
-            errors.append(msg or f"worker exited with status {status}")
-    if errors:
-        raise AssertionError("; ".join(errors))
-
-
-def test_monograph_sources_are_pure_ascii():
-    bad = []
-    for path in sorted(MONOGRAPHS_DIR.rglob("*")):
-        if path.suffix not in {".tex", ".bib"}:
-            continue
-        data = path.read_bytes()
-        if not data.isascii():
-            bad.append(f"{path.relative_to(REPO_ROOT)}: {sum(b >= 128 for b in data)} non-ASCII byte(s)")
-    assert not bad, "\n".join(bad)
-
-
-def test_monograph_labels_and_citations_complete():
-    for meta, mdir in _discover_monographs():
-        chapters_dir = mdir / "chapters"
-        gen_dir = mdir / "generated"
-        all_text = "\n".join(p.read_text(encoding="utf-8") for p in sorted(chapters_dir.glob("*.tex")))
-
-        app_spaces = gen_dir / "appendix_spaces.tex"
-        if app_spaces.is_file():
-            expected_spaces = set(re.findall(r"\\hyperref\[sp:([^\]]+)\]", app_spaces.read_text(encoding="utf-8")))
-            found_spaces = Counter(re.findall(r"\\spacelabel\{([^}]+)\}", all_text))
-            missing_spaces = sorted(expected_spaces - set(found_spaces))
-            dup_spaces = sorted(k for k, v in found_spaces.items() if v > 1)
-            assert not missing_spaces, f"{meta['id']}: missing \\spacelabel for spaces: {missing_spaces}"
-            assert not dup_spaces, f"{meta['id']}: duplicate \\spacelabel definitions: {dup_spaces}"
-
-        app_theorems = gen_dir / "appendix_theorems.tex"
-        if app_theorems.is_file():
-            expected_thms = set(re.findall(r"\\ref\{thm:([^}]+)\}", app_theorems.read_text(encoding="utf-8")))
-            found_thms = Counter(re.findall(r"\\thmlabel\{([^}]+)\}", all_text))
-            missing_thms = sorted(expected_thms - set(found_thms))
-            dup_thms = sorted(k for k, v in found_thms.items() if v > 1)
-            assert not missing_thms, f"{meta['id']}: missing \\thmlabel for theorems: {missing_thms}"
-            assert not dup_thms, f"{meta['id']}: duplicate \\thmlabel definitions: {dup_thms}"
-
-        bib_parts = []
-        for bp in (gen_dir / "references.bib", mdir / "extra_refs.bib"):
-            if bp.is_file():
-                bib_parts.append(bp.read_text(encoding="utf-8"))
-        bib_keys = bib_keys_of("\n".join(bib_parts))
-        cited = cited_keys([all_text])
-        missing_cites = sorted(cited - bib_keys)
-        # the generated bibliography holds exactly the cited entries of data/sources/index.yaml
-        gen_bib_keys = bib_keys_of((gen_dir / "references.bib").read_text(encoding="utf-8"))
-        assert gen_bib_keys <= cited, f"{meta['id']}: uncited entries in references.bib: {sorted(gen_bib_keys - cited)}"
-        assert not missing_cites, f"{meta['id']}: undefined citation key(s): {missing_cites}"
-
-
-def test_check_monograph_versions(tmp_path, _monograph_bg_versions):
-    """Any change to an existing monograph requires a strictly greater SemVer version."""
-    if _monograph_bg_versions is not None:
-        _monograph_bg_versions()
-        return
-    _run_check_monograph_versions(tmp_path)
+# (it runs git many times)
+run_test_beside(globals(), "test_check_monograph_versions")

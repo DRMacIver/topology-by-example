@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from forked import run_test_beside
 from topology_by_example.journal import (
     JournalError,
     check_journal_releases,
@@ -281,100 +282,5 @@ def test_journal_auto_links_open_problem_mentions(tmp_path):
     assert "TBE-OP-9999." in out
 
 
-def _install_bg_journal_release_check() -> None:
-    """Overlap the multi-subprocess git test with the site-build and repo-manifest tests."""
-    import functools as _ft
-    import gc as _gc
-    import json as _json
-    import os as _os
-    import traceback as _tb
-
-    g = globals()
-    orig_fn = g["test_check_journal_releases_immutability_and_versioning"]
-    state: dict[str, object] = {"proc": None, "result": None}
-
-    def _collect() -> tuple[bool, str] | None:
-        if state["result"] is not None:
-            return state["result"]
-        proc = state["proc"]
-        if proc is None:
-            return None
-        pid, r_fd = proc
-        parts = []
-        while data := _os.read(r_fd, 65536):
-            parts.append(data)
-        _os.close(r_fd)
-        _, status = _os.waitpid(pid, 0)
-        raw = b"".join(parts).decode("utf-8", errors="replace")
-        try:
-            parsed = _json.loads(raw)
-            res = (bool(parsed[0]), str(parsed[1]))
-        except Exception:
-            res = (False, raw or f"worker exited with status {status}")
-        state["proc"] = None
-        state["result"] = res
-        return res
-
-    @_ft.wraps(orig_fn)
-    def _wrapped(tmp_path: Path):
-        res = _collect()
-        if res is not None:
-            ok, err = res
-            if not ok:
-                raise AssertionError(err)
-            return None
-        return orig_fn(tmp_path)
-
-    g["test_check_journal_releases_immutability_and_versioning"] = _wrapped
-
-    @pytest.fixture(scope="module", autouse=True)
-    def _bg_journal_release_check(request, tmp_path_factory):
-        selected = [
-            item.originalname
-            for item in request.session.items
-            if item.fspath.basename == "test_journal.py"
-        ]
-        if (
-            "test_check_journal_releases_immutability_and_versioning" not in selected
-            or len(selected) < 3
-            or (_os.process_cpu_count() or 1) < 2
-            or not hasattr(_os, "fork")
-            or _os.environ.get("PYTEST_XDIST_WORKER")
-        ):
-            state["proc"] = None
-            state["result"] = None
-            yield
-            return
-        tdir = tmp_path_factory.mktemp("journal_git_bg")
-        _gc.freeze()
-        r_fd, w_fd = _os.pipe()
-        pid = _os.fork()
-        if pid == 0:
-            _gc.disable()
-            _os.close(r_fd)
-            try:
-                orig_fn(tdir)
-                payload = _json.dumps([True, ""]).encode("utf-8")
-            except BaseException:
-                payload = _json.dumps([False, _tb.format_exc()]).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = _os.write(w_fd, view)
-                view = view[n:]
-            _os.close(w_fd)
-            _os._exit(0)
-        _os.close(w_fd)
-        state["proc"] = (pid, r_fd)
-        state["result"] = None
-        try:
-            yield
-        finally:
-            if state["proc"] is not None:
-                _collect()
-            state["proc"] = None
-            state["result"] = None
-
-    g["_bg_journal_release_check"] = _bg_journal_release_check
-
-
-_install_bg_journal_release_check()
+# (it runs git many times)
+run_test_beside(globals(), "test_check_journal_releases_immutability_and_versioning")

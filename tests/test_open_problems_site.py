@@ -3,15 +3,18 @@ and Left-to-Solve-style site pages (index, domain listings, per-problem pages, l
 
 from __future__ import annotations
 
+import dataclasses
 import importlib.util
 import hashlib
 import json
+import random
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
+from topology_by_example import open_problems
 from topology_by_example.open_problems import (
     DEFAULT_CATALOGUE_PATH,
     DEFAULT_SOLUTIONS_PATH,
@@ -223,6 +226,80 @@ points: 180
         encoding="utf-8",
     )
     return cat_path, sol_dir
+
+
+def _built(build, *args):
+    """What a builder of the catalogue makes: every field and index, with the types, or its error."""
+    try:
+        cat = build(*args)
+    except ValueError as exc:
+        return str(exc)
+    assert all(a is b is c for a, b, c in zip(cat.problems, cat.by_id.values(), cat.by_slug.values(), strict=True))
+    assert all(e in cat.problems for lst in cat.by_domain.values() for e in lst[:1])
+    entries = [[(f.name, type(v := getattr(e, f.name)).__name__, v) for f in dataclasses.fields(e)] for e in cat.problems]
+    return entries, [(f.name, getattr(cat, f.name)) for f in dataclasses.fields(cat)
+                     if f.name not in ("problems", "by_id", "by_slug", "by_domain", "follow_ups_by_id")], [
+        [(k, [e.id for e in (v if isinstance(v, tuple) else (v,))]) for k, v in getattr(cat, name).items()]
+        for name in ("by_id", "by_slug", "by_domain", "follow_ups_by_id")]
+
+
+def _builders_agree(monkeypatch, content: bytes, solutions):
+    """The kernel, the loop it replaces and the reference make the same catalogue (returned)."""
+    fast = open_problems._PARSE_CATALOGUE_JSON_BYTES(content)
+    native = _built(open_problems._build_catalogue_fast, fast, solutions, [], {})
+    with monkeypatch.context() as m:
+        m.setattr(open_problems, "_BUILD_CATALOGUE_ENTRIES", None)
+        assert _built(open_problems._build_catalogue_fast, fast, solutions, [], {}) == native
+    assert _built(open_problems._build_catalogue, json.loads(content), solutions, [], {}) == native
+    return native
+
+
+@pytest.mark.skipif(open_problems._BUILD_CATALOGUE_ENTRIES is None, reason="the extension is not built")
+def test_native_catalogue_entries_are_the_references(tmp_path, monkeypatch):
+    """With awards of every kind (halves, chains of merges, contradictions), follow-ups and frozen points."""
+    assert open_problems._OPEN_PROBLEM_ENTRY_FIELDS == [
+        f.name for f in dataclasses.fields(open_problems.OpenProblemEntry)]
+    base = json.loads(_make_fixture_catalogue(tmp_path)[0].read_text(encoding="utf-8"))
+    rng = random.Random(20261222)
+    states, failures = set(), set()
+    for _ in range(300):
+        problems = []
+        for i in range(rng.randint(0, 9)):
+            raw = dict(rng.choice(base["problems"]), id=f"TBE-OP-{i:04}", rank=rng.randint(1, 5))
+            if rng.random() < 0.2:
+                raw["model_question"] = rng.choice(["consistent", "consistent_not"])
+            if rng.random() < 0.2:
+                raw["follow_up_to"] = f"TBE-OP-{rng.randint(0, 9):04}"
+            if rng.random() < 0.2:
+                raw["literature_search"] = "Nothing found — ¬ settled."
+            if rng.random() < 0.1:
+                raw["bounty_override"] = rng.randint(1, 500)
+            problems.append(raw)
+        ids = [raw["id"] for raw in problems]
+        solutions = []
+        for pid in ids:
+            for side in rng.choice([[], [], ["proved"], ["consistent"], ["consistent_not"], ["equivalent"],
+                                    ["equivalent"], ["consistent", "equivalent"], ["consistent", "consistent_not"]]):
+                solutions.append(open_problems.SolutionRecord(
+                    problem_id=pid, resolution="proved", date="2026-12-08", contributor="Ada", lean_declaration="x",
+                    points=rng.choice([1, 1, 1, 60, None]), side=side, negated=rng.random() < 0.5,
+                    equivalent_to=rng.choice(ids) if side == "equivalent" else ""))
+        legacy = {pid: 60 for pid in ids if rng.random() < 0.05}
+        got = _builders_agree(monkeypatch, json.dumps(dict(base, problems=problems, legacy_points=legacy)).encode(),
+                              solutions)
+        if isinstance(got, str):
+            failures.add(got.split(":")[0])
+        else:
+            states |= {dict((n, v) for n, _, v in e)["state"] for e in got[0]}
+    assert states == {"open", "solved", "half", "merged"} and len(failures) > 1
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(open_problems._BUILD_CATALOGUE_ENTRIES is None, reason="the extension is not built")
+def test_native_real_catalogue_entries_are_the_references(monkeypatch):
+    solutions = list(load_open_problems_catalogue(DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH).solutions)
+    entries, _, _ = _builders_agree(monkeypatch, DEFAULT_CATALOGUE_PATH.read_bytes(), solutions)
+    assert len(entries) > 10_000
 
 
 @pytest.mark.integration
