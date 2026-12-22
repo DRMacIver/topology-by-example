@@ -121,8 +121,16 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `Theorems/StabilizerEvaluation` studies homeomorphism groups by evaluating at a point.
   `Theorems/ArtinianCoversBase`, `ArtinianCovers`, `ArtinianFiniteness` and `ArtinianSize`
   use induced topologies and finite dense subsets to study covering properties and cardinality.
-  `ArtinianActions` and `ArtinianActionsFibres` study orbits and indistinguishable points.
-  `ArtinianPaths` joins injective paths in P-spaces. `PseudonormalClosedPoints`
+  `ArtinianActions`, `ArtinianActionsFibres` and `ArtinianChains` study orbits and indistinguishable
+  points. `ArtinianConstructions` characterises the spaces by well-quasi-orders and proves
+  the product and sum laws. `ArtinianExtensions` and `ArtinianFibres` treat finite extensions
+  and indiscrete fibres.
+  `ArtinianOrdinal` identifies the scattered hereditarily connected spaces and
+  `ArtinianSplits` exchanges branches in a completely normal space.
+  `ArtinianPaths` joins injective paths in P-spaces and `ArtinianInjective` characterises
+  local injective path connectedness. `ArtinianHomotopy` studies weakly contractible
+  components of normal P-spaces and extremally disconnected quasi-sober spaces.
+  `PseudonormalClosedPoints`
   and `ArtinianHSpace` use clopen neighbourhoods to obtain focal points and homotopy units.
   `Theorems/AlphaSelection` treats products, open extensions and two examples.
   `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
