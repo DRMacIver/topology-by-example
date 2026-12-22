@@ -104,3 +104,44 @@ def test_incremental_build_noop_and_journal_only_rerender(tmp_path: Path):
     _bump_mtime(s_index)
     build_site(out, cdir, cfg, with_sources=False, incremental=True, cache_dir=cache)
     assert "Updated space S prose." in space_page.read_text(encoding="utf-8")
+
+
+def test_incremental_cache_serializes_with_native_solver_caches(tmp_path: Path):
+    """Populated native solver/projector/propagator caches on Content and TheoryCNF must not
+    break incremental site cache pickling (save_cache)."""
+    import pickle
+
+    from topology_by_example import profile_dag, reconstruction, slices
+    from topology_by_example.content import load_content
+
+    fixture = Path(__file__).parent / "fixtures" / "content"
+    c = load_content(fixture)
+    for sl in c.slices.values():
+        if sl.sparse is None:
+            slices.check_slice(c, sl)
+            break
+    reconstruction._canonical_unit_propagator(c)
+    theory = profile_dag.extract_theory_cnf(c)
+    theory._get_native_zfc_sat()
+    theory._get_native_zfc_counter()
+    with profile_dag.OperatorEngine(c, theory) as eng:
+        for arity in eng._theory_copies:
+            eng._theory_solver(arity)
+
+    restored_theory = pickle.loads(pickle.dumps(theory))
+    assert restored_theory.all_props == theory.all_props
+
+    out = tmp_path / "_site"
+    cache = tmp_path / "cache"
+    cfg = SiteConfig(
+        lean_dir=None,
+        monographs_source_dir=None,
+        open_problems_catalogue=None,
+        open_problems_solutions=None,
+        journal_dir=None,
+    )
+    res1 = build_site(out, fixture, cfg, with_sources=False, incremental=True, cache_dir=cache, content=c)
+    assert (cache / "site.pkl").is_file()
+    res2 = build_site(out, fixture, cfg, with_sources=False, incremental=True, cache_dir=cache)
+    assert len(res2.pages) == len(res1.pages)
+    assert len(res2.site.c.spaces) == len(res1.site.c.spaces)

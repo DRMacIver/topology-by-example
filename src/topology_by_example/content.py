@@ -1023,12 +1023,14 @@ class Content:
     _projection_laws: tuple | None = field(default=None, init=False, repr=False, compare=False)
 
     def __getstate__(self) -> dict:
-        """Pickled without the grounded clauses (Rust objects, rebuilt on demand)."""
-        state = dict(self.__dict__)
+        """Pickled without native Rust solver/grounding caches (rebuilt on demand)."""
+        state = {k: v for k, v in self.__dict__.items() if isinstance(k, str)}
         state["_projection_laws"] = None
         state["_combine_cache"] = {}
         state["_front"] = {}
         state["_dirs"] = {}
+        state.pop("_theory_proj_cache", None)
+        state.pop("_recon_unit_prop", None)
         return state
 
     @property
