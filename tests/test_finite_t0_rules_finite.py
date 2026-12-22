@@ -149,7 +149,10 @@ def test_recipe_must_match():
 
 def test_no_contradiction_on_random_presentations():
     """Rules never contradict each other or coset enumeration (Facts raises on a conflict)."""
+    import os
+
     rng = random.Random(7)
+    samples = []
     for _ in range(8):
         gens = rng.choice([2, 2, 3])
         rels = []
@@ -163,6 +166,42 @@ def test_no_contradiction_on_random_presentations():
         g, rs = pres(gens, *rels)
         rs = [w for w in rs if w]
         if rs:
+            samples.append((g, rs))
+
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers > 1 and len(samples) >= n_workers and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        children = []
+        for k in range(n_workers):
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(r_fd)
+                try:
+                    for g, rs in samples[k::n_workers]:
+                        F.analyse_presentation(g, rs, F.Facts(), "random", seconds=1)
+                    os.write(w_fd, b"OK")
+                    os.close(w_fd)
+                    os._exit(0)
+                except BaseException as exc:
+                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                    os.close(w_fd)
+                    os._exit(1)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        errors = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0 or msg != "OK":
+                errors.append(msg or f"worker exited with status {status}")
+        if errors:
+            raise AssertionError("; ".join(errors))
+    else:
+        for g, rs in samples:
             F.analyse_presentation(g, rs, F.Facts(), "random", seconds=1)
 
 

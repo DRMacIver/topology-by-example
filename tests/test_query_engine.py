@@ -1620,7 +1620,46 @@ def test_query_data_kernels_match_reference(real_content, monkeypatch) -> None:
     """The query data of the real content, compiled with the Rust kernels (the index of the Lean
     library, the loop over each row, the writer of the JSON, the kept shapes of the catalogue's
     statements), is byte for byte what the Python reference compiles."""
+    import hashlib
+    import os
     from topology_by_example import content_lean, query_kb
+
+    if hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER") and (os.process_cpu_count() or 1) > 1:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                native = compile_kb_json(real_content, lean_only=False, use_cache=False)
+                b = native.encode("utf-8")
+                digest = hashlib.sha256(b).hexdigest()
+                n_spaces = len(json.loads(native)["spaces"])
+                os.write(w_fd, f"OK:{digest}:{len(b)}:{n_spaces}".encode("ascii"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        with monkeypatch.context() as m:
+            m.setenv("TBX_KB_REFERENCE", "1")
+            for module, name in ((content_lean, "_DECL_INDEX_CACHE"), (content_lean, "_DECL_SIGS_CACHE"),
+                                 (query_kb, "_READ"), (query_kb, "_SIG_SCANS")):
+                m.setattr(module, name, {})
+            reference = compile_kb_json(real_content, lean_only=False, use_cache=False)
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        msg = b"".join(parts).decode("utf-8", errors="replace")
+        assert status == 0 and msg.startswith("OK:"), msg
+        _, nat_digest, nat_len, nat_spaces = msg.split(":")
+        ref_b = reference.encode("utf-8")
+        assert (len(ref_b), hashlib.sha256(ref_b).hexdigest()) == (int(nat_len), nat_digest)
+        assert int(nat_spaces) > 1000
+        return
 
     native = compile_kb_json(real_content, lean_only=False, use_cache=False)
     with monkeypatch.context() as m:

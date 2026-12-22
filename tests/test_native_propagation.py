@@ -145,11 +145,70 @@ def _outcome(f, *args):
         return "KeyError"
 
 
+def _fork_run(n_workers: int, work_fns: list) -> list[str]:
+    """Run independent check callables in forked children; return their OK payloads."""
+    import os
+
+    children: list[tuple[int, int]] = []
+    for fn in work_fns:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                res = fn()
+                os.write(w_fd, f"OK:{res}".encode("utf-8"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    out: list[str] = []
+    errors: list[str] = []
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        msg = b"".join(parts).decode("utf-8", errors="replace")
+        if status != 0 or not msg.startswith("OK:"):
+            errors.append(msg or f"worker exited with status {status}")
+        else:
+            out.append(msg[3:])
+    if errors:
+        raise AssertionError("; ".join(errors))
+    return out
+
+
+def _can_fork_parallel() -> int:
+    import os
+
+    if not hasattr(os, "fork") or os.environ.get("PYTEST_XDIST_WORKER"):
+        return 1
+    return min(4, os.process_cpu_count() or 1)
+
+
 @pytest.mark.parametrize("seed", range(20))
 def test_random_clause_sets_agree(seed):
     rng = random.Random(seed)
-    for _ in range(500):
-        facts, clauses, secondary, order, deferred, subj_of, roles = _random_case(rng)
+    cases = [_random_case(rng) for _ in range(500)]
+    n_workers = _can_fork_parallel()
+    if n_workers > 1:
+        def _worker(chunk):
+            def _run():
+                for facts, clauses, secondary, order, deferred, subj_of, roles in chunk:
+                    expected = _outcome(_reference, facts, clauses, secondary, order, deferred, subj_of)
+                    got = _outcome(_native, facts, clauses, secondary, order, deferred, subj_of, roles)
+                    assert got == expected, (facts, clauses, secondary, order, deferred, subj_of)
+                return len(chunk)
+            return _run
+        _fork_run(n_workers, [_worker(cases[i::n_workers]) for i in range(n_workers)])
+        return
+    for facts, clauses, secondary, order, deferred, subj_of, roles in cases:
         expected = _outcome(_reference, facts, clauses, secondary, order, deferred, subj_of)
         got = _outcome(_native, facts, clauses, secondary, order, deferred, subj_of, roles)
         assert got == expected, (facts, clauses, secondary, order, deferred, subj_of)
@@ -243,7 +302,30 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
     # The reference propagation in Python is what takes the time (30 ms a row): a representative
     # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
     # (the random clause sets above and the toy content compare every row).
-    for i, sid in enumerate(c.spaces):
+    indexed = list(enumerate(c.spaces))
+    n_workers = _can_fork_parallel()
+    if n_workers > 1:
+        # Warm the compiled native TheoryTable once before fork so workers share it copy-on-write.
+        content_mod._theory_table(c, True)
+        content_mod._theory_table(c, False)
+
+        def _worker(chunk):
+            def _run():
+                for i, sid in chunk:
+                    space_row(c, sid)
+                    if i % 5 == 0:
+                        space_row(c, sid, ("ch",))
+                return f"{len(shadow)}:{plain_clause_sets['compared']}:{plain_clause_sets['absent']}"
+            return _run
+
+        results = _fork_run(n_workers, [_worker(indexed[k::n_workers]) for k in range(n_workers)])
+        n_shadow = sum(int(r.split(":")[0]) for r in results)
+        n_comp = sum(int(r.split(":")[1]) for r in results)
+        n_abs = sum(int(r.split(":")[2]) for r in results)
+        assert n_shadow > 100
+        assert n_comp > 3 and n_abs, (n_comp, n_abs)
+        return
+    for i, sid in indexed:
         space_row(c, sid)
         if i % 5 == 0:
             space_row(c, sid, ("ch",))
@@ -335,30 +417,54 @@ def test_lazy_row_pickles_and_copies():
 @pytest.mark.integration
 @pytest.mark.skipif(not content_mod.LAZY_ROWS, reason="the extension has no RowResult")
 def test_real_content_lazy_rows_agree(real_content, monkeypatch):
+    from topology_by_example.catalogue_recipes import solution_ids
     from topology_by_example.content import evaluate, parse_expr
 
-    def ask(c):
-        rows = []
-        for i, sid in enumerate(c.spaces):
-            if i % 7 == 0:
-                rows.append(space_row(c, sid))
-            if i % 40 == 0:
+    zfc_sids = [sid for i, sid in enumerate(real_content.spaces) if i % 7 == 0]
+    ch_sids = [sid for i, sid in enumerate(real_content.spaces) if i % 40 == 0]
+    all_recipes = []
+    for s in real_content.slices.values():
+        if s.sparse is not None:
+            # (a recipe that names a solution is evaluated on a content with its carrier)
+            recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]
+                       if "(" in w["recipe"] and not solution_ids(w["recipe"])]
+            all_recipes += recipes[::25]
+
+    def _run_slice(s_zfc, s_ch, s_rec, properties):
+        out = []
+        for lazy in (True, False):
+            content_mod.LAZY_ROWS = lazy
+            c = real_content.scratch_copy()
+            rows = [space_row(c, sid) for sid in s_zfc]
+            for sid in s_ch:
                 rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
-        for s in c.slices.values():
-            if s.sparse is not None:
-                from topology_by_example.catalogue_recipes import solution_ids
+            rows += [evaluate(c, parse_expr(r)) for r in s_rec]
+            out.append(rows)
+        lazy_rows, eager_rows = out
+        if properties is None:
+            properties = list(dict.fromkeys(p for row in eager_rows[:20] for p in row.derivations))
+        _same_rows(lazy_rows, eager_rows, [*properties, "no-such-property"])
+        return sum("(" in row.subject for row in lazy_rows)
 
-                # (a recipe that names a solution is evaluated on a content with its carrier)
-                recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]
-                           if "(" in w["recipe"] and not solution_ids(w["recipe"])]
-                rows += [evaluate(c, parse_expr(r)) for r in recipes[::25]]
-        return rows
+    n_workers = _can_fork_parallel()
+    if n_workers > 1:
+        # Compute the shared property sample once from the first 20 ZFC spaces before forking.
+        c0 = real_content.scratch_copy()
+        properties = list(dict.fromkeys(p for sid in zfc_sids[:20] for p in space_row(c0, sid).derivations))
+        saved_lazy = content_mod.LAZY_ROWS
+        try:
+            def _worker(k):
+                return lambda: _run_slice(zfc_sids[k::n_workers], ch_sids[k::n_workers],
+                                          all_recipes[k::n_workers], properties)
+            counts = _fork_run(n_workers, [_worker(k) for k in range(n_workers)])
+        finally:
+            content_mod.LAZY_ROWS = saved_lazy
+        assert sum(int(x) for x in counts) > 50
+        return
 
-    out = []
-    for lazy in (True, False):
-        monkeypatch.setattr(content_mod, "LAZY_ROWS", lazy)
-        out.append(ask(real_content.scratch_copy()))
-    lazy, eager = out
-    assert sum("(" in row.subject for row in lazy) > 50
-    properties = list(dict.fromkeys(p for row in eager[:20] for p in row.derivations))
-    _same_rows(lazy, eager, [*properties, "no-such-property"])
+    saved_lazy = content_mod.LAZY_ROWS
+    try:
+        n_expr = _run_slice(zfc_sids, ch_sids, all_recipes, None)
+    finally:
+        monkeypatch.setattr(content_mod, "LAZY_ROWS", saved_lazy)
+    assert n_expr > 50
