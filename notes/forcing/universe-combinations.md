@@ -14,9 +14,13 @@ involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
-[raise the power of $\aleph_1$](#raising-the-power-of-aleph_1). Lean proves most of their values, and those two
-sections say which ones it does not.
-Everything else new here is an ordinary mathematical argument or a citation, not a Lean proof. The
+[raise the power of $\aleph_1$](#raising-the-power-of-aleph_1).
+
+**Lean proves complete assignments, with all thirteen values, for the entries with a `lean` field in the
+[data file](universe-combinations.yaml).** The theorems are in
+[`Universe/Realised.lean`](../../lean/TopologyByExample/Forcing/Universe/Realised.lean), and
+`tools/universe_properties.py coverage` checks that they match the table. Everything else new here is an
+ordinary mathematical argument or a citation, not a Lean proof. The
 [sources section](#how-far-each-source-was-checked) says which publications I read.
 
 ## The 101 assignments
@@ -115,9 +119,8 @@ the finite-support iteration of random forcing (A1) and the countable-support it
 Sacks (B1), Laver (11a) and Miller forcing (13a). In each it proves
 $\mathfrak c=\aleph_2<2^{\aleph_1}$ and that a Souslin tree survives. For A1 and B1 it also gives all five
 cardinals of the table. For 11a it gives Borel's conjecture and $\mathfrak b>\aleph_1$, and for 13a
-$\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$. Three facts used to place them are not
-proved in Lean: $\mathfrak s=\aleph_1$ in 11a, $\operatorname{non}(\mathcal M)=\aleph_1$ in 13a, and the
-partition of $[0,1]$ in B1. The Souslin trees in models 11 and 13 are now proved there as well.
+$\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$. Further theorems give $\mathfrak s=\aleph_1$ in 11a and
+$\operatorname{non}(\mathcal M)=\aleph_1$ in 13a. The partition of $[0,1]$ in B1 is not proved in Lean.
 
 ### Removing $Q$-sets
 
@@ -160,11 +163,10 @@ since $p$ can be strengthened to give the bit the other value.
    there are no $Q$-sets in the usual countable-support models of length $\omega_2$, such as the
    Sacks, Miller, Laver and Mathias models. The relevant diamond is for an invariant with a finite value.
 
-### Forcing with one of many Souslin trees
+### Forcing with one of two Souslin trees
 
-Call a Souslin tree $T$ *free* if the product of the cones above any finitely many distinct nodes of
-the same level is ccc. Diamond gives such a tree. Suppose $T$ is free in $V$ and force with
-$T$. The first three points hold for any Souslin tree.
+Suppose that $S$ and $T$ are Souslin trees and $S\times T$ is ccc. Force with $S$. The first three
+points hold for any Souslin tree.
 
 * No reals are added. As $T$ is ccc of size $\aleph_1$, each family of $\aleph_1$ reals in the
   extension is contained in such a family in $V$. Therefore each of $\mathfrak s$, $\mathfrak b$,
@@ -172,21 +174,26 @@ $T$. The first three points hold for any Souslin tree.
   than $\aleph_1$ after forcing exactly when it was before.
 * The values of $\mathfrak c$ and $2^{\aleph_1}$ do not change if $\mathfrak c\ge\aleph_2$.
 * There are no uncountable $Q$-sets, and $\mathfrak t=\aleph_1$.
-* A Souslin tree remains. Take a node $s$ off the generic branch and let $t$ be the node of the branch at the same
-  level. The product of the cones above $s$ and $t$ is ccc, so the cone above $s$ is still ccc.
+* The tree $T$ remains, because $S\times T$ is ccc.
+* Borel's conjecture fails afterwards if it failed before. If $\mathfrak b>\aleph_1$ and it held before,
+  it still holds.
+* A partition of $[0,1]$ into $\aleph_1$ disjoint nonempty closed sets is still one.
 
-Finite-support iterations of $\sigma$-centred posets keep a ground tree free. A product of finitely many
-of its cones is ccc, and a $\sigma$-centred poset still forces this to be so.
-At a limit take an uncountable antichain in the product of the iteration with the cones. If the
-cofinality is $\omega$, uncountably many conditions belong to one earlier stage. If it is larger, thin out their supports to a
-$\Delta$-system and restrict to a stage above the root. Either way an earlier product fails to be ccc.
-This gives two entries.
+Diamond gives two such trees, and they can be coded by a single Souslin tree $W$. In any larger model
+with the same $\omega_1$ in which $W$ is still Souslin, the two trees decoded from $W$ are Souslin with ccc product.
+So every forcing which keeps $\omega_1$ and the ground Souslin trees keeps such a pair. This turns each model with
+$2^{\aleph_1}=\mathfrak c$ over diamond into a **plain T** model with the same values of the cardinals, whether or
+not it had uncountable $Q$-sets. Two entries are obtained only in this way.
 
 * **Cell 1, plain T.** Begin with diamond and GCH, and iterate $\sigma$-centred posets of size $\aleph_1$ to
-  get $\mathrm{MA}(\sigma\text{-centred})$ with $\mathfrak c=2^{\aleph_1}=\aleph_2$ and a free tree.
-  All the cardinals in the cell are then $\aleph_2$. Force with the tree.
+  get $\mathrm{MA}(\sigma\text{-centred})$ with $\mathfrak c=2^{\aleph_1}=\aleph_2$ and such a pair.
+  All the cardinals in the cell are then $\aleph_2$. Force with one of the trees.
 * **Cell 3, plain T.** Do the same over the
   Fischer–Steprāns model (Fund. Math. 201 (2008), 283–293) described below.
+
+**In Lean.** [`SouslinPairIn.exists_extension`](../../lean/TopologyByExample/Forcing/SouslinExtension/Profile.lean)
+proves all of these points, and
+[`diamondIn_exists_souslin_pair`](../../lean/TopologyByExample/Forcing/SouslinPair/Diamond.lean) constructs the pair.
 
 Forcing over $\mathrm{PFA}(S)$ with its coherent tree instead gives cell 1, plain S. The cardinal
 values follow in the same way, and in this extension every Aronszajn tree is special.
@@ -228,13 +235,9 @@ $$
 $$
 with a Souslin tree and a Sierpiński set. It also proves that $\mathfrak b=\aleph_1$ and
 $\mathfrak d=\aleph_1$ hold exactly when they did before, and that $2^{\aleph_1}=\mathfrak c$ holds
-exactly when the ground has $2^{\aleph_1}\le\aleph_2$. Models 9a to 9e follow. Three facts used to place
-them are not proved in Lean:
-
-* 9b and 9d have no uncountable $Q$-set. In the power row this follows from $2^{\aleph_1}>\mathfrak c$.
-* 9a has the partition of $[0,1]$.
-* Borel's conjecture fails in 9d and 9e. Without this they could be in cell 6B. In the other three it fails
-  because $\mathfrak b=\aleph_1$.
+exactly when the ground has $2^{\aleph_1}\le\aleph_2$. Models 9a to 9e follow. Borel's conjecture is
+shown to fail in all of them. In 9b and 9d Lean removes any uncountable $Q$-sets by a further forcing with a Souslin
+tree. That 9a has the partition of $[0,1]$ is not proved in Lean.
 
 For Souslin's hypothesis use **Laver's theorem** that a measure algebra adds no Souslin tree over
 $\mathrm{MA}(\aleph_1)$. Take the ground with $\mathfrak c=2^{\aleph_1}=\aleph_2$ and GCH from
@@ -337,8 +340,8 @@ $\mathrm{MA}(\aleph_1)$ implies $\operatorname{cov}(\mathcal N)>\aleph_1$.
   [below](#souslin-trees-under-laver-and-miller-forcing).
 * **Fischer–Steprāns (3).** Their Theorem 6.5 with $\kappa=\aleph_1$ gives
   $\mathfrak b=\aleph_1<\mathfrak s=\aleph_2$ by a finite-support iteration of length $\omega_2$. Its steps
-  add Cohen reals or are $\sigma$-centred, so $\operatorname{cov}(\mathcal M)=\aleph_2$ and a free ground
-  tree stays free. Also $\operatorname{non}(\mathcal M)\ge\mathfrak s$. For $\kappa=\aleph_1$ the induction uses
+  add Cohen reals or are $\sigma$-centred, so $\operatorname{cov}(\mathcal M)=\aleph_2$ and a pair of ground
+  Souslin trees with ccc product keeps this property. Also $\operatorname{non}(\mathcal M)\ge\mathfrak s$. For $\kappa=\aleph_1$ the induction uses
   only CH at intermediate stages, so the ground may have $2^{\aleph_1}=\aleph_3$. This gives the power row.
 * **Hechler (5).** The finite-support iteration of Hechler forcing of length $\omega_2$ has
   $\operatorname{add}(\mathcal M)=\aleph_2$, and $\mathfrak s=\aleph_1$ by Baumgartner and Dordal. The posets
@@ -378,14 +381,15 @@ I found no new implication, so 101 may still be too large. These steps seem most
 
 1. **Settle the partial results.** For d and e the likely answer is that a ground Souslin tree survives. One would adapt the
    Laver argument of the [earlier note](topological-extremes.md) to Miller forcing guided by a filter, ranking its
-   splitting nodes by positive sets of successors. That would fill the power T place in cell 4. Doing the same for a
-   free tree and then forcing with it would fill plain T. Similar arguments may decide the tree in c
+   splitting nodes by positive sets of successors. That would fill the power T place in cell 4. Over diamond the pair of trees above would
+   then survive too, and forcing with one of them would fill plain T. Similar arguments may decide the tree in c
    and f. It also remains to decide whether Switzer's model has a $Q$-set, whether the Judah–Shelah model has the
    partition, and what $\mathfrak s$ is in the models of Dow and Brendle.
-2. **Interleave tree specialisation with the countable-support models.** Under CH there is a proper poset that
-   specialises an Aronszajn tree without adding reals. If each preservation theorem survives this, there will be
-   models of Souslin's hypothesis in cells 2B, 6B, 10 and 12 or 12P. The rows need
-   separate attention, as the posets are no longer definable from a real.
+2. **Destroy Souslin trees inside the iterations.** A Souslin tree which appears at an intermediate stage can be
+   destroyed by forcing with it. This is ccc and adds no reals, so it does not disturb the preservation theorems at that
+   step. An iteration of length $\omega_2$ over GCH which treats every Souslin tree in this way ends with Souslin's hypothesis.
+   It should give an S model with $2^{\aleph_1}=\mathfrak c$ in every cell with a model of this kind. Deciding whether there
+   is an uncountable $Q$-set needs a separate argument, as the trees are not definable from reals.
 3. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large
    $\mathfrak b$ and $\mathfrak s$?** This is cell 2. One would modify the Mathias model to keep one uncountable set
    of strong measure zero.
@@ -406,7 +410,7 @@ products, which the library already has.
 * **Quoted from a search result or the earlier note, not checked**: Laver on the Mathias model, and
   the facts about $\mathrm{PFA}(S)[S]$.
 * **Used as standard, not looked up**: Jensen's model of CH with Souslin's hypothesis, Baumgartner–Dordal,
-  Judah–Shelah on Suslin forcing, the existence of free Souslin trees under diamond, and Miyamoto's
+  Judah–Shelah on Suslin forcing, and Miyamoto's
   iteration theorem for the Mathias model.
 
 The [data file](universe-combinations.yaml) lists every entry. `uv run tools/universe_properties.py
