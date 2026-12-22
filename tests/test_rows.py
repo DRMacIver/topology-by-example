@@ -611,9 +611,22 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
     out_nm = capsys.readouterr().out
     assert "s002" in out_nm and "~gamma" in out_nm and "cond_witness_only" in out_nm
 
-    assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--include-binary", "--binary-seed-limit", "10", "--binary-operators", "sum", "--timeout-ms", "2000"]) == 0
+    assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--include-binary", "--binary-seed-limit", "10", "--binary-operators", "all", "--timeout-ms", "2000"]) == 0
     out_nm_bin = capsys.readouterr().out
     assert "sum(s001, s003)" in out_nm_bin and "binary pairs" in out_nm_bin
+
+    # Transfer-theorem gap aggregation (Python API + CLI subcommand + --axioms / --sweep-axioms).
+    nm_tg = st.unresolved().near_misses(
+        qe, max_unknown=1, include_binary=True, binary_seed_limit=10, binary_operators=["all"], timeout_ms=2000
+    )
+    assert any(g["operator"] == "sum" and g["missing_facts"] == ["beta"] for g in nm_tg["transfer_gaps"])
+    nm_ax = st.unresolved().near_misses(qe, max_unknown=1, axioms=["toy-axiom"], timeout_ms=2000)
+    assert nm_ax["timed_out"] is False
+    assert rows_cli([*base, "transfer-gaps", "toy", "--max-unknown", "1", "--binary-seed-limit", "10", "--timeout-ms", "2000"]) == 0
+    out_tg = capsys.readouterr().out
+    assert "sum" in out_tg and "beta" in out_tg
+    assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--sweep-axioms", "--timeout-ms", "1000", "--sweep-timeout-ms", "3000"]) == 0
+    capsys.readouterr()
 
     assert rows_cli([*base, "eval", "toy", "s002"]) == 0
     out_ev = capsys.readouterr().out
@@ -636,6 +649,89 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
     assert slice_md.read_text(encoding="utf-8") == before
     assert rows_cli([*sweep, "--sweep-timeout-ms", "1"]) == 0
     assert "sweep cut short" in capsys.readouterr().err
+
+
+def _add_axiom_and_order_cases(root: Path) -> None:
+    """Three spaces that differ from row 010 only by an unknown gamma, needing no axiom, the toy axiom
+    (for alpha) and the strong axiom (to exist), and two operators with a law for one order each."""
+    from study_fixtures import TOY_AXIOM
+
+    def write(name: str, *lines: str) -> None:
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(["---", *lines, "---", "Toy.", ""]), encoding="utf-8")
+
+    lean = ["status: lean", "lean: Toy.decl"]
+    (root / "axioms/strong-axiom.md").write_text(TOY_AXIOM.replace("Toy axiom", "Strong axiom"), encoding="utf-8")
+    write("theorems/strong-implies-toy.md", "name: Strong implies toy", "kind: general", *lean,
+          "axiom_implication: {hypothesis: strong-axiom, conclusion: toy-axiom}")
+    for sid, extra in (("s002", []), ("s000", []), ("s005", ["requires: [strong-axiom]"])):
+        write(f"spaces/{sid}/index.md", f"name: {sid}", "construction: base", *extra, "lean: {type: Toy, module: Toy}")
+        write(f"spaces/{sid}/beta.md", "value: true", *lean)
+        write(f"spaces/{sid}/alpha.md", "value: false", *lean)
+    write("spaces/s000/alpha.md", "value: independent", "cases:",
+          "  - {axioms: [toy-axiom], value: false, status: lean, lean: Toy.decl}",
+          "  - {axioms: [~toy-axiom], value: true, status: lean, lean: Toy.decl}")
+    for op, x, y in (("left", "arg1", "arg2"), ("right", "arg2", "arg1")):
+        write(f"operators/{op}.md", f"name: {op}", "arity: 2", 'lean: "{arg1} × {arg2}"')
+        for p in ("alpha", "gamma"):
+            write(f"theorems/{op}-{p}.md", f"name: {op} {p}", "kind: transfer", f"operator: {op}", "clauses:",
+                  f"  - [{x}.alpha, ~{x}.beta, ~{y}.alpha, ~result.{p}]", *lean)
+
+
+def test_near_misses_name_the_axioms_they_need(tmp_path, monkeypatch, capsys):
+    from topology_by_example.rows import open_query_engine
+
+    root, _ = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    _add_axiom_and_order_cases(root)
+    qe = open_query_engine(content_dir=root, use_cache=False)
+    u = RowEngine.from_content(load_content(root)).study("toy").unresolved()
+
+    def named(axioms, **kw):
+        rep = u.near_misses(qe, max_unknown=1, axioms=axioms, timeout_ms=20000, **kw)
+        assert rep["timed_out"] is False
+        return rep, {m["recipe"]: m["requires"] for m in rep["row_matches"] if m["pattern"] == "010"}
+
+    # Not all active axioms are named, nor only those that the space needs to exist.
+    assert named(None)[1] == {"s002": []}
+    assert named(["toy-axiom"])[1] == {"s002": [], "s000": ["toy-axiom"]}
+    for active in (["strong-axiom"], ["strong-axiom", "toy-axiom"]):
+        assert named(active)[1] == {"s002": [], "s000": ["toy-axiom"], "s005": ["strong-axiom"]}
+    with pytest.raises(ValueError, match="contradictory"):
+        named(["strong-axiom", "~toy-axiom"])
+
+    # Both orders of a pair are tried, and a recipe is in the order that its law needs. The gaps have
+    # every operator although `left` and `right` give the same facts, and s002 stands for s000, whose
+    # facts are the same but need an axiom.
+    every = dict(include_binary=True, binary_seed_limit=0, binary_operators=["all"])
+    rep = named(["strong-axiom"], per_row_limit=0, **every)[0]
+    gaps = {(g["operator"], *g["requires"]): g for g in rep["transfer_gaps"] if g["operator"] != "sum"}
+    assert set(gaps) == {("left",), ("right",), ("left", "strong-axiom"), ("right", "strong-axiom")}
+    for (op, *req), g in gaps.items():
+        for recipe in g["sample_recipes"]:
+            x, y = re.fullmatch(rf"{op}\((\w+), (\w+)\)", recipe).groups()
+            assert (x if op == "left" else y) == ("s005" if req else "s002")
+    assert all(g["missing_facts"] == ["beta"] and g["patterns"] == ["010"] for g in gaps.values())
+    assert named(["strong-axiom"], per_row_limit=1, **every)[0]["transfer_gaps"] == rep["transfer_gaps"]
+    with pytest.raises(ValueError, match="unknown or non-Lean binary operator `nope`"):
+        named(None, include_binary=True, binary_operators=["all", "nope"])
+
+    base = ["--content", str(root), "--cache", str(tmp_path / "cache/snapshot.bin")]
+    assert rows_cli([*base, "transfer-gaps", "toy", "--axioms", "toy-axiom", "--timeout-ms", "20000"]) == 0
+    out = capsys.readouterr()
+    assert "open cases, not a law" in out.out and "note:" not in out.err
+    # (one row for each gap although the sweep meets it under several axioms)
+    assert rows_cli([*base, "transfer-gaps", "toy", "--sweep-axioms", "--timeout-ms", "20000",
+                     "--sweep-timeout-ms", "0", "--format", "csv"]) == 0
+    rows = [r.split(",") for r in capsys.readouterr().out.splitlines()]
+    assert sorted(r[6] for r in rows if r[4] == "left") == ["", "strong-axiom"]
+    # A sweep that its limits cut short says so, whether or not it found anything.
+    assert rows_cli([*base, "near-misses", "toy", "--sweep-axioms", "--sweep-timeout-ms", "1"]) == 0
+    assert "sweep cut short" in capsys.readouterr().err
+    for axioms, message in (("nope", "unknown axiom"), ("strong-axiom,~toy-axiom", "contradict each other")):
+        with pytest.raises(SystemExit):
+            rows_cli([*base, "near-misses", "toy", "--axioms", axioms])
+        assert message in capsys.readouterr().err
 
 
 def test_ambient_aware_where_and_check_all(tmp_path, monkeypatch):
