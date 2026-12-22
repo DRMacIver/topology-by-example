@@ -1886,8 +1886,16 @@ def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
             expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::10]]
     assert len(expressions) > 100
 
+    # Warm immutable TheoryTable & induced clauses once so batch and serial share them
+    # while keeping each run's `_rows` cache completely empty.
+    content_mod._theory_table(real_content, True)
+    content_mod._theory_table(real_content, False)
+
     def make():  # (the records of the session's content, with rows of its own)
-        return dataclasses.replace(real_content)
+        c = dataclasses.replace(real_content)
+        c._combine_cache = real_content._combine_cache
+        c._induced = real_content._induced
+        return c
 
     monkeypatch.setattr(content_mod, "ROW_THREADS", 2)
     monkeypatch.setattr(content_mod, "_THREADED_ROWS_MIN", 8)

@@ -534,7 +534,11 @@ class _CellHost:
     where a view is made: the model's words, each the first time a page needs it."""
 
     def __init__(self, site: Site) -> None:
+        from .build import _cap_html
+
         self.site = site
+        self._cap_html = _cap_html
+        self._reason_cap_cache: dict[str, tuple[str, str]] = {}
 
     def supply(self, kind: int, a: str, b: str, flag: bool, root: str) -> str:
         return str(_SLOTS[kind](self.site, a, b, flag, root))
@@ -542,14 +546,46 @@ class _CellHost:
     def supply_batch(self, items: list[tuple[int, str, str, bool]], root: str) -> list[str]:
         site = self.site
         slots = _SLOTS
-        return [str(slots[kind](site, a, b, flag, root)) for kind, a, b, flag in items]
+        sd = site.__dict__
+        no_conds = sd.get("_view_no_cond_thms")
+        if no_conds is None:
+            no_conds = sd["_view_no_cond_thms"] = {
+                tid for tid, th in site.full.theorems.items()
+                if not th.conditions and (th.kind != "transfer" or th.forward_lean is None)
+            }
+        thm_cache = sd.get("_view_cond_thm")
+        if thm_cache is None:
+            thm_cache = sd["_view_cond_thm"] = {}
+        cells = site.cell
+        out: list[str] = []
+        append = out.append
+        for kind, a, b, flag in items:
+            if kind == 14:
+                d = cells[(a, b)].derivation
+                if d is None or d.asserted:
+                    append("")
+                    continue
+                tid = d.theorem
+                if tid in no_conds:
+                    append("")
+                    continue
+                hit = thm_cache.get((a, tid, root))
+                if hit is not None:
+                    append(hit)
+                    continue
+                append(_conditions_html(site, a, b, root))
+            else:
+                append(str(slots[kind](site, a, b, flag, root)))
+        return out
 
     def reason(self, sid: str, pid: str) -> tuple[str, str]:
         """Why a derived value holds: inside a sentence, and with a capital."""
-        from .build import _cap_html
-
         r = self.site.reason(self.site.cell[(sid, pid)])
-        return str(r), str(_cap_html(r))
+        s = str(r)
+        hit = self._reason_cap_cache.get(s)
+        if hit is None:
+            hit = self._reason_cap_cache[s] = (s, str(self._cap_html(r)))
+        return hit
 
     # the words the table makes the reasons of itself (``tbe_site::reasons``, whose reference
     # is ``Site.reason``): the forms of a property or side condition, as ``Site.predicates``
@@ -907,41 +943,130 @@ def _cardinal_row(site: Site, sid: str, a: str, k: str, v: Any, raw: Any, root: 
     """One row of the table of a space's cardinal functions (the macro ``value_row``)."""
     ct = site.cardinals
     e = escape
-    functions, symbols = ct.functions, ct.symbols
-    if k in functions:
-        name = e(functions[k].name)
-        head = f'<a href="{e(root)}cardinals/{e(k)}.html" title="{name}">{name}</a>'
-    else:
-        head = e(symbols[k])
+    cache = site.__dict__.get("_card_row_parts")
+    if cache is None:
+        cache = site.__dict__["_card_row_parts"] = {}
+    hkey = (root, k)
+    head_part = cache.get(hkey)
+    if head_part is None:
+        functions, symbols = ct.functions, ct.symbols
+        if k in functions:
+            name = str(e(functions[k].name))
+            head = f'<a href="{e(root)}cardinals/{e(k)}.html" title="{name}">{name}</a>'
+        else:
+            head = str(e(symbols[k]))
+        head_part = cache[hkey] = (str(e(k)), f'{head} <span class="item-note">{e(symbols[k])}</span>')
+    ek, head_html = head_part
+    ea = str(e(a)) if a and ("&" in a or "<" in a or ">" in a or '"' in a or "'" in a) else a
     witness = (sid, k) in ct.witness
-    out = [(f'      <tr id="{e(a)}cardinal-{e(k)}"><th scope="row">{head} <span class="item-note">{e(symbols[k])}</span>'
-            f'</th>\n      <td>{e(v.label(k))}{" <small>(example only)</small>" if witness else ""}')]
+    lbl = v.label(k)
+    elbl = str(e(lbl)) if ("&" in lbl or "<" in lbl or ">" in lbl or '"' in lbl or "'" in lbl) else lbl
+    out = [f'      <tr id="{ea}cardinal-{ek}"><th scope="row">{head_html}'
+           f'</th>\n      <td>{elbl}{" <small>(example only)</small>" if witness else ""}']
     if (sid, k) in ct.ch:
-        out.append(f'<br>Under {site.axiom_literal_html("ch", root)} the value is ℵ₁'
+        ch_html = cache.get(("ax", root, "ch"))
+        if ch_html is None:
+            ch_html = cache[("ax", root, "ch")] = str(site.axiom_literal_html("ch", root))
+        out.append(f'<br>Under {ch_html} the value is ℵ₁'
                    f'{" for this example" if witness else ""}.')
     out.append("</td>\n")
     if raw:
-        out.append(f"<td>{e(v.label(k) if raw.values[k] is None else raw.values[k])}</td>")
+        rv = raw.values[k]
+        if rv is None:
+            out.append(f"<td>{elbl}</td>")
+        else:
+            s_rv = str(rv)
+            out.append(f"<td>{e(s_rv) if ('&' in s_rv or '<' in s_rv) else s_rv}</td>")
     out.append("      <td>\n")
     if v.domain and (sid, "t1") in ct.used:
-        out.append(f'<a href="#{e(a)}p-t1">Fails T₁</a>')
+        out.append(f'<a href="#{ea}p-t1">Fails T₁</a>')
     trail = v.proof
     axioms, facts, results = trail.axioms, trail.facts, trail.results
-    for i, x in enumerate(axioms):
-        out.append(str(site.axiom_literal_html(x, root)))
-        if facts or i < len(axioms) - 1:
-            out.append(", ")
-    for i, lit in enumerate(facts):
-        pid = lit.lstrip("~")
-        out.append(f'          <a href="#{e(a)}p-{e(pid)}">{"¬" if lit.startswith("~") else ""}'
-                   f'{e(site.name("property", pid))}</a>{", " if i < len(facts) - 1 else ""}')
+    if axioms:
+        last_ax = len(axioms) - 1
+        for i, x in enumerate(axioms):
+            ax_s = cache.get(("ax", root, x))
+            if ax_s is None:
+                ax_s = cache[("ax", root, x)] = str(site.axiom_literal_html(x, root))
+            out.append(ax_s)
+            if facts or i < last_ax:
+                out.append(", ")
+    if facts:
+        last_f = len(facts) - 1
+        prop_names = site.__dict__.get("_card_prop_names")
+        if prop_names is None:
+            prop_names = site.__dict__["_card_prop_names"] = {}
+        for i, lit in enumerate(facts):
+            neg = lit[0] == "~"
+            pid = lit[1:] if neg else lit
+            pname = prop_names.get(pid)
+            if pname is None:
+                pname = prop_names[pid] = str(e(site.name("property", pid)))
+            out.append(f'          <a href="#{ea}p-{pid}">{"¬" if neg else ""}'
+                       f'{pname}</a>{", " if i < last_f else ""}')
     if results:
         if facts or axioms:
             out.append("<br>")
         explanations = ct.explanations
-        out.append(" · ".join([_cardinal_proof(site, root, name, explanations.get(name, "Direct computation"))
-                               for name in results]))
+        if len(results) == 1:
+            name = results[0]
+            out.append(_cardinal_proof(site, root, name, explanations.get(name, "Direct computation")))
+        else:
+            out.append(" · ".join([_cardinal_proof(site, root, name, explanations.get(name, "Direct computation"))
+                                   for name in results]))
     out.append("      </td></tr>\n")
+    return "".join(out)
+
+
+def _cardinal_tail_direct(site: Site, rid: str, member: bool, a: str, raw: Any, root: str) -> str:
+    """Direct Python port of ``_cardinal_macros.html::values_tail`` (byte-for-byte identical,
+    avoiding MiniJinja ``call_macro`` startup and per-space crossings)."""
+    ct = site.cardinals
+    e = escape
+    out: list[str] = []
+    rel = ct.relative[rid]
+    if rel:
+        ex_note = " for the example only" if member else ""
+        out.append(f"  <p>Further comparisons{ex_note}</p>\n  <ul>")
+        symbols = ct.symbols
+        for x, op, y, name in rel:
+            out.append(f"    <li>{_cardinal_proof(site, root, name, f'{symbols[x]} {op} {symbols[y]}')}</li>\n")
+        out.append("</ul>\n")
+    if rid in ct.finite:
+        size = ct.profiles[rid].values["size"]
+        out.append(f'    <p>This space is <a href="#{e(a)}p-finite">finite</a>{site.witness_only_html(site.cell[(rid, "finite")])}.\n')
+        if raw:
+            ex_note = " for this example" if member else ""
+            out.append(f'    {_cardinal_proof(site, root, raw.theorem, "The finite calculation")} gives the values without the minimum of ℵ₀{ex_note}.\n'
+                       f'    <a href="{e(root)}cardinals/index.html#finite-comparison">Compare finite spaces</a>.\n')
+        elif size.exact and size.exact != "zero":
+            ns = ct.namespace
+            ex_note = " for this example" if member else ""
+            out.append(f'    Without the minimum of ℵ₀,\n'
+                       f'    {_cardinal_proof(site, root, ns + "Unfloored.character_eq_one", "χ")} =\n'
+                       f'    {_cardinal_proof(site, root, ns + "Unfloored.piCharacter_eq_one", "πχ")} =\n'
+                       f'    {_cardinal_proof(site, root, ns + "Unfloored.tightness_eq_one", "t")} = 1{ex_note}.\n')
+        out.append("</p>\n")
+    if rid == "tight-novak":
+        out.append(f'  <p>Here {_cardinal_proof(site, root, ct.namespace + "Standard.tightNovak_weight_eq", "w = max(2^𝔠, χ)")}.</p>\n')
+    elif rid == "double-tight-novak":
+        ns = ct.namespace
+        out.append(f'  <p>Doubling preserves the\n'
+                   f'    {_cardinal_proof(site, root, ns + "Standard.doubleTightNovak_character_eq", "character")},\n'
+                   f'    {_cardinal_proof(site, root, ns + "Standard.doubleTightNovak_pseudocharacter_eq", "pseudocharacter")}\n'
+                   f'    and {_cardinal_proof(site, root, ns + "Standard.doubleTightNovak_weight_eq", "weight")}\n'
+                   f'    of {site.link("space", "tight-novak", root)}.</p>\n')
+    if site.catalogue:
+        by_id = site.catalogue.by_id
+        for pid, message in ct.questions.get(rid, ()):
+            entry = by_id.get(pid)
+            if entry is not None:
+                out.append('    <p class="cardinal-question">\n')
+                if rid == "stone-cech-remainder":
+                    out.append(f'      For regular 𝔠, {_cardinal_proof(site, root, ct.namespace + "Standard.remainder_piCharacter_of_regular", "πχ = 𝔠")}.\n')
+                elif rid == "countable-power-real-cofinite-fan":
+                    out.append(f'      Its tightness {_cardinal_proof(site, root, ct.namespace + "Standard.FanProduct.tightness_power_eq", "equals that of the countable power of the sequential fan with 𝔠 spokes")}.\n')
+                out.append(f'      <a href="{e(root)}{e(entry.page_path)}">{e(message)}</a>\n    </p>\n')
     return "".join(out)
 
 

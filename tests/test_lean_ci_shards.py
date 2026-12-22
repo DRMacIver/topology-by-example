@@ -983,11 +983,13 @@ def test_estimate_warm_rebuild_fanout_and_proof_only(tmp_path: Path):
     )
 
     def git(*args: str) -> str:
-        return subprocess.check_output(["git", *args], cwd=repo, text=True).strip()
+        return subprocess.check_output(
+            ["git", "-c", "user.email=test@example.com", "-c", "user.name=Test", *args],
+            cwd=repo,
+            text=True,
+        ).strip()
 
     git("init", "-q")
-    git("config", "user.email", "test@example.com")
-    git("config", "user.name", "Test")
     git("add", ".")
     git("commit", "-q", "-m", "base")
     base_sha = git("rev-parse", "HEAD")

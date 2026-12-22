@@ -1,23 +1,19 @@
 ---
-name: Cardinality of a disjoint sum below every measurable cardinal
+name: 'A sum of two spaces below every measurable cardinal'
 kind: transfer
 operator: sum
-clauses:
-  - [~arg1.below-measurable, ~arg2.below-measurable, result.below-measurable]
+rule: all-implies
+property: below-measurable
 status: lean
 lean: TopologyByExample.BelowMeasurable.sum
+lean_proof: TopologyByExample.BelowMeasurable.sum h1 h2
 ---
 ## Statement
 
-If $X$ and $Y$ each have
-[cardinality below every measurable cardinal](../properties/below-measurable.md),
-so does the [disjoint sum](../operators/sum.md) $X\sqcup Y$.
+If $X$ and $Y$ have [cardinality below every measurable cardinal](../properties/below-measurable.md), then so does their [disjoint sum](../operators/sum.md).
 
 ## Proof
 
-If either summand is empty the conclusion is immediate. Otherwise
-fix $x_0\in X$ and $y_0\in Y$. Send $x$ in the first summand to
-$(0,x,y_0)$ and $y$ in the second to $(1,x_0,y)$. This embeds the underlying
-set in $\{0,1\}\times X\times Y$, whose cardinality has the required
-bound by the [product theorem](product-below-measurable.md).
-The bound therefore holds for the sum. $\blacksquare$
+Let $\mathcal{U}$ be an ultrafilter on $X \sqcup Y$ closed under countable intersections. One of the two summands
+belongs to $\mathcal{U}$. The members of $\mathcal{U}$ contained in it form an ultrafilter on it closed under
+countable intersections. This ultrafilter contains a one-point set by hypothesis, which then belongs to $\mathcal{U}$. $\blacksquare$

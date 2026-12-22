@@ -111,6 +111,14 @@
     plural: have the homotopy type of the nonzero sign triples
     plural_negation: do not have the homotopy type of the nonzero sign triples
   lean: Nonempty (ContinuousMap.HomotopyEquiv X TopologyByExample.SignTriples.Sheet)
+- id: three-sphere-type
+  forms:
+    adjective: of the homotopy type of the two-pole extension of the nonzero sign triples
+    predicate: has the homotopy type of the two-pole extension of the nonzero sign triples
+    negation: does not have the homotopy type of the two-pole extension of the nonzero sign triples
+    plural: have the homotopy type of the two-pole extension of the nonzero sign triples
+    plural_negation: do not have the homotopy type of the two-pole extension of the nonzero sign triples
+  lean: Nonempty (ContinuousMap.HomotopyEquiv X TopologyByExample.ThreeSphere.Model)
 - id: finite-rational-homology
   forms:
     adjective: with finite-dimensional total rational homology

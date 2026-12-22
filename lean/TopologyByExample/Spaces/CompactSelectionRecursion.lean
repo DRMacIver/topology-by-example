@@ -107,9 +107,17 @@ private theorem schedule (h : Diamond) :
   obtain ⟨e⟩ := hsize
   exact ⟨Function.invFun e, (Function.leftInverse_invFun e.injective).surjective⟩
 
+/-- The stronger conclusions of the diamond construction. Every filter member
+appears literally, and a predicted set contains an entire infinite ladder. -/
+def System.Full (d : System) : Prop :=
+  (∀ A ∈ d.F, ∃ i, d.label i = A) ∧
+  ∀ (x : I) (S : Set I),
+    (∀ t : Finset ℕ, (t : Set ℕ) ⊆ d.label x → ¬{i ∈ S | (t : Set ℕ) ⊆ d.label i}.Countable) →
+    ∃ a, d.tip a = x ∧ d.row a ⊆ S ∧ (d.row a).Infinite
+
 /-- Diamond gives a system whose label filter has gaps and single selections. -/
 theorem exists_system (h : Diamond) :
-    ∃ d : System, CofiniteBasis d.F ∧ Gaps d.F ∧ Rothberger d.F := by
+    ∃ d : System, CofiniteBasis d.F ∧ Gaps d.F ∧ Rothberger d.F ∧ d.Full := by
   classical
   obtain ⟨o⟩ := exists_oracle h
   obtain ⟨C, hC⟩ := schedule h
@@ -130,15 +138,26 @@ theorem exists_system (h : Diamond) :
     rw [past, dite_eq_right hi]
     exact subset_univ _
   choose V hv using fun a ↦ (hs a).attached
+  have onto : ∀ A ∈ F, ∃ i, B i = A := by
+    intro A ha
+    obtain ⟨i, hi⟩ := appears hc ha
+    obtain ⟨j, hij, hj⟩ := o.late A i
+    exact ⟨j, ((hs j).put (hj.symm ▸ (hc i j hij.le).1 hi)).trans hj⟩
+  have guess : ∀ (x : I) (S : Set I),
+      (∀ t : Finset ℕ, (t : Set ℕ) ⊆ B x → ¬{i ∈ S | (t : Set ℕ) ⊆ B i}.Countable) →
+      ∃ a, o.tip a = x ∧ (p a).R ⊆ S ∧ (p a).R.Infinite := by
+    intro x S hh
+    obtain ⟨a, hx, hs', hr⟩ := o.ready B x S hh
+    refine ⟨a, hx, (hv a).pool.trans hs', (hv a).hit ?_⟩
+    refine ⟨hr.1, hr.2.1, fun t ht b hb ↦ ?_⟩
+    rw [hp a _ hr.2.1] at ht
+    obtain ⟨y, hy, hy', hby, hty⟩ := hr.2.2 t ht b hb
+    exact ⟨y, hy, hy', hby, hty.trans (hsub _ _)⟩
   let d : System := {
     F := F
     label := B
     mem := fun i ↦ hle i (p i).mem
-    onto := by
-      intro A ha
-      obtain ⟨i, hi⟩ := appears hc ha
-      obtain ⟨j, hij, hj⟩ := o.late A i
-      exact ⟨j, ((hs j).put (hj.symm ▸ (hc i j hij.le).1 hi)).trans hj⟩
+    base := fun A ha ↦ (onto A ha).imp fun _ he ↦ he.subset
     row := fun a ↦ (p a).R
     tip := o.tip
     below := fun a ↦ (hv a).below
@@ -154,20 +173,16 @@ theorem exists_system (h : Diamond) :
       refine ⟨D, hle a hD, fun i hi ↦ ?_⟩
       rw [← hp a i ((hv a).below hi)]
       exact hs' i hi
-    guess := by
+    hit := by
       intro x S hh
-      obtain ⟨a, hx, hs', hr⟩ := o.ready B x S hh
-      refine ⟨a, hx, (hv a).pool.trans hs', (hv a).hit ?_⟩
-      refine ⟨hr.1, hr.2.1, fun t ht b hb ↦ ?_⟩
-      rw [hp a _ hr.2.1] at ht
-      obtain ⟨y, hy, hy', hby, hty⟩ := hr.2.2 t ht b hb
-      exact ⟨y, hy, hy', hby, hty.trans (hsub _ _)⟩
+      obtain ⟨a, hx, hsub, hi⟩ := guess x S hh
+      exact ⟨a, hx, hi.mono (subset_inter Subset.rfl hsub)⟩
     quiet := by
       intro f
       obtain ⟨a, hl, hf, _, _, hg⟩ := o.guess ⊥ ∅ f
       exact ⟨a, hl, subset_empty_iff.mp ((hv a).pool.trans
         (hg.subset.trans inter_subset_left)), hf⟩ }
-  refine ⟨d, ⟨?_, (hle ⊥).trans (p ⊥).T.cof⟩, ?_, ?_⟩
+  refine ⟨d, ⟨?_, (hle ⊥).trans (p ⊥).T.cof⟩, ?_, ?_, onto, guess⟩
   · apply forall_mem_nonempty_iff_neBot.mp
     intro A ha
     obtain ⟨i, hi⟩ := appears hc ha

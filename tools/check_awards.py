@@ -102,33 +102,57 @@ class Record:
 
 
 def load_records(catalogue: Path = CATALOGUE, solutions: Path = SOLUTIONS) -> list[Record]:
-    from topology_by_example.open_problems import load_solutions, read_catalogue_json
+    from topology_by_example.open_problems import (
+        _get_parsed_catalogue_fast,
+        load_solutions,
+        read_catalogue_json,
+    )
 
-    problems = {p["id"]: p for p in read_catalogue_json(catalogue)["problems"]}
+    fast = _get_parsed_catalogue_fast(catalogue)
+    if fast is not None:
+        # Fast Rust-parsed catalogue tuple: (pid, ..., ln=18, lm=19, ..., mq=27)
+        problems_fast: dict[str, tuple[str, str, str]] = {
+            t[0]: (str(t[18]).strip(), str(t[19]).strip(), str(t[27] or "").strip())
+            for t in fast[0][5]
+        }
+        get_meta = lambda pid: problems_fast.get(pid, ("", "", ""))  # noqa: E731
+        req_meta = lambda pid: problems_fast[pid]  # noqa: E731
+    else:
+        problems = {p["id"]: p for p in read_catalogue_json(catalogue)["problems"]}
+        get_meta = lambda pid: (  # noqa: E731
+            str(problems[pid].get("lean_name") or "").strip(),
+            str(problems[pid].get("lean_module") or "").strip(),
+            str(problems[pid].get("model_question") or "").strip(),
+        ) if pid in problems else ("", "", "")
+        req_meta = lambda pid: (  # noqa: E731
+            str(problems[pid]["lean_name"]).strip(),
+            str(problems[pid]["lean_module"]).strip(),
+            str(problems[pid].get("model_question") or "").strip(),
+        )
     out = []
     by_pid: dict[str, list] = defaultdict(list)
     for award in load_solutions(solutions):
         by_pid[award.problem_id].append(award)
     for pid in sorted(by_pid):
         awards = by_pid[pid]
-        problem = problems[pid]
+        stmt, stmt_mod, mq = req_meta(pid)
         for i, a in enumerate(awards, 1):
-            other = problems.get(a.equivalent_to, {}) if a.equivalent_to else {}
+            other_ln, other_lm, other_mq = get_meta(a.equivalent_to) if a.equivalent_to else ("", "", "")
             out.append(Record(
                 problem_id=a.problem_id,
                 resolution=a.resolution,
                 declaration=a.lean_declaration,
                 forcing=a.forcing_declaration,
-                statement=str(problem["lean_name"]).strip(),
-                statement_module=str(problem["lean_module"]).strip(),
+                statement=stmt,
+                statement_module=stmt_mod,
                 side=a.side,
-                other=str(other.get("lean_name") or "").strip(),
-                other_module=str(other.get("lean_module") or "").strip(),
+                other=other_ln,
+                other_module=other_lm,
                 negated=a.negated,
                 index=i,
                 count=len(awards),
-                model_question=str(problem.get("model_question") or "").strip(),
-                other_model_question=str(other.get("model_question") or "").strip(),
+                model_question=mq,
+                other_model_question=other_mq,
             ))
     return out
 
@@ -190,8 +214,26 @@ def _module_of(path: Path) -> str:
 
 def resolve_modules(names: set[str], lean_dir: Path = LEAN_DIR) -> dict[str, list[str]]:
     """Map each wanted declaration name to the module(s) whose source declares it."""
+    if not names:
+        return {}
+    try:
+        from topology_by_example import _query
+        native = getattr(_query, "resolve_lean_decl_modules", None)
+    except Exception:
+        native = None
+    if native is not None:
+        raw = native(
+            str(lean_dir),
+            [sub for sub, _ in SOURCE_ROOTS],
+            list(names),
+            str(DEFAULT_OUT),
+        )
+        found: dict[str, list[str]] = defaultdict(list)
+        for k, v in raw.items():
+            found[k] = v
+        return found
     shorts = {n.rsplit(".", 1)[-1] for n in names}
-    found: dict[str, list[str]] = defaultdict(list)
+    found = defaultdict(list)
     for sub, _ in SOURCE_ROOTS:
         root = lean_dir / sub
         if not root.is_dir():

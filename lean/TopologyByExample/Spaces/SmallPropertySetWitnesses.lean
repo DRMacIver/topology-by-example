@@ -853,10 +853,10 @@ theorem omegaToOmega_not_finiteCBRank :
   rw [hn] at hmem
   exact hmem
 
-/-- `[0, ω^ω]` has the homeomorphism fixed-point property: `ω^ω` is the unique point in the
-intersection of all finite Cantor–Bendixson derived sets. -/
-theorem omegaToOmega_hfpp :
-    HomeomorphismFixedPointProperty (Set.Iio omegaToOmegaSuccessor) := by
+/-- The point `ω^ω` is the only point of `[0, ω^ω]` in every finite Cantor–Bendixson derived set. -/
+private theorem omegaToOmega_iInter :
+    (⋂ n : ℕ, cbDerivedSetIter n (univ : Set (Set.Iio omegaToOmegaSuccessor))) =
+      {⟨Ordinal.omega0 ^ Ordinal.omega0, lt_add_one_ord _⟩} := by
   let top : Set.Iio omegaToOmegaSuccessor :=
     ⟨Ordinal.omega0 ^ Ordinal.omega0, lt_add_one_ord _⟩
   have htop_mem : ∀ n : ℕ, top ∈ cbDerivedSetIter n univ := by
@@ -894,39 +894,42 @@ theorem omegaToOmega_hfpp :
         | @step c _ ihc => exact cbDerivedSet_sub.trans ihc
       exact ⟨⟨Ordinal.omega0 ^ (r : Ordinal.{0}), hrlt.trans (lt_add_one_ord _)⟩,
         hmono (le_max_right _ _) hmem_r, hbr, hrlt⟩
-  have hinter : (⋂ n : ℕ, cbDerivedSetIter n (univ : Set (Set.Iio omegaToOmegaSuccessor))) =
-      {top} := by
-    ext x
-    simp only [mem_iInter, mem_singleton_iff]
-    constructor
-    · intro hx
-      have hxle : x.val ≤ Ordinal.omega0 ^ Ordinal.omega0 := Order.lt_succ_iff.mp x.property
-      rcases lt_or_eq_of_le hxle with hxlt | hxeq
-      · exfalso
-        rcases eq_or_ne x.val 0 with hx0 | hxne0
-        · exact not_mem_cbDerivedSetIter_of_lt_add_opow 0 0 x (Or.inl ⟨rfl, hx0⟩)
-            (by simp [hx0, Ordinal.omega0_pos]) (hx 1)
-        · have hlog : Ordinal.log Ordinal.omega0 x.val < Ordinal.omega0 :=
-            (Ordinal.lt_opow_iff_log_lt Ordinal.one_lt_omega0 hxne0).mp hxlt
-          obtain ⟨m, hm⟩ := Ordinal.lt_omega0.mp hlog
-          have hxlt_m : x.val < 0 + Ordinal.omega0 ^ ((m + 1 : ℕ) : Ordinal.{0}) := by
-            rw [zero_add, Ordinal.lt_opow_iff_log_lt Ordinal.one_lt_omega0 hxne0, hm]
-            exact Nat.cast_lt.mpr (Nat.lt_succ_self m)
-          exact not_mem_cbDerivedSetIter_of_lt_add_opow m 0 x
-            (Or.inr (pos_iff_ne_zero.mpr hxne0)) hxlt_m (hx (m + 1))
-      · exact Subtype.ext hxeq
-    · rintro rfl
-      exact htop_mem
-  refine ⟨fun h ↦ ?_⟩
-  have hfix : h top ∈ ⋂ n : ℕ, cbDerivedSetIter n (univ : Set (Set.Iio omegaToOmegaSuccessor)) := by
+  ext x
+  simp only [mem_iInter, mem_singleton_iff]
+  constructor
+  · intro hx
+    have hxle : x.val ≤ Ordinal.omega0 ^ Ordinal.omega0 := Order.lt_succ_iff.mp x.property
+    rcases lt_or_eq_of_le hxle with hxlt | hxeq
+    · exfalso
+      rcases eq_or_ne x.val 0 with hx0 | hxne0
+      · exact not_mem_cbDerivedSetIter_of_lt_add_opow 0 0 x (Or.inl ⟨rfl, hx0⟩)
+          (by simp [hx0, Ordinal.omega0_pos]) (hx 1)
+      · have hlog : Ordinal.log Ordinal.omega0 x.val < Ordinal.omega0 :=
+          (Ordinal.lt_opow_iff_log_lt Ordinal.one_lt_omega0 hxne0).mp hxlt
+        obtain ⟨m, hm⟩ := Ordinal.lt_omega0.mp hlog
+        have hxlt_m : x.val < 0 + Ordinal.omega0 ^ ((m + 1 : ℕ) : Ordinal.{0}) := by
+          rw [zero_add, Ordinal.lt_opow_iff_log_lt Ordinal.one_lt_omega0 hxne0, hm]
+          exact Nat.cast_lt.mpr (Nat.lt_succ_self m)
+        exact not_mem_cbDerivedSetIter_of_lt_add_opow m 0 x
+          (Or.inr (pos_iff_ne_zero.mpr hxne0)) hxlt_m (hx (m + 1))
+    · exact Subtype.ext hxeq
+  · rintro rfl
+    exact htop_mem
+
+/-- `[0, ω^ω]` has the homeomorphism fixed-point property: `ω^ω` is the unique point in the
+intersection of all finite Cantor–Bendixson derived sets. -/
+theorem omegaToOmega_hfpp :
+    HomeomorphismFixedPointProperty (Set.Iio omegaToOmegaSuccessor) := by
+  refine ⟨fun h ↦ ⟨⟨Ordinal.omega0 ^ Ordinal.omega0, lt_add_one_ord _⟩, ?_⟩⟩
+  have hfix : h ⟨Ordinal.omega0 ^ Ordinal.omega0, lt_add_one_ord _⟩ ∈
+      ⋂ n : ℕ, cbDerivedSetIter n (univ : Set (Set.Iio omegaToOmegaSuccessor)) := by
     rw [mem_iInter]
     intro n
     have himg := cbDerivedSetIter_image_homeomorph h n univ
     rw [image_univ_of_surjective h.surjective] at himg
     rw [← himg]
-    exact ⟨top, htop_mem n, rfl⟩
-  rw [hinter, mem_singleton_iff] at hfix
-  exact ⟨top, hfix⟩
+    exact ⟨_, mem_iInter.mp (omegaToOmega_iInter ▸ mem_singleton _) n, rfl⟩
+  rwa [omegaToOmega_iInter, mem_singleton_iff] at hfix
 
 /-- The disjoint sum of two copies of `[0, ω^ω]` does not have the homeomorphism fixed-point
 property (swapping the two summands has no fixed points). -/
