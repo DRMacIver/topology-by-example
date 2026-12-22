@@ -1,0 +1,368 @@
+# Which combinations of the thirteen properties occur?
+
+22 December 2026
+
+This continues [Topological properties of a universe](universe-properties.md). Thirteen of
+the properties chosen there have exact set-theoretic translations, and the known implications
+leave 101 assignments. The task is to find universes realising them.
+
+**At least 33 of the 101 occur.** The library's models give 11 of these. The other 22 come from
+published models and from a few general ways of changing one property while keeping the rest.
+Six more models are placed only up to a short list of possibilities, and they add at least five
+further combinations. So **at least 38 occur, and 33 of them are identified**. What is left mostly
+involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
+
+Everything new here is an ordinary mathematical argument or a citation, not a Lean proof. The
+[sources section](#how-far-each-source-was-checked) says which publications I read.
+
+## The 101 assignments
+
+Five are special.
+
+| | With a Souslin tree | Souslin's hypothesis |
+|---|---|---|
+| CH | models 1, 5a | Jensen |
+| $\mathfrak t>\aleph_1$ | models 6b, 7a | [mixed iteration](#the-mixed-iteration), without $\mathrm{MA}(\aleph_1)$ |
+| $\mathrm{MA}(\aleph_1)$ | impossible | models 4, 6, 8, 10, 12 |
+
+In the other 96 both CH and $\mathrm{MA}(\aleph_1)$ fail and $\mathfrak t=\aleph_1$. They form
+sixteen cells of six. The cell fixes $\mathfrak s,\mathfrak b,\mathfrak d$ and the two category
+numbers, each either $\aleph_1$ (written 1) or larger (written $>$). Where these leave
+Borel's conjecture or the partition of $[0,1]$ open, that is fixed too. Within a cell there are
+three possible rows for cardinal arithmetic:
+
+* **power**, where $2^{\aleph_1}>\mathfrak c$,
+* **plain**, where $2^{\aleph_1}=\mathfrak c$ and there is no uncountable $Q$-set,
+* **$Q$**, where there is an uncountable $Q$-set, and hence $2^{\aleph_1}=\mathfrak c$.
+
+Each may come with a Souslin tree (T) or without one (S, for Souslin's hypothesis).
+An entry names a model. A dash marks an assignment not settled here.
+
+| Cell | $\mathfrak s$ | $\mathfrak b$ | $\mathfrak d$ | cov | non | | power T | power S | plain T | plain S | $Q$ T | $Q$ S |
+|---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
+| 1 | > | > | > | > | > | | 7b | – | tree | PFA(S)[S] | – | – |
+| 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
+| 2B | > | > | > | 1 | > | Borel | Mathias | – | Mathias | – | – | – |
+| 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | – | – |
+| 4 | > | 1 | > | 1 | > | | d | d | e | e | e | e |
+| 5 | 1 | > | > | > | > | | Hechler | – | Hechler | – | – | – |
+| 6 | 1 | > | > | 1 | > | not Borel | r/Hechler | r/MA | r/Hechler | r/MA | – | – |
+| 6B | 1 | > | > | 1 | > | Borel | Laver | – | 11 | – | – | – |
+| 7 | 1 | 1 | > | > | > | | random it. | – | A | – | – | – |
+| 8 | 1 | 1 | > | > | 1 | | 5b | – | 2, 3 | a | Cohen/$Q$ | a |
+| 9 | 1 | 1 | > | 1 | > | | r/Cohen | – | r/Cohen | – | – | – |
+| 10 | 1 | 1 | > | 1 | 1 | | Miller | – | 13 | – | – | – |
+| 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | f | f | f | f |
+| 11P | 1 | 1 | 1 | 1 | > | partition | r/CH | – | 9 | – | – | – |
+| 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | c | c | b, c | c |
+| 12P | 1 | 1 | 1 | 1 | 1 | partition | short | – | B, short | – | b | – |
+
+Here r/V means many random reals over the model V, FS is the Fischer–Steprāns model, and
+*tree* and *short* refer to the constructions below. The letters a to f each mark a
+model which realises **at least one** of the places with that letter. They are not
+counted among the 33.
+
+* **a** is [Switzer's special tree model](https://arxiv.org/abs/2203.04186), with length
+  $\omega_2$. It has $\mathfrak s=\operatorname{non}(\mathcal M)=\aleph_1$, large
+  $\operatorname{cov}(\mathcal M)$ and every Aronszajn tree special. I do not know whether it has
+  an uncountable $Q$-set.
+* **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
+  $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
+  tree. What is missing is whether $[0,1]$ has the partition.
+* **c** is [Miller's partition model](https://doi.org/10.1017/jsl.2022.68). It has the Sacks property
+  and no partition.
+* **d** and **e** are the model of $\mathfrak u=\aleph_1<\mathfrak s=\aleph_2$, due to Blass and Shelah, in the form given
+  by [Guzmán and Kalajdzievski, Section 5](https://arxiv.org/abs/2012.02306). As $\mathfrak b$ and
+  $\operatorname{cov}(\mathcal M)$ are at most $\mathfrak r\le\mathfrak u$, both are $\aleph_1$. Also
+  $\mathfrak d$ and $\operatorname{non}(\mathcal M)$ are at least $\mathfrak s$. For d the ground has
+  $2^{\aleph_1}=\aleph_3$, and for e it satisfies GCH.
+* **f** is a countable-support iteration of length $\omega_2$ over GCH, alternating random forcing with
+  Miller's posets for destroying partitions. All steps are proper and $\omega^\omega$-bounding, so
+  $\mathfrak d=\aleph_1$. The random reals make
+  $\operatorname{non}(\mathcal M)\ge\operatorname{cov}(\mathcal N)=\aleph_2$. A partition into
+  $\aleph_1$ closed sets appears at an intermediate stage, and bookkeeping destroys it later.
+
+There is one more partial result. Dow and Brendle have models with a $Q$-set in which
+$\mathfrak p=\aleph_1$ and $\mathfrak b=\mathfrak d=\mathfrak c$, as reported by
+[Miller](https://arxiv.org/abs/math/0212335). They use $\sigma$-centred posets. This points to
+the $Q$ T place in cell 1 or cell 5, depending on $\mathfrak s$.
+
+## Changing one thing at a time
+
+### Raising the power of $\aleph_1$
+
+Suppose a model is obtained over CH by a forcing of size at most $\aleph_2$ which has the $\aleph_2$
+chain condition, preserves $\aleph_1$ and makes $\mathfrak c=\aleph_2$. Start instead with
+$$
+\mathrm{CH}+\diamondsuit+2^{\aleph_1}=\aleph_3.
+$$
+Such a ground is obtained from $L$ by adding $\aleph_3$ subsets of $\omega_1$ with countable
+conditions. Now $2^{\aleph_1}=\aleph_3>\mathfrak c$ in the end.
+
+This works for any construction that needs only CH and handles at most $\aleph_2$ tasks. In particular
+it covers countable-support iterations of length $\omega_2$ of definable proper posets of size
+continuum, such as Mathias, Laver and Miller forcing. The chain condition and the reflection of sets of
+$\aleph_1$ reals use only CH. It also covers finite-support iterations of length
+$\omega_2$ of definable ccc posets and measure algebras. It fails for iterations that
+must treat every subset of $\omega_1$, such as those for Martin's axiom or for $Q$-sets.
+
+### Removing $Q$-sets
+
+There are four convenient ways to have no uncountable $Q$-set when $2^{\aleph_1}=\mathfrak c$.
+It is enough to treat a set $X$ of size $\aleph_1$, since subsets of $Q$-sets are $Q$-sets.
+Subsets of $X$ which are relatively $F_\sigma$ are of the form $X\cap F_c$, with a real code $c$.
+
+In the first three methods, work in the ground model with names $x_\xi$, $\xi<\omega_1$, for the
+members of $X$. In each case a subset $A$ of $X$ is defined from bits at distinct coordinates. If it is
+relatively $F_\sigma$, fix a condition $p_0$ and a name $c$ such that $p_0$ forces
+$A=X\cap F_c$. We find a $\xi$ for which some $p\le p_0$ decides whether $x_\xi\in F_c$, and so
+decides the bit for $\xi$, but $p$ carries no information about that coordinate. This is a contradiction,
+since $p$ can be strengthened to give the bit the other value.
+
+1. **Add at least $\aleph_1$ Cohen reals, or at least $\aleph_1$ random reals**, by the usual
+   product or measure algebra. Each name $x_\xi$ has a countable support $S_\xi$. Choose distinct
+   coordinates $\gamma_\xi\notin S_\xi$ and let $A=\{x_\xi:r_{\gamma_\xi}(0)=1\}$. Let $S$ be a
+   countable support for both $c$ and $p_0$, and take $\xi$ with $\gamma_\xi\notin S$. The deciding
+   condition $p$ can be found with support in $S\cup S_\xi$. In the measure algebra it meets both values
+   of the bit in positive measure, by independence.
+
+2. **A finite-support iteration of length $\omega_1$** that adds a Cohen real $c_\beta$ at
+   uncountably many stages. By the countable chain condition each $x_\xi$ is a name at a countable stage, and so
+   is $c$. Choose distinct $\beta_\xi$ such that $x_\xi$ is a name at stage $\beta_\xi$, and use
+   $A=\{x_\xi:c_{\beta_\xi}(0)=1\}$. Take $\xi$ with $\beta_\xi$ beyond the stage of $c$ and the support of
+   $p_0$. Then $p$ can be found below stage $\beta_\xi$.
+
+3. **A finite-support iteration of length $\omega_2$ of ground-model Suslin ccc posets**, meaning
+   ccc posets on sets of reals whose order and incompatibility are analytic with ground parameters. We
+   require a definable bit at each stage which the trivial condition leaves undecided. For Hechler
+   forcing take the parity of the first value of the generic function, and for random forcing the first bit. For
+   $S\subseteq\omega_2$ the iteration $P_S$ using only stages in $S$ is a complete suborder, and every
+   real has a name in $P_S$ for some countable $S$. Choose $S_\xi$ for $x_\xi$ and distinct stages
+   $\beta_\xi\notin S_\xi$. Let $S$ serve for both $c$ and $p_0$, and take $\xi$ with $\beta_\xi\notin S$. Now
+   $p$ can be found in $P_{S\cup S_\xi}$, and so it says nothing about stage $\beta_\xi$.
+
+4. **Force with a Souslin tree**, by
+   [Moore, Hrušák and Džamonja, Theorems 6.15 and 6.16](https://arxiv.org/abs/math/0608641).
+   This also makes $\mathfrak t=\aleph_1$. The same paper shows in Theorems 6.6 and 6.16 that
+   there are no $Q$-sets in the usual countable-support models of length $\omega_2$, such as the
+   Sacks, Miller, Laver and Mathias models. The relevant diamond is for an invariant with a finite value.
+
+### Forcing with one of many Souslin trees
+
+Call a Souslin tree $T$ *free* if the product of the cones above any finitely many distinct nodes of
+the same level is ccc. Diamond gives such a tree. Suppose $T$ is free in $V$ and force with
+$T$. The first three points hold for any Souslin tree.
+
+* No reals are added. As $T$ is ccc of size $\aleph_1$, each family of $\aleph_1$ reals in the
+  extension is contained in such a family in $V$. Therefore each of $\mathfrak s$, $\mathfrak b$,
+  $\mathfrak d$, $\operatorname{cov}(\mathcal M)$ and $\operatorname{non}(\mathcal M)$ is greater
+  than $\aleph_1$ after forcing exactly when it was before.
+* The values of $\mathfrak c$ and $2^{\aleph_1}$ do not change if $\mathfrak c\ge\aleph_2$.
+* There are no uncountable $Q$-sets, and $\mathfrak t=\aleph_1$.
+* A Souslin tree remains. Take a node $s$ off the generic branch and let $t$ be the node of the branch at the same
+  level. The product of the cones above $s$ and $t$ is ccc, so the cone above $s$ is still ccc.
+
+Finite-support iterations of $\sigma$-centred posets keep a ground tree free. A product of finitely many
+of its cones is ccc, and a $\sigma$-centred poset still forces this to be so.
+At a limit take an uncountable antichain in the product of the iteration with the cones. If the
+cofinality is $\omega$, uncountably many conditions belong to one earlier stage. If it is larger, thin out their supports to a
+$\Delta$-system and restrict to a stage above the root. Either way an earlier product fails to be ccc.
+This gives two entries.
+
+* **Cell 1, plain T.** Begin with diamond and GCH, and iterate $\sigma$-centred posets of size $\aleph_1$ to
+  get $\mathrm{MA}(\sigma\text{-centred})$ with $\mathfrak c=2^{\aleph_1}=\aleph_2$ and a free tree.
+  All the cardinals in the cell are then $\aleph_2$. Force with the tree.
+* **Cell 3, plain T.** Do the same over the
+  Fischer–Steprāns model (Fund. Math. 201 (2008), 283–293) described below.
+
+Forcing over $\mathrm{PFA}(S)$ with its coherent tree instead gives cell 1, plain S. The cardinal
+values follow in the same way, and in this extension every Aronszajn tree is special.
+This entry uses a supercompact cardinal.
+
+### Adding many random reals
+
+Let $\lambda\ge\aleph_2$ and add $\lambda$ random reals to $V$ with the measure algebra.
+
+* Every new function is dominated by an old one. So $\mathfrak b$ and $\mathfrak d$ are greater than
+  $\aleph_1$ exactly when they were in $V$.
+* The first $\aleph_1$ random reals form a nonnull set, as a null set has a countable support. Hence
+  $\mathfrak s$ and $\operatorname{cov}(\mathcal M)$, which are at most
+  $\operatorname{non}(\mathcal N)$, are $\aleph_1$.
+* Any $\aleph_1$ null sets are avoided by a further random real. Hence
+  $\operatorname{non}(\mathcal M)\ge\operatorname{cov}(\mathcal N)>\aleph_1$.
+* There is no uncountable $Q$-set if $2^{\aleph_1}=\mathfrak c$, by the first method above.
+* Old Souslin trees survive, since measure algebras have property K.
+* Old strong measure zero sets keep strong measure zero, since every new sequence of positive numbers is
+  bounded below by an old one.
+
+The result depends only on $\mathfrak b$ and $\mathfrak d$ in the ground.
+
+* **Cell 6**: ground with $\mathfrak b>\aleph_1$. Take the Hechler model for T. All its sets of size $\aleph_1$ have
+  strong measure zero because $\operatorname{cov}(\mathcal M)>\aleph_1$, so Borel's conjecture fails
+  after adding the random reals.
+* **Cell 9**: ground with $\mathfrak b=\aleph_1<\mathfrak d$. Take the Cohen model.
+* **Cell 11P**: ground CH. Here $[0,1]$ is a union of $\aleph_1$ disjoint nonempty closed sets by a
+  [theorem of Miller](../../content/axioms/interval-aleph-one-closed-partition.md).
+
+For Souslin's hypothesis use **Laver's theorem** that a measure algebra adds no Souslin tree over
+$\mathrm{MA}(\aleph_1)$. Take the ground with $\mathfrak c=2^{\aleph_1}=\aleph_2$ and GCH from
+$\aleph_2$ upwards. Again $\mathfrak b>\aleph_1$ and uncountable sets of strong measure zero survive.
+
+* With $\lambda=\aleph_2$ we get cell 6, plain S.
+* With $\lambda=\aleph_{\omega_1}$ we have $\mathfrak c=\lambda$ and
+  $2^{\aleph_1}=\lambda^{\aleph_1}=\lambda^+$. This is cell 6, power S, so Souslin's hypothesis holds
+  with $\aleph_1<\mathfrak c<2^{\aleph_1}$.
+
+### A short iteration giving the partition
+
+This gives a universe with $\mathfrak d=\operatorname{non}(\mathcal M)=\aleph_1$ in which
+$[0,1]$ splits into $\aleph_1$ closed sets, over **any** ground.
+[Fischer and Schembecker, Theorem 3.14](https://arxiv.org/abs/2312.09994) have a similar ccc
+construction. Here is a version for Cantor space. It suffices by a theorem of Brian, quoted in that
+paper, that the possible sizes of partitions into closed sets are the same for all uncountable
+Polish spaces.
+
+Suppose we have countably many disjoint closed sets $C_n\subseteq 2^\omega$. A condition consists of
+finitely many disjoint clopen sets $W_0,\ldots,W_{m-1}$, with $W_i$ disjoint from
+$C_0,\ldots,C_{m-1}$, and finite sets $F_i\subseteq W_i\setminus\bigcup_nC_n$. To strengthen it, shrink the $W_i$,
+enlarge the $F_i$ within them, and increase $m$. We allow empty $W_i$, and pad the list of $C_n$ with empty sets if
+necessary. We can always increase $m$: shrink the old $W_i$ around the finite sets $F_i$ to avoid the closed set $C_m$, and
+add an empty piece. Conditions with the same clopen sets are
+compatible, so the poset is $\sigma$-centred. Let $K_i$ be the intersection of
+the sets $W_i$ in the generic filter.
+
+The $K_i$ are closed, disjoint from one another and from every $C_n$. Each ground point $x$ outside
+$\bigcup_nC_n$ lies in some $K_i$. For if $x$ is not in any $F_i$, first shrink the $W_i$ around the finite sets
+$F_i$ to avoid $x$, and then add a new piece containing $x$ with $x$ in its finite set. New pieces
+must avoid the first few $C_n$, which is possible as $x$ is in none of them.
+
+Iterate $\omega_1$ times with finite supports, adding the new $K_i$ to the list of $C_n$ each time.
+Every real appears at a countable stage, so it is covered at the next one. Dropping empty sets
+leaves a partition into closed sets. Each piece is nowhere dense, since a condition can be strengthened to leave out a clopen part of any
+given basic open set. So the partition is uncountable by Baire's theorem, and it has exactly $\aleph_1$ pieces. This makes
+$\mathfrak d=\aleph_1$ by the [earlier argument](universe-properties.md). The Cohen
+reals added at limit stages form a nonmeagre set. The iteration has size at most $\mathfrak c$, keeps ground Souslin trees and
+changes neither $\mathfrak c$ nor $2^{\aleph_1}$. There are no uncountable $Q$-sets, by the
+second method. Over a ground with a Souslin tree and $\mathfrak c=\aleph_2$ this is **cell 12P**, in the power or the
+plain row according to $2^{\aleph_1}$ in the ground.
+
+### Making one ground set a $Q$-set
+
+This gives **cell 8, $Q$ T**. Start with GCH and a Souslin tree. Fix a set $X\subseteq2^\omega$ of size
+$\aleph_1$. First add $\aleph_1$ Cohen reals $c_\beta$. Then iterate $\omega_2$ times with finite
+supports. At stage $\delta$ take a subset $Y_\delta$ of $X$ and force with finite sets of requirements of
+the forms
+$$
+[s]\subseteq U_n,\qquad x\notin U_n\ (x\in Y_\delta),
+$$
+where no $s$ and $x$ in requirements for the same $n$ have $x\in[s]$. Then
+$X\cap\bigcap_nU_n=X\setminus Y_\delta$. Bookkeeping treats all subsets of $X$, so $X$ is a
+$Q$-set in the end. The posets are $\sigma$-centred and the Souslin tree survives. Cohen
+reals appear cofinally, so $\operatorname{cov}(\mathcal M)=\mathfrak c=\aleph_2$.
+
+It remains to see that the $c_\beta$ form a nonmeagre set. Then
+$\mathfrak s$, $\mathfrak b$ and $\operatorname{non}(\mathcal M)$ are all $\aleph_1$.
+A dense set of conditions have the form $(q,r)$, where $q$ is a finite piece of the Cohen part and each
+$r(\delta)$ is an actual finite set of requirements, with membership in $Y_\delta$ forced by the
+earlier part. Two of these are compatible exactly when their coordinatewise union is
+consistent, and then the union is a condition. Let $(K_n)$ be names for closed nowhere dense sets. There is a
+countable set $\Sigma$ of such conditions such that, for every $n$ and basic open $u$, whenever $K_n$ misses some basic
+$v\subseteq u$ this is forced for one such $v$ by a member of $\Sigma$ in the generic filter. Choose
+$\beta$ not mentioned in $\Sigma$. Suppose $p$ forces $c_\beta\in K_n$, and let $u$ be the part of
+$c_\beta$ specified by $p$. In a generic extension containing $p$ find $v\supseteq u$ and
+$p'\in\Sigma$ in the filter forcing $K_n\cap[v]=\varnothing$. The union of $p$ and $p'$ is a condition that says no more
+about $c_\beta$ than $p$ does. Extend it by $v\subseteq c_\beta$. This contradicts the choice of $p$.
+Hence $c_\beta$ lies in no $K_n$.
+
+### The mixed iteration
+
+This gives $\mathfrak t>\aleph_1$ and Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$.
+Start with GCH. In a finite-support iteration of length $\omega_2$ treat all $\sigma$-centred posets
+of size $\aleph_1$, and specialise all Aronszajn trees with the usual finite partial functions.
+Given $\aleph_1$ dense sets in a larger $\sigma$-centred poset, close under $\aleph_1$ many choices to get a
+$\sigma$-centred suborder of size $\aleph_1$ in which they remain dense. So in the end
+$\mathrm{MA}(\sigma\text{-centred})$ holds for $\aleph_1$ dense sets, $\mathfrak t>\aleph_1$,
+and there are no Souslin trees.
+
+Both kinds of poset preserve randomness over countable models in the sense used by
+[Switzer, Corollary 3.7](https://arxiv.org/abs/2203.04186), which records this for the specialising posets as a
+result of Chodounský and Zapletal, and quotes it for $\sigma$-centred posets and finite-support iterations from
+Bartoszyński and Judah. So no random real is added over the ground. The ground model's null sets
+cover the reals, and as CH held there $\operatorname{cov}(\mathcal N)=\aleph_1$. But
+$\mathrm{MA}(\aleph_1)$ implies $\operatorname{cov}(\mathcal N)>\aleph_1$.
+
+## The remaining named models
+
+* **Mathias (2B).** Here $\mathfrak h=\aleph_2$, so $\mathfrak s$ and $\mathfrak b$ are large. The
+  Laver property gives $\operatorname{cov}(\mathcal M)=\aleph_1$. Borel's conjecture holds by
+  [Laver](https://doi.org/10.1007/BF02392416). Ground Souslin trees survive a single step: Mathias
+  forcing is a $\sigma$-closed poset followed by a $\sigma$-centred one. For a $\sigma$-closed poset, an
+  uncountable antichain in the tree would be traced by a decreasing $\omega_1$-sequence of conditions deciding
+  its members, so it would already exist in the ground. Miyamoto's theorem on countable-support
+  iterations finishes the argument.
+* **Laver (6B).** This is model 11, whose Souslin tree was treated in the
+  [earlier note](topological-extremes.md). For the power row only the ground changes.
+* **Fischer–Steprāns (3).** Their Theorem 6.5 with $\kappa=\aleph_1$ gives
+  $\mathfrak b=\aleph_1<\mathfrak s=\aleph_2$ by a finite-support iteration of length $\omega_2$. Its steps
+  add Cohen reals or are $\sigma$-centred, so $\operatorname{cov}(\mathcal M)=\aleph_2$ and a free ground
+  tree stays free. Also $\operatorname{non}(\mathcal M)\ge\mathfrak s$. For $\kappa=\aleph_1$ the induction uses
+  only CH at intermediate stages, so the ground may have $2^{\aleph_1}=\aleph_3$. This gives the power row.
+* **Hechler (5).** The finite-support iteration of Hechler forcing of length $\omega_2$ has
+  $\operatorname{add}(\mathcal M)=\aleph_2$, and $\mathfrak s=\aleph_1$ by Baumgartner and Dordal. The posets
+  are $\sigma$-centred and Suslin, so the third method removes $Q$-sets.
+* **Iterated random forcing (7).** This is model A. Finite-support iterations of Suslin ccc
+  posets over CH keep $\mathfrak s=\aleph_1$ by Judah and Shelah, so again the power row needs only a
+  different ground.
+* **Miller (10).** This is model 13. The small uniformity number gives a parametrised diamond and hence a
+  Souslin tree, by Theorems 4.7 and 7.12 of
+  [Moore, Hrušák and Džamonja](https://arxiv.org/abs/math/0608641), in both rows.
+* **Sacks (12P).** Model B has the partition by Theorems 6.6 and 7.6 of the same paper. The first note left
+  this blank.
+
+## What remains
+
+Of the 68 assignments not identified, 45 have Souslin's hypothesis and 23 a Souslin tree. By row, 19 are power,
+18 plain and 31 $Q$. Cell 2 is the only one with no model at all.
+
+I found no new implication, so 101 may still be too large. These steps seem most useful.
+
+1. **Settle the partial results.** For d and e the likely answer is that a ground Souslin tree survives. One would adapt the
+   Laver argument of the [earlier note](topological-extremes.md) to Miller forcing guided by a filter, ranking its
+   splitting nodes by positive sets of successors. That would fill the power T place in cell 4. Doing the same for a
+   free tree and then forcing with it would fill plain T. Similar arguments may decide the tree in c
+   and f. It also remains to decide whether Switzer's model has a $Q$-set, whether the Judah–Shelah model has the
+   partition, and what $\mathfrak s$ is in the models of Dow and Brendle.
+2. **Interleave tree specialisation with the countable-support models.** Under CH there is a proper poset that
+   specialises an Aronszajn tree without adding reals. If each preservation theorem survives this, there will be
+   models of Souslin's hypothesis in cells 2B, 6B, 10 and 12 or 12P. The rows need
+   separate attention, as the posets are no longer definable from a real.
+3. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large
+   $\mathfrak b$ and $\mathfrak s$?** This is cell 2. One would modify the Mathias model to keep one uncountable set
+   of strong measure zero.
+4. **Can an uncountable $Q$-set coexist with Borel's conjecture?** A refutation would remove four assignments.
+   Judah and Shelah note that a $Q$-set need not have strong measure zero, so the obvious refutation
+   fails.
+
+For the library, the best first targets are the random extension over Cohen and Hechler models, the short
+partition iteration, and the $Q$-set iteration. They use only ccc posets and finite supports or
+products, which the library already has.
+
+## How far each source was checked
+
+* **Read for the statements used**: Fischer–Steprāns, Fischer–Schembecker, Guzmán–Kalajdzievski (Section 5), the paper of
+  Cruz-Chapital, Fischer, Guzmán and Šupina on partition forcing (introduction), Judah–Shelah on $Q$-sets
+  (introduction), Miller on MAD $Q$-sets, Moore–Hrušák–Džamonja, and Switzer. Switzer also
+  states Laver's theorem on random reals with a sketch of the proof. I could not access
+  Laver's paper. Brian's theorem and Miller's partition model are quoted from the papers above.
+* **Quoted from a search result or the earlier note, not checked**: Laver on the Mathias model, and
+  the facts about $\mathrm{PFA}(S)[S]$.
+* **Used as standard, not looked up**: Jensen's model of CH with Souslin's hypothesis, Baumgartner–Dordal,
+  Judah–Shelah on Suslin forcing, the existence of free Souslin trees under diamond, and Miyamoto's
+  iteration theorem for the Mathias model.
+
+The [data file](universe-combinations.yaml) lists every entry. `uv run tools/universe_properties.py
+coverage` checks that the cells contain each of the 101 assignments exactly once, that no assignment
+is counted twice, computes how many more the partial results must add, and that all 18 library models are placed consistently with their known values.
+
+This note was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.

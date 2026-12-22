@@ -5,7 +5,8 @@ ledger. Every entry with a consistency result on at least one side and no ZFC
 decision must be in exactly one class, together with the entries merged into one
 of these by an equivalence. ``table`` closes the recorded rules over the library's
 forcing models. ``count`` counts the assignments to the exact properties that the
-rules allow.
+rules allow. ``coverage`` checks the list of realised assignments in
+``notes/forcing/universe-combinations.yaml`` and shows what remains.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "notes/forcing/universe-properties.yaml"
+COMBINATIONS = ROOT / "notes/forcing/universe-combinations.yaml"
 RELATIONS = ("equivalent", "negation", "related")
 Literal = tuple[str, bool]
 Rule = tuple[tuple[Literal, ...], Literal, str]
@@ -150,7 +152,8 @@ def table(data: dict) -> int:
     return 0
 
 
-def count(data: dict) -> int:
+def allowed_assignments(data: dict) -> tuple[list[str], list[tuple[bool, ...]]]:
+    """The exact properties and the assignments to them that the rules permit."""
     codes = [item["code"] for item in data["classes"] if item["tier"] == "exact"]
     active = [
         rule
@@ -166,6 +169,11 @@ def count(data: dict) -> int:
             for premises, conclusion, _ in active
         ):
             allowed.append(values)
+    return codes, allowed
+
+
+def count(data: dict) -> int:
+    codes, allowed = allowed_assignments(data)
     print(
         f"{len(allowed)} of {2 ** len(codes)} assignments to {', '.join(codes)} are allowed"
     )
@@ -185,12 +193,81 @@ def count(data: dict) -> int:
     return 0
 
 
+def coverage(data: dict) -> int:
+    codes, allowed = allowed_assignments(data)
+    listed = yaml.safe_load(COMBINATIONS.read_text())
+
+    def unique(values: dict[str, bool]) -> tuple[bool, ...]:
+        found = [
+            point
+            for point in allowed
+            if all(point[codes.index(name)] is value for name, value in values.items())
+        ]
+        if len(found) != 1:
+            raise ValueError(f"{values} fits {len(found)} allowed assignments")
+        return found[0]
+
+    def place(cell: str, row: str, souslin: bool) -> tuple[bool, ...]:
+        base = {"BN": False, "Co": False, "C": False, "O": not souslin}
+        return unique(base | listed["cells"][cell] | listed["rows"][row])
+
+    grid = list(itertools.product(listed["cells"], listed["rows"], (True, False)))
+    every = [place(*key) for key in grid] + [
+        unique(item["values"]) for item in listed["special"]
+    ]
+    if len(set(every)) != len(every) or set(every) != set(allowed):
+        raise ValueError("the cells do not list every allowed assignment exactly once")
+
+    done = {
+        place(item["cell"], item["row"], item["souslin"]): list(map(str, item["by"]))
+        for item in listed["realised"]
+    }
+    if len(done) != len(listed["realised"]):
+        raise ValueError("an assignment is listed twice")
+    done |= {
+        unique(item["values"]): list(map(str, item["by"])) for item in listed["special"]
+    }
+    for item in listed["undetermined"]:
+        if any(place(**option) in done for option in item["one_of"]):
+            raise ValueError(f"{item['by']} may already be covered")
+
+    groups = [
+        {place(**option) for option in item["one_of"]}
+        for item in listed["undetermined"]
+    ]
+    extra = min(len(set(choice)) for choice in itertools.product(*groups))
+
+    # Each library model must be credited to an assignment that it can have.
+    by_model = model_values(data)
+    for values, sources in done.items():
+        for source in sources:
+            if source in by_model:
+                known = by_model[source][1]
+                for code, value in zip(codes, values, strict=True):
+                    if known.get(code, value) is not value:
+                        raise ValueError(f"model {source} disagrees at {code}")
+    credited = {source for sources in done.values() for source in sources}
+    if missing := by_model.keys() - credited:
+        raise ValueError(f"models without an assignment: {sorted(missing)}")
+
+    print(
+        f"{len(done)} of {len(allowed)} allowed assignments are realised, and at least {extra} more"
+    )
+    for cell in listed["cells"]:
+        left = [
+            f"{row}/{'tree' if souslin else 'no tree'}"
+            for name, row, souslin in grid
+            if name == cell and place(name, row, souslin) not in done
+        ]
+        print(f"cell {cell}: {6 - len(left)} of 6, left {', '.join(left) or 'none'}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check", "table", "count"])
-    return {"check": check, "table": table, "count": count}[
-        parser.parse_args().command
-    ](load())
+    commands = {"check": check, "table": table, "count": count, "coverage": coverage}
+    parser.add_argument("command", choices=commands)
+    return commands[parser.parse_args().command](load())
 
 
 if __name__ == "__main__":

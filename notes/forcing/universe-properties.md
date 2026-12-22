@@ -142,8 +142,8 @@ $\aleph_1$ compact sets. So $\mathfrak d=\aleph_1$.
 
 There may be further restrictions among the 101. Here is what the models give, with
 the order BN X D C Hu Me R M E Z Co O Pa. Pa holds in the random model
-by a [theorem of Miller](../../content/axioms/interval-aleph-one-closed-partition.md). I have not settled
-it in the Sacks model.
+by a [theorem of Miller](../../content/axioms/interval-aleph-one-closed-partition.md). In the Sacks model it holds
+by Theorems 6.6 and 7.6 of [Moore, Hrušák and Džamonja](https://arxiv.org/abs/math/0608641).
 
 | Pattern | Models |
 |---|---|
@@ -152,7 +152,7 @@ it in the Sacks model.
 | `--+--++-+----` | 2 and 3, Cohen |
 | `--+--++++----` | A, finite-support random iteration |
 | `--+----++---+` | 9, random algebra |
-| `--+-----+---?` | B, Sacks |
+| `--+-----+---+` | B, Sacks |
 | `--+--+--+----` | 13, Miller |
 | `--+-++-+++---` | 11, Laver |
 | `-+--+++++----` | 7b, $\mathfrak p<\mathfrak b,\mathfrak s$ |
@@ -163,11 +163,7 @@ That is eleven patterns. The Dow–Tall and Judah–Shelah models of
 the earlier note give at most two more. The library models vary O very little.
 It holds in them only together with $\mathrm{MA}(\aleph_1)$.
 
-**A first set of gaps.** CH with Souslin's hypothesis would add O to the first row, as in
-Jensen's model. Borel's conjecture with Souslin's hypothesis, Pa failing with
-$\mathfrak d=\aleph_1$, and
-$\mathfrak b>\aleph_1$ with small $\mathfrak s$ and $\operatorname{cov}(\mathcal M)$
-but Z false are natural next targets. So is O with each of the other rows.
+The [next note](universe-combinations.md) goes beyond the library. It realises 33 of the 101 explicitly and shows that at least 38 occur.
 
 ## Fourteen properties without a known translation
 
@@ -248,7 +244,7 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 | 12 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  | – | –\* |  | ✓ |
 | 13 | – | –\* | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | –\* | –\* | –\* | –\* |  | – | –\* |  |  |  |  | –\* |  |  | ✓ |  |  |
 | A | – | – | ✓ | – | – | ✓ | ✓ | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  | –\* |  |  |
-| B | – | – | ✓ | – | – | – | – | – | ✓\* | – | –\* | – |  | – | –\* | – | – |  |  |  |  | – |  |  | –\* |  |  |
+| B | – | – | ✓ | – | – | – | – | – | ✓\* | – | –\* | – | ✓\* | – | –\* | – | – |  |  |  |  | – |  |  | –\* |  |  |
 
 Every blank is something this note does not settle, and some may be answered in the literature.
 The columns A, B, V, Hp, F, Al and Tr are nearly empty because each has been tested only at two
@@ -309,9 +305,8 @@ entry says nothing about its conclusion, so it is only ever listed as related.
 
 ## What to do next
 
-1. Work on the thirteen exact properties first. Search for further ZFC implications
-   among the 101 patterns, starting with those relating Z, E and O, and then assign a
-   forcing construction to each remaining pattern.
+1. Continue the [search for models](universe-combinations.md) of the 101 patterns and for
+   further ZFC implications among them.
 2. Find translations for T, K, N and L, where the present hypotheses on the two sides are
    closest. For T we know that $\mathfrak c<2^{\mathfrak t}$ suffices and
    $\mathfrak c<2^{\mathfrak s}$ is necessary.
@@ -322,7 +317,8 @@ entry says nothing about its conclusion, so it is only ever listed as related.
    and Veličković.
 
 `uv run tools/universe_properties.py check` compares the classification with the ledger.
-With `table` and `count` it reproduces the table and the number 101. New ledger entries
+With `table` and `count` it reproduces the table and the number 101, and `coverage` checks the
+list of realised combinations. New ledger entries
 will make `check` report what has to be added.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of

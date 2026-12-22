@@ -1,0 +1,93 @@
+# Which assignments to the thirteen exact properties of universe-properties.yaml are
+# realised. Read with universe-combinations.md. Checked by tools/universe_properties.py coverage.
+#
+# In every cell CH and MA(aleph_1) fail and t = aleph_1. A cell fixes the other category and
+# splitting values, and Z or Pa where these are not determined. A row fixes X and E:
+#   power  2^aleph_1 > c
+#   plain  2^aleph_1 = c and no uncountable Q-set
+#   qset   an uncountable Q-set
+# souslin says whether there is a Souslin tree, so O is its negation.
+cells:
+  '1': {D: false, Hu: true, R: true, M: true}
+  '2': {D: false, Hu: true, R: false, M: true, Z: false}
+  '2B': {D: false, Hu: true, R: false, M: true, Z: true}
+  '3': {D: false, Hu: false, Me: true, R: true, M: true}
+  '4': {D: false, Hu: false, Me: true, R: false, M: true}
+  '5': {D: true, Hu: true, R: true, M: true}
+  '6': {D: true, Hu: true, R: false, M: true, Z: false}
+  '6B': {D: true, Hu: true, R: false, M: true, Z: true}
+  '7': {D: true, Hu: false, Me: true, R: true, M: true}
+  '8': {D: true, Hu: false, Me: true, R: true, M: false}
+  '9': {D: true, Hu: false, Me: true, R: false, M: true}
+  '10': {D: true, Hu: false, Me: true, R: false, M: false}
+  '11': {D: true, Me: false, M: true, Pa: false}
+  '11P': {D: true, Me: false, M: true, Pa: true}
+  '12': {D: true, Me: false, M: false, Pa: false}
+  '12P': {D: true, Me: false, M: false, Pa: true}
+rows:
+  power: {X: true}
+  plain: {X: false, E: true}
+  qset: {E: false}
+# Assignments outside the cells, given by enough values to determine them.
+special:
+- {name: CH with a Souslin tree, values: {BN: true, O: false}, by: ['1', 5a]}
+- {name: "CH with Souslin's hypothesis", values: {BN: true, O: true}, by: [Jensen]}
+- {name: MA(aleph_1), values: {Co: true}, by: ['4', '6', '8', '10', '12']}
+- {name: t > aleph_1 with a Souslin tree, values: {C: true, O: false}, by: [6b, 7a]}
+- {name: "t > aleph_1 with Souslin's hypothesis and no MA(aleph_1)", values: {C: true, Co: false, O: true}, by: [mixed iteration]}
+realised:
+- {cell: '1', row: power, souslin: true, by: [7b]}
+- {cell: '1', row: plain, souslin: true, by: [free Souslin tree over MA(sigma-centred)]}
+- {cell: '1', row: plain, souslin: false, by: ['PFA(S)[S]']}
+- {cell: '2B', row: power, souslin: true, by: [Mathias]}
+- {cell: '2B', row: plain, souslin: true, by: [Mathias]}
+- {cell: '3', row: power, souslin: true, by: [Fischer-Steprans]}
+- {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a free Souslin tree]}
+- {cell: '5', row: power, souslin: true, by: [Hechler]}
+- {cell: '5', row: plain, souslin: true, by: [Hechler]}
+- {cell: '6', row: power, souslin: true, by: [random over Hechler]}
+- {cell: '6', row: plain, souslin: true, by: [random over Hechler]}
+- {cell: '6', row: power, souslin: false, by: [random over MA]}
+- {cell: '6', row: plain, souslin: false, by: [random over MA]}
+- {cell: '6B', row: power, souslin: true, by: [Laver]}
+- {cell: '6B', row: plain, souslin: true, by: ['11']}
+- {cell: '7', row: power, souslin: true, by: [iterated random]}
+- {cell: '7', row: plain, souslin: true, by: [A]}
+- {cell: '8', row: power, souslin: true, by: [5b]}
+- {cell: '8', row: plain, souslin: true, by: ['2', '3']}
+- {cell: '8', row: qset, souslin: true, by: [Cohen and Q-set iteration]}
+- {cell: '9', row: power, souslin: true, by: [random over Cohen]}
+- {cell: '9', row: plain, souslin: true, by: [random over Cohen]}
+- {cell: '10', row: power, souslin: true, by: [Miller]}
+- {cell: '10', row: plain, souslin: true, by: ['13']}
+- {cell: '11P', row: power, souslin: true, by: [random over CH]}
+- {cell: '11P', row: plain, souslin: true, by: ['9']}
+- {cell: '12P', row: power, souslin: true, by: [short partition iteration]}
+- {cell: '12P', row: plain, souslin: true, by: [B, short partition iteration]}
+# Published models whose exact assignment is not settled here. At least one of the
+# listed assignments is realised.
+undetermined:
+- by: Switzer, special tree model
+  one_of: [{cell: '8', row: plain, souslin: false}, {cell: '8', row: qset, souslin: false}]
+- by: Judah-Shelah
+  one_of: [{cell: '12', row: qset, souslin: true}, {cell: '12P', row: qset, souslin: true}]
+- by: Miller partition model
+  one_of:
+  - {cell: '12', row: plain, souslin: true}
+  - {cell: '12', row: plain, souslin: false}
+  - {cell: '12', row: qset, souslin: true}
+  - {cell: '12', row: qset, souslin: false}
+- by: small ultrafilter number and large splitting number, over a large power of aleph_1
+  one_of: [{cell: '4', row: power, souslin: true}, {cell: '4', row: power, souslin: false}]
+- by: small ultrafilter number and large splitting number, over GCH
+  one_of:
+  - {cell: '4', row: plain, souslin: true}
+  - {cell: '4', row: plain, souslin: false}
+  - {cell: '4', row: qset, souslin: true}
+  - {cell: '4', row: qset, souslin: false}
+- by: random and Miller partition iteration
+  one_of:
+  - {cell: '11', row: plain, souslin: true}
+  - {cell: '11', row: plain, souslin: false}
+  - {cell: '11', row: qset, souslin: true}
+  - {cell: '11', row: qset, souslin: false}

@@ -529,3 +529,4 @@ recorded:
 - {property: T, fails: ['10', '11', '13']}
 - {property: N, fails: [B]}  # parametrized diamonds, cited in topological-extremes.md
 - {property: Pa, holds: ['9']}  # Miller 1980, cited in content/axioms/interval-aleph-one-closed-partition.md
+- {property: Pa, holds: [B]}  # Moore, Hrusak and Dzamonja, Theorems 6.6 and 7.6
