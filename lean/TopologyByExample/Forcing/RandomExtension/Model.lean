@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
+public import TopologyByExample.Forcing.LargePower.Ground
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
@@ -116,31 +117,6 @@ private theorem antichains_card_le (P : ForcingPoset M) (hccc : HasCCC M P)
 
 end Arithmetic
 
-/-- A ccc extension does not lower `2^ℵ₁` to `ℵ₂`. -/
-private theorem power_le_of_ccc_extension (M : CTM.{u}) (P : ForcingPoset M.carrier)
-    (hccc : HasCCC M.carrier P) {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-    (h : HasInjectionIn (M.extend P hG).carrier
-      (powersetIn (M.extend P hG).carrier (aleph1In (M.extend P hG).carrier))
-      (aleph2In (M.extend P hG).carrier)) :
-    HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
-      (aleph2In M.carrier) := by
-  let N := (M.extend P hG).carrier
-  have hs : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have h1e : aleph1In N = aleph1In M.carrier := ccc_aleph1In_eq M _ hccc hG
-  have h3e : aleph3In N = aleph3In M.carrier := ccc_alephNatIn_eq M _ hccc hG 3
-  have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
-  have hP := powersetIn_mem h1
-  by_contra hno
-  obtain ⟨e, he, hei⟩ := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hP aleph2In_mem hno
-  have h3 : HasInjectionIn N (aleph3In N) (powersetIn N (aleph1In N)) := by
-    rw [h3e, h1e]
-    exact hasInjectionIn_trans (hs aleph3In_mem) (hs hP) (powersetIn_mem (hs h1))
-      ⟨e, hs he, hei⟩ (hasInjectionIn_of_subset (hs hP) fun X hX ↦
-        have hX := (mem_powersetIn h1).mp hX
-        (mem_powersetIn (hs h1)).mpr ⟨hs hX.1, hX.2⟩)
-  exact not_hasInjectionIn_cardSuccIn aleph2In_mem
-    (hasInjectionIn_trans aleph3In_mem (powersetIn_mem aleph1In_mem) aleph2In_mem h3 h)
-
 /-- The poset adding `ℵ₂` random reals to `M`. -/
 abbrev randomAleph2 (M : CTM.{u}) : ForcingPoset M.carrier :=
   randomPoset M.carrier (aleph2In M.carrier) aleph2In_mem (omega_subset_alephNatIn 2)
@@ -179,7 +155,7 @@ theorem randomAleph2_power_iff
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have hcN := randomAleph2_continuum M hG hc
   constructor
-  · exact fun hp ↦ power_le_of_ccc_extension M _ hccc hG
+  · exact fun hp ↦ power_le_of_extension M _ hG (ccc_alephNatIn_eq M _ hccc hG)
       (hasInjectionIn_trans (powersetIn_mem aleph1In_mem) (powersetIn_mem omega_mem)
         aleph2In_mem hp hcN.2)
   · intro hp
@@ -287,27 +263,6 @@ theorem exists_ctm_random_over_cohen :
   exact ⟨N, hN, hbN.mpr hb, fun h ↦ hd (hdN.mp h),
     hpN.mpr ((power_iff_of_continuum hc).mpr hp)⟩
 
-/-- A model of CH with `2^ℵ₁ > ℵ₂` and a binary Souslin tree. -/
-private theorem exists_ctm_ch_large_power :
-    ∃ M : CTM.{u}, CHIn M.carrier ∧ ExistsBinarySouslinTreeIn M.carrier ∧
-      ¬ HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
-        (aleph2In M.carrier) := by
-  obtain ⟨M, hCH, -, -, -, hge, -, -, -, -, -, hS, -⟩ := exists_ctm_model5a_full.{u}
-  have hP := powersetIn_mem (M := M.carrier) omega_mem
-  have h1 := aleph1In_mem (M := M.carrier)
-  refine ⟨M, hCH, hS, fun h ↦ not_hasInjectionIn_cardSuccIn (aleph2In_mem (M := M.carrier)) ?_⟩
-  exact hasInjectionIn_trans aleph3In_mem alephOmegaIn_mem aleph2In_mem
-    (hasInjectionIn_of_subset aleph3In_mem (alephNatIn_subset_alephOmegaIn 3))
-    (hasInjectionIn_trans alephOmegaIn_mem (powersetIn_mem hP) aleph2In_mem hge
-      (hasInjectionIn_trans (powersetIn_mem hP) (powersetIn_mem h1) aleph2In_mem
-        (hasInjectionIn_powersetIn_of_hasInjectionIn hP h1 hCH) h))
-
-private theorem continuum_le_of_ch {M : Set ZFSet.{u}} [TransitiveModel M] (h : CHIn M) :
-    HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M) :=
-  hasInjectionIn_trans (powersetIn_mem omega_mem) aleph1In_mem aleph2In_mem h
-    (hasInjectionIn_of_subset aleph1In_mem
-      (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In))
-
 /-- Random reals over a model of CH: `𝔡 = ℵ₁`, with `2^ℵ₁ > 𝔠`. -/
 theorem exists_ctm_random_over_ch_large_power :
     ∃ N : CTM.{u}, RandomProfile N ∧ BoundingNumberEqAleph1In N.carrier ∧
@@ -345,6 +300,7 @@ theorem exists_ctm_random_over_cohen_large_power :
       cohenPoset_preserves_binarySouslinTree M aleph2In_mem hG hT hTS⟩
   exact ⟨N, hN, hbN.mpr (cohenPoset_preserves_boundingNumberEqAleph1 M hCH aleph2In_mem hG),
     fun h ↦ cohenPoset_aleph2_not_dominatingNumberEqAleph1In M hG (hdN.mp h),
-    fun h ↦ hp (power_le_of_ccc_extension M P (cohenPoset_hasCCC aleph2In_mem) hG (hpN.mp h))⟩
+    fun h ↦ hp (power_le_of_extension M P hG
+      (ccc_alephNatIn_eq M P (cohenPoset_hasCCC aleph2In_mem) hG) (hpN.mp h))⟩
 
 end TopologyByExample.Forcing
