@@ -360,10 +360,16 @@ public import TopologyByExample.Forcing.FilterMiller.SouslinFree.Realised
 public import TopologyByExample.Forcing.FilterMiller.Spec
 public import TopologyByExample.Forcing.FilterMiller.Submodel
 public import TopologyByExample.Forcing.FilterMiller.Windows
+public import TopologyByExample.Forcing.FiniteNorm.Alternate
+public import TopologyByExample.Forcing.FiniteNorm.AlternateBounding
+public import TopologyByExample.Forcing.FiniteNorm.AlternateModel
+public import TopologyByExample.Forcing.FiniteNorm.AlternateTrees
+public import TopologyByExample.Forcing.FiniteNorm.Iterand
 public import TopologyByExample.Forcing.FiniteNorm.Merge
 public import TopologyByExample.Forcing.FiniteNorm.Norm
 public import TopologyByExample.Forcing.FiniteNorm.Numbers
 public import TopologyByExample.Forcing.FiniteNorm.Ramsey
+public import TopologyByExample.Forcing.FiniteNorm.Unbounded
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.HechlerIteration.Cond
 public import TopologyByExample.Forcing.HechlerIteration.Ground
