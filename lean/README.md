@@ -3071,6 +3071,9 @@ realcompactness implies cardinality below every measurable cardinal.
 and size comparisons for constructions. `Theorems/SharpCayley` constructs
 arbitrarily large uniquely homogeneous spaces by encoding a rigid graph
 on the immediate successors of every point.
+`Theorems/CardinalBoundTransfers` carries smallness below measurable cardinals,
+the strict bound by the power of the continuum and size aleph one through
+sums, products and one-point compactifications.
 `Theorems/BranchMarking` selects aleph one branches of the binary tree
 with a simultaneous local constancy property. The branch indicator space
 in `Spaces/LeafBundle012` uses this choice to fail cozero complementation
@@ -3163,3 +3166,18 @@ order complex.
 on filter members. It gives an anticompact ω-Rothberger space
 without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
 gives an anticompact ω-Menger example in ZFC.
+
+## Spaces determined by one restrictive property
+
+`Theorems/SmallSpaceSymmetry` treats homogeneity of spaces with at most three
+points and pointed contractions of door spaces with a focal point.
+`Theorems/OrdinalCovering` proves that an ordinal space that is not Lindelöf is
+ω-bounded and has the homeomorphism fixed-point property.
+`Theorems/OrdinalFirstCountable` identifies the first uncountable ordinal as the
+only uncountable first countable ordinal space.
+`Theorems/OrdinalRank` shows that an ordinal space of finite Cantor–Bendixson rank
+is countable with finitely many homeomorphism orbits.
+`Theorems/OrdinalHomeomorphismGroup` proves that a noncompact ordinal space is
+discrete if its homeomorphism group is topological in the compact-open topology.
+`Theorems/OrdinalSums` gives sums and products of ordinal spaces, and
+`Theorems/OrdinalProfiles` applies them to initial ordinals of many cardinalities.

@@ -2398,6 +2398,7 @@ public import TopologyByExample.Theorems.CWSums
 public import TopologyByExample.Theorems.CWTorsion
 public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.CardinalBoundTransfers
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CdhPairs
@@ -3469,10 +3470,16 @@ public import TopologyByExample.Theorems.OrderedTreeProperties
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.OrdinalClosure
+public import TopologyByExample.Theorems.OrdinalCovering
 public import TopologyByExample.Theorems.OrdinalExamples
+public import TopologyByExample.Theorems.OrdinalFirstCountable
 public import TopologyByExample.Theorems.OrdinalGap
+public import TopologyByExample.Theorems.OrdinalHomeomorphismGroup
 public import TopologyByExample.Theorems.OrdinalLadderDiscrete
+public import TopologyByExample.Theorems.OrdinalProfiles
+public import TopologyByExample.Theorems.OrdinalRank
 public import TopologyByExample.Theorems.OrdinalRayArcs
+public import TopologyByExample.Theorems.OrdinalSums
 public import TopologyByExample.Theorems.OscillatoryGraphTopology
 public import TopologyByExample.Theorems.PLimitClosure
 public import TopologyByExample.Theorems.PSpaceParacompact
@@ -3853,6 +3860,7 @@ public import TopologyByExample.Theorems.SmallFanTree
 public import TopologyByExample.Theorems.SmallHomotopy
 public import TopologyByExample.Theorems.SmallPBases
 public import TopologyByExample.Theorems.SmallPropertySets
+public import TopologyByExample.Theorems.SmallSpaceSymmetry
 public import TopologyByExample.Theorems.SmallSetTopology
 public import TopologyByExample.Theorems.SmallWeightPseudo
 public import TopologyByExample.Theorems.SolenoidProducts

@@ -1,6 +1,6 @@
 # Tools
 
-Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this before using or changing the scripts in `tools/` or the exploratory tools (`enumerate`, `frontier`, `remaining`).
+Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this before using or changing the scripts in `tools/` or the exploratory tools (`enumerate`, `frontier`, `remaining`, `property_clamp`).
 
 ## Scripts in `tools/`
 
@@ -170,6 +170,20 @@ an instance of that family, with the members' hypotheses: if it satisfies one, t
 the comparison agrees, add its id to the member's `cross_ids.pi-base` list; it then counts as imported and is no
 longer listed), otherwise it needs a new member. Source values are predictions to verify;
 the tool never writes `content/`. Tests: `tests/test_remaining.py`.
+
+## Property clamping
+
+`python -m topology_by_example.property_clamp` fixes one property as true or false and enumerates every full
+profile (all main and secondary properties) that the ZFC theorems still allow. Without arguments it tries both
+values of every property and reports those with at most `--limit` profiles (default 1000), the ones small enough
+to settle completely; `discrete` or `~at-least-four-points` as arguments restricts it. Each profile is `realised`,
+`independent` (a space under one consistent set of axioms, an exclusion under another), `excluded`, `conditional` or
+`open`; the last three are the work left. `--show N` lists up to N of them by the values in which the profiles
+differ, and `--json` gives everything. An `excluded*` profile is excluded only by axioms whose negation has no cited
+consistency proof, such as the absence of measurable cardinals: examples there belong in a `kind: general` theorem
+that assumes a large cardinal (`content/theorems/existence-*-above-measurable.md`). Look first for general theorems
+that the open profiles violate, add them, and only then construct spaces for what survives. Tests:
+`tests/test_property_clamp.py`. Results so far: [`notes/property-clamping.md`](../../notes/property-clamping.md).
 
 ## Random-row sampling
 
