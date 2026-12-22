@@ -24,6 +24,7 @@ clauses:
   - [~arg1.connected, ~arg1.t1, ~arg1.countable, ~arg2.t2, ~arg2.connected, ~arg2.compact, ~result.strongly-locally-homogeneous, arg2.subsingleton, arg1.discrete]
   - [~arg1.connected, ~arg1.t1, ~arg1.countable, ~arg2.t2, ~arg2.connected, ~arg2.compact, ~result.strongly-locally-homogeneous, arg1.subsingleton, arg2.discrete]
   - [~arg1.connected, ~arg1.t1, ~arg1.countable, ~arg2.t2, ~arg2.connected, ~arg2.compact, ~arg1.separable, ~result.countable-dense-homogeneous, arg2.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.SplitProduct.sierpinski
 lean_proof: "TopologyByExample.HomeoGroups.SplitProduct.sierpinski (X := X) (Y := Y)"
@@ -58,6 +59,8 @@ In particular, the following assertions hold.
   [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
   each factor is discrete whenever the other has at least two points.
 
+The same holds with the two factors exchanged.
+
 ## Proof
 
 A continuous map from $Y$ into $X$ partitions the continuum $Y$ into
@@ -80,4 +83,7 @@ is a topological group. The coordinate maps are recovered continuously
 by restriction and projection. Since $Y$ is locally compact, the reverse
 operation of [forming their product](product-split-alexandrov-compact-open.md)
 is also continuous, after interchanging the factors. This proves the
-compact-open assertion. $\blacksquare$
+compact-open assertion.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

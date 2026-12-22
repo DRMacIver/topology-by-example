@@ -16,6 +16,7 @@ clauses:
   - [~arg1.weakly-locally-compact, ~arg2.nowhere-locally-compact, ~result.open-orbits, arg2.open-orbits]
   - [~arg1.weakly-locally-compact, ~arg2.nowhere-locally-compact, ~arg1.separable, ~arg2.separable, ~result.countable-dense-homogeneous, arg1.countable-dense-homogeneous]
   - [~arg1.weakly-locally-compact, ~arg2.nowhere-locally-compact, ~arg1.separable, ~arg2.separable, ~result.countable-dense-homogeneous, arg2.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.CompactNeighbourhoodSums.laws
 lean_proof: "TopologyByExample.HomeoGroups.CompactNeighbourhoodSums.laws (X := X) (Y := Y)"
@@ -36,6 +37,8 @@ property. If both summands are [separable](../properties/separable.md), then
 [countable dense homogeneity](../properties/countable-dense-homogeneous.md)
 also passes from the sum to both summands.
 
+The same holds with the two summands exchanged.
+
 ## Proof
 
 A point in the sum has a compact neighbourhood precisely when it belongs
@@ -52,4 +55,7 @@ is already a test in the sum. This proves the topological group assertion.
 Fixed points and orbits can now be read off within each summand.
 To match two countable dense subsets of one summand, adjoin the same
 countable dense subset of the other to both, match them in the sum and
-restrict. $\blacksquare$
+restrict.
+
+Exchanging the two summands changes the sum only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

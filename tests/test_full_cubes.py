@@ -1271,9 +1271,8 @@ def _check_marked_euler_matrix(real_content):
             replay_euler_matrix(engine, dict(sample, axes=["aspherical"]))
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
-        # Six suppliers gained known signs. The same inputs now compress
-        # to three fewer terms in the marked family.
-        assert inputs == 546 and len(terms) == 533 and "0" * 99 in terms
+        # The number of terms after compression changes whenever a supplier gains a known sign.
+        assert inputs == 546 and len(terms) == 526 and "0" * 99 in terms
         joint = json.loads((directory / "covers/orbit33.json").read_text())
         parent = json.loads((directory / "orbit-euler32.json").read_text())
         assert set(joint["axes"]) == set(parent["changes"]) | {FG}
@@ -1297,7 +1296,7 @@ def _check_marked_euler_split_main(real_content):
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
         assert axis == "h-space" and inputs == 1188
-        assert len(neutral) == 297 and len(changed) == 611
+        assert len(neutral) == 299 and len(changed) == 604
         assert "0" * 99 in neutral & changed
 
 
@@ -1386,8 +1385,8 @@ def _check_doubled_star_refinements(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (10_963_726_336, 11_128_946_688, 10_015_199_232)
-        assert coarse_count + fine_count - overlap == 12_077_473_792
+        assert (coarse_count, fine_count, overlap) == (11_439_337_472, 11_640_029_184, 10_445_918_208)
+        assert coarse_count + fine_count - overlap == 12_633_448_448
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
@@ -1419,8 +1418,8 @@ def _check_doubled_star_refinements(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (16_125_061_120, 18_527_542_016, 16_091_488_256)
-        assert coarse_count + fine_count - overlap == 18_561_114_880
+        assert (coarse_count, fine_count, overlap) == (16_833_931_264, 19_409_569_536, 16_801_245_184)
+        assert coarse_count + fine_count - overlap == 19_442_255_616
 
 
 @pytest.mark.integration
@@ -1904,7 +1903,7 @@ def test_window_exchanges(real_content):
         for filename, projection, expected in (
             ("window37.json", union, 2_940_272_640),
             ("tight38.json", wide, 4_256_366_592),
-            ("twin40.json", wide | {"strongly-choquet", "radial"}, 6_665_404_416),
+            ("twin40.json", wide | {"strongly-choquet", "radial"}, 6_886_064_128),
         ):
             joint = json.loads((path.parent / "covers" / filename).read_text())
             axes = joint["axes"]

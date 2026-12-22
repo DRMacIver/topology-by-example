@@ -1,0 +1,12 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.OpenProblems.Solutions.ErdosHomogeneity.op5572
+---
+We work in the space $B \subseteq \ell^2$ of the [Boolean coordinates](results/boolean-coordinates.md), which is complete, being closed in $\ell^2$. For $x, y \in B$ let $\varphi_{x,y}$ be the isometry of $B$ that [exchanges $x$ and $y$](bihomogeneous.md) by flipping the coordinates where they differ. It moves every point by exactly $\lVert x - y \rVert_2$.
+
+*Small moves.* Let $u \in B$, let $F \subseteq B$ be a finite set not containing $u$, and let $\varepsilon > 0$. Choose a finite set of coordinates such that the set $Z \ni u$ of all points of $B$ agreeing with $u$ on them is disjoint from $F$. If $v \in Z$ and $\lVert u - v \rVert_2 < \varepsilon$, then $\varphi_{u,v}$ changes none of the chosen coordinates, so it maps $Z$ onto itself. Let $g$ be $\varphi_{u,v}$ on $Z$ and the identity off $Z$. Points of $Z$ and of $B \setminus Z$ differ in one of finitely many coordinates, so they are separated by a positive distance. Hence $g$ is a homeomorphism of $B$ that is uniformly continuous together with its inverse. It moves points by less than $\varepsilon$, fixes $F$ and maps $u$ to $v$.
+
+*Back and forth.* Let $C$ and $D$ be countable dense subsets of $B$. Starting with the identity we construct homeomorphisms $h_0, h_1, \dots$, each a composition of maps $g$ as above, and finite partial matchings between $C$ and $D$, such that $h_n(c) = d$ for every pair $(c, d)$ matched by stage $n$. At even stages take the first unmatched point $c \in C$ in a fixed enumeration. Its image $u = h_n(c)$ is not among the matched points of $D$. As $D$ is dense and $B$ has [no isolated points](results/no-isolated-points.md), there is an unmatched $d \in D$ as close to $u$ as desired in the corresponding set $Z$. Put $h_{n+1} = g \circ h_n$, where $g$ maps $u$ to $d$ and fixes the matched points of $D$, and match $c$ with $d$. At odd stages take the first unmatched $d \in D$. The set $h_n(C)$ is dense, so some unmatched $c \in C$ has $h_n(c)$ close to $d$, and we use a map $g$ taking $h_n(c)$ to $d$ in the same way.
+
+At each stage $h_n^{-1}$ is uniformly continuous. So the moves can be chosen small enough that $h_{n+1}$ differs from $h_n$, and $h_{n+1}^{-1}$ from $h_n^{-1}$, by less than $2^{-n}$ everywhere. Both sequences converge uniformly, as $B$ is complete. Their limits are continuous and inverse to each other. The limit of the $h_n$ respects every match, and it is a homeomorphism mapping $C$ onto $D$. $\blacksquare$

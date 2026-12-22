@@ -23,6 +23,7 @@ uv run tools/lean_index.py resolve P000030
 uv run tools/lean_index.py search --concludes paracompact --assumes regular
 uv run tools/lean_index.py digest TopologyByExample.Theorems.Paracompactness
 uv run tools/lean_index.py harvest --tier textbook --tier canonical
+uv run tools/lean_index.py harvest --operators
 ```
 
 - `resolve`: translates any canonical ID, Mathlib class, π-Base UID, Steen & Seebach
@@ -32,7 +33,12 @@ uv run tools/lean_index.py harvest --tier textbook --tier canonical
 - `digest`: emits a compact interface-only API card (docstrings + exact signatures,
   zero proof bodies).
 - `harvest`: extracts Lean-proved implications over canonical/bridged properties and
-  uses SAT to surface **novel** implications not yet entailed by `content/theorems/`.
+  uses SAT to surface **novel** implications that the bounds do not yet use. Private lemmas
+  are included (`--public-only` skips them), and hypotheses that state an axiom of
+  `content/axioms/` are shown in brackets.
+- `harvest --operators`: the same for theorems about an operator of `content/operators/`
+  applied to arbitrary spaces. Run both after merging new solutions: a theorem listed here
+  narrows the bounds only once it has an `implication` or `transfer` page.
 - When compiled `.olean` files are available, `tools/lean_env_export.lean` exports
   kernel-exact elaborated types directly via `lake env lean --run`.
 

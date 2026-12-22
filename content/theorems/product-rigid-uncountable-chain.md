@@ -10,6 +10,7 @@ lean_proof: |
     · exact Or.inl h
     · have : Uncountable Y := not_countable_iff.mp h
       exact Or.inr TopologyByExample.RigidChainProduct.rigid_of_countable
+exchange: true
 status: lean
 lean: TopologyByExample.RigidChainProduct.rigid_of_countable
 ---
@@ -19,6 +20,8 @@ Let $X,Y$ be [rigid](../properties/rigid.md) spaces with $X$
 [countable](../properties/countable.md) and $Y$ uncountable and
 [hereditarily connected](../properties/hereditarily-connected.md).
 Then $X\times Y$ is rigid.
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -36,3 +39,6 @@ Restricting the map and its inverse to a horizontal section and
 projecting onto $X$ shows that the induced permutation of $X$ is a
 homeomorphism. Rigidity makes it the identity. Rigidity of $Y$ then
 fixes every point on each vertical line.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

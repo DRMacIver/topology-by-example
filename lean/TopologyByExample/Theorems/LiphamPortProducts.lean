@@ -36,7 +36,8 @@ open PortProduct
 
 universe u
 
-private theorem baire_prod {Y D : Type*} [TopologicalSpace Y] [TopologicalSpace D]
+/-- The product of a second countable Baire space and a Baire space is a Baire space. -/
+theorem baire_prod {Y D : Type*} [TopologicalSpace Y] [TopologicalSpace D]
     [SecondCountableTopology Y] [BaireSpace Y] [BaireSpace D] : BaireSpace (Y × D) := by
   constructor
   intro U ho hd

@@ -977,8 +977,9 @@ def _and_failure(rows: Sequence[int]) -> tuple[int, int] | None:
 
 def _open_problems(c: Content, s: Slice, rep: SliceReport, opened: set[int]) -> list[str]:
     """Checks on the combinations open problems ask about for the slice: each must still be open
-    here (some row containing it is open, and none is realised or independent: otherwise the
-    problem is settled and its record must be updated), and no space of the content, nor a sum of
+    here (some row containing it is open and none is realised: otherwise the problem is settled and
+    its record must be updated; an independent row settles only that row, since a space with the
+    combination may still have another of its rows), and no space of the content, nor a sum of
     the base and conditional spaces, realises an open row in ZFC."""
     n = len(s.properties)
     idx = {p: i for i, p in enumerate(s.properties)}
@@ -989,7 +990,7 @@ def _open_problems(c: Content, s: Slice, rep: SliceReport, opened: set[int]) -> 
         want = sum(1 << idx[p] for p, v in cl if v)
         rows = [r for r in (rep.results if s.sparse is not None else range(1 << n))
                 if (r & mask) == want]
-        settled = [r for r in rows if isinstance(rep.results[r], (Witness, Independent))]
+        settled = [r for r in rows if isinstance(rep.results[r], Witness)]
         for r in settled:
             out.append(f"{row_str(r, n)}: {rep.results[r].kind}, but it has the combination {lits} that the open "
                        f"problem {pid} asks about: the problem is settled for this slice; update its record")

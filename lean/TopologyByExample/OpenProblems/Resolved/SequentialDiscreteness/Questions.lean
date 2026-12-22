@@ -12,7 +12,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 import TopologyByExample.OpenProblems.Resolved.OpenOverlap
 import TopologyByExample.OpenProblems.Resolved.SmallCompactQuestions
 import TopologyByExample.Theorems.CompactHausdorffCore
-import TopologyByExample.OpenProblems.Resolved.SequentialDiscreteness.Tree
+import TopologyByExample.Theorems.CompactClosedTree
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

@@ -5,6 +5,7 @@ operator: product
 conditions: [arg1.nonempty, arg2.nonempty]
 clauses:
   - [~arg1.hyperconnected, ~arg1.t1, ~arg1.noetherian, ~arg1.uniquely-homogeneous, ~arg2.t2, ~arg2.connected, ~arg2.uniquely-homogeneous, result.uniquely-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.HyperconnectedProduct.uniquelyHomogeneous
 lean_proof: "fun _ _ _ _ _ _ _ ↦ TopologyByExample.HomeoGroups.HyperconnectedProduct.uniquelyHomogeneous"
@@ -17,6 +18,8 @@ and $Y$ a nonempty [connected](../properties/connected.md)
 [Hausdorff](../properties/t2.md) space.
 If both are [uniquely homogeneous](../properties/uniquely-homogeneous.md),
 then so is their [product](../operators/product.md).
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -40,4 +43,6 @@ in $y$. This argument uses unique homogeneity only for $X$.
 Thus every homeomorphism acts separately on the two coordinates.
 Given the image of one point, unique homogeneity of the factors determines
 both coordinate maps, and these realise the prescribed image.
-$\blacksquare$
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$
