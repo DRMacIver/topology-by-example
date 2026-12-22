@@ -34,6 +34,7 @@ def Seed (d p : Bool) : Prop :=
 
 namespace Seed
 
+/-- Decide strict comparison using the order encoded by the finite table. -/
 local instance {c : Code} : DecidableLT c.Space := fun x y ↦
   decidable_of_iff (x ≤ y ∧ ¬ y ≤ x) lt_iff_le_not_ge.symm
 

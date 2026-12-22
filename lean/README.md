@@ -146,8 +146,13 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   to products with chains. `ArtinianProductFocal` gives continuous choices of
   fixed points in pointed d-spaces. `ArtinianProductSeparation` and
   `ArtinianProductUniform` treat hyperconnected and indiscrete factors and
-  an obstruction to complete normality. `ArtinianStem` defines an initial
-  chain for recognising the factors.
+  an obstruction to complete normality. `ArtinianStem` and `ArtinianStemProduct`
+  use an initial chain to recognise the factors.
+  `ArtinianEnds`, `ArtinianEndCovers`, `ArtinianEndCoherence`,
+  `ArtinianEndActions` and `ArtinianEndModels` control separation, covers and
+  symmetry groups of ordinal sums.
+  `ArtinianFiniteUnitCuts` and `ArtinianFiniteUnitDoor` give restrictions
+  on cut points and on symmetries of door spaces.
   `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
   homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
   `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models

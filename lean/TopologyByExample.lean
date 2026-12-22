@@ -1409,6 +1409,11 @@ public import TopologyByExample.Theorems.ArtinianDeformationUnit
 public import TopologyByExample.Theorems.ArtinianDimension
 public import TopologyByExample.Theorems.ArtinianDimensionEuler
 public import TopologyByExample.Theorems.ArtinianDimensionRational
+public import TopologyByExample.Theorems.ArtinianEndActions
+public import TopologyByExample.Theorems.ArtinianEndCoherence
+public import TopologyByExample.Theorems.ArtinianEndCovers
+public import TopologyByExample.Theorems.ArtinianEndModels
+public import TopologyByExample.Theorems.ArtinianEnds
 public import TopologyByExample.Theorems.ArtinianExtensions
 public import TopologyByExample.Theorems.ArtinianFence
 public import TopologyByExample.Theorems.ArtinianFenceFamily
@@ -1416,6 +1421,8 @@ public import TopologyByExample.Theorems.ArtinianFibres
 public import TopologyByExample.Theorems.ArtinianFiniteUnit
 public import TopologyByExample.Theorems.ArtinianFiniteUnitBeat
 public import TopologyByExample.Theorems.ArtinianFiniteUnitComponents
+public import TopologyByExample.Theorems.ArtinianFiniteUnitCuts
+public import TopologyByExample.Theorems.ArtinianFiniteUnitDoor
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianHSpace
 public import TopologyByExample.Theorems.ArtinianHomotopy
@@ -1462,6 +1469,7 @@ public import TopologyByExample.Theorems.ArtinianSize
 public import TopologyByExample.Theorems.ArtinianSplits
 public import TopologyByExample.Theorems.ArtinianStabilizers
 public import TopologyByExample.Theorems.ArtinianStem
+public import TopologyByExample.Theorems.ArtinianStemProduct
 public import TopologyByExample.Theorems.ArtinianTorsion
 public import TopologyByExample.Theorems.ArtinianUnit
 public import TopologyByExample.Theorems.ArtinianUnitEuler
