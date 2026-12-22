@@ -22,6 +22,7 @@ def select(path, rows):
 
 _FIXTURE_CACHE: dict[tuple[bool, bool, bool | None], Path] = {}
 _FIXTURE_CACHE_DIR = None
+_FIXTURE_CACHE_PID: int | None = None
 
 
 def _copy_dir(src: Path, dest: Path) -> None:
@@ -35,18 +36,22 @@ def _copy_dir(src: Path, dest: Path) -> None:
 
 
 def _cached_fixture_dir(all_witnesses: bool, conditional: bool, allow_unresolved) -> Path:
-    global _FIXTURE_CACHE_DIR
+    import os
+
+    global _FIXTURE_CACHE_DIR, _FIXTURE_CACHE_PID
     key = (all_witnesses, conditional, allow_unresolved)
     cached = _FIXTURE_CACHE.get(key)
     if cached is not None and cached.is_dir():
         return cached
-    if _FIXTURE_CACHE_DIR is None:
+    pid = os.getpid()
+    if _FIXTURE_CACHE_DIR is None or _FIXTURE_CACHE_PID != pid:
         import atexit
         import tempfile
 
-        _FIXTURE_CACHE_DIR = tempfile.TemporaryDirectory(prefix="tbx-sparse-fixtures-")
+        _FIXTURE_CACHE_DIR = tempfile.TemporaryDirectory(prefix=f"tbx-sparse-fixtures-{pid}-")
+        _FIXTURE_CACHE_PID = pid
         atexit.register(_FIXTURE_CACHE_DIR.cleanup)
-    template = Path(_FIXTURE_CACHE_DIR.name) / f"case_{len(_FIXTURE_CACHE)}"
+    template = Path(_FIXTURE_CACHE_DIR.name) / f"case_{pid}_{len(_FIXTURE_CACHE)}"
     _copy_dir(Path(__file__).parent / "fixtures/content", template)
     if conditional:
         from study_fixtures import conditional_study

@@ -462,11 +462,7 @@ def test_grid_complete(cells):
     assert problems == [], "\n".join(problems)
 
 
-# Slice ids are their filenames; defer parsing canonical content until this test runs.
-@pytest.mark.parametrize("slice_id", sorted(
-    p.stem for p in (CONTENT_DIR / "slices").glob("*.md") if p.name != "README.md"
-))
-def test_slice_check(content, digest, real_candidate_theory, slice_id):
+def _run_slice_check_one(content, digest, theory, slice_id: str) -> None:
     s = content.slices[slice_id]
     rep = check_slice(content, s, digest=digest)
     assert rep.problems == [], "\n".join(rep.problems)
@@ -474,11 +470,103 @@ def test_slice_check(content, digest, real_candidate_theory, slice_id):
         from topology_by_example.sparse_studies import enumerate_candidates
         # Independently of the cached manifest, compare the complete SAT projection
         # with the table whose signed recipes check_slice just replayed.
-        assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=real_candidate_theory) \
+        assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
             == s.sparse.manifest["candidate_patterns"]
         assert set(rep.results) == set(s.sparse.candidates)
     else:
         assert len(rep.results) == 2 ** len(s.properties)
+
+
+@pytest.fixture(scope="module")
+def _parallel_slice_checks(request, content, digest, real_candidate_theory, cells):
+    """Check all selected slices concurrently across 4 forked workers after `cells` warms
+    `real_content._rows` on the main process (copy-on-write for all workers)."""
+    selected = [
+        item.callspec.params["slice_id"]
+        for item in request.session.items
+        if item.originalname == "test_slice_check"
+        and hasattr(item, "callspec")
+        and "slice_id" in item.callspec.params
+    ]
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if (
+        len(selected) < 4
+        or n_workers <= 1
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or not hasattr(os, "fork")
+    ):
+        return None
+    import json as _json
+    import traceback as _tb
+
+    # LPT-balance slices heaviest-first (sparse candidate count or dense cube size).
+    def _weight(sid: str) -> int:
+        sl = content.slices[sid]
+        if sl.sparse is not None:
+            return len(sl.sparse.candidates) * 4 + len(sl.properties) * 10
+        return 1 << min(len(sl.properties), 16)
+
+    bins: list[list[str]] = [[] for _ in range(n_workers)]
+    loads = [0] * n_workers
+    for sid in sorted(selected, key=_weight, reverse=True):
+        j = min(range(n_workers), key=loads.__getitem__)
+        bins[j].append(sid)
+        loads[j] += _weight(sid)
+
+    children = []
+    for bucket in bins:
+        if not bucket:
+            continue
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            out = {}
+            for sid in bucket:
+                try:
+                    _run_slice_check_one(content, digest, real_candidate_theory, sid)
+                    out[sid] = [True, ""]
+                except BaseException:
+                    out[sid] = [False, _tb.format_exc()]
+            payload = _json.dumps(out).encode("utf-8")
+            view = memoryview(payload)
+            while view:
+                n = os.write(w_fd, view)
+                view = view[n:]
+            os.close(w_fd)
+            os._exit(0)
+        os.close(w_fd)
+        children.append((pid, r_fd, bucket))
+
+    results: dict[str, tuple[bool, str]] = {}
+    for pid, r_fd, bucket in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        raw = b"".join(parts).decode("utf-8", errors="replace")
+        try:
+            res = _json.loads(raw)
+            for k, v in res.items():
+                results[k] = (v[0], v[1])
+        except Exception:
+            for sid in bucket:
+                results[sid] = (False, raw or f"worker exited with status {status}")
+    return results
+
+
+# Slice ids are their filenames; defer parsing canonical content until this test runs.
+@pytest.mark.parametrize("slice_id", sorted(
+    p.stem for p in (CONTENT_DIR / "slices").glob("*.md") if p.name != "README.md"
+))
+def test_slice_check(content, digest, real_candidate_theory, _parallel_slice_checks, slice_id):
+    if _parallel_slice_checks is not None and slice_id in _parallel_slice_checks:
+        ok, err = _parallel_slice_checks[slice_id]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _run_slice_check_one(content, digest, real_candidate_theory, slice_id)
 
 
 def test_differences_pinned(content, refs, cells):
