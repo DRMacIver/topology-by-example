@@ -39,7 +39,7 @@ special:
 realised:
 - {cell: '1', row: power, souslin: true, by: [7b], lean: realised_all_large_power}
 - {cell: '1', row: plain, souslin: true, by: [Souslin tree over MA(sigma-centred)], lean: realised_all_large}
-- {cell: '1', row: plain, souslin: false, by: ['PFA(S)[S]']}
+- {cell: '1', row: plain, souslin: false, by: [coherent Souslin tree], lean: realised_all_large_noTree}
 - {cell: '2B', row: power, souslin: true, by: [Mathias], lean: realised_mathias_power}
 - {cell: '2B', row: plain, souslin: true, by: [Mathias], lean: realised_mathias}
 - {cell: '3', row: power, souslin: true, by: [Fischer-Steprans]}

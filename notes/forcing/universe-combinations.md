@@ -48,7 +48,7 @@ An entry names a model. A dash marks an assignment not settled here.
 
 | Cell | $\mathfrak s$ | $\mathfrak b$ | $\mathfrak d$ | cov | non | | power T | power S | plain T | plain S | $Q$ T | $Q$ S |
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
-| 1 | > | > | > | > | > | | 7b | – | tree | PFA(S)[S] | – | – |
+| 1 | > | > | > | > | > | | 7b | – | tree | coherent tree | – | – |
 | 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
 | 2B | > | > | > | 1 | > | Borel | Mathias | – | Mathias | – | – | – |
 | 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | – | – |
@@ -196,9 +196,16 @@ not it had uncountable $Q$-sets. Two entries are obtained only in this way.
 proves all of these points, and
 [`diamondIn_exists_souslin_pair`](../../lean/TopologyByExample/Forcing/SouslinPair/Diamond.lean) constructs the pair.
 
-Forcing over $\mathrm{PFA}(S)$ with its coherent tree instead gives cell 1, plain S. The cardinal
-values follow in the same way, and in this extension every Aronszajn tree is special.
-This entry uses a supercompact cardinal.
+A coherent Souslin tree gives cell 1, plain S, and no large cardinal is needed. Let $S$ be a coherent
+Souslin tree over a model of GCH. In a finite-support iteration of length $\omega_2$ treat every poset $P$ of size $\aleph_1$
+such that $P\times S$ is ccc. Then $S$ is still Souslin, and Martin's axiom holds for $\aleph_1$ dense sets in all such posets.
+In particular it holds for $\sigma$-centred posets, so all the cardinals in the cell are above $\aleph_1$.
+
+Now force with $S$. The cardinals are unchanged and there is no uncountable $Q$-set. Suppose that $\dot T$
+names a Souslin tree. Coherence gives an uncountable set of pairs $(s,t)$, where $s$ forces that $t$ is in
+$\dot T$, and a poset which divides it into countably many pieces that $S$ forces to be antichains. Its product with $S$ is ccc because
+$S$ forces $\dot T$ to be Souslin. So the axiom applies to it, and $\dot T$ is not Souslin after all. This argument is
+[proved in Lean](../../lean/TopologyByExample/Forcing/CoherentTree/Models.lean).
 
 ### Adding many random reals
 
@@ -338,7 +345,9 @@ has been given an uncountable branch, so there are none left. As $f$ is still fi
   forcing is a $\sigma$-closed poset followed by a $\sigma$-centred one. For a $\sigma$-closed poset, an
   uncountable antichain in the tree would be traced by a decreasing $\omega_1$-sequence of conditions deciding
   its members, so it would already exist in the ground. Miyamoto's theorem on countable-support
-  iterations finishes the argument.
+  iterations finishes the argument. All the values in both rows are
+  [proved in Lean](../../lean/TopologyByExample/Forcing/Mathias/Realised.lean), by a fusion argument like the ones
+  [below](#souslin-trees-under-laver-and-miller-forcing).
 * **Laver (6B).** These are models 11 and 11a. Lean proves that a countable-support iteration of
   Laver or Miller forcing keeps every Souslin tree of the ground, by the argument
   [below](#souslin-trees-under-laver-and-miller-forcing).
@@ -349,7 +358,8 @@ has been given an uncountable branch, so there are none left. As $f$ is still fi
   only CH at intermediate stages, so the ground may have $2^{\aleph_1}=\aleph_3$. This gives the power row.
 * **Hechler (5).** The finite-support iteration of Hechler forcing of length $\omega_2$ has
   $\operatorname{add}(\mathcal M)=\aleph_2$, and $\mathfrak s=\aleph_1$ by Baumgartner and Dordal. The posets
-  are $\sigma$-centred and Suslin, so the third method removes $Q$-sets.
+  are $\sigma$-centred and Suslin, so the third method removes $Q$-sets. Lean proves both rows
+  [completely](../../lean/TopologyByExample/Forcing/HechlerIteration/Model.lean).
 * **Iterated random forcing (7).** These are models A and A1.
 * **Miller (10).** These are models 13 and 13a. Here too a ground Souslin tree survives.
 * **Sacks (12P).** Model B has the partition by Theorems 6.6 and 7.6 of the same paper. The first note left
@@ -411,8 +421,6 @@ products, which the library already has.
   (introduction), Miller on MAD $Q$-sets, Moore–Hrušák–Džamonja, and Switzer. Switzer also
   states Laver's theorem on random reals with a sketch of the proof. I could not access
   Laver's paper. Brian's theorem and Miller's partition model are quoted from the papers above.
-* **Quoted from a search result or the earlier note, not checked**: Laver on the Mathias model, and
-  the facts about $\mathrm{PFA}(S)[S]$.
 * **Used as standard, not looked up**: Jensen's model of CH with Souslin's hypothesis, Baumgartner–Dordal,
   Judah–Shelah on Suslin forcing, and Miyamoto's
   iteration theorem for the Mathias model.
