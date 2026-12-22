@@ -846,10 +846,12 @@ impl PyCellTable {
         py: Python<'_>,
         spaces: Vec<String>,
         properties: Option<Vec<String>>,
-    ) -> PyResult<(Vec<(String, String)>, Vec<(String, String, u32)>)> {
-        if self.reasons.get().is_none() {
-            return Ok((Vec::new(), Vec::new()));
-        }
+    ) -> PyResult<Py<PyAny>> {
+        let Some(held) = self.reasons.get() else {
+            let empty_u = pyo3::types::PyList::empty(py);
+            let empty_e = pyo3::types::PyList::empty(py);
+            return Ok(PyTuple::new(py, [empty_u.as_any(), empty_e.as_any()])?.into_any().unbind());
+        };
         let host = self.host.bind(py);
         let prop_indices: Vec<u32> = match properties {
             Some(ps) => ps
@@ -858,14 +860,15 @@ impl PyCellTable {
                 .collect(),
             None => (0..self.properties.len() as u32).collect(),
         };
+        let space_indices: Vec<u32> = spaces
+            .iter()
+            .filter_map(|s| self.space_index.get(s).copied())
+            .collect();
         let mut lexicon = self.lexicon.lock().unwrap();
         let mut unique: Vec<(String, String)> = Vec::new();
-        let mut unique_map: FxHashMap<(String, String), u32> = FxHashMap::default();
-        let mut entries: Vec<(String, String, u32)> = Vec::new();
-        for sid in &spaces {
-            let Some(&s) = self.space_index.get(sid) else {
-                continue;
-            };
+        let mut unique_map: FxHashMap<String, u32> = FxHashMap::default();
+        let mut raw_entries: Vec<(u32, u32, u32)> = Vec::new();
+        for &s in &space_indices {
             for &p in &prop_indices {
                 let cell = self.table.cell_index(s, p);
                 let c = self.table.cells[cell as usize];
@@ -876,21 +879,105 @@ impl PyCellTable {
                 {
                     continue;
                 }
-                if let Some(pair) = self.native_reason_locked(host, cell, &mut lexicon)? {
-                    let idx = match unique_map.get(&pair) {
-                        Some(&i) => i,
-                        None => {
-                            let i = unique.len() as u32;
-                            unique.push(pair.clone());
-                            unique_map.insert(pair, i);
-                            i
-                        }
-                    };
-                    entries.push((self.spaces[s as usize].clone(), self.properties[p as usize].clone(), idx));
+                let Some(groups) = held.model.groups(&self.table, cell) else {
+                    continue;
+                };
+                let theorem = c.theorem;
+                if !lexicon.theorems.contains_key(&theorem) {
+                    let name = host.call_method1(intern!(py, "theorem_name"), (&self.theorems[theorem as usize],))?;
+                    lexicon.theorems.insert(theorem, text(&name)?.to_owned());
                 }
+                for (subject, items) in &groups {
+                    if *subject != s && !lexicon.subjects.contains_key(subject) {
+                        let id = match self.spaces.get(*subject as usize) {
+                            Some(id) => id,
+                            None => &held.others[*subject as usize - self.spaces.len()],
+                        };
+                        let name = host.call_method1(intern!(py, "subject"), (id,))?;
+                        lexicon.subjects.insert(*subject, text(&name)?.to_owned());
+                    }
+                    for item in items {
+                        let key = (item.condition, item.id);
+                        if lexicon.words.contains_key(&key) {
+                            continue;
+                        }
+                        let id = if item.condition {
+                            &held.conditions[item.id as usize]
+                        } else {
+                            &self.properties[item.id as usize]
+                        };
+                        type Forms = (String, bool, bool, String, String, String, String, bool, bool);
+                        let (adjective, lacks, has, not_one, not_many, one, many, negative_one, negative_many): Forms =
+                            host.call_method1(intern!(py, "words"), (item.condition, id))?.extract()?;
+                        lexicon.words.insert(
+                            key,
+                            reasons::Words {
+                                adjective,
+                                copular: [lacks, has],
+                                verb: [[not_one, not_many], [one, many]],
+                                negative: [negative_one, negative_many],
+                            },
+                        );
+                    }
+                }
+                let plain = reasons::reason(&groups, s, &lexicon.theorems[&theorem], &*lexicon);
+                let idx = match unique_map.get(&plain) {
+                    Some(&i) => i,
+                    None => {
+                        let capital = reasons::cap_html(&plain);
+                        let i = unique.len() as u32;
+                        unique.push((plain.clone(), capital));
+                        unique_map.insert(plain, i);
+                        i
+                    }
+                };
+                raw_entries.push((s, p, idx));
             }
         }
-        Ok((unique, entries))
+        drop(lexicon);
+        let py_unique = pyo3::types::PyList::empty(py);
+        for (plain, capital) in &unique {
+            let tup = PyTuple::new(py, [PyString::new(py, plain), PyString::new(py, capital)])?;
+            py_unique.append(tup)?;
+        }
+        let mut py_spaces: Vec<Option<Bound<'_, PyString>>> = vec![None; self.spaces.len()];
+        for &s in &space_indices {
+            py_spaces[s as usize] = Some(PyString::new(py, &self.spaces[s as usize]));
+        }
+        let mut py_props: Vec<Option<Bound<'_, PyString>>> = vec![None; self.properties.len()];
+        for &p in &prop_indices {
+            py_props[p as usize] = Some(PyString::new(py, &self.properties[p as usize]));
+        }
+        // Build entries list directly via CPython C-API to reuse interned space/property PyStrings.
+        let py_entries = unsafe {
+            let list_ptr = pyo3::ffi::PyList_New(raw_entries.len() as pyo3::ffi::Py_ssize_t);
+            if list_ptr.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            for (k, &(s, p, idx)) in raw_entries.iter().enumerate() {
+                let tup = pyo3::ffi::PyTuple_New(3);
+                if tup.is_null() {
+                    pyo3::ffi::Py_DECREF(list_ptr);
+                    return Err(PyErr::fetch(py));
+                }
+                let s_ptr = py_spaces[s as usize].as_ref().unwrap().as_ptr();
+                let p_ptr = py_props[p as usize].as_ref().unwrap().as_ptr();
+                let i_ptr = pyo3::ffi::PyLong_FromUnsignedLong(idx as std::os::raw::c_ulong);
+                if i_ptr.is_null() {
+                    pyo3::ffi::Py_DECREF(tup);
+                    pyo3::ffi::Py_DECREF(list_ptr);
+                    return Err(PyErr::fetch(py));
+                }
+                pyo3::ffi::Py_INCREF(s_ptr);
+                pyo3::ffi::Py_INCREF(p_ptr);
+                pyo3::ffi::PyTuple_SET_ITEM(tup, 0, s_ptr);
+                pyo3::ffi::PyTuple_SET_ITEM(tup, 1, p_ptr);
+                pyo3::ffi::PyTuple_SET_ITEM(tup, 2, i_ptr);
+                pyo3::ffi::PyList_SET_ITEM(list_ptr, k as pyo3::ffi::Py_ssize_t, tup);
+            }
+            Bound::from_owned_ptr(py, list_ptr)
+        };
+        Ok(PyTuple::new(py, [py_unique.as_any(), py_entries.as_any()])?.into_any().unbind())
     }
 
     /// The rows of the table of a space's properties (`views._SpaceCells.rows`).

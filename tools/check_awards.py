@@ -190,8 +190,26 @@ def _module_of(path: Path) -> str:
 
 def resolve_modules(names: set[str], lean_dir: Path = LEAN_DIR) -> dict[str, list[str]]:
     """Map each wanted declaration name to the module(s) whose source declares it."""
+    if not names:
+        return {}
+    try:
+        from topology_by_example import _query
+        native = getattr(_query, "resolve_lean_decl_modules", None)
+    except Exception:
+        native = None
+    if native is not None:
+        raw = native(
+            str(lean_dir),
+            [sub for sub, _ in SOURCE_ROOTS],
+            list(names),
+            str(DEFAULT_OUT),
+        )
+        found: dict[str, list[str]] = defaultdict(list)
+        for k, v in raw.items():
+            found[k] = v
+        return found
     shorts = {n.rsplit(".", 1)[-1] for n in names}
-    found: dict[str, list[str]] = defaultdict(list)
+    found = defaultdict(list)
     for sub, _ in SOURCE_ROOTS:
         root = lean_dir / sub
         if not root.is_dir():

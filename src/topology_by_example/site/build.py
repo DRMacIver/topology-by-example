@@ -3124,9 +3124,16 @@ class Site:
     def space_subject(self, sid: str, initial: bool = False) -> Markup:
         """A space as the subject of a sentence ("the Sorgenfrey line"): its recorded
         ``forms.subject``, else its name."""
-        sp = self.full.spaces[sid]
-        text = sp.subject or sp.name
-        return self.renderer.inline(_cap(text) if initial else text, f"space {sid}")
+        memo = self.__dict__.get("_space_subject_memo")
+        if memo is None:
+            memo = self._space_subject_memo = self._memo_table("space_subject")
+        key = (sid, True) if initial else sid
+        out = memo.get(key)
+        if out is None:
+            sp = self.full.spaces[sid]
+            text = sp.subject or sp.name
+            out = memo[key] = self.renderer.inline(_cap(text) if initial else text, f"space {sid}")
+        return out
 
     def space_subject_link(self, sid: str, root: str) -> Markup:
         if sid in self.c.spaces:
@@ -3144,10 +3151,19 @@ class Site:
     def arg_subject(self, sid: str, initial: bool = False) -> Markup:
         """A space as an argument of a construction, inside a sentence ("the two-point discrete
         space"): a member's ``example_name``, else :meth:`space_subject`."""
-        ex = self._example_name(sid)
-        if ex is None:
-            return self.space_subject(sid, initial)
-        return self.renderer.inline(_cap(ex) if initial else ex, f"space {sid}")
+        memo = self.__dict__.get("_arg_subject_memo")
+        if memo is None:
+            memo = self._arg_subject_memo = self._memo_table("arg_subject")
+        key = (sid, True) if initial else sid
+        out = memo.get(key)
+        if out is None:
+            ex = self._example_name(sid)
+            if ex is None:
+                out = self.space_subject(sid, initial)
+            else:
+                out = self.renderer.inline(_cap(ex) if initial else ex, f"space {sid}")
+            memo[key] = out
+        return out
 
     def arg_subject_link(self, sid: str, root: str, initial: bool = False) -> Markup:
         """:meth:`arg_subject`, linked to the space's page (a member's section of its family's page)."""
@@ -3255,8 +3271,16 @@ class Site:
 
     def _item(self, kind: str, rid: str, value: bool) -> tuple[Forms, bool, str, str]:
         """A literal for :meth:`predicates`: a property or side condition, with its value."""
-        forms = self.full.conditions[rid].forms if kind == "condition" else self.forms(rid)
-        return forms, value, kind, rid
+        try:
+            memo = self._item_memo
+        except AttributeError:
+            memo = self._item_memo = self._memo_table("item")
+        key = (kind, rid, value)
+        out = memo.get(key)
+        if out is None:
+            forms = self.full.conditions[rid].forms if kind == "condition" else self.forms(rid)
+            out = memo[key] = (forms, value, kind, rid)
+        return out
 
     def _form_html(self, item, text: str, root: str | None) -> Markup:
         _, _, kind, rid = item
@@ -3367,8 +3391,13 @@ class Site:
         the full derivation (:meth:`step_conditions`) still lists it."""
         d = cell.derivation
         t = self.full.theorems[d.theorem]
+        if not t.conditions:
+            prem: dict[str, list] = {}
+            for subj, q, val in dict.fromkeys(d.premises):
+                prem.setdefault(subj, []).append(self._item("property", q, val))
+            return list(prem.items())
         sp = self.full.spaces[cell.space]
-        prem: dict[str, list] = {}
+        prem = {}
         lits: dict[str, set] = {}
         for subj, q, val in dict.fromkeys(d.premises):
             prem.setdefault(subj, []).append(self._item("property", q, val))
@@ -3438,8 +3467,9 @@ class Site:
         if n_prem == 1:
             p0 = premises[0]
             if p0[0] == space:
-                own = self.__dict__.get("_own_conditions")
-                if own is None:
+                try:
+                    own = self._own_conditions
+                except AttributeError:
                     own = self._own_conditions = self._memo_table("own_conditions")
                 ok = own.get(tid)
                 if ok is None:
@@ -3447,8 +3477,9 @@ class Site:
                     ok = own[tid] = (t.kind != "transfer"
                                      and all(role in (None, "result") for role, _ in t.conditions))
                 if ok:
-                    reasons_1 = self.__dict__.get("_reasons_1")
-                    if reasons_1 is None:
+                    try:
+                        reasons_1 = self._reasons_1
+                    except AttributeError:
                         reasons_1 = self._reasons_1 = self._memo_table("reasons_1")
                     k1 = (tid, p0[1], p0[2])
                     hit = reasons_1.get(k1)
@@ -3458,14 +3489,15 @@ class Site:
                     reasons_1[k1] = out
                     return out
                 return self._reason(cell)
-            no_cond = self.__dict__.get("_no_conditions")
-            if no_cond is None:
+            try:
+                no_cond = self._no_conditions
+            except AttributeError:
                 no_cond = self._no_conditions = self._memo_table("no_conditions")
             has_no_cond = no_cond.get(tid)
             if has_no_cond is None:
                 has_no_cond = no_cond[tid] = not self.full.theorems[tid].conditions
             if has_no_cond:
-                key = (tid, None, ((p0[0], p0[1], p0[2]),))
+                key = (tid, None, (p0,))
                 hit = self._reasons.get(key)
                 if hit is not None:
                     return hit
@@ -3482,8 +3514,9 @@ class Site:
                     all_own = False
                     break
         if all_own:
-            own = self.__dict__.get("_own_conditions")
-            if own is None:
+            try:
+                own = self._own_conditions
+            except AttributeError:
                 own = self._own_conditions = self._memo_table("own_conditions")
             ok = own.get(tid)
             if ok is None:
@@ -3496,8 +3529,9 @@ class Site:
                 if hit is not None:
                     return hit
         else:
-            no_cond = self.__dict__.get("_no_conditions")
-            if no_cond is None:
+            try:
+                no_cond = self._no_conditions
+            except AttributeError:
                 no_cond = self._no_conditions = self._memo_table("no_conditions")
             has_no_cond = no_cond.get(tid)
             if has_no_cond is None:
@@ -3514,10 +3548,22 @@ class Site:
 
     def _reason(self, cell: Cell) -> Markup:
         d = cell.derivation
+        premises = d.premises
+        if len(premises) == 1 and not self.full.theorems[d.theorem].conditions:
+            subj, q, val = premises[0]
+            word = _IT_MARKUP if subj == cell.space else self.arg_subject(subj)
+            pred_memo = self.__dict__.get("_predicates_memo")
+            if pred_memo is None:
+                pred_memo = self._predicates_memo = self._memo_table("predicates")
+            pkey = ((("property", q, val),), False, None)
+            pred = pred_memo.get(pkey)
+            if pred is None:
+                pred = pred_memo[pkey] = self._predicates((self._item("property", q, val),), False, None)
+            return Markup(f"because {word} {pred}")
         groups = self._step_groups(cell)
         if not groups:
             return Markup("by the theorem “{}”").format(self.full_name("theorem", d.theorem))
-        subject = lambda s: Markup("it") if s == cell.space else self.arg_subject(s)  # noqa: E731
+        subject = lambda s: _IT_MARKUP if s == cell.space else self.arg_subject(s)  # noqa: E731
         clauses = self.clauses_html(groups, subject_html=subject)
         if all(x[2] == "condition" for _, items in groups for x in items):
             # only side conditions ("the summands are nonempty"): name the theorem, or the reason
@@ -8128,9 +8174,14 @@ def _cap(text: str) -> str:
     return text[0].upper() + text[1:] if text and "a" <= text[0] <= "z" else text
 
 
+_IT_MARKUP = Markup("it")
+
+
 def _cap_html(text: Markup) -> Markup:
     """Capitalise the first Latin letter of HTML text, after any leading tags."""
     s = str(text)
+    if s and "a" <= s[0] <= "z":
+        return Markup(s[0].upper() + s[1:])
     m = _CAP_HTML_RE.match(s)
     return Markup(s[:m.start(2)] + m.group(2).upper() + s[m.end(2):]) if m else Markup(s)
 

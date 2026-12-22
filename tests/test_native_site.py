@@ -619,12 +619,16 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
         # Warm shared tables once before fork so children share them copy-on-write.
         ex_table = views.example_table(site)
         _ = site._reasons
-        # Pre-populate site.reason memos for distinct own-space steps? No, children share read-only site.
+        study_ids = sorted(site.studies)
+        if ex_table is not None:
+            for sid in study_ids:
+                n_occ = len(site.studies[sid].occurring)
+                if n_occ:
+                    ex_table.items(sid, root, list(range(n_occ)))
         space_ids = list(site.c.spaces)
         listed = set(site.property_order) | set(site.c.secondary_properties)
         # Partition cells by space index across workers so no extra list of 750k pairs is copied.
         space_chunks = [set(space_ids[i::n_workers]) for i in range(n_workers)]
-        study_ids = sorted(site.studies)
 
         def _worker(idx):
             def _run():

@@ -2463,6 +2463,37 @@ pub fn parse_lean_files(
     Ok(out)
 }
 
+/// Map each wanted Lean declaration name to the module(s) declaring it under ``lean_dir/roots``
+/// (parallel Rust port of ``tools/check_awards.py::resolve_modules``).
+#[pyfunction]
+#[pyo3(signature = (lean_dir, roots, wanted, exclude_dir=None))]
+pub fn resolve_lean_decl_modules<'py>(
+    py: Python<'py>,
+    lean_dir: &str,
+    roots: Vec<String>,
+    wanted: Vec<String>,
+    exclude_dir: Option<&str>,
+) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+    let wanted_set: rustc_hash::FxHashSet<String> = wanted.into_iter().collect();
+    let lean_path = std::path::PathBuf::from(lean_dir);
+    let exclude_path = exclude_dir.map(std::path::PathBuf::from);
+    let pairs = py
+        .detach(|| {
+            tbe_kernels::leanparse::resolve_decl_modules(
+                &lean_path,
+                &roots,
+                exclude_path.as_deref(),
+                &wanted_set,
+            )
+        })
+        .map_err(PyValueError::new_err)?;
+    let out = pyo3::types::PyDict::new(py);
+    for (name, mods) in pairs {
+        out.set_item(name, mods)?;
+    }
+    Ok(out)
+}
+
 /// Parallel Lean header scanner (`tools/lean_ci_shards.py::_build_graph`).
 #[pyfunction]
 #[pyo3(signature = (paths, need_lines=None))]

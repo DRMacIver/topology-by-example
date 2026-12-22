@@ -84,9 +84,13 @@ def _lock(path: Path, *, wait: bool):
     return handle
 
 
-def _release_built(result) -> None:
+def _release_built(result, real_content=None) -> None:
     """Drop the built Site model after test_site_data.py finishes so subsequent modules in a
-    serial run do not carry ~2 GB of site/scan/cell objects across later tests or forks."""
+    serial run do not carry ~2 GB of site/scan/cell/Derivation objects across later tests or forks."""
+    import ctypes
+    import gc
+    import sys
+
     _family_page.cache_clear()
     site = getattr(result, "_site", None)
     if site is not None:
@@ -94,6 +98,18 @@ def _release_built(result) -> None:
         result._site = None
     if getattr(result, "pages", None):
         result.pages.clear()
+    if real_content is not None:
+        # Keep the lightweight native RowResult handles on real_content._rows while releasing
+        # the ~800k materialized Python Derivation objects populated during Site._compute.
+        for row in real_content._rows.values():
+            if "_native" in row.__dict__:
+                row.__dict__.pop("derivations", None)
+    gc.collect()
+    if sys.platform.startswith("linux"):
+        try:
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+        except OSError:
+            pass
 
 
 @pytest.fixture(scope="module")
@@ -110,7 +126,7 @@ def built(real_site_dir, tmp_path_factory, real_content):
         try:
             yield result
         finally:
-            _release_built(result)
+            _release_built(result, real_content)
         return
     held = _lock(shared / "lock", wait=True)
     result = None
@@ -131,7 +147,7 @@ def built(real_site_dir, tmp_path_factory, real_content):
     try:
         yield result
     finally:
-        _release_built(result)
+        _release_built(result, real_content)
 
 
 def _builder_expected(session) -> bool:

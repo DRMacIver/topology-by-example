@@ -758,9 +758,28 @@ _DECL_RE = re.compile(
 _TBE_ID_RE = re.compile(r"TBE-OP-(\d{4})")
 
 
+_BRIDGE_CACHE: dict[tuple[str, str], dict[str, BridgeInfo]] = {}
+
+
 def scan_axiom_bridges(repo_root: Path = REPO_ROOT) -> dict[str, BridgeInfo]:
     """Scan ``lean/TopologyByExample/Axioms/**/*.lean`` for live bridges."""
     axioms_dir = repo_root / "lean" / "TopologyByExample" / "Axioms"
+    cache_key: tuple[str, str] | None = None
+    if axioms_dir.is_dir():
+        try:
+            from . import _query
+            sfp = getattr(_query, "stat_fingerprint", None)
+        except Exception:
+            sfp = None
+        if sfp is not None:
+            try:
+                fp = sfp("axiom-bridges", [str(axioms_dir)])
+                cache_key = (str(repo_root.resolve()), fp)
+                cached = _BRIDGE_CACHE.get(cache_key)
+                if cached is not None:
+                    return dict(cached)
+            except OSError:
+                cache_key = None
     sentence_to_axiom = {a.forcing_sentence: a.id for a in FORCING_AXIOMS}
     found: dict[str, BridgeInfo] = {}
 
@@ -802,6 +821,10 @@ def scan_axiom_bridges(repo_root: Path = REPO_ROOT) -> dict[str, BridgeInfo]:
     result: dict[str, BridgeInfo] = {}
     for a in FORCING_AXIOMS:
         result[a.id] = found.get(a.id, BridgeInfo(axiom_id=a.id, bridged=False, kind="none"))
+    if cache_key is not None:
+        if len(_BRIDGE_CACHE) >= 8:
+            _BRIDGE_CACHE.clear()
+        _BRIDGE_CACHE[cache_key] = dict(result)
     return result
 
 

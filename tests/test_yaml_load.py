@@ -235,17 +235,6 @@ def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
     native = yaml_load._NATIVE_SUBSET
     documents = list(_front_matters(60))
 
-    def _check_docs(chunk):
-        n = 0
-        for document in chunk:
-            value = native(document)
-            if value is not NotImplemented:
-                n += 1
-                assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
-        return n
-
-    read = _fork_count(documents, _check_docs)
-    assert read > 0.9 * len(documents) > 300
     rng = random.Random(20261219)
     mutated = []
     for _ in range(1500):
@@ -254,8 +243,27 @@ def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
             i = rng.randrange(len(d) + 1)
             d = d[:i] + rng.choice(_MUTATIONS) + d[i:] if rng.random() < 0.6 else d[:i] + d[i + rng.randint(1, 3):]
         mutated.append(d)
-    read = _fork_count(mutated, _check_docs)
-    assert read > 300
+
+    tagged = [(False, doc) for doc in documents] + [(True, doc) for doc in mutated]
+
+    def _check_tagged(chunk):
+        n_real = 0
+        n_mut = 0
+        for is_mut, document in chunk:
+            value = native(document)
+            if value is not NotImplemented:
+                if is_mut:
+                    n_mut += 1
+                else:
+                    n_real += 1
+                assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
+        return (n_real << 20) | n_mut
+
+    packed = _fork_count(tagged, _check_tagged)
+    read_real = packed >> 20
+    read_mut = packed & ((1 << 20) - 1)
+    assert read_real > 0.9 * len(documents) > 300
+    assert read_mut > 300
 
 
 # ---------------------------------------------------------------------------

@@ -15,7 +15,7 @@ use pyo3::exceptions::{PyTimeoutError, PyValueError};
 use pyo3::prelude::*;
 use tbe_query_core::{HypotheticalTransferSpec, QueryEngine, Recipe, SearchBudget};
 
-#[pyclass(name = "Engine")]
+#[pyclass(name = "Engine", frozen)]
 struct PyEngine {
     inner: QueryEngine,
 }
@@ -24,8 +24,9 @@ struct PyEngine {
 impl PyEngine {
     /// Load a compiled Knowledge Base from its JSON string representation.
     #[staticmethod]
-    fn from_json(kb_json: &str) -> PyResult<Self> {
-        let inner = QueryEngine::from_json(kb_json)
+    fn from_json(py: Python<'_>, kb_json: &str) -> PyResult<Self> {
+        let inner = py
+            .detach(|| QueryEngine::from_json(kb_json))
             .map_err(|e| PyValueError::new_err(format!("invalid KB JSON: {e}")))?;
         Ok(Self { inner })
     }
@@ -112,6 +113,7 @@ impl PyEngine {
     #[allow(clippy::too_many_arguments)]
     fn run_json(
         &self,
+        py: Python<'_>,
         query: &str,
         max_depth: usize,
         max_nodes: usize,
@@ -131,13 +133,15 @@ impl PyEngine {
             max_witnesses,
             include_partial,
         };
-        let res = self.inner.run(query, budget, sweep_axioms).map_err(|e| {
-            if e.starts_with("query timed out") {
-                PyTimeoutError::new_err(e)
-            } else {
-                PyValueError::new_err(e)
-            }
-        })?;
+        let res = py
+            .detach(|| self.inner.run(query, budget, sweep_axioms))
+            .map_err(|e| {
+                if e.starts_with("query timed out") {
+                    PyTimeoutError::new_err(e)
+                } else {
+                    PyValueError::new_err(e)
+                }
+            })?;
         serde_json::to_string(&res).map_err(|e| PyValueError::new_err(e.to_string()))
     }
 
@@ -145,13 +149,13 @@ impl PyEngine {
     #[pyo3(signature = (space_id, *, axioms=vec![], properties=None))]
     fn space_profile_json(
         &self,
+        py: Python<'_>,
         space_id: &str,
         axioms: Vec<String>,
         properties: Option<Vec<String>>,
     ) -> PyResult<String> {
-        let prof = self
-            .inner
-            .space_profile(space_id, &axioms, properties.as_deref())
+        let prof = py
+            .detach(|| self.inner.space_profile(space_id, &axioms, properties.as_deref()))
             .map_err(PyValueError::new_err)?;
         serde_json::to_string(&prof).map_err(|e| PyValueError::new_err(e.to_string()))
     }
@@ -160,15 +164,15 @@ impl PyEngine {
     #[pyo3(signature = (recipe_json, *, axioms=vec![], properties=None))]
     fn eval_recipe_json(
         &self,
+        py: Python<'_>,
         recipe_json: &str,
         axioms: Vec<String>,
         properties: Option<Vec<String>>,
     ) -> PyResult<String> {
         let recipe: Recipe = serde_json::from_str(recipe_json)
             .map_err(|e| PyValueError::new_err(format!("invalid recipe JSON: {e}")))?;
-        let prof = self
-            .inner
-            .eval_recipe(&recipe, &axioms, properties.as_deref())
+        let prof = py
+            .detach(|| self.inner.eval_recipe(&recipe, &axioms, properties.as_deref()))
             .map_err(PyValueError::new_err)?;
         serde_json::to_string(&prof).map_err(|e| PyValueError::new_err(e.to_string()))
     }
@@ -177,15 +181,15 @@ impl PyEngine {
     #[pyo3(signature = (recipes_json, *, axioms=vec![], properties=None))]
     fn eval_recipes_batch_json(
         &self,
+        py: Python<'_>,
         recipes_json: &str,
         axioms: Vec<String>,
         properties: Option<Vec<String>>,
     ) -> PyResult<String> {
         let recipes: Vec<Recipe> = serde_json::from_str(recipes_json)
             .map_err(|e| PyValueError::new_err(format!("invalid recipes JSON: {e}")))?;
-        let profs = self
-            .inner
-            .eval_recipes_batch(&recipes, &axioms, properties.as_deref())
+        let profs = py
+            .detach(|| self.inner.eval_recipes_batch(&recipes, &axioms, properties.as_deref()))
             .map_err(PyValueError::new_err)?;
         serde_json::to_string(&profs).map_err(|e| PyValueError::new_err(e.to_string()))
     }
@@ -194,14 +198,14 @@ impl PyEngine {
     #[pyo3(signature = (operator, targets, *, axioms=vec![], max_witnesses=5))]
     fn sufficient_conditions_json(
         &self,
+        py: Python<'_>,
         operator: &str,
         targets: Vec<String>,
         axioms: Vec<String>,
         max_witnesses: usize,
     ) -> PyResult<String> {
-        let rep = self
-            .inner
-            .sufficient_conditions(operator, &targets, &axioms, max_witnesses)
+        let rep = py
+            .detach(|| self.inner.sufficient_conditions(operator, &targets, &axioms, max_witnesses))
             .map_err(PyValueError::new_err)?;
         serde_json::to_string(&rep).map_err(|e| PyValueError::new_err(e.to_string()))
     }
@@ -408,6 +412,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::parse_lean_files, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::parse_lean_library, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::load_lean_library, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::resolve_lean_decl_modules, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::scan_lean_headers, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::plan_ci_waves, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::sim_ci_4cpu, m)?)?;
