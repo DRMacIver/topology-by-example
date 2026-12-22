@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 71 of the 101 occur, and Lean proves this for 70 of them.** The other one is CH with
+**At least 73 of the 101 occur, and Lean proves this for 72 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
@@ -51,7 +51,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 1 | > | > | > | > | > | | 7b | Mathias, Cohen/$R$ | tree | coherent tree | avoiding, Laver–Prikry | the same, trees |
 | 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
 | 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | – | – |
-| 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | $Q$/Canjar | $Q$/Canjar, trees |
+| 3 | > | 1 | > | > | > | | FS | big, Cohen/$R$ | FS, tree | big, Cohen/$R$ | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | – | – |
 | 5 | 1 | > | > | > | > | | Hechler | Hechler/$R$ | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
@@ -557,7 +557,10 @@ Other posets give other cells, and by the collapse below each power row also giv
   force the generic sequence to avoid $H$, even if $H$ meets every infinite set of the ground model. So we use only sets $H$ of intervals on which a given old set is
   constant, which are closed under shrinking the intervals.
 
-These eleven are also
+* The poset with big families of finite sets, alternated with Cohen forcing, gives **cell 3, power S and plain S**. It does not preserve
+  every table of the ground model, but it preserves the regions below the graphs of functions. So the old functions remain unbounded, and $\mathfrak b=\aleph_1$.
+
+These thirteen are also
 [proved in Lean](../../lean/TopologyByExample/Forcing/Universe/RealisedSouslinFree.lean).
 
 ### Lowering the power of $\aleph_1$
@@ -585,13 +588,13 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## What remains
 
-Of the 30 assignments not identified, 19 have Souslin's hypothesis and 11 a Souslin tree. By row, 5 are power,
-5 plain and 20 $Q$. Cell 2 is the only one with no model at all.
+Of the 28 assignments not identified, 17 have Souslin's hypothesis and 11 a Souslin tree. By row, 4 are power,
+4 plain and 20 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 
-1. **Souslin's hypothesis by countable supports** (cells 3, 11P and 12P). The poset $R$ below should be alternated with a poset for
-   each cell. What is needed each time is a preservation theorem for the small cardinals. In cells 11P and 12P the partition must survive.
+1. **Souslin's hypothesis by countable supports** (cells 11P and 12P). The poset $R$ should be alternated with a poset which adds reals.
+   What is needed is a theorem that a partition of the ground model survives.
 2. **CH with Souslin's hypothesis.** This needs a theorem that an iteration of $R$ adds no reals at limit stages.
 3. **$Q$-sets with $\mathfrak d=\aleph_1$** (cells 11 to 12P), by the posets of Judah and Shelah.
 4. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 2B, 4, 6, 6B, 9 and 10).

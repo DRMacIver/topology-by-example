@@ -51,6 +51,8 @@ realised:
 - {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a Souslin tree], lean: realised_canjar}
 - {cell: '3', row: qset, souslin: true, by: [Q-set posets and Canjar ultrafilters], lean: realised_qset_largeSplitting_tree}
 - {cell: '3', row: qset, souslin: false, by: ['Q-set posets, Canjar ultrafilters and trees'], lean: realised_qset_largeSplitting_noTree}
+- {cell: '3', row: power, souslin: false, by: ['big families of finite sets, Cohen reals and the tree poset'], lean: realised_bigFamilies_cohen_noTree_power}
+- {cell: '3', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_bigFamilies_cohen_noTree}
 - {cell: '4', row: power, souslin: true, by: [big families of finite sets], lean: realised_filterMiller_power}
 - {cell: '4', row: plain, souslin: true, by: ['the same, collapsed'], lean: realised_filterMiller}
 - {cell: '4', row: power, souslin: false, by: ['big families alternating with the tree poset'], lean: realised_filterMiller_noTree_power}

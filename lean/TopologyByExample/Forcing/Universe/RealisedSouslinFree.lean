@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Realised
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
+import TopologyByExample.Forcing.ProperModels.BigFamilyModel
 import TopologyByExample.Forcing.ProperModels.LaverPropertyModels
 import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
 import TopologyByExample.Forcing.ProperModels.SplittingModels
@@ -114,5 +115,15 @@ Souslin trees, with `2^ℵ₁ = 𝔠`. -/
 theorem realised_noPartition_uniformity_noTree :
     (withoutTree false true false false false true false false).Realised.{u} :=
   realised_noSouslin_noPartition_uniformity false
+
+/-- `𝔰, 𝔡, cov(ℳ), non(ℳ) > ℵ₁ = 𝔟`, with `2^ℵ₁ > 𝔠` and no Souslin trees. -/
+theorem realised_bigFamilies_cohen_noTree_power :
+    (withoutTree true false false true true true false false).Realised.{u} :=
+  realised_noSouslin_bigFamilies_cohen true
+
+/-- `𝔰, 𝔡, cov(ℳ), non(ℳ) > ℵ₁ = 𝔟`, with `2^ℵ₁ = 𝔠` and no Souslin trees. -/
+theorem realised_bigFamilies_cohen_noTree :
+    (withoutTree false false false true true true false false).Realised.{u} :=
+  realised_noSouslin_bigFamilies_cohen false
 
 end TopologyByExample.Forcing.UniverseProfile

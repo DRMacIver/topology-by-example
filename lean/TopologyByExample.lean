@@ -753,6 +753,9 @@ public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.ProperIteration.Souslin
 public import TopologyByExample.Forcing.ProperIteration.Stages
 public import TopologyByExample.Forcing.ProperModels.Assembly
+public import TopologyByExample.Forcing.ProperModels.BigFamilyModel
+public import TopologyByExample.Forcing.ProperModels.BigFamilyRows
+public import TopologyByExample.Forcing.ProperModels.BigFamilyWindows
 public import TopologyByExample.Forcing.ProperModels.Bounded
 public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.ProperModels.CohenModel
@@ -764,6 +767,8 @@ public import TopologyByExample.Forcing.ProperModels.NarrowPoset
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.SplittingModels
 public import TopologyByExample.Forcing.ProperModels.Stem
+public import TopologyByExample.Forcing.ProperModels.Subgraphs
+public import TopologyByExample.Forcing.ProperModels.TraceReflect
 public import TopologyByExample.Forcing.ProperModels.TreeIterand
 public import TopologyByExample.Forcing.ProperModels.TreeReals
 public import TopologyByExample.Forcing.ProperPreservation.Approx
