@@ -19,7 +19,7 @@ in-process queries**, with automatic invalidation whenever any canonical file ch
 
 ## Resolution Status Taxonomy (First-Class Independence)
 
-Every ZFC-consistent candidate row belongs to **exactly one** of five mutually exclusive primary
+Every ZFC-consistent candidate row belongs to **exactly one** of six mutually exclusive primary
 resolution statuses:
 
 | Status | Meaning |
@@ -28,7 +28,31 @@ resolution statuses:
 | `independent` | Witnessed under a jointly consistent axiom context **and** refuted under a jointly consistent axiom context (both checked via `consistency_covered`). |
 | `cond_witness_only` | Witnessed under $\ge 1$ consistent axiom context; no ZFC witness and no opposing conditional refutation. |
 | `cond_refuted_only` | Refuted under $\ge 1$ consistent axiom context; no ZFC witness and no opposing conditional witness. |
-| `unresolved` | No ZFC witness, no conditional witness, and no conditional refutation (`without_checked_resolution`). |
+| `pending` | None of the above, but resolved *pending other rows*: a space with this non-T₀ row exists if and only if a space with one of the T₀ rows in `pending_on` exists. |
+| `unresolved` | None of the above. |
+
+`pending` and `unresolved` together make up the `without_checked_resolution` of the study manifests.
+
+### Pending rows
+
+The equivalences come from the T₀ quotient (`src/topology_by_example/pending.py`). A non-T₀ row *r* is
+pending when, for every T₀ row *q* that the quotient of a space with row *r* can have, every space with row *q*
+has a blow-up (its product with an indiscrete space, or one point replaced by an indiscrete set) with row *r*.
+Both directions are SAT queries over Lean-verified transfer theorems, so a new pending row always comes from a new
+theorem. Usually there is one such *q*. An empty `pending_on` means that the transfer theorems leave no possible
+quotient, so *r* cannot occur at all. T₀ rows are never pending, so there are no circular resolutions.
+
+A theorem on the Kolmogorov quotient also serves the ten blow-ups (products with an indiscrete space, and the
+blow-ups of one point): a blow-up of *X* has the same quotient as *X*. `OperatorEngine` derives these transfers
+itself, so a property that the quotient determines needs one theorem, not eleven.
+
+The same transfers remove T₀ hypotheses: if no T₀ space has some properties that the quotient preserves, no space
+has them. `tools/mine_quotient_exclusions.py` suggests such combinations (`--write` updates
+`src/topology_by_example/quotient_exclusions.txt`), and the profile theory uses each line only after deriving it
+again from the current theorems. Rerun the tool after adding quotient transfers or implications for T₀ spaces.
+
+A row with a conditional resolution keeps that status. Ad-hoc projections (`project`) do not look for pending rows
+and report them as `unresolved`.
 
 Links to researched open problems (`content/problems/`) are tracked as an **orthogonal** metadata
 tag (`open_problem`), since a row linked to an open ZFC problem can also have a conditional witness.
@@ -37,11 +61,12 @@ tag (`open_problem`), since a row linked to an open ZFC problem can also have a 
 
 | Preset | Included primary statuses |
 | --- | --- |
-| `unresolved` (**default**) | `unresolved` only — strictly no ZFC, independent, or conditional resolution. |
-| `zfc_open` | `unresolved \| cond_witness_only \| cond_refuted_only` — ZFC status unknown, **excluding** proved `independent` rows. |
+| `unresolved` (**default**) | `unresolved` only — strictly no ZFC, independent, conditional or pending resolution. |
+| `zfc_open` | `unresolved \| cond_witness_only \| cond_refuted_only` — ZFC status unknown, **excluding** proved `independent` rows and `pending` ones. |
 | `one_sided` | `cond_witness_only \| cond_refuted_only` — candidates for upgrading to independence or ZFC. |
-| `unwitnessed` | `unresolved \| cond_refuted_only` — rows with no witness in any model yet. |
-| `unrefuted` | `unresolved \| cond_witness_only` — rows with no refutation in any model yet. |
+| `pending` | `pending` only — rows equivalent to T₀ rows. |
+| `unwitnessed` | `unresolved \| pending \| cond_refuted_only` — rows with no witness in any model yet. |
+| `unrefuted` | `unresolved \| pending \| cond_witness_only` — rows with no refutation in any model yet. |
 | `witnessed` | `zfc_witness \| independent \| cond_witness_only` — all rows witnessed in ZFC or a consistent extension. |
 | `resolved` | Everything except `unresolved` (`checked_resolved`). |
 | `candidates` | All ZFC-consistent rows. |
@@ -57,7 +82,7 @@ All subcommands support `--format table|json|csv|md`, `--status <preset|expr>` (
 `unresolved`), `--where <bool-expr>`, `--refresh`, and `--no-cache`.
 
 ```sh
-# 1. Full 5-way resolution counts (with independence) across all canonical studies
+# 1. Full 6-way resolution counts (with independence) across all canonical studies
 uv run python -m topology_by_example.rows summary
 uv run python -m topology_by_example.rows summary --sparse-only --format md
 

@@ -829,11 +829,11 @@ This work-in-progress collection considers twenty-six properties together, organ
   [weakly locally compact](../properties/weakly-locally-compact.md).
 
 Implications among these twenty-six properties restrict every topological space to a cover of
-5,226 candidate combinations.
+5,220 candidate combinations.
 
 ## Examples in ZFC and conditional examples
 
-In ZFC, 4,049 of the 5,226 candidate combinations are realised by the examples listed below,
+In ZFC, 4,049 of the 5,220 candidate combinations are realised by the examples listed below,
 built from individual spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md),
@@ -873,6 +873,6 @@ of the [dense segment fan](../spaces/dense-segment-fan/index.md) and the
 connected and $\sigma$-compact. It fails local path connectedness and weak
 local compactness.
 
-Of the 5,226 candidate combinations, 870 have no example here, including
+Of the 5,220 candidate combinations, 864 have no example here, including
 501 that require countable compactness without compactness. A gap in this
 classification may have a known answer in the literature.

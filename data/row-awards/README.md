@@ -9,9 +9,17 @@ logarithmic bits of the combinatorial bounds gap on `main` (see
 
 - **Rate:** `3,000` points per effective bit closed across all tracked properties
   on `main`, where ZFC implications and ZFC witness constructions earn 100% credit,
-  one-sided consistency results earn 50% credit, SCC row equivalences earn full
+  one-sided consistency results earn 50% credit, row equivalences earn full
   credit for collapsed rows, and one-way DAG edges (*A* → *B*) earn exact
   meta-`#SAT` fractional credit (~41.5% for a standalone edge).
+- **Pending rows:** a non-T₀ row whose existence is proved equivalent to that of a
+  T₀ row is resolved pending the T₀ row. It leaves the upper bounds as if it had
+  been excluded (`pending_rows` in the snapshots, see
+  [the definition](../../docs/rows-query-engine.md#pending-rows)). A witnessed row
+  stays in both bounds. New transfer theorems that make more rows pending earn the
+  usual rate. Introducing the count earned nothing: the first snapshot that has it
+  also records `before_recount`, the same theory measured by the previous method.
+  That closes the old interval, and the new measurement starts the next.
 - **Stacks with open-problem bounties:** If a pull request both settles catalogued
   open problems (`data/open-problems/solutions/<ID>.yaml`) and narrows the global
   combinatorial bounds via `content/` and `lean/`, both awards stack cleanly.
