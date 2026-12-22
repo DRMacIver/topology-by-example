@@ -250,6 +250,6 @@ def test_other_properties_conditional_chains(sparse_content):
     assert len(clauses) == 2
     assert all(set(c.axioms) == {"martins-axiom-aleph-one"} for c in clauses)
     excluded = conditional_refutations(sparse_content, study)
-    assert len(excluded) == 81
+    assert len(excluded) == 236
     assert not excluded.keys() & study.sparse.witnesses.keys()
-    assert len(excluded.keys() & conditional_witnesses(sparse_content, study).keys()) >= 44
+    assert len(excluded.keys() & conditional_witnesses(sparse_content, study).keys()) >= 101

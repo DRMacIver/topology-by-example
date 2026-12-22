@@ -497,7 +497,9 @@ def test_cli_sparse_table_and_status_are_bounded(tmp_path, monkeypatch, capsys):
 
 
 def test_independence_requires_both_consistent_branches(tmp_path, monkeypatch):
-    _, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True)
+    from study_fixtures import problem
+
+    root, c, _, _ = fixture(tmp_path, monkeypatch, conditional=True)
     s = c.slices['toy']
     t = c.theorems['delta-implies-not-beta']
     c.theorems['refute'] = replace(t, id='refute', axioms=('~toy-axiom',), hypotheses=(), conclusion=('beta', True))
@@ -506,7 +508,14 @@ def test_independence_requires_both_consistent_branches(tmp_path, monkeypatch):
     assert result.kind == 'independent'
     assert result.witness.requires == ('toy-axiom',)
     assert result.refutation.axioms == ('~toy-axiom',)
-    # The checker also detects problem records that this conditional conclusion settles.
+    # A problem about this row and an open one is not settled. A problem about this row alone is.
+    assert not any('settled' in p for p in check_slice(c, s).problems)
+    problem(root, '[[~alpha, ~beta, gamma]]')
+    refute = c.theorems['refute']
+    c = load_content(root)
+    s = c.slices['toy']
+    c.theorems['refute'] = refute
+    s.sparse.manifest['input_sha256'] = sparse.input_digest(c)
     assert any('settled' in p for p in check_slice(c, s).problems)
 
 
