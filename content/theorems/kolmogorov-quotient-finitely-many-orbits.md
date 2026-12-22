@@ -1,0 +1,18 @@
+---
+name: "Finitely many orbits pass to the Kolmogorov quotient"
+kind: transfer
+operator: kolmogorov-quotient
+clauses:
+  - [~arg1.finitely-many-orbits, result.finitely-many-orbits]
+status: lean
+lean: TopologyByExample.KolmogorovQuotient.finitelyManyOrbitsSpace
+---
+## Statement
+
+If a space has [finitely many homeomorphism orbits](../properties/finitely-many-orbits.md), then so does its [Kolmogorov quotient](../operators/kolmogorov-quotient.md).
+
+## Proof
+
+Let $q:X\to X_0$ be the quotient map and let $s:X_0\to X$ choose a point in each fibre. Every open set of $X$ is a union of fibres, so $U\mapsto q^{-1}(U)$ is a bijection from the open sets of $X_0$ to those of $X$, with inverse $V\mapsto s^{-1}(V)$. In particular $q$ is open and closed, $X$ carries the topology induced by $q$, and $s$ is an embedding.
+
+A homeomorphism of $X$ preserves indistinguishability, so it induces a homeomorphism of $X_0$ commuting with $q$. Hence if a finite set $F$ meets every orbit of $X$, then $q(F)$ meets every orbit of $X_0$. $\blacksquare$
