@@ -459,7 +459,10 @@ def _bg_kb_reference_check(request, real_content):
     if DEFAULT_SOLUTIONS_PATH.is_dir():
         load_solutions(DEFAULT_SOLUTIONS_PATH)
     if DEFAULT_CATALOGUE_PATH.is_file():
-        query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH)
+        meta = query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH)
+        if meta:
+            query_kb._catalogue_shapes(meta)
+    query_kb._load_checked_links_from_lean()
 
     def _spawn(is_ref: bool) -> tuple[int, int]:
         r_fd, w_fd = os.pipe()
@@ -622,9 +625,17 @@ def _real_kb_prefetched(request, real_kb_engine: QueryEngine) -> dict[tuple[str,
         ])
     if not specs:
         return {}
-    # Submit sweep_axioms=True queries first (LPT) so the heaviest Rust queries start immediately
-    # on worker 0/1 instead of straggling at the tail.
-    specs.sort(key=lambda item: (0 if item[1].get("sweep_axioms") else 1, -len(item[0])))
+    # Submit the heaviest sweep_axioms=True queries first (LPT): family-product and two-space
+    # relational sweeps are longest, followed by remaining sweeps longest-first.
+    def _sweep_priority(item: tuple[str, dict]) -> tuple[int, int]:
+        q, kw = item
+        if not kw.get("sweep_axioms"):
+            return (3, -len(q))
+        if q.startswith(("forall(f : family,", "exists(x, y,")):
+            return (0, -len(q))
+        return (1, -len(q))
+
+    specs.sort(key=_sweep_priority)
     return _run_queries_parallel(real_kb_engine, specs)
 
 
