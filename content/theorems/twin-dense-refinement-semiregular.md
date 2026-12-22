@@ -2,7 +2,7 @@
 name: Declaring two disjoint dense sets open preserves semiregularity
 kind: general
 status: lean
-lean: TopologyByExample.TwinDense.instSemiregularSpaceSpace
+lean: TopologyByExample.TwinDense.semiregularSpace
 ---
 ## Statement
 
