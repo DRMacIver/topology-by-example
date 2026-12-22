@@ -221,6 +221,8 @@ def _fork_count(items: list, check_chunk, *, max_workers: int = 4) -> int:
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             try:
                 n = check_chunk(chunk)
@@ -401,6 +403,8 @@ def _bg_yaml_heavy(request, tmp_path_factory):
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             payload = _json.dumps(fn()).encode("utf-8")
             view = memoryview(payload)

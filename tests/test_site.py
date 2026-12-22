@@ -2262,6 +2262,8 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
                 r_fd, w_fd = os.pipe()
                 pid = os.fork()
                 if pid == 0:
+                    import gc
+                    gc.disable()
                     os.close(r_fd)
                     err = ""
                     try:
@@ -2687,6 +2689,8 @@ def _install_parallel_site_tests():
             out_r, out_w = _os.pipe()
             pid = _os.fork()
             if pid == 0:
+                import gc
+                gc.disable()
                 _os.close(in_w)
                 _os.close(out_r)
                 for _, p_in_w, p_out_r in workers:

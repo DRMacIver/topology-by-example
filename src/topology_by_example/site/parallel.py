@@ -294,6 +294,8 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
             warnings.simplefilter("ignore", DeprecationWarning)
             pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             die_with_parent()
             try:

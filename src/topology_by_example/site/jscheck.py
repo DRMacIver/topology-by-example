@@ -77,7 +77,12 @@ const handlers = {
   grid_suggestions({ data, cases }) {
     return cases.map(c => site.suggestGridProperties(data, c.state, c.limit));
   },
-  grid_determined_and_suggestions({ data, detCases, sugCases }) {
+  grid_determined_and_suggestions({ data, dataJsPath, detCases, sugCases }) {
+    if (!data && dataJsPath) {
+      const raw = fs.readFileSync(dataJsPath, "utf8");
+      const eq = raw.indexOf("=");
+      data = JSON.parse(raw.slice(eq + 1, raw.lastIndexOf(";")));
+    }
     return {
       determined: detCases.map(pins => site.computeDeterminedByPins(data, pins)),
       suggestions: sugCases.map(c => site.suggestGridProperties(data, c.state, c.limit)),
@@ -197,14 +202,20 @@ def grid_suggestions_in_node(data: dict, cases: list[dict]) -> list[list[dict]]:
 
 
 def grid_determined_and_suggestions_in_node(
-    data: dict, det_cases: list, sug_cases: list[dict]
+    data: dict | None,
+    det_cases: list,
+    sug_cases: list[dict],
+    *,
+    data_js_path: Path | str | None = None,
 ) -> tuple[list[dict], list[list[dict]]]:
     """Run both ``computeDeterminedByPins`` and ``suggestGridProperties`` in a single Node round-trip
-    so ``grid-data.js`` is serialized and parsed only once."""
-    res = _WORKER.call(
-        "grid_determined_and_suggestions",
-        {"data": data, "detCases": det_cases, "sugCases": sug_cases},
-    )
+    so ``grid-data.js`` is serialized and parsed only once (or read directly from ``data_js_path``)."""
+    payload: dict[str, Any] = {"detCases": det_cases, "sugCases": sug_cases}
+    if data_js_path is not None:
+        payload["dataJsPath"] = str(data_js_path)
+    else:
+        payload["data"] = data
+    res = _WORKER.call("grid_determined_and_suggestions", payload)
     return res["determined"], res["suggestions"]
 
 

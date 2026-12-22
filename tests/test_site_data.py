@@ -233,6 +233,8 @@ def _fork_verify(items: list, check_fn, *, max_workers: int = 4) -> None:
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             err = ""
             try:
@@ -370,77 +372,85 @@ def _write_all_fd(fd: int, data: bytes) -> None:
 def _run_forked_task_pool(tasks: list[tuple[str, object]], n_workers: int) -> dict[str, tuple[str, int]]:
     """Run ``tasks`` dynamically across ``n_workers`` persistent forked workers (one fork per
     worker instead of re-forking a 2 GB process per test phase), returning ``{name: (err, count)}``."""
+    import gc
     import select
     import struct
 
+    # Freeze all ~2M live Site/Content objects before fork so copy-on-write pages stay shared
+    # across workers instead of every worker faulting them during cyclic GC walks.
+    gc.freeze()
     workers: list[tuple[int, int, int]] = []
-    for _ in range(n_workers):
-        in_r, in_w = os.pipe()
-        out_r, out_w = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            os.close(in_w)
-            os.close(out_r)
-            for _, p_in_w, p_out_r in workers:
-                os.close(p_in_w)
-                os.close(p_out_r)
-            try:
-                while True:
-                    hdr = _read_exact_fd(in_r, 4)
-                    if len(hdr) < 4:
-                        break
-                    (idx,) = struct.unpack("!I", hdr)
-                    err_b = b""
-                    count = 0
-                    try:
-                        val = tasks[idx][1]()
-                        if isinstance(val, int):
-                            count = val
-                    except BaseException as exc:
-                        err_b = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
-                    _write_all_fd(out_w, struct.pack("!II", count, len(err_b)) + err_b)
-            finally:
-                os.close(in_r)
-                os.close(out_w)
-                os._exit(0)
-        os.close(in_r)
-        os.close(out_w)
-        workers.append((pid, in_w, out_r))
-
-    results: dict[str, tuple[str, int]] = {}
-    in_flight: dict[int, tuple[int, int]] = {}
-    next_idx = 0
-    for w_idx in range(min(n_workers, len(tasks))):
-        _, in_w, out_r = workers[w_idx]
-        _write_all_fd(in_w, struct.pack("!I", next_idx))
-        in_flight[out_r] = (w_idx, next_idx)
-        next_idx += 1
-
     try:
-        while in_flight:
-            ready, _, _ = select.select(list(in_flight), [], [])
-            for out_r in ready:
-                w_idx, t_idx = in_flight.pop(out_r)
-                name = tasks[t_idx][0]
-                hdr = _read_exact_fd(out_r, 8)
-                if len(hdr) < 8:
-                    results[name] = ("forked check worker exited unexpectedly", 0)
-                else:
-                    count, err_len = struct.unpack("!II", hdr)
-                    err = _read_exact_fd(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
-                    results[name] = (err, count)
-                if next_idx < len(tasks):
-                    _, in_w, next_out_r = workers[w_idx]
-                    _write_all_fd(in_w, struct.pack("!I", next_idx))
-                    in_flight[next_out_r] = (w_idx, next_idx)
-                    next_idx += 1
+        for _ in range(n_workers):
+            in_r, in_w = os.pipe()
+            out_r, out_w = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(in_w)
+                os.close(out_r)
+                for _, p_in_w, p_out_r in workers:
+                    os.close(p_in_w)
+                    os.close(p_out_r)
+                try:
+                    while True:
+                        hdr = _read_exact_fd(in_r, 4)
+                        if len(hdr) < 4:
+                            break
+                        (idx,) = struct.unpack("!I", hdr)
+                        err_b = b""
+                        count = 0
+                        try:
+                            val = tasks[idx][1]()
+                            if isinstance(val, int):
+                                count = val
+                        except BaseException as exc:
+                            err_b = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                        _write_all_fd(out_w, struct.pack("!II", count, len(err_b)) + err_b)
+                finally:
+                    os.close(in_r)
+                    os.close(out_w)
+                    os._exit(0)
+            os.close(in_r)
+            os.close(out_w)
+            workers.append((pid, in_w, out_r))
+
+        results: dict[str, tuple[str, int]] = {}
+        in_flight: dict[int, tuple[int, int]] = {}
+        next_idx = 0
+        for w_idx in range(min(n_workers, len(tasks))):
+            _, in_w, out_r = workers[w_idx]
+            _write_all_fd(in_w, struct.pack("!I", next_idx))
+            in_flight[out_r] = (w_idx, next_idx)
+            next_idx += 1
+
+        try:
+            while in_flight:
+                ready, _, _ = select.select(list(in_flight), [], [])
+                for out_r in ready:
+                    w_idx, t_idx = in_flight.pop(out_r)
+                    name = tasks[t_idx][0]
+                    hdr = _read_exact_fd(out_r, 8)
+                    if len(hdr) < 8:
+                        results[name] = ("forked check worker exited unexpectedly", 0)
+                    else:
+                        count, err_len = struct.unpack("!II", hdr)
+                        err = _read_exact_fd(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
+                        results[name] = (err, count)
+                    if next_idx < len(tasks):
+                        _, in_w, next_out_r = workers[w_idx]
+                        _write_all_fd(in_w, struct.pack("!I", next_idx))
+                        in_flight[next_out_r] = (w_idx, next_idx)
+                        next_idx += 1
+        finally:
+            for _, in_w, _ in workers:
+                os.close(in_w)
+            for pid, _, out_r in workers:
+                os.close(out_r)
+                os.waitpid(pid, 0)
+        return results
     finally:
-        for _, in_w, _ in workers:
-            os.close(in_w)
-        for pid, _, out_r in workers:
-            os.close(out_r)
-            os.waitpid(pid, 0)
-    return results
+        gc.unfreeze()
 
 
 def _assert_parallel_check(results: dict[str, str] | None, name: str, fn) -> None:
@@ -469,11 +479,15 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     has_node = node() is not None
     tasks: list[tuple[str, object]] = []
 
-    # Launch the two single-threaded Node JS checks and the heaviest Rust scan first so they
-    # immediately occupy 3 workers while Worker 3 starts burning through HTML/cell chunks.
+    # Run both Node.js checks sequentially in one worker task so only ONE persistent Node
+    # process is spawned instead of two cold Node startups.
     if has_node:
-        tasks.append(("browser_decisions", lambda: _check_browser_decisions(built.site)))
-    tasks.append(("grid_data", lambda: _check_grid_data(built)))
+        def _run_node_checks():
+            _check_browser_decisions(built.site)
+            _check_grid_data(built)
+        tasks.append(("__node_both", _run_node_checks))
+    else:
+        tasks.append(("grid_data", lambda: _check_grid_data(built)))
     tasks.append(("no_lean_identifiers", lambda: _check_no_lean_identifiers(built, content)))
 
     n_chunks = 8
@@ -513,10 +527,17 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
             pages_keys.append(k)
             tasks.append((k, lambda ch=ch: _check_native_pages_chunk(built, ch)))
 
-    # Warm theorem subset indexes and Lean resolver tails ONCE in parent before fork so all 4
-    # workers share them via copy-on-write instead of rebuilding 3.7M-entry indexes per worker.
+    # Warm theorem subset indexes, single-property predicates, arg_subject strings, and Lean
+    # resolver tails ONCE in parent before fork so all 4 workers share them copy-on-write.
     if warm_tids and hasattr(built.site, "_warm_theorem_subset"):
         built.site._warm_theorem_subset(warm_tids)
+    if markup_keys:
+        site = built.site
+        for pid in site.c.properties:
+            site.predicates((site._item("property", pid, True),), False, None)
+            site.predicates((site._item("property", pid, False),), False, None)
+        for sid in {a for sp in site.c.spaces.values() if sp.args for a in sp.args}:
+            site.arg_subject(sid)
     if pages_keys:
         built.site.lean_resolver("../")
 
@@ -539,6 +560,10 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
 
     raw = _run_forked_task_pool(tasks, n_workers)
     out: dict[str, str] = {k: err for k, (err, _) in raw.items() if not k.startswith("__")}
+    if "__node_both" in raw:
+        err = raw["__node_both"][0]
+        out["browser_decisions"] = err
+        out["grid_data"] = err
     if pages_keys:
         errs = [raw[k][0] for k in pages_keys if raw[k][0]]
         out["native_pages_match"] = "; ".join(errs)
@@ -1170,7 +1195,8 @@ def test_grid_data_and_browser_deduction(built, _parallel_site_checks):
 
 
 def _check_grid_data(built):
-    gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    gdata_path = built.out / "static" / "grid-data.js"
+    gdata = json.loads(gdata_path.read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
     assert len(gdata["props"]) == len(built.site.grid_all_properties)
     assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
     assert len(gdata["spaces"]) == len(built.site.space_order)
@@ -1178,7 +1204,7 @@ def _check_grid_data(built):
     if node():
         prop_idx = {p["i"]: i for i, p in enumerate(gdata["props"])}
         det, sugs_all = grid_determined_and_suggestions_in_node(
-            gdata,
+            None,
             [
                 [[prop_idx["compact"], True], [prop_idx["t2"], True]],
                 [[prop_idx["t2"], False]],
@@ -1191,6 +1217,7 @@ def _check_grid_data(built):
                 },
                 "limit": 5,
             }],
+            data_js_path=gdata_path,
         )
         assert det[0]["contradiction"] is False
         assert det[0]["values"][str(prop_idx["normal"])] == 1

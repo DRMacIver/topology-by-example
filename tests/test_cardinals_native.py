@@ -130,6 +130,8 @@ def _fork_agree(cases: list[tuple[frozenset[str], tuple, bool]], *, max_workers:
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             try:
                 n = sum(_agree(f, d, pickles=p) for f, d, p in chunk)
@@ -196,6 +198,8 @@ class _CardSeedPool:
             out_r, out_w = os.pipe()
             pid = os.fork()
             if pid == 0:
+                import gc
+                gc.disable()
                 os.close(in_w)
                 os.close(out_r)
                 for _, p_in_w, p_out_r in self.workers:
