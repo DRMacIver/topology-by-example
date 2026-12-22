@@ -63,4 +63,26 @@ impl PyPiProver {
         let d = py.detach(|| self.inner.run(&given));
         Ok((d.derived, d.contradiction))
     }
+
+    /// Deduce only the derived ``(property, value)`` pairs for a batch of spaces in parallel
+    /// (skipping proof-step allocation when the caller only needs the truth values).
+    fn run_values_batch(
+        &self,
+        py: Python<'_>,
+        givens: Vec<Vec<(u32, bool)>>,
+    ) -> PyResult<Vec<Vec<(u32, bool)>>> {
+        for given in &givens {
+            let mut seen = std::collections::HashSet::with_capacity(given.len());
+            if !given.iter().all(|&(p, _)| seen.insert(p)) {
+                return Err(PyValueError::new_err("a property is given twice"));
+            }
+        }
+        let out = py.detach(|| {
+            tbe_kernels::par::map_indexed(&givens, 0, 8, |given| {
+                let d = self.inner.run(given);
+                d.derived.into_iter().map(|(k, v, _, _)| (k, v)).collect::<Vec<(u32, bool)>>()
+            })
+        });
+        Ok(out)
+    }
 }

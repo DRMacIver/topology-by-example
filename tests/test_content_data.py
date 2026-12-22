@@ -458,7 +458,7 @@ def test_grid_complete(cells):
     assert problems == [], "\n".join(problems)
 
 
-def _run_slice_check_one(content, digest, theory, slice_id: str) -> None:
+def _run_slice_check_one(content, digest, theory, slice_id: str, precomputed_enum: dict[str, list[str]] | None = None) -> None:
     s = content.slices[slice_id]
     rep = check_slice(content, s, digest=digest)
     assert rep.problems == [], "\n".join(rep.problems)
@@ -466,17 +466,30 @@ def _run_slice_check_one(content, digest, theory, slice_id: str) -> None:
         from topology_by_example.sparse_studies import enumerate_candidates
         # Independently of the cached manifest, compare the complete SAT projection
         # with the table whose signed recipes check_slice just replayed.
-        assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
-            == s.sparse.manifest["candidate_patterns"]
+        enum_pats = (
+            precomputed_enum[slice_id]
+            if precomputed_enum is not None and slice_id in precomputed_enum
+            else enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory)
+        )
+        assert enum_pats == s.sparse.manifest["candidate_patterns"]
         assert set(rep.results) == set(s.sparse.candidates)
     else:
         assert len(rep.results) == 2 ** len(s.properties)
 
 
+def _check_differences_pinned(content, refs, cells) -> None:
+    computed = []
+    for s in content.slices.values():
+        computed += pibase_crosscheck(content, s, refs)
+    computed += source_differences(content, cells)
+    problems = compare_pinned(computed, load_pinned())
+    assert problems == [], "\n".join(problems)
+
+
 @pytest.fixture(scope="module")
-def _parallel_slice_checks(request, content, digest, real_candidate_theory, cells):
-    """Check all selected slices concurrently across 4 forked workers after `cells` warms
-    `real_content._rows` on the main process (copy-on-write for all workers)."""
+def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory, cells):
+    """Check all selected slices (and `test_differences_pinned` when selected) concurrently
+    across 4 forked workers after `cells` warms `real_content._rows` on the main process."""
     selected = [
         item.callspec.params["slice_id"]
         for item in request.session.items
@@ -484,6 +497,7 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
         and hasattr(item, "callspec")
         and "slice_id" in item.callspec.params
     ]
+    include_diffs = any(item.originalname == "test_differences_pinned" for item in request.session.items)
     n_workers = min(4, os.process_cpu_count() or 1)
     if (
         len(selected) < 4
@@ -494,11 +508,22 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
         return None
     import json as _json
     import traceback as _tb
+    from topology_by_example import sparse_studies
+    from topology_by_example.content import _theory_table
     from topology_by_example.reconstruction import catalogue_targets
 
-    # Warm catalogue_targets once before forking so all 4 workers inherit it copy-on-write
-    # instead of re-reading 8,000+ solution files and Lean defs 4 times in parallel.
+    # Warm shared caches and run all sparse SAT projections in parallel Rust threads once before
+    # forking so workers inherit copy-on-write projectors/laws/projections instead of duplicating them.
     catalogue_targets(content)
+    _theory_table(content, True)
+    laws = sparse_studies.laws_of(content, digest)
+    sparse_studies._laws_projector(laws, len(content.properties))
+    sparse_selected = [content.slices[sid] for sid in selected if content.slices[sid].sparse is not None]
+    sparse_studies.prefetch_projections(content, sparse_selected, laws)
+    cand_proj = sparse_studies.candidate_projector(real_candidate_theory)
+    precomputed_enum = sparse_studies.enumerate_candidates_batch(
+        content, sparse_selected, theory=real_candidate_theory, projector=cand_proj
+    )
 
     # LPT-balance slices heaviest-first (sparse candidate count or dense cube size).
     def _weight(sid: str) -> int:
@@ -513,6 +538,10 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
         j = min(range(n_workers), key=loads.__getitem__)
         bins[j].append(sid)
         loads[j] += _weight(sid)
+    if include_diffs:
+        j = min(range(n_workers), key=loads.__getitem__)
+        bins[j].append("__differences_pinned__")
+        loads[j] += 8000
 
     children = []
     for bucket in bins:
@@ -525,7 +554,10 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
             out = {}
             for sid in bucket:
                 try:
-                    _run_slice_check_one(content, digest, real_candidate_theory, sid)
+                    if sid == "__differences_pinned__":
+                        _check_differences_pinned(content, refs, cells)
+                    else:
+                        _run_slice_check_one(content, digest, real_candidate_theory, sid, precomputed_enum)
                     out[sid] = [True, ""]
                 except BaseException:
                     out[sid] = [False, _tb.format_exc()]
@@ -565,13 +597,13 @@ def test_slice_check(content, digest, real_candidate_theory, _parallel_slice_che
     _run_slice_check_one(content, digest, real_candidate_theory, slice_id)
 
 
-def test_differences_pinned(content, refs, cells):
-    computed = []
-    for s in content.slices.values():
-        computed += pibase_crosscheck(content, s, refs)
-    computed += source_differences(content, cells)
-    problems = compare_pinned(computed, load_pinned())
-    assert problems == [], "\n".join(problems)
+def test_differences_pinned(content, refs, cells, _parallel_slice_checks):
+    if _parallel_slice_checks is not None and "__differences_pinned__" in _parallel_slice_checks:
+        ok, err = _parallel_slice_checks["__differences_pinned__"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _check_differences_pinned(content, refs, cells)
 
 
 def test_pointwise_functions_on_named_domains(content):

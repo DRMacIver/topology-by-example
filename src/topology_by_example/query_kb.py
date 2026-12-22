@@ -267,9 +267,35 @@ def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
     if not sol_dir.is_dir():
         return frozenset()
     directory = os.path.abspath(str(sol_dir))
-    from .open_problems import _NATIVE_STAT_FP, _SOLUTION_TEXTS, load_solutions, solution_closes
+    from .open_problems import (
+        _NATIVE_STAT_FP,
+        _SOLUTION_DIR_FP_CACHE,
+        _SOLUTION_TEXTS,
+        load_solutions,
+        solution_closes,
+    )
 
     if _NATIVE_STAT_FP is not None:
+        cached_dir_fp = _SOLUTION_DIR_FP_CACHE.get(directory)
+        if cached_dir_fp is None:
+            # Cold path: avoid a redundant full-directory stat scan before `load_solutions`,
+            # because `_LOAD_SOLUTIONS_DIR` stats, parses, and computes the exact same fingerprint
+            # in a single parallel Rust pass and stores it in `_SOLUTION_DIR_FP_CACHE`.
+            try:
+                load_solutions(sol_dir)
+            except ValueError:
+                pass
+            else:
+                seen = _SOLUTION_TEXTS.get(directory)
+                cached_dir_fp = _SOLUTION_DIR_FP_CACHE.get(directory)
+                if seen is not None and cached_dir_fp is not None:
+                    result = frozenset(
+                        name[:-len(".yaml")]
+                        for name, (_mt, _sz, closes) in seen.items()
+                        if name.endswith(".yaml") and closes
+                    )
+                    _READ["solutions"] = (("fp", directory, cached_dir_fp[0]), result)
+                    return result
         try:
             fp = _NATIVE_STAT_FP("solutions-dir", [directory])
         except OSError:
@@ -279,7 +305,18 @@ def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
             known = _READ.get("solutions")
             if known is not None and known[0] == sig:
                 return known[1]
-            # Try loading via Rust parallel YAML reader (also warms _SOLUTION_TEXTS and _SOLUTION_DIR_FP_CACHE).
+            # If `load_solutions` already loaded this exact directory snapshot, read directly
+            # from `_SOLUTION_TEXTS` without re-statting the directory a second time.
+            if cached_dir_fp is not None and cached_dir_fp[0] == fp:
+                seen = _SOLUTION_TEXTS.get(directory)
+                if seen is not None:
+                    result = frozenset(
+                        name[:-len(".yaml")]
+                        for name, (_mt, _sz, closes) in seen.items()
+                        if name.endswith(".yaml") and closes
+                    )
+                    _READ["solutions"] = (sig, result)
+                    return result
             try:
                 load_solutions(sol_dir)
             except ValueError:

@@ -7269,16 +7269,28 @@ def _axiom_cache(c: Content) -> dict:
     if cache is not None:
         # (asked hundreds of thousands of times in a build. CPython's dict/list equality checks
         # element identity first in C with zero allocations.)
-        n_theorems, n_axioms, token, axioms_snap, consistency_snap = cache["key"]
-        if (n_theorems == len(c.theorems) and n_axioms == len(c.axioms) and token is row_tok
-                and consistency_snap == c.consistency and axioms_snap == c.axioms):
+        n_theorems, n_axioms, n_spaces, token, axioms_snap, consistency_snap = cache["key"]
+        if (n_theorems == len(c.theorems) and n_axioms == len(c.axioms) and n_spaces == len(c.spaces)
+                and token is row_tok and consistency_snap == c.consistency and axioms_snap == c.axioms):
             return cache
-    key = (len(c.theorems), len(c.axioms), row_tok, dict(c.axioms), list(c.consistency))
+    key = (len(c.theorems), len(c.axioms), len(c.spaces), row_tok, dict(c.axioms), list(c.consistency))
     impl = [t.axiom_implication for t in c.theorems.values()
             if t.kind == "general" and t.axiom_implication is not None and t.status == "lean"]
     thm_axiom_sets = [frozenset(t.axioms) for t in c.theorems.values()
                       if t.axioms and t.kind in ("implication", "transfer", "characterisation")]
     thm_aids = frozenset(a.lstrip("~") for t in c.theorems.values() for a in t.axioms)
+    ind_spaces: dict[str, tuple[frozenset[str], ...]] = {}
+    for sid, sp in c.spaces.items():
+        if sp.values:
+            ind_ax = tuple(
+                frozenset(cs.axioms)
+                for v in sp.values.values()
+                if v.value == "independent"
+                for cs in v.cases
+                if cs.axioms
+            )
+            if ind_ax:
+                ind_spaces[sid] = ind_ax
     cache = {
         "key": key,
         "impl": impl,
@@ -7291,6 +7303,12 @@ def _axiom_cache(c: Content) -> dict:
         "valid_pair": {},
         "branch_has_thm": {},
         "space_info": {},
+        "space_tree_ax": {},
+        "plain_viable": None,
+        "space_reqs": {},
+        "branch_theorems": {},
+        "branch_compiled": {},
+        "ind_spaces": ind_spaces,
     }
     c.__dict__["_axiom_cache"] = cache
     return cache
@@ -7483,13 +7501,20 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
     sp = c.spaces[sid]
     if base.contradictions:
         return False
-    reqs_cache = ac.setdefault("space_reqs", {})
+    reqs_cache = ac["space_reqs"]
     reqs = reqs_cache.get(sid)
     if reqs is None:
         reqs = reqs_cache[sid] = space_requirements(c, sid)
-    if reqs or any(a not in c.spaces or a == sid for a in sp.args):
+    if reqs:
         return False
-    extra = ac.setdefault("branch_theorems", {}).get(lit)
+    sp_args = sp.args
+    if sp_args:
+        c_spaces = c.spaces
+        for a in sp_args:
+            if a not in c_spaces or a == sid:
+                return False
+    branch_thms = ac["branch_theorems"]
+    extra = branch_thms.get(lit)
     if extra is None:
         allowed = axiom_consequences(c, lit)
         implications = [(t.implication_clause(), ()) for t in c.implications(allowed) if t.axioms]
@@ -7499,32 +7524,20 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
         for t in c.theorems.values():
             if t.kind == "transfer" and t.axioms and set(t.axioms) <= allowed:
                 transfers.setdefault(t.operator, []).append(t)
-        extra = ac["branch_theorems"][lit] = (allowed, implications, transfers)
+        extra = branch_thms[lit] = (allowed, implications, transfers)
     allowed, implications, transfers = extra
-    ind_cache = ac.setdefault("ind_case_axioms", {})
-    ind_ax = ind_cache.get(sid)
-    if ind_ax is None:
-        ind_ax = tuple(
-            frozenset(cs.axioms)
-            for v in sp.values.values()
-            if v.value == "independent"
-            for cs in v.cases
-            if cs.axioms
-        )
-        ind_cache[sid] = ind_ax
-    if ind_ax and any(ax <= allowed for ax in ind_ax):
+    ind_ax = ac["ind_spaces"].get(sid)
+    if ind_ax is not None and any(ax <= allowed for ax in ind_ax):
         return False
-    if not all(_branch_adds_nothing(c, a, lit, ac) for a in sp.args):
+    if sp_args and not all(_branch_adds_nothing(c, a, lit, ac) for a in sp_args):
         return False
-    plain_cache = ac.setdefault("plain_id", {})
-    plain = plain_cache.get(sid)
-    if plain is None:
-        plain = plain_cache[sid] = _COPY_SUFFIX_RE.sub("", sid)
+    plain = sid if "#" not in sid else _COPY_SUFFIX_RE.sub("", sid)
     base_native = base.__dict__.get("_native")
     if base_native is not None and implications:
         _, base_res, prop_index, _ = base_native
+        branch_compiled = ac["branch_compiled"]
         idx_key = (lit, id(prop_index))
-        compiled = ac.setdefault("branch_compiled", {}).get(idx_key)
+        compiled = branch_compiled.get(idx_key)
         if compiled is None:
             all_idx: list[list[tuple[int, bool]]] = []
             scoped: list[tuple[list[tuple[int, bool]], tuple[str, ...]]] = []
@@ -7549,7 +7562,7 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
                 compiled = (all_compiled, scoped, qc_cls is not None)
             else:
                 compiled = False
-            ac["branch_compiled"][idx_key] = compiled
+            branch_compiled[idx_key] = compiled
         if compiled is not False:
             all_compiled, scoped, is_native_qc = compiled
             if all_compiled:
@@ -7837,28 +7850,75 @@ def _case_axioms(c: Content, sid: str, row: Row, ac: dict | None = None) -> tupl
         ac = _axiom_cache(c)
     sp_info = ac["space_info"].get(sid)
     if sp_info is None or sp_info[0] is not row:
-        seen = set()
-        requirements = set()
-        case_sets: set[frozenset[str]] = set()
-        case_aids: set[str] = set()
+        tree_cache = ac["space_tree_ax"]
+        tree_info = tree_cache.get(sid)
+        if tree_info is None:
+            c_spaces = c.spaces
 
-        def visit(space):
-            if space in seen or space not in c.spaces:
-                return
-            seen.add(space)
-            sp = c.spaces[space]
-            requirements.update(sp.requires)
-            for value in sp.values.values():
-                for case in value.cases:
-                    if case.axioms:
-                        case_sets.add(frozenset(case.axioms))
-                        case_aids.update(a.lstrip('~') for a in case.axioms)
-            for arg in sp.args:
-                visit(arg)
+            def _compute_tree(space: str, visiting: set[str]) -> tuple[bool, frozenset[frozenset[str]], frozenset[str]]:
+                hit = tree_cache.get(space)
+                if hit is not None:
+                    return hit
+                if space in visiting or space not in c_spaces:
+                    return (False, frozenset(), frozenset())
+                visiting.add(space)
+                sp = c_spaces[space]
+                has_reqs = bool(sp.requires)
+                csets: set[frozenset[str]] = set()
+                caids: set[str] = set()
+                for value in sp.values.values():
+                    if value.cases:
+                        for case in value.cases:
+                            if case.axioms:
+                                csets.add(frozenset(case.axioms))
+                                caids.update(a.lstrip("~") for a in case.axioms)
+                for arg in sp.args:
+                    a_reqs, a_sets, a_aids = _compute_tree(arg, visiting)
+                    if a_reqs:
+                        has_reqs = True
+                    if a_sets:
+                        csets.update(a_sets)
+                        caids.update(a_aids)
+                visiting.remove(space)
+                res = (has_reqs, frozenset(csets), frozenset(caids))
+                if not visiting:
+                    tree_cache[space] = res
+                return res
 
-        visit(sid)
-        if requirements:
+            tree_info = _compute_tree(sid, set())
+            tree_cache[sid] = tree_info
+        has_reqs, case_sets, case_aids = tree_info
+        if has_reqs:
             viable: tuple[str, ...] = ()
+        elif not case_sets:
+            plain_viable = ac["plain_viable"]
+            if plain_viable is None:
+                valid_pair = ac["valid_pair"]
+                branch_has_thm = ac["branch_has_thm"]
+                thm_axiom_sets = ac["thm_axiom_sets"]
+                pv_list: list[str] = []
+                for aid in sorted(ac["thm_aids"]):
+                    ok = valid_pair.get(aid)
+                    if ok is None:
+                        ok = all(consistency_covered(c, (a,)) and not _contradictory(c, (a,))
+                                 for a in (aid, "~" + aid))
+                        valid_pair[aid] = ok
+                    if not ok:
+                        continue
+                    both_active = True
+                    for a in (aid, "~" + aid):
+                        has_thm = branch_has_thm.get(a)
+                        if has_thm is None:
+                            cl = axiom_consequences(c, a)
+                            has_thm = any(req <= cl for req in thm_axiom_sets)
+                            branch_has_thm[a] = has_thm
+                        if not has_thm:
+                            both_active = False
+                            break
+                    if both_active:
+                        pv_list.append(aid)
+                plain_viable = ac["plain_viable"] = tuple(pv_list)
+            viable = plain_viable
         else:
             candidates = sorted(case_aids | ac["thm_aids"])
             valid_pair = ac["valid_pair"]
@@ -7873,9 +7933,6 @@ def _case_axioms(c: Content, sid: str, row: Row, ac: dict | None = None) -> tupl
                     valid_pair[aid] = ok
                 if not ok:
                     continue
-                # Since pid is not derivable in ZFC (checked above), a branch (a,) can derive pid
-                # only if its axiom closure activates at least one conditional theorem or at least
-                # one conditional value case in sid's construction tree.
                 both_active = True
                 for a in (aid, '~' + aid):
                     has_thm = branch_has_thm.get(a)
@@ -7884,9 +7941,6 @@ def _case_axioms(c: Content, sid: str, row: Row, ac: dict | None = None) -> tupl
                         has_thm = any(req <= cl for req in thm_axiom_sets)
                         branch_has_thm[a] = has_thm
                     if not has_thm:
-                        if not case_sets:
-                            both_active = False
-                            break
                         cl = axiom_consequences(c, a)
                         if not any(req <= cl for req in case_sets):
                             both_active = False
@@ -8151,6 +8205,13 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
         pb = refs.pibase
         pb_spaces = pb.spaces if pb is not None else ()
         pibase_lits = [p.pibase_literal for p in properties] if pb is not None else ()
+        pb_values_map: dict[str, dict[str, bool]] = (
+            pb.deduce_values_batch(
+                s for _, sp in listed for s in sp.pibase_ids if s in pb_spaces
+            )
+            if pb is not None and hasattr(pb, "deduce_values_batch")
+            else {}
+        )
         keep_masks: dict[int, list[bool]] = {}
         for sid, sp in listed:
             row = space_row(c, sid)
@@ -8183,10 +8244,12 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
                 for s in pibase:
                     if s not in pb_spaces:
                         continue
-                    d = deductions.get(s)
-                    if d is None:
-                        d = deductions[s] = pb.deduce(s)
-                    d_vals = d.values
+                    d_vals = pb_values_map.get(s)
+                    if d_vals is None:
+                        d = deductions.get(s)
+                        if d is None:
+                            d = deductions[s] = pb.deduce(s)
+                        d_vals = d.values
                     asserted = pb.asserted(s)
                     src_key = f"pi-base#{s}"
                     for cell, lit in zip(made, pibase_lits):
