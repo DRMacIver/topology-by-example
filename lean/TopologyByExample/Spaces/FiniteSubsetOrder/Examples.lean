@@ -115,6 +115,15 @@ theorem not_piCharacter : ¬CountablePiCharacter CountablyClosed := Coarse.not_c
 /-- The lowest level is not detected as nonclosed by compact Hausdorff spaces. -/
 theorem not_k2 : ¬CompactlyGeneratedSpace CountablyClosed := Coarse.not_compactlyGenerated
 
+/-- Any two nonempty open sets meet. -/
+theorem hyperconnected : PreirreducibleSpace CountablyClosed := Coarse.preirreducibleSpace
+
+/-- The specialization order is antisymmetric. -/
+theorem t0 : T0Space CountablyClosed := inferInstance
+
+/-- Countable intersections of open sets are open. -/
+theorem pSpace : PSpace CountablyClosed := inferInstance
+
 end CountablyClosed
 
 namespace CodedLimits

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Rigid
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import TopologyByExample.Theorems.PiBases
+public import TopologyByExample.Theorems.PSpaces
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 public import Mathlib.SetTheory.Cardinal.Continuum
 
@@ -91,6 +92,24 @@ theorem specializes_iff {p q : Coarse I} : q ⤳ p ↔ p.point ≤ q.point := by
     exact this ⟨_, rfl, le_rfl⟩
   · exact fun h U hU hp ↦ (isOpen_iff.mp hU).1 p q h hp
 
+instance : T0Space (Coarse I) := by
+  refine ⟨fun p q h ↦ Coarse.ext (le_antisymm ?_ ?_)⟩
+  · exact specializes_iff.mp h.specializes'
+  · exact specializes_iff.mp h.specializes
+
+/-- Countable unions of countable sets are countable, so countable intersections of open sets
+are open. -/
+instance : PSpace (Coarse I) := by
+  refine ⟨fun s hs ↦ ?_⟩
+  obtain ⟨U, hU, rfl⟩ := hs.eq_iInter_nat
+  refine isOpen_iff.mpr ⟨fun p q h hp ↦ mem_iInter.mpr fun n ↦
+    (isOpen_iff.mp (hU n)).1 p q h (mem_iInter.mp hp n), fun ⟨x, hx⟩ ↦ ?_⟩
+  choose N hN hUN using fun n ↦ (isOpen_iff.mp (hU n)).2 ⟨x, mem_iInter.mp hx n⟩
+  refine ⟨⋃ n, N n, countable_iUnion hN, fun p hp ↦ ?_⟩
+  obtain ⟨n, hn⟩ : ∃ n, p ∉ U n := by simpa using hp
+  obtain ⟨m, hm, h⟩ := hUN n hn
+  exact ⟨m, mem_iUnion.mpr ⟨n, hm⟩, h⟩
+
 /-- Translation by a finite set. -/
 def translate (g : Subsets I) : Coarse I ≃ₜ Coarse I where
   toFun p := ⟨Point.translate g p.point⟩
@@ -163,6 +182,17 @@ theorem exists_mem_of_isOpen {U : Set (Coarse I)} (hU : IsOpen U) (hn : U.Nonemp
   by_contra h
   obtain ⟨n, hn, hle⟩ := hUN h
   exact hs _ (Or.inr (mem_image_of_mem _ hn)) _ _ (Point.link_of_le hle)
+
+/-- Any two nonempty open sets meet. -/
+theorem preirreducibleSpace : PreirreducibleSpace (Coarse I) := by
+  refine ⟨fun U V hU hV hUn hVn ↦ ?_⟩
+  rw [univ_inter] at hUn hVn
+  obtain ⟨N, hN, hVN⟩ := (isOpen_iff.mp hV).2 hVn
+  obtain ⟨s, hs, hsU⟩ := exists_mem_of_isOpen hU hUn (hN.image Point.set)
+  refine ⟨_, trivial, hsU 0, ?_⟩
+  by_contra h
+  obtain ⟨n, hn, hle⟩ := hVN h
+  exact hs _ (mem_image_of_mem _ hn) _ _ (Point.link_of_le hle)
 
 /-- No countable family of nonempty open sets is a local π-base. -/
 theorem not_countablePiCharacter : ¬CountablePiCharacter (Coarse I) := by

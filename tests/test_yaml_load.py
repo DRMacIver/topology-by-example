@@ -164,17 +164,27 @@ def test_native_subset_declines_the_rest(document):
     assert outcome(safe_load_yaml, document) == outcome(yaml.safe_load, document)
 
 
-def _front_matters(step):
-    import os
-    from topology_by_example.content import CONTENT_DIR
+_CONTENT_MD_FILES: list[str] | None = None
 
-    files = []
-    for root, _, names in os.walk(CONTENT_DIR):
-        for n in names:
-            if n.endswith(".md"):
-                files.append(os.path.join(root, n))
-    files.sort()
-    for path in files[::step]:
+
+def _content_md_files() -> list[str]:
+    global _CONTENT_MD_FILES
+    if _CONTENT_MD_FILES is None:
+        import os
+        from topology_by_example.content import CONTENT_DIR
+
+        files = []
+        for root, _, names in os.walk(CONTENT_DIR):
+            for n in names:
+                if n.endswith(".md"):
+                    files.append(os.path.join(root, n))
+        files.sort()
+        _CONTENT_MD_FILES = files
+    return _CONTENT_MD_FILES
+
+
+def _front_matters(step):
+    for path in _content_md_files()[::step]:
         text = Path(path).read_text(encoding="utf-8")
         end = text.find("\n---\n", 3)
         if text.startswith("---\n") and end > 0:
@@ -349,6 +359,9 @@ def test_front_matter_tree_fuzz(tmp_path):
     """Whatever file the tree reader takes, it reads as ``split_front_matter`` does, and it takes
     none that the reference rejects."""
     rng = random.Random(20261220)
+    dirs = [tmp_path / f"d{k}" for k in range(7)]
+    for d in dirs:
+        d.mkdir(exist_ok=True)
     paths = []
     for i in range(1200):
         lines = [rng.choice(_FRONT_LINES) for _ in range(rng.randint(0, 4))]
@@ -357,8 +370,7 @@ def test_front_matter_tree_fuzz(tmp_path):
         text = (rng.choice(["---\n"] * 9 + ["", "--- \n", "\n---\n"]) + "".join(lines)
                 + rng.choice(["---\n"] * 9 + ["", "---", "--\n"])
                 + "".join(rng.choice(_BODY_PIECES) for _ in range(rng.randint(0, 6))))
-        path = tmp_path / f"d{i % 7}" / f"f{i}.md"
-        path.parent.mkdir(exist_ok=True)
+        path = dirs[i % 7] / f"f{i}.md"
         path.write_bytes(text.encode("utf-8"))
         paths.append(path)
     tree = yaml_load.front_matter_tree(tmp_path)
@@ -388,12 +400,7 @@ def test_front_matter_tree_agrees_on_the_content():
     from topology_by_example.content import CONTENT_DIR, split_front_matter
 
     tree = yaml_load.front_matter_tree(CONTENT_DIR)
-    files = []
-    for root, _, names in os.walk(CONTENT_DIR):
-        for n in names:
-            if n.endswith(".md"):
-                files.append(os.path.join(root, n))
-    files.sort()
+    files = _content_md_files()
     assert set(tree) <= set(files)
     assert len(tree) > 0.95 * len(files) > 1000
     present = [path for path in files if path in tree]

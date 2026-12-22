@@ -465,6 +465,13 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
         loads = [0] * n_workers
         none_items = by_op.pop(None, [])
         large_ops = [op for op, items in by_op.items() if len(items) > 100]
+        # Pre-warm shared Python reference structures for split large operators before forking so
+        # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
+        for op in large_ops:
+            arity = c.operators[op].arity
+            roles = tuple(f"arg{k}" for k in range(1, arity + 1))
+            content_mod._python_shared(c, (), op, roles, True)
+            content_mod._python_shared(c, ("ch",), op, roles, True)
         for op in large_ops:
             items = by_op.pop(op)
             for k, item in enumerate(items):

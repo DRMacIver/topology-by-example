@@ -476,13 +476,13 @@ def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
     thm_cache = sd.get("_view_cond_thm")
     if thm_cache is None:
         thm_cache = sd["_view_cond_thm"] = {}
-    thm_key = (sid, tid, root)
-    hit = thm_cache.get(thm_key)
-    if hit is not None:
-        return hit
     full = site.full
     t = full.theorems[tid]
+    thm_key = (sid, tid, root)
     if t.kind != "transfer" or t.forward_lean is None:
+        hit = thm_cache.get(thm_key)
+        if hit is not None:
+            return hit
         t_conds = t.conditions
         if not t_conds:
             thm_cache[thm_key] = ""
@@ -491,6 +491,9 @@ def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
         t_conds = site._step_theorem_conditions(cell)
         if not t_conds:
             return ""
+        hit = thm_cache.get(thm_key)
+        if hit is not None:
+            return hit
     held = sd.get("_view_conditions")
     if held is None:
         held = sd["_view_conditions"] = {}
@@ -556,12 +559,20 @@ class _CellHost:
         thm_cache = sd.get("_view_cond_thm")
         if thm_cache is None:
             thm_cache = sd["_view_cond_thm"] = {}
+        fwd_thms = sd.get("_view_fwd_cond_thms")
+        if fwd_thms is None:
+            fwd_thms = sd["_view_fwd_cond_thms"] = {
+                tid for tid, th in site.full.theorems.items()
+                if th.kind == "transfer" and th.forward_lean is not None
+            }
+        step_conds = site._step_theorem_conditions
         cells = site.cell
         out: list[str] = []
         append = out.append
         for kind, a, b, flag in items:
             if kind == 14:
-                d = cells[(a, b)].derivation
+                cell = cells[(a, b)]
+                d = cell.derivation
                 if d is None or d.asserted:
                     append("")
                     continue
@@ -569,6 +580,10 @@ class _CellHost:
                 if tid in no_conds:
                     append("")
                     continue
+                if tid in fwd_thms:
+                    if not step_conds(cell):
+                        append("")
+                        continue
                 hit = thm_cache.get((a, tid, root))
                 if hit is not None:
                     append(hit)

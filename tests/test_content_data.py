@@ -100,11 +100,104 @@ def test_grid_complete(cells):
     assert problems == [], "\n".join(problems)
 
 
+def _check_one_slice(content, digest, theory, slice_id: str) -> str | None:
+    """Run all assertions of ``test_slice_check`` for ``slice_id``; return None on success or an error string."""
+    s = content.slices[slice_id]
+    rep = check_slice(content, s, digest=digest)
+    if rep.problems:
+        return "\n".join(rep.problems)
+    if s.sparse is not None:
+        from topology_by_example.sparse_studies import enumerate_candidates
+
+        got = enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory)
+        if got != s.sparse.manifest["candidate_patterns"]:
+            return f"{slice_id}: enumerate_candidates mismatch"
+        if set(rep.results) != set(s.sparse.candidates):
+            return f"{slice_id}: rep.results keys mismatch"
+    else:
+        if len(rep.results) != 2 ** len(s.properties):
+            return f"{slice_id}: expected {2 ** len(s.properties)} results, got {len(rep.results)}"
+    return None
+
+
+@pytest.fixture(scope="module")
+def _slice_check_results(content, digest, real_candidate_theory):
+    """Run all slice checks in parallel across forked workers when running serially on POSIX."""
+    import json
+    import os
+    from topology_by_example.content import prefetch_space_rows
+
+    slice_ids = sorted(content.slices)
+    n_workers = min(4, len(slice_ids), os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        return None
+    prefetch_space_rows(content, content.spaces)
+
+    def _weight(sid: str) -> int:
+        s = content.slices[sid]
+        if s.sparse is not None:
+            return len(s.sparse.candidates) * 4 + len(s.properties) * 100
+        return (1 << len(s.properties)) + 10
+
+    bins: list[list[str]] = [[] for _ in range(n_workers)]
+    loads = [0] * n_workers
+    for sid in sorted(slice_ids, key=_weight, reverse=True):
+        j = min(range(n_workers), key=loads.__getitem__)
+        bins[j].append(sid)
+        loads[j] += _weight(sid)
+
+    children: list[tuple[int, int]] = []
+    for chunk in bins:
+        if not chunk:
+            continue
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                res: dict[str, str | None] = {}
+                for sid in chunk:
+                    try:
+                        res[sid] = _check_one_slice(content, digest, real_candidate_theory, sid)
+                    except BaseException as exc:
+                        res[sid] = f"{type(exc).__name__}: {exc}"
+                os.write(w_fd, json.dumps(res).encode("utf-8"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+
+    combined: dict[str, str | None] = {}
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        raw = b"".join(parts).decode("utf-8", errors="replace")
+        if status != 0 or raw.startswith("ERR:"):
+            raise AssertionError(raw or f"slice worker exited with status {status}")
+        combined.update(json.loads(raw))
+    return combined
+
+
 # Slice ids are their filenames; defer parsing canonical content until this test runs.
 @pytest.mark.parametrize("slice_id", sorted(
     p.stem for p in (CONTENT_DIR / "slices").glob("*.md") if p.name != "README.md"
 ))
-def test_slice_check(content, digest, real_candidate_theory, slice_id):
+def test_slice_check(content, digest, real_candidate_theory, _slice_check_results, slice_id):
+    if _slice_check_results is not None and slice_id in _slice_check_results:
+        err = _slice_check_results[slice_id]
+        assert err is None, err
+        return
     s = content.slices[slice_id]
     rep = check_slice(content, s, digest=digest)
     assert rep.problems == [], "\n".join(rep.problems)
