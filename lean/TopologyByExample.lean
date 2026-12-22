@@ -76,6 +76,7 @@ public import TopologyByExample.Cardinals.LargePowerTree
 public import TopologyByExample.Cardinals.LeafBundle001
 public import TopologyByExample.Cardinals.LeafBundle002
 public import TopologyByExample.Cardinals.LeafBundle003
+public import TopologyByExample.Cardinals.MapMonotonicity
 public import TopologyByExample.Cardinals.Operators
 public import TopologyByExample.Cardinals.RankedCubeWitness
 public import TopologyByExample.Cardinals.SpacesAdvanced
@@ -3722,6 +3723,7 @@ public import TopologyByExample.Theorems.MADDiagonal
 public import TopologyByExample.Theorems.MADLabelled
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.MapConsequences
+public import TopologyByExample.Theorems.MapFibres
 public import TopologyByExample.Theorems.MarkovFree
 public import TopologyByExample.Theorems.MarkovFreeGenerators
 public import TopologyByExample.Theorems.MarkovFreeSeparation
