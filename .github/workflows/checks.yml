@@ -1718,13 +1718,12 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
 
       # The query engine's emitted proofs. The Python job runs the same tests without the library,
-      # where they check the answers but compile nothing. The random queries (`hegel_*`) can need
-      # any module and take minutes, so they are run by hand.
+      # where they check the answers but compile nothing.
       - name: Compile the query engine's emitted proofs
         if: env.PROOFS == 'true'
         env:
           TBE_VERIFY_LEAN: '1'
-        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core --test hegel_properties -- --skip hegel_
+        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core --test hegel_properties
 
       # Only main publishes the unified build cache.
       - name: Drop build-setup files before saving

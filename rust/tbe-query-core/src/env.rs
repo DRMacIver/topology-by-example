@@ -74,6 +74,12 @@ pub enum ClauseLabel {
         operator: String,
         lean: Option<String>,
     },
+    /// A product is nonempty when both factors are, a sum when either summand is.
+    OperatorNonempty {
+        result_expr: SpaceExpr,
+        arg_exprs: [SpaceExpr; 2],
+        product: bool,
+    },
     RelationalTransfer {
         source: usize,
         target: usize,
@@ -849,18 +855,30 @@ impl DpllEnv {
         // 2. Condition transfers (`nonempty` for `product` and `sum`).
         if let Some(&nonempty_ci) = kb.cond_idx.get("nonempty") {
             let res_ne = self.cond_var(sid, nonempty_ci);
-            if op_id == "product" && arg_ids.len() == 2 {
+            if arg_ids.len() == 2 && (op_id == "product" || op_id == "sum") {
                 let a = self.cond_var(arg_ids[0], nonempty_ci);
                 let b = self.cond_var(arg_ids[1], nonempty_ci);
-                self.sat.add_clause(vec![Lit::neg(a), Lit::neg(b), Lit::pos(res_ne)]);
-                self.sat.add_clause(vec![Lit::neg(res_ne), Lit::pos(a)]);
-                self.sat.add_clause(vec![Lit::neg(res_ne), Lit::pos(b)]);
-            } else if op_id == "sum" && arg_ids.len() == 2 {
-                let a = self.cond_var(arg_ids[0], nonempty_ci);
-                let b = self.cond_var(arg_ids[1], nonempty_ci);
-                self.sat.add_clause(vec![Lit::neg(a), Lit::pos(res_ne)]);
-                self.sat.add_clause(vec![Lit::neg(b), Lit::pos(res_ne)]);
-                self.sat.add_clause(vec![Lit::neg(res_ne), Lit::pos(a), Lit::pos(b)]);
+                let clauses = if op_id == "product" {
+                    [
+                        vec![Lit::neg(a), Lit::neg(b), Lit::pos(res_ne)],
+                        vec![Lit::neg(res_ne), Lit::pos(a)],
+                        vec![Lit::neg(res_ne), Lit::pos(b)],
+                    ]
+                } else {
+                    [
+                        vec![Lit::neg(a), Lit::pos(res_ne)],
+                        vec![Lit::neg(b), Lit::pos(res_ne)],
+                        vec![Lit::neg(res_ne), Lit::pos(a), Lit::pos(b)],
+                    ]
+                };
+                for clause in clauses {
+                    let label = ClauseLabel::OperatorNonempty {
+                        result_expr: expr.clone(),
+                        arg_exprs: [0, 1].map(|k| self.spaces[arg_ids[k]].expr.clone()),
+                        product: op_id == "product",
+                    };
+                    self.add_labelled(clause, label);
+                }
             }
         }
 
@@ -2291,6 +2309,7 @@ impl DpllEnv {
                     if prop_id == "empty-space-property" => 1,
                 Some(ClauseLabel::Implication { .. })
                 | Some(ClauseLabel::Transfer { .. })
+                | Some(ClauseLabel::OperatorNonempty { .. })
                 | Some(ClauseLabel::RelationalTransfer { .. })
                 | Some(ClauseLabel::HomeoInvariance { .. })
                 | Some(ClauseLabel::PowerPreservation { .. })

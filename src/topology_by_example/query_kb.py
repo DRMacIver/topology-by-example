@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -194,27 +195,48 @@ def _implication_lean_expr(content: Content, th) -> str | None:
 
 
 def _member_inherited_proof(content: Content, sid: str, fv, _cache: dict[str, Any] | None = None) -> str | None:
-    """Build a self-contained Lean tactic/term proving an inherited family value at a member's witness."""
+    """Build a self-contained Lean tactic/term proving an inherited family value at a member's witness.
+
+    Each proof is stated as the catalogue check states it: the family's own proofs about its
+    parameters, as local lemmas, and a member's proofs with its data bound by ``let``. A tactic
+    proof need not survive replacing a parameter by its value. Every proof is bracketed, because
+    a tactic proof would otherwise take in the steps joined after it by ``;``."""
     sp = content.spaces[sid]
     if not sp.family or sp.family not in content.families:
         return None
     fam = content.families[sp.family]
     if not fam.lean or not sp.witness:
         return None
+    binders = re.sub(r"\bType u\b", "Type", fam.lean["binders"])
+    at_witness = " ".join(f"({k} := {v})" for k, v in sp.witness.items())
+
+    def is_class(cid: str) -> bool:
+        return bool(FAMILY_CLASS_RE.match(fam.conditions[cid].lean))
+
+    def given(cid: str, proof: str) -> list[str]:
+        name = _cond_name(cid)
+        out = [f"have {name} : {substitute(fam.conditions[cid].lean, sp.witness)} := {proof}"]
+        return [*out, f"let := {name}"] if is_class(cid) else out
+
+    def general(name: str, premises: Iterable[str], goal: str, proof: str) -> tuple[str, str]:
+        """A local lemma about the family's parameters, and its value at the witness."""
+        premises = list(premises)
+        hyps = " ".join(
+            ("[{} : {}]" if is_class(x) else "({} : {})").format(_cond_name(x), fam.conditions[x].lean)
+            for x in premises)
+        explicit = " ".join(_cond_name(x) for x in premises if not is_class(x))
+        return (f"have {name} {binders} {hyps} : {goal} := ({proof})",
+                f"{name} {at_witness} {explicit}".rstrip())
+
     cached = None if _cache is None else _cache.get(sid)
     if cached is None:
         closure = condition_closure(fam, sp.hypothesis)
         base_lines: list[str] = []
-        # Bind member's witness conditions
         for cid in sp.hypothesis:
-            cond_expr = substitute(fam.conditions[cid].lean, sp.witness)
-            wproof = sp.witness_proofs.get(cid, "inferInstance")
-            cname = _cond_name(cid)
-            if FAMILY_CLASS_RE.match(fam.conditions[cid].lean):
-                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
-                base_lines.append(f"let := {cname}")
-            else:
-                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
+            goal = fam.conditions[cid].lean
+            for k, v in sp.witness.items():
+                goal = f"let {k} := {v}; {goal}"
+            base_lines += given(cid, f"(show ({goal}) from {sp.witness_proofs.get(cid, 'inferInstance')})")
         step_lines: dict[str, list[str]] = {}
         cached = (closure, base_lines, step_lines)
         if _cache is not None:
@@ -237,21 +259,18 @@ def _member_inherited_proof(content: Content, sid: str, fv, _cache: dict[str, An
     for x in need:
         sl = step_lines.get(x)
         if sl is None:
-            parent = fam.conditions[closure[x]]
-            cond_expr = substitute(fam.conditions[x].lean, sp.witness)
-            imp_p = substitute(parent.implies_proof or "inferInstance", sp.witness)
-            cname = _cond_name(x)
-            sl = [f"have {cname} : {cond_expr} := {imp_p}"]
-            if FAMILY_CLASS_RE.match(fam.conditions[x].lean):
-                sl.append(f"let := {cname}")
-            step_lines[x] = sl
+            parent = closure[x]
+            lemma, value = general(f"_from_{_cond_name(x)}", [parent], fam.conditions[x].lean,
+                                   fam.conditions[parent].implies_proof or "inferInstance")
+            sl = step_lines[x] = [lemma, *given(x, value)]
         lines.extend(sl)
 
-    body_proof = substitute(_family_value_proof(fam, fv), sp.witness)
-    if not lines:
-        return body_proof
-    joined = "; ".join(lines)
-    return f"(by {joined}; exact {body_proof})"
+    stated = content.properties[fv.property].lean if fv.property else content.conditions[fv.condition].lean
+    goal = substitute(stated, {"X": fam.lean["space"]})
+    if fv.property and not fv.value:
+        goal = f"¬({goal})"
+    lemma, value = general("_family", fv.when, goal, _family_value_proof(fam, fv))
+    return f"(by {'; '.join([*lines, lemma])}; exact {value})"
 
 
 #: what the two readers below last read, with the signature of the files it was read from: a

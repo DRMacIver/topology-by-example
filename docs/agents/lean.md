@@ -54,7 +54,7 @@ When only the Counterexamples test's inputs change (`content/`,
 `data/`, `notes/open-problems-survey/`, the Python package outside `site/` and editorial/export
 helpers, `tools/lean_env_export.lean`, `pyproject.toml`, `uv.lock`), the job restores main's build
 of the base commit and runs that test without compiling or linting. The job also compiles the proofs
-that the query engine emits in the deterministic tests of `rust/tbe-query-core/tests/hegel_properties.rs`,
+that the query engine emits in `rust/tbe-query-core/tests/hegel_properties.rs`, random queries included,
 after a build, and against main's library when only the engine changes. Theory discovery is not run in
 CI. Otherwise the job's steps are skipped and the required check still passes. On the warm path, a
 pull request mounts the SquashFS + OverlayFS dependency cache (`lean-sqfs-v6`, ~15–25s) and

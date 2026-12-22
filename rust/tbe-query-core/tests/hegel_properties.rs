@@ -995,6 +995,45 @@ fn qualifiers_of_one_map_still_combine() {
     ]);
 }
 
+/// Whether a product is nonempty is settled by its factors, and the proof says so.
+#[test]
+fn nonemptiness_of_products_is_a_stated_step() {
+    let proofs = [
+        "(d-space(x * y) & ~empty-space-property(x * y)) -> d-space(y)",
+        "(compact(x * y) & connected(x * y) & ~empty-space-property(x * y)) -> compact(y)",
+        "(d-space(x * y) & ~empty-space-property(x) & ~empty-space-property(y)) -> ~empty-space-property(x * y)",
+    ]
+    .map(|body| yes_proof(&format!("forall(x, forall(y, {body}))")));
+    verify_batch(&proofs);
+}
+
+/// Facts a space inherits from its family compile, whatever tactics prove its hypotheses.
+#[test]
+fn inherited_facts_compile() {
+    let proofs = [
+        "~countably-compact(right-order-reverse-naturals)",
+        "~countably-metacompact(right-order-reverse-naturals)",
+        "completely-normal(fan-wedge-cocountable-large)",
+        "~cardinality-at-most-2-to-c(fan-wedge-cocountable-large)",
+        "~countable-tightness(fan-wedge-cocountable-large)",
+    ]
+    .map(yes_proof);
+    verify_batch(&proofs);
+}
+
+/// An implication may be proved by its contrapositive, and a negated equivalence by either side.
+#[test]
+fn guarded_steps_prove_either_side() {
+    let proofs = [
+        "(density(x) > c -> separable(x)) -> (path-connected(x) & sigma-compact(x))",
+        "(cellularity(x) > c -> compact(x)) -> (discrete(x) & finite(x) & ~t0(x))",
+        "~((density(x) > c -> separable(x)) & (path-connected(x) -> ~sigma-compact(x)))",
+        "~((density(x) > c) <-> separable(x))",
+    ]
+    .map(|body| yes_proof(&format!("exists(x, {body})")));
+    verify_batch(&proofs);
+}
+
 /// Connected fibres compose only when the first map is open or closed, and compact connected
 /// fibres only when it is closed. The two-point discrete space maps bijectively onto the two-point
 /// indiscrete space, which maps to a point: both maps are cell-like, but the composite is not even

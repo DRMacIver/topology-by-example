@@ -593,6 +593,34 @@ pub fn proof_from_contradiction(
                     space_id: Some(space_id.clone()),
                 });
             }
+            ClauseLabel::OperatorNonempty { result_expr, arg_exprs, product } => {
+                collect_space_imports(result_expr, kb, &mut imports);
+                let args = arg_exprs.each_ref().map(|a| {
+                    collect_space_imports(a, kb, &mut imports);
+                    format!("Nonempty ({})", render_space_lean(a, kb))
+                });
+                let (op, word, lemma) = if *product {
+                    ("∧", "both factors are", "nonempty_prod")
+                } else {
+                    ("∨", "a summand is", "nonempty_sum")
+                };
+                let line = format!(
+                    "Nonempty ({}) ↔ {} {op} {} := {lemma}",
+                    render_space_lean(result_expr, kb),
+                    args[0],
+                    args[1]
+                );
+                // The clauses of one operator share this step.
+                if !steps.iter().any(|st| st.lean_lines.iter().any(|l| l.ends_with(&line))) {
+                    steps.push(ProofStep {
+                        english: format!("`{result_expr}` is nonempty exactly when {word}."),
+                        lean_lines: vec![format!("have _ne{step_counter} : {line}")],
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                    step_counter += 1;
+                }
+            }
             ClauseLabel::ConditionImpliedBy {
                 space_expr,
                 cond_id,
@@ -3241,6 +3269,22 @@ fn emit_proof(
                     lean.push(format!("{pad}classical"));
                     lean.push(format!("{pad}rw [not_and']; intro h_guard"));
                     (None, fs[0].clone(), true)
+                }
+                (false, Formula::Implies(a, b)) if *total == 2 && *branch == 0 => {
+                    // Prove `A → B` as `¬B → ¬A`.
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [← not_imp_not]; intro h_guard"));
+                    (None, (**a).clone(), true)
+                }
+                (true, Formula::Iff(a, b)) if *total == 2 => {
+                    // `¬(A ↔ B)` is `¬(A → B) ∨ ¬(B → A)`.
+                    let side = if *branch == 0 { "right" } else { "left" };
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!(
+                        "{pad}rw [iff_iff_implies_and_implies, not_and_or, or_iff_not_imp_{side}]; intro h_guard"
+                    ));
+                    let (hyp, concl) = if *branch == 0 { (a, b) } else { (b, a) };
+                    (None, Formula::Implies(hyp.clone(), concl.clone()), true)
                 }
                 _ => (None, surface.clone(), negated),
             };
