@@ -23,7 +23,9 @@ form a copy of $K$.
 
 ## Description
 
-The space is [homogeneous](homogeneous.md) and a [$k_2$-space](k2-space.md). Every
+The space is [homogeneous](homogeneous.md), a [$k_2$-space](k2-space.md) and
+[zero-dimensional](zero-dimensional.md), with
+[at most $2^{\mathfrak c}$ points](cardinality-at-most-2-to-c.md). Every
 [convergent sequence is eventually constant](sequentially-discrete.md), and the space is
 [not pseudoradial](pseudoradial.md).
 

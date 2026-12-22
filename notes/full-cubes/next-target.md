@@ -85,12 +85,15 @@ use both. The recorded theorems, together with the exclusion above, allow
 every sign pattern on the 35 properties.
 
 * All 595 pairs and 6,545 triples are filled.
-* Of 52,360 quadruples one is incomplete. It lacks $\alpha_4$, finitely many
-  orbits, $k_2$ and not pseudoradial.
-* Apart from rows containing that one, 113 five-property rows were missing.
-  Of these 65 require $T_0$ and 48 a space that is not pseudoradial. The new
-  space above fills one of the 65.
-* In a sample of 3,000 random full assignments, 70% had no indexed example.
+* Of 52,360 quadruples one was missing: $\alpha_4$, finitely many orbits,
+  $k_2$ and not pseudoradial. The
+  [reflection tree of $\beta\mathbb N$](../../content/spaces/beta-reflection-tree/index.md)
+  fills it, so all quadruples are filled.
+* Of 324,632 five-property faces 67 are incomplete. They lack 69 rows: 64
+  that require $T_0$ and five that are not pseudoradial. With the first index
+  there were 113 rows beyond the missing quadruple. The reflection tree
+  and products from it fill all but five of the 48 that are not pseudoradial.
+* In a sample of 3,000 random full assignments, 68% had no indexed example.
   Filling the small faces is therefore only a start.
 
 ## First stage: the set without $T_0$
@@ -117,12 +120,10 @@ $a_j$, the last in the commutator subgroup, should give such a $K$.
 The second is harder. The size-six theorems force it to fail countable
 metacompactness once the other neutral properties hold.
 
-For the third, the free topological group on $\beta\omega$ is a candidate
-for the missing quadruple. It is homogeneous and contains $\beta\omega$ as a
-closed subspace. That it is a $k_2$-space without nontrivial convergent
-sequences still needs a proof. It is not enough for the supplier: a closed
-extension repairs local connectedness, but then semiregularity must be
-restored with few isolated points and few orbits.
+For the third no design is known. The reflection tree has density greater
+than $\mathfrak c$ and is not locally connected. Adding a dense open point
+repairs local connectedness. Semiregularity must then be restored with at
+most $\mathfrak c$ isolated points and finitely many orbits.
 
 ## Second stage: adding $T_0$
 
@@ -135,7 +136,7 @@ factors in use have indistinguishable points.
 |---:|---|---|
 | 31 | uncountable extent | a $T_0$ version of `paired-fan-wings` |
 | 21 | meta-Lindelöf, not weakly Lindelöf | a $T_0$ version of `doubled-star` |
-| 13 | mostly not an H-space | a $T_0$ version of the marked finite factor |
+| 12 | mostly not an H-space | a $T_0$ version of the marked finite factor |
 
 *Judgement.* The replacement factor must be infinite. In a finite connected
 $T_0$ space, collectionwise Hausdorff appears to force a single closed

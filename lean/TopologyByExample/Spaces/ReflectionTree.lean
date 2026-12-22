@@ -30,7 +30,7 @@ David R. MacIver.
 
 @[expose] public section
 
-open Set Filter Topology
+open Set Filter Topology TopologicalSpace Cardinal
 
 universe u
 
@@ -213,6 +213,26 @@ def Good (V : List K → Set K) : List K → Prop
   | [_] => False
   | x :: z :: t => Good V t ∧ x ∈ V (z :: t)
 
+theorem isClosed_good {V : List K → Set K} (ho : ∀ l, IsClosed (V l))
+    (hV : ∀ z t, z ∈ V (z :: t)) : IsClosed {w : ReflectionTree K | Good V w.word} := by
+  refine ⟨isOpen_iff.mpr ?_⟩
+  rintro ⟨_ | ⟨z, t⟩, h⟩
+  · convert isOpen_univ using 1
+    ext x
+    simp [act, Good]
+  · by_cases hg : Good V t
+    · convert (ho (z :: t)).isOpen_compl using 1
+      ext x
+      by_cases e : x = z
+      · subst e
+        simp [act, hg, hV]
+      · simp [act, e, Good, hg]
+    · convert isOpen_univ using 1
+      ext x
+      by_cases e : x = z
+      · simp [act, e, hg]
+      · simp [act, e, Good, hg]
+
 theorem isOpen_good {V : List K → Set K} (ho : ∀ l, IsOpen (V l))
     (hV : ∀ z t, z ∈ V (z :: t)) : IsOpen {w : ReflectionTree K | Good V w.word} := by
   refine isOpen_iff.mpr ?_
@@ -232,6 +252,56 @@ theorem isOpen_good {V : List K → Set K} (ho : ∀ l, IsOpen (V l))
       by_cases e : x = z
       · simp [act, e, hg]
       · simp [act, e, Good, hg]
+
+/-- If every point of `K` has arbitrarily small clopen neighbourhoods, so has the empty word. -/
+theorem exists_isClopen_subset (hK : IsTopologicalBasis {s : Set K | IsClopen s})
+    {W : Set (ReflectionTree K)} (hW : IsOpen W) (h0 : nil ∈ W) :
+    ∃ U, IsClopen U ∧ nil ∈ U ∧ U ⊆ W := by
+  have hex (l : List K) : ∃ V : Set K, IsClopen V ∧ (∀ z t, l = z :: t → z ∈ V) ∧
+      ∀ z t (_ : l = z :: t) (hl : (z :: t).IsChain (· ≠ ·)),
+        (⟨t, hl.tail⟩ : ReflectionTree K) ∈ W → ∀ x ∈ V, act x ⟨z :: t, hl⟩ ∈ W := by
+    rcases l with _ | ⟨z, t⟩
+    · exact ⟨univ, isClopen_univ, by simp, by simp⟩
+    by_cases h : ∃ hl : (z :: t).IsChain (· ≠ ·), (⟨t, hl.tail⟩ : ReflectionTree K) ∈ W
+    · obtain ⟨hl, ht⟩ := h
+      obtain ⟨V, hV, hz, hVW⟩ := hK.exists_subset_of_mem_open
+        (show z ∈ {x | act x ⟨z :: t, hl⟩ ∈ W} by rwa [mem_ofPred_eq, act_cons_self])
+        (isOpen_iff.mp hW ⟨z :: t, hl⟩)
+      refine ⟨V, hV, ?_, ?_⟩
+      · rintro _ _ ⟨⟩
+        exact hz
+      · rintro _ _ ⟨⟩ _ _ x hx
+        exact hVW hx
+    · refine ⟨univ, isClopen_univ, by simp, ?_⟩
+      rintro _ _ ⟨⟩ hl ht
+      exact absurd ⟨hl, ht⟩ h
+  choose V hV hz hVW using hex
+  refine ⟨{w | Good V w.word}, ⟨isClosed_good (fun l ↦ (hV l).isClosed) fun z t ↦ hz _ z t rfl,
+    isOpen_good (fun l ↦ (hV l).isOpen) fun z t ↦ hz _ z t rfl⟩, trivial, ?_⟩
+  suffices H : ∀ n l (h : l.IsChain (· ≠ ·)), l.length ≤ n → Good V l →
+      (⟨l, h⟩ : ReflectionTree K) ∈ W from fun w hw ↦ H _ _ w.chain le_rfl hw
+  intro n
+  induction n with
+  | zero =>
+    intro l h hl _
+    obtain rfl := List.length_eq_zero_iff.mp (Nat.le_zero.mp hl)
+    exact h0
+  | succ n ih =>
+    rintro (_ | ⟨x, _ | ⟨z, t⟩⟩) h hl hg
+    · exact h0
+    · exact hg.elim
+    · have := ih t h.tail.tail (by simp at hl; omega) hg.1
+      have := hVW _ z t rfl h.tail this x hg.2
+      rwa [act_tail x (z :: t) h] at this
+
+/-- The tree of a space with a clopen base has a clopen base. -/
+theorem zeroDimensionalSpace (hK : IsTopologicalBasis {s : Set K | IsClopen s}) :
+    IsTopologicalBasis {s : Set (ReflectionTree K) | IsClopen s} := by
+  refine isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ h.isOpen) fun w W hw hW ↦ ?_
+  obtain ⟨h, rfl⟩ := exists_homeomorph nil w
+  obtain ⟨U, hU, h0, hUW⟩ := exists_isClopen_subset hK (hW.preimage h.continuous) hw
+  refine ⟨h.symm ⁻¹' U, hU.preimage h.symm.continuous, by simpa using h0, fun v hv ↦ ?_⟩
+  simpa using hUW hv
 
 /-- No infinite set of words converges to the empty word, if this is so for letters. -/
 theorem exists_isOpen_infinite_diff [T1Space K]
@@ -341,6 +411,19 @@ instance sequentiallyDiscreteSpace : SequentiallyDiscreteSpace BetaReflectionTre
   refine tendsto_nhds.mpr fun V hV hz ↦ ?_
   refine ((h V hV hz).preimage (Subtype.val_injective.comp e.injective).injOn).subset ?_
   exact fun n hn ↦ ⟨(e n).property, hn⟩
+
+theorem zeroDimensionalSpace : ZeroDimensionalSpace BetaReflectionTree :=
+  zeroDimensionalSpace_iff_isTopologicalBasis_isClopen.mpr
+    (ReflectionTree.zeroDimensionalSpace isTopologicalBasis_isClopen)
+
+theorem mk_le : #BetaReflectionTree ≤ 2 ^ 𝔠 := by
+  have h1 : #(Ultrafilter ℕ) ≤ 2 ^ 𝔠 := by
+    have : Function.Injective fun u : Ultrafilter ℕ ↦ {s | s ∈ u} :=
+      fun u v h ↦ Ultrafilter.ext fun s ↦ Set.ext_iff.mp h s
+    simpa using mk_le_of_injective this
+  have h2 : ℵ₀ ≤ (2 : Cardinal.{0}) ^ 𝔠 := aleph0_le_continuum.trans (cantor 𝔠).le
+  refine (mk_le_of_injective (f := ReflectionTree.word) fun _ _ ↦ ReflectionTree.ext).trans ?_
+  exact (mk_list_le_max _).trans (max_le h2 h1)
 
 theorem not_pseudoradial : ¬ RadialMore.Pseudo BetaReflectionTree := by
   refine ReflectionTree.not_pseudo (A := range (pure : ℕ → Ultrafilter ℕ))
