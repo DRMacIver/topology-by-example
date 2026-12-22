@@ -5,10 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.PPoint.LimitFusion
+public import TopologyByExample.Forcing.PPoint.LimitSetup
+public import TopologyByExample.Forcing.PPoint.LimitTransition
 
 /-!
 # Tracking one branch along the master conditions
+
+The same comparison works for P-points and for hitting sets. Only
+the cofinality of the stages and the coherence of the labels matter.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -23,13 +27,38 @@ namespace TopologyByExample.Forcing.PPointLimit
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {β k l r s t p q D E U B : ZFSet.{u}}
   {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
-  {θ N k₀ w v a γ : ZFSet.{u}} {q F : ℕ → ZFSet.{u}} {H : Setup S hβ U D k₀ p B θ N w}
+  {θ N k₀ w v a γ : ZFSet.{u}} {q F : ℕ → ZFSet.{u}}
 
 open Setup
 
-namespace Fusion
+/-- An increasing sequence of stages covering all coordinates in the submodel. -/
+structure PrefixSequence (S : CSIterSpec M κ) {β : ZFSet.{u}} (hβ : β ∈ insert κ κ)
+    (θ N w : ZFSet.{u}) : Prop where
+  model : Model M.carrier θ N
+  index : ∀ i, stage w i ∈ insert κ κ
+  sub : ∀ i, stage w i ⊆ β
+  grow : ∀ i, stage w i ⊆ stage w (i+1)
+  cof : ∀ γ ∈ N, γ ∈ β → ∃ i, γ ∈ stage w i
 
-variable (L : Fusion H r q F)
+theorem PrefixSequence.mono (H : PrefixSequence S hβ θ N w)
+    {i j : ℕ} (hij : i ≤ j) : stage w i ⊆ stage w j := by
+  induction hij with
+  | refl => exact fun _ h ↦ h
+  | @step j _ ih => exact fun _ h ↦ H.grow j (ih h)
+
+/-- A single condition with coherent labelled prefixes. The additional
+requirements on the labels in `Valid` can be vacuous. -/
+structure Labelled (H : PrefixSequence S hβ θ N w) (D B p r : ZFSet.{u})
+    (q F : ℕ → ZFSet.{u}) : Prop where
+  mem : r ∈ (P S hβ).P
+  res : ∀ i, restrict r (stage w i) = q i
+  internal : ∀ i, F i ∈ M.carrier
+  valid : ∀ i, Valid (P S hβ) D B N p (stage w i) (zfNat i) (q i) (F i)
+  step : ∀ i, Progress (P S hβ) (stage w i) (stage w (i + 1)) (q i) (F i) (q (i + 1)) (F (i + 1))
+
+namespace Labelled
+
+variable {H : PrefixSequence S hβ θ N w} (L : Labelled H D B p r q F)
 
 include L
 
@@ -43,7 +72,7 @@ theorem restrict_le (hv : (P S hβ).Le v r) (i : ℕ) :
   exact csIter_le_restrict S _ hβ hv
 
 /-- The given label is still refined on a dense set of prefixes at j. -/
-def Tracks (H : Setup S hβ U D k₀ p B θ N w) (F : ℕ → ZFSet.{u}) (v s : ZFSet.{u})
+def Tracks (H : PrefixSequence S hβ θ N w) (F : ℕ → ZFSet.{u}) (v s : ZFSet.{u})
     (j : ℕ) : Prop :=
   ∀ x, (P S (H.index j)).Le x (restrict v (stage w j)) →
     ∃ a, (P S (H.index j)).Le a x ∧ ∃ b, (P S hβ).Le b s ∧ ZFSet.pair a b ∈ F j
@@ -117,6 +146,6 @@ theorem seal_in_generic (j : ℕ) (hv : (P S hβ).Le v r) (ht : Tracks H F v s j
       exact ⟨u, hu.mem_left, hu, he⟩
   exact ⟨t, htg, ht, b, hbs, hh⟩
 
-end Fusion
+end Labelled
 
 end TopologyByExample.Forcing.PPointLimit
