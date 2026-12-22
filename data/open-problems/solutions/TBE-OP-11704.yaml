@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11704
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UniformConeExamples.generalObstructionRowMUA11704
+notes: >-
+  Take the uniform-height cone over the Peng–Wu group, a zero-dimensional hereditarily
+  Lindelöf group that is not separable. The cone is path connected, perfectly normal and
+  Lindelöf but not separable. If it were locally path connected, the group would be locally
+  connected, hence second countable, and so separable, which it is not. The statement holds in
+  ZFC, so no model of set theory excludes such spaces. The proof uses no hypothesis beyond
+  ZFC. The base space and the cone construction were already in the library. Not claimed as
+  new.
+points: 20
