@@ -174,6 +174,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianAttachmentAgreement`, `ArtinianAttachmentMarks` and
   `ArtinianAttachmentProduct` identify the homotopy and fixed point
   invariants and give simultaneous choices of marks on products.
+  `ArtinianBranches`, `ArtinianBranchActions`, `ArtinianBranchCovers`,
+  `ArtinianBranchCuts`, `ArtinianBranchPointed`, `ArtinianBranchDimension`
+  and `ArtinianBranchSeparation` attach branches without closed points.
+  `ArtinianBranchProduct` and `ArtinianBranchChoice` apply this construction
+  to products, with a choice of pseudonormality.
   `ArtinianFiniteUnitCuts`, `ArtinianFiniteUnitDoor` and `ArtinianFiniteUnitAlmost`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed

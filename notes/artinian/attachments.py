@@ -42,7 +42,7 @@ def applications(th, seeds):
     bits = {p: 1 << (th.var[p] - 1) for p in (*PRESERVED, CWH, PSEUDO, DIM, "normal")}
     mask = sum(bits.values())
     seen = set()
-    for (key, discrete, closed, ultra), (hyp, witness) in seeds.items():
+    for (key, discrete, closed, ultra, _), (hyp, witness) in seeds.items():
         sig = key & mask, discrete, closed, ultra, hyp
         if sig in seen:
             continue
@@ -51,6 +51,27 @@ def applications(th, seeds):
         for cut in ((False, True) if w["connected"] and not closed else (True,)):
             f = consequences(w, discrete, closed, ultra, cut)
             yield f, hyp, f"attach({witness},{int(cut)})"
+
+
+def branch_applications(th, seeds):
+    """Use branches without last points, retaining a cut point."""
+    bits = {p: 1 << (th.var[p] - 1) for p in (*PRESERVED, DIM)}
+    mask = sum(bits.values())
+    seen = set()
+    for (key, _, closed, ultra, large), (hyp, witness) in seeds.items():
+        if closed or not key & bits["connected"]:
+            continue
+        sig = key & mask, ultra, large, hyp
+        if sig in seen:
+            continue
+        seen.add(sig)
+        w = {p: bool(key & v) for p, v in bits.items()}
+        for pseudo in (False, True):
+            if (pseudo and not large) or (not pseudo and w["countably-compact"]):
+                continue
+            f = {**w, CLOSED: False, CUT: True, CWH: True, ED: False, "normal": False,
+                 DIM: w[DIM] and ultra, PSEUDO: pseudo}
+            yield f, hyp, f"branch({witness},{int(pseudo)})"
 
 
 def close(th, applications):
@@ -90,3 +111,11 @@ def extensions(c, th, seeds):
             or t.lean != "TopologyByExample.ChainAttachment.product_extension"):
         raise ValueError("unexpected theorem linkage", t.lean)
     return close(th, applications(th, seeds))
+
+
+def branches(c, th, seeds):
+    t = c.theorems["artinian-cut-point-pseudonormal-choice"]
+    if (t.kind != "general" or t.status != "lean" or t.axioms
+            or t.lean != "TopologyByExample.Branches.product_choice"):
+        raise ValueError("unexpected theorem linkage", t.lean)
+    return close(th, branch_applications(th, seeds))

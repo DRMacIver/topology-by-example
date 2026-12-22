@@ -144,11 +144,11 @@ def end_products(c, th, decisions, seeds=None):
             inputs = [products.literals(key, th.nvars, op.arg1_offset) for key, _ in left]
             matrix = e.evaluate_edge_literals_matrix_indexed("product", inputs, right, plan)
             for (_, wx), outputs in zip(left, matrix, strict=True):
-                for (y, _, hyp, wy), z in zip(partners, outputs, strict=True):
+                for (y, large, hyp, wy), z in zip(partners, outputs, strict=True):
                     if z is None:
                         continue
                     if seeds is not None:
-                        sig = (z, x["discrete"], y[CLOSED], y["ultraconnected"])
+                        sig = (z, x["discrete"], y[CLOSED], y["ultraconnected"], large)
                         if sig not in seeds and out.needed(z) == hyp:
                             seeds[sig] = hyp, f"product({wx},{wy})"
                     if z not in decisions and z not in out.complete:

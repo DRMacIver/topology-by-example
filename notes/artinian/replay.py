@@ -372,6 +372,7 @@ def main():
     initial_products = {}
     record("products with initial chains", ends.end_products(c, th, decisions, initial_products))
     record("chain attachments", attachments.extensions(c, th, initial_products))
+    record("branches without closed points", attachments.branches(c, th, initial_products))
     del initial_products
     if args.t0:
         inputs = {k: v for k, v in decisions.items() if k >> (th.var["t0"] - 1) & 1}

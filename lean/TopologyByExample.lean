@@ -1420,6 +1420,15 @@ public import TopologyByExample.Theorems.ArtinianAttachmentModels
 public import TopologyByExample.Theorems.ArtinianAttachmentPointed
 public import TopologyByExample.Theorems.ArtinianAttachmentProduct
 public import TopologyByExample.Theorems.ArtinianAttachmentSeparation
+public import TopologyByExample.Theorems.ArtinianBranchActions
+public import TopologyByExample.Theorems.ArtinianBranchChoice
+public import TopologyByExample.Theorems.ArtinianBranchCovers
+public import TopologyByExample.Theorems.ArtinianBranchCuts
+public import TopologyByExample.Theorems.ArtinianBranchDimension
+public import TopologyByExample.Theorems.ArtinianBranchPointed
+public import TopologyByExample.Theorems.ArtinianBranchProduct
+public import TopologyByExample.Theorems.ArtinianBranchSeparation
+public import TopologyByExample.Theorems.ArtinianBranches
 public import TopologyByExample.Theorems.ArtinianChains
 public import TopologyByExample.Theorems.ArtinianClosedProduct
 public import TopologyByExample.Theorems.ArtinianCompactControl

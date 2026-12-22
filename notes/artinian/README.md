@@ -360,6 +360,15 @@ records whether $X$ is discrete and whether $Y$ is ultraconnected,
 since the resulting extremal disconnectedness and dimension can
 depend on those signs.
 
+For a connected product without closed points we also use
+[`branch(product(X,Y),b)`](../../content/theorems/artinian-cut-point-pseudonormal-choice.md).
+The new space has a cut point and still no closed point. When
+$b=0$ the construction requires failure of countable compactness
+and gives failure of pseudonormality. When $b=1$ we require that
+all nonempty closed sets of $Y$ be uncountable and obtain
+pseudonormality. We keep this information with the chosen $Y$
+even when several choices give the same product profile.
+
 ## Constructions and hypotheses
 
 The replay applies unconditional transfer rules to the known signs
