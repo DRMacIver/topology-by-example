@@ -138,7 +138,11 @@ pub enum ClauseLabel {
         space_expr: SpaceExpr,
         prop_id: String,
         value: bool,
+        /// The equivalence between the property and a comparison of cardinals.
         lean: String,
+        /// The derivation of that comparison. The properties it relies on are negated literals
+        /// of the clause.
+        steps: Vec<CardReason>,
     },
     QueryAssumption {
         desc: String,
@@ -318,6 +322,23 @@ impl DpllEnv {
                 StoredLabel::Other(arc) => (**arc).clone(),
             })
         }
+    }
+
+    /// The labels of a core, with the cardinal bridges last and in the order they were derived:
+    /// their proofs use the other labels and the earlier bridges.
+    fn core_labels(&self, core: &[Lit]) -> Vec<ClauseLabel> {
+        let mut bridges: Vec<(usize, ClauseLabel)> = Vec::new();
+        let mut labels = Vec::new();
+        for &sel in core {
+            match self.label_for(sel) {
+                Some(label @ ClauseLabel::CardinalBridge { .. }) => bridges.push((sel.var(), label)),
+                Some(label) => labels.push(label),
+                None => {}
+            }
+        }
+        bridges.sort_by_key(|&(var, _)| var);
+        labels.extend(bridges.into_iter().map(|(_, label)| label));
+        labels
     }
 
     fn space_exprs_vec(&self) -> Vec<SpaceExpr> {
@@ -1101,6 +1122,7 @@ impl DpllEnv {
             if law.operator != op_id || self.applied_construction_laws.contains(&(sid, law_idx)) {
                 continue;
             }
+            let mut guards: Vec<(usize, String, bool)> = Vec::new();
             if !law.guards.is_empty() {
                 let (Some(kt), Some(kf)) = (known_true, known_false) else {
                     continue;
@@ -1128,6 +1150,7 @@ impl DpllEnv {
                         guards_ok = false;
                         break;
                     }
+                    guards.push((ts, kb.kb.properties[pi].id.clone(), positive));
                 }
                 if !guards_ok {
                     continue;
@@ -1194,6 +1217,7 @@ impl DpllEnv {
                     desc: law.desc.clone(),
                     lean_lines,
                     lean_module: law.lean_module.clone(),
+                    guards,
                 },
             )?;
             if prev != Some(true) {
@@ -1236,29 +1260,10 @@ impl DpllEnv {
         kb: &KbIndex,
     ) -> Contradiction {
         let mut seen_sel: HashSet<Lit> = HashSet::new();
-        let mut labels: Vec<ClauseLabel> = Vec::new();
+        let mut core_sels: Vec<Lit> = Vec::new();
         let mut seen_prop: HashSet<(usize, String, bool)> = HashSet::new();
         for reason in &conflict.steps {
-            // The property values this step relies on: a bridge's own property, or the guards
-            // of a general or relational rule.
-            let used: Vec<(usize, &str, bool)> = match reason {
-                CardReason::Bridge { space_id, property, positive, .. } => {
-                    vec![(*space_id, property.as_str(), *positive)]
-                }
-                CardReason::GeneralRule { space_id, guards, .. } => {
-                    guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
-                }
-                CardReason::RelationalRule { source, target, guards, deriv, .. } => guards
-                    .iter()
-                    .map(|(role, prop, positive)| {
-                        let sid = if role == "source" { *source } else { *target };
-                        (sid, prop.as_str(), *positive)
-                    })
-                    .chain(deriv.guards().into_iter().map(|(sid, prop)| (sid, prop, true)))
-                    .collect(),
-                _ => continue,
-            };
-            for (space_id, property, positive) in used {
+            for (space_id, property, positive) in reason.properties() {
                 if !seen_prop.insert((space_id, property.to_string(), positive)) {
                     continue;
                 }
@@ -1269,20 +1274,52 @@ impl DpllEnv {
                 if let SolveResult::Unsat(core) = self.sat.solve(&assump) {
                     for sel in self.minimize_core_preferring_facts(core) {
                         if sel != neg_lit && seen_sel.insert(sel) {
-                            if let Some(lbl) = self.label_for(sel) {
-                                labels.push(lbl);
-                            }
+                            core_sels.push(sel);
                         }
                     }
                 }
             }
         }
         Contradiction {
-            labels,
+            labels: self.core_labels(&core_sels),
             space_exprs: self.space_exprs_vec(),
             summary: conflict.summary.clone(),
             cardinal_conflict: Some(conflict),
         }
+    }
+
+    /// Assert the property that the cardinal graph implies by bridge `bi`, as a clause whose other
+    /// literals are the properties that the bounds rely on.
+    fn assert_implied_bridge(&mut self, sid: usize, bi: usize, pi: usize, val: bool, kb: &KbIndex) {
+        let cb = &kb.compiled_cardinal_bridges[bi];
+        let (Some(nl), Some(nr)) =
+            (self.cards.lookup_sym(sid, &cb.left), self.cards.lookup_sym(sid, &cb.right))
+        else {
+            return;
+        };
+        let steps = self.cards.explain_cmp(nl, cb.op, nr);
+        let mut clause = vec![Lit::from_signed(self.prop_var(sid, pi), val)];
+        let used = steps
+            .iter()
+            .flat_map(CardReason::properties)
+            .filter_map(|(s, prop, positive)| Some((s, *kb.prop_idx.get(prop)?, positive)))
+            .chain(cb.domain_pi.map(|dom| (sid, dom, true)));
+        for (s, guard, positive) in used {
+            let lit = Lit::from_signed(self.prop_var(s, guard), !positive);
+            if !clause.contains(&lit) {
+                clause.push(lit);
+            }
+        }
+        let bridge = &kb.kb.cardinal_bridges[bi];
+        let label = ClauseLabel::CardinalBridge {
+            space: sid,
+            space_expr: self.spaces[sid].expr.clone(),
+            prop_id: bridge.property.clone(),
+            value: val,
+            lean: bridge.lean.clone(),
+            steps,
+        };
+        self.add_labelled(clause, label);
     }
 
     fn set_card_conflict(&mut self, conflict: CardConflict) {
@@ -1813,10 +1850,7 @@ impl DpllEnv {
                 Err(()) => {
                     if let SolveResult::Unsat(core) = self.sat.solve(&self.selectors) {
                         let min_core = self.minimize_core_preferring_facts(core);
-                        let labels: Vec<ClauseLabel> = min_core
-                            .iter()
-                            .filter_map(|l| self.label_for(*l))
-                            .collect();
+                        let labels = self.core_labels(&min_core);
                         let summary =
                             format!("propositional/topological contradiction ({} rules)", labels.len());
                         return Err(Contradiction {
@@ -2093,19 +2127,16 @@ impl DpllEnv {
             for sid in 0..n_spaces {
                 let implied = self.cards.implied_bridges_bits(sid, kb, &known_true[sid]);
                 for (bi, pi, val) in implied {
+                    let known = if val { &mut known_true[sid] } else { &mut known_false[sid] };
+                    // A property that is already known needs no second proof through the bounds
+                    // it gives. The bit is set here because the guards of the clause below may be
+                    // known only from probing, which unit propagation does not repeat.
+                    if !set_bit(known, pi) {
+                        continue;
+                    }
+                    changed = true;
                     if self.asserted_bridges.insert((sid, pi, val)) {
-                        let b = &kb.kb.cardinal_bridges[bi];
-                        self.add_labelled(
-                            vec![Lit::from_signed(self.prop_var(sid, pi), val)],
-                            ClauseLabel::CardinalBridge {
-                                space: sid,
-                                space_expr: self.spaces[sid].expr.clone(),
-                                prop_id: b.property.clone(),
-                                value: val,
-                                lean: b.lean.clone(),
-                            },
-                        );
-                        changed = true;
+                        self.assert_implied_bridge(sid, bi, pi, val, kb);
                     }
                 }
             }
@@ -2139,10 +2170,7 @@ impl DpllEnv {
                 match self.sat.solve(&self.selectors) {
                     SolveResult::Unsat(core) => {
                         let min_core = self.minimize_core_preferring_facts(core);
-                        let labels: Vec<ClauseLabel> = min_core
-                            .iter()
-                            .filter_map(|l| self.label_for(*l))
-                            .collect();
+                        let labels = self.core_labels(&min_core);
                         let summary =
                             format!("propositional/topological contradiction ({} rules)", labels.len());
                         return Err(Contradiction {
@@ -2178,10 +2206,7 @@ impl DpllEnv {
                 match probe_res {
                     Err(core) => {
                         let min_core = self.minimize_core_preferring_facts(core);
-                        let labels: Vec<ClauseLabel> = min_core
-                            .iter()
-                            .filter_map(|l| self.label_for(*l))
-                            .collect();
+                        let labels = self.core_labels(&min_core);
                         let summary =
                             format!("propositional/topological contradiction ({} rules)", labels.len());
                         return Err(Contradiction {
@@ -2214,10 +2239,7 @@ impl DpllEnv {
                 match self.sat.solve(&self.selectors) {
                     SolveResult::Unsat(core) => {
                         let min_core = self.minimize_core_preferring_facts(core);
-                        let labels: Vec<ClauseLabel> = min_core
-                            .iter()
-                            .filter_map(|l| self.label_for(*l))
-                            .collect();
+                        let labels = self.core_labels(&min_core);
                         let summary =
                             format!("propositional/topological contradiction ({} rules)", labels.len());
                         return Err(Contradiction {
@@ -2287,8 +2309,9 @@ impl DpllEnv {
     fn minimize_core_preferring_facts(&mut self, mut core: Vec<Lit>) -> Vec<Lit> {
         let drop_priority = |env: &DpllEnv, l: &Lit| -> u8 {
             match env.label_for(*l) {
+                Some(ClauseLabel::CardinalBridge { .. }) => 0,
                 Some(ClauseLabel::ConditionImpliedBy { prop_id, .. })
-                    if prop_id == "empty-space-property" => 1,
+                    if prop_id == "empty-space-property" => 2,
                 Some(ClauseLabel::Implication { .. })
                 | Some(ClauseLabel::Transfer { .. })
                 | Some(ClauseLabel::RelationalTransfer { .. })
@@ -2296,15 +2319,14 @@ impl DpllEnv {
                 | Some(ClauseLabel::PowerPreservation { .. })
                 | Some(ClauseLabel::PowerStructuralEquiv { .. })
                 | Some(ClauseLabel::PowerNonzeroReflection { .. })
-                | Some(ClauseLabel::ConditionImpliedBy { .. }) => 0,
-                Some(ClauseLabel::CardinalBridge { .. }) => 1,
+                | Some(ClauseLabel::ConditionImpliedBy { .. }) => 1,
                 Some(ClauseLabel::FamilyValue { .. })
                 | Some(ClauseLabel::SpaceFact { .. })
                 | Some(ClauseLabel::SpaceCondition { .. })
-                | Some(ClauseLabel::RelationalReflexivity { .. }) => 2,
+                | Some(ClauseLabel::RelationalReflexivity { .. }) => 3,
                 Some(ClauseLabel::QueryAssumption { .. })
                 | Some(ClauseLabel::NegatedGoal { .. })
-                | None => 3,
+                | None => 4,
             }
         };
         core.sort_by_key(|l| drop_priority(self, l));
