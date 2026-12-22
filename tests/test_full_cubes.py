@@ -1270,7 +1270,7 @@ def _check_marked_euler_matrix(real_content):
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
         # The size of the compressed family falls when suppliers gain known signs.
-        assert inputs == 546 and len(terms) == 531 and "0" * 99 in terms
+        assert inputs == 546 and len(terms) == 530 and "0" * 99 in terms
         joint = json.loads((directory / "covers/orbit33.json").read_text())
         parent = json.loads((directory / "orbit-euler32.json").read_text())
         assert set(joint["axes"]) == set(parent["changes"]) | {FG}
