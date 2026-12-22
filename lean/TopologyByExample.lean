@@ -4968,6 +4968,9 @@ public import TopologyByExample.Theorems.NetworkPairs
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
+public import TopologyByExample.Theorems.NoSGame
+public import TopologyByExample.Theorems.NoSModels
+public import TopologyByExample.Theorems.NoSTrees
 public import TopologyByExample.Theorems.NoetherianCountability
 public import TopologyByExample.Theorems.NoetherianDispersion
 public import TopologyByExample.Theorems.NoetherianLocallyPathConnected
