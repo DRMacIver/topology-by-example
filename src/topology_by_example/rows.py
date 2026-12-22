@@ -4,7 +4,7 @@ Provides an independence-aware columnar bitset index over every canonical study 
 sparse) plus Rust SAT projection and exact projected `#SAT` model counting over arbitrary
 property subsets.
 
-Every ZFC-consistent candidate row is classified into a mutually exclusive 5-way partition:
+Every ZFC-consistent candidate row is classified into a mutually exclusive 6-way partition:
 
 * ``zfc_witness``       — Lean-verified ZFC witness (named space, recipe, or existential solution)
 * ``independent``       — witnessed under a jointly consistent axiom context AND refuted under
@@ -13,7 +13,9 @@ Every ZFC-consistent candidate row is classified into a mutually exclusive 5-way
                           opposing conditional refutation
 * ``cond_refuted_only`` — refuted under >= 1 consistent axiom context, no ZFC witness, no
                           opposing conditional witness
-* ``unresolved``        — no ZFC witness, no conditional witness, and no conditional refutation
+* ``pending``           — none of the above, but a space with this non-T0 row exists iff one with
+                          one of the T0 rows in ``pending_on`` does (:mod:`.pending`)
+* ``unresolved``        — none of the above
 
 Open-problem links from ``content/problems/`` are tracked as an orthogonal metadata tag
 (``open_problem``), never conflated with resolution status.
@@ -82,6 +84,7 @@ STATUS_INDEPENDENT = 1
 STATUS_COND_WITNESS_ONLY = 2
 STATUS_COND_REFUTED_ONLY = 3
 STATUS_UNRESOLVED = 4
+STATUS_PENDING = 5
 
 
 # ---------------------------------------------------------------------------
@@ -456,12 +459,40 @@ def _compile_theory(c: Content) -> dict[str, Any]:
     }
 
 
+def _mark_pending(c: Content, studies: Sequence[dict[str, Any]]) -> None:
+    """Move unresolved rows that are equivalent to T0 rows from ``unresolved`` to ``pending``."""
+    from .pending import BLOW_UPS, PENDING, QUOTIENT, T0Reduction
+    from .profile_dag import OperatorEngine, extract_theory_cnf
+
+    if QUOTIENT not in c.operators or not any("t0" in s["properties"] for s in studies):
+        return
+    with OperatorEngine(c, extract_theory_cnf(c), only={QUOTIENT, *BLOW_UPS}) as engine:
+        for study in studies:
+            props = study["properties"]
+            reduction = T0Reduction.build(engine, props, study["ambient"])
+            if reduction is None:
+                continue
+            t0 = props.index("t0")
+            with reduction:
+                for row in study["rows"]:
+                    if row["status"] != STATUS_UNRESOLVED or row["pattern"][t0] == "1":
+                        continue
+                    bits = sum(1 << i for i, ch in enumerate(row["pattern"]) if ch == "1")
+                    kind = reduction.classify(reduction.literals(bits))
+                    if kind is None:
+                        continue
+                    row["status"] = STATUS_PENDING
+                    if kind == PENDING:
+                        row["pending_on"] = [row_str(q, len(props)) for q in reduction.targets(bits)[0]]
+
+
 def _compile_content(c: Content, fingerprint: str) -> _rows_rs.RsEngine:
     ensure_sparse_manifests(c)
     studies_payload = [
         _compile_sparse_study(c, s) if s.sparse is not None else _compile_dense_study(c, s)
         for s in sorted(c.slices.values(), key=lambda sl: (sl.order if sl.order is not None else 999, sl.id))
     ]
+    _mark_pending(c, studies_payload)
     theory_payload = _compile_theory(c)
     return _rows_rs.RsEngine.build(fingerprint, studies_payload, theory_payload)
 
@@ -488,7 +519,7 @@ class RowSet:
         return self._rs.count()
 
     def counts(self) -> dict[str, int]:
-        """Full 5-way resolution status counts (+ orthogonal open_problem) within this selection."""
+        """Full 6-way resolution status counts (+ orthogonal open_problem) within this selection."""
         return self._rs.counts()
 
     def where(self, expr: str) -> RowSet:
@@ -1220,7 +1251,7 @@ def _add_common_filter_args(p: argparse.ArgumentParser, default_status: str = "u
         default=default_status,
         help=f"Row status preset or boolean expression (default: {default_status}). "
              "Presets: unresolved, zfc_open, one_sided, unwitnessed, unrefuted, "
-             "zfc_witness, independent, cond_witness_only, cond_refuted_only, "
+             "pending, zfc_witness, independent, cond_witness_only, cond_refuted_only, "
              "witnessed, resolved, candidates, open_problem.",
     )
     p.add_argument(
@@ -1242,7 +1273,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--no-cache", action="store_true", help="Bypass the disk cache completely.")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("summary", help="Full 5-way resolution counts (with independence) across studies.")
+    p = sub.add_parser("summary", help="Full 6-way resolution counts (with independence) across studies.")
     p.add_argument("--studies", default=None, help="Comma-separated study IDs.")
     p.add_argument("--sparse-only", action="store_true")
     p.add_argument("--dense-only", action="store_true")
@@ -1415,18 +1446,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         sums = eng.summaries(studies_arg, sparse_only=args.sparse_only, dense_only=args.dense_only)
         headers = [
             "study", "props", "amb", "mode", "cands", "zfc", "indep",
-            "cond_w", "cond_r", "unres", "zfc_open", "open_pr",
+            "cond_w", "cond_r", "pending", "unres", "zfc_open", "open_pr",
         ]
         rows = [
             [
                 s["id"], s["num_properties"], len(s["ambient"]), s["mode"],
                 s["candidates"], s["zfc_witness"], s["independent"],
-                s["cond_witness_only"], s["cond_refuted_only"], s["unresolved"],
+                s["cond_witness_only"], s["cond_refuted_only"], s["pending"], s["unresolved"],
                 s["zfc_open"], s["open_problem"],
             ]
             for s in sums
         ]
-        _emit_tabular(args.format, headers, rows, sums, {1, 2, 4, 5, 6, 7, 8, 9, 10, 11})
+        _emit_tabular(args.format, headers, rows, sums, {1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12})
         return 0
 
     if args.cmd == "project":
@@ -1645,7 +1676,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.format == "json":
             print(json.dumps({"study": study.id, "status": args.status, "where": args.where, **cdict}, indent=2))
         else:
-            headers = ["total", "zfc_witness", "independent", "cond_witness_only", "cond_refuted_only", "unresolved", "open_problem"]
+            headers = ["total", "zfc_witness", "independent", "cond_witness_only", "cond_refuted_only", "pending", "unresolved", "open_problem"]
             _emit_tabular(args.format, headers, [[cdict[h] for h in headers]], cdict, set(range(len(headers))))
         return 0
 
@@ -1726,17 +1757,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.cmd == "group-by":
         props = _parse_csv_list(args.props)
         gs = rs.group_by(props)
-        headers = ["assignment", "sel", "sel%", "cands", "zfc", "indep", "cond_w", "cond_r", "unres"]
+        headers = ["assignment", "sel", "sel%", "cands", "zfc", "indep", "cond_w", "cond_r", "pending", "unres"]
         rows = [
             [
                 g["label"], g["selected_count"], f"{100 * g['selected_frac']:.1f}%",
                 g["breakdown"]["total"], g["breakdown"]["zfc_witness"], g["breakdown"]["independent"],
                 g["breakdown"]["cond_witness_only"], g["breakdown"]["cond_refuted_only"],
-                g["breakdown"]["unresolved"],
+                g["breakdown"]["pending"], g["breakdown"]["unresolved"],
             ]
             for g in gs
         ]
-        _emit_tabular(args.format, headers, rows, gs, {1, 2, 3, 4, 5, 6, 7, 8})
+        _emit_tabular(args.format, headers, rows, gs, {1, 2, 3, 4, 5, 6, 7, 8, 9})
         return 0
 
     if args.cmd == "splits":
@@ -1887,6 +1918,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 prov_parts.append(f"wit[{','.join(ctx)}]: {rec}")
             for ctx, thm in it["cond_refutations"]:
                 prov_parts.append(f"ref[{','.join(ctx)}]: {thm}")
+            if it["status"] == "pending":
+                prov_parts.append(f"pending: {' or '.join(it['pending_on']) or 'no possible T0 row'}")
             r = []
             if args.bits:
                 r.append(it["pattern"])

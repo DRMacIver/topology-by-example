@@ -1,0 +1,173 @@
+"""Rows resolved pending T0 rows: classification, graph contraction and scoring."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+
+import pytest
+
+from topology_by_example.pending import BLOW_UPS, EXCLUDED, PENDING, QUOTIENT, T0Reduction, pending_cubes
+from topology_by_example.profile_dag import (
+    OperatorEngine, _contract_pending, build_profile_dag, decode_profile, extract_theory_cnf,
+)
+from topology_by_example.scoring import BoundsSnapshot, ScopeBounds, score_award_interval
+
+STUDY = "other-properties"
+
+
+@pytest.fixture(scope="module")
+def study(real_content):
+    theory = extract_theory_cnf(real_content)
+    s = real_content.slices[STUDY]
+    with OperatorEngine(real_content, theory, only={QUOTIENT, *BLOW_UPS}) as engine:
+        rows, truncated = theory.enumerate_models(s.properties, s.ambient)
+        assert not truncated
+        with T0Reduction.build(engine, s.properties, s.ambient) as reduction:
+            kinds = {r: reduction.classify(reduction.literals(r)) for r in rows}
+            yield engine, s, reduction, kinds
+
+
+@pytest.mark.integration
+def test_t0_rows_are_never_pending(study):
+    _, s, _, kinds = study
+    t0 = s.properties.index("t0")
+    assert all(kind is None for r, kind in kinds.items() if r >> t0 & 1)
+    assert sum(kind == PENDING for kind in kinds.values()) > 2_000
+
+
+@pytest.mark.integration
+def test_pending_rows_agree_with_the_operator_engine(study):
+    """Recompute equivalences by applying each operator to a complete row on its own."""
+    engine, s, reduction, kinds = study
+    pending = [r for r, kind in kinds.items() if kind == PENDING]
+    checked = 0
+    for r in pending[::40]:
+        targets, complete = reduction.targets(r)
+        assert complete and targets
+        assert all(kinds[q] is None for q in targets)
+        if len(targets) != 1:
+            continue
+        (q,) = targets
+
+        def image(op, row):
+            return engine.evaluate_edge_on_slice(
+                op, decode_profile(row, s.properties), s.properties, s.ambient, full_sat_backbone=True)
+
+        assert image(QUOTIENT, r) == q
+        assert r in {image(op, q) for op in BLOW_UPS}
+        checked += 1
+    assert checked > 30
+
+
+@pytest.mark.integration
+def test_excluded_rows_have_no_quotient(study):
+    _, _, reduction, kinds = study
+    excluded = [r for r, kind in kinds.items() if kind == EXCLUDED]
+    assert all(reduction.targets(r) == ([], True) for r in excluded)
+
+
+@pytest.mark.integration
+def test_cubes_are_sound_and_reproducible(study):
+    """A cube never covers a row that the exact classification leaves open."""
+    engine, s, reduction, kinds = study
+    cubes = pending_cubes(engine, s.properties, s.ambient, patience=200, max_cubes=60)
+    assert cubes == pending_cubes(engine, s.properties, s.ambient, patience=200, max_cubes=60)
+    covered = [r for r in kinds if cubes.blocks(set(reduction.literals(r)))]
+    assert len(covered) > 1_000
+    assert all(kinds[r] is not None for r in covered)
+    only_excluded = replace(cubes, pending=())
+    assert all(kinds[r] == EXCLUDED for r in kinds if only_excluded.blocks(set(reduction.literals(r))))
+
+
+@pytest.mark.integration
+def test_no_reduction_without_t0(real_content, study):
+    engine, *_ = study
+    assert T0Reduction.build(engine, ["compact", "connected"]) is None
+    assert T0Reduction.build(engine, ["t0", "compact"], ["t0"]) is None
+
+
+@pytest.mark.integration
+def test_study_dag_removes_pending_rows(real_content):
+    s = real_content.slices[STUDY]
+    rep = build_profile_dag(real_content, s.properties, s.ambient, compute_meta_sat=False)
+    t0 = s.properties.index("t0")
+    open_rows = {rep.unresolved_zfc_rows[i] for scc in rep.sccs for i in scc}
+    settled = set(rep.pending) | rep.excluded
+    assert open_rows | settled == set(rep.unresolved_zfc_rows)
+    assert not open_rows & settled
+    # The owner's observation that prompted the count: every open row of this study is T0.
+    assert all(r >> t0 & 1 for r in open_rows)
+
+
+def test_contraction_keeps_implications_through_pending_rows():
+    # Rows 0 and 1 are T0, 10 and 11 pending. 10 waits for 0, 11 for 0 or 1.
+    idx = {0: 0, 1: 1, 10: 2, 11: 3}
+    pending = {10: (0,), 11: (0, 1)}
+    nodes, adj = _contract_pending(4, {2: {1}}, idx, pending, {2, 3})
+    assert nodes == [0, 1]
+    assert adj == {0: {1}, 1: set()}
+    # Row 11 does not say which of its two targets exists, so it gives no implication back.
+    nodes, adj = _contract_pending(4, {}, idx, pending, {2, 3})
+    assert adj == {0: set(), 1: set()}
+
+
+def bounds(upper: int, lower: int, *, pending: int | None = None, props: int = 3) -> ScopeBounds:
+    reduced = upper - (pending or 0)
+    return ScopeBounds(n_props=props, u_zfc=upper, u_cons=upper, l_zfc_named=lower,
+                       u_zfc_reduced=reduced, u_cons_reduced=reduced, pending_rows=pending)
+
+
+def snap(sid: str, scored: ScopeBounds, **kw) -> BoundsSnapshot:
+    return BoundsSnapshot(id=sid, date="2026-12-22", commit="x", label=sid, main=scored,
+                          all_props=scored, **kw)
+
+
+def test_pending_row_closes_the_gap_like_an_exclusion():
+    assert bounds(64, 16, pending=32).remaining_bits == bounds(32, 16, pending=0).remaining_bits
+    assert bounds(64, 16, pending=48).remaining_bits == 0
+
+
+def test_introducing_the_count_earns_nothing_and_later_equivalences_do():
+    history = [
+        snap("old", bounds(64, 16)),
+        snap("recount", bounds(64, 16, pending=16), before_recount=bounds(64, 16)),
+        snap("equivalence", bounds(64, 16, pending=32)),
+    ]
+    assert score_award_interval(history, "old", "recount").points == 0
+    later = score_award_interval(history, "recount", "equivalence")
+    assert later.effective_delta_bits == pytest.approx(0.5849625)
+    assert score_award_interval(history, "old", "equivalence").points == later.points
+
+
+def test_ordinary_progress_at_the_recount_still_counts():
+    history = [
+        snap("old", bounds(64, 16)),
+        snap("recount", bounds(32, 16, pending=8), before_recount=bounds(32, 16)),
+    ]
+    assert score_award_interval(history, "old", "recount").effective_delta_bits == 1
+
+
+def test_recount_requires_the_old_measurement():
+    old, new = snap("old", bounds(64, 16)), snap("new", bounds(64, 16, pending=16))
+    with pytest.raises(ValueError, match="pending rows"):
+        score_award_interval([old, new], "old", "new")
+    # The count cannot be dropped again, nor introduced twice.
+    with pytest.raises(ValueError, match="pending rows"):
+        score_award_interval([new, replace(old, before_recount=old.main)], "new", "old")
+    again = snap("again", bounds(64, 16, pending=32), before_recount=bounds(64, 16))
+    with pytest.raises(ValueError, match="pending rows"):
+        score_award_interval([new, again], "new", "again")
+    with pytest.raises(ValueError, match="pending rows"):
+        score_award_interval([old, new], "old", "new", scope="main")
+
+
+def test_recount_can_coincide_with_an_admission():
+    head = snap("head", bounds(128, 16, pending=16, props=4), admitted=("p",),
+                before_admission=bounds(64, 16))
+    assert score_award_interval([snap("old", bounds(64, 16)), head], "old", "head").points == 0
+
+
+def test_snapshot_round_trip():
+    s = snap("s", bounds(64, 16, pending=0), before_recount=bounds(64, 16))
+    assert BoundsSnapshot.from_dict(s.to_dict()) == s
+    assert "pending_rows" not in bounds(64, 16).to_dict()

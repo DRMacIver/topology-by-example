@@ -96,7 +96,7 @@ def _build_synthetic_sparse_content(tmp_path: Path, monkeypatch):
     return root, load_content(root)
 
 
-def test_five_way_status_partition_and_presets(tmp_path, monkeypatch):
+def test_six_way_status_partition_and_presets(tmp_path, monkeypatch):
     _, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
     eng = RowEngine.from_content(c)
     st = eng.study("toy")
@@ -115,6 +115,7 @@ def test_five_way_status_partition_and_presets(tmp_path, monkeypatch):
         "independent": 1,
         "cond_witness_only": 1,
         "cond_refuted_only": 1,
+        "pending": 0,
         "unresolved": 2,
         "open_problem": 2,
     }

@@ -415,6 +415,7 @@ mod tests {
                 zfc_recipe: Some("s00".into()),
                 cond_witnesses: vec![],
                 cond_refutations: vec![],
+                pending_on: vec![],
             },
             RowInput {
                 pattern: "10".into(),
@@ -425,6 +426,7 @@ mod tests {
                 zfc_recipe: None,
                 cond_witnesses: vec![(0, "w10".into())],
                 cond_refutations: vec![(1, "thm1".into())],
+                pending_on: vec![],
             },
             RowInput {
                 pattern: "01".into(),
@@ -435,6 +437,7 @@ mod tests {
                 zfc_recipe: None,
                 cond_witnesses: vec![(0, "w01".into())],
                 cond_refutations: vec![],
+                pending_on: vec![],
             },
             RowInput {
                 pattern: "11".into(),
@@ -445,6 +448,7 @@ mod tests {
                 zfc_recipe: None,
                 cond_witnesses: vec![],
                 cond_refutations: vec![],
+                pending_on: vec![],
             },
         ];
         StudyTable::build(

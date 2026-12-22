@@ -39,7 +39,7 @@ def test_exact_parity_with_all_canonical_slices(content, engine):
             assert c_eng["independent"] == r["independent"], sid
             assert c_eng["cond_witness_only"] == r["conditional_only"], sid
             assert c_eng["cond_refuted_only"] == r["conditional_refuted_only"], sid
-            assert c_eng["unresolved"] == r["without_checked_resolution"], sid
+            assert c_eng["pending"] + c_eng["unresolved"] == r["without_checked_resolution"], sid
         else:
             consistent = r["total"] - r["refuted"]
             assert c_eng["total"] == consistent, sid
@@ -48,12 +48,13 @@ def test_exact_parity_with_all_canonical_slices(content, engine):
             # Every dense open row is tagged as open_problem.
             assert c_eng["open_problem"] == r["open"], sid
 
-        # 5-way partition always sums to total candidates.
+        # 6-way partition always sums to total candidates.
         assert (
             c_eng["zfc_witness"]
             + c_eng["independent"]
             + c_eng["cond_witness_only"]
             + c_eng["cond_refuted_only"]
+            + c_eng["pending"]
             + c_eng["unresolved"]
             == c_eng["total"]
         ), sid
