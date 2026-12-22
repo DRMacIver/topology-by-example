@@ -7905,32 +7905,36 @@ def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...],
             hit = memo.get(mkey)
             if hit is not None and hit[0] is branch:
                 return hit[1]
-        d = branch.derivation(pid)
-        if branch.contradictions or d is None or ranks[d.status] < minimum:
+        if branch.contradictions:
             ok = False
-        elif d.asserted:
-            ok = True
         else:
-            theorem = theorems_get(d.theorem)
-            if theorem is None or theorem.kind not in ("implication", "transfer"):
+            k = branch.known(pid)
+            if k is None or ranks[k[1]] < minimum:
                 ok = False
             else:
-                active_seen.add(key)
-                ok = True
-                try:
-                    for subj, p, value in d.premises:
-                        if not _rec(subj, p):
-                            ok = False
-                            break
-                        sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
-                        if sub_row is None:
-                            sub_row = space_row(c, subj, axioms)
-                        k = sub_row.known(p)
-                        if k is None or k[0] != value:
-                            ok = False
-                            break
-                finally:
-                    active_seen.remove(key)
+                d = branch.derivation(pid)
+                if d is None or ranks[d.status] < minimum:
+                    ok = False
+                elif d.asserted:
+                    ok = True
+                else:
+                    theorem = theorems_get(d.theorem)
+                    if theorem is None or theorem.kind not in ("implication", "transfer"):
+                        ok = False
+                    else:
+                        active_seen.add(key)
+                        ok = True
+                        try:
+                            for subj, p, value in d.premises:
+                                sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
+                                if sub_row is None:
+                                    sub_row = space_row(c, subj, axioms)
+                                sk = sub_row.known(p)
+                                if sk is None or sk[0] != value or not _rec(subj, p):
+                                    ok = False
+                                    break
+                        finally:
+                            active_seen.remove(key)
         if memo is not None and (ok or not active_seen):
             memo[(sp_id, pid, axioms, minimum)] = (branch, ok)
         return ok

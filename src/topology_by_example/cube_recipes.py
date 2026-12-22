@@ -615,18 +615,15 @@ def _prefetch_expressions(engine, named, parsed) -> None:
                 eval_cache[e] = (row, moves, absorbs_double)
         if cond_exprs:
             # Deduplicate identical combined dicts while mapping every expression back to its closure.
-            var = engine.theory.var
-            unique_keys: list[frozenset[int]] = []
             unique_rows: list[dict[str, bool]] = []
-            key_to_idx: dict[frozenset[int], int] = {}
+            key_to_idx: dict[frozenset[tuple[str, bool]], int] = {}
             expr_key_idx: list[int] = []
             for _e, _op, _oa, combined in cond_exprs:
-                k = frozenset(var[p] if v else -var[p] for p, v in combined.items())
+                k = frozenset(combined.items())
                 idx = key_to_idx.get(k)
                 if idx is None:
                     idx = len(unique_rows)
                     key_to_idx[k] = idx
-                    unique_keys.append(k)
                     unique_rows.append(combined)
                 expr_key_idx.append(idx)
             closed_list = list(forced_rows(engine.theory, unique_rows))
@@ -843,10 +840,10 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
         if preserve_items and any(row.get(p) != v for p, v in preserve_items):
             continue
         row_get = row.get
-        bits = "".join(
+        bits = "".join([
             "?" if (rv := row_get(p)) is None else ("0" if rv == v else "1")
             for p, v in law_items
-        )
+        ])
         if marked:
             eligible_marker = _marker(row) and (not signed or row.get(EULER))
             bits += "1" if eligible_marker else "0"
