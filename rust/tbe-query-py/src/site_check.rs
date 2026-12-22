@@ -131,7 +131,7 @@ enum Verdict {
 struct Known {
     kinds: FxHashMap<String, Kind>,
     /// what a path of a link names, by the directory of the page: (kind, an HTML file, page)
-    targets: FxHashMap<(usize, String), (Kind, bool, Option<usize>)>,
+    targets: FxHashMap<usize, FxHashMap<String, (Kind, bool, Option<usize>)>>,
     by_dir: FxHashMap<usize, FxHashMap<String, Verdict>>,
     within: FxHashMap<String, Verdict>,
 }
@@ -144,24 +144,43 @@ impl Known {
         at: usize,
         href: &str,
     ) -> Result<Verdict, String> {
+        // External URLs with standard schemes (or protocol-relative `//...`) are always valid
+        // without touching disk or calling Python `urlsplit` (matches `site/check.py:verdict`).
+        if href.starts_with("https://")
+            || href.starts_with("http://")
+            || href.starts_with("mailto:")
+            || href.starts_with("//")
+        {
+            return Ok(Verdict::Good);
+        }
         let page = &pages[at];
         let own = matches!(href.as_bytes().first(), None | Some(b'#') | Some(b'?'));
-        let known = if own { &self.within } else { self.by_dir.entry(page.dir).or_default() };
-        if let Some(v) = known.get(href) {
+        if own {
+            if let Some(v) = self.within.get(href) {
+                return Ok(*v);
+            }
+        } else if let Some(v) = self.by_dir.get(&page.dir).and_then(|m| m.get(href)) {
             return Ok(*v);
         }
         let simple = !href.contains([':', '?', '%']) && !href.starts_with('/');
+        let mut has_frag = false;
         let v = if !simple {
             Verdict::Hard
         } else {
-            let (upath, fragment) = href.split_once('#').unwrap_or((href, ""));
+            let (upath, fragment) = match href.split_once('#') {
+                Some((u, f)) => {
+                    has_frag = true;
+                    (u, f)
+                }
+                None => (href, ""),
+            };
             let (kind, checked, target) = if upath.is_empty() {
                 let k = kind_of(&mut self.kinds, page.path);
                 (k, k == Kind::File && is_html(page.path), Some(at))
             } else {
-                let key = (page.dir, upath.to_string());
-                match self.targets.get(&key) {
-                    Some(t) => *t,
+                let cached = self.targets.get(&page.dir).and_then(|m| m.get(upath)).copied();
+                match cached {
+                    Some(t) => t,
                     None => {
                         let mut target = join_norm(page.here, upath);
                         if !index.contains_key(target.as_str())
@@ -176,7 +195,10 @@ impl Known {
                         }
                         let k = kind_of(&mut self.kinds, &target);
                         let t = (k, k == Kind::File && is_html(&target), index.get(target.as_str()).copied());
-                        self.targets.insert(key, t);
+                        self.targets
+                            .entry(page.dir)
+                            .or_default()
+                            .insert(upath.to_string(), t);
                         t
                     }
                 }
@@ -198,7 +220,7 @@ impl Known {
             let dir_cache = self.by_dir.entry(page.dir).or_default();
             // Avoid growing `by_dir` with hundreds of thousands of one-off `#p-` cell-anchor links
             // (whose target page is already O(1)-cached in `self.targets` and `Page::has_id`).
-            if !href.contains('#') || dir_cache.len() < 32768 {
+            if !has_frag || dir_cache.len() < 32768 {
                 dir_cache.insert(href.to_string(), v);
             }
         }
