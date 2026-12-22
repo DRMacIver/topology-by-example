@@ -4,8 +4,8 @@ lean: TopologyByExample.Alpha.LaverPrinciples
 consistency: Both assertions hold after the countable support iteration of Laver forcing of length $\omega_2$ over a model of CH.
 references:
   - source: miller-tsaban-laver
-    locator: 'Lemma 3.5 and Proposition 3.7'
-    note: 'The reduction from ω-splitting families to ω-hitting families.'
+    locator: '§3 before Theorem 3.2, Lemma 3.5 and Proposition 3.7'
+    note: 'consistency of the two assertions in the Laver model, using the value of the bounding number and the equivalence of the two small subfamily properties.'
 ---
 ## Statement
 
