@@ -1,14 +1,17 @@
 ---
-name: 'Under $\mathsf{MA}(\aleph_1)$, ccc Corson compacta are metrizable'
-kind: general
+name: Under $\mathsf{MA}(\aleph_1)$, ccc Corson compacta are metrizable
+kind: implication
+hypotheses:
+- corson-compact
+- countable-chain-condition
+conclusion: metrizable
 status: lean
-axioms: [martins-axiom-aleph-one]
+axioms:
+- martins-axiom-aleph-one
 lean: TopologyByExample.CompactHausdorff.maAlephOne_corsonCompact_ccc_metrizable
-concerns:
-  properties: [corson-compact, countable-chain-condition, metrizable]
 references:
-  - source: encyclopedia-general-topology
-    locator: Corson compacta
+- source: encyclopedia-general-topology
+  locator: Corson compacta
 ---
 ## Statement
 
