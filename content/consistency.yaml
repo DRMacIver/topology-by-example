@@ -138,6 +138,10 @@
   references:
   - {source: handbook-set-theoretic-topology, locator: 'Chapter 21 (Baumgartner), Section 3, Theorem 3.1'}
   note: 'Relative to a supercompact cardinal, the proper forcing iteration gives PFA with $\mathfrak c=\aleph_2$. Martin’s axiom for $\aleph_1$ dense sets then gives $\aleph_1<\mathfrak p\le\mathfrak t\le\mathfrak c$.'
+- axioms: [pfa, continuum-aleph-two]
+  references:
+  - {source: handbook-set-theoretic-topology, locator: 'Chapter 21 (Baumgartner), Section 3, Theorem 3.1'}
+  note: 'Relative to a supercompact cardinal, the proper forcing iteration gives PFA with $\mathfrak c=\aleph_2$.'
 - axioms: [bounding-number-aleph-one, '~meagre-covering-aleph-one']
   references:
   - {source: kunen-1980-independence-proofs, locator: 'Chapter VII, §5–§6'}
