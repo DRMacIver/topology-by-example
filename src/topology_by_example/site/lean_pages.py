@@ -1367,10 +1367,10 @@ _FAST_DOTTED_NAME = f"[{_FAST_NAME_FIRST_NO_US}][{_FAST_NAME_REST}]*(?:\\.[{_FAS
 _FAST_SYM_NAME = f"[{_FAST_NAME_FIRST}][{_FAST_NAME_REST}]*(?:\\.[{_FAST_NAME_FIRST}][{_FAST_NAME_REST}]*)*"
 _FAST_LC_PART_RE = re.compile(r"[^/-]+|[/-]")
 _FAST_ATTR_SKIP_KWS = frozenset(("Type", "Prop", "Sort", "sorry", "admit"))
-_FAST_ATTR_TOK_RE = re.compile(r"[a-zA-Z_][a-zA-Z0-9_]*|,|[ \t]+")
+_FAST_ATTR_TOK_RE = re.compile(r"[a-zA-Z][a-zA-Z0-9_]*|,|[ \t]+")
 _FAST_TOKEN_RE = re.compile(
     rf"({_FAST_DOTTED_NAME})"
-    rf"|(/--[\s\S]*?-/|/-[\s\S]*?-/|--[^\n]*|@\[(?:[a-zA-Z_][a-zA-Z0-9_]*(?:(?:[ \t]*,[ \t]*|[ \t]+)[a-zA-Z_][a-zA-Z0-9_]*)*)\]|@\[|/-)"
+    rf"|(/--[\s\S]*?-/|/-[\s\S]*?-/|--[^\n]*|@\[(?:[a-zA-Z][a-zA-Z0-9_]*(?:(?:[ \t]*,[ \t]*|[ \t]+)[a-zA-Z][a-zA-Z0-9_]*)*)\]|@\[|/-)"
     rf"|([{_FAST_SIMPLE_OPS}])"
     rf"|({_FAST_COMPLEX_OPS})"
     rf"|((?<=\.)\d+|\d+\.\d*(?:[eE][+-]?\d+)?|\d+)"
@@ -1601,7 +1601,7 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                         return ""
                     return f'<span class="lc">/--</span>{_emit_lc_body(v[3:-2])}<span class="lc">-/</span>'
                 body = v[2:-2]
-                if "/-" in body:
+                if "/-" in v[2:-1]:  # (a comment within it, which ``/-/`` begins too)
                     fallback_needed = True
                     return ""
                 return f'<span class="lc">/-</span>{_emit_lc_body(body)}<span class="lc">-/</span>'

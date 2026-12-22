@@ -45,7 +45,6 @@ _CODE_FULL_RE = re.compile(
     r'(?:[^<]++|<span class="l[cknos]">[^<>\r\n]*+</span>'
     r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++">[^<\r\n]*+</a>)*+\Z'
 )
-_CODE_A_HREF = re.compile(r'<a (?:class="[^"<>&\'\r\n]*+" )?href="([^"<>&\'\r\n]++)">')
 _SIMPLE_A_HREF = re.compile(r'<a href="([^"]++)"')
 _FAST_A_HREF = re.compile(r'<a (?:class="[^"]*" )?href="([^"]++)"')
 # Shared strictly-balanced possessive inline grammar (no `style=`, `src=`, `id=`, `<code>`,
@@ -57,7 +56,6 @@ _SAFE_SPAN = (
     r'<span (?:aria-hidden="true"|class="[^"<>&\'\r\n]*+"(?: aria-hidden="true")?)>'
     r'(?:[^<]++|' + _SAFE_LEAF_SPAN + r')*+</span>'
 )
-_SAFE_A_HREF = re.compile(r'<a (?:class="[^"<>&\'\r\n]*+" )?href="([^"<>&\'\r\n]++)"')
 # The inside of `<p class="example">` and `<p class="how">`.
 _SAFE_P_INLINE_RE = re.compile(
     r'(?:[^<]++'

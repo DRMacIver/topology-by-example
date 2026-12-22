@@ -1655,6 +1655,58 @@ mod tests {
         )
     }
 
+    /// One session taken through many scopes, more than it keeps caches for, links what the
+    /// reference (which looks each name up afresh) links at each: namespaces with the same page root and opens, among them ones that
+    /// Mathlib's names begin with, which the caches kept by root and opens must not be used for.
+    #[test]
+    fn a_session_kept_across_scopes_agrees_with_the_reference() {
+        let (mut r, mut again) = (resolver(), resolver());
+        for name in ["Nat.Foo.bar", "Set.succ", "Set.Nat.succ", "bar", "succ", "Topology.univ"] {
+            for r in [&mut r, &mut again] {
+                r.mathlib.insert(name.into(), format!("https://example.org/#{name}").into());
+            }
+        }
+        let (w, e, o) = tables();
+        let hl = Highlighter::new(w.clone(), e.clone(), o.clone(), r);
+        let old = leanhl_ref::Highlighter::new(w, e, o, again);
+        let chars = table();
+        let idents = [
+            "succ", "Nat.succ", "univ", "Set.univ", "bar", "Foo.bar", "Foo", "T2Space", "baz'", "nothing",
+            "_root_.Nat.succ", "_root_.bar", "bar.succ",
+        ];
+        let roots = ["", "../", "../../"];
+        let namespaces = ["", "Topology", "Foo", "Nat", "Set", "Set.Nat", "Foo.Set", "Other.Deep"];
+        let opens: Vec<Vec<String>> = [&[][..], &["Set"], &["Nat"], &["Topology"], &["Set", "Nat"], &["Nat", "Set"], &["Foo", "Set"]]
+            .iter()
+            .map(|v| v.iter().map(|s| s.to_string()).collect())
+            .collect();
+        assert!(roots.len() * opens.len() > MAX_OPENS_CACHES);
+        let mut kept = Session::default();
+        let mut state = 0x9e37_79b9_7f4a_7c15u64;
+        let mut next = |n: usize| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            (state % n as u64) as usize
+        };
+        let (mut root, mut open, mut linked) = (0, 0, 0);
+        for _ in 0..6000 {
+            // (mostly another namespace alone)
+            if next(4) == 0 {
+                (root, open) = (next(roots.len()), next(opens.len()));
+            }
+            let ns = namespaces[next(namespaces.len())];
+            let code = (0..4).map(|_| idents[next(idents.len())]).collect::<Vec<_>>().join(" ");
+            let (got, links) = hl
+                .highlight_links(String::new(), &mut kept, &code, roots[root], ns, &opens[open], None, &chars)
+                .expect("plain names are highlighted");
+            let want = old.highlight(&code, roots[root], ns, &opens[open], None, &chars);
+            assert_eq!(Some(got), want, "{code:?} in {ns:?} with {:?}", opens[open]);
+            linked += links.at.len();
+        }
+        assert!(linked > 6000, "{linked}");
+    }
+
     /// The highlighter writes what the reference (its first, character-at-a-time form) writes,
     /// with or without a session kept across blocks and scopes, and the links it notes are the
     /// `<a href>` tags of what it wrote.
