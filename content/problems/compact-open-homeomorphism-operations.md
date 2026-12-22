@@ -6,11 +6,9 @@ literature_search: "We checked the study examples, the monograph bibliography an
 studies: [homeomorphism-groups]
 properties: [t0, countable-homeomorphism-group, abelian-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, bihomogeneous, uniquely-homogeneous, finitely-many-orbits, open-orbits, homeomorphism-fixed-point-property, countable-dense-homogeneous, admits-topological-group-structure, t1, compact, connected, metrizable]
 combinations:
-  - [abelian-homeomorphism-group, ~compact-open-homeo-group, metrizable]
   - [torsion-homeomorphism-group, ~compact-open-homeo-group, open-orbits, metrizable]
   - [torsion-homeomorphism-group, ~compact-open-homeo-group, connected, metrizable]
   - [torsion-homeomorphism-group, ~compact-open-homeo-group, ~uniquely-homogeneous, finitely-many-orbits, t1, compact, connected]
-  - [countable-homeomorphism-group, ~compact-open-homeo-group, metrizable]
   - [torsion-homeomorphism-group, ~compact-open-homeo-group, homeomorphism-fixed-point-property, t1, compact, connected]
   - [~compact-open-homeo-group, homogeneous, ~bihomogeneous, metrizable]
   - [abelian-homeomorphism-group, ~compact-open-homeo-group, finitely-many-orbits, ~open-orbits, ~countable-dense-homogeneous, t1, compact]
@@ -22,16 +20,6 @@ notes: [notes/homeomorphism-groups-study/obstructions.md]
 ## Statement
 
 Each question asks for a single space satisfying all the conditions given.
-
-### Abelian symmetries and a discontinuous group operation in a metric space
-
-Is there a $T_0$ space that has an abelian homeomorphism group, has a homeomorphism group
-that fails to be topological in the compact-open topology, and is metrizable?
-
-A possible construction uses triples of rigid components indexed by the integers. A shift of
-the index would have infinite order. Instead one can try to couple rotations of order three
-so that a sequence converges to the identity in only one direction. The main issue is
-controlling all the permutations of the components.
 
 ### Periodic open orbits and the compact-open topology
 
@@ -63,16 +51,6 @@ homogeneous, has finitely many homeomorphism orbits, is $T_1$, is compact, and i
 In the Hausdorff case compactness would ensure continuity of the group operations. A coarser
 topology specified by lines in a projective plane might keep the group periodic after extra
 curves are marked. Compact tests on whole lines, however, can force continuity again.
-
-### Countably many metric symmetries with discontinuous group operations
-
-Is there a $T_0$ space that has at most countably many homeomorphisms, has a homeomorphism
-group that fails to be topological in the compact-open topology, and is metrizable?
-
-Consider a family of directed triangles made from rigid pieces, accumulating asymmetrically
-at a single point. The proposed mechanism is that only finitely supported rotations are
-continuous and that rotations far out approach the identity while their inverses do not.
-Both support and convergence require estimates at the extra point.
 
 ### Periodic maps with fixed points and discontinuous operations on a compact connected space
 

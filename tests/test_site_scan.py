@@ -350,10 +350,13 @@ def test_random_pages(seed, _scan_pool):
 def _inline(rng: random.Random) -> str:
     text = lambda: "".join(rng.choice(["x", " ", "\n", "1", "a > b", "&amp;", "&", "brace;", "&rbrace;", "&#123;",
                                        "{", "{{", "}", "%", "{%", "%}"]) for _ in range(rng.randint(0, 2)))
+    hidden = ' aria-hidden="true"'
     out = text()
     for _ in range(rng.randint(0, 2)):
         out += rng.choice([
             f'<span class="k">{text()}<span aria-hidden="true">{{</span></span>', f"<sub>{text()}</sub>",
+            f'<span class="k"{rng.choice(["", hidden])}>{text()}<span{rng.choice([hidden, " class=k", """ class="k" """])}>'
+            f'{text()}</span>{text()}</span>', f"<span{hidden}>{text()}<span{hidden}>{text()}</span></span>",
             f'<a class="c" href="p.html" title="t">{text()}<b>x</b></a>', f'<a href="a.html">{text()}</a>',
             # (and what the short cuts must leave alone)
             rng.choice(['<a href="#main">m</a>', '<a href="x?a&amp;b">x</a>', "<code>{{x</code>", "<br>", "</b>",
@@ -365,10 +368,34 @@ def _inline(rng: random.Random) -> str:
 def _block(rng: random.Random) -> str:
     """A block of a kind that ``_PageAndResources`` reads at once, or some text."""
     gap = lambda: rng.choice(["", " ", "\n"])
-    kind = rng.randrange(6)
-    if kind == 0:
+    kind = rng.randrange(11)
+    if kind == 6:  # (a page's header, navigation and footer: each is taken apart once and kept)
+        tag, start = rng.choice([("header", '<header class="site-header">'), ("nav", '<nav id="site-nav" aria-label="s">'),
+                                 ("nav", '<nav id="site-nav">'), ("footer", "<footer>")])
+        inside = rng.choice(["x", "{", '\n<a href="a.html">x</a>\n', '<a href="#main">m</a>', '<p id="a">{%</p>', "</b>",
+                             '<b style="background:url(https://e.com/i.png)">x</b>', "<code>{{</code>", "<b>",
+                             '<img src="b.png">', '<b id="a">x</b><b id="a">y</b>', "<nav>x</nav>", "<footer>x</footer>", ""])
+        return f"{start}{inside}</{tag}>"
+    if kind == 7:
+        return f"""<p{rng.choice(['', ' class="q"', ' class="note"', ' id="p"'])}>{_inline(rng)}</p>"""
+    if kind == 8:
+        text = rng.choice(["", "{", "%}", "&#123;", "&amp;", "a\nb", "x<b>{</b>"])
+        return rng.choice([f"<code>{text}</code>", f'<span class="q">{text}</span>', f'<span aria-hidden="true">{text}</span>',
+                           f'<span class="q" aria-hidden="true">{text}</span>', f"<pre>{text}<code>{text}</code></pre>"])
+    if kind == 5:
+        items = "".join(f"""<li{rng.choice(['', ' class="q"', ' data-filter="a b"', ' id="i"'])}>{_inline(rng)}</li>{gap()}"""
+                        for _ in range(rng.randint(0, 3)))
+        return (f"""<ul{rng.choice(['', ' class="uses"', ' id="u"'])}>{gap()}{items}"""
+                f"""{rng.choice(['', '', '', 'x', '<ul><li>x</li></ul>'])}</ul>""")
+    def row() -> str:
         cells = "".join(f"<{t}>{_inline(rng)}</{t}>{gap()}" for t in rng.choices(["td", "th"], k=rng.randint(0, 3)))
         return f"""<tr{rng.choice(['', ' class="q"', ' data-filter="a b"'])}>{gap()}{cells}</tr>"""
+
+    if kind == 0:
+        return row()
+    if kind == 10:
+        rows = "".join(row() + gap() for _ in range(rng.randint(0, 3)))
+        return f"""<tbody>{gap()}{rows}{rng.choice(['', '', '', 'x', '<tbody></tbody>'])}</tbody>"""
     if kind == 1:
         return '<p class="combo-values">' + "".join(
             f'<span class="has"><span class="sign" aria-hidden="true">+</span><span class="sr-only">{rng.choice("x{%")}'
@@ -376,7 +403,7 @@ def _block(rng: random.Random) -> str:
     if kind == 2:
         premises = "".join(f"<li>{_inline(rng)}</li>{gap()}" for _ in range(rng.randint(0, 2)))
         return (f'<details class="derivation">{gap()}<summary><h3 id="{rng.choice("abcd")}">{_inline(rng)}</h3></summary>'
-                f'{gap()}<p class="how">{_inline(rng)}</p>{gap()}<ul class="premises">{premises}</ul></details>')
+                f'{gap()}<p class="how">{_inline(rng)}</p>{gap()}<ul class="{rng.choice(["premises", "cases"])}">{premises}</ul></details>')
     if kind == 3:
         return "<ul>" + "".join(f'<li><a href="{rng.choice(["a.html", "#main"])}">{_inline(rng)}</a></li>'
                                 for _ in range(rng.randint(1, 3))) + "</ul>"
@@ -386,10 +413,10 @@ def _block(rng: random.Random) -> str:
 
 
 def test_blocks_read_at_once():
-    """Table rows, derivations and lists, which the Python scan reads by one expression each."""
+    """Table rows and bodies, derivations and lists of every kind, which the Python scan reads by one expression each."""
     rng = random.Random(3)
     handled = left = 0
-    for _ in range(3000):
+    for _ in range(6000):
         text = "<div>" + "".join(_block(rng) for _ in range(rng.randint(1, 5))) + "</div>"
         want = reference(text, True)
         got = native(text, True)
@@ -397,7 +424,7 @@ def test_blocks_read_at_once():
             handled += 1
             assert got == want, text
         left += "unrendered template syntax in the text" in want.problems
-    assert handled > 2900 and 300 < left < 2700, (handled, left)
+    assert handled > 5800 and 600 < left < 5400, (handled, left)
 
 
 def test_leftover_template_syntax_random(_scan_pool):

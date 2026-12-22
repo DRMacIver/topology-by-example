@@ -1017,6 +1017,11 @@ fn inherited_facts_compile() {
         "completely-normal(fan-wedge-cocountable-large)",
         "~cardinality-at-most-2-to-c(fan-wedge-cocountable-large)",
         "~countable-tightness(fan-wedge-cocountable-large)",
+        // The witness is the right order topology on the natural numbers.
+        "exists(x, abelian-homeomorphism-group(x) & ~finitely-many-orbits(x))",
+        // The proofs of these members' hypotheses use the `let` in their goals.
+        "~abelian-homeomorphism-group(rigid-slots-growing)",
+        "~separable(rational-bouquet-cocountable-large)",
     ]
     .map(yes_proof);
     verify_batch(&proofs);

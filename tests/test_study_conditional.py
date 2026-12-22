@@ -734,25 +734,30 @@ def test_priority_cursor_is_bound_to_ordered_jobs_and_study_inputs(tmp_path, toy
 
 
 def _share_tests() -> None:
+    fixtures = {"tmp_path", "toy", "monkeypatch", "study", "lean", "zfc_baseline"}
+
     def in_directory(test, parameters):
-        def run(directory):
+        def run(directory, **arguments):
             with pytest.MonkeyPatch.context() as monkeypatch:
                 make = {"tmp_path": lambda: directory, "toy": _make_toy, "monkeypatch": lambda: monkeypatch,
                         "study": lambda: _make_study(directory), "lean": lambda: _make_lean(directory),
                         "zfc_baseline": _zfc_baseline}
-                test(*(make[p]() for p in parameters))
+                test(**{p: arguments[p] if p in arguments else make[p]() for p in parameters})
         return run
 
     def warm():
+        from topology_by_example.construct import _pkg_py_digest
         _make_toy()
-        _zfc_baseline()
+        _pkg_py_digest()
+        _zfc_baseline()._inputs([], _BASE_TOY_RAW.root, None, _BASE_TOY_RAW.root)
 
     tests = {}
     for name, test in globals().items():
-        if name.startswith("test_") and not hasattr(test, "pytestmark"):
+        marks = getattr(test, "pytestmark", [])
+        if name.startswith("test_") and all(mark.name == "parametrize" for mark in marks):
             parameters = tuple(inspect.signature(test).parameters)
-            if {"tmp_path", "toy"} <= set(parameters) <= {"study", "tmp_path", "toy", "lean", "monkeypatch",
-                                                          "zfc_baseline"}:
+            given = {p.strip() for mark in marks for p in mark.args[0].split(",")}
+            if set(parameters) - given <= fixtures:
                 tests[name] = in_directory(test, parameters)
     share_module_tests(globals(), tests, warm)
 

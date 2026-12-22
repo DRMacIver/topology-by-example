@@ -98,11 +98,21 @@ print(sorted(result_cache._process))
     assert out == "['tests/test_x.py']\n"
 
 
+def _pytest(tmp_path):
+    """Run ``test_shared.py`` in ``tmp_path``."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST")}
+    env["PYTHONPATH"] = str(Path(__file__).parent)
+    return subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q", "--rootdir", str(tmp_path),
+                          "-c", os.devnull, "--basetemp", str(tmp_path / "t"), "test_shared.py"],
+                         cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60, check=False)
+
+
 def test_a_shared_module_reports_each_test(tmp_path):
     """The tests that a module shares pass and fail as they would on their own, each in a
     directory of its own, and one whose process ends has failed."""
     (tmp_path / "test_shared.py").write_text("""
 import os
+import pytest
 os.process_cpu_count = lambda: 2
 from forked import share_module_tests
 def test_good(tmp_path):
@@ -115,13 +125,37 @@ def test_bad(tmp_path):
     raise ValueError("bad")
 def test_dies(tmp_path):
     os._exit(0)
-names = ("test_good", "test_same", "test_bad", "test_dies")
+@pytest.mark.parametrize("n, m", [(1, 1), (2, 3)])
+def test_each(tmp_path, n, m):
+    assert n == m and not list(tmp_path.iterdir())
+names = ("test_good", "test_same", "test_bad", "test_dies", "test_each")
 share_module_tests(globals(), {n: globals()[n] for n in names}, lambda: None, at_least=4)
 """, encoding="utf-8")
-    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST")}
-    env["PYTHONPATH"] = str(Path(__file__).parent)
-    res = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q", "--rootdir", str(tmp_path),
-                          "-c", os.devnull, "--basetemp", str(tmp_path / "t"), "test_shared.py"],
-                         cwd=tmp_path, env=env, capture_output=True, text=True, timeout=60, check=False)
-    assert res.returncode == 1 and "2 failed, 2 passed" in res.stdout, res.stdout + res.stderr
+    res = _pytest(tmp_path)
+    assert res.returncode == 1 and "3 failed, 3 passed" in res.stdout, res.stdout + res.stderr
+    assert "test_each[2-3] - AssertionError" in res.stdout
     assert "ValueError: bad" in res.stdout and "ended before it answered" in res.stdout
+
+
+def test_a_test_beside_the_others_reports(tmp_path):
+    """It runs in a process of its own, begun before the others, and fails with what it raised."""
+    source = """
+import os
+import pytest
+os.process_cpu_count = lambda: 2
+from forked import run_test_beside
+here = os.getpid()
+def test_first():
+    pass
+def test_second():
+    pass
+def test_beside(tmp_path):
+    assert os.getpid() != here and not list(tmp_path.iterdir())
+    END
+run_test_beside(globals(), "test_beside")
+"""
+    for end, summary, why in (("pass", "3 passed", ""), ("raise ValueError('bad')", "1 failed, 2 passed", "ValueError: bad"),
+                              ("os._exit(0)", "1 failed, 2 passed", "ended before it answered")):
+        (tmp_path / "test_shared.py").write_text(source.replace("END", end), encoding="utf-8")
+        res = _pytest(tmp_path)
+        assert summary in res.stdout and why in res.stdout, res.stdout + res.stderr

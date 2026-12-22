@@ -133,7 +133,8 @@ jobs:
       CLEAN: ${{ github.event_name == 'schedule' || inputs.clean == true }}
     outputs:
       artifact_prefix: ${{ steps.plan.outputs.artifact_prefix }}
-      build: ${{ steps.scope.outputs.build }}
+      # An engine-only pull request whose base needs a cold build (see "Decide" below) runs as a full build.
+      build: ${{ (steps.scope.outputs.build == 'true' || steps.mode.outputs.cold == 'true') && 'true' || 'false' }}
       library: ${{ steps.scope.outputs.library }}
       proofs: ${{ steps.scope.outputs.proofs }}
       base: ${{ steps.scope.outputs.base }}
@@ -208,14 +209,26 @@ jobs:
         id: mode
         env:
           BUILD: ${{ steps.scope.outputs.build }}
+          PROOFS: ${{ steps.scope.outputs.proofs }}
+          CACHE_BASE: ${{ steps.keys.outputs.base }}
           BASE: ${{ steps.scope.outputs.base }}
           PREFIX: ${{ steps.keys.outputs.prefix }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           if [ "$BUILD" != true ]; then
-            echo "cold=false" >> "$GITHUB_OUTPUT"
-            exit 0
+            # The emitted proofs of an engine-only change need the library of the base commit. If main
+            # has not saved that build (yet), the Lean job brings an older one up to date, so decide
+            # below, as for any other build, whether that is too much for one runner.
+            base_key=
+            if [ "$PROOFS" = true ]; then
+              base_key=$(gh api "repos/$GH_REPO/actions/caches?key=$CACHE_BASE&per_page=1" \
+                --jq '.actions_caches[0].key // ""' 2>/dev/null || true)
+            fi
+            if [ "$PROOFS" != true ] || [[ "$base_key" == "$CACHE_BASE"* ]]; then
+              echo "cold=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
           if [ "$CLEAN" = true ]; then
             echo "cold=true" >> "$GITHUB_OUTPUT"
@@ -1028,6 +1041,17 @@ jobs:
       - name: Prune outputs of deleted modules
         if: env.BUILD == 'true' && env.COLD != 'true' && steps.build-cache.outputs.cache-matched-key != ''
         run: python3 tools/prune_lean_cache.py
+
+      # Without a build of its own, the job may use only the base commit's build as restored. When
+      # main has not saved that one (its run is still going, was superseded, or never ran), the
+      # restore falls back to another commit's build, which can lack modules that the emitted
+      # proofs import. The Counterexamples test reads only Mathlib's sources and needs no build.
+      - name: Bring another commit's build up to date for the emitted proofs
+        if: env.PROOFS == 'true' && env.BUILD != 'true' && !startsWith(steps.build-cache.outputs.cache-matched-key, env.CACHE_BASE)
+        run: |
+          python3 tools/prune_lean_cache.py
+          cd lean
+          lake build --wfail --fail-fast
 
       # Sync Python environment early (on cold runs this runs during Wave 0, off the critical path).
       - name: Sync Python environment for post-build checks

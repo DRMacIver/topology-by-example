@@ -178,10 +178,17 @@ def _derived_cited(site: Site, cells: Any, rid: str) -> list[str]:
     on = {x.space for x in places if x.space is not None}
     if not on:
         return []
-    spaces, href = site.c.spaces, site.href
-    if all(s in spaces for s in on):
-        return [href("space", s, f"p-{p}") for s, p in cells.derived_places(rid) if s in on]
-    return [href("space", s, f"p-{p}") for s, p in cells.derived_places(rid)]
+    sd = site.__dict__
+    pfx = sd.get("_view_space_p_href_prefix")
+    if pfx is None:
+        pfx = sd["_view_space_p_href_prefix"] = {
+            sid: (f"families/{sp.family}.html#m-{sid}-p-" if sp.family is not None else f"spaces/{sid}.html#p-")
+            for sid, sp in site.c.spaces.items()
+        }
+    if all(s in pfx for s in on):
+        return [pfx[s] + p for s, p in cells.derived_places(rid) if s in on]
+    href = site.href
+    return [pfx[s] + p if s in pfx else href("space", s, f"p-{p}") for s, p in cells.derived_places(rid)]
 
 
 def theorem_view(site: Site, rid: str, root: str) -> dict[str, Any]:
@@ -453,12 +460,71 @@ _SLOTS: tuple[Any, ...] = (
     lambda site, t, _, flag, root: _step_head(site, t, root),  # STEP_HEAD
     lambda site, s, p, flag, root: _asked(site, site.cell[(s, p)].problem, root),  # ASKED
     lambda site, s, p, flag, root: _conditions_html(site, s, p, root),  # CONDITIONS
+    lambda site, s, t, flag, root: _conditions_html_thm(site, s, t, root),  # CONDITIONS_THM
 )
 
 
+def _render_conditions_for(site: Site, sid: str, t_conds: Any, root: str) -> str:
+    """The side conditions ``t_conds`` of a step about a space, as items: an item is the same
+    wherever what it is made from is, so each is made once."""
+    sd = site.__dict__
+    held = sd.get("_view_conditions")
+    if held is None:
+        held = sd["_view_conditions"] = {}
+    how_cache = sd.get("_view_cond_how")
+    if how_cache is None:
+        how_cache = sd["_view_cond_how"] = {}
+    full = site.full
+    sp = full.spaces[sid]
+    drafts = bool(site.drafts)
+    out = []
+    seen_sc: set[tuple[str, str]] | None = set() if len(t_conds) > 1 else None
+    for role, cid in t_conds:
+        subj = sid if role in (None, "result") else sp.args[int(role[3:]) - 1]
+        if seen_sc is not None:
+            pair = (subj, cid)
+            if pair in seen_sc:
+                continue
+            seen_sc.add(pair)
+        info = how_cache.get((subj, cid))
+        if info is None:
+            how = ("proved directly" if cid in full.spaces[subj].conditions
+                   else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
+            status = site.condition_status(subj, cid) if drafts else "lean"
+            info = how_cache[(subj, cid)] = (how, status)
+        else:
+            how, status = info
+        key = ("condition", None if subj == sid else subj, cid, root, how, status != "lean")
+        item = held.get(key)
+        if item is None:
+            who = "this space" if subj == sid else site.arg_subject_link(subj, root)
+            item = held[key] = (f'        <li>{site.condition_html(subj, cid, who)} '
+                                f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
+        out.append(item)
+    return out[0] if len(out) == 1 else "".join(out)
+
+
+def _conditions_html_thm(site: Site, sid: str, tid: str, root: str) -> str:
+    """Side conditions for a theorem whose conditions depend only on ``(sid, tid, root)``."""
+    sd = site.__dict__
+    thm_cache = sd.get("_view_cond_thm")
+    if thm_cache is None:
+        thm_cache = sd["_view_cond_thm"] = {}
+    thm_key = (sid, tid, root)
+    hit = thm_cache.get(thm_key)
+    if hit is not None:
+        return hit
+    t_conds = site.full.theorems[tid].conditions
+    if not t_conds:
+        thm_cache[thm_key] = ""
+        return ""
+    res = _render_conditions_for(site, sid, t_conds, root)
+    thm_cache[thm_key] = res
+    return res
+
+
 def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
-    """The side conditions of the last step of a derived value, as items (:func:`_conditions`):
-    an item is the same wherever what it is made from is, so each is made once."""
+    """The side conditions of the last step of a derived value, as items (:func:`_conditions`)."""
     cell = site.cell[(sid, pid)]
     d = cell.derivation
     if d is None or d.asserted:
@@ -494,41 +560,8 @@ def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
         hit = thm_cache.get(thm_key)
         if hit is not None:
             return hit
-    held = sd.get("_view_conditions")
-    if held is None:
-        held = sd["_view_conditions"] = {}
-    how_cache = sd.get("_view_cond_how")
-    if how_cache is None:
-        how_cache = sd["_view_cond_how"] = {}
-    sp = full.spaces[sid]
-    drafts = bool(site.drafts)
-    out = []
-    seen_sc: set[tuple[str, str]] | None = set() if len(t_conds) > 1 else None
-    for role, cid in t_conds:
-        subj = sid if role in (None, "result") else sp.args[int(role[3:]) - 1]
-        if seen_sc is not None:
-            pair = (subj, cid)
-            if pair in seen_sc:
-                continue
-            seen_sc.add(pair)
-        info = how_cache.get((subj, cid))
-        if info is None:
-            how = ("proved directly" if cid in full.spaces[subj].conditions
-                   else "proved for the family" if site.condition_from_family(subj, cid) else "by its construction")
-            status = site.condition_status(subj, cid) if drafts else "lean"
-            info = how_cache[(subj, cid)] = (how, status)
-        else:
-            how, status = info
-        key = ("condition", None if subj == sid else subj, cid, root, how, status != "lean")
-        item = held.get(key)
-        if item is None:
-            who = "this space" if subj == sid else site.arg_subject_link(subj, root)
-            item = held[key] = (f'        <li>{site.condition_html(subj, cid, who)} '
-                                f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
-        out.append(item)
-    res = out[0] if len(out) == 1 else "".join(out)
-    if thm_cache is not None:
-        thm_cache[thm_key] = res
+    res = _render_conditions_for(site, sid, t_conds, root)
+    thm_cache[thm_key] = res
     return res
 
 
@@ -565,6 +598,9 @@ class _CellHost:
                 tid for tid, th in site.full.theorems.items()
                 if th.kind == "transfer" and th.forward_lean is not None
             }
+        fwd_cache = sd.get("_view_cond_fwd")
+        if fwd_cache is None:
+            fwd_cache = sd["_view_cond_fwd"] = {}
         step_conds = site._step_theorem_conditions
         cells = site.cell
         out: list[str] = []
@@ -581,14 +617,27 @@ class _CellHost:
                     append("")
                     continue
                 if tid in fwd_thms:
-                    if not step_conds(cell):
+                    t_conds = step_conds(cell)
+                    if not t_conds:
                         append("")
                         continue
+                    fkey = (a, tid, t_conds, root)
+                    fhit = fwd_cache.get(fkey)
+                    if fhit is None:
+                        fhit = fwd_cache[fkey] = _render_conditions_for(site, a, t_conds, root)
+                    append(fhit)
+                    continue
                 hit = thm_cache.get((a, tid, root))
                 if hit is not None:
                     append(hit)
                     continue
                 append(_conditions_html(site, a, b, root))
+            elif kind == 15:
+                hit = thm_cache.get((a, b, root))
+                if hit is not None:
+                    append(hit)
+                else:
+                    append(_conditions_html_thm(site, a, b, root))
             else:
                 append(str(slots[kind](site, a, b, flag, root)))
         return out
@@ -665,7 +714,9 @@ def cell_table(site: Site) -> Any:
 
         c, full = site.c, site.full
         theorems = {tid: (t.kind != "transfer" and all(role in (None, "result") for role, _ in t.conditions))
-                    + 2 * bool(t.conditions) for tid, t in full.theorems.items()}
+                    + 2 * bool(t.conditions)
+                    + 4 * (t.kind == "transfer" and t.forward_lean is not None)
+                    for tid, t in full.theorems.items()}
         # how a value that has no reason is known, in the order of ``tbe_site::cells::HOW_*``
         asserted, family = Stand(asserted=True, family=None), Stand(asserted=True, family="x")
         fixed = [Stand(value="independent", derivation=None, explained=False),

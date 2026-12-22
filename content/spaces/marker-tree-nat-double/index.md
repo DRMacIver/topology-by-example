@@ -2,6 +2,9 @@
 name: "Doubled marked dispersion tree over the natural numbers"
 aliases: []
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: TopologyByExample.MarkerNat.MarkerDoubleNat.nontrivial, lean_proof: "TopologyByExample.MarkerNat.MarkerDoubleNat.nontrivial.to_nonempty"}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.MarkerNat.MarkerDoubleNat.nontrivial}
 lean:
   type: "TopologyByExample.MarkerNat.MarkerDoubleNat"
   module: TopologyByExample.Spaces.MarkerNat

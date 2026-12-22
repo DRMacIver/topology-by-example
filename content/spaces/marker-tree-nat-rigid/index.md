@@ -2,6 +2,9 @@
 name: "Rigid marked dispersion tree over the natural numbers"
 aliases: []
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: TopologyByExample.MarkerNat.MarkerRigidNat.nontrivial, lean_proof: "TopologyByExample.MarkerNat.MarkerRigidNat.nontrivial.to_nonempty"}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.MarkerNat.MarkerRigidNat.nontrivial}
 lean:
   type: "TopologyByExample.MarkerNat.MarkerRigidNat"
   module: TopologyByExample.Spaces.MarkerNat

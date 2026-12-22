@@ -147,6 +147,7 @@ impl PreVouched {
                 links,
                 ids: vb.ids.clone(),
                 landmarks: vb.landmarks.clone(),
+                resources: Vec::new(),
                 whole: true,
             });
         }

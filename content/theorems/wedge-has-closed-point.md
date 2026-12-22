@@ -9,7 +9,7 @@ lean: TopologyByExample.ClosedPointWedge.hasClosedPoint
 ---
 ## Statement
 
-The [closed-point wedge sum](../operators/wedge.md) $X ee Y$ always
+The [closed-point wedge sum](../operators/wedge.md) $X \vee Y$ always
 [has a closed point](../properties/has-closed-point.md).
 
 ## Proof
