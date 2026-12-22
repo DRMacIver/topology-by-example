@@ -732,6 +732,7 @@ public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.CountableMetrizableWitnesses
 public import TopologyByExample.Spaces.MetricStar
 public import TopologyByExample.Spaces.MetricStarCardinals
+public import TopologyByExample.Spaces.SierpinskiLimits
 public import TopologyByExample.Spaces.DoorWitnesses
 public import TopologyByExample.Spaces.ParticularFour
 public import TopologyByExample.Spaces.CocompactOrdinal
@@ -2406,6 +2407,7 @@ public import TopologyByExample.Spaces.WithGenericPoint
 public import TopologyByExample.Theorems.AbelianExceptionalPoints
 public import TopologyByExample.Theorems.AlexandrovBiconnectedCoherent
 public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
+public import TopologyByExample.Theorems.AlmostDiscreteStructure
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet

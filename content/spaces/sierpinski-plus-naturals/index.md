@@ -16,4 +16,4 @@ The space is the [disjoint sum](../../operators/sum.md) of the [Sierpiński spac
 
 ## Description
 
-The space is countable. It has [exactly one point that is not isolated](../../theorems/sum-almost-discrete.md), and it is [locally finite](../../properties/locally-finite.md), because one summand is finite and every point of the other is isolated. It is [normal](../../theorems/sum-normal.md) and [extremally disconnected](../../theorems/sum-extremally-disconnected.md).
+The space is [countable](../../theorems/sum-countable.md). It has [exactly one point that is not isolated](../../theorems/sum-almost-discrete.md), and it is [locally finite](../../properties/locally-finite.md), because one summand is finite and every point of the other is isolated. It is [normal](../../theorems/sum-normal.md) and [extremally disconnected](../../theorems/sum-extremally-disconnected.md).

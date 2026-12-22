@@ -52,6 +52,8 @@ ones. Results of the second pass:
 | `door+finite` | 33 | 20 | 20 | | | 0 |
 | `door+metrizable` | 6 | 41 | 17 | 20 | 4 | 0 |
 | `almost-discrete+locally-finite` | 23 | 27 | 15 | 10 | 2 | 0 |
+| `almost-discrete+second-countable` | 58 | 20 | 20 | | | 0 |
+| `door+aleph-zero-space` | 81 | 91 | 10 | | | 81 |
 
 **Cofinite spaces.** For a cofinite space with at least two points, every homotopical property reduces to the existence of a nonconstant path. A cofinite space with at least
 $\mathfrak c$ points has one, and a countable one does not. Between these cardinalities it has one if $[0, 1]$ is a union
@@ -79,10 +81,29 @@ point that is not isolated has a compact or a countable neighbourhood. If it has
 `content/spaces/metric-star-*` and the post office metric. The profiles above a measurable cardinal are realised by
 `existence-almost-discrete-above-measurable`.
 
-**What is left near these classes.** Among the pairs of properties with at most 100 allowed profiles, `almost-discrete+second-countable` has 58
-unresolved profiles and `door+aleph-zero-space` has 81. An almost discrete second countable space is given by a filter with a
-countable base on a countable set, and these can be classified up to homeomorphism. A door $\aleph_0$-space need not be first
-countable, so its profiles depend on finer properties of filters on $\mathbb N$.
+**Almost discrete spaces.** Let $p$ be the nonisolated point of a second countable almost discrete space and $M$ the intersection of
+its neighbourhoods. The space is determined up to homeomorphism by the size of $M$, by whether $M$ is open, by whether $p$ has a compact neighbourhood, and
+by the number of points outside a small neighbourhood of $p$. If $M$ is open, the space is a sum of an excluded point
+space and a discrete space. If not, it is a sum of a discrete space with a convergent sequence or a metric fan in which the limit or the
+vertex may be replaced by a larger set. The theorems `content/theorems/almost-discrete-*` exclude everything else.
+
+**What is left.** The class `door+aleph-zero-space` has 81 unresolved profiles. These spaces are countable, but they need not be first countable, so their
+profiles depend on finer properties of filters on $\mathbb N$ (the $\alpha_i$-properties, fan tightness, the Pytkeev and Reznichenko properties).
+
+A scan of all pairs of literals with at most 100 allowed profiles leaves these unresolved (allowed, open):
+
+| Pair | Allowed | Open |
+|---|---|---|
+| `almost-discrete+finitely-generated-homology` | 27 | 4 |
+| `alexandrov+biconnected` | 32 | 6 |
+| `finite+hereditarily-connected` | 24 | 12 |
+| `partition-topology+toronto` | 41 | 13 |
+| `completely-metrizable+real-tvs-topology` | 99 | 16 |
+| `rigid+stonean` | 47 | 30 |
+| `door+second-countable` | 65 | 32 |
+| `countable-pi-weight+stonean` | 64 | 58 |
+| `finite-cantor-bendixson-rank+hereditarily-connected` | 75 | 70 |
+| `door+aleph-zero-space` | 91 | 81 |
 
 ## The partition of the interval and random reals
 

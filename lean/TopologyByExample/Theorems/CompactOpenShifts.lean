@@ -36,8 +36,9 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
-private theorem continuous_extend [T2Space X] {a : ℤ → X} (ha : Function.Injective a)
+private theorem continuous_extend {a : ℤ → X} (ha : Function.Injective a)
     (ho : ∀ n, IsOpen ({a n} : Set X)) {p : X} (hp : Tendsto a atTop (𝓝 p))
+    (hs : ∀ x ≠ p, ∃ W ∈ 𝓝 x, ∀ᶠ n in atTop, a n ∉ W) (hc : ∀ n, IsClosed ({a n} : Set X))
     (hl : ∀ x, ∃ W ∈ 𝓝 x, {n : ℤ | n < 0 ∧ a n ∈ W}.Finite)
     (σ : Equiv.Perm ℤ) (hσ : Tendsto σ atTop atTop)
     [DecidablePred fun x ↦ x ∈ range a] :
@@ -62,15 +63,18 @@ private theorem continuous_extend [T2Space X] {a : ℤ → X} (ha : Function.Inj
       rcases lt_or_ge n 0 with h0 | h0
       · exact Or.inl ⟨h0, h1⟩
       · exact Or.inr ⟨h0, lt_of_not_ge fun h ↦ h2 (hN n h)⟩
-    · obtain ⟨A, B, hA, hB, hxA, hpB, hd⟩ := t2_separation hx
-      obtain ⟨N, hN⟩ := eventually_atTop.mp (hp.eventually (hB.mem_nhds hpB))
-      refine ⟨V ∩ A, inter_mem hV (hA.mem_nhds hxA),
+    · obtain ⟨A, hA, hd⟩ := hs x hx
+      obtain ⟨N, hN⟩ := eventually_atTop.mp hd
+      refine ⟨V ∩ A, inter_mem hV hA,
         (hf.union (finite_Ico 0 N)).subset fun n ⟨h1, _⟩ ↦ ?_⟩
       rcases lt_or_ge n 0 with h0 | h0
       · exact Or.inl ⟨h0, h1.1⟩
-      · exact Or.inr ⟨h0, lt_of_not_ge fun h ↦ hd.le_bot ⟨h1.2, hN n h⟩⟩
+      · exact Or.inr ⟨h0, lt_of_not_ge fun h ↦ hN n h h1.2⟩
+  have hF : IsClosed (a '' {n | a n ∈ V ∧ a (σ n) ∉ W}) := by
+    rw [← biUnion_of_singleton (a '' _), biUnion_image]
+    exact hf.isClosed_biUnion fun n _ ↦ hc n
   have hO : (a '' {n | a n ∈ V ∧ a (σ n) ∉ W})ᶜ ∈ 𝓝 x :=
-    (hf.image a).isClosed.isOpen_compl.mem_nhds fun ⟨n, _, hn⟩ ↦ h ⟨n, hn⟩
+    (hF.isOpen_compl).mem_nhds fun ⟨n, _, hn⟩ ↦ h ⟨n, hn⟩
   rw [mem_map]
   filter_upwards [hW, hV, hO] with z hzW hzV hzO
   by_cases hz : z ∈ range a
@@ -80,24 +84,27 @@ private theorem continuous_extend [T2Space X] {a : ℤ → X} (ha : Function.Inj
     exact hzO ⟨n, ⟨hzV, hn⟩, rfl⟩
   · rwa [mem_preimage, hn z hz]
 
-private theorem exists_shift [T2Space X] {a : ℤ → X} (ha : Function.Injective a)
+private theorem exists_shift {a : ℤ → X} (ha : Function.Injective a)
     (ho : ∀ n, IsOpen ({a n} : Set X)) {p : X} (hp : Tendsto a atTop (𝓝 p))
+    (hs : ∀ x ≠ p, ∃ W ∈ 𝓝 x, ∀ᶠ n in atTop, a n ∉ W) (hc : ∀ n, IsClosed ({a n} : Set X))
     (hl : ∀ x, ∃ W ∈ 𝓝 x, {n : ℤ | n < 0 ∧ a n ∈ W}.Finite) :
     ∃ f : X ≃ₜ X, (∀ n, f (a n) = a (n + 1)) ∧ ∀ x ∉ range a, f x = x := by
   classical
   let σ : Equiv.Perm ℤ := Equiv.addRight 1
   refine ⟨⟨σ.extendDomain (Equiv.ofInjective a ha),
-    continuous_extend ha ho hp hl σ (tendsto_atTop_add_const_right _ _ tendsto_id),
-    continuous_extend ha ho hp hl σ.symm (tendsto_atTop_add_const_right _ _ tendsto_id)⟩,
+    continuous_extend ha ho hp hs hc hl σ (tendsto_atTop_add_const_right _ _ tendsto_id),
+    continuous_extend ha ho hp hs hc hl σ.symm (tendsto_atTop_add_const_right _ _ tendsto_id)⟩,
     fun n ↦ σ.extendDomain_apply_image (Equiv.ofInjective a ha) n,
     fun x hx ↦ σ.extendDomain_apply_not_subtype _ hx⟩
 
-/-- If a sequence of isolated points converges and another one is closed and discrete, then
+/-- Suppose that a sequence of open and closed points converges to `p` and is eventually outside
+some neighbourhood of every other point, and that another such sequence is locally finite. Then
 inversion of homeomorphisms is not continuous in the compact-open topology. -/
-theorem not_compactOpenHomeoGroup [T2Space X] {p : X} {y e : ℕ → X}
+theorem not_compactOpenHomeoGroup_of_isClopen {p : X} {y e : ℕ → X}
     (hy : Function.Injective y) (he : Function.Injective e)
-    (hyo : ∀ n, IsOpen ({y n} : Set X)) (heo : ∀ n, IsOpen ({e n} : Set X))
-    (hyp : Tendsto y atTop (𝓝 p)) (hl : ∀ x, ∃ W ∈ 𝓝 x, {n | e n ∈ W}.Finite) :
+    (hyo : ∀ n, IsClopen ({y n} : Set X)) (heo : ∀ n, IsClopen ({e n} : Set X))
+    (hyp : Tendsto y atTop (𝓝 p)) (hs : ∀ x ≠ p, ∃ W ∈ 𝓝 x, ∀ᶠ n in atTop, y n ∉ W)
+    (hl : ∀ x, ∃ W ∈ 𝓝 x, {n | e n ∈ W}.Finite) :
     ¬ CompactOpenHomeoGroup X := by
   intro h
   obtain ⟨V, hV, hfV⟩ := hl p
@@ -132,8 +139,14 @@ theorem not_compactOpenHomeoGroup [T2Space X] {p : X} {y e : ℕ → X}
     rintro (n | n) ⟨h0, hn⟩
     · exact absurd h0 (by simp)
     · exact ⟨n, hn, rfl⟩
+  have has (N : ℕ) (x : X) (hx : x ≠ p) : ∃ W ∈ 𝓝 x, ∀ᶠ n in atTop, a N n ∉ W := by
+    obtain ⟨W, hW, h⟩ := hs x hx
+    refine ⟨W, hW, ?_⟩
+    rw [← Nat.map_cast_int_atTop, eventually_map]
+    exact (tendsto_atTop_mono (fun n ↦ Nat.le_add_left n (C + N)) tendsto_id).eventually h
   choose f hf hfix using fun N ↦ exists_shift (ha N)
-    (by rintro (n | n); exacts [hyo _, heo _]) (hap N) (hal N)
+    (by rintro (n | n); exacts [(hyo _).isOpen, (heo _).isOpen]) (hap N) (has N)
+    (by rintro (n | n); exacts [(hyo _).isClosed, (heo _).isClosed]) (hal N)
   let : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
   have hlim : Tendsto f atTop (𝓝 (Homeomorph.refl X)) := by
     rw [nhds_induced, tendsto_comap_iff, ContinuousMap.tendsto_nhds_compactOpen]
@@ -149,8 +162,16 @@ theorem not_compactOpenHomeoGroup [T2Space X] {p : X} {y e : ℕ → X}
       by_cases hpK : p ∈ K
       · filter_upwards [(hyp.comp (tendsto_add_atTop_nat 1)).eventually
           (hU.mem_nhds (hKU hpK))] with n hn _ using hn
-      · filter_upwards [hyp.eventually (hK.isClosed.isOpen_compl.mem_nhds hpK)] with n hn h
-          using absurd h hn
+      · have hW (x : X) : ∃ W ∈ 𝓝 x, x ∈ K → ∀ᶠ n in atTop, y n ∉ W := by
+          by_cases hx : x = p
+          · exact ⟨univ, univ_mem, fun h ↦ (hpK (hx ▸ h)).elim⟩
+          · obtain ⟨W, hW, h⟩ := hs x hx
+            exact ⟨W, hW, fun _ ↦ h⟩
+        choose W hW hWf using hW
+        obtain ⟨t, htK, ht⟩ := hK.elim_nhds_subcover W fun x _ ↦ hW x
+        filter_upwards [(t.eventually_all).mpr fun x hx ↦ hWf x (htK x hx)] with n hn h
+        obtain ⟨x, hx, hxn⟩ := mem_iUnion₂.mp (ht h)
+        exact (hn x hx hxn).elim
     obtain ⟨M, hM⟩ := eventually_atTop.mp (h1.and h2)
     filter_upwards [eventually_ge_atTop M] with N hN x hx
     change f N x ∈ U
@@ -172,6 +193,19 @@ theorem not_compactOpenHomeoGroup [T2Space X] {p : X} {y e : ℕ → X}
     rw [Homeomorph.symm_apply_eq]
     exact (hf N (-1)).symm
   exact heV N (h0 ▸ hN (Or.inr ⟨N, rfl⟩))
+
+/-- If a sequence of isolated points converges in a Hausdorff space and another one is locally
+finite, then inversion of homeomorphisms is not continuous in the compact-open topology. -/
+theorem not_compactOpenHomeoGroup [T2Space X] {p : X} {y e : ℕ → X}
+    (hy : Function.Injective y) (he : Function.Injective e)
+    (hyo : ∀ n, IsOpen ({y n} : Set X)) (heo : ∀ n, IsOpen ({e n} : Set X))
+    (hyp : Tendsto y atTop (𝓝 p)) (hl : ∀ x, ∃ W ∈ 𝓝 x, {n | e n ∈ W}.Finite) :
+    ¬ CompactOpenHomeoGroup X := by
+  refine not_compactOpenHomeoGroup_of_isClopen hy he (fun n ↦ ⟨isClosed_singleton, hyo n⟩)
+    (fun n ↦ ⟨isClosed_singleton, heo n⟩) hyp (fun x hx ↦ ?_) hl
+  obtain ⟨A, B, hA, hB, hxA, hpB, hd⟩ := t2_separation hx
+  exact ⟨A, hA.mem_nhds hxA, (hyp.eventually (hB.mem_nhds hpB)).mono
+    fun n hn h ↦ hd.le_bot ⟨h, hn⟩⟩
 
 /-- A metrizable space with a dense set of isolated points whose homeomorphism group is topological
 in the compact-open topology is compact or discrete. -/
