@@ -8240,9 +8240,8 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
                 sp = known[sid]
                 args = [space_row(c, arg, axioms) for arg in sp.args if arg in known]
                 if sid not in zfc_facts_cache:
-                    # (a member of a family may take an independent value from it)
-                    fixed = sp.family is None and all(v.value != "independent" for v in sp.values.values())
-                    zfc_facts_cache[sid] = _asserted_facts(sp, (), c) if fixed else None
+                    varies = any(v.value == "independent" for v in sp.values.values())
+                    zfc_facts_cache[sid] = None if varies else _asserted_facts(sp, (), c)
                 own = zfc_facts_cache[sid]
                 pf_cache = prefact_cache
                 if own is None:

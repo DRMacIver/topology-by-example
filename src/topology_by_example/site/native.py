@@ -1538,8 +1538,8 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
     """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
     pages, open-problem catalogue pages, and/or theorem pages) in background threads.
 
-    Overlaps Python preparation of group N+1 with Rust rendering of group N, while ensuring at
-    most one Rust thread pool renders at a time (avoiding 12+ thread oversubscription on 4-vCPU CI)."""
+    Overlaps Python preparation of group N+1 with Rust rendering of group N, in two
+    lanes of one Rust thread pool at a time, each with at most half the processors."""
     host = _Host(site)
     compact = getattr(site, "_compact_links_mode", 0)
     threads: list[threading.Thread] = []

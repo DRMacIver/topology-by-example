@@ -75,7 +75,7 @@ pub(crate) fn has_usual_references(html: &str) -> bool {
 /// Fast single-pass voucher for a balanced HTML block `[start..end]` inside `buf` containing only
 /// standard safe markup tags (`p`, `div`, `section`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `em`,
 /// `strong`, `code`, `span`, `h2`..`h6`, `blockquote`, `pre`, `details`, `summary`, `a`, `br`,
-/// `sub`, `sup`, `b`, `i`, `small`), no resources/landmarks/comments, no template-syntax hazards,
+/// `sub`, `sup`, `b`, `i`, `small`, and those of tables), no resources/landmarks/comments, no template-syntax hazards,
 /// and double-quoted ASCII-clean `href="..."` / `id="..."` attributes.
 ///
 /// Extracts all `href` links (filtering through `dedup_want_href`) and `id` values with exact
@@ -2630,6 +2630,8 @@ mod tests {
             "<style>p {}</style>",
             "<!-- x -->",
             "<nav>x</nav>",
+            "<table><caption>x</caption><tr><th id=\"r\">{</th><td><a href=\"y.html\">x</a></td></tr></table>",
+            "<tr><td>%</td>",
         ];
         let (mut vouched, mut left) = (0, 0);
         for a in pieces {
