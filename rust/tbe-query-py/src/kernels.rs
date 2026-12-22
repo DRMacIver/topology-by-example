@@ -4467,7 +4467,9 @@ fn read_dimacs_clauses(py: Python<'_>, obj: &Bound<'_, PyAny>) -> PyResult<Vec<V
                         if val == -1 && !ffi::PyErr_Occurred().is_null() {
                             return Err(PyErr::fetch(py));
                         }
-                        cl.push(val as i32);
+                        cl.push(i32::try_from(val).map_err(|_| {
+                            pyo3::exceptions::PyOverflowError::new_err("literal out of range")
+                        })?);
                     }
                     out.push(cl);
                 } else {

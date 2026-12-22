@@ -3357,5 +3357,11 @@ relates that to partitions of the unit interval into `ℵ₁` closed sets and to
 `Theorems/DeterminedClasses`, `Theorems/CountableRankOrbits` and `Theorems/CountableMetrizableActions` prove
 the implications special to real intervals, one-point compactifications of discrete spaces, homogeneous
 partition spaces and countable metrizable spaces. `Spaces/DeterminedClassWitnesses` has examples for them.
+`Theorems/CompactOpenShifts` and `Theorems/CountableMetrizableOrbits` treat the orbits and the compact-open topology
+for metrizable spaces that are countable or have a dense set of isolated points, with examples in
+`Spaces/CountableMetrizableWitnesses`. `Theorems/DoorSymmetry` and `Spaces/DoorWitnesses` treat door spaces.
+`Theorems/AlmostDiscreteStructure` relates local properties, cozero sets and the compact-open topology of an almost discrete
+space to the neighbourhood filter of its nonisolated point, and `Spaces/SierpinskiLimits` has examples that are not `T₁`.
+`Spaces/MetricStar` and `Spaces/MetricStarCardinals` define metrizable almost discrete spaces of prescribed cardinality.
 `Theorems/OneDimensionalManifolds` shows that a manifold of covering dimension at most one is discrete
 or locally homeomorphic to the real line.

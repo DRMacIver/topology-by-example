@@ -1023,8 +1023,10 @@ class Content:
     _projection_laws: tuple | None = field(default=None, init=False, repr=False, compare=False)
 
     def __getstate__(self) -> dict:
-        """Pickled without the grounded clauses (Rust objects, rebuilt on demand)."""
-        state = dict(self.__dict__)
+        """Pickled without the grounded clauses (Rust objects) and without the memos that other
+        code keeps on the content (some hold Rust objects too): all are rebuilt on demand."""
+        keep = {f.name for f in fields(self)} | {"_rows", "_derived_case_cache"}
+        state = {k: v for k, v in self.__dict__.items() if k in keep}
         state["_projection_laws"] = None
         state["_combine_cache"] = {}
         state["_front"] = {}
@@ -3871,8 +3873,8 @@ def _row_memo(c: Content) -> dict:
 def _established(c: Content, subject: str, memo: dict) -> tuple[dict[str, str], tuple]:
     """:func:`established_conditions` of ``subject`` (not to be changed), and its items sorted."""
     hit = memo.get(subject)
-    if hit is None:
-        est = established_conditions(c, subject, _memo=memo)
+    if not isinstance(hit, tuple):  # (:func:`established_conditions` keeps the bare dict there)
+        est = established_conditions(c, subject, _memo=memo) if hit is None else hit
         hit = memo[subject] = (est, tuple(sorted(est.items())))
     return hit
 
@@ -4082,20 +4084,45 @@ def _unit_propagate_int(
     known_rank = [-2] * n_keys
     known_st: list[str] = [""] * n_keys
     rank_get = STATUS_RANK.get
+    n_clauses = len(clauses)
     unknown = list(clause_lens)
-    satisfied = [False] * len(clauses)
+    satisfied = [False] * n_clauses
     blk_unk = list(blk_pref_len)
     blk_sat = [False] * len(blk_pref_len)
     cand_pending: list[int] = list(unit_init)
     cand_append = cand_pending.append
     k2i_get = key_to_id.get
     no_clause = _NO_CLAUSE
+    has_deferred = any(_cl_def)
 
-    def _assign_init(ki: int, dv: bool) -> None:
+    def _assign_init(
+        ki: int,
+        dv: bool,
+        satisfied=satisfied,
+        unknown=unknown,
+        blk_sat=blk_sat,
+        blk_unk=blk_unk,
+        clause_lens=clause_lens,
+        known_val=known_val,
+        occ_pos_nd=occ_pos_nd,
+        occ_neg_nd=occ_neg_nd,
+        occ_pos_df=occ_pos_df,
+        occ_neg_df=occ_neg_df,
+        blk_pos_nd=blk_pos_nd,
+        blk_neg_nd=blk_neg_nd,
+        blk_pos_df=blk_pos_df,
+        blk_neg_df=blk_neg_df,
+        tail_pos_nd=tail_pos_nd,
+        tail_neg_nd=tail_neg_nd,
+        tail_pos_df=tail_pos_df,
+        tail_neg_df=tail_neg_df,
+        blk_tails=blk_tails,
+        cand_append=cand_append,
+        no_clause=no_clause,
+        has_deferred=has_deferred,
+    ) -> None:
         if dv:
             for j in occ_pos_nd[ki]:
-                satisfied[j] = True
-            for j in occ_pos_df[ki]:
                 satisfied[j] = True
             for j in occ_neg_nd[ki]:
                 if not satisfied[j]:
@@ -4103,29 +4130,9 @@ def _unit_propagate_int(
                     unknown[j] = u
                     if u <= 1:
                         cand_append(j)
-            for j in occ_neg_df[ki]:
-                if not satisfied[j]:
-                    u = unknown[j] - 1
-                    unknown[j] = u
-                    if u <= 1:
-                        cand_append(j)
             for b in blk_pos_nd[ki]:
                 blk_sat[b] = True
-            for b in blk_pos_df[ki]:
-                blk_sat[b] = True
             for b in blk_neg_nd[ki]:
-                if not blk_sat[b]:
-                    u = blk_unk[b] - 1
-                    blk_unk[b] = u
-                    if u == 1:
-                        for j, tk, tv in blk_tails[b]:
-                            if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] == (0 if tv else 1):
-                                cand_append(j)
-                    elif u == 0:
-                        for j, tk, tv in blk_tails[b]:
-                            if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] != (1 if tv else 0):
-                                cand_append(j)
-            for b in blk_neg_df[ki]:
                 if not blk_sat[b]:
                     u = blk_unk[b] - 1
                     blk_unk[b] = u
@@ -4140,13 +4147,34 @@ def _unit_propagate_int(
             for b, j in tail_neg_nd[ki]:
                 if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
                     cand_append(j)
-            for b, j in tail_neg_df[ki]:
-                if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
-                    cand_append(j)
+            if has_deferred:
+                for j in occ_pos_df[ki]:
+                    satisfied[j] = True
+                for j in occ_neg_df[ki]:
+                    if not satisfied[j]:
+                        u = unknown[j] - 1
+                        unknown[j] = u
+                        if u <= 1:
+                            cand_append(j)
+                for b in blk_pos_df[ki]:
+                    blk_sat[b] = True
+                for b in blk_neg_df[ki]:
+                    if not blk_sat[b]:
+                        u = blk_unk[b] - 1
+                        blk_unk[b] = u
+                        if u == 1:
+                            for j, tk, tv in blk_tails[b]:
+                                if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] == (0 if tv else 1):
+                                    cand_append(j)
+                        elif u == 0:
+                            for j, tk, tv in blk_tails[b]:
+                                if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] != (1 if tv else 0):
+                                    cand_append(j)
+                for b, j in tail_neg_df[ki]:
+                    if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
+                        cand_append(j)
         else:
             for j in occ_neg_nd[ki]:
-                satisfied[j] = True
-            for j in occ_neg_df[ki]:
                 satisfied[j] = True
             for j in occ_pos_nd[ki]:
                 if not satisfied[j]:
@@ -4154,29 +4182,9 @@ def _unit_propagate_int(
                     unknown[j] = u
                     if u <= 1:
                         cand_append(j)
-            for j in occ_pos_df[ki]:
-                if not satisfied[j]:
-                    u = unknown[j] - 1
-                    unknown[j] = u
-                    if u <= 1:
-                        cand_append(j)
             for b in blk_neg_nd[ki]:
                 blk_sat[b] = True
-            for b in blk_neg_df[ki]:
-                blk_sat[b] = True
             for b in blk_pos_nd[ki]:
-                if not blk_sat[b]:
-                    u = blk_unk[b] - 1
-                    blk_unk[b] = u
-                    if u == 1:
-                        for j, tk, tv in blk_tails[b]:
-                            if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] == (0 if tv else 1):
-                                cand_append(j)
-                    elif u == 0:
-                        for j, tk, tv in blk_tails[b]:
-                            if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] != (1 if tv else 0):
-                                cand_append(j)
-            for b in blk_pos_df[ki]:
                 if not blk_sat[b]:
                     u = blk_unk[b] - 1
                     blk_unk[b] = u
@@ -4191,11 +4199,35 @@ def _unit_propagate_int(
             for b, j in tail_pos_nd[ki]:
                 if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
                     cand_append(j)
-            for b, j in tail_pos_df[ki]:
-                if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
-                    cand_append(j)
+            if has_deferred:
+                for j in occ_neg_df[ki]:
+                    satisfied[j] = True
+                for j in occ_pos_df[ki]:
+                    if not satisfied[j]:
+                        u = unknown[j] - 1
+                        unknown[j] = u
+                        if u <= 1:
+                            cand_append(j)
+                for b in blk_neg_df[ki]:
+                    blk_sat[b] = True
+                for b in blk_pos_df[ki]:
+                    if not blk_sat[b]:
+                        u = blk_unk[b] - 1
+                        blk_unk[b] = u
+                        if u == 1:
+                            for j, tk, tv in blk_tails[b]:
+                                if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] == (0 if tv else 1):
+                                    cand_append(j)
+                        elif u == 0:
+                            for j, tk, tv in blk_tails[b]:
+                                if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] != (1 if tv else 0):
+                                    cand_append(j)
+                for b, j in tail_pos_df[ki]:
+                    if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
+                        cand_append(j)
 
     init_keys: list[tuple[int, bool]] = []
+    init_append = init_keys.append
     for k, d in facts.items():
         ki = k2i_get(k)
         if ki is None:
@@ -4204,12 +4236,14 @@ def _unit_propagate_int(
         known_val[ki] = 1 if dv else 0
         known_rank[ki] = rank_get(d.status, -1)
         known_st[ki] = d.status
-        init_keys.append((ki, dv))
+        init_append((ki, dv))
     for ki, dv in init_keys:
         _assign_init(ki, dv)
     pending = sorted({j for j in cand_pending if not satisfied[j] and clause_lens[j] != no_clause})
     queued = set(pending)
+    queued_add = queued.add
     later: set[int] = set()
+    later_add = later.add
     problems: list[str] = []
     derived_order: list[tuple[int, bool, str, int]] = []
     derived_append = derived_order.append
@@ -4220,101 +4254,135 @@ def _unit_propagate_int(
             j = heappop(pending)
             if satisfied[j]:
                 continue
-            open_ki = -1
-            open_v = False
-            n_open = 0
             il = int_lits[j]
-            for ki, lv in il:
-                kv = known_val[ki]
-                if kv < 0:
-                    n_open += 1
-                    open_ki = ki
-                    open_v = lv
-                elif kv == lv:
+            if len(il) == 2:
+                k0, v0 = il[0]
+                k1, v1 = il[1]
+                kv0 = known_val[k0]
+                kv1 = known_val[k1]
+                if kv0 == v0 or kv1 == v1:
                     satisfied[j] = True
-                    break
+                    continue
+                if kv0 < 0:
+                    if kv1 < 0:
+                        continue
+                    open_ki = k0
+                    open_v = v0
+                    n_open = 1
+                    pk = k1
+                elif kv1 < 0:
+                    open_ki = k1
+                    open_v = v1
+                    n_open = 1
+                    pk = k0
+                else:
+                    n_open = 0
+                    pk = -1
             else:
-                if n_open == 0:
-                    tid, _, lits = clauses[j]
-                    premises = (
-                        tuple((subj_of[s], p, not v) for s, p, v in lits)
-                        if subj_of is not None else tuple((s, p, not v) for s, p, v in lits)
-                    )
-                    msg = f"{tid} is violated by " + ", ".join(f"{s}:{literal_str((p, v))}" for s, p, v in premises)
-                    if msg not in problems:
-                        problems.append(msg)
-                elif n_open == 1:
-                    satisfied[j] = True
-                    st = clauses[j][1]
-                    st_r = cl_rank[j]
-                    if len(il) == 2:
-                        k0, v0 = il[0]
-                        pk = il[1][0] if (k0 == open_ki and v0 == open_v) else k0
-                        pr = known_rank[pk]
+                open_ki = -1
+                open_v = False
+                n_open = 0
+                pk = -1
+                for ki, lv in il:
+                    kv = known_val[ki]
+                    if kv < 0:
+                        n_open += 1
+                        open_ki = ki
+                        open_v = lv
+                    elif kv == lv:
+                        satisfied[j] = True
+                        break
+                else:
+                    pass
+                if satisfied[j]:
+                    continue
+            if n_open == 0:
+                tid, _, lits = clauses[j]
+                premises = (
+                    tuple((subj_of[s], p, not v) for s, p, v in lits)
+                    if subj_of is not None else tuple((s, p, not v) for s, p, v in lits)
+                )
+                msg = f"{tid} is violated by " + ", ".join(f"{s}:{literal_str((p, v))}" for s, p, v in premises)
+                if msg not in problems:
+                    problems.append(msg)
+            elif n_open == 1:
+                satisfied[j] = True
+                st = clauses[j][1]
+                st_r = cl_rank[j]
+                if pk >= 0:
+                    pr = known_rank[pk]
+                    if pr < st_r:
+                        st = known_st[pk]
+                        st_r = pr
+                else:
+                    for ki, lv in il:
+                        if ki == open_ki and lv == open_v:
+                            continue
+                        pr = known_rank[ki]
                         if pr < st_r:
-                            st = known_st[pk]
+                            st = known_st[ki]
                             st_r = pr
-                    else:
-                        for ki, lv in il:
-                            if ki == open_ki and lv == open_v:
-                                continue
-                            pr = known_rank[ki]
-                            if pr < st_r:
-                                st = known_st[ki]
-                                st_r = pr
-                    known_val[open_ki] = 1 if open_v else 0
-                    known_rank[open_ki] = st_r
-                    known_st[open_ki] = st
-                    derived_append((open_ki, open_v, st, j))
-                    if open_v:
-                        for q in occ_pos_nd[open_ki]:
-                            satisfied[q] = True
+                known_val[open_ki] = 1 if open_v else 0
+                known_rank[open_ki] = st_r
+                known_st[open_ki] = st
+                derived_append((open_ki, open_v, st, j))
+                if open_v:
+                    for q in occ_pos_nd[open_ki]:
+                        satisfied[q] = True
+                    for q in occ_neg_nd[open_ki]:
+                        if not satisfied[q]:
+                            u = unknown[q] - 1
+                            unknown[q] = u
+                            if u <= 1:
+                                if q <= j:
+                                    later_add(q)
+                                elif q not in queued:
+                                    queued_add(q)
+                                    heappush(pending, q)
+                    for b in blk_pos_nd[open_ki]:
+                        blk_sat[b] = True
+                    for b in blk_neg_nd[open_ki]:
+                        if not blk_sat[b]:
+                            u = blk_unk[b] - 1
+                            blk_unk[b] = u
+                            if u == 1:
+                                for q, tk, tv in blk_tails[b]:
+                                    if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
+                                        if q <= j:
+                                            later_add(q)
+                                        elif q not in queued:
+                                            queued_add(q)
+                                            heappush(pending, q)
+                            elif u == 0:
+                                for q, tk, tv in blk_tails[b]:
+                                    if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
+                                        if q <= j:
+                                            later_add(q)
+                                        elif q not in queued:
+                                            queued_add(q)
+                                            heappush(pending, q)
+                    for b, q in tail_neg_nd[open_ki]:
+                        if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
+                            if q <= j:
+                                later_add(q)
+                            elif q not in queued:
+                                queued_add(q)
+                                heappush(pending, q)
+                    if has_deferred:
                         for q in occ_pos_df[open_ki]:
                             satisfied[q] = True
-                        for q in occ_neg_nd[open_ki]:
-                            if not satisfied[q]:
-                                u = unknown[q] - 1
-                                unknown[q] = u
-                                if u <= 1:
-                                    if q <= j:
-                                        later.add(q)
-                                    elif q not in queued:
-                                        queued.add(q)
-                                        heappush(pending, q)
                         for q in occ_neg_df[open_ki]:
                             if not satisfied[q]:
                                 u = unknown[q] - 1
                                 unknown[q] = u
                                 if u <= 1:
                                     if q <= j:
-                                        later.add(q)
+                                        later_add(q)
                                     elif q not in queued:
-                                        queued.add(q)
+                                        queued_add(q)
                                         heappush(pending, q)
-                        for b in blk_pos_nd[open_ki]:
-                            blk_sat[b] = True
                         for b in blk_pos_df[open_ki]:
                             blk_sat[b] = True
-                        for b in blk_neg_nd[open_ki]:
-                            if not blk_sat[b]:
-                                u = blk_unk[b] - 1
-                                blk_unk[b] = u
-                                if u == 1:
-                                    for q, tk, tv in blk_tails[b]:
-                                        if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
-                                            if q <= j:
-                                                later.add(q)
-                                            elif q not in queued:
-                                                queued.add(q)
-                                                heappush(pending, q)
-                                elif u == 0:
-                                    for q, tk, tv in blk_tails[b]:
-                                        if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
-                                            if q <= j:
-                                                later.add(q)
-                                            elif q not in queued:
-                                                queued.add(q)
-                                                heappush(pending, q)
                         for b in blk_neg_df[open_ki]:
                             if not blk_sat[b]:
                                 u = blk_unk[b] - 1
@@ -4323,81 +4391,82 @@ def _unit_propagate_int(
                                     for q, tk, tv in blk_tails[b]:
                                         if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
                                             if q <= j:
-                                                later.add(q)
+                                                later_add(q)
                                             elif q not in queued:
-                                                queued.add(q)
+                                                queued_add(q)
                                                 heappush(pending, q)
                                 elif u == 0:
                                     for q, tk, tv in blk_tails[b]:
                                         if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
                                             if q <= j:
-                                                later.add(q)
+                                                later_add(q)
                                             elif q not in queued:
-                                                queued.add(q)
+                                                queued_add(q)
                                                 heappush(pending, q)
-                        for b, q in tail_neg_nd[open_ki]:
-                            if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
-                                if q <= j:
-                                    later.add(q)
-                                elif q not in queued:
-                                    queued.add(q)
-                                    heappush(pending, q)
                         for b, q in tail_neg_df[open_ki]:
                             if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
                                 if q <= j:
-                                    later.add(q)
+                                    later_add(q)
                                 elif q not in queued:
-                                    queued.add(q)
+                                    queued_add(q)
                                     heappush(pending, q)
-                    else:
-                        for q in occ_neg_nd[open_ki]:
-                            satisfied[q] = True
+                else:
+                    for q in occ_neg_nd[open_ki]:
+                        satisfied[q] = True
+                    for q in occ_pos_nd[open_ki]:
+                        if not satisfied[q]:
+                            u = unknown[q] - 1
+                            unknown[q] = u
+                            if u <= 1:
+                                if q <= j:
+                                    later_add(q)
+                                elif q not in queued:
+                                    queued_add(q)
+                                    heappush(pending, q)
+                    for b in blk_neg_nd[open_ki]:
+                        blk_sat[b] = True
+                    for b in blk_pos_nd[open_ki]:
+                        if not blk_sat[b]:
+                            u = blk_unk[b] - 1
+                            blk_unk[b] = u
+                            if u == 1:
+                                for q, tk, tv in blk_tails[b]:
+                                    if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
+                                        if q <= j:
+                                            later_add(q)
+                                        elif q not in queued:
+                                            queued_add(q)
+                                            heappush(pending, q)
+                            elif u == 0:
+                                for q, tk, tv in blk_tails[b]:
+                                    if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
+                                        if q <= j:
+                                            later_add(q)
+                                        elif q not in queued:
+                                            queued_add(q)
+                                            heappush(pending, q)
+                    for b, q in tail_pos_nd[open_ki]:
+                        if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
+                            if q <= j:
+                                later_add(q)
+                            elif q not in queued:
+                                queued_add(q)
+                                heappush(pending, q)
+                    if has_deferred:
                         for q in occ_neg_df[open_ki]:
                             satisfied[q] = True
-                        for q in occ_pos_nd[open_ki]:
-                            if not satisfied[q]:
-                                u = unknown[q] - 1
-                                unknown[q] = u
-                                if u <= 1:
-                                    if q <= j:
-                                        later.add(q)
-                                    elif q not in queued:
-                                        queued.add(q)
-                                        heappush(pending, q)
                         for q in occ_pos_df[open_ki]:
                             if not satisfied[q]:
                                 u = unknown[q] - 1
                                 unknown[q] = u
                                 if u <= 1:
                                     if q <= j:
-                                        later.add(q)
+                                        later_add(q)
                                     elif q not in queued:
-                                        queued.add(q)
+                                        queued_add(q)
                                         heappush(pending, q)
-                        for b in blk_neg_nd[open_ki]:
-                            blk_sat[b] = True
                         for b in blk_neg_df[open_ki]:
                             blk_sat[b] = True
-                        for b in blk_pos_nd[open_ki]:
-                            if not blk_sat[b]:
-                                u = blk_unk[b] - 1
-                                blk_unk[b] = u
-                                if u == 1:
-                                    for q, tk, tv in blk_tails[b]:
-                                        if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
-                                            if q <= j:
-                                                later.add(q)
-                                            elif q not in queued:
-                                                queued.add(q)
-                                                heappush(pending, q)
-                                elif u == 0:
-                                    for q, tk, tv in blk_tails[b]:
-                                        if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
-                                            if q <= j:
-                                                later.add(q)
-                                            elif q not in queued:
-                                                queued.add(q)
-                                                heappush(pending, q)
                         for b in blk_pos_df[open_ki]:
                             if not blk_sat[b]:
                                 u = blk_unk[b] - 1
@@ -4406,36 +4475,30 @@ def _unit_propagate_int(
                                     for q, tk, tv in blk_tails[b]:
                                         if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
                                             if q <= j:
-                                                later.add(q)
+                                                later_add(q)
                                             elif q not in queued:
-                                                queued.add(q)
+                                                queued_add(q)
                                                 heappush(pending, q)
                                 elif u == 0:
                                     for q, tk, tv in blk_tails[b]:
                                         if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
                                             if q <= j:
-                                                later.add(q)
+                                                later_add(q)
                                             elif q not in queued:
-                                                queued.add(q)
+                                                queued_add(q)
                                                 heappush(pending, q)
-                        for b, q in tail_pos_nd[open_ki]:
-                            if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
-                                if q <= j:
-                                    later.add(q)
-                                elif q not in queued:
-                                    queued.add(q)
-                                    heappush(pending, q)
                         for b, q in tail_pos_df[open_ki]:
                             if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
                                 if q <= j:
-                                    later.add(q)
+                                    later_add(q)
                                 elif q not in queued:
-                                    queued.add(q)
+                                    queued_add(q)
                                     heappush(pending, q)
         if not later:
             break
         pending = sorted(q for q in later if not satisfied[q] and clause_lens[q] != no_clause)
         queued = set(pending)
+        queued_add = queued.add
         later.clear()
     return derived_order, known_val, problems
 
@@ -4500,7 +4563,32 @@ def _preferred_derivations_int(
             init_blk_ready: list[tuple[int, int, int, bool]] = []
             init_blk_append = init_blk_ready.append
 
-            def _prop_key(ki: int, ready_list: list[int], blk_ready_list: list[tuple[int, int, int, bool]]) -> None:
+            def _prop_key(
+                ki: int,
+                ready_list: list[int],
+                blk_ready_list: list[tuple[int, int, int, bool]],
+                known_rank=known_rank,
+                known_val=known_val,
+                threshold=threshold,
+                phase=phase,
+                blocked=blocked,
+                unknown=unknown,
+                blk_blk=blk_blk,
+                blk_unk=blk_unk,
+                blk_tails=blk_tails,
+                occ_pos_nd=occ_pos_nd,
+                occ_neg_nd=occ_neg_nd,
+                occ_pos_df=occ_pos_df,
+                occ_neg_df=occ_neg_df,
+                blk_pos_nd=blk_pos_nd,
+                blk_neg_nd=blk_neg_nd,
+                blk_pos_df=blk_pos_df,
+                blk_neg_df=blk_neg_df,
+                tail_pos_nd=tail_pos_nd,
+                tail_neg_nd=tail_neg_nd,
+                tail_pos_df=tail_pos_df,
+                tail_neg_df=tail_neg_df,
+            ) -> None:
                 r_app = ready_list.append
                 br_app = blk_ready_list.append
                 if known_rank[ki] < threshold:
@@ -4628,10 +4716,40 @@ def _preferred_derivations_int(
 
             for ki in known_ids:
                 _prop_key(ki, init_ready, init_blk_ready)
-            best: dict[int, tuple[tuple, int, Derivation, int]] = {}
+            # best[k] = (dp, is_def, n_sec, n_prem, pos_tup, tid, j, target_v, pk_or_neg1, premises_or_None)
+            best: dict[int, list] = {}
+            best_get = best.get
             first: dict[int, int] = {}
+            first_get = first.get
 
-            def consider(j: int) -> None:
+            def _make_premises(j: int, k: int, target_v: bool, pk: int) -> tuple:
+                if pk >= 0:
+                    il = int_lits[j]
+                    pv = not (il[1][1] if il[1][0] == pk else il[0][1])
+                    ps, pp = id_to_key[pk]
+                    return ((subj_of[ps], pp, pv),) if subj_of is not None else ((ps, pp, pv),)
+                lits = clauses[j][2]
+                target_s, target_p = id_to_key[k]
+                if subj_of is not None:
+                    return tuple((subj_of[a], b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v))
+                return tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v))
+
+            def consider(
+                j: int,
+                int_lits=int_lits,
+                known_val=known_val,
+                target_val=target_val,
+                depth=depth,
+                cl_def=cl_def,
+                is_sec_i=is_sec_i,
+                pos_i=pos_i,
+                cl_tid=cl_tid,
+                best=best,
+                best_get=best_get,
+                first=first,
+                first_get=first_get,
+                _make_premises=_make_premises,
+            ) -> None:
                 il = int_lits[j]
                 n_lits = len(il)
                 if n_lits == 2:
@@ -4641,54 +4759,109 @@ def _preferred_derivations_int(
                         k = k0
                         target_v = v0
                         pk = k1
-                        pv = not v1
                     else:
                         k = k1
                         target_v = v1
                         pk = k0
-                        pv = not v0
                     if target_val[k] != target_v:
                         return
-                    if k not in first or j < first[k]:
+                    fk = first_get(k)
+                    if fk is None or j < fk:
                         first[k] = j
                     dp = 1 + depth[pk]
-                    old = best.get(k)
+                    old = best_get(k)
                     is_def = cl_def[j]
                     n_sec = is_sec_i[pk]
                     pos_p = pos_i[pk]
                     tid = cl_tid[j]
-                    if old is not None:
-                        old_key = old[0]
-                        if dp > old_key[0]:
+                    if old is None:
+                        best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                        return
+                    if dp > old[0]:
+                        return
+                    if dp == old[0]:
+                        if is_def > old[1]:
                             return
-                        if dp == old_key[0]:
-                            if is_def > old_key[1]:
+                        if is_def == old[1]:
+                            if n_sec > old[2]:
                                 return
-                            if is_def == old_key[1]:
-                                if n_sec > old_key[2]:
+                            if n_sec == old[2]:
+                                if 1 > old[3]:
                                     return
-                                if n_sec == old_key[2]:
-                                    if 1 > old_key[3]:
+                                if 1 == old[3]:
+                                    old_pos0 = old[4][0]
+                                    if pos_p > old_pos0:
                                         return
-                                    if 1 == old_key[3]:
-                                        old_pos0 = old_key[4][0]
-                                        if pos_p > old_pos0:
+                                    if pos_p == old_pos0:
+                                        if tid > old[5]:
                                             return
-                                        if pos_p == old_pos0 and tid > old_key[5]:
+                                        if tid == old[5]:
+                                            old_prem = old[9]
+                                            if old_prem is None:
+                                                old_prem = _make_premises(old[6], k, old[7], old[8])
+                                                old[9] = old_prem
+                                            new_prem = _make_premises(j, k, target_v, pk)
+                                            if new_prem > old_prem or (new_prem == old_prem and j >= old[6]):
+                                                return
+                                            best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, new_prem]
                                             return
-                    ps, pp = id_to_key[pk]
-                    premises = ((subj_of[ps], pp, pv),) if subj_of is not None else ((ps, pp, pv),)
-                    key = (dp, is_def, n_sec, 1, (pos_p,), tid, premises)
-                    if old is None or key < old[0] or (key == old[0] and j < old[1]):
-                        cr = cl_rank[j]
-                        pr = known_rank[pk]
-                        if cr <= pr:
-                            st = clauses[j][1]
-                            st_r = cr
-                        else:
-                            st = known_st[pk]
-                            st_r = pr
-                        best[k] = (key, j, Derivation(target_v, st, tid, premises), st_r)
+                    best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                    return
+                if n_lits == 3:
+                    k0, v0 = il[0]
+                    k1, v1 = il[1]
+                    k2, v2 = il[2]
+                    if known_val[k0] < 0:
+                        k, target_v, ka, kb = k0, v0, k1, k2
+                    elif known_val[k1] < 0:
+                        k, target_v, ka, kb = k1, v1, k0, k2
+                    elif known_val[k2] < 0:
+                        k, target_v, ka, kb = k2, v2, k0, k1
+                    else:
+                        return
+                    if target_val[k] != target_v:
+                        return
+                    fk = first_get(k)
+                    if fk is None or j < fk:
+                        first[k] = j
+                    da = depth[ka]
+                    db = depth[kb]
+                    dp = 1 + (da if da >= db else db)
+                    old = best_get(k)
+                    is_def = cl_def[j]
+                    n_sec = is_sec_i[ka] + is_sec_i[kb]
+                    if old is not None:
+                        if dp > old[0]:
+                            return
+                        if dp == old[0]:
+                            if is_def > old[1]:
+                                return
+                            if is_def == old[1]:
+                                if n_sec > old[2]:
+                                    return
+                                if n_sec == old[2] and 2 > old[3]:
+                                    return
+                    pa = pos_i[ka]
+                    pb = pos_i[kb]
+                    pos_tup = (pa, pb) if pa <= pb else (pb, pa)
+                    tid = cl_tid[j]
+                    if old is not None and dp == old[0] and is_def == old[1] and n_sec == old[2] and 2 == old[3]:
+                        if pos_tup > old[4]:
+                            return
+                        if pos_tup == old[4]:
+                            if tid > old[5]:
+                                return
+                            if tid == old[5]:
+                                old_prem = old[9]
+                                if old_prem is None:
+                                    old_prem = _make_premises(old[6], k, old[7], old[8])
+                                    old[9] = old_prem
+                                new_prem = _make_premises(j, k, target_v, -1)
+                                if new_prem > old_prem or (new_prem == old_prem and j >= old[6]):
+                                    return
+                                best[k] = [dp, is_def, n_sec, 2, pos_tup, tid, j, target_v, -1, new_prem]
+                                return
+                    best[k] = [dp, is_def, n_sec, 2, pos_tup, tid, j, target_v, -1, None]
                     return
                 k = -1
                 target_v = False
@@ -4705,60 +4878,48 @@ def _preferred_derivations_int(
                         n_sec += is_sec_i[ki]
                 if k < 0 or target_val[k] != target_v:
                     return
-                if k not in first or j < first[k]:
+                fk = first_get(k)
+                if fk is None or j < fk:
                     first[k] = j
                 dp = 1 + max_dp
-                old = best.get(k)
+                old = best_get(k)
                 is_def = cl_def[j]
                 n_prem = n_lits - 1
                 if old is not None:
-                    old_key = old[0]
-                    if dp > old_key[0]:
+                    if dp > old[0]:
                         return
-                    if dp == old_key[0]:
-                        if is_def > old_key[1]:
+                    if dp == old[0]:
+                        if is_def > old[1]:
                             return
-                        if is_def == old_key[1]:
-                            if n_sec > old_key[2]:
+                        if is_def == old[1]:
+                            if n_sec > old[2]:
                                 return
-                            if n_sec == old_key[2] and n_prem > old_key[3]:
+                            if n_sec == old[2] and n_prem > old[3]:
                                 return
-                tid, status, lits = clauses[j]
-                target_s, target_p = id_to_key[k]
-                raw_premises = tuple([(a, b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v)])
-                if n_prem == 2:
-                    pa = pos_i[k2i_get((raw_premises[0][0], raw_premises[0][1]))]
-                    pb = pos_i[k2i_get((raw_premises[1][0], raw_premises[1][1]))]
-                    pos_tup = (pa, pb) if pa <= pb else (pb, pa)
-                elif n_prem == 0:
-                    pos_tup = ()
+                if n_prem == 0:
+                    pos_tup: tuple[int, ...] = ()
                 elif n_prem == 1:
-                    pos_tup = (pos_i[k2i_get((raw_premises[0][0], raw_premises[0][1]))],)
+                    pos_tup = tuple(pos_i[ki] for ki, lv in il if ki != k or lv != target_v)
                 else:
-                    pos_tup = tuple(sorted([pos_i[k2i_get((a, b))] for a, b, _ in raw_premises]))
-                if old is not None:
-                    old_key = old[0]
-                    if dp == old_key[0] and is_def == old_key[1] and n_sec == old_key[2] and n_prem == old_key[3]:
-                        if pos_tup > old_key[4]:
+                    pos_tup = tuple(sorted(pos_i[ki] for ki, lv in il if ki != k or lv != target_v))
+                tid = cl_tid[j]
+                if old is not None and dp == old[0] and is_def == old[1] and n_sec == old[2] and n_prem == old[3]:
+                    if pos_tup > old[4]:
+                        return
+                    if pos_tup == old[4]:
+                        if tid > old[5]:
                             return
-                        if pos_tup == old_key[4] and tid > old_key[5]:
+                        if tid == old[5]:
+                            old_prem = old[9]
+                            if old_prem is None:
+                                old_prem = _make_premises(old[6], k, old[7], old[8])
+                                old[9] = old_prem
+                            new_prem = _make_premises(j, k, target_v, -1)
+                            if new_prem > old_prem or (new_prem == old_prem and j >= old[6]):
+                                return
+                            best[k] = [dp, is_def, n_sec, n_prem, pos_tup, tid, j, target_v, -1, new_prem]
                             return
-                premises = (
-                    tuple([(subj_of[a], b, w) for a, b, w in raw_premises])
-                    if subj_of is not None else raw_premises
-                )
-                key = (dp, is_def, n_sec, n_prem, pos_tup, tid, premises)
-                if old is None or key < old[0] or (key == old[0] and j < old[1]):
-                    st = status
-                    st_r = cl_rank[j]
-                    for ki, lv in il:
-                        if ki == k and lv == target_v:
-                            continue
-                        pr = known_rank[ki]
-                        if pr < st_r:
-                            st = known_st[ki]
-                            st_r = pr
-                    best[k] = (key, j, Derivation(target_v, st, tid, premises), st_r)
+                best[k] = [dp, is_def, n_sec, n_prem, pos_tup, tid, j, target_v, -1, None]
 
             for j in init_ready:
                 if not blocked[j] and unknown[j] == 1:
@@ -4773,17 +4934,40 @@ def _preferred_derivations_int(
                     return out
                 if not best:
                     break
-                least = min(key[0] for key, _, _, _ in best.values())
-                chosen = sorted((first[k], k) for k, (key, _, _, _) in best.items() if key[0] == least)
+                least = min(entry[0] for entry in best.values())
+                chosen = sorted((first[k], k) for k, entry in best.items() if entry[0] == least)
                 ready: list[int] = []
                 blk_ready: list[tuple[int, int, int, bool]] = []
                 for _, k in chosen:
-                    _, _, d, d_rank = best.pop(k)
+                    entry = best.pop(k)
                     del first[k]
+                    tid = entry[5]
+                    j = entry[6]
+                    target_v = entry[7]
+                    pk = entry[8]
+                    premises = entry[9]
+                    if premises is None:
+                        premises = _make_premises(j, k, target_v, pk)
+                    st = clauses[j][1]
+                    st_r = cl_rank[j]
+                    if pk >= 0:
+                        pr = known_rank[pk]
+                        if pr < st_r:
+                            st = known_st[pk]
+                            st_r = pr
+                    else:
+                        for ki, lv in int_lits[j]:
+                            if ki == k and lv == target_v:
+                                continue
+                            pr = known_rank[ki]
+                            if pr < st_r:
+                                st = known_st[ki]
+                                st_r = pr
+                    d = Derivation(target_v, st, tid, premises)
                     out[k] = d
-                    known_val[k] = 1 if d.value else 0
-                    known_rank[k] = d_rank
-                    known_st[k] = d.status
+                    known_val[k] = 1 if target_v else 0
+                    known_rank[k] = st_r
+                    known_st[k] = st
                     depth[k] = least
                     known_ids_append(k)
                     n_known_derived += 1

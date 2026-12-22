@@ -46,6 +46,7 @@ public import TopologyByExample.Cardinals.FaceDisc
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
 public import TopologyByExample.Cardinals.FiniteProfileBounds
+public import TopologyByExample.Cardinals.FiniteDoorProfiles
 public import TopologyByExample.Cardinals.FiniteProfileCopies
 public import TopologyByExample.Cardinals.FiniteProfileTables
 public import TopologyByExample.Cardinals.FiniteProfileWave2
@@ -751,6 +752,11 @@ public import TopologyByExample.Spaces.RigidPoset
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
+public import TopologyByExample.Spaces.CountableMetrizableWitnesses
+public import TopologyByExample.Spaces.MetricStar
+public import TopologyByExample.Spaces.MetricStarCardinals
+public import TopologyByExample.Spaces.SierpinskiLimits
+public import TopologyByExample.Spaces.DoorWitnesses
 public import TopologyByExample.Spaces.ParticularFour
 public import TopologyByExample.Spaces.CocompactOrdinal
 public import TopologyByExample.Spaces.CornerCube
@@ -1515,8 +1521,10 @@ public import TopologyByExample.Theorems.ArtinianUnit
 public import TopologyByExample.Theorems.ArtinianUnitEuler
 public import TopologyByExample.Theorems.ArtinianUnitFixed
 public import TopologyByExample.Theorems.CofiniteProfiles
+public import TopologyByExample.Theorems.CompactOpenShifts
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
+public import TopologyByExample.Theorems.CountableMetrizableOrbits
 public import TopologyByExample.Theorems.CutStabilizers
 public import TopologyByExample.Theorems.MovingCutReal
 public import TopologyByExample.Theorems.DisconnectedStabilizers
@@ -1527,6 +1535,7 @@ public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
 public import TopologyByExample.Theorems.PseudonormalClosedPoints
 public import TopologyByExample.Theorems.PaintedLeaves
+public import TopologyByExample.Theorems.DoorSymmetry
 public import TopologyByExample.Theorems.PseudoradialKC
 public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
 public import TopologyByExample.Theorems.SemiHausdorffOrbits
@@ -2472,6 +2481,7 @@ public import TopologyByExample.Spaces.TreeIncidence
 public import TopologyByExample.Spaces.TreeOverBeta
 public import TopologyByExample.Spaces.TripledUltrafilter
 public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Spaces.TwinCantor
 public import TopologyByExample.Spaces.TwinCone
 public import TopologyByExample.Spaces.TwistedDisk
 public import TopologyByExample.Spaces.TwoEndedQuadrant
@@ -2544,6 +2554,7 @@ public import TopologyByExample.Spaces.WithGenericPoint
 public import TopologyByExample.Theorems.AbelianExceptionalPoints
 public import TopologyByExample.Theorems.AlexandrovBiconnectedCoherent
 public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
+public import TopologyByExample.Theorems.AlmostDiscreteStructure
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
@@ -2943,6 +2954,7 @@ public import TopologyByExample.Spaces.LinedPoset.Properties
 public import TopologyByExample.Spaces.LinedPoset.Star
 public import TopologyByExample.Spaces.LinedPoset.Wings
 public import TopologyByExample.Spaces.DeterminedClassWitnesses
+public import TopologyByExample.Spaces.OneDenseSet
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction
 public import TopologyByExample.Spaces.UniformSpikesCompression
@@ -2989,6 +3001,7 @@ public import TopologyByExample.Theorems.CountableTorus
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.CountablyParacompactCwh
 public import TopologyByExample.Theorems.CountablyParacompactRelative
+public import TopologyByExample.Theorems.CountablyParacompactFirstCountable
 public import TopologyByExample.Theorems.CountablyParacompactSubmetrizable
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CoverMorePara
@@ -3702,7 +3715,10 @@ public import TopologyByExample.Theorems.OrbitIntervals
 public import TopologyByExample.Theorems.PeriodicComparison
 public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Spaces.PairedFanExtent
+public import TopologyByExample.Spaces.PixleyRoyLine
 public import TopologyByExample.Spaces.ReverseOrdinalComb
+public import TopologyByExample.Spaces.StratifiedCantor
+public import TopologyByExample.Spaces.TwinCube
 public import TopologyByExample.Spaces.UpperSetSumExtent
 public import TopologyByExample.Theorems.FiniteSubsetExtent
 public import TopologyByExample.Theorems.OrbitPiCardinality
@@ -4029,6 +4045,8 @@ public import TopologyByExample.Theorems.RigidGapOrbit
 public import TopologyByExample.Theorems.CountableActionsRigidProduct
 public import TopologyByExample.Theorems.CountableMetrizableActions
 public import TopologyByExample.Theorems.CountableRankOrbits
+public import TopologyByExample.Theorems.DenseStrata
+public import TopologyByExample.Theorems.DenseStrataPower
 public import TopologyByExample.Theorems.DeterminedClasses
 public import TopologyByExample.Theorems.OneDimensionalManifolds
 public import TopologyByExample.Theorems.RigidGapCentre
@@ -4224,6 +4242,7 @@ public import TopologyByExample.Theorems.StoneCechButterflyCH
 public import TopologyByExample.Theorems.StoneCechNotCDH
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
+public import TopologyByExample.Theorems.StratifiedPower
 public import TopologyByExample.Theorems.StrongRigidity
 public import TopologyByExample.Theorems.StronglyConnectedCovering
 public import TopologyByExample.Theorems.StronglyConnectedHomology
@@ -4338,6 +4357,8 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TrivialStabilizers
+public import TopologyByExample.Theorems.TwinDenseExpansion
+public import TopologyByExample.Theorems.TwinDenseStrata
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoDiscreteLayers
 public import TopologyByExample.Theorems.TwoLayerGroup
