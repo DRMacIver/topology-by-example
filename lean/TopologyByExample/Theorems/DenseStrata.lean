@@ -14,7 +14,8 @@ public import TopologyByExample.Theorems.Connectedness
 Let `r : X → P` be a map to a partially ordered set with a least element, all of whose fibres are
 dense. Refine the topology of `X` by declaring the preimage of every upper set open. The
 refinement has the same continuous maps to regular spaces. It is semiregular if `X` is and the
-order is separative, and it is never regular unless all values of `r` agree.
+order is separative, but not if the order has a greatest element and `r` is not constant. It is
+never regular unless all values of `r` agree.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -189,6 +190,27 @@ theorem semiregularSpace [SemiregularSpace X]
       (show D.forget.symm w ∈ closure _ from hWT _ hw hq) _
       (D.isOpen_basic isOpen_univ (D.rank w)) ⟨mem_univ _, le_rfl⟩
     exact ⟨_, hv.2, hpv⟩
+
+/-- If the order has a greatest element then the refinement is not semiregular: every open set
+of `X` is contained in the closure of its part in the top stratum. -/
+theorem not_semiregularSpace [Nonempty X] [OrderTop P] [Nontrivial P] :
+    ¬SemiregularSpace D.Space := by
+  intro _
+  obtain ⟨x, -, hx⟩ := (D.dense_fibre ⊤).inter_open_nonempty univ isOpen_univ univ_nonempty
+  obtain ⟨B, hBr, hxB, hBs⟩ := (SemiregularSpace.isTopologicalBasis
+    (X := D.Space)).exists_subset_of_mem_open (a := D.forget.symm x)
+      (u := {y | D.forget y ∈ univ ∧ ⊤ ≤ D.rank (D.forget y)})
+      ⟨mem_univ _, (Eq.ge hx : ⊤ ≤ D.rank x)⟩ (D.isOpen_basic isOpen_univ ⊤)
+  have hBr : interior (closure B) = B := hBr
+  obtain ⟨U, hU, hxU, hUB⟩ := D.mem_nhds_iff.1 ((hBr ▸ isOpen_interior).mem_nhds hxB)
+  have hUB' : D.forget ⁻¹' U ⊆ B := by
+    rw [← hBr]
+    refine interior_maximal (fun y hy ↦ ?_) (hU.preimage D.continuous_forget)
+    refine closure_mono ?_ (D.mem_closure_fibre hU hy (p := ⊤) le_top)
+    exact fun z hz ↦ hUB z hz.1 (le_top.trans_eq hz.2.symm)
+  obtain ⟨p, hp⟩ := exists_ne (⊤ : P)
+  obtain ⟨z, hz, hzp⟩ := (D.dense_fibre p).inter_open_nonempty U hU ⟨_, hxU⟩
+  exact hp (top_le_iff.1 ((hBs (hUB' (show D.forget.symm z ∈ _ from hz))).2.trans_eq hzp))
 
 /-- A point whose stratum is not least has an open neighbourhood containing no closed
 neighbourhood. -/
