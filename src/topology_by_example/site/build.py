@@ -3470,11 +3470,28 @@ class Site:
         sp = self.full.spaces.get(cell.space)
         if t.kind != "transfer" or t.forward_lean is None or t.rule != "iff-all" or sp is None or sp.operator != t.operator:
             return t.conditions
-        roles = {"result": cell.space, **{f"arg{i}": a for i, a in enumerate(sp.args, start=1)}}
-        step = {(s, q, not v) for s, q, v in d.premises} | {(cell.space, cell.property, cell.value == "true")}
-        for cl in t.clauses:
-            if all(r in roles for r, _, _ in cl) and {(roles[r], q, v) for r, q, v in cl} == step:
-                return t.clause_conditions(cl)
+        # Only t.clauses[0] (the forward clause) ever drops conditions in clause_conditions().
+        cl0 = t.clauses[0]
+        if len(d.premises) + 1 > len(cl0):
+            return t.conditions
+        args = sp.args
+        n_args = len(args)
+        sid = cell.space
+        cl0_set = set()
+        for r, q, v in cl0:
+            if r == "result":
+                cl0_set.add((sid, q, v))
+            elif r.startswith("arg"):
+                idx = int(r[3:]) - 1
+                if idx < 0 or idx >= n_args:
+                    return t.conditions
+                cl0_set.add((args[idx], q, v))
+            else:
+                return t.conditions
+        step = {(s, q, not v) for s, q, v in d.premises}
+        step.add((sid, cell.property, cell.value == "true"))
+        if cl0_set == step:
+            return ()
         return t.conditions
 
     def reason(self, cell: Cell) -> Markup | None:

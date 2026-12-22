@@ -29,7 +29,7 @@ from html import unescape
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable
 
-from markupsafe import Markup
+from markupsafe import Markup, escape as _markupsafe_escape
 
 from .. import _query
 from .check import PageScan, _UNESCAPE_ATTR, native_page
@@ -39,6 +39,32 @@ from .views import LeanCode, Pieces
 
 if TYPE_CHECKING:
     from .build import Site
+
+def _used_in_direct(groups: Any, sid: str, root: str) -> str:
+    """Direct equivalent of ``_macros.html`` ``used_in(groups, sid)`` without loading Jinja."""
+    if not groups:
+        return ""
+    parts: list[str] = ['<p class="how used-in">Used in: ']
+    root_esc = str(_markupsafe_escape(root))
+    last_text: Any = None
+    first = True
+    for _g, xs in groups:
+        for x in xs:
+            if not first:
+                parts.append("; ")
+            first = False
+            text = x.local if x.space == sid else x.label
+            last_text = text
+            parts.append(f'<a href="{root_esc}{_markupsafe_escape(x.href)}">{_markupsafe_escape(text)}</a>')
+    end_q = False
+    if last_text is not None:
+        if isinstance(last_text, str) and "<" not in last_text:
+            end_q = " ".join(last_text.split()).endswith("?")
+        else:
+            end_q = Markup(last_text).striptags().endswith("?")
+    parts.append("</p>" if end_q else ".</p>")
+    return "".join(parts)
+
 
 #: the templates directory
 TEMPLATES = Path(__file__).parent / "templates"
@@ -817,12 +843,7 @@ def space_pages(site: Site) -> Any:
             for r in sp.results.values():
                 r_sl = str(site_see_lean("result", r.key, root)) if lean_links_get(("result", r.key)) is not None else None
                 cits = site.citations("result", r.key)
-                if cits:
-                    if general is None:
-                        general = views.macros(site, "_macros.html", root)
-                    used_html = str(general.used_in(cits, sid))
-                else:
-                    used_html = ""
+                used_html = _used_in_direct(cits, sid, root) if cits else ""
                 results_meta.append((
                     site.result_anchor(r.id),
                     _html_s(site.result_name(r)),
@@ -1210,12 +1231,7 @@ def family_pages(site: Site) -> Any:
         for r in fam.results.values():
             r_sl = views._see_lean(site, "result", r.key, root)
             cits = site.family_page_citations("result", r.key, rid)
-            if cits:
-                if general is None:
-                    general = views.macros(site, "_macros.html", root)
-                r_used = str(general.used_in(cits, rid))
-            else:
-                r_used = ""
+            r_used = _used_in_direct(cits, rid, root) if cits else ""
             res_meta.append((
                 site.result_anchor(r.id),
                 _html_s(site.result_name(r)),
@@ -1332,12 +1348,7 @@ def family_pages(site: Site) -> Any:
             for r in sp.results.values():
                 r_sl = views._see_lean(site, "result", r.key, root)
                 cits = site.citations("result", r.key)
-                if cits:
-                    if general is None:
-                        general = views.macros(site, "_macros.html", root)
-                    r_used = str(general.used_in(cits, sid))
-                else:
-                    r_used = ""
+                r_used = _used_in_direct(cits, sid, root) if cits else ""
                 sp_res_meta.append((
                     a_prefix + site.result_anchor(r.id),
                     _html_s(site.result_name(r)),

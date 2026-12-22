@@ -160,11 +160,17 @@ def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
     p = (parser or _Page)()
     if "<!--" not in text and "<style" not in text and "<STYLE" not in text and "<SCRIPT" not in text:
         if "<script" not in text or _scripts_free_of_lt(text):
-            if "<code>" in text:
-                text = _TRIVIAL_CODE.sub("", text)
-            if '<span class="' in text:
-                text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
-            text = _TRIVIAL_TAG.sub(r"\2", text)
+            if '<pre class="lean">' in text:
+                if '<span class="l' in text:
+                    text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
+            else:
+                if "<code>" in text:
+                    text = _TRIVIAL_CODE.sub("", text)
+                if '<span class="' in text:
+                    text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+                text = _TRIVIAL_TAG.sub(r"\2", text)
+                if '<span class="val ' in text or '<span class="has">' in text or '<span class="lacks">' in text:
+                    text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
     elif '<span class="l' in text:
         text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
     p.feed(text)
@@ -188,10 +194,15 @@ class Links:
     @classmethod
     def of(cls, pairs: Iterable[tuple[str, int]]) -> Links | list[tuple[str, int]]:
         """The pairs packed, or as a list if a URL has a NUL in it."""
-        pairs = list(pairs)
-        if any("\0" in href for href, _ in pairs):
+        if not isinstance(pairs, list):
+            pairs = list(pairs)
+        n = len(pairs)
+        if not n:
+            return cls("")
+        packed = "\0".join(f"{line}\0{href}" for href, line in pairs)
+        if packed.count("\0") != n * 2 - 1:
             return pairs
-        return cls("\0".join(f"{line}\0{href}" for href, line in pairs))
+        return cls(packed)
 
     def __iter__(self) -> Iterator[tuple[str, int]]:
         if not self.packed:
@@ -284,7 +295,11 @@ class PageScan:
         problems = page.problems + landmark_problems(page)
         unrendered = getattr(page, "unrendered", None)  # (the Rust scanner looks for it itself)
         if unrendered is None:
-            unrendered = _UNRENDERED.search("".join(page.text)) is not None
+            joined = "".join(page.text)
+            unrendered = (
+                ("{{" in joined or "{%" in joined or "%}" in joined)
+                and _UNRENDERED.search(joined) is not None
+            )
         if unrendered:
             problems.append("unrendered template syntax in the text")
         links = page.links if isinstance(page.links, Links) else Links.of(page.links)
@@ -840,6 +855,42 @@ class _PageAndResources(_Page):
                     if inner in plain_start:
                         self._style = False
                         self._script = False
+                        if (inner == "li" or inner == "td") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
+                            a_gt = find(">", gt + 10)
+                            if a_gt > gt + 10:
+                                inner_a = rawdata[gt + 2 : a_gt]
+                                if "<" not in inner_a and "'" not in inner_a and "\n" not in inner_a:
+                                    q2 = inner_a.find('"', 8)
+                                    ok_a = q2 == len(inner_a) - 1 or (
+                                        q2 > 8
+                                        and inner_a.startswith(' title="', q2 + 1)
+                                        and inner_a.endswith('"')
+                                        and inner_a.find('"', q2 + 9) == len(inner_a) - 1
+                                    )
+                                    if ok_a:
+                                        href = inner_a[8:q2]
+                                        if "&" not in href:
+                                            lt2 = find("<", a_gt + 1)
+                                            if lt2 >= a_gt + 1 and rawdata.startswith("</a>", lt2):
+                                                after_a = lt2 + 4
+                                                lt3 = find("<", after_a)
+                                                close_tag = "</li>" if inner == "li" else "</td>"
+                                                if lt3 >= after_a and rawdata.startswith(close_tag, lt3):
+                                                    if href == "#main":
+                                                        self.landmarks.append(("a", None, None, None))
+                                                    links_append((href, lineno))
+                                                    if lt2 > a_gt + 1:
+                                                        chunk = rawdata[a_gt + 1 : lt2]
+                                                        text_append(unescape(chunk) if "&" in chunk else chunk)
+                                                        if "\n" in chunk:
+                                                            lineno += chunk.count("\n")
+                                                    if lt3 > after_a:
+                                                        chunk2 = rawdata[after_a:lt3]
+                                                        text_append(unescape(chunk2) if "&" in chunk2 else chunk2)
+                                                        if "\n" in chunk2:
+                                                            lineno += chunk2.count("\n")
+                                                    i = lt3 + 5
+                                                    continue
                         stack_append((inner, lineno))
                         i = gt + 1
                         continue
@@ -982,6 +1033,42 @@ class _PageAndResources(_Page):
                                     if attr in ("class=", "scope=", "data-filter=", "aria-labelledby="):
                                         self._style = False
                                         self._script = False
+                                        if (tag == "td" or tag == "li") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
+                                            a_gt = find(">", gt + 10)
+                                            if a_gt > gt + 10:
+                                                inner_a = rawdata[gt + 2 : a_gt]
+                                                if "<" not in inner_a and "'" not in inner_a and "\n" not in inner_a:
+                                                    q2 = inner_a.find('"', 8)
+                                                    ok_a = q2 == len(inner_a) - 1 or (
+                                                        q2 > 8
+                                                        and inner_a.startswith(' title="', q2 + 1)
+                                                        and inner_a.endswith('"')
+                                                        and inner_a.find('"', q2 + 9) == len(inner_a) - 1
+                                                    )
+                                                    if ok_a:
+                                                        href = inner_a[8:q2]
+                                                        if "&" not in href:
+                                                            lt2 = find("<", a_gt + 1)
+                                                            if lt2 >= a_gt + 1 and rawdata.startswith("</a>", lt2):
+                                                                after_a = lt2 + 4
+                                                                lt3 = find("<", after_a)
+                                                                close_tag = "</td>" if tag == "td" else "</li>"
+                                                                if lt3 >= after_a and rawdata.startswith(close_tag, lt3):
+                                                                    if href == "#main":
+                                                                        self.landmarks.append(("a", None, None, None))
+                                                                    links_append((href, lineno))
+                                                                    if lt2 > a_gt + 1:
+                                                                        chunk = rawdata[a_gt + 1 : lt2]
+                                                                        text_append(unescape(chunk) if "&" in chunk else chunk)
+                                                                        if "\n" in chunk:
+                                                                            lineno += chunk.count("\n")
+                                                                    if lt3 > after_a:
+                                                                        chunk2 = rawdata[after_a:lt3]
+                                                                        text_append(unescape(chunk2) if "&" in chunk2 else chunk2)
+                                                                        if "\n" in chunk2:
+                                                                            lineno += chunk2.count("\n")
+                                                                    i = lt3 + 5
+                                                                    continue
                                         stack_append((tag, lineno))
                                         i = gt + 1
                                         continue
