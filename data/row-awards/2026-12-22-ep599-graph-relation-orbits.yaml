@@ -1,0 +1,17 @@
+id: 2026-12-22-ep599-graph-relation-orbits
+date: "2026-12-22"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-22-0257-d4b18bbb5
+head_snapshot: 2026-12-22-0725-2ea99423c
+delta_bits_mature: 0.017471
+points: 52
+commit: 2ea99423c
+notes: >-
+  Evgenii Pavlov directed the bound on homeomorphism orbits by graph relations,
+  the signed Euler corrections and the private extension transfers in #1529.
+  These supplied all changes to the counting inputs between the two
+  measurements. The other work in the interval changed notes and the ledger only.
