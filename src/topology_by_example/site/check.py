@@ -41,6 +41,82 @@ _TRIVIAL_CODE = re.compile(r'<code>[^<>\r\n]*</code>')
 # Inside <pre><code>...</code></pre>, after _TRIVIAL_SPAN_CLASS strips syntax spans, every remaining
 # tag in a Lean code block is typically `<a href="...">ident</a>` or `<a class="ln" href="...">ident</a>`.
 _CODE_A_ONLY = re.compile(r'<a (?:class="[^"<>&\'\r\n]*" )?href="([^"<>&\'\r\n]+)">[^<\r\n]*</a>')
+_FAST_UL_A = re.compile(r'<a (?:class="[^"<>&\'\r\n]*" )?href="([^"<>&\'\r\n]+)"(?: title="[^"<>\r\n]*")?>[^<\r\n]*</a>')
+
+
+def _fast_ul_block(block: str, lineno: int, links: list[tuple[str, int]]) -> int | None:
+    """Fast C-regex verifier/extractor for a clean ``<ul>...</ul>`` body containing only
+    balanced ``<li>...</li>`` items and plain ``<a ...>text</a>`` links (no scripts, styles,
+    comments, ids, resources, landmarks, or template markers). Returns the updated ``lineno``
+    on success, or ``None`` to fall back to standard tag-by-tag parsing."""
+    if (
+        "<ul" in block
+        or "<!--" in block
+        or "<script" in block
+        or "<style" in block
+        or "<pre" in block
+        or "<code" in block
+        or "<nav" in block
+        or "<main" in block
+        or "id=" in block
+        or "src=" in block
+        or "srcset=" in block
+        or "style=" in block
+        or "#main" in block
+        or "{{" in block
+        or "{%" in block
+        or "%}" in block
+        or "{<" in block
+        or "%<" in block
+        or ">{" in block
+        or ">%" in block
+        or "&#" in block
+        or "&l" in block
+        or "&p" in block
+        or "&L" in block
+        or "&P" in block
+    ):
+        return None
+    if "\n" not in block:
+        s = block.strip()
+        if not s:
+            return lineno
+        if not (s.startswith("<li>") and s.endswith("</li>")):
+            return None
+        n_li = s.count("<li>")
+        if s.count("</li>") != n_li or s.count("</li><li>") != n_li - 1:
+            return None
+        hrefs = _FAST_UL_A.findall(s)
+        if s.count("<") != (n_li + len(hrefs)) * 2:
+            return None
+        links.extend((h, lineno) for h in hrefs)
+        return lineno
+    cur_line = lineno
+    found: list[tuple[str, int]] = []
+    findall = _FAST_UL_A.findall
+    for line in block.split("\n"):
+        if "<" in line:
+            s = line.strip()
+            if not (s.startswith("<li>") and s.endswith("</li>")):
+                return None
+            n_li = s.count("<li>")
+            if n_li == 1:
+                hrefs = findall(s)
+                if s.count("<") != len(hrefs) * 2 + 2:
+                    return None
+                for h in hrefs:
+                    found.append((h, cur_line))
+            elif s.count("</li>") == n_li and s.count("</li><li>") == n_li - 1:
+                hrefs = findall(s)
+                if s.count("<") != (n_li + len(hrefs)) * 2:
+                    return None
+                for h in hrefs:
+                    found.append((h, cur_line))
+            else:
+                return None
+        cur_line += 1
+    links.extend(found)
+    return cur_line - 1
 
 
 def _scripts_free_of_lt(text: str) -> bool:
@@ -861,6 +937,14 @@ class _PageAndResources(_Page):
                     if inner in plain_start:
                         self._style = False
                         self._script = False
+                        if inner == "ul" and not in_script and not in_code:
+                            end_ul = find("</ul>", gt + 1)
+                            if end_ul > gt + 1:
+                                new_line = _fast_ul_block(rawdata[gt + 1 : end_ul], lineno, self.links)
+                                if new_line is not None:
+                                    lineno = new_line
+                                    i = end_ul + 5
+                                    continue
                         if (inner == "li" or inner == "td") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
                             a_gt = find(">", gt + 10)
                             if a_gt > gt + 10:
@@ -1089,6 +1173,14 @@ class _PageAndResources(_Page):
                                     if attr in ("class=", "scope=", "data-filter=", "aria-labelledby="):
                                         self._style = False
                                         self._script = False
+                                        if tag == "ul" and not in_script and not in_code:
+                                            end_ul = find("</ul>", gt + 1)
+                                            if end_ul > gt + 1:
+                                                new_line = _fast_ul_block(rawdata[gt + 1 : end_ul], lineno, self.links)
+                                                if new_line is not None:
+                                                    lineno = new_line
+                                                    i = end_ul + 5
+                                                    continue
                                         if (tag == "td" or tag == "li") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
                                             a_gt = find(">", gt + 10)
                                             if a_gt > gt + 10:

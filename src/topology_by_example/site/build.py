@@ -183,6 +183,11 @@ class _LazyDeclMap(collections.abc.Mapping):
     def decl_hrefs(self) -> dict[str, str]:
         return self._lib.decl_hrefs([m.page for m in self._modules])
 
+    def decl_tails(self) -> frozenset[str] | None:
+        if hasattr(self._lib, "decl_tails"):
+            return self._lib.decl_tails()
+        return None
+
     def __len__(self) -> int:
         return self._lib.decl_count()
 
@@ -1148,8 +1153,9 @@ class Site:
         template environment, which :meth:`__setstate__` makes afresh."""
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_theorem_witnessed_index",
+                  "_theorem_uses_subset", "_theorem_witnessed_subset",
                   "_theorem_impossible_index", "_example_table", "_space_examples_index", "_axiom_derived_values",
-                  "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_resolvers", "_witnessed_li_cache",
+                  "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_all_tails", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
                   "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
                   "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread",
@@ -3673,11 +3679,13 @@ class Site:
         r_get = reasons.get
         cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
         ok_pairs: set[tuple[int, int]] = set()
-        # Fast-path memos for the ~96% 0/1/2-premise own-space cases: map key -> verified ridx.
+        # Fast-path memos for the ~96% 0/1/2-premise own-space and 1-premise transfer cases: map key -> verified ridx.
         ok_r0: dict[str, int] = {}
         ok_r0_get = ok_r0.get
         ok_r1: dict[tuple[str, str, bool], int] = {}
         ok_r1_get = ok_r1.get
+        ok_r1_other: dict[tuple[str, tuple[str, str, bool]], int] = {}
+        ok_r1_other_get = ok_r1_other.get
         ok_r2: dict[tuple[str, str, bool, str, bool], int] = {}
         ok_r2_get = ok_r2.get
 
@@ -3730,11 +3738,15 @@ class Site:
                 if has_nc is None:
                     has_nc = no_cond[tid] = not theorems[tid].conditions
                 if has_nc:
+                    k1o = (tid, p0)
+                    if ok_r1_other_get(k1o) == ridx:
+                        continue
                     key = (tid, None, (p0,))
                     hit = r_get(key)
                     if hit is None:
                         hit = reasons[key] = compute(cell)
                     _verify(hit, ridx, sid, pid)
+                    ok_r1_other[k1o] = ridx
                 else:
                     t = theorems[tid]
                     if t.forward_lean is None or t.rule != "iff-all":
@@ -4928,12 +4940,22 @@ class Site:
         if isinstance(decls, _LazyDeclMap):
             pa_cache = self.__dict__.setdefault("_lean_lookup_pa_cache", {})
             prefix_cache = self.__dict__.setdefault("_lean_prefix_cache", {})
+            all_tails = self.__dict__.get("_lean_all_tails")
+            if all_tails is None:
+                lib_tails = decls.decl_tails()
+                if lib_tails is not None:
+                    ml_tails = {k.rsplit(".", 1)[-1] for k in self.mathlib_decls}
+                    all_tails = self.__dict__["_lean_all_tails"] = lib_tails | ml_tails
             lookup_pa = decls.lookup_page_anchor
             mathlib_get = self.mathlib_decls.get
             mathlib_url = self.mathlib_module_url
             _miss = object()
 
             def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+                if all_tails is not None:
+                    tail = ident.rsplit(".", 1)[-1] if "." in ident else ident
+                    if tail not in all_tails:
+                        return None
                 key = (ident, namespace, opens)
                 target = pa_cache.get(key, _miss)
                 if target is _miss:
@@ -5984,8 +6006,94 @@ class Site:
                 wit_by_tid.setdefault(tid, []).append((sid, used))
         return wit_by_tid
 
+    def _warm_theorem_subset(self, tids: Iterable[str]) -> None:
+        """Precompute ``theorem_witnessed`` and ``theorem_uses`` entries for ``tids`` only,
+        in a single pass, so parity checks over a subset of theorems avoid building the full
+        ~3.7M-entry indexes across every forked worker."""
+        want = set(tids)
+        if not want:
+            return
+        if "_theorem_witnessed_index" not in self.__dict__:
+            sub_wit: dict[str, list[tuple[str, list[OccurringView]]]] = self.__dict__.setdefault(
+                "_theorem_witnessed_subset", {}
+            )
+            missing_wit = want - sub_wit.keys()
+            if missing_wit:
+                for tid in missing_wit:
+                    sub_wit[tid] = []
+                for sid, st in self.studies.items():
+                    study_wit: dict[str, list[OccurringView]] = {}
+                    for o in st.occurring:
+                        hits = missing_wit.intersection(o.used_theorems)
+                        if hits:
+                            for tid in hits:
+                                lst = study_wit.get(tid)
+                                if lst is None:
+                                    study_wit[tid] = [o]
+                                else:
+                                    lst.append(o)
+                    for tid, used in study_wit.items():
+                        sub_wit[tid].append((sid, used))
+        if "_theorem_uses_index" not in self.__dict__:
+            sub_uses: dict[str, list[Cell]] = self.__dict__.setdefault("_theorem_uses_subset", {})
+            missing_uses = want - sub_uses.keys()
+            if missing_uses:
+                for tid in missing_uses:
+                    sub_uses[tid] = []
+                n_main = len(self.property_order)
+                c_spaces = list(self.c.spaces)
+                if (
+                    n_main
+                    and len(self.cells) == len(c_spaces) * n_main
+                    and len(self.space_order) == len(c_spaces)
+                    and tuple(self.property_order) == tuple(self.c.main_properties)
+                ):
+                    space_pos = {sid: i * n_main for i, sid in enumerate(c_spaces)}
+                    cells = self.cells
+                    shown = self.shown_facts
+                    sec_rank = {p: i for i, p in enumerate(self.c.secondary_properties)}
+                    for sid in self.space_order:
+                        base = space_pos[sid]
+                        for x in cells[base : base + n_main]:
+                            d = x.derivation
+                            if d is not None:
+                                tid = d.theorem
+                                if tid in missing_uses:
+                                    sub_uses[tid].append(x)
+                        xs = shown.get(sid)
+                        if xs:
+                            if len(xs) > 1:
+                                xs = sorted(xs, key=lambda x: sec_rank[x.property])
+                            for x in xs:
+                                d = x.derivation
+                                if d is not None:
+                                    tid = d.theorem
+                                    if tid in missing_uses:
+                                        sub_uses[tid].append(x)
+                else:
+                    for x in self.cells:
+                        if x.derivation is not None and x.derivation.theorem in missing_uses:
+                            sub_uses[x.derivation.theorem].append(x)
+                    for xs in self.shown_facts.values():
+                        for x in xs:
+                            if x.derivation is not None and x.derivation.theorem in missing_uses:
+                                sub_uses[x.derivation.theorem].append(x)
+                    prop_rank = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
+                    width = len(prop_rank)
+                    space_rank = {s: i * width for i, s in enumerate(self.space_order)}
+                    for tid in missing_uses:
+                        xs = sub_uses[tid]
+                        if len(xs) > 1:
+                            ranks = [space_rank[x.space] + prop_rank[x.property] for x in xs]
+                            if sorted(ranks) != ranks:
+                                xs[:] = [xs[i] for i in sorted(range(len(xs)), key=ranks.__getitem__)]
+
     def theorem_witnessed(self, tid: str) -> list[tuple[str, list[OccurringView]]]:
         """The examples of combinations that occur whose properties a theorem works out, by study."""
+        if "_theorem_witnessed_index" not in self.__dict__:
+            sub = self.__dict__.get("_theorem_witnessed_subset")
+            if sub is not None and tid in sub:
+                return sub[tid]
         return self._theorem_witnessed_index.get(tid, [])
 
     @functools.cached_property
@@ -6080,7 +6188,14 @@ class Site:
         """Where a theorem is used: the minimal impossible combinations it rules out
         (:meth:`theorem_impossible`) and the values of spaces it gives. (The examples of
         combinations that occur whose properties it works out are :meth:`theorem_witnessed`.)"""
-        derived = self._theorem_uses_index.get(tid, [])
+        if "_theorem_uses_index" not in self.__dict__:
+            sub = self.__dict__.get("_theorem_uses_subset")
+            if sub is not None and tid in sub:
+                derived = sub[tid]
+            else:
+                derived = self._theorem_uses_index.get(tid, [])
+        else:
+            derived = self._theorem_uses_index.get(tid, [])
         # (where the values it gives are, for the places that cite it to leave out: asked of a
         # theorem that is cited only)
         derived_hrefs = ([self.href("space", x.space, f"p-{x.property}") for x in derived]

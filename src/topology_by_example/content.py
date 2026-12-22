@@ -8213,17 +8213,30 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
             else {}
         )
         keep_masks: dict[int, list[bool]] = {}
+        prop_idx_cache: dict[int, list[int | None]] = {}
         for sid, sp in listed:
             row = space_row(c, sid)
             # what the sources say, for a space that some source has
             pibase = sp.pibase_ids if pb is not None else ()
             numbers = (sp.cross_ids.get("steen-seebach") or ()) if books is not None else ()
             row_dict = row.__dict__
-            if "derivations" in row_dict:
-                row_derivs = row_dict["derivations"]
-            else:
+            cases_arg = _case_statuses(_space_cases(c, sid, row, ac))
+            only_arg = witness_only(c, sid)
+            shared_empty = not (pibase or numbers)
+            if "derivations" not in row_dict:
                 native = row_dict.get("_native")
-                if native is not None and hasattr(native[1], "fill_only"):
+                if native is not None and hasattr(native[1], "row_cells"):
+                    given, res, prop_index, _ = native
+                    p_indices = prop_idx_cache.get(id(prop_index))
+                    if p_indices is None:
+                        p_indices = [prop_index.get(p) for p in pids]
+                        prop_idx_cache[id(prop_index)] = p_indices
+                    made = res.row_cells(
+                        Cell, _CELL_FIELDS, Derivation, STATUSES, _DERIVATION_FIELDS,
+                        sid, pids, p_indices, given, sp.values, cases_arg, only_arg,
+                        sp.family is not None, False, _VALUE_NAMES, shared_empty,
+                    )
+                elif native is not None and hasattr(native[1], "fill_only"):
                     given, res, prop_index, _ = native
                     mask = keep_masks.get(id(prop_index))
                     if mask is None:
@@ -8235,11 +8248,14 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
                         keep_masks[id(prop_index)] = mask
                     row_derivs = {p: d for p, d in given.items() if p in pid_set} if given else {}
                     res.fill_only(row_derivs, mask, Derivation, STATUSES, _DERIVATION_FIELDS)
+                    made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row_derivs,
+                                            cases_arg, only_arg, sp.family is not None, False, _VALUE_NAMES, shared_empty)
                 else:
-                    row_derivs = row.derivations
-            made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row_derivs,
-                                    _case_statuses(_space_cases(c, sid, row, ac)), witness_only(c, sid),
-                                    sp.family is not None, False, _VALUE_NAMES, not (pibase or numbers))
+                    made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
+                                            cases_arg, only_arg, sp.family is not None, False, _VALUE_NAMES, shared_empty)
+            else:
+                made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row_dict["derivations"],
+                                        cases_arg, only_arg, sp.family is not None, False, _VALUE_NAMES, shared_empty)
             if pibase:
                 for s in pibase:
                     if s not in pb_spaces:
@@ -8319,7 +8335,8 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
     return cells
 
 
-def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Iterable[str] | None = None) -> list[Cell]:
+def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Iterable[str] | None = None,
+          _ac: Any = None, _idx_cache: dict[int, list[int | None]] | None = None) -> list[Cell]:
     """The facts of a space: every secondary property whose value for it is known (asserted in a
     value file of the space, or derived through the theorems), as cells (``sources`` and ``flags``
     empty), positive values first, then negative and independent ones, each group in content
@@ -8332,10 +8349,28 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Itera
     member = sp.family is not None
     if NATIVE_GRID:
         # (the derived cases are asked of the row in ZFC, which ``row`` is without axioms)
-        cases = _case_statuses(_space_cases(c, sid, row)) if not axioms else _NO_CASES
-        return _query.row_cells(Cell, _CELL_FIELDS, sid,
-                                _secondary if type(_secondary) is list else list(
-                                    c.secondary_properties if _secondary is None else _secondary),
+        cases = _case_statuses(_space_cases(c, sid, row, _ac)) if not axioms else _NO_CASES
+        sec_pids = _secondary if type(_secondary) is list else list(
+            c.secondary_properties if _secondary is None else _secondary
+        )
+        row_dict = row.__dict__
+        if "derivations" not in row_dict:
+            native = row_dict.get("_native")
+            if native is not None and hasattr(native[1], "row_cells"):
+                given, res, prop_index, _ = native
+                if _idx_cache is not None:
+                    p_indices = _idx_cache.get(id(prop_index))
+                    if p_indices is None:
+                        p_indices = [prop_index.get(p) for p in sec_pids]
+                        _idx_cache[id(prop_index)] = p_indices
+                else:
+                    p_indices = [prop_index.get(p) for p in sec_pids]
+                return res.row_cells(
+                    Cell, _CELL_FIELDS, Derivation, STATUSES, _DERIVATION_FIELDS,
+                    sid, sec_pids, p_indices, given, sp.values, cases, only,
+                    member, True, _VALUE_NAMES, True,
+                )
+        return _query.row_cells(Cell, _CELL_FIELDS, sid, sec_pids,
                                 sp.values, row.derivations, cases, only, member, True, _VALUE_NAMES, True)
     state: dict = {}  # of _row_cases, for this space (row is its row in ZFC where it is asked)
     out = []
@@ -8362,7 +8397,9 @@ def all_facts(c: Content) -> list[Cell]:
     """:func:`facts` of every space, in content order (for looking up the premises of derivations
     that pass through secondary properties, together with :func:`grid`)."""
     secondary = list(c.secondary_properties)
-    return [x for sid in c.spaces for x in facts(c, sid, _secondary=secondary)]
+    ac = _axiom_cache(c) if NATIVE_GRID else None
+    idx_cache: dict[int, list[int | None]] = {}
+    return [x for sid in c.spaces for x in facts(c, sid, _secondary=secondary, _ac=ac, _idx_cache=idx_cache)]
 
 
 def book_notion(c: Content, row: Any, p: Property, value: str) -> str:
