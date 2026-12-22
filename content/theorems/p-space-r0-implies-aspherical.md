@@ -14,4 +14,4 @@ Every [R₀](../properties/r0.md) [P-space](../properties/p-space.md) is [aspher
 
 Let $X_0$ be the [Kolmogorov quotient](../operators/kolmogorov-quotient.md) of $X$. Since $X$ is R₀, [the space $X_0$ is T₁](kolmogorov-quotient-r0.md). Like $X$, the quotient [is a P-space](kolmogorov-quotient-p-space.md).
 
-A T₁ P-space [is sequentially discrete](p-space-sequentially-discrete.md), so $X_0$ is [totally path disconnected](sequentially-discrete-implies-totally-path-disconnected.md). A totally path disconnected space [is aspherical](totally-path-disconnected-implies-aspherical.md), so $X_0$ does. Finally the conclusion [passes back from $X_0$ to $X$](kolmogorov-quotient-aspherical.md). $\blacksquare$
+A T₁ P-space [is sequentially discrete](p-space-sequentially-discrete.md), so $X_0$ is [totally path disconnected](sequentially-discrete-implies-totally-path-disconnected.md). A totally path disconnected space [is aspherical](totally-path-disconnected-implies-aspherical.md), so $X_0$ is. Finally the conclusion [passes back from $X_0$ to $X$](kolmogorov-quotient-aspherical.md). $\blacksquare$

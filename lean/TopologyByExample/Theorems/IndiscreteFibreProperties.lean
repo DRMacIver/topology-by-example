@@ -176,7 +176,7 @@ theorem realVectorTopology (hI : 𝔠 ≤ #I) (h : RealVectorTopologySpace X) :
 private abbrev Fibre (x : X) : Type u :=
   {z : X // SeparationQuotient.mk z = SeparationQuotient.mk x}
 
-private def fibreProdEquiv [Nonempty I] (p : X × I) : Fibre p ≃ Fibre p.fst × I where
+private def fibreProdEquiv (p : X × I) : Fibre p ≃ Fibre p.fst × I where
   toFun q := (⟨q.val.fst, mk_eq_mk.mpr ((mk_eq_mk.mp q.property).map continuous_fst)⟩,
     q.val.snd)
   invFun q := ⟨(q.fst.val, q.snd), mk_eq_mk.mpr ((mk_eq_mk.mp q.fst.property).prod
@@ -184,7 +184,7 @@ private def fibreProdEquiv [Nonempty I] (p : X × I) : Fibre p ≃ Fibre p.fst �
   left_inv _ := rfl
   right_inv _ := rfl
 
-private theorem mk_fibre_map [Nonempty I] (f : X × I ≃ₜ X × I) (p : X × I) :
+private theorem mk_fibre_map (f : X × I ≃ₜ X × I) (p : X × I) :
     #(Fibre p.fst) * #I = #(Fibre (f p).fst) * #I := by
   rw [← mk_times, ← mk_times]
   refine mk_congr ((fibreProdEquiv p).symm.trans (Equiv.trans ?_ (fibreProdEquiv (f p))))

@@ -411,8 +411,8 @@ theorem admitsHSpace_of_firstCountable [Nonempty X] [FirstCountableTopology X]
   exact (KolmogorovQuotient.admitsHSpace_iff (X := X)).1
     admitsHSpace_of_firstCountable_zeroDimensional
 
-/-- A nonempty zero-dimensional T₁ space whose points are `Gδ` admits an H-space structure. -/
-theorem admitsHSpace_of_gdelta_point [Nonempty X] [T1Space X] [ZeroDimensionalSpace X]
+/-- A nonempty zero-dimensional space whose points are `Gδ` admits an H-space structure. -/
+theorem admitsHSpace_of_gdelta_point [Nonempty X] [ZeroDimensionalSpace X]
     (h : ∀ x : X, IsGδ ({x} : Set X)) : AdmitsHSpaceStructure X := by
   obtain ⟨e⟩ := ‹Nonempty X›
   obtain ⟨V, hVo, hV⟩ := (h e).eq_iInter_nat

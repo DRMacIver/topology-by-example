@@ -1,7 +1,7 @@
 ---
-name: Nonempty zero-dimensional T₁ spaces with $G_\delta$ points admit H-space structures
+name: Nonempty zero-dimensional spaces with $G_\delta$ points admit H-space structures
 kind: implication
-hypotheses: [t1, zero-dimensional, gdelta-points]
+hypotheses: [zero-dimensional, gdelta-points]
 conditions: [nonempty]
 conclusion: h-space
 status: lean
@@ -9,7 +9,7 @@ lean: TopologyByExample.QuotientImplications.admitsHSpace_of_gdelta_point
 ---
 ## Statement
 
-Every nonempty [zero-dimensional](../properties/zero-dimensional.md) [T₁](../properties/t1.md) space [whose points are $G_\delta$](../properties/gdelta-points.md) admits an [H-space structure](../properties/h-space.md).
+Every nonempty [zero-dimensional](../properties/zero-dimensional.md) space [whose points are $G_\delta$](../properties/gdelta-points.md) admits an [H-space structure](../properties/h-space.md).
 
 ## Proof
 
