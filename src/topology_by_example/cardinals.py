@@ -1364,6 +1364,12 @@ _REF_RULE_TABLE = tuple(
 _POWERS_IDX = tuple((_INDEX[a], _INDEX[p], _OFFSETS[_INDEX[a]], _BITS[_INDEX[a]], _BITS[_INDEX[p]]) for a, p in POWERS)
 _SUCCESSORS_IDX = tuple((_INDEX[a], _INDEX[b], _OFFSETS[_INDEX[a]], _BITS[_INDEX[a]], _BITS[_INDEX[b]]) for a, b in SUCCESSORS)
 _SMALL_STEPS_IDX = tuple((_INDEX[a], _INDEX[b], _OFFSETS[_INDEX[a]], _BITS[_INDEX[b]]) for a, b in _SMALL_STEPS)
+_SUCC_B_MASK = 0
+for _ai, _bi, _ao, _ab, _bb in _SUCCESSORS_IDX:
+    _SUCC_B_MASK |= _bb
+_POWERS_B_MASK = 0
+for _ai, _pi, _ao, _ab, _pb in _POWERS_IDX:
+    _POWERS_B_MASK |= _ab
 
 
 def _close(g: Order, unequal: list, todo: list) -> None:
@@ -1392,6 +1398,8 @@ def _close(g: Order, unequal: list, todo: list) -> None:
     powers_idx = _POWERS_IDX
     succ_idx = _SUCCESSORS_IDX
     small_idx = _SMALL_STEPS_IDX
+    succ_b_mask = _SUCC_B_MASK
+    powers_b_mask = _POWERS_B_MASK
     while True:
         prev_len = len(path_order)
         prev_strict = g._strict_count
@@ -1403,21 +1411,48 @@ def _close(g: Order, unequal: list, todo: list) -> None:
         if strict_m[idx_aleph0] & bit_card:
             add_idx(idx_card, idx_size, paths[off_aleph0 + idx_card][1] + _TRAIL_CARD)
         for ai, pi, a_off, _a_bit, _p_bit in powers_idx:
+            ra = reach[ai]
+            if not (ra & powers_b_mask):
+                continue
+            rp = reach[pi]
             for bi, qi, _b_off, b_bit, q_bit in powers_idx:
-                if (reach[ai] & b_bit) and not (reach[pi] & q_bit):
+                if (ra & b_bit) and not (rp & q_bit):
                     add_idx(pi, qi, paths[a_off + bi][1] + _TRAIL_POWER_MONO)
+                    ra = reach[ai]
+                    rp = reach[pi]
+        m_uw = reach[idx_c] & reach[idx_uchar] & ~reach[idx_uweight]
+        m_cd = reach[idx_aleph0] & reach[idx_size] & ~reach[idx_card]
+        active_s1 = 0
+        for ai, bi, _a_off, _a_bit, _b_bit in succ_idx:
+            active_s1 |= strict_m[ai] & ~reach[bi]
         for k in range(n):
             k_bit = bits[k]
-            if (reach[idx_c] & k_bit) and (reach[idx_uchar] & k_bit) and not (reach[idx_uweight] & k_bit):
+            changed = False
+            if m_uw & k_bit:
                 add_idx(idx_uweight, k, paths[off_c + k][1] + paths[off_uchar + k][1])
-            if (reach[idx_aleph0] & k_bit) and (reach[idx_size] & k_bit) and not (reach[idx_card] & k_bit):
+                changed = True
+            if (reach[idx_aleph0] & k_bit) and (reach[idx_size] & k_bit) and not (reach[idx_card] & k_bit) if changed else (m_cd & k_bit):
                 add_idx(idx_card, k, paths[off_aleph0 + k][1] + paths[off_size + k][1] + _TRAIL_CARD)
-            k_off = offsets[k]
-            for ai, bi, a_off, a_bit, b_bit in succ_idx:
-                if not (reach[bi] & k_bit) and (strict_m[ai] & k_bit):
-                    add_idx(bi, k, paths[a_off + k][1] + _TRAIL_SUCC_LE)
-                if not (reach[k] & a_bit) and (strict_m[k] & b_bit):
-                    add_idx(k, ai, paths[k_off + bi][1] + _TRAIL_LT_SUCC)
+                changed = True
+            if changed:
+                active_s1 = 0
+                for ai, bi, _a_off, _a_bit, _b_bit in succ_idx:
+                    active_s1 |= strict_m[ai] & ~reach[bi]
+            if (active_s1 & k_bit) or (strict_m[k] & succ_b_mask):
+                k_off = offsets[k]
+                for ai, bi, a_off, a_bit, b_bit in succ_idx:
+                    if not (reach[bi] & k_bit) and (strict_m[ai] & k_bit):
+                        add_idx(bi, k, paths[a_off + k][1] + _TRAIL_SUCC_LE)
+                        changed = True
+                    if not (reach[k] & a_bit) and (strict_m[k] & b_bit):
+                        add_idx(k, ai, paths[k_off + bi][1] + _TRAIL_LT_SUCC)
+                        changed = True
+            if changed:
+                m_uw = reach[idx_c] & reach[idx_uchar] & ~reach[idx_uweight]
+                m_cd = reach[idx_aleph0] & reach[idx_size] & ~reach[idx_card]
+                active_s1 = 0
+                for ai, bi, _a_off, _a_bit, _b_bit in succ_idx:
+                    active_s1 |= strict_m[ai] & ~reach[bi]
         for ai, bi, a_off, b_bit in small_idx:
             if strict_m[ai] & bit_size:
                 add_idx(bi, idx_size, paths[a_off + idx_size][1])

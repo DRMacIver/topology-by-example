@@ -514,9 +514,13 @@ def _run_slice_check_one(
     s = content.slices[slice_id]
     sol_cat = None
     if s.sparse is not None and base_catalogue is not None:
-        from topology_by_example.sparse_studies import solution_catalogue
+        from topology_by_example.sparse_studies import _SolutionBatch, solution_catalogue
 
-        sol_cat = solution_catalogue(content, s.sparse.witnesses.values(), base_catalogue=base_catalogue)
+        sol_cat = (
+            base_catalogue
+            if isinstance(base_catalogue, _SolutionBatch)
+            else solution_catalogue(content, s.sparse.witnesses.values(), base_catalogue=base_catalogue)
+        )
     rep = check_slice(content, s, digest=digest, prefetched=prefetched, catalogue=sol_cat)
     assert rep.problems == [], "\n".join(rep.problems)
     if s.sparse is not None:
@@ -608,7 +612,16 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
 
     def _run_base_cat() -> None:
         try:
-            base_cat_box[0] = catalogue_rows(content)
+            cat = catalogue_rows(content)
+            all_sol_witnesses = [
+                w for st in sparse_selected for w in st.sparse.witnesses.values()
+                if solution_ids(w["recipe"])
+            ]
+            base_cat_box[0] = (
+                sparse_studies.solution_catalogue(content, all_sol_witnesses, base_catalogue=cat)
+                if all_sol_witnesses
+                else cat
+            )
         except BaseException as exc:
             cat_err_box[0] = exc
 

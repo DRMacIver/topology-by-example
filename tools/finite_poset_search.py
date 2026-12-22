@@ -64,7 +64,7 @@ def bits(mask: int) -> Iterator[int]:
 
 
 def upper_sets(order: Order) -> Order:
-    if _NATIVE_UPPER_SETS is not None and len(order) <= 64:
+    if _NATIVE_UPPER_SETS is not None:
         return tuple(_NATIVE_UPPER_SETS(list(order)))
     rows = [0] * len(order)
     for point, lower in enumerate(order):
@@ -89,7 +89,7 @@ def ideal_extensions(order: Order) -> Iterator[Order]:
 
 def refinement(order: Order, upper: Order) -> tuple[tuple[int, ...], ...]:
     """Group points by a deterministic isomorphism-invariant color."""
-    if _NATIVE_REFINEMENT is not None and len(order) <= 64:
+    if _NATIVE_REFINEMENT is not None:
         return tuple(tuple(g) for g in _NATIVE_REFINEMENT(list(order), list(upper)))
     colors = (0,) * len(order)
     while True:

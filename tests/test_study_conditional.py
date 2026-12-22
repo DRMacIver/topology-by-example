@@ -796,76 +796,78 @@ def _install_parallel_study_conditional_tests() -> None:
         _zfc_mod._inputs([], _BASE_TOY_RAW.root, None, _BASE_TOY_RAW.root)
         _zfc_mod._sha(Path(module.__file__))
         _gc.freeze()
-
-        base = tmp_path_factory.mktemp("study_cond_par")
-        buckets = [selected[i::n_workers] for i in range(n_workers)]
-        children = []
-        for wi, items in enumerate(buckets):
-            if not items:
-                continue
-            r_fd, w_fd = _os.pipe()
-            pid = _os.fork()
-            if pid == 0:
-                _gc.disable()
-                _os.close(r_fd)
-                out = {}
-                for idx, (nid, name, fix_params, call_params) in enumerate(items):
-                    fn, _ = bg_funcs[name]
-                    try:
-                        kwargs = dict(call_params)
-                        need_dir = any(p in ("tmp_path", "study", "lean") for p in fix_params)
-                        tdir = None
-                        if need_dir:
-                            tdir = base / f"w{wi}_{idx}_{name}"
-                            tdir.mkdir(parents=True, exist_ok=True)
-                        if "tmp_path" in fix_params:
-                            kwargs["tmp_path"] = tdir
-                        if "toy" in fix_params:
-                            kwargs["toy"] = _make_toy()
-                        if "study" in fix_params:
-                            s_path = tdir / "study.yaml"
-                            s_path.write_text(yaml.safe_dump({"id": "toy-study", "properties": PROPS}))
-                            kwargs["study"] = s_path
-                        if "lean" in fix_params:
-                            l_path = tdir / "lean"
-                            l_path.mkdir()
-                            for lname in ("lean-toolchain", "lake-manifest.json", "lakefile.toml"):
-                                (l_path / lname).write_text("toy")
-                            kwargs["lean"] = l_path
-                        if "zfc_baseline" in fix_params:
-                            kwargs["zfc_baseline"] = _zfc_mod
-                        if "monkeypatch" in fix_params:
-                            with pytest.MonkeyPatch.context() as mp:
-                                kwargs["monkeypatch"] = mp
+        try:
+            base = tmp_path_factory.mktemp("study_cond_par")
+            buckets = [selected[i::n_workers] for i in range(n_workers)]
+            children = []
+            for wi, items in enumerate(buckets):
+                if not items:
+                    continue
+                r_fd, w_fd = _os.pipe()
+                pid = _os.fork()
+                if pid == 0:
+                    _gc.disable()
+                    _os.close(r_fd)
+                    out = {}
+                    for idx, (nid, name, fix_params, call_params) in enumerate(items):
+                        fn, _ = bg_funcs[name]
+                        try:
+                            kwargs = dict(call_params)
+                            need_dir = any(p in ("tmp_path", "study", "lean") for p in fix_params)
+                            tdir = None
+                            if need_dir:
+                                tdir = base / f"w{wi}_{idx}_{name}"
+                                tdir.mkdir(parents=True, exist_ok=True)
+                            if "tmp_path" in fix_params:
+                                kwargs["tmp_path"] = tdir
+                            if "toy" in fix_params:
+                                kwargs["toy"] = _make_toy()
+                            if "study" in fix_params:
+                                s_path = tdir / "study.yaml"
+                                s_path.write_text(yaml.safe_dump({"id": "toy-study", "properties": PROPS}))
+                                kwargs["study"] = s_path
+                            if "lean" in fix_params:
+                                l_path = tdir / "lean"
+                                l_path.mkdir()
+                                for lname in ("lean-toolchain", "lake-manifest.json", "lakefile.toml"):
+                                    (l_path / lname).write_text("toy")
+                                kwargs["lean"] = l_path
+                            if "zfc_baseline" in fix_params:
+                                kwargs["zfc_baseline"] = _zfc_mod
+                            if "monkeypatch" in fix_params:
+                                with pytest.MonkeyPatch.context() as mp:
+                                    kwargs["monkeypatch"] = mp
+                                    fn(**kwargs)
+                            else:
                                 fn(**kwargs)
-                        else:
-                            fn(**kwargs)
-                        out[nid] = [True, ""]
-                    except BaseException:
-                        out[nid] = [False, _tb.format_exc()]
-                payload = _json.dumps(out).encode("utf-8")
-                view = memoryview(payload)
-                while view:
-                    n = _os.write(w_fd, view)
-                    view = view[n:]
+                            out[nid] = [True, ""]
+                        except BaseException:
+                            out[nid] = [False, _tb.format_exc()]
+                    payload = _json.dumps(out).encode("utf-8")
+                    view = memoryview(payload)
+                    while view:
+                        n = _os.write(w_fd, view)
+                        view = view[n:]
+                    _os.close(w_fd)
+                    _os._exit(0)
                 _os.close(w_fd)
-                _os._exit(0)
-            _os.close(w_fd)
-            children.append((pid, r_fd, [nid for nid, _, _, _ in items]))
-        results: dict[str, tuple[bool, str]] = {}
-        for pid, r_fd, nids in children:
-            parts = []
-            while data := _os.read(r_fd, 65536):
-                parts.append(data)
-            _os.close(r_fd)
-            _, status = _os.waitpid(pid, 0)
-            raw = b"".join(parts).decode("utf-8", errors="replace")
-            try:
-                for k, v in _json.loads(raw).items():
-                    results[k] = (v[0], v[1])
-            except Exception:
-                for k in nids:
-                    results[k] = (False, raw or f"worker exited with status {status}")
+                children.append((pid, r_fd, [nid for nid, _, _, _ in items]))
+            results: dict[str, tuple[bool, str]] = {}
+            for pid, r_fd, nids in children:
+                parts = []
+                while data := _os.read(r_fd, 65536):
+                    parts.append(data)
+                _os.close(r_fd)
+                _, status = _os.waitpid(pid, 0)
+                raw = b"".join(parts).decode("utf-8", errors="replace")
+                try:
+                    for k, v in _json.loads(raw).items():
+                        results[k] = (v[0], v[1])
+                except Exception:
+                    for k in nids:
+                        results[k] = (False, raw or f"worker exited with status {status}")
+        finally:
+            _gc.unfreeze()
         bg_results = results
         try:
             yield
