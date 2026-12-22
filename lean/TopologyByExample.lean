@@ -1195,6 +1195,12 @@ public import TopologyByExample.Forcing.SouslinFree.Preserve
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.Forcing.SouslinPair.Diamond
 public import TopologyByExample.Forcing.SouslinPair.Doubling
+public import TopologyByExample.Forcing.SuppliedRates.Base
+public import TopologyByExample.Forcing.SuppliedRates.Hereditary
+public import TopologyByExample.Forcing.SuppliedRates.Large
+public import TopologyByExample.Forcing.SuppliedRates.Splitting
+public import TopologyByExample.Forcing.SuppliedRates.Supply
+public import TopologyByExample.Forcing.SuppliedRates.TotallyProper
 public import TopologyByExample.Forcing.TowerQSet.Book
 public import TopologyByExample.Forcing.TowerQSet.Model
 public import TopologyByExample.Forcing.TowerQSet.Narrow
