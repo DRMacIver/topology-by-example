@@ -143,14 +143,14 @@ pub struct SpaceSite {
     pub spaces: Vec<SpaceRecord>,
 }
 
-struct PreVouched {
+pub(crate) struct PreVouched {
     html: String,
     vouched: Option<(usize, VouchedBlock)>, // (trimmed_end_len, block)
     has_math: bool,
 }
 
 impl PreVouched {
-    fn new(html: String) -> Self {
+    pub(crate) fn new(html: String) -> Self {
         let trimmed = html.trim_end_matches('\n');
         let vouched = if !trimmed.is_empty() {
             vouch_block(trimmed).map(|vb| (trimmed.len(), vb))
@@ -162,7 +162,7 @@ impl PreVouched {
     }
 
     #[inline]
-    fn write_into(&self, out: &mut String, regions: &mut Vec<Region>) {
+    pub(crate) fn write_into(&self, out: &mut String, regions: &mut Vec<Region>) {
         let start = out.len();
         out.push_str(&self.html);
         if self.has_math {
@@ -192,6 +192,582 @@ impl PreVouched {
     }
 }
 
+/// Additional fields for a member space section inside a family page (`_space_body.html`).
+pub struct MemberExtra {
+    pub a_prefix: String,
+    pub hypothesis_html: String,
+    pub witness_only: bool,
+    pub example_html: Option<String>,
+    pub contrast: Vec<(String, String)>,
+    pub siblings: bool,
+}
+
+/// Write `_space_body.html` for either a standalone space (`member = None`) or a family member
+/// (`member = Some(&MemberExtra)`).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn write_space_body(
+    out: &mut String,
+    regions: &mut Vec<Region>,
+    excluded: &mut Vec<(String, String)>,
+    sp: &SpaceRecord,
+    member: Option<&MemberExtra>,
+    vouched_rows: &[PreVouched],
+    vouched_legend: &PreVouched,
+    vouched_tail: &PreVouched,
+    axioms: &FxHashMap<String, String>,
+    content_url: &FxHashMap<String, Option<String>>,
+    valid_tex: &FxHashSet<String>,
+    cell_table: &cells::Table,
+    cell_root: u8,
+    example_table: Option<&examples::Table>,
+    example_root: u8,
+    tex_lint: &TexLint,
+    host: &dyn Host,
+) -> Result<(), RenderError> {
+    let root = "../";
+    let is_member = member.is_some();
+    let a = member.map_or("", |m| m.a_prefix.as_str());
+    let h2 = if is_member { "h3" } else { "h2" };
+    let h3 = if is_member { "h4" } else { "h3" };
+    let body_shift = if is_member { 1 } else { 0 };
+    let sub_shift = if is_member { 3 } else { 2 };
+
+    let write_row_table = |out: &mut String, regions: &mut Vec<Region>| -> Result<(), RenderError> {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, a);
+        out.push_str("row-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, a);
+        out.push_str("row-h\">Properties</");
+        out.push_str(h2);
+        out.push_str(">\n  ");
+        vouched_legend.write_into(out, regions);
+        out.push_str("\n  <div class=\"table-scroll\" role=\"region\" aria-labelledby=\"");
+        write_escaped(out, a);
+        out.push_str("row-cap\" tabindex=\"0\">\n  <table class=\"detail\">\n    <caption id=\"");
+        write_escaped(out, a);
+        out.push_str("row-cap\" class=\"sr-only\">");
+        out.push_str(&sp.name_html);
+        out.push_str(": every property, its value, and how it is known: proved directly");
+        if is_member {
+            out.push_str(" or for the family");
+        }
+        out.push_str(
+            ", or the reason it follows from other values</caption>\n    \
+             <thead><tr><th scope=\"col\">Property</th><th scope=\"col\">Value</th><th scope=\"col\">How</th></tr></thead>\n    <tbody>\n",
+        );
+        let before = out.len();
+        let wrote_math = crate::engine::with_active_dedup(|mut dedup| {
+            if !is_member {
+                if let Some(d) = dedup.as_deref_mut() {
+                    d.in_standalone_space = true;
+                }
+            }
+            cell_table.write_noting_dedup(
+                &CellSpec::Rows { space: sp.space_idx },
+                cell_root,
+                out,
+                regions,
+                dedup,
+            )
+        })
+        .map_err(|e| RenderError::Site(e.to_string()))?;
+        if wrote_math {
+            mark_direct_has_math();
+        } else {
+            push_skip_math(before, out.len());
+        }
+        out.push_str("    </tbody>\n  </table>\n  </div>\n</section>\n");
+        Ok(())
+    };
+
+    // Aliases
+    if !sp.aliases_html.is_empty() {
+        out.push_str("<p class=\"aliases\">Also: ");
+        for (i, x) in sp.aliases_html.iter().enumerate() {
+            if i > 0 {
+                out.push_str("; ");
+            }
+            out.push_str(x);
+        }
+        out.push_str("</p>");
+    }
+
+    // facts_dl
+    if is_member || sp.construction_html.is_some() || !sp.requirements.is_empty() {
+        out.push_str("<dl class=\"facts\">\n");
+        if let Some(m) = member {
+            out.push_str("<div><dt>Stands for every space of the family such that</dt><dd>");
+            out.push_str(&m.hypothesis_html);
+            if m.witness_only {
+                out.push_str(" (except where a value is marked as shown for this example only)");
+            }
+            out.push_str("</dd></div>\n");
+            if let Some(ref ex_html) = m.example_html {
+                out.push_str("<div><dt>Example</dt><dd>");
+                out.push_str(ex_html);
+                out.push_str("</dd></div>");
+            }
+        }
+        if let Some(ref c_html) = sp.construction_html {
+            out.push_str("<div><dt>Construction</dt><dd>");
+            out.push_str(c_html);
+            out.push_str("</dd></div>");
+        }
+        if !sp.requirements.is_empty() {
+            out.push_str("<div><dt>Assumes</dt><dd>");
+            for (i, aid) in sp.requirements.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                if let Some(a_html) = axioms.get(aid) {
+                    out.push_str(a_html);
+                } else {
+                    write_escaped(out, aid);
+                }
+            }
+            out.push_str("</dd></div>");
+        }
+        out.push_str("</dl>\n");
+    }
+
+    // see_lean
+    if let Some(ref sl) = sp.see_lean_html {
+        out.push_str("<p class=\"see-lean-line\">");
+        out.push_str(sl);
+        out.push_str("</p>");
+    }
+
+    // Member contrast + row_table before prose
+    if let Some(m) = member {
+        if !m.contrast.is_empty() {
+            out.push_str("<p class=\"member-contrast\">");
+            for (i, (other, pred)) in m.contrast.iter().enumerate() {
+                if i > 0 {
+                    out.push(' ');
+                }
+                out.push_str("Unlike ");
+                out.push_str(other);
+                out.push_str(", it ");
+                out.push_str(pred);
+                out.push('.');
+            }
+            out.push_str("</p>");
+        }
+        write_row_table(out, regions)?;
+        out.push('\n');
+    }
+
+    // Body (rendered FIRST for exact excluded-link ordering)
+    out.push_str("\n<div class=\"prose\">\n");
+    let (body_html, body_ex) = render_content_body(
+        &sp.body,
+        &sp.path,
+        &sp.body_name,
+        &sp.base_rel,
+        root,
+        body_shift,
+        content_url,
+        valid_tex,
+        tex_lint,
+        host,
+    )?;
+    for pair in body_ex {
+        if !excluded.contains(&pair) {
+            excluded.push(pair);
+        }
+    }
+    out.push_str(&body_html);
+    out.push_str("\n</div>\n\n");
+
+    // Cardinals
+    if let Some(ref card) = sp.cardinals {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, a);
+        out.push_str("cardinals\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, a);
+        out.push_str("cardinals\">Cardinal functions</");
+        out.push_str(h2);
+        out.push_str(
+            ">\n  <p>Cardinality counts the points. The other functions have a minimum value of ℵ₀.\n  \
+             <a href=\"../cardinals/index.html\">Compare spaces</a> · \
+             <a href=\"../cardinals/index.html#symbols\">Symbols</a> · \
+             <a href=\"../cardinals/index.html#finite\">Finite spaces without the minimum</a></p>\n  \
+             <div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-labelledby=\"",
+        );
+        write_escaped(out, a);
+        out.push_str(
+            "cardinals\">\n  <table class=\"detail cardinal-values\">\n    \
+             <thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Value or bounds</th>\n",
+        );
+        if card.raw {
+            out.push_str("<th scope=\"col\">Without the minimum");
+            if is_member {
+                out.push_str("<br><small>Example only</small>");
+            }
+            out.push_str("</th>");
+        }
+        out.push_str("      <th scope=\"col\">Justification</th></tr></thead>\n    <tbody>\n");
+        for &rid in &card.row_ids {
+            if let Some(row) = vouched_rows.get(rid as usize) {
+                row.write_into(out, regions);
+            }
+        }
+        out.push_str("    </tbody>\n  </table>\n  </div>\n");
+        match &card.tail {
+            Some(t) => out.push_str(t),
+            None => vouched_tail.write_into(out, regions),
+        }
+        out.push_str("</section>");
+    }
+
+    // Facts
+    if sp.has_facts {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, a);
+        out.push_str("facts-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, a);
+        out.push_str("facts-h\">Facts</");
+        out.push_str(h2);
+        out.push_str(">\n  <ul class=\"facts-list\">\n");
+        let before = out.len();
+        let wrote_math = crate::engine::with_active_dedup(|mut dedup| {
+            if !is_member {
+                if let Some(d) = dedup.as_deref_mut() {
+                    d.in_standalone_space = true;
+                }
+            }
+            cell_table.write_noting_dedup(
+                &CellSpec::Facts { space: sp.space_idx },
+                cell_root,
+                out,
+                regions,
+                dedup,
+            )
+        })
+        .map_err(|e| RenderError::Site(e.to_string()))?;
+        if wrote_math {
+            mark_direct_has_math();
+        } else {
+            push_skip_math(before, out.len());
+        }
+        out.push_str("  </ul>\n</section>\n");
+    }
+    out.push('\n');
+
+    // Characterisations
+    if !sp.chars_html.is_empty() {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, a);
+        out.push_str("characterisations-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, a);
+        out.push_str("characterisations-h\">Characterisations</");
+        out.push_str(h2);
+        out.push_str(">\n  <ul>");
+        for x in &sp.chars_html {
+            out.push_str("<li>");
+            out.push_str(x);
+            out.push_str("</li>");
+        }
+        out.push_str("</ul>\n</section>\n");
+    }
+    out.push('\n');
+
+    // Results (rendered SECOND for exact excluded-link ordering)
+    if !sp.results.is_empty() {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, a);
+        out.push_str("results-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, a);
+        out.push_str("results-h\">Results</");
+        out.push_str(h2);
+        out.push_str(">\n");
+        for r in &sp.results {
+            out.push_str("  <section class=\"result-detail\" id=\"");
+            write_escaped(out, &r.anchor);
+            out.push_str("\" aria-labelledby=\"");
+            write_escaped(out, &r.anchor);
+            out.push_str("-h\">\n    <");
+            out.push_str(h3);
+            out.push_str(" id=\"");
+            write_escaped(out, &r.anchor);
+            out.push_str("-h\">");
+            out.push_str(&r.name_html);
+            out.push(' ');
+            out.push_str(&r.status_html);
+            out.push_str("</");
+            out.push_str(h3);
+            out.push_str(">\n");
+            if !r.axioms.is_empty() {
+                out.push_str("<p class=\"how\">Assumes ");
+                for (i, aid) in r.axioms.iter().enumerate() {
+                    if i > 0 {
+                        out.push_str(" and ");
+                    }
+                    if let Some(a_html) = axioms.get(aid) {
+                        out.push_str(a_html);
+                    } else {
+                        write_escaped(out, aid);
+                    }
+                }
+                out.push_str(".</p>");
+            }
+            if let Some(ref sl) = r.see_lean_html {
+                out.push_str("<p class=\"how\">");
+                out.push_str(sl);
+                out.push_str("</p>");
+            }
+            out.push_str("    <div class=\"prose\">");
+            let (r_body, r_ex) = render_content_body(
+                &r.body,
+                &r.path,
+                &r.body_name,
+                &r.base_rel,
+                root,
+                sub_shift,
+                content_url,
+                valid_tex,
+                tex_lint,
+                host,
+            )?;
+            for pair in r_ex {
+                if !excluded.contains(&pair) {
+                    excluded.push(pair);
+                }
+            }
+            out.push_str(&r_body);
+            out.push_str("</div>\n    ");
+            out.push_str(&r.used_in_html);
+            out.push_str("\n    ");
+            out.push_str(&r.references_html);
+            out.push_str("\n  </section>\n");
+        }
+        out.push_str("</section>\n");
+    }
+    out.push('\n');
+
+    // Standalone row_table
+    if !is_member {
+        write_row_table(out, regions)?;
+        out.push('\n');
+    } else {
+        out.push('\n');
+    }
+
+    // Proofs (rendered THIRD for exact excluded-link ordering)
+    out.push_str("<section aria-labelledby=\"");
+    write_escaped(out, a);
+    out.push_str("details-h\">\n  <");
+    out.push_str(h2);
+    out.push_str(" id=\"");
+    write_escaped(out, a);
+    out.push_str("details-h\">Proofs</");
+    out.push_str(h2);
+    out.push_str(">\n");
+    {
+        let mut own_rendered: Vec<(u32, Option<String>, Option<String>)> =
+            Vec::with_capacity(sp.own.len());
+        for entry in &sp.own {
+            let how = match &entry.how {
+                SpaceHow::None => None,
+                SpaceHow::Direct { lean_href: None } => {
+                    Some("      <p class=\"how\">Proved directly for this space.</p>\n".to_string())
+                }
+                SpaceHow::Direct { lean_href: Some(href) } => {
+                    let mut s = String::with_capacity(110 + href.len());
+                    s.push_str(
+                        "      <p class=\"how\">Proved directly for this space. <a class=\"see-lean\" href=\"",
+                    );
+                    write_escaped(&mut s, href);
+                    s.push_str("\">See it in Lean</a></p>\n");
+                    Some(s)
+                }
+                SpaceHow::Custom(s) => Some(s.clone()),
+            };
+            let body = match &entry.value_body {
+                None => None,
+                Some(vb) => {
+                    let (rendered, v_ex) = render_content_body(
+                        &vb.body,
+                        &vb.path,
+                        &vb.body_name,
+                        &vb.base_rel,
+                        root,
+                        sub_shift,
+                        content_url,
+                        valid_tex,
+                        tex_lint,
+                        host,
+                    )?;
+                    for pair in v_ex {
+                        if !excluded.contains(&pair) {
+                            excluded.push(pair);
+                        }
+                    }
+                    let mut s = String::with_capacity(rendered.len() + vb.refs_html.len() + 36);
+                    s.push_str("      <div class=\"prose\">");
+                    s.push_str(&rendered);
+                    s.push_str("</div>\n      ");
+                    s.push_str(&vb.refs_html);
+                    s.push('\n');
+                    Some(s)
+                }
+            };
+            if how.is_some() || body.is_some() {
+                own_rendered.push((entry.place, how, body));
+            }
+        }
+        let before = out.len();
+        let wrote_math = crate::engine::with_active_dedup(|dedup| {
+            cell_table.write_noting_dedup(
+                &CellSpec::Proofs {
+                    space: sp.space_idx,
+                    own: own_rendered,
+                },
+                cell_root,
+                out,
+                regions,
+                dedup,
+            )
+        })
+        .map_err(|e| RenderError::Site(e.to_string()))?;
+        if wrote_math {
+            mark_direct_has_math();
+        } else {
+            push_skip_math(before, out.len());
+        }
+    }
+    out.push_str("</section>\n\n");
+
+    // Uses
+    if let Some(ref u) = sp.uses {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, a);
+        out.push_str("uses-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, a);
+        out.push_str("uses-h\">Where it is used</");
+        out.push_str(h2);
+        out.push_str(">\n");
+        if !u.slices.is_empty() {
+            out.push_str("<p>One of the basic examples in ");
+            let n = u.slices.len();
+            for (i, x) in u.slices.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(if i + 1 == n { ", and " } else { ", " });
+                }
+                out.push_str(x);
+            }
+            out.push_str(", from which the examples for the other combinations are built.</p>");
+        }
+        if !u.built.is_empty() {
+            out.push_str("<p>Spaces built from it: ");
+            for (i, x) in u.built.iter().enumerate() {
+                if i > 0 {
+                    out.push_str(", ");
+                }
+                out.push_str(x);
+            }
+            out.push_str(".</p>");
+        }
+        if let Some(et) = example_table {
+            for ex in &u.examples {
+                out.push_str("  <p>A ");
+                out.push_str(&ex.part_html);
+                let _ = write!(out, " of the example for {} of the combinations that occur in ", ex.count);
+                out.push_str(&ex.slice_html);
+                let _ = write!(
+                    out,
+                    ":</p>\n  <details class=\"uses-list\"><summary>The {} example{}</summary>\n  <ul>",
+                    ex.count,
+                    if ex.count != 1 { "s" } else { "" }
+                );
+                let before = out.len();
+                let mut runs = Vec::new();
+                let wrote_math = crate::engine::with_active_dedup(|dedup| {
+                    et.write_noting_dedup(
+                        ex.study_idx,
+                        example_root,
+                        &ExampleList::Own(ex.examples.clone()),
+                        out,
+                        &mut runs,
+                        dedup,
+                    )
+                })
+                .map_err(|e| RenderError::Site(e.to_string()))?;
+                if wrote_math {
+                    mark_direct_has_math();
+                } else {
+                    push_skip_math(before, out.len());
+                }
+                regions.extend(runs.into_iter().map(|(start, end, links)| Region {
+                    start,
+                    end,
+                    links,
+                    ids: Vec::new(),
+                    landmarks: Vec::new(),
+                    whole: true,
+                }));
+                out.push_str("</ul>\n  </details>\n");
+            }
+        }
+        out.push_str("</section>\n");
+    }
+
+    // Similar
+    if !sp.similar_html.is_empty() {
+        out.push_str("<section aria-labelledby=\"");
+        write_escaped(out, a);
+        out.push_str("similar-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, a);
+        out.push_str("similar-h\">Spaces most like this one</");
+        out.push_str(h2);
+        out.push_str(">\n  <p>The spaces whose values in the table above differ from this space’s in the fewest properties");
+        if member.is_some_and(|m| m.siblings) {
+            out.push_str(" (the other spaces of its family are compared above)");
+        }
+        out.push_str(".</p>\n  <ul class=\"similar\">");
+        for x in &sp.similar_html {
+            out.push_str("<li>");
+            out.push_str(x);
+            out.push_str(".</li>");
+        }
+        out.push_str("</ul>\n</section>\n");
+    }
+
+    // References
+    if !sp.references_html.is_empty() {
+        out.push_str("<section class=\"references\" aria-labelledby=\"");
+        write_escaped(out, a);
+        out.push_str("refs-h\">\n  <");
+        out.push_str(h2);
+        out.push_str(" id=\"");
+        write_escaped(out, a);
+        out.push_str("refs-h\">References</");
+        out.push_str(h2);
+        out.push_str(">\n  <ul class=\"refs\">");
+        for x in &sp.references_html {
+            out.push_str("<li>");
+            out.push_str(x);
+            out.push_str("</li>");
+        }
+        out.push_str("</ul>\n</section>\n");
+    }
+    Ok(())
+}
+
 impl SpaceSite {
     #[allow(clippy::too_many_arguments)]
     fn render_one(
@@ -219,408 +795,25 @@ impl SpaceSite {
         out.push_str(&sp.name_html);
         out.push_str("</h1>\n");
 
-        // Aliases
-        if !sp.aliases_html.is_empty() {
-            out.push_str("<p class=\"aliases\">Also: ");
-            for (i, x) in sp.aliases_html.iter().enumerate() {
-                if i > 0 {
-                    out.push_str("; ");
-                }
-                out.push_str(x);
-            }
-            out.push_str("</p>");
-        }
-
-        // facts_dl (member = false: construction or requirements)
-        if sp.construction_html.is_some() || !sp.requirements.is_empty() {
-            out.push_str("<dl class=\"facts\">\n");
-            if let Some(ref c_html) = sp.construction_html {
-                out.push_str("<div><dt>Construction</dt><dd>");
-                out.push_str(c_html);
-                out.push_str("</dd></div>");
-            }
-            if !sp.requirements.is_empty() {
-                out.push_str("<div><dt>Assumes</dt><dd>");
-                for (i, aid) in sp.requirements.iter().enumerate() {
-                    if i > 0 {
-                        out.push_str(", ");
-                    }
-                    if let Some(a_html) = self.axioms.get(aid) {
-                        out.push_str(a_html);
-                    } else {
-                        write_escaped(&mut out, aid);
-                    }
-                }
-                out.push_str("</dd></div>");
-            }
-            out.push_str("</dl>\n");
-        }
-
-        // see_lean
-        if let Some(ref sl) = sp.see_lean_html {
-            out.push_str("<p class=\"see-lean-line\">");
-            out.push_str(sl);
-            out.push_str("</p>");
-        }
-
-        // Body (rendered FIRST for exact excluded-link ordering)
-        out.push_str("\n<div class=\"prose\">\n");
-        let (body_html, body_ex) = render_content_body(
-            &sp.body,
-            &sp.path,
-            &sp.body_name,
-            &sp.base_rel,
-            root,
-            0,
+        write_space_body(
+            &mut out,
+            &mut regions,
+            &mut excluded,
+            sp,
+            None,
+            vouched_rows,
+            vouched_legend,
+            vouched_tail,
+            &self.axioms,
             &self.content_url,
             &self.valid_tex,
+            &self.cell_table,
+            self.cell_root,
+            self.example_table.as_deref(),
+            self.example_root,
             tex_lint,
             host,
         )?;
-        for pair in body_ex {
-            if !excluded.contains(&pair) {
-                excluded.push(pair);
-            }
-        }
-        out.push_str(&body_html);
-        out.push_str("\n</div>\n\n");
-
-        // Cardinals
-        if let Some(ref card) = sp.cardinals {
-            out.push_str(
-                "<section aria-labelledby=\"cardinals\">\n  <h2 id=\"cardinals\">Cardinal functions</h2>\n  \
-                 <p>Cardinality counts the points. The other functions have a minimum value of ℵ₀.\n  \
-                 <a href=\"../cardinals/index.html\">Compare spaces</a> · \
-                 <a href=\"../cardinals/index.html#symbols\">Symbols</a> · \
-                 <a href=\"../cardinals/index.html#finite\">Finite spaces without the minimum</a></p>\n  \
-                 <div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-labelledby=\"cardinals\">\n  \
-                 <table class=\"detail cardinal-values\">\n    \
-                 <thead><tr><th scope=\"col\">Function</th><th scope=\"col\">Value or bounds</th>\n",
-            );
-            if card.raw {
-                out.push_str("<th scope=\"col\">Without the minimum</th>");
-            }
-            out.push_str("      <th scope=\"col\">Justification</th></tr></thead>\n    <tbody>\n");
-            for &rid in &card.row_ids {
-                if let Some(row) = vouched_rows.get(rid as usize) {
-                    row.write_into(&mut out, &mut regions);
-                }
-            }
-            out.push_str("    </tbody>\n  </table>\n  </div>\n");
-            match &card.tail {
-                Some(t) => out.push_str(t),
-                None => vouched_tail.write_into(&mut out, &mut regions),
-            }
-            out.push_str("</section>");
-        }
-
-        // Facts
-        if sp.has_facts {
-            out.push_str("<section aria-labelledby=\"facts-h\">\n  <h2 id=\"facts-h\">Facts</h2>\n  <ul class=\"facts-list\">\n");
-            let before = out.len();
-            let wrote_math = crate::engine::with_active_dedup(|dedup| {
-                self.cell_table.write_noting_dedup(
-                    &CellSpec::Facts { space: sp.space_idx },
-                    self.cell_root,
-                    &mut out,
-                    &mut regions,
-                    dedup,
-                )
-            })
-            .map_err(|e| RenderError::Site(e.to_string()))?;
-            if wrote_math {
-                mark_direct_has_math();
-            } else {
-                push_skip_math(before, out.len());
-            }
-            out.push_str("  </ul>\n</section>\n");
-        }
-        out.push('\n');
-
-        // Characterisations
-        if !sp.chars_html.is_empty() {
-            out.push_str(
-                "<section aria-labelledby=\"characterisations-h\">\n  \
-                 <h2 id=\"characterisations-h\">Characterisations</h2>\n  <ul>",
-            );
-            for x in &sp.chars_html {
-                out.push_str("<li>");
-                out.push_str(x);
-                out.push_str("</li>");
-            }
-            out.push_str("</ul>\n</section>\n");
-        }
-        out.push('\n');
-
-        // Results (rendered SECOND for exact excluded-link ordering)
-        if !sp.results.is_empty() {
-            out.push_str("<section aria-labelledby=\"results-h\">\n  <h2 id=\"results-h\">Results</h2>\n");
-            for r in &sp.results {
-                out.push_str("  <section class=\"result-detail\" id=\"");
-                write_escaped(&mut out, &r.anchor);
-                out.push_str("\" aria-labelledby=\"");
-                write_escaped(&mut out, &r.anchor);
-                out.push_str("-h\">\n    <h3 id=\"");
-                write_escaped(&mut out, &r.anchor);
-                out.push_str("-h\">");
-                out.push_str(&r.name_html);
-                out.push(' ');
-                out.push_str(&r.status_html);
-                out.push_str("</h3>\n");
-                if !r.axioms.is_empty() {
-                    out.push_str("<p class=\"how\">Assumes ");
-                    for (i, aid) in r.axioms.iter().enumerate() {
-                        if i > 0 {
-                            out.push_str(" and ");
-                        }
-                        if let Some(a_html) = self.axioms.get(aid) {
-                            out.push_str(a_html);
-                        } else {
-                            write_escaped(&mut out, aid);
-                        }
-                    }
-                    out.push_str(".</p>");
-                }
-                if let Some(ref sl) = r.see_lean_html {
-                    out.push_str("<p class=\"how\">");
-                    out.push_str(sl);
-                    out.push_str("</p>");
-                }
-                out.push_str("    <div class=\"prose\">");
-                let (r_body, r_ex) = render_content_body(
-                    &r.body,
-                    &r.path,
-                    &r.body_name,
-                    &r.base_rel,
-                    root,
-                    2,
-                    &self.content_url,
-                    &self.valid_tex,
-                    tex_lint,
-                    host,
-                )?;
-                for pair in r_ex {
-                    if !excluded.contains(&pair) {
-                        excluded.push(pair);
-                    }
-                }
-                out.push_str(&r_body);
-                out.push_str("</div>\n    ");
-                out.push_str(&r.used_in_html);
-                out.push_str("\n    ");
-                out.push_str(&r.references_html);
-                out.push_str("\n  </section>\n");
-            }
-            out.push_str("</section>\n");
-        }
-        out.push('\n');
-
-        // Row table (member = false)
-        out.push_str("<section aria-labelledby=\"row-h\">\n  <h2 id=\"row-h\">Properties</h2>\n  ");
-        vouched_legend.write_into(&mut out, &mut regions);
-        out.push_str(
-            "\n  <div class=\"table-scroll\" role=\"region\" aria-labelledby=\"row-cap\" tabindex=\"0\">\n  \
-             <table class=\"detail\">\n    <caption id=\"row-cap\" class=\"sr-only\">",
-        );
-        out.push_str(&sp.name_html);
-        out.push_str(
-            ": every property, its value, and how it is known: proved directly, or the reason it follows from other values</caption>\n    \
-             <thead><tr><th scope=\"col\">Property</th><th scope=\"col\">Value</th><th scope=\"col\">How</th></tr></thead>\n    <tbody>\n",
-        );
-        {
-            let before = out.len();
-            let wrote_math = crate::engine::with_active_dedup(|dedup| {
-                self.cell_table.write_noting_dedup(
-                    &CellSpec::Rows { space: sp.space_idx },
-                    self.cell_root,
-                    &mut out,
-                    &mut regions,
-                    dedup,
-                )
-            })
-            .map_err(|e| RenderError::Site(e.to_string()))?;
-            if wrote_math {
-                mark_direct_has_math();
-            } else {
-                push_skip_math(before, out.len());
-            }
-        }
-        out.push_str("    </tbody>\n  </table>\n  </div>\n</section>\n\n");
-
-        // Proofs (rendered THIRD for exact excluded-link ordering)
-        out.push_str("<section aria-labelledby=\"details-h\">\n  <h2 id=\"details-h\">Proofs</h2>\n");
-        {
-            let mut own_rendered: Vec<(u32, Option<String>, Option<String>)> =
-                Vec::with_capacity(sp.own.len());
-            for entry in &sp.own {
-                let how = match &entry.how {
-                    SpaceHow::None => None,
-                    SpaceHow::Direct { lean_href: None } => {
-                        Some("      <p class=\"how\">Proved directly for this space.</p>\n".to_string())
-                    }
-                    SpaceHow::Direct { lean_href: Some(href) } => {
-                        let mut s = String::with_capacity(110 + href.len());
-                        s.push_str(
-                            "      <p class=\"how\">Proved directly for this space. <a class=\"see-lean\" href=\"",
-                        );
-                        write_escaped(&mut s, href);
-                        s.push_str("\">See it in Lean</a></p>\n");
-                        Some(s)
-                    }
-                    SpaceHow::Custom(s) => Some(s.clone()),
-                };
-                let body = match &entry.value_body {
-                    None => None,
-                    Some(vb) => {
-                        let (rendered, v_ex) = render_content_body(
-                            &vb.body,
-                            &vb.path,
-                            &vb.body_name,
-                            &vb.base_rel,
-                            root,
-                            2,
-                            &self.content_url,
-                            &self.valid_tex,
-                            tex_lint,
-                            host,
-                        )?;
-                        for pair in v_ex {
-                            if !excluded.contains(&pair) {
-                                excluded.push(pair);
-                            }
-                        }
-                        let mut s = String::with_capacity(rendered.len() + vb.refs_html.len() + 36);
-                        s.push_str("      <div class=\"prose\">");
-                        s.push_str(&rendered);
-                        s.push_str("</div>\n      ");
-                        s.push_str(&vb.refs_html);
-                        s.push('\n');
-                        Some(s)
-                    }
-                };
-                if how.is_some() || body.is_some() {
-                    own_rendered.push((entry.place, how, body));
-                }
-            }
-            let before = out.len();
-            let wrote_math = crate::engine::with_active_dedup(|dedup| {
-                self.cell_table.write_noting_dedup(
-                    &CellSpec::Proofs {
-                        space: sp.space_idx,
-                        own: own_rendered,
-                    },
-                    self.cell_root,
-                    &mut out,
-                    &mut regions,
-                    dedup,
-                )
-            })
-            .map_err(|e| RenderError::Site(e.to_string()))?;
-            if wrote_math {
-                mark_direct_has_math();
-            } else {
-                push_skip_math(before, out.len());
-            }
-        }
-        out.push_str("</section>\n\n");
-
-        // Uses
-        if let Some(ref u) = sp.uses {
-            out.push_str("<section aria-labelledby=\"uses-h\">\n  <h2 id=\"uses-h\">Where it is used</h2>\n");
-            if !u.slices.is_empty() {
-                out.push_str("<p>One of the basic examples in ");
-                let n = u.slices.len();
-                for (i, x) in u.slices.iter().enumerate() {
-                    if i > 0 {
-                        out.push_str(if i + 1 == n { ", and " } else { ", " });
-                    }
-                    out.push_str(x);
-                }
-                out.push_str(", from which the examples for the other combinations are built.</p>");
-            }
-            if !u.built.is_empty() {
-                out.push_str("<p>Spaces built from it: ");
-                for (i, x) in u.built.iter().enumerate() {
-                    if i > 0 {
-                        out.push_str(", ");
-                    }
-                    out.push_str(x);
-                }
-                out.push_str(".</p>");
-            }
-            if let Some(ref et) = self.example_table {
-                for ex in &u.examples {
-                    out.push_str("  <p>A ");
-                    out.push_str(&ex.part_html);
-                    let _ = write!(out, " of the example for {} of the combinations that occur in ", ex.count);
-                    out.push_str(&ex.slice_html);
-                    let _ = write!(
-                        out,
-                        ":</p>\n  <details class=\"uses-list\"><summary>The {} example{}</summary>\n  <ul>",
-                        ex.count,
-                        if ex.count != 1 { "s" } else { "" }
-                    );
-                    let before = out.len();
-                    let mut runs = Vec::new();
-                    let wrote_math = crate::engine::with_active_dedup(|dedup| {
-                        et.write_noting_dedup(
-                            ex.study_idx,
-                            self.example_root,
-                            &ExampleList::Own(ex.examples.clone()),
-                            &mut out,
-                            &mut runs,
-                            dedup,
-                        )
-                    })
-                    .map_err(|e| RenderError::Site(e.to_string()))?;
-                    if wrote_math {
-                        mark_direct_has_math();
-                    } else {
-                        push_skip_math(before, out.len());
-                    }
-                    regions.extend(runs.into_iter().map(|(start, end, links)| Region {
-                        start,
-                        end,
-                        links,
-                        ids: Vec::new(),
-                        landmarks: Vec::new(),
-                        whole: true,
-                    }));
-                    out.push_str("</ul>\n  </details>\n");
-                }
-            }
-            out.push_str("</section>\n");
-        }
-
-        // Similar
-        if !sp.similar_html.is_empty() {
-            out.push_str(
-                "<section aria-labelledby=\"similar-h\">\n  \
-                 <h2 id=\"similar-h\">Spaces most like this one</h2>\n  \
-                 <p>The spaces whose values in the table above differ from this space’s in the fewest properties.</p>\n  \
-                 <ul class=\"similar\">",
-            );
-            for x in &sp.similar_html {
-                out.push_str("<li>");
-                out.push_str(x);
-                out.push_str(".</li>");
-            }
-            out.push_str("</ul>\n</section>\n");
-        }
-
-        // References
-        if !sp.references_html.is_empty() {
-            out.push_str(
-                "<section class=\"references\" aria-labelledby=\"refs-h\">\n  \
-                 <h2 id=\"refs-h\">References</h2>\n  <ul class=\"refs\">",
-            );
-            for x in &sp.references_html {
-                out.push_str("<li>");
-                out.push_str(x);
-                out.push_str("</li>");
-            }
-            out.push_str("</ul>\n</section>\n");
-        }
 
         write_base_footer(&mut out, &mut regions, root);
         let (html, has_math, regions) = assemble_page(
@@ -653,7 +846,7 @@ impl SpaceSite {
             return Ok((Vec::new(), Vec::new()));
         }
 
-        let env = crate::engine::environment(templates.to_path_buf());
+        let env = crate::engine::environment_arc(templates.to_path_buf());
         let site_val = crate::pages::value(&self.site_json, &Default::default());
         let nav_items: Vec<(&str, &str, bool, Vec<&str>)> = self
             .site_json

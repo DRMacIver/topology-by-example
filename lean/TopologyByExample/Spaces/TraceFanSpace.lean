@@ -1,0 +1,199 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Spaces.TraceFanBasic
+public import Mathlib.Topology.Compactness.CompactlyCoherentSpace
+public import Mathlib.Topology.Sequences
+
+/-!
+# Compact sets in a one-point fan
+
+Neighbourhoods of the tip omit only finitely many points of each generator.
+Their complements are closed discrete. The witness condition on the generators
+then determines the compact sets containing the tip.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public section
+
+open Set Filter Topology
+
+namespace TopologyByExample.TraceFan
+
+/-- The grid with one extra point. -/
+inductive Point (A : I → Set Y)
+  /-- The tip of the fan. -/
+  | apex
+  /-- A point of the grid. -/
+  | isolated (y : Y)
+
+/-- The common limit along the generators. -/
+def tip (A : I → Set Y) : Point A := .apex
+
+/-- The inclusion of the discrete grid. -/
+def pt (A : I → Set Y) (y : Y) : Point A := .isolated y
+
+/-- Distinct grid points remain distinct in the fan. -/
+theorem pt_injective (A : I → Set Y) : Function.Injective (pt A) :=
+  fun _ _ he ↦ Point.isolated.inj he
+
+/-- Adjoin the tip to a subset of the grid. -/
+def cap (A : I → Set Y) (B : Set Y) : Set (Point A) := insert (tip A) (pt A '' B)
+
+variable {A : I → Set Y}
+
+instance : Countable (Point A) := by
+  let f : Option Y → Point A := fun x ↦ x.elim (tip A) (pt A)
+  have hf : Function.Surjective f := by
+    rintro (_ | y)
+    · exact ⟨none, rfl⟩
+    exact ⟨some y, rfl⟩
+  exact hf.countable
+
+instance : TopologicalSpace (Point A) where
+  IsOpen U := tip A ∈ U → Orth A {y | pt A y ∉ U}
+  isOpen_univ _ _ := finite_empty.subset fun _ h ↦ (h.1 trivial).elim
+  isOpen_inter U _ hu hv ht i := by
+    refine ((hu ht.1 i).union (hv ht.2 i)).subset ?_
+    intro y hy
+    by_cases h : pt A y ∈ U
+    · exact Or.inr ⟨fun h' ↦ hy.1 ⟨h, h'⟩, hy.2⟩
+    exact Or.inl ⟨h, hy.2⟩
+  isOpen_sUnion _ h ht i := by
+    obtain ⟨U, hu, hm⟩ := mem_sUnion.mp ht
+    exact (h U hu hm i).subset fun y hy ↦ ⟨fun h' ↦ hy.1 (mem_sUnion_of_mem h' hu), hy.2⟩
+
+/-- An open neighbourhood of the tip omits an orthogonal set. -/
+theorem missing {U : Set (Point A)} (ho : IsOpen U) (ht : tip A ∈ U) :
+    Orth A {y | pt A y ∉ U} := ho ht
+
+private theorem open_pt (y : Y) : IsOpen {pt A y} :=
+  fun h ↦ by cases h
+
+private theorem closed_orth {D : Set Y} (hd : Orth A D) : IsClosed (pt A '' D) := by
+  rw [← isOpen_compl_iff]
+  intro _ i
+  refine (hd i).subset fun y hy ↦ ⟨?_, hy.2⟩
+  exact (pt_injective A).mem_set_image.mp (not_not.mp hy.1)
+
+private theorem open_compl_pt (y : Y) : IsOpen ({pt A y}ᶜ : Set (Point A)) := by
+  have hc := closed_orth (A := A) (D := {y}) fun i ↦ (finite_singleton y).inter_of_left _
+  rw [image_singleton] at hc
+  exact hc.isOpen_compl
+
+instance : T2Space (Point A) where
+  t2 x y h := by
+    cases y with
+    | isolated b => exact ⟨_, _, open_compl_pt b, open_pt b, h, rfl, disjoint_compl_left⟩
+    | apex =>
+      cases x with
+      | apex => exact (h rfl).elim
+      | isolated b => exact ⟨_, _, open_pt b, open_compl_pt b, rfl, h.symm, disjoint_compl_right⟩
+
+private theorem finite_grid {D : Set Y} (hd : Orth A D) {K : Set (Point A)} (hk : IsCompact K) :
+    (pt A '' D ∩ K).Finite := by
+  apply (hk.inter_left (closed_orth hd)).finite
+  refine isDiscrete_iff_forall_mem_exists_isOpen.mpr ?_
+  rintro _ ⟨⟨y, hy, rfl⟩, hk'⟩
+  exact ⟨_, open_pt y, inter_eq_left.mpr (singleton_subset_iff.mpr
+    ⟨mem_image_of_mem _ hy, hk'⟩)⟩
+
+private theorem orth_inter {D B : Set Y} (hd : Orth A D) (hb : Small A B) :
+    (D ∩ B).Finite := by
+  obtain ⟨s, hs⟩ := hb
+  have hf : (D ∩ pieces A s).Finite := by
+    rw [pieces, inter_iUnion₂]
+    exact s.finite_toSet.biUnion fun i _ ↦ hd i
+  exact (hf.union hs).subset fun y hy ↦ by
+    by_cases h : y ∈ pieces A s
+    · exact Or.inl ⟨hy.1, h⟩
+    exact Or.inr ⟨hy.2, h⟩
+
+private theorem compact_of_small {B : Set Y} (hb : Small A B) : IsCompact (cap A B) := by
+  let f : B → Point A := fun b ↦ pt A b.val
+  have ht : Tendsto f cofinite (𝓝 (tip A)) := by
+    intro U hu
+    obtain ⟨V, hv, ho, ht⟩ := mem_nhds_iff.mp hu
+    have hf := (orth_inter (missing ho ht) hb).preimage (Subtype.val_injective (p := (· ∈ B))).injOn
+    exact hf.eventually_cofinite_notMem.mono fun b hn ↦
+      hv (by_contra fun h ↦ hn ⟨h, b.property⟩)
+  have hr : pt A '' B = range f := image_eq_range _ _
+  rw [cap, hr]
+  exact ht.isCompact_insert_range_of_cofinite
+
+private theorem small_of_subset_compact (h : Good A) {B : Set Y} {K : Set (Point A)}
+    (hk : IsCompact K) (hs : pt A '' B ⊆ K) : Small A B := by
+  by_contra hn
+  obtain ⟨D, hd, hi, ho⟩ := h.witness B hn
+  have hf := finite_grid ho hk
+  rw [inter_eq_left.mpr ((image_mono hd).trans hs)] at hf
+  exact hi (hf.of_finite_image (pt_injective A).injOn)
+
+/-- A cap is compact precisely for sets in the ideal generated by the pieces. -/
+theorem compact_cap (h : Good A) {B : Set Y} : IsCompact (cap A B) ↔ Small A B :=
+  ⟨fun hk ↦ small_of_subset_compact h hk (subset_insert _ _), compact_of_small⟩
+
+/-- Adjoining the tip to a compact set gives a cap on a small set. -/
+theorem compact_bound (h : Good A) {K : Set (Point A)} (hk : IsCompact K) :
+    ∃ B, Small A B ∧ K ⊆ cap A B := by
+  refine ⟨pt A ⁻¹' K, small_of_subset_compact h hk (image_preimage_subset _ _), ?_⟩
+  rintro (_ | y) hy
+  · exact Or.inl rfl
+  exact Or.inr ⟨y, hy, rfl⟩
+
+/-- A set of grid points meets all compacta finitely exactly when it meets
+each generator finitely. -/
+theorem finite_visits_iff (h : Good A) (D : Set Y) :
+    (∀ K : Set (Point A), IsCompact K → (pt A '' D ∩ K).Finite) ↔ Orth A D := by
+  refine ⟨fun hf i ↦ ?_, fun hd _ hk ↦ finite_grid hd hk⟩
+  have hs : Small A (A i) := by
+    refine ⟨{i}, finite_empty.subset ?_⟩
+    exact fun x hx ↦ (hx.2 (mem_iUnion₂.mpr ⟨i, Finset.mem_singleton_self _, hx.1⟩)).elim
+  have hi := hf _ ((compact_cap h).mpr hs)
+  apply Set.Finite.of_finite_image (f := pt A) _ (pt_injective A).injOn
+  refine hi.subset ?_
+  rintro _ ⟨y, hy, rfl⟩
+  exact ⟨mem_image_of_mem _ hy.1, Or.inr (mem_image_of_mem _ hy.2)⟩
+
+/-- If a set accumulates at the tip, it meets some generator infinitely,
+so a sequence along that generator witnesses the closure. -/
+instance : FrechetUrysohnSpace (Point A) where
+  closure_subset_seqClosure S x hx := by
+    by_cases hs : x ∈ S
+    · exact subset_seqClosure hs
+    cases x with
+    | isolated y =>
+      obtain ⟨z, hz, hz'⟩ := mem_closure_iff.mp hx _ (open_pt y) rfl
+      rw [show z = pt A y from hz] at hz'
+      exact (hs hz').elim
+    | apex =>
+      have h : ¬ Orth A (pt A ⁻¹' S) := by
+        intro ho
+        have he : pt A '' (pt A ⁻¹' S) = S := by
+          refine (image_preimage_subset _ _).antisymm ?_
+          rintro (_ | y) hy
+          · exact (hs hy).elim
+          exact ⟨y, hy, rfl⟩
+        have hc := closed_orth ho
+        rw [he] at hc
+        exact hs (hc.closure_subset hx)
+      obtain ⟨i, hi⟩ := not_forall.mp h
+      let e := Set.Infinite.natEmbedding _ hi
+      refine ⟨fun n ↦ pt A (e n).val, fun n ↦ (e n).property.1, ?_⟩
+      intro U hu
+      obtain ⟨V, hv, ho, ht⟩ := mem_nhds_iff.mp hu
+      have hf := ((missing ho ht) i).preimage (Subtype.val_injective.comp e.injective).injOn
+      have ha := hf.eventually_cofinite_notMem
+      rw [Nat.cofinite_eq_atTop] at ha
+      exact ha.mono fun n hn ↦ hv (by_contra fun hm ↦ hn ⟨hm, (e n).property.2⟩)
+
+/-- The fan is compactly coherent. -/
+theorem kOne (_h : Good A) : CompactlyCoherentSpace (Point A) := inferInstance
+
+end TopologyByExample.TraceFan

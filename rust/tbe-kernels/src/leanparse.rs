@@ -4,8 +4,9 @@
 //! open scope tracking, declaration classification, statement/proof splitting, anchors, docstrings,
 //! and ContentCheck labels) plus parallel file loading with SHA-256 hashing over `rayon`.
 
-use rustc_hash::FxHashSet;
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::fs;
+use std::path::Path;
 
 const CONTENT_CHECK: &str = "TopologyByExample.Generated.ContentCheck";
 
@@ -1422,6 +1423,365 @@ pub fn blake3_tagged_hex(data: &[u8]) -> String {
     out.push_str("b3:");
     out.push_str(hex.as_str());
     out
+}
+
+/// Strip Lean nested block comments (`/- ... -/`) and line comments (`-- ...`), keeping line breaks.
+/// Matches `tools/check_awards.py::_strip_comments`.
+fn strip_lean_comments_raw(text: &str) -> String {
+    let b = text.as_bytes();
+    let n = b.len();
+    let mut out = Vec::with_capacity(n);
+    let mut i = 0usize;
+    let mut depth = 0usize;
+    while i < n {
+        if i + 1 < n && b[i] == b'/' && b[i + 1] == b'-' {
+            depth += 1;
+            i += 2;
+        } else if depth > 0 && i + 1 < n && b[i] == b'-' && b[i + 1] == b'/' {
+            depth -= 1;
+            i += 2;
+        } else if depth > 0 {
+            if b[i] == b'\n' {
+                out.push(b'\n');
+            }
+            i += 1;
+        } else if i + 1 < n && b[i] == b'-' && b[i + 1] == b'-' {
+            i = memchr::memchr(b'\n', &b[i..]).map_or(n, |k| i + k);
+        } else {
+            out.push(b[i]);
+            i += 1;
+        }
+    }
+    // SAFETY: input was valid UTF-8 and we only skipped ASCII sequences `/-`, `-/` and ASCII
+    // comment bytes (non-ASCII bytes inside comments are skipped whole; outside comments copied whole).
+    unsafe { String::from_utf8_unchecked(out) }
+}
+
+const DECL_KEYWORDS: &[&str] = &[
+    "theorem",
+    "lemma",
+    "def",
+    "abbrev",
+    "structure",
+    "class",
+    "inductive",
+    "instance",
+    "axiom",
+    "opaque",
+    "irreducible_def",
+];
+
+const DECL_MODIFIERS: &[&str] = &[
+    "private",
+    "protected",
+    "public",
+    "noncomputable",
+    "nonrec",
+    "unsafe",
+    "partial",
+    "scoped",
+    "local",
+    "meta",
+];
+
+const SECTION_MODIFIERS: &[&str] = &["public", "noncomputable", "private"];
+
+#[inline]
+fn is_ident_word_byte(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || b == b'_'
+}
+
+#[inline]
+fn is_decl_name_stop(c: char) -> bool {
+    c.is_whitespace() || matches!(c, ':' | '(' | '{' | '[' | '\u{2983}')
+}
+
+fn skip_attrs<'a>(mut s: &'a str) -> &'a str {
+    while let Some(rest) = s.strip_prefix("@[") {
+        let Some(end) = rest.find(']') else { break };
+        s = rest[end + 1..].trim_start();
+    }
+    s
+}
+
+fn quick_has_wanted_short(text: &str, shorts: &FxHashSet<&str>) -> bool {
+    let bytes = text.as_bytes();
+    let n = bytes.len();
+    for line in text.split('\n') {
+        let lb = line.as_bytes();
+        let ln = lb.len();
+        let mut i = 0usize;
+        while i < ln {
+            // Find word start
+            if !is_ident_word_byte(lb[i]) {
+                i += 1;
+                continue;
+            }
+            let start = i;
+            while i < ln && is_ident_word_byte(lb[i]) {
+                i += 1;
+            }
+            let word = &line[start..i];
+            if matches!(
+                word,
+                "theorem"
+                    | "lemma"
+                    | "def"
+                    | "abbrev"
+                    | "structure"
+                    | "class"
+                    | "inductive"
+                    | "instance"
+                    | "axiom"
+                    | "opaque"
+                    | "irreducible_def"
+            ) && i < ln
+                && lb[i].is_ascii_whitespace()
+            {
+                let after = line[i..].trim_start();
+                let end = after.find(is_decl_name_stop).unwrap_or(after.len());
+                if end > 0 {
+                    let name = &after[..end];
+                    let short = name.rsplit('.').next().unwrap_or(name);
+                    if shorts.contains(short) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    let _ = n;
+    false
+}
+
+/// Extract top-level declared full names from a Lean source file, matching
+/// `tools/check_awards.py::_declared_names`.
+pub fn declared_names_for_awards(text: &str) -> Vec<String> {
+    let stripped = strip_lean_comments_raw(text);
+    let raw_lines: Vec<&str> = stripped.lines().collect();
+    // Collapse wrapped `namespace[ \t]*\n\s*(?=\S)` onto one line.
+    let mut lines: Vec<String> = Vec::with_capacity(raw_lines.len());
+    let mut idx = 0usize;
+    while idx < raw_lines.len() {
+        let line = raw_lines[idx];
+        if let Some(after_ns) = line.strip_prefix("namespace") {
+            if after_ns.bytes().all(|b| b == b' ' || b == b'\t') {
+                // Find next line starting with non-whitespace after optional whitespace.
+                let mut j = idx + 1;
+                while j < raw_lines.len() && raw_lines[j].trim().is_empty() {
+                    j += 1;
+                }
+                if j < raw_lines.len() {
+                    let trimmed = raw_lines[j].trim_start();
+                    let mut joined = String::with_capacity(10 + trimmed.len());
+                    joined.push_str("namespace ");
+                    joined.push_str(trimmed);
+                    lines.push(joined);
+                    idx = j + 1;
+                    continue;
+                }
+            }
+        }
+        lines.push(line.trim_end().to_string());
+        idx += 1;
+    }
+
+    enum Scope {
+        Namespace(Vec<String>),
+        Section,
+    }
+    let mut scopes: Vec<Scope> = Vec::new();
+    let mut names: Vec<String> = Vec::new();
+    for line in &lines {
+        let line = line.trim_end();
+        if let Some(rest) = line.strip_prefix("namespace") {
+            if rest.starts_with(char::is_whitespace) {
+                let target = rest.trim_start();
+                if let Some(tok) = target.split_whitespace().next() {
+                    scopes.push(Scope::Namespace(tok.split('.').map(str::to_string).collect()));
+                    continue;
+                }
+            }
+        }
+        if line == "mutual"
+            || line
+                .strip_prefix("mutual")
+                .is_some_and(|r| r.as_bytes().first().is_none_or(|b| !is_ident_word_byte(*b)))
+        {
+            scopes.push(Scope::Section);
+            continue;
+        }
+        // Check `^end(?:\s+(\S+))?\s*$`
+        if line == "end"
+            || line.strip_prefix("end").is_some_and(|r| {
+                r.starts_with(char::is_whitespace) && r.split_whitespace().count() <= 1
+            })
+        {
+            scopes.pop();
+            continue;
+        }
+        let mut s = skip_attrs(line);
+        // Check section after optional modifiers
+        let mut sec_s = s;
+        loop {
+            let mut matched = false;
+            for &m in SECTION_MODIFIERS {
+                if let Some(rest) = sec_s.strip_prefix(m) {
+                    if rest.starts_with(char::is_whitespace) {
+                        sec_s = rest.trim_start();
+                        matched = true;
+                        break;
+                    }
+                }
+            }
+            if !matched {
+                break;
+            }
+        }
+        if sec_s == "section"
+            || sec_s
+                .strip_prefix("section")
+                .is_some_and(|r| r.as_bytes().first().is_none_or(|b| !is_ident_word_byte(*b)))
+        {
+            scopes.push(Scope::Section);
+            continue;
+        }
+        // Check declaration modifiers + keyword
+        loop {
+            let mut matched = false;
+            for &m in DECL_MODIFIERS {
+                if let Some(rest) = s.strip_prefix(m) {
+                    if rest.starts_with(char::is_whitespace) {
+                        s = rest.trim_start();
+                        matched = true;
+                        break;
+                    }
+                }
+            }
+            if !matched {
+                break;
+            }
+        }
+        for &kw in DECL_KEYWORDS {
+            if let Some(rest) = s.strip_prefix(kw) {
+                if rest.starts_with(char::is_whitespace) {
+                    let after = rest.trim_start();
+                    let end = after.find(is_decl_name_stop).unwrap_or(after.len());
+                    if end > 0 {
+                        let name = &after[..end];
+                        if let Some(stripped_root) = name.strip_prefix("_root_.") {
+                            names.push(stripped_root.to_string());
+                        } else {
+                            let mut full = String::new();
+                            for sc in &scopes {
+                                if let Scope::Namespace(parts) = sc {
+                                    for part in parts {
+                                        full.push_str(part);
+                                        full.push('.');
+                                    }
+                                }
+                            }
+                            full.push_str(name);
+                            names.push(full);
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    names
+}
+
+fn collect_lean_files(
+    dir: &Path,
+    exclude_prefix: Option<&Path>,
+    out: &mut Vec<std::path::PathBuf>,
+) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let name = entry.file_name();
+        let Some(name_str) = name.to_str() else { continue };
+        if name_str == ".lake" || name_str == "Generated" {
+            continue;
+        }
+        if let Some(ex) = exclude_prefix {
+            if path.starts_with(ex) {
+                continue;
+            }
+        }
+        let Ok(ty) = entry.file_type() else { continue };
+        if ty.is_dir() {
+            collect_lean_files(&path, exclude_prefix, out);
+        } else if name_str.ends_with(".lean") {
+            out.push(path);
+        }
+    }
+}
+
+/// Map each wanted declaration name to the module(s) whose source declares it, in deterministic
+/// sorted-path order across `roots` (matching `tools/check_awards.py::resolve_modules`).
+pub fn resolve_decl_modules(
+    lean_dir: &Path,
+    roots: &[String],
+    exclude_prefix: Option<&Path>,
+    wanted: &FxHashSet<String>,
+) -> Result<Vec<(String, Vec<String>)>, String> {
+    if wanted.is_empty() {
+        return Ok(Vec::new());
+    }
+    let shorts: FxHashSet<&str> = wanted
+        .iter()
+        .map(|n| n.rsplit('.').next().unwrap_or(n.as_str()))
+        .collect();
+    let mut all_paths: Vec<std::path::PathBuf> = Vec::new();
+    for sub in roots {
+        let root = lean_dir.join(sub);
+        if !root.is_dir() {
+            continue;
+        }
+        let start = all_paths.len();
+        collect_lean_files(&root, exclude_prefix, &mut all_paths);
+        all_paths[start..].sort();
+    }
+    let module_of = |path: &Path| -> String {
+        let rel = path.strip_prefix(lean_dir).unwrap_or(path);
+        let rel_no_ext = rel.with_extension("");
+        let mut parts: Vec<&str> = rel_no_ext
+            .components()
+            .filter_map(|c| c.as_os_str().to_str())
+            .collect();
+        if matches!(parts.first().copied(), Some("Vaught" | "HilbertSmith")) {
+            parts.remove(0);
+        }
+        parts.join(".")
+    };
+    let per_file: Vec<Vec<(String, String)>> =
+        crate::par::map_indexed(&all_paths, 0, 16, |path| {
+            let Ok(bytes) = fs::read(path) else {
+                return Vec::new();
+            };
+            let text = String::from_utf8_lossy(&bytes);
+            if !quick_has_wanted_short(&text, &shorts) {
+                return Vec::new();
+            }
+            let module = module_of(path);
+            let mut hits = Vec::new();
+            for name in declared_names_for_awards(&text) {
+                if wanted.contains(&name) {
+                    hits.push((name, module.clone()));
+                }
+            }
+            hits
+        });
+    let mut found: FxHashMap<String, Vec<String>> = FxHashMap::default();
+    for hits in per_file {
+        for (name, module) in hits {
+            found.entry(name).or_default().push(module);
+        }
+    }
+    Ok(found.into_iter().collect())
 }
 
 /// Read, BLAKE3-hash, and parse all Lean files in parallel (fork-safe scoped threads).

@@ -1013,16 +1013,29 @@ impl SatSolver {
         if let Some(out) = model_out {
             *out = self.assigns.clone();
         }
-        let mut candidate: Vec<(usize, bool)> = probe_vars
-            .iter()
-            .filter_map(|&v| self.model_value(v).map(|val| (v, val)))
-            .collect();
+        // Snapshot model values before backtracking to level 1, then separate variables already
+        // fixed at level <= 1 (proved forced!) from genuinely undecided candidates.
+        let mut model_vals: Vec<(usize, bool)> = Vec::with_capacity(probe_vars.len());
+        for &v in probe_vars {
+            if let Some(val) = self.model_value(v) {
+                model_vals.push((v, val));
+            }
+        }
         if self.decision_level() > 1 {
             self.backtrack(1);
         }
+        let mut forced = Vec::with_capacity(model_vals.len());
+        let mut candidate: Vec<(usize, bool)> = Vec::new();
+        for (v, val) in model_vals {
+            if self.assigns[v] != Val::Unassigned {
+                forced.push((v, self.assigns[v] == Val::True));
+            } else {
+                candidate.push((v, val));
+            }
+        }
         if candidate.is_empty() {
             self.backtrack(0);
-            return Ok(Vec::new());
+            return Ok(forced);
         }
 
         // Fast opposite-polarity probe: ONE SAT call with `prefer_pos = true` flips ~90%+ of
@@ -1039,7 +1052,6 @@ impl SatSolver {
             }
         }
 
-        let mut forced = Vec::new();
         let mut i = 0;
         while i < candidate.len() {
             let (v, val) = candidate[i];
@@ -1069,6 +1081,12 @@ impl SatSolver {
                 i += 1;
                 if self.decision_level() > 1 {
                     self.backtrack(1);
+                }
+                // `v = val` is proved forced under `assumptions`; propagate its unit consequences
+                // at level 1 so implied candidates are settled immediately without extra SAT calls.
+                if self.decision_level() == 1 && self.assigns[v] == Val::Unassigned {
+                    self.enqueue(Lit::from_signed(v, val), None);
+                    let _ = self.propagate();
                 }
             }
         }

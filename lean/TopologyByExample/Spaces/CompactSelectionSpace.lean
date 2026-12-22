@@ -12,7 +12,7 @@ public import Mathlib.Topology.Compactness.CompactlyCoherentSpace
 # A space of labelled countable ordinals with ladder convergence
 
 Ladders converge to prescribed points and have a common filter member in
-their labels. Diamond guesses force every neighbourhood to contain, up to
+their labels. Infinite intersections force every neighbourhood to contain, up to
 countably many exceptions, a set defined by a finite membership test.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -27,7 +27,7 @@ namespace TopologyByExample.LabelledLadders
 
 open OrdinalCombinatorics
 
-/-- Labels range over a filter. A ladder has a common lower bound among the
+/-- Labels form a filter basis. A ladder has a common lower bound among the
 labels, and converges to its endpoint in the topology of finite tests. -/
 structure System where
   /-- Filter of labels. -/
@@ -36,8 +36,8 @@ structure System where
   label : I → Set ℕ
   /-- Each label belongs to the filter. -/
   mem : ∀ i, label i ∈ F
-  /-- Each filter member occurs as a label. -/
-  onto : ∀ A ∈ F, ∃ i, label i = A
+  /-- Each filter member contains a label. -/
+  base : ∀ A ∈ F, ∃ i, label i ⊆ A
   /-- Points of each ladder. -/
   row : I → Set I
   /-- Endpoint of each ladder. -/
@@ -51,10 +51,10 @@ structure System where
     {i ∈ row a | ¬(t : Set ℕ) ⊆ label i}.Finite
   /-- There is a filter member contained in every label on a ladder. -/
   common : ∀ a, ∃ A ∈ F, ∀ i ∈ row a, A ⊆ label i
-  /-- Uncountably many approximations at every precision contain a whole ladder. -/
-  guess : ∀ (x : I) (S : Set I),
+  /-- Uncountably many approximations at every precision meet a ladder infinitely. -/
+  hit : ∀ (x : I) (S : Set I),
     (∀ t : Finset ℕ, (t : Set ℕ) ⊆ label x → ¬{i ∈ S | (t : Set ℕ) ⊆ label i}.Countable) →
-    ∃ a, tip a = x ∧ row a ⊆ S ∧ (row a).Infinite
+    ∃ a, tip a = x ∧ (row a ∩ S).Infinite
   /-- A nonzero limit closure point with an empty ladder. -/
   quiet : ∀ f : I → I, ∃ a : I, IsSuccLimit a ∧ row a = ∅ ∧ ∀ b < a, f b < a
 
@@ -89,8 +89,8 @@ theorem test_of_open {U : Set (Point d)} (hu : IsOpen U) {x : I} (hx : mk x ∈ 
     ∃ t : Finset ℕ, (t : Set ℕ) ⊆ d.label x ∧
       {i : I | mk i ∉ U ∧ (t : Set ℕ) ⊆ d.label i}.Countable := by
   by_contra! hn
-  obtain ⟨a, ha, hs, hi⟩ := d.guess x {i | mk i ∉ U} hn
-  exact hi ((hu a (ha.symm ▸ hx)).subset fun _ h ↦ ⟨h, hs h⟩)
+  obtain ⟨a, ha, hi⟩ := d.hit x {i | mk i ∉ U} hn
+  exact hi (hu a (ha.symm ▸ hx))
 
 /-- A ladder together with its endpoint and the point indexing the ladder. -/
 def piece (d : System) (a : I) : Set (Point d) :=

@@ -29,11 +29,11 @@ The following are different searches.
   The solver can rule out a dimension this way but cannot certify fullness.
   This run still had six untried prefixes. Their
   [outcomes](projection-bound.md#the-six-untried-prefixes) are now recorded.
+  An [informal search for new obstructions](obstruction-search.md) found
+  none, and rules out the local contractibility lead.
 * The bound 42 is [exact for the recorded theorems](projection-bound.md).
   Lowering it needs a new theorem. Excluding any one sign pattern on
   the 21 properties listed there would give 41.
-  An [informal search for new obstructions](obstruction-search.md) found
-  none, and rules out the local contractibility lead.
 * The tests of extensions below start with specific parents. Even exhausting
   those tests would leave the possibility of a larger cube elsewhere.
 
@@ -56,7 +56,7 @@ coordinate, identifying the same face across parents.
 | 1 | 1 | 1 | 0 | 0 |
 | 2 | 40 | 40 | 0 | 0 |
 | 3 | 768 | 768 | 0 | 0 |
-| 4 | 9,444 | 8,036 | 1,408 | 0 |
+| 4 | 9,444 | 8,788 | 656 | 0 |
 
 The [private leaves and chains](growth.md#private-leaves-and-rigid-extensions)
 and [five-point correction](growth.md#a-five-point-euler-correction) together
@@ -66,8 +66,15 @@ reduced the number of missing triple assignments from 98 to 42. The
 nine that required the failure of an H-space structure, and the two
 [finite-subset-order spaces](finite-subset-orders.md) supplied all twelve with
 finitely many orbits. The [stars of chains](growth.md#stars-of-chains) supplied
-the last three, so every triple is now full. The 1,408 incomplete quadruples
-lack 2,127 assignments.
+the last three, so every triple is now full. Products with a
+[finite three-sphere](growth.md#products-with-a-finite-three-sphere) and further
+recipes supplied 1,359 of the 2,127 assignments missing at size four (reaching
+8,788 of 9,444 full quadruples; the remaining 656 lack 768 assignments at
+`ed840e63a`). Separately, four spaces built from
+[finite-set orders and trees](growth.md#finite-set-orders-and-trees) raised the
+pre-three-sphere total from 8,036 to 8,336 (at `602da0f7`); a combined replay
+with both additions and the [connector extension](connector-extension.md) has
+not yet been recorded here.
 
 A separate test starts with 704 cubes of dimension 33 and joins pairs
 of compatible additions. It excludes 120 of 140 joins. The other 20
@@ -86,13 +93,13 @@ for each sign it contains.
 
 | Sign | Assignments |
 | --- | ---: |
-| `+euler-characteristic-zero` | 871 |
-| `+finitely-many-orbits` | 448 |
-| `+semiregular` | 336 |
-| `-euler-characteristic-zero` | 274 |
-| `-finitely-generated-fundamental-group` | 217 |
-| `-torsion-free-fundamental-group` | 191 |
-| `-weakly-lindelof` | 164 |
+| `+finitely-many-orbits` | 364 |
+| `-weakly-lindelof` | 153 |
+| `-finitely-generated-fundamental-group` | 151 |
+| `+euler-characteristic-zero` | 134 |
+| `+finite-dimensional` | 100 |
+| `-countable-extent` | 72 |
+| `+cardinality-at-most-2-to-c` | 67 |
 
 All entries are gaps in the construction search. None has been used as
 a forbidden assignment. The commands below print the full list.
@@ -110,7 +117,9 @@ even when the list of properties is unchanged.
 
 | Run | Revision | Input fingerprint |
 | --- | --- | --- |
-| Torsion faces (all constructions) | `16d67ddf` | `f2c897dc26faf07bb70e07fca5748eeb3cacf3a11e92c5d674679fa5eb98d8dd` |
+| Torsion faces (finite three-sphere) | `ed840e63a` | `fda230f9da2a6fe1d08fc6935b802aff042a0d4cb793f7abc58e6df9d1ad5f1d` |
+| Torsion faces (finite-set orders and trees) | `602da0f7` | `013cae587bffd4bf39bd1528e1ec22091f36fa2739ac0f98e76cea2c2d82b143` |
+| Torsion faces (stars of chains) | `16d67ddf` | `f2c897dc26faf07bb70e07fca5748eeb3cacf3a11e92c5d674679fa5eb98d8dd` |
 | Torsion faces (chain extension) | `f6e21ded` | `d4afbfe612d0e91bc6467f399fc0ffdba145fccc90ab05e711d23702f872ad59` |
 | Torsion faces (rigid Higman products) | `5e9b8aeae` | `195f1f2ec2c5ce83ff6543050529b80e30b65edffbe2fc31e55c3c9a93372906` |
 | Global bound | `e60217fab` | `42f5288c6ea7929dc5ea513ae944f58f4094200e9bd94fd86931f89601790c77` |
@@ -154,12 +163,11 @@ PY
 These are informal leads. They have contributed no witnesses or cuts to
 the counts above.
 
-1. **Look for variants of the stars of chains.** The two
-   [stars of chains](growth.md#stars-of-chains) are neither semiregular nor
-   quasi-sober nor finite-dimensional. Many missing quadruples with
-   `-weakly-lindelof` ask for one of these properties. Reversing the order of
-   each chain, with the new least point still below $r$, would leave no
-   infinite increasing sequence, which suggests a sober space.
+1. **Look for variants of the stars of chains.** The
+   [trees of finite sets](growth.md#finite-set-orders-and-trees) reverse the order of
+   the chains and are finite-dimensional, semiregular and well-filtered. Of the 52
+   assignments with `-weakly-lindelof` still missing, 31 ask for
+   `+euler-characteristic-zero` and 12 for `+finitely-many-orbits`.
 2. **For large spaces with finitely many orbits**, try to generalise the
    [incidence construction](../../content/families/incidence-spaces/index.md).
    The countable construction uses finite multiplicities to

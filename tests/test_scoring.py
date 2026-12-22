@@ -451,14 +451,32 @@ def test_study_row_cap_exceeds_every_study_upper_bound(real_content):
     reduction. Before the constant existed both call sites used the literal 2500, which is
     what this test measures against on such code (it then fails on the studies above 2500).
     """
+    from concurrent.futures import ThreadPoolExecutor
+    import os
+
     cap = getattr(scoring, "STUDY_ROW_CAP", 2500)
     c = real_content
     th = extract_theory_cnf(c)
-    over = {}
-    for sid, s in sorted(c.slices.items()):
-        u, _backend = th.count_zfc(s.properties, ambient=s.ambient)
-        if u > cap:
-            over[sid] = u
+    # Warm the shared native ModelCounter once before worker threads call count() (which releases the GIL).
+    studies = sorted(c.slices.items())
+    if studies:
+        th._get_native_zfc_counter()
+    n_workers = min(4, len(studies), os.process_cpu_count() or 1)
+    if n_workers > 1 and not os.environ.get("PYTEST_XDIST_WORKER"):
+        def _count_one(item):
+            sid, s = item
+            u, _backend = th.count_zfc(s.properties, ambient=s.ambient)
+            return sid, u
+
+        with ThreadPoolExecutor(max_workers=n_workers) as pool:
+            counts = list(pool.map(_count_one, studies))
+        over = {sid: u for sid, u in counts if u > cap}
+    else:
+        over = {}
+        for sid, s in studies:
+            u, _backend = th.count_zfc(s.properties, ambient=s.ambient)
+            if u > cap:
+                over[sid] = u
     assert over == {}, f"studies with U above the snapshot row cap {cap}: {over}"
     # Both enumerations in the snapshot must use the cap, not a literal.
     src = inspect.getsource(scoring.capture_bounds_snapshot)

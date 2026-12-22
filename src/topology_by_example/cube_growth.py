@@ -87,38 +87,56 @@ class Sums:
 
     def row(self, assignment):
         """Realise one sign pattern, allowing a supplier to change several bits."""
-        eligible = self.pool.suppliers
+        pool = self.pool
+        eligible = pool.suppliers
+        laws = self.laws
+        neutral = pool.neutral
+        must_change = self.must_change
+        marked = pool.marked
+        euler = self.euler
         changes = []
         for p, value in assignment.items():
-            if p == HFPP and self.pool.marked or p == EULER and self.euler:
+            if (p == HFPP and marked) or (p == EULER and euler):
                 continue
-            if p not in self.laws:
+            law = laws.get(p)
+            if law is None:
                 return None
-            if value == self.laws[p]:
-                if p in self.must_change:
+            if value == law:
+                if p in must_change:
                     return None
-                eligible &= self.pool.neutral[p]
+                eligible &= neutral[p]
+                if not eligible:
+                    return None
             else:
                 changes.append(p)
         # A neutral marker differs from every selected supplier on an
         # invariant coordinate, so no supplier introduces a second copy.
-        masks = [eligible & self.pool.changed[p] for p in changes]
-        if self.pool.marked or not changes:
-            base = eligible & self.pool.root.witnesses[0]
-            if self.pool.marked:
+        changed = pool.changed
+        masks = []
+        if marked or not changes:
+            base = eligible & pool.root.witnesses[0]
+            if not base:
+                return None
+            if marked:
                 for p in changes:
-                    base &= self.pool.neutral[p]
-            masks.insert(0, base)
-        if all(masks):
-            proof = {"summands": [self.labels[_first(m)] for m in masks],
-                     "marked": self.pool.marked,
-                     "double": self.pool.marked and assignment.get(HFPP) is False}
-            if self.euler:
-                proof["euler_zero"] = assignment.get(EULER, True)
-                if self.signed:
-                    proof["corrections"] = "signed"
-            return proof
-        return None
+                    base &= neutral[p]
+                    if not base:
+                        return None
+            masks.append(base)
+        for p in changes:
+            m = eligible & changed[p]
+            if not m:
+                return None
+            masks.append(m)
+        labels = self.labels
+        proof = {"summands": [labels[(m & -m).bit_length() - 1] for m in masks],
+                 "marked": marked,
+                 "double": marked and assignment.get(HFPP) is False}
+        if euler:
+            proof["euler_zero"] = assignment.get(EULER, True)
+            if self.signed:
+                proof["corrections"] = "signed"
+        return proof
 
 
 class Witnesses:
@@ -149,12 +167,13 @@ class Witnesses:
 
     def row(self, assignment):
         possible = self.all_rows
+        masks = self.masks
         for key in assignment.items():
-            possible &= self.masks[key]
+            possible &= masks[key]
             if not possible:
                 break
         if possible:
-            return self.names[_first(possible)]
+            return self.names[(possible & -possible).bit_length() - 1]
         for sums in self.sums:
             if witness := sums.row(assignment):
                 return witness

@@ -13,6 +13,7 @@
 //! that is read here where the page is rendered ([`Table::write`], in the renderer's threads).
 
 use std::fmt::Write;
+use std::sync::atomic::Ordering;
 use std::sync::RwLock;
 
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -635,11 +636,49 @@ impl Table {
     /// under a single read lock.
     pub fn missing_batch(&self, specs: &[Spec], root: u8) -> Vec<Missing> {
         let supplied = self.supplied.read().unwrap();
-        let mut needs = Needs { supplied: &supplied, seen: Default::default(), missing: Vec::new() };
-        for spec in specs {
-            self.emit(spec, root, &mut needs);
+        let threads = tbe_kernels::par::thread_count(specs.len(), 8, 256);
+        if threads <= 1 {
+            let mut needs = Needs { supplied: &supplied, seen: Default::default(), missing: Vec::new() };
+            for spec in specs {
+                self.emit(spec, root, &mut needs);
+            }
+            return needs.missing;
         }
-        needs.missing
+        let supplied_ref = &*supplied;
+        let chunk_size = specs.len().div_ceil(threads);
+        let parts: Vec<Vec<Missing>> = std::thread::scope(|s| {
+            let handles: Vec<_> = specs
+                .chunks(chunk_size)
+                .map(|chunk| {
+                    s.spawn(move || {
+                        let mut needs = Needs {
+                            supplied: supplied_ref,
+                            seen: Default::default(),
+                            missing: Vec::new(),
+                        };
+                        for spec in chunk {
+                            self.emit(spec, root, &mut needs);
+                        }
+                        needs.missing
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|h| h.join().expect("missing_batch worker does not panic"))
+                .collect()
+        });
+        let total: usize = parts.iter().map(Vec::len).sum();
+        let mut seen: FxHashSet<Missing> = FxHashSet::with_capacity_and_hasher(total, Default::default());
+        let mut out = Vec::with_capacity(total);
+        for part in parts {
+            for m in part {
+                if seen.insert(m) {
+                    out.push(m);
+                }
+            }
+        }
+        out
     }
 
     /// The markup of `spec` on a page with this root (everything it needs supplied).
@@ -1351,10 +1390,24 @@ impl<'a> Noter<'a> {
             self.out.push_str("<a href=\"#");
             self.out.push_str(&self.at_buf);
             self.out.push_str("\">");
-            let mut href = String::with_capacity(self.at_buf.len() + 1);
-            href.push('#');
-            href.push_str(&self.at_buf);
-            self.item_links.push((href, a1));
+            let mut emit = true;
+            if let Some(d) = self.dedup.as_deref_mut() {
+                if !self.table.spaces[space as usize].member {
+                    emit = !d.in_standalone_space && d.want_page_self_prop(p);
+                }
+            }
+            if emit {
+                let mut href = String::with_capacity(self.at_buf.len() + 1);
+                href.push('#');
+                href.push_str(&self.at_buf);
+                if self.table.spaces[space as usize].member {
+                    if self.dedup.as_deref_mut().is_none_or(|d| d.want_href(&href)) {
+                        self.item_links.push((href, a1));
+                    }
+                } else {
+                    self.item_links.push((href, a1));
+                }
+            }
             self.slot(Slot::new(PROP_NAME, 0, p, 0));
             self.out.push_str("</a></th>\n      <td>");
             self.fixed_value(cell.value);
@@ -1410,10 +1463,24 @@ impl<'a> Noter<'a> {
             self.out.push_str("<a href=\"#");
             self.out.push_str(&self.at_buf);
             self.out.push_str("\">");
-            let mut href = String::with_capacity(self.at_buf.len() + 1);
-            href.push('#');
-            href.push_str(&self.at_buf);
-            self.item_links.push((href, a1));
+            let mut emit = true;
+            if let Some(d) = self.dedup.as_deref_mut() {
+                if !self.table.spaces[space as usize].member {
+                    emit = !d.in_standalone_space && d.want_page_self_prop(p);
+                }
+            }
+            if emit {
+                let mut href = String::with_capacity(self.at_buf.len() + 1);
+                href.push('#');
+                href.push_str(&self.at_buf);
+                if self.table.spaces[space as usize].member {
+                    if self.dedup.as_deref_mut().is_none_or(|d| d.want_href(&href)) {
+                        self.item_links.push((href, a1));
+                    }
+                } else {
+                    self.item_links.push((href, a1));
+                }
+            }
             self.how(index, false);
             self.out.push_str("</a>");
             self.draft(cell);
@@ -1518,10 +1585,28 @@ impl<'a> Noter<'a> {
                 self.out.push_str("<a href=\"#");
                 self.out.push_str(&self.at_buf);
                 self.out.push_str("\">");
-                let mut href = String::with_capacity(self.at_buf.len() + 1);
-                href.push('#');
-                href.push_str(&self.at_buf);
-                self.item_links.push((href, a));
+                let mut emit = true;
+                let member = self.table.spaces[space as usize].member;
+                if let Some(d) = self.dedup.as_deref_mut() {
+                    if !member {
+                        let guaranteed_on_page = d.in_standalone_space
+                            && ((x.property as usize) < self.table.main
+                                || self.table.listed[space as usize].contains(&x.property));
+                        emit = !guaranteed_on_page && d.want_page_self_prop(x.property);
+                    }
+                }
+                if emit {
+                    let mut href = String::with_capacity(self.at_buf.len() + 1);
+                    href.push('#');
+                    href.push_str(&self.at_buf);
+                    if member {
+                        if self.dedup.as_deref_mut().is_none_or(|d| d.want_href(&href)) {
+                            self.item_links.push((href, a));
+                        }
+                    } else {
+                        self.item_links.push((href, a));
+                    }
+                }
                 self.slot(Slot::new(PRED_THIS, 0, x.property, x.value as u32));
             } else {
                 let pid = &self.table.properties[x.property as usize];
@@ -1556,9 +1641,275 @@ impl<'a> Noter<'a> {
 
     fn column(&mut self, property: u32, root: u8) {
         let id = &self.table.properties[property as usize];
-        let id_plain = is_plain_attr(id);
-        self.out.reserve(self.table.space_order.len() * 220);
-        for &space in &self.table.space_order {
+        let id_plain = self
+            .supplied
+            .prop_plain_attr
+            .get(property as usize)
+            .copied()
+            .unwrap_or_else(|| is_plain_attr(id));
+        let space_order = &self.table.space_order;
+        self.out.reserve(space_order.len() * 220);
+
+        // Fast path: per-directory dedup active and root < 2. Uses flat O(1) slot arrays,
+        // single coalesced Region, and skips duplicate `a2` links (guaranteed identical to `a1`
+        // emitted on the exact same row and page).
+        let supplied = self.supplied;
+        if let Some(d) = self.dedup.as_deref_mut() {
+            if (root as usize) < 2
+                && supplied.flat_space_filter.len() == self.table.spaces.len()
+                && supplied.flat_space_proofs[root as usize].len() == self.table.spaces.len()
+                && supplied.flat_space_name.len() == self.table.spaces.len()
+            {
+                let r = root as usize;
+                let flat_filter = supplied.flat_space_filter.as_slice();
+                let flat_proofs = supplied.flat_space_proofs[r].as_slice();
+                let flat_name = supplied.flat_space_name.as_slice();
+                let entries = &supplied.slot_entries;
+                let cells = &self.table.cells;
+                let n_props = self.table.properties.len() as u32;
+                let cell_how = supplied.cell_how.as_slice();
+                let hows = supplied.hows.as_slice();
+                let fixed_values = &self.table.fixed.values;
+                let fixed_values_links = &supplied.fixed_values_links;
+                let drafts = self.table.drafts;
+                let draft_html = &self.table.fixed.draft;
+                let draft_links = &supplied.fixed_draft_links;
+                let hrefs = &mut d.hrefs;
+                let page_hrefs = &mut d.page_hrefs;
+
+                let mut reg_open = false;
+                let mut reg_start = 0usize;
+                let mut reg_end = 0usize;
+                let mut reg_links: Vec<(String, u32)> = Vec::with_capacity(space_order.len());
+                let mut wrote_math = self.wrote_math;
+                let out = &mut *self.out;
+
+                #[inline]
+                fn want(hrefs: &mut FxHashSet<String>, page_hrefs: &mut FxHashSet<String>, href: &str) -> bool {
+                    if href.is_empty() || href.starts_with('?') {
+                        return true;
+                    }
+                    if href.starts_with('#') {
+                        if page_hrefs.contains(href) {
+                            return false;
+                        }
+                        page_hrefs.insert(href.to_owned());
+                        return true;
+                    }
+                    if hrefs.contains(href) {
+                        return false;
+                    }
+                    hrefs.insert(href.to_owned());
+                    true
+                }
+
+                for &space in space_order {
+                    let s_idx = space as usize;
+                    let index = space * n_props + property;
+                    let cell = &cells[index as usize];
+                    let sf_id = flat_filter[s_idx];
+                    let sp_id = flat_proofs[s_idx];
+                    let sn_id = flat_name[s_idx];
+
+                    out.push_str("      ");
+                    let item_start = out.len();
+                    let mut item_ok = id_plain;
+                    let links_mark = reg_links.len();
+                    let base_off = if reg_open { (item_start - reg_start) as u32 } else { 0u32 };
+
+                    out.push_str("<tr data-filter=\"");
+                    if sf_id > 0 {
+                        let entry = &entries[sf_id as usize - 1];
+                        wrote_math |= entry.has_math;
+                        out.push_str(&entry.html);
+                        if entry.links.is_none() {
+                            item_ok = false;
+                        }
+                    }
+                    out.push_str("\"><th scope=\"row\">");
+                    let a1 = base_off + (out.len() - item_start) as u32;
+                    out.push_str("<a href=\"");
+                    let pref: Option<&str> = if sp_id > 0 {
+                        let entry = &entries[sp_id as usize - 1];
+                        wrote_math |= entry.has_math;
+                        out.push_str(&entry.html);
+                        if entry.links.is_none() {
+                            item_ok = false;
+                            None
+                        } else {
+                            Some(&entry.html)
+                        }
+                    } else {
+                        Some("")
+                    };
+                    out.push_str(id);
+                    out.push_str("\">");
+                    let a1_dedupable = if let Some(pref) = pref {
+                        let mut href = String::with_capacity(pref.len() + id.len());
+                        href.push_str(pref);
+                        href.push_str(id);
+                        let dedupable = !pref.is_empty() && !pref.starts_with('?');
+                        // Each `(space, property)` link `../spaces/<sid>.html#p-<pid>` is unique
+                        // to this property's page, so emit `a1` directly without inserting 800k
+                        // one-off strings into `d.hrefs`, and skip the identical `a2` below.
+                        reg_links.push((href, a1));
+                        dedupable
+                    } else {
+                        false
+                    };
+                    if sn_id > 0 {
+                        let entry = &entries[sn_id as usize - 1];
+                        wrote_math |= entry.has_math;
+                        let off = base_off + (out.len() - item_start) as u32;
+                        out.push_str(&entry.html);
+                        match &entry.links {
+                            Some(links) => {
+                                if !links.is_empty() {
+                                    for (h, o) in links.iter() {
+                                        if want(hrefs, page_hrefs, h) {
+                                            reg_links.push((String::from(&**h), off + *o));
+                                        }
+                                    }
+                                }
+                            }
+                            None => item_ok = false,
+                        }
+                    }
+                    out.push_str("</a></th>\n      <td>");
+                    {
+                        let val_idx = cell.value as usize;
+                        let off = base_off + (out.len() - item_start) as u32;
+                        out.push_str(&fixed_values[val_idx]);
+                        match &fixed_values_links[val_idx] {
+                            Some(links) => {
+                                if !links.is_empty() {
+                                    for (h, o) in links.iter() {
+                                        if want(hrefs, page_hrefs, h) {
+                                            reg_links.push((String::from(&**h), off + *o));
+                                        }
+                                    }
+                                }
+                            }
+                            None => item_ok = false,
+                        }
+                    }
+                    if !cell.has(DERIVATION) && cell.value != INDEPENDENT && !cell.has(EXPLAINED) {
+                        out.push_str("</td>\n      <td>");
+                        let hn = cell_how.get(index as usize).copied().unwrap_or(0);
+                        if hn > 0 {
+                            let entry = &hows[hn as usize - 1];
+                            wrote_math |= entry.has_math[1];
+                            let off = base_off + (out.len() - item_start) as u32;
+                            out.push_str(&entry.html[1]);
+                            match &entry.links[1] {
+                                Some(links) => {
+                                    if !links.is_empty() {
+                                        for (h, o) in links.iter() {
+                                            if want(hrefs, page_hrefs, h) {
+                                                reg_links.push((String::from(&**h), off + *o));
+                                            }
+                                        }
+                                    }
+                                }
+                                None => item_ok = false,
+                            }
+                        }
+                    } else {
+                        out.push_str("</td>\n      <td>");
+                        let a2 = base_off + (out.len() - item_start) as u32;
+                        out.push_str("<a href=\"");
+                        if let Some(pref) = pref {
+                            out.push_str(pref);
+                            if !a1_dedupable {
+                                let mut href = String::with_capacity(pref.len() + id.len());
+                                href.push_str(pref);
+                                href.push_str(id);
+                                reg_links.push((href, a2));
+                            }
+                        } else if sp_id > 0 {
+                            out.push_str(&entries[sp_id as usize - 1].html);
+                        }
+                        out.push_str(id);
+                        out.push_str("\">");
+                        let hn = cell_how.get(index as usize).copied().unwrap_or(0);
+                        if hn > 0 {
+                            let entry = &hows[hn as usize - 1];
+                            wrote_math |= entry.has_math[1];
+                            let off = base_off + (out.len() - item_start) as u32;
+                            out.push_str(&entry.html[1]);
+                            match &entry.links[1] {
+                                Some(links) => {
+                                    if !links.is_empty() {
+                                        for (h, o) in links.iter() {
+                                            if want(hrefs, page_hrefs, h) {
+                                                reg_links.push((String::from(&**h), off + *o));
+                                            }
+                                        }
+                                    }
+                                }
+                                None => item_ok = false,
+                            }
+                        }
+                        out.push_str("</a>");
+                        if !cell.has(EXPLAINED) && drafts && !cell.has(LEAN) {
+                            let off = base_off + (out.len() - item_start) as u32;
+                            out.push_str(draft_html);
+                            match draft_links {
+                                Some(links) => {
+                                    if !links.is_empty() {
+                                        for (h, o) in links.iter() {
+                                            if want(hrefs, page_hrefs, h) {
+                                                reg_links.push((String::from(&**h), off + *o));
+                                            }
+                                        }
+                                    }
+                                }
+                                None => item_ok = false,
+                            }
+                        }
+                    }
+                    out.push_str("\n</td>\n      </tr>");
+                    let item_end = out.len();
+                    out.push('\n');
+
+                    if item_ok {
+                        if !reg_open {
+                            reg_start = item_start;
+                            reg_open = true;
+                        }
+                        reg_end = item_end;
+                    } else {
+                        reg_links.truncate(links_mark);
+                        if reg_open {
+                            self.regions.push(Region {
+                                start: reg_start,
+                                end: reg_end,
+                                links: std::mem::take(&mut reg_links),
+                                ids: Vec::new(),
+                                landmarks: Vec::new(),
+                                whole: true,
+                            });
+                            reg_open = false;
+                        }
+                    }
+                }
+                if reg_open {
+                    self.regions.push(Region {
+                        start: reg_start,
+                        end: reg_end,
+                        links: reg_links,
+                        ids: Vec::new(),
+                        landmarks: Vec::new(),
+                        whole: true,
+                    });
+                    self.open = true;
+                }
+                self.wrote_math = wrote_math;
+                return;
+            }
+        }
+
+        for &space in space_order {
             let index = self.table.cell_index(space, property);
             let cell = &self.table.cells[index as usize];
             self.out.push_str("      ");
@@ -1677,14 +2028,34 @@ impl<'a> Noter<'a> {
                 let flat_pred_it = supplied.flat_pred_it.as_slice();
                 let n_cells_words = cells.len().div_ceil(64);
                 let n_spaces_words = self.table.spaces.len().div_ceil(64);
-                let derived_bits = d
-                    .derived_cells
-                    .entry((table_ptr, root))
-                    .or_insert_with(|| vec![0u64; n_cells_words]);
-                let space_bits = d
-                    .space_links
-                    .entry((table_ptr, root))
-                    .or_insert_with(|| vec![0u64; n_spaces_words]);
+                let shared_derived_arc = d
+                    .shared_derived
+                    .as_ref()
+                    .filter(|(p, rt, bits)| *p == table_ptr && *rt == root && bits.len() >= n_cells_words)
+                    .map(|(_, _, bits)| bits.clone());
+                let shared_space_arc = d
+                    .shared_space
+                    .as_ref()
+                    .filter(|(p, rt, bits)| *p == table_ptr && *rt == root && bits.len() >= n_spaces_words)
+                    .map(|(_, _, bits)| bits.clone());
+                let mut local_derived_bits = if shared_derived_arc.is_none() {
+                    Some(
+                        d.derived_cells
+                            .entry((table_ptr, root))
+                            .or_insert_with(|| vec![0u64; n_cells_words]),
+                    )
+                } else {
+                    None
+                };
+                let mut local_space_bits = if shared_space_arc.is_none() {
+                    Some(
+                        d.space_links
+                            .entry((table_ptr, root))
+                            .or_insert_with(|| vec![0u64; n_spaces_words]),
+                    )
+                } else {
+                    None
+                };
                 let hrefs = &mut d.hrefs;
                 let page_hrefs = &mut d.page_hrefs;
 
@@ -1742,10 +2113,26 @@ impl<'a> Noter<'a> {
                                 if !links.is_empty() {
                                     let sw = s_idx >> 6;
                                     let sm = 1u64 << (s_idx & 63);
-                                    if space_bits[sw] & sm == 0 {
-                                        if entry.all_dedup {
-                                            space_bits[sw] |= sm;
+                                    let emit_space = if let Some(ref sb) = shared_space_arc {
+                                        if sb[sw].load(Ordering::Relaxed) & sm != 0 {
+                                            false
+                                        } else if entry.all_dedup {
+                                            sb[sw].fetch_or(sm, Ordering::Relaxed) & sm == 0
+                                        } else {
+                                            true
                                         }
+                                    } else {
+                                        let space_bits = local_space_bits.as_deref_mut().unwrap();
+                                        if space_bits[sw] & sm != 0 {
+                                            false
+                                        } else {
+                                            if entry.all_dedup {
+                                                space_bits[sw] |= sm;
+                                            }
+                                            true
+                                        }
+                                    };
+                                    if emit_space {
                                         for (h, o) in links.iter() {
                                             if want(hrefs, page_hrefs, h) {
                                                 reg_links.push((String::from(&**h), off + *o));
@@ -1779,17 +2166,29 @@ impl<'a> Noter<'a> {
                         let cw = (index as usize) >> 6;
                         let cm = 1u64 << (index & 63);
                         let is_dedupable = !pref.is_empty() && !pref.starts_with('#') && !pref.starts_with('?');
-                        let skip = if is_dedupable {
-                            if derived_bits[cw] & cm != 0 {
-                                true
+                        if is_dedupable {
+                            let emit_cell = if let Some(ref db) = shared_derived_arc {
+                                db[cw].load(Ordering::Relaxed) & cm == 0
+                                    && (db[cw].fetch_or(cm, Ordering::Relaxed) & cm) == 0
                             } else {
-                                derived_bits[cw] |= cm;
-                                false
+                                let derived_bits = local_derived_bits.as_deref_mut().unwrap();
+                                if derived_bits[cw] & cm != 0 {
+                                    false
+                                } else {
+                                    derived_bits[cw] |= cm;
+                                    true
+                                }
+                            };
+                            if emit_cell {
+                                // `derived_bits` / `shared_derived` already deduplicates every
+                                // `(space, property)` cell link to at most one emission, so emit
+                                // directly without inserting ~800k one-off strings into `d.hrefs`.
+                                let mut href = String::with_capacity(pref.len() + pid.len());
+                                href.push_str(pref);
+                                href.push_str(pid);
+                                reg_links.push((href, a_off));
                             }
                         } else {
-                            false
-                        };
-                        if !skip {
                             let mut href = String::with_capacity(pref.len() + pid.len());
                             href.push_str(pref);
                             href.push_str(pid);

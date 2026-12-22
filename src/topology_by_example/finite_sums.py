@@ -133,7 +133,7 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
     ordered_keys: list[frozenset[int]] = []
     pending: list[tuple[frozenset[int], Mapping[str, bool]]] = []
     for row in rows:
-        key = frozenset(theory.lit(p, v) for p, v in row.items())
+        key = frozenset([var[p] if v else -var[p] for p, v in row.items()])
         if key in seen:
             continue
         seen.add(key)
@@ -144,18 +144,31 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
         base_sat = theory._get_native_zfc_sat() if hasattr(theory, "_get_native_zfc_sat") else None
         if base_sat is not None and hasattr(base_sat, "forced_literals"):
             probe_vars = list(range(1, nvars + 1))
-            for key, row in pending:
-                known = sorted(key)
-                res = base_sat.forced_literals(known, probe_vars)
-                if res is None:
-                    raise ValueError(f"inconsistent sum input: {row}")
-                result = dict(row)
-                for l in res:
-                    idx = l if l > 0 else -l
-                    p = all_props[idx - 1]
-                    if p not in result:
-                        result[p] = l > 0
-                cache[key] = result
+            if len(pending) >= 4 and hasattr(base_sat, "forced_literals_batch"):
+                batch_res = base_sat.forced_literals_batch([sorted(key) for key, _ in pending], probe_vars)
+                for (key, row), res in zip(pending, batch_res, strict=True):
+                    if res is None:
+                        raise ValueError(f"inconsistent sum input: {row}")
+                    result = dict(row)
+                    for l in res:
+                        idx = l if l > 0 else -l
+                        p = all_props[idx - 1]
+                        if p not in result:
+                            result[p] = l > 0
+                    cache[key] = result
+            else:
+                for key, row in pending:
+                    known = sorted(key)
+                    res = base_sat.forced_literals(known, probe_vars)
+                    if res is None:
+                        raise ValueError(f"inconsistent sum input: {row}")
+                    result = dict(row)
+                    for l in res:
+                        idx = l if l > 0 else -l
+                        p = all_props[idx - 1]
+                        if p not in result:
+                            result[p] = l > 0
+                    cache[key] = result
         else:
             import weakref
 
@@ -293,6 +306,28 @@ def count_cnf(rows: set[str], marker: int, *, project: Iterable[int] | None = No
     if not rows:
         return 0
     n = len(next(iter(rows)))
+    indices: list[int] | None = None
+    if project is not None:
+        indices = sorted(set(project))
+        if not indices or indices[0] < 0 or indices[-1] >= n:
+            raise ValueError("expected a nonempty projection onto output columns")
+    if 24 < n <= 256 and 0 <= marker <= 2:
+        try:
+            from ._query import (
+                count_finite_sums as _rust_count_finite_sums,
+                count_finite_sums_projected as _rust_count_finite_sums_projected,
+            )
+        except ImportError:
+            _rust_count_finite_sums = None
+            _rust_count_finite_sums_projected = None
+        if indices is None and _rust_count_finite_sums is not None:
+            val = _rust_count_finite_sums([(sorted(rows), int(marker))], False)[0]
+            if val is not None:
+                return val
+        elif indices is not None and _rust_count_finite_sums_projected is not None:
+            val = _rust_count_finite_sums_projected(sorted(rows), int(marker), indices)
+            if val is not None:
+                return val
     covers = [[] for _ in range(n)]
     clauses = [(n - j,) for j in range(marker)]
     if not marker and "0" * n not in rows:
@@ -305,11 +340,8 @@ def count_cnf(rows: set[str], marker: int, *, project: Iterable[int] | None = No
             if bit == "1":
                 covers[i].append(j)
     clauses.extend((-i, *cover) for i, cover in enumerate(covers, 1))
-    if project is None:
+    if indices is None:
         return exact_model_count(n + len(rows), clauses)[0]
-    indices = sorted(set(project))
-    if not indices or indices[0] < 0 or indices[-1] >= n:
-        raise ValueError("expected a nonempty projection onto output columns")
     return exact_model_count(n + len(rows), clauses, [i + 1 for i in indices])[0]
 
 

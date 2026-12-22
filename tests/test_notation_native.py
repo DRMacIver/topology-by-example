@@ -40,11 +40,14 @@ def _strings(node):
 
 
 def test_catalogue_strings_and_mutations() -> None:
+    import os
+
     catalogue = json.loads((ROOT / "notes/open-problems-survey/catalogue.json").read_text(encoding="utf-8"))
     real = sorted(set(_strings(catalogue)))
     rng = random.Random(0)
+    samples: list[str] = []
     for text in rng.sample(real, min(len(real), 6000)):
-        _same(text)
+        samples.append(text)
         start = rng.randrange(len(text) + 1)
         chars = list(text[start:start + rng.randrange(5, 60)])
         for _ in range(rng.randrange(1, 6)):
@@ -53,5 +56,43 @@ def test_catalogue_strings_and_mutations() -> None:
                 chars[at:at] = rng.choice(PIECES)
             elif chars:
                 del chars[min(at, len(chars) - 1)]
-        _same("".join(chars))
-        _same("".join(rng.choice(PIECES) for _ in range(rng.randrange(1, 14))))
+        samples.append("".join(chars))
+        samples.append("".join(rng.choice(PIECES) for _ in range(rng.randrange(1, 14))))
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers > 1 and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        children: list[tuple[int, int]] = []
+        for idx in range(n_workers):
+            chunk = samples[idx::n_workers]
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(r_fd)
+                err = ""
+                try:
+                    for text in chunk:
+                        _same(text)
+                except BaseException as exc:
+                    err = f"{type(exc).__name__}: {exc}"
+                try:
+                    if err:
+                        os.write(w_fd, err.encode("utf-8", errors="replace"))
+                finally:
+                    os.close(w_fd)
+                    os._exit(1 if err else 0)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        errors: list[str] = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            if status != 0:
+                msg = b"".join(parts).decode("utf-8", errors="replace")
+                errors.append(msg or f"worker exited with status {status}")
+        if errors:
+            raise AssertionError("; ".join(errors))
+        return
+    for text in samples:
+        _same(text)

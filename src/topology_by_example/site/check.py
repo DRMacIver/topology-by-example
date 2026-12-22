@@ -24,11 +24,38 @@ from .. import _query
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 #: elements whose end tag HTML lets you omit; we always close them, so treat them like the rest
 _UNRENDERED = re.compile(r"\{\{\s*[A-Za-z_]|\{%|%\}")
-# Balanced single-line syntax-highlighting spans emitted by lean_pages.highlight carry only
-# a CSS class and no ids, links, landmarks, resources, or newlines; unwrapping them before
-# HTMLParser preserves exact text, line numbers, tag-stack checks, and error diagnostics while
-# skipping ~99% of tags on Lean module pages.
+# Balanced single-line inert elements (carrying no ids, links, landmarks, resources, styles,
+# nested tags, or newlines); unwrapping them outside scripts/styles/comments preserves exact
+# text, line numbers, tag-stack checks, and diagnostics while skipping the vast majority of
+# trivial tags on Lean, space, property, family, monograph, and theorem pages.
 _TRIVIAL_LEAN_SPAN = re.compile(r'<span class="l[cknos]">([^<>\r\n]*)</span>')
+_TRIVIAL_SPAN_CLASS = re.compile(r'<span class="[^<>"\r\n]*">([^<>\r\n]*)</span>')
+_TRIVIAL_TAG = re.compile(
+    r'<(span|td|th|p|li|em|strong|b|i|sub|sup|small|dt|dd|h[2-6])'
+    r'(?:\s+(?:class|aria-hidden|title|colspan|rowspan|scope|data-[a-z-]+)="[^<>"\r\n]*")*'
+    r'>([^<>\r\n]*)</\1>'
+)
+# Balanced single-line <code>...</code> without attributes: pushes/pops in_code and discards data
+# (no ids, links, landmarks, resources, or newlines), so removing it preserves every scan field.
+_TRIVIAL_CODE = re.compile(r'<code>[^<>\r\n]*</code>')
+# Inside <pre><code>...</code></pre>, after _TRIVIAL_SPAN_CLASS strips syntax spans, every remaining
+# tag in a Lean code block is typically `<a href="...">ident</a>` or `<a class="ln" href="...">ident</a>`.
+_CODE_A_OR_NL = re.compile(r'(\n)|<a (?:class="[^"<>&\'\r\n]*" )?href="([^"<>&\'\r\n]+)">[^<\r\n]*</a>')
+
+
+def _scripts_free_of_lt(text: str) -> bool:
+    """True iff every ``<script...>...</script>`` block is balanced and contains no ``<`` inside."""
+    pos = 0
+    while True:
+        start = text.find("<script", pos)
+        if start < 0:
+            return text.find("</script>", pos) < 0
+        end = text.find("</script>", start + 7)
+        if end < 0:
+            return False
+        if "<" in text[start + 1 : end]:
+            return False
+        pos = end + 9
 
 
 class _Page(HTMLParser):
@@ -47,6 +74,7 @@ class _Page(HTMLParser):
         self.landmarks: list[tuple[str, str | None, str | None, str | None]] = []
 
     def handle_starttag(self, tag, attrs):
+        lineno = self.lineno
         if attrs:
             id_val = href_val = src_val = aria_label = cls_val = None
             for k, v in attrs:
@@ -64,16 +92,16 @@ class _Page(HTMLParser):
                 self.landmarks.append((tag, id_val, aria_label, cls_val))
             if id_val:
                 if id_val in self.ids:
-                    self.problems.append(f"line {self.getpos()[0]}: duplicate id {id_val!r}")
+                    self.problems.append(f"line {lineno}: duplicate id {id_val!r}")
                 self.ids.add(id_val)
             if href_val is not None:
-                self.links.append((href_val, self.getpos()[0]))
+                self.links.append((href_val, lineno))
             if src_val is not None:
-                self.links.append((src_val, self.getpos()[0]))
+                self.links.append((src_val, lineno))
         elif tag in ("nav", "main"):
             self.landmarks.append((tag, None, None, None))
         if tag not in VOID:
-            self.stack.append((tag, self.getpos()[0]))
+            self.stack.append((tag, lineno))
         if tag == "script":
             self.in_script = True
         elif tag in ("pre", "code"):
@@ -82,6 +110,7 @@ class _Page(HTMLParser):
     def handle_startendtag(self, tag, attrs):
         # <x/>: self-closing (MathML may use it); record ids and links but push nothing
         if attrs:
+            lineno = self.lineno
             id_val = href_val = src_val = None
             for k, v in attrs:
                 if k == "id":
@@ -93,9 +122,9 @@ class _Page(HTMLParser):
             if id_val:
                 self.ids.add(id_val)
             if href_val is not None:
-                self.links.append((href_val, self.getpos()[0]))
+                self.links.append((href_val, lineno))
             if src_val is not None:
-                self.links.append((src_val, self.getpos()[0]))
+                self.links.append((src_val, lineno))
 
     def handle_endtag(self, tag):
         if tag in ("pre", "code") and self.in_code:
@@ -105,11 +134,11 @@ class _Page(HTMLParser):
         if tag in VOID:
             return
         if not self.stack:
-            self.problems.append(f"line {self.getpos()[0]}: </{tag}> with nothing open")
+            self.problems.append(f"line {self.lineno}: </{tag}> with nothing open")
             return
         top, line = self.stack[-1]
         if top != tag:
-            self.problems.append(f"line {self.getpos()[0]}: </{tag}> closes <{top}> opened at line {line}")
+            self.problems.append(f"line {self.lineno}: </{tag}> closes <{top}> opened at line {line}")
             # recover: pop to the matching tag if there is one
             for i in range(len(self.stack) - 1, -1, -1):
                 if self.stack[i][0] == tag:
@@ -129,7 +158,14 @@ def parse_page(path: Path, parser: type[_Page] | None = None) -> _Page:
 
 def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
     p = (parser or _Page)()
-    if '<span class="l' in text:
+    if "<!--" not in text and "<style" not in text and "<STYLE" not in text and "<SCRIPT" not in text:
+        if "<script" not in text or _scripts_free_of_lt(text):
+            if "<code>" in text:
+                text = _TRIVIAL_CODE.sub("", text)
+            if '<span class="' in text:
+                text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+            text = _TRIVIAL_TAG.sub(r"\2", text)
+    elif '<span class="l' in text:
         text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
     p.feed(text)
     p.close()
@@ -671,6 +707,16 @@ def _css_problems(out: Path) -> list[str]:
     return problems
 
 
+_PLAIN_START_TAGS = frozenset({
+    "td", "li", "tr", "th", "p", "ul", "dt", "dd", "div", "span",
+    "summary", "details", "h2", "h3", "h4", "h5", "h6", "section", "strong", "em",
+    "b", "i", "sub", "sup", "small", "header", "footer", "aside",
+    "tbody", "thead", "table", "dl", "ol", "h1", "caption", "article",
+})
+_PLAIN_END_TAGS = _PLAIN_START_TAGS | frozenset({"a"})
+_STARTTAGOPEN = html.parser.starttagopen
+
+
 class _PageAndResources(_Page):
     """One parse of a page that collects what both :class:`_Page` and :class:`_Resources` do.
     Their handlers keep separate state, so each sees exactly the events it would see alone."""
@@ -680,22 +726,511 @@ class _PageAndResources(_Page):
     def __init__(self) -> None:
         super().__init__()
         _Resources._init_resources(self)
+        self._stack_append = self.stack.append
+        self._stack_pop = self.stack.pop
+        self._links_append = self.links.append
+        self._text_append = self.text.append
+
+    def goahead(self, end):
+        if not self.convert_charrefs:
+            return super().goahead(end)
+        rawdata = self.rawdata
+        n = len(rawdata)
+        i = 0
+        find = rawdata.find
+        lineno = self.lineno
+        stack = self.stack
+        stack_append = self._stack_append
+        stack_pop = self._stack_pop
+        links_append = self._links_append
+        text_append = self._text_append
+        ids = self.ids
+        ids_add = ids.add
+        problems_append = self.problems.append
+        plain_start = _PLAIN_START_TAGS
+        plain_end = _PLAIN_END_TAGS
+        starttagopen = _STARTTAGOPEN
+        in_code = self.in_code
+        in_script = self.in_script
+
+        while i < n:
+            if self.cdata_elem:
+                m = self.interesting.search(rawdata, i)
+                if not m:
+                    break
+                j = m.start()
+                if i < j:
+                    chunk = rawdata[i:j]
+                    self.lineno = lineno
+                    self.handle_data(unescape(chunk) if (self._escapable and "&" in chunk) else chunk)
+                    if "\n" in chunk:
+                        lineno += chunk.count("\n")
+                    i = j
+                self.lineno = lineno
+                k = self.parse_endtag(i)
+                if k < 0:
+                    self.rawdata = rawdata[i:]
+                    return super().goahead(end)
+                if "\n" in rawdata[i:k]:
+                    lineno += rawdata.count("\n", i, k)
+                in_code = self.in_code
+                in_script = self.in_script
+                i = k
+                continue
+            j = find("<", i)
+            if j < 0:
+                if not end:
+                    self.lineno = lineno
+                    self.rawdata = rawdata[i:]
+                    return super().goahead(end)
+                j = n
+            if i < j:
+                if self._style or self._script:
+                    chunk = rawdata[i:j]
+                    self.lineno = lineno
+                    self.handle_data(unescape(chunk) if "&" in chunk else chunk)
+                    if "\n" in chunk:
+                        lineno += chunk.count("\n")
+                elif not in_script and not in_code:
+                    chunk = rawdata[i:j]
+                    text_append(unescape(chunk) if "&" in chunk else chunk)
+                    if "\n" in chunk:
+                        lineno += chunk.count("\n")
+                else:
+                    if find("\n", i, j) >= 0:
+                        lineno += rawdata.count("\n", i, j)
+                i = j
+                if i == n:
+                    break
+            nxt = rawdata[i + 1 : i + 2]
+            if nxt == "/":
+                gt = find(">", i + 2)
+                if gt > i + 2:
+                    tag = rawdata[i + 2 : gt]
+                    if tag in plain_end and stack and stack[-1][0] == tag:
+                        self._style = False
+                        self._script = False
+                        stack_pop()
+                        i = gt + 1
+                        continue
+                    if (tag == "code" or tag == "pre") and stack and stack[-1][0] == tag:
+                        self._style = False
+                        self._script = False
+                        if in_code:
+                            in_code -= 1
+                            self.in_code = in_code
+                        stack_pop()
+                        i = gt + 1
+                        continue
+                self.lineno = lineno
+                k = self.parse_endtag(i)
+                if k < 0:
+                    self.rawdata = rawdata[i:]
+                    return super().goahead(end)
+                if "\n" in rawdata[i:k]:
+                    lineno += rawdata.count("\n", i, k)
+                in_code = self.in_code
+                in_script = self.in_script
+                i = k
+                continue
+            if "a" <= nxt <= "z":
+                gt = find(">", i + 1)
+                if gt > i + 1:
+                    inner = rawdata[i + 1 : gt]
+                    if inner in plain_start:
+                        self._style = False
+                        self._script = False
+                        stack_append((inner, lineno))
+                        i = gt + 1
+                        continue
+                    if inner == "code" or inner == "pre":
+                        self._style = False
+                        self._script = False
+                        if inner == "code" and in_code >= 1:
+                            end_code = find("</code>", gt + 1)
+                            if end_code > gt + 1:
+                                block = rawdata[gt + 1 : end_code]
+                                n_lt = block.count("<")
+                                if n_lt == 0:
+                                    if "\n" in block:
+                                        lineno += block.count("\n")
+                                    i = end_code + 7
+                                    continue
+                                if (n_lt & 1) == 0 and "<span" not in block and "<!--" not in block and "<code" not in block:
+                                    cur_line = lineno
+                                    found_links: list[tuple[str, int]] = []
+                                    ok_block = True
+                                    for m in _CODE_A_OR_NL.finditer(block):
+                                        if m.group(1) is not None:
+                                            cur_line += 1
+                                        else:
+                                            href = m.group(2)
+                                            if href == "#main":
+                                                ok_block = False
+                                                break
+                                            found_links.append((href, cur_line))
+                                    if ok_block and len(found_links) * 2 == n_lt:
+                                        self.links.extend(found_links)
+                                        lineno = cur_line
+                                        i = end_code + 7
+                                        continue
+                        stack_append((inner, lineno))
+                        in_code += 1
+                        self.in_code = in_code
+                        i = gt + 1
+                        continue
+                    if inner == "br":
+                        self._style = False
+                        self._script = False
+                        i = gt + 1
+                        continue
+                    if inner.startswith("a ") and "<" not in inner and "'" not in inner and "\n" not in inner:
+                        if inner.startswith('a href="'):
+                            q2 = inner.find('"', 8)
+                            ok_a = (
+                                q2 == len(inner) - 1
+                                or (
+                                    q2 > 8
+                                    and inner.startswith(' title="', q2 + 1)
+                                    and inner.endswith('"')
+                                    and inner.find('"', q2 + 9) == len(inner) - 1
+                                )
+                            )
+                            if ok_a:
+                                href = inner[8:q2]
+                                if "&" not in href:
+                                    if href == "#main":
+                                        self.landmarks.append(("a", None, None, None))
+                                    links_append((href, lineno))
+                                    self._style = False
+                                    self._script = False
+                                    body_start = gt + 1
+                                    lt2 = find("<", body_start)
+                                    if lt2 >= body_start and rawdata.startswith("</a>", lt2):
+                                        if not in_script and not in_code:
+                                            if lt2 > body_start:
+                                                chunk = rawdata[body_start:lt2]
+                                                text_append(unescape(chunk) if "&" in chunk else chunk)
+                                                if "\n" in chunk:
+                                                    lineno += chunk.count("\n")
+                                        elif find("\n", body_start, lt2) >= 0:
+                                            lineno += rawdata.count("\n", body_start, lt2)
+                                        i = lt2 + 4
+                                        continue
+                                    stack_append(("a", lineno))
+                                    i = body_start
+                                    continue
+                        elif inner.startswith('a class="'):
+                            q2 = inner.find('"', 9)
+                            if q2 > 9 and inner.startswith(' href="', q2 + 1) and inner.endswith('"') and inner.find('"', q2 + 8) == len(inner) - 1:
+                                href = inner[q2 + 8 : -1]
+                                if "&" not in href:
+                                    if href == "#main":
+                                        cls_s = inner[9:q2]
+                                        self.landmarks.append(("a", None, None, cls_s if "&" not in cls_s else unescape(cls_s)))
+                                    links_append((href, lineno))
+                                    self._style = False
+                                    self._script = False
+                                    body_start = gt + 1
+                                    lt2 = find("<", body_start)
+                                    if lt2 >= body_start and rawdata.startswith("</a>", lt2):
+                                        if not in_script and not in_code:
+                                            if lt2 > body_start:
+                                                chunk = rawdata[body_start:lt2]
+                                                text_append(unescape(chunk) if "&" in chunk else chunk)
+                                                if "\n" in chunk:
+                                                    lineno += chunk.count("\n")
+                                        elif find("\n", body_start, lt2) >= 0:
+                                            lineno += rawdata.count("\n", body_start, lt2)
+                                        i = lt2 + 4
+                                        continue
+                                    stack_append(("a", lineno))
+                                    i = body_start
+                                    continue
+                    sp = inner.find(" ")
+                    if sp > 0:
+                        tag = inner[:sp]
+                        rest = inner[sp + 1 :]
+                        if tag == "pre":
+                            if (
+                                rest.startswith('class="')
+                                and rest.endswith('"')
+                                and rest.find('"', 7) == len(rest) - 1
+                                and "<" not in rest
+                                and "'" not in rest
+                                and "\n" not in rest
+                            ):
+                                self._style = False
+                                self._script = False
+                                stack_append(("pre", lineno))
+                                in_code += 1
+                                self.in_code = in_code
+                                i = gt + 1
+                                continue
+                        elif tag in plain_start and "<" not in rest and "'" not in rest and "\n" not in rest:
+                            if rest.startswith('data-filter-group aria-labelledby="') and rest.endswith('"') and rest.find('"', 35) == len(rest) - 1:
+                                self._style = False
+                                self._script = False
+                                stack_append((tag, lineno))
+                                i = gt + 1
+                                continue
+                            q1 = rest.find('"')
+                            if q1 > 0 and rest.endswith('"'):
+                                q2 = rest.find('"', q1 + 1)
+                                if q2 == len(rest) - 1:
+                                    attr = rest[:q1]
+                                    if attr in ("class=", "scope=", "data-filter=", "aria-labelledby="):
+                                        self._style = False
+                                        self._script = False
+                                        stack_append((tag, lineno))
+                                        i = gt + 1
+                                        continue
+                                    if attr == "id=" and "&" not in rest:
+                                        id_val = rest[4:-1]
+                                        if id_val:
+                                            if id_val in ids:
+                                                problems_append(f"line {lineno}: duplicate id {id_val!r}")
+                                            ids_add(id_val)
+                                        self._style = False
+                                        self._script = False
+                                        stack_append((tag, lineno))
+                                        i = gt + 1
+                                        continue
+                                elif q2 > q1 and rest[q2 + 1 : q2 + 2] == " ":
+                                    a1 = rest[:q1]
+                                    part2 = rest[q2 + 2 :]
+                                    if a1 == "class=" and part2.startswith('id="'):
+                                        q4 = part2.find('"', 4)
+                                        ok_id = (
+                                            q4 == len(part2) - 1
+                                            or (
+                                                q4 > 4
+                                                and part2.startswith(' aria-labelledby="', q4 + 1)
+                                                and part2.find('"', q4 + 19) == len(part2) - 1
+                                            )
+                                        )
+                                        if ok_id and "&" not in part2[:q4]:
+                                            id_val = part2[4:q4]
+                                            if id_val:
+                                                if id_val in ids:
+                                                    problems_append(f"line {lineno}: duplicate id {id_val!r}")
+                                                ids_add(id_val)
+                                            self._style = False
+                                            self._script = False
+                                            stack_append((tag, lineno))
+                                            i = gt + 1
+                                            continue
+                                    elif a1 == "id=" and "&" not in rest[3:q2]:
+                                        q3 = part2.find('"')
+                                        if (
+                                            q3 > 0
+                                            and part2.find('"', q3 + 1) == len(part2) - 1
+                                            and part2[:q3] in ("class=", "data-combo=", "aria-labelledby=")
+                                        ):
+                                            id_val = rest[4:q2]
+                                            if id_val:
+                                                if id_val in ids:
+                                                    problems_append(f"line {lineno}: duplicate id {id_val!r}")
+                                                ids_add(id_val)
+                                            self._style = False
+                                            self._script = False
+                                            stack_append((tag, lineno))
+                                            i = gt + 1
+                                            continue
+                self.lineno = lineno
+                k = self.parse_starttag(i)
+                if k < 0:
+                    self.rawdata = rawdata[i:]
+                    return super().goahead(end)
+                if "\n" in rawdata[i:k]:
+                    lineno += rawdata.count("\n", i, k)
+                in_code = self.in_code
+                in_script = self.in_script
+                i = k
+                continue
+            self.lineno = lineno
+            if starttagopen.match(rawdata, i):
+                k = self.parse_starttag(i)
+            elif rawdata.startswith("<!--", i):
+                k = self.parse_comment(i)
+            elif rawdata.startswith("<?", i):
+                k = self.parse_pi(i)
+            elif rawdata.startswith("<!", i):
+                k = self.parse_html_declaration(i)
+            else:
+                if not in_script and not in_code:
+                    text_append("<")
+                k = i + 1
+            if k < 0:
+                self.rawdata = rawdata[i:]
+                return super().goahead(end)
+            if "\n" in rawdata[i:k]:
+                lineno += rawdata.count("\n", i, k)
+            in_code = self.in_code
+            in_script = self.in_script
+            i = k
+        self.lineno = lineno
+        self.rawdata = rawdata[i:]
 
     def handle_starttag(self, tag, attrs):
-        _Page.handle_starttag(self, tag, attrs)
-        _Resources.handle_starttag(self, tag, attrs)
+        lineno = self.lineno
+        if not attrs:
+            self._style = False
+            self._script = False
+            if tag in _PLAIN_START_TAGS:
+                self._stack_append((tag, lineno))
+                return
+            if tag == "nav" or tag == "main":
+                self.landmarks.append((tag, None, None, None))
+            elif tag == "style":
+                self._style = True
+            elif tag == "script":
+                self._script = True
+                self.in_script = True
+            elif tag == "pre" or tag == "code":
+                self.in_code += 1
+            if tag not in VOID:
+                self._stack_append((tag, lineno))
+            return
+        if len(attrs) == 1:
+            k0, v0 = attrs[0]
+            if tag == "a" and k0 == "href":
+                if v0 == "#main":
+                    self.landmarks.append(("a", None, None, None))
+                if v0 is not None:
+                    self._links_append((v0, lineno))
+                self._style = False
+                self._script = False
+                self._stack_append(("a", lineno))
+                return
+            if tag in _PLAIN_START_TAGS and (k0 == "class" or k0 == "scope" or k0 == "data-filter"):
+                self._style = False
+                self._script = False
+                self._stack_append((tag, lineno))
+                return
+        id_val = href_val = src_val = aria_label = cls_val = style_val = None
+        for k, v in attrs:
+            if k == "id":
+                id_val = v
+            elif k == "href":
+                href_val = v
+            elif k == "src":
+                src_val = v
+            elif k == "aria-label":
+                aria_label = v
+            elif k == "class":
+                cls_val = v
+            elif k == "style":
+                style_val = v
+        if tag in ("nav", "main") or (tag == "a" and href_val == "#main"):
+            self.landmarks.append((tag, id_val, aria_label, cls_val))
+        if id_val:
+            if id_val in self.ids:
+                self.problems.append(f"line {lineno}: duplicate id {id_val!r}")
+            self.ids.add(id_val)
+        if href_val is not None:
+            self._links_append((href_val, lineno))
+        if src_val is not None:
+            self._links_append((src_val, lineno))
+        res_keys = _RESOURCE_ATTRS.get(tag)
+        if res_keys is not None:
+            a = dict(attrs)
+            rels = set((a.get("rel") or "").lower().split()) if tag == "link" else None
+            for k in res_keys:
+                if a.get(k) and not (rels and rels <= _LINK_RELS_NOT_LOADED):
+                    self._url(a[k], f"<{tag} {k}>")
+            if style_val:
+                for m in _CSS_URL.finditer(style_val):
+                    self._url(m.group(1) or m.group(2), f"<{tag} style>")
+            self._style = False
+            self._script = tag == "script" and not a.get("src") and a.get("type") in (None, "", "text/javascript", "module")
+        else:
+            if style_val:
+                for m in _CSS_URL.finditer(style_val):
+                    self._url(m.group(1) or m.group(2), f"<{tag} style>")
+            self._style = tag == "style"
+            self._script = False
+        if tag not in VOID:
+            self._stack_append((tag, lineno))
+        if tag == "script":
+            self.in_script = True
+        elif tag in ("pre", "code"):
+            self.in_code += 1
 
     def handle_startendtag(self, tag, attrs):
-        _Page.handle_startendtag(self, tag, attrs)
-        _Resources.handle_startendtag(self, tag, attrs)
+        if attrs:
+            lineno = self.lineno
+            id_val = href_val = src_val = style_val = None
+            for k, v in attrs:
+                if k == "id":
+                    id_val = v
+                elif k == "href":
+                    href_val = v
+                elif k == "src":
+                    src_val = v
+                elif k == "style":
+                    style_val = v
+            if id_val:
+                self.ids.add(id_val)
+            if href_val is not None:
+                self.links.append((href_val, lineno))
+            if src_val is not None:
+                self.links.append((src_val, lineno))
+            res_keys = _RESOURCE_ATTRS.get(tag)
+            if res_keys is not None:
+                a = dict(attrs)
+                rels = set((a.get("rel") or "").lower().split()) if tag == "link" else None
+                for k in res_keys:
+                    if a.get(k) and not (rels and rels <= _LINK_RELS_NOT_LOADED):
+                        self._url(a[k], f"<{tag} {k}>")
+                if style_val:
+                    for m in _CSS_URL.finditer(style_val):
+                        self._url(m.group(1) or m.group(2), f"<{tag} style>")
+                self._style = False
+                self._script = tag == "script" and not a.get("src") and a.get("type") in (None, "", "text/javascript", "module")
+                return
+            if style_val:
+                for m in _CSS_URL.finditer(style_val):
+                    self._url(m.group(1) or m.group(2), f"<{tag} style>")
+        self._style = tag == "style"
+        self._script = tag == "script"
 
     def handle_endtag(self, tag):
-        _Page.handle_endtag(self, tag)
-        _Resources.handle_endtag(self, tag)
+        self._style = False
+        self._script = False
+        stack = self.stack
+        if tag in _PLAIN_END_TAGS and stack and stack[-1][0] == tag:
+            self._stack_pop()
+            return
+        if (tag == "pre" or tag == "code") and self.in_code:
+            self.in_code -= 1
+        elif tag == "script":
+            self.in_script = False
+        elif tag in VOID:
+            return
+        if not stack:
+            self.problems.append(f"line {self.lineno}: </{tag}> with nothing open")
+            return
+        top, line = stack[-1]
+        if top != tag:
+            self.problems.append(f"line {self.lineno}: </{tag}> closes <{top}> opened at line {line}")
+            for i in range(len(stack) - 1, -1, -1):
+                if stack[i][0] == tag:
+                    del stack[i:]
+                    break
+            return
+        self._stack_pop()
 
     def handle_data(self, data):
-        _Page.handle_data(self, data)
-        _Resources.handle_data(self, data)
+        if not self.in_script and not self.in_code:
+            self._text_append(data)
+        if self._style or self._script:
+            if self._style:
+                for m in _CSS_URL.finditer(data):
+                    self._url(m.group(1) or m.group(2), "<style>")
+            else:
+                for m in _SCRIPT_URL.finditer(data):
+                    self.found.append((self.lineno, f"URL in an inline script {m.group(0)!r}"))
 
 
 def internal_links(out: Path) -> dict[Path, list[str]]:
