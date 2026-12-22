@@ -206,6 +206,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedSparse`, `ArtinianMarkedSparseSize`, `ArtinianMarkedSparseOrbit`,
   `ArtinianMarkedSparseModels` and `ArtinianMarkedSparseDouble` arrange a finite
   set of exceptional fibres over infinite quotients with finite group.
+  `ArtinianMarkedPeriodic` compares periodicity and finiteness across
+  nearly constant fibre assignments. `ArtinianMarkedCommuting`,
+  `ArtinianMarkedCommutingSet`, `ArtinianMarkedCommutingModels` and
+  `ArtinianMarkedCommutingProduct` arrange doubletons invariant under all
+  size-preserving homeomorphisms of a quotient with abelian group.
   `ArtinianFiniteUnitFrame` and `ArtinianFiniteUnitFrameModels` prescribe fibres
   over selected points of finite rigid quotients.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`

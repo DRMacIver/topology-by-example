@@ -244,6 +244,8 @@ The code $b$ is 0 for no closed points, 1 for one of two closed
 points with a common generisation, and 2 for all closed points.
 The bit $d$ has the same meaning. For $d=0$ we use only invariant
 markings over a quotient admitting a fixed-point-free homeomorphism.
+The [periodicity test](../../content/theorems/indiscrete-fibres-periodicity.md)
+identifies torsion in the bounded construction with torsion on the quotient.
 
 Both [whole layers](marked_layers.py) and [bounded fibres](marked_bounded.py)
 can retain a clopen singleton when retaining all closed points. To
@@ -264,6 +266,19 @@ nontrivial point stabilizers. Over a rigid quotient
 [`double(X,g,b)`](../../content/theorems/single-doubleton-indiscrete-fibres.md)
 doubles just the generic point if $g=1$, the focal point if $b=1$ or
 a point neither isolated nor closed if both bits are zero.
+
+In [`commuting(X,a,b)`](marked_commuting.py) the quotient has abelian
+homeomorphism group. Use [finitely many doubletons](../../content/theorems/commuting-marked-indiscrete-fibres.md)
+with $a,b$ as in `bounded`. The marking forces a common fixed point,
+preserving commutativity, finiteness and torsion in both directions.
+To omit any isolated or closed points we check the required stabilizer
+inclusions. For isolated points use a generic point in
+[the quotient](../../content/theorems/commuting-generic-fibre.md)
+or in [the second factor](../../content/theorems/commuting-isolated-product.md).
+For closed points use a [focal point](../../content/theorems/commuting-focal-fibre.md)
+or a collectionwise Hausdorff second factor which is
+[ultraconnected](../../content/theorems/commuting-closed-product-ultra.md)
+or has a [long enough initial chain](../../content/theorems/commuting-closed-product-initial.md).
 
 ## Products with longer initial chains
 

@@ -25,6 +25,7 @@ import ends
 import finite
 import marked
 import marked_bounded
+import marked_commuting
 import marked_frames
 import marked_infinite
 import marked_layers
@@ -387,6 +388,7 @@ def main():
         ("retaining closed points", marked_layers.marked_layers),
         ("bounded finite fibres", marked_bounded.marked_bounded),
         ("finite sets of exceptional fibres", marked_sparse.marked_sparse),
+        ("abelian actions with doubletons", marked_commuting.marked_commuting),
     ]:
         record(label, fn(c, th, decisions))
     verify_decisions(th, decisions)

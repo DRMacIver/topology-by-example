@@ -1481,6 +1481,10 @@ public import TopologyByExample.Theorems.ArtinianMarked
 public import TopologyByExample.Theorems.ArtinianMarkedBounded
 public import TopologyByExample.Theorems.ArtinianMarkedBoundedModels
 public import TopologyByExample.Theorems.ArtinianMarkedBoundedSize
+public import TopologyByExample.Theorems.ArtinianMarkedCommuting
+public import TopologyByExample.Theorems.ArtinianMarkedCommutingModels
+public import TopologyByExample.Theorems.ArtinianMarkedCommutingProduct
+public import TopologyByExample.Theorems.ArtinianMarkedCommutingSet
 public import TopologyByExample.Theorems.ArtinianMarkedInfinite
 public import TopologyByExample.Theorems.ArtinianMarkedInfiniteModels
 public import TopologyByExample.Theorems.ArtinianMarkedInfiniteSize
@@ -1492,6 +1496,7 @@ public import TopologyByExample.Theorems.ArtinianMarkedMore
 public import TopologyByExample.Theorems.ArtinianMarkedMoreClosed
 public import TopologyByExample.Theorems.ArtinianMarkedMoreEnds
 public import TopologyByExample.Theorems.ArtinianMarkedMoreModels
+public import TopologyByExample.Theorems.ArtinianMarkedPeriodic
 public import TopologyByExample.Theorems.ArtinianMarkedSparse
 public import TopologyByExample.Theorems.ArtinianMarkedSparseDouble
 public import TopologyByExample.Theorems.ArtinianMarkedSparseModels
