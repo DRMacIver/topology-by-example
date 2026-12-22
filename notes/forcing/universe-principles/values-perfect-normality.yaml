@@ -1,0 +1,44 @@
+# L, N and K: results of perfect-normality.md. Leads are left out.
+# checked: true means that a second reader has confirmed the proof. Sections 7, 8, 9 and 12 have had none.
+rules:
+- {rule: 'C => N', kind: lean, checked: true, source: 'section 1'}
+- {rule: 'Co => L, N, K', kind: lean, checked: true, source: 'PerfectNormal.independent4829 and the values table'}
+- {rule: '~O => ~L', kind: lean, checked: true, source: 'section 14'}
+- {rule: 'BN => ~L', kind: lean, checked: true, source: 'section 14'}
+- {rule: 'Dia => ~N', kind: lean, checked: true, source: 'section 14'}
+- {rule: '~Hu => ~K', kind: lean, checked: true, source: 'not_perfectlyNormal_of_boundingNumber_eq'}
+- {rule: '~O => ~K', kind: paper, source: 'section 7, theorem S(a)'}
+- {rule: 'BN, ~O => ~N', kind: paper, source: 'section 7, theorem S(b)'}
+recorded:
+- {property: N, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, '13', 13a, B1], kind: paper, checked: true, source: 'section 2'}
+- {property: N, fails: ['11', 11a], kind: paper, checked: true, source: 'section 5'}
+- {property: N, fails: [7b, A, A1], kind: paper, checked: true, source: 'section 6'}
+- {property: K, fails: [6b, 7a, 7b], kind: paper, checked: true, source: 'sections 4 and 6'}
+- {property: K, fails: ['11', 11a, 9d, 9e], kind: paper, checked: true, source: 'sections 2 and 5'}
+- {property: L, holds: [realised_largeTowerNumber_noTree], kind: paper, source: 'theorem 8.2'}
+- {property: K, holds: [realised_largeTowerNumber_noTree], kind: paper, source: 'theorem 8.2'}
+- {property: L, holds: [realised_all_large_noTree], kind: paper, source: 'theorem 9.1'}
+- {property: L, holds: [realised_random_martin, realised_random_martin_power], kind: paper, source: 'theorem 9.2'}
+- {property: N, fails: [realised_random_martin, realised_random_martin_power, realised_random_keeping, realised_random_keeping_power], kind: paper, checked: true, source: 'section 9 (MHD 6.1, Moore 5.2)'}
+- {property: K, fails: [realised_random_martin, realised_random_martin_power], kind: paper, checked: true, source: 'section 9 (Moore 5.2)'}
+- {property: L, fails: [realised_noSouslin_cohen, realised_qset_noTree], kind: paper, checked: true, source: 'section 10'}
+- {property: L, fails: [realised_noPartition_noTree, realised_noPartition_noTree_power, realised_qSet_noPartition_noSouslin, realised_sacks_noTree, realised_sacks_noTree_power, realised_qSet_partition_noSouslin], kind: paper, checked: true, source: 'section 10, cof(N) = aleph_1, given the Sacks property stated in the notes'}
+- {property: N, fails: [realised_mathias_power], kind: paper, checked: true, source: 'section 11'}
+- {property: N, fails: [realised_canjar_power, realised_hechler_power, realised_qset_tree], kind: paper, checked: true, source: 'section 11'}
+- {property: N, fails: [realised_filterMiller_power, realised_filterMiller, realised_noPartition_uniformity_power, realised_noPartition_uniformity, realised_noPartition_power, realised_noPartition], kind: paper, source: 'section 12'}
+variants:
+# collapsed power T models
+- {id: collapsed-all-large, values: '~BN, ~X, ~D, Hu, R, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 1 plain T'}
+- {id: collapsed-mathias, values: '~BN, ~X, ~D, Z, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 2B plain T'}
+- {id: collapsed-canjar, values: '~BN, ~X, ~D, ~Hu, R, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 3 plain T'}
+- {id: collapsed-hechler, values: '~BN, ~X, D, Hu, R, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 5 plain T'}
+- {id: collapsed-random-iteration, values: '~BN, ~X, D, ~Hu, R, M, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 7 plain T'}
+# models in which compact L-spaces are destroyed
+- {id: narrow-no-compact-l-space, values: '~BN, ~X, D, ~Hu, R, M, ~C, E, O, ~Co, L, ~K', kind: paper, source: 'theorem 8.4, cell 7 plain S'}
+- {id: random-keeping-no-compact-l-space, values: '~BN, ~X, D, ~Hu, Me, ~R, M, ~C, E, O, ~Co, L, ~N, ~K', kind: paper, source: 'theorem 9.3, cell 9 plain S'}
+- {id: random-keeping-no-compact-l-space-power, values: '~BN, X, D, ~Hu, Me, ~R, M, ~C, E, O, ~Co, L, ~N, ~K', kind: paper, source: 'theorem 9.3, cell 9 power S'}
+principles:
+- {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
+- {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}
+# Rules for the new codes, to be moved to rules: once the codes are accepted:
+#   'SO => ~K' (section 3, checked), '~O => SO' (theorem S(a)), 'CN => ~L' (published, Plebanek)
