@@ -711,6 +711,13 @@ public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.OddThreeSphere
+public import TopologyByExample.Spaces.DescendingTree
+public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
+public import TopologyByExample.Spaces.FiniteSubsetOrder.Upper
+public import TopologyByExample.Cardinals.RigidPoset
+public import TopologyByExample.Spaces.RigidPoset
+public import TopologyByExample.Theorems.ClosedExtensionStabilizers
+public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.ParticularFour
 public import TopologyByExample.Spaces.CocompactOrdinal
@@ -2772,6 +2779,12 @@ public import TopologyByExample.Spaces.CountableActionsTreeGroup
 public import TopologyByExample.Spaces.CountableActionsTreeLong
 public import TopologyByExample.Spaces.CountableActionsTreeMotions
 public import TopologyByExample.Spaces.CofinalRows
+public import TopologyByExample.Spaces.LinedPoset.Basic
+public import TopologyByExample.Spaces.LinedPoset.Collapse
+public import TopologyByExample.Spaces.LinedPoset.Examples
+public import TopologyByExample.Spaces.LinedPoset.Properties
+public import TopologyByExample.Spaces.LinedPoset.Star
+public import TopologyByExample.Spaces.LinedPoset.Wings
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction
 public import TopologyByExample.Spaces.UniformSpikesCompression
@@ -2954,6 +2967,7 @@ public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
 public import TopologyByExample.Theorems.PseudoArcExtensionSwaps
 public import TopologyByExample.Theorems.PeriodicTranslates
+public import TopologyByExample.Theorems.PfaPseudoradial
 public import TopologyByExample.Theorems.PiExtent
 public import TopologyByExample.Theorems.PointNetworkCompactness
 public import TopologyByExample.Theorems.PrespectralHomeomorphisms
@@ -2969,6 +2983,7 @@ public import TopologyByExample.Theorems.CompactCircleDetection
 public import TopologyByExample.Theorems.CompactCircleLocal
 public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
+public import TopologyByExample.Theorems.CompactOpenBases
 public import TopologyByExample.Theorems.RationalProducts
 public import TopologyByExample.Theorems.SemiregularStabilizers
 public import TopologyByExample.Theorems.StrategicGroupable
@@ -3063,6 +3078,7 @@ public import TopologyByExample.Theorems.DescendingSpecializations
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiagonalRoots
 public import TopologyByExample.Theorems.DiamondLadders
+public import TopologyByExample.Theorems.DiamondMetaLindelof
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
 public import TopologyByExample.Theorems.DiamondScatteredProperties
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -4217,3 +4233,12 @@ public import TopologyByExample.Theorems.ZeroDimAndScatteredChar
 public import TopologyByExample.Theorems.ZeroDimensionalUnions
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Vendor.TallIdealPart01
+public import TopologyByExample.Spaces.RationalCurve.Baire
+public import TopologyByExample.Spaces.RationalCurve.Basic
+public import TopologyByExample.Spaces.RationalCurve.Convergence
+public import TopologyByExample.Spaces.RationalCurve.Homeomorphisms
+public import TopologyByExample.Spaces.TaggedRationalCurve
+public import TopologyByExample.Spaces.TaggedSpace.Basic
+public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
+public import TopologyByExample.Spaces.TaggedSpace.Properties
+public import TopologyByExample.Theorems.AlphaFiniteFactor

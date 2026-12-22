@@ -301,10 +301,12 @@ open OrdinalCombinatorics
 /-- The stages of `ℵ₁`, the index type of `♢` for stationary systems at `ℵ₁`. -/
 abbrev Stage := (ℵ₁ : Cardinal.{0}).ord.ToType
 
-private instance : IsRegularCardinalOrder Stage :=
+/-- The stages form a regular order. -/
+scoped instance : IsRegularCardinalOrder Stage :=
   ⟨by rw [Ordinal.type_toType, Ordinal.cof_toType, isRegular_aleph_one.cof_ord]⟩
 
-private instance : NoMaxOrder Stage := by
+/-- There is no last stage. -/
+scoped instance : NoMaxOrder Stage := by
   have hlim : Order.IsSuccLimit (ℵ₁ : Cardinal.{0}).ord :=
     Cardinal.isSuccLimit_ord aleph0_lt_aleph_one.le
   refine ⟨fun a ↦ ?_⟩
@@ -314,7 +316,8 @@ private instance : NoMaxOrder Stage := by
   rw [← Ordinal.ToType.mk.symm.strictMono.lt_iff_lt, OrderIso.symm_apply_apply]
   exact Subtype.mk_lt_mk.2 (Order.lt_succ o)
 
-private theorem cof_stage : Order.cof Stage = ℵ₁ := by
+/-- The stages have cofinality `ℵ₁`. -/
+theorem cof_stage : Order.cof Stage = ℵ₁ := by
   rw [Ordinal.cof_toType, isRegular_aleph_one.cof_ord]
 
 /-- `♢` for stationary systems at `ℵ₁` gives `♢_S` for functions for every stationary `S`: apply

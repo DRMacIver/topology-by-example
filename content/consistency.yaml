@@ -12,6 +12,11 @@
   - {source: jensen-1972-fine-structure, locator: 'Lemma 6.5, pp. 293–294'}
   - {source: vidnyanszky-2014, locator: 'Theorem 1.3'}
   note: 'All three principles hold in the constructible universe.'
+- axioms: [gch, diamond-for-stationary-systems]
+  references:
+  - {source: godel-1940, locator: 'consistency of GCH in the constructible universe'}
+  - {source: handbook-set-theoretic-topology, locator: 'Chapter 15 (Tall), Section 2, pp. 694–700'}
+  note: 'Both principles hold in the constructible universe.'
 - axioms: [continuum-at-least-aleph-omega, power-continuum-at-least-aleph-omega]
   references:
   - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
@@ -133,6 +138,10 @@
   references:
   - {source: handbook-set-theoretic-topology, locator: 'Chapter 21 (Baumgartner), Section 3, Theorem 3.1'}
   note: 'Relative to a supercompact cardinal, the proper forcing iteration gives PFA with $\mathfrak c=\aleph_2$. Martin’s axiom for $\aleph_1$ dense sets then gives $\aleph_1<\mathfrak p\le\mathfrak t\le\mathfrak c$.'
+- axioms: [pfa, continuum-aleph-two]
+  references:
+  - {source: handbook-set-theoretic-topology, locator: 'Chapter 21 (Baumgartner), Section 3, Theorem 3.1'}
+  note: 'Relative to a supercompact cardinal, the proper forcing iteration gives PFA with $\mathfrak c=\aleph_2$.'
 - axioms: [bounding-number-aleph-one, '~meagre-covering-aleph-one']
   references:
   - {source: kunen-1980-independence-proofs, locator: 'Chapter VII, §5–§6'}

@@ -18,6 +18,7 @@
 - [pointed-three-sphere-model, size, '=', '7056', TopologyByExample.PointedThreeSphere.size]
 - [projective-plane-face-order, size, '=', '31', TopologyByExample.FinitePoset.HomologyCert.Examples.projectivePlane_size]
 - [pseudocircle, size, '=', '4', TopologyByExample.Cardinals.Sizes.pseudocircle]
+- [rigid-nine-point-order, size, '=', '9', TopologyByExample.RigidPoset.size]
 - [rigid-six-point-order, size, '=', '6', TopologyByExample.RigidSixPointOrder.size]
 - [sierpinski-cube, size, '=', '8', TopologyByExample.Cardinals.Sizes.sierpinskiCube]
 - [sierpinski-square, size, '=', '4', TopologyByExample.Cardinals.Sizes.sierpinskiSquare]

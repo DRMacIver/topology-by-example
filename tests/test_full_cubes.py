@@ -1821,3 +1821,59 @@ def test_chain_stars_are_not_weakly_lindelof(real_content):
         rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
     for name, values in expected.items():
         assert {p: rows[name].get(p) for p in values} == values, name
+
+
+def test_finite_set_orders_and_trees(real_content):
+    base = {"torsion-homeomorphism-group": True, "weakly-lindelof": False}
+    sizes = (("finite-subset-upper-sets", True), ("large-finite-subset-upper-sets", False),
+             ("omega-one-finite-set-tree", True), ("large-finite-set-tree", False))
+    expected = {name: {**base, "cardinality-at-most-2-to-c": small} for name, small in sizes}
+    for name, _ in sizes[:2]:
+        expected[name] |= {"finitely-many-orbits": True, "meta-lindelof": False,
+                           "coherent": False,
+                           "finitely-generated-fundamental-group": False}
+    for name, _ in sizes[2:]:
+        expected[name] |= {"contractible": True, "finite-dimensional": True, "metacompact": True,
+                           "semiregular": True, "well-filtered": True, "coherent": True}
+    expected |= {
+        "sum(omega-one-finite-set-tree,two-pole-three-point-discrete)":
+            {**base, EULER: True, "finite-dimensional": True},
+        "product(large-finite-subset-upper-sets,pointed-higman-order)":
+            {**base, "finitely-many-orbits": True, "h-space": False},
+    }
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
+    for name, values in expected.items():
+        assert {p: rows[name].get(p) for p in values} == values, name
+
+
+def test_core_patterns_for_stabilizers_and_abelian_groups(real_content):
+    """Three-property patterns on the 21 properties forced into every cube of size 42."""
+    abelian, countable = "abelian-homeomorphism-group", "countable-homeomorphism-group"
+    torsion, stabilizers = "torsion-homeomorphism-group", "nontrivial-point-stabilizers"
+    compact_open, cut = "compact-open-homeo-group", "has-cut-point"
+    order = "rigid-nine-point-order"
+    expected = {
+        f"sum(real-layered-space,{order})":
+            {EULER: True, abelian: True, compact_open: False, countable: False, torsion: False},
+        f"sum(sharp-layered-space,{order})": {EULER: True, abelian: False},
+        f"sum(open-extension-rigid-tree-layer,{order})":
+            {EULER: True, abelian: True, "countable-pi-character": False},
+        f"sum(closed-extension-rigid-tree-layer,{order})":
+            {EULER: True, abelian: True, "k1-space": False},
+        "paired-plane":
+            {"nowhere-locally-compact": True, "cozero-complemented": False, stabilizers: False,
+             abelian: True, compact_open: True, countable: True, torsion: True},
+        "closed-extension(sum(affine-order,one-point-space))":
+            {abelian: False, cut: True},
+        "closed-extension(sum(right-order-integers,one-point-space))":
+            {compact_open: False, cut: True},
+        "finite-subset-order": {compact_open: False, torsion: True, stabilizers: False},
+        "closed-extension(finite-subset-order)": {stabilizers: False},
+        "finite-subset-upper-sets":
+            {"countable-dimensional": True, countable: False, stabilizers: False},
+    }
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
+    for name, values in expected.items():
+        assert {p: rows[name].get(p) for p in values} == values, name

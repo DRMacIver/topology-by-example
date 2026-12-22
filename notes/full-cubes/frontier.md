@@ -64,8 +64,13 @@ nine that required the failure of an H-space structure, and the two
 finitely many orbits. The [stars of chains](growth.md#stars-of-chains) supplied
 the last three, so every triple is now full. Products with a
 [finite three-sphere](growth.md#products-with-a-finite-three-sphere) and further
-recipes then supplied 1,359 of the 2,127 assignments missing at size four. The
-656 incomplete quadruples lack 768 assignments.
+recipes supplied 1,359 of the 2,127 assignments missing at size four (reaching
+8,788 of 9,444 full quadruples; the remaining 656 lack 768 assignments at
+`ed840e63a`). Separately, four spaces built from
+[finite-set orders and trees](growth.md#finite-set-orders-and-trees) raised the
+pre-three-sphere total from 8,036 to 8,336 (at `602da0f7`); a combined replay
+with both additions and the [connector extension](connector-extension.md) has
+not yet been recorded here.
 
 A separate test starts with 704 cubes of dimension 33 and joins pairs
 of compatible additions. It excludes 120 of 140 joins. The other 20
@@ -109,6 +114,7 @@ even when the list of properties is unchanged.
 | Run | Revision | Input fingerprint |
 | --- | --- | --- |
 | Torsion faces (finite three-sphere) | `ed840e63a` | `fda230f9da2a6fe1d08fc6935b802aff042a0d4cb793f7abc58e6df9d1ad5f1d` |
+| Torsion faces (finite-set orders and trees) | `602da0f7` | `013cae587bffd4bf39bd1528e1ec22091f36fa2739ac0f98e76cea2c2d82b143` |
 | Torsion faces (stars of chains) | `16d67ddf` | `f2c897dc26faf07bb70e07fca5748eeb3cacf3a11e92c5d674679fa5eb98d8dd` |
 | Torsion faces (chain extension) | `f6e21ded` | `d4afbfe612d0e91bc6467f399fc0ffdba145fccc90ab05e711d23702f872ad59` |
 | Torsion faces (rigid Higman products) | `5e9b8aeae` | `195f1f2ec2c5ce83ff6543050529b80e30b65edffbe2fc31e55c3c9a93372906` |
@@ -153,12 +159,11 @@ PY
 These are informal leads. They have contributed no witnesses or cuts to
 the counts above.
 
-1. **Look for variants of the stars of chains.** The two
-   [stars of chains](growth.md#stars-of-chains) are neither semiregular nor
-   quasi-sober nor finite-dimensional. Many missing quadruples with
-   `-weakly-lindelof` ask for one of these properties. Reversing the order of
-   each chain, with the new least point still below $r$, would leave no
-   infinite increasing sequence, which suggests a sober space.
+1. **Look for variants of the stars of chains.** The
+   [trees of finite sets](growth.md#finite-set-orders-and-trees) reverse the order of
+   the chains and are finite-dimensional, semiregular and well-filtered. Of the 52
+   assignments with `-weakly-lindelof` still missing, 31 ask for
+   `+euler-characteristic-zero` and 12 for `+finitely-many-orbits`.
 2. **For large spaces with finitely many orbits**, try to generalise the
    [incidence construction](../../content/families/incidence-spaces/index.md).
    The countable construction uses finite multiplicities to
