@@ -3,9 +3,10 @@
 Each entry of the certificate forbids signs on at most one property outside
 a cube and names the theorems that exclude them. The checker reads these
 theorems from their pages and uses no other clauses. Every theorem must be
-proved in Lean for all spaces without side conditions. The only set-theoretic
-axiom allowed is CH, which is consistent with ZFC, so signs excluded under CH
-have no ZFC witness.
+proved in Lean for all spaces without side conditions. The theorems of one entry
+may use CH, or else PFA with a continuum of size aleph_2. Each of these is
+consistent with ZFC (for PFA, if there are suitable large cardinals), so the
+excluded signs have no ZFC witness. The two are never combined in one entry.
 """
 
 import argparse
@@ -23,6 +24,7 @@ CERTIFICATE = DIRECTORY / "maximality.json"
 TIGHT_CERTIFICATE = DIRECTORY / "tight-maximality.json"
 SWITCHES = frozenset({"homeomorphism-fixed-point-property", "euler-characteristic-zero"})
 CH = frozenset({"ch"})
+PFA = frozenset({"pfa", "continuum-aleph-two"})
 
 
 def cubes():
@@ -74,11 +76,11 @@ def refuted(clauses, row):
 
 def check(content, certificate, family=None):
     """Return the additions, indexed by cube and property, left by the certificate."""
-    known = theorems(content, CH)
+    contexts = [theorems(content, axioms) for axioms in (CH, PFA)]
     for entry in certificate:
-        missing = [t for t in entry["theorems"] if t not in known]
-        if missing:
-            raise ValueError(f"not a Lean implication from CH: {missing}")
+        known = next((c for c in contexts if c.keys() >= set(entry["theorems"])), None)
+        if known is None:
+            raise ValueError(f"not a Lean implication from CH or from PFA: {entry['theorems']}")
         if not refuted([known[t] for t in entry["theorems"]], entry["forbidden"]):
             raise ValueError(f"signs not excluded: {entry['forbidden']}")
     left = []

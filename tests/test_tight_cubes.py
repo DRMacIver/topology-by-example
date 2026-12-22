@@ -1,4 +1,4 @@
-"""The six 34-cubes with countable tightness, and the one addition left open."""
+"""The six 34-cubes with countable tightness, which no recorded property extends."""
 
 import json
 from pathlib import Path
@@ -30,6 +30,22 @@ def test_the_cubes_are_full(real_content):
 
 
 @pytest.mark.integration
-def test_only_pseudoradial_is_left(real_content, certificate):
-    left = maximal_cubes.check(real_content, certificate, maximal_cubes.tight_cubes())
+def test_no_recorded_property_extends_the_cubes(real_content, certificate):
+    assert maximal_cubes.check(real_content, certificate, maximal_cubes.tight_cubes()) == []
+
+
+@pytest.mark.integration
+def test_pfa_is_needed_only_for_pseudoradial(real_content, certificate):
+    known = maximal_cubes.theorems(real_content, maximal_cubes.CH)
+    others = [e for e in certificate if known.keys() >= set(e["theorems"])]
+    assert len(others) == len(certificate) - 1
+    left = maximal_cubes.check(real_content, others, maximal_cubes.tight_cubes())
     assert len(left) == 6 and {p for _, p in left} == {"pseudoradial"}
+
+
+def test_axiom_contexts_are_not_combined(real_content, certificate):
+    ch = next(t for t, h in real_content.theorems.items() if tuple(h.axioms) == ("ch",)
+              and t in maximal_cubes.theorems(real_content, maximal_cubes.CH))
+    mixed = dict(certificate[-1], theorems=[*certificate[-1]["theorems"], ch])
+    with pytest.raises(ValueError, match="not a Lean implication"):
+        maximal_cubes.check(real_content, [mixed], maximal_cubes.tight_cubes())

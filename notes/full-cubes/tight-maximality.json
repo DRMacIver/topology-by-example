@@ -4437,5 +4437,16 @@
    "lindelof-implies-para-lindelof",
    "para-lindelof-implies-meta-lindelof"
   ]
+ },
+ {
+  "forbidden": {
+   "countable-dimensional": true,
+   "countable-tightness": true,
+   "k2-space": true,
+   "pseudoradial": false
+  },
+  "theorems": [
+   "pfa-continuum-aleph-two-k2-countably-tight-countable-dimensional-implies-pseudoradial"
+  ]
  }
 ]
