@@ -1,5 +1,9 @@
 # Where to resume the full-cube search
 
+For a cube larger than 34, first read the
+[sign patterns that ZFC cannot supply](exclusions/README.md). They rule out the
+two most promising sets of 35 properties, and no set of 35 is recommended now.
+
 The [34-cube](orbit-h34.json) gives $2^{34}=17{,}179{,}869{,}184$
 assignments. There are [twenty choices](growth.md#the-h-space-extension-to-34)
 of the coordinates. Some of their rows can be realised by the same space.
