@@ -813,6 +813,7 @@ public import TopologyByExample.Spaces.Dijkstra
 public import TopologyByExample.Spaces.DiscreteSupportExamples
 public import TopologyByExample.Spaces.EvenTails
 public import TopologyByExample.Spaces.FoldedLines
+public import TopologyByExample.Spaces.LargeSquareNetworks
 public import TopologyByExample.Spaces.LongDispersionCone
 public import TopologyByExample.Spaces.ManyOrigins
 public import TopologyByExample.Spaces.OddThreeSphere
@@ -832,14 +833,18 @@ public import TopologyByExample.Spaces.StrataProducts
 public import TopologyByExample.Spaces.StratifiedStrip
 public import TopologyByExample.Spaces.UncountableStrata
 public import TopologyByExample.Theorems.AttachLimits
+public import TopologyByExample.Theorems.AttachedRigidContinua
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactCountablyCompact
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactPseudocompact
 public import TopologyByExample.Theorems.BiconnectedNonT0Hyperconnected
 public import TopologyByExample.Theorems.BlockSumWords
 public import TopologyByExample.Theorems.BlockSums
+public import TopologyByExample.Theorems.CantorFanProperties
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactRefinements
+public import TopologyByExample.Theorems.CompactSquareBouquets
+public import TopologyByExample.Theorems.CompactSquareNetworks
 public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
 public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DenseGraphLaws
@@ -4771,6 +4776,7 @@ public import TopologyByExample.Theorems.UpperRayLinearOrder
 public import TopologyByExample.Theorems.WeakBases
 public import TopologyByExample.Theorems.WeakCube
 public import TopologyByExample.Theorems.WeakSphere
+public import TopologyByExample.Theorems.WeakSquareNetworks
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeAndTailProperties
 public import TopologyByExample.Theorems.WedgeCategory
