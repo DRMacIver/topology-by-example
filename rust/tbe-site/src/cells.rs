@@ -202,6 +202,7 @@ pub struct Supplied {
     flat_space_link: [Vec<u32>; 2],
     flat_space_proofs: [Vec<u32>; 2],
     flat_arg_link: [Vec<u32>; 2],
+    flat_step_head: [Vec<u32>; 2],
     prop_plain_attr: Vec<bool>,
     all_props_plain: bool,
     /// how values are known: the text inside a sentence, and with a capital
@@ -242,6 +243,7 @@ impl Supplied {
             SPACE_LINK if r < 2 => self.flat_space_link[r].get(a).copied(),
             SPACE_PROOFS if r < 2 => self.flat_space_proofs[r].get(a).copied(),
             ARG_LINK if r < 2 => self.flat_arg_link[r].get(a).copied(),
+            STEP_HEAD if r < 2 => self.flat_step_head[r].get(a).copied(),
             _ => None,
         };
         idx
@@ -280,6 +282,7 @@ impl Supplied {
             SPACE_LINK if r < 2 => self.flat_space_link[r].get_mut(a),
             SPACE_PROOFS if r < 2 => self.flat_space_proofs[r].get_mut(a),
             ARG_LINK if r < 2 => self.flat_arg_link[r].get_mut(a),
+            STEP_HEAD if r < 2 => self.flat_step_head[r].get_mut(a),
             _ => None,
         };
         if let Some(cell) = slot_mut {
@@ -466,8 +469,10 @@ impl Table {
         supplied.flat_pred_it_linked = [vec![0; np], vec![0; np]];
         supplied.flat_pred_initial = [vec![0; np * 2], vec![0; np * 2]];
         supplied.flat_space_link = [vec![0; ns], vec![0; ns]];
+        let nt = self.theorem_own.len();
         supplied.flat_space_proofs = [vec![0; ns], vec![0; ns]];
         supplied.flat_arg_link = [vec![0; ns], vec![0; ns]];
+        supplied.flat_step_head = [vec![0; nt], vec![0; nt]];
         supplied.prop_plain_attr = self.properties.iter().map(|p| is_plain_attr(p)).collect();
         supplied.all_props_plain = supplied.prop_plain_attr.iter().all(|&b| b);
         supplied.fixed_values_links = std::array::from_fn(|i| vouch_links(&self.fixed.values[i]));
