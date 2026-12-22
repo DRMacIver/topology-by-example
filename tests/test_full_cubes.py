@@ -1269,14 +1269,16 @@ def _check_marked_euler_count(real_content):
             replay_euler_matrix(engine, dict(sample, axes=["aspherical"]))
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
-        assert inputs == 546 and len(terms) == 536 and "0" * 99 in terms
+        # Six suppliers gained known signs. The same inputs now compress
+        # to three fewer terms in the marked family.
+        assert inputs == 546 and len(terms) == 533 and "0" * 99 in terms
         sign = json.loads((directory / "orbit-h34.json").read_text())
         with pytest.raises(ValueError, match="one new"):
             replay_euler_split(engine, sample, sign)
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
         assert axis == "h-space" and inputs == 1188
-        assert len(neutral) == 298 and len(changed) == 612
+        assert len(neutral) == 297 and len(changed) == 610
         assert "0" * 99 in neutral & changed
         # On a common set of coordinates the two faces agree with a direct
         # count that never projects away the H-space axis.
