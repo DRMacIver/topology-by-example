@@ -321,25 +321,135 @@ print(json.dumps(plan, indent=2))
     return _run_with_hash_seeds(script, seeds=("0", "7"))
 
 
+def _fork_shard_tasks(tasks: dict[str, object]) -> dict[str, object]:
+    """Run independent CPU-bound shard tasks in parallel forked workers (with ``gc.freeze()``)
+    and return their pickled results."""
+    import gc
+    import pickle
+
+    gc.freeze()
+    children: list[tuple[str, int, int]] = []
+    try:
+        for name, fn in tasks.items():
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(r_fd)
+                for _, _, prev_r in children:
+                    os.close(prev_r)
+                try:
+                    payload = pickle.dumps((True, fn()), protocol=pickle.HIGHEST_PROTOCOL)
+                except BaseException as exc:  # noqa: BLE001
+                    payload = pickle.dumps((False, f"{type(exc).__name__}: {exc}"), protocol=pickle.HIGHEST_PROTOCOL)
+                try:
+                    view = memoryview(payload)
+                    while view:
+                        written = os.write(w_fd, view)
+                        view = view[written:]
+                finally:
+                    os.close(w_fd)
+                    os._exit(0)
+            os.close(w_fd)
+            children.append((name, pid, r_fd))
+        out: dict[str, object] = {}
+        for name, pid, r_fd in children:
+            parts: list[bytes] = []
+            while chunk := os.read(r_fd, 65536):
+                parts.append(chunk)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            if status != 0 or not parts:
+                raise AssertionError(f"forked shard worker for {name!r} exited with status {status}")
+            ok, val = pickle.loads(b"".join(parts))
+            if not ok:
+                raise AssertionError(f"forked shard worker for {name!r} failed: {val}")
+            out[name] = val
+        return out
+    finally:
+        gc.unfreeze()
+
+
+def _start_hash_seed_procs(script: str, seeds: tuple[str, ...]) -> list[tuple[str, subprocess.Popen]]:
+    return [
+        (
+            seed,
+            subprocess.Popen(
+                [sys.executable, "-c", script],
+                env={**os.environ, "PYTHONHASHSEED": seed},
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            ),
+        )
+        for seed in seeds
+    ]
+
+
+def _finish_hash_seed_procs(procs: list[tuple[str, subprocess.Popen]]) -> dict[str, str]:
+    outputs: dict[str, str] = {}
+    for seed, proc in procs:
+        stdout, stderr = proc.communicate()
+        assert proc.returncode == 0, f"seed={seed} failed ({proc.returncode}): {stderr}"
+        outputs[seed] = stdout
+    return outputs
+
+
 @pytest.fixture(scope="module")
 def _heavy_shard_runs(tmp_path_factory):
-    """Run the 6 independent subprocess/plan/rebalance tasks concurrently across worker threads."""
+    """Run the 6 independent subprocess/plan/rebalance tasks concurrently with warm graph cache."""
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
     dirs = {k: tmp_path_factory.mktemp(k) for k in ("rebal", "silos", "warm", "syn")}
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        # Start subprocess tasks immediately (zero GIL contention) while warming the shared
-        # Lean-tree scan + 17-worker plan once on the main thread.
-        futs = {
-            "warm": pool.submit(_run_warm_rebuild, dirs["warm"]),
-            "syn": pool.submit(_run_synthetic_hashseed, dirs["syn"]),
-            "live": pool.submit(_run_live_hashseed),
-        }
-        _live_plan_17_workers()
-        futs["plan19"] = pool.submit(shards.compute_plan, lean_dir, workers=19, max_waves=9)
-        futs["rebal"] = pool.submit(_run_live_rebalance, dirs["rebal"])
-        futs["silos"] = pool.submit(_run_dual_silos, dirs["silos"])
-        return {k: f.result() for k, f in futs.items()}
+    # Warm the Lean import graph + marshal disk cache ONCE before spawning any subprocesses so
+    # both `live` hash-seed subprocesses and `rebal` hit the disk cache instead of scanning 6.5k files.
+    timings = shards._load_timings(shards.DEFAULT_TIMINGS_PATH)
+    shards._load_graph(lean_dir, timings)
+
+    use_fork = (
+        hasattr(os, "fork")
+        and not os.environ.get("PYTEST_XDIST_WORKER")
+        and (os.process_cpu_count() or 1) > 1
+    )
+    if not use_fork:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futs = {
+                "warm": pool.submit(_run_warm_rebuild, dirs["warm"]),
+                "syn": pool.submit(_run_synthetic_hashseed, dirs["syn"]),
+                "live": pool.submit(_run_live_hashseed),
+            }
+            _live_plan_17_workers()
+            futs["plan19"] = pool.submit(shards.compute_plan, lean_dir, workers=19, max_waves=9)
+            futs["rebal"] = pool.submit(_run_live_rebalance, dirs["rebal"])
+            futs["silos"] = pool.submit(_run_dual_silos, dirs["silos"])
+            return {k: f.result() for k, f in futs.items()}
+
+    # Launch the two live hash-seed subprocesses immediately (zero threads in parent -> fork-safe)
+    # so they overlap with `_live_plan_17_workers()` in the parent.
+    live_script = f"""
+import importlib.util, json
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("lean_ci_shards", {str(SHARDS_PATH)!r})
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+plan = m.compute_plan(Path({str(REPO_ROOT / "lean")!r}), workers=8, max_waves=9)
+print(json.dumps(plan, indent=2))
+"""
+    live_procs = _start_hash_seed_procs(live_script, ("0", "7"))
+    _live_plan_17_workers()
+    # Now fork the CPU-bound Python tasks (sharing the warm graph + 17-worker plan copy-on-write)
+    # so `plan19`, `rebal`, `silos`, `warm`, and `syn` run in true parallel without GIL contention.
+    forked = _fork_shard_tasks({
+        "rebal": lambda: _run_live_rebalance(dirs["rebal"]),
+        "silos": lambda: _run_dual_silos(dirs["silos"]),
+        "plan19": lambda: shards.compute_plan(lean_dir, workers=19, max_waves=9),
+        "warm": lambda: _run_warm_rebuild(dirs["warm"]),
+        "syn": lambda: _run_synthetic_hashseed(dirs["syn"]),
+    })
+    forked["live"] = _finish_hash_seed_procs(live_procs)
+    return forked
 
 
 def _live_plan(shards, lean_dir: Path) -> dict:

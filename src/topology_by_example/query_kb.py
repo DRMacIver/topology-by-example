@@ -959,6 +959,8 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
     tbe_findall = _TBE_REF_RE.findall
     dotted_findall = _DOTTED_REF_RE.findall
     single_dotted_fullmatch = _DOTTED_REF_RE.fullmatch
+    decl_get = decl_to_mods.get
+    space_ext_get = space_ext.get
 
     def _resolve_text(text: str) -> tuple[str, ...]:
         hit = text_memo.get(text)
@@ -967,23 +969,26 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
         if not text or "." not in text:
             text_memo[text] = ()
             return ()
-        direct = decl_to_mods.get(text)
+        direct = decl_get(text)
         if direct is not None and single_dotted_fullmatch(text) is not None:
             res = tuple(direct)
             text_memo[text] = res
             return res
+        if direct is None and "TopologyByExample." not in text and single_dotted_fullmatch(text) is not None:
+            text_memo[text] = ()
+            return ()
         found: set[str] = set()
         if "TopologyByExample." in text:
             for ref in tbe_findall(text):
                 parts = ref.split(".")
                 for k in range(len(parts), 1, -1):
                     pref = ".".join(parts[:k])
-                    mods = decl_to_mods.get(pref)
+                    mods = decl_get(pref)
                     if mods is not None:
                         found.update(mods)
                         break
         for ref in dotted_findall(text):
-            mods = decl_to_mods.get(ref)
+            mods = decl_get(ref)
             if mods is not None:
                 found.update(mods)
         res = tuple(found)
@@ -1000,12 +1005,27 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
             out: list[str] = []
             extra_memo[key] = out
             return out
+        if len(base) == 1 and not extra:
+            mod = base[0]
+            ext = space_ext_get(mod)
+            out = [mod] if ext is None else sorted({mod, *ext})
+            extra_memo[key] = out
+            return out
+        if not base and len(extra) == 1:
+            mod = extra[0]
+            if not mod:
+                out = []
+            else:
+                ext = space_ext_get(mod)
+                out = [mod] if ext is None else sorted({mod, *ext})
+            extra_memo[key] = out
+            return out
         selected: set[str] = set(base)
         for m in extra:
             if m:
                 selected.add(m)
         for mod in list(selected):
-            ext = space_ext.get(mod)
+            ext = space_ext_get(mod)
             if ext is not None:
                 selected.update(ext)
         out = sorted(selected)
@@ -2310,11 +2330,15 @@ def compile_kb(
             elif row_props is not None:
                 pos_props, neg_props = row_props(row.derivations, prop_index, allowed_statuses)
             else:
+                pi_get = prop_index.get
+                pos_app = pos_props.append
+                neg_app = neg_props.append
                 for pid, deriv in row.derivations.items():
-                    if deriv.status in allowed_statuses and isinstance(deriv.value, bool):
-                        pi = prop_index.get(pid)
+                    val = deriv.value
+                    if (val is True or val is False) and deriv.status in allowed_statuses:
+                        pi = pi_get(pid)
                         if pi is not None:
-                            (pos_props if deriv.value else neg_props).append(pi)
+                            (pos_app if val else neg_app)(pi)
 
         # 1. Direct space value files (always have exact verified Lean proof terms!)
         sp_mod_t = (sp_mod,) if sp_mod else ()
