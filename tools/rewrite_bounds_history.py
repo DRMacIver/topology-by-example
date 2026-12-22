@@ -21,12 +21,14 @@ within 0.12 bits on the upper bound at the others tried.
 Each measurement takes several minutes and is independent of the others: run them in parallel, for
 example with ``plan | xargs -P 3 -I{} ... measure {} --work DIR``. Finished ones are skipped.
 Exact counts are shared between runs: a count is reused when a SAT solver proves that the two
-formulas are equivalent, so taking neighbouring snapshots in order saves most of the work.
+formulas are equivalent, so take neighbouring snapshots in order. Projecting properties away
+needs a copy of the formula for each axiom context, so counts of a theory are divided into cubes.
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import inspect
 import json
@@ -95,6 +97,7 @@ def measure(sid: str, work: Path, control: bool) -> None:
             shutil.rmtree(content / "properties")
             shutil.copytree(tree / "content/properties", content / "properties")
     job = {"record": snaps[index], "previous": snaps[index - 1] if index else None, "early": early, "counts": str(work / "counts"),
+           "divide": _dividing_source(),
            "content": str(content), "dropped": [] if control else dropped_properties(), "out": str(out)}
     env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
     subprocess.run(["uv", "run", "-q", "--locked", "--no-dev", "--python", "3.13", "--with", "pyganak",
@@ -123,7 +126,7 @@ def worker() -> None:
         patch("c.properties.items() if p.main", "c.properties.items() if p.main and pid not in DROPPED")
         patch("None, extra_clauses=all_blocks", "all_props_list, extra_clauses=all_blocks")
     scoring.DROPPED = dropped
-    _share_counts(Path(job["counts"]))
+    _share_counts(Path(job["counts"]), job["divide"])
     exec(source, scoring.__dict__)
     if job["early"]:
         extract = scoring.extract_theory_cnf
@@ -143,9 +146,26 @@ def worker() -> None:
     partial.rename(out)
 
 
-def _share_counts(cache: Path) -> None:
+def _dividing_source() -> str:
+    """The current library's functions for counting by cubes, for use inside older checkouts."""
+    source = (ROOT / "src/topology_by_example/profile_dag.py").read_text(encoding="utf-8")
+    wanted = {"_ganak_count", "split_cubes", "SPLIT_COUNT_OPEN"}
+    found = [node for node in ast.parse(source).body
+             if getattr(node, "name", None) in wanted
+             or isinstance(node, ast.AnnAssign) and getattr(node.target, "id", None) in wanted
+             or isinstance(node, ast.Assign) and getattr(node.targets[0], "id", None) in wanted]
+    if len(found) != len(wanted):
+        raise SystemExit("cannot find the functions that divide a count into cubes")
+    return "from __future__ import annotations\n" + "\n".join(ast.unparse(node) for node in found)
+
+
+def _share_counts(cache: Path, dividing: str) -> None:
+    import pyganak
     from pysat.solvers import Solver
     from topology_by_example import profile_dag
+
+    divide = {"_pyganak": pyganak, "Solver": Solver}
+    exec(dividing, divide)
 
     cache.mkdir(exist_ok=True)
     real, seen = profile_dag.exact_model_count, {}
@@ -166,7 +186,14 @@ def _share_counts(cache: Path) -> None:
             old, result = seen[path]
             if entails(formula, old - formula) and entails(old, formula - old):
                 return result
-        result = real(nvars, clauses, sampling_set, prefer_pyganak=prefer_pyganak)
+        # Only counts of a theory divide well, not those of the finite sums.
+        caller = sys._getframe(1).f_code.co_name
+        if projection and len(projection) > 200 and caller in ("count_zfc", "count_all_conditional_union"):
+            listed = [tuple(c) for c in clauses]
+            result = sum(divide["_ganak_count"](nvars, listed, projection, cube)
+                         for cube in divide["split_cubes"](nvars, listed, projection)), "pyganak"
+        else:
+            result = real(nvars, clauses, sampling_set, prefer_pyganak=prefer_pyganak)
         name = hashlib.sha256(repr(sorted(formula)).encode()).hexdigest()[:20]
         partial = cache / f"{name}.{os.getpid()}"
         partial.write_bytes(pickle.dumps((formula, result)))
@@ -213,7 +240,10 @@ def assemble(work: Path) -> None:
             if b.l_zfc_closure is not None and b.l_zfc_closure < b.l_zfc_named:
                 b = replace(b, l_zfc_closure=b.l_zfc_named)
             scopes.append(b)
-        history.append(replace(snap, main=scopes[0], all_props=scopes[1]))
+        # An expansion that only added properties since dropped is no longer one.
+        grew = bool(history) and history[-1].all_props.n_props < scopes[1].n_props
+        history.append(replace(snap, main=scopes[0], all_props=scopes[1],
+                               legacy_change=snap.legacy_change and grew))
     save_bounds_history(history, HISTORY / "snapshots.yaml")
     print(f"Rewrote {len(history)} snapshots.")
 

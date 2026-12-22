@@ -609,6 +609,7 @@ impl Ctx {
                 links: decl_links,
                 ids: decl_ids,
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         } else {
@@ -626,6 +627,7 @@ impl Ctx {
                     links: sl,
                     ids: Vec::new(),
                     landmarks: Vec::new(),
+                    resources: Vec::new(),
                     whole: true,
                 });
             }
@@ -640,6 +642,7 @@ impl Ctx {
                     links: pl,
                     ids: Vec::new(),
                     landmarks: Vec::new(),
+                    resources: Vec::new(),
                     whole: true,
                 });
             }
@@ -741,6 +744,7 @@ impl Ctx {
                 links: klinks,
                 ids: Vec::new(),
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -851,6 +855,7 @@ impl Ctx {
                                 links,
                                 ids: Vec::new(),
                                 landmarks: Vec::new(),
+                                resources: Vec::new(),
                                 whole: true,
                             });
                         }
@@ -932,6 +937,7 @@ impl Ctx {
                             links,
                             ids: Vec::new(),
                             landmarks: Vec::new(),
+                            resources: Vec::new(),
                             whole: true,
                         });
                     }
@@ -1034,6 +1040,7 @@ impl Ctx {
                     links: tbl_links,
                     ids: tbl_ids,
                     landmarks: Vec::new(),
+                    resources: Vec::new(),
                     whole: true,
                 });
             }
@@ -1100,6 +1107,7 @@ impl Ctx {
                     links,
                     ids: Vec::new(),
                     landmarks: Vec::new(),
+                    resources: Vec::new(),
                     whole: true,
                 });
             }
@@ -1330,6 +1338,7 @@ impl Ctx {
                 links,
                 ids: Vec::new(),
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
