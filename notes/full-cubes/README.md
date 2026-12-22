@@ -26,10 +26,10 @@ Across the twenty 34-cubes, adjoining asphericity to each choice
 of four coordinates gives [83,700 distinct five-property faces](growth.md#all-five-property-faces-for-asphericity).
 Every assignment on each of these faces has a witness.
 At size six, [two obstructions](growth.md#two-obstructions-at-size-six)
-exclude asphericity from all twenty extensions. Only a torsion
-homeomorphism group remains as a possible single addition.
-The [current search notes](frontier.md) give the 33 missing assignments
-on 40 triples, how to reproduce them, and construction ideas for resuming.
+exclude asphericity from all twenty extensions. In fact
+[no recorded property can be added](maximality.md) to any of them, so these cubes
+are maximal. A larger cube would need a different set of properties.
+The [earlier search notes](frontier.md) record the attempt to add a torsion homeomorphism group.
 The [finite Euler correction](growth.md#a-five-point-euler-correction)
 accounts for 21 of the latest completed triples.
 
