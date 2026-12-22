@@ -102,7 +102,9 @@ def operator_exclusions(c: Content, theory: TheoryCNF, inputs: str | None = None
     """The negations of those ``inputs`` that the operators' transfer laws refute."""
     from .profile_dag import OperatorEngine
 
-    queries = [line.split() for line in (_INPUTS if inputs is None else inputs).splitlines()]
+    if inputs is None:
+        inputs = _INPUTS
+    queries = [line.split() for line in inputs.splitlines()]
     with OperatorEngine(c, theory, only={q[0] for q in queries}) as engine:
         for name, *terms in queries:
             op = engine.operators[name]

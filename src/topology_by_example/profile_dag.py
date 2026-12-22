@@ -624,7 +624,8 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
     zfc_set.update(checked_clauses(c, var))
     premises = replace(theory, zfc_clauses=tuple(sorted(zfc_set)))
     extra = set(operator_exclusions(c, premises))
-    extra.update(operator_exclusions(c, premises, quotient_inputs()))
+    if any(t.operator == "kolmogorov-quotient" for t in c.theorems.values()):
+        extra.update(operator_exclusions(c, premises, quotient_inputs()))
     extra.update(by_cases(c, theory, "ch"))
     out = replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
     if cacheable:

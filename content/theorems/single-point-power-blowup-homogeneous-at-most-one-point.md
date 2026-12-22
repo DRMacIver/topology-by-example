@@ -1,5 +1,5 @@
 ---
-name: "A homogeneous power-continuum single-point indiscrete blow-up of a $T_0$ space forces at most one point"
+name: "A $T_0$ space whose power-continuum single-point indiscrete blow-up is homogeneous has at most one point"
 kind: transfer
 operator: single-point-power-blowup
 clauses:
