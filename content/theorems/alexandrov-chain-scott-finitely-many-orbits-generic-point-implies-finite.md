@@ -20,8 +20,9 @@ The space $X$ [is a linear order whose open sets are the upper
 sets](alexandrov-chain-linear-order.md). The generic point is the greatest element $m$. It is
 fixed by every automorphism. By the Scott topology, [every element other than a least one has
 an immediate predecessor](alexandrov-chain-scott-iff-predecessors.md). An automorphism that
-fixes a point also fixes its immediate predecessor. So the points $m,p(m),p(p(m)),\dots$
-obtained by taking immediate predecessors, for as long as these exist, are all fixed. Each is
-an orbit, so there are finitely many. The last of them has no immediate predecessor, so it is
-the least element of $X$. No element lies strictly between consecutive ones, so they are all
-the elements of $X$. $\blacksquare$
+fixes a point also fixes its immediate predecessor. Write $p(x)$ for the immediate predecessor
+of $x$, when it exists. So the points $m,p(m),p(p(m)),\dots$ obtained by taking immediate
+predecessors, for as long as these exist, are all fixed. Each is an orbit, so there are
+finitely many. The last of them has no immediate predecessor, so it is the least element of
+$X$. No element lies strictly between consecutive ones, so they are all the elements of $X$.
+$\blacksquare$

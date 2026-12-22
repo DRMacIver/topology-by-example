@@ -553,16 +553,18 @@ theorem scottTopologySpace_of_trivial_stabiliser (hg : ¬HasGenericPoint X) :
   exact scott_of_covBy hX fun x hx ↦ exists_covBy_of_trivial_stabiliser hS hSx hz hg hx
 
 /-- A countable linear order with finitely many orbits, a point of trivial stabiliser and the
-homeomorphism fixed-point property is finite if it is neither compact nor has a generic point. -/
-theorem finite_of_trivial_stabiliser [HomeomorphismFixedPointProperty X]
-    (hc : ¬CompactSpace X) (hg : ¬HasGenericPoint X) : Finite X := by
+homeomorphism fixed-point property is compact if it has no generic point. -/
+theorem compactSpace_of_trivial_stabiliser [HomeomorphismFixedPointProperty X]
+    (hg : ¬HasGenericPoint X) : CompactSpace X := by
   obtain ⟨_, hX⟩ := exists_order (X := X)
   obtain ⟨S, hS, hSx⟩ := exists_transversal hX
   obtain ⟨z, hz⟩ := exists_trivial hX hs
   rw [hasGenericPoint_iff hX] at hg
-  refine (finite_or_fixed_point_free hS hSx hz hg fun ⟨m, hm⟩ ↦
-    hc (compactSpace_of_isBot hX hm)).resolve_right fun ⟨g, hg⟩ ↦ ?_
-  exact not_fixedPoint hX hg inferInstance
+  by_contra hc
+  rcases finite_or_fixed_point_free hS hSx hz hg fun ⟨m, hm⟩ ↦
+    hc (compactSpace_of_isBot hX hm) with h | ⟨g, hg⟩
+  · exact hc inferInstance
+  · exact not_fixedPoint hX hg inferInstance
 
 /-- A compact countable linear order with finitely many orbits, a point of trivial stabiliser and
 a generic point has the fixed-point property. -/

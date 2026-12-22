@@ -31,7 +31,8 @@ $f(a)>a$ for all $a$.* Well-order the set $A$ by $\prec$. Let $W$ consist of the
 $b<a$ for every $b\prec a$. On $W$ the two orders agree, so $W$ is well-ordered by $<$. For
 each $a$, the $\prec$-least element $w$ with $w\ge a$ belongs to $W$. So every element of $A$
 is at most an element of $W$, and, as $A$ has no greatest element, less than some element of
-$W$. Let $f(a)$ be the least element of $W$ greater than $a$.
+$W$. Let $f(a)$ be the least element of $W$ greater than $a$. If $a\le a'$, then $f(a')$ is an
+element of $W$ greater than $a$, so $f(a)\le f(a')$.
 
 Apply this to $C$, and to the complement of $C$ with its order reversed. The two maps together
 give a map $X\to X$ that moves the points of $C$ up within $C$ and the other points down within

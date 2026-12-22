@@ -25,12 +25,13 @@ points](countable-linear-order-trivial-stabiliser.md). The generic point is the 
 element. Finitely many of the open sets $\{y:y\ge x\}$ with $x\in X$ cover $X$, so $X$ has a
 least element.
 
-*Every nonempty subset $A$ of $X$ has a least upper bound.* This is clear if $A$ has a greatest
-element, in particular if $A$ is finite. Otherwise $X$ is infinite. Let $Z$ be the convex copy
-of $\mathbb{Z}$. Finitely many points lie above and below $Z$. As $A$ has no greatest element,
-it has no points above $Z$, and $A\cap Z$ is infinite and unbounded above in $Z$. So the upper
-bounds of $A$ are the points above $Z$. There are finitely many, and at least one, the greatest
-element of $X$. The least of them is the least upper bound.
+*Every nonempty subset $A$ of $X$ has a least upper bound.* If $A$ has a greatest element, in
+particular if $A$ is finite, that element is the least upper bound. Otherwise $X$ is infinite.
+Let $Z$ be the convex copy of $\mathbb{Z}$. Finitely many points lie above and below $Z$. As
+$A$ has no greatest element, it has no points above $Z$, and $A\cap Z$ is infinite and
+unbounded above in $Z$. So the upper bounds of $A$ are the points above $Z$. There are finitely
+many, and at least one, the greatest element of $X$. The least of them is the least upper
+bound.
 
 Let $f\colon X\to X$ be continuous, that is, monotone. The set $A=\{x:x\le f(x)\}$ contains the
 least element of $X$. Let $u$ be its least upper bound. For $x\in A$ we have

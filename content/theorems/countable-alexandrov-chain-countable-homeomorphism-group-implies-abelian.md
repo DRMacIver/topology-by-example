@@ -21,7 +21,9 @@ sets](alexandrov-chain-linear-order.md). Its homeomorphisms are the automorphism
 Let $f$ and $g$ be automorphisms and let $x\in X$. If every automorphism fixes $x$, then
 $f(g(x))=x=g(f(x))$.
 
-Otherwise the orbit $O$ of $x$ has no greatest or least element. Since [finitely many points of
-an orbit lie between any two of its points](countable-linear-order-orbit-intervals.md), $O$ is
-isomorphic to $\mathbb{Z}$. The automorphisms of $\mathbb{Z}$ are the translations, which
-commute. So $f$ and $g$ commute on $O$, and $f(g(x))=g(f(x))$. $\blacksquare$
+Otherwise some automorphism $k$ moves $x$, and, replacing $k$ by $k^{-1}$ if necessary,
+$k(x)>x$. A point $h(x)$ of the orbit $O$ of $x$ then lies strictly between $h(k^{-1}(x))$ and
+$h(k(x))$, so $O$ has no greatest or least element. Since [finitely many points of an orbit lie
+between any two of its points](countable-linear-order-orbit-intervals.md), $O$ is isomorphic to
+$\mathbb{Z}$. The automorphisms of $\mathbb{Z}$ are the translations, which commute. So $f$ and
+$g$ commute on $O$, and $f(g(x))=g(f(x))$. $\blacksquare$

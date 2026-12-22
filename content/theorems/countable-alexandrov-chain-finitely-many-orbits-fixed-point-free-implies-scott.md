@@ -1,5 +1,5 @@
 ---
-name: Countable homeomorphism groups with finitely many orbits and the Scott topology on countable linear orders
+name: Countable linear orders with a countable homeomorphism group, finitely many orbits and a homeomorphism without fixed points have the Scott topology
 kind: implication
 hypotheses: [hereditarily-connected, t0, alexandrov, countable, countable-homeomorphism-group, finitely-many-orbits, ~homeomorphism-fixed-point-property]
 conclusion: scott
