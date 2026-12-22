@@ -48,6 +48,7 @@ private def h : Space := ⟨7, by decide⟩
 
 instance : Nonempty Space := ⟨a⟩
 
+/-- Decide strict comparisons using the two entries of the order table. -/
 local instance : DecidableLT Space := fun x y ↦
   decidable_of_iff (x ≤ y ∧ ¬ y ≤ x) lt_iff_le_not_ge.symm
 

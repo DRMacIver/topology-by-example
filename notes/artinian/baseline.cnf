@@ -1,0 +1,1115 @@
+alexandrov
+alpha-1
+alpha-1-5
+alpha-2
+alpha-3
+alpha-4
+artinian
+b-space
+baire
+basically-disconnected
+c-space
+~closed-discrete-continuum
+compact-open-basis
+compact-open-homeo-group
+connected-quasicomponents
+~contains-beta-nat
+core-compact
+countable-chain-condition
+countable-extent
+countable-fan-tightness
+countable-pi-character
+countable-pi-weight
+countable-spread
+countable-strong-fan-tightness
+countable-tightness
+cozero-complemented
+~cut-point-space
+density-at-most-c
+~dowker
+f-space
+finite-dimensional
+finitely-generated-fundamental-group
+finitely-generated-homology
+first-countable
+frechet-urysohn
+hereditarily-separable
+k1-space
+k2-space
+lc
+lc-one
+limit-point-compact
+locally-compact
+locally-connected
+locally-contractible
+locally-path-connected
+locally-simply-connected
+open-components
+open-path-components
+p-space
+pseudocompact
+pseudoradial
+quasi-sober
+radial
+scott
+semilocally-contractible
+semilocally-simply-connected
+separable
+sequential
+strongly-choquet
+strongly-zero-dimensional
+w-space
+weakly-first-countable
+weakly-lindelof
+weakly-locally-compact
+weakly-locally-contractible
+weakly-locally-simply-connected
+well-based
+well-filtered
+zero-set-f-space
+~ultranormal weakly-infinite-dimensional
+~ultrametrizable ultranormal
+~ultrametrizable ultraparacompact
+~totally-separated urysohn
+~totally-separated van-douwen-d-space
+~totally-path-disconnected trivial-first-homology
+~totally-path-disconnected unique-sequential-limits
+~totally-path-disconnected weakly-infinite-dimensional
+~totally-disconnected totally-path-disconnected
+~totally-disconnected tychonoff-space
+~topological-manifold topological-manifold-with-boundary
+~t-d t0
+~symmetrizable t1
+~symmetrizable van-douwen-d-space
+~subsingleton symmetrizable
+~subsingleton t-d
+~subsingleton t2
+~subsingleton topological-manifold
+~subsingleton toronto
+~subsingleton torsion-free-fundamental-group
+~subsingleton torsion-free-homology
+~subsingleton torsion-homeomorphism-group
+~subsingleton totally-disconnected
+~subsingleton totally-separated
+~subsingleton ultraconnected
+~subsingleton ultrametrizable
+~subsingleton unique-path-class
+~subsingleton uniquely-homogeneous
+~subsingleton weak-hausdorff
+~subsingleton weight-at-most-c
+~subsingleton zero-dimensional
+~subparacompact ultraparacompact
+~strongly-locally-homogeneous ultranormal
+~strategically-k-menger strategically-menger
+~stonean t2
+~stone-space t2
+~stone-space torsion-homeomorphism-group
+~stone-space totally-disconnected
+~sober t0
+~simply-connected torsion-free-fundamental-group
+~simply-connected trivial-first-homology
+~simply-connected unique-path-class
+~sigma-locally-finite-k-network sigma-locally-finite-network
+~sigma-locally-finite-base sigma-locally-finite-k-network
+~sigma-compact sigma-locally-compact
+~sigma-compact sigma-relatively-compact
+~sequentially-discrete strongly-locally-homogeneous
+~sequentially-discrete submetacompact
+~sequentially-discrete toronto
+~sequentially-discrete totally-path-disconnected
+~separable-compression submetrizable
+~semiregular weight-at-most-c
+~semimetrizable subparacompact
+~semimetrizable symmetrizable
+~semi-hausdorff t1
+~second-countable sigma-locally-finite-base
+~second-countable weight-at-most-c
+~scattered t-d
+~rigid t0
+~reznichenko t1
+~regular-hausdorff t2
+~regular semiregular
+~regular zero-dimensional
+~realcompact t2
+~real-tvs-topology strongly-locally-homogeneous
+~pytkeev reznichenko
+~punctiform regular-hausdorff
+~punctiform totally-path-disconnected
+~pseudometrizable regular
+~pseudometrizable second-countable
+~proximal second-countable
+~proximal shrinking
+~proximal strongly-collectionwise-normal
+~perfectly-normal-t1 t1
+~perfectly-normal r0
+~perfectly-normal shrinking
+~path-connected sigma-connected
+~path-connected strongly-connected
+~partition-topology pseudometrizable
+~partition-topology strongly-locally-homogeneous
+~partition-topology ultraparacompact
+~paracompact strongly-paracompact
+~ordinal-space scattered
+~ordinal-space shrinking
+~ordinal-space strongly-collectionwise-normal
+~ordinal-space ultranormal
+~open-orbits r0
+~omega-rothberger rothberger
+~omega-choose-groupable omega-lindelof
+~nowhere-locally-compact subsingleton
+~normal-hausdorff t2
+~normal-hausdorff ultranormal
+~normal pseudonormal
+~normal ultranormal
+~nondegenerate ~subsingleton
+~noetherian omega-rothberger
+~noetherian sequentially-compact
+~noetherian strategically-rothberger
+~moore-space regular-hausdorff
+~monotonically-normal shrinking
+~monotonically-normal t1
+~metrizable monotonically-normal
+~metrizable paracompact
+~metrizable perfectly-normal
+~metrizable pseudometrizable
+~metrizable submetrizable
+~metrizable t2
+~metacompact submetacompact
+~markov-rothberger omega-rothberger
+~markov-rothberger sigma-compact
+~markov-rothberger strategically-rothberger
+~markov-menger sigma-relatively-compact
+~markov-k-rothberger strategically-k-rothberger
+~markov-k-menger markov-menger
+~markov-k-menger strategically-k-menger
+~locally-relatively-compact paracompact
+~locally-pseudometrizable r0
+~locally-pseudometrizable ultranormal
+~locally-orderable torsion-free-fundamental-group
+~locally-orderable torsion-free-homology
+~locally-one-euclidean locally-orderable
+~locally-n-euclidean locally-n-euclidean-half-space
+~locally-metrizable locally-pseudometrizable
+~locally-hausdorff t1
+~locally-half-line locally-n-euclidean-half-space
+~locally-half-line locally-orderable
+~locally-finite sigma-locally-finite-k-network
+~locally-euclidean-half-space locally-metrizable
+~locally-euclidean locally-euclidean-half-space
+~locally-arc-connected locally-injectively-path-connected
+~locally-arc-connected t1
+~linearly-orderable locally-injectively-path-connected
+~linearly-orderable locally-orderable
+~linearly-orderable t2
+~lindelof markov-rothberger
+~lindelof para-lindelof
+~kc-square locally-arc-connected
+~kc-space locally-relatively-compact
+~kc-space unique-sequential-limits
+~kc-space weak-hausdorff
+~k3-space t1
+~k2-hausdorff unique-sequential-limits
+~k1-hausdorff k2-hausdorff
+~k1-hausdorff kc-space
+~k1-hausdorff kc-square
+~k-omega-3-space k1-hausdorff
+~k-omega-3-space k3-space
+~k-omega-3-space normal
+~k-omega-3-space normal-hausdorff
+~k-omega-3-space omega-bounded
+~k-omega-1-space sigma-compact
+~k-menger menger
+~k-menger omega-menger
+~k-lindelof lindelof
+~k-lindelof omega-lindelof
+~injectively-path-connected locally-injectively-path-connected
+~injectively-path-connected path-connected
+~indiscrete noetherian
+~indiscrete partition-topology
+~indiscrete path-connected
+~indiscrete perfectly-normal
+~indiscrete strongly-2-homogeneous
+~indiscrete toronto
+~indiscrete ultraconnected
+~hyperconnected path-connected
+~homogeneous open-orbits
+~hereditarily-realcompact realcompact
+~hereditarily-realcompact strongly-kc
+~hereditarily-paracompact paracompact
+~hereditarily-lindelof lindelof
+~hereditarily-connected hyperconnected
+~hereditarily-connected pointed-contractions
+~hereditarily-connected ultraconnected
+~hemicompact k-omega-1-space
+~hemicompact markov-k-rothberger
+~has-nontrivial-convergent-sequence ~subsingleton
+~has-nontrivial-convergent-sequence ~sequentially-discrete
+~has-isolated-point ~nowhere-locally-compact
+~has-isolated-point ~locally-one-euclidean
+~has-isolated-point ~locally-half-line
+~has-isolated-point second-category
+~has-generic-point hyperconnected
+~has-generic-point pointed-contractions
+~has-focal-point markov-rothberger
+~has-focal-point ultraconnected
+~has-focal-point ultraparacompact
+~has-dispersion-point path-connected
+~has-dispersion-point second-category
+~has-cut-point ~totally-path-disconnected
+~has-cut-point ~pseudometrizable
+~has-cut-point ~hereditarily-connected
+~has-cofinite-topology homogeneous
+~has-cofinite-topology noetherian
+~has-cofinite-topology strongly-2-homogeneous
+~has-cofinite-topology strongly-locally-homogeneous
+~has-cofinite-topology symmetrizable
+~has-cofinite-topology toronto
+~has-cofinite-topology torsion-free-fundamental-group
+~has-cofinite-topology trivial-first-homology
+~go-space monotonically-normal
+~go-space strongly-collectionwise-normal
+~go-space t2
+~go-space torsion-free-fundamental-group
+~go-space weakly-infinite-dimensional
+~gdelta-space partition-topology
+~gdelta-space r0
+~gdelta-points t1
+~gdelta-diagonal gdelta-points
+~functionally-hausdorff urysohn
+~fully-t4 lindelof
+~fully-t4 normal
+~fully-t4 paracompact
+~fully-t4 strongly-collectionwise-normal
+~fully-t4 subparacompact
+~fully-normal fully-t4
+~fully-normal t1
+~fixed-point-property has-closed-point
+~fixed-point-property homeomorphism-fixed-point-property
+~fixed-point-property path-connected
+~fixed-point-property t0
+~fixed-point-property van-douwen-d-space
+~finitely-many-open-sets finitely-many-orbits
+~finitely-many-open-sets markov-rothberger
+~finitely-many-open-sets noetherian
+~finitely-many-open-sets second-countable
+~finite-homeomorphism-group torsion-homeomorphism-group
+~finite-cantor-bendixson-rank scattered
+~finite-cantor-bendixson-rank van-douwen-d-space
+~finite ~has-nontrivial-convergent-sequence
+~finite finite-homeomorphism-group
+~finite finitely-many-open-sets
+~finite hereditarily-paracompact
+~finite locally-finite
+~finite toronto
+~euler-characteristic-zero ~rationally-acyclic
+~empty-space-property ~weakly-contractible
+~empty-space-property ~simply-connected
+~empty-space-property locally-half-line
+~empty-space-property locally-one-euclidean
+~empty-space-property nontrivial-point-stabilizers
+~empty-space-property subsingleton
+~embeddable-in-real-line go-space
+~embeddable-in-real-line has-countable-dispersion-set
+~embeddable-in-real-line metrizable
+~embeddable-in-euclidean-space metrizable
+~dyadic metrizable
+~door finite-fundamental-group
+~door finitely-many-orbits
+~door t-d
+~door torsion-free-fundamental-group
+~door torsion-free-homology
+~door trivial-first-homology
+~door van-douwen-d-space
+~dispersion-free ~has-dispersion-point
+~discrete door
+~discrete extremally-disconnected
+~discrete finite-cantor-bendixson-rank
+~discrete fully-t4
+~discrete linearly-orderable
+~discrete locally-finite
+~discrete locally-n-euclidean
+~discrete metrizable
+~discrete partition-topology
+~discrete strongly-2-homogeneous
+~discrete toronto
+~discrete ultrametrizable
+~dieudonne-complete k-menger
+~dieudonne-complete locally-relatively-compact
+~dieudonne-complete omega-bounded
+~developable gdelta-space
+~developable subparacompact
+~d-space t0
+~cw-complex monotonically-normal
+~cw-complex paracompact
+~cw-complex perfectly-normal
+~cw-complex sigma-locally-finite-network
+~cw-complex submetrizable
+~cw-complex t2
+~cw-complex weakly-infinite-dimensional
+~countably-infinite ~subsingleton
+~countably-infinite ~finite
+~countably-compact countably-paracompact
+~countably-compact sequentially-compact
+~countable-sets-closed discrete
+~countable-sets-closed sequentially-discrete
+~countable-sets-closed strongly-kc
+~countable-network hereditarily-lindelof
+~countable-network omega-lindelof
+~countable-network second-countable
+~countable-k-network countable-network
+~countable-k-network k-lindelof
+~countable-endomorphisms countable-homeomorphism-group
+~countable-endomorphisms finite
+~countable-endomorphisms metacompact
+~countable-dimensional countable-network
+~countable-dense-homogeneous t0
+~countable-dense-homogeneous t1
+~countable countable-dimensional
+~countable has-countable-dispersion-set
+~countable hemicompact
+~countable locally-countable
+~cosmic countable-network
+~cosmic regular-hausdorff
+~corson-compact embeds-in-w-group
+~corson-compact proximal
+~corson-compact t2
+~contractible path-connected
+~contractible rationally-acyclic
+~contractible simply-connected
+~contractible weakly-contractible
+~continuum-space t2
+~connected path-connected
+~completely-regular regular
+~completely-normal-hausdorff t2
+~completely-normal hereditarily-collectionwise-normal
+~completely-normal normal
+~completely-metrizable dieudonne-complete
+~completely-metrizable metrizable
+~completely-metrizable polish
+~complete-linearly-orderable ~locally-one-euclidean
+~complete-linearly-orderable h-space
+~complete-linearly-orderable linearly-orderable
+~compact countably-compact
+~compact k-omega-1-space
+~compact locally-relatively-compact
+~compact omega-bounded
+~collectionwise-normal normal
+~closed-retracts t1
+~cgwh k3-space
+~cgwh kc-space
+~cech-complete k3-space
+~cech-complete tychonoff-space
+~cardinality-c ~subsingleton
+~cardinality-c ~cardinality-less-than-c
+~cardinality-at-most-c cardinality-less-than-2-to-c
+~cardinality-at-most-c weight-at-most-c
+~cardinality-aleph-one ~subsingleton
+~cardinality-aleph-one ~countable
+~cardinality-aleph-one cardinality-at-most-c
+~cardinality-2-to-c ~subsingleton
+~cardinality-2-to-c ~cardinality-less-than-2-to-c
+~cardinality-2-to-c cardinality-at-most-2-to-c
+~bihomogeneous homogeneous
+~biconnected coherent
+~biconnected connected
+~biconnected countably-compact
+~biconnected finite-fundamental-group
+~biconnected torsion-free-fundamental-group
+~biconnected torsion-free-homology
+~biconnected trivial-first-homology
+~at-least-three-points ~subsingleton
+~at-least-four-points ~subsingleton
+~at-least-four-points at-least-three-points
+~arc-connected injectively-path-connected
+~arc-connected t1
+~anticompact ~has-nontrivial-convergent-sequence
+~anticompact coherent
+~almost-discrete ~subsingleton
+~almost-discrete ~open-orbits
+~almost-discrete ~euler-characteristic-zero
+~almost-discrete ~discrete
+~almost-discrete aspherical
+~almost-discrete completely-normal
+~almost-discrete door
+~almost-discrete finite
+~almost-discrete h-space
+~almost-discrete has-countable-dispersion-set
+~almost-discrete homeomorphism-fixed-point-property
+~almost-discrete scattered
+~almost-discrete ultraparacompact
+~aleph-zero-space countable-k-network
+~aleph-zero-space regular-hausdorff
+~aleph-space regular-hausdorff
+~aleph-space sigma-locally-finite-k-network
+~admits-topological-group-structure bihomogeneous
+~admits-topological-group-structure completely-regular
+~admits-topological-group-structure h-space
+~acyclic connected
+~acyclic rationally-acyclic
+~acyclic torsion-free-homology
+~acyclic trivial-first-homology
+~2-markov-menger strategically-menger
+2-markov-menger ~subsingleton
+2-markov-menger ~markov-menger
+abelian-fundamental-group ~zero-dimensional
+abelian-fundamental-group ~ultraparacompact
+abelian-fundamental-group ~totally-path-disconnected
+abelian-fundamental-group ~simply-connected
+abelian-fundamental-group ~linearly-orderable
+abelian-fundamental-group ~biconnected
+abelian-homeomorphism-group ~subsingleton
+abelian-homeomorphism-group ~rigid
+acyclic ~weakly-contractible
+admits-topological-group-structure ~real-tvs-topology
+aleph-space ~subsingleton
+aleph-zero-space ~subsingleton
+anticompact ~subsingleton
+anticompact ~locally-finite
+arc-connected ~subsingleton
+aspherical ~zero-dimensional
+aspherical ~weakly-contractible
+aspherical ~ultraparacompact
+aspherical ~totally-path-disconnected
+aspherical ~locally-orderable
+aspherical ~has-cofinite-topology
+aspherical ~go-space
+aspherical ~door
+aspherical ~biconnected
+aspherical at-least-four-points
+at-least-four-points dim-at-most-one
+at-least-four-points finite
+at-least-four-points finite-fundamental-group
+at-least-four-points torsion-free-fundamental-group
+at-least-three-points ~has-cut-point
+at-least-three-points collectionwise-hausdorff
+below-measurable ~subsingleton
+below-measurable ~hereditarily-realcompact
+below-measurable ~cardinality-at-most-2-to-c
+biconnected ~subsingleton
+biconnected ~has-dispersion-point
+bihomogeneous ~subsingleton
+bihomogeneous ~strongly-2-homogeneous
+cardinality-at-most-2-to-c ~subsingleton
+cardinality-at-most-2-to-c ~cardinality-less-than-c
+cardinality-at-most-2-to-c ~cardinality-less-than-2-to-c
+cardinality-at-most-2-to-c ~cardinality-c
+cardinality-at-most-c ~subsingleton
+cardinality-at-most-c ~separable-compression
+cardinality-at-most-c ~locally-countable
+cardinality-at-most-c ~cardinality-less-than-c
+cardinality-at-most-c ~cardinality-c
+cardinality-less-than-c ~subsingleton
+cardinality-less-than-c ~countable
+cech-complete ~subsingleton
+cech-complete ~completely-metrizable
+cgwh ~weak-hausdorff
+closed-retracts ~t2
+coherent ~spectral
+coherent ~regular
+coherent ~r1
+coherent ~noetherian
+coherent ~kc-space
+coherent ~door
+coherent ~completely-normal
+collectionwise-hausdorff ~pseudonormal
+collectionwise-hausdorff has-closed-point
+collectionwise-normal ~subsingleton
+collectionwise-normal ~strongly-collectionwise-normal
+collectionwise-normal ~hereditarily-collectionwise-normal
+compact ~van-douwen-d-space
+compact ~stonean
+compact ~stone-space
+compact ~spectral
+compact ~partition-topology
+compact ~omega-bounded
+compact ~noetherian
+compact ~has-focal-point
+compact ~fully-t4
+compact ~dyadic
+compact ~corson-compact
+compact ~continuum-space
+compact ~complete-linearly-orderable
+completely-metrizable ~subsingleton
+completely-metrizable ~polish
+completely-metrizable ~discrete
+completely-normal ~subsingleton
+completely-normal ~perfectly-normal
+completely-normal ~linearly-orderable
+completely-normal ~hereditarily-connected
+completely-normal ~hereditarily-collectionwise-normal
+completely-normal ~completely-normal-hausdorff
+completely-normal-hausdorff ~subsingleton
+completely-regular ~zero-dimensional
+completely-regular ~tychonoff-space
+completely-regular ~realcompact
+completely-regular ~proximal
+completely-regular ~embeds-in-w-group
+completely-regular ~dieudonne-complete
+connected ~strongly-connected
+connected ~simply-connected
+connected ~sigma-connected
+connected ~rationally-acyclic
+connected ~has-cut-point
+connected ~continuum-space
+continuum-space ~subsingleton
+contractible ~real-tvs-topology
+contractible ~has-generic-point
+contractible ~has-focal-point
+corson-compact ~subsingleton
+corson-compact ~eberlein-compact
+cosmic ~subsingleton
+countable ~subsingleton
+countable ~finite
+countable ~countably-infinite
+countable-dense-homogeneous ~subsingleton
+countable-dense-homogeneous ~discrete
+countable-dimensional ~zero-dimensional
+countable-dimensional ~sigma-locally-finite-network
+countable-dimensional ~go-space
+countable-dimensional ~finite-cantor-bendixson-rank
+countable-endomorphisms ~subsingleton
+countable-endomorphisms ~finite
+countable-homeomorphism-group ~finite-homeomorphism-group
+countable-k-network ~second-countable
+countable-sets-closed ~subsingleton
+countable-sets-closed ~sequentially-discrete
+countably-compact ~sequentially-compact
+countably-metacompact ~subsingleton
+countably-metacompact ~submetacompact
+countably-metacompact ~monotonically-normal
+countably-metacompact ~linearly-orderable
+countably-metacompact ~gdelta-space
+countably-metacompact ~countably-paracompact
+countably-paracompact ~shrinking
+countably-paracompact ~paracompact
+countably-paracompact ~linearly-orderable
+cw-complex ~subsingleton
+cw-complex ~discrete
+d-space ~t1
+d-space ~t0
+developable ~subsingleton
+developable ~pseudometrizable
+developable ~moore-space
+dieudonne-complete ~realcompact
+dim-at-most-one ~ultranormal
+dim-at-most-one ~ultraconnected
+dispersion-free has-dispersion-point
+dyadic ~subsingleton
+eberlein-compact ~subsingleton
+embeddable-in-euclidean-space ~topological-manifold-with-boundary
+embeddable-in-euclidean-space ~embeddable-in-real-line
+embeddable-in-real-line ~subsingleton
+embeds-in-w-group ~pseudometrizable
+empty-space-property second-category
+extremally-disconnected ~zero-dimensional
+extremally-disconnected ~stonean
+extremally-disconnected ~hyperconnected
+finite ~has-dispersion-point
+finite-fundamental-group ~zero-dimensional
+finite-fundamental-group ~ultraparacompact
+finite-fundamental-group ~totally-path-disconnected
+finite-fundamental-group ~simply-connected
+finite-fundamental-group ~has-cofinite-topology
+finite-fundamental-group ~go-space
+finite-homeomorphism-group ~rigid
+finitely-many-open-sets ~noetherian
+finitely-many-orbits ~open-orbits
+fully-normal ~subsingleton
+functionally-hausdorff ~totally-separated
+functionally-hausdorff ~submetrizable
+gdelta-diagonal ~subsingleton
+gdelta-diagonal ~submetrizable
+gdelta-space ~semimetrizable
+gdelta-space ~perfectly-normal
+go-space ~ultrametrizable
+go-space ~linearly-orderable
+h-space ~has-generic-point
+h-space ~has-focal-point
+has-cofinite-topology ~subsingleton
+has-countable-dispersion-set ~totally-disconnected
+has-nontrivial-convergent-sequence locally-finite
+hemicompact ~sigma-compact
+hemicompact ~markov-k-rothberger
+hemicompact ~k-menger
+hereditarily-collectionwise-normal ~strongly-locally-homogeneous
+hereditarily-collectionwise-normal ~monotonically-normal
+hereditarily-connected ~subsingleton
+hereditarily-lindelof ~hereditarily-paracompact
+hereditarily-paracompact ~pseudometrizable
+hereditarily-paracompact ~noetherian
+hereditarily-realcompact ~subsingleton
+homogeneous ~uniquely-homogeneous
+hyperconnected ~indiscrete
+indiscrete ~subsingleton
+injectively-path-connected ~real-tvs-topology
+k-lindelof ~k-menger
+k-menger ~strategically-k-menger
+k-menger ~k-rothberger
+k-omega-3-space ~subsingleton
+k-rothberger ~subsingleton
+k-rothberger ~strategically-k-rothberger
+k1-hausdorff ~t2
+k1-hausdorff ~kc-square
+k2-hausdorff ~weak-hausdorff
+k3-space ~locally-hausdorff
+kc-space ~strongly-kc
+lindelof ~submetacompact
+lindelof ~strongly-paracompact
+lindelof ~omega-lindelof
+lindelof ~meta-lindelof
+lindelof ~menger
+linearly-orderable ~ultrametrizable
+linearly-orderable ~ordinal-space
+locally-countable ~totally-path-disconnected
+locally-countable ~locally-finite
+locally-euclidean ~subsingleton
+locally-euclidean ~locally-n-euclidean
+locally-euclidean-half-space ~locally-n-euclidean-half-space
+locally-half-line ~locally-one-euclidean
+locally-hausdorff ~t2
+locally-hausdorff ~locally-orderable
+locally-hausdorff ~locally-metrizable
+locally-injectively-path-connected ~totally-path-disconnected
+locally-metrizable ~totally-path-disconnected
+locally-metrizable ~metrizable
+locally-n-euclidean ~topological-manifold
+locally-n-euclidean ~locally-one-euclidean
+locally-n-euclidean-half-space ~topological-manifold-with-boundary
+locally-pseudometrizable ~zero-dimensional
+locally-relatively-compact ~shrinking
+locally-relatively-compact ~paracompact
+markov-k-menger ~subsingleton
+markov-k-menger ~markov-k-rothberger
+markov-menger ~sigma-relatively-compact
+menger ~strategically-menger
+menger ~rothberger
+menger ~omega-menger
+meta-lindelof ~subsingleton
+meta-lindelof ~sigma-locally-finite-base
+meta-lindelof ~para-lindelof
+metacompact ~paracompact
+metrizable ~ultrametrizable
+moore-space ~subsingleton
+nondegenerate subsingleton
+normal ~weakly-infinite-dimensional
+normal ~ultraconnected
+normal ~shrinking
+omega-choose-groupable ~subsingleton
+omega-choose-groupable ~strategically-menger
+omega-rothberger ~strategically-rothberger
+open-orbits ~strongly-locally-homogeneous
+ordinal-space ~subsingleton
+paracompact ~zero-dimensional
+paracompact ~strongly-paracompact
+partition-topology ~r0
+path-connected ~unique-path-class
+path-connected ~ultraconnected
+perfectly-normal ~zero-dimensional
+perfectly-normal ~perfectly-normal-t1
+perfectly-normal-t1 ~subsingleton
+proximal ~zero-dimensional
+punctiform ~totally-disconnected
+pytkeev ~t1
+r0 ~t1
+r0 ~r1
+r1 ~t2
+r1 ~regular
+regular-hausdorff ~sigma-space
+rigid ~subsingleton
+scattered ~t0
+semi-hausdorff ~t2
+semimetrizable ~subsingleton
+separable-compression ~subsingleton
+separable-compression ~submetrizable
+sequentially-discrete ~t1
+sigma-compact ~sigma-locally-compact
+sigma-space ~subsingleton
+simply-connected ~weakly-contractible
+sober ~totally-disconnected
+sober ~t2
+sober ~t0
+sober ~spectral
+spectral ~subsingleton
+spectral ~stone-space
+stone-space ~subsingleton
+stonean ~subsingleton
+strongly-collectionwise-normal ~ultranormal
+strongly-kc ~unique-sequential-limits
+strongly-paracompact ~ultraparacompact
+subparacompact ~ultraparacompact
+t2 ~urysohn
+t2 ~tychonoff-space
+torsion-free-fundamental-group ~zero-dimensional
+torsion-free-fundamental-group ~ultraparacompact
+torsion-free-homology ~zero-dimensional
+torsion-free-homology ~ultraparacompact
+totally-disconnected ~totally-separated
+trivial-first-homology ~zero-dimensional
+trivial-first-homology ~ultraparacompact
+ultranormal ~ultraparacompact
+~t0 totally-separated ~zero-dimensional
+~submetacompact ~t0 van-douwen-d-space
+~strongly-connected ~ultraparacompact unique-path-class
+~strongly-connected subsingleton ~topological-manifold
+~strongly-2-homogeneous t1 ~van-douwen-d-space
+~regular-hausdorff ~sigma-locally-finite-network sigma-space
+~r0 t1 ~van-douwen-d-space
+~perfectly-normal perfectly-normal-t1 ~t1
+~path-connected subsingleton ~totally-path-disconnected
+~paracompact ~ultranormal ultraparacompact
+~open-orbits ~rigid subsingleton
+~normal ~strongly-connected ultraconnected
+~normal ~paracompact shrinking
+~normal normal-hausdorff ~t2
+~normal shrinking ~submetacompact
+~nondegenerate ~real-tvs-topology ~torsion-homeomorphism-group
+~locally-countable ~paracompact sigma-locally-finite-network
+~locally-countable ~meta-lindelof sigma-locally-finite-network
+~k-omega-1-space k-omega-3-space ~k1-hausdorff
+~injectively-path-connected ~scattered subsingleton
+~injectively-path-connected ~locally-countable subsingleton
+~injectively-path-connected subsingleton ~torsion-homeomorphism-group
+~indiscrete injectively-path-connected ~locally-injectively-path-connected
+~hyperconnected indiscrete ~semiregular
+~homogeneous nontrivial-point-stabilizers uniquely-homogeneous
+~homeomorphism-fixed-point-property ~homogeneous t0
+~homeomorphism-fixed-point-property subsingleton ~uniquely-homogeneous
+~hereditarily-paracompact ~hyperconnected noetherian
+~hereditarily-lindelof hereditarily-realcompact ~tychonoff-space
+~has-isolated-point ~injectively-path-connected subsingleton
+~has-isolated-point homeomorphism-fixed-point-property ~hyperconnected
+~has-generic-point has-isolated-point ~t-d
+~has-focal-point ~homogeneous indiscrete
+~has-focal-point homeomorphism-fixed-point-property ~t0
+~has-dispersion-point has-isolated-point ~scattered
+~has-dispersion-point indiscrete t0
+~has-cut-point has-isolated-point ~hyperconnected
+~has-countable-dispersion-set sigma-compact ~ultraconnected
+~has-cofinite-topology ~homeomorphism-fixed-point-property ~nondegenerate
+~has-closed-point ~strongly-2-homogeneous t1
+~has-closed-point ~homogeneous t1
+~has-closed-point ~has-focal-point van-douwen-d-space
+~has-closed-point has-focal-point ~ultraconnected
+~has-closed-point homeomorphism-fixed-point-property ~ultraconnected
+~fixed-point-property has-isolated-point ~scattered
+~finitely-many-orbits k-menger ~rigid
+~finite-fundamental-group ~torsion-free-homology trivial-first-homology
+~finite-fundamental-group ~torsion-free-fundamental-group trivial-first-homology
+~finite-cantor-bendixson-rank fixed-point-property ~has-generic-point
+~finite finite-cantor-bendixson-rank ~t0
+~extremally-disconnected ~semiregular zero-dimensional
+~euler-characteristic-zero ~hereditarily-connected omega-rothberger
+~dyadic finite has-nontrivial-convergent-sequence
+~door empty-space-property ~euler-characteristic-zero
+~door empty-space-property has-closed-point
+~door finite ~torsion-homeomorphism-group
+~discrete ~homeomorphism-fixed-point-property subsingleton
+~discrete ~finite has-cofinite-topology
+~discrete empty-space-property ~locally-half-line
+~discrete finite ~uniquely-homogeneous
+~dim-at-most-one ~submetacompact torsion-free-fundamental-group
+~developable moore-space ~regular-hausdorff
+~developable semimetrizable ~t1
+~countably-paracompact ~lindelof paracompact
+~countably-metacompact ~lindelof metacompact
+~countably-metacompact countably-paracompact ~normal
+~countable-sets-closed ~nowhere-locally-compact ~simply-connected
+~countable-sets-closed ~countably-compact finite
+~countable-sets-closed h-space ~rationally-acyclic
+~countable-homeomorphism-group ~injectively-path-connected subsingleton
+~countable-homeomorphism-group ~door finite
+~countable-homeomorphism-group countably-compact ~locally-relatively-compact
+~countable-homeomorphism-group discrete ~locally-injectively-path-connected
+~countable-homeomorphism-group finite ~r0
+~countable-endomorphisms embeddable-in-real-line ~topological-manifold
+~countable-dense-homogeneous fully-normal ~second-countable
+~countable ~discrete ordinal-space
+~countable ~discrete topological-manifold
+~countable countable-homeomorphism-group ~uniquely-homogeneous
+~countable countable-homeomorphism-group nontrivial-point-stabilizers
+~countable countably-infinite finite
+~countable normal ~pseudonormal
+~corson-compact eberlein-compact ~scattered
+~contractible has-isolated-point ~scattered
+~connected ~extremally-disconnected hyperconnected
+~completely-normal completely-normal-hausdorff ~t2
+~completely-normal hereditarily-connected ~hyperconnected
+~complete-linearly-orderable ~countable-sets-closed has-isolated-point
+~complete-linearly-orderable ~connected fixed-point-property
+~compact dyadic ~metrizable
+~compact eberlein-compact ~metrizable
+~compact finitely-many-open-sets ~partition-topology
+~cardinality-less-than-c ~injectively-path-connected subsingleton
+~cardinality-less-than-c discrete ~locally-injectively-path-connected
+~cardinality-c ~k-omega-1-space ~locally-countable
+~cardinality-at-most-c cardinality-c cardinality-less-than-c
+~cardinality-2-to-c ~finitely-many-orbits ~rigid
+~biconnected ~injectively-path-connected subsingleton
+~biconnected ~hereditarily-connected omega-rothberger
+~biconnected ~has-cut-point has-dispersion-point
+~biconnected completely-normal t0
+~biconnected discrete ~locally-injectively-path-connected
+~biconnected empty-space-property ~euler-characteristic-zero
+~biconnected finite ~toronto
+~biconnected finite ~noetherian
+~biconnected finite ~hereditarily-connected
+~biconnected finite t0
+~biconnected omega-lindelof ~ultraconnected
+~below-measurable countable-dimensional ~door
+~at-least-three-points ~discrete ~uniquely-homogeneous
+~at-least-three-points has-cut-point ~has-dispersion-point
+~at-least-three-points t0 ~uniquely-homogeneous
+~at-least-four-points ~biconnected door
+~aspherical ~simply-connected weakly-contractible
+~aspherical ~locally-relatively-compact torsion-free-fundamental-group
+~aspherical ~finite-fundamental-group torsion-free-fundamental-group
+~anticompact ~compact finite
+~anticompact countable ~sigma-compact
+~anticompact finite ~sequentially-compact
+~anticompact hereditarily-paracompact ~locally-relatively-compact
+~almost-discrete ~connected has-dispersion-point
+~almost-discrete ~compact spectral
+~almost-discrete extremally-disconnected semiregular
+~admits-topological-group-structure has-isolated-point ~scattered
+~acyclic ~countable-sets-closed ~nowhere-locally-compact
+~acyclic ~countable-sets-closed homeomorphism-fixed-point-property
+~acyclic ~countable-sets-closed second-category
+~acyclic aspherical ~simply-connected
+~acyclic contractible ~subsingleton
+~abelian-homeomorphism-group ~injectively-path-connected subsingleton
+~abelian-homeomorphism-group ~homogeneous uniquely-homogeneous
+~abelian-homeomorphism-group ~door finite
+~abelian-homeomorphism-group anticompact ~r0
+~abelian-homeomorphism-group cardinality-at-most-2-to-c ~weight-at-most-c
+~abelian-homeomorphism-group cardinality-at-most-c ~countable-network
+~abelian-homeomorphism-group discrete ~locally-injectively-path-connected
+~abelian-fundamental-group ~aspherical torsion-free-fundamental-group
+~abelian-fundamental-group finite-fundamental-group ~trivial-first-homology
+~abelian-fundamental-group finite-fundamental-group ~rationally-acyclic
+~abelian-fundamental-group torsion-free-fundamental-group ~trivial-first-homology
+~abelian-fundamental-group torsion-free-fundamental-group ~torsion-free-homology
+abelian-fundamental-group ~h-space ~path-connected
+abelian-fundamental-group ~finite-fundamental-group ~torsion-free-fundamental-group
+abelian-homeomorphism-group ~discrete ~uniquely-homogeneous
+abelian-homeomorphism-group ~bihomogeneous ~uniquely-homogeneous
+abelian-homeomorphism-group at-least-three-points ~nondegenerate
+abelian-homeomorphism-group nontrivial-point-stabilizers t0
+acyclic ~rationally-acyclic ~torsion-free-homology
+acyclic ~h-space ~rationally-acyclic
+admits-topological-group-structure ~homeomorphism-fixed-point-property ~subsingleton
+admits-topological-group-structure ~discrete empty-space-property
+admits-topological-group-structure empty-space-property ~indiscrete
+aleph-space ~regular-hausdorff ~sigma-locally-finite-k-network
+aleph-zero-space ~countable-k-network ~regular-hausdorff
+almost-discrete anticompact ~door
+anticompact ~r0 ~torsion-homeomorphism-group
+at-least-four-points biconnected ~connected
+at-least-three-points ~nondegenerate normal
+at-least-three-points ~euler-characteristic-zero ~nondegenerate
+at-least-three-points completely-normal ~nondegenerate
+at-least-three-points discrete has-focal-point
+at-least-three-points empty-space-property ~nontrivial-point-stabilizers
+at-least-three-points extremally-disconnected ~nondegenerate
+at-least-three-points fully-t4 ~nondegenerate
+biconnected ~connected ~door
+cardinality-2-to-c ~cardinality-at-most-2-to-c cardinality-less-than-2-to-c
+cardinality-at-most-2-to-c ~torsion-homeomorphism-group ~weight-at-most-c
+cardinality-at-most-2-to-c ~t0 ~weight-at-most-c
+cardinality-at-most-2-to-c ~has-countable-dispersion-set ~weight-at-most-c
+cardinality-at-most-2-to-c ~countable-homeomorphism-group ~weight-at-most-c
+cardinality-at-most-c ~second-countable ~t0
+cardinality-at-most-c ~scattered ~weight-at-most-c
+cardinality-at-most-c ~has-countable-dispersion-set ~hereditarily-lindelof
+cardinality-at-most-c ~countable-network ~torsion-homeomorphism-group
+cardinality-at-most-c ~countable-homeomorphism-group ~countable-network
+cardinality-less-than-c ~indiscrete locally-injectively-path-connected
+cardinality-less-than-c ~indiscrete real-tvs-topology
+coherent ~extremally-disconnected ~hereditarily-paracompact
+compact ~shrinking ~strongly-connected
+compact ~hyperconnected ~paracompact
+compact ~countably-compact ~submetacompact
+compact ~countable-homeomorphism-group ~submetacompact
+connected ~strongly-2-homogeneous totally-separated
+contractible ~has-isolated-point ~hyperconnected
+contractible ~h-space ~subsingleton
+contractible empty-space-property ~pointed-contractions
+contractible euler-characteristic-zero ~subsingleton
+cosmic ~countable-network ~regular-hausdorff
+countable ~scattered ~second-countable
+countable ~lindelof ~locally-countable
+countable ~hereditarily-lindelof ~scattered
+countable ~has-countable-dispersion-set ~noetherian
+countable ~countable-homeomorphism-group ~finitely-many-orbits
+countably-compact ~countably-paracompact ~normal
+countably-compact ~countably-paracompact ~hyperconnected
+countably-compact ~countably-paracompact ~extremally-disconnected
+dieudonne-complete ~fully-t4 ~r0
+discrete ~locally-injectively-path-connected ~torsion-homeomorphism-group
+discrete ~locally-injectively-path-connected ~scattered
+discrete ~locally-countable ~locally-injectively-path-connected
+discrete ~has-isolated-point ~homogeneous
+empty-space-property ~ultraconnected weakly-contractible
+empty-space-property ~nontrivial-point-stabilizers ~rigid
+empty-space-property ~euler-characteristic-zero ~zero-dimensional
+empty-space-property ~euler-characteristic-zero ~ultraparacompact
+empty-space-property fixed-point-property ~subsingleton
+empty-space-property h-space ~pointed-contractions
+empty-space-property has-closed-point ~van-douwen-d-space
+empty-space-property has-dispersion-point ~subsingleton
+empty-space-property has-generic-point ~hyperconnected
+empty-space-property real-tvs-topology ~subsingleton
+empty-space-property simply-connected ~unique-path-class
+finite ~noetherian ~scattered
+finite ~has-cut-point ~toronto
+finite ~finitely-many-orbits ~rigid
+finite ~finite-homeomorphism-group ~finitely-many-orbits
+finite-cantor-bendixson-rank ~finitely-many-orbits ~scattered
+finite-homeomorphism-group nontrivial-point-stabilizers t0
+fully-t4 ~paracompact ~r1
+fully-t4 ~normal ~paracompact
+h-space ~has-isolated-point ~r0
+h-space ~has-isolated-point ~locally-injectively-path-connected
+has-closed-point ~homeomorphism-fixed-point-property ~r0
+has-closed-point ~has-isolated-point ~r0
+has-closed-point ~has-isolated-point ~locally-injectively-path-connected
+has-closed-point ~has-cut-point ~ultraconnected
+has-closed-point ~has-cut-point has-isolated-point
+has-closed-point ~has-countable-dispersion-set markov-rothberger
+has-focal-point ~has-generic-point ~subparacompact
+has-isolated-point ~scattered subsingleton
+has-isolated-point nowhere-locally-compact ~scattered
+homeomorphism-fixed-point-property ~rigid subsingleton
+injectively-path-connected ~locally-injectively-path-connected ~ultraconnected
+~pseudonormal ~sigma-locally-finite-network subparacompact ~van-douwen-d-space
+~nowhere-locally-compact ~second-category ~semiregular ~strategically-rothberger
+~lindelof normal ~pseudonormal ~van-douwen-d-space
+~has-dispersion-point hyperconnected ~path-connected ultraconnected
+~has-countable-dispersion-set ~lindelof normal ~pseudonormal
+~has-closed-point has-focal-point ~hyperconnected ~pseudonormal
+~finitely-many-orbits locally-relatively-compact ~pseudonormal ~torsion-homeomorphism-group
+~finite ~hereditarily-connected rigid ~t0
+~finite fixed-point-property ~rationally-acyclic ~t0
+~extremally-disconnected ~finite finite-fundamental-group ~t0
+~dim-at-most-one finite-fundamental-group ~trivial-first-homology ~van-douwen-d-space
+~dim-at-most-one finite-fundamental-group ~submetacompact ~trivial-first-homology
+~d-space fixed-point-property ~has-closed-point ~ultraconnected
+~countably-metacompact ~has-countable-dispersion-set ~t0 van-douwen-d-space
+~countably-metacompact ~has-countable-dispersion-set ~pseudonormal torsion-free-fundamental-group
+~countably-metacompact ~has-countable-dispersion-set ~pseudonormal torsion-free-homology
+~countably-metacompact ~has-countable-dispersion-set locally-relatively-compact ~pseudonormal
+~countably-compact has-isolated-point noetherian ~toronto
+~countable-homeomorphism-group normal ~paracompact ~pseudonormal
+~countable ~euler-characteristic-zero finite ~toronto
+~countable extremally-disconnected finite ~toronto
+~countable finite ~toronto torsion-free-fundamental-group
+~countable finite ~toronto torsion-free-homology
+~countable finite ~toronto trivial-first-homology
+~countable finite ~spectral ~toronto
+~countable finite ~fixed-point-property ~toronto
+~countable finite finite-fundamental-group ~toronto
+~countable finite h-space ~toronto
+~connected ~has-isolated-point ~locally-injectively-path-connected subsingleton
+~connected contractible ~finite ~h-space
+~connected empty-space-property has-focal-point ~ultraparacompact
+~compact ~extremally-disconnected ~hereditarily-paracompact noetherian
+~compact ~extremally-disconnected stonean ~t2
+~compact complete-linearly-orderable empty-space-property ~linearly-orderable
+~compact finite ~has-isolated-point ~toronto
+~compact stone-space ~t2 ~totally-disconnected
+~collectionwise-hausdorff ~has-countable-dispersion-set torsion-free-fundamental-group ~van-douwen-d-space
+~collectionwise-hausdorff ~has-countable-dispersion-set torsion-free-homology ~van-douwen-d-space
+~collectionwise-hausdorff ~dim-at-most-one ~fixed-point-property torsion-free-homology
+~collectionwise-hausdorff ~dim-at-most-one torsion-free-homology ~van-douwen-d-space
+~collectionwise-hausdorff finite-fundamental-group has-nontrivial-convergent-sequence ~van-douwen-d-space
+~collectionwise-hausdorff normal ~paracompact ~van-douwen-d-space
+~coherent ~compact ~sober spectral
+~cardinality-c ~has-isolated-point ~lindelof ~toronto
+~cardinality-aleph-one ~has-isolated-point ~lindelof ~toronto
+~cardinality-aleph-one ~has-isolated-point locally-countable ~toronto
+~cardinality-aleph-one has-isolated-point rothberger ~toronto
+~cardinality-2-to-c ~has-isolated-point ~lindelof ~toronto
+~biconnected completely-normal has-dispersion-point ~ultraconnected
+~biconnected completely-normal has-dispersion-point t1
+~biconnected extremally-disconnected ~finite t0
+~biconnected has-dispersion-point has-generic-point t1
+~at-least-three-points homeomorphism-fixed-point-property nontrivial-point-stabilizers t0
+~at-least-four-points ~biconnected ~hyperconnected ~ultraconnected
+~aspherical ~finite-fundamental-group ~torsion-free-fundamental-group torsion-free-homology
+~aspherical ~dim-at-most-one ~submetacompact torsion-free-homology
+~aspherical ~countably-metacompact ~meta-lindelof torsion-free-fundamental-group
+~aspherical empty-space-property ~euler-characteristic-zero ~finite-fundamental-group
+~abelian-homeomorphism-group ~finitely-many-orbits lindelof ~torsion-homeomorphism-group
+~abelian-homeomorphism-group cardinality-at-most-c ~finitely-many-orbits ~semiregular
+~abelian-homeomorphism-group compact ~finitely-many-orbits ~submetacompact
+~abelian-homeomorphism-group countably-compact ~finitely-many-orbits ~torsion-homeomorphism-group
+~abelian-homeomorphism-group has-isolated-point ~homeomorphism-fixed-point-property ~open-orbits
+~abelian-homeomorphism-group normal ~paracompact ~pseudonormal
+~abelian-fundamental-group ~rationally-acyclic simply-connected ~torsion-free-fundamental-group
+~abelian-fundamental-group ~aspherical ~torsion-free-fundamental-group torsion-free-homology
+abelian-homeomorphism-group connected homeomorphism-fixed-point-property nontrivial-point-stabilizers
+admits-topological-group-structure at-least-three-points ~nondegenerate t0
+admits-topological-group-structure empty-space-property ~homogeneous ~partition-topology
+almost-discrete ~door subsingleton ~ultraconnected
+almost-discrete ~collectionwise-hausdorff discrete ~door
+almost-discrete discrete ~door extremally-disconnected
+aspherical ~extremally-disconnected ~finite ~t0
+aspherical ~countable finite ~toronto
+at-least-three-points ~dispersion-free ~nondegenerate t0
+at-least-three-points ~connected empty-space-property has-dispersion-point
+cardinality-aleph-one countable ~hereditarily-connected ~locally-countable
+coherent ~countable finite ~toronto
+compact has-isolated-point nowhere-locally-compact ~toronto
+completely-normal ~has-dispersion-point ~normal ~t0
+connected ~finitely-many-orbits has-isolated-point nontrivial-point-stabilizers
+connected finite-homeomorphism-group homeomorphism-fixed-point-property nontrivial-point-stabilizers
+countable ~has-countable-dispersion-set ~toronto totally-disconnected
+countably-compact ~countably-metacompact ~hyperconnected ~second-category
+euler-characteristic-zero ~h-space ~path-connected rationally-acyclic
+finite ~has-isolated-point scattered ~toronto
+finite ~finitely-many-open-sets indiscrete ~toronto
+finite hereditarily-connected t1 ~toronto
+h-space ~has-isolated-point ~normal ~submetacompact
+normal ~paracompact ~pseudonormal ~torsion-homeomorphism-group
+~para-lindelof ~pseudonormal ~submetacompact subparacompact ~torsion-homeomorphism-group
+~finitely-many-orbits ~has-cut-point has-isolated-point nontrivial-point-stabilizers ~torsion-homeomorphism-group
+~finite ~has-dispersion-point hereditarily-connected ~rigid ~t0
+~dim-at-most-one ~finite ~fixed-point-property simply-connected ~t0
+~connected ~has-countable-dispersion-set injectively-path-connected ~locally-injectively-path-connected ~pseudonormal
+~biconnected extremally-disconnected ~finite semiregular ~t0
+~aspherical empty-space-property ~finite-fundamental-group ~path-connected rationally-acyclic
+~admits-topological-group-structure at-least-four-points ~at-least-three-points connected t0
+~abelian-homeomorphism-group ~para-lindelof ~pseudonormal ~submetacompact subparacompact
+~abelian-homeomorphism-group ~collectionwise-hausdorff homeomorphism-fixed-point-property t0 ~van-douwen-d-space
+~abelian-homeomorphism-group ~at-least-three-points ~finitely-many-orbits has-closed-point ~r0
+~abelian-homeomorphism-group dim-at-most-one ~finite ~has-dispersion-point ~t0
+~abelian-fundamental-group ~aspherical euler-characteristic-zero finite-fundamental-group ~path-connected
+~abelian-fundamental-group empty-space-property ~path-connected simply-connected ~trivial-first-homology
+abelian-homeomorphism-group at-least-four-points ~at-least-three-points connected t0
+abelian-homeomorphism-group at-least-four-points ~at-least-three-points has-isolated-point indiscrete
+acyclic at-least-four-points ~at-least-three-points has-isolated-point indiscrete
+almost-discrete ~biconnected extremally-disconnected ~finite ~t0
+almost-discrete at-least-three-points ~nondegenerate ~t0 t1
+at-least-four-points ~at-least-three-points collectionwise-hausdorff connected t0
+at-least-four-points ~at-least-three-points collectionwise-normal connected t0
+at-least-four-points ~at-least-three-points completely-normal connected t0
+at-least-four-points ~at-least-three-points completely-regular connected t0
+at-least-four-points ~at-least-three-points connected homeomorphism-fixed-point-property t0
+at-least-four-points ~at-least-three-points has-closed-point has-isolated-point indiscrete
+discrete ~extremally-disconnected ~finite h-space ~t0
+finite rigid ~t0 t1 ~toronto
+~countable locally-finite noetherian ~t0 t1 ~toronto
+~completely-normal discrete ~finite ~rigid ~semiregular ~t0
+~abelian-homeomorphism-group ~finitely-many-orbits ~has-cut-point has-isolated-point homeomorphism-fixed-point-property ~torsion-homeomorphism-group
+~abelian-homeomorphism-group ~finitely-many-orbits ~has-cut-point has-isolated-point homeomorphism-fixed-point-property ~strongly-connected
+~abelian-fundamental-group ~aspherical ~euler-characteristic-zero ~finite ~h-space ~t0
+abelian-homeomorphism-group ~dim-at-most-one ~finite ~has-dispersion-point normal ~t0
+abelian-homeomorphism-group at-least-four-points ~at-least-three-points ~connected ~has-isolated-point t0
+abelian-homeomorphism-group at-least-four-points ~at-least-three-points connected ~t0 t1
+abelian-homeomorphism-group at-least-four-points ~at-least-three-points hyperconnected ~t0 ~ultraconnected
+almost-discrete at-least-four-points ~at-least-three-points connected ~t0 t1
+at-least-four-points ~at-least-three-points ~connected ~has-isolated-point t0 ~van-douwen-d-space
+at-least-four-points ~at-least-three-points connected ~semiregular ~t0 t1
+at-least-four-points ~at-least-three-points connected rigid ~t0 t1
+at-least-four-points ~at-least-three-points door ~hyperconnected ~t0 ultraconnected
+~abelian-homeomorphism-group ~completely-normal discrete ~finite homeomorphism-fixed-point-property ~semiregular ~t0
+abelian-fundamental-group ~aspherical ~connected ~dim-at-most-one ~euler-characteristic-zero ~finite ~t0
