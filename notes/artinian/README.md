@@ -25,7 +25,9 @@ third gives the witness. In a construction, a name of the form
 finite catalogue. The final three arguments of a refinement are
 the output word and the bits for existence of a cut point and for
 all point stabilizers being nontrivial. The preceding arguments are
-one or two input words.
+one or two input words. The exception `unitWord(v,c,s,p)` uses no
+input word. Its fourth argument records pointed contractions at
+every point.
 
 See [the verification guide](../../docs/verification.md) for the
 checks of the input laws and individual spaces. The replay uses the
@@ -97,13 +99,14 @@ representative of a given word. Even an incomplete profile therefore
 gives a legitimate input to a construction.
 
 [The finite refinements](finite.py) propose words from attached
-leaves, doubles, marked products and sums. Their exact conclusions
+leaves, doubles, marked products, diagonal actions and sums. Their exact conclusions
 are checked by the fixed catalogue verifier against the
 [construction theorems](../../lean/TopologyByExample/Slices/FiniteT0/).
-Each check has the realisation of its particular input words as its
-hypotheses. Each word must occur in the verified finite table. The
-same intersection of all completions is then taken with the two new
-signs prescribed.
+Where an input word is needed, its realisation is a hypothesis
+and the word must occur in the verified finite table. The direct
+constructions for pointed contractions have no such hypotheses.
+We again intersect all completions, this time with the extra signs
+prescribed.
 
 ## Hereditarily connected spaces
 
@@ -149,7 +152,34 @@ cardinal. [Above the power of the continuum](../../content/theorems/toronto-arti
 start at $P$ or at a measurable cardinal $\delta$ as appropriate.
 Take the successor for uncountable cofinality, or the supremum
 of the finite successors for countable cofinality.
-These equivalences make no assertion of consistency.
+The inequality $\aleph_\omega\le c$ is necessarily strict since
+$c$ has uncountable cofinality. These equivalences make no assertion
+of consistency.
+
+## Products and indistinguishable points
+
+We take [products](products.py) of finite T₀ spaces with infinite
+ordinal chains. The second coordinate rigidly distinguishes the
+[vertical lines](../../content/theorems/product-rigid-chain-action.md).
+For pseudonormality we also need to know whether the chain contains a
+[nonempty countable closed set](../../content/theorems/product-pseudonormal-countable-closed-test.md).
+The [ordinary tails](../../content/theorems/ordinal-lower-closed-tails.md)
+give one choice. For uncountable $\kappa$ we can replace $\kappa+\omega$
+by [a countable sum](../../content/theorems/ordinal-lower-countable-sum.md)
+of copies of $\kappa$ to remove all countable nonempty closed sets while
+preserving the 312 signs of the chain. The export denotes this by `times_omega`.
+All the other signs of the product are consequences of the two profiles
+and the checked transfer laws.
+
+We also multiply by nontrivial indiscrete spaces. A different construction
+`marked(X,K,A,B)` takes a [finite connected quotient](../../content/theorems/marked-indiscrete-fibres.md)
+and retains singleton fibres at an isolated point and a closed point
+according to the bits $A,B$. When there is a cut point both bits are
+required. The other fibres have size given by the cardinal cell $K$,
+using four for the finite cell. The [calculation](marked.py) fixes the
+quotient, applies the conclusions of the construction, then accepts an
+output only if it has a completion and blocking that completion makes
+the constraints unsatisfiable.
 
 ## Constructions and hypotheses
 
@@ -162,6 +192,11 @@ existence. Otherwise the replay checks the exclusion on the opposite
 side before classifying an assignment as decided by CH. The relative
 consistency citations for both sides are in the
 [CH record](../../content/axioms/ch.md).
+
+In a composition we require the output's necessary cardinal condition
+to imply the hypotheses of the inputs, possibly after splitting on CH.
+The replay checks the condition against each final profile and tests
+every unconditional clause on the exported assignments in batches.
 
 An assignment excluded in some axiom context alone has no such
 classification. The intersection of all sets of candidates surviving
