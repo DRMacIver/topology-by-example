@@ -175,7 +175,7 @@ class PendingCubes:
 
 
 def pending_cubes(engine: OperatorEngine, props: Sequence[str], ambient: Sequence[str] = (), *,
-                  patience: int = 4_000, max_cubes: int = 1_000, seed: int = 0) -> PendingCubes:
+                  patience: int = 4_000, max_cubes: int = 2_000, seed: int = 0) -> PendingCubes:
     """Search for cubes of pending and excluded rows until ``patience`` samples in a row fail.
 
     The search depends only on the theory and the seed, never on the clock, so measuring the

@@ -171,3 +171,26 @@ def test_snapshot_round_trip():
     s = snap("s", bounds(64, 16, pending=0), before_recount=bounds(64, 16))
     assert BoundsSnapshot.from_dict(s.to_dict()) == s
     assert "pending_rows" not in bounds(64, 16).to_dict()
+
+
+@pytest.mark.integration
+def test_sampled_bounds_never_overstate_the_exact_count(real_content, study):
+    """The bounds of a large scope, computed on a study whose rows can be listed."""
+    from topology_by_example.scoring import _subtract_pending
+
+    engine, s, _, kinds = study
+    theory = engine.theory
+    pending = [r for r, kind in kinds.items() if kind == PENDING]
+    witnessed = pending[:500] + [r for r, kind in kinds.items() if kind is None][:300]
+    u_cons, _ = theory.count_all_conditional_union(s.properties)
+    plain = ScopeBounds(n_props=len(s.properties), u_zfc=len(kinds), u_cons=u_cons,
+                        l_zfc_named=len(witnessed))
+    # A cube found from a pending row can also cover excluded rows, which are resolved as well.
+    exact = sum(kind is not None for kind in kinds.values()) - 500
+    got = _subtract_pending(plain, theory, engine, tuple(s.properties), witnessed)
+    assert 0.9 * exact < got.pending_rows <= exact
+    assert got.u_zfc_eff == len(kinds) - got.pending_rows
+    assert u_cons - exact <= got.u_cons_reduced < u_cons
+    # Without the list, any witnessed row might be pending.
+    unknown = _subtract_pending(plain, theory, engine, tuple(s.properties), ())
+    assert unknown.pending_rows == got.pending_rows - 300

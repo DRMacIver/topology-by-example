@@ -237,7 +237,7 @@ class ScopeBounds:
     collapsed_rows: int = 0
     #: Unwitnessed rows equivalent to T0 rows. ``None`` in snapshots that predate the count.
     pending_rows: int | None = None
-    #: Rows ruled out by the transfer theorems for the T0 quotient.
+    #: Study rows ruled out by the transfer theorems for the T0 quotient.
     quotient_excluded_rows: int = 0
     backend: str = "unknown"
     #: Properties kept by the best sum-semilattice lower bound, carried into the next
@@ -624,27 +624,34 @@ def _subtract_pending(plain: ScopeBounds, th: TheoryCNF, eng: OperatorEngine,
     witnessed rows, those of ``closure_rows`` outside every cube are known not to be resolved
     this way. The others might be, and are left in place. The difference is negligible when
     ``L`` is far below ``U``.
+
+    Rows that the transfer theorems exclude outright are not pending, and also stay. At this
+    scale the search finds only an arbitrary sample of them, which would make the bounds drift
+    between snapshots without any new theorem. The few that share a cube with pending rows are
+    counted with them, since they are resolved too.
     """
     cubes = pending_cubes(eng, props)
-    if not cubes.clauses:
+    if not cubes.pending:
         return replace(plain, pending_rows=0)
     proj = None if len(props) == th.nvars else props
     variables = [th.var[p] for p in props]
+    waiting = replace(cubes, excluded=())
     elsewhere = sum(
-        not cubes.blocks({v if (row >> i) & 1 else -v for i, v in enumerate(variables)})
+        not waiting.blocks({v if (row >> i) & 1 else -v for i, v in enumerate(variables)})
         for row in closure_rows
     )
-    possible, _ = th.count_zfc(proj, extra_clauses=cubes.excluded)
-    open_zfc, _ = th.count_zfc(proj, extra_clauses=cubes.clauses)
-    open_cons, _ = th.count_all_conditional_union(proj, extra_clauses=cubes.clauses)
-    excluded = plain.u_zfc - possible
-    pending = max(0, possible - open_zfc - max(0, plain.l_zfc_eff - elsewhere))
-    settled_cons = max(0, plain.u_cons - open_cons - max(0, plain.l_cons_eff - elsewhere))
+
+    def settled(count, lower: int) -> int:
+        covered = count(cubes.excluded) - count(cubes.clauses)
+        return max(0, covered - max(0, lower - elsewhere))
+
+    pending = settled(lambda cl: th.count_zfc(proj, extra_clauses=cl)[0], plain.l_zfc_eff)
+    # The consistent rows are a subset, so nothing pending in ZFC means nothing here.
+    pending_cons = pending and settled(
+        lambda cl: th.count_all_conditional_union(proj, extra_clauses=cl)[0], plain.l_cons_eff)
     return replace(
-        plain, pending_rows=pending, quotient_excluded_rows=excluded,
-        u_zfc_reduced=plain.u_zfc - excluded - pending,
-        u_cons_reduced=plain.u_cons - settled_cons,
-        collapsed_rows=excluded + pending,
+        plain, pending_rows=pending, collapsed_rows=pending,
+        u_zfc_reduced=plain.u_zfc - pending, u_cons_reduced=plain.u_cons - pending_cons,
     )
 
 
