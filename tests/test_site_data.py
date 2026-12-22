@@ -1058,6 +1058,7 @@ def _prepare_no_lean_identifiers(built, content):
     pages = [rel for rel in site.scans
              if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
                      or _is_open_problems_desk_page(Path(rel)))]
+    assert len(pages) > 50
     pages.sort(key=lambda rel: os.path.getsize(f"{out_str}/{rel}"), reverse=True)
     return prepared, pages
 
@@ -1069,23 +1070,17 @@ def _check_no_lean_identifiers_chunk(built, pages: list[str], prepared, *, threa
         found = prepared.findings_of_files(paths, threads)
     else:
         found = _query.reader_page_findings(paths, prepared, threads)
-    for rel, hit in zip(pages, found):
+    for rel, hit in zip(pages, found, strict=True):
         assert hit is not None, rel
         code, rule, words = hit
         assert not code or _is_query_tool_page(Path(rel)), rel
         assert rule is None, (rel, rule)
         assert not words, (rel, words)
-    assert len(pages) > 10
 
 
-def _check_no_lean_identifiers(built, content, *, chunk: tuple[int, int] | None = None, threads: int = 0):
+def _check_no_lean_identifiers(built, content):
     prepared, pages = _prepare_no_lean_identifiers(built, content)
-    if chunk is not None:
-        idx, total = chunk
-        pages = pages[idx::total]
-    _check_no_lean_identifiers_chunk(built, pages, prepared, threads=threads)
-    if chunk is None:
-        assert len(pages) > 50
+    _check_no_lean_identifiers_chunk(built, pages, prepared)
 
 
 @pytest.mark.integration

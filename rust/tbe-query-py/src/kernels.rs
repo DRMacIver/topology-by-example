@@ -448,9 +448,6 @@ pub fn tree_digests(
     .map_err(PyValueError::new_err)
 }
 
-/// What each built page (a file) shows of Lean in the visible text of its main content, read in
-/// parallel: ``(has a <code> element, the text around a library namespace or Lean-only symbol or
-/// None, the words that are among names)``, or None for a page without the main element.
 /// Pre-compiled name set for `reader_page_findings`, reusable across forked workers without
 /// re-transferring or rehashing ~100k Lean identifier names per chunk.
 #[pyclass(name = "ReaderNames", module = "topology_by_example._query", frozen)]
@@ -469,6 +466,7 @@ impl PyReaderNames {
         Self { inner }
     }
 
+    /// :func:`reader_page_findings` of these files with the names given.
     #[pyo3(signature = (paths, threads=0))]
     #[allow(clippy::type_complexity)]
     fn findings_of_files(
@@ -483,6 +481,9 @@ impl PyReaderNames {
     }
 }
 
+/// What each built page (a file) shows of Lean in the visible text of its main content, read in
+/// parallel: ``(has a <code> element, the text around a library namespace or Lean-only symbol or
+/// None, the words that are among names)``, or None for a page without the main element.
 #[pyfunction]
 #[pyo3(signature = (paths, names, threads=0))]
 #[allow(clippy::type_complexity)]
