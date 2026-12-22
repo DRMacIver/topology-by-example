@@ -205,6 +205,7 @@ _MUTATIONS = list(" \n:-,[]{}\"'#|>&*!%@?~.019abyesno_=<+\\$/") + ["\n  ", "\n- 
 
 def _fork_count(items: list, check_chunk, *, max_workers: int = 4) -> int:
     """Run stateless verification chunks across forked workers when running serially on POSIX."""
+    import gc
     import os
 
     n_workers = min(max_workers, os.process_cpu_count() or 1)
@@ -217,40 +218,43 @@ def _fork_count(items: list, check_chunk, *, max_workers: int = 4) -> int:
         return check_chunk(items)
     chunks = [items[i::n_workers] for i in range(n_workers)]
     children: list[tuple[int, int]] = []
-    for chunk in chunks:
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            import gc
-            gc.disable()
+    gc.freeze()
+    try:
+        for chunk in chunks:
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(r_fd)
+                try:
+                    n = check_chunk(chunk)
+                    os.write(w_fd, f"OK:{n}".encode("ascii"))
+                    os.close(w_fd)
+                    os._exit(0)
+                except BaseException as exc:
+                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                    os.close(w_fd)
+                    os._exit(1)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        total = 0
+        errors: list[str] = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
             os.close(r_fd)
-            try:
-                n = check_chunk(chunk)
-                os.write(w_fd, f"OK:{n}".encode("ascii"))
-                os.close(w_fd)
-                os._exit(0)
-            except BaseException as exc:
-                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
-                os.close(w_fd)
-                os._exit(1)
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    total = 0
-    errors: list[str] = []
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        msg = b"".join(parts).decode("utf-8", errors="replace")
-        if status != 0 or not msg.startswith("OK:"):
-            errors.append(msg or f"worker exited with status {status}")
-        else:
-            total += int(msg[3:])
-    if errors:
-        raise AssertionError("; ".join(errors))
-    return total
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0 or not msg.startswith("OK:"):
+                errors.append(msg or f"worker exited with status {status}")
+            else:
+                total += int(msg[3:])
+        if errors:
+            raise AssertionError("; ".join(errors))
+        return total
+    finally:
+        gc.unfreeze()
 
 
 def _run_native_subset_real_and_mutations(*, max_workers: int = 4) -> None:
@@ -324,9 +328,24 @@ def _run_front_matter_tree_fuzz(tmp_path: Path, *, max_workers: int = 4) -> None
     assert taken > 300 and errors > 100
 
 
+def _check_present_paths(chunk: list[str], tree: dict) -> int:
+    from topology_by_example.content import split_front_matter
+
+    for path in chunk:
+        with open(path, "rb") as fh:
+            raw = fh.read()
+        if b"\r" in raw:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+        else:
+            text = raw.decode("utf-8")
+        assert tree[path] == split_front_matter(text), path
+    return len(chunk)
+
+
 def _run_front_matter_tree_content(*, max_workers: int = 4, files: list[str] | None = None,
                                    tree: dict | None = None) -> None:
-    from topology_by_example.content import CONTENT_DIR, split_front_matter
+    from topology_by_example.content import CONTENT_DIR
 
     if tree is None:
         tree = yaml_load.front_matter_tree(CONTENT_DIR)
@@ -335,21 +354,15 @@ def _run_front_matter_tree_content(*, max_workers: int = 4, files: list[str] | N
     assert set(tree) <= set(files)
     assert len(tree) > 0.95 * len(files) > 1000
     present = [path for path in files if path in tree]
-
-    def _check_paths(chunk):
-        for path in chunk:
-            with open(path, encoding="utf-8") as fh:
-                text = fh.read()
-            assert tree[path] == split_front_matter(text), path
-        return len(chunk)
-
-    _fork_count(present, _check_paths, max_workers=max_workers)
+    _fork_count(present, lambda chunk: _check_present_paths(chunk, tree), max_workers=max_workers)
 
 
 @pytest.fixture(scope="module")
 def _bg_yaml_heavy(request, tmp_path_factory):
-    """Overlap `fuzz`, `subset` (and the `os.walk` file listing) with `front_matter_tree`,
-    then verify all 35k files across all 4 workers so no cores sit idle."""
+    """Run Rust's parallel `front_matter_tree_with_dirs` uncontended first, freeze the
+    35k-entry `tree` dict, and then dispatch ALL verification (`subset` split across 2 workers,
+    `fuzz`+`diff`, and all 35k `split_front_matter` checks) in ONE balanced 4-worker fork."""
+    import gc
     import json as _json
     import os
     import traceback as _tb
@@ -375,49 +388,10 @@ def _bg_yaml_heavy(request, tmp_path_factory):
     ):
         return None
     fuzz_dir = tmp_path_factory.mktemp("yaml_fuzz")
-    # Combine the short `fuzz` (0.19s) and `diff` (0.07s) jobs into one worker so only 2 children
-    # compete with Rust's parallel `front_matter_tree_with_dirs` on 4-vCPU runners.
     run_diff = "test_differential_fuzz" in names
-    def _run_fuzz_and_diff():
-        res = {}
-        for k, fn in (
-            [("fuzz", lambda: _run_front_matter_tree_fuzz(fuzz_dir, max_workers=1))]
-            + ([("diff", lambda: _run_differential_fuzz(max_workers=1))] if run_diff else [])
-        ):
-            try:
-                fn()
-                res[k] = [True, ""]
-            except BaseException:
-                res[k] = [False, _tb.format_exc()]
-        return res
 
-    def _run_subset():
-        try:
-            _run_native_subset_real_and_mutations(max_workers=1)
-            return {"subset": [True, ""]}
-        except BaseException:
-            return {"subset": [False, _tb.format_exc()]}
-
-    children = []
-    for fn in (_run_subset, _run_fuzz_and_diff):
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            import gc
-            gc.disable()
-            os.close(r_fd)
-            payload = _json.dumps(fn()).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = os.write(w_fd, view)
-                view = view[n:]
-            os.close(w_fd)
-            os._exit(0)
-        os.close(w_fd)
-        children.append((pid, r_fd))
-
-    # Build the Rust front_matter_tree (along with its directory listing so we avoid a second
-    # serial `os.walk` on the parent) while `subset` and `fuzz+diff` run in parallel.
+    # 1. Build the Rust front_matter_tree uncontended on all 4 cores (along with its directory
+    # listing so we avoid a second serial `os.walk`).
     tree = None
     files: list[str] | None = None
     content_err = ""
@@ -437,32 +411,171 @@ def _bg_yaml_heavy(request, tmp_path_factory):
     if files is None and not content_err:
         files = _content_md_files()
 
-    out: dict[str, tuple[bool, str]] = {}
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        raw = b"".join(parts).decode("utf-8", errors="replace")
-        try:
-            for k, (ok, err) in _json.loads(raw).items():
-                out[k] = (ok, err)
-        except Exception:
-            out.setdefault("subset", (False, raw or f"worker exited with status {status}"))
-            out.setdefault("fuzz", (False, raw or f"worker exited with status {status}"))
-            if run_diff:
-                out.setdefault("diff", (False, raw or f"worker exited with status {status}"))
+    present: list[str] = []
+    if not content_err and tree is not None and files is not None:
+        if not (set(tree) <= set(files)) or not (len(tree) > 0.95 * len(files) > 1000):
+            content_err = "AssertionError: front_matter_tree coverage check failed"
+        else:
+            present = [path for path in files if path in tree]
 
-    # Now all 4 cores are free for the 35k-file split_front_matter comparison.
+    # Prepare subset inputs once before fork so two workers split the ~1,800 yaml.safe_load calls.
+    native = yaml_load._NATIVE_SUBSET
+    global _CONTENT_MD_FILES
+    if files is not None and _CONTENT_MD_FILES is None:
+        _CONTENT_MD_FILES = files
+    subset_docs = list(_front_matters(60))
+    rng = random.Random(20261219)
+    mutated = []
+    for _ in range(1500):
+        d = rng.choice(subset_docs)[:600]
+        for _ in range(rng.randint(1, 3)):
+            i = rng.randrange(len(d) + 1)
+            d = d[:i] + rng.choice(_MUTATIONS) + d[i:] if rng.random() < 0.6 else d[:i] + d[i + rng.randint(1, 3):]
+        mutated.append(d)
+    tagged = [(False, doc) for doc in subset_docs] + [(True, doc) for doc in mutated]
+
+    def _check_tagged(chunk):
+        n_real = 0
+        n_mut = 0
+        for is_mut, document in chunk:
+            value = native(document)
+            if value is not NotImplemented:
+                if is_mut:
+                    n_mut += 1
+                else:
+                    n_real += 1
+                assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
+        return n_real, n_mut
+
+    # Balance all work into ONE 4-worker fork:
+    # W0: subset[0::2] (~0.20s) + 22% of present (~0.21s)
+    # W1: subset[1::2] (~0.20s) + 22% of present (~0.21s)
+    # W2: fuzz + diff (~0.29s)  + 12% of present (~0.12s)
+    # W3: 44% of present (~0.42s)
+    n_p = len(present)
+    c0 = (n_p * 22) // 100
+    c1 = (n_p * 44) // 100
+    c2 = (n_p * 56) // 100
+    p_chunks = [present[:c0], present[c0:c1], present[c1:c2], present[c2:]]
+
+    def _w0():
+        res = {}
+        try:
+            r, m = _check_tagged(tagged[0::2])
+            res["subset_0"] = [True, f"{r}:{m}"]
+        except BaseException:
+            res["subset_0"] = [False, _tb.format_exc()]
+        if not content_err:
+            try:
+                _check_present_paths(p_chunks[0], tree)
+                res["content_0"] = [True, ""]
+            except BaseException:
+                res["content_0"] = [False, _tb.format_exc()]
+        return res
+
+    def _w1():
+        res = {}
+        try:
+            r, m = _check_tagged(tagged[1::2])
+            res["subset_1"] = [True, f"{r}:{m}"]
+        except BaseException:
+            res["subset_1"] = [False, _tb.format_exc()]
+        if not content_err:
+            try:
+                _check_present_paths(p_chunks[1], tree)
+                res["content_1"] = [True, ""]
+            except BaseException:
+                res["content_1"] = [False, _tb.format_exc()]
+        return res
+
+    def _w2():
+        res = {}
+        for k, fn in (
+            [("fuzz", lambda: _run_front_matter_tree_fuzz(fuzz_dir, max_workers=1))]
+            + ([("diff", lambda: _run_differential_fuzz(max_workers=1))] if run_diff else [])
+        ):
+            try:
+                fn()
+                res[k] = [True, ""]
+            except BaseException:
+                res[k] = [False, _tb.format_exc()]
+        if not content_err:
+            try:
+                _check_present_paths(p_chunks[2], tree)
+                res["content_2"] = [True, ""]
+            except BaseException:
+                res["content_2"] = [False, _tb.format_exc()]
+        return res
+
+    def _w3():
+        res = {}
+        if not content_err:
+            try:
+                _check_present_paths(p_chunks[3], tree)
+                res["content_3"] = [True, ""]
+            except BaseException:
+                res["content_3"] = [False, _tb.format_exc()]
+        return res
+
+    raw_out: dict[str, tuple[bool, str]] = {}
+    children = []
+    gc.freeze()
+    try:
+        for fn in (_w0, _w1, _w2, _w3):
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(r_fd)
+                payload = _json.dumps(fn()).encode("utf-8")
+                view = memoryview(payload)
+                while view:
+                    n = os.write(w_fd, view)
+                    view = view[n:]
+                os.close(w_fd)
+                os._exit(0)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            raw = b"".join(parts).decode("utf-8", errors="replace")
+            try:
+                for k, (ok, err) in _json.loads(raw).items():
+                    raw_out[k] = (ok, err)
+            except Exception:
+                raw_out.setdefault("__err__", (False, raw or f"worker exited with status {status}"))
+    finally:
+        gc.unfreeze()
+
+    out: dict[str, tuple[bool, str]] = {}
+    s0 = raw_out.get("subset_0", (False, "missing subset_0"))
+    s1 = raw_out.get("subset_1", (False, "missing subset_1"))
+    if s0[0] and s1[0]:
+        r0, m0 = map(int, s0[1].split(":"))
+        r1, m1 = map(int, s1[1].split(":"))
+        read_real, read_mut = r0 + r1, m0 + m1
+        if read_real > 0.9 * len(subset_docs) > 300 and read_mut > 300:
+            out["subset"] = (True, "")
+        else:
+            out["subset"] = (False, f"AssertionError: read_real={read_real}, read_mut={read_mut}")
+    else:
+        out["subset"] = (False, "\n".join(e for ok, e in (s0, s1) if not ok))
+    out["fuzz"] = raw_out.get("fuzz", (False, "missing fuzz"))
+    if run_diff:
+        out["diff"] = raw_out.get("diff", (False, "missing diff"))
     if content_err:
         out["content"] = (False, content_err)
     else:
-        try:
-            _run_front_matter_tree_content(max_workers=4, files=files, tree=tree)
-            out["content"] = (True, "")
-        except BaseException:
-            out["content"] = (False, _tb.format_exc())
+        c_errs = [
+            raw_out.get(f"content_{k}", (False, f"missing content_{k}"))[1]
+            for k in range(4)
+            if not raw_out.get(f"content_{k}", (False, f"missing content_{k}"))[0]
+        ]
+        out["content"] = (not c_errs, "\n".join(c_errs))
     return out
 
 

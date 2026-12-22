@@ -354,6 +354,25 @@ class _BgContentChecks:
         self._collect_for(None)
 
 
+def _check_native_kernels_part(content, digest, *, parity: int, check_digest: bool) -> None:
+    from topology_by_example import sparse_studies
+
+    if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
+        pytest.skip("the extension is not built")
+    studies = [s for s in content.slices.values() if s.sparse is not None]
+    assert studies and all(s.sparse.manifest["input_sha256"] == digest for s in studies)
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
+        mp.setattr(sparse_studies, "_NATIVE_JSON", None)
+        if check_digest:
+            assert sparse_studies.input_digest(content) == digest
+        theory = sparse_studies.candidate_theory(content)
+        for s in studies[parity::2]:
+            assert sparse_studies.enumerate_candidates(
+                content, s.properties, ambient=s.ambient, theory=theory
+            ) == s.sparse.manifest["candidate_patterns"], s.id
+
+
 @pytest.fixture(scope="module")
 def _bg_content_checks(request, content, refs, digest):
     if (
@@ -365,6 +384,7 @@ def _bg_content_checks(request, content, refs, digest):
         yield None
         return
 
+    import gc
     import json as _json
     import traceback as _tb
     from topology_by_example import sparse_studies
@@ -377,54 +397,63 @@ def _bg_content_checks(request, content, refs, digest):
 
     has_native = sparse_studies._NATIVE_PROJECTOR is not None and sparse_studies._NATIVE_JSON is not None
     # Keep `cells` and `test_slice_check` on the main thread so `real_content._rows` stays warm.
-    # Run the other independent read-only checks concurrently across 3 forked workers.
+    # Balance the independent read-only checks evenly across 3 forked workers (~0.62s each instead
+    # of a 0.91s straggler that would contend with `_parallel_slice_checks`).
     buckets = [
         [
             ("content_valid", lambda: _check_content_valid(content, refs)),
-            ("pibase_theory", lambda: _check_pibase_theory(content, refs)),
             ("references_render", lambda: _check_references_render(content)),
         ],
         [
             ("skipped_branches", lambda: _check_skipped_branches(content)),
-            ("families_and_members", lambda: _check_families_and_members(content)),
-            ("dispersion_profiles", lambda: _check_dispersion_profiles(content)),
-        ],
-        [
             *(
-                [("native_kernels", lambda: _check_native_kernels(content, digest, allow_fork=False))]
+                [("native_kernels_0", lambda: _check_native_kernels_part(content, digest, parity=0, check_digest=False))]
                 if has_native
                 else []
             ),
+            ("families_and_members", lambda: _check_families_and_members(content)),
+        ],
+        [
+            *(
+                [("native_kernels_1", lambda: _check_native_kernels_part(content, digest, parity=1, check_digest=True))]
+                if has_native
+                else []
+            ),
+            ("pibase_theory", lambda: _check_pibase_theory(content, refs)),
+            ("dispersion_profiles", lambda: _check_dispersion_profiles(content)),
             ("catalogue_inputs", lambda: _check_catalogue_inputs(content)),
         ],
     ]
     children = []
-    for bucket in buckets:
-        if not bucket:
-            continue
-        names = {name for name, _ in bucket}
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            import gc
-            gc.disable()
-            os.close(r_fd)
-            out = {}
-            for name, fn in bucket:
-                try:
-                    fn()
-                    out[name] = [True, ""]
-                except BaseException:
-                    out[name] = [False, _tb.format_exc()]
-            payload = _json.dumps(out).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = os.write(w_fd, view)
-                view = view[n:]
+    gc.freeze()
+    try:
+        for bucket in buckets:
+            if not bucket:
+                continue
+            names = {name for name, _ in bucket}
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(r_fd)
+                out = {}
+                for name, fn in bucket:
+                    try:
+                        fn()
+                        out[name] = [True, ""]
+                    except BaseException:
+                        out[name] = [False, _tb.format_exc()]
+                payload = _json.dumps(out).encode("utf-8")
+                view = memoryview(payload)
+                while view:
+                    n = os.write(w_fd, view)
+                    view = view[n:]
+                os.close(w_fd)
+                os._exit(0)
             os.close(w_fd)
-            os._exit(0)
-        os.close(w_fd)
-        children.append((pid, r_fd, names))
+            children.append((pid, r_fd, names))
+    finally:
+        gc.unfreeze()
     bg = _BgContentChecks(children)
     try:
         yield bg
@@ -626,45 +655,50 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
         bins[j].append((kind, sid))
         loads[j] += weight
 
+    import gc
+
     children = []
-    for bucket in bins:
-        if not bucket:
-            continue
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            import gc
-            gc.disable()
-            os.close(r_fd)
-            _cmod.ROW_THREADS = 1
-            out = {}
-            for kind, sid in bucket:
-                key = f"{kind}:{sid}"
-                try:
-                    if kind == "diffs":
-                        _check_differences_pinned(content, refs, cells)
-                    else:
-                        _run_slice_check_one(
-                            content,
-                            digest,
-                            real_candidate_theory,
-                            sid,
-                            check_enum=content.slices[sid].sparse is None,
-                            prefetched=shared_checked,
-                            base_catalogue=base_cat,
-                        )
-                    out[key] = [True, ""]
-                except BaseException:
-                    out[key] = [False, _tb.format_exc()]
-            payload = _json.dumps(out).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = os.write(w_fd, view)
-                view = view[n:]
+    gc.freeze()
+    try:
+        for bucket in bins:
+            if not bucket:
+                continue
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(r_fd)
+                _cmod.ROW_THREADS = 1
+                out = {}
+                for kind, sid in bucket:
+                    key = f"{kind}:{sid}"
+                    try:
+                        if kind == "diffs":
+                            _check_differences_pinned(content, refs, cells)
+                        else:
+                            _run_slice_check_one(
+                                content,
+                                digest,
+                                real_candidate_theory,
+                                sid,
+                                check_enum=content.slices[sid].sparse is None,
+                                prefetched=shared_checked,
+                                base_catalogue=base_cat,
+                            )
+                        out[key] = [True, ""]
+                    except BaseException:
+                        out[key] = [False, _tb.format_exc()]
+                payload = _json.dumps(out).encode("utf-8")
+                view = memoryview(payload)
+                while view:
+                    n = os.write(w_fd, view)
+                    view = view[n:]
+                os.close(w_fd)
+                os._exit(0)
             os.close(w_fd)
-            os._exit(0)
-        os.close(w_fd)
-        children.append((pid, r_fd, bucket))
+            children.append((pid, r_fd, bucket))
+    finally:
+        gc.unfreeze()
 
     raw_results: dict[str, tuple[bool, str]] = {}
     for pid, r_fd, bucket in children:
@@ -815,6 +849,7 @@ def test_skipped_branches_decide_nothing_new(content, _bg_content_checks):
 def test_native_kernels_of_the_loader_agree_with_their_references(content, digest, _bg_content_checks):
     """The candidates of every sparse study and the digest of the mathematical records, by the
     Rust kernels (as the content was loaded) and by the SAT solver and ``json``."""
-    if _assert_bg(_bg_content_checks, "native_kernels"):
+    if _assert_bg(_bg_content_checks, "native_kernels_0"):
+        assert _assert_bg(_bg_content_checks, "native_kernels_1")
         return
     _check_native_kernels(content, digest)
