@@ -68,13 +68,27 @@ def pytest_sessionfinish(session, exitstatus):
     base = getattr(getattr(session.config, "_tmp_path_factory", None), "_basetemp", None)
     if base is None or not Path(base).is_dir():
         return
-    sites = [str(d) for pattern in ("site-*", "popen-*/site-*") for d in Path(base).glob(pattern) if d.is_dir()]
+    sites = [d for pattern in ("site-*", "popen-*/site-*") for d in Path(base).glob(pattern) if d.is_dir()]
     if not sites:
         return
+    # Atomically rename real-site directories out of pytest's basetemp before launching the
+    # background `rm -rf` so pytest's own `_pytest.tmpdir.pytest_sessionfinish` (which runs
+    # `rmtree(basetemp)` synchronously under `tmp_path_retention_policy = "failed"`) does not
+    # race with `rm -rf` to unlink 32,000+ HTML files in pure Python.
+    targets: list[str] = []
+    parent = Path(base).parent
+    pid = os.getpid()
+    for idx, site_dir in enumerate(sites):
+        moved = parent / f".tbx-rm-{pid}-{idx}-{site_dir.name}"
+        try:
+            os.rename(site_dir, moved)
+            targets.append(str(moved))
+        except OSError:
+            targets.append(str(site_dir))
     remove = (["rm", "-rf", "--"] if shutil.which("rm")
               else [sys.executable, "-c", "import shutil, sys\nfor d in sys.argv[1:]: shutil.rmtree(d, True)"])
     try:
-        subprocess.Popen(remove + sites, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+        subprocess.Popen(remove + targets, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True)
     except OSError:
         pass  # (pytest removes them with the directory, three runs later)
