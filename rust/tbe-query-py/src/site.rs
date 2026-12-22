@@ -679,7 +679,7 @@ fn strings(x: &Bound<'_, PyAny>) -> PyResult<Vec<String>> {
 #[pymethods]
 impl PyLeanPages {
     #[new]
-    #[pyo3(signature = (data, modules, proofs, decls, heading, uses=None, markup_cls=None))]
+    #[pyo3(signature = (data, modules, proofs, decls, heading, uses=None, markup_cls=None, highlighter=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -690,6 +690,7 @@ impl PyLeanPages {
         heading: &Bound<'_, PyAny>,
         uses: Option<&Bound<'_, PyDict>>,
         markup_cls: Option<&Bound<'_, PyAny>>,
+        highlighter: Option<&crate::kernels::PyLeanHighlighter>,
     ) -> PyResult<Self> {
         use pyo3::intern;
         use tbe_kernels::leanparse::ParsedItem;
@@ -758,15 +759,19 @@ impl PyLeanPages {
             }
             site.uses = out_uses;
         }
-        site.decls = if let Ok((lib_obj, pages)) =
-            decls.extract::<(Py<crate::kernels::PyLeanLibrary>, Vec<String>)>()
-        {
-            let lib = lib_obj.borrow(py);
-            lib.build_decl_hrefs_std(&pages)
-                .map_err(pyo3::exceptions::PyValueError::new_err)?
+        if let Some(hl) = highlighter {
+            site.shared_highlighter = Some((hl.inner.clone(), hl.chars.clone()));
         } else {
-            decls.extract()?
-        };
+            site.decls = if let Ok((lib_obj, pages)) =
+                decls.extract::<(Py<crate::kernels::PyLeanLibrary>, Vec<String>)>()
+            {
+                let lib = lib_obj.borrow(py);
+                lib.build_decl_hrefs_std(&pages)
+                    .map_err(pyo3::exceptions::PyValueError::new_err)?
+            } else {
+                decls.extract()?
+            };
+        }
         let text = |x: &Bound<'_, PyAny>, name: &Bound<'_, PyString>| -> PyResult<String> {
             Ok(x.getattr(name)?.cast::<PyString>()?.to_str()?.to_owned())
         };
@@ -881,10 +886,16 @@ impl PyLeanPages {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
         })?;
-        let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
-        let chars: String = py.detach(|| tbe_site::lean::non_ascii_chars(&site).into_iter().collect());
-        learn_chars(py, &table, [chars.as_str()])?;
-        let chars = table.into_inner().unwrap();
+        let chars = if let Some((_, ref shared_chars)) = site.shared_highlighter {
+            let missing_chars: String = py.detach(|| tbe_site::lean::non_ascii_chars(&site).into_iter().collect());
+            learn_chars(py, shared_chars, [missing_chars.as_str()])?;
+            shared_chars.read().unwrap().clone()
+        } else {
+            let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
+            let chars: String = py.detach(|| tbe_site::lean::non_ascii_chars(&site).into_iter().collect());
+            learn_chars(py, &table, [chars.as_str()])?;
+            table.into_inner().unwrap()
+        };
         let host = Arc::new(PyHost {
             obj: host,
             lock: Mutex::new(()),

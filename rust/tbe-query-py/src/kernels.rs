@@ -2202,12 +2202,48 @@ impl PyLeanLibrary {
         }
     }
 
+    fn lookup_anchors_dict(
+        &self,
+        py: Python<'_>,
+        names: Vec<String>,
+        module_pages: Vec<Py<pyo3::types::PyString>>,
+    ) -> PyResult<Py<pyo3::types::PyDict>> {
+        let out = pyo3::types::PyDict::new(py);
+        for name in names {
+            if let Some(&(mod_idx, item_idx)) = self.decl_index.get(&name) {
+                if let tbe_kernels::leanparse::ParsedItem::Decl(d) =
+                    &self.modules[mod_idx].items[item_idx]
+                {
+                    let page = module_pages[mod_idx].bind(py);
+                    let pair = (page, d.anchor.as_str());
+                    out.set_item(&name, pair)?;
+                }
+            }
+        }
+        Ok(out.unbind())
+    }
+
     fn decl_count(&self) -> usize {
         self.decl_index.len()
     }
 
     fn decl_names(&self) -> Vec<&str> {
         self.decl_index.keys().map(String::as_str).collect()
+    }
+
+    /// Unique final dot-separated segments of every declaration name in this library, as a Python
+    /// `frozenset[str]`, for O(1) rejection of unresolved local identifiers in `Site.lean_resolver`.
+    fn decl_tails<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, pyo3::types::PyFrozenSet>> {
+        let mut tails: rustc_hash::FxHashSet<&str> = rustc_hash::FxHashSet::default();
+        tails.reserve(self.decl_index.len() / 2 + 16);
+        for name in self.decl_index.keys() {
+            let tail = match name.rsplit_once('.') {
+                Some((_, t)) => t,
+                None => name.as_str(),
+            };
+            tails.insert(tail);
+        }
+        pyo3::types::PyFrozenSet::new(py, tails)
     }
 
     fn non_tbe_decl_names(&self) -> Vec<&str> {

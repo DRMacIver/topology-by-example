@@ -2,7 +2,6 @@
 
 import chains
 import ends
-import moving
 import paired
 from marked import guard, solve_quotients
 from marked_infinite import SIZES
@@ -20,6 +19,7 @@ from marked_motion import (
     STAB,
     TORSION,
     quotients,
+    motion_models,
 )
 
 
@@ -159,5 +159,5 @@ def marked_support(c, th, decisions):
         ):
             raise ValueError("unexpected theorem linkage", page)
     return solve_quotients(
-        c, th, applications(c, th, list(moving.models(th, decisions)), list(partners()))
+        c, th, applications(c, th, list(motion_models(th, decisions)), list(partners()))
     )

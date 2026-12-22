@@ -63,7 +63,7 @@ Optionally keep one middle point, forcing a fixed point even if the
 closed and isolated points are all moved by some symmetry. -/
 theorem realize_layers {κ : Cardinal.{u}} (hk : ℵ₀ ≤ κ) (A B H R : Prop) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y), Large X Y κ ∧
-      (A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
+      (A → HasIsolatedCut X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ A ∨ (B ∧ ∃ x, IsClopen ({x} : Set X))) ∧
       (HasClosedPoint Y ↔ B ∧ HasClosedPoint X) ∧
       (VanDouwenDSpace Y ↔ B ∧ VanDouwenDSpace X) ∧

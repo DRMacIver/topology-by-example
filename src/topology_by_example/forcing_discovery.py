@@ -102,7 +102,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         lean_prop="Cardinal.continuum.{0} = Cardinal.aleph 1",
         patterns=(
             r"\bCH\b",
-            r"continuum hypothesis",
+            r"(?<!generali[sz]ed )continuum hypothesis",
             r"\\mathrm\{CH\}",
             r"\\mathsf\{CH\}",
             r"𝔠\s*=\s*ℵ[₁1]",
@@ -444,6 +444,54 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         zfc_independent_in_forcing=True,
         patterns=(r"\bLaverPrinciples\b", r"\bLaver(?:['’]s)?\s+model\b"),
     ),
+    ForcingAxiomSpec(
+        id="meagre-covering-aleph-one",
+        symbol="cov(ℳ)=ℵ₁",
+        name="Covering number of category equals ℵ₁",
+        group="B: Cardinal characteristics",
+        forcing_sentence="meagreCoveringEqAleph1Sentence",
+        forcing_module="TopologyByExample.Axioms.Independence.MeagreCovering",
+        lean_prop="TopologyByExample.CardinalCharacteristics.meagreCoveringNumber = Cardinal.aleph 1",
+        patterns=(
+            r"\bcov\s*\(\s*(?:[Mℳ]|\\mathcal\s*\{M\})\s*\)",
+            r"\bmeagreCoveringNumber\b",
+            r"\bcovering number of (?:the )?(?:category|mea(?:gre|ger) ideal)\b",
+        ),
+    ),
+    ForcingAxiomSpec(
+        id="meagre-uniformity-aleph-one",
+        symbol="non(ℳ)=ℵ₁",
+        name="Uniformity number of category equals ℵ₁",
+        group="B: Cardinal characteristics",
+        forcing_sentence="meagreUniformityEqAleph1Sentence",
+        forcing_module="TopologyByExample.Axioms.Independence.Cichon",
+        lean_prop="TopologyByExample.CardinalCharacteristics.meagreUniformityNumber = Cardinal.aleph 1",
+        patterns=(
+            r"\bnon\s*\(\s*(?:[Mℳ]|\\mathcal\s*\{M\})\s*\)",
+            r"\bmeagreUniformityNumber\b",
+            r"\buniformity number of (?:the )?(?:category|mea(?:gre|ger) ideal)\b",
+        ),
+    ),
+    ForcingAxiomSpec(
+        id="exists-luzin-set",
+        symbol="Luzin",
+        name="Existence of a Luzin set",
+        group="D: Combinatorial principles",
+        forcing_sentence="existsLuzinSetSentence",
+        forcing_module="TopologyByExample.Axioms.Independence.Cichon",
+        lean_prop="TopologyByExample.SetTheory.ExistsLuzinSet",
+        patterns=(r"\b(?:Exists|Is)LuzinSet\b", r"\bLu[sz]in[- ]sets?\b"),
+    ),
+    ForcingAxiomSpec(
+        id="gch",
+        symbol="GCH",
+        name="Generalized Continuum Hypothesis",
+        group="A: Cardinal arithmetic",
+        forcing_sentence="gchSentence",
+        forcing_module="TopologyByExample.Axioms.Independence.DiamondStatGch",
+        lean_prop="TopologyByExample.Cardinals.GCH.{0}",
+        patterns=(r"\bGCH\b", r"\bgenerali[sz]ed continuum hypothesis\b"),
+    ),
 )
 
 AXIOM_BY_ID: dict[str, ForcingAxiomSpec] = {a.id: a for a in FORCING_AXIOMS}
@@ -457,8 +505,18 @@ def _model_values(row: Sequence[str]) -> dict[str, str]:
 
 # Columns follow AXIOM_ORDER:
 # [ch, c=ℵ₂, ℵ₂<c, ℵ_ω≤c, ℵ_ω≤2^c, 2^{ℵ₁}=c, b=ℵ₁, t=ℵ₁, t=c, s=ℵ₁, p=c, d=ℵ₁,
-#  MA(σ-c), MA(ℵ₁), OCA, PFA, ◊, ◊(S), ST, ♣*, NSV, NSV_σ, D₂+coding, BC, Miller, Laver]
-# In each model MillerReapingIn implies b=ℵ₁ and rules out MA(ℵ₁).
+#  MA(σ-c), MA(ℵ₁), OCA, PFA, ◊, ◊(S), ST, ♣*, NSV, NSV_σ, D₂+coding, BC, Miller, Laver,
+#  cov(ℳ)=ℵ₁, non(ℳ)=ℵ₁, Luzin, GCH]
+# Model 1 has GCHIn. Every other model fails CH except 5a, where
+# PowerContinuumGeAlephOmegaIn contradicts gchIn_implies_not_powerContinuumGeAlephOmegaIn.
+# See four_models_diagonal_regrouping for Models 2, 9, A, B. The Cohen proofs
+# cohenPoset_not_meagreCoveringEqAleph1In and cohenPoset_existsLuzinSetIn
+# also apply to the last forcing in 3 and 5b. CH gives all three positive
+# answers. MA(ℵ₁), or MA(σ-centred) with ¬CH, gives large cov(ℳ). For the
+# other negative answers use Luzin → small non(ℳ) → small b → small t in
+# CichonInternal and FSRandom.Bounding.
+# MillerReapingIn implies b=cov(ℳ)=ℵ₁ and rules out MA(ℵ₁), by
+# Forcing.Miller.CardinalsReaping and Forcing.Miller.Category.
 # MillerApproximationIn rules out CH and d=ℵ₁. For the negative entries
 # see Forcing.Miller.CardinalsReaping and Forcing.Miller.Cardinals.
 # The Laver principles have ¬ BoundingNumberEqAleph1In as their second conjunct.
@@ -474,6 +532,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "T", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T",
             "T", "F", "?", "F", "T", "T", "T", "T", "?", "?", "?", "?", "F", "F",
+            "T", "T", "T", "T",
         ]),
     ),
     ForcingModelSpec(
@@ -487,7 +546,8 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T", "?", "?", "F",
+            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T", "?", "F", "F",
+            "F", "T", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -500,7 +560,8 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "F", "T", "T", "T", "T", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?", "?", "?", "F",
+            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?", "?", "F", "F",
+            "F", "T", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -514,6 +575,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F", "?",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -527,6 +589,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "T", "F", "F", "F", "T", "F", "T", "T", "T", "T", "T", "T",
             "T", "F", "?", "F", "T", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "T", "T", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -539,7 +602,8 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?", "?", "?", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?", "?", "F", "F",
+            "F", "T", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -553,6 +617,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "F", "F", "F", "?", "F", "F", "T", "?", "?", "?", "F", "?",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -564,8 +629,9 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         lean_theorem="exists_ctm_model6b_st_ma_sigma_centred_nsv",
         large_cardinal_assumption="",
         values=_model_values([
-            "F", "T", "F", "F", "?", "T", "?", "F", "T", "F", "T", "F",
-            "T", "F", "?", "F", "F", "?", "T", "?", "T", "T", "?", "?", "?", "?",
+            "F", "T", "F", "F", "?", "T", "F", "F", "T", "F", "T", "F",
+            "T", "F", "?", "F", "F", "?", "T", "?", "T", "T", "?", "?", "F", "?",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -579,6 +645,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "?",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -592,6 +659,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "F", "?", "?", "F", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "?",
+            "?", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -605,6 +673,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "T", "?", "F", "?", "F", "F", "F", "F", "?", "?", "F", "?",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -612,12 +681,13 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         number="9",
         name="Random real model L[Random(ω₂)]",
         short_name="Random(ω₂)",
-        lean_module="TopologyByExample.Forcing.Examples.RandomAndLargeMA",
-        lean_theorem="exists_ctm_model9_random_aleph2",
+        lean_module="TopologyByExample.Forcing.Examples.CohenAndRandomTheory",
+        lean_theorem="exists_ctm_model9_random_cichon_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
-            "F", "F", "?", "F", "F", "?", "?", "?", "?", "?", "?", "?", "F", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "T", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -631,6 +701,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "F", "T", "T", "T", "?", "F", "F", "?", "F", "?", "F",
             "?", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F", "?",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -645,6 +716,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "?", "?", "?", "?", "F",
             "?", "?", "?", "?", "F", "?", "?", "?", "?", "?", "?", "T", "F", "T",
+            "?", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -658,6 +730,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "T", "T", "F", "?", "F", "F", "F", "F", "?", "?", "F", "?",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -669,19 +742,43 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         lean_theorem="exists_ctm_model13_miller",
         large_cardinal_assumption="",
         values=_model_values([
-            "F", "?", "?", "?", "?", "?", "T", "?", "?", "?", "?", "F",
-            "?", "F", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "T", "F",
+            "F", "?", "?", "?", "?", "?", "T", "T", "F", "?", "F", "F",
+            "F", "F", "?", "F", "?", "?", "?", "?", "?", "?", "?", "?", "T", "F",
+            "T", "?", "?", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="modelA-fs-random",
+        number="A",
+        name="Finite-support iteration of random forcing over L",
+        short_name="FS random",
+        lean_module="TopologyByExample.Forcing.FSRandom.Model",
+        lean_theorem="exists_ctm_modelA_fsRandom",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "F", "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="modelB-sacks",
+        number="B",
+        name="Countable-support iteration of Sacks forcing over L",
+        short_name="Sacks",
+        lean_module="TopologyByExample.Forcing.Sacks.Model",
+        lean_theorem="exists_ctm_modelB_sacks",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "T", "T", "T", "F",
         ]),
     ),
 )
 
 # Forcing / large-cardinal extensions NOT yet in the library
 MISSING_MODEL_PATTERNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
-    (
-        "sacks-model",
-        "Sacks model (minimal degree, d = ℵ₁, u = ℵ₁, no P-points variant)",
-        (r"\bSacks\b",),
-    ),
     (
         "no-q-points",
         "A model with no Q-points",
@@ -709,8 +806,11 @@ MISSING_MODEL_PATTERNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ),
     (
         "cichon-measure-category",
-        "Cichoń diagram models (add(N), cov(N), non(M), cov(M), cof(N))",
-        (r"\b(?:add|cov|non|cof)\s*\(\s*[NMℳ𝒩]\s*\)", r"Cicho[nń]"),
+        "Untracked Cichoń diagram invariants (null ideal, add(M), cof(M))",
+        (
+            r"\b(?:add|cov|non|cof)\s*\(\s*(?:[N𝒩]|\\mathcal\s*\{N\})\s*\)",
+            r"\b(?:add|cof)\s*\(\s*(?:[Mℳ]|\\mathcal\s*\{M\})\s*\)",
+        ),
     ),
     (
         "suslin-free-ch",
@@ -1029,6 +1129,7 @@ def _combine_patterns(patterns: Sequence[str], *, case_sensitive_keys: bool = Tr
 # paired with case-insensitive anchors checked against text.lower().
 _AXIOM_CS_ANCHORS: dict[str, tuple[str, ...]] = {
     "ch": ("CH", "ℵ"),
+    "gch": ("GCH",),
     "martins-axiom-sigma-centred": ("MA",),
     "martins-axiom-aleph-one": ("MA",),
     "oca": ("OCA",),
@@ -1058,6 +1159,7 @@ _ULTRA_CARD_GATE = re.compile(r"\b[uira]\s*<", re.IGNORECASE)
 
 _AXIOM_ANCHORS: dict[str, tuple[str, ...]] = {
     "ch": ("continuum hypothesis", "aleph_1"),
+    "gch": ("continuum hypothesis",),
     "continuum-aleph-two": ("aleph_2", "ℵ", "aleph 2", "omega_2"),
     "continuum-above-aleph-two": ("aleph_2", "ℵ", "aleph_3"),
     "continuum-at-least-aleph-omega": ("aleph_omega", "ℵ_ω"),
@@ -1083,6 +1185,9 @@ _AXIOM_ANCHORS: dict[str, tuple[str, ...]] = {
     "borel-conjecture": ("borel",),
     "miller-principles": ("miller",),
     "laver-principles": ("laver",),
+    "meagre-covering-aleph-one": ("cov",),
+    "meagre-uniformity-aleph-one": ("non", "uniformity"),
+    "exists-luzin-set": ("luzin", "lusin"),
 }
 
 _MISSING_CS_ANCHORS: dict[str, tuple[str, ...]] = {
@@ -1091,7 +1196,6 @@ _MISSING_CS_ANCHORS: dict[str, tuple[str, ...]] = {
 }
 
 _MISSING_ANCHORS: dict[str, tuple[str, ...]] = {
-    "sacks-model": ("sacks",),
     "no-q-points": ("no q",),
     "mathias-model": ("mathias",),
     "hechler-model": ("hechler",),
@@ -1842,6 +1946,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_mat = sub.add_parser("matrix", help="Show the forcing matrix and live Lean bridge coverage.")
     p_mat.add_argument("--format", choices=("text", "json"), default="text")
 
+    p_cmp = sub.add_parser("compare", help="Compare conditional implications and named counterexamples.")
+    p_cmp.add_argument("models", nargs="*", metavar="MODEL",
+                       help="Model numbers (default all). Choose two for individual witnesses, e.g. 12 B.")
+    p_cmp.add_argument("--format", choices=("text", "json"), default="text")
+
     p_con = sub.add_parser("consistent", help="Query joint consistency of axiom literals across the registered CTMs.")
     p_con.add_argument("literals", nargs="+", help="Axiom literals, e.g. ~ch bounding-number-aleph-one ~dominating-number-aleph-one")
     p_con.add_argument("--format", choices=("text", "json"), default="text")
@@ -1879,6 +1988,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_fc.add_argument("--format", choices=("text", "json"), default="text")
 
     args = parser.parse_args(argv)
+
+    if args.cmd == "compare":
+        from .forcing_comparison import compare, format_comparison
+
+        by_number = {m.number: m for m in FORCING_MODELS}
+        for number in args.models:
+            if number not in by_number:
+                p_cmp.error(f"Unknown model {number!r}. Choose from {', '.join(by_number)}.")
+        selected = [by_number[n] for n in dict.fromkeys(args.models)] or FORCING_MODELS
+        report = compare(load_content(study_manifests=False), selected)
+        print(json.dumps(report, ensure_ascii=False, indent=2) if args.format == "json" else format_comparison(report))
+        return 0
 
     if args.cmd == "frontier-crossjoin":
         try:

@@ -27,9 +27,9 @@ This file formalizes, under `MA(σ-centred) ∧ ¬CH`:
      (`completelyNormalSpace_onePoint_of_locallyCompact_t2`).
 3. **The Mrówka–Cantor-tree space `MrowkaQSet Q`** (nodes `List Bool` plus tips `↥Q`, using the
    Cantor-tree almost disjoint family indexed by `Q ⊆ (ℕ → Bool)`): locally compact, Hausdorff,
-   separable, scattered, zero-dimensional, first-countable, and completely normal under
-   `MA(σ-centred) ∧ ¬CH` whenever `#Q ≤ ℵ₁` (and neither hereditarily separable nor paracompact
-   when `Q` is uncountable).
+   separable, scattered, zero-dimensional, first-countable, and completely normal whenever
+   `Q` is a Q-set (and neither hereditarily separable nor paracompact when `Q` is uncountable).
+   For every family of branches the one-point compactification is Fréchet–Urysohn.
 4. **The compactification `TopologyByExample.MrowkaQSetCompact.Space hMA hNCH`**
    (`OnePoint (MrowkaQSet cantorQ)` for a fixed `cantorQ ⊆ (ℕ → Bool)` of cardinality `ℵ₁`),
    establishing its full property profile:
@@ -37,12 +37,14 @@ This file formalizes, under `MA(σ-centred) ∧ ¬CH`:
    * `CardinalityAtMostContinuum`, `WeightAtMostContinuum`,
    * `SeparableSpace`, `ScatteredSpace`, `ZeroDimensionalSpace`,
    * `CompletelyNormalSpace` (via Heath–Silver normality from the `Q`-set property),
-   * `FrechetUrysohnSpace` (via `𝔭 = 𝔠 > ℵ₁` from `MA(σ-centred) ∧ ¬CH`),
+   * `FrechetUrysohnSpace` (via compactness of Cantor space),
    * `¬HereditarilySeparableSpace`, `¬FirstCountableTopology`, `¬PerfectlyNormalSpace`, and
      `¬HereditarilyParacompactSpace`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+David R. MacIver, who reviews it and is responsible for it. Codex (OpenAI's AI model)
+isolated the implication from the Q-set property and gave the unconditional Fréchet–Urysohn
+proof under the same direction.
 -/
 
 @[expose] public noncomputable section
@@ -746,12 +748,9 @@ instance instScatteredSpace : ScatteredSpace (MrowkaQSet Q) := by
         rw [mem_basicNbhd_tip_iff] at hyNbhd
         exact congrArg tip hyNbhd
 
-/-- Under `MA(σ-centred) ∧ ¬CH`, `MrowkaQSet Q` is completely normal whenever `#Q ≤ ℵ₁`
-(Heath–Silver normality lifted to all separated pairs via the countable-union separation lemma). -/
-theorem completelyNormalSpace
-    (hMA : SetTheory.MartinsAxiomSigmaCentredFull)
-    (hnotCH : Cardinal.continuum.{0} ≠ Cardinal.aleph 1)
-    (hQ : #Q ≤ Cardinal.aleph 1) :
+/-- The branch space on any Q-set is completely normal. -/
+theorem completelyNormalSpace_of_relative_fSigma
+    (hQ : ∀ S ⊆ Q, ∃ F : ℕ → Set (ℕ → Bool), (∀ n, IsClosed (F n)) ∧ S = ⋃ n, F n ∩ Q) :
     CompletelyNormalSpace (MrowkaQSet Q) := by
   classical
   have hcover : ∀ {A B : Set (MrowkaQSet Q)},
@@ -761,7 +760,7 @@ theorem completelyNormalSpace
     intro A B hAB hBA
     let SA : Set (ℕ → Bool) := {r : ℕ → Bool | ∃ hr : r ∈ Q, (tip ⟨r, hr⟩ : MrowkaQSet Q) ∈ A}
     have hSAQ : SA ⊆ Q := fun _ ⟨hr, _⟩ ↦ hr
-    obtain ⟨F, hFc, hSAeq⟩ := exists_fSigma_cantor_of_maSigmaCentred_not_ch hMA hnotCH hQ hSAQ
+    obtain ⟨F, hFc, hSAeq⟩ := hQ SA hSAQ
     have hchoose : ∀ q : ↥Q, ∃ k : ℕ, tip q ∈ A → Disjoint (basicNbhd q k) B := fun q ↦ by
       by_cases hqA : (tip q : MrowkaQSet Q) ∈ A
       · have hqNotB : (tip q : MrowkaQSet Q) ∉ closure B := disjoint_left.1 hBA hqA
@@ -837,6 +836,15 @@ theorem completelyNormalSpace
   obtain ⟨U, hUo, hAcov, hUB⟩ := hcover hAB hBA
   obtain ⟨V, hVo, hBcov, hVA⟩ := hcover hBA.symm hAB.symm
   exact separated_of_countable_open_covers hUo hVo hAcov hBcov hUB hVA
+
+/-- Under `MA(σ-centred) ∧ ¬CH`, `MrowkaQSet Q` is completely normal whenever `#Q ≤ ℵ₁`. -/
+theorem completelyNormalSpace
+    (hMA : SetTheory.MartinsAxiomSigmaCentredFull)
+    (hnotCH : Cardinal.continuum.{0} ≠ Cardinal.aleph 1)
+    (hQ : #Q ≤ Cardinal.aleph 1) :
+    CompletelyNormalSpace (MrowkaQSet Q) :=
+  completelyNormalSpace_of_relative_fSigma fun _ hs ↦
+    exists_fSigma_cantor_of_maSigmaCentred_not_ch hMA hnotCH hQ hs
 
 /-- Every compact subset of `MrowkaQSet Q` is contained in a finite union of basic neighbourhoods
 `basicNbhd q 0` plus finitely many isolated points `node s`. -/
@@ -929,12 +937,58 @@ theorem not_paracompactSpace (hQ : ¬Q.Countable) : ¬ParacompactSpace (MrowkaQS
       (fun _ _ h ↦ tip.inj (congrArg Subtype.val h))
   exact hQ (countable_coe_iff.1 hQcnt)
 
-/-- Under `MA(σ-centred) ∧ ¬CH`, `OnePoint (MrowkaQSet Q)` is Fréchet–Urysohn whenever `#Q ≤ ℵ₁`
-(using `𝔭 = 𝔠 > ℵ₁` at the point at infinity). -/
-theorem frechetUrysohnSpace_onePoint
-    (hMA : SetTheory.MartinsAxiomSigmaCentredFull)
-    (hnotCH : Cardinal.continuum.{0} ≠ Cardinal.aleph 1)
-    (hQ : #Q ≤ Cardinal.aleph 1) :
+/-- A set of nodes not covered modulo finite by finitely many of the given branches
+contains a sequence escaping every such branch and every finite set. -/
+private lemma exists_escaping_nodes {E : Set (List Bool)}
+    (hE : ∀ F : Finset ↥Q, (E \ ⋃ q ∈ F, range (branchPrefix q.val)).Infinite) :
+    ∃ s : ℕ → List Bool, (∀ n, s n ∈ E) ∧
+      (∀ R : Finset (List Bool), ∀ᶠ n in atTop, s n ∉ R) ∧
+      ∀ q : ↥Q, ∀ᶠ n in atTop, s n ∉ range (branchPrefix q.val) := by
+  classical
+  let pad (s : List Bool) (i : ℕ) : Bool := s[i]?.getD false
+  let nodes (r : ℕ → Bool) (k : ℕ) (F : Finset ↥Q) :=
+    {s ∈ E \ ⋃ q ∈ F, range (branchPrefix q.val) | pad s ∈ cyl (branchPrefix r k)}
+  -- The surviving nodes cluster in Cantor space even modulo the ideal of branches.
+  have hcluster : ∃ r, ∀ k F, (nodes r k F).Infinite := by
+    by_contra! h
+    choose k F hf using h
+    obtain ⟨J, hj⟩ := isCompact_univ.elim_finite_subcover
+      (fun r ↦ cyl (branchPrefix r (k r))) (fun _ ↦ isOpen_cyl _)
+      (fun r _ ↦ mem_iUnion.mpr ⟨r, self_mem_cyl_branchPrefix r _⟩)
+    apply hE (J.biUnion F)
+    refine (J.finite_toSet.biUnion (fun r _ ↦ hf r)).subset fun s hs ↦ ?_
+    obtain ⟨r, hr, hm⟩ := mem_iUnion₂.mp (hj (mem_univ (pad s)))
+    refine mem_iUnion₂.mpr ⟨r, hr, ⟨hs.1, fun hx ↦ hs.2 ?_⟩, hm⟩
+    obtain ⟨q, hq, hmem⟩ := mem_iUnion₂.mp hx
+    exact mem_iUnion₂.mpr ⟨q, Finset.mem_biUnion.mpr ⟨r, hr, hq⟩, hmem⟩
+  obtain ⟨r, hr⟩ := hcluster
+  let F : Finset ↥Q := if h : r ∈ Q then {⟨r, h⟩} else ∅
+  obtain ⟨e, he⟩ := Countable.exists_injective_nat (List Bool)
+  have hchoice (n : ℕ) : ∃ s ∈ nodes r n F, n < e s := by
+    obtain ⟨_, ⟨s, hs, rfl⟩, h⟩ := ((hr n F).image he.injOn).exists_gt n
+    exact ⟨s, hs, h⟩
+  choose s hs hlarge using hchoice
+  have hescape (R : Finset (List Bool)) : ∀ᶠ n in atTop, s n ∉ R := by
+    filter_upwards [eventually_ge_atTop (R.sup e)] with n hn hmem
+    exact (hlarge n).not_ge ((Finset.le_sup (f := e) hmem).trans hn)
+  refine ⟨s, fun n ↦ (hs n).1.1, hescape, fun q ↦ ?_⟩
+  by_cases heq : q.val = r
+  · have hq : q ∈ F := by subst r; simp [F, q.property]
+    exact Eventually.of_forall fun n hm ↦ (hs n).1.2 (mem_iUnion₂.mpr ⟨q, hq, hm⟩)
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp heq
+  filter_upwards [eventually_gt_atTop i,
+    hescape ((Finset.range (i + 1)).image (branchPrefix q.val))] with n hn hshort
+  rintro ⟨m, hm⟩
+  have him : i < m := by
+    by_contra! h
+    exact hshort (Finset.mem_image.mpr ⟨m, Finset.mem_range.mpr (Nat.lt_succ_of_le h), hm⟩)
+  have hext := (mem_cyl_branchPrefix_iff _ _ _).mp (hs n).2 i hn
+  rw [← hm] at hext
+  exact hi (by simpa [pad, branchPrefix, him] using hext)
+
+/-- The one-point compactification of the Cantor-tree space is Fréchet–Urysohn
+for every set of branches. -/
+theorem frechetUrysohnSpace_onePoint :
     FrechetUrysohnSpace (OnePoint (MrowkaQSet Q)) := by
   classical
   refine ⟨fun A x hx ↦ ?_⟩
@@ -1012,95 +1066,17 @@ theorem frechetUrysohnSpace_onePoint
             exact haNotK (Or.inl (mem_iUnion₂.2 ⟨q, Finset.mem_union_left _ hqF,
               Or.inr ⟨n, Nat.zero_le n, rfl⟩⟩))
           · exact haNotK (Or.inr ⟨s, ⟨haB, hsBr⟩, rfl⟩)
-      have : Infinite (List Bool) := Infinite.of_injective (fun n : ℕ ↦ List.replicate n false)
-        (fun n m h ↦ by simpa using congrArg List.length h)
-      have hListCard : #(List Bool) = #ℕ := by
-        rw [Cardinal.mk_nat]
-        exact le_antisymm (Cardinal.mk_le_aleph0 (α := List Bool))
-          (Cardinal.aleph0_le_mk (List Bool))
-      let e : List Bool ≃ ℕ := Classical.choice (Cardinal.eq.1 hListCard)
-      let ℱ : Set (Set ℕ) := insert (e '' E) (range (fun q : ↥Q ↦ e '' (E \ branch q)))
-      have hSFIP : CardinalCharacteristics.HasSFIP ℱ := by
-        intro G hG
-        let F : Finset ↥Q := G.biUnion fun X ↦
-          if h : ∃ q : ↥Q, e '' (E \ branch q) = X then {Classical.choose h} else ∅
-        have hsub : e '' (E \ ⋃ q ∈ F, branch q) ⊆ ⋂ X ∈ G, X := by
-          rintro _ ⟨s, ⟨hsE, hsNot⟩, rfl⟩
-          refine mem_iInter₂.2 fun X hXG ↦ ?_
-          rcases hG hXG with rfl | ⟨q, rfl⟩
-          · exact ⟨s, hsE, rfl⟩
-          · have hex : ∃ q' : ↥Q, e '' (E \ branch q') = e '' (E \ branch q) := ⟨q, rfl⟩
-            let q' : ↥Q := Classical.choose hex
-            have hq'eq : e '' (E \ branch q') = e '' (E \ branch q) := Classical.choose_spec hex
-            have hq'F : q' ∈ F := Finset.mem_biUnion.2 ⟨e '' (E \ branch q), hXG, by
-              rw [dite_eq_left_of_eq_true (eq_true hex)]; exact Finset.mem_singleton_self q'⟩
-            have hsNot' : s ∉ branch q' := fun h ↦ hsNot (mem_iUnion₂.2 ⟨q', hq'F, h⟩)
-            dsimp only
-            rw [← hq'eq]
-            exact ⟨s, ⟨hsE, hsNot'⟩, rfl⟩
-        exact ((hE_diff_inf F).image e.injective.injOn).mono hsub
-      have hcard_lt : #ℱ < CardinalCharacteristics.pseudoIntersectionNumber := by
-        rw [SetTheory.pseudoIntersectionNumber_eq_continuum_of_maSigmaCentred hMA]
-        have hlt : Cardinal.aleph 1 < 𝔠 :=
-          lt_of_le_of_ne Cardinal.aleph_one_le_continuum hnotCH.symm
-        have hℱ_le : #ℱ ≤ Cardinal.aleph 1 := by
-          have h1 : #ℱ ≤ 1 + #(range (fun q : ↥Q ↦ e '' (E \ branch q))) := by
-            have h := Cardinal.mk_union_le ({e '' E} : Set (Set ℕ))
-              (range (fun q : ↥Q ↦ e '' (E \ branch q)))
-            simpa only [ge_iff_le, singleton_union, mk_fintype, Fintype.card_unique,
-                Nat.cast_one] using h
-          have h2 : #(range (fun q : ↥Q ↦ e '' (E \ branch q))) ≤ Cardinal.aleph 1 :=
-            Cardinal.mk_range_le.trans hQ
-          have h3 : (1 : Cardinal.{0}) ≤ Cardinal.aleph 1 :=
-            Cardinal.one_le_aleph0.trans Cardinal.aleph0_lt_aleph_one.le
-          exact h1.trans (Cardinal.add_le_of_le Cardinal.aleph0_lt_aleph_one.le h3 h2)
-        exact hℱ_le.trans_lt hlt
-      have hPI : CardinalCharacteristics.HasPseudoIntersection ℱ := by
-        by_contra hno
-        exact not_lt_of_ge (CardinalCharacteristics.pseudoIntersectionNumber_le_of_witness
-          hSFIP hno) hcard_lt
-      obtain ⟨P, hPinf, hPsub⟩ := hPI
-      have hPEfin : (P \ (e '' E)).Finite := hPsub (e '' E) (mem_insert _ _)
-      let P' : Set ℕ := P ∩ (e '' E)
-      have hP'inf : P'.Infinite := by
-        intro hfin
-        have hPeq : P = P' ∪ (P \ (e '' E)) := (inter_union_sdiff P (e '' E)).symm
-        exact hPinf (hPeq ▸ hfin.union hPEfin)
-      have : Infinite P' := hP'inf.to_subtype
-      let g : ℕ → ℕ := fun n ↦ (Infinite.natEmbedding P' n).val
-      have hginj : Injective g := Subtype.val_injective.comp (Infinite.natEmbedding P').injective
-      have hgrange : ∀ n, g n ∈ P' := fun n ↦ (Infinite.natEmbedding P' n).property
-      refine ⟨fun n ↦ ((node (e.symm (g n)) : MrowkaQSet Q) : OnePoint (MrowkaQSet Q)),
-        fun n ↦ ?_, OnePoint.hasBasis_nhds_infty.tendsto_right_iff.2 fun K hK ↦ ?_⟩
-      · have hgE : g n ∈ e '' E := (hgrange n).2
-        obtain ⟨s, hsE, hsg⟩ := hgE
-        have hsA : ((node s : MrowkaQSet Q) : OnePoint (MrowkaQSet Q)) ∈ A := hsE
-        simpa only [← hsg, Equiv.symm_apply_apply] using hsA
-      · obtain ⟨F, R, hKsub⟩ := isCompact_subset_finset_union hK.2
-        have hbad : {n : ℕ | node (e.symm (g n)) ∈ K}.Finite := by
-          have hRfin : {n : ℕ | e.symm (g n) ∈ R}.Finite := by
-            have hinj' : Injective (fun n ↦ e.symm (g n)) := e.symm.injective.comp hginj
-            exact R.finite_toSet.preimage hinj'.injOn
-          have hFfin : ∀ q ∈ F, {n : ℕ | e.symm (g n) ∈ branch q}.Finite := fun q _ ↦ by
-            have hPfin : (P \ (e '' (E \ branch q))).Finite :=
-              hPsub _ (mem_insert_of_mem _ ⟨q, rfl⟩)
-            refine (hPfin.preimage hginj.injOn).subset fun n hn ↦ ?_
-            refine ⟨(hgrange n).1, ?_⟩
-            rintro ⟨s, ⟨_, hsNot⟩, hsg⟩
-            have hseq : s = e.symm (g n) := by simp only [← hsg, Equiv.symm_apply_apply]
-            exact hsNot (hseq ▸ hn)
-          refine (hRfin.union (F.finite_toSet.biUnion hFfin)).subset fun n hn ↦ ?_
-          rcases hKsub hn with hF | ⟨s, hsR, hsEq⟩
-          · obtain ⟨q, hqF, hqmem⟩ := mem_iUnion₂.1 hF
-            rw [mem_basicNbhd_node_iff] at hqmem
-            obtain ⟨k, _, hkEq⟩ := hqmem
-            exact Or.inr (mem_iUnion₂.2 ⟨q, Finset.mem_coe.2 hqF, ⟨k, hkEq.symm⟩⟩)
-          · exact Or.inl (by change e.symm (g n) ∈ R; rw [← node.inj hsEq]; exact hsR)
-        refine Filter.eventually_atTop.2 ?_
-        obtain ⟨N, hN⟩ := hbad.bddAbove
-        refine ⟨N + 1, fun n hn ↦ Or.inl ⟨node (e.symm (g n)), fun hmem ↦ ?_, rfl⟩⟩
-        have hle : n ≤ N := hN hmem
-        omega
+      obtain ⟨s, hs, hr, hq⟩ := exists_escaping_nodes hE_diff_inf
+      refine ⟨fun n ↦ ((node (s n) : MrowkaQSet Q) : OnePoint (MrowkaQSet Q)),
+        hs, OnePoint.hasBasis_nhds_infty.tendsto_right_iff.2 fun K hK ↦ ?_⟩
+      obtain ⟨F, R, hKsub⟩ := isCompact_subset_finset_union hK.2
+      filter_upwards [hr R, (eventually_all_finset F).mpr (fun q _ ↦ hq q)] with n hR hF
+      refine Or.inl ⟨node (s n), fun hmem ↦ ?_, rfl⟩
+      rcases hKsub hmem with hu | ⟨t, ht, he⟩
+      · obtain ⟨q, hqF, hqm⟩ := mem_iUnion₂.mp hu
+        obtain ⟨k, _, hk⟩ := (mem_basicNbhd_node_iff _ _ _).mp hqm
+        exact hF q hqF ⟨k, hk.symm⟩
+      · exact hR ((node.inj he) ▸ ht)
 
 end MrowkaQSet
 
@@ -1145,7 +1121,7 @@ instance instCompletelyNormalSpace : CompletelyNormalSpace (Space hMA hNCH) := b
   exact completelyNormalSpace_onePoint_of_locallyCompact_t2 (X := MrowkaQSet cantorQ)
 
 instance instFrechetUrysohnSpace : FrechetUrysohnSpace (Space hMA hNCH) :=
-  MrowkaQSet.frechetUrysohnSpace_onePoint hMA hNCH cantorQ_card.le
+  MrowkaQSet.frechetUrysohnSpace_onePoint
 
 theorem nonempty : Nonempty (Space hMA hNCH) :=
   ⟨(∞ : OnePoint (MrowkaQSet cantorQ))⟩

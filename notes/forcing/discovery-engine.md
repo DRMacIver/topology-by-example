@@ -5,6 +5,44 @@ Recorded 9 December 2026. This note documents the **Forcing × Open-Problems Dis
 set-theoretic axioms and joint forcing models under `lean/TopologyByExample/Axioms/Independence/`,
 and the open-problem certificates discovered and verified in Lean 4 during its inaugural run.
 
+**Update on 22 December.** The matrix now covers 18 models and 30 hypotheses.
+Models A and B are the finite-support random iteration and the countable-support
+Sacks iteration respectively. [GCH](../../lean/TopologyByExample/Axioms/Independence/DiamondStatGch.lean)
+holds in Model 1. All the other models fail CH except 5a, where $2^{\mathfrak c}\ge\aleph_\omega$
+also rules out GCH. The three other additions are
+[the covering equation $\operatorname{cov}(\mathcal M)=\aleph_1$](../../lean/TopologyByExample/Axioms/Independence/MeagreCovering.lean),
+[the uniformity equation $\operatorname{non}(\mathcal M)=\aleph_1$ and the existence
+of a Luzin set](../../lean/TopologyByExample/Axioms/Independence/Cichon.lean).
+At the same two powers and with a Souslin tree, the four combinations of the
+category equations distinguish Models 2, 9, A and B. The
+[joint certificates](../../lean/TopologyByExample/Axioms/Independence/TopologicalAlternatives.lean)
+give the hypotheses for the [topological comparison](topological-extremes.md).
+
+For example, these queries pick out A and B respectively.
+
+```sh
+uv run tools/forcing_discovery.py consistent '~meagre-covering-aleph-one' '~meagre-uniformity-aleph-one' binary-souslin-tree splitting-number-aleph-one continuum-power-aleph-one
+uv run tools/forcing_discovery.py consistent dominating-number-aleph-one exists-luzin-set binary-souslin-tree continuum-power-aleph-one
+```
+
+[Miller reaping](../../lean/TopologyByExample/Forcing/Miller/Category.lean)
+gives a cover by at most $\aleph_1$ nowhere dense trees. This decides the
+covering number in Model 13 and excludes the Miller principles in Models
+2, 3, 5b and A. The matrix still leaves the uniformity number undecided
+for Model 13. The comparison gives the ordinary mathematical argument for
+that entry. An unknown cell need not represent an open mathematical question.
+
+The [comparison of topological implications](topological-extremes.md#what-the-existing-catalogue-favours)
+uses `uv run tools/forcing_discovery.py compare`. Supply any two model numbers
+to see witnesses in both directions. For example, `compare 12 1` compares PFA
+and the constructible universe. In the JSON output, `left_to_right` lists
+the implications supported on the left with a named counterexample on the
+right. The report gives the known counterexamples for each implication.
+It also groups them by example in a short cover. A collection of implications
+with pairwise disjoint lists of witnesses gives a lower bound on the size
+of a cover. When the bounds match, the grouping uses the fewest recorded
+examples possible.
+
 **Update on 19 December.** The live matrix adds the
 [two-column principle with coding](../../content/axioms/cohen-two-columns.md)
 to the companion's 22 columns. [The Cohen extension](../../content/theorems/cohen-two-columns-extension.md)

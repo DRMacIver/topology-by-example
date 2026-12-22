@@ -33,12 +33,22 @@ class Replay:
         return self.candidates - self.unconditional - self.conditional
 
 
-def replay(content, study, *, theory=None, candidates: frozenset[int] | None = None):
+def replay(
+    content,
+    study,
+    *,
+    theory=None,
+    candidates: frozenset[int] | None = None,
+    prefetched: dict | None = None,
+    base_catalogue=None,
+):
     """Evaluate every selected recipe, independently of any cached classification.
 
     ``theory`` is :func:`~.sparse_studies.candidate_theory` of ``content``, which is the same
     for every study: a caller replaying several studies makes it once and passes it.
-    ``candidates`` may supply the already-enumerated candidate words from the same theory."""
+    ``candidates`` may supply the already-enumerated candidate words from the same theory.
+    ``prefetched`` and ``base_catalogue`` may supply shared recipe and solution-catalogue caches
+    when replaying several studies against the same content."""
     config = load_witnesses_config(study.sparse.witnesses_path, study.properties)
     if candidates is None:
         candidates = frozenset(
@@ -51,13 +61,16 @@ def replay(content, study, *, theory=None, candidates: frozenset[int] | None = N
         )
     rows = set()
     prefetch_space_rows(content, content.spaces)
-    catalogue = solution_catalogue(content, config["witnesses"])
+    catalogue = solution_catalogue(content, config["witnesses"], base_catalogue=base_catalogue)
     with no_collection():
-        checked = prefetch_recipes(
-            content,
-            [(w["recipe"], ()) for w in config["witnesses"] if not solution_ids(w["recipe"])]
-            + [(e.recipe, e.axioms) for e in study.sparse.conditional_recipes],
-        )
+        if prefetched is not None:
+            checked = prefetched
+        else:
+            checked = prefetch_recipes(
+                content,
+                [(w["recipe"], ()) for w in config["witnesses"] if not solution_ids(w["recipe"])]
+                + [(e.recipe, e.axioms) for e in study.sparse.conditional_recipes],
+            )
         carrier_checked = None
         if catalogue is not None and catalogue.carriers is not None:
             carrier_checked = prefetch_recipes(

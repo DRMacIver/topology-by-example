@@ -1945,6 +1945,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                             f"{h['recipe']}: pattern mismatch against recipe_pattern"
                         )
                         continue
+                    try:
+                        recipe_pattern(c_apply, sl.properties, h["recipe"], (), sl.ambient)
+                    except (ValueError, KeyError):
+                        pass  # (the row needs the axioms)
+                    else:
+                        rejected_notes.setdefault(sid, []).append(
+                            f"{h['recipe']}: holds in ZFC, so apply it without --axioms"
+                        )
+                        continue
                     existing_cond_rows.add(w)
                     existing_recipes.add((h["recipe"], ax_tuple))
                     new_entries.append(f"  - recipe: {h['recipe']}\n    axioms: {ax_yaml}\n")

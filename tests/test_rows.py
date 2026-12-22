@@ -596,6 +596,15 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
     out_ev = capsys.readouterr().out
     assert "incomplete" in out_ev and "Candidate completions" in out_ev and "cond_witness_only" in out_ev
 
+    # 5. --axioms ... --apply does not record an example that holds in ZFC as a conditional one.
+    slice_md = root / "slices/toy.md"
+    before = slice_md.read_text(encoding="utf-8")
+    assert rows_cli([*base, "discover", "toy", "--axioms", "toy-axiom", "--apply", "--format", "json"]) == 0
+    applied = json.loads(capsys.readouterr().out)
+    assert applied["applied"] == {"toy": 0}
+    assert any("s003" in note and "holds in ZFC" in note for note in applied["rejected"]["toy"])
+    assert slice_md.read_text(encoding="utf-8") == before
+
 
 def test_ambient_aware_where_and_check_all(tmp_path, monkeypatch):
     """Ambient properties evaluate as True in where/check and allow check_all to match studies."""
@@ -637,4 +646,3 @@ def test_ambient_aware_where_and_check_all(tmp_path, monkeypatch):
     # Purely ambient-only queries do not trivially match.
     with pytest.raises(ValueError, match="no canonical study"):
         eng.check_all("amb")
-

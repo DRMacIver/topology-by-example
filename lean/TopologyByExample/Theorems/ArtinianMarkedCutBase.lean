@@ -11,8 +11,8 @@ public import TopologyByExample.Theorems.ArtinianInflationPoints
 # Transferring prescribed cut points through indiscrete fibres
 
 When the cut points downstairs are precisely the closed points,
-the same is true upstairs. If every cut point is isolated instead,
-retaining all isolated points suffices to retain a cut point.
+the same is true upstairs. If some cut point is isolated and nonclosed,
+retaining the nonclosed isolated points suffices to retain a cut point.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
@@ -60,12 +60,22 @@ theorem isolated_of_cut (e : SeparationQuotient Y ≃ₜ X)
   obtain ⟨_, x, hn, hm⟩ := h.cut_iff.mp hy
   exact h.endpoints.1.mpr ⟨x, (hc x hn).1, hm⟩
 
-/-- Retaining all nonclosed isolated points retains a cut if every
-cut in the quotient was of this kind. -/
+/-- An isolated, nonclosed point disconnects a preconnected space. -/
+@[expose] def HasIsolatedCut (X : Type u) [TopologicalSpace X] : Prop :=
+  PreconnectedSpace X ∧ ∃ x : X, IsOpen ({x} : Set X) ∧ ¬IsClosed ({x} : Set X) ∧
+    ¬IsPreconnected ({x}ᶜ : Set X)
+
+/-- Specialise the test when all cut points are isolated and nonclosed. -/
+theorem IsolatedCuts.hasIsolatedCut (hc : IsolatedCuts X) (hx : HasCutPoint X) :
+    HasIsolatedCut X := by
+  obtain ⟨x, hn⟩ := hx.exists_point
+  exact ⟨hx.toPreconnectedSpace, x, (hc x hn).1, (hc x hn).2, hn⟩
+
+/-- Retaining all nonclosed isolated points retains a cut of this kind. -/
 theorem keep_isolated_cut (h : IndiscreteFibres m p) {A : Prop}
     (hs : ∀ x : X, A → IsOpen ({x} : Set X) → ¬IsClosed ({x} : Set X) → m x = 1)
-    (ha : A) (hc : IsolatedCuts X) (hx : HasCutPoint X) : HasCutPoint Y := by
-  obtain ⟨x, hn⟩ := hx.exists_point
-  exact h.cut_iff.mpr ⟨hx.toPreconnectedSpace, x, hn, hs _ ha (hc x hn).1 (hc x hn).2⟩
+    (ha : A) (hc : HasIsolatedCut X) : HasCutPoint Y := by
+  obtain ⟨hp, x, ho, hn, hx⟩ := hc
+  exact h.cut_iff.mpr ⟨hp, x, hx, hs _ ha ho hn⟩
 
 end TopologyByExample.MarkedFibres.InfiniteBase

@@ -989,7 +989,7 @@ private theorem discrete_port_expansion [ParacompactSpace Y] [T2Space Y]
     (fun _ ↦ subset_univ _)
   exact ⟨D, hd₁, fun p ↦ hd₂ p rfl, hd₃⟩
 
-private theorem shrink_port_expansion [ParacompactSpace Y] [T2Space Y]
+theorem shrink_port_expansion [ParacompactSpace Y] [T2Space Y]
     (hP : ∀ s ⊆ P, IsClosed s) :
     ∃ E : P → Set Y,
       (∀ p, IsOpen (E p)) ∧ (∀ p, p.val ∈ E p) ∧
@@ -1012,14 +1012,14 @@ private theorem shrink_port_expansion [ParacompactSpace Y] [T2Space Y]
     exact ⟨U, hUo, hyU, fun p q ⟨a, haU, haE⟩ ⟨b, hbU, hbE⟩ ↦
       hU p q ⟨a, haU, hEcl p haE⟩ ⟨b, hbU, hEcl q hbE⟩⟩
 
-private theorem regular_shrink {X : Type*} [TopologicalSpace X] [RegularSpace X]
+theorem regular_shrink {X : Type*} [TopologicalSpace X] [RegularSpace X]
     {x : X} {U : Set X} (hU : IsOpen U) (hx : x ∈ U) :
     ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ closure V ⊆ U := by
   obtain ⟨K, hKn, hKc, hKU⟩ := exists_mem_nhds_isClosed_subset (hU.mem_nhds hx)
   obtain ⟨V, hVK, hVo, hxV⟩ := mem_nhds_iff.mp hKn
   exact ⟨V, hVo, hxV, (closure_minimal hVK hKc).trans hKU⟩
 
-private theorem paracompactSpace_port_step [RegularSpace Y]
+theorem paracompactSpace_port_step [RegularSpace Y]
     (hP : ∀ s ⊆ P, IsClosed s) {E : P → Set Y}
     (hEo : ∀ p, IsOpen (E p)) (hpE : ∀ p, p.val ∈ E p)
     (hEclP : ∀ p, closure (E p) ∩ P ⊆ {p.val})
