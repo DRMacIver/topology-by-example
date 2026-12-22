@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ArtinianMarkedSparseSize
+public import TopologyByExample.Theorems.ArtinianMarkedCutBase
 import TopologyByExample.Theorems.HomeomorphismGroupCore
 import Mathlib.Tactic.NormNum
 
@@ -64,6 +65,7 @@ all closed points and all isolated points except for the chosen deletion. -/
 theorem realize_double [RigidSpace X] (G F : Prop) (hg : G → HasGenericPoint X)
     (hf : F → HasFocalPoint X) (hn : ¬(G ∧ F)) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y), Sparse X Y 2 ∧
+      (¬G → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ ¬G) ∧
       (HasClosedPoint Y ↔ ¬F ∧ HasClosedPoint X) ∧
       (VanDouwenDSpace Y ↔ ¬F ∧ VanDouwenDSpace X) ∧
@@ -82,7 +84,8 @@ theorem realize_double [RigidSpace X] (G F : Prop) (hg : G → HasGenericPoint X
     (hs x).trans (not_congr (hc x hx))
   have hab := cwh_all h hcl
   rw [not_not] at hab
-  refine ⟨Y, t, sparse h (n := 2) le_rfl (by simpa using hr) hfin hd, ?_, ?_,
+  refine ⟨Y, t, sparse h (n := 2) le_rfl (by simpa using hr) hfin hd,
+    keep_isolated_cut h (fun x hG hx _ ↦ (hs x).mpr fun he ↦ hG ((ho x hx).mp he)), ?_, ?_,
     dSpace_all h hcl, hab, one_doubleton h (hr _ hd) fun x hx ↦ (hs x).mpr hx, ?_⟩
   · rw [h.endpoints.1]
     constructor
