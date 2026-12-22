@@ -44,6 +44,7 @@ def _real_engine(real_content):
 
 
 def _run_forked_cube_checks(tasks: list[tuple[str, object]], n_workers: int = 4) -> dict[str, str]:
+    import gc
     import select
     import struct
 
@@ -66,69 +67,74 @@ def _run_forked_cube_checks(tasks: list[tuple[str, object]], n_workers: int = 4)
             written = os.write(fd, view)
             view = view[written:]
 
+    gc.freeze()
     workers: list[tuple[int, int, int]] = []
-    for _ in range(n_workers):
-        in_r, in_w = os.pipe()
-        out_r, out_w = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            os.close(in_w)
-            os.close(out_r)
-            for _, p_in_w, p_out_r in workers:
-                os.close(p_in_w)
-                os.close(p_out_r)
-            try:
-                while True:
-                    hdr = _read_exact(in_r, 4)
-                    if len(hdr) < 4:
-                        break
-                    (idx,) = struct.unpack("!I", hdr)
-                    _, fn = tasks[idx]
-                    err_b = b""
-                    try:
-                        fn()
-                    except BaseException as exc:
-                        err_b = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
-                    _write_all(out_w, struct.pack("!I", len(err_b)) + err_b)
-            finally:
-                os.close(in_r)
-                os.close(out_w)
-                os._exit(0)
-        os.close(in_r)
-        os.close(out_w)
-        workers.append((pid, in_w, out_r))
-
-    out: dict[str, str] = {}
-    in_flight: dict[int, tuple[int, int]] = {}
-    next_idx = 0
-    for wi in range(n_workers):
-        _, in_w, out_r = workers[wi]
-        _write_all(in_w, struct.pack("!I", next_idx))
-        in_flight[out_r] = (wi, next_idx)
-        next_idx += 1
     try:
-        while in_flight:
-            ready, _, _ = select.select(list(in_flight), [], [])
-            for out_r in ready:
-                wi, t_idx = in_flight.pop(out_r)
-                name = tasks[t_idx][0]
-                hdr = _read_exact(out_r, 4)
-                if len(hdr) < 4:
-                    raise AssertionError(f"forked cube worker exited unexpectedly on {name}")
-                (err_len,) = struct.unpack("!I", hdr)
-                out[name] = _read_exact(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
-                if next_idx < len(tasks):
-                    _, in_w, next_out_r = workers[wi]
-                    _write_all(in_w, struct.pack("!I", next_idx))
-                    in_flight[next_out_r] = (wi, next_idx)
-                    next_idx += 1
+        for _ in range(n_workers):
+            in_r, in_w = os.pipe()
+            out_r, out_w = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(in_w)
+                os.close(out_r)
+                for _, p_in_w, p_out_r in workers:
+                    os.close(p_in_w)
+                    os.close(p_out_r)
+                try:
+                    while True:
+                        hdr = _read_exact(in_r, 4)
+                        if len(hdr) < 4:
+                            break
+                        (idx,) = struct.unpack("!I", hdr)
+                        _, fn = tasks[idx]
+                        err_b = b""
+                        try:
+                            fn()
+                        except BaseException as exc:
+                            err_b = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                        _write_all(out_w, struct.pack("!I", len(err_b)) + err_b)
+                finally:
+                    os.close(in_r)
+                    os.close(out_w)
+                    os._exit(0)
+            os.close(in_r)
+            os.close(out_w)
+            workers.append((pid, in_w, out_r))
+
+        out: dict[str, str] = {}
+        in_flight: dict[int, tuple[int, int]] = {}
+        next_idx = 0
+        for wi in range(n_workers):
+            _, in_w, out_r = workers[wi]
+            _write_all(in_w, struct.pack("!I", next_idx))
+            in_flight[out_r] = (wi, next_idx)
+            next_idx += 1
+        try:
+            while in_flight:
+                ready, _, _ = select.select(list(in_flight), [], [])
+                for out_r in ready:
+                    wi, t_idx = in_flight.pop(out_r)
+                    name = tasks[t_idx][0]
+                    hdr = _read_exact(out_r, 4)
+                    if len(hdr) < 4:
+                        raise AssertionError(f"forked cube worker exited unexpectedly on {name}")
+                    (err_len,) = struct.unpack("!I", hdr)
+                    out[name] = _read_exact(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
+                    if next_idx < len(tasks):
+                        _, in_w, next_out_r = workers[wi]
+                        _write_all(in_w, struct.pack("!I", next_idx))
+                        in_flight[next_out_r] = (wi, next_idx)
+                        next_idx += 1
+        finally:
+            for _, in_w, _ in workers:
+                os.close(in_w)
+            for pid, _, out_r in workers:
+                os.close(out_r)
+                os.waitpid(pid, 0)
+        return out
     finally:
-        for _, in_w, _ in workers:
-            os.close(in_w)
-        for pid, _, out_r in workers:
-            os.close(out_r)
-            os.waitpid(pid, 0)
-    return out
+        gc.unfreeze()
 
 
 def _assert_cube_check(results: dict[str, str] | None, name: str, fn) -> None:

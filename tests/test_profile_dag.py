@@ -212,41 +212,46 @@ def real(real_content):
 
 
 def _run_forked_dag_checks(groups: list[list[tuple[str, object]]]) -> dict[str, str]:
+    import gc
+
+    gc.freeze()
     children: list[tuple[int, int]] = []
-    for group in groups:
-        if not group:
-            continue
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            import gc
-            gc.disable()
-            os.close(r_fd)
-            res: dict[str, str] = {}
-            for name, fn in group:
+    try:
+        for group in groups:
+            if not group:
+                continue
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(r_fd)
+                res: dict[str, str] = {}
+                for name, fn in group:
+                    try:
+                        fn()
+                        res[name] = ""
+                    except BaseException as exc:
+                        res[name] = f"{type(exc).__name__}: {exc}"
                 try:
-                    fn()
-                    res[name] = ""
-                except BaseException as exc:
-                    res[name] = f"{type(exc).__name__}: {exc}"
-            try:
-                os.write(w_fd, json.dumps(res).encode("utf-8"))
-            finally:
-                os.close(w_fd)
-                os._exit(0)
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    out: dict[str, str] = {}
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        if status != 0 or not parts:
-            raise AssertionError(f"forked dag worker exited with status {status}")
-        out.update(json.loads(b"".join(parts).decode("utf-8")))
-    return out
+                    os.write(w_fd, json.dumps(res).encode("utf-8"))
+                finally:
+                    os.close(w_fd)
+                    os._exit(0)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        out: dict[str, str] = {}
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            if status != 0 or not parts:
+                raise AssertionError(f"forked dag worker exited with status {status}")
+            out.update(json.loads(b"".join(parts).decode("utf-8")))
+        return out
+    finally:
+        gc.unfreeze()
 
 
 def _assert_dag_check(results: dict[str, str] | None, name: str, fn) -> None:
