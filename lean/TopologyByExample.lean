@@ -4757,3 +4757,12 @@ public import TopologyByExample.Spaces.TaggedSpace.Basic
 public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
 public import TopologyByExample.Spaces.TaggedSpace.Properties
 public import TopologyByExample.Theorems.AlphaFiniteFactor
+public import TopologyByExample.Theorems.IndiscreteFibreProperties
+public import TopologyByExample.Theorems.IndiscreteHomeomorphisms
+public import TopologyByExample.Theorems.QuotientCoverProperties
+public import TopologyByExample.Theorems.QuotientFunctionSets
+public import TopologyByExample.Theorems.QuotientImplications
+public import TopologyByExample.Theorems.QuotientImplicationsMore
+public import TopologyByExample.Theorems.QuotientLocalHomotopy
+public import TopologyByExample.Theorems.QuotientPointProperties
+public import TopologyByExample.Theorems.SameOpens
