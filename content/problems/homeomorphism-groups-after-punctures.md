@@ -141,11 +141,11 @@ Can any of the following occur?
 Can any of the following occur?
 
 * $X$ is noncompact, Hausdorff, and homogeneous with a homeomorphism of infinite
-  order and the homeomorphism fixed-point property, and is neither strongly
-  locally homogeneous nor countable dense homogeneous.
+  order and the homeomorphism fixed-point property, and is not countable
+  dense homogeneous.
 * $X$ is Hausdorff, nonmetrizable, and homogeneous with continuous compact-open
-  group operations and the homeomorphism fixed-point property, and is neither
-  strongly locally homogeneous nor countable dense homogeneous.
+  group operations and the homeomorphism fixed-point property, and is not
+  countable dense homogeneous.
 * $X$ is connected, Hausdorff, and homogeneous with discontinuous compact-open
   group operations and the homeomorphism fixed-point property.
 * $X$ is compact, nonmetrizable, homogeneous, and strongly locally homogeneous
