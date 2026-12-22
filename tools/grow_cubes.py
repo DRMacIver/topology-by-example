@@ -161,6 +161,40 @@ ADDITIONAL += tuple(f"chain-extension({x})" for x in (
 )) + tuple(f"sum(chain-extension({x}),two-pole-three-point-discrete)" for x in CHAIN_ACYCLIC) + (
     "private-extension(chain-extension(coded-cylinder-space))",
 )
+# The 84-point Higman order is rigid and not an H-space. Its product with a T1
+# space keeps the homeomorphism group of the second factor.
+ADDITIONAL += tuple(f"product(acyclic-higman-order,{x})" for x in (
+    "nonseparable-rigid-cw-complex", "t2-torsion-non-compact-open-space", "rigid-dowker",
+    "rigid-rational-sequence-space", "incidence-boolean", "hg-sum-84acc75699",
+    "open-rigid-dendrite", "sum(one-point-space,rigid-square-bouquet)", "boolean-incidence-sum",
+))
+# Distinct multiplicities allow any T0 first factor with a torsion homeomorphism
+# group. Use the pointed version where extent has to pass to the product.
+ADDITIONAL += tuple(f"product({x},odd-higman-order)" for x in (
+    "open-extension(hg-sum-471a61c5ee-plus-large-rigid-dyadic-continuum)",
+    "closed-extension(incidence-fan)", "private-extension(rigid-punctured-plane)",
+    "sum(torsion-homeo-non-compact-open-space,rigid-square-bouquet)", "omega-one-top-noetherian",
+    "sum(private-extension(rigid-countable-bouquet),rigid-square-bouquet)",
+    "two-copies-of-large-rigid-dyadic-continuum",
+    "sum(open-extension(hg-sum-471a61c5ee),two-pole-three-point-discrete)",
+    "sum(closed-extension(incidence-abelian-torsion-plus-van-mill-boolean-group),rigid-square-bouquet)",
+    "circle-extension(tagged-rational-fan)", "rigid-ordered-tree",
+    "private-extension(rigid-square)", "upper-ray-private", "punctured-rigid-square-sum",
+    "right-order-reverse-naturals", "sum(antipodal-sign-triples,rigid-square-bouquet)",
+    "rigid-frame-pair", "hg-sum-8c6948ef01", "rigid-slots-two-plus-e-prime",
+    "rigid-rational-sequence-space", "t2-torsion-non-compact-open-space",
+    "closed-extension-of-van-mill-boolean-group", "private-extension(rigid-antipodal)",
+    "sum(marked-block-tree,rigid-square-bouquet)", "private-extension(rigid-fan-earring-extension)",
+    "sum(chain-hedgehog,two-pole-three-point-discrete)",
+    "sum(opposite-ordinal-product,two-pole-three-point-discrete)",
+    "sum(private-extension(rigid-square),two-pole-three-point-discrete)",
+    "opposite-ordinal-product", "rigid-dowker", "torsion-homeo-non-compact-open-space",
+))
+ADDITIONAL += tuple(f"product({x},pointed-higman-order)" for x in (
+    "closed-extension(large-rigid-tree-2-to-2-to-c)",
+    "sum(closed-extension(hg-sum-0753e9e332),two-pole-three-point-discrete)",
+    "large-rigid-tree-2-to-c",
+))
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
          ("sum", "balogh-dowker"), ("sum", "circle-cross-real-projective-plane"),

@@ -4,7 +4,7 @@ The [34-cube](orbit-h34.json) gives $2^{34}=17{,}179{,}869{,}184$
 assignments. There are [twenty choices](growth.md#the-h-space-extension-to-34)
 of the coordinates. Some of their rows can be realised by the same space.
 Counting [disjoint families of profiles](growth.md#counting-separately-by-the-h-space-property)
-instead gives at least **371,523,880,024** profiles using several projections.
+instead gives at least **372,665,012,104** profiles using several projections.
 Do not add this number to the cube count or to a separate count of known spaces
 without controlling the overlap.
 
@@ -45,15 +45,19 @@ coordinate, identifying the same face across parents.
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1 | 1 | 0 | 0 |
 | 2 | 40 | 40 | 0 | 0 |
-| 3 | 768 | 744 | 24 | 0 |
-| 4 | 9,444 | 7,143 | 1,509 | 792 |
+| 3 | 768 | 765 | 3 | 0 |
+| 4 | 9,444 | 7,220 | 1,170 | 1,054 |
 
 The [private leaves and chains](growth.md#private-leaves-and-rigid-extensions)
 and [five-point correction](growth.md#a-five-point-euler-correction) together
 reduced the number of missing triple assignments from 98 to 42. The
-[chain extension](growth.md#the-chain-extension) fills 18 more and leaves 24.
-The 1,509 quadruples ready to work on lack 2,233 assignments. The
-other 792 become eligible as the missing triples are completed.
+[chain extension](growth.md#the-chain-extension) filled 18 more, products with a
+[rigid Higman order](growth.md#products-with-a-rigid-higman-order) supplied all
+nine that required the failure of an H-space structure, and the two
+[finite-subset-order spaces](finite-subset-orders.md) supplied all twelve with
+finitely many orbits, leaving 3. The quadruple counts above were taken before
+combining the chain-extension and finite-subset-order spaces and await a fresh
+combined replay.
 
 A separate test starts with 704 cubes of dimension 33 and joins pairs
 of compatible additions. It excludes 120 of 140 joins. The other 20
@@ -64,26 +68,30 @@ settles the consistency direction of TBE-OP-11337. A ZFC construction
 is still needed here. Neither the consistency result nor the lack of
 a ZFC witness excludes these joins from the global search.
 
-## The 24 missing assignments
+## The 3 missing assignments
 
 Every entry requires `+torsion-homeomorphism-group`. Choose the first
 sign in a row and **one** partner in the same row. The signs refer to
 the identifiers in [the property list](../../content/properties).
-For example, the first entry asks for finitely many homeomorphism
-orbits on a space of size greater than $2^{\mathfrak c}$, with every
-homeomorphism of finite order.
+The twelve entries with `+finitely-many-orbits` are now
+[filled by two spaces](finite-subset-orders.md) and have been removed from the table.
 
 | First sign | Partners, one per assignment | Count |
 | --- | --- | ---: |
-| `+finitely-many-orbits` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countable-pi-character`, `-cozero-complemented`, `-density-at-most-c`, `-finitely-generated-fundamental-group`, `-k2-space`, `-locally-connected`, `-meta-lindelof`, `-radial`, `-weakly-lindelof`, `-countable-extent` | 12 |
-| `-h-space` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countably-metacompact`, `-density-at-most-c`, `-meta-lindelof`, `-weakly-lindelof`, `-countable-extent`, `-quasi-sober`, `-well-filtered` | 9 |
 | `-weakly-lindelof` | `+euler-characteristic-zero`, `+finitely-generated-homology`, `+pseudocompact` | 3 |
 
-Twenty incomplete triples occur in all twenty extensions. Each
-of the other four occurs in ten. They are the two involving countable
-extent and the two involving quasi-sobriety or well-filteredness.
+All three incomplete triples occur in all twenty extensions.
 All entries are gaps in the construction search. None has been used as
 a forbidden assignment.
+
+Two of the quadruples ready to work on still need a space without an H-space
+structure. Both also require a torsion homeomorphism group and vanishing
+Euler characteristic. One requires the homeomorphism fixed point property
+and the other requires infinitely many homeomorphism orbits. The products
+with the 84-point order would supply the first if there were a $T_1$ space $Y$ with
+these other properties. For the second it would suffice that $Y$ is $T_1$
+with vanishing Euler characteristic, a torsion homeomorphism group and
+infinitely many orbits.
 
 ## Replay
 
@@ -98,7 +106,8 @@ even when the list of properties is unchanged.
 
 | Run | Revision | Input fingerprint |
 | --- | --- | --- |
-| Torsion faces | `f6e21ded` | `d4afbfe612d0e91bc6467f399fc0ffdba145fccc90ab05e711d23702f872ad59` |
+| Torsion faces (chain extension) | `f6e21ded` | `d4afbfe612d0e91bc6467f399fc0ffdba145fccc90ab05e711d23702f872ad59` |
+| Torsion faces (rigid Higman products) | `5e9b8aeae` | `195f1f2ec2c5ce83ff6543050529b80e30b65edffbe2fc31e55c3c9a93372906` |
 | Global bound | `e60217fab` | `42f5288c6ea7929dc5ea513ae944f58f4094200e9bd94fd86931f89601790c77` |
 
 ```sh
@@ -140,23 +149,8 @@ PY
 These are informal leads. They have contributed no witnesses or cuts to
 the counts above.
 
-1. **Start with a product for the negative H-space assignments.**
-   Let $F$ be a nonempty finite connected space and $Y$ a nonempty
-   $T_1$ space with torsion homeomorphism group. A continuous map
-   $F\to Y$ is constant since its finite image is connected and
-   discrete. Thus every homeomorphism of $F\times Y$ and its inverse
-   induce mutually inverse continuous maps of $Y$ by restriction to
-   a section followed by projection. If the induced map has order
-   $n$, the $n$th power acts by permutations on individual fibres.
-   Raising it to $|F|!$ fixes every point. This suggests extending the
-   [rigid factor rule](../../content/theorems/product-rigid-alexandrov.md).
-   Try the [84-point Higman space](../../content/spaces/acyclic-higman-order/index.md)
-   for $F$. Its nonabelian fundamental group rules out an H-space
-   structure, which [passes to factors](../../content/theorems/product-h-space.md).
-   Try the [rigid cardinal-labelled tree](../../content/spaces/rigid-cardinal-tree/index.md)
-   for $Y$ first. Check the required failure on each product separately.
-2. **Find a rigid space that is not weakly Lindelöf.** The three remaining
-   assignments outside the first two rows of the table need this together
+1. **Find a rigid space that is not weakly Lindelöf.** The three remaining
+   assignments outside the finitely-many-orbits row of the table need this together
    with pseudocompactness, finitely generated homology or, after
    adding the five-point space, vanishing Euler characteristic. The
    [chain extension](growth.md#the-chain-extension) of a separable space is
@@ -167,20 +161,14 @@ the counts above.
    Collapsing each chain to its least point and then everything to $r$
    suggests contractibility. The least neighbourhoods of the least points
    suggest failure of the weak Lindelöf property.
-3. **For large spaces with finitely many orbits**, try to generalise the
+2. **For large spaces with finitely many orbits**, try to generalise the
    [incidence construction](../../content/families/incidence-spaces/index.md).
    The countable construction uses finite multiplicities to
    distinguish differences up to inversion. There are too few such
-   multiplicities for an uncountable group. One possible replacement
-   uses the product of two copies of the group of finite
-   subsets of a well-ordered set under symmetric difference. Use
-   distinct relations for changing one coordinate in either copy,
-   for simultaneous changes at the same index, and for simultaneous
-   changes at increasing indices. The aim is to recover the index
-   order from incidence and leave only translations. This needs
-   a proof that the relations are recoverable from the topology
-   using finitely many orbits. Also check the individual covering
-   and cardinal properties before using such an example.
+   multiplicities for an uncountable group. An
+   [order on finite subsets of a well-ordered set](finite-subset-orders.md)
+   replaces them and fills the twelve triples. The larger faces containing
+   these triples are the next ones to test.
 
 After each change, replay the smallest affected faces first. If a
 missing sign is impossible, prove the implication and feed it back
@@ -188,5 +176,5 @@ before attempting any larger face containing it. If the search runs out
 of extensions of these parents, resume the unrestricted branch and
 bound from smaller validated faces.
 
-This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
-It was updated for the chain extension by Claude (Anthropic's AI model) under the same direction.
+This note was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.

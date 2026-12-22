@@ -855,6 +855,28 @@ def test_chain_extensions_fill_torsion_triples(real_content):
 
 
 @pytest.mark.integration
+def test_torsion_homeomorphisms_without_an_h_space_structure(real_content):
+    torsion = "torsion-homeomorphism-group"
+    factors = {
+        "nonseparable-rigid-cw-complex": ("cardinality-at-most-2-to-c", "density-at-most-c",
+                                          "weakly-lindelof", "countable-extent"),
+        "t2-torsion-non-compact-open-space": (COMPACT_OPEN,),
+        "rigid-dowker": ("countably-metacompact",),
+        "rigid-rational-sequence-space": ("meta-lindelof",),
+        "incidence-boolean": ("quasi-sober", "well-filtered"),
+    }
+    assert sum(map(len, factors.values())) == 9
+    names = [f"product(acyclic-higman-order,{x})" for x in factors]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {n: r for n, r, _ in additional_suppliers(engine, [*names, "acyclic-higman-order"])}
+    higman = rows["acyclic-higman-order"]
+    assert higman["rigid"] and higman["connected"] and higman["h-space"] is False
+    for name, missing in zip(names, factors.values(), strict=True):
+        assert rows[name][torsion] and rows[name]["h-space"] is False
+        assert all(rows[name][p] is False for p in missing)
+
+
+@pytest.mark.integration
 def test_private_aspherical_homeomorphism_faces(real_content):
     names = ("eventual-signs-private", "antipodal-incidence-private")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
@@ -1101,7 +1123,7 @@ def test_marked_euler_count(real_content):
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
         assert axis == "h-space" and inputs == 1187
-        assert len(neutral) == 283 and len(changed) == 602
+        assert len(neutral) == 284 and len(changed) == 603
         assert "0" * 99 in neutral & changed
         # On a common set of coordinates the two faces agree with a direct
         # count that never projects away the H-space axis.
