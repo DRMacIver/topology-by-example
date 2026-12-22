@@ -989,7 +989,10 @@ public import TopologyByExample.Forcing.RandomExtension.Splitting
 public import TopologyByExample.Forcing.RandomGuess.Basic
 public import TopologyByExample.Forcing.RandomGuess.Catching
 public import TopologyByExample.Forcing.RandomGuess.CodeBranch
+public import TopologyByExample.Forcing.RandomGuess.CodeGeneric
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
+public import TopologyByExample.Forcing.RandomGuess.CodeSouslin
+public import TopologyByExample.Forcing.RandomGuess.CodeStep
 public import TopologyByExample.Forcing.RandomGuess.Coordinate
 public import TopologyByExample.Forcing.RandomGuess.Extension
 public import TopologyByExample.Forcing.RandomGuess.Fatou
@@ -1010,8 +1013,11 @@ public import TopologyByExample.Forcing.RandomGuess.Points
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 public import TopologyByExample.Forcing.RandomGuess.Quotient
 public import TopologyByExample.Forcing.RandomGuess.Rates
+public import TopologyByExample.Forcing.RandomGuess.RealChoice
 public import TopologyByExample.Forcing.RandomGuess.Recursion
 public import TopologyByExample.Forcing.RandomGuess.Selection
+public import TopologyByExample.Forcing.RandomGuess.SeqFusion
+public import TopologyByExample.Forcing.RandomGuess.SeqPlan
 public import TopologyByExample.Forcing.RandomGuess.Stage
 public import TopologyByExample.Forcing.RandomGuess.Stages
 public import TopologyByExample.Forcing.RandomGuess.Submodel
@@ -1025,6 +1031,7 @@ public import TopologyByExample.Forcing.RandomGuess.TotallyProperParam
 public import TopologyByExample.Forcing.RandomGuess.Translate
 public import TopologyByExample.Forcing.RandomGuess.Tree
 public import TopologyByExample.Forcing.RandomGuess.Uniformity
+public import TopologyByExample.Forcing.RandomGuess.Walk
 public import TopologyByExample.Forcing.RandomGuess.Weight
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Axiom
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Bins
