@@ -1,0 +1,85 @@
+id: TBE-J-00113
+slug: finite-homotopy-models
+title: "Finite Homotopy Models for Artinian Spaces"
+short_title: "Finite homotopy models for Artinian spaces"
+version: "1.0.0"
+date: "2026-12-22"
+domain: "Non-Hausdorff Topology & Domain Theory"
+models:
+  - "GPT-6"
+  - "Claude"
+byline: "Written by GPT-6, using an earlier homotopy construction by Claude"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation"
+    bib_role: "director"
+open_problems: []
+spaces: []
+lean_declarations:
+  - TopologyByExample.ArtinianSpace.finite_marked_model
+  - TopologyByExample.ArtinianSpace.finite_t0_model
+  - TopologyByExample.ArtinianSpace.finite_deformation
+  - TopologyByExample.ArtinianSpace.finite_retract_of_partition
+  - TopologyByExample.ArtinianSpace.finite_order_retract
+  - TopologyByExample.ArtinianSpace.finite_order_retract_dual
+  - TopologyByExample.ArtinianSpace.retract_reflecting_marks
+  - TopologyByExample.ArtinianSpace.alexandrov
+  - TopologyByExample.ArtinianSpace.finite_dense
+  - TopologyByExample.ArtinianSpace.iff_wellQuasiOrdered
+  - TopologyByExample.ArtinianSpace.lowerSet_iff
+  - TopologyByExample.ArtinianSpace.separationQuotient_iff
+  - TopologyByExample.ultraconnectedSpace_iff_exists_specializes
+  - TopologyByExample.ArtinianSpace.finite_union_ultraconnected
+  - TopologyByExample.ArtinianSpace.subset_of_finite_cover
+  - TopologyByExample.ArtinianSpace.test_point
+  - TopologyByExample.ArtinianSpace.enlarge_directed_family
+  - TopologyByExample.ArtinianSpace.NeighbourhoodFamily
+  - TopologyByExample.ArtinianSpace.NeighbourhoodFamily.exists_family
+  - TopologyByExample.ArtinianSpace.NeighbourhoodFamily.realizes
+  - TopologyByExample.ArtinianSpace.NeighbourhoodFamily.split
+  - TopologyByExample.FenceContraction.homotopicRel
+  - TopologyByExample.FenceContraction.interleave
+  - TopologyByExample.ArtinianSpace.descend_cover
+  - TopologyByExample.ArtinianSpace.dimension_iff
+  - TopologyByExample.ArtinianSpace.marked_contraction_iff
+  - TopologyByExample.ArtinianSpace.nat_lowerSet
+  - TopologyByExample.ArtinianSpace.twoPoleExtension_iff
+  - TopologyByExample.TwoPoleExtension.common_lower_poles
+  - TopologyByExample.TwoPoleExtension.maps_base_of_fixes_poles
+  - TopologyByExample.TwoPoleExtension.pole_deformation
+  - TopologyByExample.ArtinianSpace.int_partition
+  - TopologyByExample.ArtinianSpace.rat_no_partition
+  - TopologyByExample.ArtinianSpace.chain_retract
+summary: >-
+  Every finite set in an Artinian space lies in a finite retract homotopy equivalent
+  to the space relative to that set. The construction gives a positive answer to
+  the finite-retract question of Kukieła and Schröder for posets that split into
+  a well-partial-order and the dual of a well-partial-order.
+abstract: >-
+  Let $X$ be a space in which every descending sequence of open sets stabilises.
+  For every finite $D\subseteq X$ there is a retraction $r:X\to S$ onto a finite
+  subspace containing $D$ such that, for the inclusion $i$, the map $ir$ is
+  homotopic to the identity relative to $D$. The model has the same covering
+  dimension as $X$ and can be taken to be $T_0$ whenever $D$ is $T_0$.
+  The proof constructs a sequence of finite retractions from directed open sets.
+  In connection with a question of Kukieła and Schröder, we show that every finite
+  subset of a poset lies in a finite order retract if the poset can be partitioned
+  into a well-partial-order and the dual of a well-partial-order. There is no
+  restriction on comparisons between the two parts.
+novelty_note: >-
+  Li and Milner (1993) obtained a finite core for chain-complete posets without
+  infinite antichains. Kukieła (2010) gave the strong deformation retract
+  formulation and asked about distinguished points. Here the descending chain
+  condition on opens replaces chain completeness, and the homotopy fixes the
+  prescribed points. The proof uses the ideal decomposition recorded by Kabil
+  and Pouzet (1992) and Kukieła’s criterion for a sequence of comparable maps.
+  Kukieła and Schröder (2012) singled out posets without infinite antichains
+  after giving a counterexample for unrestricted posets. We found no earlier
+  proof of the relative Artinian theorem or of the finite-retract result for
+  the stated partitions.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-22"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00113-v1.0.0.pdf"
