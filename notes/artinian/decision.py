@@ -1,9 +1,11 @@
 """Classify Artinian profiles by their cardinal requirements and recorded axiom contexts."""
 
 from collections import Counter
+from itertools import product
 
 from pysat.solvers import Solver
 
+from topology_by_example import _query
 from topology_by_example.content import axiom_closure, consistency_covered, parse_literal
 from topology_by_example.rows import open_engine
 
@@ -49,6 +51,50 @@ def check_exclusions(c, th, profiles):
                 assert not solver.solve(assumptions=[-v for v in clause]), clause
 
 
+def distinguishing(profiles):
+    """Each pair costs one test and each triple two, on disjoint sets of changes."""
+    used = 0
+    selected = []
+    for coords, keys in profiles.blocks():
+        assert len(keys) in (2, 3) and len(coords) == len(keys) - 1
+        changes = 0
+        for k in keys:
+            assert "guard" in profiles.explain(k)
+            changes |= k ^ keys[0]
+        assert not changes & used
+        used |= changes
+        mask = sum(1 << (v - 1) for v in coords)
+        assert len({k & mask for k in keys}) == len(keys)
+        selected.extend(profiles.props[v - 1] for v in coords)
+    assert len(set(selected)) == len(selected) == 49
+    return sorted(selected)
+
+
+def check_coverage(decisions):
+    """Enumerate all 312-bit keys directly, independently of the construction search."""
+    profiles = Profiles()
+    width = len(profiles.props)
+    projector = _query.Projector(width, list(profiles.final))
+    # Split into 64 disjoint batches to limit peak memory. The reversed order
+    # puts the first property at the least significant end of each string.
+    split = profiles.parse("connected has-cut-point dim-at-most-one t0 has-closed-point has-isolated-point")
+    coords = list(range(width, 0, -1))
+    total = 0
+    for signs in product((1, -1), repeat=len(split)):
+        units = [s * v for s, v in zip(signs, split, strict=True)]
+        rows = projector.project_signed(coords, units, len(decisions), 1 << 58)
+        assert isinstance(rows, list), rows
+        assert len(rows) == len(set(rows))
+        mask = sum(1 << (v - 1) for v in split)
+        required = sum(1 << (v - 1) for v in units if v > 0)
+        for row in rows:
+            k = int(row, 2)
+            assert k & mask == required and k in decisions, row
+        total += len(rows)
+    assert total == len(decisions)
+    print(f"Matched {total:,} distinct keys by independent enumeration")
+
+
 def check_partition(c, th):
     """Count the independent regions and verify opposing exclusions, without using recipes."""
     profiles = Profiles()
@@ -63,6 +109,7 @@ def check_partition(c, th):
     assert t.lean == "TopologyByExample.LowerOrdinal.power_interval_models"
     engine = open_engine()
     n = engine.count_projected(th.all_props, ambient=["artinian"])["count"]
+    assert engine.count_projected(distinguishing(profiles), ambient=["artinian"])["count"] == n
     assert n == th.count_zfc(ambient=["artinian"])[0]
     totals = Counter()
     base = (*th.zfc_clauses, *th.ambient_units(["artinian"]))

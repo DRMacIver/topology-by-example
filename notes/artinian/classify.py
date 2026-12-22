@@ -1,6 +1,7 @@
 """Look up one Artinian profile or count completions of signed properties.
 
-Uses only the Python standard library, baseline.cnf and exclusions.tsv.
+Uses the Python standard library, baseline.cnf and exclusions.tsv.
+The optional short display uses coordinates.tsv.
 The full replay separately verifies their provenance and exhaustiveness.
 """
 
@@ -11,10 +12,12 @@ import csv
 import json
 import mmap
 import re
+from bisect import bisect_right
 from collections import Counter
 from functools import cache
 from hashlib import sha256
 from pathlib import Path
+from zipfile import ZipFile, is_zipfile
 
 HERE = Path(__file__).resolve().parent
 BASE_HASH = "78ba45d02edf24c629d1fd980866f4ea69bfd45d9af72bd8379e9459e4d8d4fe"
@@ -98,25 +101,45 @@ def solve(n, clauses):
     return result
 
 
+def read(name):
+    """The lookup also runs directly from an archive made by replay.py."""
+    if HERE.is_file():
+        with ZipFile(HERE) as archive:
+            return archive.read(name)
+    return (HERE / name).read_bytes()
+
+
 def lookup(path, key, guard):
-    """Binary search the sorted, variable-length lines of a replay export."""
+    """Search the sorted export or decompress just the block containing the key."""
+    if is_zipfile(path):
+        with ZipFile(path) as archive:
+            blocks = sorted(x for x in archive.namelist() if x.startswith("witnesses/"))
+            index = bisect_right(blocks, "witnesses/" + key) - 1
+            if index < 0:
+                raise ValueError(f"{key} is missing from {path}")
+            return search(archive.read(blocks[index]), path, key, guard)
     with path.open("rb") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as data:
-        lo, hi = 0, len(data)
-        while lo < hi:
-            mid = (lo + hi) // 2
-            start = max(lo, data.rfind(b"\n", lo, mid) + 1)
-            end = data.find(b"\n", start, hi)
-            if end == -1:
-                end = hi
-            bits, actual, recipe = data[start:end].decode().split(maxsplit=2)
-            if bits < key:
-                lo = end + 1
-            elif bits > key:
-                hi = start
-            elif actual != guard:
-                raise ValueError(f"{key} has unexpected hypothesis {actual} in {path}")
-            else:
-                return recipe
+        return search(data, path, key, guard)
+
+
+def search(data, path, key, guard):
+    """Binary search variable-length lines, keeping both bounds at line breaks."""
+    lo, hi = 0, len(data)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        start = max(lo, data.rfind(b"\n", lo, mid) + 1)
+        end = data.find(b"\n", start, hi)
+        if end == -1:
+            end = hi
+        bits, actual, recipe = data[start:end].decode().split(maxsplit=2)
+        if bits < key:
+            lo = end + 1
+        elif bits > key:
+            hi = start
+        elif actual != guard:
+            raise ValueError(f"{key} has unexpected hypothesis {actual} in {path}")
+        else:
+            return recipe
     raise ValueError(f"{key} is missing from {path}")
 
 
@@ -128,7 +151,7 @@ class Profiles:
     """The frozen 312-coordinate problem and the named additional exclusions."""
 
     def __init__(self):
-        data = (HERE / "baseline.cnf").read_bytes()
+        data = read("baseline.cnf")
         if sha256(data).hexdigest() != BASE_HASH:
             raise ValueError("Unexpected starting formula")
         self.props = tuple(sorted({p.removeprefix("~") for p in data.decode().split()}))
@@ -136,11 +159,11 @@ class Profiles:
             raise ValueError("Unexpected property alphabet")
         self.var = {p: i for i, p in enumerate(self.props, 1)}
         self.initial = tuple(self.parse(line) for line in data.decode().splitlines())
-        with (HERE / "exclusions.tsv").open(encoding="utf-8") as f:
-            self.rules = tuple(
-                (row["theorem"], self.parse(row["clause"]))
-                for row in csv.DictReader(f, delimiter="\t")
-            )
+        table = read("exclusions.tsv").decode().splitlines()
+        self.rules = tuple(
+            (row["theorem"], self.parse(row["clause"]))
+            for row in csv.DictReader(table, delimiter="\t")
+        )
         self.final = self.initial + tuple(clause for _, clause in self.rules)
         self.regions = tuple((guard, self.parse(code)) for guard, code in REGIONS)
         self.special = tuple(self.var[p] for p in COFINALITY)
@@ -157,6 +180,12 @@ class Profiles:
     def signed(self, lit):
         return ("" if lit > 0 else "~") + self.props[abs(lit) - 1]
 
+    def blocks(self):
+        """Disjoint sets of varying coordinates witnessed by pairs and triples."""
+        table = read("coordinates.tsv").decode().splitlines()
+        for row in csv.DictReader(table, delimiter="\t"):
+            yield self.parse(row["coordinates"]), tuple(int(k, 16) for k in row["profiles"].split())
+
     def guard(self, k):
         for guard, group in self.regions:
             if all(holds(k, v) for v in group):
@@ -165,7 +194,7 @@ class Profiles:
                 return guard
         raise ValueError(f"No cardinal case matches {k:078x}")
 
-    def explain(self, k, *, witnesses=None, show=False):
+    def explain(self, k, *, witnesses=None, show=False, brief=False):
         if not 0 <= k < (1 << N):
             raise ValueError("Key out of range")
         out = {"key": f"{k:078x}"}
@@ -179,6 +208,9 @@ class Profiles:
             if not any(holds(k, v) for v in clause):
                 return dict(out, status="zfc_refuted", theorem=name,
                             failed_clause=list(map(self.signed, clause)))
+        if brief:
+            labels = sorted(v for group, _ in self.blocks() for v in group)
+            out["distinguishing_signs"] = [self.signed(v if holds(k, v) else -v) for v in labels]
         guard = self.guard(k)
         out.update(status=status(guard), guard=guard, requirement=REQUIREMENTS[guard])
         if witnesses:
@@ -193,7 +225,7 @@ class Profiles:
                 units += (tuple(-v for v in self.special),)
             yield guard, units
 
-    def summary(self, signs, *, witnesses=None, show=False):
+    def summary(self, signs, *, witnesses=None, show=False, brief=False):
         units = tuple((self.literal(s),) for s in signs)
         initial, _ = solve(N, self.initial + units)
         counts = Counter()
@@ -206,7 +238,7 @@ class Profiles:
             counts[guard] += n
             by_status[status(guard)] += n
             if guard not in examples:
-                example = self.explain(k, witnesses=witnesses, show=show)
+                example = self.explain(k, witnesses=witnesses, show=show, brief=brief)
                 if example.get("guard") != guard:
                     raise ValueError("Example and cardinal partition disagree")
                 examples[guard] = example
@@ -226,17 +258,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("properties", nargs="*", help="required property ids, with ~ for false")
     parser.add_argument("--key", help="one 78-digit hexadecimal profile key from the replay")
-    parser.add_argument("--witnesses", type=Path, help="retrieve constructions from a replay export")
+    parser.add_argument("--witnesses", type=Path, default=HERE if HERE.is_file() else None,
+                        help="retrieve constructions from a replay export or archive")
     parser.add_argument("--show", action="store_true", help="list all 312 signs for each example")
+    parser.add_argument("--brief", action="store_true", help="list 49 signs distinguishing survivors")
     args = parser.parse_args()
     profiles = Profiles()
     try:
         if args.key is None:
-            result = profiles.summary(args.properties, witnesses=args.witnesses, show=args.show)
+            result = profiles.summary(args.properties, witnesses=args.witnesses,
+                                      show=args.show, brief=args.brief)
         else:
             if args.properties or not re.fullmatch("[0-9a-fA-F]{78}", args.key):
                 parser.error("use --key with one 78-digit hexadecimal value and no other properties")
-            result = profiles.explain(int(args.key, 16), witnesses=args.witnesses, show=args.show)
+            result = profiles.explain(int(args.key, 16), witnesses=args.witnesses,
+                                      show=args.show, brief=args.brief)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))

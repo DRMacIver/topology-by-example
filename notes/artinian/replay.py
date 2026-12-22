@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import batched
 from pathlib import Path
+from zipfile import ZIP_BZIP2, ZipFile
 
 from pysat.solvers import Solver
 
@@ -324,11 +325,27 @@ def verify_decisions(th, decisions):
             assert valid == all_set, (clause, keys[(valid ^ all_set).bit_length() // 8])
 
 
+def lines(decisions):
+    for k in sorted(decisions):
+        g, w = decisions[k]
+        yield f"{k:078x} {g} {w}\n"
+
+
 def export(path, decisions):
-    with path.open("w") as out:
-        for k in sorted(decisions):
-            g, w = decisions[k]
-            print(f"{k:078x} {g} {w}", file=out)
+    with path.open("w", encoding="utf-8") as out:
+        out.writelines(lines(decisions))
+
+
+def bundle(path, decisions):
+    """Make a standalone Python zip application with individually searchable blocks."""
+    with ZipFile(path, "w") as out:
+        out.write(HERE / "classify.py", "__main__.py")
+        for name in ("baseline.cnf", "exclusions.tsv", "coordinates.tsv", "README.md"):
+            out.write(HERE / name, name)
+        for name in ("LICENSE", "LICENSES/CC-BY-4.0.txt", "LICENSING.md"):
+            out.write(HERE.parents[1] / name, name)
+        for block in batched(lines(decisions), 4096):
+            out.writestr("witnesses/" + block[0][:78], "".join(block), compress_type=ZIP_BZIP2)
 
 
 def main():
@@ -339,6 +356,7 @@ def main():
     parser.add_argument("--at-start", action="store_true", help=f"check both inclusions at {START}")
     parser.add_argument("--proofs", action="store_true", help="recheck the finite refinements in Lean")
     parser.add_argument("--export", type=Path, help="write all complete witnesses by hexadecimal key")
+    parser.add_argument("--bundle", type=Path, help="write a portable lookup with all witnesses")
     parser.add_argument("--t0", type=Path, help="also write the T₀ inputs before marking fibres")
     parser.add_argument("--chains", type=Path, help="write detailed ordinal witnesses as JSONL")
     args = parser.parse_args()
@@ -488,12 +506,15 @@ def main():
     print(f"{totals.total() - totals['zfc']:,} exact conditional decisions", dict(totals))
     print(f"{remaining - len(decisions):,} further candidates")
     assert len(decisions) == remaining and totals == expected and totals["zfc"] == robust
+    decision.check_coverage(decisions)
     statuses = Counter()
     for guard, n in totals.items():
         statuses[decision.status(guard)] += n
     print(f"Complete classification of {prior:,} profiles", dict(statuses, zfc_refuted=prior - remaining))
     if args.export:
         export(args.export, decisions)
+    if args.bundle:
+        bundle(args.bundle, decisions)
 
 
 if __name__ == "__main__":

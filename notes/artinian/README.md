@@ -62,8 +62,8 @@ or `independent`.
 
 ## Looking up a profile
 
-[The lookup](classify.py) needs only the Python standard library and
-the two small files `baseline.cnf` and `exclusions.tsv`. With no
+[The lookup](classify.py) needs Python 3.10 or later, its standard
+library and the two small files `baseline.cnf` and `exclusions.tsv`. With no
 arguments it counts all the profiles above. Supply property identifiers
 to restrict the count, prefixing a negative sign with `~`. The response
 includes an example key for each condition that occurs. For instance
@@ -89,7 +89,37 @@ assignment for every deletion.
 
 Use `--show` for the 312 signs of each example. Add
 `--witnesses work/artinian-witnesses.txt` after generating the sorted
-export below to retrieve the construction by binary search.
+export below to retrieve the construction by binary search. The
+optional archive combines the lookup with all the constructions.
+Run it directly with the same arguments, for example
+`python3 work/artinian.pyz finite '~t0'`. The archive stores blocks
+of up to 4,096 witnesses indexed by their first key. A single lookup
+decompresses just one block.
+
+### A shortest list of distinguishing properties
+
+For a surviving assignment, `--brief` gives **49 signs** which suffice
+to recover all 312. Pass these signed identifiers to the lookup as
+property arguments to get the unique completion. The signs distinguish
+the 3,909,554 survivors across all cardinal hypotheses. To test an
+arbitrary proposed assignment for contradictions one must still check
+all its signs.
+
+The [first column](coordinates.tsv) lists the 49 properties. Projecting
+the surviving assignments onto them gives 3,909,554 distinct patterns.
+The tests also impose the formula twice with these coordinates shared.
+No remaining coordinate can differ between the two copies.
+
+For the lower bound, the second column gives 45 pairs and two triples
+of complete surviving assignments. In each group mark every coordinate
+on which its members disagree. These marked sets are pairwise disjoint.
+Any distinguishing list must include at least one marked coordinate
+per pair and at least two per triple, since a single binary test cannot
+distinguish three alternatives. Thus at least $45+2\cdot2=49$ properties
+are necessary. One triple varies the comparisons with $2^c$, the
+other those with $c$. Some profiles serve in several comparisons.
+The 96 entries use 67 distinct profiles, of which 60 are realised
+in ZFC.
 
 ## Reproduction
 
@@ -98,10 +128,11 @@ From a built checkout run
 ```sh
 mkdir -p work
 uv run python notes/artinian/replay.py --proofs --export work/artinian-witnesses.txt \
-    --chains work/artinian-chains.jsonl
+    --chains work/artinian-chains.jsonl --bundle work/artinian.pyz
 ```
 
-The optional argument `--table PATH` compares every finite word with
+Each output option can be omitted. The optional argument
+`--table PATH` compares every finite word with
 the Lean export described below. The option `--t0 PATH` also writes
 the T₀ inputs used for the fibre constructions.
 The export of witnesses has one line
@@ -188,6 +219,8 @@ The size-one test means subsingleton and nonempty.
 For each of the 2,260 distinct realised words, all its Boolean
 completions on the 312 properties are collected. The projection has
 exactly 2,260 distinct words and was compared with the exported list.
+The replay also checks the SHA-256 digest of the sorted words packed
+as four little-endian bytes each.
 Only signs common to every completion may be used on an arbitrary
 representative of a given word. Even an incomplete profile therefore
 gives a legitimate input to a construction.
@@ -1151,6 +1184,9 @@ In a composition we require the output's necessary cardinal condition
 to imply the hypotheses of the inputs, possibly after splitting on CH.
 The replay checks the condition against each final profile and tests
 every unconditional clause on the exported assignments in batches.
+Finally, the Rust SAT projector enumerates the 312-bit assignments
+directly in 64 disjoint batches. Each key must occur exactly once and
+have a construction. Equality of the totals then excludes extra keys.
 
 An assignment excluded in some axiom context alone has no such
 classification. The intersection of all sets of candidates surviving

@@ -3,6 +3,7 @@
 from importlib.util import module_from_spec, spec_from_file_location
 from itertools import product
 from random import Random
+from zipfile import ZIP_BZIP2, ZipFile
 
 import pytest
 from pysat.solvers import Solver
@@ -72,10 +73,16 @@ def test_partition_and_sorted_witness_lookup(tmp_path):
     }
     file = tmp_path / "witnesses"
     keys = {g: r["example"]["key"] for g, r in groups.items()}
-    file.write_text("\n".join(sorted(f"{k} {g} example for {g}" for g, k in keys.items())))
+    lines = sorted(f"{k} {g} example for {g}" for g, k in keys.items())
+    file.write_text("\n".join(lines))
+    archive = tmp_path / "witnesses.pyz"
+    with ZipFile(archive, "w", compression=ZIP_BZIP2) as out:
+        for block in (lines[:3], lines[3:7], lines[7:]):
+            out.writestr("witnesses/" + block[0][:78], "\n".join(block) + "\n")
     for g, k in keys.items():
         row = p.explain(int(k, 16), witnesses=file)
         assert row["witness"] == f"example for {g}"
+        assert row == p.explain(int(k, 16), witnesses=archive)
         assert row["status"] == (
             "zfc_witness" if g == "zfc" else
             "cond_refuted_only" if g == "~no-measurable-cardinals" else "independent"
@@ -105,3 +112,44 @@ def test_signed_filters_and_outside_search():
     ])
     assert toronto["surviving"] == 2
     assert set(toronto["by_condition"]) == {"continuum-at-least-aleph-omega", "singular_gap_c_power"}
+
+
+def test_minimum_distinguishing_set():
+    p = artinian.Profiles()
+    chosen, used = set(), 0
+    examples = set()
+    for columns, keys in p.blocks():
+        assert len(keys) in (2, 3) and len(set(keys)) == len(keys) == len(columns) + 1
+        chosen.update(columns)
+        examples.update(keys)
+        changes = 0
+        for k in keys:
+            assert "guard" in p.explain(k)
+            changes |= k ^ keys[0]
+        assert changes & used == 0
+        used |= changes
+    assert len(chosen) == 49
+    assert len(examples) == 67
+    assert sum(p.guard(k) == "zfc" for k in examples) == 60
+
+    # Two copies of the theory agree on these coordinates. If any other
+    # coordinate differed, swap the two copies to make it true on the left.
+    n = len(p.props)
+
+    def other(v):
+        if abs(v) in chosen:
+            return v
+        return v + n if v > 0 else v - n
+
+    both = p.final + tuple(tuple(map(other, cl)) for cl in p.final)
+    with Solver(name="g4", bootstrap_with=both) as solver:
+        assert solver.solve()
+        for v in set(p.var.values()) - chosen:
+            assert not solver.solve(assumptions=[v, -other(v)]), p.props[v - 1]
+    key = next(p.blocks())[1][0]
+    signs = p.explain(key, brief=True)["distinguishing_signs"]
+    assert {abs(p.literal(v)) for v in signs} == chosen
+    report = p.summary(signs)
+    assert report["surviving"] == 1
+    only, = report["by_condition"].values()
+    assert int(only["example"]["key"], 16) == key
