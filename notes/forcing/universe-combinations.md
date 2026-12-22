@@ -6,9 +6,9 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 54 of the 101 occur, and Lean proves this for 53 of them.** The other one is CH with
+**At least 55 of the 101 occur, and Lean proves this for 54 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
-Four more published models are placed only up to a short list of possibilities, and they add at least four
+Three more published models are placed only up to a short list of possibilities, and they add at least three
 further combinations. So **at least 58 occur, and 54 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
@@ -61,16 +61,16 @@ An entry names a model. A dash marks an assignment not settled here.
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
-| 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | f | f | f | f |
+| 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | wide trees | – | – | – |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | partition posets | – | b | – |
 | 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | b | – |
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
 restricted axiom described below, FS is the Fischer–Steprāns model, and
-*tree* and *short* refer to the constructions below. The letters b, d, e and f each mark a
+*tree* and *short* refer to the constructions below. The letters b, d and e each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 54.
+counted among the 55.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -80,11 +80,6 @@ counted among the 54.
   $\operatorname{cov}(\mathcal M)$ are at most $\mathfrak r\le\mathfrak u$, both are $\aleph_1$. Also
   $\mathfrak d$ and $\operatorname{non}(\mathcal M)$ are at least $\mathfrak s$. For d the ground has
   $2^{\aleph_1}=\aleph_3$, and for e it satisfies GCH.
-* **f** is a countable-support iteration of length $\omega_2$ over GCH, alternating random forcing with
-  Miller's posets for destroying partitions. All steps are proper and $\omega^\omega$-bounding, so
-  $\mathfrak d=\aleph_1$. The random reals make
-  $\operatorname{non}(\mathcal M)\ge\operatorname{cov}(\mathcal N)=\aleph_2$. A partition into
-  $\aleph_1$ closed sets appears at an intermediate stage, and bookkeeping destroys it later.
 
 ## Changing one thing at a time
 
@@ -474,6 +469,12 @@ a piece form a point-countable family, since $S$ is ccc. Remove from $2^\omega$ 
 them. In what is left, each of them is nowhere dense. So some old point is in none of them, which is a contradiction. This gives **cell 12, plain T**, and it is
 [proved in Lean](../../lean/TopologyByExample/Forcing/PartitionForcing/Model.lean).
 
+For cell 11 we alternate these posets with *wide trees*: trees of finite sequences $s$ with $s(n)\le n$ in which the number of successors of a
+node tends to infinity with its level. The generic sequence is eventually different from each old sequence with the same bound, so the old reals
+become meagre. The poset is proper, $\omega^\omega$-bounding and keeps Souslin trees, so $\mathfrak d=\aleph_1<\operatorname{non}(\mathcal M)$ at the end.
+The last step is the same as before. This gives **cell 11, plain T**, and it is
+[proved in Lean](../../lean/TopologyByExample/Forcing/PartitionForcing/Different/Model.lean).
+
 ### Splitting reals and $Q$-sets with $\mathfrak b=\aleph_1$
 
 For cell 3 with a $Q$-set we iterate, with finite supports, the $Q$-set posets for sets $Y\subseteq X$, countable posets, and
@@ -544,15 +545,15 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 47 assignments not identified, 29 have Souslin's hypothesis and 18 a Souslin tree. By row, 14 are power,
-11 plain and 22 $Q$. Cell 2 is the only one with no model at all.
+Of the 46 assignments not identified, 29 have Souslin's hypothesis and 17 a Souslin tree. By row, 14 are power,
+10 plain and 22 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 
 1. **Settle the partial results.** For d and e the likely answer is that a ground Souslin tree survives. One would adapt the
    Laver argument of the [earlier note](topological-extremes.md) to Miller forcing guided by a filter, ranking its
    splitting nodes by positive sets of successors. That would fill the power T place in cell 4. Over diamond the pair of trees above would
-   then survive too, and forcing with one of them would fill plain T. Similar arguments may decide the tree in f. It also remains to decide whether the Judah–Shelah model has the
+   then survive too, and forcing with one of them would fill plain T. It also remains to decide whether the Judah–Shelah model has the
    partition.
 2. **Destroy Souslin trees inside the iterations.** A Souslin tree which appears at an intermediate stage can be
    destroyed by forcing with it. This is ccc and adds no reals, so it does not disturb the preservation theorems at that
