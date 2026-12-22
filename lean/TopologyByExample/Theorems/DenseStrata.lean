@@ -78,7 +78,7 @@ theorem mem_nhds_iff {x : D.Space} {s : Set D.Space} : s ∈ 𝓝 x ↔ ∃ U : 
 theorem continuous_forget : Continuous D.forget :=
   continuous_def.2 fun U hU ↦ D.isOpen_iff.2 fun _ hx ↦ ⟨U, hU, hx, fun _ hy _ ↦ hy⟩
 
-/-- An open set of `X` meets every fibre near each of its points. -/
+/-- Near each of its points `y`, an open set of `X` meets every fibre above the stratum of `y`. -/
 theorem mem_closure_fibre {U : Set X} {y : D.Space} (hU : IsOpen U) (hy : D.forget y ∈ U)
     {p : P} (hp : D.rank (D.forget y) ≤ p) :
     y ∈ closure {z : D.Space | D.forget z ∈ U ∧ D.rank (D.forget z) = p} := by
@@ -87,7 +87,7 @@ theorem mem_closure_fibre {U : Set X} {y : D.Space} (hU : IsOpen U) (hy : D.forg
   obtain ⟨z, hz, hzp⟩ := (D.dense_fibre p).inter_open_nonempty _ (hV.inter hU) ⟨_, hyV, hy⟩
   exact ⟨D.forget.symm z, hVs _ hz.1 (hp.trans_eq hzp.symm), hz.2, hzp⟩
 
-private theorem mem_of_mem_closure_of_tendsto {A B : Type*} [TopologicalSpace A]
+theorem mem_of_mem_closure_of_tendsto {A B : Type*} [TopologicalSpace A]
     [TopologicalSpace B] {g : A → B} {S : Set A} {M : Set B} {a : A} {b : B}
     (ha : a ∈ closure S) (hg : Tendsto g (𝓝 a) (𝓝 b)) (hM : IsClosed M)
     (hS : ∀ z ∈ S, g z ∈ M) : b ∈ M := by

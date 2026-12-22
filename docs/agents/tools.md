@@ -661,7 +661,7 @@ project files, the Rust sources and built extension, `tests/` data, templates an
 files of `src/` and `tools/`); a module seen (by an audit hook) to read other code is keyed on all
 the code, one that reads `content/`, `data/`, `lean/`, `notes/`, `monographs/`, `journal/` or
 `staging/` (or has `integration` tests) is keyed on the data as well, one that starts another
-program is keyed on everything, and one that reads other untracked files under `work/` or
+program or forks (the hook does not see what a child reads) is keyed on everything, and one that reads other untracked files under `work/` or
 `references/` is never cached. Results live in `work/test-cache/` for at most a week, the last
 four passing input states of each test, so undoing an edit does not run its tests again. `--no-test-cache` or `TBX_TEST_CACHE=0` runs everything;
 continuous integration (`CI` set) always does. So after an edit, `uv run pytest` runs what the

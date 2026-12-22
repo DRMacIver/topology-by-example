@@ -14,7 +14,7 @@ SIZES = tuple(k for k in chains.CELLS if k.finite is None)
 BY_SIG = {tuple(k.facts().values()): i for i, k in enumerate(SIZES)}
 
 
-def bases(c, th, decisions, case, *, extra_properties=()):
+def bases(c, th, decisions, case, *, extra_properties=(), evidence=None):
     """Choose kappa=countable, or any available target at least as large as X.
 
     For equal comparison patterns take kappa=|X|. Otherwise compatible
@@ -29,14 +29,19 @@ def bases(c, th, decisions, case, *, extra_properties=()):
     extra = ("locally-countable", "countable", "cardinality-at-most-c",
              "collectionwise-hausdorff", "pseudonormal", *extra_properties)
     mask |= sum(1 << (th.var[p] - 1) for p in set(extra))
-    t0 = 1 << (th.var["t0"] - 1)
-    seen = set()
+    required = sum(1 << (th.var[p] - 1) for p in ("t0", "artinian"))
+    forbidden = sum(1 << (th.var[p] - 1) for p in ("finite", "has-cut-point"))
+    states = mask | sum(1 << (th.var[p] - 1) for p in chains.SIZE)
+    seen, tried = set(), set()
     for key, (hyp, w) in sorted(decisions.items()):
-        if not key & t0 or (case is not None and hyp != case):
+        if key & required != required or key & forbidden or (case is not None and hyp != case):
             continue
+        proof = evidence(w) if evidence is not None else None
+        state = key & states, hyp, proof
+        if state in tried:
+            continue
+        tried.add(state)
         r = decode_profile(key, th.all_props)
-        if not r["artinian"] or r["finite"] or r["has-cut-point"]:
-            continue
         lo = BY_SIG[tuple(r[p] for p in chains.SIZE)]
         for j in ([0] if lo else []) + list(range(lo, len(SIZES))):
             kappa = SIZES[j]
@@ -46,7 +51,7 @@ def bases(c, th, decisions, case, *, extra_properties=()):
                     continue
             elif total.c_cmp <= 0:
                 continue
-            sig = key & mask, total.name, kappa.name
+            sig = key & mask, total.name, kappa.name, proof
             if sig not in seen:
                 seen.add(sig)
                 yield key, r, w, total, kappa

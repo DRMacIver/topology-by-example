@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 import pytest
 import yaml
+from forked import exit_child
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.sparse_studies import selected_inventory, word
 from topology_by_example.study_replay import no_collection, replay
@@ -19,21 +20,100 @@ def sparse_content(real_content):
     return real_content
 
 
+def _check_sparse_study_replay(sparse_content, theory, study, candidates: frozenset[int] | None = None) -> None:
+    table = study.sparse.manifest
+    assert not study.lean and table["external_sat"]
+    report = replay(sparse_content, study, theory=theory, candidates=candidates)
+    assert report.candidates == set(study.sparse.candidates)
+    assert report.unconditional == set(study.sparse.witnesses)
+    assert report.conditional.isdisjoint(report.unconditional)
+    assert len(report.missing | report.conditional) == table["unresolved_candidate_count"]
+    inventory = selected_inventory(table)
+    assert [word(row["pattern"]) for row in inventory["rows"]] == sorted(report.unconditional)
+
+
 def test_selected_witnesses_match_exact_candidate_projection(sparse_content, real_candidate_theory):
+    import os
+
     theory = real_candidate_theory  # the same for every study: made once
-    with no_collection():  # (the replays keep millions of objects: see its docstring)
-        for study in sparse_content.slices.values():
-            if not study.sparse:
+    sparse_studies = [st for st in sparse_content.slices.values() if st.sparse]
+    n_workers = min(4, len(sparse_studies), os.process_cpu_count() or 1)
+    if (
+        n_workers >= 2
+        and len(sparse_studies) >= 4
+        and hasattr(os, "fork")
+        and not os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        import json as _json
+        import traceback as _tb
+        from topology_by_example.content import _theory_table, prefetch_space_rows
+        from topology_by_example.reconstruction import catalogue_targets
+        from topology_by_example.sparse_studies import candidate_projector, enumerate_candidates_batch
+
+        # Warm shared caches and batch-enumerate all SAT projections in Rust threads once before
+        # fork so children inherit them copy-on-write instead of duplicating them per worker.
+        prefetch_space_rows(sparse_content, sparse_content.spaces)
+        _theory_table(sparse_content, True)
+        catalogue_targets(sparse_content)
+        cand_proj = candidate_projector(theory)
+        cand_words = {
+            sid: frozenset(map(word, pats))
+            for sid, pats in enumerate_candidates_batch(
+                sparse_content, sparse_studies, theory=theory, projector=cand_proj
+            ).items()
+        }
+
+        # LPT-balance studies heaviest-first.
+        def _weight(st) -> int:
+            return len(st.sparse.candidates) * 4 + len(st.sparse.witnesses) * 2
+
+        bins: list[list] = [[] for _ in range(n_workers)]
+        loads = [0] * n_workers
+        for st in sorted(sparse_studies, key=_weight, reverse=True):
+            j = min(range(n_workers), key=loads.__getitem__)
+            bins[j].append(st)
+            loads[j] += _weight(st)
+
+        children = []
+        for bucket in bins:
+            if not bucket:
                 continue
-            table = study.sparse.manifest
-            assert not study.lean and table["external_sat"]
-            report = replay(sparse_content, study, theory=theory)
-            assert report.candidates == set(study.sparse.candidates)
-            assert report.unconditional == set(study.sparse.witnesses)
-            assert report.conditional.isdisjoint(report.unconditional)
-            assert len(report.missing | report.conditional) == table["unresolved_candidate_count"]
-            inventory = selected_inventory(table)
-            assert [word(row["pattern"]) for row in inventory["rows"]] == sorted(report.unconditional)
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(r_fd)
+                err = ""
+                try:
+                    with no_collection():
+                        for st in bucket:
+                            _check_sparse_study_replay(sparse_content, theory, st, cand_words.get(st.id))
+                except BaseException:
+                    err = _tb.format_exc()
+                payload = _json.dumps(err).encode("utf-8")
+                exit_child(w_fd, payload, 1 if err else 0)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+
+        errors: list[str] = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            raw = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0:
+                try:
+                    msg = _json.loads(raw)
+                except Exception:
+                    msg = raw or f"worker exited with status {status}"
+                errors.append(msg)
+        if errors:
+            raise AssertionError("\n".join(errors))
+    else:
+        with no_collection():  # (the replays keep millions of objects: see its docstring)
+            for study in sparse_studies:
+                _check_sparse_study_replay(sparse_content, theory, study)
     spec = yaml.safe_load((ROOT / "notes/connectedness-separation-study/study.yaml").read_text())
     assert spec["properties"] == list(sparse_content.slices[STUDY].properties)
 
@@ -81,6 +161,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
     import json
     from types import SimpleNamespace
 
+    from topology_by_example.open_problems import read_catalogue_json
     from topology_by_example.reconstruction import catalogue_rows
     from topology_by_example.slices import slice_problems
     from topology_by_example.sparse_studies import check_solution, check_witness, solution_catalogue
@@ -92,7 +173,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
     records = json.loads((ROOT / "notes/homeomorphism-groups-study/obstructions.json").read_text())
     followups = json.loads((ROOT / "notes/homeomorphism-groups-study/refinements.json").read_text())
     questions = set(slice_problems(sparse_content, study))
-    catalogue = json.loads((ROOT / "notes/open-problems-survey/catalogue.json").read_text())
+    catalogue = read_catalogue_json(ROOT / "notes/open-problems-survey/catalogue.json")
     problems = {p["id"]: p for p in catalogue["problems"]}
     assert len({q["id"] for q in records}) == len(records)
     smaller = [d for q in records + followups for d in q["deletions"] if isinstance(d, dict)]

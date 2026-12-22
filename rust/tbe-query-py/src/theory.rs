@@ -385,7 +385,7 @@ impl PyGrounding {
         let rows = ArgRows { rows: arg_rows, prop_index, status_rank, statuses: &statuses, slots: slots.as_ref() };
         let (res, _) = this.derive(py, &subjects, &facts, &rows, present.as_deref())?;
         let derived = this.of_result(&res, statuses.len())?;
-        this.fill(py, &subjects, &derived, &into, &make, &statuses, fields.as_ref(), slots.as_ref())?;
+        this.fill(py, &subjects, &derived, &into, &make, &statuses, fields.as_ref(), slots.as_ref(), None)?;
         Ok(this.violations(py, &subjects, &res.violations))
     }
 
@@ -1046,6 +1046,7 @@ impl PyGrounding {
     }
 
     /// Add the derived values to the dict ``into`` by property id, in order, each a derivation.
+    /// If ``keep`` is given, only properties ``p`` with ``keep[p] == true`` are materialized.
     #[allow(clippy::too_many_arguments)]
     fn fill<'py>(
         &self,
@@ -1057,6 +1058,7 @@ impl PyGrounding {
         statuses: &[Bound<'py, PyAny>],
         fields: Option<&DerivationFields<'py>>,
         slots: Option<&Slots>,
+        keep: Option<&[bool]>,
     ) -> PyResult<()> {
         let g = &self.inner;
         let blank = match fields {
@@ -1075,6 +1077,11 @@ impl PyGrounding {
 
         let res: PyResult<()> = (|| {
             for &(prop, value, status, j) in derived {
+                if let Some(mask) = keep {
+                    if !mask.get(prop as usize).copied().unwrap_or(false) {
+                        continue;
+                    }
+                }
                 let clause_lits = g.clause_lits(j as usize);
                 prem_ptrs.clear();
                 for (a, b, w) in clause_lits {
@@ -1490,6 +1497,7 @@ impl PyRowResult {
             &statuses,
             fields.as_ref(),
             slots.as_ref(),
+            None,
         )?;
         Ok(into.get_item(self.grounding.get().names.props[prop].bind(py))?)
     }
@@ -1497,12 +1505,11 @@ impl PyRowResult {
     /// Return True if every clause in ``clauses`` (each a list of ``(prop_idx, value)``) is
     /// satisfied by this row or has at least two undecided literals (used by ``_plain_branch``).
     fn clauses_quiet(&self, clauses: Vec<Vec<(usize, bool)>>) -> bool {
-        let truth = self.truth();
         for clause in &clauses {
             let mut open = 0usize;
             let mut sat = false;
             for &(p, v) in clause {
-                let tv = truth.get(p).copied().unwrap_or(-1);
+                let tv = self.truth_at(p);
                 if tv < 0 {
                     open += 1;
                     if open >= 2 {
@@ -1523,12 +1530,11 @@ impl PyRowResult {
 
     /// Like [`Self::clauses_quiet`], taking a pre-compiled [`PyQuietClauses`] object.
     fn clauses_quiet_compiled(&self, compiled: &PyQuietClauses) -> bool {
-        let truth = self.truth();
         for w in compiled.starts.windows(2) {
             let mut open = 0usize;
             let mut sat = false;
             for &(p, v) in &compiled.lits[w[0] as usize..w[1] as usize] {
-                let tv = truth.get(p as usize).copied().unwrap_or(-1);
+                let tv = self.truth_at(p as usize);
                 if tv < 0 {
                     open += 1;
                     if open >= 2 {
@@ -1569,11 +1575,56 @@ impl PyRowResult {
             &statuses,
             fields.as_ref(),
             slots.as_ref(),
+            None,
+        )
+    }
+
+    /// Like [`Self::fill`], but only materializes derived entries whose property index has
+    /// ``keep[idx] == True`` (used by `content.grid` to avoid building secondary-property
+    /// `Derivation` objects when only main properties are requested).
+    #[pyo3(signature = (into, keep, make, statuses, fields=None))]
+    fn fill_only<'py>(
+        &self,
+        py: Python<'py>,
+        into: Bound<'py, PyDict>,
+        keep: Vec<bool>,
+        make: Bound<'py, PyAny>,
+        statuses: Vec<Bound<'py, PyAny>>,
+        fields: Option<DerivationFields<'py>>,
+    ) -> PyResult<()> {
+        let slots = fields.as_ref().and_then(|(names, _)| Slots::of(&make, names));
+        let subjects: Vec<Bound<'py, PyAny>> = self.subjects.iter().map(|s| s.bind(py).clone()).collect();
+        self.grounding.get().fill(
+            py,
+            &subjects,
+            &self.derived,
+            &into,
+            &make,
+            &statuses,
+            fields.as_ref(),
+            slots.as_ref(),
+            Some(&keep),
         )
     }
 }
 
 impl PyRowResult {
+    /// Truth value of property `p` in this row (1 true, 0 false, or -1 unknown) without allocating.
+    #[inline]
+    fn truth_at(&self, p: usize) -> i8 {
+        if let Some(&x) = self.at.get(p) {
+            if x != NO_VALUE {
+                return x & 1;
+            }
+        }
+        for &(prop, value, _) in &self.given {
+            if prop as usize == p {
+                return value as i8;
+            }
+        }
+        -1
+    }
+
     /// Per property: its value in the row (1 true, 0 false), derived or given, or -1.
     fn truth(&self) -> Vec<i8> {
         let mut out: Vec<i8> = self.at.iter().map(|&x| if x == NO_VALUE { -1 } else { x & 1 }).collect();

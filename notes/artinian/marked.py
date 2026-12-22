@@ -19,8 +19,9 @@ def guard(k):
 
 def seeds(th, decisions):
     """Inputs must be complete witnesses and satisfy MarkedFibres.realize."""
+    required = sum(1 << (th.var[p] - 1) for p in ("finite", "t0", "connected"))
     for key, (hyp, witness) in sorted(decisions.items()):
-        if hyp != "zfc":
+        if hyp != "zfc" or key & required != required:
             continue
         r = decode_profile(key, th.all_props)
         if not all(r[p] for p in ("finite", "t0", "connected", "has-isolated-point",
@@ -49,7 +50,78 @@ def seeds(th, decisions):
                 yield key, k, f, label
 
 
+def quotient_literals(key, n):
+    """Fix a complete quotient or exactly the signs known for a partial quotient."""
+    if isinstance(key, int):
+        return [n + i + 1 if key >> i & 1 else -(n + i + 1) for i in range(n)]
+    assert isinstance(key, tuple) and all(1 <= abs(i) <= n for i in key)
+    return [n + i if i > 0 else i - n for i in key]
+
+
 def solve_quotients(c, th, applications):
+    """Infer all source signs by propagation, with a SAT fallback for incomplete probes.
+
+    Every application has an existential Lean theorem for the total space.
+    Fully assigned source signs are checked using the same cardinal condition
+    test as in the SAT probe. A conflicting or partial propagation is answered
+    instead by two exact SAT calls including the blocked full-profile test.
+    """
+    try:
+        from topology_by_example._query import UnitPropagator
+    except ImportError:
+        return _solve_quotients_sat(c, th, applications)
+    from itertools import islice
+
+    n = th.nvars
+    with OperatorEngine(c, th, only={KQ}) as engine:
+        op = engine.operators[KQ]
+        if op.arity != 1 or op.arg1_offset != 0 or op.result_offset != n:
+            raise ValueError("unexpected quotient variable layout")
+        unit = UnitPropagator(op.clauses)
+    if not hasattr(unit, "edge_bits_matrix_indexed"):
+        return _solve_quotients_sat(c, th, applications)
+
+    targets = list(range(1, n + 1))
+    check = {p: 1 << (th.var[p] - 1) for p in (
+        *chains.SIZE, "artinian", "t0", "hereditarily-connected", "toronto", "lindelof"
+    )}
+    out = {}
+    it = iter(applications)
+    previous, base = None, None
+    pending = []
+    while batch := list(islice(it, 2048)):
+        if len(pending) >= 8192:
+            for z, v in _solve_quotients_sat(c, th, pending).items():
+                if out.setdefault(z, v)[0] != v[0]:
+                    raise ValueError("conflicting conditions", z)
+            pending.clear()
+        inputs = []
+        for key, k, facts, witness in batch:
+            if key != previous:
+                base = quotient_literals(key, n)
+                previous = key
+            inputs.append(base + [th.lit(p, v) for p, v in facts.items()])
+        matrix = unit.edge_bits_matrix_indexed([], inputs, [[]], 0, [], targets)
+        for app, (z,) in zip(batch, matrix, strict=True):
+            if z is None:
+                pending.append(app)
+                continue
+            key, k, _, witness = app
+            if z not in out:
+                r = {p: bool(z & bit) for p, bit in check.items()}
+                if not r["artinian"] or r["t0"] or chains.required_condition(r) != k.condition:
+                    raise ValueError("unexpected determined model", witness)
+                out[z] = guard(k), witness
+            elif out[z][0] != guard(k):
+                raise ValueError("conflicting conditions", witness, out[z])
+    if pending:
+        for z, v in _solve_quotients_sat(c, th, pending).items():
+            if out.setdefault(z, v)[0] != v[0]:
+                raise ValueError("conflicting conditions", z)
+    return out
+
+
+def _solve_quotients_sat(c, th, applications):
     """Constrain the quotient by an existing witness and solve for the total space.
 
     Every result is checked for existence of a Boolean completion and for its
@@ -70,7 +142,7 @@ def solve_quotients(c, th, applications):
         previous, base = None, None
         for count, (key, k, facts, witness) in enumerate(applications):
             if key != previous:
-                base = [n + i + 1 if key >> i & 1 else -(n + i + 1) for i in range(n)]
+                base = quotient_literals(key, n)
                 previous = key
             seed = base + [th.lit(p, v) for p, v in facts.items()]
             if not solver.solve(assumptions=seed):

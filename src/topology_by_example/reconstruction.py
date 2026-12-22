@@ -58,6 +58,10 @@ def _read_bodies_cached(path: Path) -> dict[str, str]:
 
 def _literal_tokens(content):
     """Each property literal's generated text, and the pattern consuming one of them."""
+    prop_sig = tuple((pid, prop.lean) for pid, prop in content.properties.items() if prop.lean)
+    cached = content.__dict__.get("_recon_literal_tokens")
+    if cached is not None and cached[0] == prop_sig:
+        return cached[1]
     literals = {}
     for pid, prop in content.properties.items():
         if prop.lean:
@@ -66,12 +70,12 @@ def _literal_tokens(content):
                 literals[lit.removeprefix(EXISTS)] = (pid, sign)
     # The ccc predicate itself contains a conjunction. Consume entire generated
     # literals instead of splitting those predicates at their internal connective.
+    # Compile the alternation regex lazily because >99% of bodies split directly on " ∧ ".
     compound = tuple(k for k in literals if " ∧ " in k)
-    token = (
-        re.compile("(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True))) + r")(?= ∧ |$)")
-        if compound else None
-    )
-    return literals, token, compound
+    token_box: list = [None]
+    res = (literals, token_box, compound)
+    content.__dict__["_recon_literal_tokens"] = (prop_sig, res)
+    return res
 
 
 def targets(content, problems, source, tokens=None, *, _bodies=None):
@@ -82,9 +86,16 @@ def targets(content, problems, source, tokens=None, *, _bodies=None):
     tok = tokens or _literal_tokens(content)
     if len(tok) == 2:
         literals, token = tok
+        token_box = None
         compound = tuple(k for k in literals if " ∧ " in k)
     else:
-        literals, token, compound = tok
+        literals, token_or_box, compound = tok
+        if isinstance(token_or_box, list):
+            token_box = token_or_box
+            token = token_box[0]
+        else:
+            token_box = None
+            token = token_or_box
     rows, cells, skipped = {}, {}, []
     for item in problems:
         name = item["lean_name"].split(".")[-1]
@@ -102,11 +113,17 @@ def targets(content, problems, source, tokens=None, *, _bodies=None):
                 if mapped and all(m is not None for m in mapped):
                     rows[pid] = mapped
                     continue
-                if token is not None and any(c in body for c in compound):
-                    parts = token.findall(body)
-                    if parts and body == EXISTS + " ∧ ".join(parts):
-                        rows[pid] = [literals[p] for p in parts]
-                        continue
+                if compound and any(c in body for c in compound):
+                    if token is None and token_box is not None:
+                        token = re.compile(
+                            "(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True))) + r")(?= ∧ |$)"
+                        )
+                        token_box[0] = token
+                    if token is not None:
+                        parts = token.findall(body)
+                        if parts and body == EXISTS + " ∧ ".join(parts):
+                            rows[pid] = [literals[p] for p in parts]
+                            continue
         else:
             continue
         skipped.append(pid)

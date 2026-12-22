@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ArtinianMarkedBoundedSize
+public import TopologyByExample.Theorems.ArtinianMarkedCutBase
 public import TopologyByExample.Theorems.ArtinianMarkedLayers
 import Mathlib.Tactic.NormNum
 
@@ -40,6 +41,7 @@ points if the quotient fails collectionwise Hausdorffness. -/
 theorem realize_bounded {n : ℕ} (hn : 2 ≤ n) (A B P H : Prop)
     (hbad : P → ¬CollectionwiseHausdorffSpace X) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y), Bounded X Y n ∧
+      (A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ A ∨ (B ∧ ∃ x, IsClopen ({x} : Set X))) ∧
       (HasClosedPoint Y ↔ (B ∧ HasClosedPoint X) ∨ P) ∧
       (VanDouwenDSpace Y ↔ B ∧ VanDouwenDSpace X) ∧
@@ -68,7 +70,9 @@ theorem realize_bounded {n : ℕ} (hn : 2 ≤ n) (A B P H : Prop)
     simp [hs, S, hx, hxd]
   have hC (hB : B) (x : X) (hx : IsClosed ({x} : Set X)) : m x = 1 ↔ B :=
     iff_of_true ((hc x hx).mpr (Or.inl hB)) hB
-  refine ⟨Y, t, bounded h hn hr hf, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨Y, t, bounded h hn hr hf,
+    keep_isolated_cut h (fun x hA ho hn ↦ (hs x).mpr (Or.inl ⟨hA, ho, hn⟩)),
+    ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [h.endpoints.1]
     constructor
     · rintro ⟨x, hx, h₁⟩

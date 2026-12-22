@@ -288,6 +288,7 @@ class PiBase:
     record_counts: dict[str, int] = field(default_factory=dict)
     problems: list[str] = field(default_factory=list)
     _deductions: dict[str, Deduction] = field(default_factory=dict, repr=False)
+    _deduced_values: dict[str, dict[str, bool]] = field(default_factory=dict, init=False, repr=False, compare=False)
     _asserted_index: tuple[int, dict[str, dict[str, bool]]] | None = field(default=None, init=False, repr=False, compare=False)
     _prover_index: tuple[int, list[PiTheorem], dict[str, list[PiTheorem]]] | None = field(default=None, init=False, repr=False, compare=False)
     #: what the provers of this snapshot's theorems share (``Prover.parts``)
@@ -334,6 +335,44 @@ class PiBase:
         if space not in self._deductions:
             self._deductions[space] = self._deduce(self.asserted(space))
         return self._deductions[space]
+
+    def deduce_values_batch(self, spaces: Iterable[str]) -> dict[str, dict[str, bool]]:
+        """Deduce truth-value maps for ``spaces`` (in parallel via Rust when available)."""
+        out: dict[str, dict[str, bool]] = {}
+        missing: list[str] = []
+        deductions = self._deductions
+        val_cache = self._deduced_values
+        for s in spaces:
+            if s in out:
+                continue
+            d = deductions.get(s)
+            if d is not None:
+                out[s] = d.values
+                continue
+            v = val_cache.get(s)
+            if v is not None:
+                out[s] = v
+                continue
+            missing.append(s)
+        if not missing:
+            return out
+        theorems, _by_property = self._get_prover_index()
+        if NATIVE_PROVER:
+            native = self._native_prover
+            if native is None or native.theorems is not theorems:
+                native = self._native_prover = _NativeProver(theorems)
+            if native.kernel is not None and hasattr(native.kernel, "run_values_batch"):
+                givens = [self.asserted(s) for s in missing]
+                batch = native.run_values_batch(givens)
+                for s, vals in zip(missing, batch, strict=True):
+                    val_cache[s] = vals
+                    out[s] = vals
+                return out
+        for s in missing:
+            vals = self.deduce(s).values
+            val_cache[s] = vals
+            out[s] = vals
+        return out
 
     def refute(self, literals: Mapping[str, bool]) -> Proof | None:
         """If the theorems refute the conjunction ``literals``, the proof; else None."""
@@ -809,6 +848,19 @@ class _NativeProver:
             return Deduction(values, derivations)
         t, props = contradiction
         return Deduction(values, derivations, Contradiction(uids[t], tuple([names[q] for q in props])))
+
+    def run_values_batch(self, givens: list[Mapping[str, bool]]) -> list[dict[str, bool]]:
+        number = self._number
+        encoded = [[(number(p), bool(v)) for p, v in g.items()] for g in givens]
+        derived_batch = self.kernel.run_values_batch(encoded)
+        names = self.names
+        out: list[dict[str, bool]] = []
+        for given, derived in zip(givens, derived_batch, strict=True):
+            values = dict(given)
+            for k, value in derived:
+                values[names[k]] = value
+            out.append(values)
+        return out
 
 
 def deduce(theorems: Iterable[PiTheorem], given: Mapping[str, bool]) -> Deduction:

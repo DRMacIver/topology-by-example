@@ -222,6 +222,9 @@ class _SeedPool:
 
         self.workers: list[tuple[int, int, int]] = []
         self._results: dict[int, str] = {}
+        self._bg_seeds: list[int] | None = None
+        self._bg_in_flight: dict[int, tuple[int, int]] = {}
+        self._bg_next: int = 0
         for _ in range(n_workers):
             in_r, in_w = os.pipe()
             out_r, out_w = os.pipe()
@@ -257,44 +260,59 @@ class _SeedPool:
             os.close(out_w)
             self.workers.append((pid, in_w, out_r))
 
-    def run_seeds(self, seeds: list[int]) -> None:
-        import select
+    def start_seeds(self, seeds: list[int]) -> None:
+        """Start running `seeds` asynchronously across the worker pool so the main thread
+        can overlap `test_real_content_rows_agree` pre-fork warm-up with the random seeds."""
         import struct
 
         todo = [s for s in seeds if s not in self._results]
         if not todo:
             return
-        in_flight: dict[int, tuple[int, int]] = {}
-        next_idx = 0
-
-        def dispatch(w_idx: int) -> None:
-            nonlocal next_idx
-            if next_idx >= len(todo):
-                return
-            seed = todo[next_idx]
-            next_idx += 1
+        self._bg_seeds = todo
+        self._bg_next = 0
+        self._bg_in_flight = {}
+        for w_idx in range(min(len(self.workers), len(todo))):
+            seed = todo[self._bg_next]
+            self._bg_next += 1
             _, in_w, out_r = self.workers[w_idx]
             _write_all(in_w, struct.pack("!I", seed))
-            in_flight[out_r] = (w_idx, seed)
+            self._bg_in_flight[out_r] = (w_idx, seed)
 
-        for w_idx in range(min(len(self.workers), len(todo))):
-            dispatch(w_idx)
+    def finish_seeds(self) -> None:
+        import select
+        import struct
 
-        while in_flight:
-            ready, _, _ = select.select(list(in_flight), [], [])
+        if not self._bg_in_flight:
+            self._bg_seeds = None
+            return
+        todo = self._bg_seeds or []
+        while self._bg_in_flight:
+            ready, _, _ = select.select(list(self._bg_in_flight), [], [])
             for out_r in ready:
-                w_idx, seed = in_flight.pop(out_r)
+                w_idx, seed = self._bg_in_flight.pop(out_r)
                 hdr = _read_exact(out_r, 4)
                 if len(hdr) < 4:
                     self._results[seed] = "worker exited unexpectedly"
-                    continue
-                (size,) = struct.unpack("!I", hdr)
-                self._results[seed] = (
-                    _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
-                )
-                dispatch(w_idx)
+                else:
+                    (size,) = struct.unpack("!I", hdr)
+                    self._results[seed] = (
+                        _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
+                    )
+                if self._bg_next < len(todo):
+                    next_seed = todo[self._bg_next]
+                    self._bg_next += 1
+                    _, in_w, next_out_r = self.workers[w_idx]
+                    _write_all(in_w, struct.pack("!I", next_seed))
+                    self._bg_in_flight[next_out_r] = (w_idx, next_seed)
+        self._bg_seeds = None
+
+    def run_seeds(self, seeds: list[int]) -> None:
+        self.start_seeds(seeds)
+        self.finish_seeds()
 
     def run_seed(self, seed: int) -> None:
+        if self._bg_in_flight:
+            self.finish_seeds()
         if seed not in self._results:
             self.run_seeds([seed])
         err = self._results[seed]
@@ -329,11 +347,105 @@ def _prop_seed_pool(request):
         yield None
         return
     pool = _SeedPool(n_workers)
-    pool.run_seeds(selected_seeds)
+    pool.start_seeds(selected_seeds)
     try:
         yield pool
     finally:
+        pool.finish_seeds()
         pool.close()
+
+
+@pytest.mark.integration
+def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_seed_pool):
+    shadow.every = 15
+    # Warm immutable TheoryTable & induced clauses on real_content once, then share them
+    # into the scratch copy (whose `_rows` starts completely empty) so workers never rebuild them.
+    content_mod._theory_table(real_content, True)
+    c = real_content.scratch_copy()
+    c._combine_cache = dict(real_content._combine_cache)
+    c._induced = real_content._induced
+    # The reference propagation in Python is what takes the time (30 ms a row): a representative
+    # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
+    # (the random clause sets above and the toy content compare every row).
+    indexed = list(enumerate(c.spaces))
+    n_workers = _can_fork_parallel()
+    if n_workers > 1:
+        # Warm the compiled native TheoryTable and shared Python reference structures once before
+        # fork so all workers share them copy-on-write instead of rebuilding them per worker.
+        content_mod._theory_table(c, True)
+        content_mod._python_shared(c, (), None, (), True)
+        content_mod._python_shared(c, ("ch",), None, (), True)
+
+        # Partition spaces across workers: split the largest operators (sum/product) evenly and
+        # keep small operators and conditional-axiom requirement groups together so each
+        # `_python_shared` entry is built at most once.
+        by_op: dict[str | None, list[tuple[int, str]]] = {}
+        for item in indexed:
+            by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
+        chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
+        loads = [0] * n_workers
+        none_items = by_op.pop(None, [])
+        large_ops = [op for op, items in by_op.items() if len(items) > 100]
+        # Pre-warm shared Python reference structures for split large operators before forking so
+        # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
+        for op in large_ops:
+            arity = c.operators[op].arity
+            roles = tuple(f"arg{k}" for k in range(1, arity + 1))
+            content_mod._python_shared(c, (), op, roles, True)
+            content_mod._python_shared(c, ("ch",), op, roles, True)
+        for op in large_ops:
+            items = by_op.pop(op)
+            for k, item in enumerate(items):
+                w = k % n_workers
+                chunks[w].append(item)
+                loads[w] += 1
+        for op_items in sorted(by_op.values(), key=len, reverse=True):
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].extend(op_items)
+            loads[target] += len(op_items) + 10
+        # Keep non-operator spaces with the same non-empty axiom requirements on the same worker
+        # so conditional-axiom `_python_shared` tables (27k clauses each) are never built twice.
+        by_req: dict[tuple[str, ...], list[tuple[int, str]]] = {}
+        for item in none_items:
+            req = content_mod.space_requirements(c, item[1])
+            by_req.setdefault(req, []).append(item)
+        plain_none = by_req.pop((), [])
+        for req_items in sorted(by_req.values(), key=len, reverse=True):
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].extend(req_items)
+            loads[target] += len(req_items) + 25
+        for item in plain_none:
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].append(item)
+            loads[target] += 1
+
+        # Wait for the background random-seed workers before forking our own 4 workers so we never
+        # oversubscribe 4-vCPU runners (they ran concurrently with the pre-fork warm-up above).
+        if _prop_seed_pool is not None:
+            _prop_seed_pool.finish_seeds()
+
+        def _worker(chunk):
+            def _run():
+                for i, sid in chunk:
+                    space_row(c, sid)
+                    if i % 5 == 0:
+                        space_row(c, sid, ("ch",))
+                return f"{len(shadow)}:{plain_clause_sets['compared']}:{plain_clause_sets['absent']}"
+            return _run
+
+        results = _fork_run(n_workers, [_worker(chunk) for chunk in chunks])
+        n_shadow = sum(int(r.split(":")[0]) for r in results)
+        n_comp = sum(int(r.split(":")[1]) for r in results)
+        n_abs = sum(int(r.split(":")[2]) for r in results)
+        assert n_shadow > 100
+        assert n_comp > 3 and n_abs, (n_comp, n_abs)
+        return
+    for i, sid in indexed:
+        space_row(c, sid)
+        if i % 5 == 0:
+            space_row(c, sid, ("ch",))
+    assert len(shadow) > 100
+    assert plain_clause_sets["compared"] > 3 and plain_clause_sets["absent"], plain_clause_sets
 
 
 @pytest.mark.parametrize("seed", range(20))
@@ -438,77 +550,6 @@ def plain_clause_sets(monkeypatch):
 
     monkeypatch.setattr(content_mod, "_python_clause_set", checked)
     return seen
-
-
-@pytest.mark.integration
-def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
-    shadow.every = 15
-    c = real_content.scratch_copy()
-    # The reference propagation in Python is what takes the time (30 ms a row): a representative
-    # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
-    # (the random clause sets above and the toy content compare every row).
-    indexed = list(enumerate(c.spaces))
-    n_workers = _can_fork_parallel()
-    if n_workers > 1:
-        # Warm the compiled native TheoryTable and shared Python reference structures once before
-        # fork so all workers share them copy-on-write instead of rebuilding them per worker.
-        content_mod._theory_table(c, True)
-        content_mod._python_shared(c, (), None, (), True)
-        content_mod._python_shared(c, ("ch",), None, (), True)
-
-        # Partition spaces across workers: split the largest operators (sum/product) evenly and
-        # keep small operators grouped so each small operator's `_python_shared` is built once.
-        by_op: dict[str | None, list[tuple[int, str]]] = {}
-        for item in indexed:
-            by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
-        chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
-        loads = [0] * n_workers
-        none_items = by_op.pop(None, [])
-        large_ops = [op for op, items in by_op.items() if len(items) > 100]
-        # Pre-warm shared Python reference structures for split large operators before forking so
-        # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
-        for op in large_ops:
-            arity = c.operators[op].arity
-            roles = tuple(f"arg{k}" for k in range(1, arity + 1))
-            content_mod._python_shared(c, (), op, roles, True)
-            content_mod._python_shared(c, ("ch",), op, roles, True)
-        for op in large_ops:
-            items = by_op.pop(op)
-            for k, item in enumerate(items):
-                w = k % n_workers
-                chunks[w].append(item)
-                loads[w] += 1
-        for op_items in sorted(by_op.values(), key=len, reverse=True):
-            target = min(range(n_workers), key=loads.__getitem__)
-            chunks[target].extend(op_items)
-            loads[target] += len(op_items) + 10
-        for item in none_items:
-            target = min(range(n_workers), key=loads.__getitem__)
-            chunks[target].append(item)
-            loads[target] += 1
-
-        def _worker(chunk):
-            def _run():
-                for i, sid in chunk:
-                    space_row(c, sid)
-                    if i % 5 == 0:
-                        space_row(c, sid, ("ch",))
-                return f"{len(shadow)}:{plain_clause_sets['compared']}:{plain_clause_sets['absent']}"
-            return _run
-
-        results = _fork_run(n_workers, [_worker(chunk) for chunk in chunks])
-        n_shadow = sum(int(r.split(":")[0]) for r in results)
-        n_comp = sum(int(r.split(":")[1]) for r in results)
-        n_abs = sum(int(r.split(":")[2]) for r in results)
-        assert n_shadow > 100
-        assert n_comp > 3 and n_abs, (n_comp, n_abs)
-        return
-    for i, sid in indexed:
-        space_row(c, sid)
-        if i % 5 == 0:
-            space_row(c, sid, ("ch",))
-    assert len(shadow) > 100
-    assert plain_clause_sets["compared"] > 3 and plain_clause_sets["absent"], plain_clause_sets
 
 
 # --- rows that make their derivations when they are read (``content.Row``, ``_query.RowResult``)
@@ -654,5 +695,5 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
     try:
         n_expr = _run_slice(zfc_sids, ch_sids, all_recipes, None)
     finally:
-        monkeypatch.setattr(content_mod, "LAZY_ROWS", saved_lazy)
+        content_mod.LAZY_ROWS = saved_lazy
     assert n_expr > 50

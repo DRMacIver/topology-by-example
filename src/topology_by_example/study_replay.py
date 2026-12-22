@@ -33,20 +33,22 @@ class Replay:
         return self.candidates - self.unconditional - self.conditional
 
 
-def replay(content, study, *, theory=None):
+def replay(content, study, *, theory=None, candidates: frozenset[int] | None = None):
     """Evaluate every selected recipe, independently of any cached classification.
 
     ``theory`` is :func:`~.sparse_studies.candidate_theory` of ``content``, which is the same
-    for every study: a caller replaying several studies makes it once and passes it."""
+    for every study: a caller replaying several studies makes it once and passes it.
+    ``candidates`` may supply the already-enumerated candidate words from the same theory."""
     config = load_witnesses_config(study.sparse.witnesses_path, study.properties)
-    candidates = frozenset(
-        map(
-            word,
-            enumerate_candidates(
-                content, study.properties, ambient=study.ambient, theory=theory
-            ),
+    if candidates is None:
+        candidates = frozenset(
+            map(
+                word,
+                enumerate_candidates(
+                    content, study.properties, ambient=study.ambient, theory=theory
+                ),
+            )
         )
-    )
     rows = set()
     prefetch_space_rows(content, content.spaces)
     catalogue = solution_catalogue(content, config["witnesses"])
