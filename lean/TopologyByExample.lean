@@ -629,6 +629,8 @@ public import TopologyByExample.Operators.DenseAttachmentHomotopy
 public import TopologyByExample.Operators.DiscreteProductTransfers
 public import TopologyByExample.Operators.DiscreteProductTransfers.Records
 public import TopologyByExample.Operators.DuplicateTransfers
+public import TopologyByExample.Operators.DyadicStepFunctions
+public import TopologyByExample.Operators.DyadicStepFunctionsProperties
 public import TopologyByExample.Operators.ErdosFan
 public import TopologyByExample.Operators.FenceEnvelope
 public import TopologyByExample.Operators.GapTransfers
@@ -843,6 +845,7 @@ public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSeqCompactChain
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.DuplicateLocallyConnected
+public import TopologyByExample.Theorems.GDeltaTransfers
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.CountableMetrizableWitnesses
@@ -1146,6 +1149,7 @@ public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Spaces.DoubledBetaNat
 public import TopologyByExample.Spaces.DoubledBoundary
 public import TopologyByExample.Spaces.DoubledBridgePoint
+public import TopologyByExample.Spaces.DoubledTowerPoint
 public import TopologyByExample.Spaces.DoubledZeroLine
 public import TopologyByExample.Spaces.DowVanMillEDDowker
 public import TopologyByExample.Spaces.DowVanMillEDDowker.CantorCube
@@ -2159,6 +2163,7 @@ public import TopologyByExample.Theorems.AsphericalBettiNumbers
 public import TopologyByExample.Theorems.AsphericalBinomialCycles
 public import TopologyByExample.Theorems.AsphericalFiniteGroupHomology
 public import TopologyByExample.Theorems.AsphericalOddHomology
+public import TopologyByExample.Theorems.AsymptoticHelly
 public import TopologyByExample.Theorems.BaireNetwork
 public import TopologyByExample.Theorems.ChoquetBlocks
 public import TopologyByExample.Theorems.ChoquetCharacterization
@@ -2379,6 +2384,7 @@ public import TopologyByExample.Spaces.PairAlphaSlice
 public import TopologyByExample.Spaces.PairAlphaTree
 public import TopologyByExample.Spaces.PairProximalTree
 public import TopologyByExample.Spaces.PairedMoore
+public import TopologyByExample.Spaces.ParabolicSheets
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.ParityGroup
 public import TopologyByExample.Spaces.PathlessChoice
@@ -2787,6 +2793,7 @@ public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.TowerChoices
 public import TopologyByExample.Spaces.TowerFan
 public import TopologyByExample.Spaces.TowerFusion
+public import TopologyByExample.Spaces.TowerHull
 public import TopologyByExample.Spaces.TowerRecursion
 public import TopologyByExample.Spaces.TowerSeqGraph
 public import TopologyByExample.Spaces.TraceCodeSpace
@@ -3265,6 +3272,9 @@ public import TopologyByExample.Spaces.CountableActionsTreeGroup
 public import TopologyByExample.Spaces.CountableActionsTreeLong
 public import TopologyByExample.Spaces.CountableActionsTreeMotions
 public import TopologyByExample.Spaces.CofinalRows
+public import TopologyByExample.Spaces.ConvexVaughanExtension
+public import TopologyByExample.Spaces.CountablyCompactChains
+public import TopologyByExample.Spaces.DenseConvexCubeProduct
 public import TopologyByExample.Spaces.LinedPoset.Basic
 public import TopologyByExample.Spaces.LinedPoset.Collapse
 public import TopologyByExample.Spaces.LinedPoset.Examples
@@ -3272,6 +3282,7 @@ public import TopologyByExample.Spaces.LinedPoset.Properties
 public import TopologyByExample.Spaces.LinedPoset.Star
 public import TopologyByExample.Spaces.LinedPoset.Wings
 public import TopologyByExample.Spaces.DeterminedClassWitnesses
+public import TopologyByExample.Spaces.EventuallyConstantGraph
 public import TopologyByExample.Spaces.OneDenseSet
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction
@@ -3465,6 +3476,7 @@ public import TopologyByExample.Theorems.PrespectralHomeomorphisms
 public import TopologyByExample.Theorems.PrimeCoefficientHomology
 public import TopologyByExample.Theorems.PseudoRelative
 public import TopologyByExample.Theorems.PseudocompactCozeroComponents
+public import TopologyByExample.Theorems.PseudocompactSigmaCompact
 public import TopologyByExample.Theorems.PseudocompactSubmetacompact
 public import TopologyByExample.Theorems.PseudonormalLimitPoints
 public import TopologyByExample.Theorems.QSetExtent
@@ -4043,6 +4055,7 @@ public import TopologyByExample.Theorems.PeriodicComparison
 public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Spaces.PairedFanExtent
 public import TopologyByExample.Spaces.PixleyRoyLine
+public import TopologyByExample.Spaces.PrueferHalfPlane
 public import TopologyByExample.Spaces.ReverseOrdinalComb
 public import TopologyByExample.Spaces.StratifiedCantor
 public import TopologyByExample.Spaces.TwinCube
@@ -4109,6 +4122,16 @@ public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.ParacompactStrategy
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
+public import TopologyByExample.Theorems.PartitionActionBounds
+public import TopologyByExample.Theorems.PartitionActions
+public import TopologyByExample.Theorems.PartitionDispersion
+public import TopologyByExample.Theorems.PartitionLarge
+public import TopologyByExample.Theorems.PartitionLocal
+public import TopologyByExample.Theorems.PartitionModels
+public import TopologyByExample.Theorems.PartitionPathOrbits
+public import TopologyByExample.Theorems.PartitionPatterns
+public import TopologyByExample.Theorems.PartitionSingletons
+public import TopologyByExample.Theorems.PartitionUniform
 public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathRefinement
 public import TopologyByExample.Theorems.PathToArc
@@ -4414,6 +4437,7 @@ public import TopologyByExample.Theorems.ScottComponents
 public import TopologyByExample.Theorems.ScottPairs
 public import TopologyByExample.Theorems.ScottRanks
 public import TopologyByExample.Theorems.ScottTightness
+public import TopologyByExample.Theorems.SeamedSheets
 public import TopologyByExample.Theorems.SecondCountableDispersion
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
@@ -4770,4 +4794,6 @@ public import TopologyByExample.Spaces.TaggedSpace.Basic
 public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
 public import TopologyByExample.Spaces.TaggedSpace.Properties
 public import TopologyByExample.Theorems.AlphaFiniteFactor
+public import TopologyByExample.Theorems.CountablyCompactJones
+public import TopologyByExample.Theorems.DenseGraphNormal
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH

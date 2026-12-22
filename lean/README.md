@@ -65,6 +65,17 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Partition topologies
+
+* In `Theorems/`, `PartitionSingletons`, `PartitionLocal` and `PartitionActions`
+  express the tests for a partition topology in terms of block sizes.
+  `PartitionActionBounds`, `PartitionDispersion` and `PartitionPathOrbits`
+  apply these tests to the discrete Kolmogorov quotient.
+* `PartitionModels` and `PartitionUniform` construct mixed and homogeneous
+  examples. `PartitionPatterns` prescribes their local properties and orbit
+  counts, using the cardinal sequences of `PartitionLarge`. See the
+  [full classification](../notes/partitions/README.md) for the replay.
+
 ### Scott spaces of trees
 
 * `Spaces.SupportScottTree` defines labels and nested supports.
