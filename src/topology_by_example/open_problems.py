@@ -1233,23 +1233,24 @@ def load_open_problems_catalogue(
             _PARSED_CATALOGUES_FAST[digest] = fast
             kept = _build_catalogue_fast(fast, solutions_list, bonuses, sources)
         else:
-            data = _PARSED_CATALOGUES.pop(digest, None)
-            if data is not None:
-                _PARSED_CATALOGUES[digest] = data  # LRU touch
-                kept = _build_catalogue(data, solutions_list, bonuses, sources)
-            else:
+            if _PARSE_CATALOGUE_JSON_BYTES is not None:
                 if content is None:
                     content = catalogue_path.read_bytes()
-                if _PARSE_CATALOGUE_JSON_BYTES is not None:
-                    fast = _PARSE_CATALOGUE_JSON_BYTES(content)
-                if fast is not None:
-                    if len(_PARSED_CATALOGUES_FAST) >= 16:
-                        del _PARSED_CATALOGUES_FAST[next(iter(_PARSED_CATALOGUES_FAST))]
-                    _PARSED_CATALOGUES_FAST[digest] = fast
-                    kept = _build_catalogue_fast(fast, solutions_list, bonuses, sources)
+                fast = _PARSE_CATALOGUE_JSON_BYTES(content)
+            if fast is not None:
+                if len(_PARSED_CATALOGUES_FAST) >= 16:
+                    del _PARSED_CATALOGUES_FAST[next(iter(_PARSED_CATALOGUES_FAST))]
+                _PARSED_CATALOGUES_FAST[digest] = fast
+                kept = _build_catalogue_fast(fast, solutions_list, bonuses, sources)
+            else:
+                data = _PARSED_CATALOGUES.pop(digest, None)
+                if data is not None:
+                    _PARSED_CATALOGUES[digest] = data  # LRU touch
                 else:
+                    if content is None:
+                        content = catalogue_path.read_bytes()
                     data = _parsed_catalogue(content, digest)
-                    kept = _build_catalogue(data, solutions_list, bonuses, sources)
+                kept = _build_catalogue(data, solutions_list, bonuses, sources)
         if len(_CATALOGUES) >= 32:
             del _CATALOGUES[next(iter(_CATALOGUES))]
         _CATALOGUES[key] = kept

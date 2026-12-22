@@ -308,7 +308,6 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
         # Warm the compiled native TheoryTable and shared Python reference structures once before
         # fork so all workers share them copy-on-write instead of rebuilding them per worker.
         content_mod._theory_table(c, True)
-        content_mod._theory_table(c, False)
         content_mod._python_shared(c, (), None, (), True)
         content_mod._python_shared(c, ("ch",), None, (), True)
 

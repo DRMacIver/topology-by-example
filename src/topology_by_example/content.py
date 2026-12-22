@@ -3205,13 +3205,13 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
                             return
                         if n_sec == old_key[2] and n_prem > old_key[3]:
                             return
-            raw_premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v))
+            raw_premises = tuple([(a, b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v)])
             premises = (
-                tuple((subj_of[a], b, w) for a, b, w in raw_premises)
+                tuple([(subj_of[a], b, w) for a, b, w in raw_premises])
                 if subj_of is not None else raw_premises
             )
             key = (dp, is_def, n_sec, n_prem,
-                   tuple(sorted(pos_get(b, n_pos) for _, b, _ in raw_premises)), tid, premises)
+                   tuple(sorted([pos_get(b, n_pos) for _, b, _ in raw_premises])), tid, premises)
             if old is None or key < old[0] or (key == old[0] and j < old[1]):
                 st = status
                 st_r = rank_get(st, -1)

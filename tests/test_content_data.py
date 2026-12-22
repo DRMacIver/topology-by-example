@@ -205,9 +205,10 @@ def test_dispersion_profiles(content):
     """Every combination counted in the nine disjoint families has a replayable witness."""
     from topology_by_example.profile_dag import count_profile_family, family_witness
 
-    seen = set()
+    seen: set[int] = set()
     props = tuple(dict(content.profile_families["dispersion-bridges"].initial))
     assert len(props) == 16
+    disp_bit = 1 << props.index("has-countable-dispersion-set")
     families = {
         "undispersed": 30720, "bridges": 3968, "local": 84, "global": 40, "sums": 108,
         "open": 32, "closed": 2, "countable": 2, "tiny": 3,
@@ -215,21 +216,28 @@ def test_dispersion_profiles(content):
     for name, size in families.items():
         family = content.profile_families[f"dispersion-{name}"]
         assert tuple(dict(family.initial)) == props
-        changes = {g.lean: frozenset(g.changes) for g in family.active(None)}
-        unions = {frozenset()}
+        changes = {g.lean: sum(1 << (i - 1) for i in g.changes) for g in family.active(None)}
+        unions = {0}
         for term in changes.values():
             unions |= {u | term for u in unions}
         assert len(unions) == count_profile_family(family, props) == size
+        init_mask = sum((1 << idx) for idx, (_, sign) in enumerate(family.initial) if sign)
+        init_items = [(p, 1 << idx, sign) for idx, (p, sign) in enumerate(family.initial)]
+        request = {p: sign for p, _, sign in init_items}
         for u in unions:
-            request = {p: sign != (i in u) for i, (p, sign) in enumerate(family.initial, 1)}
+            pos_mask = init_mask ^ u
+            for p, bit, _ in init_items:
+                request[p] = bool(pos_mask & bit)
             witness = family_witness(family, request)
             assert witness is not None
-            assert set().union(*(changes[term] for term in witness)) == u
-            positive = frozenset(p for p in props if request[p])
-            assert positive not in seen
-            seen.add(positive)
+            got = 0
+            for term in witness:
+                got |= changes[term]
+            assert got == u
+            assert pos_mask not in seen
+            seen.add(pos_mask)
     assert len(seen) == 34959
-    assert sum("has-countable-dispersion-set" in row for row in seen) == 4239
+    assert sum(1 for row in seen if row & disp_bit) == 4239
 
 
 def test_references_render(content):
