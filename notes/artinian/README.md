@@ -15,7 +15,9 @@ uv run python notes/artinian/replay.py --proofs --export work/artinian-witnesses
 ```
 
 The optional argument `--table PATH` compares every finite word with
-the Lean export described below. The export of witnesses has one line
+the Lean export described below. The option `--t0 PATH` also writes
+the T₀ inputs used for the fibre constructions.
+The export of witnesses has one line
 per distinct complete assignment. The first field is a hexadecimal
 integer whose bit $i$, counting from zero at the right, is the truth
 value of the $i$th property in lexicographic order of identifiers. The
@@ -191,9 +193,10 @@ and retains singleton fibres at an isolated point and a closed point
 according to the bits $A,B$. When there is a cut point both bits are
 required. The other fibres have size given by the cardinal cell $K$,
 using four for the finite cell. The [calculation](marked.py) fixes the
-quotient, applies the conclusions of the construction, then accepts an
-output only if it has a completion and blocking that completion makes
-the constraints unsatisfiable.
+quotient and applies the conclusions of the construction. When unit
+propagation determines all 312 signs, the construction gives existence
+and the forced signs give uniqueness. Otherwise the calculation tests for
+a completion and checks that blocking it makes the constraints unsatisfiable.
 
 The [additional choices](marked_more.py) use the same test. In
 [`strict(X,K,A,B)`](../../content/theorems/strict-marked-indiscrete-fibres.md)
@@ -205,6 +208,18 @@ keeps all isolated points for $A=1$ and all closed points for $A=0$.
 When two inputs agree on the hypotheses and on the signs used in all
 mixed clauses, it suffices to try one of them. Each test uses the
 complete profile of its chosen quotient.
+
+In [`frame(X,w,c,p,K,ABHDSG)`](marked_frames.py) replace the rigid
+finite quotient $X$ by one with the designated points in the
+[marking theorem](../../content/theorems/rigid-quotient-marked-fibres.md).
+The replacement preserves the 32-bit word $w$, the cut point sign
+$c$, the pointed contraction sign $p$ and rigidity. The replay checks
+that these determine a unique complete finite T₀ profile, and
+`--proofs` checks each application of `frameWord` to its original
+finite input. The first five bits in the final argument are the
+choices of the marking theorem. The last records commutativity.
+In the finite case take fibre size two for $G=1$ and three for
+$G=0$. In the remaining cases use the cardinal in $K$.
 
 Over an infinite quotient without a cut point,
 [`middle(X,K,a,b,d)`](../../content/theorems/infinite-marked-indiscrete-fibres.md)
@@ -229,6 +244,8 @@ The code $b$ is 0 for no closed points, 1 for one of two closed
 points with a common generisation, and 2 for all closed points.
 The bit $d$ has the same meaning. For $d=0$ we use only invariant
 markings over a quotient admitting a fixed-point-free homeomorphism.
+The [periodicity test](../../content/theorems/indiscrete-fibres-periodicity.md)
+identifies torsion in the bounded construction with torsion on the quotient.
 
 Both [whole layers](marked_layers.py) and [bounded fibres](marked_bounded.py)
 can retain a clopen singleton when retaining all closed points. To
@@ -237,6 +254,31 @@ we check [connectedness](../../content/theorems/connected-no-clopen-singleton.md
 or identify a [nontrivial connected factor](../../content/theorems/product-no-clopen-singleton.md)
 in a product. Both the infinite ordinal chains and the spaces
 beginning with the long initial chains below qualify.
+
+For an infinite quotient with finite homeomorphism group we can also
+use [finitely many exceptional fibres](marked_sparse.py), without
+changing the cardinality or the finiteness of the group. In
+[`sparse(X,n,a,b,d)`](../../content/theorems/sparse-marked-indiscrete-fibres.md)
+the choices of $n,a,b$ are as in `bounded`. For $d=1$ a unique singleton
+in one orbit forces a fixed point. For $d=0$ we require $b\ne 1$ and a
+fixed-point-free homeomorphism on $X$. Two further orbits ensure
+nontrivial point stabilizers. Over a rigid quotient
+[`double(X,g,b)`](../../content/theorems/single-doubleton-indiscrete-fibres.md)
+doubles just the generic point if $g=1$, the focal point if $b=1$ or
+a point neither isolated nor closed if both bits are zero.
+
+In [`commuting(X,a,b)`](marked_commuting.py) the quotient has abelian
+homeomorphism group. Use [finitely many doubletons](../../content/theorems/commuting-marked-indiscrete-fibres.md)
+with $a,b$ as in `bounded`. The marking forces a common fixed point,
+preserving commutativity, finiteness and torsion in both directions.
+To omit any isolated or closed points we check the required stabilizer
+inclusions. For isolated points use a generic point in
+[the quotient](../../content/theorems/commuting-generic-fibre.md)
+or in [the second factor](../../content/theorems/commuting-isolated-product.md).
+For closed points use a [focal point](../../content/theorems/commuting-focal-fibre.md)
+or a collectionwise Hausdorff second factor which is
+[ultraconnected](../../content/theorems/commuting-closed-product-ultra.md)
+or has a [long enough initial chain](../../content/theorems/commuting-closed-product-initial.md).
 
 ## Products with longer initial chains
 
@@ -262,14 +304,16 @@ its finite principal lower sets cover it.
   chain. In both cases $B$ is compact. It is coherent exactly
   in the former case, since $P$ is coherent and noncompact and the
   two summands of $2\sqcup 1$ have no common lower bound there.
-  Put $Y=B+T$ with the indicated final summand.
+  For `fork` use $H=0$ and $Y=B$, taking $L=1$ exactly when $\kappa$
+  is countable. In the remaining cases put $Y=B+T$ with the
+  indicated final summand.
 
 | Code | $T$ |
 |---|---|
 | `point` | $1$ |
 | `omega-point` | $\omega\sqcup 1$ |
 | `omega1-point` | $\omega_1\sqcup 1$ |
-| `omega1-omega-point` | $\omega_1\sqcup(\omega\sqcup 1)$ |
+| `grid-point` | $(\omega\times\omega_1)\sqcup 1$ |
 | `omega` | $\omega$ |
 | `omega1-omega` | $\omega_1\sqcup\omega$ |
 | `omega1` | $\omega_1$ |
@@ -286,7 +330,17 @@ The same argument identifies the group for $Z\sqcup 1$.
 Thus the group of $Y$ is always isomorphic to that of $Z$.
 
 For a split final summand, closed points and nonempty countable
-closed sets can be tested in each component separately. Otherwise
+closed sets can be tested in each component separately. Both
+components are ultraconnected, giving
+[dimension at most one](../../content/theorems/artinian-split-end-dimension.md).
+One component is countable, so [pseudonormality fails](../../content/theorems/artinian-split-end-pseudonormal.md).
+Only `fork` has two closed points, with a common generisation.
+The [single closed point](../../content/theorems/artinian-split-end-collectionwise.md)
+and no-closed-point cases are collectionwise Hausdorff. In `fork`
+the lower summand $P$ has [no closed point](../../content/theorems/fixed-point-property-implies-has-closed-point.md)
+and hence admits a
+[fixed-point-free map extending to the sum](../../content/theorems/artinian-split-end-fixed-point.md).
+For a single upper component
 use the [ordinal tails](../../content/theorems/ordinal-lower-closed-tails.md)
 or the grid. For the product we apply the
 [homeomorphism group calculation](../../content/theorems/product-initial-chain-actions.md)
@@ -294,6 +348,26 @@ and the tests for [collectionwise Hausdorffness](../../content/theorems/product-
 and [pseudonormality](../../content/theorems/product-nonpseudonormal-factor.md).
 The generic point of $Y$ is fixed. An application contributes only
 if propagation determines every sign of the product.
+
+The [attachment calculation](attachments.py) uses the factorisation
+even if the same product profile already has another witness.
+In `attach(product(X,Y),b)` we apply the
+[product extension](../../content/theorems/artinian-product-closed-cut-points.md)
+with cut point parameter $b$. When $Y$ has a closed point this requires
+$b=1$. Otherwise we can take $b=0$ or $1$, obtaining a cut point
+exactly when the product is connected and $b=1$. The calculation
+records whether $X$ is discrete and whether $Y$ is ultraconnected,
+since the resulting extremal disconnectedness and dimension can
+depend on those signs.
+
+For a connected product without closed points we also use
+[`branch(product(X,Y),b)`](../../content/theorems/artinian-cut-point-pseudonormal-choice.md).
+The new space has a cut point and still no closed point. When
+$b=0$ the construction requires failure of countable compactness
+and gives failure of pseudonormality. When $b=1$ we require that
+all nonempty closed sets of $Y$ be uncountable and obtain
+pseudonormality. We keep this information with the chosen $Y$
+even when several choices give the same product profile.
 
 ## Constructions and hypotheses
 

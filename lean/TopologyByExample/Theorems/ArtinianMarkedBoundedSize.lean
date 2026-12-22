@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ArtinianMarkedBounded
+import TopologyByExample.Theorems.ArtinianMarkedPeriodic
 import Mathlib.Tactic.NormNum
 
 /-!
@@ -61,8 +62,8 @@ structure Bounded (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y]
   paths : ¬LocallyInjectivelyPathConnectedSpace Y
   /-- The group cannot be countable. -/
   uncountable : ¬CountableHomeomorphismGroup Y
-  /-- Torsion in the quotient suffices. -/
-  torsion : TorsionHomeomorphismGroup X → TorsionHomeomorphismGroup Y
+  /-- Each homeomorphism group is torsion exactly when the other is. -/
+  torsion : TorsionHomeomorphismGroup X ↔ TorsionHomeomorphismGroup Y
   /-- Three-point fibres force noncommutativity. -/
   nonabelian : 3 ≤ n → ¬AbelianHomeomorphismGroup Y
   /-- Two-point fibres over a rigid base suffice for commutativity. -/
@@ -87,7 +88,7 @@ theorem bounded (h : IndiscreteFibres m p) {n : ℕ} (hn : 2 ≤ n)
   have hX : ℵ₀ ≤ #X := aleph0_le_mk X
   refine ⟨⟨h.quotientHomeomorph⟩, h.artinian_iff.mpr inferInstance,
     fun hy ↦ he' (h.t0_iff.mp hy e), ?_, ?_, h.second_iff, h.weight_iff, ?_, ?_,
-    pseudo_countable h (fun x ↦ (hf x).le), ?_, ?_, ?_, fun _ ↦ bounded_torsion h hb,
+    pseudo_countable h (fun x ↦ (hf x).le), ?_, ?_, ?_, periodic_iff h hs hm hb,
     ?_, ?_⟩
   · exact le_antisymm ((h.cardinality_le hX).mpr
       ⟨le_rfl, fun x ↦ (hf x).le.trans hX⟩) (mk_le_of_surjective h.surjective)
