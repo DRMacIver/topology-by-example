@@ -45,15 +45,16 @@ coordinate, identifying the same face across parents.
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1 | 1 | 0 | 0 |
 | 2 | 40 | 40 | 0 | 0 |
-| 3 | 768 | 744 | 24 | 0 |
-| 4 | 9,444 | 7,143 | 1,509 | 792 |
+| 3 | 768 | 747 | 21 | 0 |
+| 4 | 9,444 | 7,437 | 1,320 | 687 |
 
 The [private leaves and chains](growth.md#private-leaves-and-rigid-extensions)
 and [five-point correction](growth.md#a-five-point-euler-correction) together
 reduced the number of missing triple assignments from 98 to 42. The
-[chain extension](growth.md#the-chain-extension) fills 18 more and leaves 24.
-The 1,509 quadruples ready to work on lack 2,233 assignments. The
-other 792 become eligible as the missing triples are completed.
+[chain extension](growth.md#the-chain-extension) fills 18 more, and the
+[stars of chains](growth.md#stars-of-chains) fill three, which leaves 21.
+The 1,320 quadruples ready to work on lack 1,984 assignments. The
+other 687 become eligible as the missing triples are completed.
 
 A separate test starts with 704 cubes of dimension 33 and joins pairs
 of compatible additions. It excludes 120 of 140 joins. The other 20
@@ -64,7 +65,7 @@ settles the consistency direction of TBE-OP-11337. A ZFC construction
 is still needed here. Neither the consistency result nor the lack of
 a ZFC witness excludes these joins from the global search.
 
-## The 24 missing assignments
+## The 21 missing assignments
 
 Every entry requires `+torsion-homeomorphism-group`. Choose the first
 sign in a row and **one** partner in the same row. The signs refer to
@@ -77,9 +78,8 @@ homeomorphism of finite order.
 | --- | --- | ---: |
 | `+finitely-many-orbits` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countable-pi-character`, `-cozero-complemented`, `-density-at-most-c`, `-finitely-generated-fundamental-group`, `-k2-space`, `-locally-connected`, `-meta-lindelof`, `-radial`, `-weakly-lindelof`, `-countable-extent` | 12 |
 | `-h-space` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countably-metacompact`, `-density-at-most-c`, `-meta-lindelof`, `-weakly-lindelof`, `-countable-extent`, `-quasi-sober`, `-well-filtered` | 9 |
-| `-weakly-lindelof` | `+euler-characteristic-zero`, `+finitely-generated-homology`, `+pseudocompact` | 3 |
 
-Twenty incomplete triples occur in all twenty extensions. Each
+Seventeen incomplete triples occur in all twenty extensions. Each
 of the other four occurs in ten. They are the two involving countable
 extent and the two involving quasi-sobriety or well-filteredness.
 All entries are gaps in the construction search. None has been used as
@@ -98,7 +98,7 @@ even when the list of properties is unchanged.
 
 | Run | Revision | Input fingerprint |
 | --- | --- | --- |
-| Torsion faces | `f6e21ded` | `d4afbfe612d0e91bc6467f399fc0ffdba145fccc90ab05e711d23702f872ad59` |
+| Torsion faces | `24cf8b6d` | `09917ce2c2ed536437785631484a2ca3ad8d0e0b3635f984124e6a1d0176a047` |
 | Global bound | `e60217fab` | `42f5288c6ea7929dc5ea513ae944f58f4094200e9bd94fd86931f89601790c77` |
 
 ```sh
@@ -155,18 +155,12 @@ the counts above.
    structure, which [passes to factors](../../content/theorems/product-h-space.md).
    Try the [rigid cardinal-labelled tree](../../content/spaces/rigid-cardinal-tree/index.md)
    for $Y$ first. Check the required failure on each product separately.
-2. **Find a rigid space that is not weakly Lindelöf.** The three remaining
-   assignments outside the first two rows of the table need this together
-   with pseudocompactness, finitely generated homology or, after
-   adding the five-point space, vanishing Euler characteristic. The
-   [chain extension](growth.md#the-chain-extension) of a separable space is
-   separable, so it cannot help. A candidate is the following order with its
-   upper sets as open sets. Take a point $r$, and for each
-   $\alpha<\omega_1$ a chain of order type $\alpha+1$ whose least point also
-   lies below $r$. The chains have distinct types, which suggests rigidity.
-   Collapsing each chain to its least point and then everything to $r$
-   suggests contractibility. The least neighbourhoods of the least points
-   suggest failure of the weak Lindelöf property.
+2. **Look for variants of the stars of chains for the quadruples.** The two
+   [stars of chains](growth.md#stars-of-chains) are neither semiregular nor
+   quasi-sober nor finite-dimensional. Many missing quadruples with
+   `-weakly-lindelof` ask for one of these properties. Reversing the order of
+   each chain, with the new least point still below $r$, would leave no
+   infinite increasing sequence, which suggests a sober space.
 3. **For large spaces with finitely many orbits**, try to generalise the
    [incidence construction](../../content/families/incidence-spaces/index.md).
    The countable construction uses finite multiplicities to
@@ -189,4 +183,4 @@ of extensions of these parents, resume the unrestricted branch and
 bound from smaller validated faces.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
-It was updated for the chain extension by Claude (Anthropic's AI model) under the same direction.
+It was updated for the chain extension and the stars of chains by Claude (Anthropic's AI model) under the same direction.

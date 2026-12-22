@@ -2810,6 +2810,34 @@ All twenty extensions remain open, so the best cube still has dimension 34.
 uv run pytest -n 0 tests/test_full_cubes.py -k chain_extensions
 ```
 
+### Stars of chains
+
+Every chain extension of a separable space is separable, so another
+construction is needed for a space which is not weakly Lindelöf. For each
+$\alpha<\omega_1$ take a chain of order type $\alpha+1$, and put one further
+point $r$ above the least point of every chain. The upper sets form the
+topology of a [star of chains](../../content/spaces/omega-one-chain-star/index.md).
+It is [rigid](../../content/spaces/omega-one-chain-star/rigid.md), because the
+chains have different lengths,
+[contractible](../../content/spaces/omega-one-chain-star/contractible.md), and
+[not weakly Lindelöf](../../content/spaces/omega-one-chain-star/weakly-lindelof.md),
+because the longer chains end in isolated points. Using a
+[larger ordinal](../../content/spaces/large-chain-star/index.md) gives a space of
+size greater than $2^{\mathfrak c}$ and density greater than $\mathfrak c$.
+
+Together with a torsion homeomorphism group these give `-weakly-lindelof` with
+`+finitely-generated-homology` and `+pseudocompact`, and with
+`+euler-characteristic-zero` after adding the
+[five-point space](#a-five-point-euler-correction). This fills three more of
+the missing assignments, leaving 21. Replaying from the empty cube validates
+**747 of 768** triples and **7,437 of 9,444** quadruples. Of the remaining
+quadruples, 1,320 lack witnesses and 687 await a smaller face. All twenty
+extensions remain open, so the best cube still has dimension 34.
+
+```sh
+uv run pytest -n 0 tests/test_full_cubes.py -k chain_stars
+```
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
