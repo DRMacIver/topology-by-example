@@ -29,6 +29,8 @@ The two examples illustrate different obstructions.
   gives the [finite observation hypothesis](../../content/theorems/cohen-finite-tests.md)
   together with cov(ℳ) > ℵ₁. It supplies the assumptions for the
   [single-selection example at ℵ₁](../../content/theorems/stationary-escape-k-rothberger.md).
+  The [iterated random model](model-a/research.md) supplies the same
+  hypotheses together with non(ℳ) > ℵ₁ and the absence of Luzin sets.
 
 Requiring each compact set to be caught at all sufficiently late rounds
 makes a difference. This [gives groupability](../../content/theorems/eventual-compact-groupable.md)

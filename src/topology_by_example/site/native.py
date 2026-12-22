@@ -856,7 +856,7 @@ def space_pages(site: Site) -> Any:
 
         value_refs: dict[str, str] | None = None
         for pid, v in sp.values.items():
-            if v.references or getattr(v, "sources", ()) or getattr(v, "cross_ids", None):
+            if v.references or v.sources:
                 pr = proof_refs(site, v, root)
                 if pr:
                     if value_refs is None:
@@ -887,7 +887,7 @@ def space_pages(site: Site) -> Any:
             f'{space_links[o]}: {diff_html(diff, root)}'
             for o, diff in sim_entries
         ]
-        if sp.references or getattr(sp, "sources", ()) or getattr(sp, "cross_ids", None):
+        if sp.references or sp.cross_ids:
             references_html = [str(site_ref_html(r, root)) for r in site_refs(sp)]
         else:
             references_html = []

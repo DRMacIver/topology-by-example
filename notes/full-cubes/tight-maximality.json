@@ -1,0 +1,4452 @@
+[
+ {
+  "forbidden": {
+   "2-markov-menger": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "2-markov-menger-implies-strategically-menger",
+   "lindelof-implies-para-lindelof",
+   "menger-implies-lindelof",
+   "para-lindelof-implies-meta-lindelof",
+   "strategically-menger-implies-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "abelian-fundamental-group": true,
+   "torsion-free-fundamental-group": false,
+   "torsion-free-homology": true
+  },
+  "theorems": [
+   "abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group"
+  ]
+ },
+ {
+  "forbidden": {
+   "abelian-homeomorphism-group": true,
+   "cardinality-at-most-2-to-c": false,
+   "countable-tightness": true,
+   "density-at-most-c": true,
+   "semiregular": true
+  },
+  "theorems": [
+   "semiregular-tight-small-density-abelian-homeomorphism-group-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "acyclic": true,
+   "finitely-generated-homology": false
+  },
+  "theorems": [
+   "acyclic-implies-finitely-generated-homology"
+  ]
+ },
+ {
+  "forbidden": {
+   "admits-topological-group-structure": true,
+   "closed-discrete-continuum": true,
+   "euler-characteristic-zero": true,
+   "has-isolated-point": true
+  },
+  "theorems": [
+   "admits-group-structure-sigma-compact-weakly-locally-compact-implies-countable-chain-condition",
+   "admits-topological-group-structure-implies-bihomogeneous",
+   "bihomogeneous-implies-homogeneous",
+   "bihomogeneous-implies-r0",
+   "cardinality-less-than-c-implies-not-closed-discrete-continuum",
+   "closed-discrete-continuum-implies-has-closed-point",
+   "conditions-imply-perfectly-normal-t1",
+   "countable-chain-condition-discrete-implies-countable",
+   "countable-implies-cardinality-less-than-c",
+   "cw-complex-implies-perfectly-normal",
+   "cw-complex-separable-implies-sigma-compact",
+   "discrete-implies-cw-complex",
+   "discrete-implies-extremally-disconnected",
+   "discrete-implies-weakly-locally-compact",
+   "euler-characteristic-zero-has-countable-dispersion-set-r0-implies-separable",
+   "extremally-disconnected-implies-f-space",
+   "f-space-perfectly-normal-t1-implies-has-countable-dispersion-set",
+   "homogeneous-has-closed-point-implies-t1",
+   "homogeneous-has-isolated-point-implies-discrete"
+  ]
+ },
+ {
+  "forbidden": {
+   "admits-topological-group-structure": true,
+   "finitely-many-orbits": false
+  },
+  "theorems": [
+   "admits-topological-group-structure-implies-bihomogeneous",
+   "bihomogeneous-implies-homogeneous",
+   "homogeneous-implies-finitely-many-orbits"
+  ]
+ },
+ {
+  "forbidden": {
+   "aleph-space": true,
+   "coherent": false
+  },
+  "theorems": [
+   "aleph-space-implies-regular-hausdorff",
+   "regular-hausdorff-implies-regular",
+   "regular-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "aleph-zero-space": true,
+   "closed-discrete-continuum": true
+  },
+  "theorems": [
+   "aleph-zero-space-implies-countable-k-network",
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "countable-k-network-implies-countable-network",
+   "countable-network-implies-hereditarily-lindelof",
+   "countable-spread-implies-countable-extent",
+   "hereditarily-lindelof-implies-countable-spread"
+  ]
+ },
+ {
+  "forbidden": {
+   "aleph-zero-space": true,
+   "coherent": false
+  },
+  "theorems": [
+   "aleph-zero-space-implies-countable-k-network",
+   "aleph-zero-space-implies-regular-hausdorff",
+   "completely-normal-implies-coherent",
+   "countable-k-network-implies-countable-network",
+   "countable-network-implies-hereditarily-lindelof",
+   "hereditarily-lindelof-regular-implies-hereditarily-paracompact",
+   "hereditarily-paracompact-t2-implies-completely-normal",
+   "regular-hausdorff-implies-regular",
+   "regular-hausdorff-implies-t2"
+  ]
+ },
+ {
+  "forbidden": {
+   "alexandrov": true,
+   "alpha-4": false
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "first-countable-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "almost-discrete": true,
+   "baire": false
+  },
+  "theorems": [
+   "almost-discrete-implies-scattered",
+   "scattered-implies-baire"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-1": true,
+   "alpha-4": false
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-1-5": true,
+   "alpha-4": false
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-2": true,
+   "alpha-4": false
+  },
+  "theorems": [
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-3": true,
+   "alpha-4": false
+  },
+  "theorems": [
+   "alpha-3-implies-alpha-4"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "anticompact": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "anticompact-implies-no-injective-convergent-sequence",
+   "not-has-nontrivial-convergent-sequence-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "arc-connected": true,
+   "finite-dimensional": true,
+   "quasi-sober": false
+  },
+  "theorems": [
+   "arc-connected-implies-t1",
+   "finite-dimensional-t1-implies-sober",
+   "sober-implies-quasi-sober"
+  ]
+ },
+ {
+  "forbidden": {
+   "arc-connected": true,
+   "coherent": false,
+   "collectionwise-hausdorff": true
+  },
+  "theorems": [
+   "arc-connected-implies-t1",
+   "collectionwise-hausdorff-t1-implies-t2",
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "t2-implies-k1-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "artinian": true,
+   "closed-discrete-continuum": true
+  },
+  "theorems": [
+   "artinian-implies-hereditarily-separable",
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "hereditarily-separable-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "artinian": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "artinian-implies-alexandrov",
+   "first-countable-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "aspherical": true,
+   "countably-metacompact": true,
+   "finite-dimensional": true,
+   "meta-lindelof": true,
+   "semilocally-contractible": true,
+   "torsion-free-fundamental-group": false
+  },
+  "theorems": [
+   "finite-dimension-compact-images-contractions"
+  ]
+ },
+ {
+  "forbidden": {
+   "at-least-four-points": false,
+   "cardinality-at-most-2-to-c": false
+  },
+  "theorems": [
+   "cardinality-less-than-c-implies-cardinality-at-most-2-to-c",
+   "countable-implies-cardinality-less-than-c",
+   "finite-implies-countable",
+   "infinite-implies-at-least-four-points"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "at-least-three-points": false
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "at-least-four-points-implies-at-least-three-points",
+   "finite-implies-alexandrov",
+   "first-countable-implies-alpha-1",
+   "infinite-implies-at-least-four-points"
+  ]
+ },
+ {
+  "forbidden": {
+   "b-space": true,
+   "cozero-complemented": false
+  },
+  "theorems": [
+   "b-space-implies-c-space",
+   "basically-disconnected-implies-cozero-complemented",
+   "c-space-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "basically-disconnected": true,
+   "cozero-complemented": false
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented"
+  ]
+ },
+ {
+  "forbidden": {
+   "below-measurable": false,
+   "cardinality-at-most-2-to-c": true
+  },
+  "theorems": [
+   "cardinality-at-most-2-to-c-implies-below-measurable"
+  ]
+ },
+ {
+  "forbidden": {
+   "biconnected": true,
+   "closed-discrete-continuum": true,
+   "collectionwise-hausdorff": true,
+   "euler-characteristic-zero": true
+  },
+  "theorems": [
+   "aspherical-free-abelian-euler-fg-homology",
+   "biconnected-implies-abelian-fundamental-group",
+   "biconnected-implies-aspherical",
+   "biconnected-implies-finite-fundamental-group",
+   "biconnected-implies-torsion-free-fundamental-group",
+   "biconnected-t2-implies-totally-path-disconnected",
+   "cardinality-less-than-c-implies-not-closed-discrete-continuum",
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "collectionwise-hausdorff-t1-implies-t2",
+   "countable-implies-cardinality-less-than-c",
+   "dispersion-point-implies-countable-dispersion-set",
+   "euler-characteristic-zero-has-countable-dispersion-set-collectionwise-hausdorff-implies-countable-extent",
+   "finite-fundamental-group-implies-finitely-generated-fundamental-group",
+   "finite-implies-countable",
+   "not-t1-biconnected-not-dispersion-implies-finite",
+   "totally-path-disconnected-finitely-generated-homology-implies-finite"
+  ]
+ },
+ {
+  "forbidden": {
+   "biconnected": true,
+   "cozero-complemented": false,
+   "locally-connected": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "biconnected-locally-connected-implies-strongly-connected",
+   "strongly-connected-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "bihomogeneous": true,
+   "compact-open-homeo-group": false,
+   "has-isolated-point": true
+  },
+  "theorems": [
+   "bihomogeneous-implies-homogeneous",
+   "discrete-implies-compact-open-homeo-group",
+   "homogeneous-has-isolated-point-implies-discrete"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "c-space": true,
+   "countable-tightness": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "countable-tightness-c-space-implies-first-countable",
+   "first-countable-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-2-to-c": true,
+   "cardinality-at-most-2-to-c": false
+  },
+  "theorems": [
+   "cardinality-2-to-c-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-aleph-one": true,
+   "density-at-most-c": false
+  },
+  "theorems": [
+   "cardinality-aleph-one-implies-cardinality-at-most-c",
+   "cardinality-at-most-c-implies-density-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-c": true,
+   "density-at-most-c": false
+  },
+  "theorems": [
+   "cardinality-at-most-c-implies-density-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-c": true,
+   "density-at-most-c": false
+  },
+  "theorems": [
+   "cardinality-at-most-c-implies-density-at-most-c",
+   "cardinality-c-implies-cardinality-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "cardinality-less-than-2-to-c": true
+  },
+  "theorems": [
+   "cardinality-less-than-2-to-c-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-less-than-c": true,
+   "closed-discrete-continuum": true
+  },
+  "theorems": [
+   "cardinality-less-than-c-implies-not-closed-discrete-continuum"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-less-than-c": true,
+   "cozero-complemented": false,
+   "finitely-generated-homology": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "cardinality-less-than-c-implies-strongly-zero-dimensional",
+   "finitely-generated-homology-implies-open-components",
+   "strongly-zero-dimensional-open-components-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "baire": false,
+   "cech-complete": true
+  },
+  "theorems": [
+   "cech-complete-implies-strongly-choquet",
+   "strongly-choquet-implies-baire"
+  ]
+ },
+ {
+  "forbidden": {
+   "cgwh": true,
+   "coherent": false
+  },
+  "theorems": [
+   "cgwh-implies-kc-space",
+   "kc-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "countable-extent": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "limit-point-compact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "limit-point-compact-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-retracts": true,
+   "h-space": false,
+   "has-isolated-point": true
+  },
+  "theorems": [
+   "closed-retracts-implies-t1",
+   "r0-isolated-implies-h-space",
+   "t1-implies-r0"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "collectionwise-normal": true,
+   "pseudocompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "collectionwise-normal-implies-normal",
+   "limit-point-compact-implies-countable-extent",
+   "normal-pseudocompact-implies-limit-point-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-normal": true,
+   "countably-metacompact": true,
+   "meta-lindelof": true,
+   "pseudocompact": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "collectionwise-normal-implies-normal",
+   "compact-implies-sigma-compact",
+   "countably-compact-meta-lindelof-implies-compact",
+   "lindelof-implies-weakly-lindelof",
+   "normal-countably-metacompact-implies-countably-paracompact",
+   "normal-countably-paracompact-pseudocompact-implies-countably-compact",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "compact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "compact-implies-countably-compact",
+   "countably-compact-implies-limit-point-compact",
+   "limit-point-compact-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "compact": true,
+   "countable-extent": false
+  },
+  "theorems": [
+   "compact-implies-countably-compact",
+   "countably-compact-implies-limit-point-compact",
+   "limit-point-compact-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "compact": true,
+   "limit-point-compact": false
+  },
+  "theorems": [
+   "compact-implies-countably-compact",
+   "countably-compact-implies-limit-point-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "compact-open-basis": true,
+   "countable-pi-character": false,
+   "countable-tightness": true,
+   "semiregular": true
+  },
+  "theorems": [
+   "compact-open-basis-implies-locally-compact",
+   "core-compact-semiregular-tightness-pi-character",
+   "locally-compact-implies-core-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "complete-linearly-orderable": true
+  },
+  "theorems": [
+   "complete-linearly-orderable-implies-linearly-orderable",
+   "completely-normal-implies-coherent",
+   "linearly-orderable-implies-completely-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "completely-metrizable": true,
+   "countable-pi-character": false
+  },
+  "theorems": [
+   "completely-metrizable-implies-metrizable",
+   "developable-implies-first-countable",
+   "first-countable-implies-countable-pi-character",
+   "metrizable-implies-developable"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "completely-normal": true,
+   "pseudocompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "completely-normal-implies-normal",
+   "limit-point-compact-implies-countable-extent",
+   "normal-pseudocompact-implies-limit-point-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "completely-normal": true
+  },
+  "theorems": [
+   "completely-normal-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "completely-normal-hausdorff": true
+  },
+  "theorems": [
+   "completely-normal-hausdorff-implies-completely-normal",
+   "completely-normal-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "completely-regular": true
+  },
+  "theorems": [
+   "completely-regular-implies-regular",
+   "regular-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "connected": true,
+   "finitely-generated-fundamental-group": false,
+   "finitely-generated-homology": true,
+   "h-space": true,
+   "semilocally-contractible": true
+  },
+  "theorems": [
+   "abelian-fundamental-group-finitely-generated-homology-implies-finitely-generated-fundamental-group",
+   "open-path-components-connected-implies-path-connected",
+   "path-connected-h-space-implies-abelian-fundamental-group",
+   "semilocally-contractible-implies-open-path-components"
+  ]
+ },
+ {
+  "forbidden": {
+   "connected-quasicomponents": false,
+   "euler-characteristic-zero": true
+  },
+  "theorems": [
+   "euler-characteristic-zero-implies-open-components",
+   "open-components-implies-connected-quasicomponents"
+  ]
+ },
+ {
+  "forbidden": {
+   "contains-beta-nat": true,
+   "countable-tightness": true
+  },
+  "theorems": [
+   "contains-beta-nat-implies-not-countable-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "continuum-space": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "compact-implies-countably-compact",
+   "continuum-space-implies-compact",
+   "countably-compact-implies-limit-point-compact",
+   "limit-point-compact-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "continuum-space": true
+  },
+  "theorems": [
+   "compact-implies-paracompact",
+   "completely-regular-implies-regular",
+   "continuum-space-implies-compact",
+   "continuum-space-implies-t2",
+   "dieudonne-complete-implies-completely-regular",
+   "paracompact-t2-implies-dieudonne-complete",
+   "regular-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "contractible": true,
+   "euler-characteristic-zero": true
+  },
+  "theorems": [
+   "acyclic-implies-rationally-acyclic",
+   "contractible-implies-acyclic",
+   "rationally-acyclic-implies-not-euler-characteristic-zero"
+  ]
+ },
+ {
+  "forbidden": {
+   "core-compact": true,
+   "countable-pi-character": false,
+   "countable-tightness": true,
+   "semiregular": true
+  },
+  "theorems": [
+   "core-compact-semiregular-tightness-pi-character"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "corson-compact": true
+  },
+  "theorems": [
+   "completely-regular-implies-regular",
+   "corson-compact-implies-embeds-in-w-group",
+   "embeds-in-w-group-implies-completely-regular",
+   "regular-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "cosmic": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "cosmic-implies-countable-network",
+   "countable-network-implies-hereditarily-lindelof",
+   "countable-spread-implies-countable-extent",
+   "hereditarily-lindelof-implies-countable-spread"
+  ]
+ },
+ {
+  "forbidden": {
+   "cosmic": true,
+   "countable-extent": false
+  },
+  "theorems": [
+   "cosmic-implies-countable-network",
+   "countable-network-implies-hereditarily-lindelof",
+   "countable-spread-implies-countable-extent",
+   "hereditarily-lindelof-implies-countable-spread"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "cosmic": true
+  },
+  "theorems": [
+   "completely-normal-implies-coherent",
+   "cosmic-implies-countable-network",
+   "cosmic-implies-regular-hausdorff",
+   "countable-network-implies-hereditarily-lindelof",
+   "hereditarily-lindelof-regular-implies-hereditarily-paracompact",
+   "hereditarily-paracompact-t2-implies-completely-normal",
+   "regular-hausdorff-implies-regular",
+   "regular-hausdorff-implies-t2"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable": true,
+   "countable-dimensional": false
+  },
+  "theorems": [
+   "countable-implies-countable-dimensional"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-chain-condition": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "countable-chain-condition-implies-weakly-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-dense-homogeneous": false,
+   "density-at-most-c": false
+  },
+  "theorems": [
+   "not-separable-implies-countable-dense-homogeneous",
+   "separable-implies-density-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "countable-endomorphisms": true
+  },
+  "theorems": [
+   "cardinality-less-than-c-implies-not-closed-discrete-continuum",
+   "countable-endomorphisms-implies-countable",
+   "countable-implies-cardinality-less-than-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "collectionwise-hausdorff": true,
+   "countable-endomorphisms": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "countable-endomorphisms-implies-countable",
+   "countable-endomorphisms-not-t1-implies-noetherian",
+   "countable-t1-implies-gdelta-diagonal",
+   "gdelta-diagonal-t2-implies-strongly-kc",
+   "kc-implies-coherent",
+   "noetherian-implies-coherent",
+   "strongly-kc-implies-kc-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "limit-point-compact": true
+  },
+  "theorems": [
+   "limit-point-compact-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-fan-tightness": true,
+   "countable-tightness": false
+  },
+  "theorems": [
+   "countable-fan-tightness-implies-countable-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-homeomorphism-group": true,
+   "finitely-many-orbits": true
+  },
+  "theorems": [
+   "cardinality-less-than-c-implies-cardinality-at-most-2-to-c",
+   "countable-homeo-finitely-many-orbits-implies-countable",
+   "countable-implies-cardinality-less-than-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-k-network": true,
+   "countable-tightness": false
+  },
+  "theorems": [
+   "countable-k-network-implies-countable-network",
+   "countable-network-implies-hereditarily-separable",
+   "hereditarily-separable-implies-countable-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-network": true,
+   "density-at-most-c": false
+  },
+  "theorems": [
+   "countable-network-implies-hereditarily-separable",
+   "hereditarily-separable-implies-separable",
+   "separable-implies-density-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-pi-character": false,
+   "countable-pi-weight": true
+  },
+  "theorems": [
+   "countable-pi-weight-implies-countable-pi-character"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-dimensional": false,
+   "countable-pi-character": true,
+   "countable-sets-closed": true
+  },
+  "theorems": [
+   "countable-pi-character-countable-sets-closed-implies-discrete",
+   "cw-complex-implies-countable-dimensional",
+   "discrete-implies-cw-complex"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-spread": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "countable-chain-condition-implies-weakly-lindelof",
+   "countable-spread-implies-countable-chain-condition"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-strong-fan-tightness": true,
+   "countable-tightness": false
+  },
+  "theorems": [
+   "countable-fan-tightness-implies-countable-tightness",
+   "countable-strong-fan-tightness-implies-countable-fan-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-compact": true,
+   "countably-metacompact": false
+  },
+  "theorems": [
+   "countably-compact-implies-countably-paracompact",
+   "countably-paracompact-implies-countably-metacompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "countably-infinite": true
+  },
+  "theorems": [
+   "cardinality-less-than-c-implies-not-closed-discrete-continuum",
+   "countable-implies-cardinality-less-than-c",
+   "countably-infinite-implies-countable"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countably-infinite": true
+  },
+  "theorems": [
+   "cardinality-less-than-c-implies-cardinality-at-most-2-to-c",
+   "countable-implies-cardinality-less-than-c",
+   "countably-infinite-implies-countable"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "countably-paracompact": true
+  },
+  "theorems": [
+   "countably-paracompact-implies-countably-metacompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": true,
+   "cut-point-space": true,
+   "semiregular": false,
+   "weakly-locally-compact": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "cut-point-space-collectionwise-hausdorff-t1",
+   "regular-implies-semiregular",
+   "t2-weakly-locally-compact-implies-regular"
+  ]
+ },
+ {
+  "forbidden": {
+   "cw-complex": true,
+   "k2-space": false
+  },
+  "theorems": [
+   "cw-complex-implies-sequential",
+   "sequential-implies-k2-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-tightness": true,
+   "d-space": true,
+   "density-at-most-c": true,
+   "semiregular": true
+  },
+  "theorems": [
+   "d-space-implies-t0",
+   "semiregular-tight-small-density-t0-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "developable": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "developable-implies-first-countable",
+   "first-countable-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "dieudonne-complete": true,
+   "pseudocompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "compact-implies-countably-compact",
+   "countably-compact-implies-limit-point-compact",
+   "dieudonne-complete-pseudocompact-implies-compact",
+   "limit-point-compact-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "dieudonne-complete": true,
+   "quasi-sober": false
+  },
+  "theorems": [
+   "completely-regular-implies-regular",
+   "dieudonne-complete-implies-completely-regular",
+   "r1-implies-quasi-sober",
+   "regular-implies-r1"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "countable-extent": true,
+   "dieudonne-complete": true
+  },
+  "theorems": [
+   "completely-regular-implies-regular",
+   "dieudonne-complete-implies-completely-regular",
+   "regular-countable-extent-implies-collectionwise-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "dieudonne-complete": true
+  },
+  "theorems": [
+   "completely-regular-implies-regular",
+   "dieudonne-complete-implies-completely-regular",
+   "regular-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "dim-at-most-one": true,
+   "finite-dimensional": false
+  },
+  "theorems": [
+   "dim-at-most-one-implies-finite-dimensional"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "discrete": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "cw-complex-ultraparacompact-implies-alpha-1-5",
+   "discrete-implies-cw-complex",
+   "discrete-implies-ultraparacompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "dispersion-free": false,
+   "finitely-generated-fundamental-group": false
+  },
+  "theorems": [
+   "biconnected-implies-finite-fundamental-group",
+   "dispersion-point-implies-biconnected",
+   "finite-fundamental-group-implies-finitely-generated-fundamental-group",
+   "not-has-dispersion-point-implies-dispersion-free"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "baire": false,
+   "door": true
+  },
+  "theorems": [
+   "almost-discrete-implies-scattered",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "anticompact-implies-no-injective-convergent-sequence",
+   "door-not-anticompact-implies-almost-discrete",
+   "not-has-nontrivial-convergent-sequence-implies-alpha-1",
+   "scattered-implies-baire"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "dowker": true
+  },
+  "theorems": [
+   "closed-retracts-implies-t1",
+   "completely-regular-implies-regular",
+   "dowker-implies-normal-hausdorff",
+   "normal-hausdorff-implies-normal",
+   "normal-hausdorff-implies-t2",
+   "normal-r0-implies-completely-regular",
+   "regular-implies-coherent",
+   "t1-implies-r0",
+   "t2-implies-closed-retracts"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "dyadic": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "collectionwise-hausdorff-countable-chain-condition-implies-countable-extent",
+   "compact-implies-countably-compact",
+   "countably-compact-t2-implies-collectionwise-hausdorff",
+   "dyadic-implies-ccc",
+   "dyadic-implies-compact",
+   "dyadic-implies-t2"
+  ]
+ },
+ {
+  "forbidden": {
+   "dyadic": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "countable-chain-condition-implies-weakly-lindelof",
+   "dyadic-implies-ccc"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "eberlein-compact": true
+  },
+  "theorems": [
+   "compact-implies-weakly-locally-compact",
+   "completely-regular-implies-regular",
+   "core-compact-countable-tightness-fan",
+   "corson-compact-implies-compact",
+   "corson-compact-implies-embeds-in-w-group",
+   "corson-compact-implies-frechet-urysohn",
+   "eberlein-compact-implies-corson-compact",
+   "embeds-in-w-group-implies-completely-regular",
+   "frechet-urysohn-countable-fan-tightness-implies-alpha-4",
+   "frechet-urysohn-implies-sequential",
+   "locally-compact-implies-core-compact",
+   "regular-weakly-locally-compact-implies-locally-compact",
+   "sequential-implies-countable-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "embeddable-in-euclidean-space": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "countable-k-network-implies-countable-network",
+   "countable-network-implies-hereditarily-lindelof",
+   "countable-spread-implies-countable-extent",
+   "embeddable-in-euclidean-space-implies-second-countable",
+   "hereditarily-lindelof-implies-countable-spread",
+   "second-countable-implies-countable-k-network"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "embeddable-in-euclidean-space": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "developable-implies-first-countable",
+   "embeddable-in-euclidean-space-implies-metrizable",
+   "first-countable-implies-alpha-1",
+   "metrizable-implies-developable"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "embeddable-in-real-line": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "embeddable-in-real-line-implies-go-space",
+   "go-space-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "embeds-in-w-group": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "embeds-in-w-group-implies-w-space",
+   "w-space-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "empty-space-property": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "at-least-four-points-implies-at-least-three-points",
+   "at-least-three-points-implies-nontrivial",
+   "empty-implies-subsingleton",
+   "finite-implies-alexandrov",
+   "first-countable-implies-alpha-1",
+   "infinite-implies-at-least-four-points"
+  ]
+ },
+ {
+  "forbidden": {
+   "cozero-complemented": false,
+   "extremally-disconnected": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "extremally-disconnected-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "cozero-complemented": false,
+   "euler-characteristic-zero": true,
+   "f-space": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "f-space-euler-characteristic-zero-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "finite": true
+  },
+  "theorems": [
+   "anticompact-k-omega-1-space-implies-cardinality-less-than-2-to-c",
+   "cardinality-less-than-2-to-c-implies-cardinality-at-most-2-to-c",
+   "compact-implies-k-omega-1-space",
+   "finite-implies-anticompact",
+   "finite-implies-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "baire": false,
+   "finite-cantor-bendixson-rank": true
+  },
+  "theorems": [
+   "finite-cantor-bendixson-rank-implies-scattered",
+   "scattered-implies-baire"
+  ]
+ },
+ {
+  "forbidden": {
+   "finite-fundamental-group": true,
+   "finitely-generated-fundamental-group": false
+  },
+  "theorems": [
+   "finite-fundamental-group-implies-finitely-generated-fundamental-group"
+  ]
+ },
+ {
+  "forbidden": {
+   "baire": false,
+   "finite-homeomorphism-group": true,
+   "finitely-many-orbits": true
+  },
+  "theorems": [
+   "finite-homeo-finitely-many-orbits-implies-finite",
+   "finite-implies-baire"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "finitely-many-open-sets": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "finitely-many-open-sets-implies-alexandrov",
+   "first-countable-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "first-countable": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "first-countable-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "fixed-point-property": true,
+   "homeomorphism-fixed-point-property": false
+  },
+  "theorems": [
+   "fixed-point-property-implies-hfpp"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "frechet-urysohn": true
+  },
+  "theorems": [
+   "frechet-urysohn-implies-sequential",
+   "sequential-implies-countable-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "fully-normal": true,
+   "pseudocompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "compact-implies-countably-compact",
+   "countably-compact-implies-limit-point-compact",
+   "fully-normal-implies-fully-t4",
+   "fully-t4-pseudocompact-implies-compact",
+   "limit-point-compact-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "fully-normal": true
+  },
+  "theorems": [
+   "countably-paracompact-implies-countably-metacompact",
+   "fully-normal-implies-fully-t4",
+   "fully-t4-implies-countably-paracompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "fully-t4": true
+  },
+  "theorems": [
+   "collectionwise-normal-implies-collectionwise-hausdorff",
+   "fully-t4-implies-strongly-collectionwise-normal",
+   "strongly-collectionwise-normal-implies-collectionwise-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "functionally-hausdorff": true,
+   "h-space": false,
+   "has-isolated-point": true
+  },
+  "theorems": [
+   "closed-retracts-implies-t1",
+   "functionally-hausdorff-implies-urysohn",
+   "r0-isolated-implies-h-space",
+   "t1-implies-r0",
+   "t2-implies-closed-retracts",
+   "urysohn-implies-t2"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "gdelta-diagonal": true,
+   "k2-space": true
+  },
+  "theorems": [
+   "k1-diagonal-countable-tightness",
+   "k2-space-implies-k1-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "collectionwise-hausdorff": true,
+   "gdelta-points": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "gdelta-points-implies-t1",
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "t2-implies-k1-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "finite-dimensional": true,
+   "gdelta-space": true,
+   "quasi-sober": false
+  },
+  "theorems": [
+   "gdelta-space-implies-r0",
+   "r0-finite-dimensional-implies-quasi-sober"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "gdelta-space": true,
+   "k2-space": true
+  },
+  "theorems": [
+   "gdelta-space-k2-sequential",
+   "sequential-implies-countable-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "go-space": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "go-space-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "has-closed-point": false
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-has-closed-point"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "has-closed-point": false
+  },
+  "theorems": [
+   "no-closed-point-implies-collectionwise-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-pi-character": true,
+   "has-cofinite-topology": true
+  },
+  "theorems": [
+   "cardinality-less-than-c-implies-cardinality-at-most-2-to-c",
+   "countable-implies-cardinality-less-than-c",
+   "has-cofinite-topology-countable-pi-character-implies-countable"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-homology": true,
+   "has-countable-dispersion-set": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "finitely-generated-homology-has-countable-dispersion-set-implies-weakly-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-fundamental-group": false,
+   "h-space": true,
+   "has-cut-point": true,
+   "trivial-first-homology": true,
+   "weakly-locally-simply-connected": true
+  },
+  "theorems": [
+   "abelian-fundamental-group-trivial-first-homology-implies-finite-fundamental-group",
+   "finite-fundamental-group-implies-finitely-generated-fundamental-group",
+   "has-cut-point-implies-connected",
+   "open-path-components-connected-implies-path-connected",
+   "path-connected-h-space-implies-abelian-fundamental-group",
+   "weakly-locally-simply-connected-implies-open-path-components"
+  ]
+ },
+ {
+  "forbidden": {
+   "cozero-complemented": false,
+   "has-dispersion-point": true,
+   "locally-connected": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "biconnected-locally-connected-implies-strongly-connected",
+   "dispersion-point-implies-biconnected",
+   "strongly-connected-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "has-focal-point": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "compact-implies-countably-compact",
+   "countably-compact-implies-limit-point-compact",
+   "has-focal-point-implies-compact",
+   "limit-point-compact-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "has-focal-point": true
+  },
+  "theorems": [
+   "collectionwise-normal-implies-collectionwise-hausdorff",
+   "compact-implies-countably-compact",
+   "countable-extent-van-douwen-d-space-implies-lindelof",
+   "countably-compact-implies-limit-point-compact",
+   "has-focal-point-has-closed-point-implies-van-douwen-d-space",
+   "has-focal-point-implies-compact",
+   "has-focal-point-implies-ultraconnected",
+   "limit-point-compact-implies-countable-extent",
+   "lindelof-normal-implies-collectionwise-normal",
+   "no-closed-point-implies-collectionwise-hausdorff",
+   "ultraconnected-implies-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-fundamental-group": false,
+   "has-generic-point": true
+  },
+  "theorems": [
+   "abelian-fundamental-group-finitely-generated-homology-implies-finitely-generated-fundamental-group",
+   "acyclic-implies-finitely-generated-homology",
+   "contractible-implies-acyclic",
+   "contractible-implies-path-connected",
+   "has-generic-point-implies-contractible",
+   "has-generic-point-implies-h-space",
+   "path-connected-h-space-implies-abelian-fundamental-group"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "has-nontrivial-convergent-sequence": false
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "not-has-nontrivial-convergent-sequence-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "hemicompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "hemicompact-implies-sigma-compact",
+   "lindelof-implies-countable-extent",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "hemicompact": true
+  },
+  "theorems": [
+   "hemicompact-implies-sigma-compact",
+   "lindelof-implies-countable-extent",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "hemicompact": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "hemicompact-implies-sigma-compact",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "hereditarily-collectionwise-normal": true
+  },
+  "theorems": [
+   "completely-normal-implies-coherent",
+   "hereditarily-collectionwise-normal-implies-completely-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "hereditarily-connected": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "hereditarily-connected-implies-well-based",
+   "well-based-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "hereditarily-lindelof": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "countable-spread-implies-countable-extent",
+   "hereditarily-lindelof-implies-countable-spread"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "hereditarily-lindelof": true
+  },
+  "theorems": [
+   "countable-spread-implies-countable-extent",
+   "hereditarily-lindelof-implies-countable-spread"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-dimensional": true,
+   "density-at-most-c": false,
+   "hereditarily-lindelof": true
+  },
+  "theorems": [
+   "countable-dimensional-countable-spread-implies-density-at-most-c",
+   "hereditarily-lindelof-implies-countable-spread"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "hereditarily-paracompact": true
+  },
+  "theorems": [
+   "countably-paracompact-implies-countably-metacompact",
+   "hereditarily-paracompact-implies-paracompact",
+   "paracompact-implies-countably-paracompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "hereditarily-realcompact": true,
+   "pseudocompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "compact-implies-countably-compact",
+   "countably-compact-implies-limit-point-compact",
+   "dieudonne-complete-pseudocompact-implies-compact",
+   "hereditarily-realcompact-implies-realcompact",
+   "limit-point-compact-implies-countable-extent",
+   "realcompact-implies-dieudonne-complete"
+  ]
+ },
+ {
+  "forbidden": {
+   "hereditarily-realcompact": true,
+   "semiregular": false
+  },
+  "theorems": [
+   "completely-regular-implies-regular",
+   "hereditarily-realcompact-implies-realcompact",
+   "realcompact-implies-completely-regular",
+   "regular-implies-semiregular"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "hereditarily-separable": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "hereditarily-separable-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "hereditarily-separable": true
+  },
+  "theorems": [
+   "hereditarily-separable-implies-countable-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-many-orbits": false,
+   "homogeneous": true
+  },
+  "theorems": [
+   "homogeneous-implies-finitely-many-orbits"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "collectionwise-hausdorff": true,
+   "hyperconnected": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "collectionwise-hausdorff-countable-chain-condition-implies-countable-extent",
+   "hyperconnected-implies-countable-chain-condition"
+  ]
+ },
+ {
+  "forbidden": {
+   "baire": true,
+   "countable-dimensional": true,
+   "density-at-most-c": false,
+   "hyperconnected": true
+  },
+  "theorems": [
+   "baire-hyperconnected-countable-dimensional-implies-separable",
+   "separable-implies-density-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "indiscrete": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "finitely-many-open-sets-implies-alexandrov",
+   "first-countable-implies-alpha-1",
+   "indiscrete-implies-finitely-many-open-sets"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "has-isolated-point": true,
+   "injectively-path-connected": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "at-least-four-points-implies-at-least-three-points",
+   "at-least-three-points-implies-nontrivial",
+   "finite-implies-alexandrov",
+   "first-countable-implies-alpha-1",
+   "infinite-implies-at-least-four-points",
+   "injectively-path-connected-isolated-implies-subsingleton"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "k-lindelof": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "k-lindelof-implies-lindelof",
+   "lindelof-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "k-lindelof": true
+  },
+  "theorems": [
+   "k-lindelof-implies-lindelof",
+   "lindelof-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "k-lindelof": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "k-lindelof-implies-lindelof",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "k-menger": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "k-lindelof-implies-lindelof",
+   "k-menger-implies-k-lindelof",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "k-omega-1-space": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "hemicompact-implies-sigma-compact",
+   "k-omega-1-space-implies-hemicompact",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "k-omega-3-space": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "k-omega-1-space-implies-sigma-compact",
+   "k-omega-3-space-implies-k-omega-1-space",
+   "lindelof-implies-countable-extent",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "k-omega-3-space": true
+  },
+  "theorems": [
+   "k-omega-3-space-implies-k1-hausdorff",
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "k-rothberger": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "k-lindelof-implies-lindelof",
+   "k-menger-implies-k-lindelof",
+   "k-rothberger-implies-k-menger",
+   "lindelof-implies-weakly-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "k1-hausdorff": true
+  },
+  "theorems": [
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "k1-space": false,
+   "weakly-locally-compact": true
+  },
+  "theorems": [
+   "weakly-locally-compact-implies-k1-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "h-space": false,
+   "has-isolated-point": true,
+   "k2-hausdorff": true
+  },
+  "theorems": [
+   "k2-hausdorff-implies-unique-sequential-limits",
+   "r0-isolated-implies-h-space",
+   "t1-implies-r0",
+   "unique-sequential-limits-implies-t1"
+  ]
+ },
+ {
+  "forbidden": {
+   "k2-space": false,
+   "k3-space": true
+  },
+  "theorems": [
+   "k3-space-implies-k2-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "kc-space": true
+  },
+  "theorems": [
+   "kc-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "kc-square": true
+  },
+  "theorems": [
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "kc-square-implies-k1-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "lc": true,
+   "locally-connected": false
+  },
+  "theorems": [
+   "lc-implies-locally-path-connected",
+   "locally-path-connected-implies-locally-connected"
+  ]
+ },
+ {
+  "forbidden": {
+   "lc-one": true,
+   "locally-connected": false
+  },
+  "theorems": [
+   "lc-one-implies-locally-path-connected",
+   "locally-path-connected-implies-locally-connected"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "lindelof": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "lindelof": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "linearly-orderable": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "go-space-implies-alpha-1",
+   "linearly-orderable-implies-go-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "locally-arc-connected": true,
+   "locally-connected": false
+  },
+  "theorems": [
+   "locally-arc-connected-implies-locally-injectively-path-connected",
+   "locally-injectively-path-connected-implies-locally-path-connected",
+   "locally-path-connected-implies-locally-connected"
+  ]
+ },
+ {
+  "forbidden": {
+   "locally-compact": true,
+   "weakly-locally-compact": false
+  },
+  "theorems": [
+   "locally-compact-implies-weakly-locally-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "locally-contractible": true,
+   "semilocally-contractible": false
+  },
+  "theorems": [
+   "lc-implies-semilocally-contractible",
+   "locally-contractible-implies-lc"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "locally-countable": true
+  },
+  "theorems": [
+   "locally-countable-implies-countable-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "h-space": false,
+   "has-isolated-point": true,
+   "locally-euclidean": true
+  },
+  "theorems": [
+   "lc-implies-locally-path-connected",
+   "locally-arc-connected-implies-locally-injectively-path-connected",
+   "locally-contractible-implies-lc",
+   "locally-euclidean-half-space-implies-locally-metrizable",
+   "locally-euclidean-implies-locally-contractible",
+   "locally-euclidean-implies-locally-euclidean-half-space",
+   "locally-hausdorff-locally-path-connected-implies-locally-arc-connected",
+   "locally-injectively-path-connected-isolated-implies-h-space",
+   "locally-metrizable-implies-locally-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "collectionwise-hausdorff": true,
+   "locally-euclidean-half-space": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "locally-euclidean-half-space-implies-locally-metrizable",
+   "locally-hausdorff-implies-t1",
+   "locally-metrizable-implies-locally-hausdorff",
+   "t2-implies-k1-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "locally-finite": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "first-countable-implies-alpha-1",
+   "locally-finite-implies-alexandrov"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "collectionwise-hausdorff": true,
+   "locally-half-line": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "completely-normal-implies-coherent",
+   "hereditarily-collectionwise-normal-implies-completely-normal",
+   "locally-connected-locally-orderable-t2-implies-monotonically-normal",
+   "locally-euclidean-half-space-implies-locally-metrizable",
+   "locally-half-line-implies-locally-n-euclidean-half-space",
+   "locally-half-line-implies-locally-orderable",
+   "locally-half-line-implies-locally-path-connected",
+   "locally-hausdorff-implies-t1",
+   "locally-metrizable-implies-locally-hausdorff",
+   "locally-n-euclidean-half-space-implies-locally-euclidean-half-space",
+   "locally-path-connected-implies-locally-connected",
+   "monotonically-normal-implies-hereditarily-collectionwise-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "baire": false,
+   "collectionwise-hausdorff": true,
+   "locally-hausdorff": true,
+   "weakly-locally-compact": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "locally-hausdorff-implies-t1",
+   "regular-weakly-locally-compact-implies-baire",
+   "t2-weakly-locally-compact-implies-regular"
+  ]
+ },
+ {
+  "forbidden": {
+   "locally-connected": false,
+   "locally-injectively-path-connected": true
+  },
+  "theorems": [
+   "locally-injectively-path-connected-implies-locally-path-connected",
+   "locally-path-connected-implies-locally-connected"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "locally-metrizable": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "first-countable-implies-alpha-1",
+   "locally-metrizable-implies-first-countable"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "euler-characteristic-zero": true,
+   "has-isolated-point": true,
+   "locally-n-euclidean": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "core-compact-para-lindelof-euler-implies-lindelof",
+   "discrete-implies-zero-dimensional",
+   "lc-zero-dimensional-implies-para-lindelof",
+   "lindelof-implies-countable-extent",
+   "locally-compact-implies-core-compact",
+   "locally-contractible-implies-lc",
+   "locally-euclidean-half-space-implies-locally-compact",
+   "locally-euclidean-implies-locally-contractible",
+   "locally-euclidean-implies-locally-euclidean-half-space",
+   "locally-n-euclidean-half-space-has-isolated-point-implies-discrete",
+   "locally-n-euclidean-implies-locally-euclidean",
+   "locally-n-euclidean-implies-locally-n-euclidean-half-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "locally-n-euclidean": true
+  },
+  "theorems": [
+   "countable-fan-tightness-implies-countable-tightness",
+   "countable-strong-fan-tightness-implies-countable-fan-tightness",
+   "first-countable-implies-countable-strong-fan-tightness",
+   "locally-euclidean-implies-locally-metrizable",
+   "locally-metrizable-implies-first-countable",
+   "locally-n-euclidean-implies-locally-euclidean"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "locally-n-euclidean-half-space": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "first-countable-implies-alpha-1",
+   "locally-euclidean-half-space-implies-locally-metrizable",
+   "locally-metrizable-implies-first-countable",
+   "locally-n-euclidean-half-space-implies-locally-euclidean-half-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "has-isolated-point": true,
+   "locally-one-euclidean": true
+  },
+  "theorems": [
+   "locally-half-line-implies-not-has-isolated-point",
+   "locally-one-euclidean-implies-locally-half-line"
+  ]
+ },
+ {
+  "forbidden": {
+   "h-space": false,
+   "has-isolated-point": true,
+   "locally-orderable": true
+  },
+  "theorems": [
+   "locally-hausdorff-implies-t1",
+   "locally-orderable-implies-locally-hausdorff",
+   "r0-isolated-implies-h-space",
+   "t1-implies-r0"
+  ]
+ },
+ {
+  "forbidden": {
+   "locally-connected": false,
+   "locally-path-connected": true
+  },
+  "theorems": [
+   "locally-path-connected-implies-locally-connected"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "locally-pseudometrizable": true
+  },
+  "theorems": [
+   "countable-fan-tightness-implies-countable-tightness",
+   "countable-strong-fan-tightness-implies-countable-fan-tightness",
+   "first-countable-implies-countable-strong-fan-tightness",
+   "locally-pseudometrizable-implies-first-countable"
+  ]
+ },
+ {
+  "forbidden": {
+   "locally-relatively-compact": true,
+   "weakly-locally-compact": false
+  },
+  "theorems": [
+   "locally-relatively-compact-implies-weakly-locally-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "locally-connected": false,
+   "locally-simply-connected": true
+  },
+  "theorems": [
+   "lc-one-implies-locally-path-connected",
+   "locally-path-connected-implies-locally-connected",
+   "locally-simply-connected-implies-lc-one"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "markov-k-menger": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "markov-k-menger-implies-markov-menger",
+   "markov-menger-implies-sigma-relatively-compact",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "sigma-relatively-compact-implies-omega-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "markov-k-menger": true
+  },
+  "theorems": [
+   "lindelof-implies-countable-extent",
+   "markov-k-menger-implies-markov-menger",
+   "markov-menger-implies-sigma-relatively-compact",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "sigma-relatively-compact-implies-omega-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "markov-k-menger": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "lindelof-implies-para-lindelof",
+   "markov-k-menger-implies-markov-menger",
+   "markov-menger-implies-sigma-relatively-compact",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "para-lindelof-implies-meta-lindelof",
+   "sigma-relatively-compact-implies-omega-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "markov-k-rothberger": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "hemicompact-implies-sigma-compact",
+   "lindelof-implies-countable-extent",
+   "markov-k-rothberger-implies-hemicompact",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "markov-k-rothberger": true
+  },
+  "theorems": [
+   "hemicompact-implies-sigma-compact",
+   "lindelof-implies-countable-extent",
+   "markov-k-rothberger-implies-hemicompact",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "markov-k-rothberger": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "hemicompact-implies-sigma-compact",
+   "lindelof-implies-weakly-lindelof",
+   "markov-k-rothberger-implies-hemicompact",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "markov-menger": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "markov-menger-implies-sigma-relatively-compact",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "sigma-relatively-compact-implies-omega-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "markov-menger": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "lindelof-implies-weakly-lindelof",
+   "markov-menger-implies-sigma-relatively-compact",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "sigma-relatively-compact-implies-omega-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "markov-rothberger": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "markov-rothberger-implies-omega-rothberger",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "omega-rothberger-implies-omega-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "markov-rothberger": true
+  },
+  "theorems": [
+   "lindelof-implies-countable-extent",
+   "markov-rothberger-implies-omega-rothberger",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "omega-rothberger-implies-omega-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "markov-rothberger": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "lindelof-implies-para-lindelof",
+   "markov-rothberger-implies-omega-rothberger",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "omega-rothberger-implies-omega-menger",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "menger": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "menger-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "menger": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "lindelof-implies-weakly-lindelof",
+   "menger-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "metacompact": true
+  },
+  "theorems": [
+   "metacompact-implies-countably-metacompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "metrizable": true
+  },
+  "theorems": [
+   "completely-normal-implies-coherent",
+   "hereditarily-paracompact-t2-implies-completely-normal",
+   "metrizable-implies-hereditarily-paracompact",
+   "metrizable-implies-t2"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "monotonically-normal": true
+  },
+  "theorems": [
+   "completely-normal-implies-coherent",
+   "hereditarily-collectionwise-normal-implies-completely-normal",
+   "monotonically-normal-implies-hereditarily-collectionwise-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-pi-character": false,
+   "moore-space": true
+  },
+  "theorems": [
+   "developable-implies-first-countable",
+   "first-countable-implies-countable-pi-character",
+   "moore-space-implies-developable"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "noetherian": true
+  },
+  "theorems": [
+   "noetherian-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "nondegenerate": false
+  },
+  "theorems": [
+   "at-least-four-points-implies-at-least-three-points",
+   "at-least-three-points-implies-nontrivial",
+   "cardinality-less-than-c-implies-not-closed-discrete-continuum",
+   "countable-implies-cardinality-less-than-c",
+   "finite-implies-countable",
+   "infinite-implies-at-least-four-points",
+   "not-subsingleton-implies-nondegenerate"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "nondegenerate": false
+  },
+  "theorems": [
+   "at-least-three-points-implies-nontrivial",
+   "not-at-least-three-points-implies-collectionwise-hausdorff",
+   "not-subsingleton-implies-nondegenerate"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-tightness": true,
+   "density-at-most-c": true,
+   "nontrivial-point-stabilizers": false,
+   "semiregular": true
+  },
+  "theorems": [
+   "non-t0-trivial-stabilizer-abelian",
+   "semiregular-tight-small-density-abelian-homeomorphism-group-implies-cardinality-at-most-2-to-c",
+   "semiregular-tight-small-density-t0-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "normal": true,
+   "pseudocompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "limit-point-compact-implies-countable-extent",
+   "normal-pseudocompact-implies-limit-point-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "countable-extent": true,
+   "normal": true
+  },
+  "theorems": [
+   "normal-implies-pseudonormal",
+   "pseudonormal-countable-extent-implies-collectionwise-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "limit-point-compact": false,
+   "normal": true,
+   "pseudocompact": true
+  },
+  "theorems": [
+   "normal-pseudocompact-implies-limit-point-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "normal-hausdorff": true,
+   "pseudocompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "limit-point-compact-implies-countable-extent",
+   "normal-hausdorff-implies-normal",
+   "normal-pseudocompact-implies-limit-point-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "countable-extent": true,
+   "normal-hausdorff": true
+  },
+  "theorems": [
+   "collectionwise-normal-implies-collectionwise-hausdorff",
+   "countable-extent-normal-hausdorff-implies-collectionwise-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "normal-hausdorff": true
+  },
+  "theorems": [
+   "closed-retracts-implies-t1",
+   "completely-regular-implies-regular",
+   "normal-hausdorff-implies-normal",
+   "normal-hausdorff-implies-t2",
+   "normal-r0-implies-completely-regular",
+   "regular-implies-coherent",
+   "t1-implies-r0",
+   "t2-implies-closed-retracts"
+  ]
+ },
+ {
+  "forbidden": {
+   "has-isolated-point": true,
+   "nowhere-locally-compact": true
+  },
+  "theorems": [
+   "has-isolated-point-implies-not-nowhere-locally-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "omega-bounded": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "countably-compact-implies-limit-point-compact",
+   "limit-point-compact-implies-countable-extent",
+   "omega-bounded-implies-countably-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "omega-bounded": true
+  },
+  "theorems": [
+   "countably-compact-implies-countably-paracompact",
+   "countably-paracompact-implies-countably-metacompact",
+   "omega-bounded-implies-countably-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "omega-choose-groupable": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "omega-choose-groupable-implies-omega-lindelof",
+   "omega-lindelof-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "meta-lindelof": false,
+   "omega-choose-groupable": true
+  },
+  "theorems": [
+   "lindelof-implies-para-lindelof",
+   "omega-choose-groupable-implies-omega-lindelof",
+   "omega-lindelof-implies-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "meta-lindelof": false,
+   "omega-lindelof": true
+  },
+  "theorems": [
+   "lindelof-implies-para-lindelof",
+   "omega-lindelof-implies-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "omega-menger": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "omega-menger": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "lindelof-implies-weakly-lindelof",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "meta-lindelof": false,
+   "omega-rothberger": true
+  },
+  "theorems": [
+   "lindelof-implies-para-lindelof",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "omega-rothberger-implies-omega-menger",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "euler-characteristic-zero": true,
+   "open-components": false
+  },
+  "theorems": [
+   "euler-characteristic-zero-implies-open-components"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-homology": true,
+   "finitely-many-orbits": false,
+   "open-orbits": true
+  },
+  "theorems": [
+   "open-orbits-fg-homology-finite"
+  ]
+ },
+ {
+  "forbidden": {
+   "open-path-components": false,
+   "semilocally-contractible": true
+  },
+  "theorems": [
+   "semilocally-contractible-implies-open-path-components"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "ordinal-space": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "ordinal-space-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "euler-characteristic-zero": true,
+   "homeomorphism-fixed-point-property": true,
+   "ordinal-space": true
+  },
+  "theorems": [
+   "abelian-homeo-open-orbits-hfpp-implies-has-isolated-point",
+   "at-least-three-points-implies-nontrivial",
+   "contractible-implies-rationally-acyclic",
+   "cw-complex-ultraparacompact-implies-homogeneous",
+   "discrete-hfpp-implies-subsingleton",
+   "discrete-implies-cw-complex",
+   "discrete-implies-ultraparacompact",
+   "discrete-lt-three-implies-abelian-homeomorphism-group",
+   "empty-implies-locally-half-line",
+   "euler-characteristic-zero-implies-open-components",
+   "go-space-implies-monotonically-normal",
+   "homogeneous-implies-open-orbits",
+   "linearly-orderable-implies-go-space",
+   "locally-half-line-implies-not-has-isolated-point",
+   "monotonically-normal-implies-t1",
+   "nonempty-subsingleton-implies-real-tvs-topology",
+   "open-components-totally-disconnected-implies-discrete",
+   "ordinal-space-implies-linearly-orderable",
+   "ordinal-space-implies-scattered",
+   "rationally-acyclic-implies-not-euler-characteristic-zero",
+   "real-tvs-topology-implies-contractible",
+   "scattered-t1-implies-totally-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "p-space": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "p-space-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "para-lindelof": true,
+   "weakly-lindelof": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "para-lindelof-weakly-lindelof-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "meta-lindelof": false,
+   "para-lindelof": true
+  },
+  "theorems": [
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "paracompact": true
+  },
+  "theorems": [
+   "countably-paracompact-implies-countably-metacompact",
+   "paracompact-implies-countably-paracompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "partition-topology": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "first-countable-implies-alpha-1",
+   "partition-topology-implies-alexandrov"
+  ]
+ },
+ {
+  "forbidden": {
+   "h-space": true,
+   "path-connected": true,
+   "trivial-first-homology": true,
+   "weakly-locally-simply-connected": false
+  },
+  "theorems": [
+   "open-path-components-abelian-trivial-first-homology",
+   "path-connected-h-space-implies-abelian-fundamental-group",
+   "path-connected-implies-open-path-components"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "perfectly-normal": true
+  },
+  "theorems": [
+   "completely-normal-implies-coherent",
+   "perfectly-normal-implies-completely-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "k2-space": true,
+   "perfectly-normal-t1": true
+  },
+  "theorems": [
+   "completely-normal-implies-normal",
+   "completely-regular-implies-regular",
+   "k1-space-strongly-kc-implies-countable-tightness",
+   "k2-space-implies-k1-space",
+   "normal-r0-implies-completely-regular",
+   "perfectly-normal-implies-completely-normal",
+   "perfectly-normal-implies-r0",
+   "perfectly-normal-t1-implies-gdelta-points",
+   "perfectly-normal-t1-implies-perfectly-normal",
+   "perfectly-normal-t1-implies-t1",
+   "regular-gdelta-points-implies-strongly-kc"
+  ]
+ },
+ {
+  "forbidden": {
+   "locally-connected": false,
+   "pointed-contractions": true
+  },
+  "theorems": [
+   "lc-implies-locally-path-connected",
+   "locally-path-connected-implies-locally-connected",
+   "pointed-contractions-imply-lc"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "polish": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "completely-metrizable-implies-metrizable",
+   "developable-implies-first-countable",
+   "first-countable-implies-alpha-1",
+   "metrizable-implies-developable",
+   "polish-implies-completely-metrizable"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "proximal": true
+  },
+  "theorems": [
+   "collectionwise-normal-implies-collectionwise-hausdorff",
+   "proximal-implies-collectionwise-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "pseudometrizable": true
+  },
+  "theorems": [
+   "completely-normal-implies-coherent",
+   "completely-regular-implies-regular",
+   "developable-implies-gdelta-space",
+   "embeds-in-w-group-implies-completely-regular",
+   "hereditarily-paracompact-implies-paracompact",
+   "normal-gdelta-space-implies-perfectly-normal",
+   "paracompact-regular-implies-normal",
+   "perfectly-normal-implies-completely-normal",
+   "pseudometrizable-implies-developable",
+   "pseudometrizable-implies-embeds-in-w-group",
+   "pseudometrizable-implies-hereditarily-paracompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "countable-extent": true,
+   "pseudonormal": true
+  },
+  "theorems": [
+   "pseudonormal-countable-extent-implies-collectionwise-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "limit-point-compact": true,
+   "pseudonormal": true
+  },
+  "theorems": [
+   "limit-point-compact-implies-countable-extent",
+   "pseudonormal-countable-extent-implies-collectionwise-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "collectionwise-hausdorff": true,
+   "punctiform": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "punctiform-implies-totally-path-disconnected",
+   "t2-implies-k1-hausdorff",
+   "totally-path-disconnected-implies-t1"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": true,
+   "k2-space": false,
+   "pytkeev": true,
+   "weakly-locally-compact": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "k1-hausdorff-weakly-locally-compact-implies-locally-hausdorff",
+   "k3-space-implies-k2-space",
+   "locally-hausdorff-locally-compact-implies-k3-space",
+   "pytkeev-implies-t1",
+   "regular-weakly-locally-compact-implies-locally-compact",
+   "t2-implies-k1-hausdorff",
+   "t2-weakly-locally-compact-implies-regular"
+  ]
+ },
+ {
+  "forbidden": {
+   "quasi-sober": true,
+   "well-filtered": false
+  },
+  "theorems": [
+   "quasi-sober-implies-well-filtered"
+  ]
+ },
+ {
+  "forbidden": {
+   "finite-dimensional": true,
+   "quasi-sober": false,
+   "r0": true
+  },
+  "theorems": [
+   "r0-finite-dimensional-implies-quasi-sober"
+  ]
+ },
+ {
+  "forbidden": {
+   "h-space": false,
+   "has-isolated-point": true,
+   "r0": true
+  },
+  "theorems": [
+   "r0-isolated-implies-h-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-pi-character": false,
+   "countable-tightness": true,
+   "r1": true,
+   "weakly-locally-compact": true
+  },
+  "theorems": [
+   "completely-regular-implies-regular",
+   "core-compact-semiregular-tightness-pi-character",
+   "locally-compact-implies-core-compact",
+   "regular-implies-semiregular",
+   "regular-weakly-locally-compact-implies-locally-compact",
+   "weakly-locally-compact-r1-implies-completely-regular"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": true,
+   "k2-space": false,
+   "radial": true
+  },
+  "theorems": [
+   "frechet-urysohn-implies-sequential",
+   "radial-countable-tightness-implies-frechet-urysohn",
+   "sequential-implies-k2-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "euler-characteristic-zero": true,
+   "rationally-acyclic": true
+  },
+  "theorems": [
+   "rationally-acyclic-implies-not-euler-characteristic-zero"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-homology": false,
+   "real-tvs-topology": true
+  },
+  "theorems": [
+   "acyclic-implies-finitely-generated-homology",
+   "contractible-implies-acyclic",
+   "real-tvs-topology-implies-contractible"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "pseudocompact": true,
+   "realcompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "compact-implies-countably-compact",
+   "countably-compact-implies-limit-point-compact",
+   "dieudonne-complete-pseudocompact-implies-compact",
+   "limit-point-compact-implies-countable-extent",
+   "realcompact-implies-dieudonne-complete"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-pi-character": true,
+   "density-at-most-c": true,
+   "realcompact": true
+  },
+  "theorems": [
+   "realcompact-implies-hausdorff",
+   "t2-countable-pi-character-small-density-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "regular": true
+  },
+  "theorems": [
+   "regular-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "h-space": false,
+   "has-isolated-point": true,
+   "regular-hausdorff": true
+  },
+  "theorems": [
+   "r0-isolated-implies-h-space",
+   "regular-hausdorff-implies-regular",
+   "regular-implies-r0"
+  ]
+ },
+ {
+  "forbidden": {
+   "finite-dimensional": true,
+   "quasi-sober": false,
+   "reznichenko": true
+  },
+  "theorems": [
+   "finite-dimensional-t1-implies-sober",
+   "reznichenko-implies-t1",
+   "sober-implies-quasi-sober"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": true,
+   "reznichenko": true,
+   "semiregular": false,
+   "weakly-locally-compact": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "regular-implies-semiregular",
+   "reznichenko-implies-t1",
+   "t2-weakly-locally-compact-implies-regular"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "homeomorphism-fixed-point-property": false,
+   "rigid": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "at-least-four-points-implies-at-least-three-points",
+   "at-least-three-points-implies-nontrivial",
+   "finite-implies-alexandrov",
+   "first-countable-implies-alpha-1",
+   "infinite-implies-at-least-four-points",
+   "rigid-not-hfpp-implies-subsingleton"
+  ]
+ },
+ {
+  "forbidden": {
+   "meta-lindelof": false,
+   "rothberger": true
+  },
+  "theorems": [
+   "lindelof-implies-para-lindelof",
+   "menger-implies-lindelof",
+   "para-lindelof-implies-meta-lindelof",
+   "rothberger-implies-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "baire": false,
+   "scattered": true
+  },
+  "theorems": [
+   "scattered-implies-baire"
+  ]
+ },
+ {
+  "forbidden": {
+   "cozero-complemented": false,
+   "scott": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "scott-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "has-isolated-point": true,
+   "second-category": false
+  },
+  "theorems": [
+   "isolated-point-implies-second-category"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "second-countable": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "first-countable-implies-alpha-1",
+   "second-countable-implies-first-countable"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-tightness": true,
+   "density-at-most-c": true,
+   "semi-hausdorff": true
+  },
+  "theorems": [
+   "semi-hausdorff-countable-tightness-small-density-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "semilocally-contractible": true,
+   "semilocally-simply-connected": false
+  },
+  "theorems": [
+   "semilocally-contractible-implies-semilocally-simply-connected"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "semimetrizable": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "first-countable-implies-alpha-1",
+   "semimetrizable-implies-first-countable"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "collectionwise-hausdorff": true,
+   "separable": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "collectionwise-hausdorff-countable-chain-condition-implies-countable-extent",
+   "separable-implies-countable-chain-condition"
+  ]
+ },
+ {
+  "forbidden": {
+   "density-at-most-c": false,
+   "separable": true
+  },
+  "theorems": [
+   "separable-implies-density-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "density-at-most-c": false,
+   "separable-compression": true
+  },
+  "theorems": [
+   "cardinality-at-most-c-implies-density-at-most-c",
+   "separable-compression-implies-cardinality-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "sequential": true
+  },
+  "theorems": [
+   "sequential-implies-countable-tightness"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "sequentially-compact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "countably-compact-implies-limit-point-compact",
+   "limit-point-compact-implies-countable-extent",
+   "sequentially-compact-implies-countably-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "sequentially-compact": true
+  },
+  "theorems": [
+   "countably-compact-implies-limit-point-compact",
+   "limit-point-compact-implies-countable-extent",
+   "sequentially-compact-implies-countably-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "sequentially-compact": true
+  },
+  "theorems": [
+   "countably-compact-implies-countably-paracompact",
+   "countably-paracompact-implies-countably-metacompact",
+   "sequentially-compact-implies-countably-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "collectionwise-hausdorff": true,
+   "countable-pi-character": true,
+   "density-at-most-c": true,
+   "sequentially-discrete": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "sequentially-discrete-implies-totally-path-disconnected",
+   "t2-countable-pi-character-small-density-implies-cardinality-at-most-2-to-c",
+   "totally-path-disconnected-implies-t1"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "shrinking": true
+  },
+  "theorems": [
+   "countably-paracompact-implies-countably-metacompact",
+   "shrinking-implies-countably-paracompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "sigma-compact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "sigma-compact": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "lindelof-implies-weakly-lindelof",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "h-space": true,
+   "semilocally-contractible": true,
+   "sigma-connected": true,
+   "torsion-free-fundamental-group": false,
+   "torsion-free-homology": true
+  },
+  "theorems": [
+   "abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group",
+   "path-connected-h-space-implies-abelian-fundamental-group",
+   "semilocally-contractible-sigma-connected-implies-path-connected"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "sigma-locally-compact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "sigma-compact-implies-lindelof",
+   "sigma-locally-compact-implies-sigma-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "sigma-locally-compact": true
+  },
+  "theorems": [
+   "lindelof-implies-countable-extent",
+   "sigma-compact-implies-lindelof",
+   "sigma-locally-compact-implies-sigma-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "sigma-locally-compact": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "lindelof-implies-weakly-lindelof",
+   "sigma-compact-implies-lindelof",
+   "sigma-locally-compact-implies-sigma-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "sigma-locally-finite-base": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "first-countable-implies-alpha-1",
+   "sigma-locally-finite-base-implies-first-countable"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "sigma-locally-finite-k-network": true,
+   "weakly-locally-compact": true
+  },
+  "theorems": [
+   "k1-space-network-implies-countable-tightness",
+   "sigma-locally-finite-k-network-implies-sigma-locally-finite-network",
+   "weakly-locally-compact-implies-k1-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "k2-space": true,
+   "sigma-locally-finite-network": true
+  },
+  "theorems": [
+   "k1-space-network-implies-countable-tightness",
+   "k2-space-implies-k1-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "sigma-relatively-compact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "sigma-relatively-compact-implies-omega-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "sigma-relatively-compact": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "lindelof-implies-weakly-lindelof",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "sigma-relatively-compact-implies-omega-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "sigma-space": true
+  },
+  "theorems": [
+   "regular-hausdorff-implies-regular",
+   "regular-implies-coherent",
+   "sigma-space-implies-regular-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-fundamental-group": false,
+   "simply-connected": true
+  },
+  "theorems": [
+   "finite-fundamental-group-implies-finitely-generated-fundamental-group",
+   "simply-connected-implies-finite-fundamental-group"
+  ]
+ },
+ {
+  "forbidden": {
+   "quasi-sober": false,
+   "sober": true
+  },
+  "theorems": [
+   "sober-implies-quasi-sober"
+  ]
+ },
+ {
+  "forbidden": {
+   "sober": true,
+   "well-filtered": false
+  },
+  "theorems": [
+   "quasi-sober-implies-well-filtered",
+   "sober-implies-quasi-sober"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "spectral": true
+  },
+  "theorems": [
+   "spectral-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "stone-space": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "compact-implies-countably-compact",
+   "countably-compact-implies-limit-point-compact",
+   "limit-point-compact-implies-countable-extent",
+   "stone-space-implies-compact"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "stone-space": true
+  },
+  "theorems": [
+   "spectral-implies-coherent",
+   "stone-space-implies-spectral"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "stonean": true
+  },
+  "theorems": [
+   "compact-hausdorff-implies-realcompact",
+   "completely-regular-implies-regular",
+   "realcompact-implies-completely-regular",
+   "regular-implies-coherent",
+   "stonean-implies-compact",
+   "stonean-implies-t2"
+  ]
+ },
+ {
+  "forbidden": {
+   "meta-lindelof": false,
+   "strategically-k-menger": true
+  },
+  "theorems": [
+   "k-lindelof-implies-lindelof",
+   "k-menger-implies-k-lindelof",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof",
+   "strategically-k-menger-implies-k-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "strategically-k-rothberger": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "k-lindelof-implies-lindelof",
+   "k-menger-implies-k-lindelof",
+   "k-rothberger-implies-k-menger",
+   "lindelof-implies-countable-extent",
+   "strategically-k-rothberger-implies-k-rothberger"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "strategically-k-rothberger": true
+  },
+  "theorems": [
+   "k-lindelof-implies-lindelof",
+   "k-menger-implies-k-lindelof",
+   "k-rothberger-implies-k-menger",
+   "lindelof-implies-countable-extent",
+   "strategically-k-rothberger-implies-k-rothberger"
+  ]
+ },
+ {
+  "forbidden": {
+   "meta-lindelof": false,
+   "strategically-k-rothberger": true
+  },
+  "theorems": [
+   "k-lindelof-implies-lindelof",
+   "k-menger-implies-k-lindelof",
+   "k-rothberger-implies-k-menger",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof",
+   "strategically-k-rothberger-implies-k-rothberger"
+  ]
+ },
+ {
+  "forbidden": {
+   "meta-lindelof": false,
+   "strategically-menger": true
+  },
+  "theorems": [
+   "lindelof-implies-para-lindelof",
+   "menger-implies-lindelof",
+   "para-lindelof-implies-meta-lindelof",
+   "strategically-menger-implies-menger"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "strategically-rothberger": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "menger-implies-lindelof",
+   "omega-menger-implies-menger",
+   "omega-rothberger-implies-omega-menger",
+   "strategically-rothberger-implies-omega-rothberger"
+  ]
+ },
+ {
+  "forbidden": {
+   "cozero-complemented": false,
+   "euler-characteristic-zero": true,
+   "strategically-rothberger": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "euler-characteristic-zero-implies-open-components",
+   "omega-rothberger-implies-rothberger",
+   "rothberger-implies-strongly-zero-dimensional",
+   "strategically-rothberger-implies-omega-rothberger",
+   "strongly-zero-dimensional-open-components-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "h-space": true,
+   "strongly-2-homogeneous": true,
+   "torsion-free-fundamental-group": false,
+   "torsion-free-homology": true
+  },
+  "theorems": [
+   "abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group",
+   "bihomogeneous-implies-homogeneous",
+   "homogeneous-h-space-abelian-fundamental-group",
+   "strongly-2-homogeneous-implies-bihomogeneous"
+  ]
+ },
+ {
+  "forbidden": {
+   "baire": false,
+   "strongly-choquet": true
+  },
+  "theorems": [
+   "strongly-choquet-implies-baire"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "strongly-collectionwise-normal": true
+  },
+  "theorems": [
+   "collectionwise-normal-implies-collectionwise-hausdorff",
+   "strongly-collectionwise-normal-implies-collectionwise-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "cozero-complemented": false,
+   "strongly-connected": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "strongly-connected-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "strongly-kc": true
+  },
+  "theorems": [
+   "kc-implies-coherent",
+   "strongly-kc-implies-kc-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "quasi-sober": true,
+   "semiregular": true,
+   "strongly-locally-homogeneous": true
+  },
+  "theorems": [
+   "open-orbits-well-filtered-implies-r0",
+   "quasi-sober-implies-well-filtered",
+   "r0-strongly-locally-homogeneous-semiregular-implies-r1",
+   "r1-implies-coherent",
+   "slh-implies-open-orbits"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-homology": true,
+   "finitely-many-orbits": false,
+   "strongly-locally-homogeneous": true
+  },
+  "theorems": [
+   "open-orbits-fg-homology-finite",
+   "slh-implies-open-orbits"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "strongly-paracompact": true
+  },
+  "theorems": [
+   "countably-paracompact-implies-countably-metacompact",
+   "paracompact-implies-countably-paracompact",
+   "strongly-paracompact-implies-paracompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "cozero-complemented": false,
+   "euler-characteristic-zero": true,
+   "strongly-zero-dimensional": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "euler-characteristic-zero-implies-open-components",
+   "strongly-zero-dimensional-open-components-implies-basically-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "submetacompact": true
+  },
+  "theorems": [
+   "submetacompact-implies-countably-metacompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "quasi-sober": false,
+   "submetrizable": true
+  },
+  "theorems": [
+   "functionally-hausdorff-implies-urysohn",
+   "locally-hausdorff-implies-quasi-sober",
+   "submetrizable-implies-functionally-hausdorff",
+   "t2-implies-locally-hausdorff",
+   "urysohn-implies-t2"
+  ]
+ },
+ {
+  "forbidden": {
+   "submetrizable": true,
+   "well-filtered": false
+  },
+  "theorems": [
+   "kc-implies-well-filtered",
+   "strongly-kc-implies-kc-space",
+   "submetrizable-implies-strongly-kc"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "subparacompact": true
+  },
+  "theorems": [
+   "submetacompact-implies-countably-metacompact",
+   "subparacompact-implies-submetacompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "subsingleton": true
+  },
+  "theorems": [
+   "at-least-four-points-implies-at-least-three-points",
+   "at-least-three-points-implies-nontrivial",
+   "cardinality-less-than-c-implies-not-closed-discrete-continuum",
+   "countable-implies-cardinality-less-than-c",
+   "finite-implies-countable",
+   "infinite-implies-at-least-four-points"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "subsingleton": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "at-least-four-points-implies-at-least-three-points",
+   "at-least-three-points-implies-nontrivial",
+   "finite-implies-alexandrov",
+   "first-countable-implies-alpha-1",
+   "infinite-implies-at-least-four-points"
+  ]
+ },
+ {
+  "forbidden": {
+   "k2-space": false,
+   "symmetrizable": true
+  },
+  "theorems": [
+   "sequential-implies-k2-space",
+   "symmetrizable-implies-weakly-first-countable",
+   "weakly-first-countable-implies-sequential"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-tightness": true,
+   "density-at-most-c": true,
+   "semiregular": true,
+   "t-d": true
+  },
+  "theorems": [
+   "semiregular-tight-small-density-t0-implies-cardinality-at-most-2-to-c",
+   "t-d-implies-t0"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-tightness": true,
+   "density-at-most-c": true,
+   "semiregular": true,
+   "t0": true
+  },
+  "theorems": [
+   "semiregular-tight-small-density-t0-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "collectionwise-hausdorff": true,
+   "t1": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "t2-implies-k1-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-pi-character": true,
+   "density-at-most-c": true,
+   "t2": true
+  },
+  "theorems": [
+   "t2-countable-pi-character-small-density-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "topological-manifold": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "developable-implies-first-countable",
+   "embeddable-in-euclidean-space-implies-metrizable",
+   "first-countable-implies-alpha-1",
+   "metrizable-implies-developable",
+   "topological-manifold-implies-embeddable-in-euclidean-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": false,
+   "topological-manifold-with-boundary": true
+  },
+  "theorems": [
+   "developable-implies-gdelta-space",
+   "embeddable-in-euclidean-space-implies-metrizable",
+   "gdelta-space-implies-countably-metacompact",
+   "metrizable-implies-developable",
+   "topological-manifold-with-boundary-implies-embeddable-in-euclidean-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "cozero-complemented": false,
+   "has-isolated-point": false,
+   "toronto": true
+  },
+  "theorems": [
+   "alexandrov-implies-b-space",
+   "b-space-implies-c-space",
+   "basically-disconnected-implies-cozero-complemented",
+   "c-space-implies-basically-disconnected",
+   "extremally-disconnected-implies-basically-disconnected",
+   "finite-implies-alexandrov",
+   "hyperconnected-implies-extremally-disconnected",
+   "toronto-not-hyperconnected-not-finite-implies-has-isolated-point"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "countable-tightness": true,
+   "density-at-most-c": true,
+   "semiregular": true,
+   "torsion-homeomorphism-group": true
+  },
+  "theorems": [
+   "semiregular-tight-small-density-torsion-homeomorphism-group-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "euler-characteristic-zero": true,
+   "totally-disconnected": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "conditions-imply-perfectly-normal-t1",
+   "cw-complex-implies-monotonically-normal",
+   "cw-complex-implies-perfectly-normal",
+   "cw-complex-ultraparacompact-implies-developable",
+   "developable-implies-r0",
+   "discrete-implies-cw-complex",
+   "discrete-implies-extremally-disconnected",
+   "discrete-implies-linearly-orderable",
+   "discrete-implies-ultraparacompact",
+   "euler-characteristic-zero-has-countable-dispersion-set-r0-implies-separable",
+   "euler-characteristic-zero-implies-open-components",
+   "extremally-disconnected-implies-f-space",
+   "f-space-perfectly-normal-t1-implies-has-countable-dispersion-set",
+   "hereditarily-separable-implies-countable-extent",
+   "linearly-orderable-separable-implies-hereditarily-separable",
+   "monotonically-normal-implies-t1",
+   "open-components-totally-disconnected-implies-discrete"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "collectionwise-hausdorff": true,
+   "totally-disconnected": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "t2-implies-k1-hausdorff",
+   "totally-disconnected-implies-t1"
+  ]
+ },
+ {
+  "forbidden": {
+   "finite-dimensional": true,
+   "quasi-sober": false,
+   "totally-path-disconnected": true
+  },
+  "theorems": [
+   "finite-dimensional-t1-implies-sober",
+   "sober-implies-quasi-sober",
+   "totally-path-disconnected-implies-t1"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-fundamental-group": false,
+   "totally-path-disconnected": true
+  },
+  "theorems": [
+   "finite-fundamental-group-implies-finitely-generated-fundamental-group",
+   "totally-path-disconnected-implies-finite-fundamental-group"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "euler-characteristic-zero": true,
+   "totally-separated": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "core-compact-para-lindelof-euler-implies-lindelof",
+   "cw-complex-implies-paracompact",
+   "discrete-implies-cw-complex",
+   "euler-characteristic-zero-implies-open-components",
+   "lindelof-implies-countable-extent",
+   "locally-compact-implies-core-compact",
+   "open-components-totally-disconnected-implies-discrete",
+   "open-components-totally-separated-implies-locally-compact",
+   "paracompact-implies-para-lindelof",
+   "totally-separated-implies-totally-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-pi-character": false,
+   "euler-characteristic-zero": true,
+   "totally-separated": true
+  },
+  "theorems": [
+   "alexandrov-implies-first-countable",
+   "discrete-implies-locally-finite",
+   "euler-characteristic-zero-implies-open-components",
+   "first-countable-implies-countable-pi-character",
+   "locally-finite-implies-alexandrov",
+   "open-components-totally-disconnected-implies-discrete",
+   "totally-separated-implies-totally-disconnected"
+  ]
+ },
+ {
+  "forbidden": {
+   "baire": false,
+   "pseudocompact": true,
+   "tychonoff-space": true
+  },
+  "theorems": [
+   "completely-regular-pseudocompact-implies-baire",
+   "tychonoff-implies-completely-regular"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "ultraconnected": true
+  },
+  "theorems": [
+   "collectionwise-normal-implies-collectionwise-hausdorff",
+   "compact-implies-paracompact",
+   "fully-t4-implies-strongly-collectionwise-normal",
+   "no-closed-point-implies-collectionwise-hausdorff",
+   "normal-paracompact-implies-fully-t4",
+   "strongly-collectionwise-normal-implies-collectionwise-normal",
+   "ultraconnected-has-closed-point-implies-compact",
+   "ultraconnected-implies-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "ultrametrizable": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "go-space-implies-alpha-1",
+   "ultrametrizable-implies-go-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "pseudocompact": true,
+   "ultranormal": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "limit-point-compact-implies-countable-extent",
+   "normal-pseudocompact-implies-limit-point-compact",
+   "ultranormal-implies-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "euler-characteristic-zero": true,
+   "ultranormal": true
+  },
+  "theorems": [
+   "collectionwise-normal-implies-collectionwise-hausdorff",
+   "euler-characteristic-zero-implies-open-components",
+   "open-components-ultranormal-implies-strongly-collectionwise-normal",
+   "strongly-collectionwise-normal-implies-collectionwise-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "euler-characteristic-zero": true,
+   "ultraparacompact": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "lindelof-implies-countable-extent",
+   "strongly-paracompact-euler-implies-lindelof",
+   "ultraparacompact-implies-strongly-paracompact"
+  ]
+ },
+ {
+  "forbidden": {
+   "collectionwise-hausdorff": false,
+   "ultraparacompact": true
+  },
+  "theorems": [
+   "collectionwise-normal-implies-collectionwise-hausdorff",
+   "fully-t4-implies-strongly-collectionwise-normal",
+   "normal-paracompact-implies-fully-t4",
+   "strongly-collectionwise-normal-implies-collectionwise-normal",
+   "strongly-paracompact-implies-paracompact",
+   "ultranormal-implies-normal",
+   "ultraparacompact-implies-strongly-paracompact",
+   "ultraparacompact-implies-ultranormal"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-fundamental-group": false,
+   "unique-path-class": true
+  },
+  "theorems": [
+   "at-least-four-points-implies-at-least-three-points",
+   "at-least-three-points-implies-nontrivial",
+   "empty-implies-subsingleton",
+   "finite-fundamental-group-generators",
+   "finite-fundamental-group-implies-finitely-generated-fundamental-group",
+   "infinite-implies-at-least-four-points",
+   "nonempty-unique-path-class-implies-simply-connected",
+   "simply-connected-implies-finite-fundamental-group"
+  ]
+ },
+ {
+  "forbidden": {
+   "finite-dimensional": true,
+   "quasi-sober": false,
+   "unique-sequential-limits": true
+  },
+  "theorems": [
+   "finite-dimensional-t1-implies-sober",
+   "sober-implies-quasi-sober",
+   "unique-sequential-limits-implies-t1"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "collectionwise-hausdorff": true,
+   "unique-sequential-limits": true
+  },
+  "theorems": [
+   "collectionwise-hausdorff-t1-implies-t2",
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "t2-implies-k1-hausdorff",
+   "unique-sequential-limits-implies-t1"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-many-orbits": false,
+   "uniquely-homogeneous": true
+  },
+  "theorems": [
+   "homogeneous-implies-finitely-many-orbits",
+   "uniquely-homogeneous-implies-homogeneous"
+  ]
+ },
+ {
+  "forbidden": {
+   "quasi-sober": false,
+   "urysohn": true
+  },
+  "theorems": [
+   "locally-hausdorff-implies-quasi-sober",
+   "t2-implies-locally-hausdorff",
+   "urysohn-implies-t2"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "urysohn": true
+  },
+  "theorems": [
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "t2-implies-k1-hausdorff",
+   "urysohn-implies-t2"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": true,
+   "meta-lindelof": false,
+   "van-douwen-d-space": true
+  },
+  "theorems": [
+   "countable-extent-van-douwen-d-space-implies-lindelof",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "limit-point-compact": true,
+   "van-douwen-d-space": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "countable-extent-van-douwen-d-space-implies-lindelof",
+   "limit-point-compact-implies-countable-extent",
+   "lindelof-implies-weakly-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "w-space": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "w-space-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "k2-space": true,
+   "weak-hausdorff": true
+  },
+  "theorems": [
+   "cgwh-implies-kc-space",
+   "k2-space-weak-hausdorff-implies-cgwh",
+   "kc-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "torsion-free-fundamental-group": false,
+   "weakly-contractible": true
+  },
+  "theorems": [
+   "simply-connected-implies-torsion-free-fundamental-group",
+   "weakly-contractible-implies-simply-connected"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-tightness": false,
+   "weakly-first-countable": true
+  },
+  "theorems": [
+   "sequential-implies-countable-tightness",
+   "weakly-first-countable-implies-sequential"
+  ]
+ },
+ {
+  "forbidden": {
+   "countably-metacompact": true,
+   "cozero-complemented": true,
+   "h-space": false,
+   "has-isolated-point": true,
+   "meta-lindelof": true,
+   "semilocally-contractible": true,
+   "weakly-infinite-dimensional": true
+  },
+  "theorems": [
+   "isolated-cozero-meta-h-space",
+   "semilocally-contractible-implies-open-path-components",
+   "weakly-infinite-dimensional-implies-normal"
+  ]
+ },
+ {
+  "forbidden": {
+   "semilocally-contractible": false,
+   "weakly-locally-contractible": true
+  },
+  "theorems": [
+   "weakly-locally-contractible-implies-semilocally-contractible"
+  ]
+ },
+ {
+  "forbidden": {
+   "density-at-most-c": false,
+   "weight-at-most-c": true
+  },
+  "theorems": [
+   "weight-at-most-c-implies-density-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "alpha-4": false,
+   "well-based": true
+  },
+  "theorems": [
+   "alpha-1-5-implies-alpha-2",
+   "alpha-1-implies-alpha-1-5",
+   "alpha-2-implies-alpha-3",
+   "alpha-3-implies-alpha-4",
+   "well-based-implies-alpha-1"
+  ]
+ },
+ {
+  "forbidden": {
+   "finitely-generated-fundamental-group": false,
+   "zero-dimensional": true
+  },
+  "theorems": [
+   "finite-fundamental-group-implies-finitely-generated-fundamental-group",
+   "zero-dimensional-implies-finite-fundamental-group"
+  ]
+ },
+ {
+  "forbidden": {
+   "cozero-complemented": false,
+   "euler-characteristic-zero": true,
+   "zero-set-f-space": true
+  },
+  "theorems": [
+   "basically-disconnected-implies-cozero-complemented",
+   "f-space-euler-characteristic-zero-implies-basically-disconnected",
+   "zero-set-f-space-implies-f-space"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": false,
+   "collectionwise-hausdorff": false,
+   "pseudonormal": true
+  },
+  "theorems": [
+   "ch-uncountable-extent-implies-closed-discrete-continuum",
+   "pseudonormal-countable-extent-implies-collectionwise-hausdorff"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": false,
+   "meta-lindelof": false,
+   "van-douwen-d-space": true
+  },
+  "theorems": [
+   "ch-uncountable-extent-implies-closed-discrete-continuum",
+   "countable-extent-van-douwen-d-space-implies-lindelof",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-dimensional": true,
+   "countable-tightness": true,
+   "k2-space": true,
+   "pseudoradial": false
+  },
+  "theorems": [
+   "pfa-continuum-aleph-two-k2-countably-tight-countable-dimensional-implies-pseudoradial"
+  ]
+ }
+]

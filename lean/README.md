@@ -150,9 +150,26 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   use an initial chain to recognise the factors.
   `ArtinianEnds`, `ArtinianEndCovers`, `ArtinianEndCoherence`,
   `ArtinianEndActions` and `ArtinianEndModels` control separation, covers and
-  symmetry groups of ordinal sums.
-  `ArtinianFiniteUnitCuts` and `ArtinianFiniteUnitDoor` give restrictions
-  on cut points and on symmetries of door spaces.
+  symmetry groups of ordinal sums. `ArtinianEndGrid` constructs the ordinal
+  grid and `ArtinianEndSplit` treats sums of unequal cardinalities.
+  `ArtinianProductClosed` and `ArtinianProductDimension` give tests for
+  separation and bounds on covering dimension. `ArtinianPoles` characterises
+  fixed points in the two-pole extension.
+  `ArtinianCyclicOrder` realises rotations as order automorphisms.
+  `ArtinianLevels`, `ArtinianLevelActions`, `ArtinianLevelGroups` and
+  `ArtinianLevelModels` build countable ordinal sums with prescribed
+  homeomorphism groups. `ArtinianActionEquiv` transports the group
+  properties and `ArtinianLineActions` treats products that preserve
+  vertical lines.
+  `ArtinianAttachment`, `ArtinianAttachmentActions`, `ArtinianAttachmentCovers`,
+  `ArtinianAttachmentCuts`, `ArtinianAttachmentDimension`,
+  `ArtinianAttachmentSeparation` and `ArtinianAttachmentModels` attach
+  chains at specified points, controlling the closed points, cut points,
+  symmetry groups and covering properties.
+  `ArtinianFiniteUnitCuts`, `ArtinianFiniteUnitDoor` and `ArtinianFiniteUnitAlmost`
+  restrict cut points and the symmetries of door and almost discrete spaces.
+  `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed
+  point in the absence of isolated or closed points.
   `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
   homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
   `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
@@ -160,7 +177,19 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianInflation`, `ArtinianInflationSize`, `ArtinianInflationPoints`,
   `ArtinianInflationSeparation`, `ArtinianInflationActions` and
   `ArtinianInflationChange` allow arbitrary indiscrete fibres over a T₀ space.
+  `ArtinianFiniteUnitFibreActions`, `ArtinianFiniteUnitFibreTorsion` and
+  `ArtinianFiniteUnitFibreGroups` characterise commutativity, trivial stabilizers,
+  torsion and small groups in terms of the size-preserving action on the quotient.
   `ArtinianMarked` and `ArtinianMarkedModels` prescribe the singleton fibres.
+  `ArtinianMarkedMore`, `ArtinianMarkedMoreModels`, `ArtinianMarkedMoreClosed`
+  and `ArtinianMarkedMoreEnds` treat disconnected quotients and choices
+  involving all isolated or all closed points.
+  `ArtinianMarkedInfinite`, `ArtinianMarkedInfiniteThree`,
+  `ArtinianMarkedInfiniteSize` and `ArtinianMarkedInfiniteModels`
+  allow three sizes of fibre on an infinite quotient.
+  `ArtinianMarkedLayers`, `ArtinianMarkedLayersModels`, `ArtinianMarkedBounded`,
+  `ArtinianMarkedBoundedSize` and `ArtinianMarkedBoundedModels` control the
+  isolated and closed points and the effect of bounded finite fibres.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
@@ -193,6 +222,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   of sums of aspherical examples.
   `ArtinianFiniteUnitPointed`, `ArtinianFiniteUnitSeeds`, `ArtinianFiniteUnitRigidSeed`
   and `ArtinianFiniteUnitModels` vary pointed contractions independently of the action.
+  `ArtinianFiniteUnitMaps`, `ArtinianFiniteUnitPunctures` and `ArtinianFiniteUnitCodes`
+  verify explicit orders with prescribed group actions, cut points, the door
+  property and the four-point bound alongside the 32 finite coordinates.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed
@@ -2013,6 +2045,19 @@ cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
 implications about a k-Rothberger example of compact cofinality ℵ₁.
 As in `Forcing/Bridge/Basic`, the consistency claims concern the hypotheses.
 
+## Escape in the iterated random extension
+
+`Forcing/RandomEscape/Order` transports conditions and generics by
+complementing the bits at one stage. `Axioms/Independence/RandomSymmetry`
+gives a common countable support for countably many ground-model tests.
+`Forcing/RandomEscape/Induction` proves density for invariant relations,
+`Extension` applies it to the finite observation principle of
+`CohenEscape/Statement`, and `Model` assembles the result with all the
+conclusions about Model A. `Forcing/Bridge/MeagreUniformity` and its
+syntax companion supply the uniformity part of the joint certificate in
+`Axioms/Independence/RandomEscape`. Both comparison models satisfy
+cov(ℳ) > ℵ₁ and non(ℳ) > ℵ₁.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
@@ -3325,5 +3370,11 @@ relates that to partitions of the unit interval into `ℵ₁` closed sets and to
 `Theorems/DeterminedClasses`, `Theorems/CountableRankOrbits` and `Theorems/CountableMetrizableActions` prove
 the implications special to real intervals, one-point compactifications of discrete spaces, homogeneous
 partition spaces and countable metrizable spaces. `Spaces/DeterminedClassWitnesses` has examples for them.
+`Theorems/CompactOpenShifts` and `Theorems/CountableMetrizableOrbits` treat the orbits and the compact-open topology
+for metrizable spaces that are countable or have a dense set of isolated points, with examples in
+`Spaces/CountableMetrizableWitnesses`. `Theorems/DoorSymmetry` and `Spaces/DoorWitnesses` treat door spaces.
+`Theorems/AlmostDiscreteStructure` relates local properties, cozero sets and the compact-open topology of an almost discrete
+space to the neighbourhood filter of its nonisolated point, and `Spaces/SierpinskiLimits` has examples that are not `T₁`.
+`Spaces/MetricStar` and `Spaces/MetricStarCardinals` define metrizable almost discrete spaces of prescribed cardinality.
 `Theorems/OneDimensionalManifolds` shows that a manifold of covering dimension at most one is discrete
 or locally homeomorphic to the real line.

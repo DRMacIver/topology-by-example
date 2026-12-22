@@ -20,8 +20,13 @@ from topology_by_example.profile_dag import (
 )
 
 import chains
+import ends
 import finite
 import marked
+import marked_bounded
+import marked_infinite
+import marked_layers
+import marked_more
 import products
 
 HERE = Path(__file__).resolve().parent
@@ -82,6 +87,7 @@ def frozen(th):
     assert out.nvars == 312
     assert out.count_zfc()[0] == count(312, clauses) == 146_618_411
     assert out.count_zfc(ambient=["finite"])[0] == 30_857
+    assert out.count_zfc(ambient=["finite", "t0"])[0] == 5_623
     return out
 
 
@@ -140,6 +146,7 @@ def finite_facts(th, table=None, *, refine=False, proofs=False):
             assert matches, (v, cut, stab, pointed)
             label = f"unitWord({v},{int(cut)},{int(stab)},{int(pointed)})"
             facts[label] = frozenset.intersection(*matches)
+        facts.update(finite.order_facts(th, words))
     return facts
 
 
@@ -332,6 +339,10 @@ def main():
         (entry,) = v.items()
         decisions[packed(row)] = entry
     assert len(decisions) == len(rows) + len(conditional)
+    mask = sum(1 << (th.var[p] - 1) for p in ("finite", "t0"))
+    finite_t0 = sum(k & mask == mask for k, (g, _) in decisions.items() if g == "zfc")
+    assert finite_t0 == th.count_zfc(ambient=["artinian", "finite", "t0"])[0]
+    print(f"{finite_t0:,} finite T₀ profiles, all realised")
     chain, evidence = chain_results(th, args.chains)
     print(f"{len(chain):,} hereditarily connected cases", dict(Counter(g for g, _ in chain.values())))
     for k, (guard, witness) in chain.items():
@@ -342,7 +353,15 @@ def main():
     for k, v in prod.items():
         old = decisions.setdefault(k, v)
         assert old[0] == v[0]
-    for label, fn in [("uniform products", products.uniform), ("marked fibres", marked.marked)]:
+    for label, fn in [
+        ("products with initial chains", ends.end_products),
+        ("uniform products", products.uniform),
+        ("marked fibres", marked.marked),
+        ("other finite quotient markings", marked_more.marked_more),
+        ("infinite quotient markings", marked_infinite.marked_infinite),
+        ("retaining closed points", marked_layers.marked_layers),
+        ("bounded finite fibres", marked_bounded.marked_bounded),
+    ]:
         extra = fn(c, th, decisions)
         print(f"{len(extra.keys() - decisions.keys()):,} further cases from {label}")
         for k, v in extra.items():

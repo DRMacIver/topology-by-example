@@ -108,6 +108,20 @@ constructions for pointed contractions have no such hypotheses.
 We again intersect all completions, this time with the extra signs
 prescribed.
 
+The remaining finite T₀ examples are [explicit orders](orders.tsv).
+The expression `order(n,p)` gives the size and the integer formed
+by packing the masks of principal ideals into consecutive blocks
+of $n$ bits starting with the least significant block. The
+[test](../../lean/TopologyByExample/Slices/FiniteT0/ArtinianFiniteUnitCodes.lean)
+verifies that the relation is a partial order and checks 36 signs
+for its upper topology. These are the 32 coordinates, the existence of a cut
+point, nontriviality of all point stabilizers, the door property and
+the four-point lower bound. Each of the 96 orders determines a unique
+complete profile. The replay checks the finite T₀ count against the
+number of distinct unconditional witnesses after combining all methods.
+Of 5,623 initial finite T₀ assignments, 245 are excluded and all
+5,378 others have unconditional witnesses.
+
 ## Hereditarily connected spaces
 
 [The chain calculation](chains.py) gives an existence criterion for
@@ -180,6 +194,106 @@ using four for the finite cell. The [calculation](marked.py) fixes the
 quotient, applies the conclusions of the construction, then accepts an
 output only if it has a completion and blocking that completion makes
 the constraints unsatisfiable.
+
+The [additional choices](marked_more.py) use the same test. In
+[`strict(X,K,A,B)`](../../content/theorems/strict-marked-indiscrete-fibres.md)
+the two candidate points are comparable and the quotient may be disconnected.
+[`closed(X,K)`](../../content/theorems/closed-marked-indiscrete-fibres.md)
+keeps all closed points and one further isolated point.
+[`ends(X,K,A)`](../../content/theorems/endpoint-marked-indiscrete-fibres.md)
+keeps all isolated points for $A=1$ and all closed points for $A=0$.
+When two inputs agree on the hypotheses and on the signs used in all
+mixed clauses, it suffices to try one of them. Each test uses the
+complete profile of its chosen quotient.
+
+Over an infinite quotient without a cut point,
+[`middle(X,K,a,b,d)`](../../content/theorems/infinite-marked-indiscrete-fibres.md)
+uses singleton, doubleton or ordinary fibres according as each of
+$a,b$ is 1, 2 or 3. These choices concern one isolated point and
+one closed point respectively. A choice other than 3 at the closed
+point requires failure of collectionwise Hausdorffness. The bit $d$
+retains a further point that is neither isolated nor closed.
+The [calculation](marked_infinite.py) takes the maximum of the
+quotient size and the ordinary fibre size in $K$. When both sizes
+are in the same cell we may take them equal. For uncountable
+quotients we also try countable fibres to preserve local countability.
+
+In [`layers(X,K,a,b,d)`](../../content/theorems/infinite-endpoint-indiscrete-fibres.md)
+the same code $a$ applies to all non-closed isolated points. The bit $b$
+retains all closed points and $d$ marks one further point neither
+isolated nor closed. In
+[`bounded(X,n,a,b,d)`](../../content/theorems/bounded-marked-indiscrete-fibres.md)
+the ordinary fibre size is two or three, with two used over a rigid
+quotient. Here $a$ is a bit retaining all non-closed isolated points.
+The code $b$ is 0 for no closed points, 1 for one of two closed
+points with a common generisation, and 2 for all closed points.
+The bit $d$ has the same meaning. For $d=0$ we use only invariant
+markings over a quotient admitting a fixed-point-free homeomorphism.
+
+Both [whole layers](marked_layers.py) and [bounded fibres](marked_bounded.py)
+can retain a clopen singleton when retaining all closed points. To
+exclude this possibility when the isolated points should disappear,
+we check [connectedness](../../content/theorems/connected-no-clopen-singleton.md)
+or identify a [nontrivial connected factor](../../content/theorems/product-no-clopen-singleton.md)
+in a product. Both the infinite ordinal chains and the spaces
+beginning with the long initial chains below qualify.
+
+## Products with longer initial chains
+
+The expression `product(X,end(K,G,L,H,T))` in the [calculation](ends.py)
+uses a finite T₀ space $X$ and the following space $Y$. Use lower
+set topologies throughout, with $x\le y$ when $y\in\overline{\{x\}}$.
+Write $+$ for the [ordered sum](../../content/theorems/artinian-ordinal-sum-properties.md)
+and $\sqcup$ for the topological sum. Take $\kappa$ in the cardinal
+cell $K$. The bits $L,H$ prescribe local countability and coherence.
+
+Start with a countably infinite, locally finite ultraconnected space
+$Z$ beginning with a chain of $|X|+2$ points. For `R` take $\omega$.
+Otherwise the bits of $G$ prescribe commutativity and torsion in
+the [infinite group on successive levels](../../content/theorems/artinian-countable-level-actions.md).
+The space $Z$ is coherent by local finiteness and noncompact because
+its finite principal lower sets cover it.
+
+* For `local` take $Y=Z$. For `local-point` use another chain of
+  length $|X|+2$ followed by $Z\sqcup 1$. Both cases are locally finite.
+* Otherwise take $P=Z$ when $L=1$ and $P=Z+\kappa$ when $L=0$
+  (only for uncountable $\kappa$). For $H=1$ put $B=P+1$.
+  For $H=0$ put $B=P+(2\sqcup 1)$, where $2$ denotes a two-point
+  chain. In both cases $B$ is compact. It is coherent exactly
+  in the former case, since $P$ is coherent and noncompact and the
+  two summands of $2\sqcup 1$ have no common lower bound there.
+  Put $Y=B+T$ with the indicated final summand.
+
+| Code | $T$ |
+|---|---|
+| `point` | $1$ |
+| `omega-point` | $\omega\sqcup 1$ |
+| `omega1-point` | $\omega_1\sqcup 1$ |
+| `omega1-omega-point` | $\omega_1\sqcup(\omega\sqcup 1)$ |
+| `omega` | $\omega$ |
+| `omega1-omega` | $\omega_1\sqcup\omega$ |
+| `omega1` | $\omega_1$ |
+| `times-omega` | $\omega_1\cdot\omega$ |
+| `grid` | $\omega\times\omega_1$ |
+
+The [ordinal calculations](../../content/theorems/ordinal-lower-topology-sizes-and-covers.md),
+the [countable sum](../../content/theorems/ordinal-lower-countable-sum.md)
+and the [grid](../../content/theorems/artinian-ordinal-grid.md)
+give the covering properties. Each $T$ is coherent and rigid.
+For rigidity of a topological sum here use the
+[smaller rigid summand](../../content/theorems/sum-smaller-rigid-summand.md).
+The same argument identifies the group for $Z\sqcup 1$.
+Thus the group of $Y$ is always isomorphic to that of $Z$.
+
+For a split final summand, closed points and nonempty countable
+closed sets can be tested in each component separately. Otherwise
+use the [ordinal tails](../../content/theorems/ordinal-lower-closed-tails.md)
+or the grid. For the product we apply the
+[homeomorphism group calculation](../../content/theorems/product-initial-chain-actions.md)
+and the tests for [collectionwise Hausdorffness](../../content/theorems/product-collectionwise-hausdorff-closed-point-test.md)
+and [pseudonormality](../../content/theorems/product-nonpseudonormal-factor.md).
+The generic point of $Y$ is fixed. An application contributes only
+if propagation determines every sign of the product.
 
 ## Constructions and hypotheses
 
