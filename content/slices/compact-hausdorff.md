@@ -946,7 +946,7 @@ restrict every compact Hausdorff space to a cover of 598 candidate combinations.
 
 ## Examples in ZFC
 
-In ZFC, 185 of the 598 candidate combinations are realised by the examples listed below,
+In ZFC, 189 of the 598 candidate combinations are realised by the examples listed below,
 built from individual compact Hausdorff spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md), [countable powers](../operators/countable-power.md),
@@ -963,7 +963,7 @@ None of the three sums has a nontrivial convergent sequence.
 
 ## Conditional examples
 
-Two hundred and fifty-three further candidate combinations are realised under additional
+Two hundred and forty-nine further candidate combinations are realised under additional
 set-theoretic assumptions:
 
 - three under [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md) together with the
@@ -978,7 +978,7 @@ set-theoretic assumptions:
   in disjoint sums with the [compact Suslin interval](../spaces/compact-suslin-interval/index.md)
   and the [Suslin double arrow](../spaces/suslin-double-arrow/index.md);
 
-- nineteen under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+- sixteen under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md),
   including the [compact Suslin interval](../spaces/compact-suslin-interval/index.md), the
   [Cantor cone with Suslin height](../spaces/suslin-cantor-cone/index.md), and the
   Parovičenko compactifications
@@ -1015,7 +1015,7 @@ set-theoretic assumptions:
   [separable](../spaces/fedorchuk-77-sep-zd/index.md), and
   [connected](../spaces/fedorchuk-77-conn/index.md) pullback-resolution compacta, and the
   [irreducible Suslin–Fedorchuk 1977 zero-dimensional compactum](../spaces/irred-suslin-fedorchuk-77/index.md);
-- one hundred and thirty-one under [the diamond principle](../axioms/diamond.md), built from the
+- one hundred and thirty under [the diamond principle](../axioms/diamond.md), built from the
   [one-point compactification of Ostaszewski’s space](../spaces/ostaszewski-compactification/index.md),
   the [connected Ostaszewski compactum](../spaces/connected-ostaszewski-compactum/index.md),
   [Fedorchuk’s compactum](../spaces/fedorchuk-compactum/index.md), the
