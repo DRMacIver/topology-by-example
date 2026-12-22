@@ -181,6 +181,17 @@ def test_admission_and_spillover_end_to_end(tmp_path):
     invalid = replace(defined, all_props=pending.all_props)
     with pytest.raises(ValueError, match="profile count"):
         scoring.scoring_properties(load_content(tmp_path), [start, invalid], roster)
+    # The first snapshot to count pending rows also records the bounds by the older method.
+    older = {}
+    for snap in (start, pending):
+        strip = lambda b: b and replace(b, pending_rows=None)  # noqa: E731
+        older[snap.id] = replace(snap, main=strip(snap.main), all_props=strip(snap.all_props),
+                                 scored=strip(snap.scored))
+    recount = capture("recount", [older["start"], older["pending"]])
+    assert recount.scoring_bounds.pending_rows == 0 and recount.before_admission is None
+    assert recount.before_recount == replace(recount.scoring_bounds, pending_rows=None)
+    recount = capture("recount", [older["start"]], [review])
+    assert recount.before_admission.pending_rows is None and recount.before_recount is None
     # Other entries must cite a genuine link to previously admitted properties.
     imply("a", "b")
     with pytest.raises(ValueError, match="must link"):

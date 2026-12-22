@@ -14,6 +14,7 @@ on:
       - "content/**"
       - "data/bounds-history/properties.yaml"
       - "data/open-problems/solutions/*.yaml"
+      - "src/topology_by_example/quotient_exclusions.txt"
   schedule:
     # Nightly safety net at 04:17 UTC (skips cleanly if nothing changed since latest snapshot)
     - cron: "17 4 * * *"
@@ -87,8 +88,8 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if git diff --quiet "$last_commit" HEAD -- content/ data/bounds-history/properties.yaml 'data/open-problems/solutions/*.yaml'; then
-            echo "No changes in content/ or data/open-problems/solutions/ since $last_commit; skipping."
+          if git diff --quiet "$last_commit" HEAD -- content/ data/bounds-history/properties.yaml 'data/open-problems/solutions/*.yaml' src/topology_by_example/quotient_exclusions.txt; then
+            echo "No changes in content/, the solutions or the quotient exclusions since $last_commit; skipping."
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "Detected changes since $last_commit; capturing new snapshot."

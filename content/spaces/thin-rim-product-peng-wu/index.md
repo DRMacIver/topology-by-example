@@ -11,7 +11,7 @@ forms:
 ---
 ## Definition
 
-Take the [thin rim tree](../thin-rim-tree/index.md) $R$ with its countable closed discrete set $P$ of apex ports, and form the quotient of $R 	imes (G \oplus \{*\})$ obtained by collapsing each fibre $\{p\} 	imes (G \oplus \{*\})$ ($p \in P$) to a single point, where $G$ is the [Peng–Wu group](../peng-wu-group/index.md) and $\{*\}$ is a single isolated point.
+Take the [thin rim tree](../thin-rim-tree/index.md) $R$ with its countable closed discrete set $P$ of apex ports, and form the quotient of $R \times (G \oplus \{*\})$ obtained by collapsing each fibre $\{p\} \times (G \oplus \{*\})$ ($p \in P$) to a single point, where $G$ is the [Peng–Wu group](../peng-wu-group/index.md) and $\{*\}$ is a single isolated point.
 
 ## Description
 

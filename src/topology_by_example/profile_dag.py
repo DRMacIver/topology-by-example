@@ -44,7 +44,7 @@ import os
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 from typing import Any, Iterable, Mapping, Sequence
 
 from itertools import combinations
@@ -725,7 +725,7 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
             c.__dict__[cache_key] = theory
         return theory
     from .content import CONTENT_DIR
-    from .profile_clauses import by_cases, checked_clauses, operator_exclusions
+    from .profile_clauses import by_cases, checked_clauses, operator_exclusions, quotient_inputs
 
     if c.root.resolve() != CONTENT_DIR.resolve():
         theory = TheoryCNF(
@@ -747,6 +747,8 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
         conditional_clauses=cond_sorted,
     )
     extra = set(operator_exclusions(c, premises))
+    if any(t.operator == "kolmogorov-quotient" for t in c.theorems.values()):
+        extra.update(operator_exclusions(c, premises, quotient_inputs(premises.var)))
     extra.update(by_cases(c, premises, "ch"))
     out = TheoryCNF(
         all_props=all_props,
@@ -816,6 +818,9 @@ class CompiledOperator:
         v = self.var_for(target, prop_var)
         return v if value else -v
 
+
+#: The verified theorem that the operators it concerns do not change the Kolmogorov quotient.
+SAME_QUOTIENT = "blow-ups-same-kolmogorov-quotient"
 
 _THEORY_COPIES_CACHE: dict[tuple[int, int, int], tuple[tuple[Clause, ...], frozenset[Clause], list[Clause]]] = {}
 
@@ -921,6 +926,12 @@ class OperatorEngine:
                     held = theory_copies[arity] = (zfc_set, s_list)
             return held
 
+        # A blow-up Y of X has the same Kolmogorov quotient as X, namely X itself when X is T0. So
+        # each theorem on the quotient also relates Y to X, with no theorem of its own.
+        same = self.content.theorems.get(SAME_QUOTIENT)
+        blow_ups = (set(same.concerns.get("operators", ())) - {"kolmogorov-quotient"}
+                    if same is not None and same.status == "lean" and "t0" in self.theory.var else set())
+
         for op_id, op in sorted(self.content.operators.items()):
             if only is not None and op_id not in only:
                 continue
@@ -937,7 +948,10 @@ class OperatorEngine:
                     if t.kind == "transfer" and t.status == "lean" and not t.axioms and t.operator:
                         by_op[t.operator].append(t)
             theorems = by_op.get(op_id, [])
-            if not theorems:
+            derived = [(t, False) for t in theorems]
+            if op_id in blow_ups:
+                derived += [(t, True) for t in by_op.get("kolmogorov-quotient", ())]
+            if not derived:
                 if op_cache is not None:
                     op_cache[op_id] = None
                 continue
@@ -963,7 +977,7 @@ class OperatorEngine:
             clauses: set[Clause] = set()  # the transfer clauses that the theory does not hold
 
             used = 0
-            for t in theorems:
+            for t, swapped in derived:
                 cond_lits: list[int] = []
                 ok = True
                 for targ, cond_name in (t.conditions or ()):
@@ -1021,6 +1035,16 @@ class OperatorEngine:
 
                 if raw_clauses:
                     used += 1
+                    if swapped:
+                        # The blow-up is the argument of the quotient and X, being T0, its result.
+                        # An unconditional equivalence passes through both quotients, so needs no T0.
+                        guard = [] if t.rule == "iff-all" and not cond_lits else [-self.theory.var["t0"]]
+                        swap = {0: res_off, 1: arg1_off}
+                        raw_clauses = [
+                            guard + [(1 if x > 0 else -1) * (swap[(abs(x) - 1) // n] + (abs(x) - 1) % n + 1)
+                                     for x in rc]
+                            for rc in raw_clauses
+                        ]
                     for rc in raw_clauses:
                         s = set(rc)
                         if s and not any(-x in s for x in s):
@@ -3135,6 +3159,13 @@ class ProfileDAGReport:
     meta_backend: str | None
     # Sample provenance for inspection
     edges: dict[tuple[int, int], EdgeProvenance] = field(default_factory=dict)
+    #: Unresolved rows equivalent to T0 rows, with the T0 rows they wait for. ``sccs`` and the
+    #: DAG cover the other unresolved rows only (see :mod:`topology_by_example.pending`).
+    pending: dict[ProfileBits, tuple[ProfileBits, ...]] = field(default_factory=dict)
+    #: Unresolved rows that no space has, because no T0 space can be the quotient of one.
+    excluded: frozenset[ProfileBits] = frozenset()
+    #: How many of these have neither a conditional witness nor a conditional exclusion.
+    settled_cons: int = 0
     elapsed_seconds: float = 0.0
 
     @property
@@ -3199,6 +3230,8 @@ class ProfileDAGReport:
             "excluded_cons_only": self.excluded_cons_only,
             "independent_two_sided": self.independent_two_sided,
             "unresolved_zfc": self.unresolved_count,
+            "pending": len(self.pending),
+            "excluded_by_quotient": len(self.excluded),
             "scc_count": self.scc_count,
             "scc_collapsed_rows": self.scc_collapsed_rows,
             "nontrivial_sccs": len(self.nontrivial_sccs),
@@ -3409,6 +3442,71 @@ def _collect_study_witness_bits(
     return unconditional, conditional - unconditional
 
 
+def _pending_rows(
+    engine: OperatorEngine,
+    target_props: Sequence[str],
+    ambient: Sequence[str],
+    rows: Iterable[ProfileBits],
+) -> tuple[dict[ProfileBits, tuple[ProfileBits, ...]], frozenset[ProfileBits]]:
+    """The rows waiting for T0 rows, and those excluded by the T0 quotient."""
+    from .pending import EXCLUDED, PENDING, T0Reduction
+
+    reduction = T0Reduction.build(engine, target_props, ambient)
+    if reduction is None:
+        return {}, frozenset()
+    pending: dict[ProfileBits, tuple[ProfileBits, ...]] = {}
+    excluded: set[ProfileBits] = set()
+    with reduction:
+        t0_bit = 1 << reduction.props.index("t0")
+        for row in rows:
+            if row & t0_bit:
+                continue
+            kind = reduction.classify(reduction.literals(row))
+            if kind == PENDING:
+                targets, complete = reduction.targets(row)
+                # An incomplete list proves the row pending but supports no edges.
+                pending[row] = tuple(targets) if complete else ()
+            elif kind == EXCLUDED:
+                excluded.add(row)
+    return pending, frozenset(excluded)
+
+
+def _contract_pending(
+    n_rows: int,
+    adj: Mapping[int, set[int]],
+    idx_of: Mapping[ProfileBits, int],
+    pending: Mapping[ProfileBits, tuple[ProfileBits, ...]],
+    settled: set[int],
+) -> tuple[list[int], dict[int, set[int]]]:
+    """Remove settled rows from the reachability graph, keeping the implications through them."""
+    full = {i: set(js) for i, js in adj.items()}
+    for row, targets in pending.items():
+        i = idx_of[row]
+        for target in targets:
+            j = idx_of.get(target)
+            if j is None:
+                continue
+            full.setdefault(j, set()).add(i)
+            if len(targets) == 1:
+                full.setdefault(i, set()).add(j)
+    nodes = [i for i in range(n_rows) if i not in settled]
+    out: dict[int, set[int]] = {}
+    for i in nodes:
+        reached: set[int] = set()
+        through: set[int] = set()
+        stack = list(full.get(i, ()))
+        while stack:
+            j = stack.pop()
+            if j not in settled:
+                reached.add(j)
+            elif j not in through:
+                through.add(j)
+                stack.extend(full.get(j, ()))
+        reached.discard(i)
+        out[i] = reached
+    return nodes, out
+
+
 def build_profile_dag(
     c: Content,
     target_props: Sequence[str],
@@ -3569,7 +3667,9 @@ def build_profile_dag(
                                 edges[(i, j)] = EdgeProvenance(operator=op_id, fixed_space=sid)
                                 edge_by_op[f"{op_id}(-, S)"] += 1
 
-        nodes = list(range(len(unresolved_rows)))
+        pending, excluded = _pending_rows(eng, t_props, amb, unresolved_rows)
+        settled = {idx_of[r] for r in (*pending, *excluded)}
+        nodes, adj = _contract_pending(len(unresolved_rows), adj, idx_of, pending, settled)
         sccs, _node_to_scc, dag_out, dag_in = condense_dag(nodes, adj)
         up_cones, down_cones = compute_cones(len(sccs), dag_out, dag_in)
 
@@ -3605,6 +3705,11 @@ def build_profile_dag(
             effective_independent_rows=eff_rows,
             meta_backend=meta_backend,
             edges=edges,
+            pending=pending,
+            excluded=excluded,
+            settled_cons=sum(
+                1 for r in (*pending, *excluded) if r not in cond_only and r not in excluded_cons
+            ),
             elapsed_seconds=time.perf_counter() - t0,
         )
     finally:
@@ -3790,6 +3895,8 @@ class GlobalBoundsReport:
     l_closure_details: dict[str, int] = field(default_factory=dict)
     family_counts: dict[str, dict[str, int]] = field(default_factory=dict)
     elapsed_seconds: float = 0.0
+    #: The complete rows behind the operator closure, when it was enumerated.
+    closure_rows: frozenset[ProfileBits] = field(default=frozenset(), repr=False)
 
     def closure_lower_cons(self, extra_zfc: int = 0) -> int | None:
         """Different proof sources can overlap, so take their best individual bound."""
@@ -3962,6 +4069,7 @@ def assess_global_bounds(
     reductions: list[SymbolicReduction] = []
     l_closure: int | None = None
     closure_details: dict[str, int] = {}
+    realised: Iterable[ProfileBits] = ()
 
     try:
         if run_symbolic_reductions and eng is not None:
@@ -4009,6 +4117,7 @@ def assess_global_bounds(
         l_closure_zfc=l_closure,
         l_closure_details=closure_details,
         family_counts=families,
+        closure_rows=frozenset(realised),
         elapsed_seconds=time.perf_counter() - t0,
     )
 

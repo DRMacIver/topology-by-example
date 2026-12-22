@@ -19,7 +19,7 @@ in-process queries**, with automatic invalidation whenever any canonical file ch
 
 ## Resolution Status Taxonomy (First-Class Independence)
 
-Every ZFC-consistent candidate row belongs to **exactly one** of five mutually exclusive primary
+Every ZFC-consistent candidate row belongs to **exactly one** of six mutually exclusive primary
 resolution statuses:
 
 | Status | Meaning |
@@ -28,7 +28,31 @@ resolution statuses:
 | `independent` | Witnessed under a jointly consistent axiom context **and** refuted under a jointly consistent axiom context (both checked via `consistency_covered`). |
 | `cond_witness_only` | Witnessed under $\ge 1$ consistent axiom context; no ZFC witness and no opposing conditional refutation. |
 | `cond_refuted_only` | Refuted under $\ge 1$ consistent axiom context; no ZFC witness and no opposing conditional witness. |
-| `unresolved` | No ZFC witness, no conditional witness, and no conditional refutation (`without_checked_resolution`). |
+| `pending` | None of the above, but resolved *pending other rows*: a space with this non-T₀ row exists if and only if a space with one of the T₀ rows in `pending_on` exists. |
+| `unresolved` | None of the above. |
+
+`pending` and `unresolved` together make up the `without_checked_resolution` of the study manifests.
+
+### Pending rows
+
+The equivalences come from the T₀ quotient (`src/topology_by_example/pending.py`). A non-T₀ row *r* is
+pending when, for every T₀ row *q* that the quotient of a space with row *r* can have, every space with row *q*
+has a blow-up (its product with an indiscrete space, or one point replaced by an indiscrete set) with row *r*.
+Both directions are SAT queries over Lean-verified transfer theorems, so a new pending row always comes from a new
+theorem. Usually there is one such *q*. An empty `pending_on` means that the transfer theorems leave no possible
+quotient, so *r* cannot occur at all. T₀ rows are never pending, so there are no circular resolutions.
+
+A theorem on the Kolmogorov quotient also serves the ten blow-ups (products with an indiscrete space, and the
+blow-ups of one point): a blow-up of *X* has the same quotient as *X*. `OperatorEngine` derives these transfers
+itself, so a property that the quotient determines needs one theorem, not eleven.
+
+The same transfers remove T₀ hypotheses: if no T₀ space has some properties that the quotient preserves, no space
+has them. `tools/mine_quotient_exclusions.py` suggests such combinations (`--write` updates
+`src/topology_by_example/quotient_exclusions.txt`), and the profile theory uses each line only after deriving it
+again from the current theorems. Rerun the tool after adding quotient transfers or implications for T₀ spaces.
+
+A row with a conditional resolution keeps that status. Ad-hoc projections (`project`) do not look for pending rows
+and report them as `unresolved`.
 
 Links to researched open problems (`content/problems/`) are tracked as an **orthogonal** metadata
 tag (`open_problem`), since a row linked to an open ZFC problem can also have a conditional witness.
@@ -37,11 +61,12 @@ tag (`open_problem`), since a row linked to an open ZFC problem can also have a 
 
 | Preset | Included primary statuses |
 | --- | --- |
-| `unresolved` (**default**) | `unresolved` only — strictly no ZFC, independent, or conditional resolution. |
-| `zfc_open` | `unresolved \| cond_witness_only \| cond_refuted_only` — ZFC status unknown, **excluding** proved `independent` rows. |
+| `unresolved` (**default**) | `unresolved` only — strictly no ZFC, independent, conditional or pending resolution. |
+| `zfc_open` | `unresolved \| cond_witness_only \| cond_refuted_only` — ZFC status unknown, **excluding** proved `independent` rows and `pending` ones. |
 | `one_sided` | `cond_witness_only \| cond_refuted_only` — candidates for upgrading to independence or ZFC. |
-| `unwitnessed` | `unresolved \| cond_refuted_only` — rows with no witness in any model yet. |
-| `unrefuted` | `unresolved \| cond_witness_only` — rows with no refutation in any model yet. |
+| `pending` | `pending` only — rows equivalent to T₀ rows. |
+| `unwitnessed` | `unresolved \| pending \| cond_refuted_only` — rows with no witness in any model yet. |
+| `unrefuted` | `unresolved \| pending \| cond_witness_only` — rows with no refutation in any model yet. |
 | `witnessed` | `zfc_witness \| independent \| cond_witness_only` — all rows witnessed in ZFC or a consistent extension. |
 | `resolved` | Everything except `unresolved` (`checked_resolved`). |
 | `candidates` | All ZFC-consistent rows. |
@@ -57,7 +82,7 @@ All subcommands support `--format table|json|csv|md`, `--status <preset|expr>` (
 `unresolved`), `--where <bool-expr>`, `--refresh`, and `--no-cache`.
 
 ```sh
-# 1. Full 5-way resolution counts (with independence) across all canonical studies
+# 1. Full 6-way resolution counts (with independence) across all canonical studies
 uv run python -m topology_by_example.rows summary
 uv run python -m topology_by_example.rows summary --sparse-only --format md
 
@@ -93,6 +118,9 @@ uv run python -m topology_by_example.rows discover --all --status zfc_open --rou
 uv run python -m topology_by_example.rows discover other-properties --status "unresolved | cond_refuted_only" --sweep-axioms --sweep-timeout-ms 15000 [--apply]
 uv run python -m topology_by_example.rows near-misses --all --max-unknown 2 --per-study 8 --timeout-ms 5000 --top 30
 uv run python -m topology_by_example.rows near-misses polish-spaces --max-unknown 1 --include-constructions
+uv run python -m topology_by_example.rows near-misses --all --status zfc_open --max-unknown 1 --include-binary --binary-seed-limit 250 --per-study 10
+uv run python -m topology_by_example.rows near-misses compact-hausdorff --status cond_refuted_only --max-unknown 1 --sweep-axioms --include-constructions
+uv run python -m topology_by_example.rows transfer-gaps --all --max-unknown 1 --binary-seed-limit 200 --top 25
 uv run python -m topology_by_example.rows eval other-properties "product(circle-two-origins, compact-uncountable-star)"
 
 # 7. Ad-hoc property sets (Rust SAT projection or exact projected #SAT count)
@@ -111,8 +139,9 @@ uv run python -m topology_by_example.rows project --properties t0,t1,t2,compact,
 - `neighbors <study>`: Hamming-distance histogram to witnesses plus aggregated single-property flips (`F->T` / `T->F`) with concrete witness recipes.
 - `witness-targets <study>`: ranks unresolved rows by how many minimal unwitnessed gaps a single space realizing that row closes (with greedy cover by default; `--no-cover` for raw ranking).
 - `generators <study>`: bitwise `AND` (product-like, default) or `OR` irreducibility and greedy unlock cover relative to a base witness pool (`--base-status zfc_witness`).
-- `discover [<study> | --all]`: `rayon`-parallel, strictly timeout-bounded (`--timeout-ms`, default 5000) Rust witness discovery across all eligible named spaces, existing study witnesses, Lean unary operators (with depth-1 seed expansion), prioritized binary operators, and goal-directed backward search. Use `--status zfc_open` to also upgrade `cond_witness_only` / `cond_refuted_only` rows to ZFC witnesses, `--axioms a1,a2` for a single conditional context, `--sweep-axioms` (bounded by `--sweep-timeout-ms`, default 15000) to sweep all consistency-covered axiom contexts automatically, and `--apply` to verify every hit via `sparse_studies` and write valid witnesses to `witnesses.json` (or `conditional_recipes` when conditional).
-- `near-misses [<study> | --all]`: pre-bitpacked, `rayon`-parallel, timeout-bounded (`--timeout-ms`, default 5000) Rust scan for 0-contradiction partial matches (`--max-unknown`, `--include-constructions`, `--per-study`), evaluating each base space and deduplicated Lean unary construction once (~10–150 ms per study) and aggregating by `(recipe, minimal_missing_facts, requires)`. When the missing fact is the row's only unknown (`raw_unknown_count == 1`), reports `flip` (`flip_status`: the status of the row where that property has the opposite truth value) and prioritizes dual-open / conditional-upgrade lemmas; when a multi-unknown space collapses to 1 missing fact via a one-way implication, labels `flip` as `2 unk` / `3 unk`.
+- `discover [<study> | --all]`: `rayon`-parallel, strictly timeout-bounded (`--timeout-ms`, default 5000) Rust witness discovery across all eligible named spaces, existing study witnesses, Lean unary operators (with depth-1 seed expansion), study-diversity-prioritized binary operators, and goal-directed backward search. Use `--status zfc_open` to also upgrade `cond_witness_only` / `cond_refuted_only` rows to ZFC witnesses, `--axioms a1,a2` for a single conditional context, `--sweep-axioms` (bounded by `--sweep-timeout-ms`, default 15000) to sweep all consistency-covered axiom contexts automatically, and `--apply` to verify every hit via `sparse_studies` and write valid witnesses to `witnesses.json` (or `conditional_recipes` when conditional).
+- `near-misses [<study> | --all]`: pre-bitpacked, `rayon`-parallel, timeout-bounded (`--timeout-ms`, default 5000) Rust scan for 0-contradiction partial matches (`--max-unknown`, `--include-constructions`, `--include-binary`, `--binary-seed-limit`, `--binary-operators` including `all`, `--axioms`, `--sweep-axioms`, `--group-by-operator`, `--per-study`), evaluating each base space, deduplicated Lean unary construction, and pair, in both orders, of a study-diverse binary shortlist (`product`/`sum` by default) once before bitmask scanning and aggregating by `(recipe, minimal_missing_facts, requires)` and by `(operator, minimal_missing_facts, requires)` (`transfer_gaps`, over every unary construction that matches and, for each binary operator, one recipe for each set of known facts). A match is only not refuted by what is known, and its missing facts may be false. Under `--axioms` or `--sweep-axioms`, `requires` names axioms that suffice for the match and of which none can be left out (the weakest that work: `b=c` rather than `ch`), and a match whose axioms were not worked out in time is left out and reported as a timeout. The shortlist holds 200 seeds by default (`--binary-seed-limit 0` for all); the output gives its size and the number available. Pairs take at most three quarters of the time limit, so the rows are always compared with the candidates found, and a binary recipe is listed only when no named space or unary construction has the same known facts. When the missing fact is the row's only unknown (`raw_unknown_count == 1`), reports `flip` (`flip_status`: the status of the row where that property has the opposite truth value) and prioritizes dual-open / conditional-upgrade lemmas; when a multi-unknown space collapses to 1 missing fact via a one-way implication, labels `flip` as `2 unk` / `3 unk`.
+- `transfer-gaps [<study> | --all]`: the same as `near-misses --max-unknown 1 --include-constructions --include-binary --binary-operators all --group-by-operator`. It ranks the facts still unknown for the recipes of each operator by the number of target rows they would give, with dual-open counts and sample recipes. These are open cases, not laws: a general law that gives the fact may be false, or may be in the library already with a hypothesis that is not known for the arguments.
 - `eval <study> <recipe>`: evaluates any construction recipe in Rust (~50 µs), reports study status/unknowns/ambient failures, shows Hamming distance and exact property flips to the nearest row in the selected target set, and for incomplete recipes with 1–4 unknowns lists the completions that are not refuted, with their study statuses (`--format json` gives all $2^k$).
 
 ### Filter DSL (`--where` / `rowset.where(...)`)
