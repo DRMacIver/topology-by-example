@@ -458,23 +458,28 @@ def test_grid_complete(cells):
     assert problems == [], "\n".join(problems)
 
 
-def _run_slice_check_one(content, digest, theory, slice_id: str, precomputed_enum: dict[str, list[str]] | None = None) -> None:
+def _run_slice_check_one(content, digest, theory, slice_id: str, *, check_enum: bool = True) -> None:
     s = content.slices[slice_id]
     rep = check_slice(content, s, digest=digest)
     assert rep.problems == [], "\n".join(rep.problems)
     if s.sparse is not None:
-        from topology_by_example.sparse_studies import enumerate_candidates
-        # Independently of the cached manifest, compare the complete SAT projection
-        # with the table whose signed recipes check_slice just replayed.
-        enum_pats = (
-            precomputed_enum[slice_id]
-            if precomputed_enum is not None and slice_id in precomputed_enum
-            else enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory)
-        )
-        assert enum_pats == s.sparse.manifest["candidate_patterns"]
+        if check_enum:
+            from topology_by_example.sparse_studies import enumerate_candidates
+            # Independently of the cached manifest, compare the complete SAT projection
+            # with the table whose signed recipes check_slice just replayed.
+            assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
+                == s.sparse.manifest["candidate_patterns"]
         assert set(rep.results) == set(s.sparse.candidates)
     else:
         assert len(rep.results) == 2 ** len(s.properties)
+
+
+def _check_slice_enum_only(content, theory, slice_id: str) -> None:
+    from topology_by_example.sparse_studies import enumerate_candidates
+
+    s = content.slices[slice_id]
+    assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
+        == s.sparse.manifest["candidate_patterns"]
 
 
 def _check_differences_pinned(content, refs, cells) -> None:
@@ -512,36 +517,34 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
     from topology_by_example.content import _theory_table
     from topology_by_example.reconstruction import catalogue_targets
 
-    # Warm shared caches and run all sparse SAT projections in parallel Rust threads once before
-    # forking so workers inherit copy-on-write projectors/laws/projections instead of duplicating them.
+    # Warm shared caches/projectors once before forking so children inherit them copy-on-write,
+    # then schedule slice checks AND sparse SAT enumerations as independent LPT tasks across all 4
+    # workers so the heaviest slice (`other-properties`) never blocks on its own SAT enumeration.
     catalogue_targets(content)
     _theory_table(content, True)
     laws = sparse_studies.laws_of(content, digest)
     sparse_studies._laws_projector(laws, len(content.properties))
-    sparse_selected = [content.slices[sid] for sid in selected if content.slices[sid].sparse is not None]
-    sparse_studies.prefetch_projections(content, sparse_selected, laws)
-    cand_proj = sparse_studies.candidate_projector(real_candidate_theory)
-    precomputed_enum = sparse_studies.enumerate_candidates_batch(
-        content, sparse_selected, theory=real_candidate_theory, projector=cand_proj
-    )
+    sparse_studies.candidate_projector(real_candidate_theory)
 
-    # LPT-balance slices heaviest-first (sparse candidate count or dense cube size).
-    def _weight(sid: str) -> int:
+    # Build weighted work items: split sparse studies into ("slice", sid) and ("enum", sid).
+    items: list[tuple[int, str, str]] = []
+    for sid in selected:
         sl = content.slices[sid]
         if sl.sparse is not None:
-            return len(sl.sparse.candidates) * 4 + len(sl.properties) * 10
-        return 1 << min(len(sl.properties), 16)
-
-    bins: list[list[str]] = [[] for _ in range(n_workers)]
-    loads = [0] * n_workers
-    for sid in sorted(selected, key=_weight, reverse=True):
-        j = min(range(n_workers), key=loads.__getitem__)
-        bins[j].append(sid)
-        loads[j] += _weight(sid)
+            w = len(sl.sparse.candidates) * 4 + len(sl.properties) * 10
+            items.append((w, "slice", sid))
+            items.append((max(200, w // 3), "enum", sid))
+        else:
+            items.append((1 << min(len(sl.properties), 16), "slice", sid))
     if include_diffs:
+        items.append((4000, "diffs", "__differences_pinned__"))
+
+    bins: list[list[tuple[str, str]]] = [[] for _ in range(n_workers)]
+    loads = [0] * n_workers
+    for weight, kind, sid in sorted(items, key=lambda x: x[0], reverse=True):
         j = min(range(n_workers), key=loads.__getitem__)
-        bins[j].append("__differences_pinned__")
-        loads[j] += 8000
+        bins[j].append((kind, sid))
+        loads[j] += weight
 
     children = []
     for bucket in bins:
@@ -552,21 +555,27 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
         if pid == 0:
             os.close(r_fd)
             out = {}
-            for sid in bucket:
+            for kind, sid in bucket:
+                key = f"{kind}:{sid}"
                 try:
-                    if sid == "__differences_pinned__":
+                    if kind == "diffs":
                         _check_differences_pinned(content, refs, cells)
+                    elif kind == "enum":
+                        _check_slice_enum_only(content, real_candidate_theory, sid)
                     else:
-                        _run_slice_check_one(content, digest, real_candidate_theory, sid, precomputed_enum)
-                    out[sid] = [True, ""]
+                        _run_slice_check_one(
+                            content, digest, real_candidate_theory, sid,
+                            check_enum=content.slices[sid].sparse is None,
+                        )
+                    out[key] = [True, ""]
                 except BaseException:
-                    out[sid] = [False, _tb.format_exc()]
+                    out[key] = [False, _tb.format_exc()]
             payload = _json.dumps(out).encode("utf-8")
             exit_child(w_fd, payload)
         os.close(w_fd)
         children.append((pid, r_fd, bucket))
 
-    results: dict[str, tuple[bool, str]] = {}
+    raw_results: dict[str, tuple[bool, str]] = {}
     for pid, r_fd, bucket in children:
         parts = []
         while data := os.read(r_fd, 65536):
@@ -577,10 +586,23 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
         try:
             res = _json.loads(raw)
             for k, v in res.items():
-                results[k] = (v[0], v[1])
+                raw_results[k] = (v[0], v[1])
         except Exception:
-            for sid in bucket:
-                results[sid] = (False, raw or f"worker exited with status {status}")
+            for kind, sid in bucket:
+                raw_results[f"{kind}:{sid}"] = (False, raw or f"worker exited with status {status}")
+
+    results: dict[str, tuple[bool, str]] = {}
+    for sid in selected:
+        ok1, err1 = raw_results.get(f"slice:{sid}", (False, "missing slice result"))
+        if content.slices[sid].sparse is not None:
+            ok2, err2 = raw_results.get(f"enum:{sid}", (False, "missing enum result"))
+            results[sid] = (ok1 and ok2, "\n".join(e for e in (err1, err2) if e))
+        else:
+            results[sid] = (ok1, err1)
+    if include_diffs:
+        results["__differences_pinned__"] = raw_results.get(
+            "diffs:__differences_pinned__", (False, "missing differences result")
+        )
     return results
 
 

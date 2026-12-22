@@ -2202,6 +2202,27 @@ impl PyLeanLibrary {
         }
     }
 
+    fn lookup_anchors_dict(
+        &self,
+        py: Python<'_>,
+        names: Vec<String>,
+        module_pages: Vec<Py<pyo3::types::PyString>>,
+    ) -> PyResult<Py<pyo3::types::PyDict>> {
+        let out = pyo3::types::PyDict::new(py);
+        for name in names {
+            if let Some(&(mod_idx, item_idx)) = self.decl_index.get(&name) {
+                if let tbe_kernels::leanparse::ParsedItem::Decl(d) =
+                    &self.modules[mod_idx].items[item_idx]
+                {
+                    let page = module_pages[mod_idx].bind(py);
+                    let pair = (page, d.anchor.as_str());
+                    out.set_item(&name, pair)?;
+                }
+            }
+        }
+        Ok(out.unbind())
+    }
+
     fn decl_count(&self) -> usize {
         self.decl_index.len()
     }

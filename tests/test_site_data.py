@@ -86,10 +86,14 @@ def _lock(path: Path, *, wait: bool):
     return handle
 
 
+_UNIFIED_SITE_RESULTS: dict[tuple[str, str], str] = {}
+
+
 def _release_built(result, real_content=None) -> None:
     """Drop the built Site model after test_site_data.py finishes so subsequent modules in a
     serial run do not carry ~2 GB of site/scan/cell/Derivation objects across later tests or forks."""
     _family_page.cache_clear()
+    _UNIFIED_SITE_RESULTS.clear()
     with no_collection():
         site = getattr(result, "_site", None)
         if site is not None:
@@ -260,22 +264,86 @@ def _fork_verify(items: list, check_fn, *, max_workers: int = 4) -> None:
         raise AssertionError("; ".join(errors))
 
 
-@pytest.mark.integration
-def test_native_pages_match_python(built, monkeypatch):
-    """Pages the build rendered with its Rust kernels are byte for byte the pages the Python
-    reference implementations render (a sample of every kind of page, and of the Lean pages)."""
-    from topology_by_example.site import render
-
+def _native_pages_sample(built):
     site = built.site
-    monkeypatch.setattr(site_build, "NATIVE_HIGHLIGHT", False)
-    monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
-    monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
     specs = site.page_specs()
     sample = specs[::80] + [s for s in specs if s[1] == "lean_module.html"][::50]
     assert len(sample) > 200
     out = built.out
     # Sort descending by rendered file size so strided worker chunks balance heavy pages evenly.
     sample.sort(key=lambda s: os.path.getsize(out / s[0]), reverse=True)
+    return sample
+
+
+def _check_native_pages_chunk(built, chunk) -> None:
+    from topology_by_example.site import render
+
+    site = built.site
+    out = built.out
+    old_hl = site_build.NATIVE_HIGHLIGHT
+    old_md = render.NATIVE_MARKDOWN
+    old_inline = getattr(site.renderer, "_inline_cache", None)
+    site_build.NATIVE_HIGHLIGHT = False
+    render.NATIVE_MARKDOWN = False
+    site.renderer._inline_cache = {}
+    try:
+        for path, template, args in chunk:
+            assert (out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
+    finally:
+        site_build.NATIVE_HIGHLIGHT = old_hl
+        render.NATIVE_MARKDOWN = old_md
+        if old_inline is not None:
+            site.renderer._inline_cache = old_inline
+
+
+def _native_scan_sample(out: Path) -> list[str]:
+    html_files = []
+    for root, _, names in os.walk(out):
+        for n in names:
+            if n.endswith(".html"):
+                html_files.append(os.path.join(root, n))
+    html_files.sort()
+    sample = html_files[::20]
+    # Sort descending by file size so strided worker chunks balance large pages evenly.
+    sample.sort(key=os.path.getsize, reverse=True)
+    return sample
+
+
+def _check_native_scan_chunk(chunk: list[str]) -> None:
+    from topology_by_example.site import check
+
+    for path in chunk:
+        text = Path(path).read_text(encoding="utf-8")
+        page = check._native_parse(text, True)
+        assert page is not None, path
+        assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path
+
+
+def _cell_markup_inputs(built):
+    site = built.site
+    c = site.c
+    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
+    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
+    return list(dict.fromkeys(spaces)), list(c.properties)[::9], list(c.theorems)[::25]
+
+
+@pytest.mark.integration
+def test_native_pages_match_python(built, monkeypatch, _parallel_site_checks):
+    """Pages the build rendered with its Rust kernels are byte for byte the pages the Python
+    reference implementations render (a sample of every kind of page, and of the Lean pages)."""
+    if _parallel_site_checks is not None and "native_pages_match" in _parallel_site_checks:
+        err = _parallel_site_checks["native_pages_match"]
+        if err:
+            raise AssertionError(err)
+        return
+    from topology_by_example.site import render
+
+    site = built.site
+    monkeypatch.setattr(site_build, "NATIVE_HIGHLIGHT", False)
+    monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
+    monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
+    sample = _native_pages_sample(built)
+    out = built.out
 
     def _check_page(spec):
         path, template, args = spec
@@ -284,38 +352,95 @@ def test_native_pages_match_python(built, monkeypatch):
     _fork_verify(sample, _check_page)
 
 
-def _run_forked_named_checks(groups: list[list[tuple[str, object]]]) -> dict[str, str]:
-    """Run independent read-only check functions concurrently across forked workers,
-    returning ``{name: error_message_or_empty}``."""
-    children: list[tuple[int, int]] = []
-    for group in groups:
-        if not group:
-            continue
-        r_fd, w_fd = os.pipe()
+def _read_exact_fd(fd: int, n: int) -> bytes:
+    buf = bytearray()
+    while len(buf) < n:
+        chunk = os.read(fd, n - len(buf))
+        if not chunk:
+            return bytes(buf)
+        buf.extend(chunk)
+    return bytes(buf)
+
+
+def _write_all_fd(fd: int, data: bytes) -> None:
+    view = memoryview(data)
+    while view:
+        n = os.write(fd, view)
+        view = view[n:]
+
+
+def _run_forked_task_pool(tasks: list[tuple[str, object]], n_workers: int) -> dict[str, tuple[str, int]]:
+    """Run ``tasks`` dynamically across ``n_workers`` persistent forked workers (one fork per
+    worker instead of re-forking a 2 GB process per test phase), returning ``{name: (err, count)}``."""
+    import select
+    import struct
+
+    workers: list[tuple[int, int, int]] = []
+    for _ in range(n_workers):
+        in_r, in_w = os.pipe()
+        out_r, out_w = os.pipe()
         pid = os.fork()
         if pid == 0:
-            os.close(r_fd)
-            res: dict[str, str] = {}
-            for name, fn in group:
-                try:
-                    fn()
-                    res[name] = ""
-                except BaseException:
-                    res[name] = traceback.format_exc()
-            exit_child(w_fd, json.dumps(res).encode("utf-8"))
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    out: dict[str, str] = {}
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        if status != 0 or not parts:
-            raise AssertionError(f"forked check worker exited with status {status}")
-        out.update(json.loads(b"".join(parts).decode("utf-8")))
-    return out
+            os.close(in_w)
+            os.close(out_r)
+            for _, p_in_w, p_out_r in workers:
+                os.close(p_in_w)
+                os.close(p_out_r)
+            try:
+                while True:
+                    hdr = _read_exact_fd(in_r, 4)
+                    if len(hdr) < 4:
+                        break
+                    (idx,) = struct.unpack("!I", hdr)
+                    err_b = b""
+                    count = 0
+                    try:
+                        val = tasks[idx][1]()
+                        if isinstance(val, int):
+                            count = val
+                    except BaseException:
+                        err_b = traceback.format_exc().encode("utf-8", errors="replace")
+                    _write_all_fd(out_w, struct.pack("!II", count, len(err_b)) + err_b)
+            finally:
+                exit_child(out_w, b"")
+        os.close(in_r)
+        os.close(out_w)
+        workers.append((pid, in_w, out_r))
+
+    results: dict[str, tuple[str, int]] = {}
+    in_flight: dict[int, tuple[int, int]] = {}
+    next_idx = 0
+    for w_idx in range(min(n_workers, len(tasks))):
+        _, in_w, out_r = workers[w_idx]
+        _write_all_fd(in_w, struct.pack("!I", next_idx))
+        in_flight[out_r] = (w_idx, next_idx)
+        next_idx += 1
+
+    try:
+        while in_flight:
+            ready, _, _ = select.select(list(in_flight), [], [])
+            for out_r in ready:
+                w_idx, t_idx = in_flight.pop(out_r)
+                name = tasks[t_idx][0]
+                hdr = _read_exact_fd(out_r, 8)
+                if len(hdr) < 8:
+                    results[name] = ("forked check worker exited unexpectedly", 0)
+                else:
+                    count, err_len = struct.unpack("!II", hdr)
+                    err = _read_exact_fd(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
+                    results[name] = (err, count)
+                if next_idx < len(tasks):
+                    _, in_w, next_out_r = workers[w_idx]
+                    _write_all_fd(in_w, struct.pack("!I", next_idx))
+                    in_flight[next_out_r] = (w_idx, next_idx)
+                    next_idx += 1
+    finally:
+        for _, in_w, _ in workers:
+            os.close(in_w)
+        for pid, _, out_r in workers:
+            os.close(out_r)
+            os.waitpid(pid, 0)
+    return results
 
 
 def _assert_parallel_check(results: dict[str, str] | None, name: str, fn) -> None:
@@ -329,7 +454,8 @@ def _assert_parallel_check(results: dict[str, str] | None, name: str, fn) -> Non
 
 @pytest.fixture(scope="module")
 def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
-    """Run independent read-only post-build checks concurrently across 4 forked workers
+    """Run all independent read-only post-build checks (site checks, native-pages parity,
+    cell-markup parity, and HTML-parser scan parity) through ONE persistent 4-worker fork pool
     during serial full-module runs."""
     n_workers = min(4, os.process_cpu_count() or 1)
     if (
@@ -339,46 +465,81 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
         or len(request.session.items) < 8
     ):
         return None
+    session_names = {item.originalname for item in request.session.items}
     has_node = node() is not None
-    # Balance the 18 read-only checks across 4 workers:
-    # - Run the two Node-backed JS checks (`browser_decisions` and `grid_data`) in separate
-    #   workers so they overlap instead of serialising (~0.63s vs ~1.07s).
-    # - Stagger the multi-threaded Rust disk scans (`no_lean_identifiers` in Group 2,
-    #   `references_sections` + `lean_terms` + `facts_section` after Python checks in Group 3)
-    #   so they avoid triple-oversubscribing 4-vCPU runners.
-    groups: list[list[tuple[str, object]]] = [
-        [
-            *(
-                [("browser_decisions", lambda: _check_browser_decisions(built.site))]
-                if has_node
-                else []
-            ),
-            ("every_lean_field", lambda: _check_every_lean_field(built)),
-            ("cardinal_examples", lambda: _check_cardinal_examples(built)),
-            ("front_page_nav", lambda: _check_front_page_nav(built, content)),
-            ("bibliography", lambda: _check_bibliography(built)),
-            ("cardinal_questions", lambda: _check_cardinal_questions(built)),
-        ],
-        [
-            ("grid_data", lambda: _check_grid_data(built)),
-            ("implications_page", lambda: _check_implications_page(built, content)),
-            ("front_page_lists", lambda: _check_front_page_lists(built, content)),
-            ("study_diagrams", lambda: _check_study_diagrams(built, content)),
-        ],
-        [
-            ("no_lean_identifiers", lambda: _check_no_lean_identifiers(built, content)),
-            ("every_record", lambda: _check_every_record(built, content)),
-            ("cardinal_bridges", lambda: _check_cardinal_bridges(built)),
-        ],
-        [
-            ("every_cell", lambda: _check_every_cell(built, content)),
-            ("cardinal_functions", lambda: _check_cardinal_functions(built)),
-            ("references_sections", lambda: _check_references_sections(built, content)),
-            ("lean_terms", lambda: _check_lean_terms(built)),
-            ("facts_section", lambda: _check_facts_section(built)),
-        ],
-    ]
-    return _run_forked_named_checks(groups)
+    tasks: list[tuple[str, object]] = []
+
+    # Launch the two single-threaded Node JS checks and the heaviest Rust scan first so they
+    # immediately occupy 3 workers while Worker 3 starts burning through HTML/cell chunks.
+    if has_node:
+        tasks.append(("browser_decisions", lambda: _check_browser_decisions(built.site)))
+    tasks.append(("grid_data", lambda: _check_grid_data(built)))
+    tasks.append(("no_lean_identifiers", lambda: _check_no_lean_identifiers(built, content)))
+
+    n_chunks = 8
+    scan_keys: list[str] = []
+    if "test_native_scan_matches_html_parser" in session_names:
+        scan_sample = _native_scan_sample(built.out)
+        for idx in range(n_chunks):
+            ch = scan_sample[idx::n_chunks]
+            k = f"__scan_{idx}"
+            scan_keys.append(k)
+            tasks.append((k, lambda ch=ch: _check_native_scan_chunk(ch)))
+
+    markup_keys: list[str] = []
+    if "test_cell_markup_matches_python_builders" in session_names:
+        from topology_by_example.site import views
+
+        if views.NATIVE_CELLS:
+            from test_native_site import _build_cell_markup_tasks
+
+            sp_ids, prop_ids, thm_ids = _cell_markup_inputs(built)
+            for idx, fn in enumerate(_build_cell_markup_tasks(built.site, sp_ids, prop_ids, thm_ids, n_chunks)):
+                k = f"__markup_{idx}"
+                markup_keys.append(k)
+                tasks.append((k, fn))
+
+    pages_keys: list[str] = []
+    if "test_native_pages_match_python" in session_names:
+        pages_sample = _native_pages_sample(built)
+        for idx in range(n_chunks):
+            ch = pages_sample[idx::n_chunks]
+            k = f"__pages_{idx}"
+            pages_keys.append(k)
+            tasks.append((k, lambda ch=ch: _check_native_pages_chunk(built, ch)))
+
+    # Schedule remaining Rust disk scans after initial wave to avoid oversubscribing 4-vCPU CI.
+    tasks.append(("references_sections", lambda: _check_references_sections(built, content)))
+    tasks.append(("lean_terms", lambda: _check_lean_terms(built)))
+    tasks.append(("facts_section", lambda: _check_facts_section(built)))
+    tasks.append(("implications_page", lambda: _check_implications_page(built, content)))
+    tasks.append(("front_page_lists", lambda: _check_front_page_lists(built, content)))
+    tasks.append(("every_cell", lambda: _check_every_cell(built, content)))
+    tasks.append(("every_record", lambda: _check_every_record(built, content)))
+    tasks.append(("cardinal_functions", lambda: _check_cardinal_functions(built)))
+    tasks.append(("study_diagrams", lambda: _check_study_diagrams(built, content)))
+    tasks.append(("cardinal_bridges", lambda: _check_cardinal_bridges(built)))
+    tasks.append(("every_lean_field", lambda: _check_every_lean_field(built)))
+    tasks.append(("cardinal_examples", lambda: _check_cardinal_examples(built)))
+    tasks.append(("front_page_nav", lambda: _check_front_page_nav(built, content)))
+    tasks.append(("bibliography", lambda: _check_bibliography(built)))
+    tasks.append(("cardinal_questions", lambda: _check_cardinal_questions(built)))
+
+    raw = _run_forked_task_pool(tasks, n_workers)
+    out: dict[str, str] = {k: err for k, (err, _) in raw.items() if not k.startswith("__")}
+    if pages_keys:
+        errs = [raw[k][0] for k in pages_keys if raw[k][0]]
+        out["native_pages_match"] = "; ".join(errs)
+    if markup_keys:
+        errs = [raw[k][0] for k in markup_keys if raw[k][0]]
+        total_compared = sum(raw[k][1] for k in markup_keys)
+        if not errs and total_compared <= 300:
+            errs.append(f"expected > 300 compared cell markup parts, got {total_compared}")
+        out["cell_markup"] = "; ".join(errs)
+    if scan_keys:
+        errs = [raw[k][0] for k in scan_keys if raw[k][0]]
+        _UNIFIED_SITE_RESULTS[(str(built.out), "native_scan")] = "; ".join(errs)
+    return out
 
 
 @pytest.mark.integration
@@ -1327,23 +1488,24 @@ def test_glossary_page_and_concepts(built, content):
     assert 'href="../spaces/nat-top-scott.html"' in scott_page
 
 
-def test_cell_markup_matches_python_builders(built):
+def test_cell_markup_matches_python_builders(built, _parallel_site_checks):
     """The native cell table's markup is what the Python builders of ``views.py`` make, on a
     sample of the real spaces (members of families and constructed spaces among them), of the
     properties and of the theorems. It reads the builder's own site, and runs last: making the
     reference records links in the site's exclusions."""
-    from test_native_site import _assert_cell_markup_matches
-
     from topology_by_example.site import views
 
     if not views.NATIVE_CELLS:
         pytest.skip("the extension has no cell table")
-    site = built.site
-    c = site.c
-    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
-    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
-    assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), list(c.properties)[::9],
-                                       list(c.theorems)[::25]) > 300
+    if _parallel_site_checks is not None and "cell_markup" in _parallel_site_checks:
+        err = _parallel_site_checks["cell_markup"]
+        if err:
+            raise AssertionError(err)
+        return
+    from test_native_site import _assert_cell_markup_matches
+
+    spaces, props, thms = _cell_markup_inputs(built)
+    assert _assert_cell_markup_matches(built.site, spaces, props, thms) > 300
 
 
 # The tests of the built pages alone (``conftest.SITE_PAGES_GROUP``: see ``site_pages``).
@@ -1352,17 +1514,15 @@ def test_cell_markup_matches_python_builders(built):
 def test_native_scan_matches_html_parser(site_pages):
     """The Rust scanner the build checks its pages with gives the same scan as ``html.parser``
     (its reference) on the real pages, without handing any back (a sample of real pages)."""
+    key = (str(site_pages.out), "native_scan")
+    if key in _UNIFIED_SITE_RESULTS:
+        err = _UNIFIED_SITE_RESULTS[key]
+        if err:
+            raise AssertionError(err)
+        return
     from topology_by_example.site import check
 
-    html_files = []
-    for root, _, names in os.walk(site_pages.out):
-        for n in names:
-            if n.endswith(".html"):
-                html_files.append(os.path.join(root, n))
-    html_files.sort()
-    sample = html_files[::20]
-    # Sort descending by file size so strided worker chunks balance large pages evenly.
-    sample.sort(key=os.path.getsize, reverse=True)
+    sample = _native_scan_sample(site_pages.out)
 
     def _check_scan(path: str) -> None:
         text = Path(path).read_text(encoding="utf-8")

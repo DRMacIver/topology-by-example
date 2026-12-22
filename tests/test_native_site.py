@@ -905,10 +905,9 @@ def _fork_sum(n_workers: int, work_fns: list) -> int:
     return total
 
 
-def _assert_cell_markup_matches(site, spaces, properties, theorems):
-    """The native cell table's markup of the given records' pages is what the builders of
-    ``views.py`` (its reference) join; returns how many parts were compared."""
-    import os
+def _build_cell_markup_tasks(site, spaces, properties, theorems, n_chunks: int):
+    """Build ``n_chunks`` balanced read-only verification tasks comparing the native cell/example
+    tables against the Python reference builders. Each task returns the count of parts compared."""
     from topology_by_example.site import views
 
     table = views.cell_table(site)
@@ -950,6 +949,58 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
             n += got is not None
         return n
 
+    ex_table = views.example_table(site)
+    _ = site._reasons
+    study_ids = sorted(site.studies)
+    if ex_table is not None:
+        for sid in study_ids:
+            n_occ = len(site.studies[sid].occurring)
+            if n_occ:
+                ex_table.items(sid, root, list(range(n_occ)))
+    space_ids = list(site.c.spaces)
+    listed = set(site.property_order) | set(site.c.secondary_properties)
+
+    def _lpt_bins(items, weight_fn):
+        bins = [[] for _ in range(n_chunks)]
+        loads = [0] * n_chunks
+        for item in sorted(items, key=weight_fn, reverse=True):
+            j = min(range(n_chunks), key=loads.__getitem__)
+            bins[j].append(item)
+            loads[j] += weight_fn(item)
+        return bins
+
+    space_bins = _lpt_bins(spaces, lambda sid: len(site.listed_facts[sid]) + 1)
+    prop_bins = _lpt_bins(properties, lambda pid: (1000 if site.c.properties[pid].main else 100))
+    if hasattr(table, "derived_count"):
+        thm_bins = _lpt_bins(theorems, lambda tid: table.derived_count(tid) + 1)
+    else:
+        thm_bins = _lpt_bins(theorems, lambda tid: len(site.theorem_uses(tid)["derived"]) + 1)
+    study_bins = _lpt_bins(study_ids, lambda sid: len(site.studies[sid].occurring) + 1)
+    space_chunks = [set(space_ids[i::n_chunks]) for i in range(n_chunks)]
+
+    def _worker(idx):
+        def _run():
+            c_part = 0
+            c_part += _check_spaces(space_bins[idx])
+            c_part += _check_props(prop_bins[idx])
+            c_part += _check_theorems(thm_bins[idx])
+            c_part += _assert_examples_match(site, thm_bins[idx], root,
+                                             include_studies=study_bins[idx], table=ex_table)
+            c_part += _assert_reasons_match(site, table, only_spaces=space_chunks[idx], listed=listed, threads=1)
+            return c_part
+        return _run
+
+    return [_worker(i) for i in range(n_chunks)]
+
+
+def _assert_cell_markup_matches(site, spaces, properties, theorems):
+    """The native cell table's markup of the given records' pages is what the builders of
+    ``views.py`` (its reference) join; returns how many parts were compared."""
+    import os
+    from topology_by_example.site import views
+
+    table = views.cell_table(site)
+    assert table is not None
     n_workers = min(4, os.process_cpu_count() or 1)
     if (
         n_workers > 1
@@ -957,53 +1008,8 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
         and hasattr(os, "fork")
         and not os.environ.get("PYTEST_XDIST_WORKER")
     ):
-        # Warm shared tables once before fork so children share them copy-on-write.
-        ex_table = views.example_table(site)
-        _ = site._reasons
-        study_ids = sorted(site.studies)
-        if ex_table is not None:
-            for sid in study_ids:
-                n_occ = len(site.studies[sid].occurring)
-                if n_occ:
-                    ex_table.items(sid, root, list(range(n_occ)))
-        space_ids = list(site.c.spaces)
-        listed = set(site.property_order) | set(site.c.secondary_properties)
-
-        def _lpt_bins(items, weight_fn):
-            bins = [[] for _ in range(n_workers)]
-            loads = [0] * n_workers
-            for item in sorted(items, key=weight_fn, reverse=True):
-                j = min(range(n_workers), key=loads.__getitem__)
-                bins[j].append(item)
-                loads[j] += weight_fn(item)
-            return bins
-
-        space_bins = _lpt_bins(spaces, lambda sid: len(site.listed_facts[sid]) + 1)
-        prop_bins = _lpt_bins(properties, lambda pid: (1000 if site.c.properties[pid].main else 100))
-        if hasattr(table, "derived_count"):
-            thm_bins = _lpt_bins(theorems, lambda tid: table.derived_count(tid) + 1)
-        else:
-            thm_bins = _lpt_bins(theorems, lambda tid: len(site.theorem_uses(tid)["derived"]) + 1)
-        study_bins = _lpt_bins(study_ids, lambda sid: len(site.studies[sid].occurring) + 1)
-        # Partition cells by space index across workers so no extra list of 750k pairs is copied.
-        space_chunks = [set(space_ids[i::n_workers]) for i in range(n_workers)]
-
-        def _worker(idx):
-            def _run():
-                c_part = 0
-                c_part += _check_spaces(space_bins[idx])
-                c_part += _check_props(prop_bins[idx])
-                c_part += _check_theorems(thm_bins[idx])
-                c_part += _assert_examples_match(site, thm_bins[idx], root,
-                                                 include_studies=study_bins[idx], table=ex_table)
-                c_part += _assert_reasons_match(site, table, only_spaces=space_chunks[idx], listed=listed, threads=1)
-                return c_part
-            return _run
-
-        return _fork_sum(n_workers, [_worker(i) for i in range(n_workers)])
-
-    compared = _check_spaces(spaces) + _check_props(properties) + _check_theorems(theorems)
-    return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table)
+        return _fork_sum(n_workers, _build_cell_markup_tasks(site, spaces, properties, theorems, n_workers))
+    return _build_cell_markup_tasks(site, spaces, properties, theorems, 1)[0]()
 
 
 def _assert_reasons_match(site, table, *, only_spaces=None, listed=None, threads=None):

@@ -86,6 +86,8 @@ def _text(x: Any) -> dict[str, str]:
 #: builder (its Markdown converter, its memos) serves one caller at a time.
 HOST_LOCK = threading.RLock()
 _MD_PLAIN_LOCK = threading.Lock()
+_TEX_LINT_LOCK = threading.Lock()
+_HIGHLIGHT_LOCK = threading.Lock()
 
 
 class _Host:
@@ -108,8 +110,9 @@ class _Host:
     def highlight(self, code: str, root: str, namespace: str, opens: list[str], self_href: str | None) -> str:
         from .lean_pages import highlight
 
-        with HOST_LOCK:
-            return str(highlight(code, self.site.lean_resolver(root), namespace, tuple(opens), self_href))
+        with _HIGHLIGHT_LOCK:
+            resolver = self.site.lean_resolver(root)
+            return str(highlight(code, resolver, namespace, tuple(opens), self_href))
 
     def lean_doc(self, text: str, root: str, namespace: str, opens: list[str], top: bool) -> str:
         with HOST_LOCK:
@@ -117,7 +120,7 @@ class _Host:
 
     @staticmethod
     def lint_tex(latex: str, where: str) -> None:
-        with HOST_LOCK:
+        with _TEX_LINT_LOCK:
             lint_tex(latex, where)
 
     @staticmethod
@@ -1571,46 +1574,52 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
     cpus = os.cpu_count() or 4
     paired_pools = cpus <= 6
     per_pool = max(1, cpus // 2) if paired_pools else 0
-    lean_thread: threading.Thread | None = None
+    # Launch catalogue-pages FIRST: it only uses lock-free `_Host.markdown` and `_Host.lint_tex`
+    # (never `HOST_LOCK` or `site._memos`), so Rust renders 16k+ catalogue pages while the main
+    # thread prepares the remaining page batches with ZERO `HOST_LOCK` contention!
     cat_thread: threading.Thread | None = None
+    if include_catalogue:
+        cat_obj = catalogue_pages(site)
+        cat_thread = launch("catalogue-pages", cat_obj, [], max_threads=per_pool)
+    lean_obj = None
     if include_lean:
         proofs = site.__dict__.get("_native_lean_proofs")
         if proofs is None:
             raise SiteError("the Lean modules' proofs were released before the native renderer had them")
-        lean_thread = launch("lean-pages", lean_pages(site, proofs), [], max_threads=per_pool)
-    if include_catalogue:
-        with HOST_LOCK:
-            cat_obj = catalogue_pages(site)
-        cat_thread = launch("catalogue-pages", cat_obj, [], max_threads=per_pool)
+        for depth in range(1, 5):
+            site.lean_resolver("../" * depth)
+        lean_obj = lean_pages(site, proofs)
     content_url_map: Any = None
     if (
         (include_theorems or include_spaces or include_properties or include_families)
         and hasattr(_query, "ContentUrlMap")
     ):
-        with HOST_LOCK:
-            content_url_map = _query.ContentUrlMap(_native_content_url(site))
-    if include_theorems:
-        with HOST_LOCK:
-            thm_obj = theorem_pages(site, content_url_map=content_url_map)
+        content_url_map = _query.ContentUrlMap(_native_content_url(site))
+    # Prepare theorem/space/property/family batches BEFORE launching lean-pages/theorem-pages
+    # (the only threads that ever acquire HOST_LOCK via lean_doc / content_body) so prep runs
+    # at full solo speed with zero HOST_LOCK starvation, overlapped with catalogue-pages!
+    thm_obj = theorem_pages(site, content_url_map=content_url_map) if include_theorems else None
+    sp_obj = space_pages(site, content_url_map=content_url_map) if include_spaces else None
+    prop_obj = property_pages(site, content_url_map=content_url_map) if include_properties else None
+    fam_obj = family_pages(site, content_url_map=content_url_map) if include_families else None
+
+    lean_thread: threading.Thread | None = None
+    if lean_obj is not None:
+        lean_thread = launch("lean-pages", lean_obj, [], max_threads=per_pool)
+    if thm_obj is not None:
         thm_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
         # Theorem pages are the largest lane (911 MB); allow full worker parallelism once lean finishes
         # so the tail never stalls on 2 threads after space/view pages complete.
         launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=0)
     sp_thread: threading.Thread | None = None
-    if include_spaces:
-        with HOST_LOCK:
-            sp_obj = space_pages(site, content_url_map=content_url_map)
+    if sp_obj is not None:
         sp_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
         sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
     prop_thread: threading.Thread | None = None
-    if include_properties:
-        with HOST_LOCK:
-            prop_obj = property_pages(site, content_url_map=content_url_map)
+    if prop_obj is not None:
         prop_wait = [sp_thread] if (paired_pools and sp_thread is not None) else ([cat_thread] if (paired_pools and cat_thread is not None) else [])
         prop_thread = launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
-    if include_families:
-        with HOST_LOCK:
-            fam_obj = family_pages(site, content_url_map=content_url_map)
+    if fam_obj is not None:
         fam_wait = [prop_thread] if (paired_pools and prop_thread is not None) else ([sp_thread] if (paired_pools and sp_thread is not None) else [])
         launch("family-pages", fam_obj, fam_wait, has_excluded=True, max_threads=per_pool)
 
