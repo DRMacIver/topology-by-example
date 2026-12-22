@@ -16108,6 +16108,94 @@
     {
       "pattern": "11111111011110001000000110",
       "recipe": "wedge(long-ray, long-ray-chain)"
+    },
+    {
+      "pattern": "11111000011000000010000110",
+      "recipe": "uniform-cone(franklin-rajagopalan-chain)"
+    },
+    {
+      "pattern": "00001100010100000010000001",
+      "recipe": "indiscrete-double(wedge(chain-gated-continuum, prufer-half-plane))"
+    },
+    {
+      "pattern": "00001100011110000010000001",
+      "recipe": "indiscrete-double(wedge(continuum-circle-cylinder, prufer-half-plane))"
+    },
+    {
+      "pattern": "00001100010100001010000001",
+      "recipe": "indiscrete-double(wedge(punctured-pathless-circle-limit-power, prufer-half-plane))"
+    },
+    {
+      "pattern": "00001100011110001010000001",
+      "recipe": "indiscrete-double(wedge(prufer-half-plane, product(closed-half-plane, helly-space)))"
+    },
+    {
+      "pattern": "00001111011110000000000110",
+      "recipe": "indiscrete-double(wedge(wedge(compact-uncountable-star, long-line), long-ray-chain))"
+    },
+    {
+      "pattern": "00001100010000001010000001",
+      "recipe": "indiscrete-double(wedge(product(helly-space, topologists-sine-curve-chain), prufer-half-plane))"
+    },
+    {
+      "pattern": "00001110011100001011001001",
+      "recipe": "indiscrete-double(wedge(product(closed-half-plane, helly-space), uniform-cone(pathless-circle-limit-cube)))"
+    },
+    {
+      "pattern": "00001100011100000010000001",
+      "recipe": "indiscrete-double(wedge(wedge(uniform-cone(gated-continuum), real-line), prufer-half-plane))"
+    },
+    {
+      "pattern": "00001111011100001001000000",
+      "recipe": "indiscrete-double(wedge(sequence-porcupine, uniform-cone(sum(bernstein-connected-set, butterfly-space))))"
+    },
+    {
+      "pattern": "10000011011000001000000110",
+      "recipe": "kolmogorov-quotient(wedge(indiscrete-loop-blowup(wedge(long-line, rationals-open-extension)), long-ray-chain))"
+    },
+    {
+      "pattern": "00001000011000000010000110",
+      "recipe": "uniform-cone(sum(indiscrete-loop-blowup(uniform-cone(franklin-rajagopalan-plank)), franklin-rajagopalan-chain))"
+    },
+    {
+      "pattern": "00001110011000001011001001",
+      "recipe": "indiscrete-double(wedge(wedge(closed-half-plane, uniform-cone(double-arrow)), product(closed-half-plane, helly-space)))"
+    },
+    {
+      "pattern": "00001100011100001010000001",
+      "recipe": "indiscrete-double(wedge(prufer-half-plane, wedge(product(closed-half-plane, helly-space), uniform-cone(pathless-circle-limit-cube))))"
+    },
+    {
+      "pattern": "10000011000000000000000100",
+      "recipe": "kolmogorov-quotient(sum(sum(sum(closed-long-ray, countable-cofinality-ordinals-omega1-omega), indiscrete-pair-open-extension), ultrafilter-chain))"
+    },
+    {
+      "pattern": "10000011011100000000000110",
+      "recipe": "kolmogorov-quotient(wedge(indiscrete-loop-blowup(wedge(long-line, open-extension(closed-long-ray))), long-ray-chain))"
+    },
+    {
+      "pattern": "00000010010100000010000100",
+      "recipe": "indiscrete-double(wedge(uniform-cone(sum(continuum-cube, sum(left-ray-omega-one, open-extension(cofinite-naturals)))), gated-continuum))"
+    },
+    {
+      "pattern": "10000010010100001010000000",
+      "recipe": "kolmogorov-quotient(wedge(uniform-cone(indiscrete-loop-blowup(sum(bernstein-connected-set, product(circle, left-ray-omega-one)))), indiscrete-loop-blowup(wedge(bernstein-connected-set, closed-extension(excluded-point-uncountable)))))"
+    },
+    {
+      "pattern": "10000010011100001011001001",
+      "recipe": "product(closed-extension(closed-ray-omega-one), gao-space)"
+    },
+    {
+      "pattern": "11111000010000000010000110",
+      "recipe": "wedge(uniform-cone(franklin-rajagopalan-chain), pathless-circle-limit-cube)"
+    },
+    {
+      "pattern": "00000010011100001011001001",
+      "recipe": "product(product(gao-space, indiscrete-naturals), closed-extension(closed-ray-omega-one))"
+    },
+    {
+      "pattern": "00001000010000000010000110",
+      "recipe": "indiscrete-double(wedge(uniform-cone(franklin-rajagopalan-chain), pathless-circle-limit-cube))"
     }
   ]
 }
