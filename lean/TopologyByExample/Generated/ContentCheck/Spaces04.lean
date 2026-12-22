@@ -47,12 +47,14 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildPaired
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.Clouds
 public import TopologyByExample.Spaces.CoCompact
 public import TopologyByExample.Spaces.CofiniteLeftRayRat
 public import TopologyByExample.Spaces.CombCylinderFixedPoint
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.CountableClosureLine
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FiniteRSWProfile
@@ -89,6 +91,7 @@ public import TopologyByExample.Spaces.OpenNatHewittStar
 public import TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace
 public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PolishInterlaceExamples
+public import TopologyByExample.Spaces.PseudocompactNonCountablyMetacompact
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
@@ -679,6 +682,23 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Wild.
 -- Condition nonempty of circle-cross-tailed-figure-eight-paired-cylinders
 example : Nonempty TopologyByExample.Wild.PLoops :=
     inferInstance
+-- cloud-double-ultrafilter
+noncomputable example : TopologicalSpace TopologyByExample.Clouds.D := inferInstance
+-- cloud-double-ultrafilter: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.Clouds.D) :=
+    TopologyByExample.Clouds.not_coherentSpace_D
+-- cloud-double-ultrafilter: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.Clouds.D :=
+    inferInstance
+-- cloud-double-ultrafilter: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Clouds.D :=
+    TopologyByExample.Clouds.sequentiallyDiscreteSpace_D
+-- cloud-double-ultrafilter: t1 = true
+example : T1Space TopologyByExample.Clouds.D :=
+    inferInstance
+-- cloud-double-ultrafilter: t2 = false
+example : ¬(T2Space TopologyByExample.Clouds.D) :=
+    TopologyByExample.Clouds.not_t2Space_D
 -- co-punctured-fedorchuk
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.PuncturedFedorchuk.CoSpace required_pos_diamond) := inferInstance
 -- co-punctured-fedorchuk: biconnected = false
@@ -822,6 +842,23 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of cone-kunen-line
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
     TopologyByExample.ConeKunenLine.nontrivial
+-- countable-closure-line
+noncomputable example : TopologicalSpace TopologyByExample.CountableClosureLine.RefinedLine := inferInstance
+-- countable-closure-line: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CountableClosureLine.RefinedLine = Cardinal.continuum :=
+    TopologyByExample.CountableClosureLine.RefinedLine.mk_eq
+-- countable-closure-line: connected = true
+example : PreconnectedSpace TopologyByExample.CountableClosureLine.RefinedLine :=
+    TopologyByExample.CountableClosureLine.RefinedLine.preconnectedSpace
+-- countable-closure-line: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.CountableClosureLine.RefinedLine :=
+    TopologyByExample.CountableClosureLine.RefinedLine.countablyTightSpace
+-- countable-closure-line: hereditarily-separable = true
+example : TopologyByExample.HereditarilySeparableSpace TopologyByExample.CountableClosureLine.RefinedLine :=
+    TopologyByExample.CountableClosureLine.RefinedLine.hereditarilySeparableSpace
+-- countable-closure-line: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CountableClosureLine.RefinedLine :=
+    TopologyByExample.CountableClosureLine.RefinedLine.sequentiallyDiscreteSpace
 -- figure-eight-cross-three-sphere-stick
 noncomputable example : TopologicalSpace TopologyByExample.GraphManifoldSticks.ThreeSphere.Stick := inferInstance
 -- figure-eight-cross-three-sphere-stick: abelian-fundamental-group = false
@@ -1788,6 +1825,20 @@ example : Nonempty TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOp
 -- Condition nontrivial of open-orbits-infinitely-many-non-compact-open-space
 example : Nontrivial TopologyByExample.Spaces.OpenOrbitsInfinitelyManyNonCompactOpenSpace.Point :=
     inferInstance
+-- pseudocompact-non-countably-metacompact
+noncomputable example : TopologicalSpace TopologyByExample.PseudocompactNonCountablyMetacompact.Space := inferInstance
+-- pseudocompact-non-countably-metacompact: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.PseudocompactNonCountablyMetacompact.Space) :=
+    TopologyByExample.PseudocompactNonCountablyMetacompact.not_countablyMetacompactSpace
+-- pseudocompact-non-countably-metacompact: pseudocompact = true
+example : TopologyByExample.PseudocompactSpace TopologyByExample.PseudocompactNonCountablyMetacompact.Space :=
+    TopologyByExample.PseudocompactNonCountablyMetacompact.pseudocompactSpace
+-- pseudocompact-non-countably-metacompact: t2 = true
+example : T2Space TopologyByExample.PseudocompactNonCountablyMetacompact.Space :=
+    TopologyByExample.PseudocompactNonCountablyMetacompact.instT2Space
+-- pseudocompact-non-countably-metacompact: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.PseudocompactNonCountablyMetacompact.Space :=
+    TopologyByExample.PseudocompactNonCountablyMetacompact.instZeroDimensionalSpace
 -- rational-sequence-topology
 noncomputable example : TopologicalSpace TopologyByExample.RationalSequence := inferInstance
 -- rational-sequence-topology: cardinality-c = true

@@ -167,6 +167,7 @@ public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorem
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
+public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactOpenHomeoProducts
 public import TopologyByExample.Theorems.CompactOpenTranslates
 public import TopologyByExample.Theorems.CompactOrbitCounts
@@ -182,6 +183,7 @@ public import TopologyByExample.Theorems.CompleteProperties
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.CompletelyNormalCoherent
 public import TopologyByExample.Theorems.CompletelyNormalConnectedScattered
+public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.Connectedness
@@ -241,6 +243,7 @@ public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.EuclideanEmbedding
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.ExtremallyDisconnectedChainCondition
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FewerThanContinuum
@@ -333,6 +336,7 @@ public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeConnected
 public import TopologyByExample.Theorems.PathlessConeTransfers
 public import TopologyByExample.Theorems.PathlessDegreeZero
+public import TopologyByExample.Theorems.PathsWithoutSequences
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalCompact
@@ -435,6 +439,7 @@ public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeakSeparationSum
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeHomotopyAndBaireTransfers
+public import TopologyByExample.Theorems.WeightDispersionCardinality
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -1277,6 +1282,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : CompletelyNormalSpace X ∧ T2Sp
 example (X : Type u) [TopologicalSpace X] (h1 : CompletelyNormalSpace X ∧ T2Space X) :
     T2Space X :=
     TopologyByExample.PropertyCombinations.CompletelyNormalHausdorff.toT2 h1
+-- completely-normal-hyperconnected-implies-locally-compact: Completely normal hyperconnected spaces are locally compact
+example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] [PreirreducibleSpace X] :
+    LocallyCompactSpace X :=
+    TopologyByExample.locallyCompactSpace_of_completelyNormal_preirreducible
 -- completely-normal-implies-coherent: Completely normal spaces are coherent
 example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] :
     TopologyByExample.CoherentSpace X :=
@@ -1934,6 +1943,10 @@ example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] :
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [TopologyByExample.SemiregularSpace X] :
     ZeroDimensionalSpace X :=
     TopologyByExample.zeroDimensionalSpace_of_extremallyDisconnected_of_semiregularSpace
+-- extremally-disconnected-sequentially-compact-implies-countable-chain-condition: Extremally disconnected sequentially compact spaces satisfy the countable chain condition
+example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [SeqCompactSpace X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    fun S hS hd ↦ TopologyByExample.ExtremallyDisconnectedChainCondition.countable_of_pairwiseDisjoint S hS hd
 -- extremally-disconnected-t2-implies-sequentially-discrete: Extremally disconnected Hausdorff spaces are sequentially discrete
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
@@ -2543,6 +2556,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum h2
+-- locally-arc-connected-not-has-nontrivial-convergent-sequence-implies-discrete: Locally arc-connected spaces without nontrivial convergent sequences are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : ¬(TopologyByExample.HasNontrivialConvergentSequence X)) :
+    DiscreteTopology X :=
+    TopologyByExample.discreteTopology_of_locallyArcConnected_of_no_injective_sequence h2
 -- locally-arc-connected-t2-implies-locally-embedded-arc-connected: Locally arc connected Hausdorff spaces are locally connected by embedded arcs
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [T2Space X] :
     TopologyByExample.EmbeddedArcs.Local X :=
@@ -2659,6 +2676,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyOrderableSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
     inferInstance
+-- locally-relatively-compact-sigma-locally-finite-base-implies-paracompact: Locally relatively compact spaces with a σ-locally finite base are paracompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    ParacompactSpace X :=
+    TopologyByExample.paracompactSpace_of_locallyRelativelyCompactSpace_of_sigmaLocallyFiniteBase
 -- locally-simply-connected-implies-weakly-locally-simply-connected: Locally simply connected spaces are weakly locally simply connected
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalSimple (X)) :
     TopologyByExample.LocalHomotopy.WeakLocalSimple (X) :=
@@ -4863,6 +4884,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.WellFilteredSpace X) → (TopologyByExample.WellFilteredSpace Y) → (TopologyByExample.WellFilteredSpace (TopologyByExample.ClosedPointWedge X Y))) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.WellFilteredSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.WellFilteredSpace X)) ∧ ((TopologyByExample.HasClosedPoint X) → (TopologyByExample.HasClosedPoint Y) → (TopologyByExample.WellFilteredSpace (TopologyByExample.ClosedPointWedge X Y)) → (TopologyByExample.WellFilteredSpace Y)) :=
     ⟨fun hX hY hx hy ↦ by let := hX; let := hY; exact TopologyByExample.ClosedPointWedge.wellFilteredSpace_iff.mpr ⟨hx, hy⟩, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.wellFilteredSpace_iff.mp h).1, fun hX hY h ↦ by let := hX; let := hY; exact (TopologyByExample.ClosedPointWedge.wellFilteredSpace_iff.mp h).2⟩
+-- weight-at-most-c-has-countable-dispersion-set-implies-cardinality-at-most-2-to-c: Spaces of weight at most 𝔠 with a countable dispersion set have cardinality at most 2^𝔠
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.WeightAtMostContinuum X] [TopologyByExample.HasCountableDispersionSet X] :
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_of_weightAtMostContinuum_of_hasCountableDispersionSet
 -- well-filtered-core-compact-implies-locally-compact: Well-filtered core-compact spaces are locally compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.WellFilteredSpace X] [TopologyByExample.CoreCompactSpace X] :
     LocallyCompactSpace X :=

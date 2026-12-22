@@ -10,7 +10,9 @@ public import TopologyByExample.Slices.WeakSeparation.WitnessCore
 import TopologyByExample.Slices.WeakSeparation.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -46,6 +48,7 @@ public import TopologyByExample.Spaces.TsabanDSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -92,6 +95,7 @@ public import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -562,14 +566,22 @@ private theorem fact3XCXCCKWKDTF : T0Space TopologyByExample.SequentialFan :=
   propLogic2ONNXVYZFURY _ _ factBEOICNMQFU6I (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.SequentialFan)))
 private theorem factNVZP3ZB6GH7B : T1Space TopologyByExample.SequentialFan :=
   propLogicVXPYTCAQVOBL _ _ _ factHMLZTZY5GFCQ fact3XCXCCKWKDTF (fun _ _ ↦ «conditional_rule.r0-t0-implies-t1» (X := (TopologyByExample.SequentialFan)))
+private theorem factYOTXNGBWS3DH : CompletelyNormalSpace TopologyByExample.SequentialFan :=
+  propLogic2ONNXVYZFURY _ _ factE6GN5GQETROK (fun _ ↦ «conditional_rule.almost-discrete-implies-completely-normal» (X := (TopologyByExample.SequentialFan)))
+private theorem factKDCRV3TUHVF6 : TopologyByExample.CoherentSpace TopologyByExample.SequentialFan :=
+  propLogicOVQ5B3QYRHE2 _ _ factYOTXNGBWS3DH (fun _ ↦ «conditional_rule.completely-normal-implies-coherent» (X := (TopologyByExample.SequentialFan)))
+private theorem factZLO4HKBOPLB2 : TotallySeparatedSpace TopologyByExample.SequentialFan :=
+  propLogicILAKSUV5ZV37 _ _ _ factMF6EQCEUB3QW fact3XCXCCKWKDTF (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.SequentialFan)))
+private theorem factSVVDGMGQAJTY : TotallyDisconnectedSpace TopologyByExample.SequentialFan :=
+  propLogicOVQ5B3QYRHE2 _ _ factZLO4HKBOPLB2 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.SequentialFan)))
+private theorem factTHUO7WDFF7MC : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.SequentialFan :=
+  propLogicVXPYTCAQVOBL _ _ _ factKDCRV3TUHVF6 factSVVDGMGQAJTY (fun _ _ ↦ «conditional_rule.coherent-totally-disconnected-implies-unique-sequential-limits» (X := (TopologyByExample.SequentialFan)))
 private theorem factWBCLIFD4FE5X : T25Space TopologyByExample.SequentialFan :=
   propLogicIRMZMUXRMMDI _ _ _ fact3XCXCCKWKDTF fact3IX6WUVIN7O3 (fun _ _ ↦ «conditional_rule.t0-regular-implies-urysohn» (X := (TopologyByExample.SequentialFan)))
 private theorem factUP4V4GCCRDL3 : T2Space TopologyByExample.SequentialFan :=
   propLogicOVQ5B3QYRHE2 _ _ factWBCLIFD4FE5X (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.SequentialFan)))
 private theorem factQZM47CB6CK7Z : TopologyByExample.KCSpace TopologyByExample.SequentialFan :=
   propLogicOVQ5B3QYRHE2 _ _ factUP4V4GCCRDL3 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.SequentialFan)))
-private theorem factTHUO7WDFF7MC : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.SequentialFan :=
-  propLogic2ONNXVYZFURY _ _ factQZM47CB6CK7Z (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.SequentialFan)))
 private theorem factMDBAUXIFVAOK : TopologyByExample.KCSquare TopologyByExample.SequentialFan :=
   propLogicOVQ5B3QYRHE2 _ _ factUP4V4GCCRDL3 (fun _ ↦ «conditional_rule.t2-implies-kc-square» (X := (TopologyByExample.SequentialFan)))
 private theorem factAUKOIR2JRCIU : Countable TopologyByExample.SequentialFan := inferInstance
@@ -595,10 +607,6 @@ private theorem fact3UGRX3NPBY7Z : TopologyByExample.WellFilteredSpace TopologyB
   propLogic2ONNXVYZFURY _ _ fact3IX6WUVIN7O3 (fun _ ↦ «conditional_rule.regular-implies-well-filtered» (X := (TopologyByExample.SequentialFan)))
 private theorem factSYMHWZRBI6QK : ¬(LocallyCompactSpace TopologyByExample.SequentialFan) :=
   propLogicJ54KLJ3CLPXU _ _ _ _ factAUKOIR2JRCIU fact3UGRX3NPBY7Z factJCWRB6YLN6OK (fun _ _ _ ↦ «conditional_rule.countable-well-filtered-locally-compact-implies-first-countable» (X := (TopologyByExample.SequentialFan)))
-private theorem factYOTXNGBWS3DH : CompletelyNormalSpace TopologyByExample.SequentialFan :=
-  propLogic2ONNXVYZFURY _ _ factE6GN5GQETROK (fun _ ↦ «conditional_rule.almost-discrete-implies-completely-normal» (X := (TopologyByExample.SequentialFan)))
-private theorem factKDCRV3TUHVF6 : TopologyByExample.CoherentSpace TopologyByExample.SequentialFan :=
-  propLogicOVQ5B3QYRHE2 _ _ factYOTXNGBWS3DH (fun _ ↦ «conditional_rule.completely-normal-implies-coherent» (X := (TopologyByExample.SequentialFan)))
 private theorem factXYJF4BDGUGK2 : ¬(DiscreteTopology TopologyByExample.SequentialFan) :=
   propLogic5WFBFOOQH3TN _ _ factE6GN5GQETROK (fun _ ↦ «conditional_rule.almost-discrete-implies-not-discrete» (X := (TopologyByExample.SequentialFan)))
 private theorem factFRIHUPFCH5AV : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.SequentialFan) :=

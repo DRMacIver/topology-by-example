@@ -10,6 +10,7 @@ public import TopologyByExample.Slices.WeakSeparation.WitnessCore
 import TopologyByExample.Slices.WeakSeparation.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -460,12 +461,14 @@ private theorem factY33DOYRC7KVQ : ¬(TopologyByExample.CountablyTightSpace (sp7
   propLogic6X4LPGK4BAIJ _ _ _ Shared00.factON5SYXJG4UJH («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.DoubleUltrafilter.Space)) (Y := (TopologyByExample.WeakPPointDeletion)))
 private theorem fact5EMJDL4EIDLA : T1Space (spRLQTJOSVOV75) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.fact3XCEXMARS2QN Shared00.factNXIRME2H4Y75 («conditional_rule.sum-t1» (X := (TopologyByExample.Appert)) (Y := (OnePoint ℚ)))
-private theorem fact55KRJGVOT7VJ : TopologyByExample.KCSpace TopologyByExample.Appert :=
-  propLogicOVQ5B3QYRHE2 _ _ Shared00.factG2RMWR4NNPVS (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.Appert)))
+private theorem factLHVJKFA2SPL5 : TotallyDisconnectedSpace TopologyByExample.Appert :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.factXA27GF7RIRA6 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.Appert)))
 private theorem factAQXOI2DJWGQT : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.Appert :=
-  propLogic2ONNXVYZFURY _ _ fact55KRJGVOT7VJ (fun _ ↦ «conditional_rule.kc-implies-unique-sequential-limits» (X := (TopologyByExample.Appert)))
+  propLogicVXPYTCAQVOBL _ _ _ Shared00.factXS5QADBTJSRP factLHVJKFA2SPL5 (fun _ _ ↦ «conditional_rule.coherent-totally-disconnected-implies-unique-sequential-limits» (X := (TopologyByExample.Appert)))
 private theorem factDQPJJ7B6SDTO : TopologyByExample.UniqueSequentialLimitsSpace (spRLQTJOSVOV75) :=
   propLogicWZFWVUAVDWQS _ _ _ factAQXOI2DJWGQT Shared00.fact2VKJNVU7FH6G («conditional_rule.sum-unique-sequential-limits» (X := (TopologyByExample.Appert)) (Y := (OnePoint ℚ)))
+private theorem fact55KRJGVOT7VJ : TopologyByExample.KCSpace TopologyByExample.Appert :=
+  propLogicOVQ5B3QYRHE2 _ _ Shared00.factG2RMWR4NNPVS (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.Appert)))
 private theorem factNCRXRURYQ6PN : TopologyByExample.KCSpace (spRLQTJOSVOV75) :=
   propLogicWZFWVUAVDWQS _ _ _ fact55KRJGVOT7VJ Shared00.fact4CFCDJHFJDYE («conditional_rule.sum-kc-space» (X := (TopologyByExample.Appert)) (Y := (OnePoint ℚ)))
 private theorem factSZ7R6DDCQ7DZ : ¬(TopologyByExample.KCSquare (spRLQTJOSVOV75)) :=
@@ -492,12 +495,12 @@ private theorem factSRAYEYLEAMCE : ¬(TopologyByExample.SequentiallyDiscreteSpac
   propLogicEORSNBC7IGRK _ _ _ Shared00.fact4VIWA44QTOUY («conditional_rule.sum-sequentially-discrete» (X := (TopologyByExample.Appert)) (Y := (OnePoint ℚ)))
 private theorem factM7XS5W777VCQ : TopologyByExample.CountablyTightSpace (spRLQTJOSVOV75) :=
   propLogicWZFWVUAVDWQS _ _ _ Shared00.factXNSCWGK4IAEH Shared00.factLBFDNB5H35SY («conditional_rule.sum-countable-tightness» (X := (TopologyByExample.Appert)) (Y := (OnePoint ℚ)))
-private theorem factSDNKHIGHAZXJ : WeaklyLocallyCompactSpace (spG5WSHL2CNAP4) :=
-  propLogic2ONNXVYZFURY _ _ Shared00.fact3BYZGSOEQPHH (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (spG5WSHL2CNAP4)))
-private theorem factZ3NICMCVBGTU : ¬(AlexandrovDiscrete (spG5WSHL2CNAP4)) :=
-  propLogicHSOW4744KAQM _ _ Shared00.fact53G775BMZWZO (fun _ ↦ «conditional_rule.alexandrov-implies-first-countable» (X := (spG5WSHL2CNAP4)))
+private theorem factAPMP4BWRWCHU : TopologyByExample.LocallyRelativelyCompactSpace (spG5WSHL2CNAP4) :=
+  propLogic2ONNXVYZFURY _ _ Shared00.fact3BYZGSOEQPHH (fun _ ↦ «conditional_rule.compact-implies-locally-relatively-compact» (X := (spG5WSHL2CNAP4)))
+private theorem factC5LZZ3ZSFNMQ : ¬(TopologyByExample.SigmaLocallyFiniteBase (spG5WSHL2CNAP4)) :=
+  propLogicBTI3WTX5LYSO _ _ Shared00.fact53G775BMZWZO (fun _ ↦ «conditional_rule.sigma-locally-finite-base-implies-first-countable» (X := (spG5WSHL2CNAP4)))
 private theorem factBDBIVUUVIPOA : ¬(TopologyByExample.AnticompactSpace (spG5WSHL2CNAP4)) :=
-  propLogic4UB2S7LKD7V7 _ _ _ factSDNKHIGHAZXJ factZ3NICMCVBGTU (fun _ _ ↦ «conditional_rule.anticompact-weakly-locally-compact-implies-alexandrov» (X := (spG5WSHL2CNAP4)))
+  propLogicNXLAYIACK4BU _ _ _ factAPMP4BWRWCHU factC5LZZ3ZSFNMQ (fun _ _ ↦ «conditional_rule.locally-relatively-compact-anticompact-implies-sigma-locally-finite-base» (X := (spG5WSHL2CNAP4)))
 private theorem factZ4BTILUISBNZ : ¬(TopologicalSpace.MetrizableSpace (spG5WSHL2CNAP4)) :=
   propLogicBTI3WTX5LYSO _ _ Shared00.fact53G775BMZWZO (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (spG5WSHL2CNAP4)))
 private theorem factGB2DLUXEEOYG : ¬(DiscreteTopology (spG5WSHL2CNAP4)) :=

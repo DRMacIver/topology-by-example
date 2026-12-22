@@ -119,6 +119,7 @@ public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace
 public import TopologyByExample.Spaces.RationalAffinePlaneHomeomorphisms
+public import TopologyByExample.Spaces.RationalRealScattered
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
@@ -2279,6 +2280,17 @@ example : T1Space TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space 
 -- Condition nonempty of rational-affine-plane-co-line-space
 example : Nonempty TopologyByExample.Spaces.RationalAffinePlaneCoLineSpace.Space :=
     ⟨⟨(0,0)⟩⟩
+-- rational-real-scattered
+noncomputable example : TopologicalSpace TopologyByExample.RationalRealScattered.Space := inferInstance
+-- rational-real-scattered: connected = true
+example : PreconnectedSpace TopologyByExample.RationalRealScattered.Space :=
+    TopologyByExample.RationalRealScattered.preconnected
+-- rational-real-scattered: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RationalRealScattered.Space) :=
+    TopologyByExample.RationalRealScattered.notPseudocompact
+-- rational-real-scattered: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.RationalRealScattered.Space :=
+    TopologyByExample.RationalRealScattered.scattered
 -- rigid-tree-naturals-continuum-power
 noncomputable example : TopologicalSpace TopologyByExample.RigidTreeAttachment.Power := inferInstance
 -- rigid-tree-naturals-continuum-power: cardinality-at-most-c = false

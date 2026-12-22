@@ -13,11 +13,13 @@ import TopologyByExample.ForbiddenTriples.Generated.Exclusions2
 import TopologyByExample.ForbiddenTriples.Generated.Exclusions3
 import TopologyByExample.ForbiddenTriples.Separation
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CoreOnePointTransfers
 import TopologyByExample.Operators.CorePowerTransfers
 import TopologyByExample.Operators.CoreProductTransfers
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.GapTransfers
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -30,6 +32,7 @@ public import TopologyByExample.Operators.Wedge
 import TopologyByExample.Operators.WedgeBlowUpCovering
 import TopologyByExample.Spaces.StarMetrization
 import TopologyByExample.Theorems.AlexandrovSpaces
+import TopologyByExample.Theorems.ArcConnectedDispersionSeparable
 public import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcScattered
 import TopologyByExample.Theorems.ArcTransfers
@@ -37,6 +40,7 @@ import TopologyByExample.Theorems.BiconnectedObstructions
 import TopologyByExample.Theorems.BiconnectedStrong
 import TopologyByExample.Theorems.BinaryCW
 import TopologyByExample.Theorems.BinaryHomotopy
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexExclusions
 import TopologyByExample.Theorems.CWComplexOperators
@@ -139,6 +143,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalBaseBounds
@@ -1915,6 +1920,14 @@ set_option maxHeartbeats 0 in
 theorem «conditional_rule.almost-discrete-implies-scattered» (X : Type _) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.ScatteredSpace X :=
   TopologyByExample.SampleTrivialResolutions.scattered_of_almostDiscrete
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+@[nolint unusedArguments]
+theorem «conditional_rule.arc-connected-has-countable-dispersion-set-implies-separable» (X : Type _) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.HasCountableDispersionSet X] :
+    TopologicalSpace.SeparableSpace X :=
+  TopologyByExample.separableSpace_of_arcConnectedSpace_of_hasCountableDispersionSet
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 set_option maxHeartbeats 0 in

@@ -124,6 +124,7 @@ public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.RankExtension
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Spaces.RigidContinuumCube
@@ -131,6 +132,7 @@ public import TopologyByExample.Spaces.RigidTreeWithApex
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.SmallFedorchuk
+public import TopologyByExample.Spaces.SplitFan
 public import TopologyByExample.Spaces.SplitOriginHewittCorkscrew
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
@@ -2886,6 +2888,17 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RankExtension)
 -- rank-extension: unique-sequential-limits = true
 example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.RankExtension :=
     TopologyByExample.RankExtension.uniqueSequentialLimitsSpace
+-- rectangular-histories-countable-power
+noncomputable example : TopologicalSpace TopologyByExample.Rectangles.Y := inferInstance
+-- rectangular-histories-countable-power: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.Rectangles.Y :=
+    inferInstance
+-- rectangular-histories-countable-power: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.Rectangles.Y :=
+    inferInstance
+-- rectangular-histories-countable-power: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Rectangles.Y) :=
+    TopologyByExample.Rectangles.not_weaklyLocallyCompact_Y
 -- reverse-nat-extension-bernstein
 noncomputable example : TopologicalSpace TopologyByExample.ReverseNatExtensionBernstein := inferInstance
 -- reverse-nat-extension-bernstein: arc-connected = false
@@ -3965,6 +3978,29 @@ example : Nonempty TopologyByExample.SplitOriginHewittCorkscrew.Space :=
 -- Condition nontrivial of split-origin-hewitt-corkscrew
 example : Nontrivial TopologyByExample.SplitOriginHewittCorkscrew.Space :=
     inferInstance
+-- split-ultrafilter-fan
+noncomputable example : TopologicalSpace TopologyByExample.SplitFan.X := inferInstance
+-- split-ultrafilter-fan: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.SplitFan.X) :=
+    TopologyByExample.SplitFan.not_coherentSpace
+-- split-ultrafilter-fan: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.SplitFan.X :=
+    inferInstance
+-- split-ultrafilter-fan: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.SplitFan.X)) :=
+    TopologyByExample.SplitFan.not_secondCategory
+-- split-ultrafilter-fan: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.SplitFan.X :=
+    inferInstance
+-- split-ultrafilter-fan: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.SplitFan.X :=
+    inferInstance
+-- split-ultrafilter-fan: t1 = true
+example : T1Space TopologyByExample.SplitFan.X :=
+    inferInstance
+-- Condition nonempty of split-ultrafilter-fan
+example : Nonempty TopologyByExample.SplitFan.X :=
+    TopologyByExample.SplitFan.instNonempty
 -- t2-torsion-non-compact-open-double
 noncomputable example : TopologicalSpace TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace.DoublePoint := inferInstance
 -- t2-torsion-non-compact-open-double: compact-open-homeo-group = false

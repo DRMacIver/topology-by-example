@@ -68,6 +68,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.ConvexThickening
 public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DisjointCubes
@@ -75,6 +76,7 @@ public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.ExtensionCardinality
 public import TopologyByExample.Spaces.FedorchukSpine
+public import TopologyByExample.Spaces.FoldedLines
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
@@ -108,6 +110,7 @@ public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.MysiorPlaneCovering
+public import TopologyByExample.Spaces.NonemptyFinsetReal
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
@@ -132,6 +135,7 @@ public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.SwingleProfiles
+public import TopologyByExample.Spaces.ThreeSequenceDispersionSpace
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -784,6 +788,20 @@ example : Nonempty TopologyByExample.ConnectedLexicographicCubeKappa.Space :=
 -- Condition nontrivial of connected-lexicographic-cube-kappa
 example : Nontrivial TopologyByExample.ConnectedLexicographicCubeKappa.Space :=
     TopologyByExample.ConnectedLexicographicCubeKappa.nontrivial
+-- convex-thickening-doubled-omega1
+noncomputable example : TopologicalSpace TopologyByExample.ConvexThickening.D := inferInstance
+-- convex-thickening-doubled-omega1: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.ConvexThickening.D :=
+    inferInstance
+-- convex-thickening-doubled-omega1: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.ConvexThickening.D) :=
+    TopologyByExample.ConvexThickening.not_coherentSpace_D
+-- convex-thickening-doubled-omega1: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ConvexThickening.D :=
+    inferInstance
+-- convex-thickening-doubled-omega1: unique-sequential-limits = true
+example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.ConvexThickening.D :=
+    inferInstance
 -- countable-box-product-reals
 noncomputable example : TopologicalSpace TopologyByExample.BoxRealPower.Space := inferInstance
 -- countable-box-product-reals: admits-topological-group-structure = true
@@ -1191,6 +1209,37 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Graph
 -- Condition nonempty of figure-eight-cross-rp3-stick
 example : Nonempty TopologyByExample.GraphManifoldSticks.RealProjectiveThreeSpace.Stick :=
     inferInstance
+-- folded-lines-beta-nat
+noncomputable example : TopologicalSpace TopologyByExample.FoldedLines.Beta := inferInstance
+-- folded-lines-beta-nat: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.FoldedLines.Beta :=
+    TopologyByExample.FoldedLines.arcConnectedSpace_beta
+-- folded-lines-beta-nat: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.FoldedLines.Beta) :=
+    TopologyByExample.FoldedLines.not_countablyTight_beta
+-- folded-lines-beta-nat: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.FoldedLines.Beta :=
+    TopologyByExample.FoldedLines.hasCountableDispersionSet_beta
+-- folded-lines-beta-nat: t1 = true
+example : T1Space TopologyByExample.FoldedLines.Beta :=
+    TopologyByExample.FoldedLines.t1Space_beta
+-- folded-lines-large-discrete
+noncomputable example : TopologicalSpace TopologyByExample.FoldedLines.Big := inferInstance
+-- folded-lines-large-discrete: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.FoldedLines.Big :=
+    inferInstance
+-- folded-lines-large-discrete: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.FoldedLines.Big ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.FoldedLines.not_cardinalityAtMostTwoToContinuum_big
+-- folded-lines-large-discrete: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.FoldedLines.Big :=
+    TopologyByExample.FoldedLines.hasCountableDispersionSet_big
+-- folded-lines-large-discrete: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.FoldedLines.Big) :=
+    TopologyByExample.FoldedLines.not_lindelof_big
+-- folded-lines-large-discrete: t1 = true
+example : T1Space TopologyByExample.FoldedLines.Big :=
+    TopologyByExample.FoldedLines.t1Space_big
 -- fortissimo-sierpinski
 noncomputable example : TopologicalSpace TopologyByExample.FortissimoSierpinski := inferInstance
 -- fortissimo-sierpinski: almost-discrete = true
@@ -1965,6 +2014,17 @@ assert_standard_axioms TopologyByExample.MysiorPlane.eventually_axis_mem_closure
 -- Condition nonempty of mysior-plane
 example : Nonempty TopologyByExample.MysiorPlane :=
     inferInstance
+-- nonempty-finset-real-upset
+noncomputable example : TopologicalSpace TopologyByExample.NonemptyFinsetReal.Space := inferInstance
+-- nonempty-finset-real-upset: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.NonemptyFinsetReal.Space :=
+    TopologyByExample.NonemptyFinsetReal.instPreirreducibleSpace
+-- nonempty-finset-real-upset: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.NonemptyFinsetReal.Space) :=
+    TopologyByExample.NonemptyFinsetReal.not_lindelofSpace
+-- nonempty-finset-real-upset: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.NonemptyFinsetReal.Space :=
+    TopologyByExample.NonemptyFinsetReal.instMetacompactSpace
 -- omega-one-tail-open-nat-hewitt-star
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOneTailOpenNatHewittStar := inferInstance
 -- omega-one-tail-open-nat-hewitt-star: arc-connected = true
@@ -2663,6 +2723,17 @@ example : Nonempty TopologyByExample.ThreePointDiscrete :=
 -- Condition nontrivial of three-point-discrete
 example : Nontrivial TopologyByExample.ThreePointDiscrete :=
     inferInstance
+-- three-sequence-dispersion
+noncomputable example : TopologicalSpace TopologyByExample.ThreeSequenceDispersionSpace.Pt := inferInstance
+-- three-sequence-dispersion: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.ThreeSequenceDispersionSpace.Pt) :=
+    TopologyByExample.ThreeSequenceDispersionSpace.not_coherentSpace
+-- three-sequence-dispersion: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.ThreeSequenceDispersionSpace.Pt :=
+    TopologyByExample.ThreeSequenceDispersionSpace.hasDispersionPoint
+-- three-sequence-dispersion: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.ThreeSequenceDispersionSpace.Pt :=
+    TopologyByExample.ThreeSequenceDispersionSpace.semiregularSpace
 -- three-sphere-oscillating-wedge
 noncomputable example : TopologicalSpace TopologyByExample.Wild.WThree := inferInstance
 -- three-sphere-oscillating-wedge: compact = true

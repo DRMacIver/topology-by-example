@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.CompactHausdorff.WitnessCore
 import TopologyByExample.Slices.CompactHausdorff.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -40,6 +42,7 @@ import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -90,6 +93,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalOrder
@@ -265,10 +269,10 @@ private theorem fact4HARTAQXEZI3 : TopologyByExample.HasNontrivialConvergentSequ
   propLogicVQRFM6QVM4GF _ _ _ factXCWSC4XUAUKQ («conditional_rule.product-has-nontrivial-convergent-sequence» (X := (TopologyByExample.ConcentricCircles)) (Y := (TopologyByExample.FranklinCompact.Space)))
 private theorem factXM7W6R36F4EO : ¬(TopologyByExample.ContainsBetaNat (spUDWBV4XHOIR3)) :=
   propLogic2LID34P6SCUI _ _ factLUFP3YFQZVFN (fun _ ↦ «conditional_rule.contains-beta-nat-implies-not-countable-tightness» (X := (spUDWBV4XHOIR3)))
-private theorem factPY6GJGRONBXO : ¬(HereditarilyLindelofSpace TopologyByExample.ConcentricCircles) :=
-  propLogicBTI3WTX5LYSO _ _ factVUNPIQWCQJON (fun _ ↦ «conditional_rule.hereditarily-lindelof-implies-countable-chain-condition» (X := (TopologyByExample.ConcentricCircles)))
+private theorem factEAZH3FKCLDIW : CountablyCompactSpace TopologyByExample.ConcentricCircles :=
+  propLogic2ONNXVYZFURY _ _ factKKW2KCE72B3I (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.ConcentricCircles)))
 private theorem factTSQA7L6W6O2G : ¬(PerfectlyNormalSpace TopologyByExample.ConcentricCircles) :=
-  propLogicHXGCY2TARWSJ _ _ _ factG3PSQQJYGGRD factPY6GJGRONBXO (fun _ _ ↦ «conditional_rule.lindelof-perfectly-normal-implies-hereditarily-lindelof» (X := (TopologyByExample.ConcentricCircles)))
+  propLogicHXGCY2TARWSJ _ _ _ factEAZH3FKCLDIW factVUNPIQWCQJON (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-countable-chain-condition» (X := (TopologyByExample.ConcentricCircles)))
 private theorem factNG2VS6JB2GPD : ¬(PerfectlyNormalSpace (spUDWBV4XHOIR3)) :=
   have _h75 : Nonempty TopologyByExample.FranklinCompact.Space := conditionUI37MSZ2UWZE
   propLogicFMFBO3QBI4TO _ _ factTSQA7L6W6O2G («conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.ConcentricCircles)) (Y := (TopologyByExample.FranklinCompact.Space)))
@@ -1065,11 +1069,14 @@ private theorem factK7TF52XKRQA3 : ¬(TopologyByExample.ScatteredSpace (spEEVOBV
 private theorem factSGQE7SR5MEQC : ¬(ZeroDimensionalSpace (spEEVOBVTKVJ3Y)) :=
   have _h813 : Nonempty TopologyByExample.ConcentricCircles := condition5EBRNIIBVTLG
   propLogicR6E4PL2BOPDS _ («conditional_rule.uniform-cone-not-zero-dimensional» (X := (TopologyByExample.ConcentricCircles)))
-private theorem fact5ICLZQX7I7KU : ¬(TopologyByExample.FSpace (spEEVOBVTKVJ3Y)) :=
-  have _h817 : Nonempty TopologyByExample.ConcentricCircles := condition5EBRNIIBVTLG
-  propLogicR6E4PL2BOPDS _ («conditional_rule.uniform-cone-not-f-space» (X := (TopologyByExample.ConcentricCircles)))
+private theorem factDXABJX4GRMZC : ¬(LocallyConnectedSpace TopologyByExample.ConcentricCircles) := TopologyByExample.ConcentricCircles.not_locallyConnectedSpace
+private theorem factFWGJA42QCS3K : ¬(LocallyConnectedSpace (spEEVOBVTKVJ3Y)) :=
+  propLogicAHLBXSEGHYIE _ _ factDXABJX4GRMZC («conditional_rule.uniform-cone-locally-connected-reflection» (X := (TopologyByExample.ConcentricCircles)))
 private theorem factKXXJO7ZO6ZBG : ¬(ExtremallyDisconnected (spEEVOBVTKVJ3Y)) :=
-  propLogicHSOW4744KAQM _ _ fact5ICLZQX7I7KU (fun _ ↦ «conditional_rule.extremally-disconnected-implies-f-space» (X := (spEEVOBVTKVJ3Y)))
+  propLogicT6Q6UI2ZKA6R _ _ _ fact6UUYUYSMUWL4 factFWGJA42QCS3K (fun _ _ ↦ «conditional_rule.extremally-disconnected-sequentially-compact-implies-locally-connected» (X := (spEEVOBVTKVJ3Y)))
+private theorem fact5ICLZQX7I7KU : ¬(TopologyByExample.FSpace (spEEVOBVTKVJ3Y)) :=
+  have _h820 : Nonempty TopologyByExample.ConcentricCircles := condition5EBRNIIBVTLG
+  propLogicR6E4PL2BOPDS _ («conditional_rule.uniform-cone-not-f-space» (X := (TopologyByExample.ConcentricCircles)))
 private theorem factQBLXRV7JDC7I : ¬(∃ o : LinearOrder (spEEVOBVTKVJ3Y), @OrderTopology (spEEVOBVTKVJ3Y) _ o.toPreorder) :=
   propLogicAHLBXSEGHYIE _ _ factOC6P3KLHF2KP («conditional_rule.uniform-cone-not-linearly-orderable» (X := (TopologyByExample.ConcentricCircles)))
 private theorem factLCQFCH5WGUOK : ¬(TopologyByExample.DyadicSpace (spEEVOBVTKVJ3Y)) :=
@@ -1083,7 +1090,7 @@ private theorem factSSPN6GWDPC5J : TopologyByExample.PathPreconnectedSpace (spEE
 private theorem factXYZ4WJM6EMT5 : PreconnectedSpace (spEEVOBVTKVJ3Y) :=
   propLogicOVQ5B3QYRHE2 _ _ factSSPN6GWDPC5J (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (spEEVOBVTKVJ3Y)))
 private theorem fact77SPERWYWYZN : CompactSpace (spEEVOBVTKVJ3Y) :=
-  have _h833 : Nonempty TopologyByExample.ConcentricCircles := condition5EBRNIIBVTLG
+  have _h835 : Nonempty TopologyByExample.ConcentricCircles := condition5EBRNIIBVTLG
   propLogic2ONNXVYZFURY _ _ factKKW2KCE72B3I (fun _ ↦ «conditional_rule.uniform-cone-compact» (X := (TopologyByExample.ConcentricCircles)))
 -- 0011000001101100000000000000: product(concentric-circles, franklin-compact)
 set_option maxHeartbeats 0 in

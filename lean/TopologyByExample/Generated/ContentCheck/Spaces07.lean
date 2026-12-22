@@ -71,6 +71,7 @@ public import TopologyByExample.Spaces.ClopenDispersionTree
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementOriginal
+public import TopologyByExample.Spaces.Clouds
 public import TopologyByExample.Spaces.CodedCylinderSpace
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
@@ -145,6 +146,7 @@ public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PolBaire
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.PolSpace
+public import TopologyByExample.Spaces.PositiveDispersionCantor
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PuncturedFedorchuk
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
@@ -169,6 +171,7 @@ public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UniformUltrafilterDoubledCantor
+public import TopologyByExample.Spaces.UniformUltrafilterDoubledLarge
 public import TopologyByExample.Spaces.UniformUltrafilterOmegaOne
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UpperTopologyLexDirectSum
@@ -259,6 +262,7 @@ public import TopologyByExample.Theorems.HomogeneousMore
 public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IntervalGaps
+public import TopologyByExample.Theorems.KCSquare
 public import TopologyByExample.Theorems.KappaDowker.Basic
 public import TopologyByExample.Theorems.KappaDowker.Cardinals
 public import TopologyByExample.Theorems.KappaDowker.Normal
@@ -365,6 +369,7 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniformUltrafilterDoubledExtra
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WeightBounds
@@ -596,6 +601,23 @@ example : Nonempty TopologyByExample.ClopenDispersionTree.Space :=
     inferInstance
 -- Condition nontrivial of clopen-dispersion-tree
 example : Nontrivial TopologyByExample.ClopenDispersionTree.Space :=
+    inferInstance
+-- cloud-cocountable-reals
+noncomputable example : TopologicalSpace TopologyByExample.Clouds.C := inferInstance
+-- cloud-cocountable-reals: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.Clouds.C :=
+    TopologyByExample.Clouds.anticompactSpace_C
+-- cloud-cocountable-reals: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.Clouds.C :=
+    inferInstance
+-- cloud-cocountable-reals: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.Clouds.C :=
+    inferInstance
+-- cloud-cocountable-reals: sober = false
+example : ¬(TopologyByExample.SoberSpace TopologyByExample.Clouds.C) :=
+    TopologyByExample.Clouds.not_soberSpace_C
+-- cloud-cocountable-reals: t1 = true
+example : T1Space TopologyByExample.Clouds.C :=
     inferInstance
 -- cofinite-with-discrete-tail
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteWithDiscreteTail := inferInstance
@@ -2234,6 +2256,23 @@ assert_standard_axioms TopologyByExample.Pol.isClosedEmbedding_baire
 -- Result pol-space/metrizable-initial-segments: Metrizability of the bounded subspaces
 noncomputable example := @TopologyByExample.Pol.metrizable_initial
 assert_standard_axioms TopologyByExample.Pol.metrizable_initial
+-- positive-dispersion-cantor
+noncomputable example : TopologicalSpace TopologyByExample.PositiveDispersionCantor := inferInstance
+-- positive-dispersion-cantor: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.PositiveDispersionCantor :=
+    TopologyByExample.PositiveDispersionCantor.hasDispersionPoint
+-- positive-dispersion-cantor: locally-relatively-compact = true
+example : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.PositiveDispersionCantor :=
+    TopologyByExample.PositiveDispersionCantor.locallyRelativelyCompactSpace
+-- positive-dispersion-cantor: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.PositiveDispersionCantor) :=
+    TopologyByExample.PositiveDispersionCantor.notPseudocompactSpace
+-- positive-dispersion-cantor: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.PositiveDispersionCantor :=
+    TopologyByExample.PositiveDispersionCantor.sigmaCompactSpace
+-- positive-dispersion-cantor: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.PositiveDispersionCantor :=
+    TopologyByExample.PositiveDispersionCantor.weaklyLocallyCompactSpace
 -- punctured-rigid-square-sum
 noncomputable example : TopologicalSpace TopologyByExample.PuncturedRigidSquareSum.Space := inferInstance
 -- punctured-rigid-square-sum: cardinality-c = true
@@ -3167,9 +3206,15 @@ example : ¬(LocallyConnectedSpace TopologyByExample.UniformUltrafilterDoubledCa
 -- uniform-ultrafilter-doubled-cantor: paracompact = false
 example : ¬(ParacompactSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
     TopologyByExample.UniformUltrafilterDoubledCantor.not_paracompactSpace
+-- uniform-ultrafilter-doubled-cantor: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.secondCategory
 -- uniform-ultrafilter-doubled-cantor: separable = false
 example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
     TopologyByExample.UniformUltrafilterDoubledCantor.not_separableSpace
+-- uniform-ultrafilter-doubled-cantor: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
+    TopologyByExample.UniformUltrafilterDoubledCantor.not_sequentiallyDiscreteSpace
 -- uniform-ultrafilter-doubled-cantor: sigma-compact = false
 example : ¬(SigmaCompactSpace TopologyByExample.UniformUltrafilterDoubledCantor) :=
     TopologyByExample.UniformUltrafilterDoubledCantor.not_sigmaCompactSpace
@@ -3203,8 +3248,28 @@ example : Nonempty TopologyByExample.UniformUltrafilterDoubledCantor :=
 -- Condition nontrivial of uniform-ultrafilter-doubled-cantor
 example : Nontrivial TopologyByExample.UniformUltrafilterDoubledCantor :=
     TopologyByExample.UniformUltrafilterDoubledCantor.nontrivial
+-- uniform-ultrafilter-doubled-large
+noncomputable example : TopologicalSpace TopologyByExample.UniformUltrafilterDoubledLarge.Space := inferInstance
+-- uniform-ultrafilter-doubled-large: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UniformUltrafilterDoubledLarge.Space :=
+    TopologyByExample.UniformUltrafilterDoubledLarge.biconnectedSpace
+-- uniform-ultrafilter-doubled-large: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.UniformUltrafilterDoubledLarge.Space ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.UniformUltrafilterDoubledLarge.not_cardinalityAtMostTwoToContinuum
+-- uniform-ultrafilter-doubled-large: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.UniformUltrafilterDoubledLarge.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.UniformUltrafilterDoubledLarge.not_countableChainCondition
+-- uniform-ultrafilter-doubled-large: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.UniformUltrafilterDoubledLarge.Space) :=
+    TopologyByExample.UniformUltrafilterDoubledLarge.not_hasCountableDispersionSet
+-- uniform-ultrafilter-doubled-large: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.UniformUltrafilterDoubledLarge.Space) :=
+    TopologyByExample.UniformUltrafilterDoubledLarge.not_metacompactSpace
 -- uniform-ultrafilter-omega1
 noncomputable example : TopologicalSpace TopologyByExample.UniformUltrafilterOmegaOne := inferInstance
+-- uniform-ultrafilter-omega1: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.UniformUltrafilterOmegaOne :=
+    ⟨TopologyByExample.UniformUltrafilterOmegaOne.anticompactSpace⟩
 -- uniform-ultrafilter-omega1: baire = false
 example : ¬(BaireSpace TopologyByExample.UniformUltrafilterOmegaOne) :=
     TopologyByExample.UniformUltrafilterOmegaOne.not_baireSpace

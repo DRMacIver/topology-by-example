@@ -136,6 +136,7 @@ public import TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace
 public import TopologyByExample.Spaces.TorsionNormal
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeLarge
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UniversalDendrite
@@ -4357,6 +4358,17 @@ example : Nonempty TopologyByExample.TychonoffCorkscrew.Space :=
 -- Condition nontrivial of tychonoff-corkscrew
 example : Nontrivial TopologyByExample.TychonoffCorkscrew.Space :=
     inferInstance
+-- ultrafilter-corkscrew-tree-large
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkscrewTreeLarge.Space := inferInstance
+-- ultrafilter-corkscrew-tree-large: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.UltrafilterCorkscrewTreeLarge.Space ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.UltrafilterCorkscrewTreeLarge.not_cardinalityAtMostTwoToContinuum
+-- ultrafilter-corkscrew-tree-large: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkscrewTreeLarge.Space :=
+    TopologyByExample.UltrafilterCorkscrewTreeLarge.stronglyConnectedSpace
+-- ultrafilter-corkscrew-tree-large: urysohn = true
+example : T25Space TopologyByExample.UltrafilterCorkscrewTreeLarge.Space :=
+    TopologyByExample.UltrafilterCorkscrewTreeLarge.t25Space
 -- ultrafilter-half-compact-extension
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterHalfCompactExtension := inferInstance
 -- ultrafilter-half-compact-extension: biconnected = true

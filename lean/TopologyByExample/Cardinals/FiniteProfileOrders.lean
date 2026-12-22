@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Cardinals.FiniteProfileTables
+public import TopologyByExample.Spaces.SharedPeak
 
 /-!
 # Crown, pseudocircle and finite powers of the Sierpiński space
@@ -86,6 +87,33 @@ private def cubeChain (x : Fin 3 → Bool) : Fin 3 :=
 theorem sierpinskiCube : Profile SierpinskiCube 8 8 1 1 3 1 :=
   cube.profile_t0 ![fun _ ↦ true] ![fun _ ↦ false]
     (fun i j ↦ decide (i = j)) cubeChain (by decide +kernel)
+
+private def sharedPeakTable : Table (Fin 5) SharedPeak.Two where
+  point :=
+    { toFun
+        | ⟨0, _⟩ => .base false
+        | ⟨1, _⟩ => .base true
+        | ⟨2, _⟩ => .leaf false
+        | ⟨3, _⟩ => .leaf true
+        | ⟨4, _⟩ => .peak
+      invFun
+        | .base false => 0
+        | .base true => 1
+        | .leaf false => 2
+        | .leaf true => 3
+        | .peak => 4
+      left_inv := by intro i; fin_cases i <;> rfl
+      right_inv := by intro x; rcases x with b | b | _ <;> first | (cases b <;> rfl) | rfl }
+  rel i j := decide (i = j ∨ (j = 0 ∧ (i = 2 ∨ i = 4)) ∨ (j = 1 ∧ (i = 3 ∨ i = 4)))
+  spec i j := by
+    rw [Topology.IsUpperSet.specializes_iff_le]
+    fin_cases i <;> fin_cases j <;> simp [LE.le, SharedPeak.below]
+
+/-- The unfloored cardinal profile of the five-point shared-peak crown. -/
+theorem sharedPeakTwo : Profile SharedPeak.Two 5 5 3 2 3 2 := by
+  have : T0Space SharedPeak.Two := Topology.IsUpperSet.t0Space
+  exact sharedPeakTable.profile_t0 ![2, 3, 4] ![0, 1] ![2, 3, 4] ![0, 1, 0, 1, 2]
+    (by decide +kernel)
 
 end Examples
 

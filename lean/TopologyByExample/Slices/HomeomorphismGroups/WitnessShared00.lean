@@ -11,6 +11,7 @@ public import TopologyByExample.Cardinals.Bases
 public import TopologyByExample.Cardinals.StandardCubeValues
 public import TopologyByExample.ForbiddenTriples.GamesExamples
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 public import TopologyByExample.Operators.CofiniteRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
@@ -681,6 +682,7 @@ theorem factVSCMPKVDORVT : ¬(TopologyByExample.CountableHomeomorphismGroup Circ
 theorem factJETZUMMSPDJB : ¬(Finite Circle) := TopologyByExample.Circle.not_finite
 theorem factGLFI637JXYDA : ¬(TopologyByExample.FiniteHomeomorphismGroup Circle) :=
   propLogicHSOW4744KAQM _ _ factX3D5YINU6XVZ (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (Circle)))
+theorem factYNCBYVREKFPJ : TopologyByExample.HasCountableDispersionSet Circle := TopologyByExample.PolishSpaces.circle_hasCountableDispersionSet
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem conditionTDZT5IY3ECRS : Nonempty Circle := by
@@ -704,7 +706,7 @@ theorem factF4RIIKJRLRUL : RegularSpace Circle :=
 theorem fact5L5GDQRN34BW : ¬(TopologyByExample.RigidSpace Circle) :=
   propLogicBTI3WTX5LYSO _ _ factGLFI637JXYDA (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (Circle)))
 theorem factTGINRJEPPBZW : TopologicalSpace.SeparableSpace Circle :=
-  propLogicIRMZMUXRMMDI _ _ _ factBWDBZK2R3JOV factZDGZINGKFVX6 (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (Circle)))
+  propLogicVXPYTCAQVOBL _ _ _ factTSC4N3S2LMXY factYNCBYVREKFPJ (fun _ _ ↦ «conditional_rule.arc-connected-has-countable-dispersion-set-implies-separable» (X := (Circle)))
 theorem factZMIH2WLE7WN7 : SecondCountableTopology Circle :=
   propLogicB6XQEAJICZUX _ _ _ factIY3QLZ5QH3WA factTGINRJEPPBZW (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (Circle)))
 theorem factHJL5TOA66M42 : T0Space Circle :=

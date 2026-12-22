@@ -76,6 +76,7 @@ public import TopologyByExample.Spaces.CuratedPruningPass2Spaces
 public import TopologyByExample.Spaces.DeletedCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DeletedRatNiemytzkiHomeomorphisms
+public import TopologyByExample.Spaces.Dijkstra
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DisjointCubes
@@ -112,6 +113,7 @@ public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MADPsiSpace
+public import TopologyByExample.Spaces.ManyOrigins
 public import TopologyByExample.Spaces.MillerCorkscrewAttachments
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.NonseparableRigidCW
@@ -126,6 +128,7 @@ public import TopologyByExample.Spaces.OpenNatTychonoffPlank
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.PolishInterlace
 public import TopologyByExample.Spaces.PolishInterlaceExamples
+public import TopologyByExample.Spaces.ProperSpecializations
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.RSWPol
 public import TopologyByExample.Spaces.RationalErdosDimension
@@ -677,6 +680,23 @@ example : Nonempty (TopologyByExample.ClubFan ℕ) :=
 -- Condition nontrivial of club-fan
 example : Nontrivial (TopologyByExample.ClubFan ℕ) :=
     ⟨⟨TopologyByExample.ClubFan.apex 0, TopologyByExample.ClubFan.apex 1, fun h ↦ absurd (TopologyByExample.ClubFan.apex_injective h) (by decide)⟩⟩
+-- cocountable-above-two-to-c
+noncomputable example : TopologicalSpace TopologyByExample.ManyOrigins.Y := inferInstance
+-- cocountable-above-two-to-c: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.ManyOrigins.Y :=
+    inferInstance
+-- cocountable-above-two-to-c: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.ManyOrigins.Y ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.ManyOrigins.not_cardinalityAtMostTwoToContinuum_Y
+-- cocountable-above-two-to-c: hereditarily-lindelof = true
+example : HereditarilyLindelofSpace TopologyByExample.ManyOrigins.Y :=
+    inferInstance
+-- cocountable-above-two-to-c: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.ManyOrigins.Y :=
+    TopologyByExample.ManyOrigins.preirreducibleSpace_Y
+-- cocountable-above-two-to-c: t1 = true
+example : T1Space TopologyByExample.ManyOrigins.Y :=
+    TopologyByExample.ManyOrigins.t1Space_Y
 -- cofinite-left-ray-rationals
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteLeftRayRat := inferInstance
 -- cofinite-left-ray-rationals: biconnected = false
@@ -1465,6 +1485,23 @@ example : TotallySeparatedSpace TopologyByExample.OpenProblemFrontierSpaces.Dele
 -- Condition nonempty of deleted-rational-bernstein-niemytzki-corkscrew
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew :=
     by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular)
+-- dijkstra-meagre-dispersion
+noncomputable example : TopologicalSpace TopologyByExample.Dijkstra.SpreadSpace := inferInstance
+-- dijkstra-meagre-dispersion: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.Dijkstra.SpreadSpace :=
+    TopologyByExample.Dijkstra.hasDispersionPoint_spread
+-- dijkstra-meagre-dispersion: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.Dijkstra.SpreadSpace :=
+    TopologyByExample.Dijkstra.instMetrizableSpread
+-- dijkstra-meagre-dispersion: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.Dijkstra.SpreadSpace) :=
+    TopologyByExample.Dijkstra.not_pseudocompact_spread
+-- dijkstra-meagre-dispersion: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.Dijkstra.SpreadSpace)) :=
+    TopologyByExample.Dijkstra.not_secondCategory_spread
+-- dijkstra-meagre-dispersion: second-countable = true
+example : SecondCountableTopology TopologyByExample.Dijkstra.SpreadSpace :=
+    TopologyByExample.Dijkstra.instSecondCountableSpread
 -- disjoint-cubes
 noncomputable example : TopologicalSpace TopologyByExample.DisjointCubes := inferInstance
 -- disjoint-cubes: compact = false
@@ -2580,6 +2617,17 @@ example : Nonempty TopologyByExample.PolCompactum :=
 -- Condition nontrivial of pol-compactum
 example : Nontrivial TopologyByExample.PolCompactum :=
     not_subsingleton_iff_nontrivial.mp fun _ ↦ TopologyByExample.polCompactum_not_connected inferInstance
+-- proper-specializations-poset
+noncomputable example : TopologicalSpace TopologyByExample.ProperSpecializations.X := inferInstance
+-- proper-specializations-poset: limit-point-compact = true
+example : ∀ s : Set TopologyByExample.ProperSpecializations.X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.ProperSpecializations.limitPointCompact
+-- proper-specializations-poset: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.ProperSpecializations.X) :=
+    TopologyByExample.ProperSpecializations.not_pseudocompactSpace
+-- proper-specializations-poset: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.ProperSpecializations.X :=
+    TopologyByExample.ProperSpecializations.instScatteredSpace
 -- rational-extension-plane
 noncomputable example : TopologicalSpace TopologyByExample.RationalExtensionPlane := inferInstance
 -- rational-extension-plane: cardinality-c = true

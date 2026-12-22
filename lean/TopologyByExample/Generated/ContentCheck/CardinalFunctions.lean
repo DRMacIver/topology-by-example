@@ -208,6 +208,7 @@ public import TopologyByExample.Spaces.ScaleDcpo
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.SharedPeak
 public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
@@ -918,6 +919,11 @@ assert_standard_axioms TopologyByExample.Cardinals.Sizes.onePointSierpinski
 example : Cardinal.mk TopologyByExample.Pseudocircle = (4 : Cardinal) :=
   TopologyByExample.Cardinals.Sizes.pseudocircle
 assert_standard_axioms TopologyByExample.Cardinals.Sizes.pseudocircle
+
+-- shared-peak-two
+example : Cardinal.mk TopologyByExample.SharedPeak.Two = (5 : Cardinal) :=
+  TopologyByExample.Cardinals.Sizes.sharedPeakTwo
+assert_standard_axioms TopologyByExample.Cardinals.Sizes.sharedPeakTwo
 
 -- sierpinski-cube
 example : Cardinal.mk TopologyByExample.SierpinskiCube = (8 : Cardinal) :=
@@ -3661,6 +3667,24 @@ example : TopologyByExample.Cardinals.Unfloored.spread (Topology.WithUpper (Fin 
 example : TopologyByExample.Cardinals.Unfloored.extent (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.extent
 example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.hereditaryDensity
 example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof (Topology.WithUpper (Fin 3)) = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.rightOrderReverseWellOrdered.hereditaryLindelof
+
+-- shared-peak-two, without the infinite floor
+assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo
+example : TopologyByExample.Cardinals.Unfloored.Profile TopologyByExample.SharedPeak.Two 5 5 3 2 3 2 := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo
+example : Cardinal.mk TopologyByExample.SharedPeak.Two = (5 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.size
+example : TopologyByExample.Cardinals.Unfloored.weight TopologyByExample.SharedPeak.Two = (5 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.weight
+example : TopologyByExample.Cardinals.Unfloored.density TopologyByExample.SharedPeak.Two = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.density
+example : TopologyByExample.Cardinals.Unfloored.cellularity TopologyByExample.SharedPeak.Two = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.cellularity
+example : TopologyByExample.Cardinals.Unfloored.lindelofDegree TopologyByExample.SharedPeak.Two = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.lindelofDegree
+example : TopologyByExample.Cardinals.Unfloored.character TopologyByExample.SharedPeak.Two = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.character
+example : TopologyByExample.Cardinals.Unfloored.piWeight TopologyByExample.SharedPeak.Two = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.piWeight
+example : TopologyByExample.Cardinals.Unfloored.networkWeight TopologyByExample.SharedPeak.Two = (5 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.networkWeight
+example : TopologyByExample.Cardinals.Unfloored.piCharacter TopologyByExample.SharedPeak.Two = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.piCharacter
+example : TopologyByExample.Cardinals.Unfloored.tightness TopologyByExample.SharedPeak.Two = (1 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.tightness
+example : TopologyByExample.Cardinals.Unfloored.spread TopologyByExample.SharedPeak.Two = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.spread
+example : TopologyByExample.Cardinals.Unfloored.extent TopologyByExample.SharedPeak.Two = (2 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.extent
+example : TopologyByExample.Cardinals.Unfloored.hereditaryDensity TopologyByExample.SharedPeak.Two = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.hereditaryDensity
+example : TopologyByExample.Cardinals.Unfloored.hereditaryLindelof TopologyByExample.SharedPeak.Two = (3 : Cardinal) := TopologyByExample.Cardinals.Unfloored.Examples.sharedPeakTwo.hereditaryLindelof
 
 -- sierpinski-cube, without the infinite floor
 assert_standard_axioms TopologyByExample.Cardinals.Unfloored.Examples.sierpinskiCube

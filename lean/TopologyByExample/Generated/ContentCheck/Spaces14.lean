@@ -105,11 +105,13 @@ public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCube
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrdinalSupportHomeo
+public import TopologyByExample.Spaces.PLots
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RealProjectivePlane
+public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
@@ -120,6 +122,7 @@ public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.ThetaSpace
 public import TopologyByExample.Spaces.TranslationHomeoFixed
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
 public import TopologyByExample.Spaces.UnitInterval
@@ -2092,6 +2095,20 @@ example : TopologyByExample.UltraconnectedSpace (OnePoint (TopologyByExample.Lef
 -- Condition nonempty of opc-two-left-ray-omega-one
 example : Nonempty (OnePoint (TopologyByExample.LeftRay ⊕ TopologyByExample.LeftRay)) :=
     inferInstance
+-- p-space-linear-order-non-metacompact
+noncomputable example : TopologicalSpace TopologyByExample.PLotsSpace.PLots := inferInstance
+-- p-space-linear-order-non-metacompact: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.PLotsSpace.PLots :=
+    TopologyByExample.PLotsSpace.PLots.anticompactSpace
+-- p-space-linear-order-non-metacompact: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.PLotsSpace.PLots :=
+    TopologyByExample.PLotsSpace.PLots.completelyNormalSpace
+-- p-space-linear-order-non-metacompact: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.PLotsSpace.PLots) :=
+    TopologyByExample.PLotsSpace.PLots.not_metacompactSpace
+-- p-space-linear-order-non-metacompact: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.PLotsSpace.PLots :=
+    TopologyByExample.PLotsSpace.PLots.sequentiallyDiscreteSpace
 -- pseudocircle
 noncomputable example : TopologicalSpace TopologyByExample.Pseudocircle := inferInstance
 -- pseudocircle: alexandrov = true
@@ -2300,6 +2317,47 @@ example : ¬(SimplyConnectedSpace TopologyByExample.Wild.WRP3) :=
 -- Condition nonempty of real-projective-three-space-oscillating-wedge
 example : Nonempty TopologyByExample.Wild.WRP3 :=
     inferInstance
+-- rectangular-histories-poset
+noncomputable example : TopologicalSpace TopologyByExample.Rectangles.X := inferInstance
+-- rectangular-histories-poset: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.Rectangles.X :=
+    TopologyByExample.Rectangles.alexandrovDiscrete_X
+-- rectangular-histories-poset: baire = false
+example : ¬(BaireSpace TopologyByExample.Rectangles.X) :=
+    TopologyByExample.Rectangles.not_baire_X
+-- rectangular-histories-poset: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.Rectangles.X) :=
+    TopologyByExample.Rectangles.not_coherent_X
+-- rectangular-histories-poset: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.Rectangles.X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.Rectangles.not_ccc_X
+-- rectangular-histories-poset: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.Rectangles.X) :=
+    TopologyByExample.Rectangles.not_extremallyDisconnected_X
+-- rectangular-histories-poset: homogeneous = true
+example : TopologyByExample.HomogeneousSpace TopologyByExample.Rectangles.X :=
+    inferInstance
+-- rectangular-histories-poset: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Rectangles.X :=
+    inferInstance
+-- rectangular-histories-poset: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.Rectangles.X :=
+    inferInstance
+-- rectangular-histories-poset: locally-relatively-compact = false
+example : ¬(TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.Rectangles.X) :=
+    TopologyByExample.Rectangles.not_locallyRelativelyCompact_X
+-- rectangular-histories-poset: regular = false
+example : ¬(RegularSpace TopologyByExample.Rectangles.X) :=
+    TopologyByExample.Rectangles.not_regular_X
+-- rectangular-histories-poset: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.Rectangles.X :=
+    inferInstance
+-- rectangular-histories-poset: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.Rectangles.X :=
+    inferInstance
+-- rectangular-histories-poset: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.Rectangles.X :=
+    inferInstance
 -- seq-compact-tychonoff-corkscrew
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactTychonoffCorkscrew := inferInstance
 -- seq-compact-tychonoff-corkscrew: cardinality-at-most-2-to-c = true
@@ -2485,6 +2543,17 @@ example : ¬(TopologyByExample.TrivialFirstHomologySpace TopologyByExample.Wild.
 -- Condition nonempty of theta-cylinder-paired-cylinders
 example : Nonempty TopologyByExample.Wild.PTheta :=
     inferInstance
+-- theta-space-hyperfilter
+noncomputable example : TopologicalSpace (TopologyByExample.ThetaSpace.TP (Filter.hyperfilter ℕ : Filter ℕ)) := inferInstance
+-- theta-space-hyperfilter: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet (TopologyByExample.ThetaSpace.TP (Filter.hyperfilter ℕ : Filter ℕ)) :=
+    TopologyByExample.ThetaSpace.TP.hasCountableDispersionSet
+-- theta-space-hyperfilter: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ThetaSpace.TP (Filter.hyperfilter ℕ : Filter ℕ)) :=
+    inferInstance
+-- theta-space-hyperfilter: sequential = false
+example : ¬(SequentialSpace (TopologyByExample.ThetaSpace.TP (Filter.hyperfilter ℕ : Filter ℕ))) :=
+    TopologyByExample.ThetaSpace.not_sequentialSpace
 -- two-closed-intervals
 noncomputable example : TopologicalSpace (unitInterval ⊕ unitInterval) := inferInstance
 -- two-closed-intervals: countable-dense-homogeneous = false

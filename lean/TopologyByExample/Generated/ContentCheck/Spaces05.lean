@@ -77,6 +77,7 @@ public import TopologyByExample.Spaces.DenseTree
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DiscreteSupportExamples
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.FanCardinality
 public import TopologyByExample.Spaces.ForkTips
@@ -1406,6 +1407,38 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-cone-partial-duplicate
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConePartialDuplicate.Space required_pos_diamond) :=
     TopologyByExample.FedorchukConePartialDuplicate.nontrivial
+-- finite-support-extension-discrete-large
+noncomputable example : TopologicalSpace TopologyByExample.DiscreteSupportExamples.LargeSpace := inferInstance
+-- finite-support-extension-discrete-large: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.DiscreteSupportExamples.LargeSpace :=
+    TopologyByExample.DiscreteSupportExamples.alexandrov_large
+-- finite-support-extension-discrete-large: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.DiscreteSupportExamples.LargeSpace :=
+    TopologyByExample.DiscreteSupportExamples.anticompact_large
+-- finite-support-extension-discrete-large: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.DiscreteSupportExamples.LargeSpace ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.DiscreteSupportExamples.not_cardinalityAtMostTwoToContinuum_large
+-- finite-support-extension-discrete-large: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.DiscreteSupportExamples.LargeSpace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.DiscreteSupportExamples.not_ccc_large
+-- finite-support-extension-discrete-large: countably-compact = false
+example : ¬(CountablyCompactSpace TopologyByExample.DiscreteSupportExamples.LargeSpace) :=
+    TopologyByExample.DiscreteSupportExamples.not_countablyCompact_large
+-- finite-support-extension-discrete-large: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.DiscreteSupportExamples.LargeSpace) :=
+    TopologyByExample.DiscreteSupportExamples.not_lindelof_large
+-- finite-support-extension-discrete-large: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.DiscreteSupportExamples.LargeSpace :=
+    TopologyByExample.DiscreteSupportExamples.semiregular_large
+-- finite-support-extension-discrete-large: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.DiscreteSupportExamples.LargeSpace :=
+    TopologyByExample.DiscreteSupportExamples.ultraconnected_large
+-- Condition nonempty of finite-support-extension-discrete-large
+example : Nonempty TopologyByExample.DiscreteSupportExamples.LargeSpace :=
+    inferInstance
+-- Condition nontrivial of finite-support-extension-discrete-large
+example : Nontrivial TopologyByExample.DiscreteSupportExamples.LargeSpace :=
+    TopologyByExample.DiscreteSupportExamples.instNontrivialLarge
 -- fork-with-nondiscrete-tips
 noncomputable example : TopologicalSpace TopologyByExample.ForkTips := inferInstance
 -- fork-with-nondiscrete-tips: anticompact = true

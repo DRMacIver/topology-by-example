@@ -37,6 +37,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AnticompactCorkscrew
 public import TopologyByExample.Spaces.AsymmetricBaireMillerSet
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
@@ -113,6 +114,7 @@ public import TopologyByExample.Spaces.KuleszaComposition
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.ListWedge
 public import TopologyByExample.Spaces.LongCircle
+public import TopologyByExample.Spaces.LongDispersionCone
 public import TopologyByExample.Spaces.ManyChainsTop
 public import TopologyByExample.Spaces.ManyChainsTop.Basic
 public import TopologyByExample.Spaces.MillerDiamondCompactAttachment
@@ -155,6 +157,7 @@ public import TopologyByExample.Spaces.RudinPart04
 public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScatteredOmegaOneNatTail
 public import TopologyByExample.Spaces.SequentialFan
+public import TopologyByExample.Spaces.SharedPeak
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SolomonVariant
@@ -168,6 +171,7 @@ public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.StarMetrization
 public import TopologyByExample.Spaces.T2CyclicTorsionNonCompactOpenSpace
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.ThetaSpace
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.UnitInterval
@@ -596,6 +600,20 @@ assert_standard_axioms TopologyByExample.ClosedExtension.discreteTopology_of_isC
 -- Result particular-point-topologies/compact-iff-finite: Compact exactly when there are finitely many ordinary points
 noncomputable example := @TopologyByExample.ClosedExtension.compactSpace_iff_finite
 assert_standard_axioms TopologyByExample.ClosedExtension.compactSpace_iff_finite
+-- anticompact-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.AnticompactCorkscrew.Space := inferInstance
+-- anticompact-corkscrew: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.AnticompactCorkscrew.Space :=
+    TopologyByExample.AnticompactCorkscrew.anticompactSpace
+-- anticompact-corkscrew: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.AnticompactCorkscrew.Space) :=
+    TopologyByExample.AnticompactCorkscrew.not_functionallyHausdorffSpace
+-- anticompact-corkscrew: regular = true
+example : RegularSpace TopologyByExample.AnticompactCorkscrew.Space :=
+    TopologyByExample.AnticompactCorkscrew.instRegularSpace
+-- anticompact-corkscrew: t1 = true
+example : T1Space TopologyByExample.AnticompactCorkscrew.Space :=
+    TopologyByExample.AnticompactCorkscrew.instT1Space
 -- asymmetric-baire-miller-set
 noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.AsymmetricBaireMillerSet := inferInstance
 -- asymmetric-baire-miller-set: baire = true
@@ -2024,6 +2042,20 @@ example : ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.Kules
 -- Condition nonempty of kulesza-space
 example : Nonempty TopologyByExample.OpenProblemFrontierSpaces.KuleszaSpace :=
     by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.kuleszaSpace_not_weaklyLocallyCompact)
+-- long-dispersion-cone
+noncomputable example : TopologicalSpace TopologyByExample.LongDispersionCone := inferInstance
+-- long-dispersion-cone: compact = false
+example : ¬(CompactSpace TopologyByExample.LongDispersionCone) :=
+    TopologyByExample.LongDispersionCone.not_compactSpace
+-- long-dispersion-cone: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.LongDispersionCone :=
+    TopologyByExample.LongDispersionCone.countablyCompactSpace
+-- long-dispersion-cone: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.LongDispersionCone :=
+    TopologyByExample.LongDispersionCone.hasDispersionPoint
+-- long-dispersion-cone: locally-relatively-compact = true
+example : TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.LongDispersionCone :=
+    TopologyByExample.LongDispersionCone.locallyRelativelyCompactSpace
 -- miller-diamond-compact-attachment
 noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.S2MillerRefinements.MillerDiamondCompact required_pos_diamond) := inferInstance
 -- miller-diamond-compact-attachment: biconnected = true
@@ -3244,6 +3276,23 @@ example : Nonempty TopologyByExample.ScatteredOmegaOneNatTail :=
 -- Condition nontrivial of scattered-omega-one-nat-tail
 example : Nontrivial TopologyByExample.ScatteredOmegaOneNatTail :=
     inferInstance
+-- shared-peak-countable
+noncomputable example : TopologicalSpace TopologyByExample.SharedPeak.Many := inferInstance
+-- shared-peak-countable: countable = true
+example : Countable TopologyByExample.SharedPeak.Many :=
+    TopologyByExample.SharedPeak.instCountableMany
+-- shared-peak-countable: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SharedPeak.Many) :=
+    TopologyByExample.SharedPeak.not_countablyMetacompact_many
+-- shared-peak-countable: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.SharedPeak.Many :=
+    inferInstance
+-- shared-peak-countable: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.SharedPeak.Many :=
+    inferInstance
+-- Condition nonempty of shared-peak-countable
+example : Nonempty TopologyByExample.SharedPeak.Many :=
+    TopologyByExample.SharedPeak.instNonemptyMany
 -- sigma-product-cantor-cube-powerset-reals
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.SigmaProductCantorCubePowersetReals := inferInstance
 -- sigma-product-cantor-cube-powerset-reals: cardinality-at-most-2-to-c = true
@@ -3572,6 +3621,17 @@ example : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Ta
 -- Condition nonempty of tailed-figure-eight
 example : Nonempty TopologyByExample.TailedFigureEight :=
     inferInstance
+-- theta-space-cocountable
+noncomputable example : TopologicalSpace (TopologyByExample.ThetaSpace.TP (Filter.cocountable : Filter ℝ)) := inferInstance
+-- theta-space-cocountable: kc-square = true
+example : TopologyByExample.KCSquare (TopologyByExample.ThetaSpace.TP (Filter.cocountable : Filter ℝ)) :=
+    TopologyByExample.ThetaSpace.TP.kcSquare TopologyByExample.ThetaSpace.cocountable_compl_mem
+-- theta-space-cocountable: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.ThetaSpace.TP (Filter.cocountable : Filter ℝ)) :=
+    inferInstance
+-- theta-space-cocountable: t2 = false
+example : ¬(T2Space (TopologyByExample.ThetaSpace.TP (Filter.cocountable : Filter ℝ))) :=
+    @TopologyByExample.ThetaSpace.TP.not_t2Space _ _ TopologyByExample.ThetaSpace.cocountable_neBot
 -- three-sphere-cylinder
 noncomputable example : TopologicalSpace (TopologyByExample.ThreeSphere × unitInterval) := inferInstance
 -- three-sphere-cylinder: homogeneous = false

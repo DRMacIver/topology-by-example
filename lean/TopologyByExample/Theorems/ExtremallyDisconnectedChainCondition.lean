@@ -31,7 +31,7 @@ namespace TopologyByExample.ExtremallyDisconnectedChainCondition
 
 /-- In an extremally disconnected sequentially compact space, every family of pairwise disjoint
 nonempty open sets is countable. -/
-theorem countable_of_pairwiseDisjoint {X : Type} [TopologicalSpace X] [ExtremallyDisconnected X]
+theorem countable_of_pairwiseDisjoint {X : Type*} [TopologicalSpace X] [ExtremallyDisconnected X]
     [SeqCompactSpace X] (S : Set (Set X)) (hS : ∀ s ∈ S, IsOpen s ∧ s.Nonempty)
     (hd : S.PairwiseDisjoint id) : S.Countable := by
   by_contra hc

@@ -80,6 +80,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
 public import TopologyByExample.Spaces.CompactHausdorffBatch7NyikosBella
 public import TopologyByExample.Spaces.CompactHausdorffConvergenceFSpace
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.CompactSheets
 public import TopologyByExample.Spaces.CompleteErdos
 public import TopologyByExample.Spaces.CompleteErdosHomeomorphisms
 public import TopologyByExample.Spaces.CompleteErdosInfinity
@@ -811,6 +812,26 @@ example : Nonempty TopologyByExample.CompactDispersionCantor :=
 -- Condition nontrivial of compact-dispersion-cantor
 example : Nontrivial TopologyByExample.CompactDispersionCantor :=
     inferInstance
+-- compact-sheets-real
+noncomputable example : TopologicalSpace TopologyByExample.CompactSheets.SpaceReal := inferInstance
+-- compact-sheets-real: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CompactSheets.SpaceReal) :=
+    TopologyByExample.CompactSheets.not_countablyMetacompact_real
+-- compact-sheets-real: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.CompactSheets.SpaceReal :=
+    inferInstance
+-- compact-sheets-real: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CompactSheets.SpaceReal :=
+    inferInstance
+-- compact-sheets-real: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.CompactSheets.SpaceReal :=
+    inferInstance
+-- compact-sheets-real: totally-disconnected = true
+example : TotallyDisconnectedSpace TopologyByExample.CompactSheets.SpaceReal :=
+    inferInstance
+-- Condition nonempty of compact-sheets-real
+example : Nonempty TopologyByExample.CompactSheets.SpaceReal :=
+    TopologyByExample.CompactSheets.instNonemptyReal
 -- complete-erdos-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdos := inferInstance
 -- complete-erdos-space: cardinality-c = true

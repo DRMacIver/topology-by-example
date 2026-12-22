@@ -44,6 +44,7 @@ public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SmythPowerdomain.Rat
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.BetaNatClusterClosure
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Spaces.BiconnectedBridgeProfiles
 public import TopologyByExample.Spaces.CWCompactLandmarks
@@ -68,6 +69,7 @@ public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.CoarseSeparation
 public import TopologyByExample.Spaces.CofiniteChains
 public import TopologyByExample.Spaces.CofinitePointExamples
+public import TopologyByExample.Spaces.ColumnRefinementExamples
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
@@ -79,6 +81,7 @@ public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeIrregularLatticeRudin
+public import TopologyByExample.Spaces.CountableClosureLineProductReals
 public import TopologyByExample.Spaces.CountableCofinalityTopology
 public import TopologyByExample.Spaces.CountableCoreExampleBranches
 public import TopologyByExample.Spaces.CountableCoreProfile
@@ -119,6 +122,7 @@ public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.PolishLineGap
+public import TopologyByExample.Spaces.QPlusNatChain
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
 public import TopologyByExample.Spaces.Rationals
@@ -476,6 +480,23 @@ example : Nonempty TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
 -- Condition nontrivial of beta-half-line-identified-pair
 example : Nontrivial TopologyByExample.BetaHalfLineIdentifiedPair.Space :=
     TopologyByExample.BetaHalfLineIdentifiedPair.nontrivial
+-- beta-nat-cluster-closure
+noncomputable example : TopologicalSpace TopologyByExample.BetaNatClusterClosure.Space := inferInstance
+-- beta-nat-cluster-closure: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.BetaNatClusterClosure.Space :=
+    TopologyByExample.BetaNatClusterClosure.anticompactSpace
+-- beta-nat-cluster-closure: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BetaNatClusterClosure.Space = Cardinal.continuum :=
+    TopologyByExample.BetaNatClusterClosure.mk_space
+-- beta-nat-cluster-closure: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.BetaNatClusterClosure.Space :=
+    TopologyByExample.BetaNatClusterClosure.countablyCompactSpace
+-- beta-nat-cluster-closure: t2 = true
+example : T2Space TopologyByExample.BetaNatClusterClosure.Space :=
+    inferInstance
+-- beta-nat-cluster-closure: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.BetaNatClusterClosure.Space :=
+    inferInstance
 -- bridge-tree-deleted-plank
 noncomputable example : TopologicalSpace TopologyByExample.BridgeProfiles.DeletedPlank := inferInstance
 -- bridge-tree-deleted-plank: baire = false
@@ -624,6 +645,44 @@ example : Nonempty TopologyByExample.BridgeProfiles.Point :=
 -- Condition nontrivial of bridge-tree-point
 example : Nontrivial TopologyByExample.BridgeProfiles.Point :=
     inferInstance
+-- cantor-column-refinement
+noncomputable example : TopologicalSpace TopologyByExample.ColumnRefinementExamples.CantorColumn := inferInstance
+-- cantor-column-refinement: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.ColumnRefinementExamples.CantorColumn :=
+    inferInstance
+-- cantor-column-refinement: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ColumnRefinementExamples.CantorColumn = Cardinal.continuum :=
+    TopologyByExample.ColumnRefinementExamples.cardinal_cantorColumn
+-- cantor-column-refinement: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.ColumnRefinementExamples.CantorColumn), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.ColumnRefinementExamples.not_ccc_cantorColumn
+-- cantor-column-refinement: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.ColumnRefinementExamples.CantorColumn) :=
+    TopologyByExample.ColumnRefinementExamples.not_countablyTight_cantorColumn
+-- cantor-column-refinement: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.ColumnRefinementExamples.CantorColumn) :=
+    TopologyByExample.ColumnRefinementExamples.not_countablyMetacompact_cantorColumn
+-- cantor-column-refinement: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.ColumnRefinementExamples.CantorColumn) :=
+    TopologyByExample.ColumnRefinementExamples.not_lindelof_cantorColumn
+-- cantor-column-refinement: pseudocompact = true
+example : TopologyByExample.PseudocompactSpace TopologyByExample.ColumnRefinementExamples.CantorColumn :=
+    inferInstance
+-- cantor-column-refinement: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.ColumnRefinementExamples.CantorColumn)) :=
+    TopologyByExample.ColumnRefinementExamples.not_secondCategory_cantorColumn
+-- cantor-column-refinement: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.ColumnRefinementExamples.CantorColumn) :=
+    TopologyByExample.ColumnRefinementExamples.not_semiregular_cantorColumn
+-- cantor-column-refinement: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace TopologyByExample.ColumnRefinementExamples.CantorColumn :=
+    inferInstance
+-- cantor-column-refinement: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.ColumnRefinementExamples.CantorColumn :=
+    inferInstance
+-- cantor-column-refinement: weight-at-most-c = false
+example : ¬(TopologyByExample.WeightAtMostContinuum TopologyByExample.ColumnRefinementExamples.CantorColumn) :=
+    TopologyByExample.ColumnRefinementExamples.not_weightAtMostContinuum_cantorColumn
 -- circle-cross-sphere
 noncomputable example : TopologicalSpace (Circle × TopologyByExample.EuclSphere 2) := inferInstance
 -- circle-cross-sphere: euler-characteristic-zero = true
@@ -993,6 +1052,17 @@ example : Nonempty TopologyByExample.S1ClusterCUrysohnNonRegNonCM :=
 -- Condition nontrivial of corkscrew-dispersion-tree-irregular-lattice-rudin
 example : Nontrivial TopologyByExample.S1ClusterCUrysohnNonRegNonCM :=
     TopologyByExample.S1ClusterCUrysohnNonRegNonCM.nontrivial
+-- countable-closure-line-product-reals
+noncomputable example : TopologicalSpace TopologyByExample.CountableClosureLineProductReals.Space := inferInstance
+-- countable-closure-line-product-reals: countable-tightness = true
+example : TopologyByExample.CountablyTightSpace TopologyByExample.CountableClosureLineProductReals.Space :=
+    TopologyByExample.CountableClosureLineProductReals.countablyTightSpace
+-- countable-closure-line-product-reals: has-countable-dispersion-set = false
+example : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.CountableClosureLineProductReals.Space) :=
+    TopologyByExample.CountableClosureLineProductReals.not_hasCountableDispersionSet
+-- countable-closure-line-product-reals: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CountableClosureLineProductReals.Space :=
+    TopologyByExample.CountableClosureLineProductReals.sequentiallyDiscreteSpace
 -- countable-cofinality-ordinals-omega1-omega
 noncomputable example : TopologicalSpace TopologyByExample.OpenProblemFrontierSpaces.CountableCofinalityOrdinalsSpace := inferInstance
 -- countable-cofinality-ordinals-omega1-omega: cardinality-at-most-2-to-c = true
@@ -2723,6 +2793,17 @@ assert_standard_axioms TopologyByExample.RadialPlane.isClosed_isDiscrete_mk_circ
 -- Condition nonempty of radial-plane
 example : Nonempty TopologyByExample.RadialPlane :=
     inferInstance
+-- rational-plus-nat-chain
+noncomputable example : TopologicalSpace TopologyByExample.QPlusNatChain.Space := inferInstance
+-- rational-plus-nat-chain: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.QPlusNatChain.Space :=
+    TopologyByExample.QPlusNatChain.completelyNormalSpace
+-- rational-plus-nat-chain: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.QPlusNatChain.Space :=
+    TopologyByExample.QPlusNatChain.ultraconnectedSpace
+-- rational-plus-nat-chain: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.QPlusNatChain.Space) :=
+    TopologyByExample.QPlusNatChain.not_weaklyLocallyCompactSpace
 -- rationals
 noncomputable example : TopologicalSpace ℚ := inferInstance
 -- rationals: admits-topological-group-structure = true

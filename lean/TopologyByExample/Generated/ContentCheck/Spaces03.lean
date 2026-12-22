@@ -80,6 +80,7 @@ public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeUnit
 public import TopologyByExample.Spaces.CuratedPruningPass3Spaces
+public import TopologyByExample.Spaces.Dijkstra
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
@@ -112,6 +113,7 @@ public import TopologyByExample.Spaces.ListDispersion
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
+public import TopologyByExample.Spaces.ManyOrigins
 public import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 public import TopologyByExample.Spaces.NonseparableRigidCW
 public import TopologyByExample.Spaces.NovakCofiniteExtension
@@ -136,6 +138,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealLayeredSpace
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealProjectivePlane
+public import TopologyByExample.Spaces.RealWithTwoGenericPoints
 public import TopologyByExample.Spaces.RefinementOrder
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidCWComponent
@@ -156,6 +159,7 @@ public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.TranslationHomeoFixed
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.UltrafilterAttachment
+public import TopologyByExample.Spaces.UltrafilterCantorSum
 public import TopologyByExample.Spaces.UltrafilterDiscreteExtension
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VanMillPolBaire.Basic
@@ -1057,6 +1061,20 @@ example : ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace (ℕ → TopologyB
 -- Condition nonempty of countable-power-pseudo-arc
 example : Nonempty (ℕ → TopologyByExample.PseudoArcConstruction.Space) :=
     inferInstance
+-- dijkstra-refined-dispersion
+noncomputable example : TopologicalSpace TopologyByExample.Dijkstra.RefinedSpace := inferInstance
+-- dijkstra-refined-dispersion: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.Dijkstra.RefinedSpace :=
+    TopologyByExample.Dijkstra.anticompact_refined
+-- dijkstra-refined-dispersion: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.Dijkstra.RefinedSpace :=
+    TopologyByExample.Dijkstra.hasDispersionPoint_refined
+-- dijkstra-refined-dispersion: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.Dijkstra.RefinedSpace) :=
+    TopologyByExample.Dijkstra.not_pseudocompact_refined
+-- dijkstra-refined-dispersion: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.Dijkstra.RefinedSpace :=
+    TopologyByExample.Dijkstra.sequentiallyDiscrete_refined
 -- double-pointed-reals
 noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := inferInstance
 -- double-pointed-reals: arc-connected = true
@@ -1968,6 +1986,23 @@ example : Nonempty TopologyByExample.ListDispersion.Space :=
 -- Condition nontrivial of list-dispersion-space
 example : Nontrivial TopologyByExample.ListDispersion.Space :=
     inferInstance
+-- many-origins-single-ultrafilter
+noncomputable example : TopologicalSpace TopologyByExample.ManyOrigins.X := inferInstance
+-- many-origins-single-ultrafilter: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.ManyOrigins.X :=
+    inferInstance
+-- many-origins-single-ultrafilter: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.ManyOrigins.X ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.ManyOrigins.not_cardinalityAtMostTwoToContinuum_X
+-- many-origins-single-ultrafilter: kc-square = true
+example : TopologyByExample.KCSquare TopologyByExample.ManyOrigins.X :=
+    inferInstance
+-- many-origins-single-ultrafilter: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.ManyOrigins.X :=
+    inferInstance
+-- many-origins-single-ultrafilter: totally-disconnected = true
+example : TotallyDisconnectedSpace TopologyByExample.ManyOrigins.X :=
+    inferInstance
 -- mrowka-qset-compact
 noncomputable example (required_pos_martins_2d_axiom_2d_sigma_2d_centred : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (required_neg_ch : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : TopologicalSpace (TopologyByExample.MrowkaQSetCompact.Space required_pos_martins_2d_axiom_2d_sigma_2d_centred required_neg_ch) := inferInstance
 -- mrowka-qset-compact: cardinality-at-most-c = true
@@ -2477,6 +2512,17 @@ example : ∃ o : LinearOrder (ℝ × ℕ), @OrderTopology (ℝ × ℕ) _ o.toPr
 -- Result real-line-times-naturals/complement-fourteen-set-closure: The complement of the fourteen-set closure is a countable sum of real lines
 noncomputable example := @TopologyByExample.ComplementClosureIntervals.complementHomeomorph
 assert_standard_axioms TopologyByExample.ComplementClosureIntervals.complementHomeomorph
+-- real-with-two-generic-points
+noncomputable example : TopologicalSpace TopologyByExample.RealWithTwoGenericPoints := inferInstance
+-- real-with-two-generic-points: has-countable-dispersion-set = true
+example : TopologyByExample.HasCountableDispersionSet TopologyByExample.RealWithTwoGenericPoints :=
+    TopologyByExample.RealWithTwoGenericPoints.hasCountableDispersionSet
+-- real-with-two-generic-points: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealWithTwoGenericPoints :=
+    TopologyByExample.RealWithTwoGenericPoints.locallyArcConnectedSpace
+-- real-with-two-generic-points: t0 = false
+example : ¬(T0Space TopologyByExample.RealWithTwoGenericPoints) :=
+    TopologyByExample.RealWithTwoGenericPoints.not_t0Space
 -- refined-real-layers
 noncomputable example : TopologicalSpace (TopologyByExample.CofiniteRefinement TopologyByExample.Spaces.RealLayeredSpace.X) := inferInstance
 -- refined-real-layers: abelian-homeomorphism-group = true
@@ -3093,6 +3139,17 @@ example : Nonempty TopologyByExample.UltrafilterCap.fanPoint :=
     inferInstance
 -- Condition nontrivial of ultrafilter-attachment-punctured-fan-point
 example : Nontrivial TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- ultrafilter-cantor-sum
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCantorSum.Space := inferInstance
+-- ultrafilter-cantor-sum: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.UltrafilterCantorSum.Space :=
+    inferInstance
+-- ultrafilter-cantor-sum: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.UltrafilterCantorSum.Space) :=
+    TopologyByExample.UltrafilterCantorSum.not_sequentiallyDiscreteSpace
+-- ultrafilter-cantor-sum: totally-disconnected = true
+example : TotallyDisconnectedSpace TopologyByExample.UltrafilterCantorSum.Space :=
     inferInstance
 -- ultrafilter-discrete-extension
 noncomputable example : TopologicalSpace TopologyByExample.UltrafilterDiscreteExtension := inferInstance

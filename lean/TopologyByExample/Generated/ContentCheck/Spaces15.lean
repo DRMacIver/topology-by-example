@@ -76,9 +76,11 @@ public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DiscreteSupportExamples
 public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheoryFrontierSpaces
+public import TopologyByExample.Spaces.EvenTails
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
@@ -137,6 +139,7 @@ public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.TopologistsSineCurveChain
 public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.UltrafilterAttachment
+public import TopologyByExample.Spaces.UltrafilterCoherence
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.AlexandrovSpaces
@@ -1286,6 +1289,32 @@ example : ¬(∀ x : TopologyByExample.Spaces.DeletedFortCube.Space, IsGδ ({x} 
 -- deleted-fort-cube: countable-pi-character = true
 example : TopologyByExample.CountablePiCharacter TopologyByExample.Spaces.DeletedFortCube.Space :=
     TopologyByExample.Cardinals.piCharacter_eq_aleph0_iff.mp (le_antisymm TopologyByExample.Cardinals.Standard.deletedFort_piCharacter_le_aleph0 (TopologyByExample.Cardinals.aleph0_le_piCharacter _))
+-- even-tails-poset
+noncomputable example : TopologicalSpace TopologyByExample.EvenTails.X := inferInstance
+-- even-tails-poset: alexandrov = true
+example : AlexandrovDiscrete TopologyByExample.EvenTails.X :=
+    TopologyByExample.EvenTails.alexandrovDiscrete
+-- even-tails-poset: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.EvenTails.X) :=
+    TopologyByExample.EvenTails.not_coherentSpace
+-- even-tails-poset: countable = true
+example : Countable TopologyByExample.EvenTails.X :=
+    TopologyByExample.EvenTails.instCountable
+-- even-tails-poset: fully-t4 = true
+example : TopologyByExample.FullyT4Space TopologyByExample.EvenTails.X :=
+    TopologyByExample.EvenTails.fullyT4Space
+-- even-tails-poset: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.EvenTails.X :=
+    TopologyByExample.EvenTails.locallyCompactSpace
+-- even-tails-poset: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.EvenTails.X :=
+    inferInstance
+-- even-tails-poset: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.EvenTails.X :=
+    TopologyByExample.EvenTails.ultraconnectedSpace
+-- Condition nonempty of even-tails-poset
+example : Nonempty TopologyByExample.EvenTails.X :=
+    TopologyByExample.EvenTails.instNonempty
 -- fedorchuk-77-conn
 noncomputable example (required_pos_continuum_2d_power_2d_aleph_2d_one : 2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) (required_pos_splitting_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.splittingNumber = Cardinal.aleph 1) : TopologicalSpace (TopologyByExample.Fedorchuk77Conn.Space required_pos_splitting_2d_number_2d_aleph_2d_one required_pos_continuum_2d_power_2d_aleph_2d_one) := inferInstance
 -- fedorchuk-77-conn: cardinality-at-most-c = true
@@ -1356,6 +1385,26 @@ example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) 
 -- Condition nontrivial of fedorchuk-cone-measure-algebra
 example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.FedorchukConeMeasureAlgebra.Space required_pos_diamond) :=
     TopologyByExample.FedorchukConeMeasureAlgebra.nontrivial
+-- finite-support-extension-discrete-reals
+noncomputable example : TopologicalSpace TopologyByExample.DiscreteSupportExamples.RealsSpace := inferInstance
+-- finite-support-extension-discrete-reals: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.DiscreteSupportExamples.RealsSpace :=
+    TopologyByExample.DiscreteSupportExamples.anticompact_reals
+-- finite-support-extension-discrete-reals: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DiscreteSupportExamples.RealsSpace = Cardinal.continuum :=
+    TopologyByExample.DiscreteSupportExamples.cardinal_reals
+-- finite-support-extension-discrete-reals: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.DiscreteSupportExamples.RealsSpace :=
+    TopologyByExample.DiscreteSupportExamples.semiregular_reals
+-- finite-support-extension-discrete-reals: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.DiscreteSupportExamples.RealsSpace :=
+    TopologyByExample.DiscreteSupportExamples.ultraconnected_reals
+-- Condition nonempty of finite-support-extension-discrete-reals
+example : Nonempty TopologyByExample.DiscreteSupportExamples.RealsSpace :=
+    inferInstance
+-- Condition nontrivial of finite-support-extension-discrete-reals
+example : Nontrivial TopologyByExample.DiscreteSupportExamples.RealsSpace :=
+    TopologyByExample.DiscreteSupportExamples.instNontrivialReals
 -- franklin-rajagopalan-initial-plus-naturals
 noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
 -- homogeneous-cellularity-aleph-one
@@ -2606,6 +2655,26 @@ example : Nonempty TopologyByExample.UltrafilterCap.fanPower :=
 -- Condition nontrivial of ultrafilter-attachment-punctured-fan-naturals-power
 example : Nontrivial TopologyByExample.UltrafilterCap.fanPower :=
     inferInstance
+-- ultrafilter-cap-double-ultrafilter
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCoherence.X := inferInstance
+-- ultrafilter-cap-double-ultrafilter: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCoherence.X :=
+    inferInstance
+-- ultrafilter-cap-double-ultrafilter: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.UltrafilterCoherence.X) :=
+    TopologyByExample.UltrafilterCoherence.not_coherentSpace
+-- ultrafilter-cap-double-ultrafilter: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.UltrafilterCoherence.X :=
+    inferInstance
+-- ultrafilter-cap-double-ultrafilter: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.UltrafilterCoherence.X)) :=
+    TopologyByExample.UltrafilterCoherence.not_secondCategory
+-- ultrafilter-cap-double-ultrafilter: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.UltrafilterCoherence.X :=
+    inferInstance
+-- ultrafilter-cap-double-ultrafilter: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.UltrafilterCoherence.X :=
+    TopologyByExample.UltrafilterCoherence.weightAtMostContinuum
 -- ultrafilter-doubled-rudin-rationals
 noncomputable example : TopologicalSpace TopologyByExample.T1NonLocallyConnectedBiconnected.UltrafilterDoubledRudinRationals := inferInstance
 -- ultrafilter-doubled-rudin-rationals: baire = false

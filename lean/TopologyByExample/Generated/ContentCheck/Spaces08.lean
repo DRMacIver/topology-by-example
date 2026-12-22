@@ -13,6 +13,7 @@ public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.Cardinals.CountableExtent
 public import TopologyByExample.Cardinals.CountableSpread
 public import TopologyByExample.Cardinals.Inequalities
+public import TopologyByExample.Cardinals.Sizes
 public import TopologyByExample.Cardinals.StandardCubeValues
 public import TopologyByExample.Cardinals.StandardDominatingReal
 public import TopologyByExample.Cardinals.StandardExamples
@@ -81,6 +82,7 @@ public import TopologyByExample.Spaces.DispersionCardinality
 public import TopologyByExample.Spaces.DispersionDouble
 public import TopologyByExample.Spaces.DomainFullT4
 public import TopologyByExample.Spaces.DomainTheorySpaces
+public import TopologyByExample.Spaces.DoubleEndpointUS
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen
@@ -108,6 +110,7 @@ public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NyikosPart03
+public import TopologyByExample.Spaces.OmegaOnePlusOneDoubledEndpoint
 public import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
@@ -134,6 +137,7 @@ public import TopologyByExample.Spaces.RigidTreeExtensions
 public import TopologyByExample.Spaces.RigidTreeLayer
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
+public import TopologyByExample.Spaces.SharedPeak
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SmallFedorchuk
@@ -2019,6 +2023,20 @@ example : Nonempty TopologyByExample.OmegaOneTailOmegaOne :=
 -- Condition nontrivial of omega-one-tail-omega-one
 example : Nontrivial TopologyByExample.OmegaOneTailOmegaOne :=
     TopologyByExample.OmegaOneTailOmegaOne.nontrivial
+-- omega1-plus-1-doubled-endpoint
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint := inferInstance
+-- omega1-plus-1-doubled-endpoint: coherent = false
+example : ¬(TopologyByExample.CoherentSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_coherentSpace
+-- omega1-plus-1-doubled-endpoint: countable-tightness = false
+example : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint) :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_countablyTightSpace
+-- omega1-plus-1-doubled-endpoint: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.locallyCompactSpace
+-- omega1-plus-1-doubled-endpoint: unique-sequential-limits = true
+example : TopologyByExample.UniqueSequentialLimitsSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
+    TopologyByExample.OmegaOnePlusOneDoubledEndpoint.uniqueSequentialLimitsSpace
 -- opc-punctured-open-interval
 noncomputable example : TopologicalSpace (OnePoint (ℝ ⊕ ℝ)) := inferInstance
 -- opc-punctured-open-interval: arc-connected = true
@@ -2554,6 +2572,23 @@ assert_standard_axioms TopologyByExample.ScottArensSquare.eq_of_continuous
 -- Condition nonempty of scott-arens-square
 example : Nonempty TopologyByExample.ScottArensSquare :=
     ⟨⟨TopologyByExample.ArensPlane.mk 0 0, TopologyByExample.ScottArensSquare.isArensSet.left_mem⟩⟩
+-- shared-peak-two
+noncomputable example : TopologicalSpace TopologyByExample.SharedPeak.Two := inferInstance
+-- shared-peak-two: finite = true
+example : Finite TopologyByExample.SharedPeak.Two :=
+    inferInstance
+-- shared-peak-two: normal = false
+example : ¬(NormalSpace TopologyByExample.SharedPeak.Two) :=
+    TopologyByExample.SharedPeak.not_normal_two
+-- shared-peak-two: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.SharedPeak.Two :=
+    inferInstance
+-- shared-peak-two: at-least-four-points = true
+example : 4 ≤ Cardinal.mk TopologyByExample.SharedPeak.Two :=
+    by rw [TopologyByExample.Cardinals.Sizes.sharedPeakTwo]; norm_num
+-- Condition nonempty of shared-peak-two
+example : Nonempty TopologyByExample.SharedPeak.Two :=
+    TopologyByExample.SharedPeak.instNonemptyTwo
 -- sierpinski-circle
 noncomputable example : TopologicalSpace TopologyByExample.SierpinskiCircle := inferInstance
 -- sierpinski-circle: arc-connected = true

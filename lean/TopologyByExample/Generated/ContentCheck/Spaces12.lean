@@ -68,6 +68,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 public import TopologyByExample.Spaces.CompactHausdorffBatch7GruenhageNyikos
 public import TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
 public import TopologyByExample.Spaces.CompactHausdorffBatch9Ivanov
+public import TopologyByExample.Spaces.CompactSheets
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.CorkscrewDispersionTreeTwoLimitRudin
 public import TopologyByExample.Spaces.CountableComplementExtension
@@ -121,6 +122,7 @@ public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SpikeSpace
 public import TopologyByExample.Spaces.SplitIntervalPseudoArc
 public import TopologyByExample.Spaces.SplitOriginHewittBernsteinTPD
 public import TopologyByExample.Spaces.StationaryGraphQuotients
@@ -615,6 +617,23 @@ example : Nonempty TopologyByExample.BridgeProfiles.Plank :=
 -- Condition nontrivial of bridge-tree-plank
 example : Nontrivial TopologyByExample.BridgeProfiles.Plank :=
     inferInstance
+-- cantor-spike
+noncomputable example : TopologicalSpace TopologyByExample.CantorSpike := inferInstance
+-- cantor-spike: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CantorSpike) :=
+    TopologyByExample.CantorSpike.not_countablyMetacompactSpace
+-- cantor-spike: regular = false
+example : ¬(RegularSpace TopologyByExample.CantorSpike) :=
+    TopologyByExample.CantorSpike.not_regularSpace
+-- cantor-spike: second-countable = true
+example : SecondCountableTopology TopologyByExample.CantorSpike :=
+    inferInstance
+-- cantor-spike: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.CantorSpike :=
+    inferInstance
+-- cantor-spike: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.CantorSpike :=
+    inferInstance
 -- cantor-two-origins
 noncomputable example : TopologicalSpace TopologyByExample.CantorTwoOriginsSpace := inferInstance
 -- cantor-two-origins: c-space = false
@@ -869,6 +888,32 @@ example : Nonempty TopologyByExample.CodedCylinderSpace.Point :=
 -- Condition nontrivial of coded-cylinder-space
 example : Nontrivial TopologyByExample.CodedCylinderSpace.Point :=
     inferInstance
+-- compact-sheets-nat
+noncomputable example : TopologicalSpace TopologyByExample.CompactSheets.SpaceNat := inferInstance
+-- compact-sheets-nat: kc-space = false
+example : ¬(TopologyByExample.KCSpace TopologyByExample.CompactSheets.SpaceNat) :=
+    TopologyByExample.CompactSheets.not_kc_nat
+-- compact-sheets-nat: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.CompactSheets.SpaceNat :=
+    inferInstance
+-- compact-sheets-nat: locally-relatively-compact = false
+example : ¬(TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.CompactSheets.SpaceNat) :=
+    TopologyByExample.CompactSheets.not_locallyRelativelyCompact_nat
+-- compact-sheets-nat: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CompactSheets.SpaceNat :=
+    inferInstance
+-- compact-sheets-nat: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.CompactSheets.SpaceNat :=
+    inferInstance
+-- compact-sheets-nat: totally-disconnected = true
+example : TotallyDisconnectedSpace TopologyByExample.CompactSheets.SpaceNat :=
+    inferInstance
+-- compact-sheets-nat: weight-at-most-c = true
+example : TopologyByExample.WeightAtMostContinuum TopologyByExample.CompactSheets.SpaceNat :=
+    inferInstance
+-- Condition nonempty of compact-sheets-nat
+example : Nonempty TopologyByExample.CompactSheets.SpaceNat :=
+    TopologyByExample.CompactSheets.instNonemptyNat
 -- compact-uniform-ultrafilter-omega1
 noncomputable example : TopologicalSpace TopologyByExample.CompactUniformUltrafilterOmegaOne := inferInstance
 -- compact-uniform-ultrafilter-omega1: baire = false

@@ -80,6 +80,14 @@ theorem inter_nonempty [BiconnectedSpace X] (h : ¬T0Space X) {U V : Set X} (hU 
     exact not_four_of_three_cover hcov hxy hxd (Ne.symm ha.1) hyd (Ne.symm ha.2.1)
       (Ne.symm ha.2.2)
 
+/-- A biconnected space that is not `T₀` is hyperconnected (`PreirreducibleSpace`). -/
+theorem preirreducibleSpace [BiconnectedSpace X] (h : ¬T0Space X) :
+    PreirreducibleSpace X where
+  isPreirreducible_univ U V hU hV hUn hVn := by
+    obtain ⟨z, hzU, hzV⟩ := inter_nonempty h hU hV (hUn.mono inter_subset_right)
+      (hVn.mono inter_subset_right)
+    exact ⟨z, trivial, hzU, hzV⟩
+
 /-- A biconnected space that is not `T₀` is extremally disconnected. -/
 theorem extremallyDisconnected [BiconnectedSpace X] (h : ¬T0Space X) :
     ExtremallyDisconnected X := by

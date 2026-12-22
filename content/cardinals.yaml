@@ -5,6 +5,7 @@
 - [one-point-open-extension, size, '=', '2', TopologyByExample.Cardinals.Sizes.onePointOpenExtension]
 - [opc-sierpinski-space, size, '=', '3', TopologyByExample.Cardinals.Sizes.onePointSierpinski]
 - [pseudocircle, size, '=', '4', TopologyByExample.Cardinals.Sizes.pseudocircle]
+- [shared-peak-two, size, '=', '5', TopologyByExample.Cardinals.Sizes.sharedPeakTwo]
 - [sierpinski-cube, size, '=', '8', TopologyByExample.Cardinals.Sizes.sierpinskiCube]
 - [sierpinski-square, size, '=', '4', TopologyByExample.Cardinals.Sizes.sierpinskiSquare]
 - [three-point-discrete, size, '=', '3', TopologyByExample.SmallCardinalities.fin_three]

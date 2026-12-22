@@ -12,6 +12,7 @@ public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Spaces.FinitePresentation22851dff
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.Pseudocircle
+public import TopologyByExample.Spaces.SharedPeak
 public import TopologyByExample.Theorems.SmallCardinalities
 
 /-!
@@ -66,6 +67,26 @@ theorem onePointSierpinski : #(OnePoint Prop) = 3 :=
 /-- The pseudocircle has four points. -/
 theorem pseudocircle : #Pseudocircle = 4 := by
   rw [mk_fintype, show Fintype.card Pseudocircle = 4 by decide]
+  norm_num
+
+/-- The five-point shared-peak crown has five points. -/
+theorem sharedPeakTwo : #SharedPeak.Two = 5 := by
+  let e : SharedPeak.Two ≃ Fin 5 :=
+    { toFun
+        | .base false => 0
+        | .base true => 1
+        | .leaf false => 2
+        | .leaf true => 3
+        | .peak => 4
+      invFun
+        | ⟨0, _⟩ => .base false
+        | ⟨1, _⟩ => .base true
+        | ⟨2, _⟩ => .leaf false
+        | ⟨3, _⟩ => .leaf true
+        | ⟨4, _⟩ => .peak
+      left_inv := by intro x; rcases x with b | b | _ <;> first | (cases b <;> rfl) | rfl
+      right_inv := by intro i; fin_cases i <;> rfl }
+  rw [mk_congr e, mk_fin]
   norm_num
 
 /-- The Sierpiński cube has eight points. -/

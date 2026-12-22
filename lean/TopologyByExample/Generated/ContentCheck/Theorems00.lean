@@ -71,12 +71,15 @@ public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AntiSequential
+public import TopologyByExample.Theorems.ArcConnectedDispersionSeparable
 public import TopologyByExample.Theorems.ArcConnectedObstructions
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcLikeApproximation
 public import TopologyByExample.Theorems.ArcLikeCharacterization
 public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.BelowMeasurable
+public import TopologyByExample.Theorems.BiconnectedLimitPointCompactCountablyCompact
+public import TopologyByExample.Theorems.BiconnectedNonT0
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BinaryHomology
@@ -169,6 +172,7 @@ public import TopologyByExample.Theorems.CountableOpenOrbits
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
 public import TopologyByExample.Theorems.CountableScottSobriety
 public import TopologyByExample.Theorems.CountableSpread
+public import TopologyByExample.Theorems.CountablyCompactGDelta
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoverGames
@@ -206,6 +210,7 @@ public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtensionTransfers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
+public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
 public import TopologyByExample.Theorems.FiniteOrbitsRank
@@ -213,6 +218,7 @@ public import TopologyByExample.Theorems.FirstCountableGroup
 public import TopologyByExample.Theorems.FirstLocalOrder
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.FullyT4Pseudocompact
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GenericPoints
@@ -290,6 +296,7 @@ public import TopologyByExample.Theorems.OrderTopologyIllustrations
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesCompactness
 public import TopologyByExample.Theorems.PSpacesPermanence
+public import TopologyByExample.Theorems.ParacompactSigmaLocallyFinite
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParovicenkoCH
 public import TopologyByExample.Theorems.PartitionTopology
@@ -390,6 +397,7 @@ public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TripleCuts
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
+public import TopologyByExample.Theorems.UltraconnectedFixedPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UltranormalAndRealcompact
 public import TopologyByExample.Theorems.UniformCone
@@ -401,6 +409,7 @@ public import TopologyByExample.Theorems.UniformConeTransfers
 public import TopologyByExample.Theorems.UniformSmallPaths
 public import TopologyByExample.Theorems.UniqueArcs
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+public import TopologyByExample.Theorems.UniqueSequentialPaths
 public import TopologyByExample.Theorems.UniqueTranslations
 public import TopologyByExample.Theorems.WGroupEmbeddings
 public import TopologyByExample.Theorems.WeakOnePoint
@@ -680,6 +689,10 @@ assert_standard_axioms TopologyByExample.ArcLike.exists_approximate_interval_fac
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.CountableSetsClosed X] :
     TopologyByExample.AbelianHomeomorphismGroup X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T806 _ _ hn inferInstance inferInstance)
+-- arc-connected-has-countable-dispersion-set-implies-separable: Arc-connected spaces with a countable dispersion set are separable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.HasCountableDispersionSet X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.separableSpace_of_arcConnectedSpace_of_hasCountableDispersionSet
 -- arc-connected-implies-path-connected: Arc connected spaces are path connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
     TopologyByExample.PathPreconnectedSpace X :=
@@ -784,6 +797,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
     TopologyByExample.HereditarilyCollectionwiseNormalSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T763 _ _ inferInstance hn h2)
+-- biconnected-limit-point-compact-implies-countably-compact: Biconnected limit point compact spaces are countably compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
+    CountablyCompactSpace X :=
+    TopologyByExample.countablyCompactSpace_of_biconnectedSpace_of_limitPointCompact h2
 -- biconnected-locally-connected-implies-strongly-connected: Locally connected biconnected spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [LocallyConnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
@@ -816,6 +833,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(TopologyByExample.HasDispersionPoint X)) [TopologyByExample.ScatteredSpace X] :
     Finite X :=
     TopologyByExample.finite_of_biconnectedSpace_of_not_hasDispersionPoint_of_scatteredSpace h2
+-- biconnected-not-t0-implies-hyperconnected: Biconnected spaces that are not T₀ are hyperconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
+    PreirreducibleSpace X :=
+    TopologyByExample.BiconnectedNonT0.preirreducibleSpace h2
 -- biconnected-path-connected-implies-strongly-connected: Path-connected biconnected spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.PathPreconnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
@@ -1835,6 +1856,10 @@ example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByExample.PartitionTopologySpace X] :
     TopologyByExample.CoverGames.Wins .compact .fin .sequence X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T652 _ _ inferInstance hn inferInstance)
+-- countably-compact-perfectly-normal-implies-countable-chain-condition: Countably compact perfectly normal spaces satisfy the countable chain condition
+example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [PerfectlyNormalSpace X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    fun _ hS hd ↦ TopologyByExample.countable_of_pairwiseDisjoint_isOpen_of_perfectlyNormalSpace hS hd
 -- countably-compact-regular-implies-baire: Countably compact regular spaces are Baire spaces
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [RegularSpace X] :
     BaireSpace X :=
@@ -1850,6 +1875,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.aleph0)
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] :
     TopologyByExample.CountablyMetacompactSpace X :=
     inferInstance
+-- countably-paracompact-sigma-locally-finite-base-implies-paracompact: Countably paracompact spaces with a σ-locally finite base are paracompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    ParacompactSpace X :=
+    TopologyByExample.ParacompactSigmaLocallyFinite.paracompactSpace_of_sigmaLocallyFiniteBase
 -- crowded-punctiform-countable-homeo-implies-nowhere-locally-compact: Local compactness in crowded second-countable Hausdorff punctiform spaces with a countable homeomorphism group
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PunctiformSpace X] [T2Space X] [SecondCountableTopology X] [TopologyByExample.CountableHomeomorphismGroup X] (h5 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     TopologyByExample.NowhereLocallyCompactSpace X :=
@@ -2112,6 +2141,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.EmbedsInWGroup X] [TopologicalSpace.SeparableSpace X] :
     TopologicalSpace.PseudoMetrizableSpace X :=
     TopologyByExample.SatD.embedsInWGroup_separable_pseudoMetrizable
+-- extremally-disconnected-sequential-implies-locally-connected: Extremally disconnected sequential spaces are locally connected
+example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [SequentialSpace X] :
+    LocallyConnectedSpace X :=
+    TopologyByExample.locallyConnectedSpace_of_extremallyDisconnected_sequential
 -- fan-obstructs-alpha-4: Convergent sequences whose diagonals avoid the limit obstruct $\alpha_{4}$
 noncomputable example := @TopologyByExample.Alpha.not_four_of_fan
 assert_standard_axioms TopologyByExample.Alpha.not_four_of_fan
@@ -2229,6 +2262,10 @@ example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] [TopologyByExample.Develop.Symmetrizable X] [T2Space X] :
     TopologyByExample.Develop.Semi X :=
     TopologyByExample.SatD.frechet_t2_symmetrizable_semi
+-- fully-t4-pseudocompact-implies-compact: Fully T₄ pseudocompact spaces are compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [TopologyByExample.PseudocompactSpace X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_fullyT4Space_of_pseudocompactSpace
 -- fully-t4-t1-implies-fully-normal: Fully T₄ T₁ spaces are fully normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [T1Space X] :
     TopologyByExample.FullyT4Space X ∧ T1Space X :=
@@ -3434,6 +3471,10 @@ assert_standard_axioms TopologyByExample.PartitionTopology.blockHomeomorph
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PartitionTopologySpace X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
     TopologyByExample.WeaklyLindelofSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T803 _ _ inferInstance h2 hn)
+-- path-connected-unique-sequential-limits-implies-arc-connected: Path-connected spaces with unique sequential limits are arc connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.arcConnectedSpace_of_uniqueSequentialLimitsSpace
 -- path-dispersion-not-locally-path-connected-implies-ultraconnected: Path-connected spaces with dispersion points and no local path connectedness are ultraconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(LocallyPathConnectedSpace X)) :
     TopologyByExample.UltraconnectedSpace X :=
@@ -4678,6 +4719,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasClosedPoint X] :
     TopologyByExample.AdmitsHSpaceStructure X :=
     TopologyByExample.ultraconnected_hasClosedPoint_admitsHSpace
+-- ultraconnected-countably-compact-implies-sequentially-compact: Countably compact ultraconnected spaces are sequentially compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [CountablyCompactSpace X] :
+    SeqCompactSpace X :=
+    TopologyByExample.UltraconnectedSpace.seqCompact_of_countablyCompact
 -- ultraconnected-metacompact-implies-compact: Ultraconnected metacompact spaces are compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.MetacompactSpace X] :
     CompactSpace X :=

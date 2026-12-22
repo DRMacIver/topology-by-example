@@ -85,6 +85,7 @@ public import TopologyByExample.Theorems.ArcLikeApproximation
 public import TopologyByExample.Theorems.ArcLikeCharacterization
 public import TopologyByExample.Theorems.ArcObstructions
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
+public import TopologyByExample.Theorems.BiconnectedLimitPointCompactPseudocompact
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BinaryHomology
 public import TopologyByExample.Theorems.BoundedMetrics
@@ -116,6 +117,7 @@ public import TopologyByExample.Theorems.ClosedExtensionSelectionGames
 public import TopologyByExample.Theorems.ClosedRetracts
 public import TopologyByExample.Theorems.ClosuresMeet
 public import TopologyByExample.Theorems.CofiniteConnected
+public import TopologyByExample.Theorems.CoherentTotallyDisconnected
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CompactBiconnectedAndIndiscreteTransfers
@@ -133,9 +135,11 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.CompactInterior
+public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactOpenBasisChoquet
 public import TopologyByExample.Theorems.CompactOrbitCounts
 public import TopologyByExample.Theorems.CompactParacompactTransfers
+public import TopologyByExample.Theorems.CompactRefinements
 public import TopologyByExample.Theorems.CompactScatteredAndT1Biconnected
 public import TopologyByExample.Theorems.CompactStrongTransitivity
 public import TopologyByExample.Theorems.CompactTests
@@ -166,6 +170,7 @@ public import TopologyByExample.Theorems.CountableShrinkingRefinement
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
 public import TopologyByExample.Theorems.CountableT1Metacompact
+public import TopologyByExample.Theorems.CountableUniqueSequentialCoherent
 public import TopologyByExample.Theorems.CountablyInfinite
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoverGames
@@ -205,6 +210,7 @@ public import TopologyByExample.Theorems.ExtensionBiconnected
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtensionHSpace
 public import TopologyByExample.Theorems.ExtensionTransfers
+public import TopologyByExample.Theorems.ExtremallyDisconnectedLocallyConnected
 public import TopologyByExample.Theorems.FactorTransfers
 public import TopologyByExample.Theorems.FiniteArcCovers
 public import TopologyByExample.Theorems.FiniteDimensionalSobriety
@@ -356,6 +362,7 @@ public import TopologyByExample.Theorems.TriageBatch5Theorems
 public import TopologyByExample.Theorems.TriageBatch6Theorems
 public import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TripleCuts
+public import TopologyByExample.Theorems.UltraconnectedFixedPoints
 public import TopologyByExample.Theorems.UltranormalAndRealcompact
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCovering
@@ -691,6 +698,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.CompactTests.KOmega true X) :
     WeaklyLocallyCompactSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T297 _ _ inferInstance h2 hn)
+-- biconnected-limit-point-compact-implies-pseudocompact: Biconnected limit point compact spaces are pseudocompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
+    TopologyByExample.PseudocompactSpace X :=
+    TopologyByExample.pseudocompactSpace_of_biconnectedSpace_of_limitPointCompact h2
 -- biconnected-locally-euclidean-half-space-implies-path-connected: A space that is biconnected and locally a Euclidean half-space is path connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : TopologyByExample.LocalModels.Variable true X) :
     TopologyByExample.PathPreconnectedSpace X :=
@@ -1060,6 +1071,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- coherent-retract: Retracts of coherent spaces are coherent
 noncomputable example := @TopologyByExample.coherentSpace_of_retract
 assert_standard_axioms TopologyByExample.coherentSpace_of_retract
+-- coherent-totally-disconnected-implies-unique-sequential-limits: Coherent totally disconnected spaces have unique sequential limits
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CoherentSpace X] [TotallyDisconnectedSpace X] :
+    TopologyByExample.UniqueSequentialLimitsSpace X :=
+    TopologyByExample.CoherentTotallyDisconnected.uniqueSequentialLimitsSpace
 -- collectionwise-normal-developable-implies-sigma-locally-finite-base: Developable collectionwise normal spaces have a σ-locally finite base
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CollectionwiseNormalSpace X] [TopologyByExample.Develop.Developable X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=
@@ -1630,6 +1645,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] (h3 : ¬ IsM
 example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.PSpace X] [TopologyByExample.CountablyTightSpace X] :
     DiscreteTopology X :=
     TopologyByExample.PSpace.discrete_of_countablyTight
+-- countable-unique-sequential-limits-implies-coherent: Countable spaces with unique sequential limits are coherent
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.UniqueSequentialLimitsSpace X] :
+    TopologyByExample.CoherentSpace X :=
+    TopologyByExample.coherentSpace_of_countable_of_uniqueSequentialLimitsSpace
 -- countable-uniquely-homogeneous-implies-countable-homeo: Countable uniquely homogeneous spaces have countable homeomorphism groups
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.UniquelyHomogeneousSpace X] :
     TopologyByExample.CountableHomeomorphismGroup X :=
@@ -1939,6 +1958,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.EulerCharacteristic
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] :
     TopologyByExample.BasicallyDisconnectedSpace X :=
     TopologyByExample.extremallyDisconnected_basicallyDisconnected
+-- extremally-disconnected-sequentially-compact-implies-locally-connected: Sequentially compact extremally disconnected spaces are locally connected
+example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [SeqCompactSpace X] :
+    LocallyConnectedSpace X :=
+    TopologyByExample.locallyConnectedSpace_of_extremallyDisconnected_seqCompact
 -- f-space-completely-regular-t2-implies-not-has-nontrivial-convergent-sequence: Completely regular Hausdorff F-spaces have no nontrivial convergent sequence
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FSpace X] [CompletelyRegularSpace X] [T2Space X] :
     ¬(TopologyByExample.HasNontrivialConvergentSequence X) :=
@@ -2067,6 +2090,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [R0
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.UltranormalSpace X :=
     Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T152 _ _ inferInstance inferInstance hn)
+-- fully-t4-weakly-locally-compact-implies-locally-relatively-compact: Fully T₄ weakly locally compact spaces are locally relatively compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [WeaklyLocallyCompactSpace X] :
+    TopologyByExample.LocallyRelativelyCompactSpace X :=
+    TopologyByExample.locallyRelativelyCompactSpace_of_fullyT4Space_of_weaklyLocallyCompactSpace
 -- functionally-hausdorff-f-space-implies-sequentially-discrete: A space that is functionally Hausdorff and an F-space is sequentially discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] [TopologyByExample.FSpace X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
@@ -2651,6 +2678,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetriz
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyPseudoMetrizableSpace X] [T0Space X] :
     TopologyByExample.LocallyMetrizableSpace X :=
     TopologyByExample.LocallyPseudoMetrizableSpace.locallyMetrizable
+-- locally-relatively-compact-anticompact-implies-sigma-locally-finite-base: Locally relatively compact anticompact spaces have a σ-locally finite base
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyRelativelyCompactSpace X] [TopologyByExample.AnticompactSpace X] :
+    TopologyByExample.SigmaLocallyFiniteBase X :=
+    TopologyByExample.sigmaLocallyFiniteBase_of_locallyRelativelyCompactSpace_of_anticompactSpace
 -- locally-simply-connected-implies-lc-one: Locally simply connected spaces are $LC^1$
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.LocalSimple (X)) :
     TopologyByExample.LocalHomotopy.LCOne (X) :=
@@ -4480,6 +4511,10 @@ assert_standard_axioms TopologyByExample.towerNumber_le_continuum
 -- truncated-bounded-metric: Truncation gives an equivalent bounded metric
 noncomputable example := @TopologyByExample.BoundedMetrics.cappedMetric_spec
 assert_standard_axioms TopologyByExample.BoundedMetrics.cappedMetric_spec
+-- ultraconnected-has-countable-dispersion-set-implies-sigma-compact: Ultraconnected spaces with a countable dispersion set are σ-compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasCountableDispersionSet X] :
+    SigmaCompactSpace X :=
+    TopologyByExample.UltraconnectedSpace.sigmaCompact_of_countableDispersion
 -- ultraconnected-implies-dim-at-most-one: Ultraconnected spaces have dimension at most one
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
     TopologyByExample.DimAtMostOneSpace X :=
