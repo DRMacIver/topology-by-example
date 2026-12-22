@@ -719,13 +719,16 @@ class OperatorEngine:
 
     def _compile_all(self, only: set[str] | None) -> None:
         c = self.content
-        op_cache_key = (id(c), len(c.theorems), len(c.properties), len(c.operators))
-        theory_dict = self.theory.__dict__
-        cached_bucket = theory_dict.get("_compiled_ops_cache")
-        if cached_bucket is None or cached_bucket[0] != op_cache_key or cached_bucket[1] is not c:
-            cached_bucket = (op_cache_key, c, {})
-            theory_dict["_compiled_ops_cache"] = cached_bucket
-        op_cache: dict[str, CompiledOperator | None] = cached_bucket[2]
+        if isinstance(c, Content):
+            op_cache_key = (id(c), len(c.theorems), len(c.properties), len(c.operators))
+            theory_dict = self.theory.__dict__
+            cached_bucket = theory_dict.get("_compiled_ops_cache")
+            if cached_bucket is None or cached_bucket[0] != op_cache_key or cached_bucket[1] is not c:
+                cached_bucket = (op_cache_key, c, {})
+                theory_dict["_compiled_ops_cache"] = cached_bucket
+            op_cache: dict[str, CompiledOperator | None] | None = cached_bucket[2]
+        else:
+            op_cache = None
 
         by_op: dict[str, list[Theorem]] | None = None
         n = self.theory.nvars
@@ -781,7 +784,7 @@ class OperatorEngine:
         for op_id, op in sorted(self.content.operators.items()):
             if only is not None and op_id not in only:
                 continue
-            if op_id in op_cache:
+            if op_cache is not None and op_id in op_cache:
                 cached_op = op_cache[op_id]
                 if cached_op is not None:
                     self.operators[op_id] = cached_op
@@ -795,11 +798,13 @@ class OperatorEngine:
                         by_op[t.operator].append(t)
             theorems = by_op.get(op_id, [])
             if not theorems:
-                op_cache[op_id] = None
+                if op_cache is not None:
+                    op_cache[op_id] = None
                 continue
             arity = op.arity
             if arity not in (1, 2):
-                op_cache[op_id] = None
+                if op_cache is not None:
+                    op_cache[op_id] = None
                 continue
             arg1_off = 0
             arg2_off = n if arity == 2 else None
@@ -909,8 +914,9 @@ class OperatorEngine:
                     theorem_count=used,
                 )
                 self.operators[op_id] = compiled_op
-                op_cache[op_id] = compiled_op
-            else:
+                if op_cache is not None:
+                    op_cache[op_id] = compiled_op
+            elif op_cache is not None:
                 op_cache[op_id] = None
 
     def _theory_solver(self, arity: int) -> Any:
