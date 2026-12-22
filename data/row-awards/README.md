@@ -15,7 +15,8 @@ logarithmic bits of the combinatorial bounds gap on `main` (see
 - **Stacks with open-problem bounties:** If a pull request both settles catalogued
   open problems (`data/open-problems/solutions/<ID>.yaml`) and narrows the global
   combinatorial bounds via `content/` and `lean/`, both awards stack cleanly.
-- **New properties.** The public bounds cover the whole catalogue. Awards use
+- **New properties.** The public bounds cover the whole catalogue except the properties
+  marked `counted: false` (`content/README.md`). Awards use
   the reviewed properties in [properties.yaml](../bounds-history/properties.yaml).
   A new property can help rule out or distinguish combinations of earlier
   properties immediately. Its own split earns nothing on admission. All later

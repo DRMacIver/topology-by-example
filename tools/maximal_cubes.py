@@ -73,7 +73,7 @@ def check(content, certificate):
                 raise ValueError(f"excluded signs inside a full cube: {entry['forbidden']}")
             if len(outside) == 1:
                 done |= outside
-        left.extend((q, p) for p in sorted(content.properties.keys() - q - done))
+        left.extend((q, p) for p in sorted(content.counted_properties.keys() - q - done))
     return left
 
 
@@ -96,7 +96,7 @@ def _search(content, todo, axioms, rng, tries):
     """Find excluded sign patterns by random assignments, giving up on a property after `tries`."""
     known = theorems(content, axioms)
     keys = sorted(known)
-    props = sorted(content.properties)
+    props = sorted(content.counted_properties)
     index = {p: i for i, p in enumerate(props, 1)}
     lits = [[index[p] if v else -index[p] for p, v in sorted(known[key])] for key in keys]
     found, left = [], set()
@@ -123,7 +123,7 @@ def _search(content, todo, axioms, rng, tries):
 def generate(content, *, seed=3, tries=2000):
     """Search without set-theoretic axioms first, then use CH for the additions left."""
     rng = Random(seed)
-    todo = {(q, p) for q in cubes() for p in content.properties if p not in q}
+    todo = {(q, p) for q in cubes() for p in content.counted_properties if p not in q}
     certificate, left = _search(content, todo, frozenset(), rng, tries)
     more, left = _search(content, left, CH, rng, tries)
     if left:
@@ -145,7 +145,7 @@ def main():
     used = {t for e in certificate for t in e["theorems"]}
     print(f"{len(certificate)} sign patterns, {len(used)} theorems "
           f"({len(used - theorems(content).keys())} using CH), "
-          f"{len(left)} additions left among {len(content.properties)} properties")
+          f"{len(left)} additions left among {len(content.counted_properties)} properties")
     if left:
         raise SystemExit(1)
 

@@ -262,7 +262,7 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.cmd == "global":
             main_props = sorted(pid for pid, p in c.properties.items() if p.main)
-            all_props = sorted(c.properties.keys())
+            all_props = sorted(c.counted_properties)
             srows = precompute_space_rows(c)
             g68 = assess_global_bounds(
                 c, main_props, scope="main-68", theory=theory, engine=engine, space_rows=srows,

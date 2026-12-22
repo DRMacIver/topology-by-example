@@ -789,9 +789,23 @@ def test_secondary_property_schema(copy):
     # not a column of the grid, so the grid rule does not ask for it to be settled anywhere
     cells = grid(c)
     assert {x.property for x in cells} == {"alpha", "beta", "gamma"} and grid_problems(cells) == []
+    toy = ("---\nname: Toy slice\nproperties: [alpha, beta, gamma, delta]\n"
+           "base_spaces: [top, s011, s110, s001]\ntop_space: top\n---\nToy slice.\n")
+    # an uncounted property is recorded but left out of the vocabulary of the bounds
+    path = copy / "properties" / "delta.md"
+    text = path.read_text()
+    write(path, text.replace("role: secondary\n", "role: secondary\ncounted: false\n"))
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert "delta" in c.properties and list(c.counted_properties) == ["alpha", "beta", "gamma"]
+    write(copy / "slices" / "toy.md", toy)
+    assert any("'delta' is not a counted property" in p for p in validate_content(load_content(copy)))
+    (copy / "slices" / "toy.md").unlink()
+    write(path, text.replace("role: secondary\n", "counted: false\n"))
+    assert any("only a secondary property" in p for p in validate_content(load_content(copy)))
+    write(path, text)
     # a slice may list only main properties
-    write(copy / "slices" / "toy.md", "---\nname: Toy slice\nproperties: [alpha, beta, gamma, delta]\n"
-          "base_spaces: [top, s011, s110, s001]\ntop_space: top\n---\nToy slice.\n")
+    write(copy / "slices" / "toy.md", toy)
     assert any("'delta' is a secondary property" in p for p in validate_content(load_content(copy)))
 
 

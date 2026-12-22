@@ -32,7 +32,7 @@ This module implements the combinatorial bounds-and-scoring infrastructure for
      to 1.0 when the reverse edge closes the SCC).
 
 2. **Reviewed property admissions (`score_award_interval`)**:
-   The public bounds cover every property. Awards track the reviewed set in
+   The public bounds cover every counted property. Awards track the reviewed set in
    data/bounds-history/properties.yaml. An admission measures the same theory
    on both sets. Progress on the old set earns credit, and the new measurement
    starts the next comparison. Dates never affect the score.
@@ -493,6 +493,8 @@ def scoring_properties(
         raise ValueError("cannot readmit an initial scoring property")
     if missing := approved.difference(c.properties):
         raise ValueError(f"missing scoring properties: {sorted(missing)}")
+    if uncounted := approved.difference(c.counted_properties):
+        raise ValueError(f"scoring properties marked 'counted: false': {sorted(uncounted)}")
     variables = {pid: i for i, pid in enumerate(initial, 1)}
     for pid, entry in zip(additions, entries):
         review = entry.get("review")
@@ -616,7 +618,8 @@ def capture_bounds_snapshot(
     Adaptive branching may change as new values become available.
     """
     _parse_iso_date(date, field_name="snapshot.date")
-    all_ids = tuple(sorted(c.properties))
+    # Uncounted properties stay in the theory and are projected away from every count.
+    all_ids = tuple(sorted(c.counted_properties))
     old = tuple(sorted(tracked)) if tracked is not None else all_ids
     active = tuple(sorted((*old, *admit)))
     pending = tuple(sorted(set(all_ids).difference(active)))
@@ -653,7 +656,7 @@ def capture_bounds_snapshot(
             u_cons_red = rep.u_cons
             if blocks:
                 u_cons_red, _ = th.count_all_conditional_union(
-                    None if props == all_ids else props, extra_clauses=blocks
+                    None if len(props) == th.nvars else props, extra_clauses=blocks
                 )
             named = max(rep.l_named_complete_zfc, rep.l_named_distinct_zfc)
             closure = rep.l_closure_zfc

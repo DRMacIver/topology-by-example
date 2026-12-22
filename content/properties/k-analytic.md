@@ -1,6 +1,7 @@
 ---
 name: K-analytic
 role: secondary
+counted: false
 lean: (TopologyByExample.CompactlyAnalytic X)
 lean_invariant: TopologyByExample.CompactlyAnalytic.invariant
 forms:

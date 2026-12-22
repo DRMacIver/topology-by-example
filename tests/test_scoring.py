@@ -175,6 +175,35 @@ def test_admission_and_spillover_end_to_end(tmp_path):
         capture("unrelated", [start], [{**review, "defined": False, "theorems": ["ab"]}])
 
 
+def test_uncounted_property_stays_in_the_theory(tmp_path):
+    """The bounds ignore an uncounted coordinate but keep the implications that pass through it."""
+    (tmp_path / "properties").mkdir()
+    (tmp_path / "theorems").mkdir()
+    for pid in "abc":
+        forms = dict(adjective=pid, predicate=pid, negation=pid, plural=pid, plural_negation=pid)
+        meta = dict(name=pid, lean=f"{pid.upper()} X", forms=forms)
+        if pid == "c":
+            meta |= dict(role="secondary", counted=False)
+        (tmp_path / "properties" / f"{pid}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
+    for a, b in ("ac", "cb"):
+        meta = dict(name=a+b, kind="implication", hypotheses=[a], conclusion=b, status="lean", lean="test")
+        (tmp_path / "theorems" / f"{a}{b}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
+    c = load_content(tmp_path)
+    assert not c.problems
+    roster = tmp_path / "roster.yaml"
+    roster.write_text(yaml.safe_dump(dict(initial=["a", "b"], admissions=[])))
+    tracked, admit = scoring.scoring_properties(c, [], roster)
+    snap = scoring.capture_bounds_snapshot(
+        c, snapshot_id="s", date="2026-12-22", commit="x", label="s", tracked=tracked, admit=admit,
+        include_studies=False,
+    )
+    # The implications a -> c -> b leave three of the four combinations of a and b.
+    assert (snap.all_props.n_props, snap.all_props.u_zfc, snap.pending) == (2, 3, ())
+    roster.write_text(yaml.safe_dump(dict(initial=["a", "b", "c"], admissions=[])))
+    with pytest.raises(ValueError, match="counted: false"):
+        scoring.scoring_properties(c, [], roster)
+
+
 def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path):
     """Parsing, waived baseline row awards, and leaderboard aggregation."""
     b_raw = {

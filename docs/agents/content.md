@@ -93,7 +93,8 @@ argument of a construction, and it heads the member's column on the family page)
   (`role: secondary`: e.g. R₀, hereditarily Lindelöf, countable chain condition, being the order topology
   of a complete linear order) carry these intermediate facts: they are not columns of the grid or
   of any slice, unknown values need no fact entry, theorems may mention them anywhere, and a
-  space's values of them are its *facts* (`content.facts`). A secondary property that a later
+  space's values of them are its *facts* (`content.facts`). One marked `counted: false` is used in
+  values, theorems and derivations but left out of the global bounds (`content/README.md`). A secondary property that a later
   slice needs is promoted to main. The slice check fails if the content's theorems, projected onto
   a slice's properties, imply anything the slice's implications do not.
 - **Partial profiles are allowed** (owner decision, 2 December 2026). Adding a space or

@@ -4324,6 +4324,7 @@ public import TopologyByExample.Spaces.TaggedSpace.Basic
 public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
 public import TopologyByExample.Spaces.TaggedSpace.Properties
 public import TopologyByExample.Spaces.UltrafilterCollapse
+public import TopologyByExample.Spaces.UltrafilterLevelsAnalytic
 public import TopologyByExample.Spaces.WideSetLayers
 public import TopologyByExample.Theorems.AlphaFiniteFactor
 public import TopologyByExample.Theorems.BaireChoquetProduct
@@ -4331,7 +4332,9 @@ public import TopologyByExample.Theorems.BoundedCoversProduct
 public import TopologyByExample.Theorems.ClosedRetractFactors
 public import TopologyByExample.Theorems.CompactProductGames
 public import TopologyByExample.Theorems.CompactSemiregularRothberger
+public import TopologyByExample.Theorems.CompactlyAnalyticCountable
 public import TopologyByExample.Theorems.CompactlyAnalyticGroupable
+public import TopologyByExample.Theorems.CompactlyAnalyticMeasure
 public import TopologyByExample.Theorems.CompactlyGeneratedLocallyCompactProduct
 public import TopologyByExample.Theorems.CopiesWithLimit
 public import TopologyByExample.Theorems.CountableErrors

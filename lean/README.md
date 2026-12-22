@@ -3286,12 +3286,15 @@ construction or its results.
 - `Spaces/SharedRay`: two arcs sharing a ray.
 - `Spaces/SpikedHurewiczSet`: Menger sets with countably many points added off a line.
 - `Spaces/UltrafilterCollapse`: two sequences with an ultrafilter point.
+- `Spaces/UltrafilterLevelsAnalytic`: the tower of free ultrafilters is not K-analytic.
 - `Spaces/WideSetLayers`: layers of points attached to wide subsets of a Cantor cube.
 - `Theorems/BaireChoquetProduct`: the product of a Baire space and a strongly Choquet space.
 - `Theorems/BoundedCoversProduct`: groupable ω-subcovers in products with Lindelöf P-spaces.
 - `Theorems/CompactProductGames`: compact cover games on products with a compact factor.
 - `Theorems/CompactSemiregularRothberger`: compact semiregular Rothberger spaces.
+- `Theorems/CompactlyAnalyticCountable`: k-analytic spaces in which countable sets are closed.
 - `Theorems/CompactlyAnalyticGroupable`: grouping ω-covers of compact-valued images of Baire space.
+- `Theorems/CompactlyAnalyticMeasure`: compact subsets of K-analytic spaces with large images.
 - `Theorems/CompactlyGeneratedLocallyCompactProduct`: products of locally compact and compactly generated spaces.
 - `Theorems/CopiesWithLimit`: copies of a compact space with a limit point.
 - `Theorems/CountableErrors`: games on spaces determined by a compact space up to countable sets.

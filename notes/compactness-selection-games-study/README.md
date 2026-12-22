@@ -94,6 +94,31 @@ games and the strong Choquet property hold for an Alexandroff duplicate exactly 
 * **Closed retracts.** The co-countable extension of $X$ does not have closed retracts if $X$ is a $T_1$ space with an
   isolated point and another point. Without the free copies, countable $T_1$ spaces with closed retracts should work.
 
+## Whether to prune or split
+
+The 10,014 realised combinations hold in ZFC, so no theorem can bring the 27 properties below that number of
+candidates, and the study cannot get under the cap of 10,000 as it stands. If every combination ranked by
+`obligations.py` (18 pairs and triples) were excluded by a theorem, 13,866 candidates would remain.
+
+Projections of the present candidates and realised combinations, on 22 December 2026:
+
+| Properties left out | Left | Candidates | Realised | Undecided |
+| --- | ---: | ---: | ---: | ---: |
+| none | 27 | 29,896 | 10,014 | 19,882 |
+| nowhere locally compact | 26 | 16,519 | 7,421 | 9,098 |
+| nowhere locally compact, semiregular | 25 | 8,278 | 3,819 | 4,459 |
+| nowhere locally compact, semiregular, closed retracts | 24 | 5,748 | 2,797 | 2,951 |
+| nowhere locally compact, groupable, k-Rothberger | 24 | 9,835 | 5,944 | 3,891 |
+| the four $k$-cover properties, coherent (point games) | 22 | 5,576 | 2,912 | 2,664 |
+| the six point-cover properties ($k$-games) | 21 | 8,134 | 3,544 | 4,590 |
+
+Leaving out nowhere locally compact and semiregular keeps every selection property and every compactness property,
+and the joint study of the two kinds of game. No single property can be left out to get below 10,000. The decision
+is the owner's.
+
+In each of these projections that keeps $k$-Menger, $k_1$ and σ-compact, whether a $k$-Menger $k_1$-space must be
+σ-compact is the first or second most valuable question.
+
 ## Order of work
 
 1. Work through the remaining obligations, looking for a literature answer first.

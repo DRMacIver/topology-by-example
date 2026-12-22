@@ -105,6 +105,7 @@ are not references.
 | `name` | display name |
 | `aliases` | list of other names |
 | `role` | `main` (the default) or `secondary`; see below |
+| `counted` | optional, `true` by default; `false` keeps a secondary property out of the global bounds; see below |
 | `cross_ids` | `steen-seebach`: book property id (in `data/sources/steen-seebach-2e/properties.yaml`; the key names the book); `pi-base`: `P000000`, or `"~P000000"` when the property is the *negation* of π-Base's (π-Base's value is then negated wherever it is compared, and the book--π-Base crosswalk must map the book id to that negated literal); `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
 | `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id (with `book_bundles`, that expression is the conjunction) |
 | `book_bundles` | optional: the properties the book builds into its notion, e.g. `[t2]` where the book defines the property for Hausdorff spaces only. The book's column is then this property *and* those: the grid compares the book's mark with the conjunction of our values (false if any is false, true if all are true, else unknown), so the book is not pinned as differing where it is right about its own notion; the Mathlib crosswalk's expression for the book id must be the conjunction of the Lean expressions (in any order), and the π-Base crosswalk's formula exactly this property's π-Base literal with the bundled properties'. Our own property stays unbundled (a terminology note in its body says what the book bundles) |
@@ -209,6 +210,19 @@ references), with these differences:
   record supplies notes;
 - theorems (implications and transfer theorems) may mention it anywhere, and derivations of main
   values may pass through it.
+
+A secondary property can also be **uncounted** (`counted: false`). Use this for a property that is worth having
+in statements and proofs while the vocabulary of the bounds stays fixed. It has values, theorems, transfer laws
+and a page like any other, and derivations pass through it, so it can still rule out or realise combinations of
+the counted properties. But:
+
+- the global bounds (`tools/scoring.py snapshot`, `tools/profile_dag.py global`, `tools/bounds_gain.py`) and the
+  full-cube results project it away, using `Content.counted_properties`;
+- it cannot be a main property, be listed by a slice, or be on the scoring list
+  (`data/bounds-history/properties.yaml`).
+
+To start counting it, delete the field. The public bounds then include it from the next snapshot, and it counts
+for awards after its admission (`data/row-awards/README.md`).
 
 A space's values of secondary properties are its **facts**. A fact is stored exactly like any
 other directly proved value (`spaces/<id>/<property>.md`, with `value`, `status`, `lean` and a

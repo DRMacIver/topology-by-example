@@ -1949,10 +1949,9 @@
   },
   "theorems": [
    "hemicompact-implies-sigma-compact",
-   "k-analytic-implies-lindelof",
    "lindelof-implies-para-lindelof",
    "para-lindelof-implies-meta-lindelof",
-   "sigma-compact-implies-k-analytic"
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
@@ -2037,11 +2036,10 @@
   "theorems": [
    "closed-discrete-continuum-implies-not-countable-extent",
    "hereditarily-paracompact-implies-paracompact",
-   "k-analytic-implies-lindelof",
    "lindelof-implies-countable-extent",
    "para-lindelof-compact-neighbourhoods-euler-implies-sigma-compact",
    "paracompact-implies-para-lindelof",
-   "sigma-compact-implies-k-analytic"
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
@@ -2212,42 +2210,10 @@
  {
   "forbidden": {
    "closed-discrete-continuum": true,
-   "k-analytic": true
-  },
-  "theorems": [
-   "closed-discrete-continuum-implies-not-countable-extent",
-   "k-analytic-implies-lindelof",
-   "lindelof-implies-countable-extent"
-  ]
- },
- {
-  "forbidden": {
-   "k-analytic": true,
-   "meta-lindelof": false
-  },
-  "theorems": [
-   "k-analytic-implies-lindelof",
-   "lindelof-implies-para-lindelof",
-   "para-lindelof-implies-meta-lindelof"
-  ]
- },
- {
-  "forbidden": {
-   "closed-discrete-continuum": true,
    "k-lindelof": true
   },
   "theorems": [
    "closed-discrete-continuum-implies-not-countable-extent",
-   "k-lindelof-implies-lindelof",
-   "lindelof-implies-countable-extent"
-  ]
- },
- {
-  "forbidden": {
-   "countable-extent": false,
-   "k-lindelof": true
-  },
-  "theorems": [
    "k-lindelof-implies-lindelof",
    "lindelof-implies-countable-extent"
   ]
@@ -2277,6 +2243,17 @@
  },
  {
   "forbidden": {
+   "countable-extent": false,
+   "k-menger": true
+  },
+  "theorems": [
+   "k-lindelof-implies-lindelof",
+   "k-menger-implies-k-lindelof",
+   "lindelof-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
    "k-menger": true,
    "meta-lindelof": false
   },
@@ -2295,23 +2272,35 @@
   "theorems": [
    "closed-discrete-continuum-implies-not-countable-extent",
    "hemicompact-implies-sigma-compact",
-   "k-analytic-implies-lindelof",
    "k-omega-1-space-implies-hemicompact",
    "lindelof-implies-countable-extent",
-   "sigma-compact-implies-k-analytic"
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
   "forbidden": {
    "k-omega-1-space": true,
-   "weakly-lindelof": false
+   "meta-lindelof": false
   },
   "theorems": [
    "hemicompact-implies-sigma-compact",
-   "k-analytic-implies-lindelof",
    "k-omega-1-space-implies-hemicompact",
-   "lindelof-implies-weakly-lindelof",
-   "sigma-compact-implies-k-analytic"
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof",
+   "sigma-compact-implies-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "k-omega-3-space": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "k-omega-1-space-implies-sigma-compact",
+   "k-omega-3-space-implies-k-omega-1-space",
+   "lindelof-implies-countable-extent",
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
@@ -2323,6 +2312,31 @@
    "k-omega-3-space-implies-k1-hausdorff",
    "k1-hausdorff-implies-kc-space",
    "kc-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "k-rothberger": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "k-lindelof-implies-lindelof",
+   "k-menger-implies-k-lindelof",
+   "k-rothberger-implies-k-menger",
+   "lindelof-implies-countable-extent"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-extent": false,
+   "k-rothberger": true
+  },
+  "theorems": [
+   "k-lindelof-implies-lindelof",
+   "k-menger-implies-k-lindelof",
+   "k-rothberger-implies-k-menger",
+   "lindelof-implies-countable-extent"
   ]
  },
  {
@@ -3003,10 +3017,9 @@
   "theorems": [
    "closed-discrete-continuum-implies-not-countable-extent",
    "hemicompact-implies-sigma-compact",
-   "k-analytic-implies-lindelof",
    "lindelof-implies-countable-extent",
    "markov-k-rothberger-implies-hemicompact",
-   "sigma-compact-implies-k-analytic"
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
@@ -3016,10 +3029,9 @@
   },
   "theorems": [
    "hemicompact-implies-sigma-compact",
-   "k-analytic-implies-lindelof",
    "lindelof-implies-countable-extent",
    "markov-k-rothberger-implies-hemicompact",
-   "sigma-compact-implies-k-analytic"
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
@@ -3029,11 +3041,10 @@
   },
   "theorems": [
    "hemicompact-implies-sigma-compact",
-   "k-analytic-implies-lindelof",
    "lindelof-implies-para-lindelof",
    "markov-k-rothberger-implies-hemicompact",
    "para-lindelof-implies-meta-lindelof",
-   "sigma-compact-implies-k-analytic"
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
@@ -3209,9 +3220,9 @@
  },
  {
   "forbidden": {
-   "finitely-many-orbits": true,
+   "compact-open-homeo-group": false,
    "h-space": true,
-   "has-isolated-point": false,
+   "homeomorphism-fixed-point-property": false,
    "nontrivial-point-stabilizers": false,
    "torsion-free-fundamental-group": false,
    "torsion-free-homology": true,
@@ -3219,7 +3230,8 @@
   },
   "theorems": [
    "abelian-fundamental-group-torsion-free-homology-implies-torsion-free-fundamental-group",
-   "disconnected-finite-orbits-point-stabilizers",
+   "disconnected-fixed-point-free-point-stabilizers",
+   "finite-homeomorphism-group-implies-compact-open-homeo-group",
    "open-path-components-connected-implies-path-connected",
    "path-connected-h-space-implies-abelian-fundamental-group",
    "weakly-locally-simply-connected-implies-open-path-components"
@@ -3557,9 +3569,10 @@
   },
   "theorems": [
    "closed-discrete-continuum-implies-not-countable-extent",
-   "k-analytic-implies-lindelof",
    "lindelof-implies-countable-extent",
-   "polish-implies-k-analytic"
+   "omega-choose-groupable-implies-omega-lindelof",
+   "omega-lindelof-implies-lindelof",
+   "polish-implies-omega-choose-groupable"
   ]
  },
  {
@@ -4165,9 +4178,8 @@
   },
   "theorems": [
    "closed-discrete-continuum-implies-not-countable-extent",
-   "k-analytic-implies-lindelof",
    "lindelof-implies-countable-extent",
-   "sigma-compact-implies-k-analytic"
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
@@ -4176,9 +4188,8 @@
    "sigma-compact": true
   },
   "theorems": [
-   "k-analytic-implies-lindelof",
    "lindelof-implies-countable-extent",
-   "sigma-compact-implies-k-analytic"
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
@@ -4187,10 +4198,9 @@
    "sigma-compact": true
   },
   "theorems": [
-   "k-analytic-implies-lindelof",
    "lindelof-implies-para-lindelof",
    "para-lindelof-implies-meta-lindelof",
-   "sigma-compact-implies-k-analytic"
+   "sigma-compact-implies-lindelof"
   ]
  },
  {
@@ -4216,9 +4226,8 @@
   },
   "theorems": [
    "closed-discrete-continuum-implies-not-countable-extent",
-   "k-analytic-implies-lindelof",
    "lindelof-implies-countable-extent",
-   "sigma-compact-implies-k-analytic",
+   "sigma-compact-implies-lindelof",
    "sigma-locally-compact-implies-sigma-compact"
   ]
  },
@@ -4228,9 +4237,8 @@
    "sigma-locally-compact": true
   },
   "theorems": [
-   "k-analytic-implies-lindelof",
    "lindelof-implies-countable-extent",
-   "sigma-compact-implies-k-analytic",
+   "sigma-compact-implies-lindelof",
    "sigma-locally-compact-implies-sigma-compact"
   ]
  },
@@ -4240,9 +4248,8 @@
    "weakly-lindelof": false
   },
   "theorems": [
-   "k-analytic-implies-lindelof",
    "lindelof-implies-weakly-lindelof",
-   "sigma-compact-implies-k-analytic",
+   "sigma-compact-implies-lindelof",
    "sigma-locally-compact-implies-sigma-compact"
   ]
  },
@@ -4595,11 +4602,10 @@
    "has-isolated-point-implies-not-nowhere-locally-compact",
    "homogeneous-has-isolated-point-implies-discrete",
    "homogeneous-not-weakly-locally-compact-implies-nowhere-locally-compact",
-   "k-analytic-implies-lindelof",
    "lindelof-implies-countable-extent",
    "para-lindelof-compact-neighbourhoods-euler-implies-sigma-compact",
    "paracompact-implies-para-lindelof",
-   "sigma-compact-implies-k-analytic",
+   "sigma-compact-implies-lindelof",
    "strongly-2-homogeneous-implies-bihomogeneous"
   ]
  },
