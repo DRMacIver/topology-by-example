@@ -4,40 +4,16 @@ origin: here
 status: open
 literature_search: "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
 studies: [homeomorphism-groups]
-properties: [t0, countable-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, bihomogeneous, strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, t1, t2, compact, connected, metrizable]
+properties: [t0, compact-open-homeo-group, homogeneous, bihomogeneous, homeomorphism-fixed-point-property, countable-dense-homogeneous, connected, metrizable]
 combinations:
-  - [homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, countable-dense-homogeneous, t1, connected]
-  - [~torsion-homeomorphism-group, homogeneous, homeomorphism-fixed-point-property, compact, ~metrizable]
   - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~connected]
   - [~compact-open-homeo-group, homogeneous, ~bihomogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous]
-  - [bihomogeneous, ~strongly-2-homogeneous, homeomorphism-fixed-point-property, t2, ~compact, connected]
   - [homogeneous, homeomorphism-fixed-point-property, ~connected, metrizable]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
 
 Each question asks for a single space satisfying all the conditions given.
-
-### Transitivity and fixed points without strong local homogeneity
-
-Is there a $T_0$ space that is homogeneous, has the homeomorphism fixed-point property, is
-not strongly locally homogeneous, is countable dense homogeneous, is $T_1$, and is
-connected?
-
-The long line has the required fixed points but also has local motions. A different approach
-is to make lines in a projective plane closed, allowing countable exceptional sets in the
-description of closed sets. One must recover the projective lines from the topology and rule
-out additional homeomorphisms.
-
-### A homeomorphism of infinite order on a nonmetrizable compact homogeneous space with fixed points
-
-Is there a $T_0$ space that has a homeomorphism of infinite order, is homogeneous, has the
-homeomorphism fixed-point property, is compact, and is nonmetrizable?
-
-Consider the real projective plane with the points and lines as a closed subbase. A real
-linear map in dimension three has a real eigenvector, and diagonal maps can have infinite
-projective order. It remains to verify compactness and that every homeomorphism comes from
-projective geometry.
 
 ### Disconnected homogeneous spaces with fixed points and continuous group operations
 
@@ -58,16 +34,6 @@ fixed-point property, and is not countable dense homogeneous?
 A right order on the rationals obstructs interchanges and permits distinct kinds of
 countable dense sets, but translations have no fixed points. Passing to long orders to
 enforce fixed points can destroy separability, making dense set matching automatic.
-
-### Interchanges without double transitivity on a connected noncompact Hausdorff space
-
-Is there a $T_0$ space that is bihomogeneous, is not strongly $2$-homogeneous, has the
-homeomorphism fixed-point property, is Hausdorff, is noncompact, and is connected?
-
-Products of fixed point continua suggest a way to distinguish ordered pairs by their
-coordinate coincidences if homeomorphisms preserve the factors. Deleting a point to obtain
-noncompactness generally destroys homogeneity, and the compact fixed point argument no
-longer applies.
 
 ### Disconnected homogeneous metric spaces with fixed points
 
