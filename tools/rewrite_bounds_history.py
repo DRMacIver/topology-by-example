@@ -19,6 +19,9 @@ roster of properties, and the Lean-verified pi-Base implications; the script for
 reconstruction was not kept, and controls match it exactly at the last of them and are
 within 0.12 bits on the upper bound at the others tried.
 
+Many of these commits, ``RECONSTRUCTION`` among them, were on branches and are not in the history of
+``main``. Fetch a missing one first by its full id, which GitHub still serves: ``git fetch origin ID``.
+
 Each measurement takes several minutes and is independent of the others: run them in parallel, for
 example with ``plan | xargs -P 3 -I{} ... measure {} --work DIR``. Finished ones are skipped.
 Exact counts are shared between runs: a count is reused when a SAT solver proves that the two
