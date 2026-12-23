@@ -102,7 +102,7 @@ private theorem exists_steps_model (s : Prop) (M₀ : CTM.{u}) (hGCH₀ : GCHIn 
   obtain ⟨B, hRet, hB, hBl⟩ := exists_compatible_iteration hsub₀ hGCH hd hW hdZ hdF hI s hA hinc
     hdown hmono
   have hr : B.Ready d (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F) s := by
-    refine ⟨hd, hW, ?_, ?_, ?_, hI, hRet⟩
+    refine ⟨hd, hW, ?_, ?_, ?_, hI, Book.Returns.values hRet⟩
     · rw [hdZ, h1₀]
       exact HasInjectionIn.in_larger_model hCH₀ hsub₀
     · rw [hdZ]

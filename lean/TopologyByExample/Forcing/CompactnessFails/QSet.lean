@@ -90,7 +90,7 @@ theorem exists_ctm_qSet_towerFamily (s : Prop) :
         exact ⟨hd.W, hd.Z, hd.F, b3FinSubsetsIn_mem h1, hI, omega_mem, empty_mem M.carrier,
           prod_mem hd.W hI⟩)
   have hr : B.Ready d (ZFSet.prod rndBinSeqs d.F) s := by
-    refine ⟨hd, h.index, ?_, ?_, ?_, hI, hRet⟩
+    refine ⟨hd, h.index, ?_, ?_, ?_, hI, Book.Returns.values hRet⟩
     · rw [h.labels, h.aleph1]
       exact HasInjectionIn.in_larger_model h.ch h.subset
     · rw [h.labels]

@@ -81,7 +81,7 @@ theorem exists_ctm_noSouslin_noQSet_tracedFiltration :
       zero_label := ZFSet.mem_singleton.mpr rfl
       zero_finite := ZFSet.mem_singleton.mpr rfl
       questions := hI
-      returns := hBr }
+      returns := Book.Returns.values hBr }
   have hmild (J : ZFSet.{u}) (hJ : J ⊆ I) : B.Mild J := fun β hβ hg K hK ↦ by
     obtain ⟨c, hc, e, -, -, h⟩ := hBn β hβ hg K hK
     exact h.imp (fun h ↦ ⟨c, hc, coloured_of_linked h.1⟩) fun h ↦ settles_subset h.2 hJ

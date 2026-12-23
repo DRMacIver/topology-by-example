@@ -172,7 +172,7 @@ private theorem exists_iteration (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
         zero_label := ZFSet.mem_singleton.mpr rfl
         zero_finite := ZFSet.mem_singleton.mpr rfl
         questions := questions_mem
-        returns := hBr }
+        returns := Book.Returns.values hBr }
   · rcases hB β hβ K hK with ⟨c, hc, e, -, -, h⟩ | ⟨-, c, hc, h, -⟩
     · exact .inr (h.imp (fun h ↦ ⟨c, hc, coloured_of_linked h.1⟩) (·.2))
     · exact .inl ⟨c, hc, h⟩
