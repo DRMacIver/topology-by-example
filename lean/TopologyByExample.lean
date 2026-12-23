@@ -1396,6 +1396,8 @@ public import TopologyByExample.Operators.KolmogorovQuotient
 public import TopologyByExample.Operators.LeafBundle001
 public import TopologyByExample.Operators.LocallyCountableTransfers
 public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.PairGluing
+public import TopologyByExample.Operators.PairSelection
 public import TopologyByExample.Operators.PathlessCircleCone
 public import TopologyByExample.Operators.PointBlowUp
 public import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -1412,12 +1414,15 @@ public import TopologyByExample.Operators.RigidAttachmentDimension
 public import TopologyByExample.Operators.RigidAttachmentDispersion
 public import TopologyByExample.Operators.RigidAttachmentGeneral
 public import TopologyByExample.Operators.RigidAttachmentOp
+public import TopologyByExample.Operators.RuledFunctions
+public import TopologyByExample.Operators.RuledViews
 public import TopologyByExample.Operators.SeparableProduct
 public import TopologyByExample.Operators.SmythPowerdomain
 public import TopologyByExample.Operators.SmythPowerdomain.Basic
 public import TopologyByExample.Operators.SparseTwin001
 public import TopologyByExample.Operators.SparseTwin002
 public import TopologyByExample.Operators.StrategicMenger
+public import TopologyByExample.Operators.SubsetRefinement
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Operators.SumCompactCovers
 public import TopologyByExample.Operators.SumExtendedTransfers
@@ -1561,6 +1566,7 @@ public import TopologyByExample.Spaces.ArensBridgeTrees
 public import TopologyByExample.Spaces.ArensStrata
 public import TopologyByExample.Spaces.BaloghValues
 public import TopologyByExample.Spaces.BranchLimits
+public import TopologyByExample.Spaces.BranchingSequences
 public import TopologyByExample.Spaces.BrianStackValues
 public import TopologyByExample.Spaces.CHBouquetValues
 public import TopologyByExample.Spaces.Clouds
@@ -1581,6 +1587,9 @@ public import TopologyByExample.Spaces.Dijkstra
 public import TopologyByExample.Spaces.DiscreteSupportExamples
 public import TopologyByExample.Spaces.DispersionBouquetSpaces
 public import TopologyByExample.Spaces.DispersionBouquets
+public import TopologyByExample.Spaces.EndTree
+public import TopologyByExample.Spaces.EndTreeEnds
+public import TopologyByExample.Spaces.EndTreeValues
 public import TopologyByExample.Spaces.EvenTails
 public import TopologyByExample.Spaces.EventuallyConstantGraphValues
 public import TopologyByExample.Spaces.Fedorchuk77NotLocallyConnected
@@ -1590,8 +1599,13 @@ public import TopologyByExample.Spaces.FoldedLines
 public import TopologyByExample.Spaces.FragaRodriguesConnected
 public import TopologyByExample.Spaces.FranklinRajagopalanChainValues
 public import TopologyByExample.Spaces.FranklinRajagopalanGraphPaths
+public import TopologyByExample.Spaces.GluedBranchingSequences
 public import TopologyByExample.Spaces.GolombFanValues
 public import TopologyByExample.Spaces.HausdorffBranchSpaceValues
+public import TopologyByExample.Spaces.HiddenCone
+public import TopologyByExample.Spaces.HiddenSwap
+public import TopologyByExample.Spaces.HiddenTree
+public import TopologyByExample.Spaces.HiddenValueSpaces
 public import TopologyByExample.Spaces.IteratedBingValues
 public import TopologyByExample.Spaces.IvanovNotLocallyConnected
 public import TopologyByExample.Spaces.JonesChainValues
@@ -1626,6 +1640,7 @@ public import TopologyByExample.Spaces.RudinManifoldValues
 public import TopologyByExample.Spaces.ScatteredRankCountableSets
 public import TopologyByExample.Spaces.ScatteredRankValues
 public import TopologyByExample.Spaces.SharpBouquetModels
+public import TopologyByExample.Spaces.SingleInfinity
 public import TopologyByExample.Spaces.SmallDenseCubeValues
 public import TopologyByExample.Spaces.SplitCompactum.Convergence
 public import TopologyByExample.Spaces.StrataProducts
@@ -1653,6 +1668,7 @@ public import TopologyByExample.Theorems.CantorFanProperties
 public import TopologyByExample.Theorems.CirclePowerSubspaces
 public import TopologyByExample.Theorems.ClosedCollapse
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
+public import TopologyByExample.Theorems.CompactInteriorSeparation
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactRefinements
 public import TopologyByExample.Theorems.CompactSquareBouquets
@@ -1667,6 +1683,7 @@ public import TopologyByExample.Theorems.DenseFilterCountable
 public import TopologyByExample.Theorems.DenseGraphLaws
 public import TopologyByExample.Theorems.DenseGraphPerfectlyNormal
 public import TopologyByExample.Theorems.DenseGraphSizeLaws
+public import TopologyByExample.Theorems.DenseLayers
 public import TopologyByExample.Theorems.DenseProduct
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.DiscreteFamilyExpansions
@@ -5807,6 +5824,7 @@ public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.DenseGraphNormal
 public import TopologyByExample.Theorems.IndiscreteFibreProperties
 public import TopologyByExample.Theorems.IndiscreteHomeomorphisms
+public import TopologyByExample.Theorems.LayeredPairingExistence
 public import TopologyByExample.Theorems.LevelConeCountablyParacompact
 public import TopologyByExample.Theorems.LevelConeTransfers
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
@@ -5828,6 +5846,7 @@ public import TopologyByExample.Operators.CountableSheetsConnected
 public import TopologyByExample.Operators.BladeFans
 public import TopologyByExample.Operators.BladeFanTransfers
 public import TopologyByExample.Operators.FiniteBladeFans
+public import TopologyByExample.Operators.LayeredPairs
 public import TopologyByExample.Spaces.SheetAndFanSpaces
 public import TopologyByExample.Spaces.CodedPoints
 public import TopologyByExample.Operators.MaximalIdealProfiles
@@ -5836,3 +5855,4 @@ public import TopologyByExample.Operators.WidelyConnectedRefinements
 public import TopologyByExample.Spaces.BucketHandleRefinements
 public import TopologyByExample.Spaces.BucketHandleTower
 public import TopologyByExample.Spaces.CantorTreeRefinement
+public import TopologyByExample.Spaces.LayeredPairSpaces

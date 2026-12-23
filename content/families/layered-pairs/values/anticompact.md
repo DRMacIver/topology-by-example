@@ -1,0 +1,10 @@
+---
+property: anticompact
+value: true
+status: lean
+lean: TopologyByExample.LayeredPairing.anticompactSpace
+lean_proof: "TopologyByExample.LayeredPairing.anticompactSpace R"
+---
+Let $K$ be a compact set of orbits. We first show the following. Let $a$ be a sequence in $X$ whose terms have orbits in $K$, and suppose that $a$ converges to $z$ in $X$ along an ultrafilter $u$. Then the orbit of $z$ belongs to $K$, and for each open set $U\subseteq X$ that contains $z$ and $\sigma(z)$ the set $\{n:\sigma(a_n)\in U\}$ belongs to $u$. Since $K$ is compact, the orbits of the $a_n$ converge to some orbit $\{c,\sigma(c)\}\in K$ along $u$. If $U$ is an open set that contains $c$ and $\sigma(c)$, then $\{n:a_n,\sigma(a_n)\in U\}\in u$. If $z\notin\{c,\sigma(c)\}$, then $z$ has a closed neighbourhood that contains neither $c$ nor $\sigma(c)$. It contains $a_n$ for all $n$ in some member of $u$, and for its complement $U$ this is a contradiction. So $\{z,\sigma(z)\}=\{c,\sigma(c)\}$, and the claim follows.
+
+Suppose that $K$ is infinite. Let $a$ be an injective sequence of points whose orbits belong to $K$. The space $X$ has two disjoint nonempty open subsets. So there is a nonempty open set $O$ such that infinitely many of the points $a_n$ are not in $O$, and we may assume that this holds for all of them. Let $N\subseteq O$ be a closed set with nonempty interior, and let $b$ be an injective sequence in $N$. By the first property of a layered pairing for $a$ and $b$, there are infinitely many points $z\in X\setminus O$ with $\sigma(z)\in N$ that are limits of $a$ along ultrafilters. Their orbits belong to $K$. Let $(z_n)$ be an injective sequence of such points. By the first property for $(z_n)$ and $(z_n)$, there are a point $t$ and a free ultrafilter $u$ such that $(z_n)$ converges to $t$ and to $\sigma(t)$ along $u$. So $\sigma(t)=t$, and $t\in X\setminus O$. The set $X\setminus N$ is an open set that contains $t=\sigma(t)$, but it contains no point $\sigma(z_n)$. This contradicts the first paragraph. $\blacksquare$
