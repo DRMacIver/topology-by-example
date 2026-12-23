@@ -838,6 +838,8 @@ public import TopologyByExample.Spaces.IvanovNotLocallyConnected
 public import TopologyByExample.Spaces.JonesChainValues
 public import TopologyByExample.Spaces.LargeSquareNetworks
 public import TopologyByExample.Spaces.LayeredMooreValues
+public import TopologyByExample.Spaces.LayeredSpaces
+public import TopologyByExample.Spaces.LayeredValues
 public import TopologyByExample.Spaces.LongDispersionCone
 public import TopologyByExample.Spaces.ManyOrigins
 public import TopologyByExample.Spaces.MetricAmalgamSize
@@ -908,6 +910,10 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.DuplicateLocallyConnected
 public import TopologyByExample.Theorems.FreeTopologicalGroupValues
 public import TopologyByExample.Theorems.GDeltaTransfers
+public import TopologyByExample.Theorems.LayerBases
+public import TopologyByExample.Theorems.LayerOrders
+public import TopologyByExample.Theorems.LayerSelection
+public import TopologyByExample.Theorems.LayeredTopology
 public import TopologyByExample.Theorems.MetacompactRegularity
 public import TopologyByExample.Theorems.MetacompactRetracts
 public import TopologyByExample.Theorems.PairedPlaneCompact
@@ -1933,6 +1939,7 @@ public import TopologyByExample.Theorems.SharpBouquetCovering
 public import TopologyByExample.Theorems.SharpBouquetLaws
 public import TopologyByExample.Theorems.SheetStrata
 public import TopologyByExample.Theorems.SigmaCompactTotallySeparated
+public import TopologyByExample.Theorems.SigmaPowers
 public import TopologyByExample.Theorems.SpaceStrata
 public import TopologyByExample.Theorems.StabilizerEvaluation
 public import TopologyByExample.Theorems.StabilizerTransfers
