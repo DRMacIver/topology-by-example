@@ -28,6 +28,8 @@ belong to the smaller space.
 Based on Y. Ishiki, *Negative answers to two questions of Martin on strongly rigid
 metrics and dimension*, https://hexagonmath.org/2612.05974v1, Theorem 1.3 (A1).
 The proof uses Lucas Wiman's prefix and regulator lemmas for Kulesza's space.
+The gluing, interleaving and branch steps follow his proof that every nonempty prefix is
+regular for a clopen set or for its complement (`Kulesza.reg_or_reg_compl`).
 This file was written by OpenAI Codex (GPT-6) working under the direction of Yoshito Ishiki.
 -/
 
