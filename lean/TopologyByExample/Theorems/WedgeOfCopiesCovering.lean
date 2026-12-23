@@ -165,7 +165,7 @@ universe u v
 variable {X : Type u} {L : Type v} [TopologicalSpace X] [TopologicalSpace L]
 
 omit [TopologicalSpace L] in
-theorem nonempty [Nonempty X] [Nonempty L] : Nonempty (WedgeOfCopies X L) :=
+instance nonempty [Nonempty X] [Nonempty L] : Nonempty (WedgeOfCopies X L) :=
   ⟨Copies.mk _ (Classical.arbitrary X, Classical.arbitrary L)⟩
 
 omit [TopologicalSpace L] in
