@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2329
+resolution: proved
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CpHurewicz.tbeOp2329
+points: 60
+notes: >-
+  Apply the embedding theorem of TBE-OP-1905 to the map from the second
+  function space into the first. The reverse embedding is unnecessary.
