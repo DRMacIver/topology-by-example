@@ -5797,6 +5797,7 @@ public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.DenseGraphNormal
 public import TopologyByExample.Theorems.IndiscreteFibreProperties
 public import TopologyByExample.Theorems.IndiscreteHomeomorphisms
+public import TopologyByExample.Theorems.KuleszaSpheres
 public import TopologyByExample.Theorems.LevelConeCountablyParacompact
 public import TopologyByExample.Theorems.LevelConeTransfers
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
