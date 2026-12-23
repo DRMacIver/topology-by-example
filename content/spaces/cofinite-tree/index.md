@@ -1,6 +1,8 @@
 ---
 name: Tree of cofinite blocks
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteTree.Space
   module: TopologyByExample.Spaces.CofiniteTree

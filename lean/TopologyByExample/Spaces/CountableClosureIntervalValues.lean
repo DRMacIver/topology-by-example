@@ -191,23 +191,6 @@ private theorem zero_mem : mk zero ∈ (range fun n ↦ mk (pt n))ᶜ := by
   rintro ⟨n, hn⟩
   exact zero_ne_pt n (congrArg val hn).symm
 
-/-- Deleting a sequence with limit zero gives a neighbourhood of zero that contains no regular
-open one. -/
-theorem not_semiregularSpace : ¬SemiregularSpace Space := by
-  intro h
-  obtain ⟨R, hR, h0, hs⟩ := h.isTopologicalBasis.exists_subset_of_mem_open zero_mem
-    isOpen_compl_range
-  have hR' : interior (closure R) = R := hR
-  obtain ⟨U, hU, h0U, hk⟩ := between_univ.key (hR' ▸ isOpen_interior) h0
-  have hUR : val ⁻¹' U ⊆ R := by
-    rw [← hR']
-    refine interior_maximal (fun y hy ↦ mem_closure_iff.mpr fun W hW hyW ↦ ?_)
-      (hU.preimage continuous_val)
-    obtain ⟨z, -, h1, h2⟩ := hk y hy trivial W hW hyW
-    exact ⟨z, h2, h1⟩
-  obtain ⟨n, hn⟩ := (tendsto_pt.eventually (hU.mem_nhds h0U)).exists
-  exact hs (hUR (show mk (pt n) ∈ val ⁻¹' U from hn)) ⟨n, rfl⟩
-
 /-- Deleting a sequence with limit zero gives a neighbourhood of zero that contains no connected
 one. -/
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace Space := by

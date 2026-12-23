@@ -498,10 +498,9 @@ private theorem isClosed_proj_ge {K : Set HofmannLawsonSpace} (hK : IsCompact K)
     exact hopen.isClosed_compl
   exact ((hK.inter_right hcl).image (continuous_fst.comp isEmbedding_val.continuous)).isClosed
 
-/-- `HofmannLawsonSpace` is not locally compact. -/
-theorem not_locallyCompactSpace : ¬LocallyCompactSpace HofmannLawsonSpace := fun hlc ↦ by
-  let p₀ : HofmannLawsonSpace := Classical.arbitrary HofmannLawsonSpace
-  obtain ⟨K, hKnhds, _, hKcomp⟩ := hlc.local_compact_nhds p₀ univ Filter.univ_mem
+/-- No point of `HofmannLawsonSpace` has a compact neighbourhood. -/
+theorem not_isCompact_of_mem_nhds {p₀ : HofmannLawsonSpace} {K : Set HofmannLawsonSpace}
+    (hKnhds : K ∈ 𝓝 p₀) : ¬IsCompact K := fun hKcomp ↦ by
   obtain ⟨W, hWK, hWopen, hp₀W⟩ := mem_nhds_iff.1 hKnhds
   obtain ⟨W', hW'open, rfl⟩ := isOpen_induced_iff.1 hWopen
   obtain ⟨V, O, hVopen, hOopen, hp₀1V, hp₀2O, hVO⟩ :=
@@ -580,6 +579,12 @@ theorem not_locallyCompactSpace : ¬LocallyCompactSpace HofmannLawsonSpace := fu
     have := p.prop
     rwa [hpx] at this
   exact iff_not_self (hrat_iff.symm.trans (hprop.symm.trans hdiag))
+
+/-- `HofmannLawsonSpace` is not locally compact. -/
+theorem not_locallyCompactSpace : ¬LocallyCompactSpace HofmannLawsonSpace := fun hlc ↦ by
+  obtain ⟨K, hKnhds, _, hKcomp⟩ := hlc.local_compact_nhds
+    (Classical.arbitrary HofmannLawsonSpace) univ Filter.univ_mem
+  exact not_isCompact_of_mem_nhds hKnhds hKcomp
 
 /-- `HofmannLawsonSpace` is coherent: binary intersections of compact saturated sets are compact. -/
 instance instCoherentSpace : CoherentSpace HofmannLawsonSpace where

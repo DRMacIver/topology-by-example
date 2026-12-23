@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11371
+resolution: proved
+date: "2026-12-22"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LineExtensions.triple533"
+points: 10
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/1672
+notes: >-
+  The line extension of the coded cylinder space is σ-compact, Rothberger, hyperconnected and
+  strongly Choquet, but not compact. A countably metacompact hyperconnected space that is not
+  meagre is countably compact.

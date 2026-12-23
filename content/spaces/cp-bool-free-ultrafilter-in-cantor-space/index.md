@@ -3,6 +3,8 @@ name: Boolean functions on a free ultrafilter in Cantor space
 construction:
   operator: pointwise-function-space
   args: [free-ultrafilter-in-cantor-space, finite-discrete]
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨⟨ContinuousMap.const _ default⟩⟩"}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace (TopologyByExample.ReznichenkoUltrafilter.Space (Filter.hyperfilter ℕ)) Bool
   module: TopologyByExample.Theorems.ReznichenkoUltrafilter

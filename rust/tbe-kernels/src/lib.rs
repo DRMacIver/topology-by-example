@@ -28,6 +28,7 @@ pub mod readertext;
 pub mod refindex;
 pub mod rewrite;
 pub mod satproject;
+pub mod sumclosure;
 pub mod notation;
 pub mod piprover;
 pub mod texlint;
