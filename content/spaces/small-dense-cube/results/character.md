@@ -10,13 +10,6 @@ Each point of the [dense subspace](../index.md) has character $2^{\mathfrak c}$.
 
 ## Proof
 
-Let $x\in D$. The traces of the basic cylinders about $x$ give a local
-base of size at most $2^{\mathfrak c}$. Conversely, inside each member
-of any local base at $x$ choose the trace of a basic cylinder about $x$.
-If some coordinate were absent from every chosen support, each such
-cylinder would meet the open set where that coordinate differs from
-its value at $x$. The intersection would meet $D$ by density. No member
-of the base could then lie in the neighbourhood fixing that coordinate.
+Let $f\in D$. The traces of the basic cylinders about $f$ give a local base of size at most $|C|=2^{\mathfrak c}$. Conversely, inside each member of a local base at $f$ choose the trace of a basic cylinder about $f$. Suppose that some coordinate $s\in C$ is absent from the support of every chosen cylinder. Then each chosen cylinder meets the open set of the points whose value at $s$ differs from $f(s)$. By [density](finite-patterns.md) the intersection contains a point of $D$. So no member of the local base lies in the neighbourhood $\{g\in D:g(s)=f(s)\}$ of $f$, a contradiction.
 
-Thus the finite supports cover all $2^{\mathfrak c}$ coordinates, which
-requires at least $2^{\mathfrak c}$ members. $\blacksquare$
+Thus the finite supports cover all $2^{\mathfrak c}$ coordinates, which requires at least $2^{\mathfrak c}$ members. $\blacksquare$

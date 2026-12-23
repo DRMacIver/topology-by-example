@@ -1,13 +1,28 @@
 problem_id: TBE-OP-1320
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterContinuumSides.preservation
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  The premise requires CH, so the implication holds when CH fails. This leaves the ideal construction under CH unresolved.
+awards:
+- resolution: consistent
+  side: consistent
+  date: "2026-12-20"
+  contributor: Deklan Webster
+  github: deklanw
+  agent: Codex
+  model: GPT-6.3 Astra
+  lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterContinuumSides.preservation
+  forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+  points: 30
+  notes: >-
+    The premise requires CH, so the implication holds when CH fails. This leaves the ideal construction under CH unresolved.
+- resolution: proved
+  date: "2026-12-22"
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Codex
+  model: GPT-6
+  lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealApplications.preservation
+  points: 30
+  notes: >-
+    The Borel-family test as stated holds for the meagre ideal exactly
+    for selective free ultrafilters. CH supplies a nonselective P-point.
+    Requiring the values of the map to belong to the ultrafilter makes
+    this weaker than preservation in a forcing extension. TBE-OP-11739
+    treats the latter question with an explicit definability condition.

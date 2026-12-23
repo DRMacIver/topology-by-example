@@ -27,3 +27,7 @@ homotopic relative to their endpoints.
 
 This condition holds vacuously for the [empty space](../spaces/empty-space/index.md).
 For a nonempty space it is precisely [simple connectedness](simply-connected.md).
+
+## Motivation
+
+This property is [simple connectedness](../theorems/simply-connected-implies-unique-path-class.md) without the requirement that the space be nonempty: any two points are joined by exactly one homotopy class of paths. A [nonempty space with the property is simply connected](../theorems/nonempty-unique-path-class-implies-simply-connected.md), and the [empty space](../spaces/empty-space/index.md) is the only space on which the two notions differ. The property is convenient for spaces such as subspaces and preimages, which may turn out to be empty.

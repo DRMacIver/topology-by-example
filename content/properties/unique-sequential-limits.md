@@ -20,3 +20,7 @@ converges to both $x$ and $y$, we have $x = y$.
 
 This separation condition lies strictly between [T₁](t1.md) and [KC](kc-space.md),
 and hence between [T₁](t1.md) and [Hausdorff](t2.md).
+
+## Motivation
+
+This property keeps one consequence of the [Hausdorff](t2.md) axiom, that a convergent sequence has only one limit. It implies [T₁](../theorems/unique-sequential-limits-implies-t1.md), and it is implied by the [KC](../theorems/kc-implies-unique-sequential-limits.md) property. For [first countable](../theorems/first-countable-unique-sequential-limits-implies-t2.md) spaces it is equivalent to the Hausdorff axiom, but in general it is weaker: the [cocountable topology on the reals](../spaces/cocountable-reals/index.md) has unique sequential limits but is not Hausdorff.

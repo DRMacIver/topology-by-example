@@ -18,3 +18,7 @@ forms:
 
 A space $X$ has **cardinality equal to $2^{\mathfrak c}$** if the cardinality of its underlying set
 is equal to that of the power set of the real line.
+
+## Motivation
+
+The cardinal $2^{\mathfrak c}$ is the largest possible size of a separable Hausdorff space, since every [separable Hausdorff space has cardinality at most $2^{\mathfrak c}$](../theorems/separable-t2-implies-cardinality-at-most-2-to-c.md). The bound is attained by the [Stone–Čech compactification of the natural numbers](../spaces/stone-cech-naturals/index.md) and by the [Cantor cube $\{0,1\}^{\mathfrak c}$](../spaces/cantor-cube-continuum/index.md).

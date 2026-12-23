@@ -26,3 +26,7 @@ class of topologically indistinguishable points, since complements
 of open sets are open. These classes form a partition and a base.
 Conversely, if the blocks of a partition form a base, the complement
 of an open set is a union of blocks, hence open.
+
+## Motivation
+
+A partition topology is given by an equivalence relation, whose classes are the minimal nonempty open sets. The [discrete](../theorems/discrete-implies-partition-topology.md) and the [indiscrete](../theorems/indiscrete-implies-partition-topology.md) topologies are the two extreme cases. The separation properties that do not require points to be distinguished all hold, since every such space is [pseudometrizable](../theorems/partition-topology-implies-pseudometrizable.md). These are exactly the [Alexandrov R₀ spaces](../theorems/alexandrov-r0-implies-partition-topology.md).

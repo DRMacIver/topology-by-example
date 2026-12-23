@@ -16,3 +16,7 @@ forms:
 ## Definition
 
 A space $X$ is **Polish** if it is [separable](separable.md) and [completely metrizable](completely-metrizable.md).
+
+## Motivation
+
+Polish spaces are the [separable](../theorems/polish-implies-separable.md) [completely metrizable](../theorems/polish-implies-completely-metrizable.md) spaces, and are the usual setting of descriptive set theory. They include the [real line](../spaces/real-line/index.md), the [Cantor set](../spaces/cantor-set/index.md) and the [Baire space $\mathbb N^{\mathbb N}$](../spaces/baire-space/index.md). Completeness makes them [Baire](baire.md) spaces, while separability gives them a countable base and limits them to at most $\mathfrak c$ points. The [rationals](../spaces/rationals/index.md) are separable and metrizable but not Polish.

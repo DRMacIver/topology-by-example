@@ -19,3 +19,7 @@ $$
 \mu(x,U)\cap\mu(y,V)\ne\varnothing
 \quad\Longrightarrow\quad x\in V\ \text{or}\ y\in U.
 $$
+
+## Motivation
+
+In a monotonically normal space the open sets separating disjoint closed sets can be chosen so that they depend monotonically on the closed sets. This single condition is satisfied both by [metrizable](../theorems/metrizable-implies-monotonically-normal.md) spaces and by [generalised ordered](../theorems/go-space-implies-monotonically-normal.md) spaces, and it explains some of what they have in common. Every monotonically normal space is [hereditarily collectionwise normal](../theorems/monotonically-normal-implies-hereditarily-collectionwise-normal.md) and [countably paracompact](../theorems/monotonically-normal-implies-countably-paracompact.md). It need not be [paracompact](paracompact.md): the [ordinal space $\omega_1$](../spaces/omega-one/index.md) is not.

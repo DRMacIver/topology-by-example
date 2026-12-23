@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11395
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RecordedTriples.rankedTriple0602
+notes: >-
+  The space of partial signs with the upper topology is homogeneous, semiregular and
+  Alexandrov, with a fundamental group of order two. A quasi-sober homogeneous space is R₀,
+  and an Alexandrov R₀ space is zero-dimensional, so its fundamental groups are trivial. The
+  proof uses no hypothesis beyond ZFC. The witness was already in the library. Not claimed as
+  new.
+points: 10

@@ -30,3 +30,7 @@ Equivalently, any two points $x, y \in X$ lie in exactly the same open sets: if
 some open set contains one of two points but not the other, it is an open set
 other than $\emptyset$ and $X$; conversely, if every open set containing a point
 contains every other point, a nonempty open set contains every point and is $X$.
+
+## Motivation
+
+The indiscrete topology is the coarsest topology on a set, and every function into an indiscrete space is continuous. Every indiscrete space is [compact](../theorems/indiscrete-implies-compact.md), [path connected](../theorems/indiscrete-implies-path-connected.md) and [second countable](../theorems/indiscrete-implies-second-countable.md). It also satisfies the separation conditions that do not ask for points to be distinguished, such as [perfect normality](../theorems/indiscrete-perfectly-normal.md), but an [indiscrete T₀ space has at most one point](../theorems/indiscrete-t0-implies-subsingleton.md). Indiscrete spaces thus show how much a separation axiom depends on [T₀](t0.md).

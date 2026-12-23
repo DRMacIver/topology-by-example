@@ -543,7 +543,7 @@ mod tests {
     use crate::ast::{EmbedQuals, MapQuals};
     use crate::kb::*;
 
-    fn sample_kb() -> KnowledgeBase {
+    pub(crate) fn sample_kb() -> KnowledgeBase {
         let prop = |id: &str, pred: &str, neg: &str, lean: &str| PropertyDef {
             id: id.to_string(),
             name: id.to_string(),
@@ -1213,5 +1213,306 @@ mod tests {
         assert_eq!(json["impact"]["incomplete"], false);
         assert_eq!(json["impact"]["if_no"][0]["id"], "TEST-OP-1");
         assert_eq!(serde_json::to_value(&cut).unwrap()["incomplete"], true);
+    }
+
+    /// `sample_kb` with a biconnected space for each given axiom, which it needs to exist.
+    fn sample_kb_with_conditional_spaces(axioms: &[(&str, &str)]) -> KnowledgeBase {
+        let mut kb = sample_kb();
+        for (id, axiom) in axioms {
+            let mut sp = kb.spaces[0].clone();
+            sp.id = id.to_string();
+            sp.name = id.to_string();
+            sp.aliases = vec![];
+            sp.requires = vec![axiom.to_string()];
+            sp.simplicity_rank = 30;
+            let mut fact = sp.facts[0].clone();
+            fact.property = "biconnected".to_string();
+            sp.facts.push(fact);
+            kb.spaces.push(sp);
+        }
+        kb
+    }
+
+    const BOTH: [(&str, &str); 2] = [("ch-space", "ch"), ("not-ch-space", "~ch")];
+
+    /// Add the theorem that `axiom` rules out biconnected spaces.
+    fn forbid_biconnected(kb: &mut KnowledgeBase, axiom: &str) {
+        let mut law = kb.implications[2].clone();
+        law.id = "no-biconnected".to_string();
+        law.axioms = vec![axiom.to_string()];
+        law.hypotheses = vec![("biconnected".to_string(), true)];
+        kb.implications.push(law);
+    }
+
+    const ALL_MATCHES: SearchBudget = SearchBudget {
+        max_construction_depth: 0,
+        max_construction_nodes: 0,
+        max_candidates_per_var: 120,
+        max_prover_nodes: 2000,
+        timeout_ms: 0,
+        max_witnesses: Some(200),
+        include_partial: true,
+    };
+
+    /// Stop `input` at every deadline check in turn, and check that whatever differs from the full
+    /// answer is marked. Returns the full answer and the distinct cut answers, as JSON.
+    fn cut_everywhere(
+        engine: &QueryEngine,
+        input: &str,
+    ) -> (serde_json::Value, Vec<serde_json::Value>) {
+        const LISTS: [&str; 5] =
+            ["matches", "conditional_matches", "partial_matches", "yes_matches", "no_matches"];
+        let query = engine.parse(input).unwrap();
+        let run = |deadline| {
+            prover::evaluate_query_within(&query, &engine.index, ALL_MATCHES, true, deadline)
+                .map(|res| serde_json::to_value(&res).unwrap())
+        };
+        let ample = 1_000_000;
+        let deadline = search::Deadline::after_checks(ample);
+        let full = run(deadline).unwrap();
+        let used = ample - deadline.checks_left();
+        assert!(used > 0);
+        assert_eq!(full["matches_incomplete"], false, "{input}");
+        assert_ne!(full["conditional_incomplete"], true, "{input}");
+
+        let mut cuts = Vec::new();
+        for checks in 0..used {
+            let Ok(cut) = run(search::Deadline::after_checks(checks)) else {
+                continue;
+            };
+            let context = format!("{input} stopped after {checks} checks: {cut}");
+            if cut["conditional_incomplete"] != true {
+                assert_eq!(cut["status"], full["status"], "{context}");
+                assert_eq!(cut["conditional"], full["conditional"], "{context}");
+            }
+            if cut["status"] == full["status"] && cut["matches_incomplete"] != true {
+                for list in LISTS {
+                    assert_eq!(cut[list], full[list], "{list}: {context}");
+                }
+            }
+            if !cuts.contains(&cut) {
+                cuts.push(cut);
+            }
+        }
+        (full, cuts)
+    }
+
+    #[test]
+    fn test_sweep_reports_when_the_deadline_cut_it_short() {
+        let engine = QueryEngine::from_kb(sample_kb_with_conditional_spaces(&BOTH));
+
+        // An independent answer that the deadline turned into an unknown one says so.
+        let (full, cuts) = cut_everywhere(&engine, "|omega_1| < |I|");
+        assert_eq!(full["status"], "independent");
+        assert!(cuts
+            .iter()
+            .any(|c| c["status"] == "unknown" && c["conditional_incomplete"] == true));
+
+        // Likewise for a lost conditional answer.
+        let (full, cuts) = cut_everywhere(&engine, "exists(x, compact(x) & biconnected(x))");
+        assert_eq!(full["status"], "unknown");
+        assert_eq!(full["conditional"].as_array().unwrap().len(), 1);
+        assert!(cuts.iter().any(|c| c["conditional"].as_array().unwrap().is_empty()
+            && c["conditional_incomplete"] == true));
+        // Every requirement is a property, so the examples are looked up and never cut.
+        assert_eq!(full["conditional_matches"].as_array().unwrap().len(), 2);
+        assert!(cuts.iter().all(|c| c["matches_incomplete"] == false));
+
+        // Nothing is swept, so nothing was cut.
+        let query = engine.parse("|omega_1| < |I|").unwrap();
+        let res = evaluate_query(&query, &engine.index, ALL_MATCHES, false).unwrap();
+        assert_eq!(serde_json::to_value(&res).unwrap()["conditional_incomplete"], false);
+    }
+
+    #[test]
+    fn test_sweep_reports_a_cut_of_either_side_alone() {
+        let conditional_on_ch = sample_kb_with_conditional_spaces(&BOTH[..1]);
+        let mut refuted_under_ch = sample_kb();
+        forbid_biconnected(&mut refuted_under_ch, "ch");
+        let exists = "exists(x, compact(x) & biconnected(x))";
+        let forall = "forall(x, compact(x) -> ~biconnected(x))";
+        for (kb, input, answer) in [
+            (conditional_on_ch.clone(), exists, "yes"),
+            (conditional_on_ch, forall, "no"),
+            (refuted_under_ch.clone(), exists, "no"),
+            (refuted_under_ch, forall, "yes"),
+        ] {
+            let (full, cuts) = cut_everywhere(&QueryEngine::from_kb(kb), input);
+            assert_eq!(full["status"], "unknown");
+            assert_eq!(full["conditional"].as_array().unwrap().len(), 1);
+            assert_eq!(full["conditional"][0]["answer"], answer);
+            assert!(cuts.iter().any(|c| c["conditional_incomplete"] == true));
+        }
+    }
+
+    #[test]
+    fn test_matches_report_when_the_deadline_cut_them_short() {
+        let engine = QueryEngine::from_kb(sample_kb_with_conditional_spaces(&BOTH));
+        let shorter = |full: &serde_json::Value, cuts: &[serde_json::Value], list: &str| {
+            let len = |v: &serde_json::Value| v[list].as_array().map_or(0, Vec::len);
+            assert!(len(full) > 0, "{list}: {full}");
+            assert!(
+                cuts.iter().any(|c| len(c) < len(full) && c["matches_incomplete"] == true),
+                "{list} was never cut: {cuts:?}"
+            );
+        };
+
+        let (full, cuts) = cut_everywhere(&engine, "exists(x, t2(x) & |x| >= c)");
+        assert_eq!(full["status"], "yes");
+        shorter(&full, &cuts, "matches");
+        shorter(&full, &cuts, "conditional_matches");
+
+        let (full, cuts) = cut_everywhere(&engine, "exists(x, y, connected(x) & embeds(x, y))");
+        assert_eq!(full["status"], "yes");
+        shorter(&full, &cuts, "matches");
+
+        let (full, cuts) =
+            cut_everywhere(&engine, "exists(x, biconnected(x) & t2(x) & |x| >= c)");
+        assert_eq!(full["status"], "unknown");
+        shorter(&full, &cuts, "conditional_matches");
+
+        let (full, cuts) = cut_everywhere(
+            &engine,
+            "exists(x, second-countable(x) & ~connected(x) & t2(x) & |x| >= c)",
+        );
+        assert_eq!(full["status"], "unknown");
+        shorter(&full, &cuts, "partial_matches");
+
+        let mut kb = sample_kb_with_conditional_spaces(&BOTH[..1]);
+        forbid_biconnected(&mut kb, "~ch");
+        let (full, cuts) = cut_everywhere(
+            &QueryEngine::from_kb(kb),
+            "exists(x, biconnected(x) & t2(x) & |x| >= c)",
+        );
+        assert_eq!(full["status"], "independent");
+        shorter(&full, &cuts, "yes_matches");
+
+        // For two variables only `matches` is collected, and an unknown answer does not have it.
+        let (full, cuts) = cut_everywhere(
+            &engine,
+            "exists(x, y, second-countable(x) & ~connected(x) & t2(x) & |x| >= c & embeds(x, y))",
+        );
+        assert_eq!(full["status"], "unknown");
+        assert!(cuts.iter().all(|c| c["matches_incomplete"] == false));
+    }
+
+    #[test]
+    fn test_no_verdict_is_lost_silently_in_a_search_for_candidates() {
+        let mut kb = sample_kb();
+        for (op, needs, gives) in [
+            ("double", "t2", vec![("second-countable", true), ("t2", false)]),
+            ("cone", "second-countable", vec![("biconnected", true)]),
+        ] {
+            let mut def = kb.operators[0].clone();
+            def.id = op.to_string();
+            def.arity = 1;
+            def.lean = Some(format!("{op} {{arg1}}"));
+            kb.operators.push(def);
+            let lit = |role: &str, property: &str, positive| TransferLit {
+                role: role.to_string(),
+                property: property.to_string(),
+                positive,
+            };
+            kb.transfers.push(TransferDef {
+                id: format!("{op}-of-{needs}"),
+                name: String::new(),
+                operator: op.to_string(),
+                axioms: vec![],
+                rule: None,
+                rule_property: None,
+                conditions: vec![],
+                clauses: gives
+                    .into_iter()
+                    .map(|(property, value)| TransferClause {
+                        literals: vec![lit("arg1", needs, false), lit("result", property, value)],
+                        conditions: vec![],
+                        lean: Some(format!("{op}_{needs}")),
+                    })
+                    .collect(),
+                lean: Some(format!("{op}_{needs}")),
+                lean_proof: None,
+                lean_expr: None,
+                forward_lean_expr: None,
+                lean_modules: vec![],
+                hypothetical: false,
+            });
+        }
+        let engine = QueryEngine::from_kb(kb);
+        for input in [
+            // Every named space is Hausdorff, so only a construction such as double(I) can be x.
+            "exists(x, biconnected(cone(x)) & ~t2(x))",
+            // No seed space is noncompact, so every member comes from the candidate search.
+            "exists(f : family, forall(x in f, ~compact(x) & t2(x)) & ~metrizable(prod(f)))",
+        ] {
+            let query = engine.parse(input).unwrap();
+            let run = |deadline| {
+                let budget = SearchBudget::default();
+                prover::evaluate_query_within(&query, &engine.index, budget, false, deadline)
+            };
+            let ample = 1_000_000;
+            let deadline = search::Deadline::after_checks(ample);
+            assert!(matches!(run(deadline).unwrap(), QueryResult::Yes { .. }), "{input}");
+            for checks in 0..ample - deadline.checks_left() {
+                // Either a time-out or the full answer.
+                if let Ok(cut) = run(search::Deadline::after_checks(checks)) {
+                    assert!(matches!(cut, QueryResult::Yes { .. }), "{input}: {checks} checks");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn test_a_time_out_in_a_family_member_search_is_an_error() {
+        // No seed space is noncompact, so every member comes from the candidate search.
+        let exists = "exists(f : family, forall(x in f, ~compact(x) & t2(x)) & ~metrizable(prod(f)))";
+        let forall = "forall(f : family, forall(x in f, ~compact(x) & t2(x)) -> metrizable(prod(f)))";
+        let engine = QueryEngine::from_kb(sample_kb());
+        for input in [exists, forall] {
+            let query = engine.parse(input).unwrap();
+            let run = |deadline| {
+                let budget = SearchBudget::default();
+                prover::evaluate_query_within(&query, &engine.index, budget, false, deadline)
+            };
+            let ample = 1_000_000;
+            let deadline = search::Deadline::after_checks(ample);
+            let full = run(deadline).unwrap();
+            assert_eq!(matches!(full, QueryResult::Yes { .. }), input == exists, "{input}");
+            assert_eq!(matches!(full, QueryResult::No { .. }), input == forall, "{input}");
+            let used = ample - deadline.checks_left();
+            assert!(used > 0);
+            for checks in 0..used {
+                let cut = run(search::Deadline::after_checks(checks));
+                let Err(message) = cut else {
+                    panic!("{input} stopped after {checks} checks: {cut:?}");
+                };
+                assert!(message.starts_with("query timed out after"), "{message}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_ordinary_limits_do_not_mark_the_matches_incomplete() {
+        let mut kb = sample_kb();
+        for i in 0..150 {
+            let mut sp = kb.spaces[0].clone();
+            sp.id = format!("interval-{i}");
+            sp.aliases = vec![];
+            kb.spaces.push(sp);
+        }
+        let engine = QueryEngine::from_kb(kb);
+        let run = |input: &str, max_witnesses| {
+            let budget = SearchBudget { max_witnesses: Some(max_witnesses), ..ALL_MATCHES };
+            serde_json::to_value(engine.run(input, budget, true).unwrap()).unwrap()
+        };
+        // Enough examples found, for one variable and for two.
+        for input in ["exists(x, t2(x) & |x| >= c)", "exists(x, y, connected(x) & embeds(x, y))"] {
+            let res = run(input, 2);
+            assert_eq!(res["matches"].as_array().unwrap().len(), 2);
+            assert_eq!(res["matches_incomplete"], false);
+        }
+        // The cap of 120 checked spaces.
+        let res = run("exists(x, t2(x) & |x| >= c)", 500);
+        assert!(res["matches"].as_array().unwrap().len() <= 120);
+        assert_eq!(res["matches_incomplete"], false);
     }
 }

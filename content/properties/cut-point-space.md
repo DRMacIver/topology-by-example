@@ -18,3 +18,7 @@ forms:
 
 A **cut-point space** is a nonempty space in which every point is a
 [cut point](has-cut-point.md).
+
+## Motivation
+
+In a cut-point space the removal of any single point disconnects the space, as happens for the [real line](../spaces/real-line/index.md). No cut-point space is [compact](../theorems/cut-point-space-implies-not-compact.md). In a [homogeneous](homogeneous.md) connected space one cut point is enough, because then [every point is a cut point](../theorems/homogeneous-has-cut-point-implies-cut-point-space.md). Having all points as cut points is far stronger than having [one](../theorems/cut-point-space-implies-has-cut-point.md): the [unit interval](../spaces/unit-interval/index.md) has cut points, but its endpoints are not among them.

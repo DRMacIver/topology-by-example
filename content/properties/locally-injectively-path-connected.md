@@ -28,6 +28,10 @@ injectively path connected sets, then every open set is the union of the open in
 subsets it contains; conversely, the members of a base of open injectively path connected sets
 containing a point $x$ form a neighbourhood base at $x$.
 
+## Motivation
+
+This is the local form of [injective path connectedness](injectively-path-connected.md): each point has arbitrarily small open neighbourhoods in which any two distinct points are joined by an injective path. It implies [local path connectedness](../theorems/locally-injectively-path-connected-implies-locally-path-connected.md), and in [Hausdorff](t2.md) spaces the two are equivalent. In general they differ: the [Sierpiński space](../spaces/sierpinski-space/index.md) is locally path connected but contains no injective paths. The property is weaker than [local arc connectedness](../theorems/locally-arc-connected-implies-locally-injectively-path-connected.md).
+
 ## Conventions
 
 - Some authors call this property *locally arc connected*, using "arc" for an

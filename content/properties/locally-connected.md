@@ -59,3 +59,7 @@ in $W$ of some point of $W$. For $y \in C$, some connected neighbourhood $M$ of 
 lies in $W$; then $C \cup M$
 is connected, so $M \subseteq C$. So $C$ is a neighbourhood of each of its
 points, hence open, and the previous characterisation applies.
+
+## Motivation
+
+In a locally connected space every point has arbitrarily small connected neighbourhoods. It follows that the [components are open](../theorems/locally-connected-implies-open-components.md), so the space is the disjoint sum of its components. Every [locally path connected](../theorems/locally-path-connected-implies-locally-connected.md) space is locally connected. The property is independent of [connectedness](connected.md): the [topologist's sine curve](../spaces/topologists-sine-curve/index.md) is connected but not locally connected, and an infinite [discrete](../theorems/discrete-implies-locally-connected.md) space is locally connected but not connected.

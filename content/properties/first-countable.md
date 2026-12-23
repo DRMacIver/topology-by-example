@@ -37,6 +37,10 @@ countable neighbourhood base generates it, and conversely the finite
 intersections of a countable generating family (with the empty intersection
 taken to be $X$) form a countable neighbourhood base.
 
+## Motivation
+
+In a first countable space sequences suffice to describe closures and continuity. Every [metrizable](../theorems/metrizable-implies-first-countable.md) space and every [second countable](../theorems/second-countable-implies-first-countable.md) space is first countable. The property implies the weaker conditions phrased in terms of sequences or countable sets, such as being [Fréchet–Urysohn](../theorems/first-countable-implies-frechet-urysohn.md), [sequential](sequential.md) and [countably tight](countable-tightness.md). The [sequential fan](../spaces/sequential-fan/index.md) is Fréchet–Urysohn but not first countable.
+
 ## Conventions
 
 - Some authors define first countability with a countable local base of open

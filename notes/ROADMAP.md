@@ -36,7 +36,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - **Complete** classification of 30 central properties over arbitrary topological spaces.
    - 104 exclusion theorems leave **1,467** candidate profiles: **1,456** realised in ZFC and **11** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
    - Supersedes the earlier 28-property incomplete seventh study and gives both metrizable biconnected profiles without dispersion points in ZFC (`Spaces/CantorTreeBiconnected`).
-2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.25.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
+2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.26.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
    - Classifies 28 cardinal, convergence, hereditary, Banach-space (Corson, Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and structural properties.
    - Of **598** candidates, **192** have unconditional witnesses (188 in the study and ten in `CompactExtraProfiles`, with six in both). Of the **270** other witnessed profiles, **217** have opposing exclusions in certified models, including nine additional cases via the [two-column principle](../content/axioms/cohen-two-columns.md) in the Cohen model. Products with the slalom compactum replace three Suslin-tree constructions. MA(ℵ₁) gives separability for radial ccc compacta and excludes three further profiles. This leaves **53** without a certified exclusion. Models of Dow and of Dow and Tall give **32** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). This leaves **21** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
    - The separable continuum of `CompactOscillation` admits no nontrivial convergent sequence. Three pointed cones using it give unconditional connected profiles containing a copy of $\beta\mathbb{N}$.
@@ -61,7 +61,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***[Weak Separation and Compact Subsets](../monographs/wip/weak-separation/)*** (`weak-separation`, `v0.2.0`) covers all 249 candidate profiles of 15 properties under diamond. There are 218 ZFC constructions and 10 opposite outcomes under diamond versus PFA with $\mathfrak t=\mathfrak c$ (relative to a supercompact on the latter side). The 21 remaining conditional profiles [reduce to four by finite sums](weak-separation-overnight.md).
    - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.9.0`): 19 algebraic, dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis (**443** candidates, **320** ZFC witnesses, top homology of homogeneous complexes, Hurewicz and Mayer–Vietoris homology obstructions, and 1-dimensional finite connected graph classification).
    - ***Other Properties*** (`other-properties`, `v0.11.0`): 26-property merge of the six earlier smaller studies (**4,074** ZFC, **101** independent and **216** conditional out of **5,220** candidates).
-   - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **3,819** ZFC witnesses and **673** conditional ones among **8,278** candidates. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
+   - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **3,819** ZFC witnesses and **1,446** conditional ones among **8,278** candidates. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
 
 ### Artinian spaces
 
@@ -84,6 +84,14 @@ using recorded consistency results and 107 requiring a measurable
 cardinal, of which 13 also require failure of CH. Use
 `uv run python -m notes.partitions.classify` with optional signed
 property identifiers to look up completions and their cardinal conditions.
+
+### The Baire property
+
+[85 candidate theorems](baire/README.md) of the form "these two or three
+properties imply Baire" are resolved: 79 are false in ZFC, 4 are true and 2 depend
+on the axioms of set theory. Most combinations of main properties that do not yet
+decide the Baire property are still open. The next step is to score further candidates
+against these, starting with what the new spaces leave open.
 
 ### Finite spaces study
 

@@ -52,6 +52,10 @@ Equivalently, every subspace of $X$ is [normal](normal.md).
 The second argument uses only the normality of the open subspace $S$, so $X$ is
 completely normal exactly when every open subspace of $X$ is normal.
 
+## Motivation
+
+A subspace of a [normal](normal.md) space need not be normal, and complete normality repairs this: it is [inherited by every subspace](../theorems/subspace-completely-normal.md). Every [perfectly normal](../theorems/perfectly-normal-implies-completely-normal.md) space is completely normal, and so is every [linearly orderable](../theorems/linearly-orderable-implies-completely-normal.md) one. The [Tychonoff plank](../spaces/tychonoff-plank/index.md) is normal but not completely normal: removing its corner point gives the [deleted Tychonoff plank](../spaces/deleted-tychonoff-plank/index.md), which is not normal.
+
 ## Conventions
 
 - Completely normal spaces are also called *hereditarily normal*.

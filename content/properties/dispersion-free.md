@@ -17,3 +17,7 @@ forms:
 A space $X$ is **dispersion-free** if it [has no dispersion point](has-dispersion-point.md):
 there is no point $p \in X$ such that $X$ is connected and $X \setminus \{p\}$ is totally
 disconnected.
+
+## Motivation
+
+A [dispersion point](has-dispersion-point.md) is a point whose removal turns a connected space into a totally disconnected one. Dispersion-free spaces are those without such a point. Every space that is not [connected](connected.md) is dispersion-free, and so is every [cut-point space](cut-point-space.md), for example the [real line](../spaces/real-line/index.md). The [Knaster–Kuratowski fan](../spaces/knaster-kuratowski-fan/index.md) is not dispersion-free.

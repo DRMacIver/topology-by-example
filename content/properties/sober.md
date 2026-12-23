@@ -20,3 +20,7 @@ A nonempty closed subset $F$ of a topological space $X$ is *[irreducible](../glo
 A space $X$ is **sober** if every nonempty irreducible closed subset of $X$ has a unique generic point.
 
 Equivalently, $X$ is [T₀](t0.md) and every nonempty irreducible closed subset of $X$ has at least one generic point: uniqueness of generic points for all singletons $\overline{\{x\}}$ is equivalent to distinct points having distinct closures, which is T₀, and conversely in a T₀ space any two generic points of the same closed set have identical closures and must coincide.
+
+## Motivation
+
+In a sober space every irreducible closed set is the closure of exactly one point, so the points can be recovered from the lattice of open sets. The property lies between the [Hausdorff](../theorems/t2-implies-sober.md) and [T₀](../theorems/sober-implies-t0.md) axioms. It is unrelated to [T₁](t1.md): the [Sierpiński space](../spaces/sierpinski-space/index.md) is sober but not T₁, and the [cofinite topology on the natural numbers](../spaces/cofinite-naturals/index.md) is T₁ but not sober. Without the T₀ axiom one speaks of [quasi-sober](../theorems/sober-implies-quasi-sober.md) spaces.

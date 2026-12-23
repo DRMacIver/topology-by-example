@@ -32,3 +32,7 @@ $A$: if a single point appears cofinally often in a converging transfinite
 sequence then the one-point sequence consisting of that point converges to $x$,
 and otherwise ordering the occurring values by their strict upper bounds yields
 an injective cofinal subsequence.
+
+## Motivation
+
+In a radial space every point in the closure of a set is the limit of a transfinite sequence from the set. The property extends the [Fréchet–Urysohn](../theorems/frechet-urysohn-implies-radial.md) one, which uses ordinary sequences, and it holds in every [linearly orderable](../theorems/linearly-orderable-implies-radial.md) space. The [one-point extension of $\omega_1$](../spaces/omega-one-plus-one/index.md) is radial but not Fréchet–Urysohn. With [countable tightness](../theorems/radial-countable-tightness-implies-frechet-urysohn.md) ordinary sequences suffice again. The weaker [pseudoradial](../theorems/radial-implies-pseudoradial.md) property allows the process to be repeated.

@@ -679,14 +679,15 @@ def count_pending(th: TheoryCNF, eng: OperatorEngine, props: tuple[str, ...],
     if not cubes.pending:
         return None
     proj = None if len(props) == th.nvars else props
-    variables = [th.var[p] for p in props]
-    waiting = replace(cubes, excluded=())
+    # A row lies in a cube if it agrees with the cube on the properties that the cube settles.
+    bit = {th.var[p]: 1 << i for i, p in enumerate(props)}
+    settled = {(sum(bit[abs(lit)] for lit in cl), sum(bit[-lit] for lit in cl if lit < 0))
+               for cl in cubes.pending}
     return PendingCount(
         outside_zfc=th.count_zfc(proj, extra_clauses=cubes.pending)[0],
         outside_cons=th.count_all_conditional_union(proj, extra_clauses=cubes.pending)[0],
         witnessed_outside=sum(
-            not waiting.blocks({v if (row >> i) & 1 else -v for i, v in enumerate(variables)})
-            for row in witnessed
+            all(row & mask != values for mask, values in settled) for row in witnessed
         ),
     )
 

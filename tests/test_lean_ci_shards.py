@@ -789,9 +789,63 @@ def test_artifact_poll_slows_on_stalls_and_remembers_low_quota(monkeypatch):
     monkeypatch.setattr(shards.random, "uniform", lambda *_: 0.0)
     poll = shards._ArtifactPoll(2.5)
     assert [poll.next_delay(n, None) for n in (1, 1, 1, 1, 1, 2)] == [2.5, 5, 10, 12, 12, 2.5]
-    assert poll.next_delay(3, 150) == 12
-    assert poll.next_delay(4, None) == 12
-    assert poll.next_delay(5, 900) == 2.5
+    assert poll.next_delay(3, 150) == 20
+    assert poll.next_delay(4, None) == 20
+    assert poll.next_delay(5, 50) == 40
+    assert poll.next_delay(6, 900) == 2.5
+
+
+def test_artifact_poll_is_slow_while_many_uploads_are_missing(monkeypatch):
+    shards = _load_shards_module()
+    monkeypatch.setattr(shards.random, "uniform", lambda *_: 0.0)
+    poll = shards._ArtifactPoll(2.5)
+    assert [poll.next_delay(1, None, 16) for _ in range(5)] == [8, 16, 32, 60, 60]
+    assert poll.next_delay(5, None, 12) == 8
+    assert poll.next_delay(15, None, 2) == 2.5
+
+
+def test_github_api_json_waits_for_a_spent_quota_to_reset(monkeypatch):
+    import io
+    import urllib.error
+
+    shards = _load_shards_module()
+    now = [1000.0]
+    monkeypatch.setattr(shards.time, "time", lambda: now[0])
+    monkeypatch.setattr(shards.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(shards.time, "sleep", lambda s: now.__setitem__(0, now[0] + s))
+    reset = 1900
+
+    def spent(req, timeout=30):
+        if now[0] >= reset:
+            return io.BytesIO(b"{}")
+        raise urllib.error.HTTPError(
+            req.full_url, 403, "Forbidden",
+            {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": str(reset)}, io.BytesIO(b""))
+
+    class _Resp(io.BytesIO):
+        headers: dict[str, str] = {}
+
+    monkeypatch.setattr(
+        shards._HTTP_OPENER, "open",
+        lambda req, timeout=30: _Resp(spent(req).read()))
+    assert shards._github_api_json("https://api.github.com/x", "tok")[0] == {}
+    assert reset <= now[0] < reset + 70
+
+    # It gives up when the reset is too far away, and at once on other refusals.
+    now[0], reset = 1000.0, 9000
+    with pytest.raises(RuntimeError, match="403"):
+        shards._github_api_json("https://api.github.com/x", "tok")
+    assert now[0] < 1000 + 1200 + 400
+
+    def refused(req, timeout=30):
+        raise urllib.error.HTTPError(
+            req.full_url, 403, "Forbidden", {"X-RateLimit-Remaining": "700"}, io.BytesIO(b""))
+
+    monkeypatch.setattr(shards._HTTP_OPENER, "open", refused)
+    now[0] = 1000.0
+    with pytest.raises(RuntimeError, match="403"):
+        shards._github_api_json("https://api.github.com/x", "tok", retries=2)
+    assert now[0] < 1010
 
 
 def test_wave_artifact_listing_stops_only_after_all_current_outputs(monkeypatch):

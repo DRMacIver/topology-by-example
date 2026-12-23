@@ -19,3 +19,7 @@ A space is **locally $1$-Euclidean** if every point has an open
 neighbourhood homeomorphic to an open subset of $\mathbb R$.
 One can shrink the image to an open interval about the chosen point,
 so the neighbourhood may be taken homeomorphic to the whole line.
+
+## Motivation
+
+This is the one-dimensional case of being [locally $n$-Euclidean](../theorems/locally-one-euclidean-implies-locally-n-euclidean.md): every point has a neighbourhood like the real line. The [real line](../spaces/real-line/index.md) and the [circle](../spaces/circle/index.md) are the familiar examples. The [long line](../spaces/long-line/index.md) and the [line with two origins](../spaces/line-two-origins/index.md) are less familiar ones, which are not metrizable. Every such space is [locally orderable](../theorems/locally-one-euclidean-implies-locally-orderable.md).

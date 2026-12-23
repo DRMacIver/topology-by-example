@@ -18,3 +18,7 @@ group $\pi_1(X, x)$ is finitely generated at every basepoint $x \in X$.
 
 Every space with a [finite fundamental group](finite-fundamental-group.md) has
 a finitely generated fundamental group.
+
+## Motivation
+
+This is a finiteness condition on the loops in a space: at each basepoint, finitely many loops generate the fundamental group. It holds in every [compact CW-complex](../theorems/cw-compact-implies-finitely-generated-pi1.md) and in every space with [finite fundamental groups](../theorems/finite-fundamental-group-implies-finitely-generated-fundamental-group.md). The [circle](../spaces/circle/index.md) has the property with an infinite group. The [Hawaiian earring](../spaces/hawaiian-earring/index.md) fails it, although it is compact and metrizable.

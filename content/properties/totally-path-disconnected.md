@@ -30,6 +30,10 @@ $t \in [0, 1]$, the map $s \mapsto \gamma(st)$ is a path from $\gamma(0)$ to
 $\gamma(t)$, so $\gamma(t) = \gamma(0)$. Conversely, a constant path from $x$ to
 $y$ has $x = \gamma(0) = \gamma(1) = y$.
 
+## Motivation
+
+In a totally path disconnected space every path is constant. This is weaker than [total disconnectedness](totally-disconnected.md), since there are connected spaces with more than one point in which every path is constant. The [Knaster–Kuratowski fan](../spaces/knaster-kuratowski-fan/index.md) and the [pseudo-arc](../spaces/pseudo-arc/index.md) are examples, and the second is even compact. Such a space has trivial homotopy groups at every point, so in particular it is [aspherical](../theorems/totally-path-disconnected-implies-aspherical.md).
+
 ## Conventions
 
 - This property is also called *totally pathwise disconnected*.
