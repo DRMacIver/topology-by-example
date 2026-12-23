@@ -1,8 +1,9 @@
 # The known 34-cubes are maximal
 
 There are [sixty 34-cubes](torsion.md#sixty-projections-of-one-family) that come from the
-[orbit construction](growth.md#the-h-space-extension-to-34). None of the 312 counted
-properties can be added to any of them. Assuming the consistency of the Proper Forcing Axiom, the same holds
+[orbit construction](growth.md#the-h-space-extension-to-34). None of the other
+properties counted in the bounds before [39 were dropped](frontier.md) can be added to any of them. There
+were 312 in all. Assuming the consistency of the Proper Forcing Axiom, the same holds
 for a further [twelve 34-cubes](#twelve-cubes-with-countable-tightness). The witnesses
 themselves all work in ZFC.
 
@@ -14,7 +15,7 @@ Together these 72 cubes have 20,016 pairs of a cube and an additional property, 
 ## The argument
 
 A set of properties is full if every assignment on it has a ZFC witness. Each cube has 34 of the
-312 counted properties. For each orbit cube $Q$ and each of the other 278 properties $p$, the
+312 properties. For each orbit cube $Q$ and each of the other 278 properties $p$, the
 [certificate](maximality.json) and its [supplement](weight-maximality.json) give signs on $p$
 and some members of $Q$ that have no ZFC witness. So $Q\cup\{p\}$ is not full. This covers
 all 16,680 pairs $(Q,p)$, giving 16,440 distinct sets of 35 properties.

@@ -13,6 +13,11 @@ between 34 and 42.** A maximum-size full cube has not been established.
 * **No full cube of size 35 is known.** The closest one found
   [lacks two spaces](beta-nat/README.md).
 
+These statements concern the 312 properties counted in the bounds at that date. The 39 later
+[dropped from the bounds](../../data/row-awards/README.md#dropping-properties-from-the-bounds) include
+the cardinality bound $2^{\mathfrak c}$, which every known 34-cube observes. Among the 273 properties
+still counted, the largest known full cube has size 33, and 43 remains impossible.
+
 "Paper" below means an informal proof that is not in Lean.
 
 ## Sets of 35 one swap away

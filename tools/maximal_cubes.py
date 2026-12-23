@@ -1,4 +1,4 @@
-"""Check that no counted property extends the 34-cubes. See notes/full-cubes/maximality.md.
+"""Check that no property in the scope extends the 34-cubes. See notes/full-cubes/maximality.md.
 
 Each entry of the certificate forbids signs on at most one property outside
 a cube and names the theorems that exclude them. The checker reads these
@@ -26,6 +26,8 @@ TIGHT_CERTIFICATE = DIRECTORY / "tight-maximality.json"
 SWITCHES = frozenset({"homeomorphism-fixed-point-property", "euler-characteristic-zero"})
 CH = frozenset({"ch"})
 PFA = frozenset({"pfa", "continuum-aleph-two"})
+#: Never counted in the bounds, so not a candidate coordinate.
+OUTSIDE = frozenset({"k-analytic"})
 
 
 def cubes():
@@ -87,6 +89,11 @@ def refuted(clauses, row):
         return not sat.solve(assumptions=[lit(p, v) for p, v in row.items()])
 
 
+def scope(content):
+    """The possible coordinates, including those later dropped from the bounds."""
+    return content.properties.keys() - OUTSIDE
+
+
 def check(content, certificate, family=None):
     """Return the additions, indexed by cube and property, left by the certificate."""
     contexts = [theorems(content, axioms) for axioms in (CH, PFA)]
@@ -105,7 +112,7 @@ def check(content, certificate, family=None):
                 raise ValueError(f"excluded signs inside a full cube: {entry['forbidden']}")
             if len(outside) == 1:
                 done |= outside
-        left.extend((q, p) for p in sorted(content.counted_properties.keys() - q - done))
+        left.extend((q, p) for p in sorted(scope(content) - q - done))
     return left
 
 
@@ -156,7 +163,7 @@ def _search(content, todo, axioms, rng, tries):
 def generate(content, *, seed=3, tries=2000):
     """Search without set-theoretic axioms first, then use CH for the additions left."""
     rng = Random(seed)
-    todo = {(q, p) for q in cubes() for p in content.counted_properties if p not in q}
+    todo = {(q, p) for q in cubes() for p in scope(content) if p not in q}
     certificate, left = _search(content, todo, frozenset(), rng, tries)
     more, left = _search(content, left, CH, rng, tries)
     if left:
@@ -194,7 +201,7 @@ def main():
     used = {t for e in certificate for t in e["theorems"]}
     print(f"{len(family)} cubes, {len(certificate)} certificate entries, {len(used)} theorems "
           f"({len(used - theorems(content).keys())} conditional), "
-          f"{len(left)} additions left among {len(content.counted_properties)} properties")
+          f"{len(left)} additions left among {len(scope(content))} properties")
     if left:
         raise SystemExit(1)
 

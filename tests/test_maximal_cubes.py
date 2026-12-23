@@ -63,3 +63,9 @@ def test_a_pattern_needs_its_theorems(real_content, certificate):
         maximal_cubes.check(real_content, [{**entry, "theorems": []}])
     with pytest.raises(ValueError, match="not a Lean implication"):
         maximal_cubes.check(real_content, [{**entry, "theorems": ["no-such-theorem"]}])
+
+
+@pytest.mark.integration
+def test_scope_keeps_the_properties_dropped_from_the_bounds(real_content):
+    assert {"cardinality-at-most-2-to-c", "closed-discrete-continuum"} <= maximal_cubes.scope(real_content)
+    assert "k-analytic" not in maximal_cubes.scope(real_content)
