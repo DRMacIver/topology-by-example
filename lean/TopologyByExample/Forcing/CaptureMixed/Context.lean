@@ -92,6 +92,18 @@ def Bounded (L : Layout M) (X : ZFSet.{u}) {i} (hi : i ∈ L.δ) :=
       ∃ Z ∈ W, IsCountableIn W Z ∧
         ∀ z, z ∈ Z ↔ ∃ D ∈ N, D ⊆ P.P ∧ P.IsDense D ∧ z = D ∩ N
 
+/-- The corresponding transfer for the successor order, which is
+already constructed before the last horizontal step. -/
+def TransferNext (L : Layout M) (X : ZFSet.{u}) {j} (hj : j ∈ L.δ)
+    (hi : insert j j ∈ L.δ) :=
+  ∀ G, ∀ hg : IsGeneric (L.hor hi) G, ∀ θ K, Model M.carrier θ K → X ⊆ K →
+    insert j j ∈ K → j ∈ K →
+      let P := L.order hg
+      let N := genericSubmodel (L.hor hj) K (part (L.hor hj) G)
+      let N' := genericSubmodel (L.hor hi) K G
+      (∀ p ∈ P.P, p ∈ N' → p ∈ N) ∧
+        ∀ p, IsNGenericIn (L.world hg).carrier P N p → IsNGenericIn (L.world hg).carrier P N' p
+
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
