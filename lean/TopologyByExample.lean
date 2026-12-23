@@ -4499,6 +4499,7 @@ public import TopologyByExample.Theorems.SmallCoverStrategies
 public import TopologyByExample.Theorems.SplittingCategory
 public import TopologyByExample.Theorems.SplittingCompactness
 public import TopologyByExample.Theorems.SpreadExteriorDensity
+public import TopologyByExample.Theorems.SpreadLindelofPFA
 public import TopologyByExample.Theorems.StarFiniteGame
 public import TopologyByExample.Theorems.StarOrbits
 public import TopologyByExample.Theorems.StickyApplications
@@ -4680,6 +4681,7 @@ public import TopologyByExample.Theorems.HairyDendrite
 public import TopologyByExample.Theorems.HalfLineCharts
 public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
+public import TopologyByExample.Theorems.HereditarilyLindelofDiagonal
 public import TopologyByExample.Theorems.HereditarilyParacompactSober
 public import TopologyByExample.Theorems.HereditaryCardinality
 public import TopologyByExample.Theorems.HereditaryCovering
@@ -4969,6 +4971,10 @@ public import TopologyByExample.Theorems.NetworkPairs
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
+public import TopologyByExample.Theorems.NoSGame
+public import TopologyByExample.Theorems.NoSModels
+public import TopologyByExample.Theorems.NoSTopology
+public import TopologyByExample.Theorems.NoSTrees
 public import TopologyByExample.Theorems.NoetherianCountability
 public import TopologyByExample.Theorems.NoetherianDispersion
 public import TopologyByExample.Theorems.NoetherianLocallyPathConnected
