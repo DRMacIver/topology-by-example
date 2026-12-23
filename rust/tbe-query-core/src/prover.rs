@@ -210,8 +210,6 @@ struct ProverState<'a> {
         &'a [CompiledDeltaImp],
         &'a HashSet<usize>,
     )>,
-    /// Set when the deadline dropped candidates without `prove` returning an error.
-    dropped_by_deadline: bool,
 }
 
 impl<'a> ProverState<'a> {
@@ -228,18 +226,13 @@ impl<'a> ProverState<'a> {
             allowed_named_spaces: None,
             record_forced: None,
             delta_prune: None,
-            dropped_by_deadline: false,
         }
     }
 
     /// [`Self::prove`] for best-effort work: `Err(())` if the deadline stopped the search before
     /// it found a proof (the deadline is the only source of errors in `prove`).
     fn prove_or_time_out(&mut self, env: &DpllEnv, goal: &Formula) -> Result<Option<ProofNode>, ()> {
-        match self.prove(env, goal, &[], &[]) {
-            Ok(None) if self.dropped_by_deadline => Err(()),
-            Ok(found) => Ok(found),
-            Err(_) => Err(()),
-        }
+        self.prove(env, goal, &[], &[]).map_err(|_| ())
     }
 
     fn with_allowed_spaces(mut self, allowed: HashSet<String>) -> Self {
@@ -1018,7 +1011,7 @@ impl<'a> ProverState<'a> {
                     let mut c_budget = self.budget;
                     c_budget.max_candidates_per_var = c_budget.max_candidates_per_var.min(6);
                     c_budget.max_construction_depth = 0;
-                    match generate_space_candidates(
+                    let found = generate_space_candidates(
                         env,
                         mem_var,
                         mem_body,
@@ -1028,17 +1021,13 @@ impl<'a> ProverState<'a> {
                         c_budget,
                         self.deadline,
                         self.allowed_named_spaces.as_ref(),
-                    ) {
-                        Ok(found) => {
-                            for c in found {
-                                if let SpaceExpr::Named { ref id } = c {
-                                    if seen.insert(id.clone()) {
-                                        cands.push(c);
-                                    }
-                                }
+                    )?;
+                    for c in found {
+                        if let SpaceExpr::Named { ref id } = c {
+                            if seen.insert(id.clone()) {
+                                cands.push(c);
                             }
                         }
-                        Err(_) => self.dropped_by_deadline = true,
                     }
                 } else {
                     for seed in priority_seeds {
@@ -2810,7 +2799,6 @@ fn solve_in_context(
     let pos_has_exists = has_quantifier(&pos_nnf, Quantifier::Exists);
     let neg_has_exists = has_quantifier(&neg_nnf, Quantifier::Exists);
 
-    let mut dropped = false;
     let prefer_neg_first = (!neg_has_exists && pos_has_exists)
         || (matches!(neg_nnf, Formula::Quant { quant: Quantifier::Forall, .. })
             && matches!(pos_nnf, Formula::Quant { quant: Quantifier::Exists, .. }));
@@ -2823,7 +2811,6 @@ fn solve_in_context(
         if let Some(proof) = p_neg.prove(&base_env, &neg_nnf, &[], &[])? {
             return Ok(Some((false, proof)));
         }
-        dropped |= p_neg.dropped_by_deadline;
         let mut p_pos = match record_forced.as_deref_mut() {
             Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
             None => ProverState::new(kb, budget, deadline),
@@ -2831,7 +2818,6 @@ fn solve_in_context(
         if let Some(proof) = p_pos.prove(&base_env, &pos_nnf, &[], &[])? {
             return Ok(Some((true, proof)));
         }
-        dropped |= p_pos.dropped_by_deadline;
     } else {
         let mut p_pos = match record_forced.as_deref_mut() {
             Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
@@ -2840,7 +2826,6 @@ fn solve_in_context(
         if let Some(proof) = p_pos.prove(&base_env, &pos_nnf, &[], &[])? {
             return Ok(Some((true, proof)));
         }
-        dropped |= p_pos.dropped_by_deadline;
         let mut p_neg = match record_forced.as_deref_mut() {
             Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
             None => ProverState::new(kb, budget, deadline),
@@ -2848,10 +2833,6 @@ fn solve_in_context(
         if let Some(proof) = p_neg.prove(&base_env, &neg_nnf, &[], &[])? {
             return Ok(Some((false, proof)));
         }
-        dropped |= p_neg.dropped_by_deadline;
-    }
-    if dropped {
-        deadline.check()?;
     }
     Ok(None)
 }
@@ -5370,34 +5351,24 @@ mod tests {
 
     #[test]
     fn a_search_that_dropped_candidates_counts_as_timed_out() {
-        // No seed space is noncompact, so every member comes from the candidate search, whose
-        // time-out `prove` does not return.
+        // No seed space is noncompact, so every member comes from the candidate search.
         let engine = crate::QueryEngine::from_kb(crate::tests::sample_kb());
         let query = engine
             .parse("exists(f : family, forall(x in f, ~compact(x) & t2(x)) & ~metrizable(prod(f)))")
             .unwrap();
         let goal = query.formula.to_nnf();
         let env = DpllEnv::new(&engine.index, HashSet::new());
-        let budget = SearchBudget::default();
+        let run = |deadline| {
+            ProverState::new(&engine.index, SearchBudget::default(), deadline)
+                .prove_or_time_out(&env, &goal)
+        };
         let ample = 1_000_000;
         let deadline = Deadline::after_checks(ample);
-        let mut prover = ProverState::new(&engine.index, budget, deadline);
-        let full = prover.prove(&env, &goal, &[], &[]).unwrap();
-        assert!(!prover.dropped_by_deadline);
-
-        let mut dropped = false;
-        for checks in 0..ample - deadline.checks_left() {
-            let deadline = Deadline::after_checks(checks);
-            let mut prover = ProverState::new(&engine.index, budget, deadline);
-            let result = prover.prove_or_time_out(&env, &goal);
-            if let Ok(found) = &result {
-                assert_eq!(found.is_some(), full.is_some(), "stopped after {checks} checks");
-            }
-            if prover.dropped_by_deadline {
-                assert!(!matches!(result, Ok(None)), "stopped after {checks} checks");
-                dropped = true;
-            }
+        assert!(run(deadline).unwrap().is_some());
+        let used = ample - deadline.checks_left();
+        assert!(used > 0);
+        for checks in 0..used {
+            assert!(run(Deadline::after_checks(checks)).is_err(), "stopped after {checks} checks");
         }
-        assert!(dropped);
     }
 }
