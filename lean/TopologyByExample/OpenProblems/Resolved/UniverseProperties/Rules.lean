@@ -44,8 +44,8 @@ The rules with conclusion `C`, `L`, `N` or `K` and hypothesis `Co` use the theor
 Veličković that Martin's axiom holds at `ℵ₁` if every ccc poset of size at most `ℵ₁` has precaliber
 `ℵ₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -450,6 +450,21 @@ theorem not_Me_imp_not_Mp (h : ¬Me) : ¬Mp :=
 theorem TC_imp_not_Mp (h : TC) : ¬Mp :=
   dominatingNumber_le_reapingNumber_imp_not_Mp <| (dominatingNumber_le_continuum.trans h.ge).trans
     (CardinalCharacteristics.towerNumber_le_boundingNumber.trans boundingNumber_le_reapingNumber)
+
+/-- A dominating family of size at most ℵ₂ bounds the splitting number. -/
+theorem D2_imp_S2 (h : dominatingNumber ≤ ℵ_ 2) : splittingNumber ≤ ℵ_ 2 :=
+  splittingNumber_le_dominatingNumber.trans h
+
+/-- A dominating family of size at most ℵ₂ and a large bounding number rule out
+the Menger product property. -/
+theorem D2_Hu_imp_not_Mp (h : dominatingNumber ≤ ℵ_ 2) (hb : Hu) : ¬Mp :=
+  dominatingNumber_le_reapingNumber_imp_not_Mp
+    (h.trans ((aleph_two_le (Hu_iff.mp hb)).trans boundingNumber_le_reapingNumber))
+
+/-- The analogous conclusion follows when the covering number for category is large. -/
+theorem D2_R_imp_not_Mp (h : dominatingNumber ≤ ℵ_ 2) (hr : R) : ¬Mp :=
+  dominatingNumber_le_reapingNumber_imp_not_Mp
+    (h.trans ((aleph_two_le (R_iff.mp hr)).trans ScaleSets.meagreCoveringNumber_le_reapingNumber))
 
 /-- Rule `~bounding-number-aleph-one, continuum-aleph-two => ~Mp`. -/
 theorem not_boundingNumber_eq_and_C2_imp_not_Mp (h : ¬boundingNumber = ℵ₁) (hc : C2) : ¬Mp :=

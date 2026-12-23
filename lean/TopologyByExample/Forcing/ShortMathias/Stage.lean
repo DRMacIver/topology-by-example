@@ -24,7 +24,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers
+namespace TopologyByExample.Forcing.ShortMathias
 
 open TransitiveModel CanjarIteration IndependentSplitting
 
@@ -141,4 +141,4 @@ theorem Stage.exists_unsplit (h : Stage N O ZFSet.omega R) (hO : O ∈ N) (hR : 
       have hw := (ZFSet.mem_sep.mp ha).1
       exact ZFSet.mem_sdiff.mpr ⟨hw, h ζ hζ hζη a hw hka he⟩
 
-end TopologyByExample.Forcing.TripleTowers
+end TopologyByExample.Forcing.ShortMathias

@@ -97,6 +97,10 @@ rules:
 - {rule: 'F => E', theorem: TopologyByExample.UniverseProperty.F_imp_E}
 - {rule: 'SL => ~I', theorem: TopologyByExample.UniversePrinciple.SL_imp_not_I}
 - {rule: 'S2, P2 => ~T', theorem: TopologyByExample.UniverseRules.S2_and_P2_imp_not_T}
+- {rule: 'S2, P2 => SL', theorem: TopologyByExample.UniversePrinciple.S2_and_P2_imp_SL}
+- {rule: 'D2 => S2', theorem: TopologyByExample.UniverseProperty.D2_imp_S2}
+- {rule: 'D2, Hu => ~Mp', theorem: TopologyByExample.UniverseProperty.D2_Hu_imp_not_Mp}
+- {rule: 'D2, R => ~Mp', theorem: TopologyByExample.UniverseProperty.D2_R_imp_not_Mp}
 - {rule: 'T, V => ~Al', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Al}
 - {rule: 'T, V => ~Mp', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Mp}
 - {rule: 'P2 => ~C2', theorem: TopologyByExample.UniverseRules.P2_imp_not_C2}
@@ -1130,6 +1134,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_random_partition_towerFamily, profile: realised_random, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_different_towerFamily, profile: realised_miller, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_sacks_towerFamily, profile: realised_sacks, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.ShortMathias.realised_sacks_towerFamily_ultrafilterTower, profile: realised_sacks, also: 'C2, TF, PT'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_qset_tree_towerFamily, profile: realised_qset_narrow_tree, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_qset_noTree_towerFamily, profile: realised_qset_narrow_noTree, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_tree_towerFamily, profile: realised_fsRandom, also: 'C2, TF'}

@@ -2345,6 +2345,11 @@ public import TopologyByExample.Forcing.ShortIteration.Guess
 public import TopologyByExample.Forcing.ShortIteration.Model
 public import TopologyByExample.Forcing.ShortIteration.Strategy
 public import TopologyByExample.Forcing.ShortIteration.Trees
+public import TopologyByExample.Forcing.ShortMathias.Book
+public import TopologyByExample.Forcing.ShortMathias.Mathias
+public import TopologyByExample.Forcing.ShortMathias.Model
+public import TopologyByExample.Forcing.ShortMathias.Stage
+public import TopologyByExample.Forcing.ShortMathias.Tower
 public import TopologyByExample.Forcing.SilverModels.CodingQSets
 public import TopologyByExample.Forcing.SilverModels.DecisiveMerge
 public import TopologyByExample.Forcing.SilverModels.DecisiveStep
@@ -2366,6 +2371,8 @@ public import TopologyByExample.Forcing.SmallSplitting.Coherent
 public import TopologyByExample.Forcing.SmallSplitting.Collapse
 public import TopologyByExample.Forcing.SmallSplitting.Diagonal
 public import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
+public import TopologyByExample.Forcing.SmallSplitting.Dominating
+public import TopologyByExample.Forcing.SmallSplitting.Initial
 public import TopologyByExample.Forcing.SmallSplitting.DynamicBook
 public import TopologyByExample.Forcing.SmallSplitting.IterationData
 public import TopologyByExample.Forcing.SmallSplitting.IterationMartin

@@ -31,6 +31,7 @@ principles:
 - {code: SF, name: sequential families are filled, lean: SequentialFamiliesFilled, model: SequentialFamiliesFilledIn.exists_sentence}
 - {code: SL, name: 's < c and s < aleph_omega', lean: 'splittingNumber < continuum and splittingNumber < aleph omega', model: SplittingNumberSmallIn.exists_sentence}
 - {code: S2, name: 's <= aleph_2', lean: 'splittingNumber <= aleph 2', model: splittingNumberLeAleph2Sentence}
+- {code: D2, name: 'd <= aleph_2', lean: 'dominatingNumber <= aleph 2', model: dominatingNumberLeAleph2Sentence}
 - {code: P2, name: '2^aleph_2 <= c', lean: '2 ^ aleph 2 <= continuum', model: powerAleph2LeContinuumSentence}
 - {code: Dia, name: diamond, lean: OrdinalCombinatorics.Diamond, model: diamondSentence}
 - {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondForStationarySystems, model: diamondStatSentence}
@@ -209,6 +210,10 @@ rules:
 - {rule: 'Co => MA', kind: ordinary}  # Todorcevic and Velickovic
 - {rule: 'SL => ~I', kind: lean}
 - {rule: 'S2, P2 => ~T', kind: lean}
+- {rule: 'S2, P2 => SL', kind: lean}
+- {rule: 'D2 => S2', kind: lean}
+- {rule: 'D2, Hu => ~Mp', kind: lean}
+- {rule: 'D2, R => ~Mp', kind: lean}
 - {rule: 'T, V => ~Al', kind: lean}
 - {rule: 'T, V => ~Mp', kind: lean}
 - {rule: 'P2 => ~C2', kind: lean}

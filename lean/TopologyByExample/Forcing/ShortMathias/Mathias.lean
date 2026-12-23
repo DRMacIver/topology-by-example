@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleTowers.Stage
+public import TopologyByExample.Forcing.ShortMathias.Stage
 import TopologyByExample.Forcing.IndependentSplitting.Uniform
 import all TopologyByExample.Forcing.HechlerIteration.Poset
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
@@ -23,7 +23,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers
+namespace TopologyByExample.Forcing.ShortMathias
 
 open TransitiveModel CanjarIteration IndependentSplitting
 
@@ -190,4 +190,4 @@ theorem exists_stage (hO : O ∈ N) (hwO : ZFSet.omega ⊆ O)
         exact ⟨η, hη, hle, k, hk, .inr fun ζ hζ hle x hx hkx he ↦
           (ZFSet.mem_sdiff.mp (h ζ hζ hle x hx hkx he)).2⟩
 
-end TopologyByExample.Forcing.TripleTowers
+end TopologyByExample.Forcing.ShortMathias

@@ -8,4 +8,3 @@ variants:
 - {id: souslin-after-sigma-centred-aleph3-V, values: '~D, Hu, R, ~O, WB, S2, P2, SL, ~Mp, V, SE, ~UC', kind: paper, checked: false, source: 'signed-triples.md §3, the last Souslin tree adds no reals'}
 - {id: coherent-after-small-iteration-V, values: '~D, Hu, R, L, WB, S2, P2, SL, ~Mp, V, SE, ~UC', kind: paper, checked: false, source: 'signed-triples.md §3.1, a coherent tree after the iteration preserving it'}
 - {id: small-ma-after-large-ma, values: 'Co, S2, P2, SL, ~Mp, TF', kind: paper, checked: false, source: 'signed-triples.md §4, the old tree still has more branches than reals'}
-- {id: short-mathias-after-ma, values: 'C2, ~X, ~Me, ~M, ~O, PT, TF', kind: paper, checked: false, source: 'signed-triples.md §5, an ultrafilter base and the old tree'}

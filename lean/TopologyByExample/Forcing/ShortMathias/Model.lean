@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleTowers.Book
-public import TopologyByExample.Wip.TripleTowers.Tower
+public import TopologyByExample.Forcing.ShortMathias.Book
+public import TopologyByExample.Forcing.ShortMathias.Tower
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
@@ -37,7 +37,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers
+namespace TopologyByExample.Forcing.ShortMathias
 
 open TransitiveModel UniverseProfile TowerFamily CompactnessFails
 
@@ -158,7 +158,7 @@ theorem realised_sacks_towerFamily_ultrafilterTower :
   exact ⟨N, hrow, hcN, hk.largeTowerFamilyIn (towerNumberEqContinuumIn_of_martin hMA) hCH hcN.2,
     hMN.lastStep.sameReals.ultrafilterTowerIn hu⟩
 
-end TopologyByExample.Forcing.TripleTowers
+end TopologyByExample.Forcing.ShortMathias
 
 assert_standard_axioms
-  TopologyByExample.Forcing.TripleTowers.realised_sacks_towerFamily_ultrafilterTower
+  TopologyByExample.Forcing.ShortMathias.realised_sacks_towerFamily_ultrafilterTower

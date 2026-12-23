@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleTowers.Mathias
+public import TopologyByExample.Forcing.ShortMathias.Mathias
 public import TopologyByExample.Forcing.CompactnessFails.WideHechler
 import all TopologyByExample.Forcing.CompactnessFails.WideHechler
 import all TopologyByExample.Forcing.HechlerIteration.Poset
@@ -39,15 +39,15 @@ def LimitStage (α : ZFSet.{u}) : Prop := ∀ ξ ∈ α, ∃ η ∈ α, ξ ∈ �
 /-- The alternation of the two kinds of iterands. -/
 def Alternating (N : Set ZFSet.{u}) [TransitiveModel N] (α O R : ZFSet.{u}) : Prop :=
   (LimitStage α → ∃ e ∈ N, IsCopy N R O e) ∧
-  (¬ LimitStage α → TripleTowers.Stage N O ZFSet.omega R)
+  (¬ LimitStage α → ShortMathias.Stage N O ZFSet.omega R)
 
 private def Formula (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
-  (LimitStage (ρ 3) → Hechler.Raw T ρ) ∧ (¬ LimitStage (ρ 3) → TripleTowers.Raw T ρ)
+  (LimitStage (ρ 3) → Hechler.Raw T ρ) ∧ (¬ LimitStage (ρ 3) → ShortMathias.Raw T ρ)
 
 private theorem pure_formula : PureFormula Formula.{u} := by
   have h : PureFormula.{u} (fun _ ρ ↦ LimitStage (ρ 3)) :=
     (PureDelta0.ball 3 (PureDelta0.bex 4 (PureDelta0.mem 1 0))).toPureFormula
-  exact (h.imp Hechler.pureFormula_raw).and (h.not.imp TripleTowers.pure_raw)
+  exact (h.imp Hechler.pureFormula_raw).and (h.not.imp ShortMathias.pure_raw)
 
 private theorem formula_iff {N : Set ZFSet.{u}} [TransitiveModel N] {R O α : ZFSet.{u}} :
     Formula N (env R O FS.{u} α) ↔ Alternating N α O R := by
@@ -102,7 +102,7 @@ theorem exists_hechler_mathias_book (hW : ZFSet.omega ⊆ I.W)
       by_cases hl : LimitStage α
       · obtain ⟨R, hR, hr, hc⟩ := exists_isCopy_of_power (hsub I.W_mem) hW hi hp
         exact ⟨R, hR, hr, formula_iff.mpr ⟨fun _ ↦ hc, fun h ↦ (h hl).elim⟩⟩
-      · obtain ⟨R, hR, hr, hc⟩ := TripleTowers.exists_stage (hsub I.W_mem) hW hi hp
+      · obtain ⟨R, hR, hr, hc⟩ := ShortMathias.exists_stage (hsub I.W_mem) hW hi hp
         exact ⟨R, hR, hr, formula_iff.mpr ⟨fun h ↦ (hl h).elim, fun _ ↦ hc⟩⟩
   refine ⟨book, hb, hbf, fun β hβ ↦ ?_⟩
   have hc (K) (hK : IsGeneric (I.before hb hbf hβ) K) := formula_iff.mp ((h β hβ).2 K hK)
@@ -117,7 +117,7 @@ def AddsReals (N V : Set ZFSet.{u}) [TransitiveModel V] (β : ZFSet.{u}) : Prop 
   (LimitStage β →
     (∃ h ∈ omegaFunsIn V, ∀ f ∈ N, ZFSet.IsFunc ZFSet.omega ZFSet.omega f → EventuallyLe f h) ∧
     ∃ c ∈ cantorRealsIn V, ∀ T ∈ N, IsNowhereDenseTree T → ¬ InTreeBody c T) ∧
-  (¬ LimitStage β → ∃ Y ∈ V, TripleTowers.Unsplit N Y)
+  (¬ LimitStage β → ∃ Y ∈ V, ShortMathias.Unsplit N Y)
 
 /-- Each stage adds the required reals. -/
 theorem IsMixedBook.exists_reals (h : I.IsMixedBook hb hbf) (hβ : β ∈ I.L)

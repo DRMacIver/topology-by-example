@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleTowers.Stage
+public import TopologyByExample.Forcing.ShortMathias.Stage
 public import TopologyByExample.Forcing.CompactnessFails.Levels
 public import TopologyByExample.Forcing.UltrafilterTower.Internal
 import TopologyByExample.Forcing.Internal.Selector
@@ -30,7 +30,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers
+namespace TopologyByExample.Forcing.ShortMathias
 
 open TransitiveModel CompactnessFails
 
@@ -211,4 +211,4 @@ theorem ultrafilterTowerIn_of_levels (hV : IsLevels M N V)
     · exact .inl ⟨k, hk, fun n hw hkn hn hx ↦
         h n ((hmem ha).mp hn) hkn (ZFSet.mem_inter.mpr ⟨hx, hw⟩)⟩
 
-end TopologyByExample.Forcing.TripleTowers
+end TopologyByExample.Forcing.ShortMathias

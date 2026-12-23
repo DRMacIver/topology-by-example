@@ -43,6 +43,11 @@ theorem D_and_not_BN_imp_SL (hd : D) (hb : ¬BN) : SL :=
   ⟨ℵ₁, (D_iff.mp hd).le, aleph_one_le_continuum.lt_of_ne' fun h ↦ hb (BN_iff.mpr h),
     by exact_mod_cast cofinalCountable_aleph 1⟩
 
+/-- Use ℵ₂ itself for the intermediate cardinal when its power is small. -/
+theorem S2_and_P2_imp_SL (hs : splittingNumber ≤ ℵ_ 2)
+    (hp : (2 : Cardinal.{0}) ^ ℵ_ 2 ≤ 𝔠) : SL :=
+  ⟨ℵ_ 2, hs, (cantor _).trans_le hp, by exact_mod_cast cofinalCountable_aleph 2⟩
+
 /-- Rule `BN => ~SL`. -/
 theorem BN_imp_not_SL (h : BN) : ¬SL := fun ⟨_, hs, hc, _⟩ ↦
   ((aleph_one_le_splittingNumber.trans hs).trans_lt hc).ne' (BN_iff.mp h)

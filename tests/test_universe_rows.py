@@ -246,7 +246,7 @@ def test_signed_universe_table():
     assert model10["T"] is False
     table = audit.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15172, "ordinary": 12, "checked": 1719, "paper": 198,
+        "lean": 15173, "ordinary": 12, "checked": 1719, "paper": 197,
         "excluded": 3629, "undetermined": 2670,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
@@ -268,7 +268,7 @@ def test_signed_universe_table():
     for m in node_models.values():
         assert all(m[p] for p in ("M", "Hu", "O", "LC", "CV", "C2"))
         assert all(m[p] is False for p in ("L", "Hp", "E"))
-    for pattern in ("J, V, ~F", "C, ~O, ~T", "O, V, ~Hp", "O, ~Hp, Tr"):
+    for pattern in ("J, V, ~F", "C, ~O, ~T", "O, V, ~Hp", "O, ~Hp, Tr", "~T, ~V, ~Tr"):
         assert by_pattern[pattern].witness.level == "lean"
-    for pattern in ("~D, ~C, V", "~D, ~T, ~V", "C, V, ~Mp", "~T, ~V, ~Tr", "L, V, F"):
+    for pattern in ("~D, ~C, V", "~D, ~T, ~V", "C, V, ~Mp", "L, V, F"):
         assert by_pattern[pattern].witness.level == "paper"
