@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Translations
 import TopologyByExample.Axioms.Independence.Diamond
+import TopologyByExample.Forcing.Precaliber.Universe
 import TopologyByExample.OpenProblems.Resolved.AlphaImplicationsLaver
 import TopologyByExample.OpenProblems.Resolved.CompletelyNormalCompactTriples
 import TopologyByExample.OpenProblems.Resolved.CorsonSouslinQ.Answers
@@ -39,10 +40,9 @@ The rules of `notes/forcing/universe-properties.yaml` as theorems about the prop
 continuum hypothesis is written `𝔠 = ℵ₁` and called `ch` in names. The rules marked `published`
 there which need more than the library has are not stated.
 
-The rules with conclusion `C`, `O`, `L`, `N` or `K` and hypothesis `Co` depend on a theorem of
-Todorčević and Veličković: if every ccc poset of size at most `ℵ₁` has precaliber `ℵ₁`, then
-Martin's axiom holds at `ℵ₁`. Only `Co_imp_O` is proved without it. The others are proved from
-that theorem as a hypothesis, in `Co_imp_of_todorcevic_velickovic`.
+The rules with conclusion `C`, `L`, `N` or `K` and hypothesis `Co` use the theorem of Todorčević and
+Veličković that Martin's axiom holds at `ℵ₁` if every ccc poset of size at most `ℵ₁` has precaliber
+`ℵ₁`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -283,12 +283,21 @@ theorem MA1_imp_K (h : MA1) : K := (TopologicalAlternatives.of_maAlephOne h).2.2
 theorem K_imp_Hu (h : K) : Hu := not_boundingNumber_eq_imp_Hu fun hb ↦
   TopologicalAlternatives.not_perfectlyNormal_of_boundingNumber_eq hb h
 
-/-- The rules `Co => C`, `Co => L`, `Co => N` and `Co => K`, from the theorem of Todorčević and
-Veličković that Martin's axiom at `ℵ₁` holds if there is no ccc complex on an uncountable set. -/
-theorem Co_imp_of_todorcevic_velickovic (htv : ¬CorsonCcc.ExistsCccComplex → MA1) (h : Co) :
-    C ∧ L ∧ N ∧ K :=
-  have hMA := htv (Co_iff.mp h)
-  ⟨MA1_imp_C hMA, MA1_imp_L hMA, MA1_imp_N hMA, MA1_imp_K hMA⟩
+/-- Rule `Co => martins-axiom-aleph-one`, by the theorem of Todorčević and Veličković. -/
+theorem Co_imp_MA1 (h : Co) : MA1 :=
+  CccPrecaliber.martinsAxiomKappa_aleph_one_iff_not_existsCccComplex.mpr (Co_iff.mp h)
+
+/-- Rule `Co => C`. -/
+theorem Co_imp_C (h : Co) : C := MA1_imp_C (Co_imp_MA1 h)
+
+/-- Rule `Co => L`. -/
+theorem Co_imp_L (h : Co) : L := MA1_imp_L (Co_imp_MA1 h)
+
+/-- Rule `Co => N`. -/
+theorem Co_imp_N (h : Co) : N := MA1_imp_N (Co_imp_MA1 h)
+
+/-- Rule `Co => K`. -/
+theorem Co_imp_K (h : Co) : K := MA1_imp_K (Co_imp_MA1 h)
 
 /-! ### Sequences and tightness in compacta: `T`, `A`, `B`, `J`, `V`, `I` -/
 

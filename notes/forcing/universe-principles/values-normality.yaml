@@ -1,6 +1,6 @@
 # F and Hp: rules and values from normality.md, in the form of BRIEF.md.
-# checked: true means a second reader (normality-check, -2, -3) confirmed the proof. Leads are left out.
-# The code CN (cof(N) = aleph_1) is declared in values-perfect-normality.yaml and used here with that meaning.
+# checked: true means a second reader (normality-check, -2, -3, -4) confirmed the proof. Leads are left out.
+# CN (cof(N) = aleph_1) is declared in values-perfect-normality.yaml; LC, LP and UL in notes/forcing/universe-principles.yaml.
 rules:
 - rule: DS => Fp
   kind: paper
@@ -40,18 +40,52 @@ rules:
   source: normality.md section 7, Theorem 13
 - rule: LC => ~Co
   kind: paper
+  checked: true
   source: normality.md section 8
 - rule: LC => ~L
   kind: paper
+  checked: true
   source: normality.md section 8
 - rule: BN => CN
   kind: paper
+  checked: true
   source: normality.md section 8 (standard)
 - rule: CN => ~Me
   kind: paper
+  checked: true
   source: normality.md section 8 (Cichon diagram, d <= cof(N))
+- rule: ~Hp => UC
+  kind: paper
+  source: normality-2.md section 2, Theorem 4 (i)
+- rule: UL => UC
+  kind: paper
+  source: normality-2.md section 2, Theorem 4 (ii)
+- rule: ~E => UC
+  kind: paper
+  source: normality-2.md section 2, Theorem 4 (iii)
+- rule: WS => ~UC
+  kind: paper
+  source: normality-2.md section 2, Theorem 4 (iv)
+- rule: LP => LC
+  kind: lean
+  source: ConeSpaces.StrongLindelofCones.lindelofCones
+- rule: LC, Hu => LP
+  kind: lean
+  source: ConeSpaces.LindelofCones.strong
+- rule: LP, ~E => ~Hp
+  kind: lean
+  source: ConeSpaces.StrongLindelofCones.exists_corsonCompactum
+- rule: ~O => LP
+  kind: paper
+  checked: true
+  source: normality.md sections 5 and 8 (selections in the proof of Theorem E; normality-check-4.md section 6.2)
+- rule: CN => LP
+  kind: paper
+  checked: true
+  source: 'normality.md sections 7 and 8, Theorem 13 (Lean: NullCofinalityAlephOne.slalomProperty, SlalomProperty.strongLindelofCones)'
 - rule: CN => ~M
   kind: paper
+  checked: true
   source: normality.md section 8 (Cichon diagram, non(M) <= cof(N))
 recorded:
 - property: F
@@ -161,13 +195,105 @@ recorded:
 - property: F
   holds:
   - realised_all_large_noTree
+  - realised_hechler_noTree
+  - realised_all_large
+  - realised_random_bounding
+  - realised_random_cohen
+  - realised_cohen
+  - realised_fsRandom
+  - realised_laver
+  - realised_miller
+  - realised_sacks
+  - realised_random
+  - realised_hechler
+  - realised_mathias
+  - realised_canjar
+  - realised_noPartition
+  - realised_noPartition_uniformity
   kind: paper
-  source: 'normality.md section 4, Theorem C (the model is an extension by a coherent Souslin tree: exists_ctm_noSouslin_noQSet)'
+  checked: true
+  source: normality.md section 4, Theorem C (the last step is forcing with a Souslin tree; list in normality-check-4.md section 6.1)
 - property: Hp
   holds:
   - realised_all_large_noTree
   kind: paper
-  source: normality.md section 6, Theorem H (MA_aleph1(S)[S]; not yet checked by a second reader)
+  checked: true
+  source: normality.md section 6, Theorem H
+- property: Hp
+  holds:
+  - realised_hechler_noTree
+  - realised_all_large
+  - realised_random_bounding
+  - realised_random_cohen
+  - realised_cohen
+  - realised_fsRandom
+  - realised_laver
+  - realised_miller
+  - realised_sacks
+  - realised_random
+  - realised_hechler
+  - realised_mathias
+  - realised_canjar
+  - realised_noPartition
+  - realised_noPartition_uniformity
+  kind: paper
+  source: normality-2.md section 1, Theorem 1
+- property: Hp
+  holds:
+  - realised_mathias_cohen_noTree_power
+  - realised_mathias_noTree_power
+  - realised_miller_noTree_power
+  - realised_filterMiller_noTree_power
+  - realised_laver_noTree_power
+  - realised_hechler_noTree_power
+  - realised_narrow_noTree_power
+  - realised_noPartition_noTree_power
+  - realised_noPartition_uniformity_noTree_power
+  - realised_bigFamilies_cohen_noTree_power
+  - realised_sacks_noTree_power
+  - realised_partition_uniformity_noTree_power
+  - realised_mathias_noTree
+  - realised_miller_noTree
+  - realised_filterMiller_noTree
+  - realised_laver_noTree
+  - realised_noPartition_noTree
+  - realised_noPartition_uniformity_noTree
+  - realised_bigFamilies_cohen_noTree
+  - realised_sacks_noTree
+  - realised_partition_uniformity_noTree
+  kind: paper
+  source: normality-2.md section 2, Theorem 5c and Corollary 6 (a)
+- property: UC
+  fails:
+  - realised_mathias_cohen_noTree_power
+  - realised_mathias_noTree_power
+  - realised_miller_noTree_power
+  - realised_filterMiller_noTree_power
+  - realised_laver_noTree_power
+  - realised_hechler_noTree_power
+  - realised_narrow_noTree_power
+  - realised_noPartition_noTree_power
+  - realised_noPartition_uniformity_noTree_power
+  - realised_bigFamilies_cohen_noTree_power
+  - realised_sacks_noTree_power
+  - realised_partition_uniformity_noTree_power
+  - realised_mathias_noTree
+  - realised_miller_noTree
+  - realised_filterMiller_noTree
+  - realised_laver_noTree
+  - realised_noPartition_noTree
+  - realised_noPartition_uniformity_noTree
+  - realised_bigFamilies_cohen_noTree
+  - realised_sacks_noTree
+  - realised_partition_uniformity_noTree
+  kind: paper
+  source: normality-2.md section 2, Theorem 5c and Corollary 6 (a)
+- property: LC
+  holds:
+  - realised_noSouslin_cohen
+  - realised_qset_noTree
+  kind: paper
+  source: normality-2.md section 3, Theorem 9 and Corollary 10
 - property: CN
   holds:
   - realised_qSet_noPartition_noSouslin
@@ -362,6 +488,123 @@ variants:
   values: ~D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp
   kind: paper
   source: normality.md sections 4 and 6, Theorems C and H (the model realised_all_large_noTree)
+  checked: true
+- id: after-tree-11-plain-T
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-12-plain-T
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-11-power-T
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-12-power-T
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-5-plain-S
+  values: D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-1-power-S
+  values: ~D, Hu, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-2B-power-S
+  values: ~D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-2B-plain-S
+  values: ~D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-3-power-S
+  values: ~D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-3-plain-S
+  values: ~D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-4-power-S
+  values: ~D, ~Hu, Me, ~R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-4-plain-S
+  values: ~D, ~Hu, Me, ~R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-5-power-S
+  values: D, Hu, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-6B-power-S
+  values: D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-6B-plain-S
+  values: D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-7-power-S
+  values: D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-7-plain-S
+  values: D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-8-power-S
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-8-plain-S
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-10-power-S
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-10-plain-S
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-11-power-S
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-11-plain-S
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-11P-power-S
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-11P-plain-S
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-12-power-S
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-12-plain-S
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-12P-power-S
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+- id: after-tree-12P-plain-S
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
+  kind: paper
+  source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
 - id: rs-branch-1-power-S
   values: ~D, Hu, R, M, X, ~BN, ~Co, ~C, O, F
   kind: paper
@@ -742,20 +985,28 @@ variants:
   kind: paper
   source: normality.md section 7, Theorems 11a, 11, 12, 13, 14
   checked: true
+- id: uniform-trees-8-plain-S
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, O, UL, LC, ~F, ~Hp
+  kind: paper
+  source: normality-2.md section 3, Lemma 11 and Theorem 12
+- id: uniform-trees-8-qset-S
+  values: D, ~Hu, Me, R, ~M, ~E, ~BN, ~Co, ~C, O, UL, LC, ~F, ~Hp
+  kind: paper
+  source: normality-2.md section 3, Lemma 11 and Theorem 12
 - id: ladder-CH-T
   values: BN, ~O, UL, ~F, ~Fp, LC, CN, ~Hp
   kind: paper
   source: normality.md section 7, Theorem 11 (U_E alone over CH and diamond), Theorem 14 (a)
   checked: true
 principles:
+- code: UC
+  name: uniformisation of countable codes
+  definition: 'there are a stationary E0 below omega_1 and, for e in E0 and m < omega, c(e,m) < e and Z(e,m) contained in e such that for each A contained in E0 some r : omega_1 -> omega_1 satisfies, for
+    club many e in E0: r(c(e,m)) is in Z(e,m) for almost all m if e is in A, and is not in Z(e,m) for almost all m otherwise'
+- code: WS
+  name: weak diamond on every stationary set
+  definition: 'for every stationary S below omega_1 and every F from the functions with countable ordinal domain and values in omega_1 to 2 there is A : S -> 2 such that for each r : omega_1 -> omega_1
+    the set of e in S with A(e) = F(r|e) is stationary'
 - code: Fp
   name: F+
   definition: every normal T1 space in which every point has character at most aleph_1 is aleph_1-collectionwise Hausdorff
-- code: UL
-  name: uniformisation of one ladder system
-  definition: 'there are a stationary set E of limit ordinals below omega_1 and ladders h_d (d in E) such that for all f_d : ran h_d -> omega there is u : omega_1 -> omega with u = f_d almost everywhere
-    on ran h_d for every d in E'
-- code: LC
-  name: Lindelof cones
-  definition: there are a compact hereditarily Lindelof space and aleph_1 distinct nonempty clopen subsets, point-countable and, with countably many further clopen sets, separating points; equivalently
-    a zero-dimensional nonmetrizable hereditarily Lindelof Corson compactum

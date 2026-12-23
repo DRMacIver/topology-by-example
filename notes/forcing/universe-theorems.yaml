@@ -169,6 +169,12 @@ rules:
 - {rule: 'C2, CT => ~Hu', theorem: TopologyByExample.UniversePrinciple.C2_and_CT_imp_not_Hu}
 - {rule: 'C2, NB, T => X', theorem: TopologyByExample.UniversePrinciple.C2_and_NB_and_T_imp_X}
 - {rule: 'SC => V', theorem: TopologyByExample.UniversePrinciple.SC_imp_V}
+- {rule: 'Co => martins-axiom-aleph-one', theorem: TopologyByExample.UniverseProperty.Co_imp_MA1}
+- {rule: 'Co => C', theorem: TopologyByExample.UniverseProperty.Co_imp_C}
+- {rule: 'Co => L', theorem: TopologyByExample.UniverseProperty.Co_imp_L}
+- {rule: 'Co => N', theorem: TopologyByExample.UniverseProperty.Co_imp_N}
+- {rule: 'Co => K', theorem: TopologyByExample.UniverseProperty.Co_imp_K}
+- {rule: 'Co => Hp', theorem: TopologyByExample.UniverseProperty.Co_imp_Hp}
 # The equivalence of each exact property with its set-theoretic form.
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}

@@ -141,6 +141,9 @@ theorem MA1_imp_Hp (h : MA1) : Hp := by
     rw [← hWcov] at hxU
     simpa using hxU
 
+/-- Rule `Co => Hp`. -/
+theorem Co_imp_Hp (h : Co) : Hp := MA1_imp_Hp (Co_imp_MA1 h)
+
 end UniverseProperty
 
 /-! ### Rules for the principles -/
