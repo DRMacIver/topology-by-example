@@ -202,7 +202,7 @@ against the common baseline.
 ## 3. Study work that can be reused immediately
 
 I projected the joint exclusions onto all 16 registered studies. Only two candidate
-counts fell. For the [Lipham study](../../../lean/TopologyByExample/Theorems/CdhMetrizable.lean#L178),
+counts fell. For the [Lipham study](../../../lean/TopologyByExample/Theorems/CdhMetrizable.lean#L181),
 second countability and countable dense homogeneity imply metrizability, removing four
 patterns (687 to 683). For Polish spaces, [contractible topological groups are locally
 path connected](../../../lean/TopologyByExample/OpenProblems/Resolved/MultiCatLayer053.lean#L1776),

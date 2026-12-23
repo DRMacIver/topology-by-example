@@ -16,6 +16,9 @@ metrizability. First shrink neighbourhoods up to finite errors. Then every
 point has only countably many inseparable partners. Saturation of countable
 dense sets gives Hausdorff separation, which removes the errors.
 
+The declarations stay in the namespace of `Theorems.CdhSeparation`, under the names they had as
+part of a solution: content records and the reuse evidence refer to them by name.
+
 This file was written by Codex (OpenAI GPT-6) working under the direction of
 Evgenii Pavlov. It was factored out of the solutions of TBE-OP-7092 and related
 problems by Antigravity (Google's AI model), and moved to the current library by
