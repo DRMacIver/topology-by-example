@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AlphaModels.HittingIn
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.PartitionTight.Uniform
@@ -20,7 +21,7 @@ import Mathlib.Order.Interval.Finset.Nat
 
 Let `E` be an arithmetical relation between natural numbers for which every number is related to
 finitely many numbers. The infinite sets of pairwise unrelated numbers form an `ω`-hitting family.
-So there are `ω`-hitting families without small `ω`-hitting subfamilies in a model in which, for any
+So there are `ω`-hitting families without small hitting subfamilies in a model in which, for any
 `ℵ₁` sets of pairwise unrelated numbers, some infinite set meets each of them in a finite set.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -96,12 +97,12 @@ theorem exists_unrelated {E : ℕ → ℕ → Prop} (hE : Ar (reals M) fun p : �
       exact ⟨by simpa using (hf (Nat.pair n k)).2.1, _, rfl⟩
 
 /-- If any `ℵ₁` sets of pairwise unrelated numbers are almost disjoint from one infinite set, not
-every `ω`-hitting family has an `ω`-hitting subfamily of size `ℵ₁`. -/
-theorem not_smallHittingIn_of_unrelated {E : ℕ → ℕ → Prop}
+every `ω`-hitting family has a hitting subfamily of size `ℵ₁`. -/
+theorem not_smallHittingSubfamiliesIn_of_unrelated {E : ℕ → ℕ → Prop}
     (hE : Ar (reals M) fun p : ℕ × ℕ ↦ E p.1 p.2) (hfin : ∀ i, {j | E i j}.Finite)
     (h : ∀ D ∈ M, D ⊆ powersetIn M ZFSet.omega → HasInjectionIn M D (aleph1In M) →
       ∃ A ∈ reals M, A.Infinite ∧ ∀ S : Set ℕ, natSet S ∈ D → Unrelated E S → (A ∩ S).Finite) :
-    ¬ SmallHittingIn M := by
+    ¬ SmallHittingSubfamiliesIn M := by
   intro hSH
   have hω := omega_mem (M := M)
   have h𝒩 := arithClosed_reals (V := M)
@@ -155,20 +156,37 @@ theorem not_smallHittingIn_of_unrelated {E : ℕ → ℕ → Prop}
     obtain ⟨i, ⟨hi, hiS⟩, hmi⟩ := (hSi n).exists_gt m
     exact ⟨_, zfNat_mem_omega i, zfNat_mem_iff.mpr hmi, hi, zfNat_mem_natSet.mpr hiS⟩
   obtain ⟨A, hA, hAi, hAK⟩ := h K hK (hKH.trans ZFSet.sep_subset) hK1
-  have hA' : natSet A ∈ M := hA
-  obtain ⟨B, hB, hBA⟩ := hKh (ZFSet.prod ZFSet.omega (natSet A)) (prod_mem hω hA')
-    fun n hn m hm ↦ by
-      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-      obtain ⟨i, hi, hmi⟩ := hAi.exists_gt m
-      exact ⟨_, zfNat_mem_omega i, zfNat_mem_iff.mpr hmi,
-        ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_natSet.mpr hi⟩⟩
+  obtain ⟨B, hB, hBA⟩ := hKh (natSet A) hA ⟨natSet_subset A, fun m hm ↦ by
+    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
+    obtain ⟨i, hi, hmi⟩ := hAi.exists_gt m
+    exact ⟨_, zfNat_mem_natSet.mpr hi, zfNat_mem_iff.mpr hmi⟩⟩
   have hBω := ((mem_powersetIn hω).mp (ZFSet.sep_subset (hKH hB))).2
   have hBe := natSet_setOf_mem hBω
   obtain ⟨-, -, hBE⟩ := (hHs {n | zfNat n ∈ B}).mp (hBe.symm ▸ hKH hB)
   obtain ⟨m, hm⟩ := (hAK _ (hBe.symm ▸ hB) hBE).bddAbove
-  obtain ⟨_, hi, hmi, hiA, hiB⟩ := hBA _ (zfNat_mem_omega 0) _ (zfNat_mem_omega m)
+  obtain ⟨_, hi, hmi, hiA, hiB⟩ := hBA _ (zfNat_mem_omega m)
   obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
-  exact (hm ⟨zfNat_mem_natSet.mp (ZFSet.pair_mem_prod.mp hiA).2, hiB⟩).not_gt
-    (zfNat_mem_iff.mp hmi)
+  exact (hm ⟨zfNat_mem_natSet.mp hiA, hiB⟩).not_gt (zfNat_mem_iff.mp hmi)
+
+/-- A family which meets each term of every sequence in an infinite set is hitting. -/
+theorem OmegaHittingIn.hittingIn {G : ZFSet.{u}} (h : OmegaHittingIn M G) : HittingIn M G := by
+  intro A hA hAi
+  obtain ⟨B, hB, hBA⟩ := h (ZFSet.prod ZFSet.omega A) (prod_mem omega_mem hA) fun n hn m hm ↦ by
+    obtain ⟨i, hi, hmi⟩ := hAi.2 m hm
+    exact ⟨i, hAi.1 hi, hmi, ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩⟩
+  refine ⟨B, hB, fun m hm ↦ ?_⟩
+  obtain ⟨i, hi, hmi, hiA, hiB⟩ := hBA _ (zfNat_mem_omega 0) m hm
+  exact ⟨i, hi, hmi, (ZFSet.pair_mem_prod.mp hiA).2, hiB⟩
+
+/-- If any `ℵ₁` sets of pairwise unrelated numbers are almost disjoint from one infinite set, not
+every `ω`-hitting family has an `ω`-hitting subfamily of size `ℵ₁`. -/
+theorem not_smallHittingIn_of_unrelated {E : ℕ → ℕ → Prop}
+    (hE : Ar (reals M) fun p : ℕ × ℕ ↦ E p.1 p.2) (hfin : ∀ i, {j | E i j}.Finite)
+    (h : ∀ D ∈ M, D ⊆ powersetIn M ZFSet.omega → HasInjectionIn M D (aleph1In M) →
+      ∃ A ∈ reals M, A.Infinite ∧ ∀ S : Set ℕ, natSet S ∈ D → Unrelated E S → (A ∩ S).Finite) :
+    ¬ SmallHittingIn M := fun hSH ↦
+  not_smallHittingSubfamiliesIn_of_unrelated hE hfin h fun H hH hHi hHh ↦
+    let ⟨G, hG, hGH, hG1, hGh⟩ := hSH H hH hHi hHh
+    ⟨G, hG, hGH, hG1, hGh.hittingIn⟩
 
 end TopologyByExample.Forcing

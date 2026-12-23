@@ -9,7 +9,7 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import TopologyByExample.Forcing.MillerModels.SparseHitting
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.AlphaModels.HittingIn
-import all TopologyByExample.Forcing.MillerModels.SparseHitting
+import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Functions which avoid the thin sets of a model
@@ -46,78 +46,6 @@ def AvoidsThin (b : ℕ → ℕ) (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Pr
 section Unrelated
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
-
-/-- If any `ℵ₁` sets of pairwise unrelated numbers are almost disjoint from one infinite set, not
-every `ω`-hitting family has a hitting subfamily of size `ℵ₁`. -/
-theorem not_smallHittingSubfamiliesIn_of_unrelated {E : ℕ → ℕ → Prop}
-    (hE : Ar (reals M) fun p : ℕ × ℕ ↦ E p.1 p.2) (hfin : ∀ i, {j | E i j}.Finite)
-    (h : ∀ D ∈ M, D ⊆ powersetIn M ZFSet.omega → HasInjectionIn M D (aleph1In M) →
-      ∃ A ∈ reals M, A.Infinite ∧ ∀ S : Set ℕ, natSet S ∈ D → Unrelated E S → (A ∩ S).Finite) :
-    ¬ SmallHittingSubfamiliesIn M := by
-  intro hSH
-  have hω := omega_mem (M := M)
-  have h𝒩 := arithClosed_reals (V := M)
-  obtain ⟨O, hO, hOE⟩ := MeasuredQSet.exists_rel (M := M) (R := fun i j _ ↦ E i j)
-    (by
-      have h1 := hE.comp h𝒩 (f := fun p : ℕ × ℕ × ℕ ↦ (p.1, p.2.1)) (by arith h𝒩)
-      arith h𝒩 [h1])
-  let H := ZFSet.sep (fun B ↦ (∀ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega, m ∈ i ∧ i ∈ B) ∧
-    ∀ i ∈ B, ∀ j ∈ B, i ∈ j → ZFSet.pair i (ZFSet.pair j i) ∉ O) (powersetIn M ZFSet.omega)
-  have hH : H ∈ M := sep_mem_of_definable (by zfdef) (powersetIn_mem hω)
-  have hHs (S : Set ℕ) : natSet S ∈ H ↔ S ∈ reals M ∧ S.Infinite ∧ Unrelated E S := by
-    rw [ZFSet.mem_sep, mem_powersetIn hω, infinite_iff]
-    simp only [zfNat_mem_natSet]
-    refine ⟨fun ⟨h1, h2, h3⟩ ↦ ⟨h1.1, h2, fun i hi j hj hij hE ↦ ?_⟩, fun ⟨h1, h2, h3⟩ ↦
-      ⟨⟨h1, ZFSet.sep_subset⟩, h2, fun i hi j hj hij hE ↦ ?_⟩⟩
-    · exact h3 _ (zfNat_mem_natSet.mpr hi) _ (zfNat_mem_natSet.mpr hj) (zfNat_mem_iff.mpr hij)
-        ((hOE _ _ _).mpr hE)
-    · obtain ⟨i, rfl⟩ := mem_omega_iff.mp (natSet_subset S hi)
-      obtain ⟨j, rfl⟩ := mem_omega_iff.mp (natSet_subset S hj)
-      exact h3 i (zfNat_mem_natSet.mp hi) j (zfNat_mem_natSet.mp hj) (zfNat_mem_iff.mp hij)
-        ((hOE _ _ _).mp hE)
-  obtain ⟨K, hK, hKH, hK1, hKh⟩ := hSH H hH (fun B hB ↦ by
-      obtain ⟨hB, hi, -⟩ := ZFSet.mem_sep.mp hB
-      refine ⟨((mem_powersetIn hω).mp hB).2, fun m hm ↦ ?_⟩
-      obtain ⟨i, -, hmi, hiB⟩ := hi m hm
-      exact ⟨i, hiB, hmi⟩) fun D hD hDi ↦ by
-    have hA : Ar (reals M) fun p : ℕ × ℕ ↦ ZFSet.pair (zfNat.{u} p.1) (zfNat p.2) ∈ D := by
-      obtain ⟨ρ, hρ, hρi⟩ := MeasuredQSet.exists_rel (M := M)
-        (R := fun q n i ↦ Encodable.encode (n, i) = q) (by arith h𝒩)
-      have h1 : {q : ℕ | ∃ n ∈ ZFSet.omega.{u}, ∃ i ∈ ZFSet.omega.{u},
-          ZFSet.pair (zfNat q) (ZFSet.pair n i) ∈ ρ ∧ ZFSet.pair n i ∈ D} ∈ reals M :=
-        mem_reals (P := fun q ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ i ∈ ZFSet.omega.{u},
-          ZFSet.pair q (ZFSet.pair n i) ∈ ρ ∧ ZFSet.pair n i ∈ D) (by zfdef) fun n ↦ Iff.rfl
-      refine ((MeasuredQSet.ar_mem h1).comp h𝒩 Primrec.encode).of_iff fun ⟨n, i⟩ ↦ ?_
-      constructor
-      · rintro ⟨_, hn, _, hi, hq, hD⟩
-        obtain ⟨n', rfl⟩ := mem_omega_iff.mp hn
-        obtain ⟨i', rfl⟩ := mem_omega_iff.mp hi
-        obtain ⟨rfl, rfl⟩ := Prod.mk.inj (Encodable.encode_injective ((hρi _ _ _).mp hq))
-        exact hD
-      · exact fun h ↦ ⟨_, zfNat_mem_omega n, _, zfNat_mem_omega i, (hρi _ _ _).mpr rfl, h⟩
-    obtain ⟨S, hS, hSE, hSi⟩ := exists_unrelated hE hfin hA fun n ↦ by
-      refine Set.infinite_of_forall_exists_gt fun m ↦ ?_
-      obtain ⟨_, hi, hmi, h⟩ := hDi _ (zfNat_mem_omega n) _ (zfNat_mem_omega m)
-      obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
-      exact ⟨i, h, zfNat_mem_iff.mp hmi⟩
-    have hS0 : S.Infinite := (hSi 0).mono (by rintro x ⟨-, h⟩; exact h)
-    refine ⟨natSet S, (hHs S).mpr ⟨hS, hS0, hSE⟩, fun n hn m hm ↦ ?_⟩
-    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    obtain ⟨i, ⟨hi, hiS⟩, hmi⟩ := (hSi n).exists_gt m
-    exact ⟨_, zfNat_mem_omega i, zfNat_mem_iff.mpr hmi, hi, zfNat_mem_natSet.mpr hiS⟩
-  obtain ⟨A, hA, hAi, hAK⟩ := h K hK (hKH.trans ZFSet.sep_subset) hK1
-  obtain ⟨B, hB, hBA⟩ := hKh (natSet A) hA ⟨natSet_subset A, fun m hm ↦ by
-    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    obtain ⟨i, hi, hmi⟩ := hAi.exists_gt m
-    exact ⟨_, zfNat_mem_natSet.mpr hi, zfNat_mem_iff.mpr hmi⟩⟩
-  have hBω := ((mem_powersetIn hω).mp (ZFSet.sep_subset (hKH hB))).2
-  have hBe := natSet_setOf_mem hBω
-  obtain ⟨-, -, hBE⟩ := (hHs {n | zfNat n ∈ B}).mp (hBe.symm ▸ hKH hB)
-  obtain ⟨m, hm⟩ := (hAK _ (hBe.symm ▸ hB) hBE).bddAbove
-  obtain ⟨_, hi, hmi, hiA, hiB⟩ := hBA _ (zfNat_mem_omega m)
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
-  exact (hm ⟨zfNat_mem_natSet.mp hiA, hiB⟩).not_gt (zfNat_mem_iff.mp hmi)
 
 /-- **Functions which avoid `ℵ₁` thin sets refute the principle.** -/
 theorem not_smallHittingSubfamiliesIn_of_avoiding {b : ℕ → ℕ}

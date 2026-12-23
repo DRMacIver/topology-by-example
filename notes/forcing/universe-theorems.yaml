@@ -202,6 +202,7 @@ rules:
 - {rule: 'FG => D', theorem: TopologyByExample.UniverseRules.FG_imp_D}
 - {rule: 'X, ~O => ~N', theorem: TopologyByExample.UniverseRules.X_not_O_imp_not_N}
 - {rule: 'PT => ~Tr', theorem: TopologyByExample.SetTheory.UltrafilterTower.not_tr}
+- {rule: 'SF => N', theorem: TopologyByExample.UniverseProperty.N_of_sequentialFamiliesFilled}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -611,6 +612,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_narrow_unpredictable, profile: realised_narrow_noTree_power, also: 'C2, ~UC'}
 - {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_wide_unpredictable, profile: realised_partition_uniformity_noTree, also: 'C2, ~UC'}
 - {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_wide_unpredictable, profile: realised_partition_uniformity_noTree_power, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_not_hitting, profile: realised_hechler, also: 'C2, ~HS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_power_not_hitting, profile: realised_hechler_power, also: 'C2, ~HS'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
