@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.BooleanCategory.Mixing
-public import TopologyByExample.Forcing.Boolean.Tukey
+public import TopologyByExample.Forcing.Boolean.IdealTukey
+public import TopologyByExample.Wip.BooleanCategory.Ideal
+public import TopologyByExample.Wip.BooleanPreparation.Extensional
 
 /-!
 # Membership in a meagre set of reals
@@ -30,60 +32,47 @@ open BooleanRelation Preparation
 
 variable {B : Type u} [CompleteBooleanAlgebra B]
 
-/-- A predicate respects equality of real names even on a single Boolean piece. -/
-def Extensional (M : RealName B → B) : Prop :=
-  ∀ x y, realEq x y ⊓ M x ≤ M y
+/-- The meagre ideal on Baire space has the dense-open codes as a basis. -/
+theorem meagreBasis : IdealBasis (@realEq B _) (@sectionValue B _) where
+  refl := realEq_refl
+  symm := realEq_symm
+  trans := realEq_trans
+  extensional := MeagreCode.extensional
+  mix b hd := ⟨MeagreCode.mix b id, MeagreCode.le_section_mix hd id⟩
+  singleton := section_singleton
+  countable := section_countable
+  proper := section_proper
 
 /-- Truth value of containment in a coded meagre set. -/
-def meagreValue (M : RealName B → B) : B :=
-  ⨆ c : MeagreCode B, ⨅ x, M x ⇨ sectionValue x c
+def meagreValue (M : RealName B → B) : B := bounded sectionValue M
 
 /-- A single cover works wherever the predicate is meagre. -/
 theorem meagreValue_cover (M : RealName B → B) :
-    ∃ c : MeagreCode B, ∀ x, meagreValue M ⊓ M x ≤ sectionValue x c := by
-  obtain ⟨b, hle, hd, he⟩ := disjoint_refinement (fun c : MeagreCode B =>
-    ⨅ x, M x ⇨ sectionValue x c)
-  refine ⟨MeagreCode.mix b id, fun x => ?_⟩
-  rw [meagreValue, ← he, iSup_inf_eq]
-  refine iSup_le fun c => le_trans ?_ (MeagreCode.le_section_mix hd id c x)
-  exact le_inf inf_le_left (le_himp_iff.mp ((hle c).trans (iInf_le _ x)))
+    ∃ c : MeagreCode B, ∀ x, meagreValue M ⊓ M x ≤ sectionValue x c :=
+  meagreBasis.mix.witness M
 
 theorem meagreValue_eq_top_iff {M : RealName B → B} :
-    meagreValue M = ⊤ ↔ ∃ c : MeagreCode B, ∀ x, M x ≤ sectionValue x c := by
-  constructor
-  · intro h
-    obtain ⟨c, hc⟩ := meagreValue_cover M
-    exact ⟨c, fun x => by simpa only [h, top_inf_eq] using hc x⟩
-  · rintro ⟨c, hc⟩
-    exact top_unique (le_iSup_of_le c (le_iInf fun x => (himp_eq_top_iff.mpr (hc x)).ge))
+    meagreValue M = ⊤ ↔ ∃ c : MeagreCode B, ∀ x, M x ≤ sectionValue x c :=
+  meagreBasis.mix.bounded_eq_top_iff
 
 /-- An extensional set of real names forced to be meagre. -/
-structure MeagreSet (B : Type u) [CompleteBooleanAlgebra B] where
-  /-- Membership predicate. -/
-  val : RealName B → B
-  /-- Equal reals belong on the same Boolean region. -/
-  extensional : Extensional val
-  /-- The set has a meagre cover. -/
-  meagre : meagreValue val = ⊤
+abbrev MeagreSet (B : Type u) [CompleteBooleanAlgebra B] :=
+  IdealMember (@realEq B _) (@sectionValue B _)
 
 /-- Membership in the meagre ideal, with the real as first argument. -/
-def membership (x : RealName B) (M : MeagreSet B) : B := M.val x
+def membership (x : RealName B) (M : MeagreSet B) : B := member x M
 
 /-- The meagre set represented by a code. -/
-def MeagreCode.asSet (c : MeagreCode B) : MeagreSet B where
-  val x := sectionValue x c
-  extensional := c.extensional
-  meagre := meagreValue_eq_top_iff.mpr ⟨c, fun _ => le_rfl⟩
+def MeagreCode.asSet (c : MeagreCode B) : MeagreSet B := meagreBasis.asSet c
 
 theorem codes_cofinal (M : MeagreSet B) :
     ∃ c : MeagreCode B, ∀ x, membership x M ≤ sectionValue x c :=
-  meagreValue_eq_top_iff.mp M.meagre
+  meagreBasis.cover M
 
-theorem codes_to_sets : Tukey (@sectionValue B _) (@membership B _) := by
-  choose g hg using (@codes_cofinal B _)
-  exact ⟨id, g, fun x y => hg y x⟩
+theorem codes_to_sets : Tukey (@sectionValue B _) (@membership B _) :=
+  meagreBasis.codes_to_sets
 
 theorem sets_to_codes : Tukey (@membership B _) (@sectionValue B _) :=
-  ⟨id, MeagreCode.asSet, fun _ _ => le_rfl⟩
+  meagreBasis.sets_to_codes
 
 end TopologyByExample.Forcing.BooleanCategory

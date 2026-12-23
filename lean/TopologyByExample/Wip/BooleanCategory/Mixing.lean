@@ -6,14 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.BooleanCategory.Codes
-import Mathlib.SetTheory.Cardinal.Order
 
 /-!
 # Mixing Boolean codes
 
-A family of Boolean truth values has a disjoint refinement with the same
-join. Combining the corresponding dense sets of words along the disjoint
-pieces gives a code valid everywhere. On the unassigned Boolean region
+Combining the dense sets of words along disjoint Boolean pieces
+gives a code valid everywhere. On the unassigned Boolean region
 we use every finite word.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
@@ -29,25 +27,6 @@ open Point Preparation
 open Filter hiding map_inf
 
 variable {B : Type u} [CompleteBooleanAlgebra B] {ι : Type v}
-
-/-- Refine a family to disjoint pieces, without changing the union. -/
-theorem disjoint_refinement (a : ι → B) :
-    ∃ b : ι → B, b ≤ a ∧ Pairwise (fun i j => Disjoint (b i) (b j)) ∧
-      (⨆ i, b i) = ⨆ i, a i := by
-  obtain ⟨_, _⟩ := exists_wellFoundedLT ι
-  let q (i : ι) := ⨆ j, ⨆ _ : j < i, a j
-  let b (i : ι) := a i ⊓ (q i)ᶜ
-  have hle : b ≤ a := fun _ => inf_le_left
-  have hd (i j : ι) (h : i < j) : Disjoint (b i) (b j) := by
-    have h' : b i ≤ q j := le_iSup₂_of_le i h (hle i)
-    exact h'.disjoint_compl_right.mono_right inf_le_right
-  refine ⟨b, hle, fun i j hij => ?_, le_antisymm (iSup_mono hle) (iSup_le fun i => ?_)⟩
-  · exact (lt_or_gt_of_ne hij).elim (hd _ _) fun h => (hd _ _ h).symm
-  · induction i using WellFoundedLT.induction with
-    | ind i ih =>
-      have hq : q i ≤ ⨆ j, b j := iSup₂_le fun j hj => ih j hj
-      rw [← inf_top_eq (a i), ← sup_compl_eq_top (x := q i), inf_sup_left]
-      exact sup_le (inf_le_of_right_le hq) (le_iSup b i)
 
 namespace MeagreCode
 

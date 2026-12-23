@@ -25,6 +25,24 @@ universe u v
 
 variable {B : Type u} [CompleteBooleanAlgebra B] {b : B} {I : Sort v}
 
+theorem realEq_refl (x : RealName B) : realEq x x = ⊤ := by
+  simp only [realEq, inf_idem, NatName.total, iInf_const]
+
+theorem realEq_symm (x y : RealName B) : realEq x y = realEq y x := by
+  simp only [realEq, inf_comm]
+
+theorem realEq_trans (x y z : RealName B) : realEq x y ⊓ realEq y z ≤ realEq x z := by
+  refine le_iInf fun n => ?_
+  refine (inf_le_inf (iInf_le _ n) (iInf_le _ n)).trans ?_
+  rw [iSup_inf_eq]
+  refine iSup_le fun i => ?_
+  rw [inf_iSup_eq]
+  refine iSup_le fun j => ?_
+  rcases eq_or_ne i j with rfl | hij
+  · exact le_iSup_of_le i (inf_le_inf inf_le_left inf_le_right)
+  · exact le_trans (inf_le_inf inf_le_right inf_le_left)
+      (((y n).disjoint hij).le_bot.trans bot_le)
+
 private theorem agree_inf {u v w z : B} (h : b ⊓ u = b ⊓ v) (k : b ⊓ w = b ⊓ z) :
     b ⊓ (u ⊓ w) = b ⊓ (v ⊓ z) := by
   rw [inf_inf_distrib_left, h, k, ← inf_inf_distrib_left]
