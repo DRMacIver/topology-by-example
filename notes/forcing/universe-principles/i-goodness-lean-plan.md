@@ -36,9 +36,10 @@ No forcing and no OpenProblems; standard axioms.
 * `Bundle A r J k m`: the sets Y that come from a finite set of pairs which catches every colouring of omega with m colours. `exists_mem_bundle`: compactness, for each H some Y in the bundle misses w_H.
 * `Good B R F w hit`: the exact part of Good+ used in Claim 1. `Proposal.consistent_hits` is **Claim 1**.
 * `Proposal.exists_maximal`: the maximal set Phi, which does not depend on `hit`. `Proposal.exists_step` is **Claim 2** and the frame for the coin: for a family `hit e` it gives R' e, all from the same Phi; R' e is consistent if `Good` holds for `hit e`, and every ultrafilter for R' e treats all proposals for `hit e`.
-* *The coin*: hit 0, hit 1. If only one R' e is consistent take it, if both take e = coin. If the coin is 1 - s_x(delta) and `Good` holds for that side, the right side is taken. This short lemma is to be written with the recursion on delta (section 5, file 3).
+* *The coin*: in file 3 the hit set of step delta is defined with the value of the coin. If the coin is wrong, `Good` may fail and nothing is claimed; no comparison of the two values is needed.
 
-Still to prove for the link with Good+: the bundles for (b, r, J) are B^(a) for a B^ in M and a concatenated label a. Here R_delta must consist of requirements given by an element of M and a label. This is where labels are used; it is bookkeeping, about 300 lines.
+**The link with Good+ (files 2 and 4).** Labels are all sequences of bits of the ground model (instead of finite sequences of ordinals); finitely many are combined in one (`Combines`). The class 𝓜 of file 2 consists of the members B^ of M, *each restricted to the Y in M* (repair 2); the indices H are the finite subsets of delta (repair 1).
+What the model must supply for file 4 is only: the labelled set `bundleSet` of finitely many restricted members of M is the restriction of a member of M. This holds by elementarity, as the finite sets of pairs that witness a bundle can then be found in M.
 
 ## 4. What the library has
 
@@ -48,7 +49,7 @@ Still to prove for the link with Good+: the bundles for (b, r, J) are B^(a) for 
 | Elementary submodels | `PPointLimit.Model V θ K`, `Model.pick`, `section_mem`; `TreePoset` `exists_model_list`, `Model.witness`, `Model.sep` (READ) | `MeasuredModel/Elementary.exists_model_generic` (READ: statement) gives, for proper P, a model K whose dense sets are met by G inside K; that K[G] is elementary may be avoidable by working with names in K |
 | Finite-support book of length omega2 with iterands chosen by a formula | `exists_generic_book`, `exists_isBook` (READ): stage formula, sigma-centred, ccc, CH at stages, small sets appear at a limit stage | a new stage formula: Cohen, Cohen for the nodes, coins, M(D) |
 | Entry at sup(M cap mu) | `Level`, `NewBranch` (READ): same situation, for the covering property, by pressing down | the conclusion is another one; the part on levels and on the Cohen real of the node can be reused. EXPECTED: half of `NewBranch` |
-| Guesses with coins | `diamondIn_stage`, `IsGenExt.exists_coinGuess`, `CoinGuess` (READ): one stage, one set V, any s in a smaller model, any club | **one guess and one coin for all later nu in M** (see 5, risk 1) |
+| Guesses with coins | `diamondIn_stage`, `IsGenExt.exists_coinGuess`, `CoinGuess` (READ): one stage, one set V, any s in a smaller model, any club | one guess and one coin for all later nu in M: **section 7**, by a guess in the ground model; `CoinGuess` is not used |
 | Labels, codes, promises | `CanjarQSet/Labelled`, `Coding`, `Promise` (READ headers): finite sequences of labels coded by one label; finitely many conditions on labels | our families are of finite sets of traces |
 | M(D) as a stage | `CanjarQSet/Stage`, `Preserving.exists_stage`, `exists_property` (READ): poset (s,A), copy on omega1, formula | uses `Preserving` for a family of functions; the poset and its copy can be reused |
 | Cohen reals keep it, limits keep it | for `LabelledUnbounded`: `CanjarQSet/Iteration.unbounded_extend` (READ) | Lemma 32 is new; same outline |
@@ -64,30 +65,74 @@ Whether that forcing keeps a form of Good+ is a separate question on paper; it w
 | # | File | Content | Lines | State |
 |---|---|---|---|---|
 | 1 | `Requirements` | section 3 | 335 | **LEAN** |
-| 2 | `Clustering` | ZFC: families with labels, Good+ at (delta, a set of traces playing the part of M), Good+ => infinitely many W_j hit delta; compactness for finite sets of traces | 350 | next |
-| 3 | `Recursion` | the coin lemma; recursion on delta < omega1: one ultrafilter for all guesses. Input: for each delta a countable set of proposals and two hit sets | 300 | after 1 |
-| 4 | `Links` | bundles are families B^(a) in M (section 3, end) | 300 | after 2 |
+| 2 | `Clustering` | labelled sets and their sections (= families for which membership is open in the label); `GoodClass`; good class => infinitely many W_j contain delta (`noVanishingTraces_of_goodClass`); hits are seen from a finite set; compactness for finite sequences of traces (`exists_limit_traces`, for the sets B^* of Lemma 32 and f^ of Lemma 33) | 226 | **LEAN** |
+| 3 | `Recursion` | `exists_ultrafilter_treats`: one ultrafilter for all steps of any well-order; the right value of the coin is part of the hypothesis `Good`, so only one hit set per step is needed | 127 | **LEAN** |
+| 4 | `Links` | `good_of_goodClass`: `GoodClass` => `Good`; the bundle is the section of one labelled set at one combined label (`sect_bundleSet`) | 197 | **LEAN** |
 | 5 | `Internal` | Good+ in a transitive model, for `Model V θ K`; formulas; absoluteness of `Hits` | 500 | |
 | 6 | `Submodel` | K[G] for ccc posets, elementarity, omega1 cap K[G] = delta | 400 | less if found |
 | 7 | `Keeps` | Lemma 32: countable posets, finite-support limits, below any condition | 900 | |
 | 8 | `Entry` | Lemma 31 and the version for infinity | 800 | |
-| 9 | `Guess` | one guess and one coin for all nu in M | 700 | **risk 1** |
+| 9 | `Guess` | one guess and one coin for all nu in M | 700 | section 7; smaller than feared |
 | 10 | `MathiasStep` | M(D) keeps Good+ (names, stems, compactness) | 600 | |
 | 11 | `StageFormula`, `Book` | iterands, formula, exists_isBook | 1300 | |
 | 12 | `LastModel` | induction over nu in M; `SequenceFreeNodesIn`, b = aleph1 | 700 | |
 | 13 | `QSet`, `Values` | Q-set from E_z; s, cov(M), c, 2^{aleph1}, tree; `Realised` | 600 | |
 
-Sum: about 7800 lines, 335 done. Order: 1, 3, 2, 4 (ZFC, independent of forcing); then 9 on paper in the internal form; then 5, 6, 7, 8, 10 in parallel; then 11, 12, 13.
+Sum: about 7500 lines, 885 done (files 1-4, all that is independent of forcing). Order: 1-4 are done and 9 is settled on paper (section 7); then 5, 6, 7, 8, 10 in parallel; then 11, 12, 13.
 
-**Risk 1: the guess (EXPECTED to work).** `CoinGuess` guesses a set of one stage. Theorem 34 uses the same delta, and one coin at the birth stage mu of x, for all ultrafilters D_nu with nu in M, nu >= mu.
-So the diamond of the *ground model* must guess the submodel M_delta (a chain coded by subsets of omega1, with bijections of omega1 with nu and with P_nu), and the generic filter is read through it. All stages then use the same sequence. The coin (mu,delta) is outside M_delta, and the condition deciding s_x(delta) is in P_mu, before the coins of block mu.
-In the stage formula, D_nu is any ultrafilter that has, for every delta, the property of file 3 for the guess at delta read in V_nu. If the guess is wrong nothing is asked, except consistency, which file 3 provides without any hypothesis.
-**Risk 2.** Good+ quantifies over all labels, also outside M. In file 4 the finite sets b (for E_z) and the labels of old requirements are such labels; nothing else outside M may enter. If a requirement of R_delta depended on G outside M, the proof would fail; the sequence (R_xi : xi < delta) must be defined from guesses in M only.
+**Risk 1, the guess: settled on paper, see section 7.** One subset of omega1 is guessed by the diamond of the ground model; no guessed model has to be collapsed or decoded.
+**Risk 2, requirements of earlier steps: gone.** File 3 gives the ultrafilter under a hypothesis (`Good` for *all* requirements which the earlier steps could have produced) that does not mention the construction. So neither the sequence (R_xi) nor its definition enters the stage formula or M.
 **Risk 3.** M(D) needs members of D to be infinite: add the cofinite sets to B in `Consistent B R`. They are ground-model sets, so they cause no new labels.
 
 ## 6. Not planned
 
 Proposition 35, Lemmas 36 and 37 and the poset Q^T of `property-I-8.md`; cell 3 without a Souslin tree, for which there is no proof.
+
+## 7. One guess and one coin for all later stages (PROVED HERE, on paper; one reader, the author of this plan)
+
+**Fixed in the ground model V (GCH and diamond).** P_nu consists of finite partial functions from nu to omega1; this set F_nu does not depend on the book (`fsDomain`), only its order does. Choose, once and for all, before the book is defined:
+* injections c_nu : F_nu -> omega1 and b_nu : nu -> omega1 for nu < omega2 (`b3_hasInjectionIn_fsDomain_aleph1`; the sequences need choice in V);
+* pairwise different subsets e_mu of omega1, mu < omega2;
+* a diamond sequence (A_delta), read through a fixed coding as guessing the triples of section 7.1.
+
+**Codes and readings.** For S inside omega1 (coded pairs) put S[nu,G] = {eta : some p in G has (c_nu(p),eta) in S}. By the ccc and |F_nu| <= aleph1 every subset of omega1 in V_nu is S[nu,G_nu] for some S in V.
+A *family code* is a set T of triples (alpha,t,S*) with alpha < omega1, t in a fixed countable set of finite data (H, u, s), H a finite subset of omega1, and S* a finite sequence of subsets of omega1. T[nu,G] = {(t, {S*_i[nu,G] : i}) : (c_nu(p),t,S*) in T for some p in G}.
+All families B^ and proposals f^ of V_nu with stems have such codes in V. **A code does not mention nu**: every code can be read at every stage. This is what makes one guess serve all stages.
+
+### 7.1 What is guessed
+Let L be an elementary submodel of H(theta) of size aleph1, omega1 inside L, containing the objects above, the book, a stage mu, a code X of the branch x in V_mu, a condition and codes of the sequence (W_j) in question. Enumerate in V, with order type omega1: the subsets S_xi of omega1 in L, and the family codes T_xi in L.
+Guess the subset Z of omega1 which codes: {(xi,eta) : eta in S_xi}; {(xi,alpha,t,zeta*) : (alpha,t,(S_zeta*)) in T_xi}; X; e_mu; and one bit which says whether the point is a branch or infinity.
+Take K countable elementary in some H(theta') with L, Z and the enumerations in K and delta = K cap omega1 in the stationary set where Z cap delta is guessed. Put **M = K cap L**. Then M is elementary in L, hence in H(theta), and M cap omega1 = delta.
+The subsets of omega1 in M are the S_xi with xi < delta, and the family codes in M are the T_xi with xi < delta (the enumerations are in K). *No chain of models is needed.*
+
+### 7.2 The reading at a stage nu
+At stage nu define from A_delta and G_nu alone, by one formula with the parameters (c), (b), (e), (A):
+1. s_xi = {eta < delta : some p in G_nu has c_nu(p) < delta and (c_nu(p),eta) in the xi-th guessed set}, for xi < delta;
+2. proposals f_xi, in the same way from the guessed set of the T's, with the traces s_zeta, zeta < delta; F_delta is the set of the f_xi at all labels;
+3. mu* = the ordinal beta < nu with b_nu(beta) < delta and e_beta cap delta = the guessed part of e_mu, if there is exactly one; otherwise step delta is void;
+4. sigma = the set read from the guessed part of X with c_{mu*} and G_nu restricted to mu*; the bit d = c_{mu*}(delta), the coin with number delta of stage mu*; hit = {s : s contains eta < delta with least i(delta,eta), and g_sigma(i(delta,eta)) = d}.
+
+**Claim A.** *If the guess at delta is right for (M,mu,X), nu is in M and mu < nu, then for every generic G_nu:* (a) the s_xi are exactly the sets W cap delta for W in M[G_nu], W inside omega1; (b) the f_xi are exactly the proposals of M[G_nu], restricted to M[G_nu], each trace W replaced by W cap delta; (c) mu* = mu and sigma = x|delta, **the same for all these nu**.
+*Proof.* c_nu is in M and injective, so for p in F_nu: p in M iff c_nu(p) < delta. (If alpha < delta is a value, its preimage is in M by elementarity.) If p in G_nu forces eta into S[nu,G], eta < delta, then by the ccc a maximal antichain of deciding conditions is in M and is a subset of M; so some p' in G_nu cap M has (c_nu(p'),eta) in the code of M which consists of all pairs (c_nu(q),eta) with q forcing it.
+For arbitrary codes the definition itself uses p with (c_nu(p),eta) in S; for fixed eta < delta the set of these p is in M, and a maximal antichain of conditions below one of them or incompatible with all is countable, in M, hence a subset of M. This gives p in M. So (a) and, with triples in the place of eta, (b).
+(Two different sets of M[G_nu] differ below delta by the same argument, as omega1 cap M[G_nu] = delta; so replacing W by W cap delta loses nothing. "Meets H" for H inside delta and "hits delta" depend only on W cap delta.)
+(c) For beta < nu: beta in M iff b_nu(beta) < delta. Different e_beta, e_beta' with beta, beta' in M differ below delta. So mu is the only candidate. X is read with c_mu in M, by (a) for mu. QED
+
+### 7.3 The order of the choices
+Given p in P_omega2, a branch x in V_mu, forced by p, and a sequence of a stage nu0 > mu: the coins of stage mu are added at a stage mu+k before any ultrafilter of that block, and they are Cohen over V_mu. (In the formulas read mu+k for the place of the coin.) Put p in L and K; take delta and M as above. So p is in M, and its part at the coin stage says nothing about the coin with number delta.
+Choose a generic G_mu containing p|mu. By Lemma 31 Good+(M[G_mu],x). Some q <= p|mu decides s_x(delta), and q need not be in M. Extend q and p to a condition p' which gives the coin the value d = 1 - s_x(delta). Below p', for all nu in M above the coin stage: the reading is right by Claim A, *with the same mu, sigma and d*.
+So for a trace s_xi "in hit" means "hits delta at x". Good+(M[G_nu],x) follows by induction on nu in M: Lemma 32 for Cohen stages and limits, Lemma 33 for M(D_nu). **Only one bit was fixed**, because mu* and d do not depend on nu.
+The step for infinity uses other delta's: one delta serves one point. (Treating infinity and x at the same delta would put requirements defined from c_delta, which is not in M, among the old ones.)
+
+### 7.4 The condition on D_nu
+> D_nu is an ultrafilter of V_nu containing the sets E_z (z in A_nu) and omega minus E_z (z not in A_nu), and for each delta < omega1: if step delta is not void and `Good` holds for F_delta, hit, and all requirements of the earlier steps (all `req` and `hits` of members of F_xi, xi < delta), then every f in F_delta whose requirements for all H inside delta are positive for D_nu has positive `hits`.
+
+* It is a first-order condition on D_nu with the parameters fixed above, G_nu and nu. So it is a stage formula for `exists_generic_book`. **No circle:** the parameters (c), (b), (e), (A) are chosen before the book, while L, K, M are chosen after it.
+* Such a D_nu always exists, for right and wrong guesses: this is the main theorem of file 3, with the independent family as starting point.
+* If the guess at delta is right and the coin is right, `Good` holds: this is file 4, from Good+(M[G_nu],x). The requirements of the earlier steps are given by members of M and labels, since the guessed data at xi < delta are in M and the countably many proposals of step xi belong to M[G_nu].
+
+**What this needs in Lean:** the sequences (c), (b), (e) in V (two uses of choice, 150 lines); L and K with M = K cap L (EXPECTED: `Model` gives K; that K cap L is elementary in L is not in the library as far as I searched); Claim A (300 lines, with `ccc` maximal antichains as in `IsGenExt.table`); the formula (in file 11).
+`CoinGuess` itself is not used. `diamondIn_of_satisfies_axL` and `exists_ctm_diamond` (Forcing/Constructible/Axioms, NAMES) give the diamond.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
