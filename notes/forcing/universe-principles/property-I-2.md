@@ -4,15 +4,17 @@ I: every infinite compact Hausdorff space contains a copy of beta N, a point of 
 convergent sequence. Labels as in the brief (PROVED HERE, PUBLISHED (read / not read), LEAN, GUESS). Times are UTC from `date`.
 
 ## 0. Results
-* **Theorem A (PROVED HERE, needs an independent check).** Over any model of diamond there is a finite-support iteration of
+* **Theorem A (PROVED HERE; confirmed by an independent reader, `property-I-check.md`).** Over any model of diamond there is a finite-support iteration of
   sigma-centred posets of length omega2 which forces b = s = c = aleph2 and a compact space X that has character aleph1, maps onto
   2^{omega1}, has no point of countable pi-character and has no nontrivial convergent sequence. Hence X has no copy of beta N, and
   **not I is consistent with s = c = aleph2** (also with b = cov(M) = c). 2^{aleph1} may be aleph2 or larger. In this model t = aleph1.
 * So `s = c > aleph1` does not imply I. Whether I is consistent with not CH, and the value of I under MA, b = c or PFA, and in the
   models 4, 6, 6b, 7a, 7b, 8, 12, is not settled by this theorem (section 5 says why the space cannot be used there).
+* **Theorem A_Q (proof by the referee, confirmed by me as second reader):** the same with an uncountable Q-set, section 3.5. So not I holds in three rows of cell 1 (section 7).
 * **Lemma O of property-I.md is FALSE (PROVED HERE)**, section 1.
 * Reductions for the remaining case (PROVED HERE), section 4: the restriction to subalgebras of RO(2^{omega1}); the omega1-limit
   reduction; the measure criterion for the absence of beta N (which replaces Koppelberg's theorem and allows large split sets).
+* *Corrected after the check and a second reading:* Model 7b was described wrongly (A10, section 7); the last paragraph of 4.3 claimed too much; 4.2 lacked a citation; 4.4 lacked a proof for T-algebras.
 
 ## 1. Lemma O is false
 Let O be a regular open, non-clopen subset of 2^{omega1} (e.g. U x 2^{omega1 minus omega}, U regular open non-clopen in 2^omega), O' the
@@ -148,6 +150,18 @@ reals. QED (Theorem A)
 
 **Remark (t = aleph1 there).** If p > aleph1, a point of character aleph1 in the closure of a countable set, not in the set, is the limit of a sequence from it. X has infinite countable subsets, so p = t = aleph1 in V[G_{omega2}].
 
+### 3.5 Filters, Hechler forcing and Q-sets (from the check, section 3; second reading by me)
+L(F), F a filter containing the cofinite sets: as L(D), with F-many successors. It is sigma-centred.
+**Lemma 9'.** Let x be long and ScP_x true. Suppose that for every F-positive J and all y_j != x (j in J) there is an ultrafilter U containing F and J with U-lim y_j != x. Then L(F) forces ScP_x.
+*Proof.* As Lemma 9. If the tree T' does not exist, some t in H has {j : t^j in H} not in F; the successors of t in T are in F, so J = {j : t^j in T minus H} is F-positive. Choose y_j != x (j in J) outside w_F0 and outside a_gamma for gamma in S_{t^j} (F0 the finite set of Lemma 9), and U. z = U-lim y_j is outside w_F0, so in
+some a_gamma with gamma in S_t. {j : y_j in a_gamma} is in U, {j : gamma in S_{t^j}} is in F, and J is in U. Contradiction. QED
+**Corollary.** The hypothesis holds if every F-positive set contains an infinite set almost contained in all members of F. *Proof.* Let D be such a subset of J. By Lemma 2 (y_j : j in D) does not converge to x, so a neighbourhood of x misses y_j for all j in an infinite D' in D. Any nonprincipal U containing D' contains F and J. QED
+This covers Hechler forcing in tree form (F cofinite) and the avoiding posets: given infinite b_xi (xi in A), call c small if every infinite subset of c meets some b_xi, xi in A, in an infinite set; F consists of the complements of small sets. If J is not small, it has an infinite subset D with all D cap b_xi finite, and then D cap c is finite for every small c.
+**Theorem A_Q.** Over diamond and 2^{aleph1} = aleph2 the iteration of 3.4 can be arranged so that also some set of aleph1 reals is a Q-set.
+*Proof.* Let b_xi (xi < omega1) be the sets of initial segments of distinct branches r_xi of 2^{<omega}. Use blocks of length omega1 + 2, forcing after L(D_nu) with the avoiding poset for A_nu, where the A_nu list all subsets of omega1 in all V[G_alpha] (aleph2 many, and every subset of omega1 in the last model is in some V[G_alpha]). F is a proper filter, since an infinite
+antichain of 2^{<omega} meets each b_xi in at most one point. The poset is sigma-centred and has size aleph1 under CH, so 3.1-3.4 are unaffected (Gamma changes only at the first stage of a block), and the Corollary gives the new successor step. For xi in A_nu the complement of b_xi is in F, so the range of the generic function is almost disjoint from b_xi. For xi not in A_nu,
+b_xi is almost disjoint from all b_eta, eta in A_nu, so it is F-positive and the range meets it infinitely often. So A_nu is relatively F_sigma in {r_xi}. QED
+
 ## 4. The remaining case (MA, b = c, PFA): what is proved
 **4.1 Reduction to regular open algebras (PROVED HERE).** Let X be zero-dimensional and map onto 2^{omega1}. A closed K in X on which the map is irreducible is the Stone space of an algebra B with
 Clop(2^{omega1}) inside B inside RO(2^{omega1}). Every b in B depends on countably many coordinates. So I fails by a zero-dimensional space iff there is such a B with no nontrivial convergent
@@ -159,7 +173,7 @@ stage, and c many come from one stage eps, so the image of K in X^eps has c inde
 *Consequence.* **Lemma Pi (missing):** there is a class K of zero-dimensional Efimov spaces, nonempty, closed under infinite closed subspaces and multiplication by the two-point space, such that every product of countably many
 members of K is a continuous image of a member of K. *Lemma Pi together with cf(c) != omega1 refutes I.* Proof: build X^eps in K with maps onto 2^eps: X^{eps+1} = X^eps x 2; at a limit eps with eps_n increasing to eps,
 the inverse limit of the X^{eps_n} is a closed subspace of their product; take its preimage in a member of K. The omega1-limit maps onto 2^{omega1}, and 4.2 and Shapirovskii apply. QED
-Finite products and products with 2^omega give no trouble (the product of two spaces without convergent sequences has none; replace 2^omega by an Efimov space mapping onto it). The whole difficulty is one step of cofinality omega.
+Finite products and products with 2^omega give no trouble (a finite product of spaces without beta N contains no beta N: beta N is prime, Malykhin 1979, PUBLISHED, not read, cited from memory; Lemma Pi does not use it; the product of two spaces without convergent sequences has none; replace 2^omega by an Efimov space mapping onto it). The whole difficulty is one step of cofinality omega.
 
 **4.3 Measure criterion against beta N (PROVED HERE).** Let B be the union of a continuous chain B_alpha (alpha < c), |B_0| < c, B_{alpha+1} = B_alpha(b_alpha), and let Z_alpha in St(B_alpha) be the closed set of ultrafilters split by b_alpha. Suppose there is
 kappa < c and a map n : c -> kappa such that for alpha < beta with n(alpha) = n(beta), the preimage of Z_alpha is disjoint from Z_beta, or Z_beta lies on one side of b_alpha within that preimage. Then St(B) contains no beta N.
@@ -167,15 +181,16 @@ kappa < c and a map n : c -> kappa such that for alpha < beta with n(alpha) = n(
 either infinitely many pairwise disjoint Z_alpha, or a sequence each term of which lies in one side of all earlier ones; the opposite sides are then disjoint sets of measure >= delta. So at most kappa.omega many alpha have both sides of positive
 measure. For the others b_alpha is approximated in measure by B_alpha: if mu(Z_alpha cap b_alpha) = 0, take a clopen V of St(B_alpha) containing Z_alpha with mu(V minus Z_alpha) small and use b_alpha minus V, which is in B_alpha; dually in the other case. By induction the measure algebra of mu is
 generated by |B_0| + kappa + omega < c elements. But if St(B) contained beta N, a closed subspace would map onto 2^c, and the product measure lifts to a measure of Maharam type c. QED
-This covers simple extensions over any base of weight < c (cells = points, kappa = 1: Prop. 4.2 of property-I.md without regularity of c) and allows Z_alpha that map onto 2^{omega1}, which is unavoidable: in a counterexample every closed G_delta set
-Z maps, on a closed subset, onto 2^{omega1} (pi-chi(z,X) <= pi-chi(z,Z).chi(Z,X), PROVED HERE by the usual compactness argument).
+This covers simple extensions over any base of weight < c (cells = points, kappa = 1: Prop. 4.2 of property-I.md without regularity of c) and allows Z_alpha that map onto 2^{omega1}. In a counterexample every nonempty closed G_delta set Z maps, on a closed subset, onto 2^{omega1}
+(pi-chi(z,X) <= pi-chi(z,Z).chi(Z,X), PROVED HERE by the usual compactness argument). So split sets which are G_delta are large, as in Theorem A. It is not proved that split sets must contain a G_delta set. (Corrected: an earlier version called large split sets unavoidable.)
 
 **4.4 Free killing over a countable product fails (PROVED HERE).** Let Y = (kappa+1)^omega (order topology), and for zeta < kappa let phi_zeta(y) = least n with y_n <= zeta. Killing the sequences phi_zeta -> infinity by sets b_zeta = {y : phi_zeta(y) in A_zeta} (A_zeta infinite, co-infinite), zeta < kappa, produces
-an independent family of size kappa: for zeta_1 < ... < zeta_m choose n_m < ... < n_1 with n_i in A_{zeta_i} or not as prescribed and y_{n_i} = zeta_i, other coordinates kappa; then phi_{zeta_i}(y) = n_i. With kappa = c this gives beta N. A tower of T-algebras has exactly such points,
-since under b = c its points have character c. So in Lemma Pi the new sets must depend on one another, as in 4.3 with fewer than c colours.
+an independent family of size kappa: for zeta_1 < ... < zeta_m choose n_m < ... < n_1 with n_i in A_{zeta_i} or not as prescribed and y_{n_i} = zeta_i, other coordinates kappa; then phi_{zeta_i}(y) = n_i. With kappa = c this gives beta N. The same happens over T^omega for every zero-dimensional
+compactum T with a point p of character kappa (referee; second reading by me): choose clopen w_zeta not containing p (zeta < kappa), not covered by finitely many earlier ones, which is possible since fewer than kappa sets give no base at p, and let phi_zeta(y) = least n with y_n in w_zeta.
+For zeta_1 < ... < zeta_m take z_j in w_{zeta_j} minus the earlier w_{zeta_i}, n_m < ... < n_1, y_{n_j} = z_j and y_n = p otherwise; then phi_{zeta_i}(y) = n_i. So in Lemma Pi the new sets must depend on one another, as in 4.3 with fewer than c colours.
 
 ## 5. Why Theorem A does not transfer to MA
-If p > aleph1, a compact space with no nontrivial convergent sequence has no point of character aleph1 in the closure of a countable set not containing it. So under MA the points must have character c, while the nodes sigma at which
+If p > aleph1, a compact space with no nontrivial convergent sequence has no point of character aleph1 in the closure of a countable set not containing it. So under MA every point in the closure of a countable set not containing it must have character c, while the nodes sigma at which
 a sequence is split in section 2 must be G_delta in the space Y of the earlier levels. In the space of Theorem A each node has countable length; under MA one needs c many splittings at some points.
 
 ## 6. Attempts (log)
@@ -208,8 +223,8 @@ a sequence is split in section 2 must be G_delta in the space Y of the earlier l
   colour contains aleph2 many. Together these say that the natural arrangement (all z^k_beta in the earlier split sets of that colour) cannot be continued at stages of cofinality omega1. I could not turn this into a proof that Lemma Pi fails for T^omega: the lifts z^k_beta need not lie in the earlier Z_alpha, and later steps of other colours may separate
   z from the z'_alpha before the sequence is treated. This is a partial obstruction, and the most promising lead towards a proof of I from p = c.
 
-* 00:03-00:04 **A10, the Mathias model (7b).** p = aleph1 there, so a space of character aleph1 is not excluded as in section 5. Mathias forcing is P(omega)/fin followed by the Mathias forcing of the generic ultrafilter U. For old x and old points y_j != x, U-lim y_j != x whenever no old sequence converges to x (density). But U adds no reals, so if every countable node of the ground
-  model is treated, the point U-lim y_j is a new long point (Lemma 6 fails: P(omega)/fin is not sigma-centred), and the Mathias real makes a subsequence of (y_j) converge to it. So section 3 does not carry over as it stands: nodes would have to be left untreated for a while, or later steps would have to split that sequence. Missing lemma; value of 7b not settled.
+* 00:03-00:04 **A10, the countable-support Mathias model.** (Corrected: this is not Model 7b, which is a finite-support iteration of M(U) x Hechler forcing with cov(M) > aleph1; A10 says nothing about 7b.) p = aleph1 there, so a space of character aleph1 is not excluded as in section 5. Mathias forcing is P(omega)/fin followed by the Mathias forcing of the generic ultrafilter U. For old x and old points y_j != x, U-lim y_j != x whenever no old sequence converges to x (density). But U adds no reals, so if every countable node of the ground
+  model is treated, the point U-lim y_j is a new long point (Lemma 6 fails: P(omega)/fin is not sigma-centred), and the Mathias real makes a subsequence of (y_j) converge to it. So section 3 does not carry over as it stands: nodes would have to be left untreated for a while, or later steps would have to split that sequence. Missing lemma.
 
 Recorded time of this worker: 23:42 to 00:04, on both sides (A5, A6, A9 for a counterexample; A7, A8 and the end of A9 for a proof).
 
@@ -218,7 +233,9 @@ the iteration with points of character aleph2; section 3.1 (Lemma 7) and Lemma 8
 
 ## 7. Consequences for the table
 * New model (V satisfies diamond; section 3.4): ~I with b = s = cov(M) = c = aleph2, t = aleph1, and 2^{aleph1} = aleph2 or, starting from diamond with 2^{aleph1} >= aleph3, 2^{aleph1} > c. Not a library model.
-* The models 4, 6, 6b, 7a, 7b, 8, 12 are not decided here. 7b (Mathias) has s = c; Theorem A's iteration is a different model and gives no value for it.
+* **Rows of cell 1 with not I.** Every step is sigma-centred, so a Souslin tree of the ground model survives, and diamond gives one. *Power, tree:* ground with diamond and 2^{aleph1} = aleph3. *Plain, tree:* force over that model with the partial functions of size <= aleph1 from omega2 to the power set of omega1; no omega1-sequences are added,
+  so the space, the cardinals, the tree and the absence of uncountable Q-sets are kept, and 2^{aleph1} = c. *Q-set, tree:* Theorem A_Q. In the last two |X| = 2^{aleph1} = c, so there is a compact space of size c which is not sequentially compact.
+* The models 4, 6, 6b, 7a, 7b, 8, 12 are not decided here. (Corrected: 7b is not the Mathias model. It has the cardinals of cell 1, but its ultrafilters are not those of Lemma 8.)
 * ZFC rules: none new beyond property-I.md. The converse question "s = c > aleph1 => I" is refuted as a ZFC implication by Theorem A.
 
 ## 8. Literature

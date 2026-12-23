@@ -1,0 +1,20 @@
+# Property I: values from property-I-2.md, in the form of BRIEF.md.
+# checked: true means that a second reader confirmed the proof. Sections 2, 3.1-3.4 and the first two rows: property-I-check.md.
+# Section 3.5 (Q-set row) was written by that referee and confirmed by the author of property-I-2.md.
+# No value is given for Models 4, 6, 6b, 7a, 7b, 8 and 12.
+variants:
+- id: efimov-tower-power-tree
+  values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~O, C2, ~I'
+  kind: paper
+  checked: true
+  source: property-I-2.md sections 3.4 and 7 (ground with diamond and 2^aleph_1 = aleph_3)
+- id: efimov-tower-plain-tree
+  values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~O, C2, ~T, ~I'
+  kind: paper
+  checked: true
+  source: property-I-2.md sections 3.4 and 7 (collapse of 2^aleph_1 over the previous model)
+- id: efimov-tower-qset-tree
+  values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, C2, ~T, ~I'
+  kind: paper
+  checked: true
+  source: property-I-2.md sections 3.5 and 7 (Theorem A_Q)
