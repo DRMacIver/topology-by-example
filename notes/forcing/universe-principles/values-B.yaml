@@ -1,0 +1,38 @@
+# Results on A and B from property-B.md and property-B-2.md, in the form of BRIEF.md. Leads are left out.
+# checked: true means that a second reader has confirmed the proof. FG and the Hechler models have had no second reader.
+principles:
+- {code: LS, name: the splitting principle LS, definition: 'reals c_t (t in 2^{<omega1}) taking both values infinitely often, and countable sets E_z of nodes for hereditarily countable z, such that c_t splits every infinite set of L[z, t, (c_{t|b}), (e_b)] when t is not in E_z, and for every H: omega1 -> HC, E_{H|d} lies inside 2^{<d} for club many d (property-B.md, section 2)'}
+- {code: FG, name: fan guessing, definition: 'there is g on omega1, g(d) being a response at stage d of the construction of property-B-2.md section 2 (a sequence of pairs of finite fans and a thin closed set), such that for every f in 2^{omega1} the response g(d) meets the challenge coded by f|d for stationarily many d'}
+- {code: KC, name: small character in countably tight compacta, definition: 'every nonempty countably tight compact Hausdorff space has a point of character at most aleph_1'}
+- {code: SR, name: countable spread, definition: 'every separable completely normal compact Hausdorff space has countable spread (SPR in property-B.md)'}
+- {code: SZ, name: Szentmiklossy principle, definition: 'every countably tight compact Hausdorff space of countable spread is hereditarily Lindelof'}
+rules:
+- {rule: 'A, J => B', kind: lean, source: 'compact_t2_completelyNormal_sequentiallyCompact_of_tightness_and_mooreMrowka'}
+- {rule: 'Dia => ~A', kind: lean, source: 'op1340_of_diamond'}
+- {rule: 'Dia => ~B', kind: lean, source: 'QueryEngineHalfAwardsDiamondA.tbe_op_1343'}
+- {rule: 'LS => ~A', kind: paper, checked: true, source: 'property-B.md section 2'}
+- {rule: 'LS => ~B', kind: paper, checked: true, source: 'property-B.md section 2'}
+- {rule: 'LS => D', kind: paper, checked: true, source: 'property-B.md section 5.4'}
+- {rule: 'Dia => FG', kind: paper, source: 'property-B-2.md section 2.7'}
+- {rule: 'FG => ~A', kind: paper, source: 'property-B-2.md section 2.7'}
+- {rule: 'FG => ~B', kind: paper, source: 'property-B-2.md section 2.7'}
+- {rule: 'FG => D', kind: paper, source: 'property-B-2.md section 7.4 (weight aleph_1) and property-B.md 4.2.1'}
+- {rule: 'C, J, KC => B', kind: paper, source: 'property-B-2.md section 7.2'}
+- {rule: 'X => SR', kind: paper, checked: true, source: 'property-B.md 4.2.2'}
+- {rule: 'SR => J', kind: paper, checked: true, source: 'property-B.md section 4'}
+- {rule: 'SR, SZ => B', kind: paper, checked: true, source: 'property-B.md section 4'}
+- {rule: '~E => ~SR', kind: paper, source: 'property-B-2.md section 7.1'}
+- {rule: 'Co => SZ', kind: paper, source: 'Szentmiklossy, published, not read; property-B.md 4.2.5'}
+recorded:
+- {property: A, fails: ['1', 5a], kind: lean, source: 'op1340_of_diamond'}
+- {property: B, fails: ['1', 5a], kind: lean, source: 'tbe_op_1343'}
+- {property: A, holds: ['12'], kind: lean, source: 'PFA'}
+- {property: B, holds: ['12'], kind: lean, source: 'PFA'}
+- {property: A, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1], kind: paper, checked: true, source: 'property-B.md section 2 (LS)'}
+- {property: B, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1], kind: paper, checked: true, source: 'property-B.md section 2 (LS)'}
+- {property: A, fails: ['11', 11a, '13', 13a, B, B1], kind: paper, checked: true, source: 'compact-convergence.md 4.1'}
+- {property: A, fails: [7b], kind: paper, checked: true, source: 'compact-convergence.md 4.4'}
+- {property: B, fails: ['13', 13a, B, B1, realised_miller, realised_miller_power], kind: paper, source: 'property-B-2.md sections 2-4 (FG)'}
+- {property: A, fails: [realised_miller, realised_miller_power], kind: paper, source: 'property-B-2.md sections 2-4 (FG)'}
+- {property: B, fails: [realised_hechler, realised_hechler_power], kind: paper, source: 'property-B-2.md section 5 (LS)'}
+- {property: A, fails: [realised_hechler, realised_hechler_power], kind: paper, source: 'property-B-2.md section 5 (LS)'}
