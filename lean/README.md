@@ -2174,7 +2174,9 @@ Q-set), `Universe/Rows` (which makes 2^ℵ₁ = 𝔠), `Universe/Partition` (clo
 Cantor space, CH and 𝔡), `Universe/Borel` (Borel's conjecture, 𝔟 and cov(ℳ)) and
 `Universe/Splitting` (𝔰 ≤ non(ℳ)).
 
-`Forcing/Universe/OpenCells` proves theorems about the assignments still undecided. If
+`Forcing/Universe/OpenCells` proves constraints on the eight assignments
+whose [forcing constructions](../notes/forcing/eight-models/README.md)
+are still to be formalised. If
 cov(ℳ) < 𝔟, a strong measure zero set with fewer than 𝔟 points has no fat subset, up to a countable
 closed cover (`IsStrongMeasureZero.isSigmaScattered`). Such a set satisfies a joint condition with
 every set of fewer than 𝔟 reals (`measure_limsup_strongMeasureZero_eq_zero`). There is no uncountable
