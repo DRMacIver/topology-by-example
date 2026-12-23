@@ -2693,6 +2693,32 @@ It also proves selectivity on ℤ by passage to a half-line.
 analytic/coanalytic partition theorem for free selective ultrafilters on
 the actual Cantor-product space of infinite subsets.
 
+`Theorems/ParameterizedHL.lean` proves [parametrised Halpern–Läuchli for
+finite products](../notes/halpern-lauchli/README.md). Every infinite subset
+of the chosen levels contains infinitely many monochromatic levels with
+its own initial segment as parameter, all of one fixed colour.
+`ParameterizedHL/Grid` and `Limits` give simultaneous decisions on products
+of cylinders. `Ranks` and `Fusion` prove recurrence and perfectness.
+`Diagonal`, `PositiveLevels` and `PrescribedHits` retain positivity for a
+specified ideal and allow the successful indices to be prescribed exactly.
+`TraceLevels`, `CompactEscape` and `MadLevels` treat compact traces, selective
+ultrafilters and almost disjoint families. `BaireLevels` and `UniformLevels`
+give uniform convergence on a perfect rectangle. `AnalyticTests` proves
+simultaneous convergence for analytic families under a subsequence hypothesis.
+`PsiHits`, `AnalyticPsi` and `CpMADPsi` apply these results to Mrówka spaces
+and to the pointwise topology on their continuous functions. `Theorems/CpWeight`
+bounds the weight of a pointwise function space.
+
+`Theorems/IdealForcing/` develops the [ideal applications](../notes/halpern-lauchli/ideal-applications.md).
+`SelectiveBorelTest` characterises selectivity using Borel families on
+Cantor space and `NonselectivePPoint` constructs a separating example under CH.
+`JoinRepresentation` represents Borel hulls of sums of ideals as joins of
+restrictions under CH. `LuzinJoins` treats the case of dense positive
+singletons. `CountableSectionProper` gives the fusion proof for the
+atomless factors used in `CountableSectionJoin`. `CountableSectionTests`
+uses the perfect rectangle theorem to decide a positive set of coordinates
+on one compact condition.
+
 `Theorems/RealIntervalOperations.lean`, `RealSubspaceEmbeddings.lean`,
 `ReciprocalMetricExamples.lean`, `HarmonicSequenceIllustrations.lean`,
 `BoundedMetricExamples.lean` and `CompressedMetricExamples.lean` complete
