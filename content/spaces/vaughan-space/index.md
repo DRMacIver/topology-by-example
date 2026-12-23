@@ -4,6 +4,7 @@ aliases: ["Vaughan's countably compact, first countable, non-normal space"]
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.VaughanSpace.pt ⊥ 0⟩"}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.VaughanSpace.not_normalSpace)"}
 lean:
   type: TopologyByExample.VaughanSpace
   module: TopologyByExample.Spaces.VaughanSpace

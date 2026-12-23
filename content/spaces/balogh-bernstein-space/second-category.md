@@ -1,5 +1,7 @@
 ---
-value: unknown
-problem: balogh-dowker-and-bouquet-questions
+value: false
+status: lean
+lean: TopologyByExample.CompleteBernsteinSpace.isMeagre_univ
+lean_proof: "fun h ↦ h TopologyByExample.CompleteBernsteinSpace.isMeagre_univ"
 ---
-Whether this space satisfies [Second category](../../properties/second-category.md) is recorded as an [open question](../../problems/balogh-dowker-and-bouquet-questions.md).
+The space $D$ [has cardinality $\mathfrak c$](../balogh-dowker/cardinality-c.md), so it has at least two points, and [complete Bernstein spaces over spaces with at least two points are meagre in themselves](../../theorems/complete-bernstein-space-first-category.md). $\blacksquare$

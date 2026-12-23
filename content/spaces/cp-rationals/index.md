@@ -6,6 +6,7 @@ construction:
   args: [rationals, real-line]
 conditions:
   - {condition: nonempty, status: lean, lean: "⟨⟨ContinuousMap.const _ default⟩⟩"}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "⟨⟨ContinuousMap.const ℚ (0 : ℝ)⟩, ⟨ContinuousMap.const ℚ (1 : ℝ)⟩, fun h ↦ zero_ne_one (congrArg (fun f ↦ f.toContinuousMap 0) h)⟩"}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace ℚ ℝ
   module: TopologyByExample.Theorems.CpSeparable

@@ -1555,8 +1555,10 @@ public import TopologyByExample.Spaces.AntichainStrataBases
 public import TopologyByExample.Spaces.AnticompactCorkscrew
 public import TopologyByExample.Spaces.AnticompactCorkscrewValues
 public import TopologyByExample.Spaces.ArensStrata
+public import TopologyByExample.Spaces.BaloghValues
 public import TopologyByExample.Spaces.BranchLimits
 public import TopologyByExample.Spaces.BrianStackValues
+public import TopologyByExample.Spaces.CHBouquetValues
 public import TopologyByExample.Spaces.Clouds
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.DiamondFanProperties
@@ -1574,6 +1576,7 @@ public import TopologyByExample.Spaces.DiagonalSequenceLineValues
 public import TopologyByExample.Spaces.Dijkstra
 public import TopologyByExample.Spaces.DiscreteSupportExamples
 public import TopologyByExample.Spaces.EvenTails
+public import TopologyByExample.Spaces.EventuallyConstantGraphValues
 public import TopologyByExample.Spaces.Fedorchuk77NotLocallyConnected
 public import TopologyByExample.Spaces.FedorchukCardinalities
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
@@ -1613,6 +1616,7 @@ public import TopologyByExample.Spaces.RudinManifoldValues
 public import TopologyByExample.Spaces.ScatteredRankCountableSets
 public import TopologyByExample.Spaces.ScatteredRankValues
 public import TopologyByExample.Spaces.SharpBouquetModels
+public import TopologyByExample.Spaces.SmallDenseCubeValues
 public import TopologyByExample.Spaces.SplitCompactum.Convergence
 public import TopologyByExample.Spaces.StrataProducts
 public import TopologyByExample.Spaces.StratifiedStrip
@@ -1625,6 +1629,7 @@ public import TopologyByExample.Spaces.WinningPointGraphs
 public import TopologyByExample.Spaces.WordSpaceValues
 public import TopologyByExample.Theorems.AttachLimits
 public import TopologyByExample.Theorems.AttachedRigidContinua
+public import TopologyByExample.Theorems.BaloghSymmetricDiagonal
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactCountablyCompact
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactPseudocompact
 public import TopologyByExample.Theorems.BiconnectedNonT0Hyperconnected
@@ -1647,6 +1652,7 @@ public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotNormal
 public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DenseFilterCountable
 public import TopologyByExample.Theorems.DenseGraphLaws
+public import TopologyByExample.Theorems.DenseGraphPerfectlyNormal
 public import TopologyByExample.Theorems.DenseGraphSizeLaws
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.DiscreteFamilyExpansions
@@ -2666,6 +2672,7 @@ public import TopologyByExample.Theorems.PathlessGraphLaws
 public import TopologyByExample.Theorems.PortBouquetLaws
 public import TopologyByExample.Theorems.ProductCovering
 public import TopologyByExample.Theorems.ProductFactors
+public import TopologyByExample.Theorems.ProductFrechetUrysohn
 public import TopologyByExample.Theorems.PseudonormalClosedPoints
 public import TopologyByExample.Theorems.PaintedLeaves
 public import TopologyByExample.Theorems.DoorSymmetry
@@ -4441,6 +4448,7 @@ public import TopologyByExample.Theorems.UniformConeReflections
 public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WFiltered
+public import TopologyByExample.Theorems.WSpaceTransfers
 public import TopologyByExample.Theorems.WatsonBlocks
 public import TopologyByExample.Theorems.WatsonBounds
 public import TopologyByExample.Theorems.WatsonSpectrum
