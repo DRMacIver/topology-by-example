@@ -22,6 +22,9 @@ principles:
 - {code: DP, name: a splitting diamond for open sets, lean: SplittingDiamond, model: splittingDiamondSentence}
 - {code: SA, name: countably tight compacta are sequentially compact, lean: UniversePrinciple.SA}
 - {code: CD, name: a countably compact dense system, lean: ExistsCompactDenseSystem, model: ExistsCompactDenseSystemIn.exists_sentence}
+- {code: HS, name: small hitting subfamilies, lean: UniversePrinciple.HS, model: SmallHittingSubfamiliesIn.exists_sentence}
+- {code: IP, name: inseparable steps, lean: TightnessKept.InseparableSteps, model: InseparableStepsIn.exists_sentence}
+- {code: UT, name: a uniformising tower, lean: OrdinalCombinatorics.ExistsUniformisingTower, model: ExistsUniformisingTowerIn.exists_sentence}
 - {code: SL, name: 's < c and s < aleph_omega', lean: 'splittingNumber < continuum and splittingNumber < aleph omega', model: SplittingNumberSmallIn.exists_sentence}
 - {code: Dia, name: diamond, lean: OrdinalCombinatorics.Diamond, model: diamondSentence}
 - {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondForStationarySystems, model: diamondStatSentence}
@@ -87,6 +90,11 @@ bundles:
 # published theorem), paper (a draft proof in universe-principles/; checked: true marks one which a
 # second reader has confirmed). The files values-*.yaml in universe-principles/ add to these lists.
 rules:
+- {rule: 'UT => ~J', kind: lean}
+- {rule: '~M => LC', kind: lean}
+- {rule: 'SH => HS', kind: lean}
+- {rule: 'C2, ~HS => ~Al', kind: lean}
+- {rule: 'IP => J', kind: lean}
 - {rule: 'CD => ~K', kind: lean}
 - {rule: 'CD => ~N', kind: lean}
 - {rule: 'Co => SZ', kind: lean}

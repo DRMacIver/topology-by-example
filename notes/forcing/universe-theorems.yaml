@@ -183,6 +183,18 @@ rules:
 - {rule: 'Co, NT => NS', theorem: TopologyByExample.UniversePrinciple.Co_and_NT_imp_NS}
 - {rule: 'CN => LC', theorem: TopologyByExample.UniversePrinciple.CN_imp_LC}
 - {rule: 'LC => ~L', theorem: TopologyByExample.UniversePrinciple.LC_imp_not_L}
+- {rule: 'LS => D', theorem: TopologyByExample.UniversePrinciple.LS_imp_D}
+- {rule: 'X => SR', theorem: TopologyByExample.UniversePrinciple.X_imp_SR}
+- {rule: 'SR => E', theorem: TopologyByExample.UniversePrinciple.SR_imp_E}
+- {rule: 'Fp => Hp', theorem: TopologyByExample.UniversePrinciple.Fp_imp_Hp}
+- {rule: 'C, J, KC => B', theorem: TopologyByExample.UniversePrinciple.C_and_J_and_KC_imp_B}
+- {rule: 'MG, MR => C2', theorem: TopologyByExample.UniversePrinciple.MG_and_MR_imp_C2}
+- {rule: 'SH => HS', theorem: TopologyByExample.UniversePrinciple.SH_imp_HS}
+- {rule: 'C2, ~HS => ~Al', theorem: TopologyByExample.UniversePrinciple.C2_and_not_HS_imp_not_Al}
+- {rule: 'IP => J', theorem: TopologyByExample.UniversePrinciple.inseparableSteps_imp_J}
+- {rule: '~M => LC', theorem: TopologyByExample.UniversePrinciple.LC_of_not_M}
+- {rule: 'L => M', theorem: TopologyByExample.UniversePrinciple.L_imp_M}
+- {rule: 'UT => ~J', theorem: TopologyByExample.OrdinalCombinatorics.ExistsUniformisingTower.not_separableCompletelyNormalTightness}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -517,6 +529,22 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_not_millerReaping, profile: realised_qSet_coding_noSouslin, also: 'C2, ~MR'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_compactDenseSystem_continuumHypothesis_souslinHypothesis, profile: realised_continuumHypothesis_souslinHypothesis, also: '~C2, CD'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_ocaAleph1, profile: realised_martinAxiom, also: 'C2, O1'}
+- {theorem: TopologyByExample.IndependentSplitting.exists_ctm_independentSplitting_tree, profile: realised_all_large, also: 'C2, IS'}
+- {theorem: TopologyByExample.IndependentSplitting.exists_ctm_independentSplitting_tree, profile: realised_all_large_power, also: 'C2, IS'}
+- {theorem: TopologyByExample.IndependentSplitting.exists_ctm_independentSplitting_qSet, profile: realised_tower_qset_tree, also: 'C2, IS'}
+- {theorem: TopologyByExample.Forcing.realised_qset_tree_inseparableSteps, profile: realised_qset_tree, also: 'C2, IP'}
+- {theorem: TopologyByExample.Forcing.realised_qset_noTree_inseparableSteps, profile: realised_qset_noTree, also: 'C2, IP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_not_hitting, profile: realised_qSet_measured, also: 'C2, ~HS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_not_hitting, profile: realised_qSet_measured_noSouslin, also: 'C2, ~HS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_not_hitting, profile: realised_qSet_measured, also: 'C2, ~HS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_noSouslin_not_hitting, profile: realised_qSet_measured_noSouslin, also: 'C2, ~HS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_uniformisingTower, profile: realised_qSet_noPartition, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_uniformisingTower, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_tree_principles, profile: realised_filterMiller, also: 'C2, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_tree_principles, profile: realised_filterMiller_power, also: 'C2, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profile: realised_filterMiller_noTree, also: 'C2, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profile: realised_filterMiller_noTree_power, also: 'C2, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_martinAxiom_smallSplitting, profile: realised_martinAxiom, also: '~C2, SL'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

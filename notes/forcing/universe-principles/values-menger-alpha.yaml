@@ -82,27 +82,27 @@ variants:
 - {id: blass_shelah_aleph1, values: '~BN, C2, ~X, D, ~C, ~Hu, Me, ~R, ~M, E, ~O, ~Co, MR, ~MG, ~Mp, ~Al', kind: paper, checked: true, source: 'section 6.6 with 3.2 (Szewczak-Tsaban-Zdomskyy, arXiv 1903.03170, Theorem 2.16, Lemma 2.17, read)'}
 - {id: coding_limit_miller, values: '~BN, C2, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, MR, MG, MB, Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-3.md, Theorem 9 (the model of realised_qSet_coding with Miller forcing at limit stages)'}
 - {id: coding_limit_miller_noTree, values: '~BN, C2, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~Co, O, ~Pa, MR, MG, MB, Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-3.md, Theorem 9 (the model of realised_qSet_coding_noSouslin with Miller forcing at limit stages)'}
-- {id: silver_4_power_T, values: '~BN, C2, X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_4_power_S, values: '~BN, C2, X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_4_plain_T, values: '~BN, C2, ~X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_4_plain_S, values: '~BN, C2, ~X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_4_q_T, values: '~BN, C2, ~X, ~E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_4_q_S, values: '~BN, C2, ~X, ~E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_9_q_T, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_9_q_S, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_10_power_T, values: '~BN, C2, X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_10_power_S, values: '~BN, C2, X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_10_plain_T, values: '~BN, C2, ~X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_10_plain_S, values: '~BN, C2, ~X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_10_q_T, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: silver_10_q_S, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 5'}
-- {id: random_5_power_T, values: '~BN, C2, X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 11'}
-- {id: random_5_power_S, values: '~BN, C2, X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 11'}
-- {id: random_5_plain_T, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 11'}
-- {id: random_5_plain_S, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 11'}
-- {id: random_5_q_T, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 11'}
-- {id: random_5_q_S, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 11'}
-- {id: measured_6B_power_T, values: '~BN, C2, X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 12'}
-- {id: measured_6B_power_S, values: '~BN, C2, X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 12'}
-- {id: measured_6B_plain_S, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: false, source: 'menger-alpha-4.md, Theorem 12'}
+- {id: silver_4_power_T, values: '~BN, C2, X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_power_S, values: '~BN, C2, X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_plain_T, values: '~BN, C2, ~X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_plain_S, values: '~BN, C2, ~X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_q_T, values: '~BN, C2, ~X, ~E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_q_S, values: '~BN, C2, ~X, ~E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_9_q_T, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_9_q_S, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_power_T, values: '~BN, C2, X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_power_S, values: '~BN, C2, X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_plain_T, values: '~BN, C2, ~X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_plain_S, values: '~BN, C2, ~X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_q_T, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_q_S, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: random_5_power_T, values: '~BN, C2, X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_power_S, values: '~BN, C2, X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_plain_T, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_plain_S, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_q_T, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_q_S, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: measured_6B_power_T, values: '~BN, C2, X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 12'}
+- {id: measured_6B_power_S, values: '~BN, C2, X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 12'}
+- {id: measured_6B_plain_S, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 12'}
 principles: []

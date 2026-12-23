@@ -23,9 +23,8 @@ The restrictions of a `σ`-centred poset of a tower are `σ`-centred. So a `σ`-
 property if `𝔱 > ℵ₁`.
 
 The proofs of `completelyNormalSpace_gammaN_of_martinForRestrictedNSV` and
-`isSigmaCentred_nsvRestricted` are parts of the proof of
-`completelyNormalSpace_gammaN_of_maSigmaCentred_alephOne`, which follows from these two theorems.
-That proof was written by Gemini (Google's AI model).
+`isSigmaCentred_nsvRestricted` are adapted from the proof of
+`completelyNormalSpace_gammaN_of_maSigmaCentred`, which was written by Gemini (Google's AI model).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
