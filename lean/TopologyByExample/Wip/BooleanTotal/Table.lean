@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.BooleanTotal.Order
+public import TopologyByExample.Wip.BooleanLabel.Coded
 
 /-!
 # The whole comparison table belongs to the ground
@@ -41,41 +42,21 @@ theorem definable_comparison :
 
 /-- The ground table of the conditions forcing comparisons between labels. -/
 def comparisonTable : ZFSet.{u} :=
-  ZFSet.pairSep (fun p t ↦ ∃ σ ∈ D.totalLabels.X, ∃ τ ∈ D.totalLabels.X,
-    t = ZFSet.pair σ τ ∧ ForcesMem P p (opairName P.one σ τ) D.qLe)
-    P.P (ZFSet.prod D.totalLabels.X D.totalLabels.X)
+  BooleanStage.codedTable P D.totalLabels (fun p σ τ ↦ ForcesMem P p (opairName P.one σ τ) D.qLe)
 
-theorem comparisonTable_mem : D.comparisonTable ∈ M.carrier := by
-  have hd : Definable2 M.carrier (fun p t ↦ ∃ σ ∈ D.totalLabels.X, ∃ τ ∈ D.totalLabels.X,
-      t = ZFSet.pair σ τ ∧ ForcesMem P p (opairName P.one σ τ) D.qLe) :=
-    DefinablePred.bex_const trans D.totalLabels.mem (DefinablePred.bex_const trans
-      D.totalLabels.mem ((Delta0Pred.isPair trans nonempty 1 0 3).toDefinable.and
-        (D.definable_comparison.reindex (fun | 0 => 2 | 1 => 1 | _ => 0))))
-  exact pairSep_mem hd P.P_mem (prod_mem D.totalLabels.mem D.totalLabels.mem)
+theorem comparisonTable_mem : D.comparisonTable ∈ M.carrier :=
+  BooleanStage.codedTable_mem _ _ _ D.definable_comparison
 
 theorem mem_comparisonTable :
     ZFSet.pair p (ZFSet.pair σ τ) ∈ D.comparisonTable ↔
       σ ∈ D.totalLabels.X ∧ τ ∈ D.totalLabels.X ∧ ForcesMem P p (opairName P.one σ τ) D.qLe := by
-  constructor
-  · intro h
-    obtain ⟨p', -, t, -, he, σ', hx, τ', hy, rfl, hf⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, he'⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
-    exact ⟨hx, hy, hf⟩
-  · rintro ⟨hx, hy, hf⟩
-    exact ZFSet.mem_pairSep.mpr ⟨p, hf.mem_P, _, ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩,
-      rfl, σ, hx, τ, hy, rfl, hf⟩
+  rw [comparisonTable, BooleanStage.mem_codedTable]
+  exact ⟨And.right, fun h ↦ ⟨h.2.2.mem_P, h⟩⟩
 
 /-- The Boolean step representing this arbitrary named iterand in the ground. -/
-def booleanStage : BooleanStage P D.totalLabels where
-  toStep := D.labelOrder
-  table := D.comparisonTable
-  table_mem := D.comparisonTable_mem
-  entry := by
-    intro p _ x y
-    rw [D.mem_comparisonTable, and_iff_right (D.totalLabels.val_mem x),
-      and_iff_right (D.totalLabels.val_mem y)]
-    exact (D.mem_labelValue x y).symm
+def booleanStage : BooleanStage P D.totalLabels :=
+  BooleanStage.ofDefinable P D.totalLabels _ D.labelOrder D.definable_comparison
+    fun _ _ x y ↦ (D.mem_labelValue x y).symm
 
 theorem point_booleanStage {G : Set ZFSet.{u}} (hG : IsGeneric P G) (x y : D.totalLabels.Label) :
     hG.point (D.booleanStage.rel x y) ↔ (D.eval hG).Le (D.evalLabel G x) (D.evalLabel G y) :=
