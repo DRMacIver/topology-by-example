@@ -23,6 +23,20 @@ Nine of the library models were added for this note. Models 9a to 9e add
 ordinary mathematical argument or a citation, not a Lean proof. The
 [sources section](#how-far-each-source-was-checked) says which publications I read.
 
+**What these theorems say.** Each states, without any hypothesis, that some countable transitive
+model of ZFC has all thirteen given values
+([definitions](../../lean/TopologyByExample/Forcing/Universe/Properties.lean)). Two points need care.
+
+* The values are those of the set-theoretic translations, read inside the model. Not every
+  translation is itself proved in Lean. The parts of X, Z, Co, O and Pa which rest on ordinary arguments
+  or citations are listed in the [previous note](universe-properties.md#thirteen-properties-with-exact-translations).
+  In Lean the property for Pa is about closed partitions of Cantor space, not of $[0,1]$. The two are equivalent by a
+  theorem of Miller, which the library
+  [cites but does not prove](../../content/axioms/interval-aleph-one-closed-partition.md).
+* Lean's logic proves that countable transitive models of ZFC exist, which ZFC does not prove if it is consistent. So
+  the theorems are not formal proofs of consistency relative to ZFC alone. For that one adds the usual
+  argument with finitely many axioms at a time. No large cardinal is used.
+
 ## The 101 assignments
 
 Five are special.

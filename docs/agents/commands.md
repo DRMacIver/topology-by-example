@@ -56,6 +56,7 @@ uv run tools/textbook_import.py audit | scaffold | check | list   # Tier-2 raw t
 uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighbors, impact oracle & literature/Lean cross-join
 uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner
 uv run tools/mine_conjectures.py transfers | implications [--try-refute]   # operator-transfer & implication conjecture miner
+uv run tools/mine_quotient_exclusions.py [--patience N] [--write]   # suggest implications that hold without T0, for the profile theory
 uv run tools/expand_open_problems.py mine | admit      # mine & admit triaged open-problem batches into FrontierMined/Admissions.lean + catalogue.json
 uv run tools/ambient_survey.py --slice ID [--exclude P] [--assume AX] [--operator OP] [--pairs] [--json F] [--targets DIR]   # unit/pair literals over an ambient: witnessed, refuted, open
 uv run tools/redundant_values.py [SPACE ...] [--all] [--changed-since REF] [--greedy] [--json F]   # stored values the rest derives (exit 1 if any)

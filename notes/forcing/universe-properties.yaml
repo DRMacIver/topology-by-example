@@ -491,7 +491,7 @@ rules:
 - {rule: 'BN => I', kind: lean}
 - {rule: 'BN => ~Mp', kind: lean}
 - {rule: 'BN => ~Al', kind: lean}
-- {rule: 'BN => ~Tr', kind: ordinary}
+- {rule: 'BN => ~Tr', kind: lean}
 - {rule: 'BN => Pa', kind: lean}
 - {rule: 'X => E', kind: lean}
 - {rule: 'X => T', kind: lean}

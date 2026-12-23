@@ -138,7 +138,8 @@ $F$ is crowded. Remove countably many pieces whose union contains a countable de
 subset of $F$. What is left of $F$ is a nonempty Polish space, and no nonempty open
 subset of it has compact closure in it, since the removed set is dense and has no interior in $F$.
 Hence it contains a closed copy of $\omega^\omega$, which is therefore covered by
-$\aleph_1$ compact sets. So $\mathfrak d=\aleph_1$.
+$\aleph_1$ compact sets. So $\mathfrak d=\aleph_1$. For Cantor space in place of $[0,1]$ this is
+[proved in Lean](../../lean/TopologyByExample/Forcing/Universe/Partition.lean).
 
 There may be further restrictions among the 101. Here is what the models give, with
 the order BN X D C Hu Me R M E Z Co O Pa. Pa holds in the random model
@@ -189,12 +190,17 @@ from the hypothesis, and the hypothesis is what the forcing library certifies.
 | Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | CH | 11573 |
 | Tr | Every autohomeomorphism of $\beta\mathbb N\setminus\mathbb N$ comes from a bijection between cofinite subsets of $\mathbb N$. | OCA | CH | pages |
 
-A and B are the only two whose positive side currently uses a supercompact
-cardinal. J comes from the [arithmetic](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight.md)
+The positive sides of A, B and Tr currently use a supercompact cardinal. OCA is
+consistent relative to ZFC alone (Todorčević), but the library obtains the full axiom only
+from PFA. Its ZFC model, Model 8, satisfies OCA for sets of size at most $\aleph_1$, which is
+not enough for the theorems used here. J comes from the [arithmetic](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight.md)
 and [OCA](../../content/theorems/oca-compact-t2-separable-completely-normal-countably-tight.md)
 theorems and the [Nyikos–Soukup–Veličković compactum](../../content/spaces/nsv-gamma-n-compact/index.md).
-For Tr, [P-point homogeneity](../../content/theorems/ch-p-point-homogeneity.md) under CH gives more
-autohomeomorphisms than there are bijections of the required kind.
+For Tr, CH gives an
+[autohomeomorphism with exactly one fixed point](../../lean/TopologyByExample/Theorems/RemainderSingleFixedPoint.lean),
+obtained by gluing a P-point to its image under a fixed-point-free involution. One
+[induced by a bijection between cofinite sets](../../lean/TopologyByExample/OpenProblems/Resolved/RemainderNontrivialUnderCH.lean)
+fixes a neighbourhood of each of its fixed points.
 
 Further implications link these to the first group.
 
@@ -229,17 +235,17 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 
 | Model | BN | X | D | C | Hu | Me | R | M | E | Z | Co | O | Pa | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1 | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ | ✓ | ✓ | – | – | –\* |
+| 1 | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ | ✓ | ✓ | – | – | – |
 | 2 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  | ✓ | – |  |  | –\* |  |  |
 | 3 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  |  |  |  |
 | 4 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | –\* |  |  |
-| 5a | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ |  |  | – | – | –\* |
+| 5a | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ |  |  | – | – | – |
 | 5b | – | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
 | 6 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | – |  |  |  | – | –\* |  |  |
 | 6b | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – |  |  | ✓ |  |  | – |  |  | – | – | –\* |  |  |
 | 7a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – |  |  | ✓ |  |  |  |  |  | – | – | –\* |  |  |
 | 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  |  |  |  | –\* |  |  |
-| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | ✓ |  |  |  | – | –\* |  | ✓ |
+| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | –\* |  |  |
 | 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | –\* | – | ✓\* | – |  | – | – |  |  |  |  | – |  |  | –\* |  |  |
 | 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
 | 9b | – | – | ✓ | – | – | ✓ | – | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  |  |  |  |
@@ -324,7 +330,7 @@ entry says nothing about its conclusion, so it is only ever listed as related.
 3. Fill the blank columns at the existing models. Al and Tr at the Cohen, random and Sacks
    models are good places to begin, after a literature check.
 4. Formalise the ordinary arguments used here. These are the converses for Z and Pa,
-   the implication from Pa to $\mathfrak d=\aleph_1$, and the theorem of Todorčević
+   the equivalence of closed partitions of $[0,1]$ and of Cantor space, and the theorem of Todorčević
    and Veličković.
 
 `uv run tools/universe_properties.py check` compares the classification with the ledger.
