@@ -5884,3 +5884,10 @@ public import TopologyByExample.Spaces.BucketHandleRefinements
 public import TopologyByExample.Spaces.BucketHandleTower
 public import TopologyByExample.Spaces.CantorTreeRefinement
 public import TopologyByExample.Spaces.LayeredPairSpaces
+public import TopologyByExample.Theorems.BoundedFunctionRFactorizable
+public import TopologyByExample.Theorems.CdhMetrizable
+public import TopologyByExample.Theorems.FixedPointProducts
+public import TopologyByExample.Theorems.FreeGroupCountableCompactness
+public import TopologyByExample.Theorems.LineCircleSubgroups
+public import TopologyByExample.Theorems.RaikovCompleteAbelian
+public import TopologyByExample.Theorems.StoneCechDimension
