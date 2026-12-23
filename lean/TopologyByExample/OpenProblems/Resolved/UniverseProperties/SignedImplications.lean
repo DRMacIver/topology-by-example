@@ -16,6 +16,7 @@ import TopologyByExample.Theorems.CantorCubeSequences
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber
+import TopologyByExample.Theorems.UniverseProperties.MaskedMatrix
 
 /-!
 # Signed implications between topological properties of universes
@@ -25,6 +26,8 @@ The two guessing arguments which give countably compact sub-Ostaszewski spaces a
 
 In Model 10 the power of ℵ₂ is at most the continuum. The splitting family of size ℵ₂
 therefore witnesses failure of `T` in the presence of Martin's axiom at ℵ₁.
+
+Together `T` and `V` would force 𝔱 < 𝔥 = 𝔰 = 𝔟 = 𝔡. This excludes both `Al` and `Mp`.
 
 Under `I`, small splitting number forces CH, and large splitting number forces both covering
 properties `Me` and `M`. This identifies five apparently different strengthenings of `I`.
@@ -64,6 +67,32 @@ theorem C2_imp_S2 (hc : UniversePrinciple.C2) : splittingNumber ≤ ℵ_ 2 :=
 theorem D_imp_S2 (hd : D) : splittingNumber ≤ ℵ_ 2 := by
   rw [D_iff.mp hd]
   exact aleph_le_aleph.mpr one_le_two
+
+/-- The cardinal restrictions imposed by the two assertions on sequential compactness. -/
+theorem T_and_V_bounds (ht : T) (hv : V) :
+    towerNumber < distributivityNumber ∧ distributivityNumber = splittingNumber ∧
+      splittingNumber = boundingNumber ∧ boundingNumber = dominatingNumber := by
+  have h := T_iff_library.mp ht
+  have v := V_iff_library.mp hv
+  have hd := h.distributivityNumber_eq_dominatingNumber v
+  have hs := distributivityNumber_le_splittingNumber.antisymm
+    (splittingNumber_le_dominatingNumber.trans hd.ge)
+  have hb := distributivityNumber_le_boundingNumber.antisymm
+    (boundingNumber_le_dominatingNumber.trans hd.ge)
+  refine ⟨lt_of_not_ge fun he ↦ h.lt_two_pow_distributivityNumber.not_ge ?_,
+    hs, hs.symm.trans hb, hb.symm.trans hd⟩
+  exact (power_le_power_left two_ne_zero he).trans v.two_pow_towerNumber.le
+
+/-- Under both assertions on compacta there is an α₂ space which is not α₁. -/
+theorem T_and_V_imp_not_Al (ht : T) (hv : V) : ¬Al := by
+  obtain ⟨Y, _, -, h₂, h₁⟩ := Alpha.exists_two_not_one_of_boundingNumber_le_splittingNumber
+    (T_and_V_bounds ht hv).2.2.1.ge
+  exact fun ha ↦ h₁ (ha Y h₂)
+
+/-- Under both assertions on compacta two Menger sets of reals can have non-Menger product. -/
+theorem T_and_V_imp_not_Mp (ht : T) (hv : V) : ¬Mp :=
+  dominatingNumber_le_reapingNumber_imp_not_Mp
+    ((T_and_V_bounds ht hv).2.2.2.ge.trans boundingNumber_le_reapingNumber)
 
 private theorem not_A_of_subOstaszewski (h : ExistsCountablyCompactSubOstaszewskiSpace) : ¬A := by
   obtain ⟨Y, _, hc, h₂, _, hn⟩ := h.exists_compact_not_sequential

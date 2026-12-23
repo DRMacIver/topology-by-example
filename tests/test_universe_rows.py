@@ -180,14 +180,17 @@ def test_signed_universe_table():
         ("refuted", "checked"): 59,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
-    assert len(triples) == 79
+    assert len(triples) == 81
     assert all(f.level == "lean" for f in triples.values())
     assert {tool.implication(audit.negate(p)) for p in triples
-            if all(n not in u.exact for n, _ in p)} == {"A, F => B", "A, J => B"}
+            if all(n not in u.exact for n, _ in p)} == {
+                "A, F => B", "A, J => B", "Al, T => ~V", "Mp, T => ~V",
+            }
     assert pairs[tuple(u.literals("~Co, K"))].level == "lean"
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
     lean = tool.Universe("lean", u.data, u.extra)
+    assert lean.count(names=lean.properties) == 55552
     model10, = [m for name, m in lean.realised.items() if "exists_ctm_model10_splitting_power" in name]
     assert all(model10[p] for p in ("S2", "P2", "C", "Co", "K"))
     assert model10["T"] is False

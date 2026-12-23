@@ -97,6 +97,8 @@ rules:
 - {rule: 'F => E', theorem: TopologyByExample.UniverseProperty.F_imp_E}
 - {rule: 'SL => ~I', theorem: TopologyByExample.UniversePrinciple.SL_imp_not_I}
 - {rule: 'S2, P2 => ~T', theorem: TopologyByExample.UniverseRules.S2_and_P2_imp_not_T}
+- {rule: 'T, V => ~Al', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Al}
+- {rule: 'T, V => ~Mp', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Mp}
 - {rule: 'P2 => ~C2', theorem: TopologyByExample.UniverseRules.P2_imp_not_C2}
 - {rule: 'C2 => S2', theorem: TopologyByExample.UniverseRules.C2_imp_S2}
 - {rule: 'D => S2', theorem: TopologyByExample.UniverseRules.D_imp_S2}

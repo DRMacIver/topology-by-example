@@ -20,13 +20,13 @@ almost disjoint family `M i ⊆ G i` whose members are each almost contained in,
 than, a member of every earlier `M j`. The space is the closure of the naturals in the Cantor cube
 indexed by the pairs of an index `i` and a set. A further point picks at most one member of each
 `M i`. If it picks a member of `M i`, then it also picks the earlier sets almost containing it. So
-its choices form an almost decreasing sequence along an initial segment of the indices. The segment
-is proper, since a common pseudo-intersection would belong to every `G i`. The number of such
-sequences is at most `𝔠`. An infinite set which is not in `G i` is divided by a member of `M i`, and
-does not converge.
+its choices form an almost decreasing sequence along an initial segment of the indices. If the
+segment is full the choices form a tower, since a common pseudo-intersection would belong to
+every `G i`. It therefore suffices to bound the number of such towers by `𝔠`. An infinite set
+which is not in `G i` is divided by a member of `M i`, and does not converge.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -145,9 +145,14 @@ end CardinalCharacteristics
 
 open CardinalCharacteristics
 
-/-- If there is no tower of length `𝔥` and `2 ^ κ ≤ 𝔠` for every `κ < 𝔥`, then some compact
-Hausdorff space of size at most `𝔠` is not sequentially compact. -/
-theorem exists_compactum_of_not_existsTowerOfLength (hT : ¬ExistsTowerOfLength distributivityNumber)
+/-- If each refining matrix of almost disjoint families of height `𝔥` has at most `𝔠` branches
+forming towers, and `2 ^ κ ≤ 𝔠` below `𝔥`, then a compactum of size at most `𝔠` need not be
+sequentially compact. -/
+theorem exists_compactum_of_few_tower_branches
+    (hT : ∀ M : distributivityNumber.ord.ToType → Set (Set ℕ),
+      (∀ i, ∀ A ∈ M i, ∀ B ∈ M i, A ≠ B → (A ∩ B).Finite) →
+      (∀ i j, j < i → ∀ A ∈ M i, ∃ B ∈ M j, A ⊆* B ∧ (B \ A).Infinite) →
+      #{T | IsTower T ∧ ∀ i, T i ∈ M i} ≤ 𝔠)
     (hpow : ∀ κ < distributivityNumber, 2 ^ κ ≤ 𝔠) :
     ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧ #X ≤ 𝔠 ∧
       ¬SeqCompactSpace X := by
@@ -186,29 +191,45 @@ theorem exists_compactum_of_not_existsTowerOfLength (hT : ¬ExistsTowerOfLength 
     refine hx.2 (hfin ((hopen (i, A) true).inter (hopen (j, B) false)) ?_ ⟨⟨hA, hn⟩, hx.1⟩)
     refine (almostSubset_iff.mp hAB).subset fun n hn ↦ ?_
     exact ⟨(of_decide_eq_true hn.1).2, fun h ↦ of_decide_eq_false hn.2 ⟨hB, h⟩⟩
-  -- Some index is not used, since otherwise the sets picked form a tower.
-  have hlast (x : ↥(K \ range e)) : ∃ i : ι, ∀ A, x.val (i, A) = false := by
-    by_contra! hall
-    simp only [ne_eq, Bool.not_eq_false] at hall
-    choose T hT' using hall
+  let full := {x ∈ K \ range e | ∀ i : ι, ∃ A, x (i, A) = true}
+  have hfull (x : full) : ∃ T, (IsTower T ∧ ∀ i, T i ∈ M i) ∧
+      ∀ i, x.val (i, T i) = true := by
+    choose T hT' using x.property.2
+    have hx := x.property.1
+    have hmem' (i) := hmem hx.1 (hT' i)
     have hlt (i j : ι) (hij : i < j) : T j ⊆* T i ∧ (T i \ T j).Infinite := by
-      obtain ⟨B, hB, h⟩ := hdown x.property hij (hT' j)
-      rwa [hunique x.property (hT' i) hB]
-    refine hT ⟨T, fun i ↦ (hG i).1 _ (hMG i (hmem x.property.1 (hT' i))), fun i j hij ↦ ?_,
-      fun i j hij ↦ (hlt i j hij).2, fun P hP ↦ ?_⟩
+      obtain ⟨B, hB, h⟩ := hdown hx hij (hT' j)
+      rwa [hunique hx (hT' i) hB]
+    refine ⟨T, ⟨⟨fun i ↦ (hG i).1 _ (hMG i (hmem' i)), fun i j hij ↦ ?_,
+      fun i j hij ↦ (hlt i j hij).2, fun P hP ↦ ?_⟩, hmem'⟩, hT'⟩
     · rcases hij.eq_or_lt with rfl | hij
       · exact almostSubset_of_subset subset_rfl
       · exact (hlt i j hij).1
     · obtain ⟨i, hi⟩ := hno P hP
-      exact ⟨i, fun h ↦ hi ((hG i).2.1 _ (hMG i (hmem x.property.1 (hT' i))) P hP h)⟩
+      exact ⟨i, fun h ↦ hi ((hG i).2.1 _ (hMG i (hmem' i)) P hP h)⟩
+  have hfullCard : #full ≤ 𝔠 := by
+    choose T hTM hx using hfull
+    refine le_trans (mk_le_of_injective (f := fun x ↦ ⟨T x, hTM x⟩) ?_) (hT M hMd hMr)
+    intro x y he
+    have he' : T x = T y := congrArg Subtype.val he
+    have iff (z : full) (s : N) : z.val s = true ↔ s.2 = T z s.1 :=
+      ⟨fun h ↦ hunique z.property.1 h (hx z s.1), fun h ↦ by
+        rw [← Prod.mk.eta (p := s), h]
+        exact hx z s.1⟩
+    exact Subtype.ext (funext fun s ↦ Bool.eq_iff_iff.mpr (by rw [iff, iff, he']))
+  let short := (K \ range e) \ full
+  have hlast (x : short) : ∃ i : ι, ∀ A, x.val (i, A) = false := by
+    by_contra! hall
+    simp only [ne_eq, Bool.not_eq_false] at hall
+    exact x.property.2 ⟨x.property.1, hall⟩
   have h𝔥 : distributivityNumber ≤ 𝔠 :=
     distributivityNumber_le_splittingNumber.trans splittingNumber_le_continuum
   refine ⟨K, inferInstance, isCompact_iff_compactSpace.mp hK.isCompact, inferInstance, ?_,
     fun hseq ↦ ?_⟩
   · choose top htop using hlast
-    let code (x : ↥(K \ range e)) : Σ i : ι, Iio i → Option (Set ℕ) :=
+    let code (x : short) : Σ i : ι, Iio i → Option (Set ℕ) :=
       ⟨top x, fun j ↦ if h : ∃ A, x.val (j.val, A) = true then some h.choose else none⟩
-    have hcode (x : ↥(K \ range e)) (i : ι) (A : Set ℕ) :
+    have hcode (x : short) (i : ι) (A : Set ℕ) :
         x.val (i, A) = true ↔ ∃ h : i < (code x).1, (code x).2 ⟨i, h⟩ = some A := by
       constructor
       · intro hA
@@ -217,13 +238,13 @@ theorem exists_compactum_of_not_existsTowerOfLength (hT : ¬ExistsTowerOfLength 
           rcases hle.eq_or_lt with heq | hlt
           · rw [← heq, htop x A] at hA
             exact Bool.false_ne_true hA
-          · obtain ⟨B, hB, -⟩ := hdown x.property hlt hA
+          · obtain ⟨B, hB, -⟩ := hdown x.property.1 hlt hA
             rw [htop x B] at hB
             exact Bool.false_ne_true hB
         have hex : ∃ A, x.val (i, A) = true := ⟨A, hA⟩
         refine ⟨h, ?_⟩
         simp only [code, hex, ↓reduceDIte, Option.some_inj]
-        exact hunique x.property hex.choose_spec hA
+        exact hunique x.property.1 hex.choose_spec hA
       · rintro ⟨h, hA⟩
         by_cases hex : ∃ A, x.val (i, A) = true
         · simp only [code, hex, ↓reduceDIte, Option.some_inj] at hA
@@ -242,19 +263,20 @@ theorem exists_compactum_of_not_existsTowerOfLength (hT : ¬ExistsTowerOfLength 
         add_one_eq aleph0_le_continuum, ← two_power_aleph0, ← power_mul]
       refine le_trans (power_le_power_left two_ne_zero ?_) (hpow _ hmax)
       exact mul_le_max_of_aleph0_le_left le_rfl
-    have h1 : #↥(K \ range e) ≤ 𝔠 := by
+    have h1 : #↥short ≤ 𝔠 := by
       refine (mk_le_of_injective hinj).trans ?_
       rw [mk_sigma]
       refine (sum_le_mk_mul_iSup _).trans ?_
       refine (mul_le_mul' ((mk_ord_toType _).trans_le h𝔥) (ciSup_le' hfun)).trans ?_
       exact (mul_eq_self aleph0_le_continuum).le
-    have h2 : K ⊆ range e ∪ (K \ range e) := fun x hx ↦ by
+    have h2 : K ⊆ range e ∪ (short ∪ full) := fun x hx ↦ by
       by_cases h : x ∈ range e
       · exact Or.inl h
-      · exact Or.inr ⟨hx, h⟩
+      · exact Or.inr (or_iff_not_imp_right.mpr fun h' ↦ ⟨⟨hx, h⟩, h'⟩)
     refine (mk_le_mk_of_subset h2).trans ((mk_union_le _ _).trans ?_)
     exact add_le_of_le aleph0_le_continuum
-      (mk_range_le.trans (mk_nat.trans_le aleph0_le_continuum)) h1
+      (mk_range_le.trans (mk_nat.trans_le aleph0_le_continuum))
+      ((mk_union_le _ _).trans (add_le_of_le aleph0_le_continuum h1 hfullCard))
   · obtain ⟨z, -, φ, hφ, hz⟩ := isSeqCompact_univ
       (x := fun k ↦ (⟨e k, subset_closure ⟨_, rfl⟩⟩ : K)) fun _ ↦ mem_univ _
     have hinf : (range φ).Infinite := infinite_range_of_injective hφ.injective
@@ -275,6 +297,19 @@ theorem exists_compactum_of_not_existsTowerOfLength (hT : ¬ExistsTowerOfLength 
       refine ⟨k, fun h ↦ ?_, rfl⟩
       rw [hb] at h
       exact hk (of_decide_eq_true h).2
+
+/-- If there is no tower of length `𝔥` and `2 ^ κ ≤ 𝔠` for every `κ < 𝔥`, then some compact
+Hausdorff space of size at most `𝔠` is not sequentially compact. -/
+theorem exists_compactum_of_not_existsTowerOfLength (hT : ¬ExistsTowerOfLength distributivityNumber)
+    (hpow : ∀ κ < distributivityNumber, 2 ^ κ ≤ 𝔠) :
+    ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧ #X ≤ 𝔠 ∧
+      ¬SeqCompactSpace X := by
+  apply exists_compactum_of_few_tower_branches _ hpow
+  intro M _ _
+  have he : {T | IsTower T ∧ ∀ i, T i ∈ M i} = ∅ :=
+    eq_empty_of_forall_notMem fun T h ↦ hT ⟨T, h.1⟩
+  rw [he, mk_eq_zero]
+  exact zero_le
 
 /-- Suppose that every compact Hausdorff space of size at most `𝔠` is sequentially compact, that
 `𝔠 = ℵ₂`, and that there is no tower of length `ω₂`. Then `𝔠 < 2 ^ ℵ₁`. -/

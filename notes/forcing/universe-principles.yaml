@@ -205,6 +205,8 @@ rules:
 - {rule: 'Co => MA', kind: ordinary}  # Todorcevic and Velickovic
 - {rule: 'SL => ~I', kind: lean}
 - {rule: 'S2, P2 => ~T', kind: lean}
+- {rule: 'T, V => ~Al', kind: lean}
+- {rule: 'T, V => ~Mp', kind: lean}
 - {rule: 'P2 => ~C2', kind: lean}
 - {rule: 'C2 => S2', kind: lean}
 - {rule: 'D => S2', kind: lean}

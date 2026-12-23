@@ -369,7 +369,7 @@ each stopped.
 
 ### The state of the calculation
 
-The implications proved in Lean allow 61352 combinations of the 27 properties. They leave 101
+The implications proved in Lean allow 55552 combinations of the 27 properties. They leave 101
 assignments to the thirteen exact properties; 93 of these are realised by models in Lean, and the
 other eight have only [constructions on paper](eight-models/README.md).
 
@@ -396,7 +396,7 @@ neither is settled.
 
 So 735 of the 1414 pairs of an assignment and a property are settled in Lean. Including the draft
 proofs which a second reader has confirmed brings the total to 955. A combination of all 27 properties
-needs all its values in one model. Only 5 of the 61352 are realised in this sense in Lean.
+needs all its values in one model. Only 5 of the 55552 are realised in this sense in Lean.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on
 both sides. The [audit of signed implications](universe-implications.md) lists the 111 implications

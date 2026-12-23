@@ -48,11 +48,12 @@ rules, including rules with more than one premise. A tilde denotes negation.
 | Mp | Me |
 | Al | Hu, ~Mp |
 
-There are 79 exclusions of three signed properties for which no pair is already
+There are 81 exclusions of three signed properties for which no pair is already
 excluded. In 19 of these every pair is actually witnessed using Lean, rising to
-22 with drafts. The distinction matters. The only two exclusions entirely among
-the fourteen give $A ∧ J ⇒ B$ and $A ∧ F ⇒ B$. The second follows from the first.
+22 with drafts. Four exclusions concern only the fourteen further properties.
+Two give $A ∧ J ⇒ B$ and $A ∧ F ⇒ B$. The second follows from the first.
 We cannot yet say that $J$ is necessary in the first, since $A ⇒ B$ is undecided.
+The other two give $T ∧ V ⇒ ¬Al$ and $T ∧ V ⇒ ¬Mp$.
 
 Further examples are $X ∧ A ⇒ O$, $X ∧ N ⇒ O$, $T ∧ D ⇒ X$ and
 $T ∧ V ⇒ Hu ∧ Me ∧ M ∧ ¬D$. For the last one, $V$ rules out $X$, and each of
@@ -154,10 +155,79 @@ $A ⇒ B$ needs $¬J$, hence an uncountable $Q$-set.
   $\aleph_2$.
 * For $K ⇒ L$ and $L ⇒ ¬Al$ the reviewed draft `joint-laver-noTree-power`
   has $K ∧ Al$. Determining $L$ there would refute one of the two.
-  For $T ⇒ ¬V$ the [reduction in §10.1](universe-principles/joint-values-1.md)
-  narrows a possible countermodel to $\mathfrak t < \mathfrak h = \mathfrak s$
-  and $2^{<\mathfrak h} = \mathfrak c < 2^{\mathfrak h}$.
+  For $T ⇒ ¬V$ I would concentrate on the case $\mathfrak h = \mathfrak d$
+  by the argument below.
   I would leave these and the other unranked proposals undecided.
+
+## How large can the dominating number be under T and V?
+
+**If $T$ and $V$ both hold then**
+$$
+\mathfrak t < \mathfrak h = \mathfrak s = \mathfrak b = \mathfrak d,\qquad
+2^{<\mathfrak h}=\mathfrak c < 2^{\mathfrak h}.
+$$
+This strengthens the [earlier reduction in §10.1](universe-principles/joint-values-1.md).
+It rules out $Al$, which requires $\mathfrak s<\mathfrak b$, and $Mp$, which
+requires $\mathfrak b\le\mathfrak r<\mathfrak d$. These two exclusions remove
+2,760 and 3,040 assignments respectively, leaving 55,552 of the previous 61,352.
+The two sets removed are disjoint since $Al$ and $Mp$ are incompatible.
+Neither exclusion settles a pair. In particular $V$ and $Al$ could still hold
+together with $¬T$.
+
+Here is the [proof of the bound on $\mathfrak d$](../../lean/TopologyByExample/Theorems/UniverseProperties/MaskedMatrix.lean).
+Write $\kappa=\mathfrak h$. Below $\mathfrak s$, the Cantor cubes are separable
+and sequentially compact, so $V$ bounds their sizes by $\mathfrak c$. Thus
+$2^\mu\le\mathfrak c$ for $\mu<\kappa$. Use the
+[refining matrix](../../lean/TopologyByExample/Theorems/UniverseProperties/TowerlessCompactum.lean)
+of height $\kappa$. Each level is a maximal almost disjoint family on $\omega$,
+each node is almost contained in a node of each earlier level and the union
+splits every infinite set. Taking the closure of the evaluations on $\omega$
+gives a compactum which fails sequential compactness. Points outside the
+evaluations select at most one node per level, along an initial segment.
+There are at most $\mathfrak c$ points with proper initial segment. By $T$
+there must therefore be more than $\mathfrak c$ full branches. The sets on
+each form a tower, since an infinite pseudointersection would be unsplit.
+
+Fix one such tower $(H_i)_{i<\kappa}$. For $f:\omega\to\omega$, replace a
+node $A$ at level $i$ by
+$$
+U_{i,A}=\{(r,t):r\in H_i,\ t\in A,\ r\le t\le f(r)\}.
+$$
+On this band both projections have finite fibres, so almost inclusion and
+almost disjointness persist. Let $K_f$ be the closure in the Boolean cube of
+the evaluations of pairs on these sets. It is separable and compact.
+To see sequential compactness, consider two types of sequences.
+
+* For distinct evaluation points, thin to miss one tower level $H_i$ in
+  the first coordinate. Otherwise their first coordinates in the band give
+  an infinite pseudointersection. Every later test now eventually vanishes.
+  At any one earlier level the infinite sets of indices deciding every test
+  modulo finite form a dense open family under almost inclusion, by almost
+  disjointness. Fewer than $\mathfrak h$ such families can be met at once.
+* For a sequence of other points the nesting and disjointness are literal.
+  A test has a trace consisting of the indices on which it is true. All
+  traces containing a given index decrease with the level. Each such trace
+  is determined by that index and one index lost at the first strict decrease
+  after it, using the original index twice if there is no such decrease.
+  Indeed it is the smallest trace containing both indices. Thus only
+  countably many traces occur and a diagonal subsequence converges.
+
+Suppose now that $\kappa<\mathfrak d$. For each branch $(A_i)$ and each
+$i,n$, choose $n<r_i(n)<t_i(n)$ with $r_i(n)\in H_i$, $t_i(n)\in A_i$.
+Some $g$ exceeds each function $t_i$ infinitely often. Put
+$f(r)=\max_{n\le r}g(n)$. Every $U_{i,A_i}$ is infinite. These sets are
+almost decreasing, so a free ultrafilter containing them gives a point of
+$K_f$ selecting this branch. Different branches give different points for
+the same $f$ by almost disjointness. The function $f$ can depend on the
+branch. There are only $\mathfrak c$ functions and $V$ gives
+$|K_f|\le\mathfrak c$ for each, a contradiction.
+
+Finally $\mathfrak h\le\mathfrak s,\mathfrak b\le\mathfrak d$, with both
+middle cardinals between the endpoints. The strict inequality at the left
+follows from $2^{\mathfrak t}=\mathfrak c$ under $V$ and
+$2^{\mathfrak h}>\mathfrak c$ under $T$. The
+[signed consequences](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
+use these inequalities.
 
 ## Three refutations in Model 10
 
