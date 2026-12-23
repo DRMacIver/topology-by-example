@@ -451,6 +451,10 @@ theorem TC_imp_not_Mp (h : TC) : ¬Mp :=
   dominatingNumber_le_reapingNumber_imp_not_Mp <| (dominatingNumber_le_continuum.trans h.ge).trans
     (CardinalCharacteristics.towerNumber_le_boundingNumber.trans boundingNumber_le_reapingNumber)
 
+/-- A maximal reaping number rules out the Menger product property. -/
+theorem RC_imp_not_Mp (h : reapingNumber = 𝔠) : ¬Mp :=
+  dominatingNumber_le_reapingNumber_imp_not_Mp (dominatingNumber_le_continuum.trans h.ge)
+
 /-- A dominating family of size at most ℵ₂ bounds the splitting number. -/
 theorem D2_imp_S2 (h : dominatingNumber ≤ ℵ_ 2) : splittingNumber ≤ ℵ_ 2 :=
   splittingNumber_le_dominatingNumber.trans h

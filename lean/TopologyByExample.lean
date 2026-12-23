@@ -2394,6 +2394,8 @@ public import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 public import TopologyByExample.Forcing.SmallSplitting.Model
 public import TopologyByExample.Forcing.SmallSplitting.NoTreeRow
 public import TopologyByExample.Forcing.SmallSplitting.PairRow
+public import TopologyByExample.Forcing.SmallSplitting.Reaping
+public import TopologyByExample.Forcing.SmallSplitting.ReapingSyntax
 public import TopologyByExample.Forcing.SmallSplitting.TowerRow
 public import TopologyByExample.Forcing.SmallSplitting.TreeAntichain
 public import TopologyByExample.Forcing.SmallSplitting.TreeDense
