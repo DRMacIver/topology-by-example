@@ -54,7 +54,9 @@ recorded:
 - {property: Tr, fails: ['11', 11a, '13', 13a, B, B1, realised_laver, realised_laver_power, realised_laver_noTree, realised_laver_noTree_power, realised_miller, realised_miller_power, realised_miller_noTree, realised_miller_noTree_power, realised_mathias, realised_mathias_power, realised_mathias_noTree, realised_mathias_noTree_power, realised_sacks, realised_sacks_power, realised_sacks_noTree, realised_sacks_noTree_power, realised_qSet_partition, realised_qSet_partition_noSouslin, realised_noPartition, realised_noPartition_power, realised_noPartition_noTree, realised_noPartition_noTree_power, realised_qSet_noPartition, realised_qSet_noPartition_noSouslin], kind: paper, checked: true, source: 'axioms.md 3.2, Lemma 3.2.1 (Laver or Sacks property over CH; Shelah-Steprans Cor. 4.2 read)'}
 - {property: Tr, fails: [realised_qSet_borel, realised_qSet_borel_noSouslin, realised_qSet_unsplit, realised_qSet_unsplit_noSouslin, realised_qSet_splitting, realised_qSet_splitting_noSouslin], kind: paper, checked: true, source: 'axioms.md 3.3'}
 - {property: Tr, fails: [realised_filterMiller, realised_filterMiller_power, realised_filterMiller_noTree, realised_filterMiller_noTree_power], kind: ordinary, source: 'axioms.md 3.2: aleph1-generated P-point (Baumgartner, published, not read)'}
+- {property: Tr, fails: [realised_qSet_measured, realised_qSet_measured_noSouslin], kind: paper, source: 'axioms-2.md 3.1: LocalizesIn (widths M) (Bound M) inside IsLocalizing.avoiding, then axioms.md Lemma 3.2.1'}
 # OCA and OCA(aleph1)
+- {property: O1, fails: [realised_qSet_measured, realised_qSet_measured_noSouslin], kind: paper, source: 'axioms-2.md 3.1 with axioms.md 2.9 (d) and 9.2 Attempt 1'}
 - {property: OC, holds: ['8a'], kind: lean, source: 'exists_ctm_oca_ma_aleph1'}
 - {property: O1, holds: ['8'], kind: lean, source: 'exists_ctm_model8_oca_aleph1_ma_aleph1'}
 - {property: O1, fails: ['6'], kind: lean, source: 'ocaIndependentOfZFC (model_not)'}
@@ -88,3 +90,8 @@ variants:
 - {id: axioms-oca-cell1-plain-tree, values: '~BN, ~X, ~D, Hu, Me, R, M, ~C, ~Co, E, ~O, C2, ~TC, OC, O1, Tr, ~PF, ~CT', kind: paper, checked: true, source: 'axioms.md 4.1, pair of trees'}
 - {id: axioms-oca-cell1-plain-souslin, values: '~BN, ~X, ~D, Hu, Me, R, M, ~C, ~Co, E, O, C2, ~TC, OC, O1, Tr, ~PF, ~CT', kind: paper, checked: true, source: 'axioms.md 4.1, coherent tree'}
 - {id: axioms-mixed-mf, values: 'C, ~Co, O, ~BN, ~X, C2, TC, MF, ~O1, ~OC, ~PF, ~CT', kind: paper, checked: true, source: 'axioms.md 7.2'}
+- {id: axioms2-ss-souslin-tree-not-tr, values: 'C, ~Co, ~O, ~BN, ~X, C2, TC, BE, ~Tr, ~OC, ~PF, ~CT', kind: paper, source: 'axioms-2.md 4.2, Theorem B: Shelah-Steprans 2000 iteration over L with sigma-centred posets, keeping a Souslin tree'}
+- {id: axioms2-cell1-plain-tree-not-tr, values: '~BN, ~X, ~D, Hu, Me, R, M, ~C, ~Co, E, ~O, C2, ~TC, BE, ~Tr, ~OC, ~PF, ~CT', kind: paper, source: 'axioms-2.md 4.3: Theorem B with a pair of trees, then one tree; Lemma A'}
+- {id: axioms2-cell1-plain-souslin-not-tr, values: '~BN, ~X, ~D, Hu, Me, R, M, ~C, ~Co, E, O, C2, ~TC, BE, ~Tr, ~OC, ~PF, ~CT', kind: paper, source: 'axioms-2.md 4.3: Theorem B version 2 with a coherent tree, then the tree; Lemma A'}
+- {id: axioms2-cell1-power-tree-not-tr, values: '~BN, X, ~D, Hu, Me, R, M, ~C, ~Co, E, ~O, ~Z, ~Pa, C2, ~TC, BE, ~Tr, ~OC, ~PF, ~CT', kind: paper, source: 'axioms-2.md 4.3: Theorem B over L[Add(omega1, aleph3)] with Cohen, Hechler and Mathias-Prikry posets'}
+- {id: axioms2-dow-large-continuum, values: '~BN, ~X, ~D, Hu, Me, R, M, C, ~E, ~Z, ~Pa, ~C2, TC, BE, Tr, ~OC, ~PF, ~CT', kind: ordinary, source: 'Dow, arXiv 2207.10557, Theorem 5.1 with kappa = aleph3 over L (read in part); values in axioms-2.md 2.3'}
