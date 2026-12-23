@@ -55,15 +55,20 @@ def Universal (B : Type u) [CompleteBooleanAlgebra B] (κ : Cardinal.{u}) : Prop
   ∀ p : Targets.{u} 4, p.c ≤ κ → ∀ s : Set (RealName B), #s ≤ p.c →
     ∃ A : CompleteSubalgebra B, s ⊆ Set.range (mapReal A.incl) ∧ Realization A p
 
-/-- The preparatory iterations can be used before deciding what to realize. -/
-theorem universal (κ : Cardinal.{u}) :
+/-- Supply any prescribed number of pairwise distinct names in addition
+to the universal property. -/
+theorem universal_with_reals (κ : Cardinal.{u}) (ι : Type u) :
     ∃ (B : Type u) (_ : CompleteBooleanAlgebra B),
-      Nontrivial B ∧ BooleanCCC B ∧ Universal B κ := by
+      Nontrivial B ∧ BooleanCCC B ∧ Universal B κ ∧
+        ∃ x : ι → RealName B, Pairwise fun i j => realEq (x i) (x j) = ⊥ := by
   let q : Targets.{u} 4 := Targets.constant (jump ℵ₀)
     (jump_regular le_rfl) (jump_gt _) (jump_power le_rfl)
-  obtain ⟨h, hlo, ht⟩ := exists_heights_above q κ
+  obtain ⟨h, hlo, ht⟩ := exists_heights_above q (max κ #ι)
+  obtain ⟨r⟩ := Construction.roots h ι ((le_max_right _ _).trans ht.le)
   refine ⟨Construction.Algebra h, inferInstance, inferInstance, Construction.ccc h ⊤,
-    fun p hp s hs => ?_⟩
+    ?_, r.reals, r.distinct⟩
+  intro p hp s hs
+  have hp := hp.trans (le_max_left κ #ι)
   let h' : Heights p := { h with above := fun i => hp.trans_lt (hlo i) }
   obtain ⟨a⟩ := Construction.roots h p.c.ord.ToType ((mk_ord_toType _).le.trans (hp.trans ht.le))
   have prep :
@@ -78,6 +83,13 @@ theorem universal (κ : Cardinal.{u}) :
   refine ⟨A, hmem, hA, hw, hv, x, NewReal.pull A.incl_injective ?_⟩
   rw [hx]
   exact new_of_root a i
+
+/-- The preparatory iterations can be used before deciding what to realize. -/
+theorem universal (κ : Cardinal.{u}) :
+    ∃ (B : Type u) (_ : CompleteBooleanAlgebra B),
+      Nontrivial B ∧ BooleanCCC B ∧ Universal B κ := by
+  obtain ⟨B, _, hB, hc, h, _⟩ := universal_with_reals κ PUnit
+  exact ⟨B, inferInstance, hB, hc, h⟩
 
 /-- Simultaneous realization of the nine cardinal parameters by a ccc
 complete Boolean algebra. -/
