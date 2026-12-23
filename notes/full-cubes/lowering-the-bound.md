@@ -4,8 +4,8 @@ These are leads for improving the upper bound. The [original bound search](proje
 for the theorems at its recorded revision. An implication that holds in a single model of ZFC is enough, since ZFC then
 cannot supply the missing space.
 
-The two arguments below rule out twelve of the thirteen saved samples, assuming that PFA is consistent
-for eight of them. The bound itself is still 42. The 21 properties common to all
+The arguments below rule out all thirteen saved samples, nine of them only under the assumption that PFA
+is consistent. The bound itself is still 42. The 21 properties common to all
 42-sets [form a full cube in ZFC](core-cube.md), on paper. So a useful exclusion must involve other properties, and
 different 42-sets may need different exclusions.
 
@@ -38,10 +38,20 @@ the [fan tightness theorem](../../content/theorems/miller-strong-fan-tightness-i
 then rules out this pattern. The [replay](../../tests/test_spread_projections.py)
 checks these four sets in that model independently of the PFA argument.
 
-The last set of B has the Pytkeev property as a coordinate. Neither of the
-two arguments above decides it. Even excluding every saved sample would
-leave the [global bound search](projection-bound.md#replay) to rerun,
-since the file lists only a sample of the sets of size 42.
+The last set of B has the Pytkeev property as a coordinate, and neither of the
+two arguments above decides it.
+
+### All thirteen from hereditary Lindelöfness
+
+A second route covers every sample. Four fall in ZFC, because a
+[hereditarily Lindelöf, countably paracompact space with a $G_\delta$ diagonal](../../content/theorems/hereditarily-lindelof-countably-paracompact-diagonal-implies-gdelta-space.md)
+has every closed set $G_\delta$. The other nine fall under PFA, where
+[regular spaces of countable spread are hereditarily Lindelöf](../../content/theorems/pfa-regular-spread-hereditarily-lindelof.md).
+The last set of B is among these nine. The [replay](../../tests/test_diagonal_projections.py)
+checks all thirteen.
+
+This does not lower the bound. The file lists only a sample of the sets of
+size 42, so the [global bound search](projection-bound.md#replay) would have to be rerun.
 
 ### Other possible exclusions
 
