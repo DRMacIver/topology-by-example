@@ -156,6 +156,9 @@ rules:
 - {rule: 'C2, NE => ~SH', theorem: TopologyByExample.UniversePrinciple.C2_and_NE_imp_not_SH}
 - {rule: 'BE, NE => ~Al', theorem: TopologyByExample.UniversePrinciple.BE_and_NE_imp_not_Al}
 - {rule: 'C2, NE => ~Al', theorem: TopologyByExample.UniversePrinciple.C2_and_NE_imp_not_Al}
+- {rule: 'SP => CN', theorem: TopologyByExample.ConeSpaces.slalomProperty_iff_nullCofinalityAlephOne}
+- {rule: 'CN => SP', theorem: TopologyByExample.ConeSpaces.slalomProperty_iff_nullCofinalityAlephOne}
+- {rule: 'C2, NP, ~X => ~T', theorem: TopologyByExample.UniversePrinciple.C2_and_not_X_and_noStrongPPoint_imp_not_T}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -434,6 +437,17 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_grouping, profile: realised_qSet_measured, also: 'C2, MG'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_grouping, profile: realised_qSet_measured_noSouslin, also: 'C2, MG'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_splitting_tree_localization, profile: realised_random_cohen, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_denseSystem_largeTowerNumber, profile: realised_largeTowerNumber_noTree, also: 'C2, SO'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_uniformity_localization, profile: realised_noPartition_uniformity, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_uniformity_localization, profile: realised_noPartition_uniformity_power, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_uniformity_noTree_localization, profile: realised_noPartition_uniformity_noTree, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_uniformity_noTree_localization, profile: realised_noPartition_uniformity_noTree_power, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_uniformity_localization, profile: realised_qSet_noPartition_uniformity, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_uniformity_localization, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_localization, profile: realised_qSet_measured, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_localization, profile: realised_qSet_measured_noSouslin, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_localization, profile: realised_qSet_measured, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_noSouslin_localization, profile: realised_qSet_measured_noSouslin, also: 'C2, LB'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

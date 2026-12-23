@@ -15,7 +15,8 @@ principles:
 - {code: BL, name: bounded localisation, lean: SetTheory.BoundedLocalization, model: boundedLocalizationSentence}
 - {code: LB, name: localisation below one bound, lean: SetTheory.OneBoundLocalization, model: OneBoundLocalizationIn.exists_sentence}
 - {code: EG, name: guessing by escaping finite sets, lean: EscapingGuess, model: escapingGuessSentence}
-- {code: SL, name: 's < c and s < aleph_omega', lean: 'splittingNumber < continuum and splittingNumber < aleph omega'}
+- {code: NP, name: no strong P-point, lean: NoStrongPPoint, model: NoStrongPPointIn.exists_sentence}
+- {code: SL, name: 's < c and s < aleph_omega', lean: 'splittingNumber < continuum and splittingNumber < aleph omega', model: SplittingNumberSmallIn.exists_sentence}
 - {code: Dia, name: diamond, lean: OrdinalCombinatorics.Diamond, model: diamondSentence}
 - {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondForStationarySystems, model: diamondStatSentence}
 - {code: TC, name: 't = c', lean: 'CardinalCharacteristics.towerNumber = continuum', model: towerNumberEqContinuumSentence, note: 'the same as MA(sigma-centred)'}
@@ -23,8 +24,8 @@ principles:
 - {code: OC, name: Open Colouring Axiom, lean: SetTheory.OCA, model: ocaSentence}
 - {code: O1, name: Open Colouring Axiom for sets of size aleph_1, lean: SetTheory.OCAAleph1, model: ocaAleph1Sentence}
 - {code: PF, name: Proper Forcing Axiom, lean: SetTheory.PFA, model: pfaSentence}
-- {code: NT, name: a Nyikos-Soukup-Velickovic tower, lean: ExistsNSVTower}
-- {code: NS, name: a sigma-centred Nyikos-Soukup-Velickovic tower, lean: ExistsSigmaCentredNSVTower}
+- {code: NT, name: a Nyikos-Soukup-Velickovic tower, lean: ExistsNSVTower, model: existsNSVTowerSentence}
+- {code: NS, name: a sigma-centred Nyikos-Soukup-Velickovic tower, lean: ExistsSigmaCentredNSVTower, model: existsSigmaCentredNSVTowerSentence}
 - {code: CT, name: the two-column principle, lean: CompactHausdorff.Cohen.Hypothesis}
 - {code: MR, name: Miller reaping, lean: SelectionPrinciples.MillerReaping, exact: 'r = aleph_1', model: MillerReapingIn.exists_sentence}
 - {code: MG, name: Miller grouping, lean: SelectionPrinciples.MillerGrouping, exact: 'g > aleph_1', model: MillerGroupingIn.exists_sentence}
@@ -32,8 +33,8 @@ principles:
 - {code: SH, name: small hitting, lean: Alpha.SmallHitting, model: SmallHittingIn.exists_sentence}
 - {code: MF, name: 'an injection without uncountable monotone restriction', lean: ExistsMonotoneFreeInjection}
 - {code: DL, name: 'd_cl(omega1) <= c', lean: NSVTowers.ClubDominatingContinuum}
-- {code: BE, name: 'b = c', lean: 'boundingNumber = continuum'}
-- {code: NE, name: 'cov(N) = c', lean: 'nullCoveringNumber = continuum'}
+- {code: BE, name: 'b = c', lean: 'boundingNumber = continuum', model: BoundingNumberEqContinuumIn.exists_sentence}
+- {code: NE, name: 'cov(N) = c', lean: 'nullCoveringNumber = continuum', model: NullCoveringEqContinuumIn.exists_sentence}
 - {code: NB, name: 'no tower of length omega2', lean: 'not ExistsTowerOfLength (aleph 2)'}
 - {code: SC, name: 'splitting columns', lean: SplittingColumns, model: SplittingColumnsIn.exists_sentence}
 - {code: UC, name: prediction on a stationary set, lean: 'the negation of CoherentNormality.UnpredictabilityPrinciple', model: UnpredictabilityPrincipleIn.exists_sentence}
@@ -42,9 +43,9 @@ principles:
 - {code: KC, name: small character in countably tight compacta, lean: UniversePrinciple.KC}
 - {code: Fp, name: F+, lean: UniversePrinciple.Fp}
 - {code: OZ, name: an Ostaszewski space, lean: UniversePrinciple.OZ}
-- {code: WS, name: weak diamond on every stationary set, lean: UniversePrinciple.WS}
+- {code: WS, name: weak diamond on every stationary set, lean: UniversePrinciple.WS, model: WeakDiamondStationaryIn.exists_sentence}
 - {code: SU, name: selective P_aleph2-point, lean: UniversePrinciple.SU}
-- {code: CN, name: 'cof(N) = aleph_1', lean: ConeSpaces.NullCofinalityAlephOne}
+- {code: CN, name: 'cof(N) = aleph_1', lean: ConeSpaces.NullCofinalityAlephOne, model: NullCofinalityAlephOneIn.exists_sentence}
 - {code: SO, name: 'a dense system of neighbourhoods on omega_1', lean: ExistsDenseSystem, model: denseSystemSentence}
 - {code: IS, name: independent splitting along nodes, lean: UniversePrinciple.IS, model: IndependentSplittingIn.exists_sentence}
 - {code: GK, name: the colouring principle of Gruenhage and Koszmider, lean: CoherentNormality.ColouringPrinciple, model: ColouringPrincipleIn.exists_sentence}
@@ -80,6 +81,9 @@ bundles:
 # published theorem), paper (a draft proof in universe-principles/; checked: true marks one which a
 # second reader has confirmed). The files values-*.yaml in universe-principles/ add to these lists.
 rules:
+- {rule: 'C2, NP, ~X => ~T', kind: lean}
+- {rule: 'SP => CN', kind: lean}
+- {rule: 'CN => SP', kind: lean}
 - {rule: '~UC => Hp', kind: lean}
 - {rule: 'SR, SZ => B', kind: lean}
 - {rule: 'SR => J', kind: lean}
