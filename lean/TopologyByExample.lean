@@ -198,6 +198,7 @@ public import TopologyByExample.Forcing.CanjarQSet.Model
 public import TopologyByExample.Forcing.CanjarQSet.Promise
 public import TopologyByExample.Forcing.CanjarQSet.Stage
 public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
+public import TopologyByExample.Forcing.CaptureModels.Trees
 public import TopologyByExample.Forcing.CohenSymmetry.Batch
 public import TopologyByExample.Forcing.CohenSymmetry.Bounds
 public import TopologyByExample.Forcing.CohenSymmetry.Closure
