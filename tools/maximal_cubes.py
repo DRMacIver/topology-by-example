@@ -21,6 +21,7 @@ from topology_by_example.torsion_faces import variants
 
 DIRECTORY = Path(__file__).resolve().parents[1] / "notes/full-cubes"
 CERTIFICATE = DIRECTORY / "maximality.json"
+WEIGHT_SUPPLEMENT = DIRECTORY / "weight-maximality.json"
 TIGHT_CERTIFICATE = DIRECTORY / "tight-maximality.json"
 SWITCHES = frozenset({"homeomorphism-fixed-point-property", "euler-characteristic-zero"})
 CH = frozenset({"ch"})
@@ -28,7 +29,7 @@ PFA = frozenset({"pfa", "continuum-aleph-two"})
 
 
 def cubes():
-    """The thirty sets of coordinates observed on the orbit construction."""
+    """The thirty sets of coordinates observing density on the orbit construction."""
     seed = json.loads((DIRECTORY / "orbit-h34.json").read_text())
     out = [frozenset(v["changes"]) | SWITCHES for v in variants(seed)]
     if len(set(out)) != 30 or any(len(q) != 34 for q in out):
@@ -36,8 +37,19 @@ def cubes():
     return out
 
 
-def tight_certificates():
-    """The six choices of coordinates for the cube with countable tightness.
+def weight_cubes():
+    """The other thirty orbit cubes, observing weight in place of density."""
+    seed = json.loads((DIRECTORY / "orbit-h34.json").read_text())
+    out = [frozenset(v["changes"]) | SWITCHES for v in variants(seed, weight=True)
+           if "weight-at-most-c" in v["changes"]]
+    expected = {q - {"density-at-most-c"} | {"weight-at-most-c"} for q in cubes()}
+    if len(out) != 30 or set(out) != expected:
+        raise ValueError("expected exactly the thirty exchanges of density for weight")
+    return out
+
+
+def tight_certificates(*, weight=False):
+    """The six choices with countable tightness, or twelve including the weight versions.
 
     The witnesses are only known to have the weakest diagonal property, so
     unlike in the orbit construction that coordinate is fixed.
@@ -45,11 +57,12 @@ def tight_certificates():
     seed = json.loads((DIRECTORY / "tight-h34.json").read_text())
     changes = seed["changes"].copy()
     changes["alpha-1"] = changes.pop("alpha-4")
-    return [v for v in variants(dict(seed, changes=changes)) if "alpha-4" in v["changes"]]
+    return [v for v in variants(dict(seed, changes=changes), weight=weight)
+            if "alpha-4" in v["changes"]]
 
 
-def tight_cubes():
-    return [frozenset(v["changes"]) | SWITCHES for v in tight_certificates()]
+def tight_cubes(*, weight=False):
+    return [frozenset(v["changes"]) | SWITCHES for v in tight_certificates(weight=weight)]
 
 
 def theorems(content, axioms=frozenset()):
@@ -150,9 +163,19 @@ def generate(content, *, seed=3, tries=2000):
     return certificate + more
 
 
+def weight_supplement(content, certificate, *, seed=3, tries=2000):
+    """Find unconditional exclusions only where the density certificate no longer applies."""
+    todo = set(check(content, certificate, weight_cubes()))
+    more, left = _search(content, todo, frozenset(), Random(seed), tries)
+    if left:
+        raise ValueError(f"no excluded signs found for {len(left)} weight-cube additions")
+    return more
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="regenerate the certificate first")
+    parser.add_argument("--write-weight", action="store_true", help="regenerate only the weight supplement")
     args = parser.parse_args()
     content = load_content(study_manifests=False)
     if content.problems:
@@ -160,10 +183,16 @@ def main():
     if args.write:
         CERTIFICATE.write_text(json.dumps(generate(content), indent=1) + "\n")
     certificate = json.loads(CERTIFICATE.read_text())
-    left = check(content, certificate)
+    if args.write or args.write_weight:
+        more = weight_supplement(content, certificate)
+        WEIGHT_SUPPLEMENT.write_text(json.dumps(more, indent=1) + "\n")
+    certificate += json.loads(WEIGHT_SUPPLEMENT.read_text())
+    family = cubes() + weight_cubes() + tight_cubes(weight=True)
+    certificate += json.loads(TIGHT_CERTIFICATE.read_text())
+    left = check(content, certificate, family)
     used = {t for e in certificate for t in e["theorems"]}
-    print(f"{len(certificate)} sign patterns, {len(used)} theorems "
-          f"({len(used - theorems(content).keys())} using CH), "
+    print(f"{len(family)} cubes, {len(certificate)} certificate entries, {len(used)} theorems "
+          f"({len(used - theorems(content).keys())} conditional), "
           f"{len(left)} additions left among {len(content.counted_properties)} properties")
     if left:
         raise SystemExit(1)
