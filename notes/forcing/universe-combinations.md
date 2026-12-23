@@ -6,11 +6,11 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**Lean proves that 93 of the 101 occur.** The table also gives informal arguments,
-not verified by Lean, for the other eight.
-The [eight further constructions](eight-models/README.md) are informal forcing
-arguments for the six assignments of cell 2 and the two of cell 6 with an
-uncountable $Q$-set.
+**Lean proves that 97 of the 101 occur.** Among the [eight capture
+constructions](eight-models/README.md), the four with a Souslin tree have
+Lean proofs. The other four still rely on informal forcing arguments.
+They are the three assignments of cell 2 with Souslin's hypothesis and
+the assignment of cell 6 with both Souslin's hypothesis and an uncountable $Q$-set.
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
@@ -64,12 +64,12 @@ An entry names a model. A dagger marks an [informal construction](eight-models/R
 | Cell | $\mathfrak s$ | $\mathfrak b$ | $\mathfrak d$ | cov | non | | power T | power S | plain T | plain S | $Q$ T | $Q$ S |
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
 | 1 | > | > | > | > | > | | 7b | Mathias, Cohen/$R$ | tree | coherent tree | avoiding, Laver–Prikry | the same, trees |
-| 2 | > | > | > | 1 | > | not Borel | capture † | capture, mixed † | collapse of power T † | collapse of power S † | capture, coding † | capture, coding, trees † |
+| 2 | > | > | > | 1 | > | not Borel | capture | capture, mixed † | collapse of power T | collapse of power S † | capture, coding | capture, coding, trees † |
 | 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | creature, tower | the same, trees |
 | 3 | > | 1 | > | > | > | | FS | big, Cohen/$R$ | FS, tree | big, Cohen/$R$ | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | creature, good | the same, trees |
 | 5 | 1 | > | > | > | > | | Hechler | Hechler/$R$ | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
-| 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | capture, coding, signs † | capture, coding, trees, signs † |
+| 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | one random real over 2 $Q$ T | capture, coding, trees, signs † |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | Laver/$R$ | 11 | Laver/$R$ | measured, Laver | the same, trees |
 | 7 | 1 | 1 | > | > | > | | A1 | narrow/$R$ | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
@@ -698,7 +698,9 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## Eight models for cells 2 and 6
 
-Nothing in this section is verified by Lean.
+The [four Lean theorems](../../lean/TopologyByExample/Forcing/CaptureModels/Trees.lean)
+cover 2 power T, 2 plain T, 2 $Q$ T and 6 $Q$ T.
+The [formalisation notes](eight-models/lean.md) detail the remaining work for S.
 The [constructions and arguments](eight-models/README.md) give an uncountable
 strong measure zero set $U$ with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$.
 One can have an uncountable $Q$-set at the same time, even with
