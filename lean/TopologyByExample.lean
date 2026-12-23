@@ -468,6 +468,17 @@ public import TopologyByExample.Forcing.HechlerSouslin.Realised
 public import TopologyByExample.Forcing.HechlerSouslin.Stages
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 public import TopologyByExample.Forcing.HechlerSouslin.Trees
+public import TopologyByExample.Forcing.HechlerSplitting.Canon
+public import TopologyByExample.Forcing.HechlerSplitting.Combine
+public import TopologyByExample.Forcing.HechlerSplitting.HechlerModels
+public import TopologyByExample.Forcing.HechlerSplitting.HechlerOver
+public import TopologyByExample.Forcing.HechlerSplitting.Hereditary
+public import TopologyByExample.Forcing.HechlerSplitting.Shift
+public import TopologyByExample.Forcing.HechlerSplitting.Successor
+public import TopologyByExample.Forcing.HechlerSplitting.TestSets
+public import TopologyByExample.Forcing.HechlerSplitting.Transfer
+public import TopologyByExample.Forcing.HechlerSplitting.Twin
+public import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
 public import TopologyByExample.Forcing.IndependentSplitting.Bridge
 public import TopologyByExample.Forcing.IndependentSplitting.Internal
 public import TopologyByExample.Forcing.Internal.DependentChoice

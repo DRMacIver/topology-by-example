@@ -51,7 +51,7 @@ The induction is the usual one for proper forcing. The points to check:
 ## 6. Two remarks on other passages of N3 and N2
 These do not affect Theorem 1.
 1. N3, section 2, Q3 (ii), says that when almost all columns c_e(m,.) are bounded in e "F fails", because the columns give "countably many column codes". **This is a gap.** A column is a real coded below some ordinal less than e, and different e may use uncountably many different columns with the same bound.
-2. N2, log Q4, says "F refutes UC with countably many such sets Z at each code". The system built there is normalised only for tips in a club *that depends on A*, while F speaks of systems normalised at all tips. **This is a second gap.** For Q-sets and for U_w(E) nothing is lost, because uniformisation holds there at all tips. In `f-implies-hp.md` the gap is closed under an additional principle (LB), and is avoided in ZFC for some classes.
+2. N2, log Q4, says "F refutes UC with countably many such sets Z at each code". The system built there is normalised only for tips in a club *that depends on A*, while F speaks of systems normalised at all tips. **This is a second gap.** For Q-sets and for U_w(E) nothing is lost, because uniformisation holds there at all tips. In `f-implies-hp.md` the gap is closed under an additional principle (LU), and is avoided in ZFC for some classes.
 
 ## 7. Hp in the models of Theorem 1: the error and a repair
 

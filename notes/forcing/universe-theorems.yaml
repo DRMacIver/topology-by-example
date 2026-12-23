@@ -448,6 +448,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_localization, profile: realised_qSet_measured_noSouslin, also: 'C2, LB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_localization, profile: realised_qSet_measured, also: 'C2, LB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_noSouslin_localization, profile: realised_qSet_measured_noSouslin, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting, profile: realised_hechler, also: 'LS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_power_splitting, profile: realised_hechler_power, also: 'LS'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
