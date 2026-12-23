@@ -57,9 +57,9 @@ poset with promises (`promisePoset_finitelyDecisive`), which destroys the partit
 | C | DONE: `Approximation` (189), `ApproximationLimit` (209), `ApproximationSteps` (128): criterion, limits, iteration, last step | | 526 |
 | D | DONE: `ApproximationMeets` (135), `ApproximationWide` (208): `MeetsDense`, finitely decisive, promises, Miller, wide trees. No random forcing | | 343 |
 | E1 | 9, section 4: copies (4.3), by the proof of section 6 below. DONE | `IsCopyData.exists_copies` | 2149 |
-| E2 | 9, 5.1-5.4: norms, filling, fusion | `PartitionPromise/{Poset,Fusion}` 662 | 800 |
-| E3 | 9, 5.5: Q_S is proper, bounding, keeps (O^m) | none | 1000 |
-| E4 | Q_S as an iterand: names, size aleph1, S becomes special, no Souslin tree at the end | `PartitionPromise/Iterand`, `BoundedQSet/NoSouslin` 637 | 700 |
+| E2 | norms, filling, fusion for the simpler poset of section 7: DONE | `Wip/CompactLSpaces2/{Systems,...,Fusion}` | - |
+| E3 | proper and bounding: DONE (`Reflecting.lean`); keeps the system of S tight: OPEN | `exists_master`, `IsCopyData.exists_copies`, `isTight_extend` | 250 |
+| E4 | OPEN: generic uncountable antichain in T, iterand, iteration theorem for one fixed system, no Souslin tree at the end | `BoundedQSet/{Tree,NoSouslin}`, `ApproximationSteps` | 700 |
 | F | 12, 2.1-2.6: the poset 𝔸, pic, all trees of the model at once (power S) | `SouslinFree` | 900 |
 | G | cell 11: the poset with promises: `supplies_promise_keepsTight` DONE (in C); replaces 12, 3.1-3.3 | | 0 |
 | H | cell 11P: 12, 4.1-4.3, partition kept, limits included | `RandomExtension/Partition*`, `PartitionForcing/Slalom*` | 1600 |
@@ -68,7 +68,7 @@ poset with promises (`promisePoset_finitelyDecisive`), which destroys the partit
 
 Rows: 11 power S and plain S need A-G, J: about 7750 lines. 11P, the same two, add H: 1600 (and do not need G). Both Q S rows add I (and H for 11P).
 All six: about 10650. "Plain S" costs nothing extra: `exists_withoutTree_of_power` and part C.
-**Order:** A, C, D, E1 are done. Next E2-E4, then F, J with B from a4f0; then H, I.
+**Order:** A, C, D, E1, E2 are done, and E3 except tightness. Next the rest of E3, E4, then F, J with B from a4f0; then H, I.
 
 ## 4. Points to settle before the parts are given out
 1. *The poset of the library which destroys Souslin trees cannot be used*: it is totally proper of the kind of 8, 3.3, which
@@ -126,7 +126,7 @@ Reflect "there are n+1 pairwise incomparable members, one below each part" to K.
 By induction on k there are k pairwise incomparable members with a common point (`exists_common`).
 **Result** (`exists_copies`). For each b there is a finite list of sets such that for K containing it, of height d, F in K, (o,rho) in F with rho disjoint from K and o through (d,t), and each k:
 k members (o_j,rho_j) of F in K, all o_j approximate (d,t), the rho_j pairwise incomparable; if |rho| < k, one rho_j is incomparable with rho. The sizes of the rho in F need no bound.
-**Open for E4:** a Souslin tree with inclusion satisfies `IsThinTree` (not written).
+A Souslin tree with inclusion satisfies `IsThinTree`: done, `isThinTree_of_souslin` in `Wip/CompactLSpaces2/SouslinThin.lean`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
 

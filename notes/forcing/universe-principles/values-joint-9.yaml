@@ -1,0 +1,5 @@
+# From joint-values-9.md. No second reader. L => ~Mp and Al => J are not decided there.
+rules: []
+recorded: []
+variants:
+- {id: laver-mathias-no-compact-l-space, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, Z, O, ~Co, C2, L', kind: paper, source: 'joint-values-9.md, section 1, cell 2B, S; E not decided'}

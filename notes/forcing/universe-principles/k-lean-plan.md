@@ -55,8 +55,8 @@ Points of a space with a base (U_i), i<omega1, are coded by the sets {i : z in U
 | Z3 | conditions on the single spaces imply `Tame` | 695 | **done except `local_pibase`** (`Relevant`); that field: 600-900 (estimate) |
 | Z4 | zones; shrinking for one promise and for one index | 1285 | **done** (`Tame`, `Shrink`, `Zones`, `Keep`) |
 | Z5 | fusion with h: totally proper, `IsPicIn` | 1158 | **done for `Tame` families** (`Heights`, `Transfer`, `Chain`, `Step`, `Proper`) |
-| Z6 | maximal filters and maximal safe family; discrete subspaces (step 7) | 600-900 | |
-| Z7 | the ultrafilters and the poset as an iterand | 600-900 | |
+| Z6 | closed sequences, maximal safe family, generic object | 1416 | **done** (CountableTightness4 `Raw`, `Sequence`, `Maximal`, `Extension`, `Generic`, `Outside`; `local_pibase` in CountableTightness5) |
+| Z7 | the ultrafilters and the poset as an iterand | 712 + open | **parts done** (`SmallCount`, `LargeCopy`, `PosetCount`, `RelevantForm`); iterand open, see 6a |
 | K5 | P(I) of ENS | 1500-2000 | |
 | K7 | reflection; K through the collapse; Cech-Pospisil | 700-1000 | |
 | K8 | the 12 rows | 500-800 | |
@@ -70,6 +70,12 @@ Points of a space with a base (U_i), i<omega1, are coded by the sets {i : z in U
 **`local_pibase` (closed L in a finite product has a countable local pi-base at t).** Proof sketch, not checked by a second reader; the published theorems are Malykhin's and Shapirovskii's. Points of Z are ordinals, so the compact HS closures X_i of (B') must be coded in V first; work with the closure of L in the product of the X_i, where L is dense.
 1. *No local pi-base => free sequence.* For a < omega1 choose open O_a, V_a around t, cl V_a in O_a, such that none of the countably many nonempty open sets "finite intersection of V_b, minus finitely many cl O_c" (b, c < a) is contained in cl O_a. By compactness choose y_a in cl V_b for all b < a and outside O_b for all b >= a. Then {y_b : b > a} is in cl V_a, {y_b : b <= a} is outside O_a, so (y_a) is a free sequence.
 2. *No free sequence in a product of two compact spaces X, Z of countable tightness.* Let (y_a) be one, f in the closure of every tail, H the union of the closures of the initial segments; f is not in H. H meets the fibre of f in a closed set (tightness of the fibre), so there is open W around f with cl W disjoint from it. Let H' be the same union for the y_a in W. The projection of H' to Z is closed (tightness of Z, compactness), so it contains the projection of f; so H' in cl W meets the fibre of f, a contradiction. Induction on the number of factors.
+
+## 6a. State at the wrap-up (supersedes 6 for Z6 and Z7)
+* `Raw.exists_poset`: under CH a family with `Raw` and `LocalPibase` has a poset, totally proper and `IsPicIn`, which separates every space of the family. `raw_relevantCodes`, `localPibase_relevantCodes` (CountableTightness5/Codes) give these hypotheses for all relevant codes of an ultrafilter.
+* The power rows need no bound on 2^aleph1: use `Choice M (pairs (Small M))`. `hasInjectionIn_small_extend`, `Spaces.hasInjectionIn_code` and `exists_copy_of_injection` give a copy on these pairs over a poset with the aleph2-cc, small conditions and the same omega1.
+* Next: (1) `form` := field, `PicF`, `TotF`, C = set of all i with `RelCodeOn`, and `ForcedF` of `AllSepOn` for (omega1, C), as in `FreeForm`; (2) the `Choice` with an ultrafilter name as `aux`, `Supplies` by `supplies_of_form`, separation as in `free_of_poset`; (3) the ultrafilter names. Idea for (3), unchecked: order the names by (stage, ground well-order) and take the greedy ultrafilter; its traces on the stages are then coherent.
+* Not in Lean: the iterand, coherent ultrafilters, reflection, P(I), any row.
 
 ## 7. Decision: one poset for all 12 rows (23 December, after `perfect-normality-check-16.md`)
 **The poset of 6.3 with the enlarged class, first and only.** Section 3 above is superseded; 7.4 is not formalised.

@@ -179,5 +179,19 @@ The step for infinity uses other delta's: one delta serves one point. (Treating 
 * `StageSetup` has codes (a,(r,(b1,b2))) for each nu: a for the sets E_z in D_nu, r for the guessed proposals. Only extendable proposals are kept (E1).
 * **Open:** a `StageSetup` for which the guesses are right (diamond, injections of F_nu into omega1, the sets e_mu, an independent family giving `free`), in the form of the interface which the author of `Entry` is writing (`Reader`).
 
+## 9. State at the stop of 2026-12-23 and the next steps (author of `Internal`)
+
+**LEAN, no sorry, standard axioms, in `Wip/GoodnessModels`:** `Bundles`, `Families`, `Place` (right guess and `GoodAt` give `GuessData.GoodAtPlace`: `GuessData.Right.goodAtPlace`); `Levels` (`exists_first_stage`, `exists_ground_club`, `exists_coin`); `Climb` (`BookBase.goodAt_of_stages`: induction over the stages in K); `Treating` (`StageSetup.IsTreating.exists_mem`: D_nu and its code belong to K_nu, if a large set T with `Full N T` does). Not built: `Reader`, `LastModel`, any row theorem.
+
+**The coin stage is mu in both cases**, mu = least limit stage containing s and r. Static data at delta: mu and one bit (level = mu, or level = a with `IsSup mu i_mu a delta`). Coin right: `BitAt mu delta omega <-> delta not in s`.
+
+**Open, in this order.**
+1. `Reader`: structures `RightAt` (reading) and `Standard` (meaning of ind, mis, sh, gr, ind1, ind2; `Combines`); from these and `IsReading`: fam, hit, B in K_nu, `GuessData.Right`, and hypothesis `hF` of `GuessData.treatsAt`.
+   `RightAt S K G h delta alpha`: some (alpha,(a0,(r,(b1,b2)))) in dat such that the sets {(p,i) : (((p,delta),xi),i) in r}, xi < delta, are exactly the sets E cap K for E in K, E inside fsDomain alpha x J; and ((some p in gs with ((p,delta),n) in b1) <-> (some p in gs with (p,delta) in b2)) <-> (delta,n) in h. J = fins omega x items omega1; needs `BookBase B theta K J` for the tables.
+2. T = H(l) of the stage for `Treating`: `Full` for H(l), and P(J) of each stage in it; choose l regular in the last model with P(J) of the last model in H(l), it then works at all earlier stages (on paper).
+3. Existence of a `Standard` setup with right guesses, from the diamond (other worker).
+4. `LastModel`: K from `exists_filtration` with the club C0 of `exists_ground_club` in X; `goodAt_branch_new` / `goodAt_branch_sup`; in case A the data set must belong to V_mu (`dataAt_iff`); `goodAt_of_stages`; `noVanishingTracesIn_of_goodAt`, `exists_interval_of_goodAt`.
+5. File 13 (Q-set, other values, `Realised`).
+
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

@@ -3,6 +3,8 @@
 principles: []
 rules:
 - {rule: 'LS => CD', kind: paper, checked: true, source: 'joint-values-1.md 14.1; confirmed in joint-values-check-5.md; proved in Lean as UniversePrinciple.LS_imp_CD in Wip/SupportedSplittingRule'}
+- {rule: 'WB, ~O => ~A', kind: paper, checked: false, source: 'joint-values-1.md 16.1, from existsCountablyCompactSubOstaszewskiSpace_of_borelGuessesMissed'}
+- {rule: 'EG => ~A', kind: paper, checked: false, source: 'joint-values-1.md 16.1, from existsCountablyCompactSubOstaszewskiSpace_of_escapingGuess'}
 recorded: []
 variants:
 - {id: tr-random-cell6-plain-tree-joint, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, ~Z, ~Co, ~O, ~Pa, ~C2, ~TC, Tr, LS, DP, V, J, ~A, ~B, ~N, ~K, ~L, ~T, ~I', kind: paper, checked: true, source: 'joint-values-1.md section 1; the model tr-random-cell6-plain-tree (axioms-12.md Theorem V, axioms-check-23.md); LS, DP by compact-convergence.md 4.3, 4.1; V by property-V.md 1.1; confirmed in joint-values-check-1.md'}

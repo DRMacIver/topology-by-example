@@ -274,4 +274,9 @@ countable cofinality. With the simplification in section 0 the coherent route co
   - **Changed statement:** in `Absolute.lean` (`exists_tree_stage`, `exists_intermediate_iteration`) the name `K` is only required to satisfy `K ⊆ B`, `IsNice`, `NamesUltrafilter`; before it had to consist of thin names. `ClosedHull.lean`: `exists_isHull` is unchanged, `exists_isHull_card` is new.
   - Open: `Solvable` (part L, G); items 13, 14 (G); the values which use the task (covering, `Q`-sets, slaloms, `J`).
 
+* **G, 2026-12-23, state at the wrap-up.** Built with `--wfail`: `Ground/Codes.lean` (`mem_tests_iff`: tests = relations with real codes; `exists_isCode_of_mem_borelIn`, `exists_borel_of_isCode`) and
+  `Ground/Formula.lean` (`Expr Y R`, closure rules `Expr.not/and/or/imp/iff/comp/prim/ex/all/mem/memPar/dist/exReal/allReal/setDist/ground`; `exists_isParams`: the parameters `pi`; `Expr.exists_fm`: the formula `phi : Fm` for the environment of `stageEnv`).
+  **Not done:** (a) the property of the ultrafilter written as an `Expr` ("if `par` is a real which is the graph of a function, then (i), (ii), (iii)" of L's entry of 06:40; ground sets: `tspace P`, slaloms with rows of width `a`, both in the ground model);
+  (b) `Solvable` from L's `exists_ultrafilter` with it; (c) items 13, 14: `SectionProperty` and `Localizes` in `N[G_j]`. Without (c) `Solvable` has no hypotheses to use.
+
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

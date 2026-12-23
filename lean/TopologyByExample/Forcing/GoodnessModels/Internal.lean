@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.ConvergentCompacta.Internal
 public import TopologyByExample.Forcing.TreePoset.Model
 public import TopologyByExample.Forcing.GoodnessModels.Links
-import TopologyByExample.Wip.GoodnessModels.Bounded
+import TopologyByExample.Forcing.GoodnessModels.Bounded
 import TopologyByExample.Forcing.IndependentSplitting.Extension
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.Precaliber.Toolkit

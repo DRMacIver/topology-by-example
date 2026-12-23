@@ -226,6 +226,11 @@ variants:
 - {id: specialised-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 5 power S'}
 - {id: specialised-hechler-laver-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 1 plain S'}
 - {id: specialised-hechler-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 5 plain S'}
+# perfect-normality-26.md (a space for unbounded families; good families keep (O^<w)), with the repair of perfect-normality-check-35.md, 3.3
+- {id: chained-levels-qset-norms-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-26.md, theorem C, confirmed with repairs in perfect-normality-check-35.md, cell 4 Q S'}
+- {id: chained-levels-qset-miller-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-26.md, theorem C, confirmed with repairs in perfect-normality-check-35.md, cell 9 Q S'}
+- {id: chained-levels-norms-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-26.md, theorem C, confirmed with repairs in perfect-normality-check-35.md, cell 4 plain S'}
+- {id: chained-levels-norms-notree-power, values: '~BN, X, ~D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-26.md, theorem C, confirmed with repairs in perfect-normality-check-35.md, cell 4 power S'}
 principles:
 - {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
 - {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}

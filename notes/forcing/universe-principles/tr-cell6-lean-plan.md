@@ -222,6 +222,24 @@ What is left for (R), with N = U:
 2. `Selects`: from "(J, l, b) -> code of Z(lev Y J l b) is in U" by choice in U; the sequences chosen for all i need one common sequence of coordinates.
 3. `Covered`: Lemma 2, with `exists_isLinked_quot` of a2d5.
 
+## 10. State of `Reduction` (a2d5; file 12, NOT finished)
+
+Built in `Wip/RandomAutomorphisms2`, no sorry:
+* `Lifts`: `mapOf F`, `ModLift`, `liftsAut_iff`, `RigidOver M N` (this is (R)), `RigidOver.agree` (two automorphisms in N which agree on the sets of M agree).
+* `Coordinates`: `Coord M kappa a` (injection omega -> kappa in M); `Coord.tail`, `interleave`, `exists_swap`, `exists_omit`, `Small`, `exists_coord_notMem` (fresh coordinates).
+* `Reading`: `exists_reader` (a value as a function of one block; numbers d in M, sets f in each model with the other tosses), `real_value`.
+* `Blocks`: `Gen`, `exists_eq_value`, `exists_addAt_value`, `exists_addAt_tosses`, `exists_addAt_finset` (adding a set to a block: generic, same extension).
+* `Averages`, `Transfer`: `Additive.ae_typical` (the change of a value is constant on 95 percent of the block, for almost all y).
+* `Induced`: `eventually_eq_index` (from the counting form of this to Phi(C) =* C o index), `real_index`.
+
+Missing, in this order:
+1. Support: for F = val G sigma not induced, a condition q (by `PureFormula.exists_forcing`) and a small S such that generic points of q which agree on S give the same F on the sets of M
+   (`ccc_nice_antichain_map` with the name of {(A,n) : n in F(A)}, `randomPoset_support_card_le`, `mem_pointFilter_iff_of_agree`); then `RigidOver.agree`.
+2. `Additive` for Psi y C = F_y(k + C), block a(k + .), X = randomSet p1, where p1 <= q forces the reading of F(r). Choose k by `RandomDensity.ae_eventually_lt`.
+3. For almost all y, `Typical` holds for y o pi for all pi in M (countably many) and all codes. For C in the model of y swap the blocks a, b with fresh coordinates (`exists_swap`): `Typical` then holds for y and C.
+   Convert the measure into the counting form (`coinMeasure_level`, `exists_reader`) and apply `eventually_eq_index` with N = the model of y.
+4. The relation {(k + index n, n)} has finite rows and induces F_y. Contradiction.
+
 Text finished 04:53 UTC; file 1 built with `lake build --wfail` (own module only).
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

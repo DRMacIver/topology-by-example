@@ -50,27 +50,32 @@ Labels: DONE = compiled with `--wfail`, no `sorry`; READ = declaration read here
 | Poset: numbering of `List Bool`, `rel_mem`, `forall_omega`, `BoundedPoset` | numbering and tools; new formula |
 | Splitting: `Family.exists_step`, `of_fusion`; SplittingTrees12P: `exists_front` | replaced by section 1.3 (serving a level is weaker than fairness) |
 
-## 3. Poset.lean (TO DO, about 450)
+## 3. Codes, closure in models, poset (DONE: Arith, Code, Submodel, Poset, ArithSection)
 
-`BoundedPoset` needs the set of conditions and the order as bounded formulas about subsets of `omega`. "Some nearly fair measure has
-support T" is not bounded. So **a condition codes the measure, and the order speaks only of supports**: a preorder, not antisymmetric;
-`BoundedPoset` asks only for `refl`, `trans`, `empty`, `le_empty` (READ).
+Real values are coded by lower cuts, so there are no rational approximations and no normalisation. A condition is a set of natural
+numbers: the codes of `((s, k), q)` with `q <= F(s, k)`, where `F(s, 0) = m s` and `F(s, k+1)` bounds the gap sum over level `k` above `s`.
+`Laws` are arithmetical, so `PAr.sentence` gives the bounded formula. The empty set stands for the uniform mass and is the largest condition.
+`arithModel` shows that every nonempty countable elementary submodel contains `primSet`; it need not be a parameter.
 
-* A *level word* is a number coding `(k, w)`, `w` a list of `2^k` natural numbers, not all zero: the masses on level `k` up to a factor.
-  A code `c` is a set of level words. Primitive recursive relations, in every model by `rel_mem`:
-  `Len n k`; `Ext n n'` (level `k` of `n'`, summed, is proportional to `n`); `Pos n t` (`|t| = k`, positive); `Fair n j`
-  (`(j+1) *` gap sum of the last level `<=` total).
-* `IsCode c`: a word of each length; any two comparable by `Ext`; for each `j` there is `K` with `Fair n j` for all `n` in `c`, `Len n >= K`.
-  The empty set is a condition by decree and stands for the uniform measure; it is the largest condition.
-* Order: `c <= d` iff each `t` positive in `c` is positive in `d` (and always if `d` is empty).
-* Interface: `massOf c : List Bool -> ℝ` with `massOf c [] = 1`, rational values; `IsCode c -> NearlyFair (massOf c)`;
-  `c <= d <-> supp (massOf c) ⊆ supp (massOf d)`; each nearly fair mass with rational ratios and arithmetical graph in `V` is
-  `massOf c` for a condition `c` of `V`, up to a factor. `measured h`, `measSpec M`, `isPicIn` by `BoundedPoset.isPicIn_poset`.
+### Interface for ModelFusion and Branch (exact statements, all built; namespace `MeasuredTrees`)
 
-**Rational values.** Restrictions have real values. Lemma `exists_rational` (about 80): for a nearly fair `m` there is `m'` with rational
-ratios, `m' <= 2 m`, `supp m' = supp m`; choose the ratio at `s` with relative error `2^(-|s|-3)` on both sides. Nearly fair by `of_le`.
-Closure in a model by arithmetical definability (`Ar`, `ArithClosed` as in TrivialMiller): cones, replacements, `restrict` for `C` in the
-model, `exists_rational` (about 250). Hence for `N` elementary: `Family {m | m is a positive multiple of some massOf c, c in N}`.
+    measured (hV : M.carrier ⊆ V) : ForcingPoset V          measuredSpec M ; supplies_measured ; isPicIn_measured hV (h : IsProperIn ..)
+    mem_measured hV : c ∈ (measured hV).P ↔ c ∈ V ∧ IsCond c
+    measured_le hV : (measured hV).Le c d ↔ c ∈ (measured hV).P ∧ d ∈ (measured hV).P ∧ tree c ⊆ tree d
+    tree c = supp (mass c) ; IsCond.nearlyFair ; IsCond.pos : 0 < mass c [] ; IsCond.isSplitting : IsSplitting (tree c)
+    isCond_cond (hm : NearlyFair m) (h0 : 0 < m []) : IsCond (cond m) ; mass_cond, tree_cond (same hypotheses)
+    masses 𝒩 = {m | NearlyFair m ∧ ArR 𝒩 m} ; family_masses (h𝒩 : ArithClosed 𝒩) : Family (masses 𝒩)
+    mass_mem (hcV : c ∈ V) (hc : IsCond c) : mass c ∈ masses (reals V) ; cond_mem (hm : m ∈ masses (reals V)) : cond m ∈ V
+    cond_mem_measured hV hm h0 : cond m ∈ (measured hV).P
+    arithModel (hm : Model V θ N) (hne : ∃ a, a ∈ N) : ArithModel V θ N
+    mass_mem_submodel (h : ArithModel V θ N) (hcN : c ∈ N) (hc) : mass c ∈ masses (reals N)
+    cond_mem_submodel h (hm : m ∈ masses (reals N)) : cond m ∈ N ; masses_submodel h : masses (reals N) ⊆ masses (reals V), elementwise
+    restrict_mem h𝒩 (hm : m ∈ masses 𝒩) (hC : Closed C) (hCA : Ar 𝒩 (· ∈ C)) : restrict m C ∈ masses 𝒩
+    val_code hm h0 : val (code m) x = aux m x   (so for the codes `cond m` the bounds at `(s, k+1)` are the exact gap sums)
+
+To prove there: `measured_finitelyMeeting : FinitelyMeeting V (measured hV)`, `untied_measured`, `catching_measured`, `addsReal_measured`.
+In the partial sequence use only conditions `cond m` (replace `p` by `cond (mass p)`, same tree). The clause "values up to level n unchanged,
+gap sums at most larger by `1/2^n`" is then arithmetical in the two codes and `n`; get its bounded formula from `PAr`.
 
 ## 4. ModelFusion.lean and Branch.lean (TO DO, about 350 + 200)
 
@@ -147,8 +152,13 @@ stages, Miller at the other even stages; at the odd stages `C` = tree poset (S) 
 Order: 3, 4, 5c, 5b, 5a, 5d, 5e, 5f, 6; then 7. Parts 4 and 5b-c can go in parallel after 3. Total still to write: about 2850 for the four rows
 without Q (3: 780 with closure and rational values; 4: 550; 5: 1300; 6: 220), and about 1500 more for the two Q rows.
 
-State, 23 December 2026, 06:02 UTC: Mass.lean (376), Fusion.lean (413), Section.lean (310) built with `--wfail`; `#print axioms` shows only
-the three standard axioms for the main theorems. Nothing in a model yet. `lake lint` not run.
+State, 23 December 2026, 06:40 UTC: parts 1-3 are built. Of part 5: `Served.lean` (`exists_served`, `tendsto_mean`: the pure mathematics of 5b)
+and `PointDense.lean` (`exists_branch_mem`: 5c). To write: parts 4, 5a, the statement of 5b in the model (the set of closed sets
+of the two kinds belongs to `N` and is dense, by `exists_served`, then `exists_branch_mem`), 5d-f, 6, 7. Sections 4 and 5 were written before
+part 3: where they speak of level words and of `exists_rational`, read the cuts of part 3. `lake lint` not run.
+
+A proposal for cell 6B, Q rows (new families made by Laver and random forcing before each coding step) does not carry over to
+cell 10 as it stands: Laver reals make b > aleph1, and random reals cofinally often make non(M) > aleph1, while cell 10 has b = non(M) = aleph1.
 
 On integration: SplittingTrees12 remains a dependency (Splitting, Catching, Preserving).
 

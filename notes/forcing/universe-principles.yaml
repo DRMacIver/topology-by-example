@@ -76,6 +76,12 @@ principles:
 - {code: IS, name: independent splitting along nodes, lean: UniversePrinciple.IS, model: IndependentSplittingIn.exists_sentence}
 - {code: GK, name: the colouring principle of Gruenhage and Koszmider, lean: CoherentNormality.ColouringPrinciple, model: ColouringPrincipleIn.exists_sentence}
 - {code: SE, name: the separation principle, lean: CoherentNormality.SeparationPrinciple, model: SeparationPrincipleIn.exists_sentence}
+- {code: US, name: unseparated steps, lean: UnseparatedSteps, model: UnseparatedStepsIn.exists_sentence}
+- {code: CV, name: the covered nodes principle, lean: CoveredNodesPrinciple, model: CoveredNodesIn.exists_sentence}
+- {code: NA, name: a nontrivial automorphism from a tower, lean: SetTheory.NontrivialAutomorphism, model: NontrivialAutomorphismIn.exists_sentence}
+- {code: SQ, name: sequentially closed families have compact points, lean: SeqCompactPointsFull, model: SeqCompactPointsFullIn.exists_sentence}
+- {code: TS, name: splitting along the nodes of a tree, lean: EfimovTree.TreeSplitting, model: TreeSplittingIn.exists_sentence}
+- {code: RS, name: refined splitting along the nodes of a tree, lean: Forcing.RefinedSplittingIn, model: RefinedSplittingIn.exists_sentence}
 # Names used by the rules of universe-properties.yaml. A tilde means the negation.
 aliases:
   ch: BN
@@ -109,8 +115,11 @@ bundles:
 rules:
 - {rule: 'UT => ~J', kind: lean}
 - {rule: 'BN, ~O => ~A', kind: lean}
+- {rule: 'BN, ~O => ~SA', kind: lean}
+- {rule: 'LS => CD', kind: lean}
+- {rule: '~WB, Hu => ~E', kind: lean}
+- {rule: 'Hu => ~PT', kind: lean}
 - {rule: 'C => ~Al', kind: lean}
-- {rule: 'BN, ~O => ~SA', kind: paper, checked: true}
 - {rule: 'PW => OC', kind: lean}
 - {rule: 'PW => J', kind: lean}
 - {rule: 'MR, Me => PT', kind: lean}
@@ -169,6 +178,25 @@ rules:
 - {rule: 'IS => SN', kind: lean}
 - {rule: 'SN, ~BN => ~I', kind: lean}
 - {rule: 'CL => ~L', kind: lean}
+- {rule: 'PW => SA', kind: lean}
+- {rule: 'PW => B', kind: lean}
+- {rule: 'PW => FP', kind: lean}
+- {rule: 'PW => SQ', kind: lean}
+- {rule: 'PW => A', kind: lean}
+- {rule: 'SQ, SA => A', kind: lean}
+- {rule: 'DP => ~K', kind: lean}
+- {rule: 'TS => ~A', kind: lean}
+- {rule: 'TS => ~B', kind: lean}
+- {rule: 'TS => ~K', kind: lean}
+- {rule: 'TS => ~N', kind: lean}
+- {rule: 'RS => TS', kind: lean}
+- {rule: 'EG, ~O => ~SA', kind: lean}
+- {rule: 'A => SA', kind: lean}
+- {rule: 'SZ => K', kind: lean}
+- {rule: 'US => J', kind: lean}
+- {rule: 'US, FP => B', kind: lean}
+- {rule: 'NA => ~Tr', kind: lean}
+- {rule: 'CV => ~L', kind: lean}
 - {rule: 'MA => Co', kind: lean}
 - {rule: 'Co => MA', kind: ordinary}  # Todorcevic and Velickovic
 - {rule: 'SL => ~I', kind: lean}
@@ -190,7 +218,7 @@ rules:
 - {rule: 'OC => O1', kind: lean}
 - {rule: 'O1 => J', kind: lean}
 - {rule: 'NS => NT', kind: ordinary}
-- {rule: 'Hu, C2 => ~CT', kind: paper, checked: true}
+- {rule: 'Hu, C2 => ~CT', kind: lean}
 - {rule: 'MR => ~Hu', kind: ordinary}
 - {rule: 'MR => ~R', kind: ordinary}
 - {rule: 'MG => Me', kind: lean}
@@ -244,3 +272,19 @@ open:
     Realising, lifting the threads of length omega_1 in the first infinite level to convergent sequences,
     and doubled closed sets larger than points of a level. Excluding, destroying the convergent sequences
     whose terms have uncountable character in a space built by doubling points at countable levels.
+- values: 'Mp, Hu'
+  realise: 41
+  exclude: 35
+  log: menger-alpha-8.md, sections 7 and 8; menger-alpha-check-8.md, section 3
+  stops: >-
+    Realising, a limit of countable length which adds no Cohen, dominating or splitting real and does not
+    code earlier reals, and a proof of Mp without u < g. Excluding, two Menger sets of reals with a product
+    which is not Menger from u < d and d equal to the least size of a union of Menger sets which is not Menger.
+- values: 'Mp, ~Hu, R'
+  realise: 41
+  exclude: 35
+  log: menger-alpha-8.md, sections 7 and 8; menger-alpha-check-8.md, section 3
+  stops: >-
+    Realising, a limit of countable length which adds no Cohen, dominating or splitting real and does not
+    code earlier reals, and a proof of Mp without u < g. Excluding, two Menger sets of reals with a product
+    which is not Menger from u < d and d equal to the least size of a union of Menger sets which is not Menger.

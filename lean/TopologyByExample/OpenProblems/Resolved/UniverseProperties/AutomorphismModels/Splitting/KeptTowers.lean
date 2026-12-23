@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Splitting.StageSplits
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Splitting.CohenSplit
-public import TopologyByExample.Wip.TrivialAutomorphisms2.TowerKeeps
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Splitting.TowerKeeps
 import TopologyByExample.Forcing.IndependentSplitting.LimitStep
 import TopologyByExample.Forcing.QSetIteration.Preserve
 import TopologyByExample.Forcing.QSetIteration.NoNew

@@ -32,4 +32,90 @@ More recent parts, read independently unless marked as a draft:
 
 The constructions for the eight rows left open by the Lean models are those of [the notes on eight models](https://github.com/DRMacIver/topology-by-example/pull/1717); our readings of them: [the core](eight-check-1.md), [Q-sets and one random real](eight-check-2.md), [the mixed iteration](eight-check-3.md), and why [a simpler iteration fails](eight-short.md).
 
+## Later parts
+
+Titles as in the files. A paper without a report below has had no independent reader.
+
+### Papers and drafts
+
+- [Lean plan for the rows 2 power S and 2 plain S (part M, Wip/EightModels/Mixed/)](eight-mixed-plan.md)
+- [Mp => ~Tr, Mp => J, C => B, Co => B: unfinished work](joint-values-10.md)
+- [Joint values 12: does A imply B? Undecided; structure of a witness, and a plan with its stop](joint-values-12.md)
+- [Joint values, third parcel: K => B, A => B, L => ~Mp](joint-values-3.md)
+- [Joint values 4: Tr with not J, and B with not J](joint-values-4.md)
+- [Joint values, fifth parcel: is N consistent with ~B?](joint-values-5.md)
+- [Joint values, sixth part: K => L and K => N](joint-values-6.md)
+- [Joint values 7: Al with L, and Al with V](joint-values-7.md)
+- [Joint values, eighth parcel: F together with Tr, N, K, A](joint-values-8.md)
+- [Joint values, ninth parcel: L with Borel's conjecture; L => ~Mp and Al => J](joint-values-9.md)
+- [N: the 29 rows without both values](perfect-normality-17.md)
+- [Perfect normality 23: attempts to repair ~L with SH in cells 4, 9 Q and in 1, 5 (power, plain)](perfect-normality-23.md)
+- [Group A once more: N, a Souslin tree and Q-sets, with the Borel version BC*\_B](perfect-normality-24.md)
+- [Perfect normality 25: L fails in 1 and 5, power and plain, without Souslin trees](perfect-normality-25.md)
+- [Perfect normality 26: L fails in 4 Q S and 9 Q S (and in 4 plain S, 4 power S)](perfect-normality-26.md)
+- [(PN) is kept by specialising an Aronszajn tree: an independent proof](perfect-normality-pn-aronszajn.md)
+- [Running an iteration of L over L(H): what survives when 2^aleph1 becomes large](power-transfer.md)
+- [Property B, thirteenth manuscript: a Souslin tree gives a countably tight compactum without G\_delta points; CH and a Souslin tree refute SA](property-B-13.md)
+- [Property B, fourteenth manuscript: CH, a Souslin tree and hereditary normality](property-B-14.md)
+- [Property B, proof side, tenth file: the S rows with a Q-set and without Cohen reals](property-B-proof-side-10.md)
+- [Property I, twelfth part: s = c > aleph1, new approaches on both sides](property-I-12.md)
+- [Property I without CH: further attempts on the proof side, and a ZFC construction from not CH](property-I-6.md)
+- [Property V, fifth file: not V in cell 1 Q by the lead of property-V-4.md 2.4-2.13](property-V-5.md)
+- [Martin's axiom at ℵ₁ and centred subsets of ccc posets](todorcevic-velickovic.md)
+
+### Reports
+
+- [Referee report on axioms-9.md: Theorem 9.1 (Tr in cells 11 and 11P with a Q-set) and Lemma R](axioms-check-17.md)
+- [Report 27: a hostile reading of axioms-14.md (Tr in cell 10, all sections up to 7.10)](axioms-check-27.md)
+- [Report 28: axioms-14.md section 7 (Tr in cell 10 by the poset MS)](axioms-check-28.md)
+- [Report 29: axioms-14.md, sections 8 and 9 (Tr in cell 6B with an uncountable Q-set)](axioms-check-29.md)
+- [Check of joint-values-2.md (second reader)](joint-values-check-2.md)
+- [Referee report on joint-values-1.md, sections 8 and 9](joint-values-check-3.md)
+- [Referee report on joint-values-1.md, section 12 (B => N refuted), and further values in the 2B Q T model of property-B-check-27.md](joint-values-check-4.md)
+- [Check of joint-values-1.md, sections 14 and 15](joint-values-check-5.md)
+- [Second reading of menger-alpha-8.md, section 8, with a further attempt at Mp in group B](menger-alpha-check-8.md)
+- [Referee report on perfect-normality-14.md, section 1: posets which keep every compact L-space](perfect-normality-check-15.md)
+- [Referee report on perfect-normality-24.md, and on the corrections in perfect-normality-21.md; the open question](perfect-normality-check-30.md)
+- [Check 31: perfect-normality-15.md, section 2 (N with a Q-set and a Souslin tree, cells 9 and 4)](perfect-normality-check-31.md)
+- [Referee report on perfect-normality-23.md, section 6 (cells 1 and 5, plain, no Souslin tree)](perfect-normality-check-32.md)
+- [Referee report on perfect-normality-25.md: L fails in 1 and 5, power and plain, without Souslin trees](perfect-normality-check-33.md)
+- [Second reading of perfect-normality-24.md, 6.12 (Theorem E) and 6.15](perfect-normality-check-34.md)
+- [Referee report on perfect-normality-26.md (L fails in 4 Q S, 9 Q S, 4 plain S, 4 power S)](perfect-normality-check-35.md)
+- [Referee report on property-B-proof-side-12.md, with a reduction for the lead](property-B-check-24.md)
+- [Referee report on property-B-12.md, sections 1.1, 2, 5.2, and on (M1), (M2)](property-B-check-25.md)
+- [Referee report on property-B-12.md, sections 9-13, 16, 17](property-B-check-26.md)
+- [Referee report on property-B-proof-side-12.md, section 7 (second round)](property-B-check-27.md)
+- [Referee report on property-B-check-27.md, sections 3 and 4: a universe in the row 2B Q T with SA, J, B](property-B-check-28.md)
+- [Referee report on property-B-13.md: Theorems 1 and 2](property-B-check-29.md)
+- [Referee report on property-B-12.md, sections 20-22 and 26 (exact row 11P Q T), then 27 and 28](property-B-check-30.md)
+- [Referee report on the repairs 2.2, 4.2, 1.2 (third point) and 4.4 of property-B-check-30.md](property-B-check-31.md)
+- [Referee report on property-B-14.md (1.1, 1.2, 3.1) and on the requirement added in property-B-proof-side-12.md, 8.2/8.3](property-B-check-32.md)
+- [Referee report on property-B-12.md, sections 32 and 34, and on joint-values-3.md, 1.3, 2.2 (a), 2.5](property-B-check-33.md)
+- [Second reading of Lemma M (property-B-check-31.md, 1.1) and of HS and T5 (property-B-check-25.md, section 4)](property-B-check-34.md)
+- [Referee report on property-B-13.md, sections 8 and 9](property-B-check-35.md)
+- [Referee report on property-B-12.md, sections 36 and 37.1-37.4](property-B-check-36.md)
+- [Fifth check of property B: property-B-4.md, section D, and C.11.11, C.11.12, C.11.14](property-B-check-5.md)
+- [Property I, check 14: second part of property-I-11.md (11-A to 11-F, 8.2, 8.4, 9.3)](property-I-check-14.md)
+- [Property I, check 15: property-I-10.md, section 11, and the literature](property-I-check-15.md)
+- [Property I, check 16: statements of property-I-12.md](property-I-check-16.md)
+
+### Plans for Lean
+
+- [Lean plan for the rows of property-B-8.md (not A, not B)](b8-lean-plan.md)
+- [Lean plan for 2 power T and 2 plain T: the interface between the three parts](eight-lean-plan.md)
+- [Lean plan: I false with s = b = c = aleph2 and cov(M) = aleph1](i-fails-lean-plan.md)
+- [K in Lean: plan](k-lean-plan.md)
+- [Lean plan: L fails in cell 7, plain S](l-cell7-lean-plan.md)
+- [Lean plan: L fails without a Souslin tree (cells 11, 11P; power S, plain S, Q S)](l-fails-lean-plan.md)
+- [Lean plan: ladder uniformisation (UL) in the rows of normality.md, Theorem 11](ladder-lean-plan.md)
+- [~B in the S rows of cells 5, 7, 8 in Lean: the plan](ml-b-lean-plan.md)
+- [N in Lean: plan for the 41 rows](n-rows-lean-plan.md)
+- [Lean plan: N with a Q-set and a Souslin tree (cells 9 and 4)](n-souslin-lean-plan.md)
+- [Lean plan: trivial automorphisms in cell 10 with nearly fair measures (MS)](tr-cell10-lean-plan.md)
+- [Lean plan: trivial automorphisms in cell 6B with an uncountable Q-set (rows T and S)](tr-cell6BQ-lean-plan.md)
+
+### Unfinished Lean work
+
+[What is unfinished, and the next step for each part](../universe-unfinished.md); the [working notebooks](notebooks/) hold the details.
+
 These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

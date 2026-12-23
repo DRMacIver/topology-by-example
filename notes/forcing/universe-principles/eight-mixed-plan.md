@@ -56,7 +56,7 @@ derived, by `exists_pick` in that extension and transport along the embedding. T
 `exists_good_run` is a copy of `NoNewReals.exists_good_run` (about 120 lines) in which `A ⊆ conds V` is replaced by "elements of `A` are
 pairs". At integration weaken the hypothesis of the original and delete the copy.
 
-## 3. The system: one representation over `W`, done (`Mixed/System/`, 2689 lines, no `sorry`, same three axioms)
+## 3. The system: one representation over `W`, done (`Mixed/System/`, 2782 lines, clause `back` included, no `sorry`, same three axioms)
 
 **Choice.** No growing universes. All conditions of all `H_i` are sets in `W` (*tails*), and the order is "`q ∈ P` forces `h' ≤ h`".
 A condition of `P_j * H_i` is a pair of a prefix `q ∈ P_j` and a tail born before `i`. All pairs are allowed, so the tail part never restricts the prefix.
@@ -74,7 +74,7 @@ complete suborder. All statements about complete embeddings therefore exclude cu
 
 | Module | Lines | Content |
 |---|---|---|
-| `Frame` | 184 | definitions: `Frame` (chain `P`, `b`, `Z`, iterands `CSIterSpec`), `IsThread`, `IsSystem` |
+| `Frame` | 188 | definitions: `Frame` (chain `P`, `b`, `Z`, iterands `CSIterSpec`), `IsThread`, `IsSystem` |
 | `Sets`, `Definable` | 574 | the sets are in `W`, everything is definable |
 | `Order`, `Stage` | 530 | preorder at all cuts (`IsSystem.orders`), the order at a stage does not change earlier ones |
 | `Reduct` | 338 | `IsThread.exists_below`, reductions (`IsSystem.exists_reduct`) |
@@ -136,6 +136,20 @@ is below `h` at `θ < θ'`, then there is a member at `θ` below `h`. The notes'
 
 What is asked of parts L and I for this, besides C1-C5: each `q ∈ P_j` has an extension with a pattern on `[j₀,j)`; compatibility is pulled back from `A(·,j₀) × T_{j₀}`; for a limit `i ∉ Z` every
 condition of `P_i` has domain bounded in `i`.
+
+### State of R4 in Lean (stopped here for the pull request)
+
+`Mixed/Towers/` (13 modules, 2495 lines, no `sorry`): `Generic` (step in one submodel), `Relations`, `States`, `Levels` (states, their successors, uniqueness of residuals),
+`Layers`, `Views`, `Amalgam` (`exists_amalgam`), `Limit`, `Forced` (`exists_pGen_limit`), `Bounded`, `Runs` (sequences along a chain), `ThreadStage` (`extends_thread`:
+the step at a thread stage, given the extension property at smaller stages and for shorter chains), `Transfer` (`IsProj.pGen`).
+
+**Gap in point 1 above.** Reducing Claim(i,j) to a smaller cut `j0` also needs genericity of `c0` to pass *down* from `j` to `j0`. This is not available: `c0` decides letters on
+`[j0,j)`, and nothing is known for patterns which disagree with them. Repair (checked on paper only, not in Lean): call `c` in `A(i,j)` generic if its restriction to the least admissible `j0` is p-generic there
+(`j0 = g` for `i = g+1`, else `j0 = i`). This passes up by `IsProj.pGen`. So `Extends`, `RunData`, `Next` and `IsState` must take the input genericity as a parameter (a set of pairs
+(submodel, condition) for each level), and `extends_thread` must be restated with it: as it stands, its hypothesis `hout` asks for p-genericity at `j` as input, which is more than the induction can use.
+Before gluing prefixes back, first extend `c0` so that its prefix is below that of `p`.
+
+Remaining for R4: this change; the two instances of `extends_thread` (`i = s+1`, and limits outside `Z`); `IsProj` from part I's `amalgamate`; preservation; the successor step; the induction. Then R5-R9.
 
 ## 4. Still to do (line counts are guesses)
 

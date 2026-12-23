@@ -80,6 +80,9 @@ positive on some set around z for R', then to R'.
 
 ## C. Free sequences and the iterand (about 1100 lines)
 
+**C is finished (2026-12-23) as existence of one poset, `Wip/JointFar3/`:** FreeSequence, AddTop, TwoStep, NamedPoset, Stage
+(`exists_stagePoset`: every N with CH has Q, `one = ∅`, pic, totally proper, freeing all far splitting relations of N). The
+definable choice of names is in a9a962's `FarRelationRows6`. The notes below are the older plan.
 * `FreeSequence` (400): for each R in E the poset adds a free sequence for R (hence for each smaller relation), copying
   `FarRelationRows/FreeSequence`: marks (R, (sup p, z)) are dense, a point containing a late B_b can be added keeping
   countably many promises (T4) and marks (T5 with `Listed`), all heights below omega1 occur by total properness.
@@ -91,6 +94,13 @@ positive on some set around z for R', then to R'.
   a + 1 alone, as `Guess` does for the guessed relation, or take Q * P as one iterand.
   Result: `Supplies jointSpec (IsPicIn)`, `(TotallyProper)`, small names, and "at each stage a of cofinality omega1 all splitting
   far relations of V_a get free sequences".
+
+## C0. The choice of names (a9a962, 2026-12-23)
+
+Agreed with a3fc: a3fc proves `exists_stagePoset` (a poset for each model N of CH; a3fc reports it finished in Wip/JointFar3/Stage) and `exists_forcedPoset`
+(Wip/JointFar3/NamedPoset). The ground model with definable choice is finished (Wip/FarRelationRows6/GroundChoice, `exists_isGround_choice`).
+Open: the `CSIterSpec` from these two, and `HasJointIterands` changed to one ground model. Details: Step 10 of the notebook
+`colouring-kept-notebook.md`.
 
 ## D0. The interface J (written by a9a962; Lean: `Wip/FarRelationRows5/Joint.lean`, namespace `Forcing.FarRelationRows`)
 

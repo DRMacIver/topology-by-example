@@ -73,20 +73,21 @@ is such a class (`exists_groundClass`), so (PN) for it is definable (`exists_def
 
 It covers both cases of 16, 3.2. Not in it: conditions with definite second part are dense, E is uncountable below some p', ccc.
 
-## 5. `thin` for the class of section 3
-*From a specialising function* (CLAIM; simpler than 16, 2.2(b), no sums). Let f : Y -> w be injective on chains, the finite sets rho_i a Delta-system without its root, f < F on all of them
-(thin first), all members of rho_i >= i. For a limit i let g(i) < i bound all y < i which are below a member of rho_i and have f(y) < F: there are at most F of them
-for each member. Press down (`IsStationaryIn.press`, READ by name): g(i) = c on a stationary set. Thin so that c < i and rho_i lies below j for i < j. If x in rho_i is below y in
-rho_j, then x < j and f(x) < F, so x <= c < i <= x: contradiction. About 200 lines.
-*The function* comes from Q_Y (9, sections 4 and 5; parts E1-E3 of `l-fails-lean-plan.md`). These parts must be stated for tree orders on Y, a subset of w1, with Y cut at a
-instead of the levels below a. This also covers their own use.
-*E1 without `bar`* (CLAIM). Let Y be a wide family of finite sets with at most n elements, thinned to disjoint a_j, j < w1, with a_j >= j. Conditions: uncountable sets J of indices.
-A: all a_j, j in J, are off x (no member comparable with x). B: no a_j, j in J, is off x. One of the two is dense for each x. `exists_decision` gives R. Suppose x_0,...,x_n outside R are
-pairwise incomparable. One uncountable J is in B for all of them; take j in J above all x_i. Each x_i is below a member of a_j, so two are below the same: contradiction.
-So the complement of R has no antichain with n+1 elements, and it is countable as in `countable_bad`. Each finite set b inside R has uncountably many a_j off all of b. This is
-what `exists_off` is used for, with a countable set which does not depend on b; `exists_free` follows by induction on the number of families.
-*Two steps.* N = M[H], N' = N[H']: N' must be an extension of M by one poset. `twoStep_generic_split` (READ) is the other direction; I found no theorem for this one by name.
-Q_Y keeps `IsGroundNodes`: `Transfer.lean` for bounding extensions, and the criterion of `Approximation.lean` for tight.
+## 5. `thin` for the class of section 3   (OPEN; state of 23 Dec 2026, 06:38 UTC)
+The specialising poset is not used: for a general tree order (2^{<w} with uncountably many branches) it need not have countable traces, and catching is then not known to be kept.
+Files in `Wip/PnRows3`, all built with `--wfail`:
+- `Blocks` (413): `exists_blocks` (root and blocks), `IsBlocks.exists_few` (subfamily with countably many traces, dichotomy for each pair of numbers).
+- `FamilyPoset` (378): finite sets of indices of incomparable blocks; `exists_amalgam`, `exists_settles` (input of `isTight_extend`), `hasCCC_familyPoset`, `isThinTree_blocks`.
+- `CatchStep` (185): `catches_extend_of_traces` (a ccc poset with countable traces keeps catching).
+- `OnePoset` (368): `exists_extend_eq` (two generic extensions are one).
+- `Thinning` (233): `exists_thin_of_injective`; not needed here, but used by `Wip/PnAronszajn`.
+Still to prove (nothing written):
+1. `HasCountableTraces V (familyPoset ..)` from `Few`: for a countable set C of conditions take gamma above all its indices. The trace of z on C depends only on z below gamma and on the finite set of
+   pairs of numbers and representatives (from `Few`) of the blocks of z from gamma on.
+2. Some generic filter has an unbounded union J: otherwise a maximal antichain gives one bound for all indices k with {k} compatible with a member of it (ccc).
+3. `NodeClass` gets the clause that every pair (r, starts M k) caught in M is caught in N (one more set parameter in `Form`).
+4. `isThinning_nodeClass (hS : IsGroundNodes M.carrier S) (hs : IsSplittingNodes M.carrier S) (hc : CatchesTasks M.carrier S) : IsThinning M (NodeClass M S)`:
+   blocks, few, extension, `isTight_extend`; `reading` from `reading_of_catches`, `linked` from `linked_of_isTight` (as in `compactLSpaceIn_of_catches`); then `exists_extend_eq`.
 
 ## 6. The iterations
 Books and stages as in `Forcing/HechlerIteration`, `HechlerQSet`, `TowerQSet`. `HasCentred` for the stages by induction:
@@ -128,18 +129,18 @@ The library builds its books inside the proofs (`exists_stems_extension`), so th
 | 1 | one-step theorem | | 814, DONE |
 | 2 | `covered`: universe (a), internal form and sentence | | 448, DONE |
 | 3 | `reading` and `linked` give `covered` (b); transfer (c) | | 883, DONE |
-| 4 | E1 without `bar`; thinning from f; Q_Y for tree orders | `Incomparable` 343 | 400, and E1-E3 of a9ac (2500, not counted here) |
+| 4 | thinning from f | | 233, DONE; not needed for 5b in the new design |
 | 5a | class Nice, definability of (PN) | | 426, DONE |
-| 5b | `IsThinning` for `NodeClass`: two steps in one, and `thin` from part 4 | section 5 | 400 |
+| 5b | `IsThinning` for `NodeClass` | section 5 | 1344 DONE; OPEN: steps 1-4 of section 5 |
 | 6 | (PN) at limits, sigma-centred iterands | `MixedIteration/Stages` | DONE (`Wip/PnRows4`) |
-| 7 | Kill(S) as an iterand: section 4 at stage a+1, antichain, countable traces | `HechlerSouslin/{Antichain,Colour}` 594 | 900 |
+| 7 | Kill(S) as an iterand: `exists_next_destroys` | `Wip/PnRows3/{SetNames,NextStage,SouslinOrder,KillStep,Kill}` | 2259, DONE |
 | 8a | the book, with (PN) at limits and for each iterand as hypotheses | | 462, DONE |
 | 8b | the formula Theta for the kinds of iterands, no Souslin trees | `TowerQSet/Book` 439 | DONE (`Wip/PnRows4`; 1 Q, 5 Q in `Wip/PnRows5`) |
 | 9 | ground model | `GenericLSpace.exists_ground` (`Wip/GenericLSpace/GroundModel.lean`) | DONE |
 | 10 | three rows | `Wip/PnRows5/Rows.lean` | DONE from the hypothesis `Thins` (part 5b, open) |
 
-Own part still to write: about 3100 lines (a guess), besides E1-E3 and the ground.
-**Order:** 6 and 7 at once; section 5's lemma before a9ac builds more on `bar`; then 5b, 8b, 10. **Risk:** E3, and part 5b.
+Still to write: steps 1-4 of section 5.
+Parts 1-3 are now in `Forcing/CoveredNodes`.
 
 ## 9. 7 Q S
 The coding poset of 14, 9.2 is sigma-centred (check 21), and Kill(S) replaces Sp(S), so 14, 8.3 is not needed. But random forcing and the narrow posets, which make cov(M) and non(M)
