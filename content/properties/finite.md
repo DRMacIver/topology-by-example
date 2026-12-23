@@ -16,3 +16,7 @@ forms:
 ## Definition
 
 A space $X$ is **finite** if its underlying set is finite.
+
+## Motivation
+
+A finite space is the same thing as a finite preordered set, because every finite space is [Alexandrov](../theorems/finite-implies-alexandrov.md). Its covering properties are trivial, since it has [only finitely many open sets](../theorems/finite-implies-finitely-many-open-sets.md), and a finite [T₁](t1.md) space is [discrete](discrete.md). Without separation axioms finite spaces are varied, and many combinations of weak separation and connectedness properties are already realised by spaces with a few points, such as the [Sierpiński space](../spaces/sierpinski-space/index.md).

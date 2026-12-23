@@ -37,6 +37,10 @@ open sets with union $X$, so one of them is empty; and if $X = U \cup V$ with $U
 and $V$ disjoint, nonempty and open, the map that is $0$ on $U$ and $1$ on $V$ is
 continuous and not constant.
 
+## Motivation
+
+A connected space cannot be divided into two nonempty open pieces, and this is the property behind the intermediate value theorem. It is preserved by continuous images and by [finite products](../theorems/product-connected.md). It is weaker than [path connectedness](../theorems/path-connected-implies-connected.md): the [topologist's sine curve](../spaces/topologists-sine-curve/index.md) is connected but not path connected. At the other extreme are the [totally disconnected](totally-disconnected.md) spaces, whose only nonempty connected subsets are single points.
+
 ## Conventions
 
 - Some authors additionally require a connected space to be nonempty.

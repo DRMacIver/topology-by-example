@@ -35,6 +35,10 @@ complements of a family of closed sets with empty intersection form an open
 cover, and a finite subcover corresponds to a finite subfamily with empty
 intersection.
 
+## Motivation
+
+Compactness is the topological form of finiteness, and turns local information into global information: a locally bounded real function on a compact space is bounded, for instance. It is [preserved by continuous images](../theorems/continuous-image-compact.md) and by [arbitrary products](../theorems/tychonoff.md). In [Hausdorff](t2.md) spaces it gives strong separation, since every [compact Hausdorff space is normal](../theorems/compact-t2-implies-normal.md). It implies many weaker covering properties, among them [paracompactness](../theorems/compact-implies-paracompact.md), [countable compactness](../theorems/compact-implies-countably-compact.md) and [σ-compactness](../theorems/compact-implies-sigma-compact.md).
+
 ## Conventions
 
 - Some authors additionally require a compact space to be Hausdorff, and call

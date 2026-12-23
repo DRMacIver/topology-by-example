@@ -22,6 +22,10 @@ A space $X$ is **weakly locally compact** if every point of $X$ has a compact
 neighbourhood: a compact set $K \subseteq X$ that contains an open set
 containing the point.
 
+## Motivation
+
+Here every point has at least one compact neighbourhood. For [Hausdorff](t2.md) spaces and for [regular](regular.md) spaces this is equivalent to [local compactness](../theorems/locally-compact-implies-weakly-locally-compact.md), where the compact neighbourhoods must be arbitrarily small. In general it is weaker, and has the advantage that every [compact](../theorems/compact-implies-weakly-locally-compact.md) space satisfies it. For example, the [one-point compactification of the rationals](../spaces/opc-rationals/index.md) is compact but not locally compact. The property implies being a [$k_1$-space](../theorems/weakly-locally-compact-implies-k1-space.md).
+
 ## Conventions
 
 - Some authors call this property "locally compact".

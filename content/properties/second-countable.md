@@ -29,6 +29,10 @@ countable base generates the topology; conversely, the finite intersections of
 members of a countable generating family $\mathcal{S}$ (including the empty
 intersection $X$) form a countable base.
 
+## Motivation
+
+A countable base is a strong countability condition. It implies that the space is [first countable](../theorems/second-countable-implies-first-countable.md), [separable](../theorems/second-countable-implies-separable.md) and [Lindelöf](../theorems/second-countable-implies-lindelof.md), and even [hereditarily separable](../theorems/second-countable-implies-hereditarily-separable.md) and [hereditarily Lindelöf](../theorems/second-countable-implies-hereditarily-lindelof.md). For [metrizable](../theorems/separable-metrizable-implies-second-countable.md) spaces separability is enough to recover it. The [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is first countable, separable and Lindelöf but not second countable.
+
 ## Conventions
 
 - Older names for this property are "completely separable" and "perfectly

@@ -22,3 +22,7 @@ wins if the selected sets together form an open cover.
 
 A space is **strategically Rothberger** if the second player has a winning strategy.
 The strategy may use the entire history of the play up to that turn.
+
+## Motivation
+
+In the Rothberger game the second player answers each open cover with a single member, and here that player has a winning strategy. This strengthens the [Rothberger](../theorems/strategically-rothberger-implies-rothberger.md) and the [strategically Menger](../theorems/strategically-rothberger-implies-strategically-menger.md) properties. Every [countable](countable.md) space has it, and a space whose [points are $G_\delta$ sets](../theorems/strategically-rothberger-gdelta-points-implies-countable.md) has it only when it is countable. The [cocountable topology on the reals](../spaces/cocountable-reals/index.md) is an uncountable example.

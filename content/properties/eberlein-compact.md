@@ -21,3 +21,7 @@ $c_0(\Gamma) = \{f \in \mathbb{R}^\Gamma : \forall \varepsilon > 0,\; \{\gamma \
 of $\mathbb{R}^\Gamma$ equipped with the product topology, for some set $\Gamma$.
 
 Equivalently, $X$ is homeomorphic to a weakly compact subset of a Banach space.
+
+## Motivation
+
+Eberlein compact spaces are the compact spaces that arise as weakly compact subsets of Banach spaces, so they connect general topology with functional analysis. Every [compact metrizable](../theorems/compact-metrizable-implies-eberlein-compact.md) space is of this kind, and every Eberlein compact space is [Corson compact](../theorems/eberlein-compact-implies-corson-compact.md), hence [Fréchet–Urysohn](frechet-urysohn.md). An Eberlein compact space with the [countable chain condition](../theorems/eberlein-compact-ccc-implies-metrizable.md) is metrizable.

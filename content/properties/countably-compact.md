@@ -50,6 +50,10 @@ Equivalently, every countable family of closed sets with the
 [finite intersection property](compact.md) has nonempty intersection: pass to
 complements.
 
+## Motivation
+
+Countable compactness asks for finite subcovers of countable open covers only. It is implied by [compactness](../theorems/compact-implies-countably-compact.md) and by [sequential compactness](../theorems/sequentially-compact-implies-countably-compact.md), and it implies [pseudocompactness](../theorems/countably-compact-implies-pseudocompact.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is countably compact but not compact. A covering property bridges the gap: a countably compact space is compact if it is [Lindelöf](../theorems/lindelof-countably-compact-implies-compact.md), or merely [metacompact](../theorems/metacompact-countably-compact-implies-compact.md).
+
 ## Conventions
 
 - Some authors additionally require a countably compact space to be Hausdorff.

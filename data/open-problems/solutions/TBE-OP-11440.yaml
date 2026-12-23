@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11440
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RecordedTriples.rankedTriple0741
+notes: >-
+  Take the product of the left ray topology on ω₁ with the cofinite topology on ℕ. It is
+  locally countable, and the second factor is not finite-dimensional. It is T₀ and countably
+  metacompact without a closed point, which makes it pseudonormal. The proof uses no
+  hypothesis beyond ZFC. Both factors were already in the library. Not claimed as new.
+points: 10

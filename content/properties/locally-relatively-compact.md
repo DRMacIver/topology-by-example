@@ -43,6 +43,10 @@ neighbourhood $M$ of $x$ with $\overline{M}$ compact, and the open set
 $\operatorname{int} M$ contains $x$ and has closure inside $\overline{M}$, hence
 compact.
 
+## Motivation
+
+Here every point has a neighbourhood with compact closure, which implies [weak local compactness](../theorems/locally-relatively-compact-implies-weakly-locally-compact.md). For [Hausdorff](t2.md) spaces the two are equivalent, because compact sets are closed. Without separation axioms they differ, since the closure of a compact set need not be compact: the [right order topology on the reals](../spaces/right-order-reals/index.md) is an example. Every [compact](../theorems/compact-implies-locally-relatively-compact.md) space has the property.
+
 ## Conventions
 
 - This property is also called *strongly locally compact*, and some authors

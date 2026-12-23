@@ -30,6 +30,10 @@ connected sets with a common point), so in a totally disconnected space it is
 $\{x\}$. Conversely, if every component is a point, a connected set containing a
 point $x$ lies in the component of $x$, so it is $\{x\}$.
 
+## Motivation
+
+In a totally disconnected space the only nonempty connected subsets are single points, the opposite extreme to [connectedness](connected.md). The property is weaker than being [totally separated](../theorems/totally-separated-implies-totally-disconnected.md), where clopen sets separate points. For [compact](compact.md) Hausdorff spaces the two agree, and define the [Stone spaces](../theorems/stone-space-implies-totally-disconnected.md). The [rationals](../spaces/rationals/index.md) and the [Cantor set](../spaces/cantor-set/index.md) are examples. The [Arens square](../spaces/arens-square/index.md) is totally disconnected and Hausdorff but not totally separated.
+
 ## Conventions
 
 - Some authors call these spaces *hereditarily disconnected*, and use "totally

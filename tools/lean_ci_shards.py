@@ -2619,7 +2619,7 @@ class _ArtifactPoll:
             self.delay = max(self.interval, 8.0) if many else self.interval
         else:
             self.delay = min(
-                max(self.interval, 30.0 if many else 12.0), 2 * self.delay
+                max(self.interval, 60.0 if many else 12.0), 2 * self.delay
             )
         self.count = count
         # A 304 without rate headers does not mean the quota has recovered.

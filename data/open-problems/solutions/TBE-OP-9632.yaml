@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9632
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.UniformConeExamples.curated100Frontier9632
+notes: >-
+  The uniform-height cone has the fixed-point property when its base is totally path
+  disconnected. Take the cone over the Jones chain of the Franklin–Rajagopalan plank, which is
+  regular and totally disconnected but not completely regular. The cone is regular, and its
+  base is a subspace. The proof uses no hypothesis beyond ZFC. The base space and the cone
+  construction were already in the library. Not claimed as new.
+points: 10

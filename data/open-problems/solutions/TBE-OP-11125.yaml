@@ -1,12 +1,27 @@
 problem_id: TBE-OP-11125
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_11125"
-forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `diamond-scattered-interval-quotient`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsDiamondA.tbe_op_11125"
+    forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under diamond (witnessed by `diamond-scattered-interval-quotient`)."
+    points: 10
+  - resolution: proved
+    date: '2026-12-22'
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Claude Code
+    model: Claude
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.ScatteredRankSpace.curated100Frontier11125
+    notes: >-
+      The scattered rank space is perfectly normal, zero-dimensional (so completely
+      regular) and scattered, has cardinality 𝔠 and is not realcompact. A submetrizable
+      completely regular space with at most 2^𝔠 points is hereditarily realcompact. This
+      removes ◇ from the earlier half award. The proof uses no hypothesis beyond ZFC. The
+      witness was already in the library. Not claimed as new.
+    points: 10

@@ -192,7 +192,10 @@ formulations, each introduced by "Equivalently, …" with its reason in a line o
 to the theorem page that proves it). Never state an equivalent formulation as part of the
 definition or without a reason; drop one that merely restates the definition. An auxiliary
 notion the definition needs (a complete linear order, the finite intersection property) is
-defined in the Definition section before its first use. `## Conventions` (only if needed):
+defined in the Definition section before its first use. `## Motivation`: a short paragraph
+explaining why the property matters mathematically: what role it plays, how it relates to
+neighbouring properties, and which spaces or theorems illustrate it. Each mathematical claim
+links to the property, theorem or space page that proves it. `## Conventions` (only if needed):
 other names and other authors' variants, stated as terminology; a mathematical claim there needs
 a proof or a link, like an "Equivalently".
 
