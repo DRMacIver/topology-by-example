@@ -1,9 +1,26 @@
 # Forcing by Example, Boolean prototype
 
-Checkpoint of 23 December 2026 on `codex/forcing-by-example-boolean`, based on
-`064303eed`. The [initial questions](research.md) led to the following design.
-The code is a checked prototype. The integration steps below are still pending.
-Paths in this note are relative to [the Lean library](../../../lean/TopologyByExample/).
+[Draft #1734](https://github.com/DRMacIver/topology-by-example/pull/1734)
+on `codex/forcing-by-example-boolean`, based on `064303eed`. The
+[initial questions](research.md) led to the following design. The Boolean
+bridge and shared iteration lemmas build in the main library. Most clients
+remain in `Wip` for design review. Paths below are relative to
+[the Lean library](../../../lean/TopologyByExample/).
+
+[Four arguments from Vinicius de Oliveira Rodrigues’s *Teoria dos Conjuntos*](rodrigues.md)
+now connect the design to existing proofs. Start with the
+[shared capture argument](../../../lean/TopologyByExample/Forcing/Iteration/Capture.lean)
+and its [two applications](../../../lean/TopologyByExample/Forcing/Iteration/CaptureFamilies.lean).
+The [remaining work](#resume-here) separates the mathematical gaps from the
+work of moving checked clients into the main library.
+
+The main gain so far is reuse across constructions. Replacing the two stage
+arguments shortened the random and Mathias client files by 347 lines in
+total, with their public statements unchanged. The shared lemmas also
+provide the stronger finite-support conclusion about the family itself.
+The density argument still spends most of its effort on definability,
+name validity and choice in the ground. Keep that work behind
+`twoStep_dense_bound_of_size`. The set of certified profiles is unchanged.
 
 ## What to keep
 
@@ -40,6 +57,19 @@ stating a reusable construction. A generic chooses a run through that constructi
   assertions together at their intended vertices. The meet must be nonzero
   for one witness and top for all generics. The Cohen counterexample in
   `Separate` guards against joining separate existential proofs.
+* Use [Earlier.request](../../../lean/TopologyByExample/Wip/BooleanJoint/Earlier.lean)
+  to ask whether a later name denotes an object of a particular earlier
+  extension. `Earlier.between` compares two cuts on one run. In the
+  [product test](../../../lean/TopologyByExample/Wip/BooleanJoint/EarlierExamples.lean)
+  further forcing preserves the answer. At a limit a small set may be
+  [captured at different stages](../../../lean/TopologyByExample/Wip/BooleanJoint/Capture.lean)
+  for different generics.
+* Retain a dense presentation alongside a completion. A bound in the
+  ground and an existential bound in the prefix extension yield a
+  [two-step bound in the ground](../../../lean/TopologyByExample/Wip/BooleanTotal/Enumeration.lean).
+  For symmetry, the [zero-one law](../../../lean/TopologyByExample/Wip/BooleanReflector/Homogeneity.lean)
+  requires invariance. This holds for a profile of the endpoint universe
+  and needs checking separately for named objects.
 
 ## Three ways to compose
 
@@ -86,6 +116,10 @@ discover new profiles or exclude profiles in other models.
 `UniverseProfile.le_value_iff` connects the meet of the thirteen signed
 tests to the original forcing relation on one closed sentence. The tests
 are the internal set-theoretic predicates of `UniverseProfile.Holds`.
+[Homogeneity](../../../lean/TopologyByExample/Wip/BooleanSpectrum/Homogeneity.lean)
+proves that dense homogeneity allows at most one positive profile over
+a fixed ground. This rules out that symmetry for both the lottery and
+the presentation whose completion gives the lottery.
 
 **Cichoń's diagram.** Start at
 [Nine](../../../lean/TopologyByExample/Wip/BooleanAmbient/Nine.lean).
@@ -137,79 +171,115 @@ against the full predicate of the original existence proof. These are
 separate recipes. The exact-spectrum theorem above covers the original 93.
 The earlier 867 records and the implication audit were outside this test.
 
-The second branch depends on substantial code absent here. Reproduce in
-a disposable checkout of that revision with its matching cached Mathlib.
-Overlay this branch's `Forcing/Boolean`, both changed
-`Forcing/RandomSouslin/Bounding` modules and `Wip/BooleanRows`. Put the
-staged client under `Wip/BooleanSigned`. Adapt only the copied clients.
-In `CohenGround` use `Book.Returns.values hr` for the last field after
-`hI`. In `CodingNarrow` skip the new first conjunct of the right case in
-both destructurings of `hB β hβ K hK`. Build
-`TopologyByExample.Wip.BooleanSigned.Joint` with `--wfail`.
-That overlay passed, including lint on all 34 staged modules and 85
-compiled checks. Neither pull request was modified.
+The second branch depends on substantial code absent here. In a disposable
+checkout of `3f27c398e` with its matching cached Mathlib, overlay this branch’s
+`Forcing/Boolean`, `Forcing/Iteration/{Capture,CaptureFamilies,Maximum}`, the
+two changed `Forcing/RandomSouslin/Bounding` modules, `Forcing/FSRandom/Cichon`
+and `Forcing/Mathias/Catch`. Add `Wip/BooleanRows` and put the staged client
+under `Wip/BooleanSigned`. Adapt only the copied clients. In `CohenGround` use
+`Book.Returns.values hr` for the last field after `hI`. In `CodingNarrow` skip
+the new first conjunct of the right case in both destructurings of
+`hB β hβ K hK`. Build `TopologyByExample.Wip.BooleanSigned.Joint` with
+`--wfail`.
+
+The repeat used this branch at `a27132710` with the Lean sources of
+`8cc42da9d` and also included the `Wip` dependencies of
+`BooleanJoint.Capture`, `BooleanJoint.EarlierExamples`,
+`BooleanTotal.Enumeration` and `BooleanSpectrum.Homogeneity`. All of these
+roots built together with the signed recipes. Lint passed on all 34 staged
+modules. The combined checker passed the earlier 85 staged checks and 49
+checks from this branch. The eight checks specific to the Cichoń
+construction were run here only. This experiment left both source pull
+requests unchanged.
+
+The [85 signed claims](checks/signed-claims.json) include the statements
+of the original existence theorems and their recipe counterparts. To
+replay them, set `draft` to the absolute root of this branch’s checkout
+and run the following in the overlay’s `lean/` directory after the build.
+
+```sh
+checks="$draft/notes/forcing/boolean/checks"
+lake env lean --run "$draft/tools/check_catalogue.lean" \
+  "$checks/signed-claims.json" "$checks/signed-imports.json"
+```
 
 ## Resume here
 
-1. Keep this checkpoint separate from publication. The main parts are
-   still under `Wip`. Split promotion by dependency order. Move the
-   completion, embeddings, quotient, iteration, marked objects and
-   request machinery under `Forcing/Boolean`. Put the preparation and
-   thinning clients under `Forcing/Cichon`, the thirteen tests and
-   recipes under `Forcing/Universe`. Lift shared syntax and stage
-   definitions first. Verify no main imports of Wip or OpenProblems.
-2. Before each integration checkpoint run the normal build, lint and
-   catalogue checks, audit the import graph and measure the cold and warm
-   builds. Update the library root and Lean guide only at promotion.
-   Run the full repository gates before opening any PR. No PR at this
-   prototype checkpoint.
-3. When the #1727 dependencies are available, port the staged clients
-   and use `Lottery.pack_recipes` with their thirteen-bit projections as
-   the tests and their full predicates as the stronger demands. Prove
-   the projections belong to the desired list first. This would keep
-   the extra witnesses on the same forcing. Do not silently identify
-   a particular witness with a whole positive Boolean piece.
-4. For search, index the precondition, named witnesses, postcondition,
-   preservation lemmas and limit hypotheses of each constructor.
-   Use a common condition or a common realisation for conjunctions.
-   Prioritise extracting reusable preservation arguments over adding
-   isolated model names. Use the eight deferred rows as an independent
-   test once their actual constructions are ready.
+1. **Use the new witnesses in a construction.** The random and Mathias
+   proofs now use `StageCapture`. For the next iteration whose bookkeeping
+   needs a whole family, pass the family returned by `finiteSupport_family`
+   or `countableSupport_family` directly to the next step. Record whether
+   the stage is chosen after seeing the generic. Keep the uniform window
+   proofs for Cichoń’s maximum. At countable cofinality explicitly check
+   bounded support before using capture.
+2. **Finish the finite-support density induction.** The successor estimate
+   in Rodrigues’s Lemma 16.3.7 is checked, including the maximum principle.
+   [Theorem 16.4.12](rodrigues.md#how-large-a-dense-presentation-is-needed)
+   remains. For infinite κ bounding each iterand’s density, aim at
+   max(κ, |γ|) for the density at stage γ. Relate actual successor orders
+   to `twoStepPoset`. At a limit assemble one ground family of dense sets
+   from earlier stages, prove density of the union of their images and
+   bound it in the ground. An external choice of one set per stage leaves
+   a coding obligation. Start with the library’s finite-support order.
+3. **Record what search can use.** Index each constructor by its ground
+   hypotheses, named witnesses, preservation results, limit hypotheses
+   and any dense set or symmetry proof. A dense homogeneity certificate
+   rules out obtaining two profiles over the same ground by varying the
+   generic. For signed conditions about a witness, test a joint meet on
+   one run. A useful test of search is to hide one recipe, reconstruct
+   its profile from shorter constructors and have Lean check the result.
+   Reserve the eight deferred rows for a separate test once their actual
+   proofs are ready.
+4. **Extend the signed test when the #1727 dependencies are available.**
+   Prove the thirteen-bit projections of the 19 joint records belong to
+   the desired list. Use them as tests for `Lottery.pack_recipes` with
+   the full predicates as the stronger demands. Establish what holds
+   throughout a positive Boolean piece separately from what holds at
+   one chosen witness.
+5. **Promote by dependency order after design review.** The 32 modules
+   under `Forcing/Boolean` and the new shared iteration lemmas are already
+   in the library root. Lift shared syntax, embeddings and quotient
+   constructions next, then total stages, marked objects and signed
+   requests. Move the preparation and thinning clients to `Forcing/Cichon`
+   and the thirteen tests and recipes to `Forcing/Universe`. Audit private
+   imports and separate the general mixing helpers from their specialised
+   clients. Check root imports, the ban on main-library imports of `Wip`
+   or `OpenProblems`, and cold and warm costs at each promotion.
 
 ## Checks at the stopping point
 
-At `a7d276e89` the targeted `lake build --wfail` passed for all 604
-changed Lean modules in this checkout (11,550 jobs including dependencies).
-The compiled checker passed 21 final checks including
-independently stated targets for the spectrum, positivity and partition.
-The isolated #1727 check is separate. The SHA-256 of the sorted paths'
-`shasum -a 256` output from the repository root is
-`6588d2e7c9f00af708e458c9fe66fa7b3e49ef5a71f4d96fd2673edd4ee669dd`.
+The Lean tree at [`a27132710`](https://github.com/DRMacIver/topology-by-example/commit/a271327108b83b768226b9acf33c69efa8a2aa00)
+is `49fe4acfdd6d8b7b18e05355f79627d52f699781`. The default build with
+warnings as errors passed. All 618 changed modules below
+`lean/TopologyByExample/` built and passed environment lint, including
+the 579 under `Wip`. The main library, catalogue, certificates and solution
+batches passed lint. Splitting the explicit list avoids the memory failure
+of the first checkpoint. The default CI build omits the experimental clients.
 
-The single lint process listing 604 targets exited with status 137.
-Lint passed on all 24 import roots in separate processes after removing
-a redundant `simp` attribute on `Joint.value_singleton`. All five roots
-depending on that change were rechecked, as were the 21 compiled claims.
-Repository-wide validation and CI remain for promotion.
+The [compiled checks](checks/claims.json) include 20 separately stated
+targets and 37 additional declaration and axiom checks. All 57 passed.
+The main catalogue checked 48,509 claims and compared 5,824 decisions.
+The 8,091 solution awards, cardinal ranks, scoring data and import boundary
+also passed. Full pytest covered the content and site builds.
 
-For a repeat, lint each of the 24 import roots in a fresh process.
-The linter checks their transitive imports too. Run in `lean/` using
-the pinned cache.
+For a repeat, use the pinned cache, the
+[normal repository checks](../../../docs/verification.md) and the following
+additional commands from the repository root. The module list excludes the
+root import file, which is checked by the default build.
 
 ```sh
-modules=$(git diff --name-only 064303eed a7d276e89 -- . |
-  grep '\.lean$' | sed -e 's|^lean/||' -e 's|/|.|g' -e 's|\.lean$||')
+modules=$(git diff --diff-filter=ACMR --name-only 064303eed HEAD -- lean/TopologyByExample |
+  grep '\.lean$' | LC_ALL=C sort |
+  sed -e 's|^lean/||' -e 's|/|.|g' -e 's|\.lean$||')
+cd lean
 printf '%s\n' "$modules" | xargs lake build --wfail
-printf '%s\n' "$modules" | python3 -c '
-import pathlib, re, subprocess, sys
-modules = set(sys.stdin.read().split())
-imports = set()
-for m in modules:
-    source = pathlib.Path(m.replace(".", "/") + ".lean").read_text()
-    imports.update(re.findall(r"^(?:public )?import (\S+)", source, re.M))
-for root in sorted(modules - imports):
-    subprocess.run(["lake", "lint", "--", "--no-build", root], check=True)
-'
+printf '%s\n' "$modules" | grep -v '\.Wip\.' |
+  xargs lake env python3 ../tools/lean_solution_lint.py --only
+printf '%s\n' "$modules" | grep '\.Wip\.' |
+  xargs -n 45 lake env python3 ../tools/lean_solution_lint.py --only
+lake env lean --run ../tools/check_catalogue.lean \
+  ../notes/forcing/boolean/checks/claims.json \
+  ../notes/forcing/boolean/checks/imports.json
 ```
 
 This note was written by Codex (OpenAI’s AI model) working under the direction of David R. MacIver.

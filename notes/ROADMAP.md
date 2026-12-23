@@ -6,10 +6,15 @@ strategy and future volume prospectuses, see
 
 ## Forcing by Example prototype
 
-The [Boolean forcing checkpoint and next steps](forcing/boolean/README.md)
-cover the poset bridge, Cichoń’s maximum, the 93 verified profiles from
-#1725 and a separate test of #1727. Most of the prototype remains in
-`Wip`. Start with the promotion order in the note before integrating it.
+[Draft #1734](https://github.com/DRMacIver/topology-by-example/pull/1734)
+contains the Boolean bridge, Cichoń’s maximum, the 93 verified profiles
+from #1725 and a separate test of #1727. The [arguments adapted from
+Vinicius de Oliveira Rodrigues](forcing/boolean/rodrigues.md) include a
+shared proof for the random and Mathias iterations, a test for membership
+in an earlier extension, a two-step density bound and a symmetry criterion.
+The [plan](forcing/boolean/README.md#resume-here) covers the remaining
+finite-support density induction, the staged clients and promotion from
+`Wip`. The eight deferred profiles remain a separate test.
 
 ## Current verified state
 
