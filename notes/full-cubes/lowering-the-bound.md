@@ -1,9 +1,11 @@
 # What might lower the bound of 42
 
-These are leads for improving the upper bound. The [original bound search](projection-bound.md) was exact for the theorems at its recorded revision. An implication that holds in a single model of ZFC is enough, since ZFC then
+These are leads for improving the upper bound. The [original bound search](projection-bound.md) was exact
+for the theorems at its recorded revision. An implication that holds in a single model of ZFC is enough, since ZFC then
 cannot supply the missing space.
 
-The two arguments below rule out twelve of the thirteen saved samples. The 21 properties common to all
+The two arguments below rule out twelve of the thirteen saved samples, assuming that PFA is consistent
+for eight of them. The bound itself is still 42. The 21 properties common to all
 42-sets [form a full cube in ZFC](core-cube.md), on paper. So a useful exclusion must involve other properties, and
 different 42-sets may need different exclusions.
 

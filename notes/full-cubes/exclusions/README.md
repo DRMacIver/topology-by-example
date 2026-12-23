@@ -40,8 +40,10 @@ a new candidate against PFA and V = L before looking for examples.
 
 ## Effect on the bound
 
-**The upper bound stays at 42.** All thirteen 42-sets saved in
-[projection42.json](../bounds/projection42.json) allow every sign pattern
+**These implications leave the upper bound at 42.** With the theorems recorded
+when they were tested, before [two later arguments](../lowering-the-bound.md) excluded twelve of
+them, all thirteen 42-sets saved in
+[projection42.json](../bounds/projection42.json) allowed every sign pattern
 in every recorded context, and also in the two further models of PFA and
 of V = L with the implications above added. The sets all contain the same 21
 properties. By a [paper construction](../core-cube.md) those 21 form a full
