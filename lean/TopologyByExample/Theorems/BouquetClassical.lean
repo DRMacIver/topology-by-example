@@ -73,7 +73,7 @@ open Set Filter TopologicalSpace Topology Cardinal
 
 namespace TopologyByExample.KnasterDowkerBouquet
 
-variable {D : Type} [TopologicalSpace D]
+variable {D : Type*} [TopologicalSpace D]
 
 private theorem meets_petal [Nonempty D] {U : Set (KnasterDowkerBouquet D)}
     (ho : IsOpen U) (hu : U.Nonempty) : ∃ d : D, (petal d ⁻¹' U).Nonempty := by
@@ -289,9 +289,9 @@ theorem TopologyByExample.PSpace.discrete_of_countablyTight {X : Type*} [Topolog
 
 namespace TopologyByExample.KnasterDowkerBouquet
 
-variable {D : Type} [TopologicalSpace D]
+variable {D : Type*} [TopologicalSpace D]
 
-private theorem by_parts {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y]
+private theorem by_parts {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [TopologicalSpace Z] [hx : CountableDimensionalSpace X] [hy : CountableDimensionalSpace Y]
     {f : X → Z} {g : Y → Z} (hf : IsEmbedding f) (hg : IsEmbedding g) (p : Z)
     (h : ∀ z, z = p ∨ z ∈ range f ∨ z ∈ range g) : CountableDimensionalSpace Z := by
@@ -367,7 +367,7 @@ end TopologyByExample.KnasterDowkerBouquet
 
 namespace TopologyByExample.KnasterDowkerBouquet
 
-variable {D : Type} [TopologicalSpace D]
+variable {D : Type*} [TopologicalSpace D]
 
 /-- An ordered net of petal points tending to a foot has countable cofinality.
 Hence radiality of the bouquet forces countable tightness of the base. -/

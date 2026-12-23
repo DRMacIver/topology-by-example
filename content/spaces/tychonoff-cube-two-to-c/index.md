@@ -21,4 +21,4 @@ Let $I = \mathcal{P}(\mathbb{R})$ be the power set of the real numbers, a set of
 
 ## Description
 
-The Tychonoff cube $[0, 1]^{I}$ is a [connected](connected.md), [dyadic](dyadic.md) compact Hausdorff space that [contains a copy of $\beta\mathbb{N}$](contains-beta-nat.md) and has [weight exceeding $\mathfrak{c}$](weight-at-most-c.md).
+The Tychonoff cube $[0, 1]^{I}$ is a [connected](connected.md), [dyadic](dyadic.md) compact Hausdorff space that [contains a copy of $\beta\mathbb{N}$](contains-beta-nat.md) and has [weight exceeding $\mathfrak{c}$](weight-at-most-c.md). Any two of its points are [interchanged by a homeomorphism](bihomogeneous.md), it has a homeomorphism of [infinite order](torsion-homeomorphism-group.md), and it has the [fixed-point property](fixed-point-property.md).

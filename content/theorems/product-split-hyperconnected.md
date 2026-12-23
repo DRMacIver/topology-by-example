@@ -22,6 +22,7 @@ clauses:
   - [~arg1.hyperconnected, ~arg1.t1, ~arg1.noetherian, ~arg1.uniquely-homogeneous, ~arg2.t2, ~arg2.connected, ~result.strongly-locally-homogeneous, arg2.subsingleton, arg1.discrete]
   - [~arg1.hyperconnected, ~arg1.t1, ~arg1.noetherian, ~arg1.uniquely-homogeneous, ~arg2.t2, ~arg2.connected, ~result.strongly-locally-homogeneous, arg1.subsingleton, arg2.discrete]
   - [~arg1.hyperconnected, ~arg1.t1, ~arg1.noetherian, ~arg1.uniquely-homogeneous, ~arg2.t2, ~arg2.connected, ~arg1.separable, ~result.countable-dense-homogeneous, arg2.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.SplitProduct.hyperconnected
 lean_proof: "TopologyByExample.HomeoGroups.SplitProduct.hyperconnected (X := X) (Y := Y)"
@@ -54,6 +55,8 @@ If $X\times Y$ is [strongly 2-homogeneous](../properties/strongly-2-homogeneous.
 one factor is a singleton. If it is [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
 each factor is discrete whenever the other has at least two points.
 
+The same holds with the two factors exchanged.
+
 ## Proof
 
 The [fibre argument for hyperconnected factors](product-hyperconnected-uniquely-homogeneous.md)
@@ -70,4 +73,7 @@ homogeneity conclusions use only that each factor is nonempty and T₀.
 For the compact-open topology, discreteness of the first group again
 allows the first coordinate map to be fixed when checking continuity
 of $(f,g)\mapsto f\times g$. Restriction and projection give a continuous
-inverse. $\blacksquare$
+inverse.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

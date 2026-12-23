@@ -8364,6 +8364,34 @@
     {
       "pattern": "11111111111111111111111",
       "recipe": "one-point-space"
+    },
+    {
+      "pattern": "00000111001110101101000",
+      "recipe": "product(pseudo-arc, long-line)"
+    },
+    {
+      "pattern": "00000110001110101101000",
+      "recipe": "product(open-long-ray, pseudo-arc)"
+    },
+    {
+      "pattern": "00000111001100001101100",
+      "recipe": "product(integer-punctured-plane, pseudo-arc)"
+    },
+    {
+      "pattern": "00000010001110101001000",
+      "recipe": "product(free-ultrafilter-topology, open-long-ray)"
+    },
+    {
+      "recipe": "product(pseudo-arc, tychonoff-cube-two-to-c)",
+      "pattern": "00000111001110101111000"
+    },
+    {
+      "recipe": "product(solution(tbe-op-6433), tychonoff-cube-two-to-c)",
+      "pattern": "00000111001110101001000"
+    },
+    {
+      "recipe": "product(solution(tbe-op-6395), tychonoff-cube-two-to-c)",
+      "pattern": "00000110001110101001000"
     }
   ]
 }

@@ -51,6 +51,7 @@ from itertools import combinations
 from pysat.solvers import Solver
 
 from .content import (
+    SIDE_CONDITION_LITERAL,
     Content,
     ProfileFamily,
     Theorem,
@@ -93,12 +94,6 @@ except ImportError:  # pragma: no cover - optional fast #SAT backend
 
 Clause = tuple[int, ...]
 ProfileBits = int  # bitmask over target property list
-
-#: Mapping from theorem side conditions to canonical property literals.
-SIDE_CONDITION_LITERAL: dict[str, tuple[str, bool]] = {
-    "nonempty": ("empty-space-property", False),
-    "nontrivial": ("subsingleton", False),
-}
 
 
 #: Projected counts over several axiom contexts use the native counter up to this many properties.
