@@ -1,0 +1,11 @@
+problem_id: TBE-OP-1384
+resolution: disproved
+date: "2026-12-23"
+contributor: "Yoshito Ishiki"
+github: "yoshito-ishiki-math"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op1384"
+points: 60
+notes: >-
+  The same M₁ example as in TBE-OP-0264 admits no perfect map onto it from a strongly zero-dimensional M₁ space. Such a source is stratifiable with a clopen base.

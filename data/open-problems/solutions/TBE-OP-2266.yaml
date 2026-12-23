@@ -1,0 +1,11 @@
+problem_id: TBE-OP-2266
+resolution: disproved
+date: "2026-12-23"
+contributor: "Yoshito Ishiki"
+github: "yoshito-ishiki-math"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op2266"
+points: 60
+notes: >-
+  For the topology of pointwise convergence, finite tests would force the domain to be countable. The closed unit interval is uncountable.
