@@ -1,0 +1,25 @@
+---
+name: Separation properties of square sheets
+kind: transfer
+operator: square-sheet
+clauses:
+  - [~arg1.t2, result.t2]
+  - [~result.t2, arg1.t2]
+  - [~arg1.urysohn, result.urysohn]
+  - [~result.urysohn, arg1.urysohn]
+  - [~arg1.functionally-hausdorff, result.functionally-hausdorff]
+  - [~result.functionally-hausdorff, arg1.functionally-hausdorff]
+conditions: [arg1.nonempty]
+status: lean
+lean: TopologyByExample.Sheet.functionallyHausdorffSpace_iff
+lean_proof: "⟨(TopologyByExample.Sheet.t2Space_iff (X := X) (P := unitInterval × unitInterval) (b := false)).2, (TopologyByExample.Sheet.t2Space_iff (X := X) (P := unitInterval × unitInterval) (b := false)).1, (TopologyByExample.Sheet.t25Space_iff (X := X) (P := unitInterval × unitInterval) (b := false)).2, (TopologyByExample.Sheet.t25Space_iff (X := X) (P := unitInterval × unitInterval) (b := false)).1, (TopologyByExample.Sheet.functionallyHausdorffSpace_iff (X := X) (P := unitInterval × unitInterval) (b := false)).2, (TopologyByExample.Sheet.functionallyHausdorffSpace_iff (X := X) (P := unitInterval × unitInterval) (b := false)).1⟩"
+---
+## Statement
+
+Let $X$ be a nonempty space. The [square sheet](../operators/square-sheet.md) $\Sigma_Q(X)$ is [Hausdorff](../properties/t2.md) if and only if $X$ is, it is [Urysohn](../properties/urysohn.md) if and only if $X$ is, and it is [functionally Hausdorff](../properties/functionally-hausdorff.md) if and only if $X$ is.
+
+## Proof
+
+If $X$ is Hausdorff, Urysohn or functionally Hausdorff, then the product $X\times Q$ is [Hausdorff](product-t2.md), [Urysohn](product-urysohn.md) or [functionally Hausdorff](product-functionally-hausdorff.md), respectively, because $Q$ has all three properties. These properties pass to finer topologies.
+
+For the converses fix $p\in Q$, and let $x$ and $x'$ be distinct points of $X$. Suppose that $(x,p)$ and $(x',p)$ have disjoint neighbourhoods $U\setminus E$ and $U'\setminus E'$ in $\Sigma_Q(X)$, with $U$ and $U'$ open in the product and $E,E'\in\mathcal J$. Then $U\cap U'=\emptyset$, since otherwise $U\cap U'\subseteq E\cup E'$, which is impossible by the first fact in the [description of the space](../operators/square-sheet.md). So $\{y:(y,p)\in U\}$ and $\{y:(y,p)\in U'\}$ are disjoint neighbourhoods of $x$ and $x'$. Suppose next that the closures of $U\setminus E$ and $U'\setminus E'$ in $\Sigma_Q(X)$ are disjoint. By the third fact there they are the closures of $U$ and $U'$ in the product, because $U\setminus E$ is dense in $U$. So the two neighbourhoods of $x$ and $x'$ have disjoint closures. Finally, $\Sigma_Q(X)$ and $X\times Q$ have the same continuous real functions. If one of them separates $(x,p)$ from $(x',p)$, then its restriction to $X\times\{p\}$ gives a continuous function on $X$ that separates $x$ from $x'$. $\blacksquare$

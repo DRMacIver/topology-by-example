@@ -5,6 +5,10 @@ construction:
   args: [dyadic-steps-roy-lattice-upper]
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - condition: nontrivial
+    status: lean
+    lean: TopologyByExample.DyadicSteps.not_sequentiallyDiscreteSpace
+    lean_proof: "by have : Nontrivial (TopologyByExample.DyadicSteps TopologyByExample.RoyLattice.Upper) := (by by_contra h; have := not_nontrivial_iff_subsingleton.1 h; exact TopologyByExample.DyadicSteps.not_sequentiallyDiscreteSpace (X := TopologyByExample.RoyLattice.Upper) inferInstance); infer_instance"
 lean:
   type: "ℕ → TopologyByExample.DyadicSteps TopologyByExample.RoyLattice.Upper"
   module: TopologyByExample.Operators.DyadicStepFunctionsProperties
