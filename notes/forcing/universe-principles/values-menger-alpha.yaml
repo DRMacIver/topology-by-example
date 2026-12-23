@@ -71,9 +71,15 @@ recorded:
 - {property: MB, fails: [realised_random_bounding_power, realised_random_bounding, realised_random_martin, realised_fsRandom_power, realised_fsRandom, realised_random_cohen_power, realised_random_cohen, realised_random_keeping], kind: paper, checked: true, source: 'section 2.7'}
 - {property: MB, fails: [realised_random_martin_power, realised_random_keeping_power], kind: paper, checked: true, source: 'section 2.7b'}
 - {property: MB, fails: [realised_qSet_measured, realised_qSet_measured_noSouslin, realised_qSet_splitting, realised_qSet_splitting_noSouslin], kind: paper, checked: true, source: 'section 2.7c'}
+- {property: MB, holds: [realised_miller_noTree_power], kind: paper, checked: false, source: 'menger-alpha-3.md, Theorem A'}
+- {property: MB, holds: [realised_miller_noTree], kind: paper, checked: false, source: 'menger-alpha-3.md, Theorem A, then section 2.14 (b)'}
+- {property: MB, holds: [realised_filterMiller_power, realised_filterMiller_noTree_power], kind: paper, checked: false, source: 'menger-alpha-3.md, Theorem B'}
+- {property: MB, holds: [realised_filterMiller, realised_filterMiller_noTree], kind: paper, checked: false, source: 'menger-alpha-3.md, Theorem B, then section 2.14 (b)'}
 variants:
 - {id: hechler_random_fs, values: '~BN, C2, ~X, D, ~C, Hu, Me, R, M, E, ~O, ~Co, ~Al, ~SH, ~MG, ~MB, ~MR, ~Mp', kind: paper, checked: false, source: 'section 6.2 (s = aleph1 by Judah-Shelah, not read; Bartoszynski math/9905115 read by the referee only)'}
 - {id: hechler_random_fs_power, values: '~BN, C2, X, D, ~C, Hu, Me, R, M, ~O, ~Co, ~Al, ~SH, ~MG, ~MB, ~MR, ~Mp', kind: paper, checked: false, source: 'section 6.2, over CH with 2^aleph1 = aleph3'}
 - {id: laver_plus_random, values: '~BN, C2, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Co, ~Al, ~SH, ~MG, ~MB, ~MR, ~Mp', kind: paper, checked: false, source: 'section 6.4 (Borel conjecture by Judah-Shelah-Woodin, not read)'}
 - {id: blass_shelah_aleph1, values: '~BN, C2, ~X, D, ~C, ~Hu, Me, ~R, ~M, E, ~O, ~Co, MR, ~MG, ~Mp, ~Al', kind: paper, checked: true, source: 'section 6.6 with 3.2 (Szewczak-Tsaban-Zdomskyy, arXiv 1903.03170, Theorem 2.16, Lemma 2.17, read)'}
+- {id: coding_limit_miller, values: '~BN, C2, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, MR, MG, MB, Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-3.md, Theorem 9 (the model of realised_qSet_coding with Miller forcing at limit stages)'}
+- {id: coding_limit_miller_noTree, values: '~BN, C2, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~Co, O, ~Pa, MR, MG, MB, Mp, ~Al', kind: paper, checked: false, source: 'menger-alpha-3.md, Theorem 9 (the model of realised_qSet_coding_noSouslin with Miller forcing at limit stages)'}
 principles: []

@@ -122,6 +122,12 @@ still sigma-centred there. So p = t = c = kappa = aleph3, hence b = d = s = cov(
 Not determined: MA(aleph1), Souslin trees. OCA fails, because OCA implies b = aleph2 (Todorcevic, quoted in Moore
 2021, read) while b = aleph3. PFA fails (c > aleph2). The two-column principle fails (b = c, rule 'BE => ~CT').
 Status: REALISED (paper) as a forcing over L, with the proof published; not checked here line by line.
+*Repair (referee, axioms-check-3.md section 5).* Condition (1) of Lemma 2.14 cannot be met as printed: for lambda = omega1
+there are at least aleph2 names and only aleph1 stages before lambda + lambda. Replace it by a bookkeeping function on kappa
+minus the guessing stages that lists every name of a poset of size < kappa (there are kappa of them, by GCH below kappa
+and ccc) cofinally often. The proof uses (1) only for Cohen, Hechler, the almost disjoint family posets, the posets P_a,
+the Q-set posets and closure under sigma-centred posets of size < kappa, so it goes through, and so do the values above.
+The yaml entry is therefore `kind: paper` (the published bookkeeping needs this repair).
 
 
 ### 2.4 Theorem A: Tr by a finite-support iteration without OCA. PROVED HERE (DRAFT, NOT CHECKED, four gaps)
@@ -254,6 +260,18 @@ Q(S_eta) adds a permutation F_eta and a set A_eta extending the tower S_eta = {(
 with B_eta = P(N) cap V^{P_eta}; at eta not in C, a ccc poset chosen by bookkeeping. They prove: P_alpha is ccc for
 all alpha (Lemma 2.10; for eta not in C any ccc poset is allowed), and the automorphism Psi defined by the towers is
 nowhere trivial (Lemmas 2.11, 2.12, Theorem 2.1).
+
+*Repair (referee, axioms-check-3.md section 4).* As printed (B_eta = P(N) cap V^{P_eta}) the map Psi is not onto: the
+Cohen real of P_1 is not in its range, so the printed proof gives an embedding, not an automorphism. Put instead
+**B_eta = P(N) cap V^{P_{eta+1}}** for eta in C. Then Psi is onto (if Y is in V^{P_{xi+1}}, F_xi^{-1}(Y) is in B_xi),
+well defined (coherence of the tower on B_xi), and nowhere trivial (their Lemma 2.11 gives, for psi and A in V^{P_xi},
+an infinite Z inside A in V^{P_{xi+1}}, so in B_xi, with psi[Z] disjoint from F_xi(Z)). The chain condition has to be
+reworked, because a promise at gamma may now depend on G(zeta), zeta < gamma: the referee uses the dense set D_alpha of
+conditions whose support in C contains the levels of all promises and whose promises below each coordinate agree, and
+a common extension in which each coordinate follows its predecessor in the merged list of coordinates from k on. Below,
+"Lemma 2.10" means this repaired version; the relativisation to V[b] is unchanged (B_alpha, Q(S_alpha) and D_alpha are
+the same in V[G_alpha] and V[b][G_alpha], since T adds no reals there). Theorem B and the corollaries of 4.3 hold after
+the repair (verdict CORRECT AFTER REPAIR).
 
 *Modification.* V = L, kappa = aleph2, T a Souslin tree of L. At eta not in C use, by bookkeeping, every
 sigma-centred poset of size aleph1 of the stages (version 1), or every poset Q of size aleph1 with Q x T ccc at its

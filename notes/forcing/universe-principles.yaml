@@ -13,6 +13,8 @@ principles:
 - {code: SP, name: the slalom property, lean: ConeSpaces.SlalomProperty, model: SlalomPropertyIn.exists_sentence}
 - {code: UL, name: ladder uniformisation, lean: ConeSpaces.LadderUniformisation, model: LadderUniformisationIn.exists_sentence}
 - {code: BL, name: bounded localisation, lean: SetTheory.BoundedLocalization, model: boundedLocalizationSentence}
+- {code: LB, name: localisation below one bound, lean: SetTheory.OneBoundLocalization, model: OneBoundLocalizationIn.exists_sentence}
+- {code: EG, name: guessing by escaping finite sets, lean: EscapingGuess, model: escapingGuessSentence}
 - {code: SL, name: 's < c and s < aleph_omega', lean: 'splittingNumber < continuum and splittingNumber < aleph omega'}
 - {code: Dia, name: diamond, lean: OrdinalCombinatorics.Diamond, model: diamondSentence}
 - {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondForStationarySystems, model: diamondStatSentence}
@@ -70,6 +72,11 @@ bundles:
 # published theorem), paper (a draft proof in universe-principles/; checked: true marks one which a
 # second reader has confirmed). The files values-*.yaml in universe-principles/ add to these lists.
 rules:
+- {rule: 'EG => ~K', kind: lean}
+- {rule: 'EG => ~N', kind: lean}
+- {rule: 'EG => SO', kind: lean}
+- {rule: 'BL => LB', kind: lean}
+- {rule: 'LB => ~Tr', kind: lean}
 - {rule: 'LS => ~MG', kind: lean}
 - {rule: 'GK => Hp', kind: lean}
 - {rule: 'SE => F', kind: lean}

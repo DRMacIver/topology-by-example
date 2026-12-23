@@ -56,15 +56,19 @@ rules:
   source: normality.md section 8 (Cichon diagram, d <= cof(N))
 - rule: ~Hp => UC
   kind: paper
+  checked: true
   source: normality-2.md section 2, Theorem 4 (i)
 - rule: UL => UC
   kind: paper
+  checked: true
   source: normality-2.md section 2, Theorem 4 (ii)
 - rule: ~E => UC
   kind: paper
+  checked: true
   source: normality-2.md section 2, Theorem 4 (iii)
 - rule: WS => ~UC
   kind: paper
+  checked: true
   source: normality-2.md section 2, Theorem 4 (iv)
 - rule: LP => LC
   kind: lean
@@ -237,6 +241,7 @@ recorded:
   - realised_noPartition
   - realised_noPartition_uniformity
   kind: paper
+  checked: true
   source: normality-2.md section 1, Theorem 1
 - property: Hp
   holds:
@@ -261,7 +266,10 @@ recorded:
   - realised_bigFamilies_cohen_noTree
   - realised_sacks_noTree
   - realised_partition_uniformity_noTree
+  - realised_noSouslin_cohen_power
+  - realised_continuumHypothesis_souslinHypothesis
   kind: paper
+  checked: true
   source: normality-2.md section 2, Theorem 5c and Corollary 6 (a)
 - property: UC
   fails:
@@ -286,13 +294,17 @@ recorded:
   - realised_bigFamilies_cohen_noTree
   - realised_sacks_noTree
   - realised_partition_uniformity_noTree
+  - realised_noSouslin_cohen_power
+  - realised_continuumHypothesis_souslinHypothesis
   kind: paper
+  checked: true
   source: normality-2.md section 2, Theorem 5c and Corollary 6 (a)
 - property: LC
   holds:
   - realised_noSouslin_cohen
   - realised_qset_noTree
   kind: paper
+  checked: true
   source: normality-2.md section 3, Theorem 9 and Corollary 10
 - property: CN
   holds:
@@ -493,118 +505,147 @@ variants:
   values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-12-plain-T
   values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-11-power-T
   values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-12-power-T
   values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, F, Hp, ~UC, LC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-5-plain-S
   values: D, Hu, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-1-power-S
   values: ~D, Hu, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-2B-power-S
   values: ~D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-2B-plain-S
   values: ~D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-3-power-S
   values: ~D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-3-plain-S
   values: ~D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-4-power-S
   values: ~D, ~Hu, Me, ~R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-4-plain-S
   values: ~D, ~Hu, Me, ~R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-5-power-S
   values: D, Hu, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-6B-power-S
   values: D, Hu, ~R, M, Z, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-6B-plain-S
   values: D, Hu, ~R, M, Z, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-7-power-S
   values: D, ~Hu, Me, R, M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-7-plain-S
   values: D, ~Hu, Me, R, M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-8-power-S
   values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-8-plain-S
   values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-10-power-S
   values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-10-plain-S
   values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-11-power-S
   values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-11-plain-S
   values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-11P-power-S
   values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-11P-plain-S
   values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-12-power-S
   values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-12-plain-S
   values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-12P-power-S
   values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: after-tree-12P-plain-S
   values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, O, F, Hp, ~UC
   kind: paper
   source: normality-2.md section 1, Theorem 1 (Hp after forcing with a Souslin tree), with F as in normality.md section 4
+  checked: true
 - id: rs-branch-1-power-S
   values: ~D, Hu, R, M, X, ~BN, ~Co, ~C, O, F
   kind: paper
@@ -989,10 +1030,12 @@ variants:
   values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, O, UL, LC, ~F, ~Hp
   kind: paper
   source: normality-2.md section 3, Lemma 11 and Theorem 12
+  checked: true
 - id: uniform-trees-8-qset-S
   values: D, ~Hu, Me, R, ~M, ~E, ~BN, ~Co, ~C, O, UL, LC, ~F, ~Hp
   kind: paper
   source: normality-2.md section 3, Lemma 11 and Theorem 12
+  checked: true
 - id: varying-CH-T
   values: BN, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
   kind: paper
@@ -1021,6 +1064,30 @@ variants:
   values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
   kind: paper
   source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-11-power-T
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-11-plain-T
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-11P-power-T
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-11P-plain-T
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-12-power-T
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
+- id: varying-12-plain-T
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
 - id: ladder-CH-T
   values: BN, ~O, UL, ~F, ~Fp, LC, CN, ~Hp
   kind: paper

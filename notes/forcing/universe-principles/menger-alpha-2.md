@@ -49,18 +49,19 @@ stage model, finite families B(s) at the splitting nodes s and thresholds m(s) w
 (a Laver-type lemma). This lemma is `stage_predictor`'s hypothesis `hsuccess`, and it is proved (Cone.lean `one_cone`, hypothesis `hw`) from a **bounded-width** property of the
 tail: below each child of s some continuation, keeping the current fusion levels on finitely many coordinates, allows at most W values of x below i, with W fixed. In the Lean
 proof W comes from counting protected splits of Miller trees (Width.lean), so it is specific to the Miller iteration.
-* The tail matters. PROVED HERE: the Laver-type lemma fails if the tail adds a Cohen real c over V[G_(alpha+1)]. Given B, m in the stage model, the Miller real r is unbounded over
-  m, so along r the precisions k_s (largest k with m(s)(k) < successor of s on r) are unbounded; the set of y with y|k_s in B(s)|k_s for all splitting s on r is then closed nowhere
-  dense in V[r], and c avoids it. So the lemma needs something like the Laver property of the tail, in the bounded-width form above.
+* The tail matters. PROVED HERE, repaired after axioms-check-3.md section 8: the Laver-type lemma fails if the tail adds a Cohen real c over V[G_(alpha+1)]. Given B, m in the stage model, put
+  e(s) = |s| + |B(s)|. The Miller real passes infinitely many splitting nodes s at which its next value exceeds m(s)(e(s)); let K be the closed set of the y which agree below e(s) with a member of B(s) at all
+  these s. K is nowhere dense, since a string u with |u| <= |s| has at least 2^|B(s)| > |B(s)| extensions of length e(s). K is in V[r], so c is not in K. This concerns the lemma only: MA\* itself is not
+  refuted, and **the conclusion drawn here, that a bounded-width property of the tail is needed, was too pessimistic: see menger-alpha-3.md, Theorems A and B.**
 * Big-family forcing. Two ingredients hold. (i) PROVED HERE: bigness is partition regular: if Z = Z_1 u Z_2 and neither is big, witnessed by colourings chi_1, chi_2 and bounds N_1, N_2,
   then the product colouring and max(N_1, N_2) show that Z is not big. So finitely many colours on the steps above a node can be made constant on a big subfamily. (ii) LEAN (docstring
   of `Forcing/FilterMiller/Decide.lean`, statement not yet checked against the declaration): pure decision for two properties that are together dense, and diagonal lower bounds of
-  decreasing sequences with one stem. Missing: the bounded-width property for the countable-support iteration of big-family forcing (a counting argument like Width.lean,
+  decreasing sequences with one stem (the latter is `exists_diagonal` in `FilterMiller/Windows.lean`; statements checked by the referee). Missing: the bounded-width property for the countable-support iteration of big-family forcing (a counting argument like Width.lean,
   with infinite fronts), and the predictor at a big-family coordinate (dense that the generic passes a step whose minimum exceeds a ground threshold: true, as big families have members
   beyond every bound).
 * Miller alternated with R. Missing: the bounded-width property for R. Its docstrings give total properness and fusion over countable elementary submodels, not fronts that can be counted,
   so the Width.lean argument does not transfer as it stands.
-**Stops at** the bounded-width (fusion with finite decision) lemma for the tails. Status: GUESS that Mp holds in these six rows; not entered in the values file.
+**Stops at** the bounded-width (fusion with finite decision) lemma for the tails. Superseded: Mp holds in these six rows by menger-alpha-3.md.
 
 ## 1d. Finite-support iterations do not give Mp
 
@@ -71,7 +72,8 @@ dominating; by Hurewicz's characterisation (a set of reals is Menger iff no cont
 V_xi has a real unbounded over it in the final model. Then add(Menger) <= cf(lambda). Proof: for xi < lambda, R_xi = [N]^infinity cap V_xi is Menger in V_lambda by Lemma A applied to the
 tail (each continuous map is coded at some stage eta >= xi, and V_lambda has a real unbounded over V_eta). [N]^infinity is the union of the R_xi for xi in a cofinal set of size cf(lambda),
 and it is not Menger (it is dominating).
-**Theorem C.** PROVED HERE. A finite-support iteration of ccc posets of length lambda with cf(lambda) > omega does not force Mp. Proof: Cohen reals are added at the limit stages
+**Theorem C.** PROVED HERE. A finite-support iteration of ccc posets of length lambda with cf(lambda) > omega, whose iterands are non-trivial (atomless) at cofinally many stages, does not force Mp. [2R, axioms-check-3.md section 7; the condition on the
+iterands was missing: a trivial iteration over the Miller model forces Mp.] Proof: Cohen reals are added at the limit stages
 of countable cofinality, cofinally often, so every V_xi has a Cohen, hence unbounded, real over it, and every real appears at a stage below lambda (ccc and cf(lambda) > omega);
 fewer than cf(lambda) meagre sets are coded at one stage and are avoided by a later Cohen real, so cov(M) >= cf(lambda). If Mp held, then cov(M) <= r < d (1603.03361, section 1)
 and d = add(Menger) (1903.03170 Theorem 2.14), so cf(lambda) <= cov(M) < d = add(Menger) <= cf(lambda) by Lemma B: contradiction.
