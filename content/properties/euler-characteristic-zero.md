@@ -26,4 +26,4 @@ characteristic is $1$.
 
 ## Motivation
 
-The Euler characteristic of a space with finite-dimensional total rational homology is the alternating sum of its Betti numbers, and is one of the simplest homotopy invariants. Its vanishing is a natural case to single out: it holds for the [circle](../spaces/circle/index.md) and the [torus](../spaces/torus/index.md), and fails for the [sphere](../spaces/sphere/index.md). It also fails for every [rationally acyclic](../theorems/rationally-acyclic-implies-not-euler-characteristic-zero.md) space, whose Euler characteristic is 1.
+The Euler characteristic of a space with finite-dimensional total rational homology is the alternating sum of its Betti numbers, and depends only on the homotopy type of the space. It vanishes for the [circle](../spaces/circle/index.md) and the [torus](../spaces/torus/index.md), but not for the [sphere](../spaces/sphere/index.md), where it is 2. It is also nonzero for every [rationally acyclic](../theorems/rationally-acyclic-implies-not-euler-characteristic-zero.md) space, whose Euler characteristic is 1.

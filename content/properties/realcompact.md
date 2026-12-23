@@ -36,7 +36,7 @@ is a closed embedding, by the theorem on
 
 ## Motivation
 
-Realcompact spaces are the closed subspaces of powers of the real line, just as compact Hausdorff spaces are the closed subspaces of powers of the unit interval. Every [compact Hausdorff](../theorems/compact-hausdorff-implies-realcompact.md) space is realcompact. Compactness splits into two parts: a [realcompact pseudocompact space is compact](../theorems/realcompact-pseudocompact-implies-compact.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is pseudocompact and not compact, so it is not realcompact. Every realcompact space is [Dieudonné complete](../theorems/realcompact-implies-dieudonne-complete.md), and every [Lindelöf](lindelof.md) Tychonoff space is realcompact.
+Realcompact spaces are the closed subspaces of powers of the real line, just as compact Hausdorff spaces are the closed subspaces of powers of the unit interval. Every [compact Hausdorff](../theorems/compact-hausdorff-implies-realcompact.md) space is realcompact. For Hausdorff spaces compactness splits into two parts, since a [realcompact pseudocompact space is compact](../theorems/realcompact-pseudocompact-implies-compact.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is pseudocompact and not compact, so it is not realcompact. Every realcompact space is [Dieudonné complete](../theorems/realcompact-implies-dieudonne-complete.md), and every [Lindelöf](lindelof.md) Tychonoff space is realcompact.
 
 ## Conventions
 

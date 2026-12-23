@@ -21,4 +21,4 @@ a finitely generated fundamental group.
 
 ## Motivation
 
-A group with finitely many generators can often be handled by finite means, so this is a natural finiteness condition on a space. It holds in every [compact CW-complex](../theorems/cw-compact-implies-finitely-generated-pi1.md) and in every space with [finite fundamental groups](../theorems/finite-fundamental-group-implies-finitely-generated-fundamental-group.md). The [circle](../spaces/circle/index.md) has the property with an infinite group. The [Hawaiian earring](../spaces/hawaiian-earring/index.md) fails it, although it is compact and metrizable.
+This is a finiteness condition on the loops in a space: at each basepoint, finitely many loops generate the fundamental group. It holds in every [compact CW-complex](../theorems/cw-compact-implies-finitely-generated-pi1.md) and in every space with [finite fundamental groups](../theorems/finite-fundamental-group-implies-finitely-generated-fundamental-group.md). The [circle](../spaces/circle/index.md) has the property with an infinite group. The [Hawaiian earring](../spaces/hawaiian-earring/index.md) fails it, although it is compact and metrizable.

@@ -18,4 +18,4 @@ compact.
 
 ## Motivation
 
-In an ω-bounded space every countable set lies in a compact one, so the space looks compact to any argument that uses only countably many points. The property lies between [compactness](../theorems/compact-implies-omega-bounded.md) and [countable compactness](../theorems/omega-bounded-implies-countably-compact.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) and the [long line](../spaces/long-line/index.md) are ω-bounded but not compact. A [separable ω-bounded space is compact](../theorems/separable-omega-bounded-implies-compact.md).
+In an ω-bounded space every countable set lies in a compact one, and in particular every sequence has a cluster point. The property lies between [compactness](../theorems/compact-implies-omega-bounded.md) and [countable compactness](../theorems/omega-bounded-implies-countably-compact.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) and the [long line](../spaces/long-line/index.md) are ω-bounded but not compact. A [separable ω-bounded space is compact](../theorems/separable-omega-bounded-implies-compact.md).

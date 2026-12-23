@@ -25,7 +25,7 @@ point has a neighbourhood base of compact sets.
 
 ## Motivation
 
-In a locally compact space every point has arbitrarily small compact neighbourhoods. This is a much weaker condition than [compactness](compact.md) for [Hausdorff](t2.md) spaces, where one compact neighbourhood of each point is enough: the [real line](../spaces/real-line/index.md) is locally compact but not compact. Without separation axioms local compactness is stronger than [weak local compactness](../theorems/locally-compact-implies-weakly-locally-compact.md), where a point is only required to have some compact neighbourhood. Every locally compact space is [core-compact](../theorems/locally-compact-implies-core-compact.md).
+In a locally compact space every point has arbitrarily small compact neighbourhoods. In [Hausdorff](t2.md) spaces one compact neighbourhood of each point is enough, so every [compact](compact.md) Hausdorff space is locally compact. The converse fails, since the [real line](../spaces/real-line/index.md) is locally compact but not compact. Without separation axioms local compactness is stronger than [weak local compactness](../theorems/locally-compact-implies-weakly-locally-compact.md), where a point is only required to have some compact neighbourhood. Every locally compact space is [core-compact](../theorems/locally-compact-implies-core-compact.md).
 
 ## Conventions
 

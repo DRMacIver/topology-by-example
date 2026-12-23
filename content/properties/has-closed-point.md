@@ -23,4 +23,4 @@ has a closed point.
 
 ## Motivation
 
-A closed point is a minimal element of the [specialisation preorder](../glossary/specialisation-preorder.md) with no other point indistinguishable from it. In a nonempty [T₁](t1.md) space every point is closed, so the property is of interest for spaces with weaker separation. Every nonempty [compact T₀](../theorems/compact-t0-nonempty-implies-has-closed-point.md) space has a closed point, which gives a way to choose a point with special properties. The [right order topology on the reals](../spaces/right-order-reals/index.md) is T₀ but has no closed point.
+A closed point is a minimal element of the [specialisation preorder](../glossary/specialisation-preorder.md) with no other point indistinguishable from it. In a nonempty [T₁](t1.md) space every point is closed, so the property is of interest for spaces with weaker separation. Every nonempty [compact T₀](../theorems/compact-t0-nonempty-implies-has-closed-point.md) space has a closed point. The [right order topology on the reals](../spaces/right-order-reals/index.md) is T₀ but has no closed point.

@@ -23,4 +23,4 @@ the chosen sets together form a $k$-cover.
 
 ## Motivation
 
-The $k$-Menger property is the version of the [Menger](../theorems/k-menger-implies-menger.md) property for $k$-covers, in which every compact set must lie in a single member. It lies between [hemicompactness](hemicompact.md) and the [$k$-Lindelöf](../theorems/k-menger-implies-k-lindelof.md) property. The [rationals](../spaces/rationals/index.md) are Menger and $k$-Lindelöf but not $k$-Menger. For [metrizable](../theorems/k-menger-metrizable-implies-hemicompact.md) spaces the property is equivalent to hemicompactness.
+The $k$-Menger property is the version of the [Menger](../theorems/k-menger-implies-menger.md) property for $k$-covers, in which every compact set must lie in some member. It lies between [hemicompactness](hemicompact.md) and the [$k$-Lindelöf](../theorems/k-menger-implies-k-lindelof.md) property. The [rationals](../spaces/rationals/index.md) are Menger and $k$-Lindelöf but not $k$-Menger. For [metrizable](../theorems/k-menger-metrizable-implies-hemicompact.md) spaces the property is equivalent to hemicompactness.

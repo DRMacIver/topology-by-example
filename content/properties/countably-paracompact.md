@@ -32,7 +32,7 @@ is refined by a locally finite open cover of $X$.
 
 ## Motivation
 
-Countable paracompactness asks for locally finite open refinements of countable open covers, and lies between [paracompactness](../theorems/paracompact-implies-countably-paracompact.md) and [countable metacompactness](../theorems/countably-paracompact-implies-countably-metacompact.md). It is closely connected with products: a normal Hausdorff space $X$ is countably paracompact [if and only if $X \times [0,1]$ is normal](t:dowker-product-characterization). The normal Hausdorff spaces without the property are the [Dowker spaces](dowker.md). Every [countably compact](../theorems/countably-compact-implies-countably-paracompact.md) space is countably paracompact.
+Countable paracompactness asks for locally finite open refinements of countable open covers, and lies between [paracompactness](../theorems/paracompact-implies-countably-paracompact.md) and [countable metacompactness](../theorems/countably-paracompact-implies-countably-metacompact.md). It is closely connected with products: a normal Hausdorff space $X$ is countably paracompact [if and only if $X \times [0,1]$ is normal](../theorems/dowker-product-characterization.md). The normal Hausdorff spaces without the property are the [Dowker spaces](dowker.md). Every [countably compact](../theorems/countably-compact-implies-countably-paracompact.md) space is countably paracompact.
 
 ## Conventions
 
