@@ -4270,7 +4270,6 @@ public import TopologyByExample.Theorems.CountablePowerLocalMetrizable
 public import TopologyByExample.Theorems.CountableProduct
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
-public import TopologyByExample.Theorems.SpreadLindelofPFA
 public import TopologyByExample.Theorems.CountableSupportCoarse
 public import TopologyByExample.Theorems.CountableTargets
 public import TopologyByExample.Theorems.CountableTorus
@@ -4499,6 +4498,7 @@ public import TopologyByExample.Theorems.SmallCoverStrategies
 public import TopologyByExample.Theorems.SplittingCategory
 public import TopologyByExample.Theorems.SplittingCompactness
 public import TopologyByExample.Theorems.SpreadExteriorDensity
+public import TopologyByExample.Theorems.SpreadLindelofPFA
 public import TopologyByExample.Theorems.StarFiniteGame
 public import TopologyByExample.Theorems.StarOrbits
 public import TopologyByExample.Theorems.StickyApplications
