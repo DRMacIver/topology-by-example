@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3916
+resolution: disproved
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Seam.tbeOp3916
+points: 60
+notes: >-
+  Construct a Tychonoff grid with all countable subsets closed. Its countably
+  many row endpoints cannot be separated by open neighbourhoods from the
+  closed set of column endpoints. After collapsing the latter by evaluation,
+  the image of the former is no longer closed. Doubling along the collapsed
+  set gives a linearly equivalent pair witnessing the failure.
