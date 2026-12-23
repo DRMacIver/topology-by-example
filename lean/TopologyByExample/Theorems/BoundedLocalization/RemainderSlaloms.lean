@@ -46,13 +46,15 @@ namespace StoneCechRemainder
 
 /-- The preimages of a set under the members of the sequence are eventually constant modulo
 finite. -/
-private def Coherent (π : OmegaOne → Equiv.Perm ℕ) : Prop :=
+@[expose] def Coherent (π : OmegaOne → Equiv.Perm ℕ) : Prop :=
   ∀ X : Set ℕ, ∃ ξ, ∀ η ≥ ξ, ∀ᶠ x in cofinite, (π η x ∈ X ↔ π ξ x ∈ X)
 
-private theorem le_cofinite (u : StoneCechRemainder) : (u.val : Filter ℕ) ≤ cofinite :=
+/-- The members of the remainder are finer than the cofinite filter. -/
+theorem le_cofinite (u : StoneCechRemainder) : (u.val : Filter ℕ) ≤ cofinite :=
   (not_mem_range_pure_iff_le_cofinite u.val).mp u.property
 
-private theorem exists_free {D : Set ℕ} (hD : D.Infinite) :
+/-- Each infinite set belongs to a member of the remainder. -/
+theorem exists_free {D : Set ℕ} (hD : D.Infinite) :
     ∃ u : StoneCechRemainder, D ∈ u.val := by
   have := hD.cofinite_inf_principal_neBot
   have hu : (Ultrafilter.of (cofinite ⊓ 𝓟 D) : Filter ℕ) ≤ cofinite ⊓ 𝓟 D := Ultrafilter.of_le _
@@ -84,7 +86,7 @@ private theorem exists_limit {π : OmegaOne → Equiv.Perm ℕ} (hπ : Coherent 
 
 /-- A coherent sequence of permutations whose inverses are coherent converges to an
 autohomeomorphism of `ℕ*`. -/
-private theorem exists_homeomorph {π : OmegaOne → Equiv.Perm ℕ} (hπ : Coherent π)
+theorem exists_homeomorph {π : OmegaOne → Equiv.Perm ℕ} (hπ : Coherent π)
     (hπ' : Coherent fun ξ ↦ (π ξ).symm) : ∃ h : StoneCechRemainder ≃ₜ StoneCechRemainder,
       ∀ X : Set ℕ, ∃ ξ, ∀ η ≥ ξ, ∀ u, X ∈ (h u).val ↔ π η ⁻¹' X ∈ u.val := by
   have key {π : OmegaOne → Equiv.Perm ℕ} (hπ : Coherent π) :

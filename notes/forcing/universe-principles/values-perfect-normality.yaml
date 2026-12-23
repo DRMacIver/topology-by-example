@@ -10,7 +10,7 @@ rules:
 - {rule: '~O => ~K', kind: paper, checked: true, source: 'section 7, theorem S(a)'}
 - {rule: 'BN, ~O => ~N', kind: paper, checked: true, source: 'section 7, theorem S(b)'}
 - {rule: '~M => ~L', kind: paper, checked: true, source: 'perfect-normality-6.md, theorem 2.1; confirmed in perfect-normality-check-8.md'}
-- {rule: 'X, ~O => ~N', kind: paper, source: 'perfect-normality-10.md, theorem 2.1'}
+- {rule: 'X, ~O => ~N', kind: paper, checked: true, source: 'perfect-normality-10.md, theorem 2.1; confirmed in perfect-normality-check-10.md'}
 recorded:
 - {property: N, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, '13', 13a, B1], kind: paper, checked: true, source: 'section 2'}
 - {property: N, fails: ['11', 11a], kind: paper, checked: true, source: 'section 5'}
@@ -151,10 +151,17 @@ variants:
 - {id: full-qset-measured-tree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, ~E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'perfect-normality-4.md, theorem 5.3, cell 6B Q T'}
 - {id: full-qset-coding-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'perfect-normality-4.md, theorem 4.2, cell 10 Q T'}
 - {id: full-qset-splitting-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'perfect-normality-4.md, theorem 4.2, cell 9 Q T'}
+# model of perfect-normality-9.md; confirmed in perfect-normality-check-12.md. E and Pa are undecided: it is one of the rows 11 S, 11P S, plain or Q.
+- {id: special-trees-bounding-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~Z, O, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-9.md, theorem A, cell 11 or 11P, plain or Q, S'}
+# perfect-normality-11.md, theorem 4.1; not checked
+- {id: gently-miller-wide-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, source: 'perfect-normality-11.md, theorem 4.1, cell 9 power S'}
+- {id: gently-miller-wide-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, source: 'perfect-normality-11.md, theorem 4.1, cell 9 plain S'}
 principles:
 - {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
 - {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}
 - {code: OZ, name: an Ostaszewski space, definition: 'a locally compact, noncompact Hausdorff topology on omega_1 with open countable initial segments in which every closed set is compact or co-countable'}
+- {code: WB, name: a weak diamond for Borel sequences, definition: 'for each sequence of Borel subsets A_gamma of Cantor space, gamma < omega_1, there is g from omega_1 to 2 such that no real b satisfies, for all gamma, g(gamma) = 1 iff b in A_gamma'}
 # Rules for the new codes, to be moved to rules: once the codes are accepted:
 #   'SO => ~K' (section 3, checked), '~O => SO' (theorem S(a)), 'CN => ~L' (published, Plebanek)
 #   'OZ => SO', 'OZ => ~N' (perfect-normality-2.md, theorem 5.1)
+#   'WB, ~O => ~N', 'X => WB', 'WB => E' (perfect-normality-11.md, 1.1 and 1.2, not checked)

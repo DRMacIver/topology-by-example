@@ -182,12 +182,15 @@ theorem realised_random_keeping_not_principles :
   obtain ⟨V, G, hG, -, -, -, -, hc, h⟩ := exists_random_keeping.{u}
   exact ⟨_, h, hc, randomPoset_aleph2_noMillerPrinciplesIn V hG hc⟩
 
-/-- Over a model of `2^ℵ₁ ≤ ℵ₂` there is a cardinal `κ > ℵ₂` such that adding `κ` random reals gives
-a model of `ℵ₂ < 𝔠 < 2^ℵ₁` without Miller grouping and small hitting. -/
+/-- Over a model of `2^ℵ₁ ≤ ℵ₂` there is a cardinal `κ > ℵ₂` with `κ ^ ω = κ` and `𝔠 ≤ κ` such that
+adding `κ` random reals gives a model of `ℵ₂ < 𝔠 < 2^ℵ₁` without Miller grouping and small
+hitting. -/
 private theorem exists_random_large (V : CTM.{u}) (hp : HasInjectionIn V.carrier
     (powersetIn V.carrier (aleph1In V.carrier)) (aleph2In V.carrier)) :
     ∃ (κ : ZFSet.{u}) (hκ : κ ∈ V.carrier) (hω : ZFSet.omega ⊆ κ),
       IsCardinalIn V.carrier κ ∧ aleph2In V.carrier ∈ κ ∧
+      HasInjectionIn V.carrier (funsIn V.carrier ZFSet.omega κ) κ ∧
+      HasInjectionIn V.carrier (powersetIn V.carrier ZFSet.omega) κ ∧
       ∀ G (hG : IsGeneric (randomPoset V.carrier κ hκ hω) G),
         ContinuumGtAleph2In (V.extend _ hG).carrier ∧
         ¬ PowerAleph1EqContinuumIn (V.extend _ hG).carrier ∧
@@ -205,7 +208,7 @@ private theorem exists_random_large (V : CTM.{u}) (hp : HasInjectionIn V.carrier
         (hasInjectionIn_trans hθ' hκ (trans hθ' hθθ) (hasInjectionIn_of_subset hθ' hsub) hi)⟩
     subst h
     exact hshort.not_hasInjectionIn_funsIn aleph1In_mem hκ ht (hasInjectionIn_aleph1_aleph2 hp)
-  refine ⟨κ, hκ, hω, hcard, h2κ, fun G hG ↦
+  refine ⟨κ, hκ, hω, hcard, h2κ, hF, hc, fun G hG ↦
     ⟨fun h ↦ ?_, not_power_of_short_union V hκ hcard hω hF hc ht htf htd htc hts hG,
       (randomPoset_cardinal_supportedSplittingIn V hκ hcard h2 hω hF hc hG).not_millerGroupingIn,
       (randomPoset_eventuallyDifferentIn V hκ hω h2 hκω hG).not_smallHittingIn⟩⟩
@@ -222,7 +225,7 @@ theorem realised_random_martin_power_not_principles :
       ContinuumGtAleph2In N.carrier ∧ ¬ MillerGroupingIn N.carrier ∧
       ¬ SmallHittingIn N.carrier := by
   obtain ⟨V, -, hc, -, -, -, hp, -, -, -, -, -, -, hMA⟩ := exists_ctm_model4_ma_aleph1_profile.{u}
-  obtain ⟨κ, hκ, hω, hcard, h2, H⟩ := exists_random_large V (hc.power_iff.mpr hp)
+  obtain ⟨κ, hκ, hω, hcard, h2, -, -, H⟩ := exists_random_large V (hc.power_iff.mpr hp)
   obtain ⟨G, hG, -⟩ := exists_generic V (randomPoset V.carrier κ hκ hω)
     (ForcingPoset.one_mem_P _)
   obtain ⟨hgt, hpG, hMG, hSH⟩ := H G hG
@@ -238,7 +241,7 @@ theorem realised_random_keeping_power_not_principles :
       ContinuumGtAleph2In N.carrier ∧ ¬ MillerGroupingIn N.carrier ∧
       ¬ SmallHittingIn N.carrier := by
   obtain ⟨V, ⟨B, hB, hinc, hu, hMA⟩, hb, hC, hc, hp⟩ := exists_ctm_keepingMartinAxiom.{u}
-  obtain ⟨κ, hκ, hω, hcard, h2, H⟩ := exists_random_large V hp
+  obtain ⟨κ, hκ, hω, hcard, h2, -, -, H⟩ := exists_random_large V hp
   obtain ⟨G, hG, -⟩ := exists_generic V (randomPoset V.carrier κ hκ hω)
     (ForcingPoset.one_mem_P _)
   obtain ⟨hgt, hpG, hMG, hSH⟩ := H G hG
