@@ -173,6 +173,45 @@ def test_lean_index_cache_search_digest_and_harvest(tmp_path, toy_content):
     }
 
 
+def test_harvest_reads_axiom_hypotheses_and_private_lemmas(tmp_path, toy_content):
+    from topology_by_example.content import Axiom
+
+    toy_content.axioms["ch"] = Axiom("ch", "CH", None, "", "", tmp_path / "ch.md",
+                                     lean="Cardinal.continuum.{0} = Cardinal.aleph 1")
+    lean_root = tmp_path / "lean"
+    mod_file = lean_root / "TopologyByExample" / "Theorems" / "Conditional.lean"
+    mod_file.parent.mkdir(parents=True)
+    mod_file.write_text("""theorem under_ch {X : Type} [TopologicalSpace X] [BetaSpace X] (h : 𝔠 = ℵ₁) :
+    GammaSpace X := by trivial
+private theorem under_not_ch {X : Type} [TopologicalSpace X] [BetaSpace X] (h : 𝔠 ≠ ℵ₁) :
+    AlphaSpace X := by trivial
+theorem unknown_hypothesis {X : Type} [TopologicalSpace X] [BetaSpace X] (h : 𝔠 = ℵ₂) :
+    AlphaSpace X := by trivial
+""", encoding="utf-8")
+    index = LeanIndex.build(lean_root=lean_root, repo_root=tmp_path, cache_path=tmp_path / "cache.json")
+    registry = ConceptRegistry.load(content=toy_content, lean_root=lean_root)
+    found = harvest_implications(index, content=toy_content, registry=registry, include_private=True)
+    assert {(h.clause_str(), h.visibility) for h in found} == {
+        ("[ch] beta => gamma", "public"), ("[~ch] beta => alpha", "private")}
+
+
+def test_harvest_operator_laws(tmp_path, toy_content):
+    from topology_by_example.lean_index import harvest_operator_laws
+
+    lean_root = tmp_path / "lean"
+    mod_file = lean_root / "TopologyByExample" / "Theorems" / "Laws.lean"
+    mod_file.parent.mkdir(parents=True)
+    mod_file.write_text("""variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+theorem known [AlphaSpace X] [AlphaSpace Y] : AlphaSpace (X ⊕ Y) := by trivial
+theorem one_sided [AlphaSpace X] : GammaSpace (X ⊕ Y) := by trivial
+theorem concrete [AlphaSpace X] : GammaSpace (X ⊕ Unit × Unit) := by trivial
+""", encoding="utf-8")
+    index = LeanIndex.build(lean_root=lean_root, repo_root=tmp_path, cache_path=tmp_path / "cache.json")
+    registry = ConceptRegistry.load(content=toy_content, lean_root=lean_root)
+    laws = harvest_operator_laws(index, content=toy_content, registry=registry)
+    assert [(r["hypotheses"], r["conclusion"]) for r in laws] == [([["alpha", True, 1]], ["gamma", True])]
+
+
 # ---------------------------------------------------------------------------
 # 2. textbook_import tests
 # ---------------------------------------------------------------------------

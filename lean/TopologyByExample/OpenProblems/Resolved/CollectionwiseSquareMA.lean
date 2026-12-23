@@ -10,8 +10,7 @@ import TopologyByExample.OpenProblems.Resolved.KatetovSquareAndQSets
 import TopologyByExample.Spaces.CompactHausdorffBatch7ChCorsonVariants
 import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
 import TopologyByExample.Theorems.StronglyConnectedCovering
-import TopologyByExample.Theorems.HereditarySeparability
-import TopologyByExample.Theorems.CountableSpread
+import TopologyByExample.Theorems.MartinsAxiomSpread
 import TopologyByExample.Theorems.CountableChainCondition
 
 /-!
@@ -33,14 +32,7 @@ private theorem perfect {Y : Type} [TopologicalSpace Y] [CompactSpace Y] [T2Spac
     [FirstCountableTopology Y] [CountableSpread Y] (h : SetTheory.MartinsAxiomKappa ℵ₁) :
     PerfectlyNormalSpace Y := by
   have : CountablyTightSpace Y := sequential_countablyTight
-  have : HereditarilySeparableSpace Y := by
-    apply hereditarilySeparableSpace_of_separableSpace_closure
-    intro A
-    have : CountableSpread (closure A) := countableSpread_of_embedding
-      Topology.IsEmbedding.subtypeVal
-    have : CompactSpace (closure A) := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
-    have : CountablyTightSpace (closure A) := sequential_countablyTight
-    exact maAlephOne_compact_t2_ccc_countablyTight_separable ccc_of_countableSpread h
+  have := maAlephOne_compact_t2_countableSpread_hereditarilySeparable (X := Y) h
   exact maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal h
 
 /-- The positive consistency direction of TBE-OP-0213. -/

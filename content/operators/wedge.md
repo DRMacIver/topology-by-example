@@ -2,6 +2,7 @@
 name: Closed-point wedge sum
 arity: 2
 lean: TopologyByExample.ClosedPointWedge {arg1} {arg2}
+exchange: "TopologyByExample.ClosedPointWedge.nonempty_homeomorph_exchange"
 notation: '{arg1} \vee {arg2}'
 phrase: "the closed-point wedge sum of {arg1} and {arg2}"
 ---

@@ -4,6 +4,7 @@ kind: transfer
 operator: product
 clauses:
   - [~arg1.compact, ~arg1.ordinal-space, ~arg2.discrete, ~arg2.ordinal-space, result.ordinal-space]
+exchange: true
 status: lean
 lean: TopologyByExample.OrdinalTopologySpace.prod
 lean_proof: fun hc h hd k ↦ by let _ := hc; let _ := hd; exact TopologyByExample.OrdinalTopologySpace.prod h k
@@ -12,6 +13,8 @@ lean_proof: fun hc h hd k ↦ by let _ := hc; let _ := hd; exact TopologyByExamp
 
 If $X$ is a [compact](../properties/compact.md) [ordinal space](../properties/ordinal-space.md) and $Y$ is a [discrete](../properties/discrete.md) ordinal space, then
 the [product](../operators/product.md) $X \times Y$ is an ordinal space.
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -26,4 +29,7 @@ $X$. It suffices to show that $X \times \{y\}$ is open in the order topology, si
 product topology and carry the topology of $X$ there. If $y$ is the least element of $Y$, then $X \times \{y\}$
 consists of the points at most $(m, y)$, and initial segments of a well order are open. Otherwise, since
 $y$ is isolated in $Y$, there is $d < y$ with no point of $Y$ strictly between $d$ and $y$. Then
-$X \times \{y\}$ consists of the points that are at most $(m, y)$ and greater than $(m, d)$, so it is open. $\blacksquare$
+$X \times \{y\}$ consists of the points that are at most $(m, y)$ and greater than $(m, d)$, so it is open.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

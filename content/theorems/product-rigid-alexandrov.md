@@ -15,6 +15,7 @@ clauses:
   - [~arg1.rigid, ~arg1.connected, ~arg1.alexandrov, ~arg2.t1, ~result.finitely-many-orbits, arg2.finitely-many-orbits]
   - [~arg1.rigid, ~arg1.connected, ~arg1.alexandrov, ~arg2.t1, ~result.open-orbits, arg1.discrete]
   - [~arg1.rigid, ~arg1.connected, ~arg1.alexandrov, ~arg2.t1, ~arg2.separable, ~result.countable-dense-homogeneous, arg1.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.ProductAction.alexandrov
 lean_proof: "TopologyByExample.HomeoGroups.ProductAction.alexandrov (X := X) (Y := Y)"
@@ -37,6 +38,8 @@ If its [orbits are open](../properties/open-orbits.md), then $X$ is discrete.
 If $Y$ is separable and $X\times Y$ is
 [countable dense homogeneous](../properties/countable-dense-homogeneous.md),
 then $X$ is countable dense homogeneous.
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -62,4 +65,7 @@ orbits are open, projection shows that each $\{x\}$ is open.
 
 Finally let $D$ be countable dense in $Y$. Given countable dense sets
 $A,B$ in $X$, a homeomorphism carrying $A\times D$ onto $B\times D$
-forces $A=B$ by projection onto $X$. $\blacksquare$
+forces $A=B$ by projection onto $X$.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

@@ -2010,3 +2010,60 @@ def test_prefetched_rows_agree_on_real_content(real_content, _parallel_real_cont
             raise AssertionError(err)
         return
     _check_prefetched_rows_real(real_content)
+
+
+def _exchange_theorem(copy, extra=""):
+    write(copy / "theorems" / "sum-one-sided.md", f"""---
+name: One-sided law
+kind: transfer
+operator: sum
+clauses:
+  - [~arg1.alpha, ~arg2.beta, result.gamma]
+  - [~arg1.beta, ~arg2.beta, result.beta]
+exchange: true
+status: proved
+{extra}---
+## Statement
+
+Toy.
+""")
+
+
+def test_exchange_adds_the_clauses_with_the_arguments_exchanged(copy):
+    write(copy / "operators" / "sum.md",
+          '---\nname: Disjoint sum\narity: 2\nlean: "{arg1} ⊕ {arg2}"\nexchange: "⟨Homeomorph.sumComm _ _⟩"\n---\nToy sum.\n')
+    for pid in ("beta", "gamma"):
+        path = copy / "properties" / f"{pid}.md"
+        if "lean_invariant" not in path.read_text(encoding="utf-8"):
+            write(path, path.read_text(encoding="utf-8").replace("---\n", "---\nlean_invariant: Toy.invariant\n", 1))
+    _exchange_theorem(copy)
+    c = load_content(copy)
+    t = c.theorems["sum-one-sided"]
+    assert len(t.stated_clauses) == 2
+    # the second clause is its own exchange
+    assert [frozenset(cl) for cl in t.clauses[2:]] == [
+        frozenset({("arg2", "alpha", False), ("arg1", "beta", False), ("result", "gamma", True)})]
+    assert not [p for p in validate_content(c) if "exchange" in p]
+
+
+def test_exchange_keeps_the_side_conditions_of_each_order_apart(copy):
+    _exchange_theorem(copy, "conditions: [arg1.nonempty]\n")
+    t = load_content(copy).theorems["sum-one-sided"]
+    assert t.conditions == () and t.stated_conditions == (("arg1", "nonempty"),)
+    first, exchanged = t.clauses[0], t.clauses[2]
+    assert ("arg1", "empty-space-property", True) in first
+    assert ("arg2", "empty-space-property", False) not in exchanged
+    assert ("arg2", "empty-space-property", True) in exchanged
+    assert ("arg1", "empty-space-property", True) not in exchanged
+
+
+def test_exchange_needs_a_symmetric_construction_and_an_invariant_result(copy):
+    _exchange_theorem(copy)
+    problems = "\n".join(validate_content(load_content(copy)))
+    assert "'exchange' needs sum to be the same for either order" in problems
+
+
+def test_exchange_does_not_go_with_a_rule(copy):
+    path = copy / "theorems" / "sum-alpha.md"
+    write(path, path.read_text(encoding="utf-8").replace("status: proved", "exchange: true\nstatus: proved"))
+    assert any("'exchange' goes with 'clauses'" in p for p in validate_content(load_content(copy)))
