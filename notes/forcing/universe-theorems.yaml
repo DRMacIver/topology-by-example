@@ -2,7 +2,8 @@
 # tools/universe_rows.py. A rule of universe-properties.yaml, universe-principles.yaml or a file
 # values-*.yaml counts as proved in Lean only if it follows from the rules listed here.
 #
-# Written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+# Written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
+# working under the direction of David R. MacIver.
 rules:
 - {rule: 'ch => ~L', theorem: TopologyByExample.UniverseProperty.ch_imp_not_L}
 - {rule: 'ch => ~Co', theorem: TopologyByExample.UniverseProperty.ch_imp_not_Co}
@@ -179,6 +180,7 @@ rules:
 - {rule: 'CD => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_compactDenseSystem}
 - {rule: 'EG => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_escapingGuess}
 - {rule: 'EG => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_escapingGuess}
+- {rule: 'EG => ~A', theorem: TopologyByExample.UniverseRules.EG_imp_not_A}
 - {rule: 'EG => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_escapingGuess}
 - {rule: 'BL => LB', theorem: TopologyByExample.SetTheory.BoundedLocalization.oneBoundLocalization}
 - {rule: 'LB => ~Tr', theorem: TopologyByExample.OpenProblems.Solutions.RemainderSlaloms.exists_not_isTrivial_of_oneBoundLocalization}
@@ -290,6 +292,7 @@ rules:
 - {rule: 'X => WB', theorem: TopologyByExample.UniverseRules.X_imp_borelGuessesMissed}
 - {rule: 'WB => E', theorem: TopologyByExample.UniverseRules.borelGuessesMissed_imp_E}
 - {rule: 'WB, ~O => ~N', theorem: TopologyByExample.UniverseRules.borelGuessesMissed_not_O_imp_not_N}
+- {rule: 'WB, ~O => ~A', theorem: TopologyByExample.UniverseRules.WB_and_not_O_imp_not_A}
 - {rule: 'FP => SA', theorem: TopologyByExample.UniversePrinciple.SA_of_splittingFarHasFreeSequence}
 - {rule: 'AI => Tr', theorem: TopologyByExample.TrivialAutomorphisms.AutomorphismsInduced.tr}
 - {rule: 'IS => SN', theorem: TopologyByExample.UniversePrinciple.IS_imp_sequenceFreeNodes}
@@ -304,6 +307,10 @@ rules:
 # Theorems which give one countable transitive model with the full profile of a named theorem and
 # further principles.
 joint:
+- {theorem: TopologyByExample.Forcing.exists_ctm_fillingMartinAxiom_largeTowerNumber, profile: realised_largeTowerNumber_noTree, also: 'FM'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_largeTowerNumber_noTree_openColouring, profile: realised_largeTowerNumber_noTree, also: 'C2, O1'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_nontrivialAutomorphism, profile: realised_largeTowerNumber_noTree, also: 'C2, NA'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_martinAxiom_nontrivialAutomorphism, profile: realised_martinAxiom, also: 'C2, NA'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_localization, profile: realised_laver, also: 'C2, BL'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_localization, profile: realised_laver_power, also: 'C2, BL'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_noTree_localization, profile: realised_laver_noTree, also: 'C2, BL'}

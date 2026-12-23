@@ -1,0 +1,125 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.OstaszewskiModels.Guess
+public import TopologyByExample.OpenProblems.Resolved.EfimovSplitting.FreeTower
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.BorelGuessesRule
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MoreRules
+import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
+import TopologyByExample.Theorems.BorelGuesses.Space
+import TopologyByExample.Theorems.CantorCubeSequences
+import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber
+
+/-!
+# Signed implications between topological properties of universes
+
+The two guessing arguments which give countably compact sub-Ostaszewski spaces also refute
+`A`. The resulting hereditarily separable nonsequential compactum has countable tightness.
+
+Under `I`, small splitting number forces CH, and large splitting number forces both covering
+properties `Me` and `M`. This identifies five apparently different strengthenings of `I`.
+For `I` and `Al` to hold together we would need the splitting number strictly below the bounding
+number, hence below the continuum. The splitting tower construction then bounds it below by ℵω.
+Equality is impossible, since a countable product of sequentially compact Cantor cubes is
+sequentially compact, so a countable sum of cardinals below 𝔰 is still below 𝔰.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+public section
+
+open Cardinal
+open scoped Ordinal
+
+namespace TopologyByExample.UniverseRules
+
+open CardinalCharacteristics UniverseProperty
+
+private theorem not_A_of_subOstaszewski (h : ExistsCountablyCompactSubOstaszewskiSpace) : ¬A := by
+  obtain ⟨Y, _, hc, h₂, _, hn⟩ := h.exists_compact_not_sequential
+  exact fun ha ↦ hn (ha Y hc h₂ CompactHausdorff.hereditarilySeparable_countablyTight)
+
+/-- Missed Borel guesses and a Souslin tree refute the Moore–Mrówka assertion. -/
+theorem WB_and_not_O_imp_not_A (h : BorelGuessesMissed) (ho : ¬O) : ¬A :=
+  not_A_of_subOstaszewski (existsCountablyCompactSubOstaszewskiSpace_of_borelGuessesMissed
+    (not_not.mp (mt O_iff.mpr ho)) h)
+
+/-- An escaping guess refutes the Moore–Mrówka assertion. -/
+theorem EG_imp_not_A (h : EscapingGuess) : ¬A :=
+  not_A_of_subOstaszewski (existsCountablyCompactSubOstaszewskiSpace_of_escapingGuess h)
+
+/-- With the strict power-set inequality, Moore–Mrówka implies the Souslin hypothesis. -/
+theorem A_and_X_imp_O (ha : A) (hx : X) : O := by
+  by_contra ho
+  exact WB_and_not_O_imp_not_A (X_imp_borelGuessesMissed hx) ho ha
+
+/-- The extent consequence of `F` suffices for `J`. -/
+theorem F_imp_J (hf : F) : J := E_imp_J (F_imp_E hf)
+
+/-- Together with Moore–Mrówka, `F` gives sequential compactness for T₅ compacta. -/
+theorem A_and_F_imp_B (ha : A) (hf : F) : B := A_and_J_imp_B ha (F_imp_J hf)
+
+/-- Under the trilemma, `BN`, `D`, `Pa`, `¬Me` and `¬M` are equivalent. -/
+theorem I_dichotomy (hi : I) : (BN ∧ D ∧ Pa ∧ ¬Me ∧ ¬M) ∨ (¬BN ∧ ¬D ∧ ¬Pa ∧ Me ∧ M) := by
+  by_cases h : BN
+  · exact Or.inl ⟨h, BN_imp_D h, BN_imp_Pa h, BN_imp_not_Me h, BN_imp_not_M h⟩
+  have hd : ¬D := fun hd ↦ D_and_not_BN_imp_not_I hd h hi
+  have hm := not_D_imp_Me hd
+  exact Or.inr ⟨h, hd, fun hp ↦ Pa_imp_not_Me hp hm, hm, not_D_imp_M hd⟩
+
+/-- No countable sequence of smaller cardinals is cofinal in the splitting number. -/
+theorem iSup_lt_splittingNumber {f : ℕ → Cardinal.{0}} (hf : ∀ n, f n < splittingNumber) :
+    (⨆ n, f n) < splittingNumber := by
+  let Y (n : ℕ) := (f n).out
+  have : ∀ n, SeqCompactSpace (Y n → Bool) := fun n ↦
+    (seqCompactSpace_cantorCube_iff _).mpr ((mk_out (f n)).trans_lt (hf n))
+  have h : SeqCompactSpace ((Σ n, Y n) → Bool) := by
+    refine ⟨fun x _ ↦ ?_⟩
+    let z (k : ℕ) (n : ℕ) (a : Y n) := x k ⟨n, a⟩
+    obtain ⟨w, -, φ, hφ, hw⟩ := isSeqCompact_univ (x := z) fun _ ↦ Set.mem_univ _
+    exact ⟨fun a ↦ w a.1 a.2, Set.mem_univ _, φ, hφ, tendsto_pi_nhds.mpr fun a ↦
+      tendsto_pi_nhds.mp (tendsto_pi_nhds.mp hw a.1) a.2⟩
+  refine lt_of_le_of_lt (ciSup_le' fun n ↦ ?_) ((seqCompactSpace_cantorCube_iff _).mp h)
+  refine (mk_out (f n)).symm.trans_le (mk_le_of_injective (f := Sigma.mk (β := Y) n) ?_)
+  exact fun _ _ h ↦ eq_of_heq (Sigma.mk.inj h).2
+
+private theorem splittingNumber_ne_aleph_omega : splittingNumber ≠ ℵ_ ω := by
+  intro he
+  have h := iSup_lt_splittingNumber (f := fun n ↦ ℵ_ n) fun n ↦
+    (aleph_lt_aleph.mpr (Ordinal.natCast_lt_omega0 n)).trans_eq he.symm
+  refine h.not_ge ?_
+  rw [he, aleph_limit Ordinal.isSuccLimit_omega0]
+  refine ciSup_le' fun i ↦ ?_
+  obtain ⟨n, hn⟩ := Ordinal.lt_omega0.mp i.property
+  rw [hn]
+  exact le_ciSup bddAbove_of_small n
+
+/-- A simultaneous instance of `I` and `Al` requires ℵω < 𝔰 < 𝔟 = 𝔡 ≤ 𝔠. -/
+theorem I_and_Al_bounds (hi : I) (ha : Al) :
+    (ℵ_ ω : Cardinal.{0}) < splittingNumber ∧ splittingNumber < boundingNumber ∧
+      boundingNumber = dominatingNumber ∧ dominatingNumber ≤ 𝔠 := by
+  have hsb : splittingNumber < boundingNumber := by
+    by_contra! h
+    obtain ⟨Y, _, -, h₂, h₁⟩ := Alpha.exists_two_not_one_of_boundingNumber_le_splittingNumber h
+    exact h₁ (ha Y h₂)
+  have hbd := boundingNumber_le_dominatingNumber.eq_or_lt.resolve_right fun h ↦ by
+    obtain ⟨Y, _, -, h₂, h₁⟩ := Alpha.exists_two_not_one_of_boundingNumber_lt h
+    exact h₁ (ha Y h₂)
+  have hω := (EfimovSplitting.splittingNumber_of_trilemma hi).resolve_left
+    (hsb.trans_le boundingNumber_le_continuum).ne
+  exact ⟨hω.lt_of_ne' splittingNumber_ne_aleph_omega, hsb, hbd, dominatingNumber_le_continuum⟩
+
+/-- A cofinal family of at most 𝔰 countable subsets of 𝔰 rules out `I` together with `Al`. -/
+theorem I_imp_not_Al_of_cofinalCountable (hc : EfimovSplitting.CofinalCountable splittingNumber)
+    (hi : I) : ¬Al := fun ha ↦
+  EfimovSplitting.not_trilemma le_rfl hc
+    ((I_and_Al_bounds hi ha).2.1.trans_le boundingNumber_le_continuum) hi
+
+end TopologyByExample.UniverseRules
