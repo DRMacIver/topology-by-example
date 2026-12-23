@@ -2168,7 +2168,12 @@ preorder with the positive part of its Boolean completion. `RegularOpen`, `Value
 The [Forcing by Example notes](../notes/forcing/boolean/README.md) distinguish these
 library modules from the experimental clients under `Wip/`.
 
-## Capture at a limit of forcing extensions
+## Choosing witnesses and locating them in an iteration
+
+[`Iteration/Maximum`](TopologyByExample/Forcing/Iteration/Maximum.lean) proves the
+maximum principle for first-order properties in the library's language. If each
+generic extension through a condition has a witness, one name supplies all of them.
+This is used to bound the density of two-step iterations in the Boolean prototype.
 
 Following Vinicius de Oliveira Rodrigues, *Teoria dos Conjuntos*, Theorem 16.4.10,
 [`Iteration/Capture`](TopologyByExample/Forcing/Iteration/Capture.lean) reads a subset

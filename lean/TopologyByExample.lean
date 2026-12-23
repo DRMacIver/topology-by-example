@@ -462,6 +462,7 @@ public import TopologyByExample.Forcing.Iteration.CaptureFamilies
 public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
+public import TopologyByExample.Forcing.Iteration.Maximum
 public import TopologyByExample.Forcing.Iteration.Mix
 public import TopologyByExample.Forcing.Iteration.MixCondition
 public import TopologyByExample.Forcing.Iteration.MixFunction
