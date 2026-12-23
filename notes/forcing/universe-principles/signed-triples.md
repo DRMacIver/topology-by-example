@@ -176,22 +176,20 @@ as before. We make no use of a second surviving tree in this case.
 
 ## 4. Failing both sequential compactness assertions with large splitting number
 
-Over GCH first force $\mathrm{MA}(\aleph_2)$ and $\mathfrak c=\aleph_3$
-by the usual finite-support ccc iteration of length $\omega_3$, including
-cofinal Cohen stages. For clarity, at each stage of this first iteration
-use orders of size at most $\aleph_2$. There are at most $\aleph_3$ names
-for orders and families of dense sets to treat, by GCH and ccc. Treat
-each cofinally often, using a trivial order when the name is not ccc.
-An order still ccc at the end was ccc when treated, as an uncountable
-antichain would persist. The size restriction suffices by closing a set of
-conditions under witnesses for density and compatibility. Thus in the
-intermediate ground $\mathfrak t=\mathfrak c=2^{\aleph_2}=\aleph_3$.
+Over GCH first use the [iteration of orders of size at most $\aleph_2$](../../../lean/TopologyByExample/Forcing/Tall/Model.lean).
+The filter principle for these orders applied to Cohen and Mathias–Prikry
+forcing gives $\mathfrak t=\mathfrak c=2^{\aleph_2}=\aleph_3$.
 
-Now use the full iteration of size-$\aleph_1$ orders of Joint values 1,
-§3, over this **larger** ground. The bookkeeping still works since
-$\aleph_3^{\aleph_2}=\aleph_3$ there. The closed-support argument of §2
-still gives $\mathfrak s=\aleph_2$, and counting names gives
-$2^{\aleph_2}=\mathfrak c=\aleph_3$. Thus $Co,\neg T,\neg I,\neg Mp$ hold.
+The [second iteration](../../../lean/TopologyByExample/Forcing/PaddedMartin/Mixed.lean)
+has finite supports and $\omega_2$ blocks of $\omega_3$ stages each.
+Each block handles the names for orders on $\omega_1$, using Hechler
+forcing as a fallback. In particular each block has a Hechler stage.
+Any $\aleph_1$ supports are bounded below some block, so the bookkeeping
+gives $\mathrm{MA}(\aleph_1)$. The Hechler reals from a cofinal selection
+of $\aleph_2$ stages dominate every function, since every function appears
+before one of those stages. Thus $\aleph_1<\mathfrak s\le\mathfrak d\le
+\aleph_2$ and counting names gives $2^{\aleph_2}=\mathfrak c=\aleph_3$.
+This yields $Co,\neg T,\neg I,\neg Mp$.
 
 The proof of $V$ from §2 no longer applies. In fact $V$ fails. In the
 intermediate ground make the binary tree of infinite sets of naturals of

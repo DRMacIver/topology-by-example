@@ -246,7 +246,7 @@ def test_signed_universe_table():
     assert model10["T"] is False
     table = audit.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15173, "ordinary": 12, "checked": 1719, "paper": 197,
+        "lean": 15190, "ordinary": 12, "checked": 1709, "paper": 190,
         "excluded": 3629, "undetermined": 2670,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
@@ -270,5 +270,8 @@ def test_signed_universe_table():
         assert all(m[p] is False for p in ("L", "Hp", "E"))
     for pattern in ("J, V, ~F", "C, ~O, ~T", "O, V, ~Hp", "O, ~Hp, Tr", "~T, ~V, ~Tr"):
         assert by_pattern[pattern].witness.level == "lean"
-    for pattern in ("~D, ~C, V", "~D, ~T, ~V", "C, V, ~Mp", "L, V, F"):
+    mixed = by_pattern["~D, ~T, ~V"].witness
+    assert mixed.level == "lean"
+    assert "exists_ctm_martin_towerFamily_dominating" in mixed.evidence
+    for pattern in ("~D, ~C, V", "C, V, ~Mp", "L, V, F"):
         assert by_pattern[pattern].witness.level == "paper"
