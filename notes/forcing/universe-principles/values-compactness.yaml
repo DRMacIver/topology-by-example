@@ -31,7 +31,7 @@ rules:
 - {rule: 'Co, NT => NM', kind: ordinary, source: 'Co, NT => NS and the previous rule'}
 - {rule: 'DP => D', kind: ordinary, source: 'a diamond sequence evaluates the invariant by aleph1'}
 - {rule: 'C2, ~X, T => SU', kind: paper, source: 'compact-convergence-2.md 3.1 (Balcar-Pelant-Simon 3.7 with compact-convergence.md 2.2)'}
-- {rule: 'SU => ~NB', kind: paper, source: 'compact-convergence-2.md 3.1'}
+- {rule: 'C2, SU => ~NB', kind: paper, source: 'compact-convergence-2.md 3.1, corrected in compact-convergence-check-4.md E1'}
 - {rule: '~NT => J', kind: paper, source: 'compact-convergence-2.md 2.1 (a completely normal gamma(A) makes every P(A,C) ccc)'}
 - {rule: 'MA, NT => ~J', kind: ordinary, source: 'completelyNormalSpace_gammaN_of_maAlephOne_ccc with compact-convergence.md 5.1'}
 - {rule: 'TT => ~V', kind: paper, source: 'compact-convergence-2.md 1.1'}

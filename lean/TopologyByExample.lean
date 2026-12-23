@@ -857,6 +857,7 @@ public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Miller.Uniform
 public import TopologyByExample.Forcing.Miller.Uniformity
 public import TopologyByExample.Forcing.Miller.Width
+public import TopologyByExample.Forcing.MillerModels.ApproximationModels
 public import TopologyByExample.Forcing.MillerModels.BigFamilyGrouping
 public import TopologyByExample.Forcing.MillerModels.Collapse
 public import TopologyByExample.Forcing.MillerModels.CollapseModels
@@ -867,12 +868,15 @@ public import TopologyByExample.Forcing.MillerModels.GoodFamilyGrouping
 public import TopologyByExample.Forcing.MillerModels.Grouping
 public import TopologyByExample.Forcing.MillerModels.GroupingIterands
 public import TopologyByExample.Forcing.MillerModels.GroupingModels
+public import TopologyByExample.Forcing.MillerModels.IterationApproximation
 public import TopologyByExample.Forcing.MillerModels.IterationGrouping
 public import TopologyByExample.Forcing.MillerModels.Models
 public import TopologyByExample.Forcing.MillerModels.NullHitting
 public import TopologyByExample.Forcing.MillerModels.QSetGrouping
 public import TopologyByExample.Forcing.MillerModels.RandomDifferent
 public import TopologyByExample.Forcing.MillerModels.RandomModels
+public import TopologyByExample.Forcing.MillerModels.SlalomApproximation
+public import TopologyByExample.Forcing.MillerModels.SlalomFusion
 public import TopologyByExample.Forcing.MillerModels.Souslin
 public import TopologyByExample.Forcing.MillerModels.SouslinHitting
 public import TopologyByExample.Forcing.MillerModels.SparseHitting
