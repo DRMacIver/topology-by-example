@@ -26,7 +26,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers
+namespace TopologyByExample.Forcing.PaddedMartin
 
 open TransitiveModel
 
@@ -111,4 +111,4 @@ theorem dominating (hlim : IsLimitOrdinal I.L)
       exact ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, I.conds_mono (trans I.L_mem hβ)
         (trans I.L_mem hα) hs' h.2⟩, h.2⟩⟩) hfβ
 
-end TopologyByExample.Forcing.TripleTowers
+end TopologyByExample.Forcing.PaddedMartin

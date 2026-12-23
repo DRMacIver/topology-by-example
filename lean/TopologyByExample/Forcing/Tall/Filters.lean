@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleGround.Book
+public import TopologyByExample.Forcing.Tall.Book
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Layer029

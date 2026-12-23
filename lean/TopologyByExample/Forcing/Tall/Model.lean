@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleGround.Transfer
+public import TopologyByExample.Forcing.Tall.Transfer
 public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Examples.CountablyClosedPart1
 import TopologyByExample.Forcing.Layer025

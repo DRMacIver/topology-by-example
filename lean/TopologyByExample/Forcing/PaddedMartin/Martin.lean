@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PaddedMartin.Book
-import TopologyByExample.Wip.TripleGround.Transfer
+public import TopologyByExample.Forcing.PaddedMartin.Book
+import TopologyByExample.Forcing.Tall.Transfer
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!

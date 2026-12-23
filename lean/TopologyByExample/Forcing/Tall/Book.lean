@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleGround.Cardinals
+public import TopologyByExample.Forcing.Tall.Cardinals
 public import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.LongMixedTower.WideParam

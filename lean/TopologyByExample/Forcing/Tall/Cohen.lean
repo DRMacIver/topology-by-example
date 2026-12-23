@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleGround.Transfer
+public import TopologyByExample.Forcing.Tall.Transfer
 import TopologyByExample.Forcing.CoherentTree.Twist
 import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import all TopologyByExample.Wip.TripleGround.Transfer
+import all TopologyByExample.Forcing.Tall.Transfer
 import all TopologyByExample.Forcing.Layer017
 import all TopologyByExample.Forcing.SplittingCompacta.Cohen
 

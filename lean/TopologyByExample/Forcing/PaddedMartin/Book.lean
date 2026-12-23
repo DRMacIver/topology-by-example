@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PaddedMartin.Order
-public import TopologyByExample.Wip.TripleTowers.Power
+public import TopologyByExample.Forcing.PaddedMartin.Order
+public import TopologyByExample.Forcing.PaddedMartin.Power
 import TopologyByExample.Forcing.LongMixedTower.WideParam
 import TopologyByExample.Forcing.Layer024
 import TopologyByExample.Forcing.CoherentTree.ProductChain
@@ -89,7 +89,7 @@ theorem exists_book (hw : I.W = aleph3In M.carrier)
   · exact ⟨_, pad_mem (hs aleph1In_mem) hS (hs I.W_mem), ZFSet.sep_subset,
       (he _ _ _ _ _).mpr (.inl ⟨h, rfl⟩)⟩
   have hw' : HasInjectionIn M.carrier I.W (aleph3In M.carrier) := hw ▸ hasInjectionIn_refl I.W_mem
-  have hr := TripleTowers.stage_power (I := I) (hb := hb) (hbf := hbf) hw' hi hp
+  have hr := PaddedMartin.stage_power (I := I) (hb := hb) (hbf := hbf) hw' hi hp
     (ZFSet.mem_insert_of_mem _ hα) hc hK
   rw [← hw] at hr
   have hω : ZFSet.omega ⊆ I.W := omega_subset_aleph1In.trans (sub_width hw)

@@ -23,7 +23,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers
+namespace TopologyByExample.Forcing.PaddedMartin
 
 open TransitiveModel
 
@@ -95,4 +95,4 @@ theorem stage_power {M : CTM.{u}} {I : Frame M.carrier}
       (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 2)))
     (power_le hp hc (conds_le hw hi hα) hG)
 
-end TopologyByExample.Forcing.TripleTowers
+end TopologyByExample.Forcing.PaddedMartin

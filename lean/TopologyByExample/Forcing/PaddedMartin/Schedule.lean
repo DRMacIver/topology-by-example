@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleTowers.Blocks
+public import TopologyByExample.Forcing.PaddedMartin.Blocks
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Layer029
@@ -23,7 +23,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers.Blocks
+namespace TopologyByExample.Forcing.PaddedMartin.Blocks
 
 open TransitiveModel
 
@@ -121,4 +121,4 @@ theorem listing {X F₀ : ZFSet.{u}} (hX : X ∈ N) (h0 : F₀ ∈ X)
     obtain ⟨hi, ha⟩ := ZFSet.pair_mem_prod.mp (hgf.1 h)
     exact eq α ha i j F₀ ((apply_eq_of_mem (isFunction_of_isFunc hgf) h) ▸ hgs i hi) hy
 
-end TopologyByExample.Forcing.TripleTowers.Blocks
+end TopologyByExample.Forcing.PaddedMartin.Blocks

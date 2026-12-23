@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleTowers.Power
+public import TopologyByExample.Forcing.PaddedMartin.Power
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Layer029
@@ -25,7 +25,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers
+namespace TopologyByExample.Forcing.PaddedMartin
 
 open TransitiveModel
 
@@ -180,4 +180,4 @@ theorem propose (h : aleph1In M.carrier ⊆ J.W)
   rw [(hRs z hzW).2 hz1] at hp
   exact (ZFSet.notMem_empty _ hp).elim
 
-end TopologyByExample.Forcing.TripleTowers
+end TopologyByExample.Forcing.PaddedMartin

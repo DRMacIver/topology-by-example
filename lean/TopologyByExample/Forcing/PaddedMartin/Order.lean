@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleGround.Book
+public import TopologyByExample.Forcing.Tall.Book
 public import TopologyByExample.Forcing.LongMixedTower.WideMixed
 import TopologyByExample.Forcing.CoherentTree.ProductChain
 import TopologyByExample.Forcing.Layer024

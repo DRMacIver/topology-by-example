@@ -5,13 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleGround.Cohen
+public import TopologyByExample.Forcing.Tall.Cohen
 public import TopologyByExample.Forcing.SmallSplitting.Power
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences
 import TopologyByExample.Forcing.Examples.ModelProfiles
 import TopologyByExample.Forcing.Layer029
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Wip.TripleTowers.Power
+import TopologyByExample.Forcing.PaddedMartin.Power
 
 /-!
 # Orders of size ℵ₁ in an iteration of length ω₃
@@ -73,7 +73,7 @@ theorem narrow_long : Long (narrow M.carrier) :=
 
 theorem narrow_conds :
     HasInjectionIn N ((narrow N).conds (narrow N).L) (aleph3In N) :=
-  TripleTowers.conds_le (I := narrow N) (hasInjectionIn_of_subset aleph1In_mem
+  PaddedMartin.conds_le (I := narrow N) (hasInjectionIn_of_subset aleph1In_mem
     (isOrdinal_aleph3In.isTransitive _ (alephNatIn_mem_of_lt (m := 1) (n := 3) (by decide))))
     (hasInjectionIn_refl aleph3In_mem) (ZFSet.mem_insert _ _)
 
@@ -90,7 +90,7 @@ theorem narrow_names (hp : HasInjectionIn N (powersetIn N (aleph2In N)) (aleph3I
   have h₁₂ := hasInjectionIn_of_subset h₁ (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In)
   have hsmall : HasInjectionIn N (smallSubsetsIn N (I.conds I.L)) (aleph3In N) :=
     hasInjectionIn_smallSubsetsIn h₃ isCardinalIn_aleph3In (omega_subset_alephNatIn 3)
-      (TripleTowers.sequences hp h₁ h₁₂) hD narrow_conds
+      (PaddedMartin.sequences hp h₁ h₁₂) hD narrow_conds
   have hi : HasInjectionIn N (cntSubsetsIn N (I.conds I.L)) (aleph3In N) := by
     refine hasInjectionIn_trans hc (smallSubsetsIn_mem hD) h₃
       (hasInjectionIn_of_subset hc ?_) hsmall
@@ -100,7 +100,7 @@ theorem narrow_names (hp : HasInjectionIn N (powersetIn N (aleph2In N)) (aleph3I
       (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)⟩
   exact hasInjectionIn_trans I.names_mem (funsIn_mem h₁₁ h₃) h₃
     (hasInjectionIn_funsIn_of_codomain h₁₁ hc h₃ hi)
-    (TripleTowers.sequences hp h₁₁ (hasInjectionIn_trans h₁₁ h₁ h₂
+    (PaddedMartin.sequences hp h₁₁ (hasInjectionIn_trans h₁₁ h₁ h₂
       (hasInjectionIn_card_prod_self h₁ isCardinalIn_aleph1In omega_subset_aleph1In) h₁₂))
 
 variable {I : Frame M.carrier} {book raw : ZFSet.{u}}
@@ -185,7 +185,7 @@ theorem narrow_values
     change HasInjectionIn _ _ (cardSuccIn _ (aleph2In _))
     rw [ccc_aleph2In_eq M _ h.ccc hG, ccc_cardSuccIn_eq M _ h.ccc hG
       aleph2In_mem isCardinalIn_aleph2In]
-    have hi := TripleTowers.power_le hp h.ccc narrow_conds hG
+    have hi := PaddedMartin.power_le hp h.ccc narrow_conds hG
     rw [ccc_aleph2In_eq M _ h.ccc hG] at hi
     exact hi
   have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem hw) h₂ hsplit.large

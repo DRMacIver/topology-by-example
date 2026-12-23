@@ -24,7 +24,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers
+namespace TopologyByExample.Forcing.PaddedMartin
 
 open TransitiveModel
 
@@ -131,4 +131,4 @@ theorem exists_blocks : Nonempty (Blocks N) := by
     · exact ((aux hα).1 γ h (pair_mem_restrict.mpr ⟨(apply_eq_of_mem hfn hx).symm ▸
         (pair_mem_restrict.mp hγx).1, h⟩)).elim
 
-end TopologyByExample.Forcing.TripleTowers
+end TopologyByExample.Forcing.PaddedMartin

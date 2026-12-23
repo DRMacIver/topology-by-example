@@ -6,12 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SmallSplitting.Power
-public import TopologyByExample.Wip.TripleTowers.Preserve
-import TopologyByExample.Wip.TripleGround.Model
-import TopologyByExample.Wip.TripleTowers.Names
-import TopologyByExample.Wip.TripleTowers.Schedule
-import TopologyByExample.Wip.TripleTowers.Dominating
-import TopologyByExample.Wip.PaddedMartin.Martin
+public import TopologyByExample.Forcing.PaddedMartin.Preserve
+import TopologyByExample.Forcing.Tall.Model
+import TopologyByExample.Forcing.PaddedMartin.Names
+import TopologyByExample.Forcing.PaddedMartin.Schedule
+import TopologyByExample.Forcing.PaddedMartin.Dominating
+import TopologyByExample.Forcing.PaddedMartin.Martin
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -30,7 +30,7 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.TripleTowers
+namespace TopologyByExample.Forcing.PaddedMartin
 
 open TransitiveModel TowerFamily
 
@@ -94,4 +94,4 @@ theorem exists_ctm_martin_towerFamily_dominating :
 
 assert_standard_axioms exists_ctm_martin_towerFamily_dominating
 
-end TopologyByExample.Forcing.TripleTowers
+end TopologyByExample.Forcing.PaddedMartin
