@@ -556,6 +556,9 @@ def test_repository_scoring_data_integrity(real_content):
     errs = validate_bounties(bounties, c)
     assert errs == [], f"Bounty validation errors: {errs}"
 
+    # Recomputing the history left every award to the measurements as first recorded.
+    original = load_bounds_history(scoring.ORIGINAL_SNAPSHOTS_REL)
+    assert [s.id for s in original] == [s.id for s in snaps[:len(original)]]
     row_awards = load_row_awards(DEFAULT_ROW_AWARDS_REL)
     for ra in row_awards:
         if ra.base_snapshot:
@@ -563,7 +566,8 @@ def test_repository_scoring_data_integrity(real_content):
         if ra.head_snapshot:
             assert ra.head_snapshot in snap_ids
         if not ra.waived:
-            rep = score_award_interval(snaps, ra.base_snapshot, ra.head_snapshot)
+            judged = scoring.award_history(snaps, original, ra.head_snapshot)
+            rep = score_award_interval(judged, ra.base_snapshot, ra.head_snapshot)
             assert rep.points == ra.points
             assert rep.effective_delta_bits == pytest.approx(ra.delta_bits_mature, abs=1e-6)
     scoring.scoring_properties(c, snaps)
@@ -684,3 +688,21 @@ def test_unclaimed_bounds_steps():
     missing = unclaimed_bounds_steps(history, awards)
     assert [(a, b, r.points) for a, b, r in missing] == [("d", "e", 3000), ("h", "i", 3000), ("i", "j", 3000)]
     assert not unclaimed_bounds_steps(history, awards + [award("d", "e"), award("h", "j")])
+
+
+def test_recomputed_history_leaves_earlier_awards_to_the_original():
+    original = [_hist_snap("a", 16), _hist_snap("b", 4)]
+    history = [_hist_snap("a", 4), _hist_snap("b", 4), _hist_snap("c", 2)]
+    earlier = RowAward(id="0", date="2026-12-18", contributor="Ada", scope="all", base_snapshot="a",
+                       head_snapshot="b", delta_bits_mature=2, delta_bits_cooldown=0, points=6000)
+    waived = replace(earlier, id="1", points=0, waived=True)
+    later = replace(earlier, id="2", base_snapshot="b", head_snapshot="c", points=3000)
+    assert [(a, b, r.points) for a, b, r in unclaimed_bounds_steps(history, [earlier], original)] == [("b", "c", 3000)]
+    assert not unclaimed_bounds_steps(history, [waived, later], original)
+    # A step that added properties only in the original record is still not payable.
+    expanded = [original[0], replace(original[1], legacy_change=True)]
+    first = replace(waived, id="3", base_snapshot="z", head_snapshot="a", points=1, waived=False)
+    before = _hist_snap("z", 32)
+    assert not unclaimed_bounds_steps([before, *history[:2]], [first], [before, *expanded])
+    assert scoring.award_history(history, original, "b") is original
+    assert scoring.award_history(history, original, "c") is history

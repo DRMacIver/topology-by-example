@@ -2,6 +2,7 @@
 name: Cardinality at most $\mathfrak{c}$
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000163
 lean: Cardinal.mk X ≤ Cardinal.continuum

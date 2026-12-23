@@ -2,6 +2,7 @@
 name: Countably many continuous self-maps
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000138
 lean: TopologyByExample.CountableEndomorphisms X

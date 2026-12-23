@@ -2,6 +2,7 @@
 name: Has a closed point
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000107
 lean: TopologyByExample.HasClosedPoint X
