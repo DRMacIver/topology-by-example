@@ -46,3 +46,7 @@ Equivalently, every point has a neighbourhood base of open path connected sets.
   $y$ with $M \subseteq W$, and concatenating a path in $W$ from $x$ to $y$ with
   a path in $M$ from $y$ to any $z \in M$ shows that $M \subseteq P$. Thus $P$
   is a neighbourhood of each of its points, hence open.
+
+## Motivation
+
+In a locally path connected space every point has arbitrarily small path connected neighbourhoods, so [path components are open](../theorems/locally-path-connected-implies-open-path-components.md) and coincide with components. In particular every [connected locally path connected space is path connected](../theorems/connected-locally-path-connected-implies-path-connected.md). This is why the property is a standard hypothesis for covering spaces. It implies [local connectedness](../theorems/locally-path-connected-implies-locally-connected.md), but not conversely: the [cofinite topology on the natural numbers](../spaces/cofinite-naturals/index.md) is locally connected but not locally path connected.

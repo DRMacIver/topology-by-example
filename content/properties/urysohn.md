@@ -40,6 +40,10 @@ neighbourhoods of $x$ and $y$, then $\operatorname{int} F$ and
 $\operatorname{int} G$ are open neighbourhoods of $x$ and $y$ whose closures lie
 in $F$ and $G$, and are therefore disjoint.
 
+## Motivation
+
+The Urysohn axiom separates distinct points by closed neighbourhoods, while the [Hausdorff](../theorems/urysohn-implies-t2.md) axiom separates them only by open ones. It is implied by [regularity](../theorems/t0-regular-implies-urysohn.md) together with T₀, and by being [functionally Hausdorff](../theorems/functionally-hausdorff-implies-urysohn.md). The [Arens square](../spaces/arens-square/index.md) is Hausdorff but not Urysohn, and the [half-disc topology](../spaces/half-disc/index.md) is Urysohn but not regular.
+
 ## Conventions
 
 - Some authors call this property *completely Hausdorff* and use "Urysohn" for

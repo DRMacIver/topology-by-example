@@ -20,3 +20,7 @@ A space $X$ is **discrete** if every subset of $X$ is open.
 
 Equivalently, every singleton $\{x\}$ is open, since every set is the union of
 its singletons.
+
+## Motivation
+
+The discrete topology is the finest topology on a set, and every function from a discrete space is continuous. Every discrete space is [completely metrizable](../theorems/discrete-implies-completely-metrizable.md) and [ultraparacompact](../theorems/discrete-implies-ultraparacompact.md), so its separation and covering behaviour is as good as possible. What remains to be determined is governed by its cardinality: a [compact discrete space is finite](../theorems/discrete-compact-implies-finite.md), and a [Lindelöf discrete space is countable](../theorems/discrete-countable-extent-implies-countable.md).

@@ -42,6 +42,10 @@ and $t \ge 1/2$ to $\delta(2t - 1)$ is continuous, since its two pieces are
 continuous on the closed sets $[0, 1/2]$ and $[1/2, 1]$ and agree at $1/2$, where
 both take the value $x_0$; it is a path from $x$ to $y$.
 
+## Motivation
+
+In a path connected space any two points are joined by a path, and as a consequence the fundamental groups at different points are isomorphic. Every path connected space is [connected](../theorems/path-connected-implies-connected.md). The converse fails for the [topologist's sine curve](../spaces/topologists-sine-curve/index.md), but holds for spaces with [open path components](../theorems/open-path-components-connected-implies-path-connected.md), and in particular for [locally path connected](../theorems/connected-locally-path-connected-implies-path-connected.md) spaces.
+
 ## Conventions
 
 - A space is [injectively path connected](injectively-path-connected.md) when any two distinct points are

@@ -56,6 +56,10 @@ intersections has a cluster point.
   $X \setminus U$, so $x \notin \overline{X \setminus U}$; thus the filter has
   no cluster point.
 
+## Motivation
+
+The Lindelöf property is the countable analogue of [compactness](compact.md): every open cover has a countable subcover. Every [σ-compact](../theorems/sigma-compact-implies-lindelof.md) space and every [second countable](../theorems/second-countable-implies-lindelof.md) space is Lindelöf. With regularity it gives strong separation, since every [regular Lindelöf space is normal](../theorems/regular-lindelof-implies-normal.md) and even [paracompact](../theorems/regular-lindelof-implies-paracompact.md). It is not preserved by products: the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is Lindelöf, while its square, the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md), is not.
+
 ## Conventions
 
 - Some authors include [regularity](regular.md) in the definition of a Lindelöf

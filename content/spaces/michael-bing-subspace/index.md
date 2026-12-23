@@ -11,6 +11,8 @@ conditions:
 lean:
   type: "TopologyByExample.BingExampleG.Michael"
   module: TopologyByExample.Spaces.BingPart02
+forms:
+  subject: "Michael's subspace of Bing's Example G"
 references:
   - {source: steen-seebach-2e, locator: "Examples 142–143, pp. 157–158"}
 ---

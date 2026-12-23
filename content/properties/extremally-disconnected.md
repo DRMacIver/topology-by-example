@@ -38,6 +38,10 @@ $V \subseteq \overline{V} \subseteq X \setminus \overline{U} = V$. Hence
 $V = \overline{V}$ is closed and $\overline{U} = X \setminus V$ is open.
 $\blacksquare$
 
+## Motivation
+
+In an extremally disconnected space the closure of every open set is open. For Hausdorff spaces this is a strong form of disconnectedness, since such a space is [totally separated](../theorems/extremally-disconnected-t2-implies-totally-separated.md), and it prevents convergence: it is also [sequentially discrete](../theorems/extremally-disconnected-t2-implies-sequentially-discrete.md). The [Stone–Čech compactification of the natural numbers](../spaces/stone-cech-naturals/index.md) is a compact example that is not discrete. Without separation axioms the meaning is different, because every [hyperconnected](../theorems/hyperconnected-implies-extremally-disconnected.md) space is extremally disconnected.
+
 ## Conventions
 
 - Some authors also require extremally disconnected spaces to be Hausdorff,

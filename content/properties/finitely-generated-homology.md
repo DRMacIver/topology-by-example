@@ -19,3 +19,7 @@ $H_n(X; \mathbb{Z})$ is finitely generated as an abelian group for every
 $n \ge 0$.
 
 Every [acyclic](acyclic.md) space has finitely generated total homology.
+
+## Motivation
+
+This condition limits all the homology of a space at once: there are finitely many path components, each homology group is finitely generated, and all but finitely many of them vanish. It holds in every [compact CW-complex](../theorems/cw-compact-implies-finitely-generated-homology.md), and in every [acyclic](../theorems/acyclic-implies-finitely-generated-homology.md) space. It guarantees that the Euler characteristic is defined, so that one can ask whether it [vanishes](euler-characteristic-zero.md).

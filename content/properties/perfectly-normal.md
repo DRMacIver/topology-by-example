@@ -45,6 +45,10 @@ $f^{-1}(0)$ of a continuous function $f : X \to [0, 1]$.
   and disjoint. A point $a \in A$ has $f(a) = 0 < g(a)$, since $a \notin B$, so
   $A \subseteq U$; likewise $B \subseteq V$. So $X$ is normal.
 
+## Motivation
+
+In a perfectly normal space every closed set is the zero set of a continuous real-valued function. This strengthens [normality](normal.md), and is equivalent to being normal with [every closed set a $G_\delta$ set](../theorems/normal-gdelta-space-implies-perfectly-normal.md). It holds in every [metrizable](../theorems/metrizable-implies-perfectly-normal.md) space and is [inherited by subspaces](../theorems/subspace-perfectly-normal.md), so it implies [complete normality](../theorems/perfectly-normal-implies-completely-normal.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is completely normal but not perfectly normal.
+
 ## Conventions
 
 - Some authors call this property perfectly T₄ and use "perfectly normal" for

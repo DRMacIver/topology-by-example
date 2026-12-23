@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BaloghLayers
+public import TopologyByExample.Theorems.BaloghSymmetricDiagonal
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
 public import TopologyByExample.Theorems.KnasterDowkerBouquet
@@ -13,7 +14,8 @@ public import TopologyByExample.Theorems.KnasterDowkerBouquet
 /-!
 # Balogh's Dowker space and three connected spaces over it
 
-The diagonal transformation is chosen from its existence theorem. Its layered space
+The diagonal transformation is chosen from its existence theorem, so that countable sets of the
+layered space are closed. The layered space
 and its complete arc, complete Bernstein and Knaster–Kuratowski constructions all contain
 a closed copy of the same space failing countable metacompactness.
 
@@ -25,8 +27,9 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.Balogh
 
-/-- Balogh's continuum-sized layered Dowker space. -/
-abbrev Space := Layers exists_diagonal.choose
+/-- Balogh's continuum-sized layered Dowker space, over a transformation that avoids countable sets
+and is symmetric. -/
+abbrev Space := Layers exists_symmetric_diagonal.choose
 
 /-- The complete arc space with Balogh's space as its vertex set. -/
 abbrev Arcs := CompleteArcSpace Space
@@ -39,7 +42,7 @@ abbrev Bouquet := KnasterDowkerBouquet Space
 
 /-- Some countable open cover of Balogh's space has no point-finite open refinement. -/
 theorem not_countablyMetacompactSpace : ¬CountablyMetacompactSpace Space :=
-  not_countablyMetacompactSpace_of_diagonal _ exists_diagonal.choose_spec
+  not_countablyMetacompactSpace_of_diagonal _ exists_symmetric_diagonal.choose_spec.1
 
 /-- The closed vertex space obstructs countable metacompactness of the arc space. -/
 theorem not_countablyMetacompactArcs : ¬CountablyMetacompactSpace Arcs :=

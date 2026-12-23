@@ -29,3 +29,7 @@ distance. Conversely, replace each $B_n(x)$ by $\bigcap_{i\le n}B_i(x)$.
 For distinct $x,y$ set $d(x,y)=1/(k+1)$ where $k$ is the first index
 with $y\notin B_k(x)$, and put $d(x,x)=0$. Such a $k$ exists by $T_1$,
 and the balls of radius $1/(n+1)$ are the new $B_n(x)$.
+
+## Motivation
+
+A semimetric satisfies all the axioms of a [metric](metrizable.md) except the triangle inequality, and its balls are required to be neighbourhoods of their centres. Every [T₁ developable](../theorems/developable-t1-implies-semimetrizable.md) space is semimetrizable, and every semimetrizable space is [first countable](../theorems/semimetrizable-implies-first-countable.md) and [subparacompact](../theorems/semimetrizable-implies-subparacompact.md). Losing the triangle inequality loses normality: the [Niemytzki plane](../spaces/niemytzki-plane/index.md) is semimetrizable but not normal. The weaker [symmetrizable](../theorems/semimetrizable-implies-symmetrizable.md) property does not ask balls to be neighbourhoods.

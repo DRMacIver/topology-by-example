@@ -33,3 +33,7 @@ discrete.
 
 Hence the uncountable subsets without accumulation points are exactly the
 uncountable closed discrete subsets.
+
+## Motivation
+
+Countable extent says that a space has no uncountable closed discrete subset. It is a common weakening of the [Lindelöf](../theorems/lindelof-implies-countable-extent.md) property and of [limit point compactness](../theorems/limit-point-compact-implies-countable-extent.md), and hence of countable compactness. It is unrelated to separability: the [Niemytzki plane](../spaces/niemytzki-plane/index.md) is separable but does not have countable extent, while the [ordinal space $\omega_1$](../spaces/omega-one/index.md) has countable extent and is not separable. For [metrizable](metrizable.md) spaces countable extent is equivalent to being Lindelöf.

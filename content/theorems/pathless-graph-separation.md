@@ -19,7 +19,7 @@ Complete normality and perfect normality pass from the graph to $X$.
 
 ## Proof
 
-The vertices form a closed copy of $X$. A closed subset of one model
+The vertices form a closed copy of $X$, because the edges without their endpoints are open and the vertices carry the topology of $X$. A closed subset of one model
 edge missing both endpoints is closed in the graph. At a vertex, take a
 tube whose vertex set omits at least one endpoint, with both pieces
 missing the closed set. This gives closed singletons and arbitrarily

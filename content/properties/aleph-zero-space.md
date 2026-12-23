@@ -16,3 +16,7 @@ forms:
 ## Definition
 
 A space $X$ is **an $\aleph_0$-space** if it is [regular Hausdorff](regular-hausdorff.md) and has a [countable $k$-network](countable-k-network.md).
+
+## Motivation
+
+An $\aleph_0$-space is a [regular Hausdorff](regular-hausdorff.md) space with a [countable $k$-network](countable-k-network.md), a countable family that approximates compact sets inside open sets without having to consist of open sets. Every [second countable](second-countable.md) regular Hausdorff space is an $\aleph_0$-space, and every $\aleph_0$-space is both [cosmic](cosmic.md) and an [$\aleph$-space](aleph-space.md). The [Arens space](../spaces/arens-space/index.md) is an $\aleph_0$-space that is not even first countable.

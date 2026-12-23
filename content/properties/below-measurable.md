@@ -34,3 +34,7 @@ assign to each point outside the intersection an index of a member
 missing it. Extend the assignment arbitrarily over the intersection.
 Some index would be constant on a member disjoint from the set it
 indexes, a contradiction.
+
+## Motivation
+
+An uncountable cardinal $\kappa$ is measurable if there is a nonprincipal $\kappa$-complete ultrafilter on a set of size $\kappa$. It cannot be proved in ZFC that such a cardinal exists. The condition matters for [realcompactness](realcompact.md), which forbids certain countably complete ultrafilters: a [realcompact discrete space has cardinality below every measurable cardinal](../theorems/discrete-realcompact-implies-below-measurable.md), and so does every [realcompact metrizable space](../theorems/metrizable-realcompact-implies-below-measurable.md). Every space of [cardinality at most $2^{\mathfrak c}$](../theorems/cardinality-at-most-2-to-c-implies-below-measurable.md) satisfies it.

@@ -40,6 +40,10 @@ such a $V$, the regular open set $\operatorname{int} \overline{V}$ contains $V$,
 hence $x$, and lies in $W$. Conversely, a regular open $V$ with
 $x \in V \subseteq W$ satisfies $\operatorname{int} \overline{V} = V \subseteq W$.
 
+## Motivation
+
+A semiregular space has a base of regular open sets. This weakens [regularity](../theorems/regular-implies-semiregular.md), and differs from it even for Hausdorff spaces: the [Golomb space](../spaces/golomb-space/index.md) is Hausdorff and semiregular but not regular, and the [half-disc topology](../spaces/half-disc/index.md) is Hausdorff but not semiregular. With the [T₁](../theorems/t1-semiregular-implies-semi-hausdorff.md) axiom it gives the semi-Hausdorff axiom. A [semiregular hyperconnected space is indiscrete](../theorems/hyperconnected-semiregular-implies-indiscrete.md), since its only regular open sets are the empty set and the whole space.
+
 ## Conventions
 
 - Some authors also require semiregular spaces to be Hausdorff.

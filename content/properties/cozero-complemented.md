@@ -19,3 +19,7 @@ A *[cozero set](../glossary/zero-and-cozero-sets.md)* in $X$ is a set $\{x \in X
 continuous $f : X \to \mathbb{R}$. A space $X$ is **cozero complemented**
 if for every cozero set $U$ there is a cozero set $V$ disjoint from $U$
 such that $U \cup V$ is dense in $X$.
+
+## Motivation
+
+A cozero complemented space has many cozero sets: each one can be paired with a disjoint cozero set so that the two together are dense. Every [perfectly normal](../theorems/perfectly-normal-implies-cozero-complemented.md) space is cozero complemented, since there every open set is a cozero set, and so is every [basically disconnected](../theorems/basically-disconnected-implies-cozero-complemented.md) space. The property connects different disconnectedness conditions: an [F-space](f-space.md) that is cozero complemented is [basically disconnected](../theorems/f-space-cozero-complemented-implies-basically-disconnected.md).
