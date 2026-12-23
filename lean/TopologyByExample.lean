@@ -2213,6 +2213,9 @@ public import TopologyByExample.Theorems.CofiniteContractible
 public import TopologyByExample.Theorems.CofiniteRowCovers
 public import TopologyByExample.Operators.CofiniteLayerMaps
 public import TopologyByExample.Operators.CofiniteLayerTransfers
+public import TopologyByExample.Operators.LevelCone
+public import TopologyByExample.Operators.LevelLines
+public import TopologyByExample.Operators.PairedSpace
 public import TopologyByExample.Spaces.CofinitePointSwapChains
 public import TopologyByExample.Theorems.EulerCorrection
 public import TopologyByExample.Theorems.MarkedEuler
@@ -3365,6 +3368,7 @@ public import TopologyByExample.Spaces.LinedPoset.Star
 public import TopologyByExample.Spaces.LinedPoset.Wings
 public import TopologyByExample.Spaces.DeterminedClassWitnesses
 public import TopologyByExample.Spaces.EventuallyConstantGraph
+public import TopologyByExample.Spaces.LevelConeSpaces
 public import TopologyByExample.Spaces.OneDenseSet
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction
@@ -4141,6 +4145,9 @@ public import TopologyByExample.Theorems.OrbitIntervals
 public import TopologyByExample.Theorems.PeriodicComparison
 public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Spaces.PairedFanExtent
+public import TopologyByExample.Spaces.PairedBernstein
+public import TopologyByExample.Spaces.PairedPixleyRoy
+public import TopologyByExample.Spaces.PairedTree
 public import TopologyByExample.Spaces.PixleyRoyLine
 public import TopologyByExample.Spaces.PrueferHalfPlane
 public import TopologyByExample.Spaces.ReverseOrdinalComb
@@ -4888,6 +4895,8 @@ public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.DenseGraphNormal
 public import TopologyByExample.Theorems.IndiscreteFibreProperties
 public import TopologyByExample.Theorems.IndiscreteHomeomorphisms
+public import TopologyByExample.Theorems.LevelConeCountablyParacompact
+public import TopologyByExample.Theorems.LevelConeTransfers
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
 public import TopologyByExample.Theorems.ProductIsotopySLH
 public import TopologyByExample.Theorems.ProductZeroDimDimension
@@ -4898,3 +4907,4 @@ public import TopologyByExample.Theorems.QuotientImplicationsMore
 public import TopologyByExample.Theorems.QuotientLocalHomotopy
 public import TopologyByExample.Theorems.QuotientPointProperties
 public import TopologyByExample.Theorems.SameOpens
+public import TopologyByExample.Theorems.SigmaProductFanTightness
