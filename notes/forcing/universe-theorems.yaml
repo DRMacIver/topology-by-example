@@ -203,6 +203,11 @@ rules:
 - {rule: 'X, ~O => ~N', theorem: TopologyByExample.UniverseRules.X_not_O_imp_not_N}
 - {rule: 'PT => ~Tr', theorem: TopologyByExample.SetTheory.UltrafilterTower.not_tr}
 - {rule: 'SF => N', theorem: TopologyByExample.UniverseProperty.N_of_sequentialFamiliesFilled}
+- {rule: 'BN => BL', theorem: TopologyByExample.SetTheory.boundedLocalization_of_ch}
+- {rule: 'BN => LB', theorem: TopologyByExample.SetTheory.oneBoundLocalization_of_ch}
+- {rule: 'LB => ~R', theorem: TopologyByExample.SetTheory.OneBoundLocalization.meagreCoveringNumber_eq}
+- {rule: 'NE => ~Mp', theorem: TopologyByExample.UniverseProperty.NE_imp_not_Mp}
+- {rule: 'NE, NU => ~Al', theorem: TopologyByExample.UniverseProperty.NE_and_NU_imp_not_Al}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -614,6 +619,54 @@ joint:
 - {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_wide_unpredictable, profile: realised_partition_uniformity_noTree_power, also: 'C2, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_not_hitting, profile: realised_hechler, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_power_not_hitting, profile: realised_hechler_power, also: 'C2, ~HS'}
+- {theorem: TopologyByExample.Forcing.realised_noPartition_uniformity_tree_compactDenseSystem, profile: realised_noPartition_uniformity, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_noPartition_uniformity_tree_compactDenseSystem, profile: realised_noPartition_uniformity_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_noPartition_uniformity_noTree_compactDenseSystem, profile: realised_noPartition_uniformity_noTree, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_noPartition_uniformity_noTree_compactDenseSystem, profile: realised_noPartition_uniformity_noTree_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_partition_uniformity_noTree_compactDenseSystem, profile: realised_partition_uniformity_noTree, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_partition_uniformity_noTree_compactDenseSystem, profile: realised_partition_uniformity_noTree_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_splitting_tree_power_localization, profile: realised_random_cohen, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_splitting_tree_power_localization, profile: realised_random_cohen_power, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_splitting_noTree_localization, profile: realised_random_keeping, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_splitting_noTree_localization, profile: realised_random_keeping_power, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_nullCovering, profile: realised_random, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_nullCovering, profile: realised_random_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_nullCovering, profile: realised_random_cohen, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_nullCovering, profile: realised_random_cohen_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_nullCovering, profile: realised_random_bounding, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_nullCovering, profile: realised_random_bounding_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_nullCovering, profile: realised_random, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_power_nullCovering, profile: realised_random_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_nullCovering, profile: realised_random_cohen, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_cohen_power_nullCovering, profile: realised_random_cohen_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_nullCovering, profile: realised_random_bounding, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_power_nullCovering, profile: realised_random_bounding_power, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_nullCovering, profile: realised_random_martin, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_nullCovering, profile: realised_random_keeping, also: 'C2, NE, ~MR, ~MG, ~MB, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_power_nullCovering, profile: realised_random_martin_power, also: '~C2, NE, NU, ~MG, ~SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_power_nullCovering, profile: realised_random_keeping_power, also: '~C2, NE, NU, ~MG, ~SH'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_hechler_unpredictable, profile: realised_hechler_noTree, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_hechler_unpredictable, profile: realised_hechler_noTree_power, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_promise_unpredictable, profile: realised_noPartition_noTree, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_promise_unpredictable, profile: realised_noPartition_noTree_power, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_mathias_cohen_unpredictable, profile: realised_all_large_noTree, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_mathias_cohen_unpredictable, profile: realised_mathias_cohen_noTree_power, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_bigFamilies_cohen_unpredictable, profile: realised_bigFamilies_cohen_noTree, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_bigFamilies_cohen_unpredictable, profile: realised_bigFamilies_cohen_noTree_power, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_promise_wide_unpredictable, profile: realised_noPartition_uniformity_noTree, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_promise_wide_unpredictable, profile: realised_noPartition_uniformity_noTree_power, also: 'C2, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_tree_ultrafilterTower, profile: realised_filterMiller, also: 'C2, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_tree_ultrafilterTower, profile: realised_filterMiller_power, also: 'C2, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_ultrafilterTower, profile: realised_filterMiller_noTree, also: 'C2, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_ultrafilterTower, profile: realised_filterMiller_noTree_power, also: 'C2, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.realised_sacks_noTree_compactDenseSystem, profile: realised_sacks_noTree, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_sacks_noTree_compactDenseSystem, profile: realised_sacks_noTree_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_cohen_tree_compactDenseSystem, profile: realised_cohen, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_cohen_tree_compactDenseSystem, profile: realised_cohen_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_narrow_tree_compactDenseSystem, profile: realised_fsRandom, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_narrow_tree_compactDenseSystem, profile: realised_fsRandom_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_partition_uniformity_tree_compactDenseSystem, profile: realised_random, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_partition_uniformity_tree_compactDenseSystem, profile: realised_random_power, also: 'C2, CD'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
