@@ -120,7 +120,7 @@ rules:
 - {rule: 'O1 => Hu', theorem: TopologyByExample.aleph_one_lt_boundingNumber_of_ocaAleph1}
 - {rule: 'BN => ~O1', theorem: TopologyByExample.not_ocaAleph1_of_ch}
 - {rule: 'O1, NT => NS', theorem: TopologyByExample.NSVTowers.existsSigmaCentredNSVTower_iff_of_ocaAleph1}
-- {rule: 'Co, NT => NS', theorem: TopologyByExample.NSVTowers.existsSigmaCentredNSVTower_iff_of_martinsAxiom}
+- {rule: 'martins-axiom-aleph-one, NT => NS', theorem: TopologyByExample.NSVTowers.existsSigmaCentredNSVTower_iff_of_martinsAxiom}
 - {rule: 'C, O1 => ~NT', theorem: TopologyByExample.NSVTowers.not_existsNSVTower_of_ocaAleph1}
 - {rule: 'BN => NT', theorem: TopologyByExample.NSVTowers.existsNSVTower_of_ch}
 - {rule: 'BN => ~NS', theorem: TopologyByExample.NSVTowers.not_existsSigmaCentredNSVTower_of_ch}
@@ -148,6 +148,27 @@ rules:
 - {rule: 'LP => LC', theorem: TopologyByExample.ConeSpaces.StrongLindelofCones.lindelofCones}
 - {rule: 'LP, ~E => ~Hp', theorem: TopologyByExample.ConeSpaces.StrongLindelofCones.exists_corsonCompactum}
 - {rule: 'LC, Hu => LP', theorem: TopologyByExample.ConeSpaces.LindelofCones.strong}
+- {rule: 'martins-axiom-aleph-one => Hp', theorem: TopologyByExample.UniverseProperty.MA1_imp_Hp}
+- {rule: 'A, J => B', theorem: TopologyByExample.UniverseProperty.A_and_J_imp_B}
+- {rule: 'Al => ~Mp', theorem: TopologyByExample.UniverseProperty.Al_imp_not_Mp}
+- {rule: 'Al, C2 => D', theorem: TopologyByExample.UniverseProperty.Al_and_C2_imp_D}
+- {rule: 'T, ~Hu => X', theorem: TopologyByExample.UniverseProperty.T_and_not_Hu_imp_X}
+- {rule: 'SH => D', theorem: TopologyByExample.UniversePrinciple.SH_imp_D}
+- {rule: 'C => MG', theorem: TopologyByExample.UniversePrinciple.C_imp_MG}
+- {rule: 'C2, Mp => MR', theorem: TopologyByExample.UniversePrinciple.C2_and_Mp_imp_MR}
+- {rule: 'NS => DL', theorem: TopologyByExample.UniversePrinciple.NS_imp_DL}
+- {rule: 'BN => ~DL', theorem: TopologyByExample.UniversePrinciple.BN_imp_not_DL}
+- {rule: 'BN => MF', theorem: TopologyByExample.UniversePrinciple.BN_imp_MF}
+- {rule: 'MF => ~O1', theorem: TopologyByExample.UniversePrinciple.MF_imp_not_O1}
+- {rule: 'BN => BE', theorem: TopologyByExample.UniversePrinciple.BN_imp_BE}
+- {rule: 'BN => NE', theorem: TopologyByExample.UniversePrinciple.BN_imp_NE}
+- {rule: 'TC => BE', theorem: TopologyByExample.UniversePrinciple.TC_imp_BE}
+- {rule: 'C2, Hu => BE', theorem: TopologyByExample.UniversePrinciple.C2_and_Hu_imp_BE}
+- {rule: 'NE => ~CT', theorem: TopologyByExample.UniversePrinciple.NE_imp_not_CT}
+- {rule: 'CT => ~NE', theorem: TopologyByExample.UniversePrinciple.CT_imp_not_NE}
+- {rule: 'C2, CT => ~Hu', theorem: TopologyByExample.UniversePrinciple.C2_and_CT_imp_not_Hu}
+- {rule: 'C2, NB, T => X', theorem: TopologyByExample.UniversePrinciple.C2_and_NB_and_T_imp_X}
+- {rule: 'SC => V', theorem: TopologyByExample.UniversePrinciple.SC_imp_V}
 # The equivalence of each exact property with its set-theoretic form.
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}

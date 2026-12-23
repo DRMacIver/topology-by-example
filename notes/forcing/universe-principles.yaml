@@ -5,6 +5,7 @@
 # A missing name means that the definition is still to be written.
 # exact: an equivalent condition on cardinals.
 principles:
+- {code: MA, name: MA(aleph_1), lean: 'SetTheory.MartinsAxiomKappa (aleph 1)', model: martinAxiomAleph1Sentence}
 - {code: FM, name: "Martin's axiom for filling posets", lean: FillingAxiom.FillingMartinAxiom}
 - {code: LS, name: the splitting principle, lean: SplittingCompacta.SupportedSplitting, model: SupportedSplittingIn.exists_sentence}
 - {code: LC, name: Lindelof cones, lean: ConeSpaces.LindelofCones}
@@ -41,7 +42,7 @@ aliases:
   continuum-power-aleph-one: ~X
   tower-number-aleph-one: ~C
   borel-conjecture: Z
-  martins-axiom-aleph-one: Co
+  martins-axiom-aleph-one: MA
   continuum-aleph-two: C2
   diamond: Dia
   diamond-for-stationary-systems: DS
@@ -58,12 +59,12 @@ bundles:
 # published theorem), paper (a draft proof in universe-principles/; checked: true marks one which a
 # second reader has confirmed). The files values-*.yaml in universe-principles/ add to these lists.
 rules:
+- {rule: 'MA => Co', kind: lean}
+- {rule: 'Co => MA', kind: ordinary}  # Todorcevic and Velickovic
 - {rule: 'SL => ~I', kind: lean}
 - {rule: 'D, ~BN => SL', kind: lean}
 - {rule: 'BN => ~SL', kind: ordinary}
 - {rule: 'C2, ~D => ~SL', kind: ordinary}
-- {rule: 'SO => ~K', kind: paper, checked: true}
-- {rule: '~O => SO', kind: paper, checked: true}
 - {rule: 'CN => ~L', kind: ordinary}
 - {rule: 'DS => Dia', kind: ordinary}
 - {rule: 'Dia => BN', kind: lean}
@@ -77,36 +78,16 @@ rules:
 - {rule: 'PF => ~NT', kind: lean}
 - {rule: 'PF => C2', kind: ordinary}
 - {rule: 'OC => O1', kind: lean}
-- {rule: 'OC => Hu', kind: paper, checked: true}
-- {rule: 'BN => ~O1', kind: paper, checked: true}
-- {rule: 'O1 => Hu', kind: paper, checked: true}
 - {rule: 'O1 => J', kind: lean}
-- {rule: 'O1, NT => NS', kind: paper, checked: true}
-- {rule: 'Co, NT => NS', kind: paper, checked: true}
 - {rule: 'NS => NT', kind: ordinary}
-- {rule: 'C, O1 => ~NT', kind: paper, checked: true}
-- {rule: 'BN => NT', kind: paper, checked: true}
-- {rule: 'BN => ~NS', kind: paper, checked: true}
-- {rule: 'X, ~BN => ~CT', kind: paper, checked: true}
-- {rule: 'BN => ~CT', kind: paper, checked: true}
-- {rule: 'TC => ~CT', kind: paper, checked: true}
 - {rule: 'Hu, C2 => ~CT', kind: paper, checked: true}
 - {rule: 'MR => ~Hu', kind: ordinary}
 - {rule: 'MR => ~R', kind: ordinary}
 - {rule: 'MG => Me', kind: lean}
 - {rule: 'MB => Me', kind: lean}
-- {rule: 'C => MG', kind: paper, checked: true}
-- {rule: 'MR, MG => C2', kind: paper, checked: true}
 - {rule: 'BN => MR', kind: ordinary}
 - {rule: 'BN => SH', kind: ordinary}
-- {rule: 'SH => D', kind: paper, checked: true}
-- {rule: 'Mp, C2 => MR', kind: paper, checked: true}
-- {rule: 'Mp, C2 => MG', kind: paper, checked: true}
-- {rule: 'Mp => ~Al', kind: paper, checked: true}
-- {rule: '~D, C2 => ~Al', kind: paper, checked: true}
-- {rule: '~X, ~Hu => ~T', kind: paper, checked: true}
-- {rule: 'A, J => B', kind: paper, checked: true}
-- {rule: 'Co => Hp', kind: paper, checked: true}
+- {rule: 'Co => Hp', kind: ordinary}
 # Values in particular models, in the form used in universe-properties.yaml, with the same kinds as
 # the rules. A model is a number or the name of a Lean theorem beginning with realised_.
 recorded:

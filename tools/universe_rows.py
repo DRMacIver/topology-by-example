@@ -178,6 +178,9 @@ class Universe:
             found[model.number] = values
         for name, profile in properties.lean_theorems().items():
             found[name] = dict(profile)
+            # The models record MA(aleph_1), not the property which is equivalent to it.
+            if "MA" in self.index and "Co" in found[name]:
+                found[name]["MA"] = found[name].pop("Co")
         for item in self.extra.get("variants", []):
             if level(item) <= self.level:
                 if item["id"] in found:
