@@ -171,9 +171,17 @@ class QueryEngine:
     ) -> dict[str, Any]:
         """Evaluate ``query`` and return the structured result.
 
-        For an ``unknown`` answer, ``result["impact"]["incomplete"]`` is true when ``timeout_ms``
-        ran out before every open problem was checked, so ``if_yes`` or ``if_no`` may be missing
-        entries.
+        Three flags say that ``timeout_ms`` ran out and cut a part of the answer short. What is
+        listed remains correct.
+
+        - ``result["matches_incomplete"]``: the lists of examples (``matches``,
+          ``conditional_matches``, ``partial_matches``, ``yes_matches``, ``no_matches``) may be
+          missing entries. The ordinary limits, such as ``max_witnesses``, do not set it.
+        - ``result["conditional_incomplete"]`` (``unknown`` answers): not every consistent axiom
+          set was tried, so ``conditional`` may be missing an answer and the true status may be
+          ``independent``.
+        - ``result["impact"]["incomplete"]`` (``unknown`` answers): not every open problem was
+          checked, so ``if_yes`` or ``if_no`` may be missing entries.
         """
         eng = self._target_engine(hypothetical_transfers)
         raw = eng.run_json(
@@ -271,7 +279,10 @@ class QueryEngine:
         hypothetical_transfers: Sequence[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         """Find spaces (and optionally unary constructions) closest to satisfying ``targets``,
-        with satisfied / unknown / contradicted breakdowns and minimal missing proof obligations."""
+        with satisfied / unknown / contradicted breakdowns and minimal missing proof obligations.
+
+        ``requires`` lists the axioms that the named space needs to exist. Its facts, or the transfer
+        laws of the construction, may use other members of ``axioms``: those are not listed."""
         eng = self._target_engine(hypothetical_transfers)
         raw = eng.partial_matches_json(
             list(targets),
@@ -298,7 +309,11 @@ class QueryEngine:
         hypothetical_transfers: Sequence[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         """Enumerate witnessed property profiles (verified + strictly separated hypothetical
-        coverage) with simplest witness recipes, plus consistent unwitnessed profiles."""
+        coverage) with simplest witness recipes, plus consistent unwitnessed profiles.
+
+        ``witnessed_truncated`` is true when ``timeout_ms`` stopped the constructions: witnessed
+        profiles may then be missing, or listed as unwitnessed. ``unwitnessed_truncated`` is true
+        when the time limit or ``max_unwitnessed`` cut the unwitnessed profiles short."""
         eng = self._target_engine(hypothetical_transfers)
         raw = eng.enumerate_profiles_json(
             list(properties),
@@ -411,6 +426,12 @@ def _format_human(result: dict[str, Any], *, show_lean: bool = False) -> str:
             lines.append(cond["proof"]["english"])
             if show_lean:
                 lines.append("\n" + cond["proof"]["lean"].rstrip())
+        if result.get("conditional_incomplete"):
+            lines.append(
+                "\nThe time limit was reached before every consistent set of axioms was tried: "
+                "conditional answers may be missing, and the question may be independent. "
+                "Raise --timeout-ms (0 disables the limit) for the full answer."
+            )
         impact = result.get("impact", {})
         if impact.get("if_yes"):
             lines.append("\nResolving as YES would resolve:")
@@ -426,6 +447,12 @@ def _format_human(result: dict[str, Any], *, show_lean: bool = False) -> str:
                 "the open problems that an answer would resolve may be missing from this output. "
                 "Raise --timeout-ms (0 disables the limit) for the full list."
             )
+    if result.get("matches_incomplete"):
+        lines.append(
+            "\nThe time limit was reached before every example was checked: "
+            "the lists of examples may be missing entries. "
+            "Raise --timeout-ms (0 disables the limit) for the full lists."
+        )
     return "\n".join(lines)
 
 

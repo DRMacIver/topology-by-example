@@ -5,6 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Examples.DominatingNumberBase
+public import TopologyByExample.Forcing.Examples.LargeMAModel
+public import TopologyByExample.Forcing.Examples.RandomModel
 
 /-!
 # Dominating Number (`𝔡 = ℵ₁`), Random Forcing (Model 9), and Large-Continuum `MA(ℵ₁)`
