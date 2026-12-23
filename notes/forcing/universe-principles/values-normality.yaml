@@ -981,57 +981,61 @@ variants:
   source: normality-2.md section 3, Lemma 11 and Theorem 12
   checked: true
 - id: varying-CH-T
-  values: BN, ~O, ~F, ~Fp, ~UL, LC
+  values: BN, ~O, ~F, ~Fp, LC, Hp, ~UC, ~UL
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-3.md section 1, Theorem 1 (Hp without F); Hp by normality-5.md section 2.2, Proposition 4 (weak diamond on every stationary set)
+- id: rs-CH-S
+  values: BN, O, F, Hp, ~UC
+  kind: paper
+  source: normality-5.md section 2.1, Proposition 3 (R_S, then forcing with S)
 - id: varying-8-power-T
-  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
 - id: varying-8-plain-T
-  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
 - id: varying-10-power-T
-  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
 - id: varying-10-plain-T
-  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
 - id: varying-12P-power-T
-  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
 - id: varying-12P-plain-T
-  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
 - id: varying-11-power-T
-  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
 - id: varying-11-plain-T
-  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
 - id: varying-11P-power-T
-  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
 - id: varying-11P-plain-T
-  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
 - id: varying-12-power-T
-  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
 - id: varying-12-plain-T
-  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
+  source: normality-4.md section 1, Theorem 1 (Hp without F)
 - id: ladder-CH-T
   values: BN, ~O, UL, ~F, ~Fp, LC, CN, ~Hp
   kind: paper

@@ -1,12 +1,8 @@
 # Parcel `normality`, second file: Hp after a Souslin tree, and the remaining combinations
 
-Labels, codes, F, F+, Hp, U_w(E) as in `normality.md`; "N1" means that file.
+**Withdrawn (23 December 2026).** Theorems 5 and 5c are false as stated: a condition generic for two isomorphic models N, N' is given by the isomorphism condition only up to their common part, and the coordinates x, y lie beyond it, so r_x|e = r_y|e does not follow. Countable-support iterations with cofinally many Q-set posets for a fixed ground set satisfy the hypotheses and have an uncountable Q-set, hence UC. Corollary 6 and every value taken from Theorem 5 or 5c (also Theorem A of `normality-check-5.md`, which uses 5c) are withdrawn. Theorem 1, Corollary 3 and the rest are not affected. Repairs: `normality-5.md`, section 2.
 
-> **Correction.** Theorems 5 and 5c of `normality-2.md` are false as stated. The isomorphism condition for
-> two countable models controls names only up to their common part, and the names `r_x`, `r_y` of the proof
-> live beyond it. A countable-support iteration with the isomorphism condition can add an uncountable
-> `Q`-set to a fixed set of reals, and then UC holds. Corollary 6 is therefore not proved; Theorems 1 and 4 are not affected. The values which rest on these theorems have been
-> withdrawn from `values-normality.yaml`.
+Labels, codes, F, F+, Hp, U_w(E) as in `normality.md`; "N1" means that file.
 
 ## 1. Hp holds after forcing with any Souslin tree
 

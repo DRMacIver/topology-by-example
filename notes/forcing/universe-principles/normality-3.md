@@ -1,12 +1,8 @@
 # Parcel `normality`, third file: Hp does not imply F, and further attempts
 
-Labels, codes, F, F+, Hp, U_w(E), LC as in `normality.md` ("N1"); UC, UF, R, Theorems 1 to 12 as in `normality-2.md` ("N2"). "Stationary set of models" is meant in [H(theta)]^omega.
+**Withdrawn in part (23 December 2026).** The proof of Hp in Theorem 1 used Theorem 5 of N2, which is false (see N2). The failure of F stands. Hp is restored for (a) in `normality-5.md`, section 2; for (b) it is not.
 
-> **Correction.** Theorems 5 and 5c of `normality-2.md` are false as stated. The isomorphism condition for
-> two countable models controls names only up to their common part, and the names `r_x`, `r_y` of the proof
-> live beyond it. A countable-support iteration with the isomorphism condition can add an uncountable
-> `Q`-set to a fixed set of reals, and then UC holds. So Hp is not proved in the models of Theorem 1. The values which rest on these theorems have been
-> withdrawn from `values-normality.yaml`.
+Labels, codes, F, F+, Hp, U_w(E), LC as in `normality.md` ("N1"); UC, UF, R, Theorems 1 to 12 as in `normality-2.md` ("N2"). "Stationary set of models" is meant in [H(theta)]^omega.
 
 ## 1. Hp without F, and without an uncountable Q-set
 
