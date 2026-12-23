@@ -47,8 +47,9 @@ intersection containing some $B_k$, so the shared $k$th term works.
 Thus each sequence represents at most one point in the Hausdorff case
 and at most $n+1$ in the finite-dimensional case. There are at most
 $\mathfrak c^{\aleph_0}=\mathfrak c$ sequences per orbit. The orbits
-are finite in number or each meets $D$, so $|Q|\leq\mathfrak c$.
+are finite in number or each meets $D$, so $|Q|\leq\mathfrak c$. $\blacksquare$
 
-This uses the orbit arguments of David R. MacIver and Evgenii Pavlov
-for [Hausdorff spaces](t2-open-orbits-pi-character-small-density.md)
-and [finite-dimensional spaces](t1-finite-dimensional-finitely-many-orbits-pi-character-small-density.md). $\blacksquare$
+The same count bounds the size of
+[Hausdorff spaces with open orbits](t2-open-orbits-pi-character-small-density.md)
+and of [finite-dimensional $T_1$ spaces with finitely many orbits](t1-finite-dimensional-finitely-many-orbits-pi-character-small-density.md)
+that have countable $\pi$-character and density at most $\mathfrak c$.
