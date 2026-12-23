@@ -1,0 +1,16 @@
+id: 2026-12-23-drmaciver-halpern-lauchli
+date: "2026-12-23"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-23-0619-000c3506a
+head_snapshot: 2026-12-23-0800-edc4bb24b
+delta_bits_mature: 0.000546
+points: 1
+commit: edc4bb24b
+notes: >-
+  David R. MacIver directed the function space on the Mrówka space, the two
+  implications and the weight transfer of #1723 (Codex), merged in #1726. The
+  other pull request in that batch, #1716, does not change the counted theory.
