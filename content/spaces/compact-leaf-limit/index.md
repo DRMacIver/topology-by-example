@@ -1,6 +1,8 @@
 ---
 name: Rational duplicate with a limit at infinity
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CompactLeafLimit.Space
   module: TopologyByExample.Spaces.CompactLeafLimit

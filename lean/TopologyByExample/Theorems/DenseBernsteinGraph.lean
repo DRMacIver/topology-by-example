@@ -67,7 +67,7 @@ variable {S : Set X}
 /-- Horizontal coordinate on an edge. -/
 def height (t : B) : ℝ := t.val.1
 
-private theorem cont_height : Continuous height := continuous_subtypeVal.fst
+theorem cont_height : Continuous height := continuous_subtypeVal.fst
 
 /-- Collapse each vertical section to a point of the real-edge graph. -/
 def project : DenseBernsteinGraph S → DenseGraph S
@@ -96,11 +96,11 @@ instance : TopologicalSpace (DenseBernsteinGraph S) where
     obtain ⟨U,hU,k⟩ := (h W hW).2 x hxW
     exact ⟨U,hU,k.trans (subset_sUnion_of_mem hW)⟩
 
-private theorem cont_project : Continuous (project (S := S)) := by
+theorem cont_project : Continuous (project (S := S)) := by
   refine continuous_def.mpr fun W hW ↦ ⟨fun i ↦ ?_,fun x hx ↦ ⟨W,hW.mem_nhds hx,Subset.rfl⟩⟩
   exact (hW.preimage (DenseGraph.continuous_edge i)).preimage cont_height
 
-private theorem vertex_nhds {x : X} {W : Set (DenseBernsteinGraph S)} (h : W ∈ 𝓝 (v x)) :
+theorem vertex_nhds {x : X} {W : Set (DenseBernsteinGraph S)} (h : W ∈ 𝓝 (v x)) :
     ∃ U ∈ 𝓝 (DenseGraph.v (S := S) x), project ⁻¹' U ⊆ W := by
   obtain ⟨V,hV,hVo,hx⟩ := mem_nhds_iff.mp h
   obtain ⟨U,hU,hUV⟩ := hVo.2 x hx
@@ -220,7 +220,7 @@ private theorem pre_right (r : ℝ) : IsPreconnected (height ⁻¹' Ioi r) := by
   exact BernsteinPlane.isPreconnected_inter_open_convex (isOpen_Ioi.preimage continuous_fst)
     ((convex_Ioi r).linear_preimage (LinearMap.fst ℝ ℝ ℝ))
 
-private theorem height_surjective : Function.Surjective height := by
+theorem height_surjective : Function.Surjective height := by
   intro r
   obtain ⟨p,hp,hb⟩ := BernsteinPlane.meets (BernsteinPlane.vertical r)
   exact ⟨⟨p,hb⟩,hp⟩

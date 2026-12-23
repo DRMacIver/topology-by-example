@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Baire.BaireMeasurable
 public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.CountableDispersionSet
@@ -30,8 +31,8 @@ Join each pair of distinct points of a dense set by countably many open edges.
 Neighbourhoods over a set of vertices contain all internal edges and uniform tails
 on external edges.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public noncomputable section
@@ -607,14 +608,28 @@ theorem sequential_seed [SequentialSpace (DenseGraph S)] : SequentialSpace X := 
   rw [← preimage_image_eq A he.injective]
   exact hs.isClosed.preimage he.continuous
 
-/-- Choose a countable dense set if one exists, otherwise use the whole space. -/
+/-- Choose a countable set whose sequential closure is the whole space if one exists, otherwise a
+countable dense set if one exists, otherwise the whole space. -/
 def selected (X : Type u) [TopologicalSpace X] : Set X := by
   classical
-  exact if h : SeparableSpace X then (exists_countable_dense X).choose else univ
+  exact if h : ∃ S : Set X, S.Countable ∧ seqClosure S = Set.univ then h.choose
+    else if h : SeparableSpace X then (exists_countable_dense X).choose else Set.univ
+
+/-- The chosen set is sequentially dense if some countable set is. -/
+theorem seqClosure_selected (h : ∃ S : Set X, S.Countable ∧ seqClosure S = Set.univ) :
+    seqClosure (selected X) = Set.univ := by
+  classical
+  unfold selected
+  rw [dite_eq_left h]
+  exact h.choose_spec.2
 
 theorem dense_selected : Dense (selected X) := by
   classical
+  by_cases h : ∃ S : Set X, S.Countable ∧ seqClosure S = Set.univ
+  · intro x
+    exact seqClosure_subset_closure ((seqClosure_selected h).symm ▸ mem_univ x)
   unfold selected
+  rw [dite_eq_right h]
   split
   · exact (exists_countable_dense X).choose_spec.2
   · exact dense_univ
@@ -622,8 +637,9 @@ theorem dense_selected : Dense (selected X) := by
 instance [SeparableSpace X] : Countable (selected X) := by
   classical
   unfold selected
-  rw [dite_eq_left (inferInstance : SeparableSpace X)]
-  exact (exists_countable_dense X).choose_spec.1.to_subtype
+  split
+  · next h => exact h.choose_spec.1.to_subtype
+  · exact (exists_countable_dense X).choose_spec.1.to_subtype
 
 instance [T1Space X] [Nontrivial X] : Nontrivial (selected X) := by
   obtain ⟨x,hx⟩ := (dense_selected (X := X)).nonempty

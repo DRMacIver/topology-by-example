@@ -135,3 +135,11 @@
     plural: have Euler characteristic $-1$
     plural_negation: do not have Euler characteristic $-1$
   lean: TopologyByExample.IndependentProjection.HasEuler X (-1)
+- id: isotopy-slh
+  forms:
+    adjective: isotopy strongly locally homogeneous
+    predicate: is isotopy strongly locally homogeneous
+    negation: is not isotopy strongly locally homogeneous
+    plural: are isotopy strongly locally homogeneous
+    plural_negation: are not isotopy strongly locally homogeneous
+  lean: TopologyByExample.ProductIsotopySLH.IsotopySLHSpace X

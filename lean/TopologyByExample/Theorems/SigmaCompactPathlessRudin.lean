@@ -43,7 +43,7 @@ open scoped OnePoint
 
 namespace TopologyByExample
 
-private theorem isOpen_connectedComponentIn_of_isOpen {V : Type} [TopologicalSpace V]
+private theorem isOpen_connectedComponentIn_of_isOpen {V : Type*} [TopologicalSpace V]
     [LocallyConnectedSpace V] {U : Set V} (hUo : IsOpen U) (y : V) :
     IsOpen (connectedComponentIn U y) := by
   by_cases hy : y ∈ U
@@ -51,7 +51,7 @@ private theorem isOpen_connectedComponentIn_of_isOpen {V : Type} [TopologicalSpa
   · rw [connectedComponentIn_eq_empty hy]
     exact isOpen_empty
 
-private theorem mem_connectedComponentIn_of_mem_closure {V : Type} [TopologicalSpace V]
+private theorem mem_connectedComponentIn_of_mem_closure {V : Type*} [TopologicalSpace V]
     {U : Set V} {x y : V} (hx : x ∈ U) (hyU : y ∈ U)
     (hycl : y ∈ closure (connectedComponentIn U x)) :
     y ∈ connectedComponentIn U x := by
@@ -62,7 +62,7 @@ private theorem mem_connectedComponentIn_of_mem_closure {V : Type} [TopologicalS
     insert_subset hyU (connectedComponentIn_subset U x)
   exact hpc.subset_connectedComponentIn (Or.inr (mem_connectedComponentIn hx)) hsub (Or.inl rfl)
 
-private theorem exists_mem_frontier_of_isPreconnected {V : Type} [TopologicalSpace V]
+private theorem exists_mem_frontier_of_isPreconnected {V : Type*} [TopologicalSpace V]
     {C O : Set V} (hC : IsPreconnected C) (hOo : IsOpen O)
     (h1 : (C ∩ O).Nonempty) (h2 : (C ∩ Oᶜ).Nonempty) :
     (C ∩ frontier O).Nonempty := by
@@ -80,7 +80,9 @@ private theorem exists_mem_frontier_of_isPreconnected {V : Type} [TopologicalSpa
   obtain ⟨x, _, hxO, hxcl⟩ := hC O (closure O)ᶜ hOo isClosed_closure.isOpen_compl hcov h1 h2'
   exact hxcl (subset_closure hxO)
 
-private theorem locallyConnected_onePoint_of_connected {V : Type} [TopologicalSpace V]
+/-- The one-point compactification of a nonempty connected locally connected locally compact
+Hausdorff space is locally connected. -/
+theorem locallyConnected_onePoint_of_connected {V : Type*} [TopologicalSpace V]
     [T2Space V] [LocallyCompactSpace V] [PreconnectedSpace V] [LocallyConnectedSpace V]
     [Nonempty V] :
     LocallyConnectedSpace (OnePoint V) := by

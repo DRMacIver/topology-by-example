@@ -1,0 +1,532 @@
+# Every ledger entry with a one-sided or two-sided consistency result and no ZFC decision,
+# sorted into classes. Read with notes/forcing/universe-properties.md; checked by
+# tools/universe_properties.py. Numbers abbreviate TBE-OP identifiers.
+classes:
+- id: dyadic-beta-nat
+  code: BN
+  tier: exact
+  statement: 'Every nonmetrizable dyadic compactum contains a copy of βℕ.'
+  reduction: 'CH'
+  equivalent: >-
+    0138 0140 2647 4161 5549 5784
+  negation: >-
+    0985 5000 6717 7968 8126 8263 8264 8413 8478 8479 8480 8486 8487 9118 9149 9171 9324 9381 9382
+    9384 9470 9678 9679 9741 9841 9842 9843 10403 10518 10566
+- id: extremally-disconnected-ccc
+  code: X
+  tier: exact
+  statement: 'Every extremally disconnected closed subspace of a separable compact Hausdorff space is ccc.'
+  reduction: '2^ℵ₁ > 𝔠'
+  negation: >-
+    5007 5761 6843
+  related: >-
+    10607
+- id: dyadic-metrizable
+  code: D
+  tier: exact
+  statement: 'Every sequentially compact dyadic compactum is metrizable.'
+  reduction: '𝔰 = ℵ₁'
+  negation: >-
+    5004 5550 5785 6997
+- id: small-normal-compact
+  code: C
+  tier: exact
+  statement: 'Every countably compact, separable, first countable, locally compact, normal Hausdorff space of size at most ℵ₁ is compact.'
+  reduction: '𝔱 > ℵ₁'
+  negation: >-
+    5612 5613
+- id: small-lindelof-hurewicz
+  code: Hu
+  tier: exact
+  statement: 'Every Lindelöf space of size at most ℵ₁ is Hurewicz.'
+  reduction: '𝔟 > ℵ₁'
+- id: small-lindelof-menger
+  code: Me
+  tier: exact
+  statement: 'Every Lindelöf space of size at most ℵ₁ is Menger.'
+  reduction: '𝔡 > ℵ₁'
+  negation: >-
+    4406 4407
+- id: small-lindelof-rothberger
+  code: R
+  tier: exact
+  statement: 'Every Lindelöf space of size at most ℵ₁ is Rothberger.'
+  reduction: 'cov(M) > ℵ₁'
+- id: small-crowded-meagre
+  code: M
+  tier: exact
+  statement: 'Every crowded separable metrizable space of size at most ℵ₁ is meagre in itself.'
+  reduction: 'non(M) > ℵ₁'
+- id: small-normal-extent
+  code: E
+  tier: exact
+  statement: 'Every separable, first countable, locally compact, normal Hausdorff space of size at most ℵ₁ has countable extent.'
+  reduction: 'no uncountable Q-set'
+- id: rothberger-countable
+  code: Z
+  tier: exact
+  statement: 'Every metrizable Rothberger space is countable.'
+  reduction: 'Borel''s conjecture'
+  related: >-
+    0204 0206 0286 0287 0772 0775 1004 1006 1061 1317 1408 1409 1769 2161 2162 2164 2176 2181 2182
+    2604 2627 3017 3018 3031 3034 3751 3759 4092 4286 4288 4365 4789
+- id: corson-ccc-metrizable
+  code: Co
+  tier: exact
+  statement: 'Every ccc Corson compactum is metrizable.'
+  reduction: 'every ccc poset of size at most ℵ₁ has precaliber ℵ₁, equivalently MA(ℵ₁)'
+  negation: >-
+    7198 8437 9206
+  related: >-
+    1787
+- id: ordered-separable
+  code: O
+  tier: exact
+  statement: 'Every linearly ordered ccc space is separable.'
+  reduction: 'Souslin''s hypothesis'
+  negation: >-
+    10084
+  related: >-
+    0109 0301 0422 0600 0614 0804 1019 1354 1373 1703 1722 1788 1817 2658 2669 2709 2949 3020 3412
+    3821 4107 4296 4316 9905 11335
+- id: cofinite-path
+  code: Pa
+  tier: exact
+  statement: 'Every uncountable space with the cofinite topology has a nonconstant path.'
+  reduction: '[0,1] is a union of ℵ₁ disjoint nonempty closed sets'
+- id: perfect-compacta-separable
+  code: L
+  tier: two-sided
+  statement: 'Every perfectly normal compact Hausdorff space is separable.'
+  negation: >-
+    4826 4829 4945 5001 6914 7440 7852 8096 8140
+  related: >-
+    0039 0207 1255 1279 1332 1687 3763 4520 4827 4828 5200 7646 8609 9045 11690
+- id: perfect-countably-compact
+  code: N
+  tier: two-sided
+  statement: 'Every perfectly normal countably compact space is compact.'
+  negation: >-
+    4862 4863 4864 4865 4866 4867 4871 4872
+  related: >-
+    0378 11689
+- id: compact-s-space
+  code: K
+  tier: two-sided
+  statement: 'Every hereditarily separable compact Hausdorff space is perfectly normal.'
+  negation: >-
+    4997
+  related: >-
+    0794 1795 2955 4634 4836 4844 5847 5848 5849 5853 5854 5855 5927 5928 5929 5933 5934 5935 5939
+    5940 5941 7985 8182 8208 10568 10977
+- id: small-compacta-sequences
+  code: T
+  tier: two-sided
+  statement: 'Every compact Hausdorff space of size at most 𝔠 is sequentially compact.'
+  negation: >-
+    4944
+  related: >-
+    1009 4532 5856 5857 5858 5859 5860 5861 5862 5863 5864 5865 5866 5867 5868 5869 5870 7194 7308
+    7443 7446 7786 7996 8064 8273 8485 8948
+- id: tight-compacta-sequential
+  code: A
+  tier: two-sided
+  statement: 'Every countably tight compact Hausdorff space is sequential.'
+  negation: >-
+    1340
+  related: >-
+    0048 0133 0148 0404 0407 0414 0534 0599 0601 0779 1263 1342 1704 4522 5841 5842 5843 5924 5925
+    5926 5930 5931 5932 5936 5937 5938 5942 7304 7309 7445 7447 7997 10404
+- id: completely-normal-compacta-sequences
+  code: B
+  tier: two-sided
+  statement: 'Every completely normal compact Hausdorff space is sequentially compact.'
+  negation: >-
+    1343 4870
+  related: >-
+    0405 0788 1341 1352 4815 5795 5796 5797 5805 5806 5807 7853 7879 8073 8693 9572 10163 10737
+    10833
+- id: separable-completely-normal-tight
+  code: J
+  tier: two-sided
+  statement: 'Every separable completely normal compact Hausdorff space is countably tight.'
+  related: >-
+    4521 4911 5911 5912 5913 5914 5915 5916 5917 5918 5919 5920 5921 5922 5923
+- id: separable-compacta-size
+  code: V
+  tier: two-sided
+  statement: 'Every separable sequentially compact compact Hausdorff space has size at most 𝔠.'
+  negation: >-
+    4999
+  related: >-
+    5808 5809 5810 5811 5812 5813 5832 5833 5834 5835 5836 5837 5838 5839 5840 5844 5845 5846 5850
+    5851 5852
+- id: beta-nat-trilemma
+  code: I
+  tier: two-sided
+  statement: 'Every infinite compact Hausdorff space contains a copy of βℕ, a point of countable π-character or a nontrivial convergent sequence.'
+  equivalent: >-
+    0562
+  related: >-
+    0073 0108 0592 0787
+- id: corson-hereditarily-paracompact
+  code: Hp
+  tier: two-sided
+  statement: 'Every completely normal Corson compactum is hereditarily paracompact.'
+  negation: >-
+    4813 5798 11104
+  related: >-
+    4818 4840 4912 4913 5799 5800 5801 5802 5803 5804 5871 5872 5873 5874 5875 5876 5877 5878 5879
+    5880 5881 5882 5883 5905 5906 5907 5908 5909 5910
+- id: normal-aleph-one-cwh
+  code: F
+  tier: two-sided
+  statement: 'Every normal first countable T₁ space is ℵ₁-collectionwise Hausdorff.'
+  equivalent: >-
+    3688
+  related: >-
+    0127 1257 1374 1700 2109 2571 2970 2974 3065 3405 3409 3671 3689 3690 3720 4078 4256 4717 4718
+    4756 11160
+- id: menger-products
+  code: Mp
+  tier: two-sided
+  statement: 'The product of two Menger subspaces of the real line is Menger.'
+  equivalent: >-
+    0145
+  related: >-
+    0105 0205 0774 2177 2608 3030 3032 3438 3439 4289
+- id: alpha-two-alpha-one
+  code: Al
+  tier: two-sided
+  statement: 'Every α₂ space is α₁.'
+  equivalent: >-
+    11573
+  related: >-
+    11572
+- id: remainder-homeomorphisms
+  code: Tr
+  tier: two-sided
+  statement: 'Every autohomeomorphism of βℕ∖ℕ is induced by a bijection between cofinite subsets of ℕ.'
+  related: >-
+    0104 0193 0385 0565 1261 1305 1693 1740 1745 2142 2144 2155 2557 2559 3000 3011 3424 3733 4250
+    4506 4617 11163
+- id: small-spaces-weight
+  tier: extended
+  statement: 'Every space of size less than 𝔠 has weight at most 𝔠.'
+  reduction: '2^κ ≤ 𝔠 for every κ < 𝔠'
+  negation: >-
+    10898
+- id: special-aronszajn-tree
+  tier: extended
+  statement: 'No special Aronszajn tree is countably paracompact in the tree topology.'
+  equivalent: >-
+    2576
+- id: first-countable-l-space
+  tier: extended
+  statement: 'Every regular hereditarily Lindelöf space with a point-countable base is separable.'
+  negation: >-
+    2130
+- id: dense-countably-compact-extension
+  tier: extended
+  statement: 'Every first countable Tychonoff space of weight less than 𝔠 embeds densely in a first countable countably compact Tychonoff space.'
+  equivalent: >-
+    1726
+- id: efimov
+  tier: reserve
+  statement: 'Every infinite compact Hausdorff space contains βℕ or a nontrivial convergent sequence.'
+  equivalent: >-
+    0001
+  negation: >-
+    1775 4523
+  related: >-
+    0107 0289 0595 1008 1339 1701 3039 5003 7112 7214 7242 7258 7862 7876 8153 8159 8721
+- id: s-spaces
+  tier: reserve
+  statement: 'Every regular hereditarily separable space is Lindelöf.'
+  negation: >-
+    7156 7331
+  related: >-
+    0065 0214 0257 0357 0726 0744 0871 1728 2128 3038 3389 4825 5151 6847 7079 7086 7184 7352 7354
+    7365 7441 7527 7657 7690 7708 7717 7763 7821 7834 7835 7847 7877 7885 7898 7939 7970 7982 8039
+    8081 8114 8252 8407 8411 8424 8443 8468 8596 8612 8626 8644 8937 9244 9561 9635 9695 9864 9907
+    10456
+- id: normal-moore
+  tier: reserve
+  statement: 'Every normal Moore space is metrizable.'
+  related: >-
+    0069 0177 0952 0953 1254 1699 2117 2123 2131 2561 4074 4331
+- id: dowker
+  tier: reserve
+  statement: 'There is no Dowker space of size ℵ₁.'
+  related: >-
+    0003 0038 0099 0363 0551 0556 0753 0754 4267 9723 9816 10413 11463
+- id: small-countably-compact
+  tier: reserve
+  statement: 'Every separable first countable countably compact Hausdorff space is compact.'
+  negation: >-
+    0008 5207
+  related: >-
+    0126 0132 0185 0190 0262 0369 0376 0552 0591 0732 0733 0979 1013 2115 2119 2127 2132 2582 2968
+    3421 3703 3787 3793 5210
+- id: box-products
+  tier: reserve
+  statement: 'The countable box power of the real line is normal.'
+  equivalent: >-
+    0062
+  related: >-
+    0037 0095 0125 0358 2960 3404 4616 4748 4942 4943
+- id: perfect-locally-connected-compacta
+  tier: reserve
+  statement: 'Every perfectly normal locally connected compact Hausdorff space is metrizable.'
+  equivalent: >-
+    0399
+  negation: >-
+    1781 5012 5226
+  related: >-
+    1018 5010 5013 5181 5230 5240 5248 5252 5310 5336
+- id: perfect-locally-compact-paracompact
+  tier: reserve
+  statement: 'Every perfectly normal locally compact Hausdorff space is paracompact.'
+  negation: >-
+    0557 7006 7587
+  related: >-
+    2110 3717
+- id: small-diagonal
+  tier: reserve
+  statement: 'Every compact Hausdorff space with a small diagonal is metrizable.'
+  equivalent: >-
+    0041
+  related: >-
+    1295
+- id: productively-lindelof
+  tier: reserve
+  statement: 'Every regular Lindelöf space has a Lindelöf product with the irrationals.'
+  related: >-
+    0006 0266 0544 0815 1715 1716 1717
+- id: katetov-squares
+  tier: reserve
+  statement: 'Every compact Hausdorff space with a hereditarily normal square is metrizable.'
+  negation: >-
+    3444
+  related: >-
+    0213 0578 2186
+- id: homogeneous-compacta
+  tier: reserve
+  statement: 'Every countably tight homogeneous compact Hausdorff space is first countable.'
+  equivalent: >-
+    0189
+  related: >-
+    0401 0406 1367 2205
+- id: linearly-lindelof
+  tier: reserve
+  statement: 'Every first countable linearly Lindelöf Tychonoff space is Lindelöf.'
+  equivalent: >-
+    0745
+  negation: >-
+    2979 3695
+  related: >-
+    0362 1265 2580 2592 2948
+- id: topological-groups
+  tier: reserve
+  statement: 'Every extremally disconnected Hausdorff topological group is discrete.'
+  negation: >-
+    0005
+  related: >-
+    0299 0324 0458 0555 0684 0807 0872 0886 0902 1568 1961 1996 2986 7827 8759 8903 8968 8993 9146
+    9292 9365 9545 10001
+- id: ccc-products
+  tier: extended
+  statement: 'The product of two ccc spaces is ccc.'
+  related: >-
+    0355 0370 0524 0541 1252
+- id: l-spaces-and-weight
+  tier: reserve
+  statement: 'Every regular hereditarily Lindelöf space has weight at most 𝔠.'
+  related: >-
+    2264 2547 2585 4070 7892 8057 8164 8438 8566 8958 8976 9001 9221 9492 9503 9538 10104 10790
+    10812 11126 11332
+- id: ccc-compacta-separable
+  tier: extended
+  statement: 'Every countably tight ccc compact Hausdorff space is separable.'
+  related: >-
+    1262 1356 1681 1776 2099 2553 3080 4820 4821 4822 4841 4842 4843 5814 5815 5816 5817 5818 5819
+    5820 5821 5822 5823 5824 5825 5826 5827 5828 5829 5830 5831 5884 5885 5886 5887 5888 5889 5890
+    5891 5892 5893 5894 5895 5896 5897 5898 5899 5900 5901 5902 5903 5904
+- id: compactness-of-products
+  tier: reserve
+  statement: 'Every product of sequentially compact Tychonoff spaces is countably compact.'
+  related: >-
+    0011 0547 0731 0735 0742 2543 2952
+- id: biconnected
+  tier: reserve
+  statement: 'Every Polish biconnected space with more than one point has a dispersion point.'
+  related: >-
+    0169 4858 5395
+- id: toronto
+  tier: reserve
+  statement: 'Every Hausdorff Toronto space is discrete.'
+  related: >-
+    0035 0359 1260 11568 11569
+- id: remainder-points
+  tier: set-aside
+  scope: 'Existence and character of special points of βℕ∖ℕ and other spaces of ultrafilters.'
+  related: >-
+    0014 0070 0103 0134 0136 0194 0345 0346 0384 0386 0388 0559 0734 0759 0943 0981 0987 0990 1306
+    1398 1731 1732 1735 1737 1746 2113 2141 2147 2148 2149 2598 2599 2692 3003 3423 3673 3734
+- id: continuous-images-of-the-remainder
+  tier: set-aside
+  scope: 'Images, closed subspaces and absolutes of βℕ∖ℕ.'
+  related: >-
+    0043 0130 0196 0197 0275 0277 0278 0560 0561 0760 1303 1304 1312 1692 2146 2555 4273
+- id: manifolds
+  tier: set-aside
+  scope: 'Manifolds of weight above ℵ₁ and related bounds.'
+  related: >-
+    0529 0736 2549
+- id: dense-sets-and-homogeneity
+  tier: set-aside
+  scope: 'Countable dense homogeneity and Baumgartner-type statements.'
+  related: >-
+    0096 0523 1024 1796 2120 2654 3800 3801 3802 4077 4255
+- id: scattered-height
+  tier: set-aside
+  scope: 'Heights and widths of scattered compact and locally compact spaces.'
+  related: >-
+    0060 0092 0351 0522 1679 2102 2103 3667 4060
+- id: function-spaces
+  tier: set-aside
+  scope: 'Properties of C_p(X) and products of function spaces.'
+  related: >-
+    0228 0447 0642 0845 1106 1113 1326 1469 1470 2163
+- id: below-continuum
+  tier: set-aside
+  scope: 'Existence of a space of size less than 𝔠 with a property no countable space has. CH refutes it for size reasons alone.'
+  related: >-
+    8688 8698 8699 8907 8962 9047 9315 9362 9383 9510 9600 9669 9788 10161 10830 10953 11102
+- id: other-topology
+  tier: set-aside
+  scope: 'Remaining topological statements, each on its own.'
+  related: >-
+    0143 0258 0352 0356 0389 0396 0397 0518 0519 0525 0571 0576 0762 0915 0949 1010 1021 1266 1284
+    1285 1733 1753 1758 1820 2134 2166 2174 2183 2194 2223 2225 2623 2633 2672 2946 3024 3395 3726
+    3736 3855 4058 4059 4062 4063 4245 4278 4292 4810 11191 11268 11290 11294 11298 11303 11342
+    11366 11471
+- id: combinatorics
+  tier: set-aside
+  scope: 'Statements about cardinals, filters, almost disjoint families, trees, ideals, forcing axioms or Banach spaces.'
+  related: >-
+    0010 0034 0046 0047 0061 0071 0089 0093 0094 0106 0129 0135 0137 0144 0188 0191 0220 0255 0279
+    0288 0360 0394 0425 0542 0558 0575 0579 0584 0625 0723 0748 0784 0942 0944 0973 0982 1002 1012
+    1160 1239 1240 1282 1293 1300 1320 1321 1329 1396 1535 1664 1665 1684 1706 1712 1729 1730 1738
+    1741 1747 1768 1831 2100 2107 2172 2173 2242 2526 2560 2593 2622 2626 2693 2694 2984 2989 2991
+    2992 2998 3015 3282 3374 3396 3397 3399 3400 3401 3403 3416 3578 3649 3669 3675 3729 3730 3844
+    3845 4045 4252 4258 4620 4749 11265
+
+# Rules used for the truth table. Lower-case hyphenated names are axioms of
+# forcing_discovery.py, short codes are the properties above, ~ negates.
+# Kind lean: the implication is proved in Lean. Kind ordinary: a published
+# result or an argument in the note.
+rules:
+- {rule: 'ch => ~L', kind: lean}
+- {rule: 'ch => ~Co', kind: lean}
+- {rule: 'binary-souslin-tree => ~L', kind: lean}
+- {rule: 'splitting-number-aleph-one, ~ch => ~I', kind: lean}
+- {rule: 'D, ~BN => ~I', kind: lean}
+- {rule: 'BN => ~L', kind: lean}
+- {rule: 'martins-axiom-sigma-centred, ~ch => ~Pa', kind: lean}
+- {rule: 'dominating-number-aleph-one => ~Mp', kind: ordinary}
+- {rule: 'tower-number-continuum => ~Mp', kind: ordinary}
+- {rule: '~bounding-number-aleph-one, continuum-aleph-two => ~Mp', kind: ordinary}
+- {rule: '~meagre-covering-aleph-one, continuum-aleph-two => ~Mp', kind: ordinary}
+- {rule: '~Me => ~Mp', kind: ordinary}
+- {rule: 'ch => BN', kind: lean}
+- {rule: '~ch => ~BN', kind: lean}
+- {rule: 'continuum-power-aleph-one => ~X', kind: lean}
+- {rule: '~continuum-power-aleph-one => X', kind: lean}
+- {rule: 'splitting-number-aleph-one => D', kind: lean}
+- {rule: '~splitting-number-aleph-one => ~D', kind: lean}
+- {rule: 'tower-number-aleph-one => ~C', kind: lean}
+- {rule: '~tower-number-aleph-one => C', kind: lean}
+- {rule: 'bounding-number-aleph-one => ~Hu', kind: lean}
+- {rule: '~bounding-number-aleph-one => Hu', kind: lean}
+- {rule: 'dominating-number-aleph-one => ~Me', kind: lean}
+- {rule: '~dominating-number-aleph-one => Me', kind: lean}
+- {rule: 'meagre-covering-aleph-one => ~R', kind: lean}
+- {rule: '~meagre-covering-aleph-one => R', kind: lean}
+- {rule: 'meagre-uniformity-aleph-one => ~M', kind: lean}
+- {rule: '~meagre-uniformity-aleph-one => M', kind: lean}
+- {rule: 'borel-conjecture => Z', kind: lean}
+- {rule: 'martins-axiom-aleph-one => Co', kind: lean}
+- {rule: '~martins-axiom-aleph-one => ~Co', kind: ordinary}
+- {rule: 'binary-souslin-tree => ~O', kind: lean}
+- {rule: 'martins-axiom-aleph-one => O', kind: lean}
+- {rule: 'ch => Pa', kind: lean}
+- {rule: 'martins-axiom-aleph-one => L', kind: lean}
+- {rule: 'martins-axiom-aleph-one => N', kind: lean}
+- {rule: 'diamond => ~N', kind: lean}
+- {rule: 'martins-axiom-aleph-one => K', kind: lean}
+- {rule: 'tower-number-continuum => T', kind: lean}
+- {rule: 'splitting-number-aleph-one, continuum-power-aleph-one => ~T', kind: lean}
+- {rule: 'pfa, tower-number-continuum => A', kind: lean}
+- {rule: 'diamond => ~A', kind: lean}
+- {rule: 'pfa, tower-number-continuum => B', kind: lean}
+- {rule: 'diamond => ~B', kind: lean}
+- {rule: 'oca => J', kind: lean}
+- {rule: 'martins-axiom-aleph-one, nsv-tower => ~J', kind: lean}
+- {rule: 'sigma-centred-nsv-tower, martins-axiom-sigma-centred, ~ch => ~J', kind: lean}
+- {rule: 'cohen-two-columns => V', kind: lean}
+- {rule: 'diamond => ~V', kind: lean}
+- {rule: 'diamond-for-stationary-systems => Hp', kind: lean}
+- {rule: 'binary-souslin-tree, martins-axiom-sigma-centred, continuum-aleph-two => ~Hp', kind: lean}
+- {rule: 'diamond-for-stationary-systems => F', kind: lean}
+- {rule: 'martins-axiom-sigma-centred, ~ch => ~F', kind: lean}
+- {rule: 'miller-principles => Mp', kind: lean}
+- {rule: 'laver-principles => Al', kind: lean}
+- {rule: 'oca => Tr', kind: lean}
+- {rule: 'BN => X', kind: lean}
+- {rule: 'BN => D', kind: lean}
+- {rule: 'BN => ~C', kind: lean}
+- {rule: 'BN => ~Me', kind: lean}
+- {rule: 'BN => ~M', kind: lean}
+- {rule: 'BN => I', kind: lean}
+- {rule: 'BN => ~Mp', kind: lean}
+- {rule: 'BN => ~Al', kind: lean}
+- {rule: 'BN => ~Tr', kind: lean}
+- {rule: 'BN => Pa', kind: lean}
+- {rule: 'X => E', kind: lean}
+- {rule: 'X => T', kind: lean}
+- {rule: 'X => J', kind: lean}
+- {rule: 'C => ~D', kind: lean}
+- {rule: 'C => Hu', kind: lean}
+- {rule: 'C => R', kind: lean}
+- {rule: 'C => ~E', kind: lean}
+- {rule: '~D => M', kind: lean}
+- {rule: '~D => Me', kind: lean}
+- {rule: 'Hu => M', kind: lean}
+- {rule: 'Hu => Me', kind: lean}
+- {rule: 'R => Me', kind: lean}
+- {rule: 'R => ~Z', kind: lean}
+- {rule: 'Z => Hu', kind: lean}
+- {rule: 'K => Hu', kind: lean}
+- {rule: 'Co => C', kind: ordinary}
+- {rule: 'Co => O', kind: ordinary}
+- {rule: 'Co => L', kind: ordinary}
+- {rule: 'Co => N', kind: ordinary}
+- {rule: 'Co => K', kind: ordinary}
+- {rule: 'L => O', kind: ordinary}
+- {rule: 'Pa => ~Me', kind: ordinary}
+- {rule: 'F => E', kind: ordinary}
+
+# Values read from the table in notes/forcing/topological-extremes.md (ordinary arguments there),
+# or, for N and Pa, from the source named.
+recorded:
+- {property: E, holds: ['2', '3', '9', 9b, 9d, '11', '13', A, B]}
+- {property: D, holds: ['11', 11a, '13', 13a]}
+- {property: C, fails: ['7b']}
+- {property: R, holds: ['7b']}
+- {property: M, fails: ['13', 13a]}
+- {property: T, fails: ['10', '11']}
+- {property: N, fails: [B]}  # parametrized diamonds, cited in topological-extremes.md
+- {property: Z, fails: [9d, 9e]}  # universe-combinations.md, random reals keep sets of strong measure zero
+- {property: Pa, holds: ['9', 9a]}  # Miller 1980, cited in content/axioms/interval-aleph-one-closed-partition.md
+- {property: Pa, holds: [B, B1]}  # Moore, Hrusak and Dzamonja, Theorems 6.6 and 7.6

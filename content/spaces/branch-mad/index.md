@@ -1,6 +1,8 @@
 ---
 name: Noetherian space with almost disjoint blocks and binary branches
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨.none⟩"}
 lean:
   type: TopologyByExample.BranchMAD.Space
   module: TopologyByExample.Spaces.BranchMAD

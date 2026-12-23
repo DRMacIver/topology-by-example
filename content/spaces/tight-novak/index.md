@@ -1,6 +1,8 @@
 ---
 name: 'Countable tightness modification of Novák’s space'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "(isEmpty_or_nonempty _).resolve_left fun _ ↦ TopologyByExample.TightNovak.not_finite inferInstance"}
 lean:
   type: TopologyByExample.TightNovak.Space
   module: TopologyByExample.Spaces.TightNovak

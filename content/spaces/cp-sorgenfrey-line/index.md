@@ -4,6 +4,8 @@ aliases: [Pointwise function space on the Sorgenfrey line]
 construction:
   operator: pointwise-function-space
   args: [sorgenfrey-line, real-line]
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨⟨ContinuousMap.const _ default⟩⟩"}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace TopologyByExample.SorgenfreyLine ℝ
   module: TopologyByExample.Theorems.CpTightness

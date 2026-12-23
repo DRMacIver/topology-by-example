@@ -368,7 +368,7 @@ def _inline(rng: random.Random) -> str:
 def _block(rng: random.Random) -> str:
     """A block of a kind that ``_PageAndResources`` reads at once, or some text."""
     gap = lambda: rng.choice(["", " ", "\n"])
-    kind = rng.randrange(10)
+    kind = rng.randrange(11)
     if kind == 6:  # (a page's header, navigation and footer: each is taken apart once and kept)
         tag, start = rng.choice([("header", '<header class="site-header">'), ("nav", '<nav id="site-nav" aria-label="s">'),
                                  ("nav", '<nav id="site-nav">'), ("footer", "<footer>")])
@@ -387,9 +387,15 @@ def _block(rng: random.Random) -> str:
                         for _ in range(rng.randint(0, 3)))
         return (f"""<ul{rng.choice(['', ' class="uses"', ' id="u"'])}>{gap()}{items}"""
                 f"""{rng.choice(['', '', '', 'x', '<ul><li>x</li></ul>'])}</ul>""")
-    if kind == 0:
+    def row() -> str:
         cells = "".join(f"<{t}>{_inline(rng)}</{t}>{gap()}" for t in rng.choices(["td", "th"], k=rng.randint(0, 3)))
         return f"""<tr{rng.choice(['', ' class="q"', ' data-filter="a b"'])}>{gap()}{cells}</tr>"""
+
+    if kind == 0:
+        return row()
+    if kind == 10:
+        rows = "".join(row() + gap() for _ in range(rng.randint(0, 3)))
+        return f"""<tbody>{gap()}{rows}{rng.choice(['', '', '', 'x', '<tbody></tbody>'])}</tbody>"""
     if kind == 1:
         return '<p class="combo-values">' + "".join(
             f'<span class="has"><span class="sign" aria-hidden="true">+</span><span class="sr-only">{rng.choice("x{%")}'
@@ -407,7 +413,7 @@ def _block(rng: random.Random) -> str:
 
 
 def test_blocks_read_at_once():
-    """Table rows, derivations and lists of every kind, which the Python scan reads by one expression each."""
+    """Table rows and bodies, derivations and lists of every kind, which the Python scan reads by one expression each."""
     rng = random.Random(3)
     handled = left = 0
     for _ in range(6000):

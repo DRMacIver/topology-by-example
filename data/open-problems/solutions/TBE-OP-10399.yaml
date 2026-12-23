@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10399
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DispersionCones.curated100Frontier10399
+notes: >-
+  The positive-height Cantor dispersion cone has a dispersion point, so it is biconnected. It
+  is locally relatively compact but not pseudocompact. The proof uses no hypothesis beyond
+  ZFC. The witness was already in the library. Not claimed as new.
+points: 10

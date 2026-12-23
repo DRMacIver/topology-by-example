@@ -13,7 +13,7 @@ forms:
 ---
 ## Definition
 
-Use the [Swingle space $W$, its point $p$, the radial graph $G$, and the maximal filter $\mathcal F$](../swingle-power-global/index.md), taking $D$ to be the disjoint sum of the [continuum power of the discrete naturals](../naturals-continuum-power/index.md) and [Scott’s modified Arens square](../scott-arens-square/index.md). Thus $Y$ consists of the graph over $W\setminus\{p\}$ together with a copy of $D$ at cone height one over $p$. The original neighbourhoods are those from the product of $W$ and the [uniform cone](../../operators/uniform-cone.md) over $D$.
+Use the [Swingle space $W$, its point $p$, the radial graph $G$, the maximal filter $\mathcal F$ and its members $H_0\supseteq H_1\supseteq\cdots$](../swingle-power-global/index.md), taking $D$ to be the disjoint sum of the [continuum power of the discrete naturals](../naturals-continuum-power/index.md) and [Scott’s modified Arens square](../scott-arens-square/index.md). Thus $Y$ consists of the graph over $W\setminus\{p\}$ together with a copy of $D$ at cone height one over $p$. The original neighbourhoods are those from the product of $W$ and the [uniform cone](../../operators/uniform-cone.md) over $D$.
 
 The **local Swingle expansion with a modified Arens square summand** has underlying set $Y$. At each graph point the basic neighbourhoods are the sets $O\cap H$ containing it, where $O$ is originally open in $G$ and $H\in\mathcal F$. At each fibre point use all its original open neighbourhoods. These local bases define a topology because $G$ is originally open and $\mathcal F$ is closed under finite intersections.
 

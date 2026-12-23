@@ -23,3 +23,7 @@ every [simply connected](simply-connected.md) space and every
 connected space with both an
 [abelian fundamental group](abelian-fundamental-group.md) and trivial first
 homology is simply connected.
+
+## Motivation
+
+For a path connected space, trivial first homology says that the fundamental group equals its commutator subgroup. This is weaker than [simple connectedness](../theorems/simply-connected-implies-trivial-first-homology.md): the [Higman ray](../spaces/higman-ray/index.md) has trivial first homology but is not simply connected. Every [acyclic](../theorems/acyclic-implies-trivial-first-homology.md) space has the property.

@@ -547,11 +547,21 @@ def _in_orbit(v: int, targets: list[int], generators: list[list[int]]) -> bool:
     return False
 
 
+try:
+    from topology_by_example._query import poset_canonical as _NATIVE_CANONICAL
+except Exception:
+    _NATIVE_CANONICAL = None
+
+
 def canonical(down: Order, budget: int = 4000) -> Canon:
     """Canonical relabelling (exact within `budget` search nodes)."""
     n = len(down)
     if n == 0:
         return Canon((), (), True, _digest(0, ()))
+    if _NATIVE_CANONICAL is not None:
+        labels, enc_list, exact = _NATIVE_CANONICAL(n, list(down), budget)
+        encoding = tuple(enc_list)
+        return Canon(relabel(down, labels), encoding, exact, _digest(n, encoding))
     lc, uc = cover_lists(down)
     depth, height_ = _depths(n, lc, uc, down)
     up = upper_sets(down)
@@ -1527,16 +1537,48 @@ def shorten_by_relator_products(presentation: Tietze) -> Tietze:
             break
         rotations = [symmetrise([r]) for r in result.rels]
         best = None
+        best_saved = 0
         for i, forms in enumerate(rotations):
             for j, others in enumerate(rotations):
                 if j == i:
                     continue
                 for left in forms:
+                    ll = len(left)
+                    if not ll:
+                        continue
+                    l0_inv = left[0] ^ 1
+                    l1_inv = left[-1] ^ 1
                     for right in others:
-                        product = cyclic_reduce(left + right)
-                        saved = len(left) - len(product)
-                        if saved > 0 and (best is None or saved > best[0]):
-                            best = (saved, i, product)
+                        rl = len(right)
+                        if not rl:
+                            continue
+                        # Both `left` and `right` are cyclically reduced, so `left + right`
+                        # can only cancel at the join `(left[-1], right[0])` or wrap-around
+                        # `(left[0], right[-1])`. Without any cancellation, `saved <= 0`.
+                        if right[0] != l1_inv and right[-1] != l0_inv:
+                            continue
+                        min_len = ll if ll < rl else rl
+                        k1 = 0
+                        while k1 < min_len and left[ll - 1 - k1] == (right[k1] ^ 1):
+                            k1 += 1
+                        k2 = 0
+                        rem = min_len - k1
+                        while k2 < rem and left[k2] == (right[rl - 1 - k2] ^ 1):
+                            k2 += 1
+                        total_cancel = k1 + k2
+                        if total_cancel < min_len:
+                            # Neither word is exhausted, so no further free/cyclic reduction
+                            # is possible: the exact reduced length is `ll + rl - 2 * total_cancel`.
+                            saved = (total_cancel << 1) - rl
+                            if saved > best_saved:
+                                best_saved = saved
+                                best = (saved, i, left[k2:ll - k1] + right[k1:rl - k2])
+                        else:
+                            product = cyclic_reduce(left + right)
+                            saved = ll - len(product)
+                            if saved > best_saved:
+                                best_saved = saved
+                                best = (saved, i, product)
         if best is None:
             break
         _, i, new = best

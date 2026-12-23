@@ -2,6 +2,7 @@
 name: Binary product
 arity: 2
 lean: "{arg1} × {arg2}"
+exchange: "⟨Homeomorph.prodComm _ _⟩"
 notation: '{arg1} \times {arg2}'
 phrase: "the product of {arg1} and {arg2}"
 ---

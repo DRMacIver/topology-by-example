@@ -15,6 +15,7 @@ pub struct StatusCounts {
     pub cond_witness_only: usize,
     pub cond_refuted_only: usize,
     pub unresolved: usize,
+    pub pending: usize,
     pub open_problem: usize,
 }
 
@@ -27,14 +28,21 @@ impl StatusCounts {
         let cond_refuted_only =
             mask.and_count(&table.status_bits[RowStatus::CondRefutedOnly.as_index()]);
         let unresolved = mask.and_count(&table.status_bits[RowStatus::Unresolved.as_index()]);
+        let pending = mask.and_count(&table.status_bits[RowStatus::Pending.as_index()]);
         let open_problem = mask.and_count(&table.open_problem_bits);
         Self {
-            total: zfc_witness + independent + cond_witness_only + cond_refuted_only + unresolved,
+            total: zfc_witness
+                + independent
+                + cond_witness_only
+                + cond_refuted_only
+                + unresolved
+                + pending,
             zfc_witness,
             independent,
             cond_witness_only,
             cond_refuted_only,
             unresolved,
+            pending,
             open_problem,
         }
     }
@@ -445,20 +453,20 @@ pub fn group_by(
     prop_indices: &[usize],
 ) -> Vec<GroupRow> {
     let total_selected = selected_mask.count();
-    let mut groups: BTreeMap<Vec<bool>, (usize, [usize; 6])> = BTreeMap::new();
+    let mut groups: BTreeMap<Vec<bool>, (usize, [usize; 7])> = BTreeMap::new();
 
     // Visit every row in `scope_mask | selected_mask` once.
     let union = scope_mask.or(selected_mask);
     for r in union.iter_ones() {
         let key: Vec<bool> = prop_indices.iter().map(|&p| table.row_prop(r, p)).collect();
-        let entry = groups.entry(key).or_insert((0, [0; 6]));
+        let entry = groups.entry(key).or_insert((0, [0; 7]));
         if selected_mask.get(r) {
             entry.0 += 1;
         }
         if scope_mask.get(r) {
             entry.1[table.row_statuses[r].as_index()] += 1;
             if table.open_problem_bits.get(r) {
-                entry.1[5] += 1;
+                entry.1[6] += 1;
             }
         }
     }
@@ -467,13 +475,14 @@ pub fn group_by(
         .into_iter()
         .map(|(assignment, (sel, st))| {
             let breakdown = StatusCounts {
-                total: st[0] + st[1] + st[2] + st[3] + st[4],
+                total: st[..6].iter().sum(),
                 zfc_witness: st[0],
                 independent: st[1],
                 cond_witness_only: st[2],
                 cond_refuted_only: st[3],
                 unresolved: st[4],
-                open_problem: st[5],
+                pending: st[5],
+                open_problem: st[6],
             };
             let selected_frac = if total_selected > 0 {
                 sel as f64 / total_selected as f64
@@ -1097,6 +1106,7 @@ pub struct RowDetail {
     pub zfc_recipe: Option<String>,
     pub cond_witnesses: Vec<(Vec<String>, String)>,
     pub cond_refutations: Vec<(Vec<String>, String)>,
+    pub pending_on: Vec<String>,
     pub nearest_witness_dist: Option<usize>,
     pub nearest_witness_recipe: Option<String>,
     pub nearest_witness_flips: Vec<(String, bool)>,
@@ -1197,6 +1207,7 @@ pub fn list_rows(
                 zfc_recipe: table.zfc_recipes.get(&r).cloned(),
                 cond_witnesses,
                 cond_refutations,
+                pending_on: table.pending_on.get(&r).cloned().unwrap_or_default(),
                 nearest_witness_dist,
                 nearest_witness_recipe,
                 nearest_witness_flips,
@@ -2246,6 +2257,7 @@ mod tests {
                 zfc_recipe: None,
                 cond_witnesses: vec![],
                 cond_refutations: vec![],
+                pending_on: vec![],
             })
             .collect();
         StudyTable::build(

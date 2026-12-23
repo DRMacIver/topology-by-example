@@ -25,6 +25,10 @@ Equivalently, every closed discrete subset of $X$ is finite, since a subset has
 no accumulation point exactly when it is closed and discrete (see
 [countable extent](countable-extent.md)).
 
+## Motivation
+
+Limit point compactness is the conclusion of the Bolzano–Weierstrass theorem: every infinite set has an accumulation point. It is implied by [countable compactness](../theorems/countably-compact-implies-limit-point-compact.md), and for [T₁](../theorems/t1-limit-point-compact-implies-countably-compact.md) spaces the two are equivalent. Without T₁ they differ: the [right order topology on the reals](../spaces/right-order-reals/index.md) is limit point compact but not countably compact. The property implies [countable extent](../theorems/limit-point-compact-implies-countable-extent.md).
+
 ## Conventions
 
 - Some authors call this property "weakly countably compact".

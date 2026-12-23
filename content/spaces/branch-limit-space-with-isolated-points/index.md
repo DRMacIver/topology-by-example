@@ -3,6 +3,7 @@ name: Space of branches and limits with isolated points
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.BranchLimits.not_countablyMetacompact_sum)"}
 lean:
   type: TopologyByExample.BranchLimits.SumSpace
   module: TopologyByExample.Spaces.BranchLimits

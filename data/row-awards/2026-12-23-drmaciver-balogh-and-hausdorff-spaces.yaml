@@ -1,0 +1,17 @@
+id: 2026-12-23-drmaciver-balogh-and-hausdorff-spaces
+date: "2026-12-23"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.6
+scope: all
+base_snapshot: 2026-12-23-0134-1751aad99
+head_snapshot: 2026-12-23-0203-04892e281
+delta_bits_mature: 0.009745
+points: 29
+commit: 04892e281
+notes: >-
+  David R. MacIver directed two contributions (Claude Code), merged together in
+  #1713: the spaces settled in #1700, and the fifty Hausdorff spaces and product
+  theorems of #1705. They are the only changes to the theory between the two
+  measurements.

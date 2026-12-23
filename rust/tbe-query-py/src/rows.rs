@@ -31,6 +31,7 @@ fn status_counts_to_py<'py>(py: Python<'py>, c: StatusCounts) -> PyResult<Bound<
     d.set_item("cond_witness_only", c.cond_witness_only)?;
     d.set_item("cond_refuted_only", c.cond_refuted_only)?;
     d.set_item("unresolved", c.unresolved)?;
+    d.set_item("pending", c.pending)?;
     d.set_item("open_problem", c.open_problem)?;
     Ok(d)
 }
@@ -46,6 +47,7 @@ fn row_detail_to_py<'py>(py: Python<'py>, r: RowDetail) -> PyResult<Bound<'py, P
     d.set_item("zfc_recipe", r.zfc_recipe)?;
     d.set_item("cond_witnesses", r.cond_witnesses)?;
     d.set_item("cond_refutations", r.cond_refutations)?;
+    d.set_item("pending_on", r.pending_on)?;
     d.set_item("nearest_witness_dist", r.nearest_witness_dist)?;
     d.set_item("nearest_witness_recipe", r.nearest_witness_recipe)?;
     d.set_item("nearest_witness_flips", r.nearest_witness_flips)?;
@@ -94,6 +96,7 @@ fn study_summary_to_py<'py>(py: Python<'py>, t: &StudyTable) -> PyResult<Bound<'
     d.set_item("cond_witness_only", counts.cond_witness_only)?;
     d.set_item("cond_refuted_only", counts.cond_refuted_only)?;
     d.set_item("unresolved", counts.unresolved)?;
+    d.set_item("pending", counts.pending)?;
     d.set_item("open_problem", counts.open_problem)?;
     d.set_item("zfc_open", counts.unresolved + counts.cond_witness_only + counts.cond_refuted_only)?;
     d.set_item("checked_resolved", counts.total - counts.unresolved)?;
@@ -141,6 +144,7 @@ fn parse_study_from_py(obj: &Bound<'_, PyDict>) -> PyResult<StudyTable> {
             zfc_recipe,
             cond_witnesses,
             cond_refutations,
+            pending_on: rd.get_item("pending_on")?.map(|x| x.extract()).transpose()?.unwrap_or_default(),
         });
     }
 

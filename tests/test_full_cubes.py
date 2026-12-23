@@ -306,6 +306,9 @@ def test_independent_contexts_hidden_variables_and_minimal_cores():
         assert sat.obstruction({"a": False, "b": True}) is None
         result = sat.probe({"a": True}, samples=5, seed=7)
         assert result["excluded"]["b"] == bad and "c" in result["pending"]
+        # Leave uncounted properties out of the possible additions, but not out of the theory.
+        result = sat.probe({"a": True}, samples=5, seed=7, properties=["a", "b", "c"])
+        assert result["excluded"] == {"b": bad} and result["pending"] == ["c"]
     with pytest.raises(ValueError, match="inconsistent"):
         Frontier(th, [((), [(1,), (-1,)])])
 
@@ -1271,9 +1274,9 @@ def _check_marked_euler_matrix(real_content):
             replay_euler_matrix(engine, dict(sample, axes=["aspherical"]))
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
-        # Six suppliers gained known signs. The same inputs now compress
-        # to three fewer terms in the marked family.
-        assert inputs == 546 and len(terms) == 533 and "0" * 99 in terms
+        # The number of terms depends on the known signs of the suppliers,
+        # and can move either way when more signs become known.
+        assert inputs == 546 and len(terms) == 524 and "0" * 99 in terms
         joint = json.loads((directory / "covers/orbit33.json").read_text())
         parent = json.loads((directory / "orbit-euler32.json").read_text())
         assert set(joint["axes"]) == set(parent["changes"]) | {FG}
@@ -1297,9 +1300,7 @@ def _check_marked_euler_split_main(real_content):
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
         assert axis == "h-space" and inputs == 1188
-        # The pointwise weight bound settles more signs for Cₚ([0, ω₁])
-        # and its extensions and products, making one neutral term redundant.
-        assert len(neutral) == 296 and len(changed) == 611
+        assert len(neutral) == 303 and len(changed) == 603
         assert "0" * 99 in neutral & changed
 
 
@@ -1388,8 +1389,8 @@ def _check_doubled_star_refinements(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (10_963_726_336, 11_128_946_688, 10_015_199_232)
-        assert coarse_count + fine_count - overlap == 12_077_473_792
+        assert (coarse_count, fine_count, overlap) == (12_329_889_792, 12_582_391_808, 11_275_436_032)
+        assert coarse_count + fine_count - overlap == 13_636_845_568
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
@@ -1421,8 +1422,8 @@ def _check_doubled_star_refinements(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (16_125_061_120, 18_527_542_016, 16_091_488_256)
-        assert coarse_count + fine_count - overlap == 18_561_114_880
+        assert (coarse_count, fine_count, overlap) == (19_282_233_344, 22_254_278_144, 19_247_756_544)
+        assert coarse_count + fine_count - overlap == 22_288_754_944
 
 
 @pytest.mark.integration
@@ -1906,7 +1907,7 @@ def test_window_exchanges(real_content):
         for filename, projection, expected in (
             ("window37.json", union, 2_940_272_640),
             ("tight38.json", wide, 4_256_366_592),
-            ("twin40.json", wide | {"strongly-choquet", "radial"}, 6_665_404_416),
+            ("twin40.json", wide | {"strongly-choquet", "radial"}, 6_886_064_128),
         ):
             joint = json.loads((path.parent / "covers" / filename).read_text())
             axes = joint["axes"]

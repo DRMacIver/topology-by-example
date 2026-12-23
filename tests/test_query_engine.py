@@ -409,11 +409,129 @@ def test_unknown_with_conditional_and_open_problem_impact(synth_engine: QueryEng
     assert if_yes_ids.get("TBE-OP-0001") == "proved"
     assert if_yes_ids.get("TBE-OP-9999") == "proved"
     assert if_no_ids.get("TBE-OP-0001") == "disproved"
+    assert res["impact"]["incomplete"] is False
 
     # Under `assuming ~ch`, the CH conditional witness MUST NOT be returned!
     under_not_ch = synth_engine.run("assuming ~ch: exists(x, compact(x) & t2(x) & efimov(x))", sweep_axioms=True)
     assert under_not_ch["status"] == "unknown"
     assert not any("ch" in c["axioms"] for c in under_not_ch["conditional"])
+
+
+def test_cli_output_says_when_the_impact_is_incomplete(synth_engine: QueryEngine) -> None:
+    from topology_by_example.query import _format_human
+
+    res = synth_engine.run("exists(x, compact(x) & t2(x) & efimov(x))", timeout_ms=0)
+    assert res["impact"]["incomplete"] is False
+    assert "time limit" not in _format_human(res)
+
+    cut = {**res, "impact": {"if_yes": res["impact"]["if_yes"], "if_no": [], "incomplete": True}}
+    assert "The time limit was reached before every open problem was checked" in _format_human(cut)
+    # The warning matters most when nothing at all was listed.
+    empty = {**res, "impact": {"if_yes": [], "if_no": [], "incomplete": True}}
+    assert "The time limit was reached before every open problem was checked" in _format_human(empty)
+
+
+def test_cli_output_says_when_the_sweep_or_the_examples_are_incomplete(synth_engine: QueryEngine) -> None:
+    from topology_by_example.query import _format_human
+
+    sweep = "The time limit was reached before every consistent set of axioms was tried"
+    examples = "The time limit was reached before every example was checked"
+    statuses = {
+        "exists(x, compact(x) & connected(x))": "yes",
+        "forall(x, compact(x) -> metrizable(x) | ~metrizable(x))": "yes",
+        "forall(x, compact(x))": "no",
+        "|omega_1| < |I|": "independent",
+        "exists(x, compact(x) & t2(x) & efimov(x))": "unknown",
+    }
+    for query, status in statuses.items():
+        res = synth_engine.run(query, timeout_ms=0, max_witnesses=20, include_partial=True)
+        assert res["status"] == status
+        assert res["matches_incomplete"] is False
+        assert "time limit" not in _format_human(res)
+        cut = _format_human({**res, "matches_incomplete": True})
+        assert examples in cut and sweep not in cut
+        # Only an unknown answer can have lost a conditional one.
+        if status == "unknown":
+            assert res["conditional_incomplete"] is False
+            cut = _format_human({**res, "conditional": [], "conditional_incomplete": True})
+            assert sweep in cut and examples not in cut
+        else:
+            assert "conditional_incomplete" not in res
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(("query", "limits"), [
+    ("|omega_1| < |I|", range(1, 40, 2)),
+    ("exists(x, aleph_1 < |x|)", range(2, 160, 8)),
+    ("exists(x, compact(x) & t2(x) & aleph_1 < |x| & |x| < c)", range(5, 400, 20)),
+    ("exists(x, y, ~connected(x) & compact(y) & embeds(x, y))", range(2, 160, 8)),
+])
+def test_short_time_limits_never_cut_the_answer_silently(
+    real_kb_engine: QueryEngine, query: str, limits: range,
+) -> None:
+    lists = ("matches", "conditional_matches", "partial_matches", "yes_matches", "no_matches")
+
+    def run(timeout_ms: int) -> dict:
+        return real_kb_engine.run(query, timeout_ms=timeout_ms, max_witnesses=200, include_partial=True)
+
+    full = run(0)
+    assert not full["matches_incomplete"] and not full.get("conditional_incomplete")
+    # As above: check what holds whichever limits cut the answer. The Rust unit tests stop the
+    # work at every check in turn, without a clock.
+    for timeout_ms in limits:
+        try:
+            res = run(timeout_ms)
+        except TimeoutError:
+            continue
+        if not res.get("conditional_incomplete"):
+            assert res["status"] == full["status"]
+            assert res.get("conditional") == full.get("conditional")
+        if res["status"] == full["status"] and not res["matches_incomplete"]:
+            assert [res.get(k) for k in lists] == [full.get(k) for k in lists]
+
+
+@pytest.mark.integration
+def test_short_time_limits_never_cut_the_witnessed_profiles_silently(real_kb_engine: QueryEngine) -> None:
+    props = ["compact", "t2", "normal", "connected", "metrizable", "separable", "first-countable", "lindelof"]
+
+    def run(timeout_ms: int) -> dict:
+        return real_kb_engine.enumerate_profiles(
+            props, operators=["uniform-cone", "alexandroff-duplicate"], max_depth=2, enumerate_unwitnessed=False,
+            timeout_ms=timeout_ms)
+
+    full = run(0)
+    assert not full["witnessed_truncated"]
+    truncated = 0
+    for timeout_ms in (1, 2, 5, 10, 20, 50, 100):
+        res = run(timeout_ms)
+        truncated += res["witnessed_truncated"]
+        if not res["witnessed_truncated"]:
+            assert res["verified_witnessed"] == full["verified_witnessed"]
+    assert truncated
+
+
+@pytest.mark.integration
+def test_short_time_limits_never_cut_the_impact_silently(real_kb_engine: QueryEngine) -> None:
+    query = (
+        "exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x)"
+        " & not contains-beta-nat(x))"
+    )
+    full = real_kb_engine.run(query, timeout_ms=0)
+    assert full["status"] == "unknown"
+    assert full["impact"]["incomplete"] is False
+    assert full["impact"]["if_yes"] and full["impact"]["if_no"]
+    # Which limits time out, cut the lists or suffice depends on the machine, so check what holds
+    # for all of them. The Rust unit test covers an expired deadline deterministically.
+    for timeout_ms in range(5, 65, 3):
+        try:
+            res = real_kb_engine.run(query, timeout_ms=timeout_ms)
+        except TimeoutError:
+            continue
+        assert res["status"] == "unknown"
+        if not res["impact"]["incomplete"]:
+            assert res["impact"] == full["impact"]
+        for side in ("if_yes", "if_no"):
+            assert {p["id"] for p in res["impact"][side]} <= {p["id"] for p in full["impact"][side]}
 
 
 def test_describe_and_search(synth_engine: QueryEngine) -> None:
@@ -453,12 +571,19 @@ def _bg_kb_reference_check(request, real_content):
     # share them copy-on-write. Fork `ref_proc` BEFORE warming `native_index()` (which `ref_proc`
     # ignores under `TBX_KB_REFERENCE=1`) so the slowest child starts ~80ms earlier.
     import gc
+    from concurrent.futures import ThreadPoolExecutor
     from topology_by_example.content import prefetch_space_rows
     from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
-    prefetch_space_rows(real_content, real_content.spaces)
+    # Overlap GIL-releasing Rust `load_solutions_dir` with `prefetch_space_rows` and shut down
+    # the 1-thread executor cleanly BEFORE `os.fork()`.
     if DEFAULT_SOLUTIONS_PATH.is_dir():
-        load_solutions(DEFAULT_SOLUTIONS_PATH)
+        with ThreadPoolExecutor(max_workers=1) as _warm_pool:
+            _sol_fut = _warm_pool.submit(load_solutions, DEFAULT_SOLUTIONS_PATH)
+            prefetch_space_rows(real_content, real_content.spaces)
+            _sol_fut.result()
+    else:
+        prefetch_space_rows(real_content, real_content.spaces)
 
     def _spawn(is_ref: bool) -> tuple[int, int]:
         r_fd, w_fd = os.pipe()
@@ -566,8 +691,8 @@ def _real_kb_prefetched(request, real_kb_engine: QueryEngine) -> dict[tuple[str,
             ("forall(y, compact(y) & metrizable(y) & surjects(cell-like, cantor-set, y) -> dim(y) <= 1)", {"sweep_axioms": True}),
             ("exists(x, compact(x) & t2(x) & ~metrizable(x) & compact(vietoris(x)))", {"sweep_axioms": True}),
             ("exists(x, aleph_1 < |x|)", {"max_witnesses": 20, "include_partial": True}),
-            ("exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True}),
-            ("exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True}),
+            ("exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True, "timeout_ms": 30_000}),
+            ("exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True, "timeout_ms": 30_000}),
             ("exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))", {"sweep_axioms": True}),
             ("forall(x, forall(y, compact(x) & metrizable(x) & compact(y) & metrizable(y) & finite-dimensional(x) & surjects(cell-like, x, y) -> finite-dimensional(y)))", {"sweep_axioms": True}),
             ("normal(countable-box-product-reals)", {"sweep_axioms": True}),
@@ -769,18 +894,22 @@ def test_real_content_kb_queries(real_kb_engine: QueryEngine, _real_kb_prefetche
         sweep_axioms=True,
         max_witnesses=200,
         include_partial=True,
+        timeout_ms=30_000,
     )
     r_ef_prop = engine.run(
         "exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))",
         sweep_axioms=True,
         max_witnesses=200,
         include_partial=True,
+        timeout_ms=30_000,
     )
     assert r_ef_card["status"] == "unknown"
     assert r_ef_card["conditional_matches"] == r_ef_prop["conditional_matches"]
     assert len(r_ef_card["conditional_matches"]) >= 20
     assert r_ef_card["partial_matches"] == r_ef_prop["partial_matches"]
     assert len(r_ef_card["partial_matches"]) >= 5
+    assert r_ef_card["impact"]["incomplete"] is False
+    assert r_ef_prop["impact"]["incomplete"] is False
     assert r_ef_card["impact"] == r_ef_prop["impact"]
     assert any(p["id"] == "TBE-OP-0001" for p in r_ef_card["impact"]["if_yes"])
 

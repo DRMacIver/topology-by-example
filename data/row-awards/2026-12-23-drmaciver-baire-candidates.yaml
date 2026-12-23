@@ -1,0 +1,16 @@
+id: 2026-12-23-drmaciver-baire-candidates
+date: "2026-12-23"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.6
+scope: all
+base_snapshot: 2026-12-23-0019-9b4aaef76
+head_snapshot: 2026-12-23-0134-1751aad99
+delta_bits_mature: 0.001348
+points: 4
+commit: 1751aad99
+notes: >-
+  David R. MacIver directed the spaces and theorems about Baire spaces of #1699
+  (Claude Code), merged in #1711. They are the only change to the theory between
+  the two measurements.

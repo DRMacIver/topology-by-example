@@ -1,0 +1,26 @@
+---
+name: "Space of dyadic step functions with values in Roy's lattice without its lowest line, times the gated slalom continuum"
+construction:
+  operator: product
+  args: [dyadic-steps-roy-lattice-upper, gated-slalom-continuum]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+lean:
+  type: "TopologyByExample.DyadicSteps TopologyByExample.RoyLattice.Upper × TopologyByExample.GatedSlalom.Space"
+  module: TopologyByExample.Spaces.GatedSlalom
+forms:
+  subject: "the product of the space of dyadic step functions with values in Roy's lattice without its lowest line and the gated slalom continuum"
+---
+## Definition
+
+Let $L$ be [Roy's lattice without its lowest line](../roy-lattice-upper/index.md), and let $X$ be the [space of dyadic step functions with values in $L$](../dyadic-steps-roy-lattice-upper/index.md). Let $Y$ be the [gated slalom continuum](../gated-slalom-continuum/index.md). The space is the [product](../../operators/product.md) $X\times Y$.
+
+## Description
+
+The space $L$ is [countable](../roy-lattice-upper/countable.md), [first countable](../roy-lattice-upper/first-countable.md), [Urysohn](../roy-lattice-upper/urysohn.md), [semiregular](../roy-lattice-upper/semiregular.md) and [connected](../roy-lattice-upper/has-dispersion-point.md). Hence $X$ is [countable](../../theorems/dyadic-step-functions-countable.md), [first countable](../../theorems/dyadic-step-functions-first-countable.md), [Urysohn](../../theorems/dyadic-step-functions-urysohn.md), [semiregular](../../theorems/dyadic-step-functions-semiregular.md) and [connected](../../theorems/dyadic-step-functions-connected.md), and it is also [locally connected](../../theorems/dyadic-step-functions-locally-connected.md). Since it is countable and connected, it is [strongly connected](../../theorems/connected-countable-implies-strongly-connected.md): every continuous real function on $X$ is constant. The space $L$ has more than one point, and so has $X$, because it contains the constant functions with values in $L$. Hence $X$ is not functionally Hausdorff, because [strongly connected functionally Hausdorff spaces have at most one point](../../theorems/strongly-connected-functionally-hausdorff-implies-subsingleton.md). It is not regular either, because [connected regular T₁ spaces with more than one point are uncountable](../../theorems/regular-connected-uncountable.md).
+
+The space $Y$ is a [compact](../gated-slalom-continuum/compact.md) [Hausdorff](../gated-slalom-continuum/t2.md) space. It is [connected](../gated-slalom-continuum/connected.md) and [locally connected](../gated-slalom-continuum/locally-connected.md), and [every convergent sequence in it is eventually constant](../gated-slalom-continuum/sequentially-discrete.md), so [every path is constant](../../theorems/sequentially-discrete-implies-totally-path-disconnected.md) too. It satisfies [the countable chain condition](../gated-slalom-continuum/countable-chain-condition.md) but is [not separable](../gated-slalom-continuum/separable.md). The same holds for the product: it satisfies [the countable chain condition](../../theorems/product-countable-chain-condition-separable.md), because the countable space $X$ is separable, and it is [not separable](../../theorems/product-separable-second-factor.md). The space $Y$ contains [a copy of $\beta\mathbb N$](../gated-slalom-continuum/contains-beta-nat.md), so it [does not have countable tightness](../../theorems/contains-beta-nat-implies-not-countable-tightness.md), and [neither does the product](../../theorems/product-countable-tightness-factors.md).
+
+The product is [connected](../../theorems/product-connected.md) and [locally connected](../../theorems/product-locally-connected.md), but [every path in it is constant](../../theorems/product-totally-path-disconnected.md), since [countable T₁ spaces have only constant paths](../../theorems/countable-t1-implies-totally-path-disconnected.md). The compact Hausdorff space $Y$ is regular, and therefore [Urysohn](../../theorems/t0-regular-implies-urysohn.md) and [semiregular](../../theorems/regular-implies-semiregular.md). So the product is [Urysohn](../../theorems/product-urysohn.md) and [semiregular](../../theorems/product-semiregular.md). Because of $X$, it is [not regular](../../theorems/product-regular.md) and [not functionally Hausdorff](../../theorems/product-functionally-hausdorff.md).
+
+The space $X$ is [σ-compact](../../theorems/countable-implies-sigma-compact.md), because it is countable, and [pseudocompact](../../theorems/strongly-connected-implies-pseudocompact.md), because its continuous real functions are constant. Since $Y$ is compact, the product is [σ-compact](../../theorems/product-sigma-compact.md) and [pseudocompact](../../theorems/product-pseudocompact-compact-factor.md) too. It is [a countable union of nowhere dense sets](../../theorems/product-second-category-factors.md), because [$X$ is](../../theorems/dyadic-step-functions-not-second-category.md). It is [not countably paracompact](../../theorems/product-countably-paracompact-first-factor.md), since [first countable, countably paracompact Hausdorff spaces are regular](../../theorems/r1-first-countable-countably-paracompact-implies-regular.md) and $X$ is not regular.

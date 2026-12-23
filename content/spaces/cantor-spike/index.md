@@ -1,6 +1,9 @@
 ---
 name: "Cantor spike space"
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.CantorSpike.not_regularSpace)"}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.CantorSpike.not_regularSpace)"}
 lean:
   type: TopologyByExample.CantorSpike
   module: TopologyByExample.Spaces.SpikeSpace

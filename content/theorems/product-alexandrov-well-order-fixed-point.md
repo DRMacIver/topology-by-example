@@ -5,6 +5,7 @@ operator: product
 clauses:
   - [~arg1.alexandrov, ~arg1.fixed-point-property, ~arg2.hereditarily-connected, ~arg2.scattered, ~arg2.has-focal-point, result.fixed-point-property]
 lean_proof: fun _ _ _ _ _ ↦ TopologyByExample.WellOrderedProduct.fixed
+exchange: true
 status: lean
 lean: TopologyByExample.WellOrderedProduct.fixed
 ---
@@ -16,6 +17,8 @@ If $Y$ is [hereditarily connected](../properties/hereditarily-connected.md)
 and [scattered](../properties/scattered.md) with a
 [focal point](../properties/has-focal-point.md), then $X\times Y$
 has the fixed-point property.
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -33,3 +36,6 @@ If $x\le x'$, every candidate for $x'$ is one for $x$. Thus
 $a(x)\le a(x')$. This makes $a$ continuous, since the open sets
 are the lower sets. The continuous map $x\mapsto f(x,a(x))$ has
 a fixed point $b$. Now $(b,a(b))$ is fixed by $(f,g)$.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11325
+resolution: disproved
+date: "2026-12-22"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LineExtensions.not_triple299"
+points: 10
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/1672
+notes: >-
+  In a locally compact well-filtered space the second player answers with the interior of a
+  compact saturated neighbourhood of the marked point. A decreasing sequence of nonempty compact
+  saturated sets has a nonempty intersection.

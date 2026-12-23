@@ -1,0 +1,20 @@
+problem_id: TBE-OP-10547
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.NovakLevels.curated100Frontier10547
+notes: >-
+  Yes, in ZFC. Novák's recursion assigns to each countably infinite set B of ultrafilters on ℕ a
+  cluster point p(B) outside B, with the points p(B) distinct and nonprincipal and with no infinite
+  compact set among them. Give p(B) the level n if B contains exactly n principal ultrafilters, and
+  level zero if it contains infinitely many. Refine the subspace topology by declaring open the sets
+  of points of level at least n. These sets are dense and have empty intersection, so the space is
+  not a Baire space. An infinite set of the points contains a countably infinite set B with no
+  principal member, so it accumulates at p(B), which has level zero and hence unchanged
+  neighbourhoods; the space is therefore countably compact. Compact sets remain finite in the finer
+  topology. The space is also Hausdorff and totally separated. The proof uses no hypothesis beyond
+  ZFC and reuses the library's construction of Novák's space. Not claimed as new.
+points: 10

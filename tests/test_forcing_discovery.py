@@ -30,7 +30,7 @@ def test_every_forcing_axiom_is_bridged():
         elif aid == "borel-conjecture":
             assert b.kind == "consistent"
             assert b.declaration == "TopologyByExample.Forcing.borelConjectureConsistent"
-        elif aid == "pfa":
+        elif aid in {"oca", "pfa"}:
             assert b.kind == "relative-supercompact"
         else:
             assert b.kind == "independent"
@@ -60,7 +60,9 @@ def test_miller_principles_and_cardinal_characteristics():
             "meagre-covering-aleph-one",
         ]
     )
-    assert [m.id for m in res.pure_zfc_models] == ["model13-miller"]
+    assert [m.id for m in res.pure_zfc_models] == [
+        "model13-miller", "model13a-miller-large-power"
+    ]
     for opposite in (
         "ch",
         "~bounding-number-aleph-one",
@@ -85,7 +87,9 @@ def test_laver_principles_and_cardinal_characteristics():
     res = query_joint_consistency(
         ["laver-principles", "borel-conjecture", "~bounding-number-aleph-one", "~ch"]
     )
-    assert [m.id for m in res.pure_zfc_models] == ["model11-laver"]
+    assert [m.id for m in res.pure_zfc_models] == [
+        "model11-laver", "model11a-laver-large-power"
+    ]
     for opposite in ("ch", "bounding-number-aleph-one", "miller-principles"):
         assert not query_joint_consistency(["laver-principles", opposite]).certified_with_lc
     assert query_joint_consistency(["~laver-principles", "ch"]).certified_zfc
@@ -98,7 +102,9 @@ def test_laver_principles_and_cardinal_characteristics():
 
 def test_borel_conjecture_in_the_laver_model():
     res = query_joint_consistency(["borel-conjecture", "~ch", "continuum-aleph-two"])
-    assert [m.id for m in res.pure_zfc_models] == ["model11-laver"]
+    assert [m.id for m in res.pure_zfc_models] == [
+        "model11-laver", "model11a-laver-large-power"
+    ]
     assert not query_joint_consistency(["borel-conjecture", "ch"]).certified_with_lc
     assert "borel-conjecture" in detect_axioms_in_text("Assume Borel’s conjecture.")
     for text in (
@@ -127,10 +133,11 @@ def test_query_joint_consistency_van_douwen_and_oca():
     assert "model2-cohen-aleph2" in model_ids
     assert "model3-cohen-aleph-omega" in model_ids
 
-    # OCA + MA(ℵ₁) + ¬NSV: witnessed by Model 8 (pure ZFC) and Model 12 (PFA from supercompact)
+    # Full OCA is certified only by Model 12 (PFA from a supercompact). Model 8 has it for
+    # sets of size at most ℵ₁.
     res_oca = query_joint_consistency(["oca", "martins-axiom-aleph-one", "~nsv-tower"])
-    assert res_oca.certified_zfc
-    assert any(m.id == "model8-oca-ma-aleph1" for m in res_oca.pure_zfc_models)
+    assert not res_oca.certified_zfc
+    assert res_oca.certified_with_lc
     assert any(m.id == "model12-pfa" for m in res_oca.witnessing_models)
 
     # Contradictory: CH ∧ MA(ℵ₁)
@@ -156,8 +163,9 @@ def test_category_models_at_fixed_arithmetic(covering, uniformity, model_id):
         "tower-number-aleph-one",
         "binary-souslin-tree",
     ]
-    # The two equalities separate the four models. The extra literals check
-    # the hypotheses for the topological counterexamples in the same model.
+    # The two equalities separate models 2, 9, A and B. The extra literals check
+    # the hypotheses for the topological counterexamples in the same model. They
+    # also separate 9 from 9b, which has a large dominating number.
     categories = [
         ("" if covering else "~") + "meagre-covering-aleph-one",
         ("" if uniformity else "~") + "meagre-uniformity-aleph-one",
@@ -166,10 +174,11 @@ def test_category_models_at_fixed_arithmetic(covering, uniformity, model_id):
         ("" if covering else "~") + "dominating-number-aleph-one",
         ("" if uniformity else "~") + "exists-luzin-set",
     ]
-    for more in ([], extra):
+    also = ["model9b-random-over-cohen"] if model_id == "model9-random-aleph2" else []
+    for more, expected in (([], [model_id, *also]), (extra, [model_id])):
         res = query_joint_consistency(common + categories + more)
         assert not res.unbridged_axioms
-        assert [m.id for m in res.pure_zfc_models] == [model_id]
+        assert [m.id for m in res.pure_zfc_models] == expected
 
 
 def test_category_bridges_and_model_mentions():

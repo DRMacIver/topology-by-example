@@ -9,6 +9,7 @@ import traceback
 import pytest
 from forked import exit_child
 
+from topology_by_example import profile_dag
 from topology_by_example.profile_dag import (
     OperatorEngine,
     ProfileDAGReport,
@@ -157,6 +158,36 @@ def test_analyze_obstructions_cone_invariants_and_excluding_tuples():
     assert sinks[0].minimal_excluding_tuples == ((("c", True),),)
     assert len(sources) == 1
     assert sources[0].cone_rows == 3
+
+
+def test_conditional_union_agrees_with_brute_force_when_contexts_imply_others(monkeypatch):
+    from itertools import product
+    from random import Random
+
+    # Count through the copies of the auxiliary variables, not by listing the rows.
+    monkeypatch.setattr(TheoryCNF, "enumerate_models", lambda *args, **kw: ([], True))
+    rng = Random(3)
+    dropped = 0
+    for _ in range(150):
+        n, kept = 7, 4
+        props = tuple(f"p{i}" for i in range(1, n + 1))
+
+        def clause():
+            return tuple(v * rng.choice((1, -1)) for v in rng.sample(range(1, n + 1), rng.choice((2, 2, 3))))
+
+        base = tuple(clause() for _ in range(6))
+        first = [clause() for _ in range(3)]
+        contexts = {("a",): first, ("b",): first[:1], ("c",): [clause()], ("d",): [clause(), clause()]}
+        theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, base, contexts)
+        dropped += len(contexts) - len(profile_dag._strongest_contexts(base, list(contexts.values())))
+
+        def rows(clauses):
+            return {m[:kept] for m in product((False, True), repeat=n)
+                    if all(any(m[abs(v) - 1] == (v > 0) for v in cl) for cl in clauses)}
+
+        expected = set.intersection(*(rows([*base, *extra]) for extra in contexts.values()))
+        assert theory.count_all_conditional_union(props[:kept])[0] == len(expected)
+    assert dropped >= 150
 
 
 def test_count_all_conditional_union_avoids_aux_contradiction():
@@ -499,3 +530,55 @@ def _check_native_edge(real):
             assert plain.evaluate_edge_literals(unary[0], lits, plans[1]) == answer
             assert plain.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [answer]
             assert not plain._propagators and unary[0] in plain._solvers
+
+
+def test_cubes_partition_the_projected_models():
+    from topology_by_example.modelcount import count_models
+    from topology_by_example.profile_dag import split_cubes
+
+    # Variable 1 is fixed at the root, 9 is in no clause, and 7 and 8 are not counted.
+    clauses = [(1,), (-1, 2, 3), (-2, 4), (-3, 5), (-4, -5, 6), (7, 8), (-6, 7)]
+    counted = [1, 2, 3, 4, 5, 6, 9]
+    whole = count_models(clauses, 9, project=counted)[0]
+    for max_open in (0, 2, 4, 9):
+        cubes = split_cubes(9, clauses, counted, max_open)
+        parts = [count_models([*clauses, *((lit,) for lit in cube)], 9, project=counted)[0] for cube in cubes]
+        assert sum(parts) == whole
+        assert all(abs(lit) in counted for cube in cubes for lit in cube)
+    assert len(split_cubes(9, clauses, counted, 9)) == 1
+    assert split_cubes(9, [*clauses, (-1,)], counted, 0) == []
+
+
+def test_split_count_agrees_with_a_single_count():
+    from topology_by_example import profile_dag
+
+    if not profile_dag.has_pyganak():
+        pytest.skip("optional pyganak")
+    clauses = [(i, i + 1, -(i + 2)) for i in range(1, 29)]
+    for sampling in (None, list(range(1, 21))):
+        whole = profile_dag._ganak_count(30, clauses, sampling)
+        for jobs in (1, 2):
+            assert profile_dag.split_model_count(30, clauses, sampling, max_open=12, jobs=jobs) == whole
+
+
+def test_native_sum_closure_agrees_with_python(monkeypatch):
+    import random
+
+    from topology_by_example import profile_dag
+
+    if profile_dag._NATIVE_SUM_CLOSURE is None:
+        pytest.skip("needs the Rust extension")
+    # Constant, AND, OR and a table on two bits of each summand.
+    table = {(a, b): (a ^ b) & 1 == 1 and a != 3 for a in range(4) for b in range(4)}
+    rules = profile_dag.CompiledBitwiseSum(
+        target_props=tuple("abcdefg"), const_zero_mask=0, const_one_mask=1, and_mask=0b1110, or_mask=0b110000,
+        table_rules=((6, (3, 6), table),), uncompiled_bits=())
+    rng = random.Random(0)
+    pool = {rng.randrange(256) for _ in range(12)}
+    generators = sorted(pool)[:5]
+    expected, frontier = set(pool), set(pool)
+    for _ in range(8):
+        frontier = {rules.apply(a, b) for a in frontier for b in generators} - expected
+        expected |= frontier
+    got = profile_dag._NATIVE_SUM_CLOSURE(list(pool), list(pool), generators, *rules.native_rules(), 8, 10**6)
+    assert set(got) == expected and len(got) == len(expected)

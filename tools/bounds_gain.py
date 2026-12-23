@@ -10,7 +10,7 @@ Usage (needs Python 3.13 with ``pyganak``; ``rank`` and ``free`` also need ``pyc
     PYTHONPATH=src $R python tools/bounds_gain.py rank --samples 1500 --top 100 [--json OUT]
     PYTHONPATH=src $R python tools/bounds_gain.py free --samples 400 [--top 40]
 
-The commands use the full property alphabet. The values and sum-rule estimates
+The commands use every counted property (``Content.counted_properties``). The values and sum-rule estimates
 report only the ZFC change. An award also depends on the conditional count
 and the previous record low.
 
@@ -27,7 +27,8 @@ and the previous record low.
   bound gain ``-log2(1 - freq)`` of a theorem forbidding the pair, and ``tested``: how many
   recorded ZFC spaces settle one literal and have the other (evidence the forbidding implication
   is true). Most high-frequency pairs are only gaps in the recorded values; the list is a triage
-  queue, not a list of theorems.
+  queue, not a list of theorems. The models are drawn over every property, so with uncounted
+  properties the frequencies are only rough. Use ``implication`` for the exact gain.
 * ``free``: per property, the fraction of sampled models in which it can be flipped without
   violating a theorem. High values mark properties the theory barely constrains.
 
@@ -75,9 +76,9 @@ def _parse_implication(th, text: str) -> tuple[int, ...]:
     return tuple([-h for h in hyps] + [_lit(th, rhs)])
 
 
-def _upper_bits(th, extra) -> float:
-    uz, _ = th.count_zfc(None, extra_clauses=extra)
-    uc, _ = th.count_all_conditional_union(None, extra_clauses=extra)
+def _upper_bits(th, props, extra) -> float:
+    uz, _ = th.count_zfc(props, extra_clauses=extra)
+    uc, _ = th.count_all_conditional_union(props, extra_clauses=extra)
     return 0.5 * math.log2(max(1, uz)) + 0.5 * math.log2(max(1, min(uc, uz)))
 
 
@@ -88,7 +89,8 @@ def cmd_implication(args) -> int:
     th = extract_theory_cnf(c)
     rows = precompute_space_rows(c)
     clauses = [(_parse_implication(th, t), t) for t in args.implications]
-    base = _upper_bits(th, [])
+    props = tuple(sorted(c.counted_properties))
+    base = _upper_bits(th, props, [])
     print(f"upper bound now {base:.4f} bits; {POINTS_PER_BIT:,} points per bit")
     with Solver(name="g4", bootstrap_with=[list(cl) for cl in th.zfc_clauses]) as s:
         for cl, text in clauses:
@@ -108,10 +110,10 @@ def cmd_implication(args) -> int:
                 continue
             if args.joint:
                 continue
-            g = base - _upper_bits(th, [cl])
+            g = base - _upper_bits(th, props, [cl])
             print(f"  {text}: +{g:.4f} bits (~{int(g * POINTS_PER_BIT):,} points)", flush=True)
     if args.joint:
-        g = base - _upper_bits(th, [cl for cl, _ in clauses])
+        g = base - _upper_bits(th, props, [cl for cl, _ in clauses])
         print(f"  joint: +{g:.4f} bits (~{int(g * POINTS_PER_BIT):,} points)")
     return 0
 
@@ -128,7 +130,7 @@ def cmd_values(args) -> int:
     c = load_content()
     th = extract_theory_cnf(c)
     rows = precompute_space_rows(c)
-    props = tuple(sorted(c.properties))
+    props = tuple(sorted(c.counted_properties))
     index = {sid: i for i, (sid, _z, _v) in enumerate(rows)}
     new_rows = list(rows)
     for item in args.values:
@@ -156,7 +158,7 @@ def cmd_sum_rule(args) -> int:
     c = load_content()
     th = extract_theory_cnf(c)
     rows = precompute_space_rows(c)
-    props = tuple(sorted(c.properties))
+    props = tuple(sorted(c.counted_properties))
     keeps = _previous_keep()
     with OperatorEngine(c, th) as eng:
         n0, info = exact_sum_semilattice_count(eng, props, rows, extra_keep_sets=keeps)
@@ -216,6 +218,8 @@ def cmd_rank(args) -> int:
         have[np.ix_(on, on)] = True
         known[np.ix_(on, np.nonzero(var_known)[0])] += 1
 
+    counted = c.counted_properties
+
     def name(i: int) -> str:
         return P[i % n] if i < n else "~" + P[i % n]
 
@@ -225,6 +229,8 @@ def cmd_rank(args) -> int:
     out = []
     for i in range(2 * n):
         for j in range(i + 1, 2 * n):
+            if P[i % n] not in counted or P[j % n] not in counted:
+                continue
             if j == i + n or have[i, j] or co[i, j] < args.min_freq:
                 continue
             f = float(co[i, j])
@@ -261,7 +267,8 @@ def cmd_free(args) -> int:
         for v in range(1, n + 1):
             if all(any(val(lit) != (abs(lit) == v) for lit in cl) for cl in occ[v]):
                 free[v] += 1
-    res = sorted(((free[v] / len(models), P[v - 1], len(occ[v])) for v in range(1, n + 1)), reverse=True)
+    res = sorted(((free[v] / len(models), P[v - 1], len(occ[v])) for v in range(1, n + 1)
+                  if P[v - 1] in c.counted_properties), reverse=True)
     for f, p, k in res[: args.top]:
         print(f"{f:.2f}  theorems={k:4d}  {p}")
     return 0

@@ -1,5 +1,6 @@
 ---
-value: unknown
-problem: stationary-graph-and-moore-l-space-questions
+value: false
+status: lean
+lean: TopologyByExample.FranklinRajagopalan.not_countablyTightSpace_prod_onePoint
 ---
-Whether this space satisfies [Countable tightness](../../properties/countable-tightness.md) is recorded as an [open question](../../problems/stationary-graph-and-moore-l-space-questions.md).
+Both factors are nonempty, and the factor $X^*$ is [not countably tight](../compact-franklin-rajagopalan/countable-tightness.md). [If a product of nonempty spaces is countably tight, then so are both factors](../../theorems/product-countable-tightness-factors.md). $\blacksquare$

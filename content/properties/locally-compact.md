@@ -23,6 +23,10 @@ set containing $x$. A space $X$ is **locally compact** if every neighbourhood of
 every point $x \in X$ contains a compact neighbourhood of $x$; that is, every
 point has a neighbourhood base of compact sets.
 
+## Motivation
+
+In a locally compact space every point has arbitrarily small compact neighbourhoods. In [Hausdorff](t2.md) spaces one compact neighbourhood of each point is enough, so every [compact](compact.md) Hausdorff space is locally compact. The converse fails, since the [real line](../spaces/real-line/index.md) is locally compact but not compact. Without separation axioms local compactness is stronger than [weak local compactness](../theorems/locally-compact-implies-weakly-locally-compact.md), where a point is only required to have some compact neighbourhood. Every locally compact space is [core-compact](../theorems/locally-compact-implies-core-compact.md).
+
 ## Conventions
 
 - The phrase "locally compact" has three common meanings: every point has a

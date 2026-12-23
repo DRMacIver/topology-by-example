@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10178
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.AnticompactCorkscrew.curated100Frontier10178
+notes: >-
+  The anticompact corkscrew is regular, T₁ and anticompact, and there are two distinct points
+  at which every continuous real-valued function takes equal values. An anticompact T₁ space
+  is sequentially discrete. The proof uses no hypothesis beyond ZFC. The witness was already
+  in the library. Not claimed as new.
+points: 10

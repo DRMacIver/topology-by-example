@@ -1,5 +1,9 @@
 ---
-value: unknown
-problem: balogh-dowker-and-bouquet-questions
+value: true
+status: lean
+lean: TopologyByExample.CHBouquet.BaloghOnly.cardinal_eq
+lean_proof: TopologyByExample.CHBouquet.BaloghOnly.cardinal_eq required_pos_ch
 ---
-Whether this space satisfies [Cardinality equal to $\mathfrak{c}$](../../properties/cardinality-c.md) is recorded as an [open question](../../problems/balogh-dowker-and-bouquet-questions.md).
+## Proof
+
+Balogh's Dowker space $D$ [has cardinality $\mathfrak c$](../balogh-dowker/cardinality-c.md), and [the bouquet over $D$ has cardinality $\max\{|D|,\mathfrak c\}$](../../theorems/metric-port-bouquet-size.md), which is $\mathfrak c$. $\blacksquare$

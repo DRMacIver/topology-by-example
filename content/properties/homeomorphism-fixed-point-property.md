@@ -21,3 +21,7 @@ Every space with the [fixed-point property](fixed-point-property.md) has the
 homeomorphism fixed-point property, and every nonempty [rigid](rigid.md) space
 has the homeomorphism fixed-point property. The empty space fails the property
 because the empty autohomeomorphism has no point to fix.
+
+## Motivation
+
+This is the [fixed-point property](../theorems/fixed-point-property-implies-hfpp.md) restricted to autohomeomorphisms. It says that a space has no symmetry moving every point. It holds in every nonempty [rigid](rigid.md) space, where the identity is the only autohomeomorphism, and in every [almost discrete](../theorems/almost-discrete-implies-hfpp.md) space, where the non-isolated point is always fixed. It is weaker than the fixed-point property: the [ordinal space $\omega_1$](../spaces/omega-one/index.md) has it, but has a continuous self-map without a fixed point.

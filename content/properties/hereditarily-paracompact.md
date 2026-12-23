@@ -17,3 +17,7 @@ forms:
 
 A space $X$ is **hereditarily paracompact** if every subspace of $X$ is
 [paracompact](paracompact.md).
+
+## Motivation
+
+A subspace of a [paracompact](../theorems/hereditarily-paracompact-implies-paracompact.md) space need not be paracompact: the [Tychonoff plank](../spaces/tychonoff-plank/index.md) is compact Hausdorff but has subspaces that are not. Hereditary paracompactness holds in every [metrizable](../theorems/metrizable-implies-hereditarily-paracompact.md) space, and also in the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md), which is not metrizable. With the Hausdorff axiom it gives [hereditary collectionwise normality](../theorems/hereditarily-paracompact-t2-implies-hereditarily-collectionwise-normal.md).

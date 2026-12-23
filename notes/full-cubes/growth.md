@@ -777,8 +777,9 @@ give **4,256,366,592** distinct profiles, up from 3,830,720,000
 before the joined cones. Adding radiality and the strong Choquet
 property gives the union of all 136 maximum coordinate sets. With
 [82 additional inputs beside the square](covers/twin40.json) the same
-calculation gives 1,666,351,104 sets of changes, or **6,665,404,416**
-profiles after restoring both switches. This is a single lower bound.
+calculation gives 1,721,516,032 sets of changes, or **6,886,064,128**
+profiles after restoring both switches. (Before more values of the inputs
+were proved, the count was 6,665,404,416.) This is a single lower bound.
 The counts on smaller projections may overlap it.
 
 ### Starting without a preferred set of coordinates
@@ -3065,6 +3066,13 @@ switches and **160,571,510,400** afterwards. Adaptive counting gives
 (55,771,398,804 before switches). These counts can overlap other
 families, so they cannot simply be added to the project total.
 
+With the later results on the strong Choquet property and the
+[pointwise weight bound](../../content/theorems/pointwise-function-space-weight-at-most-c.md),
+546 inputs give 524 distinct terms. The fixed projection gives 53,737,823,549
+assignments before the switches, or **214,951,294,196** afterwards.
+Adaptive counting gives **265,956,695,708** with Rust and **281,481,372,496**
+with C++ (70,370,343,124 before switches).
+
 ### Counting separately by the H-space property
 
 Use the 99 sum coordinates of the previous calculation together with the
@@ -3127,20 +3135,22 @@ homeomorphism group. One more input signature is distinguished, and a smaller te
 the negative side redundant. With the other signs settled since, this gave 1,188 inputs,
 297 terms on the negative side and 611 on the positive side.
 
-The [pointwise weight bound](../../content/theorems/pointwise-function-space-weight-at-most-c.md)
-settles further signs for [$C_p([0,\omega_1])$](../../content/spaces/cp-omega-one-plus-one/index.md)
-and six suppliers built from it. The same 1,188 inputs now compress to
-296 terms on the negative side and 611 on the positive side. Replaying
-the split above gives the following counts before the two switches.
+With the strong Choquet results at `9afc2541e`, the 1,188 inputs compress to
+303 terms on the negative side and 603 on the positive side. The
+[pointwise weight bound](../../content/theorems/pointwise-function-space-weight-at-most-c.md)
+settles a further sign for [$C_p([0,\omega_1])$](../../content/spaces/cp-omega-one-plus-one/index.md)
+and six suppliers built from it. This replaces three terms on each side
+and leaves both term counts unchanged. Replaying the split above gives
+the following counts before the two switches.
 
 | H-space | Terms | Fixed | Adaptive C++ |
 | --- | ---: | ---: | ---: |
-| No | 296 | 11,473,949,818 | 17,370,799,388 |
-| Yes | 611 | 58,635,270,238 | 79,802,306,481 |
+| No | 303 | 21,529,363,334 | 26,807,250,227 |
+| Yes | 603 | 71,342,786,799 | 91,226,336,564 |
 
-Including the switches gives **280,436,880,224** for the fixed
-projection and **388,692,423,476** for the adaptive C++ calculation.
-The Rust adaptive calculation gives **354,402,557,932** including switches.
+Including the switches gives **371,488,600,532** for the fixed
+projection and **472,134,347,164** for the adaptive C++ calculation.
+The Rust adaptive calculation gives **446,902,244,152** including switches.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
