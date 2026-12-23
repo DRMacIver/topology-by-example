@@ -3,12 +3,25 @@ value: true
 status: lean
 lean: TopologyByExample.PlanarBaireTransfers.planar_baireSpace
 ---
-By construction, the space is dense in the compact metric bucket-handle
-continuum $K$ and meets $U \cap \bigcap_{n=0}^{\infty} W_n$ for every nonempty
-basic open set $U \subseteq K$ and every sequence $(W_n)$ of dense open
-subsets of $K$: at each stage of the transfinite recursion, Mycielski's theorem
-supplies a fresh point in $U \cap \bigcap_{n=0}^{\infty} W_n$ outside the fixed
-meagre obstacles and all previously used composants. Given any sequence $(V_n)$
-of dense open subsets of $X$, writing $V_n = X \cap W_n$ with $W_n$ open in
-$K$ produces dense open sets $W_n$ in $K$, so $\bigcap_{n=0}^{\infty} V_n$
-meets every nonempty open subset of $X$. $\blacksquare$
+## Proof
+
+*Category points exist.* Let $U$ be a nonempty open subset of $K$ and let $(W_n)$
+be a sequence of dense open subsets of $K$. The root and the saturations of the
+prepared sets and of the endpoints are meagre, so
+$U\cap\bigcap_{n}W_n$ without them contains a dense $G_\delta$ subset $G$ of $U$.
+The composant relation is the union of countably many closed relations with
+nowhere dense sections, and these are nowhere dense in $K\times K$. Splitting
+open subsets of $U$ repeatedly into two smaller ones with disjoint closures,
+shrinking them into the successive dense open sets that define $G$ and avoiding
+at step $n$ the first $n$ relations between distinct pieces, gives a Cantor set
+in $G$ whose points lie in pairwise distinct composants. Fewer than $\mathfrak c$
+composants have been used at any stage, and each contains at most one point of
+this Cantor set. So a point of $G$ remains outside all of them.
+
+*The space is Baire.* Let $(V_n)$ be a sequence of dense open subsets of $M$ and
+let $V$ be a nonempty open subset of $M$. We show that $V\cap\bigcap_n V_n$ is
+nonempty. Write $V_n=M\cap W_n$ and $V=M\cap O$ with $W_n$ and $O$ open in $K$.
+Since $M$ is dense in $K$ and $V_n$ is dense in $M$, each $W_n$ is dense in $K$.
+Choose a nonempty set $U\subseteq O$ in the fixed base of $K$. The pair
+$(U,(W_n))$ was considered at some stage, whose category point lies in $M$ and in
+$U\cap\bigcap_n W_n$. It therefore belongs to $V\cap\bigcap_n V_n$. $\blacksquare$

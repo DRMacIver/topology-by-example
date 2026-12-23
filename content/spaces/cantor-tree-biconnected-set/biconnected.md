@@ -69,11 +69,11 @@ many branches have graphs disjoint off $D$. Thus fewer than continuum
 many earlier noncore limits cannot block them all.
 
 **Common limits.** After the finite deletion, add to the surviving core
-all points of $K$ outside the prepared and endpoint composants, earlier
-limit composants and earlier curves. This set is connected. To see this,
-it suffices to meet every closed connected plane separator of $K$, by
-the planar separation argument for [Miller's set](../miller-biconnected-set/biconnected.md).
-Let $B$ be such a separator missing the surviving core.
+all points of $K$ outside the prepared and endpoint composants, the
+composants of earlier limits and category points, and the earlier curves.
+This set is connected. To see this, it suffices to meet every closed
+connected plane separator of $K$, by the planar separation argument for
+[Miller's set](../miller-biconnected-set/biconnected.md). Let $B$ be such a separator missing the surviving core.
 
 A fresh dense connected composant meets $B$. Outside the strip the point
 already works. Inside, cut $B$ with a small closed ball about the point.
@@ -112,5 +112,6 @@ would contradict its chosen common limit. Hence $M$ is connected.
 **Intersection.** Every nondegenerate connected subset is dense in $K$,
 since otherwise its closure would lie in one composant. If two such sets
 had disjoint traces on $D$, colour the first trace red and the rest blue.
-One set would miss the chosen curve although it meets both sides. Thus
-any two such sets meet in $D$. $\blacksquare$
+A chosen curve meets $M$ only in $D$, since category points lie outside
+the root. So one set would miss the chosen curve although it meets both
+sides. Thus any two such sets meet in $D$. $\blacksquare$
