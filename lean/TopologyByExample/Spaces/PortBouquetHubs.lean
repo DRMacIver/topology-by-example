@@ -370,6 +370,9 @@ open PortBouquet LiphamDoubled LiphamSharp MetricZFC
 /-- The bouquet of copies of the amalgam over `B` with the final topology. -/
 abbrev FinalOver (B : Type*) := PortBouquet.Space B port
 
+/-- The bouquet contains the core of the amalgam, also over the empty base. -/
+instance (B : Type*) : Nonempty (FinalOver B) := ⟨PortBouquet.shared B port secondPort⟩
+
 variable (B : Type*) [TopologicalSpace B] [Nonempty B]
 
 private theorem neBot_port (r : ports) : (𝓝[≠] r.val).NeBot := neBot_of_preconnected _

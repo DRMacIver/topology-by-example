@@ -57,6 +57,10 @@ namespace SharpBouquet
 open PortBouquet (Other)
 
 variable {Y : Type} {P : Set Y} (B : Type*) (p₀ : P) (p₁ : Other p₀)
+
+/-- The bouquet contains the shared ports, also over the empty base. -/
+instance (loose : Bool) : Nonempty (Space B p₀ p₁ loose) := ⟨shared B p₀ p₁ loose p₁⟩
+
 variable [TopologicalSpace Y] [TopologicalSpace B]
 
 /-- The closed copy of a closed set without ports. -/

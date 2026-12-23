@@ -225,6 +225,9 @@ abbrev Sharp (B : Type*) :=
 /-- The bouquet of copies of the tilted sheets with the final topology. -/
 abbrev Final (B : Type*) := PortBouquet.Space B (footPort SheetWedge.center)
 
+/-- The bouquet contains the shared dispersion point, also over the empty base. -/
+instance (B : Type*) : Nonempty (Final B) := ⟨PortBouquet.shared B _ (apexPort _)⟩
+
 /-- The union of the sheets has the cardinality of the continuum. -/
 theorem card_model : #Sheets = 𝔠 := by
   apply le_antisymm
