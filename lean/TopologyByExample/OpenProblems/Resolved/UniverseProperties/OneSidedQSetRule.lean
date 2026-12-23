@@ -26,7 +26,7 @@ namespace TopologyByExample.UniversePrinciple
 open UniverseProperty Forcing.OneSidedCoding
 
 /-- The consistent hypotheses give `J`, `SA` and `B`. -/
-theorem principles_of_qSetFreeSequenceHypotheses (h : QSetFreeSequenceHypotheses) :
+theorem principles_of_oneSidedQSetHypotheses (h : QSetFreeSequenceHypotheses) :
     J ∧ SA ∧ B :=
   ⟨unseparatedSteps_imp_J h.1.1.2, SA_of_splittingFarHasFreeSequence h.1.1.1,
     B_of_unseparatedSteps h.1.1.1 h.1.1.2⟩

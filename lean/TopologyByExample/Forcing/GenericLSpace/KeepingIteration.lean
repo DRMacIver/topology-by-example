@@ -47,7 +47,7 @@ tight at this stage, then the system is tight at all stages. -/
 theorem isTight_stage (h : IsApprox M.carrier J O C L R) (ht : IsTight M.carrier J O L R)
     (hB : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
       ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, IsTight (M.extend _ hK).carrier J O L R →
-        Keeps (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ K) J O L R)
+        KeepsSequences (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ K) J O L R)
     (α : ZFSet.{u}) : ∀ hα : B.Index α, ∀ G, ∀ hG : IsGeneric (B.poset hα) G,
       IsTight (M.extend _ hG).carrier J O L R := by
   induction α using ZFSet.inductionOn with | _ α ih
@@ -171,7 +171,7 @@ theorem KeepsSystems.exists_filter (hB : B.KeepsSystems J Y) (hY : IsSystems M.c
     (σ := envCons (aleph1In M.carrier) fun _ ↦ ZFSet.pair J Y) pureFormula_inClass
     (fun | 0 => hw | _ + 1 => hp) (fun N N' hN X _ h ↦ h.anti hN)
     (fun α hα K hK ↦ by
-      have h := keepingOrder_full (hY.mono (hs hK) (h1 (B.index_lt hα) hK))
+      have h := keepingOrder_full_of_allTight (hY.mono (hs hK) (h1 (B.index_lt hα) hK))
         (hB.allTight hY ht (B.index_lt hα) hK)
       rw [h1 (B.index_lt hα) hK] at h
       exact h.inClass) hG hl hls hadm.inClass

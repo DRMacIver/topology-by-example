@@ -42,13 +42,14 @@ open TransitiveModel Runs Approximation
 /-- For each set `D` in `T` of pairs of a condition in `W` and an object in `O` there is `β ∈ W`
 such that the following holds. If `(ξ, o) ∈ D` and `o` passes through `(β, t)`, then `ξ` is
 compatible with some `ξ'` for which `(ξ', o') ∈ D`, where `o'` approximates `(β, t)`. -/
-@[expose] def Keeps (T : Set ZFSet.{u}) (W r J O L R : ZFSet.{u}) : Prop :=
+@[expose] def KeepsSequences (T : Set ZFSet.{u}) (W r J O L R : ZFSet.{u}) : Prop :=
   ∀ D ∈ T, ∃ β ∈ W, ∀ ξ ∈ W, ∀ o ∈ O, ∀ t ∈ J, ZFSet.pair ξ o ∈ D → Tr R o β t →
     ∃ ξ' ∈ W, ∃ o' ∈ O, ZFSet.pair ξ' o' ∈ D ∧ Tr L o' β t ∧ Meets W r ξ ξ'
 
 /-- The property passes to smaller models. -/
-theorem Keeps.anti {T T' : Set ZFSet.{u}} {W r J O L R : ZFSet.{u}} (h : Keeps T' W r J O L R)
-    (hT : T ⊆ T') : Keeps T W r J O L R := fun D hD ↦ h D (hT hD)
+theorem KeepsSequences.anti {T T' : Set ZFSet.{u}} {W r J O L R : ZFSet.{u}}
+    (h : KeepsSequences T' W r J O L R)
+    (hT : T ⊆ T') : KeepsSequences T W r J O L R := fun D hD ↦ h D (hT hD)
 
 section Linked
 
@@ -59,7 +60,7 @@ many colours, then the order keeps each tight system. -/
 theorem keeps_of_linked (h : IsApprox N J O C L R) (ht : IsTight N J O L R) (hc : c ∈ N)
     (hcf : ZFSet.IsFunc (aleph1In N) ZFSet.omega c)
     (hcl : ∀ n ∈ ZFSet.omega, ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N, ZFSet.pair ξ n ∈ c →
-      ZFSet.pair η n ∈ c → Meets (aleph1In N) r ξ η) : Keeps N (aleph1In N) r J O L R := by
+      ZFSet.pair η n ∈ c → Meets (aleph1In N) r ξ η) : KeepsSequences N (aleph1In N) r J O L R := by
   intro D hD
   have hW := aleph1In_mem (M := N)
   have hO := h.obj_mem
@@ -109,7 +110,8 @@ tight at the next stage. -/
 theorem isTight_succ (h : IsApprox M.carrier J O C L R) (hβ : β ∈ aleph2In M.carrier)
     (hgood : B.Good β) (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
     (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β))
-    (hk : Keeps (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ (B.res G β)) J O L R) :
+    (hk : KeepsSequences (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ (B.res G β))
+      J O L R) :
     IsTight (M.extend _ hG).carrier J O L R := by
   intro E hE hEO
   have hi := B.index_succ hβ

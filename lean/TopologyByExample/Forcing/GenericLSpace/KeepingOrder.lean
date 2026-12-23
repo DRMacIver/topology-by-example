@@ -49,7 +49,7 @@ structure KeepingOrder (T : Set ZFSet.{u}) (J Y O R : ZFSet.{u}) : Prop where
   linked : FamilyLinked T O R
   traces : CountableTraces O R
   keeps : ∀ U ∈ T, ∀ w ∈ T, ZFSet.pair U w ∈ Y → ∀ A ∈ T, ∀ P ∈ T, w = ZFSet.pair A P →
-    Keeps T O R J U A P
+    KeepsSequences T O R J U A P
 
 /-- The class as a property of assignments: the relation, its field, and the pair of the set of
 labels and the set of systems. -/
@@ -221,7 +221,8 @@ theorem KeepsSystem.keeps {Q : ForcingPoset N} (hQ : KeepsSystem Q J U A P) (hU 
     {π l : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In N) Q.P π)
     (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In N, apply π ξ = p)
     (hl : ∀ ξ ∈ aleph1In N, ∀ η ∈ aleph1In N,
-      ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) : Keeps N (aleph1In N) l J U A P := by
+      ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) :
+    KeepsSequences N (aleph1In N) l J U A P := by
   intro D hD
   have h1 := aleph1In_mem (M := N)
   have hπi := isFunction_of_isFunc hπf
@@ -261,7 +262,7 @@ theorem keepingOrder_of_poset {Q : ForcingPoset N} (hQ : HasCCC N Q)
     exact (hQk U A P hy).keeps hU hπ hπf hπs hl
 
 /-- The full relation belongs to the class if all systems are tight. -/
-theorem keepingOrder_full (hY : IsSystems N J Y) (ht : AllTight N J Y) :
+theorem keepingOrder_full_of_allTight (hY : IsSystems N J Y) (ht : AllTight N J Y) :
     KeepingOrder N J Y (aleph1In N) (ZFSet.prod (aleph1In N) (aleph1In N)) := by
   have h1 := aleph1In_mem (M := N)
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In N := omega_subset_aleph1In ZFSet.omega_zero

@@ -39,7 +39,7 @@ variable {M : CTM.{u}} {κ T : ZFSet.{u}} {S : CSIterSpec M κ}
 
 /-- **Iterations.** A proper countable support iteration keeps a system dense if each iterand does
 so over the extension at its stage. -/
-theorem isDenseIn_iteration (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
+theorem isDenseIn_csIteration (hprop : CSIterAllProper M S) (hT : T ∈ M.carrier)
     (h : IsDenseSystemIn M.carrier T)
     (hS : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem κ hγ)) K),
       IsDenseIn (M.extend _ hK).carrier T → ∀ H (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
@@ -88,7 +88,7 @@ theorem denseSystem_iterSpec (hT : T ∈ M.carrier) (h : IsDenseSystemIn M.carri
   have hS := treeIter_iterSpec (M := M) hκ ho
   refine ⟨h.mono (subset_genericExtension _ hG.one_mem) (aleph1_stage hS.proper _ hG) ?_,
     hc.extend (hS.noNew _) hG (aleph1_stage hS.proper _ hG)⟩
-  refine isDenseIn_iteration hS.proper hT h (fun γ hγ K hK hd ↦ ?_) _ _ G hG
+  refine isDenseIn_csIteration hS.proper hT h (fun γ hγ K hK hd ↦ ?_) _ _ G hG
   have h1 := aleph1_stage hS.proper _ hK
   rw [TreePoset.eval_eq_treePoset rfl _ (csIterStageQ_QP _ hγ) (csIterStageQ_Qle _ hγ)
     (csIterStageQ_Qone _ hγ) hK h1]

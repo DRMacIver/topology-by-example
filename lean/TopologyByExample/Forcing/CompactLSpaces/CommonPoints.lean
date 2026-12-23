@@ -46,7 +46,7 @@ theorem rights_of_stem (hO : ZFSet.pair d (ZFSet.pair f a) ∈ objects V S b)
   (tr_rights hO).mpr ((tr_rights (mem_of_rights h).1).mp h)
 
 /-- Triples have fewer points than those which they fit below. -/
-theorem Fits.of_lefts (h : Fits V S b d f a o)
+theorem FitsBox.of_lefts (h : FitsBox V S b d f a o)
     (hL : Tr (CompactLSpaces.lefts V S b) (ZFSet.pair d (ZFSet.pair f a)) x t) :
     Tr (CompactLSpaces.lefts V S b) o x t := by
   have hO := (mem_of_lefts hL).1
@@ -61,8 +61,8 @@ of the finite set of this member. -/
 private def Below (V : Set ZFSet.{u}) [TransitiveModel V] (S T R b v F e x : ZFSet.{u}) : Prop :=
   ∃ d ∈ aleph1In V, ∃ f ∈ Seqs, ∃ a ∈ finSets V, ∃ ρ ∈ powersetIn V T, ∃ o ∈ objects V S b,
     ∃ ρ' ∈ powersetIn V T, x = ZFSet.pair (ZFSet.pair d (ZFSet.pair f a)) ρ ∧ Stem V S b v d f ∧
-      e = ZFSet.pair o ρ' ∧ Fits V S b d f a o ∧ Free R ρ' ρ ∧ ∃ o' ∈ objects V S b, ∃ y ∈ F,
-        y = ZFSet.pair o' ρ ∧ Fits V S b d f a o'
+      e = ZFSet.pair o ρ' ∧ FitsBox V S b d f a o ∧ Free R ρ' ρ ∧ ∃ o' ∈ objects V S b, ∃ y ∈ F,
+        y = ZFSet.pair o' ρ ∧ FitsBox V S b d f a o'
 
 /-- The parameter `i` is `(F, (β, (t, N)))`, and `e` is a member of `F` which passes through
 `(β, t)` and whose finite set has less than `N` elements. -/
@@ -74,7 +74,7 @@ private def Passes (V : Set ZFSet.{u}) [TransitiveModel V] (S T b i e : ZFSet.{u
 private def FitsFst (V : Set ZFSet.{u}) [TransitiveModel V] (S T b e c : ZFSet.{u}) : Prop :=
   ∃ F ∈ powersetIn V (ZFSet.prod (objects V S b) (powersetIn V T)), ∃ d ∈ aleph1In V, ∃ f ∈ Seqs,
     ∃ a ∈ finSets V, c = ZFSet.pair F (ZFSet.pair d (ZFSet.pair f a)) ∧ e ∈ F ∧
-      ∃ o ∈ objects V S b, ∃ ρ ∈ powersetIn V T, e = ZFSet.pair o ρ ∧ Fits V S b d f a o
+      ∃ o ∈ objects V S b, ∃ ρ ∈ powersetIn V T, e = ZFSet.pair o ρ ∧ FitsBox V S b d f a o
 
 /-- Cardinalities of finite sets in the model. -/
 private theorem encard_le_iff (hρ : ρ ∈ V) (hf : {x | x ∈ ρ}.Finite) :
@@ -101,7 +101,7 @@ private theorem below_mem (hD : IsCopyData V S T R) (hb : b ∈ aleph1In V) (hv 
   have hfs := finSets_mem (N := V)
   have h0 := empty_mem V
   have hbV := TransitiveModel.trans hW hb
-  exact sep_mem_of_definable (by unfold Below Stem Fits Free; zfdef [hL, hR]) (prod_mem hO hP)
+  exact sep_mem_of_definable (by unfold Below Stem FitsBox Free; zfdef [hL, hR]) (prod_mem hO hP)
 
 /-- **Common points.** A wide family over a stem has any finite number of members with a common
 point and pairwise incomparable finite sets. -/
@@ -232,7 +232,7 @@ private theorem definable_fitsFst : Definable2 V (FitsFst V S T b) := by
   have hs := seqs_mem (V := V)
   have hfs := finSets_mem (N := V)
   have hX := powersetIn_mem (prod_mem hO hP)
-  unfold FitsFst Fits
+  unfold FitsFst FitsBox
   generalize powersetIn V (ZFSet.prod (objects V S b) (powersetIn V T)) = X at hX
   zfdef [hL]
 

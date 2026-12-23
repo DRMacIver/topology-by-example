@@ -70,7 +70,7 @@ private theorem mk_omegaOne' : #OmegaOne = ℵ₁ := by
 
 /-- If `𝔠 < 2 ^ ℵ₁`, then the nodes of a Souslin tree carry a system of neighbourhoods which
 satisfies the requirements of the construction and gives a countably compact space. -/
-theorem exists_countablyCompact_system (h2 : (𝔠 : Cardinal.{0}) < 2 ^ ℵ₁) :
+theorem exists_countablyCompact_system_of_lt (h2 : (𝔠 : Cardinal.{0}) < 2 ^ ℵ₁) :
     ∃ (N : T.Listed → ℕ → Set T.Listed) (hN : IsSystem N),
       (∀ d, IsTreeStage (fun s t : T.Listed ↦ T.Prefix s t) (fun t ↦ T.height t) (fun _ ↦ ∅) N d
         (N d)) ∧ @CountablyCompactSpace T.Listed (NeighbourhoodSystem.topology N hN) := by
@@ -168,7 +168,7 @@ theorem existsCountablyCompactSubOstaszewskiSpace_of_continuum_lt
     ExistsCountablyCompactSubOstaszewskiSpace := by
   obtain ⟨T⟩ := h
   have := T.uncountable_listed
-  obtain ⟨N, hN, hS, hc⟩ := T.exists_countablyCompact_system h2
+  obtain ⟨N, hN, hS, hc⟩ := T.exists_countablyCompact_system_of_lt h2
   exact ⟨T.Listed, NeighbourhoodSystem.topology N hN, inferInstance,
     (T.isDenseSystem hN hS).isSubOstaszewski T.isLevelTree.countable_Iio, hc⟩
 

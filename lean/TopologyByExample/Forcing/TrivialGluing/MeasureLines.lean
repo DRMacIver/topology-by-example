@@ -178,7 +178,7 @@ theorem exists_forall_dense (hH : H ∈ V) (hq : q ∈ Q.P) (h0 : 0 < δ)
     exact h1 t h3.mem_left h3 h2
 
 /-- The weakest condition has measure one. -/
-theorem measure_one : m.μ.real (m.c Q.one) = 1 := by
+private theorem measure_one : m.μ.real (m.c Q.one) = 1 := by
   refine le_antisymm measureReal_le_one (le_of_forall_pos_lt_add fun ε hε ↦ ?_)
   obtain ⟨S, hS, -, hlt⟩ := m.exhaust_dense (D := fun s ↦ s = s)
     ((PureDelta0.eq 0 0).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl)

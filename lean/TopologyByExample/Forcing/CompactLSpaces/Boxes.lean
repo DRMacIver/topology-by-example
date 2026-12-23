@@ -43,7 +43,7 @@ local notation "Seqs" => finSeqs ZFSet.omega
     Tr (lefts V S b) o' h t
 
 /-- The triple `o` approximates `(d, t)`, and its finite set is contained in `a`. -/
-@[expose] def Fits (V : Set ZFSet.{u}) [TransitiveModel V] (S b d t a o : ZFSet.{u}) : Prop :=
+@[expose] def FitsBox (V : Set ZFSet.{u}) [TransitiveModel V] (S b d t a o : ZFSet.{u}) : Prop :=
   Tr (lefts V S b) o d t ∧ ∃ d' ∈ aleph1In V, ∃ f' ∈ Seqs, ∃ a' ∈ finSets V,
     o = ZFSet.pair d' (ZFSet.pair f' a') ∧ a' ⊆ a
 
@@ -180,7 +180,8 @@ theorem lefts_lift (h' : Tr (lefts V S b) o h (tup m z)) (hγ : γ ∈ aleph1In 
     exacts [(ho.mem hh').isTransitive.mem_trans h hdh, hdh]
 
 /-- If `o` fits below `(d, r, a)`, then it approximates the pairs which agree with `r` on `a`. -/
-theorem Fits.lefts (h' : Fits V S b d (tup m r) a o) (hh : h ∈ aleph1In V) (hd : d ∈ h ∨ d = h)
+theorem FitsBox.lefts (h' : FitsBox V S b d (tup m r) a o) (hh : h ∈ aleph1In V)
+    (hd : d ∈ h ∨ d = h)
     (hz : ∀ i < m, ∀ x ∈ a, Same S h (zfNat (z i)) d (zfNat (r i)) x) :
     Tr (lefts V S b) o h (tup m z) := by
   have ho := isOrdinal_aleph1In (M := V)

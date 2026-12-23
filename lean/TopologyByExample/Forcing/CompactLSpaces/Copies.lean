@@ -66,7 +66,7 @@ structure IsFamily (V : Set ZFSet.{u}) [TransitiveModel V] (S T b v F : ZFSet.{u
     (e g : ZFSet.{u}) : Prop :=
   ∃ o ∈ objects V S b, ∃ ρ ∈ powersetIn V T, e = ZFSet.pair o ρ ∧ ∃ d ∈ aleph1In V, ∃ f ∈ Seqs,
     ∃ a ∈ finSets V, g = ZFSet.pair d (ZFSet.pair f a) ∧ ∃ t ∈ Seqs, IsPart m j f t ∧
-      Fits V S b d t a o
+      FitsBox V S b d t a o
 
 /-- The second parts of two pairs are incomparable. -/
 @[expose] def FreeSnd (V : Set ZFSet.{u}) [TransitiveModel V] (S T R b e e' : ZFSet.{u}) : Prop :=
@@ -174,7 +174,7 @@ theorem definable_partFits (m j : ℕ) : Definable2 V (PartFits V S T b m j) := 
   have hF := finSets_mem (N := V)
   have hω := omega_mem (M := V)
   have ht : tup m (fun i ↦ j * m + i) ∈ V := TransitiveModel.trans hs (tup_mem _ _)
-  unfold PartFits IsPart Fits
+  unfold PartFits IsPart FitsBox
   generalize tup m (fun i ↦ j * m + i) = σ at ht
   zfdef [hL]
 
