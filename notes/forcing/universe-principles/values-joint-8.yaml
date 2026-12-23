@@ -1,0 +1,8 @@
+# From joint-values-8.md. No second reader. F holds together with Tr, N, K and A.
+principles: []
+rules: []
+recorded: []
+variants:
+- {id: pfa-tree-then-tree-F, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~Pa, C2, ~TC, OC, O1, J, F, Hp, ~UC, Tr, N, A, K', kind: paper, checked: false, source: 'joint-values-8.md 1-3; forcing with the coherent tree over the Lean model exists_ctm_properTreeAxiom (supercompact cardinal); K relative to Fischer, Tall and Todorcevic (proof not read)'}
+- {id: axioms-oca-cell1-plain-tree-F, values: '~BN, ~X, ~D, Hu, Me, R, M, ~C, ~Co, E, ~O, C2, ~TC, OC, O1, Tr, ~PF, ~CT, F, Hp, ~UC', kind: paper, checked: false, source: 'joint-values-8.md 2; the universe axioms-oca-cell1-plain-tree of values-axioms.yaml'}
+- {id: axioms-oca-cell1-plain-souslin-F, values: '~BN, ~X, ~D, Hu, Me, R, M, ~C, ~Co, E, O, C2, ~TC, OC, O1, Tr, ~PF, ~CT, F, Hp, ~UC', kind: paper, checked: false, source: 'joint-values-8.md 2; the universe axioms-oca-cell1-plain-souslin of values-axioms.yaml'}

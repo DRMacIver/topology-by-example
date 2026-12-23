@@ -122,9 +122,11 @@ def _run_dual_silos(tmp_path: Path):
     init_plan = _live_plan(shards, lean_dir)
     plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
 
+    # At the present size of the library the slow machines would finish the heavy silo too late,
+    # so it goes to a fast one, which finishes early and rejoins the waves.
     speeds = [
         0.74, 0.76, 0.78, 0.80, 0.81, 0.82, 0.83, 0.84, 0.85, 0.86, 0.87, 0.88,
-        1.54, 1.56, 1.58, 1.60, 1.62,
+        1.88, 1.90, 1.92, 1.94, 1.96,
     ]
     build_dir = tmp_path / "build"
     speeds_dir = build_dir / "_ci_speeds"

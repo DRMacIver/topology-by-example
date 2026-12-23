@@ -63,6 +63,17 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Other Properties*** (`other-properties`, `v0.11.0`): 26-property merge of the six earlier smaller studies (**4,074** ZFC, **101** independent and **216** conditional out of **5,220** candidates).
    - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **3,819** ZFC witnesses and **1,446** conditional ones among **8,278** candidates. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
 
+### Properties of universes
+
+[Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
+which are independent of ZFC. Of the 101 assignments to the thirteen exact properties, 93 have models in
+Lean; the other eight have [constructions on paper](forcing/eight-models/README.md). For the other
+fourteen, 710 of the 1414 pairs of an assignment and a property are settled in Lean, and 933 with the
+paper proofs which a second reader has confirmed. `uv run tools/universe_rows.py` counts the combinations
+and ranks the questions left. [The unfinished Lean models](forcing/universe-unfinished.md) lists the next steps; the
+nearest are the joint poset for free sequences (`Wip/JointFar3`, giving A, B and J in further
+assignments) and `Solvable` for the eight models (`Wip/EightModels`).
+
 ### Artinian spaces
 
 The [Artinian classification](artinian/README.md) covers all 312
