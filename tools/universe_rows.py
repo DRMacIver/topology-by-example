@@ -4,6 +4,9 @@ The variables are the properties with a code in ``notes/forcing/universe-propert
 principles in ``notes/forcing/universe-principles.yaml``. The rules of both files become clauses, and
 an exact model counter projects them, as for the sparse studies of spaces.
 
+At the level ``lean`` a combination counts as realised only if one theorem gives a model with all of
+it: a profile, or an entry under ``joint`` in ``notes/forcing/universe-theorems.yaml``.
+
 ``count`` counts the combinations which the rules allow. ``models`` shows how far each model
 determines its combination. ``undecided`` lists the values left open in each assignment to the
 thirteen exact properties. ``targets`` ranks new implications by the number of combinations which
@@ -59,7 +62,8 @@ def level(item: dict) -> int:
 def load_principles() -> dict:
     """The principles and their rules, with the values files of the manuscripts added."""
     extra = yaml.safe_load(PRINCIPLES.read_text())
-    extra["theorems"] = yaml.safe_load(THEOREMS.read_text())["rules"]
+    theorems = yaml.safe_load(THEOREMS.read_text())
+    extra["theorems"], extra["joint"] = theorems["rules"], theorems.get("joint", [])
     for path in sorted(VALUES.glob("values-*.yaml")):
         found = yaml.safe_load(path.read_text()) or {}
         for part in ("principles", "rules", "recorded", "variants"):
@@ -161,8 +165,8 @@ class Universe:
         return result
 
     @cached_property
-    def models(self) -> dict[str, dict[str, bool]]:
-        """The values known in each model, closed under the rules."""
+    def profiles(self) -> dict[str, dict[str, bool]]:
+        """The values which a single theorem or argument gives for one model."""
         from topology_by_example.forcing_discovery import FORCING_MODELS
 
         found: dict[str, dict[str, bool]] = {}
@@ -186,6 +190,21 @@ class Universe:
                 if item["id"] in found:
                     raise ValueError(f"two models are called {item['id']}")
                 found[item["id"]] = dict(self.literals(item["values"]))
+        for item in self.extra.get("joint", []):
+            # The model of this theorem has the profile of another theorem and further values.
+            if item["theorem"] in found:
+                raise ValueError(f"two models are called {item['theorem']}")
+            found[item["theorem"]] = found[item["profile"]] | dict(self.literals(item["also"]))
+        return found
+
+    @cached_property
+    def models(self) -> dict[str, dict[str, bool]]:
+        """The values known in each model, closed under the rules.
+
+        Several theorems may contribute to one entry. Below the level ``ordinary`` they need not
+        speak of the same model, so ``realised`` does not use this.
+        """
+        found = {key: dict(values) for key, values in self.profiles.items()}
         recorded = [dict(item, kind="ordinary") for item in self.data["recorded"]]
         for item in recorded + self.extra.get("recorded", []):
             if level(item) > self.level:
@@ -197,6 +216,9 @@ class Universe:
                         raise ValueError(f"unknown model {key}")
                     if found[key].setdefault(name, sign is value) is not (sign is value):
                         raise ValueError(f"model {key} disagrees on {name}")
+        return self.closed(found)
+
+    def closed(self, found: dict[str, dict[str, bool]]) -> dict[str, dict[str, bool]]:
         result = {}
         for key, values in found.items():
             try:
@@ -204,6 +226,11 @@ class Universe:
             except ValueError as error:
                 raise ValueError(f"model {key}: {error}") from None
         return result
+
+    @cached_property
+    def realised(self) -> dict[str, dict[str, bool]]:
+        """The values which count as realised together."""
+        return self.models if self.level else self.closed(self.profiles)
 
     def candidates(self, size: int) -> Iterator[Clause]:
         """Clauses with at most ``size`` literals, not all exact, which no known model refutes."""
@@ -229,7 +256,7 @@ def count(universe: Universe, arguments: argparse.Namespace) -> int:
 
 def models(universe: Universe, arguments: argparse.Namespace) -> int:
     print("Combinations of the topological properties which remain possible in each model:")
-    for key, values in universe.models.items():
+    for key, values in universe.realised.items():
         known = [(name, value) for name, value in values.items() if name in universe.properties]
         missing = [name for name in universe.properties if name not in values]
         print(f"{key}: {universe.count(known, universe.properties)}  unknown {' '.join(missing) or 'none'}")
@@ -243,7 +270,7 @@ def remaining(universe: Universe, arguments: argparse.Namespace) -> int:
     clauses = universe.cnf()
     realised = {
         tuple(values[name] for name in names)
-        for values in universe.models.values() if all(name in values for name in names)
+        for values in universe.realised.values() if all(name in values for name in names)
     }
     for values in realised:
         clauses.append(tuple(-universe.number(item) for item in zip(names, values, strict=True)))
@@ -256,7 +283,7 @@ def remaining(universe: Universe, arguments: argparse.Namespace) -> int:
             universe.close(dict(values))
         except ValueError:
             raise ValueError(f"{item['values']} is excluded") from None
-        for key, known in universe.models.items():
+        for key, known in universe.realised.items():
             if all(known.get(name) is value for name, value in values):
                 raise ValueError(f"model {key} realises {item['values']}")
         clauses.append(tuple(-universe.number(literal) for literal in values))

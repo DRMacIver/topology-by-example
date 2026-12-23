@@ -467,12 +467,20 @@ public import TopologyByExample.Forcing.Iteration.Splice
 public import TopologyByExample.Forcing.Iteration.Support
 public import TopologyByExample.Forcing.Iteration.ValuationGraph
 public import TopologyByExample.Forcing.Iteration.SmallFamilies
+public import TopologyByExample.Forcing.JointProfiles.Continuum
+public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
+public import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 public import TopologyByExample.Forcing.JointProfiles.Iterations
 public import TopologyByExample.Forcing.JointProfiles.Keep
 public import TopologyByExample.Forcing.JointProfiles.Localization
 public import TopologyByExample.Forcing.JointProfiles.Localize
+public import TopologyByExample.Forcing.JointProfiles.NoPartition
 public import TopologyByExample.Forcing.JointProfiles.Numbered
 public import TopologyByExample.Forcing.JointProfiles.Profiles
+public import TopologyByExample.Forcing.JointProfiles.QSets
+public import TopologyByExample.Forcing.JointProfiles.RandomCohen
+public import TopologyByExample.Forcing.JointProfiles.SouslinFree
+public import TopologyByExample.Forcing.JointProfiles.Values
 public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 public import TopologyByExample.Forcing.LargeMASplitting.Cohen
 public import TopologyByExample.Forcing.LargeMASplitting.Model
@@ -798,6 +806,7 @@ public import TopologyByExample.Forcing.MillerModels.Models
 public import TopologyByExample.Forcing.MillerModels.Souslin
 public import TopologyByExample.Forcing.MillerModels.SouslinHitting
 public import TopologyByExample.Forcing.MillerModels.SplittingGrouping
+public import TopologyByExample.Forcing.MillerModels.SplittingModels
 public import TopologyByExample.Forcing.MixedIteration.Axiom
 public import TopologyByExample.Forcing.MixedIteration.Base
 public import TopologyByExample.Forcing.MixedIteration.Basic
@@ -1351,6 +1360,7 @@ public import TopologyByExample.Forcing.SplittingCompacta.Iteration
 public import TopologyByExample.Forcing.SplittingCompacta.IterationMarks
 public import TopologyByExample.Forcing.SplittingCompacta.IterationModels
 public import TopologyByExample.Forcing.SplittingCompacta.IterationSupport
+public import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 public import TopologyByExample.Forcing.SplittingCompacta.NamedExtension
 public import TopologyByExample.Forcing.SplittingCompacta.Over
 public import TopologyByExample.Forcing.SplittingCompacta.Random
