@@ -4284,6 +4284,7 @@ public import TopologyByExample.Theorems.CpOrdinalLinear
 public import TopologyByExample.Theorems.CpOrdinalRestriction
 public import TopologyByExample.Theorems.CpSeparable
 public import TopologyByExample.Theorems.CpTightness
+public import TopologyByExample.Theorems.CpWeight
 public import TopologyByExample.Theorems.CpTransfers
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
 public import TopologyByExample.Theorems.Crossing.CompactLift
@@ -4776,6 +4777,10 @@ public import TopologyByExample.Theorems.LiphamZfcHarvest
 public import TopologyByExample.Theorems.ConeBlowUp
 public import TopologyByExample.Theorems.ConeCoincidences
 public import TopologyByExample.Theorems.DoubleJonesLocal
+public import TopologyByExample.Theorems.IdealForcing.CountableSectionJoin
+public import TopologyByExample.Theorems.IdealForcing.LuzinJoins
+public import TopologyByExample.Theorems.IdealForcing.NonselectivePPoint
+public import TopologyByExample.Theorems.IdealForcing.Preservation
 public import TopologyByExample.Theorems.IdempotentUltrafilter
 public import TopologyByExample.Theorems.PortBouquetSeparation
 public import TopologyByExample.Theorems.SeparableCdhOrbits
@@ -5058,6 +5063,8 @@ public import TopologyByExample.Theorems.ParaLindelofShrinking
 public import TopologyByExample.Theorems.ParacompactClosedPoints
 public import TopologyByExample.Theorems.ParacompactRealcompactness
 public import TopologyByExample.Theorems.ParacompactRelative
+public import TopologyByExample.Theorems.ParameterizedHL.CompactEscape
+public import TopologyByExample.Theorems.ParameterizedHL.CpMADPsi
 public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.ParacompactStrategy
 public import TopologyByExample.Theorems.Paracompactness
@@ -5797,6 +5804,7 @@ public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.DenseGraphNormal
 public import TopologyByExample.Theorems.IndiscreteFibreProperties
 public import TopologyByExample.Theorems.IndiscreteHomeomorphisms
+public import TopologyByExample.Theorems.KuleszaSpheres
 public import TopologyByExample.Theorems.LevelConeCountablyParacompact
 public import TopologyByExample.Theorems.LevelConeTransfers
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
