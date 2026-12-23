@@ -1,5 +1,6 @@
 ---
-value: unknown
-problem: balogh-dowker-and-bouquet-questions
+value: false
+status: lean
+lean: TopologyByExample.Balogh.not_countablyTightBernstein
 ---
-Whether this space satisfies [Countable tightness](../../properties/countable-tightness.md) is recorded as an [open question](../../problems/balogh-dowker-and-bouquet-questions.md).
+The vertex set is closed and its induced topology is that of [Balogh's Dowker space](../balogh-dowker/index.md). Countable tightness passes to subspaces, since the closure in a subspace is the trace of the closure in the space. Balogh's Dowker space [does not have it](../balogh-dowker/countable-tightness.md). $\blacksquare$
