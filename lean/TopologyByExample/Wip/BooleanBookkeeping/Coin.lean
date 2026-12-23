@@ -51,8 +51,9 @@ theorem region_clopen (c : ClopenPiece) : IsClopen (region c) :=
   (isClopen_discrete (c.2 : Set (Fin c.1 → Bool))).preimage
     (f := fun (w : Bits) (i : Fin c.1) ↦ w i) (continuous_pi fun i ↦ continuous_apply i.val)
 
-private theorem word_bound {n : ℕ} (v : Fin n → Bool) :
-    μ.real {w : Bits | (fun j : Fin n ↦ w j) = v} ≤ (2⁻¹ : ℝ) ^ n := by
+/-- A specified word of length n has probability two to the power minus n. -/
+theorem word_measure {n : ℕ} (v : Fin n → Bool) :
+    μ.real {w : Bits | (fun j : Fin n ↦ w j) = v} = (2⁻¹ : ℝ) ^ n := by
   let a (k : ℕ) := if h : k < n then v ⟨k, h⟩ else false
   have hsub : {w : Bits | (fun j : Fin n ↦ w j) = v} ⊆
       Set.pi (Finset.range n) (fun k ↦ {a k}) := by
@@ -63,24 +64,40 @@ private theorem word_bound {n : ℕ} (v : Fin n → Bool) :
     exact congrFun hw ⟨k, hkn⟩
   have hcoin (k : ℕ) : coin {a k} = 2⁻¹ := by
     simp [coin, Measure.uniformOfFinset_apply_singleton]
-  apply (measureReal_mono (μ := μ) hsub).trans
+  have he := Set.Subset.antisymm hsub (by
+    intro w hw
+    funext j
+    exact (show w j = a j from hw j (Finset.mem_range.mpr j.isLt)).trans
+      (dite_eq_left j.isLt))
+  rw [he]
   rw [measureReal_def, μ, Measure.infinitePi_pi _ fun _ _ ↦ measurableSet_singleton _]
   simp only [hcoin, Finset.prod_const, Finset.card_range, ENNReal.toReal_pow,
-    ENNReal.toReal_inv, ENNReal.toReal_ofNat, le_refl]
+    ENNReal.toReal_inv, ENNReal.toReal_ofNat]
+
+/-- Exact probability of the clopen represented by a finite set of words. -/
+theorem region_measure (c : ClopenPiece) :
+    μ.real (region c) = c.2.card * (2⁻¹ : ℝ) ^ c.1 := by
+  let f (v : Fin c.1 → Bool) := {w : Bits | (fun j : Fin c.1 ↦ w j) = v}
+  have he : region c = ⋃ v ∈ c.2, f v := by
+    ext w
+    simp [region, f]
+  have hd : Set.PairwiseDisjoint (↑c.2) f := by
+    intro x _ y _ h
+    exact Set.disjoint_left.mpr fun _ hx hy => h (Eq.trans (Eq.symm hx) hy)
+  have hm (v : Fin c.1 → Bool) (_ : v ∈ c.2) : MeasurableSet (f v) :=
+    (measurableSet_singleton v).preimage
+      (f := fun (w : Bits) (j : Fin c.1) => w j)
+      (Measurable.of_eval fun j => measurable_pi_apply j.val)
+  rw [he, measureReal_biUnion_finset hd hm]
+  simp only [f, word_measure, Finset.sum_const, nsmul_eq_mul]
 
 /-- A clopen in the n-th slot removes at most the fraction `2⁻ⁿ` of the space. -/
 theorem piece_bound (n k : ℕ) :
     μ.real (region (piece n k).val) ≤ (2⁻¹ : ℝ) ^ n := by
   let c := (piece n k).val
   have h : (c.2.card : ℝ) * 2 ^ n ≤ 2 ^ c.1 := by exact_mod_cast (piece n k).property
-  have he : region c = ⋃ v ∈ c.2, {w : Bits | (fun j : Fin c.1 ↦ w j) = v} := by
-    ext w
-    simp [region]
   change μ.real (region c) ≤ _
-  rw [he]
-  refine (measureReal_biUnion_finset_le _ _).trans ?_
-  apply (Finset.sum_le_sum fun v (_ : v ∈ c.2) ↦ word_bound v).trans
-  rw [Finset.sum_const, nsmul_eq_mul, inv_pow, inv_pow, ← div_eq_mul_inv, ← one_div]
+  rw [region_measure, inv_pow, inv_pow, ← div_eq_mul_inv, ← one_div]
   exact (div_le_div_iff₀ (by positivity) (by positivity)).mpr (by simpa only [one_mul] using h)
 
 /-- The tail budget of a single code, starting at position N. -/
