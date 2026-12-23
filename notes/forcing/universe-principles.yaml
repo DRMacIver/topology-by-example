@@ -16,6 +16,7 @@ principles:
 - {code: LB, name: localisation below one bound, lean: SetTheory.OneBoundLocalization, model: OneBoundLocalizationIn.exists_sentence}
 - {code: EG, name: guessing by escaping finite sets, lean: EscapingGuess, model: escapingGuessSentence}
 - {code: NP, name: no strong P-point, lean: NoStrongPPoint, model: NoStrongPPointIn.exists_sentence}
+- {code: TF, name: a large tower family, lean: LargeTowerFamily, model: LargeTowerFamilyIn.exists_sentence}
 - {code: SL, name: 's < c and s < aleph_omega', lean: 'splittingNumber < continuum and splittingNumber < aleph omega', model: SplittingNumberSmallIn.exists_sentence}
 - {code: Dia, name: diamond, lean: OrdinalCombinatorics.Diamond, model: diamondSentence}
 - {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondForStationarySystems, model: diamondStatSentence}
@@ -81,6 +82,7 @@ bundles:
 # published theorem), paper (a draft proof in universe-principles/; checked: true marks one which a
 # second reader has confirmed). The files values-*.yaml in universe-principles/ add to these lists.
 rules:
+- {rule: 'TF => ~V', kind: lean}
 - {rule: 'C2, NP, ~X => ~T', kind: lean}
 - {rule: 'SP => CN', kind: lean}
 - {rule: 'CN => SP', kind: lean}

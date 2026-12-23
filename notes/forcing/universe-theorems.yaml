@@ -159,6 +159,7 @@ rules:
 - {rule: 'SP => CN', theorem: TopologyByExample.ConeSpaces.slalomProperty_iff_nullCofinalityAlephOne}
 - {rule: 'CN => SP', theorem: TopologyByExample.ConeSpaces.slalomProperty_iff_nullCofinalityAlephOne}
 - {rule: 'C2, NP, ~X => ~T', theorem: TopologyByExample.UniversePrinciple.C2_and_not_X_and_noStrongPPoint_imp_not_T}
+- {rule: 'TF => ~V', theorem: TopologyByExample.UniversePrinciple.TF_imp_not_V}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -454,6 +455,20 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_noTree_principles, profile: realised_miller_noTree_power, also: 'C2, BL, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_miller_noTree_principles, profile: realised_miller_noTree, also: 'C2, BL, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_miller_noTree_power_principles, profile: realised_miller_noTree_power, also: 'C2, BL, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_cohen_noTree_splittingColumns, profile: realised_noSouslin_cohen, also: 'C2, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_noPartition_splittingColumns, profile: realised_noPartition, also: 'C2, SP, BL, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_noPartition_noTree_splittingColumns, profile: realised_noPartition_noTree, also: 'C2, SP, BL, SC'}
+- {theorem: TopologyByExample.Forcing.TowerFamily.realised_all_large_towerFamily, profile: realised_all_large, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.TowerFamily.realised_all_large_noTree_towerFamily, profile: realised_all_large_noTree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.TowerFamily.realised_random_bounding_towerFamily, profile: realised_random_bounding, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.TowerFamily.realised_random_martin_towerFamily, profile: realised_random_martin, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.TowerFamily.realised_cohen_towerFamily, profile: realised_cohen, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_tree_not_millerReaping, profile: realised_miller, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_tree_not_millerReaping, profile: realised_miller_power, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_noTree_not_millerReaping, profile: realised_miller_noTree, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_noTree_not_millerReaping, profile: realised_miller_noTree_power, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.SubOstaszewski.exists_ctm_denseSystem_hechler_qSet, profile: realised_hechler_qset_noTree, also: 'C2, SO'}
+- {theorem: TopologyByExample.Forcing.SubOstaszewski.exists_ctm_denseSystem_tower_qSet, profile: realised_tower_qset_noTree, also: 'C2, SO'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

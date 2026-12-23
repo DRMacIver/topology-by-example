@@ -22,7 +22,9 @@ rules:
 - {rule: 'SR => J', kind: paper, checked: true, source: 'property-B.md section 4'}
 - {rule: 'SR, SZ => B', kind: paper, checked: true, source: 'property-B.md section 4'}
 - {rule: '~E => ~SR', kind: paper, checked: true, source: 'property-B-2.md section 7.1'}
-- {rule: 'Co => SZ', kind: paper, source: 'property-B-3.md section 1, from Lemma 8.1 of perfect-normality.md'}
+- {rule: 'Co, O1 => B', kind: paper, checked: true, source: 'property-B-proof-side.md 2a, repaired in property-B-check-2.md'}
+- {rule: 'C, O1, SZ => B', kind: paper, checked: true, source: 'property-B-proof-side.md 2a, repaired in property-B-check-2.md'}
+- {rule: 'Co => SZ', kind: paper, checked: true, source: 'property-B-3.md section 1, from Lemma 8.1 of perfect-normality.md'}
 - {rule: 'SZ => K', kind: paper, source: 'property-B-3.md section 1'}
 recorded:
 - {property: A, fails: ['1', 5a], kind: lean, source: 'op1340_of_diamond'}

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.TowerFamily
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.PrincipleRules
 public import TopologyByExample.Theorems.UniverseProperties.ClubDominating
 public import TopologyByExample.Theorems.UniverseProperties.MonotoneFreeInjection
@@ -218,6 +219,11 @@ theorem C2_and_NB_and_T_imp_X (hc : C2) (hN : NB) (hT : T) : X :=
 
 /-- Rule `SC => V`. -/
 theorem SC_imp_V (h : SC) : V := V_iff_library.mpr h.separableSeqCompactCardinality
+
+/-- Rule `TF => ~V`: a large tower family gives a separable sequentially compact compactum of
+cardinality above the continuum. -/
+theorem TF_imp_not_V (h : TopologyByExample.LargeTowerFamily) : ¬V :=
+  fun hV ↦ h.not_separableSeqCompactCardinality (V_iff_library.mp hV)
 
 end UniversePrinciple
 
