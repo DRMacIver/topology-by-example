@@ -5,6 +5,7 @@
 # A missing name means that the definition is still to be written.
 # exact: an equivalent condition on cardinals.
 principles:
+- {code: LS, name: the splitting principle, lean: SplittingCompacta.SupportedSplitting, model: SupportedSplittingIn.exists_sentence}
 - {code: LC, name: Lindelof cones, lean: ConeSpaces.StrongLindelofCones, note: 'with the selection property used for Q-sets'}
 - {code: SP, name: the slalom property, lean: ConeSpaces.SlalomProperty}
 - {code: UL, name: ladder uniformisation, lean: ConeSpaces.LadderUniformisation}

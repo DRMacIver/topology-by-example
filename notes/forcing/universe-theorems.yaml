@@ -137,6 +137,8 @@ rules:
 - {rule: '~O => LC', theorem: TopologyByExample.ConeSpaces.strongLindelofCones_of_souslinTree}
 - {rule: 'UL, LC => ~Hp', theorem: TopologyByExample.ConeSpaces.LadderUniformisation.exists_corsonCompactum}
 - {rule: 'UL => ~F', theorem: TopologyByExample.ConeSpaces.LadderUniformisation.not_collectionwiseHausdorff}
+- {rule: 'LS => ~A', theorem: TopologyByExample.OpenProblems.SplittingCompacta.op1340_of_splittingPrinciple}
+- {rule: 'LS => ~B', theorem: TopologyByExample.OpenProblems.SplittingCompacta.op1343_of_splittingPrinciple}
 # The equivalence of each exact property with its set-theoretic form.
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}

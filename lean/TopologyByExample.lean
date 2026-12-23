@@ -28,6 +28,7 @@ public import TopologyByExample.Axioms.Independence.SigmaCentred
 public import TopologyByExample.Axioms.Independence.SmallPowerAboveContinuum
 public import TopologyByExample.Axioms.Independence.SmallPrecaliber
 public import TopologyByExample.Axioms.Independence.SparseAgreement
+public import TopologyByExample.Axioms.Independence.SplittingCompacta
 public import TopologyByExample.Axioms.Independence.SquareOmegaOne
 public import TopologyByExample.Axioms.Independence.TopologicalAlternatives
 public import TopologyByExample.Axioms.LeafBundle001
@@ -1296,6 +1297,10 @@ public import TopologyByExample.Forcing.SouslinFree.Preserve
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.Forcing.SouslinPair.Diamond
 public import TopologyByExample.Forcing.SouslinPair.Doubling
+public import TopologyByExample.Forcing.SplittingCompacta.Bridge
+public import TopologyByExample.Forcing.SplittingCompacta.Cohen
+public import TopologyByExample.Forcing.SplittingCompacta.Extension
+public import TopologyByExample.Forcing.SplittingCompacta.Internal
 public import TopologyByExample.Forcing.SuppliedRates.Base
 public import TopologyByExample.Forcing.SuppliedRates.Hereditary
 public import TopologyByExample.Forcing.SuppliedRates.Large
@@ -5574,6 +5579,11 @@ public import TopologyByExample.Theorems.OpenColouring.Monotone
 public import TopologyByExample.Theorems.OpenColouring.SigmaCentred
 public import TopologyByExample.Theorems.OpenColouring.TowerNumber
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
+public import TopologyByExample.Theorems.SplittingCompacta.Limits
+public import TopologyByExample.Theorems.SplittingCompacta.Normal
+public import TopologyByExample.Theorems.SplittingCompacta.Separable
+public import TopologyByExample.Theorems.SplittingCompacta.Space
+public import TopologyByExample.Theorems.SplittingCompacta.Supports
 public import TopologyByExample.Theorems.TwoColumnCardinals
 public import TopologyByExample.Theorems.UniverseProperties.ClosedPartition
 public import TopologyByExample.Theorems.UniverseProperties.MengerProducts
