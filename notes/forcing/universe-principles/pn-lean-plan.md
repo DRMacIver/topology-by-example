@@ -11,6 +11,8 @@ reader, not in Lean. Line numbers for work not done are guesses from files of si
 2. **`Book.exists_companions` does not serve for Kill(S).** Its companion satisfies a formula in the stage model M[G_a]. "P_a * R has (PN)" speaks
    of extensions of M and depends on the choice of E, so it is not such a formula. The recursion must choose R in M by a formula over M (part 6).
    For this (PN) must be definable in M; section 3 has a form which is.
+   *Settled:* the statement does not serve, but its proof does. `Book.exists_companions_of_invariant` (DONE, `Wip/PnRows3/StageBook.lean`) adds a
+   definable property of the stages; `ListedBook.lean` is unchanged.
 3. **`IsThinTree.bar` (`Wip/CompactLSpaces/Incomparable.lean`) is false for the orders needed here.** `bar` says that beyond each countable set
    countably many elements lie below almost all others. The orders <_W of 16, 2.1 need not have it, and cannot be enlarged to a tree which has it
    and has countable sets of predecessors. Example: 2^{<w} with one node above each of aleph1 branches. Section 5 has a proof of the lemma without `bar`.
@@ -24,6 +26,8 @@ Also the zero function is a point. For a finite partial function sigma: w1 -> 2,
 
 `IsLSpaceNodes'` := `coherent`, `active`, `covered`. For one configuration the inclusion is a bounded formula in S, w1, w, so it is absolute between
 models with the same w1. This is what makes the transfer in (c) trivial.
+
+**DONE**, (a)-(c), `Wip/PnRows2/` (1331 lines): `Principle` (206; `CoveredNodesPrinciple`), `Internal` (242), `Cover` (557), `Transfer` (326).
 
 (a) *Universe:* these three give a compact, perfectly normal, nonseparable space. The space, its compactness, `cut_mem`, `exists_support`, `exists_point`,
    `not_separableSpace` are those of `Theorems/CompactLSpaces/Principle.lean`; only `exists_level` gets a new proof: `covered` is the Lindelof property of
@@ -48,6 +52,8 @@ indices, so nothing has to be reindexed.
 *The class:* Nice N := N = M[H] for a generic H of some poset of M, with the same w1, and `IsGroundNodes N S` (`Wip/CompactLSpaces/Transfer.lean`:
 `reading`, `linked`, tight). M itself is in it. Then (PN) is a statement of M: "for all f, I there are a poset Q, q in Q and a name of J such that q forces
 ...". It is definable by `UniformForces` with a variable poset; `HechlerQSet/Book.lean` does this for a variable stage (private there).
+**DONE**, `Wip/PnRows3/`: `Definable.lean`: `exists_definable_hasCentred`, for the class given by any first-order property; `Nodes.lean`: `NodeClass M S`
+is such a class (`exists_groundClass`), so (PN) for it is definable (`exists_definable_nodes`), and `HasCentred.coveredNodesIn_of_nodes`.
 *Not chosen:* one iteration which specialises all tree orders. It would need no two-step extensions, but limit steps, which section 5 avoids.
 
 ## 4. The one-step theorem   (DONE, `lean/TopologyByExample/Wip/PnRows/`, 814 lines)
@@ -84,7 +90,7 @@ Q_Y keeps `IsGroundNodes`: `Transfer.lean` for bounding extensions, and the crit
 
 ## 6. The iterations
 Books and stages as in `Forcing/HechlerIteration`, `HechlerQSet`, `TowerQSet`. `HasCentred` for the stages by induction:
-- *0:* trivial, N = M.
+- *0:* trivial, N = M. DONE (`HasCentred.of_trivial`, `Wip/PnRows3/CentredBook.lean`).
 - *Limits, all cofinalities at once* (16, 1.3): thin in M to a Delta-system of supports with root below g < a, apply the hypothesis at g to the restrictions; `fsIter_exists_common`
   (`MixedIteration/Stages.lean`, READ) gives the common lower bound from one of the restrictions. `delta_system_lemma` (`Layer008`) for the supports.
 - *sigma-centred iterands* (16, 1.4): choose p'_i <= p_i deciding the number of the centred part. Hechler, avoiding, Laver-Prikry posets: conditions with one stem.
@@ -93,6 +99,10 @@ Books and stages as in `Forcing/HechlerIteration`, `HechlerQSet`, `TowerQSet`. `
 
 *Choice of the book.* By recursion in M along w2 (`exists_recursion_of_definable`): at a stage choose R in `fsNicePreorders` with "R is of the kind the stage asks for (sigma-centred, or: R destroys the listed tree)
 and the next stage has (PN)". This is definable over M by section 3. Existence is section 4, or 1.4. The listing of names at arbitrarily late stages is as in the `exists_mixed_book`s.
+**DONE** except for the two hypotheses: `exists_centred_companions` (`Wip/PnRows3/CentredBook.lean`). For each first-order Theta there is a book whose stages all have (PN), which
+uses at each stage a companion (Theta) of a listed relation, with each name listed arbitrarily late. Hypotheses: `hlim` (nonzero limit stages, part 6) and `hex` (part 7:
+for a book B with (PN) up to a, a in w2, and a listed name F0 there is a book B' equal to B below a, whose relation at a satisfies Theta for F0, with (PN) at a+1;
+`Book.exists_update` makes B' from a name). Theta may treat several kinds of iterands by cases on the listed relation. `Book.coveredNodesIn`: such a book gives `covered` in the last model.
 *No Souslin trees:* a tree of the last model is in a stage, is listed later, and gets an uncountable branch or an uncountable antichain; both persist.
 
 ## 7. Values
@@ -113,18 +123,20 @@ The library builds its books inside the proofs (`exists_stems_extension`), so th
 | part | content | nearest file | lines |
 |---|---|---|---|
 | 1 | one-step theorem | | 814, DONE |
-| 2 | `covered`: universe (a), internal form and sentence | `Theorems/CompactLSpaces/Principle` 346, `Forcing/CompactLSpaces/Internal` 306 | 400 |
-| 3 | `reading` and `linked` give `covered` (b); transfer (c) | `Principle.lean`, middle part | 600 |
+| 2 | `covered`: universe (a), internal form and sentence | | 448, DONE |
+| 3 | `reading` and `linked` give `covered` (b); transfer (c) | | 883, DONE |
 | 4 | E1 without `bar`; thinning from f; Q_Y for tree orders | `Incomparable` 343 | 400, and E1-E3 of a9ac (2500, not counted here) |
-| 5 | class Nice: two steps in one, definability of (PN), `IsThinning` | `HechlerQSet/Book` | 700 |
-| 6 | (PN) at 0, limits, sigma-centred iterands | `MixedIteration/Stages` | 500 |
+| 5a | class Nice, definability of (PN) | | 426, DONE |
+| 5b | `IsThinning` for `NodeClass`: two steps in one, and `thin` from part 4 | section 5 | 400 |
+| 6 | (PN) at limits, sigma-centred iterands | `MixedIteration/Stages` | 500 |
 | 7 | Kill(S) as an iterand: section 4 at stage a+1, antichain, countable traces | `HechlerSouslin/{Antichain,Colour}` 594 | 900 |
-| 8 | the book, no Souslin trees | `HechlerQSet/Book`, `TowerQSet/Book` 439 | 700 |
+| 8a | the book, with (PN) at limits and for each iterand as hypotheses | | 462, DONE |
+| 8b | the formula Theta for the kinds of iterands, no Souslin trees | `TowerQSet/Book` 439 | 400 |
 | 9 | ground model | part B of a9ac's plan, by a4f0 | not counted |
 | 10 | three rows | `TowerQSet/Model` 165, `HechlerQSet/Model` 121 | 500 |
 
-Own part still to write: about 4700 lines, besides E1-E3 and the ground.
-**Order:** 2, 3, 6 and 7 at once (independent of each other and of a9ac, a4f0); section 5's lemma before a9ac builds more on `bar`; then 5, 8, 10. **Risk:** E3, and part 5.
+Own part still to write: about 3100 lines (a guess), besides E1-E3 and the ground.
+**Order:** 6 and 7 at once; section 5's lemma before a9ac builds more on `bar`; then 5b, 8b, 10. **Risk:** E3, and part 5b.
 
 ## 9. 7 Q S
 The coding poset of 14, 9.2 is sigma-centred (check 21), and Kill(S) replaces Sp(S), so 14, 8.3 is not needed. But random forcing and the narrow posets, which make cov(M) and non(M)
@@ -134,5 +146,6 @@ keep `IsGroundNodes` (9, 2.5). b = s = aleph1 must come from (Psi_X) or `Catches
 
 ## 10. Times
 Files of section 4: begun 04:20:36, last build with `--wfail` before 04:34:58 (`date`, UTC). This plan was written after 04:36:48.
+`Wip/PnRows3` and this update: begun 05:05:23, last build of all four files with `--wfail` before 05:26:30.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -71,6 +71,8 @@ principles:
 - {code: FT, name: a traced filtration of the reals, lean: SetTheory.TracedFiltration, model: TracedFiltrationIn.exists_sentence}
 - {code: FP, name: free sequences of pairs for splitting relations, lean: SplittingFarHasFreeSequence, model: SplittingFarHasFreeSequenceIn.exists_sentence}
 - {code: AI, name: automorphisms induced by almost permutations, lean: TrivialAutomorphisms.AutomorphismsInduced, model: AutomorphismsInducedIn.exists_sentence}
+- {code: CP, name: families of compact sets have points, lean: CompactFamiliesPointed, model: CompactFamiliesPointedIn.exists_sentence}
+- {code: UF, name: uncovered families are separated, lean: UncoveredFamiliesSeparated, model: UncoveredFamiliesSeparatedIn.exists_sentence}
 - {code: IS, name: independent splitting along nodes, lean: UniversePrinciple.IS, model: IndependentSplittingIn.exists_sentence}
 - {code: GK, name: the colouring principle of Gruenhage and Koszmider, lean: CoherentNormality.ColouringPrinciple, model: ColouringPrincipleIn.exists_sentence}
 - {code: SE, name: the separation principle, lean: CoherentNormality.SeparationPrinciple, model: SeparationPrincipleIn.exists_sentence}
@@ -106,10 +108,13 @@ bundles:
 # second reader has confirmed). The files values-*.yaml in universe-principles/ add to these lists.
 rules:
 - {rule: 'UT => ~J', kind: lean}
+- {rule: 'BN, ~O => ~A', kind: lean}
+- {rule: 'CP, UF => K', kind: lean}
 - {rule: '~M => LC', kind: lean}
 - {rule: 'SH => HS', kind: lean}
 - {rule: 'C2, ~HS => ~Al', kind: lean}
 - {rule: 'IP => J', kind: lean}
+- {rule: 'CD => ~A', kind: lean}
 - {rule: 'CD => ~K', kind: lean}
 - {rule: 'CD => ~N', kind: lean}
 - {rule: 'Co => SZ', kind: lean}

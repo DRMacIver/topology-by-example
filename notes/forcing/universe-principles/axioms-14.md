@@ -4,6 +4,8 @@ Labels: PROVED HERE (one author, no second reader), PUBLISHED (read here), MEMOR
 
 ## 0. Errors first, and the result
 
+**Superseded in part by section 7: Tr holds in models of all six rows of cell 10 (paper proof, no second reader); the reduction of 6B Q in section 5 is wrong.**
+
 1. **The time asked for was not reached.** I worked about 20 minutes on realising Tr, about 6 minutes on refuting it (the refutation reasoning is interleaved with the other approaches and not separately clocked), and 2 minutes on 6B Q. Section 6 gives the `date` stamps. I stopped because each line ended at a step that I could neither prove nor refute.
 2. *axioms-13 5.3* "cov(M) = aleph1 is not proved, and I expect it to fail", and "I recall a theorem (MEMORY)": both are replaced by **Lemma P** (1.1): with SP the value is cov(M) > aleph1, and the cell-10 iteration of axioms-13 is excluded.
 3. *The coordinator's caution is right in general*: an i.o.e. real in a bounded product over **total** ground functions says nothing about cov(M). What makes cov(M) large is the **partial** version together with d > aleph1. SP gives the partial version (5.1 of axioms-13 works for any infinite domain).
@@ -59,5 +61,95 @@ The invariant "a splits intervals over M" of axioms-11 2.4 is kept by the boundi
 * 05:03:54 - 05:05:36 MSP and lag variants; 05:05:36 - 05:06:50 Schilhan's paper read (Definition 1.2, Theorem 4.1, section 2).
 * 05:06:50 - 05:08:21 6B Q. 05:08:21 - 05:10:00 MSP fusion, the gap of section 3. 05:10:32 - 05:11:29 writing.
 * No Lean, no data file changed. Web searches concerned mathematics only.
+
+## 7. Second session: Tr is realised in cell 10 (supersedes the "Result" of 0.5 and section 4)
+
+### 7.0 Errors in the sections above, first
+
+1. **Section 5 is wrong in its aim.** The lemma "Laver forcing keeps *a splits intervals over M*" is FALSE. No poset adding a dominating real keeps it: see 7.6. So 6B Q is *not* reduced to that lemma. (Cell 9 in axioms-11 2.4 is not affected; there b = aleph1.)
+2. *Section 3, the gap of MSP.* The gap came from insisting on the uniform branch measure of the tree. If the condition may carry any measure, it disappears (7.1, 7.2). The remark about Kakutani's criterion is then irrelevant.
+3. *Section 4* looked for a rule against Tr in cell 10. By 7.4 there is none, if 7.1-7.4 are right.
+4. *Section 2, "Sufficient":* good models are not needed in the non-Q rows. It is enough that a random real over M stays random (7.3).
+
+### 7.1 The poset MS (PROVED HERE)
+
+For a probability measure mu on 2^omega and k < omega let b_k(mu) be the integral over x of |mu(x(k) = 1 given x|k) - 1/2|. Call mu *nearly fair* if b_k(mu) -> 0. A condition of **MS** is a closed set (tree) T that is the support of a nearly fair mu. Order: inclusion. Such mu has no atoms (an atom of mass m gives b_k >= m/2 - o(1)). For s in T, the part T_s carries mu( . | s), with b_k <= b_k(mu)/mu(s) for k >= |s|.
+
+**Conditioning Lemma.** *If mu is nearly fair, C is closed and mu(C) = c > 0, then nu = mu( . | C) is nearly fair; so C contains the condition supp nu.*
+*Proof.* Let D_k be the nu-mean of the relative entropy of the k-th conditional distribution of nu with respect to that of mu. By the chain rule sum_k D_k = log(1/c), which is finite. By Pinsker's inequality b_k(nu) <= b_k(mu)/c + (D_k/2)^(1/2) -> 0. QED (The chain rule and the bound were also tested numerically on 60 random finite trees.)
+
+**No ties.** For k late some node of level k has both successors in T. So for late l < l' no condition forces x(l) = x(l') (as axioms-13 1.1). This is (N2).
+
+**Fusion Lemma.** *Let (T, mu) be given, D a set of conditions with an extension in D below every condition below T, n < omega, eps > 0. There is (T', mu') with T' inside T, a finite union of members T'_u of D (u in a front of T'), such that mu' and mu agree on the nodes of length <= n and b_k(mu') <= b_k(mu) + eps for all k.*
+*Proof.* Take N > n so large that each node of length N has mass <= eps; let w_1, ..., w_R be these nodes and L_0 = N. For j = 1, ..., R: follow T above w_j up to the level L_(j-1); above each node u there put some T'_u <= T_u in D, with a nearly fair mu_u scaled to the mass mu(u); choose L_j > L_(j-1) such that b_k(mu_u) <= eps/2 for these finitely many u and k >= L_j.
+At a level k in [L_(j-1), L_j) the parts over w_i, i < j, contribute at most eps/2; the part over w_j at most eps/2; the parts over w_i, i > j, are still those of mu. For k < N nothing has changed. QED
+*Limits.* If the n-th step uses eps_n with finite sum and freezes the masses of longer and longer nodes, the limit measure has b_k <= b_k(mu_n) + sum_(i >= n) eps_i for each n. So it is nearly fair, and its support is the intersection of the trees. QED
+
+**Consequences.** (Meet) holds as in axioms-13 1.4, for dense subsets of MS cap M that need not be in M: this is (N1). Hence MS is proper, omega^omega-bounding, has (E), keeps Cohen reals over M Cohen, and keeps Souslin trees (axioms-13 2.1-2.3). The isomorphism condition holds as for SP.
+
+*Why the i.o.e. coder of SP is no longer a condition:* there the level l_c is served only over the region of code c, of mass 1/P(j), so b_(l_c) is near 1/2.
+
+### 7.2 MS keeps random reals random (PROVED HERE)
+
+**Proposition.** *Let M be countable, y random over M, p in MS cap M. Some M-generic q <= p forces that y is random over M[G].*
+*Proof.* A null set of the extension lies in {z : z in C_m for infinitely many m} for names C_m of clopen sets of measure <= 2^(-m). Conditions reading all C_m continuously are dense (fusion in M).
+
+*Step.* Let (T, mu) in M read (C_m), let D in M be dense, eps > 0. For z let av(z) be the event "z is not in C_m for all m >= m_0". **Claim:** there is a countable family F in M of members of D below T, each with a nearly fair measure, such that for almost every z with mu(av(z)) > 0 some member of F gives av(z) probability >= 1 - eps.
+Take F in M covering as much measure as possible. Suppose the set of remaining z has positive measure; let A be a closed subset of it of positive measure. For a branch b of T let A_b be the set of the z in A for which av(z) holds at b. The function b -> lambda(A_b) is an infimum of locally constant functions, so it is upper semicontinuous; and its mu-integral is the integral over A of mu(av(z)), which is positive. So for some eta > 0 the set {b : lambda(A_b) >= eta} is closed of positive mu-measure.
+By Lebesgue's density theorem and countable additivity there are one string s and a closed subset C of it with mu(C) > 0 such that lambda(A_b cap [s]) >= (1 - eps/2) lambda([s]) for all b in C. By the Conditioning Lemma C contains a condition; let T' in D lie below it, with any nearly fair mu'. By Fubini the mean over z in [s] of mu'(z in A_b) is at least 1 - eps/2. So mu'(av(z)) >= 1 - eps on a subset of A of positive measure. So F was not maximal. QED(Claim)
+
+*Fusion.* Keep in M a condition (T_n, mu_n) and numbers m_0, ..., m_n such that the probability under mu_n that y is in C^i_m for some i <= n, m >= m_i is less than beta_n < 1/2; here C^0, C^1, ... are the names in M. In the Fusion Lemma, at a node u: if the conditional probability of this bad event is 1, take any T'_u in D cap M. If not, then, y being random over M, the Claim (for the union of the n + 1 names) gives T'_u in D cap M under which the bad event has probability <= eps. In total beta grows by at most eps.
+The sum over m of mu_(n+1)(y in C^(n+1)_m) is finite as y is random over M; choose m_(n+1) late. In the limit the bad event is open and its finite approximations have frozen masses, so its probability is <= sup beta_n < 1. Condition the limit measure on the complement. QED
+The same argument with interpretations of names of bounded length gives the form used for iterations. If finitely many members of F are used at each step (all z outside a set of measure 2^(-i)), a further requirement "one of infinitely many light sets lies in S" can be met jointly.
+
+### 7.3 The other iterands
+
+*Every poset with the Sacks property* (Silver forcing) keeps y random, for every M-generic condition: null sets of the extension are covered by null sets of the ground, densely often in M. Miller forcing: PUBLISHED (Bartoszynski-Judah, MEMORY); in LEAN the one-step property for the systems of `RandomGuess`. R: no new reals. Countable-support limits: the usual preservation theorem (MEMORY), LEAN `RandomGuess/Limit.lean` for a stronger form.
+
+### 7.4 Cell 10, power and plain, T and S (PROVED HERE, given T'' and 7.3)
+
+Countable support, length omega2, over L[Add(omega1, omega3)]: Silver forcing on E1, MS on E2 (disjoint stationary sets of ordinals of cofinality omega1), Miller forcing cofinally often elsewhere, and R in the S rows. Plain rows by the collapse of Proposition C of Report 8.
+* **Tr** by Theorem T'' with MS in place of SP (Remark (ii) there: only (Meet) and "no ties" are used). (E) for Silver, MS, Miller, R as above.
+* **non(M) = aleph1:** (Meet) for Silver, MS, Miller keeps Cohen reals Cohen (axioms-13 2.2, 2.6). So b = s = aleph1.
+* **cov(M) = aleph1:** V cap 2^omega is not null by 7.2 and 7.3, so cov(M) <= non(N) = aleph1 (Rothberger).
+* **d > aleph1** by the Miller reals. ~Z since b = aleph1; ~Pa since d > aleph1. Souslin trees as in axioms-13 2.3 and 4.
+
+*Tests.* (i) Lemma P: MS adds no real i.o.e. over W in the partial sense, in agreement with 7.2. (ii) No P-point of character aleph1: an MS real splits every ground set; r = c. (iii) Random forcing at E2 would give non(M) > aleph1; MS does not, because a condition may match a given ground real at infinitely many places on every branch (the regions where level j is unserved may have mass 1/j, say). (iv) Without the Miller stages one gets Tr with cof(M) = non(N) = aleph1.
+
+### 7.5 Cell 10, Q rows, T and S (PROVED HERE on top of the library's step; the least checked part)
+
+Add the coding posets of `RandomGuess` with bookkeeping. Two things are needed.
+* *MS and Silver forcing have the one-step property for the systems of `RandomGuess`* (y stays random, and S catches the named sequences of light sets infinitely often). The second part is a requirement of the kind (Meet), and it is joined to the first as at the end of 7.2; for Silver forcing by a sequence of candidates in M and `Good.select`. So `Catching` holds at all stages, the coding posets are proper there, and the library's proof of s = b = cov(M) = non(M) = aleph1 < d with a Q-set applies.
+* **(E) for the coding poset.** Let (A, z) escape N, and let N' contain N, A, z. Take S that catches the sequences of N'. The fusion is that of axioms-check-12 3.3, with all conditions in N but the choice of the index i made in N'. Let a be a finite set of l not in Y with x_l outside N. *New step:* refute z for a name e of N above an end node u with condition F in N, where F decides e(n) at all nodes of length >= l(n), the light set of F is small beyond |u|, and no x_l (l in a) meets it there.
+  For a tuple y of |a| points x_l, l not in Y, which do not meet the light set of F beyond |u|, let F^y be the tree F_u without the strings of y at the big nodes. It is a condition. If F^y forces e(n) = 0 and F^y' forces e(n) = 1, then F^(y,y') is a condition forcing both. So "some F^y forces e(n) = v" defines a partial function e_u, which is in N. As (A, z) escapes N, there is n in A, n >= k, such that F^(x_a) does not force e(n) = z(n). So F^(x_a) has a node t such that F_t (a condition in N) forces e(n) different from z(n), and the walk from u to t contains no string of x_l, l in a.
+  Do this for all successors v of the big node u_i at once; the walks have small total weight by the quadratic growth of the lengths. The sequence over i is in N'. Restrict it to the infinitely many i at which the sets chosen in N avoid the first few far points, and take i with everything inside S. Points l in Y with x_l outside N concern only missing successors of big nodes, which come from the sets chosen in N. The one-sidedness of the coding is essential here, as in axioms-11 2.3.
+* Tr then follows by T''. In axioms-6 3.2 not Tr was obtained for these posets *without* Silver and MS stages, from a P-point; there is no conflict, since Silver and MS reals destroy it.
+
+### 7.6 6B Q: the rank step (negative)
+
+**Dominating reals kill "a splits intervals over M"** for every ground real a (PROVED HERE). Given a, infinite and coinfinite, let f(m) be the next element after m of the complement of a. If r dominates f and I_n = [r(n), r(r(n)) + 1), then I_n is not inside a for almost all n, and min I_n -> infinity. (This is the known fact that block splitting has the value max(b, s): cited in perfect-normality-check-7.) With b > aleph1 no family of aleph1 reals keeps the property. *So the rank step fails at limits which are infinite sets, and must fail.*
+What the ranks do give (PROVED HERE): Laver forcing keeps the version for sequences with |I_n| <= h(min I_n), h in M increasing. At a node of positive rank the sets attached to the successors either have min -> infinity, or have bounded size and, along infinitely many successors chosen in M, a finite limit set (the root) and remainders with min -> infinity; a contains some root, then the remainders of infinitely many successors; go on by rank.
+*This does not help Q(T, Y):* there a name of a set is read at a front whose number of nodes is not bounded in terms of min I_n. So 6B Q needs an invariant kept by Laver forcing and by Q(T, Y), and the choice of axioms-11 is excluded. **6B Q stays open.**
+
+### 7.7 The questions of the commission
+
+* *(a) Mix.* Random forcing lacks (N1), and no other stage can supply it: at cofinally many stages it gives cov(N) = c <= non(M). Each iterand must keep the ground reals nonmeagre and not null (or keep good models) by itself; only "no ties" is needed at E2 alone. MS does all of it.
+* *(b), (c)* Not needed after 7.1. `KeepsEscape` was not used; the invariant is "y stays random".
+* *Refutation.* If r = aleph1 < d then u = aleph1 (Aubrey, MEMORY), and every ultrafilter with fewer than d generators is a P-point: for f not bounded on a set of U, take g increasing, not dominated by the functions n -> min{x in B : f(x) >= n}, B in the base; then {x : x <= g(f(x))} is in U. So Tr fails by Theorem U (compare joint-values-2 5). So Tr in cell 10 needs r = c. This holds after Silver reals, so it gives no refutation, and by 7.4 none exists. Towers of functions and guessing were therefore not pursued.
+* No paragraph for the open list is given for cell 10. For 6B Q: "Is it consistent that s = aleph1 < b, cov(M) = aleph1, Borel's conjecture holds, there is an uncountable Q-set, and all automorphisms of P(omega)/fin are trivial?" Known: every single requirement but s = aleph1 is met in a model (axioms-11 2.6 with Laver forcing); block splitting cannot be the invariant.
+
+### 7.8 Points for a referee
+
+1. Fusion Lemma: the contribution of each part at a level k. 2. The Conditioning Lemma for the limit measure in 7.2. 3. The Claim of 7.2: semicontinuity, and that D is met after passing to C. 4. 7.5, (E): F^(y,y') is a condition, and the joint one-step property.
+
+### 7.9 Values (not written to a data file; no second reader)
+
+All six: ~BN, D, ~Hu, Me, ~R, ~M, ~C, ~Co, ~Z, C2, ~TC, Tr, ~OC, ~PF, ~O1, ~Pa; with X, E (power), ~X, E (plain), ~X, ~E (Q); ~O (T) or O (S). Checked with `tools/universe_rows.py` (level paper): no conflict, each list fixes one row, and none of these rows had a model of Tr.
+
+### 7.10 Log (from `date`)
+
+* 05:17:26 start; 05:18:50 files read again; 05:23:10 MS, the entropy argument and the refutation by small ultrafilters found; 05:23:57 - 05:24:57 the library's cell 10; 05:27:28 (E) for the coding posets and 6B Q; 05:29:18 closure and numerical test done; then writing.
+* Realising, refuting and 6B Q were worked on together, about 12 minutes in all by the clock. **The 24 further minutes on the refutation were not spent**, since the positive result makes a refutation impossible.
+* No Lean, no data file changed, no web search in this session.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

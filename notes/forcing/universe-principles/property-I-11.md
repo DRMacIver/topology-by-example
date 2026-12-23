@@ -121,3 +121,97 @@ Nothing new. Sealing gives 2^aleph1 = c (7c, Prop. 26(ii)). The method of sectio
 No builds, no git changes, no other file of the repository changed. No literature was searched.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+
+---
+
+# Second part of property-I-11 (same day)
+
+Theorem 46 was confirmed with repairs R1-R4 in property-I-check-12.md. Names below are 11-A to 11-F, as the numbers 46-54 are also used in property-I-10.md. All is PROVED HERE without a second reader unless marked.
+
+## 7. Result and limits first
+
+1. **No further row is settled.** 19 rows remain.
+2. **4.5 is settled positively, for a suitable Y** (Theorem 11-B): if a full set is split in two, one half contains a full set. So statement (R) of 7c, section 10, holds without the condition (\*) (Corollary 11-C). **(\*) is not proved,** and it is all that is missing for 2B Q S by this route.
+3. **4.5 as I had asked it, for every uncountable Y inside V_0, is false** (8.2).
+4. Cell 3 power S: the matrix can absorb all aleph3 trees of *one* step (11-E), but not countably many steps in sequence (9.3). No proof, no refutation.
+5. The 22 minutes per side are **not** met (log).
+
+## 8. Group (a): the split of full sets
+
+**8.1 Setting.** V_0 is the model just before the first step M(D_0) of the iteration (after step (3) of the first block), so CH holds in V_0 and D_0 is Ramsey there; m_0 is its real, k in ran(m_0) are the *levels*. W is a later model such that (i) W has the Laver property over V_0[m_0] and omega1 is preserved properly; (ii) every family of aleph1 functions coded as a Borel image of Y in W is bounded in W (4.3).
+Full sets are as in 4.4; equivalently: H is full for (d,K) iff for each clopen F and each m infinitely many c in H agree with F on K_m and with A on the first m members of d. A *refinement* of (d,K) has a larger countable d' inside Y and compact sets K'_m, each inside some K_n, disjoint from d', covering Y minus d'.
+
+**The set Y.** In V_0 let (e_i : i < omega1) be a sequence, decreasing modulo finite, coinitial in the unbounded nondecreasing functions omega -> omega. Build infinite sets X_i, decreasing modulo finite, with 2^{|X_i cap k|} <= e_i(k)^{1/2} for late k, and different infinite x_i almost contained in X_i. Let Y be the set of the characteristic functions of the x_i.
+Put K(e_i)_m = {y : y vanishes on [m,omega) minus X_i}. These sets are compact and increasing, they cover all but countably many members of Y, and **|K(e_i)_m | k| <= e_i(k) for late k** (K|k = the set of restrictions to k).
+
+**8.2 Why Y must be special.** *If Y contains all sequences of V_0 in a product of sets W_n with n elements (coded at lengths k_n), the split property fails in W.* Let c of level n be in H1 if it contains more than half of W_n, in H0 otherwise. If H1 were full, then for c -> empty set the compact sets K_m would contain at most half of W_n for infinitely many n; the same if H0 were full, with c -> the whole space.
+So in W there would be S_n inside W_n, |S_n| <= n/2, and an infinite B such that all but countably many of these sequences are in S_n for almost all n in B. By the Laver property S is caught in V_0-coded lists of j(n) candidates, j slow. With log j(n) + 1 suitably chosen points at each n every candidate misses one of them. The resulting countably many sequences can be varied in uncountably many disjoint ways, and in each some sequence leaves S_n for infinitely many n in B. Contradiction. QED (sketch at the last step)
+
+**Lemma 11-A (small sets of nodes).** *In W let Z_k, k in ran(m_0), be sets of nodes of length k with |Z_k| <= e(k) for almost all k, for each unbounded nondecreasing e of V_0. Then only countably many y in V_0 satisfy: y|k is in Z_k for infinitely many k in ran(m_0).*
+*Proof.* By the Laver property V_0[m_0] contains a list of n candidates for Z_{m_0(n)}. As D_0 is Ramsey, after shrinking the list is decided by m_0|(n+1). Let s = m_0|n be the stem and Z^i_s(k) the i-th candidate for m_0(n) = k. Along D_0 the size of Z^i_s(k) is either bounded by some G(s) or tends to infinity on a set of D_0.
+In the second case it is above e_{s,i}(k) for an unbounded e_{s,i} of V_0. One unbounded e of V_0 is below all e_{s,i} modulo finite, and a diagonal set in D_0 takes care of the finite errors. So for almost all n the true Z is a candidate of the first kind.
+For these the D_0-limit (in the space of sets of at most G(s) points of 2^omega) is a finite set P^i_s in V_0. If y in V_0 is in none of the countably many P^i_s, then for each s and i < |s| the set of k with y|k not in Z^i_s(k) is in D_0. By diagonalisation it is forced that y|k is in Z_k for finitely many levels only. QED
+
+**Theorem 11-B.** *In W let H be full for (d,K), and H = H0 u H1. Then one of H0, H1 contains a set which is full for a refinement of (d,K).*
+*Proof.* Composition with psi reduces this to colourings of Clop itself (psi agrees with the identity on each K_m from some point on; new points of d' lie in some K_m). For c in Clop let its level be the least k such that c is a union of nodes of length k. Suppose the theorem fails below (d,K). Construct refinements (d_j,K^j), starting with (d,K).
+*Step j.* For each i < omega1 the pair (d_j, K^{j,i}) with K^{j,i}_m = K^j_m cap K(e_i)_m is a refinement (put the countably many uncovered points into d_j; they can be collected beforehand for one i, and for larger i the change is again countable, see the remark). H1 is not full for it. So there are F and m such that for late k: **every c of level k which agrees with F on K^{j,i}_m and with A on the first m members of d_j is in H0.** For uncountably many i the pair (F,m) is the same, (F_j,m_j).
+So the least size of a set Z of nodes in K^j_{m_j}|k with this property ("agreement with F_j on Z and with A on R_j puts c into H0") is <= e(k) for late k, for each e in V_0. Choose such Z^j_k for each k. By Lemma 11-A the set Y_j of the y in Y with y|k in Z^j_k for infinitely many levels k is countable. Let d_{j+1} = d_j u Y_j, and refine K^j to K^{j+1} such that each K^{j+1}_m has no node in Z^j_k for late levels k:
+use the closed sets {y : y|k not in Z^j_k for all levels k >= m}, intersected with compact sets which avoid Y_j (these exist by (ii)).
+*The limit.* Let d* be the union of the d_j; by (ii) there is a K* covering Y minus d* such that each K*_m is inside a member of each K^j. H0 is not full for (d*,K*): there are F, m and a finite R inside d* such that each c of late level which agrees with F on K*_m and with A on R is in H1. Choose j with R inside d_j. At a late level k in ran(m_0):
+ K*_m|k and Z^j_k are disjoint; the nodes y|k, y in R, are not in Z^j_k, as Z^j_k is inside K^j_{m_j}|k and this compact set misses d_j; the nodes y|k, y in R_j, are not in K*_m|k; and on R and R_j the demand is the same, A.
+So some c of level exactly k agrees with F on K*_m, with F_j on Z^j_k, and with A on R u R_j. It is in H1 and in H0. Contradiction. QED
+*Remark on step j.* For each i only countably many y in Y are outside the union of the K(e_i)_m. Use for (d_j,K^{j,i}) the set d_j u N_i, N_i this countable set. Then the finite set R_j may use points of N_i which are not in d_j. Fix it as follows: K(e_i) may be replaced by sets covering N_i as well: add to K(e_i)_m the first m members of N_i cap (union of the K^j_n). This adds at most m nodes at each length, so the sizes stay <= e_i(k) for late k (with e_i/2 at the start). Then d_j is unchanged and the proof is as written.
+
+**Corollary 11-C ((R) without (\*)).** *Let A be a subset of Y in W, with CH in W. The full sets with their (d,K), ordered by almost inclusion and refinement, form a sigma-closed poset P_A. It adds a Ramsey ultrafilter D on Clop such that for each z in Y, c(z) = A(z) for D-almost all c.*
+*Proof.* sigma-closed: 4.4. Ultrafilter: 11-B. For a map f on H, either some refinement lies in a set {f < n}, and then 11-B makes f constant; or each {f >= n} contains refinements of every refinement, and a lower bound of a sequence makes f finite-to-one; then 4.2 makes it injective. For z in K_m change psi(c) near z on cells shrinking to z: this puts z into d. QED
+*Consequences.* M(D) then codes A: {z in Y : z in almost all members of m} is relatively F_sigma. P_A * M(D) has the Laver property. So **cofinally many coding steps for a Q-set are compatible with the Laver property and Borel's conjecture.** This corrects the expectation of 7c, section 10 (q2), that the Laver property stops the Q-point part.
+
+**8.3 The place in the block.** P_A is sigma-closed and may add branches to trees under CH. So it has to come where all trees Gamma met so far are sealed. After Q_T add omega1 further steps M(D) with D from Lemma 19 (dominating reals; sealed trees get no branches) and then P_A * M(D). Then (ii) holds, by 4.3. For 2B Q T the same with the names of property-I-9 (not examined).
+
+**8.4 The condition (\*): what is missing.** To show: no long x is the D-limit of points y_c different from x, D generic for P_A. The proof of 7b, Lemma 19, builds in a countable M a descending sequence (H_n) and c_n in H_n with y_{c_n} in a_delta. There every infinite set {c_n} is a condition. Here {c_n} must be full: c_n has to agree with the n-th clopen set F_n outside a small error, and the errors must leave every point of Y minus d.
+Hits exist in the following sense (PROVED HERE): if some condition forces the D-limit to be x, take a chain of conditions H_i, i < omega1, almost decreasing, with H_i inside {c : y_c not in w_{E_i}}, where (E_i) lists the finite subsets of omega1. For all F, m the set of the y_c with c in H_i, i < omega1, c = F on K^i_m, clusters at x. So Good(M,x) gives hits with i as near to delta as wanted.
+**Point of failure:** one needs m above h(i), where h : delta -> omega bounds the functions i -> (least m with y in K^i_m), y in Y; this h is not in M.
+*A necessary strengthening of Good.* If there were uncountably many different z_g in Y with: y_c is in w_g iff c(z_g) differs from A(z_g), then x would be the D-limit of (y_c) for **every** D coding A. Good(M,x) alone does not visibly exclude this. Good+ with finite labels from Y (property-I-8, with the repairs of check 8) does: the family of the y_c with c(z_delta) = A(z_delta), label z_delta, clusters at x and has no member in a_delta, a subset of w_delta.
+So the sealed iteration should carry Good+ with labels from Y. Entry (Lemma 31) and countable posets are known to work with labels; for M(D), D Ramsey, for the Sacks products and for Q_T this has to be proved again. *Not done.*
+
+## 9. Cell 3, power, no Souslin tree
+
+**9.1 Which Canjar ultrafilters exist.** What the row needs is stronger than Canjar. M(U) must keep a fixed unbounded F with |F| = aleph1 = b unbounded, in a model with c = aleph3.
+ * *From d = c* one gets, as I recall (MEMORY, not looked up), ultrafilters U such that M(U) adds no real dominating the model. This does not suffice: F of size aleph1 may become bounded by a real which does not dominate the model.
+ * *The usual recursion of length c* meets, at a stage with a filter base B of size > aleph1 and a name f, functions g_B (one for each member of B) and needs **one** member of F which is not below any g_B. For |B| >= aleph1 this can fail, as each member of F may be below some g_B. Cohen reals (cov(M) = c) do not help: F has to be handled together with all of B. Under 2^{<c} = c or d = c nothing changes, since |F| = aleph1 < c. In the case b = |F| = c, |B| < c, the step works; this is the case c = aleph2 with CH at the stages.
+ * *Along a filtration* of the reals into models W_i (i < omega1) with members of F unbounded over W_i the ultrafilter exists for every value of c (property-I-5, Lemmas 2 and 3). It does not matter that the W_i are not continuous. So the question is whether V^{P_g} has such a filtration.
+ * *Small filters.* An ultrafilter of V^{P_g|I} (|I| = aleph1, CH there) keeps F over V^{P_g|I}; over V^{P_g} there are new names f, and nothing controls them.
+
+**9.2 Lemma 11-D (a specialising poset with good suborders).** Let A be a tree order of sequences such that A and cl(A) have no uncountable chains. Let Q(A) be the set of pairs (f,p): f a finite function from A to omega with different values at comparable members; p a finite set of promises (u,n), u in cl(A), with f(x) different from n for all x in dom f below u. *Q(A) is ccc and specialises A. For each height b the suborder Q(A)|b of the conditions with nodes and promises of height <= b is a complete suborder, and this is absolute for models containing the levels <= b of cl(A).*
+*Proof.* Reduce (f,p) by replacing each t in dom f of height > b, f(t) = n, by the promise (t|b,n), and each promise (u,n) with u higher than b by (u|b,n). An extension of the reduct inside Q(A)|b is compatible with (f,p): its new nodes below t do not have the colour n. The ccc is the usual proof for finite colourings, with uniform ultrafilters on omega1: an uncountable antichain gives uncountably many nodes, each comparable with a common higher node, hence an uncountable chain in A or cl(A). New members can be coloured with new numbers. QED
+(For the orders of [B10] the argument for Theorem 46, step 2, gives also that cl(A) has no uncountable chain.) For plain finite colourings the suborders are *not* complete: a coloured node with infinitely many predecessors of height < b has no reduct.
+
+**Lemma 11-E (one step).** *Suppose V^{P_g}, c = aleph3, has a matrix filtration by suborders P^i, i in an uncountable X inside omega1, with test functions c_i unbounded over V^{P^i}. After Q(A_g), for A_g as in Theorem 46 with aleph3 parts A^I, there is again one, for a smaller uncountable X'.*
+*Proof.* For each I the function sending b to a row which contains the name of the levels <= b of cl(A^I) has a club E_I of closure points. There are aleph3 or more such clubs. Prepare further by the countably closed poset of pairs (countable closed set, club) for the clubs of the model reached: under CH conditions with the same first part are compatible, and its generic club E is almost contained in every E_I. Let i_I be such that E minus i_I is inside E_I.
+For i outside the intervals [b,b+), b a limit point of E and b+ the next point of E, let b(i) be the greatest b in E with b+ <= i, and let the new row at i be P^i followed by the product of the Q(A^I)|b(i) over the I with i_I <= b(i). By 11-D the rows are complete suborders; each real of the new model lies in a row.
+*c_i stays unbounded:* the added poset R is in the row model V_i, so for an R-name f in V_i and p in R the function f_p(j) = the least value of f(j) forced by an extension of p is in V_i; if p forced c_i <= f from n on, then c_i <= f_p from n on. QED
+So the obstacle "each tree has its own club" of property-I-5, 1.3 disappears for one step, for any number of trees.
+
+**9.3 Point of failure.** The rows in [b,b+) are lost, b a limit point of E. For steps g_0 < g_1 < ... with clubs E_n (decreasing modulo finite) *all* rows are lost: let i be a row left over for all n, and let e be the greatest point <= i in the club of common limit points of the E_n (after removing a countable part). Then i is >= the successor of e in E_n for each n; the supremum of these successors is a limit point of every E_n, greater than e and <= i. Contradiction.
+So at a limit of cofinality omega the filtration has to be found anew, and I have no way. Rows with larger index at earlier steps do not help: the indices would have to decrease along the steps.
+What would do: an ultrafilter at such limits without a filtration, or a specialising poset with complete suborders at b which do not know level b of cl(A).
+**So the method does not give cell 3, power S.** If it did, plain S would follow as in 9.4.
+
+**9.4 Collapse (11-F).** *In the model of Theorem 46 force with the <aleph3-closed collapse of 2^aleph1 to aleph3.* It adds no subsets of omega1. So all characteristics stay as they are, no Souslin tree appears, there is still no uncountable Q-set (2^aleph1 of the ground is > c, and no new sets of reals of size aleph1 or F_sigma sets appear), and 2^aleph1 = c = aleph3. This is cell 1, plain S, again with SL. The row had a model of ~I before.
+
+## 10. Q-sets with the method of Theorem 46
+
+* Take 2^aleph1 = aleph3 in the ground and add at step g the finite-support product, over **all** subsets A of a fixed uncountable set of reals in V^{P_g}, of the sigma-centred posets coding A. A finite-support product of sigma-centred posets is ccc, and there are aleph3 factors. A subset of omega1 of the last model appears before omega2. So this gives an uncountable Q-set with s = aleph2 < c = 2^aleph1 = aleph3 and no Souslin tree: **cell 1, Q S, without an inaccessible cardinal** (7c, Theorem 29, used one). No new row.
+* **None of the 19 rows falls in this way.** The method uses finite supports of cofinality omega2, which give cov(M) > aleph1. That excludes cells 2, 2B and 4 (16 rows), with label trees too: they are fusion posets for countable supports, and there c <= aleph2.
+* The other three are the rows of cell 3 without a tree. *3 Q S* has the same obstacle as 9.3, in two forms: the trees, and the subsets A of Y, whose initial parts A|b lie in the row b only for b in a club. As with the trees, one step can be treated for all A at once; the sequence of steps loses all rows.
+
+## 11. Log of the second part (UTC, `date`)
+
+* The message was answered with thought on cell 3 **before** the first stamp; the last stamp before it is 05:18:40. First stamp 05:22:33: 9.1-9.3 were found before it (at most 4 minutes).
+* 05:22:33 to 05:28:50: group (a), 8.1-8.4, and section 10.
+* 05:28:50 to 05:30:18: (\*), comparison with 7b, Lemma 19.
+* Writing after 05:30:18.
+**So about 8 minutes for (a) and at most 4 for cell 3, against 22 each.** What I would do next: a second reader for 11-A and 11-B; then Good+ with labels from Y through the sealed iteration, and (\*) from it.
+No builds, no git changes, no other file changed, no literature searched.
+
+This part was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

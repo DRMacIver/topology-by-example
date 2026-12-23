@@ -58,20 +58,30 @@ approximate all active nodes at `d` on `a` and on the set with number `m` in the
   ZFSet.pairSep (fun ξ z ↦ ∃ d ∈ o, ∃ a ∈ A, Tr p ξ d a ∧ ∃ K ∈ w, ∃ m ∈ w,
     z = ZFSet.pair K m ∧ Fits S o w F e d a K m) o (ZFSet.prod w w)
 
-/-- The set `p` lists all pairs of a countable ordinal and a finite set of countable ordinals. The
-second components belong to `A`, and the ordinal of a pair is at most its number. -/
+/-- The set `p` lists the pairs of a countable ordinal and a finite set of smaller ordinals, which
+belongs to `A`. Each countable ordinal is the number of one pair. For each countable ordinal,
+the pairs of the late numbers have larger first components, and the late pairs have larger
+numbers. -/
 structure IsTasks (N : Set ZFSet.{u}) [TransitiveModel N] (A p : ZFSet.{u}) : Prop where
   exists_index : ∀ d ∈ aleph1In N, ∀ a ∈ N, FinPart N (aleph1In N) ZFSet.omega a →
-    a ∈ A ∧ ∃ ξ ∈ aleph1In N, d ⊆ ξ ∧ Tr p ξ d a
+    (∀ x ∈ a, x ∈ d) → a ∈ A ∧ ∃ ξ ∈ aleph1In N, Tr p ξ d a
   unique : ∀ ξ d a d' a', Tr p ξ d a → Tr p ξ d' a' → d = d' ∧ a = a'
+  total : ∀ ξ ∈ aleph1In N, ∃ d ∈ aleph1In N, ∃ a ∈ A, FinPart N (aleph1In N) ZFSet.omega a ∧
+    Tr p ξ d a
+  late_index : ∀ β ∈ aleph1In N, ∃ γ ∈ aleph1In N, ∀ d ∈ aleph1In N, γ ∈ d → ∀ ξ ∈ aleph1In N,
+    ∀ a, Tr p ξ d a → β ∈ ξ
+  late_level : ∀ γ ∈ aleph1In N, ∃ β ∈ aleph1In N, ∀ ξ ∈ aleph1In N, β ∈ ξ → ∀ d ∈ aleph1In N,
+    ∀ a, Tr p ξ d a → γ ∈ d
 
-/-- The sections of `F` increase, and each finite set of ordinals up to `e` is contained in one of
-them. -/
+/-- The sections of `F` increase and are finite sets of ordinals up to `e`, and each finite set of
+ordinals up to `e` is contained in one of them. -/
 structure IsExhaustion (N : Set ZFSet.{u}) [TransitiveModel N] (F e : ZFSet.{u}) : Prop where
   mono : ∀ m ∈ ZFSet.omega, ∀ m' ∈ ZFSet.omega, m ⊆ m' → ∀ x, ZFSet.pair m x ∈ F →
     ZFSet.pair m' x ∈ F
   cover : ∀ c ∈ N, FinPart N (aleph1In N) ZFSet.omega c → ∃ m ∈ ZFSet.omega,
     ∀ x ∈ c, x ∈ e ∨ x = e → ZFSet.pair m x ∈ F
+  le : ∀ m ∈ ZFSet.omega, ∀ x, ZFSet.pair m x ∈ F → x ∈ e ∨ x = e
+  finite : ∀ m ∈ ZFSet.omega, {x | ZFSet.pair m x ∈ F}.Finite
 
 open PureDelta0 in
 private theorem same_def (S d n d' n' x : ℕ) : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
@@ -187,18 +197,26 @@ theorem reading_of_catches (hS : S ∈ N) (hFm : F ∈ N) (hA : A ∈ N) (hpm : 
         (delta0_tr 8 2 1 0).not))).toDefinable1 (M := N) [aleph1In N, ZFSet.omega, e, F, U, r]
           (by simp [hW, hω, heN, hFm, hU, hrN])).of_iff fun _ _ ↦ Iff.rfl) hW
   obtain ⟨c, hc, hcov⟩ := h Y hY ZFSet.sep_subset fun β hβ ↦ by
-    obtain ⟨d, hd, hβd, hed, a, haN, ha, hfail⟩ := hno β hβ
-    obtain ⟨-, ξ, hξ, hdξ, hpξ⟩ := hp.exists_index d hd a haN ha
-    refine ⟨ξ, ZFSet.mem_sep.mpr ⟨hξ, fun K hK m hm hKm hrξ ↦ ?_⟩, hdξ hβd⟩
+    obtain ⟨γ, hγ, hlate⟩ := hp.late_index β hβ
+    obtain ⟨d, hd, hγd, hed, a₀, haN₀, ha₀, hfail₀⟩ := hno γ hγ
+    have haN : a₀ ∩ d ∈ N := inter_mem haN₀ (trans hW hd)
+    have ha : FinPart N (aleph1In N) ZFSet.omega (a₀ ∩ d) := by
+      obtain ⟨h1, n, hn, h2⟩ := ha₀
+      have hs : a₀ ∩ d ⊆ a₀ := fun x hx ↦ (ZFSet.mem_inter.mp hx).1
+      exact ⟨fun x hx ↦ h1 (hs hx), n, hn, hasInjectionIn_trans haN haN₀ (trans hω hn)
+        (hasInjectionIn_of_subset haN hs) h2⟩
+    obtain ⟨-, ξ, hξ, hpξ⟩ := hp.exists_index d hd _ haN ha fun x hx ↦ (ZFSet.mem_inter.mp hx).2
+    refine ⟨ξ, ZFSet.mem_sep.mpr ⟨hξ, fun K hK m hm hKm hrξ ↦ ?_⟩, hlate d hd hγd ξ hξ _ hpξ⟩
     rw [hr] at hrξ
     obtain ⟨-, -, -, d', -, a', -, hpξ', J, hJ, hfit⟩ := mem_fitRows.mp hrξ
     obtain ⟨rfl, rfl⟩ := hp.unique _ _ _ _ _ hpξ hpξ'
     obtain ⟨J, rfl⟩ := mem_omega_iff.mp hJ
     obtain ⟨K, rfl⟩ := mem_omega_iff.mp hK
-    obtain ⟨n, hn, hnd, hbad⟩ := hfail _ (zfNat_mem_omega (max J K))
+    obtain ⟨n, hn, hnd, hbad⟩ := hfail₀ _ (zfNat_mem_omega (max J K))
     obtain ⟨j, hj, k, hk, h1, h2, h3, h4⟩ := hfit n hn hnd
     obtain ⟨x, hx, hkx, hxe, hx'⟩ := hbad j (zfNat_subset_iff.mpr (le_max_left J K) hj) k
-      (zfNat_subset_iff.mpr (le_max_right J K) hk) h1 h2 h3
+      (zfNat_subset_iff.mpr (le_max_right J K) hk) h1 h2 fun x hx hxd ↦
+        h3 x (ZFSet.mem_inter.mpr ⟨hx, hxd⟩) hxd
     exact hx' (h4 x hx (hKm k hk x hx hkx hxe))
   obtain ⟨K, hK, hKc⟩ := hE c hc
   obtain ⟨K, rfl⟩ := mem_omega_iff.mp hK

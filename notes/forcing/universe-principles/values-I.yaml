@@ -84,3 +84,9 @@ variants:
   kind: paper
   checked: true
   source: 'INACCESSIBLE CARDINAL: property-I-9.md Theorem 40 (cell 2B, plain, with a Souslin tree)'
+# Universal tree orders by names over a long first step (property-I-11.md, section 1). Second reading, with the repairs, in property-I-check-12.md.
+- id: universal-tree-long-power
+  values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  checked: true
+  source: property-I-11.md Theorem 46 with the repairs of property-I-check-12.md (cell 1, power, no Souslin tree)

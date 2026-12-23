@@ -4,8 +4,7 @@
 # Published theorems used and not proved in our files are named in each source.
 # "pic": the iteration theorem for the aleph_2-properness isomorphism condition (Shelah, Proper and Improper Forcing, VIII 2.4, 2.5).
 principles: []
-rules:
-- {rule: 'BN, ~O => ~A', kind: paper, source: 'property-A.md 8.1; compiled as UniverseRules.BN_and_not_O_imp_not_A in lean/TopologyByExample/Wip/SouslinCompactum/Rule.lean (kind lean after integration)'}
+rules: []
 recorded: []
 variants:
 - {id: oca-ma-A-B, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, Co, O, ~Pa, O1, C2, J, B, SA, A', kind: paper, checked: true, source: 'property-B-proof-side-2.md 1.15; property-B-check-3.md R3; relative to pic'}

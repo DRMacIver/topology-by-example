@@ -1,4 +1,6 @@
-# Joint values of Tr, A, B, N, K, L, J, V, T: four models
+# Joint values of Tr, A, B, N, K, L, J, V, T: six models
+
+> **Second reader: `joint-values-check-1.md`** confirmed sections 1 to 4 and the ten entries, with five repairs (E1 to E5), now worked in. **Sections 8 to 10 are later and have had no second reader.**
 
 Codes as in `notes/forcing/universe-properties.yaml` and `universe-principles.yaml`. Entries: `values-joint-1.yaml`.
 Labels: PROVED HERE = a paper proof is below, **no second reader**; READ (where); LEAN = the statement was read in the library, nothing compiled; LEAD = not proved. Nothing here is claimed to be new.
@@ -6,11 +8,11 @@ Labels: PROVED HERE = a paper proof is below, **no second reader**; READ (where)
 
 ## 0. Result, limits first
 
-1. **Settled: 12 implications, all refuted, by four models.** No ZFC proof of any implication of the group was found.
+1. **Settled: 14 implications, all refuted, by six models**, the last two (A => J, ~B => J) in sections 8 and 9. No ZFC proof of any implication of the group was found.
 2. **The main proof to be read again is Theorem 3.2** (V with MA(aleph1) and c = aleph3). It is new in these notes and carries four implications. `property-V-2.md` 1.2 and 1.11 left this row unfinished, because the supports are uncountable there; 3.1 is meant to remove this obstacle.
 3. Section 2 is only as good as the models of B2 2.2, 2.4 (relative to pic and to published theorems on properness).
 4. Section 4 modifies an iteration of pn-2. The modified step (4.1) needs a reader.
-5. **Not settled:** B => N, A => N, N => B, K => L, K => N, T => ~V, K => B, A => B, and Tr => J, A => J, B => J, ~B => J. Section 5 says what was tried.
+5. **Not settled:** B => N, A => N, N => B, K => L, K => N, T => ~V, K => B, A => B, Tr => J, B => J. At least one of A => B, B => J is not provable (8.3). Section 10 says what was tried.
 
 | Model | Values of the group | Implications refuted |
 |---|---|---|
@@ -18,6 +20,8 @@ Labels: PROVED HERE = a paper proof is below, **no second reader**; READ (where)
 | 2. Sacks (Miller, Cohen) forcing with tree posets and Moore-Mrowka posets | A, B, J, V, ~T | A => ~V, B => ~V |
 | 3. MA(aleph1) with c = aleph3 over a sigma-centred NSV tower | N, K, L, V, ~J, ~T | N => ~V, K => ~V, L => ~V, V => J |
 | 4. cell 12 Q T with a guess and a uniformising tower | ~J, ~N, ~A, ~Tr, ~K, ~L, ~T | ~J => N, ~J => Tr, ~A => J |
+| 5. cell 12 Q (and 11 Q) S with a uniformising tower and the posets for A (section 8) | A, ~J, ~Tr, ~K, ~T; B unknown | A => J |
+| 6. cell 8 Q T with a sigma-centred NSV tower and Dow's space (section 9) | ~J, ~A, ~B, ~K, ~L, ~T, ~V | ~B => J |
 
 ## 1. Random reals: Tr with V, ~A, ~B
 
@@ -47,13 +51,13 @@ The theorem does not ask that the iterands be equal or definable; the diamond ch
 
 ## 3. V with Martin's axiom: c = aleph3. PROVED HERE
 
-**The ground V1.** 2^{aleph1} = aleph2 and 2^{aleph2} = aleph3 (so c <= aleph2). Two cases: (a) V1 = L. (b) V1 = model 6b built over L: a ccc extension of L by a poset of size aleph2, with c = 2^{aleph1} = aleph2 and a sigma-centred NSV tower (LEAN `exists_ctm_model6b_st_ma_sigma_centred_nsv`); 2^{aleph2} = aleph3 since the poset is small.
+**The ground V1.** 2^{aleph1} = aleph2 and 2^{aleph2} = aleph3 (so c <= aleph2). Two cases: (a) V1 = L. (b) V1 = model 6b built over L: a ccc extension of L by a poset of size aleph2, with c = 2^{aleph1} = aleph2 and a sigma-centred NSV tower (LEAN `exists_ctm_model6b_st_ma_sigma_centred_nsv`); 2^{aleph2} = aleph3 since the poset is small (this is read off from the construction; the Lean statement does not mention 2^{aleph2}, E3).
 
 **The iteration.** Put k = omega3. P = P_k has finite supports. Every iterand Q_a is a ccc poset with underlying set omega1 and largest element 0. To each a < k belongs a set S_a contained in a, |S_a| <= aleph1.
 * S contained in k is *closed* if S_b is contained in S for every b in S. Every set of size at most aleph1 has a closed hull of size at most aleph1.
 * S_a is closed and Q_a is a P_{S_a}-name (P_S is defined below). Given a P_a-name for an order on omega1, take a nice name; it uses aleph1 countable antichains, so its support has size aleph1. Add the support of a countable maximal antichain of P_a which decides whether the order is ccc in the model of stage a, and let S_a be the closed hull. Let Q_a be this order if it is ccc, and the order in which all conditions are equivalent otherwise.
 * At aleph3 many stages, cofinally often and aleph2 times below omega2, Q_a is Cohen forcing on omega1 (countable, repeated) and S_a is empty.
-* Bookkeeping (aleph3^{aleph1} = aleph3 in V1) treats every name for an order on omega1.
+* Bookkeeping (aleph3^{aleph1} = aleph3 in V1) treats every name for an order on omega1 **cofinally often** (E2): MA for a given family of dense sets needs a stage after the family has appeared.
 
 We take as conditions the finite partial functions p from k to omega1, with q <= p iff for b in dom p, q|b forces q(b) <= p(b) in Q_b (undefined values are read as 0). These are dense in the usual iteration, by induction. For closed S let P_S be the set of the p with dom p contained in S, ordered by the same iteration along S.
 
@@ -89,7 +93,7 @@ This contradicts the sequential compactness of X. QED
 
 **3.3 The other values.**
 * Co gives C, Hu, Me, R, M, O, and L, N, K (rules). ~E, ~Z, ~Pa, ~X, ~BN, ~D as usual (MA(aleph1); c = 2^{aleph1} = aleph3). ~C2. ~TC: t = aleph2 < c.
-* ~T: T implies c < 2^h (cc 2.1); here h <= s = aleph2 and 2^{aleph2} = c.
+* ~T: T implies c < 2^h (cc 2.1); here h <= s = aleph2 and 2^{aleph2} = c. SL and ~I hold too, as s = aleph2 < c (E4).
 * Case (b): P is ccc over V1, so the tower stays a sigma-centred NSV tower (cc 5.5, READ): NT, NS. C, NS => NM => ~J (rules). This is the construction of cc 10.3 (`nsv-ma-large-continuum`), with the Cohen stages and the supports arranged as above.
 
 So in case (b): N, K, L, V and ~J. N => ~V, K => ~V, L => ~V and V => J fail.
@@ -108,7 +112,7 @@ Iterate omega2 times with countable supports: the partition posets, as for cell 
 * The steps for the names F and the dense sets are unchanged: they use that a condition may be undefined at the z_l and be given any finite set of values there.
 * The tree: pn-2 2.2 changes only the steps for names. QED
 
-**4.2 Properness, bounding, slaloms.** Q(C,h) is, up to finite changes, the coding poset of the library for a setting: this is jt Lemma 7 (READ; judged correct for cells 11 and 12 in `j-and-t-check.md`). The rows there are B_{c_x} and B_{c_{x+1}} u (u_x minus h(x)), and the sets A'' are the two parts of u_x. The filters generated by the rows of the setting and by the B_i, up to finite sets, are the same, since the rows B_{c_x} occur. So the poset is proper, bounding, has the slalom property and keeps Souslin trees (LEAN for an arbitrary setting: `codePoset_isProper`, `codePoset_slalom`, `codePoset_souslin`, names as quoted in `j-and-t-check.md`). The gap property holds in the current model, since the extensions are bounding.
+**4.2 Properness, bounding, slaloms.** Q(C,h) is, up to finite changes, the coding poset of the library for a setting: this is jt Lemma 7 (READ; judged correct for cells 11 and 12 in `j-and-t-check.md`). The rows there are B_{c_x} and B_{c_{x+1}} u (u_x minus h(x)), and the sets A'' are the two parts of u_x. If one part is finite, use the form of jt Lemma 7 with a single index; the poset is the same (E5). The filters generated by the rows of the setting and by the B_i, up to finite sets, are the same, since the rows B_{c_x} occur. So the poset is proper, bounding, has the slalom property and keeps Souslin trees (LEAN for an arbitrary setting: `codePoset_isProper`, `codePoset_slalom`, `codePoset_souslin`, names as quoted in `j-and-t-check.md`). The gap property holds in the current model, since the extensions are bounding.
 The iterands have size aleph1 at stages with CH. So the aleph2-chain condition, CH before omega2 and c = 2^{aleph1} = aleph2 are as in pn-2 2.3.
 
 **4.3 Values.**
@@ -122,9 +126,11 @@ The iterands have size aleph1 at stages with CH. So the aleph2-chain condition, 
 
 So ~J => N, ~J => Tr and ~A => J fail.
 
-**4.4 Corollary for other entries.** The remark under ~A applies to every recorded refutation of N by a locally compact space. In particular ~A holds in the models of pn-2 2.3 and 5.2 and of `perfect-normality-3.md` 3.1 and `perfect-normality-4.md` 3.2, 4.2, where A is recorded as unknown (entries `guess-qset-*`, `ostaszewski-*`, `full-*`). I did not go through these entries one by one and propose no values for them.
+**4.4 Corollary for other entries.** The remark under ~A applies to every recorded refutation of N by a locally compact space. In particular ~A holds in the models of pn-2 2.3 and 5.2 and of `perfect-normality-3.md` 3.1 and `perfect-normality-4.md` 3.2, 4.2, where A is recorded as unknown (entries `guess-qset-*`, `ostaszewski-*`, `full-*`). *Exception (E1):* `guess-qset-large-splitting-no-compact-l-space` records no ~N, so the remark says nothing about it. The second reader went through the other 51 entries and found it correct for them.
 
-## 5. What is not settled
+## 5. What was not settled in the first round
+
+*Section 10 is later and replaces this section; A => J and ~B => J are settled in 8 and 9.*
 
 * **A => N.** By 4.3 a model of A and ~N needs a counterexample to N of which no closed noncompact subspace is locally compact. All constructions in the notes give locally compact ones. LEAD.
 * **B => N.** Needs B with ~N; with a locally compact witness A fails there, so SA and J have to be used (SA, J => B). The posets for SA act on compacta with a sequence without convergent subsequence. Do they keep a given Ostaszewski space? Not tried.
@@ -146,5 +152,75 @@ A second reader should look at: (a) 3.1, that Q_a is a name for the closed set S
 | Reading of the sources, models 1 to 3 | up to 05:07 (start not recorded here) |
 | Model 4, Tr => J | 05:07 - 05:14 |
 | Entries, tool runs, this file | from 05:14 |
+
+## 8. Model 5: A without J (cell 12 Q and cell 11 Q, no Souslin tree). PROVED HERE from READ results
+
+"PA" = `property-A.md`, "PAQ" = `property-A-Q.md`; S = {a < omega2 : cf a = omega1}.
+
+**8.1 The model.** Ground L. Countable supports, length omega2.
+* *Stages a outside S*, by bookkeeping: the library's posets for the row (partition posets; for cell 11 also the wide trees); the poset of jt Lemma 7 for every club C and every h of the current model, with the tower B_i of jt Theorem 2; the totally proper posets R, which destroy Souslin trees.
+* *Stages a in S*: the poset T(X_a) of Dow and Eisworth if diamond guesses a bad triple X_a (PA 6.1), and Q * P if it guesses a far relation (for FP), each type on its own stationary set, as in PAQ 1.1. Nothing else acts at a in S.
+
+**8.2 Theorem.** *A, SA, FP hold, J fails, and the exact row is the one of the cell with a Q-set and without Souslin tree.*
+*Proof.*
+* *Hypotheses of PA 6.3* (listed in PAQ 1.1). (i) L gives CH, 2^{aleph1} = aleph2 and diamond on S. (ii) The iterands are proper with the pic: the coding posets are iterands of the class used in jt Theorem 2; for R, Q * P, T(X) see PAQ 1.1. (iii) The values of the row are kept by the library's preservation theorems for properness, bounding, the slalom property (cell 12) and by the bookkeeping for partitions. T(X), Q * P, R are totally proper: N[G] and N have the same reals, so each one-step property which speaks of names for reals is trivial for them. (iv) holds by construction.
+* *A.* By PA 6.2 a nonsequential countably tight compactum of the last model reflects to a bad triple of V_a for a club of a in S, and is killed at one of them. This uses neither J nor E, nor the one-sided coding (PAQ 0.4). So A holds, hence SA. FP as in PAQ.
+* *UT, so ~J.* The tower is in L, and being an increasing tower is absolute. A club C and an h of the last model lie in some V_a (omega2 is regular, aleph2-c.c., countable supports: a set of size aleph1 is in an earlier stage), and are treated after a. The set W obtained has the required property in every later model, since that is a statement about W, C, h and the tower. The totally proper stages may add new clubs and new h; these also occur before omega2. So the tower is uniformising in the last model (jt Lemma 6), and UT => ~J.
+* *The row.* d = aleph1, so s = b = cov(M) = aleph1. A Q-set exists by constant h, so ~E. non(M) = aleph1 in cell 12, aleph2 in cell 11 (T_H). ~Pa by the partition posets. A Souslin tree of the last model, also one added by T(X) or a coding poset, is a tree of some V_a and is destroyed later. c = 2^{aleph1} = aleph2. QED
+
+*Further values.* ~K, as b = aleph1. In cell 12: BL by `principles_of_slalom` (the iteration has the slalom property over CH; 4.3), so ~Tr; and ~L since non(M) = aleph1. ~T, ~I by D, ~X, ~BN.
+A and FP exclude every locally compact counterexample to N (4.3 and FQ => N when the hypotheses of FQ hold); N itself is not claimed.
+
+**8.3 Corollary.** *At least one of A => B and B => J is not a theorem.* In model 5 A holds and J fails. If B holds there, it refutes B => J. If B fails there, it refutes A => B. **Which one is not decided**: the proof of "A and J imply B" makes the closure of the sequence countably tight by J, and J is what fails.
+
+## 9. Model 6: neither B nor J (cell 8 Q T). PROVED HERE, relative to Dow's paper [D] as used in `property-B-5.md`
+
+"B5", "B6" = `property-B-5.md`, `property-B-6.md`. Notation (tree, branches x, sets hat a_g, permutation posets, E) as there.
+
+**9.1 The model.** Ground V = model 6b: a Souslin tree, MA(sigma-centred), c = 2^{aleph1} = aleph2, a sigma-centred NSV tower A. Finite supports, length omega2: first omega1 Cohen reals; then Cohen forcing cofinally often; the permutation posets at a cofinal set E of limit stages above omega1, with Dow's space X built along E; and Q(A,C,S0,S1) for all clubs C and all sets of triples S0, S1 of the current model, cofinally often each.
+By cc 5.5 the tower stays sigma-centred, so all iterands are sigma-centred. Each club of the last model contains a club of V.
+*Warning:* B6 3.1 shows that finite coding posets can destroy the stationary covering property ScP of X. So it has to be proved. (By `property-B-check-7.md`, section 5, what is needed at the end is only that X has no nontrivial convergent sequence.)
+
+**9.2 The property SC\*.** It is SC(A) of B6 3.2 with "compatible" in place of "the same up to i". Write P_C for the set P(A,C), C a club of V. At a given stage:
+*For each uncountable branch x, each stationary S, each C in V, each m and r : S -> (P_C)^m there are d in S and a finite F such that: for every q <= r(d) in (P_C)^m and every l outside hat a_F there are uncountably many g in S with r(g) compatible with q and l in hat a_g.*
+With m = 0 this gives ScP. The sets P_C are sets of finite objects of V, and compatibility in them means that the union is a condition; it depends on A only. If C1 is contained in C, then P_C is contained in P_{C1} and has the same compatibility.
+
+**9.3 Lemma (PROVED HERE).** *SC\* holds at all stages.*
+*Proof,* by induction. sigma-centred iterands have ccc squares, so they add no uncountable branch to an old tree. The first tree has none.
+* *Countable iterands (Cohen, permutation).* One condition p forces g in S and r(g) = u_g for a stationary set of g. Apply SC\* to this set in the ground.
+* *Q = Q(A,C',S0,S1).* Let p force the hypotheses for S, C, r. Let C1 be a club of V contained in C n C'. For a stationary set T of g choose p_g <= p forcing g in S and r(g) = u_g. Apply SC\* to T, C1 and g -> (p_g,u_g) in (P_{C1})^{m+k}, k the number of components of p_g. This gives d and F. *p_d forces that d, F are as required:* let q' <= p_d in Q, q <= u_d, l outside hat a_F and v < omega1. As (q',q) <= (p_d,u_d), there is g > v in T with (p_g,u_g) compatible with (q',q) and l in hat a_g. The union of p_g and q' uses only triples of S0, S1 which avoid C'. So it is in Q, and it forces g in S and r(g) = u_g, which is compatible with q.
+* *Limits, x old.* A branch x of a limit stage of cofinality omega lies in an earlier stage: uncountably many of its initial parts are decided there. Let x be in V_n. *Cofinality omega:* S is a countable union of sets of g for which a condition of G with support below some fixed stage forces g in S and decides r(g); one of them is stationary; apply SC\* at that stage. *Cofinality omega1:* choose p_g forcing g in S, r(g) = u_g, with supports forming a Delta-system whose root is below n. For some generic filter the set T of the g with p_g|n in G_n is stationary. Apply SC\* in V_n to T and u. Given q' <= p_d with q'|n in G_n, and q, l: of the uncountably many g for q, l all but finitely many have p_g disjoint from q' above n. For such g the conditions q' and p_g have a common extension. *Larger cofinality:* all objects are old.
+* *Limits of cofinality omega1, x new.* As quoted in B6 3.2 from [D], Lemma 30: there are, in some V_n, a stationary set T of g, conditions p_g forcing g in S, and one finite F such that for l outside hat a_F, every condition p' (with p'|n in G_n) and *all large* g in T some common extension of p', p_g forces l into hat a_g. Let p_g also decide r(g) = u_g; it is an object of V. Call d in T *bad* if some q_d <= u_d is compatible with u_g for only countably many g in T. If uncountably many d were bad, thin them out so that u_e is incompatible with q_d for d < e. Then q_e <= u_e is incompatible with q_d, and the q_d are an uncountable antichain in (P_C)^m, which is sigma-centred. So some d in T is not bad. p_d forces that d, F are as required: given p' <= p_d, q <= u_d, l and v, take g > v in T, large for l and p', with u_g compatible with q. QED
+
+**9.4 Theorem (PROVED HERE, relative to [D]).** *In the last model A, B, K and J fail, and the exact row is cell 8, Q, with a Souslin tree.*
+*Proof.*
+* *~A, ~B, ~K.* B5 5.3 holds over any ground for finite-support iterations of sigma-centred posets with ScP at each stage. So X is hereditarily separable, T5, separable, infinite, without nontrivial convergent sequences. B fails; X is countably tight and not sequential, so A fails; X has a point which is not a G_delta (it would be a limit of a sequence), so K fails.
+  One detail in B5 4.3: conditions with equal coordinates on the root are used there. At a coordinate Q(A,C,S0,S1) take instead conditions which decide the number of the centred piece, and equal numbers. The unions are then again conditions, and the coordinates in E, the only ones used in 4.2, are equal as before.
+* *~J.* NM holds: every C, S0, S1 and every family of aleph1 dense sets appears before omega2 and is treated later (cc 5.6). NM => ~J. So an uncountable Q-set exists (E => J).
+* *The row.* cc 5.6 with the stages (i) left out: the countable posets are its case (ii), the posets Q(A,C,S0,S1) its case (iii), so the first aleph1 Cohen reals stay nonmeagre and non(M) = aleph1; so s = b = t = aleph1. cov(M) = d = c = 2^{aleph1} = aleph2 by the Cohen reals. The tree of V stays Souslin, all iterands being sigma-centred. ~Pa, ~Z, ~Co follow. TT and ~V as recorded for `nsv-qset-cohen-tree`. ~L by the Souslin tree; ~T, ~I by D, ~X, ~BN. QED
+
+## 10. What is not settled after the second round
+
+**10.1 T => ~V: a reduction (PROVED HERE), no proof.** *If T and V hold, then t < h = s and 2^{<h} = c < 2^h.* T gives c < 2^h (cc 2.1). V gives 2^k = c for k < s (cc 3.2) and 2^t = c. As h <= s, the first two give h = s, and with the third t < h. In particular c >= aleph2 = h > t = aleph1 is the smallest case.
+*What would refute T with V:* a decreasing sequence (E_v), v < h, of subsets of omega x omega with finite columns such that each E_v meets almost all columns and no infinite partial function is almost contained in all E_v. Along a tree of splitting sets one then obtains more than c points in a separable sequentially compact compactum. Under the Laver property over CH there are no such sequences of length omega2. So the Mathias model, or a further extension of it, is the place to look for T with V. *Stop:* property (E) of pV 1.3 fails for Mathias forcing, so V is not known there. LEAD.
+
+**10.2 A => N.** A counterexample to N in a model of A has no closed noncompact subspace with a countably tight compactification: the subspace is countably compact, and first countable since it is perfectly normal and countably compact, so it is sequentially closed in each compactification. This excludes locally compact subspaces (4.3). *No ZFC proof this way:* in the Stone-Cech compactification a free sequence of length omega1 only gives an uncountable right-separated family in X, which is no contradiction. *Model side:* no example in the notes is without a locally compact piece. LEAD.
+**B => N.** A one-point compactification of an Ostaszewski space refutes SA, so B cannot come from "SA and J imply B". One would need a direct proof of B. LEAD.
+**K => N.** If the counterexample is hereditarily separable, a locally compact one refutes K by its one-point compactification. So the same kind of example is needed as for A => N. LEAD.
+
+**10.3 K => L.** All known refutations of L refute K too (`perfect-normality-5.md` 1.4). Needed: a compact L-space with b > aleph1, non(M) > aleph1 and no Souslin tree. The nearest object is MA(K) of `perfect-normality-14.md` 7.4: t > aleph1 and ~L hold, so b, non(M) > aleph1; open are Souslin's hypothesis and K itself. LEAD.
+
+**10.4 N => B, K => B.** Every witness against B in the notes is Dow's space or similar: hereditarily separable, not HL. *It refutes K* (9.4). So K with ~B needs a T5 compactum without convergent subsequences which is not hereditarily separable; none is known to me. For N with ~B the posets which give N have countable supports and Dow's space is proved T5 only for finite supports of sigma-centred posets. LEAD.
+
+**10.5 Tr => J.** Plan: Theorem A'' of `axioms-check-4.md` over a ground with an NSV tower A for which the finite-support product 𝒬 of the P(A,C), C a club of the ground, is ccc after one Cohen real (`nsvProdPoset_hasCCC`, as in jt section 5); treat all Q(A,C,S0,S1) on the way. These posets are not Knaster (section 5), so they may fill the towers used for Tr. Two steps work, one does not.
+* *Freezing (PROVED HERE).* Let (B_a,h_a) be a tower (coherent functions h_a on B_a) and Fr the poset of the finite sets of indices whose functions pairwise disagree somewhere. *If the tower has no filler, Fr is ccc, and below some condition it makes the tower unfillable in every extension with the same omega1.* Proof. Let F_v be disjoint conditions of one size with least elements a_v, such that above m each function of F_v extends h_{a_v}, and with the same functions below m. If F_v, F_w are incompatible, two of the functions agree, so h_{a_v}, h_{a_w} agree above m. If this holds for all v, w, the union of the h_{a_v} above m is a filler. A filler in an extension would agree above one m with uncountably many h_a of the generic set having the same restriction to m, and two such do not disagree. QED *So if the tower is unfilled after a ccc poset Q, then Fr x Q is ccc.*
+* *The cohering principles (PROVED HERE).* Let lambda have cofinality omega1, with Cohen stages and stages ADF cofinal in it, and let Q = Q x Q be a ccc product of posets P(A,C), C in the ground, which is still ccc over V[G_lambda]. By the product lemma each of these generic reals is generic over the earlier model extended by the filter H of Q. So the Cohen reals below lambda are a nonmeagre set in V[G_lambda][H], and H adds no dominating real over V[G_lambda]. If H filled the tower of functions on the sets {(n,m) : m < f(n)}, two mutually generic fillers would differ on an infinite set which has finite intersection with every such set of V[G_lambda], and this gives a dominating real. For a P-ideal J which is ccc over fin the infinite set where two fillers differ would be almost disjoint from all members of J, but it meets each new set of a late ADF in an infinite set, and all but countably many of these are in J. So both kinds of tower are unfilled after Q and can be frozen.
+* *Stop: the killing step* (3.4 there). The poset T_lambda has to be built in omega1 steps so that its tower stays unfilled after Q(A,C,...) for **every** club C treated later. For one C, or aleph1 many, the steps can be arranged (I have only a sketch). But there are aleph2 clubs, no aleph1 of them suffice, and at one step the choice of X would have to serve all of them: for each X there may be another club C for which X does not kill. Adding generic clubs does not help directly: a poset of size aleph1 adds no club almost contained in all old ones. LEAD; this is the exact point where a new idea is needed.
+
+## 11. Checks and log of the second round
+
+`universe_rows`, with the three new entries counted as checked: see the hand-back. A second reader should look first at: 9.3, the case Q (the product (P_{C1})^{m+k}) and the case "x new", which rests on the sentence quoted from [D], Lemma 30, in B6 3.2; 9.4, the remark on B5 4.3; 8.2 (ii), (iii), that jt Lemma 7's posets may stand in one iteration with T(X) and Q * P.
+
+Round begun 05:21 UTC, 23 December 2026; writing ended 05:35 UTC.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

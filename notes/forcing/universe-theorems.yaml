@@ -140,8 +140,11 @@ rules:
 - {rule: 'LS => ~A', theorem: TopologyByExample.OpenProblems.SplittingCompacta.op1340_of_splittingPrinciple}
 - {rule: 'LS => ~B', theorem: TopologyByExample.OpenProblems.SplittingCompacta.op1343_of_splittingPrinciple}
 - {rule: '~O => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_binarySouslinTree}
+- {rule: 'BN, ~O => ~A', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_A}
+- {rule: 'CP, UF => K', theorem: TopologyByExample.UniverseProperty.K_of_families}
 - {rule: 'BN, ~O => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_binarySouslinTree}
 - {rule: 'SO => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_exists}
+- {rule: 'CD => ~A', theorem: TopologyByExample.UniverseRules.CD_imp_not_A}
 - {rule: 'CD => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_compactDenseSystem}
 - {rule: 'CD => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_compactDenseSystem}
 - {rule: 'EG => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_escapingGuess}
@@ -777,6 +780,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_not_hitting, profile: realised_laver_power, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noSouslin_laver_not_hitting, profile: realised_laver_noTree, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noSouslin_laver_not_hitting, profile: realised_laver_noTree_power, also: 'C2, ~HS'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_noTree_automorphismsInduced, profile: realised_noSouslin_cohen_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_tree_automorphismsInduced, profile: realised_cohen_power, also: 'C2, AI'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
