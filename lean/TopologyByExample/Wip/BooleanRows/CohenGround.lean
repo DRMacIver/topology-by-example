@@ -124,7 +124,7 @@ theorem ready (hI : I ∈ M.carrier)
     (hr : B.Returns d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I sh) :
     B.Ready d I sh := by
   have hω := omega_mem (M := M₀.carrier)
-  refine ⟨h.data, h.index, ?_, ?_, ?_, hI, hr⟩
+  refine ⟨h.data, h.index, ?_, ?_, ?_, hI, hr, Book.Returns.values hr⟩
   · rw [h.labels, h.one]
     exact HasInjectionIn.in_larger_model h.ch h.sub
   · rw [h.labels]

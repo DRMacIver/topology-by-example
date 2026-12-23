@@ -50,7 +50,7 @@ theorem codes_narrow (sh : Bool) : (splitBD true true true).AfterCohen.{u} sh :=
   have hr := h.ready hI hRet
   have hTemp : B.TemperedAt d (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F) := by
     intro β hβ _ K hK
-    rcases hB β hβ K hK with ⟨c, hc, e, he, -, h⟩ | ⟨c, hc, h, -⟩
+    rcases hB β hβ K hK with ⟨c, hc, e, he, -, h⟩ | ⟨-, c, hc, h, -⟩
     · exact .inr (h.imp (fun h ↦ ⟨c, hc, e, he, h.1⟩) fun h ↦ hW ▸ h.2)
     · exact .inl ⟨c, hc, h⟩
   refine CodeAt.step (P := B.poset B.index_top) (h.codeAt hr hFc ?_)
@@ -97,7 +97,7 @@ theorem codes_narrow (sh : Bool) : (splitBD true true true).AfterCohen.{u} sh :=
     fun hs T hT hST ↦ ?_⟩
   refine fsIter_sigmaCentred_preserves_binarySouslinTree M B.mem B.func
     (fun β hβ hg K hK ↦ ?_) B.index_top hG hT hST
-  rcases hB β hβ K hK with ⟨c, hc, e, he, -, h⟩ | ⟨c, hc, h, hC⟩
+  rcases hB β hβ K hK with ⟨c, hc, e, he, -, h⟩ | ⟨-, c, hc, h, hC⟩
   · obtain ⟨hL, hC⟩ := h.resolve_right fun h ↦ hs h.1
     have hcf := hL.colour
     rw [hW] at hcf hC
