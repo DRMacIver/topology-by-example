@@ -363,8 +363,8 @@ theorem isPathConnected_box [PathConnectedSpace K] {s : Finset Coord} {A : Coord
   exact ((DenseProduct.isPathConnected_factor (trace t) ht hA).joinedIn _
     (hgh g (Or.inl rfl)) _ (hgh h (Or.inr rfl))).mono hts
 
-/-- A box without conditions is the whole power. -/
 omit [TopologicalSpace K] in
+/-- A box without conditions is the whole power. -/
 private theorem box_empty : box ∅ (fun _ ↦ univ : Coord → Set K) = univ := by
   ext; simp [box]
 
