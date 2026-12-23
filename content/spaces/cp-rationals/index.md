@@ -4,6 +4,8 @@ aliases: [Pointwise function space on the rationals]
 construction:
   operator: pointwise-function-space
   args: [rationals, real-line]
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨⟨ContinuousMap.const _ default⟩⟩"}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace ℚ ℝ
   module: TopologyByExample.Theorems.CpSeparable

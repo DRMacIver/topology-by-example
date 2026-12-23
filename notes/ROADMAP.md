@@ -13,7 +13,7 @@ Tier-2 textbook lemma pool.
 | Component | Current verified scale |
 | --- | --- |
 | Canonical spaces | **2,771** individual spaces and **38** parameterised families |
-| Canonical properties | **312** |
+| Canonical properties | **313**, of which **312** are counted in the bounds (K-analytic is marked `counted: false`) |
 | Canonical theorems | **10,043** |
 | Operators / axioms / consistency regimes | **106** operators / **27** set-theoretic axioms / **17** recorded joint-consistency regimes |
 | Monographs & Journal | **13** monographs (4 numbered volumes, 1 companion work, 8 WIP monographs) + **104** papers in `journal/`, including the [December series](journal-december/README.md) and [papers 95–104](compact-tests-and-actions/README.md) |
@@ -61,6 +61,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***[Weak Separation and Compact Subsets](../monographs/wip/weak-separation/)*** (`weak-separation`, `v0.2.0`) covers all 249 candidate profiles of 15 properties under diamond. There are 218 ZFC constructions and 10 opposite outcomes under diamond versus PFA with $\mathfrak t=\mathfrak c$ (relative to a supercompact on the latter side). The 21 remaining conditional profiles [reduce to four by finite sums](weak-separation-overnight.md).
    - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.8.0`): 19 algebraic, dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis (**443** candidates, **315** ZFC witnesses, top homology of homogeneous complexes, Hurewicz and Mayer–Vietoris homology obstructions, and 1-dimensional finite connected graph classification).
    - ***Other Properties*** (`other-properties`, `v0.11.0`): 26-property merge of the six earlier smaller studies (**4,074** ZFC + **307** conditional out of **5,220** candidates).
+   - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **3,819** ZFC witnesses and **673** conditional ones among **8,278** candidates. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
 
 ### Artinian spaces
 

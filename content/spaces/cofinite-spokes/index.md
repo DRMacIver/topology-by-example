@@ -1,6 +1,8 @@
 ---
 name: Cofinite spokes
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CofiniteSpokes.Space
   module: TopologyByExample.Spaces.CofiniteSpokes

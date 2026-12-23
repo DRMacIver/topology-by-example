@@ -1,6 +1,8 @@
 ---
 name: 'One-point compactification of a collapsed ultrafilter spine'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CollapsedSpine.Compactification
   module: TopologyByExample.Spaces.CollapsedSpine

@@ -1,6 +1,8 @@
 ---
 name: Tree of ultrafilter blocks
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UltrafilterBlockTree.Space
   module: TopologyByExample.Spaces.UltrafilterBlockTree
