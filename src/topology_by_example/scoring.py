@@ -1905,9 +1905,10 @@ def unclaimed_bounds_steps(
         if i in covered:
             continue
         a, b = history[i], history[i + 1]
-        if b.legacy_change:
+        judged = award_history(history, original, b.id)
+        if next(s for s in judged if s.id == b.id).legacy_change:
             continue
-        report = score_award_interval(award_history(history, original, b.id), a.id, b.id)
+        report = score_award_interval(judged, a.id, b.id)
         if report.points:
             missing.append((a.id, b.id, report))
     return missing

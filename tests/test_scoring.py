@@ -695,5 +695,10 @@ def test_recomputed_history_leaves_earlier_awards_to_the_original():
     later = replace(earlier, id="2", base_snapshot="b", head_snapshot="c", points=3000)
     assert [(a, b, r.points) for a, b, r in unclaimed_bounds_steps(history, [earlier], original)] == [("b", "c", 3000)]
     assert not unclaimed_bounds_steps(history, [waived, later], original)
+    # A step that added properties only in the original record is still not payable.
+    expanded = [original[0], replace(original[1], legacy_change=True)]
+    first = replace(waived, id="3", base_snapshot="z", head_snapshot="a", points=1, waived=False)
+    before = _hist_snap("z", 32)
+    assert not unclaimed_bounds_steps([before, *history[:2]], [first], [before, *expanded])
     assert scoring.award_history(history, original, "b") is original
     assert scoring.award_history(history, original, "c") is history
