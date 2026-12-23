@@ -4,6 +4,8 @@ aliases: ['The clopen subsets of Cantor space with pointwise convergence', '$C_p
 construction:
   operator: pointwise-function-space
   args: [cantor-set, finite-discrete]
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨⟨ContinuousMap.const _ default⟩⟩"}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace (ℕ → Bool) Bool
   module: TopologyByExample.Spaces.CpBoolExamples

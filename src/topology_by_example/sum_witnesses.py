@@ -45,15 +45,21 @@ def _outputs(engine, op, inputs, fixed, partner=None):
             yield result
 
 
-def construction_batches(engine, eligible, partners, *, named=(), indiscrete=None):
+def construction_batches(engine, eligible, partners, *, named=(), indiscrete=None, share=None):
     """One product and power layer on the full pool, deeper recipes on named inputs.
 
     For the latter, apply two distinct unary operators, optionally ending
     after either extension with a product by the indiscrete pair. Retain
     prefixes and deduplicate after each step to bound the search.
+
+    For several processes, share (k, n) has every nth product batch from the
+    kth on, and share "unary" the rest.
     """
+    if share != "unary":
+        yield from _product_batches(engine, eligible, partners, share=share)
+        if share is not None:
+            return
     theory = replace(engine.theory, zfc_clauses=irredundant_prefix(engine.theory.zfc_clauses))
-    yield from _product_batches(engine, eligible, partners)
     unary = [op for op in (*EXTENSIONS, POWER) if _available(engine, op, 1)]
     if not unary:
         return
@@ -160,7 +166,7 @@ def _context_theory(engine, axioms):
     return replace(th, zfc_clauses=th.zfc_clauses + extra)
 
 
-def guarded_batches(engine, space_rows, eligible, partners, theory):
+def guarded_rows(engine, space_rows, eligible, theory):
     """Strengthen ZFC seeds and add compatible named seeds in one certified model."""
     c = engine.content
     reach = axiom_closure(c, CH_CONTEXT)
@@ -177,10 +183,15 @@ def guarded_batches(engine, space_rows, eligible, partners, theory):
             if not zfc or extra.keys() - values.keys():
                 yield values | extra
 
-    rows = [r for r in forced_rows(theory, additions()) if frozenset(r.items()) not in known]
-    yield rows, set()
-    with OperatorEngine(c, theory, only={"product", POWER}) as guarded:
-        yield from construction_batches(guarded, rows, partners)
+    return [r for r in forced_rows(theory, additions()) if frozenset(r.items()) not in known]
+
+
+def guarded_batches(engine, rows, partners, theory, *, share=None):
+    """The guarded rows, with share "unary", and their constructions in the same model."""
+    if share in (None, "unary"):
+        yield rows, set()
+    with OperatorEngine(engine.content, theory, only={"product", POWER}) as guarded:
+        yield from construction_batches(guarded, rows, partners, share=share)
 
 
 def disjoint_under_not_ch(engine, theory, target, keep, laws):

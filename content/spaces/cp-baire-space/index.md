@@ -4,6 +4,8 @@ aliases: [Pointwise function space on Baire space]
 construction:
   operator: pointwise-function-space
   args: [baire-space, real-line]
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨⟨ContinuousMap.const _ default⟩⟩"}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace (ℕ → ℕ) ℝ
   module: TopologyByExample.Theorems.CpSeparable

@@ -1,0 +1,17 @@
+id: 2026-12-22-drmaciver-quotient-transfer-theorems
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.6
+scope: all
+base_snapshot: 2026-12-22-2116-e666a21e9
+head_snapshot: 2026-12-22-2208-1a30fed3c
+delta_bits_mature: 0.015543
+points: 46
+commit: 1a30fed3c
+notes: >-
+  David R. MacIver directed the quotient and indiscrete fibre theorems of #1678
+  (Claude Code), the only new implications and transfer laws between the two
+  measurements. The points are measured by the method used before pending rows
+  were counted, so the change of method earns nothing.

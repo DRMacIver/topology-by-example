@@ -1,6 +1,8 @@
 ---
 name: Punctured rows with finite deletions
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.PuncturedRows.Space true
   module: TopologyByExample.Spaces.PuncturedRows

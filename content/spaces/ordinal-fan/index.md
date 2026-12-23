@@ -1,6 +1,8 @@
 ---
 name: 'Ordinal fan'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "(isEmpty_or_nonempty _).resolve_left fun _ ↦ TopologyByExample.OrdinalFan.not_t2Space inferInstance"}
 lean:
   type: TopologyByExample.OrdinalFan
   module: TopologyByExample.Spaces.OrdinalFan
