@@ -1,0 +1,28 @@
+# Entries proposed in axioms-check-8.md, section 5, in the form of values-axioms.yaml. BE and Tr are as there.
+# checked: true means that two readers agree on a proof over L. The other entries depend on Theorem T of
+# axioms-check-8.md, which has one author and awaits a second reader; those of cells 6B and 9 also use
+# published preservation theorems that were not read. All models are over L; no large cardinals are used.
+principles: []
+rules: []
+recorded: []
+variants:
+- {id: tr-cell1-power-tree, values: '~BN, X, ~D, Hu, Me, R, M, ~C, ~Co, E, ~O, ~Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'axioms-check-6.md 5 (Theorem P), confirmed in axioms-check-8.md 2; another proof in axioms-check-8.md 3'}
+- {id: tr-cell5-power-tree, values: '~BN, X, D, Hu, Me, R, M, ~C, ~Co, E, ~O, ~Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'axioms-check-6.md 5 (Theorem P), confirmed in axioms-check-8.md 2; another proof in axioms-check-8.md 3'}
+- {id: tr-cell3-power-tree, values: '~BN, X, ~D, ~Hu, Me, R, M, ~C, ~Co, E, ~O, ~Z, ~Pa, C2, ~TC, ~BE, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 3-4 (Theorem T), over L; from an inaccessible cardinal also axioms-check-6.md 5.7'}
+- {id: tr-cell7-power-tree, values: '~BN, X, D, ~Hu, Me, R, M, ~C, ~Co, E, ~O, ~Z, ~Pa, C2, ~TC, ~BE, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 3-4 (Theorem T), over L; from an inaccessible cardinal also axioms-check-6.md 5.7'}
+- {id: tr-cell8-power-tree, values: '~BN, X, D, ~Hu, Me, R, ~M, ~C, ~Co, E, ~O, ~Z, ~Pa, C2, ~TC, ~BE, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 3-4 (Theorem T), over L; from an inaccessible cardinal also axioms-check-6.md 5.7'}
+- {id: tr-cell1-power-souslin, values: '~BN, X, ~D, Hu, Me, R, M, ~C, ~Co, E, O, ~Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 3-4 (Theorem T): S*, Cohen, Mathias and the tree poset R'}
+- {id: tr-cell3-power-souslin, values: '~BN, X, ~D, ~Hu, Me, R, M, ~C, ~Co, E, O, ~Z, ~Pa, C2, ~TC, ~BE, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 3-4 (Theorem T): S*, Cohen, big families and the tree poset R'}
+- {id: tr-cell5-power-souslin, values: '~BN, X, D, Hu, Me, R, M, ~C, ~Co, E, O, ~Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 3-4 (Theorem T): S*, Cohen, Hechler and the tree poset R'}
+- {id: tr-cell7-power-souslin, values: '~BN, X, D, ~Hu, Me, R, M, ~C, ~Co, E, O, ~Z, ~Pa, C2, ~TC, ~BE, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 3-4 (Theorem T): S*, Cohen, narrow sets and the tree poset R'}
+- {id: tr-cell11-power-tree, values: '~BN, D, ~Hu, ~Me, ~R, M, ~C, ~Co, ~Pa, C2, ~TC, ~BE, Tr, ~PF, X, E, ~O', kind: paper, source: 'axioms-check-8.md 4a (Theorem T): S*, random forcing and the promise poset'}
+- {id: tr-cell11-power-souslin, values: '~BN, D, ~Hu, ~Me, ~R, M, ~C, ~Co, ~Pa, C2, ~TC, ~BE, Tr, ~PF, X, E, O', kind: paper, source: 'axioms-check-8.md 4a (Theorem T): S*, random forcing, the promise poset and the tree poset R'}
+- {id: tr-cell11P-power-tree, values: '~BN, D, ~Hu, ~Me, ~R, M, ~C, ~Co, Pa, C2, ~TC, ~BE, Tr, ~PF, X, E, ~O', kind: paper, source: 'axioms-check-8.md 4a (Theorem T, preservesLines_of_fusing): S*, random forcing, over L'}
+- {id: tr-cell11P-power-souslin, values: '~BN, D, ~Hu, ~Me, ~R, M, ~C, ~Co, Pa, C2, ~TC, ~BE, Tr, ~PF, X, E, O', kind: paper, source: 'axioms-check-8.md 4a (Theorem T, preservesLines_of_fusing): S*, random forcing and the tree poset R, over L'}
+- {id: tr-cell9-power-tree, values: '~BN, X, D, ~Hu, Me, ~R, M, ~C, ~Co, E, ~O, ~Z, ~Pa, C2, ~TC, ~BE, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 4a (Theorem T, Proposition N, published preservation facts not read): S*, random and Miller forcing'}
+- {id: tr-cell9-power-souslin, values: '~BN, X, D, ~Hu, Me, ~R, M, ~C, ~Co, E, O, ~Z, ~Pa, C2, ~TC, ~BE, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 4a (Theorem T, Proposition N, published preservation facts not read): S*, random and Miller forcing and the tree poset R'}
+- {id: tr-cell2B-power-tree, values: '~BN, X, ~D, Hu, Me, ~R, M, ~C, ~Co, E, ~O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 4a (Theorem T, Proposition N): S*, random and Mathias forcing'}
+- {id: tr-cell2B-power-souslin, values: '~BN, X, ~D, Hu, Me, ~R, M, ~C, ~Co, E, O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 4a (Theorem T, Proposition N): S*, random and Mathias forcing and the tree poset R'}
+- {id: tr-cell6B-power-tree, values: '~BN, X, D, Hu, Me, ~R, M, ~C, ~Co, E, ~O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 4a (Theorem T, Proposition N, published preservation facts not read): S*, random and Laver forcing'}
+- {id: tr-cell6B-power-souslin, values: '~BN, X, D, Hu, Me, ~R, M, ~C, ~Co, E, O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 4a (Theorem T, Proposition N, published preservation facts not read): S*, random and Laver forcing and the tree poset R'}
+- {id: tr-cell8-power-souslin, values: '~BN, X, D, ~Hu, Me, R, ~M, ~C, ~Co, E, O, ~Z, ~Pa, C2, ~TC, ~BE, Tr, ~PF', kind: paper, source: 'axioms-check-8.md 3-4 (Theorem T): S*, Cohen and the tree poset R'}

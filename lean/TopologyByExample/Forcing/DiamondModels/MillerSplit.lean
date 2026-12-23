@@ -60,7 +60,7 @@ theorem tr_showsValue {t n k : ZFSet.{u}} (ht : t ∈ finSeqs ZFSet.omega) (hn :
   · exact fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨ht, ZFSet.pair_mem_prod.mpr ⟨hn, hk⟩⟩,
       t, ht, n, hn, k, hk, rfl, h⟩
 
-private theorem exists_long {V : Set ZFSet.{u}} [TransitiveModel V] {T : ZFSet.{u}}
+private theorem exists_long {V : Set ZFSet.{u}} {T : ZFSet.{u}}
     (hT : IsMillerTree V T) (n : ℕ) : ∃ t ∈ T, zfNat n ∈ dom t := by
   obtain ⟨t, ht, -, -, h⟩ := hT.long_split hT.2.2.1 (zfNat_mem_omega (n + 1))
   exact ⟨t, ht, h (ZFSet.mem_insert (zfNat n) (zfNat n))⟩

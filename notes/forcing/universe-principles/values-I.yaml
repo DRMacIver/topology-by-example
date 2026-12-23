@@ -18,3 +18,28 @@ variants:
   kind: paper
   checked: true
   source: property-I-2.md sections 3.5 and 7 (Theorem A_Q)
+# Models with s = aleph_2 < c = aleph_3 (property-I-5.md, section 1). ~I follows from the Lean rule SL => ~I. Not yet read by a second reader.
+- id: small-splitting-martin
+  values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, Co, O, ~Pa, MA, ~C2, ~TC, SL, ~I'
+  kind: paper
+  source: property-I-5.md section 1.1 (MA(aleph_1) with s = aleph_2 < c = aleph_3)
+- id: small-splitting-sigma-centred-tree
+  values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  source: property-I-5.md section 1.1 (t > aleph_1 with a Souslin tree)
+- id: small-splitting-filling
+  values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  source: property-I-5.md section 1.1 (t > aleph_1 with Souslin's hypothesis, without MA(aleph_1))
+- id: small-splitting-coherent
+  values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  source: property-I-5.md section 1.1 (cell 1, plain, no Souslin tree)
+- id: small-splitting-matrix-power-tree
+  values: '~BN, X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  source: property-I-5.md section 1.2 (cell 3, power, with a Souslin tree)
+- id: small-splitting-matrix-plain-tree
+  values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  source: property-I-5.md section 1.2 (cell 3, plain, with a Souslin tree)
