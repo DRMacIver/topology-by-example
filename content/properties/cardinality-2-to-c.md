@@ -2,6 +2,7 @@
 name: Cardinality equal to $2^{\mathfrak c}$
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000250
 lean: Cardinal.mk X = 2 ^ Cardinal.continuum

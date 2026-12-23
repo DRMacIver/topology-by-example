@@ -813,11 +813,15 @@ def test_secondary_property_schema(copy):
     c = load_content(copy)
     assert validate_content(c) == []
     assert "delta" in c.properties and list(c.counted_properties) == ["alpha", "beta", "gamma"]
-    write(copy / "slices" / "toy.md", toy)
-    assert any("'delta' is not a counted property" in p for p in validate_content(load_content(copy)))
+    # a slice with an ambient condition may list it, as with any secondary property
+    write(copy / "slices" / "toy.md", toy.replace("base_spaces:", "ambient: [alpha]\nbase_spaces:")
+          .replace("[alpha, beta, gamma, delta]", "[beta, gamma, delta]"))
+    assert not any("'delta'" in p for p in validate_content(load_content(copy)))
     (copy / "slices" / "toy.md").unlink()
+    # a main property may be uncounted too: it stays a column of the grid
     write(path, text.replace("role: secondary\n", "counted: false\n"))
-    assert any("only a secondary property" in p for p in validate_content(load_content(copy)))
+    c = load_content(copy)
+    assert "delta" in c.main_properties and "delta" not in c.counted_properties
     write(path, text)
     # a slice may list only main properties
     write(copy / "slices" / "toy.md", toy)

@@ -107,6 +107,8 @@ STUDY_ROW_CAP: int = 10_000
 
 #: Default repository data paths (relative to repo root).
 DEFAULT_SNAPSHOTS_REL = Path("data/bounds-history/snapshots.yaml")
+#: The snapshots as first recorded, before 39 properties were dropped from the whole history.
+ORIGINAL_SNAPSHOTS_REL = Path("data/bounds-history/original-snapshots.yaml")
 DEFAULT_PROPERTIES_REL = Path("data/bounds-history/properties.yaml")
 DEFAULT_BOUNTIES_REL = Path("data/bounties")
 DEFAULT_CATALOGUE_BOUNTIES_REL = Path("data/bounties/catalogue-bounties.yaml")
@@ -601,6 +603,17 @@ def load_bounds_history(path: Path | str) -> list[BoundsSnapshot]:
     if not legacy.issubset(str(item["id"]) for item in snaps_raw):
         raise ValueError("unknown legacy change in bounds history")
     return [BoundsSnapshot.from_dict(item, legacy_change=item["id"] in legacy) for item in snaps_raw]
+
+
+def award_history(
+    history: Sequence[BoundsSnapshot], original: Sequence[BoundsSnapshot], head: str
+) -> Sequence[BoundsSnapshot]:
+    """The measurements that decide an award ending at ``head``.
+
+    Recomputing the history without the retired properties must not change what work done before
+    then earned, so intervals that end in the original record are always judged by it.
+    """
+    return original if any(s.id == head for s in original) else history
 
 
 def save_bounds_history(snapshots: Sequence[BoundsSnapshot], path: Path | str) -> None:
@@ -1847,22 +1860,25 @@ def load_row_awards(path: Path | str | None) -> list[RowAward]:
     if not p.exists():
         return []
     out: list[RowAward] = []
-    history = None
+    history = original = None
     for f in sorted(p.glob("*.yaml")):
         raw = safe_load_yaml(f.read_text(encoding="utf-8"))
         if isinstance(raw, dict) and "steps" in raw:
             from .bounds_credit import parse_shared_award
 
             if history is None:
-                history = load_bounds_history(p.parent / "bounds-history" / "snapshots.yaml")
-            out.append(parse_shared_award(raw, history, source=str(f), expected_id=f.stem))
+                history = load_bounds_history(p.parent / "bounds-history" / DEFAULT_SNAPSHOTS_REL.name)
+                original = load_bounds_history(p.parent / "bounds-history" / ORIGINAL_SNAPSHOTS_REL.name)
+            measured = award_history(history, original, str(raw.get("head_snapshot")))
+            out.append(parse_shared_award(raw, measured, source=str(f), expected_id=f.stem))
         else:
             out.append(parse_row_award(raw, source=str(f), expected_id=f.stem))
     return out
 
 
 def unclaimed_bounds_steps(
-    history: Sequence[BoundsSnapshot], awards: Sequence[RowAward]
+    history: Sequence[BoundsSnapshot], awards: Sequence[RowAward],
+    original: Sequence[BoundsSnapshot] = (),
 ) -> list[tuple[str, str, ScoreDeltaReport]]:
     """Find payable steps since global scoring began, in integration order.
 
@@ -1889,9 +1905,10 @@ def unclaimed_bounds_steps(
         if i in covered:
             continue
         a, b = history[i], history[i + 1]
-        if b.legacy_change:
+        judged = award_history(history, original, b.id)
+        if next(s for s in judged if s.id == b.id).legacy_change:
             continue
-        report = score_award_interval(history, a.id, b.id)
+        report = score_award_interval(judged, a.id, b.id)
         if report.points:
             missing.append((a.id, b.id, report))
     return missing

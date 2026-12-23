@@ -1,6 +1,7 @@
 ---
 name: Cardinality below every measurable cardinal
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000164
 lean: TopologyByExample.BelowMeasurable X

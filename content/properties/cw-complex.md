@@ -2,6 +2,7 @@
 name: CW-complex
 aliases: [admits a CW-complex structure, cell complex]
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000240
 lean: TopologyByExample.CWComplexSpace X

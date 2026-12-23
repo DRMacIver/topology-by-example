@@ -19,7 +19,13 @@ from topology_by_example.bounds_credit import (
     ordered_prs,
     parse_shared_award,
 )
-from topology_by_example.scoring import DEFAULT_SNAPSHOTS_REL, BoundsSnapshot, load_bounds_history
+from topology_by_example.scoring import (
+    DEFAULT_SNAPSHOTS_REL,
+    ORIGINAL_SNAPSHOTS_REL,
+    BoundsSnapshot,
+    award_history,
+    load_bounds_history,
+)
 
 
 def plan(records: list[dict]) -> list[dict]:
@@ -126,7 +132,9 @@ def main():
             if int(n) in measurements:
                 raise ValueError(f"duplicate measurement for #{n}")
             measurements[int(n)] = BoundsSnapshot.from_dict(json.loads(Path(filename).read_text()))
-        raw = build_award(load_bounds_history(DEFAULT_SNAPSHOTS_REL), steps, base=args.base,
+        history = award_history(load_bounds_history(DEFAULT_SNAPSHOTS_REL),
+                                load_bounds_history(ORIGINAL_SNAPSHOTS_REL), args.head)
+        raw = build_award(history, steps, base=args.base,
                           head=args.head, award_id=args.id, measurements=measurements, notes=args.notes)
     except (OSError, ValueError, TypeError, KeyError, yaml.YAMLError) as exc:
         parser.error(str(exc))

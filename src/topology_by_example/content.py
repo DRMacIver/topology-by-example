@@ -66,10 +66,9 @@ RULES = ("iff-all", "all-implies")
 #: applies to them); ``secondary`` properties carry intermediate facts and appear only in theorems
 #: and in the facts of spaces.
 ROLES = ("main", "secondary")
-# A secondary property may also be **uncounted** (``counted: false``). It takes part in values,
-# theorems, transfers and derivations like any other, but the global bounds and the full-cube
-# results range over :attr:`Content.counted_properties` only, and no slice lists it.
-
+#: A property of either role may also be **uncounted** (``counted: false``). It takes part in values,
+#: theorems, transfers and derivations like any other, but the global bounds and the full-cube
+#: results range over :attr:`Content.counted_properties` only. A slice may still list it.
 #: The book layers the ``steen-seebach`` cross-ids resolve against (the cross-id key names the book;
 #: its ids are those of the second edition, the only edition used).
 BOOKS = ("steen-seebach-2e",)
@@ -1501,8 +1500,6 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
         counted = meta.get("counted", True)
         if not isinstance(counted, bool):
             raise _Bad("'counted' must be true or false")
-        if not counted and role == "main":
-            raise _Bad("only a secondary property may have 'counted: false'")
         added_date = _str(meta, "added_date", required=False)
         if added_date is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", added_date):
             raise _Bad("'added_date' must be an ISO date YYYY-MM-DD")
@@ -7095,8 +7092,6 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         for pid in s.properties:
             if pid not in c.properties:
                 problems.append(f"{where}: unknown property {pid!r}")
-            elif not c.properties[pid].counted:
-                problems.append(f"{where}: {pid!r} is not a counted property, so a slice cannot list it")
             elif not c.properties[pid].main and not s.ambient:
                 problems.append(f"{where}: {pid!r} is a secondary property; a slice lists only main properties")
         if len(set(s.properties)) != len(s.properties):
