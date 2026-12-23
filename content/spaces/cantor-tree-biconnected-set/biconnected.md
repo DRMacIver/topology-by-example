@@ -112,6 +112,9 @@ would contradict its chosen common limit. Hence $M$ is connected.
 **Intersection.** Every nondegenerate connected subset is dense in $K$,
 since otherwise its closure would lie in one composant. If two such sets
 had disjoint traces on $D$, colour the first trace red and the rest blue.
-A chosen curve meets $M$ only in $D$, since category points lie outside
-the root. So one set would miss the chosen curve although it meets both
-sides. Thus any two such sets meet in $D$. $\blacksquare$
+The chosen curve meets $K$ only in the root. The prepared sets meet the
+root only in $D$, and category points lie outside it. Noncore limits avoid
+all earlier curves, and each curve avoids the noncore limits chosen up to
+its stage. So the curve meets $M$ only in $D$, in points of one colour. One
+of the two sets would then miss the curve although it meets both sides.
+Thus any two such sets meet in $D$. $\blacksquare$
