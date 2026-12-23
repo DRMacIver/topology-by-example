@@ -68,10 +68,10 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. Of the 101 assignments to the thirteen exact properties, 93 have models in
 Lean; the other eight have [constructions on paper](forcing/eight-models/README.md). For the other
-fourteen, 734 of the 1414 pairs of an assignment and a property are settled in Lean, and 955 with the
+fourteen, 735 of the 1414 pairs of an assignment and a property are settled in Lean, and 955 with the
 paper proofs which a second reader has confirmed. `uv run tools/universe_rows.py` counts the combinations
 and ranks the questions left. The [signed implication audit](forcing/universe-implications.md) gives
-84 implications and 1206 refutations from the Lean results, leaving 114 gaps up to contraposition.
+84 implications and 1209 refutations from the Lean results, leaving 111 gaps up to contraposition.
 Of these, 47 remain even with the drafts. [The unfinished Lean models](forcing/universe-unfinished.md)
 lists the next steps. The
 nearest are the joint poset for free sequences (`Wip/JointFar3`, giving A, B and J in further

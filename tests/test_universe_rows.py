@@ -176,8 +176,8 @@ def test_signed_universe_table():
     pairs, triples = audit.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1206,
-        ("refuted", "ordinary"): 3, ("refuted", "checked"): 59,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1209,
+        ("refuted", "checked"): 59,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 79
@@ -187,3 +187,7 @@ def test_signed_universe_table():
     assert pairs[tuple(u.literals("~Co, K"))].level == "lean"
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
+    lean = tool.Universe("lean", u.data, u.extra)
+    model10, = [m for name, m in lean.realised.items() if "exists_ctm_model10_splitting_power" in name]
+    assert all(model10[p] for p in ("S2", "P2", "C", "Co", "K"))
+    assert model10["T"] is False

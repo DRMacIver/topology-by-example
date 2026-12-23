@@ -382,7 +382,7 @@ neither is settled.
 | L | 1 | 64 | 4 | 32 |
 | N | 37 | 26 | 27 | 11 |
 | K | 1 | 82 | 12 | 6 |
-| T | 0 | 86 | 9 | 6 |
+| T | 1 | 86 | 8 | 6 |
 | A | 7 | 23 | 55 | 16 |
 | B | 0 | 0 | 49 | 52 |
 | J | 15 | 66 | 16 | 4 |
@@ -394,12 +394,12 @@ neither is settled.
 | Al | 10 | 65 | 18 | 8 |
 | Tr | 38 | 2 | 47 | 14 |
 
-So 734 of the 1414 pairs of an assignment and a property are settled in Lean. Including the draft
+So 735 of the 1414 pairs of an assignment and a property are settled in Lean. Including the draft
 proofs which a second reader has confirmed brings the total to 955. A combination of all 27 properties
 needs all its values in one model. Only 5 of the 61352 are realised in this sense in Lean.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on
-both sides. The [audit of signed implications](universe-implications.md) lists the 114 implications
+both sides. The [audit of signed implications](universe-implications.md) lists the 111 implications
 still undecided by the Lean results, counting a contrapositive only once. Of these, 47 remain
 undecided even with the drafts. These gaps include questions on which little work has been done.
 

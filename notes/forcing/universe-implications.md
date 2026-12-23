@@ -16,11 +16,11 @@ of letters gives four questions. Both signs of every single letter are witnessed
 | Scope | Implied | Lean countermodel | Only informal countermodels | Still undecided | Total |
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
-| One of each | 36 | 645 | 27 | 20 | 728 |
-| Two of the fourteen further properties | 2 | 295 | 40 | 27 | 364 |
-| All pairs | 84 | 1,206 | 67 | 47 | 1,404 |
+| One of each | 36 | 647 | 25 | 20 | 728 |
+| Two of the fourteen further properties | 2 | 296 | 39 | 27 | 364 |
+| All pairs | 84 | 1,209 | 64 | 47 | 1,404 |
 
-There are **114 gaps using only the Lean results**, of which 67 have proposed
+There are **111 gaps using only the Lean results**, of which 64 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -159,14 +159,27 @@ $A ⇒ B$ needs $¬J$, hence an uncountable $Q$-set.
   and $2^{<\mathfrak h} = \mathfrak c < 2^{\mathfrak h}$.
   I would leave these and the other unranked proposals undecided.
 
-## The 67 gaps with proposed countermodels
+## Three refutations in Model 10
 
-Three use the ordinary entry for [Model 10](universe-principles/compact-convergence.md#24-model-10-proved-here-checked-by-reader-1).
-It refutes $C ⇒ T$, $Co ⇒ T$ and $K ⇒ T$ if the calculation of $¬T$ is accepted.
-The existence of a formalised forcing construction need not give a formalised
-value for every property.
+The [power calculation](../../lean/TopologyByExample/Forcing/SmallSplitting/Power.lean)
+for Model 10 gives $Co,C,K$ and $¬T$ in the same extension. This refutes $C ⇒ T$,
+$Co ⇒ T$ and $K ⇒ T$ in Lean. It also gives the first assignment to the thirteen
+exact properties in which both values of $T$ are witnessed in Lean. For the positive
+value use the model of Martin's axiom at $\aleph_1$ with $\mathfrak c=\aleph_2$.
 
-The next 59 first have a countermodel at the level of drafts checked by a second reader.
+Write $\lambda=\aleph_{\omega+1}$ in the ground model. The iteration has size
+at most $\lambda$ and adds $\lambda$ reals. By GCH,
+$\lambda=2^{\aleph_\omega}$, so $\lambda^{\aleph_2}=\lambda$. There are at most
+$\lambda$ antichains since they are countable. Every subset of $\omega_2$ in
+the extension has a name given by $\omega_2$ many such antichains, one for each
+membership decision. The ccc preserves $\omega_2$. This gives
+$2^{\aleph_2}\le\mathfrak c$ in the extension, where the splitting family
+already gives $\mathfrak s\le\aleph_2$. The Cantor cube of weight $\mathfrak s$
+thus has size at most the continuum and fails sequential compactness.
+
+## The 64 gaps with proposed countermodels
+
+Of these, 59 first have a countermodel at the level of drafts checked by a second reader.
 
 | Premise | Conclusions refuted in reviewed drafts |
 |---|---|
@@ -211,9 +224,8 @@ uv run tools/universe_implications.py --triples
 ```
 
 The Lean level uses 28 [registered forcing models](../../src/topology_by_example/forcing_discovery.py),
-93 exact profiles, 871 [joint records](universe-theorems.yaml) and 9 further Lean
-variants. These 1,001 records overlap. They are neither independent trials nor
-1,001 distinct assignments. In particular a partial assignment with an unknown
+93 exact profiles, 872 [joint records](universe-theorems.yaml) and 9 further Lean
+variants. These 1,002 records overlap. In particular a partial assignment with an unknown
 value gives no witness for either choice of that value. Each Lean countermodel
 must force both signed values from one profile. As in the
 [universe calculation](universe-properties.md#combinations-of-all-the-properties),

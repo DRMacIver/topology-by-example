@@ -96,6 +96,10 @@ rules:
 - {rule: 'Pa => ~Me', theorem: TopologyByExample.UniverseProperty.Pa_imp_not_Me}
 - {rule: 'F => E', theorem: TopologyByExample.UniverseProperty.F_imp_E}
 - {rule: 'SL => ~I', theorem: TopologyByExample.UniversePrinciple.SL_imp_not_I}
+- {rule: 'S2, P2 => ~T', theorem: TopologyByExample.UniverseRules.S2_and_P2_imp_not_T}
+- {rule: 'P2 => ~C2', theorem: TopologyByExample.UniverseRules.P2_imp_not_C2}
+- {rule: 'C2 => S2', theorem: TopologyByExample.UniverseRules.C2_imp_S2}
+- {rule: 'D => S2', theorem: TopologyByExample.UniverseRules.D_imp_S2}
 - {rule: 'D, ~BN => SL', theorem: TopologyByExample.UniversePrinciple.D_and_not_BN_imp_SL}
 - {rule: 'BN => ~SL', theorem: TopologyByExample.UniversePrinciple.BN_imp_not_SL}
 - {rule: 'C2, ~D => ~SL', theorem: TopologyByExample.UniversePrinciple.C2_and_not_D_imp_not_SL}
@@ -618,6 +622,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profile: realised_filterMiller_noTree, also: 'C2, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profile: realised_filterMiller_noTree_power, also: 'C2, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_martinAxiom_smallSplitting, profile: realised_martinAxiom, also: '~C2, SL'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_model10_splitting_power, profile: realised_martinAxiom, also: '~C2, SL, S2, P2'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_inseparableSteps, profile: realised_hechler_qset_tree, also: 'C2, IP'}

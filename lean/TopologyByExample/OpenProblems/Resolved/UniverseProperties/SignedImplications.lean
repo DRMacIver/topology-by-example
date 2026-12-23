@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Guess
+public import TopologyByExample.Forcing.SmallSplitting.Power
 public import TopologyByExample.OpenProblems.Resolved.EfimovSplitting.FreeTower
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.BorelGuessesRule
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MoreRules
@@ -21,6 +22,9 @@ import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber
 
 The two guessing arguments which give countably compact sub-Ostaszewski spaces also refute
 `A`. The resulting hereditarily separable nonsequential compactum has countable tightness.
+
+In Model 10 the power of ℵ₂ is at most the continuum. The splitting family of size ℵ₂
+therefore witnesses failure of `T` in the presence of Martin's axiom at ℵ₁.
 
 Under `I`, small splitting number forces CH, and large splitting number forces both covering
 properties `Me` and `M`. This identifies five apparently different strengthenings of `I`.
@@ -41,6 +45,25 @@ open scoped Ordinal
 namespace TopologyByExample.UniverseRules
 
 open CardinalCharacteristics UniverseProperty
+
+/-- A splitting family of size at most ℵ₂ and a small power of ℵ₂ refute `T`. -/
+theorem S2_and_P2_imp_not_T (hs : splittingNumber ≤ ℵ_ 2)
+    (hp : (2 : Cardinal.{0}) ^ ℵ_ 2 ≤ 𝔠) : ¬T := fun ht ↦
+  (T_iff_library.mp ht).lt_two_pow_splittingNumber.not_ge
+    ((power_le_power_left two_ne_zero hs).trans hp)
+
+/-- The power bound forces the continuum above ℵ₂. -/
+theorem P2_imp_not_C2 (hp : (2 : Cardinal.{0}) ^ ℵ_ 2 ≤ 𝔠) : ¬UniversePrinciple.C2 :=
+  fun hc ↦ (cantor (ℵ_ 2 : Cardinal.{0})).not_ge (hp.trans hc.le)
+
+/-- At continuum ℵ₂ there is always a splitting family of size at most ℵ₂. -/
+theorem C2_imp_S2 (hc : UniversePrinciple.C2) : splittingNumber ≤ ℵ_ 2 :=
+  splittingNumber_le_continuum.trans hc.le
+
+/-- A splitting family of size ℵ₁ has size at most ℵ₂. -/
+theorem D_imp_S2 (hd : D) : splittingNumber ≤ ℵ_ 2 := by
+  rw [D_iff.mp hd]
+  exact aleph_le_aleph.mpr one_le_two
 
 private theorem not_A_of_subOstaszewski (h : ExistsCountablyCompactSubOstaszewskiSpace) : ¬A := by
   obtain ⟨Y, _, hc, h₂, _, hn⟩ := h.exists_compact_not_sequential
