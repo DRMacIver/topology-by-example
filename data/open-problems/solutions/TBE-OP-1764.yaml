@@ -15,3 +15,5 @@ notes: >-
   singletons. The projection to Baire space witnesses failure of
   bounding for the join. This establishes the negative consistency
   direction only.
+  The testing sets come from a recursion using CH. No definability of the
+  factors is claimed, so the question for definable ideals is not addressed.

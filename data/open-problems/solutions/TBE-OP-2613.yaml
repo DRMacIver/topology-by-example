@@ -16,3 +16,5 @@ notes: >-
   splitting for the join. This establishes the negative consistency
   direction for the stated two-factor question. The printed last clause
   appears to substitute the join for the second factor in the hypothesis.
+  The testing sets come from a recursion using CH. No definability of the
+  factors is claimed, so the question for definable ideals is not addressed.
