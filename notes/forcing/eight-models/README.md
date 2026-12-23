@@ -30,7 +30,7 @@ specify the choices in the construction below.
 | 2 plain S | $\aleph_2$ | $\aleph_2$ | no | no | Collapse of 2 power S |
 | 2 $Q$ T | $\aleph_2$ | $\aleph_2$ | yes | yes | Capture and coding |
 | 2 $Q$ S | $\aleph_2$ | $\aleph_2$ | yes | no | Capture, coding and tree steps |
-| 6 $Q$ T | $\aleph_1$ | $\aleph_2$ | yes | yes | Capture and coding with signs |
+| 6 $Q$ T | $\aleph_1$ | $\aleph_2$ | yes | yes | Capture and coding with signs, or [one random real over 2 $Q$ T](one-random.md) |
 | 6 $Q$ S | $\aleph_1$ | $\aleph_2$ | yes | no | Capture, coding and tree steps with signs |
 
 In particular both questions at the end of the original table have
@@ -88,7 +88,8 @@ set of choices is left after imposing a coding requirement.
   steps of [the induction](extensions.md#choosing-a-step).
 * For the two assignments of cell 6 use [polynomials in signs](polynomials.md),
   [labels for germs](labels.md), [the simultaneous finite intersection
-  proof](signs.md) and [transfer at limits](transfer.md).
+  proof](signs.md) and [transfer at limits](transfer.md). For 6 $Q$ T
+  alone, [one random real](one-random.md) gives a shorter proof.
 * For 2 power S use [conditional promises](promises.md),
   [the tower and trace argument](towers.md) and [the chain condition
   and permutation argument](alignment.md). This part uses only
@@ -244,6 +245,10 @@ proves Souslin's hypothesis in the two cases using individual
 tree destruction.
 
 ## Computing the values
+
+We use the construction with signs for both rows of cell 6 here.
+The [one-random-real alternative](one-random.md) has its own
+calculation of the covering, splitting and tower numbers.
 
 In the extension by $A_\kappa*P_\kappa$ the continuum is $\kappa$.
 For the upper bound use CH after the preparation and countable

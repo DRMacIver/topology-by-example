@@ -708,7 +708,9 @@ real. [Coherent choices on countable supports](eight-models/supports.md)
 keep the countable chain condition and place each new word in a narrow
 ground list eventually. This gives the small category cover. To keep
 $\mathfrak s=\aleph_1$ instead, use different ultrafilters at the nodes
-and [preserve a family of signs](eight-models/transfer.md).
+and [preserve a family of signs](eight-models/transfer.md). In the
+presence of a Souslin tree one can also pass from 2 $Q$ T to 6 $Q$ T
+by adding [one random real](eight-models/one-random.md).
 
 For a $Q$-set use a second family of points and
 [finite sign tables](eight-models/coding.md) to code its subsets.
