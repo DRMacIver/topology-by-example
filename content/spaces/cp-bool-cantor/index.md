@@ -6,6 +6,7 @@ construction:
   args: [cantor-set, finite-discrete]
 conditions:
   - {condition: nonempty, status: lean, lean: "⟨⟨ContinuousMap.const _ default⟩⟩"}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.nontrivial_cpBoolCantor}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace (ℕ → Bool) Bool
   module: TopologyByExample.Spaces.CpBoolExamples
