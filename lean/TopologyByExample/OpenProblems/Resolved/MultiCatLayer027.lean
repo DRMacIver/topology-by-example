@@ -272,6 +272,10 @@ private def bounded : CpBounded (X Z L) ≃ₜ CpBounded (Y W) where
 
 include d
 
+/-- The extension and remainder data induce a linear homeomorphism of Cₚ spaces. -/
+public theorem equivalent : AreLEquivalent (Z ⊕ OnePoint L) (W ⊕ Unit) :=
+  ⟨d.homeo, d.linear_add, d.linear_mul⟩
+
 /-- The same example refutes both preservation assertions. -/
 public theorem counterexample [T35Space Z] [T35Space W] [LocallyCompactSpace L] [T2Space L]
     [CountablyCompactSpace Z] (hw : ¬ CountablyCompactSpace W) :
@@ -290,7 +294,7 @@ public theorem counterexample [T35Space Z] [T35Space W] [LocallyCompactSpace L] 
   constructor
   · intro h
     exact hn (h (X Z L) (Y W) inferInstance inferInstance hc
-      ⟨d.homeo, d.linear_add, d.linear_mul⟩)
+      d.equivalent)
   · intro h
     exact hn (h (X Z L) (Y W) inferInstance inferInstance
       ⟨d.bounded, fun f g y _ ↦ d.linear_add f.val g.val y,
