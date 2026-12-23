@@ -790,10 +790,14 @@ public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Miller.Uniform
 public import TopologyByExample.Forcing.Miller.Uniformity
 public import TopologyByExample.Forcing.Miller.Width
+public import TopologyByExample.Forcing.MillerModels.Collapse
+public import TopologyByExample.Forcing.MillerModels.CollapseModels
+public import TopologyByExample.Forcing.MillerModels.CollapseReflection
 public import TopologyByExample.Forcing.MillerModels.Grouping
 public import TopologyByExample.Forcing.MillerModels.Models
 public import TopologyByExample.Forcing.MillerModels.Souslin
 public import TopologyByExample.Forcing.MillerModels.SouslinHitting
+public import TopologyByExample.Forcing.MillerModels.SplittingGrouping
 public import TopologyByExample.Forcing.MixedIteration.Axiom
 public import TopologyByExample.Forcing.MixedIteration.Base
 public import TopologyByExample.Forcing.MixedIteration.Basic

@@ -106,6 +106,8 @@ rules:
 # Values in particular models, in the form used in universe-properties.yaml, with the same kinds as
 # the rules. A model is a number or the name of a Lean theorem beginning with realised_.
 recorded:
+- {property: MR, holds: [realised_filterMiller, realised_filterMiller_power, realised_filterMiller_noTree, realised_filterMiller_noTree_power, realised_miller_noTree, realised_miller_noTree_power], kind: lean, source: 'Forcing/MillerModels/CollapseModels'}
+- {property: C2, holds: [realised_filterMiller, realised_filterMiller_power, realised_filterMiller_noTree, realised_filterMiller_noTree_power], kind: lean, source: 'Forcing/MillerModels/CollapseModels'}
 - {property: GK, holds: [realised_all_large_noTree], kind: lean, source: 'exists_ctm_colouring_separation'}
 - {property: SE, holds: [realised_all_large_noTree], kind: lean, source: 'exists_ctm_colouring_separation'}
 - {property: SH, holds: [realised_laver, realised_laver_power], kind: lean, source: 'Forcing/MillerModels'}

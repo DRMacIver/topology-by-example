@@ -11,7 +11,7 @@ kept here. A manuscript may be older than its report, or contain newer sections 
 | Properties | Manuscript | Reports |
 |---|---|---|
 | F, Hp | [normality](normality.md), [second paper](normality-2.md) | [first](normality-check.md), [second](normality-check-2.md), [third](normality-check-3.md), [fourth](normality-check-4.md), [fifth](normality-check-5.md) |
-| L, N, K | [perfect normality](perfect-normality.md), [further models](perfect-normality-2.md), [third paper](perfect-normality-3.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md), [third](perfect-normality-check-3.md), [fourth](perfect-normality-check-4.md) |
+| L, N, K | [perfect normality](perfect-normality.md), [further models](perfect-normality-2.md), [third paper](perfect-normality-3.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md), [third](perfect-normality-check-3.md), [fourth](perfect-normality-check-4.md), [fifth](perfect-normality-check-5.md) |
 | Mp, Al | [Menger and α-spaces](menger-alpha.md), [second paper](menger-alpha-2.md) | [first](menger-alpha-check.md), [second](menger-alpha-check-2.md), [third](menger-alpha-check-3.md) |
 | T, A, B, J, V, I | [compactness and convergence](compact-convergence.md) | [first](compact-convergence-check.md), [second](compact-convergence-check-2.md), [third](compact-convergence-check-3.md) |
 | B | [property B](property-B.md), [second paper](property-B-2.md), [third paper](property-B-3.md) | [second paper](property-B-check.md) |
