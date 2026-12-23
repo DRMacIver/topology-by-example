@@ -120,6 +120,18 @@ through all indices below $\delta$. This proves the required density.
 
 Construct $U,J$ and when needed $X$ as in [the initial note](vertices.md).
 Also fix a normal splitting Souslin tree from diamond for the T cases.
+For example, split each node in two at successor levels. At a countable
+limit, put in a countable family of branches covering all earlier nodes.
+When diamond guesses a maximal antichain of the tree so far, choose
+every such branch through that antichain. This is possible since any
+earlier node is comparable with a member, and the tree so far is
+extendible. Code nodes by countable blocks of ordinals, one block per
+level. For a final maximal antichain, on a club the coding restricts
+to the initial tree and the antichain restricts to a maximal one,
+by closing under a choice of comparable member for each node. A correct
+guess there bounds the antichain. A cofinal branch would give an
+uncountable antichain by splitting off it, so the tree is Souslin.
+
 For cell 6 perform the countably closed [row preparation](labels.md)
 now. Use the coherent preparation $A_\kappa$ and the iteration $P_\kappa$
 of [the support lemma](supports.md). In advance allocate disjoint sets
@@ -175,8 +187,8 @@ these indices, with a default where the code is invalid. A nice
 $P_i$-name for an integer sequence in the $A_i$ extension has such
 a code, since countable sequences of indices below $\omega_1$ are
 old. There are only $\aleph_1$ codes by CH. The code for a given
-two-step name can depend on the preparation generic. For subsets of $\omega_1$ and
-trees we use these tasks only with $2^{\aleph_1}=\kappa$, when
+two-step name can depend on the preparation generic. For subsets of
+$\omega_1$ and trees we use these tasks only with $2^{\aleph_1}=\kappa$, when
 nice names over the two-step order suffice. Allocate later tasks
 by an injection of the pairs (cut, index) into the corresponding
 set of stages above the cut, possible by recursion of length
@@ -291,14 +303,14 @@ the recursion. The resulting tower has no pseudointersection.
 If necessary pass to a strictly decreasing cofinal subsequence,
 since it cannot be eventually constant modulo finite.
 
-Finally there is no partition of $[0,1]$ into $\aleph_1$ disjoint
-nonempty closed sets. Otherwise remove all open sets covered by
+Finally neither $[0,1]$ nor Cantor space admits a partition into
+$\aleph_1$ disjoint nonempty closed sets. Otherwise remove all open sets covered by
 countably many pieces, whose union is itself so covered by second
 countability. In the remaining nonempty compact set $K$ every
 piece meets $K$ in a nowhere dense set by the definition of the
 removed open set. Remove from $K$ countably many such intersections
 with dense union. What remains is a dense Polish subspace $B$,
-zero dimensional since it contains no interval, with no compact
+zero dimensional (in the real line it contains no interval), with no compact
 neighborhood since both it and its complement are dense in $K$.
 It is homeomorphic to Baire space. Indeed in a complete compatible
 metric partition each nonempty clopen set into countably infinitely

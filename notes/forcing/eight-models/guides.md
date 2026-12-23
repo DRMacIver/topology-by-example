@@ -256,11 +256,28 @@ $$
 $$
 These have positive finite intersections, so can be included in every
 fan. By pruning above the stem each given request holds eventually
-on the generic branch. Thin it to strictly increasing $n$ and use
-the strings on block $n$, truncated to the prescribed lengths, filling
-unused positions arbitrarily. Each $u$ meets infinitely many guesses.
+on the generic branch. Keep the first letter and each subsequent
+record high $n$. Use the strings on block $n$, truncated to the
+prescribed lengths, filling unused positions arbitrarily.
+Each $u$ meets infinitely many guesses.
 Having such a guess at every speed is sufficient for strong measure
 zero in Cantor space and hence for failure of Borel's conjecture.
+
+Here is the distinction from [freely prescribed sparse predictions](../open-cell-obstructions.md#sparse-predictions-after-a-mathias-or-laver-step).
+At the full tree a specified letter on any one block can be taken
+as the first letter. But there is an infinite set of blocks on which
+a single pure refinement takes **no** letters at all. In fact, push
+each fan ultrafilter forward by $(n,A)\mapsto n$. These countably
+many ultrafilters are free. Take an uncountable almost disjoint family
+of infinite sets of block numbers, for instance the sets of codes
+of initial segments of distinct infinite binary strings. Each filter
+contains at most one of these sets. Pick one in none of the filters
+and prune at every node to avoid it. The same pruning is possible
+above the stem of **any** condition. Thus with empty predictions on
+unused blocks the generic makes only finitely many nonempty predictions
+on that set, even though each block is available separately in the full tree.
+Also any fixed upper bound on $n$ leaves only finitely many letters,
+all of which can be deleted at any one fan.
 
 Every $L$ step adds a dominating real by pruning to have large enough
 letter numbers at each height. If all fans use the *same* ultrafilter,
