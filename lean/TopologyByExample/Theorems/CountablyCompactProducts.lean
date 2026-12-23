@@ -9,7 +9,7 @@ public import Mathlib.Topology.Compactness.CountablyCompact
 public import TopologyByExample.Theorems.Paracompactness
 
 /-!
-# Products of a countably compact space and a metrizable space
+# Products of a countably compact space and a first countable paracompact space
 
 Let `X` be a countably compact space and let `Y` be a first countable paracompact space. For every
 countable open cover of the product `X × Y` each point of `Y` has a neighbourhood whose preimage is
