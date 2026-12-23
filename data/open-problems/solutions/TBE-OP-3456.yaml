@@ -1,0 +1,11 @@
+problem_id: TBE-OP-3456
+resolution: proved
+date: "2026-12-23"
+contributor: "Yoshito Ishiki"
+github: "yoshito-ishiki-math"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op3456"
+points: 60
+notes: >-
+  The compact-open space has hereditary weak approximation. For a nonclosed set, a scattered closure witness isolates a single new limit point.

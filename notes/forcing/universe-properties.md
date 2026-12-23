@@ -23,7 +23,7 @@ I recommend **27 properties**, in two groups.
 
 I took every entry with a certified consistency result on at least one side and
 no decision in ZFC, together with entries merged into one of these by a proved
-equivalence. There are 956. Of these 162 have both sides, 753 have one, and 41
+equivalence. There are 957. Of these 162 have both sides, 754 have one, and 41
 have only the equivalence. The
 [classification](universe-properties.yaml) puts each in exactly one of 60 classes
 and records whether it is equivalent to the class statement, to its negation, or
@@ -35,7 +35,7 @@ only related. *Related* makes no logical claim.
 | Properties with both sides | 14 | 275 |
 | Extended list | 6 | 61 |
 | Reserve, one side missing | 18 | 247 |
-| Set aside | 9 | 263 |
+| Set aside | 9 | 264 |
 
 I also went through the theorem pages that assume an axiom. Several of the best
 candidates have no ledger entry in the right form and come from there.

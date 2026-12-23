@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0217
+resolution: literature_resolution
+side: proved
+date: "2026-12-23"
+contributor: "Yoshito Ishiki"
+github: "yoshito-ishiki-math"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op0217"
+points: 180
+notes: >-
+  Known result of K. Tamano, A base, a quasi-base, and a monotone normality operator for C_k(P), Topology Proceedings 32 (2008), 277–290, Theorem 1. Here it follows by specializing the argument for Polish domains to Baire space.
