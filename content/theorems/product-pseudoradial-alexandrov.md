@@ -14,6 +14,8 @@ lean_proof: "fun _ _ ↦ TopologyByExample.RadialMore.pseudo_prod_alexandrov"
 The [product](../operators/product.md) of a [pseudoradial](../properties/pseudoradial.md)
 space and an [Alexandrov](../properties/alexandrov.md) space is pseudoradial.
 
+The same holds with the two factors exchanged.
+
 ## Proof
 
 Let $X$ be pseudoradial and $Y$ Alexandrov. Suppose $A\subseteq X\times Y$
@@ -25,4 +27,6 @@ Take $(x,y)\notin A$ and let $N_y$ be the least open neighbourhood of $y$.
 Then $(X\setminus A_y)\times N_y$ is an open neighbourhood of $(x,y)$
 disjoint from $A$. Indeed, if $(a,b)\in A$ with $b\in N_y$, the constant
 sequence at $(a,b)$ converges to $(a,y)$, so $a\in A_y$. Hence $A$ is closed.
-$\blacksquare$
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$
