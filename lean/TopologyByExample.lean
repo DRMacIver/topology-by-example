@@ -1306,6 +1306,11 @@ public import TopologyByExample.Forcing.SplittingCompacta.Cohen
 public import TopologyByExample.Forcing.SplittingCompacta.CohenModels
 public import TopologyByExample.Forcing.SplittingCompacta.Extension
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
+public import TopologyByExample.Forcing.SplittingCompacta.Iteration
+public import TopologyByExample.Forcing.SplittingCompacta.IterationMarks
+public import TopologyByExample.Forcing.SplittingCompacta.IterationModels
+public import TopologyByExample.Forcing.SplittingCompacta.IterationSupport
+public import TopologyByExample.Forcing.SplittingCompacta.NamedExtension
 public import TopologyByExample.Forcing.SplittingCompacta.Random
 public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
