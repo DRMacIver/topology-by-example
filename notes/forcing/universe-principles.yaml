@@ -5,6 +5,7 @@
 # A missing name means that the definition is still to be written.
 # exact: an equivalent condition on cardinals.
 principles:
+- {code: SL, name: 's < c and s < aleph_omega', lean: 'splittingNumber < continuum and splittingNumber < aleph omega'}
 - {code: Dia, name: diamond, lean: OrdinalCombinatorics.Diamond, model: diamondSentence}
 - {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondStat, model: diamondStatSentence}
 - {code: TC, name: 't = c', lean: 'CardinalCharacteristics.towerNumber = continuum', model: towerNumberEqContinuumSentence, note: 'the same as MA(sigma-centred)'}
@@ -50,8 +51,12 @@ bundles:
 # published theorem), paper (a draft proof in universe-principles/; checked: true marks one which a
 # second reader has confirmed). The files values-*.yaml in universe-principles/ add to these lists.
 rules:
+- {rule: 'SL => ~I', kind: lean}
+- {rule: 'D, ~BN => SL', kind: lean}
+- {rule: 'BN => ~SL', kind: ordinary}
+- {rule: 'C2, ~D => ~SL', kind: ordinary}
 - {rule: 'SO => ~K', kind: paper, checked: true}
-- {rule: '~O => SO', kind: paper}
+- {rule: '~O => SO', kind: paper, checked: true}
 - {rule: 'CN => ~L', kind: ordinary}
 - {rule: 'DS => Dia', kind: ordinary}
 - {rule: 'Dia => BN', kind: lean}
@@ -97,6 +102,8 @@ rules:
 - {rule: 'Co => Hp', kind: paper, checked: true}
 # Values in particular models, in the form used in universe-properties.yaml, with the same kinds as
 # the rules. A model is a number or the name of a Lean theorem beginning with realised_.
-recorded: []
+recorded:
+- {property: I, fails: ['10'], kind: lean, source: 'EfimovSplitting.not_trilemma_of_martinsAxiom_and_splittingNumber'}
+- {property: SL, holds: ['10'], kind: lean, source: 'exists_ctm_model10_splitting'}
 # Further models, each with the values known there.
 variants: []

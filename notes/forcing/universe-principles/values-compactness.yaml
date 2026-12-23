@@ -1,0 +1,44 @@
+# Results of compact-convergence.md in the form of BRIEF.md ("Machine-readable results").
+# Codes: notes/forcing/universe-properties.yaml and notes/forcing/universe-principles.yaml; DP, LS, NB, SC, NM are
+# proposed below. A tilde negates. kind: lean (proved in Lean), paper (a proof in compact-convergence.md).
+# checked: true means that a second reader reconstructed the proof on paper (for proofs originating with the
+# referee of compact-convergence-check-2.md, the author of compact-convergence.md is that reader). Leads are left out.
+principles:
+- {code: DP, name: 'diamond(s^omega)', definition: 'the parametrized diamond of Moore-Hrusak-Dzamonja for the invariant (infinite sets, partitions of omega into infinitely many infinite pieces, is split by every piece)'}
+- {code: LS, name: the splitting principle LS, definition: 'reals c_t (t in 2^{<omega1}) taking both values infinitely often, and countable sets E_z of nodes for hereditarily countable z, such that c_t splits every infinite set of L[z, t, (c_{t|b}), (e_b)] when t is not in E_z, monotone in z, and for every H: omega1 -> HC, E_{H|d} lies inside 2^{<d} for club many d (compact-convergence.md 4.2)'}
+- {code: NB, name: no tower of length omega2, definition: 'there is no strictly almost decreasing sequence of length omega2 of infinite subsets of omega without an infinite pseudointersection'}
+- {code: SC, name: splitting columns, definition: '2^{<c} = c and the filter-splitting condition of compact-convergence.md 3.3'}
+- {code: NM, name: Martin axiom for restricted NSV posets, definition: 'there is a sigma-centred NSV tower A such that MA for aleph1 dense sets holds for every poset Q(A,C,S0,S1) of conditions of nsvPoset A C with triples from S0, S1'}
+rules:
+- {rule: '~X, ~Hu => ~T', kind: paper, checked: true, source: 'section 2.2'}
+- {rule: 'NB, C2, ~X => ~T', kind: paper, checked: true, source: 'section 2.6'}
+- {rule: 'E => J', kind: paper, checked: true, source: 'section 5.2'}
+- {rule: 'O1 => J', kind: paper, checked: true, source: 'section 5.3 (Lean proof of oca_not_completelyNormal_gammaN uses OCA for one set of size aleph1)'}
+- {rule: 'NM => ~J', kind: paper, source: 'section 5.5 (from completelyNormalSpace_gammaN_of_maSigmaCentred)'}
+- {rule: 'A, J => B', kind: lean, source: 'compact_t2_completelyNormal_sequentiallyCompact_of_tightness_and_mooreMrowka'}
+- {rule: 'X => ~V', kind: paper, checked: true, source: 'section 3.1'}
+- {rule: 'TC => ~V', kind: paper, checked: true, source: 'section 3.1'}
+- {rule: 'SC => V', kind: paper, checked: true, source: 'section 3.3'}
+- {rule: 'DP => ~A', kind: paper, checked: true, source: 'section 4.1'}
+- {rule: 'DP => ~N', kind: paper, checked: true, source: 'section 4.1'}
+- {rule: 'LS => ~A', kind: paper, checked: true, source: 'section 4.2'}
+- {rule: 'LS => ~B', kind: paper, checked: true, source: 'section 4.2'}
+- {rule: 'LS => D', kind: paper, checked: true, source: 'section 4.3'}
+recorded:
+- {property: T, holds: ['8a', realised_all_large, realised_all_large_noTree, realised_largeTowerNumber_tree, 7a], kind: paper, checked: true, source: 'sections 1, 2.3'}
+- {property: T, fails: ['10'], kind: paper, checked: true, source: 'section 2.4'}
+- {property: T, fails: [realised_mathias, realised_mathias_noTree], kind: paper, checked: true, source: 'section 2.7'}
+- {property: A, fails: ['1', 5a], kind: lean, source: 'op1340_of_diamond'}
+- {property: A, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1, realised_cohen, realised_cohen_power, realised_random, realised_random_power, realised_random_cohen, realised_random_cohen_power, realised_random_bounding, realised_random_bounding_power, realised_random_martin, realised_random_martin_power, realised_random_keeping, realised_random_keeping_power, realised_fsRandom, realised_fsRandom_power], kind: paper, checked: true, source: 'sections 4.1-4.3'}
+- {property: A, fails: ['11', 11a, '13', 13a, B, B1], kind: paper, checked: true, source: 'section 4.1'}
+- {property: A, fails: [7b], kind: paper, checked: true, source: 'section 4.4'}
+- {property: B, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, A, A1, realised_cohen, realised_cohen_power, realised_random, realised_random_power, realised_random_cohen, realised_random_cohen_power, realised_random_bounding, realised_random_bounding_power, realised_random_martin, realised_random_martin_power, realised_random_keeping, realised_random_keeping_power, realised_fsRandom, realised_fsRandom_power], kind: paper, checked: true, source: 'sections 4.2-4.3'}
+- {property: J, holds: ['8', '8a'], kind: paper, checked: true, source: 'section 5.3'}
+- {property: V, fails: ['8a'], kind: paper, checked: true, source: 'section 3.1 (t = c)'}
+- {property: V, holds: ['2', '3'], kind: paper, checked: true, source: 'section 3.3'}
+- {property: V, holds: ['13', B], kind: paper, checked: true, source: 'section 3.4'}
+- {property: I, fails: ['10'], kind: paper, checked: true, source: 'section 7.1 and property-I.md'}
+variants:
+- {id: collapsed-mathias-cohen, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~T', kind: paper, checked: true, source: 'section 2.7: realised_withoutTree_of_power applied to the model of realised_mathias_cohen_noTree_power (cell values in Lean), cell 1 plain S'}
+- {id: nsv-qset-cohen-tree, values: '~BN, ~X, D, ~Hu, Me, R, ~M, ~C, ~E, ~Co, ~O, C2, NS, NM, ~J, ~T, ~I', kind: paper, source: 'section 5.6, cell 8 Q T'}
+- {id: nsv-qset-cohen-noTree, values: '~BN, ~X, D, ~Hu, Me, R, ~M, ~C, ~E, ~Co, O, C2, NS, NM, ~J, ~T, ~I', kind: paper, source: 'section 5.6, cell 8 Q S'}

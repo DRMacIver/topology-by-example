@@ -11,7 +11,7 @@ kept here. A manuscript may be older than its report, or contain newer sections 
 | Properties | Manuscript | Reports |
 |---|---|---|
 | F, Hp | [normality](normality.md) | [first](normality-check.md), [second](normality-check-2.md), [third](normality-check-3.md) |
-| L, N, K | [perfect normality](perfect-normality.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md) |
+| L, N, K | [perfect normality](perfect-normality.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md), [third](perfect-normality-check-3.md) |
 | Mp, Al | [Menger and α-spaces](menger-alpha.md) | [first](menger-alpha-check.md), [second](menger-alpha-check-2.md) |
 | T, A, B, J, V, I | [compactness and convergence](compact-convergence.md) | [first](compact-convergence-check.md), [second](compact-convergence-check-2.md) |
 | B | [property B](property-B.md) | none |
