@@ -49,3 +49,15 @@ variants:
   kind: paper
   checked: true
   source: property-I-5.md section 1.2 (cell 3, plain, with a Souslin tree)
+# Sealed iteration from an inaccessible cardinal (property-I-7b.md with property-I-check-7b.md; second readings: property-I-check-7b.md for 7b, property-I-7c.md section 6 for Theorem P).
+# E (no uncountable Q-set) is not decided there, so the entries below fix no single row: I fails in at least one of the rows 2B plain, O and 2B Q, O.
+- id: sealed-laver-property
+  values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, C2, ~I'
+  kind: paper
+  checked: true
+  source: 'INACCESSIBLE CARDINAL: property-I-7b.md sections 6 and 8 with the block of 8.1, Theorem P of property-I-check-7b.md'
+- id: sealed-laver-property-borel
+  values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, Z, O, C2, ~I'
+  kind: paper
+  checked: false
+  source: 'INACCESSIBLE CARDINAL: the same model; Z and O by property-I-7c.md Propositions 24 and 25 (one reader)'
