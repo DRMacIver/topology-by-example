@@ -2,7 +2,7 @@
 
 Here $Hp$ says that every completely normal Corson compactum is hereditarily
 paracompact. The implications from $M,O$, from $Hu,O$ and from $\neg D,O$
-to $Hp$ have **one common countermodel on paper**. There is also a
+to $Hp$ have **one common countermodel in Lean**. There is also a
 **ZFC implication in Lean**,
 
 $$
@@ -56,10 +56,17 @@ The same argument gives $LC$ and $\neg Hp$ in both models of part 16,
 §5, using $Hu,\neg E$ directly. The Canjar variant in
 [part 18, §1](perfect-normality-18.md) also keeps this space, giving $LC$.
 It has $\mathfrak b=\aleph_1$, so that last application of finite selections
-does not follow there. The [model entries](values-clopen-cones.yaml) are
-kept at the unreviewed paper level. The forcing arguments have earlier
-reviews, but the application here has not had a second reading. In
-particular the conditional Lean proof does not certify the iteration.
+does not follow there.
+
+The [three iterations in Lean](../../../lean/TopologyByExample/Forcing/PnRows/Rows.lean)
+give the covered nodes principle in the final models. During the proof of
+[thinning](../../../lean/TopologyByExample/Forcing/PnRows/Thin.lean) the
+auxiliary extensions preserve the ground relations that catch whole columns
+on unbounded sets. The countable traces of the block order suffice for this.
+In the final models the finite covers by nodes give a nonseparable perfectly
+normal closed subspace of the Boolean cube, so the clopen argument applies.
+The [joint theorems](../universe-theorems.yaml) record all three applications.
+The [Canjar variant](values-clopen-cones.yaml) still relies on its paper proof.
 
 ## 2. Simultaneous approximation gives finite selections
 

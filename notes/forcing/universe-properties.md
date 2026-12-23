@@ -379,7 +379,7 @@ neither is settled.
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 1 | 64 | 4 | 32 |
+| L | 2 | 64 | 5 | 30 |
 | N | 37 | 26 | 27 | 11 |
 | K | 1 | 82 | 12 | 6 |
 | T | 2 | 86 | 7 | 6 |
@@ -388,14 +388,14 @@ neither is settled.
 | J | 15 | 66 | 16 | 4 |
 | V | 11 | 34 | 19 | 37 |
 | I | 0 | 68 | 6 | 27 |
-| Hp | 8 | 22 | 47 | 24 |
+| Hp | 8 | 22 | 50 | 21 |
 | F | 1 | 35 | 54 | 11 |
 | Mp | 10 | 26 | 57 | 8 |
 | Al | 10 | 65 | 18 | 8 |
 | Tr | 38 | 2 | 47 | 14 |
 
-So 740 of the 1414 pairs of an assignment and a property are settled in Lean. Including the draft
-proofs which a second reader has confirmed brings the total to 959. A combination of all 27 properties
+So 741 of the 1414 pairs of an assignment and a property are settled in Lean. Including the draft
+proofs which a second reader has confirmed brings the total to 960. A combination of all 27 properties
 needs all its values in one model. Only 5 of the 55216 are realised in this sense in Lean.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on

@@ -70,10 +70,10 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 15,165 |
+| Witnessed in Lean | 15,172 |
 | Ordinary model arguments | 12 |
-| Drafts checked by a second reader | 1,722 |
-| Drafts awaiting a second reading | 202 |
+| Drafts checked by a second reader | 1,719 |
+| Drafts awaiting a second reading | 198 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
 | Unwitnessed, with every pair witnessed | 939 |
 
@@ -81,10 +81,11 @@ The last line is where to look for questions specific to triples. In 390
 of these cases all three pairs have Lean witnesses. Restricting the 939
 to the fourteen further properties leaves 282. The first pass went from
 1,023 cases to 975, adding three Lean witnesses and 45 draft arguments.
-The work on $Hp$ settled another 36 cases by two exclusions, 26 Lean
-witnesses, four witnesses using reviewed drafts and four from §1 of
-[the note on cones](universe-principles/clopen-cones.md). The pair counts
-did not change.
+The work on $Hp$ settled another 36 cases by two exclusions, 30 Lean
+witnesses and four witnesses using reviewed drafts. The
+[node constructions](universe-principles/clopen-cones.md) also give Lean
+witnesses for three previously reviewed triples involving $¬L$.
+The pair counts did not change.
 
 **Two extensions with joint proofs in Lean.** In the
 [iterations making a $Q$-set](../../lean/TopologyByExample/Forcing/QSetColumns/Models.lean),
@@ -124,13 +125,12 @@ The 192 removed by the second are among those 336. Thus **55,216 remain**.
 Both exclusions have Lean models of all three pairs.
 
 **The implications from $M ∧ O$, $Hu ∧ O$ and $¬D ∧ O$ to $Hp$ all
-have the same countermodel on paper.** The
-[iteration preserving a compact L-space](universe-principles/perfect-normality-16.md#4-the-first-model)
+have the same Lean countermodel.** The
+[iteration preserving a compact L-space](../../lean/TopologyByExample/Forcing/PnRows/Rows.lean)
 gives $C,O$, hence also $M,Hu,¬D,¬E$. Its compact L-space is
 zero-dimensional. This is enough to supply Lindelöf cones, and $Hu$ gives
 finite selections. The [deduction](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/ClopenCones.lean)
-is in Lean. The [application to the forcing model](universe-principles/clopen-cones.md#1-the-three-counterexamples-together)
-awaits independent review. This refutes even $C ∧ O ⇒ Hp$ on paper.
+from the covered nodes principle refutes even $C ∧ O ⇒ Hp$.
 
 ## How much can a triple remove?
 
@@ -438,8 +438,8 @@ uv run tools/universe_rows.py count --level lean --assume 'S2, ~P2'
 ```
 
 The Lean level uses 28 [registered forcing models](../../src/topology_by_example/forcing_discovery.py),
-93 exact profiles, 875 [joint records](universe-theorems.yaml) and 9 further Lean
-variants. These 1,005 records overlap. In particular a partial assignment with an unknown
+93 exact profiles, 878 [joint records](universe-theorems.yaml) and 9 further Lean
+variants. These 1,008 records overlap. In particular a partial assignment with an unknown
 value gives no witness for either choice of that value. Each Lean countermodel
 must force all specified values from one profile. As in the
 [universe calculation](universe-properties.md#combinations-of-all-the-properties),

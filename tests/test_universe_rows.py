@@ -239,13 +239,14 @@ def test_signed_universe_table():
     assert lean.count(lean.literals("S2, C, V, T"), lean.properties) == 0
     assert lean.close({"M": False})["LP"]
     assert lean.close({"CL": True})["LC"]
+    assert lean.close({"CV": True})["LC"]
     assert lean.close({"M": False, "Hp": True})["E"]
     model10, = [m for name, m in lean.realised.items() if "exists_ctm_model10_splitting_power" in name]
     assert all(model10[p] for p in ("S2", "P2", "C", "Co", "K"))
     assert model10["T"] is False
     table = audit.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15165, "ordinary": 12, "checked": 1722, "paper": 202,
+        "lean": 15172, "ordinary": 12, "checked": 1719, "paper": 198,
         "excluded": 3629, "undetermined": 2670,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
@@ -257,7 +258,16 @@ def test_signed_universe_table():
         assert all(p.level == "lean" for p in by_pattern[pattern].pairs)
     for premise in ("M", "Hu", "~D", "C"):
         witness = by_pattern[f"{premise}, O, ~Hp"].witness
-        assert witness == ("witnessed", "paper", "tree-by-tree-sigma-centred-notree")
+        assert witness.level == "lean"
+        assert "exists_ctm_coveredNodes_largeTowerNumber" in witness.evidence
+    node_models = {k: m for k, m in lean.realised.items() if "exists_ctm_coveredNodes_" in k}
+    assert len(node_models) == 3
+    assert {(m["C"], m["D"]) for m in node_models.values()} == {
+        (True, False), (False, False), (False, True),
+    }
+    for m in node_models.values():
+        assert all(m[p] for p in ("M", "Hu", "O", "LC", "CV", "C2"))
+        assert all(m[p] is False for p in ("L", "Hp", "E"))
     for pattern in ("J, V, ~F", "C, ~O, ~T", "O, V, ~Hp", "O, ~Hp, Tr"):
         assert by_pattern[pattern].witness.level == "lean"
     for pattern in ("~D, ~C, V", "~D, ~T, ~V", "C, V, ~Mp", "~T, ~V, ~Tr", "L, V, F"):

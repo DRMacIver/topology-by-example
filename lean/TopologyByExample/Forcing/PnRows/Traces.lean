@@ -38,7 +38,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {R I g γ : ZFSet.{u}} {m : ℕ
 
 /-- Countably many internal codes for elements of `I`. Two elements with a common code
 are related by `r`. Neither the relation `r` nor a choice of codes has to be internal. -/
-private def Codes (V : Set ZFSet.{u}) [TransitiveModel V] (I : ZFSet.{u})
+private def Codes (V : Set ZFSet.{u}) (I : ZFSet.{u})
     (r : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
   ∃ B ∈ V, IsCountableIn V B ∧ ∃ S : ZFSet.{u} → ZFSet.{u} → Prop, Definable2 V S ∧
     (∀ x ∈ I, ∃ b ∈ B, S b x) ∧
@@ -118,6 +118,7 @@ private theorem Codes.lift {r : ZFSet.{u} → ZFSet.{u} → Prop} (h : Codes V I
         x ((hp a ha).1 hx) y ((hp b hb).1 hy) hcx hcy⟩
     exact hs p hpp q hqp (key p q hpp hqp htp htq) (key q p hqp hpp htq htp)
 
+omit [TransitiveModel V] in
 private theorem Codes.mono {r s : ZFSet.{u} → ZFSet.{u} → Prop} (h : Codes V I r)
     (hs : ∀ x ∈ I, ∀ y ∈ I, r x y → s x y) : Codes V I s := by
   obtain ⟨B, hB, hcB, U, hU, hu, hu'⟩ := h

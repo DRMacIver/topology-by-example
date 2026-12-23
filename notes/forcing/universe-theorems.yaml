@@ -177,6 +177,7 @@ rules:
 - {rule: 'US, FP => B', theorem: TopologyByExample.UniversePrinciple.B_of_unseparatedSteps}
 - {rule: 'NA => ~Tr', theorem: TopologyByExample.SetTheory.NontrivialAutomorphism.not_tr}
 - {rule: 'CV => ~L', theorem: TopologyByExample.CompactLSpaces.CoveredNodesPrinciple.not_forall_separableSpace}
+- {rule: 'CV => LC', theorem: TopologyByExample.CompactLSpaces.CoveredNodesPrinciple.lindelofCones}
 - {rule: 'PP => N', theorem: TopologyByExample.UniverseProperty.N_of_pointFamiliesFree}
 - {rule: 'LS => CD', theorem: TopologyByExample.UniversePrinciple.LS_imp_CD}
 - {rule: 'BN, ~O => ~SA', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_SA}
@@ -319,6 +320,9 @@ rules:
 # Theorems which give one countable transitive model with the full profile of a named theorem and
 # further principles.
 joint:
+- {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_largeTowerNumber, profile: realised_largeTowerNumber_noTree, also: 'C2, CV, TC'}
+- {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_tower_qset, profile: realised_tower_qset_noTree, also: 'C2, CV'}
+- {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_splitting_qset, profile: realised_hechler_qset_noTree, also: 'C2, CV'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_fillingMartinAxiom_largeTowerNumber, profile: realised_largeTowerNumber_noTree, also: 'FM'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_largeTowerNumber_noTree_openColouring, profile: realised_largeTowerNumber_noTree, also: 'C2, O1'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_nontrivialAutomorphism, profile: realised_largeTowerNumber_noTree, also: 'C2, NA'}

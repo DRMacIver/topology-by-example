@@ -204,6 +204,7 @@ rules:
 - {rule: 'US, FP => B', kind: lean}
 - {rule: 'NA => ~Tr', kind: lean}
 - {rule: 'CV => ~L', kind: lean}
+- {rule: 'CV => LC', kind: lean}
 - {rule: 'MA => Co', kind: lean}
 - {rule: 'Co => MA', kind: ordinary}  # Todorcevic and Velickovic
 - {rule: 'SL => ~I', kind: lean}
