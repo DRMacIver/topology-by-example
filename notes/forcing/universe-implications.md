@@ -59,6 +59,108 @@ Further examples are $X ∧ A ⇒ O$, $X ∧ N ⇒ O$, $T ∧ D ⇒ X$ and
 $T ∧ V ⇒ Hu ∧ Me ∧ M ∧ ¬D$. For the last one, $V$ rules out $X$, and each of
 $D$ and $¬Hu$ would force $X$ in the presence of $T$.
 
+## Which triples are missing?
+
+There are $8\binom{27}{3}=23,400$ signed triples on distinct letters. A
+model of $P,Q,¬R$ refutes all three ways of writing that exclusion as an
+implication, including $P ∧ Q ⇒ R$. In the other direction, three models of
+the pairs need not give a model of the triple.
+
+| First evidence | Triples |
+|---|---:|
+| Excluded by a pair | 3,546 |
+| Excluded with every pair allowed | 81 |
+| Witnessed in Lean | 15,135 |
+| Ordinary model arguments | 12 |
+| Drafts checked by a second reader | 1,722 |
+| Drafts awaiting a second reading | 198 |
+| Unwitnessed, with at least one unwitnessed pair | 1,731 |
+| Unwitnessed, with every pair witnessed | 975 |
+
+The last line is where to look for questions specific to triples. In 424
+of these cases all three pairs have Lean witnesses. Restricting the 975
+to the fourteen further properties leaves 288. Before this pass the last
+line had 1,023 cases. Of the 48 now witnessed, three have Lean proofs and
+45 have draft arguments. Five other triples moved from reviewed drafts
+to Lean. The pair counts did not change.
+
+**Two extensions with joint proofs in Lean.** In the
+[iterations making a $Q$-set](../../lean/TopologyByExample/Forcing/QSetColumns/Models.lean),
+the same bookkeeping gives both splitting columns and inseparable steps.
+Thus $V$ and $J$ hold together even with $¬E$, hence $¬F$. The version with
+a Souslin tree also gives $¬Hp$. This supplies the three missing triples
+$J,V,¬E$ and $J,V,¬F$ and $J,V,¬Hp$.
+
+Adding a Cohen real to [Model 10](#three-refutations-in-model-10) preserves
+the splitting bound and the power bound. For the latter the countable
+forcing has at most continuum many antichains, and a name for a subset of
+$\omega_2$ uses $\aleph_2$ of them. The diagonal property survives and gives
+$C$, while the Cohen real gives a Souslin tree. Hence $C,¬T$ occur together
+with each of $¬Co,¬L,¬K,¬O,¬Hp$. This gives a second exact assignment with
+both values of $T$ in Lean.
+
+**[Draft arguments](universe-principles/signed-triples.md).** The largest
+group comes from a finite-support iteration of small $\sigma$-centred
+orders over Model 6b. It gives $V$ together with $C,¬O,¬J$ and settles
+19 of the missing cases on paper. For $V$ with $\mathfrak t=\aleph_1<\mathfrak s$,
+force with a Souslin tree at the end of a related iteration.
+The crucial point is to extract pairs of subsets of $\omega$ witnessing
+a putative failure of $V$ back in the model before the tree forcing.
+There one can still take pseudointersections of $\aleph_1$ sets.
+Using a coherent tree instead gives $L,V,F$ together. In the opposite
+direction a tree of sets built before the small iteration can witness
+$¬V$ even with $¬D,¬T$.
+
+## How much can a triple remove?
+
+The number of allowed assignments to all 27 properties is still **55,552**.
+A countermodel answers the triple question while leaving this count
+unchanged. Proving an exclusion removes exactly the number of assignments
+in its CSV entry. The counts overlap, sometimes heavily.
+
+| Candidate implication with all pairs witnessed | Assignments it would exclude |
+|---|---:|
+| $M ∧ O ⇒ Hp$ | 23,184 |
+| $Hu ∧ O ⇒ Hp$ | 19,600 |
+| $¬D ∧ O ⇒ Hp$ | 17,040 |
+| $¬C ∧ N ⇒ A$ | 16,024 |
+| $M ∧ ¬F ⇒ ¬Mp$ | 13,200 |
+
+The first three all have the same pair witnesses. Model 4 gives the
+first premise with $O$, Model 6b gives it with $¬Hp$, and the $Q$-set
+model with slaloms and no Souslin tree gives $O,¬Hp$. Since $Hu$ and
+$¬D$ each imply $M$, a proof of the first would settle the next two as
+well. I would first try to refute the second by keeping Lindelöf cones
+and a $Q$-set while forcing $Hu,O$. This would refute the first too.
+The obstacle is [preservation when specialising trees](universe-principles/normality-5.md#11-lc-is-a-property-of-the-clopen-algebra-and-of-its-new-subsets).
+The large counts alone give little reason to expect these implications.
+
+**Restrictions on any realisation.** Three more
+[Lean implications](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
+constrain the cardinals of a witnessing model. Write $S2$ for
+$\mathfrak s≤\aleph_2$, $P2$ for $2^{\aleph_2}=\mathfrak c$ and $C2$
+for $\mathfrak c=\aleph_2$.
+
+* $C ∧ V ⇒ P2$ follows from $2^{\mathfrak t}=\mathfrak c$ under $V$.
+* $¬S2 ∧ V ⇒ P2$ uses the sequentially compact cube of weight $\aleph_2$.
+* $S2 ∧ ¬BN ∧ I ⇒ C2$ uses the splitting construction at $\aleph_2$
+  if the continuum is larger.
+
+| Assumption | Allowed assignments to the 27 properties |
+|---|---:|
+| $S2$ | 44,024 |
+| $¬P2$ | 51,526 |
+| $S2 ∧ ¬P2$ | 43,744 |
+| $C2$ | 27,704 |
+
+Thus 11,528 assignments require $\mathfrak s>\aleph_2$, and 4,026 require
+$P2$. Comparing the two sets of assignments gives 3,746 requiring both.
+For example all 280 assignments with $C,T,V$ require both, since $S2,P2$
+would contradict $T$. All 4,764 with $I,Al$ require large splitting number,
+with a [much stronger bound](#which-would-i-try-to-prove) available there.
+These are projections, so auxiliary principles are free to vary unless
+explicitly assumed.
+
 ## The 47 gaps even allowing informal arguments
 
 Each entry is a proposed conclusion for the premise in the first column. Read each
@@ -304,22 +406,30 @@ $K ⇒ ¬F$, $A ⇒ ¬F$ and $F ⇒ ¬Tr$ is `pfa-tree-then-tree-F`.
 
 ## Evidence and reproduction
 
-Run from the repository root. The CSV lists both directions of contraposition
+Run from the repository root. The pair CSV lists both directions of contraposition
 for every question, with a set of sufficient rules or one countermodel and
-the first level of evidence available. An empty level means no decision.
+the first level of evidence available. The triple CSV gives the number of
+full assignments, the first witness and evidence for each pair. Use
+`--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
+to restrict the letters while still counting completions on all 27.
+To reproduce the 975 cases, keep the gap entries in which none of
+`ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
 uv run tools/universe_implications.py --level lean
 uv run tools/universe_implications.py --further
 uv run tools/universe_implications.py --csv > work/universe-implications.csv
 uv run tools/universe_implications.py --triples
+uv run tools/universe_implications.py --triple-table > work/universe-triples.csv
+uv run tools/universe_implications.py --triple-gaps > work/universe-triples-gaps.csv
+uv run tools/universe_rows.py count --level lean --assume 'S2, ~P2'
 ```
 
 The Lean level uses 28 [registered forcing models](../../src/topology_by_example/forcing_discovery.py),
-93 exact profiles, 872 [joint records](universe-theorems.yaml) and 9 further Lean
-variants. These 1,002 records overlap. In particular a partial assignment with an unknown
+93 exact profiles, 875 [joint records](universe-theorems.yaml) and 9 further Lean
+variants. These 1,005 records overlap. In particular a partial assignment with an unknown
 value gives no witness for either choice of that value. Each Lean countermodel
-must force both signed values from one profile. As in the
+must force all specified values from one profile. As in the
 [universe calculation](universe-properties.md#combinations-of-all-the-properties),
 the Lean level uses recorded correspondences to Lean declarations and external
 propositional deduction. It does not certify the transcription of a rule in Lean.
@@ -327,7 +437,7 @@ Consistency conclusions retain the hypotheses of the construction, including
 large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models. The two draft levels then add 708 and 84 model variants respectively
+for named models. The two draft levels then add 708 and 89 model variants respectively
 and the rules and values recorded at those levels. All are kept separate from
 the single-theorem results.
 

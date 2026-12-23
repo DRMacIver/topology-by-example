@@ -5,6 +5,9 @@ that settles each one. Use --level lean to stop at single-model Lean results.
 --csv gives both directions of each contrapositive pair, with the rules or a witness.
 --triples lists the minimal three-literal exclusions, with the evidence available
 for each two-literal subpattern.
+--triple-table writes all signed triples as CSV, ranked by the number of allowed
+full assignments containing them. --triple-gaps restricts it to the unwitnessed,
+allowed triples. The three pair columns identify gaps inherited from pairs.
 """
 
 from __future__ import annotations
@@ -28,6 +31,13 @@ class Finding(NamedTuple):
     status: str
     level: str = ""
     evidence: str = ""
+
+
+class Triple(NamedTuple):
+    pattern: Pattern
+    count: int
+    witness: Finding
+    pairs: tuple[Finding, ...]
 
 
 def patterns(names: list[str], size: int) -> Iterator[Pattern]:
@@ -111,6 +121,77 @@ def write_pairs(pairs: dict[Pattern, Finding]) -> None:
             writer.writerow([show([premise]), show([(name, not value)]), *finding])
 
 
+def projected_masks(universe: Universe) -> dict[Literal, int]:
+    """One bit per distinct full property assignment, forgetting auxiliary principles."""
+    names = universe.properties
+    variables = [universe.index[p] for p in names]
+    columns = {p: bytearray() for p in names}
+    with Solver(name="g4", bootstrap_with=universe.cnf()) as solver:
+        solver.append_formula([[n, -n] for n in variables])
+        while solver.solve():
+            model = solver.get_model()
+            point = [model[n - 1] for n in variables]
+            for name, lit in zip(names, point, strict=True):
+                columns[name].append(ord("1") if lit > 0 else ord("0"))
+            solver.add_clause([-n for n in point])
+    masks = {}
+    for name, column in columns.items():
+        masks[name, True] = int(column or b"0", 2)
+        masks[name, False] = ((1 << len(column)) - 1) ^ masks[name, True]
+    return masks
+
+
+def triple_table(universe: Universe, *, further: bool = False) -> list[Triple]:
+    """Count completions separately from finding witnesses in individual model records."""
+    names = [p for p in universe.properties if not further or p not in universe.exact]
+    masks = projected_masks(universe)
+    witnessed: dict[Pattern, Finding] = {}
+    for level in LEVELS[:universe.level + 1]:
+        current = universe if level == LEVELS[universe.level] else Universe(level, universe.data, universe.extra)
+        records = list(current.realised.items())
+        # An unknown value contributes to neither sign. Intersect before choosing a record.
+        hits = {
+            (p, sign): sum(1 << i for i, (_, row) in enumerate(records) if row.get(p) is sign)
+            for p in names for sign in (True, False)
+        }
+        for size in (2, 3):
+            for pattern in patterns(names, size):
+                if pattern in witnessed:
+                    continue
+                common = -1
+                for item in pattern:
+                    common &= hits[item]
+                if common:
+                    key = records[(common & -common).bit_length() - 1][0]
+                    witnessed[pattern] = Finding("witnessed", level, key)
+
+    def classify(pattern: Pattern, allowed: int) -> Finding:
+        if not allowed:
+            if pattern in witnessed:
+                raise ValueError(f"witness contradicts later rules for {show(pattern)}")
+            return Finding("excluded")
+        return witnessed.get(pattern, Finding("undetermined"))
+
+    result = []
+    for pattern in patterns(names, 3):
+        a, b, c = pattern
+        count = (masks[a] & masks[b] & masks[c]).bit_count()
+        pairs = tuple(classify((x, y), masks[x] & masks[y]) for x, y in combinations(pattern, 2))
+        result.append(Triple(pattern, count, classify(pattern, count), pairs))
+    return sorted(result, key=lambda t: -t.count)
+
+
+def write_triples(table: list[Triple], *, gaps: bool = False) -> None:
+    writer = csv.writer(sys.stdout, lineterminator="\n")
+    writer.writerow(["a", "b", "c", "assignments", "status", "level", "model",
+                     "ab", "ab_model", "ac", "ac_model", "bc", "bc_model"])
+    for pattern, count, finding, pairs in table:
+        if gaps and finding.status != "undetermined":
+            continue
+        writer.writerow([*(show([item]) for item in pattern), count, *finding,
+                         *(v for pair in pairs for v in (pair.level or pair.status, pair.evidence))])
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--level", choices=LEVELS, default="paper")
@@ -118,8 +199,13 @@ def main(argv: list[str] | None = None) -> int:
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--csv", action="store_true")
     output.add_argument("--triples", action="store_true")
+    output.add_argument("--triple-table", action="store_true")
+    output.add_argument("--triple-gaps", action="store_true")
     args = parser.parse_args(argv)
     universe = Universe(args.level)
+    if args.triple_table or args.triple_gaps:
+        write_triples(triple_table(universe, further=args.further), gaps=args.triple_gaps)
+        return 0
     pairs, triples = audit(universe, triples=args.triples, further=args.further)
     if args.csv:
         write_pairs(pairs)

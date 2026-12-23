@@ -166,6 +166,49 @@ def test_minimal_triples(monkeypatch):
     assert list(triples) == [tuple(u.literals("P, Q, ~S"))]
 
 
+def test_triple_gaps(monkeypatch, capsys):
+    import csv
+
+    import universe_implications as audit
+
+    monkeypatch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
+    monkeypatch.setattr(tool.properties, "lean_theorems", dict)
+    extra = EXTRA | {"variants": [
+        {"id": "first", "kind": "lean", "values": "P, Q"},
+        {"id": "second", "kind": "lean", "values": "P, S"},
+        {"id": "third", "kind": "lean", "values": "Q, S"},
+        {"id": "full", "kind": "paper", "values": "P, Q, S"},
+    ]}
+    u = tool.Universe("lean", DATA, extra)
+    table = audit.triple_table(u)
+    assert len(table) == 8
+    # U and W have no effect on these counts. In particular S is free at this level.
+    assert sum(t.count for t in table) == 6
+    assert all(t.count == int(dict(t.pattern)["P"] or dict(t.pattern)["Q"]) for t in table)
+    audit.write_triples(table, gaps=True)
+    rows = list(csv.DictReader(capsys.readouterr().out.splitlines()))
+    assert len(rows) == 6
+    row = next(r for r in rows if (r["a"], r["b"], r["c"]) == ("P", "Q", "S"))
+    assert [row[p] for p in ("ab_model", "ac_model", "bc_model")] == ["first", "second", "third"]
+    assert row["status"] == "undetermined"
+    assert audit.triple_table(u, further=True) == []
+    # At ordinary level Q implies S, so the first record now witnesses the whole triple.
+    later = audit.triple_table(tool.Universe("paper", DATA, extra))
+    full = next(t for t in later if t.pattern == tuple(u.literals("P, Q, S")))
+    assert full.witness == ("witnessed", "ordinary", "first")
+
+
+def test_conditional_count(monkeypatch, capsys):
+    u = tool.Universe("lean", DATA, EXTRA)
+    monkeypatch.setattr(tool, "Universe", lambda _: u)
+    assert tool.main(["count", "--assume", "~P"]) == 0
+    result = capsys.readouterr().out
+    assert "1 assignments to the 2 exact properties" in result
+    assert "2 assignments to the 3 topological properties" in result
+    with pytest.raises(SystemExit):
+        tool.main(["targets", "--assume", "~P"])
+
+
 @pytest.mark.integration
 def test_signed_universe_table():
     from collections import Counter
@@ -191,6 +234,22 @@ def test_signed_universe_table():
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
     lean = tool.Universe("lean", u.data, u.extra)
     assert lean.count(names=lean.properties) == 55552
+    assert lean.count(lean.literals("S2"), lean.properties) == 44024
+    assert lean.count(lean.literals("~P2"), lean.properties) == 51526
+    assert lean.count(lean.literals("S2, C, V, T"), lean.properties) == 0
     model10, = [m for name, m in lean.realised.items() if "exists_ctm_model10_splitting_power" in name]
     assert all(model10[p] for p in ("S2", "P2", "C", "Co", "K"))
     assert model10["T"] is False
+    table = audit.triple_table(u)
+    assert Counter(t.witness.level or t.witness.status for t in table) == {
+        "lean": 15135, "ordinary": 12, "checked": 1722, "paper": 198,
+        "excluded": 3627, "undetermined": 2706,
+    }
+    gaps = [t for t in table if t.witness.status == "undetermined"]
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 975
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 424
+    by_pattern = {tool.show(t.pattern): t for t in table}
+    for pattern in ("J, V, ~F", "C, ~O, ~T"):
+        assert by_pattern[pattern].witness.level == "lean"
+    for pattern in ("~D, ~C, V", "~D, ~T, ~V", "C, V, ~Mp", "~T, ~V, ~Tr", "L, V, F"):
+        assert by_pattern[pattern].witness.level == "paper"

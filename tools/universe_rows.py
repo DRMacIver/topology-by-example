@@ -250,10 +250,13 @@ class Universe:
 
 
 def count(universe: Universe, arguments: argparse.Namespace) -> int:
+    assumed = universe.literals(arguments.assume) if arguments.assume else []
+    if assumed:
+        print(f"Assuming {show(assumed)}")
     print(f"{len(universe.clauses)} clauses in {len(universe.names)} variables")
-    print(f"{len(universe.rows)} assignments to the {len(universe.exact)} exact properties")
-    print(f"{universe.count(names=universe.properties)} assignments to the {len(universe.properties)} topological properties")
-    print(f"{universe.count()} assignments to the properties and the principles")
+    for names, label in ((universe.exact, "exact"), (universe.properties, "topological")):
+        print(f"{universe.count(assumed, names)} assignments to the {len(names)} {label} properties")
+    print(f"{universe.count(assumed)} assignments to the properties and the principles")
     return 0
 
 
@@ -361,7 +364,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--level", choices=LEVELS, default="paper")
     parser.add_argument("--size", type=int, default=2, help="the most literals in a target")
     parser.add_argument("--limit", type=int, default=30)
+    parser.add_argument("--assume", help="for count, a comma-separated conjunction such as 'S2, ~P2'")
     arguments = parser.parse_args(argv)
+    if arguments.assume and arguments.command != "count":
+        parser.error("--assume only applies to count")
     return commands[arguments.command](Universe(arguments.level), arguments)
 
 
