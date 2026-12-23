@@ -153,11 +153,12 @@ private theorem chain_bounded (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) {
   obtain rfl : t = s := (apply_eq_of_mem hfi hγt).symm.trans hse
   exact ⟨β, hβ, h⟩
 
-/-- **The tree order given by a Souslin tree.** It is irreflexive, it has incomparable elements
-above every countable ordinal such that no element is below two of them, and each of its antichains
-in the model is bounded if its members are not maximal. -/
+/-- **The tree order given by a Souslin tree.** It is transitive and irreflexive, it has
+incomparable elements above every countable ordinal such that no element is below two of them, and
+each of its antichains in the model is bounded if its members are not maximal. -/
 theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn N T) :
     ∃ S ∈ N, S ⊆ ZFSet.prod (aleph1In N) (aleph1In N) ∧ IsTree N (aleph1In N) S ∧
+      (∀ x y z, ZFSet.pair x y ∈ S → ZFSet.pair y z ∈ S → ZFSet.pair x z ∈ S) ∧
       (∀ x, ZFSet.pair x x ∉ S) ∧
       (∀ β ∈ aleph1In N, ∃ c : ℕ → ZFSet.{u}, (∀ j, c j ∈ aleph1In N ∧ β ∈ c j ∧
           ∃ y ∈ aleph1In N, ZFSet.pair (c j) y ∈ S) ∧
@@ -227,9 +228,7 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
     refine ⟨β, hβ, fun s hs x hx ↦ ?_⟩
     obtain ⟨y, hy, h⟩ := h s hs
     exact hAtu hx h ▸ hy
-  refine ⟨S, hS, fun z hz ↦ (ZFSet.mem_pairSep.mp hz).elim fun x h ↦ ?_, ⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩
-  · obtain ⟨hx, y, hy, rfl, -⟩ := h
-    exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
+  refine ⟨S, hS, Filling.pairSep_subset, ⟨?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
   · -- predecessors
     intro y hy
     by_cases h : ∃ i t, At i t y
@@ -282,6 +281,11 @@ theorem exists_order_of_souslinTree (hTN : T ∈ N) (hT : IsBinarySouslinTreeIn 
         rcases hcS (hc x hx y hy) with rfl | ⟨j, r, r', h₃, -, -⟩
         exacts [rfl, (h ⟨x, hx, j, r, h₃⟩).elim]
       · exact ⟨∅, omega_subset_aleph1In ZFSet.omega_zero, fun x hx ↦ (hC0 ⟨x, hx⟩).elim⟩
+  · intro x y z hxy hyz
+    obtain ⟨i, s, t, h₁, h₂, h₃, h₄⟩ := hSm.mp hxy
+    obtain ⟨i', s', t', h₁', h₂', h₃', -⟩ := hSm.mp hyz
+    obtain ⟨rfl, rfl⟩ := hAti h₂ h₁'
+    exact hSm.mpr ⟨i, s, t', h₁, h₂', h₃.trans h₃', fun h ↦ h₄ (h₃'.trans h)⟩
   · intro x hx
     obtain ⟨i, s, t, h₁, h₂, h₃, h₄⟩ := hSm.mp hx
     obtain ⟨-, rfl⟩ := hAti h₁ h₂

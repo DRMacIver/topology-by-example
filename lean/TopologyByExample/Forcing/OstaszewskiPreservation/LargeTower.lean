@@ -56,7 +56,7 @@ theorem exists_ctm_denseSystem_noSouslin :
     hMA Q hQ (keeps_of_isSigmaCentredIn hTN.2.2.2 hQs) 𝒟 h𝒟 h𝒟i h𝒟d
   have hST : ¬ ExistsBinarySouslinTreeIn N.carrier := by
     rintro ⟨S, hS, hSS⟩
-    obtain ⟨Q, hQ, hQk, 𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := Runs.exists_antichain_poset hS hSS
+    obtain ⟨Q, hQ, hQk, -, 𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := Runs.exists_antichain_poset hS hSS
     obtain ⟨H, hH, hHQ, -, -, hHd, hHm⟩ := hMA Q hQ (hQk T hTN.2.2.2) 𝒟 h𝒟 h𝒟i h𝒟d
     exact hno H hH hHQ hHd hHm
   have hCH : ¬ CHIn N.carrier := fun h ↦

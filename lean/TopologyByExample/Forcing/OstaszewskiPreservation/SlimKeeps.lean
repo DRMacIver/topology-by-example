@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.HechlerQSet.Slim
 public import TopologyByExample.Forcing.OstaszewskiPreservation.Stages
+import TopologyByExample.Forcing.OstaszewskiPreservation.Antichain
 import TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook
-import TopologyByExample.Forcing.OstaszewskiPreservation.Traces
 import all TopologyByExample.Forcing.HechlerQSet.Slim
 import all TopologyByExample.Forcing.OstaszewskiPreservation.KeepBook
 
@@ -92,8 +92,7 @@ theorem not_existsBinarySouslinTreeIn_of_slimKeeps {Ψ : Set ZFSet.{u} → (ℕ 
     (hG : IsGeneric (B.poset B.index_top) G) :
     ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
   rintro ⟨S, hS, hST⟩
-  obtain ⟨Q, hQ, hQk, hQt, 𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ :=
-    Runs.exists_antichain_poset_countableTraces hS hST
+  obtain ⟨Q, hQ, hQk, hQt, 𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := Runs.exists_antichain_poset hS hST
   have hdG := hd _ B.index_top G hG
   have hQk := hQk T hdG
   have hw := aleph1In_mem (M := M.carrier)

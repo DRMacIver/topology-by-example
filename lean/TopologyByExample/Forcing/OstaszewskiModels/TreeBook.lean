@@ -331,7 +331,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
   · rintro ⟨T, hTN, hT⟩
     have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
       ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
-    obtain ⟨S, hS, hSs, hST, hSi, hSc, hSa⟩ := exists_order_of_souslinTree hTN hT
+    obtain ⟨S, hS, hSs, hST, -, hSi, hSc, hSa⟩ := exists_order_of_souslinTree hTN hT
     rw [h1] at hSs hST hSc hSa
     obtain ⟨τ, hτ, hτn, hτS⟩ := hS
     obtain ⟨F, hF, hFτ⟩ := FilteredBook.exists_nice B.mem B.func hτ hτn

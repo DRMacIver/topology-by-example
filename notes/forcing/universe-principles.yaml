@@ -20,6 +20,8 @@ principles:
 - {code: TT, name: a tower tree, lean: ExistsTowerTree, model: ExistsTowerTreeIn.exists_sentence}
 - {code: NM, name: an NSV tower whose posets satisfy Martin's axiom for restricted sets, lean: OrdinalCombinatorics.ExistsMartinNSVTower, model: ExistsMartinNSVTowerIn.exists_sentence}
 - {code: DP, name: a splitting diamond for open sets, lean: SplittingDiamond, model: splittingDiamondSentence}
+- {code: SA, name: countably tight compacta are sequentially compact, lean: UniversePrinciple.SA}
+- {code: CD, name: a countably compact dense system, lean: ExistsCompactDenseSystem, model: ExistsCompactDenseSystemIn.exists_sentence}
 - {code: SL, name: 's < c and s < aleph_omega', lean: 'splittingNumber < continuum and splittingNumber < aleph omega', model: SplittingNumberSmallIn.exists_sentence}
 - {code: Dia, name: diamond, lean: OrdinalCombinatorics.Diamond, model: diamondSentence}
 - {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondForStationarySystems, model: diamondStatSentence}
@@ -85,6 +87,24 @@ bundles:
 # published theorem), paper (a draft proof in universe-principles/; checked: true marks one which a
 # second reader has confirmed). The files values-*.yaml in universe-principles/ add to these lists.
 rules:
+- {rule: 'CD => ~K', kind: lean}
+- {rule: 'CD => ~N', kind: lean}
+- {rule: 'Co => SZ', kind: lean}
+- {rule: 'C, O1, SZ => B', kind: lean}
+- {rule: 'Co, O1 => B', kind: lean}
+- {rule: 'SA, J => B', kind: lean}
+- {rule: 'TT => TF', kind: lean}
+- {rule: 'J => ~NM', kind: lean}
+- {rule: 'C, NS => NM', kind: lean}
+- {rule: 'Co, NT => NM', kind: lean}
+- {rule: 'UC => ~WS', kind: lean}
+- {rule: 'BN => CN', kind: lean}
+- {rule: 'CN => ~M', kind: lean}
+- {rule: 'CN => ~Me', kind: lean}
+- {rule: 'Co, C2 => ~MB', kind: lean}
+- {rule: 'Co, NT => NS', kind: lean}
+- {rule: 'CN => LC', kind: lean}
+- {rule: 'LC => ~L', kind: lean}
 - {rule: 'DP => ~A', kind: lean}
 - {rule: 'DP => ~N', kind: lean}
 - {rule: 'DP => D', kind: lean}
@@ -113,7 +133,7 @@ rules:
 - {rule: 'D, ~BN => SL', kind: lean}
 - {rule: 'BN => ~SL', kind: ordinary}
 - {rule: 'C2, ~D => ~SL', kind: ordinary}
-- {rule: 'CN => ~L', kind: ordinary}
+- {rule: 'CN => ~L', kind: lean}
 - {rule: 'DS => Dia', kind: ordinary}
 - {rule: 'Dia => BN', kind: lean}
 - {rule: 'Dia => ~O', kind: lean}

@@ -142,6 +142,8 @@ rules:
 - {rule: '~O => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_binarySouslinTree}
 - {rule: 'BN, ~O => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_binarySouslinTree}
 - {rule: 'SO => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_exists}
+- {rule: 'CD => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_compactDenseSystem}
+- {rule: 'CD => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_compactDenseSystem}
 - {rule: 'EG => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_escapingGuess}
 - {rule: 'EG => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_escapingGuess}
 - {rule: 'EG => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_escapingGuess}
@@ -164,6 +166,23 @@ rules:
 - {rule: 'DP => ~A', theorem: TopologyByExample.UniverseRules.DP_imp_not_A}
 - {rule: 'DP => ~N', theorem: TopologyByExample.UniverseRules.DP_imp_not_N}
 - {rule: 'DP => D', theorem: TopologyByExample.UniverseRules.DP_imp_D}
+- {rule: 'Co => SZ', theorem: TopologyByExample.UniversePrinciple.Co_imp_SZ}
+- {rule: 'C, O1, SZ => B', theorem: TopologyByExample.UniversePrinciple.C_and_O1_and_SZ_imp_B}
+- {rule: 'Co, O1 => B', theorem: TopologyByExample.UniversePrinciple.Co_and_O1_imp_B}
+- {rule: 'SA, J => B', theorem: TopologyByExample.UniversePrinciple.SA_and_J_imp_B}
+- {rule: 'TT => TF', theorem: TopologyByExample.UniversePrinciple.TT_imp_TF}
+- {rule: 'J => ~NM', theorem: TopologyByExample.UniversePrinciple.J_imp_not_NM}
+- {rule: 'C, NS => NM', theorem: TopologyByExample.UniversePrinciple.C_and_NS_imp_NM}
+- {rule: 'Co, NT => NM', theorem: TopologyByExample.UniversePrinciple.Co_and_NT_imp_NM}
+- {rule: 'UC => ~WS', theorem: TopologyByExample.UniversePrinciple.UC_imp_not_WS}
+- {rule: 'BN => CN', theorem: TopologyByExample.UniversePrinciple.BN_imp_CN}
+- {rule: 'CN => ~L', theorem: TopologyByExample.UniversePrinciple.CN_imp_not_L}
+- {rule: 'CN => ~M', theorem: TopologyByExample.UniversePrinciple.CN_imp_not_M}
+- {rule: 'CN => ~Me', theorem: TopologyByExample.UniversePrinciple.CN_imp_not_Me}
+- {rule: 'Co, C2 => ~MB', theorem: TopologyByExample.UniversePrinciple.Co_and_C2_imp_not_MB}
+- {rule: 'Co, NT => NS', theorem: TopologyByExample.UniversePrinciple.Co_and_NT_imp_NS}
+- {rule: 'CN => LC', theorem: TopologyByExample.UniversePrinciple.CN_imp_LC}
+- {rule: 'LC => ~L', theorem: TopologyByExample.UniversePrinciple.LC_imp_not_L}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -488,6 +507,16 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_tree_noStrongPPoint, profile: realised_mathias, also: 'C2, NP, BL, MG, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_tree_noStrongPPoint, profile: realised_mathias_power, also: 'C2, NP, BL, MG, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_mathias_noStrongPPoint, profile: realised_mathias, also: 'C2, NP, BL, MG, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_noTree_noStrongPPoint, profile: realised_mathias_noTree, also: 'C2, NP, BL, MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_noTree_noStrongPPoint, profile: realised_mathias_noTree_power, also: 'C2, NP, BL, MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_mathias_noTree_noStrongPPoint, profile: realised_mathias_noTree, also: 'C2, NP, BL, MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_cohen_noTree_noStrongPPoint, profile: realised_all_large_noTree, also: 'C2, NP, MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_cohen_noTree_noStrongPPoint, profile: realised_mathias_cohen_noTree_power, also: 'C2, NP, MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_mathias_cohen_noTree_noStrongPPoint, profile: realised_all_large_noTree, also: 'C2, NP, MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_not_millerReaping, profile: realised_qSet_coding, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_not_millerReaping, profile: realised_qSet_coding_noSouslin, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_compactDenseSystem_continuumHypothesis_souslinHypothesis, profile: realised_continuumHypothesis_souslinHypothesis, also: '~C2, CD'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_ocaAleph1, profile: realised_martinAxiom, also: 'C2, O1'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
