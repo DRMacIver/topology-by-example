@@ -10,6 +10,8 @@ Notation as in `axioms.md` - `axioms-3.md`. One question at a time. Times from `
   found wrong and replaced; Corollary G' (1.7). 01:27-01:32 Theorem N and Corollary N (1.9), forth and back steps
   checked; search. 01:32-01:36 pairs attempt; summary 1.10.
 
+**Second reader:** `axioms-check-7.md` (sections 0b, 1, 2). Its repairs are worked in at R2, R3, Theorems N, S, R, Corollary S' and Proposition V, and marked (check-7). Main error: random forcing makes the ground reals *meagre*; what is true is Fact F (they are not null).
+
 ## 0. Correction to axioms-3.md
 
 Section 0 item 4(a) of `axioms-3.md`, and my last hand-back, say that the omega^omega-cohere step fails
@@ -79,13 +81,10 @@ gives Psi_alpha in M_alpha. QED.
 **Lemma R2.** If Psi_alpha is trivial for cofinally many alpha in that club, Phi is trivial.
 
 Proof. Say e_alpha (a bijection between cofinite sets, in V[G]) induces Psi_alpha. Let alpha < beta both be such.
-Suppose e_alpha and e_beta differ on an infinite set; thin it to an infinite set of n, with the pairs
-{n, m_n}, m_n = e_alpha^{-1}(e_beta(n)) not equal to n, pairwise disjoint. The set of A in 2^omega that separate
-only finitely many of the pairs is meagre (a countable union of closed nowhere dense sets). The reals of V are
-nonmeagre in V[G] (random forcing keeps ground reals nonmeagre; Bartoszynski-Judah, chapter 6, PUBLISHED (not
-read)), so some A in V, hence in M_alpha, contains n and not m_n for infinitely many of the pairs (replace A by its
-complement if needed). For those n, e_beta(n) = e_alpha(m_n) is in e_beta[A] and not in e_alpha[A]. So
-e_alpha[A] and e_beta[A] differ infinitely, although both are =* Phi(A). Contradiction; hence e_alpha =* e_beta. Every
+*Fact F (check-7, 2.1).* V cap 2^omega is not null in a random extension V[G]: a null set of V[G] lies in a section N_r of a ground Borel set N with null sections, r random over V; by Fubini almost every x is in N_z for almost no z; such an x in V is not in N_r.
+(Category cannot be used: one random real makes the ground reals meagre.)
+Suppose e_alpha and e_beta differ on an infinite set. Thin to disjoint pairs {n, m_n} with e_beta(n) = e_alpha(m_n), m_n != n. For uniformly random A the events "n in A, m_n not in A" are independent with probability 1/4, so the A for which only finitely many happen form a null set. By Fact F some A in V has infinitely many.
+For those n, e_beta(n) is in e_beta[A] and not in e_alpha[A], although both sets are =* Phi(A). Contradiction; hence e_alpha =* e_beta. Every
 subset of omega in V[G] lies in some M_beta (ccc, countable supports), so one e_alpha induces Phi everywhere.
 QED.
 
@@ -98,6 +97,9 @@ automorphism of P(omega)^M/fin that lies in M extends to an automorphism of P(om
 random reals. For the single ground L: Tr in L[G] holds iff no nontrivial Psi in some L[G restricted to alpha]
 (alpha good) extends; these intermediate models are not L, so the problem over L does not reduce to automorphisms
 in L itself.
+
+*Proof of (i) => (ii) (check-7, 2.1).* Let Psi in M extend to Phi in M[H]. By (i) some e(s), s random over M, induces Phi, and a condition p forces e(s)[A] =* Psi(A) for A in M. For mutually random s, s' below p both induce Psi on M, so e(s) =* e(s') by the proof of R2 with Fact F for M in M[s,s'].
+So for almost all s' in p, e(s)(n) = e(s')(n) for almost all n and almost all s. Let e'(n) be the value taken on more than half of p, or 0. Then e' is in M and e' =* e(s') for almost all s', so e' induces Psi. (ii) => (i) is R1 and R2. QED
 
 So the side Tr asks: through aleph2 random reals, a nontrivial automorphism of a CH ground never extends.
 
@@ -149,7 +151,7 @@ to pass from the aleph2 coordinates r_xi to all reals random over a stage.
     Phi into the name of another automorphism Phi', with Phi'(r_xi) =* h(r_xi, w, u'). Nothing forces Phi' = Phi:
     two automorphisms may agree on the ground model and differ on r_xi (whether an automorphism fixing every ground
     set must be the identity I could not decide: the natural candidates, permutations in V[G] fixing ground sets mod
-    fin, are =* the identity by the nonmeagreness argument of Lemma R2, but a nontrivial one need not come from a
+    fin, are =* the identity by the measure argument of Lemma R2, but a nontrivial one need not come from a
     permutation).
 (c) Restricting to sets C whose names avoid S_xi: the names of the images Phi(C) are not controlled by the support of
     C, so u_xi can enter through Phi(C).
@@ -274,7 +276,7 @@ set is forced by a condition to be almost disjoint from all of A, so A stays max
 after any measure algebra (each real has countable support). (Standard diagonalisation; I know published versions only
 from memory, Brendle-Yatabe 2005 on indestructibility of MAD families, PUBLISHED (not read).)
 
-**Theorem N (CH; back-and-forth, PROVED HERE).** Let J be a tall P-ideal and A a MAD family, K = I(A) the
+**Theorem N (CH; back-and-forth, PROVED HERE).** Let J be a tall P-ideal and A an infinite MAD family, K = I(A) the
 ideal it generates. There is an automorphism Psi' of P(omega)/fin with Psi'[K] contained in J.
 
 Sketch. Build Psi' as a union of isomorphisms phi : D -> E between countable subalgebras, with the invariant
@@ -308,13 +310,11 @@ of {h_j cap z_m : m} for j <= m. Each requirement is then checked directly: y ca
 contained in y; y cap g_j is in J (Y1, Y2 by construction, Y3 in J); h_n minus y is in J (h_n minus Y2, the tails on
 h_n, and R are in J); y meets each p in P0 and misses infinitely much of each q in P1.
 
-*Details of the back step.* With Q0 = {d : phi(d) meet z not in J}, Q1 = {d : phi(d) meet -z not in J}, the
-invariant gives d minus (z_0 cup ... cup z_i) not in K for d in Q0 (z_i now the d with phi(d) meet z = 0). A K-positive
-set meets infinitely many members of A in infinite sets, and an infinite set meeting every member of A finitely is not
-in K. So at stage i put into w a finite piece of d minus (z_0 cup ... cup z_i) inside a member of A not used before
-(infinitely often for each d in Q0), and keep out of w finite pieces of the members of Q1 likewise; w cap d is then
-infinite and meets each member of A finitely, so it is K-positive. The mod-fin type is handled as in the forth step,
-with tails removed after each stage. The invariant for <D, w> follows from the construction by contraposition.
+*Details of the back step (repaired, check-7, 2.3; the earlier version was wrong: it asked for an infinite set meeting every member of A finitely).* Let z_m (z'_m) enumerate the d in D with phi(d) cap z = 0 (phi(d) minus z = 0), Q0 = {d : phi(d) cap z not in J}, Q1 = {d : phi(d) minus z not in J}.
+*Lemma.* If d minus (z_0 cup ... cup z_i) is not in K for every i, then for infinitely many a in A the set (d cap a) minus (z_0 cup ... cup z_i) is infinite for all i. Proof: otherwise let F be the finite set of those a, d' = d minus the union of F. Then d' minus (z_0 cup ... cup z_i) is infinite for all i, so some infinite S inside d' is almost disjoint from every z_m; S cap a is infinite for some a in A; a is in F, but S misses a. QED
+By the invariant the hypothesis holds for d in Q0, and for d in Q1 with the z'. Choose: for each p with phi(p) cap z != 0 an infinite S_p in p almost disjoint from all z_m, inside one member of A; for each q with phi(q) minus z != 0 an infinite T_q in q almost disjoint from all z'_m, inside one member; make these disjoint.
+For each d in Q0 choose infinitely many further members a and an infinite u in d cap a almost disjoint from all z_m; for d in Q1 further members and sets v in d almost disjoint from all z'_m, all members different. The countable families {z'_m, S_p, u} and {z_m, T_q, v} are orthogonal, so some w almost contains the first and is almost disjoint from the second.
+The type of w is right. For d in Q0, w cap d has infinite intersection with infinitely many members of A, so it is not in K; the same for d minus w and Q1. QED
 
 **Corollary N.** Under CH there is an automorphism Psi of P(omega)/fin that is not the restriction of any automorphism
 in any random extension (in particular not in the random model over the ground). Proof: Theorem N with J = J_0 and A
@@ -408,7 +408,7 @@ with countable mixing (F(sum b_i f_i) = sum b_i F(f_i) for partitions b_i of 1 i
 relations, and equals Psi on constants.
 
 So: Psi extends to M[r] (in this form) iff Psi extends to a B-linear automorphism of the Boolean power P_B. For the
-Cohen algebra the analogous statement holds for every Psi by Brian-Dow; for B, Corollary N gives Psi that do not
+Cohen algebra I have no source for the analogous statement about one Cohen real: Brian-Dow extend Psi to the full Cohen extension and do not say that M[c] is mapped onto itself (check-7, 0.5; but see Lemma X of `axioms-6.md`); for B, Corollary N gives Psi that do not
 extend (the B-valued type of the constant J_0-sets against f(z) = A_z cannot be transported).
 
 **The pair is not countably saturated (PROVED HERE), so a plain back-and-forth on the pair is not available.** In
@@ -579,14 +579,12 @@ defined by psi(x, p) with p in W, its canonical C-name over W is invariant under
 (pi[G'] is generic and gives the same model and the same definition). Let r_0 be a coordinate outside R. Its image has
 a name H(r_0, r on zeta-bar) with zeta-bar countable; an automorphism of C fixing r_0 and moving zeta-bar to fresh
 coordinates fixes the name of Phi, so H(r_0, u) =* H(r_0, u') for independent u, u', and F(x) = {k : mu_u{k in H(x, u)}
-> 1/2} is Borel, coded in W, with Phi(r_0) =* F(r_0) forced. Now let s be any real random over W. The complete
-subalgebra of C generated by s is isomorphic to the one generated by r_0, and by Maharam's theorem (relative form; C
-has Maharam type kappa, uncountable, over both countably generated subalgebras; PUBLISHED (not read), standard) there
-is an automorphism pi of C in W carrying the name of s to the name of r_0. Applying pi^(-1) to "Phi(r_0) =* F(r_0)"
-gives Phi(s) =* F(s). So Phi agrees with one Borel map on every real random over W, and Lemma M'' (with N = W) makes Phi
+> 1/2} is Borel, coded in W, with Phi(r_0) =* F(r_0) forced. Now let s be random over W, and let q in G' force this. (Repaired, check-7, 2.5: in general no automorphism carries the name of s to that of r_0, since s need not be uniformly distributed.) The measure mu(q meet [[s in E]]) has a density rho; some q_1 = q meet [[rho(s) <= m]] is in G', and we shrink it to measure < 1; let rho_1 <= m be its density.
+With another coordinate t_1, uniform on [0,1], let q_2 = [[t_1 < rho_1(r_0)/(2m)]]. Then mu(q_2 meet [[r_0 in E]]) = mu(q_1 meet [[s in E]])/(2m) for all Borel E. So q_1 meet [[s in E]] -> q_2 meet [[r_0 in E]] is, after rescaling, a measure-preserving isomorphism of countably generated closed subalgebras of C below q_1 and q_2.
+By Fremlin, *Measure Theory* 3, 333C(b) (PUBLISHED, read by the referee, not by me; the relative Maharam types are kappa on both sides) it extends to an isomorphism of C below q_1 with C below q_2; the complements are isomorphic by homogeneity. The union is a Boolean automorphism pi of C, not measure-preserving, but the name of Phi is invariant under all Boolean automorphisms. Applying pi^(-1), q_1 forces Phi(s) =* F(s). So Phi agrees with one Borel map on every real random over W, and Lemma M'' (with N = W) makes Phi
 trivial. QED
 
-**Strengthening (checked 01:52).** The proof works unchanged for |R| < kappa: C is then still homogeneous of Maharam
+**Strengthening (checked 01:52; check-7 agrees).** The proof works for |R| < kappa: C is then still homogeneous of Maharam
 type kappa, the fresh coordinates exist, and Lemma M'' applies with N = W (reals random over W[z] exist in every
 positive Borel set coded there). So in the random model (kappa = aleph2) an automorphism definable from parameters in a
 stage M_alpha is trivial. **Corollary S'.** A nontrivial automorphism Psi of a stage M_alpha never has exactly one
@@ -647,11 +645,12 @@ family and extendable implies trivial", written in thought at 01:51, assumed exa
 
 **Theorem R.** In the random model V[G] over a CH ground, the following are equivalent:
 (i) every automorphism of P(omega)/fin is trivial;
+(0) every automorphism of P(omega)/fin that fixes every subset of omega lying in V is the identity (check-7, 2.6);
 (ii) for every alpha < omega2, every automorphism of P(omega)/fin that fixes every subset of omega lying in M_alpha
      is the identity.
 
 Proof. (i) => (ii): such an automorphism is induced by some e with e[c] =* c for every c in M_alpha; as in Lemma R2
-(the reals of V are nonmeagre in V[G]) e is =* the identity on a cofinite set, so the automorphism is the identity.
+(Fact F, applied to e and the identity) e is =* the identity, so the automorphism is the identity. The same proof gives (i) => (0). (0) => (ii): an automorphism that fixes the sets of M_alpha fixes those of V.
 (ii) => (i): let Phi be nontrivial. By R1 and R2 there is alpha with Psi = Phi restricted to M_alpha nontrivial and in
 M_alpha. If Phi were the only automorphism of V[G] extending Psi, it would be definable in V[G] from the parameter Psi,
 which lies in M_alpha, and Theorem S (with |alpha| = aleph1 < aleph2) would make Phi trivial. So there is an
@@ -694,14 +693,13 @@ P(omega)/fin of M[r] with Theta(a) = a for all a in M. The question: must Theta 
 so Theta(x) = x for every x in P(c). Hence {c : Theta is trivial below c} = {c : Theta is the identity below c}, and if this
 ideal is tall then Theta is the identity.
 Proof. If e(n) != n for infinitely many n in c, choose infinitely many such n with the pairs {n,e(n)} pairwise disjoint.
-The set of a with n in a, e(n) not in a for infinitely many of these n is comeagre in M[r], and M cap P(omega) is
-nonmeagre in M[r], so some a in M is in it. Then e[a cap c] is not almost contained in a; but it represents
+For uniformly random a the events "n in a, e(n) not in a" are independent with probability 1/4, so almost every a has infinitely many; M cap P(omega) is not null in M[r] (Fact F in 1.2; repaired after check-7), so some a in M has infinitely many. Then e[a cap c] is not almost contained in a; but it represents
 Theta(a cap c) = a cap Theta(c). Contradiction. If the ideal is tall and Theta(x) != x, then, passing to a complement,
 some infinite y is contained in Theta(x) minus x; take an infinite c in the ideal below y; then
 c = Theta(c) is below Theta(x), so c is below x, a contradiction. QED
 **Consequence.** The suggested construction "a tower of partial maps on a (nonmeagre, tall) P-ideal" gives only the
 identity if the partial maps are trivial. A non-identity Theta is nowhere trivial below some infinite set. The same
-proof works over a stage of the full random model (ground reals are nonmeagre there).
+proof works over a stage of the full random model (Fact F).
 
 ### 3.2 Ground-model ultrafilters (PROVED HERE, except where marked)
 
@@ -854,8 +852,8 @@ proof of Tr needs h only on products of finite algebras.
 ## 4. The question
 
 **Statement.** Let V satisfy CH and let G add aleph2 random reals (measure algebra of 2^(omega2)). Is every automorphism of
-P(omega)/fin in V[G] induced by a bijection between cofinite sets? Equivalent (Theorem R): is every automorphism of P(omega)/fin of V[G] that fixes
-every subset of omega in a stage M_alpha the identity? **One-step test case:** M satisfies CH, r random over M; is every automorphism of P(omega)/fin of M[r] that fixes every
+P(omega)/fin in V[G] induced by a bijection between cofinite sets? Equivalent (Theorem R, as simplified in check-7): is every automorphism of P(omega)/fin of V[G] that fixes
+every subset of omega in V the identity? (Further partial results: check-7, 5, Theorems D and E.) **One-step test case:** M satisfies CH, r random over M; is every automorphism of P(omega)/fin of M[r] that fixes every
 set of M the identity? By Theorem L this asks whether some such automorphism has no lift on some S_g. (A nontrivial automorphism in the one-step case
 does not by itself give one in V[G], nor conversely.)
 
