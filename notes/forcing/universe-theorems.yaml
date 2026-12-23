@@ -237,6 +237,8 @@ rules:
 - {rule: 'C2, ~HS => ~Al', theorem: TopologyByExample.UniversePrinciple.C2_and_not_HS_imp_not_Al}
 - {rule: 'IP => J', theorem: TopologyByExample.UniversePrinciple.inseparableSteps_imp_J}
 - {rule: '~M => LC', theorem: TopologyByExample.UniversePrinciple.LC_of_not_M}
+- {rule: '~M => LP', theorem: TopologyByExample.UniversePrinciple.LP_of_not_M}
+- {rule: 'Hp, ~M => E', theorem: TopologyByExample.UniversePrinciple.Hp_and_not_M_imp_E}
 - {rule: 'L => M', theorem: TopologyByExample.UniversePrinciple.L_imp_M}
 - {rule: 'UT => ~J', theorem: TopologyByExample.OrdinalCombinatorics.ExistsUniformisingTower.not_separableCompletelyNormalTightness}
 - {rule: 'diamond => FG', theorem: TopologyByExample.UniverseRules.Dia_imp_FG}
@@ -307,6 +309,7 @@ rules:
 - {rule: 'IS => SN', theorem: TopologyByExample.UniversePrinciple.IS_imp_sequenceFreeNodes}
 - {rule: 'SN, ~BN => ~I', theorem: TopologyByExample.UniversePrinciple.sequenceFreeNodes_imp_not_I}
 - {rule: 'CL => ~L', theorem: TopologyByExample.UniverseRules.compactLSpacePrinciple_imp_not_L}
+- {rule: 'CL => LC', theorem: TopologyByExample.CompactLSpaces.CompactLSpacePrinciple.lindelofCones}
 - {rule: 'martins-axiom-aleph-one, C2 => ~MB', theorem: TopologyByExample.UniversePrinciple.C2_and_MA1_imp_not_MB}
 - {rule: 'NE, C2 => ~MB', theorem: TopologyByExample.UniversePrinciple.C2_and_NE_imp_not_MB}
 - {rule: 'GK => Hp', theorem: TopologyByExample.CoherentNormality.ColouringPrinciple.hp}

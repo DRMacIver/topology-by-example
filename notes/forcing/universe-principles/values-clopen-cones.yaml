@@ -1,0 +1,11 @@
+# The model constructions were checked in perfect-normality-check-22.md and -24.md.
+# The application of the clopen-cones argument is recorded separately pending review.
+principles: []
+rules: []
+recorded:
+- property: LC
+  holds: [tree-by-tree-sigma-centred-notree, tree-by-tree-tower-qset-notree, tree-by-tree-hechler-qset-notree, canjar-qset-tree-by-tree-notree]
+  kind: paper
+  checked: false
+  source: 'clopen-cones.md §1, the compact L-space preserved in these iterations is zero-dimensional'
+variants: []

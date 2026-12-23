@@ -184,7 +184,7 @@ from the hypothesis, and the hypothesis is what the forcing library certifies.
 | J | Every separable completely normal compact Hausdorff space is countably tight. | [no uncountable $Q$-set, or OCA for sets of size $\aleph_1$](../../lean/TopologyByExample/Theorems/CompletelyNormalTightness.lean) | $\mathrm{MA}(\aleph_1)$ with an NSV tower | pages |
 | V | Every separable sequentially compact Hausdorff compactum has size at most $\mathfrak c$. | the two-column principle | [$2^{\mathfrak t}>\mathfrak c$](../../lean/TopologyByExample/Theorems/TowerTreeCompactum.lean) | 4999 |
 | I | Every infinite compact Hausdorff space contains $\beta\mathbb N$, a point of countable $\pi$-character or a nontrivial convergent sequence. | CH | $\mathfrak s=\aleph_1$ without CH | 0562 |
-| Hp | Every completely normal Corson compactum is hereditarily paracompact. | $\diamondsuit$ for stationary systems | [a Souslin tree and an uncountable $Q$-set](../../lean/TopologyByExample/OpenProblems/Resolved/CorsonSouslinQ/Answers.lean) | 4813 |
+| Hp | Every completely normal Corson compactum is hereditarily paracompact. | $\diamondsuit$ for stationary systems | An uncountable $Q$-set together with either [a Souslin tree](../../lean/TopologyByExample/OpenProblems/Resolved/CorsonSouslinQ/Answers.lean) or [a nonmeagre set of size $\aleph_1$](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/MeagreConesRule.lean) | 4813 |
 | F | Every normal first countable $T_1$ space is $\aleph_1$-collectionwise Hausdorff. | $\diamondsuit$ for stationary systems | $\sigma$-centred axiom without CH | 3688 |
 | Mp | The product of two Menger subspaces of $\mathbb R$ is Menger. | the Miller principles | CH | 0145 |
 | Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | [$\mathfrak t=\mathfrak b$](../../lean/TopologyByExample/Theorems/TowerAlpha.lean) | 11573 |
@@ -369,7 +369,7 @@ each stopped.
 
 ### The state of the calculation
 
-The implications proved in Lean allow 55552 combinations of the 27 properties. They leave 101
+The implications proved in Lean allow 55216 combinations of the 27 properties. They leave 101
 assignments to the thirteen exact properties; 93 of these are realised by models in Lean, and the
 other eight have only [constructions on paper](eight-models/README.md).
 
@@ -388,21 +388,21 @@ neither is settled.
 | J | 15 | 66 | 16 | 4 |
 | V | 11 | 34 | 19 | 37 |
 | I | 0 | 68 | 6 | 27 |
-| Hp | 8 | 18 | 49 | 26 |
+| Hp | 8 | 22 | 47 | 24 |
 | F | 1 | 35 | 54 | 11 |
 | Mp | 10 | 26 | 57 | 8 |
 | Al | 10 | 65 | 18 | 8 |
 | Tr | 38 | 2 | 47 | 14 |
 
-So 736 of the 1414 pairs of an assignment and a property are settled in Lean. Including the draft
-proofs which a second reader has confirmed brings the total to 955. A combination of all 27 properties
-needs all its values in one model. Only 5 of the 55552 are realised in this sense in Lean.
+So 740 of the 1414 pairs of an assignment and a property are settled in Lean. Including the draft
+proofs which a second reader has confirmed brings the total to 959. A combination of all 27 properties
+needs all its values in one model. Only 5 of the 55216 are realised in this sense in Lean.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on
 both sides. The [audit of signed implications](universe-implications.md) lists the 111 implications
 still undecided by the Lean results, counting a contrapositive only once. Of these, 47 remain
 undecided even with the drafts. These gaps include questions on which little work has been done.
-The [triple audit](universe-implications.md#which-triples-are-missing) leaves 975 signed triples
+The [triple audit](universe-implications.md#which-triples-are-missing) leaves 939 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 Unfinished Lean work is described in [a separate note](universe-unfinished.md).

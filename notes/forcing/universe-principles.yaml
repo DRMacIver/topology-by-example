@@ -128,6 +128,8 @@ rules:
 - {rule: 'MR, Me => PT', kind: lean}
 - {rule: 'CP, UF => K', kind: lean}
 - {rule: '~M => LC', kind: lean}
+- {rule: '~M => LP', kind: lean}
+- {rule: 'Hp, ~M => E', kind: lean}
 - {rule: 'SH => HS', kind: lean}
 - {rule: 'C2, ~HS => ~Al', kind: lean}
 - {rule: 'IP => J', kind: lean}
@@ -181,6 +183,7 @@ rules:
 - {rule: 'IS => SN', kind: lean}
 - {rule: 'SN, ~BN => ~I', kind: lean}
 - {rule: 'CL => ~L', kind: lean}
+- {rule: 'CL => LC', kind: lean}
 - {rule: 'PP => N', kind: lean}
 - {rule: 'PW => SA', kind: lean}
 - {rule: 'PW => B', kind: lean}

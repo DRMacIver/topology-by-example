@@ -223,7 +223,7 @@ def test_signed_universe_table():
         ("refuted", "checked"): 59,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
-    assert len(triples) == 81
+    assert len(triples) == 83
     assert all(f.level == "lean" for f in triples.values())
     assert {tool.implication(audit.negate(p)) for p in triples
             if all(n not in u.exact for n, _ in p)} == {
@@ -233,23 +233,32 @@ def test_signed_universe_table():
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
     lean = tool.Universe("lean", u.data, u.extra)
-    assert lean.count(names=lean.properties) == 55552
-    assert lean.count(lean.literals("S2"), lean.properties) == 44024
-    assert lean.count(lean.literals("~P2"), lean.properties) == 51526
+    assert lean.count(names=lean.properties) == 55216
+    assert lean.count(lean.literals("S2"), lean.properties) == 43688
+    assert lean.count(lean.literals("~P2"), lean.properties) == 51190
     assert lean.count(lean.literals("S2, C, V, T"), lean.properties) == 0
+    assert lean.close({"M": False})["LP"]
+    assert lean.close({"CL": True})["LC"]
+    assert lean.close({"M": False, "Hp": True})["E"]
     model10, = [m for name, m in lean.realised.items() if "exists_ctm_model10_splitting_power" in name]
     assert all(model10[p] for p in ("S2", "P2", "C", "Co", "K"))
     assert model10["T"] is False
     table = audit.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15135, "ordinary": 12, "checked": 1722, "paper": 198,
-        "excluded": 3627, "undetermined": 2706,
+        "lean": 15165, "ordinary": 12, "checked": 1722, "paper": 202,
+        "excluded": 3629, "undetermined": 2670,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 975
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 424
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 939
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 390
     by_pattern = {tool.show(t.pattern): t for t in table}
-    for pattern in ("J, V, ~F", "C, ~O, ~T"):
+    for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
+        assert by_pattern[pattern].count == 0
+        assert all(p.level == "lean" for p in by_pattern[pattern].pairs)
+    for premise in ("M", "Hu", "~D", "C"):
+        witness = by_pattern[f"{premise}, O, ~Hp"].witness
+        assert witness == ("witnessed", "paper", "tree-by-tree-sigma-centred-notree")
+    for pattern in ("J, V, ~F", "C, ~O, ~T", "O, V, ~Hp", "O, ~Hp, Tr"):
         assert by_pattern[pattern].witness.level == "lean"
     for pattern in ("~D, ~C, V", "~D, ~T, ~V", "C, V, ~Mp", "~T, ~V, ~Tr", "L, V, F"):
         assert by_pattern[pattern].witness.level == "paper"

@@ -48,9 +48,9 @@ rules, including rules with more than one premise. A tilde denotes negation.
 | Mp | Me |
 | Al | Hu, ~Mp |
 
-There are 81 exclusions of three signed properties for which no pair is already
-excluded. In 19 of these every pair is actually witnessed using Lean, rising to
-22 with drafts. Four exclusions concern only the fourteen further properties.
+There are 83 exclusions of three signed properties for which no pair is already
+excluded. In 21 of these every pair is actually witnessed using Lean, rising to
+24 with drafts. Four exclusions concern only the fourteen further properties.
 Two give $A ∧ J ⇒ B$ and $A ∧ F ⇒ B$. The second follows from the first.
 We cannot yet say that $J$ is necessary in the first, since $A ⇒ B$ is undecided.
 The other two give $T ∧ V ⇒ ¬Al$ and $T ∧ V ⇒ ¬Mp$.
@@ -69,20 +69,22 @@ the pairs need not give a model of the triple.
 | First evidence | Triples |
 |---|---:|
 | Excluded by a pair | 3,546 |
-| Excluded with every pair allowed | 81 |
-| Witnessed in Lean | 15,135 |
+| Excluded with every pair allowed | 83 |
+| Witnessed in Lean | 15,165 |
 | Ordinary model arguments | 12 |
 | Drafts checked by a second reader | 1,722 |
-| Drafts awaiting a second reading | 198 |
+| Drafts awaiting a second reading | 202 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
-| Unwitnessed, with every pair witnessed | 975 |
+| Unwitnessed, with every pair witnessed | 939 |
 
-The last line is where to look for questions specific to triples. In 424
-of these cases all three pairs have Lean witnesses. Restricting the 975
-to the fourteen further properties leaves 288. Before this pass the last
-line had 1,023 cases. Of the 48 now witnessed, three have Lean proofs and
-45 have draft arguments. Five other triples moved from reviewed drafts
-to Lean. The pair counts did not change.
+The last line is where to look for questions specific to triples. In 390
+of these cases all three pairs have Lean witnesses. Restricting the 939
+to the fourteen further properties leaves 282. The first pass went from
+1,023 cases to 975, adding three Lean witnesses and 45 draft arguments.
+The work on $Hp$ settled another 36 cases by two exclusions, 26 Lean
+witnesses, four witnesses using reviewed drafts and four from §1 of
+[the note on cones](universe-principles/clopen-cones.md). The pair counts
+did not change.
 
 **Two extensions with joint proofs in Lean.** In the
 [iterations making a $Q$-set](../../lean/TopologyByExample/Forcing/QSetColumns/Models.lean),
@@ -111,29 +113,38 @@ Using a coherent tree instead gives $L,V,F$ together. In the opposite
 direction a tree of sets built before the small iteration can witness
 $¬V$ even with $¬D,¬T$.
 
+## Hereditary paracompactness of completely normal Corson compacta
+
+**$Hp ∧ ¬M ⇒ E$, hence $Hp ∧ ¬M ⇒ J$.** The
+[simultaneous approximation argument](universe-principles/clopen-cones.md#2-simultaneous-approximation-gives-finite-selections)
+proves in Lean that a nonmeagre set of size $\aleph_1$ gives Lindelöf
+cones with finite selections. An uncountable $Q$-set would then refute $Hp$.
+The first exclusion removes 336 of the previous 55,552 assignments.
+The 192 removed by the second are among those 336. Thus **55,216 remain**.
+Both exclusions have Lean models of all three pairs.
+
+**The implications from $M ∧ O$, $Hu ∧ O$ and $¬D ∧ O$ to $Hp$ all
+have the same countermodel on paper.** The
+[iteration preserving a compact L-space](universe-principles/perfect-normality-16.md#4-the-first-model)
+gives $C,O$, hence also $M,Hu,¬D,¬E$. Its compact L-space is
+zero-dimensional. This is enough to supply Lindelöf cones, and $Hu$ gives
+finite selections. The [deduction](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/ClopenCones.lean)
+is in Lean. The [application to the forcing model](universe-principles/clopen-cones.md#1-the-three-counterexamples-together)
+awaits independent review. This refutes even $C ∧ O ⇒ Hp$ on paper.
+
 ## How much can a triple remove?
 
-The number of allowed assignments to all 27 properties is still **55,552**.
-A countermodel answers the triple question while leaving this count
+A countermodel answers the triple question while leaving the assignment count
 unchanged. Proving an exclusion removes exactly the number of assignments
 in its CSV entry. The counts overlap, sometimes heavily.
 
 | Candidate implication with all pairs witnessed | Assignments it would exclude |
 |---|---:|
-| $M ∧ O ⇒ Hp$ | 23,184 |
-| $Hu ∧ O ⇒ Hp$ | 19,600 |
-| $¬D ∧ O ⇒ Hp$ | 17,040 |
-| $¬C ∧ N ⇒ A$ | 16,024 |
+| $¬C ∧ N ⇒ A$ | 15,928 |
+| $O ∧ B ⇒ N$ | 14,344 |
 | $M ∧ ¬F ⇒ ¬Mp$ | 13,200 |
-
-The first three all have the same pair witnesses. Model 4 gives the
-first premise with $O$, Model 6b gives it with $¬Hp$, and the $Q$-set
-model with slaloms and no Souslin tree gives $O,¬Hp$. Since $Hu$ and
-$¬D$ each imply $M$, a proof of the first would settle the next two as
-well. I would first try to refute the second by keeping Lindelöf cones
-and a $Q$-set while forcing $Hu,O$. This would refute the first too.
-The obstacle is [preservation when specialising trees](universe-principles/normality-5.md#11-lc-is-a-property-of-the-clopen-algebra-and-of-its-new-subsets).
-The large counts alone give little reason to expect these implications.
+| $O ∧ I ⇒ F$ | 12,830 |
+| $¬A ∧ Tr ⇒ F$ | 12,484 |
 
 **Restrictions on any realisation.** Three more
 [Lean implications](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
@@ -148,10 +159,10 @@ for $\mathfrak c=\aleph_2$.
 
 | Assumption | Allowed assignments to the 27 properties |
 |---|---:|
-| $S2$ | 44,024 |
-| $¬P2$ | 51,526 |
-| $S2 ∧ ¬P2$ | 43,744 |
-| $C2$ | 27,704 |
+| $S2$ | 43,688 |
+| $¬P2$ | 51,190 |
+| $S2 ∧ ¬P2$ | 43,408 |
+| $C2$ | 27,452 |
 
 Thus 11,528 assignments require $\mathfrak s>\aleph_2$, and 4,026 require
 $P2$. Comparing the two sets of assignments gives 3,746 requiring both.
@@ -271,7 +282,8 @@ $$
 This strengthens the [earlier reduction in §10.1](universe-principles/joint-values-1.md).
 It rules out $Al$, which requires $\mathfrak s<\mathfrak b$, and $Mp$, which
 requires $\mathfrak b\le\mathfrak r<\mathfrak d$. These two exclusions remove
-2,760 and 3,040 assignments respectively, leaving 55,552 of the previous 61,352.
+2,760 and 3,040 assignments respectively, leaving 55,552 of the previous 61,352
+before the further reduction to 55,216 from $Hp ∧ ¬M ⇒ E$.
 The two sets removed are disjoint since $Al$ and $Mp$ are incompatible.
 Neither exclusion settles a pair. In particular $V$ and $Al$ could still hold
 together with $¬T$.
@@ -412,7 +424,7 @@ the first level of evidence available. The triple CSV gives the number of
 full assignments, the first witness and evidence for each pair. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 975 cases, keep the gap entries in which none of
+To reproduce the 939 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
