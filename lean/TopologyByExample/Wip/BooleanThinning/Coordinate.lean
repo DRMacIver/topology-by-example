@@ -75,7 +75,8 @@ private theorem left_cut (hcov : Covers (p.b i) (p.d i) Y B)
   obtain ⟨c, hY, hseed, hcl, hcov', hloc'', hesc, hnew⟩ :=
     cut_chain (p.b_regular i) (p.uncountable i) le_rfl (p.le i)
       ((p.le_c i).trans (h.above i).le) (h.lo_regular i) (h.lo_power i)
-      (h.hi_regular i) (h.lt i) he hcov hloc' hhi (hop.trans (h.above i).le)
+      (h.hi_regular i) (h.lt i) he hcov hloc' hhi
+      (fun j hj => Or.inr (h.lo_below i j hj)) (hop.trans (h.above i).le)
       hc hs hs' (boundEach B (R i)) fun _ _ hv ↦
         choose_bounds hcov (hloc i (Nat.lt_succ_self _)) (hv.trans_lt (h.lt i))
   exact ⟨_, hY, hseed, hcl, hesc, collect_bounds hcov (p.b_regular i) (p.le i) hY hnew,
@@ -96,11 +97,16 @@ theorem thin_coordinate (hcov : Covers (p.b i) (p.d i) Y B)
     rcases lt_or_eq_of_le (show j ≤ i from Nat.le_of_lt_succ hj) with hj | rfl
     · exact ((h.gap j i hj).trans (h.lt i)).le
     · exact le_rfl
+  have hpow (j : Fin n) (hj : j.val < i.val + 1) :
+      h.hi j = h.hi i ∨ h.hi i ^< h.hi j ≤ h.hi i := by
+    rcases lt_or_eq_of_le (show j ≤ i from Nat.le_of_lt_succ hj) with h' | rfl
+    · exact Or.inr (h.hi_below i j h')
+    · exact Or.inl rfl
   have hcδ := (h.above i).trans (h.lt i)
   obtain ⟨a, ha, ha', hkeep⟩ := he.retain le_rfl
   obtain ⟨c, hY, hseed, hcl, hcov', hloc', hesc, -⟩ :=
     cut_chain (p.d_regular i) hu (p.le i) le_rfl ((p.le_c i).trans hcδ.le)
-      (h.hi_regular i) (h.hi_power i) hθ hlt hlong hcov hloc hhi (hop.trans hcδ.le) hc
+      (h.hi_regular i) (h.hi_power i) hθ hlt hlong hcov hloc hhi hpow (hop.trans hcδ.le) hc
       (union_subset hs ha)
       (Size.union (h.hi_regular i).aleph0_le (hs'.trans (h.lt i).le) ha') (fun _ _ ↦ True)
       fun _ _ _ ↦ ⟨∅, empty_subset _, (mk_eq_zero (∅ : Set X)).le.trans zero_le, trivial⟩

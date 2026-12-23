@@ -85,10 +85,14 @@ structure Heights (p : Targets.{u} n) where
   hi_regular : ∀ i, (hi i).IsRegular
   /-- Regularity at the top. -/
   top_regular : top.IsRegular
-  /-- Closure under smaller powers at the smaller steps. -/
-  lo_power : ∀ i, lo i ^< lo i ≤ lo i
-  /-- Closure under smaller powers at the larger steps. -/
-  hi_power : ∀ i, hi i ^< hi i ≤ hi i
+  /-- Countable sequences fit in the smaller steps. -/
+  lo_power : ∀ i, lo i ^ ℵ₀ ≤ lo i
+  /-- Countable sequences fit in the larger steps. -/
+  hi_power : ∀ i, hi i ^ ℵ₀ ≤ hi i
+  /-- Subsets smaller than an earlier threshold fit in the smaller steps. -/
+  lo_below : ∀ i j, j < i → lo i ^< hi j ≤ lo i
+  /-- Subsets smaller than an earlier threshold fit in the larger steps. -/
+  hi_below : ∀ i j, j < i → hi i ^< hi j ≤ hi i
 
 variable {p : Targets.{u} n} {X : Type u}
 

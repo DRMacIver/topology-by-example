@@ -12,7 +12,7 @@ public import TopologyByExample.Wip.BooleanThinning.Patterns
 /-!
 # Cichoń’s maximum by restriction of one Boolean algebra
 
-Under GCH we choose a single ccc forcing for any upper bound on
+We choose a single ccc forcing for any upper bound on
 the desired continua. For every admissible tuple below that bound,
 and every prescribed family of at most continuum many names, there
 is a complete subalgebra containing those names that forces the tuple.
@@ -53,11 +53,12 @@ def Universal (B : Type u) [CompleteBooleanAlgebra B] (κ : Cardinal.{u}) : Prop
     ∃ A : CompleteSubalgebra B, s ⊆ Set.range (mapReal A.incl) ∧ Realization A p
 
 /-- The preparatory iterations can be used before deciding what to realize. -/
-theorem universal (gch : GCH.{u}) (κ : Cardinal.{u}) :
+theorem universal (κ : Cardinal.{u}) :
     ∃ (B : Type u) (_ : CompleteBooleanAlgebra B),
       Nontrivial B ∧ BooleanCCC B ∧ Universal B κ := by
-  let q := Pattern.targets (n := 4) (fun _ => false) gch
-  obtain ⟨h, -, hlo, ht⟩ := exists_heights_above q gch κ
+  let q : Targets.{u} 4 := Targets.constant (jump ℵ₀)
+    (jump_regular le_rfl) (jump_gt _) (jump_power le_rfl)
+  obtain ⟨h, hlo, ht⟩ := exists_heights_above q κ
   refine ⟨Construction.Algebra h, inferInstance, inferInstance, Construction.ccc h ⊤,
     fun p hp s hs => ?_⟩
   let h' : Heights p := { h with above := fun i => hp.trans_lt (hlo i) }
@@ -71,18 +72,18 @@ theorem universal (gch : GCH.{u}) (κ : Cardinal.{u}) :
   exact ⟨A, hmem, hA, hw, hv⟩
 
 /-- Simultaneous realization of the nine cardinal parameters by a ccc
-complete Boolean algebra under GCH. -/
-theorem maximum (gch : GCH.{u}) (p : Targets.{u} 4) :
+complete Boolean algebra. -/
+theorem maximum (p : Targets.{u} 4) :
     ∃ (B : Type u) (_ : CompleteBooleanAlgebra B),
       Nontrivial B ∧ BooleanCCC B ∧ Forces B p := by
-  obtain ⟨B, _, hB, hccc, hu⟩ := universal gch p.c
+  obtain ⟨B, _, hB, hccc, hu⟩ := universal p.c
   obtain ⟨A, -, hA⟩ := hu p le_rfl ∅ (by simp)
   exact ⟨A, inferInstance, inferInstance, A.ccc hccc, hA.values⟩
 
 /-- The same assertion for the completion of a ccc forcing poset. -/
-theorem forcing (gch : GCH.{u}) (p : Targets.{u} 4) :
+theorem forcing (p : Targets.{u} 4) :
     ∃ P : ForcingPoset (Set.univ : Set ZFSet.{u}), HasCCC Set.univ P ∧ Forces P.SmallValues p := by
-  obtain ⟨B, _, hB, hccc, hv⟩ := maximum gch p
+  obtain ⟨B, _, hB, hccc, hv⟩ := maximum p
   exact ⟨_, hv.poset hccc⟩
 
 end Cichon

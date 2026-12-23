@@ -114,7 +114,7 @@ theorem pattern_diagram (gch : GCH.{u}) :
         StrictMono F ∧ ∀ e, Realization (F e) (Pattern.targets e gch) := by
   let p (e : Pattern 4) := Pattern.targets e gch
   have hm : Monotone (fun e => (p e).c) := fun _ _ h => pattern_mono h _
-  obtain ⟨B, _, hB, hc, hu⟩ := universal gch (p ⊤).c
+  obtain ⟨B, _, hB, hc, hu⟩ := universal (p ⊤).c
   obtain ⟨F, hF, h⟩ := hu.diagram p (fun _ => hm le_top) hm
     (fun i => by
       rw [Cardinal.lift_uzero]

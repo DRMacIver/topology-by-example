@@ -37,10 +37,11 @@ at every step. The intersections of the old blocks with the stages cover
 all small sets in the union. -/
 theorem cut_chain (hκ : κ.IsRegular) (hω : ℵ₀ < κ)
     (hb : b ≤ κ) (hd : κ ≤ d) (hcap : d ≤ δ)
-    (hδ : δ.IsRegular) (hp : δ ^< δ ≤ δ)
+    (hδ : δ.IsRegular) (hp : δ ^ ℵ₀ ≤ δ)
     (hθ : θ.IsRegular) (hlt : δ < θ) (he : Escape E θ Y)
     (hcov : Covers b d Y B) (hloc : BlockBounds h R m B)
     (hhi : ∀ j, j.val < m → h.hi j ≤ δ)
+    (hpow : ∀ j, j.val < m → h.hi j = δ ∨ δ ^< h.hi j ≤ δ)
     (hop : #ops ≤ δ) (hc : ClosedUnder ops Y) (hs : s ⊆ Y) (hsize : #s ≤ δ)
     (extra : Set X → Set X → Prop)
     (hex : ∀ v ⊆ Y, #v ≤ δ → ∃ t ⊆ Y, #t ≤ d ∧ extra v t) :
@@ -63,7 +64,7 @@ theorem cut_chain (hκ : κ.IsRegular) (hω : ℵ₀ < κ)
     have htotal := Size.union hu.le
       (Size.union hu.le (Size.union hu.le hv' hsize) hx') (ht'.trans hcap)
     obtain ⟨w, hw, hw', hwc, hclosed, hblocks⟩ :=
-      close_stage hδ hu hp hsub htotal hop hc (hcov.size.trans hcap) hcov.sub hloc hhi
+      close_stage hδ hu hp hsub htotal hop hc (hcov.size.trans hcap) hcov.sub hloc hhi hpow
     refine ⟨w, hw, hw', fun _ h' ↦ hwc (.inl <| .inl <| .inl h'),
       fun _ h' ↦ hwc (.inl <| .inl <| .inr h'), hclosed, hblocks, ?_, ?_⟩
     · exact ⟨x, hwc (.inl <| .inr <| mem_singleton x), hE⟩

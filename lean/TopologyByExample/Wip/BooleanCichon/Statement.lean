@@ -79,12 +79,12 @@ theorem Forces.statement_eq_top (h : Forces B p) (hc : BooleanCCC B) : statement
   · exact inclusion_minimum hc (hd 0) h.cof_null
   · exact top_unique hcont
 
-/-- Theorem 3.1 in Boolean-valued semantics. Neither the preliminary
-forcing nor an existence hypothesis for the witnesses is an input. -/
-theorem maximum_poset (gch : GCH.{u}) (p : Targets.{u} 4) :
+/-- Theorem 3.1 in Boolean-valued semantics, using just the arithmetic
+of the targets. The auxiliary sizes are chosen as in Remark 3.5. -/
+theorem maximum_poset (p : Targets.{u} 4) :
     ∃ P : ForcingPoset (Set.univ : Set ZFSet.{u}), HasCCC Set.univ P ∧
       BooleanCCC P.SmallValues ∧ Nontrivial P.SmallValues ∧ statement P.SmallValues p = ⊤ := by
-  obtain ⟨B, _, hB, hc, h⟩ := maximum gch p
+  obtain ⟨B, _, hB, hc, h⟩ := maximum p
   obtain ⟨hp, hv⟩ := h.poset hc
   let e := BooleanForcing.smallIso B
   let f : CompleteLatticeHom (BooleanForcing.poset B).SmallValues B := e

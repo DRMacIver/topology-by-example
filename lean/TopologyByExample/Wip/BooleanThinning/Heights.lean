@@ -5,15 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BooleanThinning.Spec
+public import TopologyByExample.Wip.BooleanThinning.Jump
 
 /-!
 # Choosing the auxiliary cardinals
 
-An arbitrarily high finite string of successor cardinals supplies all the
-parameters needed by the thinning argument under GCH. The separation of
-`Heights` from its existence proof lets one choose the large construction
-after the heights have been fixed.
+The smaller the family of bounds that each stage needs to retain, the
+less arithmetic we need at the auxiliary cardinals. Here only powers
+up to the preceding threshold enter the construction.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -35,25 +34,36 @@ theorem GCH.succ_power (gch : GCH.{u}) {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
 
 private noncomputable def tower (κ : Cardinal.{u}) : ℕ → Cardinal.{u}
   | 0 => κ
-  | n + 1 => succ (tower κ n)
+  | n + 1 => jump (tower κ n)
 
 private theorem tower_strict (κ : Cardinal.{u}) : StrictMono (tower κ) := by
   apply strictMono_nat_of_lt_succ
   intro n
-  exact lt_succ (tower κ n)
+  exact jump_gt (tower κ n)
 
 variable {n : ℕ}
 
-/-- A regular predecessor for each cardinal at which a preparatory escape
-sequence is needed. This suffices for the successor hypotheses of Theorem 2.4
-of Goldstern, Kellner, Mejía and Shelah. -/
-def Successors {p : Targets.{u} n} (h : Heights p) : Prop :=
-  (∀ i, ∃ κ : Cardinal.{u}, κ.IsRegular ∧ h.hi i = succ κ) ∧
-    (∃ κ : Cardinal.{u}, κ.IsRegular ∧ h.top = succ κ)
+/-- All entries can take the same regular value closed under countable powers. -/
+def Targets.constant (κ : Cardinal.{u}) (hκ : κ.IsRegular) (hu : ℵ₀ < κ) (hp : κ ^ ℵ₀ ≤ κ) :
+    Targets.{u} n where
+  b _ := κ
+  d _ := κ
+  c := κ
+  uncountable _ := hu
+  le _ := le_rfl
+  le_c _ := le_rfl
+  b_mono _ _ _ := le_rfl
+  d_anti _ _ _ := le_rfl
+  b_regular _ := hκ
+  d_regular _ := hκ
+  c_power := hp.antisymm (self_le_power _ one_lt_aleph0.le)
+  c_uncountable := hu
 
-/-- The heights can be chosen above any specified cardinal. -/
-theorem exists_heights_above (p : Targets.{u} n) (gch : GCH.{u}) (κ : Cardinal.{u}) :
-    ∃ h : Heights p, Successors h ∧ (∀ i, κ < h.lo i) ∧ κ < h.top := by
+/-- Choose heights above an arbitrary bound. Only powers of the preceding
+cardinals have to fit, as in Remark 3.5 of Goldstern, Kellner, Mejía and
+Shelah. Taking large enough jumps achieves this without assuming GCH. -/
+theorem exists_heights_above (p : Targets.{u} n) (κ : Cardinal.{u}) :
+    ∃ h : Heights p, (∀ i, κ < h.lo i) ∧ κ < h.top := by
   let ρ := max p.c κ
   have hp : p.c ≤ ρ := le_max_left _ _
   have hκ : κ ≤ ρ := le_max_right _ _
@@ -69,20 +79,20 @@ theorem exists_heights_above (p : Targets.{u} n) (gch : GCH.{u}) (κ : Cardinal.
       lt := fun _ ↦ tower_strict ρ (Nat.lt_succ_self _)
       gap := fun i j hij ↦ tower_strict ρ (by omega)
       below := fun i ↦ tower_strict ρ (by omega)
-      lo_regular := fun i ↦ isRegular_succ (hω (2 * i.val))
-      hi_regular := fun i ↦ isRegular_succ (hω (2 * i.val + 1))
-      top_regular := isRegular_succ (hω (2 * n + 1))
-      lo_power := fun i ↦ gch.succ_power (hω (2 * i.val))
-      hi_power := fun i ↦ gch.succ_power (hω (2 * i.val + 1)) }
-  refine ⟨h, ⟨fun i ↦ ?_, ?_⟩, fun i ↦ hκ.trans_lt (hlt (2 * i.val)),
-    hκ.trans_lt (hlt (2 * n + 1))⟩
-  · exact ⟨_, h.lo_regular i, rfl⟩
-  · exact ⟨_, isRegular_succ (hω (2 * n)), rfl⟩
+      lo_regular := fun i ↦ jump_regular (hω (2 * i.val))
+      hi_regular := fun i ↦ jump_regular (hω (2 * i.val + 1))
+      top_regular := jump_regular (hω (2 * n + 1))
+      lo_power := fun i ↦ jump_power_le (hω (2 * i.val)) (hω _)
+      hi_power := fun i ↦ jump_power_le (hω (2 * i.val + 1)) (hω _)
+      lo_below := fun i j hj ↦ jump_powerlt (hω (2 * i.val))
+        ((tower_strict ρ).monotone (by omega))
+      hi_below := fun i j hj ↦ jump_powerlt (hω (2 * i.val + 1))
+        ((tower_strict ρ).monotone (by omega)) }
+  exact ⟨h, fun i ↦ hκ.trans_lt (hlt (2 * i.val)), hκ.trans_lt (hlt (2 * n + 1))⟩
 
-/-- GCH supplies the auxiliary heights before choosing any forcing or names. -/
-theorem exists_heights (p : Targets.{u} n) (gch : GCH.{u}) :
-    ∃ h : Heights p, Successors h := by
-  obtain ⟨h, hs, -⟩ := exists_heights_above p gch p.c
-  exact ⟨h, hs⟩
+/-- Every admissible tuple admits auxiliary heights. -/
+theorem exists_heights (p : Targets.{u} n) : Nonempty (Heights p) := by
+  obtain ⟨h, -⟩ := exists_heights_above p p.c
+  exact ⟨h⟩
 
 end TopologyByExample.Forcing.Thinning
