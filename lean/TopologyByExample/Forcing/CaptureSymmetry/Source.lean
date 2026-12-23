@@ -151,6 +151,9 @@ structure SourceData (hP : PowerBase M) where
   T_mem : T_name ∈ M.carrier
   /-- `T_name` is a name. -/
   T_isName : IsName (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem).P T_name
+  /-- `B_all` matches the generic union of first-factor conditions. -/
+  B_all_iff : ∀ {G} (_hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (s : ZFSet.{u}), s ∈ val G B_all ↔ ∃ a q, ZFSet.pair a q ∈ G ∧ s ∈ a
   /-- In every `symPrep` generic extension, there is a `ChainData` matching all names. -/
   chain : ∀ {G} (hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G),
     ∃ d : ChainData (M.extend _ hG),
@@ -237,7 +240,8 @@ theorem exists_sourceData (hP : PowerBase M) : Nonempty (SourceData hP) := by
     (fun G hG ↦ let ⟨d, hdκ, _, _, _, _, _, hdt, hdts, hdtb, _⟩ := hbuild G hG
       ⟨d, hdκ, hdt, hdts, hdtb⟩)
   refine ⟨⟨B_all, B_e, f_name, PI, LI, tok, tokSet, tokB, E_name, T_name,
-    hBam, hBan, hBem, hBen, hfm, hfn, hEm, hEn, hTm, hTn, fun {G} hG ↦ ?_⟩⟩
+    hBam, hBan, hBem, hBen, hfm, hfn, hEm, hEn, hTm, hTn, fun hG s ↦ hBa _ hG s,
+    fun {G} hG ↦ ?_⟩⟩
   obtain ⟨d, hdκ, hdB, hdCB, hdf, hdP, hdL, hdt, hdts, hdtb, hdt', hdts', htsub, hprof⟩ :=
     hbuild G hG
   exact ⟨d, hdκ, hdB, hdCB, hdf, hdt, hdts, hdtb, hdt', hdts', htsub,
