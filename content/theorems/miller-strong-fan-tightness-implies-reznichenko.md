@@ -29,7 +29,7 @@ then misses $[n,g(n)]$ for arbitrarily large $n$. Otherwise the
 blocks of values with successive index intervals $[n,\max\{n,g(n)\}]$,
 starting each just after the previous one, would work.
 
-**Cut points.** We adapt the [argument for groupable covers](miller-k-rothberger-implies-omega-choose-groupable.md).
+*Cut points.* We adapt the [argument for groupable covers](miller-k-rothberger-implies-omega-choose-groupable.md).
 Take a reaping family $\mathcal B$ of size at most $\aleph_1$.
 For $b\in\mathcal B$ put $t_b(j)=\min(b\setminus[0,j])$. Consider
 the family of sets
@@ -49,7 +49,7 @@ $$
 p(i)\in p[b]\qquad\text{for all sufficiently large }i\in S_{U_b}.
 $$
 
-**Sparse choices.** Each $p[b]$ is infinite since $p(i)$ tends to
+*Sparse choices.* Each $p[b]$ is infinite since $p(i)$ tends to
 infinity. Write $f_b$ for its increasing enumeration, indexed from $0$.
 Simultaneous approximation applied to the constant family
 $\{f_b:b\in\mathcal B\}$ gives $g$ such that for every $b$ some $n$

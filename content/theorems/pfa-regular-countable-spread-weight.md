@@ -35,7 +35,8 @@ contains $x_\alpha$ by freeness at $\alpha$ and $\alpha+1$.
 It contains no other term. Thus the terms are distinct and form
 an uncountable discrete subspace, contradicting countable spread.
 
-A regular T₀ space is Hausdorff. The Dow–Juhász bound for regular
-Hausdorff spaces with no uncountable free sequence now gives
+A regular T₀ space is Hausdorff. The
+[Dow–Juhász bound for regular Hausdorff spaces with no uncountable free sequence](pfa-compact-t2-countably-tight-weight-at-most-c-implies-card-at-most-c.md)
+now gives
 $|X|\leq\max\{\aleph_0,w(X)\}^{\aleph_0}
 \leq\mathfrak c^{\aleph_0}=\mathfrak c$. $\blacksquare$
