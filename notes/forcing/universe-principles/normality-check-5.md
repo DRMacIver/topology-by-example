@@ -3,6 +3,9 @@
 Labels as in the manuscript; N1 = `normality.md`. "Checked" means that I wrote out the proof myself. Nothing was built in Lean.
 All statements about the library come from reading the sources. I ran `tools/universe_rows.py` on the values files (section 6).
 
+> **Correction.** This report confirmed Theorems 5 and 5c of `normality-2.md`. Both are false as stated; the
+> reason is given at the head of that paper and in `normality-check-6.md`.
+
 ## 0. Errors and omissions, by importance
 
 1. **Corollary 6(b) and the log entry on it (Q1) are too weak.** The entry says that diamond at every stage cannot be had from the free
