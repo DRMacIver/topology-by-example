@@ -1,0 +1,11 @@
+problem_id: TBE-OP-1410
+resolution: disproved
+date: "2026-12-23"
+contributor: "Yoshito Ishiki"
+github: "yoshito-ishiki-math"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op1410"
+points: 60
+notes: >-
+  Specialize the proposed assertion to Baire space and apply the obstruction in TBE-OP-0618.
