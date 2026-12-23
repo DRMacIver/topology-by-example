@@ -1,6 +1,7 @@
 ---
 name: Adding the diamond ladder fan to a k-Menger space
 kind: general
+axioms: [diamond]
 concerns:
   properties: [k-menger]
   spaces: [ladder-fan]

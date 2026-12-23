@@ -1,6 +1,7 @@
 ---
 name: Adding the diamond ladder fan to a k-Lindelöf space
 kind: general
+axioms: [diamond]
 concerns:
   properties: [k-lindelof]
   spaces: [ladder-fan]
