@@ -168,4 +168,51 @@ I read `date` at 04:00:57, 04:01:15, 04:01:33, 04:02:18, 04:03:52, 04:04:55 and 
 - The question whether MR + MG + MB is consistent with non(M) > aleph1 is settled by the library: yes, in cell 4 without a Q-set (both values of Mp are seen there).
 - The 8 rows left are cell 4 with a Q-set (rows 1, 2) and cell 9 (rows 18-21, 46, 47). With c = aleph2, Mp needs u = aleph1 in all of them, so in cell 9 a model of u = s = aleph1 < non(M) = d = aleph2. The attempts are in menger-alpha-5.md, side (1), and menger-alpha-6.md. No new attempt was made this round.
 
+## 7. Group B again (round 12)
+
+add = add(Menger); W is an ultrafilter with a base of size u; "x <=_W f" means that x(n) <= f(n) for W-almost all n. Known results used: Mp gives u < d = add (4.1); d = b(W) when u < d (since d <= u b(W) and b(W) <= d). One reader for all proofs.
+
+### 7.1 Theorem A (PROVED HERE): the Menger sets when u < add
+
+*Let u < add. (1) Every Menger set Z inside omega^omega is <=_W-bounded. (2) A set X of reals is Menger iff for each G_delta set G containing X there are u compact sets inside G which cover X. (3) add = d = b(W); so d is regular.*
+
+*Proof.* (1) For B in the base let B^ be the compact set of all sets containing B. B^ x Z is Menger. So the union of the B^ x Z, which is W x Z, is Menger. Map (b, z) to the function n -> max{z(i) : i <= min(b minus n)}. This is continuous on W x Z, so some f, increasing, is not dominated by any value. If z is not <=_W f, let b = {n : z(n) > f(n)}, in W. Then the value at (b, z) is at n at least f(min(b minus n)) >= f(n). Contradiction. (Take f so that no value is >= f everywhere; finite changes make no difference.)
+(2) Let X be Menger. G is a closed set in some product K x omega^omega, K compact, up to homeomorphism; let Z be the image of X in omega^omega under x -> the running maxima of the second coordinate. By (1) Z <=_W f. For B in the base the increasing z with z <= f on B are bounded everywhere by f(min(B minus n)), so they lie in a compact set, and its preimage in G is compact.
+Conversely, let X be covered in this way for each G, and Phi : X -> omega^omega continuous. Phi extends to a G_delta set G. The image of the union of u compact subsets of G is bounded by u functions, so it is not dominating, as u < d.
+(3) Let X be a union of kappa < d Menger sets X_i, Phi as before. Phi[X_i] <=_W f_i by (1). As b(W) = d > kappa, some f bounds all f_i modulo W. So Phi[X] <=_W f, and f + 1 is not dominated by a member of Phi[X]. QED
+
+(2) is known under the stronger hypothesis u < g (arXiv 1303.3597, Theorem 4.4, read in an earlier round). I found no source with u < add; two searches (04:21).
+*Consequence.* Under Mp all Menger subsets of [omega]^omega lie in the sets V_f of 4.3 (W fixed), one for each f. So an ultrafilter lies in a Menger set of infinite sets iff it is nearly coherent to W. This closes the gap of Attempt 1 in 4.3 in the negative: **the set V sought there never exists under Mp.** So Lemma N can give no refutation.
+
+### 7.2 Theorem B (PROVED HERE): concentrated sets are productively Menger when u < add
+
+*Let u < add. Let X be d-concentrated on a countable subset Q, and Y Menger. Then X x Y is Menger.*
+
+*Proof.* Replacing X, Y (inside [0, 1], say) by their preimages under the binary expansion map 2^omega -> [0, 1], which is perfect with fibres of at most two points, let both be zero-dimensional; the preimage of X is again d-concentrated on a countable set, and that of Y is Menger. By Theorem A add = d, regular. Let Phi : X x Y -> omega^omega be continuous with increasing values; I show that Phi is not dominating. List Q as q_0, q_1, ..., each member infinitely often.
+(a) Phi(q_i, .)[Y] is Menger; by Theorem A (1) and countability there is f with {n : Phi(q_i, y)(n) <= f(n)} in W for all i, y.
+(b) Y is Lindelof and zero-dimensional, so there are continuous r_i : Y -> omega^omega with r_i(y) increasing and: if x in X has distance less than 1/r_i(y)(n) from q_i, then Phi(x, y) and Phi(q_i, y) agree up to n. Let rho_i be increasing with r_i(y) <=_W rho_i for all y.
+(c) Let t(y)(j) be the least n >= j such that for each i <= j some n_i in [j, n] satisfies Phi(q_i, y)(n_i) <= f(n_i) and r_i(y)(n_i) <= rho_i(n_i). It exists by (a), (b), and t is continuous. Let g be increasing with t(y) <=_W g for all y.
+(d) For B in the base let e_B(i) = min(B minus i), and let U(B, k) be the union over i >= k of the balls around q_i of radius 1/rho_i(g(e_B(i))). It is open and contains Q. So all points of X outside a set Z with fewer than d elements lie in all the sets U(B, k) (u < d, d regular).
+Let x be in X minus Z and y in Y. Choose B in the base inside {j : t(y)(j) <= g(j)}. For infinitely many i, x is in the i-th ball for B. Let j = e_B(i) >= i. There is n_i in [j, g(j)] as in (c), and r_i(y)(n_i) <= rho_i(n_i) <= rho_i(g(j)). So Phi(x, y)(n_i) = Phi(q_i, y)(n_i) <= f(n_i). As n_i >= i, this happens at infinitely many n. So f + 1 is dominated by no Phi(x, y) with x outside Z.
+Z x Y is a union of fewer than d = add Menger sets, so Phi[Z x Y] is not dominating. The union of two sets of increasing functions which are not dominating is not dominating. QED
+
+*Consequence.* **In every row, a refutation of Mp has only two forms: u >= add, or a pair of Menger sets neither of which is d-concentrated on a countable set.** The usual Menger sets which exist in ZFC are of the excluded kind. menger-alpha.md 3.8-3.9 had this under u < g only. In Theorem 10 of menger-alpha-3.md the sets are {a_alpha} with Fin, d-concentrated on Fin; so its two ultrafilters, both of cofinality d and not nearly coherent, do not exist when u < add.
+
+### 7.3 Attempts of this round
+
+* **Refuting 5: a Menger ultrafilter of cofinality < d.** Between 04:16:45 and 04:20:21. Two ultrafilters which are not nearly coherent have a non-Menger product: take sets a, b in them whose points are f-far apart; the function n -> max(min(a minus n), min(b minus n)) is then at least f. So under Mp all Menger ultrafilters are nearly coherent to W and have cofinality d. *Stops:* no such ultrafilter exists, by 7.1.
+* **Refuting 6: d-concentrated sets built from U and U', neither nearly coherent to W.** Same interval. One gets a_alpha in U and b_alpha in U', f_alpha-far, both escaping any fewer than d functions. *Stops:* the product with Fin; and in general by Theorem B.
+* **Refuting 7: add <= b^+.** 04:22:01-04:23:18, with the reading of Shelah's proof of g <= b^+ (arXiv math/0612353, read in full). If "u < add implies add <= b^+" holds, then Mp gives u = b and d = b^+, and **Mp fails in all 18 rows with cov(M) > aleph1 = b**, as u >= cov(M).
+  Shelah's proof takes b^+ groupwise dense families, each inside a family of sets sparse along a fixed base tree. For the Menger ideal one would need b^+ Menger sets with a union which is not Menger, or one Menger set which is not <=_W-bounded. By 7.1 the Menger subsets of [omega]^omega are the subsets of the V_f which have the covering property (2), and the V_f, f in a dominating family, form a chain modulo W of cofinality d. So no short covering can be found inside u < add; one must build in ZFC, from b^+ < d, a Menger set which is not <=_W-bounded.
+  *Stops:* I know no ZFC construction of a Menger set which is not concentrated in the sense of 7.2 or sigma-compact.
+* **Proving Mp from u < add** (it would make Mp equivalent to u < add). Same interval as Refuting 5. By 7.1 it is enough to cover X x Y by fewer than d compact rectangles inside a given G_delta set. For a fixed y there are u compact sets for X. *Stops:* the index in the base of W depends on the pair (point of X, y). For a countable Q one takes maxima over i <= j in step (c); for u many compact sets this has no counterpart. Under u < g this is Problem 4.3 of arXiv 1903.03170.
+* **Realising 5: iterations again, with 7.1 as the test.** Same interval as Refuting 7. A model needs an ultrafilter with a base of size u >= aleph2 and every Menger set <=_W-bounded. In iterations with finite supports W is built along a chain of length cofinal in u, and the ground model reals of each stage form a Menger set (menger-alpha-2.md, Lemma B); the union of these u sets is everything, so add <= u. With countable supports c <= aleph2.
+  *Stops:* as in 4.4; 7.1 gives a sharper test, but no new kind of iteration.
+
+Targets which would decide rows: (T1) u < add implies add <= b^+ (kills the 18 rows with R and not Hu). (T2) the same with "u < g" as conclusion; then only FD with c >= aleph3 remains.
+
+### 7.4 Time
+
+`date` was read at 04:16:45, 04:20:21, 04:21:36, 04:22:01, 04:22:04 and 04:23:18. Refuting side, reading and searches included: 04:16:45-04:23:18, about 6 minutes, in which the realising attempt is contained; I did not time it apart. With round 11 this is still **below 30 minutes for each side**, so nothing here is a candidate for the list of open problems. No second reader for 7.1 and 7.2.
+
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

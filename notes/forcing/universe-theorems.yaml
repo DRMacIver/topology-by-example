@@ -200,6 +200,9 @@ rules:
 - {rule: 'FG => ~A', theorem: TopologyByExample.UniverseRules.FG_imp_not_A}
 - {rule: 'FG => ~B', theorem: TopologyByExample.UniverseRules.FG_imp_not_B}
 - {rule: 'FG => ~R', theorem: TopologyByExample.UniverseRules.FG_imp_not_R}
+- {rule: 'FG => ~O', theorem: TopologyByExample.UniverseRules.FG_imp_not_O}
+- {rule: 'PW => ~O', theorem: TopologyByExample.SetTheory.ProperTreeAxiom.existsBinarySouslinTree}
+- {rule: 'PW => C', theorem: TopologyByExample.SetTheory.ProperTreeAxiom.aleph_one_lt_towerNumber}
 - {rule: 'FG => ~M', theorem: TopologyByExample.UniverseRules.FG_imp_not_M}
 - {rule: 'FG => D', theorem: TopologyByExample.UniverseRules.FG_imp_D}
 - {rule: 'X, ~O => ~N', theorem: TopologyByExample.UniverseRules.X_not_O_imp_not_N}
@@ -736,6 +739,10 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_laver_tree_compactDenseSystem, profile: realised_laver_power, also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem, profile: realised_laver_noTree, also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem, profile: realised_laver_noTree_power, also: 'C2, CD, BL'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_properTreeAxiom, profile: realised_largeTowerNumber_tree, also: 'C2, PW'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_largeTowerNumber_noTree_sigmaCentredNSVTower, profile: realised_largeTowerNumber_noTree, also: 'C2, NS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_tree_smallHitting, profile: realised_hechler_qset_tree, also: 'C2, SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_noTree_smallHitting, profile: realised_hechler_qset_noTree, also: 'C2, SH'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

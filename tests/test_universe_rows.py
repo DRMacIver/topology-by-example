@@ -101,7 +101,7 @@ def test_named_theorems_exist():
     names = {item["theorem"] for item in table["rules"] + table["joint"] + table["translations"]}
     source = "\n".join(
         path.read_text()
-        for folder in ("Theorems", "OpenProblems/Resolved", "Forcing")
+        for folder in ("Axioms", "Theorems", "OpenProblems/Resolved", "Forcing")
         for path in (ROOT / "lean/TopologyByExample" / folder).rglob("*.lean")
     )
     declared = set(re.findall(r"theorem (?:[\w.]+\.)?(\w+)", source))

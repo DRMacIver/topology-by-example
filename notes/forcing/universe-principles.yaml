@@ -34,6 +34,7 @@ principles:
 - {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondForStationarySystems, model: diamondStatSentence}
 - {code: TC, name: 't = c', lean: 'CardinalCharacteristics.towerNumber = continuum', model: towerNumberEqContinuumSentence, note: 'the same as MA(sigma-centred)'}
 - {code: C2, name: 'c = aleph_2', lean: 'continuum = aleph 2', model: continuumEqAleph2Sentence}
+- {code: PW, name: the proper forcing axiom keeping a Souslin tree, lean: SetTheory.ProperTreeAxiom, model: properTreeSentence}
 - {code: OC, name: Open Colouring Axiom, lean: SetTheory.OCA, model: ocaSentence}
 - {code: O1, name: Open Colouring Axiom for sets of size aleph_1, lean: SetTheory.OCAAleph1, model: ocaAleph1Sentence}
 - {code: PF, name: Proper Forcing Axiom, lean: SetTheory.PFA, model: pfaSentence}

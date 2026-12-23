@@ -24,10 +24,10 @@ More recent parts, read independently unless marked as a draft:
 
 - L, N, K: [Souslin trees and generic L-spaces](perfect-normality-16.md) ([report](perfect-normality-check-22.md), and [a reading](perfect-normality-check-23.md) of the rows with random reals), readings of the [three rows](perfect-normality-check-18.md) and of the [models without L](perfect-normality-check-21.md), [K with large covering](axioms-check-21.md).
 - L with a large power of aleph_1: [draft](perfect-normality-18.md).
-- A, B: [property A](property-A.md) (draft), [the isomorphism condition for far relations](far-relations-pic.md), [B fails in seven more rows](property-B-9.md) ([report](property-B-check-17.md)), readings of [the plain rows](property-B-check-15.md) and [the power rows](property-B-check-16.md).
-- I: [reading of its rows](property-I-check-7c.md).
+- A, B: [property A](property-A.md) ([report](property-A-check.md) on sections 1 to 6), [the isomorphism condition for far relations](far-relations-pic.md), [B fails in seven more rows](property-B-9.md) ([report](property-B-check-17.md)), [eight more](property-B-10.md) (draft), readings of [the plain rows](property-B-check-15.md) and [the power rows](property-B-check-16.md).
+- I: readings of its rows, [first](property-I-check-7c.md) and [second](property-I-check-7d.md) part, [a model without large cardinals](property-I-8.md) (draft).
 - Mp, Al: [seventh part](menger-alpha-7.md), [eighth part](menger-alpha-8.md).
-- Tr: [eleventh paper](axioms-11.md) (draft), [random reals over iterations](axioms-12.md) ([report](axioms-check-23.md)).
+- Tr: [eleventh paper](axioms-11.md) ([report](axioms-check-22.md)), [random reals over iterations](axioms-12.md) ([report](axioms-check-23.md)).
 
 The constructions for the eight rows left open by the Lean models are those of [the notes on eight models](https://github.com/DRMacIver/topology-by-example/pull/1717); our readings of them: [the core](eight-check-1.md), [Q-sets and one random real](eight-check-2.md), [the mixed iteration](eight-check-3.md), and why [a simpler iteration fails](eight-short.md).
 

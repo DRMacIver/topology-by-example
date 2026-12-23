@@ -70,5 +70,11 @@ variants:
 - id: sealed-cohen-qset
   values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, C2, ~I'
   kind: paper
-  checked: false
+  checked: true
   source: 'INACCESSIBLE CARDINAL: property-I-7c.md Theorem 29 (cell 1, uncountable Q-set, t = aleph_1, no Souslin tree)'
+# Finite supports over L, no large cardinal (property-I-8.md, section 1). One reader only.
+- id: finite-set-goodness-qset-tree
+  values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, C2, ~I'
+  kind: paper
+  checked: false
+  source: property-I-8.md Theorem 34 (cell 3, uncountable Q-set, with a Souslin tree)
