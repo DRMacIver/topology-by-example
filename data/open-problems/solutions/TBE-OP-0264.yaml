@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0264
+resolution: disproved
+date: "2026-12-23"
+contributor: "Yoshito Ishiki"
+github: "yoshito-ishiki-math"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op0264"
+points: 180
+notes: >-
+  The real compact-open function space on Baire space is M₁. A perfect map onto it from an M₀ space would contradict the obstruction for stratifiable sources with a clopen base.

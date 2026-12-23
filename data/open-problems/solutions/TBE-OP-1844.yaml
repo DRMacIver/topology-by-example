@@ -1,0 +1,11 @@
+problem_id: TBE-OP-1844
+resolution: proved
+date: "2026-12-23"
+contributor: "Yoshito Ishiki"
+github: "yoshito-ishiki-math"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op1844"
+points: 60
+notes: >-
+  Restrict the stratification and countable network to each subspace and apply the closure-preserving base construction using hereditary weak approximation. The proof allows any separable metric range. That a stratifiable space with weak approximation by points is M1 is due to Mizokami, Shimane and Kitamura (JP J. Geom. Topol. 1 (2001), 37-51); the case with a countable network is proved here.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0151
+resolution: disproved
+date: "2026-12-23"
+contributor: "Yoshito Ishiki"
+github: "yoshito-ishiki-math"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op0151"
+points: 180
+notes: >-
+  The compact-open space of real functions on Baire space is stratifiable but fails the Nagami product condition of TBE-OP-0618.
