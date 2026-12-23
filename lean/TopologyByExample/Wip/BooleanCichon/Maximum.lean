@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Wip.BooleanCichon.NewReal
 public import TopologyByExample.Wip.BooleanCichon.Poset
 public import TopologyByExample.Wip.BooleanPreparation.Prepared
 public import TopologyByExample.Wip.BooleanThinning.Patterns
@@ -44,6 +45,8 @@ structure Realization (A : CompleteSubalgebra B) (p : Targets.{u} 4) : Prop wher
   witnesses : Realises p bound escape (Set.range (mapReal A.incl))
   /-- Exact truth values computed in the smaller algebra. -/
   values : Forces A p
+  /-- The restriction still adds a real, even if all the cardinal values stay fixed. -/
+  adds : ∃ x : RealName A, NewReal x
 
 /-- Restricting one forcing suffices for every admissible tuple up to `κ`.
 The prescribed names are kept as names, without any requirement on their
@@ -67,9 +70,14 @@ theorem universal (κ : Cardinal.{u}) :
       Prepared h' (@bound (Construction.Algebra h) _) (@escape (Construction.Algebra h) _) :=
     ⟨(Construction.prepared h).bounds, (Construction.prepared h).self,
       (Construction.prepared h).longer, (Construction.prepared h).top⟩
-  obtain ⟨A, hA, hmem, -, hw, hv⟩ :=
+  obtain ⟨A, hA, hmem, he, hw, hv⟩ :=
     subalgebra_including h' (Construction.ccc h ⊤) prep a.reals a.distinct s hs
-  exact ⟨A, hmem, hA, hw, hv⟩
+  obtain ⟨i⟩ : Nonempty p.c.ord.ToType :=
+    mk_ne_zero_iff.mp (by rw [mk_ord_toType]; exact (aleph0_pos.trans p.c_uncountable).ne')
+  obtain ⟨x, hx⟩ := he (Set.mem_range_self i)
+  refine ⟨A, hmem, hA, hw, hv, x, NewReal.pull A.incl_injective ?_⟩
+  rw [hx]
+  exact new_of_root a i
 
 /-- Simultaneous realization of the nine cardinal parameters by a ccc
 complete Boolean algebra. -/
