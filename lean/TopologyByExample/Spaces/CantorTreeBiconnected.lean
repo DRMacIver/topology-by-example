@@ -28,8 +28,9 @@ the direction of David R. MacIver.
 namespace TopologyByExample.MetricZFC
 open TopologicalSpace Conj5Carrier
 
-/-- The two colouring requirements are realised on one transversal in the plane. -/
-theorem exists_plan : ∃ p : Plan, ComposantIndependent p.points := by
+/-- The two colouring requirements and all Baire requirements are realised on one transversal
+in the plane. -/
+theorem exists_plan : ∃ p : Plan, ComposantIndependent p.points ∧ BaireSpace p.points := by
   obtain ⟨D, ⟨T⟩⟩ := exists_tree
   obtain ⟨S⟩ := scheme_of_branches T T.hasBranches
   exact S.exists_plan
@@ -44,15 +45,17 @@ instance : Nontrivial Planar := plan.nontrivial
 
 instance : BiconnectedSpace Planar := plan.biconnectedSpace
 
-instance : WidelyConnectedSpace Planar := plan.widelyConnectedSpace exists_plan.choose_spec
+instance : WidelyConnectedSpace Planar := plan.widelyConnectedSpace exists_plan.choose_spec.1
+
+instance : BaireSpace Planar := exists_plan.choose_spec.2
 
 /-- The planar space has no dispersion point. -/
 theorem planar_no_dispersion : ¬HasDispersionPoint Planar :=
-  plan.not_hasDispersionPoint exists_plan.choose_spec
+  plan.not_hasDispersionPoint exists_plan.choose_spec.1
 
 /-- There is no compatible complete metric on the planar space. -/
 theorem planar_not_complete : ¬IsCompletelyMetrizableSpace Planar :=
-  plan.not_isCompletelyMetrizableSpace exists_plan.choose_spec
+  plan.not_isCompletelyMetrizableSpace exists_plan.choose_spec.1
 
 /-- The complete metric amalgam of the thin pieces parametrised over the carrier. -/
 abbrev Amalgam := Complete.Space plan

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0618
+resolution: disproved
+date: "2026-12-23"
+contributor: "Yoshito Ishiki"
+github: "yoshito-ishiki-math"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op0618"
+points: 180
+notes: >-
+  An embedding in the indicated countable product of spaces with closed metrizable layers would make Baire space sigma-compact.

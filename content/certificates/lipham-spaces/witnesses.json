@@ -316,6 +316,82 @@
     {
       "pattern": "1111100000110100001",
       "recipe": "thin-rim-product-peng-wu"
+    },
+    {
+      "pattern": "0000011100111100000",
+      "recipe": "doubled-cantor-tree-biconnected-set"
+    },
+    {
+      "pattern": "0000011100101100000",
+      "recipe": "multiplied-cantor-tree-biconnected-set"
+    },
+    {
+      "pattern": "0000011000111100000",
+      "recipe": "cantor-tree-biconnected-set-double-arrow-blowup"
+    },
+    {
+      "pattern": "1000011100101100000",
+      "recipe": "cantor-tree-biconnected-set-sequential-refinement"
+    },
+    {
+      "pattern": "0000011000101100000",
+      "recipe": "cantor-tree-biconnected-set-sorgenfrey-line-blowup"
+    },
+    {
+      "pattern": "1000001000101100000",
+      "recipe": "cantor-tree-biconnected-set-ultrafilter-refinement"
+    },
+    {
+      "pattern": "0000011000001100000",
+      "recipe": "uncountably-multiplied-cantor-tree-biconnected-set"
+    },
+    {
+      "pattern": "1111111000111100000",
+      "recipe": "cantor-tree-biconnected-set-sorgenfrey-line-cone-blowup"
+    },
+    {
+      "pattern": "0000001000111100000",
+      "recipe": "cantor-tree-biconnected-set-cantor-cube-omega-one-blowup"
+    },
+    {
+      "pattern": "1110011000001100000",
+      "recipe": "cantor-tree-biconnected-set-sorgenfrey-plane-cone-blowup"
+    },
+    {
+      "pattern": "1111011000111100000",
+      "recipe": "cantor-tree-biconnected-set-double-arrow-square-cone-blowup"
+    },
+    {
+      "pattern": "1110001000001100000",
+      "recipe": "cantor-tree-biconnected-set-naturals-continuum-power-cone-blowup"
+    },
+    {
+      "pattern": "1000011000101100000",
+      "recipe": "cantor-tree-biconnected-set-arens-square-plus-sorgenfrey-line-cone-blowup"
+    },
+    {
+      "pattern": "1000011000001100000",
+      "recipe": "cantor-tree-biconnected-set-arens-square-plus-sorgenfrey-plane-cone-blowup"
+    },
+    {
+      "pattern": "1000001000001100000",
+      "recipe": "cantor-tree-biconnected-set-arens-square-plus-naturals-continuum-power-cone-blowup"
+    },
+    {
+      "pattern": "1111001000001100000",
+      "recipe": "cantor-tree-biconnected-set-franklin-rajagopalan-plus-compactification-cone-blowup"
+    },
+    {
+      "pattern": "1100011000001100000",
+      "recipe": "cantor-tree-biconnected-set-deleted-rational-bernstein-niemytzki-corkscrew-cone-blowup"
+    },
+    {
+      "pattern": "1111011000001100000",
+      "recipe": "cantor-tree-biconnected-set-franklin-rajagopalan-initial-plus-sorgenfrey-line-cone-blowup"
+    },
+    {
+      "pattern": "1100001000001100000",
+      "recipe": "cantor-tree-biconnected-set-deleted-rational-bernstein-niemytzki-corkscrew-plus-naturals-continuum-power-cone-blowup"
     }
   ]
 }
