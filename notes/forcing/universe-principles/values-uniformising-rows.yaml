@@ -1,0 +1,5 @@
+# Lean results of lean/TopologyByExample/Wip/UniformisingRows. (Rows 11, 11P, 12, 12P: registered with the two-parameter theorems of TightnessModels.)
+# ~J and NM follow from NS, C and ~X by the Lean rules (NS_and_TC_and_not_ch_imp_not_J). The Lean statement replaces the paper row nsv-sigma-centred-noSouslin of values-JT.yaml.
+recorded: []
+variants:
+- {id: nsv-sigma-centred-noSouslin-lean, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, C2, NS, NM, ~J', kind: lean, source: 'realised_largeTowerNumber_noTree_sigmaCentredNSVTower (Wip/UniformisingRows/LargeTower.lean)'}

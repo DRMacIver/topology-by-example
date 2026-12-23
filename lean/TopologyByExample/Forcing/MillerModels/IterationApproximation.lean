@@ -130,6 +130,12 @@ model satisfies `b n < d n` and `x ∩ b n = a n ∩ b n` for some `n`. -/
           ∀ b ∈ omegaFunsIn N.carrier, ∃ n ∈ ZFSet.omega, apply b n ∈ apply d n ∧
             ∀ j ∈ apply b n, (j ∈ x ↔ j ∈ apply a n)
 
+/-- The successor function is represented in every model. -/
+theorem exists_width_succ (V : Set ZFSet.{u}) [TransitiveModel V] :
+    ∃ γ, Width V (fun n ↦ n + 1) γ :=
+  exists_width (R := fun x y ↦ y = insert x x) (by zfdef) fun n m ↦
+    ⟨fun h ↦ zfNat_injective (a₁ := m) (a₂ := n + 1) h, fun h ↦ h ▸ rfl⟩
+
 /-- Under the Laver property the restrictions of a set of naturals to the values of a function
 are captured by a slalom whose `n`-th value has at most `n + 1` members. -/
 theorem exists_slim_restrictions {L V W : CTM.{u}} (hLV : L.carrier ⊆ V.carrier)
@@ -144,9 +150,7 @@ theorem exists_slim_restrictions {L V W : CTM.{u}} (hLV : L.carrier ⊆ V.carrie
   have hX : X ∈ L.carrier := powersetIn_mem omega_mem
   have hXV := hLV hX
   have hXW := hVW hXV
-  obtain ⟨γ, hγ⟩ : ∃ γ, Width L.carrier (fun n ↦ n + 1) γ :=
-    exists_width (R := fun x y ↦ y = insert x x) (by zfdef) fun n m ↦
-      ⟨fun h ↦ zfNat_injective (a₁ := m) (a₂ := n + 1) h, fun h ↦ h ▸ rfl⟩
+  obtain ⟨γ, hγ⟩ := exists_width_succ L.carrier
   let F := ZFSet.pairSep (fun n w ↦ ∃ i ∈ ZFSet.omega, ZFSet.pair n i ∈ g ∧ w ⊆ i) ZFSet.omega X
   have hF : F ∈ V.carrier := by
     have hd : Definable2 V.carrier fun n w ↦
@@ -214,7 +218,8 @@ theorem addsPredictor_miller (N : CTM.{u}) : AddsPredictor N (millerPoset N.carr
   refine ⟨d, hd, fun L W hLN hNW hloc x hx ↦ ?_⟩
   obtain ⟨S, hS, hSx⟩ := exists_slim_restrictions
     (hLN.trans (subset_genericExtension _ hH.one_mem)) hNW hloc (millerReal_mem_omegaFunsIn N hH) hx
-  refine h x S ⟨hS.mem, fun z hz ↦ ?_, hS.bound⟩ hSx
+  obtain ⟨γ, hγ⟩ := exists_width_succ N.carrier
+  refine h x _ γ S hγ ⟨hS.mem, fun z hz ↦ ?_, hS.bound⟩ hSx
   obtain ⟨n, hn, w, hw, rfl⟩ := ZFSet.mem_prod.mp (hS.sub hz)
   obtain ⟨hw, hwω⟩ := (mem_powersetIn omega_mem).mp hw
   exact ZFSet.pair_mem_prod.mpr ⟨hn, (mem_powersetIn omega_mem).mpr ⟨hLN hw, hwω⟩⟩

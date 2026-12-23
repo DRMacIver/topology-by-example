@@ -199,6 +199,8 @@ rules:
 - {rule: 'FG => DP', theorem: TopologyByExample.UniverseRules.FG_imp_DP}
 - {rule: 'FG => ~A', theorem: TopologyByExample.UniverseRules.FG_imp_not_A}
 - {rule: 'FG => ~B', theorem: TopologyByExample.UniverseRules.FG_imp_not_B}
+- {rule: 'FG => ~R', theorem: TopologyByExample.UniverseRules.FG_imp_not_R}
+- {rule: 'FG => ~M', theorem: TopologyByExample.UniverseRules.FG_imp_not_M}
 - {rule: 'FG => D', theorem: TopologyByExample.UniverseRules.FG_imp_D}
 - {rule: 'X, ~O => ~N', theorem: TopologyByExample.UniverseRules.X_not_O_imp_not_N}
 - {rule: 'PT => ~Tr', theorem: TopologyByExample.SetTheory.UltrafilterTower.not_tr}
@@ -213,7 +215,7 @@ rules:
 - {rule: 'RR, C2, ~X => V', theorem: TopologyByExample.Forcing.RandomReadingsIn.separableSeqCompactCardinality}
 - {rule: 'CR => V', theorem: TopologyByExample.Forcing.ContinuumReadingsIn.separableSeqCompactCardinality}
 - {rule: 'RR, C2, ~X => CR', theorem: TopologyByExample.Forcing.RandomReadingsIn.continuumReadingsIn}
-- {rule: 'PF => N', theorem: TopologyByExample.UniverseProperty.N_of_pointFamiliesFree}
+- {rule: 'FQ => N', theorem: TopologyByExample.UniverseProperty.N_of_pointFamiliesFree}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -720,6 +722,20 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_readings, profile: realised_random_bounding, also: '~C2, NE, ~NU, CR'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_readings, profile: realised_random_martin, also: '~C2, NE, ~NU, CR'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_readings, profile: realised_random_keeping, also: '~C2, NE, ~NU, CR'}
+- {theorem: TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing, profile: realised_miller, also: 'C2, BL, MR, MG, MB, SE, ~UC, SC, DP, FG'}
+- {theorem: TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing, profile: realised_miller_power, also: 'C2, BL, MR, MG, MB, SE, ~UC, ~SC, DP, FG'}
+- {theorem: TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing, profile: realised_sacks, also: 'C2, SP, BL, SE, ~UC, SC, DP, FG'}
+- {theorem: TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing, profile: realised_sacks_power, also: 'C2, SP, BL, SE, ~UC, ~SC, DP, FG'}
+- {theorem: TopologyByExample.Forcing.TraceIteration.realised_noPartition_splittingDiamond, profile: realised_noPartition, also: 'C2, SP, BL, SC, DP'}
+- {theorem: TopologyByExample.Forcing.TraceIteration.realised_noPartition_largePower_splittingDiamond, profile: realised_noPartition_power, also: 'C2, SP, BL, ~SC, DP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_mathias_uniformisingTower, profile: realised_qSet_borel, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_mathias_uniformisingTower, profile: realised_qSet_borel_noSouslin, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.LevelCoding.UniverseProfile.exists_qSet_measured_uniformisingTower, profile: realised_qSet_measured, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.LevelCoding.UniverseProfile.exists_qSet_measured_uniformisingTower, profile: realised_qSet_measured_noSouslin, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.realised_laver_tree_compactDenseSystem, profile: realised_laver, also: 'C2, CD, BL'}
+- {theorem: TopologyByExample.Forcing.realised_laver_tree_compactDenseSystem, profile: realised_laver_power, also: 'C2, CD, BL'}
+- {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem, profile: realised_laver_noTree, also: 'C2, CD, BL'}
+- {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem, profile: realised_laver_noTree_power, also: 'C2, CD, BL'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

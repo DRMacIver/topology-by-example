@@ -15,9 +15,9 @@ import TopologyByExample.Forcing.Miller.HitsGenericActive
 # Guessing sets of naturals which are captured by a slalom along the Miller real
 
 Let `g` be a Miller real over a model `V`. There is a function `d` in `V[g]` with the following
-property. Let `x` be a set of naturals, possibly outside `V[g]`, such that some slalom of `V[g]`
-whose `n`-th value has at most `n + 1` members captures the restrictions of `x` to `g n`. Then
-there is a sequence `a` of sets of naturals in `V` such that every function `b` of `V` satisfies
+property. Let `x` be a set of naturals, possibly outside `V[g]`, such that some slalom of `V[g]`,
+whose width is a function of `V`, captures the restrictions of `x` to `g n`. Then there is a
+sequence `a` of sets of naturals in `V` such that every function `b` of `V` satisfies
 `b n < d n` and `x ∩ b n = a n ∩ b n` for some `n`.
 
 The function `d` is that of `MillerPredict.exists_predictor`, due to Codex (OpenAI's AI model),
@@ -35,7 +35,8 @@ namespace TopologyByExample.Forcing.MillerSlalom
 
 open TransitiveModel MillerReflect PartitionForcing
 
-variable {N : Set ZFSet.{u}} [TransitiveModel N] {H : Set ZFSet.{u}} {T v : ZFSet.{u}}
+variable {N : Set ZFSet.{u}} [TransitiveModel N] {H : Set ZFSet.{u}} {T v γ : ZFSet.{u}}
+  {c : ℕ → ℕ}
 
 /-- A generic condition can be restricted to the nodes compatible with an initial segment of the
 Miller real. -/
@@ -60,38 +61,40 @@ theorem subtree_mem (hH : IsGeneric (millerPoset N) H) (hT : T ∈ H)
   exact hH.upward hS (mem_millerP.mpr hsT) (millerPoset_le_iff.mpr
     ⟨mem_millerP.mp (hH.subset hS), hsT, hS'.resolve_left (not_not_intro hvS)⟩)
 
-/-- The pairs `(n, A)` where `A` is a finite set of sets of naturals with at most `n + 1`
-members. -/
-def bounded (N : Set ZFSet.{u}) [TransitiveModel N] : ZFSet.{u} :=
-  ZFSet.pairSep (fun n A ↦ HasInjectionIn N A (insert n n)) ZFSet.omega
+/-- The pairs `(n, A)` where `A` is a finite set of sets of naturals with at most as many members
+as the value at `n` of the function `γ`. -/
+def boundedBy (N : Set ZFSet.{u}) [TransitiveModel N] (γ : ZFSet.{u}) : ZFSet.{u} :=
+  ZFSet.pairSep (fun n A ↦ ∃ m ∈ ZFSet.omega, ZFSet.pair n m ∈ γ ∧ HasInjectionIn N A m) ZFSet.omega
     (powersetIn N (powersetIn N ZFSet.omega))
 
-theorem bounded_mem : bounded N ∈ N := by
-  have hd : Definable2 N fun n A ↦ HasInjectionIn N A (insert n n) := by
+theorem boundedBy_mem (hγ : γ ∈ N) : boundedBy N γ ∈ N := by
+  have hd : Definable2 N fun n A ↦
+      ∃ m ∈ ZFSet.omega, ZFSet.pair n m ∈ γ ∧ HasInjectionIn N A m := by
     zfdef [definable_hasInjectionIn (V := N)]
   exact pairSep_mem hd omega_mem (powersetIn_mem (powersetIn_mem omega_mem))
 
 /-- The table of the values decided by a name for a set of pairs `(n, A)`. -/
-def table (N : Set ZFSet.{u}) [TransitiveModel N] (σ : ZFSet.{u}) : ZFSet.{u} :=
+def tableBy (N : Set ZFSet.{u}) [TransitiveModel N] (γ σ : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep (fun q r ↦ ∃ p ∈ millerP N, (millerPoset N).Le q p ∧
-    ZFSet.pair (check (millerPoset N).one r) p ∈ σ) (millerP N) (bounded N)
+    ZFSet.pair (check (millerPoset N).one r) p ∈ σ) (millerP N) (boundedBy N γ)
 
-theorem pair_mem_table {σ q r : ZFSet.{u}} : ZFSet.pair q r ∈ table N σ ↔
-    q ∈ millerP N ∧ r ∈ bounded N ∧ ∃ p ∈ millerP N, (millerPoset N).Le q p ∧
+theorem pair_mem_tableBy {σ q r : ZFSet.{u}} : ZFSet.pair q r ∈ tableBy N γ σ ↔
+    q ∈ millerP N ∧ r ∈ boundedBy N γ ∧ ∃ p ∈ millerP N, (millerPoset N).Le q p ∧
       ZFSet.pair (check (millerPoset N).one r) p ∈ σ := by
-  rw [table, ZFSet.mem_pairSep]
+  rw [tableBy, ZFSet.mem_pairSep]
   constructor
   · rintro ⟨a, ha, b, hb, he, h⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨ha, hb, h⟩
   · exact fun ⟨h, h', h''⟩ ↦ ⟨_, h, _, h', rfl, h''⟩
 
-theorem isTable_table {σ : ZFSet.{u}} (hσ : σ ∈ N) :
-    Table N (fun n ↦ n + 1) (powersetIn N (powersetIn N ZFSet.omega)) (table N σ) := by
+theorem isTable_tableBy {σ : ZFSet.{u}} (hγ : Width N c γ) (hσ : σ ∈ N) :
+    Table N c (powersetIn N (powersetIn N ZFSet.omega)) (tableBy N γ σ) := by
   have hZ : powersetIn N ZFSet.omega ∈ N := powersetIn_mem omega_mem
   have hP : millerP N ∈ N := millerP_mem
-  have hbd {n A : ZFSet.{u}} (h : ZFSet.pair n A ∈ bounded N) :
-      A ∈ powersetIn N (powersetIn N ZFSet.omega) ∧ HasInjectionIn N A (insert n n) := by
+  have hbd {n A : ZFSet.{u}} (h : ZFSet.pair n A ∈ boundedBy N γ) :
+      A ∈ powersetIn N (powersetIn N ZFSet.omega) ∧
+        ∃ m ∈ ZFSet.omega, ZFSet.pair n m ∈ γ ∧ HasInjectionIn N A m := by
     obtain ⟨a, -, b, hb, he, h⟩ := ZFSet.mem_pairSep.mp h
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨hb, h⟩
@@ -103,29 +106,31 @@ theorem isTable_table {σ : ZFSet.{u}} (hσ : σ ∈ N) :
       zfdef [definable_le (millerPoset N)]
       exact .app1 ((definable2_check ho).reindex (fun | 0 => 1 | _ => 0))
         (fun x hx ↦ check_mem ho hx) (.var _)
-    exact pairSep_mem hd hP bounded_mem
-  · obtain ⟨hp, hr, -⟩ := pair_mem_table.mp h
+    exact pairSep_mem hd hP (boundedBy_mem hγ.mem)
+  · obtain ⟨hp, hr, -⟩ := pair_mem_tableBy.mp h
     exact ⟨hp, (hbd hr).1⟩
-  · obtain ⟨-, hr, s, hs, hps, h⟩ := pair_mem_table.mp h
-    exact pair_mem_table.mpr ⟨hqp.mem_left, hr, s, hs, hqp.trans hps, h⟩
-  · obtain ⟨-, hr, -⟩ := pair_mem_table.mp h
-    obtain ⟨hA, hi⟩ := hbd hr
+  · obtain ⟨-, hr, s, hs, hps, h⟩ := pair_mem_tableBy.mp h
+    exact pair_mem_tableBy.mpr ⟨hqp.mem_left, hr, s, hs, hqp.trans hps, h⟩
+  · obtain ⟨-, hr, -⟩ := pair_mem_tableBy.mp h
+    obtain ⟨hA, m, -, hm, hi⟩ := hbd hr
     have := size_le_of_injection hi
-    rwa [show insert (zfNat.{u} n) (zfNat n) = zfNat (n + 1) from rfl, size_zfNat] at this
+    rwa [hγ.eq hm, size_zfNat] at this
 
 /-- **Guessing along a Miller real.** Sets of naturals whose restrictions to the values of the
-Miller real are captured by a slim slalom are guessed by sequences of the ground model. -/
+Miller real are captured by a slalom, whose width is a function of the ground model, are guessed by
+sequences of the ground model. The guessing function does not depend on the width. -/
 theorem exists_predictor (V : CTM.{u}) {H : Set ZFSet.{u}}
     (hH : IsGeneric (millerPoset V.carrier) H) :
-    ∃ d ∈ omegaFunsIn (V.extend _ hH).carrier, ∀ x : ZFSet.{u}, ∀ S,
-      Slim (V.extend _ hH).carrier (powersetIn V.carrier ZFSet.omega) (fun n ↦ n + 1) S →
+    ∃ d ∈ omegaFunsIn (V.extend _ hH).carrier, ∀ (x : ZFSet.{u}) (c : ℕ → ℕ) (γ S : ZFSet.{u}),
+      Width V.carrier c γ →
+      Slim (V.extend _ hH).carrier (powersetIn V.carrier ZFSet.omega) c S →
       (∀ n ∈ ZFSet.omega, ∃ w, ZFSet.pair n w ∈ S ∧
         ∀ j ∈ apply (val H (millerRealName V.carrier)) n, (j ∈ x ↔ j ∈ w)) →
       ∃ a ∈ funsIn V.carrier ZFSet.omega (powersetIn V.carrier ZFSet.omega),
         ∀ b ∈ omegaFunsIn V.carrier, ∃ n ∈ ZFSet.omega, apply b n ∈ apply d n ∧
           ∀ j ∈ apply b n, (j ∈ x ↔ j ∈ apply a n) := by
   obtain ⟨d, hd, hpred⟩ := MillerPredict.exists_predictor V hH
-  refine ⟨d, hd, fun x S hS hx ↦ ?_⟩
+  refine ⟨d, hd, fun x cw γ S hγ hS hx ↦ ?_⟩
   let N := V.carrier
   let K := (V.extend _ hH).carrier
   have : TransitiveModel K := (V.extend _ hH).model
@@ -139,10 +144,10 @@ theorem exists_predictor (V : CTM.{u}) {H : Set ZFSet.{u}}
     ⟨fun h ↦ (ZFSet.mem_sep.mp h).2, fun h ↦
       ZFSet.mem_sep.mpr ⟨(ZFSet.pair_mem_prod.mp (hS.sub h)).2, h⟩⟩
   -- the rows of the slalom belong to the ground model
-  have hbd (n : ZFSet.{u}) (hn : n ∈ ZFSet.omega) : ZFSet.pair n (row n) ∈ bounded N := by
+  have hbd (n : ZFSet.{u}) (hn : n ∈ ZFSet.omega) : ZFSet.pair n (row n) ∈ boundedBy N γ := by
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
     have he : (row (zfNat n) : Set ZFSet.{u}) = slice S n := Set.ext fun _ ↦ hrow
-    have hc : size (row (zfNat n)) ≤ (n + 1 : ℕ) := by
+    have hc : size (row (zfNat n)) ≤ cw n := by
       change (row (zfNat n) : Set ZFSet.{u}).encard ≤ _
       exact he ▸ hS.bound n
     have hf : (row (zfNat n) : Set ZFSet.{u}).Finite := Set.finite_of_encard_le_coe hc
@@ -151,16 +156,17 @@ theorem exists_predictor (V : CTM.{u}) {H : Set ZFSet.{u}}
     have hAr : A = row (zfNat n) := ZFSet.ext h
     subst hAr
     have hs := omega_mem (M := N)
-    refine ZFSet.mem_pairSep.mpr ⟨_, hn, _, (mem_powersetIn hZ).mpr ⟨hA, ZFSet.sep_subset⟩, rfl, ?_⟩
-    have hn' : zfNat.{u} (n + 1) ∈ N := trans hs (zfNat_mem_omega _)
+    refine ZFSet.mem_pairSep.mpr ⟨_, hn, _, (mem_powersetIn hZ).mpr ⟨hA, ZFSet.sep_subset⟩, rfl,
+      _, zfNat_mem_omega (cw n), hγ.val n, ?_⟩
+    have hn' : zfNat.{u} (cw n) ∈ N := trans hs (zfNat_mem_omega _)
     exact (hasInjectionIn_iff_size hA hn' (size_zfNat _ ▸ ENat.natCast_ne_top _)).mpr
-      (size_zfNat (n + 1) ▸ hc)
+      (size_zfNat (cw n) ▸ hc)
   let Y := powersetIn N Z
   have hY : Y ∈ N := powersetIn_mem hZ
   have hYK := hNK hY
-  have hbK := hNK (bounded_mem (N := N))
+  have hbK := hNK (boundedBy_mem hγ.mem)
   let U := ZFSet.sep (fun r ↦ ∃ n ∈ ZFSet.omega, ∃ A ∈ Y, r = ZFSet.pair n A ∧
-    ∀ w ∈ Z, (w ∈ A ↔ ZFSet.pair n w ∈ S)) (bounded N)
+    ∀ w ∈ Z, (w ∈ A ↔ ZFSet.pair n w ∈ S)) (boundedBy N γ)
   have hU : U ∈ K := by
     have hd : Definable1 K fun r ↦ ∃ n ∈ ZFSet.omega, ∃ A ∈ Y, r = ZFSet.pair n A ∧
       ∀ w ∈ Z, (w ∈ A ↔ ZFSet.pair n w ∈ S) := by zfdef
@@ -175,17 +181,17 @@ theorem exists_predictor (V : CTM.{u}) {H : Set ZFSet.{u}}
     obtain ⟨-, n', -, A', -, he, h⟩ := ZFSet.mem_sep.mp h
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact (h w (ZFSet.pair_mem_prod.mp (hS.sub hw)).2).mpr hw
-  obtain ⟨σ, hσ, hσU⟩ := exists_code _ hH bounded_mem hU ZFSet.sep_subset
-  have hσN : σ ∈ N := ((mem_codes _ bounded_mem).mp hσ).1
-  let Δ := table N σ
-  have hΔ : Table N (fun n ↦ n + 1) Y Δ := isTable_table hσN
+  obtain ⟨σ, hσ, hσU⟩ := exists_code _ hH (boundedBy_mem hγ.mem) hU ZFSet.sep_subset
+  have hσN : σ ∈ N := ((mem_codes _ (boundedBy_mem hγ.mem)).mp hσ).1
+  let Δ := tableBy N γ σ
+  have hΔ : Table N cw Y Δ := isTable_tableBy hγ hσN
   have hΔN := hΔ.mem
   have hdec {q r : ZFSet.{u}} (hq : q ∈ H) (h : ZFSet.pair q r ∈ Δ) : r ∈ U := by
-    obtain ⟨-, -, p, hp, hqp, h⟩ := pair_mem_table.mp h
-    exact hσU ▸ (bit _ hH.one_mem bounded_mem hσ).mpr ⟨p, hH.upward hq hp hqp, h⟩
+    obtain ⟨-, -, p, hp, hqp, h⟩ := pair_mem_tableBy.mp h
+    exact hσU ▸ (bit _ hH.one_mem (boundedBy_mem hγ.mem) hσ).mpr ⟨p, hH.upward hq hp hqp, h⟩
   have hdec' {r : ZFSet.{u}} (hr : r ∈ U) : ∃ q ∈ H, ZFSet.pair q r ∈ Δ := by
-    obtain ⟨p, hp, h⟩ := (bit _ hH.one_mem bounded_mem hσ).mp (hσU ▸ hr)
-    exact ⟨p, hp, pair_mem_table.mpr ⟨hH.subset hp, (ZFSet.mem_sep.mp hr).1, p, hH.subset hp,
+    obtain ⟨p, hp, h⟩ := (bit _ hH.one_mem (boundedBy_mem hγ.mem) hσ).mp (hσU ▸ hr)
+    exact ⟨p, hp, pair_mem_tableBy.mpr ⟨hH.subset hp, (ZFSet.mem_sep.mp hr).1, p, hH.subset hp,
       .refl (hH.subset hp), h⟩⟩
   -- some condition in the filter forces all rows to be decided
   have hmP : millerP N ∈ N := millerP_mem

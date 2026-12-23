@@ -59,5 +59,16 @@ variants:
 - id: sealed-laver-property-borel
   values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, Z, O, C2, ~I'
   kind: paper
+  checked: true
+  source: 'INACCESSIBLE CARDINAL: the same model; Z and O by property-I-7c.md Propositions 24 and 25, confirmed in property-I-check-7c.md'
+# Written after the two entries above: E there by property-I-7c.md section 9 (Proposition 27). One reader only, so checked: false.
+- id: sealed-laver-property-plain
+  values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~Co, O, ~Pa, C2, ~I'
+  kind: paper
   checked: false
-  source: 'INACCESSIBLE CARDINAL: the same model; Z and O by property-I-7c.md Propositions 24 and 25 (one reader)'
+  source: 'INACCESSIBLE CARDINAL: the same model; E by property-I-7c.md Proposition 27 (cell 2B, plain, no Souslin tree)'
+- id: sealed-cohen-qset
+  values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, C2, ~I'
+  kind: paper
+  checked: false
+  source: 'INACCESSIBLE CARDINAL: property-I-7c.md Theorem 29 (cell 1, uncountable Q-set, t = aleph_1, no Souslin tree)'

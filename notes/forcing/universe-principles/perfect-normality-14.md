@@ -21,7 +21,7 @@ Codes: X: 2^{aleph1}>c; ~E: a Q-set; D: s=aleph1; Hu: b>aleph1; Me: d>aleph1; R:
 Results which are proved: 1.1-1.5 (what preserves compact HL spaces), 2.1, 3.1 (a ccc poset for L), 3.2, 3.3 (a measured poset for L which keeps the old reals non-null).
 
 **Second round: section 7** (MA for posets keeping K; rigid trees). It settles no row either, but isolates the one missing statement, (NR).
-**Third round: section 8.** For a redesigned space (NR) holds after Cohen and random reals, and **L is false with SH in cell 7, plain**. The tables below are those of the first round; for cell 7 see 8.5-8.6.
+**Third round: section 8.** For a redesigned space (NR) holds after Cohen and random reals, and **L is false with SH in cell 7, plain**. **Fourth round: section 9**: the same in cell 7, Q; table in 9.8. **Fifth round: section 11**: the same in cell 9, plain and power. The tables below are those of the first round; for cell 7 see 8.5-8.6.
 
 ## 1. Posets which keep every compact L-space
 For K⊆2^{w1} compact, coded by its projections, K is also the space with this code in an extension. Boxes [σ]⊆K, σ finite. K is not HL iff there are σ_ξ, ξ<w1, with [σ_ξ]⊄∪_{η<ξ}[σ_η]; by compactness: iff [σ_ξ] is in no finite union of earlier ones. **This is a property of finite subfamilies, and absolute for each of them.**
@@ -175,7 +175,93 @@ Note that 𝕊 does not have countable traces, so 8.3 does not refute the attemp
 3. *Cell 7, Q S:* a coding poset for one set X which preserves (Ψ); expected by compactness, not proved. *Cell 7, power S:* aleph3 trees.
 4. *Cells 4, 9:* cov(M)=aleph1 excludes finite supports of this length.
 
-## 9. Times
+## 9. Fourth round: the other rows with SH
+**Result.** PROVED HERE (no second reader): **L is false in cell 7, Q S** (9.2). Cells 8, 10, 12, 12P need nothing. NOT settled: cell 7 power, cells 3, 4, 9, and 1, 5; for each the missing statement is named.
+
+**9.1 Cells 8, 10, 12, 12P (all rows).** Here non(M)=aleph1, and L implies non(M)>aleph1 (known, section 0). So L is false in every universe of these cells, and they are not on the list. (Ψ) is not needed.
+
+**9.2 Theorem: cell 7, Q S (PROVED HERE).** *There is a universe with SH, an uncountable Q-set, s=b=aleph1, d=cov(M)=non(M)=c=2^{aleph1}=aleph2, in which L is false.*
+*The space.* Let V0=L, X the set of its reals. Add K by a finite-support iteration of length w1: N_e is generic for the finite approximations of 8.1 over V0[N_{e'} : e'<e]. The guesses for the T_d are names in V0 given by diamond. So each N_e is generic over a model which contains *all* of X. (O^<w), (T5), (T7) as before.
+*The invariant.* An open system O (for l,δ) gives for z∈Z_δ and v<w open sets O_{z,v}⊆(2^w)^l, increasing in v. Put y_O(x⃗)(z)=the least v with x⃗∈O_{z,v} (0 if there is none); by the enumeration of δ this is a function as in 8.2.
+**(Ψ_X)** *For every open system O, all but countably many e escape y_O(x⃗) for all x⃗∈X^l at the same time.* (l=0 is (Ψ).) It holds at the start: O is in the model over which N_e is generic, for large e, and X too.
+*Preservation.* Let Ȯ be a name in N, and p⊩"e does not escape y_Ȯ(x⃗)".
+(a) Countable traces: for a trace t let O^t_{z,v} be the union of the basic W such that some r∈t forces W⊆Ȯ_{z,v}. This is an open system in the ground model. If some p'<=p forces x⃗∈W⊆Ȯ_{z,v}, some r∈N compatible with p' forces W⊆Ȯ_{z,v}. So y_{O^t}(x⃗)(z) is defined, and as in 8.4 e does not escape y_{O^t}(x⃗) for one of countably many t.
+(b) Measure algebras: O'_{z,v}={x⃗ : μ(x⃗∈Ȯ_{z,v})>1-2^{-#z}} is open, and y_Ȯ(x⃗)<=y_{O'}(x⃗) at almost all z (Borel-Cantelli).
+(c) *Coding posets:* for Y⊆X let Q_Y consist of finite sets of requirements [s]⊆U_n and x∉U_n (x∈Y), as in the notes; they make X\Y a relative G_δ. A condition is a finite part from N together with finitely many (n_i,x_i), x⃗_0∈X^j. For a fixed finite part and n⃗ let O''_{z,v} be the set of (x⃗_0,x⃗) such that some r∈N, compatible with this condition, forces some W∋x⃗ into Ȯ_{z,v}. Compatibility with r is open in x⃗_0. So O'' is an open system for l+j, and y_{O''}(x⃗_0,x⃗) is not escaped.
+(d) Finite supports: as 8.4(c), with W⊆Ȯ_{z,v} forced by members of P/G_n. QED
+Q_Y is σ-centred, so it keeps (O^<w).
+*The iteration* has length w2 and uses random forcing, Cohen reals, Sp(S) for all Aronszajn trees S, and Q_Y for all Y⊆X. By 8.3 K is HL at all stages; the rest is 8.5. b=aleph1: the same argument for aleph1 Cohen reals added over V0. s=aleph1: take a_ξ Cohen over V0[a_η:η<ξ], and in 8.5 replace sequences of blocks by families of open sets O_F⊆(2^w)^l ("F contains a block"); (a)-(d) are the same. QED
+The point: the points x used by coding conditions are in the model over which N_e is generic, so uncountably many traces do no harm.
+
+**9.3 Cell 7, power S.** MISSING. (i) *All trees at once:* the finite-support product of Sp(S) over *all* Aronszajn trees S of a stage is ccc (finite sums of such trees are such trees) and preserves (Ψ), (O^<w). But it adds 2^{aleph1} reals, so c=2^{aleph1}. With length w2 the final c has cofinality w2 or 2^{aleph1}=c for another reason; for c of cofinality w1 the trees do not appear at stages. (ii) *Countable supports with R* destroy K (part 8, 3.3). (iii) *Countable supports with a universal tree (12, section 2):* one needs (Ψ) at the limit for *all* e>=δ with one generic condition; the usual limit theorems treat one e. (iv) Adding many subsets of w1 to the ground model leaves a Souslin tree (`power-transfer.md`, P6). *Missing statement:* a ccc poset of size <=c which specialises all 2^{aleph1} trees, or (iii).
+
+**9.4 Cell 9 (plain, power).** Way: a model of MA for ccc posets which preserve (Ψ) and (O^<w), then aleph2 random reals (power: λ of cofinality w1, as in the notes). Then s=b=cov(M)=aleph1, d, non(M) large; 8.3 and 8.4(b) keep K HL for measure algebras of any size, so **L is false there**. Open is SH. By Laver's method it is enough that the following ccc poset preserves (Ψ) and (O^<w): Θ = finite F⊂w1 with μ(some b∈F∩a is below a in Ṡ)<1/2 for a∈F, Ṡ a measure algebra name of a Souslin tree.
+- *(Ψ):* follows from the lemma in the notes: any aleph1 conditions p_e have extensions q_e, for uncountably many e, such that a member of a given countable set compatible with one q_e is compatible with all p_{e'}. (Read off values below one q_e; the resulting function is not escaped by any of these e'.) I rely on the notes for the lemma.
+- *(O^m):* PROVED HERE up to one statement. If H is a set of k indices with o_β→o_α for β∈H and pairwise μ(F_β, F_β' not free)<=ε', then some β∈H has μ(F_β,F_α not free)<=n²(k^{-1/2}+ε'^{1/2}) (second moment of the number of nodes of ∪F_β below a node of F_α; two of them are comparable). To find H one goes, as in 9, 4.3, to the extension by B(v⃗).
+ *Missing statement:* **after forcing with B(v⃗) and then with the measure algebra of *that* extension, Ṡ has no uncountable branch.** (9, 4.1 gives this only for the measure algebra of the first model. The difference is real, as B(v⃗) adds Cohen reals.) Given it, weak limits along a uniform ultrafilter show that no uncountable set has all pairs not free with probability >=ε', and w1→(w1,k) gives H.
+*Row Q:* moreover a Q-set must survive the random reals. Not attempted.
+
+**9.5 Cell 3 (s>aleph1=b).** Finite supports as in 9.2, plus stages which add a real not split by the earlier ones, over aleph1 Cohen reals.
+*Attempt:* U=∪F_ζ, the F_ζ countably generated, each new set A_ζ generic over the previous stage, then the Mathias-Prikry poset of U. For a name ẋ and stem s let 𝒵_e be the set of finite w which allow a value ẋ(z_k)<=η_e(z_k), for some k beyond a given one. By (Ψ) each member of F_ζ contains a member of 𝒵_e, for all large e. A generic A_ζ keeps this *for all e at once*, and limits are trivial. So the poset preserves (Ψ), and it is σ-centred.
+*Failure:* U must decide every old set Y. One 𝒵_e may be lost inside Y and another outside Y. *Remedy, SKETCH:* use the posets of Fischer and Steprāns (finite sets with logarithmic measures), where one of the two halves keeps a large norm. *Missing statement:* a generic sequence of measures below a countably generated family has, for every e, infinitely many members all of whose large subsets contain some w∈𝒵_e.
+*If it holds:* L false with SH in cell 3, Q S (with 9.2(c)), and for 2^{aleph1}=c without the coding posets; for "plain" also 8.6(A) must be preserved by these posets. Power: as 9.3.
+
+**9.6 Cell 4 (s>aleph1, b=cov(M)=aleph1).** Finite supports make cov(M) large, and random reals after a model with s>aleph1 make s=aleph1. So countable supports are needed: *missing* is the limit statement of 9.3(iii).
+
+**9.7 Cells 1, 5: Hechler forcing by rank.** For finite Φ⊂T let A_Φ be the set of stems t such that some (t,g) forces m free picks containing Φ, and rk_Φ(s) the rank of s with respect to A_Φ (0 on A_Φ; <=a if there are extensions of one length, with values tending to infinity, of rank <a). For E in N and Φ positive all ranks are countable. A set D of picks for a whole N_e is met by all (s,f) if the tree of chosen stems is well-founded. This would follow from
+(R): *for t from a finite set and q_s∈Φ there are q arbitrarily near q_s with rk_{Φ∪{q}}(t)<=rk_Φ(t).*
+*(R) is not a consequence of positivity alone:* if a pick containing q and q_s must have an index above d(Δ(q,q_s)), d the Hechler real, then the rank at the stem t of the pair is about Δ(q,q_s)-|t|, which tends to infinity as q→q_s. (An example of a pattern of ranks; I did not realise it by a family of boxes and a tree.) For such a pattern no single pick contains N_e, as d dominates the growth of N_e.
+So after a dominating real one must again use covers with a number of boxes which is not fixed, and the descending choice of 7.9, 2 has no bound. *Missing statement:* (NR) in V[d], d one Hechler real. I know no way to prove it and no rigid tree there.
+
+**9.8 Table (L false with SH).**
+| cell | plain S | Q S | power S |
+|---|---|---|---|
+| 8, 10, 12, 12P | always (non(M)=aleph1) | always | always |
+| 7 | realised, 8.5-8.6 | realised, 9.2 | missing: 9.3 |
+| 9 | missing: 9.4 | missing: 9.4 and a Q-set | missing: 9.4 |
+| 3 | missing: 9.5 | missing: 9.5 | missing: 9.5, 9.3 |
+| 4 | missing: 9.6 | missing: 9.6 | missing: 9.6 |
+| 1, 5, t>aleph1 | missing: 9.7 (cell 1 also a tower) | the same | the same, and 9.3 |
+
+## 11. Fifth round: cell 9 (two rows), cell 3, power
+**Result.** PROVED HERE (no second reader): the statement missing in 9.4 is true (11.1), and **L is false with SH in cell 9, plain and power** (11.4); the script has "true" in both, so L takes both values there. Cell 3: the difficulty of 9.5 is solved (11.5), the whole proof is a SKETCH (11.6). Cell 7 power: not settled (11.7).
+
+**11.1 Lemma (PROVED HERE).** *Let V' satisfy (O^<w), (T5), (T7), let 𝓑 be the measure algebra of 2^{w1} in V' and Ṡ a 𝓑-name of a tree on w1 (countable levels) without uncountable branch. Let w be generic for B(v⃗) over V', and r random over V'[w]. Then Ṡ[r] has no uncountable branch in V'[w][r].*
+(r is random over V', so Ṡ[r] is defined and has no such branch in V'[r]. But w is not generic for B(v⃗) over V'[r] in the product sense, so 9, 4.1 does not apply.)
+Proof. Let ḃ name such a branch, with probability ε_0>0 (decided by a box up to a small error). Where there is none put ḃ(c)=∞. For a level c let E_{c,n} be the event "ḃ passes the n-th node of level c", an element of the measure algebra of V'[w]. Clopen sets of V' are dense there, so for η>0 every box can be shrunk to decide clopen C_n with Σ_nμ(E_{c,n}ΔC_n)<η. For boxes V¹,V² deciding (C¹_n),(C²_n) call Σμ(C¹_nΔC²_n) their discrepancy at c. Let ρ(V) be the supremum over all c and V¹,V²⊆V, with η→0. It decreases with V.
+*Case 1: for each ρ>0 the boxes with ρ(V)<ρ are dense.* Take one with ρ much smaller than ε_0. For each c fix a partition (F_{c,n})_n∈V' decided by some box inside V; so V forces ΣμE_{c,n}ΔF_{c,n}<=2ρ. The sequence can be chosen in V'. Let y_c be the 𝓑-name of the node given by F_c. In V'[w][r], P(y_c≠ḃ(c))<=2ρ. So for c<c' the event "y_c, y_{c'} are not both ∞ or comparable" has measure <=4ρ; this event is in V'. In V' take a uniform ultrafilter 𝓤 on w1 and the weak limits h_c=lim_{c'→𝓤}1[y_c<y_{c'}]. For all c, ∫h_c>=ε_0-O(ρ), so {h_c>1/2} has measure bounded below; by ccc some condition of 𝓑 forces h_c(r)>1/2 for uncountably many c. If y_c, y_{c''} were incomparable on a set of positive measure, h_c+h_{c''}<=1 there. So these y_c form an uncountable chain in V'[r]. Contradiction.
+*Case 2: some V_0 and ρ_0>0 have ρ(V)>=2ρ_0 for all V⊆V_0.* Let η=ρ_0/100. For each c let V_c⊆V_0 decide level c up to η. As in 9, 4.1, V_c has disjoint subboxes separated in every coordinate below e+w (T5). Inside the first there are two boxes with discrepancy >=ρ_0 at some level ĉ. Shrink the second to decide level ĉ; one of the two has discrepancy >=ρ_0/3 with it. So we have V¹_c, V²_c⊆V_c, with discrepancy >=ρ_0/3 at ĉ(c), separated below e+w. Choose tuples of T in them, uncountably many c with the same restrictions to e+w, and ĉ(c)<c' for c<c'. By (O^{2m}) there are c<c' with V^i_c∩V^i_{c'}≠∅ for i=1,2. Both parts lie in V_{c'}, so both decide ḃ(c') up to η in the *same* way. The node of level ĉ below a node of level c' is a function of r in V'. So both decide ḃ(ĉ) up to 2η in the same way, against the discrepancy ρ_0/3. QED
+
+**11.2 The poset Θ keeps (O^<w).** Θ=Θ_Ṡ: finite sets of points a<w1 with rational thresholds t_a>=1/2, such that with probability >t_a no other point of the set is below a in Ṡ. Ṡ is a 𝓑-name of a Souslin tree. Two sets are "free" if no cross pair is comparable.
+Let (o_ξ,F_ξ), ξ<w1, be given; thin so that the F_ξ have a root, disjoint rests of size n, the same thresholds, and slack >ε.
+*(a)* Let D be uncountable in V'[w], all pairs from D non-free with probability >=ε'. Then with weak limits as in 11.1 (there in V'[w], with its own measure algebra) some i,j have, with positive probability, uncountably many β∈D with h_β>=ε'/(2n²), h_β the limit of 1[a_i^β<a_j^α], α→𝓤. Among them no 2n²/ε'+1 have pairwise incomparable a_i^β. By 9, 4.2 there is an uncountable branch, against 11.1. So by w1→(w1,k)², D has a k-set with all pairs free up to ε'.
+*(b)* As in 9, 4.3: for r⃗ call "there is a k-set H with o_β→r⃗ (β∈H), pairwise free up to ε'" good; by 2.2 there it depends on r⃗|c only, for a c∈N, and with w∈∩V_β, (a) shows that the good r⃗ are dense. So for α beyond N there is such an H⊂N for o_α. Second moments (9.4) give β∈H with μ(F_β,F_α not free)<ε, if k is large and ε' small. So o_β→o_α and F_β∪F_α∈Θ. QED
+**11.3 Θ keeps (Ψ) and (Ψ_X).** The library proves (`Bounding/Uniform.lean`, `thresholdPoset_hasUniformFamilies`; statement read): *every uncountable family of conditions of Θ has an uncountable subfamily and a condition q such that the members of a given countable set compatible with q are compatible with all members of the subfamily.* Let p_e force "e does not escape ẋ from step k on", for uncountably many e. Take q for these and N, and y(z)=the least value of ẋ(z) forced by some member of N compatible with q. That member is compatible with each p_e of the subfamily. So no such e escapes y, against (Ψ). (With an open system instead of ẋ, and x⃗ depending on e, the same.) QED
+
+**11.4 Theorem (cell 9, plain S and power S).** Let V be as in 8.1. Iterate with finite supports, length w2: Cohen forcing and Θ_Ṡ for all 𝓑-names Ṡ of Souslin trees (and below each condition), 2^{aleph1}=aleph2, bookkeeping. Call the result M. (Ψ), (O^<w) hold in M. Then add λ random reals, λ=aleph2, or λ=aleph_{w1}.
+- *L is false:* measure algebras of any size keep (O^<w) (property K) and (Ψ) (8.4(b)). So K is HL by 8.3, and not separable.
+- *SH:* a Souslin tree of M[random] has a name using aleph1 coordinates, so we may take a 𝓑-name; it is in an intermediate model V_γ, and names a Souslin tree there (an uncountable branch or antichain would remain). Θ_Ṡ was used later. An uncountable part of its generic set A (Θ is ccc) has: each a∈A is, with probability >=1/2, above no other member of A. So with positive probability uncountably many a are such; they are an antichain. Contradiction.
+- *Cardinals* (as in the notes, "Adding many random reals"): b=aleph1<d=aleph2 in M, by (Ψ)-type preservation for aleph1 Cohen reals of V, and by the Cohen stages. So in the end s=b=cov(M)=aleph1, d and non(M) are >aleph1. λ=aleph2: c=2^{aleph1}=aleph2, no uncountable Q-set (first method of the notes). λ=aleph_{w1}: c=λ<2^{aleph1}. QED
+*Not covered:* cell 9, Q.
+
+**11.5 Cell 3: the side lemma (PROVED HERE).** In 9.5 one had to decide an old set Y without losing any e. Work with blocks: finite sets t with a logarithmic measure h (if t'=A∪B then h(A) or h(B) is >=h(t')-1). For a finite set F of pairs (name ẋ, e) call t *F-good* if for each stem v below t every positive s⊆t contains w such that v∪w forces, for each pair of F, ẋ(z_k)<=η_e(z_k) for some k beyond min t. *Suppose T is a sequence of blocks such that for each finite F and n there are infinitely many F-good t in T with h(t)>=n. Then for each Y one of Y, w\Y works for all F at once: for each F, n there are infinitely many F-good t in T for which that side of t has measure >=n.* Proof. If Y fails for (F_1,n_1) and w\Y for (F_2,n_2), consider (F_1∪F_2)-good t of measure >max(n_1,n_2)+1. One side of t has measure >=max(n_1,n_2). Contradiction. QED
+The failure in 9.5 came from using single e; finite sets F of indices are directed, and this is enough even for uncountably many pairs.
+**11.6 Cell 3, SKETCH of the rest.**
+1. *(Ψ) for finite sets:* replace η_e by finite tuples: for each function x of joint states of m approximations, all but countably many indices are such that any m of them reach a joint state after which all α_{e_i} contain the value of x. True at the start, as the N_e are mutually generic; the proofs of 8.4, 9.2 and 11.3 should go through word for word. *Not written out.*
+2. *Generic sequence:* aleph1 steps, at step ζ a sequence T_ζ of blocks, generic for finite approximations below the earlier ones and on the side of Y_ζ given by 11.5. By density T_ζ has infinitely many F-good blocks for all admissible F at once. C={T_ζ}; Q(C): stems, and pure parts from C (Fischer and Steprāns). It is σ-centred, so it keeps (O^<w), and it adds a real not split by the earlier model.
+3. *New names:* for a name ẋ either some side of a finite partition gives a T in which ẋ(z) is never decided for some stem (put it into C: then ẋ is not a name of a function), or by compactness there are blocks of each measure all of whose positive parts decide it; then 1. makes them F∪{(ẋ,e)}-good for all e from some e_0 on. *To be written: that e_0 can be chosen independently of the older pairs in F; this is what the version of 1 for functions of joint states is for.*
+4. *Then* finite supports with Q(C), Cohen, Sp(S) and Q_Y (9.2) give s=c=aleph2=2^{aleph1}, b=aleph1, cov(M), non(M) large, SH, a Q-set, L false: **cell 3, Q S**. For cell 3 plain one needs moreover 8.6(A) for Q(C); power: 11.7.
+
+**11.7 Cell 7, power S: attempts.**
+1. *Random reals over a model of MA(K)-type* give cov(M)=aleph1, that is cell 9 (11.4), not 7.
+2. *c=λ of cofinality w1 by a homogeneous last forcing, all trees killed before by names:* this worked in 11.4 as measure algebras add no Souslin tree over M. For cov(M)>aleph1 one must add Cohen reals late, and each of them adds a Souslin tree. So trees must be killed after the last Cohen reals, all 2^{aleph1}>c of them.
+3. *Product of all Sp(S):* c becomes 2^{aleph1} (9.3).
+4. *Small reflection, ground with 2^{aleph1}=aleph3, CH, length w2:* it is enough that at each stage aleph2 Aronszajn trees are universal: each Aronszajn tree has a strictly increasing map into one of them. Then Sp of these aleph2 trees suffices, c=aleph2. *Missing statement:* a ground model with CH, 2^{aleph1}=aleph3, diamond for K, such that this holds in V^{P_γ} for all γ<w2 (P_γ ccc of size aleph1). In V itself the generic trees of 12, section 2, iterated w2 times with countable supports, should give it; for the trees of V^{P_γ} one needs generic P_γ-*names*, while P_γ depends on the trees chosen before. A simultaneous construction is conceivable; not carried out.
+The library's axiom `exists_keepingMartinAxiom` treats 2^{aleph1}<=aleph2 only, and gives power rows only through random reals above, as in 1.
+
+**11.8 Table, changes to 9.8 (L false with SH).** Cell 9 plain and power: **realised, 11.4**. Cell 9 Q: open. Cell 3 Q: sketch, 11.6. Cell 3 plain: sketch and 8.6(A). Cells 3, 7 power: 11.7, 4.
+
+## 12. Times
 | what | start | end |
 |---|---|---|
 | list, codes, rereading part 6 section 2; then in one session of thought: 1, 2 (three attempts), 3, 4 | 03:31:13 | 03:38:13 |
@@ -200,6 +286,21 @@ Third round (section 8):
 | rereading 8.1-8.6 | 04:02:06 | 04:02:29 |
 
 I again failed to run `date` per approach: the first call of this round came after the thought.
+
+Fourth round (section 9):
+
+| what | start | end |
+|---|---|---|
+| 9.1; reading the notes; then cells 9, 7 Q, 7 power, 3, 4, 1/5 in this order, and writing | 04:03:23 | 04:08:24 |
+
+`date` was asked for each row; I called it only at the start and after writing, so the single times are not known.
+
+Fifth round (section 11):
+
+| what | start | end |
+|---|---|---|
+| 11.1 and the reduction of cell 9 | not logged; after 04:08:24 | 04:10:14 |
+| library lemma for 11.3, then 11.2-11.4, 11.5-11.6, 11.7; writing | 04:10:14 | 04:12:43 |
 
 First round: I did not run `date` between the approaches, although it was asked for. No literature search; facts on Miller, Laver, Mathias and random forcing are from memory or from the notes.
 

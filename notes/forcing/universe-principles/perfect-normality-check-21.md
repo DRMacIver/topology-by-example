@@ -1,0 +1,76 @@
+# Referee report on `perfect-normality-14.md`, 9.2 (cell 7, Q S, with L false) and 9.4 (cell 9, reduction)
+
+Read for this: 14, sections 7-9; `perfect-normality-check-20.md` in full; part 9, sections 2-4; the verdicts of `perfect-normality-check-12.md`; `notes/forcing/universe-combinations.md` (random reals over a restricted axiom; narrow sets); headers of `Forcing/RandomSouslin/Bounding/{Keep,Poset,Thin}.lean`. I did not open `perfect-normality-check-17.md`; section 7 is used only through check 20. MEMORY marks facts not looked up. No build.
+"System" = open system O_{z,v}, z in Z_delta, v < w, increasing in v. eta(k), z_k as in check 20, section 2.
+
+## 0. Errors and omissions first
+1. **9.2 (b), measure algebras: the proof as written needs total systems.** If a name leaves "some v with x in O_{z,v}" false with positive probability, y_{O'} may be 0 while the value of the name is large, and Borel-Cantelli gives nothing. Repaired in 2 (b) by working below countably many conditions.
+2. **(Psi_X) needs "for infinitely many k".** For partial systems this does not follow from "for some k" by adding a constant. It holds at the start in the strong form, and the strong form is what is preserved. Repair in 2.
+3. **"aleph1 Cohen reals added over V0" (for b, s)** has to be: added after K, over V1, by finite supports. Then each is Cohen over a model with X and the given system. Repair in 3.
+4. **9.4, the poset.** The lemma of the notes is proved there for finite sets of points *with rational thresholds*, not for Theta with the fixed bound 1/2. Use that poset.
+5. **9.4, "a model of MA for ccc posets which preserve (Psi) and (O^<w)".** Preservation at the last stage is not known to reflect to a stage. It is not needed: iterate Cohen forcing and the posets Theta themselves, by bookkeeping over the names of trees (section 5).
+
+**Result.** 9.2 is CORRECT AFTER REPAIR (1-3): L fails in cell 7, Q S. 9.4 is a correct reduction after 4 and 5; the named statement remains missing, so cell 9 gets no entry.
+
+## 1. Search for a contradiction, 9.2
+* *A Q-set and K.* The Q-set gives uncountable closed discrete sets in normal spaces of its own, not in K. No theorem known to me passes from an uncountable Q-set to L.
+* *cov(N), cov(M) > aleph1.* Points of K have countable support, so K is a Corson compactum; it is ccc and not separable. That needs the failure of MA(aleph1), which holds as b = aleph1. If K carried a strictly positive measure, cov(N) > aleph1 would make it metrizable (Kunen and van Mill, MEMORY); (O^<w) excludes such a measure (check 12, section 2).
+* *X large in the ground model.* X is the set of all reals of V0. Later it is meagre and null (Cohen, random reals). Any set of reals of size aleph1 can be made a Q-set by ccc posets, so nothing special about X is used.
+* *The rules* (`universe_rows.py`): the profile with ~L is consistent at the levels lean, checked and paper; it forces ~K and leaves N open. The row has entries with L true (`guess-qset-narrow-no-compact-l-space`, `gently-qset-narrow-notree`); they come from other iterations. So L takes both values there.
+
+## 2. The space and the invariant
+**K after X: CORRECT.** The approximations to N_e are a countable poset in V0[N_{e'} : e'<e], so the iteration is ccc of length w1 and CH holds in V1 = V0[N_e : e<w1]. *Guessing:* a name for an uncountable set E of objects is coded by a subset of w1 in V0; diamond guesses its part below d for stationarily many d; by the ccc a club of V1 contains a club of V0, so at some guessed d the value is E restricted to T_{<d} and (T_{<d},E restricted) is elementary. T_d is built in V0[N_{e'} : e'<d], where this value is known. So the proof of (O^m) in 9, 3.1 goes through. (T5), (T7) as before; they concern countable objects.
+**X stays codable: CORRECT, for a simple reason.** K puts no demand on X, and the coding posets Q_Y are defined from X alone. The only question is whether Q_Y hurts K, that is (c) below. The order "X first" is used exactly there and at the start.
+**(Psi_X), strong form.** *For every system O (for l, delta) all but countably many e satisfy, for all x in X^l and all rho, m, theta: y_O(x)(z_k) <= eta(k) for infinitely many k.*
+*Start.* A system is coded by a real of V1, so it is in V0[N_{e'} : e'<g] for some g<w1. For e >= g, delta every x in X^l is in that model, hence y_O(x) too. Given a condition and n, repeat the step with the same Phi and enlarge alpha until eta(k) is as large as needed, k > n. This is dense for each x, and N_e is generic over the whole model. So one countable exceptional set serves all x. CORRECT.
+*Preservation.* In all cases suppose that p forces: y_O'(x)(z_k) > eta(k) for all k >= k_0 (with dom rho inside alpha_k). Then for these k p forces that some v has x in O'_{z_k,v}. N is countable and contains the name O' and the iterand.
+(a) *Countable traces* (Cohen, Sp(S)): CORRECT. For z = z_k some p' <= p decides v and a basic W with x in W inside O'_{z,v}. A maximal antichain in N deciding this statement about W is contained in N, by the ccc; a member r of it is compatible with p' and must force it. So y_{O^t}(x)(z_k) is defined for all k >= k_0. If e is not exceptional for O^t, some k >= k_0 has y_{O^t}(x)(z_k) = v <= eta(k); then some r in t forces y_O'(x)(z_k) <= v, against p. The trace does not depend on x, so there are countably many systems O^t.
+(b) *Measure algebras:* CORRECT AFTER REPAIR. The truth value of "y_O'(x)(z_k) > eta(k) for all k >= k_0" lies in the countably generated complete subalgebra of the name; so p may be taken there. Take a countable dense family of b in this subalgebra (in the measure), and b with mu(b \ p) < mu(b)/4. Let O^b_{z,v} be the set of x with mu(x in O'_{z,v} | b) > 1/2. This is open: [x in O'_{z,v}] is the increasing union of the events "[x|n] is inside O'_{z,v}". For k >= k_0 the probability given b that some v works is at least 3/4, so y_{O^b}(x)(z_k) is defined. Take k >= k_0 with y_{O^b}(x)(z_k) = v <= eta(k). The event x in O'_{z_k,v} has probability > 1/2 in b, so it meets p. Contradiction. There are countably many b, for all x together. QED
+(c) *Coding posets:* CORRECT. This was the main point of the attack.
+ * A condition is a finite set of requirements [s] inside U_n, and x_i not in U_n, x_i in Y; it is consistent iff no x_i is in an [s] with the same n. Write p = (F, n_1..n_j, x_0), F the positive part, x_0 in X^j the negative points, all of them, in N or not. There are countably many (F, n_1..n_j).
+ * For r in N, "r, F and the requirements (n_i, i-th coordinate) are consistent together" is a clopen condition on x_0 in (2^w)^j, also for points outside Y. For finite sets of requirements consistent means compatible. So O''_{z,v} = {(x_0,x) : some such r forces a basic W containing x into O'_{z,v}} is open, increasing in v, and coded by a real of the *stage model*. It is a system for l+j.
+ * (x_0,x) is in X^{l+j}, because Y is a subset of X. So (Psi_X) of the stage model applies, with one countable exceptional set for each of countably many (F, n_1..n_j), and for *all* negative points at once. As in (a), y_{O''}(x_0,x)(z_k) is defined for k >= k_0, and a k with value <= eta(k) gives r in N compatible with p. Contradiction.
+ * Q_Y has uncountably many traces, so 8.4 (a) alone would not do. The uniformity in X is needed and suffices.
+ * *(O^<w):* conditions with the same F are compatible, so Q_Y is sigma-centred and has property K; 9, 2.4.
+(d) *Finite supports:* CORRECT. In cofinality w let O^n be defined in V[G_n] from the r in P/G_n. p is in some P_n; take p in G_n. y_{O^n}(x)(z_k) is defined for k >= k_0, and r|n is in G_n, so r and p are compatible. The exceptional sets for all n lie in one countable set of the ground model by the ccc. In larger cofinality a system is an object of an earlier stage. (O^<w) at limits, and for Cohen, random, Sp(S): check 20, section 3.
+*HL:* l = 0 gives (Psi). With (O^<w), (T5), (T7) theorem 8.3 (check 20) gives at every stage that K is HL and no Aronszajn tree is rigid. Not separable: check 20, section 4. So **L fails in the last model.**
+
+## 3. b = s = aleph1
+Add c_i, a_i, i<w1, by finite supports over V1 as the first stage after K; Cohen forcing keeps (Psi_X) and (O^<w).
+*b:* "for every system O for w in place of Z_delta, all but countably many i have: for all x in X^l, y_O(x)(n) <= c_i(n) for infinitely many n." At the start O is in V1[c_j, a_j : j in a countable set], and each other c_i is Cohen over this model, which contains X. Preservation is section 2 with n in place of k. For l = 0: the c_i are unbounded. CORRECT AFTER REPAIR.
+*s:* the manuscript only names the change; written out: an *F-system* is a family of open sets O_F of (2^w)^l, F finite, nonempty subset of w. Property (S_X): for each F-system all but countably many i have, for each x in X^l: if x is in O_F for sets F with min F as large as we like, then a_i contains infinitely many of these F, and is disjoint from infinitely many. Start: as for b.
+ Let p force that x is in O'_F for F arbitrarily far out, and that a_i contains none of these with min F > m_0. *(a), (c), (d):* let O*_F be the set of (x_0,x) for which some r in N (in P/G_n) compatible with the finite data forces a basic W containing x into O'_F. By deciding F and W below p, (x_0,x) is in O*_F for F arbitrarily far out. So a_i contains such an F with min F > m_0, and an r compatible with p forces x into O'_F. Contradiction. *(b):* b, p as in 2 (b); O^b_F = {x : with probability > 1/2 given b, x is in O'_{F'} for some nonempty F' inside F}. This is open. Given m, p forces such an F' beyond m, so for a large M the interval F = (m,M) has x in O^b_F. So a_i contains an F of this kind with min F > m_0, and with positive probability inside p some F' in F has x in O'_{F'}. Contradiction. "Disjoint" in the same way. QED
+ For an infinite W take l = 0 and O_{{n}} true iff n is in W: some a_i splits W. CORRECT AFTER REPAIR.
+
+## 4. The 13 values: CORRECT
+The iteration has length w2, finite supports, iterands ccc of size at most aleph2; 2^aleph1 = aleph2 in V1 and at all stages.
+| Letter | Reason |
+|---|---|
+| ~BN, ~X | c = 2^aleph1 = aleph2 |
+| D, ~C | s = aleph1, section 3; t <= s |
+| ~Hu, ~Co | b = aleph1, section 3; MA(aleph1) would give b > aleph1 |
+| R, Me | Cohen reals over each stage: cov(M) = aleph2 <= d |
+| M | random reals over each stage: non(M) >= cov(N) = aleph2 (Rothberger, MEMORY) |
+| ~E | X is uncountable, as w1 is kept. Each Y inside X is in a stage and Q_Y is used later. The generic sets give U_n with X minus Y = X intersected with all U_n: a point outside Y can be put into each U_n, as it differs from the finitely many negative points; a point of Y is kept out of some U_n. So every subset of X is a relative G_delta, hence also F_sigma |
+| ~Z, ~Pa | rules R => ~Z, Pa => ~Me |
+| O | every Aronszajn tree of the last model is in a stage, is Aronszajn there and is made special |
+
+So the row is exactly cell 7, Q S. ~K follows by the rules; N is not decided.
+
+## 5. 9.4, cell 9: the reduction is CORRECT AFTER REPAIR (0.4, 0.5); L in cell 9 stays open
+* *Values.* First a model V' with c = 2^aleph1 = aleph2, (Psi), (O^<w) and Cohen reals cofinally: b = aleph1, d = aleph2. After aleph2 random reals: b = aleph1 and d = aleph2 (bounding), cov(M) <= non(N) = aleph1 and s <= non(N) = aleph1 (the first aleph1 random reals are not null; MEMORY), non(M) >= cov(N) = aleph2. Cell 9. *Plain:* the manuscript does not say why there is no Q-set. Reason (mine): let X have size aleph1, in the extension by aleph1 of the coordinates; take aleph1 further coordinates r_i and A = {x_i : r_i(0) = 1}. A closed C with uncountable C n X uses countably many further coordinates; over these the other r_i are independent, so some x_i in C is not in A. So A is not a relative F_sigma. *Power:* lambda of cofinality w1, c = lambda < 2^aleph1 (Koenig).
+* *K:* (Psi) and (O^<w) hold after measure algebras of any size, and 8.3 needs nothing else. So L is false there, whether SH holds or not. CORRECT.
+* *SH by Theta.* A generic uncountable H has, for a in H, probability at least 1/2 that no b in H below a in the order of w1 is below a in S'. So with positive probability uncountably many such a exist, and they form an antichain. The same below each condition. By the ccc a name of a tree uses aleph1 coordinates. Let S' have no uncountable branch, forced over the last V'. Then the same is forced over each stage, since a real random over V' is random over the stage and a branch would stay. H stays uncountable. So it is enough to iterate the posets Theta for all names, instead of an axiom for a class of posets.
+* *(Psi) for Theta from the lemma: CORRECT.* Given p_e, uncountably many, each forcing "y'(z_k) > eta_e(k) for k >= k_e", take the uncountable set of e and the condition q of the lemma, and let y(z) be the least value forced by a member of the countable set compatible with q. Some e in that set is escaped by y at a k >= k_e; the member r which gives y(z_k) is compatible with p_e. Contradiction. The lemma: READ as the definition `HasUniformFamilies` and in the notes; that the poset with thresholds has it is claimed there, not checked by me.
+* *Second moment: CORRECT.* Fix a in F_alpha and let Z be the number of beta in H with a node of F_beta below a. If beta, beta' both count, F_beta and F_beta' are not free; so E(Z^2) <= k + k^2 eps', E(Z) <= k(k^{-1/2}+eps'^{1/2}). Summing over the n points a, some beta has the bound with n, so with n^2.
+* *From the missing statement to H: CORRECT, details supplied.* In W[B(v)] take uncountably many beta whose boxes are in the generic filter. If all pairs of an uncountable subset are not free with probability >= eps', let h^i_b be the weak limit, along a uniform ultrafilter of beta', of the indicator of "b is below the i-th node of F_beta'". For each beta the sum over b in F_beta and i of the integrals of h^i_b is at least eps' (b' comparable with b lies above b for large beta'). So with positive probability uncountably many b have h^i_b >= c for one i and a fixed c>0. Pairwise incomparable such b number at most 1/c, since the sum of their h^i_b is at most 1. An uncountable subset of the tree whose antichains have at most 1/c members gives an uncountable branch, against the statement. So w1 -> (w1,k)^2 gives k indices with small probabilities; the common part of their boxes is brought back to W by (T7) and 2.2 as in 4.3.
+* *The missing statement* (no uncountable branch of S' after B(v) followed by the measure algebra of that extension) is really needed by this proof, and part 9, 4.1 does not give it: 4.1 over the random extension speaks of the random real first and B(v) second, and the two orders are not the same, since B(v) adds an unbounded real (check 12, section 2, test 3). I have no proof and no counterexample. *Row Q* is not touched, as the manuscript says.
+
+9.1 agrees with the rules: in every row with ~M the value ~L is forced. 9.3 and 9.5-9.8 were not checked.
+
+## 6. Value
+One entry in `values-perfect-normality.yaml`: `generic-levels-over-qset-special`, cell 7 Q S, with ~L, `checked: true`. None for cell 9.
+
+Times (`date`, UTC, 23 December 2026): 04:09:22 - 04:13:09.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
