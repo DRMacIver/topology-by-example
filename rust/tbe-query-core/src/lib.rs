@@ -1462,6 +1462,35 @@ mod tests {
     }
 
     #[test]
+    fn test_a_time_out_in_a_family_member_search_is_an_error() {
+        // No seed space is noncompact, so every member comes from the candidate search.
+        let exists = "exists(f : family, forall(x in f, ~compact(x) & t2(x)) & ~metrizable(prod(f)))";
+        let forall = "forall(f : family, forall(x in f, ~compact(x) & t2(x)) -> metrizable(prod(f)))";
+        let engine = QueryEngine::from_kb(sample_kb());
+        for input in [exists, forall] {
+            let query = engine.parse(input).unwrap();
+            let run = |deadline| {
+                let budget = SearchBudget::default();
+                prover::evaluate_query_within(&query, &engine.index, budget, false, deadline)
+            };
+            let ample = 1_000_000;
+            let deadline = search::Deadline::after_checks(ample);
+            let full = run(deadline).unwrap();
+            assert_eq!(matches!(full, QueryResult::Yes { .. }), input == exists, "{input}");
+            assert_eq!(matches!(full, QueryResult::No { .. }), input == forall, "{input}");
+            let used = ample - deadline.checks_left();
+            assert!(used > 0);
+            for checks in 0..used {
+                let cut = run(search::Deadline::after_checks(checks));
+                let Err(message) = cut else {
+                    panic!("{input} stopped after {checks} checks: {cut:?}");
+                };
+                assert!(message.starts_with("query timed out after"), "{message}");
+            }
+        }
+    }
+
+    #[test]
     fn test_ordinary_limits_do_not_mark_the_matches_incomplete() {
         let mut kb = sample_kb();
         for i in 0..150 {
