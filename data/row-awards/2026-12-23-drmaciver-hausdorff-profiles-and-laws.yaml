@@ -1,0 +1,17 @@
+id: 2026-12-23-drmaciver-hausdorff-profiles-and-laws
+date: "2026-12-23"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.6
+scope: all
+base_snapshot: 2026-12-22-2350-8c312222a
+head_snapshot: 2026-12-23-0019-9b4aaef76
+delta_bits_mature: 0.086400
+points: 259
+commit: 998e6a3a0
+notes: >-
+  David R. MacIver directed three contributions (Claude Code), merged together
+  in #1707: the Hausdorff profiles of #1670, the constructions settled in #1687
+  and the proved theorems wired into the studies in #1689. They are the only
+  changes to the theory between the two measurements.
