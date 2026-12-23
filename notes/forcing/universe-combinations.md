@@ -1,13 +1,16 @@
 # Which combinations of the thirteen properties occur?
 
-22 December 2026
+23 December 2026
 
 This continues [Topological properties of a universe](universe-properties.md). Thirteen of
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 93 of the 101 occur, and Lean proves this for all of them.**
-I do not know whether the other eight occur: the six assignments of cell 2 and the two of cell 6 with an uncountable $Q$-set.
+**Lean proves that 93 of the 101 occur.** The table also gives informal arguments,
+not verified by Lean, for the other eight.
+The [eight further constructions](eight-models/README.md) are informal forcing
+arguments for the six assignments of cell 2 and the two of cell 6 with an
+uncountable $Q$-set.
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
@@ -56,17 +59,17 @@ three possible rows for cardinal arithmetic:
 * **$Q$**, where there is an uncountable $Q$-set, and hence $2^{\aleph_1}=\mathfrak c$.
 
 Each may come with a Souslin tree (T) or without one (S, for Souslin's hypothesis).
-An entry names a model. A dash marks an assignment not settled here.
+An entry names a model. A dagger marks an [informal construction](eight-models/README.md).
 
 | Cell | $\mathfrak s$ | $\mathfrak b$ | $\mathfrak d$ | cov | non | | power T | power S | plain T | plain S | $Q$ T | $Q$ S |
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
 | 1 | > | > | > | > | > | | 7b | Mathias, Cohen/$R$ | tree | coherent tree | avoiding, Laver–Prikry | the same, trees |
-| 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
+| 2 | > | > | > | 1 | > | not Borel | capture † | capture, mixed † | collapse of power T † | collapse of power S † | capture, coding † | capture, coding, trees † |
 | 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | creature, tower | the same, trees |
 | 3 | > | 1 | > | > | > | | FS | big, Cohen/$R$ | FS, tree | big, Cohen/$R$ | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | creature, good | the same, trees |
 | 5 | 1 | > | > | > | > | | Hechler | Hechler/$R$ | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
-| 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
+| 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | capture, coding, signs † | capture, coding, trees, signs † |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | Laver/$R$ | 11 | Laver/$R$ | measured, Laver | the same, trees |
 | 7 | 1 | 1 | > | > | > | | A1 | narrow/$R$ | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
@@ -693,18 +696,32 @@ The poset has the Sacks property and it preserves Souslin trees. So a countable 
 old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell 11, power T, power S and plain S**
 ([proved in Lean](../../lean/TopologyByExample/Forcing/PartitionPromise/Uniformity.lean)).
 
-## What remains
+## Eight models for cells 2 and 6
 
-Of the 8 assignments not identified, 4 have Souslin's hypothesis and 4 a Souslin tree. By row, 2 are power,
-2 plain and 4 $Q$. Cell 2 is the only one with no model at all.
+Nothing in this section is verified by Lean.
+The [constructions and arguments](eight-models/README.md) give an uncountable
+strong measure zero set $U$ with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$.
+One can have an uncountable $Q$-set at the same time, even with
+$\mathfrak s>\aleph_1$ and either value of Souslin's hypothesis.
 
-I found no new implication, so 101 may still be too large. There are two questions.
+At a capture step an ultrafilter tree adds a dominating real and covers $U$
+at a prescribed speed. The same ultrafilter at every node gives an unsplit
+real. [Coherent choices on countable supports](eight-models/supports.md)
+keep the countable chain condition and place each new word in a narrow
+ground list eventually. This gives the small category cover. To keep
+$\mathfrak s=\aleph_1$ instead, use different ultrafilters at the nodes
+and [preserve a family of signs](eight-models/transfer.md). In the
+presence of a Souslin tree one can also pass from 2 $Q$ T to 6 $Q$ T
+by adding [one random real](eight-models/one-random.md).
 
-1. **Can there be an uncountable $Q$-set when Borel's conjecture fails and $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$?** These are the $Q$ rows of cells 2 and 6.
-2. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
-   model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
+For a $Q$-set use a second family of points and
+[finite sign tables](eight-models/coding.md) to code its subsets.
+To obtain Souslin's hypothesis in these models one can handle trees
+[one at a time](eight-models/extensions.md#choosing-a-step).
+When $2^{\aleph_1}>\mathfrak c$, the [mixed iteration](eight-models/towers.md)
+handles many at once. The same collapse as above gives the plain assignments.
 
-### Constraints on the open cells
+### Constraints on possible constructions
 
 See also [Strong measure zero in cells 2 and 6](open-cell-obstructions.md).
 The union of the countable sections of a closed relation over a strong measure zero
@@ -749,9 +766,14 @@ in infinitely many of the sets $\bigcup_{j\in I_i}C_j(s_i)$, whose measures have
 * The obstruction is not general. Let the inner model satisfy Martin's axiom, and let the points of $X$ carry distinct old points on a thin set of places and random reals elsewhere. Then ccc steps add dominating reals, capture $X'$, and code every subset of
   $X$ indexed by a set of the inner model, while $X$ still avoids narrow sets. But this $X$ is not a $Q$-set. Codes for all its subsets would compute points of $X$ from other points of $X$, and this method gives no such codes.
 
-**The missing lemma** for such an iteration over models of CH is the following. The model contains $X'$, captured along every function, the set $X$, which avoids narrow sets, and the reals coding subsets of $X$. Find a proper forcing which adds a dominating real, captures
-$X'$ along every function of the extension, and leaves $X$ avoiding narrow sets, and show that this persists at limits with countable supports. I know no proof of this and no refutation. It would concern the $Q$ rows of cell 6. For cell 2 one also needs $\mathfrak s>\aleph_1$,
-and I know no approach to that. I also know no proof in ZFC that either cell is empty.
+**A stronger requirement** on such an iteration over models of CH would
+be to capture $X'$ along every function of the extension at each step,
+while adding a dominating real and keeping $X$ away from narrow sets,
+and to preserve this through limits with countable supports. The
+[eight constructions](eight-models/README.md#choosing-the-steps) only
+need a later capture step for each earlier speed. The properties
+preserved at every cut concern Borel relations and lists on finite
+powers of $U$.
 
 ## How far each source was checked
 
