@@ -9,9 +9,11 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.Fan.tbeOp2331
 points: 60
 notes: >-
-  Compare T. Dobrowolski, W. Marciszewski and J. Mogilski, On topological
+  T. Dobrowolski, W. Marciszewski and J. Mogilski, On topological
   classification of function spaces Cp(X) of low Borel complexity, Trans. Amer.
-  Math. Soc. 328 (1991), Theorem 1.1 and Example 7.1. We use an explicit
+  Math. Soc. 328 (1991), 307-324, already answer this in the negative: by
+  Theorem 1.1 and Example 7.1 a countable space that is not a k-space is
+  t-equivalent to the convergent sequence. Here we use an explicit
   homeomorphism with density measured on disjoint finite rows. The added
   density space has only finite compact subsets, although its isolated points
   are not closed. This failure of the k-space test persists in the sum with the

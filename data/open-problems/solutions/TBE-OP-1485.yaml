@@ -9,9 +9,11 @@ model: GPT-6
 lean_declaration: TopologyByExample.OpenProblems.Solutions.Fan.tbeOp1485
 points: 60
 notes: >-
-  Compare T. Dobrowolski, W. Marciszewski and J. Mogilski, On topological
+  T. Dobrowolski, W. Marciszewski and J. Mogilski, On topological
   classification of function spaces Cp(X) of low Borel complexity, Trans. Amer.
-  Math. Soc. 328 (1991), Theorem 1.1 and Example 7.1. We use an explicit
+  Math. Soc. 328 (1991), 307-324, give such an example for the convergent
+  sequence (Theorem 1.1 and Example 7.1). Their theorem concerns countable
+  spaces and they do not state the real-line case. Here we use an explicit
   homeomorphism with density measured on disjoint finite rows. The real-line
   version follows by splitting off a null-sequence factor using disjoint bumps
   along 1/(n+1). The sum of the real line and the density space fails the
