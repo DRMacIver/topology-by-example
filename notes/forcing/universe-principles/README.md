@@ -20,6 +20,14 @@ kept here. A manuscript may be older than its report, or contain newer sections 
 
 Further readings: [the first space](efimov-check-1.md), [K and N](perfect-normality-check-16.md), [Martin's axiom keeping an L-space](perfect-normality-check-17.md), [an L-space without Souslin trees](perfect-normality-check-20.md), [towers](axioms-check-18.md), [branching towers](axioms-check-19.md), [random reals and automorphisms](axioms-check-20.md).
 
+More recent parts, read independently unless marked as a draft:
+
+- L, N, K: [Souslin trees and generic L-spaces](perfect-normality-16.md) (draft), readings of the [three rows](perfect-normality-check-18.md) and of the [models without L](perfect-normality-check-21.md), [K with large covering](axioms-check-21.md).
+- A, B: [property A](property-A.md) (draft), [the isomorphism condition for far relations](far-relations-pic.md), [B fails in seven more rows](property-B-9.md) (draft), readings of [the plain rows](property-B-check-15.md) and [the power rows](property-B-check-16.md).
+- I: [reading of its rows](property-I-check-7c.md).
+- Mp, Al: [seventh part](menger-alpha-7.md), [eighth part](menger-alpha-8.md).
+- Tr: [eleventh paper](axioms-11.md) (draft), [random reals over iterations](axioms-12.md) (draft).
+
 The constructions for the eight rows left open by the Lean models are those of [the notes on eight models](https://github.com/DRMacIver/topology-by-example/pull/1717); our readings of them: [the core](eight-check-1.md), [Q-sets and one random real](eight-check-2.md), [the mixed iteration](eight-check-3.md), and why [a simpler iteration fails](eight-short.md).
 
 These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
