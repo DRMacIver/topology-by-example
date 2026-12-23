@@ -15,6 +15,7 @@ public import TopologyByExample.Spaces.LiphamDoubledWitnesses
 public import TopologyByExample.Spaces.LiphamGluedWitnesses
 public import TopologyByExample.Spaces.LiphamMultipliedWitnesses
 public import TopologyByExample.Spaces.LiphamRefinedWitnesses
+public import TopologyByExample.Theorems.Category
 
 /-!
 # Baire transfers for the planar Cantor tree Lipham space and its blow-ups
@@ -39,21 +40,6 @@ open MetricZFC LiphamDoubled LiphamMultiplied LiphamGlued LiphamRefined
 attribute [local instance] NaturalsContinuumPower.separableSpace
   S2MillerRefinements.DeletedRatNiemytzkiCorkscrew.nonempty
 
-/-! ### General dense open embedding Baire transfer -/
-
-/-- A space containing a dense open Baire subspace is a Baire space. -/
-theorem baireSpace_of_openEmbedding_denseRange {U Y : Type*}
-    [TopologicalSpace U] [TopologicalSpace Y] [BaireSpace U]
-    {f : U → Y} (hf : IsOpenEmbedding f) (hd : DenseRange f) : BaireSpace Y := by
-  refine ⟨fun g hog hdg ↦ dense_iff_inter_open.mpr fun O hO hne ↦ ?_⟩
-  obtain ⟨_, hxO, u, rfl⟩ := hd.inter_open_nonempty O hO hne
-  have hdense : Dense (⋂ n, f ⁻¹' g n) :=
-    dense_iInter_of_isOpen_nat (fun n ↦ (hog n).preimage hf.continuous) fun n ↦
-      (hdg n).preimage hf.isOpenMap
-  obtain ⟨u', hu'O, hu'⟩ :=
-    hdense.inter_open_nonempty (f ⁻¹' O) (hO.preimage hf.continuous) ⟨u, hxO⟩
-  exact ⟨f u', hu'O, mem_iInter.mpr fun n ↦ mem_iInter.mp hu' n⟩
-
 /-! ### Baire transfers for `ConeBlowUp`, `Glued`, and `Refined` -/
 
 /-- A cone blow-up over a nontrivial connected metric Baire space is a Baire space. -/
@@ -62,8 +48,8 @@ theorem coneBlowUp_baireSpace {M D : Type*} [MetricSpace M] [TopologicalSpace D]
     [BaireSpace M] [PreconnectedSpace M] [Nontrivial M] {p : M} :
     BaireSpace (ConeBlowUp M p D) := by
   have : BaireSpace ({p}ᶜ : Set M) := isOpen_compl_singleton.baireSpace
-  exact baireSpace_of_openEmbedding_denseRange
-    (ConeBlowUp.isOpenEmbedding_graph (M := M) (p := p) (D := D))
+  exact baireSpace_of_isInducing_of_denseRange
+    (ConeBlowUp.isOpenEmbedding_graph (M := M) (p := p) (D := D)).isInducing
     (ConeBlowUp.denseRange_graph (M := M) (p := p) (D := D))
 
 /-- A glued point blow-up over a `T₁` Baire space at a non-isolated point is a Baire space. -/
@@ -100,8 +86,8 @@ theorem glued_baireSpace {X D : Type*} [TopologicalSpace X] [TopologicalSpace D]
         exact mem_closure_iff_nhdsWithin_neBot.mpr inferInstance
       · exact subset_closure hx
     exact (Glued.denseRange_sigma d₀).dense_image (Glued.continuous_sigma d₀) hcompl
-  exact baireSpace_of_openEmbedding_denseRange
-    (.of_continuous_injective_isOpenMap hcont hinj hopen) hdense
+  exact baireSpace_of_isInducing_of_denseRange
+    (IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hinj hopen).isInducing hdense
 
 /-- A one-point refinement of a `T₁` Baire space keeping `p` non-isolated is a Baire space. -/
 theorem refined_baireSpace {X : Type*} [TopologicalSpace X] [T1Space X] [BaireSpace X]
@@ -143,8 +129,8 @@ theorem refined_baireSpace {X : Type*} [TopologicalSpace X] [T1Space X] [BaireSp
         Subset.antisymm hVsub (singleton_subset_iff.mpr hpV)
       exact hni (hVeq ▸ hVo)
     · exact subset_closure ⟨⟨x, hx⟩, rfl⟩
-  exact baireSpace_of_openEmbedding_denseRange
-    (.of_continuous_injective_isOpenMap hcont hinj hopen) hdense
+  exact baireSpace_of_isInducing_of_denseRange
+    (IsOpenEmbedding.of_continuous_injective_isOpenMap hcont hinj hopen).isInducing hdense
 
 /-! ### Baire space declarations for `Planar` and all 19 derived Lipham spaces -/
 
