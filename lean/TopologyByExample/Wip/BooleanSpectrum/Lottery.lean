@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.BooleanSpectrum.Value
-public import TopologyByExample.Wip.BooleanRows.Snapshot
+public import TopologyByExample.Wip.BooleanRows.Snapshot97
 public import TopologyByExample.Wip.BooleanLottery.Pack
 
 /-!
@@ -70,6 +70,16 @@ theorem snapshot_spectrum (hM : CommonGround M) :
   refine spectrum_of_recipes snapshot (by rw [← listed_eq_snapshot, listed_length]; decide) ?_
   intro v hv
   obtain ⟨n, hn⟩ := uniformlyPresented_of_mem_snapshot.{u} hv
+  exact ⟨n, hn M hM⟩
+
+/-- A single positive Boolean cone over any common ground gives exactly the
+97 profiles certified in Lean (`snapshot` plus the four capture models with a Souslin tree). -/
+theorem snapshot97_spectrum (hM : CommonGround M) :
+    ∃ P : ForcingPoset M.carrier, Spectrum P.booleanPoset snapshot97 := by
+  have hne : 0 < snapshot97.length := by rw [← listed97_eq_snapshot97, listed97_length]; decide
+  refine spectrum_of_recipes snapshot97 hne ?_
+  intro v hv
+  obtain ⟨n, hn⟩ := uniformlyPresented_of_mem_snapshot97.{u} hv
   exact ⟨n, hn M hM⟩
 
 end TopologyByExample.Forcing.UniverseProfile

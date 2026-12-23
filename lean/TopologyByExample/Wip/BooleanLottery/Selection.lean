@@ -64,6 +64,14 @@ theorem ByRequests.next_iff (h : M.ByRequests φ) :
 theorem Recipe.next_of_requests {n : ℕ} (r : Recipe φ (n + 1) M) (h : M.ByRequests φ) :
     M.Next φ := h.next_iff.mpr r.strict_run
 
+/-- Turn any uniform finite history realizing a request-recognized goal into a
+single uniform strict Boolean construction. -/
+theorem Builds.of_history {α : CTM.{u} → Prop}
+    (hreq : ∀ M, α M → M.ByRequests φ)
+    (hrun : ∀ M, α M → ∃ N, M.carrier ⊂ N.carrier ∧ φ N ∧ Nonempty (History M N)) :
+    Builds α φ :=
+  Builds.single fun M hM => (hreq M hM).next_iff.mpr (hrun M hM)
+
 end CTM
 
 end TopologyByExample.Forcing
