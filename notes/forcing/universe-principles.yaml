@@ -65,6 +65,9 @@ principles:
 - {code: SU, name: selective P_aleph2-point, lean: UniversePrinciple.SU, model: SelectivePseudointersectionsIn.exists_sentence}
 - {code: CN, name: 'cof(N) = aleph_1', lean: ConeSpaces.NullCofinalityAlephOne, model: NullCofinalityAlephOneIn.exists_sentence}
 - {code: SO, name: 'a dense system of neighbourhoods on omega_1', lean: ExistsDenseSystem, model: denseSystemSentence}
+- {code: WB, name: Borel guesses are missed, lean: BorelGuessesMissed, model: BorelGuessesMissedIn.exists_sentence}
+- {code: SN, name: a node system without convergent sequences, lean: IndependentSplitting.SequenceFreeNodes, model: SequenceFreeNodesIn.exists_sentence}
+- {code: CL, name: the compact L-space principle, lean: CompactLSpaces.CompactLSpacePrinciple, model: CompactLSpaceIn.exists_sentence}
 - {code: IS, name: independent splitting along nodes, lean: UniversePrinciple.IS, model: IndependentSplittingIn.exists_sentence}
 - {code: GK, name: the colouring principle of Gruenhage and Koszmider, lean: CoherentNormality.ColouringPrinciple, model: ColouringPrincipleIn.exists_sentence}
 - {code: SE, name: the separation principle, lean: CoherentNormality.SeparationPrinciple, model: SeparationPrincipleIn.exists_sentence}
@@ -144,6 +147,12 @@ rules:
 - {rule: 'SE => F', kind: lean}
 - {rule: 'NE, C2 => ~MB', kind: lean}
 - {rule: 'IS, ~BN => ~I', kind: lean}
+- {rule: 'X => WB', kind: lean}
+- {rule: 'WB => E', kind: lean}
+- {rule: 'WB, ~O => ~N', kind: lean}
+- {rule: 'IS => SN', kind: lean}
+- {rule: 'SN, ~BN => ~I', kind: lean}
+- {rule: 'CL => ~L', kind: lean}
 - {rule: 'MA => Co', kind: lean}
 - {rule: 'Co => MA', kind: ordinary}  # Todorcevic and Velickovic
 - {rule: 'SL => ~I', kind: lean}

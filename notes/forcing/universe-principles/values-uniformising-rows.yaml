@@ -3,3 +3,5 @@
 recorded: []
 variants:
 - {id: nsv-sigma-centred-noSouslin-lean, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, C2, NS, NM, ~J', kind: lean, source: 'realised_largeTowerNumber_noTree_sigmaCentredNSVTower (Wip/UniformisingRows/LargeTower.lean)'}
+- {id: nsv-qset-cohen-tree-lean, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, C2, NS, NM, ~J', kind: lean, source: 'realised_qset_tree_martinTower (Wip/UniformisingRows2/QSetTower.lean); cell 8 Q T'}
+- {id: nsv-qset-cohen-noTree-lean, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, O, ~Pa, C2, NS, NM, ~J', kind: lean, source: 'realised_qset_noTree_martinTower (Wip/UniformisingRows2/QSetTower.lean); cell 8 Q S'}

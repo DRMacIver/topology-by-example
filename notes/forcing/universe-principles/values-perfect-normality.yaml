@@ -209,11 +209,14 @@ variants:
 - {id: tree-by-tree-sigma-centred-notree, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-16.md, section 4, confirmed in perfect-normality-check-22.md, section 5, t > aleph_1 S without MA(aleph_1)'}
 - {id: tree-by-tree-tower-qset-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-16.md, section 5, confirmed in perfect-normality-check-22.md, section 6, cell 1 Q S'}
 - {id: tree-by-tree-hechler-qset-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-16.md, section 5, confirmed in perfect-normality-check-22.md, section 6, cell 5 Q S'}
+- {id: canjar-qset-tree-by-tree-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-18.md, section 1, confirmed in perfect-normality-check-24.md, cell 3 Q S'}
+- {id: universal-trees-random-cohen-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-18.md, section 2 and 3, confirmed with repairs in perfect-normality-check-24.md, cell 7 power S'}
+- {id: universal-trees-ultrafilter-notree-power, values: '~BN, X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-check-24.md, section 4 (after the sketch in perfect-normality-18.md, section 4), confirmed with one small repair in perfect-normality-20.md, section 4, cell 3 power S'}
+- {id: universal-trees-ultrafilter-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-check-24.md, section 4 (after the sketch in perfect-normality-18.md, section 4), confirmed with one small repair in perfect-normality-20.md, section 4, cell 3 plain S'}
 principles:
 - {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
 - {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}
 - {code: OZ, name: an Ostaszewski space, definition: 'a locally compact, noncompact Hausdorff topology on omega_1 with open countable initial segments in which every closed set is compact or co-countable'}
-- {code: WB, name: a weak diamond for Borel sequences, definition: 'for each sequence of Borel subsets A_gamma of Cantor space, gamma < omega_1, there is g from omega_1 to 2 such that no real b satisfies, for all gamma, g(gamma) = 1 iff b in A_gamma'}
 # Rules for the new codes, to be moved to rules: once the codes are accepted:
 #   'SO => ~K' (section 3, checked), '~O => SO' (theorem S(a)), 'CN => ~L' (published, Plebanek)
 #   'OZ => SO', 'OZ => ~N' (perfect-normality-2.md, theorem 5.1)

@@ -264,20 +264,15 @@ private theorem exists_cover_pred [NoMaxOrder L] [WellFoundedLT X] (hN : IsSyste
   obtain ⟨i, hi, hpi⟩ := hk q (hFd hq) p hpq
   exact ⟨i, hi.trans_le (Finset.le_sup hq), hpi⟩
 
-/-- **The step of the construction.** -/
-theorem exists_isTwoRows [NoMaxOrder L] [WellFoundedLT X] (hN : IsSystem N)
-    (hS : ∀ x < d, IsTreeStage P lev (fun _ ↦ ∅) N x (N x)) : ∃ R, IsTwoRows P lev N d R := by
-  obtain ⟨R, hR⟩ := hT.exists_isTreeStage hN hS
-  by_cases hd : IsSuccLimit (lev d)
-  · exact ⟨fun _ ↦ R, fun _ ↦ hR, fun h ↦ (h hd).elim⟩
-  rcases (Iio d).eq_empty_or_nonempty with he | hne
-  · exact ⟨fun _ ↦ R, fun _ ↦ hR, fun _ B hBd hB ↦
-      (hB (finite_empty.subset (he ▸ hBd))).elim⟩
-  obtain ⟨x, hx⟩ := (hT.countable_Iio d).exists_eq_range hne
+/-- A row at `d` which satisfies the requirements and its complementary row are two rows at `d`. -/
+private theorem isTwoRows_coRow [NoMaxOrder L] [WellFoundedLT X] {x : ℕ → X} (hN : IsSystem N)
+    (hS : ∀ x < d, IsTreeStage P lev (fun _ ↦ ∅) N x (N x)) (hd : ¬ IsSuccLimit (lev d))
+    (hR : IsTreeStage P lev (fun _ ↦ ∅) N d R) (hx : range x = Iio d) :
+    IsTwoRows P lev N d fun i ↦ bif i then R else coRow N (fun j ↦ (x j, 0)) R d := by
   let c : ℕ → X × ℕ := fun j ↦ (x j, 0)
   have hcd (j : ℕ) : (c j).1 < d := (hx ▸ mem_range_self j : x j ∈ Iio d)
   have hc (y : X) (hy : y < d) : ∃ i, y ∈ N (c i).1 (c i).2 := by
-    obtain ⟨j, rfl⟩ := (hx ▸ hy : y ∈ range x)
+    obtain ⟨j, rfl⟩ := (hx.symm ▸ hy : y ∈ range x)
     exact ⟨j, (hN _).mem _⟩
   have hH (b : X) (h : Set X) (hb : Cones P lev b h) (y : X) (hy : y ∈ h) : y < b := by
     obtain ⟨a, v, -, -, hba, -, rfl⟩ := hb
@@ -291,34 +286,56 @@ theorem exists_isTwoRows [NoMaxOrder L] [WellFoundedLT X] (hN : IsSystem N)
     · exact ht hpt
     · obtain ⟨i, hi, hpi⟩ := hn p hp hpt
       exact hpn i hi hpi
-  refine ⟨fun i ↦ bif i then R else coRow N c R d, fun i ↦ ?_, fun _ B hBd hB ↦ ?_⟩
+  refine ⟨fun i ↦ ?_, fun _ B hBd hB ↦ ?_⟩
   · cases i
     exacts [hR', hR]
   · rcases acc_or_acc hN hR.stage hcd hBd hB with h | h | h
     exacts [Or.inl h, Or.inr ⟨true, h⟩, Or.inr ⟨false, h⟩]
 
+/-- **The step of the construction.** -/
+theorem exists_isTwoRows [NoMaxOrder L] [WellFoundedLT X] (hN : IsSystem N)
+    (hS : ∀ x < d, IsTreeStage P lev (fun _ ↦ ∅) N x (N x)) : ∃ R, IsTwoRows P lev N d R := by
+  obtain ⟨R, hR⟩ := hT.exists_isTreeStage hN hS
+  by_cases hd : IsSuccLimit (lev d)
+  · exact ⟨fun _ ↦ R, fun _ ↦ hR, fun h ↦ (h hd).elim⟩
+  rcases (Iio d).eq_empty_or_nonempty with he | hne
+  · exact ⟨fun _ ↦ R, fun _ ↦ hR, fun _ B hBd hB ↦
+      (hB (finite_empty.subset (he ▸ hBd))).elim⟩
+  obtain ⟨x, hx⟩ := (hT.countable_Iio d).exists_eq_range hne
+  exact ⟨_, hT.isTwoRows_coRow hN hS hd hR hx.symm⟩
+
+omit hT in
 /-- **Systems given by a function to `Bool`.** Each function `g` from the points to `Bool` gives a
-system which satisfies the requirements at each node. The row at `d` depends only on the values of
-`g` up to `d`. If `d` is not of limit level, then each infinite set of earlier points accumulates
-below `d` or, for one of the two possible values of `g d`, at `d`. -/
-theorem exists_isSystem_bool [NoMaxOrder L] [WellFoundedLT X] :
+system which satisfies the requirements at each node, if a step `S` of the construction is given.
+The row at `d` depends only on the values of `g` up to `d`, and it is the row which the step gives
+for the earlier rows. If `d` is not of limit level, then each infinite set of earlier points
+accumulates below `d` or, for one of the two possible values of `g d`, at `d`. -/
+theorem exists_isSystem_bool_of_step [WellFoundedLT X]
+    (S : X → (X → ℕ → Set X) → Bool → ℕ → Set X)
+    (hS : ∀ d N, IsSystem N → (∀ x < d, IsTreeStage P lev (fun _ ↦ ∅) N x (N x)) →
+      IsTwoRows P lev N d (S d N)) :
     ∃ N : (X → Bool) → X → ℕ → Set X, (∀ g, IsSystem (N g)) ∧
       (∀ g d, IsTreeStage P lev (fun _ ↦ ∅) (N g) d (N g d)) ∧
       (∀ g g' d, (∀ x ≤ d, g x = g' x) → N g d = N g' d) ∧
-      ∀ g d, ¬ IsSuccLimit (lev d) → ∀ B ⊆ Iio d, B.Infinite →
+      (∀ g d, ¬ IsSuccLimit (lev d) → ∀ B ⊆ Iio d, B.Infinite →
         (∃ x < d, ∀ n, (N g x n ∩ B).Infinite) ∨
-          ∃ i, ∀ n, (N (Function.update g d i) d n ∩ B).Infinite := by
+          ∃ i, ∀ n, (N (Function.update g d i) d n ∩ B).Infinite) ∧
+      ∀ g d, N g d = S d (fun x n ↦ {y | y ∈ N g x n ∧ x < d ∨ y = x ∧ ¬ x < d}) (g d) := by
   classical
   -- the sets of the points below `d`, with isolated points above
   let G (d : X) (f : ∀ x < d, ℕ → Set X) (x : X) (n : ℕ) : Set X :=
-    if h : x < d then f x h n else {x}
+    {y | (∃ h : x < d, y ∈ f x h n) ∨ y = x ∧ ¬ x < d}
   let F (g : X → Bool) (d : X) (f : ∀ x < d, ℕ → Set X) : ℕ → Set X :=
-    if h : ∃ R, IsTwoRows P lev (G d f) d R then h.choose (g d) else fun _ ↦ {d}
+    S d (G d f) (g d)
   let N (g : X → Bool) : X → ℕ → Set X := wellFounded_lt.fix (F g)
   have hNF (g : X → Bool) (d : X) : N g d = F g d fun x _ ↦ N g x := wellFounded_lt.fix_eq _ _
   have hE {g : X → Bool} {d x : X} (hx : x < d) : G d (fun x _ ↦ N g x) x = N g x := by
     funext n
-    simp [G, hx]
+    ext y
+    simp [G, hx, hx.not_ge]
+  have hG {d x : X} {f : ∀ x < d, ℕ → Set X} (hx : ¬ x < d) (n : ℕ) : G d f x n = {x} := by
+    ext y
+    simp [G, hx, not_lt.mp hx]
   have hloc (g g' : X → Bool) (d : X) (h : ∀ x ≤ d, g x = g' x) : N g d = N g' d := by
     induction d using WellFoundedLT.induction with
     | ind d ih =>
@@ -327,16 +344,17 @@ theorem exists_isSystem_bool [NoMaxOrder L] [WellFoundedLT X] :
       rw [hNF, hNF, he]
       simp only [F, h d le_rfl]
   -- the two rows at `d` are the rows for the two values of `g d`
-  have hrows (g : X → Bool) (d : X) (h : ∃ R, IsTwoRows P lev (G d fun x _ ↦ N g x) d R) :
+  have hrows (g : X → Bool) (d : X)
+      (h : IsTwoRows P lev (G d fun x _ ↦ N g x) d (S d (G d fun x _ ↦ N g x))) :
       IsTwoRows P lev (N g) d fun i ↦ N (Function.update g d i) d := by
-    have he (i : Bool) : N (Function.update g d i) d = h.choose i := by
+    have he (i : Bool) : N (Function.update g d i) d = S d (G d fun x _ ↦ N g x) i := by
       have hb : (fun x (_ : x < d) ↦ N (Function.update g d i) x) = fun x _ ↦ N g x :=
         funext fun x ↦ funext fun hx ↦ hloc _ _ x fun y hy ↦
           Function.update_of_ne (hy.trans_lt hx).ne _ _
       rw [hNF, hb]
-      simp only [F, dite_eq_left h, Function.update_self]
+      simp only [F, Function.update_self]
     simp only [he]
-    exact h.choose_spec.congr fun x hx ↦ hE hx
+    exact h.congr fun x hx ↦ hE hx
   have key (g : X → Bool) (d : X) :
       IsTwoRows P lev (N g) d fun i ↦ N (Function.update g d i) d := by
     induction d using WellFoundedLT.induction with
@@ -351,7 +369,8 @@ theorem exists_isSystem_bool [NoMaxOrder L] [WellFoundedLT X] :
       have hsys : IsSystem (G d fun x _ ↦ N g x) := fun x ↦ by
         by_cases hx : x < d
         · exact (hE' x hx).stage.isRow
-        · have hs (n : ℕ) : G d (fun x _ ↦ N g x) x n = {x} := by simp [G, hx]
+        · have hs (n : ℕ) : G d (fun x _ ↦ N g x) x n = {x} :=
+            hG (f := fun x _ ↦ N g x) hx n
           refine ⟨fun n ↦ hs n ▸ rfl, fun {n b} hb ↦ ?_, fun {m n} _ ↦ by rw [hs, hs],
             fun {b} hb ↦ ⟨0, ?_⟩, fun m n ↦ ⟨∅, by simp, by simp [hs]⟩⟩
           · rw [hs] at hb
@@ -360,14 +379,31 @@ theorem exists_isSystem_bool [NoMaxOrder L] [WellFoundedLT X] :
             intro hxb
             by_cases hbd : b < d
             · exact ((hE' b hbd).stage.le hxb).not_gt hb
-            · rw [show G d (fun x _ ↦ N g x) b 0 = {b} by simp [G, hbd]] at hxb
+            · rw [hG (f := fun x _ ↦ N g x) hbd] at hxb
               exact hb.ne' hxb
-      exact hT.exists_isTwoRows hsys hE'
+      exact hS d _ hsys hE'
   have hst (g : X → Bool) (d : X) : IsTreeStage P lev (fun _ ↦ ∅) (N g) d (N g d) := by
     have h := (key g d).stage (g d)
     rwa [Function.update_eq_self] at h
-  exact ⟨N, fun g d ↦ (hst g d).stage.isRow, hst, hloc,
-    fun g d hd B hBd hB ↦ (key g d).acc hd hBd hB⟩
+  refine ⟨N, fun g d ↦ (hst g d).stage.isRow, hst, hloc,
+    fun g d hd B hBd hB ↦ (key g d).acc hd hBd hB, fun g d ↦ (hNF g d).trans ?_⟩
+  simp only [F, G, exists_prop, and_comm]
+
+/-- **Systems given by a function to `Bool`.** Each function `g` from the points to `Bool` gives a
+system which satisfies the requirements at each node, as in `exists_isSystem_bool_of_step`. -/
+theorem exists_isSystem_bool [NoMaxOrder L] [WellFoundedLT X] :
+    ∃ N : (X → Bool) → X → ℕ → Set X, (∀ g, IsSystem (N g)) ∧
+      (∀ g d, IsTreeStage P lev (fun _ ↦ ∅) (N g) d (N g d)) ∧
+      (∀ g g' d, (∀ x ≤ d, g x = g' x) → N g d = N g' d) ∧
+      ∀ g d, ¬ IsSuccLimit (lev d) → ∀ B ⊆ Iio d, B.Infinite →
+        (∃ x < d, ∀ n, (N g x n ∩ B).Infinite) ∨
+          ∃ i, ∀ n, (N (Function.update g d i) d n ∩ B).Infinite := by
+  choose! S hS using fun (d : X) (N : X → ℕ → Set X)
+    (h : IsSystem N ∧ ∀ x < d, IsTreeStage P lev (fun _ ↦ ∅) N x (N x)) ↦
+      hT.exists_isTwoRows h.1 h.2
+  obtain ⟨N, h₁, h₂, h₃, h₄, -⟩ :=
+    exists_isSystem_bool_of_step S fun d N hN h ↦ hS d N ⟨hN, h⟩
+  exact ⟨N, h₁, h₂, h₃, h₄⟩
 
 end IsLevelTree
 

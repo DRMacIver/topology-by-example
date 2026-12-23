@@ -253,6 +253,12 @@ rules:
 - {rule: 'Co => K', theorem: TopologyByExample.UniverseProperty.Co_imp_K}
 - {rule: 'Co => Hp', theorem: TopologyByExample.UniverseProperty.Co_imp_Hp}
 - {rule: 'IS, ~BN => ~I', theorem: TopologyByExample.UniversePrinciple.IS_imp_not_I}
+- {rule: 'X => WB', theorem: TopologyByExample.UniverseRules.X_imp_borelGuessesMissed}
+- {rule: 'WB => E', theorem: TopologyByExample.UniverseRules.borelGuessesMissed_imp_E}
+- {rule: 'WB, ~O => ~N', theorem: TopologyByExample.UniverseRules.borelGuessesMissed_not_O_imp_not_N}
+- {rule: 'IS => SN', theorem: TopologyByExample.UniversePrinciple.IS_imp_sequenceFreeNodes}
+- {rule: 'SN, ~BN => ~I', theorem: TopologyByExample.UniversePrinciple.sequenceFreeNodes_imp_not_I}
+- {rule: 'CL => ~L', theorem: TopologyByExample.UniverseRules.compactLSpacePrinciple_imp_not_L}
 - {rule: 'martins-axiom-aleph-one, C2 => ~MB', theorem: TopologyByExample.UniversePrinciple.C2_and_MA1_imp_not_MB}
 - {rule: 'NE, C2 => ~MB', theorem: TopologyByExample.UniversePrinciple.C2_and_NE_imp_not_MB}
 - {rule: 'GK => Hp', theorem: TopologyByExample.CoherentNormality.ColouringPrinciple.hp}
@@ -743,6 +749,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_largeTowerNumber_noTree_sigmaCentredNSVTower, profile: realised_largeTowerNumber_noTree, also: 'C2, NS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_tree_smallHitting, profile: realised_hechler_qset_tree, also: 'C2, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_noTree_smallHitting, profile: realised_hechler_qset_noTree, also: 'C2, SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_qset_not_hitting, profile: realised_hechler_qset_tree, also: 'C2, ~HS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_qset_not_hitting, profile: realised_hechler_qset_noTree, also: 'C2, ~HS'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

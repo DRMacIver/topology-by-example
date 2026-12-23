@@ -221,4 +221,21 @@ which M(D) without dominating reals cannot have for all S. Or one keeps "{s : y_
 * The repairs of Propositions 24 and 25 in property-I-check-7c.md (items 1 to 3) are right and needed.
 * values-I.yaml: two entries added, `sealed-laver-property-plain` and `sealed-cohen-qset`, both `checked: false`. The table tool then shows no conflict and 22 rows with s > aleph1 without a value of I.
 
+## 14. Repair of Proposition 27 (from property-I-check-7d.md, R1-R3; second reading by me)
+
+**Two steps of section 9 are wrong as written.** (d)/(f): one ordinal xi for all blocks is chosen after q, but q depends on xi. (c): a node t of type 2 can have one uncontrolled step, for which no node of T^d can stand in. The Claim in (d) is correct but no longer used. The proof is to be read with these replacements:
+* **R1, instead of the thinning in (c).** For an uncountable set Z of k-tuples in N there is an uncountable Z' inside Z in N such that each nonconstant coordinate i has (1) countably many values v^a(u_i), u in Z', for every a, or (2) some a_i with u -> v^{a_i}(u_i) injective on Z'.
+ When Z is activated, first pass to the members with a margin and thin them so; then extend the domain to contain T^{a_i} and T^{d(Z')} and the constant nodes, and add the promise for Z'. In case (2) all but countably many u have their part inside T^d already in T^{a_i}, so nothing changes at u_i later. In case (1) u_i is of type 1, and g_{u_i} <= h + n for some n.
+* **R2, instead of B_xi.** Each block has one more parameter, an increasing x in omega^omega. Phi(trace,x) takes up each promise at infinitely many numbers j; from the j-th activation on, F contains the nodes with number at most h(m') + x(j). What happens before the j-th activation uses x|j only. The result is generic over N[trace] for every x.
+ For M, a suitable x is found in the model after M(D) by recursion, with values in any given infinite set and any given finite initial part: x(j) is at least the number n_j of an uncountable W_j inside the j-th thinned set.
+* **R3, instead of (e), (f).** In P\* the real x is added by Mathias forcing. q\*, c(N,d) and the system q\*\* are fixed before M. For M, q is defined coordinate by coordinate, x being a name as in R2 inside the set (stem, A) which q\*\* gives at this coordinate.
+
+*Second reading: R1, R2, R3 are CORRECT.* What I tried to break:
+(i) *R1 (2).* If s < u_i is in T^d and not in T^{a_i}, then v^{a_i}(u_i) <= s is in T^d, as T^d is closed under restriction; this happens for countably many u only, by injectivity. Correct. The new promise is a condition because Z' consists of tuples with a margin and the domain has been extended beyond d(Z').
+(ii) *R1 (1).* The countable sets of values are in N, hence inside M, so g_{u_i} is defined on all of d and lies in W0 (u_i is a node of T); n is constant on an uncountable set, for all coordinates together.
+(iii) *R2, circularity.* n_j depends on the j-th thinned set, on the final sets W_{j'} (j' < j) and on the finite set of new nodes to be avoided, which is listed from the W_{j'}, j' < j. All are fixed by x|j. Correct. The finitely many j below the length of the stem are harmless as each promise returns.
+(iv) *R2: is x allowed to be a non-generic real for M?* x is not part of G; it only selects one of the filters. Later coordinates of q\*\* depend on x, which is a name in the iteration at that point. Correct.
+(v) *R3: absoluteness.* The statements concern a countable K and codes, and are at most Pi^1_2. Correct. At limits the conditions of K are chosen by functions of the trace, so an obeying trace meets the dense sets of K.
+**So Proposition 27 holds, with two readers for the repaired proof.**
+
 This file was written by Claude (Anthropic's AI model).
