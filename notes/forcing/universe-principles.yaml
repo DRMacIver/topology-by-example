@@ -69,6 +69,8 @@ principles:
 - {code: SN, name: a node system without convergent sequences, lean: IndependentSplitting.SequenceFreeNodes, model: SequenceFreeNodesIn.exists_sentence}
 - {code: CL, name: the compact L-space principle, lean: CompactLSpaces.CompactLSpacePrinciple, model: CompactLSpaceIn.exists_sentence}
 - {code: FT, name: a traced filtration of the reals, lean: SetTheory.TracedFiltration, model: TracedFiltrationIn.exists_sentence}
+- {code: FP, name: free sequences of pairs for splitting relations, lean: SplittingFarHasFreeSequence, model: SplittingFarHasFreeSequenceIn.exists_sentence}
+- {code: AI, name: automorphisms induced by almost permutations, lean: TrivialAutomorphisms.AutomorphismsInduced, model: AutomorphismsInducedIn.exists_sentence}
 - {code: IS, name: independent splitting along nodes, lean: UniversePrinciple.IS, model: IndependentSplittingIn.exists_sentence}
 - {code: GK, name: the colouring principle of Gruenhage and Koszmider, lean: CoherentNormality.ColouringPrinciple, model: ColouringPrincipleIn.exists_sentence}
 - {code: SE, name: the separation principle, lean: CoherentNormality.SeparationPrinciple, model: SeparationPrincipleIn.exists_sentence}
@@ -152,6 +154,8 @@ rules:
 - {rule: 'X => WB', kind: lean}
 - {rule: 'WB => E', kind: lean}
 - {rule: 'WB, ~O => ~N', kind: lean}
+- {rule: 'FP => SA', kind: lean}
+- {rule: 'AI => Tr', kind: lean}
 - {rule: 'IS => SN', kind: lean}
 - {rule: 'SN, ~BN => ~I', kind: lean}
 - {rule: 'CL => ~L', kind: lean}
@@ -210,4 +214,13 @@ variants: []
 # attempts to realise it and to exclude it: at least 30 minutes of recorded work on each side, by
 # different approaches. Every combination containing the values depends on the question.
 # Fields: values, realise and exclude (minutes), log (the file and section with the dated attempts), stops.
-open: []
+open:
+- values: 'Al, ~E, Hu, ~R, Z'
+  realise: 48
+  exclude: 34
+  log: >-
+    al-6B.md, "For the list of open questions"
+  stops: >-
+    Realising, a coding of the Q-set which keeps omega-hitting families while the set does not become
+    strong measure zero. Excluding, choosing one escape for aleph_1 thin sets from the uniformly
+    continuous codes that the Q-set gives.

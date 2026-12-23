@@ -5,7 +5,13 @@ No claim is made that anything here is new, or open in the literature.
 
 ## Status
 
-**Not settled.** What this round gives:
+**Not settled.** Second session, details below:
+
+- With b > aleph1, a Q-set X of size aleph1 is strong measure zero if and only if cov(M) > aleph1 (Theorem 7).
+- A Laver-type poset codes subsets of X after dominating reals and keeps omega-hitting families (Theorem 8). It makes X strong measure zero, so its iteration has cov(M) = aleph2 and is not in 6B.
+- The paragraph for the list of open questions is near the end.
+
+First session:
 
 - Plan JL (menger-alpha-7.md) cannot work: the Judah-Shelah coding adds a Cohen real once a dominating real is present (Lemma 1).
 - Lemma R27 of menger-alpha-7.md is wrong (Lemma 2). A correct remnant is Lemma 3.
@@ -13,7 +19,7 @@ No claim is made that anything here is new, or open in the literature.
 - Borel's conjecture follows from b > aleph1, "all sets of size aleph1 are Q-sets" and one strong witness (Lemma 6).
 - The Laver-type route is reduced to a question about one coideal (Lemma 4, Question K).
 
-The requested 30 minutes per side were **not** reached, and the log below is not one `date` pair per approach. See "Log".
+Time: this note alone does not reach 30 minutes per side; together with menger-alpha-7.md it does (34.4 refuting, 48.4 realising). First-session blocks are not one `date` pair per approach. See "Log".
 
 ## Notation
 
@@ -156,6 +162,55 @@ I did not find or read 'Mapping a set of reals onto the reals' beyond downloadin
 - *Realising, bounded limsup creatures with a default label.* The fusion that meets dense sets must pass single labels. A single label is wrong at uncountably many xi outside the submodel. With small labels instead, the generic itself captures uncountably many x_xi, so X stops avoiding slaloms for the next step.
 - *Realising, making X tower-like again at each stage.* This makes X strong measure zero for the lengths of that stage. Doing it cofinally often would make X strong measure zero in the end, against Borel's conjecture. GUESS: argued only for the form "z_k agrees with x_xi up to f(k) infinitely often, for all f of the stage".
 
+## Second session (04:37:43 on): one theorem, one poset, and why they do not meet
+
+### Theorem 7. X and cov(M) (PROVED HERE)
+*Let b > aleph1 and let X, contained in 2^omega, be a Q-set of size aleph1. Then X has strong measure zero (SMZ) if and only if cov(M) > aleph1.*
+
+(a) **Universality.** *Every map phi : X -> 2^omega is uniformly continuous on each of countably many pieces covering X.*
+Proof. For each n the two sets {x : phi(x)(n) = i} are F_sigma in X. By reduction they are the traces of disjoint F_sigma sets, so of increasing unions of compact F(n,0,m) and F(n,1,m), with F(n,0,m) and F(n,1,m') always disjoint. Let h_x(n) be the least m with x in F(n,phi(x)(n),m). As b > aleph1, one g dominates all h_x. Let g_i be the finite changes of g and X_i = {x : h_x <= g_i}. On X_i the bit phi(x)(n) is decided by which of two disjoint compact sets contains x, so by x|k for some k = k(i,n). QED
+
+(b) *X SMZ implies cov(M) > aleph1.* Uniformly continuous images and countable unions keep SMZ. So by (a) every set of size aleph1 in 2^omega, or in a product of finite sets S_k, is SMZ. Let K_xi, xi < aleph1, be closed nowhere dense. By b > aleph1 there is d such that for each xi and almost all k, each string in 2^{d(k)} has an extension in 2^{d(k+1)} whose cone misses K_xi. Let u_xi(k) : 2^{d(k)} -> 2^{d(k+1)} choose such extensions. The set of all u_xi is SMZ, so there is z with z(k) = u_xi(k) for infinitely many k, for every xi. Define c by c|d(k+1) = z(k)(c|d(k)) (any extension if this is not one). Then c is in no K_xi. So fewer than aleph2 meagre sets do not cover 2^omega.
+
+(c) The converse is Rothberger's theorem: sets of size < cov(M) are SMZ (MEMORY). QED
+
+*Consequences.*
+- In every row with b > aleph1, cov(M) = aleph1 and a Q-set X of size aleph1, X is not SMZ. Borel's conjecture is not needed for this. So a coding that makes X small in this sense cannot lead to 6B Q, nor to the rows without BC.
+- T* with "cov(M) = aleph1" becomes: *if b > aleph1 and X is a Q-set of size aleph1 that is not SMZ, then nu > aleph1.*
+
+### Theorem 8. A coding that keeps omega-hitting families (PROVED HERE, one reader)
+Let A be a proper subset of X. **The poset L_A.** A condition is a tree T of finite sequences of strings from 2^{<omega}, with a stem. For t in T let E_t be the set of successors. There is a countable Z contained in X \ A, and for each t in T a function b_t from the nodes above t to omega1 (a *run*), such that each y in X \ A is *reached from t*. This is defined by recursion along decreasing ordinals: y is reached at s if y|n is in E_s for infinitely many n, or if for some z in Z there are infinitely many n with z|n in E_s, b_t(s^z|n) < b_t(s), and y reached at s^z|n. Order: inclusion. Let (sigma_k) be the generic branch.
+
+1. *Coding.* For x in A, delete all successors that are initial segments of x. Each z in X \ A loses only finitely many, so this is a condition. Hence x extends only finitely many sigma_k. Each y in X \ A extends infinitely many.
+2. *Pure decision.* Call t i-good if T_t has an extension with the same stem forcing the value i. If t^z|n is i-good for infinitely many n, for one z in X \ A, then t is i-good: use only these successors. So at a node that is not good, each z in X \ A has only finitely many good successors. Deleting all good successors keeps all runs. The result is a condition without good nodes, a contradiction. The same argument serves names with finitely many values.
+3. *Proper.* Let N be countable, T in N. For dense D in N, 2. shows that T_t has a pure extension with a well-founded front of nodes u such that the part above u is in D and in N. Alternate this step with the following one. From a front node u keep all s along which the run b_u decreases, and all successors of these s. This part is well-founded, each y in X \ A is reached inside it, also those outside N, and its end nodes carry conditions in N. The fused tree has runs, given by ranks of these well-founded parts, and is N-generic.
+4. *(H).* Let h hit all infinite sets in N, and let E' in N be a name of an infinite set. Call a node ready if it has a pure extension using one sequence z|n, whose n-th part decides min(E' \ k) = v_n with v_n -> infinity, or if infinitely many m can be forced into E' by pure extensions. As in 2., from every node a pure extension has a well-founded front of ready nodes, in N. At a ready node keep only the n with v_n in h (or choose one m in h). So some q forces that h hits N[G].
+
+*Consequence.* Over CH, iterate L_A (all A) and Laver forcing with countable supports, omega2 steps. (H) passes through the iteration. So SH, hence HS and Al, hold, with a Q-set of size aleph1 and b = c = aleph2. Also s = aleph1: if S splits N, then S and its complement both hit N, so both hit N[G].
+
+*Why this is not 6B Q.* At a node of level k one may delete all strings shorter than f(k). So L_A covers X \ A by intervals of any lengths given in the ground model. Doing this for A empty cofinally often makes X SMZ. By Theorem 7, cov(M) = aleph2.
+
+*Answer to Question K, first half.* Codings that keep omega-hitting families exist, also after dominating reals. The whole difficulty is cov(M).
+
+### Attempts to change L_A so that X stays not SMZ
+- *Larger clopen sets.* Use neighbourhoods of finite subsets of X \ A in place of single strings. A name can list one short interval around each point, so X \ A is still covered. One needs compact K disjoint from A with K n X not small. Pieces like that need not exist for an uncoded A.
+- *Points (i,j) for an eventually different X in a product of finite P_i.* The generic is a sequence of points (i_k,j_k), and y is met if y(i_k) = j_k. Theorem 8 works as before. Suppose the first step starts from X random enough (each ground model sequence of half-size sets U_i contains almost all values of only countably many y in X). Then a single step does not seem to make X small (sketch only).
+- *It breaks at later steps.* Let u : X -> product of S_k be arbitrary in an earlier model, and let codes f_{k,tau} for the sets {y : u_y(k) = tau} exist already. A condition may choose its k-th successors inside the union over tau of f_{k,tau}. A point then reveals tau. The generic sequence of labels agrees infinitely often with every u_y, y in X \ A, and gives a real Cohen over the earlier model as in 7 (b).
+- *Fat successor sets.* To forbid this confinement, require the sets used for the y outside N to be fat.
+  - If "fat" means "contains almost all values of every y", every nowhere dense set can be left, and Cohen reals appear.
+  - If "fat" means "half of the values", pure decision needs that no sequence of half-size sets on an infinite I catches uncountably many y. The thinning used for (H) destroys this after one step: a name (i_k,U_k) with U_k chosen along the sequences z catches uncountably many y.
+  - If all successor sets are fat, as in the library's measured creatures, single points can be removed. Then the generic escapes thin families, and (H) fails.
+- *One-sided coding of property-B-proof-side-10.md.* L_A is one-sided. The tower form (section 2 there) needs d = aleph1. The label form (section 3 there) removes single labels at bounded cost, so it escapes thin families like the library's. One-sidedness helps with b > aleph1 but not with cov(M).
+- *Start from MA and add aleph1 random reals.* This gives b = aleph2 and s = cov(M) = aleph1. But {i < omega1 : the i-th random real begins with 0} is a random subset of omega1. No code from countably many coordinates gives it, so old sets are not Q-sets.
+
+### Attempts to prove T*
+- *Thin hitting family as a Q-set, with codes for all maps on it.* By 7 (a) every map from a hitting family H to a compact space is read from t|m on compact pieces F. I tried to pair H with a family that no single z meets infinitely often, and to read an escape or such a z from the codes. The value t(j) need not say anything about the coded values: F can have full projections at almost all levels. No contradiction.
+- *Pairs.* For eta < omega1 let E_eta escape all t_xi, xi < eta, and code eta -> E_eta. Gluing countably many E_eta with b > aleph1 escapes only countably many t_xi. An argument for all xi would need a pseudo-intersection of length omega1.
+- *Point of failure.* Both hypotheses have the same form. nu = aleph1 says "each thin E is met infinitely often by some t in H". X not SMZ says "for suitable lengths, each sequence of intervals misses some x in X". The Q-set gives codes for all maps between X and H, but no selection from the codes. The step from codes to a selection is what the generic in L_A does.
+
+## For the list of open questions
+**Row 6B Q (with or without a Souslin tree).** *Is it consistent that there is an uncountable Q-set, c = 2^aleph1 = b = aleph2, s = cov(M) = aleph1, Borel's conjecture, and every alpha_2 space is alpha_1 (Al)? Equivalently (menger-alpha.md 4.7): can HS hold there, that is, does every omega-hitting family have a hitting subfamily of size aleph1?* The models we have satisfy ~HS, so ~Al is settled as consistent and only Al is open for us. Minutes from `date`, reading and later refuted approaches included: refuting 29.9 (menger-alpha-7.md) + 4.5 (this note) = 34.4; realising 30.2 + 18.2 = 48.4; a further 25.1 minutes in blocks that mixed both sides and are counted for neither. *Realising stops here:* L_A (Theorem 8) codes subsets of X after dominating reals and keeps omega-hitting families, but it makes X strong measure zero, and with b > aleph1 this forces cov(M) = aleph2 (Theorem 7). Needed is a coding that keeps omega-hitting families while X stays not SMZ. Conditions that may shrink to thin sets can be confined to earlier codes and add Cohen reals; conditions that may not shrink let the generic avoid thin families. *Refuting stops here:* one would have to show in ZFC that a Q-set X of size aleph1 that is not SMZ, with b > aleph1, gives nu > aleph1, that is, every aleph1 thin sets have a common escape. The Q-set yields uniformly continuous codes for all maps on X, but no way to select from the codes one escape for all aleph1 sets.
+
 ## Log (from `date`, UTC, 2026-12-23)
 
 | from | to | seconds | content | side |
@@ -167,8 +222,28 @@ I did not find or read 'Mapping a set of reals onto the reals' beyond downloadin
 | 04:23:56 | 04:27:25 | 209 | one Laver real over MA; Lemmas 5 and 6 | realising |
 | 04:28:39 | 04:29:38 | 59 | Question K for filters | refuting |
 
-- Total: 1666 s, about 28 minutes for both sides together, reading included. I stopped here because the last approach returned to its start, not because the time was reached. Neither side has 30 recorded minutes.
-- In the second and third blocks I moved between the sides without calling `date`. I have no honest split for them, so I give none.
-- So the time condition for calling the question open in `universe-principles.yaml` is not met by this note.
+First session: 1666 s. Clear: refuting 110 s, realising 406 s. The other 1150 s mixed both sides without `date` in between.
+
+Second session. "Label" is the side chosen at the start, "counted" is what the block became.
+
+| from | to | seconds | content | label | counted |
+|---|---|---|---|---|---|
+| 04:37:43 | 04:41:48 | 245 | Laver-type trees with density requirements; codes for maps | realise | realise |
+| 04:41:48 | 04:45:24 | 216 | ranks, pure decision, (H) | realise | realise |
+| 04:45:24 | 04:46:50 | 86 | recheck; X becomes SMZ | realise | mixed |
+| 04:47:09 | 04:48:43 | 94 | larger clopen sets | realise | realise |
+| 04:48:43 | 04:50:25 | 102 | is every such coding small? became the points (i,j) | refute | mixed |
+| 04:50:25 | 04:51:58 | 93 | preserving smallness of X; became Theorem 7 | realise | mixed |
+| 04:51:58 | 04:53:27 | 89 | T*, hitting family as a Q-set | refute | refute |
+| 04:53:27 | 04:55:01 | 94 | runs in the conditions; later steps, confinement | realise | realise |
+| 04:55:01 | 04:56:15 | 74 | confinement as an obstruction; fat successor sets | refute | mixed |
+| 04:56:15 | 04:56:39 | 24 | T*, pairs | refute | refute |
+| 04:56:39 | 04:57:00 | 21 | MA and random reals | realise | realise |
+| 04:57:00 | 04:57:18 | 18 | recheck of Theorems 7 and 8 | realise | realise |
+| 04:57:18 | 04:57:38 | 20 | T* restated through Theorem 7 | refute | refute |
+| 04:57:38 | 04:58:04 | 26 | check of that restatement (one version withdrawn) | refute | refute |
+
+- Second session: 1202 s, about 20 minutes. Counted: realising 688 s, refuting 159 s, mixed 355 s. The refuting side is short.
+- Totals with the 29.9 and 30.2 minutes of menger-alpha-7.md: refuting 34.4, realising 48.4, mixed 25.1.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
