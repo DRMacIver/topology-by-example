@@ -3796,6 +3796,7 @@ public import TopologyByExample.Spaces.WithGenericPoint
 public import TopologyByExample.Theorems.AbelianExceptionalPoints
 public import TopologyByExample.Theorems.AlexandrovBiconnectedCoherent
 public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
+public import TopologyByExample.Theorems.AlexandrovSections
 public import TopologyByExample.Theorems.AlmostDiscreteStructure
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
