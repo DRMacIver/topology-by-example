@@ -53,7 +53,8 @@ theorem codes_narrow (sh : Bool) : (splitBD true true true).AfterCohen.{u} sh :=
     rcases hB β hβ K hK with ⟨c, hc, e, he, -, h⟩ | ⟨c, hc, h, -⟩
     · exact .inr (h.imp (fun h ↦ ⟨c, hc, e, he, h.1⟩) fun h ↦ hW ▸ h.2)
     · exact .inl ⟨c, hc, h⟩
-  refine h.codeStep hr hFc fun G hG ↦ ?_
+  refine CodeAt.step (P := B.poset B.index_top) (h.codeAt hr hFc ?_)
+  intro G hG
   have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG

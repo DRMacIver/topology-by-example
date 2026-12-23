@@ -32,9 +32,13 @@ namespace TopologyByExample.Forcing.UniverseProfile.Pattern
 
 open TransitiveModel
 
-/-- Coding over Cohen with small bounding, splitting and uniformity. -/
-theorem codes_cohen (sh : Bool) : (splitBD true true false).AfterCohen.{u} sh := by
-  intro M₀ M d h
+/-- Keep the actual iteration and its preservation facts so other
+observations can be made in precisely the same extension. -/
+theorem Prepared.cohenBook {M₀ M : CTM.{u}} {d : EscapeData.{u}}
+    (h : Prepared M₀ M d) (sh : Bool) :
+    ∃ B : Book M, B.Ready d (ZFSet.prod rndBinSeqs d.F) sh ∧
+      B.Tame d (ZFSet.prod rndBinSeqs d.F) ∧
+      (splitBD true true false).CodeAt (M := M) sh (B.poset B.index_top) := by
   obtain ⟨j, hj, hJ⟩ := h.join
   have hd := h.data
   have hW := h.index
@@ -53,7 +57,8 @@ theorem codes_cohen (sh : Bool) : (splitBD true true false).AfterCohen.{u} sh :=
     intro β hβ hg K hK
     obtain ⟨c, hc, e, he, -, h⟩ := hNice β hβ hg K hK
     exact h.imp (fun h ↦ ⟨c, hc, e, he, h.1⟩) fun h ↦ hW ▸ h.2
-  refine h.codeStep hr hFc fun G hG ↦ ?_
+  refine ⟨B, hr, hTame, h.codeAt hr hFc ?_⟩
+  intro G hG
   have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
@@ -75,5 +80,11 @@ theorem codes_cohen (sh : Bool) : (splitBD true true false).AfterCohen.{u} sh :=
   have hcf := hL.colour
   rw [hW] at hcf hC
   exact isSigmaCentredIn_of_colours (M := M.carrier) _ h1 hc hcf hC
+
+/-- Coding over Cohen with small bounding, splitting and uniformity. -/
+theorem codes_cohen (sh : Bool) : (splitBD true true false).AfterCohen.{u} sh := by
+  intro M₀ M d h
+  obtain ⟨_, _, _, hc⟩ := h.cohenBook sh
+  exact hc.step
 
 end TopologyByExample.Forcing.UniverseProfile.Pattern

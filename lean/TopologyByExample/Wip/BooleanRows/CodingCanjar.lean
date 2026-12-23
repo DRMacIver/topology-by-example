@@ -65,7 +65,8 @@ theorem codes_canjar (sh : Bool) : (splitBD false true true).AfterCohen.{u} sh :
       · obtain ⟨c, hc, e, he, -, h⟩ := h K hK
         exact h.elim (fun h ↦ .inl ⟨c, hc, e, he, h.1⟩) fun h ↦ .inr (.inl (hW ▸ h.2))
       · exact .inr (.inr fun hu ↦ (h K hK hu).keep)) hAu
-  refine h.codeStep hr hFc fun G hG ↦ ?_
+  refine CodeAt.step (P := B.poset B.index_top) (h.codeAt hr hFc ?_)
+  intro G hG
   have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG

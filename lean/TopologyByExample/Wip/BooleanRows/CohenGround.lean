@@ -87,16 +87,20 @@ theorem prepared_cohen (hg : GCHIn M₀.carrier) (ht : ExistsBinarySouslinTreeIn
     cohenData_in hG, cohenData_escapes hG, ⟨j, hsub hj, hJ⟩,
     (cohenData_W hG).trans h1.symm, cohenData_L hG, cohenData_Z hG, cohenData_F hG⟩
 
+/-- The first stage as a reusable construction rule, retaining the original
+ground and the parameters of the Cohen family. -/
+theorem prepare_cohen :
+    CTM.Builds CommonGround (fun N : CTM.{u} => ∃ M₀ d, Prepared M₀ N d) := by
+  apply CTM.Builds.single
+  rintro W ⟨hg, ht⟩
+  refine ⟨addOne W, fun G hG => ⟨?_, W, _, prepared_cohen hg ht hG⟩⟩
+  exact (cohenPoset_splits aleph1In_mem
+    (omega_subset_aleph1In ZFSet.omega_zero)).strict hG
+
 /-- Use the two successive steps, retaining the final forcing. -/
 theorem AfterCohen.uniform (h : x.AfterCohen.{u} sh) :
     UniformlyPresented.{u} (x.coding sh) := by
-  have prep : CTM.Builds CommonGround (fun N : CTM.{u} => ∃ M₀ d, Prepared M₀ N d) := by
-    apply CTM.Builds.single
-    rintro W ⟨hg, ht⟩
-    refine ⟨addOne W, fun G hG => ⟨?_, W, _, prepared_cohen hg ht hG⟩⟩
-    exact (cohenPoset_splits aleph1In_mem
-      (omega_subset_aleph1In ZFSet.omega_zero)).strict hG
-  apply prep.step
+  apply prepare_cohen.step
   rintro N ⟨W, data, hp⟩
   exact (h hp).uniform (gchIn_implies_chIn hp.gch)
 
@@ -131,15 +135,15 @@ theorem ready (hI : I ∈ M.carrier)
 /-- All three iterations turn the Cantor space of the original ground into an
 uncountable Q-set, with large covering. The remaining inputs specify bounding,
 splitting, uniformity and preservation of the tree when requested. -/
-theorem codeStep {s n : Bool} (hr : B.Ready d I sh) (hi : IsCountableIn M.carrier I)
+theorem codeAt {s n : Bool} (hr : B.Ready d I sh) (hi : IsCountableIn M.carrier I)
     (hfit : ∀ G (hG : IsGeneric (B.poset B.index_top) G),
       (s ↔ SplittingNumberEqAleph1In (M.extend _ hG).carrier) ∧
       BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       (n ↔ ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier) ∧
       (¬ sh → ∀ T ∈ M.carrier, IsBinarySouslinTreeIn M.carrier T →
         IsBinarySouslinTreeIn (M.extend _ hG).carrier T)) :
-    (splitBD s true n).CodeStep sh M := by
-  refine CodeStep.of_small (by cases s <;> rfl) (B.poset B.index_top) fun G hG ↦ ?_
+    (splitBD s true n).CodeAt (M := M) sh (B.poset B.index_top) := by
+  refine CodeAt.of_small (by cases s <;> rfl) (B.poset B.index_top) fun G hG ↦ ?_
   have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
     ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG

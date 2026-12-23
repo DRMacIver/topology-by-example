@@ -28,12 +28,18 @@ namespace TopologyByExample.Forcing.UniverseProfile.Pattern
 
 open TransitiveModel
 
-/-- The last step forces the four remaining assertions used by `coding_of_ch`. -/
-@[expose] def CodeStep (x : Pattern) (sh : Bool) (M : CTM.{u}) : Prop :=
-  ∃ P : ForcingPoset M.carrier, ∀ G (hG : IsGeneric P G),
+/-- Keep the forcing fixed so that additional conclusions from the same
+iteration can be combined with the four assertions used by `coding_of_ch`. -/
+@[expose] def CodeAt (x : Pattern) (sh : Bool) {M : CTM.{u}} (P : ForcingPoset M.carrier) :
+    Prop :=
+  ∀ G (hG : IsGeneric P G),
     (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier) ∧
     ExistsQSetIn (M.extend P hG).carrier ∧ TowerNumberEqAleph1In (M.extend P hG).carrier ∧
     x.Fits (M.extend P hG).carrier
+
+/-- A single step producing the requested coding pattern. -/
+@[expose] def CodeStep (x : Pattern) (sh : Bool) (M : CTM.{u}) : Prop :=
+  ∃ P : ForcingPoset M.carrier, x.CodeAt (M := M) sh P
 
 /-- A coding iteration available over any GCH ground with a tree. -/
 @[expose] def Codes (x : Pattern) (sh : Bool) : Prop :=
@@ -42,12 +48,12 @@ open TransitiveModel
 variable {x : Pattern} {sh : Bool} {M : CTM.{u}}
 
 /-- A small splitting, bounding or covering number implies the missing tower entry. -/
-theorem CodeStep.of_small (hsmall : x.splitting || !x.bounding || !x.covering)
+theorem CodeAt.of_small (hsmall : x.splitting || !x.bounding || !x.covering)
     (P : ForcingPoset M.carrier) (h : ∀ G (hG : IsGeneric P G),
       (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier) ∧
       ExistsQSetIn (M.extend P hG).carrier ∧ x.Fits (M.extend P hG).carrier) :
-    x.CodeStep sh M := by
-  refine ⟨P, fun G hG ↦ ?_⟩
+    x.CodeAt (M := M) sh P := by
+  intro G hG
   obtain ⟨ht, hQ, hx⟩ := h G hG
   refine ⟨ht, hQ, ?_, hx⟩
   simp only [Bool.or_eq_true, Bool.not_eq_true'] at hsmall
@@ -57,6 +63,17 @@ theorem CodeStep.of_small (hsmall : x.splitting || !x.bounding || !x.covering)
       (not_not.mp fun h ↦ Bool.false_ne_true (hb ▸ hx.2.1.mpr h))
   · exact CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In
       (not_not.mp fun h ↦ Bool.false_ne_true (hc ▸ hx.2.2.2.1.mpr h))
+
+/-- Forget the explicit poset after using all its properties. -/
+theorem CodeAt.step {P : ForcingPoset M.carrier} (h : x.CodeAt (M := M) sh P) :
+    x.CodeStep sh M := ⟨P, h⟩
+
+/-- A single coding step when one of the three numbers is small. -/
+theorem CodeStep.of_small (hsmall : x.splitting || !x.bounding || !x.covering)
+    (P : ForcingPoset M.carrier) (h : ∀ G (hG : IsGeneric P G),
+      (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier) ∧
+      ExistsQSetIn (M.extend P hG).carrier ∧ x.Fits (M.extend P hG).carrier) :
+    x.CodeStep sh M := (CodeAt.of_small hsmall P h).step
 
 /-- A code step over CH always gives a proper extension. -/
 theorem CodeStep.uniform (h : x.CodeStep sh M) (hCH : CHIn M.carrier) :
