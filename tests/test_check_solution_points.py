@@ -411,6 +411,11 @@ def test_one_off_rewrite_of_the_bounds_history():
     from dataclasses import replace
     moved = {**new, "s1": replace(new["s1"], date="2026-12-01")}
     assert any("may only change its global" in e for e in errors(moved, old))
+    # That includes the measurement by the former method where a snapshot has one.
+    recounted = {**old, "s1": replace(old["s1"], before_recount=_snap("x", 4).main)}
+    again = {**new, "s1": replace(new["s1"], before_recount=_snap("x", 2).main)}
+    assert not errors(again, recounted, base=recounted, awards={})
+    assert any("may only change its global" in e for e in errors(new, recounted, base=recounted, awards={}))
     # Afterwards both files are immutable.
     assert not errors(new, old, base_original=old, base=new)
     assert any("immutable" in e for e in errors(new, {}, base_original=old, base=new, awards={}))

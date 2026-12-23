@@ -498,6 +498,8 @@ def _check_snapshot_history(
             errors.append("bounds snapshots: original-snapshots.yaml must hold exactly the snapshots at the base")
         for sid, snap in base_snapshots.items():
             strip = {"main", "all"}
+            if snap.before_recount is not None and sid in snapshots and snapshots[sid].before_recount is not None:
+                strip.add("before_recount")
             if sid in snapshots and (
                 {k: v for k, v in snapshots[sid].to_dict().items() if k not in strip}
                 != {k: v for k, v in snap.to_dict().items() if k not in strip}
