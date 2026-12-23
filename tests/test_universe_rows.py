@@ -296,3 +296,90 @@ def test_former_draft_witnesses_hold_jointly():
     }.items():
         row, = [m for name, m in lean.realised.items() if f".{theorem} (" in name]
         assert all(row[p] is value for p, value in lean.literals(signs)), theorem
+
+
+def test_functions_preserve_auxiliary_constraints(monkeypatch):
+    """The fifth record forces P = Q without fixing either one, so it refutes XOR."""
+    from universe_functions import Equation, Search, essential
+
+    monkeypatch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
+    rows = {
+        "00": {"P": False, "Q": False, "S": False},
+        "01": {"P": False, "Q": True, "S": True},
+        "10": {"P": True, "Q": False, "S": True},
+    }
+    monkeypatch.setattr(tool.properties, "lean_theorems", lambda: rows)
+    rules = [{"rule": rule, "kind": "lean"} for rule in ("U, P => Q", "U, Q => P")]
+
+    def search():
+        return Search(tool.Universe("lean", DATA | {"rules": []}, EXTRA | {"rules": rules}))
+
+    xor = Equation("S", ("P", "Q"), "0110")
+    partial = search()
+    assert xor not in partial.equations(2)
+    assert xor in partial.equations(2, partial=True)
+    assert list(partial.evidence(xor))[-1] == ("?", "", 1)
+    rows["11"] = {"P": True, "Q": True, "S": False}
+    assert xor in search().equations(2)
+    rows["fifth"] = {"U": True, "S": True}
+    assert xor not in search().equations(2, partial=True)
+    assert essential("01-0")
+    assert not essential("0--1")
+    assert not essential("0011")
+
+
+@pytest.mark.integration
+def test_universe_functions():
+    from collections import Counter
+
+    from universe_functions import Equation, Search
+
+    search = Search(tool.Universe("paper"))
+    partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 27, 3: 960}
+    full = [eq for k in range(1, 5) for eq in search.equations(k)]
+    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7}
+    assert set(full) == {eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
+    law = Equation("L", ("M", "O", "Hp"), "00000001")
+    assert law in full
+    assert [level for level, _, _ in search.evidence(law)] == ["lean"] * 8
+    assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [11592, 11592]
+    rival = Equation("K", ("N", "Hp"), "0001")
+    assert rival in full
+    both = law.mask(search.masks) & rival.mask(search.masks)
+    assert not both & search.completions["gently-qset-narrow-notree"]
+    guarded = Equation("K", ("Hu", "N", "Hp"), "00000001")
+    other = Equation("K", ("Hu", "L", "N"), "00000001")
+    assert guarded in partial and other in full
+    assert list(search.evidence(guarded))[3] == ("?", "", 0)
+    together = law.mask(search.masks) & guarded.mask(search.masks)
+    assert together == law.mask(search.masks) & other.mask(search.masks)
+    assert together.bit_count() == 22232
+    together &= Equation("N", ("C", "A"), "0111").mask(search.masks)
+    assert together.bit_count() == 12512
+    assert all(together & c for c in search.completions.values())
+    groups = search.largest([eq for eq in full if eq.output != "BN"])
+    assert [len(g) for g in groups] == [8] * 3
+    assert all(rival in g and law not in g for g in groups)
+
+    # A certificate for arbitrary arity. Except for BN each bit can flip
+    # alone. Determining BN needs I and at least one of D, Pa, Me and M.
+    masks = search.masks
+    size = (masks["BN", True] | masks["BN", False]).bit_count()
+    columns = [masks[p, True].to_bytes((size + 7) // 8, "little") for p in search.properties]
+    points = {
+        sum(((col[i // 8] >> (i % 8)) & 1) << j for j, col in enumerate(columns))
+        for i in range(size)
+    }
+
+    def can_flip(*names):
+        delta = sum(1 << search.properties.index(p) for p in names)
+        return any(point ^ delta in points for point in points)
+
+    assert all(can_flip(p) for p in search.properties if p != "BN")
+    assert can_flip("BN", "I")
+    assert can_flip("BN", "D", "Pa", "Me", "M")
+    assert {eq for eq in partial if eq.mask(masks).bit_count() == size} == {
+        Equation("BN", (p, "I"), table)
+        for p, table in [("D", "0001"), ("Pa", "0001"), ("Me", "0100"), ("M", "0100")]
+    }

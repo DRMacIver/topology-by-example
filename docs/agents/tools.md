@@ -24,6 +24,11 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   the fourteen further properties, `--csv` for rule sets and witnesses in both directions of
   contraposition, and `--triples` for minimal exclusions involving three properties.
   See [the signed implications](../../notes/forcing/universe-implications.md).
+- `universe_functions.py` searches for [Boolean equations](../../notes/forcing/universe-functions.md)
+  between these properties. It requires a joint witness for each permitted input by default.
+  Use `--csv` for individual witnesses, `--informative` to allow gaps with forced answers,
+  `--include-partial` to enumerate possible answers in the gaps, and `--joint lean` or
+  `--joint paper` to find the largest groups that fit the same model records together.
 - `full_cubes.py --expanded --marked --frontier` searches for full ZFC projections by
   growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
   to check a saved construction and add `--frontier --pairs` to bound its extensions.

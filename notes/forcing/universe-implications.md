@@ -4,6 +4,10 @@ This is a snapshot of the [27 properties](universe-properties.md) from
 [#1725](https://github.com/DRMacIver/topology-by-example/pull/1725) at `e6ff22a0e`, with
 the additional proofs and model records described below. It includes `main` at `bf4f6aa68`.
 
+The [search for Boolean equations](universe-functions.md) tests whether these
+properties might be functions of up to three others and identifies models
+where the candidate equations make conflicting predictions.
+
 **Among the fourteen further properties, the only one-premise implications obtained from
 the rules are $F ⇒ J$ and $Al ⇒ ¬Mp$, and their contrapositives.** Thus $¬J ⇒ ¬F$ and
 $Mp ⇒ ¬Al$. The first goes through $E$, one of the thirteen properties with exact
