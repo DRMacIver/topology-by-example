@@ -448,8 +448,8 @@ if it is [homogeneous and Lindelöf](../theorems/gch-lindelof-homogeneous-locall
 
 ## Status of the classification
 
-Of the 668 combinations left by the ZFC obstructions, 79 are realised in
-ZFC. Under $V=L$, 67 further combinations are realised and 110 are
+Of the 668 combinations left by the ZFC obstructions, 98 are realised in
+ZFC. Under $V=L$, 48 further combinations are realised and 110 are
 excluded. This settles the locally connected case, with twelve distinct
 combinations, all realised in ZFC.
 
