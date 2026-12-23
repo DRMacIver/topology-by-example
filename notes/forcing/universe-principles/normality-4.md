@@ -2,6 +2,12 @@
 
 Labels, codes and principles as in `normality.md` ("N1"), `normality-2.md` ("N2"), `normality-3.md` ("N3"). No second reader has seen this file.
 
+> **Correction.** Theorems 5 and 5c of `normality-2.md` are false as stated. The isomorphism condition for
+> two countable models controls names only up to their common part, and the names `r_x`, `r_y` of the proof
+> live beyond it. A countable-support iteration with the isomorphism condition can add an uncountable
+> `Q`-set to a fixed set of reals, and then UC holds. So Hp is not proved in the models of Theorem 1. The values which rest on these theorems have been
+> withdrawn from `values-normality.yaml`.
+
 ## 1. Hp without F in cells 11, 11P and 12
 
 **Theorem 1 (PROVED HERE).** In the rows **power T and plain T of cells 11, 11P and 12** there are models in which Hp holds, F fails and there is no uncountable Q-set.

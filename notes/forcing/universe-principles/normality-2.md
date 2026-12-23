@@ -2,6 +2,12 @@
 
 Labels, codes, F, F+, Hp, U_w(E) as in `normality.md`; "N1" means that file.
 
+> **Correction.** Theorems 5 and 5c of `normality-2.md` are false as stated. The isomorphism condition for
+> two countable models controls names only up to their common part, and the names `r_x`, `r_y` of the proof
+> live beyond it. A countable-support iteration with the isomorphism condition can add an uncountable
+> `Q`-set to a fixed set of reals, and then UC holds. Corollary 6 is therefore not proved; Theorems 1 and 4 are not affected. The values which rest on these theorems have been
+> withdrawn from `values-normality.yaml`.
+
 ## 1. Hp holds after forcing with any Souslin tree
 
 **Status.** A second reader has confirmed all results of this file, some after repairs which are now included (`normality-check-5.md`).

@@ -243,62 +243,6 @@ recorded:
   kind: paper
   checked: true
   source: normality-2.md section 1, Theorem 1
-- property: Hp
-  holds:
-  - realised_mathias_cohen_noTree_power
-  - realised_mathias_noTree_power
-  - realised_miller_noTree_power
-  - realised_filterMiller_noTree_power
-  - realised_laver_noTree_power
-  - realised_hechler_noTree_power
-  - realised_narrow_noTree_power
-  - realised_noPartition_noTree_power
-  - realised_noPartition_uniformity_noTree_power
-  - realised_bigFamilies_cohen_noTree_power
-  - realised_sacks_noTree_power
-  - realised_partition_uniformity_noTree_power
-  - realised_mathias_noTree
-  - realised_miller_noTree
-  - realised_filterMiller_noTree
-  - realised_laver_noTree
-  - realised_noPartition_noTree
-  - realised_noPartition_uniformity_noTree
-  - realised_bigFamilies_cohen_noTree
-  - realised_sacks_noTree
-  - realised_partition_uniformity_noTree
-  - realised_noSouslin_cohen_power
-  - realised_continuumHypothesis_souslinHypothesis
-  kind: paper
-  checked: true
-  source: normality-2.md section 2, Theorem 5c and Corollary 6 (a)
-- property: UC
-  fails:
-  - realised_mathias_cohen_noTree_power
-  - realised_mathias_noTree_power
-  - realised_miller_noTree_power
-  - realised_filterMiller_noTree_power
-  - realised_laver_noTree_power
-  - realised_hechler_noTree_power
-  - realised_narrow_noTree_power
-  - realised_noPartition_noTree_power
-  - realised_noPartition_uniformity_noTree_power
-  - realised_bigFamilies_cohen_noTree_power
-  - realised_sacks_noTree_power
-  - realised_partition_uniformity_noTree_power
-  - realised_mathias_noTree
-  - realised_miller_noTree
-  - realised_filterMiller_noTree
-  - realised_laver_noTree
-  - realised_noPartition_noTree
-  - realised_noPartition_uniformity_noTree
-  - realised_bigFamilies_cohen_noTree
-  - realised_sacks_noTree
-  - realised_partition_uniformity_noTree
-  - realised_noSouslin_cohen_power
-  - realised_continuumHypothesis_souslinHypothesis
-  kind: paper
-  checked: true
-  source: normality-2.md section 2, Theorem 5c and Corollary 6 (a)
 - property: LC
   holds:
   - realised_noSouslin_cohen
@@ -1037,57 +981,57 @@ variants:
   source: normality-2.md section 3, Lemma 11 and Theorem 12
   checked: true
 - id: varying-CH-T
-  values: BN, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: BN, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (Hp without F)
+  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-8-power-T
-  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (Hp without F)
+  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-8-plain-T
-  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (Hp without F)
+  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-10-power-T
-  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (Hp without F)
+  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-10-plain-T
-  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (Hp without F)
+  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-12P-power-T
-  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (Hp without F)
+  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-12P-plain-T
-  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-3.md section 1, Theorem 1 (Hp without F)
+  source: normality-3.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-11-power-T
-  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Me, M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (Hp without F)
+  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-11-plain-T
-  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Me, M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (Hp without F)
+  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-11P-power-T
-  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Me, M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (Hp without F)
+  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-11P-plain-T
-  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Me, M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (Hp without F)
+  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-12-power-T
-  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Me, ~M, ~Pa, X, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (Hp without F)
+  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: varying-12-plain-T
-  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  values: D, ~Me, ~M, ~Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, ~Fp, ~UL, LC
   kind: paper
-  source: normality-4.md section 1, Theorem 1 (Hp without F)
+  source: normality-4.md section 1, Theorem 1 (failure of F; Hp withdrawn)
 - id: ladder-CH-T
   values: BN, ~O, UL, ~F, ~Fp, LC, CN, ~Hp
   kind: paper
