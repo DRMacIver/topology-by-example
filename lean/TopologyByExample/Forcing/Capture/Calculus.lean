@@ -228,6 +228,7 @@ macro_rules
 | `(tactic| trace_def $h:ident [$hs,*]) => do
   let alts ← hs.getElems.mapM fun p ↦ `(tactic| first
     | with_reducible exact $p
+    | with_reducible apply $p
     | with_reducible apply Unary.app $p
     | with_reducible apply Binary.app $p
     | with_reducible apply Ternary.app $p)
