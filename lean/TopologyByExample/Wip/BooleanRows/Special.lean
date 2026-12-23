@@ -39,34 +39,35 @@ open TransitiveModel
 
 /-- CH with a tree via the common first forcing step. -/
 theorem uniform_ch_tree : UniformlyPresented.{u} (continuumHypothesis false) := by
-  refine ByForcing.mono byForcing_powerBase ?_
+  refine CTM.Builds.mono builds_powerBase ?_
   rintro N ⟨hCH, hD, -⟩
   exact holds_continuumHypothesis hCH false
     (iff_of_false Bool.false_ne_true
       (not_not_intro (diamondIn_implies_existsBinarySouslinTreeIn hD)))
 
 open NoNewReals ProperIteration TreePoset in
-/-- CH without a tree via Jensen's iteration over a diamond ground. -/
+/-- CH without a tree via Jensen's iteration over a ground with a tree. -/
 theorem uniform_ch_noTree : UniformlyPresented.{u} (continuumHypothesis true) := by
-  obtain ⟨M, -, hg, -, hD⟩ := exists_ctm_constructible.{u}
-  have hT := diamondIn_implies_existsBinarySouslinTreeIn hD
+  apply CTM.Builds.single
+  rintro M ⟨hg, hT⟩
   have hκ := aleph2In_mem (M := M.carrier)
   have ho := isOrdinal_aleph2In (M := M.carrier)
-  refine ByForcing.of_change M (csIterPoset M (iterSpec M hκ ho) (ZFSet.mem_insert _ _))
+  refine CTM.Next.of_change M (csIterPoset M (iterSpec M hκ ho) (ZFSet.mem_insert _ _))
     (fun h ↦ h.souslinHypothesis.mp rfl hT) ?_
   intro G hG
   obtain ⟨-, hc, hs⟩ := iterSpec_spec (gchIn_implies_chIn hg) hκ ho hG
   exact holds_continuumHypothesis hc true (iff_of_true rfl hs)
 
 /-- Martin's axiom for `ℵ₁` dense sets, with the cardinal bounds needed for the next step. -/
-theorem byForcing_martin : ByForcing fun N : CTM.{u} ↦
+theorem builds_martin : CTM.Builds CommonGround fun N : CTM.{u} ↦
     MartinAxiomAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
     HasInjectionIn N.carrier (powersetIn N.carrier (aleph1In N.carrier)) (aleph2In N.carrier) := by
-  obtain ⟨M, -, hg, -⟩ := exists_ctm_constructible.{u}
+  apply CTM.Builds.single
+  rintro M ⟨hg, -⟩
   obtain ⟨b, hb, hbf, hhit⟩ := exists_fsBookkeeping_of_gch (M := M.carrier) hg
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) (ZFSet.mem_insert _ _)
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ _
-  refine ByForcing.of_change M P
+  refine CTM.Next.of_change M P
     (fun h ↦ chIn_implies_not_martinAxiomAleph1In (gchIn_implies_chIn hg) h.1) ?_
   intro G hG
   have hm := fsIter_satisfies_MA_aleph1 M hb hbf hhit hG
@@ -78,7 +79,7 @@ theorem byForcing_martin : ByForcing fun N : CTM.{u} ↦
 
 /-- Martin's axiom determines the whole profile. -/
 theorem uniform_martin : UniformlyPresented.{u} martinAxiom :=
-  ByForcing.mono byForcing_martin fun _ h ↦ holds_martinAxiom h.1
+  CTM.Builds.mono builds_martin fun _ h ↦ holds_martinAxiom h.1
 
 /-- The shared final calculation for the two σ-centred iterations. -/
 private theorem tower_of_sigmaCentred {sh : Bool} {M : CTM.{u}}
@@ -104,12 +105,13 @@ private theorem tower_of_sigmaCentred {sh : Bool} {M : CTM.{u}}
 
 /-- The iteration of σ-centred posets preserves the ground tree. -/
 theorem uniform_tower_tree : UniformlyPresented.{u} (largeTowerNumber false) := by
-  obtain ⟨M, -, hg, -, hD⟩ := exists_ctm_constructible.{u}
-  obtain ⟨T, hT, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD
+  apply CTM.Builds.single
+  rintro M ⟨hg, hT⟩
+  obtain ⟨T, hT, hTS⟩ := hT
   obtain ⟨b, hb, hbf, hsc, hhit⟩ := b3_exists_sigmaCentred_book (M := M.carrier) hg
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) (ZFSet.mem_insert _ _)
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ _
-  refine ByForcing.of_change M P
+  refine CTM.Next.of_change M P
     (fun h ↦ Bool.false_ne_true (h.ch.mpr (gchIn_implies_chIn hg))) ?_
   intro G hG
   have hST : ExistsBinarySouslinTreeIn (M.extend P hG).carrier :=
@@ -127,7 +129,8 @@ theorem uniform_tower_tree : UniformlyPresented.{u} (largeTowerNumber false) := 
 /-- Posets preserving a filling family give the σ-centred axiom without a tree
 while excluding the full axiom. -/
 theorem uniform_tower_noTree : UniformlyPresented.{u} (largeTowerNumber true) := by
-  obtain ⟨M, -, hg, -⟩ := exists_ctm_constructible.{u}
+  apply CTM.Builds.single
+  rintro M ⟨hg, -⟩
   have hCH := gchIn_implies_chIn hg
   obtain ⟨f, hf, hff, hfill, hrec⟩ := Filling.exists_fills_of_chIn hCH
   have hfi := isFunction_of_isFunc hff
@@ -136,7 +139,7 @@ theorem uniform_tower_noTree : UniformlyPresented.{u} (largeTowerNumber true) :=
   have hs := Filling.fillsRel_fsIter hb hbf hfi hfill hbs
   let P := FilteredBook.final M hb hbf
   have hccc : HasCCC M.carrier P := fsIter_hasCCC M hb hbf _ _
-  refine ByForcing.of_change M P (fun h ↦ Bool.false_ne_true (h.ch.mpr hCH)) ?_
+  refine CTM.Next.of_change M P (fun h ↦ Bool.false_ne_true (h.ch.mpr hCH)) ?_
   intro G hG
   let N := M.extend P hG
   have h1 : aleph1In N.carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hccc hG

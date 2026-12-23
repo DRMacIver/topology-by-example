@@ -60,13 +60,14 @@ theorem CodeStep.of_small (hsmall : x.splitting || !x.bounding || !x.covering)
 
 /-- A code step over CH always gives a proper extension. -/
 theorem CodeStep.uniform (h : x.CodeStep sh M) (hCH : CHIn M.carrier) :
-    UniformlyPresented.{u} (x.coding sh) := by
+    (x.coding sh).Next M := by
   obtain ⟨P, hP⟩ := h
   exact coding_of_ch M P hCH hP
 
-/-- Realise a coding recipe over a constructible model. -/
+/-- Realise a coding recipe over any of the common grounds. -/
 theorem Codes.uniform (h : x.Codes.{u} sh) : UniformlyPresented.{u} (x.coding sh) := by
-  obtain ⟨M, -, hg, -, hD⟩ := exists_ctm_constructible.{u}
-  exact (h M hg (diamondIn_implies_existsBinarySouslinTreeIn hD)).uniform (gchIn_implies_chIn hg)
+  apply CTM.Builds.single
+  rintro M ⟨hg, ht⟩
+  exact (h M hg ht).uniform (gchIn_implies_chIn hg)
 
 end TopologyByExample.Forcing.UniverseProfile.Pattern

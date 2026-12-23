@@ -111,7 +111,8 @@ theorem preserving_random : (smallD true true).Preserving.{u} := by
 
 /-- The Sacks iteration over a diamond ground gives a partition and small uniformity. -/
 theorem raised_sacks : (smallD false true).Raised.{u} false := by
-  obtain ⟨M, hCH, hD, hp⟩ := byForcing_powerBase.{u}.exists_model
+  apply CTM.Builds.step builds_powerBase
+  rintro M ⟨hCH, hD, hp⟩
   obtain ⟨T, hT, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD
   refine Raised.of_ch M (sacksIterPoset M) hCH ?_
   intro G hG

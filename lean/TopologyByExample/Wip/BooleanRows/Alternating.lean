@@ -43,7 +43,8 @@ variable {x : Pattern}
 
 /-- The shared iteration forces the large-power profile and Souslin's hypothesis. -/
 theorem Alternating.raised (h : x.Alternating.{u}) : x.Raised.{u} true := by
-  obtain ⟨M, hCH, -, hp⟩ := byForcing_powerBase.{u}.exists_model
+  apply CTM.Builds.step builds_powerBase
+  rintro M ⟨hCH, -, hp⟩
   obtain ⟨A, hA, hAr, hx⟩ := h M hCH
   refine Raised.of_ch M (csIterPoset M (souslinFree A) (ZFSet.mem_insert _ _)) hCH ?_
   intro G hG

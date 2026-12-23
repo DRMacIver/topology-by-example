@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Wip.BooleanRows.Coding
 public import TopologyByExample.Forcing.QSetIteration.Model
+import TopologyByExample.Forcing.Boolean.Strict
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.ModelProfiles
 import all TopologyByExample.Forcing.Examples.MartinAxiomConsequences
@@ -89,9 +90,14 @@ theorem prepared_cohen (hg : GCHIn M₀.carrier) (ht : ExistsBinarySouslinTreeIn
 /-- Use the two successive steps, retaining the final forcing. -/
 theorem AfterCohen.uniform (h : x.AfterCohen.{u} sh) :
     UniformlyPresented.{u} (x.coding sh) := by
-  obtain ⟨M, -, hg, -, hD⟩ := exists_ctm_constructible.{u}
-  obtain ⟨G, hG, -⟩ := exists_generic M (addOne M) (addOne M).one_mem_P
-  have hp := prepared_cohen hg (diamondIn_implies_existsBinarySouslinTreeIn hD) hG
+  have prep : CTM.Builds CommonGround (fun N : CTM.{u} => ∃ M₀ d, Prepared M₀ N d) := by
+    apply CTM.Builds.single
+    rintro W ⟨hg, ht⟩
+    refine ⟨addOne W, fun G hG => ⟨?_, W, _, prepared_cohen hg ht hG⟩⟩
+    exact (cohenPoset_splits aleph1In_mem
+      (omega_subset_aleph1In ZFSet.omega_zero)).strict hG
+  apply prep.step
+  rintro N ⟨W, data, hp⟩
   exact (h hp).uniform (gchIn_implies_chIn hp.gch)
 
 namespace Prepared

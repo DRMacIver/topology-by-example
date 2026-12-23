@@ -57,9 +57,10 @@ theorem powerBase_of_gch (M : CTM.{u}) (h : GCHIn M.carrier) {G : Set ZFSet.{u}}
     (hasInjectionIn_trans aleph3In_mem (powersetIn_mem aleph1In_mem) aleph2In_mem hge hle)
 
 /-- A ground for the next stage, itself obtained by nontrivial forcing. -/
-theorem byForcing_powerBase : ByForcing PowerBase.{u} := by
-  obtain ⟨M, -, h, -⟩ := exists_ctm_constructible.{u}
-  exact ByForcing.of_change M (addOmega1Poset M.carrier (aleph3In M.carrier) aleph3In_mem)
+theorem builds_powerBase : CTM.Builds CommonGround PowerBase.{u} := by
+  apply CTM.Builds.single
+  rintro M ⟨h, -⟩
+  exact CTM.Next.of_change M (addOmega1Poset M.carrier (aleph3In M.carrier) aleph3In_mem)
     (fun hp ↦ hp.2.2 (h _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In))
     fun _ hG ↦ powerBase_of_gch M h hG
 

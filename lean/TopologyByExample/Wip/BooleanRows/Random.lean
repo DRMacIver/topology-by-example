@@ -76,11 +76,12 @@ theorem holds_random (M : CTM.{u}) (hb : b ↔ ¬ BoundingNumberEqAleph1In M.car
 The new recipe again admits the power collapse. -/
 theorem Raised.random {x : Pattern} (h : x.Raised.{u} false) (hx : x.covering) :
     (randomResult x.bounding).Raised.{u} false := by
-  obtain ⟨M, hc, hv⟩ := ByForcing.exists_model h
+  apply CTM.Builds.step h
+  rintro M ⟨hc, hv⟩
   have hC := hv.largeCovering.mp hx
   have hT : ExistsBinarySouslinTreeIn M.carrier :=
     not_not.mp fun ht ↦ Bool.false_ne_true (hv.souslinHypothesis.mpr ht)
-  refine ByForcing.of_change M (randomAleph2 M)
+  refine CTM.Next.of_change M (randomAleph2 M)
     (fun h ↦ Bool.false_ne_true (h.2.largeCovering.mpr hC)) ?_
   intro G hG
   have hT' := (randomAleph2_profile M hG hc.2 hT).souslin
@@ -100,12 +101,12 @@ theorem random_without_tree (M : CTM.{u}) (hb : b ↔ ¬ BoundingNumberEqAleph1I
     (hS : ∀ κ (hκ : κ ∈ M.carrier) (hω : ZFSet.omega ⊆ κ) G
       (hG : IsGeneric (randomPoset M.carrier κ hκ hω) G),
       ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) (power : Bool) :
-    UniformlyPresented.{u} ((randomResult b).ordinary power true) := by
+    ((randomResult b).ordinary power true).Next M := by
   have hground : ¬ ((randomResult b).ordinary power true).Holds M.carrier :=
     fun h ↦ Bool.false_ne_true (h.largeCovering.mpr hc)
   cases power with
   | false =>
-    refine ByForcing.of_change M (randomAleph2 M) hground ?_
+    refine CTM.Next.of_change M (randomAleph2 M) hground ?_
     intro G hG
     exact holds_random M hb hc aleph2In_mem isOrdinal_aleph2In (omega_subset_alephNatIn 2)
       (fun _ h ↦ h) hG (iff_of_false Bool.false_ne_true
@@ -114,7 +115,7 @@ theorem random_without_tree (M : CTM.{u}) (hb : b ↔ ¬ BoundingNumberEqAleph1I
   | true =>
     obtain ⟨κ, hκ, hcard, ha, hF, hle, t, ht, htf, htd, htc, hts⟩ := exists_strong_limit M.carrier
     have hω : ZFSet.omega ⊆ κ := fun _ h ↦ ha (omega_subset_alephNatIn 2 h)
-    refine ByForcing.of_change M (randomPoset M.carrier κ hκ hω) hground ?_
+    refine CTM.Next.of_change M (randomPoset M.carrier κ hκ hω) hground ?_
     intro G hG
     have hnot := not_power_of_short_union M hκ hcard hω hF hle ht htf htd htc hts hG
     exact holds_random M hb hc hκ hcard.1 hω ha hG (iff_of_true rfl hnot)
@@ -123,16 +124,32 @@ theorem random_without_tree (M : CTM.{u}) (hb : b ↔ ¬ BoundingNumberEqAleph1I
 /-- Full Martin's axiom for `ℵ₁` dense sets gives the large bounding case. -/
 theorem random_martin (power : Bool) :
     UniformlyPresented.{u} ((largeB true false false).ordinary power true) := by
-  obtain ⟨M, hMA, hc, hp⟩ := byForcing_martin.{u}.exists_model
+  apply CTM.Builds.step builds_martin
+  rintro M ⟨hMA, hc, hp⟩
   have hB := martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In hMA
   have hC := martinAxiomAleph1In_implies_not_meagreCoveringEqAleph1In hMA
   exact random_without_tree (b := true) M (iff_of_true rfl hB) hC hc hp
     (fun _ hκ hω _ hG ↦ randomPoset_not_existsBinarySouslinTreeIn M hκ hω hMA hG) power
 
+/-- The restricted axiom is reached by one uniform step over each initial ground. -/
+private theorem keeping : CTM.Builds CommonGround fun N : CTM.{u} =>
+    (∃ B ∈ N.carrier, CanjarIteration.Increasing (aleph1In N.carrier) B ∧
+      CanjarIteration.Unbounded N.carrier (aleph1In N.carrier) B ∧
+      KeepingMartinAxiomIn N.carrier B) ∧
+    BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
+    ContinuumEqAleph2In N.carrier ∧ HasInjectionIn N.carrier
+      (powersetIn N.carrier (aleph1In N.carrier)) (aleph2In N.carrier) := by
+  apply CTM.Builds.single
+  rintro M ⟨hg, -⟩
+  obtain ⟨P, hp⟩ := forcing_keepingProfile M hg
+  exact CTM.Next.of_change M P (fun h =>
+    continuumEqAleph2In_implies_not_chIn h.2.2.2.1 (gchIn_implies_chIn hg)) hp
+
 /-- The axiom restricted to posets preserving an unbounded family gives small bounding. -/
 theorem random_keeping (power : Bool) :
     UniformlyPresented.{u} ((splitBD true false true).ordinary power true) := by
-  obtain ⟨M, ⟨B, hB, hinc, hu, hMA⟩, hb, hC, hc, hp⟩ := exists_ctm_keepingMartinAxiom.{u}
+  apply CTM.Builds.step keeping
+  rintro M ⟨⟨B, hB, hinc, hu, hMA⟩, hb, hC, hc, hp⟩
   exact random_without_tree (b := false) M (iff_of_false Bool.false_ne_true (not_not_intro hb))
     hC hc hp (fun _ hκ hω _ hG ↦
       (randomMeasureRep hκ hω).not_existsBinarySouslinTreeIn_of_keepingMartinAxiom

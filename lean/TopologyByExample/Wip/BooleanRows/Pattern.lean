@@ -67,7 +67,7 @@ def Fits (x : Pattern) (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
 
 /-- The strict extension forces the ordinary profile with `𝔠 = ℵ₂ < 2^ℵ₁`. -/
 def Raised (x : Pattern) (sh : Bool) : Prop :=
-  ByForcing fun N : CTM.{u} ↦
+  CTM.Builds CommonGround fun N : CTM.{u} ↦
     ContinuumEqAleph2In N.carrier ∧ (x.ordinary true sh).Holds N.carrier
 
 variable {x : Pattern} {sh power : Bool} {V : Set ZFSet.{u}} [TransitiveModel V]
@@ -106,8 +106,9 @@ theorem Raised.of_ch (M : CTM.{u}) (P : ForcingPoset M.carrier) (hCH : CHIn M.ca
     (h : ∀ G (hG : IsGeneric P G), ContinuumEqAleph2In (M.extend P hG).carrier ∧
       ¬ PowerAleph1EqContinuumIn (M.extend P hG).carrier ∧
       (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier) ∧
-      x.Fits (M.extend P hG).carrier) : x.Raised.{u} sh := by
-  refine ByForcing.of_change M P (fun hp ↦ continuumEqAleph2In_implies_not_chIn hp.1 hCH) ?_
+      x.Fits (M.extend P hG).carrier) :
+    M.Next (fun N => ContinuumEqAleph2In N.carrier ∧ (x.ordinary true sh).Holds N.carrier) := by
+  refine CTM.Next.of_change M P (fun hp ↦ continuumEqAleph2In_implies_not_chIn hp.1 hCH) ?_
   intro G hG
   obtain ⟨hc, hp, hT, hfit⟩ := h G hG
   exact ⟨hc, hfit.raised hc hp hT⟩
@@ -116,8 +117,8 @@ theorem Raised.of_ch (M : CTM.{u}) (P : ForcingPoset M.carrier) (hCH : CHIn M.ca
 theorem coding_of_ch (M : CTM.{u}) (P : ForcingPoset M.carrier) (hCH : CHIn M.carrier)
     (h : ∀ G (hG : IsGeneric P G), (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier) ∧
       ExistsQSetIn (M.extend P hG).carrier ∧ TowerNumberEqAleph1In (M.extend P hG).carrier ∧
-      x.Fits (M.extend P hG).carrier) : UniformlyPresented.{u} (x.coding sh) := by
-  refine ByForcing.of_change M P (fun hp ↦ Bool.false_ne_true (hp.ch.mpr hCH)) ?_
+      x.Fits (M.extend P hG).carrier) : (x.coding sh).Next M := by
+  refine CTM.Next.of_change M P (fun hp ↦ Bool.false_ne_true (hp.ch.mpr hCH)) ?_
   intro G hG
   obtain ⟨hT, hQ, ht, hfit⟩ := h G hG
   exact hfit.coding hT hQ ht

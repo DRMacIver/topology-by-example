@@ -41,7 +41,8 @@ variable {x : Pattern}
 
 /-- Use the recipe over a ground with a tree and `2^ℵ₁ > ℵ₂`. -/
 theorem Preserving.raised (h : x.Preserving.{u}) : x.Raised.{u} false := by
-  obtain ⟨M, hCH, hD, hp⟩ := byForcing_powerBase.{u}.exists_model
+  apply CTM.Builds.step builds_powerBase
+  rintro M ⟨hCH, hD, hp⟩
   obtain ⟨T, hT, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hD
   obtain ⟨P, hx⟩ := h M hCH
   refine Raised.of_ch M P hCH ?_

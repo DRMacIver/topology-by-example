@@ -33,10 +33,10 @@ open TransitiveModel
 /-- Lower the power of `ℵ₁`, retaining the witnessing forcing. -/
 theorem Holds.collapse {v : UniverseProfile} {W : CTM.{u}} (h : v.Holds W.carrier)
     (hv : v.largePower = true) (hc : ContinuumEqAleph2In W.carrier) :
-    UniformlyPresented.{u} {v with largePower := false} := by
+    Next {v with largePower := false} W := by
   have hA : powersetIn W.carrier (aleph1In W.carrier) ∈ W.carrier := powersetIn_mem aleph1In_mem
   let P := collapseAleph2Poset W.carrier _ hA
-  refine ByForcing.of_change W P
+  refine CTM.Next.of_change W P
     (fun h' ↦ Bool.false_ne_true (h'.largePower.mpr (h.largePower.mp hv))) ?_
   intro G hG
   let N := W.extend P hG
@@ -73,8 +73,9 @@ theorem Holds.collapse {v : UniverseProfile} {W : CTM.{u}} (h : v.Holds W.carrie
 theorem Pattern.Raised.both {x : Pattern} {sh : Bool} (h : x.Raised.{u} sh) (power : Bool) :
     UniformlyPresented.{u} (x.ordinary power sh) := by
   cases power
-  · obtain ⟨N, hc, hv⟩ := ByForcing.exists_model h
+  · apply CTM.Builds.step h
+    rintro N ⟨hc, hv⟩
     exact hv.collapse rfl hc
-  · exact ByForcing.mono h fun _ hN ↦ hN.2
+  · exact CTM.Builds.mono h fun _ hN ↦ hN.2
 
 end TopologyByExample.Forcing.UniverseProfile
