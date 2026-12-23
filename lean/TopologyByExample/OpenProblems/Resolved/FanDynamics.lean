@@ -23,6 +23,7 @@ open Set Filter Topology
 
 namespace TopologyByExample.OpenProblems.Solutions.Carry
 
+/-- Move a scalar towards zero by at most δ, stopping at zero. -/
 def damp (δ t : ℝ) : ℝ := max (t - δ) 0 + min (t + δ) 0
 
 theorem continuous_damp (δ : ℝ) : Continuous (damp δ) :=

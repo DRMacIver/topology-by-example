@@ -25,13 +25,17 @@ namespace TopologyByExample.OpenProblems.Solutions.Carry
 
 variable {δ : ℝ}
 
+/-- A scalar residual together with the current projection. -/
 abbrev State := ℝ × (ℝ → ℝ)
 
+/-- Update the residual using the next input. -/
 def nextVal (δ x : ℝ) (u : State) : ℝ := damp δ (u.2 u.1) + x
 
+/-- The unique output fitting the backward equation. -/
 def emit (δ : ℝ) (b : Weight) (i : ℕ) (x : ℝ) (u : State) : ℝ :=
   root (floorAt δ i) (scaleAt δ b i) (u.2 (nextVal δ x u)) u.1
 
+/-- Starting with the identity projection, intersect with each new constraint. -/
 def state (δ : ℝ) (b : Weight) (t : ℝ) (x : ℕ → ℝ) : ℕ → State
   | 0 => (t, id)
   | i+1 =>
@@ -39,9 +43,11 @@ def state (δ : ℝ) (b : Weight) (t : ℝ) (x : ℕ → ℝ) : ℕ → State
     (nextVal δ (x i) u, fun z ↦ cap (floorAt δ i) (scaleAt δ b i)
       (emit δ b i (x i) u) (u.2 z))
 
+/-- Emit the output one coordinate at a time. -/
 def encode (δ : ℝ) (b : Weight) (t : ℝ) (x : ℕ → ℝ) (i : ℕ) : ℝ :=
   emit δ b i (x i) (state δ b t x i)
 
+/-- First component of the forward state. -/
 def residual (δ : ℝ) (b : Weight) (t : ℝ) (x : ℕ → ℝ) (i : ℕ) : ℝ :=
   (state δ b t x i).1
 

@@ -26,10 +26,12 @@ namespace TopologyByExample.OpenProblems.Solutions.Carry
 
 variable {δ : ℝ}
 
+/-- Threshold for cutting off the recursion, zero at the initial step. -/
 def floorAt (δ : ℝ) : ℕ → ℝ
   | 0 => 0
   | _ + 1 => δ
 
+/-- The first constraint uses the row weight, later ones use the fixed scale. -/
 def scaleAt (δ : ℝ) (b : Weight) : ℕ → ℝ
   | 0 => b.val
   | _ + 1 => δ

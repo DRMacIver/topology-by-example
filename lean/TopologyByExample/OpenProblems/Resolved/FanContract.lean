@@ -21,15 +21,21 @@ open Filter Topology
 
 namespace TopologyByExample.OpenProblems.Solutions.Carry
 
+/-- Real null sequences, with the subspace topology from the product. -/
 abbrev Null := {a : ℕ → ℝ // Tendsto a atTop (𝓝 0)}
+/-- The weight at one cell of the current row. -/
 abbrev Weight := {b : ℝ // 0 < b ∧ b ≤ 1}
+/-- A column in a finite row of length n + 1. -/
 abbrev Cell := Σ n : ℕ, Fin (n + 1)
+/-- Null sequences indexed by cells, uniformly small on late rows. -/
 abbrev Aux := {x : Cell → Null // ∀ ε : ℝ, 0 < ε →
   ∀ᶠ n in atTop, ∀ m : Fin (n + 1), ∀ i, |(x ⟨n, m⟩).val i| < ε}
 
 /-- One real number and an auxiliary null sequence go into a single null sequence. -/
 structure Codec where
+  /-- Forward map for given scale and weight. -/
   enc : ℝ → Weight → ℝ → Null → Null
+  /-- Inverse map for given scale and weight. -/
   dec : ℝ → Weight → Null → ℝ × Null
   left : ∀ {δ : ℝ}, 0 < δ → ∀ b t x, dec δ b (enc δ b t x) = (t, x)
   right : ∀ {δ : ℝ}, 0 < δ → ∀ b y, enc δ b (dec δ b y).1 (dec δ b y).2 = y

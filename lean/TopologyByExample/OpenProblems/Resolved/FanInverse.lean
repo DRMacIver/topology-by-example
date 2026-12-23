@@ -23,10 +23,12 @@ namespace TopologyByExample.OpenProblems.Solutions.Carry
 
 variable {δ : ℝ}
 
+/-- Reconstruct the residual with a finite lookahead. -/
 def back (δ : ℝ) (b : Weight) (y : ℕ → ℝ) : ℕ → ℕ → ℝ
   | 0, i => y i
   | k + 1, i => y i + window δ b y (i + 1) (back δ b y k (i + 1))
 
+/-- The backward equations with prescribed output. -/
 def Sol (δ : ℝ) (b : Weight) (y r : ℕ → ℝ) : Prop :=
   ∀ i, r i = y i + window δ b y (i + 1) (r (i + 1))
 
@@ -55,6 +57,7 @@ theorem Sol.eq_back {b : Weight} {y r : ℕ → ℝ} (h : Sol δ b y r) (hd : 0 
   | succ k ih =>
     rw [h i, back, ih (i + 1) (by omega)]
 
+/-- Reconstruct the residual by cutting the recursion at a small coordinate. -/
 def rev (δ : ℝ) (b : Weight) (y : Null) : ℕ → ℝ :=
   if hd : 0 < δ then back δ b y.val ((cutoff hd y).choose + 1) else y.val
 
@@ -86,6 +89,7 @@ theorem continuous_rev (hd : 0 < δ) (i : ℕ) :
     (continuous_const (y := δ))).mem_nhds (x := z) hl] with w hw
   exact (rev_sol hd w.1 w.2).eq_back hd (l := l) hw (l + 1) i (by omega)
 
+/-- Recover the input as the difference between successive states after damping. -/
 def recover (δ : ℝ) (b : Weight) (y : Null) (i : ℕ) : ℝ :=
   rev δ b y (i + 1) - damp δ (window δ b y.val i (rev δ b y i))
 

@@ -26,9 +26,11 @@ namespace TopologyByExample.OpenProblems.Solutions.Carry
 
 variable {δ : ℝ}
 
+/-- Pack the scalar and sequence into the forward output. -/
 def pack (hd : 0 < δ) (b : Weight) (t : ℝ) (x : Null) : Null :=
   ⟨encode δ b t x.val, ((encode_trace hd b t x.val).run hd).tends hd x.property⟩
 
+/-- Recover the scalar and sequence by the backward recursion. -/
 def unpack (hd : 0 < δ) (b : Weight) (y : Null) : ℝ × Null :=
   (rev δ b y 0, ⟨recover δ b y, recover_tends hd b y⟩)
 
