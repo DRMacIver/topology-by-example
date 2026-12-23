@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Basic
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.Rules
 public import TopologyByExample.Theorems.CompactLSpaces.Principle
+public import TopologyByExample.Forcing.CoveredNodes.Principle
 import TopologyByExample.Theorems.CorsonPerfectlyNormal
 import TopologyByExample.Theorems.Separation
 import Mathlib.Topology.InductiveDimension.Classes
@@ -74,6 +75,13 @@ theorem ConeSpaces.lindelofCones_of_not_separableSpace {K : Type} [TopologicalSp
 /-- The compact L-space principle gives Lindelöf cones. -/
 theorem CompactLSpaces.CompactLSpacePrinciple.lindelofCones
     (h : CompactLSpaces.CompactLSpacePrinciple) : ConeSpaces.LindelofCones := by
+  obtain ⟨t, ht⟩ := h
+  have := ht.perfectlyNormalSpace
+  exact ConeSpaces.lindelofCones_of_not_separableSpace ht.not_separableSpace
+
+/-- Finite covers by nodes give a zero-dimensional compact L-space, hence Lindelöf cones. -/
+theorem CompactLSpaces.CoveredNodesPrinciple.lindelofCones
+    (h : CompactLSpaces.CoveredNodesPrinciple) : ConeSpaces.LindelofCones := by
   obtain ⟨t, ht⟩ := h
   have := ht.perfectlyNormalSpace
   exact ConeSpaces.lindelofCones_of_not_separableSpace ht.not_separableSpace

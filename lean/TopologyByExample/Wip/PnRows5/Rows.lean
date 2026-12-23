@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.GenericLSpace.GroundModel
 public import TopologyByExample.Wip.PnRows4.Row
+import TopologyByExample.Wip.PnRows5.Thin
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Wip.PnRows5.KindBook
 import TopologyByExample.Wip.PnRows5.Martin
@@ -17,15 +18,15 @@ import all TopologyByExample.Forcing.Universe.Realised
 /-!
 # Three rows without Souslin trees and with a compact L-space
 
-Let `Thins` be the statement that the extensions which keep a splitting system of nodes of the
-ground model allow the thinning of families of finite sets. From this statement we get models of
+The extensions which keep the nodes and the ground catching relations admit thinning
+by the block poset. Applying this to the iteration of centred orders gives models of
 `2 ^ ω = 2 ^ ω₁ = ω₂` without Souslin trees in which the principle of finite covers holds. In the
 first one the tower number is greater than `ℵ₁`. In the second one the tower number is `ℵ₁`, the
 splitting number is greater and there is an uncountable `Q`-set. In the third one the splitting
 number is `ℵ₁`, the bounding number is greater and there is an uncountable `Q`-set.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -37,27 +38,21 @@ namespace TopologyByExample.Forcing.PnRows
 open TransitiveModel Runs GenericLSpace UniverseProfile
 open TopologyByExample.Forcing.CompactLSpaces
 
-/-- The extensions which keep a splitting system of nodes of the ground model allow the thinning of
-families of finite sets. -/
-@[expose] def Thins : Prop :=
-  ∀ (M : CTM.{u}) (S : ZFSet.{u}), IsGroundNodes M.carrier S → IsSplittingNodes M.carrier S →
-    CatchesTasks M.carrier S → IsThinning M (NodeClass M S)
-
 /-- A model of the generalised continuum hypothesis with a system of nodes. -/
-private theorem exists_start (h : Thins.{u}) : ∃ (M : CTM.{u}) (S : ZFSet.{u}), GCHIn M.carrier ∧
+private theorem exists_start : ∃ (M : CTM.{u}) (S : ZFSet.{u}), GCHIn M.carrier ∧
     IsGroundNodes M.carrier S ∧ IsThinning M (NodeClass M S) := by
   obtain ⟨M₀, -, hGCH₀, -⟩ := exists_ctm_constructible.{u}
   obtain ⟨M, -, -, hGCH, S, hS, hs, hc⟩ := exists_ground M₀ hGCH₀
-  exact ⟨M, S, hGCH, hS, h M S hS hs hc⟩
+  exact ⟨M, S, hGCH, hS, isThinning_nodeClass hS hs hc⟩
 
 private theorem singleton_ne_empty (a : ZFSet.{u}) : ({a} : ZFSet.{u}) ≠ ∅ := fun h ↦
   ZFSet.notMem_empty a (h.subset (ZFSet.mem_singleton.mpr rfl))
 
 /-- **The row with `𝔱 > ℵ₁`.** -/
-theorem exists_ctm_coveredNodes_largeTowerNumber (h : Thins.{u}) :
+theorem exists_ctm_coveredNodes_largeTowerNumber :
     ∃ N : CTM.{u}, (largeTowerNumber true).Holds N.carrier ∧ CoveredNodesIn N.carrier ∧
       MartinAxiomSigmaCentredIn N.carrier ∧ ContinuumEqAleph2In N.carrier := by
-  obtain ⟨M, S, hGCH, hS, hN⟩ := exists_start h
+  obtain ⟨M, S, hGCH, hS, hN⟩ := exists_start.{u}
   obtain ⟨B, hB⟩ := exists_row_of_isThinning hS hGCH hN
   obtain ⟨G, hG, -⟩ := exists_generic M _ (B.poset B.index_top).one_mem_P
   obtain ⟨hMA, hc, -, hT, hC⟩ := hB G hG
@@ -85,10 +80,10 @@ private theorem holds_withQSet {N : Set ZFSet.{u}} [TransitiveModel N] {s : Bool
   constructor <;> simp [withQSet, withTree, *]
 
 /-- **The row with `𝔱 = ℵ₁ < 𝔰, 𝔟, cov(ℳ), non(ℳ)` and an uncountable `Q`-set.** -/
-theorem exists_ctm_coveredNodes_tower_qset (h : Thins.{u}) :
+theorem exists_ctm_coveredNodes_tower_qset :
     ∃ N : CTM.{u}, (withQSet false true true true true false false true).Holds N.carrier ∧
       CoveredNodesIn N.carrier ∧ ContinuumEqAleph2In N.carrier := by
-  obtain ⟨M, S, hGCH, hS, hN⟩ := exists_start h
+  obtain ⟨M, S, hGCH, hS, hN⟩ := exists_start.{u}
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨T, hT₀, hTt⟩ := chIn_implies_towerNumberEqAleph1In hCH
   obtain ⟨A, hA, hTA, hnar⟩ := Tower.exists_narrow hT₀ hTt
@@ -122,10 +117,10 @@ theorem exists_ctm_coveredNodes_tower_qset (h : Thins.{u}) :
     hc⟩
 
 /-- **The row with `𝔰 = ℵ₁ < 𝔟, cov(ℳ), non(ℳ)` and an uncountable `Q`-set.** -/
-theorem exists_ctm_coveredNodes_splitting_qset (h : Thins.{u}) :
+theorem exists_ctm_coveredNodes_splitting_qset :
     ∃ N : CTM.{u}, (withQSet true true true true true false false true).Holds N.carrier ∧
       CoveredNodesIn N.carrier ∧ ContinuumEqAleph2In N.carrier := by
-  obtain ⟨M, S, hGCH, hS, hN⟩ := exists_start h
+  obtain ⟨M, S, hGCH, hS, hN⟩ := exists_start.{u}
   obtain ⟨x, i, B₀, hB₀⟩ := Avoid.exists_codes (N := M.carrier)
   have hpair (a b : ZFSet.{u}) : ∅ ≠ ZFSet.pair a b := fun h ↦
     ZFSet.notMem_empty {a} (h ▸ by simp [ZFSet.pair])

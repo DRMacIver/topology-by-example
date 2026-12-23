@@ -253,20 +253,20 @@ end Book
 /-- **Compact L-spaces from catching.** Suppose that the nodes of a model `V` keep their systems
 tight in an extension `W` with the same `ω₁`, and that the pairs of numbers which fit the tasks
 still catch the columns in `W`. Then the nodes give a compact L-space in `W`. -/
-theorem compactLSpaceIn_of_catches (hg : IsGroundNodes V S) (hVW : V ⊆ W)
+theorem isLSpaceNodes_of_catches (hg : IsGroundNodes V S) (hVW : V ⊆ W)
     (h1 : aleph1In W = aleph1In V)
     (ht : IsTight W Seqs (objects V S ∅) (lefts V S ∅) (rights V S ∅))
     {p : ZFSet.{u}} (hp : p ∈ V) (hpt : IsTasks V (finSets V) p)
     (hc : ∀ e ∈ aleph1In V, ∃ F ∈ V, IsExhaustion V F e ∧ Catches (aleph1In V)
       (fitRows S (aleph1In V) ZFSet.omega F (finSets V) p e) (starts V ∅) W) :
-    CompactLSpaceIn W := by
+    IsLSpaceNodes W (aleph1In W) ZFSet.omega S := by
   have hF := finSets_mem (N := W)
   have hin {a : ZFSet.{u}} (ha : a ∈ W) (hf : FinPart W (aleph1In W) ZFSet.omega a) :
       a ∈ finSets W := (finPart_iff ha).mp hf
   have hco := hg.nodes.coherent
   have htw := hg.twin
   rw [← h1] at hco htw
-  refine ⟨S, hVW hg.mem, hco, h1.symm ▸ hg.nodes.active, fun e he ↦ ?_, fun E hE hEa hEu i _ ↦ ?_⟩
+  refine ⟨hco, h1.symm ▸ hg.nodes.active, fun e he ↦ ?_, fun E hE hEa hEu i _ ↦ ?_⟩
   · obtain ⟨F, hFV, hFe, h⟩ := hc e (h1 ▸ he)
     refine reading_of_catches (hVW hg.mem) (hVW hFV) (hVW finSets_mem) (hVW hp) he
       (hFe.mono_model h1) (hpt.mono hVW h1) (E := starts V ∅) (fun c hc ↦ ?_) (h1.symm ▸ h)
@@ -279,5 +279,15 @@ theorem compactLSpaceIn_of_catches (hg : IsGroundNodes V S) (hVW : V ⊆ W)
         obtain ⟨d, hd, n, hn, a, ha, hbd, h⟩ := hEu b hb
         exact ⟨d, hd, n, hn, a, hin ha (hEa d hd n hn a ha h).1, hbd, h⟩
     exact ⟨d, hd, n, hn, a, trans hF ha, d', hd', n', hn', a', trans hF ha', h⟩
+
+/-- Forget the specified system of nodes to obtain the compact L-space principle. -/
+theorem compactLSpaceIn_of_catches (hg : IsGroundNodes V S) (hVW : V ⊆ W)
+    (h1 : aleph1In W = aleph1In V)
+    (ht : IsTight W Seqs (objects V S ∅) (lefts V S ∅) (rights V S ∅))
+    {p : ZFSet.{u}} (hp : p ∈ V) (hpt : IsTasks V (finSets V) p)
+    (hc : ∀ e ∈ aleph1In V, ∃ F ∈ V, IsExhaustion V F e ∧ Catches (aleph1In V)
+      (fitRows S (aleph1In V) ZFSet.omega F (finSets V) p e) (starts V ∅) W) :
+    CompactLSpaceIn W :=
+  ⟨S, hVW hg.mem, isLSpaceNodes_of_catches hg hVW h1 ht hp hpt hc⟩
 
 end TopologyByExample.Forcing
