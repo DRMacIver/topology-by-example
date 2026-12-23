@@ -29,16 +29,22 @@ open TransitiveModel
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (D : ForcedPosetData M P)
   {p σ τ : ZFSet.{u}}
 
-theorem definable_comparison :
-    Definable3 M.carrier (fun p σ τ ↦ ForcesMem P p (opairName P.one σ τ) D.qLe) := by
+/-- Definability for an arbitrary named graph, including orders and enumerations. -/
+theorem definable_pair_entry (P : ForcingPoset M.carrier) {f : ZFSet.{u}}
+    (hf : f ∈ M.carrier) :
+    Definable3 M.carrier (fun p σ τ ↦ ForcesMem P p (opairName P.one σ τ) f) := by
   have h₁ := (definable3_opairName P.one_mem).reindex (fun | 0 => 2 | 1 => 3 | _ => 0)
   have h₂ := ((definable3_forcesMem P).reindex
-    (fun | 0 => 2 | 1 => 1 | _ => 0)).spec D.Q_le_mem
+    (fun | 0 => 2 | 1 => 1 | _ => 0)).spec hf
   refine (DefinablePred.ex (h₁.and h₂)).of_iff fun ρ hρ ↦ ?_
-  change (∃ z ∈ M.carrier, z = opairName P.one (ρ 1) (ρ 2) ∧ ForcesMem P (ρ 0) z D.qLe) ↔
-    ForcesMem P (ρ 0) (opairName P.one (ρ 1) (ρ 2)) D.qLe
+  change (∃ z ∈ M.carrier, z = opairName P.one (ρ 1) (ρ 2) ∧ ForcesMem P (ρ 0) z f) ↔
+    ForcesMem P (ρ 0) (opairName P.one (ρ 1) (ρ 2)) f
   exact ⟨fun ⟨_, _, he, hf⟩ ↦ he ▸ hf,
     fun hf ↦ ⟨_, opairName_mem P.one_mem (hρ 1) (hρ 2), rfl, hf⟩⟩
+
+theorem definable_comparison :
+    Definable3 M.carrier (fun p σ τ ↦ ForcesMem P p (opairName P.one σ τ) D.qLe) :=
+  definable_pair_entry P D.Q_le_mem
 
 /-- The ground table of the conditions forcing comparisons between labels. -/
 def comparisonTable : ZFSet.{u} :=
