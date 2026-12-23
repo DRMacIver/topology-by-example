@@ -2168,6 +2168,18 @@ preorder with the positive part of its Boolean completion. `RegularOpen`, `Value
 The [Forcing by Example notes](../notes/forcing/boolean/README.md) distinguish these
 library modules from the experimental clients under `Wip/`.
 
+## Capture at a limit of forcing extensions
+
+Following Vinicius de Oliveira Rodrigues, *Teoria dos Conjuntos*, Theorem 16.4.10,
+[`Iteration/Capture`](TopologyByExample/Forcing/Iteration/Capture.lean) reads a subset
+of any old set using [a ground relation](TopologyByExample/Forcing/Boolean/Trace.lean).
+Bound one function in the final extension to find an earlier stage containing that subset.
+[`Iteration/CaptureFamilies`](TopologyByExample/Forcing/Iteration/CaptureFamilies.lean)
+applies this to a relation coding a whole family, as used by the finite-support random
+iteration and the countable-support Mathias iteration.
+[`Boolean/DenseUnion`](TopologyByExample/Forcing/Boolean/DenseUnion.lean) handles increasing
+ranges of complete embeddings with dense union and a ground code for membership in each range.
+
 ## Iterations with a large power of ℵ₁
 
 `Forcing/LargePower` starts from a model of CH with 2^ℵ₁ > ℵ₂ and a Souslin tree.

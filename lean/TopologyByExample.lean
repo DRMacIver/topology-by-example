@@ -146,6 +146,7 @@ public import TopologyByExample.Forcing.Boolean.Cardinals
 public import TopologyByExample.Forcing.Boolean.ChainCondition
 public import TopologyByExample.Forcing.Boolean.Change
 public import TopologyByExample.Forcing.Boolean.Dense
+public import TopologyByExample.Forcing.Boolean.DenseUnion
 public import TopologyByExample.Forcing.Boolean.Equality
 public import TopologyByExample.Forcing.Boolean.Extension
 public import TopologyByExample.Forcing.Boolean.History
@@ -166,6 +167,7 @@ public import TopologyByExample.Forcing.Boolean.Small
 public import TopologyByExample.Forcing.Boolean.Steps
 public import TopologyByExample.Forcing.Boolean.Strict
 public import TopologyByExample.Forcing.Boolean.Subalgebra
+public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.Boolean.Tukey
 public import TopologyByExample.Forcing.Boolean.Values
 public import TopologyByExample.Forcing.BoundedQSet.Avoid
@@ -455,6 +457,8 @@ public import TopologyByExample.Forcing.Internal.Selector
 public import TopologyByExample.Forcing.Iteration.CH
 public import TopologyByExample.Forcing.Iteration.CHIso
 public import TopologyByExample.Forcing.Iteration.CHRows
+public import TopologyByExample.Forcing.Iteration.Capture
+public import TopologyByExample.Forcing.Iteration.CaptureFamilies
 public import TopologyByExample.Forcing.Iteration.Continuum
 public import TopologyByExample.Forcing.Iteration.CountableSupport
 public import TopologyByExample.Forcing.Iteration.FiniteSupport
