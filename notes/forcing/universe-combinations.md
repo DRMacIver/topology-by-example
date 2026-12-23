@@ -6,10 +6,11 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**The table gives models for all 101 assignments.** Lean proves 93 of them.
+**Lean proves that 93 of the 101 occur.** The table also gives informal arguments,
+not verified by Lean, for the other eight.
 The [eight further constructions](eight-models/README.md) are informal forcing
 arguments for the six assignments of cell 2 and the two of cell 6 with an
-uncountable $Q$-set. They have no Lean certificates here.
+uncountable $Q$-set.
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
@@ -697,7 +698,8 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## Eight models for cells 2 and 6
 
-The [constructions and proofs](eight-models/README.md) give an uncountable
+Nothing in this section is verified by Lean.
+The [constructions and arguments](eight-models/README.md) give an uncountable
 strong measure zero set $U$ with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$.
 One can have an uncountable $Q$-set at the same time, even with
 $\mathfrak s>\aleph_1$ and either value of Souslin's hypothesis.

@@ -166,7 +166,7 @@ It holds in them only together with $\mathrm{MA}(\aleph_1)$.
 
 The [next note](universe-combinations.md) gives models for all 101
 assignments, with Lean proofs for 93 and
-[informal forcing constructions](eight-models/README.md) for eight.
+[informal forcing constructions](eight-models/README.md), not verified by Lean, for eight.
 
 ## Fourteen properties without a known translation
 
