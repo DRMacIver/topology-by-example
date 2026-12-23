@@ -1,0 +1,482 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.TinyBundle018
+public import Mathlib.Order.Ideal
+
+/-!
+# Refining a topology by an ideal of sets
+
+Let `J` be an ideal of subsets of a space `X`. The sets `U \ E` with `U` open and `E ∈ J` form a
+base of a finer topology, in which every member of `J` is closed. If no member of `J` contains a
+nonempty open set, then the closure of an open set of the new topology is its old closure. Hence
+the new topology has the same clopen sets, the same regular open sets and the same continuous maps
+into regular spaces.
+
+## Main statements
+
+* `TopologyByExample.IdealRefinement.closure_eq`: closures of open sets.
+* `TopologyByExample.IdealRefinement.isPreconnected`: connected subsets that stay connected.
+* `TopologyByExample.IdealRefinement.continuous_of_regularSpace`: continuous maps.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public section
+
+open Set Topology Filter TopologicalSpace
+
+namespace TopologyByExample
+
+universe u
+
+/-! ### Meagre sets -/
+
+/-- A set that is meagre in each member of a disjoint family of open sets is meagre in their
+union. -/
+theorem isMeagre_sUnion_inter {X : Type*} [TopologicalSpace X] {𝒰 : Set (Set X)}
+    (ho : ∀ U ∈ 𝒰, IsOpen U) (hd : 𝒰.PairwiseDisjoint id) {S : Set X}
+    (hS : ∀ U ∈ 𝒰, IsMeagre (U ∩ S)) : IsMeagre (⋃₀ 𝒰 ∩ S) := by
+  have h : ∀ U : Set X, ∃ N : ℕ → Set X, U ∈ 𝒰 → (∀ n, IsNowhereDense (N n)) ∧
+      U ∩ S ⊆ ⋃ n, N n := fun U ↦ by
+    by_cases hU : U ∈ 𝒰
+    · obtain ⟨T, hT, hTc, hcov⟩ := isMeagre_iff_countable_union_isNowhereDense.1 (hS U hU)
+      rcases T.eq_empty_or_nonempty with rfl | hne
+      · exact ⟨fun _ ↦ ∅, fun _ ↦ ⟨fun _ ↦ isNowhereDense_empty, by simpa using hcov⟩⟩
+      · obtain ⟨N, rfl⟩ := hTc.exists_eq_range hne
+        exact ⟨N, fun _ ↦ ⟨fun n ↦ hT _ (mem_range_self n), by simpa using hcov⟩⟩
+    · exact ⟨fun _ ↦ ∅, fun h ↦ absurd h hU⟩
+  choose N hN using h
+  refine (isMeagre_iUnion (f := fun n ↦ ⋃ U ∈ 𝒰, U ∩ N U n) fun n ↦
+    IsNowhereDense.isMeagre ?_).mono ?_
+  · refine subset_empty_iff.1 fun x hx ↦ ?_
+    obtain ⟨y, hy, hyN⟩ := mem_closure_iff.1 (interior_subset hx) _ isOpen_interior hx
+    obtain ⟨U, hU, hyU, -⟩ := mem_iUnion₂.1 hyN
+    have : interior (closure (⋃ U ∈ 𝒰, U ∩ N U n)) ∩ U ⊆ closure (N U n) := by
+      rintro z ⟨hz, hzU⟩
+      refine mem_closure_iff.2 fun O hO hzO ↦ ?_
+      obtain ⟨w, hw, hwN⟩ := mem_closure_iff.1 (interior_subset hz) (O ∩ U) (hO.inter (ho U hU))
+        ⟨hzO, hzU⟩
+      obtain ⟨V, hV, hwV, hwN⟩ := mem_iUnion₂.1 hwN
+      obtain rfl : U = V := hd.elim_set hU hV w hw.2 hwV
+      exact ⟨w, hw.1, hwN⟩
+    have h1 := interior_maximal this (isOpen_interior.inter (ho U hU)) ⟨hy, hyU⟩
+    rwa [show interior (closure (N U n)) = ∅ from (hN U hU).1 n] at h1
+  · rintro x ⟨⟨U, hU, hxU⟩, hxS⟩
+    obtain ⟨n, hn⟩ := mem_iUnion.1 ((hN U hU).2 ⟨hxU, hxS⟩)
+    exact mem_iUnion.2 ⟨n, mem_iUnion₂.2 ⟨U, hU, hxU, hn⟩⟩
+
+/-- A set that is meagre in some nonempty open subset of every nonempty open set is meagre. -/
+theorem isMeagre_of_locally {X : Type*} [TopologicalSpace X] {S : Set X}
+    (h : ∀ O : Set X, IsOpen O → O.Nonempty →
+      ∃ U ⊆ O, IsOpen U ∧ U.Nonempty ∧ IsMeagre (U ∩ S)) : IsMeagre S := by
+  obtain ⟨𝒰, h𝒰⟩ := zorn_subset {𝒰 : Set (Set X) | (∀ U ∈ 𝒰, IsOpen U ∧ IsMeagre (U ∩ S)) ∧
+      𝒰.PairwiseDisjoint id} fun c hc hch ↦ ⟨⋃₀ c, ⟨fun U ⟨𝒱, h𝒱, hU⟩ ↦ (hc h𝒱).1 U hU,
+        (pairwiseDisjoint_sUnion hch.directedOn).2 fun 𝒱 h𝒱 ↦ (hc h𝒱).2⟩,
+        fun _ ↦ subset_sUnion_of_mem⟩
+  have ho : IsOpen (⋃₀ 𝒰) := isOpen_sUnion fun U hU ↦ (h𝒰.prop.1 U hU).1
+  have hd : IsNowhereDense (⋃₀ 𝒰)ᶜ := by
+    rw [ho.isClosed_compl.isNowhereDense_iff]
+    refine not_nonempty_iff_eq_empty.1 fun hne ↦ ?_
+    obtain ⟨U, hUO, hU, hUne, hUm⟩ := h _ isOpen_interior hne
+    have hdis : ∀ V ∈ 𝒰, Disjoint U V := fun V hV ↦ disjoint_left.2 fun x hx hxV ↦
+      interior_subset (hUO hx) ⟨V, hV, hxV⟩
+    have hmem : insert U 𝒰 ⊆ 𝒰 := h𝒰.le_of_ge
+      ⟨forall_mem_insert.2 ⟨⟨hU, hUm⟩, h𝒰.prop.1⟩, h𝒰.prop.2.insert fun V hV _ ↦ hdis V hV⟩
+      (subset_insert _ _)
+    obtain ⟨x, hx⟩ := hUne
+    exact interior_subset (hUO hx) ⟨U, hmem (mem_insert _ _), hx⟩
+  refine (hd.isMeagre.union (isMeagre_sUnion_inter (fun U hU ↦ (h𝒰.prop.1 U hU).1) h𝒰.prop.2
+    fun U hU ↦ (h𝒰.prop.1 U hU).2)).mono fun x hx ↦ ?_
+  by_cases hh : x ∈ ⋃₀ 𝒰
+  · exact .inr ⟨hh, hx⟩
+  · exact .inl hh
+
+/-! ### The refinement -/
+
+/-- The set `X`, with the topology generated by the differences of open sets and members of the
+ideal `J`. -/
+@[ext]
+structure IdealRefinement {X : Type u} (J : Order.Ideal (Set X)) : Type u where
+  /-- The underlying point. -/
+  val : X
+
+namespace IdealRefinement
+
+variable {X : Type u} {J : Order.Ideal (Set X)}
+
+/-- The identity map from the refinement to the original space. -/
+def toBase : IdealRefinement J ≃ X := ⟨val, mk, fun _ ↦ rfl, fun _ ↦ rfl⟩
+
+/-- Subsets of members of the ideal are members. -/
+theorem mem_mono {E F : Set X} (hF : F ∈ J) (h : E ⊆ F) : E ∈ J := J.lower h hF
+
+/-- The union of two members of the ideal is a member. -/
+theorem union_mem {E F : Set X} (hE : E ∈ J) (hF : F ∈ J) : E ∪ F ∈ J := Order.Ideal.sup_mem hE hF
+
+/-- The empty set is a member of the ideal. -/
+theorem empty_mem : (∅ : Set X) ∈ J := J.bot_mem
+
+variable [TopologicalSpace X]
+
+instance : TopologicalSpace (IdealRefinement J) where
+  IsOpen W := ∀ x ∈ W, ∃ U : Set X, IsOpen U ∧ toBase x ∈ U ∧ ∃ E ∈ J, U \ E ⊆ toBase.symm ⁻¹' W
+  isOpen_univ := fun _ _ ↦ ⟨univ, isOpen_univ, mem_univ _, ∅, empty_mem, fun _ _ ↦ mem_univ _⟩
+  isOpen_inter W V hW hV := by
+    rintro x ⟨h1, h2⟩
+    obtain ⟨U, hU, hx, E, hE, h⟩ := hW x h1
+    obtain ⟨U', hU', hx', E', hE', h'⟩ := hV x h2
+    exact ⟨U ∩ U', hU.inter hU', ⟨hx, hx'⟩, E ∪ E', union_mem hE hE', fun y hy ↦
+      ⟨h ⟨hy.1.1, fun hh ↦ hy.2 (.inl hh)⟩, h' ⟨hy.1.2, fun hh ↦ hy.2 (.inr hh)⟩⟩⟩
+  isOpen_sUnion S hS := by
+    rintro x ⟨W, hW, hx⟩
+    obtain ⟨U, hU, hxU, E, hE, h⟩ := hS W hW x hx
+    exact ⟨U, hU, hxU, E, hE, fun y hy ↦ ⟨W, hW, h hy⟩⟩
+
+/-- Open sets contain, around each point, an open set of `X` minus a member of the ideal. -/
+theorem isOpen_iff {W : Set (IdealRefinement J)} : IsOpen W ↔
+    ∀ x ∈ W, ∃ U : Set X, IsOpen U ∧ toBase x ∈ U ∧ ∃ E ∈ J, U \ E ⊆ toBase.symm ⁻¹' W := Iff.rfl
+
+/-- An open set of `X` minus a member of the ideal is open. -/
+theorem isOpen_diff {U E : Set X} (hU : IsOpen U) (hE : E ∈ J) :
+    IsOpen (toBase (J := J) ⁻¹' (U \ E)) :=
+  isOpen_iff.2 fun _ hx ↦ ⟨U, hU, hx.1, E, hE, fun _ h ↦ h⟩
+
+/-- The refinement is finer than the original topology. -/
+theorem continuous_toBase : Continuous (toBase : IdealRefinement J → X) :=
+  ⟨fun U hU ↦ by simpa using isOpen_diff hU (empty_mem (J := J))⟩
+
+/-- Members of the ideal are closed. -/
+theorem isClosed_of_mem {E : Set X} (hE : E ∈ J) : IsClosed (toBase (J := J) ⁻¹' E) := by
+  rw [← isOpen_compl_iff]
+  simpa [compl_eq_univ_sdiff] using isOpen_diff isOpen_univ hE
+
+/-- Neighbourhoods contain an open set of `X` minus a member of the ideal. -/
+theorem mem_nhds_iff {x : IdealRefinement J} {W : Set (IdealRefinement J)} : W ∈ 𝓝 x ↔
+    ∃ U : Set X, IsOpen U ∧ toBase x ∈ U ∧ ∃ E ∈ J, toBase x ∉ E ∧ toBase ⁻¹' (U \ E) ⊆ W := by
+  constructor
+  · intro h
+    obtain ⟨V, hVW, hV, hx⟩ := _root_.mem_nhds_iff.1 h
+    obtain ⟨U, hU, hxU, E, hE, hUE⟩ := isOpen_iff.1 hV x hx
+    refine ⟨U, hU, hxU, E \ {toBase x}, mem_mono hE sdiff_subset, fun h ↦ h.2 rfl,
+      fun y hy ↦ hVW ?_⟩
+    by_cases hyx : y = x
+    · exact hyx ▸ hx
+    · exact hUE (a := toBase y) ⟨hy.1, fun h ↦ hy.2 ⟨h, fun e ↦ hyx (toBase.injective e)⟩⟩
+  · rintro ⟨U, hU, hxU, E, hE, hxE, h⟩
+    exact mem_of_superset ((isOpen_diff hU hE).mem_nhds ⟨hxU, hxE⟩) h
+
+/-! ### Codense ideals -/
+
+/-- No member of the ideal contains a nonempty relatively open subset of `A`. -/
+def CodenseOn (J : Order.Ideal (Set X)) (A : Set X) : Prop :=
+  ∀ E ∈ J, ∀ U, IsOpen U → (U ∩ A).Nonempty → ((U ∩ A) \ E).Nonempty
+
+/-- No member of the ideal contains a nonempty open set. -/
+def Codense (J : Order.Ideal (Set X)) : Prop :=
+  ∀ E ∈ J, ∀ U, IsOpen U → U.Nonempty → (U \ E).Nonempty
+
+/-- The preconnected subsets on which the ideal is codense stay preconnected. -/
+theorem isPreconnected {A : Set X} (hA : IsPreconnected A) (hJ : CodenseOn J A) :
+    IsPreconnected (toBase (J := J) ⁻¹' A) := by
+  have key : ∀ U V : Set (IdealRefinement J), IsOpen U → IsOpen V → toBase ⁻¹' A ⊆ U ∪ V →
+      toBase ⁻¹' A ∩ (U ∩ V) = ∅ → ∀ x ∈ A, x ∈ closure (A ∩ toBase.symm ⁻¹' U) →
+        toBase.symm x ∈ U := by
+    intro U V hU hV hc hd x hx hcl
+    refine (hc (a := toBase.symm x) hx).resolve_right fun hxV ↦ ?_
+    obtain ⟨W, hW, hxW, E, hE, h⟩ := isOpen_iff.1 hV _ hxV
+    obtain ⟨y, hyW, hyA, hyU⟩ := mem_closure_iff.1 hcl W hW hxW
+    obtain ⟨W', hW', hyW', E', hE', h'⟩ := isOpen_iff.1 hU _ hyU
+    obtain ⟨z, ⟨hz, hzA⟩, hzE⟩ := hJ _ (union_mem hE hE') (W ∩ W') (hW.inter hW')
+      ⟨y, ⟨hyW, hyW'⟩, hyA⟩
+    exact eq_empty_iff_forall_notMem.1 hd (toBase.symm z)
+      ⟨hzA, h' ⟨hz.2, fun e ↦ hzE (.inr e)⟩, h ⟨hz.1, fun e ↦ hzE (.inl e)⟩⟩
+  rintro U V hU hV hc ⟨x, hxA, hxU⟩ ⟨y, hyA, hyV⟩
+  by_contra hd
+  rw [not_nonempty_iff_eq_empty] at hd
+  have hd' : toBase ⁻¹' A ∩ (V ∩ U) = ∅ := inter_comm U V ▸ hd
+  obtain ⟨z, hzA, h1, h2⟩ := isPreconnected_closed_iff.1 hA (closure (A ∩ toBase.symm ⁻¹' U))
+    (closure (A ∩ toBase.symm ⁻¹' V)) isClosed_closure isClosed_closure
+    (fun z hz ↦ (hc (a := toBase.symm z) hz).imp (fun h ↦ subset_closure ⟨hz, h⟩)
+      fun h ↦ subset_closure ⟨hz, h⟩)
+    ⟨toBase x, hxA, subset_closure ⟨hxA, hxU⟩⟩ ⟨toBase y, hyA, subset_closure ⟨hyA, hyV⟩⟩
+  exact eq_empty_iff_forall_notMem.1 hd (toBase.symm z) ⟨hzA, key U V hU hV hc hd z hzA h1,
+    key V U hV hU (union_comm U V ▸ hc) hd' z hzA h2⟩
+
+namespace Codense
+
+variable (hJ : Codense J)
+include hJ
+
+/-- A codense ideal is codense on every open set. -/
+theorem codenseOn {U : Set X} (hU : IsOpen U) : CodenseOn J U :=
+  fun E hE _ hV h ↦ hJ E hE _ (hV.inter hU) h
+
+/-- A codense ideal is codense on the whole space. -/
+theorem codenseOn_univ : CodenseOn J (univ : Set X) := hJ.codenseOn isOpen_univ
+
+/-- The closure of an open set is its closure in the original space. -/
+theorem closure_eq {W : Set (IdealRefinement J)} (hW : IsOpen W) :
+    closure W = toBase ⁻¹' closure (toBase.symm ⁻¹' W) := by
+  refine subset_antisymm (fun x hx ↦ ?_) fun x hx ↦ ?_
+  · refine closure_minimal (t := toBase ⁻¹' closure (toBase.symm ⁻¹' W))
+      (fun y hy ↦ subset_closure (show toBase y ∈ toBase.symm ⁻¹' W from hy))
+      (isClosed_closure.preimage continuous_toBase) hx
+  · refine mem_closure_iff_nhds.2 fun V hV ↦ ?_
+    obtain ⟨U, hU, hxU, E, hE, -, h⟩ := mem_nhds_iff.1 hV
+    obtain ⟨y, hyU, hyW⟩ := mem_closure_iff.1 hx U hU hxU
+    obtain ⟨U', hU', hyU', E', hE', h'⟩ := isOpen_iff.1 hW _ hyW
+    obtain ⟨z, hz, hzE⟩ := hJ _ (union_mem hE hE') _ (hU.inter hU') ⟨y, hyU, hyU'⟩
+    exact ⟨toBase.symm z, h ⟨hz.1, fun e ↦ hzE (.inl e)⟩, h' ⟨hz.2, fun e ↦ hzE (.inr e)⟩⟩
+
+/-- Removing a member of the ideal from an open set does not change its closure. -/
+theorem closure_diff {U E : Set X} (hU : IsOpen U) (hE : E ∈ J) :
+    closure (toBase (J := J) ⁻¹' (U \ E)) = toBase ⁻¹' closure U := by
+  rw [hJ.closure_eq (isOpen_diff hU hE)]
+  congr 1
+  refine subset_antisymm (closure_mono sdiff_subset) (closure_minimal (fun x hx ↦ ?_)
+    isClosed_closure)
+  refine mem_closure_iff.2 fun V hV hxV ↦ ?_
+  obtain ⟨y, hy, hyE⟩ := hJ E hE _ (hV.inter hU) ⟨x, hxV, hx⟩
+  exact ⟨y, hy.1, hy.2, hyE⟩
+
+/-- The interior of a closed set of the original space is its original interior. -/
+theorem interior_eq {F : Set X} (hF : IsClosed F) :
+    interior (toBase (J := J) ⁻¹' F) = toBase ⁻¹' interior F := by
+  refine subset_antisymm (fun x hx ↦ ?_)
+    (interior_maximal (preimage_mono interior_subset) (isOpen_interior.preimage continuous_toBase))
+  obtain ⟨U, hU, hxU, E, hE, -, h⟩ := mem_nhds_iff.1 (mem_interior_iff_mem_nhds.1 hx)
+  refine mem_interior.2 ⟨U, ?_, hU, hxU⟩
+  have : toBase (J := J) ⁻¹' closure U ⊆ toBase ⁻¹' F := by
+    rw [← hJ.closure_diff hU hE]
+    exact closure_minimal h (hF.preimage continuous_toBase)
+  exact subset_closure.trans fun y hy ↦ this (a := toBase.symm y) hy
+
+/-- A clopen set is clopen in the original space. -/
+theorem isClopen {A : Set (IdealRefinement J)} (hA : IsClopen A) :
+    IsClopen (toBase.symm ⁻¹' A : Set X) := by
+  have key : ∀ {B : Set (IdealRefinement J)}, IsClopen B →
+      IsClosed (toBase.symm ⁻¹' B : Set X) := fun {B} hB ↦ by
+    have := hJ.closure_eq hB.isOpen
+    rw [hB.isClosed.closure_eq] at this
+    refine isClosed_of_closure_subset fun x hx ↦ ?_
+    change toBase.symm x ∈ B
+    rw [this]
+    exact hx
+  exact ⟨key hA, isClosed_compl_iff.1 (key hA.compl)⟩
+
+/-- Continuous maps into regular spaces are continuous on the original space. -/
+theorem continuous_of_regularSpace {Y : Type*} [TopologicalSpace Y] [RegularSpace Y]
+    {f : IdealRefinement J → Y} (hf : Continuous f) : Continuous (f ∘ toBase.symm) := by
+  refine continuous_iff_continuousAt.2 fun x ↦ ?_
+  refine (closed_nhds_basis (f (toBase.symm x))).tendsto_right_iff.2 fun N hN ↦ ?_
+  obtain ⟨U, hU, hxU, E, hE, -, h⟩ := mem_nhds_iff.1 (hf.continuousAt.preimage_mem_nhds hN.1)
+  filter_upwards [hU.mem_nhds hxU] with y hy
+  have h1 := closure_minimal h (hN.2.preimage hf)
+  rw [hJ.closure_diff hU hE] at h1
+  exact h1 (a := toBase.symm y) (subset_closure hy)
+
+/-! ### Preserved and reflected properties -/
+
+/-- The refinement is connected if and only if the original space is. -/
+theorem connectedSpace_iff : ConnectedSpace (IdealRefinement J) ↔ ConnectedSpace X := by
+  constructor <;> intro h
+  · exact toBase.surjective.connectedSpace (continuous_toBase (J := J))
+  · have : Nonempty (IdealRefinement J) := toBase.nonempty
+    have := isPreconnected (J := J) isPreconnected_univ hJ.codenseOn_univ
+    exact { isPreconnected_univ := by simpa using this, toNonempty := ‹_› }
+
+/-- The refinement is strongly connected if and only if the original space is. -/
+theorem stronglyConnectedSpace_iff :
+    StronglyConnectedSpace (IdealRefinement J) ↔ StronglyConnectedSpace X := by
+  constructor <;> refine fun h ↦ ⟨fun f x y ↦ ?_⟩
+  · exact h.apply_eq_apply (f.comp ⟨_, continuous_toBase (J := J)⟩) (toBase.symm x) (toBase.symm y)
+  · exact h.apply_eq_apply ⟨_, hJ.continuous_of_regularSpace f.continuous⟩ (toBase x) (toBase y)
+
+/-- The refinement is pseudocompact if and only if the original space is. -/
+theorem pseudocompactSpace_iff :
+    PseudocompactSpace (IdealRefinement J) ↔ PseudocompactSpace X := by
+  constructor <;> refine fun h ↦ ⟨fun f ↦ ?_⟩
+  · have := h.bddAbove_and_bddBelow_range (f.comp ⟨_, continuous_toBase (J := J)⟩)
+    have hr : range (f.comp ⟨_, continuous_toBase (J := J)⟩) = range f :=
+      toBase.surjective.range_comp f
+    rwa [hr] at this
+  · have := h.bddAbove_and_bddBelow_range ⟨_, hJ.continuous_of_regularSpace f.continuous⟩
+    have hr : range (⟨_, hJ.continuous_of_regularSpace f.continuous⟩ : C(X, ℝ)) = range f :=
+      toBase.symm.surjective.range_comp f
+    rwa [hr] at this
+
+/-- The refinement is functionally Hausdorff if and only if `X` is. -/
+theorem functionallyHausdorffSpace_iff :
+    FunctionallyHausdorffSpace (IdealRefinement J) ↔ FunctionallyHausdorffSpace X := by
+  constructor <;> refine fun h ↦ ⟨fun x y hxy ↦ ?_⟩
+  · obtain ⟨f, hx, hy⟩ :=
+      h.exists_continuousMap (toBase.symm x) (toBase.symm y) (toBase.symm.injective.ne hxy)
+    exact ⟨⟨_, hJ.continuous_of_regularSpace f.continuous⟩, hx, hy⟩
+  · obtain ⟨f, hx, hy⟩ := h.exists_continuousMap (toBase x) (toBase y) (toBase.injective.ne hxy)
+    exact ⟨f.comp ⟨_, continuous_toBase (J := J)⟩, hx, hy⟩
+
+/-- The refinement is Hausdorff if and only if the original space is. -/
+theorem t2Space_iff : T2Space (IdealRefinement J) ↔ T2Space X := by
+  refine ⟨fun h ↦ ⟨fun x y hxy ↦ ?_⟩, fun h ↦ .of_injective_continuous toBase.injective
+    continuous_toBase⟩
+  obtain ⟨V, W, hV, hW, hx, hy, hd⟩ := h.t2 (toBase.symm.injective.ne hxy)
+  obtain ⟨U, hU, hxU, E, hE, h1⟩ := isOpen_iff.1 hV _ hx
+  obtain ⟨U', hU', hyU, E', hE', h2⟩ := isOpen_iff.1 hW _ hy
+  refine ⟨U, U', hU, hU', hxU, hyU, disjoint_iff_inter_eq_empty.2 (by_contra fun hn ↦ ?_)⟩
+  obtain ⟨z, hz, hzE⟩ := hJ _ (union_mem hE hE') _ (hU.inter hU') (ne_empty_iff_nonempty.1 hn)
+  exact disjoint_left.1 hd (h1 ⟨hz.1, fun e ↦ hzE (.inl e)⟩) (h2 ⟨hz.2, fun e ↦ hzE (.inr e)⟩)
+
+/-- The refinement is Urysohn if and only if the original space is. -/
+theorem t25Space_iff : T25Space (IdealRefinement J) ↔ T25Space X := by
+  refine ⟨fun h ↦ ⟨fun x y hxy ↦ ?_⟩, fun h ↦ .of_injective_continuous toBase.injective
+    continuous_toBase⟩
+  obtain ⟨V, hx, hV, W, hy, hW, hd⟩ := exists_open_nhds_disjoint_closure
+    (toBase.symm.injective.ne hxy : (toBase.symm x : IdealRefinement J) ≠ _)
+  rw [hJ.closure_eq hV, hJ.closure_eq hW] at hd
+  obtain ⟨U, hU, hxU, E, hE, h1⟩ := isOpen_iff.1 hV _ hx
+  obtain ⟨U', hU', hyU, E', hE', h2⟩ := isOpen_iff.1 hW _ hy
+  have key : ∀ {U E : Set X} {V : Set (IdealRefinement J)}, IsOpen U → E ∈ J →
+      U \ E ⊆ toBase.symm ⁻¹' V → closure U ⊆ closure (toBase.symm ⁻¹' V) :=
+    fun {U E V} hU hE h ↦ by
+      refine closure_minimal (fun x hx ↦ mem_closure_iff.2 fun O hO hxO ↦ ?_) isClosed_closure
+      obtain ⟨y, hy, hyE⟩ := hJ E hE _ (hO.inter hU) ⟨x, hxO, hx⟩
+      exact ⟨y, hy.1, h ⟨hy.2, hyE⟩⟩
+  exact Filter.disjoint_iff.2 ⟨_, mem_lift' (hU.mem_nhds hxU), _, mem_lift' (hU'.mem_nhds hyU),
+    ((disjoint_preimage_iff toBase.surjective).1 hd).mono (key hU hE h1) (key hU' hE' h2)⟩
+
+/-- The refinement satisfies the countable chain condition if and only if `X` does. -/
+theorem ccc_iff :
+    (∀ S : Set (Set (IdealRefinement J)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable) ↔
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable := by
+  constructor
+  · intro h S hS hd
+    have := h ((toBase ⁻¹' ·) '' S) (forall_mem_image.2 fun s hs ↦
+      ⟨(hS s hs).1.preimage continuous_toBase, (hS s hs).2.preimage toBase.surjective⟩)
+      (by
+        rintro _ ⟨s, hs, rfl⟩ _ ⟨t, ht, rfl⟩ hne
+        exact (hd hs ht fun e ↦ hne (e ▸ rfl)).preimage _)
+    exact countable_of_injective_of_countable_image
+      (preimage_injective.2 toBase.surjective).injOn this
+  · intro h S hS hd
+    rcases isEmpty_or_nonempty (IdealRefinement J) with _ | _
+    · exact S.to_countable
+    choose! x hx using fun s hs ↦ (hS s hs).2
+    choose! U hU hxU E hE hUE using fun s hs ↦ isOpen_iff.1 (hS s hs).1 _ (hx s hs)
+    have hdis : ∀ s ∈ S, ∀ t ∈ S, s ≠ t → Disjoint (U s) (U t) := by
+      intro s hs t ht hne
+      refine disjoint_iff_inter_eq_empty.2 (by_contra fun hn ↦ ?_)
+      obtain ⟨z, hz, hzE⟩ := hJ _ (union_mem (hE s hs) (hE t ht)) _ ((hU s hs).inter (hU t ht))
+        (ne_empty_iff_nonempty.1 hn)
+      exact disjoint_left.1 (hd hs ht hne) (hUE s hs ⟨hz.1, fun e ↦ hzE (.inl e)⟩)
+        (hUE t ht ⟨hz.2, fun e ↦ hzE (.inr e)⟩)
+    have hinj : InjOn U S := fun s hs t ht e ↦ by_contra fun hne ↦
+      disjoint_left.1 (hdis s hs t ht hne) (hxU s hs) (e ▸ hxU s hs)
+    refine countable_of_injective_of_countable_image hinj (h _ (forall_mem_image.2 fun s hs ↦
+      ⟨hU s hs, _, hxU s hs⟩) ?_)
+    rintro _ ⟨s, hs, rfl⟩ _ ⟨t, ht, rfl⟩ hne
+    exact hdis s hs t ht fun e ↦ hne (e ▸ rfl)
+
+/-- The refinement is totally separated if and only if the original space is. -/
+theorem totallySeparatedSpace_iff :
+    TotallySeparatedSpace (IdealRefinement J) ↔ TotallySeparatedSpace X := by
+  simp only [totallySeparatedSpace_iff_exists_isClopen]
+  constructor <;> intro h x y hxy
+  · obtain ⟨U, hU, hx, hy⟩ := h (toBase.symm.injective.ne hxy)
+    exact ⟨_, hJ.isClopen hU, hx, hy⟩
+  · obtain ⟨U, hU, hx, hy⟩ := h (toBase.injective.ne hxy)
+    exact ⟨_, hU.preimage continuous_toBase, hx, hy⟩
+
+/-- If the refinement is extremally disconnected, then so is the original space. -/
+theorem extremallyDisconnected_of [ExtremallyDisconnected (IdealRefinement J)] :
+    ExtremallyDisconnected X := by
+  refine ⟨fun U hU ↦ ?_⟩
+  have h := ExtremallyDisconnected.open_closure _ (hU.preimage (continuous_toBase (J := J)))
+  have h' : closure (toBase (J := J) ⁻¹' U) = toBase ⁻¹' closure U := by
+    simpa using hJ.closure_diff hU empty_mem
+  rw [h'] at h
+  exact (hJ.isClopen ⟨isClosed_closure.preimage continuous_toBase, h⟩).isOpen
+
+/-- If some member of the ideal is not closed, then the refinement is not semiregular. -/
+theorem not_semiregularSpace {E : Set X} (hE : E ∈ J) (hc : ¬IsClosed E) :
+    ¬SemiregularSpace (IdealRefinement J) := by
+  refine fun h ↦ hc (isClosed_of_closure_subset fun x hx ↦ by_contra fun hxE ↦ ?_)
+  obtain ⟨W, hW, hxW, hWE⟩ := h.isTopologicalBasis.mem_nhds_iff.1
+    ((isClosed_of_mem hE).isOpen_compl.mem_nhds (show toBase.symm x ∈ (toBase ⁻¹' E)ᶜ from hxE))
+  have hWo : IsOpen W := by rw [← show _ = W from hW]; exact isOpen_interior
+  have h1 : W = toBase ⁻¹' interior (closure (toBase.symm ⁻¹' W)) := by
+    rw [← hJ.interior_eq isClosed_closure, ← hJ.closure_eq hWo]
+    exact hW.symm
+  have h2 : x ∈ interior (closure (toBase.symm ⁻¹' W)) := by
+    rw [h1] at hxW; exact hxW
+  obtain ⟨y, hy, hyE⟩ := mem_closure_iff.1 hx _ isOpen_interior h2
+  exact hWE (h1 ▸ hy : toBase.symm y ∈ W) hyE
+
+omit hJ in
+/-- If all members of the ideal are meagre, then the refinement is meagre in itself only if the
+original space is. -/
+theorem isMeagre_univ_of (hm : ∀ E ∈ J, IsMeagre E)
+    (h : IsMeagre (univ : Set (IdealRefinement J))) : IsMeagre (univ : Set X) := by
+  obtain ⟨S, hS, hSc, hcov⟩ := isMeagre_iff_countable_union_isNowhereDense.1 h
+  have key : ∀ N ∈ S, IsMeagre (toBase.symm ⁻¹' N : Set X) := fun N hN ↦ by
+    refine isMeagre_of_locally fun O hO hne ↦ ?_
+    have h1 : ¬ toBase ⁻¹' O ⊆ closure N := fun hh ↦ by
+      have := interior_maximal hh (hO.preimage (continuous_toBase (J := J)))
+      rw [show interior (closure N) = ∅ from hS N hN] at this
+      exact (hne.preimage toBase.surjective).ne_empty (subset_empty_iff.1 this)
+    obtain ⟨x, hxO, hxN⟩ := not_subset.1 h1
+    obtain ⟨U, hU, hxU, E, hE, -, hUE⟩ :=
+      mem_nhds_iff.1 (isClosed_closure.isOpen_compl.mem_nhds hxN)
+    refine ⟨O ∩ U, inter_subset_left, hO.inter hU, ⟨_, hxO, hxU⟩, (hm E hE).mono ?_⟩
+    exact fun y hy ↦ by_contra fun hyE ↦ hUE (a := toBase.symm y) ⟨hy.1.2, hyE⟩
+      (subset_closure hy.2)
+  refine (isMeagre_biUnion hSc key).mono fun x _ ↦ ?_
+  obtain ⟨N, hN, hx⟩ := hcov (mem_univ (toBase.symm x))
+  exact mem_biUnion hN hx
+
+/-- If the original space is meagre in itself, then so is the refinement. -/
+theorem isMeagre_univ (h : IsMeagre (univ : Set X)) :
+    IsMeagre (univ : Set (IdealRefinement J)) := by
+  obtain ⟨S, hS, hSc, hcov⟩ := isMeagre_iff_countable_union_isNowhereDense.1 h
+  refine isMeagre_iff_countable_union_isNowhereDense.2 ⟨(toBase ⁻¹' ·) '' S, ?_, hSc.image _,
+    fun x _ ↦ ?_⟩
+  · rintro _ ⟨N, hN, rfl⟩
+    refine subset_empty_iff.1 fun x hx ↦ ?_
+    have h1 : interior (closure (toBase (J := J) ⁻¹' N)) ⊆ toBase ⁻¹' interior (closure N) := by
+      rw [← hJ.interior_eq isClosed_closure]
+      exact interior_mono (closure_minimal (preimage_mono subset_closure)
+        (isClosed_closure.preimage continuous_toBase))
+    have := h1 hx
+    rwa [show interior (closure N) = ∅ from hS N hN] at this
+  · obtain ⟨N, hN, hx⟩ := hcov (mem_univ (toBase x))
+    exact ⟨_, mem_image_of_mem _ hN, hx⟩
+
+/-- A space covered by countably many members of the ideal is meagre in itself. -/
+theorem isMeagre_univ_of_cover {E : ℕ → Set X} (hE : ∀ n, E n ∈ J) (hc : ⋃ n, E n = univ) :
+    IsMeagre (univ : Set (IdealRefinement J)) := by
+  have h : IsMeagre (⋃ n, toBase (J := J) ⁻¹' E n) := isMeagre_iUnion fun n ↦ by
+    refine IsNowhereDense.isMeagre ?_
+    rw [(isClosed_of_mem (hE n)).isNowhereDense_iff]
+    refine subset_empty_iff.1 fun x hx ↦ ?_
+    obtain ⟨U, hU, hxU, F, hF, -, h⟩ := mem_nhds_iff.1 (mem_interior_iff_mem_nhds.1 hx)
+    obtain ⟨y, hy, hyE⟩ := hJ _ (union_mem hF (hE n)) U hU ⟨_, hxU⟩
+    exact hyE (.inr (h (a := toBase.symm y) ⟨hy, fun e ↦ hyE (.inl e)⟩))
+  rwa [← preimage_iUnion, hc, preimage_univ] at h
+
+end Codense
+
+end IdealRefinement
+
+end TopologyByExample

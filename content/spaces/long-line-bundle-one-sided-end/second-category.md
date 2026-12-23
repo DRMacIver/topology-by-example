@@ -1,0 +1,6 @@
+---
+value: true
+status: lean
+lean: TopologyByExample.halfSides.not_isMeagre_univ
+---
+The nonempty open subspace $H$ is [locally compact and Hausdorff](../long-line-bundle-end/results/compact-sets.md). By the Baire category theorem it is not a countable union of nowhere dense sets, and so $X$ is not either. $\blacksquare$
