@@ -151,6 +151,8 @@ rules:
 - {rule: 'SR, SZ => B', theorem: TopologyByExample.UniversePrinciple.SR_and_SZ_imp_B}
 - {rule: 'Fp => F', theorem: TopologyByExample.UniversePrinciple.Fp_imp_F}
 - {rule: '~UC => Hp', theorem: TopologyByExample.CoherentNormality.UnpredictabilityPrinciple.hp}
+- {rule: '~UC => E', theorem: TopologyByExample.CoherentNormality.UnpredictabilityPrinciple.e}
+- {rule: 'UL => UC', theorem: TopologyByExample.CoherentNormality.not_unpredictabilityPrinciple_of_ladderUniformisation}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
