@@ -22,3 +22,7 @@ forms:
 A *generic point* of a space $X$ is a point $p$ such that $\{p\}$ is dense
 in $X$. Thus $X$ **has a generic point** if some point belongs to every
 nonempty open set.
+
+## Motivation
+
+A generic point belongs to every nonempty open set, so by itself it is a dense subset. Every space with a generic point is therefore [separable](../theorems/has-generic-point-implies-separable.md) and [hyperconnected](../theorems/has-generic-point-implies-hyperconnected.md), and it is also [contractible](../theorems/has-generic-point-implies-contractible.md). The [cofinite topology on the natural numbers](../spaces/cofinite-naturals/index.md) is hyperconnected but has no generic point. In a [quasi-sober](quasi-sober.md) space this cannot happen: a nonempty [quasi-sober hyperconnected space has a generic point](../theorems/quasi-sober-hyperconnected-implies-has-generic-point.md).

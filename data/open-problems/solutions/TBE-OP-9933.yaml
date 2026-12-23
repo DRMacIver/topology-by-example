@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9933
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DispersionCones.curated100Frontier9933
+notes: >-
+  The apex of the long dispersion cone is a dispersion point, and the cone is locally
+  relatively compact. It is countably compact but not compact, so it is not metacompact. The
+  proof uses no hypothesis beyond ZFC. The witness was already in the library. Not claimed as
+  new.
+points: 10

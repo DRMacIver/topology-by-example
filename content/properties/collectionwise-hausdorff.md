@@ -15,3 +15,7 @@ forms:
 ## Definition
 
 A space $X$ is **collectionwise Hausdorff** if for every closed discrete subset $D$ of $X$ there are pairwise disjoint open sets $U_x$, indexed by $x\in D$, with $x\in U_x$.
+
+## Motivation
+
+In a [Hausdorff](t2.md) space any two points have disjoint neighbourhoods. A collectionwise Hausdorff space separates all points of a closed discrete set at once, and a [T₁](t1.md) space with this property is [Hausdorff](../theorems/collectionwise-hausdorff-t1-implies-t2.md). Every [collectionwise normal](../theorems/collectionwise-normal-implies-collectionwise-hausdorff.md) space has the property, but the converse fails for the [deleted Tychonoff plank](../spaces/deleted-tychonoff-plank/index.md). The [Niemytzki plane](../spaces/niemytzki-plane/index.md) is Hausdorff but not collectionwise Hausdorff.

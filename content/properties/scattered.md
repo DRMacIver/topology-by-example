@@ -33,3 +33,7 @@ $A$ is an accumulation point of $A$.
 Equivalently, $X$ is scattered if and only if the empty set is its only
 dense-in-itself subset, since a point of $A$ is isolated in $A$ exactly when it
 is not an accumulation point of $A$.
+
+## Motivation
+
+Every nonempty subspace of a scattered space has an isolated point. By removing isolated points repeatedly, possibly transfinitely often, one exhausts the space, which allows proofs by induction on the number of steps. Every [discrete](../theorems/discrete-implies-scattered.md) space and every [ordinal space](../theorems/ordinal-space-implies-scattered.md) is scattered. Scattered spaces are [Baire](../theorems/scattered-implies-baire.md) spaces, and a [homogeneous scattered space is discrete](../theorems/homogeneous-scattered-implies-discrete.md). The [rationals](../spaces/rationals/index.md) are countable but not scattered.

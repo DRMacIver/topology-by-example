@@ -17,6 +17,10 @@ A subset $S$ of a topological space $X$ is *[saturated](../glossary/specialisati
 
 A space $X$ is **well-filtered** if whenever $\mathcal{K}$ is a filtered family of compact saturated subsets of $X$ and $U \subseteq X$ is an open set with $\bigcap \mathcal{K} \subseteq U$, there exists $K \in \mathcal{K}$ such that $K \subseteq U$.
 
+## Motivation
+
+In a well-filtered space, if a filtered family of compact saturated sets has its intersection inside an open set, then some member of the family already lies in that open set. The property is a compactness principle for non-Hausdorff spaces. It lies between [sobriety](../theorems/sober-implies-well-filtered.md) and, for T₀ spaces, being a [$d$-space](../theorems/well-filtered-t0-implies-d-space.md). For [locally compact](../theorems/locally-compact-well-filtered-implies-quasi-sober.md) spaces it is equivalent to quasi-sobriety. The [cocountable topology on the reals](../spaces/cocountable-reals/index.md) is well-filtered but not sober.
+
 ## Conventions
 
 Some authors also require a well-filtered space to be [T₀](t0.md).

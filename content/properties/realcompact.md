@@ -34,6 +34,10 @@ $C(X, \mathbb{R})$ is the set of continuous functions from $X$ to $\mathbb{R}$,
 is a closed embedding, by the theorem on
 [realcompactness and the evaluation embedding](../theorems/realcompact-evaluation-criterion.md).
 
+## Motivation
+
+Realcompact spaces are the closed subspaces of powers of the real line, just as compact Hausdorff spaces are the closed subspaces of powers of the unit interval. Every [compact Hausdorff](../theorems/compact-hausdorff-implies-realcompact.md) space is realcompact. For Hausdorff spaces compactness splits into two parts, since a [realcompact pseudocompact space is compact](../theorems/realcompact-pseudocompact-implies-compact.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is pseudocompact and not compact, so it is not realcompact. Every realcompact space is [Dieudonné complete](../theorems/realcompact-implies-dieudonne-complete.md), and every [Lindelöf](lindelof.md) Tychonoff space is realcompact.
+
 ## Conventions
 
 - Every realcompact space is

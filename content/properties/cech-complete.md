@@ -28,3 +28,7 @@ and $n \in \mathbb N$ so that any ultrafilter on $X$ containing some
 $U_n(x_n)$ for each $n$ converges in $X$. The [cover criterion](../theorems/cech-complete-cover-criterion.md)
 also shows that the $G_\delta$ condition then holds in every Hausdorff
 compactification.
+
+## Motivation
+
+Čech completeness extends the notion of completeness beyond metric spaces. It holds in every [completely metrizable](../theorems/completely-metrizable-implies-cech-complete.md) space and in every [weakly locally compact Hausdorff](../theorems/weakly-locally-compact-t2-implies-cech-complete.md) space. Every Čech complete space is a [Baire](baire.md) space, and a Čech complete [metrizable](metrizable.md) space is [completely metrizable](completely-metrizable.md). The [Niemytzki plane](../spaces/niemytzki-plane/index.md) is Čech complete without being metrizable or locally compact.

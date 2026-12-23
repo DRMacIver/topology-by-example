@@ -26,6 +26,10 @@ forms:
 A space $X$ is **pseudocompact** if every continuous function
 $f : X \to \mathbb{R}$ is bounded.
 
+## Motivation
+
+Every continuous real-valued function on a [compact](compact.md) space is bounded, and pseudocompactness keeps this conclusion alone. It is implied by [countable compactness](../theorems/countably-compact-implies-pseudocompact.md), and for [normal](normal.md) T₁ spaces the two are equivalent. The [deleted Tychonoff plank](../spaces/deleted-tychonoff-plank/index.md) is pseudocompact but not countably compact. For [realcompact](../theorems/realcompact-pseudocompact-implies-compact.md) spaces and for [metrizable](metrizable.md) spaces pseudocompactness gives compactness.
+
 ## Conventions
 
 - Some authors also require pseudocompact spaces to be

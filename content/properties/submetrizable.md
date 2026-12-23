@@ -29,3 +29,7 @@ Given such a topology, the identity map from $X$ to the set $X$ with the coarser
 topology is one. Given such a map, the sets $f^{-1}(U)$, $U$ open in $M$, form a topology on $X$
 coarser than that of $X$, since $f$ is continuous; with it $f$ is a homeomorphism onto its image,
 because $f$ is injective, and a subspace of a metrizable space is metrizable.
+
+## Motivation
+
+A submetrizable space has a coarser [metrizable](../theorems/metrizable-implies-submetrizable.md) topology. It keeps the consequences of metrizability that pass to finer topologies: it is [functionally Hausdorff](../theorems/submetrizable-implies-functionally-hausdorff.md) and has a [$G_\delta$-diagonal](../theorems/submetrizable-implies-gdelta-diagonal.md). The [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) and the [Niemytzki plane](../spaces/niemytzki-plane/index.md) are submetrizable but not metrizable. For [countably compact](../theorems/submetrizable-countably-compact-implies-metrizable.md) spaces submetrizability is equivalent to metrizability.

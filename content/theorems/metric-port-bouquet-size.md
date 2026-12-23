@@ -2,6 +2,7 @@
 name: Cardinality of metric port bouquets
 kind: general
 status: lean
+axioms: [ch]
 lean: TopologyByExample.CHBouquet.cardinality
 concerns:
   spaces: [metric-port-bouquet-balogh, metric-port-bouquet-balogh-cube, metric-port-bouquet-ordinal]

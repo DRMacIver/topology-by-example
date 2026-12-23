@@ -43,3 +43,7 @@ $x \in U \setminus V$ and $y \in V \setminus U$, then $x \notin \overline{\{y\}}
 (as $U$ is a neighbourhood of $x$ missing $y$) and $y \notin \overline{\{x\}}$.
 
 In particular every space with at most one point is hereditarily connected.
+
+## Motivation
+
+In a hereditarily connected space any two open sets are comparable under inclusion, so the topology is a chain. This is far stronger than [connectedness](connected.md): every hereditarily connected space is both [hyperconnected](../theorems/hereditarily-connected-implies-hyperconnected.md) and [ultraconnected](../theorems/hereditarily-connected-implies-ultraconnected.md), and none has a [cut point](../theorems/hereditarily-connected-implies-no-cut-point.md). The [Sierpiński space](../spaces/sierpinski-space/index.md) and the [right order topology on the reals](../spaces/right-order-reals/index.md) are examples. A [T₁](t1.md) example has at most one point.

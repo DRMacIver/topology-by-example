@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11418
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RecordedTriples.rankedTriple0668
+notes: >-
+  The space of blocks of shift labels with bounded ratios is countable, quasi-sober and
+  locally compact, so it has a basis of compact open sets, and it is ultraconnected, hence
+  normal. It is nonempty and aspherical with Euler characteristic zero, so its fundamental
+  group is infinite. The proof uses no hypothesis beyond ZFC. The witness was already in the
+  library. Not claimed as new.
+points: 10
