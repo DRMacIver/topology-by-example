@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BucketHandleRefinements
+import TopologyByExample.Spaces.SharpBouquetModels
 import TopologyByExample.Theorems.CompleteBiconnectedPart02
 import TopologyByExample.Theorems.SparseTwin022
 import TopologyByExample.Theorems.SparseTwin044

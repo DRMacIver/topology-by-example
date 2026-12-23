@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Operators.WidelyConnectedRefinements
 public import TopologyByExample.Spaces.IndecomposableExamples
 public import Mathlib.Topology.Compactification.StoneCech
+import TopologyByExample.Spaces.SharpBouquetModels
 import TopologyByExample.Spaces.StoneCechNaturals
 import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.SparseTwin022
@@ -50,14 +51,6 @@ theorem IndecomposableSpace.isPreconnected_compl_countable {X : Type*} [Topologi
   refine hc.subset_closure (fun y hy hyD ↦ hx y hyD (mem_composant_symm hy)) ?_
   rw [(dense_composant x).closure_eq]
   exact subset_univ _
-
-/-- A nontrivial functionally Hausdorff space is not strongly connected. -/
-theorem not_stronglyConnectedSpace_of_functionallyHausdorffSpace {X : Type*} [TopologicalSpace X]
-    [FunctionallyHausdorffSpace X] [Nontrivial X] : ¬StronglyConnectedSpace X := fun h ↦ by
-  obtain ⟨x, y, hxy⟩ := exists_pair_ne X
-  obtain ⟨f, hx, hy⟩ := FunctionallyHausdorffSpace.exists_continuousMap x y hxy
-  have := h.apply_eq_apply ⟨fun z ↦ (f z : ℝ), by fun_prop⟩ x y
-  simp [hx, hy] at this
 
 namespace BucketHandle
 
