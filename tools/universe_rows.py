@@ -29,9 +29,9 @@ import yaml
 from pysat.solvers import Solver
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import universe_properties as properties  # noqa: E402
+import universe_properties as properties
 
-from topology_by_example.modelcount import count_models  # noqa: E402
+from topology_by_example.modelcount import count_models
 
 PRINCIPLES = properties.ROOT / "notes/forcing/universe-principles.yaml"
 THEOREMS = properties.ROOT / "notes/forcing/universe-theorems.yaml"

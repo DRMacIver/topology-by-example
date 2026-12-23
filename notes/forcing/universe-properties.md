@@ -341,5 +341,28 @@ With `table` and `count` it reproduces the table and the number 101, and `covera
 list of realised combinations. New ledger entries
 will make `check` report what has to be added.
 
+## Combinations of all the properties
+
+`uv run tools/universe_rows.py` treats the 27 properties together, by the method used for the sparse
+studies of spaces. The [principles](universe-principles.yaml) which decide a property in some model
+are variables beside the properties, every implication is a clause, and an exact model counter
+projects the clauses on the properties. The manuscripts and their tables of values are in
+[universe-principles](universe-principles/README.md), and the Lean theorems behind the implications
+are listed in [universe-theorems.yaml](universe-theorems.yaml).
+
+* `count` gives the number of combinations which the implications allow, and `--level lean` uses only
+  those proved in Lean.
+* `targets` ranks the possible further implications by the number of combinations they would exclude,
+  leaving out those which a known model refutes. `undecided` lists the assignments to the thirteen
+  exact properties for which a value of another property is unknown.
+* `remaining` compares the allowed combinations with those realised by one Lean theorem and with the
+  questions listed as open.
+* `unproved` lists the implications which have no Lean proof, and `definitions` the principles without
+  a definition in Lean or a form for models of ZFC.
+
+A combination counts as realised only if a single Lean theorem gives one model with the whole of it.
+A question is listed as open only with a record of the attempts on both sides and the point at which
+each stopped.
+
 This note was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

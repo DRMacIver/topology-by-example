@@ -6,13 +6,13 @@
 # exact: an equivalent condition on cardinals.
 principles:
 - {code: MA, name: MA(aleph_1), lean: 'SetTheory.MartinsAxiomKappa (aleph 1)', model: martinAxiomAleph1Sentence}
-- {code: FM, name: "Martin's axiom for filling posets", lean: FillingAxiom.FillingMartinAxiom}
+- {code: FM, name: "Martin's axiom for filling posets", lean: FillingAxiom.FillingMartinAxiom, model: fillingMartinAxiomSentence}
 - {code: LS, name: the splitting principle, lean: SplittingCompacta.SupportedSplitting, model: SupportedSplittingIn.exists_sentence}
-- {code: LC, name: Lindelof cones, lean: ConeSpaces.LindelofCones}
+- {code: LC, name: Lindelof cones, lean: ConeSpaces.LindelofCones, model: LindelofConesIn.exists_sentence}
 - {code: LP, name: Lindelof cones with the selection property, lean: ConeSpaces.StrongLindelofCones}
-- {code: SP, name: the slalom property, lean: ConeSpaces.SlalomProperty}
-- {code: UL, name: ladder uniformisation, lean: ConeSpaces.LadderUniformisation}
-- {code: BL, name: bounded localisation, lean: SetTheory.BoundedLocalization}
+- {code: SP, name: the slalom property, lean: ConeSpaces.SlalomProperty, model: SlalomPropertyIn.exists_sentence}
+- {code: UL, name: ladder uniformisation, lean: ConeSpaces.LadderUniformisation, model: LadderUniformisationIn.exists_sentence}
+- {code: BL, name: bounded localisation, lean: SetTheory.BoundedLocalization, model: boundedLocalizationSentence}
 - {code: SL, name: 's < c and s < aleph_omega', lean: 'splittingNumber < continuum and splittingNumber < aleph omega'}
 - {code: Dia, name: diamond, lean: OrdinalCombinatorics.Diamond, model: diamondSentence}
 - {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondForStationarySystems, model: diamondStatSentence}
@@ -21,13 +21,21 @@ principles:
 - {code: OC, name: Open Colouring Axiom, lean: SetTheory.OCA, model: ocaSentence}
 - {code: O1, name: Open Colouring Axiom for sets of size aleph_1, lean: SetTheory.OCAAleph1, model: ocaAleph1Sentence}
 - {code: PF, name: Proper Forcing Axiom, lean: SetTheory.PFA, model: pfaSentence}
-- {code: NT, name: a Nyikos-Soukup-Velickovic tower}
-- {code: NS, name: a sigma-centred Nyikos-Soukup-Velickovic tower}
-- {code: CT, name: the two-column principle}
-- {code: MR, name: Miller reaping, lean: SelectionPrinciples.MillerReaping, exact: 'r = aleph_1'}
-- {code: MG, name: Miller grouping, lean: SelectionPrinciples.MillerGrouping, exact: 'g > aleph_1'}
-- {code: MB, name: Miller approximation, lean: SelectionPrinciples.MillerApproximation}
-- {code: SH, name: small hitting}
+- {code: NT, name: a Nyikos-Soukup-Velickovic tower, lean: ExistsNSVTower}
+- {code: NS, name: a sigma-centred Nyikos-Soukup-Velickovic tower, lean: ExistsSigmaCentredNSVTower}
+- {code: CT, name: the two-column principle, lean: CompactHausdorff.Cohen.Hypothesis}
+- {code: MR, name: Miller reaping, lean: SelectionPrinciples.MillerReaping, exact: 'r = aleph_1', model: MillerReapingIn.exists_sentence}
+- {code: MG, name: Miller grouping, lean: SelectionPrinciples.MillerGrouping, exact: 'g > aleph_1', model: MillerGroupingIn.exists_sentence}
+- {code: MB, name: Miller approximation, lean: SelectionPrinciples.MillerApproximation, model: MillerApproximationIn.exists_sentence}
+- {code: SH, name: small hitting, lean: Alpha.SmallHitting, model: SmallHittingIn.exists_sentence}
+- {code: MF, name: 'an injection without uncountable monotone restriction', lean: ExistsMonotoneFreeInjection}
+- {code: DL, name: 'd_cl(omega1) <= c', lean: NSVTowers.ClubDominatingContinuum}
+- {code: BE, name: 'b = c', lean: 'boundingNumber = continuum'}
+- {code: NE, name: 'cov(N) = c', lean: 'nullCoveringNumber = continuum'}
+- {code: NB, name: 'no tower of length omega2', lean: 'not ExistsTowerOfLength (aleph 2)'}
+- {code: SC, name: 'splitting columns', lean: SplittingColumns}
+- {code: CN, name: 'cof(N) = aleph_1', lean: ConeSpaces.NullCofinalityAlephOne}
+- {code: SO, name: 'a dense system of neighbourhoods on omega_1', lean: ExistsDenseSystem, model: denseSystemSentence}
 # Names used by the rules of universe-properties.yaml. A tilde means the negation.
 aliases:
   ch: BN
