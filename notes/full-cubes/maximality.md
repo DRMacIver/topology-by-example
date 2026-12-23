@@ -14,7 +14,7 @@ Together these 72 cubes have 20,016 pairs of a cube and an additional property, 
 ## The argument
 
 A set of properties is full if every assignment on it has a ZFC witness. Each cube has 34 of the
-312 recorded properties. For each orbit cube $Q$ and each of the other 278 properties $p$, the
+312 counted properties. For each orbit cube $Q$ and each of the other 278 properties $p$, the
 [certificate](maximality.json) and its [supplement](weight-maximality.json) give signs on $p$
 and some members of $Q$ that have no ZFC witness. So $Q\cup\{p\}$ is not full. This covers
 all 16,680 pairs $(Q,p)$, giving 16,440 distinct sets of 35 properties.

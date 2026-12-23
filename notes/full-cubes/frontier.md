@@ -4,7 +4,7 @@
 between 34 and 42.** A maximum-size full cube has not been established.
 
 * **34 is reached.** We know [72 full cubes of size 34](maximality.md), and none of them
-  can be extended by any of the 312 recorded properties. For the twelve with countable tightness
+  can be extended by any of the 312 counted properties. For the twelve with countable tightness
   this assumes that the Proper Forcing Axiom is consistent, which is known
   from a supercompact cardinal. The implications are in Lean, and combining them is a computation.
 * **43 is impossible**, by a [SAT calculation](projection-bound.md) on the recorded theorems.
@@ -62,7 +62,7 @@ instead gives at least **372,665,012,104** profiles using several projections.
 Do not add this number to the cube count or to a separate count of known spaces
 without controlling the overlap.
 
-**The maximum over all 312 properties is still between 34 and 42.**
+**The maximum over all 312 counted properties is still between 34 and 42.**
 The following are different searches.
 
 * At `160b90e49` the construction search from the empty cube reaches
