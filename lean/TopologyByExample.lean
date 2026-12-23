@@ -1557,6 +1557,7 @@ public import TopologyByExample.Spaces.AmalgamBouquetValues
 public import TopologyByExample.Spaces.AntichainStrataBases
 public import TopologyByExample.Spaces.AnticompactCorkscrew
 public import TopologyByExample.Spaces.AnticompactCorkscrewValues
+public import TopologyByExample.Spaces.ArensBridgeTrees
 public import TopologyByExample.Spaces.ArensStrata
 public import TopologyByExample.Spaces.BaloghValues
 public import TopologyByExample.Spaces.BranchLimits
@@ -1578,6 +1579,8 @@ public import TopologyByExample.Spaces.DenseGraphs
 public import TopologyByExample.Spaces.DiagonalSequenceLineValues
 public import TopologyByExample.Spaces.Dijkstra
 public import TopologyByExample.Spaces.DiscreteSupportExamples
+public import TopologyByExample.Spaces.DispersionBouquetSpaces
+public import TopologyByExample.Spaces.DispersionBouquets
 public import TopologyByExample.Spaces.EvenTails
 public import TopologyByExample.Spaces.EventuallyConstantGraphValues
 public import TopologyByExample.Spaces.Fedorchuk77NotLocallyConnected
@@ -1592,6 +1595,7 @@ public import TopologyByExample.Spaces.HausdorffBranchSpaceValues
 public import TopologyByExample.Spaces.IteratedBingValues
 public import TopologyByExample.Spaces.IvanovNotLocallyConnected
 public import TopologyByExample.Spaces.JonesChainValues
+public import TopologyByExample.Spaces.KatetovBridgeTree
 public import TopologyByExample.Spaces.LargeSquareNetworks
 public import TopologyByExample.Spaces.LayeredMooreValues
 public import TopologyByExample.Spaces.LayeredSpaces
@@ -1608,6 +1612,7 @@ public import TopologyByExample.Spaces.FiniteSubsetOrder.Upper
 public import TopologyByExample.Cardinals.RigidPoset
 public import TopologyByExample.Spaces.OstaszewskiNotLocallyConnected
 public import TopologyByExample.Spaces.PLots
+public import TopologyByExample.Spaces.PortBouquetHubs
 public import TopologyByExample.Spaces.ProperSpecializations
 public import TopologyByExample.Spaces.PrueferHalfPlaneCovers
 public import TopologyByExample.Spaces.PseudocompactNonCountablyMetacompact
@@ -1632,6 +1637,9 @@ public import TopologyByExample.Spaces.Wallace.CyclicPackage
 public import TopologyByExample.Spaces.WindowCone.NotCountablyParacompact
 public import TopologyByExample.Spaces.WinningPointGraphs
 public import TopologyByExample.Spaces.WordSpaceValues
+public import TopologyByExample.Theorems.ArensBridge
+public import TopologyByExample.Theorems.ArensBridgeTree
+public import TopologyByExample.Theorems.ArensBridgeTreeLaws
 public import TopologyByExample.Theorems.AttachLimits
 public import TopologyByExample.Theorems.AttachedRigidContinua
 public import TopologyByExample.Theorems.BaloghSymmetricDiagonal
@@ -2693,7 +2701,9 @@ public import TopologyByExample.Theorems.AlephOneCoherence
 public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
 public import TopologyByExample.Theorems.PathlessGraphLaws
+public import TopologyByExample.Theorems.PortBouquetDispersion
 public import TopologyByExample.Theorems.PortBouquetLaws
+public import TopologyByExample.Theorems.PortBouquetTransfers
 public import TopologyByExample.Theorems.ProductCovering
 public import TopologyByExample.Theorems.ProductFactors
 public import TopologyByExample.Theorems.ProductFrechetUrysohn
