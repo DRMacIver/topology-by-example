@@ -100,26 +100,39 @@ private theorem escaping_family (A : CompleteSubalgebra B) (i : Fin 4)
 
 /-- A simultaneous restriction of an ambient prepared forcing. The full
 cofinal and escape witnesses remain available for subsequent constructions. -/
+theorem subalgebra_including (h : Heights p) (hc : BooleanCCC B)
+    (prep : Prepared h (@bound B _) (@escape B _))
+    (f : p.c.ord.ToType → RealName B) (hd : Pairwise fun i j => realEq (f i) (f j) = ⊥)
+    (s : Set (RealName B)) (hsize : #s ≤ p.c) :
+    ∃ A : CompleteSubalgebra B, #(RealName A) ≤ p.c ∧ s ⊆ Set.range (mapReal A.incl) ∧
+      Set.range f ⊆ Set.range (mapReal A.incl) ∧
+      Realises p bound escape (Set.range (mapReal A.incl)) ∧ Forces A p := by
+  obtain ⟨ops, hops, halg⟩ := exists_nameOps hc
+  let seed := {code (⊥ : B)} ∪ (s ∪ Set.range f)
+  have hs : #seed ≤ p.c := Size.union p.c_uncountable.le
+    (by rw [mk_singleton]; exact one_lt_aleph0.le.trans p.c_uncountable.le)
+    (Size.union p.c_uncountable.le hsize (mk_range_le.trans (mk_ord_toType _).le))
+  obtain ⟨Y, hY, hsize, hcl, hrel⟩ :=
+    thin h bound escape ops seed (hops.trans p.c_uncountable.le) hs prep
+  obtain ⟨A, rfl⟩ := halg Y (hY (Or.inl (Set.mem_singleton _))) hcl
+  have hf : Set.range f ⊆ Set.range (mapReal A.incl) := fun _ hy => hY (Or.inr (Or.inr hy))
+  refine ⟨A, ?_, fun _ hy => hY (Or.inr (Or.inl hy)), hf, hrel,
+    fun i => escaping_family A i (hrel i), fun i => bounded_family A i (hrel i), ?_⟩
+  · rwa [mk_congr (Equiv.ofInjective _ (mapReal_injective A.incl_injective))]
+  · exact continuum_subalgebra p.c_uncountable A hc hsize f
+      (fun i => hf (Set.mem_range_self i)) hd
+
+/-- A simultaneous restriction of an ambient prepared forcing. The full
+cofinal and escape witnesses remain available for subsequent constructions. -/
 theorem subalgebra_of_prepared (h : Heights p) (hc : BooleanCCC B)
     (prep : Prepared h (@bound B _) (@escape B _))
     (f : p.c.ord.ToType → RealName B) (hd : Pairwise fun i j => realEq (f i) (f j) = ⊥) :
     ∃ A : CompleteSubalgebra B, #(RealName A) ≤ p.c ∧
       Set.range f ⊆ Set.range (mapReal A.incl) ∧
       Realises p bound escape (Set.range (mapReal A.incl)) ∧ Forces A p := by
-  obtain ⟨ops, hops, halg⟩ := exists_nameOps hc
-  let seed := {code (⊥ : B)} ∪ Set.range f
-  have hs : #seed ≤ p.c := Size.union p.c_uncountable.le
-    (by rw [mk_singleton]; exact one_lt_aleph0.le.trans p.c_uncountable.le)
-    (mk_range_le.trans (mk_ord_toType _).le)
-  obtain ⟨Y, hY, hsize, hcl, hrel⟩ :=
-    thin h bound escape ops seed (hops.trans p.c_uncountable.le) hs prep
-  obtain ⟨A, rfl⟩ := halg Y (hY (Or.inl (Set.mem_singleton _))) hcl
-  have hf : Set.range f ⊆ Set.range (mapReal A.incl) := fun _ hy => hY (Or.inr hy)
-  refine ⟨A, ?_, hf, hrel, fun i => escaping_family A i (hrel i),
-    fun i => bounded_family A i (hrel i), ?_⟩
-  · rwa [mk_congr (Equiv.ofInjective _ (mapReal_injective A.incl_injective))]
-  · exact continuum_subalgebra p.c_uncountable A hc hsize f
-      (fun i => hf (Set.mem_range_self i)) hd
+  obtain ⟨A, hs, -, hf, hp⟩ :=
+    subalgebra_including h hc prep f hd ∅ (by simp)
+  exact ⟨A, hs, hf, hp⟩
 
 end Cichon
 
