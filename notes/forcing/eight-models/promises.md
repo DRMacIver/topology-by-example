@@ -156,15 +156,16 @@ larger models.
 A master for $L$ forces that the generic meets $E\cap L$ for every
 dense set $E\in L$. A $T$-master is also required to give a master
 for the product when paired with every full pattern on an old cover
-of the model coordinates. In the construction below the sequence of
+of the model coordinates. For a single model the sequence of
 moves actually decides the model trace, by meeting also the dense
 sets deciding membership of each model condition. To see why this
 last claim holds, for $p$ in the model use the dense set of conditions
 below or incompatible with $p$.
 
-For a single $L$ start from $r\in L$ and any prescribed finite list
-of paths as above. We can find a $T$-master below $r$ still avoiding
-them, with marks below $\delta$. Use a descending sequence in $L$
+For a single $L$ start from $r\in R(T)\cap L$ and a finite list
+of paths below $\delta$ **avoided by the marks of $r$**. We can find
+a $T$-master below $r$ still avoiding them, with marks below
+$\delta$. Use a descending sequence in $L$
 and the avoidance lemma, attending to all dense sets and pairs of
 dense sets with relevant patterns. There are only countably many
 restrictions of patterns to the model coordinates, so one may list
