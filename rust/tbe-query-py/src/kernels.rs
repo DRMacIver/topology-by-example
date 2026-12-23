@@ -1294,8 +1294,8 @@ impl PyUnitPropagator {
             .ok_or_else(|| PyValueError::new_err("a literal is zero or of a variable out of range"))
     }
 
-    /// ``(True, literals)`` with the literals the assumptions set and propagate, in the order
-    /// set, or ``(False, [])`` on a conflict. Not among them: the literals the clauses give on
+    /// ``(True, literals)`` with the literals the assumptions set and propagate, in no particular
+    /// order, or ``(False, [])`` on a conflict. Not among them: the literals the clauses give on
     /// their own, and those that ``given`` sets and propagates (the propagation is that of the
     /// clauses with the literals of ``given`` as further unit clauses).
     #[pyo3(signature = (assumptions, given=Vec::new()))]
@@ -1305,6 +1305,41 @@ impl PyUnitPropagator {
             Ok(None) => Ok((false, Vec::new())),
             Err(()) => Err(PyValueError::new_err("an assumption is zero or of a variable out of range")),
         }
+    }
+
+    /// The distinct ``(signs, flag)`` over all pairs of a member of ``outer`` and one of
+    /// ``inner``, each an ``(assumptions, flag)``: a result is flagged if either argument is.
+    /// Character ``i`` of ``signs`` describes ``propagate(given + assumptions)`` at
+    /// ``columns[i] = (variable, zero, preset)``: ``0`` if the variable has
+    /// the value ``zero``, ``1`` if it has the other one, and else ``?``, or the ``0`` or ``1``
+    /// belonging to the value ``preset`` unless that is ``None``. Variable 0 has no value.
+    /// ``None`` if a pair is inconsistent.
+    #[allow(clippy::type_complexity)]
+    fn sign_rows(
+        &mut self,
+        py: Python<'_>,
+        given: Vec<i32>,
+        outer: Vec<(Vec<i32>, bool)>,
+        inner: Vec<(Vec<i32>, bool)>,
+        columns: Vec<(u32, bool, Option<bool>)>,
+    ) -> PyResult<Option<Vec<(String, bool)>>> {
+        let columns: Vec<_> = columns
+            .into_iter()
+            .map(|(var, zero, preset)| tbe_kernels::unitprop::SignColumn {
+                var,
+                zero,
+                absent: preset.map_or(b'?', |value| b'0' + u8::from(value != zero)),
+            })
+            .collect();
+        let inner_self = &mut self.inner;
+        let rows = py
+            .detach(|| inner_self.sign_rows(&given, &outer, &inner, &columns))
+            .map_err(|()| PyValueError::new_err("an assumption is zero or of a variable out of range"))?;
+        Ok(rows.map(|rows| {
+            rows.into_iter()
+                .map(|(signs, flag)| (signs.into_iter().map(char::from).collect(), flag))
+                .collect()
+        }))
     }
 
     /// What ``OperatorEngine.evaluate_edge_literals`` reads off a propagation of

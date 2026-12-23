@@ -124,6 +124,25 @@ def _ganak_count(nvars: int, clauses: Sequence[Clause], sampling_set: Sequence[i
     return int(cnt.count())
 
 
+def _strongest_contexts(base: Sequence[Clause], contexts: Sequence[Sequence[Clause]]) -> list[Sequence[Clause]]:
+    """Omit contexts whose clauses all follow from ``base`` and another context that is kept.
+
+    An assignment that extends to a model of the stronger context extends to one of the weaker.
+    """
+    kept = list(range(len(contexts)))
+    solvers = [Solver(name="g4", bootstrap_with=[*base, *clauses]) for clauses in contexts]
+    try:
+        for weak in sorted(kept, key=lambda i: len(contexts[i])):
+            negations = [[-lit for lit in cl] for cl in contexts[weak]]
+            if any(strong != weak and not any(solvers[strong].solve(assumptions=neg) for neg in negations)
+                   for strong in kept):
+                kept.remove(weak)
+    finally:
+        for solver in solvers:
+            solver.delete()
+    return [contexts[i] for i in kept]
+
+
 def split_cubes(nvars: int, clauses: Sequence[Clause], counted: Sequence[int],
                 max_open: int = SPLIT_COUNT_OPEN) -> list[list[int]]:
     """Cover the models by disjoint cubes, each with at most ``max_open`` counted variables open.
@@ -468,6 +487,8 @@ class TheoryCNF:
                                     if not solver.solve(assumptions=assumps):
                                         excluded.add(bits)
                 return len(rows) - len(excluded), "exact-enum"
+
+        active_ctxs = _strongest_contexts(base_clauses, active_ctxs)
 
         # A pure auxiliary can be set to satisfy all its occurrences. Recompute
         # purity in each context, including that context's clauses from the
@@ -1100,6 +1121,28 @@ class OperatorEngine:
                 s = Solver(name="g4", bootstrap_with=op.clauses)
             self._solvers[op_id] = s
         return s
+
+    def coded_results(self, op_id: str, seconds: Sequence[tuple[Mapping[str, bool], bool]],
+                      firsts: Sequence[tuple[Mapping[str, bool], bool]], code: Any,
+                      ) -> set[tuple[str, bool]] | None:
+        """:meth:`forced_result_literals` for every pair of arguments of a binary operator, as
+        rows coded by ``code`` (``finite_sums.RowCode``). Each argument comes with a flag, and a
+        result is flagged if either of its arguments is. ``None`` without the Rust kernel."""
+        if op_id in self._solvers or not hasattr(_NATIVE_UNIT, "sign_rows"):
+            return None
+        op = self.operators[op_id]
+        propagator, op_given = self._propagator(op.arity)
+        units = {self.theory.all_props[abs(cl[0]) - 1]: cl[0] > 0
+                 for cl in self.theory.zfc_clauses if len(cl) == 1}
+        rows = propagator.sign_rows(
+            op_given[op_id],
+            [(self.arg_literals(row, op.arg2_offset), flag) for row, flag in seconds],
+            [(self.arg_literals(row, op.arg1_offset), flag) for row, flag in firsts],
+            code.columns(self.theory.var, op.result_offset, units),
+        )
+        if rows is None:
+            raise ValueError(f"inconsistent {op_id} of unconditional sum inputs")
+        return set(rows)
 
     def arg_literals(self, vals: Mapping[str, bool], offset: int = 0) -> list[int]:
         """The assumption literals stating ``vals`` of the argument whose variables start after
@@ -3951,13 +3994,25 @@ def _greedy_distinct_count(
     shared settled property, guaranteeing a sound lower bound on the number of
     distinct complete profiles realised.
     """
-    distinct: list[Mapping[str, bool]] = list(seed_profiles)
-    ordered = sorted(profiles, key=len, reverse=True)
-    for prof in ordered:
+    bit: dict[str, int] = {}
+
+    def masks(profile: Mapping[str, bool]) -> tuple[int, int]:
+        """The settled properties and the true ones."""
+        settled = true = 0
+        for p, v in profile.items():
+            b = bit.setdefault(p, 1 << len(bit))
+            settled |= b
+            if v:
+                true |= b
+        return settled, true
+
+    distinct = [masks(prof) for prof in seed_profiles]
+    for prof in sorted(profiles, key=len, reverse=True):
         if not prof:
             continue
-        if all(any(p in other and other[p] != v for p, v in prof.items()) for other in distinct):
-            distinct.append(prof)
+        settled, true = masks(prof)
+        if all(settled & known & (true ^ other) for known, other in distinct):
+            distinct.append((settled, true))
     return len(distinct)
 
 
