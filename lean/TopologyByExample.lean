@@ -4270,6 +4270,7 @@ public import TopologyByExample.Theorems.CountablePowerLocalMetrizable
 public import TopologyByExample.Theorems.CountableProduct
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
+public import TopologyByExample.Theorems.SpreadLindelofPFA
 public import TopologyByExample.Theorems.CountableSupportCoarse
 public import TopologyByExample.Theorems.CountableTargets
 public import TopologyByExample.Theorems.CountableTorus
@@ -4679,6 +4680,7 @@ public import TopologyByExample.Theorems.HairyDendrite
 public import TopologyByExample.Theorems.HalfLineCharts
 public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
+public import TopologyByExample.Theorems.HereditarilyLindelofDiagonal
 public import TopologyByExample.Theorems.HereditarilyParacompactSober
 public import TopologyByExample.Theorems.HereditaryCardinality
 public import TopologyByExample.Theorems.HereditaryCovering
@@ -4967,6 +4969,10 @@ public import TopologyByExample.Theorems.NetworkPairs
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
+public import TopologyByExample.Theorems.NoSGame
+public import TopologyByExample.Theorems.NoSModels
+public import TopologyByExample.Theorems.NoSTopology
+public import TopologyByExample.Theorems.NoSTrees
 public import TopologyByExample.Theorems.NoetherianCountability
 public import TopologyByExample.Theorems.NoetherianDispersion
 public import TopologyByExample.Theorems.NoetherianLocallyPathConnected
