@@ -14,15 +14,16 @@ Every [second-countable](../properties/second-countable.md)
 
 ## Proof
 
-Let $X$ be second countable and countable dense homogeneous, and fix a countable base $\mathcal{B}$ of
-nonempty open sets. Since [second countable spaces are separable](second-countable-implies-separable.md) and
+If $X$ is empty there is nothing to prove. Otherwise let $X$ be second countable and countable dense homogeneous,
+and fix a countable base $\mathcal{B}$ of nonempty open sets. Since
+[second countable spaces are separable](second-countable-implies-separable.md) and
 [separable countable dense homogeneous spaces are T₁](separable-cdh-implies-t1.md), $X$ is T₁. We show that $X$ is
 Hausdorff and then that it is regular. Write $\partial V = \overline{V} \setminus V$ for the boundary of an open set
 $V$.
 
 *Claim 1: some countable dense set $E$ meets $\partial V$ in a finite set for every $V \in \mathcal{B}$.* List
-$\mathcal{B}$ without repetitions as $V_0, V_1, \dots$. The boundary of an open set is closed with empty interior, so
-for each $n$ there is a point $p_n \in V_n$ outside $\partial V_0 \cup \dots \cup \partial V_n$. The set $E$ of all
+$\mathcal{B}$, with repetitions if it is finite, as $V_0, V_1, \dots$. The boundary of an open set is closed
+with empty interior, so for each $n$ there is a point $p_n \in V_n$ outside $\partial V_0 \cup \dots \cup \partial V_n$. The set $E$ of all
 $p_n$ is dense, and $E \cap \partial V_k \subseteq \{p_n : n < k\}$.
 
 *Claim 2: if $W$ is open and $x \in W$, then $\overline{V} \setminus W$ is finite for some open $V$ containing $x$.*
@@ -35,7 +36,8 @@ infinite set $S_U$ injectively into the finite set $E \cap \partial A$, a contra
 
 *Claim 3: $X$ is Hausdorff.* For $x \in X$ let $C(x)$ be the set of points that lie in $\overline{U}$ for every open
 $U$ containing $x$. A point $y$ is in $C(x)$ exactly when $x$ and $y$ have no disjoint neighbourhoods. The set $C(x)$
-is countable: if $V \in \mathcal{B}$ contains $x$, then $C(x) \setminus V$ is finite by Claim 2, and as $X$ is T₁
+is countable. Indeed, if $V \in \mathcal{B}$ contains $x$, then by Claim 2 there is an open $U$ containing $x$ with
+$\overline{U} \setminus V$ finite, and $C(x) \subseteq \overline{U}$, so $C(x) \setminus V$ is finite. As $X$ is T₁,
 every point of $C(x)$ other than $x$ is outside some such $V$.
 
 Suppose that $y \in C(x)$ for some $y \ne x$. Let $D$ be a countable dense set. Put $D_0 = D$ and
