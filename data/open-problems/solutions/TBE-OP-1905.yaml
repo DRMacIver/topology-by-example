@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1905
+resolution: proved
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CpHurewicz.tbeOp1905
+points: 60
+notes: >-
+  The conclusion holds for any topological embedding. A countable family of
+  continuous switches detects finite inverse controls. Countable subcovers of the
+  resulting open covers of the target base yield a countable subcover of the source.
