@@ -15,7 +15,6 @@ cells:
   - {space: double-tight-novak, property: scattered}
   - {space: fedorchuk-spine, property: semiregular}
   - {space: hewitt-star-doubled-circle, property: semiregular}
-  - {space: misra-all-pairs-limit, property: has-countable-dispersion-set}
   - {space: ordinal-fan, property: semiregular}
   - {space: ray-extension-bernstein-cone, property: second-category}
   - {space: tight-novak, property: scattered}

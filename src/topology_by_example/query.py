@@ -169,6 +169,12 @@ class QueryEngine:
         include_partial: bool = False,
         hypothetical_transfers: Sequence[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
+        """Evaluate ``query`` and return the structured result.
+
+        For an ``unknown`` answer, ``result["impact"]["incomplete"]`` is true when ``timeout_ms``
+        ran out before every open problem was checked, so ``if_yes`` or ``if_no`` may be missing
+        entries.
+        """
         eng = self._target_engine(hypothetical_transfers)
         raw = eng.run_json(
             query,
@@ -414,6 +420,12 @@ def _format_human(result: dict[str, Any], *, show_lean: bool = False) -> str:
             lines.append("\nResolving as NO would resolve:")
             for item in impact["if_no"]:
                 lines.append(f"  - {item['id']} ({item['resolution']}): {item['title']} — {item['reason']}")
+        if impact.get("incomplete"):
+            lines.append(
+                "\nThe time limit was reached before every open problem was checked: "
+                "the open problems that an answer would resolve may be missing from this output. "
+                "Raise --timeout-ms (0 disables the limit) for the full list."
+            )
     return "\n".join(lines)
 
 

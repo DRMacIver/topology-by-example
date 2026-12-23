@@ -447,7 +447,7 @@ section PolishHomeoGroup
 
 /-- The one-point compactification of a locally compact second-countable Hausdorff space is
 second-countable. -/
-private theorem secondCountableTopology_onePoint_of_locallyCompact
+theorem secondCountableTopology_onePoint_of_locallyCompact
     {X : Type u} [TopologicalSpace X] [LocallyCompactSpace X]
     [SecondCountableTopology X] [T2Space X] :
     SecondCountableTopology (OnePoint X) := by

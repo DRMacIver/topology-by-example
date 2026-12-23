@@ -27,6 +27,23 @@ pub struct ResolvedOpenProblem {
 pub struct OpenProblemImpact {
     pub if_yes: Vec<ResolvedOpenProblem>,
     pub if_no: Vec<ResolvedOpenProblem>,
+    /// The time limit stopped the analysis before it had checked every open problem, so `if_yes`
+    /// or `if_no` may be missing entries. The entries that are listed are still correct.
+    #[serde(default)]
+    pub incomplete: bool,
+}
+
+impl OpenProblemImpact {
+    fn from_sides(
+        (if_yes, yes_cut): (Vec<ResolvedOpenProblem>, bool),
+        (if_no, no_cut): (Vec<ResolvedOpenProblem>, bool),
+    ) -> Self {
+        Self {
+            if_yes,
+            if_no,
+            incomplete: yes_cut || no_cut,
+        }
+    }
 }
 
 /// Extract a single-space profile or ground cell `(space, prop, val)` for impact analysis.
@@ -142,6 +159,7 @@ fn extract_conjunction_lits(var: &str, f: &Formula, kb: &KbIndex) -> Option<Vec<
 }
 
 /// Analyze which open problems in `kb` would be settled by a `Yes` or `No` answer to `formula`.
+/// If `deadline` cuts the analysis short, the result has `incomplete` set.
 pub fn analyze_impact(
     formula: &Formula,
     kb: &KbIndex,
@@ -164,7 +182,7 @@ pub fn analyze_impact(
             });
             let if_yes = simulate_consequences(kb, axioms, Some(lits_ref), None, None, deadline);
             let if_no = h_no.join().expect("impact worker panicked");
-            OpenProblemImpact { if_yes, if_no }
+            OpenProblemImpact::from_sides(if_yes, if_no)
         }),
         SingleSpacePattern::UniversalExclusion(lits) => std::thread::scope(|scope| {
             let lits_ref = &lits;
@@ -173,7 +191,7 @@ pub fn analyze_impact(
             });
             let if_yes = simulate_consequences(kb, axioms, None, Some(lits_ref), None, deadline);
             let if_no = h_no.join().expect("impact worker panicked");
-            OpenProblemImpact { if_yes, if_no }
+            OpenProblemImpact::from_sides(if_yes, if_no)
         }),
         SingleSpacePattern::GroundCell {
             space_id,
@@ -200,26 +218,26 @@ pub fn analyze_impact(
                 deadline,
             );
             let if_no = h_no.join().expect("impact worker panicked");
-            OpenProblemImpact { if_yes, if_no }
+            OpenProblemImpact::from_sides(if_yes, if_no)
         }),
     }
 
     #[cfg(target_arch = "wasm32")]
     match pattern {
-        SingleSpacePattern::Existence(lits) => OpenProblemImpact {
-            if_yes: simulate_consequences(kb, axioms, Some(&lits), None, None, deadline),
-            if_no: simulate_consequences(kb, axioms, None, Some(&lits), None, deadline),
-        },
-        SingleSpacePattern::UniversalExclusion(lits) => OpenProblemImpact {
-            if_yes: simulate_consequences(kb, axioms, None, Some(&lits), None, deadline),
-            if_no: simulate_consequences(kb, axioms, Some(&lits), None, None, deadline),
-        },
+        SingleSpacePattern::Existence(lits) => OpenProblemImpact::from_sides(
+            simulate_consequences(kb, axioms, Some(&lits), None, None, deadline),
+            simulate_consequences(kb, axioms, None, Some(&lits), None, deadline),
+        ),
+        SingleSpacePattern::UniversalExclusion(lits) => OpenProblemImpact::from_sides(
+            simulate_consequences(kb, axioms, None, Some(&lits), None, deadline),
+            simulate_consequences(kb, axioms, Some(&lits), None, None, deadline),
+        ),
         SingleSpacePattern::GroundCell {
             space_id,
             prop_idx,
             positive,
-        } => OpenProblemImpact {
-            if_yes: simulate_consequences(
+        } => OpenProblemImpact::from_sides(
+            simulate_consequences(
                 kb,
                 axioms,
                 None,
@@ -227,7 +245,7 @@ pub fn analyze_impact(
                 Some((&space_id, prop_idx, positive)),
                 deadline,
             ),
-            if_no: simulate_consequences(
+            simulate_consequences(
                 kb,
                 axioms,
                 None,
@@ -235,10 +253,12 @@ pub fn analyze_impact(
                 Some((&space_id, prop_idx, !positive)),
                 deadline,
             ),
-        },
+        ),
     }
 }
 
+/// Returns the open problems settled by the given assumption, and whether `deadline` stopped the
+/// search before every open problem was checked.
 fn simulate_consequences(
     kb: &KbIndex,
     axioms: &HashSet<String>,
@@ -246,7 +266,7 @@ fn simulate_consequences(
     forbidden_lits: Option<&[(usize, bool)]>,
     ground_cell: Option<(&str, usize, bool)>,
     deadline: Deadline,
-) -> Vec<ResolvedOpenProblem> {
+) -> (Vec<ResolvedOpenProblem>, bool) {
     let num_props = kb.kb.properties.len();
     let mut sat = kb.zfc_implication_sat.clone();
     if !axioms.is_empty() {
@@ -288,6 +308,7 @@ fn simulate_consequences(
 
     let mut newly_settled: HashMap<String, (bool, String)> = HashMap::new();
     let mut queue: VecDeque<String> = VecDeque::new();
+    let mut cut_short = false;
 
     // Case 1: Adding a witness `W` satisfies every open existence/counterexample problem
     // whose required literals are all implied by `W`!
@@ -492,6 +513,7 @@ fn simulate_consequences(
         let mut model_slot = 0usize;
         for (k, &(p_idx, _, ref p_lits)) in kb.unresolved_profile_problems.iter().enumerate() {
             if k % 64 == 0 && deadline.is_expired() {
+                cut_short = true;
                 break;
             }
             if let Some((bank, e0, e1)) = bank_opt {
@@ -648,7 +670,7 @@ fn simulate_consequences(
     }
 
     if newly_settled.is_empty() {
-        return Vec::new();
+        return (Vec::new(), cut_short);
     }
 
     // Build signed link graph and index lazily only when at least one problem was settled.
@@ -726,5 +748,5 @@ fn simulate_consequences(
             .cmp(&tier_rank(&b.tier))
             .then_with(|| a.id.cmp(&b.id))
     });
-    out
+    (out, cut_short)
 }

@@ -10,6 +10,7 @@ clauses:
   - ~arg2.compact
   - ~result.linearly-orderable
   - arg1.compact
+exchange: true
 status: lean
 lean: TopologyByExample.PolishSpaces.homogeneousSumCompact_not_linearlyOrderable
 lean_proof: fun hc hh hk ho ↦ Classical.byContradiction fun hn ↦ by let _ := hc; let _ := hh; let _ := hk; exact TopologyByExample.PolishSpaces.homogeneousSumCompact_not_linearlyOrderable hn ho
@@ -19,6 +20,8 @@ lean_proof: fun hc hh hk ho ↦ Classical.byContradiction fun hn ↦ by let _ :=
 Let $X$ be [connected](../properties/connected.md), [homogeneous](../properties/homogeneous.md)
 and noncompact, and let $K$ be nonempty and [compact](../properties/compact.md).
 Then $X \sqcup K$ is not [linearly orderable](../properties/linearly-orderable.md).
+
+The same holds with the two summands exchanged.
 
 ## Proof
 
@@ -35,4 +38,7 @@ Fix $x \in X$. Reversing the order if necessary, some point of $K$ lies above $x
 By compactness the points of $K$ at or above $x$ have a least element $p$.
 Order-convexity puts all of $X$ below $p$. Every upper bound of $X$ lies in $K$
 because $X$ has no greatest point. Thus $p$ is the supremum of $X$ and belongs
-to its closure, contradicting the closedness of $X$. $\blacksquare$
+to its closure, contradicting the closedness of $X$.
+
+Exchanging the two summands changes the sum only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

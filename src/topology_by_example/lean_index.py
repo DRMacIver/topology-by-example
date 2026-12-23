@@ -1381,9 +1381,13 @@ class HarvestedImplication:
     has_sorry: bool
     pinned_type0: bool
     unmapped_assumptions: tuple[str, ...] = ()
+    axioms: tuple[str, ...] = ()
+    visibility: str = "public"
 
     def clause_str(self) -> str:
         lhs = ", ".join(("" if v else "~") + p for p, v in self.hypotheses)
+        if self.axioms:
+            lhs = f"[{', '.join(self.axioms)}] {lhs}".rstrip()
         if self.conclusion is None:
             rhs = "False"
         else:
@@ -1405,7 +1409,82 @@ class HarvestedImplication:
             "has_sorry": self.has_sorry,
             "pinned_type0": self.pinned_type0,
             "unmapped_assumptions": list(self.unmapped_assumptions),
+            "axioms": list(self.axioms),
+            "visibility": self.visibility,
         }
+
+
+def _axiom_key(text: str) -> str:
+    """A spelling of a set-theoretic statement that ignores namespaces, universes and brackets."""
+    s = re.sub(r"\.\{[^}]*\}", "", text)
+    s = re.sub(r":\s*(?:Cardinal|Type)\b(?:\s+\w+)?", "", s)
+    s = re.sub(r"\b(?:[A-Z]\w*\.)+", "", s)
+    s = s.replace("𝔠", "continuum").replace("ℵ₁", "aleph 1").replace("ℵ_ ", "aleph ")
+    return re.sub(r"[()\s]", "", s)
+
+
+def _axiom_table(content: Content) -> dict[str, str]:
+    """Axiom ids by :func:`_axiom_key`; a spelling shared by two axioms is dropped."""
+    table: dict[str, str | None] = {}
+    for aid, ax in content.axioms.items():
+        if ax.lean and "∀" not in ax.lean:
+            key = _axiom_key(ax.lean)
+            table[key] = None if key in table else aid
+    return {key: aid for key, aid in table.items() if aid is not None}
+
+
+def _parse_axiom_hypothesis(text: str, table: dict[str, str]) -> tuple[str, ...] | None:
+    """The axiom literals of a hypothesis such as ``(ch : 𝔠 = ℵ₁)``, or ``None``."""
+    s = text.strip()
+    if s[:1] in "([" and s[-1:] in ")]":
+        s = s[1:-1]
+    s = re.sub(r"^\s*[^\W\d][\w'₀-₉]*\s*:(?!=)\s*", "", s)
+    out: list[str] = []
+    for part in s.split("∧"):
+        key = _axiom_key(part)
+        negative = key.startswith("¬")
+        key = key.removeprefix("¬")
+        if "≠" in key:
+            key, negative = key.replace("≠", "="), not negative
+        if key not in table:
+            return None
+        out.append(("~" if negative else "") + table[key])
+    return tuple(out)
+
+
+class _Entailment:
+    """What the verified theorems used by the bounds derive, with and without extra axioms."""
+
+    def __init__(self, content: Content, assume: Sequence[str] = ()):
+        from .profile_dag import extract_theory_cnf
+
+        self.content = content
+        self.assume = tuple(assume)
+        self.theory = extract_theory_cnf(content)
+        self._solvers: dict[tuple[str, ...], Any] = {}
+
+    def refutes(self, literals: Sequence[tuple[str, bool]], axioms: Sequence[str] = ()) -> bool:
+        from pysat.solvers import Solver
+
+        from .content import axiom_closure
+
+        key = tuple(sorted({*self.assume, *axioms}))
+        solver = self._solvers.get(key)
+        if solver is None:
+            held = axiom_closure(self.content, key)
+            solver = Solver(name="g4", bootstrap_with=[list(cl) for cl in self.theory.zfc_clauses])
+            for group, clauses in self.theory.conditional_clauses.items():
+                if held.issuperset(group):
+                    for cl in clauses:
+                        solver.add_clause(list(cl))
+            self._solvers[key] = solver
+        var = self.theory.var
+        return not solver.solve(assumptions=[var[p] if v else -var[p] for p, v in literals])
+
+    def close(self) -> None:
+        for solver in self._solvers.values():
+            solver.delete()
+        self._solvers.clear()
 
 
 def harvest_implications(
@@ -1422,12 +1501,11 @@ def harvest_implications(
 ) -> list[HarvestedImplication]:
     """Scan indexed Lean theorems/instances for canonical property implications.
 
-    Checks each extracted implication against ``content/theorems/`` via SAT so novel
-    theorems (not yet entailed in the canonical implication database) stand out
-    immediately.
+    A hypothesis that spells the Lean statement of an axiom of ``content/axioms/`` (or its
+    negation) is recorded in ``axioms``. Each extracted implication is checked via SAT against
+    every clause the bounds use, under those axioms, so that theorems the bounds do not yet
+    know stand out.
     """
-    from .construct import Refutations
-
     if content is None:
         content = load_content(CONTENT_DIR)
     if registry is None:
@@ -1435,7 +1513,8 @@ def harvest_implications(
 
     bundle_map = registry.lean_ident_to_property_bundle
     extra_cond_map = registry.lean_ident_extra_conditions
-    refutations = Refutations(content, assume)
+    known = _Entailment(content, assume)
+    axiom_table = _axiom_table(content)
     tier_set = set(tiers)
     results: list[HarvestedImplication] = []
 
@@ -1470,6 +1549,7 @@ def harvest_implications(
             bound_space_vars: set[str] = set()
             hyps_with_vars: list[tuple[str, bool, str]] = []
             unmapped: list[str] = []
+            axioms: list[str] = []
             raw_chunks = _split_top_level_chunks(
                 f"{' ; '.join(d.context_variables)} ; {d.hypotheses_text}"
             )
@@ -1490,6 +1570,8 @@ def harvest_implications(
                         continue
                     for pid in h_bundle:
                         hyps_with_vars.append((pid, h_sign, h_var))
+                elif (found := _parse_axiom_hypothesis(chunk, axiom_table)) is not None:
+                    axioms.extend(a for a in found if a not in axioms)
                 else:
                     unmapped.append(chunk)
 
@@ -1522,7 +1604,7 @@ def harvest_implications(
                 query = list(hyps)
                 if concl_lit is not None:
                     query.append((concl_lit[0], not concl_lit[1]))
-                entailed = refutations.refute(query) is not None
+                entailed = known.refutes(query, axioms)
 
                 if only_novel and entailed:
                     continue
@@ -1540,12 +1622,132 @@ def harvest_implications(
                         already_entailed=entailed,
                         has_sorry=d.has_sorry,
                         pinned_type0=d.pinned_type0,
+                        axioms=tuple(axioms),
+                        visibility=d.visibility,
                     )
                 )
     finally:
-        refutations.close()
+        known.close()
 
     results.sort(key=lambda r: (r.already_entailed, r.has_sorry, len(r.hypotheses), r.module, r.line))
+    return results
+
+
+def _operator_patterns(content: Content) -> list[tuple[str, int, re.Pattern[str]]]:
+    """For each operator with a Lean type, a pattern for that type applied to variables."""
+    out = []
+    for oid, op in sorted(content.operators.items()):
+        if not op.lean or op.arity not in (1, 2):
+            continue
+        seen: set[str] = set()
+
+        def binder(m: re.Match[str], seen=seen) -> str:
+            name = f"a{m.group(1)}"
+            if name in seen:
+                return f"(?P={name})"
+            seen.add(name)
+            return rf"(?P<{name}>\w+)"
+
+        pattern = re.sub(r"\\\{arg([12])\\\}", binder, re.escape(_plain_type(op.lean)))
+        if seen == {f"a{i + 1}" for i in range(op.arity)}:
+            out.append((oid, op.arity, re.compile(pattern)))
+    return out
+
+
+def _plain_type(text: str) -> str:
+    return " ".join(re.sub(r"\b(?:TopologyByExample|TopologicalSpace)\.", "", text).split())
+
+
+def harvest_operator_laws(
+    index: LeanIndex,
+    *,
+    content: Content | None = None,
+    registry: ConceptRegistry | None = None,
+    module_prefix: str | None = None,
+    include_private: bool = False,
+) -> list[dict[str, Any]]:
+    """Lean theorems about an operator applied to arbitrary spaces that its laws do not yet give.
+
+    Hypotheses must be properties of single arguments. The arguments are taken to be nonempty,
+    so a hit is a candidate for a ``transfer`` theorem and still needs its exact conditions.
+    """
+    from .profile_dag import OperatorEngine, extract_theory_cnf
+
+    if content is None:
+        content = load_content(CONTENT_DIR)
+    if registry is None:
+        registry = ConceptRegistry.load(content=content)
+    bundles, extra = registry.lean_ident_to_property_bundle, registry.lean_ident_extra_conditions
+    theory = extract_theory_cnf(content)
+    n, var = theory.nvars, theory.var
+    patterns = _operator_patterns(content)
+    empty = var.get("empty-space-property")
+    types = {(d.module, d.name.rsplit(".", 1)[-1]): d.name for d in index.declarations
+             if d.kind not in ("theorem", "lemma", "instance")}
+    results: list[dict[str, Any]] = []
+    seen: set[tuple] = set()
+    with OperatorEngine(content, theory) as engine:
+        for d in index.declarations:
+            if d.kind not in ("theorem", "lemma", "instance") or d.tier != "canonical" or d.has_sorry:
+                continue
+            if d.visibility == "private" and not include_private:
+                continue
+            if module_prefix and not d.module.startswith(module_prefix):
+                continue
+            m = re.match(r"(¬\s*)?\(?\s*([\w.]+)\s+(.*)$", _plain_type(d.conclusion_text))
+            if not m:
+                continue
+            positive, pred, carrier = not m.group(1), m.group(2), m.group(3).strip()
+            while carrier.startswith("(") and carrier.endswith(")"):
+                carrier = carrier[1:-1].strip()
+            bundle = bundles.get(pred) or bundles.get(pred.rsplit(".", 1)[-1])
+            if not bundle or extra.get(pred) or (not positive and len(bundle) > 1):
+                continue
+            hit = next(((oid, arity, k) for oid, arity, p in patterns
+                        if (k := p.fullmatch(carrier)) and oid in engine.operators), None)
+            if hit is None:
+                continue
+            oid, arity, match = hit
+            head = content.operators[oid].lean.split()[0]
+            if types.get((d.module, head.rsplit(".", 1)[-1]), head) != head:
+                continue  # the module has its own type of that name
+            chunks = _split_top_level_chunks(f"{' ; '.join(d.context_variables)} ; {d.hypotheses_text}")
+            bound = {b.group(1) for ch in chunks if (b := _TOP_SPACE_BINDER_RE.match(ch.strip()))}
+            args = [match.group(f"a{i + 1}") for i in range(arity)]
+            if not bound.issuperset(args):
+                continue
+            offset = {name: i * n for i, name in reversed(list(enumerate(args)))}
+            hyps: list[tuple[str, bool, int]] = []
+            for ch in map(str.strip, chunks):
+                if _TOP_SPACE_BINDER_RE.match(ch) or _TYPE_BINDER_RE.match(ch):
+                    continue
+                if (ne := re.fullmatch(r"\[Nonempty (\w+)\]", ch)) and ne.group(1) in offset:
+                    continue
+                parsed = _parse_atomic_property_bundle(ch, bundles, extra)
+                if parsed is None or parsed[2] not in offset or (not parsed[1] and len(parsed[0]) > 1):
+                    break
+                hyps += [(pid, parsed[1], offset[parsed[2]]) for pid in parsed[0]]
+            else:
+                assumptions = [(var[p] + off) * (1 if v else -1) for p, v, off in hyps]
+                if empty is not None:
+                    assumptions += [-(empty + off) for off in set(offset.values())]
+                if len(set(args)) < arity:
+                    continue
+                for pid in bundle:
+                    key = (oid, tuple(sorted(hyps)), pid, positive)
+                    goal = var[pid] + arity * n
+                    if key in seen or not engine._solver(oid).solve(
+                            assumptions=[*assumptions, -goal if positive else goal]):
+                        continue
+                    seen.add(key)
+                    results.append({
+                        "operator": oid,
+                        "hypotheses": [[p, v, off // n + 1] for p, v, off in hyps],
+                        "conclusion": [pid, positive],
+                        "decl_name": d.name, "visibility": d.visibility,
+                        "path": d.path, "line": d.line,
+                    })
+    results.sort(key=lambda r: (r["operator"], len(r["hypotheses"]), r["conclusion"], r["decl_name"]))
     return results
 
 
@@ -1614,6 +1816,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_harvest.add_argument("--module", help="Module prefix filter")
     p_harvest.add_argument("--all", action="store_true", help="Include implications already entailed by content/")
     p_harvest.add_argument("--assume", action="append", default=[], help="Axiom IDs to assume")
+    p_harvest.add_argument("--public-only", action="store_true", help="Skip private lemmas")
+    p_harvest.add_argument("--operators", action="store_true",
+                           help="Harvest laws of the operators of content/operators/ instead")
     p_harvest.add_argument("--limit", type=int, default=50)
     p_harvest.add_argument("--format", choices=("text", "json"), default="text")
 
@@ -1697,6 +1902,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(_format_decl_text(d))
         return 0
 
+    if args.cmd == "harvest" and args.operators:
+        laws = harvest_operator_laws(index, module_prefix=args.module,
+                                     include_private=not args.public_only)
+        shown_laws = laws[: args.limit]
+        if args.format == "json":
+            print(json.dumps({"total": len(laws), "shown": len(shown_laws), "items": shown_laws}, indent=2))
+        else:
+            print(f"Harvested {len(laws)} operator law(s) (showing {len(shown_laws)}):")
+            for r in shown_laws:
+                lhs = ", ".join(f"{'' if v else '~'}{p}@{i}" for p, v, i in r["hypotheses"])
+                pid, positive = r["conclusion"]
+                private = " [private]" if r["visibility"] == "private" else ""
+                print(f"  {r['operator']}: {lhs} => {'' if positive else '~'}{pid}{private}"
+                      f"  <-  {r['decl_name']} ({r['path']}:{r['line']})")
+        return 0
+
     if args.cmd == "harvest":
         tiers = tuple(args.tier) if args.tier else ("textbook", "wip", "canonical")
         harvested = harvest_implications(
@@ -1705,6 +1926,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             book=args.book,
             module_prefix=args.module,
             only_novel=not args.all,
+            include_private=not args.public_only,
             assume=args.assume,
         )
         shown = harvested[: args.limit]
@@ -1720,6 +1942,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             for r in shown:
                 tag = "ENTAILED" if r.already_entailed else "NOVEL"
                 sorry_tag = " [SORRY]" if r.has_sorry else ""
+                if r.visibility == "private":
+                    sorry_tag += " [private]"
                 print(f"  [{tag}{sorry_tag}] {r.clause_str()}  <-  {r.decl_name} ({r.path}:{r.line})")
         return 0
 

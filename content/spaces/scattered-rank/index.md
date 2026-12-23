@@ -21,8 +21,13 @@ A tag $i$ specifies a stage $\eta_i<\mathfrak c^+$, an input
 $A_i\subseteq X$ and an optional centre $a_i\in X$. Use a decoding
 function that reads, from a code $z$ at a tag $i$, a command
 $(e_i(z),g_i(z))$ consisting of a bit and a continuous map
-$\mathbb R\to\mathbb R$. Every prescription on countably many distinct
-tags must be realised by a single code.
+$\mathbb R\to\mathbb R$. Require two properties.
+
+* Every prescription on countably many distinct tags is realised by a
+  single code.
+* For every countable set $Z$ of codes there is a stage $\eta$ such that
+  $e_i(z)=0$ for all $z\in Z$ and all centred tags $i$ with stage $\eta$
+  and input $X$.
 
 Such a function exists. The tags can be represented by distinct subsets
 of $\mathbb R$ since there are at most $2^{\mathfrak c}$ of them. For
@@ -30,8 +35,18 @@ any countable family of tags, choose one point distinguishing each pair
 of representing sets. Their traces on the countable set of chosen points
 are distinct. A real can encode both this countable set and a countable
 table assigning commands to the traces, since continuous functions on
-the line are determined by their values on the rationals. Use a default
-command for traces outside the table.
+the line are determined by their values on the rationals. For traces
+outside the table use the default command, which consists of the zero bit
+and the zero function.
+
+This gives the first property. For the second, let a code represent a pair of reals, of which the first is
+read as above. There are $\mathfrak c$ sequences of codes, so distinct
+sequences can be given distinct stages. At a centred tag with input $X$ and
+the stage of a sequence, let the terms of this sequence read the default
+command instead. At each tag this changes the reading of at most countably many
+codes. A prescription on countably many tags is realised before the change by
+continuum many codes, one for each second real. So one of them is unchanged at
+all these tags.
 
 Start with the topology induced by the label $h$. At each stage use
 all the tags of that stage whose inputs are open in the topology

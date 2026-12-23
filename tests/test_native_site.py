@@ -6,6 +6,7 @@ path (``_query.LeanHighlighter`` against ``lean_pages.highlight``), the Markdown
 
 from __future__ import annotations
 
+import itertools
 import random
 import re
 
@@ -124,6 +125,21 @@ def test_random_token_soup(native, seed, _native_fuzz_pool):
         handled += check(native, code, rnd.choice(["", "../", "../../"]), ns, opens,
                          rnd.choice([None, "../lean/Foo.html#Foo.bar"]))
     assert handled > 100
+
+
+def test_lookup_resolves_as_python_does(native):
+    """The names in the code that Pygments highlights are looked up natively too."""
+    parts = sorted({x for name in (*DECLS, *MATHLIB) for x in name.split(".")} | {"_root_", "nope"})
+    names = [".".join(t) for n in (1, 2, 3) for t in itertools.product(parts, repeat=n)]
+    contexts = [(root, ns, opens) for root in ("", "../") for ns in ("", "Top", "Top.X", "Foo")
+                for opens in ((), ("Top",), ("Foo", "Top"), ("Top", "Foo"), ("Top.X",))]
+    linked = 0
+    for k, name in enumerate(names):
+        for root, ns, opens in contexts if name.count(".") < 2 else contexts[k % 7::7]:
+            want = _cached_resolver(root)(name, ns, opens)
+            assert native.lookup(name, root, ns, list(opens)) == want, (name, root, ns, opens)
+            linked += want is not None
+    assert linked > 100
 
 
 def test_fragment_matches_python():

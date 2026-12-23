@@ -24,6 +24,7 @@ clauses:
   - [~arg1.connected, ~arg1.t0, ~arg1.noetherian, ~arg2.t2, ~arg2.connected, ~result.strongly-locally-homogeneous, arg2.subsingleton, arg1.discrete]
   - [~arg1.connected, ~arg1.t0, ~arg1.noetherian, ~arg2.t2, ~arg2.connected, ~result.strongly-locally-homogeneous, arg1.subsingleton, arg2.discrete]
   - [~arg1.connected, ~arg1.t0, ~arg1.noetherian, ~arg2.t2, ~arg2.connected, ~arg1.separable, ~result.countable-dense-homogeneous, arg2.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.SplitProduct.noetherian
 lean_proof: "TopologyByExample.HomeoGroups.SplitProduct.noetherian (X := X) (Y := Y)"
@@ -58,6 +59,8 @@ If $X\times Y$ is [strongly 2-homogeneous](../properties/strongly-2-homogeneous.
 one factor is a singleton. If it is [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
 each factor is discrete whenever the other has at least two points.
 
+The same holds with the two factors exchanged.
+
 ## Proof
 
 Every continuous map from $X$ to $Y$ is constant. Indeed, every subset
@@ -89,4 +92,7 @@ Thus [assembling the two maps is continuous](product-split-alexandrov-compact-op
 in the compact-open topologies. Restriction and projection recover
 the maps continuously, and the
 [first group is topological](noetherian-implies-compact-open-homeo-group.md).
-This proves the compact-open assertion. $\blacksquare$
+This proves the compact-open assertion.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

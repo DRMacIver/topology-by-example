@@ -2,8 +2,9 @@
 # and push it directly to `main`.
 #
 # The measurement is divided into independent parts (`tools/scoring.py snapshot-part --list`),
-# each on its own runner. A last job combines them. A whole run should take under 10 minutes.
-# Dispatched on any other branch, it measures and combines but publishes nothing.
+# each on its own runner. Then one job combines them, and another commits the result: only that
+# job may write, it runs none of the project's code, and it is skipped on any branch but main.
+# A whole run should take under 10 minutes.
 
 name: Bounds snapshot
 
@@ -14,6 +15,7 @@ on:
       - "content/**"
       - "data/bounds-history/properties.yaml"
       - "data/open-problems/solutions/*.yaml"
+      - "src/topology_by_example/quotient_exclusions.txt"
   schedule:
     # Nightly safety net at 04:17 UTC (skips cleanly if nothing changed since latest snapshot)
     - cron: "17 4 * * *"
@@ -87,8 +89,8 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if git diff --quiet "$last_commit" HEAD -- content/ data/bounds-history/properties.yaml 'data/open-problems/solutions/*.yaml'; then
-            echo "No changes in content/ or data/open-problems/solutions/ since $last_commit; skipping."
+          if git diff --quiet "$last_commit" HEAD -- content/ data/bounds-history/properties.yaml 'data/open-problems/solutions/*.yaml' src/topology_by_example/quotient_exclusions.txt; then
+            echo "No changes in content/, the solutions or the quotient exclusions since $last_commit; skipping."
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "Detected changes since $last_commit; capturing new snapshot."
@@ -171,19 +173,14 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  publish:
+  combine:
     needs: [plan, measure]
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: write
-      actions: write
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.plan.outputs.sha }}
-          fetch-depth: 0
-          filter: blob:none
 
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
@@ -213,8 +210,36 @@ jobs:
           uv run python tools/scoring.py check
           git diff data/bounds-history/snapshots.yaml
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bounds-history
+          path: data/bounds-history/snapshots.yaml
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [plan, combine]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      # The commit that was measured. Its history is the one that the snapshot was appended to,
+      # so the rebase below fails if another snapshot was published in the meantime.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: bounds-history
+          path: data/bounds-history
+
       - name: Commit and push updated snapshots.yaml to main
-        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

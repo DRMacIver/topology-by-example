@@ -688,7 +688,10 @@ placeholders (`'{arg1}^{\mathbb{N}}'`); optional `phrase`, the construction in w
 with a lower-case initial naming every argument (`"the product of {arg1} and {arg2}"`; default "the
 <name> of {arg1} and {arg2}"), which a built space's page and the lists use ("The countable power of
 the two-point discrete space"; the words between the article and "of" link to the operator's page);
-optional `stub: true` for a placeholder. Body: the definition.
+optional `stub: true` for a placeholder; optional `exchange` (arity 2, for a construction that does not
+depend on the order of its arguments): a Lean term proving `Nonempty (F X Y ≃ₜ F Y X)`, which the
+fixed verifier checks (`<id>/exchange`) and which the `exchange` of a transfer theorem uses.
+Body: the definition.
 
 ## Theorems: `theorems/<id>.md`
 
@@ -748,6 +751,12 @@ countable").
   The forward clause is then applied to every space, conditions or not (its status is the
   theorem's), and only the converse clauses need the conditions; the site's statement and reasons
   name the conditions only with the converse. Record it wherever such a declaration exists.
+
+  `exchange: true` (optional; only with explicit `clauses` of an operator that has an `exchange`)
+  says that the theorem also holds with its two arguments exchanged. Each clause
+  is then used in both orders, each with its own side conditions, while `lean` proves only the stated one: the other follows from
+  the operator's homeomorphism, so every property of the result must have a `lean_invariant`.
+  State the exchanged form in the body too ("The same holds with the two factors exchanged").
 
   The site states a transfer theorem from its clauses, one sentence per clause ("If $X^*$ is first
   countable, then $X$ is first countable"), except that clauses amounting to an equivalence are
@@ -901,8 +910,8 @@ and that the slice's clauses and basic examples leave undecided `open` rather th
 `unresolved` (see "Slices"). A combination not over a slice's properties has no effect there (it
 may concern only the combination of several studies). The slice check fails if the problem is in
 fact settled for the slice: a row with the combination is realised (by a sum of base spaces, by
-one of the conditional spaces, or by any space of the content in ZFC) or independent, or the
-slice's clauses rule the combination out; then the record must be updated (status, `settled_by`).
+one of the conditional spaces, or by any space of the content in ZFC), or the
+slice's clauses rule the combination out (a row found independent settles only that row); then the record must be updated (status, `settled_by`).
 The problem's `axioms` are where examples of its combinations are sought under extra axioms
 (the slice's `conditional_spaces`). A solved problem sets nothing aside.
 

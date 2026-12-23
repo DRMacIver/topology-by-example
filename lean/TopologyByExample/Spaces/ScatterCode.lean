@@ -15,8 +15,12 @@ Represent each tag by a set of reals. A countable list of reals distinguishes an
 countable family of tags. Both the list and the table of commands on its traces
 can be encoded by one real.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+For each sequence of codes reserve one stage. At the tags of that stage with input the whole
+space, every code in the sequence reads the zero bit. Only countably many codes are affected at
+each tag, and each prescription has uncountably many codes, so all prescriptions remain realised.
+
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -82,8 +86,38 @@ private def lookup (w : Table) (i : Tag) : Cmd :=
   open Classical in
   if he : ∃ n, (w.2 n).1 = w.1 ⁻¹' tagMap i then (w.2 he.choose).2 else default
 
+/-- Split a real into a code for a table and a spare real. -/
+private def split : ℝ ≃ ℝ × ℝ := Classical.choice (Cardinal.eq.mp (by simp))
+
+/-- A stage reserved for each sequence of codes. -/
+private def reserve : (ℕ → ℝ) ↪ Stage := Classical.choice (by
+  change #(ℕ → ℝ) ≤ #Stage
+  rw [Cardinal.mk_toType, card_ord]
+  simpa only [mk_arrow, mk_nat, mk_real, lift_id, continuum_power_aleph0] using
+    (Order.lt_succ 𝔠).le)
+
+/-- A tag at a stage reserved for a sequence containing the given code. -/
+private def Reserved (z : ℝ) (i : Tag) : Prop :=
+  ∃ w a, i = ⟨reserve w, univ, some a⟩ ∧ z ∈ range w
+
+private theorem countable_reserved (i : Tag) : {z | Reserved z i}.Countable := by
+  by_cases h : ∃ w a, i = ⟨reserve w, univ, some a⟩
+  · obtain ⟨w, a, rfl⟩ := h
+    refine (countable_range w).mono ?_
+    rintro z ⟨v, b, he, hz⟩
+    rwa [reserve.injective (congrArg Tag.stage he)]
+  · exact countable_empty.mono fun z ⟨w, a, he, _⟩ ↦ h ⟨w, a, he⟩
+
+open Classical in
 /-- Decode a real as a simultaneous prescription of commands. -/
-def decode (z : ℝ) : Tag → Cmd := lookup (invFun tableMap z)
+def decode (z : ℝ) (i : Tag) : Cmd :=
+  if Reserved z i then default else lookup (invFun tableMap (split z).1) i
+
+/-- For every sequence of codes there is a stage at which all of them read the zero bit
+whenever the input is the whole space and the tag has a centre. -/
+theorem decode_idle (w : ℕ → ℝ) :
+    ∃ ξ : Stage, ∀ (a : X) (n : ℕ), (decode (w n) ⟨ξ, univ, some a⟩).1 = false :=
+  ⟨reserve w, fun a n ↦ by rw [decode, ite_eq_left ⟨w, a, rfl, mem_range_self n⟩]; rfl⟩
 
 /-- A countable consistent set of commands has a code. -/
 theorem decode_exists (s : Set (Tag × Cmd)) (hc : s.Countable)
@@ -103,11 +137,19 @@ theorem decode_exists (s : Set (Tag × Cmd)) (hc : s.Countable)
   obtain ⟨g, hg⟩ := exists_surjective_nat (s × s)
   let u := d ∘ g
   let w : Table := (u, fun n ↦ (u ⁻¹' tagMap (j (e n)), (e n).val.2))
-  refine ⟨tableMap w, fun i a ha ↦ ?_⟩
+  have hbad : (⋃ p : s, {t : ℝ | Reserved (split.symm (tableMap w, t)) p.val.1}).Countable :=
+    countable_iUnion fun p ↦ (countable_reserved p.val.1).preimage
+      (split.symm.injective.comp (Prod.mk_right_injective (tableMap w)))
+  obtain ⟨t, ht⟩ := (ne_univ_iff_exists_notMem _).mp
+    fun h ↦ not_countable_univ (α := ℝ) (h ▸ hbad)
+  refine ⟨split.symm (tableMap w, t), fun i a ha ↦ ?_⟩
+  have hfree : ¬ Reserved (split.symm (tableMap w, t)) i :=
+    fun h ↦ ht (mem_iUnion.mpr ⟨⟨(i, a), ha⟩, h⟩)
   have heq : ∃ n, (w.2 n).1 = w.1 ⁻¹' tagMap i := by
     obtain ⟨n, hn⟩ := he ⟨(i, a), ha⟩
     exact ⟨n, by simp [w, hn, j]⟩
-  rw [decode, leftInverse_invFun tableMap.injective w, lookup, dite_eq_left heq]
+  rw [decode, ite_eq_right hfree, Equiv.apply_symm_apply,
+    leftInverse_invFun tableMap.injective w, lookup, dite_eq_left heq]
   have key (n : ℕ) (hn : (w.2 n).1 = w.1 ⁻¹' tagMap i) : (w.2 n).2 = a := by
     obtain ⟨m, hm⟩ := hg (e n, ⟨(i, a), ha⟩)
     have hmem := Set.ext_iff.mp hn m

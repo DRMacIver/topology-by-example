@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     p_all.add_argument("--verbose", action="store_true")
 
     p_reg = sub.add_parser("region", help="Analyze a custom property set and ambient assumptions.")
-    p_reg.add_argument("--props", default="main", help="'main', 'all', or comma-separated property IDs.")
+    p_reg.add_argument("--props", default="main", help="'main', 'all' (both without uncounted properties), or comma-separated property IDs.")
     p_reg.add_argument("--assume", default="", help="Comma-separated ambient literals (prefix ~ for false).")
     p_reg.add_argument("--max-rows", type=int, default=10_000)
     p_reg.add_argument("--backbone", action="store_true")
@@ -158,14 +158,14 @@ def main(argv: list[str] | None = None) -> int:
 
     p_obs = sub.add_parser("obstructions", help="Inspect top obstruction sinks and generator sources.")
     p_obs.add_argument("--slice", dest="slice_id", default="", help="Named slice ID from content/slices/.")
-    p_obs.add_argument("--props", default="main", help="'main', 'all', or comma-separated props (if no --slice).")
+    p_obs.add_argument("--props", default="main", help="'main', 'all' (both without uncounted properties), or comma-separated props (if no --slice).")
     p_obs.add_argument("--assume", default="", help="Comma-separated ambient literals (if no --slice).")
     p_obs.add_argument("--top", type=int, default=5)
     p_obs.add_argument("--max-rows", type=int, default=10_000)
 
     p_red = sub.add_parser("reductions", help="Discover SAT-verified symbolic Kolmogorov/blow-up reductions.")
     p_red.add_argument("--slice", dest="slice_id", default="", help="Named slice ID from content/slices/.")
-    p_red.add_argument("--props", default="main", help="'main', 'all', or comma-separated props (if no --slice).")
+    p_red.add_argument("--props", default="main", help="'main', 'all' (both without uncounted properties), or comma-separated props (if no --slice).")
     p_red.add_argument("--assume", default="", help="Comma-separated ambient literals (if no --slice).")
 
     args = parser.parse_args(argv)
@@ -173,7 +173,7 @@ def main(argv: list[str] | None = None) -> int:
     if c.problems:
         parser.error("\n".join(c.problems))
     if args.cmd == "families":
-        counts = profile_family_counts(c, tuple(c.properties))
+        counts = profile_family_counts(c, tuple(c.counted_properties))
         report = {}
         for fid, family in c.profile_families.items():
             profiles = [
@@ -241,9 +241,9 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.cmd == "region":
             if args.props == "main":
-                t_props = sorted(pid for pid, p in c.properties.items() if p.main)
+                t_props = sorted(pid for pid, p in c.counted_properties.items() if p.main)
             elif args.props == "all":
-                t_props = sorted(c.properties.keys())
+                t_props = sorted(c.counted_properties)
             else:
                 t_props = [x.strip() for x in args.props.split(",") if x.strip()]
             amb = [x.strip() for x in args.assume.split(",") if x.strip()]
@@ -323,9 +323,9 @@ def main(argv: list[str] | None = None) -> int:
                 t_props, amb, lbl = s.properties, s.ambient, f"slice:{args.slice_id}"
             else:
                 if args.props == "main":
-                    t_props = sorted(pid for pid, p in c.properties.items() if p.main)
+                    t_props = sorted(pid for pid, p in c.counted_properties.items() if p.main)
                 elif args.props == "all":
-                    t_props = sorted(c.properties.keys())
+                    t_props = sorted(c.counted_properties)
                 else:
                     t_props = [x.strip() for x in args.props.split(",") if x.strip()]
                 amb = [x.strip() for x in args.assume.split(",") if x.strip()]
@@ -354,9 +354,9 @@ def main(argv: list[str] | None = None) -> int:
                 t_props, amb, lbl = s.properties, s.ambient, f"slice:{args.slice_id}"
             else:
                 if args.props == "main":
-                    t_props = sorted(pid for pid, p in c.properties.items() if p.main)
+                    t_props = sorted(pid for pid, p in c.counted_properties.items() if p.main)
                 elif args.props == "all":
-                    t_props = sorted(c.properties.keys())
+                    t_props = sorted(c.counted_properties)
                 else:
                     t_props = [x.strip() for x in args.props.split(",") if x.strip()]
                 amb = [x.strip() for x in args.assume.split(",") if x.strip()]

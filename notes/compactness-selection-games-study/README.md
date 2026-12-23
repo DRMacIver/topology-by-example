@@ -24,7 +24,10 @@ changed no count.
 | Candidates allowed by the ZFC theorems | 8,278 |
 | Realised in ZFC, with a replayed recipe | 3,819 |
 | Without an example in ZFC | 4,459 |
-| of these, realised under ◇ (42 of them already under CH) | 199 |
+| of these, realised under CH | 516 |
+| realised under ◇ only | 157 |
+| failing under the Miller principles | 1,320 |
+| of these, realised under CH or ◇, hence independent | 486 |
 | Gap | 1.12 bits |
 
 The recipes are sums, products and other constructions on named spaces. Repeated recipe search on fixed values
@@ -92,7 +95,7 @@ games and the strong Choquet property hold for an Alexandroff duplicate exactly 
 
 ## Is every k-Menger $k_1$-space σ-compact?
 
-ZFC does not prove it. Under ◇ the catalogue has six Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
+If ZFC is consistent, it does not prove it, since ◇ is consistent relative to ZFC. Under ◇ the catalogue has six Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
 `tower-fan`, `coloured-ladder-fan`, `single-selection-fan`, `labelled-ladders` and `escaping-strip`. The first two
 are zero-dimensional and Hausdorff. So the 1,194 candidates of the longest obligation cannot all be excluded by
 one theorem. These spaces and sums with them realise 146 under ◇. The other 1,048 have no recorded example, even
@@ -109,6 +112,28 @@ So a model of the dichotomy in which all such traces are analytic would make the
 is recorded, and none is claimed. All six examples assume ◇. Informally, ◇ contradicts the dichotomy on $\omega_1$: the argument of
 `stationary-escape-dichotomy` applies to the sets $R_\alpha$ of `ladder-fan`. That remark is not a recorded theorem.
 A construction in ZFC would have to work where the dichotomy holds.
+
+## Combinations that fail in the Miller model
+
+The [Miller principles](../../content/axioms/miller-principles.md) exclude 1,320 candidates, so none of these has an example in
+ZFC. An example under CH or ◇ makes such a candidate independent. The
+condensed Luzin sets do this for most of those without groupable ω-subcovers, and 486 of the 1,320 are now
+independent. The other 834 have no example under any axiom here. They contain one of these.
+
+| Combination | Candidates |
+| --- | ---: |
+| Menger, not ω-Menger, with groupable ω-subcovers | 480 |
+| $k_2$, k-Menger, not strategically Menger | 108 |
+| $k_1$, k-Menger, not k-Rothberger | 75 |
+
+The counts overlap, and the table is not a complete cover. For the first line, `special-luzin-set` and
+`condensed-special-luzin-set` have only the groupable value unknown among the properties of the study (and Baire for the former). The argument for
+the generic Luzin set needs ω-Menger, so it does not decide it. Whether a Menger space with groupable
+ω-subcovers must be ω-Menger is not settled here.
+
+```sh
+uv run python -m topology_by_example.rows gaps compactness-selection-games --status cond_refuted_only
+```
 
 ## Pruning, 22 December 2026
 
@@ -127,8 +152,8 @@ every selection property and the joint study of the two kinds of game. The proje
 | the six point-cover properties ($k$-games) | 21 | 8,134 | 3,544 | 4,590 |
 
 If every combination listed under "Obligations" were excluded by a theorem, 4,185 candidates would remain. This
-is no longer possible in ZFC, since ◇ realises 199 of the undecided candidates. At least 4,018 candidates
-(3,819 + 199) stay whatever theorems of ZFC are found.
+is no longer possible in ZFC, since CH or ◇ realises 673 of the undecided candidates. At least 4,492 candidates
+(3,819 + 673) stay whatever theorems of ZFC are found.
 
 ## Order of work
 

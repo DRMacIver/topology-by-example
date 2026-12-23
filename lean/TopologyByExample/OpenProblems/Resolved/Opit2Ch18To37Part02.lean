@@ -22,7 +22,8 @@ public import TopologyByExample.Theorems.Consolidated.TbeOp0058
 public import TopologyByExample.Theorems.Consolidated.TbeOp0932
 public import TopologyByExample.OpenProblems.Resolved.Helpers.GeneralLayer015
 public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0172
-public import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0250
+import TopologyByExample.Theorems.ContractibleCurveFixedPoints
+public import TopologyByExample.Theorems.SubcontinuumMaps
 public import TopologyByExample.OpenProblems.Resolved.Helpers.UniformlyPathConnected
 public import TopologyByExample.OpenProblems.Resolved.Opit2Ch18To37
 
@@ -57,42 +58,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp0058
 
 variable {X : Type} [MetricSpace X]
 
-private theorem not_indecomposable [CompactSpace X] [ConnectedSpace X]
-    [Nontrivial X] (hpath : ∀ x y : X, Joined x y) : ¬ IndecomposableSpace X := by
-  intro h
-  obtain ⟨x⟩ := (inferInstance : Nonempty X)
-  obtain ⟨B, hb, hne, hbase⟩ := exists_countable_basis X
-  let : Countable B := hb
-  let K (b : B) := connectedComponentIn (b.val)ᶜ x
-  have hc (b : B) : IsClosed (K b) := by
-    by_cases hx : x ∈ b.valᶜ
-    · rw [show K b = _ from connectedComponentIn_eq_image hx]
-      exact (hbase.isOpen b.property).isClosed_compl.isClosedMap_subtypeVal _
-        isClosed_connectedComponent
-    · rw [show K b = ∅ from connectedComponentIn_eq_empty hx]
-      exact isClosed_empty
-  let : LocallyPathConnectedSpace I := (convex_Icc (0 : ℝ) 1).locallyPathConnectedSpace
-  have hcov : ⋃ b, K b = univ := by
-    apply eq_univ_of_forall
-    intro y
-    obtain ⟨p⟩ := hpath x y
-    have hp := h.not_surjective_of_locallyConnected p.continuous
-    unfold Function.Surjective at hp
-    push Not at hp
-    obtain ⟨z, hz⟩ := hp
-    obtain ⟨U, hu, _, hus⟩ := hbase.exists_subset_of_mem_open
-      (show z ∈ (range p)ᶜ from fun ⟨t, e⟩ ↦ hz t e)
-      (isCompact_range p.continuous).isClosed.isOpen_compl
-    exact mem_iUnion.mpr ⟨⟨U, hu⟩, (isPreconnected_range p.continuous).subset_connectedComponentIn
-      p.source_mem_range (show range p ⊆ Uᶜ from fun _ hy e ↦ hus e hy) p.target_mem_range⟩
-  obtain ⟨b, hi⟩ := nonempty_interior_of_iUnion_of_closed hc hcov
-  have hn : K b ≠ univ := by
-    intro e
-    have hem : b.val = ∅ := eq_empty_iff_forall_notMem.mpr fun y hy ↦
-      connectedComponentIn_subset (b.val)ᶜ x (show y ∈ K b by rw [e]; trivial) hy
-    exact hne (hem ▸ b.property)
-  exact hi.ne_empty (h.interior_eq_empty (hc b).isCompact isPreconnected_connectedComponentIn hn)
-
 private theorem split_connected (hX : IsDendroid X) {K : Set X} (hk : IsCompact K)
     (hc : IsConnected K) (hne : K.Nontrivial) :
     ∃ A B : Set X, IsClosed A ∧ IsClosed B ∧ A ∪ B = K ∧ A ≠ K ∧ B ≠ K ∧
@@ -110,7 +75,7 @@ private theorem split_connected (hX : IsDendroid X) {K : Set X} (hk : IsCompact 
       (p.source.symm ▸ x.property) (p.target.symm ▸ y.property)
     exact ⟨⟨⟨fun t ↦ ⟨p t, hs (mem_range_self t)⟩, p.continuous.subtype_mk _⟩,
       Subtype.ext p.source, Subtype.ext p.target⟩⟩
-  have h := not_indecomposable hpath
+  have h := not_indecomposableSpace_of_joined hpath
   unfold IndecomposableSpace at h
   push Not at h
   obtain ⟨A, B, ha, hpa, hb, hpb, hu, hna, hnb⟩ := h
@@ -2072,20 +2037,6 @@ namespace TopologyByExample.OpenProblems.Solutions.TbeOp0250
 
 variable {X : Type} [TopologicalSpace X]
 
-/-- Lift a proper subcontinuum from a subtype into the ambient space. -/
-private theorem lift_part [T2Space X] {W : Set X} (A : Set W)
-    (ha : IsCompact A) (hc : IsConnected A) (hn : A ≠ univ) :
-    Cont (Subtype.val '' A) ∧ Subtype.val '' A ⊂ W := by
-  refine ⟨⟨(ha.image continuous_subtypeVal).isClosed,
-    hc.image _ continuous_subtypeVal.continuousOn⟩,
-    image_subset_iff.mpr (fun x _ ↦ x.property), ?_⟩
-  intro he
-  apply hn
-  apply eq_univ_of_forall
-  intro x
-  obtain ⟨y, hy, hxy⟩ := he x.property
-  exact Subtype.val_injective hxy ▸ hy
-
 /-- A fixed-point-free self-map of a hereditarily unicoherent continuum
 maps some point of a nondegenerate indecomposable subcontinuum back into it. -/
 public theorem hit_or_fixed (hu : IsHereditarilyUnicoherent X) {f : X → X} (hf : Continuous f) :
@@ -2093,25 +2044,21 @@ public theorem hit_or_fixed (hu : IsHereditarilyUnicoherent X) {f : X → X} (hf
     ∃ W : Set X, IsCompact W ∧ IsConnected W ∧ IsIndecomposableContinuum ↥W ∧
       (f '' W ∩ W).Nonempty := by
   have : CompactSpace X := hu.1.2.1
+  have : ConnectedSpace X := hu.1.2.2.1
   have : T2Space X := hu.1.2.2.2
-  by_cases hp : ∃ x, f x = x
-  · exact .inl hp
-  right
-  by_contra hn
-  apply not_splits hu hf
-  intro W hw hh
-  obtain ⟨x, hx, hfx⟩ := hh
-  have hne := nontrivial_of_mem_mem_ne hfx hx (fun he ↦ hp ⟨x, he⟩)
-  have hcw : IsContinuum W := ⟨hne.coe_sort, isCompact_iff_compactSpace.mp hw.closed.isCompact,
-    isConnected_iff_connectedSpace.mp hw.conn, inferInstance⟩
-  have hd : IsDecomposableContinuum W := by
-    by_contra hnd
-    exact hn ⟨W, hw.closed.isCompact, hw.conn, ⟨hcw, hnd⟩, f x, mem_image_of_mem f hx, hfx⟩
-  obtain ⟨_, A, B, ha, hca, hna, hb, hcb, hnb, he⟩ := hd
-  obtain ⟨hA, hsA⟩ := lift_part A ha hca hna
-  obtain ⟨hB, hsB⟩ := lift_part B hb hcb hnb
-  refine ⟨_, _, hA, hB, hsA, hsB, ?_⟩
-  rw [← image_union, he, image_univ, Subtype.range_coe]
+  have hu' : HereditarilyUnicoherentSpace X := by
+    intro A B ha hca hb hcb
+    rcases A.eq_empty_or_nonempty with rfl | hA
+    · simpa using isPreconnected_empty
+    rcases B.eq_empty_or_nonempty with rfl | hB
+    · simpa using isPreconnected_empty
+    exact hu.2 A B ⟨ha, hA, hca⟩ ⟨hb, hB, hcb⟩
+  refine (SubcontinuumMaps.exists_fixed_or_indecomposable hu' hf).imp_right ?_
+  rintro ⟨W, hw, hc, hne, hi, hh⟩
+  refine ⟨W, hw, hc, ⟨⟨hne.coe_sort, isCompact_iff_compactSpace.mp hw,
+    isConnected_iff_connectedSpace.mp hc, inferInstance⟩, ?_⟩, hh⟩
+  rintro ⟨_, A, B, ha, hca, hna, hb, hcb, hnb, he⟩
+  exact (hi A B ha hca.isPreconnected hb hcb.isPreconnected he).elim hna hnb
 
 /-- TBE-OP-0250, Bellamy's conjecture for tree-like metric continua. -/
 public theorem proved : Opit2Ch18To37.BellamyTreeLikeMapHitsIndecomposableSubcontinuum :=

@@ -50,6 +50,8 @@ RECONSTRUCTION = "4ecafee92"
 RECONSTRUCTED = 24
 #: Taught the conditional sum counts to work on part of the properties.
 SUBSET_SUMS = "44cd3f968"
+#: ``before_recount`` is in the one snapshot that began to count pending rows.
+SCOPES = ("main", "all", "before_recount")
 CHECKOUT = ("content", "src", "data", "tools", "rust", "notes", "lean")
 
 
@@ -130,7 +132,15 @@ def worker() -> None:
             raise SystemExit(f"{rec['id']}: cannot restrict its measurement at {old!r}")
         source = source.replace(old, new)
 
-    patch("tuple(sorted(c.properties))", "tuple(sorted(p for p in c.properties if p not in DROPPED))")
+    measured = set(c.properties) - dropped
+    if hasattr(scoring, "SnapshotMeasurement"):
+        # These versions already project uncounted properties away.
+        counted = type(c).counted_properties.fget
+        measured &= set(counted(c))
+        type(c).counted_properties = property(
+            lambda self: {pid: p for pid, p in counted(self).items() if pid not in dropped})
+    else:
+        patch("tuple(sorted(c.properties))", "tuple(sorted(p for p in c.properties if p not in DROPPED))")
     if "c.properties.items() if p.main" in source:
         patch("c.properties.items() if p.main", "c.properties.items() if p.main and pid not in DROPPED")
         patch("None, extra_clauses=all_blocks", "all_props_list, extra_clauses=all_blocks")
@@ -144,14 +154,14 @@ def worker() -> None:
     if "previous" in inspect.signature(scoring.capture_bounds_snapshot).parameters:
         # Only its choice of columns for the lower bound is used, as a starting point.
         previous = job["previous"]
-        previous["all"]["n_props"] = len(set(c.properties) - dropped)
+        previous["all"]["n_props"] = len(measured)
         extra["previous"] = scoring.BoundsSnapshot.from_dict(previous)
     snap = scoring.capture_bounds_snapshot(
         c, snapshot_id=rec["id"], date=rec["date"], commit=rec["commit"], label=rec["label"],
         include_studies=False, **extra).to_dict()
     out = Path(job["out"])
     partial = out.with_suffix(".tmp")
-    partial.write_text(json.dumps({"id": rec["id"], "main": snap["main"], "all": snap["all"]}, indent=1))
+    partial.write_text(json.dumps({"id": rec["id"], **{k: snap[k] for k in SCOPES if k in snap}}, indent=1))
     partial.rename(out)
 
 
@@ -243,15 +253,20 @@ def assemble(work: Path) -> None:
     history = []
     for snap in load_bounds_history(ORIGINAL):
         new = json.loads((work / "measured" / f"{snap.id}.json").read_text())
-        scopes = []
-        for key in ("main", "all"):
+        scopes = {}
+        for key in SCOPES:
+            if key not in new:
+                continue
             b = ScopeBounds.from_dict(new[key])
             if b.l_zfc_closure is not None and b.l_zfc_closure < b.l_zfc_named:
                 b = replace(b, l_zfc_closure=b.l_zfc_named)
-            scopes.append(b)
+            scopes[key] = b
+        if ("before_recount" in scopes) != (snap.before_recount is not None):
+            raise SystemExit(f"{snap.id}: before_recount differs from the original record")
         # An expansion that only added properties since dropped is no longer one.
-        grew = bool(history) and history[-1].all_props.n_props < scopes[1].n_props
-        history.append(replace(snap, main=scopes[0], all_props=scopes[1],
+        grew = bool(history) and history[-1].all_props.n_props < scopes["all"].n_props
+        history.append(replace(snap, main=scopes["main"], all_props=scopes["all"],
+                               before_recount=scopes.get("before_recount"),
                                legacy_change=snap.legacy_change and grew))
     save_bounds_history(history, HISTORY / "snapshots.yaml")
     print(f"Rewrote {len(history)} snapshots.")
