@@ -50,7 +50,9 @@ Call a relation on lists *large at length zero* if it contains the empty
 list. At length $k+1$ require uncountably many first entries with a
 remaining relation large at length $k$. A countable record stores
 ordinals, relations on finite lists of ordinals and codes of earlier
-records. For every stored relation, every prefix from the record and
+records. The code of a record determines the record, so a countable set
+of ordinals and codes describes only countably many finite lists of
+ordinals with records. For every stored relation, every prefix from the record and
 every remaining length, consider the possible next entries leaving a
 large relation at that length. Store all these entries if there are
 countably many. Otherwise store a countable sample as in the second
