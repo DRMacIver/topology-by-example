@@ -52573,7 +52573,7 @@
       "source_id": "zapletal-2008-forcing-idealized",
       "locator": "Question 7.4.5(b), p. 306 (PDF p. 312)",
       "axioms_or_forcing_note": "Tests preservation of omega^omega-bounding under joining sigma-ideals.",
-      "status_notes": "Under CH the meagre-by-countable Borel hull ideal is a join of two proper bounding non-splitting factors, both containing every singleton. The projection to Baire space is unbounded on every positive Borel set for the join. This gives the negative consistency direction. The same factors witness the failure in TBE-OP-2613.",
+      "status_notes": "Under CH the meagre-by-countable Borel hull ideal is a join of two proper bounding non-splitting factors, both containing every singleton. The projection to Baire space is unbounded on every positive Borel set for the join. This gives the negative consistency direction. The same factors witness the failure in TBE-OP-2613. The factors are Borel-generated but no definability of them is claimed, so the question for ideals coanalytic on analytic is not addressed.",
       "rank": 1764,
       "id": "TBE-OP-1764"
     },
@@ -76364,7 +76364,7 @@
       "source_id": "zapletal-2008-forcing-idealized",
       "locator": "Question 7.4.5(c), p. 306 (PDF p. 312)",
       "axioms_or_forcing_note": "Tests preservation of the non-splitting property under joining sigma-ideals.",
-      "status_notes": "The printed last clause puts P_I and P_K in the hypothesis, apparently a slip since P_K also occurs in the conclusion. The statement here tests the two factors P_I and P_J as in the preceding clause. Under CH the factors of TBE-OP-1764 meet these hypotheses, but the zero sets of the first projection witness splitting for the join. This gives the negative consistency direction.",
+      "status_notes": "The printed last clause puts P_I and P_K in the hypothesis, apparently a slip since P_K also occurs in the conclusion. The statement here tests the two factors P_I and P_J as in the preceding clause. Under CH the factors of TBE-OP-1764 meet these hypotheses, but the zero sets of the first projection witness splitting for the join. This gives the negative consistency direction. The factors are Borel-generated but no definability of them is claimed, so the question for ideals coanalytic on analytic is not addressed.",
       "rank": 2613,
       "id": "TBE-OP-2613"
     },
@@ -334441,11 +334441,11 @@
       "source_id": "zapletal-2008-forcing-idealized",
       "locator": "Question 7.2.2, p. 304. See also Definition 2.1.21, Proposition 2.3.1 and §3.4.",
       "axioms_or_forcing_note": "Properness gives local Borel reading of names. For the subset test a single ground-model member must be contained in all values or disjoint from all values on a positive Borel refinement.",
-      "status_notes": "A formalisation target. This takes definable to mean Π¹₁ on Σ¹₁. It removes the pointwise membership assumption of TBE-OP-1320 and requires a common homogeneous set for names for colourings of pairs. The meagre ideal fails even the unrestricted subset test for every free ultrafilter.",
+      "status_notes": "A formalisation target. The cited literature indicates a positive answer, so this is not listed as an open question of the literature. What remains is the formal proof for a coanalytic-on-analytic ideal. This takes definable to mean Π¹₁ on Σ¹₁. It removes the pointwise membership assumption of TBE-OP-1320 and requires a common homogeneous set for names for colourings of pairs. The meagre ideal fails even the unrestricted subset test for every free ultrafilter.",
       "rank": 11692,
       "id": "TBE-OP-11739",
       "follow_up_to": "TBE-OP-1320",
-      "literature_search": "We checked Zapletal’s Forcing Idealized, §§2.1, 2.3, 3.4 and 4.4, and his Preserving P-points in definable forcing (2009), Proposition 5.2 and pp. 152–153, https://doi.org/10.4064/fm204-2-4. The paper describes the separation under CH using a Ramsey capacity.",
+      "literature_search": "We checked Zapletal’s Forcing Idealized, §§2.1, 2.3, 3.4 and 4.4, and his Preserving P-points in definable forcing (2009), Proposition 5.2 and pp. 152–153, https://doi.org/10.4064/fm204-2-4. The paper describes the separation under CH using a Ramsey capacity. Mejía and Ramos-García, Preserving Ramsey ultrafilters with tree forcings (2026), https://arxiv.org/abs/2611.23713, Theorem A, Corollary 4.8 and Remark 4.9, prove preservation of Ramsey ultrafilters for classes of tree forcings, and note that some of these need not preserve P-points under CH.",
       "difficulty": "D2",
       "difficulty_reason": "The literature gives the forcing argument. The remaining work includes verifying definability of a concrete example and translating the preservation and destruction arguments to the Borel tests.",
       "bounty": 30
