@@ -15,7 +15,7 @@ kept here. A manuscript may be older than its report, or contain newer sections 
 | Mp, Al | [Menger and α-spaces](menger-alpha.md), [second paper](menger-alpha-2.md) | [first](menger-alpha-check.md), [second](menger-alpha-check-2.md), [third](menger-alpha-check-3.md) |
 | T, A, B, J, V, I | [compactness and convergence](compact-convergence.md) | [first](compact-convergence-check.md), [second](compact-convergence-check-2.md), [third](compact-convergence-check-3.md) |
 | B | [property B](property-B.md), [second paper](property-B-2.md), [third paper](property-B-3.md) | [second paper](property-B-check.md) |
-| I | [property I](property-I.md), [the case s = c](property-I-2.md), [Martin's axiom](property-I-3.md) | [second paper](property-I-check.md), [third paper](property-I-check-2.md) |
+| I | [property I](property-I.md), [the case s = c](property-I-2.md), [Martin's axiom](property-I-3.md) | [second paper](property-I-check.md), [third paper](property-I-check-2.md), [iteration](property-I-check-3.md) |
 | Tr and the principles | [axioms](axioms.md), [second paper](axioms-2.md) | [first](axioms-check.md), [second](axioms-check-2.md), [third](axioms-check-3.md) |
 
 These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
