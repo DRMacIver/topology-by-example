@@ -52,7 +52,8 @@ no NSV tower; over L, no large cardinal).
 | 7b | + | - | ? | + | - | ? |
 | 8 | + | ? | ? | + | - | ? |
 | 8a | + | ? | ? | + | - | ? |
-| 9, 9b, 9d | - | - | - | + | ? | - |
+| 9, 9b | - | - | - | + | ? | - |
+| 9d | - | - | - | + | - | - |
 | 9a, 9c, 9e | + | - | - | + | - | - |
 | 10 | - | ? | ? | ? | ? | - |
 | 11 | - | - | ? | + | ? | - |
@@ -74,7 +75,7 @@ Reasons.
 * **J.** `+` in the plain models from E (5.2), using the values of E in `universe-properties.yaml`; in the power models from 2^aleph1 > c (LEAN,
   `compact_t2_separable_completelyNormal_countablyTight_of_not_two_pow_aleph_one_eq_continuum`); in 8 and 8a from OCA(aleph1) (5.3; 8a has full OCA).
   `-` in 6 and 6b from the NSV towers (LEAN: `NsvGammaNCompact.Space`, `NsvGammaNCompactSigmaCentred.Space`).
-* **V.** `-` wherever 2^t > c (3.1), in particular t = c; `+` in 2, 3 (3.3) and 13, B (3.4). Model 2 also by LEAN (`FrontierConsequences.not_op4999`).
+* **V.** `-` wherever 2^t > c (3.1), in particular t = c; `+` in 2, 3 (3.3) and 13, B (3.4). Model 2 also by LEAN (`FrontierConsequences.not_op4999`). `-` in 9d by Theorem 1.1 of `compact-convergence-2.md` (a T-algebra built in the ground model 7a, where t = c, survives the random reals).
 * **I.** `+` under CH; `-` when s = aleph1 and CH fails (LEAN, `OpenProblems/Resolved/MultiCatLayer045.lean`, TBE-OP-0562); `-` in 10 (7.1).
 
 Models 9b and 9d are the plain random extensions of `exists_ctm_random_over_cohen` and `exists_ctm_random_over_large_bounding`.
@@ -274,10 +275,12 @@ MHD Proposition 5.1: s^omega lies below non(M) and non(N) in the Borel Tukey ord
     closure). So at some d the guess is right, D cap d accumulates at every d+n, and as in MHD the closure of D is co-bounded. The space is as in 4.1, and A fails.
 
 ### 4.2 The principle LS, and a completely normal compactum which is not sequentially compact (PROVED HERE by reader 2, CHECKED by me)
-**LS.** There are reals c_t in 2^omega, t in 2^{<omega1}, each taking both values infinitely often, and for each hereditarily countable z a countable set E_z of nodes, such that:
-(main) if t is not in E_z, then c_t takes both values infinitely often on every infinite subset of omega in M(z,t) = L[z, t, (c_{t|b})_{b<|t|}, (e_b)_{b<=|t|}], where e_b are fixed surjections of omega onto the countable ordinals b (and onto 1 for b = 0);
-(monotone) if z is in L[z'], then E_z may be taken to be E_{z'} (this is how the sets are used below);
-(club) for every function H from omega1 to hereditarily countable sets, for club many d one can take E_{H|d} inside 2^{<d}.
+**LS.** There are reals c_t in 2^omega, t in 2^{<omega1}, each taking both values infinitely often, and a relation **E** between hereditarily countable sets z and countable sets E of nodes (read "E is an exceptional set for z"), such that:
+(existence) every hereditarily countable z has some E with (z,E) in **E**;
+(main) if (z,E) is in **E** and t is not in E, then c_t takes both values infinitely often on every infinite subset of omega in M(z,t) = L[z, t, (c_{t|b})_{b<|t|}, (e_b)_{b<=|t|}], where e_b are fixed surjections of omega onto the countable ordinals b (and onto 1 for b = 0);
+(monotone) if (z',E) is in **E** and z is in L[z'], then (z,E) is in **E**;
+(club) for every function H from omega1 to hereditarily countable sets, for club many d there is E inside 2^{<d} with (H|d,E) in **E**.
+Below, "E_z" denotes any E with (z,E) in **E**, chosen once for each use; the proofs use only these four clauses.
 
 **Theorem. LS implies that there is a compact Hausdorff space X which is completely normal and hereditarily separable (so countably tight) and in which no nontrivial sequence of the dense set omega converges.** So LS refutes A and B (X is not sequentially compact, and a sequential compactum is sequentially compact).
 
@@ -324,10 +327,14 @@ Suslin ccc subiterations P_S of 4.1: by induction on the stage, a condition in N
   names of smaller index (possible since k^omega = k), and let a(t) be the least index of t. Let S_a in V be a countable support for t_a, its restrictions and their indices, and A_a the countable set of possible indices of its restrictions; a is not in A_a.
   Choose in V an injection j : k -> k with j(a) not in S_a (recursion: S_a u j[a] has size below k). Let c_t = r_{j(a(t))}, the Cohen or random real at that coordinate, and E_z = {t : j(a(t)) in S(z)} for a countable support S(z) of z; E_z is countable.
   If t is not in E_z, then z, t, the indices of the restrictions of t and the reals c_{t|b} = r_{j(a(t|b))} all lie in V[G restricted to S(z) u S_{a(t)} u j[A_{a(t)}]], which does not contain the coordinate j(a(t)), so c_t is Cohen or random over a model containing M(z,t) and splits its infinite sets.
-  Monotone: replace E_z by E_{z'} (a support of z' with z in L[z'] supports z). Club: let N be countable elementary in H(theta) of the extension, containing H, its name, the names t_a and j, and let N_0 = N cap V, d = N cap omega1. H|d is computed from G cap N_0, so it has a support inside N_0;
+  The relation **E** is: (z,E) is in **E** iff E = {t : j(a(t)) in S} for some countable set S of coordinates that supports z. Existence and main: as just shown. Monotone: a support of z' supports every z in L[z']. Club: let N be countable elementary in H(theta) of the extension, containing H, its name, the names t_a and j, and let N_0 = N cap V, d = N cap omega1. H|d is computed from G cap N_0, so it has a support inside N_0;
   if j(a(t)) is in N_0 then a(t) and t are in N, so |t| < d.
-* **Followed by forcing with a Souslin tree Q of the extension W** (`realised_of_pair`): Q adds no countable sequences, so hereditarily countable sets and the main clause are unchanged. For the club clause let N be countable elementary in H(theta)^{W[b]} with H, a Q-name of H, and the above;
-  N cap W is elementary in H(theta)^W and b is (N cap W, Q)-generic. H|d is computed from the relation {(q,e,v) : q forces H(e) = v} restricted to N, from the tree order on d, and from the node of b at level d (an ordinal); all of these are computed from G cap N_0 and objects of V, so H|d has a support in N_0, and the argument above applies.
+* **Followed by forcing with a Souslin tree Q of the extension W** (`realised_of_pair`; PROVED HERE by reader 3, CHECKED by me). The reals c_t must be chosen after Q is absorbed into the ground.
+  Let W = V[G] be the Cohen or random extension on k coordinates and Q in W a Souslin tree on omega1. The relation of Q has a support J of size aleph1; put V' = V[G restricted to J]. Then W is the extension of V' by the Cohen poset, or the measure algebra of V', on the remaining coordinates;
+  in V' one has k^omega = k and k >= c (nice names over countable sets of coordinates). Construct LS in W over V' as above, so that Q is in V'. Q adds no countable sequences, so hereditarily countable sets and the main clause are unchanged.
+  For the club clause let N be countable elementary in H(theta)^{W[b]} containing H, a Q-name of H and the objects above, N_0 = N cap V', d = N cap omega1. N cap W is elementary in H(theta)^W and b is (N cap W, Q)-generic. H|d is computed from the relation {(q,e,v) : q forces H(e) = v} restricted to N, which is computed from G cap N_0 over V', and from the set of predecessors of the node of b at level d; that set is an object of V' once the node (an ordinal) is given. So H|d has a support inside N_0 and the argument above applies.
+  For the finite-support iteration of random forcing, Q lies in V[G_a] for some a < omega2 (ccc); take V' = V[G_a], which satisfies CH, and over which the tail is the same iteration of length omega2.
+  (Without this step the club clause is not proved: a tree of W may code reals c_t with |t| >= d into the branches at level d.) The values for A and B of the models listed below that end with a tree step rest on this.
 * **Followed by the collapse of `realised_withoutTree_of_power`**: it adds no sequences of length omega1, so every H is in the ground and LS is unchanged.
 * **Finite-support iteration of random forcing (A, A1).** Let c_t(n) be the first bit of the random real of stage w.a(t) + n, where (by bookkeeping in V) a(t) is the least index a such that the a-th listed P_{w.a}-name denotes t and a > a(t|b) for b < |t|; so a(t), t and the sequence of
   a(t|b) are computed in V[G_{w.a(t)}]. Property of c = c_t over a model M not containing the block: for every sequence (I_k) of disjoint finite sets in M, c contains infinitely many I_k and misses infinitely many. It holds for M = V[G_{w.a}] (c is Cohen there: a condition can decide the finitely many
@@ -381,7 +388,8 @@ For a successor e = a+1 let a_e = A_{a+1} \ A_a, an infinite set converging to e
 and almost disjoint from a_e otherwise. Relative to Z = {a_e}, {a_e : e in S} = {z : z \ n is a subset of B for some n}, an F_sigma set. So Z is an uncountable Q-set. QED
 So **J holds in all CH, power and plain rows**.
 
-### 5.3 OCA(aleph1) implies J (PROVED HERE, CHECKED by reader 1 and reader 2)
+### 5.3 OCA(aleph1) implies J (PROVED HERE, CHECKED by reader 1 and reader 2; now also LEAN)
+The rules `O1 => J`, `E => J`, `X => ~V` and `TC => ~V` are in Lean: `O1_imp_J` (`OpenProblems/Resolved/UniverseProperties/PrincipleRules.lean`) and `E_imp_J`, `X_imp_not_V`, `TC_imp_not_V` (`OpenProblems/Resolved/UniverseProperties/Rules.lean`); I have not read these declarations, they are reported by reader 3. The paper proof:
 In `Theorems/CompactHausdorffBatch13NSVOCA.lean`, `oca_compact_t2_separable_completelyNormal_countablyTight` passes the hypothesis to `oca_not_completelyNormal_gammaN` (`Spaces/CompactHausdorffBatch10NSVGammaN.lean`) after reductions without axioms. That theorem applies OCA once, to
 S = range (tripleCode A), indexed by omega1; `oca_half1_contradiction` and `oca_half2_contradiction` use only the resulting set H or cover C. To use `SetTheory.OCAAleph1` (subsets of omega^omega of size aleph1, colourings open in the whole square): an injection of Bool^3 into omega gives a closed
 embedding j of omega -> Bool^3 into omega^omega; for the colouring U, the set {(x,y) : x, y not both in the range of j} u (j x j)[U] is open, symmetric, and agrees with U on j[S]. Apply OCA(aleph1) to j[S] and pull back. So J holds in 8 (`exists_ctm_model8_oca_aleph1_ma_aleph1`) and in 8a.
@@ -392,24 +400,36 @@ MA(aleph1) with an NSV tower, or MA(sigma-centred) with a sigma-centred NSV towe
 
 ### 5.5 The sigma-centred NSV tower persists; the principle NM (PROVED HERE)
 For an increasing omega1-tower A and a club C, P(A,C) (`nsvPoset`) consists of pairs of finite sets of triples (x,a,k) with x < a and (x,a] disjoint from C, ordered by inclusion, two conditions being compatible iff their union is a condition (a disjointness requirement on the basic sets, which depends only on A).
-**Lemma.** If A is a sigma-centred NSV tower (P(A,C) sigma-centred for every club C) and V[G] is an extension preserving omega1 in which every club contains a club of V (any proper extension), then A is a sigma-centred NSV tower in V[G].
+**Lemma.** If A is a sigma-centred NSV tower (P(A,C) sigma-centred for every club C) and V[G] is a ccc extension (so that every club of V[G] contains a club of V; LEAN `ccc_club_contains_ground_club`), then A is a sigma-centred NSV tower in V[G].
 Proof. Being an increasing tower is absolute. Let C be a club of V[G] and C0 a club of V inside C. A triple avoiding C avoids C0, so P(A,C) is a subset of P(A,C0), with the same compatibility. The countably many centred pieces of P(A,C0) in V remain centred (compatibility is union, which is absolute) and cover P(A,C). QED
 (The library's model 6b uses the same observation: `Forcing/Examples/SuslinNSVModel.lean`, item 3 of the module documentation.)
+*The lemma fails for proper forcing* (reader 3, CHECKED by me). Force over model 6b with Add(omega1,1) (countable partial functions from omega1 to 2): countably closed, so proper, no new reals, and CH holds after it. Under CH no increasing omega1-tower A is a sigma-centred NSV tower.
+P(A,C) is sigma-centred iff a countable family Z of subsets of omega separates every condition (the pieces are given by the finitely many members of Z used). For Z and x there is b > x such that Z does not separate the pair (A_b \ A_x, A_{b+1} \ A_b): otherwise one z in Z serves two b < b', and then z almost contains the infinite set A_{b+1} \ A_b (by b') and is disjoint from it (by b).
+Under CH list the countable Z as Z_v (v < omega1) and take a club C whose consecutive members c < c' exceed the least such b for (Z_v, c), v < c; then no Z_v separates P(A,C). The new club contains no club of the ground.
 **NM:** there is a sigma-centred NSV tower A such that, for every club C and sets S0, S1 of triples, Martin's axiom for aleph1 dense sets holds for the poset Q(A,C,S0,S1) of conditions of P(A,C) whose first and second coordinates use only triples from S0 and S1 respectively.
 **NM implies not J** (PROVED HERE from the Lean proof). The proof of `completelyNormalSpace_gammaN_of_maSigmaCentred` (`Spaces/CompactHausdorffBatch13SuslinNSV.lean`) uses its Martin's axiom hypothesis once, at aleph1, for such a poset Q (with C, S0, S1 defined from the two separated sets), and the sigma-centredness of Q follows from that of P(A,C).
 Each Q(A,C,S0,S1) is sigma-centred, by the pieces of P(A,C).
 
 ### 5.6 Not J in cell 8 with an uncountable Q-set (PROVED HERE)
-**Variant 8Q-NSV.** Start with model 6b (`exists_ctm_model6b_st_ma_sigma_centred_nsv`: Souslin tree, MA(sigma-centred), c = 2^aleph1 = aleph2, a sigma-centred NSV tower A). Add aleph1 Cohen reals c_b. Fix a set X of reals of size aleph1. Iterate omega2 times with finite supports, the stages being, by bookkeeping:
-(i) the posets of the construction "making one ground set a Q-set" of `universe-combinations.md` for the subsets Y of X; (ii) Cohen forcing; (iii) the posets Q(A,C,S0,S1) for all clubs C and sets of triples S0, S1 of the intermediate models.
-* *NM holds at the end.* Each C, S0, S1 (sets of size aleph1) and each family of aleph1 dense sets appears at an intermediate stage (aleph2-chain condition); the bookkeeping forces with Q(A,C,S0,S1) after that stage. The poset is the same set in later models and stays sigma-centred, and the generic meets the dense sets.
-  A remains a sigma-centred NSV tower by 5.5. So **J fails**.
-* *X is a Q-set*, as in the cited construction (every subset of X is handled).
-* *The Cohen reals c_b stay nonmeagre.* All iterands are sigma-centred posets of finite sets in which compatible conditions have their union as a common extension: this holds for (i) (as written in the cited note), for (ii), and for (iii). A dense set of conditions consists of actual finite sets
-  at each stage with membership forced by the earlier part, and two of them are compatible iff the coordinatewise union is a condition. The argument of the cited note (a countable set Sigma of conditions deciding the relevant parts of names for nowhere dense sets, and a b not mentioned in Sigma) then applies word for word.
-  So non(M) = aleph1, hence s = b = t = aleph1, and MA(aleph1) fails.
-* Cohen reals appear cofinally, so cov(M) = d = c = aleph2; 2^aleph1 = c = aleph2; the Souslin tree of 6b survives (each iterand is sigma-centred, so its product with the tree is ccc, and the finite-support iteration of such posets preserves it).
-So the variant lies in **cell 8, Q T**, with not J. **Cell 8, Q S**: add stages forcing with each Souslin tree; they add no reals, keep the Cohen reals nonmeagre (as in the cited note), and keep A by 5.5 and the Q-posets sigma-centred. Not J. (REALISED as a forcing over a Lean model; the values on paper.)
+**Variant 8Q-NSV** (PROVED HERE; the proof of the nonmeagre property is reader 3's, CHECKED by me). Let V0 be model 6b (`exists_ctm_model6b_st_ma_sigma_centred_nsv`: a Souslin tree, MA(sigma-centred), c = 2^aleph1 = aleph2, a sigma-centred NSV tower A) and **fix in V0** a set X of aleph1 reals.
+Add aleph1 Cohen reals c_b (b < omega1). Then iterate omega2 times with finite supports, the stages being, by bookkeeping: (i) the posets of "making one ground set a Q-set" (`universe-combinations.md`) for the subsets Y of X in the current model; (ii) Cohen forcing; (iii) the posets Q(A,C,S0,S1) for all clubs C and sets of triples S0, S1 of the current model;
+and, for the Q S version, (iv) forcing with each Souslin tree of the current model. Every iterand is ccc, so the iteration is ccc of length omega2 with iterands of size aleph1, and c = 2^aleph1 = aleph2 at the end.
+(X must be chosen in V0: an uncountable Q-set is meagre, since after removing countably many points it is dense in itself and its complement of a countable dense subset is a countable union of relatively closed sets missing a dense set; so X cannot contain uncountably many of the c_b, which are to stay nonmeagre.)
+* *The Cohen reals stay nonmeagre.* A *code* is a set z of pairs (v,s) of finite binary sequences; for y in 2^omega let O(z,y) be the union of the [v] with (v,s) in z and s an initial segment of y. Say an extension V1 of V0[(c_b)] has **Esc** if for every code z in V1, for all but countably many b,
+  c_b lies in O(z,y) for every y in V0 cap 2^omega with O(z,y) dense. Taking z = {(v,empty) : [v] misses F} for a closed nowhere dense F, Esc says that F contains only countably many c_b; so Esc gives non(M) = aleph1, hence s = b = t = aleph1.
+  1. V0[(c_b)] has Esc: a code has a countable support, and for b outside it c_b is Cohen over a model containing z and every O(z,y), y in V0.
+  2. A Souslin-tree stage adds no reals, hence no codes.
+  3. Stages (i)-(iii): the poset Q is a subset of a set Q0 of V0 of finite objects, and compatibility in Q is a relation R0 in V0 (for (i): finite sets of requirements "[s] in U_n" and "x not in U_n" with x in X, which is where X in V0 is used; for (iii): the disjointness of basic sets, which depends on A only; for (ii): clear).
+     Let z' be a Q-name of a code over V1 with Esc. For each (v,s) take a maximal antichain deciding "(v,s) in z'"; their union Sigma is countable and, V1 being a ccc extension of V0, contained in some {q_n : n < omega} listed in V0. For q in Q0 let e(q) = {n : R0(q,q_n)}, a real of V0.
+     Let z be the code in V1 of the pairs (v,(s,t)) such that, for some n, t(n) = 1, q_n is in Sigma and q_n forces (v,s) into z' (finite information about a pair of reals being coded as finite information about its code). Take b outside the countable exceptional set for z.
+     If q forces "O(z',y) is dense and c_b is not in O(z',y)" for some y in V0, then O(z,(y,e(q))) is dense: for basic u an extension of q forces some (v,s) into z' with [v] inside u and s an initial segment of y; it is compatible with the member q_n of the antichain for (v,s), which therefore forces (v,s) into z', and q_n is compatible with q, so e(q)(n) = 1.
+     By Esc in V1, c_b lies in some [v] with q_n forcing (v,s) into z', s an initial segment of y and q_n compatible with q; a common extension forces c_b into O(z',y). Contradiction. So V1[H] has Esc.
+  4. Limits of cofinality omega: for a code z' in V0[G_l] and l_n cofinal in l, let z_n in V0[G_{l_n}] be the set of (v,s) that some condition of the tail forces into z'. Take b outside the exceptions of every z_n. If p in G_l forces "O(z',y) dense, c_b not in O(z',y)" with y in V0, p has support below some l_n; then O(z_n,y) is dense in V0[G_{l_n}], so c_b lies in some [v] with (v,s) in z_n, s an initial segment of y, and the tail condition forcing (v,s) into z' is compatible with p. Contradiction.
+  5. Limits of uncountable cofinality add no codes. So Esc holds at the end. (This is the property `EscapeData.Escapes` of `Forcing/QSetIteration/Escape.lean`, there over a GCH ground with a stronger hypothesis on the iterands.)
+* *NM holds at the end.* Each C, S0, S1 (sets of size aleph1) and each family of aleph1 dense sets of Q(A,C,S0,S1) appears at a stage below omega2; the bookkeeping forces with Q(A,C,S0,S1) after that stage. The poset is the same set later, and it stays sigma-centred because A stays a sigma-centred NSV tower (5.5: the iteration is ccc). So **J fails** (NM => ~J).
+* *X is a Q-set*: every subset of X in the final model, including those added by tree stages, appears at a stage and is made relatively G_delta later.
+* *Other values.* Cohen reals at cofinally many stages give cov(M) = d = c = aleph2. In Q T (without (iv)) the Souslin tree of 6b survives, each iterand being sigma-centred. In Q S every Souslin tree of the final model is Souslin at a stage where it appears and is given a branch later, so there is none.
+So the variant without (iv) lies in **cell 8, Q T**, and with (iv) in **cell 8, Q S**; J fails in both. (REALISED as a forcing over a Lean model; the values on paper.)
 
 ## 6. B
 * **A and J give B** (LEAN: `compact_t2_completelyNormal_sequentiallyCompact_of_tightness_and_mooreMrowka`): a failure of B gives a separable completely normal compactum which is not sequentially compact; under J it is countably tight, and sequential compacta are sequentially compact.
