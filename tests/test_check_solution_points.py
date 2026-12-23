@@ -391,6 +391,46 @@ def test_scoring_set_is_append_only():
     assert tool._check_property_history(old, {**old, "initial": ["a", "x"]}, [])
 
 
+def test_one_off_rewrite_of_the_bounds_history():
+    cat = _catalogue()
+    old = {s.id: s for s in (_snap("s0", 16), _snap("s1", 4))}
+    # Recomputed, the step is worth one bit rather than two, but it still pays the original two.
+    new = {s.id: s for s in (_snap("s0", 4), _snap("s1", 2), _snap("s2", 1))}
+    award = _award("pr-1", "s0", "s1", 2.0, 6000)
+
+    def errors(snapshots, original, base_original=None, base=old, awards={"pr-1": award}):
+        return tool.check({}, cat, {}, cat, row_awards=awards, snapshots=snapshots, base_snapshots=base,
+                          original=original, base_original=base_original, points_per_bit=3000)[0]
+
+    assert not errors(new, old)
+    later = _award("pr-2", "s1", "s2", 1.0, 3000)
+    assert not errors(new, old, awards={"pr-1": award, "pr-2": later})
+    # It must keep the old measurements exactly, and everything but the global ones in the new.
+    assert any("must hold exactly" in e for e in errors(new, {**old, "s1": _snap("s1", 8)}))
+    assert any("must hold exactly" in e for e in errors(new, {"s0": old["s0"]}, awards={}))
+    from dataclasses import replace
+    moved = {**new, "s1": replace(new["s1"], date="2026-12-01")}
+    assert any("may only change its global" in e for e in errors(moved, old))
+    # That includes the measurement by the former method where a snapshot has one.
+    recounted = {**old, "s1": replace(old["s1"], before_recount=_snap("x", 4).main)}
+    again = {**new, "s1": replace(new["s1"], before_recount=_snap("x", 2).main)}
+    assert not errors(again, recounted, base=recounted, awards={})
+    assert any("may only change its global" in e for e in errors(new, recounted, base=recounted, awards={}))
+    # Afterwards both files are immutable.
+    assert not errors(new, old, base_original=old, base=new)
+    assert any("immutable" in e for e in errors(new, {}, base_original=old, base=new, awards={}))
+    assert any("s0: changed since the base" in e for e in errors({**new, "s0": _snap("s0", 8)}, old, old, new))
+    flagged = replace(old["s1"], legacy_change=True)
+    assert any("immutable" in e for e in errors(new, {**old, "s1": flagged}, old, new, awards={}))
+    flagged = {**new, "s1": replace(new["s1"], legacy_change=True)}
+    assert any("s1: changed since the base" in e for e in errors(flagged, old, old, new, awards={}))
+
+    props, fewer = {"initial": ["a", "b", "c"], "admissions": []}, {"initial": ["a", "c"], "admissions": []}
+    assert tool._check_property_history(props, fewer, [])
+    assert not tool._check_property_history(props, fewer, [], rewriting=True)
+    assert tool._check_property_history(fewer, props, [], rewriting=True)
+
+
 def test_award_verification_uses_previous_projection():
     from dataclasses import replace
     snap = replace(_snap("s1", 8, 4), admitted=("new",), before_admission=_snap("old", 4).main)

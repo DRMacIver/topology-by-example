@@ -35,7 +35,9 @@ from topology_by_example.scoring import (
     DEFAULT_PROPERTIES_REL,
     DEFAULT_ROW_AWARDS_REL,
     DEFAULT_SNAPSHOTS_REL,
+    ORIGINAL_SNAPSHOTS_REL,
     POINTS_PER_BIT,
+    award_history,
     SnapshotMeasurement,
     capture_bounds_snapshot,
     compute_unified_leaderboard,
@@ -119,7 +121,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         f"{sum(b.remaining_points for b in open_b):,} pts pool), "
         f"{len(row_awards)} row award(s)."
     )
-    missing = unclaimed_bounds_steps(snaps, row_awards)
+    missing = unclaimed_bounds_steps(snaps, row_awards, load_bounds_history(ORIGINAL_SNAPSHOTS_REL))
     if missing:
         prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "Warning: "
         print(f"{prefix}Unclaimed bounds gains. Check who contributed before recording credit in data/row-awards/.")
@@ -198,7 +200,8 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
 
 
 def cmd_diff(args: argparse.Namespace) -> int:
-    history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
+    history = award_history(load_bounds_history(DEFAULT_SNAPSHOTS_REL),
+                            load_bounds_history(ORIGINAL_SNAPSHOTS_REL), args.head)
     try:
         rep = score_award_interval(
             history, args.base, args.head, scope=args.scope, eval_date=args.date,

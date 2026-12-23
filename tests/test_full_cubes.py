@@ -1276,7 +1276,7 @@ def _check_marked_euler_matrix(real_content):
         terms, inputs = replay_euler_matrix(engine, full)
         # The number of terms depends on the known signs of the suppliers,
         # and can move either way when more signs become known.
-        assert inputs == 546 and len(terms) == 523 and "0" * 99 in terms
+        assert inputs == 546 and len(terms) == 522 and "0" * 99 in terms
         joint = json.loads((directory / "covers/orbit33.json").read_text())
         parent = json.loads((directory / "orbit-euler32.json").read_text())
         assert set(joint["axes"]) == set(parent["changes"]) | {FG}

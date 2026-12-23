@@ -1,6 +1,7 @@
 ---
 name: Locally an n-dimensional Euclidean half-space
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000236
 lean: TopologyByExample.LocalModels.Fixed true X

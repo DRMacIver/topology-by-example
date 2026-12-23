@@ -2,6 +2,7 @@
 name: Cardinality less than $2^{\mathfrak c}$
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000251
 lean: Cardinal.mk X < 2 ^ Cardinal.continuum

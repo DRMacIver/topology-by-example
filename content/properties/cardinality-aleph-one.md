@@ -2,6 +2,7 @@
 name: Cardinality equal to $\aleph_1$
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000114
 lean: Cardinal.mk X = Cardinal.aleph 1

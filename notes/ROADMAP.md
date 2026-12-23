@@ -13,7 +13,7 @@ Tier-2 textbook lemma pool.
 | Component | Current verified scale |
 | --- | --- |
 | Canonical spaces | **2,771** individual spaces and **38** parameterised families |
-| Canonical properties | **313**, of which **312** are counted in the bounds (K-analytic is marked `counted: false`) |
+| Canonical properties | **313**, of which **273** are counted in the bounds (the others, K-analytic and the 39 dropped in December 2026, are marked `counted: false`) |
 | Canonical theorems | **10,043** |
 | Operators / axioms / consistency regimes | **106** operators / **27** set-theoretic axioms / **17** recorded joint-consistency regimes |
 | Monographs & Journal | **13** monographs (4 numbered volumes, 1 companion work, 8 WIP monographs) + **104** papers in `journal/`, including the [December series](journal-december/README.md) and [papers 95–104](compact-tests-and-actions/README.md) |
