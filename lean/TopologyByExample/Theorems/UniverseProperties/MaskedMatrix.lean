@@ -22,11 +22,12 @@ the continuum. Then the distributivity and dominating numbers are equal.
 
 Use a refining matrix of almost disjoint families with more than continuum many branches.
 Fix a tower H of the same height. For a function f replace each node A on level i by the
-pairs (r,t) with r in H i, t in A and r ≤ t ≤ f r. The closure of the evaluation points is
+pairs (r,t) with r in H i, t in A, r ≤ f t and t ≤ f r. The closure of the evaluation points is
 sequentially compact. A sequence of distinct evaluation points can be thinned to miss a
 level of the tower, while on any sequence of further points the nodes have only countably
 many distinct traces. If the height is below the dominating number, each branch survives
-for some f. There are only continuum many choices of f.
+for some f. There are only continuum many choices of f. More generally we can escape any
+continuum many towers even after taking finite-to-one images.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -89,7 +90,7 @@ private theorem countable_traces (E : Node → Set ℕ)
     exact fun k hk t ht _ ↦ by_contra fun h ↦ hi ⟨t.1, t.2, ht, fun h' ↦ h (h' hk)⟩
 
 private def band (f : ℕ → ℕ) (R A : Set ℕ) : Set ℕ :=
-  {n | n.unpair.1 ∈ R ∧ n.unpair.2 ∈ A ∧ n.unpair.1 ≤ n.unpair.2 ∧ n.unpair.2 ≤ f n.unpair.1}
+  {n | n.unpair.1 ∈ R ∧ n.unpair.2 ∈ A ∧ n.unpair.1 ≤ f n.unpair.2 ∧ n.unpair.2 ≤ f n.unpair.1}
 
 private theorem finite_left (f : ℕ → ℕ) {R : Set ℕ} (h : R.Finite) :
     (band f R univ).Finite := by
@@ -98,7 +99,7 @@ private theorem finite_left (f : ℕ → ℕ) {R : Set ℕ} (h : R.Finite) :
 
 private theorem finite_right (f : ℕ → ℕ) {A : Set ℕ} (h : A.Finite) :
     (band f univ A).Finite := by
-  refine (h.biUnion fun t _ ↦ (finite_Iic t).image fun r ↦ Nat.pair r t).subset ?_
+  refine (h.biUnion fun t _ ↦ (finite_Iic (f t)).image fun r ↦ Nat.pair r t).subset ?_
   exact fun n hn ↦ mem_iUnion₂.mpr ⟨_, hn.2.1, _, hn.2.2.1, Nat.pair_unpair n⟩
 
 private theorem band_mono (f : ℕ → ℕ) {R S A B : Set ℕ} (hr : R ⊆* S) (ha : A ⊆* B) :
@@ -125,16 +126,18 @@ private theorem survives (hd : distributivityNumber < dominatingNumber)
   unfold IsDominating at hnd
   push Not at hnd
   obtain ⟨g, hg⟩ := hnd
-  let f (k : ℕ) := (Finset.range (k + 1)).sup g
+  let f (k : ℕ) := max k ((Finset.range (k + 1)).sup g)
   refine ⟨f, fun i h ↦ hg (t i) (mem_range_self i) ?_⟩
   obtain ⟨m, hm⟩ := h.bddAbove
   filter_upwards [eventually_ge_atTop m] with n hn
   by_contra! hgt
   have hle : t i n ≤ f (r i n) := hgt.le.trans
-    (Finset.le_sup (f := g) (Finset.mem_range.mpr (Nat.lt_succ_of_lt (hl i n))))
+    ((Finset.le_sup (f := g) (Finset.mem_range.mpr (Nat.lt_succ_of_lt (hl i n)))).trans
+      (le_max_right _ _))
+  have hle' : r i n ≤ f (t i n) := (hu i n).le.trans (le_max_left _ _)
   have hp : Nat.pair (r i n) (t i n) ∈ band f (H i) (T i) := by
     simpa only [band, mem_ofPred_eq, Nat.unpair_pair] using
-      And.intro (hr i n) (And.intro (ht i n) (And.intro (hu i n).le hle))
+      And.intro (hr i n) (And.intro (ht i n) (And.intro hle' hle))
   exact (hl i n).not_ge ((Nat.left_le_pair _ _).trans ((hm hp).trans hn))
 
 /-- A sequence of evaluation points with finite fibres has a subsequence on which the
@@ -387,6 +390,49 @@ theorem SeparableSeqCompactCardinality.power_le_of_lt_splittingNumber
 
 open MaskedMatrix
 
+private theorem escape_towers (ht : TopologicalAlternatives.ContinuumSizeSequences)
+    (hv : SeparableSeqCompactCardinality) {𝓗 : Set (Level → Set ℕ)}
+    (hc : #𝓗 ≤ 𝔠) (hh : ∀ H ∈ 𝓗, IsTower H) :
+    ∃ T : Level → Set ℕ, IsTower T ∧ ∀ H ∈ 𝓗, ∀ f, ∃ i, (band f (H i) (T i)).Finite := by
+  by_contra! hn
+  suffices h : ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧
+      #X ≤ 𝔠 ∧ ¬SeqCompactSpace X by
+    obtain ⟨X, _, _, _, hX, hn⟩ := h
+    exact hn (ht X hX)
+  refine exists_compactum_of_few_tower_branches (fun M had hr ↦ ?_) fun _ hk ↦
+    hv.power_le_of_lt_splittingNumber (hk.trans_le distributivityNumber_le_splittingNumber)
+  have hs : {T | IsTower T ∧ ∀ i, T i ∈ M i} ⊆ ⋃ H : 𝓗, ⋃ f, branches M H.val f := by
+    intro T hT
+    obtain ⟨H, hH, f, hf⟩ := hn T hT.1
+    exact mem_iUnion.mpr ⟨⟨H, hH⟩, mem_iUnion.mpr ⟨f, hT, hf⟩⟩
+  refine (mk_le_mk_of_subset hs).trans ((mk_iUnion_le _).trans
+    (mul_le_of_le aleph0_le_continuum hc (ciSup_le' fun H ↦ ?_)))
+  refine (mk_iUnion_le _).trans (mul_le_of_le aleph0_le_continuum ?_
+    (ciSup_le' (few hv M had hr (hh H.val H.property))))
+  rw [← power_def, mk_nat, aleph0_power_aleph0]
+
+/-- Given at most continuum many towers of length 𝔥, there is another tower of the same
+length such that its image and that of any given tower under any two finite-to-one maps
+have almost disjoint members. -/
+theorem TopologicalAlternatives.ContinuumSizeSequences.exists_tower_separating_images
+    (ht : TopologicalAlternatives.ContinuumSizeSequences) (hv : SeparableSeqCompactCardinality)
+    {𝓗 : Set (distributivityNumber.ord.ToType → Set ℕ)}
+    (hc : #𝓗 ≤ 𝔠) (hh : ∀ H ∈ 𝓗, IsTower H) :
+    ∃ T : distributivityNumber.ord.ToType → Set ℕ, IsTower T ∧
+      ∀ H ∈ 𝓗, ∀ u v : ℕ → ℕ, (∀ n, (u ⁻¹' {n}).Finite) → (∀ n, (v ⁻¹' {n}).Finite) →
+        ∃ i, (u '' H i ∩ v '' T i).Finite := by
+  obtain ⟨T, hT, h⟩ := escape_towers ht hv hc hh
+  refine ⟨T, hT, fun H hH u v hu hv ↦ ?_⟩
+  choose f hf using fun k ↦ ((hu (v k)).union (hv (u k))).bddAbove
+  obtain ⟨i, hi⟩ := h H hH f
+  refine ⟨i, (hi.image fun n ↦ u n.unpair.1).subset ?_⟩
+  rintro _ ⟨⟨r, hr, rfl⟩, t, ht, he⟩
+  have h₁ : r ≤ f t := hf t (Or.inl he.symm)
+  have h₂ : t ≤ f r := hf r (Or.inr he)
+  refine ⟨Nat.pair r t, ?_, by simp⟩
+  simpa only [band, mem_ofPred_eq, Nat.unpair_pair] using
+    And.intro hr (And.intro ht (And.intro h₁ h₂))
+
 /-- Jointly the two assertions on compacta force the distributivity and dominating numbers
 to coincide. -/
 theorem TopologicalAlternatives.ContinuumSizeSequences.distributivityNumber_eq_dominatingNumber
@@ -394,24 +440,12 @@ theorem TopologicalAlternatives.ContinuumSizeSequences.distributivityNumber_eq_d
     distributivityNumber = dominatingNumber := by
   refine le_antisymm (distributivityNumber_le_boundingNumber.trans
     boundingNumber_le_dominatingNumber) (le_of_not_gt fun hd ↦ ?_)
-  suffices h : ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧
-      #X ≤ 𝔠 ∧ ¬SeqCompactSpace X by
-    obtain ⟨X, _, _, _, hX, hn⟩ := h
-    exact hn (ht X hX)
-  refine exists_compactum_of_few_tower_branches (fun M had hr ↦ ?_) fun _ hk ↦
-    hv.power_le_of_lt_splittingNumber (hk.trans_le distributivityNumber_le_splittingNumber)
-  by_cases he : ExistsTowerOfLength distributivityNumber
-  · obtain ⟨H, hH⟩ := he
-    have hs : {T | IsTower T ∧ ∀ i, T i ∈ M i} ⊆ ⋃ f, branches M H f := by
-      intro T hT
-      obtain ⟨f, hf⟩ := survives hd hH hT.1
-      exact mem_iUnion.mpr ⟨f, hT, hf⟩
-    refine (mk_le_mk_of_subset hs).trans ((mk_iUnion_le _).trans
-      (mul_le_of_le aleph0_le_continuum ?_ (ciSup_le' (few hv M had hr hH))))
-    rw [← power_def, mk_nat, aleph0_power_aleph0]
-  · have h : {T | IsTower T ∧ ∀ i, T i ∈ M i} = ∅ :=
-      eq_empty_of_forall_notMem fun T h ↦ he ⟨T, h.1⟩
-    rw [h, mk_eq_zero]
-    exact zero_le
+  obtain ⟨H, hH, -⟩ := escape_towers ht hv (𝓗 := ∅)
+    (by rw [mk_eq_zero]; exact zero_le) (by simp)
+  obtain ⟨T, hT, h⟩ := escape_towers ht hv (𝓗 := {H})
+    (by rw [mk_singleton]; exact one_le_aleph0.trans aleph0_le_continuum) (by simpa)
+  obtain ⟨f, hf⟩ := survives hd hH hT
+  obtain ⟨i, hi⟩ := h H (mem_singleton H) f
+  exact hf i hi
 
 end TopologyByExample

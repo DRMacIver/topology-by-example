@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiModels.Guess
 public import TopologyByExample.Forcing.SmallSplitting.Power
+public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.Resolved.EfimovSplitting.FreeTower
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.BorelGuessesRule
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MoreRules
@@ -14,6 +15,7 @@ import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
 import TopologyByExample.Theorems.BorelGuesses.Space
 import TopologyByExample.Theorems.CantorCubeSequences
 import TopologyByExample.Theorems.CompactHausdorffCore
+import all TopologyByExample.Theorems.CompactUltrafilterSelection
 import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber
 import TopologyByExample.Theorems.UniverseProperties.MaskedMatrix
@@ -28,6 +30,7 @@ In Model 10 the power of ℵ₂ is at most the continuum. The splitting family o
 therefore witnesses failure of `T` in the presence of Martin's axiom at ℵ₁.
 
 Together `T` and `V` would force 𝔱 < 𝔥 = 𝔰 = 𝔟 = 𝔡. This excludes both `Al` and `Mp`.
+The same construction also rules out near coherence of filters.
 
 Under `I`, small splitting number forces CH, and large splitting number forces both covering
 properties `Me` and `M`. This identifies five apparently different strengthenings of `I`.
@@ -93,6 +96,32 @@ theorem T_and_V_imp_not_Al (ht : T) (hv : V) : ¬Al := by
 theorem T_and_V_imp_not_Mp (ht : T) (hv : V) : ¬Mp :=
   dominatingNumber_le_reapingNumber_imp_not_Mp
     ((T_and_V_bounds ht hv).2.2.2.ge.trans boundingNumber_le_reapingNumber)
+
+open Filter Set in
+/-- The free ultrafilters extending two separated towers witness failure of near coherence. -/
+theorem T_and_V_imp_not_NCF (ht : T) (hv : V) :
+    ¬OpenProblems.PorterWoodsMonkSetTheory.NCFProp := by
+  have h := T_iff_library.mp ht
+  have v := V_iff_library.mp hv
+  obtain ⟨H, hH, -⟩ := h.exists_tower_separating_images v (𝓗 := ∅)
+    (by rw [mk_eq_zero]; exact zero_le) (by simp)
+  obtain ⟨S, hS, hs⟩ := h.exists_tower_separating_images v (𝓗 := {H})
+    (by rw [mk_singleton]; exact one_le_aleph0.trans aleph0_le_continuum) (by simpa)
+  obtain ⟨U, hu, hU⟩ := exists_ultrafilter_of_almostDecreasing hH.infinite
+    (fun _ _ hij ↦ hH.almostSubset_of_le hij.le)
+  obtain ⟨W, hw, hW⟩ := exists_ultrafilter_of_almostDecreasing hS.infinite
+    (fun _ _ hij ↦ hS.almostSubset_of_le hij.le)
+  intro hn
+  obtain ⟨f, hf, he⟩ := hn U W hu hw
+  obtain ⟨i, hi⟩ := hs H (mem_singleton H) f f hf hf
+  have hm : f ⁻¹' (f '' H i) ∈ W :=
+    (he _).mp (mem_of_superset (hU i) (subset_preimage_image _ _))
+  have hfin : (f ⁻¹' (f '' H i ∩ f '' S i)).Finite := by
+    refine (hi.biUnion fun n _ ↦ hf n).subset fun n hn ↦ ?_
+    exact mem_iUnion₂.mpr ⟨f n, hn, rfl⟩
+  obtain ⟨n, ⟨h₁, h₂⟩, h₃⟩ :=
+    Filter.nonempty_of_mem (inter_mem (inter_mem hm (hW i)) (hw hfin.compl_mem_cofinite))
+  exact h₃ ⟨h₁, mem_image_of_mem f h₂⟩
 
 private theorem not_A_of_subOstaszewski (h : ExistsCountablyCompactSubOstaszewskiSpace) : ¬A := by
   obtain ⟨Y, _, hc, h₂, _, hn⟩ := h.exists_compact_not_sequential

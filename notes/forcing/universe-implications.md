@@ -191,7 +191,7 @@ each form a tower, since an infinite pseudointersection would be unsplit.
 Fix one such tower $(H_i)_{i<\kappa}$. For $f:\omega\to\omega$, replace a
 node $A$ at level $i$ by
 $$
-U_{i,A}=\{(r,t):r\in H_i,\ t\in A,\ r\le t\le f(r)\}.
+U_{i,A}=\{(r,t):r\in H_i,\ t\in A,\ r\le f(t),\ t\le f(r)\}.
 $$
 On this band both projections have finite fibres, so almost inclusion and
 almost disjointness persist. Let $K_f$ be the closure in the Boolean cube of
@@ -215,19 +215,41 @@ To see sequential compactness, consider two types of sequences.
 Suppose now that $\kappa<\mathfrak d$. For each branch $(A_i)$ and each
 $i,n$, choose $n<r_i(n)<t_i(n)$ with $r_i(n)\in H_i$, $t_i(n)\in A_i$.
 Some $g$ exceeds each function $t_i$ infinitely often. Put
-$f(r)=\max_{n\le r}g(n)$. Every $U_{i,A_i}$ is infinite. These sets are
+$f(r)=\max(\{r\}\cup\{g(n):n\le r\})$. Every $U_{i,A_i}$ is infinite. These sets are
 almost decreasing, so a free ultrafilter containing them gives a point of
 $K_f$ selecting this branch. Different branches give different points for
 the same $f$ by almost disjointness. The function $f$ can depend on the
 branch. There are only $\mathfrak c$ functions and $V$ gives
 $|K_f|\le\mathfrak c$ for each, a contradiction.
 
-Finally $\mathfrak h\le\mathfrak s,\mathfrak b\le\mathfrak d$, with both
-middle cardinals between the endpoints. The strict inequality at the left
+Finally $\mathfrak h\le\mathfrak s\le\mathfrak d$ and
+$\mathfrak h\le\mathfrak b\le\mathfrak d$. The strict inequality at the left
 follows from $2^{\mathfrak t}=\mathfrak c$ under $V$ and
 $2^{\mathfrak h}>\mathfrak c$ under $T$. The
 [signed consequences](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
 use these inequalities.
+
+**There is also a restriction in the remaining case $\mathfrak h=\mathfrak d$.**
+Given any family of at most $\mathfrak c$ towers $H$ of length $\mathfrak h$,
+there is a tower $S$ of the same length such that for every one of those $H$
+and every pair of finite-to-one maps $u,v:\omega\to\omega$, some level $i$
+satisfies
+$$
+|u[H_i]\cap v[S_i]|<\aleph_0.
+$$
+Indeed the argument counting branches works for all the given towers and all
+functions $f$ together. Choose a branch $S$ missed by all of them. Given $u,v$,
+take $f(k)$ to bound $u^{-1}\{v(k)\}\cup v^{-1}\{u(k)\}$. For every common
+value on level $i$ there is a pair in $U_{i,S_i}$. At some level this set of
+pairs is finite.
+
+In particular **near coherence of filters fails**. Start with the empty family
+to obtain one tower, then separate a second tower from the first. Extend each
+to a free ultrafilter. A common finite-to-one image would be free and would
+contain the finite intersection from the display. And no tower of this length
+can meet all but finitely many blocks of a fixed partition into finite sets
+at every level. The map to block indices and the identity would contradict
+the same display. These restrictions leave $T ⇒ ¬V$ undecided.
 
 ## Three refutations in Model 10
 
