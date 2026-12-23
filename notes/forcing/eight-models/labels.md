@@ -304,7 +304,11 @@ countably supported polynomial fields, with integer indices into such
 enumerations of variables, real coefficients and fixed integer bounds
 for degree and sup norm. All these templates use only real codes.
 The restrictions on them are Borel tests, by finite restrictions
-for the norms. Invalid inputs can always be replaced by defaults.
+for the norms. In the sign requests test admissibility using the
+compressed stage, guide and tagged key. Replace inadmissible values
+by a base variable or the zero polynomial. This keeps every test
+within the variables covered by (5) at this cut, including the
+permitted descendant tags of a fan.
 Compute the normalization, equality and size decisions by the
 already processed numerical tests. Use the compressed ordinal codes
 directly for computing the signs, packing the positions and indices

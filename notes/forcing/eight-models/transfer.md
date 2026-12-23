@@ -37,9 +37,9 @@ mix the old operations over the choices of the codes in the tail.
 We will prove the following properties together.
 
 1. Degree bounds are preserved. For finitely many input names $F_l$,
-   rational $r_l$, and a rational bound, an inequality on
-   $\sum_l r_l F_l$ which is true under $\rho_{i,j}$ holds for
-   $\sum_l r_l K_{i,j}F_l$. Use the three quantities
+   rational $r_l$, and $B\in\mathbb Q_{\ge0}$, if
+   $q(\sum_l r_l F_l)\le B$ is true under $\rho_{i,j}$ then
+   $q(\sum_l r_l K_{i,j}F_l)\le B$. Use the three quantities $q$
    $$
    \|F\|_\infty,\qquad
    \sup_{L\ne\varnothing}|[L]F|,\qquad

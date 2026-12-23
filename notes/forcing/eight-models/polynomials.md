@@ -240,5 +240,16 @@ The error $1/k(s)$ tends to zero, so (10) follows. The argument
 requires representative signs to agree simultaneously only on this
 last fixed finite set.
 
+In using (10) over $N_i(x)$, make the lists, success tests and
+remainder field inside that model. The Boolean value of each
+fixed success test belongs to the lifted filter there, so its
+reading belongs to the actual filter by the trace assertion.
+The small-coefficient tests on the one internal remainder field
+transfer the same way. The two external requirements apply to
+precisely these fields and maps. Norm bounds of finite restrictions
+are absolute, so the uniform approximation is valid also at the
+external assignment. This argument uses no enumeration of germs
+outside the model.
+
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

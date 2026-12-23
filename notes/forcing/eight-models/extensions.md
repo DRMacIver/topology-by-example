@@ -275,7 +275,10 @@ on a positive set of $u$. Under any positive restriction on $u$
 where a condition is proposed, repeat the argument with that
 restriction built into $R$. Thus it is forced that some guide
 contains the proposed condition. CH pays for all these guides
-simultaneously. Reuse guides if necessary.
+simultaneously. If more indices are needed, repeat an initial request
+and construct the guide afresh at each index. In the splitting models
+different tags must have their own ultrafilter constructions, even
+when they start from identical requests.
 
 These choices can all be made in the extension by the preparation
 through $i$ and the iteration through $i$. Indeed the induction is
@@ -401,7 +404,7 @@ the model interprets as a genuine tree at that stem and forces the
 same answer by induced genericity. So these are the actual pure
 answers. Take the union of the countable hitting sets for the
 countably many stems. A condition forcing a failure for fixed
-$ x,y$ would give the same failure at its stem, since the condition
+$x,y$ would give the same failure at its stem, since the condition
 is compatible with the pure witness for each of the countably
 many substitutions. The tuple can first be decided by strengthening.
 This proves the section property. Localization follows as before.
