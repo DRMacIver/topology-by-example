@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
-public import TopologyByExample.Wip.PnRows3.SouslinOrder
+public import TopologyByExample.Forcing.PnRows.SouslinOrder
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.IndependentSplitting.Stationary

@@ -7,10 +7,10 @@ module
 
 public import TopologyByExample.Forcing.CoveredNodes.Nodes
 public import TopologyByExample.Forcing.GenericLSpace.GroundModel
-public import TopologyByExample.Wip.PnRows3.FamilyPoset
-public import TopologyByExample.Wip.PnRows3.CatchStep
+public import TopologyByExample.Forcing.PnRows.FamilyPoset
+public import TopologyByExample.Forcing.PnRows.CatchStep
 import TopologyByExample.Forcing.GenericLSpace.NodeSystems
-import TopologyByExample.Wip.PnRows3.OnePoset
+import TopologyByExample.Forcing.PnRows.OnePoset
 
 /-!
 # Keeping the nodes while thinning a family of blocks

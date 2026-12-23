@@ -6,15 +6,15 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.TowerQSet.Property
-public import TopologyByExample.Wip.PnRows3.SouslinOrder
-public import TopologyByExample.Wip.PnRows4.CentredOrder
+public import TopologyByExample.Forcing.PnRows.SouslinOrder
+public import TopologyByExample.Forcing.PnRows.CentredOrder
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.HechlerIteration.Book
-import all TopologyByExample.Wip.PnRows4.RowBook
-import all TopologyByExample.Wip.PnRows4.RowMartin
-import all TopologyByExample.Wip.PnRows4.RowSouslin
+import all TopologyByExample.Forcing.PnRows.RowBook
+import all TopologyByExample.Forcing.PnRows.RowMartin
+import all TopologyByExample.Forcing.PnRows.RowSouslin
 
 /-!
 # Four kinds of iterands

@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PnRows5.Kinds
+public import TopologyByExample.Forcing.PnRows.Kinds
 public import TopologyByExample.Forcing.CoveredNodes.Limit
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Wip.PnRows3.Kill
-import TopologyByExample.Wip.PnRows4.CentredStep
+import TopologyByExample.Forcing.PnRows.Kill
+import TopologyByExample.Forcing.PnRows.CentredStep
 import all TopologyByExample.Forcing.HechlerIteration.Book
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
 import all TopologyByExample.Forcing.TowerQSet.Book

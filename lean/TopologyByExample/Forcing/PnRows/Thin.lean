@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PnRows5.Extend
-import TopologyByExample.Wip.TripleBlocks.Traces
-import TopologyByExample.Wip.TripleBlocks.Generic
+public import TopologyByExample.Forcing.PnRows.Extend
+import TopologyByExample.Forcing.PnRows.Traces
+import TopologyByExample.Forcing.PnRows.Generic
 
 /-!
 # Thinning finite sets in extensions keeping the nodes

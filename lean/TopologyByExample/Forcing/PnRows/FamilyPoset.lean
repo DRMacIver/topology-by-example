@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.CommonPoints
-public import TopologyByExample.Wip.PnRows3.Blocks
+public import TopologyByExample.Forcing.PnRows.Blocks
 import TopologyByExample.Forcing.CohenSymmetry.Finite
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.PartitionForcing.Definability

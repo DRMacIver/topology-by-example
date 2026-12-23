@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
-public import TopologyByExample.Wip.PnRows3.SetNames
+public import TopologyByExample.Forcing.PnRows.SetNames
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Internal.Selector
 import all TopologyByExample.Forcing.Iteration.FiniteSupport

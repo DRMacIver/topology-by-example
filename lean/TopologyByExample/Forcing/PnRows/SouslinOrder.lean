@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoveredNodes.TwoSteps
-public import TopologyByExample.Wip.PnRows3.SetNames
+public import TopologyByExample.Forcing.PnRows.SetNames
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 import all TopologyByExample.Forcing.CoveredNodes.Delta

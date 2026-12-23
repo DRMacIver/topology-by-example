@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PnRows4.RowSouslin
-public import TopologyByExample.Wip.PnRows3.Kill
+public import TopologyByExample.Forcing.PnRows.RowSouslin
+public import TopologyByExample.Forcing.PnRows.Kill
 
 /-!
 # Martin's axiom for σ-centred posets without Souslin trees and with finite covers

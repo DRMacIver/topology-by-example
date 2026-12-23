@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerQSet.Separate
-public import TopologyByExample.Wip.PnRows5.Kinds
+public import TopologyByExample.Forcing.PnRows.Kinds
 import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.MixedIteration.Book
-import TopologyByExample.Wip.PnRows4.RowSouslin
+import TopologyByExample.Forcing.PnRows.RowSouslin
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base

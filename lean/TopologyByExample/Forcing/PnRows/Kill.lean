@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PnRows3.KillStep
-public import TopologyByExample.Wip.PnRows3.NextStage
+public import TopologyByExample.Forcing.PnRows.KillStep
+public import TopologyByExample.Forcing.PnRows.NextStage
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
 import all TopologyByExample.Forcing.HechlerIteration.Book

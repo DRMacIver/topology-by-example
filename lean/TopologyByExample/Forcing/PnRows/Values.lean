@@ -8,14 +8,14 @@ module
 public import TopologyByExample.Forcing.TowerQSet.Book
 public import TopologyByExample.Forcing.TowerQSet.Narrow
 public import TopologyByExample.Forcing.TowerQSet.Step
-public import TopologyByExample.Wip.PnRows5.QSet
+public import TopologyByExample.Forcing.PnRows.QSet
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Step
 import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
 import TopologyByExample.Forcing.TowerQSet.Splitting
-import TopologyByExample.Wip.PnRows5.KindBook
+import TopologyByExample.Forcing.PnRows.KindBook
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base

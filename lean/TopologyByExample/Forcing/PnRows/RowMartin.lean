@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PnRows4.CentredOrder
+public import TopologyByExample.Forcing.PnRows.CentredOrder
 public import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.MixedIteration.Base
 import TopologyByExample.Forcing.Internal.Selector

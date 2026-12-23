@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PnRows3.SetNames
+public import TopologyByExample.Forcing.PnRows.SetNames
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.Precaliber.Toolkit

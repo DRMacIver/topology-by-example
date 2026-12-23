@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PnRows3.NextStage
-public import TopologyByExample.Wip.PnRows4.CentredStep
+public import TopologyByExample.Forcing.PnRows.NextStage
+public import TopologyByExample.Forcing.PnRows.CentredStep
 public import TopologyByExample.Forcing.CoveredNodes.Limit
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.OstaszewskiFull.Basic
 import TopologyByExample.Forcing.LindelofCones.Syntax
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
-import all TopologyByExample.Wip.PnRows4.CentredOrder
+import all TopologyByExample.Forcing.PnRows.CentredOrder
 
 /-!
 # Listed iterations with all σ-centred orders

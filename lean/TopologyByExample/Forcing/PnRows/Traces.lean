@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PnRows3.FamilyPoset
+public import TopologyByExample.Forcing.PnRows.FamilyPoset
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability
