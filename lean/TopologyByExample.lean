@@ -4955,6 +4955,11 @@ public import TopologyByExample.Theorems.NetworkMultiplicity
 public import TopologyByExample.Theorems.FibreRecognition
 public import TopologyByExample.Theorems.QuotientLifts
 public import TopologyByExample.Theorems.QuotientCardinality
+public import TopologyByExample.Theorems.RegularOpenOrbitCodes
+public import TopologyByExample.Theorems.OpenOrbitSeparation
+public import TopologyByExample.Theorems.BaireOrbitSeparation
+public import TopologyByExample.Theorems.QuotientOrbitBounds
+public import TopologyByExample.Theorems.QuotientHomogeneity
 public import TopologyByExample.Theorems.QuotientCoherence
 public import TopologyByExample.Theorems.QuotientCoverTests
 public import TopologyByExample.Theorems.QuotientFiniteDimension
