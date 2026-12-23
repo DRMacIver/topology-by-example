@@ -111,7 +111,7 @@ For an infinite maximal family, positivity of $A$ says exactly that
 the isolated points indexed by $A$ have no compact bound in the associated
 Mrówka space. Using the prescription lemma, one input $B$ can be chosen
 whose actual set of hits is positive. At least $\mathfrak a$ distinct
-members then meet those hits infinitely. See [PsiHits.md](psi-hits.md)
+members then meet those hits infinitely. See [the common fibre note](psi-hits.md)
 and [PsiHits.lean](../../lean/TopologyByExample/Theorems/ParameterizedHL/PsiHits.lean).
 
 ## Two further directions
