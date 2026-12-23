@@ -2,6 +2,7 @@
 name: Door
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000126
 lean: TopologyByExample.DoorSpace X

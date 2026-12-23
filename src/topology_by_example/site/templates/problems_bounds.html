@@ -44,7 +44,7 @@
   <div class="bounds-chart-wrap">
     {{ site.bounds_svg("all") if latest.all_props else site.bounds_svg("main") }}
   </div>
-  <p class="chart-caption">Upper bounds count combinations still allowed by Lean-verified implications (seeded from day one with pre-existing π-Base implications so the curve reflects new progress); lower bounds count distinct combinations realised by Lean-verified spaces and constructions. {% if pb.pending_rows is not none %}A combination without T₀ is resolved pending others when it occurs exactly if some T₀ combination does. The upper bound leaves these out, since settling the T₀ combinations settles them too. {% endif %}Snapshots appear in the order they joined the history. Earlier captures added later share the preceding point’s position on the time axis.</p>
+  <p class="chart-caption">Upper bounds count combinations still allowed by Lean-verified implications (seeded from day one with pre-existing π-Base implications so the curve reflects new progress); lower bounds count distinct combinations realised by Lean-verified spaces and constructions. {% if pb.pending_rows is not none %}A combination without T₀ is resolved pending others when it occurs exactly if some T₀ combination does. The upper bound leaves these out, since settling the T₀ combinations settles them too. {% endif %}Snapshots appear in the order they joined the history. Earlier captures added later share the preceding point’s position on the time axis. In December 2026 some properties, mostly large cardinality thresholds and the names of particular classes of spaces, were dropped from the bounds, and every point was recomputed without them. Points already awarded did not change.</p>
 </section>
 {% endif %}
 

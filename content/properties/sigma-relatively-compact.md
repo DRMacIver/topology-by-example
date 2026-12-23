@@ -1,6 +1,7 @@
 ---
 name: σ-relatively compact
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000071
 lean: TopologyByExample.CoverGames.SigmaRelative X
