@@ -1,0 +1,10 @@
+---
+name: Arens bridge tree with bare points
+arity: 1
+lean: TopologyByExample.ArensTree.BareTree {arg1}
+notation: 'T^{\circ}({arg1})'
+phrase: the Arens bridge tree with bare points over {arg1}
+---
+## Definition
+
+Let $Z$, $I=\mathbb N$ and $\mathcal U$ be as in the definition of the [Arens bridge tree](arens-bridge-tree.md). The **Arens bridge tree with bare points** over a space $X$ has the same underlying set as the Arens bridge tree $T$, with the same maps $\rho_{w,i}:Z\to T$ for the vertices $w$ and the indices $i\in I$. A subset $U$ of $T$ is open if $U\cap X$ is open in $X$, every set $\rho_{w,i}^{-1}(U)$ is open in $Z$, and the set of all $i$ with $\rho_{w,i}(l)\in U$ belongs to $\mathcal U$ for every $w\in U$ that is not bare. Here a vertex is *bare* if it has the form $\rho_{v,j}(s^2_{nk})$. So a bare vertex need not be a limit of the copies attached to it.
