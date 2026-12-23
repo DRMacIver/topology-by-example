@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.BooleanPreparation.Schedule
 public import TopologyByExample.Wip.BooleanPreparation.Restriction
-public import TopologyByExample.Wip.BooleanPreparation.Names
+public import TopologyByExample.Wip.BooleanPreparation.Slaloms
 public import TopologyByExample.Wip.BooleanThinning.Size
 public import TopologyByExample.Forcing.Boolean.CCC
 
@@ -39,7 +39,7 @@ variable {I L : Type u} [Zero L] {d : Layout I}
 
 private theorem value_support (E : Engine d L) (s : Window d) (hc : BooleanCCC (E.Val s))
     (a : E.Val s) :
-    ∃ f : Set I, f.Countable ∧
+    ∃ f : Set I, f.Countable ∧ f ⊆ s ∧
       ∀ (v : Window d) (h : v ≤ s), f ⊆ v → ∃ b : E.Val v, E.emb h b = a := by
   let A := Set.range (E.basic s) ∩ Set.Iic a
   have hsup : sSup A = a := by
@@ -50,28 +50,35 @@ private theorem value_support (E : Engine d L) (s : Window d) (hc : BooleanCCC (
   obtain ⟨t, ht, hct, heq⟩ := hc.countable_sSup A
   choose p hp using fun x : t => (ht x.property).1
   have := hct.to_subtype
-  refine ⟨⋃ x : t, (p x).supp, Set.countable_iUnion fun x => (p x).supp_finite.countable,
-    fun v h hv => ⟨⨆ x : t, E.basic v (p x), ?_⟩⟩
-  have hkeep (x : t) : (p x).keep v = p x := by
-    apply Assignment.ext
-    funext i
-    by_cases hi : i ∈ v
-    · exact Assignment.keep_in _ hi
-    rw [Assignment.keep_out _ hi]
-    exact (not_ne_iff.mp fun hn => hi (hv (Set.mem_iUnion.mpr ⟨x, hn⟩))).symm
+  refine ⟨(⋃ x : t, (p x).supp) ∩ s,
+    (Set.countable_iUnion fun x => (p x).supp_finite.countable).mono Set.inter_subset_left,
+    Set.inter_subset_right, fun v h hv => ⟨⨆ x : t, E.basic v (p x), ?_⟩⟩
+  have hkeep (x : t) : E.basic s ((p x).keep v) = E.basic s (p x) := by
+    refine le_antisymm (Le.basic (le_of_part ?_)) (Le.basic (le_keep _ _))
+    exact fun i hi hn => Assignment.keep_in _ (hv ⟨Set.mem_iUnion.mpr ⟨x, hn⟩, hi⟩)
   rw [map_iSup, ← hsup, heq, sSup_eq_iSup']
   exact iSup_congr fun x => by rw [emb_basic, hkeep, hp]
 
-/-- A countable support suffices simultaneously for all coordinate partitions. -/
-theorem support (E : Engine d L) (s : Window d) (hc : BooleanCCC (E.Val s))
-    (x : RealName (E.Val s)) :
-    ∃ f : Set I, f.Countable ∧ ∀ (v : Window d) (h : v ≤ s), f ⊆ v →
-      ∃ y : RealName (E.Val v), mapReal (E.emb h) y = x := by
-  choose f hcount hf using fun n k => E.value_support s hc ((x n).val k)
+/-- Simultaneous support inside the original window for a countable array. -/
+theorem sparse (E : Engine d L) (s : Window d) (hc : BooleanCCC (E.Val s))
+    (φ : ℕ → ℕ → E.Val s) :
+    ∃ f : Set I, f.Countable ∧ f ⊆ s ∧ ∀ (v : Window d) (h : v ≤ s), f ⊆ v →
+      ∃ ψ : ℕ → ℕ → E.Val v, ∀ n k, E.emb h (ψ n k) = φ n k := by
+  choose f hcount hs hf using fun n k => E.value_support s hc (φ n k)
   refine ⟨⋃ n, ⋃ k, f n k, Set.countable_iUnion fun n => Set.countable_iUnion (hcount n),
-    fun v h hv => ?_⟩
+    Set.iUnion_subset fun n => Set.iUnion_subset (hs n), fun v h hv => ?_⟩
   choose a ha using fun n k => hf n k v h
     (fun _ hi => hv (Set.mem_iUnion.mpr ⟨n, Set.mem_iUnion.mpr ⟨k, hi⟩⟩))
+  exact ⟨a, ha⟩
+
+/-- A countable support suffices simultaneously for all coordinate partitions. -/
+theorem support_within (E : Engine d L) (s : Window d) (hc : BooleanCCC (E.Val s))
+    (x : RealName (E.Val s)) :
+    ∃ f : Set I, f.Countable ∧ f ⊆ s ∧ ∀ (v : Window d) (h : v ≤ s), f ⊆ v →
+      ∃ y : RealName (E.Val v), mapReal (E.emb h) y = x := by
+  obtain ⟨f, hcount, hs, hf⟩ := E.sparse s hc fun n k => (x n).val k
+  refine ⟨f, hcount, hs, fun v h hv => ?_⟩
+  obtain ⟨a, ha⟩ := hf v h hv
   have ht (n : ℕ) : (⨆ k, a n k) = ⊤ := by
     apply E.emb_injective h
     simp only [map_iSup, ha, NatName.total, map_top]
@@ -84,6 +91,19 @@ theorem support (E : Engine d L) (s : Window d) (hc : BooleanCCC (E.Val s))
   funext n
   exact NatName.ext (funext (ha n))
 
+/-- A slalom with a width bound descends with the same bound. -/
+theorem sparse_narrow (E : Engine d L) (s : Window d) (hc : BooleanCCC (E.Val s))
+    (φ : ℕ → ℕ → E.Val s) {m : ℕ} (hφ : Narrow φ m) :
+    ∃ f : Set I, f.Countable ∧ f ⊆ s ∧ ∀ (v : Window d) (h : v ≤ s), f ⊆ v →
+      ∃ ψ : ℕ → ℕ → E.Val v, Narrow ψ m ∧ (fun n k => E.emb h (ψ n k)) = φ := by
+  obtain ⟨f, hcount, hs, hf⟩ := E.sparse s hc φ
+  refine ⟨f, hcount, hs, fun v h hv => ?_⟩
+  obtain ⟨a, ha⟩ := hf v h hv
+  refine ⟨a, ?_, funext fun n => funext (ha n)⟩
+  intro n t ht
+  apply E.emb_injective h
+  simp only [map_iInf, ha, hφ n t ht, map_bot]
+
 variable {α β : Cardinal.{u}} {D : Schedule I α.ord.ToType β.ord.ToType}
   (E : Engine D.layout L) (hc : BooleanCCC (E.Val ⊤))
   (ha : α.IsRegular) (hua : ℵ₀ < α) (hb : β.IsRegular) (hab : α ≤ β)
@@ -94,7 +114,7 @@ include hc ha hua hb hab
 theorem bound_support (s : Set (RealName (E.Val ⊤))) (hs : #s < α) :
     ∃ a r, ∃ (t : Set (RealName (E.Val (D.box a r)))), #t ≤ #s ∧
       s ⊆ mapReal (E.emb (show D.box a r ≤ ⊤ from le_top)) '' t := by
-  choose f hcount hf using fun x : s => E.support ⊤ hc x.val
+  choose f hcount _ hf using fun x : s => E.support_within ⊤ hc x.val
   let u := ⋃ x, f x
   have hsmall : #u < α := by
     refine lt_of_le_of_lt (Size.indexed (le_max_left ℵ₀ (#s)) (le_max_right _ _)
@@ -113,7 +133,7 @@ theorem bound_support (s : Set (RealName (E.Val ⊤))) (hs : #s < α) :
 theorem singleton_support (x : RealName (E.Val ⊤)) :
     ∃ a r, ∃ (y : RealName (E.Val (D.early a))) (z : RealName (E.Val (D.left r))),
       mapReal (E.emb le_top) y = x ∧ mapReal (E.emb le_top) z = x := by
-  obtain ⟨f, hf, he⟩ := E.support ⊤ hc x
+  obtain ⟨f, hf, _, he⟩ := E.support_within ⊤ hc x
   have hsmall := hf.le_aleph0.trans_lt hua
   obtain ⟨a, hage⟩ := Size.upper ha hsmall fun i : f => D.age i
   obtain ⟨r, hrow⟩ := Size.upper hb (hsmall.trans_le hab) fun i : f => D.row i
