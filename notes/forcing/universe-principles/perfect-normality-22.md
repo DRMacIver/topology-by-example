@@ -1,9 +1,11 @@
 # Perfect normality 22: ~L in cells 4 and 9 Q; then cells 1 and 5, power
 23 December 2026. Continues part 20 (3.2: K built along a scale (f_e); 3.3; 3.5). PROVED HERE = mine, **no second reader**. Notation: 9 = part 9, sections 4 and 5; numbers P_j, `tower`, classes `Bound`, `widths` as in `Forcing/CreatureQSet/{Numbers,Params,Class}.lean` (definitions READ).
 
+**Second reader: checks 26 and 27. 1.1-1.6 and 1.8 stand after the repairs marked [R]. Theorem 1.7 is NOT PROVED (20, 3.2 is wrong; good families are a second gap). Theorem 5.8 is NOT PROVED: the aleph2-p.i.c. in 5.1 is false. The rows 4 (all), 9 Q, 1 and 5 power and plain are open for ~L. See part 23.**
+
 ## 1. Cells 4 (plain, power, Q) and 9 Q: realise
 (`date`: 04:38:46 - 04:42:27, reading and writing included. Successful; so no attempt to refute.)
-**Theorem 1.7 (PROVED HERE, given part 20, 3.2-3.3).** *There are universes of the rows 4 plain S, 4 power S, 4 Q S and 9 Q S in which L fails.*
+**Theorem 1.7 (WITHDRAWN).** *There are universes of the rows 4 plain S, 4 power S, 4 Q S and 9 Q S in which L fails.*
 **1.1 Numbers.** P_{j+1} is much larger than tower_{j+1}(P_j). Put K_j=tower_{⌊j/2⌋}(P_j) and D_j=tower_{⌊j/4⌋}(P_j). So for each a, almost always tower_a(P_j)<D_j, 2^{D_j}<K_j; and (K_j)^j is below every fixed root of P_{j+1}.
 **1.2 The poset Q'_S,** S an Aronszajn tree. A condition p=(T,(η_t),α,j_0) is like one of 9, 5.2, with
 * a root at an index j_0; each level has an index j>=j_0; each node carries a probability on its finitely many successors. nor(t)>=n means: for each chain C of S and each value z, the probability that ν(x)=z for some x∈C∩dom ν\dom η_t is <=1/n. (One successor with the same function, an *idle* step, has norm infinity.)
@@ -13,22 +15,22 @@ Order as in 9, 5.2 (π:T^q→T^p, dom η_t∩S_{<α_p}=dom η_{π(t)}), with the
 **1.4 Pure decision inside N.** Let N be a countable elementary submodel, δ=N∩w1, p∈N with root s, 4m-good from its index, large enough; let a task be given: a name τ∈N of an ordinal, or (Ė,t⃗), Ė∈N, t⃗∈T_δ^m. *Then there is p'<=p in N with the same root, m-good, such that either p' has a front F with each (p')^u, u∈F, deciding τ [forcing some o*∈Ė, o*→t⃗, ht(o*)<δ]; or no r<=p' with α_r>=δ which respects α=δ (dom of its functions, cut to S_{<δ}, are those of the images) forces into Ė an o with ht(o)>=δ, r⃗_o|δ=t⃗.*
 Proof. For a node w of p let E_w∈N be the set of (o,ρ,j) for which some r<=p^w, 4m-good from its root index j>=index(w), with root function η_w∪ρ, dom ρ∩S_{<α_p}=∅, forces o∈Ė. Call w *positive* if for the k=K_{j-1} there are k members (o_i,ρ_i,j) of E_w in N, o_i→t⃗, with ρ_i pairwise incomparable. By 9, 2.2 and 4.3 (its second paragraph), whether this holds depends only on t⃗|c, for one c<δ which serves the countably many w,j. **So the set Pos of positive nodes is in N**, and witnesses can be chosen in N.
 Let C be the closure of Pos: w∈C if its successors in C have probability >=1/2. C∈N.
-*s∈C:* there is a finite tree above s, in which each inner node keeps successors of probability >=1/2, with end nodes w∈Pos. Continue each w by idle steps to the index j of its witnesses, and then by the k copies with their conditions r_i, all filled to one α. This is p'; the roots of the r_i form the front. [If s itself is positive, take first one step of p.]
+*s∈C:* there is a finite tree above s, in which each inner node keeps successors of probability >=1/2, with end nodes w∈Pos. Continue each w by idle steps to the index j of its witnesses, and then by the k copies with their conditions r_i, all filled to one α. This is p'; the roots of the r_i form the front. **[R]** Whether s itself is positive is ignored: s∈C iff its successors in C have probability >=1/2; and in the case s∉C take v with π(v)≠s.
 *s∉C:* delete C above s: every node keeps successors of probability >1/2. This is p'∈N. Let r<=p' be as excluded. Some v∈T^r has r^v 4m-good; its root function is η_w∪ρ, w=π(v)∈p', dom ρ∩S_{<δ}=∅, index(w)<=index(v). So (o,dom ρ)∈E_w has ht(o)>=δ, and by 9, 4.3 w is positive. But p' has no positive node. Contradiction.
 *For τ* the same with values in place of o (9, 4.2); the second case is impossible, as some r decides τ. QED
 **1.5 Theorem.** *Let CH, (O^<w), (T5), (T7) hold. Q'_S is proper, w^w-bounding, of size aleph1, specialises S and keeps (O^<w).* Proof. Fusion over N: at step i apply 1.4 to the finitely many nodes of index h_i and the first i tasks, one after the other, and fill to α_i→δ. All p_i are in N; the limit q has α_q=δ. For a task in the second case an r<=q forcing such an o would contradict 1.4. So 9, 2.2 holds in the extension. QED This is simpler than 9, 5.5: no part of the fusion has to be thinned outside N.
 **1.6 Localisation.** *Let f be a name, f(j) in a set F(j) of at most b(j)<=tower_a(P_j) elements. There is q<=p such that f(j) is determined by the node of index j, for almost all j; so f(j) lies in a set of at most (K_{j-1})^j elements, less than each width of the class `widths`.* Proof. First let f(j) be decided on a front F_j for each j (1.5). For j=j_1,j_1+1,... in turn: going down from F_j to index j, keep at each node the successors with the most probable colour, the colour being the value of f(j). It has probability >=1/b(j). This does not change levels below j. In the end the norm at index l is divided by at most ∏_{j<=l}b(j)<=2^{tower_{a+1}(P_l)}, less than 2^{D_l/m} for almost all l. So q is a condition. QED
 So this is `LocalizesIn (widths) (Bound)`, the property which the library preserves in countable supports for good families, Miller forcing and the trees Q_Y (`ClassIterate`), and which gives cov(M)=aleph1.
-**1.7 Proof of the theorem.** Ground model: CH and diamond, with 2^{aleph1}=aleph3 for 4 power. K along a scale (20, 3.2). Countable supports, length w2, alternating:
+**1.7 Proof of the theorem (void, see the top).** Ground model: CH and diamond, with 2^{aleph1}=aleph3 for 4 power. K along a scale (20, 3.2). Countable supports, length w2, alternating:
 * 𝔸 (12, section 2; P trivial), then Q'_S for the generic tree S=𝔸; so all Aronszajn trees of the stage become special, also if there are aleph3 of them;
 * 4: good families (`Forcing/FiniteNorm`); 4 Q: also Q_Y; 9 Q: Q_Y and Miller forcing (`Forcing/CreatureModel`).
 *K is HL, L fails:* (O^<w) by 1.5, 12, 2.4 and 20, 3.3; at limits 9, 2.3. (f_e) stays unbounded: the iterands are σ-closed, bounding, almost bounding, or Miller forcing. By 20, 3.2 L fails.
 *Values:* cov(M)=aleph1 by 1.6. b=aleph1. In 4 the good families give s=c=aleph2, so d, non(M)>aleph1. In 9 Q: Miller forcing gives d, Q_Y gives non(M), and s=aleph1 as in the library, whose argument (`CreatureModel/LocalTests`) serves every proper bounding poset, so Q'_S too, and 𝔸 adds no reals. The Q-set: its argument needs localisation at the stages only. SH: a Souslin tree of the last model is one at a stage. The aleph2-p.i.c. holds for posets of size aleph1 and for 𝔸. 4 plain: collapse the power of aleph1. QED
-**1.8 Supplement to 20, 3.3(b), for the trees Q_Y.** There nodes were deleted outside N. For Q_Y this is not allowed: the right values at x_ξ, ξ>=δ, are controlled only for steps with a description in N (`exists_fusion_param`). *Repair:* the argument of 1.4. "w is positive" (some r<=S^w with the same stem forces an o*→t⃗) depends on t⃗|c only, one c for all nodes of S∈N and all norms. So Pos and the thinned tree are in N, described by (Ė,t⃗|c) for all levels l. Before each step pass to successors with the right value at the first i points ξ_0,...∈N, as the library does; later deletions keep these values right.
+**1.8 Supplement to 20, 3.3(b), for the trees Q_Y.** There nodes were deleted outside N. For Q_Y this is not allowed: the right values at x_ξ, ξ>=δ, are controlled only for steps with a description in N (`exists_fusion_param`). *Repair:* the argument of 1.4. "w is positive" (some r<=S^w with the same stem forces an o*→t⃗) depends on t⃗|c only, one c for all nodes of S∈N and all norms. So Pos and the thinned tree are in N, described by (Ė,t⃗|c) for all levels l. Before each step pass to successors with the right value at the first i points ξ_0,...∈N, as the library does; later deletions keep these values right. **[R]** This does not control all ξ below the new bound: delete with `IsCond.exists_bad` and `exists_thin`, which mix assignments for more and more ξ (check 26, 1.8).
 **Weakest points for a reader:** 1.4, use of 9, 4.3 with "one c for all w, j"; the count of nodes in 1.3 when conditions r_i are put under many end nodes; the clause on indices in the order, with 1.4, case s∉C; 1.8 against the exact hypotheses of `exists_fusion_param`.
 
 ## 2. Cells 1 and 5, power: realise
-**Superseded by section 5, which settles these rows; 2.1 is still used.**
+**2.1 is confirmed (check 26). 2.2 is replaced by 5.5, but the rows stay open.**
 (`date`: 04:42:29 - 04:44:29. Not settled.)
 Setting of part 20, section 2: finite supports over a σ-closed extension U with 2^{aleph1}=aleph3; at each stage all trees S must be killed by one poset of size aleph1 which keeps (PN).
 **2.1 Case (B) trees can now be treated together (PROVED HERE).** Let 𝔽 be the poset of 20, 1.2, for pairs (S,E) of names such that (\*) holds: *no nice V'' has an ultrafilter W on RO(P) with an uncountable <_W-chain in E_W.* Let A be the generic tree order, T its forest, and E^A the union of the copies of the E. Then P*Sp(E^A) has (PN).
@@ -38,7 +40,6 @@ Proof. *20, 1.3 holds in every extension V'' of V^𝔽 which preserves stationar
 *Also tried:* countable supports with dominating reals, killing all trees by a σ-closed poset followed by a ccc one. For a countable model N a condition must decide, for each point y of K, whether y is in the union of a named family of boxes. N can treat countably many y, and K, not separable and without (O^m)-type control in models with b>aleph1, has no countable set of types.
 
 ## 3. Cells 1 and 5, power: refute
-**Superseded by section 5.**
 (`date`: 04:44:29 - 04:45:08. Not settled.)
 Question: do 2^{aleph1}>c, SH, b>aleph1 and cov(M)>aleph1 imply L?
 * *What must be used:* all four together, or a combination not covered by known models: ~L and SH hold in 7 power (b=aleph1; 18, section 3) and in 1 Q, 5 Q (2^{aleph1}=c; 16).
@@ -47,12 +48,12 @@ Question: do 2^{aleph1}>c, SH, b>aleph1 and cov(M)>aleph1 imply L?
 **Point of failure (one line):** *no use of b>aleph1 was found in which 2^{aleph1}>c takes part; b>aleph1 alone is consistent with ~L and SH.*
 No obstruction is visible: case (A) trees are a difficulty of the method, not of the statement.
 
-## 4. Paragraph for a list of open questions: withdrawn, see section 5
+## 4. Paragraph for a list of open questions: not ready (times)
 The recorded times, 2 min 13 s (part 20) and 2 min 00 s here on "realise", and 39 s on "refute", are far below 30 minutes on each side. If the times are reached without a result, the question could read: *Suppose 2^{aleph0}<2^{aleph1}, there is no Souslin tree, and b and cov(M) are larger than aleph1. Is every perfectly normal compact space separable?* What is known (from this series, partly without a second reader): yes is consistent (20, 1.6); no is consistent with b=aleph1 (18), and, with 2^{aleph0}=2^{aleph1} in place of the first hypothesis, also with b, cov(M)>aleph1 (16).
 
-## 5. Cells 1 and 5, power and plain: ~L with SH is realised
+## 5. Cells 1 and 5, power and plain: attempt; NOT PROVED (check 27)
 (`date`: start 04:46:25, end in the table 5.9. Replaces the point of failure of 2.2; sections 2.2, 3 and 4 are superseded.)
-**Theorem 5.8 (PROVED HERE, no second reader; rests on 16, sections 1-3, and 20, 1.2 for the idea of a generic forest).** *There are universes of the rows 1 power S, 5 power S, 1 plain S, 5 plain S in which L fails.*
+**Theorem 5.8 (NOT PROVED: ℍ is not shown to keep aleph2 at limits of cofinality w; rests on 16, sections 1-3, and 20, 1.2 for the idea of a generic forest).** *There are universes of the rows 1 power S, 5 power S, 1 plain S, 5 plain S in which L fails.*
 **The idea.** 2.2 asked for one V'' serving infinitely many trees. This is not needed: in the generic forest T every uncountable family of finite sets of nodes can be thinned until it runs along *finitely many* branches. So (PN) for finite products is enough.
 
 **5.1 The forest 𝔾(P,𝓕).** CH; P ccc on w1; 𝓕 a set, of any size, of P-names S of *normal* trees: level c is {c}×w, each node has successors on all higher levels. A condition a has
@@ -61,12 +62,12 @@ The recorded times, 2 min 13 s (part 20) and 2 min 00 s here on "realise", and 3
 * a countable dom(a)⊆𝓕 and an **injective** map S↦y_S from dom(a) to the top level.
 b<=a: end extension of T, A; dom grows; y_S^b lies above (or is) y_S^a, and between level α_a and α_b the order A on the nodes below y_S^b is a copy of S, (c,n) corresponding to the n-th point of level c. So each S gets a branch S(c), c>=c_S, of T, on which A is S|[c_S,w1).
 * *σ-closed:* in a descending sequence S≠S' of the domains have different nodes from a successor stage on. Put one node above each branch of an S, with block S's level δ. (Injectivity is needed here: otherwise S, S' equal below δ and different at δ would need two nodes above one branch.)
-* *Amalgamation:* if a, a' have the same (T,A) and agree on the common S, add one more level with a separate node for each S. So S∈dom(a), S'∈dom(a') may share an initial part, but split at a successor step. By CH there are aleph1 pairs (T_a,A_a); so the aleph2-p.i.c. holds as in 20, 1.2.
+* *Amalgamation:* if a, a' have the same (T,A) and agree on the common S, add one more level with a separate node for each S. So S∈dom(a), S'∈dom(a') may share an initial part, but split at a successor step. By CH there are aleph1 pairs (T_a,A_a); so one step has the aleph2-chain condition. **[The aleph2-p.i.c., claimed here first, is false: S and h(S) agree below δ but not at δ.]**
 * *Homogeneity:* the conditions a with infinitely many top nodes outside {y_S} are dense. What happens above the top level depends only on the set of top nodes and on S↦y_S. If a, a' have equal height and domain, a bijection of the top nodes respecting y_S gives an isomorphism of the cones below a and a' which does not change the generic extension.
 **5.2 Lemma.** *(i) For stationarily many countable N≺H(χ), with δ=N∩w1, level δ of T consists of one node above the branch of each S∈𝓕∩N, and of roots. (ii) In every proper extension of V^𝔾, an uncountable chain of T lies, from some level on, on the branch of one S∈𝓕.*
 Proof. (i) Take the lower bound of an N-generic sequence, with some roots added. (ii) Stationarity is preserved; for N as in (i) the node of level δ of the chain is above the branch of an S_N∈N, from a level c_N<δ on; use Fodor's lemma on [H]^w. QED
 
-**5.3 The preparation.** V' as in 9, 3.1. ℍ has length w2, countable supports; step β is the countable support product of *all* 𝔾(P,𝓕), P∈U_β ccc on w1, 𝓕∈U_β. ℍ is σ-closed with the aleph2-chain condition. Put U=V'^ℍ. Then CH, (M), (O^<w), and each subset of w1 is in some U_β. 2^{aleph1}>aleph2 in U. (It increases at each step and is large at the end; its size does not matter.)
+**5.3 The preparation.** V' as in 9, 3.1. ℍ has length w2, countable supports; step β is the countable support product of *all* 𝔾(P,𝓕), P∈U_β ccc on w1, 𝓕∈U_β. ℍ is σ-closed; **[GAP]** its aleph2-chain condition is not proved. Put U=V'^ℍ. Then CH, (M), (O^<w), and each subset of w1 is in some U_β. 2^{aleph1}>aleph2 in U. (It increases at each step and is large at the end; its size does not matter.)
 The tail of ℍ after U_β is defined in U_β without parameters, and each factor is homogeneous. *So a statement on U with parameters from U_β is decided in U_β by the trivial condition.* In particular "P has (PN) in U" and (\*) in U can be used in U_β. **From now on (PN), nice, (\*) refer to U.**
 
 **5.4 One poset adding branches to all S∈𝓕.** Let T, A be generic for 𝔾(P,𝓕). 𝒬=𝒬(T,A) is the P-name of the set of (D,w): D⊂T finite; w_y a point of the block of y∈D; *consistent:* for y,y'∈D whose meet r=y∧y' exists, w_y and w_{y'} have the same predecessor (or are equal to it) in the block of r. (Meets exist as largest common nodes, or there is no common node, as limit levels are unique.) Order: extension. We may always add meets to D.
@@ -109,8 +110,8 @@ On (2): 5.2(i) gives a stationary set of N∩H^{U_{β+1}}; ℍ is proper, so it 
 | 1. cells 4 and 9 Q, realise (successful) | 04:38:46 | 04:42:27 |
 | 2. cells 1, 5 power, realise | 04:42:29 | 04:44:29 |
 | 3. cells 1, 5 power, refute | 04:44:29 | 04:45:08 |
-| 4. cells 1, 5 power and plain, realise (section 5, successful; reading the older parts, writing and a rereading included) | 04:46:25 | 04:57:10 |
+| 4. cells 1, 5 power and plain, realise (section 5; thought successful, refuted by check 27; reading the older parts, writing and a rereading included) | 04:46:25 | 04:57:10 |
 
-Approach 4 is one line of thought; `date` was not run between its attempts. It ended with a proof, so 30 minutes on each side are not needed for these rows unless a reader finds an error.
+Approach 4 is one line of thought; `date` was not run between its attempts. Its proof has a gap, so the recorded times count and are below 30 minutes; more in part 23.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

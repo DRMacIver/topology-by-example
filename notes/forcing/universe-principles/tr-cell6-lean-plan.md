@@ -1,7 +1,7 @@
 # Lean plan for cell 6 T with Tr (power and plain)
 
 Parcel `axioms`. Started 04:33:51 UTC, this text written at 04:52:58 UTC, 23 December 2026 (`date`).
-Labels: PROVED HERE = full informal proof below, **not yet read by a second reader**. LEAN = declaration looked at. SIZE = my estimate in lines, a guess.
+Labels: PROVED HERE = full informal proof below. **Second reader: `axioms-check-25.md`; Theorem V' is correct after the repairs listed in section 7.** LEAN = declaration looked at. SIZE = my estimate in lines, a guess.
 
 ## 0. Result of the comparison
 
@@ -114,8 +114,8 @@ closure under omega2 (`exists_reflecting_stage`).
 
 ZFC and finite parts:
 1. `ApproximateHom` (done, 431).
-2. `Hitting` (SIZE 150): *finite X, weights w on finite Y with total 1, v : Y -> X, S : Y -> Finset X with N <= #(S y) for y in Q; then there is A with w(v y in A) <= 4/m and w(y in Q, S y disjoint from A) <= 2(1-1/m)^N.* Also: a random subset detects a difference of two point maps (at least half).
-3. `Characters` (SIZE 250): step 1.4 for clopen F_n with weights: from "e_n(C) <= 1/20 for all C, n >= N" to finite c_n; and step 1.5 for families of sets closed under the needed recursion.
+2. `Hitting` (written; SIZE was 150): *finite X, weights w on finite Y with total 1, v : Y -> X, S : Y -> Finset X with N <= #(S y) for y in Q; then there is A with w(v y in A) <= 4/m and w(y in Q, S y disjoint from A) <= 2(1-1/m)^N.* Also: a random subset detects a difference of two point maps (at least half).
+3. `Characters` (written; SIZE was 250): step 1.4 for clopen F_n with weights: from "e_n(C) <= 1/20 for all C, n >= N" to finite c_n; and step 1.5 for families of sets closed under the needed recursion.
 4. `Names` (SIZE 350): clopen functions on 2^kappa as finite objects in a transitive model, their w-measure in the model and its agreement with `RandomMeasure`; **translation lemma**: p forces S =* T iff for each eps there is m with w(S, T differ at some k >= m) <= eps.
    This is the statement about the last random forcing on which all the rest is based; everything after it is arithmetic of finite weighted sets.
 One transitive model U with a function b -> Z^b in U, abstractly:
@@ -139,6 +139,32 @@ Total about 5000 lines. 2, 3, 4, 8 and 11 can be done in parallel. Risks: 4 (wei
 * Consistency: for V0 = the Cohen model over CH and kappa = aleph3 the theorem gives Tr after adding the random reals. I know of nontrivial automorphisms in the Cohen model itself (memory), which is not in conflict: they are not claimed to extend.
 * Other rows: with only Cohen forcing in the iteration, Theorem V' has b = aleph1 and c = aleph3. I have not assigned it to a cell.
 * Theorem V' does not cover side S of cell 6 (no Souslin tree), since iterations which destroy Souslin trees are not sigma-linked.
+
+## 7. Repairs from `axioms-check-25.md`, and where the iteration is used (added after 04:59 UTC)
+
+Repairs, all accepted:
+* **Hypothesis from file 5 on:** the function (J, l, b) -> Z^b restricted to U is an *element* of U. Pointwise closure of U is not enough. File 10 proves it for a suitable xi of cofinality omega1 (check-25, section 3).
+* Section 1, step 4: use two independent fresh blocks r, r'. This gives a set A, not depending on r, with F(r) + F(r+C) =* A for almost all r. Additivity needs 3/20 < 1.
+* Section 1, step 5: Phi(C) =* e^(-1)[C]; that e is a bijection between cofinite sets uses that Phi is injective and surjective.
+* Separative sigma-linked posets have size at most c, so CH holds at the stages before omega2. Lemma 3 only for alpha < omega2.
+* `LinkedIteration` and `Homogeneity` (files 8 and 11) are done by a2d5 in `Wip/RandomAutomorphisms2`.
+  Interface of `LinkedIteration` (a2d5; namespace `RandomAutomorphisms`), for a book `B` over `M`:
+  - `IsLinked P R c`: the sections of `c` (pairs (n, p), n in omega) cover `P`, and members of one section are compatible in `P`.
+  - hypothesis `hB`: for all beta < omega2 and all generic `K` for the stage beta, some `c` in `M.extend _ hK` has `IsLinked (aleph1In M.carrier) (B.rel hβ K) c`.
+  - `exists_isLinked_quot hB hG hζ hα hs : ∃ c ∈ St hG hζ, IsLinked (quot G hζ α) (fsIterLe M.carrier B.f α) c`, for zeta <= alpha < omega2. CH is not needed.
+  - `exists_isLinked_stage hB hα`: the same for the whole stage alpha, with `c` in `M`.
+  - `exists_isLinked_iff`: the form with pairs (p, n), as in `TrivialGluing.SigmaLinkedIn`.
+
+**Where the proof uses the iteration.** Only in Lemma 2 and in the reflection, at these points:
+(a) x is in V0 and is Cohen over U. Since x is in V0, the set a where x and b agree is in V0, so Theta fixes it.
+(b) Z restricted to U is in U, *before* x is added. This needs aleph1 reals in U and a length omega2 of cofinality greater than omega1.
+(c) The name of Theta(x_x) belongs to a sigma-linked extension of U[x].
+
+* *Random reals over V0 with CH.* For U = V0 no x as in (a) exists. For smaller U, (b) or (c) is not available: if V0 = M^(P_alpha) with alpha < omega2 there need not be a stage xi < alpha to which Z reflects, and over an arbitrary V0 nothing makes Theta(x_x) generic over U[x] in a linked way.
+  So the proof says nothing there. I do not know a theorem that nontrivial automorphisms exist in that model; `axioms-check-25.md`, section 6, reports it as an open question of Brian and Dow. Only the Cohen case is a theorem.
+* *Plain Cohen model, no last forcing.* (R) is trivially true, but Proposition 1 fails: step 3 needs fresh coordinates, that is kappa > c(V0).
+* *aleph3 Cohen reals as last forcing over the same V0.* (a), (b), (c) all hold, and the result is false (Shelah-Steprans, Brian-Dow, as quoted in check-25). So the iteration alone cannot be what excludes nontrivial automorphisms: **the last forcing must be random, not Cohen.**
+  By the sketch in check-25 the proof breaks in section 3, steps 5 and 6: a Cohen real y cannot avoid the sets A_n when nearby points hit them. This is `exists_hitting_set`, whose proof averages the measure of {y in A_n}; it has no version for category.
 
 Text finished 04:53 UTC; file 1 built with `lake build --wfail` (own module only).
 
