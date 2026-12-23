@@ -45,7 +45,8 @@ theorem forcing_keepingProfile (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
       ContinuumEqAleph2In N.carrier ∧ HasInjectionIn N.carrier
         (powersetIn N.carrier (aleph1In N.carrier)) (aleph2In N.carrier) := by
   obtain ⟨B, hB, h0, hinc, -, S, hS, hSf, hBS⟩ := exists_family (gchIn_implies_chIn hGCH)
-  obtain ⟨P, hccc, hP, h⟩ := forcing_keepingMartinAxiom M hGCH hB hinc h0
+  obtain ⟨P, hccc, hP, h⟩ := forcing_keepingMartinAxiom M
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) hB hinc h0
   refine ⟨P, fun G hG ↦ ?_⟩
   obtain ⟨hu, hMA⟩ := h G hG
   let N := M.extend P hG
