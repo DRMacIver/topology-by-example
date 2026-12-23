@@ -1,7 +1,8 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.lineTwoSides.locallyPathConnectedSpace
+lean: TopologyByExample.Sides.locallyPathConnectedSpace
+lean_proof: TopologyByExample.lineTwoSides.locallyPathConnectedSpace
 ---
 The long ray is locally path connected, as its closed intervals are arcs. So the open subspace $E$, which is locally a product of an open subset of the long ray and $\mathbb R$, is locally path connected.
 

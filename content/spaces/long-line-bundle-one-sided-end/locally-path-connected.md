@@ -1,7 +1,8 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.halfSides.locallyPathConnectedSpace
+lean: TopologyByExample.Sides.locallyPathConnectedSpace
+lean_proof: TopologyByExample.halfSides.locallyPathConnectedSpace
 ---
 The long ray is locally path connected, as its closed intervals are arcs. So the open subspace $H$, which is locally a product of an open subset of the long ray and $[-1,\infty)$, is locally path connected.
 
