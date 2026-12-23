@@ -18,7 +18,7 @@ variants:
   kind: paper
   checked: true
   source: property-I-2.md sections 3.5 and 7 (Theorem A_Q)
-# Models with s = aleph_2 < c = aleph_3 (property-I-5.md, section 1). ~I follows from the Lean rule SL => ~I. Not yet read by a second reader.
+# Models with s = aleph_2 < c = aleph_3 (property-I-5.md, section 1). ~I follows from the Lean rule SL => ~I. Checked by a second reader, see property-I-check-5.md.
 - id: small-splitting-martin
   values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, Co, O, ~Pa, MA, ~C2, ~TC, SL, ~I'
   kind: lean

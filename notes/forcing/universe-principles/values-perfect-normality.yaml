@@ -9,7 +9,7 @@ rules:
 - {rule: '~Hu => ~K', kind: lean, checked: true, source: 'not_perfectlyNormal_of_boundingNumber_eq'}
 - {rule: '~O => ~K', kind: paper, checked: true, source: 'section 7, theorem S(a)'}
 - {rule: 'BN, ~O => ~N', kind: paper, checked: true, source: 'section 7, theorem S(b)'}
-- {rule: '~M => ~L', kind: paper, source: 'perfect-normality-6.md, theorem 2.1; not yet read by a second reader'}
+- {rule: '~M => ~L', kind: paper, checked: true, source: 'perfect-normality-6.md, theorem 2.1; confirmed in perfect-normality-check-8.md'}
 recorded:
 - {property: N, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, '13', 13a, B1], kind: paper, checked: true, source: 'section 2'}
 - {property: N, fails: ['11', 11a], kind: paper, checked: true, source: 'section 5'}
@@ -31,6 +31,9 @@ variants:
 # collapsed power T models
 - {id: collapsed-all-large, values: '~BN, ~X, ~D, Hu, R, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 1 plain T'}
 - {id: collapsed-mathias, values: '~BN, ~X, ~D, Z, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 2B plain T'}
+- {id: selective-coideal-mathias-tree, values: '~BN, ~X, ~D, Z, ~C, ~R, Hu, ~O, ~L, N, ~K', kind: paper, source: 'perfect-normality-9b.md, theorem 7.2, cell 2B plain T or cell 2B Q T, not known which: E is not decided (perfect-normality-check-9.md, section 2)'}
+- {id: filter-laver-tower-qset-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-9b.md, theorem 7.4.2, with the repairs of perfect-normality-check-9.md, section 5, cell 1 Q T'}
+- {id: filter-laver-hechler-qset-tree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: true, source: 'perfect-normality-9b.md, theorem 7.4.2, with the repairs of perfect-normality-check-9.md, section 5, cell 5 Q T'}
 - {id: collapsed-canjar, values: '~BN, ~X, ~D, ~Hu, R, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 3 plain T'}
 - {id: collapsed-hechler, values: '~BN, ~X, D, Hu, R, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 5 plain T'}
 - {id: collapsed-random-iteration, values: '~BN, ~X, D, ~Hu, R, M, ~C, E, ~O, ~L, ~N, ~K', kind: paper, checked: true, source: 'section 11, cell 7 plain T'}

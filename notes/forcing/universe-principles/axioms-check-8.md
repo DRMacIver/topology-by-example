@@ -2,6 +2,23 @@
 
 Started 02:05:06 UTC, 23 December 2026. Labels: PROVED HERE, PUBLISHED (read / not read), LIBRARY (declaration named; statement read, not rebuilt).
 
+## Correction notice (added later)
+
+A second reader has checked sections 3 and 4a: axioms-check-10.md ("Report 10"). The wrong text below is kept and marked where it stands.
+
+*Withdrawn.*
+1. **Cells 2B and 6B (4a) are false.** S* at cofinally many stages makes every set of aleph1 reals null and of strong measure zero, so Borel's conjecture fails, and cov(M) > aleph1 if b > aleph1 (Report 10, Lemma X in 4.1; I agree). The four entries `tr-cell2B-*`, `tr-cell6B-*` are withdrawn.
+2. **"S* is `FinitelyDecisive`" and "S* has the Laver or the Sacks property" are false** when |I_n| grows (Report 10, 2.3). They occur in Lemma 2 (iii), section 4, section 4a and section 6, and in axioms-check-6.md, section 5.
+3. **The proof of the values of cell 9 (4a) is wrong**: non(N) = aleph1 fails, and Proposition N, correct as stated, does not apply to an iteration with S*. The result stands by a new proof: Report 10, section 5, read in axioms-check-13.md.
+
+*Repaired.*
+4. S* is *finitely meeting*: countably many sets dense in Q cap M are predense below some q <= p by finite pieces, with no bound 2^n (Report 10, 2.3; also A.3 below). This suffices for (E), properness, bounding, `RowPreserving` and Souslin trees. So Theorem T and cells 1, 3, 5, 7, 8 stand, and cells 11, 11P are not affected.
+5. The start of 3.3 needs normalised names: Report 10, 2.1.
+6. The entries of cells 11, 11P should contain ~Z (from ~Hu).
+7. For Lean, the three library lemmas quoted in Claim 3 are about the universe and do not apply inside a model; use the proof in Report 10, section 7.
+
+The current data are in `values-Tr-2.yaml`; the list in section 5 below is out of date.
+
 ## 0. Errors first
 
 1. *Section 5.1, last sentence.* "q forces psi" and "some candidate N satisfies 'q forces psi'" are called equivalent. Only this is proved: if q forces psi, every candidate containing the codes says so; if some candidate says so, some q' <= q forces psi. The equivalence is unproved (a stronger r in V need not lie in the candidate). It is never used: in 5.4 and 5.5 only the weak form occurs. Delete it. The same applies to the Delta^1_2 claim of Farah and Shelah's Lemma 4.4 if one wants to quote it.
@@ -24,7 +41,7 @@ Started 02:05:06 UTC, 23 December 2026. Labels: PROVED HERE, PUBLISHED (read / n
 | Section 6, reduction to (PR) | not checked further; superseded |
 | New: Theorem T, Tr for all these iterations over any model of CH | PROVED HERE |
 | New: power S rows of cells 1, 3, 5, 7, 8 with Tr | PROVED HERE |
-| Beyond the question: power T and S rows of cells 2B, 6B, 9, 11, 11P with Tr | PROVED HERE; cells 6B and 9 also use published preservation facts that I did not read |
+| Beyond the question: power T and S rows of cells 2B, 6B, 9, 11, 11P with Tr | **[CORRECTION, see the head of this file: 2B and 6B withdrawn, 9 by another proof.]** PROVED HERE; cells 6B and 9 also use published preservation facts that I did not read |
 
 ## 2. Reconstruction of section 5 and the points of 5.8
 
@@ -68,7 +85,7 @@ A *pair* is (A, z) with z a subset of A and A a subset of omega. It *escapes* a 
 **Lemma 2.** The following have (E).
 (i) Proper posets without new reals, in particular R = `treePoset`.
 (ii) sigma-linked posets: Cohen, Hechler, narrow sets, random forcing.
-(iii) `FinitelyDecisive` posets, in particular S*, Silver forcing and the promise poset of cell 12.
+(iii) `FinitelyDecisive` posets, in particular S*, Silver forcing and the promise poset of cell 12. **[CORRECTION, see the head of this file: S* is not `FinitelyDecisive`; it is finitely meeting, which suffices here.]**
 (iv) Mathias forcing.
 (v) The forcing with big families.
 (vi) Countable-support iterations of proper posets with (E).
@@ -91,6 +108,7 @@ Successors: M[G_beta] is an elementary submodel of H(theta)[G_beta], so (E) appl
 ### 3.3 triv(Phi) is not meagre
 
 Suppose it is. Let I be an interval partition such that no a in triv(Phi) contains infinitely many I_n. Take xi in E1 in the club with I in W, and suppose I is as described there. Work in W. Let q be a condition of the tail with first coordinate (I, f), and y' a name with q forcing y' = Phi(x), x = x_xi.
+**[CORRECTION, see the head of this file: q exists for normalised names, Report 10, 2.1.]**
 Let M < H(theta) be countable with q, y', I in M. Let f1, extending f, be an M-generic condition of S*_I.
 (For a generic x and f' in M: f' is in the generic filter iff f' is contained in x. Indeed the conditions h which extend f', or differ from f' at a point of both domains, are dense: if the domain of h cup f' misses only finitely many I_n, then dom f' minus dom h is not empty, and h can be extended by a value different from that of f'. So the filter on M can be computed from M and x.) Let D = omega minus dom f1. Choose a, a union of infinitely many I_n inside D, such that infinitely many other I_n are inside D. Let A = Phi(a). For b inside a, b in W, let chi_b be its characteristic function on a.
 
@@ -148,7 +166,7 @@ The stages in E1 have S*, those in E2 Cohen forcing (E1, E2 disjoint and station
 | 7 | narrow sets | non(M) > aleph1; b = s = aleph1 by `supplies_narrow_rowPreservingOn` |
 | 8 | none | non(M) = aleph1, a nonmeagre set of the ground is kept |
 
-* *S\** is `FinitelyDecisive`: the largest condition chooses I, and then the fusion of section 2, item 1 frees a new interval only when 2^n allows its assignments. So it is `RowPreserving` (LIBRARY `rowPreserving_of_finitelyDecisive`), and this covers each of the preservation hypotheses in the table. R adds no countable sequences, so it is `RowPreserving` too; Cohen forcing is countable.
+* *S\** is `FinitelyDecisive`: **[CORRECTION, see the head of this file: false; finitely meeting, item 4. The conclusions of this paragraph stand.]** the largest condition chooses I, and then the fusion of section 2, item 1 frees a new interval only when 2^n allows its assignments. So it is `RowPreserving` (LIBRARY `rowPreserving_of_finitelyDecisive`), and this covers each of the preservation hypotheses in the table. R adds no countable sequences, so it is `RowPreserving` too; Cohen forcing is countable.
 * *Chain condition.* All posets satisfy the isomorphism condition (`isPicIn_treePoset` for R; for posets of reals, isomorphic submodels contain the same reals under CH, and one generic condition serves both). So P has the aleph2-chain condition, CH holds at earlier stages, and 2^aleph1 = aleph3 > c = aleph2.
 * *(E)*: Lemma 2.
 * *Souslin tree kept* (T rows): section 2, item 9. *No Souslin trees* (S rows): a Souslin tree of V[G] is in some V[G_eta] and is Souslin there, so R destroys it at a later stage.
@@ -171,14 +189,17 @@ R has this property (`supplies_treePoset_preservesLines`). By `preservesLines_of
 Given D and n, take disjoint compact K_1, ..., K_r inside K with the K_j in D and the measure of their union K' above e_n; choose e'_i for i > n between e_n and m(K'). There are disjoint clopen c_j with K_j = K' cap c_j. So the pieces are the K' cap c with c clopen, with a sequence e chosen in a uniform way. QED
 So the inaccessible cardinal in `axioms5-cell11P-power-tree-tr` and `axioms5-cell11P-plain-tree-tr` is not needed, and the S rows follow in the same way (plain rows by Proposition C, which adds no reals and so keeps the partition).
 
+**[CORRECTION, see the head of this file: in this paragraph the proofs of the values s and cov(M) are wrong, item 3. (E) for Miller forcing and the values d, non(M) are right.]**
 **Cell 9, power T and S, with Tr (PROVED HERE except for two published preservation facts).** Use S* at E1, random forcing at E2, Miller forcing cofinally often elsewhere, and R for the S row.
 *(E) for Miller forcing.* In the usual fusion one replaces, at the n-th step, the tree above each immediate successor of the n-th splitting nodes by a member of M in the n-th dense set. These trees are in M although the whole tree is not. So q forces the generic filter to meet countably many given sets dense in Q cap M, and Fact 1 applies. So Tr holds.
 *Values.* d > aleph1 by Miller reals, non(M) >= cov(N) > aleph1 by random reals. All posets keep Souslin trees (LIBRARY `Miller/Souslin.lean`).
 b = aleph1: S*, random forcing and R are bounding, Miller forcing is almost bounding, and countable-support iterations of almost bounding posets keep the old functions unbounded (PUBLISHED, Shelah; from memory).
 cov(M) = aleph1: Proposition N below; non(N) = aleph1 gives it too.
 s <= non(N), and non(N) = aleph1: the ground reals stay non-null. Random forcing and Miller forcing preserve randomness over countable models in the sense needed for limits (PUBLISHED, Bartoszynski and Judah, sections 6.3 and 7.3; from memory). R adds no reals. For S* I prove the interpretation clause: let t be random over M, and let c_m be names in M of clopen sets of measure at most 4^{-m}, interpreted by p_j in M, where p_j decides c_m for m <= j.
+**[CORRECTION, see the head of this file: S* does not have the Sacks property; the ground reals become null.]**
 By the Sacks property of S* there are r_j <= p_j in M and C^j_m in M of measure at most (m+1)4^{-m} with r_j forcing c_m inside C^j_m for all m > j. The unions over j <= m of the C^j_m have summable measures. So for some j_0, t is in no C^j_m with j_0 <= j < m. Then r_j, for j >= j_0, forces t to be in c_m for no m > j, and any M-generic q <= r_j serves.
 
+**[CORRECTION, see the head of this file: correct as stated, but S* does not have the Laver property, so it applies to none of the models of this report.]**
 **Proposition N (PROVED HERE).** Let P be a countable-support iteration of length omega2 over a model of CH, with the aleph2-chain condition and CH at earlier stages. Let each iterand be proper and either have the Laver property or be random forcing. Then cov(M) = aleph1 in V[G].
 *Proof.* For t in the product of the sets 2^m say that t *escapes* a countable model M if for all sequences (nu_m) in M of probability measures on 2^m and all c the sum S_c(nu, t) of (m+1)^c nu_m({t(m)}) is finite. If t is random over M it escapes M, since the mean of nu_m({t(m)}) is 2^{-m}. Rounding with small errors, we may consider only names nu such that nu_m has finitely many possible values, listed in M, and is decided by one condition.
 *(T) Tails.* If nu^j, j < omega, is a sequence in M of such sequences, then the sum over m >= j of (m+1)^c nu^j_m({t(m)}) tends to 0 as j grows. Indeed the average of nu^0_m, ..., nu^m_m is in M, and nu^j_m is at most m+1 times this average for j <= m; use c+1.
@@ -190,6 +211,7 @@ Random forcing: let nu^j_m be the mean of nu_m on p_j. By (T) the mean on p_j of
 Go on with one such j, decide the names up to n, and apply (N) for the part from gamma_n to gamma_{n+1} as in the case of two steps. So the interpreted sums of nu^i grow by at most eps 2^{-n-1} at stage n >= i. In the end each finite part of S_{c_i}(nu^i, t) is a part of an interpreted sum of a late stage, so S is finite, and at most S(nu*, t) + eps for the given names.
 *End.* Let y in V[G] be in the product of the 2^m. Take M containing a name of y and a condition, t in V random over M, and q as in (N). For the point masses at y(m) the sum is finite, so y(m) = t(m) for only finitely many m. The sets {y : y(m) != t(m) for all m >= l}, t in V, l < omega, are closed and nowhere dense, there are aleph1 of them, and by genericity they cover the product. QED
 
+**[CORRECTION, see the head of this file: FALSE, item 1. Borel's conjecture fails in these models and cov(M) > aleph1.]**
 **Cells 2B and 6B, power T and S, with Tr (PROVED HERE, except non(N) in cell 6B).** As for cell 9 with Mathias forcing (2B) or Laver forcing (6B) in place of Miller forcing. (Cell 2, where Borel's conjecture fails, is not touched: the conjecture holds in these models.)
 *(E) for Laver forcing.* Let p in M have the stem s, and let (e', k) be a requirement. For a node t above s let p^t, a member of M, be the part of p above t. Call t good of rank 0 if some extension of p^t with stem t refutes z at some j >= k in A. (It can be taken in M, since j and z(j) are numbers.) Call t good if it is good of rank 0 or infinitely many of its successors are good, in the sense of the usual ranks.
 Suppose s is not good. Then a node which is not good has only finitely many good successors, so the nodes which are not good contain a condition c <= p with stem s. If d <= c decides e'(j), j >= k in A, and has the stem t, then t is not good of rank 0, so d does not refute z at j. Hence c forces e'(j) = z(j) for all j >= k in A. As in (v), with p for p' and c, the function e(j) = "the only value which no extension of p with stem s refutes" is in M and captures z. Contradiction.
@@ -200,11 +222,14 @@ Let p force that g is a counterexample. Take M countable with p, X and a name of
 *Laver forcing.* Let nu be a name in M with finitely many possible values for nu_n once r(n) is known. If t is a node of length n beyond the stem, then by pure decision a pure extension above each successor t^k decides nu_n to be a measure nu^{t,k} on 2^k. After thinning out the successors in M, the measures nu^{t,k} converge to a measure mu on 2^omega: for each l the values on the sets {y : y|l = u} converge. The atoms of mu are definable from mu, which is in M, so they are in M. So mu({x}) = 0, and nu^{t,k}({x|k}) tends to 0 as k grows. Drop the finitely many successors for which it is more than 2^{-n}. Do this in the fusion for the first n names at each node of length n. The new trees above the nodes are still members of M. So q forces nu_n({x|r(n)}) <= 2^{-n} for almost all n, for each name.
 *Mathias forcing.* The same for the finite sets s in place of the nodes: for each name some infinite set B in M is such that for all finite s in B with n = |s| large, (s with k added, the part of B above k) decides nu_n for k in B above s, and the decided measures converge as k grows in B. Take such sets B_i decreasing for the names nu^i. Choose an infinite set B, almost contained in each B_i and consisting of a Mathias real over M, such that each new element is so large that the bound 2^{-n} holds for all subsets s of the elements already chosen and the names with index at most |s|. Every infinite subset of B is generic over M. QED
 
+**[CORRECTION, see the head of this file: the end of the withdrawn part on 2B and 6B. In the next paragraph, Proposition N would not suffice in any case, because of S*; see the lead in Report 10, 5.5.]**
 **Cell 4 (OPEN here).** The forcing with big families has only the Laver property modulo P-points in the library (`hasUltraLaverProperty_fmPoset`), and random and Cohen reals destroy old P-points. So Proposition N does not apply as it stands. A direct proof of (N) for it by fusion meets this difficulty: the number of successors of a node in one member of the family is not bounded before the member is chosen, and only polynomial weights are available for the averages in (T).
 
 **Cells 10, 12, 12P.** No method here (axioms-5.md 2.4 says that Tr is false in the rows of cells 12 and 12P; not checked): there non(M) = aleph1 = cov(M), so neither Cohen nor random reals may be added cofinally often, and 3.4 needs one of them. (It needs countably many "large" pieces of the forcing at xi, any two of which with the same index meet in a set separating all points.)
 
 ## 5. Proposed entries
+
+**[CORRECTION, see the head of this file: out of date. 2B and 6B are withdrawn; see `values-Tr-2.yaml`.]**
 
 The first five are the entries of axioms-check-6.md, section 5; section 3 removes the inaccessible cardinal. `checked: true` is proposed only for cells 1 and 5 power T, where two readers agree on a proof over L. The other entries rest on Theorem T, which one person has written and nobody has checked.
 
@@ -240,8 +265,8 @@ I propose no entry for cells 2, 4, 6, 10, 12, 12P. MF, O1 and OC are not claimed
 1. `Escapes N A z` and (E) for a poset, in the form of `RowPreservingFor` (pairs of reals coded in V). Fact 1.
 2. (E) for `FinitelyDecisive` posets (from `exists_meets`), for posets without new reals (`treePoset`), and for sigma-linked posets. For the forcing with big families use `Closed.skeleton` with the sets D and R of Lemma 2 (v).
 3. The limit step (vi). `CSIterSpec` and the machinery of `ProperPreservation/ClosedFamily.lean` (`catchesRows_iterate_on`) are the model; every requirement is met by one finite decision.
-4. S* as a poset on reals: `FinitelyDecisive`, `IsPicIn`.
-5. 3.3, with `mem_Jsigma_of_baireMeasurable`, `mem_Jcont_of_Jsigma_partition`, `Jcont_subset_Jca`. All of it is about one countable model and reals of W.
+4. S* as a poset on reals: `FinitelyDecisive`, `IsPicIn`. **[CORRECTION, see the head of this file: finitely meeting, not `FinitelyDecisive`.]**
+5. 3.3, with `mem_Jsigma_of_baireMeasurable`, **[CORRECTION, see the head of this file: not usable inside a model, item 7.]** `mem_Jcont_of_Jsigma_partition`, `Jcont_subset_Jca`. All of it is about one countable model and reals of W.
 6. 3.4 for Cohen forcing (the shortest part), and reflection.
 7. The rows: the existing `realised_*_noTree_power` constructions with S* and Cohen forcing at two disjoint stationary sets of stages of cofinality omega1. Cells 8 and 5 first.
 

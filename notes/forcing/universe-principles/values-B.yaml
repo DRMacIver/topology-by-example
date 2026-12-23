@@ -43,3 +43,9 @@ variants:
 - {id: dow-ma-not-A, values: 'Co, C, TC, C2, ~BN, ~X, ~A', kind: paper, source: 'property-B-3.md 4.1; Dow, Generalized side-conditions and Moore-Mrowka, Corollary 6.4 (published, statement read)'}
 - {id: dow-sigma-centred-tree-not-A, values: 'C, TC, C2, ~Co, ~O, ~BN, ~X, ~A', kind: paper, source: 'property-B-3.md 4.2, relative to 5.5, 6.2, 6.3 and 7.1 of the same paper'}
 - {id: dow-specialised-not-A, values: 'C, TC, C2, ~Co, O, ~BN, ~X, ~A', kind: paper, source: 'property-B-4.md D.3-D.6, relative to 5.5, 6.2, 6.3 and 7.1 of the same paper'}
+- {id: dow-efimov, values: '~BN, ~C, ~D, Hu, R, M, ~X, ~O, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-5.md 5.1-5.2, relative to Dow, An Efimov space with character less than s, Theorem 31; property-B-check-7.md (repair of 3.1, Case 2)'}
+- {id: dow-efimov-power, values: '~BN, ~C, ~D, Hu, R, M, X, ~O, ~A, ~B, ~K', kind: paper, checked: true, source: 'property-B-5.md 1.1, 5.1-5.2 (the row of 7b, not the library model 7b); property-B-check-7.md (repair of 3.1, Case 2)'}
+- {id: efimov-1-plain-T, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K', kind: paper, source: 'property-B-6.md 1.2, relative to property-B-5.md'}
+- {id: efimov-1-Q-T, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K', kind: paper, source: 'property-B-6.md 2.5, relative to property-B-5.md'}
+- {id: efimov-5-Q-T, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K', kind: paper, source: 'property-B-6.md 2.5, relative to property-B-5.md'}
+- {id: efimov-8-Q-T, values: '~BN, ~X, D, ~C, ~Hu, Me, R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, ~A, ~B, ~K', kind: paper, source: 'property-B-6.md 3.3, relative to property-B-5.md'}
