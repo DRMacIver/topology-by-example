@@ -449,6 +449,12 @@ public import TopologyByExample.Forcing.Iteration.Splice
 public import TopologyByExample.Forcing.Iteration.Support
 public import TopologyByExample.Forcing.Iteration.ValuationGraph
 public import TopologyByExample.Forcing.Iteration.SmallFamilies
+public import TopologyByExample.Forcing.JointProfiles.Iterations
+public import TopologyByExample.Forcing.JointProfiles.Keep
+public import TopologyByExample.Forcing.JointProfiles.Localization
+public import TopologyByExample.Forcing.JointProfiles.Localize
+public import TopologyByExample.Forcing.JointProfiles.Numbered
+public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.LargeCardinals.Supercompact
 public import TopologyByExample.Forcing.LargeMASplitting.Cohen
 public import TopologyByExample.Forcing.LargeMASplitting.Model
@@ -1312,6 +1318,7 @@ public import TopologyByExample.Forcing.SouslinPair.Doubling
 public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
 public import TopologyByExample.Forcing.SplittingCompacta.CohenModels
+public import TopologyByExample.Forcing.SplittingCompacta.CohenOver
 public import TopologyByExample.Forcing.SplittingCompacta.Extension
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
 public import TopologyByExample.Forcing.SplittingCompacta.Iteration
@@ -1319,9 +1326,13 @@ public import TopologyByExample.Forcing.SplittingCompacta.IterationMarks
 public import TopologyByExample.Forcing.SplittingCompacta.IterationModels
 public import TopologyByExample.Forcing.SplittingCompacta.IterationSupport
 public import TopologyByExample.Forcing.SplittingCompacta.NamedExtension
+public import TopologyByExample.Forcing.SplittingCompacta.Over
 public import TopologyByExample.Forcing.SplittingCompacta.Random
 public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
+public import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
+public import TopologyByExample.Forcing.SplittingCompacta.SouslinTree
+public import TopologyByExample.Forcing.SplittingCompacta.TreeModels
 public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
 public import TopologyByExample.Forcing.SubOstaszewski.Bridge
 public import TopologyByExample.Forcing.SubOstaszewski.Construct

@@ -27,13 +27,15 @@ recorded:
 - {property: Mp, fails: ['1', '5a', '2', '5b', '3', '4', '8', '12', '6', '6b', '7a', '7b', '9', '9a', '9b', '9c', '9d', '9e', '10', '11', '11a', 'A', 'A1', 'B', 'B1'], kind: paper, checked: true, source: 'section 1 with 3.1'}
 - {property: Mp, fails: [realised_random_cohen_power, realised_random_cohen, realised_random_keeping, realised_random_bounding_power, realised_random_bounding, realised_random_martin], kind: paper, checked: true, source: 'sections 6.3, 6.5 (cov(N) = c with c = aleph2)'}
 - {property: Mp, fails: [realised_random_keeping_power, realised_random_martin_power], kind: paper, checked: true, source: 'sections 6.3, 6.5 (d <= r with c > aleph2)'}
-- {property: Al, holds: ['11', '11a', realised_laver_power, realised_laver], kind: lean, source: 'twoOne_of_laver'}
+- {property: Al, holds: ['11', '11a', realised_laver_power], kind: lean, source: 'twoOne_of_laver'}
+- {property: Al, holds: [realised_laver], kind: paper, checked: true, source: 'twoOne_of_laver for the iteration, then the S-lemma of section 2.14 (Souslin tree added last)'}
 - {property: Al, fails: ['1', '5a', '2', '5b', '3', '4', '8', '12', '6', '6b', '7a', '7b', '9', '9a', '9b', '9c', '9d', '9e', '10', '13', '13a', 'A', 'A1', 'B', 'B1'], kind: paper, checked: true, source: 'section 1 with section 4'}
 - {property: Al, holds: [realised_hechler_power, realised_hechler, realised_hechler_noTree_power, realised_hechler_noTree, realised_hechler_qset_tree, realised_hechler_qset_noTree], kind: paper, checked: true, source: 'section 6.1'}
 - {property: Al, holds: [realised_laver_noTree_power, realised_laver_noTree], kind: paper, checked: true, source: 'section 6.4'}
 - {property: Al, fails: [realised_qSet_measured, realised_qSet_measured_noSouslin], kind: paper, checked: true, source: 'sections 2.13, 4.7, 6.4'}
 - {property: Al, fails: [realised_random_bounding_power, realised_random_bounding, realised_random_martin_power, realised_random_martin], kind: paper, checked: true, source: 'sections 4.5, 6.3'}
-- {property: SH, holds: ['11', '11a', realised_laver_power, realised_laver], kind: lean, source: 'smallHittingIn_laver'}
+- {property: SH, holds: ['11', '11a', realised_laver_power], kind: lean, source: 'smallHittingIn_laver'}
+- {property: SH, holds: [realised_laver], kind: paper, checked: true, source: 'smallHittingIn_laver for the iteration, then the S-lemma of section 2.14'}
 - {property: SH, holds: ['1', '5a', '2', '5b', '3', '13', '13a', 'B', 'B1'], kind: paper, checked: true, source: 'section 2.12'}
 - {property: SH, fails: ['4', '8', '12', '6', '6b', '7a', '7b', '9', '9a', '9b', '9c', '9d', '9e', '10', 'A', 'A1'], kind: paper, checked: true, source: 'section 1 with 2.12 (s > aleph1 or cov(N) > aleph1)'}
 - {property: SH, holds: [realised_hechler_power, realised_hechler, realised_hechler_noTree_power, realised_hechler_noTree, realised_hechler_qset_tree, realised_hechler_qset_noTree, realised_laver_noTree_power, realised_laver_noTree, realised_cohen_power, realised_cohen, realised_noSouslin_cohen_power, realised_noSouslin_cohen, realised_miller_power, realised_miller, realised_miller_noTree_power, realised_miller_noTree, realised_sacks_power, realised_sacks, realised_sacks_noTree_power, realised_sacks_noTree], kind: paper, checked: true, source: 'sections 2.12, 6.1, 6.4, 6.5'}
@@ -42,7 +44,8 @@ recorded:
 - {property: MR, holds: ['1', '5a'], kind: paper, checked: true, source: 'section 2.1 (CH)'}
 - {property: MR, holds: ['13', '13a'], kind: lean, source: 'millerPrinciplesIn_miller'}
 - {property: MR, holds: ['B', 'B1'], kind: paper, checked: true, source: 'section 2.11 (Sacks forcing preserves P-points, published, not read)'}
-- {property: MR, holds: [realised_filterMiller_power, realised_filterMiller, realised_filterMiller_noTree_power, realised_filterMiller_noTree], kind: lean, source: 'FilterMiller.iter_generates, IsPPointIn.extend_fm'}
+- {property: MR, holds: [realised_filterMiller_power, realised_filterMiller_noTree_power], kind: lean, source: 'iter_reaping; souslinFree_reaping for the second'}
+- {property: MR, holds: [realised_filterMiller, realised_filterMiller_noTree], kind: paper, checked: true, source: 'the Lean value before the collapse, then section 2.14 (a)'}
 - {property: MR, holds: [realised_miller_power, realised_miller, realised_miller_noTree_power, realised_miller_noTree, realised_sacks_power, realised_sacks, realised_sacks_noTree_power, realised_sacks_noTree], kind: paper, checked: true, source: 'section 2.11'}
 - {property: MR, fails: ['2', '5b', '3', '4', '8', '12', '6', '6b', '7a', '7b', '9', '9a', '9b', '9c', '9d', '9e', '10', '11', '11a', 'A', 'A1'], kind: paper, checked: true, source: 'section 2.1 (b, cov(M) or cov(N) above aleph1)'}
 - {property: MR, fails: [realised_random_cohen_power, realised_random_cohen, realised_random_keeping_power, realised_random_keeping, realised_random_power, realised_random], kind: paper, checked: true, source: 'sections 2.1, 6.5 (cov(N) = c)'}
@@ -50,14 +53,18 @@ recorded:
 - {property: MG, holds: [realised_mathias_cohen_noTree_power, realised_mathias_power, realised_mathias, realised_mathias_noTree_power, realised_mathias_noTree, realised_bigFamilies_cohen_noTree_power, realised_bigFamilies_cohen_noTree], kind: paper, checked: true, source: 'section 2.11'}
 - {property: MG, holds: [realised_filterMiller_power, realised_filterMiller, realised_filterMiller_noTree_power, realised_filterMiller_noTree, realised_qSet_unsplit, realised_qSet_unsplit_noSouslin], kind: paper, checked: true, source: 'section 2.11'}
 - {property: MG, holds: [realised_laver_power, realised_laver, realised_laver_noTree_power, realised_laver_noTree, realised_qSet_measured, realised_qSet_measured_noSouslin, realised_qSet_splitting, realised_qSet_splitting_noSouslin], kind: paper, checked: true, source: 'section 2.11'}
+- {property: MG, holds: [realised_all_large, realised_all_large_noTree], kind: paper, checked: true, source: 't > aleph1 in the base, so MG (2.11, t <= g), then the S-lemma of 2.14; third report, section 4'}
 - {property: MG, holds: [realised_miller_power, realised_miller, realised_miller_noTree_power, realised_miller_noTree, realised_qSet_coding, realised_qSet_coding_noSouslin], kind: paper, checked: true, source: 'section 2.11'}
 - {property: MG, fails: ['1', '5a', '2', '5b', '3', '9', '9a', '9b', '9c', '9d', '9e', 'A', 'A1', 'B', 'B1'], kind: paper, checked: true, source: 'sections 2.3, 2.4'}
 - {property: MG, fails: [realised_hechler_power, realised_hechler, realised_random_bounding_power, realised_random_bounding, realised_random_martin_power, realised_random_martin, realised_fsRandom_power, realised_fsRandom, realised_cohen_power, realised_cohen, realised_random_cohen_power, realised_random_cohen, realised_random_keeping_power, realised_random_keeping], kind: paper, checked: true, source: 'section 2.4'}
 - {property: MB, holds: ['2', '5b', '3'], kind: paper, checked: true, source: 'section 2.8'}
 - {property: MB, holds: ['7a', '7b', realised_hechler_power, realised_hechler, realised_hechler_qset_tree, realised_tower_qset_tree], kind: paper, checked: true, source: 'section 2.9'}
 - {property: MB, holds: ['11', '11a', realised_laver_power, realised_laver], kind: paper, checked: true, source: 'section 2.10'}
-- {property: MB, holds: ['13', '13a', realised_miller_power, realised_miller], kind: lean, source: 'millerPrinciplesIn_miller'}
+- {property: MB, holds: ['13', '13a', realised_miller_power], kind: lean, source: 'millerPrinciplesIn_miller'}
+- {property: MB, holds: [realised_miller], kind: paper, checked: true, source: 'millerPrinciplesIn_miller for the iteration, then the S-lemma of section 2.14'}
 - {property: MB, holds: [realised_cohen_power, realised_cohen], kind: paper, checked: true, source: 'section 2.8'}
+- {property: MB, holds: [realised_all_large, realised_all_large_power], kind: paper, checked: true, source: 'section 2.9 for the sigma-centred base (exists_ctm_sigmaCentred_souslinPair), then the S-lemma of 2.14 for the plain row; third report, section 4'}
+- {property: MB, fails: [realised_all_large_noTree], kind: paper, checked: true, source: 'section 2.7: cov(N) > aleph1 in the base (random forcing is sigma-linked, so its product with S is ccc) and c = aleph2, both kept by S; third report, section 4'}
 - {property: MB, fails: ['1', '5a', '9', '9a', 'B', 'B1'], kind: paper, checked: true, source: 'section 2.6 (d = aleph1)'}
 - {property: MB, fails: ['4', '6', '8', '12', '9b', '9c', '9d', '9e', 'A', 'A1'], kind: paper, checked: true, source: 'section 2.7'}
 - {property: MB, fails: ['6b'], kind: paper, checked: true, source: 'section 2.9b'}

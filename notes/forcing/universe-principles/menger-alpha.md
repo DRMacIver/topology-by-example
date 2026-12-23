@@ -86,7 +86,8 @@ In V[G] choose for each a a countable S_a in lambda with a in V[G|S_a], and let 
 Given d, take xi with d <= d_xi everywhere and i with e(i) = xi, and let x = r_i. Let a be given. If i is in S_a, then b = d_xi is in F(a) and defeats a. Otherwise r_i is random over
 V[G|S_a], which contains a, and so avoids the null set {y : y and a_n agree below 2n for infinitely many n} (measure of the n-th set: 2^(-2n); Borel-Cantelli), coded in V[G|S_a]. So x and
 a_n agree below 2n for only finitely many n; let b equal d at these n and h elsewhere. Then b is in F(a) and defeats a. No hypothesis on c is used.
-This covers the extensions by kappa random reals, kappa >= aleph2 (in particular cell 6, power S and cell 9, power S, where c > aleph2 and 2.7 does not apply).
+This covers the extensions by kappa random reals with kappa >= d(V) (not every kappa >= aleph2; corrected after the third report). Its two uses, cell 6 power S and cell 9 power S,
+where c > aleph2 and 2.7 does not apply, have d(V) = aleph2.
 
 **2.7c Product lemma.** PROVED HERE [2R]. *Suppose c = aleph2 and H(n) are finite sets, |H(n)| >= 2, such that for every aleph1 members of prod H there is a member of prod H eventually
 different from all of them. Then MA\* fails.* Fix an injection c : prod H -> P(omega) and numbers h(n) increasing such that c(z) below h(n) determines z(0), ..., z(n) and conversely (blocks of
@@ -149,13 +150,16 @@ For b in V_alpha and the node s of l at the root, almost all successors j of s e
 MA* in 13, 13a: LEAN (`millerPrinciplesIn_miller`).
 
 **2.11 MG and MR in further models.**
-* *Reflection lemma.* PROVED HERE (standard). Let P be a countable-support iteration of length omega2 of proper posets of size aleph1 over CH (or a finite-support ccc iteration of
-  posets of size aleph1), so P has the aleph2-chain condition and V_alpha = V[G_alpha]. Let D be a set of reals in V[G] with name D'. For each alpha and each nice P_alpha-name tau of a real
-  (aleph1 of them under CH) the conditions deciding "tau in D'" contain a maximal antichain of size aleph1, inside some P_beta. The alpha < omega2 closed under tau -> beta form a club C,
-  and for alpha in C of cofinality omega1 every real of V_alpha has a P_gamma-name for some gamma < alpha, whose antichain lies in P_alpha; so D cap V_alpha is computed in V_alpha from
-  G_alpha, and is a member of V_alpha. In the same way, if D meets the hypothesis of MG (every interval partition has infinitely many intervals inside a member of D), choosing for each
-  name of a partition an antichain of conditions which name a witness gives a club of alpha at which D cap V_alpha is in V_alpha and meets the hypothesis of MG in V_alpha.
-  For aleph1 families D_xi the intersection of aleph1 such clubs is a club.
+* *Reflection lemma* (repaired after the third report: the earlier version assumed iterands of size aleph1, which fails for the tree poset R, and counted "aleph1 nice names of a real
+  under CH", which is false for proper posets that are not ccc). PROVED HERE [2R]. *Hypotheses:* P = P_omega2 is a countable-support iteration (or a finite-support ccc iteration), P has the
+  aleph2-chain condition, each V_alpha (alpha < omega2) satisfies CH, and every real and every antichain of size aleph1 of V[G] is captured before omega2. No bound on the size of the
+  iterands. (In Lean the first two are `csIter_hasAleph2CC` and `csIter_ch`, from `IsPicIn`, which R satisfies.)
+  *Proof.* Let D' name a set of reals. For each alpha, V_alpha satisfies CH, so there are names sigma_{alpha,i} (i < omega1) in V forced by 1 to enumerate the reals of V_alpha. For each choose a
+  maximal antichain A_{alpha,i} deciding "sigma_{alpha,i} in D'"; it has size at most aleph1 and lies in some P_beta, beta < omega2; let beta(alpha) be the supremum over i. The alpha closed
+  under beta form a club C. For alpha in C of cofinality omega1 every real of V_alpha lies in some V_gamma, gamma < alpha, so equals some sigma_{gamma,i}, and its membership in D is decided by the member
+  of G_alpha in A_{gamma,i}. The sequence of names and antichains is in V, so D cap V_alpha is in V_alpha. For the MG hypothesis choose in addition, for the names of interval partitions in the same lists,
+  antichains of conditions deciding a name (from the lists) of a witness in D, and close under these too; at alpha in the club of cofinality omega1, D cap V_alpha meets the hypothesis of MG in
+  V_alpha. For aleph1 families D_xi intersect aleph1 clubs; the sequence of traces lies in V_alpha because the sequence of names is in V. All uses in 2.11 satisfy these hypotheses.
 * *Generic reals at reflection stages.* PROVED HERE [2R]. Suppose, in an iteration as above, that for club many alpha of cofinality omega1 there is a stage beta >= alpha using Laver,
   Miller or Mathias forcing of V_beta, or the big-family poset of cell 4, and every iterand in [alpha, beta) is omega^omega-bounding (countable supports preserve this). Then MG holds.
   Fix the aleph1 families D_xi and alpha in the club of the reflection lemma, with T_xi = D_xi cap V_alpha in V_alpha. Since V_beta is an omega^omega-bounding
@@ -173,11 +177,11 @@ MA* in 13, 13a: LEAN (`millerPrinciplesIn_miller`).
   Bookkeeping: in `alternate A B` (ProperIteration/Alternate.lean) A is used at even stages and all limit ordinals are even (`mem_evens_of_isLimitOrdinal`, ProperModels/LimitStages.lean),
   and `limitMix` uses A at limits; so in the S rows beta = alpha. In the Q rows (bookkeeping only cofinal, `exists_book` in PartitionForcing/Hereditary.lean) beta is the next stage with
   the Laver, Miller or good poset, and the iterands in between are creature posets (bounding: `poset_bounding`, CreatureQSet/Proper.lean), the coding posets and Souslin-tree forcings.
-  So **MG holds** in 11, 11a, 13, 13a; in cell 1 power S (Mathias, Cohen/R; plain S is the coherent-tree model, not covered); in cell 2B power and plain, T and S (Mathias, Mathias/R); in cell 3 power S and plain S (big
+  So **MG holds** in 11, 11a, 13, 13a; in cell 1 power S (Mathias, Cohen/R) and, by the S-lemma of 2.14, in cell 1 plain T and plain S (the bases have t > aleph1; third report); in cell 2B power and plain, T and S (Mathias, Mathias/R); in cell 3 power S and plain S (big
   families, Cohen/R); in all six rows of cell 4; in all six rows of 6B; in 9 Q T and Q S; in all six rows of cell 10.
   In the Mathias, Cohen/R and big, Cohen/R models the Cohen stages are not bounding; there MG is used at stages alpha which are themselves Mathias (or big-family) stages, beta = alpha.
 * t <= h <= g gives MG in 4, 6, 6b, 7a, 8, 10, 12 (the numbered models with t > aleph1).
-* MR in 13, 13a: LEAN. MR in B, B1: Sacks forcing preserves P-points (PUBLISHED, not read). MR in the big-family models: LEAN (`FilterMiller.iter_generates`, `IsPPointIn.extend_fm`).
+* MR in 13, 13a: LEAN. MR in B, B1: Sacks forcing preserves P-points (PUBLISHED, not read). MR in the big-family models: LEAN for the power rows (`iter_reaping`; `souslinFree_reaping` for the S row); in the plain rows Lean proves it before the collapse, and 2.14 (a) carries it over (paper; label corrected after the third report). Likewise Al, SH in `realised_laver` and MA\* in `realised_miller` are LEAN only for the iteration, and pass to the plain T row through the S-lemma of 2.14.
   MR in Miller/R and Sacks/R: R adds no subsets of omega, so preserves P-points trivially; the limit steps are those of the general P-point library (`PPoint.LimitGenerate`, LEAN);
   Miller forcing preserves P-points (PUBLISHED, not read; used by the Lean proof of `millerPrinciplesIn_miller`).
 
@@ -228,9 +232,27 @@ countably many sequences.
 (b) If W = V[G] for an iteration P of length omega2 over a ground V with CH, and K is generic for an omega2-closed poset Q of V (not of W), then W[K] = V[K][G], and since Q adds no subsets of
 size aleph1 to V, the maximal antichains of size aleph1 of each P_alpha, and hence P itself up to a dense subset, are the same in V and V[K]. V[K] satisfies CH. So every proof of this note that
 works over a ground with CH by reflection to stages (2.4, 2.8-2.11, 2.12, 2.13) applies to W[K] = V[K][G] directly, and truth of MG, SH, MA\*, Al and Mp is kept too.
-For a collapse defined in W itself (b) does not apply as stated: W has c = aleph2, so it has no submodels of size aleph1 closed under countable sequences, and a reflection argument would have to
-be run with submodels taken in V. I did not check which of the two constructions the Lean plain rows use; where a plain row is the Lean model analysed directly (11, 13, 2, 3, B and
-the others named in the row table) this lemma is not needed.
+(b) is correct as stated, but it applies to none of the Lean plain rows (third report): the Lean collapse `collapseAleph2Poset W A` is defined in the final model W, and 14 of the
+30 plain rows use no collapse but force with a Souslin tree, which adds an omega1-sequence, so (a) does not apply to them either. The two lemmas below replace (b).
+(b') *Collapse in W.* PROVED HERE [2R]. Let W satisfy c = aleph2 and Q in W be closed under decreasing sequences of length at most omega1. Then a statement "for all A subset R, phi(A)",
+phi first order over (R, A) with quantifiers over reals, has the same truth value in W and W[K]. Proof: Q adds no reals and keeps aleph1, aleph2, so truth goes down. Conversely let q force that A'
+is a counterexample. Build in W a decreasing sequence q_alpha (alpha < omega2) below q which decides at each step one of the aleph2 pairs (formula, real parameters) for (R, A') and, when an
+existential statement is forced, a witness (no new reals); use closure at limits. Let A* = {x : some q_alpha forces x in A'}; by induction on formulas, some q_alpha forces phi(A', r) iff
+(R, A*) satisfies phi(r), so A* is a counterexample in W. aleph1 subsets of R are coded by one. For MG decide the reflected families D_xi*; for SH an omega-hitting H* of W contains an
+omega-hitting H' of size aleph1 which one q_alpha forces inside H; for MA* decide each F(a) entirely (aleph2 dense sets; |F(a)| <= aleph1). Al concerns filters on omega; Mp for sets of reals has
+the form of the scheme. In the positive cases the sequence is built below an arbitrary q, so density gives the conclusion in W[K].
+*S-lemma.* PROVED HERE [2R]. Let P in W have size at most aleph1, preserve aleph1 and add no reals (for example a Souslin tree). Then each of MR, MG, MA*, SH holds in W[P] iff it holds in W.
+Every set of at most aleph1 old reals in W[P] is covered by a set in W of size at most aleph1 (list the possible values, one for each condition and index). MR: an unreaped family of W stays
+one; conversely cover a family of W[P], closed under finite changes, by an old family of infinite sets of size aleph1. MG true in W: for t in P let D_xi^t = {a : some t' <= t forces a in D_xi}; these
+satisfy the MG hypothesis in W (all partitions are old); apply MG in W to these aleph1 families; the X obtained is almost inside a member of D_xi^t for each t, so a dense set of t' forces X almost
+inside a member of D_xi. SH true in W: H^t = {B : some t' <= t forces B in H} is omega-hitting; take H'_t inside it of size aleph1 omega-hitting and H' the union; H cap H' is forced to be omega-hitting.
+MA* true in W: F*(a) = {b : some t forces b in F(a)} has size at most aleph1, and a d for F* works for F. Failures in W persist: counterexamples keep their hypotheses (no new reals) and every candidate
+of size at most aleph1 of W[P] is covered by an old one. Al and Mp follow through SH, Hu => Al and MR, MG, MA* => Mp; their failures persist (countable spaces, sets of reals of W and countable
+sequences of open sets are old).
+Use in the Lean plain rows: the ten collapse rows (filterMiller, filterMiller_noTree, mathias_noTree, bigFamilies_cohen_noTree, laver_noTree, miller_noTree, noPartition_uniformity_noTree,
+partition_uniformity_noTree, noPartition_noTree, sacks_noTree) by (b'); the fourteen Souslin-pair rows (`realised_of_pair`) and the two coherent-tree rows (all_large_noTree, hechler_noTree)
+by the S-lemma; the four rows with no last step (random_martin, noSouslin_narrow, noSouslin_cohen, random_keeping) by direct analysis. With (b') and the S-lemma every plain-row value of section 6
+transferred from a power row stands.
 
 ## 3. Mp
 
@@ -357,7 +379,7 @@ Cells fix s, b, d, cov(M), non(M) (1 for aleph1, > for larger) as in the combina
 | t>aleph1 T | Z F | Z T | T 7a, F 6b | Z F | Z2 F | Z2 F |
 | t>aleph1 S | Z F | Z T | ? | Z F | Z2 F | Z2 F |
 | MA(aleph1) | Z F | Z T | Z2 F | Z F | Z2 F | Z2 F |
-| 1 | Z F | T pS; rest ? | T pT (7b), QT (2.9); rest ? | Z F | Z2 F | Z2 F |
+| 1 | Z F | T pS, lT, lS (lT, lS added after the third report: t > aleph1 in the base, S-lemma); rest ? | T pT (7b), QT (2.9), lT (2.9 for the base, S-lemma); F lS (2.7: cov(N) > aleph1, c = aleph2 in the base, kept by S); rest ? | Z F | Z2 F | Z2 F |
 | 2 | Z F | no model | no model | Z F | Z2 F | Z2 F |
 | 2B | Z F | T pT, lT, pS, lS; QT, QS ? | ? | Z F | Z2 F | Z2 F |
 | 3 | Z F | T pS, lS; rest ? | ? | Z F | Z2 F | Z F |
@@ -400,9 +422,10 @@ Mp fails: b = d <= r (3.1). MG fails by 2.4 (split the random coordinates into a
 **6.4 Cell 6B.** Al and SH true in 11a, 11 (LEAN `twoOne_of_laver`, `smallHittingIn_laver`) and in Laver/R (power and plain S): Laver and R have (H), so SH (2.12) and b > aleph1 give Al. [2R]
 Al and SH false in both Q rows: the measured-creature iterations add thin generic branches cofinally (2.13), so HS fails, and with b = c Al fails (4.7). [2R]
 Al false in plain T in a model outside the library: add aleph2 random reals (measure algebra) to Model 11. Random forcing is omega^omega-bounding, so d = aleph2 stays and aleph1 new
-functions are bounded by aleph1 old ones, so b = aleph2 stays. The old reals stay non-null (the measure algebra preserves outer measure; PUBLISHED, not read: Bartoszynski-Judah, Set Theory:
-on the structure of the real line, section 6.3), so non(N) = aleph1, and s <= non(N) and cov(M) <= non(N) (a non-null set is splitting; Rothberger) give s = cov(M) = aleph1; non(M) >= cov(N) = aleph2.
-The measure algebra is sigma-linked, so the Souslin tree of Model 11 survives; 2^aleph1 = c = aleph2; and no uncountable Q-set by 2.4 (the reals are the increasing omega1-union of the reals of
+functions are bounded by aleph1 old ones, so b = aleph2 stays. (Corrected after the third report: "the old reals stay non-null" does not give non(N) = aleph1, as Model 11 has aleph2 old reals.)
+The first omega1 random reals form a non-null set: a null set of the extension is coded on a countable set of coordinates, and a random real whose coordinate is below omega1 and outside that
+set avoids it. So non(N) = aleph1, and s <= non(N) and cov(M) <= non(N) (a non-null set is splitting; Rothberger) give s = cov(M) = aleph1; cov(N) = aleph2 (aleph1 null sets are coded on aleph1 coordinates),
+so non(M) >= cov(N) = aleph2. The measure algebra is sigma-linked, so the Souslin tree of Model 11 survives; 2^aleph1 = c = aleph2; and no uncountable Q-set by 2.4 (the reals are the increasing omega1-union of the reals of
 Model 11 extended by the random reals of a part of omega2). Borel's conjecture survives: Judah-Shelah-Woodin, The Borel conjecture, Ann. Pure Appl. Logic 50 (1990), PUBLISHED, not read (known
 to me as quoted in arXiv 2609.28669, proof of Theorem 2.9: random reals added to the Laver model keep the Borel conjecture). Then cov(N) = c >= b gives not Al (4.5), and 2.7, 2.12, 2.4,
 3.1 give MA\*, SH, MG, Mp false; MR fails as b > aleph1. The same over 11a (2^aleph1 = aleph3) needs the original proof checked; I list only the plain row.
@@ -481,12 +504,15 @@ so some intervals overlap.
   arbitrary subset of a compact set. **Stops at:** a sigma-compact subset of X around X cap K_s. Next: a version of 3.7 for A = X cap K, which needs A x Y Menger, the very question.
 * *(a2) MR + MG => Mp, counterexample side, in the candidate model D; 2026-12-23 00:07:59 to 00:09:54.* D: countable-support alternation over CH of Miller forcing and the poset T_H
   of trees inside prod H whose nodes beyond the stem have successor sets of large norm (|H(n)| growing fast). MG holds (2.11), MA\* fails (2.7c), MR is not proved (the preservation of
-  an ultrafilter through T_H is the gap recorded as a lead by the second referee). Test set: X = all T_H-generic branches g_beta. Finding (PROVED HERE in outline, one reader): if the
-  norms allow intersecting the successor sets with about n fixed halves at level n, X is not Menger. Take in V closed sets F_k = bodies of trees T'_k agreeing with T_H below level k and
-  using a fixed half E^k_n of H(n) at levels n >= k, S = complement of the union of the F_k, and f(y)(k) = the level at which y leaves T'_k (continuous on S). For z in V_beta a condition of
-  stage beta whose successor sets at level n lie in the halves E^k_n for all k with z(k) >= n and outside E^k_n at level z(k) + 1 forces f(g_beta) >= z from some k on; such conditions can be
-  placed at cofinally many stages beyond any condition of the iteration, so f[X] is dominating. So generic branches give no Menger counterexample directly; a counterexample would
-  need a Menger subset of the branches large enough to escape 3.8, and 3.9 excludes concentrated ones. **Stops at:** no Menger set of branches with uncountably many points outside every
+  an ultrafilter through T_H is the gap recorded as a lead by the second referee). Test set: X = all T_H-generic branches g_beta. (The outline given here first was wrong: f was not defined on all of X, since T'_k is itself a condition and later generic
+branches pass through it; repaired after the third report.) Repaired finding, PROVED HERE [2R]: *Case A, the norms tend to infinity along each condition* (as `IsCond.big` in the creature
+posets of the library): X is not Menger. Choose in V nested E^0_n inside ... inside E^n_n inside H(n), norm of E^k_n between k and k+1, and U^k_m = {y : y(n) not in E^k_n for some k <= n <= m},
+clopen, increasing in m. Each {U^k_m : m} covers X (a condition has successor sets of norm above k+1 from some level on, so by density each generic branch leaves E^k). Given increasing b in
+V_beta with b(n) >= n, put k(n) = min{k <= n : b(k) >= n}, which tends to infinity; the tree with successor sets E^{k(n)}_n at level n is a condition, so a later generic g passes through it, and
+if k <= n <= b(k) then g(n) is in E^{k(n)}_n inside E^k_n, so g is not in U^k_{b(k)} for any k. *Case B, a fixed threshold phi(n) for the norms at level n*, with d > aleph1: X is Menger
+(compactness gives for each k and stem s an m_k(s) such that no tree with stem s and norms >= phi lies in the complement of U^k_m; a bound b >= m_k(s) from V_alpha catches each branch added from
+alpha on infinitely often, and d > aleph1 handles the aleph1 branches of V_alpha). So the answer depends on which T_H is meant; for the creature posets of the library it is case A, so the
+generic branches give no Menger counterexample directly. **Stops at:** no Menger set of branches with uncountably many points outside every
   sigma-compact-centred G_omega1 set found. Next: X = branches g_beta with beta in a set chosen so that f[X] stays non-dominating for the aleph1 functions f of each stage (diagonal
   thinning), then test 3.8 for it.
 * *(b1) Mp in cell 10, power S and plain S (Miller/R), proof side; 2026-12-23 00:05:08 to 00:07:23.* MR and MG hold there (2.11), so MA\* suffices (3.3). The Lean proof of MA\* in
@@ -529,6 +555,9 @@ so some intervals overlap.
   (reals of V[G | A]) are not available because the Mathias-Prikry posets depend on the whole earlier generic. For the 2B Q rows (creature and tower posets), the only posets adding
   unbounded reals are the tower (Mathias-Prikry) stages, and their reals lie in a groupwise dense family only through its intersection with the tower filter, which can be empty.
   **Stops at:** neither an omega1-chain of Turing ideals nor an argument that the ultrafilters (tower filters) meet the traces.
+
+**Corrections after the third report (2026-12-23).** 7.6 (a2), the reflection lemma in 2.11, 2.14 (b) (replaced by (b') and the S-lemma), 6.4 (non(N)), 2.7b (kappa >= d(V)), five `kind: lean`
+labels in the values file, new values in cell 1 plain. The rule 'Mp, C2 => MG' had no proof here and is not used.
 
 ## 8. Suggested additions to the working list
 
