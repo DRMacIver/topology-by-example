@@ -152,7 +152,7 @@ forcing is Suslin ccc and codes are absolute, and collapsing S to its order type
 Apply the accumulation lemma to each at some stage. A condition q≤p that forces an accumulation point pulls back along the isomorphism. At limits of limits diamond gives A_d⊆d, and if this is not contained in a compact
 set, n(A_d) is added to the sets which the a_i must meet. The iteration has property K. Conclude as in Theorem G. QED
 
-## 7. A Souslin tree refutes K, and CH with a Souslin tree refutes N   (PROVED HERE, unchecked)
+## 7. A Souslin tree refutes K, and CH with a Souslin tree refutes N   (PROVED HERE, checked by a second reader: `perfect-normality-check-3.md`; its repairs are worked in)
 
 **Theorem S.** Let there be a Souslin tree.
 (a) There is a first countable sub-Ostaszewski space. Its one-point compactification is a compact S-space, so **K fails**.
@@ -167,8 +167,8 @@ We define a topology on Y_γ by recursion on limit γ. It is locally compact, ze
 1. if t has level γ, a limit of limits, every neighbourhood of t contains all points of pred(t) from some level on;
 2. every point of level γ is in the closure of every block of lower level.
 
-*Consequence of 1.* For a point s the set pred(s)∪{s} is compact, by induction on the level. So if pred(t)⊆Y_η, then pred(t) is closed in Y_η: a point of level β has the neighbourhood Y_{β+w}, which meets pred(t) in a compact set.
-If t≠u have level η, then pred(t)∩pred(u) has a greatest element, as nodes of limit level are determined by their predecessors. So pred(t)\pred(u) is closed in Y_η.
+*Consequence of 1.* For a point s the set pred(s)∪{s} is compact, by induction on the level. So pred(t) is closed in Y_η for t of level η: a point of level β has the neighbourhood Y_{β+w}, which meets pred(t) in a compact set.
+If t≠u have level η, then pred(t)∩pred(u) is empty or has a greatest element, as nodes of limit level are determined by their predecessors: let v be the longest common initial segment; if its height is ρ'+k with ρ' a limit, k<w, the greatest element is v|ρ'. So pred(t)\pred(u) is closed in Y_η.
 
 *First level.* It is discrete.
 
@@ -176,7 +176,7 @@ If t≠u have level η, then pred(t)∩pred(u) has a greatest element, as nodes 
 Let Y_η be the disjoint union of compact open sets W_n.
 * *η=γ+w.* Choose the W_n such that each has at most one point of S_γ, which is closed and discrete in Y_η. Let each Q_l be a union of sets W_n, chosen such that Q_l meets each block of level γ in an infinite set. There are countably many blocks, so this is possible.
   Then t_l is in the closure of each block of level γ and of each infinite set S_γ∩Q_l, whose points are in the closures of the lower blocks. So 2 holds, and 1 says nothing.
-* *η a limit of limits.* Put P_l=pred(t_l). For l≤n the sets W_n∩P_l\∪_{j<l}P_j are closed and disjoint. Extend them to a clopen partition G_{n,0},…,G_{n,n} of W_n, and let Q_l=∪_{n≥l}G_{n,l}. This contains P_l except for a compact set, which gives 1. As the points of P_l of level >β are in the closure of
+* *η a limit of limits.* Put P_l=pred(t_l). For l≤n the sets W_n∩P_l\∪_{j<l}P_j are closed and disjoint (pred(t_l)\pred(t_j) is closed). Extend them to a clopen partition G_{n,0},…,G_{n,n} of W_n, and let Q_l=∪_{n≥l}G_{n,l}. This contains P_l except for a compact set, which gives 1. As the points of P_l of level >β are in the closure of
   each block of level β, 2 holds too.
 
 *Every uncountable Y⊆X has co-countable closure.* Let D be the set of v with Y∩cone(v) countable, and E the set of u with no v≥u in D. D∪E is dense, so it contains a countable maximal antichain. All nodes of high level are above one of its members. As Y is uncountable, the antichain has a member u∈E.
@@ -195,7 +195,7 @@ Then each D_ζ gets an accumulation point, and X is countably compact. A closed 
 w1-sequence of subsets of w is constant from some point on, so some compact set contains S_γ or some Q_l has a pseudo-intersection as trace. (ii) With an unbounded family f_ξ and the sets below f_ξ in the partition (Q_l), a later point t is in the closure of the set below f_ξ for all large ξ, by the density in 2. So these sets do not get compact
 closures either. (iii) Keeping one proper map π_η:Y_η→w coherent modulo compact sets fails when a level is completed, since π must be almost constant on each of infinitely many Q_l. What is needed is a guess of the trace of D at stage η, as in section 12.
 
-## 8. Posets which destroy compact L-spaces and S-spaces   (PROVED HERE, unchecked)
+## 8. Posets which destroy compact L-spaces and S-spaces   (PROVED HERE, checked by a second reader: `perfect-normality-check-3.md`)
 Let X be a compact L-space. As in the introduction choose left-separated points x_α, α<w1, put F_α=cl{x_β : β<α}, so that Z=∪F_α is compact, and choose open U_α∋x_α with U_α∩F_α=∅ and open V_α∋x_α with cl V_α⊆U_α.
 Let X be a compact S-space. Choose right-separated points x_α and open U_α∋x_α with x_β∉U_α for β>α, and V_α as before. In both cases a set a⊆w1 is *free* if x_β∉V_α for α≠β in a. An uncountable free set gives an uncountable discrete subspace, which is impossible in X.
 Let P_X be the set of finite free sets, ordered by reverse inclusion.
@@ -238,7 +238,7 @@ conditions (s,Y) with s and the width fixed: otherwise a cluster point of bad co
 P*_X makes it not HL. QED
 *Cell 3.* Add the Mathias-Prikry posets of the notes, which keep an unbounded family of length w1, to an iteration with Souslin trees and P*_X. Property 1 gives b=aleph1<s with SH and L. I have not decided whether this universe has an uncountable Q-set, so **L holds in cell 3, plain S, or in cell 3, Q S.**
 
-## 9. L after forcing with a coherent Souslin tree, and after random reals   (PROVED HERE, unchecked)
+## 9. L after forcing with a coherent Souslin tree, and after random reals   (PROVED HERE, checked by a second reader: `perfect-normality-check-3.md`; its repairs are worked in)
 
 **Theorem 9.1. MA_{aleph1}(S)[S] implies L**, for every coherent Souslin tree S (nodes are functions on countable ordinals, and two nodes of one level differ at finitely many places). MA_{aleph1}(S) is Martin's axiom for aleph1 dense sets in the ccc posets P with P×S ccc.
 Published statement: Larson and Tall, "Locally compact perfectly normal spaces" (preprint), Lemma 8 (read), for first countable spaces, credited to Larson and Todorčević, "Katětov's problem". **Nobody here has read their proof**; the publisher's copy was refused. The proof below does not depend on it. No large cardinal and no closure of S under finite
@@ -265,8 +265,8 @@ For N the limit points lie in ∪U_α, which covers the space of section 1, and 
 
 *Step 1. In V[G] there is no compact Z=∪_{α<w1}F_α, with F_α closed and increasing, with a Radon probability λ and ε>0 such that λ(Z\F_α)≥ε for all α.*
 In V the null ideal of 2^{w1} has covering number >aleph1. This persists: let N_ν (ν<w1) name Baire null sets, given by null sets N_ν⊆2^κ×2^{w1}. By Fubini the set of y∈2^{w1} such that y∈N_ν with positive probability is null. So some y∈V is in none of these, and it is forced to avoid all N_ν.
-Choose compact K_α⊆Z\F_α with λ(K_α)>ε/2. In the measure algebra of λ, restricted to a subalgebra generated by aleph1 elements, which embeds in that of 2^{w1}, let k_α be the element of K_α. The joins of {k_α : α≥γ} decrease with γ and are constant from some γ on, with value w of measure ≥ε/2. Choose Baire sets representing the k_α, and y in the set
-representing w that avoids aleph1 null sets: representatives of zero meets of finitely many k_α, and for each γ the difference of w and a countable join of k_α, α≥γ. Then {α : y∈k_α} is uncountable and its k_α have nonzero finite meets. So uncountably many K_α have the finite intersection property, and a common point is in no F_α. Contradiction.
+Choose compact K_α⊆Z\F_α with λ(K_α)>ε/2. In the measure algebra of λ, restricted to a subalgebra generated by aleph1 elements, which embeds in that of 2^{w1}, let k_α be the element of K_α. The joins of {k_α : α≥γ} decrease with γ and are constant from some γ on, with value w of measure ≥ε/2. Choose Baire sets representing the k_α and a Baire set W for w. We need y∈W that avoids aleph1 null sets, namely the following and their translates by finite supports: replace each null set by the union of its translates by the
+elements of finite support in the countable set of coordinates on which it depends. This is null. The set of points not in W+(finite support) is null by the zero-one law. So by the covering number some y avoids all these sets, and a translate y+e∈W, e of finite support, avoids the original ones. (Repair by the referee.) The null sets are: representatives of zero meets of finitely many k_α, and for each γ the difference of w and a countable join of k_α, α≥γ. Then {α : y∈k_α} is uncountable and its k_α have nonzero finite meets. So uncountably many K_α have the finite intersection property, and a common point is in no F_α. Contradiction.
 
 *Step 2.* In V let X, x_α, U_α, V_α be names as in section 8, with an L-space X forced by 1 (otherwise work below a condition). Let e(α,β)∈R be the truth value of x_β∈V_α, for α<β. Let R_β be the complete subalgebra generated by e(α,β), α<β; its metric is separable. Let P be the set of finite functions p with p(β)∈R_β, μ(p(β))>1/2, and
 p(β)∧e(α,β)=0 for α<β in dom p. A stronger condition has a larger domain and smaller values.
@@ -405,11 +405,11 @@ subset of X_δ, so X is sub-Ostaszewski there, and stays so by section 3. By (*)
 **N fails**.
 In the *Q T rows of cells 1 and 5* the posets are sigma-centred with finite supports, so **K fails** by section 4. In the *T row with t>aleph1* K fails in 6b and 7a.
 
-## 12. N in rows with a Souslin tree: only countable sets matter   (PROVED HERE, unchecked)
+## 12. N in rows with a Souslin tree: only countable sets matter   (PROVED HERE, checked by a second reader: `perfect-normality-check-3.md`; its repairs are worked in)
 
 In the space of section 7 the uncountable sets are controlled by the Souslin tree. So to keep X countably compact in an extension one only has to catch countable sets.
 
-*The guess.* Let V satisfy diamond. For each limit of limits δ fix an enumeration b_δ=(b(0),b(1),…) of δ. It determines, by a rule fixed in advance, an increasing sequence δ_n<δ with limit δ and an increasing sequence K_n of compact open sets with union Y_δ, such that δ_n and K_n are computed from b(0),…,b(n) (we code compact open sets by ordinals and repeat terms
+*The guess.* Let V satisfy diamond. For each limit of limits δ fix an enumeration b_δ=(b(0),b(1),…) of δ. It determines, by a rule fixed in advance, an increasing sequence δ_n<δ with limit δ and an increasing sequence K_n of compact open sets with union Y_δ, such that δ_n and K_n are computed from b|n:=(b(0),…,b(n)) (we code compact open sets by ordinals and repeat terms
 if necessary). Using diamond choose h_δ:w→w such that for every chain of countable elementary submodels N_δ, δ<w1, there are stationarily many δ=N_δ∩w1 with the following property: for all F∈N_δ, F:[w1]^{<w}→w, we have F(b_δ|n)≤h_δ(n) for almost all n. In an extension say that *δ escapes N*, for N∩w1=δ, if
 for all F:[w1]^{<w}→w in N there are infinitely many n with F(b_δ|n)≤h_δ(n).
 
@@ -426,19 +426,29 @@ Proof. Standard fusion along a sequence cofinal in sup(N∩length). At step n, w
 
 *Posets with the one-step property.*
 1. *Posets which add no reals and are ccc, such as Souslin trees.* A function F:[w1]^{<w}→w is then given by names decided on countable sets. **This argument is not enough**: F can be a new object. But if W=V1[H] with H generic for such a poset over V1 and X is countably compact in V1, then it is so in W, because W has no new countable subsets of w1. So a last step of this kind is harmless.
-2. *Sacks and Miller forcing, and the partition posets.* Fusion: at each step there are countably many parts of the condition, each part is a condition in N, and it may be replaced by any stronger condition in N. For a part c and the name F let Φ_c(s) be a value of F(s) forced by some c'≤c. Choose n>m with Φ_c(b|n)≤h_δ(n) and the corresponding c'. Different parts may use different n.
-   For Miller trees the parts are the cones above the successors of the splitting nodes. For the partition posets fix a point y∈N of a part c. The parts of c are its intersections with the clopen annuli around y. In the limit condition q the points y chosen are dense. A member of the family that is not in N contains none of them, by point-countability, so it is nowhere dense in q.
-   Members in N are avoided by the parts at some step. So q is a condition. The generic real is none of the points y.
+2. *Sacks and Miller forcing, the partition posets and the promise posets.* **Lemma F (referee).** Let P be `FinitelyDecisive` (`Forcing/PartitionForcing/Poset.lean`): for a countable N and sets D_j⊆N∩P, j<w, dense in N, the sequence being in V, each p∈N∩P has q≤p with finite A_j⊆D_j predense below q. Then P has the one-step property.
+   Proof. For a name F∈N and m<w let D be the set of a∈N∩P which force F(b|n)≤h_δ(n) for some n>m. For c∈N∩P let Φ_c(s) be a value of F(s) forced by some extension of c. Some n>m has Φ_c(b|n)≤h_δ(n), and the extension can be taken in N. So D is dense in N; it is in V, though not in N. Take q for these sets and all dense sets of N. QED
+   This covers Sacks forcing, the partition posets (`supplies_thin_finitelyDecisive`) and the promise posets of the power rows (`supplies_promise_finitelyDecisive`).
+   Miller forcing: a condition is treated part by part, the parts being the cones above the successors of the splitting nodes. Different parts may use different n.
 3. *Wide trees.* Let all nodes of p beyond a level have at least 2k successors. Call a node t good if there are a finite tree of nodes above t with at least half of the successors at each node, and conditions with these end nodes as stems which decide a given integer name. If t is not good, more than half of its successors are not good, so the nodes which are not good form a condition above t.
    An extension of it decides the name, and its stem is good. Contradiction. So all nodes t beyond that level are good, and there is a finite bound Φ(s) for the value of F(s) under a condition which keeps the first levels. Choose n with Φ(b|n)≤h_δ(n). Before the next step pass to a level beyond which the successor numbers have grown enough.
-4. *The poset with big families (Z,S).* Let T be a finite set of nodes of S and ν an integer name. *For every finite colouring of w and every k there is a finite z above k on which the colouring is constant, such that each s∈T has some x⊆z, for which a condition with stem s∪x and below (Z,S) decides ν, and z contains a member of Z.* For Z restricted to one of the colours is big. For each s an extension of the condition with stem s and this restricted family
-   decides ν. Its stem is s∪x with x in this colour. Take the union z of these x and of the corresponding members of Z. By compactness finitely many such z are enough for all colourings with k colours. So one step of the fusion adds a finite set of members z to the new family, and has a finite bound Φ(s) for all values of ν=F(s) which are decided at these z.
-   Prune S such that only the deciding x are allowed. At step i use the name max(F_0,…,F_i), and choose n with Φ(b|n)≤h_δ(n). The generic set passes infinitely many steps. So it treats every F_j infinitely often.
+4. *The poset with big families.* (Proof by the referee, `perfect-normality-check-3.md` section 6, checked by me. The proof given here before had two gaps: conditions chosen for different nodes had families without a common refinement, and the union of the finite families was not a condition.)
+   A condition with stem o is a pair (Z,S), Z a big family of finite sets, S a set of end extensions of o, o∈S, such that for s∈S and s<z∈Z there is a nonempty x⊆z with s∪x∈S. (Z',S')≤(Z,S) if S'⊆S and each member of Z' contains one of Z.
+   *Lemma A.* Let Z be big, T finite, (Z,S(s)) a condition with stem s for s∈T, ν a name for an integer and D open dense. There are a big Z*, each member of which contains one of Z, and a set of "good" pairs (s,t), s∈T, s≠t∈S(s), with sets S(s,t)⊆S(s) and numbers m(s,t), such that
+   (i) ({z∈Z* : min z>m(s,t)},S(s,t)) is a condition with stem t, below (Z,S(s)), in D, and decides ν; (ii) for all k,m there is a finite set of finite z⊆(m,w) such that every k-colouring is constant on one of them, and each contains a member of Z and, for each s∈T, a nonempty x with (s,s∪x) good.
+   Proof. List all pairs (s,t) as e_0,e_1,…; put Z_0=Z. If some condition with stem t below (Z_n,{u∈S(s) : u extends t}), e_n=(s,t), is in D and decides ν, choose one, let Z_{n+1} be its family, S(s,t) its set of nodes, and call e_n good. Otherwise Z_{n+1}=Z_n. There is an ultrafilter U such that for A∈U and n<w the members of Z_n inside A form a big family.
+   For A∈U and m let W_n be a finite set of members of Z_n inside A∩(m+n,w) which handles all n-colourings, and Z^A=∪W_n. This is big, and all but finitely many of its members contain a member of Z_n. Put Z*=Z^w, m=0. This gives (i).
+   *For A∈U, m<w, s∈T there is a nonempty x⊆A∩(m,w) with (s,s∪x) good.* Let S'={u∈S(s) : u\s⊆A∩(m,w)}. (Z^A,S') is a condition. Some extension d is in D, decides ν and has a stem t≠s. Let e_n=(s,t). The members of the family of d *beyond some number* contain members of Z_n (a member far out can only contain members of Z^A that are far out). Keep only these. So e_n is good, and x=t\s.
+   For (ii) a k-colouring has a class A∈U. The union of a member of Z in A∩(m,w) and sets x as above for all s∈T is constant for the colouring. Now use compactness (`Big.finite`). QED
+   *One step.* Let F_0,F_1,… list the names in N, D_0,D_1,… the dense open sets in N. We construct in N, step by step, big families Z_i, finite sets T_i of nodes, T_0={o}, and conditions (Z_i,S_i(s)) with stem s∈T_i. At step i apply Lemma A, for each finite sequence a, to ν_a=max_{j≤i}F_j(a), D_0∩…∩D_i and T_i. Take the finite set 𝒵_i^a from (ii) for k=i, beyond all numbers used, and x(s,z)⊆z with
+   (s,s∪x) good for s∈T_i, z∈𝒵_i^a. Let Φ(a) be the largest of the values of ν_a decided at these good pairs. Φ∈N, so some n_i>n_{i-1} has Φ(b|n_i)≤h_δ(n_i). Fix a=b|n_i. Put T_{i+1}=T_i∪{s∪x(s,z)}, S_{i+1}(s)=S_i(s) for the old nodes, S_{i+1}(s∪x)=S(s,s∪x) for the new ones, and let Z_{i+1} be the members of Z* beyond all numbers used.
+   *Limit.* q=(Z_q,S_q), S_q=∪T_i, Z_q={z∪z' : z∈𝒵_i, z'∈𝒵_j, i<j}. Z_q is big: of k+1 late steps two have members of the same colour. If s<z∪z', then s∈T_{i+1}⊆T_j, so x(s,z')⊆z' gives a node. Let r≤q and i be given. Extend r so that its stem w meets I_j and a later I_l, j≥i, where I_j is the interval of step j. Then t=w∩(I_0∪…∪I_j) is a new node of step j, all nodes of r above w are in S_{j+1}(t), and the members of
+   the family of r beyond I_j contain members of Z_{j+1}. So r is compatible with a condition chosen at step j. Hence q is N-generic, and F_m(b|n_j)≤h_δ(n_j) for infinitely many j is forced, for each m. QED
 
 **Rows.** In each case V satisfies diamond, a Souslin tree S of V survives, and the last step for the plain row is harmless: a collapse adds no w1-sequences, and in the plain rows of cells 11 and 12 one tree of a pair with ccc product is forced last, and X is built from the other.
-* *Cell 4, power T and plain T* (big families), *cell 11, plain and power T* (partition posets and wide trees), *cell 12, plain and power T* (partition posets): **N fails.**
+* *Cell 4, power T and plain T* (big families), *cell 11, plain and power T* (partition posets, in the power row promise posets, and wide trees), *cell 12, plain and power T* (partition posets): **N fails.**
 
-*Not finished.* The same method should give the Q T rows of cells 4, 9, 11, 11P, 12, 12P and perhaps 10. The one-step property has to be proved for the coding posets.
+*Not finished.* (Partly done in `perfect-normality-2.md`, section 2.) The same method should give the Q T rows of cells 4, 9, 11, 11P, 12, 12P and perhaps 10. The one-step property has to be proved for the coding posets.
 * Cells 11, 11P, 12, 12P: a condition is a partial function undefined on almost all of some B_i. An extension which decides F(b|n) can lose points of the set B_δ needed in the limit. In the construction for cell 12P the next point z_{n+1} of B_δ is chosen after a bound h_{n+1}, and the library proves a preservation property for that situation (`PartitionQSet/Preserve.lean`). But it bounds almost all n, and
   the partition posets do not preserve that version (otherwise a partition would survive). I have not proved the version for infinitely many n: an extension may also shrink B_i to a B_i' whose first elements miss points z_j with j>n.
 * Cell 9: the poset with large norms has a bounding fusion in N, but the limit must also treat the points x_ξ, ξ≥δ, which are not in N. The bound Φ(s) should be uniform over the finitely many possible restrictions of these points. Not written.

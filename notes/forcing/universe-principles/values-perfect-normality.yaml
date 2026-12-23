@@ -37,8 +37,20 @@ variants:
 - {id: narrow-no-compact-l-space, values: '~BN, ~X, D, ~Hu, R, M, ~C, E, O, ~Co, L, ~K', kind: paper, checked: true, source: 'theorem 8.4, cell 7 plain S'}
 - {id: random-keeping-no-compact-l-space, values: '~BN, ~X, D, ~Hu, Me, ~R, M, ~C, E, O, ~Co, L, ~N, ~K', kind: paper, checked: true, source: 'theorem 9.3, cell 9 plain S'}
 - {id: random-keeping-no-compact-l-space-power, values: '~BN, X, D, ~Hu, Me, ~R, M, ~C, E, O, ~Co, L, ~N, ~K', kind: paper, checked: true, source: 'theorem 9.3, cell 9 power S'}
+# models of perfect-normality-2.md, which has had no second reader
+- {id: guess-qset-large-splitting-tree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K', kind: paper, source: 'perfect-normality-2.md, theorem 2.3, cell 3 Q T'}
+- {id: guess-qset-narrow-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K', kind: paper, source: 'perfect-normality-2.md, theorem 2.3, cell 7 Q T'}
+- {id: guess-qset-no-partition-uniformity-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K', kind: paper, source: 'perfect-normality-2.md, theorem 2.3, cell 11 Q T'}
+- {id: guess-qset-no-partition-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K', kind: paper, source: 'perfect-normality-2.md, theorem 2.3, cell 12 Q T'}
+- {id: lines-qset-partition-uniformity-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, Pa, ~L, ~N, ~K', kind: paper, source: 'perfect-normality-2.md, theorem 2.4, cell 11P Q T'}
+- {id: lines-qset-partition-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, ~Co, ~O, Pa, ~L, ~N, ~K', kind: paper, source: 'perfect-normality-2.md, theorem 2.4, cell 12P Q T'}
+- {id: guess-qset-narrow-no-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, L, ~N, ~K', kind: paper, source: 'perfect-normality-2.md, theorem 5.2, cell 7 Q S'}
+- {id: guess-narrow-no-compact-l-space, values: '~BN, ~X, D, ~Hu, R, M, ~C, E, O, ~Co, L, ~N, ~K', kind: paper, source: 'perfect-normality-2.md, theorem 5.2, cell 7 plain S'}
+- {id: guess-qset-large-splitting-no-compact-l-space, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, L, ~K', kind: paper, source: 'perfect-normality-2.md, theorem 3.3, cell 3 Q S'}
 principles:
 - {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
 - {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}
+- {code: OZ, name: an Ostaszewski space, definition: 'a locally compact, noncompact Hausdorff topology on omega_1 with open countable initial segments in which every closed set is compact or co-countable'}
 # Rules for the new codes, to be moved to rules: once the codes are accepted:
 #   'SO => ~K' (section 3, checked), '~O => SO' (theorem S(a)), 'CN => ~L' (published, Plebanek)
+#   'OZ => SO', 'OZ => ~N' (perfect-normality-2.md, theorem 5.1)

@@ -2,6 +2,7 @@
 
 import importlib.util
 import itertools
+import re
 import sys
 from pathlib import Path
 
@@ -63,6 +64,48 @@ def test_closure_and_names():
     with pytest.raises(ValueError, match="unknown property"):
         universe.literals("nothing")
     assert tool.implication(frozenset({("P", False), ("Q", True)})) == "P => Q"
+
+
+def remaining(capsys, questions, variants=()):
+    universe = tool.Universe("paper", DATA, EXTRA | {"open": questions, "variants": list(variants)})
+    # Leave the library's models out: only the variants count here.
+    universe.data = DATA
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
+        patch.setattr(tool.properties, "lean_theorems", dict)
+        assert tool.remaining(universe, None) == 0
+    return int(capsys.readouterr().out.splitlines()[1].split()[0])
+
+
+def test_open_questions(capsys):
+    question = {"values": "P, S", "realise": 30, "exclude": 40, "log": "notes", "stops": "a lemma"}
+    total = tool.Universe("paper", DATA, EXTRA).count(names=["P", "Q", "S"])
+    assert remaining(capsys, []) == total
+    assert remaining(capsys, [question]) == total - 2
+    variant = {"id": "v", "values": "~P, S", "kind": "paper"}
+    assert remaining(capsys, [question], [variant]) == total - 3
+    with pytest.raises(ValueError, match="not recorded in full"):
+        remaining(capsys, [question | {"exclude": 10}])
+    with pytest.raises(ValueError, match="is excluded"):
+        remaining(capsys, [question | {"values": "~P, ~S"}])
+    with pytest.raises(ValueError, match="realises"):
+        remaining(capsys, [question], [variant | {"values": "P, Q, S"}])
+
+
+@pytest.mark.integration
+def test_named_theorems_exist():
+    """Each rule counted as proved in Lean names a declaration of the library."""
+    import yaml
+
+    table = yaml.safe_load(tool.THEOREMS.read_text())
+    names = {item["theorem"] for item in table["rules"] + table["translations"]}
+    source = "\n".join(
+        path.read_text()
+        for folder in ("Theorems", "OpenProblems/Resolved")
+        for path in (ROOT / "lean/TopologyByExample" / folder).rglob("*.lean")
+    )
+    declared = set(re.findall(r"theorem (?:[\w.]+\.)?(\w+)", source))
+    assert {name for name in names if name.split(".")[-1] not in declared} == set()
 
 
 @pytest.mark.integration

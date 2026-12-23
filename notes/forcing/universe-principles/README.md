@@ -11,11 +11,11 @@ kept here. A manuscript may be older than its report, or contain newer sections 
 | Properties | Manuscript | Reports |
 |---|---|---|
 | F, Hp | [normality](normality.md) | [first](normality-check.md), [second](normality-check-2.md), [third](normality-check-3.md) |
-| L, N, K | [perfect normality](perfect-normality.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md), [third](perfect-normality-check-3.md) |
+| L, N, K | [perfect normality](perfect-normality.md), [further models](perfect-normality-2.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md), [third](perfect-normality-check-3.md) |
 | Mp, Al | [Menger and α-spaces](menger-alpha.md) | [first](menger-alpha-check.md), [second](menger-alpha-check-2.md) |
 | T, A, B, J, V, I | [compactness and convergence](compact-convergence.md) | [first](compact-convergence-check.md), [second](compact-convergence-check-2.md) |
 | B | [property B](property-B.md) | none |
-| I | [property I](property-I.md), attempts and partial results | none |
+| I | [property I](property-I.md), [the case s = c](property-I-2.md) | none |
 | Tr and the principles | [axioms](axioms.md) | [first](axioms-check.md), [second](axioms-check-2.md) |
 
 These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

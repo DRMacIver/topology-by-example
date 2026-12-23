@@ -34,6 +34,7 @@ import universe_properties as properties  # noqa: E402
 from topology_by_example.modelcount import count_models  # noqa: E402
 
 PRINCIPLES = properties.ROOT / "notes/forcing/universe-principles.yaml"
+THEOREMS = properties.ROOT / "notes/forcing/universe-theorems.yaml"
 VALUES = properties.ROOT / "notes/forcing/universe-principles"
 LEVELS = ("lean", "ordinary", "checked", "paper")
 Literal = tuple[str, bool]
@@ -58,10 +59,13 @@ def level(item: dict) -> int:
 def load_principles() -> dict:
     """The principles and their rules, with the values files of the manuscripts added."""
     extra = yaml.safe_load(PRINCIPLES.read_text())
+    extra["theorems"] = yaml.safe_load(THEOREMS.read_text())["rules"]
     for path in sorted(VALUES.glob("values-*.yaml")):
         found = yaml.safe_load(path.read_text()) or {}
         for part in ("principles", "rules", "recorded", "variants"):
             extra[part] = (extra.get(part) or []) + (found.get(part) or [])
+    # A manuscript may describe a principle again under the same code.
+    extra["principles"] = list({item["code"]: item for item in reversed(extra["principles"])}.values())[::-1]
     return extra
 
 
@@ -98,10 +102,14 @@ class Universe:
 
     @cached_property
     def clauses(self) -> set[Clause]:
+        """The rules with a named Lean theorem and, above that level, the others."""
         result = set()
-        for item in self.data["rules"] + self.extra["rules"]:
-            if level(item) > self.level:
-                continue
+        items = list(self.extra.get("theorems", []))
+        if self.level > 0 or not items:
+            items += [
+                item for item in self.data["rules"] + self.extra["rules"] if level(item) <= self.level
+            ]
+        for item in items:
             left, right = item["rule"].split("=>")
             negated = [(name, not value) for name, value in self.literals(left)]
             for conclusion in self.literals(right):
@@ -225,6 +233,37 @@ def models(universe: Universe, arguments: argparse.Namespace) -> int:
     return 0
 
 
+def remaining(universe: Universe, arguments: argparse.Namespace) -> int:
+    """Combinations which are neither excluded, nor realised, nor part of a recorded open question."""
+    names = universe.properties
+    total = universe.count(names=names)
+    clauses = universe.cnf()
+    realised = {
+        tuple(values[name] for name in names)
+        for values in universe.models.values() if all(name in values for name in names)
+    }
+    for values in realised:
+        clauses.append(tuple(-universe.number(item) for item in zip(names, values, strict=True)))
+    questions = universe.extra.get("open", [])
+    for item in questions:
+        values = universe.literals(item["values"])
+        if min(item["realise"], item["exclude"]) < 30 or not item["log"] or not item["stops"]:
+            raise ValueError(f"the attempts on {item['values']} are not recorded in full")
+        try:
+            universe.close(dict(values))
+        except ValueError:
+            raise ValueError(f"{item['values']} is excluded") from None
+        for key, known in universe.models.items():
+            if all(known.get(name) is value for name, value in values):
+                raise ValueError(f"model {key} realises {item['values']}")
+        clauses.append(tuple(-universe.number(literal) for literal in values))
+    project = [universe.index[name] for name in names]
+    left = count_models(clauses, len(universe.names), project)[0]
+    print(f"{total} combinations allowed, {len(realised)} realised in full")
+    print(f"{left} are not accounted for by {len(questions)} open questions")
+    return 0
+
+
 def undecided(universe: Universe, arguments: argparse.Namespace) -> int:
     """For each row and value: forced, both seen in models, one seen, or neither."""
     further = [name for name in universe.names if name not in universe.exact]
@@ -264,6 +303,16 @@ def targets(universe: Universe, arguments: argparse.Namespace) -> int:
     return 0
 
 
+def unproved(universe: Universe, arguments: argparse.Namespace) -> int:
+    """The rules at this level which do not follow from the named Lean theorems."""
+    base = Universe("lean", universe.data, universe.extra)
+    with Solver(name="g4", bootstrap_with=base.cnf()) as solver:
+        for clause in sorted(universe.clauses, key=lambda c: (len(c), implication(c))):
+            if solver.solve(assumptions=[-base.number(literal) for literal in clause]):
+                print(implication(clause))
+    return 0
+
+
 def definitions(universe: Universe, arguments: argparse.Namespace) -> int:
     for item in universe.extra["principles"]:
         missing = [word for word in ("lean", "model") if word not in item]
@@ -274,7 +323,7 @@ def definitions(universe: Universe, arguments: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    commands = {item.__name__: item for item in (count, models, undecided, targets, definitions)}
+    commands = {item.__name__: item for item in (count, models, remaining, undecided, targets, unproved, definitions)}
     parser.add_argument("command", choices=commands)
     parser.add_argument("--level", choices=LEVELS, default="paper")
     parser.add_argument("--size", type=int, default=2, help="the most literals in a target")

@@ -1,0 +1,154 @@
+# The Lean theorem behind each implication between properties of universes, read by
+# tools/universe_rows.py. A rule of universe-properties.yaml, universe-principles.yaml or a file
+# values-*.yaml counts as proved in Lean only if it follows from the rules listed here.
+#
+# Written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+rules:
+- {rule: 'ch => ~L', theorem: TopologyByExample.UniverseProperty.ch_imp_not_L}
+- {rule: 'ch => ~Co', theorem: TopologyByExample.UniverseProperty.ch_imp_not_Co}
+- {rule: 'binary-souslin-tree => ~L', theorem: TopologyByExample.UniverseProperty.SouslinTree_imp_not_L}
+- {rule: 'splitting-number-aleph-one, ~ch => ~I', theorem: TopologyByExample.UniverseProperty.splittingNumber_eq_and_not_ch_imp_not_I}
+- {rule: 'D, ~BN => ~I', theorem: TopologyByExample.UniverseProperty.D_and_not_BN_imp_not_I}
+- {rule: 'BN => ~L', theorem: TopologyByExample.UniverseProperty.BN_imp_not_L}
+- {rule: 'martins-axiom-sigma-centred, ~ch => ~Pa', theorem: TopologyByExample.UniverseProperty.TC_and_not_ch_imp_not_Pa}
+- {rule: 'dominating-number-aleph-one => ~Mp', theorem: TopologyByExample.UniverseProperty.dominatingNumber_eq_imp_not_Mp}
+- {rule: 'tower-number-continuum => ~Mp', theorem: TopologyByExample.UniverseProperty.TC_imp_not_Mp}
+- {rule: '~bounding-number-aleph-one, continuum-aleph-two => ~Mp', theorem: TopologyByExample.UniverseProperty.not_boundingNumber_eq_and_C2_imp_not_Mp}
+- {rule: '~meagre-covering-aleph-one, continuum-aleph-two => ~Mp', theorem: TopologyByExample.UniverseProperty.not_meagreCoveringNumber_eq_and_C2_imp_not_Mp}
+- {rule: '~Me => ~Mp', theorem: TopologyByExample.UniverseProperty.not_Me_imp_not_Mp}
+- {rule: 'ch => BN', theorem: TopologyByExample.UniverseProperty.ch_imp_BN}
+- {rule: '~ch => ~BN', theorem: TopologyByExample.UniverseProperty.not_ch_imp_not_BN}
+- {rule: 'continuum-power-aleph-one => ~X', theorem: TopologyByExample.UniverseProperty.two_pow_aleph_one_eq_imp_not_X}
+- {rule: '~continuum-power-aleph-one => X', theorem: TopologyByExample.UniverseProperty.not_two_pow_aleph_one_eq_imp_X}
+- {rule: 'splitting-number-aleph-one => D', theorem: TopologyByExample.UniverseProperty.splittingNumber_eq_imp_D}
+- {rule: '~splitting-number-aleph-one => ~D', theorem: TopologyByExample.UniverseProperty.not_splittingNumber_eq_imp_not_D}
+- {rule: 'tower-number-aleph-one => ~C', theorem: TopologyByExample.UniverseProperty.towerNumber_eq_imp_not_C}
+- {rule: '~tower-number-aleph-one => C', theorem: TopologyByExample.UniverseProperty.not_towerNumber_eq_imp_C}
+- {rule: 'bounding-number-aleph-one => ~Hu', theorem: TopologyByExample.UniverseProperty.boundingNumber_eq_imp_not_Hu}
+- {rule: '~bounding-number-aleph-one => Hu', theorem: TopologyByExample.UniverseProperty.not_boundingNumber_eq_imp_Hu}
+- {rule: 'dominating-number-aleph-one => ~Me', theorem: TopologyByExample.UniverseProperty.dominatingNumber_eq_imp_not_Me}
+- {rule: '~dominating-number-aleph-one => Me', theorem: TopologyByExample.UniverseProperty.not_dominatingNumber_eq_imp_Me}
+- {rule: 'meagre-covering-aleph-one => ~R', theorem: TopologyByExample.UniverseProperty.meagreCoveringNumber_eq_imp_not_R}
+- {rule: '~meagre-covering-aleph-one => R', theorem: TopologyByExample.UniverseProperty.not_meagreCoveringNumber_eq_imp_R}
+- {rule: 'meagre-uniformity-aleph-one => ~M', theorem: TopologyByExample.UniverseProperty.meagreUniformityNumber_eq_imp_not_M}
+- {rule: '~meagre-uniformity-aleph-one => M', theorem: TopologyByExample.UniverseProperty.not_meagreUniformityNumber_eq_imp_M}
+- {rule: 'borel-conjecture => Z', theorem: TopologyByExample.UniverseProperty.BC_imp_Z}
+- {rule: 'martins-axiom-aleph-one => Co', theorem: TopologyByExample.UniverseProperty.MA1_imp_Co}
+- {rule: 'binary-souslin-tree => ~O', theorem: TopologyByExample.UniverseProperty.SouslinTree_imp_not_O}
+- {rule: 'martins-axiom-aleph-one => O', theorem: TopologyByExample.UniverseProperty.MA1_imp_O}
+- {rule: 'ch => Pa', theorem: TopologyByExample.UniverseProperty.ch_imp_Pa}
+- {rule: 'martins-axiom-aleph-one => L', theorem: TopologyByExample.UniverseProperty.MA1_imp_L}
+- {rule: 'martins-axiom-aleph-one => N', theorem: TopologyByExample.UniverseProperty.MA1_imp_N}
+- {rule: 'diamond => ~N', theorem: TopologyByExample.UniverseProperty.Dia_imp_not_N}
+- {rule: 'martins-axiom-aleph-one => K', theorem: TopologyByExample.UniverseProperty.MA1_imp_K}
+- {rule: 'tower-number-continuum => T', theorem: TopologyByExample.UniverseProperty.TC_imp_T}
+- {rule: 'splitting-number-aleph-one, continuum-power-aleph-one => ~T', theorem: TopologyByExample.UniverseProperty.splittingNumber_eq_and_two_pow_aleph_one_eq_imp_not_T}
+- {rule: 'pfa, tower-number-continuum => A', theorem: TopologyByExample.UniverseProperty.PF_and_TC_imp_A}
+- {rule: 'diamond => ~A', theorem: TopologyByExample.UniverseProperty.Dia_imp_not_A}
+- {rule: 'pfa, tower-number-continuum => B', theorem: TopologyByExample.UniverseProperty.PF_and_TC_imp_B}
+- {rule: 'diamond => ~B', theorem: TopologyByExample.UniverseProperty.Dia_imp_not_B}
+- {rule: 'oca => J', theorem: TopologyByExample.UniverseProperty.OC_imp_J}
+- {rule: 'martins-axiom-aleph-one, nsv-tower => ~J', theorem: TopologyByExample.UniverseProperty.MA1_and_NT_imp_not_J}
+- {rule: 'sigma-centred-nsv-tower, martins-axiom-sigma-centred, ~ch => ~J', theorem: TopologyByExample.UniverseProperty.NS_and_TC_and_not_ch_imp_not_J}
+- {rule: 'cohen-two-columns => V', theorem: TopologyByExample.UniverseProperty.CT_imp_V}
+- {rule: 'diamond => ~V', theorem: TopologyByExample.UniverseProperty.Dia_imp_not_V}
+- {rule: 'diamond-for-stationary-systems => Hp', theorem: TopologyByExample.UniverseProperty.DS_imp_Hp}
+- {rule: 'binary-souslin-tree, martins-axiom-sigma-centred, continuum-aleph-two => ~Hp', theorem: TopologyByExample.UniverseProperty.SouslinTree_and_TC_and_C2_imp_not_Hp}
+- {rule: '~O, ~E => ~Hp', theorem: TopologyByExample.UniverseProperty.not_O_and_not_E_imp_not_Hp}
+- {rule: 'C => N', theorem: TopologyByExample.UniverseProperty.C_imp_N}
+- {rule: 'E => J', theorem: TopologyByExample.UniverseProperty.E_imp_J}
+- {rule: 'X => ~V', theorem: TopologyByExample.UniverseProperty.X_imp_not_V}
+- {rule: 'tower-number-continuum => ~V', theorem: TopologyByExample.UniverseProperty.TC_imp_not_V}
+- {rule: '~Hu => ~Al', theorem: TopologyByExample.UniverseProperty.not_Hu_imp_not_Al}
+- {rule: 'diamond-for-stationary-systems => F', theorem: TopologyByExample.UniverseProperty.DS_imp_F}
+- {rule: 'martins-axiom-sigma-centred, ~ch => ~F', theorem: TopologyByExample.UniverseProperty.TC_and_not_ch_imp_not_F}
+- {rule: 'miller-principles => Mp', theorem: TopologyByExample.UniverseProperty.MR_and_MG_and_MB_imp_Mp}
+- {rule: 'laver-principles => Al', theorem: TopologyByExample.UniverseProperty.SH_and_Hu_imp_Al}
+- {rule: 'oca => Tr', theorem: TopologyByExample.UniverseProperty.OC_imp_Tr}
+- {rule: 'BN => X', theorem: TopologyByExample.UniverseProperty.BN_imp_X}
+- {rule: 'BN => D', theorem: TopologyByExample.UniverseProperty.BN_imp_D}
+- {rule: 'BN => ~C', theorem: TopologyByExample.UniverseProperty.BN_imp_not_C}
+- {rule: 'BN => ~Me', theorem: TopologyByExample.UniverseProperty.BN_imp_not_Me}
+- {rule: 'BN => ~M', theorem: TopologyByExample.UniverseProperty.BN_imp_not_M}
+- {rule: 'BN => I', theorem: TopologyByExample.UniverseProperty.BN_imp_I}
+- {rule: 'BN => ~Mp', theorem: TopologyByExample.UniverseProperty.BN_imp_not_Mp}
+- {rule: 'BN => ~Al', theorem: TopologyByExample.UniverseProperty.BN_imp_not_Al}
+- {rule: 'BN => ~Tr', theorem: TopologyByExample.UniverseProperty.BN_imp_not_Tr}
+- {rule: 'BN => Pa', theorem: TopologyByExample.UniverseProperty.BN_imp_Pa}
+- {rule: 'X => E', theorem: TopologyByExample.UniverseProperty.X_imp_E}
+- {rule: 'X => T', theorem: TopologyByExample.UniverseProperty.X_imp_T}
+- {rule: 'X => J', theorem: TopologyByExample.UniverseProperty.X_imp_J}
+- {rule: 'C => ~D', theorem: TopologyByExample.UniverseProperty.C_imp_not_D}
+- {rule: 'C => Hu', theorem: TopologyByExample.UniverseProperty.C_imp_Hu}
+- {rule: 'C => R', theorem: TopologyByExample.UniverseProperty.C_imp_R}
+- {rule: 'C => ~E', theorem: TopologyByExample.UniverseProperty.C_imp_not_E}
+- {rule: '~D => M', theorem: TopologyByExample.UniverseProperty.not_D_imp_M}
+- {rule: '~D => Me', theorem: TopologyByExample.UniverseProperty.not_D_imp_Me}
+- {rule: 'Hu => M', theorem: TopologyByExample.UniverseProperty.Hu_imp_M}
+- {rule: 'Hu => Me', theorem: TopologyByExample.UniverseProperty.Hu_imp_Me}
+- {rule: 'R => Me', theorem: TopologyByExample.UniverseProperty.R_imp_Me}
+- {rule: 'R => ~Z', theorem: TopologyByExample.UniverseProperty.R_imp_not_Z}
+- {rule: 'Z => Hu', theorem: TopologyByExample.UniverseProperty.Z_imp_Hu}
+- {rule: 'K => Hu', theorem: TopologyByExample.UniverseProperty.K_imp_Hu}
+- {rule: 'Co => O', theorem: TopologyByExample.UniverseProperty.Co_imp_O}
+- {rule: 'L => O', theorem: TopologyByExample.UniverseProperty.L_imp_O}
+- {rule: 'Pa => ~Me', theorem: TopologyByExample.UniverseProperty.Pa_imp_not_Me}
+- {rule: 'F => E', theorem: TopologyByExample.UniverseProperty.F_imp_E}
+- {rule: 'SL => ~I', theorem: TopologyByExample.UniversePrinciple.SL_imp_not_I}
+- {rule: 'D, ~BN => SL', theorem: TopologyByExample.UniversePrinciple.D_and_not_BN_imp_SL}
+- {rule: 'BN => ~SL', theorem: TopologyByExample.UniversePrinciple.BN_imp_not_SL}
+- {rule: 'C2, ~D => ~SL', theorem: TopologyByExample.UniversePrinciple.C2_and_not_D_imp_not_SL}
+- {rule: 'DS => Dia', theorem: TopologyByExample.UniversePrinciple.DS_imp_Dia}
+- {rule: 'Dia => BN', theorem: TopologyByExample.UniversePrinciple.Dia_imp_BN}
+- {rule: 'Dia => ~O', theorem: TopologyByExample.UniversePrinciple.Dia_imp_not_O}
+- {rule: 'BN => TC', theorem: TopologyByExample.UniversePrinciple.BN_imp_TC}
+- {rule: 'BN => ~C2', theorem: TopologyByExample.UniversePrinciple.BN_imp_not_C2}
+- {rule: 'C2, C => TC', theorem: TopologyByExample.UniversePrinciple.C2_and_C_imp_TC}
+- {rule: 'TC, ~BN => C', theorem: TopologyByExample.UniversePrinciple.TC_and_not_BN_imp_C}
+- {rule: 'PF => OC', theorem: TopologyByExample.UniversePrinciple.PF_imp_OC}
+- {rule: 'PF => Co', theorem: TopologyByExample.UniversePrinciple.PF_imp_Co}
+- {rule: 'PF => ~NT', theorem: TopologyByExample.UniversePrinciple.PF_imp_not_NT}
+- {rule: 'OC => O1', theorem: TopologyByExample.UniversePrinciple.OC_imp_O1}
+- {rule: 'O1 => J', theorem: TopologyByExample.UniversePrinciple.O1_imp_J}
+- {rule: 'NS => NT', theorem: TopologyByExample.UniversePrinciple.NS_imp_NT}
+- {rule: 'MR => ~Hu', theorem: TopologyByExample.UniversePrinciple.MR_imp_not_Hu}
+- {rule: 'MR => ~R', theorem: TopologyByExample.UniversePrinciple.MR_imp_not_R}
+- {rule: 'MG => Me', theorem: TopologyByExample.UniversePrinciple.MG_imp_Me}
+- {rule: 'MB => Me', theorem: TopologyByExample.UniversePrinciple.MB_imp_Me}
+- {rule: 'BN => MR', theorem: TopologyByExample.UniversePrinciple.BN_imp_MR}
+- {rule: 'BN => SH', theorem: TopologyByExample.UniversePrinciple.BN_imp_SH}
+- {rule: 'O1 => Hu', theorem: TopologyByExample.aleph_one_lt_boundingNumber_of_ocaAleph1}
+- {rule: 'BN => ~O1', theorem: TopologyByExample.not_ocaAleph1_of_ch}
+- {rule: 'O1, NT => NS', theorem: TopologyByExample.NSVTowers.existsSigmaCentredNSVTower_iff_of_ocaAleph1}
+- {rule: 'Co, NT => NS', theorem: TopologyByExample.NSVTowers.existsSigmaCentredNSVTower_iff_of_martinsAxiom}
+- {rule: 'C, O1 => ~NT', theorem: TopologyByExample.NSVTowers.not_existsNSVTower_of_ocaAleph1}
+- {rule: 'BN => NT', theorem: TopologyByExample.NSVTowers.existsNSVTower_of_ch}
+- {rule: 'BN => ~NS', theorem: TopologyByExample.NSVTowers.not_existsSigmaCentredNSVTower_of_ch}
+- {rule: 'BN => ~CT', theorem: TopologyByExample.CompactHausdorff.Cohen.not_hypothesis_of_ch}
+- {rule: 'BE => ~CT', theorem: TopologyByExample.CompactHausdorff.Cohen.not_hypothesis_of_boundingNumber_eq_continuum}
+- {rule: 'TC => ~CT', theorem: TopologyByExample.CompactHausdorff.Cohen.not_hypothesis_of_towerNumber_eq_continuum}
+- {rule: 'X => ~CT', theorem: TopologyByExample.CompactHausdorff.Cohen.not_hypothesis_of_continuum_lt_two_power_aleph_one}
+- {rule: 'BL => ~Tr', theorem: TopologyByExample.OpenProblems.Solutions.RemainderSlaloms.exists_not_isTrivial_of_boundedLocalization}
+- {rule: 'LC, Hu, ~E => ~Hp', theorem: TopologyByExample.ConeSpaces.LindelofCones.exists_corsonCompactum}
+- {rule: 'CN, ~E => ~Hp', theorem: TopologyByExample.ConeSpaces.NullCofinalityAlephOne.exists_corsonCompactum}
+- {rule: 'SP, ~E => ~Hp', theorem: TopologyByExample.ConeSpaces.SlalomProperty.exists_corsonCompactum}
+- {rule: 'CN => SP', theorem: TopologyByExample.ConeSpaces.NullCofinalityAlephOne.slalomProperty}
+- {rule: 'SP => LC', theorem: TopologyByExample.ConeSpaces.SlalomProperty.strongLindelofCones}
+- {rule: '~O => LC', theorem: TopologyByExample.ConeSpaces.strongLindelofCones_of_souslinTree}
+- {rule: 'UL, LC => ~Hp', theorem: TopologyByExample.ConeSpaces.LadderUniformisation.exists_corsonCompactum}
+- {rule: 'UL => ~F', theorem: TopologyByExample.ConeSpaces.LadderUniformisation.not_collectionwiseHausdorff}
+# The equivalence of each exact property with its set-theoretic form.
+translations:
+- {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
+- {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
+- {property: D, theorem: TopologyByExample.UniverseProperty.D_iff}
+- {property: C, theorem: TopologyByExample.UniverseProperty.C_iff}
+- {property: Hu, theorem: TopologyByExample.UniverseProperty.Hu_iff}
+- {property: Me, theorem: TopologyByExample.UniverseProperty.Me_iff}
+- {property: R, theorem: TopologyByExample.UniverseProperty.R_iff}
+- {property: M, theorem: TopologyByExample.UniverseProperty.M_iff}
+- {property: E, theorem: TopologyByExample.UniverseProperty.E_iff}
+- {property: Z, theorem: TopologyByExample.UniverseProperty.Z_iff}
+- {property: Co, theorem: TopologyByExample.UniverseProperty.Co_iff}
+- {property: O, theorem: TopologyByExample.UniverseProperty.O_iff}
+- {property: Pa, theorem: TopologyByExample.UniverseProperty.Pa_iff}
