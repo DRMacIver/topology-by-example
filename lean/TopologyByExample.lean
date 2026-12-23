@@ -180,6 +180,7 @@ public import TopologyByExample.Forcing.AlphaModels.SummablePoset
 public import TopologyByExample.Forcing.AlphaModels.SummableReals
 public import TopologyByExample.Forcing.AlphaModels.SummableStems
 public import TopologyByExample.Forcing.AlphaModels.ThinSets
+public import TopologyByExample.Forcing.AlphaModels.TowerHitting
 public import TopologyByExample.Forcing.AlphaModels.TraceFair
 public import TopologyByExample.Forcing.AxiomConsistency
 public import TopologyByExample.Forcing.BorelGuesses.Model

@@ -109,6 +109,7 @@ bundles:
 rules:
 - {rule: 'UT => ~J', kind: lean}
 - {rule: 'BN, ~O => ~A', kind: lean}
+- {rule: 'C => ~Al', kind: lean}
 - {rule: 'BN, ~O => ~SA', kind: paper, checked: true}
 - {rule: 'PW => OC', kind: lean}
 - {rule: 'PW => J', kind: lean}
@@ -233,3 +234,13 @@ open:
     Realising, a coding of the Q-set which keeps omega-hitting families while the set does not become
     strong measure zero. Excluding, choosing one escape for aleph_1 thin sets from the uniformly
     continuous codes that the Q-set gives.
+- values: 'I, ~D'
+  realise: 39
+  exclude: 44
+  log: >-
+    property-I-10.md, section 11, with the entry as worded in property-I-check-15.md, section 4;
+    further attempts in property-I-11.md and property-I-12.md
+  stops: >-
+    Realising, lifting the threads of length omega_1 in the first infinite level to convergent sequences,
+    and doubled closed sets larger than points of a level. Excluding, destroying the convergent sequences
+    whose terms have uncountable character in a space built by doubling points at countable levels.
