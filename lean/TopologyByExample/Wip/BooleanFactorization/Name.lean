@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.BooleanFactorization.Order
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # One ground name for all quotients of a complete embedding
@@ -53,18 +54,9 @@ def quotientName : ForcedPosetData M P where
     have hq := ((i.mem_quotientSet h).mp hv).1
     exact fun x hx ↦ ZFSet.mem_sUnion.mpr ⟨_, hq, hx⟩
 
-private theorem ext_poset {A : Set ZFSet.{u}} [TransitiveModel A] {S T : ForcingPoset A}
-    (hp : S.P = T.P) (hl : S.le = T.le) (ho : S.one = T.one) : S = T := by
-  cases S
-  cases T
-  cases hp
-  cases hl
-  cases ho
-  rfl
-
 /-- The name evaluates to the original quotient, including its order and top. -/
 theorem quotientName_eval : i.quotientName.eval hG = i.quotient hG :=
-  ext_poset ((i.quotientName.eval_P hG).trans (ForcingPoset.val_relationName hG _ _))
+  ForcingPoset.ext_fields ((i.quotientName.eval_P hG).trans (ForcingPoset.val_relationName hG _ _))
     ((i.quotientName.eval_le hG).trans (i.val_orderReductions hG))
     ((i.quotientName.eval_one hG).trans (val_check hG.one_mem _))
 

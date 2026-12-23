@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Wip.BooleanReflection.LevyResult
 public import TopologyByExample.Wip.BooleanRenumber.Countable
 public import TopologyByExample.Wip.BooleanRenumber.Successor
+import TopologyByExample.Forcing.Boolean.Equality
 
 /-!
 # Renumbering by the collapse to the first uncountable cardinal
@@ -53,21 +54,6 @@ theorem countable_conditions (ha : A ∈ M) :
     obtain ⟨β, hb, he⟩ := exists_bound_of_isCountableIn_aleph1 (dom_mem hp) hi hd
     exact ⟨β, hb, fun i _ a _ h => he i (mem_dom.mpr ⟨a, h⟩)⟩
 
-private theorem poset_ext {P Q : ForcingPoset M} (hp : P.P = Q.P)
-    (ho : P.one = Q.one) (he : ∀ x y, P.Le x y ↔ Q.Le x y) : P = Q := by
-  have hl : P.le = Q.le := by
-    ext z
-    constructor
-    · intro hz
-      obtain ⟨x, _, y, _, rfl⟩ := mem_prod.mp (P.le_subset hz)
-      exact (he x y).mp hz
-    · intro hz
-      obtain ⟨x, _, y, _, rfl⟩ := mem_prod.mp (Q.le_subset hz)
-      exact (he x y).mpr hz
-  cases P
-  cases Q
-  exact ForcingPoset.mk.injEq .. |>.mpr ⟨hp, hl, ho⟩
-
 /-- The original countably closed CH forcing is literally the special case
 of the general collapse with target the old internal powerset of ω. -/
 theorem poset_eq_collapsePoset (M : Set ZFSet.{u}) [TransitiveModel M] :
@@ -76,7 +62,7 @@ theorem poset_eq_collapsePoset (M : Set ZFSet.{u}) [TransitiveModel M] :
   have ha := powersetIn_mem (M := M) omega_mem
   have he : conditions M (aleph1In M) (powersetIn M omega) = (collapsePoset M).P :=
     countable_conditions ha
-  refine poset_ext he rfl fun _ _ => ?_
+  refine ForcingPoset.ext_le he rfl fun _ _ => ?_
   rw [le_iff, he, collapsePoset_le_iff]
 
 theorem size_aleph1 (ht : θ ∈ M) (hc : IsCardinalIn M θ) (hw : omega ∈ θ)
