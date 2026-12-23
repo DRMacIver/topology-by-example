@@ -4,7 +4,7 @@ Labels: PROVED HERE (one author, no second reader), PUBLISHED (read here), MEMOR
 
 ## 0. Errors first, and the result
 
-**Superseded in part by section 7: Tr holds in models of all six rows of cell 10 (paper proof, no second reader); the reduction of 6B Q in section 5 is wrong.**
+**Superseded in part by section 7: Tr holds in models of all six rows of cell 10 (paper proof, no second reader); the reduction of 6B Q in section 5 is wrong. Section 8: Tr also in both rows of 6B Q (paper outline, no second reader).**
 
 1. **The time asked for was not reached.** I worked about 20 minutes on realising Tr, about 6 minutes on refuting it (the refutation reasoning is interleaved with the other approaches and not separately clocked), and 2 minutes on 6B Q. Section 6 gives the `date` stamps. I stopped because each line ended at a step that I could neither prove nor refute.
 2. *axioms-13 5.3* "cov(M) = aleph1 is not proved, and I expect it to fail", and "I recall a theorem (MEMORY)": both are replaced by **Lemma P** (1.1): with SP the value is cov(M) > aleph1, and the cell-10 iteration of axioms-13 is excluded.
@@ -129,7 +129,7 @@ Add the coding posets of `RandomGuess` with bookkeeping. Two things are needed.
 
 **Dominating reals kill "a splits intervals over M"** for every ground real a (PROVED HERE). Given a, infinite and coinfinite, let f(m) be the next element after m of the complement of a. If r dominates f and I_n = [r(n), r(r(n)) + 1), then I_n is not inside a for almost all n, and min I_n -> infinity. (This is the known fact that block splitting has the value max(b, s): cited in perfect-normality-check-7.) With b > aleph1 no family of aleph1 reals keeps the property. *So the rank step fails at limits which are infinite sets, and must fail.*
 What the ranks do give (PROVED HERE): Laver forcing keeps the version for sequences with |I_n| <= h(min I_n), h in M increasing. At a node of positive rank the sets attached to the successors either have min -> infinity, or have bounded size and, along infinitely many successors chosen in M, a finite limit set (the root) and remainders with min -> infinity; a contains some root, then the remainders of infinitely many successors; go on by rank.
-*This does not help Q(T, Y):* there a name of a set is read at a front whose number of nodes is not bounded in terms of min I_n. So 6B Q needs an invariant kept by Laver forcing and by Q(T, Y), and the choice of axioms-11 is excluded. **6B Q stays open.**
+*This does not help Q(T, Y):* there a name of a set is read at a front whose number of nodes is not bounded in terms of min I_n. So 6B Q needs an invariant kept by Laver forcing and by Q(T, Y), and the choice of axioms-11 is excluded. **6B Q stays open** *(superseded by section 8)*.
 
 ### 7.7 The questions of the commission
 
@@ -151,5 +151,81 @@ All six: ~BN, D, ~Hu, Me, ~R, ~M, ~C, ~Co, ~Z, C2, ~TC, Tr, ~OC, ~PF, ~O1, ~Pa; 
 * 05:17:26 start; 05:18:50 files read again; 05:23:10 MS, the entropy argument and the refutation by small ultrafilters found; 05:23:57 - 05:24:57 the library's cell 10; 05:27:28 (E) for the coding posets and 6B Q; 05:29:18 closure and numerical test done; then writing.
 * Realising, refuting and 6B Q were worked on together, about 12 minutes in all by the clock. **The 24 further minutes on the refutation were not spent**, since the positive result makes a refutation impossible.
 * No Lean, no data file changed, no web search in this session.
+
+## 8. Cell 6B, Q rows: Tr is realised (supersedes section 5, 7.6 last line, and the 6B paragraph in 7.7)
+
+Status: PROVED HERE as a paper proof in outline; 8.3 and 8.4 are the new preservation steps and have no second reader.
+
+### 8.0 Errors and corrections first
+
+1. *7.6, 7.7 "6B Q stays open", "needs an invariant kept by Laver forcing and by Q(T, Y)".* I looked for an invariant of splitting type. The right one is **non(N) = aleph1**: it gives s = aleph1 and cov(M) = aleph1 at once. It was excluded only because random forcing stood at E2. MS keeps random reals random (7.2), so it can be used now. It is also the invariant of the library's own model of these rows (`MeasuredModel/Final.lean`, `RandomKept`: Laver forcing alternating with measured splitting posets), where I have not determined the value of Tr.
+2. *7.2 does not contain the version of MS for good models*, that is, for K^delta and for points t. It is needed here and is given in 8.2.
+3. *axioms-11 2.7, "Next: prove that Laver forcing keeps the summable form"* is done in 8.3.
+
+### 8.1 The invariant and the model
+
+Notation of axioms-11 2.1-2.4: P(j), w(j), weights, the tower K^delta, x_l, the one-sided posets Q(T, Y). Let N be countable, delta = N cap omega1.
+
+**(I) for N, a, K:** a is random over N, and for every Borel function psi in N, psi(z) = (psi_j(z))_j with psi_j(z) a weight on P(j) of mass <= 1, the sum over j of w(j)^c psi_j(a)(K_j) is finite for all c. (So: K escapes N[a].)
+
+*Ground.* Under CH take K = K^delta of Lemma 2.1. For psi in N the integral of psi_j(z) over z is a weight in N. So the expected sum is finite, and almost every a satisfies (I) for the countably many psi. Fix such a point a_delta in V for each delta.
+
+**Model.** Over L, countable support, length omega2: Silver forcing on E1, MS on E2; elsewhere, each cofinally often, Laver forcing, the two-step posets "a Laver real T, then Q(T, Y)" with bookkeeping for Y, and R in the S row. If every iterand keeps (I) in the form with interpretations (axioms-11 (N'1), (N'2)), then each a_delta stays random, so V cap 2^omega is not null.
+
+*Easy iterands.* R adds no reals. Silver forcing has the Sacks property: approximate psi_j by step functions with error 2^(-j) off a set of measure 2^(-j); at most j + 1 candidates remain for each j, and their mean is a function in N.
+
+### 8.2 MS keeps (I), and keeps points t off weights
+
+*Counting.* Suppose for each J and each sequence sigma of subsets of P(i), i < J, a condition and so a sequence of weights nu^(J, sigma) is chosen in N. At the place j there are at most N_j = (j+1) prod_(i<j) 2^(P(i)) pairs with J <= j, and N_j <= w(j) as k_j grows fast. The average b_j over these pairs is a weight of N. So the tails sum_(j >= J) w(j)^c nu^(J, K|J)_j(K_j) are at most tails of sum w(j)^(c+1) b_j(K_j), and tend to 0 as J grows. With a: choose the condition as a Borel function of z in N; then b_j(z) is a Borel function in N, and (I) applies.
+
+*Step.* As in 7.2, with this event: "a avoids the tests from m_0 on, and for the names psi^i, i <= n, the sums from j_i on are below theta_n". Let u be a node at which the event has positive conditional probability. For each J and sigma = K|J the event with the sums cut at J is closed and has positive probability at a. The Claim of 7.2, applied to it, gives for almost every such z a condition T'(J, sigma, z) in D cap N under which it has probability >= 1 - eps. By the counting, for J large the expected tail from J on is at most eps^2 at z = a. So under T'(J, K|J, a), which is in N, the event with theta_(n+1) = theta_n + eps has probability >= 1 - 2 eps. The rest is as in 7.2.
+*Points.* The same without a and with a point t, t(m) <= r(m), in place of K: "sum v(m)^c nu_m(t(m)) finite for all weights in M" ((T) of axioms-11 2.6). There are at most (m+1) prod_(i<m) (r(i)+1) <= v(m) strings to count, for almost all m.
+*So the tower argument is not disturbed by MS:* x_l is in K^delta for l >= delta, and stays off the narrow slaloms of N[G].
+
+### 8.3 Laver forcing keeps (I)
+
+Let S in N be a Laver tree. A name psi of a sequence of Borel functions is determined by the numbers r(j, U, v) = integral over U of psi_j(z)(v), U clopen, v in P(j). By pure decision (finitely many colours) and fusion, S has a pure extension in N such that at each node t above the stem the tree above the i-th successor decides the first i of these numbers up to 2^(-i), and the values converge along the successors. (This is LEAN `RandomKept/Reading.lean` for measures of open sets.) The limits at t define psi^t in N, again Borel functions with values weights of mass <= 1, and psi^(t i) -> psi^t weakly, that is, integrals over clopen sets converge. The same is done for the indicator functions of clopen tests C_m, with limits c^t_m of integral <= 2^(-m).
+
+**Fatou.** If f_i >= 0 converge weakly to f on 2^omega, then liminf f_i <= f almost everywhere, since the integral of liminf f_i over U is at most lim of the integrals of f_i over U.
+
+*Step.* For z, J, sigma let F_i(z) = sum_(m >= m_0) c^(t i)_m(z) + sum_(j < J) w(j)^c psi^(t i)_j(z)(sigma_j), and F the same at t. The first sums have uniformly small tails in the mean, so F_i -> F weakly. By Fatou, for almost every z there is i = i(J, sigma, z) >= J with F_i(z) <= F(z) + eps; choose it in N. Then (J, sigma, z) -> psi^(t i)(z) is in N, and by the counting of 8.2 the tail from J on at z = a, sigma = K|J tends to 0. So **infinitely many successors t i satisfy: total sum at (a, K) for psi^(t i) <= total sum for psi^t + 2 eps.** Keep these. With finitely many names at a node, new ones entering with late thresholds, and with summable eps, this gives a Laver condition q. Dense sets of N are met because a pure extension of S in N has a bar of nodes above which the tree lies below a member of D (LEAN `Front.lean`); the bar is inherited.
+Along a generic branch each C_m and each psi_j is decided, up to small errors, at some node; then c_m is 0 or 1 at a. As the sums stay below a bound < 1 from the thresholds on, a is in no C_m for m >= m_0, and the sums for psi are finite. QED
+
+### 8.4 Q(T, Y) keeps (I)
+
+By (I), K escapes N[a], so all choices which depend on a *in a Borel way* have fixed points in a narrow slalom of N[a], hence off K at late places. Work as in axioms-11 Prop. 2.4 (a), with N[a] in place of M for the choice of label sets, and with all trees p_i in N. (Properness, (E) and Lemma 2.3 are as there. They hold for each countable N with the parameters, since one may use a good N' containing N; so (E) and (I) need not be joined.)
+State at an end node u: under the branch measure of p_i above u, the event av(a) ("no test from m_0 on contains a") has probability >= 1/2.
+1. *Thinning to av.* The set of branches b on which av(a) holds, and on which the conditional probability of av(a) given b|n is >= 1 - eps for all n >= n*, is closed after cutting off an open set of small measure, has measure >= 1/4 for n* late, and is defined from a in N[a]. By LEAN `Tree.lean` (measure >= 1/8; one unit of the norm at each node) and compactness there is a pure thinning all of whose branches lie in it. Its fixed points are given in N[a].
+2. *Weights.* In the thinned tree, psi_j(a) (rounded) has few values, so by the homogeneity argument (S2) of axioms-11, applied in N[a], it is decided by the nodes of length j + 1. The labels carrying too much weight on K_j form a tiny part of a label set. They are removed; by (F3) this creates no new fixed points. This is the only step which depends on K.
+3. *Next tree.* At a late level n' each remaining node u' has probability >= 1 - eps for av(a) in p_i above u'. **Claim:** for almost every z with this property some pure p' <= p_i|u' in N, all of whose nodes at some level lie below members of D, has av(z) with probability >= 1 - 2 sqrt(eps) above u'. *Proof.* Otherwise let A be a closed set of positive measure of exceptions. Put A_b = {z in A : av(z) at b}. The closed set C = {b : lambda(A_b) >= (1 - sqrt eps) lambda(A)} has measure >= 1 - sqrt(eps). Thin p_i|u' purely into C, and extend purely into D. All branches of the result are in C, so by Fubini some z in A of positive measure have av(z) with probability >= 1 - 2 sqrt(eps). QED
+   So p' is chosen as a Borel function of z from a countable family of N, and the state at u' is as required.
+4. *Bookkeeping of levels.* As in axioms-11 2.3: the end n' of a block is a function in N[a] of its beginning, one candidate for each beginning n in T; the union over n <= j of the fixed points at level j is a narrow slalom of N[a]. So for late n nothing in K is fixed, and (R0), (R1*) hold for x_l, l >= delta. Each block costs a bounded number of units, and the norms of p_i exceed any bound at late levels.
+
+### 8.5 The values
+
+* **Tr** by Theorem T'': Silver forcing on E1, MS on E2. (E): Silver, MS, R as above; Laver forcing, Report 8, 4a; Q(T, Y), axioms-11 2.4 (b).
+* **Q-set** by Q(T, Y) (~E), so 2^aleph1 = c = aleph2 (~X). **b, d, non(M) > aleph1** by Laver reals.
+* **s = cov(M) = aleph1:** both are <= non(N) = aleph1 (Rothberger for cov(M); a real random over N splits the infinite sets of N, `SuppliedRates/Splitting.lean`).
+* **Z** (Borel's conjecture): axioms-11 2.6 with Laver for Mathias reals. The tail keeps (T): Silver and Laver forcing by the Laver property, MS by 8.2 (Points), Q(T, Y) by 2.6 (ii), T being a Laver real over a model containing r. (I) is not needed there jointly.
+* ~Pa since d > aleph1. Souslin trees: MS by (Meet), the others as in axioms-11 2.6; R in the S row.
+
+List: ~BN, D, Hu, Me, ~R, M, ~C, ~Co, Z, C2, ~TC, Tr, ~PF, ~Pa, ~X, ~E, with ~O (T) or O (S). `tools/universe_rows.py` (level paper): no conflict, each list fixes one row, and neither had a model of Tr. Not written to a data file.
+
+### 8.6 The questions of the commission
+
+* *(a)* No measured poset has to give Borel's conjecture. Laver forcing gives it and b > aleph1, and it keeps the same invariant as MS.
+* *(b)* T'' needs no splitting property. The mix with Laver forcing affects the coding posets only through (I) and Lemma 2.3.
+* *(c)* Z together with a Q-set gives none of the principles for ~Tr, if the above is right: P-points of character aleph1 are destroyed by Silver and MS reals, localisation (LB) by MS (no ties), and towers which give nontrivial automorphisms cannot exist by Tr itself.
+
+### 8.7 Points for a referee
+
+1. 8.4 as a whole, above all the passage from N to N[a] in step 2 and the candidates in step 4. 2. 8.3: convergence of all numbers at once, and the Borel choice of i. 3. 8.2: the closed event and the Claim. 4. That (T) for Laver in place of Mathias reals was only stated, not written out, in axioms-11 2.7.
+
+### 8.8 Log (from `date`)
+
+* 05:32:46 start (reading the library's model of the rows begins); 05:33:34 the invariant and 8.2-8.4; 05:36:01 closure check; 05:36:30 end of the mathematical work; then writing.
+* 6B Q in earlier sessions: 05:06:50 - 05:08:21 (section 5), and a part of 05:24:57 - 05:27:28 (7.6), not separately clocked.
+* **The 30 minutes for each side were not reached:** about 4 minutes by the clock in this session, all on one approach to realising. No separate approach to refuting was run or clocked, since the positive argument was found first.
+* No Lean, no data file changed, no web search.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

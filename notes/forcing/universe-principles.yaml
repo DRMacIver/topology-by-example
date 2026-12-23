@@ -109,6 +109,7 @@ bundles:
 rules:
 - {rule: 'UT => ~J', kind: lean}
 - {rule: 'BN, ~O => ~A', kind: lean}
+- {rule: 'MR, Me => PT', kind: lean}
 - {rule: 'CP, UF => K', kind: lean}
 - {rule: '~M => LC', kind: lean}
 - {rule: 'SH => HS', kind: lean}
