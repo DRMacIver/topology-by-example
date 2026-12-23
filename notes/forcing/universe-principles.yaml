@@ -5,8 +5,10 @@
 # A missing name means that the definition is still to be written.
 # exact: an equivalent condition on cardinals.
 principles:
+- {code: FM, name: "Martin's axiom for filling posets", lean: FillingAxiom.FillingMartinAxiom}
 - {code: LS, name: the splitting principle, lean: SplittingCompacta.SupportedSplitting, model: SupportedSplittingIn.exists_sentence}
-- {code: LC, name: Lindelof cones, lean: ConeSpaces.StrongLindelofCones, note: 'with the selection property used for Q-sets'}
+- {code: LC, name: Lindelof cones, lean: ConeSpaces.LindelofCones}
+- {code: LP, name: Lindelof cones with the selection property, lean: ConeSpaces.StrongLindelofCones}
 - {code: SP, name: the slalom property, lean: ConeSpaces.SlalomProperty}
 - {code: UL, name: ladder uniformisation, lean: ConeSpaces.LadderUniformisation}
 - {code: BL, name: bounded localisation, lean: SetTheory.BoundedLocalization}
@@ -108,6 +110,7 @@ rules:
 # Values in particular models, in the form used in universe-properties.yaml, with the same kinds as
 # the rules. A model is a number or the name of a Lean theorem beginning with realised_.
 recorded:
+- {property: FM, holds: [realised_largeTowerNumber_noTree], kind: lean, source: 'exists_ctm_fillingMartinAxiom_largeTowerNumber'}
 - {property: I, fails: ['10'], kind: lean, source: 'EfimovSplitting.not_trilemma_of_martinsAxiom_and_splittingNumber'}
 - {property: SL, holds: ['10'], kind: lean, source: 'exists_ctm_model10_splitting'}
 # Further models, each with the values known there.

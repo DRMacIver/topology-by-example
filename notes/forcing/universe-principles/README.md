@@ -10,12 +10,12 @@ kept here. A manuscript may be older than its report, or contain newer sections 
 
 | Properties | Manuscript | Reports |
 |---|---|---|
-| F, Hp | [normality](normality.md) | [first](normality-check.md), [second](normality-check-2.md), [third](normality-check-3.md) |
-| L, N, K | [perfect normality](perfect-normality.md), [further models](perfect-normality-2.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md), [third](perfect-normality-check-3.md) |
+| F, Hp | [normality](normality.md) | [first](normality-check.md), [second](normality-check-2.md), [third](normality-check-3.md), [fourth](normality-check-4.md) |
+| L, N, K | [perfect normality](perfect-normality.md), [further models](perfect-normality-2.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md), [third](perfect-normality-check-3.md), [fourth](perfect-normality-check-4.md) |
 | Mp, Al | [Menger and α-spaces](menger-alpha.md) | [first](menger-alpha-check.md), [second](menger-alpha-check-2.md) |
 | T, A, B, J, V, I | [compactness and convergence](compact-convergence.md) | [first](compact-convergence-check.md), [second](compact-convergence-check-2.md), [third](compact-convergence-check-3.md) |
 | B | [property B](property-B.md) | none |
-| I | [property I](property-I.md), [the case s = c](property-I-2.md) | none |
+| I | [property I](property-I.md), [the case s = c](property-I-2.md) | [second paper](property-I-check.md) |
 | Tr and the principles | [axioms](axioms.md) | [first](axioms-check.md), [second](axioms-check-2.md) |
 
 These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

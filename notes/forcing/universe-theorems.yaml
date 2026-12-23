@@ -133,12 +133,21 @@ rules:
 - {rule: 'CN, ~E => ~Hp', theorem: TopologyByExample.ConeSpaces.NullCofinalityAlephOne.exists_corsonCompactum}
 - {rule: 'SP, ~E => ~Hp', theorem: TopologyByExample.ConeSpaces.SlalomProperty.exists_corsonCompactum}
 - {rule: 'CN => SP', theorem: TopologyByExample.ConeSpaces.NullCofinalityAlephOne.slalomProperty}
-- {rule: 'SP => LC', theorem: TopologyByExample.ConeSpaces.SlalomProperty.strongLindelofCones}
-- {rule: '~O => LC', theorem: TopologyByExample.ConeSpaces.strongLindelofCones_of_souslinTree}
+- {rule: 'SP => LP', theorem: TopologyByExample.ConeSpaces.SlalomProperty.strongLindelofCones}
+- {rule: '~O => LP', theorem: TopologyByExample.ConeSpaces.strongLindelofCones_of_souslinTree}
 - {rule: 'UL, LC => ~Hp', theorem: TopologyByExample.ConeSpaces.LadderUniformisation.exists_corsonCompactum}
 - {rule: 'UL => ~F', theorem: TopologyByExample.ConeSpaces.LadderUniformisation.not_collectionwiseHausdorff}
 - {rule: 'LS => ~A', theorem: TopologyByExample.OpenProblems.SplittingCompacta.op1340_of_splittingPrinciple}
 - {rule: 'LS => ~B', theorem: TopologyByExample.OpenProblems.SplittingCompacta.op1343_of_splittingPrinciple}
+- {rule: '~O => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_binarySouslinTree}
+- {rule: 'BN, ~O => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_binarySouslinTree}
+- {rule: 'SO => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_exists}
+- {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
+- {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
+- {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
+- {rule: 'LP => LC', theorem: TopologyByExample.ConeSpaces.StrongLindelofCones.lindelofCones}
+- {rule: 'LP, ~E => ~Hp', theorem: TopologyByExample.ConeSpaces.StrongLindelofCones.exists_corsonCompactum}
+- {rule: 'LC, Hu => LP', theorem: TopologyByExample.ConeSpaces.LindelofCones.strong}
 # The equivalence of each exact property with its set-theoretic form.
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
