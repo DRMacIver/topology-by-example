@@ -1,5 +1,11 @@
 # Lean plan: L fails with (PN): the rows with t > aleph1, and cells 1 Q and 5 Q, without Souslin trees
 
+The [three endpoints](../../../lean/TopologyByExample/Forcing/PnRows/Rows.lean)
+and [Canjar extension](../../../lean/TopologyByExample/Forcing/CanjarNodes/Model.lean)
+are now in the library. The work log below retains the original directory
+names. The files from `PnRows3`, `PnRows4` and `PnRows5` moved to
+`Forcing/PnRows` and `Forcing/CoveredNodes`.
+
 23 December 2026. Mathematics: `perfect-normality-16.md` ("16, x.y") with the repairs of `perfect-normality-check-22.md`;
 9 = `perfect-normality-9.md`. DONE = compiled with `--wfail`. READ = statement read in the library. CLAIM = my argument, no second
 reader, not in Lean. Line numbers for work not done are guesses from files of similar content, not measurements.
@@ -73,19 +79,19 @@ is such a class (`exists_groundClass`), so (PN) for it is definable (`exists_def
 
 It covers both cases of 16, 3.2. Not in it: conditions with definite second part are dense, E is uncountable below some p', ccc.
 
-## 5. `thin` for the class of section 3   (OPEN; state of 23 Dec 2026, 06:38 UTC)
+## 5. Thinning for the class of section 3 (complete)
 The specialising poset is not used: for a general tree order (2^{<w} with uncountably many branches) it need not have countable traces, and catching is then not known to be kept.
-Files in `Wip/PnRows3`, all built with `--wfail`:
+Files in `Forcing/PnRows`, all built with `--wfail`:
 - `Blocks` (413): `exists_blocks` (root and blocks), `IsBlocks.exists_few` (subfamily with countably many traces, dichotomy for each pair of numbers).
 - `FamilyPoset` (378): finite sets of indices of incomparable blocks; `exists_amalgam`, `exists_settles` (input of `isTight_extend`), `hasCCC_familyPoset`, `isThinTree_blocks`.
 - `CatchStep` (185): `catches_extend_of_traces` (a ccc poset with countable traces keeps catching).
 - `OnePoset` (368): `exists_extend_eq` (two generic extensions are one).
 - `Thinning` (233): `exists_thin_of_injective`; not needed here, but used by `Wip/PnAronszajn`.
-Still to prove (nothing written):
+The four remaining steps are proved in the library.
 1. `HasCountableTraces V (familyPoset ..)` from `Few`: for a countable set C of conditions take gamma above all its indices. The trace of z on C depends only on z below gamma and on the finite set of
    pairs of numbers and representatives (from `Few`) of the blocks of z from gamma on.
 2. Some generic filter has an unbounded union J: otherwise a maximal antichain gives one bound for all indices k with {k} compatible with a member of it (ccc).
-3. `NodeClass` gets the clause that every pair (r, starts M k) caught in M is caught in N (one more set parameter in `Form`).
+3. `NodeClass` keeps all ground relations catching `starts M ∅`. This suffices for `reading_of_catches`. The set `caughtRows` supplies the parameter in `Form`.
 4. `isThinning_nodeClass (hS : IsGroundNodes M.carrier S) (hs : IsSplittingNodes M.carrier S) (hc : CatchesTasks M.carrier S) : IsThinning M (NodeClass M S)`:
    blocks, few, extension, `isTight_extend`; `reading` from `reading_of_catches`, `linked` from `linked_of_isTight` (as in `compactLSpaceIn_of_catches`); then `exists_extend_eq`.
 
@@ -131,15 +137,15 @@ The library builds its books inside the proofs (`exists_stems_extension`), so th
 | 3 | `reading` and `linked` give `covered` (b); transfer (c) | | 883, DONE |
 | 4 | thinning from f | | 233, DONE; not needed for 5b in the new design |
 | 5a | class Nice, definability of (PN) | | 426, DONE |
-| 5b | `IsThinning` for `NodeClass` | section 5 | 1344 DONE; OPEN: steps 1-4 of section 5 |
+| 5b | `IsThinning` for `NodeClass` | section 5 | DONE in `Forcing/PnRows/{Traces,Generic,Extend,Thin}` |
 | 6 | (PN) at limits, sigma-centred iterands | `MixedIteration/Stages` | DONE (`Wip/PnRows4`) |
 | 7 | Kill(S) as an iterand: `exists_next_destroys` | `Wip/PnRows3/{SetNames,NextStage,SouslinOrder,KillStep,Kill}` | 2259, DONE |
 | 8a | the book, with (PN) at limits and for each iterand as hypotheses | | 462, DONE |
 | 8b | the formula Theta for the kinds of iterands, no Souslin trees | `TowerQSet/Book` 439 | DONE (`Wip/PnRows4`; 1 Q, 5 Q in `Wip/PnRows5`) |
 | 9 | ground model | `GenericLSpace.exists_ground` (`Wip/GenericLSpace/GroundModel.lean`) | DONE |
-| 10 | three rows | `Wip/PnRows5/Rows.lean` | DONE from the hypothesis `Thins` (part 5b, open) |
+| 10 | three rows | `Forcing/PnRows/Rows.lean` | DONE with part 5b |
 
-Still to write: steps 1-4 of section 5.
+The three existence theorems in [Rows](../../../lean/TopologyByExample/Forcing/PnRows/Rows.lean) now have no thinning hypothesis.
 Parts 1-3 are now in `Forcing/CoveredNodes`.
 
 ## 9. 7 Q S
@@ -152,4 +158,4 @@ keep `IsGroundNodes` (9, 2.5). b = s = aleph1 must come from (Psi_X) or `Catches
 Files of section 4: begun 04:20:36, last build with `--wfail` before 04:34:58 (`date`, UTC). This plan was written after 04:36:48.
 `Wip/PnRows3` and this update: begun 05:05:23, last build of all four files with `--wfail` before 05:26:30.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

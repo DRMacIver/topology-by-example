@@ -111,7 +111,7 @@ theorem exists_ctm_noSouslin_noQSet_towerFamily :
       zero_label := h0Z
       zero_finite := h0F
       questions := hI
-      returns := hRet }
+      returns := Book.Returns.values hRet }
   have hTame : B.Tame d (ZFSet.prod rndBinSeqs d.F) := by
     intro β hβ hg H hH
     obtain ⟨c, hc, e, he, -, h⟩ := hNice β hβ hg H hH

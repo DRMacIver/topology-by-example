@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Forcing.CompactLSpaces.Transfer
 public import TopologyByExample.Forcing.CoveredNodes.Transfer
 public import TopologyByExample.Forcing.CoveredNodes.Definable
+public import TopologyByExample.Forcing.RandomTreeIteration.Runs
+public import TopologyByExample.Forcing.SouslinFree.Catch
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.ProperTreeAxiom.Kept
 import TopologyByExample.Forcing.ProperTreeAxiom.Names
@@ -17,13 +19,14 @@ import all TopologyByExample.Forcing.CompactLSpaces.Internal
 # The class of extensions which keep the nodes of a compact L-space
 
 Let `S` be a set of nodes in a countable transitive model `M`. We consider the generic extensions of
-`M` with the same `ω₁` in which `S` has all properties of `IsGroundNodes`. This class is given by a
+`M` with the same `ω₁` in which `S` has all properties of `IsGroundNodes` and old relations
+which catch columns of pairs of integers still catch them. This class is given by a
 first-order property. Hence the posets of `M` which have the property of centred families for the
 class form a definable class of `M`. If a poset has the property and does not change `ω₁`, then the
 nodes have finite covers in its extensions.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -37,27 +40,50 @@ open TopologyByExample.Forcing.CompactLSpaces
 
 local notation "Seqs" => finSeqs ZFSet.omega
 
-/-- A generic extension of `M` with the same `ω₁` in which the nodes in `S` have the properties of
-`IsGroundNodes`. -/
+/-- The ground relations on `ω₁ × (ω × ω)` which catch a whole column on every unbounded set. -/
+@[expose] noncomputable def caughtRows (V : Set ZFSet.{u}) [TransitiveModel V] : ZFSet.{u} :=
+  ZFSet.sep (fun r ↦ Catches (aleph1In V) r (starts V ∅) V)
+    (powersetIn V (ZFSet.prod (aleph1In V) (ZFSet.prod ZFSet.omega ZFSet.omega)))
+
+theorem caughtRows_mem {V : Set ZFSet.{u}} [TransitiveModel V] : caughtRows V ∈ V := by
+  have hW := aleph1In_mem (M := V)
+  have hE := starts_mem (N := V) ZFSet.omega_zero
+  have hY := powersetIn_mem hW
+  refine sep_mem_of_definable ?_ (powersetIn_mem (prod_mem hW (prod_mem omega_mem omega_mem)))
+  refine DefinablePred.of_iff (P := fun ρ ↦ ∀ Y ∈ powersetIn V (aleph1In V),
+    (∀ β ∈ aleph1In V, ∃ ξ ∈ Y, β ∈ ξ) → ∃ e ∈ starts V ∅, ∀ i ∈ e,
+      ∃ ξ ∈ Y, ZFSet.pair ξ i ∈ ρ 0) (by zfdef) fun _ _ ↦ ?_
+  exact ⟨fun h Y hY hs ↦ h Y ((mem_powersetIn hW).mpr ⟨hY, hs⟩),
+    fun h Y hy ↦ h Y ((mem_powersetIn hW).mp hy).1 ((mem_powersetIn hW).mp hy).2⟩
+
+/-- A generic extension of `M` keeping `ω₁`, the properties of the nodes, and the catching
+relations used to read finite sets at each level. -/
 @[expose] def NodeClass (M : CTM.{u}) (S : ZFSet.{u}) (N : CTM.{u}) : Prop :=
   ∃ (Q : ForcingPoset M.carrier) (H : Set ZFSet.{u}) (hH : IsGeneric Q H), N = M.extend Q hH ∧
-    aleph1In N.carrier = aleph1In M.carrier ∧ IsGroundNodes N.carrier S
+    aleph1In N.carrier = aleph1In M.carrier ∧ IsGroundNodes N.carrier S ∧
+      ∀ r ∈ caughtRows M.carrier, Catches (aleph1In M.carrier) r (starts M.carrier ∅) N.carrier
 
 /-- The first-order form of the property. The set `K` contains the approximation systems. -/
 private def Form (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
-  ∃ S K, ρ 1 = ZFSet.pair S K ∧ ∃ w ∈ T, w = ZFSet.omega ∧ IsLSpaceNodes T (ρ 0) w S ∧
+  ∃ S A, ρ 1 = ZFSet.pair S A ∧ ∃ w ∈ T, w = ZFSet.omega ∧ IsLSpaceNodes T (ρ 0) w S ∧
     (∀ d ∈ ρ 0, ∀ n ∈ w, Tr S d n d → ∃ k ∈ w, ¬ Tr S d k d ∧ ∀ x ∈ d, Same S d n d k x) ∧
-      ∀ p ∈ T, ∀ q ∈ T, ZFSet.pair p q ∈ K → ∃ J O, p = ZFSet.pair J O ∧ ∃ L R, q = ZFSet.pair L R ∧
-        ∀ E ∈ T, E ⊆ O → ∃ β ∈ ρ 0, IsGood J L R E β
+    ∃ K B, A = ZFSet.pair K B ∧
+      (∀ p ∈ T, ∀ q ∈ T, ZFSet.pair p q ∈ K → ∃ J O, p = ZFSet.pair J O ∧
+        ∃ L R, q = ZFSet.pair L R ∧ ∀ E ∈ T, E ⊆ O → ∃ β ∈ ρ 0, IsGood J L R E β) ∧
+      ∃ H E, B = ZFSet.pair H E ∧ ∀ r ∈ H, Catches (ρ 0) r E T
 
 private theorem form_def : PureFormula (Form.{u}) := by
   have h1 := PureDelta0.ball.{u} 3 (.ball 1 ((delta0_tr 4 1 0 1).imp (.bex 2
     ((delta0_tr 5 2 0 2).not.and (.ball 2 (same_def 6 3 2 3 1 0))))))
   have h2 := PureFormula.all.{u} (.all ((PureDelta0.pair_mem 1 0 3).toPureFormula.imp
     (.bex_pair 1 (.bex_pair 2 (.all ((PureDelta0.subset 0 3).toPureFormula.imp
-      (.bex 10 (delta0_isGood 5 3 2 1 0).toPureFormula)))))))
+      (.bex 12 (delta0_isGood 5 3 2 1 0).toPureFormula)))))))
+  have h3 := PureFormula.bex_pair.{u} 0 (.ball 1 (.all
+    ((PureDelta0.subset 0 9).toPureFormula.imp
+      ((PureDelta0.ball 9 (.bex 1 (.mem 1 0))).toPureFormula.imp
+        (PureDelta0.bex 2 (.ball 0 (.bex 2 (.pair_mem 0 1 4)))).toPureFormula))))
   exact .bex_pair 1 (.ex ((PureDelta0.isOmega 0).toPureFormula.and
-    ((isLSpaceNodes_def 3 0 2).and (h1.toPureFormula.and h2))))
+    ((isLSpaceNodes_def 3 0 2).and (h1.toPureFormula.and (.bex_pair 1 (h2.and h3))))))
 
 section Congr
 
@@ -147,14 +173,18 @@ theorem exists_groundClass {M : CTM.{u}} {S : ZFSet.{u}} (hS : IsGroundNodes M.c
     ∃ Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Ψ ∧ ∃ c ∈ M.carrier,
       ∀ N, GroundClass M Ψ c N ↔ NodeClass M S N := by
   obtain ⟨K, hK, hKm⟩ := exists_systems hS.mem hS.nodes.coherent
-  refine ⟨Form, form_def, ZFSet.pair S K, pair_mem hS.mem hK, fun N ↦ ?_⟩
+  have hB := pair_mem (caughtRows_mem (V := M.carrier)) (starts_mem ZFSet.omega_zero)
+  refine ⟨Form, form_def, _, pair_mem hS.mem (pair_mem hK hB), fun N ↦ ?_⟩
   refine exists_congr fun Q ↦ exists_congr fun H ↦ exists_congr fun hH ↦
     and_congr_right fun hN ↦ and_congr_right fun h1 ↦ ?_
   have hs : M.carrier ⊆ N.carrier := hN ▸ subset_genericExtension Q hH.one_mem
   constructor
-  · rintro ⟨S', K', he, _, -, rfl, h2, h3, h4⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair S K = _ from he)
-    refine ⟨hs hS.mem, h1 ▸ h2, fun d hd ↦ h3 d (h1 ▸ hd), fun b hb E hE hEO ↦ ?_⟩
+  · rintro ⟨S', A, he, _, -, rfl, h2, h3, K', B, he', h4, H', E', he'', h5⟩
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show ZFSet.pair S
+      (ZFSet.pair K (ZFSet.pair (caughtRows M.carrier) (starts M.carrier ∅))) = _ from he)
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he'
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he''
+    refine ⟨⟨hs hS.mem, h1 ▸ h2, fun d hd ↦ h3 d (h1 ▸ hd), fun b hb E hE hEO ↦ ?_⟩, h5⟩
     rw [h1] at hb
     have hz := (hKm _).mpr ⟨b, hb, rfl⟩
     have hzN := trans (hs hK) hz
@@ -164,9 +194,9 @@ theorem exists_groundClass {M : CTM.{u}} {S : ZFSet.{u}} (hS : IsGroundNodes M.c
     rw [objects_congr h1] at hEO
     rw [lefts_congr h1, rights_congr h1, h1]
     exact h E hE hEO
-  · intro h
-    refine ⟨S, K, rfl, _, omega_mem, rfl, h1 ▸ h.nodes, fun d hd ↦ h.twin d (h1.symm ▸ hd),
-      fun p _ q _ hpq ↦ ?_⟩
+  · rintro ⟨h, hc⟩
+    refine ⟨S, _, rfl, _, omega_mem, rfl, h1 ▸ h.nodes, fun d hd ↦ h.twin d (h1.symm ▸ hd),
+      K, _, rfl, (fun p _ q _ hpq ↦ ?_), _, _, rfl, hc⟩
     obtain ⟨b, hb, he⟩ := (hKm _).mp hpq
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     refine ⟨_, _, rfl, _, _, rfl, fun E hE hEO ↦ ?_⟩
@@ -189,7 +219,9 @@ theorem NodeClass.exists_self {M : CTM.{u}} {S : ZFSet.{u}} (hS : IsGroundNodes 
   obtain ⟨Q, hQ, -⟩ := exists_trivial_poset M
   obtain ⟨H, hH, -⟩ := exists_generic M Q Q.one_mem_P
   have he := extend_eq_of_trivial M Q hQ hH
-  exact ⟨_, ⟨Q, H, hH, rfl, by simp only [he], by simpa only [he]⟩, he⟩
+  refine ⟨_, ⟨Q, H, hH, rfl, by simp only [he], by simpa only [he], fun r hr ↦ ?_⟩, he⟩
+  rw [he]
+  exact (ZFSet.mem_sep.mp hr).2
 
 /-- **Finite covers in the extension.** If a poset of the ground model has the property of centred
 families in extensions which keep the nodes, and if it does not change `ω₁`, then the principle of
@@ -200,7 +232,7 @@ theorem HasCentred.coveredNodesIn_of_nodes {M : CTM.{u}} {S : ZFSet.{u}}
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
     CoveredNodesIn (M.extend P hG).carrier :=
   hP.coveredNodesIn hS.mem ((NodeClass.exists_self hS).imp fun _ ↦ And.left) (fun N hN ↦ by
-    obtain ⟨Q, H, hH, rfl, h, h'⟩ := hN
+    obtain ⟨Q, H, hH, rfl, h, h', -⟩ := hN
     exact ⟨subset_genericExtension Q hH.one_mem, h, h'.nodes⟩) hG h1
 
 assert_standard_axioms exists_definable_nodes

@@ -26,7 +26,7 @@ and the notebooks [ground](universe-principles/notebooks/eight-ground.md) and
 
 | Property | Folders | What is there | What is missing |
 |---|---|---|---|
-| L fails | `PnRows3`, `PnRows4`, `PnRows5`, `PnAronszajn` | rows with the covered nodes principle, conditional on `Thins` | the class of node systems is thinning (`isThinning_nodeClass`) ([plan](universe-principles/pn-lean-plan.md)) |
+| L fails | `PnAronszajn` | auxiliary results on chains | The three [covered-node models](../../lean/TopologyByExample/Forcing/PnRows/Rows.lean) use thinning by blocks. The [Canjar variant](../../lean/TopologyByExample/Forcing/CanjarNodes/Model.lean) now preserves labelled unboundedness. |
 | L fails | `CompactLSpaces2`, `GenericLSpace3` | the poset of a thin tree is proper and gives bounding extensions; catching with labels | the systems stay tight, a generic antichain, the iteration ([plan](universe-principles/l-fails-lean-plan.md)) |
 | K | `PointFamilies3`, `PointFamilies4`, `CompactRows2` | the one-step mathematics for cells 4 and 9 | the internal sentence, the iterand and the rows ([plan](universe-principles/k-lean-plan.md), [notebook](universe-principles/notebooks/point-towers.md)) |
 | N | `FilterLaver3`, `PermutedTrees`, `SealingTrees`, `SealingTrees2` | the poset for coding along the rows of a relation; kept Souslin trees | coding keeps the guess, then the iteration ([notebook](universe-principles/notebooks/filter-laver.md)) |

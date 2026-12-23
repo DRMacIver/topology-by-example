@@ -2,7 +2,8 @@
 # tools/universe_rows.py. A rule of universe-properties.yaml, universe-principles.yaml or a file
 # values-*.yaml counts as proved in Lean only if it follows from the rules listed here.
 #
-# Written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+# Written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
+# working under the direction of David R. MacIver.
 rules:
 - {rule: 'ch => ~L', theorem: TopologyByExample.UniverseProperty.ch_imp_not_L}
 - {rule: 'ch => ~Co', theorem: TopologyByExample.UniverseProperty.ch_imp_not_Co}
@@ -95,6 +96,20 @@ rules:
 - {rule: 'Pa => ~Me', theorem: TopologyByExample.UniverseProperty.Pa_imp_not_Me}
 - {rule: 'F => E', theorem: TopologyByExample.UniverseProperty.F_imp_E}
 - {rule: 'SL => ~I', theorem: TopologyByExample.UniversePrinciple.SL_imp_not_I}
+- {rule: 'S2, P2 => ~T', theorem: TopologyByExample.UniverseRules.S2_and_P2_imp_not_T}
+- {rule: 'S2, P2 => SL', theorem: TopologyByExample.UniversePrinciple.S2_and_P2_imp_SL}
+- {rule: 'D2 => S2', theorem: TopologyByExample.UniverseProperty.D2_imp_S2}
+- {rule: 'D2, Hu => ~Mp', theorem: TopologyByExample.UniverseProperty.D2_Hu_imp_not_Mp}
+- {rule: 'D2, R => ~Mp', theorem: TopologyByExample.UniverseProperty.D2_R_imp_not_Mp}
+- {rule: 'RC => ~Mp', theorem: TopologyByExample.UniverseProperty.RC_imp_not_Mp}
+- {rule: 'T, V => ~Al', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Al}
+- {rule: 'T, V => ~Mp', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Mp}
+- {rule: 'P2 => ~C2', theorem: TopologyByExample.UniverseRules.P2_imp_not_C2}
+- {rule: 'C2 => S2', theorem: TopologyByExample.UniverseRules.C2_imp_S2}
+- {rule: 'D => S2', theorem: TopologyByExample.UniverseRules.D_imp_S2}
+- {rule: 'C, V => P2', theorem: TopologyByExample.UniverseRules.C_and_V_imp_P2}
+- {rule: '~S2, V => P2', theorem: TopologyByExample.UniverseRules.not_S2_and_V_imp_P2}
+- {rule: 'S2, ~BN, I => C2', theorem: TopologyByExample.UniverseRules.S2_and_not_BN_and_I_imp_C2}
 - {rule: 'D, ~BN => SL', theorem: TopologyByExample.UniversePrinciple.D_and_not_BN_imp_SL}
 - {rule: 'BN => ~SL', theorem: TopologyByExample.UniversePrinciple.BN_imp_not_SL}
 - {rule: 'C2, ~D => ~SL', theorem: TopologyByExample.UniversePrinciple.C2_and_not_D_imp_not_SL}
@@ -167,6 +182,7 @@ rules:
 - {rule: 'US, FP => B', theorem: TopologyByExample.UniversePrinciple.B_of_unseparatedSteps}
 - {rule: 'NA => ~Tr', theorem: TopologyByExample.SetTheory.NontrivialAutomorphism.not_tr}
 - {rule: 'CV => ~L', theorem: TopologyByExample.CompactLSpaces.CoveredNodesPrinciple.not_forall_separableSpace}
+- {rule: 'CV => LC', theorem: TopologyByExample.CompactLSpaces.CoveredNodesPrinciple.lindelofCones}
 - {rule: 'PP => N', theorem: TopologyByExample.UniverseProperty.N_of_pointFamiliesFree}
 - {rule: 'LS => CD', theorem: TopologyByExample.UniversePrinciple.LS_imp_CD}
 - {rule: 'BN, ~O => ~SA', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_SA}
@@ -179,6 +195,7 @@ rules:
 - {rule: 'CD => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_compactDenseSystem}
 - {rule: 'EG => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_escapingGuess}
 - {rule: 'EG => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_escapingGuess}
+- {rule: 'EG => ~A', theorem: TopologyByExample.UniverseRules.EG_imp_not_A}
 - {rule: 'EG => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_escapingGuess}
 - {rule: 'BL => LB', theorem: TopologyByExample.SetTheory.BoundedLocalization.oneBoundLocalization}
 - {rule: 'LB => ~Tr', theorem: TopologyByExample.OpenProblems.Solutions.RemainderSlaloms.exists_not_isTrivial_of_oneBoundLocalization}
@@ -226,6 +243,8 @@ rules:
 - {rule: 'C2, ~HS => ~Al', theorem: TopologyByExample.UniversePrinciple.C2_and_not_HS_imp_not_Al}
 - {rule: 'IP => J', theorem: TopologyByExample.UniversePrinciple.inseparableSteps_imp_J}
 - {rule: '~M => LC', theorem: TopologyByExample.UniversePrinciple.LC_of_not_M}
+- {rule: '~M => LP', theorem: TopologyByExample.UniversePrinciple.LP_of_not_M}
+- {rule: 'Hp, ~M => E', theorem: TopologyByExample.UniversePrinciple.Hp_and_not_M_imp_E}
 - {rule: 'L => M', theorem: TopologyByExample.UniversePrinciple.L_imp_M}
 - {rule: 'UT => ~J', theorem: TopologyByExample.OrdinalCombinatorics.ExistsUniformisingTower.not_separableCompletelyNormalTightness}
 - {rule: 'diamond => FG', theorem: TopologyByExample.UniverseRules.Dia_imp_FG}
@@ -290,11 +309,13 @@ rules:
 - {rule: 'X => WB', theorem: TopologyByExample.UniverseRules.X_imp_borelGuessesMissed}
 - {rule: 'WB => E', theorem: TopologyByExample.UniverseRules.borelGuessesMissed_imp_E}
 - {rule: 'WB, ~O => ~N', theorem: TopologyByExample.UniverseRules.borelGuessesMissed_not_O_imp_not_N}
+- {rule: 'WB, ~O => ~A', theorem: TopologyByExample.UniverseRules.WB_and_not_O_imp_not_A}
 - {rule: 'FP => SA', theorem: TopologyByExample.UniversePrinciple.SA_of_splittingFarHasFreeSequence}
 - {rule: 'AI => Tr', theorem: TopologyByExample.TrivialAutomorphisms.AutomorphismsInduced.tr}
 - {rule: 'IS => SN', theorem: TopologyByExample.UniversePrinciple.IS_imp_sequenceFreeNodes}
 - {rule: 'SN, ~BN => ~I', theorem: TopologyByExample.UniversePrinciple.sequenceFreeNodes_imp_not_I}
 - {rule: 'CL => ~L', theorem: TopologyByExample.UniverseRules.compactLSpacePrinciple_imp_not_L}
+- {rule: 'CL => LC', theorem: TopologyByExample.CompactLSpaces.CompactLSpacePrinciple.lindelofCones}
 - {rule: 'martins-axiom-aleph-one, C2 => ~MB', theorem: TopologyByExample.UniversePrinciple.C2_and_MA1_imp_not_MB}
 - {rule: 'NE, C2 => ~MB', theorem: TopologyByExample.UniversePrinciple.C2_and_NE_imp_not_MB}
 - {rule: 'GK => Hp', theorem: TopologyByExample.CoherentNormality.ColouringPrinciple.hp}
@@ -304,6 +325,13 @@ rules:
 # Theorems which give one countable transitive model with the full profile of a named theorem and
 # further principles.
 joint:
+- {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_largeTowerNumber, profile: realised_largeTowerNumber_noTree, also: 'C2, CV, TC'}
+- {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_tower_qset, profile: realised_tower_qset_noTree, also: 'C2, CV'}
+- {theorem: TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_splitting_qset, profile: realised_hechler_qset_noTree, also: 'C2, CV'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_fillingMartinAxiom_largeTowerNumber, profile: realised_largeTowerNumber_noTree, also: 'FM'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_largeTowerNumber_noTree_openColouring, profile: realised_largeTowerNumber_noTree, also: 'C2, O1'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_nontrivialAutomorphism, profile: realised_largeTowerNumber_noTree, also: 'C2, NA'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_martinAxiom_nontrivialAutomorphism, profile: realised_martinAxiom, also: 'C2, NA'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_localization, profile: realised_laver, also: 'C2, BL'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_localization, profile: realised_laver_power, also: 'C2, BL'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_noTree_localization, profile: realised_laver_noTree, also: 'C2, BL'}
@@ -611,6 +639,15 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profile: realised_filterMiller_noTree, also: 'C2, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profile: realised_filterMiller_noTree_power, also: 'C2, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_martinAxiom_smallSplitting, profile: realised_martinAxiom, also: '~C2, SL'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_model10_splitting_power, profile: realised_martinAxiom, also: '~C2, SL, S2, P2'}
+- {theorem: TopologyByExample.Forcing.PaddedMartin.exists_ctm_martin_towerFamily_dominating, profile: realised_martinAxiom, also: '~C2, P2, TF, D2'}
+- {theorem: TopologyByExample.Forcing.Tall.exists_martin_columns, profile: realised_martinAxiom, also: '~C2, P2, S2, SC, RC'}
+- {theorem: TopologyByExample.Forcing.Tall.exists_martin_columns_nsv, profile: realised_martinAxiom, also: '~C2, P2, S2, SC, RC, NS'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_coherent_splittingColumns, profile: realised_all_large_noTree, also: 'P2, S2, SL, RC, WB, GK, SE, ~UC, SC, FB'}
+- {theorem: TopologyByExample.Forcing.Tall.exists_sigma_columns_nsv, profile: realised_largeTowerNumber_tree, also: '~C2, P2, S2, SC, RC, NS'}
+- {theorem: TopologyByExample.Forcing.Tall.exists_tree_columns, profile: realised_all_large, also: '~C2, P2, S2, SC, RC, WB, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.CanjarQSet.exists_ctm_coveredNodes_qset_largeSplitting, profile: realised_qset_largeSplitting_noTree, also: 'CV, C2'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_largeTowerNumber_splitting_power, profile: realised_largeTowerNumber_tree, also: 'S2, P2'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_inseparableSteps, profile: realised_hechler_qset_tree, also: 'C2, IP'}
@@ -624,6 +661,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_cohen_noTree_compactDenseSystem, profile: realised_noSouslin_cohen_power, also: 'C2, CD, NP'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_qset_tree_splittingColumns, profile: realised_qset_tree, also: 'C2, SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_qset_noTree_splittingColumns, profile: realised_qset_noTree, also: 'C2, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_qset_columns_steps, profile: realised_qset_tree, also: 'C2, SC, IP'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_qset_columns_steps, profile: realised_qset_noTree, also: 'C2, SC, IP'}
 - {theorem: TopologyByExample.Forcing.TowerFamily.realised_random_cohen_towerFamily, profile: realised_random_cohen, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.TowerFamily.realised_random_keeping_towerFamily, profile: realised_random_keeping, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_cohen_power_unpredictable, profile: realised_noSouslin_cohen_power, also: 'C2, ~UC'}
@@ -1103,6 +1142,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_random_partition_towerFamily, profile: realised_random, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_different_towerFamily, profile: realised_miller, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_sacks_towerFamily, profile: realised_sacks, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.ShortMathias.realised_sacks_towerFamily_ultrafilterTower, profile: realised_sacks, also: 'C2, TF, PT'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_qset_tree_towerFamily, profile: realised_qset_narrow_tree, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_qset_noTree_towerFamily, profile: realised_qset_narrow_noTree, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_tree_towerFamily, profile: realised_fsRandom, also: 'C2, TF'}

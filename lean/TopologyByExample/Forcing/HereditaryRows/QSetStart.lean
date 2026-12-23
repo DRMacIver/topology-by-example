@@ -137,7 +137,7 @@ theorem ready {B : Book M} {s : Prop}
   zero_label := h.zero_label
   zero_finite := h.zero_finite
   questions := h.questions_mem
-  returns := hB
+  returns := Book.Returns.values hB
 
 /-- In the last model the reals of the first model are an uncountable `Q`-set. -/
 theorem existsQSetIn {B : Book M} {s : Prop} (hr : B.Ready d d.questions s) {G : Set ZFSet.{u}}

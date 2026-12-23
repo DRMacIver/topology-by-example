@@ -134,7 +134,7 @@ private theorem exists_canjar_automorphism_model (s : Prop) (M₀ : CTM.{u})
   obtain ⟨B, ht, hB, hRet, hBl⟩ := MixedTower.exists_nice_canjar_book hsub₀ hGCH ok hDT hd hW hdZ
     hdF hI s hA hinc hdown hmono
   have hr : B.Ready d (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) d.F) s := by
-    refine ⟨hd, hW, ?_, ?_, ?_, hI, hRet⟩
+    refine ⟨hd, hW, ?_, ?_, ?_, hI, Book.Returns.values hRet⟩
     · rw [hdZ, h1₀]
       exact HasInjectionIn.in_larger_model hCH₀ hsub₀
     · rw [hdZ]

@@ -21,8 +21,12 @@ Then there is a tower `K` of closed sets with the following property (`ListTower
 set `F` which depends on the coordinates below some `b`, every nonempty relatively open subset of
 `K a ∩ F` has positive measure, for all but countably many `a`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+A nonmeagre family actually gives a single sequence which approximates every member of a
+given countable family infinitely often. Keeping the lower bounds on the measures of the
+intersections lets us apply this simultaneous approximation to finite selections.
+
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -49,10 +53,23 @@ def ClosedLists : Prop :=
   ∀ r : ℕ → ℝ≥0∞, (∀ j, 0 < r j) → ∀ (μ : Measure Pt) (s : Set OmegaOne),
     IsProbabilityMeasure μ → s.Countable → ∃ C, CapturesClosed μ s r C
 
-/-- If there is a nonmeagre set of reals of size `ℵ₁`, then `ℵ₁` sequences of clopen sets capture
-all closed sets. -/
-theorem closedLists_of_nonmeagre (h : meagreUniformityNumber = ℵ₁) : ClosedLists := by
-  intro r hr μ s hμ hs
+/-- One list index works simultaneously for countably many closed sets. -/
+structure CapturesMany (μ : Measure Pt) (s : Set OmegaOne) (r : ℕ → ℝ≥0∞)
+    (C : OmegaOne → ℕ → Set Pt) : Prop where
+  clop : ∀ ξ j, C ξ j ∈ Clop s
+  capture : ∀ F : ℕ → Set Pt, (∀ n, IsClosed (F n)) → (∀ n, Det s (F n)) →
+    ∃ ξ, ∀ n, ∃ᶠ j in atTop, F n ⊆ C ξ j ∧ μ (C ξ j \ F n) < r j
+
+theorem CapturesMany.single {μ s r C} (h : CapturesMany μ s r C) :
+    CapturesClosed μ s r C := by
+  refine ⟨h.clop, fun F hF hd ↦ ?_⟩
+  obtain ⟨ξ, hξ⟩ := h.capture (fun _ ↦ F) (fun _ ↦ hF) (fun _ ↦ hd)
+  exact ⟨ξ, hξ 0⟩
+
+/-- A nonmeagre family meets countably many requirements of infinite agreement at once. -/
+theorem capturesMany_of_nonmeagre (h : meagreUniformityNumber = ℵ₁) (r : ℕ → ℝ≥0∞)
+    (hr : ∀ j, 0 < r j) (μ : Measure Pt) (s : Set OmegaOne) [IsProbabilityMeasure μ]
+    (hs : s.Countable) : ∃ C, CapturesMany μ s r C := by
   have hne : {κ | ∃ S : Set (ℕ → ℕ), ¬ IsMeagre S ∧ #S = κ}.Nonempty :=
     ⟨_, univ, not_isMeagre_of_isOpen isOpen_univ univ_nonempty, rfl⟩
   obtain ⟨S, hS, hSc⟩ : ∃ S : Set (ℕ → ℕ), ¬ IsMeagre S ∧ #S = meagreUniformityNumber :=
@@ -61,21 +78,37 @@ theorem closedLists_of_nonmeagre (h : meagreUniformityNumber = ℵ₁) : ClosedL
   obtain ⟨c, hc⟩ := (countable_clop hs).exists_eq_range ⟨∅, empty_mem_clop⟩
   refine ⟨fun ξ j ↦ c ((g ξ).val j), fun ξ j ↦ hc.symm.subset (mem_range_self _),
     fun F hF hFd ↦ ?_⟩
-  obtain ⟨L, hLm, hL, hLF⟩ := exists_exhaustion hs hF.isOpen_compl hFd.compl
-  have hm := measurableSet_of_isOpen hs hF.isOpen_compl hFd.compl
-  have ht : Tendsto (fun k ↦ μ (Fᶜ \ L k)) atTop (𝓝 0) := by
-    have := tendsto_measure_iInter_atTop (μ := μ) (s := fun k ↦ Fᶜ \ L k)
-      (fun k ↦ (hm.diff (measurableSet_of_mem_clop (hL k))).nullMeasurableSet)
-      (fun i j hij ↦ sdiff_subset_sdiff_right (hLm hij)) ⟨0, measure_ne_top _ _⟩
-    rwa [← sdiff_iUnion, hLF, Set.sdiff_self, measure_empty] at this
-  choose k hk using fun j ↦ (ht.eventually_lt_const (hr j)).exists
-  choose x hx using fun j ↦ hc.subset (Clop.compl (hL (k j)))
-  obtain ⟨f, hf, hfx⟩ := RearrangementNumber.exists_frequently_eq_of_not_isMeagre hS x
-  refine ⟨g.symm ⟨f, hf⟩, hfx.mono fun j hj ↦ ?_⟩
-  simp only [Equiv.apply_symm_apply, hj, hx]
-  refine ⟨subset_compl_comm.mp ((subset_iUnion L _).trans hLF.subset), ?_⟩
-  rw [Set.sdiff_eq, inter_comm, ← Set.sdiff_eq]
-  exact hk j
+  have approx (n j : ℕ) : ∃ i, F n ⊆ c i ∧ μ (c i \ F n) < r j := by
+    obtain ⟨L, hLm, hL, hLF⟩ := exists_exhaustion hs (hF n).isOpen_compl (hFd n).compl
+    have hm := measurableSet_of_isOpen hs (hF n).isOpen_compl (hFd n).compl
+    have ht : Tendsto (fun k ↦ μ ((F n)ᶜ \ L k)) atTop (𝓝 0) := by
+      have := tendsto_measure_iInter_atTop (μ := μ) (s := fun k ↦ (F n)ᶜ \ L k)
+        (fun k ↦ (hm.diff (measurableSet_of_mem_clop (hL k))).nullMeasurableSet)
+        (fun i j hij ↦ sdiff_subset_sdiff_right (hLm hij)) ⟨0, measure_ne_top _ _⟩
+      rwa [← sdiff_iUnion, hLF, Set.sdiff_self, measure_empty] at this
+    obtain ⟨k, hk⟩ := (ht.eventually_lt_const (hr j)).exists
+    obtain ⟨i, hi⟩ := hc.subset (Clop.compl (hL k))
+    refine ⟨i, ?_⟩
+    rw [hi]
+    refine ⟨subset_compl_comm.mp ((subset_iUnion L _).trans hLF.subset), ?_⟩
+    rw [Set.sdiff_eq, inter_comm, ← Set.sdiff_eq]
+    exact hk
+  choose x hx using approx
+  obtain ⟨f, hf, hfx⟩ : ∃ f ∈ S, ∀ n, ∃ᶠ j in atTop, f j = x n j := by
+    by_contra! hn
+    apply hS
+    refine (isMeagre_iUnion (fun n ↦ RearrangementNumber.isMeagre_eventually_ne (x n))).mono ?_
+    intro f hf
+    obtain ⟨n, hn⟩ := hn f hf
+    exact mem_iUnion.2 ⟨n, hn⟩
+  refine ⟨g.symm ⟨f, hf⟩, fun n ↦ (hfx n).mono fun j hj ↦ ?_⟩
+  simpa only [Equiv.apply_symm_apply, hj] using hx n j
+
+/-- A nonmeagre family of size aleph one supplies lists for single closed sets. -/
+theorem closedLists_of_nonmeagre (h : meagreUniformityNumber = ℵ₁) : ClosedLists := by
+  intro r hr μ s hμ hs
+  obtain ⟨C, hC⟩ := capturesMany_of_nonmeagre h r hr μ s hs
+  exact ⟨C, hC.single⟩
 
 /-! ### Regular closed sets -/
 
@@ -186,17 +219,14 @@ structure ListTower (K : OmegaOne → Set Pt) : Prop where
 theorem ListTower.measurableSet (h : ListTower K) (a : OmegaOne) : MeasurableSet (K a) :=
   measurableSet_of_isClosed (OmegaOne.countable_Iio a) (h.closed a) (h.det a)
 
-/-- If closed sets are captured by `ℵ₁` sequences of clopen sets, then there is a tower. -/
-theorem ClosedLists.exists_listTower (h : ClosedLists) : ∃ K, ListTower K := by
+/-- Keep the quantitative lower bound for each list in the tower construction. -/
+theorem exists_listTower_with_bounds {r : ℕ → ℝ≥0∞} (hr : ∑' j, r j ≠ ∞)
+    (C : Measure Pt → OmegaOne → OmegaOne → ℕ → Set Pt)
+    (hC : ∀ μ b, IsProbabilityMeasure μ → CapturesClosed μ (Iio b) r (C μ b)) :
+    ∃ K, ListTower K ∧ ∀ b ξ a, b ≤ a → ξ ≤ a → ∀ᶠ j in atTop,
+      (C (mass (trunc b K)) b ξ j ∩ K a).Nonempty →
+        r j ≤ mass K (C (mass (trunc b K)) b ξ j ∩ K a) := by
   classical
-  obtain ⟨r, hr, hr1⟩ := ENNReal.exists_pos_sum_of_countable' one_ne_zero ℕ
-  have hC (μ : Measure Pt) (b : OmegaOne) :
-      ∃ C, IsProbabilityMeasure μ → CapturesClosed μ (Iio b) r C := by
-    by_cases hμ : IsProbabilityMeasure μ
-    · obtain ⟨C, hC⟩ := h r hr μ (Iio b) hμ (OmegaOne.countable_Iio b)
-      exact ⟨C, fun _ ↦ hC⟩
-    · exact ⟨fun _ _ ↦ ∅, fun h ↦ (hμ h).elim⟩
-  choose C hC using hC
   let P (a : OmegaOne) (K : OmegaOne → Set Pt) (L : Set Pt) : Prop :=
     IsClosed L ∧ Det (Iio a) L ∧ mass (trunc a K) L ≠ 0 ∧
       ∀ b ≤ a, ∀ ξ ≤ a, ∀ c ∈ Clop (Iio a), ∀ᶠ j in atTop,
@@ -218,7 +248,7 @@ theorem ClosedLists.exists_listTower (h : ClosedLists) : ∃ K, ListTower K := b
         (fun i j ↦ i.2.2.val ∩ C (mass (trunc i.1 K)) i.1 i.2.1 j)
         (fun i j ↦ Clop.inter i.2.2.property
           (Clop.mono (Iio_subset_Iio i.1.property) ((hcap i.1 K).clop _ _)))
-        (hr1.trans ENNReal.one_lt_top).ne
+        hr
       exact ⟨L, h1, h2, h3, fun b hb ξ hξ c hc ↦ h4 (⟨b, hb⟩, ⟨ξ, hξ⟩, ⟨c, hc⟩)⟩
   have hmK (a : OmegaOne) : MeasurableSet (K a) :=
     measurableSet_of_isClosed (OmegaOne.countable_Iio a) (hK a).1 (hK a).2.1
@@ -229,7 +259,7 @@ theorem ClosedLists.exists_listTower (h : ClosedLists) : ∃ K, ListTower K := b
     · simp only [trunc, ite_eq_right hb, MeasurableSet.univ]
   have he (a : OmegaOne) {A : Set Pt} (hA : MeasurableSet A) (hd : Det (Iio a) A) :
       mass (trunc a K) A = mass K A := mass_congr (hm a) hmK (fun b hb ↦ trunc_of_lt hb K) hA hd
-  refine ⟨K, fun a ↦ (hK a).1, fun a ↦ (hK a).2.1, fun a ↦ ?_, fun b F hF hFd ↦ ?_⟩
+  refine ⟨K, ⟨fun a ↦ (hK a).1, fun a ↦ (hK a).2.1, fun a ↦ ?_, fun b F hF hFd ↦ ?_⟩, ?_⟩
   · rw [← he a (hmK a) (hK a).2.1]
     exact (hK a).2.2.1
   · obtain ⟨ξ, hξ⟩ := (hcap b K).capture F hF hFd
@@ -253,5 +283,26 @@ theorem ClosedLists.exists_listTower (h : ClosedLists) : ∃ K, ListTower K := b
       · exact .inr ⟨hx.1.2, hxF⟩
     refine (measure_mono hsub).trans ((measure_union_le _ _).trans ?_)
     rw [h0, zero_add]
+  · intro b ξ a hb hξ
+    have hu : Set.univ ∈ Clop (Iio a) := by simpa using Clop.compl (empty_mem_clop (s := Iio a))
+    filter_upwards [(hK a).2.2.2 b hb ξ hξ Set.univ hu] with j hj
+    rw [univ_inter] at hj
+    have hc := Clop.mono (Iio_subset_Iio hb) ((hcap b K).clop ξ j)
+    rwa [he a ((measurableSet_of_mem_clop hc).inter (hmK a))
+      ((Clop.det hc).inter (hK a).2.1)] at hj
+
+/-- If closed sets are captured by `ℵ₁` sequences of clopen sets, then there is a tower. -/
+theorem ClosedLists.exists_listTower (h : ClosedLists) : ∃ K, ListTower K := by
+  classical
+  obtain ⟨r, hr, hr1⟩ := ENNReal.exists_pos_sum_of_countable' one_ne_zero ℕ
+  have hC (μ : Measure Pt) (b : OmegaOne) :
+      ∃ C, IsProbabilityMeasure μ → CapturesClosed μ (Iio b) r C := by
+    by_cases hμ : IsProbabilityMeasure μ
+    · obtain ⟨C, hC⟩ := h r hr μ (Iio b) hμ (OmegaOne.countable_Iio b)
+      exact ⟨C, fun _ ↦ hC⟩
+    · exact ⟨fun _ _ ↦ ∅, fun h ↦ (hμ h).elim⟩
+  choose C hC using hC
+  obtain ⟨K, hK, -⟩ := exists_listTower_with_bounds (hr1.trans ENNReal.one_lt_top).ne C hC
+  exact ⟨K, hK⟩
 
 end TopologyByExample.ConeSpaces

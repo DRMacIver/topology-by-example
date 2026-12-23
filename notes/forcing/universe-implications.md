@@ -1,0 +1,480 @@
+# Signed implications between properties of a universe
+
+This is a snapshot of the [27 properties](universe-properties.md) from
+[#1725](https://github.com/DRMacIver/topology-by-example/pull/1725) at `e6ff22a0e`, with
+the additional proofs and model records described below. It includes `main` at `bf4f6aa68`.
+
+The [search for Boolean equations](universe-functions.md) tests whether these
+properties might be functions of up to three others and identifies models
+where the candidate equations make conflicting predictions.
+
+**Among the fourteen further properties, the only one-premise implications obtained from
+the rules are $F ⇒ J$ and $Al ⇒ ¬Mp$, and their contrapositives.** Thus $¬J ⇒ ¬F$ and
+$Mp ⇒ ¬Al$. The first goes through $E$, one of the thirteen properties with exact
+translations. Looking only at rules mentioning the fourteen would miss it.
+
+For distinct properties, $P ⇒ Q$ and $¬Q ⇒ ¬P$ ask about the same conjunction
+$P ∧ ¬Q$. Count it once, allowing either sign of each letter. Each unordered pair
+of letters gives four questions. Both signs of every single letter are witnessed.
+
+| Scope | Implied | Lean countermodel | Only informal countermodels | Still undecided | Total |
+|---|---:|---:|---:|---:|---:|
+| Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
+| One of each | 36 | 650 | 22 | 20 | 728 |
+| Two of the fourteen further properties | 2 | 300 | 35 | 27 | 364 |
+| All pairs | 84 | 1,216 | 57 | 47 | 1,404 |
+
+There are **104 gaps using only the Lean results**, of which 57 have proposed
+countermodels. The counts concern the recorded mathematics. A gap carries no claim
+about the literature, independence or whether the question has been seriously studied.
+
+## A short list generating all 84 implications
+
+Each conclusion in a row follows separately. Close this list under transitivity and
+contraposition. This gives exactly the 84 clauses obtained by projecting all the
+rules, including rules with more than one premise. A tilde denotes negation.
+
+| Premise | Conclusions |
+|---|---|
+| BN | X, D, Pa, ~M, I, ~Tr |
+| X | E, T, ~V |
+| ~D | Me, M |
+| C | ~D, Hu, R, ~E, N, ~Al |
+| Hu | Me, M |
+| R | Me, ~Z |
+| Z | Hu |
+| Co | C, L, K, Hp |
+| Pa | ~Me |
+| K | Hu, O |
+| L | M, O |
+| F | E |
+| E | J |
+| Mp | Me |
+| Al | Hu, ~Mp |
+
+There are 83 exclusions of three signed properties for which no pair is already
+excluded. In 21 of these every pair is actually witnessed using Lean, rising to
+24 with drafts. Four exclusions concern only the fourteen further properties.
+Two give $A ∧ J ⇒ B$ and $A ∧ F ⇒ B$. The second follows from the first.
+We cannot yet say that $J$ is necessary in the first, since $A ⇒ B$ is undecided.
+The other two give $T ∧ V ⇒ ¬Al$ and $T ∧ V ⇒ ¬Mp$.
+
+Further examples are $X ∧ A ⇒ O$, $X ∧ N ⇒ O$, $T ∧ D ⇒ X$ and
+$T ∧ V ⇒ Hu ∧ Me ∧ M ∧ ¬D$. For the last one, $V$ rules out $X$, and each of
+$D$ and $¬Hu$ would force $X$ in the presence of $T$.
+
+## Which triples are missing?
+
+There are $8\binom{27}{3}=23,400$ signed triples on distinct letters. A
+model of $P,Q,¬R$ refutes all three ways of writing that exclusion as an
+implication, including $P ∧ Q ⇒ R$. In the other direction, three models of
+the pairs need not give a model of the triple.
+
+| First evidence | Triples |
+|---|---:|
+| Excluded by a pair | 3,546 |
+| Excluded with every pair allowed | 83 |
+| Witnessed in Lean | 15,390 |
+| Ordinary model arguments | 12 |
+| Drafts checked by a second reader | 1,546 |
+| Drafts awaiting a second reading | 153 |
+| Unwitnessed, with at least one unwitnessed pair | 1,731 |
+| Unwitnessed, with every pair witnessed | 939 |
+
+The last line is where to look for questions specific to triples. In 416
+of these cases all three pairs have Lean witnesses. Restricting the 939
+to the fourteen further properties leaves 282. The first pass went from
+1,023 cases to 975. All 48 witnesses now have Lean proofs.
+The work on $Hp$ settled another 36 cases by two exclusions, 30 Lean
+witnesses and four witnesses using earlier reviewed drafts. Formalising
+the [node constructions](universe-principles/clopen-cones.md) and the
+[signed triples](universe-principles/signed-triples.md) moved 49 unreviewed
+and 176 reviewed triples to Lean. This changes the evidence for those
+225 triples without changing the number of allowed assignments.
+
+**Joint proofs in Lean.** In the
+[iterations making a $Q$-set](../../lean/TopologyByExample/Forcing/QSetColumns/Models.lean),
+the same bookkeeping gives both splitting columns and inseparable steps.
+Thus $V$ and $J$ hold together even with $¬E$, hence $¬F$. The version with
+a Souslin tree also gives $¬Hp$. This supplies the three missing triples
+$J,V,¬E$ and $J,V,¬F$ and $J,V,¬Hp$.
+
+Adding a Cohen real to [Model 10](#three-refutations-in-model-10) preserves
+the splitting bound and the power bound. For the latter the countable
+forcing has at most continuum many antichains, and a name for a subset of
+$\omega_2$ uses $\aleph_2$ of them. The diagonal property survives and gives
+$C$, while the Cohen real gives a Souslin tree. Hence $C,¬T$ occur together
+with each of $¬Co,¬L,¬K,¬O,¬Hp$. This gives a second exact assignment with
+both values of $T$ in Lean.
+
+The [short Mathias iteration](universe-principles/signed-triples.md#5-failing-both-assertions-with-a-nontrivial-remainder-automorphism)
+now gives $¬T,¬V,¬Tr$ in Lean. It combines an old tree of almost decreasing
+sets with a free ultrafilter generated by a tower.
+The [iteration in blocks](universe-principles/signed-triples.md#4-failing-both-sequential-compactness-assertions-with-large-splitting-number)
+keeps a taller tree while cofinally many Hechler reals bound the dominating
+number. This gives $¬D,¬T,¬V$ together. In all it moves seven draft triples
+and ten previously checked triples to Lean.
+
+The [two Martin models](../../lean/TopologyByExample/Forcing/NarrowSplitting/Martin.lean)
+give $V$ with $¬D,C,Co,L,N,K$ and even $¬J$ in the model with an NSV tower.
+These seven pairs previously had only reviewed draft witnesses.
+The [restricted iteration](../../lean/TopologyByExample/Forcing/Tall/Models.lean)
+over the intermediate ground of Model 6b gives $V$ together with $C,¬O,¬J$. For $V$ with
+$\mathfrak t=\aleph_1<\mathfrak s$, force with a Souslin tree at the end
+of a related iteration. The splitting tests come from the intermediate
+model where pseudointersections of $\aleph_1$ sets are still available.
+The [coherent tree](../../lean/TopologyByExample/Forcing/NarrowColumns/CoherentModel.lean)
+gives $L,V,F$ together, using free or bounded sets for $L$ and separation for $F$.
+
+## Hereditary paracompactness of completely normal Corson compacta
+
+**$Hp ∧ ¬M ⇒ E$, hence $Hp ∧ ¬M ⇒ J$.** The
+[simultaneous approximation argument](universe-principles/clopen-cones.md#2-simultaneous-approximation-gives-finite-selections)
+proves in Lean that a nonmeagre set of size $\aleph_1$ gives Lindelöf
+cones with finite selections. An uncountable $Q$-set would then refute $Hp$.
+The first exclusion removes 336 of the previous 55,552 assignments.
+The 192 removed by the second are among those 336. Thus **55,216 remain**.
+Both exclusions have Lean models of all three pairs.
+
+**The implications from $M ∧ O$, $Hu ∧ O$ and $¬D ∧ O$ to $Hp$ all
+have the same Lean countermodel.** The
+[iteration preserving a compact L-space](../../lean/TopologyByExample/Forcing/PnRows/Rows.lean)
+gives $C,O$, hence also $M,Hu,¬D,¬E$. Its compact L-space is
+zero-dimensional. This is enough to supply Lindelöf cones, and $Hu$ gives
+finite selections. The [deduction](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/ClopenCones.lean)
+from the covered nodes principle refutes even $C ∧ O ⇒ Hp$.
+
+## How much can a triple remove?
+
+A countermodel answers the triple question while leaving the assignment count
+unchanged. Proving an exclusion removes exactly the number of assignments
+in its CSV entry. The counts overlap, sometimes heavily.
+
+| Candidate implication with all pairs witnessed | Assignments it would exclude |
+|---|---:|
+| $¬C ∧ N ⇒ A$ | 15,928 |
+| $O ∧ B ⇒ N$ | 14,344 |
+| $M ∧ ¬F ⇒ ¬Mp$ | 13,200 |
+| $O ∧ I ⇒ F$ | 12,830 |
+| $¬A ∧ Tr ⇒ F$ | 12,484 |
+
+**Restrictions on any realisation.** Three more
+[Lean implications](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
+constrain the cardinals of a witnessing model. Write $S2$ for
+$\mathfrak s≤\aleph_2$, $P2$ for $2^{\aleph_2}=\mathfrak c$ and $C2$
+for $\mathfrak c=\aleph_2$.
+
+* $C ∧ V ⇒ P2$ follows from $2^{\mathfrak t}=\mathfrak c$ under $V$.
+* $¬S2 ∧ V ⇒ P2$ uses the sequentially compact cube of weight $\aleph_2$.
+* $S2 ∧ ¬BN ∧ I ⇒ C2$ uses the splitting construction at $\aleph_2$
+  if the continuum is larger.
+
+| Assumption | Allowed assignments to the 27 properties |
+|---|---:|
+| $S2$ | 43,688 |
+| $¬P2$ | 51,190 |
+| $S2 ∧ ¬P2$ | 43,408 |
+| $C2$ | 27,452 |
+
+Thus 11,528 assignments require $\mathfrak s>\aleph_2$, and 4,026 require
+$P2$. Comparing the two sets of assignments gives 3,746 requiring both.
+For example all 280 assignments with $C,T,V$ require both, since $S2,P2$
+would contradict $T$. All 4,764 with $I,Al$ require large splitting number,
+with a [much stronger bound](#which-would-i-try-to-prove) available there.
+These are projections, so auxiliary principles are free to vary unless
+explicitly assumed.
+
+## The 47 gaps even allowing informal arguments
+
+Each entry is a proposed conclusion for the premise in the first column. Read each
+also in contrapositive form. For example, the entry $¬K$ in the $I$ row includes
+$K ⇒ ¬I$. The last column counts how many of the proposals involve only the fourteen.
+
+| Premise | Undecided conclusions | Among the fourteen |
+|---|---|---:|
+| I | BN, X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, Pa, ~L, ~K, T, J, ~V, ~Mp, ~Al, ~Tr | 8 |
+| Mp | ~C, ~Hu, ~R, ~Z, ~Co, ~L, ~K, J, ~Tr | 4 |
+| K | L, N, B, Hp | 4 |
+| L | Hp, ~Al | 2 |
+| A | N, B | 2 |
+| Al | D, J | 1 |
+| C | B | 0 |
+| Co | B | 0 |
+| N | B | 1 |
+| T | ~V | 1 |
+| B | J | 1 |
+| Tr | J | 1 |
+| V | ~Al | 1 |
+| F | Hp | 1 |
+
+## Which would I try to prove?
+
+**My strongest candidate is $I ⇒ ¬Al$.** Here $I$ is Šapirovskiĭ's trilemma
+and $Al$ is the implication from $α₂$ to $α₁$. The
+[Lean argument](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
+gives a restriction on any counterexample,
+
+$$
+\aleph_\omega < \mathfrak s < \mathfrak b = \mathfrak d \le \mathfrak c,
+\qquad
+\operatorname{cof}([\mathfrak s]^{\aleph_0},\subseteq) > \mathfrak s.
+$$
+
+Indeed $Al$ rules out both $\mathfrak b ≤ \mathfrak s$ and $\mathfrak b < \mathfrak d$
+by the countable examples for the $α$ properties. Thus $\mathfrak s < \mathfrak c$.
+The [splitting tower](../../lean/TopologyByExample/OpenProblems/Resolved/EfimovSplitting/FreeTower.lean)
+would refute $I$ if there were a cofinal family of at most $\mathfrak s$ countable
+subsets of $\mathfrak s$, in particular if $\mathfrak s < \aleph_\omega$.
+Equality with $\aleph_\omega$ is impossible. A countable product of sequentially
+compact Cantor cubes is sequentially compact, so a countable sum of cardinals
+below $\mathfrak s$ stays below $\mathfrak s$.
+
+There is a further consequence outside this Lean argument. By the covering result
+discussed by [Hart, *Efimov's Problem*, §3](https://fa.ewi.tudelft.nl/~hart/37/publications/the_papers/efimov.pdf#page=4),
+failure of this cofinality equality at a cardinal of uncountable cofinality entails
+an inner model with a measurable cardinal. This makes an ordinary forcing search
+from a small ground model a poor way of attacking this particular implication.
+
+**I would also try $F ⇒ Hp$ and $Co ⇒ B$.** For the first, the
+[finite filtration argument](universe-principles/f-implies-hp.md) gives substantial
+positive evidence on paper. It treats completely normal Corson compacta with a
+finite filtration by locally ccc strata, including scattered compacta of finite
+height. Its stronger conclusion when $\mathfrak b = \aleph_1$ would force a
+counterexample in that case to have a nonempty compact subspace with no nonempty
+hereditarily paracompact open part. These are draft results.
+
+For the second, $Co$ is equivalent to $\mathrm{MA}(\aleph_1)$ and implies $K$.
+A compact Hausdorff witness against $B$ in a universe satisfying $K$ cannot be
+hereditarily separable. Otherwise $K$ makes it perfectly normal, hence each point is
+a $G_δ$. In a compact Hausdorff space this gives first countability and therefore
+[sequential compactness](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean).
+That removes the familiar hereditarily separable examples
+in [the attempts at $K ⇒ B$](universe-principles/joint-values-3.md). I have less
+confidence in $K ⇒ B$ or $N ⇒ B$ alone.
+
+**I lean against $B ⇒ J$.** The [Model 6 theorem](../../lean/TopologyByExample/Forcing/Examples/SigmaCentredPart1.lean)
+gives Martin's axiom at $\aleph_1$ with an NSV tower. So $Co,C,K,N$ all hold
+and $J$ fails. If $B$ holds in this model, $B ⇒ J$ fails. If $B$ fails,
+all four implications from $Co,C,K,N$ to $B$ fail. The
+[analysis of the tower compactum](universe-principles/joint-values-4.md#4-b-with-not-j-undecided)
+explains why the space witnessing $¬J$ is itself sequentially compact. This leaves
+the value of $B$ in the model open. The reviewed draft `uniformised-tower-12-noTree-A`
+similarly precludes accepting both $A ⇒ B$ and $B ⇒ J$. A counterexample to
+$A ⇒ B$ needs $¬J$, hence an uncountable $Q$-set.
+
+**Much of the remaining uniformity is explained by the models we have.**
+
+* All 20 proposals in the $I$ row follow from $I ⇒ BN$. Every recorded positive
+  witness for $I$ has CH. Under $I$, the conditions $BN,D,Pa,¬Me,¬M$ are
+  equivalent by `I_dichotomy`. If CH fails, $D$ would contradict $I$, and $¬D$
+  gives $Me,M$ and rules out $Pa$. Thus five proposals ask the same question.
+  I would look for $I$ with $\mathfrak s = \mathfrak c > \aleph_1$ before betting
+  on $I ⇒ BN$. A solution to that one model problem would refute all five.
+* Nine proposals hold whenever $\mathfrak c ≤ \aleph_2$. These are $Al ⇒ D$,
+  $I ⇒ ¬Al$, and the seven implications from $Mp$ to the negations of
+  $C,Hu,R,Z,Co,K,Tr$. For example, at $\mathfrak c = \aleph_2$, $Mp$ gives
+  the Miller reaping principle and $Me$. Together these give an ultrafilter
+  generated by a tower, which refutes $Tr$. A counterexample to $Al ⇒ D$ needs
+  $\aleph_1 = \mathfrak t < \mathfrak s < \mathfrak b = \mathfrak d$.
+  Even including drafts, every positive record for $Mp$ (48 records) or $Al$
+  (49 records) has $\mathfrak c = \aleph_2$. None tests these proposals above
+  $\aleph_2$.
+* For $K ⇒ L$ and $L ⇒ ¬Al$ the reviewed draft `joint-laver-noTree-power`
+  has $K ∧ Al$. Determining $L$ there would refute one of the two.
+  For $T ⇒ ¬V$ I would concentrate on the case $\mathfrak h = \mathfrak d$
+  by the argument below.
+  I would leave these and the other unranked proposals undecided.
+
+## How large can the dominating number be under T and V?
+
+**If $T$ and $V$ both hold then**
+$$
+\mathfrak t < \mathfrak h = \mathfrak s = \mathfrak b = \mathfrak d,\qquad
+2^{<\mathfrak h}=\mathfrak c < 2^{\mathfrak h}.
+$$
+This strengthens the [earlier reduction in §10.1](universe-principles/joint-values-1.md).
+It rules out $Al$, which requires $\mathfrak s<\mathfrak b$, and $Mp$, which
+requires $\mathfrak b\le\mathfrak r<\mathfrak d$. These two exclusions remove
+2,760 and 3,040 assignments respectively, leaving 55,552 of the previous 61,352
+before the further reduction to 55,216 from $Hp ∧ ¬M ⇒ E$.
+The two sets removed are disjoint since $Al$ and $Mp$ are incompatible.
+Neither exclusion settles a pair. In particular $V$ and $Al$ could still hold
+together with $¬T$.
+
+Here is the [proof of the bound on $\mathfrak d$](../../lean/TopologyByExample/Theorems/UniverseProperties/MaskedMatrix.lean).
+Write $\kappa=\mathfrak h$. Below $\mathfrak s$, the Cantor cubes are separable
+and sequentially compact, so $V$ bounds their sizes by $\mathfrak c$. Thus
+$2^\mu\le\mathfrak c$ for $\mu<\kappa$. Use the
+[refining matrix](../../lean/TopologyByExample/Theorems/UniverseProperties/TowerlessCompactum.lean)
+of height $\kappa$. Each level is a maximal almost disjoint family on $\omega$,
+each node is almost contained in a node of each earlier level and the union
+splits every infinite set. Taking the closure of the evaluations on $\omega$
+gives a compactum which fails sequential compactness. Points outside the
+evaluations select at most one node per level, along an initial segment.
+There are at most $\mathfrak c$ points with proper initial segment. By $T$
+there must therefore be more than $\mathfrak c$ full branches. The sets on
+each form a tower, since an infinite pseudointersection would be unsplit.
+
+Fix one such tower $(H_i)_{i<\kappa}$. For $f:\omega\to\omega$, replace a
+node $A$ at level $i$ by
+$$
+U_{i,A}=\{(r,t):r\in H_i,\ t\in A,\ r\le f(t),\ t\le f(r)\}.
+$$
+On this band both projections have finite fibres, so almost inclusion and
+almost disjointness persist. Let $K_f$ be the closure in the Boolean cube of
+the evaluations of pairs on these sets. It is separable and compact.
+To see sequential compactness, consider two types of sequences.
+
+* For distinct evaluation points, thin to miss one tower level $H_i$ in
+  the first coordinate. Otherwise their first coordinates in the band give
+  an infinite pseudointersection. Every later test now eventually vanishes.
+  At any one earlier level the infinite sets of indices deciding every test
+  modulo finite form a dense open family under almost inclusion, by almost
+  disjointness. Fewer than $\mathfrak h$ such families can be met at once.
+* For a sequence of other points the nesting and disjointness are literal.
+  A test has a trace consisting of the indices on which it is true. All
+  traces containing a given index decrease with the level. Each such trace
+  is determined by that index and one index lost at the first strict decrease
+  after it, using the original index twice if there is no such decrease.
+  Indeed it is the smallest trace containing both indices. Thus only
+  countably many traces occur and a diagonal subsequence converges.
+
+Suppose now that $\kappa<\mathfrak d$. For each branch $(A_i)$ and each
+$i,n$, choose $n<r_i(n)<t_i(n)$ with $r_i(n)\in H_i$, $t_i(n)\in A_i$.
+Some $g$ exceeds each function $t_i$ infinitely often. Put
+$f(r)=\max(\{r\}\cup\{g(n):n\le r\})$. Every $U_{i,A_i}$ is infinite. These sets are
+almost decreasing, so a free ultrafilter containing them gives a point of
+$K_f$ selecting this branch. Different branches give different points for
+the same $f$ by almost disjointness. The function $f$ can depend on the
+branch. There are only $\mathfrak c$ functions and $V$ gives
+$|K_f|\le\mathfrak c$ for each, a contradiction.
+
+Finally $\mathfrak h\le\mathfrak s\le\mathfrak d$ and
+$\mathfrak h\le\mathfrak b\le\mathfrak d$. The strict inequality at the left
+follows from $2^{\mathfrak t}=\mathfrak c$ under $V$ and
+$2^{\mathfrak h}>\mathfrak c$ under $T$. The
+[signed consequences](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
+use these inequalities.
+
+**There is also a restriction in the remaining case $\mathfrak h=\mathfrak d$.**
+Given any family of at most $\mathfrak c$ towers $H$ of length $\mathfrak h$,
+there is a tower $S$ of the same length such that for every one of those $H$
+and every pair of finite-to-one maps $u,v:\omega\to\omega$, some level $i$
+satisfies
+$$
+|u[H_i]\cap v[S_i]|<\aleph_0.
+$$
+Indeed the argument counting branches works for all the given towers and all
+functions $f$ together. Choose a branch $S$ missed by all of them. Given $u,v$,
+take $f(k)$ to bound $u^{-1}\{v(k)\}\cup v^{-1}\{u(k)\}$. For every common
+value on level $i$ there is a pair in $U_{i,S_i}$. At some level this set of
+pairs is finite.
+
+In particular **near coherence of filters fails**. Start with the empty family
+to obtain one tower, then separate a second tower from the first. Extend each
+to a free ultrafilter. A common finite-to-one image would be free and would
+contain the finite intersection from the display. And no tower of this length
+can meet all but finitely many blocks of a fixed partition into finite sets
+at every level. The map to block indices and the identity would contradict
+the same display. These restrictions leave $T ⇒ ¬V$ undecided.
+
+## Three refutations in Model 10
+
+The [power calculation](../../lean/TopologyByExample/Forcing/SmallSplitting/Power.lean)
+for Model 10 gives $Co,C,K$ and $¬T$ in the same extension. This refutes $C ⇒ T$,
+$Co ⇒ T$ and $K ⇒ T$ in Lean. It also gives the first assignment to the thirteen
+exact properties in which both values of $T$ are witnessed in Lean. For the positive
+value use the model of Martin's axiom at $\aleph_1$ with $\mathfrak c=\aleph_2$.
+
+Write $\lambda=\aleph_{\omega+1}$ in the ground model. The iteration has size
+at most $\lambda$ and adds $\lambda$ reals. By GCH,
+$\lambda=2^{\aleph_\omega}$, so $\lambda^{\aleph_2}=\lambda$. There are at most
+$\lambda$ antichains since they are countable. Every subset of $\omega_2$ in
+the extension has a name given by $\omega_2$ many such antichains, one for each
+membership decision. The ccc preserves $\omega_2$. This gives
+$2^{\aleph_2}\le\mathfrak c$ in the extension, where the splitting family
+already gives $\mathfrak s\le\aleph_2$. The Cantor cube of weight $\mathfrak s$
+thus has size at most the continuum and fails sequential compactness.
+
+## The 57 gaps with proposed countermodels
+
+Of these, 52 first have a countermodel at the level of drafts checked by a second reader.
+
+| Premise | Conclusions refuted in reviewed drafts |
+|---|---|
+| BN | ~N, ~A, ~B, Hp, F |
+| X | ~L, ~K, ~A, ~B |
+| D | ~K |
+| V | ~Tr |
+| K | C, R, A, ~Al |
+| C | A |
+| L | Me, R, N, A, B |
+| E | ~K |
+| Z | ~K, ~A, ~B |
+| Co | A |
+| Pa | ~L |
+| N | A, ~Al |
+| B | N, A, ~V, Tr |
+| ~N | J |
+| I | ~N, ~A, ~B, Hp, F |
+| Mp | ~N, ~A, ~B |
+| A | J, ~V, ~Al, Tr |
+| ~A | J |
+| ~B | J |
+| Al | B, ~Tr |
+| Tr | B |
+| ~J | Tr |
+
+The final five depend on unreviewed drafts. The proposed witness against $Z ⇒ ¬L$
+is `laver-mathias-no-compact-l-space`. The witness against each of $N ⇒ ¬F$,
+$K ⇒ ¬F$, $A ⇒ ¬F$ and $F ⇒ ¬Tr$ is `pfa-tree-then-tree-F`.
+
+## Evidence and reproduction
+
+Run from the repository root. The pair CSV lists both directions of contraposition
+for every question, with a set of sufficient rules or one countermodel and
+the first level of evidence available. The triple CSV gives the number of
+full assignments, the first witness and evidence for each pair. Use
+`--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
+to restrict the letters while still counting completions on all 27.
+To reproduce the 939 cases, keep the gap entries in which none of
+`ab`, `ac` and `bc` says `undetermined`.
+
+```sh
+uv run tools/universe_implications.py --level lean
+uv run tools/universe_implications.py --further
+uv run tools/universe_implications.py --csv > work/universe-implications.csv
+uv run tools/universe_implications.py --triples
+uv run tools/universe_implications.py --triple-table > work/universe-triples.csv
+uv run tools/universe_implications.py --triple-gaps > work/universe-triples-gaps.csv
+uv run tools/universe_rows.py count --level lean --assume 'S2, ~P2'
+```
+
+The Lean level uses 28 [registered forcing models](../../src/topology_by_example/forcing_discovery.py),
+93 exact profiles, 886 [joint records](universe-theorems.yaml) and 9 further Lean
+variants. These 1,016 records overlap. In particular a partial assignment with an unknown
+value gives no witness for either choice of that value. Each Lean countermodel
+must force all specified values from one profile. As in the
+[universe calculation](universe-properties.md#combinations-of-all-the-properties),
+the Lean level uses recorded correspondences to Lean declarations and external
+propositional deduction. It does not certify the transcription of a rule in Lean.
+Consistency conclusions retain the hypotheses of the construction, including
+large cardinals where used.
+
+The ordinary level adds the ordinary arguments and supplementary values recorded
+for named models. The two draft levels then add 705 and 84 model variants respectively
+and the rules and values recorded at those levels. All are kept separate from
+the single-theorem results.
+
+Four previously unlisted joint theorems were used. The
+[filling axiom model](../../lean/TopologyByExample/Forcing/FillingAxiom/Model.lean)
+refutes $K ⇒ Co$. The [Martin](../../lean/TopologyByExample/Forcing/FilledTowers/MartinRow.lean)
+and [filling](../../lean/TopologyByExample/Forcing/FilledTowers/FillingRow.lean)
+models with nontrivial automorphisms refute the implications from $C,Co,L,N,K$
+to $Tr$. The [open colouring model](../../lean/TopologyByExample/Forcing/OpenColouringRow/OpenColouringRow.lean)
+supplies another positive witness for $J$. Finally, the proofs that an escaping
+guess or missed Borel guesses with a Souslin tree refute $A$ turn the
+`exists_tree_automorphismsInduced` model into a counterexample to $Tr ⇒ A$.
+Together these resolve seven of the previous 121 Lean gaps.
+
+This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

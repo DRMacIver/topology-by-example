@@ -13,6 +13,8 @@ thirteen exact properties. ``targets`` ranks new implications by the number of c
 they would exclude, leaving out those which a known model refutes. ``definitions`` lists the
 principles without a definition in Lean or a form for models of ZFC.
 
+For every signed pair and the model or rules that settle it, see universe_implications.py.
+
 ``--level`` chooses the rules: ``lean`` for those proved in Lean, ``ordinary`` to add the short
 consequences and published theorems, ``checked`` to add draft proofs which a second reader has
 confirmed, and ``paper`` to add the other drafts. The files ``values-*.yaml`` of the manuscripts in
@@ -242,16 +244,19 @@ class Universe:
                 clause = frozenset(zip(names, signs, strict=True))
                 if not any(
                     all(values.get(name) is (not sign) for name, sign in clause)
-                    for values in self.models.values()
+                    for values in self.realised.values()
                 ):
                     yield clause
 
 
 def count(universe: Universe, arguments: argparse.Namespace) -> int:
+    assumed = universe.literals(arguments.assume) if arguments.assume else []
+    if assumed:
+        print(f"Assuming {show(assumed)}")
     print(f"{len(universe.clauses)} clauses in {len(universe.names)} variables")
-    print(f"{len(universe.rows)} assignments to the {len(universe.exact)} exact properties")
-    print(f"{universe.count(names=universe.properties)} assignments to the {len(universe.properties)} topological properties")
-    print(f"{universe.count()} assignments to the properties and the principles")
+    for names, label in ((universe.exact, "exact"), (universe.properties, "topological")):
+        print(f"{universe.count(assumed, names)} assignments to the {len(names)} {label} properties")
+    print(f"{universe.count(assumed)} assignments to the properties and the principles")
     return 0
 
 
@@ -302,7 +307,7 @@ def undecided(universe: Universe, arguments: argparse.Namespace) -> int:
     for row in universe.rows:
         forced = universe.close(row)
         inside = [
-            values for values in universe.models.values()
+            values for values in universe.realised.values()
             if all(values.get(name) is value for name, value in row.items())
         ]
         for name in further:
@@ -359,7 +364,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--level", choices=LEVELS, default="paper")
     parser.add_argument("--size", type=int, default=2, help="the most literals in a target")
     parser.add_argument("--limit", type=int, default=30)
+    parser.add_argument("--assume", help="for count, a comma-separated conjunction such as 'S2, ~P2'")
     arguments = parser.parse_args(argv)
+    if arguments.assume and arguments.command != "count":
+        parser.error("--assume only applies to count")
     return commands[arguments.command](Universe(arguments.level), arguments)
 
 
