@@ -192,9 +192,10 @@ class Universe:
                 found[item["id"]] = dict(self.literals(item["values"]))
         for item in self.extra.get("joint", []):
             # The model of this theorem has the profile of another theorem and further values.
-            if item["theorem"] in found:
-                raise ValueError(f"two models are called {item['theorem']}")
-            found[item["theorem"]] = found[item["profile"]] | dict(self.literals(item["also"]))
+            key = f"{item['theorem']} ({item['profile']})"
+            if key in found:
+                raise ValueError(f"two models are called {key}")
+            found[key] = found[item["profile"]] | dict(self.literals(item["also"]))
         return found
 
     @cached_property

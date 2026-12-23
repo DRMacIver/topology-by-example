@@ -35,7 +35,15 @@ principles:
 - {code: BE, name: 'b = c', lean: 'boundingNumber = continuum'}
 - {code: NE, name: 'cov(N) = c', lean: 'nullCoveringNumber = continuum'}
 - {code: NB, name: 'no tower of length omega2', lean: 'not ExistsTowerOfLength (aleph 2)'}
-- {code: SC, name: 'splitting columns', lean: SplittingColumns}
+- {code: SC, name: 'splitting columns', lean: SplittingColumns, model: SplittingColumnsIn.exists_sentence}
+- {code: UC, name: prediction on a stationary set, lean: 'the negation of CoherentNormality.UnpredictabilityPrinciple', model: UnpredictabilityPrincipleIn.exists_sentence}
+- {code: SR, name: countable spread, lean: UniversePrinciple.SR}
+- {code: SZ, name: Szentmiklossy principle, lean: UniversePrinciple.SZ}
+- {code: KC, name: small character in countably tight compacta, lean: UniversePrinciple.KC}
+- {code: Fp, name: F+, lean: UniversePrinciple.Fp}
+- {code: OZ, name: an Ostaszewski space, lean: UniversePrinciple.OZ}
+- {code: WS, name: weak diamond on every stationary set, lean: UniversePrinciple.WS}
+- {code: SU, name: selective P_aleph2-point, lean: UniversePrinciple.SU}
 - {code: CN, name: 'cof(N) = aleph_1', lean: ConeSpaces.NullCofinalityAlephOne}
 - {code: SO, name: 'a dense system of neighbourhoods on omega_1', lean: ExistsDenseSystem, model: denseSystemSentence}
 - {code: IS, name: independent splitting along nodes, lean: UniversePrinciple.IS, model: IndependentSplittingIn.exists_sentence}
@@ -72,6 +80,10 @@ bundles:
 # published theorem), paper (a draft proof in universe-principles/; checked: true marks one which a
 # second reader has confirmed). The files values-*.yaml in universe-principles/ add to these lists.
 rules:
+- {rule: '~UC => Hp', kind: lean}
+- {rule: 'SR, SZ => B', kind: lean}
+- {rule: 'SR => J', kind: lean}
+- {rule: 'Fp => F', kind: lean}
 - {rule: 'EG => ~K', kind: lean}
 - {rule: 'EG => ~N', kind: lean}
 - {rule: 'EG => SO', kind: lean}

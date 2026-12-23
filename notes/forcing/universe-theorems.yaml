@@ -147,6 +147,10 @@ rules:
 - {rule: 'EG => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_escapingGuess}
 - {rule: 'BL => LB', theorem: TopologyByExample.SetTheory.BoundedLocalization.oneBoundLocalization}
 - {rule: 'LB => ~Tr', theorem: TopologyByExample.OpenProblems.Solutions.RemainderSlaloms.exists_not_isTrivial_of_oneBoundLocalization}
+- {rule: 'SR => J', theorem: TopologyByExample.UniversePrinciple.SR_imp_J}
+- {rule: 'SR, SZ => B', theorem: TopologyByExample.UniversePrinciple.SR_and_SZ_imp_B}
+- {rule: 'Fp => F', theorem: TopologyByExample.UniversePrinciple.Fp_imp_F}
+- {rule: '~UC => Hp', theorem: TopologyByExample.CoherentNormality.UnpredictabilityPrinciple.hp}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -340,6 +344,44 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_borel_localization, profile: realised_qSet_borel, also: 'C2, LB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_borel_noSouslin_localization, profile: realised_qSet_borel_noSouslin, also: 'C2, LB'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_guess_withoutTree, profile: realised_noSouslin_narrow, also: 'C2, EG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_separation, profile: 'realised_laver', also: 'C2, BL, SH, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_separation, profile: 'realised_laver_power', also: 'C2, BL, SH, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_separation, profile: 'realised_mathias', also: 'C2, BL, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_separation, profile: 'realised_mathias_power', also: 'C2, BL, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_separation, profile: 'realised_miller', also: 'C2, BL, MR, MG, MB, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_separation, profile: 'realised_miller_power', also: 'C2, BL, MR, MG, MB, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_sacks_separation, profile: 'realised_sacks', also: 'C2, SP, BL, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_sacks_separation, profile: 'realised_sacks_power', also: 'C2, SP, BL, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_separation, profile: 'realised_filterMiller', also: 'C2, MR, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_separation, profile: 'realised_filterMiller_power', also: 'C2, MR, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_separation, profile: 'realised_noPartition', also: 'C2, SP, BL, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_separation, profile: 'realised_noPartition_power', also: 'C2, SP, BL, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_uniformity_separation, profile: 'realised_noPartition_uniformity', also: 'C2, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_uniformity_separation, profile: 'realised_noPartition_uniformity_power', also: 'C2, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation, profile: 'realised_cohen', also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation, profile: 'realised_cohen_power', also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_separation, profile: 'realised_random', also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_separation, profile: 'realised_random_power', also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_separation, profile: 'realised_random_cohen', also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_separation, profile: 'realised_random_cohen_power', also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_separation, profile: 'realised_fsRandom', also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_separation, profile: 'realised_fsRandom_power', also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_canjar_separation, profile: 'realised_canjar', also: 'C2, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_canjar_separation, profile: 'realised_canjar_power', also: 'C2, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_separation, profile: 'realised_hechler', also: 'C2, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_separation, profile: 'realised_hechler_power', also: 'C2, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_bounding_separation, profile: 'realised_random_bounding', also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_separation, profile: 'realised_all_large', also: 'C2, MG, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_all_large_noTree_separation, profile: 'realised_all_large_noTree', also: 'C2, MG, GK, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_model2_cohen_splittingColumns, profile: '2', also: 'SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_model3_cohen_splittingColumns, profile: '3', also: 'SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_cohen_splittingColumns, profile: 'realised_cohen', also: 'SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_model13_miller_splittingColumns, profile: '13', also: 'BL, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.exists_ctm_modelB_sacks_splittingColumns, profile: 'B', also: 'SP, BL, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_miller_splittingColumns, profile: 'realised_miller', also: 'C2, BL, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_miller_noTree_splittingColumns, profile: 'realised_miller_noTree', also: 'C2, BL, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_sacks_splittingColumns, profile: 'realised_sacks', also: 'C2, SP, BL, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_sacks_noTree_splittingColumns, profile: 'realised_sacks_noTree', also: 'C2, SP, BL, SC'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
