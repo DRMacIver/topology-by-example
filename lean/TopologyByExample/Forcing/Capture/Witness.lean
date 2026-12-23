@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Predictions
 public import TopologyByExample.Forcing.Bridge.BorelIn
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+import TopologyByExample.Forcing.CohenSymmetry.Sequence
 import all TopologyByExample.Forcing.Universe.Borel
 
 /-!
@@ -47,17 +48,70 @@ structure Candidate (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) : Pr
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {X : ZFSet.{u}}
 
-/-- Recode any family of `ℵ₁` reals as a candidate. The recoding map is internal. -/
-theorem exists_candidate (hX : X ∈ V) (hs : X ⊆ omegaFunsIn V)
+/-- A recoding on the vertices whose every value is determined by a finite prefix. -/
+structure Recoding (V : Set ZFSet.{u}) [TransitiveModel V] (X C : ZFSet.{u}) : Prop where
+  /-- The recoding belongs to the model. -/
+  mem : C ∈ V
+  /-- Each vertex gives one real. -/
+  func : ZFSet.IsFunc X (omegaFunsIn V) C
+  /-- The range is an uncountable nested family. -/
+  candidate : Candidate V (ran C)
+  /-- Each value is determined by a finite amount of the input. -/
+  agrees : ∀ x ∈ X, ∀ i ∈ ZFSet.omega, ∃ s ∈ finSeqs ZFSet.omega, s ⊆ x ∧
+    ∀ y ∈ X, s ⊆ y → apply (apply C x) i = apply (apply C y) i
+
+private theorem stall_agree {E : (ℕ → ℕ) → ℕ → ℕ} (hE : BorelIn.Numbers E)
+    {a b x y : ℕ → ℕ} (hx : BorelIn.IsStall E a x) (hy : BorelIn.IsStall E b y)
+    (i : ℕ) (he : ∀ j < i, a j = b j) : x i = y i := by
+  have ha (k) : BorelIn.Adm E a i k ↔ BorelIn.Adm E b i k := by
+    constructor
+    · intro h l hl
+      rw [← hE.eq_of_le he (hl.trans (hE.adm_le h))]
+      exact h l hl
+    · intro h l hl
+      rw [hE.eq_of_le he (hl.trans (hE.adm_le h))]
+      exact h l hl
+  rcases hx i with ⟨k, hk, hm, h⟩ | ⟨hk, h⟩ <;>
+    rcases hy i with ⟨l, hl, hn, h'⟩ | ⟨hl, h'⟩
+  · obtain rfl := le_antisymm (hn k ((ha k).mp hk)) (hm l ((ha l).mpr hl))
+    rw [h, h', hE.eq_of_le he (hE.adm_le hk)]
+  · exact (hl k ((ha k).mp hk)).elim
+  · exact (hk l ((ha l).mpr hl)).elim
+  · exact h.trans h'.symm
+
+/-- Recode any family of `ℵ₁` reals as a candidate by a continuous map. -/
+theorem exists_recoding (hX : X ∈ V) (hs : X ⊆ omegaFunsIn V)
     (hc : HasInjectionIn V X (aleph1In V)) (hu : ¬ IsCountableIn V X) :
-    ∃ C ∈ V, ZFSet.IsFunc X (omegaFunsIn V) C ∧ Candidate V (ran C) := by
-  obtain ⟨-, -, C, hC, hf, -, hr, hrs, hrc, hru, hb, hn⟩ :=
+    ∃ C, Recoding V X C := by
+  obtain ⟨E, hE, C, hC, hf, he, hr, hrs, hrc, hru, hb, hn⟩ :=
     BorelIn.exists_nested_family hX hs hc hu
-  refine ⟨C, hC, hf, hr, hrs, hrc, hru, fun x hx i hi ↦ ?_, hn⟩
-  obtain ⟨a, rfl, -⟩ := BorelIn.exists_code_in (hrs hx)
+  refine ⟨C, hC, hf, ⟨hr, hrs, hrc, hru, ?_, hn⟩, ?_⟩
+  · intro x hx i hi
+    obtain ⟨a, rfl, -⟩ := BorelIn.exists_code_in (hrs hx)
+    obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
+    rw [BorelIn.apply_code]
+    exact zfNat_subset_iff.mpr (hb a hx n)
+  intro a ha i hi
+  have haf := (mem_omegaFunsIn.mp (hs ha)).2
+  have hr' := CohenSymmetry.restrict_func haf (isOrdinal_omega.isTransitive _ hi)
+  refine ⟨_, mem_finSeqs.mpr ⟨i, hi, hr'⟩, fun _ h ↦ (mem_restrict.mp h).1, fun b hb hs' ↦ ?_⟩
+  have hbf := (mem_omegaFunsIn.mp (hs hb)).2
+  have key {a} (ha : a ∈ X) : ZFSet.pair a (apply C a) ∈ C :=
+    pair_apply_mem (isFunction_of_isFunc hf) ((dom_eq_of_isFunc hf).symm ▸ ha)
+  obtain ⟨a, rfl, -⟩ := BorelIn.exists_code_in (hs ha)
+  obtain ⟨b, rfl, -⟩ := BorelIn.exists_code_in (hs hb)
+  obtain ⟨x, hx, -⟩ := BorelIn.exists_code_in (apply_mem_codomain hf ha)
+  obtain ⟨y, hy, -⟩ := BorelIn.exists_code_in (apply_mem_codomain hf hb)
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
-  rw [BorelIn.apply_code]
-  exact zfNat_subset_iff.mpr (hb a hx n)
+  rw [hx, hy, BorelIn.apply_code, BorelIn.apply_code]
+  apply congrArg zfNat
+  refine stall_agree hE (he _ _ (hx ▸ key ha)) (he _ _ (hy ▸ key hb)) _ (fun j hj ↦ ?_)
+  have h := pair_apply_mem (isFunction_of_isFunc haf)
+    ((dom_eq_of_isFunc haf).symm ▸ zfNat_mem_omega j)
+  have h' := apply_eq_of_mem (isFunction_of_isFunc hbf)
+    (hs' (pair_mem_restrict.mpr ⟨h, zfNat_mem_iff.mpr hj⟩))
+  rw [BorelIn.apply_code, BorelIn.apply_code] at h'
+  exact zfNat_injective h'.symm
 
 /-- The candidate persists between models with the same first uncountable ordinal. -/
 theorem Candidate.mono (h : Candidate V X) (hVW : V ⊆ W) (he : aleph1In W = aleph1In V) :
@@ -70,6 +124,15 @@ theorem Candidate.mono (h : Candidate V X) (hVW : V ⊆ W) (he : aleph1In W = al
     change IsInjection (aleph1In V) X j at hji
     exact fun hc ↦ not_isCountableIn_aleph1In (M := W) (isCountableIn_of_hasInjectionIn
       aleph1In_mem (hVW h.mem) ⟨j, hVW hj, he.symm ▸ hji⟩ hc)
+
+/-- The finite-prefix property still holds in an extension. -/
+theorem Recoding.mono {C : ZFSet.{u}} (h : Recoding V X C) (hVW : V ⊆ W)
+    (he : aleph1In W = aleph1In V) : Recoding W X C := by
+  refine ⟨hVW h.mem, ⟨?_, h.func.2⟩, h.candidate.mono hVW he, h.agrees⟩
+  intro z hz
+  obtain ⟨a, ha, b, _, rfl⟩ := ZFSet.mem_prod.mp (h.func.1 hz)
+  exact ZFSet.pair_mem_prod.mpr ⟨ha, (h.candidate.mono hVW he).reals
+    (mem_ran.mpr ⟨a, hz⟩)⟩
 
 /-- A predictor at every speed refutes Borel's conjecture. -/
 theorem Candidate.not_borelIn (h : Candidate V X)
