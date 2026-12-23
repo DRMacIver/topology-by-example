@@ -2,6 +2,7 @@
 
 Continues `axioms-4.md`. Labels as in BRIEF.md. Times from `date`.
 
+**P2 has now been read again:** sections 5.1 and 5.6 of `axioms-check-9.md` in `axioms-check-12.md` 4 (5.1 is correct after a repair: conditions coded by reals, for which genericity over countable models holds pointwise), and that repair in `axioms-check-14.md` 6. Both P2 rows are checked.
 **Second reader:** `axioms-check-9.md` ("check-9"): P1 and P2 are correct after repairs, which are worked in below; where the proof is long, the text gives the steps and the section of check-9 that has it in full. Errors of the first version: (E1) in 2.3 all iterands were random; (E2) Moore-Hrusak-Dzamonja Lemma 6.8 is false as printed, so 6.6-6.12 are no longer used;
 (E3) the bounds b(l) and the widths did not fit the iteration theorem; (E4) incompatibility in Q is not Borel (Sigma^1_1-complete; not needed); (E5) "p forces psi" is Pi^1_2, not shown to be Delta^1_2, and the ideal K of 2.2 was Sigma^1_3; (E6) the posets Q_x rest on a theorem nobody here has read; (E7) 1.4 was too pessimistic (now `axioms-6.md` 1.2).
 
@@ -85,7 +86,7 @@ The referee's objection (a ccc poset can code a set making omega1 = omega1^(L[b]
 
 ### 2.2 The iteration and the proof without a measurable (check-9, section 5; replaces the first version)
 **The iteration.** Disjoint stationary sets E_* and E_I (I an interval partition in V) of ordinals < omega2 of cofinality omega1; at the stages in E_I the groupwise Silver forcing S_I (partial functions f : omega -> 2 whose domain is disjoint from infinitely many I_n), at **all other stages** random forcing R. S_I and R are fusing (check-9, 5.1), so the iteration is proper, bounding, keeps Souslin trees.
-**Lemma I for this iteration:** check-9, 5.2, with generic conditions over arbitrary countable transitive models (Lemma C there). So all Sigma^1_2 sets have the Baire property in V[G] and in the stages.
+**Lemma I for this iteration:** check-9, 5.2, with generic conditions over arbitrary countable transitive models (Lemma C there, in the coded form of `axioms-check-12.md` 4.1). So all Sigma^1_2 sets have the Baire property in V[G] and in the stages.
 **Complexity.** For Borel psi, "p~ forces psi(a,g_S)" holds iff all countable transitive models containing the codes think so: it is Pi^1_2. No Sigma^1_2 form is claimed.
 **Triv1 is not meagre.** (Triv1: the a such that Phi has a continuous lifting on P(a).) Otherwise some I in V has no member of Triv1 containing infinitely many I_n. Take a reflecting stage xi in E_I, x generic for S_I, p~ a condition deciding a name yb of Phi(x). For c the union of infinitely many free intervals of p~ (leaving others free) and a in c, let p~_a decide x cap c = a.
 Then {(a,e) : p~_a forces yb cap Phi(c) =* e} is Pi^1_2, and equals the set of (a,e) for which p~_a does not force "!=*", so it is also Sigma^1_2. A Baire measurable uniformisation lifts Phi on P(c), so c is in Triv1. Contradiction.
@@ -94,7 +95,7 @@ Conversely, let a, b, f be as in the definition. For u in Triv1 with lifting f_u
 A nonmeagre ideal containing fin with the Baire property is comeagre, so it contains some a and its complement: omega is in Triv1, Phi is trivial at the stage (Velickovic's theorem; LEAN `Jcont_subset_Jca`, `exists_perm_of_addMap`), and by elementarity in V[G]. QED
 
 **Theorem P2.** If V satisfies CH and omega1 is inaccessible to reals in V (for instance V = the Levy collapse of an inaccessible cardinal to omega1), then the iteration of 2.2 (a variant of Farah and Shelah's) over V forces Tr. No measurable is needed.
-Status: PROVED HERE after the referee's repair; not claimed for the original iteration with the posets Q_x. Sections 5.1 and 5.6 of check-9 still need a fresh reader. Farah and Shelah ask (Question 6.1) whether large cardinals are necessary; this does not answer that, and I have not searched whether the weakening is in print.
+Status: PROVED HERE after the referee's repair; not claimed for the original iteration with the posets Q_x. Sections 5.1 and 5.6 of check-9 were read again in `axioms-check-12.md` 4. Farah and Shelah ask (Question 6.1) whether large cardinals are necessary; this does not answer that, and I have not searched whether the weakening is in print.
 
 ### 2.3 The row
 - d = aleph1, so s = b = cov(M) = aleph1; non(M) >= cov(N) = aleph2 = c (random reals cofinally often): cell 1111>.

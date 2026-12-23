@@ -91,9 +91,9 @@ Q_Y keeps `IsGroundNodes`: `Transfer.lean` for bounding extensions, and the crit
 ## 6. The iterations
 Books and stages as in `Forcing/HechlerIteration`, `HechlerQSet`, `TowerQSet`. `HasCentred` for the stages by induction:
 - *0:* trivial, N = M. DONE (`HasCentred.of_trivial`, `Wip/PnRows3/CentredBook.lean`).
-- *Limits, all cofinalities at once* (16, 1.3): thin in M to a Delta-system of supports with root below g < a, apply the hypothesis at g to the restrictions; `fsIter_exists_common`
+- *Limits, all cofinalities at once* (16, 1.3), DONE (`HasCentred.limit`, `Wip/PnRows4/Limit.lean`): thin in M to a Delta-system of supports with root below g < a, apply the hypothesis at g to the restrictions; `fsIter_exists_common`
   (`MixedIteration/Stages.lean`, READ) gives the common lower bound from one of the restrictions. `delta_system_lemma` (`Layer008`) for the supports.
-- *sigma-centred iterands* (16, 1.4): choose p'_i <= p_i deciding the number of the centred part. Hechler, avoiding, Laver-Prikry posets: conditions with one stem.
+- *sigma-centred iterands* (16, 1.4), DONE (`HasCentred.next_of_centredOrder`, `exists_next_centred`, `Wip/PnRows4/CentredStep.lean`): choose p'_i <= p_i deciding the number of the centred part. Hechler, avoiding, Laver-Prikry posets: conditions with one stem.
 - *Kill(S)*: a maximal antichain of p' as in section 4, and mixing of the names. Uncountably many members of a family are below one member of the antichain.
 - *ccc:* the stages have it from the book (`fsIter_hasCCC`); it also follows from (PN).
 
@@ -104,6 +104,9 @@ uses at each stage a companion (Theta) of a listed relation, with each name list
 for a book B with (PN) up to a, a in w2, and a listed name F0 there is a book B' equal to B below a, whose relation at a satisfies Theta for F0, with (PN) at a+1;
 `Book.exists_update` makes B' from a name). Theta may treat several kinds of iterands by cases on the listed relation. `Book.coveredNodesIn`: such a book gives `covered` in the last model.
 *No Souslin trees:* a tree of the last model is in a stage, is listed later, and gets an uncountable branch or an uncountable antichain; both persist.
+**DONE** for the row with t > aleph1: `exists_row_of_isThinning` (`Wip/PnRows4/Row.lean`): from `IsGroundNodes`, GCH and `IsThinning M (NodeClass M S)` an iteration with MA(sigma-centred),
+c = 2^aleph1 = aleph2, no Souslin trees and `CoveredNodesIn`. `exists_row_book` is the book for any Theta, but it always uses the listed sigma-centred orders; the rows 1 Q and 5 Q need
+`exists_centred_companions_of_succ` with their own Theta (and `exists_next_centred` for each sigma-centred iterand).
 
 ## 7. Values
 All three rows: c = 2^aleph1 = aleph2 (`ccc_aleph2_poset_cardinal_bounds`), O by Kill(S), ~L by section 2.
@@ -128,12 +131,12 @@ The library builds its books inside the proofs (`exists_stems_extension`), so th
 | 4 | E1 without `bar`; thinning from f; Q_Y for tree orders | `Incomparable` 343 | 400, and E1-E3 of a9ac (2500, not counted here) |
 | 5a | class Nice, definability of (PN) | | 426, DONE |
 | 5b | `IsThinning` for `NodeClass`: two steps in one, and `thin` from part 4 | section 5 | 400 |
-| 6 | (PN) at limits, sigma-centred iterands | `MixedIteration/Stages` | 500 |
+| 6 | (PN) at limits, sigma-centred iterands | `MixedIteration/Stages` | DONE (`Wip/PnRows4`) |
 | 7 | Kill(S) as an iterand: section 4 at stage a+1, antichain, countable traces | `HechlerSouslin/{Antichain,Colour}` 594 | 900 |
 | 8a | the book, with (PN) at limits and for each iterand as hypotheses | | 462, DONE |
-| 8b | the formula Theta for the kinds of iterands, no Souslin trees | `TowerQSet/Book` 439 | 400 |
-| 9 | ground model | part B of a9ac's plan, by a4f0 | not counted |
-| 10 | three rows | `TowerQSet/Model` 165, `HechlerQSet/Model` 121 | 500 |
+| 8b | the formula Theta for the kinds of iterands, no Souslin trees | `TowerQSet/Book` 439 | DONE (`Wip/PnRows4`; 1 Q, 5 Q in `Wip/PnRows5`) |
+| 9 | ground model | `GenericLSpace.exists_ground` (`Wip/GenericLSpace/GroundModel.lean`) | DONE |
+| 10 | three rows | `Wip/PnRows5/Rows.lean` | DONE from the hypothesis `Thins` (part 5b, open) |
 
 Own part still to write: about 3100 lines (a guess), besides E1-E3 and the ground.
 **Order:** 6 and 7 at once; section 5's lemma before a9ac builds more on `bar`; then 5b, 8b, 10. **Risk:** E3, and part 5b.

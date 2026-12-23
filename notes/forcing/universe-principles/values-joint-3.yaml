@@ -1,0 +1,6 @@
+# From joint-values-3.md. No second reader. No new model: K => B, A => B and L => ~Mp are not decided there.
+principles: []
+rules:
+- {rule: 'A => SA', kind: paper, checked: false, source: 'joint-values-3.md 1.1: in a sequential compactum a sequence without convergent subsequence would be a closed discrete set'}
+recorded: []
+variants: []

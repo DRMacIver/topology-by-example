@@ -1,5 +1,8 @@
 # Perfect normality, part 10
 
+
+**Repairs from `perfect-normality-check-10.md` and `perfect-normality-check-11.md` (their text is to be used at these places).** 2.2 holds as written for T∈W; for T in W[b] assume that S is a pruned Souslin tree and use the proof in check-10, section 4 (the splitting nodes ρ(γ)). 2.3(b): `RemovesQSets` alone does not say that the model is an extension; the statement is about the extensions which the library builds with a Souslin tree. A shorter lemma suffices for 2.1 (Lemma W there). 3.1: 1.5 is needed for widths depending on the sequence, or replaced by an ordinary tower stage (check-11, section 3). 4.5: add the hypothesis that A∩v is infinite and meets all promises, for each finite intersection v of sets v_{a,n} (check-11, section 5).
+
 Notation of parts 1 to 9b: H(v), F(v), L(v), D, Z, U_a, v_{a,n} from part 9b, section 7; (0), (P), (Q), (R) are the properties of lemmas 7.1 and 7.4.1 there. T is a Souslin tree, normalised as in part 1, section 7. PROVED HERE means that nobody else has read it.
 
 ## 0. Errors in part 9b

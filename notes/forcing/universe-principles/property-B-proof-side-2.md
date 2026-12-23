@@ -1,7 +1,7 @@
 # Property B, proof side, second manuscript
 
 Questions: (1) A from MA(aleph1) and OCA(aleph1), or from less than PFA; is SA + J enough; A => B, B => A. (2) Which rows can have B; the rules B => C, B => Co, B => b > aleph1, B => R. (3) The row t > aleph1, SH, not MA(aleph1) without a large cardinal.
-Marks as before: PROVED HERE, PUBLISHED (read / not read), LEAN, GUESS. "File 1" is `property-B-proof-side.md`. The file was checked by a second reader (`property-B-check-3.md`, "check 3"), and the repairs of that report are worked in. **Lemma 1.7 for arbitrary E and Lemma 1.8 for arbitrary E, as first written here, were false, and so was the first proof of 2.2.1 (b).** The repairs in 1.6-1.12 (check 3, 3.1-3.5) have themselves had no second reader. I make no claim that anything is new.
+Marks as before: PROVED HERE, PUBLISHED (read / not read), LEAN, GUESS. "File 1" is `property-B-proof-side.md`. The file was checked by a second reader (`property-B-check-3.md`, "check 3"), and the repairs of that report are worked in. **Lemma 1.7 for arbitrary E and Lemma 1.8 for arbitrary E, as first written here, were false, and so was the first proof of 2.2.1 (b).** The repairs in 1.6-1.12 (check 3, 3.1-3.5) are confirmed in `property-B-check-4.md`, section 5. I make no claim that anything is new.
 
 ## 1. Property A: neither MA(aleph1) + OCA(aleph1) nor SA + J + B imply it
 
@@ -144,7 +144,7 @@ They are in `values-B-proof.yaml`, in the form of check 3, section 8.
 Universes: {Co, O1, C2, A, B}; {Co, O1, C2, SA, J, B, ~A}; {BN, A, B, J}; cell 8 plain S, cell 10 plain S, cell 12P plain S, each with {A, B, J, E}; cell 1 plain S with {B, ~A}; the row {C, O, ~Co} with {O1, J, ~A}, and separately with {A} and cov(N) = aleph1. No new rule.
 
 ## 6. What a referee should check first
-1. The repaired 1.6-1.8, 1.11 and 1.12, which have had no second reader after the repair. The other items below were found correct in check 3.
+1. (Done: the repaired 1.6-1.8, 1.11 and 1.12 are confirmed in `property-B-check-4.md`.) The other items below were found correct in check 3.
 2. 1.15: the transfer of (D) and of the aleph2-pic from file 1 with the filter of closed sets.
 3. 2.2.1: that the second poset of Dow and Eisworth is proper and adds no countable sequences is quoted in their paper from papers which I have not read.
 4. 2.2.3 (iii)-(v), above all the Miller fusion and the limit step; and in 12P the preservation of the partition.

@@ -36,8 +36,8 @@ filters. SP has no such property. It is replaced by
    replacing the part above a node), `Family.exists_step` (axioms-13, 1.3, with the disjoint gaps),
    `IsSplitting.of_fusion` (1.2, limits), `IsSplitting.exists_ne` (1.1). The bounds `K_T(s)` are not named: the step
    keeps every bound that is valid for a node.
-2. Poset.lean, next: SP as a `BoundedPoset`. A condition is the subset of `omega` that codes the *complement* of the
-   tree (`Coded (List Bool)` is needed), so the empty set is the largest condition and the order is reverse inclusion.
+2. Poset.lean: SP as a `BoundedPoset`. A condition is the subset of `omega` that codes the *complement* of the
+   tree (`num`, `str` number the finite binary sequences), so the empty set is the largest condition and the order is reverse inclusion.
    Then `BoundedPoset.spec` gives the iteration and `BoundedPoset.isPicIn_poset` the isomorphism condition.
    The parameters of the formula are the coded relations "initial part" and "one step longer".
 3. The conditions in a countable elementary submodel `N` form a `Family`. The coded relation "initial part" need not be
@@ -62,7 +62,32 @@ filters. SP has no such property. It is replaced by
 
 ## 5. State (23 December 2026)
 
-Built with `--wfail`, no `sorry`: Catching.lean, Tail.lean, Names.lean, Cover.lean (sections 1 and 2 complete) and
-Splitting.lean (3.1). Not written: 3.2 to 3.5, section 4.
+Built with `--wfail`, no `sorry`: sections 1, 2 and 3 complete, and the four rows of cell 12 power and plain, T and S.
+* Preserving.lean: `rowPreserving_of_meeting`, `FinitelyMeeting.souslin`, and the versions for SP.
+* Branch.lean: `exists_untied_split`, `catching_split`, `addsReal_split`, and the versions for the iteration.
+* Rows.lean: `exists_noTree_smallInvariants`, `exists_tree_smallInvariants` (argument `power`; standard axioms asserted).
+  In the S rows (no Souslin trees) the odd stages use the tree poset, in the T rows SP.
+
+Cell 12P, power and plain, T and S, in Wip/SplittingTrees12P (same standard):
+* Front.lean: `Family.exists_front` (step of the fusion with finitely many nodes whose cones lie in an open dense set),
+  `fusion_limit`.
+* Lines.lean: `Fusing` for SP (private `fusing_split`), `lineParams`, `preservesLines_split`.
+* Rows.lean: `exists_noTree_smallInvariants_partition`, `exists_tree_smallInvariants_partition` (argument `power`).
+
+Q rows: 12 Q is in Wip/BranchingTower5/Models.lean. 12P Q is done in Wip/SplittingTreesQ: Extend, Stage, Run, Limit,
+Lines (`OneSidedLines.preservesLines_codePoset`: one-sided coding preserves lines), Codes (`withOneSidedCodes`, coding
+tasks only) and Rows (`exists_qSet_partition_automorphismsInduced`, argument `sh`). Clean-up: the first five files are a
+port of PartitionQSet/{Tables,System,Stage,Moves,Start,Limit,Preserve}; an abstract setting for both codings would remove
+the duplication. Codes.lean and Rows.lean follow OneSidedMix.lean and Models.lean of BranchingTower5 closely.
+
+`Family.exists_front` implies `Family.exists_step` (apply it to the subtrees of members of D), so Splitting.lean and
+Front.lean should be merged in the clean-up and the duplicated proof removed. `Keeps` in Lines.lean is the first part of
+`Next` in ModelFusion.lean. `finSubsets_eq` in Rows.lean is a copy of the private theorem in
+Wip/TrivialGluing5/PartitionRows.lean.
+
+For the clean-up: the proofs in Preserving.lean are those for `FinitelyDecisive` (PartitionPromise/Rows.lean,
+PartitionForcing/SouslinIterate.lean) with a weaker hypothesis; state them once for `Meeting`. `promiseStages_nonlimit` in
+Rows.lean is a copy of the private theorem in Wip/TrivialGluing4/UniformityRows.lean. In ModelFusion.lean the membership
+of cones can use `cone_le` of Branch.lean.
 
 This plan was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -3,9 +3,6 @@
 Continuation of `compact-convergence.md` (which a referee is reading and is not changed). Labels, codes and
 readers as there (section 0). Lean paths are under `lean/TopologyByExample/`. Each question has a dated log (UTC, from `date`).
 
-> **Correction.** The rule `SU => ~NB` of 3.1 is false without c = aleph2; the correct rule is `C2, SU => ~NB`
-> (`compact-convergence-check-4.md`, E1).
-
 ## 1. V
 
 ### Log

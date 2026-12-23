@@ -158,6 +158,8 @@ The general theorem: *a countable support iteration of length omega2 over CH, wi
 9. **Rows with E and J, no Souslin tree:** `alternate`, `alternate_spec`, `allPic_alternate` (`ProperIteration/Alternate.lean`) with R (`totallyProper_treePoset`, `supplies_treePoset_rowPreserving`) and the lemmas behind `realised_miller_noTree`, `realised_sacks_noTree`, `realised_narrow_noTree_power`, `realised_noPartition_uniformity_noTree`, `realised_partition_uniformity_noTree`. Start with cell 8 or 10: no repair is needed. Cell 9 needs 1.5 in addition; model: `LocalizesIn`, `between_iteration`, `localizesIn_iteration` (`CreatureQSet/ClassIterate.lean`).
 10. **A, SA, B,** a separate and larger piece: the poset P[X,F] on omega1; 2.2; 2.3 (a), (b); lower bounds (c), giving `TotallyProper`; (d), giving `IsPicIn`; Lemma R; the first poset; Shapirovskii's theorem on pi-character in countably tight compacta (I found only the theorem on independent families, in `Theorems/CompactHausdorffBatch4ZfcTheorems.lean`); the guessing of F by diamond in L; then A, J => B.
 
+**Correction, added later: step 9 gives nothing new.** The library already has a model for each of these ten rows, without Souslin trees, in which every Q-set is countable (`noQSet` in `withoutTree`, by a ground model with 2^aleph1 > c and a collapse), and E => J is `UniverseProperty.E_imp_J`. Steps 1-8 are of use only together with step 10, for models which also have A, SA and B.
+
 Steps 1-9 use no topology of compacta and give E and J for all ten cells. For E and J alone the topological posets, and diamond, are not needed.
 
 ## 8. What was read

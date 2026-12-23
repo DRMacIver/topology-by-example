@@ -11,6 +11,7 @@ rules:
 - {rule: 'BN, ~O => ~N', kind: paper, checked: true, source: 'section 7, theorem S(b)'}
 - {rule: '~M => ~L', kind: paper, checked: true, source: 'perfect-normality-6.md, theorem 2.1; confirmed in perfect-normality-check-8.md'}
 - {rule: 'X, ~O => ~N', kind: paper, checked: true, source: 'perfect-normality-10.md, theorem 2.1; confirmed in perfect-normality-check-10.md'}
+- {rule: '~WB, Hu => ~E', kind: paper, checked: true, source: 'perfect-normality-24.md, theorem E (6.12); confirmed in perfect-normality-check-34.md'}
 recorded:
 - {property: N, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, '13', 13a, B1], kind: paper, checked: true, source: 'section 2'}
 - {property: N, fails: ['11', 11a], kind: paper, checked: true, source: 'section 5'}
@@ -48,9 +49,9 @@ variants:
 - {id: random-keeping-no-compact-l-space-power, values: '~BN, X, D, ~Hu, Me, ~R, M, ~C, E, O, ~Co, L, ~N, ~K', kind: paper, checked: true, source: 'theorem 9.3, cell 9 power S'}
 # models of perfect-normality-2.md; confirmed in perfect-normality-check-4.md
 - {id: guess-qset-large-splitting-tree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 3 Q T'}
-- {id: guess-qset-narrow-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 7 Q T'}
-- {id: guess-qset-no-partition-uniformity-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 11 Q T'}
-- {id: guess-qset-no-partition-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 12 Q T'}
+- {id: guess-qset-narrow-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A, ~SA', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 7 Q T; ~SA by property-B-13.md 8.2, 8.3, confirmed in property-B-check-35.md'}
+- {id: guess-qset-no-partition-uniformity-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A, ~SA', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 11 Q T; ~SA by property-B-13.md 8.2, 8.3, confirmed in property-B-check-35.md'}
+- {id: guess-qset-no-partition-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, ~L, ~N, ~K, ~A, ~SA', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 2.3, cell 12 Q T; ~SA by property-B-13.md 8.2, 8.3, confirmed in property-B-check-35.md'}
 - {id: lines-qset-partition-uniformity-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, ~Co, ~O, Pa, ~L, ~N, ~K', kind: paper, checked: true, source: 'perfect-normality-2.md, theorem 2.4, cell 11P Q T'}
 - {id: lines-qset-partition-tree, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, ~M, ~E, ~Z, ~Co, ~O, Pa, ~L, ~N, ~K', kind: paper, checked: true, source: 'perfect-normality-2.md, theorem 2.4, cell 12P Q T'}
 - {id: guess-qset-narrow-no-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, L, ~N, ~K, ~A', kind: paper, checked: true, source: 'joint-values-1.md 4.3 for ~A; perfect-normality-2.md, theorem 5.2, cell 7 Q S'}
@@ -219,6 +220,12 @@ variants:
 - {id: universal-relations-canjar-notree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, C2, FB, L', kind: paper, checked: true, source: 'perfect-normality-20.md, theorem 1.6, confirmed with repairs in perfect-normality-check-25.md, cell 3 plain S'}
 - {id: universal-relations-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, C2, FB, L', kind: paper, checked: true, source: 'perfect-normality-20.md, theorem 1.6, confirmed with repairs in perfect-normality-check-25.md, cell 5 power S'}
 - {id: universal-relations-narrow-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, C2, FB, L', kind: paper, checked: true, source: 'perfect-normality-20.md, theorem 1.6, confirmed with repairs in perfect-normality-check-25.md, cell 7 power S'}
+- {id: miller-sigma3-tree, values: '~BN, C2, ~X, Me, R, E, ~Pa, ~Co, ~O, ~WB, ~N', kind: paper, checked: true, source: 'perfect-normality-24.md, theorems A and B (finite support iteration of the Sigma-0-3 posets of Miller over GCH with a Souslin tree); confirmed in perfect-normality-check-30.md'}
+# perfect-normality-25.md (specialising posets keep (PN)), with the repair of perfect-normality-check-33.md, section 3
+- {id: specialised-hechler-laver-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 1 power S'}
+- {id: specialised-hechler-notree-power, values: '~BN, X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 5 power S'}
+- {id: specialised-hechler-laver-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 1 plain S'}
+- {id: specialised-hechler-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-25.md, theorem B, confirmed with one repair in perfect-normality-check-33.md, cell 5 plain S'}
 principles:
 - {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
 - {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}

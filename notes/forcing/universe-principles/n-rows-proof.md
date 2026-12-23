@@ -1,7 +1,7 @@
 # N in the rows without a Souslin tree: one poset for all spaces of a stage
 
 Written for the Lean files in `lean/TopologyByExample/Wip/CompactRows/`. Sections 1 and 2 are LEAN (`Principle.lean`, `Rule.lean`, `Internal.lean`).
-Sections 3 to 6 are PROVED HERE and have been read only by their author; they need a second reader before anybody builds on them.
+Sections 3 to 6 are PROVED HERE and have been checked by an independent reader (`n-rows-check.md`): 3 to 5 correct; for section 6 see the repair there.
 Aim: the theorem 4.2 of `perfect-normality-3.md` (Eisworth, Nyikos, Shelah) with a simpler poset. No safe families, no choice of points y_ζ, no separability.
 
 ## 1. The principle (LEAN)
@@ -44,6 +44,9 @@ Proof. Enumerate the (u_l,E_l)∈𝓕∩K_1. Choose z^l∈K_1, a point in E_0∩
 Build p=p_0≥p_1≥… in K_1, p_{n+1}∈D_n, with finite u_n increasing to the coordinates of K_1 and numbers k_n increasing, such that **the points added at step n in a coordinate ξ∈u_n are near z_ξ(k_n) and near z_{h(ξ)}(k_n)**. This is possible: the complement of Bad(p_n,D_n,u_n) is some E_j; take l≥j so large that z^l_ξ is near z_ξ(k_n) and z_{h(ξ)}(k_n) for ξ∈u_n, say by its row m. The box (z^l_ξ(m))_ξ is in K_1 and contains z^l, so it contains some q∈K_1, q≤p_n, q∈D_n.
 *Promises.* At step n treat one promise (u,𝒪)∈Φ_{p_n}∩K_1, u ⊆ u_n. As z|u is not in ban, the union over k of 𝒪_k={O∈𝒪 : z_ξ(k) ⊆ O(ξ) for ξ∈u} has large union; by (F1), (F2) ∪𝒪_k is large for some k. Let k_n≥k. Then all points added later in the coordinates of u are near O(ξ), for all O∈𝒪_k. Treat h(u,𝒪) likewise, with z|h(u).
 Let a be the union of the a_{p_n} and h(a_{p_n}). In a common coordinate they agree. Each a_ξ is small: use (s) for z_ξ, since almost all steps add only points near z_ξ(n) with the n of (s), and such a point is not near a set disjoint from z_ξ(n) (its rows are decreasing and not empty). Let Φ consist of the restrictions to a of the promises of p_n and h(p_n), n<w. They are promises, as was shown. (a,Φ) is as required. QED
+
+**Common lower bounds (why the obstacle of `property-B-proof-side-6.md` 2.5 does not occur).** There q must be found whose new points lie in a neighbourhood O of a limit for two relations at once, and O is not in the submodel. Here a point carries its own basic neighbourhoods (its rows), the same in T_ξ and in T_{h(ξ)}. The points z^l_ξ∈K_1 converge in both, so one row of z^l_ξ, a set of numbers in K_1, lies in both target neighbourhoods, and Lemma 3 finds q in this box.
+The second reading (`n-rows-check.md`, section 3) confirms this. Its additions: the subsequence of (z^l) is chosen in V; z_ξ is *a* limit; first treat the promise and choose k_n, then choose l and q; a coordinate of K_1 which is h(ξ) for some ξ∈K_1 is fixed by h.
 
 ## 5. What the poset does
 Let H be generic and A_ξ the union of the a_{p,ξ}, p∈H. There are no new countable sequences. So by Lemma 2 no countable part of 𝒜_ξ covers A_ξ. A countable subset of A_ξ is in V and is contained in some a_{p,ξ}, p∈H, so it is small.

@@ -2,7 +2,7 @@
 23 December 2026. After checks 25, 26, 27. PROVED HERE = mine, **no second reader**. 9, 12, 14, 16, 20, 22 = parts of this series.
 
 ## 0. Result
-**Added in the second round (section 6): 5 plain S has a universe in which L fails (6.6, PROVED HERE, no second reader).** 1 plain S stays open, with one step proved and a plan. The rest of this section is the state after the first round.
+**[R, check 32] The claim of section 6 that 5 plain S has a universe in which L fails (6.6) is NOT PROVED: 6.2 is wrong for Hechler forcing. See section 8.** 1 plain S is not settled; the plan of 6.8 (e) fails as stated (section 7). The rest of this section is the state after the first round.
 **No row is settled. The inaccessible cardinal does not repair 22, 5.8.** ~L with SH is open in 4 (plain, power, Q), 9 Q, 1 and 5 (power, plain). The repairs of checks 25 and 26 are worked into parts 20 and 22, marked [R]; the wrong statements are marked there. New: 1.1 (one-step lemma), 1.3, 1.4 (two exclusions), and exact failure points.
 The time asked for (30 minutes on each side) was **not** reached; see section 5.
 
@@ -36,7 +36,7 @@ Wanted: for aleph2 many P in turn, a forest as in 22, 5.1; aleph2 kept; 2^{aleph
 *What remains usable:* names σ for which S̃ has no uncountable chain in U[g] are treated by one poset of size aleph1. The bad names are those which look like case (A). So case (A) is again the whole difficulty.
 **3.7 c singular of cofinality w1** (then 2^{aleph1}>c for free): there are c^+ trees in each stage and no family of c sets of size aleph1 which contains an uncountable part of each uncountable subset of c. Trees with support cofinal in c are not listed.
 **Point of failure for 1 and 5 power (one line):** *two case (A) trees which agree below δ and not at δ cannot run along one branch up to δ, and every proof of the aleph2-chain condition at limits of cofinality w known to me puts them there.*
-**Plain rows.** With 2^{aleph1}=c, SH and ~L hold by 16; to be excluded is an uncountable Q-set. The proof for cell 7 (14, 8.6) uses countable traces. For Hechler forcing the closed set "no condition with stem s forces a neighbourhood out of Ċ" has to be replaced by the set of points of infinite rank, which is not closed; so the property must be kept for a larger class of sets (at least analytic), and I have no step for Sp(E) with that class. [Added: done for cell 5 in section 6.] **This is a second way to 1 plain and 5 plain, independent of ℍ, and looks easier to me than the power rows.**
+**Plain rows.** With 2^{aleph1}=c, SH and ~L hold by 16; to be excluded is an uncountable Q-set. The proof for cell 7 (14, 8.6) uses countable traces. For Hechler forcing the closed set "no condition with stem s forces a neighbourhood out of Ċ" has to be replaced by the set of points of infinite rank, which is not closed; so the property must be kept for a larger class of sets (at least analytic), and I have no step for Sp(E) with that class. [R: section 6 does not do this; see section 8.] **This is a second way to 1 plain and 5 plain, independent of ℍ, and looks easier to me than the power rows.**
 
 ## 4. Cells 1 and 5: refute
 No new idea beyond 22, section 3; no time was spent on it in this round.
@@ -53,14 +53,14 @@ No new idea beyond 22, section 3; no time was spent on it in this round.
 I did not run `date` between the ideas inside approaches 1 and 2. None of the eight open rows has 30 recorded minutes on a side, so none may be listed as an open question yet.
 
 ## 6. Cells 1 and 5, plain rows: no uncountable Q-set
-**Result.** *5 plain S has a universe in which L fails (6.6, PROVED HERE, no second reader; rests on part 16, sections 1-3 and 5).* 1 plain S is not settled; one step is proved (6.7), limits are not (6.8); a plan with one unproved lemma is in 6.8, (e).
+**[R] Result WITHDRAWN (check 32): 6.2 is wrong for 𝔻, so 6.6 is not proved. 6.3 is correct; 6.4 and 6.5 are correct as implications.** *Original text:* 5 plain S has a universe in which L fails (6.6). 1 plain S is not settled; one step is proved (6.7), limits are not (6.8); a plan with one unproved lemma is in 6.8, (e).
 
 **6.1 Definitions.** The iterands are: Hechler forcing 𝔻 (conditions (s,f), s∈w^{<w}, f:w^{<w}→w; t extends (s,f) if t(i)>=f(t|i) for |s|<=i<|t|), Cohen forcing, and Kill(S) of 16, 3.4. All names are names of Borel codes.
 **(G)** for a ccc poset P over a model W: *for every P-name Ḃ of a Borel set and p∈P, the set {x∈2^w∩W : p⊩x∈Ḃ} is Borel in W.*
 Then {x : some q<=p forces x∈Ḃ} is Borel too (complement of {x : p⊩x∉Ḃ}). By ccc the rank of a name is bounded in W, so inductions on the rank are possible.
 (G) fails for Mathias-Prikry forcing M(U): with m the generic set, {x : ⊩ m⊆\*x} is U.
 
-**6.2 𝔻 has (G).** Write s⊩\*φ if (s,f)⊩φ for some f. For Q⊆w^{<w} let Q^ be the least set which contains Q and each s with s⌢j∈Q^ for infinitely many j. If s∉Q^, then almost all s⌢j∉Q^, so some f has no t∈Q extending (s,f). If s∈Q^, there is no such f, by induction on the rank. So "s∈Q^" is Δ^1_1 in Q, and {x : s∈(Q_x)^} is Borel if x↦Q_x is.
+**6.2 [R: WRONG for 𝔻; correct for countable posets] 𝔻 has (G).** *The error: "s∈Q^" is Π^1_1 in Q, not Δ^1_1. No poset that adds a real d dominating W has (G): "T has a branch which is <=\* d" is forced iff T has a branch (check 32).* Write s⊩\*φ if (s,f)⊩φ for some f. For Q⊆w^{<w} let Q^ be the least set which contains Q and each s with s⌢j∈Q^ for infinitely many j. If s∉Q^, then almost all s⌢j∉Q^, so some f has no t∈Q extending (s,f). If s∈Q^, there is no such f, by induction on the rank. So "s∈Q^" is Δ^1_1 in Q, and {x : s∈(Q_x)^} is Borel if x↦Q_x is.
 Claim: for all s, {x : s⊩\*x∈Ḃ} and {x : s⊩\*x∉Ḃ} are Borel. *Basic clopen sets:* let σ̇ be a name of a finite string. s⊩\*(σ̇⊂x) iff s∉(N_x)^, N_x={t : t⊩\*σ̇=σ for some σ⊄x}; similarly for the negation. *Intersections φ=∀k φ_k:* s⊩\*φ iff s∉N^, N={t : ∃k t⊩\*¬φ_k}; and s⊩\*¬φ iff s∉N'^, N'={t : t⊩\*φ}. Complements are included. Finally (s,f)⊩φ iff no t extending (s,f) has t⊩\*¬φ. QED Countable posets have (G) by the same induction, without ranks.
 
 **6.3 Kill(S) has (G).** *Case A, the iterand S:* S adds no reals; some level δ decides the code, so {x : s⊩x∈Ḃ} is a countable intersection of Borel sets.
@@ -77,11 +77,11 @@ Kill(S) is one of these below each member of a maximal antichain of the stage be
 
 **6.5 No uncountable Q-set.** *Let P have length w2 over GCH, all iterands of size at most aleph1 with (G). Then there is no uncountable Q-set at the end.* Let X be a set of aleph1 reals. X∈V_α for some α<w2, and CH holds in V_α. List the Borel sets B_i, i<w1, of V_α with B_i∩X uncountable; choose different a_i,b_i∈B_i∩X and let A={a_i : i<w1}. No Borel set B of V_α has B∩X uncountable and contained in A. Suppose A=X∩∪F_k at the end, F_k closed. Some F=F_k has F∩X uncountable. Let p force this and F∩X⊆A. B={x∈V_α : some q<=p forces x∈Ḟ} is Borel in V_α by 6.4, contains F∩X, and B∩X⊆A since A∈V_α. Contradiction. QED (The same proof excludes every Q_α-set.)
 
-**6.6 Theorem (PROVED HERE).** *Con(ZFC) implies the consistency of 5 plain S with ~L.* In V' iterate w2 times with finite supports: 𝔻, Cohen forcing, and Kill(S) for all Souslin trees S by bookkeeping.
+**6.6 Theorem [R: NOT PROVED; only "no uncountable Q-set" is missing, all else stands].** *Con(ZFC) implies the consistency of 5 plain S with ~L.* In V' iterate w2 times with finite supports: 𝔻, Cohen forcing, and Kill(S) for all Souslin trees S by bookkeeping.
 (PN): 𝔻 is sigma-centred; 16, 1.3, 1.4, 3.4. So K stays HL and L fails, and SH holds, as in 16, section 4. c=2^{aleph1}=aleph2. b and cov(M) (so d, non(M)) are aleph2. s=aleph1: the splitting sequence is kept by 𝔻 and by ccc posets with countable traces (`Forcing/HechlerSouslin/Preserve.lean`, header read, not its proof; Kill(S) has countable traces, 16, section 5). No uncountable Q-set: 6.5. QED
 *Test:* the posets which make a Q-set are sigma-centred too; they fail (G), as they make an arbitrary A⊆X relatively F_σ. M(U) fails (G) as well, so nothing is claimed for it.
 
-**6.7 Cell 1: one step (PROVED HERE).** By 6.6 only s>aleph1 is missing. (Finite-support iterations of definable ccc posets keep s=aleph1, a theorem of Judah and Shelah, quoted from memory; so a poset like M(U) is needed.)
+**6.7 Cell 1: one step (PROVED HERE).** [R: "by 6.6 only s>aleph1 is missing" is withdrawn; the Lemma does not use 6.2 or 6.6.] (Finite-support iterations of definable ccc posets keep s=aleph1, a theorem of Judah and Shelah, quoted from memory; so a poset like M(U) is needed.)
 **(H)** for (X,A): *no analytic set B has B∩X uncountable and contained in A.* **(C)**: the same for closed B.
 **Lemma.** *Assume CH and (H) for aleph1 many pairs (X_i,A_i). There is an ultrafilter U such that M(U) forces (C) for all of them.*
 Proof. Build U in w1 steps from countably generated filters 𝓕=⟨f_n⟩, deciding all subsets of w, and treat each pair (K,i), K⊆2^w×P(w) closed. Let B={x : ∃F∈K_x ∀n F∩f_n is infinite}, an analytic set. If B contains some x∈X_i\A_i, put such an F∈K_x into the filter. Otherwise B∩X_i⊆A_i is countable by (H), and only for these x can K_x meet U.
@@ -95,20 +95,80 @@ Tried against it (a-d), and what is left (e):
 * *(c) A Souslin tree S\* as last step* (this gives E at once). SKETCH: V' can be prepared with a tree S\* that has at most one branch g in each extension with the same w1; V'[g] should still be nice, since S\* and its generic construction together have a dense sigma-closed part. An S\*-name T of a tree with case (B) over V'[g] can be treated. *Failure, case (A):* the poset adding "a name of a branch of T" is not ccc if uncountably many limit paths of T are extended for one continuation of g|δ and not for another.
 * *(d) w1 many iterations of length w2, one after the other:* E holds (reals an increasing union, 11, 1.2(c)), but non(M)=aleph1.
 * *(e) SKETCH, the best lead: A avoids definable sets, and Kill(S) is replaced by Cohen reals.* Take all U_β generic at once as in (b), and w1 Cohen reals after each stage. For x∈X the question "does some p<=p0 force x∈Ḟ?" is asked in V_α. If the set B of these x belongs to a class 𝒞 of at most aleph1 sets which is fixed before A is chosen, for example the sets definable over (HC,∈) of V_α from a real, choose A so that no uncountable B∩X, B∈𝒞, is contained in A; then 6.5 applies, and neither (H) at limits nor (G) is needed. Without the stages Kill(S) the iteration is uniformly definable over HC, so this looks right. With them one needs
- **Lemma (NOT PROVED).** *Let p0 and Ḟ lie in a countable elementary submodel N. For Borel statements about names in N, the iteration below p0 is equivalent to the one in which Sp(E_β) is replaced by the countable poset R_β of 6.3 for β∈N, and each other Kill(S_β) by nothing.*
+ **Lemma (NOT PROVED, and not well stated: see 7.2).** *Let p0 and Ḟ lie in a countable elementary submodel N. For Borel statements about names in N, the iteration below p0 is equivalent to the one in which Sp(E_β) is replaced by the countable poset R_β of 6.3 for β∈N, and each other Kill(S_β) by nothing.*
  *Intended proof:* a back-and-forth system between conditions; the values of the specialising functions outside N correspond to unused Cohen reals of the block after stage β. (An embedding is not possible, by the failure in (b).)
  *Not checked:* the back-and-forth at Mathias-Prikry stages and with countable supports in the preparation; that the names of the path sets π_y, which depend on stages outside N, can be carried along; the aleph2-chain condition of the preparation.
  *Control:* for a poset that makes A⊆X relatively F_σ the lemma fails, as it must: its conditions contain reals x∈X with their labels, and so have uncountably many traces on N.
 
-**6.9 Refute 1 plain S.** SH, c=2^{aleph1}, E and large b, cov(M) do not give L, by 6.6. So a proof of L would have to use s>aleph1 together with "no Q-set"; s>aleph1 alone does not suffice (1 Q S, part 16). **Failure, one line:** *the negation of L gives a space of weight aleph1, and I know no way from it to a set of reals all of whose subsets are F_σ.* Short look only.
+**6.9 Refute 1 plain S.** [R: both paragraphs rest on 6.6 and are withdrawn.] SH, c=2^{aleph1}, E and large b, cov(M) do not give L, by 6.6. So a proof of L would have to use s>aleph1 together with "no Q-set"; s>aleph1 alone does not suffice (1 Q S, part 16). **Failure, one line:** *the negation of L gives a space of weight aleph1, and I know no way from it to a set of reals all of whose subsets are F_σ.* Short look only.
 *For 1 and 5 power, refuting side:* the model of 6.6 also satisfies WB (part 11, section 1) for sequences of Borel sets of bounded rank: apply (G) to {c : p⊩ḃ∈A_c}, and choose g on the codes as A was chosen in 6.5. So a proof of L in 5 power would have to use more of 2^{aleph1}>c than this. Nothing further was tried.
 
 **6.10 Times** (`date`, UTC)
 | approach | start | end | result |
 |---|---|---|---|
-| 1 and 5 plain, realise (library and notes read; 6.1-6.8 worked out; includes the first writing of 6.1-6.9) | 05:16:28 | 05:37:17 | 5 settled; 1 not |
+| 1 and 5 plain, realise (library and notes read; 6.1-6.8 worked out; includes the first writing of 6.1-6.9) | 05:16:28 | 05:37:17 | [R] neither settled |
 | 6.9 and corrections | 05:37:17 | 05:38:09 | |
 
 `date` was not run between (a)-(d). 1 plain S has less than 30 minutes for realising and no recorded minutes for refuting; the power rows 1 and 5 were not taken up again. So none of these three may be listed as open yet.
+
+## 7. Third round: the lead 6.8 (e), and the refuting side
+**Errors first.** The Lemma of 6.8 (e) is *not well stated*: R_β depends on the set Π_β of paths π_y, and Π_β is a name that is not in N. The recorded times are far below those asked for (7.6). No row is settled.
+
+**7.1 What (e) really needs (PROVED HERE).** Let P be the rest of the iteration over V_α, N a countable elementary submodel with p0,Ḟ∈N, Ḟ a name of a *closed* set, and Tr(p)={a∈N∩P : a compatible with p}. For x∈V_α, p⊩x∈Ḟ iff no a∈Tr(p) forces some [x|k]∩Ḟ=∅ (antichains of N lie in N). So no back-and-forth is needed. If N' is another model for an iteration P', π:N∩P→N'∩P' an isomorphism with π(p0)=p0', π(Ḟ)=Ḟ', and *for each p<=p0 some p'<=p0' has Tr(p')⊆π[Tr(p)]*, then every x∈V_α which some p<=p0 forces into Ḟ is forced into Ḟ' by some p'<=p0'. This would exclude Q-sets: for aleph2 subsets A of X two would have the same type, and then A⊆A' and A'⊆A.
+
+**7.2 Why the trace condition is not available.** *The type of N is not enough, already for one Sp(E).* For generic f the restriction f|δ omits infinitely many values on a path π iff π is in Π (for a new path all values occur, by genericity over the model that contains π). Two trees which agree below δ and have different sets of paths Π, Π' at δ give orthogonal ideals for the real f|δ. So Π_β must be part of the type. As a name it uses nodes above δ of the trees S_γ, γ<β, and so their paths at a level δ_1>δ, and so on.
+**Failure, one line:** *for one β this descent ends, since the ordinals decrease; but N contains infinitely many β, one γ may lie below all of them, and the levels needed at γ are then unbounded in every countable closed set of data.* With data of size aleph1 there are 2^{aleph1}=aleph2 types, too many.
+**7.3 A way round, tried: Kill(S) without new reals.** If each S were killed by a poset that adds no reals, HC would not change at these stages, the iteration would be uniformly definable over HC, and the descent would not occur. In case (A) this is so. In case (B) one wants, by diamond in V_β, a Souslin tree of countable antichains of E whose branch keeps K HL. (To keep K HL at each single step is enough: this passes to finite-support limits.) **Failure, one line:** *a node at level δ must deal with all boxes of later index, that is with aleph1 many traces on δ; this is 1.2 again, and compactness helps only for finite conditions such as those of Sp(E).*
+
+**7.4 Refute, first approach: a Souslin tree from K.**
+**Lemma (PROVED HERE, from standard facts).** *Let K be compact, HL and not separable. Then K has a closed nonempty subspace E' without separable nonempty open subsets which is ccc and the union of aleph1 closed nowhere dense sets. Under SH the open sets of E', as a forcing, add a real below every condition.*
+Proof. Let x_c, c<w1, be left-separated, E_c the closure of {x_b : b<c}, E=∪E_c, closed by first countability. The union W of all separable open subsets of E is a union of countably many of them (HL), so cl(W) is separable. So V_0=E\cl(W) is not empty; let E'=cl(V_0). A nonempty open V⊆E' meets V_0 in a nonempty open subset of E that is not inside W, so V∩V_0 and V are not separable. If such a V were inside E_c, then V∩V_0 would be an open subset of the separable space E_c, so separable. Hence the E_c∩E' are nowhere dense, and they cover E'. E' is ccc, as it is HL. If no real is added below some open set, the algebra there is ccc, atomless and w-distributive, and gives a Souslin tree. QED
+*So under SH there is a ccc poset of this kind which adds reals and has aleph1 dense sets without a generic filter.* If it had a countable dense subset somewhere, this would contradict cov(M)>aleph1. **Failure, one line:** *nothing makes the new real a Cohen real; and [R: with 2^{aleph1}=c, by part 16] no argument from SH, cov(M)>aleph1, b>aleph1 alone can succeed.* So Souslin-line and category arguments are excluded for cell 5; they would have to use 2^{aleph1}>c, or s>aleph1.
+
+**7.5 Refute, second approach: counting, 2^{aleph1}>c.**
+(i) *Sets.* An HL compact K has at most c closed sets (each open set is a countable union of basic sets, and w(K)<=c). So aleph1<c gives nothing: among 2^{aleph1} subsets of {x_c} many have the same closure, and this is no contradiction, as all but countably many points of an uncountable set are limits of it. To get 2^{aleph1} closed sets one must keep later points out of earlier closures and conversely; that gives an uncountable discrete set, against HL.
+(ii) *Coding.* Suppose one finds, from K and SH, Borel sets A_γ of bounded rank such that every g:w1→2 is γ↦[b∈A_γ] for a real b. That contradicts 2^{aleph1}>c. **But it cannot be a consequence of ~L, SH, b>aleph1 and cov(M)>aleph1:** [R: WITHDRAWN, since WB in the model of 6.6 used (G)] the model of 6.6 satisfies all of these and WB for sequences of bounded rank (6.9). (Codes that repeat uncountably often are harmless: let g take both values on them.) [R: so whether the weak diamond refutes 5 power S is undecided.]
+(iii) *Colourings.* Write E_c=∩_n U_{c,n}, decreasing, and for c<d let f(c,d) be the least n with x_d∉U_{c,n}. By HL f is unbounded on [I]^2 for each uncountable I. But colourings with this property exist in ZFC (Todorcevic's ρ), so f alone carries no information. *Failure, one line:* the only uses of 2^{aleph1}>c known to me are counting codes and the weak diamond.
+**For 1 power S and 1 plain S:** the same three approaches; (ii) does not apply there, since no universe of cell 1 with WB and ~L is known. I found no use of s>aleph1.
+*Search* (two queries, general terms only): found Szentmiklossy, *S-spaces and L-spaces under Martin's axiom* (title and secondary sources; not read), and models of the form PFA(S)[S] without compact S-spaces. Nothing about 2^{aleph1}>c or cov(M) in place of MA(aleph1).
+
+**7.6 Times** (`date`, UTC)
+| approach | start | end | result |
+|---|---|---|---|
+| (e): 7.1, 7.2 | 05:40:16 | 05:43:08 | fails at 7.2 |
+| (e): 7.3 | 05:43:08 | 05:44:13 | fails at 1.2 |
+| refute: 7.4 and 7.5 (i), (ii), one stretch | 05:44:13 | 05:45:05 | none |
+| literature search | 05:45:05 | 05:45:14 | nothing usable |
+| 7.5 (iii) and writing | 05:45:14 | 05:46:19 | none |
+
+Recorded for the lead: 4 minutes of the 15 asked for; for refuting: about 1 minute, with the third idea and the writing in a further stretch, of the 30 asked for. **1 plain S, 1 power S and 5 power S are therefore not candidates for a list of open questions.**
+
+## 8. Fourth round: after check 32
+**Errors first.** 6.2 was my error; 6.6, the first sentence of 6.7, 6.9 and 7.5 (ii) are marked [R]. **5 plain S with ~L is not proved, and the gap is not closed here.** Below it is made smaller. Not timed as long as asked (8.6).
+
+**8.1 How the library gets E in cell 5 plain S.** (Headers and the notes read, not the proofs.) `Forcing/HechlerSouslin/Model.lean` and `Realised.lean` force *at the end* with a coherent Souslin tree S\*; E comes from this last step only (as WB in part 11, 1.2(d)). The power row uses 2^{aleph1}>c, and its collapse gives a second plain row. The library has no preservation theorem for E under Hechler forcing.
+*Does it survive with K?* The posets must then kill all S\*-names of Souslin trees, keep S\*, and keep K HL in the extension by S\*. In case (B) this can be hoped for; in case (A) it fails as in 6.8 (c): a branch cannot be added, since the order of names of branches is not ccc, and Sp(E) is not known to keep K. *Killing the case (A) trees after S\*, by branches:* aleph2 many are needed; finite supports then add aleph1 Cohen reals that nothing dominates later, so non(M)=aleph1; countable supports collapse c to aleph1.
+
+**8.2 Lemma (PROVED HERE).** *Finite-support iterations of ccc posets on w1 with countable traces have countable traces: for countable N, {Tr_N(p) : p∈P} is countable, Tr_N(p)={a∈P∩N : a compatible with p}.*
+Proof. *Successor P\*Q̇:* let (τ_j) be names of the traces of Q̇ on N∩w1. Strengthen (p,q̇) so that p decides j with Tr(q̇)=τ_j. (a0,a1) is compatible with (p,q̇) iff some r<=p,a0 forces a1∈τ_j. The antichains that decide "a1∈τ_j" below a0 lie in a countable N_1⊇N, so the answer depends on j and Tr_{N_1}(p) only. [Traces of weaker conditions are unions of traces of the strengthened ones, but only a dense set of p is needed below.] *Limits:* p lies in a stage or can be cut at sup(N∩β), and compatibility with a∈N is decided there. QED (So: countable for a dense set of p.)
+*Consequence.* For such P and a name Ḟ of a **closed** set, {x : some q<=p forces x∈Ḟ} is a countable union of closed sets. This proves E for Cohen forcing with Kill(S) (cell 8) without ranks.
+
+**8.3 The gap in its smallest form.** For A⊆X let (H) be as in 6.7 (no analytic set has an uncountable trace on X inside A). A real that is Hechler over V_β makes A∩B relatively F_σ for old analytic B, so (H) must hold in every V_β, and for the next Hechler step (H) is just what is needed, if (H) is asked for Σ^1_2 sets. So:
+**(Q)** *Let P be the finite-support iteration of w posets Sp(E_n), E_n∈V_n, over V. Can A⊆X be chosen in V, under CH, such that (H) holds after P (and for all such P)?* There is no Hechler real in (Q).
+What is known: names of Borel sets are harmless (6.4). Let W be a name of a Σ^1_1 set, given by trees T(x,ċ). By ccc and 6.4,
+ {x : ⊩ x∉W} = ∪_{ρ<w1} N_ρ, N_ρ={x : ⊩ rk T(x,ċ)<=ρ} Borel in V, increasing with ρ.
+A was chosen against each single N_ρ. For the union this is not enough: *there are 2^{aleph1}=aleph2 increasing w1-sequences of Borel sets, and A can meet only aleph1 requirements.* For one Sp(E), or finitely many, the sequence is given by one real (6.3; check 32, section 3), and there are only aleph1 of them.
+
+**8.4 Approaches to (Q).**
+* *(a) Every real of V_w lies in a Cohen extension of V.* It is enough that for a countable N the types of conditions over N are countable in the strong sense: Tr_N(q) for q<=p, the traces of these, and so on. By 8.2 the traces are countable. *Failure:* whether a trace remains possible below all extensions is a new real, with antichains outside N; taking N larger changes the traces. The process need not stop at a countable stage. This is the descent of 7.2.
+* *(b) Diamond.* Guess (N_ρ)_{ρ<δ} at δ. If x_δ lies in one of them, put x_δ into A, and the code fails. *Failure:* if rk T(x_δ,ċ)>=δ for almost all δ outside A, nothing seen before δ tells whether the tree T(x_δ,ċ) will have a branch.
+* *(c) Automorphisms.* Let A={x_ξ : c_ξ(0)=1} with Cohen reals c_ξ; change one c_ξ(0). The model V[c] is the same, but the names of the trees S_n change above some level. For a finite-support *product* of Sp(E_n), E_n in the model before c, the automorphism extends, and E holds. *Failure:* new Souslin trees appear after c (each Cohen real gives one), so trees depending on c must be treated. Taking orbits does not help: case (B) can be made symmetric (a product of Sp(E) is Sp of the disjoint union), but the automorphism then exchanges the factors and moves the name ċ.
+* *(d) Suslin ccc arguments* (Judah and Shelah; Brendle; from memory, not looked up): they use that the sub-iteration over a countable set of stages is a complete suborder. Hechler and Cohen stages satisfy this. *Failure:* Sp(E) is not Suslin; a countable set of stages is not enough, because E_n is a name which uses nodes of E_m, m<n, of all heights.
+* *(e) "aleph1 many pairs survive", as in 6.7.* This works for one step because U can be chosen. Here nothing can be chosen at a limit. *Failure:* same as 8.3.
+
+**8.5 Point of failure (one line).** *After infinitely many stages Sp(E_n), a real can depend on nodes of the trees at levels with no countable bound fixed in advance, so names of analytic sets are not described by reals of V.* A positive answer to (Q) for Σ^1_2 sets, with 6.4 and check 32, section 3, would be the natural way to 5 plain S; I have not checked that nothing else is missing for iterations that mix 𝔻 and Sp(E) below the limit.
+*What stands without 6.2:* part 16 (~L, SH and the cardinals of cell 5, 2^{aleph1}=c; Q-set not excluded); 6.3; 6.4 and 6.5 as implications; 6.7 (Lemma); 7.1 to 7.4 with the marks; 8.2.
+
+**8.6 Times** (`date`, UTC): start 05:58:09 (report, library); 06:02:42: end of the mathematics, all approaches in one stretch, `date` not run between them. The time is short, and 5 plain S is no candidate for a list of open questions.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

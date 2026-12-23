@@ -148,6 +148,14 @@ Repairs, all accepted:
 * Section 1, step 5: Phi(C) =* e^(-1)[C]; that e is a bijection between cofinite sets uses that Phi is injective and surjective.
 * Separative sigma-linked posets have size at most c, so CH holds at the stages before omega2. Lemma 3 only for alpha < omega2.
 * `LinkedIteration` and `Homogeneity` (files 8 and 11) are done by a2d5 in `Wip/RandomAutomorphisms2`.
+  * Interface of `Homogeneity` (built, with `CoinMaps` for the measure part; a2d5). It works with sequences `x : ZFSet -> Bool` and `RandomColumns.pointFilter M hκ hω x`, `RandomColumns.model`,
+    not with automorphisms of the poset: conditions must have omega in their support, and translations do not map closed sets to closed sets.
+    `exists_point`: every generic filter is `pointFilter M hκ hω x` for some x. `model_subset`: if `graph y κ` is in the model of x, then the model of y is contained in it.
+    `isGeneric_of_quasiMeasurePreserving`: a map of sequences which preserves null sets and is given on generic sequences by a `PureDelta0` formula with parameters in M maps generic to generic.
+    `permute κ π x` (value `x (apply π ξ)`): `isGeneric_permute` for injections π in M, `model_permute` (same extension) for bijections.
+    `translate a e c x`: adds the set `value c (along x e)` to the coordinates `a n`; a, e : ω → κ injections in M with disjoint ranges, c in M: `isGeneric_translate`, `model_translate`, `translate_apply`, `translate_of_notMem`, `translate_translate`.
+    Every set of naturals of the extension is `value c (along x e)` for some c, e in M (`RandomColumns.exists_value`). `val_eq_of_agree`: a name whose conditions have supports in S has the same value for sequences agreeing on S.
+    Not included: the choice of `a` or π fresh for a given support (cardinal arithmetic in M), left to `Reduction`.
   Interface of `LinkedIteration` (a2d5; namespace `RandomAutomorphisms`), for a book `B` over `M`:
   - `IsLinked P R c`: the sections of `c` (pairs (n, p), n in omega) cover `P`, and members of one section are compatible in `P`.
   - hypothesis `hB`: for all beta < omega2 and all generic `K` for the stage beta, some `c` in `M.extend _ hK` has `IsLinked (aleph1In M.carrier) (B.rel hβ K) c`.
@@ -165,6 +173,54 @@ Repairs, all accepted:
 * *Plain Cohen model, no last forcing.* (R) is trivially true, but Proposition 1 fails: step 3 needs fresh coordinates, that is kappa > c(V0).
 * *aleph3 Cohen reals as last forcing over the same V0.* (a), (b), (c) all hold, and the result is false (Shelah-Steprans, Brian-Dow, as quoted in check-25). So the iteration alone cannot be what excludes nontrivial automorphisms: **the last forcing must be random, not Cohen.**
   By the sketch in check-25 the proof breaks in section 3, steps 5 and 6: a Cohen real y cannot avoid the sets A_n when nearby points hit them. This is `exists_hitting_set`, whose proof averages the measure of {y in A_n}; it has no version for category.
+
+## 8. Files 4 to 6 as built, and the changed design (added 05:46 UTC)
+
+`Events` (abstract half of file 4), `OneLifting` (5) and `PointLifting` (6) are built. LEAN; the hypotheses below are **not** proved yet.
+* The argument is done with real measures outside the model. `EventModel N mu` is a class of sequences of events with: rational comparisons of the measures of Boolean combinations given by a set in N; closed under pairs and under
+  sequences of Boolean combinations given in N. `EventModel.lt_measure`: comparisons for definable events are definable in N. `EventModel.mem_seqs`: definable sequences of events belong to the class.
+* **One error is enough.** Lemma 4 is not glued over eps = 1/n. `exists_lifting`: one F with q * error <= 2 for all b. `exists_points`: points theta_k with q * error <= 702 for all b. Section 3 must work with a fixed small error (averages over a group) and end with a measure bounded below; not written yet.
+* A sequence b is a function omega -> finite sets of numbers, `Nat.pair k s` in b_j standing for (k, s). No bound b_j in P(X_j) is asked for.
+
+Hypotheses to be proved in the forcing part:
+1. an instance of `EventModel` for the clopen sequences of U and the measure w (concrete half of file 4);
+2. `Covered` (file 9, Lemma 2 with eps = 1/q);
+3. `Selects` (file 10): bad b^i and the places can be chosen in U; from "Z restricted to U is in U";
+4. `IsLocal` and `IsHom` (file 10): from Theta being an automorphism which fixes the sets of V0. Both are stated for almost all j *at which* the relation holds, so the set of these j is used as a fixed set.
+`Reduction` (file 12) has been taken over by a2d5 as well.
+
+## 9. Section 3 with one fixed error (PROVED HERE, informal; written before the Lean files)
+
+**Hypotheses.** Y = the sequence of events "the i-th digit of y is 1", in the class E. gen(Y) = sequences A of events with A_k = combo Y (t_k), t in U. Z maps gen(Y) into E ("Z(A) is a name for Theta({k : A_k})"). A ~ B means: for each eps there is m with
+mu(A_k, B_k differ for some k >= m) <= eps. Assumed (`NameAut`): Z(A + B) ~ Z(A) + Z(B); Z(A meet B) ~ Z(A) meet Z(B); Z(A) ~ A if A is constant, or if A_k is everything or nothing according to a set in U; A ~ 0 implies Z(A) ~ 0.
+`IsHom` and `IsLocal` for each (J, l) follow from this (cut with sets of U), so only `Covered` and `Selects` remain besides.
+**Claim.** Z(A) ~ A for all A in gen(Y).
+
+Suppose not for A = combo Y t. Then there is delta = 1/q0 such that mu(Z(A), A differ beyond m) > delta for all m.
+1. *Blocks.* Choose in U intervals J_j = [a_j, a_(j+1)) with mu(Z(A), A differ on J_j) > delta. Let l be increasing, l(k) >= (t_k)_1. Let eta = delta/40, and theta the points for (J, l) with error <= eta for each b, almost all j.
+2. *Wrong points.* E_j = {some k in J_j has theta_k != y|l(k)}. With b for A: mu(E_j) >= delta - eta for almost all j.
+3. *Convergence.* C(j, m) = {some k in J_j has theta_k|m != y|m}. For a set beta of strings of length m the sequence {y|m in beta} is constant, so {some k in J_j with not (theta_k|m in beta iff y|m in beta)} has measure <= eta + eta/2 for almost all j. A detecting beta
+   gives mu(C(j, m)) <= 3 eta for almost all j (m fixed). **The factor 2^m of a union over all strings is avoided by the detecting set.**
+4. *Thinning.* Choose j_0 < j_1 < ... in U with mu(C(j_(i+1), l(a_(j_i + 1)))) <= 3 eta. Since l is increasing, l(a_(j_i+1)) >= l(k) for k in J_(j_i') with i' <= i.
+5. *Groups.* c = 64 q0^2; the n-th group is c 2^n <= i < c 2^(n+1), of size N_n = c 2^n. J'_n = union of the J_(j_i) in the group, l' = L_n = l(a_(j_i + 1)) for the last i in the group. theta' = points for (J', l') with error <= eta.
+6. *Comparison.* For b on J let b' be its preimage on J'. The events of b and b' agree on K = union of the J'_n, so Z(b), Z(b') agree on K up to ~. So for all b and almost all i the points theta_k and theta'_k|l(k), k in J_(j_i), give the same answers for b except on measure 3 eta;
+   this is uniform in b, and a detecting b gives M_i = {theta'_k|l(k) != theta_k for some k in J_(j_i)} with mu(M_i) <= 6 eta for almost all i.
+7. *Averaging.* H_i = E_(j_i) minus C(j_i, l(a_(j_(i-1) + 1))) minus M_i has mu(H_i) >= delta - 10 eta = 3 delta/4. In a late group let psi = number of i with H_i. Then integral psi >= (3 delta/4) N, psi <= N, so mu(psi >= delta N/4) >= delta/2.
+8. *Many values.* If H_i and H_i' hold, i < i', with wrong k, k', then theta'_k' | l(k) = theta_k' | l(k) = y|l(k) != theta_k = theta'_k|l(k). So theta' takes at least psi values on J'_n, all strings of length L_n.
+9. *Hitting.* m = 2^n colours, delta N/4 = 16 q0 2^n = 16 q0 m values: (1 - 1/m)^(16 q0 m) <= 1/(1 + 16 q0) (Bernoulli). So there is A_n with mu(y|L_n in A_n) <= 4/2^n and mu(some theta'_k in A_n, k in J'_n) >= delta/2 - 2/(1 + 16 q0) >= delta/2 - delta/8 = 3 delta/8.
+   Choose A_n in U. The sequence x_k = {y|L_n in A_n} (k in J'_n), 0 elsewhere, is ~ 0, so Z(x) ~ 0. But on J'_n it is {theta'_k in A_n} up to eta: measure >= 3 delta/8 - delta/40 > 0 for almost all n. Contradiction. QED
+
+Choices in U: a (1), j (4), A_n (9), and those in `eventually_all` (6). Files: `NameAut.lean` (gen, ~, `IsHom`, `IsLocal`, points for each (J, l)), `Rigid.lean` (steps 1 to 9).
+
+**Built 06:16 UTC** (section 9 is in Lean): `NameAut.lean`, `Averaging.lean`, `Compare.lean`, `Rigid.lean`; theorem `NameAut.close_self`. `IsHom` and `IsLocal` are now proved from `NameAut`. Hypotheses left: an `EventModel`, `NameAut`, and `Covered` and `Selects` for all (J, l, q).
+In Lean q = 20000 q0 and the error of theta is 702/q.
+
+Also built: `ClopenEvents.lean` (concrete `EventModel`: `clopenEvents` for coin tosses conditioned on a closed set K given in N, of positive measure; `closedIn_randomSet`: the set of a condition (e, T) in N is such a K) and
+`PointwiseAut.lean` (`close_iff_ae`; `NameAut.of_describes`; `ae_fixes`).
+What is left for (R), with N = U:
+1. *Names* (`Describes`): Y = cyl of a sequence of coordinates (or a random real of U), Z A a sequence of clopen sets with Z A(x) =* Theta(A(x)) for almost all x in p. From names of reals in the random extension: approximate the k-th Boolean value by a clopen set up to 2^-k. Then the reflection: Z A in clopenSeqs U for A in gen U Y.
+2. `Selects`: from "(J, l, b) -> code of Z(lev Y J l b) is in U" by choice in U; the sequences chosen for all i need one common sequence of coordinates.
+3. `Covered`: Lemma 2, with `exists_isLinked_quot` of a2d5.
 
 Text finished 04:53 UTC; file 1 built with `lake build --wfail` (own module only).
 

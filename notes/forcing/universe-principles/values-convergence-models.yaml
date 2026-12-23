@@ -1,0 +1,40 @@
+# Lean results of lean/TopologyByExample/Forcing/ConvergenceModels, in the form of BRIEF.md ("Machine-readable results").
+# Each source theorem gives ONE countable transitive model with the profile (or the values of the numbered model) and SC.
+# V follows from SC by SC_imp_V in every case. BL, SP: bounded localisation, slalom property.
+recorded:
+- {property: SC, holds: ['2'], kind: lean, source: exists_ctm_model2_cohen_splittingColumns}
+- {property: SC, holds: ['3'], kind: lean, source: exists_ctm_model3_cohen_splittingColumns}
+- {property: SC, holds: [realised_cohen], kind: lean, source: realised_cohen_splittingColumns}
+- {property: SC, holds: ['13'], kind: lean, source: exists_ctm_model13_miller_splittingColumns, with: [BL]}
+- {property: SC, holds: [B], kind: lean, source: exists_ctm_modelB_sacks_splittingColumns, with: [SP, BL]}
+- {property: SC, holds: [realised_miller], kind: lean, source: realised_miller_splittingColumns, with: [BL]}
+- {property: SC, holds: [realised_miller_noTree], kind: lean, source: realised_miller_noTree_splittingColumns, with: [BL]}
+- {property: SC, holds: [realised_sacks], kind: lean, source: realised_sacks_splittingColumns, with: [SP, BL]}
+- {property: SC, holds: [realised_sacks_noTree], kind: lean, source: realised_sacks_noTree_splittingColumns, with: [SP, BL]}
+- {property: SC, holds: [realised_noPartition], kind: lean, source: realised_noPartition_splittingColumns, with: [SP, BL]}
+- {property: SC, holds: [realised_noPartition_noTree], kind: lean, source: realised_noPartition_noTree_splittingColumns, with: [SP, BL]}
+# Failure of V. LargeTowerFamilyIn (code TF) => not V in ZFC; every theorem gives one model with the full profile, c = aleph_2 and TF.
+- {property: V, fails: [realised_all_large], kind: lean, source: realised_all_large_towerFamily, with: [TF]}
+- {property: V, fails: [realised_all_large_noTree], kind: lean, source: realised_all_large_noTree_towerFamily, with: [TF]}
+- {property: V, fails: [realised_random_bounding], kind: lean, source: realised_random_bounding_towerFamily, with: [TF]}
+- {property: V, fails: [realised_random_martin], kind: lean, source: realised_random_martin_towerFamily, with: [TF]}
+- {property: DP, holds: [realised_miller_power], kind: lean, source: realised_miller_largePower_splittingDiamond, with: [BL, '~SC']}
+- {property: DP, holds: ['13'], kind: lean, source: exists_ctm_model13_miller_splittingDiamond, with: [BL, SC]}
+- {property: DP, holds: [realised_miller], kind: lean, source: realised_miller_splittingDiamond, with: [BL, SC]}
+- {property: DP, holds: [realised_sacks], kind: lean, source: realised_sacks_splittingDiamond, with: [SP, BL, SC]}
+- {property: DP, holds: [realised_sacks_power], kind: lean, source: realised_sacks_largePower_splittingDiamond, with: [SP, BL, '~SC']}
+- {property: DP, holds: [B], kind: lean, source: exists_ctm_modelB_sacks_splittingDiamond, with: [SP, BL, SC]}
+- {property: DP, holds: [realised_noPartition], kind: lean, source: realised_noPartition_splittingDiamond, with: [SP, BL, SC]}
+- {property: DP, holds: [realised_noPartition_power], kind: lean, source: realised_noPartition_largePower_splittingDiamond, with: [SP, BL, '~SC']}
+variants:
+# Same profile as realised_cohen (where SC, hence V, holds in the library model), over the ground model with t = c = aleph_2.
+- {id: cohen-tower-family, values: '~V, ~SC, TF', kind: lean, source: realised_cohen_towerFamily}
+rules:
+- {rule: 'TF => ~V', kind: lean, source: LargeTowerFamily.not_separableSeqCompactCardinality}
+- {rule: 'DP => ~A', kind: lean, source: UniverseRules.DP_imp_not_A}
+- {rule: 'DP => ~N', kind: lean, source: UniverseRules.DP_imp_not_N}
+- {rule: 'DP => D', kind: lean, source: UniverseRules.DP_imp_D}
+- {rule: 'FG => DP', kind: lean, source: Capturing.FanGuessing.splittingDiamond}
+principles:
+- {code: DP, name: splitting diamond, definition: 'diamond(s^omega) restricted to functions F such that each {x : n in F(x)} is open (SplittingDiamond; equivalent form with finite sets SplittingDiamondFin; internally SplittingDiamondIn, sentence splittingDiamondSentence); follows from the Borel diamond(s^omega)'}
+- {code: TF, name: large tower family, definition: 'IsTowerFamily with more than c chains (LargeTowerFamily; internally LargeTowerFamilyIn); TT => TF looks immediate, not checked in Lean'}

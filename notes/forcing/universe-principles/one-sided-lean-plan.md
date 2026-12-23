@@ -44,6 +44,9 @@ In `lean/TopologyByExample/Wip/OneSidedCoding/`, namespace `Forcing.OneSidedCodi
 * `codePoset_bounding`, `codePoset_givesBounding`.
 * `Setting.exists_codes`: the generic object codes Y on one side; `existsQSetIn_of_codes`: if all index sets in the model are coded, there is an uncountable Q-set.
 * `Setting.fusion`, `Setting.exists_read`: fusion and continuous reading, for later use.
-Not done: `IsPicIn` for this poset (conditions are subsets of `rndBinSeqs`, so `isPicIn_of_finSeqs` should apply), tasks, copies, all models, 11 Q, 9 Q, 4 Q. J itself is not yet derived for a model of these rows.
+* `Tasks`, `LastModel`, `Copies`, `FreeTasks`: the iterand for the tasks, its last model (`CodesOccur` suffices for the Q-set), copies, and the iteration with free sequences (`UsesTaskSpec.last_model`).
+* `WideGood`, `WideRows`: `widePoset_rowPreservingFor`, `supplies_wide_rowPreservingFor`, `supplies_wide_small` (check 23, section 4).
+* `Row`: 12 Q `exists_qSet_freeSequences`, 11 Q `exists_qSet_freeSequences_uniformity`, with consistency certificates for the universe; `RowRule`: J, SA, B from the common hypotheses.
+Not done: 9 Q and 4 Q (label trees; check 23, sections 3 and 5). ~Pa is only in the profiles of the models, not in the certificates.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

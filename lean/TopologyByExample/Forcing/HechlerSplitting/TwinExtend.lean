@@ -79,7 +79,7 @@ theorem exists_twin_succ (h : B.IsCoded C) (hβ : β ∈ aleph2In M.carrier)
     exact (hL.mem_move hc'.pre hg (mem_sameLink.mpr ⟨hξ, hξ', hsame⟩)).symm
 
 /-- A condition belongs to some earlier stage of a limit stage. -/
-private theorem exists_stage (hα : B.Index α) (h0 : γ ∈ α) (hlim : ∀ β ∈ α, insert β β ∈ α)
+private theorem exists_stage_above (hα : B.Index α) (h0 : γ ∈ α) (hlim : ∀ β ∈ α, insert β β ∈ α)
     (hp : p ∈ fsDomain M.carrier α) : ∃ δ ∈ α, γ ⊆ δ ∧ p ∈ fsDomain M.carrier δ := by
   have hO := B.index_ordinal hα
   have hpd := ((mem_fsDomain_iff_dom_subset (B.index_mem hα) (B.index_mem hα)
@@ -244,7 +244,7 @@ theorem exists_twin (h : B.IsCoded C) (hα : B.Index α) (hγ : B.Index γ) (hs 
       obtain ⟨G, hG, -, hr⟩ := exists_extend hα hεi hεs hL (empty_mem_fsDomain (B.index_mem hα))
         (h0.symm ▸ hL.one_mem)
       obtain ⟨q, hq, hqD⟩ := hG.meets_dense D hD hd
-      obtain ⟨δ, hδ, hs, hqδ⟩ := exists_stage hα hε hlim (hG.subset hq)
+      obtain ⟨δ, hδ, hs, hqδ⟩ := exists_stage_above hα hε hlim (hG.subset hq)
       exact ⟨δ, hδ, hs, q, hqD, hqδ, hr ▸ restrict_mem_res hα hεi hεs hG hq⟩
     have htask (s : St) (D : ZFSet.{u}) : ∃ t : St, Le s t ∧ (D ∈ α → D ⊆ t.st) ∧
         (D ∈ M.carrier → (B.poset hα).IsDense D →
@@ -273,7 +273,7 @@ theorem exists_twin (h : B.IsCoded C) (hα : B.Index α) (hγ : B.Index γ) (hs 
         ⟨⟨q, hqD, ?_⟩, q', hqD', h5'⟩⟩
       exact ((h4'.2.1.symm ▸ h5 : q ∈ B.res t''.fst t'.st)).1
     obtain ⟨s₀, hps₀⟩ : ∃ s₀ : St, p ∈ s₀.fst := by
-      obtain ⟨δ, hδ, h1, h2⟩ := exists_stage hα hγα hlim hp
+      obtain ⟨δ, hδ, h1, h2⟩ := exists_stage_above hα hγα hlim hp
       obtain ⟨G, G', hG, hG', h3, h4, hpG, ht⟩ :=
         ih δ hδ (B.index_of_mem hα hδ) hγ h1 hK hK' he h2 hpK
       exact ⟨⟨δ, G, G', hδ, h1, hG, hG', h3, h4, ht⟩, hpG⟩
@@ -298,7 +298,7 @@ theorem exists_twin (h : B.IsCoded C) (hα : B.Index α) (hγ : B.Index γ) (hs 
       exact this hδ
     have hcof' (q : ZFSet.{u}) (hq : q ∈ fsDomain M.carrier α) :
         ∃ n, q ∈ fsDomain M.carrier (S n).st := by
-      obtain ⟨δ, hδ, -, h⟩ := exists_stage hα hγα hlim hq
+      obtain ⟨δ, hδ, -, h⟩ := exists_stage_above hα hγα hlim hq
       obtain ⟨n, hn⟩ := hcof hδ
       exact ⟨n, domain_mono (B.index_of_mem hα (S n).mem) (B.index_of_mem hα hδ) hn h⟩
     have hDn {D : ZFSet.{u}} (hD : D ∈ M.carrier) (hd : (B.poset hα).IsDense D) :

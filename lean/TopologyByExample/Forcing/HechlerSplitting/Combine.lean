@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.QSetIteration.Hit
 public import TopologyByExample.Forcing.QSetIteration.NoNew
 public import TopologyByExample.Forcing.HechlerSplitting.Transfer
 import all TopologyByExample.Forcing.Iteration.FiniteSupport
@@ -68,10 +69,6 @@ theorem gset_mem_ext (hδ : B.Index δ) (hK : IsGeneric (B.poset hδ) K) :
 theorem ext_subset (hδ : B.Index δ) (hK : IsGeneric (B.poset hδ) K) {V : Set ZFSet.{u}}
     [TransitiveModel V] (hV : M.carrier ⊆ V) (hg : B.gset δ K ∈ V) : B.ext δ K ⊆ V :=
   genericExtension_subset_of_mem (B.poset hδ) hK.subset hV hg
-
-theorem res_res (hδ : B.Index δ) (hγ : B.Index γ) (hγδ : γ ⊆ δ) :
-    B.res (B.res G δ) γ = B.res G γ :=
-  Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, domain_mono hδ hγ hγδ h.2⟩, h.2⟩⟩
 
 /-- Extensions by restrictions are smaller. -/
 theorem ext_res_subset (hα : B.Index α) (hδ : B.Index δ) (hs : δ ⊆ α)

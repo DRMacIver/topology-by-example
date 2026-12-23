@@ -1,6 +1,6 @@
 # Property I, seventh part: power rows with s < c
 
-23 December 2026. Labels as in BRIEF.md. Continues property-I-5.md section 1 and property-I-check-5.md. No second reader yet; nothing here was compiled.
+23 December 2026. Labels as in BRIEF.md. Continues property-I-5.md section 1 and property-I-check-5.md. Theorems A and B were checked in property-I-check-6.md (its section 5 lists the parts not read), which also found the shorter route read in section 7 and compiled in Lean. Section 8 has no second reader.
 Only one rule is used for I: **SL => ~I** (LEAN), SL being "s < c and s < aleph_omega".
 Codes: BN = CH; X = 2^aleph1 > c; ~D, C, Hu, Me, R, M say that s, t, b, d, cov(M), non(M) > aleph1; ~E = uncountable Q-set; Z = Borel's conjecture; Co = MA(aleph1); ~O = Souslin tree; Pa = partition of [0,1] into aleph1 closed sets.
 
@@ -81,7 +81,7 @@ For each kind k there is a > b with (k_a, e_a) = (k, e). Then every member of Y 
 In `splittingNumberLeAleph2In` the hypothesis `hH` (the book hits every name cofinally often) is used only once, to see that S has size lambda. Here that holds by the choice of k_a. QED
 
 *Why t = aleph1 survives.* For given sets with infinite finite intersections one would like a pseudo-intersection. The list E only gives a larger family, in which finite intersections may be finite, and the recursion may then choose complements of the given sets.
-If all given families could be treated, t > aleph1 and 2^aleph1 = c would follow. The same observation shows that `DiagonalIn`, used in `TowerRow.lean`, **fails** in this model: it implies t > aleph1. So the tree cannot be obtained by the method of `TowerRow.lean` (one more Cohen real); it has to be preserved.
+If all given families could be treated, t > aleph1 and 2^aleph1 = c would follow. The same observation shows that `DiagonalIn`, used in `TowerRow.lean`, **fails** in this model: it implies t > aleph1. So the tree is preserved here. (One more Cohen real, as in `TowerRow.lean`, also works: see section 7.)
 
 ## 3. How the iterands fit the library
 
@@ -152,5 +152,50 @@ Write W for the ground, L for lambda = `lmaLambda W`. Names marked (exists) were
 15. **Joint theorem.** `realised_of_power` with `withTree true false true true true true false false` (as in `realised_all_large_power`) gives the profile; `SplittingNumberLeAleph2In.splittingNumberSmallIn` (exists) gives SL. State both for the same model.
 
 The main costs are steps 4, 6 and 9. Steps 5, 12 and 13 are safe first parcels.
+
+## 7. Second reading of the short route (section 4 of property-I-check-6.md)
+
+**Verdict: correct.** It replaces Theorem B for cell 1, power, with a tree. Notation: L is the constructible model (GCH); P in L is the ccc iteration of `TowerRow.lean`, L[G] satisfies MA(aleph1), s <= aleph2 and c >= aleph_omega; Q in L is the set of countable partial functions from kappa x omega1 to 2, where kappa is the successor in L of a cardinal which is at least |P(omega x P)|; C is Cohen forcing; H x G x r is generic for Q x P x C over L, W = L[H], K = L[G][r], N = W[G][r].
+
+1. **P is ccc in W.** Suppose q forces that t is an injection of omega1 onto an antichain of P. Build in L a decreasing sequence q_i (i < omega1) below q and a_i in P such that q_i forces t(i) = a_i. At a limit i the sequence built so far is countable and lies in L, so it has a lower bound. For i < j the condition q_j forces a_i and a_j to be distinct and incompatible; both statements are absolute. So {a_i} is an uncountable antichain of P in L, a contradiction. (Q must be closed in L and P must lie in L; nothing is said about posets of W.)
+2. **Generic filters.** A dense subset of P in L is one in W, so a G generic over W is generic over L, and L[G] is the TowerRow model for that G. Every theorem used about L[G] holds for all generic G. P is not claimed to be an MA iteration in W, and MA(aleph1) fails in N.
+3. **Reals.** P x C is ccc in W, so a real of N has a name consisting of countably many pairs (n, condition). This is a countable subset of a member of L, so it lies in L, and the real is in K. The same holds for omega-sequences of members of K. Hence c is the same cardinal in K and N: at most |P(omega x P x C)| of L, so below kappa. By CH, Q has the aleph2-chain condition, so alephs are kept and kappa stays a cardinal; H gives kappa subsets of omega1. So **2^aleph1 >= kappa > c**.
+4. **Covering.** Let F in N be a subset of Z in K with |F| <= aleph1. Replace Z by an ordinal by a bijection in K. As P x C is ccc in W, F is inside a set of W of size aleph1; by the aleph2-chain condition of Q that set is inside a set of L of size aleph1. So F is inside some B in K, B inside Z, |B| <= aleph1.
+5. **The characteristics.** If F in N has size aleph1 and is a splitting family, an unbounded family or a family of closed nowhere dense sets covering the reals, then so is a B as in 4 (take for Z the set of all infinite sets, functions or nowhere dense trees of K; these are those of N by 3). So s, b, cov(M) > aleph1 pass from K to N. A splitting family of size aleph2 in K splits every real of N, so s <= aleph2, and aleph2 < c gives SL.
+6. **Q-sets.** Every subset of an uncountable Q-set A is the trace of an F_sigma set, so 2^aleph1 <= 2^|A| <= c. This fails in N, so there is **no uncountable Q-set**, and t = aleph1.
+7. **The tree.** r is Cohen over W[G], which gives a Souslin tree in N.
+
+What does not pass: t > aleph1 and MA(aleph1). A set B as in 4 need not have the finite intersection property, or be a family of dense sets of one ccc poset of N. This is as it must be, since both give 2^aleph1 = c.
+
+*Correction to section 2.* The remark there that the tree cannot be obtained by the method of `TowerRow.lean` does not follow and is withdrawn: 7 does it.
+
+**LEAN.** All of this is compiled in `lean/TopologyByExample/Wip/RestrictedMartin/`: `ClosedChain` (1), `Covers` (3, 4), `CoverValues` (5), `PowerExtension` (2^aleph1 > c, for any ccc poset over any model of CH), `TowerPowerRow` (`exists_holds_all_large_power_splittingNumberSmall`: the row and SL in one model).
+
+## 8. Which other power rows the trick gives
+
+*General statement (LEAN: `exists_powerExtension`, `CoverValues`).* Let K be an extension of a model of CH by a ccc poset. There is N containing K, with 2^aleph1 > c, with the reals of K, and in which each of CH, s, b, d, cov(M), non(M) = aleph1 holds exactly if it holds in K. From K to N also pass: t = aleph1, ~Z, Pa, s <= aleph2, SL when c >= aleph_omega. If ~Pa holds in K because d > aleph1, it holds in N.
+So a plain row whose model is a ccc extension of a model of CH gives the power row of the same cell; Q-set rows give it too, but lose the Q-set.
+
+*Trees (paper).* A Souslin tree T of K stays Souslin in N: the two-step poset P * T is ccc over the model of CH, so it is ccc after adding the subsets of omega1, by 7.1. So no Cohen real is needed where cov(M) = aleph1 is wanted.
+
+All 13-value power rows with a tree already have a model, except cell 2 (b > aleph1, cov(M) = aleph1, ~Z), where no plain model is known either. For the further values I compared the tables (level `paper`). A value counts below only if it is missing in the power row with a tree and known in a plain model of the same cell.
+
+**Would be new (paper sketches, no second reader).**
+
+| Value | Power rows with a tree | Plain model to use | Why it passes |
+|---|---|---|---|
+| SL and ~C2 | cell 1 | `TowerRow.lean` | done, LEAN |
+| ~C2 | cells 6, 9, 11 | `random-large-6/9/11-plain-T` (aleph3 random reals) | an injection of aleph3 into the reals; alephs are kept |
+| ~C2 | cell 8 | Model 3 | the same |
+| TT, so also TF | cells 5, 6, 7, 8, 9, 10, 11P, 12P | the `...-over-sigma-centred...-plain-T` models; Model 9d for cell 6 | height omega2, and the clauses speak only of the given sets; more than c branches because cardinals are kept |
+| MF | cell 3 | `tr-cell3-plain-tree` | see below |
+
+*MF.* Let E in K be the injection and H in N an uncountable monotone part of E. A countable dense subset D of H lies in K, and so does the closure of D intersected with E. That set is monotone too (E is injective, and the first difference of two points is decided by approximations) and contains H, so E is not a witness in K.
+
+*To check first in each case:* that the plain model can be built by a ccc poset over a model of CH. `property-V.md` builds the random-real models over L; the proof of `exists_ctm_sigmaCentred_souslinPair` does use a finite-support ccc iteration over a model of GCH, but the later steps of each TT model must be ccc too, and for MF the ground of Theorem A' of axioms-check-4.md. I did not check these constructions line by line.
+
+**The fourteen properties.** No missing value is filled. T and J hold and V fails in every power row by the rules. ~Tr and ~Mp pass from K to N (an automorphism of P(omega)/fin, or two Menger sets of reals, remain what they were, since countable sequences of reals are the same), but they are already known in the rows where a plain model has them. The missing values (A, B, I, Mp, Al, Tr, and some negations) are universal statements about all compacta, sets of reals or automorphisms of N. These may have size c, so they are not covered by objects of K, and the trick says nothing about them.
+
+**What it cannot give.** Rows with a Q-set, t > aleph1 or MA(aleph1) (false when 2^aleph1 > c); rows without a tree; models which need countable supports (Sacks, Miller, Laver, Mathias), whose posets are not ccc; SL in cells 2, 2B and 4, because no plain model with SL is known there; LB in cell 9 (the plain model `exists_splitting_tree_localization` does not seem to be a ccc extension; not checked).
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
