@@ -1,41 +1,102 @@
 # Witnesses for signed triples involving sequential compactness
 
-The [draft model entries](values-signed-triples.yaml) have had no second reading. In particular the proofs concerning $V$ below
-use the argument of [Joint values 1, §3](joint-values-1.md), with the
-[repairs in its review](joint-values-check-1.md). The [audit](../universe-implications.md)
-counts only the constructions with completed Lean proofs at the Lean level.
+Each combination below has a [joint witness](../universe-theorems.yaml)
+in Lean. The proofs use the same intermediate stage for many different
+names, chosen by closing the stage under a choice of witnesses.
 
 ## 1. The Menger product in the two large Martin models
 
-Let $\kappa=\aleph_3$. Both `martin-aleph3-V` and `nsv-martin-aleph3-V`
-have $\mathfrak c=\kappa$ and use a finite-support ccc iteration of length
-$\kappa$ with cofinally many Cohen stages. In the final model any family of
-fewer than $\kappa$ infinite subsets of $\omega$ is contained in an intermediate
-model in the sense that each member belongs to that model. Indeed each real
-appears at a bounded stage by ccc, and $\kappa$ is regular. A later Cohen real
-splits all these sets, and the splittings persist. Thus
-$\mathfrak r=\mathfrak c\geq\mathfrak d$. This gives $\neg Mp$ by
-`dominatingNumber_le_reapingNumber_imp_not_Mp` in the
-[universe rules](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Rules.lean).
-It works for both grounds, so we obtain $V,\neg Mp$ together with each of
-$\neg D,C,Co,K,N,\neg J$. The last sign uses the NSV tower in the second ground.
+Put $\kappa=\aleph_3$. The [two models](../../../lean/TopologyByExample/Forcing/NarrowSplitting/Martin.lean)
+come from a finite-support ccc iteration of length $\omega_3$ with
+iterands on $\omega_1$. The first ground satisfies GCH. The second is
+the intermediate model after the [first two steps of Model 6b](../../../lean/TopologyByExample/Forcing/Tall/Nsv.lean), with a
+$\sigma$-centred NSV tower. In both grounds
+$2^{\aleph_1}=\aleph_2$ and $2^{\aleph_2}=\kappa$. Each nice name for a
+ccc preorder on $\omega_1$ with top zero is treated cofinally often, and the iteration
+gives $\mathrm{MA}(\aleph_1)$.
+
+Every family of fewer than $\kappa$ reals in the extension consists of
+reals from a single intermediate stage. This follows from the ccc and
+regularity of $\kappa$. A later treatment of Cohen forcing supplies a real
+splitting every infinite subset of $\omega$ from that stage.
+In particular $\mathfrak c\ge\kappa$. Counting names gives
+$2^{\aleph_2}\le\kappa$, so
+$\mathfrak r=\mathfrak c=\kappa\ge\mathfrak d$. The
+[reaping bound](../../../lean/TopologyByExample/Forcing/SmallSplitting/Reaping.lean)
+and [product rule](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Rules.lean)
+give $\neg Mp$. We obtain $V,\neg Mp$ together with $\neg D,C,Co,K,N,L$.
+The second construction also gives $\neg J$.
+
+### The two uses of reflection
+
+The same reasoning for $V$ and the upper bound on $\mathfrak s$ works
+for all the iterations in §§1–3 before any final tree forcing.
+In each case $\mathfrak t>\aleph_1$ and each family of at most $\aleph_2$
+infinite subsets of $\omega$ has a simultaneous splitter.
+
+A family of at most $\aleph_1$ reals can be coded by a subset of $\omega_1$.
+For any definable choice problem on such codes with a real solution
+for every code, [choose a stage](../../../lean/TopologyByExample/Forcing/NarrowColumns/Stage.lean)
+closed under taking solutions. Indeed there are at most $\aleph_2$ codes
+at an initial stage, by counting names. Bound the stages of their solutions
+and repeat for $\omega_2$ steps. At the supremum every code has appeared
+earlier since a nice name uses at most $\aleph_1$ coordinates. Parameters in the
+choice problem can belong to the final model.
+
+Over this stage the ccc lets us represent each real by a nice name
+using only countably many conditions. The **shadow** at a condition
+is the set of integers which some stronger condition forces into the
+real. There are at most $\aleph_1$ shadows, determined by the
+[compatibility traces](../../../lean/TopologyByExample/Forcing/NarrowColumns/Iterations.lean)
+on those conditions. At a successor, group conditions by the value
+of their last coordinate. For each test take a maximal antichain among
+the projections of its common refinements with conditions in the group.
+This antichain is countable. Within the group, compatibility with the
+test amounts to compatibility of the projection with some member of
+the antichain, since the last coordinate is fixed. Apply the inductive
+bound to the union of the antichains. At a limit the test conditions are bounded
+or their supports supply a countable cofinal sequence. In the latter
+case every finite support is bounded by a member of that sequence.
+These bounds apply also to the quotient over an initial stage.
+
+For [splitting](../../../lean/TopologyByExample/Forcing/NarrowSplitting/Family.lean)
+choose simultaneous splitters for the infinite rows of each code.
+The chosen stage contains a splitter for the infinite shadows of any
+name. For an infinite interpretation every shadow at a condition in
+the generic filter is infinite. On either side of the splitter it
+contains arbitrarily large integers, and each such integer can be
+forced into the interpretation. Genericity therefore gives a splitting
+family consisting of the infinite reals of the stage. Its size is at
+most $\aleph_2$.
+
+For [splitting columns](../../../lean/TopologyByExample/Forcing/NarrowColumns/Columns.lean)
+fix a free filter $F$ and a family $K$ dense in the infinite subsets of
+$\omega$ ordered by inclusion. For each code choose an element of $K$
+almost contained in every row belonging to $F$. Since $\mathfrak t>\aleph_1$,
+these at most $\aleph_1$ members of a free filter have an infinite
+pseudointersection. Refine it using density of $K$. Let $C$ be the reals at the resulting
+stage. Given $A\in F$ and $B\subseteq\omega$ such that every superset
+of $B$ in $C$ belongs to $F$, code the shadows of both names together.
+At conditions in the generic filter the shadows of $A$ contain $A$,
+and those of $B$ are supersets of $B$ in $C$. Thus all these shadows
+belong to $F$. The chosen element of $K$ meets each shadow infinitely,
+so by genericity it meets both $A$ and $B$ infinitely. This is the
+required test property of $C$. Since $|C|\le\aleph_2$ and
+$2^{\aleph_2}=\mathfrak c=\aleph_3$, we get splitting columns, hence $V$.
 
 ## 2. The same size bound with a Souslin tree and a failure of J
 
-Use the ground of case (b) of Joint values 1, §3, namely Model 6b built over
-$L$. It has a Souslin tree, a $\sigma$-centred NSV tower,
-$2^{\aleph_1}=\aleph_2$ and $2^{\aleph_2}=\kappa$. The last equality uses
-the construction, as explained in E3 of the review.
+Start with the second ground from §1. Besides the $\sigma$-centred
+NSV tower and the two power bounds it has a Souslin tree.
 
-Run the iteration of that section with one restriction. Bookkeep orders on
-$\omega_1$ equipped with a colouring by $\omega$ into centred pieces, using a
-trivial order if the code is invalid. Include the witnesses for finite
-compatibility, or simply test the colouring in the intermediate extension.
-Validity involves only the coded order, colouring and finite sets of ordinals.
-Each name uses at most $\aleph_1$ coordinates after closing under earlier
-dependencies. Reserve $\aleph_2$ independent Cohen stages below $\omega_2$ and
-cofinally many throughout. There are only $\kappa$ nice names to treat,
-since $\kappa^{\aleph_1}=\kappa$, and each can be treated cofinally often.
+In the [restricted iteration](../../../lean/TopologyByExample/Forcing/Tall/SigmaBook.lean)
+bookkeep relations on $\omega_1$. In the intermediate extension test
+whether the relation gives a preorder with top zero admitting a colouring
+by $\omega$ into centred pieces. Use the full relation when the test
+fails. Any such colouring in the final model appears at a bounded
+stage, so some later treatment succeeds. There are at most
+$\kappa$ nice names to treat, since $\kappa^{\aleph_1}=\kappa$,
+and each can be treated cofinally often.
 
 This gives Martin's axiom for $\aleph_1$ dense sets in $\sigma$-centred
 orders of size at most $\aleph_1$. In particular $\mathfrak p>\aleph_1$.
@@ -51,15 +112,10 @@ on the root). Thus $\neg O$. The tower remains a $\sigma$-centred NSV tower
 by [Compact convergence, §5.5](compact-convergence.md), since the extension
 is ccc. The rules $C,NS\Rightarrow NM$ and $NM\Rightarrow\neg J$ apply.
 
-Counting names gives $\mathfrak c=2^{\aleph_2}=\kappa$. Every real is
-supported by a closed set of at most $\aleph_1$ coordinates. A reserved
-Cohen coordinate outside that set splits the real if it is an infinite
-subset of $\omega$, by the product lemma for closed sets in §3.1.
-Thus $\mathfrak s=\aleph_2$. Section 1 above gives $\neg Mp$.
-Section 3.2 of Joint values 1 gives $V$. Its use of Martin's axiom is
-precisely the pseudointersection of at most $\aleph_1$ sets, supplied above.
-The other ingredients are the support, product and cardinal arithmetic
-facts just checked.
+The [joint theorem](../../../lean/TopologyByExample/Forcing/Tall/Models.lean)
+gives $C,\neg O,\neg J,V$. The argument of §1 gives
+$\mathfrak s=\aleph_2<\mathfrak r=\mathfrak c=2^{\aleph_2}=\aleph_3$
+and $\neg Mp$.
 
 ## 3. Keeping V when the tower number falls
 
@@ -72,65 +128,26 @@ remains Souslin by the product criterion. The last forcing adds no reals,
 since countably many maximal antichains are bounded in height. It keeps
 $2^{\aleph_2}=\mathfrak c=\kappa$ by counting names.
 
-Here are the details that allow the proof of $V$ to survive. They matter
-because the last forcing destroys the pseudointersection hypothesis.
+The final step [eliminates uncountable $Q$-sets](../../../lean/TopologyByExample/Forcing/SouslinExtension/QSet.lean),
+so $\mathfrak t$ falls to $\aleph_1$. We use the
+[bound on tests](../../../lean/TopologyByExample/Forcing/NarrowColumns/Preservation.lean)
+already obtained in $W$. Suppose a condition forces that $\dot F$ is
+a free filter and $\dot K$ a dense family. For each stronger condition
+$s$, take the sets forced by $s$ into $\dot F$ and the sets which
+some extension of $s$ forces into $\dot K$. These give a free filter
+and a dense family in $W$, since the tree adds no reals. Choose a
+testing family $C_s$ for these, of size at most $\aleph_2$.
 
-**Extracting pairs in $W$.** Fix in $W$ an enumeration of the reals of
-length $\kappa$, and let $C_i$ denote its initial segments. Suppose that a
-condition in $S$ forces a counterexample $X$ to $V$, with dense sequence
-$(d_n)$. For $x$ outside that sequence let $L(x)$ be the filter of sets
-containing the trace on the sequence of some neighbourhood of $x$. It
-contains the cofinite sets. Distinct points have neighbourhoods with
-disjoint closures. In the extension choose $x$ such that for every $i$
-some other $y_i$ has the same filter trace on $C_i$. Indeed at most
-$\sum_{i<\kappa}2^{|i|}=\kappa$ points are isolated by any one of these
-initial segments. Fix names for the points and pairs
-$A_i\in L(x), B_i\in L(y_i)$ with disjoint closures of their corresponding
-sets of sequence terms.
-
-In $W$, for each $i$ choose a stronger condition deciding both $A_i,B_i$,
-possible since $S$ adds no reals. One condition $s$ works for unboundedly
-many $i$, since $|S|<\operatorname{cf}(\kappa)$. Reindex those pairs
-in increasing order in $W$, retaining agreement at least up to the new
-index. Let $F$ in $W$ consist of the reals forced by $s$ to belong to
-$L(x)$. This is a free filter containing the cofinite sets. We now have
-in $W$, for each $i$,
-$$
- A_i\in F,\qquad B_i\subseteq B\in C_i\ \Longrightarrow\ B\in F.
-$$
-Also every infinite $M$ has an infinite subset $H$ such that no pair
-$A_i,B_i$ both meet $H$ infinitely. This holds below $s$ by taking a
-convergent subsequence indexed in $M$ and using disjointness of the
-closures. The assertion is absolute back to $W$, as the pairs are fixed,
-there are no new subsets of $\omega$, and the index set is unchanged.
-
-**Contradiction in $W$.** We spell out how to use the closed supports of
-Joint values 1, §§3.1–3.2. In the ground of $P$ fix a condition forcing
-these properties of names for $F$ and the reindexed pairs. Recursively
-choose $\kappa$ indices $i_v$ increasing, and closed supports $D_v$ of size
-at most $\aleph_1$ for their pair names including the condition's support.
-Choose $i_v$ large enough that $C_{i_v}$ contains all reals in the extension
-on $\bigcup_{w<v}D_w$. There are at most $\aleph_2$ such nice names and
-the ccc bounds their indices. Thin the supports to a delta system of size
-$\kappa$ with root $R$, with isomorphic supported iterations and pair names
-fixing $R$ pointwise. This uses $\aleph_2^{\aleph_1}=\aleph_2$ and at most
-$2^{\aleph_1}$ possible codes. Discard its first member. All reals of the
-root extension now lie in each selected $C_{i_v}$.
-
-In the root extension let $Q$ be the common quotient on a petal. For each
-$p\in Q$ let $A_p^*,B_p^*$ be the sets of integers which some extension of
-$p$ forces into the respective names. Some copy of $p$ belongs to the
-generic filter, by density using a fresh petal and the product lemma.
-Thus $A_p^*$ contains that copy's $A_{i_v}$ and $B_p^*$ contains its
-$B_{i_v}$. Both are in $F$ by the displayed property. In $W$ we still have
-$\mathfrak p>\aleph_1$, so the at most $\aleph_1$ such sets have an infinite
-pseudointersection $M$. Take $H\subseteq M$ as above. A closed support of
-size at most $\aleph_1$ for $H$ together with the root misses some petal.
-The corresponding copy of $Q$ is generic over this support. For each
-$p$ and each bound there is a larger integer in $H\cap A_p^*$, and some
-extension of $p$ forces it into the first set of the pair. The same holds
-for the second. Hence $H$ meets both sets of that pair infinitely, a
-contradiction. This proves $V$ in the tree extension.
+The union of the $C_s$ still has size at most $\aleph_2$.
+To verify the test in the extension, strengthen a condition to decide
+the two sets $A,B$ in the test from §1. If it forces the hypotheses for
+the union, then $A$ belongs to its ground filter, and every superset
+of $B$ in its own testing family belongs to that filter too. The
+ground-model test supplies an element of its dense family meeting
+both sets infinitely. Strengthen once more to force this element
+into $\dot K$. This proves the test property by density. The
+[power bound](../../../lean/TopologyByExample/Forcing/NarrowColumns/Tree.lean)
+then gives splitting columns and $V$.
 
 **The other signs.** The last forcing gives $WB$ by
 [Perfect normality 11, Proposition 1.2(d)](perfect-normality-11.md).
@@ -151,13 +168,8 @@ In the constructible ground choose a coherent binary Souslin tree $S$
 by diamond as in the [coherent tree construction](../../../lean/TopologyByExample/Forcing/CoherentTree/Models.lean).
 In the iteration before the last step, bookkeep all orders $Q$ on
 $\omega_1$ for which $Q\times S$ is ccc. Use a trivial order if the test
-fails. At each stage take a countable maximal antichain deciding the test
-in the full initial iteration. Include its supports as well as the supports
-of the nice name for the order in the dependencies of this stage and close
-under earlier dependencies. This costs at most $\aleph_1$ coordinates.
-The chosen order is then a name on that closed set. Indeed the antichain
-is still maximal there by completeness, so the name can simply read its
-decision. No absoluteness of the ccc test between subextensions is needed.
+fails. The [bookkeeping](../../../lean/TopologyByExample/Forcing/NarrowColumns/CoherentBook.lean)
+tests the product directly in the intermediate extension.
 
 This preserves $S$ by induction, using the product criterion at successors
 and the same limit argument as in §2. It gives $\mathrm{MA}_{\aleph_1}(S)$
@@ -165,14 +177,14 @@ in $W$. Any relevant order and dense sets occur before some later treatment,
 where the product must already be ccc since an uncountable antichain would
 persist. As usual one reduces to size at most $\aleph_1$ by closing under
 witnesses for compatibility and density. The iteration includes the
-$\sigma$-centred orders and the reserved Cohen stages. Thus the support,
-cardinal arithmetic and pseudointersection arguments for §3 still apply.
+$\sigma$-centred orders, in particular Cohen forcing. Thus the
+cardinal bounds and the pseudointersection argument of §1 still apply.
 
-Force with $S$ last. By [Perfect normality, Theorem 9.1](perfect-normality.md)
-we have $L$, hence $O$. The [review of Theorem 9.1](perfect-normality-check-3.md)
-confirms this for every coherent Souslin tree. The arguments of §3 using only the final tree
-and the preceding iteration give $V,F,Hp,WB,\neg D,Hu,R,SL,S2,P2,\neg Mp$
-as before. We make no use of a second surviving tree in this case.
+Force with $S$ last. The [joint theorem](../../../lean/TopologyByExample/Forcing/NarrowColumns/CoherentModel.lean)
+uses the [free or bounded principle](../../../lean/TopologyByExample/Forcing/HereditaryRows/Martin.lean)
+for $L$, hence $O$, and separation for $F$. The tests from §3 give $V$.
+We thus have $L,V,F,Hp,WB,\neg D,Hu,R,SL,S2,P2,\neg Mp$ together.
+No second surviving tree is required.
 
 ## 4. Failing both sequential compactness assertions with large splitting number
 
@@ -217,9 +229,11 @@ $\mathfrak d=\operatorname{non}(\mathcal M)=\aleph_1$.
 The Mathias real at each successor is unsplit over the previous stage.
 To [build the ultrafilter tower](../../../lean/TopologyByExample/Forcing/ShortMathias/Tower.lean),
 take an infinite pseudointersection of the countably many previous
-tower elements. At a later stage use an increasing enumeration of that
-pseudointersection to move an unsplit real into it. This gives the next
-tower element, which is almost contained in, or almost disjoint from,
+tower elements and split it into two infinite pieces. At a later stage
+containing one piece $A$ choose $f:\omega\to A$ with $f(n)>n$. The image
+of an unsplit real over this stage is infinite, since $f$ has finite fibres.
+The omitted infinite piece witnesses strict descent. The image gives the
+next tower element, which is almost contained in, or almost disjoint from,
 each old subset of $\omega$. The union of the stages contains every
 real, so the resulting tower generates a free ultrafilter.
 

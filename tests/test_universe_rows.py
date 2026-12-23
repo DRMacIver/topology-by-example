@@ -219,8 +219,8 @@ def test_signed_universe_table():
     pairs, triples = audit.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1209,
-        ("refuted", "checked"): 59,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1216,
+        ("refuted", "checked"): 52,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -246,12 +246,12 @@ def test_signed_universe_table():
     assert model10["T"] is False
     table = audit.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15190, "ordinary": 12, "checked": 1709, "paper": 190,
+        "lean": 15390, "ordinary": 12, "checked": 1546, "paper": 153,
         "excluded": 3629, "undetermined": 2670,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
     assert sum(all(p.level for p in t.pairs) for t in gaps) == 939
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 390
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 416
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -260,7 +260,7 @@ def test_signed_universe_table():
         witness = by_pattern[f"{premise}, O, ~Hp"].witness
         assert witness.level == "lean"
         assert "exists_ctm_coveredNodes_largeTowerNumber" in witness.evidence
-    node_models = {k: m for k, m in lean.realised.items() if "exists_ctm_coveredNodes_" in k}
+    node_models = {k: m for k, m in lean.realised.items() if "PnRows.exists_ctm_coveredNodes_" in k}
     assert len(node_models) == 3
     assert {(m["C"], m["D"]) for m in node_models.values()} == {
         (True, False), (False, False), (False, True),
@@ -274,4 +274,25 @@ def test_signed_universe_table():
     assert mixed.level == "lean"
     assert "exists_ctm_martin_towerFamily_dominating" in mixed.evidence
     for pattern in ("~D, ~C, V", "C, V, ~Mp", "L, V, F"):
-        assert by_pattern[pattern].witness.level == "paper"
+        assert by_pattern[pattern].witness.level == "lean"
+
+
+@pytest.mark.integration
+def test_former_draft_witnesses_hold_jointly():
+    """Require all the old signs from one theorem, even for models with the same profile."""
+    lean = tool.Universe("lean")
+    martin = "~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, Co, O, ~Pa, ~C2, ~TC, L, N, K, V, ~T, SL, ~I, ~Mp"
+    tree = "~D, Hu, R, WB, S2, P2, SL, ~Mp, V, SE, ~UC"
+    for theorem, signs in {
+        "exists_martin_columns": martin,
+        "exists_martin_columns_nsv": martin + ", NT, NS, NM, ~J",
+        "exists_sigma_columns_nsv": "C, ~O, NS, S2, P2, SL, ~Mp, V, ~J",
+        "exists_tree_columns": tree + ", ~O",
+        "exists_ctm_coherent_splittingColumns": tree + ", L, F, Hp",
+        "exists_ctm_martin_towerFamily_dominating": "Co, S2, P2, SL, ~Mp, TF",
+        "realised_sacks_towerFamily_ultrafilterTower": "C2, ~X, ~Me, ~M, ~O, PT, TF, ~T, ~V, ~Tr",
+        "exists_ctm_coveredNodes_qset_largeSplitting":
+            "~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L, LC",
+    }.items():
+        row, = [m for name, m in lean.realised.items() if f".{theorem} (" in name]
+        assert all(row[p] is value for p, value in lean.literals(signs)), theorem

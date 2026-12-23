@@ -1,5 +1,11 @@
 # Lean plan: L fails with (PN): the rows with t > aleph1, and cells 1 Q and 5 Q, without Souslin trees
 
+The [three endpoints](../../../lean/TopologyByExample/Forcing/PnRows/Rows.lean)
+and [Canjar extension](../../../lean/TopologyByExample/Forcing/CanjarNodes/Model.lean)
+are now in the library. The work log below retains the original directory
+names. The files from `PnRows3`, `PnRows4` and `PnRows5` moved to
+`Forcing/PnRows` and `Forcing/CoveredNodes`.
+
 23 December 2026. Mathematics: `perfect-normality-16.md` ("16, x.y") with the repairs of `perfect-normality-check-22.md`;
 9 = `perfect-normality-9.md`. DONE = compiled with `--wfail`. READ = statement read in the library. CLAIM = my argument, no second
 reader, not in Lean. Line numbers for work not done are guesses from files of similar content, not measurements.

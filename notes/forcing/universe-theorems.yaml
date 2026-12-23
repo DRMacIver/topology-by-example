@@ -101,6 +101,7 @@ rules:
 - {rule: 'D2 => S2', theorem: TopologyByExample.UniverseProperty.D2_imp_S2}
 - {rule: 'D2, Hu => ~Mp', theorem: TopologyByExample.UniverseProperty.D2_Hu_imp_not_Mp}
 - {rule: 'D2, R => ~Mp', theorem: TopologyByExample.UniverseProperty.D2_R_imp_not_Mp}
+- {rule: 'RC => ~Mp', theorem: TopologyByExample.UniverseProperty.RC_imp_not_Mp}
 - {rule: 'T, V => ~Al', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Al}
 - {rule: 'T, V => ~Mp', theorem: TopologyByExample.UniverseRules.T_and_V_imp_not_Mp}
 - {rule: 'P2 => ~C2', theorem: TopologyByExample.UniverseRules.P2_imp_not_C2}
@@ -640,6 +641,12 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_ctm_martinAxiom_smallSplitting, profile: realised_martinAxiom, also: '~C2, SL'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_model10_splitting_power, profile: realised_martinAxiom, also: '~C2, SL, S2, P2'}
 - {theorem: TopologyByExample.Forcing.PaddedMartin.exists_ctm_martin_towerFamily_dominating, profile: realised_martinAxiom, also: '~C2, P2, TF, D2'}
+- {theorem: TopologyByExample.Forcing.Tall.exists_martin_columns, profile: realised_martinAxiom, also: '~C2, P2, S2, SC, RC'}
+- {theorem: TopologyByExample.Forcing.Tall.exists_martin_columns_nsv, profile: realised_martinAxiom, also: '~C2, P2, S2, SC, RC, NS'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_coherent_splittingColumns, profile: realised_all_large_noTree, also: 'P2, S2, SL, RC, WB, GK, SE, ~UC, SC, FB'}
+- {theorem: TopologyByExample.Forcing.Tall.exists_sigma_columns_nsv, profile: realised_largeTowerNumber_tree, also: '~C2, P2, S2, SC, RC, NS'}
+- {theorem: TopologyByExample.Forcing.Tall.exists_tree_columns, profile: realised_all_large, also: '~C2, P2, S2, SC, RC, WB, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.CanjarQSet.exists_ctm_coveredNodes_qset_largeSplitting, profile: realised_qset_largeSplitting_noTree, also: 'CV, C2'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_largeTowerNumber_splitting_power, profile: realised_largeTowerNumber_tree, also: 'S2, P2'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, UT'}

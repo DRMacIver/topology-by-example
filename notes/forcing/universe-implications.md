@@ -16,11 +16,11 @@ of letters gives four questions. Both signs of every single letter are witnessed
 | Scope | Implied | Lean countermodel | Only informal countermodels | Still undecided | Total |
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
-| One of each | 36 | 647 | 25 | 20 | 728 |
-| Two of the fourteen further properties | 2 | 296 | 39 | 27 | 364 |
-| All pairs | 84 | 1,209 | 64 | 47 | 1,404 |
+| One of each | 36 | 650 | 22 | 20 | 728 |
+| Two of the fourteen further properties | 2 | 300 | 35 | 27 | 364 |
+| All pairs | 84 | 1,216 | 57 | 47 | 1,404 |
 
-There are **111 gaps using only the Lean results**, of which 64 have proposed
+There are **104 gaps using only the Lean results**, of which 57 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -70,24 +70,25 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 15,190 |
+| Witnessed in Lean | 15,390 |
 | Ordinary model arguments | 12 |
-| Drafts checked by a second reader | 1,709 |
-| Drafts awaiting a second reading | 190 |
+| Drafts checked by a second reader | 1,546 |
+| Drafts awaiting a second reading | 153 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
 | Unwitnessed, with every pair witnessed | 939 |
 
-The last line is where to look for questions specific to triples. In 390
+The last line is where to look for questions specific to triples. In 416
 of these cases all three pairs have Lean witnesses. Restricting the 939
 to the fourteen further properties leaves 282. The first pass went from
-1,023 cases to 975, adding three Lean witnesses and 45 draft arguments.
+1,023 cases to 975. All 48 witnesses now have Lean proofs.
 The work on $Hp$ settled another 36 cases by two exclusions, 30 Lean
-witnesses and four witnesses using reviewed drafts. The
-[node constructions](universe-principles/clopen-cones.md) also give Lean
-witnesses for three previously reviewed triples involving $¬L$.
-The pair counts did not change.
+witnesses and four witnesses using earlier reviewed drafts. Formalising
+the [node constructions](universe-principles/clopen-cones.md) and the
+[signed triples](universe-principles/signed-triples.md) moved 49 unreviewed
+and 176 reviewed triples to Lean. This changes the evidence for those
+225 triples without changing the number of allowed assignments.
 
-**Two extensions with joint proofs in Lean.** In the
+**Joint proofs in Lean.** In the
 [iterations making a $Q$-set](../../lean/TopologyByExample/Forcing/QSetColumns/Models.lean),
 the same bookkeeping gives both splitting columns and inseparable steps.
 Thus $V$ and $J$ hold together even with $¬E$, hence $¬F$. The version with
@@ -110,15 +111,16 @@ keeps a taller tree while cofinally many Hechler reals bound the dominating
 number. This gives $¬D,¬T,¬V$ together. In all it moves seven draft triples
 and ten previously checked triples to Lean.
 
-**[Draft arguments](universe-principles/signed-triples.md).** The largest
-group comes from a finite-support iteration of small $\sigma$-centred
-orders over Model 6b. It gives $V$ together with $C,¬O,¬J$ and settles
-19 of the missing cases on paper. For $V$ with $\mathfrak t=\aleph_1<\mathfrak s$,
-force with a Souslin tree at the end of a related iteration.
-The crucial point is to extract pairs of subsets of $\omega$ witnessing
-a putative failure of $V$ back in the model before the tree forcing.
-There one can still take pseudointersections of $\aleph_1$ sets.
-Using a coherent tree instead gives $L,V,F$ together.
+The [two Martin models](../../lean/TopologyByExample/Forcing/NarrowSplitting/Martin.lean)
+give $V$ with $¬D,C,Co,L,N,K$ and even $¬J$ in the model with an NSV tower.
+These seven pairs previously had only reviewed draft witnesses.
+The [restricted iteration](../../lean/TopologyByExample/Forcing/Tall/Models.lean)
+over the intermediate ground of Model 6b gives $V$ together with $C,¬O,¬J$. For $V$ with
+$\mathfrak t=\aleph_1<\mathfrak s$, force with a Souslin tree at the end
+of a related iteration. The splitting tests come from the intermediate
+model where pseudointersections of $\aleph_1$ sets are still available.
+The [coherent tree](../../lean/TopologyByExample/Forcing/NarrowColumns/CoherentModel.lean)
+gives $L,V,F$ together, using free or bounded sets for $L$ and separation for $F$.
 
 ## Hereditary paracompactness of completely normal Corson compacta
 
@@ -241,7 +243,8 @@ For the second, $Co$ is equivalent to $\mathrm{MA}(\aleph_1)$ and implies $K$.
 A compact Hausdorff witness against $B$ in a universe satisfying $K$ cannot be
 hereditarily separable. Otherwise $K$ makes it perfectly normal, hence each point is
 a $G_δ$. In a compact Hausdorff space this gives first countability and therefore
-sequential compactness. That removes the familiar hereditarily separable examples
+[sequential compactness](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean).
+That removes the familiar hereditarily separable examples
 in [the attempts at $K ⇒ B$](universe-principles/joint-values-3.md). I have less
 confidence in $K ⇒ B$ or $N ⇒ B$ alone.
 
@@ -389,24 +392,24 @@ $2^{\aleph_2}\le\mathfrak c$ in the extension, where the splitting family
 already gives $\mathfrak s\le\aleph_2$. The Cantor cube of weight $\mathfrak s$
 thus has size at most the continuum and fails sequential compactness.
 
-## The 64 gaps with proposed countermodels
+## The 57 gaps with proposed countermodels
 
-Of these, 59 first have a countermodel at the level of drafts checked by a second reader.
+Of these, 52 first have a countermodel at the level of drafts checked by a second reader.
 
 | Premise | Conclusions refuted in reviewed drafts |
 |---|---|
 | BN | ~N, ~A, ~B, Hp, F |
 | X | ~L, ~K, ~A, ~B |
 | D | ~K |
-| V | D, J, ~Tr |
-| K | C, R, A, ~V, ~Al |
-| C | A, ~V |
-| L | Me, R, N, A, B, ~V |
+| V | ~Tr |
+| K | C, R, A, ~Al |
+| C | A |
+| L | Me, R, N, A, B |
 | E | ~K |
 | Z | ~K, ~A, ~B |
-| Co | A, ~V |
+| Co | A |
 | Pa | ~L |
-| N | A, ~V, ~Al |
+| N | A, ~Al |
 | B | N, A, ~V, Tr |
 | ~N | J |
 | I | ~N, ~A, ~B, Hp, F |
@@ -444,8 +447,8 @@ uv run tools/universe_rows.py count --level lean --assume 'S2, ~P2'
 ```
 
 The Lean level uses 28 [registered forcing models](../../src/topology_by_example/forcing_discovery.py),
-93 exact profiles, 880 [joint records](universe-theorems.yaml) and 9 further Lean
-variants. These 1,010 records overlap. In particular a partial assignment with an unknown
+93 exact profiles, 886 [joint records](universe-theorems.yaml) and 9 further Lean
+variants. These 1,016 records overlap. In particular a partial assignment with an unknown
 value gives no witness for either choice of that value. Each Lean countermodel
 must force all specified values from one profile. As in the
 [universe calculation](universe-properties.md#combinations-of-all-the-properties),
@@ -455,7 +458,7 @@ Consistency conclusions retain the hypotheses of the construction, including
 large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models. The two draft levels then add 708 and 89 model variants respectively
+for named models. The two draft levels then add 705 and 84 model variants respectively
 and the rules and values recorded at those levels. All are kept separate from
 the single-theorem results.
 

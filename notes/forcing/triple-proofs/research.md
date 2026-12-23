@@ -1,14 +1,22 @@
 # Signed triples in Lean
 
 The applications in [clopen cones](../universe-principles/clopen-cones.md)
-and [signed triples](../universe-principles/signed-triples.md) are the targets.
-The simultaneous approximation and clopen separation arguments are checked in
-Lean. The model arguments are expected, including every preservation assertion.
-Keep the hypotheses for the individual models together. A conditional result
-does not certify existence. Recount the triples after checking the endpoints.
+and [signed triples](../universe-principles/signed-triples.md) are now checked
+in Lean. The [joint records](../universe-theorems.yaml) specify a single
+existence theorem for each set of signs. The [regression tests](../../../tests/test_universe_rows.py)
+check the old conjunctions against those records.
 
-The coordinator owns the node class, the iteration endpoints, the argument
-with cofinal Cohen reals, and integration. The separate parcels are [blocks](parcels/blocks.md),
-[filters](parcels/filters.md) and [towers](parcels/towers.md).
+The [blocks](parcels/blocks.md) and [Canjar](parcels/canjar.md)
+arguments supply the four covered-node models. The [ground models](parcels/ground.md)
+and [filters](parcels/filters.md) give five extensions with splitting columns.
+The [tower arguments](parcels/towers.md) give two with large tower families.
+The [audit](../universe-implications.md) records the resulting counts.
+
+For the identifiers in the earlier notes, `martin-aleph3-V` and
+`nsv-martin-aleph3-V` correspond to the signs proved by
+`Tall.exists_martin_columns` and `Tall.exists_martin_columns_nsv`.
+The latter starts after the first two steps of Model 6b.
+`canjar-qset-tree-by-tree-notree` corresponds to
+`CanjarQSet.exists_ctm_coveredNodes_qset_largeSplitting`.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
