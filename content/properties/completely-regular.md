@@ -23,6 +23,10 @@ A space $X$ is **completely regular** if for every closed set $F \subseteq X$
 and every point $x \notin F$ there is a continuous function
 $f : X \to [0, 1]$ with $f(x) = 0$ and $f(y) = 1$ for every $y \in F$.
 
+## Motivation
+
+In a completely regular space the continuous real-valued functions determine the topology: the cozero sets form a base. It is the separation property shared by all [topological groups](../theorems/admits-group-implies-completely-regular.md), and with the [T₀](t0.md) axiom it describes the [Tychonoff](tychonoff-space.md) spaces. It implies [regularity](../theorems/completely-regular-implies-regular.md), and it holds in every [normal R₀](../theorems/normal-r0-implies-completely-regular.md) space, in particular in every normal Hausdorff space.
+
 ## Conventions
 
 - Some authors call this property T₃½ and use "completely regular" for

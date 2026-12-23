@@ -4,6 +4,7 @@ aliases: []
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.FranklinRajagopalan.not_normalSpace_prod_onePoint)"}
 lean:
   type: "TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan"
   module: TopologyByExample.Spaces.FranklinRajagopalanPlank

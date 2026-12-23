@@ -17,10 +17,8 @@ combinations:
   - [~countable-homeomorphism-group, torsion-homeomorphism-group, ~uniquely-homogeneous, open-orbits, ~homeomorphism-fixed-point-property, connected]
   - [~countable-homeomorphism-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, ~admits-topological-group-structure, connected]
   - [abelian-homeomorphism-group, ~compact-open-homeo-group, ~uniquely-homogeneous, metrizable]
-  - [open-orbits, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, t2, ~compact, connected]
   - [~countable-homeomorphism-group, torsion-homeomorphism-group, finitely-many-orbits, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, t1, ~compact, connected]
   - [torsion-homeomorphism-group, compact-open-homeo-group, ~uniquely-homogeneous, open-orbits, compact, connected]
-  - [bihomogeneous, homeomorphism-fixed-point-property, compact, ~metrizable]
   - [open-orbits, homeomorphism-fixed-point-property, ~t2, compact, connected]
   - [~torsion-homeomorphism-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, ~countable-dense-homogeneous, ~compact]
   - [torsion-homeomorphism-group, finitely-many-orbits, homeomorphism-fixed-point-property, countable-dense-homogeneous, ~compact, connected, ~metrizable]
@@ -28,19 +26,23 @@ combinations:
   - [~countable-homeomorphism-group, ~compact-open-homeo-group, strongly-locally-homogeneous, compact]
   - [~abelian-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, ~uniquely-homogeneous, finitely-many-orbits, ~homeomorphism-fixed-point-property, countable-dense-homogeneous, t1, ~compact, connected]
   - [~torsion-homeomorphism-group, strongly-2-homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, t2]
-  - [compact-open-homeo-group, bihomogeneous, ~strongly-2-homogeneous, homeomorphism-fixed-point-property, countable-dense-homogeneous]
   - [countable-homeomorphism-group, ~abelian-homeomorphism-group, ~compact-open-homeo-group, metrizable]
   - [~finite-homeomorphism-group, abelian-homeomorphism-group, ~open-orbits, ~homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, compact, ~metrizable]
   - [~torsion-homeomorphism-group, ~compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, ~connected]
-  - [~torsion-homeomorphism-group, compact-open-homeo-group, ~strongly-2-homogeneous, ~uniquely-homogeneous, open-orbits, ~compact, connected, metrizable]
   - [homeomorphism-fixed-point-property, strongly-locally-homogeneous, ~countable-dense-homogeneous, t2, connected]
   - [~torsion-homeomorphism-group, compact-open-homeo-group, ~strongly-locally-homogeneous, admits-topological-group-structure, ~compact, connected]
-  - [homogeneous, ~bihomogeneous, homeomorphism-fixed-point-property, countable-dense-homogeneous, t1, ~t2, connected]
   - [~countable-homeomorphism-group, abelian-homeomorphism-group, finitely-many-orbits, homeomorphism-fixed-point-property, t1, ~t2, ~compact, connected]
   - [countable-homeomorphism-group, homogeneous, ~bihomogeneous, ~uniquely-homogeneous, ~homeomorphism-fixed-point-property, compact, connected]
   - [abelian-homeomorphism-group, compact-open-homeo-group, finitely-many-orbits, homeomorphism-fixed-point-property, countable-dense-homogeneous, ~t2, ~compact, connected]
   - [~torsion-homeomorphism-group, ~finitely-many-orbits, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, compact, connected, ~metrizable]
   - [~torsion-homeomorphism-group, strongly-2-homogeneous, ~countable-dense-homogeneous, compact, ~connected]
+  - [~torsion-homeomorphism-group, homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, ~compact]
+  - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, t2, ~metrizable]
+  - [~compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, t2, connected]
+  - [bihomogeneous, ~strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous]
+  - [homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, compact, ~metrizable]
+  - [homogeneous, ~bihomogeneous, ~uniquely-homogeneous, connected, metrizable]
+  - [compact-open-homeo-group, ~strongly-2-homogeneous, finitely-many-orbits, countable-dense-homogeneous, connected, metrizable]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
@@ -122,14 +124,14 @@ Can any of the following occur?
   homogeneous.
 * $X$ is compact and disconnected, is strongly $2$-homogeneous, admits a
   homeomorphism of infinite order, and fails countable dense homogeneity.
-* $X$ is [bihomogeneous](../properties/bihomogeneous.md) and compact, nonmetrizable,
-  and has the homeomorphism fixed-point property.
-* $X$ is bihomogeneous but not strongly $2$-homogeneous, has continuous
-  compact-open group operations, the homeomorphism fixed-point property, and
-  countable dense homogeneity.
-* $X$ is noncompact, connected, and [metrizable](../properties/metrizable.md) with
-  a homeomorphism of infinite order, continuous compact-open group operations,
-  open orbits, a nontrivial stabiliser, and no strong $2$-homogeneity.
+* $X$ is [bihomogeneous](../properties/bihomogeneous.md) and strongly locally
+  homogeneous but not strongly $2$-homogeneous, and has the homeomorphism
+  fixed-point property.
+* $X$ is connected and [metrizable](../properties/metrizable.md) with continuous
+  compact-open group operations, finitely many orbits, and countable dense
+  homogeneity, but is not strongly $2$-homogeneous.
+* $X$ is connected and metrizable, and is homogeneous but neither bihomogeneous
+  nor uniquely homogeneous.
 * $X$ is compact and connected with at most countably many homeomorphisms,
   is homogeneous with a nontrivial stabiliser, fails bihomogeneity, and admits
   a fixed-point-free homeomorphism.
@@ -138,12 +140,18 @@ Can any of the following occur?
 
 Can any of the following occur?
 
-* $X$ is noncompact, connected, and Hausdorff with open orbits, the homeomorphism
-  fixed-point property, and no strong local homogeneity.
+* $X$ is noncompact, Hausdorff, and homogeneous with a homeomorphism of infinite
+  order and the homeomorphism fixed-point property, and is not countable
+  dense homogeneous.
+* $X$ is Hausdorff, nonmetrizable, and homogeneous with continuous compact-open
+  group operations and the homeomorphism fixed-point property, and is not
+  countable dense homogeneous.
+* $X$ is connected, Hausdorff, and homogeneous with discontinuous compact-open
+  group operations and the homeomorphism fixed-point property.
+* $X$ is compact, nonmetrizable, homogeneous, and strongly locally homogeneous
+  with the homeomorphism fixed-point property.
 * $X$ is compact, connected, and non-Hausdorff with open orbits and the
   homeomorphism fixed-point property.
-* $X$ is connected, $T_1$, and non-Hausdorff, is homogeneous but not bihomogeneous,
-  has the homeomorphism fixed-point property, and is countable dense homogeneous.
 * $X$ is disconnected and homogeneous with a homeomorphism of infinite order,
   discontinuous compact-open group operations, the homeomorphism fixed-point
   property, and no countable dense homogeneity.

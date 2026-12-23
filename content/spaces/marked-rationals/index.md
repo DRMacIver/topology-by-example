@@ -1,6 +1,8 @@
 ---
 name: Marked rational rows
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.MarkedRationals.Space
   module: TopologyByExample.Spaces.MarkedRationals

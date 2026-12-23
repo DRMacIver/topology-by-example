@@ -16,3 +16,7 @@ forms:
 A space $X$ is **countable-dimensional** if $X$ can be written as a countable
 union $X = \bigcup_{n \in \mathbb{N}} A_n$ of
 [zero-dimensional](zero-dimensional.md) subspaces $A_n$.
+
+## Motivation
+
+A countable-dimensional space is a union of countably many [zero-dimensional](../theorems/zero-dimensional-implies-countable-dimensional.md) pieces, which allows infinite-dimensional spaces that are still built from simple ones. Every space [embeddable in a Euclidean space](../theorems/embeddable-in-euclidean-space-implies-countable-dimensional.md) is countable-dimensional, and so is every [CW-complex](../theorems/cw-complex-implies-countable-dimensional.md), of whatever dimension. The [Hilbert cube](../spaces/hilbert-cube/index.md) is not.

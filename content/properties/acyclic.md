@@ -23,3 +23,7 @@ is [rationally acyclic](rationally-acyclic.md), has
 [trivial first homology](trivial-first-homology.md), has
 [torsion-free homology](torsion-free-homology.md), and has
 [finitely generated total homology](finitely-generated-homology.md).
+
+## Motivation
+
+An acyclic space cannot be distinguished from a point by integral singular homology. Every [weakly contractible](../theorems/weakly-contractible-implies-acyclic.md) space is acyclic, and in particular every [contractible](contractible.md) one. For [simply connected](simply-connected.md) spaces the converse holds up to weak contractibility: a [simply connected acyclic space is aspherical](../theorems/acyclic-simply-connected-implies-aspherical.md), so all of its homotopy groups vanish. Without simple connectedness it fails: the [Higman ray](../spaces/higman-ray/index.md) is acyclic but not simply connected.

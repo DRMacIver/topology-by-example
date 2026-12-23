@@ -111,8 +111,9 @@ impl PyEngine {
     }
 
     /// Execute a query and return the structured `QueryResult` serialized as JSON.
-    /// For an `unknown` answer, `impact.incomplete` is true when `timeout_ms` cut the list of
-    /// affected open problems short.
+    /// Three flags are true when `timeout_ms` cut a part of the answer short: `matches_incomplete`
+    /// for the lists of examples and, for an `unknown` answer, `conditional_incomplete` for the
+    /// sweep of axioms and `impact.incomplete` for the list of affected open problems.
     #[pyo3(signature = (query, *, max_depth=2, max_nodes=256, max_candidates=120, max_prover_nodes=2000, timeout_ms=1000, sweep_axioms=true, max_witnesses=None, include_partial=false))]
     #[allow(clippy::too_many_arguments)]
     fn run_json(
@@ -422,6 +423,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<kernels::PyDistinctSumIndex>()?;
     m.add_function(wrap_pyfunction!(kernels::count_finite_sums, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::count_finite_sums_projected, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::sum_closure, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::lp_feasible, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::scan_lean_dir_imports, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::sieve_cube, m)?)?;

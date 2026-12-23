@@ -20,3 +20,7 @@ complete uniformity. Completeness means that every Cauchy filter
 converges. A proper filter is Cauchy if for every entourage $V$ there
 is a set $A$ in the filter with $A \times A \subseteq V$.
 The uniformity need not be separated.
+
+## Motivation
+
+Dieudonné completeness asks for a complete uniformity inducing the topology, and so extends [complete metrizability](../theorems/completely-metrizable-implies-dieudonne-complete.md) to non-metrizable spaces. It holds in every [paracompact Hausdorff](../theorems/paracompact-t2-implies-dieudonne-complete.md) space and in every [realcompact](../theorems/realcompact-implies-dieudonne-complete.md) space. As with metric spaces, completeness upgrades weak compactness properties: a [pseudocompact Dieudonné complete space is compact](../theorems/dieudonne-complete-pseudocompact-implies-compact.md).

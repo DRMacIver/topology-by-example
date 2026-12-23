@@ -9,6 +9,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TopologyByExample.OpenProblems.DefinitionsExt
 public import TopologyByExample.Forcing.Soundness
+public import TopologyByExample.Theorems.IdealForcing.Basic
 
 /-!
 # Open Problems from Porter–Woods, Monk, Todorčević, Kunen, Halbeisen, Miller, Blass, and Zapletal
@@ -84,11 +85,10 @@ abbrev IsCompleteBoolAlg (B : Type u) [CompleteLattice B] : Prop :=
   (∀ a b c : B, a ⊓ (b ⊔ c) = (a ⊓ b) ⊔ (a ⊓ c)) ∧
   (∀ a : B, ∃ b : B, a ⊓ b = ⊥ ∧ a ⊔ b = ⊤)
 
-/-- The Borel sets of a topological space `X`: membership in every `σ`-algebra containing all
-open subsets of `X`. -/
+/-- The Borel sets of a topological space `X`, defined using all σ-algebras
+containing the open subsets. -/
 abbrev IsBorelSet {X : Type u} [TopologicalSpace X] (B : Set X) : Prop :=
-  ∀ 𝒮 : Set (Set X), (∀ U : Set X, IsOpen U → U ∈ 𝒮) →
-    (∀ A ∈ 𝒮, Aᶜ ∈ 𝒮) → (∀ f : ℕ → Set X, (∀ n, f n ∈ 𝒮) → (⋃ n, f n) ∈ 𝒮) → B ∈ 𝒮
+  IdealForcing.IsBorelSet B
 
 /-- A subset of `ℝ` is Lebesgue null if it can be covered by open intervals of arbitrarily small
 total length. -/
@@ -105,15 +105,15 @@ noncomputable abbrev covNull : Cardinal.{0} :=
 noncomputable abbrev nonNull : Cardinal.{0} :=
   sInf {κ : Cardinal.{0} | ∃ A : Set ℝ, ¬ IsLebesgueNullReal A ∧ #A = κ}
 
-/-- A proper `σ`-ideal on a set `X`: contains `∅`, omits `univ`, is downward closed, and is closed
-under countable unions. -/
+/-- A proper σ-ideal contains the empty set, omits the whole space, and is closed
+under taking subsets and countable unions. Containing every singleton is a
+separate hypothesis. -/
 abbrev IsSigmaIdealOn {X : Type u} (I : Set (Set X)) : Prop :=
-  ∅ ∈ I ∧ univ ∉ I ∧ (∀ A B : Set X, B ∈ I → A ⊆ B → A ∈ I) ∧
-  (∀ f : ℕ → Set X, (∀ n, f n ∈ I) → (⋃ n, f n) ∈ I)
+  IdealForcing.IsSigmaIdealOn I
 
-/-- A Borel-generated `σ`-ideal on a topological space `X`. -/
+/-- A Borel-generated σ-ideal on a topological space `X`. -/
 abbrev IsBorelSigmaIdeal {X : Type u} [TopologicalSpace X] (I : Set (Set X)) : Prop :=
-  IsSigmaIdealOn I ∧ ∀ A ∈ I, ∃ B : Set X, IsBorelSet B ∧ B ∈ I ∧ A ⊆ B
+  IdealForcing.IsBorelSigmaIdeal I
 
 /-- An analytic (`Σ¹₁`) subset of a topological space `X`: empty or a continuous image of Baire
 space `ℕ → ℕ`. -/
@@ -181,36 +181,36 @@ noncomputable abbrev groupwiseDensityNumber : Cardinal.{0} :=
   sInf {κ : Cardinal.{0} | ∃ ℱ : Set (Set (Set ℕ)),
     (∀ 𝒢 ∈ ℱ, isGroupwiseDense 𝒢) ∧ ⋂₀ ℱ = ∅ ∧ #ℱ = κ}
 
-/-- The quotient forcing preorder `P_I` on `I`-positive Borel subsets of a topological space `X`,
-ordered by inclusion modulo `I`. -/
+/-- The conditions of the idealized forcing are the positive Borel sets.
+A condition is represented by a particular subset of the space, so two
+different representatives can be equivalent under the preorder. -/
 abbrev IdealPoset (X : Type) [TopologicalSpace X] (I : Set (Set X)) : Type :=
-  {B : Set X // IsBorelSet B ∧ B ∉ I}
+  IdealForcing.IdealPoset X I
 
-/-- Preorder on `IdealPoset X I` given by inclusion modulo `I`. -/
+/-- The smaller condition is the stronger one. It suffices to have inclusion
+modulo the ideal. For Borel sets, incompatibility then means exactly that
+the intersection belongs to the ideal. A positive intersection would itself
+be a common extension. -/
 abbrev IdealLe {X : Type} [TopologicalSpace X] {I : Set (Set X)}
     (B₁ B₂ : IdealPoset X I) : Prop :=
-  B₁.val \ B₂.val ∈ I
+  IdealForcing.IdealLe B₁ B₂
 
-/-- Properness of the idealized forcing `P_I` associated with a `σ`-ideal `I` on `X`. -/
+/-- Properness expressed by a finitary closure operation on conditions and
+sets of conditions. For each collection of dense open families, choose
+an operation such that every countable set closed under it admits master
+conditions below its own conditions. Given such a master condition, each
+dense family in the collection belonging to the countable set has its
+members from that set predense below the master condition. -/
 abbrev IsProperIdealForcing (X : Type) [TopologicalSpace X] (I : Set (Set X)) : Prop :=
-  let P := IdealPoset X I
-  let le := @IdealLe X _ I
-  ∀ 𝒟 : Set (Set P),
-    (∀ D ∈ 𝒟, (∀ p : P, ∃ d ∈ D, le d p) ∧ (∀ d ∈ D, ∀ q : P, le q d → q ∈ D)) →
-    ∃ F : List (P ⊕ Set P) → P ⊕ Set P,
-      ∀ M : Set (P ⊕ Set P), M.Countable → (∀ l : List (P ⊕ Set P), (∀ x ∈ l, x ∈ M) → F l ∈ M) →
-        ∀ p : P, Sum.inl p ∈ M →
-          ∃ q : P, le q p ∧ ∀ D ∈ 𝒟, Sum.inr D ∈ M →
-            ∀ r : P, le r q → ∃ d ∈ D, Sum.inl d ∈ M ∧ ∃ w : P, le w r ∧ le w d
+  IdealForcing.IsProperIdealForcing X I
 
-/-- The `ω^ω`-bounding property for an idealized forcing `P_I`: every `I`-positive Borel set
-containing a Borel function `X → (ℕ → ℕ)` has an `I`-positive Borel subset on which the function
-is bounded by a single sequence `g : ℕ → ℕ`. -/
+/-- The bounding test for idealized forcing. For each map into Baire space
+with Borel coordinate tests, every positive Borel set has a positive Borel
+subset on which the map is bounded pointwise by one function. Pointwise
+bounds and eventual bounds give the same test, since after finding an eventual
+bound we can restrict to one of countably many finite initial segments. -/
 abbrev IsBoundingIdealForcing (X : Type) [TopologicalSpace X] (I : Set (Set X)) : Prop :=
-  ∀ (B : Set X), IsBorelSet B → B ∉ I →
-    ∀ f : X → (ℕ → ℕ), (∀ n k, IsBorelSet {x : X | f x n = k}) →
-      ∃ C : Set X, IsBorelSet C ∧ C ⊆ B ∧ C ∉ I ∧
-        ∃ g : ℕ → ℕ, ∀ x ∈ C, ∀ n, f x n ≤ g n
+  IdealForcing.IsBoundingIdealForcing X I
 
 /-- Preservation of outer Lebesgue measure by `P_I` (Zapletal §3.6): for every `I`-positive Borel
 set `B` and every Borel family of Lebesgue null subsets of `[0, 1]` indexed by `x ∈ B`, there

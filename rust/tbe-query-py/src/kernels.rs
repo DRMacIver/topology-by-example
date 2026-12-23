@@ -1294,8 +1294,8 @@ impl PyUnitPropagator {
             .ok_or_else(|| PyValueError::new_err("a literal is zero or of a variable out of range"))
     }
 
-    /// ``(True, literals)`` with the literals the assumptions set and propagate, in the order
-    /// set, or ``(False, [])`` on a conflict. Not among them: the literals the clauses give on
+    /// ``(True, literals)`` with the literals the assumptions set and propagate, in no particular
+    /// order, or ``(False, [])`` on a conflict. Not among them: the literals the clauses give on
     /// their own, and those that ``given`` sets and propagates (the propagation is that of the
     /// clauses with the literals of ``given`` as further unit clauses).
     #[pyo3(signature = (assumptions, given=Vec::new()))]
@@ -1305,6 +1305,41 @@ impl PyUnitPropagator {
             Ok(None) => Ok((false, Vec::new())),
             Err(()) => Err(PyValueError::new_err("an assumption is zero or of a variable out of range")),
         }
+    }
+
+    /// The distinct ``(signs, flag)`` over all pairs of a member of ``outer`` and one of
+    /// ``inner``, each an ``(assumptions, flag)``: a result is flagged if either argument is.
+    /// Character ``i`` of ``signs`` describes ``propagate(given + assumptions)`` at
+    /// ``columns[i] = (variable, zero, preset)``: ``0`` if the variable has
+    /// the value ``zero``, ``1`` if it has the other one, and else ``?``, or the ``0`` or ``1``
+    /// belonging to the value ``preset`` unless that is ``None``. Variable 0 has no value.
+    /// ``None`` if a pair is inconsistent.
+    #[allow(clippy::type_complexity)]
+    fn sign_rows(
+        &mut self,
+        py: Python<'_>,
+        given: Vec<i32>,
+        outer: Vec<(Vec<i32>, bool)>,
+        inner: Vec<(Vec<i32>, bool)>,
+        columns: Vec<(u32, bool, Option<bool>)>,
+    ) -> PyResult<Option<Vec<(String, bool)>>> {
+        let columns: Vec<_> = columns
+            .into_iter()
+            .map(|(var, zero, preset)| tbe_kernels::unitprop::SignColumn {
+                var,
+                zero,
+                absent: preset.map_or(b'?', |value| b'0' + u8::from(value != zero)),
+            })
+            .collect();
+        let inner_self = &mut self.inner;
+        let rows = py
+            .detach(|| inner_self.sign_rows(&given, &outer, &inner, &columns))
+            .map_err(|()| PyValueError::new_err("an assumption is zero or of a variable out of range"))?;
+        Ok(rows.map(|rows| {
+            rows.into_iter()
+                .map(|(signs, flag)| (signs.into_iter().map(char::from).collect(), flag))
+                .collect()
+        }))
     }
 
     /// What ``OperatorEngine.evaluate_edge_literals`` reads off a propagation of
@@ -4206,10 +4241,7 @@ pub fn count_finite_sums(
     adaptive: bool,
 ) -> PyResult<Vec<Option<u64>>> {
     py.detach(|| {
-        cases
-            .iter()
-            .map(|(rows, mandatory)| tbe_kernels::finitesums::count_matrix(rows, *mandatory, adaptive))
-            .collect::<Result<Vec<_>, _>>()
+        tbe_kernels::finitesums::count_matrices(&cases, adaptive, 0)
     })
     .map_err(PyValueError::new_err)
 }
@@ -4225,6 +4257,26 @@ pub fn count_finite_sums_projected(
 ) -> PyResult<Option<u64>> {
     py.detach(|| tbe_kernels::finitesums::count_matrix_projected(&rows, mandatory, &project))
         .map_err(PyValueError::new_err)
+}
+
+/// Close complete profiles under sums with fixed generators
+/// (`src/topology_by_example/profile_dag.py::fast_global_closure`). The rules are the constant,
+/// AND and OR masks and the `(bit, deps, values)` tables of `CompiledBitwiseSum`.
+#[pyfunction]
+pub fn sum_closure(
+    py: Python<'_>,
+    pool: Vec<u128>,
+    frontier: Vec<u128>,
+    generators: Vec<u128>,
+    masks: (u128, u128, u128),
+    tables: Vec<(u32, Vec<u32>, Vec<bool>)>,
+    rounds: usize,
+    cap: usize,
+) -> PyResult<Vec<u128>> {
+    use tbe_kernels::sumclosure::{sum_closure, SumRules, TableRule};
+    let tables = tables.into_iter().map(|(bit, deps, values)| TableRule { bit, deps, values }).collect();
+    let rules = SumRules { ones: masks.0, and: masks.1, or: masks.2, tables };
+    py.detach(|| sum_closure(pool, frontier, &generators, &rules, rounds, cap)).map_err(PyValueError::new_err)
 }
 
 /// Exact two-phase rational simplex (`tools/finite_t0_rules_groups.py::lp_feasible`).

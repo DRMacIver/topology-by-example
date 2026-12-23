@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1764
+resolution: consistent
+side: consistent_not
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealApplications.not_bounding_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH two countable-section ideals with proper, bounding,
+  non-splitting quotients have a nontrivial join. Both contain all
+  singletons. The projection to Baire space witnesses failure of
+  bounding for the join. This establishes the negative consistency
+  direction only.
+  The testing sets come from a recursion using CH. No definability of the
+  factors is claimed, so the question for definable ideals is not addressed.

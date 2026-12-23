@@ -39,9 +39,11 @@ and deducts a bound on possible overlaps with the marker-only outputs.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
-from concurrent.futures import ThreadPoolExecutor
-from dataclasses import replace
-from itertools import chain
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from dataclasses import asdict, dataclass, replace
+from itertools import islice
+import multiprocessing
+from operator import itemgetter
 import os
 from pathlib import Path
 import shutil
@@ -219,21 +221,102 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
         yield dict(cache[key])
 
 
-def matrices(rows, laws, keep, split, *, avoids_marker=frozenset()):
-    """Encode deduplicated ternary rows and a separate mandatory marker column."""
-    general, marked = set(), set()
-    for index, row in enumerate(rows):
-        if row.get(EMPTY) is not False:
-            continue
-        bits = "".join("?" if p not in row else "0" if row[p] == laws[p] else "1"
-                       for p in keep)
-        general.add(bits)
-        if split and index in avoids_marker:
-            marked.add(bits + "0")
-        elif split and (row.get("connected") or row.get("totally-disconnected")):
-            marker = row.get("connected") and row.get("subsingleton") is False and row.get(HFPP)
-            marked.add(bits + ("1" if marker else "0"))
-    return general, marked
+class RowCode:
+    """Partial rows as strings of signs, restricted to what the matrices depend on.
+
+    The columns are those of the laws, with ``0`` for the neutral value, then the refining
+    properties, with ``0`` for true, then the certificates below, with ``1`` for true. An
+    unknown value is ``?``. A coded row is a pair of such a string and whether the row avoids
+    every marker. Many rows share a code, so work with sets of them.
+    """
+
+    CERTIFICATES = (EMPTY, HFPP, "connected", "totally-disconnected", "subsingleton", "finite",
+                    FG, EULER, "noetherian", "pseudocompact", "open-components")
+
+    def __init__(self, laws, extras=()):
+        self.zeros = [*laws.items(), *((p, True) for p in extras),
+                      *((p, False) for p in self.CERTIFICATES)]
+        self.index = {p: i for i, p in enumerate((*laws, *extras))}
+        self.extras = tuple(extras)
+        start = len(self.index)
+        self.at = {p: start + i for i, p in enumerate(self.CERTIFICATES)}
+
+    def encode(self, rows, avoids_marker=frozenset()):
+        out = set()
+        for i, row in enumerate(rows):
+            get = row.get
+            signs = "".join(["?" if (v := get(p)) is None else "0" if v == zero else "1"
+                             for p, zero in self.zeros])
+            out.add((signs, i in avoids_marker))
+        return out
+
+    def columns(self, var, offset, units):
+        """The columns for ``UnitPropagator.sign_rows``, given the unit clauses of the theory."""
+        return [(var[p] + offset if p in var else 0, zero, units.get(p)) for p, zero in self.zeros]
+
+    def matrices(self, coded, keep, split):
+        """Encode deduplicated ternary rows and a separate mandatory marker column."""
+        indices = [self.index[p] for p in keep]
+        if indices == list(range(len(indices))):
+            stop = len(indices)
+            project = lambda signs: signs[:stop]  # noqa: E731
+        else:
+            pick = itemgetter(*indices, indices[0])
+            project = lambda signs: "".join(pick(signs)[:-1])  # noqa: E731
+        empty, hfpp, connected, scattered, single = (
+            self.at[p] for p in (EMPTY, HFPP, "connected", "totally-disconnected", "subsingleton"))
+        general, marked = set(), set()
+        for signs, avoids in coded:
+            if signs[empty] != "0":
+                continue
+            bits = project(signs)
+            general.add(bits)
+            if not split:
+                continue
+            if avoids:
+                marked.add(bits + "0")
+            elif signs[connected] == "1" or signs[scattered] == "1":
+                marker = signs[connected] == "1" and signs[single] == "0" and signs[hfpp] == "1"
+                marked.add(bits + ("1" if marker else "0"))
+        return general, marked
+
+    def finite_clopens(self, signs):
+        """The conditions of :func:`_finite_clopens`."""
+        at = self.at
+        return (any(signs[at[p]] == "1" for p in ("connected", "finite", FG, EULER, "noetherian"))
+                or signs[at["pseudocompact"]] == signs[at["open-components"]] == "1")
+
+    def projection_cases(self, coded, keep, split):
+        """The matrices on ``keep``: the plain one, the marked one, and those of the refinements."""
+        general, marked = self.matrices(coded, keep, split)
+        yield general, False
+        if split:
+            yield marked, True
+        if self.extras:
+            # Marker avoidance alone supplies no bound on the clopen algebra.
+            # Preserve the original, independently certified refinement family.
+            for pair in self._group_refinement(coded, keep, split):
+                yield from pair
+
+    def _group_refinement(self, coded, keep, split):
+        """Count successive splits on nested sets of eligible suppliers.
+
+        Having finitely many clopens is preserved by sums.
+        Require known extra bits on each input, so forgetting
+        them maps the refined outputs onto exactly the restricted coarse outputs.
+        Each such projection is already counted at the preceding step. A row
+        missing a group size can still distinguish two orbit profiles. Dropping
+        it at the outset would sacrifice those distinctions.
+        """
+        restricted = {(signs, False) for signs, _ in coded if self.finite_clopens(signs)}
+        for layer in _group_layers(self.extras):
+            required = [self.index[p] for p in layer]
+            restricted = {row for row in restricted if all(row[0][i] != "?" for i in required)}
+            coarse = self.matrices(restricted, keep, split)
+            keep = (*keep, *layer)
+            fine = self.matrices(restricted, keep, split)
+            for branch in range(1 + split):
+                yield (coarse[branch], bool(branch)), (fine[branch], bool(branch))
 
 
 def _moves_clopens(row):
@@ -241,8 +324,12 @@ def _moves_clopens(row):
     return row.get("connected") is True and row.get(HFPP) is False
 
 
-def _product_batches(engine, eligible, partners):
-    """Use only the original unconditional inputs as factors, one partner at a time."""
+def _product_batches(engine, eligible, partners, *, share=None, code=None):
+    """Use only the original unconditional inputs as factors, one partner at a time.
+
+    Share (k, n) has the products with every nth partner from the kth on.
+    With a RowCode, yield instead a single set of coded rows.
+    """
     from .profile_dag import OperatorEngine
 
     if not partners or "product" not in engine.operators:
@@ -254,7 +341,12 @@ def _product_batches(engine, eligible, partners):
     # reduced CNF in bounds_gain and snapshots, with no prior solver history.
     theory = replace(engine.theory, zfc_clauses=irredundant_prefix(engine.theory.zfc_clauses))
     with OperatorEngine(engine.content, theory, only={"product"}) as products:
-        for partner in forced_rows(theory, partners):
+        k, n = share or (0, 1)
+        partners = islice(forced_rows(theory, partners), k, None, n)
+        if code is not None:
+            yield _coded_products(products, eligible, partners, code)
+            return
+        for partner in partners:
             if partner.get(EMPTY) is not False:
                 continue
             batch = []
@@ -272,6 +364,27 @@ def _product_batches(engine, eligible, partners):
                     avoids_marker.add(len(batch))
                 batch.append(product)
             yield batch, avoids_marker
+
+
+def _coded_products(products, eligible, partners, code):
+    """The products as coded rows, checked as in :func:`_product_batches`.
+
+    There are hundreds of thousands, so the extension also encodes and deduplicates them.
+    """
+    factors = [[(row, _moves_clopens(row)) for row in rows if row.get(EMPTY) is False]
+               for rows in (partners, eligible)]
+    coded = products.coded_results("product", *factors, code)
+    if coded is None:
+        coded = set()
+        for partner, partner_moves in factors[0]:
+            results = [products.forced_result_literals("product", row, partner) for row, _ in factors[1]]
+            if None in results:
+                raise ValueError("inconsistent product of unconditional sum inputs")
+            avoids = {i for i, (_, moves) in enumerate(factors[1]) if moves or partner_moves}
+            coded |= code.encode(results, avoids)
+    if any(avoids and signs[code.at[HFPP]] == "1" for signs, avoids in coded):
+        raise ValueError("product with a fixed-point-free factor has HFPP")
+    return coded
 
 
 def _compact(rows: set[str]) -> set[str]:
@@ -366,7 +479,8 @@ def count_matrices(cases, *, native=None, adaptive=False):
 
     Without the accelerator use the fully certified projection, a valid
     lower bound also for an adaptive request. Each native process owns a
-    potentially large memo table, so parallelism is opt-in.
+    potentially large memo table, so its parallelism is opt-in. The extension
+    uses every CPU and shares one table between the matrices.
     """
     cases = list(cases)
     width = max((len(next(iter(rows))) for rows, _ in cases if rows), default=0)
@@ -419,28 +533,6 @@ def _finite_clopens(row):
             or row.get("noetherian") or (row.get("pseudocompact") and row.get("open-components")))
 
 
-def group_refinement(rows, laws, keep, split, extras):
-    """Count successive splits on nested sets of eligible suppliers.
-
-    Having finitely many clopens is preserved by sums.
-    Require known extra bits on each input, so forgetting
-    them maps the refined outputs onto exactly the restricted coarse outputs.
-    Each such projection is already counted at the preceding step. A row
-    missing a group size can still distinguish two orbit profiles. Dropping
-    it at the outset would sacrifice those distinctions.
-    """
-    restricted = [r for r in rows if _finite_clopens(r)]
-    for layer in _group_layers(extras):
-        required = set(layer)
-        restricted = [r for r in restricted if r.keys() >= required]
-        coarse = matrices(restricted, laws, keep, split)
-        keep = (*keep, *layer)
-        laws = laws | dict.fromkeys(layer, True)
-        fine = matrices(restricted, laws, keep, split)
-        for branch in range(1 + split):
-            yield (coarse[branch], bool(branch)), (fine[branch], bool(branch))
-
-
 def _euler_rows(theory, named, laws, extras, rows):
     """Project the finest unmarked matrix after requiring both correction spaces.
 
@@ -462,7 +554,8 @@ def _euler_rows(theory, named, laws, extras, rows):
         values = next(forced_rows(theory, [row]))
         if not values.get(FG) or values.get(EMPTY) is not False:
             return set()
-        bits = next(iter(matrices([values], extended, columns, False)[0]))
+        code = RowCode(extended)
+        bits = next(iter(code.matrices(code.encode([values]), columns, False)[0]))
         if "?" in bits or bits not in rows:
             return set()
         corrections.append(bits)
@@ -473,24 +566,110 @@ def _euler_rows(theory, named, laws, extras, rows):
 
 
 def _projection_cases(rows, laws, keep, split, extras, *, avoids_marker=frozenset()):
-    general, marked = matrices(rows, laws, keep, split, avoids_marker=avoids_marker)
-    yield general, False
-    if split:
-        yield marked, True
-    if extras:
-        # Marker avoidance alone supplies no bound on the clopen algebra.
-        # Preserve the original, independently certified refinement family.
-        for pair in group_refinement(rows, laws, keep, split, extras):
-            yield from pair
+    code = RowCode(laws, extras)
+    return code.projection_cases(code.encode(rows, avoids_marker), keep, split)
 
 
-def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_rules=(),
-                      named=(), conditional=False):
-    """Compare the preferred projection with previous winners on the current inputs."""
-    from .connected_images import connected_images, extra_profiles, project
+@dataclass(frozen=True)
+class SumLayout:
+    """How the counts of the matrices named in :func:`_sum_cases` combine. Holds no matrix."""
+
+    full: tuple[str, ...]
+    #: projection -> its first matrix and whether it has a marked branch
+    keeps: dict[tuple[str, ...], tuple[int, bool]]
+    branches: int
+    layers: int
+    finest: int
+    euler: int | None
+    sizes: tuple[int, ...]
+    images: tuple
+    marker_caps: dict[tuple[str, ...], int]
+    refined: bool
+    conditional: bool
+
+    def to_json(self) -> dict:
+        """Plain lists and dicts. JSON has no tuple keys, so mappings become pairs."""
+        return asdict(self) | {
+            "keeps": [[list(keep), *entry] for keep, entry in self.keeps.items()],
+            "marker_caps": [[list(keep), cap] for keep, cap in self.marker_caps.items()],
+        }
+
+    @classmethod
+    def from_json(cls, raw: dict) -> SumLayout:
+        from .connected_images import Image
+
+        return cls(**raw | dict(
+            full=tuple(raw["full"]), sizes=tuple(raw["sizes"]),
+            keeps={tuple(keep): (i, marked) for keep, i, marked in raw["keeps"]},
+            marker_caps={tuple(keep): cap for keep, cap in raw["marker_caps"]},
+            images=tuple(Image(**image | {"copied": tuple(image["copied"])}) for image in raw["images"]),
+        ))
+
+
+#: Independent shares of the matrices, of similar cost. The "ch" parts have one matrix each,
+#: without and with the marker, and are the only ones to need the inputs guarded by CH.
+SUM_PARTS = ("zfc", "ch-0", "ch-1", "rest")
+
+
+def _part_of(name: str) -> str:
+    kind, index = name.split(":")
+    part = f"ch-{index}" if kind == "ch" else kind
+    return part if part in SUM_PARTS else "rest"
+
+
+def _coded(batches, code):
+    """Code the batches that are not sets of coded rows yet."""
+    for batch in batches:
+        yield batch if isinstance(batch, set) else code.encode(*batch)
+
+
+#: The pending call of _build_matrices, inherited by its forked workers.
+_BUILD = None
+
+
+def _build_share(share):
+    batches, initial, additions = _BUILD
+    out = initial()
+    for batch in batches(share):
+        for rows, extra in zip(out, additions(batch), strict=True):
+            rows.update(extra)
+    return out
+
+
+def _build_matrices(cases, batches, additions, *, large):
+    """Add the matrices of every batch to ``cases``, a list of sets, in place.
+
+    ``batches(share)`` yields sets of coded rows in one share of the work. On large pools
+    use a process per CPU. Forking avoids sending the engine and the inputs.
+    """
+    global _BUILD
+    jobs = getattr(os, "process_cpu_count", os.cpu_count)() or 1
+    # The longest shares come first.
+    shares = ["nested", "unary", *((k, 2 * jobs) for k in range(2 * jobs))]
+    _BUILD = batches, lambda: [set() for _ in cases], additions
+    try:
+        if large and jobs > 1 and "fork" in multiprocessing.get_all_start_methods():
+            with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("fork")) as pool:
+                results = list(pool.map(_build_share, shares))
+        else:
+            results = [_build_share(share) for share in ("nested", "unary", (0, 1))]
+    finally:
+        _BUILD = None
+    for result in results:
+        for rows, extra in zip(cases, result, strict=True):
+            rows.update(extra)
+
+
+def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_rules=(),
+               named=(), conditional=False, part=None):
+    """The matrices to count by name, and the layout that combines their counts.
+
+    With ``part``, omit guarded matrices belonging to other parts, which are costly to build.
+    """
+    from .connected_images import connected_images, project
     from .sum_witnesses import (
         CH_CONTEXT, _context_theory, construction_batches, disjoint_under_not_ch,
-        extension_product_batches, guarded_batches, require_uncountable,
+        extension_product_batches, guarded_batches, guarded_rows, require_uncountable,
     )
 
     laws = sum_laws(engine, target)
@@ -499,7 +678,7 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
             raise ValueError("invalid trial sum rule")
         laws.setdefault(prop, rule == "AND")
     if not laws:
-        return 0, {}
+        return None, {}
     laws = {p: laws[p] for p in target if p in laws}
     # HFPP is the distinguishing bit. Never count it twice, even if a future
     # theory makes it a sum column or a query supplies a hypothetical law.
@@ -507,6 +686,8 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
     split = HFPP in target and HFPP not in laws
     extras = tuple(p for p in GROUPS + GROUP_SIZES if p in target and p not in laws
                    and engine.content.properties[p].lean_invariant)
+    code = RowCode(laws, extras)
+    coded = code.encode(eligible)
     keeps = {}
     cases = []
     for subset in [laws, *extra_keep_sets]:
@@ -516,7 +697,7 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
             continue
         use_marker = split and all(engine.content.properties[p].lean_invariant for p in keep)
         keeps[keep] = (len(cases), use_marker)
-        cases.extend(_projection_cases(eligible, laws, keep, use_marker, extras))
+        cases.extend(code.projection_cases(coded, keep, use_marker))
 
     if getattr(engine, "operators", None):
         originals = [v for _, zfc, v in named if zfc]
@@ -526,14 +707,20 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
             pair = next(forced_rows(engine.theory, [pair]))
             if pair.get(EMPTY) is not False:
                 pair = None
-        batches = construction_batches(engine, eligible, partners, named=inputs, indiscrete=pair)
-        nested = extension_product_batches(engine, inputs, named)
-        for batch, avoid in chain(batches, nested):
-            for keep, (i, use_marker) in keeps.items():
-                additions = _projection_cases(batch, laws, keep, use_marker, extras,
-                                              avoids_marker=avoid)
-                for j, (matrix, _) in enumerate(additions, i):
-                    cases[j][0].update(matrix)
+
+        def batches(share):
+            if share == "nested":
+                found = extension_product_batches(engine, inputs, named)
+            else:
+                found = construction_batches(engine, eligible, partners, named=inputs,
+                                             indiscrete=pair, share=share, code=code)
+            return _coded(found, code)
+
+        def additions(batch):
+            return [matrix for keep, (_, use_marker) in keeps.items()
+                    for matrix, _ in code.projection_cases(batch, keep, use_marker)]
+
+        _build_matrices([matrix for matrix, _ in cases], batches, additions, large=len(eligible) > 1000)
 
     full = tuple(laws)
     branches = 1 + int(keeps[full][1])
@@ -561,42 +748,71 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
             indices = range(i + 1, i + 2 + 4 * layers, 4) if use_marker else ()
             marker_caps[keep] = sum(row.endswith("1") for k in indices for row in cases[k][0])
     cases = [(_compact(rows), marker) for rows, marker in cases]
+    layout = SumLayout(full=full, keeps=keeps, branches=branches, layers=layers, finest=finest,
+                       euler=euler_index, sizes=tuple(sizes), images=tuple(images),
+                       marker_caps=marker_caps, refined=bool(extras), conditional=conditional)
     # Only the unrestricted branches use adaptive counting. Each fully
     # certified coarse group output has its own leaf. Replace that leaf by
     # all its fine witnesses, which preserve every sign on the path.
-    adaptive = cases[:branches]
+    chosen = {f"zfc:{i}" if i < branches else f"fixed:{i}": case for i, case in enumerate(cases)}
+    chosen |= {f"image:{i}": case for i, case in enumerate(image_cases)}
     if conditional:
         if trial_rules:
             raise ValueError("conditional counting requires verified sum rules")
         theory = _context_theory(engine, CH_CONTEXT)
         if theory is not None:
-            guarded = [rows.copy() for rows, _ in adaptive]
-            for batch, avoid in guarded_batches(engine, named, eligible, partners, theory):
-                additions = matrices(batch, laws, full, branches == 2, avoids_marker=avoid)
-                for rows, extra in zip(guarded, additions):
-                    rows.update(extra)
-            adaptive.extend((_compact(rows), i) for i, rows in enumerate(guarded))
+            if part is None or part.startswith("ch-"):
+                guarded = [rows.copy() for rows, _ in cases[:branches]]
+                inputs = guarded_rows(engine, named, eligible, theory)
+                _build_matrices(
+                    guarded,
+                    lambda share: () if share == "nested" else
+                    _coded(guarded_batches(engine, inputs, partners, theory, share=share, code=code), code),
+                    lambda batch: code.matrices(batch, full, branches == 2)[:branches],
+                    large=len(inputs) > 1000,
+                )
+                chosen |= {f"ch:{i}": (_compact(rows), i) for i, rows in enumerate(guarded)}
             if disjoint_under_not_ch(engine, theory, target, full, laws):
                 # In the second context only the unconditional inputs are
                 # available. Do not combine suppliers across contexts.
-                adaptive.extend(require_uncountable(rows, full, marker)
-                                for rows, marker in cases[:branches])
+                chosen |= {f"not-ch:{i}": require_uncountable(rows, full, marker)
+                           for i, (rows, marker) in enumerate(cases[:branches])}
+    if part is not None:
+        chosen = {name: case for name, case in chosen.items() if _part_of(name) == part}
+    return layout, chosen
 
+
+def _count_cases(layout, cases):
+    """Count each matrix with the method that its place in the layout calls for."""
     # On small alphabets preserve the exact portable semantics. The native
     # decision tree is a lower bound, and can change as the pool grows.
-    use_tree = len(full) > 24
-    results = count_matrices(adaptive + image_cases, adaptive=use_tree)
-    adaptive_counts, image_counts = results[:len(adaptive)], results[len(adaptive):]
-    counts = adaptive_counts[:branches] + count_matrices(cases[branches:])
+    fixed = [name for name in cases if name.startswith("fixed:")]
+    adaptive = [name for name in cases if name not in fixed]
+    results = count_matrices([cases[name] for name in adaptive], adaptive=len(layout.full) > 24)
+    return dict(zip(adaptive, results, strict=True)) | dict(
+        zip(fixed, count_matrices([cases[name] for name in fixed]), strict=True))
+
+
+def combine_sums(layout, counts):
+    """The best certified total over the projections, given the count of every matrix."""
+    from .connected_images import extra_profiles
+
+    if layout is None:
+        return 0, {}
+    branches, images, sizes = layout.branches, layout.images, layout.sizes
+    image_counts = [counts[f"image:{i}"] for i in range(len(images))]
+    contexts = [n for name, n in counts.items() if name.startswith(("ch:", "not-ch:"))]
+    counts = [counts[f"zfc:{i}" if i < branches else f"fixed:{i}"]
+              for i in range(len(sizes))]
     best, info, conditional_count = 0, {}, 0
-    for keep, (i, use_marker) in keeps.items():
+    for keep, (i, use_marker) in layout.keeps.items():
         positive = counts[i+1] if use_marker else 0
         refinements = []
-        if extras:
+        if layout.refined:
             j = i + 1 + use_marker
             previous = counts[i:j]
             refinements = [0] * len(previous)
-            for _ in _group_layers(extras):
+            for _ in range(layout.layers):
                 for branch, limit in enumerate(previous):
                     coarse, fine = counts[j:j+2]
                     if not coarse <= fine or coarse > limit:
@@ -604,16 +820,16 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
                     refinements[branch] += fine - coarse
                     previous[branch] = fine
                     j += 2
-        euler = counts[euler_index] if keep == full and euler_index is not None else 0
-        if euler > counts[finest]:
+        euler = counts[layout.euler] if keep == layout.full and layout.euler is not None else 0
+        if euler > counts[layout.finest]:
             raise ValueError("inconsistent Euler refinement count")
         total = counts[i] + positive + sum(refinements) + euler
-        if keep == full and len(adaptive_counts) > branches:
+        if keep == layout.full and contexts:
             # Each ZFC refinement remains valid in the first context.
-            conditional_count = sum(adaptive_counts[branches:]) + sum(refinements) + euler
+            conditional_count = sum(contexts) + sum(refinements) + euler
         # The guarded pool may have additional markers. Only the ZFC
         # count below uses the cap on unconditional markers.
-        gain = extra_profiles(images, image_counts, marker_caps[keep]) if images else 0
+        gain = extra_profiles(images, image_counts, layout.marker_caps[keep]) if images else 0
         total += gain
         if total > best:
             best = total
@@ -624,8 +840,20 @@ def count_projections(engine, target, rows, *, partners=(), extra_keep_sets=(), 
                 info["euler_refinement"] = euler
             if images:
                 info["connected_images"] = dict(zip((im.name for im in images), image_counts))
-                info["marker_cap"] = marker_caps[keep]
+                info["marker_cap"] = layout.marker_caps[keep]
                 info["connected_gain"] = gain
-    if conditional:
+    if layout.conditional:
         info["conditional_count"] = max(best, conditional_count)
     return best, info
+
+
+def count_projections(engine, target, rows, **options):
+    """Compare the preferred projection with previous winners on the current inputs."""
+    layout, cases = _sum_cases(engine, target, rows, **options)
+    return combine_sums(layout, _count_cases(layout, cases) if cases else {})
+
+
+def count_projections_part(engine, target, rows, part, **options):
+    """The layout and one of the SUM_PARTS of the counts that :func:`combine_sums` needs."""
+    layout, cases = _sum_cases(engine, target, rows, part=part, **options)
+    return layout, _count_cases(layout, cases) if cases else {}

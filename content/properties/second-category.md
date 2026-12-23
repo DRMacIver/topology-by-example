@@ -44,6 +44,10 @@ $\blacksquare$
 
 [A nonempty Baire space is of second category](../theorems/baire-nonempty-implies-second-category.md).
 
+## Motivation
+
+A space is of second category if it is not a countable union of nowhere dense sets. This is enough to show that countably many dense open sets have a common point, but not that such points are dense, which is the [Baire](../theorems/baire-nonempty-implies-second-category.md) property. A single isolated point already makes a space [second category](../theorems/isolated-point-implies-second-category.md). For [homogeneous](../theorems/homogeneous-second-category-implies-baire.md) spaces the two notions agree when the space is nonempty. The [rationals](../spaces/rationals/index.md) are not of second category.
+
 ## Conventions
 
 - This property is also called being *of second category in itself*, or

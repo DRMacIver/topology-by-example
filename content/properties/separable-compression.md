@@ -18,3 +18,7 @@ forms:
 A space $(X,\tau)$ has a **separable metrizable compression** if there is a topology
 $\sigma \subseteq \tau$ on $X$ for which $(X,\sigma)$ is both [separable](separable.md)
 and [metrizable](metrizable.md).
+
+## Motivation
+
+This is the case of [submetrizability](../theorems/separable-compression-implies-submetrizable.md) in which the coarser metrizable topology is [separable](separable.md). It says that there is a continuous bijection onto a subset of the Hilbert cube, and so the space has [cardinality at most $\mathfrak c$](../theorems/separable-compression-implies-cardinality-at-most-c.md). For [separable](../theorems/submetrizable-separable-implies-separable-compression.md) and for [Lindelöf](../theorems/submetrizable-lindelof-implies-separable-compression.md) spaces it is equivalent to submetrizability. The [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) and the [Niemytzki plane](../spaces/niemytzki-plane/index.md) are examples that are not metrizable.

@@ -4,6 +4,7 @@ aliases: [Mysior's regular space that is not completely regular]
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.Mysior.infty⟩"}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.Mysior.not_completelyRegularSpace)"}
 lean:
   type: TopologyByExample.Mysior
   module: TopologyByExample.Spaces.SparseTwin051

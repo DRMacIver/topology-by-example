@@ -23,7 +23,7 @@ I recommend **27 properties**, in two groups.
 
 I took every entry with a certified consistency result on at least one side and
 no decision in ZFC, together with entries merged into one of these by a proved
-equivalence. There are 957. Of these 161 have both sides, 755 have one, and 41
+equivalence. There are 956. Of these 162 have both sides, 753 have one, and 41
 have only the equivalence. The
 [classification](universe-properties.yaml) puts each in exactly one of 60 classes
 and records whether it is equivalent to the class statement, to its negation, or
@@ -34,7 +34,7 @@ only related. *Related* makes no logical claim.
 | Exact properties | 13 | 110 |
 | Properties with both sides | 14 | 275 |
 | Extended list | 6 | 61 |
-| Reserve, one side missing | 18 | 248 |
+| Reserve, one side missing | 18 | 247 |
 | Set aside | 9 | 263 |
 
 I also went through the theorem pages that assume an axiom. Several of the best
@@ -166,7 +166,7 @@ It holds in them only together with $\mathrm{MA}(\aleph_1)$.
 
 The [next note](universe-combinations.md) gives models for all 101
 assignments, with Lean proofs for 93 and
-[informal forcing constructions](eight-models/README.md) for eight.
+[informal forcing constructions](eight-models/README.md), not verified by Lean, for eight.
 
 ## Fourteen properties without a known translation
 

@@ -16,3 +16,7 @@ forms:
 
 A **Moore space** is a [regular Hausdorff](regular-hausdorff.md) space
 that is [developable](developable.md).
+
+## Motivation
+
+Moore spaces are the [regular Hausdorff](../theorems/moore-space-implies-regular-hausdorff.md) spaces with a [development](../theorems/moore-space-implies-developable.md), a sequence of open covers that shrinks to a neighbourhood base at every point. They are close to [metrizable](metrizable.md) spaces, and the difference is a matter of separation: every [collectionwise normal Moore space is metrizable](../theorems/bing-collectionwise-normal-moore-metrization.md). The [Niemytzki plane](../spaces/niemytzki-plane/index.md) is a Moore space that is not metrizable, and not even normal.

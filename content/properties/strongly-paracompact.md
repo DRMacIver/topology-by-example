@@ -15,3 +15,7 @@ forms:
 ## Definition
 
 Every open cover of $X$ has a star-finite open refinement, meaning that each member of the refinement meets only finitely many members of the refinement.
+
+## Motivation
+
+Strong paracompactness asks for open refinements that are star-finite, meaning that each member meets only finitely many others. This implies [paracompactness](../theorems/strongly-paracompact-implies-paracompact.md). It holds in every [regular Lindelöf](../theorems/regular-lindelof-implies-strongly-paracompact.md) space and in every weakly locally compact [paracompact](paracompact.md) space. In [connected](../theorems/connected-strongly-paracompact-implies-lindelof.md) spaces it implies the Lindelöf property, because the members reached from a given one in finitely many steps are countable in number and cover the space.

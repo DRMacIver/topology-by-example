@@ -24,6 +24,7 @@ clauses:
   - [~arg1.connected, ~arg1.t0, ~arg1.alexandrov, ~arg2.t1, ~arg2.connected, ~result.strongly-locally-homogeneous, arg2.subsingleton, arg1.discrete]
   - [~arg1.connected, ~arg1.t0, ~arg1.alexandrov, ~arg2.t1, ~arg2.connected, ~result.strongly-locally-homogeneous, arg1.subsingleton, arg2.discrete]
   - [~arg1.connected, ~arg1.t0, ~arg1.alexandrov, ~arg2.t1, ~arg2.connected, ~arg1.separable, ~result.countable-dense-homogeneous, arg2.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.SplitProduct.alexandrov
 lean_proof: "TopologyByExample.HomeoGroups.SplitProduct.alexandrov (X := X) (Y := Y)"
@@ -56,6 +57,8 @@ Each of the following properties passes from $X\times Y$ to both factors.
 If $X\times Y$ is [strongly 2-homogeneous](../properties/strongly-2-homogeneous.md),
 one factor is a singleton. If it is [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
 each factor is discrete whenever the other has at least two points.
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -112,4 +115,7 @@ fixed $f$ the map $g\mapsto f\times g$ is continuous by
 [extension by the identity](product-compact-open-homeo-group-second-factor.md)
 and postcomposition with $f\times\operatorname{id}_Y$. Discreteness of
 the first group gives joint continuity. The compact-open topology is
-therefore the product group topology. $\blacksquare$
+therefore the product group topology.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

@@ -16,3 +16,7 @@ forms:
 ## Definition
 
 A **Dowker space** is a [normal Hausdorff](normal-hausdorff.md) space that is not [countably paracompact](countably-paracompact.md).
+
+## Motivation
+
+A normal Hausdorff space $X$ has a normal product with the unit interval [if and only if it is countably paracompact](../theorems/dowker-product-characterization.md). A Dowker space is thus a normal Hausdorff space whose product with $[0,1]$ is not normal. Such spaces lie outside the usual classes with good covering properties: no Dowker space is [paracompact](paracompact.md) or [countably compact](countably-compact.md). [Balogh's space](../spaces/balogh-dowker/index.md) is an example.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11662
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompletelyNormalUnions.generalObstructionRowMUA11662
+notes: >-
+  Take the topological sum of the space of countable-cofinality ordinals up to ω₁·ω (with 0
+  and the successor ordinals), which is sequentially compact but not σ-compact, and the
+  ultrafilter chain, which is countably compact but not sequentially compact. Both are
+  completely normal. The statement holds in ZFC, so no model of set theory excludes such
+  spaces. The proof uses no hypothesis beyond ZFC. Both summands were already in the library.
+  Not claimed as new.
+points: 30

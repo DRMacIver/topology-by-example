@@ -7,8 +7,9 @@ phrase: the graph on a dense set in {arg1}
 ---
 ## Definition
 
-In a separable space $X$, fix a countable dense subset $S$. For other spaces
-put $S=X$. For each ordered pair of distinct points $a,b$ in $S$ take
+In a separable space $X$, fix a countable dense subset $S$. If some countable
+subset of $X$ contains, for each point $x$ of $X$, a sequence converging to $x$,
+take such a subset for $S$. If $X$ is not separable, put $S=X$. For each ordered pair of distinct points $a,b$ in $S$ take
 countably many disjoint copies of the real line. Regard each copy as the
 interior of an edge from $a$ to $b$, with coordinate $t$ increasing from
 $-\infty$ to $+\infty$.

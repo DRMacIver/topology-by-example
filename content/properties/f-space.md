@@ -19,6 +19,10 @@ A *cozero set* of a space $X$ is a set of the form $\{x \in X : f(x) \ne 0\}$
 for a continuous function $f : X \to \mathbb{R}$. A space $X$ is an **F-space**
 if any two disjoint cozero sets of $X$ have disjoint closures.
 
+## Motivation
+
+F-spaces are defined through continuous real-valued functions: disjoint cozero sets must have disjoint closures. Every [basically disconnected](basically-disconnected.md) space is an F-space, and hence so is every [extremally disconnected](../theorems/extremally-disconnected-implies-f-space.md) one. The property limits convergence: a [functionally Hausdorff F-space is sequentially discrete](../theorems/functionally-hausdorff-f-space-implies-sequentially-discrete.md), so a metrizable F-space is [discrete](discrete.md).
+
 ## Conventions
 
 - Some authors also require an F-space to be

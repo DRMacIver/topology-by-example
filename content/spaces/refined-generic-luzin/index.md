@@ -20,7 +20,8 @@ of the line and $C$ is countable.
 
 ## Description
 
-The refinement [makes every countable set closed](countable-sets-closed.md)
+The refinement is [Hausdorff](t2.md), [makes every countable set closed](countable-sets-closed.md)
 and [preserves the $\omega$-Rothberger property](omega-rothberger.md).
 The second player still has [no winning strategy in the ordinary
-Menger game](strategically-menger.md).
+Menger game](strategically-menger.md), and there are
+[ω-covers without groupable ω-subcovers](omega-choose-groupable.md).

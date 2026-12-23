@@ -20,3 +20,7 @@ Equivalently, $\mathrm{Homeo}(X)$ acts sharply transitively (regularly) on $X$:
 the space is [homogeneous](homogeneous.md) and every autohomeomorphism that fixes
 a point is the identity. The empty space, every one-point space, and the two-point
 [discrete](discrete.md) space are uniquely homogeneous.
+
+## Motivation
+
+In a uniquely homogeneous space exactly one autohomeomorphism carries a given point to another given point. The space has enough symmetry to be [homogeneous](../theorems/uniquely-homogeneous-implies-homogeneous.md), but no symmetry beyond that. The condition is restrictive: a [discrete uniquely homogeneous space is finite](../theorems/discrete-uniquely-homogeneous-implies-finite.md), and one that is [not connected is discrete](../theorems/uniquely-homogeneous-not-connected-implies-discrete.md). A [homogeneous space with abelian homeomorphism group](../theorems/homogeneous-abelian-homeo-implies-uniquely-homogeneous.md) is uniquely homogeneous. The [circle](../spaces/circle/index.md) is homogeneous but not uniquely homogeneous.

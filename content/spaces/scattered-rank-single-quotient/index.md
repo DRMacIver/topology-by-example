@@ -25,14 +25,25 @@ $A$ of $X$ and either a point $a$ of $X$ or a blank. Call $A$ the *input*.
 Fix a function assigning to a code $z$ and a tag $i$ a pair
 $(e_i(z),g_i(z))$ consisting of a bit and a continuous real function on
 $\mathbb R$. Require every assignment of such pairs to countably many tags
-to be realised by a single code. To obtain this function, represent the tags by
+to be realised by a single code. Require also that for every countable set $Z$
+of codes there is an ordinal $\eta<\mathfrak c^+$ such that $e_i(z)=0$ for all
+$z\in Z$ and all tags $i=(\eta,X,a)$ with $a\in X$.
+
+To obtain this function, represent the tags by
 distinct subsets of $\mathbb R$, possible since there are at most $2^{\mathfrak c}$
 tags. A countable set $D$ of reals distinguishes any given countable family
 of these subsets by their intersections with $D$, by choosing a point of
 difference for each pair. A real can encode $D$ and a countable table assigning
 pairs to subsets of $D$, since continuous functions are determined on
 $\mathbb Q$ and $\mathfrak c^{\aleph_0}=\mathfrak c$. Read the entry for the
-intersection, using the zero bit and zero function for missing entries.
+intersection, using the zero bit and zero function for missing entries. This
+gives the first property. For the second, let a code represent a pair of reals, of which the
+first is read in this way. Give distinct ordinals below $\mathfrak c^+$ to the $\mathfrak c$
+sequences of codes. If $\eta$ is the ordinal of a sequence, let its terms read
+the zero bit and zero function at the tags $(\eta,X,a)$ instead. This changes
+the reading of at most countably many codes at each tag. An assignment to
+countably many tags was realised by continuum many codes, one for each second
+real, so one of them still realises it.
 
 Start with the topology induced by $h$ from the usual real line. At stage
 $\eta$ use each tag of that stage whose input is open in the topology generated

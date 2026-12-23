@@ -7,8 +7,7 @@ phrase: the graph with Bernstein edges over {arg1}
 ---
 ## Definition
 
-Choose a countable dense set $S$ in $X$ if $X$ is separable and put
-$S=X$ otherwise. Start with the [graph on this dense set](dense-graph.md).
+Let $S\subseteq X$ be the dense set chosen for the [graph on a dense set](dense-graph.md) $G(X)$. Start with this graph.
 For each ordered pair of distinct points of $S$ there are countably many
 edges. Replace the interior of each edge by an open copy of
 [Bernstein’s connected set](../spaces/bernstein-connected-set/index.md)

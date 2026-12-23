@@ -3,6 +3,7 @@ name: Deleted rational Bernstein–Niemytzki corkscrew
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "by nonempty_of_literal (TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular)"}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.OpenProblemFrontierSpaces.deletedRatNiemytzkiCorkscrew_not_completelyRegular)"}
 lean:
   type: TopologyByExample.OpenProblemFrontierSpaces.DeletedRatNiemytzkiCorkscrew
   module: TopologyByExample.Spaces.OpenProblemFrontierSpaces

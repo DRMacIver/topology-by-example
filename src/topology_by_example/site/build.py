@@ -3986,6 +3986,10 @@ class Site:
                 return _mf("No space {}.", self.predicates(hyps, root=root))
             return _mf("If {} {}, then it {}.",
                 x, self.predicates(hyps, root=root), self.predicates([self._item("property", *t.conclusion)], root=root))
+        if t.stated is not None:
+            stated = dataclasses.replace(t, clauses=t.stated_clauses, conditions=t.stated_conditions, stated=None)
+            return _mf("{} The same holds with {} and {} exchanged.", self.statement_html(stated, root),
+                       *map(_var, _variables(2)))
         vars_ = _variables(self.c.operators[t.operator].arity)
         by_role: dict[str, list] = {}
         for role, cid in t.conditions:
@@ -6035,8 +6039,10 @@ class Site:
         return out
 
     def other_differences(self) -> list[dict]:
-        """Pinned differences that are not grid cells (e.g. a slice's theory against π-Base)."""
-        return [d for d in self.src.pinned_differences if d.get("source") != "grid"]
+        """Pinned differences that are not grid cells (e.g. a slice's theory against π-Base),
+        without those of the studies in progress that this build leaves out."""
+        return [d for d in self.src.pinned_differences
+                if d.get("source") != "grid" and d.get("slice") not in self.exclusions.in_progress]
 
     def errata_inconsistencies(self) -> list[dict]:
         """Cross-chart contradictions inside the book layer, with whether our grid settles them."""

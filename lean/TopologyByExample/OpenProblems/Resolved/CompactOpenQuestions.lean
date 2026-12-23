@@ -3469,7 +3469,7 @@ end PortHomeo
 
 open BiconnectedBridgeTree
 
-variable {B : Type}
+variable {B : Type*}
 
 /-- The root vertex, at which the hotel acts. -/
 abbrev root : BiconnectedBridgeTree B := .apex 0
@@ -3908,7 +3908,7 @@ theorem isInducing_rowMap (a : ℕ) {ρ : ℝ} (hρ : ρ < someEndpoint) :
 
 /-- **The homeomorphism group of an ultrafilter bridge tree is not a topological group in the
 compact-open topology:** inversion is discontinuous. -/
-theorem not_compactOpenHomeoGroup (B : Type) [TopologicalSpace B] :
+theorem not_compactOpenHomeoGroup (B : Type*) [TopologicalSpace B] :
     ¬ CompactOpenHomeoGroup (BiconnectedBridgeTree B) := by
   classical
   obtain ⟨y0, hy0irr, hy0, hy0'⟩ := exists_irrational_btwn (show (0 : ℝ) < 1 / 2 by norm_num)

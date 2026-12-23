@@ -35,6 +35,10 @@ $f(z) = r\bigl((g(z) - g(x)) / (g(y) - g(x))\bigr)$ is continuous, with
 $f(x) = 0$ and $f(y) = 1$. Conversely a map $f$ as in the definition is such a
 $g$.
 
+## Motivation
+
+In a functionally Hausdorff space continuous real-valued functions separate points. This lies between the [Urysohn](../theorems/functionally-hausdorff-implies-urysohn.md) axiom and the [Tychonoff](tychonoff-space.md) property, where functions also separate points from closed sets. Every [submetrizable](../theorems/submetrizable-implies-functionally-hausdorff.md) space is functionally Hausdorff. The [half-disc topology](../spaces/half-disc/index.md) is functionally Hausdorff but not [regular](regular.md), so the topology need not be determined by the continuous functions.
+
 ## Conventions
 
 - Some authors call this property *completely Hausdorff*.

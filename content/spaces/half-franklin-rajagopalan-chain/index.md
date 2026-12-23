@@ -3,6 +3,7 @@ name: Upper half of the Jones chain of the Franklin–Rajagopalan plank
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.HalfFranklinRajagopalanChain.not_completelyRegularSpace)"}
 lean:
   type: TopologyByExample.HalfFranklinRajagopalanChain
   module: TopologyByExample.Spaces.CountablyCompactChains

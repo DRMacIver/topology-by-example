@@ -38,6 +38,10 @@ Conversely, given a closed set $F$ and $x \notin F$, the open set $X \setminus F
 contains a closed neighbourhood $C$ of $x$; then $U = \operatorname{int} C$ and
 $V = X \setminus C$ are disjoint open sets containing $x$ and $F$.
 
+## Motivation
+
+In a regular space every point has arbitrarily small closed neighbourhoods. The axiom is weaker than [complete regularity](../theorems/completely-regular-implies-regular.md), but still implies [R₁](../theorems/regular-implies-r1.md) and [semiregularity](../theorems/regular-implies-semiregular.md). It becomes much stronger together with countability or covering conditions: a [regular Lindelöf space is normal](../theorems/regular-lindelof-implies-normal.md), and a [second countable](second-countable.md) regular Hausdorff space is [metrizable](metrizable.md). There are [regular spaces that are not completely regular](../spaces/mysior-space/index.md).
+
 ## Conventions
 
 - Some authors call this property T₃ and use "regular" for regular [T₀](t0.md)

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9947
+resolution: proved
+date: "2026-12-23"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.BaloghSequentiallyDiscrete.frontier9947"
+points: 10
+pr_url: https://github.com/DRMacIver/topology-by-example/pull/1705
+notes: >-
+  Balogh's Dowker space is completely normal and not countably metacompact. The map in its
+  construction can be chosen so that every countable subset of the space is closed. Its compact
+  subsets are then finite, so every convergent sequence is eventually constant.
