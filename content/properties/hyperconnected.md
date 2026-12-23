@@ -28,6 +28,10 @@ Equivalently, $X$ is not the union of two proper closed subsets: closed sets $F$
 and $G$ satisfy $F \cup G = X$ with $F \ne X$ and $G \ne X$ exactly when their
 complements are disjoint nonempty open sets.
 
+## Motivation
+
+Hyperconnected spaces are the irreducible spaces of algebraic geometry, where the Zariski topology on the spectrum of an integral domain has the property that every nonempty open set is dense. Every hyperconnected space is [connected](connected.md) and [extremally disconnected](extremally-disconnected.md), and any [$T_2$](t2.md) hyperconnected space has at most one point. The property is therefore a basic building block in the study of non-Hausdorff topologies and spectral spaces.
+
 ## Conventions
 
 - Hyperconnected spaces are also called *irreducible*, and sometimes

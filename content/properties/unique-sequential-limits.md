@@ -20,3 +20,12 @@ converges to both $x$ and $y$, we have $x = y$.
 
 This separation condition lies strictly between [T₁](t1.md) and [KC](kc-space.md),
 and hence between [T₁](t1.md) and [Hausdorff](t2.md).
+
+## Motivation
+
+Having unique sequential limits is the weakest standard separation axiom that
+makes sequential convergence unambiguous. In
+[first countable](first-countable.md) spaces it coincides with being
+[Hausdorff](t2.md), while in general spaces it separates uniqueness of
+sequential limits from the full Hausdorff condition and from the
+[KC](kc-space.md) property.

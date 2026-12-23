@@ -15,6 +15,10 @@ forms:
 A space $X$ **has a KC square** if every compact subset of $X \times X$
 is closed in the product topology.
 
+## Motivation
+
+Having a KC square is a stronger variant of the [KC](kc-space.md) property that requires not only compact subsets of $X$ to be closed, but also compact subsets of $X \times X$ to be closed. As the characterisation below shows, this is equivalent to every compact subspace of $X$ being both closed and [Hausdorff](t2.md) (that is, both [KC](kc-space.md) and [$k_1$-Hausdorff](k1-hausdorff.md)), and it automatically passes to all powers of $X$. It therefore bridges KC spaces and [$T_2$](t2.md) spaces in the study of weak Hausdorffness.
+
 ## Characterisation
 
 Equivalently, every compact subspace of $X$ is closed and Hausdorff.

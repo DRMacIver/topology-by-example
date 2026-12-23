@@ -22,3 +22,7 @@ A space $X$ is **anticompact** if every [compact](compact.md) subset of $X$ is
 finite.
 
 In particular every finite space is anticompact.
+
+## Motivation
+
+Anticompactness is the extreme opposite of [compactness](compact.md): a space is anticompact when it contains no infinite compact subsets at all. Every [discrete](discrete.md) space and every Hausdorff [P-space](p-space.md) is anticompact, and in any [$T_1$](t1.md) anticompact space there are no nontrivial convergent sequences. Because compactness is trivialised, anticompact spaces are useful for testing how much of a topological theorem genuinely depends on infinite compact sets rather than on discreteness.

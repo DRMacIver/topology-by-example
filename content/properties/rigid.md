@@ -18,3 +18,7 @@ only homeomorphism from $X$ onto itself.
 
 In particular, the empty space and every one-point space are rigid, whereas no
 [homogeneous](homogeneous.md) space with at least two points is rigid.
+
+## Motivation
+
+Rigidity sits at the opposite extreme from [homogeneity](homogeneous.md): a rigid space has no nontrivial self-symmetries at all. It is the strongest form of having a [finite homeomorphism group](finite-homeomorphism-group.md), and constructing nontrivial rigid spaces—especially connected or compact Hausdorff ones—demonstrates how intricate the local structure of a topology can be. Rigid spaces also serve as building blocks in the study of homeomorphism groups and topological classification.

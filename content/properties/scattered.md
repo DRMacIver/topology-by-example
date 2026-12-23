@@ -33,3 +33,7 @@ $A$ is an accumulation point of $A$.
 Equivalently, $X$ is scattered if and only if the empty set is its only
 dense-in-itself subset, since a point of $A$ is isolated in $A$ exactly when it
 is not an accumulation point of $A$.
+
+## Motivation
+
+Scattered spaces generalise [discrete](discrete.md) spaces by allowing limit points while forbidding any nonempty dense-in-itself subset. They arise naturally via the Cantor–Bendixson derivative: repeatedly removing isolated points eventually exhausts a scattered space, assigning each point an ordinal rank. Familiar examples include well-ordered [ordinal spaces](ordinal-space.md), and compact Hausdorff scattered spaces play an important role in Boolean algebra duality (corresponding to superatomic Boolean algebras) and Banach space theory.

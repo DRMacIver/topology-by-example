@@ -21,3 +21,7 @@ a constant map $X \to X$.
 
 In particular, every contractible space is nonempty and
 [path connected](path-connected.md), while the empty space is not contractible.
+
+## Motivation
+
+Contractibility is the strongest form of homotopic triviality: a contractible space has trivial homotopy and reduced homology groups in all dimensions, and in particular is [simply connected](simply-connected.md). Convex subsets of Euclidean spaces, such as the [unit interval](../spaces/unit-interval/index.md), are contractible, and contractible spaces serve as the local building blocks in algebraic topology and covering space theory.

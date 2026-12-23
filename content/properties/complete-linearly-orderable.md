@@ -22,6 +22,10 @@ A space $X$ is **completely linearly orderable** if there is a complete linear
 order on $X$ whose [order topology](linearly-orderable.md) is the topology of
 $X$.
 
+## Motivation
+
+Order completeness is the order-theoretic counterpart of [compactness](compact.md): a nonempty [linearly orderable](linearly-orderable.md) space is compact if and only if its order is complete. This characterises compact ordered spaces such as the [unit interval](../spaces/unit-interval/index.md) and the [lexicographic square](../spaces/lexicographic-square/index.md) directly in terms of least upper bounds.
+
 ## Conventions
 
 - Some authors call a linear order *complete* (or *Dedekind complete*) when

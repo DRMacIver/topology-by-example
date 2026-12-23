@@ -26,6 +26,10 @@ forms:
 A space $X$ is **pseudocompact** if every continuous function
 $f : X \to \mathbb{R}$ is bounded.
 
+## Motivation
+
+Pseudocompactness captures the boundedness consequence of [compactness](compact.md) for real-valued continuous functions without requiring open-cover finiteness. Every [countably compact](countably-compact.md) space is pseudocompact, and for [normal](normal.md) spaces the two properties coincide; in [metrizable](metrizable.md) spaces, pseudocompactness is equivalent to compactness. It is a central property in the study of rings of continuous functions and Stone–Čech compactifications.
+
 ## Conventions
 
 - Some authors also require pseudocompact spaces to be

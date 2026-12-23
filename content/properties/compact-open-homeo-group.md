@@ -24,3 +24,7 @@ the sets $S(K, U) = \{h \in \mathrm{Homeo}(X) \mid h(K) \subseteq U\}$ where
 $K \subseteq X$ is [compact](compact.md) and $U \subseteq X$ is open. By Arens's
 theorem, every compact [Hausdorff](t2.md) space has a compact-open topological
 homeomorphism group.
+
+## Motivation
+
+The compact-open topology is the standard topology on function spaces, but it does not always make the homeomorphism group $\mathrm{Homeo}(X)$ a topological group: composition or inversion can fail to be continuous without local hypotheses on $X$. Knowing when $\mathrm{Homeo}(X)$ is a topological group—for instance for [compact](compact.md) Hausdorff spaces or [locally compact](locally-compact.md) [locally connected](locally-connected.md) Hausdorff spaces—is fundamental in transformation groups and geometric topology.

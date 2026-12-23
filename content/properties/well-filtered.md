@@ -17,6 +17,15 @@ A subset $S$ of a topological space $X$ is *[saturated](../glossary/specialisati
 
 A space $X$ is **well-filtered** if whenever $\mathcal{K}$ is a filtered family of compact saturated subsets of $X$ and $U \subseteq X$ is an open set with $\bigcap \mathcal{K} \subseteq U$, there exists $K \in \mathcal{K}$ such that $K \subseteq U$.
 
+## Motivation
+
+Well-filteredness is a central compactness-like property in non-Hausdorff
+topology and domain theory, capturing the Hofmann–Mislove behaviour of
+intersections of filtered families of compact saturated sets. Every
+[sober](sober.md) space is well-filtered, and every well-filtered [T₀](t0.md)
+space is a [d-space](d-space.md), placing the property squarely between sober
+spaces and monotone convergence spaces.
+
 ## Conventions
 
 Some authors also require a well-filtered space to be [T₀](t0.md).

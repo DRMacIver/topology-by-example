@@ -31,6 +31,10 @@ disjoint closed sets $A$ and $B$, apply the condition to $A$ and
 $W = X \setminus B$; then $U$ and $X \setminus \overline{U}$ are disjoint open
 sets containing $A$ and $B$.
 
+## Motivation
+
+Normality is the separation axiom that guarantees a rich supply of continuous real-valued functions: Urysohn's lemma and the Tietze extension theorem both characterise normal spaces in terms of separating disjoint closed sets and extending continuous functions from closed subspaces. Every [metrizable](metrizable.md) space and every [compact](compact.md) [Hausdorff](t2.md) space is normal, as is every [paracompact](paracompact.md) Hausdorff space. Unlike [regularity](regular.md), normality is not preserved by arbitrary subspaces or products, making it a central dividing line in general topology.
+
 ## Conventions
 
 - Some authors call this property T₄ and use "normal" for normal T₁ spaces.

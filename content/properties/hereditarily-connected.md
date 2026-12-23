@@ -43,3 +43,7 @@ $x \in U \setminus V$ and $y \in V \setminus U$, then $x \notin \overline{\{y\}}
 (as $U$ is a neighbourhood of $x$ missing $y$) and $y \notin \overline{\{x\}}$.
 
 In particular every space with at most one point is hereditarily connected.
+
+## Motivation
+
+Hereditary connectedness is an extreme form of [connectedness](connected.md) in which no subspace of any size can be split into two disjoint nonempty open pieces. Because the open sets must form a chain under inclusion, every hereditarily connected space is [hyperconnected](hyperconnected.md), and any [$T_1$](t1.md) hereditarily connected space has at most one point. The property is therefore characteristic of non-$T_1$ topologies such as [indiscrete](indiscrete.md) spaces and topologies of open rays on a linear order.

@@ -37,6 +37,10 @@ countable neighbourhood base generates it, and conversely the finite
 intersections of a countable generating family (with the empty intersection
 taken to be $X$) form a countable neighbourhood base.
 
+## Motivation
+
+First countability is the local countability condition that makes ordinary sequences sufficient to describe closure, continuity, and convergence at every point. It is shared by all [metrizable](metrizable.md) and [second-countable](second-countable.md) spaces, and sits at the top of the sequence-based convergence hierarchy above [Fréchet–Urysohn](frechet-urysohn.md), [sequential](sequential.md), and [countably tight](countable-tightness.md) spaces. Many pathologies of general topology—such as closures not captured by sequences or compact sets failing to be sequentially compact—require leaving the first-countable world.
+
 ## Conventions
 
 - Some authors define first countability with a countable local base of open

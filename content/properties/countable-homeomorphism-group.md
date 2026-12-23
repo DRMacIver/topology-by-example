@@ -19,3 +19,7 @@ infinite).
 
 Every space with a [finite homeomorphism group](finite-homeomorphism-group.md)
 has a countable homeomorphism group.
+
+## Motivation
+
+Counting the symmetries of a topological space measures how much rigidity its topology enforces. Most familiar spaces such as $\mathbb{R}$ or infinite discrete spaces have uncountably many autohomeomorphisms, whereas [rigid](rigid.md) spaces and spaces with a [finite homeomorphism group](finite-homeomorphism-group.md) sit at the opposite extreme. Having a countable homeomorphism group is the natural intermediate threshold, capturing spaces whose symmetry group is non-trivial yet still small enough to be enumerated.

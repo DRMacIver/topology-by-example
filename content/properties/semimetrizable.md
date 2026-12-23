@@ -29,3 +29,7 @@ distance. Conversely, replace each $B_n(x)$ by $\bigcap_{i\le n}B_i(x)$.
 For distinct $x,y$ set $d(x,y)=1/(k+1)$ where $k$ is the first index
 with $y\notin B_k(x)$, and put $d(x,x)=0$. Such a $k$ exists by $T_1$,
 and the balls of radius $1/(n+1)$ are the new $B_n(x)$.
+
+## Motivation
+
+Semimetrizability is one of the broadest generalised metric properties, obtained from [metrizability](metrizable.md) by dropping the triangle inequality while keeping a symmetric distance whose balls form local neighbourhood bases. Every [developable](developable.md) [T₁](t1.md) space is semimetrizable, and every semimetrizable space is [first countable](first-countable.md), placing the property in the middle of the classical metrization hierarchy. Because balls need not be open, semimetrizable spaces can exhibit non-metrizable behaviour such as failing to be normal or even Hausdorff.

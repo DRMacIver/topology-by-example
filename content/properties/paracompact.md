@@ -32,6 +32,18 @@ member of $\mathcal{V}$ is contained in some member of $\mathcal{U}$.
 A space $X$ is **paracompact** if every open cover of $X$ is refined by a
 locally finite open cover of $X$.
 
+## Motivation
+
+Paracompactness is the common generalisation of [compactness](../theorems/compact-implies-paracompact.md)
+and [metrizability](../theorems/metrizable-implies-paracompact.md) (Stone's
+theorem) that retains enough control over open covers to construct partitions
+of unity and glue local data into global objects. Every
+[paracompact Hausdorff space is normal](../theorems/paracompact-t2-implies-normal.md),
+making paracompactness a standard setting for differential topology and
+metrization theory. Unlike compactness, it is not preserved by finite products:
+the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is paracompact,
+whereas the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) is not.
+
 ## Conventions
 
 - Most authors also require paracompact spaces to be Hausdorff.

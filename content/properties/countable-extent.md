@@ -33,3 +33,7 @@ discrete.
 
 Hence the uncountable subsets without accumulation points are exactly the
 uncountable closed discrete subsets.
+
+## Motivation
+
+Countable extent is a common weakening of both [Lindelöf](lindelof.md) and [countably compact](countably-compact.md) spaces, expressing that the space cannot contain an uncountable closed discrete subspace. It is independent of [separability](separable.md)—the [Niemytzki plane](../spaces/niemytzki-plane/index.md) is separable but fails to have countable extent—and plays a key role in metrization and covering-property theorems, where countable extent often bridges local properties and global Lindelöfness.

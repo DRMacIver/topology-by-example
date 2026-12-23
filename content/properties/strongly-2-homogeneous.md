@@ -22,3 +22,7 @@ Equivalently, $\mathrm{Homeo}(X)$ acts $2$-transitively on $X$. In particular,
 every strongly $2$-homogeneous space is [bihomogeneous](bihomogeneous.md) and
 [homogeneous](homogeneous.md), and every space with at most one point is
 vacuously strongly $2$-homogeneous.
+
+## Motivation
+
+Strong $2$-homogeneity measures a high degree of topological symmetry, going beyond [homogeneity](homogeneous.md) and [bihomogeneity](bihomogeneous.md) by allowing any ordered pair of distinct points to be carried to any other. Connected manifolds of dimension at least two and the Cantor space are strongly $2$-homogeneous, whereas the [real line](../spaces/real-line/index.md) is not because homeomorphisms of $\mathbb{R}$ must preserve or reverse the linear order. Together with [strong local homogeneity](strongly-locally-homogeneous.md), it is used to classify highly symmetric spaces and to study the algebraic structure of homeomorphism groups.

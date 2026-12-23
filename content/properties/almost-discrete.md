@@ -26,6 +26,10 @@ every $x \ne p$.
 In particular an almost discrete space has at least two points, since the only
 point of a one-point space is isolated, and no discrete space is almost discrete.
 
+## Motivation
+
+Almost discrete spaces are the simplest non-[discrete](discrete.md) topological spaces: all of their topological complexity is concentrated at a single non-isolated point. Because the topology is determined entirely by the neighbourhood filter of that point, almost discrete spaces serve as a clean laboratory for testing convergence, compactness, and separation properties, including spaces built from ultrafilters or convergent sequences.
+
 ## Conventions
 
 - Some authors allow at most one non-isolated point, so that discrete spaces

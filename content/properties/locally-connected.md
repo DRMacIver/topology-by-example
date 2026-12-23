@@ -59,3 +59,7 @@ in $W$ of some point of $W$. For $y \in C$, some connected neighbourhood $M$ of 
 lies in $W$; then $C \cup M$
 is connected, so $M \subseteq C$. So $C$ is a neighbourhood of each of its
 points, hence open, and the previous characterisation applies.
+
+## Motivation
+
+Local connectedness rules out global connectedness pathologies such as the [topologist's sine curve](../spaces/topologists-sine-curve/index.md), where a space is [connected](connected.md) yet arbitrarily small neighbourhoods of a point break into infinitely many pieces. Because the components of every open set are open, a locally connected space decomposes cleanly into its connected components and behaves well under quotient maps. It is strictly weaker than [local path-connectedness](locally-path-connected.md) and strictly stronger than having [open components](open-components.md).

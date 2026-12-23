@@ -21,3 +21,7 @@ Every space with the [fixed-point property](fixed-point-property.md) has the
 homeomorphism fixed-point property, and every nonempty [rigid](rigid.md) space
 has the homeomorphism fixed-point property. The empty space fails the property
 because the empty autohomeomorphism has no point to fix.
+
+## Motivation
+
+The homeomorphism fixed-point property weakens the [fixed-point property](fixed-point-property.md) from arbitrary continuous self-maps to autohomeomorphisms, measuring how strongly the topology constrains global symmetries of a space. Every nonempty [rigid](rigid.md) space satisfies it trivially, whereas any [homogeneous](homogeneous.md) space with at least two points fails it because a homeomorphism can move any given point to another. It is therefore useful for distinguishing spaces that admit fixed-point-free symmetries from those whose homeomorphism groups are forced to fix points.

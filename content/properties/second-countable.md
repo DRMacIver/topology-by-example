@@ -29,6 +29,10 @@ countable base generates the topology; conversely, the finite intersections of
 members of a countable generating family $\mathcal{S}$ (including the empty
 intersection $X$) form a countable base.
 
+## Motivation
+
+Second countability is the strongest of the classical countability axioms, implying [first countability](first-countable.md), [separability](separable.md), and the Lindelöf property simultaneously. It captures the idea that a topology has only countably many basic building blocks, which makes it a key hypothesis in Urysohn's metrization theorem (every second countable [regular](regular.md) [Hausdorff](t2.md) space is [metrizable](metrizable.md)) and in the definition of manifolds and [Polish](polish.md) spaces. In metrizable spaces, second countability coincides with separability, though in general spaces the two properties diverge.
+
 ## Conventions
 
 - Older names for this property are "completely separable" and "perfectly

@@ -17,3 +17,7 @@ forms:
 
 A space $X$ satisfies the **countable chain condition** if every family of
 pairwise disjoint nonempty open subsets of $X$ is countable.
+
+## Motivation
+
+The countable chain condition weakens [separability](separable.md): every separable space satisfies it, and for [metrizable](metrizable.md) spaces the two properties coincide. Unlike separability, the countable chain condition is closely tied to forcing and independence results—most famously Suslin's problem, which asks whether a non-separable [linearly orderable](linearly-orderable.md) space can satisfy it, and the question of whether its square must also satisfy it.

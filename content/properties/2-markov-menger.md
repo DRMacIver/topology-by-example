@@ -22,3 +22,7 @@ wins if the selected sets cover the whole space.
 
 A space is **2-Markov Menger** if the second player has a winning strategy.
 The choice may depend only on the turn number, the current cover and, after the first turn, the preceding cover.
+
+## Motivation
+
+The 2-Markov Menger property sits in the hierarchy of limited-information strategies for the Menger cover game, strictly between [Markov Menger](markov-menger.md) and the full [Menger](menger.md) property. Studying how much memory the second player needs distinguishes topological covering strength from game-theoretic complexity: every [$\sigma$-compact](sigma-compact.md) space is Markov Menger, and allowing one additional round of memory yields a genuinely weaker condition that still constrains the space's covering behaviour.

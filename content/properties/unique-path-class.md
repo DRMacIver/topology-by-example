@@ -26,3 +26,11 @@ homotopic relative to their endpoints.
 
 This condition holds vacuously for the [empty space](../spaces/empty-space/index.md).
 For a nonempty space it is precisely [simple connectedness](simply-connected.md).
+
+## Motivation
+
+Having a unique path class for each pair of points is the mild generalisation of
+[simple connectedness](simply-connected.md) that includes the empty space by
+dropping the nonemptiness requirement. It is convenient when stating universal
+or hereditary properties of simply connected spaces without treating the empty
+space as a separate case.

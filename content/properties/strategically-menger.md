@@ -22,3 +22,7 @@ wins if the selected sets cover the whole space.
 
 A space is **strategically Menger** if the second player has a winning strategy.
 The strategy may use the entire history of the play up to that turn.
+
+## Motivation
+
+The strategically Menger property is the game-theoretic version of the [Menger](menger.md) covering property, sitting between being [$\sigma$-compact](sigma-compact.md) (or [Markov Menger](markov-menger.md)) and being Menger. Every [strategically Rothberger](strategically-rothberger.md) space is strategically Menger, and for metrizable spaces the strategically Menger property is equivalent to being $\sigma$-compact. Studying the Menger game clarifies when the Menger property is preserved by products and how much memory a winning strategy requires.

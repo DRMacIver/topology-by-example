@@ -23,6 +23,10 @@ A space $X$ is **completely regular** if for every closed set $F \subseteq X$
 and every point $x \notin F$ there is a continuous function
 $f : X \to [0, 1]$ with $f(x) = 0$ and $f(y) = 1$ for every $y \in F$.
 
+## Motivation
+
+Complete regularity is the exact condition needed for continuous real-valued functions to determine the topology of a space, and it sits strictly between [normality](normal.md) (with T₁) and [regularity](regular.md). A completely regular [T₁](t1.md) space—a [Tychonoff](tychonoff-space.md) space—is precisely a space that embeds into a compact Hausdorff space, giving access to the Stone–Čech compactification and rings of continuous functions.
+
 ## Conventions
 
 - Some authors call this property T₃½ and use "completely regular" for

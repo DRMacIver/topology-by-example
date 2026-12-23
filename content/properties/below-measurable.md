@@ -34,3 +34,7 @@ assign to each point outside the intersection an index of a member
 missing it. Extend the assignment arbitrarily over the intersection.
 Some index would be constant on a member disjoint from the set it
 indexes, a contradiction.
+
+## Motivation
+
+Having cardinality below every measurable cardinal is the exact set-theoretic threshold governing when a [discrete](discrete.md) space is [realcompact](realcompact.md) (Mackey–Ulam theorem): a discrete space is realcompact if and only if every countably complete ultrafilter on it is principal. Because the existence of a measurable cardinal is independent of ZFC (and requires a large-cardinal axiom), this property isolates the set-theoretic boundary where discrete spaces and products of real lines can fail to be realcompact. Every space of [cardinality at most $2^{\mathfrak{c}}$](cardinality-at-most-2-to-c.md) automatically satisfies it, since any measurable cardinal is strongly inaccessible.

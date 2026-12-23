@@ -37,6 +37,10 @@ open sets with union $X$, so one of them is empty; and if $X = U \cup V$ with $U
 and $V$ disjoint, nonempty and open, the map that is $0$ on $U$ and $1$ on $V$ is
 continuous and not constant.
 
+## Motivation
+
+Connectedness formalises the idea of a space being in one piece and underpins the intermediate value theorem for continuous real-valued functions. It is preserved by continuous images and arbitrary products, and serves as the base notion for stronger geometric properties such as [path connectedness](path-connected.md) and [local connectedness](locally-connected.md), as well as their opposite, [total disconnectedness](totally-disconnected.md).
+
 ## Conventions
 
 - Some authors additionally require a connected space to be nonempty.

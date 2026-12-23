@@ -30,6 +30,10 @@ connected sets with a common point), so in a totally disconnected space it is
 $\{x\}$. Conversely, if every component is a point, a connected set containing a
 point $x$ lies in the component of $x$, so it is $\{x\}$.
 
+## Motivation
+
+Total disconnectedness is the opposite extreme to [connectedness](connected.md): the space contains no nontrivial connected subsets at all. It is weaker than [total separatedness](totally-separated.md) and [zero-dimensionality](zero-dimensional.md) in general, though for compact Hausdorff spaces all three coincide and define the [Stone spaces](stone-space.md). Totally disconnected spaces arise naturally as spaces of rational or irrational numbers, Cantor sets, and $p$-adic groups.
+
 ## Conventions
 
 - Some authors call these spaces *hereditarily disconnected*, and use "totally

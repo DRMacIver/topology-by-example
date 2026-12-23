@@ -52,6 +52,10 @@ Equivalently, every subspace of $X$ is [normal](normal.md).
 The second argument uses only the normality of the open subspace $S$, so $X$ is
 completely normal exactly when every open subspace of $X$ is normal.
 
+## Motivation
+
+[Normality](normal.md) is not hereditary: a subspace of a normal space need not be normal, as shown by the [Tychonoff plank](../spaces/tychonoff-plank/index.md). Complete normality is its hereditary strengthening, sitting between [perfect normality](perfectly-normal.md) and normality; every [metrizable](metrizable.md) space and every [linearly orderable](linearly-orderable.md) space is completely normal.
+
 ## Conventions
 
 - Completely normal spaces are also called *hereditarily normal*.

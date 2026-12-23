@@ -28,6 +28,10 @@ injectively path connected sets, then every open set is the union of the open in
 subsets it contains; conversely, the members of a base of open injectively path connected sets
 containing a point $x$ form a neighbourhood base at $x$.
 
+## Motivation
+
+Local arc connectedness is the local counterpart of [arc connectedness](arc-connected.md), ensuring that every point has arbitrarily small open neighbourhoods in which any two points can be joined by an embedded arc. It implies [local path connectedness](locally-path-connected.md) and [local connectedness](locally-connected.md), and in [$T_2$](t2.md) spaces local arc connectedness and local path connectedness coincide. In non-Hausdorff spaces the two can diverge, so local arc connectedness captures the stronger requirement of locally embedded intervals.
+
 ## Conventions
 
 - Some authors call this property *locally arc connected*, using "arc" for an

@@ -30,6 +30,10 @@ member of $\mathcal{V}$ is contained in some member of $\mathcal{U}$.
 A space $X$ is **countably paracompact** if every countable open cover of $X$
 is refined by a locally finite open cover of $X$.
 
+## Motivation
+
+Countable paracompactness weakens [paracompactness](paracompact.md) to countable open covers and strengthens [countable metacompactness](countably-metacompact.md). Its central role in general topology stems from Dowker's theorem: a [normal Hausdorff](normal-hausdorff.md) space $X$ is countably paracompact if and only if $X \times [0, 1]$ is normal. Normal Hausdorff spaces that fail to be countably paracompact are [Dowker spaces](dowker.md), whose construction was a major open problem for two decades.
+
 ## Conventions
 
 - Some authors also require countably paracompact spaces to be Hausdorff.

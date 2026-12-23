@@ -28,3 +28,7 @@ is contained in some member of $\mathcal{U}$.
 
 A space $X$ is **metacompact** if every open cover of $X$ is refined by a
 point-finite open cover of $X$.
+
+## Motivation
+
+Metacompactness weakens [paracompactness](paracompact.md) by replacing locally finite open refinements with point-finite ones. It is strong enough that every [countably compact](countably-compact.md) metacompact space is [compact](compact.md) (the Arens–Dugundji theorem), making it a key covering property in compactness arguments. It lies strictly between paracompactness and the [meta-Lindelöf](meta-lindelof.md) property, and unlike paracompactness it does not imply normality even for Hausdorff spaces.

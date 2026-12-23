@@ -18,3 +18,7 @@ group $\pi_1(X, x)$ is finitely generated at every basepoint $x \in X$.
 
 Every space with a [finite fundamental group](finite-fundamental-group.md) has
 a finitely generated fundamental group.
+
+## Motivation
+
+A finitely generated fundamental group is a basic finiteness condition in algebraic topology, holding for all compact [manifolds](topological-manifold.md) and finite [CW complexes](cw-complex.md) while failing for wilder spaces such as the Hawaiian earring. It sits between having a [finite fundamental group](finite-fundamental-group.md) and arbitrary fundamental groups, and is preserved under homotopy equivalence and finite-sheeted covering maps. In geometric group theory, spaces with finitely generated fundamental groups provide the topological models for finitely generated groups.

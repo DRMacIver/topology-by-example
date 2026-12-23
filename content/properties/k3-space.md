@@ -17,3 +17,7 @@ forms:
 A space $X$ is a **$k_3$-space** if a subset $A\subseteq X$
 is closed whenever $A\cap K$ is closed in $K$ for every
 [compact](compact.md) [Hausdorff](t2.md) subspace $K$ of $X$.
+
+## Motivation
+
+A $k_3$-space strengthens the [$k_1$-space](k1-space.md) and [$k_2$-space](k2-space.md) conditions by requiring closed sets to be detected solely by intersections with compact Hausdorff subspaces. For [Hausdorff](t2.md) spaces all three notions agree, so $k_3$-spaces are mainly used to separate the subtler non-Hausdorff variants of compact generation. Every [locally compact](locally-compact.md) Hausdorff space and every [$k_{\omega,3}$-space](k-omega-3-space.md) is a $k_3$-space.

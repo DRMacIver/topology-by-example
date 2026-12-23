@@ -20,3 +20,7 @@ that every point $x \in X$ belongs to at most $n + 1$ of the sets $V_i$.
 
 A space $X$ has **dimension at most one** if $\dim X \le 1$, that is, every
 finite open cover admits an open shrinking of order at most $2$.
+
+## Motivation
+
+Covering dimension is the standard topological notion of dimension, and $\dim X \le 1$ is the first step beyond [strongly zero-dimensional](strongly-zero-dimensional.md) spaces ($\dim X \le 0$). It captures curves, graphs, the real line, and circles while remaining inside the class of [finite-dimensional](finite-dimensional.md) spaces. By the Menger–Nöbeling embedding theorem, every separable metrizable space of dimension at most one is [embeddable in Euclidean space](embeddable-in-euclidean-space.md) $\mathbb{R}^3$.

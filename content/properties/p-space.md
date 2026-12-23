@@ -29,6 +29,10 @@ $X$ is open.
 Equivalently, every countable union of closed subsets of $X$ is closed, by
 taking complements.
 
+## Motivation
+
+P-spaces generalise [discrete](discrete.md) spaces by relaxing the closure of open sets from arbitrary intersections to countable ones. Every continuous real-valued function on a P-space is locally constant, and every [Lindelöf](lindelof.md) [Hausdorff](t2.md) P-space is [normal](normal.md) and [zero-dimensional](zero-dimensional.md). They arise naturally in the study of rings of continuous functions and as a source of non-discrete spaces in which every convergent sequence is eventually constant.
+
 ## Conventions
 
 - Some authors also require a P-space to be

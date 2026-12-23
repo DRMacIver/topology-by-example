@@ -21,3 +21,7 @@ Every [simply connected](simply-connected.md) space has a torsion-free
 fundamental group. A nonempty [path connected](path-connected.md) space whose
 fundamental group is both [finite](finite-fundamental-group.md) and
 torsion-free is simply connected.
+
+## Motivation
+
+Having a torsion-free fundamental group rules out non-trivial loops of finite order, such as the generator of $\pi_1(\mathbb{R}P^2) \cong \mathbb{Z}/2\mathbb{Z}$ in the [real projective plane](../spaces/real-projective-plane/index.md). It is a homotopy invariant weaker than being [simply connected](simply-connected.md) and is satisfied by aspherical finite-dimensional CW complexes, including surfaces of positive genus and the [circle](../spaces/circle/index.md). In algebraic and geometric topology, torsion-freeness of $\pi_1$ is closely tied to the existence of finite-dimensional classifying spaces and to free actions of groups on contractible spaces.

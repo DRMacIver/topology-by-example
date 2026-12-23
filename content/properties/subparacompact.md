@@ -15,3 +15,7 @@ forms:
 ## Definition
 
 For every open cover $\mathcal U$ of $X$ there is a sequence $(\mathcal V_n)_{n\in\mathbb N}$ of open covers refining $\mathcal U$ such that each $x\in X$ belongs to exactly one member of $\mathcal V_n$ for some $n$ depending on $x$.
+
+## Motivation
+
+Subparacompactness sits between [paracompactness](paracompact.md) and [submetacompactness](submetacompact.md), and for [regular](regular.md) spaces it is equivalent to every open cover having a $\sigma$-discrete closed refinement. Every [developable](developable.md) space and every paracompact Hausdorff space is subparacompact. The property is especially useful in generalised metric space theory, where it combines with collectionwise normality or base conditions to characterise metrizability and paracompactness.

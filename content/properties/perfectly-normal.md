@@ -45,6 +45,10 @@ $f^{-1}(0)$ of a continuous function $f : X \to [0, 1]$.
   and disjoint. A point $a \in A$ has $f(a) = 0 < g(a)$, since $a \notin B$, so
   $A \subseteq U$; likewise $B \subseteq V$. So $X$ is normal.
 
+## Motivation
+
+Perfect normality strengthens [normality](normal.md) by ensuring that disjoint closed sets can be separated by a continuous function that vanishes precisely on one and takes the value $1$ precisely on the other. Every [metrizable](metrizable.md) space is perfectly normal, and unlike ordinary normality, perfect normality is hereditary and implies [complete normality](completely-normal.md). It is a key hypothesis in theorems relating covering properties, $G_\delta$ diagonals, and metrization.
+
 ## Conventions
 
 - Some authors call this property perfectly T₄ and use "perfectly normal" for

@@ -22,3 +22,7 @@ wins if the selected sets cover the whole space.
 
 A space is **Markov Menger** if the second player has a winning strategy.
 The choice may depend only on the turn number and the current cover.
+
+## Motivation
+
+The Markov Menger property is the memoryless game-theoretic strengthening of the [Menger](menger.md) property, asking that the second player can win the Menger game using only the turn number and the current open cover. It is strictly stronger than being [strategically Menger](strategically-menger.md), and for regular spaces it is closely related to being [$\sigma$-compact](sigma-compact.md): every $\sigma$-compact space is Markov Menger, whereas general Menger spaces need not be. It therefore marks a sharp boundary between $\sigma$-compactness and the broader class of Menger spaces.

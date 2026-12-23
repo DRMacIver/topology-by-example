@@ -23,3 +23,7 @@ $(a, b) = \{x \in X : a < x < b\}$, form a base.
 
 A space $X$ is **linearly orderable** if its topology is the order topology of
 some linear order $<$ on $X$.
+
+## Motivation
+
+Linearly orderable topological spaces (LOTS) are the spaces whose topology comes directly from a linear order, generalising the real line, the ordinals, and the lexicographic square. They have strong separation properties: every linearly orderable space is [$T_2$](t2.md), [monotonically normal](monotonically-normal.md), and [hereditarily collectionwise normal](hereditarily-collectionwise-normal.md). At the same time, subspaces of linearly orderable spaces need not be linearly orderable (giving the broader class of generalised ordered spaces, such as the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md)), making orderability a rich source of examples and counterexamples.

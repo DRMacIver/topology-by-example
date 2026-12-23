@@ -16,3 +16,7 @@ forms:
 ## Definition
 
 A space has **finitely many open sets** if its topology is a finite collection of sets.
+
+## Motivation
+
+Having finitely many open sets generalises [finiteness](finite.md) to infinite spaces whose topologies are coarse enough to be built from a finite partition, such as [indiscrete](indiscrete.md) spaces or finite-topology spaces on infinite sets. Every such space is [Alexandrov](alexandrov.md), [compact](compact.md), [Noetherian](noetherian.md), and [Artinian](artinian.md), and its Kolmogorov quotient is a finite [T₀](t0.md) space. This makes the property a convenient boundary between finite-combinatorial topology and genuinely infinite topologies.

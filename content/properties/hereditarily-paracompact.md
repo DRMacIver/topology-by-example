@@ -17,3 +17,7 @@ forms:
 
 A space $X$ is **hereditarily paracompact** if every subspace of $X$ is
 [paracompact](paracompact.md).
+
+## Motivation
+
+[Paracompactness](paracompact.md) is inherited by closed subspaces but not by arbitrary subspaces, so hereditary paracompactness captures the spaces in which locally finite open refinements exist on every subspace. Every [metrizable](metrizable.md) space and every [hereditarily Lindelöf](hereditarily-lindelof.md) regular space is hereditarily paracompact, and every [$T_2$](t2.md) hereditarily paracompact space is [hereditarily collectionwise normal](hereditarily-collectionwise-normal.md). The property is particularly useful when studying subspaces of non-metrizable spaces such as the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md).

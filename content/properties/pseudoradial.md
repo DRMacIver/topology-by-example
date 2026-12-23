@@ -23,3 +23,7 @@ A space is **pseudoradial** if every radially closed subset is closed.
 Thus whenever $A$ is not closed, some point of $\overline A\setminus A$
 is a limit of a transfinite sequence in $A$. In a [radial](radial.md)
 space this holds for every point of $\overline A\setminus A$.
+
+## Motivation
+
+Pseudoradial spaces generalise [sequential](sequential.md) spaces by replacing ordinary sequences with well-ordered transfinite sequences, just as [radial](radial.md) spaces generalise [Fréchet–Urysohn](frechet-urysohn.md) spaces. They are precisely the quotients of [linearly orderable](linearly-orderable.md) spaces, and every sequential space and every radial space is pseudoradial. The class is central in the study of convergence properties and compact Hausdorff spaces where ordinary sequences are too short to detect closure.

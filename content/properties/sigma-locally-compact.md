@@ -38,6 +38,10 @@ $K_n \subseteq \operatorname{int} L_n$ and put $K_{n+1} = L_n \cup C_{n+1}$.
 Each $K_n$ is compact, $K_n \subseteq \operatorname{int} K_{n+1}$, and the
 $K_n$ cover $X$ because $C_n \subseteq K_n$. $\blacksquare$
 
+## Motivation
+
+σ-local compactness captures the spaces that can be exhausted by an increasing sequence of compact sets, each lying in the interior of the next. This exhaustion property is the standard setting for analysis, measure theory, and potential theory on non-compact spaces such as Euclidean spaces $\mathbb{R}^n$ and second-countable manifolds, where global problems can be solved by passing to a limit over compact pieces. It strictly strengthens both [σ-compactness](sigma-compact.md) and [weak local compactness](weakly-locally-compact.md) individually.
+
 ## Conventions
 
 - A space with a sequence of compact sets as above is also called

@@ -40,6 +40,10 @@ such a $V$, the regular open set $\operatorname{int} \overline{V}$ contains $V$,
 hence $x$, and lies in $W$. Conversely, a regular open $V$ with
 $x \in V \subseteq W$ satisfies $\operatorname{int} \overline{V} = V \subseteq W$.
 
+## Motivation
+
+Semiregularity weakens [regularity](regular.md) by asking only for a base of regular open sets rather than a local base of closed neighbourhoods. Every topological space has a coarsest semiregular topology with the same regular open sets—its semiregularisation—and semiregular spaces are precisely those that equal their own semiregularisation. The property plays a central role in the study of H-closed and minimal [Hausdorff](t2.md) spaces, since minimal Hausdorff spaces are characterised as being both H-closed and semiregular.
+
 ## Conventions
 
 - Some authors also require semiregular spaces to be Hausdorff.
