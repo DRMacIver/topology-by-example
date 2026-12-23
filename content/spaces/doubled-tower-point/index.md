@@ -3,6 +3,7 @@ name: Two compact Franklin–Rajagopalan spaces glued along the indices
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.DoubledTowerPoint.not_t25Space)"}
 lean:
   type: TopologyByExample.DoubledTowerPoint
   module: TopologyByExample.Spaces.DoubledTowerPoint

@@ -1,5 +1,8 @@
 ---
-value: unknown
-problem: swingle-dense-filter-expansion-questions
+value: true
+status: lean
+lean: TopologyByExample.SwinglePowerGlobal.countablyTightSpace
 ---
-Whether this space satisfies [Countable tightness](../../properties/countable-tightness.md) is recorded as an [open question](../../problems/swingle-dense-filter-expansion-questions.md).
+Let $H_0\in\mathcal F$ be the countable set from the definition. Every subset of $Y$ that contains $H_0$ belongs to $\mathcal F$, so it is open. Hence every set disjoint from $H_0$ is closed.
+
+Let $A\subseteq Y$ and $x\in\overline A$. If $x\in\overline{A\cap H_0}$, then $x$ is in the closure of a countable subset of $A$. Otherwise $x\in\overline{A\setminus H_0}=A\setminus H_0$, and $x$ is in the closure of the subset $\{x\}$ of $A$. $\blacksquare$

@@ -1,5 +1,6 @@
 ---
-value: unknown
-problem: stationary-graph-and-moore-l-space-questions
+value: false
+status: lean
+lean: TopologyByExample.FranklinRajagopalan.not_sequentialSpace_prod_onePoint
 ---
-Whether this space satisfies [Sequential](../../properties/sequential.md) is recorded as an [open question](../../problems/stationary-graph-and-moore-l-space-questions.md).
+[Sequential spaces are countably tight](../../theorems/sequential-implies-countable-tightness.md), and the space is [not countably tight](countable-tightness.md). $\blacksquare$

@@ -6,6 +6,7 @@ cross_ids:
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.DeletedSequenceOfIntervals.not_countablyParacompactSpace)"}
 lean:
   type: "TopologyByExample.DeletedSequenceOfIntervals"
   module: TopologyByExample.Spaces.DeletedSequenceOfIntervals

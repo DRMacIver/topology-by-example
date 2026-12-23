@@ -5,6 +5,7 @@ construction:
   args: [sorgenfrey-line]
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.OpenProblemSpaceProperties.countablePower_sorgenfreyLine_not_countablyParacompact)"}
 lean:
   type: "ℕ → TopologyByExample.SorgenfreyLine"
   module: TopologyByExample.Theorems.OpenProblemSpaceProperties
