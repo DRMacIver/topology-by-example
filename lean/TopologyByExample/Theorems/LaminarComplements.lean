@@ -1,0 +1,252 @@
+/-
+Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Evgenii Pavlov
+-/
+module
+
+public import TopologyByExample.Theorems.CompactHausdorffProperties
+public import TopologyByExample.Theorems.CountableSpread
+public import Mathlib.Order.Preorder.Chain
+import Mathlib.Data.Set.Finite.Range
+
+/-!
+# Complements of a laminar family
+
+The cylinder complements of David R. MacIver's branch construction motivate the
+following generalization. It is enough that any two excluded sets are nested or
+disjoint. In a discrete subspace the points isolated by avoiding at most a fixed
+number of these sets form a finite set.
+
+This file was written by Codex (OpenAI's GPT-6) working under the direction of
+Evgenii Pavlov.
+-/
+
+@[expose] public section
+
+open Set TopologicalSpace
+open Cardinal hiding univ
+
+namespace TopologyByExample.LaminarComplements
+
+variable {X I : Type} (C : I → Set X)
+
+/-- The complements of the given sets form an open subbasis. -/
+@[instance_reducible] def topology : TopologicalSpace X := generateFrom (range fun i ↦ (C i)ᶜ)
+
+/-- Avoid a finite list of members of the family. -/
+def basic (F : Finset I) : Set X := ⋂ i ∈ F, (C i)ᶜ
+
+/-- Finite intersections of complements suffice. -/
+theorem basis : IsTopologicalBasis (t := topology C) (range (basic C)) := by
+  let _ := topology C
+  let g : I → Set X := fun i ↦ (C i)ᶜ
+  have hb := isTopologicalBasis_of_subbasis (t := topology C) (s := range g) rfl
+  refine IsTopologicalBasis.of_isOpen_of_subset ?_ hb ?_
+  · rintro _ ⟨F, rfl⟩
+    exact isOpen_biInter_finset fun i _ ↦ GenerateOpen.basic _ (mem_range_self (f := g) i)
+  · rintro _ ⟨S, ⟨hf, hs⟩, rfl⟩
+    have h : S ⊆ g '' univ := by rwa [image_univ]
+    obtain ⟨T, -, ht, rfl⟩ := hf.exists_subset_finite_image_eq h
+    refine ⟨ht.toFinset, ?_⟩
+    change basic C ht.toFinset = ⋂₀ (g '' T)
+    rw [sInter_image]
+    simp only [basic, ht.mem_toFinset, g]
+
+/-- The weight is at most the continuum for a family of at most that size. -/
+theorem weight (hc : #I ≤ 𝔠) : @WeightAtMostContinuum X (topology C) := by
+  let _ := topology C
+  refine ⟨_, basis C, mk_range_le.trans ?_⟩
+  rcases finite_or_infinite I with h | h
+  · exact mk_le_aleph0.trans aleph0_le_continuum
+  rw [mk_finset_of_infinite]
+  exact hc
+
+/-- Separating points in both directions gives a T₁ topology. -/
+theorem t1Space (hsep : ∀ x y : X, x ≠ y → ∃ i, x ∈ C i ∧ y ∉ C i) :
+    @T1Space X (topology C) := by
+  let _ := topology C
+  refine t1Space_iff_specializes_imp_eq.mpr ?_
+  intro x y h
+  by_contra hne
+  obtain ⟨i, hx, hy⟩ := hsep x y hne
+  have ho : IsOpen (C i)ᶜ := GenerateOpen.basic _ ⟨i, rfl⟩
+  exact h.mem_open ho hy hx
+
+/-- Conversely the T₁ axiom gives separation in both directions by the original family. -/
+theorem separates (h : @T1Space X (topology C)) (x y : X) (hne : x ≠ y) :
+    ∃ i, x ∈ C i ∧ y ∉ C i := by
+  let _ := topology C
+  have hy : y ∈ ({x} : Set X)ᶜ := hne.symm
+  obtain ⟨_, ⟨F, rfl⟩, hF, hsub⟩ :=
+    (basis C).isOpen_iff.mp isClosed_singleton.isOpen_compl y hy
+  by_contra hn
+  have hx : x ∈ basic C F := mem_iInter₂.mpr fun i hi hx ↦
+    hn ⟨i, hx, mem_iInter₂.mp hF i hi⟩
+  exact hsub hx rfl
+
+private def IsolatedBy (A : Set X) (x : X) (F : Finset I) : Prop :=
+  (∀ i ∈ F, x ∉ C i) ∧ ∀ y ∈ A, y ≠ x → ∃ i ∈ F, y ∈ C i
+
+private theorem finite_of_bound
+    (hlam : ∀ i j, C i ⊆ C j ∨ C j ⊆ C i ∨ Disjoint (C i) (C j))
+    (n : ℕ) (A : Set X) (h : ∀ x ∈ A, ∃ F : Finset I, F.card ≤ n ∧ IsolatedBy C A x F) :
+    A.Finite := by
+  classical
+  induction n generalizing A with
+  | zero =>
+    suffices A.Subsingleton from this.finite
+    intro x hx y hy
+    obtain ⟨F, hn, -, hF⟩ := h y hy
+    by_contra hne
+    obtain ⟨i, hi, -⟩ := hF x hx hne
+    exact (Finset.card_pos.mpr ⟨i, hi⟩).not_ge hn
+  | succ n ih =>
+    rcases A.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
+    · exact finite_empty
+    obtain ⟨F, -, havoid, hcover⟩ := h x hx
+    have part (i : I) (hi : i ∈ F) : (A ∩ C i).Finite := by
+      apply ih
+      intro y hy
+      obtain ⟨G, hn, hmiss, hG⟩ := h y hy.1
+      obtain ⟨j, hj, hxj⟩ := hG x hx (fun he ↦ havoid i hi (he.symm ▸ hy.2))
+      have hd : Disjoint (C i) (C j) := by
+        rcases hlam i j with hsub | hsub | hd
+        · exact (hmiss j hj (hsub hy.2)).elim
+        · exact (havoid i hi (hsub hxj)).elim
+        · exact hd
+      refine ⟨G.erase j, Nat.le_of_lt_succ ((Finset.card_erase_lt_of_mem hj).trans_le hn),
+        fun k hk ↦ hmiss k (Finset.mem_erase.mp hk).2, ?_⟩
+      intro z hz hne
+      obtain ⟨k, hk, hzk⟩ := hG z hz.1 hne
+      have hkj : k ≠ j := fun he ↦ Set.disjoint_left.mp hd hz.2 (he ▸ hzk)
+      exact ⟨k, Finset.mem_erase.mpr ⟨hkj, hk⟩, hzk⟩
+    have hu : (⋃ i ∈ F, A ∩ C i).Finite := F.finite_toSet.biUnion part
+    refine (hu.insert x).subset fun y hy ↦ ?_
+    by_cases he : y = x
+    · exact Or.inl he
+    obtain ⟨i, hi, hyi⟩ := hcover y hy he
+    exact Or.inr (mem_iUnion₂.mpr ⟨i, hi, hy, hyi⟩)
+
+/-- The topology generated by complements of a laminar family has countable spread. -/
+theorem countableSpread
+    (hlam : ∀ i j, C i ⊆ C j ∨ C j ⊆ C i ∨ Disjoint (C i) (C j)) :
+    @CountableSpread X (topology C) := by
+  let _ := topology C
+  constructor
+  intro A ha
+  let D (n : ℕ) := {x ∈ A | ∃ F : Finset I, F.card ≤ n ∧ IsolatedBy C A x F}
+  have hf (n : ℕ) : (D n).Finite := by
+    apply finite_of_bound C hlam n
+    intro x hx
+    obtain ⟨F, hn, hmiss, hcover⟩ := hx.2
+    exact ⟨F, hn, hmiss, fun y hy ↦ hcover y hy.1⟩
+  refine (countable_iUnion fun n ↦ (hf n).countable).mono fun x hx ↦ ?_
+  obtain ⟨U, hu, he⟩ := isDiscrete_iff_forall_mem_exists_isOpen.mp ha x hx
+  have hxu : x ∈ U := (show x ∈ U ∩ A from he.symm ▸ mem_singleton _).1
+  obtain ⟨_, ⟨F, rfl⟩, hF, hsub⟩ := (basis C).isOpen_iff.mp hu x hxu
+  refine mem_iUnion.mpr ⟨F.card, hx, F, le_rfl, mem_iInter₂.mp hF, ?_⟩
+  intro y hy hne
+  by_contra h
+  have hyF : y ∈ basic C F := mem_iInter₂.mpr fun i hi hyi ↦ h ⟨i, hi, hyi⟩
+  exact hne (mem_singleton_iff.mp (he ▸ (show y ∈ U ∩ A from ⟨hsub hyF, hy⟩)))
+
+section Branches
+
+variable {T : Type} [PartialOrder T]
+
+/-- In a tree, any node below a point of a maximal chain lies on the chain. -/
+private theorem downward (ht : ∀ t : T, IsChain (· ≤ ·) (Iic t))
+    {b : Set T} (hb : IsMaxChain (· ≤ ·) b) {i j : T} (hij : i ≤ j) (hj : j ∈ b) :
+    i ∈ b := by
+  have h : IsChain (· ≤ ·) (insert i b) := by
+    apply hb.isChain.insert
+    intro k hk _
+    rcases hb.isChain.total hj hk with hjk | hkj
+    · exact Or.inl (hij.trans hjk)
+    · exact (ht j).total (show i ∈ Iic j from hij) (show k ∈ Iic j from hkj)
+  rw [hb.2 h (subset_insert _ _)]
+  exact mem_insert _ _
+
+end Branches
+
+/-- Order the distinct nonempty sets by reverse inclusion. The sets containing
+each point form a maximal chain, and distinct points give distinct chains. -/
+theorem toBranches
+    (hlam : ∀ i j, C i ⊆ C j ∨ C j ⊆ C i ∨ Disjoint (C i) (C j))
+    (hsep : ∀ x y : X, x ≠ y → ∃ i, x ∈ C i ∧ y ∉ C i) :
+    ∃ (T : Type) (_ : PartialOrder T), #T ≤ #I ∧
+      (∀ t : T, IsChain (· ≤ ·) (Iic t)) ∧
+      ∃ b : X → Set T, Function.Injective b ∧ ∀ x, IsMaxChain (· ≤ ·) (b x) := by
+  let S : Set (Set X) := {s ∈ range C | s.Nonempty}
+  let T := OrderDual ↥S
+  let U (t : T) : Set X := (OrderDual.ofDual t).val
+  let b (x : X) : Set T := {t | x ∈ U t}
+  have hu (t : T) : U t ∈ range C ∧ (U t).Nonempty := (OrderDual.ofDual t).property
+  have hle (t u : T) : t ≤ u ↔ U u ⊆ U t := Iff.rfl
+  have sep (x y : X) (hne : x ≠ y) : ∃ t : T, x ∈ U t ∧ y ∉ U t := by
+    obtain ⟨i, hx, hy⟩ := hsep x y hne
+    exact ⟨OrderDual.toDual (⟨C i, mem_range_self i, x, hx⟩ : S), hx, hy⟩
+  have chain (x : X) : IsChain (· ≤ ·) (b x) := by
+    intro t ht u hu' _
+    obtain ⟨i, hi⟩ := (hu t).1
+    obtain ⟨j, hj⟩ := (hu u).1
+    have h := hlam i j
+    rw [hi, hj] at h
+    rcases h with h | h | h
+    · exact Or.inr ((hle u t).mpr h)
+    · exact Or.inl ((hle t u).mpr h)
+    · exact (Set.disjoint_left.mp h ht hu').elim
+  refine ⟨T, inferInstance, ?_, ?_, b, ?_, ?_⟩
+  · change #S ≤ #I
+    exact (mk_le_mk_of_subset (show S ⊆ range C from fun _ h ↦ h.1)).trans mk_range_le
+  · intro t
+    obtain ⟨x, hx⟩ := (hu t).2
+    exact (chain x).mono fun u hu' ↦ (hle u t).mp hu' hx
+  · intro x y he
+    by_contra hne
+    obtain ⟨t, hx, hy⟩ := sep x y hne
+    exact hy (show t ∈ b y from he ▸ (show t ∈ b x from hx))
+  · intro x
+    refine ⟨chain x, fun A hA hsub ↦ Subset.antisymm hsub ?_⟩
+    intro t ht
+    change x ∈ U t
+    by_contra hx
+    obtain ⟨y, hy⟩ := (hu t).2
+    obtain ⟨u, hxu, hyu⟩ := sep x y (fun he ↦ hx (he.symm ▸ hy))
+    rcases hA.total ht (hsub (show u ∈ b x from hxu)) with h | h
+    · exact hx ((hle t u).mp h hxu)
+    · exact hyu ((hle u t).mp h hy)
+
+/-- A set admits a separating laminar family of size at most the continuum
+exactly when it can be labelled by distinct maximal branches of an order of
+that size with linearly ordered predecessor sets. The family can always be
+chosen to give a T₁ topology of countable spread and weight at most continuum. -/
+theorem characterization (B : Type) :
+    (∃ (I : Type) (C : I → Set B), #I ≤ 𝔠 ∧
+      (∀ i j, C i ⊆ C j ∨ C j ⊆ C i ∨ Disjoint (C i) (C j)) ∧
+      @T1Space B (topology C) ∧ @CountableSpread B (topology C) ∧
+        @WeightAtMostContinuum B (topology C)) ↔
+    ∃ (T : Type) (_ : PartialOrder T), #T ≤ 𝔠 ∧
+      (∀ t : T, IsChain (· ≤ ·) (Iic t)) ∧
+      ∃ b : B → Set T, Function.Injective b ∧ ∀ x, IsMaxChain (· ≤ ·) (b x) := by
+  constructor
+  · rintro ⟨I, C, hc, hl, hs, -⟩
+    obtain ⟨T, p, ht, h⟩ := toBranches C hl (separates C hs)
+    exact ⟨T, p, ht.trans hc, h⟩
+  rintro ⟨T, p, hc, ht, b, hi, hb⟩
+  let D (i : T) : Set B := {x | i ∈ b x}
+  have hl : ∀ i j, D i ⊆ D j ∨ D j ⊆ D i ∨ Disjoint (D i) (D j) := by
+    intro i j
+    by_cases h : i ≤ j
+    · exact Or.inr (Or.inl fun x hx ↦ downward ht (hb x) h hx)
+    by_cases k : j ≤ i
+    · exact Or.inl fun x hx ↦ downward ht (hb x) k hx
+    exact Or.inr (Or.inr (Set.disjoint_left.mpr fun x hx hy ↦
+      ((hb x).isChain.total hx hy).elim h k))
+  have hs : ∀ x y : B, x ≠ y → ∃ i, x ∈ D i ∧ y ∉ D i := by
+    intro x y hxy
+    exact not_subset.mp fun h ↦ hxy (hi ((hb x).2 (hb y).isChain h))
+  exact ⟨T, D, hc, hl, t1Space D hs, countableSpread D hl, weight D hc⟩
+
+end TopologyByExample.LaminarComplements

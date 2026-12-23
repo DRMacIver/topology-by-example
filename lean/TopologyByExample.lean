@@ -1776,6 +1776,7 @@ public import TopologyByExample.Spaces.BoundedHedgehog
 public import TopologyByExample.Spaces.BoundedPrefixes
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.BranchComplements
+public import TopologyByExample.Theorems.LaminarComplements
 public import TopologyByExample.Spaces.BranchCover
 public import TopologyByExample.Spaces.BranchFacts
 public import TopologyByExample.Spaces.BranchMAD
@@ -4952,6 +4953,7 @@ public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NetworkExtensions
 public import TopologyByExample.Theorems.NetworkKernels
 public import TopologyByExample.Theorems.NetworkMultiplicity
+public import TopologyByExample.Theorems.CompactTransversal
 public import TopologyByExample.Theorems.FibreRecognition
 public import TopologyByExample.Theorems.QuotientLifts
 public import TopologyByExample.Theorems.QuotientCardinality
@@ -5079,6 +5081,7 @@ public import TopologyByExample.Theorems.PSpaceProducts
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PairAlphaGroupable
 public import TopologyByExample.Theorems.PairAlphaMiller
+public import TopologyByExample.Theorems.MillerReznichenko
 public import TopologyByExample.Theorems.PairDensity
 public import TopologyByExample.Theorems.PairFanKannan
 public import TopologyByExample.Theorems.PairFanUltrafilter
@@ -5564,6 +5567,7 @@ public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SplitHomeomorphisms
 public import TopologyByExample.Theorems.SpreadDensity
 public import TopologyByExample.Theorems.SpreadDimension
+public import TopologyByExample.Theorems.SpreadPiecesPFA
 public import TopologyByExample.Theorems.SquareCompactOpen
 public import TopologyByExample.Theorems.SquareSequence.FanTightness
 public import TopologyByExample.Theorems.StarCountableCovers
