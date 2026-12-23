@@ -4,6 +4,13 @@ Maintained 21 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For mo
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
+## Forcing by Example prototype
+
+The [Boolean forcing checkpoint and next steps](forcing/boolean/README.md)
+cover the poset bridge, Cichoń’s maximum, the 93 verified profiles from
+#1725 and a separate test of #1727. Most of the prototype remains in
+`Wip`. Start with the promotion order in the note before integrating it.
+
 ## Current verified state
 
 The project has evolved from its initial counterexample catalogue into a Lean 4-verified library,
