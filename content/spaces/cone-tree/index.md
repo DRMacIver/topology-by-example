@@ -1,6 +1,8 @@
 ---
 name: Cone tree
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ConeTree.Space
   module: TopologyByExample.Spaces.ConeTree

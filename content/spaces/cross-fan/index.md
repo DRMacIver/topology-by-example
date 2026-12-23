@@ -1,6 +1,8 @@
 ---
 name: 'Cross fan'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨by constructor!⟩"}
 lean:
   type: TopologyByExample.CrossFan
   module: TopologyByExample.Spaces.CrossFan

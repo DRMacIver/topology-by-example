@@ -331,6 +331,30 @@ impl PyLeanHighlighter {
         let chars = self.chars.read().unwrap();
         Ok(self.inner.highlight(code, root, namespace, &opens, self_href, &*chars))
     }
+
+    /// Resolve a single Lean identifier at `(root, namespace, opens)` using the Rust resolver
+    /// (used by Pygments fallback blocks without building Python's 550k-string tail sets).
+    fn lookup(
+        &self,
+        ident: &str,
+        root: &str,
+        namespace: &str,
+        opens: Vec<String>,
+    ) -> Option<String> {
+        let scope = leanhl::Scope::new(namespace, &opens);
+        let mut buf = String::new();
+        self.inner
+            .lookup_in_scope(&scope, ident, &mut buf)
+            .map(|t| match t {
+                leanhl::Target::Local(p) => {
+                    let mut out = String::with_capacity(root.len() + p.len());
+                    out.push_str(root);
+                    out.push_str(p);
+                    out
+                }
+                leanhl::Target::Url(u) => u.to_string(),
+            })
+    }
 }
 
 /// For each row of a table of small codes, the later and earlier rows that differ from it in
@@ -4182,10 +4206,7 @@ pub fn count_finite_sums(
     adaptive: bool,
 ) -> PyResult<Vec<Option<u64>>> {
     py.detach(|| {
-        cases
-            .iter()
-            .map(|(rows, mandatory)| tbe_kernels::finitesums::count_matrix(rows, *mandatory, adaptive))
-            .collect::<Result<Vec<_>, _>>()
+        tbe_kernels::finitesums::count_matrices(&cases, adaptive, 0)
     })
     .map_err(PyValueError::new_err)
 }
@@ -4201,6 +4222,26 @@ pub fn count_finite_sums_projected(
 ) -> PyResult<Option<u64>> {
     py.detach(|| tbe_kernels::finitesums::count_matrix_projected(&rows, mandatory, &project))
         .map_err(PyValueError::new_err)
+}
+
+/// Close complete profiles under sums with fixed generators
+/// (`src/topology_by_example/profile_dag.py::fast_global_closure`). The rules are the constant,
+/// AND and OR masks and the `(bit, deps, values)` tables of `CompiledBitwiseSum`.
+#[pyfunction]
+pub fn sum_closure(
+    py: Python<'_>,
+    pool: Vec<u128>,
+    frontier: Vec<u128>,
+    generators: Vec<u128>,
+    masks: (u128, u128, u128),
+    tables: Vec<(u32, Vec<u32>, Vec<bool>)>,
+    rounds: usize,
+    cap: usize,
+) -> PyResult<Vec<u128>> {
+    use tbe_kernels::sumclosure::{sum_closure, SumRules, TableRule};
+    let tables = tables.into_iter().map(|(bit, deps, values)| TableRule { bit, deps, values }).collect();
+    let rules = SumRules { ones: masks.0, and: masks.1, or: masks.2, tables };
+    py.detach(|| sum_closure(pool, frontier, &generators, &rules, rounds, cap)).map_err(PyValueError::new_err)
 }
 
 /// Exact two-phase rational simplex (`tools/finite_t0_rules_groups.py::lp_feasible`).

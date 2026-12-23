@@ -1,6 +1,8 @@
 ---
 name: A Menger space of filter members
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨⟨Set.univ, Filter.univ_mem⟩⟩"}
 lean:
   type: TopologyByExample.GapFilter.FiniteChoice.Example
   module: TopologyByExample.Spaces.PairAlphaGapExample
@@ -20,3 +22,6 @@ This space is [$\omega$-Menger](omega-menger.md).
 Since it is also [anticompact](anticompact.md), it is
 [$k$-Menger](../../theorems/anticompact-omega-menger-implies-k-menger.md).
 The prescribed gaps give an [$\omega$-cover without a groupable $\omega$-subcover](omega-choose-groupable.md).
+
+The space is [T₁](t1.md), and any two nonempty open sets [meet](hyperconnected.md). It is
+[nowhere locally compact](nowhere-locally-compact.md).

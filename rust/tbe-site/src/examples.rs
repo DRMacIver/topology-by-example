@@ -112,7 +112,12 @@ impl Table {
             if item_math && !self.any_math.load(Ordering::Relaxed) {
                 self.any_math.store(true, Ordering::Relaxed);
             }
-            let links: Option<Box<[(Box<str>, u32)]>> = tbe_kernels::htmlscan::vouch(&item)
+            let links: Option<Box<[(Box<str>, u32)]>> =
+                if item.starts_with('<') && item.ends_with('>') {
+                    tbe_kernels::htmlscan::vouch_inline(&item)
+                } else {
+                    None
+                }
                 .map(|links| links.into_iter().map(|(href, at)| (href.into(), at)).collect());
             let dedup_safe = links.as_ref().is_some_and(|ls| {
                 ls.iter()
