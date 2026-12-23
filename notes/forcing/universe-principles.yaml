@@ -36,7 +36,7 @@ principles:
 - {code: SC, name: 'splitting columns', lean: SplittingColumns}
 - {code: CN, name: 'cof(N) = aleph_1', lean: ConeSpaces.NullCofinalityAlephOne}
 - {code: SO, name: 'a dense system of neighbourhoods on omega_1', lean: ExistsDenseSystem, model: denseSystemSentence}
-- {code: IS, name: independent splitting along nodes, lean: UniversePrinciple.IS}
+- {code: IS, name: independent splitting along nodes, lean: UniversePrinciple.IS, model: IndependentSplittingIn.exists_sentence}
 - {code: GK, name: the colouring principle of Gruenhage and Koszmider, lean: CoherentNormality.ColouringPrinciple, model: ColouringPrincipleIn.exists_sentence}
 - {code: SE, name: the separation principle, lean: CoherentNormality.SeparationPrinciple, model: SeparationPrincipleIn.exists_sentence}
 # Names used by the rules of universe-properties.yaml. A tilde means the negation.

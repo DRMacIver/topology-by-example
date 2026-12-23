@@ -436,6 +436,8 @@ public import TopologyByExample.Forcing.HechlerSouslin.Realised
 public import TopologyByExample.Forcing.HechlerSouslin.Stages
 public import TopologyByExample.Forcing.HechlerSouslin.Traces
 public import TopologyByExample.Forcing.HechlerSouslin.Trees
+public import TopologyByExample.Forcing.IndependentSplitting.Bridge
+public import TopologyByExample.Forcing.IndependentSplitting.Internal
 public import TopologyByExample.Forcing.Internal.DependentChoice
 public import TopologyByExample.Forcing.Internal.ElementarySeparation
 public import TopologyByExample.Forcing.Internal.HTheta
@@ -5632,6 +5634,8 @@ public import TopologyByExample.Theorems.BoundedLocalization.RemainderSlaloms
 public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.DenseGraphNormal
 public import TopologyByExample.Theorems.IndependentSplitting.Basic
+public import TopologyByExample.Theorems.IndependentSplitting.Branches
+public import TopologyByExample.Theorems.IndependentSplitting.Traces
 public import TopologyByExample.Theorems.LindelofCones.Coordinates
 public import TopologyByExample.Theorems.LindelofCones.Tower
 public import TopologyByExample.Theorems.OpenColouring.BoundingNumber
