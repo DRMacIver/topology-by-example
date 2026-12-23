@@ -155,6 +155,35 @@ theorem splitsSmall_of_stages (hL : I.L = aleph3In M.carrier)
   rw [he]
   exact sep_mem_of_definable (by zfdef) omega_mem
 
+/-- A ccc extension of size at most ℵ₃ preserves the bound on the power of ℵ₂. -/
+theorem preserve_power
+    (hp : HasInjectionIn M.carrier (powersetIn M.carrier (aleph2In M.carrier))
+      (aleph3In M.carrier))
+    {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P)
+    (hi : HasInjectionIn M.carrier P.P (aleph3In M.carrier)) (hG : IsGeneric P G) :
+    HasInjectionIn (M.extend _ hG).carrier
+      (powersetIn (M.extend _ hG).carrier (aleph2In (M.extend _ hG).carrier))
+      (aleph3In (M.extend _ hG).carrier) := by
+  change HasInjectionIn _ _ (cardSuccIn _ (aleph2In _))
+  rw [ccc_aleph2In_eq M _ hc hG, ccc_cardSuccIn_eq M _ hc hG
+    aleph2In_mem isCardinalIn_aleph2In]
+  have hi := PaddedMartin.power_le hp hc hi hG
+  rw [ccc_aleph2In_eq M _ hc hG] at hi
+  exact hi
+
+/-- Cardinal arithmetic in a model where families of size at most ℵ₂ can be split. -/
+theorem SplitsSmall.values (hsplit : SplitsSmall N)
+    (hpow : HasInjectionIn N (powersetIn N (aleph2In N)) (aleph3In N)) :
+    ContinuumEqAleph3In N ∧ PowerAleph2LeContinuumIn N ∧ SplitsSmall N := by
+  have h₂ := aleph2In_mem (M := N)
+  have h₃ := aleph3In_mem (M := N)
+  have hw := omega_mem (M := N)
+  have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem hw) h₂ hsplit.large
+  exact ⟨⟨hc, hasInjectionIn_trans (powersetIn_mem hw) (powersetIn_mem h₂) h₃
+      (hasInjectionIn_powersetIn_of_hasInjectionIn hw h₂
+        (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 2))) hpow⟩,
+    hasInjectionIn_trans (powersetIn_mem h₂) h₃ (powersetIn_mem hw) hpow hc, hsplit⟩
+
 /-- The cardinal consequences of the narrow iteration. -/
 theorem narrow_values
     (hp : HasInjectionIn M.carrier (powersetIn M.carrier (aleph2In M.carrier))
@@ -176,24 +205,8 @@ theorem narrow_values
     exact h.rowsAt narrow_long hhit hG
   have hsplit := splitsSmall_of_stages rfl h.ccc hG fun _ hβ ↦
     h.splits_stage narrow_long hhit hG hβ
-  have h₂ := aleph2In_mem (M := (M.extend _ hG).carrier)
-  have h₃ := aleph3In_mem (M := (M.extend _ hG).carrier)
-  have hw := omega_mem (M := (M.extend _ hG).carrier)
-  have hpow : HasInjectionIn (M.extend _ hG).carrier
-      (powersetIn (M.extend _ hG).carrier (aleph2In (M.extend _ hG).carrier))
-      (aleph3In (M.extend _ hG).carrier) := by
-    change HasInjectionIn _ _ (cardSuccIn _ (aleph2In _))
-    rw [ccc_aleph2In_eq M _ h.ccc hG, ccc_cardSuccIn_eq M _ h.ccc hG
-      aleph2In_mem isCardinalIn_aleph2In]
-    have hi := PaddedMartin.power_le hp h.ccc narrow_conds hG
-    rw [ccc_aleph2In_eq M _ h.ccc hG] at hi
-    exact hi
-  have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem hw) h₂ hsplit.large
   exact ⟨hma, martinAxiomAleph1In_implies_not_towerNumberEqAleph1In hma,
-    ⟨hc, hasInjectionIn_trans (powersetIn_mem hw) (powersetIn_mem h₂) h₃
-      (hasInjectionIn_powersetIn_of_hasInjectionIn hw h₂
-        (hasInjectionIn_of_subset hw (omega_subset_alephNatIn 2))) hpow⟩,
-    hasInjectionIn_trans (powersetIn_mem h₂) h₃ (powersetIn_mem hw) hpow hc, hsplit⟩
+    hsplit.values (preserve_power hp h.ccc narrow_conds hG)⟩
 
 /-- A bookkeeping sequence suitable for the narrow iteration. -/
 theorem exists_narrow (M : CTM.{u})

@@ -107,9 +107,20 @@ private theorem accept_of_pullback {Q : ForcingPoset N} (hc : HasCCC N Q)
   exact not_isCountableIn_aleph1In (isCountableIn_of_hasInjectionIn aleph1In_mem hA
     ⟨f, hf, hfi⟩ (isCountableIn_of_hasInjectionIn hA hB hi (hc B hB hb)))
 
-/-- Directed sets meeting small families of dense requirements on small ccc posets. -/
-def MeetAt (N : Set ZFSet.{u}) [TransitiveModel N] (W : ZFSet.{u}) : Prop :=
-  ∀ Q : ForcingPoset N, HasCCC N Q → HasInjectionIn N Q.P W →
+/-- Every pullback of a poset satisfying `C` passes the test `A`. -/
+def Pulls (N : Set ZFSet.{u}) [TransitiveModel N] (W : ZFSet.{u}) (A : ZFSet.{u} → Prop)
+    (C : ForcingPoset N → Prop) : Prop :=
+  ∀ Q : ForcingPoset N, C Q → ∀ R π, π ∈ N → ZFSet.IsFunc W Q.P π → apply π ∅ = Q.one →
+    (∀ p ∈ Q.P, ∃ x ∈ W, apply π x = p) →
+    (∀ x ∈ W, ∀ y ∈ W, ZFSet.pair x y ∈ R ↔ Q.Le (apply π x) (apply π y)) → A R
+
+theorem pulls_accept : Pulls N W (Accept N (aleph1In N) W) (HasCCC N) :=
+  fun _ hc _ _ hπ hπf hπ0 hπs hr ↦ accept_of_pullback hc hπ hπf hπ0 hπs hr
+
+/-- Directed sets meeting small families of dense requirements on small posets satisfying `C`. -/
+def MeetFor (N : Set ZFSet.{u}) [TransitiveModel N] (W : ZFSet.{u})
+    (C : ForcingPoset N → Prop) : Prop :=
+  ∀ Q : ForcingPoset N, C Q → HasInjectionIn N Q.P W →
     ∀ A ∈ N, HasInjectionIn N A W →
       ∀ D : ZFSet.{u} → ZFSet.{u} → Prop, Definable2 N D →
         (∀ a ∈ A, ∀ p ∈ Q.P, ∃ q ∈ Q.P, D a q ∧ Q.Le q p) →
@@ -117,7 +128,9 @@ def MeetAt (N : Set ZFSet.{u}) [TransitiveModel N] (W : ZFSet.{u}) : Prop :=
             ∀ a ∈ A, ∃ p ∈ H, D a p
 
 /-- Pull an order back along a surjection, and project the directed set back to the order. -/
-theorem Rows.meetAt (h : Rows N (aleph1In N) W) (hW : W ∈ N) (h0 : ∅ ∈ W) : MeetAt N W := by
+theorem RowsFor.meetAt {A : ZFSet.{u} → Prop} {C : ForcingPoset N → Prop}
+    (h : RowsFor N W A) (hW : W ∈ N) (h0 : ∅ ∈ W) (ht : Pulls N W A C) :
+    MeetFor N W C := by
   intro Q hc hQ A hA hi D hD hd
   have hP := Q.P_mem
   have hL := Q.le_mem
@@ -142,7 +155,7 @@ theorem Rows.meetAt (h : Rows N (aleph1In N) W) (hW : W ∈ N) (h0 : ∅ ∈ W) 
     intro z hz
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  obtain ⟨H, hH, hHW, hdir, hmeet⟩ := h R hR hsub (accept_of_pullback hc hπ hπf hπ0 hπs hr)
+  obtain ⟨H, hH, hHW, hdir, hmeet⟩ := h R hR hsub (ht Q hc R π hπ hπf hπ0 hπs hr)
     E hE hsub fun i hi x hx ↦ by
       have hp := apply_mem_codomain hπf hx
       by_cases hiA : ∃ a ∈ A, ZFSet.pair a i ∈ f
@@ -168,6 +181,13 @@ theorem Rows.meetAt (h : Rows N (aleph1In N) W) (hW : W ∈ N) (h0 : ∅ ∈ W) 
     obtain ⟨x, hx, he⟩ := hmeet i (ZFSet.pair_mem_prod.mp (hfi.1.1 hi)).2
     obtain ⟨-, -, p, hp, hxp, h⟩ := Filling.pair_mem_pairSep.mp he
     exact ⟨p, ZFSet.mem_sep.mpr ⟨hp, x, hx, hxp⟩, h a ha hi⟩
+
+/-- Meet dense requirements for all small ccc posets. -/
+abbrev MeetAt (N : Set ZFSet.{u}) [TransitiveModel N] (W : ZFSet.{u}) : Prop :=
+  MeetFor N W (HasCCC N)
+
+theorem Rows.meetAt (h : Rows N (aleph1In N) W) (hW : W ∈ N) (h0 : ∅ ∈ W) : MeetAt N W :=
+  RowsFor.meetAt h hW h0 pulls_accept
 
 /-- Meeting families of size at most ℵ₂ on posets of that size. -/
 abbrev Meet (N : Set ZFSet.{u}) [TransitiveModel N] : Prop := MeetAt N (aleph2In N)

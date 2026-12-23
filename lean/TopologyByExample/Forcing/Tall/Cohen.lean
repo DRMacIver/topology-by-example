@@ -13,6 +13,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Tall.Transfer
 import all TopologyByExample.Forcing.Layer017
 import all TopologyByExample.Forcing.SplittingCompacta.Cohen
+import all TopologyByExample.Forcing.UniformisingRows.CodedMartin
+import TopologyByExample.Forcing.UniformisingRows.ProductMartin
 
 /-!
 # Cohen reals beyond each stage
@@ -35,8 +37,10 @@ open TransitiveModel
 variable {K N : Set ZFSet.{u}} [TransitiveModel K] [TransitiveModel N] {W : ZFSet.{u}}
 
 /-- Transfer the earlier-stage filter statement to countable orders. -/
-private theorem countable_filter (hs : K ⊆ N) (hW : W ∈ K) (hw : ZFSet.omega ⊆ W)
-    (h : ∀ R ∈ N, R ⊆ ZFSet.prod W W → Accept N (aleph1In N) W R →
+private theorem countable_filter {A : ZFSet.{u} → Prop}
+    (hs : K ⊆ N) (hW : W ∈ K) (hw : ZFSet.omega ⊆ W)
+    (ht : Pulls N W A (IsSigmaCentredIn N))
+    (h : ∀ R ∈ N, R ⊆ ZFSet.prod W W → A R →
       ∃ H ∈ N, H ⊆ W ∧
         (∀ x ∈ H, ∀ y ∈ H, ∃ z ∈ H, ZFSet.pair z x ∈ R ∧ ZFSet.pair z y ∈ R) ∧
         ∀ D ∈ K, (∀ x ∈ W, ∃ y ∈ D, y ∈ W ∧ ZFSet.pair y x ∈ R) → ∃ x ∈ H, x ∈ D)
@@ -63,10 +67,10 @@ private theorem countable_filter (hs : K ⊆ N) (hW : W ∈ K) (hw : ZFSet.omega
     intro z hz
     obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  have hc : HasCCC N (Q.lift hs) := fun _ hA hanti ↦
-    isCountableIn_of_subset hA (hs hP) hanti.1 (HasInjectionIn.in_larger_model hq hs)
+  have hc := (isSigmaCentredIn_of_countable (Q.lift hs)
+    (HasInjectionIn.in_larger_model hq hs)).isSigmaCentredIn
   obtain ⟨H, hH, hHW, hdir, hmeet⟩ := h R (hs hR) hRs
-    (accept_of_pullback hc (hs hπ) hπf hπ0 hπs hr)
+    (ht _ hc R π (hs hπ) hπf hπ0 hπs hr)
   have hπN := hs hπ
   let B := ZFSet.sep (fun p ↦ ∃ x ∈ H, ZFSet.pair x p ∈ π) Q.P
   have hB : B ∈ N := sep_mem_of_definable (by zfdef) (hs hP)
@@ -129,6 +133,29 @@ private theorem split_of_cohen (hs : K ⊆ N) {H : ZFSet.{u}} (hH : H ∈ N)
       (((cohenPoset_le_iff hw).mp hrp).2.2 h₀) (((cohenPoset_le_iff hw).mp hrq).2.2 h₁))
 
 /-- A single real splitting all the old infinite subsets of the integers. -/
+theorem Policy.splits_stage {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
+    {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
+    {A : Set ZFSet.{u} → ZFSet.{u} → Prop}
+    (h : Policy I hb hbf raw A) (hl : Long I)
+    (hhit : ∀ F ∈ I.names, ∀ β ∈ I.L, ∃ α ∈ I.L, β ∈ α ∧ apply raw α = F)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
+    (href : Reflects I hb hbf hG A)
+    (ht : Pulls (M.extend _ hG).carrier I.W (A (M.extend _ hG).carrier)
+      (IsSigmaCentredIn (M.extend _ hG).carrier))
+    {β : ZFSet.{u}} (hβ : β ∈ I.L) :
+    ∃ X ∈ powersetIn (M.extend _ hG).carrier ZFSet.omega, ∀ Y ∈ (M.extend _
+      (I.isGeneric_stage hb hbf hβ hG)).carrier, IsInfiniteSubOmega Y →
+        IsInfiniteSubOmega (Y ∩ X) ∧ IsInfiniteSubOmega (Y \ X) := by
+  have hK := I.isGeneric_stage hb hbf hβ hG
+  have hs := I.stage_subset_final hb hbf hβ hG
+  have hW : I.W ∈ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem I.W_mem
+  have hw := omega_mem (M := (M.extend _ hK).carrier)
+  obtain ⟨H, hH, hP, hdir, hmeet⟩ := countable_filter hs hW hl.omega ht (fun R hR hRs hr ↦
+    h.meets_earlier hl hhit hG href R hR hRs hr β hβ) (cohenPoset _ _ hw)
+      (hasInjectionIn_cohenPoset_card hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h))
+  exact split_of_cohen hs hH hP hdir hmeet
+
+/-- A splitting real over each stage of the full Martin iteration. -/
 theorem Book.splits_stage {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.{u}}
     {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
     (h : Book I hb hbf raw) (hl : Long I)
@@ -138,15 +165,9 @@ theorem Book.splits_stage {M : CTM.{u}} {I : Frame M.carrier} {book raw : ZFSet.
     ∃ X ∈ powersetIn (M.extend _ hG).carrier ZFSet.omega, ∀ Y ∈ (M.extend _
       (I.isGeneric_stage hb hbf hβ hG)).carrier, IsInfiniteSubOmega Y →
         IsInfiniteSubOmega (Y ∩ X) ∧ IsInfiniteSubOmega (Y \ X) := by
-  have hK := I.isGeneric_stage hb hbf hβ hG
-  have hs := I.stage_subset_final hb hbf hβ hG
-  have hW : I.W ∈ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem I.W_mem
-  have hw := omega_mem (M := (M.extend _ hK).carrier)
-  obtain ⟨H, hH, hP, hdir, hmeet⟩ := countable_filter hs hW hl.omega (fun R hR hRs hr ↦ by
-    rw [ccc_aleph1In_eq M _ h.ccc hG] at hr
-    exact h.meets_earlier hl hhit hG R hR hRs hr β hβ) (cohenPoset _ _ hw)
-      (hasInjectionIn_cohenPoset_card hw (isCardinalIn_alephNatIn 0) (fun _ h ↦ h))
-  exact split_of_cohen hs hH hP hdir hmeet
+  refine h.policy.splits_stage hl hhit hG (reflects_accept hl hG) ?_ hβ
+  rw [← ccc_aleph1In_eq M _ h.ccc hG]
+  exact fun Q hc ↦ pulls_accept Q (isSigmaCentredIn_implies_hasCCC Q hc)
 
 assert_standard_axioms Book.splits_stage
 

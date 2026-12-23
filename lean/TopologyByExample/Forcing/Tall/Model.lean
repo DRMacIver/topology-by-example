@@ -84,30 +84,28 @@ theorem Meet.continuum (h : Meet N) : ContinuumGtAleph2In N := by
   exact hnX (ZFSet.mem_sep.mpr ⟨hn, p, hp, h₁⟩)
 
 /-- For each pair `(a,n)`, require that the condition list `a` and its stem reach past `n`. -/
-theorem Meet.pseudo (h : Meet N) {𝓕 : ZFSet.{u}} (hf : 𝓕 ∈ N)
-    (hfi : HasInjectionIn N 𝓕 (aleph2In N)) (hsf : HasSFIPIn N 𝓕) :
+theorem MeetFor.pseudo {W : ZFSet.{u}} (h : MeetFor N W (IsSigmaCentredIn N))
+    (hW : W ∈ N) (hc : IsCardinalIn N W) (hw2 : ZFSet.omega ⊆ W)
+    {𝓕 : ZFSet.{u}} (hf : 𝓕 ∈ N) (hfi : HasInjectionIn N 𝓕 W) (hsf : HasSFIPIn N 𝓕) :
     ∃ X ∈ powersetIn N ZFSet.omega, IsInfiniteSubOmega X ∧ ∀ a ∈ 𝓕, AlmostSubset X a := by
-  have hW := aleph2In_mem (M := N)
   have hw := omega_mem (M := N)
-  have hw2 := omega_subset_alephNatIn (M := N) 2
   have hi := hasInjectionIn_of_subset hw hw2
   have hWW := prod_mem hW hW
-  have hp := hasInjectionIn_card_prod_self hW isCardinalIn_aleph2In hw2
+  have hp := hasInjectionIn_card_prod_self hW hc hw2
   let Q := b2MathiasPrikryPoset N 𝓕 hf
   have hF := b2FinSubsetsIn_mem hf
   have hs := b2FinSubsetsIn_mem hw
-  have hQ : HasInjectionIn N Q.P (aleph2In N) :=
+  have hQ : HasInjectionIn N Q.P W :=
     hasInjectionIn_trans Q.P_mem hWW hW (hasInjectionIn_prod_map hs hF hW hW
-      (b3_hasInjectionIn_finSubsetsIn hw hW isCardinalIn_aleph2In hw2 hi)
-      (b3_hasInjectionIn_finSubsetsIn hf hW isCardinalIn_aleph2In hw2 hfi)) hp
+      (b3_hasInjectionIn_finSubsetsIn hw hW hc hw2 hi)
+      (b3_hasInjectionIn_finSubsetsIn hf hW hc hw2 hfi)) hp
   have hA := prod_mem hf hw
   have hAi := hasInjectionIn_trans hA hWW hW (hasInjectionIn_prod_map hf hw hW hW hfi hi) hp
   let D (i p : ZFSet.{u}) := ∃ a ∈ 𝓕, ∃ n ∈ ZFSet.omega, i = ZFSet.pair a n ∧
     ∃ s ∈ b2FinSubsetsIn N ZFSet.omega, ∃ F ∈ b2FinSubsetsIn N 𝓕,
       p = ZFSet.pair s F ∧ a ∈ F ∧ ∃ m ∈ s, n ∈ m
   have hd : Definable2 N D := by zfdef
-  obtain ⟨H, hH, hHQ, hdir, hmeet⟩ := h Q
-    (isSigmaCentredIn_implies_hasCCC Q (b2MathiasPrikryPoset_isSigmaCentred hf))
+  obtain ⟨H, hH, hHQ, hdir, hmeet⟩ := h Q (b2MathiasPrikryPoset_isSigmaCentred hf)
     hQ _ hA hAi D hd fun i hi p hp ↦ by
       obtain ⟨a, ha, n, hn, rfl⟩ := ZFSet.mem_prod.mp hi
       obtain ⟨s, hs, F, hF, rfl⟩ := ZFSet.mem_prod.mp hp
@@ -153,6 +151,42 @@ theorem Meet.pseudo (h : Meet N) {𝓕 : ZFSet.{u}} (hf : 𝓕 ∈ N)
     exact h₁.2.2.2.2.2.2 n (h₂.2.2.2.2.1 hnt)
       (fun h ↦ ZFSet.mem_irrefl _ (ZFSet.mem_sUnion.mpr ⟨n, h, hsn⟩)) a haf
 
+/-- A tower of length ω₁ would have a pseudointersection. -/
+theorem MeetFor.not_tower (h : MeetFor N (aleph1In N) (IsSigmaCentredIn N)) :
+    ¬ TowerNumberEqAleph1In N := by
+  rintro ⟨T, hT, ht⟩
+  have hW := aleph1In_mem (M := N)
+  have hF := ran_mem hT
+  have hit {α} (ha : α ∈ aleph1In N) : apply T α ∈ ran T :=
+    mem_ran.mpr ⟨α, pair_apply_mem (isFunction_of_isFunc ht.2.1)
+      ((dom_eq_of_isFunc ht.2.1).symm ▸ ha)⟩
+  have hfi : HasInjectionIn N (ran T) (aleph1In N) := by
+    refine hasInjectionIn_of_hasSurjectionIn hF hW ⟨T, hT, ⟨fun p hp ↦ ?_, ht.2.1.2⟩,
+      fun X hX ↦ ?_⟩
+    · obtain ⟨α, hα, X, -, rfl⟩ := ZFSet.mem_prod.mp (ht.2.1.1 hp)
+      exact ZFSet.pair_mem_prod.mpr ⟨hα, mem_ran.mpr ⟨α, hp⟩⟩
+    obtain ⟨α, hα⟩ := mem_ran.mp hX
+    exact ⟨α, (ZFSet.pair_mem_prod.mp (ht.2.1.1 hα)).1, hα⟩
+  have hs : HasSFIPIn N (ran T) := by
+    refine ⟨fun X hX ↦ ?_, fun he ↦ ZFSet.notMem_empty _
+      (he ▸ hit (omega_subset_aleph1In ZFSet.omega_zero)),
+      fun F hFN hFs hFn ⟨n, f, hf, hfb⟩ k hk ↦ ?_⟩
+    · obtain ⟨α, hα⟩ := mem_ran.mp hX
+      exact (ZFSet.pair_mem_prod.mp (ht.2.1.1 hα)).2
+    obtain ⟨α, hα, m, hm, hb⟩ := tower_fin_almostBound ht n F f hFN hFs hFn hf hfb
+    obtain ⟨i, rfl⟩ := mem_omega_iff.mp hm
+    obtain ⟨j, rfl⟩ := mem_omega_iff.mp hk
+    obtain ⟨x, hx, hgt⟩ := (ht.2.2.1 α hα).2 (zfNat (max i j)) (zfNat_mem_omega _)
+    obtain ⟨l, rfl⟩ := mem_omega_iff.mp ((ht.2.2.1 α hα).1 hx)
+    have hlt := zfNat_mem_iff.mp hgt
+    exact ⟨zfNat l, zfNat_mem_omega l, zfNat_mem_iff.mpr (by omega),
+      hb _ hx (zfNat_mem_iff.mpr (by omega))⟩
+  obtain ⟨X, hX, hXi, hXa⟩ := h.pseudo hW isCardinalIn_aleph1In omega_subset_aleph1In hF hfi hs
+  obtain ⟨α, ha, hn⟩ := ht.2.2.2.2 X hX hXi
+  exact hn (hXa _ (hit ha))
+
+assert_standard_axioms MeetFor.not_tower
+
 /-- With the upper bound on the continuum this gives the tower number. -/
 theorem Meet.tower (h : Meet N)
     (hp : HasInjectionIn N (powersetIn N (aleph2In N)) (aleph3In N)) :
@@ -169,7 +203,10 @@ theorem Meet.tower (h : Meet N)
     by_contra hn
     exact hlt (hasInjectionIn_trans (powersetIn_mem hw) h₃ hκ hc
       (hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hκ h₂ hn))
-  exact h.pseudo hf (hasInjectionIn_trans hf hκ h₂ hi hsmall) hsf
+  have hsc : MeetFor N (aleph2In N) (IsSigmaCentredIn N) :=
+    fun Q hQ ↦ h Q (isSigmaCentredIn_implies_hasCCC Q hQ)
+  exact hsc.pseudo h₂ isCardinalIn_aleph2In (omega_subset_alephNatIn 2) hf
+    (hasInjectionIn_trans hf hκ h₂ hi hsmall) hsf
 
 end Tall
 
