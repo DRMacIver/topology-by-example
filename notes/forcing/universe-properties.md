@@ -23,7 +23,7 @@ I recommend **27 properties**, in two groups.
 
 I took every entry with a certified consistency result on at least one side and
 no decision in ZFC, together with entries merged into one of these by a proved
-equivalence. There are 957. Of these 161 have both sides, 755 have one, and 41
+equivalence. There are 956. Of these 162 have both sides, 753 have one, and 41
 have only the equivalence. The
 [classification](universe-properties.yaml) puts each in exactly one of 60 classes
 and records whether it is equivalent to the class statement, to its negation, or
@@ -34,7 +34,7 @@ only related. *Related* makes no logical claim.
 | Exact properties | 13 | 110 |
 | Properties with both sides | 14 | 275 |
 | Extended list | 6 | 61 |
-| Reserve, one side missing | 18 | 248 |
+| Reserve, one side missing | 18 | 247 |
 | Set aside | 9 | 263 |
 
 I also went through the theorem pages that assume an axiom. Several of the best
@@ -141,7 +141,7 @@ Hence it contains a closed copy of $\omega^\omega$, which is therefore covered b
 $\aleph_1$ compact sets. So $\mathfrak d=\aleph_1$. For Cantor space in place of $[0,1]$ this is
 [proved in Lean](../../lean/TopologyByExample/Forcing/Universe/Partition.lean).
 
-There may be further restrictions among the 101. Here is what the models give, with
+Here are the assignments realised by the initial library models, with
 the order BN X D C Hu Me R M E Z Co O Pa. Pa holds in the random model
 by a [theorem of Miller](../../content/axioms/interval-aleph-one-closed-partition.md). In the Sacks model it holds
 by Theorems 6.6 and 7.6 of [Moore, Hrušák and Džamonja](https://arxiv.org/abs/math/0608641).
@@ -164,7 +164,9 @@ That is eleven patterns. The Dow–Tall and Judah–Shelah models of
 the earlier note give at most two more. The library models vary O very little.
 It holds in them only together with $\mathrm{MA}(\aleph_1)$.
 
-The [next note](universe-combinations.md) goes beyond the library. It proves in Lean that 93 of the 101 occur and leaves the other eight open.
+The [next note](universe-combinations.md) gives models for all 101
+assignments, with Lean proofs for 93 and
+[informal forcing constructions](eight-models/README.md), not verified by Lean, for eight.
 
 ## Fourteen properties without a known translation
 
@@ -326,8 +328,8 @@ entry says nothing about its conclusion, so it is only ever listed as related.
 
 ## What to do next
 
-1. Continue the [search for models](universe-combinations.md) of the 101 patterns and for
-   further ZFC implications among them.
+1. Formalise the [eight constructions](eight-models/README.md) for
+   cells 2 and 6 of the [table of 101 patterns](universe-combinations.md).
 2. Find translations for T, K, N and L, where the present hypotheses on the two sides are
    closest. For T we know that $\mathfrak c<2^{\mathfrak t}$ suffices and
    $\mathfrak c<2^{\mathfrak s}$ is necessary.
@@ -365,5 +367,5 @@ A combination counts as realised only if a single Lean theorem gives one model w
 A question is listed as open only with a record of the attempts on both sides and the point at which
 each stopped.
 
-This note was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This note was written by Claude (Anthropic's AI model) and updated by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.

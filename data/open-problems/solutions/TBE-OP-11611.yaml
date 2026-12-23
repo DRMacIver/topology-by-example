@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11611
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.IrrationalPlaneTimesCantor.polishObstructionRowMUA11611
+notes: >-
+  Take the product of the plane with rational pairs removed and the Cantor set. The plane
+  factor is connected, homogeneous and one-dimensional; a group structure on it would make its
+  fundamental group abelian and the space a one-dimensional manifold, hence σ-compact, which
+  it is not. Since the other factor is totally disconnected, the product admits no group
+  structure either. It is not countable dense homogeneous, since it is homogeneous and not
+  totally disconnected and its components are not open. The proof uses no hypothesis beyond
+  ZFC. Both factors were already in the library. Not claimed as new.
+points: 120

@@ -297,6 +297,15 @@ def coverage(data: dict) -> int:
         )
         raise ValueError(f"the Lean theorems do not match the entries: {differ}")
 
+    # Every other entry must link the informal argument it rests on.
+    informal = [
+        item for item in listed["realised"] + listed["special"] if "lean" not in item
+    ]
+    for item in informal:
+        argument = item.get("argument")
+        if not argument or not (COMBINATIONS.parent / argument).is_file():
+            raise ValueError(f"{item['by']} has neither a Lean theorem nor an argument")
+
     # Each library model must be credited to an assignment that it can have.
     by_model = model_values(data)
     for values, sources in done.items():
@@ -311,9 +320,11 @@ def coverage(data: dict) -> int:
         raise ValueError(f"models without an assignment: {sorted(missing)}")
 
     print(
-        f"{len(done)} of {len(allowed)} allowed assignments are realised, and at least {extra} more"
+        f"{len(done)} of {len(allowed)} allowed assignments are listed as realised, and at least {extra} more"
     )
-    print(f"{len(theorems)} are proved in Lean")
+    print(
+        f"{len(theorems)} are proved in Lean, {len(informal)} rest on informal arguments only"
+    )
     for cell in listed["cells"]:
         left = [
             f"{row}/{'tree' if souslin else 'no tree'}"

@@ -28,3 +28,7 @@ Equivalently, the union of every family of closed subsets of $X$ is closed, by
 taking complements.
 
 In particular every finite space and every discrete space is Alexandrov.
+
+## Motivation
+
+In an Alexandrov space each point has a smallest neighbourhood, and the topology is determined by the [specialisation preorder](../glossary/specialisation-preorder.md): the open sets are exactly the upper sets. Questions about these spaces become questions about preorders, and conversely every preorder gives such a space, with [T₀](t0.md) spaces corresponding to partial orders. Every [finite](../theorems/finite-implies-alexandrov.md) space is Alexandrov. The interesting examples have weak separation properties, since every [T₁ Alexandrov space is discrete](../theorems/alexandrov-t1-implies-discrete.md).

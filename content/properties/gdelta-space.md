@@ -16,3 +16,7 @@ forms:
 ## Definition
 
 A **$G_\delta$ space** is a space in which every closed set is a countable intersection of open sets. Equivalently, by taking complements, each open set is a countable union of closed sets.
+
+## Motivation
+
+In a [metrizable](metrizable.md) space every closed set is the intersection of the open sets of points within distance $1/n$ of it, so it is a $G_\delta$ set. This property keeps that conclusion alone. It holds in every [developable](../theorems/developable-implies-gdelta-space.md) space and in every [countable R₀](../theorems/countable-r0-implies-gdelta-space.md) space. Together with [normality](normal.md) it gives [perfect normality](../theorems/normal-gdelta-space-implies-perfectly-normal.md). The [Niemytzki plane](../spaces/niemytzki-plane/index.md) is a $G_\delta$ space that is not normal.

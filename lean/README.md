@@ -2174,7 +2174,9 @@ Q-set), `Universe/Rows` (which makes 2^ℵ₁ = 𝔠), `Universe/Partition` (clo
 Cantor space, CH and 𝔡), `Universe/Borel` (Borel's conjecture, 𝔟 and cov(ℳ)) and
 `Universe/Splitting` (𝔰 ≤ non(ℳ)).
 
-`Forcing/Universe/OpenCells` proves theorems about the assignments still undecided. If
+`Forcing/Universe/OpenCells` proves constraints on the eight assignments
+whose [forcing constructions](../notes/forcing/eight-models/README.md)
+are still to be formalised. If
 cov(ℳ) < 𝔟, a strong measure zero set with fewer than 𝔟 points has no fat subset, up to a countable
 closed cover (`IsStrongMeasureZero.isSigmaScattered`). Such a set satisfies a joint condition with
 every set of fewer than 𝔟 reals (`measure_limsup_strongMeasureZero_eq_zero`). There is no uncountable
@@ -3859,6 +3861,8 @@ construction or its results.
 - `Spaces/BernsteinSequenceGames`: covers of compact sets in the Bernstein sequence space.
 - `Spaces/CantorCubeFaceLimits`: the Cantor cube with limit points for faces.
 - `Spaces/CantorCubeFaceSequences`: the Cantor cube with limits of sequences in faces.
+- `Spaces/CellFan`: the cell fan.
+- `Spaces/CellLadders`: ladders through cells.
 - `Spaces/CondensedLuzin`: condensed Luzin sets.
 - `Spaces/CondensedLuzinDeletion`: condensed Luzin sets with countable deletions.
 - `Spaces/CountableClosureGames`: games on the interval refined by deleting sets with countable closure.
@@ -3871,9 +3875,12 @@ construction or its results.
 - `Spaces/IntervalLeaves`: an interval with uncountably many isolated points attached to each point.
 - `Spaces/IntervalTree`: a tree of countable ordinals with limits of the immediate successors.
 - `Spaces/IsolatedLimitCopies`: copies of a compact space with uncountably many isolated points.
+- `Spaces/LadderFanSum`: sums with the ladder fan.
 - `Spaces/LadderTree`: finite sequences of countable ordinals with a branch for each ladder.
 - `Spaces/LadderTreeCopies`: copies of a compactified tree converging along the ladder tree.
 - `Spaces/LineExtension`: the line extension of a countable T₁ space.
+- `Spaces/LuzinLadderSpace`: a Luzin set refined by ladders.
+- `Spaces/LuzinLadders`: ladders on a Luzin set.
 - `Spaces/MadCofinite`: a maximal almost disjoint family with cofinite neighbourhoods.
 - `Spaces/MengerFilterBernsteinExtensions`: Bernstein extensions of a Menger filter with isolated points.
 - `Spaces/OpcArensSpace`: one-point compactification of Arens space.
@@ -3887,11 +3894,13 @@ construction or its results.
 - `Spaces/RigidLineSpace`: a Noetherian T₁ space whose nonconstant retractions are the identity.
 - `Spaces/SharedRay`: two arcs sharing a ray.
 - `Spaces/SpikedHurewiczSet`: Menger sets with countably many points added off a line.
+- `Spaces/SumLuzin`: a Luzin set with prescribed sums.
 - `Spaces/UltrafilterCollapse`: two sequences with an ultrafilter point.
 - `Spaces/UltrafilterLevelsAnalytic`: the tower of free ultrafilters is not K-analytic.
 - `Spaces/WideSetLayers`: layers of points attached to wide subsets of a Cantor cube.
 - `Theorems/BaireChoquetProduct`: the product of a Baire space and a strongly Choquet space.
 - `Theorems/BoundedCoversProduct`: groupable ω-subcovers in products with Lindelöf P-spaces.
+- `Theorems/CapturingSums`: sums with a space whose compact sets are captured.
 - `Theorems/CompactProductGames`: compact cover games on products with a compact factor.
 - `Theorems/CompactSemiregularRothberger`: compact semiregular Rothberger spaces.
 - `Theorems/CompactlyAnalyticCountable`: k-analytic spaces in which countable sets are closed.
@@ -3899,6 +3908,7 @@ construction or its results.
 - `Theorems/CompactlyAnalyticMeasure`: compact subsets of K-analytic spaces with large images.
 - `Theorems/CompactlyGeneratedLocallyCompactProduct`: products of locally compact and compactly generated spaces.
 - `Theorems/CopiesWithLimit`: copies of a compact space with a limit point.
+- `Theorems/CountableDeletionGames`: selection principles and countable deletions.
 - `Theorems/CountableErrors`: games on spaces determined by a compact space up to countable sets.
 - `Theorems/FilterExtension`: extending a discrete space by points with prescribed filters.
 - `Theorems/FilterSubspaces`: Menger filters as subspaces of Cantor space.

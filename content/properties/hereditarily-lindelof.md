@@ -40,3 +40,7 @@ $U_i$ cover the subspace $\bigcup_i U_i$, so countably many of them do.
 Conversely, if this holds and $U \subseteq X$ is open, every cover of $U$ by
 open subsets of $U$, which are open in $X$, has a countable subfamily with
 union $U$; so every open subspace is Lindelöf.
+
+## Motivation
+
+The [Lindelöf](../theorems/hereditarily-lindelof-implies-lindelof.md) property is not inherited by subspaces: the [Tychonoff plank](../spaces/tychonoff-plank/index.md) is Lindelöf but has subspaces that are not. The hereditary property holds in every [second countable](../theorems/second-countable-implies-hereditarily-lindelof.md) space and in the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md). It has strong consequences for separation, because a [regular hereditarily Lindelöf space is perfectly normal](../theorems/regular-hereditarily-lindelof-implies-perfectly-normal.md). It should be compared with [hereditary separability](hereditarily-separable.md), with which it shares the consequence of [countable spread](../theorems/hereditarily-lindelof-implies-countable-spread.md).

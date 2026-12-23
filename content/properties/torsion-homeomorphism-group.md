@@ -19,3 +19,7 @@ $n \ge 1$ such that $h^n = \mathrm{id}_X$.
 
 Every space with a [finite homeomorphism group](finite-homeomorphism-group.md)
 has a torsion homeomorphism group.
+
+## Motivation
+
+Here every autohomeomorphism becomes the identity when it is repeated often enough, so there are no symmetries like the translations of the [real line](../spaces/real-line/index.md) or the irrational rotations of the [circle](../spaces/circle/index.md). The property holds whenever the [homeomorphism group is finite](../theorems/finite-homeo-implies-torsion-homeo.md), in particular in every [rigid](rigid.md) space. A [discrete space with this property is finite](../theorems/discrete-torsion-homeo-implies-finite.md), since an infinite set has a permutation of infinite order.

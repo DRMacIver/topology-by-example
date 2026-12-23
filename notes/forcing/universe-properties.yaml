@@ -344,7 +344,7 @@ classes:
   statement: 'Every regular hereditarily Lindelöf space has weight at most 𝔠.'
   related: >-
     2264 2547 2585 4070 7892 8057 8164 8438 8566 8958 8976 9001 9221 9492 9503 9538 10104 10790
-    10812 11125 11126 11332
+    10812 11126 11332
 - id: ccc-compacta-separable
   tier: extended
   statement: 'Every countably tight ccc compact Hausdorff space is separable.'

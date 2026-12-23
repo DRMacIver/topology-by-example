@@ -3637,6 +3637,8 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "countable-power"): "all",
     (NONEMPTY, "kolmogorov-quotient"): "all",
     (NONEMPTY, "uniform-cone"): "always",
+    (NONEMPTY, "thin-level-cone"): "always",
+    (NONEMPTY, "thick-level-cone"): "always",
     (NONEMPTY, "wedge"): "always",
     (NONEMPTY, "indiscrete-tail-blowup"): "always",
     (NONEMPTY, "indiscrete-loop-blowup"): "always",
@@ -3657,6 +3659,14 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "bernstein-extension"): "any",
     ("nontrivial", "bernstein-extension"): "any",
     (NONEMPTY, "cofinite-refinement"): "all",
+    (NONEMPTY, "finite-blade-fan"): "always",
+    (NONEMPTY, "countable-blade-fan"): "always",
+    (NONEMPTY, "layered-blade-fan"): "always",
+    (NONEMPTY, "cantor-sheet"): "all",
+    (NONEMPTY, "layered-cantor-sheet"): "all",
+    (NONEMPTY, "square-sheet"): "all",
+    (NONEMPTY, "layered-square-sheet"): "all",
+    (NONEMPTY, "wedge-of-copies"): "all",
 }
 
 _CONDITION_TRANSFERS_BY_OP: dict[str, tuple[tuple[str, str], ...]] = {}

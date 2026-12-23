@@ -44,6 +44,10 @@ interior; hence $\bigcap_{n \in N} G_n$ is dense. $\blacksquare$
 
 [A nonempty Baire space is of second category](../theorems/baire-nonempty-implies-second-category.md).
 
+## Motivation
+
+In a Baire space countably many dense open conditions can be satisfied at once on a dense set, which is the basis of many existence arguments. Every [completely metrizable](../theorems/completely-metrizable-implies-baire.md) space is a Baire space, and so is every [weakly locally compact regular](../theorems/regular-weakly-locally-compact-implies-baire.md) space, in particular every locally compact Hausdorff space. The [rationals](../spaces/rationals/index.md) are not a Baire space, being a countable union of nowhere dense singletons.
+
 ## Conventions
 
 - The name *Baire space* also denotes one particular space,

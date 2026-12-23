@@ -22,3 +22,7 @@ wins if the selected sets cover the whole space.
 
 A space is **strategically Menger** if the second player has a winning strategy.
 The strategy may use the entire history of the play up to that turn.
+
+## Motivation
+
+In the Menger game the second player answers each open cover with finitely many of its members, and here that player has a winning strategy. This strengthens the [Menger](../theorems/strategically-menger-implies-menger.md) property. It holds in every [σ-compact](sigma-compact.md) space, and for [metrizable](../theorems/metrizable-strategically-menger-implies-sigma-compact.md) spaces the converse is true. It is weaker than being [Markov Menger](markov-menger.md), where the strategy uses only the current cover and the turn number, as the [cocountable topology on the reals](../spaces/cocountable-reals/index.md) shows.

@@ -22,3 +22,7 @@ Equivalently, $\mathrm{Homeo}(X)$ acts $2$-transitively on $X$. In particular,
 every strongly $2$-homogeneous space is [bihomogeneous](bihomogeneous.md) and
 [homogeneous](homogeneous.md), and every space with at most one point is
 vacuously strongly $2$-homogeneous.
+
+## Motivation
+
+In a strongly 2-homogeneous space any ordered pair of distinct points can be carried to any other by an autohomeomorphism. In particular two points can be exchanged, so the space is [bihomogeneous](../theorems/strongly-2-homogeneous-implies-bihomogeneous.md) and [homogeneous](homogeneous.md). The [real line](../spaces/real-line/index.md), the [circle](../spaces/circle/index.md) and the [sphere](../spaces/sphere/index.md) have the property. The [disjoint sum of two planes](../spaces/two-planes/index.md) is bihomogeneous but does not have it, because a pair in one plane cannot be carried to a pair in different planes.
