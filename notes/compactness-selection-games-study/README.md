@@ -95,10 +95,10 @@ games and the strong Choquet property hold for an Alexandroff duplicate exactly 
 
 ## Is every k-Menger $k_1$-space σ-compact?
 
-If ZFC is consistent, it does not prove it, since ◇ is consistent relative to ZFC. Under ◇ the catalogue has six Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
-`tower-fan`, `coloured-ladder-fan`, `single-selection-fan`, `labelled-ladders` and `escaping-strip`. The first two
-are zero-dimensional and Hausdorff. So the 1,194 candidates of the longest obligation cannot all be excluded by
-one theorem. These spaces and sums with them realise 146 under ◇. The other 1,048 have no recorded example, even
+If ZFC is consistent, it does not prove it, since ◇ is consistent relative to ZFC. Under ◇ the catalogue has eight Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
+`tower-fan`, `ladder-fan-plus-cell-fan`, `luzin-ladder-set`, `coloured-ladder-fan`, `single-selection-fan`,
+`labelled-ladders` and `escaping-strip`. The first four are Hausdorff, and the first three zero-dimensional. So the 1,194 candidates of the longest obligation cannot all be excluded by
+one theorem. These spaces and sums with them realise 428 under ◇. The other 766 have no recorded example, even
 under ◇. Some may follow from unknown values: ten for `labelled-ladders`, coherent and $k_2$ for `escaping-strip`,
 and k-Rothberger for `coloured-ladder-fan`. The rest need further examples.
 
@@ -109,7 +109,7 @@ Whether ZFC proves that a counterexample exists is not settled here. What is kno
   analytic (`compact-traces-analytic-dichotomy`), hence not countably generated.
 
 So a model of the dichotomy in which all such traces are analytic would make the statement independent. No such model
-is recorded, and none is claimed. All six examples assume ◇. Informally, ◇ contradicts the dichotomy on $\omega_1$: the argument of
+is recorded, and none is claimed. All eight examples assume ◇. Informally, ◇ contradicts the dichotomy on $\omega_1$: the argument of
 `stationary-escape-dichotomy` applies to the sets $R_\alpha$ of `ladder-fan`. That remark is not a recorded theorem.
 A construction in ZFC would have to work where the dichotomy holds.
 
@@ -123,7 +123,7 @@ independent. The other 662 have no example under any axiom here. They contain on
 | Combination | Candidates |
 | --- | ---: |
 | Menger, not ω-Menger, with groupable ω-subcovers | 480 |
-| $k_2$, k-Menger, not strategically Menger | 108 |
+| $k_2$, k-Menger, not strategically Menger | 38 |
 | $k_1$, k-Menger, not k-Rothberger | 75 |
 
 The counts overlap, and the table is not a complete cover. For the first line, `special-luzin-set` and
@@ -137,7 +137,7 @@ uv run python -m topology_by_example.rows gaps compactness-selection-games --sta
 
 ## Rothberger spaces that are not ω-Rothberger
 
-These were 741 candidates without an example. Under CH `sum-luzin-set` and `sum-luzin-deletion` realise 231 of them, all without
+These were 741 undecided candidates: no example under any axiom here, and not excluded by the Miller principles. Under CH `sum-luzin-set` and `sum-luzin-deletion` realise 231 of them, all without
 groupable ω-subcovers. 510 remain: 360 with groupable ω-subcovers and 150 without.
 
 - σ-compact and, more generally, strategically Menger examples are excluded by the recorded theorems.
@@ -166,7 +166,8 @@ Three constructions account for the 542 combinations added after the Luzin sets.
 
 Open directions, with the number of combinations that each space would settle together with sums, by simulation:
 
-- Rothberger, ω-Menger and groupable, but not ω-Rothberger: no example is known, and nothing refutes the 600 candidates.
+- Rothberger, ω-Menger and groupable, but not ω-Rothberger: no example is known, and nothing refutes the 360 candidates. (The other 240
+  that are Rothberger and groupable but not ω-Rothberger are not ω-Menger, and fail under the Miller principles.)
   Up to 599. A zero-dimensional example seems impossible by an informal argument that has not been written out or
   checked. A Hausdorff example would then have to be nonregular.
 - k-Menger and σ-compact but not k-Rothberger, with a winning strategy: up to 294.
