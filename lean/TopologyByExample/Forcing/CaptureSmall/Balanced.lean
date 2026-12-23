@@ -197,7 +197,7 @@ theorem ae_splits (hG : IsEvent m G) (hH : IsEvent m H)
 /-- At almost every point, every infinite subset of `ω` in the extension is split by some
 row of the ground-model family. -/
 theorem ae_split_row (D : DenseEvents m) (C : Coins m) (d : Pairing M.carrier)
-    {x : ZFSet.{u}} (hx : Columns M.carrier x) (h : Avoiding M.carrier listWidth x) :
+    {x : ZFSet.{u}} (hx : RandomColumns M.carrier x) (h : Avoiding M.carrier listWidth x) :
     ∀ᵐ r ∂m.μ, ∀ hG : IsGeneric P (m.pointFilter r),
       ∀ Y ∈ (M.extend P hG).carrier, IsInfiniteSubOmega Y →
       ∃ l ∈ aleph1In M.carrier,

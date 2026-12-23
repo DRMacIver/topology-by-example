@@ -79,7 +79,7 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {m : MeasureRep.{u, v} M.car
 
 /-- The selected bits form a definable relation in almost every generic extension. -/
 private theorem ae_along_def (C : Coins m) (d : Pairing M.carrier)
-    {x : ZFSet.{u}} (hx : Columns M.carrier x) :
+    {x : ZFSet.{u}} (hx : RandomColumns M.carrier x) :
     ∀ᵐ r ∂m.μ, ∀ hG : IsGeneric P (m.pointFilter r),
       Definable2 (M.extend P hG).carrier (fun l n ↦ r ∈ along C d x l n) := by
   filter_upwards [C.event.trace omega_mem] with r hr hG

@@ -95,7 +95,7 @@ theorem no_tree (hit : ∀ X ∈ W, X ⊆ slots (aleph1In W) →
     ∃ V : Set ZFSet.{u}, ∃ _ : TransitiveModel V, V ⊆ W ∧ aleph1In W = aleph1In V ∧
       X ∈ V ∧ Used V W X) : ¬ ExistsBinarySouslinTreeIn W := by
   rintro ⟨S, hs, ht⟩
-  obtain ⟨L, hL⟩ := labels hs ht
+  obtain ⟨L, hL⟩ := exists_level_labels hs ht
   obtain ⟨π, H⟩ := hL.numbered
   let X := encode (aleph1In W) π
   obtain ⟨V, _, h, ho, hx, used⟩ := hit X (encode_mem aleph1In_mem H.table) encode_sub

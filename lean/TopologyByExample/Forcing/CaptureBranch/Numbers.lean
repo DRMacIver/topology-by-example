@@ -95,7 +95,7 @@ structure Labels (V : Set ZFSet.{u}) [TransitiveModel V] (S L : ZFSet.{u}) : Pro
   level : ∀ α ∈ aleph1In V, Numbers S α (apply L α)
 
 /-- Number all levels simultaneously. -/
-theorem labels (hs : S ∈ V) (h : IsBinarySouslinTreeIn V S) : ∃ L, Labels V S L := by
+theorem exists_level_labels (hs : S ∈ V) (h : IsBinarySouslinTreeIn V S) : ∃ L, Labels V S L := by
   obtain ⟨L, hl, -, hh⟩ := exists_selector_of_definable aleph1In_mem
     (powersetIn_mem (prod_mem omega_mem (prod_mem hs omega_mem))) (numbers_def hs)
     fun _ ha ↦ numbers hs h ha

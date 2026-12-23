@@ -168,13 +168,13 @@ theorem trace (h : IsEvent m A) (hZ : Z ∈ M.carrier) :
 end IsEvent
 
 /-- The measure of event `z` exceeds `b * j / k`, in a form with set-valued parameters. -/
-@[expose] def Above (m : MeasureRep.{u, v} M.carrier P) (A : ZFSet.{u} → Set m.X) (b : ℕ)
+@[expose] def MeasureAbove (m : MeasureRep.{u, v} M.carrier P) (A : ZFSet.{u} → Set m.X) (b : ℕ)
     (z k j : ZFSet.{u}) : Prop :=
   ∃ K J : ℕ, k = zfNat K ∧ j = zfNat J ∧ (b : ℝ) * J < K * m.μ.real (A z)
 
 /-- Interpret a comparison at natural number arguments. -/
 theorem above_iff {b k j : ℕ} {z : ZFSet.{u}} :
-    Above m A b z (zfNat k) (zfNat j) ↔ (b : ℝ) * j < k * m.μ.real (A z) := by
+    MeasureAbove m A b z (zfNat k) (zfNat j) ↔ (b : ℝ) * j < k * m.μ.real (A z) := by
   refine ⟨fun ⟨K, J, hk, hj, h⟩ ↦ ?_, fun h ↦ ⟨k, j, rfl, rfl, h⟩⟩
   rwa [zfNat_injective hk, zfNat_injective hj]
 
@@ -188,7 +188,7 @@ private theorem condition_le (m : MeasureRep.{u, v} M.carrier P) (b : ℕ) :
   simp only [P.one_mem_P, m.measure_one, mul_one, true_and]
 
 /-- Rational lower cuts of measures of definable events are definable. -/
-theorem IsEvent.above (h : IsEvent m A) (b : ℕ) : Definable3 M.carrier (Above m A b) := by
+theorem IsEvent.above (h : IsEvent m A) (b : ℕ) : Definable3 M.carrier (MeasureAbove m A b) := by
   obtain ⟨F, hF, hr⟩ := h.regular
   have hc := condition_le m b
   have hP := P.P_mem
@@ -199,8 +199,8 @@ theorem IsEvent.above (h : IsEvent m A) (b : ℕ) : Definable3 M.carrier (Above 
       ∃ p ∈ P.P, F z p ∧ ¬ D p k j) := by zfdef [hF, hd]
   refine hdef.of_iff fun ρ hρ ↦ ?_
   change (ρ 1 ∈ ZFSet.omega ∧ ρ 2 ∈ ZFSet.omega ∧ ∃ p ∈ P.P, F (ρ 0) p ∧ ¬ D p (ρ 1) (ρ 2)) ↔
-    Above m A b (ρ 0) (ρ 1) (ρ 2)
-  have key (k j : ℕ) : Above m A b (ρ 0) (zfNat k) (zfNat j) ↔
+    MeasureAbove m A b (ρ 0) (ρ 1) (ρ 2)
+  have key (k j : ℕ) : MeasureAbove m A b (ρ 0) (zfNat k) (zfNat j) ↔
       ∃ p ∈ P.P, F (ρ 0) p ∧ ¬ D p (zfNat k) (zfNat j) := by
     rw [above_iff, ← measureReal_congr (hr _ (hρ 0)).2, ← Nat.cast_mul,
       ← MeasureRep.prob, m.lt_prob_iff (hr _ (hρ 0)).1, Nat.cast_mul]
@@ -245,7 +245,7 @@ theorem IsEvent.greater (h : IsEvent m A) (h' : IsEvent m B) (b : ℕ) :
   have hA := h.above b
   have hB := h'.above 1
   have hd : Definable1 M.carrier (fun z ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ j ∈ ZFSet.omega.{u},
-      Above m A b z k j ∧ ¬ Above m B 1 z k j) := by zfdef [hA, hB]
+      MeasureAbove m A b z k j ∧ ¬ MeasureAbove m B 1 z k j) := by zfdef [hA, hB]
   refine hd.of_iff fun ρ _ ↦ ?_
   beta_reduce
   rw [mul_lt_iff_exists measureReal_nonneg]

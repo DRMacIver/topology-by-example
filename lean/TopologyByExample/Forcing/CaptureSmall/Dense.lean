@@ -115,12 +115,12 @@ theorem DenseEvents.exists_codes (D : DenseEvents m) (h : IsEvent m A) (hZ : Z �
   have hc := hC.above 1
   have h1 : zfNat.{u} 1 ∈ M.carrier := trans omega_mem (zfNat_mem_omega 1)
   let R (y c : ZFSet.{u}) := ∃ z ∈ Z, ∃ n ∈ ZFSet.omega.{u}, y = ZFSet.pair z n ∧
-    ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair n k ∈ σ ∧ ¬ Above m C 1 (ZFSet.pair z c) k (zfNat 1)
+    ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair n k ∈ σ ∧ ¬ MeasureAbove m C 1 (ZFSet.pair z c) k (zfNat 1)
   have hr : Definable2 M.carrier R := by unfold R; zfdef [hc]
   have key (z) (hz : z ∈ Z) (n : ℕ) (c) (hc : c ∈ D.codes) :
       R (ZFSet.pair z (zfNat n)) c ↔ m.μ.real (A z ∆ D.sets c) ≤ (2⁻¹ : ℝ) ^ n := by
     have hq : R (ZFSet.pair z (zfNat n)) c ↔
-        ¬ Above m C 1 (ZFSet.pair z c) (zfNat (2 ^ n)) (zfNat 1) := by
+        ¬ MeasureAbove m C 1 (ZFSet.pair z c) (zfNat (2 ^ n)) (zfNat 1) := by
       refine ⟨?_, fun h ↦ ⟨z, hz, _, zfNat_mem_omega n, rfl, _, zfNat_mem_omega _, hw.val n, h⟩⟩
       rintro ⟨z', _, n', _, hp, k, _, hk, h⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp

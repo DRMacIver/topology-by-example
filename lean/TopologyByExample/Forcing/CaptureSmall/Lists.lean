@@ -129,13 +129,13 @@ private theorem exists_bias_test (D : DenseEvents m) (C : Coins m) (d : Pairing 
   have ht := hA.greater (hA.inter hH) 4
   have hf := hA.greater (hA.inter hH.compl) 4
   let R (n z : ZFSet.{u}) := (∃ k ∈ ZFSet.omega.{u}, ZFSet.pair n k ∈ σ ∧
-    Above m A 1 z k (zfNat 1)) ∧
+    MeasureAbove m A 1 z k (zfNat 1)) ∧
     ((↑(4 : ℕ) : ℝ) * m.μ.real (A z ∩ H z) < m.μ.real (A z) ∨
      (↑(4 : ℕ) : ℝ) * m.μ.real (A z ∩ (H z)ᶜ) < m.μ.real (A z))
   refine ⟨R, by unfold R; zfdef [hp, ht, hf], ?_⟩
   intro c hc N n a
   have he (z : ZFSet.{u}) :
-      (∃ k ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat n) k ∈ σ ∧ Above m A 1 z k (zfNat 1)) ↔
+      (∃ k ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat n) k ∈ σ ∧ MeasureAbove m A 1 z k (zfNat 1)) ↔
       1 < (2 : ℝ) ^ n * m.μ.real (A z) := by
     constructor
     · rintro ⟨k, -, hk, h⟩
@@ -243,7 +243,7 @@ least a quarter whenever the event has non-negligible probability. -/
 
 /-- Selection along a row gives definable events. -/
 theorem isEvent_along (C : Coins m) (d : Pairing M.carrier) {x l : ZFSet.{u}}
-    (hx : Columns M.carrier x) (hl : l ∈ aleph1In M.carrier) : IsEvent m (along C d x l) := by
+    (hx : RandomColumns M.carrier x) (hl : l ∈ aleph1In M.carrier) : IsEvent m (along C d x l) := by
   have hx' := hx.mem
   have hl' := trans aleph1In_mem hl
   have hd := d.mem
@@ -255,7 +255,7 @@ theorem measurableSet_along (C : Coins m) (d : Pairing M.carrier) (x l n : ZFSet
 
 /-- Some row of the ground-model family yields balanced coins for any given name. -/
 theorem exists_balanced (D : DenseEvents m) (C : Coins m) (d : Pairing M.carrier)
-    {x : ZFSet.{u}} (hx : Columns M.carrier x) (h : Avoiding M.carrier listWidth x)
+    {x : ZFSet.{u}} (hx : RandomColumns M.carrier x) (h : Avoiding M.carrier listWidth x)
     (hG : IsEvent m G) (hm : ∀ j, MeasurableSet (G j)) :
     ∃ l ∈ aleph1In M.carrier, Balanced D G (along C d x l) := by
   obtain ⟨S, hS, hbad⟩ := exists_bias_slalom D C d hG hm

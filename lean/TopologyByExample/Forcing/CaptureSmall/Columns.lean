@@ -271,7 +271,7 @@ private theorem exists_table (hsub : X ⊆ omegaFunsIn V) (hw : Width V s σ)
     Nat.lt_succ_of_le (hm ⟨(i, t), ⟨zfNat_subset_iff.mp hin, ht'⟩, rfl⟩)⟩
 
 /-- A sequence of length `ω₁` of functions into `ω`. -/
-structure Columns (V : Set ZFSet.{u}) [TransitiveModel V] (x : ZFSet.{u}) : Prop where
+structure RandomColumns (V : Set ZFSet.{u}) [TransitiveModel V] (x : ZFSet.{u}) : Prop where
   /-- The sequence is coded in the model. -/
   mem : x ∈ V
   /-- Each coordinate of each row has a unique value. -/
@@ -285,7 +285,7 @@ private theorem exists_columns (hX : X ∈ V) (hsub : X ⊆ omegaFunsIn V)
     (hu : ∀ l ∈ aleph1In V, ∀ i ∈ ZFSet.omega.{u}, ∀ a ∈ X, ∀ b ∈ X,
       R l i a → R l i b → a = b)
     (hC : C ∈ V) (hCI : IsInjection (finSeqs ZFSet.omega) ZFSet.omega C) :
-    ∃ x, Columns V x ∧ ∀ l ∈ aleph1In V, ∀ n : ℕ, ∀ c,
+    ∃ x, RandomColumns V x ∧ ∀ l ∈ aleph1In V, ∀ n : ℕ, ∀ c,
       ZFSet.pair l (ZFSet.pair (zfNat n) c) ∈ x →
       ∃ T ∈ finSeqs ZFSet.omega.{u}, ZFSet.pair T c ∈ C ∧ Table X σ f d R l (zfNat n) T := by
   have hω := omega_mem (M := V)
@@ -333,7 +333,7 @@ private theorem exists_columns (hX : X ∈ V) (hsub : X ⊆ omegaFunsIn V)
 of the specified width, on all sufficiently late rows. -/
 theorem columns_of_meagreCovering (hc : MeagreCoveringEqAleph1In V)
     (hb : ¬ BoundingNumberEqAleph1In V) (hw : Width V s σ) :
-    ∃ x, Columns V x ∧ Avoiding V s x := by
+    ∃ x, RandomColumns V x ∧ Avoiding V s x := by
   by_contra h
   refine Covering.not_meagreCoveringEqAleph1In_of_exists_predicts hb ?_ hc
   intro X hX hsub hX1 f hf

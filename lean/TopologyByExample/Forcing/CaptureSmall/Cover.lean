@@ -90,7 +90,7 @@ private theorem heavy_slalom (hA : IsEvent m A) (hm : ∀ z, MeasurableSet (A z)
   have hc := hA.above 1
   have h1 := nat_mem (V := M.carrier) 1
   let R (n a : ZFSet.{u}) := ∃ k ∈ ZFSet.omega.{u}, ZFSet.pair n k ∈ σ ∧
-    Above m A 1 (ZFSet.pair n a) k (zfNat 1)
+    MeasureAbove m A 1 (ZFSet.pair n a) k (zfNat 1)
   let S := ZFSet.pairSep R ZFSet.omega ZFSet.omega
   have hs : S ∈ M.carrier := pairSep_mem (by unfold R; zfdef [hc]) hω hω
   have he {n : ℕ} {a : ZFSet.{u}} : ZFSet.pair (zfNat n) a ∈ S ↔
@@ -143,7 +143,7 @@ private theorem exists_disjoint (hA : IsEvent m A) (hm : ∀ z, MeasurableSet (A
 
 /-- For a fixed family of mutually exclusive events, every sufficiently late column almost
 surely misses the selected value eventually. -/
-private theorem ae_avoid (hx : Columns M.carrier x)
+private theorem ae_avoid (hx : RandomColumns M.carrier x)
     (h : Avoiding M.carrier (fun n ↦ 2 ^ n) x)
     (hA : IsEvent m A) (hm : ∀ z, MeasurableSet (A z))
     (hd : ∀ n : ℕ, ∀ a ∈ ZFSet.omega.{u}, ∀ b ∈ ZFSet.omega.{u}, a ≠ b →
@@ -170,7 +170,7 @@ private theorem ae_avoid (hx : Columns M.carrier x)
 /-- A definable relation is read as a slalom of width one only on points at which the
 disjoint refinement gives the same values. -/
 private theorem ae_avoid_read (m : MeasureRep.{u, v} M.carrier P)
-    (hx : Columns M.carrier x) (h : Avoiding M.carrier (fun n ↦ 2 ^ n) x) :
+    (hx : RandomColumns M.carrier x) (h : Avoiding M.carrier (fun n ↦ 2 ^ n) x) :
     ∀ᵐ r ∂m.μ, ∀ E ∈ M.carrier,
       (∀ p q z, P.Le q p → ZFSet.pair p z ∈ E → ZFSet.pair q z ∈ E) →
       ∃ ξ ∈ aleph1In M.carrier, ∀ l ∈ aleph1In M.carrier, ξ ⊆ l →
