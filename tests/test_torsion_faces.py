@@ -6,7 +6,7 @@ import json
 import pytest
 
 from topology_by_example.cube_recipes import additional_suppliers, replay_many
-from topology_by_example.finite_sums import EULER, FG, HFPP
+from topology_by_example.finite_sums import EULER, FG, HFPP, sum_laws
 from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
 from topology_by_example.torsion_faces import (
     BALANCED, CORRECTIONS, FIVE, NINE, FiniteCorrections, euler_value, variants,
@@ -37,9 +37,11 @@ def test_torsion_without_weak_lindelofness(real_content):
 
 
 @pytest.mark.integration
-def test_thirty_projections(real_content):
+def test_sixty_projections(real_content):
     seed = json.loads((Path(__file__).parents[1] / "notes/full-cubes/orbit-h34.json").read_text())
-    certificates = list(variants(seed))
+    certificates = list(variants(seed, weight=True))
+    density = list(variants(seed))
+    assert len(density) == 30 and all(c in certificates for c in density)
     original = list(variants(seed, original=True))
     assert len(original) == 20 and all(c in certificates for c in original)
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
@@ -47,7 +49,24 @@ def test_thirty_projections(real_content):
                              ("four-square-suspension-wedge", "signed")):
             proofs = (dict(c, marker=marker, euler=mode) for c in certificates)
             cubes = {frozenset(c) for c in replay_many(engine, proofs)}
-            assert len(cubes) == 30 and all(len(cube) == 34 for cube in cubes)
+            assert len(cubes) == 60 and all(len(cube) == 34 for cube in cubes)
+            assert sum("weight-at-most-c" in cube for cube in cubes) == 30
+
+
+@pytest.mark.integration
+def test_beta_nat_neutral_faces(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    seed = json.loads((directory / "orbit-h34.json").read_text())
+    del seed["changes"]["radial"]
+    fixed = {"pseudoradial": True, "contains-beta-nat": False}
+    seed["preserve"] = list(fixed)
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        assert sum_laws(engine, tuple(fixed)) == fixed
+        faces = {frozenset(row) for row in replay_many(engine, variants(seed, weight=True))}
+    assert len(faces) == 60
+    assert all(len(face) == 33 and face.isdisjoint(fixed) for face in faces)
+    original = json.loads((directory / "swaps35.json").read_text())["contains-beta-nat"]
+    assert len(original) == 6 and set(map(frozenset, original)) <= {f | frozenset(fixed) for f in faces}
 
 
 @pytest.mark.integration

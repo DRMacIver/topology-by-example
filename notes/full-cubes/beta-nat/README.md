@@ -11,6 +11,20 @@ countable extent by limit point compactness or a closed discrete subset of size 
 under `contains-beta-nat` in [swaps35.json](../swaps35.json). The claims below are for the version with quasi-sober and
 countable extent.
 
+## A common face of sixty candidate cubes
+
+We can also start from any of the [sixty orbit cubes](../torsion.md#sixty-projections-of-one-family).
+Drop radiality and add the same two properties. Keep pseudoradiality true and
+the presence of a copy of βℕ false. Every assignment to the other 33 properties
+is then realised. In the [orbit construction](../orbit-h34.json), omit the summand
+for radiality. The remaining summands, the marker and the Euler corrections all
+have the two required values. Both values are preserved under finite disjoint sums.
+
+The [replay](../../../tests/test_torsion_faces.py) checks these 60 faces, one for
+each choice of the diagonal, sobriety, extent and density or weight coordinates.
+It gives no conclusion for the other three choices of the two fixed signs.
+The six original sets of 35 above occur among these sixty.
+
 ## The two missing spaces
 
 The *neutral* value of a property is true, except for the H-space property, having an isolated point and
@@ -41,3 +55,4 @@ space. For (a) the case 𝔟 ≤ 𝔰 is open, which includes CH.
 "Checked" means that a separate agent rederived the proof. None of the paper proofs is in Lean.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+The common-face calculation was added by Codex (OpenAI’s GPT-6) under the direction of Evgenii Pavlov.

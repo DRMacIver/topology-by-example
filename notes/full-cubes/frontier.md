@@ -3,8 +3,8 @@
 **The search stopped on 22 December 2026 with the largest size known to lie
 between 34 and 42.** A maximum-size full cube has not been established.
 
-* **34 is reached.** We know [36 full cubes of size 34](maximality.md), and none of them
-  can be extended by any of the 312 recorded properties. For six of them
+* **34 is reached.** We know [72 full cubes of size 34](maximality.md), and none of them
+  can be extended by any of the 312 counted properties. For the twelve with countable tightness
   this assumes that the Proper Forcing Axiom is consistent, which is known
   from a supercompact cardinal. The implications are in Lean, and combining them is a computation.
 * **43 is impossible**, by a [SAT calculation](projection-bound.md) on the theorems recorded then.
@@ -27,12 +27,13 @@ A larger cube must use a different set of properties. These routes were tried.
 | exchange cardinality at most $2^{\mathfrak c}$ for exactly $2^{\mathfrak c}$ and a torsion homeomorphism group | open, about 24 spaces missing, and one for exactly $2^{\mathfrak c}$ |
 | exchange a closed discrete subset of size continuum for pseudonormal and D-space | open, about 25 spaces missing |
 
-The last four rows start from the [six cubes with countable tightness](maximality.md#six-cubes-with-countable-tightness).
+The last four rows start from the six [countable tightness cubes](maximality.md#twelve-cubes-with-countable-tightness)
+that observe density at most $\mathfrak c$.
 We tested the sets of 35 obtained from these by dropping one property and adding two.
 After the recorded theorems and the implications from PFA and V = L (some only on paper), only
 [14 sets](swaps35.json) remain, six in each of the third and fourth rows and two in the
-last. This list of exclusions was not checked separately, and the same test was not run
-from the other thirty cubes. Passing it does not show that a set is full.
+last. This list of exclusions was not checked separately. The count covers only those six
+starting cubes. Passing the test does not show that a set is full.
 
 The numbers in the last two rows come from a search of 47,742 indexed products and
 extensions. Many of the values involved are unknown, not false, so the numbers may fall. In the
@@ -53,14 +54,15 @@ missing patterns of any new candidate against PFA and V = L before looking for e
 ## Counts and bounds
 
 The [34-cube](orbit-h34.json) gives $2^{34}=17{,}179{,}869{,}184$
-assignments. There are [twenty choices](growth.md#the-h-space-extension-to-34)
-of the coordinates. Some of their rows can be realised by the same space.
+assignments. The [original twenty choices](growth.md#the-h-space-extension-to-34)
+of coordinates now extend to [sixty](torsion.md#sixty-projections-of-one-family).
+The same space can realise rows on several of these projections.
 Counting [disjoint families of profiles](growth.md#counting-separately-by-the-h-space-property)
 instead gives at least **372,665,012,104** profiles using several projections.
 Do not add this number to the cube count or to a separate count of known spaces
 without controlling the overlap.
 
-**The maximum over all 312 properties is still between 34 and 42.**
+**The maximum over all 312 counted properties is still between 34 and 42.**
 The following are different searches.
 
 * At `160b90e49` the construction search from the empty cube reaches
@@ -241,4 +243,5 @@ no extensions left, so a general search would resume the unrestricted branch and
 bound from smaller validated faces.
 
 This note was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
-the direction of David R. MacIver.
+the direction of David R. MacIver. Codex (OpenAI’s GPT-6) updated the cube counts under the
+direction of Evgenii Pavlov.

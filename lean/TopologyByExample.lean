@@ -5043,8 +5043,10 @@ public import TopologyByExample.Spaces.UpperSetSumExtent
 public import TopologyByExample.Theorems.FiniteSubsetExtent
 public import TopologyByExample.Theorems.OrbitPiCardinality
 public import TopologyByExample.Theorems.PrivateSize
+public import TopologyByExample.Theorems.PrivateWeight
 public import TopologyByExample.Theorems.PrivateWeaklyLindelof
 public import TopologyByExample.Theorems.UnmarkedEuler
+public import TopologyByExample.Theorems.WellBasedWeight
 public import TopologyByExample.Theorems.OrderConnectedIntervals
 public import TopologyByExample.Theorems.OrderCovers
 public import TopologyByExample.Theorems.OrderExtra
@@ -5804,6 +5806,7 @@ public import TopologyByExample.Theorems.CapturingSums
 public import TopologyByExample.Spaces.LuzinLadders
 public import TopologyByExample.Spaces.SumLuzin
 public import TopologyByExample.Spaces.TaggedRationalCurve
+public import TopologyByExample.Spaces.TaggedRationalCurveWeight
 public import TopologyByExample.Spaces.TaggedSpace.Basic
 public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
 public import TopologyByExample.Spaces.TaggedSpace.Properties

@@ -5,7 +5,7 @@ extension and his work on [Euler corrections](growth.md#a-five-point-euler-corre
 We use his certificates as inputs. The aim is to test individual faces
 even when one obstruction rules out the full extension.
 
-## Thirty projections of one family
+## Sixty projections of one family
 
 In the [orbit construction](orbit-h34.json), each change of sign comes
 from adjoining a particular space to a disjoint sum. Sometimes the
@@ -14,17 +14,22 @@ leave those properties alone. We may choose which of them to observe.
 
 The five diagonal choices and the two choices of quasi-sobriety or
 well-filteredness in the [original construction](growth.md#the-h-space-extension-to-34)
-combine independently with three choices for the extent coordinate.
+combine independently with the following choices.
 
-Observe countable extent, limit point compactness or the existence
-of a closed discrete subset of size continuum. In the
-[paired fan with wings](../../content/spaces/paired-fan-wings/closed-discrete-continuum.md)
-the endpoints in the base form such a set. A closed point of the
-other factor gives a [closed copy in the product](../../content/theorems/product-closed-discrete-continuum.md).
-The new coordinate uses disjunction under sums, reversing the neutral
-sign compared with countable extent.
+* Observe countable extent, limit point compactness or the existence
+  of a closed discrete subset of size continuum. In the
+  [paired fan with wings](../../content/spaces/paired-fan-wings/closed-discrete-continuum.md)
+  the endpoints in the base form such a set. A closed point of the
+  other factor gives a [closed copy in the product](../../content/theorems/product-closed-discrete-continuum.md).
+  The new coordinate uses disjunction under sums, reversing the neutral
+  sign compared with countable extent.
+* Observe density or weight at most the continuum. The one extra
+  estimate needed is the [weight bound for well-based spaces](../../content/theorems/well-based-cardinality-weight.md),
+  applied to the [shared interval](../../content/spaces/shared-fortissimo-interval/index.md).
+  At each point a chain of neighbourhoods can be reduced to at most
+  one choice per point of the space.
 
-This gives $5\cdot2\cdot3=30$ distinct sets of 34 coordinates.
+This gives $5\cdot2\cdot3\cdot2=60$ distinct sets of 34 coordinates.
 Each has $2^{34}$ assignments. The sets of witnesses can overlap.
 
 ## Why torsion cannot be the next coordinate
@@ -33,7 +38,9 @@ The [graph of a homeomorphism on a π-base](../../content/theorems/semiregular-t
 excludes an assignment on just six properties. Every choice above
 observes semiregularity, countable π-character, finitely many orbits
 and cardinality at most $2^{\mathfrak c}$. Each also observes density
-at most $\mathfrak c$. Set these first three properties and the density bound
+or weight at most $\mathfrak c$. Either bound
+[implies the density bound](../../content/theorems/weight-at-most-c-implies-density-at-most-c.md).
+Set these first three properties and the density or weight bound
 to true, and the cardinality bound to false. Every witness has a
 homeomorphism of infinite order. The key information about a homeomorphism
 is which basic rectangles meet its graph. That relation determines the
@@ -116,7 +123,8 @@ obstruction. To study smaller faces independently, the following commands
 check every sign pattern on each distinct face containing torsion.
 The reports include the witnesses supplied by finite corrections and
 the assignments still missing. An exclusion lists its forbidden signs
-and any additional assumptions separately.
+and any additional assumptions separately. For example, when weight
+is observed, [three signs already suffice](../../content/theorems/weight-at-most-c-torsion-homeomorphism-group-implies-cardinality-at-most-2-to-c.md).
 A missing witness alone gives no exclusion.
 
 ~~~sh
