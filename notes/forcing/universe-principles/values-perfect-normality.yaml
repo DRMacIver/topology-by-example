@@ -161,9 +161,10 @@ variants:
 - {id: coding-partition-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, section 5.5(a), and perfect-normality-9.md with the repairs of perfect-normality-check-13.md, cell 11P Q S'}
 - {id: coding-nopartition-no-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, ~Pa, ~Co, L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, section 5.4(b), theorem B, with the repairs of perfect-normality-check-13.md, cell 11 Q S'}
 - {id: coding-partition-no-compact-l-space, values: '~BN, ~X, D, ~C, ~Hu, ~Me, ~R, M, ~E, ~Z, O, Pa, ~Co, L, ~K', kind: paper, checked: true, source: 'perfect-normality-12.md, section 5.5(b), theorem B, with the repairs of perfect-normality-check-13.md, cell 11P Q S'}
-# perfect-normality-11.md, theorem 4.1; not checked
-- {id: gently-miller-wide-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, source: 'perfect-normality-11.md, theorem 4.1, cell 9 power S'}
-- {id: gently-miller-wide-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, source: 'perfect-normality-11.md, theorem 4.1, cell 9 plain S'}
+# perfect-normality-11.md, theorem 4.1
+- {id: gently-miller-wide-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-11.md, theorem 4.1, confirmed in perfect-normality-check-14.md, section A5, cell 9 power S'}
+- {id: gently-miller-wide-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, N, ~K', kind: paper, checked: true, source: 'perfect-normality-11.md, theorem 4.1, confirmed in perfect-normality-check-14.md, section A5, cell 9 plain S'}
+- {id: precaliber-martin-compact-l-space, values: '~BN, C, TC, ~Co, ~O, ~L', kind: paper, checked: true, source: 'perfect-normality-14.md 1.1 to 1.5 as repaired in perfect-normality-check-15.md: finite-support iteration over CH of posets of precaliber aleph1; ~L also follows from ~O'}
 # models with a hit system (last section of ostaszewski-lean-notebook.md), confirmed with the repairs of ostaszewski-check-2.md.
 # The values N, K were already recorded in these 16 rows; this is a second proof, by countable supports only.
 - {id: hit-mathias-cohen-tree-power, values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 1 power T'}
@@ -182,6 +183,9 @@ variants:
 - {id: hit-laver-tree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Pa, ~Co, ~L, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B plain T'}
 - {id: hit-laver-notree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B power S'}
 - {id: hit-laver-notree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, ~N, ~K', kind: paper, checked: true, source: 'ostaszewski-lean-notebook.md, group 2, confirmed in ostaszewski-check-2.md, cell 6B plain S'}
+# weak-diamond-more.md, theorem 2.3
+- {id: pi-character-qset-borel-nosouslin, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 2.3, confirmed in perfect-normality-check-14.md, section B3, cell 2B Q S'}
+- {id: pi-character-qset-measured-nosouslin, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 2.3, confirmed in perfect-normality-check-14.md, section B3, cell 6B Q S'}
 principles:
 - {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
 - {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}

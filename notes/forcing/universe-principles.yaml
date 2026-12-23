@@ -47,6 +47,7 @@ principles:
 - {code: MF, name: 'an injection without uncountable monotone restriction', lean: ExistsMonotoneFreeInjection, model: MonotoneFreeInjectionIn.exists_sentence}
 - {code: DL, name: 'd_cl(omega1) <= c', lean: NSVTowers.ClubDominatingContinuum, model: ClubDominatingContinuumIn.exists_sentence}
 - {code: BE, name: 'b = c', lean: 'boundingNumber = continuum', model: BoundingNumberEqContinuumIn.exists_sentence}
+- {code: FB, name: free or bounded sets for relations on omega_1, lean: OrdinalCombinatorics.FreeOrBounded, model: FreeOrBoundedIn.exists_sentence}
 - {code: NE, name: 'cov(N) = c', lean: 'nullCoveringNumber = continuum', model: NullCoveringEqContinuumIn.exists_sentence}
 - {code: NB, name: 'no tower of length omega2', lean: 'not ExistsTowerOfLength (aleph 2)', model: NoTowerOfLengthOmegaTwoIn.exists_sentence}
 - {code: SC, name: 'splitting columns', lean: SplittingColumns, model: SplittingColumnsIn.exists_sentence}

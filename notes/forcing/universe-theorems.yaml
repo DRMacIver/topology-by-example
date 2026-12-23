@@ -208,6 +208,8 @@ rules:
 - {rule: 'LB => ~R', theorem: TopologyByExample.SetTheory.OneBoundLocalization.meagreCoveringNumber_eq}
 - {rule: 'NE => ~Mp', theorem: TopologyByExample.UniverseProperty.NE_imp_not_Mp}
 - {rule: 'NE, NU => ~Al', theorem: TopologyByExample.UniverseProperty.NE_and_NU_imp_not_Al}
+- {rule: 'FB => L', theorem: TopologyByExample.UniversePrinciple.FreeOrBounded_imp_L}
+- {rule: 'LB, NE => BN', theorem: TopologyByExample.SetTheory.OneBoundLocalization.continuum_eq}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -667,6 +669,13 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_narrow_tree_compactDenseSystem, profile: realised_fsRandom_power, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.realised_partition_uniformity_tree_compactDenseSystem, profile: realised_random, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.realised_partition_uniformity_tree_compactDenseSystem, profile: realised_random_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_principles, profile: realised_qSet_coding, also: 'C2, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_principles, profile: realised_qSet_coding_noSouslin, also: 'C2, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_ultrafilterTower, profile: realised_qSet_coding, also: 'C2, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_ultrafilterTower, profile: realised_qSet_coding_noSouslin, also: 'C2, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_coding_ultrafilterTower, profile: realised_qSet_coding, also: 'C2, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_coding_noSouslin_ultrafilterTower, profile: realised_qSet_coding_noSouslin, also: 'C2, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_freeOrBounded, profile: realised_all_large_noTree, also: 'C2, FB'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

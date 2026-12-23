@@ -547,6 +547,11 @@ public import TopologyByExample.Forcing.HechlerSplitting.TestSets
 public import TopologyByExample.Forcing.HechlerSplitting.Transfer
 public import TopologyByExample.Forcing.HechlerSplitting.Twin
 public import TopologyByExample.Forcing.HechlerSplitting.TwinExtend
+public import TopologyByExample.Forcing.HereditaryRows.BoundedAntichains
+public import TopologyByExample.Forcing.HereditaryRows.CoherentRow
+public import TopologyByExample.Forcing.HereditaryRows.Colouring
+public import TopologyByExample.Forcing.HereditaryRows.Martin
+public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.IndependentSplitting.Bridge
 public import TopologyByExample.Forcing.IndependentSplitting.Centring
 public import TopologyByExample.Forcing.IndependentSplitting.Claim
@@ -1217,6 +1222,7 @@ public import TopologyByExample.Forcing.PartitionLocalization.Poset
 public import TopologyByExample.Forcing.PartitionLocalization.Souslin
 public import TopologyByExample.Forcing.PartitionLocalization.Spec
 public import TopologyByExample.Forcing.PartitionLocalization.SplittingMiller
+public import TopologyByExample.Forcing.PartitionLocalization.StrongMeasureZeroLocalized
 public import TopologyByExample.Forcing.PartitionPromise.Avoid
 public import TopologyByExample.Forcing.PartitionPromise.Catch
 public import TopologyByExample.Forcing.PartitionPromise.Decisive
@@ -1786,6 +1792,7 @@ public import TopologyByExample.Forcing.TreePoset.Properness
 public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.Forcing.TrivialAutomorphisms.RealNames
 public import TopologyByExample.Forcing.UltrafilterTower.BigFamilyTowers
+public import TopologyByExample.Forcing.UltrafilterTower.CodingTowers
 public import TopologyByExample.Forcing.UltrafilterTower.Internal
 public import TopologyByExample.Forcing.UltrafilterTower.PPointTower
 public import TopologyByExample.Forcing.Universe.AllLargePower
@@ -6256,6 +6263,7 @@ public import TopologyByExample.Theorems.FanGuessing.Run
 public import TopologyByExample.Theorems.FanGuessing.Splitting
 public import TopologyByExample.Theorems.FanGuessing.Stages
 public import TopologyByExample.Theorems.FanGuessing.Steps
+public import TopologyByExample.Theorems.FreeOrBounded.Separable
 public import TopologyByExample.Theorems.IndiscreteFibreProperties
 public import TopologyByExample.Theorems.IndiscreteHomeomorphisms
 public import TopologyByExample.Theorems.IndependentSplitting.Basic
