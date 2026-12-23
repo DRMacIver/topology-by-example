@@ -15,6 +15,10 @@ Weak approximation makes the locus of relative approach points closed. Exhaust t
 space using frontiers from a countable network. When a layer is settled, a monotone
 separator keeps all subsequent additions away from it, uniformly in each subfamily.
 
+That every stratifiable space with weak approximation by points is an M₁-space, without the
+countable network, is a theorem of Mizokami, Shimane and Kitamura (JP J. Geom. Topol. 1 (2001),
+37–51). The case with a countable network suffices here.
+
 This file was written by Codex (OpenAI’s GPT-6) working under the direction of Yoshito Ishiki.
 -/
 
