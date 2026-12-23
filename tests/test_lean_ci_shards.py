@@ -799,7 +799,7 @@ def test_artifact_poll_is_slow_while_many_uploads_are_missing(monkeypatch):
     shards = _load_shards_module()
     monkeypatch.setattr(shards.random, "uniform", lambda *_: 0.0)
     poll = shards._ArtifactPoll(2.5)
-    assert [poll.next_delay(1, None, 16) for _ in range(4)] == [8, 16, 30, 30]
+    assert [poll.next_delay(1, None, 16) for _ in range(5)] == [8, 16, 32, 60, 60]
     assert poll.next_delay(5, None, 12) == 8
     assert poll.next_delay(15, None, 2) == 2.5
 
