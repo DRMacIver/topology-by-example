@@ -993,6 +993,34 @@ variants:
   values: D, ~Hu, Me, R, ~M, ~E, ~BN, ~Co, ~C, O, UL, LC, ~F, ~Hp
   kind: paper
   source: normality-2.md section 3, Lemma 11 and Theorem 12
+- id: varying-CH-T
+  values: BN, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-8-power-T
+  values: D, ~Hu, Me, R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-8-plain-T
+  values: D, ~Hu, Me, R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-10-power-T
+  values: D, ~Hu, Me, ~R, ~M, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-10-plain-T
+  values: D, ~Hu, Me, ~R, ~M, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-12P-power-T
+  values: D, ~Me, ~M, Pa, X, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
+- id: varying-12P-plain-T
+  values: D, ~Me, ~M, Pa, ~X, E, ~BN, ~Co, ~C, ~O, ~F, Hp, ~Fp, ~UL, ~UC, LC
+  kind: paper
+  source: normality-3.md section 1, Theorem 1 (Hp without F)
 - id: ladder-CH-T
   values: BN, ~O, UL, ~F, ~Fp, LC, CN, ~Hp
   kind: paper
