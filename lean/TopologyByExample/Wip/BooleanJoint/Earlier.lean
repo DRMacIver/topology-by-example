@@ -220,6 +220,18 @@ theorem between_value (hm : τ ∈ V.carrier) :
   rw [between, Joint.value_cons, Joint.value_singleton, Joint.Request.flip_value,
     request_value, request_value]
 
+/-- For a name from the upper cut, the signed test transports precisely the
+complement of membership at the lower cut. -/
+theorem between_map (hm : τ ∈ V.carrier) (hn : IsName B.P τ) :
+    Joint.value (between e j (j.mapName_mem hm)) =
+      j.internalHom ((stage e).value hm)ᶜ := by
+  have hp : (stage j).value (j.mapName_mem hm) = ⊤ := by
+    apply eq_of_point
+    intro G hg
+    rw [map_top, Source.point_value _ _ (j.isName_mapName hn) hg]
+    exact iff_true_intro ⟨_, j.mapName_mem hm, translated j hn, rfl⟩
+  rw [between_value, hp, top_inf_eq, map_compl', through e j hm hn]
+
 /-- Pointwise capture covers a Boolean event, with possibly different stages on
 different pieces. This establishes this particular join in the internal algebra. -/
 theorem cover {ι : Type*} {Q : ι → ForcingPoset V.carrier}

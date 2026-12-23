@@ -62,6 +62,11 @@ theorem not_homogeneous_of_snapshot (hs : Spectrum P snapshot) :
       (hs.possible b (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
     exact (List.nodup_cons.mp hn).1 (he ▸ List.mem_cons_self ..)
 
+/-- The obstruction applies to the presentation returned by `snapshot_spectrum`. -/
+theorem not_homogeneous_of_boolean_snapshot (hs : Spectrum P.booleanPoset snapshot) :
+    ¬ P.IsDenselyHomogeneous :=
+  fun h ↦ not_homogeneous_of_snapshot hs h.boolean
+
 end UniverseProfile
 
 end TopologyByExample.Forcing

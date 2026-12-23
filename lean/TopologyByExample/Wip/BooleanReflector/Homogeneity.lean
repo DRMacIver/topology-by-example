@@ -48,6 +48,19 @@ theorem IsDenselyHomogeneous.of_homogeneous (h : PosetAutomorphism.IsHomogeneous
   rw [apply_eq_of_mem (isFunction_of_isFunc π.isBij.1.1) hsr]
   exact .refl hr
 
+/-- Homogeneity passes from a presentation to its positive Boolean completion. -/
+theorem IsDenselyHomogeneous.boolean (h : IsDenselyHomogeneous P) :
+    IsDenselyHomogeneous P.booleanPoset := by
+  intro s hs t ht
+  obtain ⟨p, hp, hps⟩ := basicOpen_dense hs
+  obtain ⟨q, hq, hqt⟩ := basicOpen_dense ht
+  obtain ⟨i, hi, r, hr, hrp, hrq⟩ := h p hp q hq
+  have hd := CompleteEmbedding.regularDense_iff.mp hi
+  refine ⟨i.onPositive, hd.regularDense, _, basicOpen_mem hr, ?_, (basicOpen_mono hrq).trans hqt⟩
+  have hm := i.onPositive.mono _ (basicOpen_mem hp) _ hs hps
+  rw [i.onPositive_apply (basicOpen_mem hp), i.mapCode_basicOpen hp] at hm
+  exact (basicOpen_mono hrp).trans hm
+
 /-- Every nonzero invariant event has value one. -/
 theorem IsDenselyHomogeneous.top_of_invariant (h : IsDenselyHomogeneous P)
     {a : P.completion} (ha : a ≠ ⊥)

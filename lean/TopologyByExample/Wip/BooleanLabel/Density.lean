@@ -14,8 +14,8 @@ public import TopologyByExample.Forcing.Layer012
 A fixed-label variant of Vinicius de Oliveira Rodrigues, *Teoria dos Conjuntos*
 (26 November 2026), [Lemma 16.3.7](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=470).
 Here a single family of total labels is given in the ground. Its density in every
-evaluation is equivalent to density of the corresponding pairs. Obtaining that family
-from a forced bound on the size of a dense set is a separate problem.
+evaluation is equivalent to density of the corresponding pairs. The subsequent
+`BooleanTotal.Enumeration` argument obtains such a family from a forced size bound.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

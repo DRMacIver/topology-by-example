@@ -50,6 +50,15 @@ theorem absent (hs : B.Splits) :
     CompleteEmbedding.val_mapName _ hn, val_gDot ((prodInr A B).preimage_isGeneric hh).toIsFilter]
   exact iff_false_intro (Marked.right_generic_new A hs hh)
 
+/-- Even after further forcing, the right generic entered between the left
+projection and the product, in every run. -/
+theorem product_between {C : ForcingPoset V.carrier} (j : CompleteEmbedding (prodPoset A B) C)
+    (hs : B.Splits) :
+    Joint.value (between (prodInl A B) j
+      (j.mapName_mem ((prodInr A B).mapName_mem (gDot_mem B)))) = ⊤ := by
+  rw [between_map _ _ ((prodInr A B).mapName_mem (gDot_mem B))
+    ((prodInr A B).isName_mapName (isName_gDot B.one_mem_P)), absent hs, compl_bot, map_top]
+
 open Lottery in
 /-- A generic selector is always old, yet no single old value works for every generic. -/
 theorem no_uniform_check (V : CTM.{u}) :
