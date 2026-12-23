@@ -200,6 +200,7 @@ rules:
 - {rule: 'FG => ~A', theorem: TopologyByExample.UniverseRules.FG_imp_not_A}
 - {rule: 'FG => ~B', theorem: TopologyByExample.UniverseRules.FG_imp_not_B}
 - {rule: 'FG => D', theorem: TopologyByExample.UniverseRules.FG_imp_D}
+- {rule: 'X, ~O => ~N', theorem: TopologyByExample.UniverseRules.X_not_O_imp_not_N}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -589,6 +590,16 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_narrow_noTree_compactDenseSystem, profile: realised_narrow_noTree_power, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.Capturing.realised_miller_largePower_fanGuessing, profile: realised_miller_power, also: 'C2, BL, ~SC, DP, FG'}
 - {theorem: TopologyByExample.Forcing.Capturing.exists_ctm_model13_miller_fanGuessing, profile: realised_miller, also: 'C2, MR, MG, MB, BL, SC, DP, FG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_partition_uniformity_localization, profile: realised_random, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_partition_uniformity_localization, profile: realised_random_power, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_partition_uniformity_noTree_localization, profile: realised_partition_uniformity_noTree, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_partition_uniformity_noTree_localization, profile: realised_partition_uniformity_noTree_power, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformity_localization, profile: realised_qSet_partition_uniformity, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformity_localization, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_splitting_uniformisingTower, profile: realised_qSet_splitting, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_splitting_uniformisingTower, profile: realised_qSet_splitting_noSouslin, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_unsplit_uniformisingTower, profile: realised_qSet_unsplit, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_unsplit_uniformisingTower, profile: realised_qSet_unsplit_noSouslin, also: 'C2, UT'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

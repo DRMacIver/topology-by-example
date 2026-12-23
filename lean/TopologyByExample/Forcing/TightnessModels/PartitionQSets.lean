@@ -79,7 +79,7 @@ theorem exists_qSet_partition_uniformisingTower (n sh : Bool) : ∃ N : CTM.{u},
   have hRs (h : n = false) : SuppliesSlalom R :=
     supplies_withLines he hB hb' (supplies_line_slalom M he hB hb') (hWs h)
   have hRL := supplies_withLines_preservesLines he hB hb'
-    (fun W _ θ N h hN ↦ (L.params W θ N h hN).2) hfree.1 hWL
+    (fun W _ θ N h hN ↦ (L.params W θ N h hN).2) L.setting.tower.ne_empty hfree.1 hWL
   obtain ⟨T, hT, hTs, hTL, hTR, htree⟩ : ∃ T, IsBackdrop T ∧ (n = false → SuppliesSlalom T) ∧
       (Supplies T fun N Q ↦ PartitionTight.PreservesLines N.carrier Q C (Index M.carrier) B X) ∧
       (∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b → SameStage T R β) ∧

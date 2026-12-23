@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.TightnessModels.SeparateTowers
 public import TopologyByExample.Forcing.TightnessModels.LineTasks
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import all TopologyByExample.Forcing.BoundedQSet.Tasks
@@ -14,11 +13,12 @@ import all TopologyByExample.Forcing.BoundedQSet.Tasks
 # Separation for the towers of the last model which agree with a given tower
 
 Suppose that a countable support iteration of length `ω₂` with small conditions uses the coding
-forcings for the towers which agree with a tower `B₀` of the ground model, and that every small set
-describes the task of arbitrarily late stages. Then in the last model, for every tower which has the
-same rows as `B₀` at all indices in a closed unbounded set, for every almost disjoint family in its
-successive differences and every set of indices, a set of natural numbers separates the rows of the
-family with index in the set from the other rows.
+forcings for the towers which agree with a relation `B₀` of the ground model, and that every small
+set describes the task of arbitrarily late stages. Then in the last model, for every tower which has
+the same rows as `B₀` at all indices in a closed unbounded set, for every almost disjoint family in
+its successive differences and every set of indices, a set of natural numbers separates the rows of
+the family with index in the set from the other rows. If `B₀` is empty, then this holds for all
+towers.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -45,10 +45,15 @@ def ServesLines (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
         (csIterStageQ M S hβ).eval hK =
           (lineData he hB₀).stagePoset _ hK hb (trans aleph2In_mem hβ)
 
+/-- A tower is a tower in every smaller model which contains the first uncountable ordinal. -/
+theorem _root_.TopologyByExample.Forcing.BoundedQSet.IsTower.down {N W : Set ZFSet.{u}}
+    {I B A : ZFSet.{u}} (h : IsTower W I B A) (hNW : N ⊆ W) : IsTower N I B A :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, fun g hg hgf ↦ h.2.2.2.2 g (hNW hg) hgf⟩
+
 variable {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
 /-- **All sets of indices can be separated for all towers of the last model which agree with
-`B₀`.** -/
+`B₀`.** If `B₀` is empty, then this holds for all towers. -/
 theorem separates_of_lines (hprop : CSIterAllProper M S)
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
     (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
@@ -58,9 +63,13 @@ theorem separates_of_lines (hprop : CSIterAllProper M S)
     (hY : Y ∈ (M.extend _ hG).carrier) (hBK : B ⊆ ZFSet.prod (aleph1In M.carrier) ZFSet.omega)
     (hAK : A ⊆ ZFSet.prod (aleph1In M.carrier) ZFSet.omega) (hYI : Y ⊆ aleph1In M.carrier)
     (hT : IsTower (M.extend _ hG).carrier (aleph1In M.carrier) B A)
-    (hag : Agrees (M.extend _ hG).carrier (aleph1In M.carrier) B₀ B) :
+    (hag : Fits (M.extend _ hG).carrier (aleph1In M.carrier) B₀ B) :
     ∃ P ∈ (M.extend _ hG).carrier, Separates (aleph1In M.carrier) A Y P := by
-  obtain ⟨E₀, hE₀, hE₀c, hE₀B⟩ := hag
+  obtain ⟨E₀, hE₀, hE₀I, hag⟩ : ∃ E₀ ∈ (M.extend _ hG).carrier, E₀ ⊆ aleph1In M.carrier ∧
+      (B₀ = ∅ ∨ IsClubOf (aleph1In M.carrier) E₀ ∧ ∀ d ∈ E₀, ∀ k ∈ ZFSet.omega.{u},
+        ZFSet.pair d k ∈ B ↔ ZFSet.pair d k ∈ B₀) := by
+    rcases hag with h | ⟨E₀, hE₀, h⟩
+    exacts [⟨∅, empty_mem _, ZFSet.empty_subset _, .inl h⟩, ⟨E₀, hE₀, h.1.1, .inr h⟩]
   have h1 := aleph1In_mem (M := M.carrier)
   have h2 := aleph2In_mem (M := M.carrier)
   have hω := omega_mem (M := M.carrier)
@@ -161,11 +170,11 @@ theorem separates_of_lines (hprop : CSIterAllProper M S)
       exact .inr (.inr (.inl ⟨rfl, hz⟩))
   have hEd : ZFSet.sep (fun i ↦ ∃ p ∈ genericSet P U, ZFSet.pair p (ZFSet.pair i (zfNat 3)) ∈
       entry b β) I = E₀ := ZFSet.ext fun i ↦ by
-    refine ZFSet.mem_sep.trans ⟨fun ⟨hi, h⟩ ↦ ?_, fun hi ↦ ⟨hE₀c.1 hi, ?_⟩⟩
+    refine ZFSet.mem_sep.trans ⟨fun ⟨hi, h⟩ ↦ ?_, fun hi ↦ ⟨hE₀I hi, ?_⟩⟩
     · have hi' : i ∈ I ∪ K := ZFSet.mem_union.mpr (.inl hi)
       rw [key hi' (zfNat_mem_iff.mpr (by omega)), hXi hi' (zfNat_mem_iff.mpr (by omega))] at h
       simpa [h03.symm, h13.symm, h23.symm] using h
-    · have hi' : i ∈ I ∪ K := ZFSet.mem_union.mpr (.inl (hE₀c.1 hi))
+    · have hi' : i ∈ I ∪ K := ZFSet.mem_union.mpr (.inl (hE₀I hi))
       rw [key hi' (zfNat_mem_iff.mpr (by omega)), hXi hi' (zfNat_mem_iff.mpr (by omega))]
       exact .inr (.inr (.inr ⟨rfl, hi⟩))
   -- The generic object of the stage separates.
@@ -178,7 +187,7 @@ theorem separates_of_lines (hprop : CSIterAllProper M S)
   have hEN : E₀ ∈ N := hEd ▸ sep_mem_of_definable (by zfdef) h1N'
   have hgate : gate N I B₀ (part K (zfNat 1) (entry b β) (genericSet P U))
       (part K (zfNat 2) (entry b β) (genericSet P U)) = A :=
-    (gate_eq (hBd.symm ▸ ⟨E₀, hEN, hE₀c, hE₀B⟩)).trans hAd
+    (gate_eq (hBd.symm ▸ hag.imp_right fun h ↦ ⟨E₀, hEN, h⟩)).trans hAd
   have hAN' := part_mem (n := zfNat.{u} 2) (hMN hKM) (nat_mem 2) hcN hgN
   have hAN := gate_mem (I := I) (B₀ := B₀) (B := part K (zfNat 1) (entry b β) (genericSet P U))
     hAN'

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.PartitionQSet.Codes
-public import TopologyByExample.Forcing.TightnessModels.TowerTasks
 public import TopologyByExample.Forcing.TightnessModels.AgreeingTower
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.PartitionForcing.Definability
@@ -18,9 +18,11 @@ import TopologyByExample.Forcing.ProperIteration.Iterands
 Let `B₀` be a tower of the ground model. We consider the countable support iteration in which each
 stage forces with the coding forcing for a tower, a family and a set given by the bookkeeping
 function and the preceding generic filter, provided that the rows of the tower are those of `B₀` at
-all indices in a closed unbounded set; otherwise the forcing is trivial. The iterands satisfy the
-isomorphism condition, have the slalom property and preserve Souslin trees, and they preserve the
-lines whose marks are given by `B₀`.
+all indices in a closed unbounded set; otherwise the forcing is trivial. The tower and the family
+need not belong to the ground model. The iterands satisfy the isomorphism condition, have the slalom
+property and preserve Souslin trees, and they preserve the lines whose marks are given by `B₀`.
+
+We also allow the empty relation for `B₀`. Then there is no condition on the towers.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -35,25 +37,42 @@ namespace TopologyByExample.Forcing.TowerCoding
 open TransitiveModel ProperIteration BoundedQSet PartitionForcing.Different
 open PartitionForcing hiding stagePoset
 
-/-- The family `A` if the tower `B` agrees with `B₀`, and the empty set otherwise. -/
-def gate (W : Set ZFSet.{u}) (I B₀ B A : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun _ ↦ Agrees W I B₀ B) A
+/-- The part with the label `n` of the relation coded by `c`, decoded with the filter `g`. -/
+def part (K n c g : ZFSet.{u}) : ZFSet.{u} :=
+  ZFSet.sep (fun z ↦ ∃ p ∈ g, ZFSet.pair p (ZFSet.pair z n) ∈ c) K
 
-/-- For towers which agree with `B₀` the family is not changed. -/
-theorem gate_eq {W : Set ZFSet.{u}} {I B₀ B A : ZFSet.{u}} (h : Agrees W I B₀ B) :
+/-- The decoded relation belongs to every model containing the code and the filter. -/
+theorem part_mem {W : Set ZFSet.{u}} [TransitiveModel W] {K n c g : ZFSet.{u}} (hK : K ∈ W)
+    (hn : n ∈ W) (hc : c ∈ W) (hg : g ∈ W) : part K n c g ∈ W :=
+  sep_mem_of_definable (by zfdef) hK
+
+/-- The natural numbers belong to every transitive model. -/
+theorem nat_mem {W : Set ZFSet.{u}} [TransitiveModel W] (n : ℕ) : zfNat.{u} n ∈ W :=
+  trans omega_mem (zfNat_mem_omega n)
+
+/-- The relation `B₀` is empty, or `B` has the same rows as `B₀` at all indices in a closed
+unbounded set. So the empty relation gives no condition. -/
+def Fits (W : Set ZFSet.{u}) (I B₀ B : ZFSet.{u}) : Prop := B₀ = ∅ ∨ Agrees W I B₀ B
+
+/-- The family `A` if the tower `B` fits `B₀`, and the empty set otherwise. -/
+def gate (W : Set ZFSet.{u}) (I B₀ B A : ZFSet.{u}) : ZFSet.{u} :=
+  ZFSet.sep (fun _ ↦ Fits W I B₀ B) A
+
+/-- For towers which fit `B₀` the family is not changed. -/
+theorem gate_eq {W : Set ZFSet.{u}} {I B₀ B A : ZFSet.{u}} (h : Fits W I B₀ B) :
     gate W I B₀ B A = A := ZFSet.ext fun _ ↦ ZFSet.mem_sep.trans (and_iff_left h)
 
 /-- The restricted family belongs to the model. -/
 theorem gate_mem {W : Set ZFSet.{u}} [TransitiveModel W] {I B₀ B A : ZFSet.{u}} (hA : A ∈ W) :
     gate W I B₀ B A ∈ W := by
-  by_cases h : Agrees W I B₀ B
+  by_cases h : Fits W I B₀ B
   · rwa [gate_eq h]
   · convert empty_mem W
     exact (ZFSet.eq_empty _).mpr fun z hz ↦ h (ZFSet.mem_sep.mp hz).2
 
-/-- If the restricted family belongs to a tower, then the tower agrees with `B₀`. -/
-theorem agrees_of_isTower {W : Set ZFSet.{u}} [TransitiveModel W] {I B₀ B A : ZFSet.{u}}
-    (hT : BoundedQSet.IsTower W I B (gate W I B₀ B A)) : Agrees W I B₀ B := by
+/-- If the restricted family belongs to a tower, then the tower fits `B₀`. -/
+theorem fits_of_isTower {W : Set ZFSet.{u}} [TransitiveModel W] {I B₀ B A : ZFSet.{u}}
+    (hT : BoundedQSet.IsTower W I B (gate W I B₀ B A)) : Fits W I B₀ B := by
   obtain ⟨g, hg, hgf⟩ : ∃ g ∈ W, ZFSet.IsFunc ZFSet.omega ZFSet.omega g := by
     have hω := omega_mem (M := W)
     obtain ⟨g, hg, hgf, -⟩ := exists_selector_of_definable (P := fun x y ↦ x = y) hω hω
@@ -64,7 +83,7 @@ theorem agrees_of_isTower {W : Set ZFSet.{u}} [TransitiveModel W] {I B₀ B A : 
   exact (ZFSet.mem_sep.mp hk).2
 
 /-- The coding forcing for the tower, the family and the set of indices described by `c`, if the
-tower agrees with `B₀`. -/
+tower fits `B₀`. -/
 def linePoset (W : Set ZFSet.{u}) [TransitiveModel W] {I K e c g : ZFSet.{u}} (B₀ : ZFSet.{u})
     (hI : I ∈ W) (hK : K ∈ W) (he : e ∈ W) (hc : c ∈ W) (hg : g ∈ W) : ForcingPoset W :=
   mixPoset W hI (part_mem hK (nat_mem 1) hc hg)
@@ -73,18 +92,22 @@ def linePoset (W : Set ZFSet.{u}) [TransitiveModel W] {I K e c g : ZFSet.{u}} (B
 
 /-! ### The formula -/
 
+/-- The assignment with other values of the variables `11` and `12`. -/
+def change (ρ : ℕ → ZFSet.{u}) (B A : ZFSet.{u}) : ℕ → ZFSet.{u} :=
+  fun i ↦ if i = 11 then B else if i = 12 then A else ρ i
+
 /-- The formula for the order. The variable `11` is the set of all pairs of an index and a
 number, and the variable `12` is the given tower. -/
 def LineMixOn (W : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
   ∃ B ∈ W, ∃ A ∈ W,
     (∀ z ∈ W, z ∈ B ↔ z ∈ ρ 11 ∧ ∃ p ∈ ρ 10, ZFSet.pair p (ZFSet.pair z (ρ 4)) ∈ ρ 9) ∧
     (∀ z ∈ W, z ∈ A ↔ (z ∈ ρ 11 ∧ ∃ p ∈ ρ 10, ZFSet.pair p (ZFSet.pair z (ρ 8)) ∈ ρ 9) ∧
-      ∃ E ∈ W, (E ⊆ ρ 6 ∧ (∀ α ∈ ρ 6, ∃ β ∈ E, α ∈ β) ∧
+      (ρ 12 = ∅ ∨ ∃ E ∈ W, (E ⊆ ρ 6 ∧ (∀ α ∈ ρ 6, ∃ β ∈ E, α ∈ β) ∧
         ∀ α ∈ ρ 6, α ≠ ∅ → (∀ β ∈ α, ∃ γ ∈ E, β ∈ γ ∧ γ ∈ α) → α ∈ E) ∧
-        ∀ d ∈ E, ∀ k ∈ ρ 7, ZFSet.pair d k ∈ B ↔ ZFSet.pair d k ∈ ρ 12) ∧
+        ∀ d ∈ E, ∀ k ∈ ρ 7, ZFSet.pair d k ∈ B ↔ ZFSet.pair d k ∈ ρ 12)) ∧
     MixOn W (change ρ B A)
 
-private theorem pure_part' (B n m : ℕ) : PureFormula (fun _ : Set ZFSet.{u} ↦ fun ρ ↦
+private theorem pure_part (B n m : ℕ) : PureFormula (fun _ : Set ZFSet.{u} ↦ fun ρ ↦
     ρ 0 ∈ ρ (B + m) ∧ ∃ p ∈ ρ (10 + m), ZFSet.pair p (ZFSet.pair (ρ 0) (ρ (n + m))) ∈
       ρ (9 + m)) :=
   (PureDelta0.mem 0 (B + m)).toPureFormula.and
@@ -101,8 +124,8 @@ theorem pure_lineMixOn : PureFormula (LineMixOn.{u}) := by
       ((ball 0 (bex 2 ((mem 1 0).and (mem 0 2)))).imp (mem 0 1)))))).and
         (ball 0 (ball 12 ((pair_mem 1 0 5).iff (pair_mem 1 0 18))))).toPureFormula
   refine PureFormula.of_iff (.ex (.ex ((PureFormula.all ((mem 0 2).toPureFormula.iff
-    (pure_part' 11 4 3))).and ((PureFormula.all ((mem 0 1).toPureFormula.iff
-      ((pure_part' 11 8 3).and h₁.ex))).and
+    (pure_part 11 4 3))).and ((PureFormula.all ((mem 0 1).toPureFormula.iff
+      ((pure_part 11 8 3).and ((isEmpty 15).toPureFormula.or h₁.ex)))).and
         (pure_mixOn.reindex fun i ↦ if i = 11 then 1 else if i = 12 then 0 else i + 2)))))
     fun W _ ρ _ ↦ ?_
   refine exists_congr fun B ↦ and_congr_right fun _ ↦ exists_congr fun A ↦
@@ -226,17 +249,18 @@ theorem isBackdrop_line : IsBackdrop (lineSpec M he hB₀ hb) where
   small := fun _ _ ↦ mixData_small M ⟨e, e, e, he, he, he⟩
 
 variable {M} in
-/-- **The iterands preserve lines.** This holds at the stages at which the given set has the element
-`∅`. -/
+/-- **The iterands preserve lines.** This holds if `B₀` is not empty, at the stages at which the
+given set has the element `∅`. -/
 theorem preservesLines_line {C Ω X β : ZFSet.{u}} (hX : ∀ (W : Set ZFSet.{u}) [TransitiveModel W],
       ∀ θ N, PartitionTight.ArithModel W θ N → X ∈ N → e ∈ N ∧ rndBinSeqs.{u} ∈ N)
-    (hβ : β ∈ M.carrier) (h : ∅ ∈ entry b β) {P : ForcingPoset M.carrier} {K : Set ZFSet.{u}}
-    (hK : IsGeneric P K) : PartitionTight.PreservesLines (M.extend P hK).carrier
+    (h0 : B₀ ≠ ∅) (hβ : β ∈ M.carrier) (h : ∅ ∈ entry b β)
+    {P : ForcingPoset M.carrier} {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
+    PartitionTight.PreservesLines (M.extend P hK).carrier
       ((lineData he hB₀).stagePoset P hK hb hβ) C Ω B₀ X := by
   refine preservesLines_mixPoset_of_agrees (M := M.extend P hK)
     (hc := subset_genericExtension P hK.one_mem (entry_mem hb hβ))
     (hg := genericSet_mem_genericExtension P hK.toIsFilter) (isIndex_extend M hK) h
-    ZFSet.sep_subset (fun z hz ↦ ?_) (fun hT ↦ agrees_of_isTower hT) (hX _)
+    ZFSet.sep_subset (fun z hz ↦ ?_) (fun hT ↦ (fits_of_isTower hT).resolve_left h0) (hX _)
   exact (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hz).1).1
 
 end TopologyByExample.Forcing.TowerCoding

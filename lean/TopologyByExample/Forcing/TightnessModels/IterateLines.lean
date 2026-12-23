@@ -68,12 +68,21 @@ theorem isBackdrop_withLines {W : CSIterSpec M (aleph2In M.carrier)} (hW : IsBac
     · simp only [withLines, mix, ite_eq_right h]
       exact hW.small γ P hcc hs
 
+/-- The relation of a tower is not empty. -/
+theorem _root_.TopologyByExample.Forcing.BoundedQSet.IsTower.ne_empty {W : Set ZFSet.{u}}
+    [TransitiveModel W] {B A : ZFSet.{u}} (h : BoundedQSet.IsTower W (aleph1In W) B A) : B ≠ ∅ := by
+  rintro rfl
+  have h0 : ∅ ∈ aleph1In W := omega_subset_alephNatIn 1 ZFSet.omega_zero
+  obtain ⟨m, hm, h'⟩ := h.2.1 _ h0
+  obtain ⟨k, hk, hmk, hkA⟩ := h.2.2.2.1 _ h0 m hm
+  exact ZFSet.notMem_empty _ (h' k hk hmk hkA)
+
 /-- If the iterands of `W` preserve the lines whose marks are given by `B₀`, then so do all iterands
 of the mixed iteration. -/
 theorem supplies_withLines_preservesLines {W : CSIterSpec M (aleph2In M.carrier)}
     {C Ω X : ZFSet.{u}}
     (hX : ∀ (W : Set ZFSet.{u}) [TransitiveModel W], ∀ θ N, PartitionTight.ArithModel W θ N →
-      X ∈ N → e ∈ N ∧ rndBinSeqs.{u} ∈ N) (hf : IsFunction b')
+      X ∈ N → e ∈ N ∧ rndBinSeqs.{u} ∈ N) (hB₀0 : B₀ ≠ ∅) (hf : IsFunction b')
     (hW : Supplies W fun N Q ↦ PartitionTight.PreservesLines N.carrier Q C Ω B₀ X) :
     Supplies (withLines he hB₀ hb' W) fun N Q ↦
       PartitionTight.PreservesLines N.carrier Q C Ω B₀ X := by
@@ -82,7 +91,7 @@ theorem supplies_withLines_preservesLines {W : CSIterSpec M (aleph2In M.carrier)
   · simp only [withLines, mix, ite_eq_left hs] at h₁ h₂ h₃
     obtain ⟨y, -, hy, h0⟩ := (ZFSet.mem_sep.mp hs).2
     rw [(lineData he hB₀).eval_eq hb' (trans aleph2In_mem hβ) P ho Q h₁ h₂ h₃ hK]
-    exact preservesLines_line he hB₀ hb' hX _ (entry_eq hf hy ▸ h0) hK
+    exact preservesLines_line he hB₀ hb' hX hB₀0 _ (entry_eq hf hy ▸ h0) hK
   · simp only [withLines, mix, ite_eq_right hs] at h₁ h₂ h₃
     exact hW β hβ P ho Q h₁ h₂ h₃ K hK
 
@@ -134,6 +143,6 @@ theorem existsUniformisingTowerIn_of_servesLines (hprop : CSIterAllProper M S)
   unfold SeparatesAgreeingIn
   rw [h1]
   exact fun B hB A hA Y hY hBK hAK hYI hT hag ↦
-    separates_of_lines he hB₀ hb' hprop hcc hPs hst hcode hG hB hA hY hBK hAK hYI hT hag
+    separates_of_lines he hB₀ hb' hprop hcc hPs hst hcode hG hB hA hY hBK hAK hYI hT (.inr hag)
 
 end TopologyByExample.Forcing.TowerCoding
