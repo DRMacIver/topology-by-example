@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Columns
-public import TopologyByExample.Wip.TripleSplit.Family
-public import TopologyByExample.Wip.TripleGround.Nsv
+public import TopologyByExample.Forcing.NarrowColumns.Columns
+public import TopologyByExample.Forcing.NarrowSplitting.Family
+public import TopologyByExample.Forcing.Tall.Nsv
 public import TopologyByExample.Forcing.SmallSplitting.Reaping
-import TopologyByExample.Wip.TripleFilters.Tree
+import TopologyByExample.Forcing.NarrowColumns.Tree
 import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
 

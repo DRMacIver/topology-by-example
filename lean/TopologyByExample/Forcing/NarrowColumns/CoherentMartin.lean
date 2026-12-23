@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.CoherentProduct
+public import TopologyByExample.Forcing.NarrowColumns.CoherentProduct
 public import TopologyByExample.Forcing.Tall.Narrow
 public import TopologyByExample.Forcing.CoherentTree.Poset
 import TopologyByExample.Forcing.PartitionForcing.Definability

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Read
-public import TopologyByExample.Wip.TripleFilters.ClosedStage
+public import TopologyByExample.Forcing.NarrowColumns.Read
+public import TopologyByExample.Forcing.NarrowColumns.ClosedStage
 import TopologyByExample.Forcing.Examples.ModelProfiles
 
 /-!

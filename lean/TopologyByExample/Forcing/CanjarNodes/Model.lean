@@ -8,8 +8,8 @@ module
 public import TopologyByExample.Forcing.CoveredNodes.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Wip.TripleCanjar.Values
-import TopologyByExample.Wip.TripleCanjar.Tree
+import TopologyByExample.Forcing.CanjarNodes.Values
+import TopologyByExample.Forcing.CanjarNodes.Tree
 import TopologyByExample.Forcing.CanjarQSet.Ground
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.CoveredNodes.CentredBook

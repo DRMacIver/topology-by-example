@@ -5,10 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.CoherentStage
-public import TopologyByExample.Wip.TripleGround.Tree
+public import TopologyByExample.Forcing.NarrowColumns.CoherentStage
+public import TopologyByExample.Forcing.Tall.Tree
 public import TopologyByExample.Forcing.SmallSplitting.Reaping
 public import TopologyByExample.Forcing.CoherentNormality.Models
+public import TopologyByExample.Forcing.HereditaryRows.Principle
+import TopologyByExample.Forcing.HereditaryRows.Martin
 import TopologyByExample.Forcing.CoherentNormality.Colouring
 import TopologyByExample.Forcing.SmallSplitting.MartinCardinals
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
@@ -49,7 +51,7 @@ theorem exists_ctm_coherent_splittingColumns :
       ReapingNumberEqContinuumIn N.carrier ∧ Tall.SplitsSmall N.carrier ∧
       BorelGuessesMissedIn N.carrier ∧ ColouringPrincipleIn N.carrier ∧
       SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier ∧
-      SplittingColumnsIn N.carrier := by
+      SplittingColumnsIn N.carrier ∧ FreeOrBoundedIn N.carrier := by
   obtain ⟨M, S, hS, hT, hcoh, hMA, hc, hp, hr, hs2, hv⟩ := Tall.exists_coherent_stage.{u}
   have hP : HasCCC M.carrier (b3SouslinTreePoset S hS hT) := b3SouslinTreePoset_hasCCC S hS hT
   have ht := hMA.not_towerNumberEqAleph1In hP
@@ -72,7 +74,8 @@ theorem exists_ctm_coherent_splittingColumns :
     (by simp [UniverseProfile.withoutTree, hT'])
     (by simp [UniverseProfile.withoutTree, UniverseProfile.withTree, hQ])
     (UniverseProfile.tower hQ) rfl rfl, hc', hp', h2, h2.splittingNumberSmallIn hsplit.large,
-    hsplit.reaping hc', hsplit, hwb, colouringPrincipleIn_extend hcoh hMA hG, hse, huc, hV⟩
+    hsplit.reaping hc', hsplit, hwb, colouringPrincipleIn_extend hcoh hMA hG, hse, huc, hV,
+    freeOrBoundedIn_extend M hS hT hcoh hMA hG⟩
 
 end TopologyByExample.Forcing
 

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.CoherentBook
+public import TopologyByExample.Forcing.NarrowColumns.CoherentBook
 import TopologyByExample.Forcing.LongMixedTower.WidePad
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.HechlerSouslin.Admissible

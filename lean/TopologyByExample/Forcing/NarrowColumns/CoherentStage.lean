@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.CoherentMartin
-public import TopologyByExample.Wip.TripleFilters.Columns
-public import TopologyByExample.Wip.TripleSplit.Family
+public import TopologyByExample.Forcing.NarrowColumns.CoherentMartin
+public import TopologyByExample.Forcing.NarrowColumns.Columns
+public import TopologyByExample.Forcing.NarrowSplitting.Family
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.SmallSplitting.MartinCardinals

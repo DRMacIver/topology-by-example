@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleSplit.Names
-public import TopologyByExample.Wip.TripleSplit.Rows
-public import TopologyByExample.Wip.TripleFilters.Witness
+public import TopologyByExample.Forcing.NarrowSplitting.Names
+public import TopologyByExample.Forcing.NarrowSplitting.Rows
+public import TopologyByExample.Forcing.NarrowColumns.Witness
 public import TopologyByExample.Forcing.SmallSplitting.PairRow
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.PartitionForcing.Definability

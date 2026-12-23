@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleSplit.Reaping
-public import TopologyByExample.Wip.TripleFilters.Tree
+public import TopologyByExample.Forcing.NarrowSplitting.Reaping
+public import TopologyByExample.Forcing.NarrowColumns.Tree
 public import TopologyByExample.Forcing.BorelGuesses.Steps
 public import TopologyByExample.Forcing.SmallSplitting.PairRow
 public import TopologyByExample.Forcing.TreeNormality.Extension

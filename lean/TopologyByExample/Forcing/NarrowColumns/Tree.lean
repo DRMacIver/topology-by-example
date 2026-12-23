@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Preservation
+public import TopologyByExample.Forcing.NarrowColumns.Preservation
 public import TopologyByExample.Forcing.SmallSplitting.Power
 public import TopologyByExample.Forcing.ConvergenceModels.LastStep
 import TopologyByExample.Forcing.Examples.ModelProfiles

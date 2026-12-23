@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Closure
+public import TopologyByExample.Forcing.NarrowColumns.Closure
 public import TopologyByExample.Forcing.Layer009
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleCanjar.Book
-public import TopologyByExample.Wip.TripleCanjar.Traces
+public import TopologyByExample.Forcing.CanjarNodes.Book
+public import TopologyByExample.Forcing.CanjarNodes.Traces
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.CanjarQSet.Iteration
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers

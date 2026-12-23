@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Pseudo
+public import TopologyByExample.Forcing.NarrowColumns.Pseudo
 public import TopologyByExample.Forcing.OpenColouringRow.NamedSlices
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet

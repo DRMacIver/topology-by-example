@@ -5,11 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleGround.Sigma
-public import TopologyByExample.Wip.TripleGround.Tree
-public import TopologyByExample.Wip.TripleGround.Nsv
-public import TopologyByExample.Wip.TripleFilters.Columns
-public import TopologyByExample.Wip.TripleSplit.Family
+public import TopologyByExample.Forcing.Tall.Sigma
+public import TopologyByExample.Forcing.Tall.Tree
+public import TopologyByExample.Forcing.Tall.Nsv
+public import TopologyByExample.Forcing.NarrowColumns.Columns
+public import TopologyByExample.Forcing.NarrowSplitting.Family
 public import TopologyByExample.Forcing.SmallSplitting.Reaping
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Examples.MartinAxiomConsequences

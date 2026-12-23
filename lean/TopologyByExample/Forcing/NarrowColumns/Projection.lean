@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Shadows
+public import TopologyByExample.Forcing.NarrowColumns.Shadows
 public import TopologyByExample.Forcing.LargeMASplitting.Preserve
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability

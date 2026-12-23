@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Quotient
+public import TopologyByExample.Forcing.NarrowColumns.Quotient
 import TopologyByExample.Forcing.SouslinPair.Coherent
 import TopologyByExample.Forcing.PartitionForcing.Definability
 

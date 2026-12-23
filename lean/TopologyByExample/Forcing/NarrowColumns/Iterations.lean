@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Projection
+public import TopologyByExample.Forcing.NarrowColumns.Projection
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Examples.LargeMAModel
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b

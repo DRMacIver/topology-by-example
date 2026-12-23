@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.ChainCondition
-public import TopologyByExample.Wip.TripleFilters.Iterations
+public import TopologyByExample.Forcing.NarrowColumns.ChainCondition
+public import TopologyByExample.Forcing.NarrowColumns.Iterations
 public import TopologyByExample.Forcing.LongMixedTower.WideQSet
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Layer015

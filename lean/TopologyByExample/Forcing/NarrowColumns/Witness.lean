@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Frame
-public import TopologyByExample.Wip.TripleFilters.Stage
-public import TopologyByExample.Wip.TripleFilters.Codes
+public import TopologyByExample.Forcing.NarrowColumns.Frame
+public import TopologyByExample.Forcing.NarrowColumns.Stage
+public import TopologyByExample.Forcing.NarrowColumns.Codes
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!

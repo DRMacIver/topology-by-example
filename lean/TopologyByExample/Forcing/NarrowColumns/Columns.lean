@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TripleFilters.Witness
-public import TopologyByExample.Wip.TripleFilters.Preservation
+public import TopologyByExample.Forcing.NarrowColumns.Witness
+public import TopologyByExample.Forcing.NarrowColumns.Preservation
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 
 /-!
