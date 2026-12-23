@@ -58,3 +58,65 @@ Now consistent: A and B hold in some models without Souslin trees, and FG refute
 ## Point (3): other ways to destroy the trees
 No separate approach was needed. Excluded by section 2 for every method: specialising with countable or finite conditions, NNR iterations, branches, a ground model without Souslin trees.
 What remains for not A, not B in the noTree rows is a principle weaker than FG: capturing (`CapturingPrinciple`) or the splitting diamond DP. The proof above does not refute these.
+
+# Without Souslin trees: DP, tree splitting, capturing (started 2026-12-23 04:05:14 UTC)
+Marks: LEAN; PROVED HERE (informal, not yet checked by a second agent); OUTLINE; OPEN.
+
+## Approach 3: does DP, LS, TreeSplitting or capturing give a Souslin tree? 04:05:14 - 04:16 UTC
+**3.1 DP does not (LEAN).** `realised_random_martin_splittingDiamond`, `realised_random_martin_power_splittingDiamond`,
+`realised_random_keeping_splittingDiamond`, `realised_random_keeping_power_splittingDiamond` (Forcing/OstaszewskiFull/RandomRows) are models of
+`withoutTree ..` with `SplittingDiamondIn`. Cells 6 S and 9 S, plain and power: random reals over MA or over a restricted MA. Axioms: standard, checked.
+The same four rows have LS in Lean (`.._splitting`), hence A, B false. So LS does not give a tree either. In all of them non(M) > aleph1.
+**3.2 LS and DP with CH and no tree (relative to Hirschorn, *Random trees under CH*, not read).** Add omega1 random reals to a model of CH in which Souslin's
+hypothesis holds after every measure algebra. CH stays, so there are c many random reals and LS holds. DP holds by 3.4. Moore, Hrusak, Dzamonja, Theorem 6.2,
+is the same model for diamond(non(N)). So non(M) = aleph1 together with LS or DP does not give a tree.
+**3.3 TreeSplitting.** The space of [9] 1.4-1.7 (cells 8 S Q and 7 S Q) points to: no tree. I did not check the clauses of `IsCohesive` for that system. OPEN here.
+**3.4 Lemma (PROVED HERE).** *DP holds after adding omega1 random reals (measure algebra) to any model W.* Let F_d (d < omega1) be the given open maps. Each is coded
+by a real, so F_d is in W[G|h(d)] for some h(d) >= d. Read g_d from the random real at h(d). For f in 2^omega1, f|d is in W[G|d] for a club of d.
+Then F_d(f|d) is in W[G|h(d)], and g_d splits it if it is infinite. QED
+
+## Approach 4: cells 10, 12, 12P S. 04:16 - 04:21 UTC
+**4.1 Correction to property-B-8, second point at the top.** It says that a last step of aleph1 or more random reals gives only rows with M. Its 1.3 argues only for aleph2 or more.
+With exactly omega1 random reals non(M) can stay aleph1:
+**4.2 Lemma (PROVED HERE).** *If cof(N) = aleph1 in W, then cof(N) = aleph1 in W[B(omega1)].* A null set there has a name using a countable J in omega1, and is a section of a
+null Borel set in 2^J x 2^omega of W. For each J, aleph1 null sets are cofinal. The countable J have a cofinal family of size aleph1 (the initial segments). QED
+So non(M) = cov(M) = d = aleph1 there, for every size of c.
+**4.3 Theorem (PROVED HERE, relative to [9] 4.4, 4.5, 5.3). Cell 12 S plain: DP, so ~A and ~N, without Souslin trees.** Ground: CH and 2^aleph1 = aleph2.
+Iterate with countable supports, length omega2, the poset with promises and the posets R(I) of [9] 4.5, as in [9] 5.5. Let W be the last model. Then add exactly omega1 random reals.
+* W has the slalom (Sacks) property over the ground model: the poset with promises has it (LEAN, `slalom_iteration`), R(I) adds no reals, and countable support iterations of
+  proper posets keep it (standard; in Lean only for the library's iterations). So cof(N) = aleph1 in W, and 4.2 gives ~Me, ~M, ~R.
+* DP by 3.4, so ~A, ~N, D (LEAN rules). No uncountable Q-set by [8] 1.2. c = 2^aleph1 = aleph2.
+* No partition of 2^omega into aleph1 closed sets by [9] 5.3, which is stated for every number k of random reals.
+* No Souslin tree: a name for one is a B(omega1)-name in some V_a and was treated; [9] 4.4. QED
+**4.4 What stops the other rows.**
+* *12 S power:* R(I) treats one name at a time, so 2^aleph1 = aleph2 is used. Missing: one poset for all names of trees, as the library's tree poset is for trees of the model.
+* *12P S plain:* the same with Sacks forcing gives everything except Pa. Missing: a partition into aleph1 closed sets after omega1 random reals.
+* *10 S plain:* the same with Miller forcing; d = aleph2 stays, as random reals are bounding, and cov(M) <= non(N) = aleph1. Missing: non(M) = aleph1 in W, that is, R(I) keeps
+  the ground reals non-meagre. (That non(M) = aleph1 passes from W to W[B(omega1)]: OUTLINE. Guess the approximations of a name by clopen-valued functions infinitely often; Borel-Cantelli.)
+* *B in 12 S plain:* LS as stated needs c many reals and there are only aleph1. Using one real at many nodes fails: with one real r at all nodes of level omega, a perfect set of branches
+  whose first differences all lie where r = 0 gives an uncountable discrete set. So B is OPEN there.
+* *The models of the library* (`realised_miller_noTree` etc.): DP not known at level lean in any row of cells 10-12P S. 4.3 gives other models, so in cell 12 S plain A can fail.
+  In the models of the library A and B remain open.
+
+## Approach 5: capturing. 04:16 - 04:21 UTC
+**5.1 Theorem (PROVED HERE, uses Shapirovskii).** *CapturingPrinciple => cov(M) = aleph1, so ~R.* K is compact and hereditarily separable, so countably tight, so of countable pi-character
+at each point (Shapirovskii); it is separable, so it has a countable pi-base of boxes, with coordinates below some d0. So the restriction maps from K_a = K|a to K_d0 are irreducible for
+d0 < a < omega1. K_d0 has no isolated point, since such a point would give an isolated point of K, against the clause split. By irreducibility the points of K_d0 with one preimage in K_a
+contain a dense G_delta set. If cov(M) > aleph1, some point has one preimage in all K_a, hence one in K: it is determined by its restriction to d0, against split. QED
+Hence capturing fails in every row with R. LS holds after adding aleph2 Cohen reals, where R is true; so LS does not imply capturing. For TreeSplitting I did not check this.
+**5.2 Does capturing give a Souslin tree?** Expected: no. In the model of 3.2 the LS space has weight aleph1 by CH, and its restrictions to a club of countable sets of nodes should capture. OUTLINE only:
+nodes outside the countable set need `exists_countable_adherent` inside an elementary submodel. With ~CH and ~R: OPEN.
+
+## Approach 6: a weakening of FG for ~B only. 04:16 - 04:21 UTC
+**6.1 In the power rows there is none.** LEAN rules: X => J (`X_imp_J`) and A, J => B (`A_and_J_imp_B`). So X and ~B give ~A. The same holds in every row with J.
+A principle for ~B with A true must refute J: it must give a separable completely normal compactum which is not countably tight.
+**6.2 The converse direction is the cheap one:** DP gives ~A without a tree (LEAN) and says nothing known about B.
+**6.3 What in FG makes the tree:** 2.4 uses the clause event for arbitrary closed collections. `Capture.lean` uses it only for the collections "this fan has k^k levels at every limit
+point". Restricting FG to these collections still gives capturing, so ~A and ~B, by the same proof. Whether the restricted principle gives a tree, or holds in a row of 10-12P S: OPEN.
+
+| Approach | start | end | result |
+|---|---|---|---|
+| 3 | 04:05:14 | 04:16 | DP, LS: no tree (Lean); with CH relative to Hirschorn |
+| 4 | 04:16 | 04:21 | ~A in 12 S plain; missing lemmas for the others |
+| 5, 6 | 04:16 | 04:21 | capturing => ~R; no principle for ~B only in the power rows |
+(End of writing: 04:21:38 UTC. The bounds 04:16 and 04:21 are readings of `date` between approaches 3 and 4-6; 4, 5, 6 were done together.)
