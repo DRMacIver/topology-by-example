@@ -69,7 +69,7 @@
            modified-telophase, omega-one-plus-one-doubled-endpoint]
 - id: real-line-refinements
   name: Refinements of the real line
-  spaces: [alternating-line, sorgenfrey-line, sorgenfrey-plane, k-topology, rational-sequence-topology, michael-line,
+  spaces: [alternating-line, sorgenfrey-line, sorgenfrey-plane, k-topology, k-interval, rational-sequence-topology, michael-line,
            michael-line-times-irrationals, indiscrete-rational-extension, indiscrete-irrational-extension,
            pointed-rational-extension, pointed-irrational-extension, discrete-rational-extension,
            countable-complement-extension, deleted-sequence-of-intervals, reals-cocountable-point, tangora-connected-space,
@@ -97,7 +97,7 @@
            uniform-ultrafilter-omega1, compact-uniform-ultrafilter-omega1, ultrafilter-chain,
            novak-level-space, novak-level-cone, novak-level-finite-cone, novak-suffix-level-space,
            separable-novak-suffix-level-space, novak-suffix-level-pairs, novak-suffix-level-dense-topology,
-           finite-upper-free-ultrafilter-topology]
+           finite-upper-free-ultrafilter-topology, countable-ultrafilter-group]
 - id: compactifications
   name: Compactifications
   spaces: [opc-rationals, opc-rationals-square, compactification-discrete-supercontinuum, rational-sequence-compactification,
