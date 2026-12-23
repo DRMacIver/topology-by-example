@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Prelude
 public import TopologyByExample.Axioms.TowerNumber
-public import TopologyByExample.ForbiddenTriples.Games
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions0
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions1
 public import TopologyByExample.ForbiddenTriples.Generated.Exclusions3
@@ -41,6 +40,7 @@ public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedSetMetricCollapse
 public import TopologyByExample.Theorems.CocountableTopology
@@ -67,7 +67,9 @@ public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContractibleOrder
+public import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -91,6 +93,7 @@ public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FreeTopologicalGroups
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GridProperties
@@ -137,12 +140,14 @@ public import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCompactDim
 public import TopologyByExample.Theorems.PolishSpacesCore
+public import TopologyByExample.Theorems.PolishSpacesExamples
 public import TopologyByExample.Theorems.PolishSpacesOrderDim
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductTransfersExtra
 public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.RaikovCompletionTools
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -848,6 +853,12 @@ theorem «conditional_rule.discrete-implies-compact-open-homeo-group» (X : Type
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.discrete-implies-countable-dense-homogeneous» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.CountableDenseHomogeneousSpace X :=
+  TopologyByExample.PolishSpaces.countableDenseHomogeneous_of_discrete
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.discrete-implies-cw-complex» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.CWComplexSpace X :=
   TopologyByExample.CWComplexes.discrete_cwComplexSpace
@@ -881,18 +892,6 @@ theorem «conditional_rule.discrete-implies-metrizable» (X : Type _) [Topologic
 theorem «conditional_rule.discrete-implies-scattered» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.ScatteredSpace X :=
   inferInstance
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.discrete-implies-strongly-2-homogeneous» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
-    TopologyByExample.StronglyTwoHomogeneousSpace X :=
-  TopologyByExample.HomeoGroups.discrete_stronglyTwoHomogeneous
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.discrete-implies-van-douwen-d-space» (X : Type _) [TopologicalSpace X] [DiscreteTopology X] :
-    TopologyByExample.VanDouwenDSpace (X) :=
-  Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.k12_4 _ _ inferInstance hn)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
@@ -1819,6 +1818,12 @@ theorem «conditional_rule.second-countable-implies-sigma-locally-finite-base» 
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
+theorem «conditional_rule.separable-cdh-implies-t1» (X : Type _) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    T1Space X :=
+  TopologyByExample.t1_of_separable_cdh
+
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
+@[nolint unusedArguments]
 theorem «conditional_rule.separable-metacompact-implies-lindelof» (X : Type _) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.MetacompactSpace X] :
     LindelofSpace X :=
   TopologyByExample.lindelofSpace_of_separableSpace_of_metacompactSpace
@@ -1864,12 +1869,6 @@ theorem «conditional_rule.sigma-compact-t2-implies-metacompact» (X : Type _) [
 theorem «conditional_rule.sigma-locally-compact-implies-weakly-locally-compact» (X : Type _) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :
     WeaklyLocallyCompactSpace X :=
   TopologyByExample.weaklyLocallyCompactSpace_of_sigmaLocallyCompact h1
-
--- Retain uniform template binders, including unused topology instances for cardinality rules.
-@[nolint unusedArguments]
-theorem «conditional_rule.strongly-2-homogeneous-van-douwen-d-space-implies-t1» (X : Type _) [TopologicalSpace X] [TopologyByExample.StronglyTwoHomogeneousSpace X] (h2 : TopologyByExample.VanDouwenDSpace (X)) :
-    T1Space X :=
-  Classical.byContradiction (fun hn ↦ @TopologyByExample.ForbiddenTriples.T724 _ _ inferInstance hn h2)
 
 -- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]

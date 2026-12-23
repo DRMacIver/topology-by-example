@@ -92,7 +92,7 @@ abbrev IsWeaklyPerfectSpace (X : Type u) [TopologicalSpace X] : Prop :=
 /-- A Tychonoff space `X` is *Čech-complete* if it is a `G_δ` subset of its Stone--Čech
 compactification. -/
 abbrev IsCechComplete (X : Type u) [TopologicalSpace X] : Prop :=
-  T35Space X ∧ IsGδ (range (stoneCechUnit : X → StoneCech X))
+  TopologyByExample.IsCechComplete X
 
 /-- A Tychonoff space `X` is a *paracompact `p`-space* (Arhangel'skii) if it admits a perfect
 surjection onto a metrizable space. -/

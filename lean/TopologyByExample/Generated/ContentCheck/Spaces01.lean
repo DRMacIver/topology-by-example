@@ -177,6 +177,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
+public import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableSpread
@@ -184,6 +185,7 @@ public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -212,6 +214,7 @@ public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FixedFan
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FreeTopologicalGroups
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GridProperties
@@ -284,6 +287,7 @@ public import TopologyByExample.Theorems.PowerGroups
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.RaikovCompletionTools
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealIntervalOperations
 public import TopologyByExample.Theorems.RealLineIllustrations

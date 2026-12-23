@@ -7,10 +7,13 @@ module
 public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessCore
 import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Cardinals.Basic
 public import TopologyByExample.ForbiddenTriples.LocalCharts
 public import TopologyByExample.ForbiddenTriples.LocalTransitive
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -89,6 +92,7 @@ public import TopologyByExample.Spaces.MisraPart05
 public import TopologyByExample.Spaces.MixedRay
 public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.NestedInterval
+public import TopologyByExample.Spaces.NiemytzkiOver
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
@@ -140,6 +144,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BouquetClassical
 public import TopologyByExample.Theorems.BouquetClassicalProfiles
@@ -169,10 +174,12 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 import TopologyByExample.Theorems.DenseFilterExpansion
@@ -211,9 +218,9 @@ public import TopologyByExample.Theorems.FixedOrders
 public import TopologyByExample.Theorems.FixedPlanes
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
-public import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GenericPoints
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HalfDiscArcs
@@ -235,6 +242,7 @@ public import TopologyByExample.Theorems.IsolatedMore
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LocalHomotopy
@@ -294,6 +302,7 @@ import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealRayArcs
 public import TopologyByExample.Theorems.Realcompact
@@ -2553,6 +2562,8 @@ theorem factHOXYCXMPGV2K : Countable ℕ :=
     let X := ℕ
     let h_countable := h1574
     exact (inferInstance))
+theorem fact5KWQUD5MS5TH : TopologyByExample.CountableDenseHomogeneousSpace ℕ :=
+  propLogicOVQ5B3QYRHE2 _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (ℕ)))
 theorem factAXLUVNBQBBT5 : LindelofSpace ℕ :=
   propLogic2ONNXVYZFURY _ _ factHOXYCXMPGV2K (fun _ ↦ «conditional_rule.countable-implies-lindelof» (X := (ℕ)))
 theorem factYNZJ2RJSQ7MD : ¬(CountablyCompactSpace ℕ) :=
@@ -2563,15 +2574,15 @@ theorem factVOUKXCGCTBXT : TopologyByExample.CountablyMetacompactSpace ℕ := by
   first
   | infer_instance
   |
-    have h1580 : (∃ o : LinearOrder ℕ, @OrderTopology ℕ _ o.toPreorder) → (TopologyByExample.CountablyMetacompactSpace ℕ) := by
+    have h1582 : (∃ o : LinearOrder ℕ, @OrderTopology ℕ _ o.toPreorder) → (TopologyByExample.CountablyMetacompactSpace ℕ) := by
       clear * -
       let X : Type _ := ℕ
       intro h1
       first
       | exact («conditional_rule.linearly-orderable-implies-countably-metacompact» (X := X) (h1 := h1) : TopologyByExample.CountablyMetacompactSpace ℕ)
       | exact («conditional_rule.linearly-orderable-implies-countably-metacompact» (X := X) (h1 := ⟨inferInstance, h1.choose_spec⟩) : TopologyByExample.CountablyMetacompactSpace ℕ)
-    have h1579 : TopologyByExample.CountablyMetacompactSpace ℕ := propLogicOVQ5B3QYRHE2 (TopologyByExample.CountablyMetacompactSpace ℕ) (∃ o : LinearOrder ℕ, @OrderTopology ℕ _ o.toPreorder) factSP3NJSIZJDEP h1580
-    exact h1579
+    have h1581 : TopologyByExample.CountablyMetacompactSpace ℕ := propLogicOVQ5B3QYRHE2 (TopologyByExample.CountablyMetacompactSpace ℕ) (∃ o : LinearOrder ℕ, @OrderTopology ℕ _ o.toPreorder) factSP3NJSIZJDEP h1582
+    exact h1581
 theorem fact7HBBQ7VOZAEG : TopologyByExample.DoorSpace ℕ :=
   propLogic2ONNXVYZFURY _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-door» (X := (ℕ)))
 theorem fact344NQGVQIHRB : ExtremallyDisconnected ℕ :=
@@ -2585,15 +2596,15 @@ theorem factPLUVA3LUI2T6 : TopologyByExample.FunctionallyHausdorffSpace ℕ :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem conditionA2PR2OKYK3HD : Nonempty ℕ := by
-  have h1593 : Infinite ℕ := inferInstance
-  let : Infinite ℕ := h1593
-  have h1592 : Nonempty ℕ := (by
+  have h1595 : Infinite ℕ := inferInstance
+  let : Infinite ℕ := h1595
+  have h1594 : Nonempty ℕ := (by
     let X := ℕ
-    let h_infinite := h1593
+    let h_infinite := h1595
     exact (inferInstance))
-  exact h1592
+  exact h1594
 theorem factGVLYW6TCTDSW : TopologyByExample.HasClosedPoint ℕ :=
-  have _h1594 : Nonempty ℕ := conditionA2PR2OKYK3HD
+  have _h1596 : Nonempty ℕ := conditionA2PR2OKYK3HD
   propLogic2ONNXVYZFURY _ _ fact7HBBQ7VOZAEG (fun _ ↦ «conditional_rule.door-implies-has-closed-point» (X := (ℕ)))
 theorem fact3PQJRGBLGRZY : TopologicalSpace.MetrizableSpace ℕ :=
   propLogic2ONNXVYZFURY _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (ℕ)))
@@ -2619,16 +2630,14 @@ theorem fact45YKFKH25IPO : PerfectlyNormalSpace ℕ :=
   propLogic2ONNXVYZFURY _ _ fact3PQJRGBLGRZY (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (ℕ)))
 theorem fact64RFBAA7DS3F : RegularSpace ℕ :=
   propLogic2ONNXVYZFURY _ _ factNNUUC6HDAYDH (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (ℕ)))
+theorem factDA5EWWZ2Q4L7 : TopologicalSpace.SeparableSpace ℕ :=
+  propLogic2ONNXVYZFURY _ _ factHOXYCXMPGV2K (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (ℕ)))
 theorem factEVBLZHI4MCVL : TopologyByExample.SigmaLocallyFiniteBase ℕ :=
   propLogic2ONNXVYZFURY _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-sigma-locally-finite-base» (X := (ℕ)))
-theorem factBDIO5CAMVCXU : TopologyByExample.StronglyTwoHomogeneousSpace ℕ :=
-  propLogic2ONNXVYZFURY _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-strongly-2-homogeneous» (X := (ℕ)))
 theorem factHYCVWLLJRNH3 : ¬(TopologyByExample.StronglyConnectedSpace ℕ) :=
   propLogicBTI3WTX5LYSO _ _ factXTPYIX4NOJ7A (fun _ ↦ «conditional_rule.strongly-connected-implies-connected» (X := (ℕ)))
-theorem factJQXWITHINZAS : TopologyByExample.VanDouwenDSpace (ℕ) :=
-  propLogic2ONNXVYZFURY _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-van-douwen-d-space» (X := (ℕ)))
 theorem factJLP57V5TYRIU : T1Space ℕ :=
-  propLogicB6XQEAJICZUX _ _ _ factBDIO5CAMVCXU factJQXWITHINZAS (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-van-douwen-d-space-implies-t1» (X := (ℕ)) (h2 := h2))
+  propLogicIRMZMUXRMMDI _ _ _ factDA5EWWZ2Q4L7 fact5KWQUD5MS5TH (fun _ _ ↦ «conditional_rule.separable-cdh-implies-t1» (X := (ℕ)))
 theorem factSKNEE3JBF5W7 : T2Space ℕ :=
   propLogic2ONNXVYZFURY _ _ fact3PQJRGBLGRZY (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (ℕ)))
 theorem factUVHLNSEAZAAW : TotallyDisconnectedSpace ℕ :=

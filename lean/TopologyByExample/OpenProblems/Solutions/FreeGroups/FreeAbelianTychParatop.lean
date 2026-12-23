@@ -6,6 +6,8 @@ Authors: Lucas Wiman
 module
 
 public import TopologyByExample.OpenProblems.Solutions.FreeGroups.FreeAbelianTopGroup
+public import TopologyByExample.OpenProblems.Solutions.FreeGroups.FreeTychParatop
+public import TopologyByExample.OpenProblems.Solutions.FreeBoolean.Linear
 public import Mathlib.Topology.Separation.CompletelyRegular
 
 /-!

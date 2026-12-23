@@ -89,6 +89,23 @@ jobs:
           git fetch --no-tags --depth=1 origin "$base"
           uv run tools/check_solution_points.py --base "$base"
 
+      # Report unawarded problems whose statement appears settled by a solution theorem.
+      # Advisory only (never fails the job): crediting is the owner's call.
+      - name: Report orphan open-problem proofs
+        run: |
+          uv run tools/gen_open_problem_solution_check.py --orphans --format json | uv run python -c '
+          import json, sys
+          orphans = json.load(sys.stdin)
+          exact = [o for o in orphans if o["exact"]]
+          print(f"{len(orphans)} unawarded problem(s) mentioned in solution conclusions; {len(exact)} look exact.")
+          for o in exact:
+              pid = o["problem_id"]
+              stmt = o["statement"]
+              names = ", ".join(o["exact"])
+              files = ", ".join(o["files"])
+              print(f"::warning title=Orphan proof for {pid}::{pid} ({stmt}) <- {names} [{files}]")
+          '
+
   lean:
     name: Lean (lake build --wfail, lake lint)
     runs-on: ubuntu-latest

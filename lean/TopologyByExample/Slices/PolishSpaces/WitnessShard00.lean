@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.PolishSpaces.WitnessCore
 import TopologyByExample.Slices.PolishSpaces.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -41,9 +43,11 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealPower
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.UniversalDendrite
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -53,14 +57,17 @@ import TopologyByExample.Theorems.CofiniteTopology
 import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
+import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 public import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -79,6 +86,7 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HewittRealcompactification
@@ -88,6 +96,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalOrder
@@ -109,6 +118,7 @@ import TopologyByExample.Theorems.PolishBiconnectedDispersion
 import TopologyByExample.Theorems.PolishBiconnectedVL.JumpStrip
 import TopologyByExample.Theorems.PolishBiconnectedVL.MarkedPoints
 import TopologyByExample.Theorems.PolishBiconnectedVL.Suspension
+import TopologyByExample.Theorems.PolishSpacesAtlasV3
 import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesCDHAndTail
 import TopologyByExample.Theorems.PolishSpacesClassic1
@@ -116,6 +126,7 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -142,6 +153,7 @@ import TopologyByExample.Theorems.SuslinCarrier
 import TopologyByExample.Theorems.TwinPoints
 import TopologyByExample.Theorems.UltraconnectedMetacompact
 import TopologyByExample.Theorems.UniformCone
+import TopologyByExample.Theorems.UniversalDendriteNonRigid
 import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
@@ -1336,6 +1348,87 @@ private theorem factBR3IHHLOEV4S : ¬(TopologyByExample.WeaklyInfiniteDimensiona
   propLogicJTINVRQPEKBV _ _ _ Shared00.factFZD5FG33RSJP («conditional_rule.product-weakly-infinite-dimensional-reflects» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
 private theorem fact3DENCXMREEDX : TopologicalSpace.SeparableSpace (spOJQUFQ3NA2RD) :=
   propLogicNA4FZDH3CX7X _ _ _ Shared00.factDR4IJU3JCRNP Shared00.factGUYY32KZSILW (fun _ _ ↦ «conditional_rule.product-separable» (X := (TopologyByExample.DyadicSolenoid.Space)) (Y := (ℕ → ℝ)))
+private theorem fact4M43B2AFMKIA : TopologyByExample.FixedPointProperty TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.PolishSpaces.universalDendrite_fixedPointProperty
+private theorem fact7BDX725BD57H : PreconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ fact4M43B2AFMKIA (fun _ ↦ «conditional_rule.fixed-point-property-implies-connected» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factYV43KM4DCB53 : TopologyByExample.ArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.UniversalDendriteConstruction.arcConnectedSpace
+private theorem factFWUYSD2PY57X : TopologyByExample.PathPreconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogic2ONNXVYZFURY _ _ factYV43KM4DCB53 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factVEHUKQAU57B5 : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.UniversalDendriteConstruction.locallyArcConnectedSpace
+private theorem fact5KU2OMEBCSEN : LocallyPathConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogic2ONNXVYZFURY _ _ factVEHUKQAU57B5 (fun _ ↦ «conditional_rule.locally-arc-connected-implies-locally-path-connected» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem fact2IAMQ2KPA22P : LocallyConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ fact5KU2OMEBCSEN (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factC7NBYQNT5KRH : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) := TopologyByExample.UniversalDendriteConstruction.not_biconnected
+private theorem factKV4YUROC6QT6 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factC7NBYQNT5KRH (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factUSJHE2522GUP : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) := TopologyByExample.PolishSpaces.universalDendrite_not_countableDenseHomogeneous
+private theorem factGV5PURZQFMUR : ¬(DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factUSJHE2522GUP (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factBYFB5WM4Z4ID : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ fact5KU2OMEBCSEN factGV5PURZQFMUR (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factCBPOMMQ4UMBJ : ¬(TotallyDisconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogic35ABAMOZBBM3 _ _ _ fact7BDX725BD57H factGV5PURZQFMUR (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factVBDA4SX7TKBY : ¬(TotallySeparatedSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factCBPOMMQ4UMBJ (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factKND7CVU3Q3ZF : CompactSpace TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
+private theorem fact6AQ6T4YRQCLW : TopologicalSpace.MetrizableSpace TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
+private theorem factSP5OT65CTWAC : T2Space TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogic2ONNXVYZFURY _ _ fact6AQ6T4YRQCLW (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factOKXS2FZMJDSH : ¬(∃ o : LinearOrder TopologyByExample.UniversalDendriteConstruction.Space, @OrderTopology TopologyByExample.UniversalDendriteConstruction.Space _ o.toPreorder) := TopologyByExample.CompactHausdorff.wazewskiUniversalDendrite_not_linearlyOrderable
+private theorem fact4PJWO6BCSJ2N : ¬(ZeroDimensionalSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicKOVK2WMUSBS6 _ _ _ _ _ factKND7CVU3Q3ZF factSP5OT65CTWAC fact6AQ6T4YRQCLW factOKXS2FZMJDSH (fun _ _ _ _ ↦ «conditional_rule.compact-t2-metrizable-zero-dimensional-implies-linearly-orderable» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factL2YNFDIXKMVD : ¬(TopologyByExample.ScatteredSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicHXGCY2TARWSJ _ _ _ factVEHUKQAU57B5 factGV5PURZQFMUR (fun _ _ ↦ «conditional_rule.locally-arc-connected-scattered-implies-discrete» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factRN2PJVE4JBZN : ¬(TopologyByExample.PunctiformSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicHSOW4744KAQM _ _ factBYFB5WM4Z4ID (fun _ ↦ «conditional_rule.punctiform-implies-totally-path-disconnected» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factU2TM2JY3VHE6 : TopologyByExample.HasCountableDispersionSet TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.PolishSpaces.universalDendrite_hasCountableDispersionSet
+private theorem factRUF364WTTJ3P : ContractibleSpace TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.PolishSpaces.universalDendrite_contractible
+private theorem factLTT2PHZIQ7JK : RegularSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogic2ONNXVYZFURY _ _ fact6AQ6T4YRQCLW (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factWZ2GIENVCBDR : WeaklyLocallyCompactSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogic2ONNXVYZFURY _ _ factKND7CVU3Q3ZF (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factPIZCQTH4KEW6 : LocallyCompactSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogicNA4FZDH3CX7X _ _ _ factLTT2PHZIQ7JK factWZ2GIENVCBDR (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-locally-compact» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factZJ4JKYBE6OIU : SigmaCompactSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogic2ONNXVYZFURY _ _ factKND7CVU3Q3ZF (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem condition5NLHA5PF27ZG : Nonempty TopologyByExample.UniversalDendriteConstruction.Space := by
+  have h1025 : Nonempty TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
+  exact h1025
+private theorem fact4EM77ILNG7FH : ¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+  have _h1026 : Nonempty TopologyByExample.UniversalDendriteConstruction.Space := condition5NLHA5PF27ZG
+  propLogic27A7SAUGIGCQ _ _ factWZ2GIENVCBDR (fun _ ↦ «conditional_rule.nonempty-weakly-locally-compact-implies-not-nowhere-locally-compact» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factMSVZBEHPAKTN : T1Space TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factSP5OT65CTWAC (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem fact4WL4F33BOOUV : ¬(Subsingleton TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factC7NBYQNT5KRH (fun _ ↦ «conditional_rule.subsingleton-implies-biconnected» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factPMUER4VIVBQH : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicFWRLLQ4LAOT4 _ _ _ _ fact7BDX725BD57H factMSVZBEHPAKTN fact4WL4F33BOOUV (fun _ _ _ ↦ «conditional_rule.connected-t1-has-isolated-point-implies-subsingleton» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factIEA2KF7M4R47 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) := TopologyByExample.PolishSpaces.universalDendrite_not_homogeneous
+private theorem factOYXAUKEUPXPF : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicHSOW4744KAQM _ _ factIEA2KF7M4R47 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factNIN5HLGOORCJ : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicHSOW4744KAQM _ _ factOYXAUKEUPXPF (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factXI3SNITHP6UI : ¬(TopologyByExample.RigidSpace TopologyByExample.UniversalDendriteConstruction.Space) := TopologyByExample.UniversalDendriteConstruction.not_rigidSpace
+private theorem factHAUJ2SNOWO5H : ¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.UniversalDendriteConstruction.Space) :=
+  propLogicZZGHTQPGM6GV _ _ _ factKND7CVU3Q3ZF factOKXS2FZMJDSH (fun _ _ ↦ «conditional_rule.compact-embeddable-in-real-line-implies-linearly-orderable» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factVEFXPYERL6FO : TopologyByExample.DimAtMostOneSpace TopologyByExample.UniversalDendriteConstruction.Space := TopologyByExample.PolishSpaces.universalDendrite_dimAtMostOne
+private theorem factDEZPM666MQIQ : TopologyByExample.FiniteDimensionalSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogic2ONNXVYZFURY _ _ factVEFXPYERL6FO (fun _ ↦ «conditional_rule.dim-at-most-one-implies-finite-dimensional» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factCV4SNNDDUKX2 : TopologicalSpace.SeparableSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogic4SX2UIMPHRR6 _ _ factUSJHE2522GUP (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (TopologyByExample.UniversalDendriteConstruction.Space)) (h1 := h1))
+private theorem factB4DXJ2CPJT7M : SecondCountableTopology TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogicB6XQEAJICZUX _ _ _ fact6AQ6T4YRQCLW factCV4SNNDDUKX2 (fun _ _ ↦ «conditional_rule.separable-metrizable-implies-second-countable» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem fact3IMVHIZD4VJ3 : TopologyByExample.CountableDimensionalSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogicCZQ7DWUSXZQ7 _ _ _ _ factDEZPM666MQIQ factB4DXJ2CPJT7M factLTT2PHZIQ7JK (fun _ _ _ ↦ «conditional_rule.finite-dimensional-second-countable-regular-implies-countable-dimensional» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factEZZMF5LXYLR7 : NormalSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogicB6XQEAJICZUX _ _ _ factKND7CVU3Q3ZF factSP5OT65CTWAC (fun _ _ ↦ «conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem fact3XHOYHCRSOCR : TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogicIRMZMUXRMMDI _ _ _ factEZZMF5LXYLR7 factDEZPM666MQIQ (fun _ _ ↦ «conditional_rule.normal-finite-dimensional-implies-weakly-infinite-dimensional» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
+private theorem factN75ITJNJBL6F : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+  propLogicNA4FZDH3CX7X _ _ _ fact6AQ6T4YRQCLW factWZ2GIENVCBDR (fun _ _ ↦ «conditional_rule.metrizable-weakly-locally-compact-implies-completely-metrizable» (X := (TopologyByExample.UniversalDendriteConstruction.Space)))
 -- 0000000000000000000000000000000: sum(comb-space, real-power)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1516,4 +1609,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow261 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (11796481 : Nat).testBit i.val) :=
   ⟨((TopologyByExample.DyadicSolenoid.Space) × (ℕ → ℝ)), inferInstance, ⟨factLDSXVGI34VDI, fact3DENCXMREEDX⟩, realises261⟩
+-- 1110000000001111110000000001111: wazewski-universal-dendrite
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness263 : (PreconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (LocallyConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (¬(TopologyByExample.BiconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TotallySeparatedSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(DiscreteTopology TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.PunctiformSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (TopologyByExample.HasCountableDispersionSet TopologyByExample.UniversalDendriteConstruction.Space) ∧ (ContractibleSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (TopologyByExample.FixedPointProperty TopologyByExample.UniversalDendriteConstruction.Space) ∧ (CompactSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (LocallyCompactSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (SigmaCompactSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (¬(TopologyByExample.NowhereLocallyCompactSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.HasIsolatedPoint TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.BihomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(TopologyByExample.RigidSpace TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (¬(∃ o : LinearOrder TopologyByExample.UniversalDendriteConstruction.Space, @OrderTopology TopologyByExample.UniversalDendriteConstruction.Space _ o.toPreorder)) ∧ (¬(TopologyByExample.EmbeddableInRealLine TopologyByExample.UniversalDendriteConstruction.Space)) ∧ (TopologyByExample.DimAtMostOneSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (TopologyByExample.FiniteDimensionalSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (TopologyByExample.CountableDimensionalSpace TopologyByExample.UniversalDendriteConstruction.Space) ∧ (TopologyByExample.WeaklyInfiniteDimensionalSpace TopologyByExample.UniversalDendriteConstruction.Space) := ⟨fact7BDX725BD57H, factFWUYSD2PY57X, fact2IAMQ2KPA22P, factC7NBYQNT5KRH, factKV4YUROC6QT6, factBYFB5WM4Z4ID, factCBPOMMQ4UMBJ, factVBDA4SX7TKBY, fact4PJWO6BCSJ2N, factL2YNFDIXKMVD, factGV5PURZQFMUR, factRN2PJVE4JBZN, factU2TM2JY3VHE6, factRUF364WTTJ3P, fact4M43B2AFMKIA, factKND7CVU3Q3ZF, factPIZCQTH4KEW6, factZJ4JKYBE6OIU, fact4EM77ILNG7FH, factPMUER4VIVBQH, factIEA2KF7M4R47, factOYXAUKEUPXPF, factUSJHE2522GUP, factNIN5HLGOORCJ, factXI3SNITHP6UI, factOKXS2FZMJDSH, factHAUJ2SNOWO5H, factVEFXPYERL6FO, factDEZPM666MQIQ, fact3IMVHIZD4VJ3, fact3XHOYHCRSOCR⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises263 : Core.studyRow (TopologyByExample.UniversalDendriteConstruction.Space) = (fun i ↦ (2013523975 : Nat).testBit i.val) :=
+  Core.mk_realises 2013523975 (dec_true fact7BDX725BD57H) (dec_true factFWUYSD2PY57X) (dec_true fact2IAMQ2KPA22P) (dec_false factC7NBYQNT5KRH) (dec_false factKV4YUROC6QT6) (dec_false factBYFB5WM4Z4ID) (dec_false factCBPOMMQ4UMBJ) (dec_false factVBDA4SX7TKBY) (dec_false fact4PJWO6BCSJ2N) (dec_false factL2YNFDIXKMVD) (dec_false factGV5PURZQFMUR) (dec_false factRN2PJVE4JBZN) (dec_true factU2TM2JY3VHE6) (dec_true factRUF364WTTJ3P) (dec_true fact4M43B2AFMKIA) (dec_true factKND7CVU3Q3ZF) (dec_true factPIZCQTH4KEW6) (dec_true factZJ4JKYBE6OIU) (dec_false fact4EM77ILNG7FH) (dec_false factPMUER4VIVBQH) (dec_false factIEA2KF7M4R47) (dec_false factOYXAUKEUPXPF) (dec_false factUSJHE2522GUP) (dec_false factNIN5HLGOORCJ) (dec_false factXI3SNITHP6UI) (dec_false factOKXS2FZMJDSH) (dec_false factHAUJ2SNOWO5H) (dec_true factVEFXPYERL6FO) (dec_true factDEZPM666MQIQ) (dec_true fact3IMVHIZD4VJ3) (dec_true fact3XHOYHCRSOCR)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow263 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (2013523975 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.UniversalDendriteConstruction.Space), inferInstance, ⟨factN75ITJNJBL6F, factCV4SNNDDUKX2⟩, realises263⟩
 end TopologyByExample.Slices.PolishSpaces.Witnesses

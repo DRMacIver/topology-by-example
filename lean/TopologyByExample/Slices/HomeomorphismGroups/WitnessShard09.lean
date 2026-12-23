@@ -10,6 +10,7 @@ import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.Cardinals.StandardExtraFort
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -25,6 +26,7 @@ public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.FranklinRajagopalanPowerNormal
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
+public import TopologyByExample.Spaces.HomogeneousCellularity.Properties
 public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakPair
 public import TopologyByExample.Spaces.NovakProperties
@@ -51,8 +53,10 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CountableEndomorphisms
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -72,6 +76,7 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HewittRealcompactification
@@ -109,6 +114,7 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -956,6 +962,56 @@ private theorem factO3RXC6SJKCZ2 : ¬(IndiscreteTopology TopologyByExample.FortT
   propLogicHSOW4744KAQM _ _ factCE5UAIGJQ7HE (fun _ ↦ «conditional_rule.indiscrete-implies-second-countable» (X := (TopologyByExample.FortTwoToC.Space)))
 private theorem factYNUVKO4TE2EY : ¬(PreconnectedSpace TopologyByExample.FortTwoToC.Space) :=
   propLogicT6Q6UI2ZKA6R _ _ _ factVNEYAVCNQRSQ factO3RXC6SJKCZ2 (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.FortTwoToC.Space)))
+private theorem fact63TMKE75MUPF : CompactSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne := inferInstance
+private theorem factNNWQJUQAR7B6 : T2Space TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne := inferInstance
+private theorem factOOFMO6R2UKGT : TopologyByExample.HomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne := inferInstance
+private theorem fact62MBHKMQRXW2 : ¬(Finite TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) := TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne.not_finite
+private theorem factNERBD2KL7A7K : ¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicBJIOELIN6UBV _ _ _ _ _ fact63TMKE75MUPF factNNWQJUQAR7B6 factOOFMO6R2UKGT fact62MBHKMQRXW2 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-homogeneous-abelian-homeo-implies-finite» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factGKJIKBXVC6U7 : ¬(TopologyByExample.RigidSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicBTI3WTX5LYSO _ _ factNERBD2KL7A7K (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factZF6EN46LQ3A7 : ¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) := TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne.not_torsionHomeomorphismGroup
+private theorem factIE6S4EKSMQB3 : ¬(TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicHSOW4744KAQM _ _ factZF6EN46LQ3A7 (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factM4U455D7CMYA : ¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicEORCPFT4ULHM _ _ _ _ _ fact63TMKE75MUPF factNNWQJUQAR7B6 factOOFMO6R2UKGT fact62MBHKMQRXW2 (fun _ _ _ _ ↦ «conditional_rule.compact-t2-homogeneous-countable-homeo-implies-finite» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factCWYJ7T7EU6J2 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogicB6XQEAJICZUX _ _ _ fact63TMKE75MUPF factNNWQJUQAR7B6 (fun _ _ ↦ «conditional_rule.compact-t2-implies-compact-open-homeo-group» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factXSNVPNX7LFLA : ZeroDimensionalSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne := inferInstance
+private theorem factFGCHATHVPDZA : TopologyByExample.OpenOrbitsSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogic2ONNXVYZFURY _ _ factOOFMO6R2UKGT (fun _ ↦ «conditional_rule.homogeneous-implies-open-orbits» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factY2TKEPH26UHY : TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogicILAKSUV5ZV37 _ _ _ factXSNVPNX7LFLA factFGCHATHVPDZA (fun _ _ ↦ «conditional_rule.open-orbits-zero-dimensional-implies-strongly-locally-homogeneous» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factUYGQ5QDBAZH6 : TopologyByExample.BihomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogicRKC4E7XHHBN2 _ _ _ _ _ fact63TMKE75MUPF factNNWQJUQAR7B6 factOOFMO6R2UKGT factY2TKEPH26UHY (fun _ _ _ _ ↦ «conditional_rule.compact-t2-homogeneous-slh-implies-bihomogeneous» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factGRBB6UZGGFF3 : T1Space TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogicOVQ5B3QYRHE2 _ _ factNNWQJUQAR7B6 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factQM5MLT7UYYFK : T0Space TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogicOVQ5B3QYRHE2 _ _ factGRBB6UZGGFF3 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factBMCJFGUCNV77 : TotallySeparatedSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogicILAKSUV5ZV37 _ _ _ factXSNVPNX7LFLA factQM5MLT7UYYFK (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factJMX2N3SKQ4RX : TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogicILAKSUV5ZV37 _ _ _ factBMCJFGUCNV77 factOOFMO6R2UKGT (fun _ _ ↦ «conditional_rule.homogeneous-totally-separated-implies-strongly-2-homogeneous» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factILSMDEYPS5R3 : ¬(PreconnectedSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) := TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne.not_preconnected
+private theorem fact62SWLWXZ6XUC : ¬(DiscreteTopology TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicYBXLQPAK6EFF _ _ _ fact63TMKE75MUPF fact62MBHKMQRXW2 (fun _ _ ↦ «conditional_rule.discrete-compact-implies-finite» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factWO2W2TSQESYG : ¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicLWJE4IVQAAPA _ _ _ factILSMDEYPS5R3 fact62SWLWXZ6XUC (fun _ h2 ↦ «conditional_rule.uniquely-homogeneous-not-connected-implies-discrete» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) (h2 := h2))
+private theorem factM355JL5OT34G : TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogicOVQ5B3QYRHE2 _ _ factOOFMO6R2UKGT (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factEUMPCMMOCUJJ : ¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicIKPKEEQQCJIO _ _ _ _ fact63TMKE75MUPF factOOFMO6R2UKGT factILSMDEYPS5R3 (fun _ _ _ ↦ «conditional_rule.compact-homogeneous-hfpp-implies-connected» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem fact7S2CB7XWWJDY : ¬(∀ S : Set (Set TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne.not_ccc
+private theorem factNHCXSXMAUE4V : ¬(TopologicalSpace.SeparableSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicBTI3WTX5LYSO _ _ fact7S2CB7XWWJDY (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factUFCIWOKWLMLA : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne :=
+  propLogicCMPIRBUYC3IY _ _ factNHCXSXMAUE4V (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) (h1 := h1))
+private theorem factGSVGN7ZLFL6A : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicNXLAYIACK4BU _ _ _ fact63TMKE75MUPF fact7S2CB7XWWJDY (fun _ _ ↦ «conditional_rule.compact-admits-group-implies-ccc» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem fact32752LO4N4ZQ : ¬(TopologyByExample.DyadicSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogicBTI3WTX5LYSO _ _ fact7S2CB7XWWJDY (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
+private theorem factVRS7K2KKBYJR : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) :=
+  propLogic35ABAMOZBBM3 _ _ _ fact63TMKE75MUPF fact32752LO4N4ZQ (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)))
 -- 00000100000010001100100: sum(rigid-dendrite, discrete-naturals)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1100,4 +1156,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow154 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (480288 : Nat).testBit i.val) :=
   ⟨(TopologyByExample.FortTwoToC.Space), inferInstance, Shared01.factTU6RBZIMIH3Y, realises154⟩
+-- 00000111101101101110000: homogeneous-cellularity-aleph-one
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness204 : (¬(TopologyByExample.RigidSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (¬(TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (¬(TopologyByExample.CountableHomeomorphismGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (¬(TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (¬(TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (TopologyByExample.CompactOpenHomeoGroup TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (TopologyByExample.HomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (TopologyByExample.BihomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (TopologyByExample.OpenOrbitsSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (¬(TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (T1Space TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (T2Space TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (CompactSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) ∧ (¬(PreconnectedSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (¬(DiscreteTopology TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) ∧ (¬(Finite TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne)) := ⟨factGKJIKBXVC6U7, factIE6S4EKSMQB3, factM4U455D7CMYA, factNERBD2KL7A7K, factZF6EN46LQ3A7, factCWYJ7T7EU6J2, factOOFMO6R2UKGT, factUYGQ5QDBAZH6, factJMX2N3SKQ4RX, factWO2W2TSQESYG, factM355JL5OT34G, factFGCHATHVPDZA, factEUMPCMMOCUJJ, factY2TKEPH26UHY, factUFCIWOKWLMLA, factGSVGN7ZLFL6A, factGRBB6UZGGFF3, factNNWQJUQAR7B6, fact63TMKE75MUPF, factILSMDEYPS5R3, factVRS7K2KKBYJR, fact62SWLWXZ6XUC, fact62MBHKMQRXW2⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises204 : Core.studyRow (TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne) = (fun i ↦ (486880 : Nat).testBit i.val) :=
+  Core.mk_realises 486880 (dec_false factGKJIKBXVC6U7) (dec_false factIE6S4EKSMQB3) (dec_false factM4U455D7CMYA) (dec_false factNERBD2KL7A7K) (dec_false factZF6EN46LQ3A7) (dec_true factCWYJ7T7EU6J2) (dec_true factOOFMO6R2UKGT) (dec_true factUYGQ5QDBAZH6) (dec_true factJMX2N3SKQ4RX) (dec_false factWO2W2TSQESYG) (dec_true factM355JL5OT34G) (dec_true factFGCHATHVPDZA) (dec_false factEUMPCMMOCUJJ) (dec_true factY2TKEPH26UHY) (dec_true factUFCIWOKWLMLA) (dec_false factGSVGN7ZLFL6A) (dec_true factGRBB6UZGGFF3) (dec_true factNNWQJUQAR7B6) (dec_true fact63TMKE75MUPF) (dec_false factILSMDEYPS5R3) (dec_false factVRS7K2KKBYJR) (dec_false fact62SWLWXZ6XUC) (dec_false fact62MBHKMQRXW2)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow204 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (486880 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.HomogeneousCellularity.HomogeneousCellularityAlephOne), inferInstance, factQM5MLT7UYYFK, realises204⟩
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses

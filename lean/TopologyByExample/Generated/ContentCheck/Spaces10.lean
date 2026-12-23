@@ -183,12 +183,14 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
+public import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -219,6 +221,7 @@ public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FreeTopologicalGroups
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GridProperties
@@ -300,6 +303,7 @@ public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.RaikovCompletionTools
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineIllustrations

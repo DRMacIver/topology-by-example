@@ -79,12 +79,27 @@ and determined groups in 2009.
   well-ordered unions (Question 7.3.4). Zapletal's definition of AD⁺ requires
   ∞-Borel codes. Question 7.2.7 uses a countable ordinal bound and prints a
   small-subset alternative satisfied by the empty set.
-- Further source or definition work remains for TBE-OP-0875 (distortion for the isometry
-  action), 2995 (the spectrum of chain lengths), 3445
-  (the higher-cardinal Efimov hypothesis), 3481 (the generalized σ-reaping number),
-  4102 and 4436 (the non-additive interpretation), and 4701 (transfinite L-Ind).
-  Halbeisen discusses generalized reaping in Related Result 72 without posing the
-  catalogue’s σ-reaping equality.
+- TBE-OP-3445 and TBE-OP-3481 were withdrawn from the active catalogue on 2026-12-23
+  (keeping their Lean declarations as uncredited history, matching `0024`/`1759`/`2165`).
+  Hart's Ch. 18 Question 4 (`TBE-OP-3445`, p. 175) asks informally what "large enough" should
+  mean and explicitly rules out raw cardinality via ordinal spaces $\kappa + 1$, so it has no
+  single formal predicate. Halbeisen's Ch. 9 Related Result 72 (`TBE-OP-3481`, printed p. 242)
+  treats $\mathfrak{b}(\kappa)$ and $\mathfrak{d}(\kappa)$ rather than the stated
+  $\sigma$-reaping equality at $\aleph_1$, whose Lean formulation is vacuous via an injection
+  $\omega_1 \hookrightarrow 2^\omega$.
+- Disposition of the remaining six entries checked on 2026-12-23:
+  - `TBE-OP-0875` matches Pestov Ch. 44 Question 26 (p. 445): distortion (failure of
+    approximate finite oscillation stability) for the $\mathrm{Iso}(E)$-action on the unit
+    sphere of a separable Banach space $E$ with norm-uniformly continuous bounded real functions.
+  - `TBE-OP-1707` matches Galway Ch. 63 Question 1.12 (p. 683) verbatim as printed; the
+    surrounding $\Sigma^0_\omega$ discussion remains noted in `status_notes`.
+  - `TBE-OP-1997` stays as printed per Solecki's wording; resolving the conflict with locally
+    compact groups still requires inspecting Hjorth's original paper directly.
+  - `TBE-OP-2995` encodes the $\kappa = \omega_1$ under $\neg\mathsf{CH}$ instance of the
+    Hart–van Mill Question 58 / 1990 Question 73 spectrum problem (van Douwen settled $\kappa = \mathfrak{c}$).
+  - `TBE-OP-4102` and `TBE-OP-4436` retain the repaired $\kappa$-additive (`P_{\omega_\mu}`)
+    `IsKappaStratifiable` definition from 2026-12-09; `status_notes` now notes Encyclopedia
+    e-13 (pp. 281–282)'s distinction from the non-additive and linearly-closure-preserving variants.
   The full linked sweep contains additional reports that still need individual disposition.
   This audit does not close issue 46.
 

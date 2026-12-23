@@ -8,8 +8,12 @@ public import TopologyByExample.Prelude
 public import TopologyByExample.Slices.OtherProperties.WitnessCore
 import TopologyByExample.Slices.OtherProperties.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
+import TopologyByExample.Cardinals.Basic
+import TopologyByExample.Cardinals.StandardTail
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -92,7 +96,9 @@ public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RealLine
+public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.RudinPart04
 import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
@@ -106,6 +112,7 @@ public import TopologyByExample.Spaces.WheelAdditionalProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -123,8 +130,10 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CozeroComplements
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -145,6 +154,7 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GenericPoints
 import TopologyByExample.Theorems.GridProperties
@@ -157,11 +167,13 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.MediumCluster10MainClosures
+import TopologyByExample.Theorems.MediumCluster2MainClosures
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -186,10 +198,12 @@ import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
+import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 public import TopologyByExample.Theorems.RightOrderTopologies
 import TopologyByExample.Theorems.RightRayArcs
 import TopologyByExample.Theorems.Separation
@@ -212,6 +226,7 @@ import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 import TopologyByExample.Theorems.StoneFiniteCode
 import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.SuslinCarrier
+import TopologyByExample.Theorems.TailCompactness
 import TopologyByExample.Theorems.TwinPoints
 import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
@@ -289,6 +304,7 @@ private noncomputable abbrev sp73R6Z5VRGQTD := TopologyByExample.ClosedPointWedg
 private noncomputable abbrev sp4NBMGMPCWJIP := (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) ⊕ ((WithTopology (ℕ) ⊤) ⊕ (TopologyByExample.StoneCechRemainder))
 private noncomputable abbrev spGZUG5DX24RWT := TopologyByExample.IndiscreteLoopBlowUp ((Circle) ⊕ (TopologyByExample.UniformCone ((TopologyByExample.LongLine) ⊕ (TopologyByExample.PosetTwoZeros))))
 private noncomputable abbrev spQ3KBV4EMK5DA := TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.Butterfly) (TopologyByExample.LexicographicHilbertCube))
+private noncomputable abbrev sp6MSR2BJMRJS2 := TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))
 private noncomputable abbrev spZCIFKBH762WA := TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.LexicographicHilbertCube) (TopologyByExample.LongLine))
 private noncomputable abbrev spGWSYSP4KCNOB := (TopologyByExample.LeftRay) ⊕ (TopologyByExample.ClosedPointWedge (ℝ) (TopologyByExample.OpenExtension (TopologyByExample.BernsteinPlane.carrier)))
 private noncomputable abbrev sp6BUYJ4UIHIZM := (TopologyByExample.LeftRay) ⊕ (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.OpenExtension (TopologyByExample.BernsteinPlane.carrier)))
@@ -411,6 +427,7 @@ private noncomputable abbrev spJXA5O5AL3UN7 := TopologyByExample.IndiscreteLoopB
 private noncomputable abbrev spN6VJWHY7PAC2 := ℕ → ((TopologyByExample.CircleTwoOrigins) × (TopologyByExample.LongLine))
 private noncomputable abbrev sp4BFUNFCGUNDA := (OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.PosetTwoZeros)
 private noncomputable abbrev sp64AUL2E7UY2X := (TopologyByExample.Butterfly) ⊕ ((Circle) × (TopologyByExample.LeftRay))
+private noncomputable abbrev sp2YFQNGZPO2GM := (TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)
 private noncomputable abbrev spUNQ4ULNVCBJH := (Circle) × (TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace)
 private noncomputable abbrev spVYSBCEJIOKKG := (TopologyByExample.ArensSquare) × (TopologyByExample.CircleTwoOrigins)
 private noncomputable abbrev spQPA67NJLMXFG := (TopologyByExample.CircleTwoOrigins) × (TopologyByExample.KirchSpace)
@@ -13243,6 +13260,344 @@ private theorem fact2EVE2GWC3CHE : ¬(SeqCompactSpace (spJI7FTFGOMVQG)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factKDNOPJNFKVXT («conditional_rule.sum-sequentially-compact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.ClopenTransversalSeed.Space)))
 private theorem factOXANFOHRHMWS : ¬(WeaklyLocallyCompactSpace (spJI7FTFGOMVQG)) :=
   propLogicFV2LFWBCLOWO _ _ _ Shared00.factCKK5BY3O5XWW («conditional_rule.sum-weakly-locally-compact» (X := (TopologyByExample.AlexandroffDuplicateCantor.Space)) (Y := (TopologyByExample.ClopenTransversalSeed.Space)))
+private theorem factE6SQYZJXW674 : TopologyByExample.HasClosedPoint (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace)) :=
+  propLogicQ2XXCAEDUIB6 _ («conditional_rule.indiscrete-loop-blowup-has-closed-point» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factYW4MVEOXA7SG : T2Space TopologyByExample.RudinBernsteinSpace := inferInstance
+private theorem factPGDFDS2ZSCS4 : T1Space TopologyByExample.RudinBernsteinSpace :=
+  propLogicOVQ5B3QYRHE2 _ _ factYW4MVEOXA7SG (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.RudinBernsteinSpace)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem conditionBBWOYPZNBV2M : Nonempty TopologyByExample.RudinBernsteinSpace := by
+  have h12305 : Nonempty TopologyByExample.RudinBernsteinSpace := inferInstance
+  exact h12305
+private theorem fact7IKPWHBBGUAG : TopologyByExample.HasClosedPoint TopologyByExample.RudinBernsteinSpace :=
+  have _h12306 : Nonempty TopologyByExample.RudinBernsteinSpace := conditionBBWOYPZNBV2M
+  propLogicOVQ5B3QYRHE2 _ _ factPGDFDS2ZSCS4 (fun _ ↦ «conditional_rule.t1-nonempty-implies-has-closed-point» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factSN3DXEJZGVCG : ¬(T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicH7TRD26YR7U4 _ _ fact7IKPWHBBGUAG («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factYPKBW5XGQI6E : ¬(T0Space (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factSN3DXEJZGVCG («conditional_rule.wedge-t0» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factAH4OK7A42UH5 : ¬(T1Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicBTI3WTX5LYSO _ _ factSN3DXEJZGVCG (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factF7VPFNUSKVUA : ¬(T1Space (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factAH4OK7A42UH5 («conditional_rule.wedge-t1» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factGX5LV64ZOKDE : ¬(T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicBTI3WTX5LYSO _ _ factAH4OK7A42UH5 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factVGPX6CNNZQP5 : ¬(T2Space (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factGX5LV64ZOKDE («conditional_rule.wedge-t2» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factYZWCDCUBKHTY : ¬(T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicBTI3WTX5LYSO _ _ factGX5LV64ZOKDE (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factPETXQOLWLJ42 : ¬(T25Space (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factYZWCDCUBKHTY («conditional_rule.wedge-urysohn» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factTF7X5YP6TLJU : ¬(RegularSpace (sp6MSR2BJMRJS2)) :=
+  propLogic2ZOTYS5NKFXK _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factMUVOSMEU7LUS («conditional_rule.wedge-regular» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factQIP2VHTV6XCX : ¬(CompletelyRegularSpace (sp6MSR2BJMRJS2)) :=
+  propLogic6GPTSBCZLQNZ _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factZPTFUVJVNRFD («conditional_rule.wedge-completely-regular» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factJKNNWEKGDCNL : NormalSpace TopologyByExample.RudinBernsteinSpace := inferInstance
+private theorem factM2LJEQWV43OD : NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace)) :=
+  propLogic4OFN7ABRPNTA _ _ _ fact7IKPWHBBGUAG factJKNNWEKGDCNL («conditional_rule.indiscrete-loop-blowup-normal» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factLV24UBVPOP6I : NormalSpace (sp6MSR2BJMRJS2) :=
+  propLogicMARAV6SXHC4R _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factZVTGEH56H66T factM2LJEQWV43OD («conditional_rule.wedge-normal» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factML3ISSHKDDBX : ¬(CompletelyNormalSpace TopologyByExample.RudinBernsteinSpace) := TopologyByExample.RudinBernsteinSpace.not_completelyNormalSpace
+private theorem factTJ3QGAENI2QI : ¬(CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicTNWLQHQCYHKG _ _ _ fact7IKPWHBBGUAG factML3ISSHKDDBX («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factF32NLD5Y43JE : ¬(CompletelyNormalSpace (sp6MSR2BJMRJS2)) :=
+  propLogicND7UIFLPMVEB _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factTJ3QGAENI2QI («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factAERRPRSETPAD : ¬(PerfectlyNormalSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factML3ISSHKDDBX (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factH3CWZW56MW2D : ¬(PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicCBRXN5RBVDRF _ _ _ fact7IKPWHBBGUAG factAERRPRSETPAD («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factUWZV54X3HOX2 : ¬(PerfectlyNormalSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factH3CWZW56MW2D («conditional_rule.wedge-perfectly-normal» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factXZXDVRTYYFQF : PreconnectedSpace TopologyByExample.RudinBernsteinSpace := inferInstance
+private theorem factPPRNCEITE2G6 : PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace)) :=
+  propLogicO42LYDPA36XR _ _ _ fact7IKPWHBBGUAG factXZXDVRTYYFQF («conditional_rule.indiscrete-loop-blowup-connected» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factX5QQF5MHYCS5 : PreconnectedSpace (sp6MSR2BJMRJS2) :=
+  propLogicRYRCZ6S7WQIX _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factGXGZSYLLWZTO factPPRNCEITE2G6 («conditional_rule.wedge-connected» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factOKADEIJXRYAT : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.RudinBernsteinSpace := inferInstance
+private theorem factGFPMTLI4HBWS : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.RudinBernsteinSpace) := TopologyByExample.RudinBernsteinSpace.not_hasCountableDispersionSet
+private theorem factNY27INPVWJEV : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.RudinBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factGFPMTLI4HBWS (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factNBPEJ7FICYZQ : ¬(Subsingleton TopologyByExample.RudinBernsteinSpace) :=
+  have _h12350 : Nonempty TopologyByExample.RudinBernsteinSpace := conditionBBWOYPZNBV2M
+  propLogicBTI3WTX5LYSO _ _ factNY27INPVWJEV (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factB44VQSBZBQDR : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicNDFIW4KYMVYV _ _ _ factOKADEIJXRYAT factNBPEJ7FICYZQ (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factR4KZ2E5EDRJL : ¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicCBRXN5RBVDRF _ _ _ fact7IKPWHBBGUAG factB44VQSBZBQDR («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factBDGDTOF354J3 : ¬(TopologyByExample.PathPreconnectedSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factR4KZ2E5EDRJL («conditional_rule.wedge-path-connected» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factBBDH2276HRUJ : LocallyConnectedSpace TopologyByExample.RudinBernsteinSpace := inferInstance
+private theorem factPCZ5NYMEPBDG : LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace)) :=
+  propLogic4OFN7ABRPNTA _ _ _ fact7IKPWHBBGUAG factBBDH2276HRUJ («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factAZFUPKSCQB56 : LocallyConnectedSpace (sp6MSR2BJMRJS2) :=
+  propLogicMARAV6SXHC4R _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factSJEO5F7PJRSF factPCZ5NYMEPBDG («conditional_rule.wedge-locally-connected» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factF3FGLQG6LUZB : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.RudinBernsteinSpace) := TopologyByExample.RudinBernsteinSpace.not_sequentiallyDiscreteSpace
+private theorem factUZSUFSEECZTP : ¬(ExtremallyDisconnected TopologyByExample.RudinBernsteinSpace) :=
+  propLogicT6Q6UI2ZKA6R _ _ _ factYW4MVEOXA7SG factF3FGLQG6LUZB (fun _ _ ↦ «conditional_rule.extremally-disconnected-t2-implies-sequentially-discrete» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factSDUCKUNDPT7Z : ¬(DiscreteTopology TopologyByExample.RudinBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factUZSUFSEECZTP (fun _ ↦ «conditional_rule.discrete-implies-extremally-disconnected» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factEC32ADUIVBS7 : ¬(LocallyPathConnectedSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogic7P4VMALEVM6E _ _ _ factOKADEIJXRYAT factSDUCKUNDPT7Z (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factSZ5NJIIQWSAV : ¬(LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicCBRXN5RBVDRF _ _ _ fact7IKPWHBBGUAG factEC32ADUIVBS7 («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factQM2XY6S3SXF6 : ¬(LocallyPathConnectedSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factSZ5NJIIQWSAV («conditional_rule.wedge-locally-path-connected» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factY2GLO7QSDOTF : ¬(TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicH7TRD26YR7U4 _ _ fact7IKPWHBBGUAG («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factLC53B7OVUPX5 : ¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicHSOW4744KAQM _ _ factY2GLO7QSDOTF (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem fact326J4MWZSDHR : ¬(TotallyDisconnectedSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factLC53B7OVUPX5 («conditional_rule.wedge-totally-disconnected» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factQ5LNRWAZLQN7 : ¬(TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicBTI3WTX5LYSO _ _ factLC53B7OVUPX5 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factRYK624T7ILOL : ¬(TotallySeparatedSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factQ5LNRWAZLQN7 («conditional_rule.wedge-totally-separated» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factIV66YC5FSVWH : ¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicH7TRD26YR7U4 _ _ fact7IKPWHBBGUAG («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem fact3NINAVHPWI5N : ¬(ZeroDimensionalSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factIV66YC5FSVWH («conditional_rule.wedge-zero-dimensional» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factQLICYRBRWZCQ : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.RudinBernsteinSpace) := TopologyByExample.RudinBernsteinSpace.not_countablyTightSpace
+private theorem factN2ONJ6EIOEFS : ¬(SequentialSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factQLICYRBRWZCQ (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factAMZIM2TJMOBG : ¬(FrechetUrysohnSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factN2ONJ6EIOEFS (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem fact7OZ7TGTUUY4R : ¬(FirstCountableTopology TopologyByExample.RudinBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factAMZIM2TJMOBG (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factWFHWK7FCFWAX : ¬(FirstCountableTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicTNWLQHQCYHKG _ _ _ fact7IKPWHBBGUAG fact7OZ7TGTUUY4R («conditional_rule.indiscrete-loop-blowup-first-countable» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factAUKIUHL6QLCR : ¬(FirstCountableTopology (sp6MSR2BJMRJS2)) :=
+  propLogicND7UIFLPMVEB _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factWFHWK7FCFWAX («conditional_rule.wedge-first-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factVPCVX6HNNJL3 : ¬(∀ S : Set (Set TopologyByExample.RudinBernsteinSpace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.RudinBernsteinSpace.not_ccc
+private theorem fact5C3TBQS3GJCD : ¬(TopologicalSpace.SeparableSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factVPCVX6HNNJL3 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factMQUWZL24EAZI : ¬(SecondCountableTopology TopologyByExample.RudinBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ fact5C3TBQS3GJCD (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factQXZ4NDK4GWBE : ¬(SecondCountableTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicCBRXN5RBVDRF _ _ _ fact7IKPWHBBGUAG factMQUWZL24EAZI («conditional_rule.indiscrete-loop-blowup-second-countable» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factN5MFAMVOWHFB : ¬(SecondCountableTopology (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factQXZ4NDK4GWBE («conditional_rule.wedge-second-countable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem fact4WIF37FRJIJM : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicCBRXN5RBVDRF _ _ _ fact7IKPWHBBGUAG fact5C3TBQS3GJCD («conditional_rule.indiscrete-loop-blowup-separable» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factVT5NJ23MM5VN : ¬(TopologicalSpace.SeparableSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 fact4WIF37FRJIJM («conditional_rule.wedge-separable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factZGJJ4TIS7EMZ : TopologyByExample.PseudonormalSpace TopologyByExample.RudinBernsteinSpace :=
+  propLogic2ONNXVYZFURY _ _ factJKNNWEKGDCNL (fun _ ↦ «conditional_rule.normal-implies-pseudonormal» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factZJZV5GJEBBNX : RegularSpace TopologyByExample.RudinBernsteinSpace :=
+  propLogicILAKSUV5ZV37 _ _ _ factPGDFDS2ZSCS4 factZGJJ4TIS7EMZ (fun _ _ ↦ «conditional_rule.t1-pseudonormal-implies-regular» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factHZKIOOMRI5IH : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RudinBernsteinSpace) := TopologyByExample.RudinBernsteinSpace.not_countablyMetacompactSpace
+private theorem factSKXJXMRU2V6K : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factHZKIOOMRI5IH (fun _ ↦ «conditional_rule.countably-paracompact-implies-countably-metacompact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factX5PECQPP7UKX : ¬(ParacompactSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factSKXJXMRU2V6K (fun _ ↦ «conditional_rule.paracompact-implies-countably-paracompact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factB2THKC7AJ5NY : ¬(LindelofSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicNDFIW4KYMVYV _ _ _ factZJZV5GJEBBNX factX5PECQPP7UKX (fun _ _ ↦ «conditional_rule.regular-lindelof-implies-paracompact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factZJ5ZB2DBZTYV : ¬(LindelofSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicCBRXN5RBVDRF _ _ _ fact7IKPWHBBGUAG factB2THKC7AJ5NY («conditional_rule.indiscrete-loop-blowup-lindelof» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factE6D4MT5LI4J7 : ¬(LindelofSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factZJ5ZB2DBZTYV («conditional_rule.wedge-lindelof» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem fact4W2QMZVC3W6C : ¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicHSOW4744KAQM _ _ factH3CWZW56MW2D (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factONSJQSRP7HGJ : ¬(TopologicalSpace.MetrizableSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 fact4W2QMZVC3W6C («conditional_rule.wedge-metrizable» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factPZ4LGK7JVS55 : ¬(TopologyByExample.MetacompactSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factHZKIOOMRI5IH (fun _ ↦ «conditional_rule.metacompact-implies-countably-metacompact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factVOUXTGVXBJDK : ¬(SigmaCompactSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogic4UB2S7LKD7V7 _ _ _ factYW4MVEOXA7SG factPZ4LGK7JVS55 (fun _ _ ↦ «conditional_rule.sigma-compact-t2-implies-metacompact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factRH4RO4I7DLXT : ¬(CompactSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factVOUXTGVXBJDK (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factV4SLZY4R23W5 : ¬(CompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicTNWLQHQCYHKG _ _ _ fact7IKPWHBBGUAG factRH4RO4I7DLXT («conditional_rule.indiscrete-loop-blowup-compact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factKUQBMSU7GQET : ¬(CompactSpace (sp6MSR2BJMRJS2)) :=
+  propLogicND7UIFLPMVEB _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factV4SLZY4R23W5 («conditional_rule.wedge-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factRTBEFWHBKL77 : ¬(SigmaCompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicCBRXN5RBVDRF _ _ _ fact7IKPWHBBGUAG factVOUXTGVXBJDK («conditional_rule.indiscrete-loop-blowup-sigma-compact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factRGBRZCFOGHXF : ¬(SigmaCompactSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factRTBEFWHBKL77 («conditional_rule.wedge-sigma-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factEM5FZOK2ZUIC : ¬(CountablyCompactSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factSKXJXMRU2V6K (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factGVNUDIRM672V : ¬(CountablyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicTNWLQHQCYHKG _ _ _ fact7IKPWHBBGUAG factEM5FZOK2ZUIC («conditional_rule.indiscrete-loop-blowup-countably-compact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factNY4QW253HTSQ : ¬(CountablyCompactSpace (sp6MSR2BJMRJS2)) :=
+  propLogicND7UIFLPMVEB _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factGVNUDIRM672V («conditional_rule.wedge-countably-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factDR2FXZIWUD6R : ¬(SeqCompactSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factEM5FZOK2ZUIC (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factSIJFAJXGDYB7 : ¬(SeqCompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicCBRXN5RBVDRF _ _ _ fact7IKPWHBBGUAG factDR2FXZIWUD6R («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factHZEMWHOJQ5XH : ¬(SeqCompactSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factSIJFAJXGDYB7 («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factSYCEAJFFNPIQ : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.RudinBernsteinSpace)) := fun h => h TopologyByExample.RudinBernsteinSpace.isMeagre_univ
+private theorem factYBZ3TXHLNCRD : ¬(BaireSpace TopologyByExample.RudinBernsteinSpace) :=
+  have _h12453 : Nonempty TopologyByExample.RudinBernsteinSpace := conditionBBWOYPZNBV2M
+  propLogicHSOW4744KAQM _ _ factSYCEAJFFNPIQ (fun _ ↦ «conditional_rule.baire-nonempty-implies-second-category» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem fact55IQF4SMZWKE : ¬(WeaklyLocallyCompactSpace TopologyByExample.RudinBernsteinSpace) :=
+  propLogicHXGCY2TARWSJ _ _ _ factZJZV5GJEBBNX factYBZ3TXHLNCRD (fun _ _ ↦ «conditional_rule.regular-weakly-locally-compact-implies-baire» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factT2BL3UF6CNVI : ¬(WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) :=
+  propLogicCBRXN5RBVDRF _ _ _ fact7IKPWHBBGUAG fact55IQF4SMZWKE («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (TopologyByExample.RudinBernsteinSpace)))
+private theorem factM23ZXXDRHSGM : ¬(WeaklyLocallyCompactSpace (sp6MSR2BJMRJS2)) :=
+  propLogicWLSQJ2RNPE6Z _ _ _ _ _ factU3FGAAM2EVRV factE6SQYZJXW674 factT2BL3UF6CNVI («conditional_rule.wedge-weakly-locally-compact» (X := (TopologyByExample.PosetTwoZeros)) (Y := (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))
+private theorem factYPN7UXVW27DC : ¬(T0Space TopologyByExample.OmegaOneTailNovakIndiscrete) := TopologyByExample.OmegaOneTailNovakIndiscrete.not_t0Space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem conditionDHJN2BBM6UMP : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := by
+  have h12459 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := TopologyByExample.OmegaOneTailNovakIndiscrete.nonempty
+  exact h12459
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem conditionJ6VQUHOIVMWA : Nonempty (Topology.WithUpper ℝ) := by
+  have h12462 : Nontrivial ℝ := inferInstance
+  let : Nontrivial ℝ := h12462
+  have h12463 : Nonempty ℝ := (by
+    let X := ℝ
+    let h_nontrivial := h12462
+    exact (inferInstance))
+  let : Nonempty ℝ := h12463
+  have h12461 : Nonempty (Topology.WithUpper ℝ) := (by
+    let X := ℝ
+    let h_nontrivial := h12462
+    let h_nonempty := h12463
+    exact (inferInstance))
+  exact h12461
+private theorem factKBCD7VR63UYP : ¬(T0Space (sp2YFQNGZPO2GM)) :=
+  have _h12460 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12464 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factYPN7UXVW27DC («conditional_rule.product-t0» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factZO3UEABOYODY : ¬(T1Space TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factYPN7UXVW27DC (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factG2BTDG6DFKZP : ¬(T1Space (sp2YFQNGZPO2GM)) :=
+  have _h12469 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12470 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factZO3UEABOYODY («conditional_rule.product-t1» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factD4SVKY3PK4B7 : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete := TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
+private theorem fact7SOFWAAEJLZG : ¬(RegularSpace TopologyByExample.OmegaOneTailNovakIndiscrete) := TopologyByExample.OmegaOneTailNovakIndiscrete.not_regularSpace
+private theorem factNQVGUW2U7BFF : ¬(T2Space TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogic4UB2S7LKD7V7 _ _ _ factD4SVKY3PK4B7 fact7SOFWAAEJLZG (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factUURZEUXKBYOE : ¬(T2Space (sp2YFQNGZPO2GM)) :=
+  have _h12475 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12476 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factNQVGUW2U7BFF («conditional_rule.product-t2» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factXFQEG46SN2NL : ¬(T25Space TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factNQVGUW2U7BFF (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factYACRD7NF7HXR : ¬(T25Space (sp2YFQNGZPO2GM)) :=
+  have _h12481 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12482 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factXFQEG46SN2NL («conditional_rule.product-urysohn» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factMPMFXLQYH4WE : ¬(RegularSpace (sp2YFQNGZPO2GM)) :=
+  have _h12485 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12486 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ fact7SOFWAAEJLZG («conditional_rule.product-regular» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factDPORCIVNLGKK : ¬(CompletelyRegularSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicHSOW4744KAQM _ _ fact7SOFWAAEJLZG (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factSS52FYUOPTOF : ¬(CompletelyRegularSpace (sp2YFQNGZPO2GM)) :=
+  have _h12491 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12492 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factDPORCIVNLGKK («conditional_rule.product-completely-regular» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem fact647Q5Q47SAVM : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete := TopologyByExample.OmegaOneTailNovakIndiscrete.ultraconnectedSpace
+private theorem factFFHSUO5ICORB : TopologyByExample.UltraconnectedSpace (Topology.WithUpper ℝ) :=
+  propLogic2ONNXVYZFURY _ _ Shared00.factOQ7H2VDNE2WE (fun _ ↦ «conditional_rule.hereditarily-connected-implies-ultraconnected» (X := (Topology.WithUpper ℝ)))
+private theorem factERRLFPBPYZAC : TopologyByExample.UltraconnectedSpace (sp2YFQNGZPO2GM) :=
+  propLogicZ5QG5UVBVFQI _ _ _ fact647Q5Q47SAVM factFFHSUO5ICORB (fun _ _ ↦ «conditional_rule.product-ultraconnected.forward» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factVA7JBEV325Y4 : NormalSpace (sp2YFQNGZPO2GM) :=
+  propLogicOVQ5B3QYRHE2 _ _ factERRLFPBPYZAC (fun _ ↦ «conditional_rule.ultraconnected-implies-normal» (X := (sp2YFQNGZPO2GM)))
+private theorem factGYQEEXEJPDSR : ¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailNovakIndiscrete) := TopologyByExample.OmegaOneTailNovakIndiscrete.not_completelyNormalSpace
+private theorem factWA7CLH3GELVY : ¬(CompletelyNormalSpace (sp2YFQNGZPO2GM)) :=
+  have _h12501 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogicFMFBO3QBI4TO _ _ factGYQEEXEJPDSR («conditional_rule.product-completely-normal-first-factor» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factJCZVOCW7ZM2B : ¬(PerfectlyNormalSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factGYQEEXEJPDSR (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factZSLV2INGZAO5 : ¬(PerfectlyNormalSpace (sp2YFQNGZPO2GM)) :=
+  have _h12506 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogicFMFBO3QBI4TO _ _ factJCZVOCW7ZM2B («conditional_rule.product-perfectly-normal-first-factor» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factJ55HPBXA47HZ : TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete :=
+  propLogicOVQ5B3QYRHE2 _ _ fact647Q5Q47SAVM (fun _ ↦ «conditional_rule.ultraconnected-implies-path-connected» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factRUPYTQ3ACVVS : PreconnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete :=
+  propLogicOVQ5B3QYRHE2 _ _ factJ55HPBXA47HZ (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem fact6JYUXAAICWJR : PreconnectedSpace (sp2YFQNGZPO2GM) :=
+  propLogicZ5QG5UVBVFQI _ _ _ factRUPYTQ3ACVVS factFV5SE2EGMXCQ (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factT3UBDVPB4AJ6 : TopologyByExample.PathPreconnectedSpace (sp2YFQNGZPO2GM) :=
+  propLogicZ5QG5UVBVFQI _ _ _ factJ55HPBXA47HZ factGSLUVIOY5NUZ (fun _ _ ↦ «conditional_rule.product-path-connected.forward» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factWBRZWGEHNUQO : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete) := TopologyByExample.OmegaOneTailNovakIndiscrete.not_locallyConnectedSpace
+private theorem factN6Z4AVA2D73P : ¬(LocallyConnectedSpace (sp2YFQNGZPO2GM)) :=
+  have _h12517 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12518 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factWBRZWGEHNUQO («conditional_rule.product-locally-connected» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem fact6MP6M5IWHUWP : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factWBRZWGEHNUQO (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factRKXXZPNZ627M : ¬(LocallyPathConnectedSpace (sp2YFQNGZPO2GM)) :=
+  have _h12523 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12524 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ fact6MP6M5IWHUWP («conditional_rule.product-locally-path-connected» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factJ32Y63IUAQIJ : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.OmegaOneTailNovakIndiscrete) := TopologyByExample.RightOrderOmegaOneTail.not_hasCountableDispersionSet
+private theorem fact7GWSDTY77DGL : ¬(TotallyDisconnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factJ32Y63IUAQIJ (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factK46GLHSQTJJ2 : ¬(TotallyDisconnectedSpace (sp2YFQNGZPO2GM)) :=
+  have _h12529 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12530 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ fact7GWSDTY77DGL («conditional_rule.product-totally-disconnected» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factEJXG362G2D33 : ¬(TotallySeparatedSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factNQVGUW2U7BFF (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factWSOCSQUP6FWH : ¬(TotallySeparatedSpace (sp2YFQNGZPO2GM)) :=
+  have _h12535 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12536 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factEJXG362G2D33 («conditional_rule.product-totally-separated» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factDIALIW22NOCN : ¬(ZeroDimensionalSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factDPORCIVNLGKK (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factP7EI4KRLPBAT : ¬(ZeroDimensionalSpace (sp2YFQNGZPO2GM)) :=
+  have _h12541 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12542 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factDIALIW22NOCN («conditional_rule.product-zero-dimensional» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factCSY3OJTLVJ6K : ¬(TopologyByExample.CountablyTightSpace TopologyByExample.OmegaOneTailNovakIndiscrete) := TopologyByExample.RightOrderOmegaOneTailClosures.NovakIndiscrete.not_countablyTight
+private theorem fact2WHEIJPKLP32 : ¬(SequentialSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factCSY3OJTLVJ6K (fun _ ↦ «conditional_rule.sequential-implies-countable-tightness» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factBYATUSV3OWR5 : ¬(FrechetUrysohnSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicHSOW4744KAQM _ _ fact2WHEIJPKLP32 (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem fact5XXYG74Q5ZUZ : ¬(FirstCountableTopology TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicHSOW4744KAQM _ _ factBYATUSV3OWR5 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factNQP3IG36JP7F : ¬(FirstCountableTopology (sp2YFQNGZPO2GM)) :=
+  have _h12551 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogicFMFBO3QBI4TO _ _ fact5XXYG74Q5ZUZ («conditional_rule.product-first-countable-first-factor» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factEDBIWK7S2BCT : ¬(LindelofSpace TopologyByExample.OmegaOneTailNovakIndiscrete) := mt TopologyByExample.Cardinals.lindelofDegree_eq_aleph0_iff.mpr (ne_of_gt (lt_of_lt_of_le (Cardinal.aleph0_lt_aleph_one) TopologyByExample.Cardinals.Standard.lindelofDegree_tail.ge))
+private theorem fact4CIO36HSLZVX : ¬(SecondCountableTopology TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factEDBIWK7S2BCT (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factI6NCFBKQY4OY : ¬(SecondCountableTopology (sp2YFQNGZPO2GM)) :=
+  have _h12556 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogicFMFBO3QBI4TO _ _ fact4CIO36HSLZVX («conditional_rule.product-second-countable-first-factor» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factIUEFYALJQPW4 : TopologicalSpace.SeparableSpace TopologyByExample.OmegaOneTailNovakIndiscrete := TopologyByExample.RightOrderOmegaOneTailClosures.NovakIndiscrete.separable
+private theorem factEFE6IAOSHH6E : TopologicalSpace.SeparableSpace (sp2YFQNGZPO2GM) :=
+  propLogicZ5QG5UVBVFQI _ _ _ factIUEFYALJQPW4 factXDOWYRJJGPNE (fun _ _ ↦ «conditional_rule.product-separable» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factZM2GPMHZXC2G : ¬(LindelofSpace (sp2YFQNGZPO2GM)) :=
+  have _h12561 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogicFMFBO3QBI4TO _ _ factEDBIWK7S2BCT («conditional_rule.product-lindelof-first-factor» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factLZLLOVGZOB7O : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicHSOW4744KAQM _ _ fact7SOFWAAEJLZG (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factLFCF3PO6SZPF : ¬(TopologicalSpace.MetrizableSpace (sp2YFQNGZPO2GM)) :=
+  have _h12566 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12567 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factLZLLOVGZOB7O («conditional_rule.product-metrizable» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem fact7KIHLA42Q3TT : ¬(CompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete) := TopologyByExample.OmegaOneTailNovakIndiscrete.not_compactSpace
+private theorem factGR24DNAM5CDG : ¬(CompactSpace (sp2YFQNGZPO2GM)) :=
+  have _h12570 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12571 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ fact7KIHLA42Q3TT («conditional_rule.product-compact» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factCBNBPL3J2S6S : ¬(SigmaCompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factEDBIWK7S2BCT (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factT5DWYUAEOIVO : ¬(SigmaCompactSpace (sp2YFQNGZPO2GM)) :=
+  have _h12576 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12577 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogic6LDRQV7FJAA5 _ _ _ factCBNBPL3J2S6S («conditional_rule.product-sigma-compact» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factSRXQNA4Q4NKA : ¬(CountablyCompactSpace (sp2YFQNGZPO2GM)) :=
+  have _h12580 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  propLogicFMFBO3QBI4TO _ _ Shared00.factXDWRLFKVNSMK («conditional_rule.product-countably-compact-second-factor» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factI7HODFCK6532 : ¬(SeqCompactSpace (sp2YFQNGZPO2GM)) :=
+  have _h12583 : Nonempty TopologyByExample.OmegaOneTailNovakIndiscrete := conditionDHJN2BBM6UMP
+  have _h12584 : Nonempty (Topology.WithUpper ℝ) := conditionJ6VQUHOIVMWA
+  propLogicEORSNBC7IGRK _ _ _ factL2S536NWSGA3 («conditional_rule.product-sequentially-compact» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factMSLRJU66FV4C : WeaklyLocallyCompactSpace (sp2YFQNGZPO2GM) :=
+  propLogicZ5QG5UVBVFQI _ _ _ factD4SVKY3PK4B7 Shared00.factMRHM3M67LAFR (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)) (Y := (Topology.WithUpper ℝ)))
+private theorem factZXPAJ5TLC24O : NormalSpace TopologyByExample.OmegaOneTailNovakIndiscrete :=
+  propLogicOVQ5B3QYRHE2 _ _ fact647Q5Q47SAVM (fun _ ↦ «conditional_rule.ultraconnected-implies-normal» (X := (TopologyByExample.OmegaOneTailNovakIndiscrete)))
+private theorem factWMVASWXYOB5Y : CountablyCompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete := TopologyByExample.OmegaOneTailNovakIndiscrete.countablyCompactSpace
+private theorem factTYCML3TVNS4O : SeqCompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete := TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
 -- 10000000000000000000000000: product(alexandroff-plank, attached-compact-dispersion-cantor)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -15619,4 +15974,40 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow3148 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (598271 : Nat).testBit i.val) :=
   ⟨((TopologyByExample.AlexandroffDuplicateCantor.Space) ⊕ (TopologyByExample.ClopenTransversalSeed.Space)), inferInstance, realises3148⟩
+-- 00000010010100000000000000: wedge(poset-two-zeros, indiscrete-loop-blowup(rudin-bernstein-space))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3173 : (¬(T0Space (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(T1Space (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(T2Space (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(T25Space (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace)))) ∧ (¬(CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace)))) ∧ (¬(TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace)))) ∧ (¬(LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(SecondCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(LindelofSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(CompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(SigmaCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(CountablyCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) ∧ (¬(WeaklyLocallyCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))))) := ⟨factYPKBW5XGQI6E, factF7VPFNUSKVUA, factVGPX6CNNZQP5, factPETXQOLWLJ42, factTF7X5YP6TLJU, factQIP2VHTV6XCX, factLV24UBVPOP6I, factF32NLD5Y43JE, factUWZV54X3HOX2, factX5QQF5MHYCS5, factBDGDTOF354J3, factAZFUPKSCQB56, factQM2XY6S3SXF6, fact326J4MWZSDHR, factRYK624T7ILOL, fact3NINAVHPWI5N, factAUKIUHL6QLCR, factN5MFAMVOWHFB, factVT5NJ23MM5VN, factE6D4MT5LI4J7, factONSJQSRP7HGJ, factKUQBMSU7GQET, factRGBRZCFOGHXF, factNY4QW253HTSQ, factHZEMWHOJQ5XH, factM23ZXXDRHSGM⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3173 : Core.studyRow (TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))) = (fun i ↦ (2624 : Nat).testBit i.val) :=
+  Core.mk_realises 2624 (dec_false factYPKBW5XGQI6E) (dec_false factF7VPFNUSKVUA) (dec_false factVGPX6CNNZQP5) (dec_false factPETXQOLWLJ42) (dec_false factTF7X5YP6TLJU) (dec_false factQIP2VHTV6XCX) (dec_true factLV24UBVPOP6I) (dec_false factF32NLD5Y43JE) (dec_false factUWZV54X3HOX2) (dec_true factX5QQF5MHYCS5) (dec_false factBDGDTOF354J3) (dec_true factAZFUPKSCQB56) (dec_false factQM2XY6S3SXF6) (dec_false fact326J4MWZSDHR) (dec_false factRYK624T7ILOL) (dec_false fact3NINAVHPWI5N) (dec_false factAUKIUHL6QLCR) (dec_false factN5MFAMVOWHFB) (dec_false factVT5NJ23MM5VN) (dec_false factE6D4MT5LI4J7) (dec_false factONSJQSRP7HGJ) (dec_false factKUQBMSU7GQET) (dec_false factRGBRZCFOGHXF) (dec_false factNY4QW253HTSQ) (dec_false factHZEMWHOJQ5XH) (dec_false factM23ZXXDRHSGM)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3173 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (2624 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.ClosedPointWedge (TopologyByExample.PosetTwoZeros) (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RudinBernsteinSpace))), inferInstance, realises3173⟩
+-- 00000010011000000010000001: product(omega-one-tail-novak-indiscrete, right-order-reals)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3175 : (¬(T0Space ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(T1Space ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(T2Space ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(T25Space ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(RegularSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(CompletelyRegularSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (NormalSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ))) ∧ (¬(CompletelyNormalSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(PerfectlyNormalSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (PreconnectedSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ))) ∧ (TopologyByExample.PathPreconnectedSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ))) ∧ (¬(LocallyConnectedSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(LocallyPathConnectedSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(TotallyDisconnectedSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(TotallySeparatedSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(ZeroDimensionalSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(FirstCountableTopology ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(SecondCountableTopology ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (TopologicalSpace.SeparableSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ))) ∧ (¬(LindelofSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(CompactSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(SigmaCompactSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(CountablyCompactSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (¬(SeqCompactSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)))) ∧ (WeaklyLocallyCompactSpace ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ))) := ⟨factKBCD7VR63UYP, factG2BTDG6DFKZP, factUURZEUXKBYOE, factYACRD7NF7HXR, factMPMFXLQYH4WE, factSS52FYUOPTOF, factVA7JBEV325Y4, factWA7CLH3GELVY, factZSLV2INGZAO5, fact6JYUXAAICWJR, factT3UBDVPB4AJ6, factN6Z4AVA2D73P, factRKXXZPNZ627M, factK46GLHSQTJJ2, factWSOCSQUP6FWH, factP7EI4KRLPBAT, factNQP3IG36JP7F, factI6NCFBKQY4OY, factEFE6IAOSHH6E, factZM2GPMHZXC2G, factLFCF3PO6SZPF, factGR24DNAM5CDG, factT5DWYUAEOIVO, factSRXQNA4Q4NKA, factI7HODFCK6532, factMSLRJU66FV4C⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3175 : Core.studyRow ((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)) = (fun i ↦ (33818176 : Nat).testBit i.val) :=
+  Core.mk_realises 33818176 (dec_false factKBCD7VR63UYP) (dec_false factG2BTDG6DFKZP) (dec_false factUURZEUXKBYOE) (dec_false factYACRD7NF7HXR) (dec_false factMPMFXLQYH4WE) (dec_false factSS52FYUOPTOF) (dec_true factVA7JBEV325Y4) (dec_false factWA7CLH3GELVY) (dec_false factZSLV2INGZAO5) (dec_true fact6JYUXAAICWJR) (dec_true factT3UBDVPB4AJ6) (dec_false factN6Z4AVA2D73P) (dec_false factRKXXZPNZ627M) (dec_false factK46GLHSQTJJ2) (dec_false factWSOCSQUP6FWH) (dec_false factP7EI4KRLPBAT) (dec_false factNQP3IG36JP7F) (dec_false factI6NCFBKQY4OY) (dec_true factEFE6IAOSHH6E) (dec_false factZM2GPMHZXC2G) (dec_false factLFCF3PO6SZPF) (dec_false factGR24DNAM5CDG) (dec_false factT5DWYUAEOIVO) (dec_false factSRXQNA4Q4NKA) (dec_false factI7HODFCK6532) (dec_true factMSLRJU66FV4C)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3175 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (33818176 : Nat).testBit i.val) :=
+  ⟨((TopologyByExample.OmegaOneTailNovakIndiscrete) × (Topology.WithUpper ℝ)), inferInstance, realises3175⟩
+-- 00000010011000000010000111: omega-one-tail-novak-indiscrete
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3176 : (¬(T0Space TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(T1Space TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(T2Space TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(T25Space TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(RegularSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(CompletelyRegularSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (NormalSpace TopologyByExample.OmegaOneTailNovakIndiscrete) ∧ (¬(CompletelyNormalSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (PreconnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete) ∧ (¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(TotallySeparatedSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(FirstCountableTopology TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(SecondCountableTopology TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.OmegaOneTailNovakIndiscrete) ∧ (¬(LindelofSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(CompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (¬(SigmaCompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete)) ∧ (CountablyCompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete) ∧ (SeqCompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete) ∧ (WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailNovakIndiscrete) := ⟨factYPN7UXVW27DC, factZO3UEABOYODY, factNQVGUW2U7BFF, factXFQEG46SN2NL, fact7SOFWAAEJLZG, factDPORCIVNLGKK, factZXPAJ5TLC24O, factGYQEEXEJPDSR, factJCZVOCW7ZM2B, factRUPYTQ3ACVVS, factJ55HPBXA47HZ, factWBRZWGEHNUQO, fact6MP6M5IWHUWP, fact7GWSDTY77DGL, factEJXG362G2D33, factDIALIW22NOCN, fact5XXYG74Q5ZUZ, fact4CIO36HSLZVX, factIUEFYALJQPW4, factEDBIWK7S2BCT, factLZLLOVGZOB7O, fact7KIHLA42Q3TT, factCBNBPL3J2S6S, factWMVASWXYOB5Y, factTYCML3TVNS4O, factD4SVKY3PK4B7⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3176 : Core.studyRow (TopologyByExample.OmegaOneTailNovakIndiscrete) = (fun i ↦ (58984000 : Nat).testBit i.val) :=
+  Core.mk_realises 58984000 (dec_false factYPN7UXVW27DC) (dec_false factZO3UEABOYODY) (dec_false factNQVGUW2U7BFF) (dec_false factXFQEG46SN2NL) (dec_false fact7SOFWAAEJLZG) (dec_false factDPORCIVNLGKK) (dec_true factZXPAJ5TLC24O) (dec_false factGYQEEXEJPDSR) (dec_false factJCZVOCW7ZM2B) (dec_true factRUPYTQ3ACVVS) (dec_true factJ55HPBXA47HZ) (dec_false factWBRZWGEHNUQO) (dec_false fact6MP6M5IWHUWP) (dec_false fact7GWSDTY77DGL) (dec_false factEJXG362G2D33) (dec_false factDIALIW22NOCN) (dec_false fact5XXYG74Q5ZUZ) (dec_false fact4CIO36HSLZVX) (dec_true factIUEFYALJQPW4) (dec_false factEDBIWK7S2BCT) (dec_false factLZLLOVGZOB7O) (dec_false fact7KIHLA42Q3TT) (dec_false factCBNBPL3J2S6S) (dec_true factWMVASWXYOB5Y) (dec_true factTYCML3TVNS4O) (dec_true factD4SVKY3PK4B7)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3176 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (58984000 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.OmegaOneTailNovakIndiscrete), inferInstance, realises3176⟩
 end TopologyByExample.Slices.OtherProperties.Witnesses

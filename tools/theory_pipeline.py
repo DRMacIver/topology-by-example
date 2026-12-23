@@ -9,12 +9,14 @@ Run from the repository root after building the pinned Lean library.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from dataclasses import asdict
 import fcntl
 import gzip
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -107,18 +109,61 @@ def profiles_to_prove(content, view, catalogue, sources, extra, report, items, u
         replay_recipes(content, checker, extra, recipes, 'Named', report['named_proofs'])
 
 
-def replay_recipes(content, checker, extra, recipes, stem, results):
-    """Check one shared construction proof, isolating unsupported carriers on failure."""
+def _failing_recipe_indices(diagnostic: str, source: str, chunk: list[dict]) -> set[int]:
+    """Identify failing query_index values within a rendered witness shard."""
+    qis = {entry['query_index'] for entry in chunk}
+    bad: set[int] = set()
+    for m in re.finditer(r'(?:existsW|w)itness(\d+)\b', diagnostic):
+        idx = int(m.group(1))
+        if idx in qis:
+            bad.add(idx)
+    if bad:
+        return bad
+    # Fall back to matching error line numbers against `theorem witness<N>` headers.
+    headers: list[tuple[int, int]] = []
+    for lineno, line in enumerate(source.splitlines(), 1):
+        if m := re.match(r'\s*(?:private\s+)?theorem\s+(?:existsW|w)itness(\d+)\b', line):
+            headers.append((lineno, int(m.group(1))))
+    if not headers:
+        return set()
+    for line in diagnostic.splitlines():
+        if 'error' not in line:
+            continue
+        if m := re.search(r':(\d+):\d+:\s*error(?:\([^)]*\))?:', line):
+            err_line = int(m.group(1))
+            owner = None
+            for h_line, h_idx in headers:
+                if h_line <= err_line:
+                    owner = h_idx
+                else:
+                    break
+            if owner in qis:
+                bad.add(owner)
+    return bad
+
+
+def _run_recipe_chunk(content, checker, extra, chunk, stem):
     path = checker.output / (stem + '.lean')
+    source = ''
     try:
-        source, manifest = render_witnesses(content, recipes, checked_rules=extra,
+        source, manifest = render_witnesses(content, chunk, checked_rules=extra,
                                              cell_modules=checker.cell_modules)
     except ValueError as exc:
         diagnostic = str(exc)
     else:
+        imports = tuple(sorted(set(re.findall(r'^import\s+([\w.]+)', source, re.M))))
+        hit = checker.cache_lookup(source, imports)
+        if hit is not None:
+            out = []
+            for entry in chunk:
+                i = entry['query_index']
+                cert = dict(file=hit['file'], sha256=hit['sha256'],
+                            theorem=f"{manifest['namespace']}.witness{i}",
+                            existence=f"{manifest['namespace']}.existsWitness{i}")
+                out.append((i, cert, None, dict(entry, certificate=cert)))
+            return out, []
         path.write_text(source)
-        proc = subprocess.run(['lake', 'env', 'lean', '-DwarningAsError=true', str(path)],
-                              cwd=LEAN, capture_output=True, text=True)
+        proc = checker.run_lean(path)
         diagnostic = proc.stdout + proc.stderr
         path.with_suffix('.log').write_text(diagnostic)
         if 'object file' in diagnostic and 'does not exist' in diagnostic:
@@ -126,22 +171,74 @@ def replay_recipes(content, checker, extra, recipes, stem, results):
         if proc.returncode < 0:
             raise RuntimeError(f'Lean terminated by signal {-proc.returncode}')
         if not proc.returncode:
-            for entry in recipes:
+            checker.cache_store(source, imports, path.name)
+            out = []
+            for entry in chunk:
                 i = entry['query_index']
                 cert = dict(file=path.name, sha256=manifest['source_sha256'],
                             theorem=f"{manifest['namespace']}.witness{i}",
                             existence=f"{manifest['namespace']}.existsWitness{i}")
-                checker.files[f'named-{i}'] = cert
-                results.append(dict(entry, certificate=cert))
-            return
-    if len(recipes) == 1:
-        entry, = recipes
-        checker.errors[f"named-{entry['query_index']}"] = diagnostic[:2000]
-        results.append(dict(entry, error=diagnostic[:2000]))
+                out.append((i, cert, None, dict(entry, certificate=cert)))
+            return out, []
+    if len(chunk) == 1:
+        entry, = chunk
+        i = entry['query_index']
+        return [(i, None, diagnostic[:2000], dict(entry, error=diagnostic[:2000]))], []
+    bad = _failing_recipe_indices(diagnostic, source, chunk)
+    if 0 < len(bad) < len(chunk):
+        good = [e for e in chunk if e['query_index'] not in bad]
+        follow = [(good, stem + 'G')]
+        for e in chunk:
+            if e['query_index'] in bad:
+                follow.append(([e], f"{stem}E{e['query_index']}"))
+        return [], follow
+    mid = len(chunk) // 2
+    return [], [(chunk[:mid], stem + 'L'), (chunk[mid:], stem + 'R')]
+
+
+def replay_recipes(content, checker, extra, recipes, stem, results):
+    """Check construction proofs in parallel shards, pruning failing recipes in one pass."""
+    if not recipes:
         return
-    mid = len(recipes) // 2
-    replay_recipes(content, checker, extra, recipes[:mid], stem + 'L', results)
-    replay_recipes(content, checker, extra, recipes[mid:], stem + 'R', results)
+    workers = checker._effective_jobs()
+    items = list(recipes)
+    if len(items) > 24 and workers > 1:
+        n_shards = min(max(workers * 4, 1), max(1, (len(items) + 23) // 24))
+        q, r = divmod(len(items), n_shards)
+        frontier, pos = [], 0
+        for k in range(n_shards):
+            end = pos + q + (1 if k < r else 0)
+            if pos < end:
+                frontier.append((items[pos:end], f'{stem}S{k}'))
+            pos = end
+    else:
+        frontier = [(items, stem)]
+    collected = []
+    if workers == 1:
+        while frontier:
+            chunk, cstem = frontier.pop(0)
+            done, follow = _run_recipe_chunk(content, checker, extra, chunk, cstem)
+            collected.extend(done)
+            frontier = follow + frontier
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            while frontier:
+                futures = [pool.submit(_run_recipe_chunk, content, checker, extra, chunk, cstem)
+                           for chunk, cstem in frontier]
+                next_frontier = []
+                for fut in futures:
+                    done, follow = fut.result()
+                    collected.extend(done)
+                    next_frontier.extend(follow)
+                frontier = next_frontier
+    checker.save_pass_cache()
+    collected.sort(key=lambda row: row[0])
+    for i, cert, err, entry in collected:
+        if cert is not None:
+            checker.files[f'named-{i}'] = cert
+        else:
+            checker.errors[f'named-{i}'] = err
+        results.append(entry)
 
 
 def refutations(content, checker, extra, requests):
@@ -404,7 +501,7 @@ def run(args):
         raise ValueError(content.problems)
     if args.cmd == 'prove':
         args.output = args.output / 'request'
-    checker = Checker(args.output / 'proofs')
+    checker = Checker(args.output / 'proofs', jobs=args.jobs)
     cache = args.output / 'declarations.json'
     index = LeanIndex.build(cache_path=cache)
     targets = catalogue_targets(content)
@@ -454,6 +551,7 @@ def main():
     proof.add_argument('--want', required=True)
     proof.add_argument('--assume', action='append', default=[], help='explicit recipe axiom, repeatable')
     for p in (updater, proof):
+        p.add_argument('--jobs', type=int, default=None, help='parallel Lean worker count')
         p.add_argument('--output', type=Path, default=ROOT / 'work/theory')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)

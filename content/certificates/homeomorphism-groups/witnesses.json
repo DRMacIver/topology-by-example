@@ -814,6 +814,42 @@
     {
       "pattern": "00011111011100011101100",
       "recipe": "van-mill-boolean-group"
+    },
+    {
+      "pattern": "00000011101101011100000",
+      "recipe": "countable-ultrafilter-group"
+    },
+    {
+      "pattern": "00000111101101101110000",
+      "recipe": "homogeneous-cellularity-aleph-one"
+    },
+    {
+      "pattern": "11111100000010001100000",
+      "recipe": "refined-rigid-tree"
+    },
+    {
+      "pattern": "11111100000010100011000",
+      "recipe": "closed-ray-omega-one"
+    },
+    {
+      "pattern": "11111100000010101001000",
+      "recipe": "rigid-cardinal-tree-dense-point-extension"
+    },
+    {
+      "pattern": "11111100000010101100000",
+      "recipe": "large-rigid-tree-2-to-2-to-c"
+    },
+    {
+      "pattern": "11111100000010101100100",
+      "recipe": "punctured-rigid-square-sum"
+    },
+    {
+      "pattern": "11111100000010101101000",
+      "recipe": "nonseparable-rigid-cw-complex-component"
+    },
+    {
+      "pattern": "11111100000010101111000",
+      "recipe": "large-rigid-dyadic-continuum"
     }
   ]
 }

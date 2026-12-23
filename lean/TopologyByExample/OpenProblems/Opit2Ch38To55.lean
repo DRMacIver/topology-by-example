@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Theorems.TopologicalGroupDefinitions
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.lpSpace
@@ -482,18 +483,12 @@ abbrev IsWeaklyGNormal {G X : Type} [Group G] [TopologicalSpace G] [TopologicalS
 /-- `(G, ι)` is the Markov free topological group `F(X)` of a Tychonoff space `X`. -/
 abbrev IsMarkovFreeTopGroup (X : Type) [TopologicalSpace X]
     (G : Type) [Group G] [TopologicalSpace G] (ι : X → G) : Prop :=
-  IsTopologicalGroup G ∧ T2Space G ∧ IsEmbedding ι ∧
-  ∀ (H : Type) [Group H] [TopologicalSpace H],
-    IsTopologicalGroup H → T2Space H → ∀ f : X → H, Continuous f →
-      ∃! φ : G →* H, Continuous φ ∧ ∀ x : X, φ (ι x) = f x
+  TopologyByExample.IsMarkovFreeTopGroup X G ι
 
 /-- Two Tychonoff spaces `X` and `Y` are *`M`-equivalent* if their Markov free topological groups
 are topologically isomorphic. -/
 abbrev AreMEquivalent (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] : Prop :=
-  ∀ (GX GY : Type) [Group GX] [Group GY] [TopologicalSpace GX] [TopologicalSpace GY]
-    (ιX : X → GX) (ιY : Y → GY),
-    IsMarkovFreeTopGroup X GX ιX → IsMarkovFreeTopGroup Y GY ιY →
-    ∃ φ : GX ≃* GY, Continuous φ ∧ Continuous φ.symm
+  TopologyByExample.AreMEquivalent X Y
 
 /-- A Hausdorff topological group `F` with a continuous `G`-action by automorphisms is the *free
 topological `G`-group* `F_G(X)` on `(X, actX)` via `ι : X → F`. -/

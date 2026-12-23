@@ -17,9 +17,11 @@ Let $q(\infty) = \infty$, $q(0) = \infty$ and $q(x) = x$ for every other $x \in 
 the fibres holds by construction: $q$ is the identity on $L^* \setminus \{0, \infty\} = M$, and sends
 $0$ and $\infty$ to $\infty \notin M$. It is onto.
 
-*$q$ is continuous.* On $L$, $q$ coincides with the map $f : L \to M^*$ shown continuous on the page
-proving that $M^*$ is [arc connected](../arc-connected.md), and $L$ is open in $L^*$. At the point
-$\infty$ of $L^*$: given a basic neighbourhood $N(a, b)$ of $q(\infty) = \infty$, the set
+*$q$ is continuous.* On the open subspace $M = L \setminus \{0\}$ of $L^*$, $q$ is the open
+inclusion $M \hookrightarrow M^*$, which is continuous. At $0$, the preimage of a basic
+neighbourhood $N(a, b)$ of $q(0) = \infty$ contains the open ray $\{x \in L : x < a\}$, which is
+an open neighbourhood of $0$ in $L^*$. At the point $\infty$ of $L^*$: given a basic neighbourhood
+$N(a, b)$ of $q(\infty) = \infty$, the set
 $K = \{x \in L : x \le b\}$ is a closed interval of $L$, hence compact, and closed, so
 $\{\infty\} \cup (L \setminus K)$ is a neighbourhood of $\infty$ in $L^*$. It is mapped into
 $N(a, b)$, since every $x \in L$ with $x > b$ lies in $M$ and is fixed by $q$.

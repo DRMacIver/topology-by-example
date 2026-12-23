@@ -10,6 +10,7 @@ public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard02
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard03
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard04
 public import TopologyByExample.OpenProblems.FrontierMined.Curated100Shard05
+public import TopologyByExample.Theorems.CdhCofinite
 public import TopologyByExample.Theorems.CofiniteHereditarilySeparable
 public import TopologyByExample.Theorems.DomainTheorySeedValues
 public import TopologyByExample.Theorems.WeightCardinality
@@ -17,12 +18,12 @@ public import TopologyByExample.Theorems.WeightCardinality
 /-!
 # Countable dense homogeneity in the cofinite topology
 
-On an uncountable set with the cofinite topology the countable dense sets are
-precisely the countably infinite subsets. Every bijection between two of them
-extends to a permutation of the whole space, hence to a homeomorphism.
+Thin wrapper delegating `cofinite_cdh` to `TopologyByExample.Theorems.CdhCofinite` and applying
+it to the twenty-eight frontier statements settled here.
 
 This file was written by Codex (OpenAI GPT-6) working under the direction of
-Evgenii Pavlov.
+Evgenii Pavlov. It was refactored into a thin wrapper by Antigravity (Google's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -34,35 +35,8 @@ namespace TopologyByExample.OpenProblems.Solutions.CdhCofinite
 
 /-- Any two countable dense subsets of an uncountable cofinite space are equivalent. -/
 theorem cofinite_cdh {X : Type*} [Uncountable X] :
-    CountableDenseHomogeneousSpace (CofiniteTopology X) where
-  out A B hA hdA hB hdB := by
-    have hx : ℵ₀ < #(CofiniteTopology X) :=
-      (aleph0_lt_mk_iff.mpr (inferInstance : Uncountable X)).trans_eq
-        (mk_congr CofiniteTopology.of)
-    have card (S : Set (CofiniteTopology X)) (hc : S.Countable) (hd : Dense S) : #S = ℵ₀ := by
-      have hi : S.Infinite := by
-        intro hf
-        have he : S = Set.univ := hf.isClosed.closure_eq.symm.trans hd.closure_eq
-        apply hx.not_ge
-        simpa only [he, mk_univ] using le_aleph0_iff_set_countable.mpr hc
-      have := hc.to_subtype
-      have := hi.to_subtype
-      exact mk_eq_aleph0 S
-    obtain ⟨e⟩ := Cardinal.eq.mp ((card A hA hdA).trans (card B hB hdB).symm)
-    let i : A ↪ CofiniteTopology X := ⟨fun x ↦ e x, Subtype.val_injective.comp e.injective⟩
-    obtain ⟨f, hf⟩ := extend_function_of_lt i ((card A hA hdA).trans_lt hx) ⟨Equiv.refl _⟩
-    let g : CofiniteTopology X ≃ₜ CofiniteTopology X :=
-      ⟨f, CofiniteTopology.continuous_of_injective f.injective,
-        CofiniteTopology.continuous_of_injective f.symm.injective⟩
-    refine ⟨g, Subset.antisymm ?_ ?_⟩
-    · rintro _ ⟨x, hxA, rfl⟩
-      change f (⟨x, hxA⟩ : A) ∈ B
-      rw [hf]
-      exact (e ⟨x, hxA⟩).property
-    · intro y hy
-      refine ⟨_, (e.symm ⟨y, hy⟩).property, ?_⟩
-      exact (hf (e.symm ⟨y, hy⟩)).trans
-        (congrArg Subtype.val (e.apply_symm_apply ⟨y, hy⟩))
+    CountableDenseHomogeneousSpace (CofiniteTopology X) :=
+  TopologyByExample.cofinite_cdh
 
 private abbrev R := CofiniteTopology ℝ
 
@@ -193,8 +167,8 @@ theorem op8036 : Curated100Frontier8036 :=
 
 /-- TBE-OP-8282. -/
 theorem op8282 : Curated100Frontier8282 :=
-  ⟨CofiniteTopology Large, inferInstance, cofinite_cdh, CofiniteTopology.hereditarilySeparableSpace,
-    large_bound⟩
+  ⟨CofiniteTopology Large, inferInstance, cofinite_cdh,
+    CofiniteTopology.hereditarilySeparableSpace, large_bound⟩
 
 /-- TBE-OP-8417. -/
 theorem op8417 : Curated100Frontier8417 :=

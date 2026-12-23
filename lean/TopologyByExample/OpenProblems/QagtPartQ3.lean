@@ -887,7 +887,7 @@ abbrev IsSubspaceOfOrdinal (X : Type) [TopologicalSpace X] : Prop :=
 /-- A Tychonoff space `X` is *Čech-complete* if it is a `G_δ` subset of its Stone–Čech
 compactification. -/
 abbrev IsCechComplete (X : Type) [TopologicalSpace X] : Prop :=
-  T35Space X ∧ IsGδ (range (stoneCechUnit : X → StoneCech X))
+  TopologyByExample.IsCechComplete X
 
 /-! ### 1. Countable Dense Homogeneity and Hattori Spaces (Chatyrko–Karassev, QAGT 39(2)) -/
 

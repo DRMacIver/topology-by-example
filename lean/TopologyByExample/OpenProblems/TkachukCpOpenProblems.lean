@@ -54,7 +54,7 @@ abbrev IsRealTvs (E : Type u) [AddCommGroup E] [Module ℝ E] [TopologicalSpace 
 /-- A Tychonoff space `Z` is *Čech-complete* if it is a `G_δ` subset of its Stone--Čech
 compactification. -/
 abbrev IsCechComplete (Z : Type u) [TopologicalSpace Z] : Prop :=
-  T35Space Z ∧ IsGδ (range (stoneCechUnit : Z → StoneCech Z))
+  TopologyByExample.IsCechComplete Z
 
 /-- A space `Z` is *projectively complete* (Arhangel'skii) if every second-countable Tychonoff
 open continuous image of `Z` is Čech-complete. -/

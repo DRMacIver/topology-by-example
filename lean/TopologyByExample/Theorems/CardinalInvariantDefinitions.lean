@@ -66,4 +66,19 @@ noncomputable def topCellularity (X : Type u) [TopologicalSpace X] : Cardinal.{u
 noncomputable def topExtent (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   sSup {κ : Cardinal.{u} | ∃ D : Set X, IsClosed D ∧ IsDiscrete D ∧ #D = κ}
 
+/-- The *spread* `s(X)`: supremum of cardinalities of discrete subspaces of `X`. -/
+noncomputable def topSpread (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
+  sSup {κ : Cardinal.{u} | ∃ D : Set X, IsDiscrete D ∧ #D = κ}
+
+/-- The *`π`-weight* `πw(X)`: minimum cardinality of a `π`-base (family of nonempty open sets
+such that every nonempty open set contains one). -/
+noncomputable def topPiWeight (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
+  sInf {κ : Cardinal.{u} | ∃ P : Set (Set X),
+    (∀ U ∈ P, IsOpen U ∧ U.Nonempty) ∧
+    (∀ V, IsOpen V → V.Nonempty → ∃ U ∈ P, U ⊆ V) ∧ #P = κ}
+
+/-- The number of open subsets `o(X)` of `X`. -/
+noncomputable def openSetCount (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
+  #{U : Set X | IsOpen U}
+
 end TopologyByExample.OpenProblems

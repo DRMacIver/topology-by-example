@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.TkachukCpOpenProblems
 public import TopologyByExample.Theorems.Refinements
+public import TopologyByExample.Theorems.SelectionPrinciples
 
 /-!
 # Bridges from catalogue covering properties to the library
@@ -71,5 +72,18 @@ theorem TkachukCpOpenProblems.isSubmetacompact_iff_submetacompactSpace :
     obtain ⟨V, hV, hfin⟩ := h.refineCover 𝒰 h𝒰 hcov
     exact ⟨V, fun n ↦ ⟨fun W hW ↦ ⟨(hV n).isOpen W hW, (hV n).refines W hW⟩, (hV n).cover⟩,
       hfin⟩
+
+/-- The catalogue's Menger property is the library's `SelectionPrinciples.Menger`. -/
+theorem isMengerSpace_iff_menger : IsMengerSpace X ↔ SelectionPrinciples.Menger X := by
+  classical
+  constructor
+  · intro hh U hU
+    obtain ⟨F, hF, hcover⟩ := hh U hU
+    refine ⟨fun n ↦ (hF n).1.toFinset, ?_, ?_⟩
+    · simpa using fun n ↦ (hF n).2
+    · simpa using hcover
+  · intro hh U hU
+    obtain ⟨F, hF, hcover⟩ := hh U hU
+    exact ⟨fun n ↦ ↑(F n), fun n ↦ ⟨(F n).finite_toSet, hF n⟩, hcover⟩
 
 end TopologyByExample.OpenProblems

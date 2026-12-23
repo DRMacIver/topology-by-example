@@ -89,6 +89,7 @@ public import TopologyByExample.Spaces.HewittNeighbourhoods
 public import TopologyByExample.Spaces.HewittOpenSets
 public import TopologyByExample.Spaces.HilbertSpaceCountableComplement
 public import TopologyByExample.Spaces.IndecomposableExamples
+public import TopologyByExample.Spaces.KInterval
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.KnasterOmegaOneDispersionSpaces
 public import TopologyByExample.Spaces.LeftRay
@@ -166,12 +167,14 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
+public import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.CutMore
 public import TopologyByExample.Theorems.CutPoints
 public import TopologyByExample.Theorems.DenseFilterExpansion
@@ -205,6 +208,7 @@ public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FreeTopologicalGroups
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GridProperties
@@ -280,6 +284,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.PseudoProperties
 public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.RaikovCompletionTools
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealEmbeddings
@@ -1569,6 +1574,23 @@ assert_standard_axioms TopologyByExample.IndiscreteRationalExtension.isRegularOp
 -- Condition nonempty of indiscrete-rational-extension
 example : Nonempty TopologyByExample.IndiscreteRationalExtension :=
     inferInstance
+-- k-interval
+noncomputable example : TopologicalSpace TopologyByExample.KInterval := inferInstance
+-- k-interval: fixed-point-property = true
+example : TopologyByExample.FixedPointProperty TopologyByExample.KInterval :=
+    TopologyByExample.KInterval.fixedPointProperty
+-- k-interval: pseudocompact = true
+example : TopologyByExample.PseudocompactSpace TopologyByExample.KInterval :=
+    TopologyByExample.KInterval.pseudocompactSpace
+-- k-interval: regular = false
+example : ¬(RegularSpace TopologyByExample.KInterval) :=
+    TopologyByExample.KInterval.not_regularSpace
+-- k-interval: second-countable = true
+example : SecondCountableTopology TopologyByExample.KInterval :=
+    TopologyByExample.KInterval.secondCountableTopology
+-- k-interval: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace TopologyByExample.KInterval :=
+    TopologyByExample.KInterval.submetrizableSpace
 -- klein-bottle-cross-rp2-cylinder
 noncomputable example : TopologicalSpace ((TopologyByExample.CWKleinBottle × TopologyByExample.RealProjectivePlane) × unitInterval) := inferInstance
 -- klein-bottle-cross-rp2-cylinder: homogeneous = false

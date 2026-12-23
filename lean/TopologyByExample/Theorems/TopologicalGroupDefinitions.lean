@@ -54,4 +54,20 @@ def RaikovCompleteGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
     ∀ (H : Type u) [Group H] [TopologicalSpace H] (φ : G →* H),
       IsTopologicalGroup H → T2Space H → IsEmbedding (φ : G → H) → IsClosed (range φ)
 
+/-- Universal property of the Markov free topological group `F(X)` on a Tychonoff space `X`. -/
+def IsMarkovFreeTopGroup (X G : Type) [TopologicalSpace X] [Group G] [TopologicalSpace G]
+    (ι : X → G) : Prop :=
+  IsTopologicalGroup G ∧ T2Space G ∧ IsEmbedding ι ∧
+  ∀ (H : Type) [Group H] [TopologicalSpace H],
+    IsTopologicalGroup H → T2Space H → ∀ f : X → H, Continuous f →
+      ∃! φ : G →* H, Continuous φ ∧ ∀ x : X, φ (ι x) = f x
+
+/-- Two Tychonoff spaces `X` and `Y` are *`M`-equivalent* if their Markov free topological groups
+are topologically isomorphic. -/
+def AreMEquivalent (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] : Prop :=
+  ∀ (GX GY : Type) [Group GX] [Group GY] [TopologicalSpace GX] [TopologicalSpace GY]
+    (ιX : X → GX) (ιY : Y → GY),
+    IsMarkovFreeTopGroup X GX ιX → IsMarkovFreeTopGroup Y GY ιY →
+    ∃ φ : GX ≃* GY, Continuous φ ∧ Continuous φ.symm
+
 end TopologyByExample

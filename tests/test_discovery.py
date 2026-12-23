@@ -223,3 +223,96 @@ def test_restricted_conjecture_requires_its_own_replay(monkeypatch, tmp_path):
     assert not extra['applications_checked']
     assert extra['proofs']['P']['certificate']['file'] == 'Specializations.lean'
     assert 'No reconstruction' in extra['proofs']['Q']['error']
+
+
+def test_error_parsed_pruning_skips_binary_bisection(monkeypatch, tmp_path):
+    from topology_by_example.harvesting import render_with_spans
+
+    certs = [Certificate(f'c{i}', (), f'theorem result : True := trivial -- {i}', 'result')
+             for i in range(5)]
+    bad_labels = {'c1', 'c3'}
+    calls = []
+
+    def fake(cmd, **kwargs):
+        path = Path(cmd[-1])
+        text = path.read_text()
+        calls.append(path.name)
+        _, spans, _ = render_with_spans(certs)
+        errors = []
+        for idx, line in enumerate(text.splitlines(), 1):
+            for lbl in bad_labels:
+                if f'-- {lbl[1:]}' in line:
+                    errors.append(f'{path}:{idx}:1: error: boom {lbl}')
+        return subprocess.CompletedProcess(cmd, int(bool(errors)), '', '\n'.join(errors))
+
+    monkeypatch.setattr(subprocess, 'run', fake)
+    checker = Checker(tmp_path)
+    checker.check(certs, 'Prune')
+    assert sorted(checker.files) == ['c0', 'c2', 'c4']
+    assert sorted(checker.errors) == ['c1', 'c3']
+    # Initial batch + 1 good batch + 2 single-suspect rechecks (not 9 bisection steps)
+    assert len(calls) == 4
+
+
+def test_parallel_sharding_deterministic(monkeypatch, tmp_path):
+    from topology_by_example import harvesting
+
+    certs = [Certificate(f'p{i:02d}', (f'Mod{i % 3}',), f'theorem result : True := trivial -- {i}', 'result')
+             for i in range(40)]
+    bad_set = {f'-- {i}' for i in (5, 19, 33)}
+
+    def fake_run_lean(self, path: Path):
+        text = path.read_text()
+        errs = [f'{path}:{idx}:1: error: fail' for idx, l in enumerate(text.splitlines(), 1)
+                if any(tag in l for tag in bad_set)]
+        return subprocess.CompletedProcess([str(path)], int(bool(errs)), '', '\n'.join(errs))
+
+    monkeypatch.setattr(harvesting.Checker, 'run_lean', fake_run_lean)
+    monkeypatch.setattr(harvesting.Checker, '_effective_jobs', lambda self: 4)
+    checker = Checker(tmp_path, jobs=4)
+    checker.check(certs, 'Shard')
+    assert sorted(checker.errors) == ['p05', 'p19', 'p33']
+    assert len(checker.files) == 37
+
+
+def test_pass_cache_hit_and_invalidation(monkeypatch, tmp_path):
+    from topology_by_example import harvesting
+
+    lib = tmp_path / 'lib'
+    olean = lib / 'FakeMod.olean'
+    olean.parent.mkdir(parents=True)
+    olean.write_bytes(b'v1')
+    assert_decl = lib / 'TopologyByExample/Crosswalk/AssertDecl.olean'
+    assert_decl.parent.mkdir(parents=True)
+    assert_decl.write_bytes(b'ad')
+    monkeypatch.setattr(harvesting, 'LEAN_LIB_DIR', lib)
+
+    cert = Certificate('cached', ('FakeMod',), 'theorem result : True := trivial', 'result')
+    calls = []
+
+    def fake_orig(cmd, **kwargs):
+        calls.append(cmd[-1])
+        return subprocess.CompletedProcess(cmd, 0, '', '')
+
+    monkeypatch.setattr(harvesting, '_ORIG_SUBPROCESS_RUN', fake_orig)
+    monkeypatch.setattr(harvesting.subprocess, 'run', fake_orig)
+    monkeypatch.setattr(harvesting.Checker, '_resolve_lean_env',
+                        lambda self: ('lean', {'LEAN_PATH': ''}))
+
+    c1 = Checker(tmp_path / 'out', jobs=1)
+    c1.check([cert], 'CacheTest')
+    assert len(calls) == 1
+    assert 'cached' in c1.files
+
+    # Second Checker hits cache without running Lean.
+    c2 = Checker(tmp_path / 'out', jobs=1)
+    c2.check([cert], 'CacheTest2')
+    assert len(calls) == 1
+    assert 'cached' in c2.files
+
+    # Changing .olean content/size invalidates the pass cache.
+    olean.write_bytes(b'v2-bigger')
+    c3 = Checker(tmp_path / 'out', jobs=1)
+    c3.check([cert], 'CacheTest3')
+    assert len(calls) == 2
+    assert 'cached' in c3.files

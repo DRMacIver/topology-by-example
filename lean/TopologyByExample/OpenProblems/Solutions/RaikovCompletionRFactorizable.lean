@@ -8,8 +8,8 @@ module
 public import TopologyByExample.OpenProblems.RecentProgress2
 public import TopologyByExample.OpenProblems.Solutions.FreeBoolean.CantorExample
 public import TopologyByExample.OpenProblems.Solutions.FreeBoolean.LindelofFactorizable
-public import Mathlib.Topology.UniformSpace.Completion
 public import Mathlib.Topology.Algebra.GroupCompletion
+public import TopologyByExample.Theorems.RaikovCompletionTools
 
 /-!
 # Raĭkov completion of a countable (hence `ℝ`-factorizable) group need not be `ℝ`-factorizable
@@ -69,81 +69,15 @@ namespace TopologyByExample.OpenProblems.Solutions.RaikovCompletionRFactorizable
 
 /-- Multiplicative wrapper of a complete Hausdorff uniform additive group, inheriting its topology
 directly from the additive carrier. -/
-def MultOfAdd (A : Type) : Type := Multiplicative A
+abbrev MultOfAdd (A : Type) : Type := TopologyByExample.RaikovCompletionTools.MultOfAdd A
 
 namespace MultOfAdd
 
-variable {A : Type}
-
-instance [AddCommGroup A] : CommGroup (MultOfAdd A) :=
-  inferInstanceAs (CommGroup (Multiplicative A))
-
-instance [TopologicalSpace A] : TopologicalSpace (MultOfAdd A) :=
-  inferInstanceAs (TopologicalSpace A)
-
-instance [TopologicalSpace A] [T2Space A] : T2Space (MultOfAdd A) :=
-  inferInstanceAs (T2Space A)
-
-instance [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A] :
-    IsTopologicalGroup (MultOfAdd A) where
-  continuous_mul := @continuous_add A _ _ _
-  continuous_inv := @continuous_neg A _ _ _
-
 /-- A complete Hausdorff uniform additive group is Raĭkov-complete as a multiplicative group. -/
-theorem isRaikovCompleteGroup [AddCommGroup A] [UniformSpace A]
+theorem isRaikovCompleteGroup {A : Type} [AddCommGroup A] [UniformSpace A]
     [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] :
-    IsRaikovCompleteGroup (MultOfAdd A) := by
-  refine ⟨inferInstance, inferInstance, ?_⟩
-  intro H _ _ φ _ _ hφ
-  rw [← closure_subset_iff_isClosed]
-  intro z hz
-  have hmem : ∀ U ∈ 𝓝 z, (U ∩ range φ).Nonempty := fun U hU =>
-    mem_closure_iff_nhds.1 hz U hU
-  let F : Filter (MultOfAdd A) := comap φ (𝓝 z)
-  have hFne : F.NeBot := comap_neBot fun U hU => by
-    obtain ⟨w, hwU, x, rfl⟩ := hmem U hU
-    exact ⟨x, hwU⟩
-  let toA : MultOfAdd A → A := Multiplicative.toAdd
-  have hFcauchy : Cauchy (Filter.map toA F) := by
-    rw [cauchy_iff]
-    refine ⟨hFne.map _, ?_⟩
-    intro U hU
-    rw [uniformity_eq_comap_nhds_zero] at hU
-    obtain ⟨V, hV, hVU⟩ := mem_comap.1 hU
-    have hV' : (toA ⁻¹' V) ∈ 𝓝 (1 : MultOfAdd A) := hV
-    rw [hφ.nhds_eq_comap (1 : MultOfAdd A)] at hV'
-    obtain ⟨W₀, hW₀, hW₀sub⟩ := mem_comap.1 hV'
-    have hW₀' : W₀ ∈ 𝓝 (1 : H) := by rwa [map_one] at hW₀
-    have hmul : Continuous fun p : H × H => p.1⁻¹ * p.2 :=
-      continuous_fst.inv.mul continuous_snd
-    have h1 : (fun p : H × H => p.1⁻¹ * p.2) ⁻¹' W₀ ∈ 𝓝 ((1 : H), (1 : H)) :=
-      hmul.continuousAt (by simpa using hW₀')
-    rw [nhds_prod_eq] at h1
-    obtain ⟨W₁, hW₁, W₂, hW₂, hW₁₂⟩ := mem_prod_iff.1 h1
-    let W := W₁ ∩ W₂
-    have hW : W ∈ 𝓝 (1 : H) := inter_mem hW₁ hW₂
-    have hzW : (fun w : H => z⁻¹ * w) ⁻¹' W ∈ 𝓝 z :=
-      (continuous_const.mul continuous_id).continuousAt (by simpa using hW)
-    refine ⟨toA '' (φ ⁻¹' ((fun w : H => z⁻¹ * w) ⁻¹' W)), ?_, ?_⟩
-    · exact Filter.image_mem_map (preimage_mem_comap hzW)
-    · rintro ⟨a, b⟩ ⟨⟨x, hx, rfl⟩, ⟨y, hy, rfl⟩⟩
-      apply hVU
-      have hxy : φ (x⁻¹ * y) ∈ W₀ := by
-        rw [map_mul, map_inv]
-        have h1' : (z⁻¹ * φ x)⁻¹ * (z⁻¹ * φ y) = (φ x)⁻¹ * φ y := by group
-        rw [← h1']
-        exact hW₁₂ (mk_mem_prod hx.1 hy.2)
-      have hmemV : toA (x⁻¹ * y) ∈ V := hW₀sub hxy
-      have hba : toA y - toA x = toA (x⁻¹ * y) := by
-        change toA y - toA x = -(toA x) + toA y
-        rw [sub_eq_add_neg, add_comm]
-      simpa [hba] using hmemV
-  obtain ⟨a, ha⟩ := CompleteSpace.complete hFcauchy
-  have hconv : Tendsto (φ : MultOfAdd A → H) F (𝓝 (φ (Multiplicative.ofAdd a))) := by
-    have h1 : Tendsto (id : MultOfAdd A → MultOfAdd A) F (𝓝 (Multiplicative.ofAdd a)) := ha
-    exact hφ.continuous.continuousAt.tendsto.comp h1
-  have hconvz : Tendsto (φ : MultOfAdd A → H) F (𝓝 z) := tendsto_comap
-  exact ⟨Multiplicative.ofAdd a, tendsto_nhds_unique hconv hconvz⟩
+    IsRaikovCompleteGroup (MultOfAdd A) :=
+  TopologyByExample.RaikovCompletionTools.MultOfAdd.isRaikovCompleteGroup
 
 end MultOfAdd
 
@@ -367,23 +301,12 @@ theorem compParIn_eq_of_compMap_ker_eq {β : Type*} {F : X → β} {A : Set X}
 
 /-- In `Multiplicative (ZMod 2)`, if `a * b = c` with `c ≠ 1` and `a ≠ 1`, then `b = 1`. -/
 theorem zmodTwo_right_eq_one_of_ne_one {a b c : Multiplicative (ZMod 2)}
-    (h : a * b = c) (hc : c ≠ 1) (ha : a ≠ 1) : b = 1 := by
-  have hadd : a.toAdd + b.toAdd = c.toAdd := by
-    have := congrArg Multiplicative.toAdd h
-    simpa [toAdd_mul] using this
-  have ha0 : a.toAdd ≠ 0 := ha
-  have hc0 : c.toAdd ≠ 0 := hc
-  suffices b.toAdd = 0 from this
-  revert hadd ha0 hc0
-  generalize a.toAdd = u
-  generalize b.toAdd = v
-  generalize c.toAdd = w
-  decide +revert
+    (h : a * b = c) (hc : c ≠ 1) (ha : a ≠ 1) : b = 1 :=
+  TopologyByExample.RaikovCompletionTools.zmodTwo_right_eq_one_of_ne_one h hc ha
 
 theorem zmodTwo_left_ne_one_of_right_eq_one {a b c : Multiplicative (ZMod 2)}
-    (h : a * b = c) (hc : c ≠ 1) (hb : b = 1) : a ≠ 1 := by
-  rw [hb, mul_one] at h
-  rwa [h]
+    (h : a * b = c) (hc : c ≠ 1) (hb : b = 1) : a ≠ 1 :=
+  TopologyByExample.RaikovCompletionTools.zmodTwo_left_ne_one_of_right_eq_one h hc hb
 
 end Extensions
 
@@ -860,73 +783,6 @@ theorem targetGroup_separableSpace : SeparableSpace TargetGroup := by
     (denseRange_toComp CantorRight).separableSpace (continuous_toComp CantorRight)
   infer_instance
 
-/-- Evaluate a word of generators and their inverses in a group. -/
-private def evalWord {G : Type*} [Group G] {D : Set G} (l : List (D ⊕ D)) : G :=
-  l.foldl (fun acc s => match s with
-    | Sum.inl x => acc * x.val
-    | Sum.inr x => acc * x.val⁻¹) 1
-
-private theorem evalWord_foldl {G : Type*} [Group G] {D : Set G}
-    (l : List (D ⊕ D)) (acc : G) :
-    l.foldl (fun a s => match s with
-      | Sum.inl x => a * x.val
-      | Sum.inr x => a * x.val⁻¹) acc = acc * evalWord l := by
-  induction l generalizing acc with
-  | nil => simp [evalWord]
-  | cons hd tl ih =>
-    cases hd with
-    | inl d =>
-      simp only [evalWord, List.foldl_cons, one_mul]
-      rw [ih (acc * d.val), ih d.val, mul_assoc]
-    | inr d =>
-      simp only [evalWord, List.foldl_cons, one_mul]
-      rw [ih (acc * d.val⁻¹), ih d.val⁻¹, mul_assoc]
-
-private theorem evalWord_append {G : Type*} [Group G] {D : Set G} (l₁ l₂ : List (D ⊕ D)) :
-    evalWord (l₁ ++ l₂) = evalWord l₁ * evalWord l₂ := by
-  simp only [evalWord, List.foldl_append]
-  exact evalWord_foldl l₂ _
-
-private def invWord {G : Type*} {D : Set G} (l : List (D ⊕ D)) : List (D ⊕ D) :=
-  l.reverse.map fun s => match s with
-    | Sum.inl x => Sum.inr x
-    | Sum.inr x => Sum.inl x
-
-private theorem evalWord_invWord {G : Type*} [Group G] {D : Set G} (l : List (D ⊕ D)) :
-    evalWord (invWord l) = (evalWord l)⁻¹ := by
-  induction l with
-  | nil => simp [invWord, evalWord]
-  | cons hd tl ih =>
-    cases hd with
-    | inl d =>
-      have h1 : invWord (Sum.inl d :: tl) = invWord tl ++ [Sum.inr d] := by
-        simp [invWord]
-      have h2 : evalWord (Sum.inl d :: tl) = d.val * evalWord tl := by
-        simp only [evalWord, List.foldl_cons, one_mul]
-        exact evalWord_foldl tl d.val
-      rw [h1, evalWord_append, ih, h2, mul_inv_rev]
-      simp [evalWord]
-    | inr d =>
-      have h1 : invWord (Sum.inr d :: tl) = invWord tl ++ [Sum.inl d] := by
-        simp [invWord]
-      have h2 : evalWord (Sum.inr d :: tl) = d.val⁻¹ * evalWord tl := by
-        simp only [evalWord, List.foldl_cons, one_mul]
-        exact evalWord_foldl tl d.val⁻¹
-      rw [h1, evalWord_append, ih, h2, mul_inv_rev, inv_inv]
-      simp [evalWord]
-
-private theorem countable_subgroup_closure {G : Type*} [Group G] {D : Set G} (hDc : D.Countable) :
-    Countable (Subgroup.closure D) := by
-  have : Countable D := hDc.to_subtype
-  have hsub : (Subgroup.closure D : Set G) ⊆ range (evalWord (D := D)) := by
-    intro x hx
-    refine Subgroup.closure_induction
-      (mem := fun y hy => ⟨[Sum.inl ⟨y, hy⟩], by simp [evalWord]⟩)
-      (one := ⟨[], by simp [evalWord]⟩)
-      (mul := fun _ _ _ _ ⟨l₁, hl₁⟩ ⟨l₂, hl₂⟩ => ⟨l₁ ++ l₂, by rw [evalWord_append, hl₁, hl₂]⟩)
-      (inv := fun _ _ ⟨l, hl⟩ => ⟨invWord l, by rw [evalWord_invWord, hl]⟩) hx
-  exact ((countable_range (evalWord (D := D))).mono hsub).to_subtype
-
 /-- Every countable subgroup of a Hausdorff topological group is Lindelöf, hence
 `ℝ`-factorizable. -/
 theorem exists_countable_dense_subgroup_not_rFactorizable_completion :
@@ -936,7 +792,8 @@ theorem exists_countable_dense_subgroup_not_rFactorizable_completion :
   have : SeparableSpace TargetGroup := targetGroup_separableSpace
   obtain ⟨D, hDc, hDd⟩ := exists_countable_dense TargetGroup
   let H : Subgroup TargetGroup := Subgroup.closure D
-  have hHcount : Countable H := countable_subgroup_closure hDc
+  have hHcount : Countable H :=
+    TopologyByExample.RaikovCompletionTools.countable_subgroup_closure hDc
   have : LindelofSpace H := by
     rw [← isLindelof_univ_iff]
     exact (to_countable (univ : Set H)).isLindelof

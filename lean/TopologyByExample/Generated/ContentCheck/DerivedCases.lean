@@ -246,6 +246,7 @@ public import TopologyByExample.Spaces.IrrationalCoordinateArcs
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
+public import TopologyByExample.Spaces.KInterval
 public import TopologyByExample.Spaces.KModifiedHewittBernsteinTPD
 public import TopologyByExample.Spaces.KModifiedHewittCorkscrew
 public import TopologyByExample.Spaces.KTopology
@@ -482,11 +483,13 @@ public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 public import TopologyByExample.Theorems.CountableDimension
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.CoverMore
+public import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.CuratedHundredResolutions
 public import TopologyByExample.Theorems.CuratedPruningPass1
 public import TopologyByExample.Theorems.CutMore
@@ -523,6 +526,7 @@ public import TopologyByExample.Theorems.FixedFan
 public import TopologyByExample.Theorems.FixedFree
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FreeTopologicalGroups
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GridProperties
@@ -614,6 +618,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PropertyCombinations
 public import TopologyByExample.Theorems.PrueferPart01
 public import TopologyByExample.Theorems.RadialMore
+public import TopologyByExample.Theorems.RaikovCompletionTools
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.Realcompact
@@ -19390,6 +19395,158 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
     intro h1
     exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.IrregularLatticeBernsteinSpace < Cardinal.continuum)
   have h1 : ¬(Cardinal.mk TopologyByExample.IrregularLatticeBernsteinSpace = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.IrregularLatticeBernsteinSpace = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.IrregularLatticeBernsteinSpace < Cardinal.continuum) h2 h5
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of k-interval/cardinality-aleph-one under ch: true
+example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.KInterval = Cardinal.aleph 1 := by
+  classical
+  have h3 : SecondCountableTopology TopologyByExample.KInterval := TopologyByExample.KInterval.secondCountableTopology
+  have h5 : TopologyByExample.FixedPointProperty TopologyByExample.KInterval := TopologyByExample.KInterval.fixedPointProperty
+  have h6 : (TopologyByExample.FixedPointProperty TopologyByExample.KInterval) → (T0Space TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : TopologyByExample.FixedPointProperty TopologyByExample.KInterval := h1
+    exact («conditional_rule.fixed-point-property-implies-t0» (X := X) : T0Space TopologyByExample.KInterval)
+  have h4 : T0Space TopologyByExample.KInterval := propLogic5 (TopologyByExample.FixedPointProperty TopologyByExample.KInterval) (T0Space TopologyByExample.KInterval) h5 h6
+  have h9 : (TopologyByExample.FixedPointProperty TopologyByExample.KInterval) → (PreconnectedSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : TopologyByExample.FixedPointProperty TopologyByExample.KInterval := h1
+    exact («conditional_rule.fixed-point-property-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.KInterval)
+  have h8 : PreconnectedSpace TopologyByExample.KInterval := propLogic1 (PreconnectedSpace TopologyByExample.KInterval) (TopologyByExample.FixedPointProperty TopologyByExample.KInterval) h5 h9
+  have h12 : TopologyByExample.SubmetrizableSpace TopologyByExample.KInterval := TopologyByExample.KInterval.submetrizableSpace
+  have h13 : (TopologyByExample.SubmetrizableSpace TopologyByExample.KInterval) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : TopologyByExample.SubmetrizableSpace TopologyByExample.KInterval := h1
+    exact («conditional_rule.submetrizable-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval)
+  have h11 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval := propLogic1 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval) (TopologyByExample.SubmetrizableSpace TopologyByExample.KInterval) h12 h13
+  have h17 : ¬(RegularSpace TopologyByExample.KInterval) := TopologyByExample.KInterval.not_regularSpace
+  have h18 : (TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) → (RegularSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.KInterval := h1
+    exact («conditional_rule.metrizable-implies-regular» (X := X) : RegularSpace TopologyByExample.KInterval)
+  have h16 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) := propLogic4 (TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) (RegularSpace TopologyByExample.KInterval) h17 h18
+  have h19 : (DiscreteTopology TopologyByExample.KInterval) → (TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : DiscreteTopology TopologyByExample.KInterval := h1
+    exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.KInterval)
+  have h15 : ¬(DiscreteTopology TopologyByExample.KInterval) := propLogic4 (DiscreteTopology TopologyByExample.KInterval) (TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) h16 h19
+  have h20 : (Subsingleton TopologyByExample.KInterval) → (DiscreteTopology TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : Subsingleton TopologyByExample.KInterval := h1
+    exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.KInterval)
+  have h14 : ¬(Subsingleton TopologyByExample.KInterval) := propLogic7 (DiscreteTopology TopologyByExample.KInterval) (Subsingleton TopologyByExample.KInterval) h15 h20
+  have h21 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval) → (Subsingleton TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1 h2
+    let : TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval := h1
+    let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval := h2
+    exact («conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.KInterval)
+  have h10 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) := propLogic9 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) (Subsingleton TopologyByExample.KInterval) h11 h14 h21
+  have h22 : (PreconnectedSpace TopologyByExample.KInterval) → (Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.KInterval := h1
+    exact («conditional_rule.connected-less-than-continuum-implies-strongly-connected» (X := X) (h2 := h2) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval)
+  have h7 : ¬(Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum) := propLogic8 (Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum) (PreconnectedSpace TopologyByExample.KInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) h8 h10 h22
+  have h23 : (SecondCountableTopology TopologyByExample.KInterval) → (T0Space TopologyByExample.KInterval) → (¬(Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum)) → (Cardinal.mk TopologyByExample.KInterval = Cardinal.continuum) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1 h2 h3
+    let : SecondCountableTopology TopologyByExample.KInterval := h1
+    let : T0Space TopologyByExample.KInterval := h2
+    exact («conditional_rule.second-countable-t0-not-smaller-than-continuum-implies-cardinality-c» (X := X) (h3 := h3) : Cardinal.mk TopologyByExample.KInterval = Cardinal.continuum)
+  have h2 : Cardinal.mk TopologyByExample.KInterval = Cardinal.continuum := propLogic6 (Cardinal.mk TopologyByExample.KInterval = Cardinal.continuum) (Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum) (SecondCountableTopology TopologyByExample.KInterval) (T0Space TopologyByExample.KInterval) h3 h4 h7 h23
+  have h24 : (Cardinal.mk TopologyByExample.KInterval = Cardinal.continuum) → (Cardinal.mk TopologyByExample.KInterval = Cardinal.aleph 1) := by
+    clear * - branchAxiom1
+    let a1 : Cardinal.continuum.{0} = Cardinal.aleph 1 := branchAxiom1
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    exact («conditional_rule.ch-cardinality-c-implies-cardinality-aleph-one» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.KInterval = Cardinal.aleph 1)
+  have h1 : Cardinal.mk TopologyByExample.KInterval = Cardinal.aleph 1 := propLogic1 (Cardinal.mk TopologyByExample.KInterval = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.KInterval = Cardinal.continuum) h2 h24
+  exact h1
+
+set_option maxHeartbeats 800000 in
+-- Reconstructing deep conditional proof trees needs extra elaboration steps.
+set_option linter.unusedTactic false in
+-- Derived case of k-interval/cardinality-aleph-one under ~ch: false
+example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Cardinal.mk TopologyByExample.KInterval = Cardinal.aleph 1) := by
+  classical
+  have h4 : TopologyByExample.FixedPointProperty TopologyByExample.KInterval := TopologyByExample.KInterval.fixedPointProperty
+  have h5 : (TopologyByExample.FixedPointProperty TopologyByExample.KInterval) → (PreconnectedSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : TopologyByExample.FixedPointProperty TopologyByExample.KInterval := h1
+    exact («conditional_rule.fixed-point-property-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.KInterval)
+  have h3 : PreconnectedSpace TopologyByExample.KInterval := propLogic1 (PreconnectedSpace TopologyByExample.KInterval) (TopologyByExample.FixedPointProperty TopologyByExample.KInterval) h4 h5
+  have h8 : TopologyByExample.SubmetrizableSpace TopologyByExample.KInterval := TopologyByExample.KInterval.submetrizableSpace
+  have h9 : (TopologyByExample.SubmetrizableSpace TopologyByExample.KInterval) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : TopologyByExample.SubmetrizableSpace TopologyByExample.KInterval := h1
+    exact («conditional_rule.submetrizable-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval)
+  have h7 : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval := propLogic1 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval) (TopologyByExample.SubmetrizableSpace TopologyByExample.KInterval) h8 h9
+  have h13 : ¬(RegularSpace TopologyByExample.KInterval) := TopologyByExample.KInterval.not_regularSpace
+  have h14 : (TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) → (RegularSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.KInterval := h1
+    exact («conditional_rule.metrizable-implies-regular» (X := X) : RegularSpace TopologyByExample.KInterval)
+  have h12 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) := propLogic4 (TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) (RegularSpace TopologyByExample.KInterval) h13 h14
+  have h15 : (DiscreteTopology TopologyByExample.KInterval) → (TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : DiscreteTopology TopologyByExample.KInterval := h1
+    exact («conditional_rule.discrete-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.KInterval)
+  have h11 : ¬(DiscreteTopology TopologyByExample.KInterval) := propLogic4 (DiscreteTopology TopologyByExample.KInterval) (TopologicalSpace.MetrizableSpace TopologyByExample.KInterval) h12 h15
+  have h16 : (Subsingleton TopologyByExample.KInterval) → (DiscreteTopology TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    let : Subsingleton TopologyByExample.KInterval := h1
+    exact («conditional_rule.subsingleton-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.KInterval)
+  have h10 : ¬(Subsingleton TopologyByExample.KInterval) := propLogic7 (DiscreteTopology TopologyByExample.KInterval) (Subsingleton TopologyByExample.KInterval) h11 h16
+  have h17 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval) → (Subsingleton TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1 h2
+    let : TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval := h1
+    let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval := h2
+    exact («conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.KInterval)
+  have h6 : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) := propLogic9 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.KInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) (Subsingleton TopologyByExample.KInterval) h7 h10 h17
+  have h18 : (PreconnectedSpace TopologyByExample.KInterval) → (Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) := by
+    clear * -
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.KInterval := h1
+    exact («conditional_rule.connected-less-than-continuum-implies-strongly-connected» (X := X) (h2 := h2) : TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval)
+  have h2 : ¬(Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum) := propLogic8 (Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum) (PreconnectedSpace TopologyByExample.KInterval) (TopologyByExample.StronglyConnectedSpace TopologyByExample.KInterval) h3 h6 h18
+  have h19 : (Cardinal.mk TopologyByExample.KInterval = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum) := by
+    clear * - branchAxiom1
+    let a1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1) := branchAxiom1
+    let X : Type _ := TopologyByExample.KInterval
+    intro h1
+    exact («conditional_rule.not-ch-cardinality-aleph-one-implies-cardinality-less-than-c» (a1 := a1) (X := X) (h1 := h1) : Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum)
+  have h1 : ¬(Cardinal.mk TopologyByExample.KInterval = Cardinal.aleph 1) := propLogic4 (Cardinal.mk TopologyByExample.KInterval = Cardinal.aleph 1) (Cardinal.mk TopologyByExample.KInterval < Cardinal.continuum) h2 h19
   exact h1
 
 set_option maxHeartbeats 800000 in

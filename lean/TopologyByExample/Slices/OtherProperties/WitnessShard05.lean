@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.OtherProperties.WitnessCore
 import TopologyByExample.Slices.OtherProperties.WitnessShared00
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -40,6 +42,7 @@ public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CompactHausdorffBatch6ZfcEdF
+public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
@@ -111,6 +114,7 @@ public import TopologyByExample.Spaces.VaughanSpace
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -130,9 +134,11 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CountableSpread
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -153,6 +159,7 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
@@ -164,6 +171,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
@@ -193,6 +201,7 @@ import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -323,6 +332,7 @@ private noncomputable abbrev spQU2ULKJH45UR := TopologyByExample.ClosedPointWedg
 private noncomputable abbrev spNUZ7NZYG4Q3K := TopologyByExample.IndiscreteLoopBlowUp ((TopologyByExample.ArensSquare) × (Topology.WithUpperSet TopologyByExample.OmegaOne))
 private noncomputable abbrev spX5OBSKAJVZTP := (TopologyByExample.ArensSquare) × (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan)
 private noncomputable abbrev spTDBNGQXTGCTD := TopologyByExample.ClosedPointWedge (ℕ × Prop) (TopologyByExample.OpenExtension (TopologyByExample.BernsteinPlane.carrier))
+private noncomputable abbrev spQTQFLHGOI6VI := TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))
 private noncomputable abbrev spYSD7Y25S7U2W := TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.UniformCone (TopologyByExample.CofiniteRightRayOmegaOnePlusOne))
 private noncomputable abbrev spLWYTCQOK6QBE := TopologyByExample.ClosedPointWedge (TopologyByExample.CountableComplementExtension) (TopologyByExample.DoubleOriginPlane)
 private noncomputable abbrev spJ5WJZK2LQ7NT := (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) × (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ))
@@ -4330,10 +4340,10 @@ private theorem factH2DMCMVQBWHI : ¬(TotallyDisconnectedSpace (spHEKBCBL3N6KK))
   propLogic35ABAMOZBBM3 _ _ _ Shared00.fact7SV7JD5BY63Q factPP65LUVLM4EW (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (spHEKBCBL3N6KK)))
 private theorem factXSKWWCQQSMMI : TopologyByExample.LocalHomotopy.OpenPathComponents ((spHEKBCBL3N6KK)) :=
   propLogicOVQ5B3QYRHE2 _ _ Shared00.factXXJNFCXYCBLD (fun _ ↦ «conditional_rule.path-connected-implies-open-path-components» (X := (spHEKBCBL3N6KK)))
-private theorem factG3PANXUSMPXP : ¬(RegularSpace (spHEKBCBL3N6KK) ∧ T2Space (spHEKBCBL3N6KK)) :=
-  propLogicBTI3WTX5LYSO _ _ Shared00.factZ3SIRYCZ32OY (fun h1 ↦ «conditional_rule.regular-hausdorff-implies-regular» (X := (spHEKBCBL3N6KK)) (h1 := h1))
+private theorem fact3EGMKGCGKWRJ : ¬(TopologyByExample.CountableDenseHomogeneousSpace (spHEKBCBL3N6KK)) :=
+  propLogicNDFIW4KYMVYV _ _ _ Shared00.fact4SXNN6AUJIHK factHKZD3V6HESJQ (fun _ _ ↦ «conditional_rule.second-countable-cdh-implies-metrizable» (X := (spHEKBCBL3N6KK)))
 private theorem factSG7Z2HTNQ46Y : ¬(TotallySeparatedSpace (spHEKBCBL3N6KK)) :=
-  propLogic35ABAMOZBBM3 _ _ _ factXSKWWCQQSMMI factG3PANXUSMPXP (fun h1 _ ↦ «conditional_rule.open-path-components-totally-separated-implies-regular-hausdorff» (X := (spHEKBCBL3N6KK)) (h1 := h1))
+  propLogicHXGCY2TARWSJ _ _ _ factXSKWWCQQSMMI fact3EGMKGCGKWRJ (fun h1 _ ↦ «conditional_rule.open-path-components-totally-separated-implies-countable-dense-homogeneous» (X := (spHEKBCBL3N6KK)) (h1 := h1))
 private theorem factC47F6QF7JAKR : ¬(ZeroDimensionalSpace (spHEKBCBL3N6KK)) :=
   have _h3689 : Nonempty TopologyByExample.IndiscreteIrrationalExtension := conditionNUFWVZGIUWXL
   propLogicR6E4PL2BOPDS _ («conditional_rule.uniform-cone-not-zero-dimensional» (X := (TopologyByExample.IndiscreteIrrationalExtension)))
@@ -12641,6 +12651,113 @@ private theorem factPLTIZ4FQ53G4 : ¬(SeqCompactSpace (spYJ4K7LJTSLWA)) :=
   propLogicMCLWPFQYMM7N _ _ _ _ _ factARGMBSFTN2JE fact357PC27AW3FD fact6IBLH7ESE4IE («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.ConnectedEberleinComb.Space)) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem factVOUARRJM43RS : WeaklyLocallyCompactSpace (spYJ4K7LJTSLWA) :=
   propLogicO7CHVQ2DCDCU _ _ _ _ _ factARGMBSFTN2JE fact357PC27AW3FD factC7FSTKVNE67N fact4WMXG3PGY5IW («conditional_rule.wedge-weakly-locally-compact» (X := (TopologyByExample.ConnectedEberleinComb.Space)) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
+private theorem factIG4LEKULVTJD : TopologyByExample.HasClosedPoint (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicQ2XXCAEDUIB6 _ («conditional_rule.wedge-has-closed-point» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem fact4HOEZZEP6G2A : ¬(T0Space (spQTQFLHGOI6VI)) :=
+  propLogicH7TRD26YR7U4 _ _ factIG4LEKULVTJD («conditional_rule.indiscrete-loop-blowup-not-t0» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factAAVBT2FRSYD7 : ¬(T1Space (spQTQFLHGOI6VI)) :=
+  propLogicBTI3WTX5LYSO _ _ fact4HOEZZEP6G2A (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (spQTQFLHGOI6VI)))
+private theorem factP5V6NCODHDIQ : LocallyPathConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.fact3GR2DUYXE3EX Shared00.factHIY47BYKDU7T («conditional_rule.wedge-locally-path-connected» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factHPMX6JAZTGEV : LocallyPathConnectedSpace (spQTQFLHGOI6VI) :=
+  propLogicX7EGJFB2ERZ6 _ _ _ factIG4LEKULVTJD factP5V6NCODHDIQ («conditional_rule.indiscrete-loop-blowup-locally-path-connected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factKGXRFAVJMPGN : ¬(TopologyByExample.LocallyArcConnectedSpace (spQTQFLHGOI6VI)) :=
+  propLogicH7TRD26YR7U4 _ _ factIG4LEKULVTJD («conditional_rule.indiscrete-loop-blowup-not-locally-arc-connected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factCKZOPQWTSSRL : ¬(T2Space (spQTQFLHGOI6VI)) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factHPMX6JAZTGEV factKGXRFAVJMPGN (fun _ _ ↦ «conditional_rule.hausdorff-locally-path-connected-implies-locally-arc-connected» (X := (spQTQFLHGOI6VI)))
+private theorem factCIH4HMLI54X4 : ¬(T25Space (spQTQFLHGOI6VI)) :=
+  propLogicBTI3WTX5LYSO _ _ factCKZOPQWTSSRL (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (spQTQFLHGOI6VI)))
+private theorem fact3LCAQ6GXG2IY : RegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factIBYA2PWUVJB5 Shared00.factD4LMTRH63KUP («conditional_rule.wedge-regular» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factVAIVDZB3IGLH : RegularSpace (spQTQFLHGOI6VI) :=
+  propLogicX7EGJFB2ERZ6 _ _ _ factIG4LEKULVTJD fact3LCAQ6GXG2IY («conditional_rule.indiscrete-loop-blowup-regular» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factCGUIWYY63NPL : CompletelyRegularSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicE6IMU72RJ7XM _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factLHDCEHZLYXEE Shared00.factB4JGZY4LXYNG («conditional_rule.wedge-completely-regular» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factPKHC4DUTDZKQ : CompletelyRegularSpace (spQTQFLHGOI6VI) :=
+  propLogicZF4HGXHHD7OD _ _ _ factIG4LEKULVTJD factCGUIWYY63NPL («conditional_rule.indiscrete-loop-blowup-completely-regular» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factUKSSNUJGKPB3 : NormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.fact3NEE4XPFMEOY Shared00.factJ4K7KO3GOQDP («conditional_rule.wedge-normal» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factUDKG5MK7YN7T : NormalSpace (spQTQFLHGOI6VI) :=
+  propLogicX7EGJFB2ERZ6 _ _ _ factIG4LEKULVTJD factUKSSNUJGKPB3 («conditional_rule.indiscrete-loop-blowup-normal» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factCU7VETM3VO4L : CompletelyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicE6IMU72RJ7XM _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factRTBRELEV4TKA Shared00.factTB5I4RNN73P3 («conditional_rule.wedge-completely-normal» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factDXESUVP4FYGP : CompletelyNormalSpace (spQTQFLHGOI6VI) :=
+  propLogicZF4HGXHHD7OD _ _ _ factIG4LEKULVTJD factCU7VETM3VO4L («conditional_rule.indiscrete-loop-blowup-completely-normal» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem fact2OFK6ZENHSCM : ¬(PerfectlyNormalSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))) :=
+  propLogicEVT3ASG3S7OF _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factBYQNVQCHXNCG («conditional_rule.wedge-perfectly-normal» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factRRR75FWEFFIN : ¬(PerfectlyNormalSpace (spQTQFLHGOI6VI)) :=
+  propLogicJWLSDYAZJ74T _ _ _ factIG4LEKULVTJD fact2OFK6ZENHSCM («conditional_rule.indiscrete-loop-blowup-perfectly-normal» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factQLXBSWBZGGWD : PreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicE6IMU72RJ7XM _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factQFPAA4GTPKVC Shared00.factGL3NJRTX2I7V («conditional_rule.wedge-connected» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem fact4MAMAOIDI7PQ : PreconnectedSpace (spQTQFLHGOI6VI) :=
+  propLogicZF4HGXHHD7OD _ _ _ factIG4LEKULVTJD factQLXBSWBZGGWD («conditional_rule.indiscrete-loop-blowup-connected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factBK75RQTBF4LH : TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factELKJGZSSA2HW Shared00.factNJHBFIV6BQT5 («conditional_rule.wedge-path-connected» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem fact6BFXYILAMM6K : TopologyByExample.PathPreconnectedSpace (spQTQFLHGOI6VI) :=
+  propLogicX7EGJFB2ERZ6 _ _ _ factIG4LEKULVTJD factBK75RQTBF4LH («conditional_rule.indiscrete-loop-blowup-path-connected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factFZM444RAVIIA : LocallyConnectedSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factJFZCZMPDBQZA Shared00.fact7DCE5OJAYXNO («conditional_rule.wedge-locally-connected» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factOPAUUYXRMHZG : LocallyConnectedSpace (spQTQFLHGOI6VI) :=
+  propLogicX7EGJFB2ERZ6 _ _ _ factIG4LEKULVTJD factFZM444RAVIIA («conditional_rule.indiscrete-loop-blowup-locally-connected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem fact6A74PIW6YJUC : ¬(TopologyByExample.TotallyPathDisconnectedSpace (spQTQFLHGOI6VI)) :=
+  propLogicH7TRD26YR7U4 _ _ factIG4LEKULVTJD («conditional_rule.indiscrete-loop-blowup-not-totally-path-disconnected» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factYCUAOSIJHLC4 : ¬(TotallyDisconnectedSpace (spQTQFLHGOI6VI)) :=
+  propLogicHSOW4744KAQM _ _ fact6A74PIW6YJUC (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (spQTQFLHGOI6VI)))
+private theorem factVAW3SBGNIOF2 : ¬(TotallySeparatedSpace (spQTQFLHGOI6VI)) :=
+  propLogicBTI3WTX5LYSO _ _ factCKZOPQWTSSRL (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (spQTQFLHGOI6VI)))
+private theorem factP5IMPYJ22VL5 : ¬(ZeroDimensionalSpace (spQTQFLHGOI6VI)) :=
+  propLogicH7TRD26YR7U4 _ _ factIG4LEKULVTJD («conditional_rule.indiscrete-loop-blowup-not-zero-dimensional» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factWTNF5OEZRKVC : ¬(FirstCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))) :=
+  propLogicWUR73UHCHVX7 _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factSKH4VOVNCPJ6 («conditional_rule.wedge-first-countable» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factMYAMM6KURFIX : ¬(FirstCountableTopology (spQTQFLHGOI6VI)) :=
+  propLogicYLCJD2M3SVOD _ _ _ factIG4LEKULVTJD factWTNF5OEZRKVC («conditional_rule.indiscrete-loop-blowup-first-countable» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factXRAYE5MTSPAS : ¬(SecondCountableTopology (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))) :=
+  propLogicEVT3ASG3S7OF _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factMPZJ2VF6WR7V («conditional_rule.wedge-second-countable» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factTT7JJVIRHJ7G : ¬(SecondCountableTopology (spQTQFLHGOI6VI)) :=
+  propLogicJWLSDYAZJ74T _ _ _ factIG4LEKULVTJD factXRAYE5MTSPAS («conditional_rule.indiscrete-loop-blowup-second-countable» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factXCCA737X2T7M : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))) :=
+  propLogicEVT3ASG3S7OF _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.fact44KEY54SEEUM («conditional_rule.wedge-separable» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factMB4NBNQBG4TQ : ¬(TopologicalSpace.SeparableSpace (spQTQFLHGOI6VI)) :=
+  propLogicJWLSDYAZJ74T _ _ _ factIG4LEKULVTJD factXCCA737X2T7M («conditional_rule.indiscrete-loop-blowup-separable» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factDE34PVRW4RDG : LindelofSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factNMV4LNH2ZGTE Shared00.factJS7JUWWZYM5K («conditional_rule.wedge-lindelof» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factG3UJHFEWXX3S : LindelofSpace (spQTQFLHGOI6VI) :=
+  propLogicX7EGJFB2ERZ6 _ _ _ factIG4LEKULVTJD factDE34PVRW4RDG («conditional_rule.indiscrete-loop-blowup-lindelof» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factJDCQA2G3DEER : ¬(TopologicalSpace.MetrizableSpace (spQTQFLHGOI6VI)) :=
+  propLogicHSOW4744KAQM _ _ factRRR75FWEFFIN (fun _ ↦ «conditional_rule.metrizable-implies-perfectly-normal» (X := (spQTQFLHGOI6VI)))
+private theorem fact4DKALJEP2QUA : ¬(CompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))) :=
+  propLogicNQLZIYIIQOQL _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factORBRTPO755C3 («conditional_rule.wedge-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factYDDN2FO7U5KH : ¬(CompactSpace (spQTQFLHGOI6VI)) :=
+  propLogicYLCJD2M3SVOD _ _ _ factIG4LEKULVTJD fact4DKALJEP2QUA («conditional_rule.indiscrete-loop-blowup-compact» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factZDQMLKAVYHKC : SigmaCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factFC3ZBP3MLGRT Shared00.factEFEUQ6U46UPG («conditional_rule.wedge-sigma-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factDJFUWBJWWPBB : SigmaCompactSpace (spQTQFLHGOI6VI) :=
+  propLogicX7EGJFB2ERZ6 _ _ _ factIG4LEKULVTJD factZDQMLKAVYHKC («conditional_rule.indiscrete-loop-blowup-sigma-compact» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem fact4M24PHE7IAQQ : ¬(CountablyCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))) :=
+  propLogicNQLZIYIIQOQL _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factTIV5CEZL3I3A («conditional_rule.wedge-countably-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factPNIKC7AZTKQQ : ¬(CountablyCompactSpace (spQTQFLHGOI6VI)) :=
+  propLogicYLCJD2M3SVOD _ _ _ factIG4LEKULVTJD fact4M24PHE7IAQQ («conditional_rule.indiscrete-loop-blowup-countably-compact» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factFELFS4XCXMYO : ¬(SeqCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))) :=
+  propLogicMCLWPFQYMM7N _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factGV2KPMMMVZDW («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem factP2VA3VBUHZZA : ¬(SeqCompactSpace (spQTQFLHGOI6VI)) :=
+  propLogicJWLSDYAZJ74T _ _ _ factIG4LEKULVTJD factFELFS4XCXMYO («conditional_rule.indiscrete-loop-blowup-sequentially-compact» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem fact6J4AYTGHKVRM : WeaklyLocallyCompactSpace (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)) :=
+  propLogicO7CHVQ2DCDCU _ _ _ _ _ Shared00.factQMVBRGX3G7DZ Shared00.factWJYU2C6Y6WDK Shared00.factWXJEDBFIFXOR Shared00.factHEJEE3Y4V66F («conditional_rule.wedge-weakly-locally-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (ℝ)))
+private theorem fact5D6JX5MCXOWW : WeaklyLocallyCompactSpace (spQTQFLHGOI6VI) :=
+  propLogicX7EGJFB2ERZ6 _ _ _ factIG4LEKULVTJD fact6J4AYTGHKVRM («conditional_rule.indiscrete-loop-blowup-weakly-locally-compact» (X := (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))
+private theorem factWLIALPPATFCK : LocallyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space := TopologyByExample.MediumCluster10.connectedEberleinComb_locallyPathConnectedSpace
+private theorem factADQSI5A7WHNW : TopologyByExample.PathPreconnectedSpace TopologyByExample.ConnectedEberleinComb.Space :=
+  propLogicVXPYTCAQVOBL _ _ _ factGZ52VVVUREGB factWLIALPPATFCK (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+private theorem factD5HRQSNQ6C4J : LocallyConnectedSpace TopologyByExample.ConnectedEberleinComb.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factWLIALPPATFCK (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+private theorem factAHMB5IOPWOEL : CountablyCompactSpace TopologyByExample.ConnectedEberleinComb.Space :=
+  propLogic2ONNXVYZFURY _ _ factM57FXZ6FXGKJ (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+private theorem fact7HLWDHXHGCHH : FrechetUrysohnSpace TopologyByExample.ConnectedEberleinComb.Space :=
+  propLogic2ONNXVYZFURY _ _ factT6MDY5IH6X46 (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+private theorem factMJWEAD2444WR : SequentialSpace TopologyByExample.ConnectedEberleinComb.Space :=
+  propLogic2ONNXVYZFURY _ _ fact7HLWDHXHGCHH (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
+private theorem fact7Q5US24ZSXOY : SeqCompactSpace TopologyByExample.ConnectedEberleinComb.Space :=
+  propLogicIRMZMUXRMMDI _ _ _ factMJWEAD2444WR factAHMB5IOPWOEL (fun _ _ ↦ «conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (TopologyByExample.ConnectedEberleinComb.Space)))
 -- 00001000000000000000000000: indiscrete-loop-blowup(deleted-tychonoff-corkscrew)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -15017,4 +15134,28 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow3162 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (38339327 : Nat).testBit i.val) :=
   ⟨(TopologyByExample.ClosedPointWedge (TopologyByExample.ConnectedEberleinComb.Space) (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)), inferInstance, realises3162⟩
+-- 00001111011110000001001001: indiscrete-loop-blowup(wedge(compact-uncountable-star, real-line))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3183 : (¬(T0Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(T1Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(T2Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(T25Space (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (RegularSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (CompletelyRegularSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (NormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (CompletelyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (¬(PerfectlyNormalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (PreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (TopologyByExample.PathPreconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (LocallyConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (LocallyPathConnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (¬(TotallyDisconnectedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(TotallySeparatedSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(ZeroDimensionalSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(FirstCountableTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(SecondCountableTopology (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(TopologicalSpace.SeparableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (LindelofSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (¬(TopologicalSpace.MetrizableSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(CompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (SigmaCompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) ∧ (¬(CountablyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (¬(SeqCompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))))) ∧ (WeaklyLocallyCompactSpace (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ)))) := ⟨fact4HOEZZEP6G2A, factAAVBT2FRSYD7, factCKZOPQWTSSRL, factCIH4HMLI54X4, factVAIVDZB3IGLH, factPKHC4DUTDZKQ, factUDKG5MK7YN7T, factDXESUVP4FYGP, factRRR75FWEFFIN, fact4MAMAOIDI7PQ, fact6BFXYILAMM6K, factOPAUUYXRMHZG, factHPMX6JAZTGEV, factYCUAOSIJHLC4, factVAW3SBGNIOF2, factP5IMPYJ22VL5, factMYAMM6KURFIX, factTT7JJVIRHJ7G, factMB4NBNQBG4TQ, factG3UJHFEWXX3S, factJDCQA2G3DEER, factYDDN2FO7U5KH, factDJFUWBJWWPBB, factPNIKC7AZTKQQ, factP2VA3VBUHZZA, fact5D6JX5MCXOWW⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3183 : Core.studyRow (TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))) = (fun i ↦ (38280944 : Nat).testBit i.val) :=
+  Core.mk_realises 38280944 (dec_false fact4HOEZZEP6G2A) (dec_false factAAVBT2FRSYD7) (dec_false factCKZOPQWTSSRL) (dec_false factCIH4HMLI54X4) (dec_true factVAIVDZB3IGLH) (dec_true factPKHC4DUTDZKQ) (dec_true factUDKG5MK7YN7T) (dec_true factDXESUVP4FYGP) (dec_false factRRR75FWEFFIN) (dec_true fact4MAMAOIDI7PQ) (dec_true fact6BFXYILAMM6K) (dec_true factOPAUUYXRMHZG) (dec_true factHPMX6JAZTGEV) (dec_false factYCUAOSIJHLC4) (dec_false factVAW3SBGNIOF2) (dec_false factP5IMPYJ22VL5) (dec_false factMYAMM6KURFIX) (dec_false factTT7JJVIRHJ7G) (dec_false factMB4NBNQBG4TQ) (dec_true factG3UJHFEWXX3S) (dec_false factJDCQA2G3DEER) (dec_false factYDDN2FO7U5KH) (dec_true factDJFUWBJWWPBB) (dec_false factPNIKC7AZTKQQ) (dec_false factP2VA3VBUHZZA) (dec_true fact5D6JX5MCXOWW)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3183 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (38280944 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (ℝ))), inferInstance, realises3183⟩
+-- 11111111011110001001011111: connected-eberlein-comb
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3201 : (T0Space TopologyByExample.ConnectedEberleinComb.Space) ∧ (T1Space TopologyByExample.ConnectedEberleinComb.Space) ∧ (T2Space TopologyByExample.ConnectedEberleinComb.Space) ∧ (T25Space TopologyByExample.ConnectedEberleinComb.Space) ∧ (RegularSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (CompletelyRegularSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (NormalSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (CompletelyNormalSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (¬(PerfectlyNormalSpace TopologyByExample.ConnectedEberleinComb.Space)) ∧ (PreconnectedSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (LocallyConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (LocallyPathConnectedSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.ConnectedEberleinComb.Space)) ∧ (¬(TotallySeparatedSpace TopologyByExample.ConnectedEberleinComb.Space)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.ConnectedEberleinComb.Space)) ∧ (FirstCountableTopology TopologyByExample.ConnectedEberleinComb.Space) ∧ (¬(SecondCountableTopology TopologyByExample.ConnectedEberleinComb.Space)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.ConnectedEberleinComb.Space)) ∧ (LindelofSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.ConnectedEberleinComb.Space)) ∧ (CompactSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (SigmaCompactSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (CountablyCompactSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (SeqCompactSpace TopologyByExample.ConnectedEberleinComb.Space) ∧ (WeaklyLocallyCompactSpace TopologyByExample.ConnectedEberleinComb.Space) := ⟨factTW254ZMAQDTQ, factRYDJBP2PQWEG, factYHCFGEKZOSC5, factJXUKPNUGX2VP, factQU2G27UPRY2P, factZ3LPVVPAWVGC, factSMRZO2C7WIL7, factVTODWJI2GJ3B, factXQ7J4CSVJBM5, factGZ52VVVUREGB, factADQSI5A7WHNW, factD5HRQSNQ6C4J, factWLIALPPATFCK, factK3T5ZH7RVKOB, factQEYNXOT4KZSW, factIS4CTBDRBM3E, factT6MDY5IH6X46, factJQLWX5BABD2L, factH5WOEMUOTYMG, fact7BX4SPDVHMI4, factMHJFBWT5ZXOO, factM57FXZ6FXGKJ, factLPCJHUR5N456, factAHMB5IOPWOEL, fact7Q5US24ZSXOY, factC7FSTKVNE67N⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3201 : Core.studyRow (TopologyByExample.ConnectedEberleinComb.Space) = (fun i ↦ (65609471 : Nat).testBit i.val) :=
+  Core.mk_realises 65609471 (dec_true factTW254ZMAQDTQ) (dec_true factRYDJBP2PQWEG) (dec_true factYHCFGEKZOSC5) (dec_true factJXUKPNUGX2VP) (dec_true factQU2G27UPRY2P) (dec_true factZ3LPVVPAWVGC) (dec_true factSMRZO2C7WIL7) (dec_true factVTODWJI2GJ3B) (dec_false factXQ7J4CSVJBM5) (dec_true factGZ52VVVUREGB) (dec_true factADQSI5A7WHNW) (dec_true factD5HRQSNQ6C4J) (dec_true factWLIALPPATFCK) (dec_false factK3T5ZH7RVKOB) (dec_false factQEYNXOT4KZSW) (dec_false factIS4CTBDRBM3E) (dec_true factT6MDY5IH6X46) (dec_false factJQLWX5BABD2L) (dec_false factH5WOEMUOTYMG) (dec_true fact7BX4SPDVHMI4) (dec_false factMHJFBWT5ZXOO) (dec_true factM57FXZ6FXGKJ) (dec_true factLPCJHUR5N456) (dec_true factAHMB5IOPWOEL) (dec_true fact7Q5US24ZSXOY) (dec_true factC7FSTKVNE67N)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3201 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (65609471 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.ConnectedEberleinComb.Space), inferInstance, realises3201⟩
 end TopologyByExample.Slices.OtherProperties.Witnesses

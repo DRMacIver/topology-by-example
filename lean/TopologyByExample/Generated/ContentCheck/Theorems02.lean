@@ -112,6 +112,7 @@ public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CascadeCountablyCompact
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CdhOrbits
+public import TopologyByExample.Theorems.CdhSeparation
 public import TopologyByExample.Theorems.CechPospisil
 public import TopologyByExample.Theorems.ChaberCountablyCompact
 public import TopologyByExample.Theorems.ChartCardinality
@@ -4077,6 +4078,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.Develop.Semi X] [To
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
     T0Space X :=
     TopologyByExample.separable_cdh_t0Space
+-- separable-cdh-implies-t1: Separable countable dense homogeneous spaces are T₁
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] :
+    T1Space X :=
+    TopologyByExample.t1_of_separable_cdh
 -- separable-compression-weakly-contractible-implies-arc-connected: A space that has a separable metrizable compression and is weakly contractible is arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SeparableCompression X] (h2 : TopologyByExample.LocalHomotopy.WeakContractible (X)) :
     TopologyByExample.ArcConnectedSpace X :=

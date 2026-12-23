@@ -53,6 +53,7 @@ public import TopologyByExample.Spaces.CombCylinderFixedPoint
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.CompactHausdorffBatch6SLSpaces
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
+public import TopologyByExample.Spaces.CountableUltrafilterGroup
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DuncanSpace
 public import TopologyByExample.Spaces.FiniteRSWProfile
@@ -144,10 +145,12 @@ public import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CoordinateCardinalities
+public import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.CountableEndomorphisms
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.CozeroMore
+public import TopologyByExample.Theorems.CpDefinitions
 public import TopologyByExample.Theorems.DenseFilterExpansion
 public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
@@ -177,6 +180,7 @@ public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FixedPlanes
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FreeTopologicalGroups
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GDeltaProperties
 public import TopologyByExample.Theorems.GridProperties
@@ -249,6 +253,7 @@ public import TopologyByExample.Theorems.PolishSpacesSphereRP2
 public import TopologyByExample.Theorems.PortAdjunction
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.PrueferPart01
+public import TopologyByExample.Theorems.RaikovCompletionTools
 public import TopologyByExample.Theorems.RayExtensions
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -822,6 +827,23 @@ example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty
 -- Condition nontrivial of cone-kunen-line
 example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial (TopologyByExample.ConeKunenLine.Space required_pos_ch) :=
     TopologyByExample.ConeKunenLine.nontrivial
+-- countable-ultrafilter-group
+noncomputable example : TopologicalSpace TopologyByExample.CountableUltrafilterGroup := inferInstance
+-- countable-ultrafilter-group: admits-topological-group-structure = true
+example : TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.CountableUltrafilterGroup :=
+    TopologyByExample.CountableUltrafilterGroup.admitsTopologicalGroupStructure
+-- countable-ultrafilter-group: countable = true
+example : Countable TopologyByExample.CountableUltrafilterGroup :=
+    TopologyByExample.CountableUltrafilterGroup.countable
+-- countable-ultrafilter-group: discrete = false
+example : ¬(DiscreteTopology TopologyByExample.CountableUltrafilterGroup) :=
+    TopologyByExample.CountableUltrafilterGroup.not_discreteTopology
+-- countable-ultrafilter-group: has-nontrivial-convergent-sequence = false
+example : ¬(TopologyByExample.HasNontrivialConvergentSequence TopologyByExample.CountableUltrafilterGroup) :=
+    TopologyByExample.CountableUltrafilterGroup.not_hasNontrivialConvergentSequence
+-- countable-ultrafilter-group: t2 = true
+example : T2Space TopologyByExample.CountableUltrafilterGroup :=
+    TopologyByExample.CountableUltrafilterGroup.t2Space
 -- figure-eight-cross-three-sphere-stick
 noncomputable example : TopologicalSpace TopologyByExample.GraphManifoldSticks.ThreeSphere.Stick := inferInstance
 -- figure-eight-cross-three-sphere-stick: abelian-fundamental-group = false

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Operators.PointwiseFunctionSpace
 
 /-!
@@ -54,6 +55,20 @@ theorem homeomorphSubtype_apply_coe (f : PointwiseFunctionSpace X Y) :
   rfl
 
 end PointwiseFunctionSpace
+
+/-- The space `C_p(X)` of continuous real-valued functions on `X` equipped with the topology of
+pointwise convergence (induced from `X → ℝ`). -/
+def CpSpace (X : Type u) [TopologicalSpace X] : Type u :=
+  {f : X → ℝ // Continuous f}
+
+/-- Pointwise convergence topology on `C_p(X)`. -/
+instance instTopologicalSpaceCpSpace (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (CpSpace X) :=
+  instTopologicalSpaceSubtype
+
+/-- `C_p(X)` is Tychonoff, as a subspace of the product `X → ℝ`. -/
+instance instT35SpaceCpSpace (X : Type u) [TopologicalSpace X] : T35Space (CpSpace X) :=
+  inferInstanceAs (T35Space {f : X → ℝ // Continuous f})
 
 /-- Two spaces `X` and `Y` are *`l`-equivalent* if there is a linear homeomorphism between
 `C_p(X)` and `C_p(Y)`, presented as spaces of continuous real-valued functions with the topology

@@ -82,6 +82,9 @@ class Rule:
 
     # Catalogue counterexamples quantify over Type, never all universes.
     small_only: bool = False
+    # Optional top-level helper declarations (e.g. `private theorem`s) emitted before
+    # the rule theorem so class-typed helpers do not become local typeclass instances.
+    preamble: str = ''
 
     @property
     def forbidden(self):
@@ -91,8 +94,15 @@ class Rule:
         args = ' '.join(f"(h{i} : {_lit(content, *lit, 'X')})" for i, lit in enumerate(self.premises))
         result = _lit(content, *self.conclusion, 'X') if self.conclusion else 'False'
         level = '' if self.small_only else ' u'
-        return (f'theorem {name} (X : Type{level}) [TopologicalSpace X] {args} :\n'
-                f'    {result} := {self.proof}\n')
+        if self.preamble:
+            rename = lambda s: re.sub(r'\bdenyRule(\d+)\b', rf'{name}DenyRule\1', s)
+            preamble = rename(self.preamble).rstrip() + '\n'
+            proof = rename(self.proof)
+        else:
+            preamble = ''
+            proof = self.proof
+        return (f'{preamble}theorem {name} (X : Type{level}) [TopologicalSpace X] {args} :\n'
+                f'    {result} := {proof}\n')
 
 
 def canonical_rules(content):
@@ -252,13 +262,22 @@ def failed_literal(content, seed, goal, extra):
         content, [*core, negative], (), final.facts, 'deny', ' u', final.rule)
     small_only = any(r.small_only and r.source in deps for r in rules)
     if small_only:
-        # Nested 'have' declarations share the ambient universe parameters.
+        # Nested helpers share the ambient universe parameters.
         block = block.replace('(X : Type u)', '(X : Type)')
-    local = re.sub(r'^theorem ', 'have ', block.strip(), flags=re.M)
+    marker = '\ntheorem deny '
+    if marker in block:
+        helpers_block, deny_block = block.split(marker, 1)
+        preamble = re.sub(r'^theorem ', 'private theorem ', helpers_block.strip(), flags=re.M)
+        deny_text = 'theorem deny ' + deny_block.strip()
+    else:
+        preamble = ''
+        deny_text = block.strip()
+    local = re.sub(r'^theorem ', 'have ', deny_text, flags=re.M)
     args = ' '.join(f'h{i}' for i in range(len(core)))
     finish = f'deny X {args}' if not goal[1] else f'Classical.byContradiction (deny X {args})'
     proof = 'by\n' + indent(local, '  ') + '\n  exact ' + finish
-    return Rule(' / '.join(deps), tuple(core), goal, proof, tuple(imports), 'refutation', small_only)
+    return Rule(' / '.join(deps), tuple(core), goal, proof, tuple(imports), 'refutation',
+                small_only, preamble)
 
 
 def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByExample/OpenProblems"):

@@ -10,7 +10,9 @@ import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 import TopologyByExample.ForbiddenTriples.GamesExamples
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -38,6 +40,7 @@ import TopologyByExample.Spaces.LexicographicHomogeneous
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.PeriodicComponents
+public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealProjectivePlane
@@ -49,6 +52,7 @@ public import TopologyByExample.Spaces.SuslinCantorCone
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CWRP2Antipodal
@@ -60,14 +64,17 @@ import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffBatch2Harvest
+import TopologyByExample.Theorems.CompactHausdorffProperties
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactnessVariants
 import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -86,6 +93,7 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GeneralTopologyDefinitions
 import TopologyByExample.Theorems.GridProperties
@@ -99,6 +107,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -129,6 +138,7 @@ import TopologyByExample.Theorems.PolishSpacesSphereRP2
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -1041,13 +1051,14 @@ private theorem fact4DBBHUGJLTNR : ¬(TopologyByExample.HomeomorphismFixedPointP
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem factYKX4G3MCXHMX : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.Y) := by
-  have h675 : (Countable TopologyByExample.Spaces.Incidence.Periodic.Y) → (¬(DiscreteTopology TopologyByExample.Spaces.Incidence.Periodic.Y)) → (¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.Y)) := by
+  have h675 : (SecondCountableTopology TopologyByExample.Spaces.Incidence.Periodic.Y) → (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.Y) → (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.Incidence.Periodic.Y) := by
     clear * -
     let X : Type _ := TopologyByExample.Spaces.Incidence.Periodic.Y
     intro h1 h2
-    let : Countable TopologyByExample.Spaces.Incidence.Periodic.Y := h1
-    exact («conditional_rule.countable-not-discrete-not-cdh» (X := X) (h2 := h2) : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.Y))
-  have h674 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.Y) := propLogicIILMPSK7RW6E (Countable TopologyByExample.Spaces.Incidence.Periodic.Y) (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.Y) (DiscreteTopology TopologyByExample.Spaces.Incidence.Periodic.Y) Shared01.fact2MUBQA6TFYGG Shared01.fact2P7R3HESZ2CF h675
+    let : SecondCountableTopology TopologyByExample.Spaces.Incidence.Periodic.Y := h1
+    let : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.Y := h2
+    exact («conditional_rule.second-countable-cdh-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.Incidence.Periodic.Y)
+  have h674 : ¬(TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.Y) := propLogicNDFIW4KYMVYV (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.Incidence.Periodic.Y) (TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.Incidence.Periodic.Y) (SecondCountableTopology TopologyByExample.Spaces.Incidence.Periodic.Y) Shared01.factLP4GSNQSHKC4 Shared01.factDKS7NG42Q6NL h675
   exact h674
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1227,6 +1238,72 @@ private theorem fact2HLCASZN566O : ¬(PreconnectedSpace (spHPDXZJO23MZM)) := by
     exact («conditional_rule.extremally-disconnected-connected-implies-hyperconnected» (X := X) : PreirreducibleSpace (spHPDXZJO23MZM))
   have h702 : ¬(PreconnectedSpace (spHPDXZJO23MZM)) := propLogicNXLAYIACK4BU (PreconnectedSpace (spHPDXZJO23MZM)) (ExtremallyDisconnected (spHPDXZJO23MZM)) (PreirreducibleSpace (spHPDXZJO23MZM)) factTO6WTG7DOEQP factTZ6YQH2ZA7UV h707
   exact h702
+private theorem factVPCG2SKEFMSR : TopologyByExample.RigidSpace TopologyByExample.PuncturedRigidSquareSum.Space := TopologyByExample.PuncturedRigidSquareSum.rigidSpace
+private theorem factXTAAKRNGTUOF : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factVPCG2SKEFMSR (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factRHSHEPNI3HZ2 : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factXTAAKRNGTUOF (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem fact65ANCLUU4HNQ : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factVPCG2SKEFMSR (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factJ5YPW6VLUDAW : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogic2ONNXVYZFURY _ _ factXTAAKRNGTUOF (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factAKSH3WAWD6RW : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factVPCG2SKEFMSR (fun _ ↦ «conditional_rule.rigid-implies-compact-open-homeo-group» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem fact44MGAEM5YDKX : ¬(∀ S : Set (Set TopologyByExample.PuncturedRigidSquareSum.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.PuncturedRigidSquareSum.not_countableChainCondition
+private theorem fact3BXOHAG4H5L7 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicBTI3WTX5LYSO _ _ fact44MGAEM5YDKX (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem fact6D6YJT2P6GLR : ¬(Countable TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicHSOW4744KAQM _ _ fact3BXOHAG4H5L7 (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem fact6ZNYOKEF7UV7 : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factRHSHEPNI3HZ2 fact6D6YJT2P6GLR (fun _ _ ↦ «conditional_rule.homogeneous-countable-homeo-implies-countable» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factHUJWH2S2S66V : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicHSOW4744KAQM _ _ fact6ZNYOKEF7UV7 (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factGVBXEMYWOAAP : T0Space TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogic2ONNXVYZFURY _ _ factVPCG2SKEFMSR (fun _ ↦ «conditional_rule.rigid-implies-t0» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factIGMGWRMFBQ3Z : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicBTI3WTX5LYSO _ _ fact44MGAEM5YDKX (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem fact7YGKGILUFUY6 : ¬(Finite TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicHSOW4744KAQM _ _ factIGMGWRMFBQ3Z (fun _ ↦ «conditional_rule.finite-implies-noetherian» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factVDU62N6U2Z4W : ¬(DiscreteTopology TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicYBXLQPAK6EFF _ _ _ fact65ANCLUU4HNQ fact7YGKGILUFUY6 (fun _ _ ↦ «conditional_rule.discrete-abelian-homeo-implies-finite» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem fact3WMAXS3VLSKX : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicIJ26MKNSFQHJ _ _ _ _ fact65ANCLUU4HNQ factGVBXEMYWOAAP factVDU62N6U2Z4W (fun _ _ _ ↦ «conditional_rule.strongly-2-homogeneous-abelian-t0-implies-discrete» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factIMLQZTXD7PM3 : ¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicBTI3WTX5LYSO _ _ fact6ZNYOKEF7UV7 (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factHPH76RFGUXAQ : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicHXGCY2TARWSJ _ _ _ factRHSHEPNI3HZ2 fact6D6YJT2P6GLR (fun _ _ ↦ «conditional_rule.countable-homeo-finitely-many-orbits-implies-countable» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factO7L2FMKDXTE4 : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.PuncturedRigidSquareSum.Space := TopologyByExample.PuncturedRigidSquareSum.isCompletelyMetrizableSpace
+private theorem factCRYTJBAM2N6Y : TopologicalSpace.MetrizableSpace TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogic2ONNXVYZFURY _ _ factO7L2FMKDXTE4 (fun _ ↦ «conditional_rule.completely-metrizable-implies-metrizable» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factZOF37VOKALWV : T2Space TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogic2ONNXVYZFURY _ _ factCRYTJBAM2N6Y (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factLGRVSC6QBB6C : T1Space TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factZOF37VOKALWV (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factA4Y4T27MRQ56 : ¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicKLNOMKWJHMBL _ _ _ _ factXTAAKRNGTUOF factLGRVSC6QBB6C factVDU62N6U2Z4W (fun _ _ _ ↦ «conditional_rule.finite-homeo-t1-open-orbits-implies-discrete» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factHOJ5FDYYAJX3 : ¬(Subsingleton TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicBTI3WTX5LYSO _ _ fact7YGKGILUFUY6 (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factRJH6H5KACMQJ : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogicZAO4KPUPURWI _ _ _ factVPCG2SKEFMSR factHOJ5FDYYAJX3 (fun _ h2 ↦ «conditional_rule.rigid-not-hfpp-implies-subsingleton» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)) (h2 := h2))
+private theorem factQ44EAIGGOOUE : FirstCountableTopology TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factCRYTJBAM2N6Y (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factI5LR7QCT2QEF : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogic6UZY2UTXHLFN _ _ _ _ _ factQ44EAIGGOOUE factZOF37VOKALWV factJ5YPW6VLUDAW fact7YGKGILUFUY6 (fun _ _ _ _ ↦ «conditional_rule.first-countable-t2-slh-torsion-implies-finite» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factXVB3DGPUM3NG : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space :=
+  propLogicCMPIRBUYC3IY _ _ fact3BXOHAG4H5L7 (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)) (h1 := h1))
+private theorem factMMUZL7X74QCK : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicHSOW4744KAQM _ _ factHUJWH2S2S66V (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factIAPDJILS4B7D : ¬(TopologyByExample.DyadicSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicBTI3WTX5LYSO _ _ fact44MGAEM5YDKX (fun _ ↦ «conditional_rule.dyadic-implies-ccc» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factVAWRGNGLWRQ5 : ¬(CompactSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicT6Q6UI2ZKA6R _ _ _ factCRYTJBAM2N6Y factIAPDJILS4B7D (fun _ _ ↦ «conditional_rule.compact-metrizable-implies-dyadic» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem fact6OPT5XBCS6FK : LocallyCompactSpace TopologyByExample.PuncturedRigidSquareSum.Space := TopologyByExample.PuncturedRigidSquareSum.locallyCompactSpace
+private theorem fact7VHLFHYWLHEV : ¬(LindelofSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicNXLAYIACK4BU _ _ _ factCRYTJBAM2N6Y fact3BXOHAG4H5L7 (fun _ _ ↦ «conditional_rule.lindelof-metrizable-implies-separable» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factF2DRQFTANXJQ : ¬(SigmaCompactSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicBTI3WTX5LYSO _ _ fact7VHLFHYWLHEV (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
+private theorem factQGIEAPHU2R4O : ¬(PreconnectedSpace TopologyByExample.PuncturedRigidSquareSum.Space) :=
+  propLogicVDM227JSYIR7 _ _ _ _ fact6OPT5XBCS6FK factCRYTJBAM2N6Y factF2DRQFTANXJQ (fun _ _ _ ↦ «conditional_rule.connected-locally-compact-metrizable-implies-sigma-compact» (X := (TopologyByExample.PuncturedRigidSquareSum.Space)))
 -- 00000100001000001101100: closed-half-plane
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1371,4 +1448,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow196 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (67632 : Nat).testBit i.val) :=
   ⟨((TopologyByExample.Spaces.Incidence.Model.X TopologyByExample.Spaces.Incidence.periodic) ⊕ (TopologyByExample.Spaces.Incidence.Periodic.Y)), inferInstance, Shared01.factJHR5EOMBKP4S, realises196⟩
+-- 11111100000010101100100: punctured-rigid-square-sum
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness209 : (TopologyByExample.RigidSpace TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (TopologyByExample.CompactOpenHomeoGroup TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (¬(TopologyByExample.BihomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (T1Space TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (T2Space TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (¬(CompactSpace TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (¬(PreconnectedSpace TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (TopologicalSpace.MetrizableSpace TopologyByExample.PuncturedRigidSquareSum.Space) ∧ (¬(DiscreteTopology TopologyByExample.PuncturedRigidSquareSum.Space)) ∧ (¬(Finite TopologyByExample.PuncturedRigidSquareSum.Space)) := ⟨factVPCG2SKEFMSR, factXTAAKRNGTUOF, factRHSHEPNI3HZ2, fact65ANCLUU4HNQ, factJ5YPW6VLUDAW, factAKSH3WAWD6RW, fact6ZNYOKEF7UV7, factHUJWH2S2S66V, fact3WMAXS3VLSKX, factIMLQZTXD7PM3, factHPH76RFGUXAQ, factA4Y4T27MRQ56, factRJH6H5KACMQJ, factI5LR7QCT2QEF, factXVB3DGPUM3NG, factMMUZL7X74QCK, factLGRVSC6QBB6C, factZOF37VOKALWV, factVAWRGNGLWRQ5, factQGIEAPHU2R4O, factCRYTJBAM2N6Y, factVDU62N6U2Z4W, fact7YGKGILUFUY6⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises209 : Core.studyRow (TopologyByExample.PuncturedRigidSquareSum.Space) = (fun i ↦ (1265727 : Nat).testBit i.val) :=
+  Core.mk_realises 1265727 (dec_true factVPCG2SKEFMSR) (dec_true factXTAAKRNGTUOF) (dec_true factRHSHEPNI3HZ2) (dec_true fact65ANCLUU4HNQ) (dec_true factJ5YPW6VLUDAW) (dec_true factAKSH3WAWD6RW) (dec_false fact6ZNYOKEF7UV7) (dec_false factHUJWH2S2S66V) (dec_false fact3WMAXS3VLSKX) (dec_false factIMLQZTXD7PM3) (dec_false factHPH76RFGUXAQ) (dec_false factA4Y4T27MRQ56) (dec_true factRJH6H5KACMQJ) (dec_false factI5LR7QCT2QEF) (dec_true factXVB3DGPUM3NG) (dec_false factMMUZL7X74QCK) (dec_true factLGRVSC6QBB6C) (dec_true factZOF37VOKALWV) (dec_false factVAWRGNGLWRQ5) (dec_false factQGIEAPHU2R4O) (dec_true factCRYTJBAM2N6Y) (dec_false factVDU62N6U2Z4W) (dec_false fact7YGKGILUFUY6)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow209 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (1265727 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.PuncturedRigidSquareSum.Space), inferInstance, factGVBXEMYWOAAP, realises209⟩
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses

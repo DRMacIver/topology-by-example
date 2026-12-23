@@ -50,12 +50,12 @@ proof of its own statement.
 - Open leads: TBE-OP-6002 (Novák space; the answer seems to depend on the choice of the remainder), 2758, 1890,
   3874, 3499, 4152, 4392 (C_p(ω₁+1) hereditary covering properties), 2265, 5984, 4669.
 
-## Pass 2 (2026-12-14, partial): merges after f9e10af9a, up to a5864ad71
+## Pass 2 (2026-12-14 partial; completed 2026-12-23): merges after f9e10af9a through 85ad1bda4
 
-Parked early to save effort, so **the watermark stays at f9e10af9a**: the next pass starts there again and skips
-what is listed as done below.
+**Watermark: 85ad1bda4** (the last merge on `main` scanned; post-`a5864ad71` pure-witness curated frontier files
+and `Forcing/` / set-theory files were left in place for the theory pipeline and separate set-theory work).
 
-Done:
+Done (2026-12-14, partial):
 - The coset-topology Boolean group of #684 (`Spaces/CosetTopologyGroup/*`, from `Solutions/TbeOp6221/*`), the
   cone-dihedral space's homeomorphism-group properties (`Spaces/ConeDihedral/Properties`), the lexicographic-plane
   group of TbeOp11087 (`Spaces/LexicographicPlaneGroup`), the contact-graph centre instances
@@ -69,19 +69,55 @@ Done:
   branch space, fence fan, dyadic ℓ² group), and records for the cone-dihedral space, the lexicographic plane and
   the ω-Toronto space. Three unknown cells of the dcpo/core-compact problem are now derived and were removed.
 
-Not done (the survey's parcel plan is in the scratch survey; summary here):
-- Moving statement-only definitions (`CpSpace`, `AreMEquivalent`, `IsMarkovFreeTopGroup`, `TwoWinsG1`,
-  `topPiWeight`, `IsLocalSeparatingPoint`, `IsMooreSpace`, `IsCechComplete`, approach spaces, ...) to the library.
-  A complete unbuilt attempt is parked in `work/refactor/pass2-P0-parked/` (not tracked).
-- Extraction of the C_p theory (Averages, AverageTransfer, BoundedFactor, CodedFans, TbeOp3158), free topological
-  groups (RaikovCompletionRFactorizable, Equalizer), TbeOp0460/1972/0478, ConnectedFilter and the Dow files, the
-  domain-theory spaces (Adaptive, SoberMultiplier, UltrafilterCoherence, RigidDouble, TbeOp4642, ...), the CDH and
-  Noetherian files (CdhSeparation, CdhCofinite, TbeOp11088/11100/11118/11145, the five-point space), and
-  homotopy/continua (FixedPointProducts, TbeOp11040/11017/11128, Pyrih).
-- Leads: βℕ (a non-discrete space with a countable dense set of isolated points is not CDH) for TBE-OP-10208, 10702,
-  10787, 10462, 10886, 10887; the five-point semiregular space for 10498 and 9276; McCord's six-point space for
-  10246; a Sierpiński whisker on ℝ for 10680 and 10230; content records "separable CDH ⇒ T₁" and "second-countable
-  CDH ⇒ metrizable". TBE-OP-9111 is not settled by the TbeOp11145 space (it is well-filtered).
+Done (2026-12-23, completion):
+- **Statement-only definitions moved to the library** (with `abbrev` aliases left at original statement sites):
+  `CpSpace` (+ `instTopologicalSpaceCpSpace`) → `Theorems/CpDefinitions.lean`; `topSpread`, `topPiWeight`,
+  `openSetCount` → `Theorems/CardinalInvariantDefinitions.lean` (same `OpenProblems` namespace); `IsScreenable`,
+  `starPoint`, `IsMooreSpace`, `IsWeaklyThetaRefinable` (`∃` form), `IsCechComplete` (all 6 sites), `TwoWinsG1`,
+  `AreMutuallySeparated`, `IsLocalSeparatingPoint` → `Theorems/GeneralTopologyDefinitions.lean`; universal
+  `AreMEquivalent` and curried `IsMarkovFreeTopGroup` → `Theorems/TopologicalGroupDefinitions.lean` (non-defeq
+  variants in `RecentProgress3Part2`, `SpmAndArxivSurveys`, and `Opit2Ch57To70` retained). Added
+  `isMengerSpace_iff_menger` to `OpenProblems/CoveringBridges.lean` and reused it in `Solutions/TbeOp1771.lean`.
+- **28 new library modules extracted** (all original `Copyright`, `Authors`, and AI disclosures preserved; all
+  awarded `lean_declaration` entries kept verbatim in thin `OpenProblems/Solutions/` wrappers):
+  - *CDH & Noetherian*: `Theorems/CdhSeparation`, `Theorems/CdhCofinite`, `Spaces/DyadicAffineAlexandrov`,
+    `Spaces/BetaNatBranchSubspace`, `Spaces/SupercontinuumPointwiseInt`, `Spaces/UltrafilterCocountableSum`.
+  - *Domain theory & non-Hausdorff*: `Theorems/OrderScottSobriety` (from `TbeOp0221/Scott`),
+    `Theorems/ManyChainsSoberMultiplier`, `Theorems/ApproachSpaceExponentiability`, `Spaces/AdaptiveCoreCompact`,
+    `Theorems/UltrafilterCoherence`, `Spaces/RigidDoubleUltrafilter`.
+  - *Homotopy & continua*: `Theorems/ColumnRefinementProperties`, `Theorems/FixedPointProducts`,
+    `Spaces/McCordSixPointSpace`, `Spaces/SphereWithSpecializingPoint`, `Spaces/SierpinskiTailAttachment`,
+    `Theorems/SineCurveLocalSeparating`.
+  - *`C_p` theory & free groups*: `Theorems/AverageExtensionTransfer`,
+    `Theorems/CountableCompactnessLEquivalence`, `Theorems/CompactCpRFactorizable`, `Spaces/CodedFanSpace`,
+    `Theorems/FreeTopologicalGroups` (from `FreeGroups/{FreeTopGroup,FreeAbelianTopGroup,FreeGroupsExistence}`),
+    `Theorems/MEquivalenceCountableCompactness`, `Theorems/RaikovCompletionTools` (`FreeBoolean`-independent core),
+    `Theorems/CoveringDimensionNormal` (from `TbeOp1242/InvLimitTools`), `Theorems/UniversalGroupDimension`,
+    `Theorems/CozeroCoveringDimension`.
+- **Content**: added `content/theorems/separable-cdh-implies-t1.md` and
+  `content/theorems/second-countable-cdh-implies-metrizable.md`, plus `content/spaces/k-interval/` and
+  `content/spaces/countable-ultrafilter-group/`.
+
+### Left for a later pass
+
+- `Solutions/ConnectedFilter/Cuts.lean` (depends on `Solutions/TbeOp0375/Independent.lean`);
+  `Solutions/TbeOp3158.lean` / `Solutions/TbeOp3157/Expansion.lean` (depends on `HomogeneousED` / `TbeOp0635`);
+  `Solutions/FreeBoolean/*` (~18 files; only the `FreeBoolean`-independent core of
+  `RaikovCompletionRFactorizable.lean` was extracted).
+- Post-`a5864ad71` non-Forcing candidates noted during scan (mined directly by the theory pipeline; extract in a
+  future pass as needed): `TbeOpBatch53` (`CompactOpenHomeoGroup` disproofs, #871), `FreePGroup` (#794), van Mill's
+  homogeneous Corson compactum (#766), `BetaCofinite` / `ContainsBetaNat` (#799), Katětov–Shirota (#790),
+  countably compact minimal groups (#742), `HomeomorphismProfiles` (#784, #796, #808).
+- Leads from Pass 2 survey: βℕ (a non-discrete space with a countable dense set of isolated points is not CDH) for
+  TBE-OP-10208, 10702, 10787, 10462, 10886, 10887; the five-point semiregular space for 10498 and 9276; McCord's
+  six-point space for 10246; a Sierpiński whisker on ℝ for 10680 and 10230. TBE-OP-9111 is not settled by the
+  TbeOp11145 space (it is well-filtered).
+- Leads from the 2026-12-23 theory pipeline run: 201 `add_solution` WIP leads (`homeomorphism-groups`: 165,
+  `non-hausdorff-domain-theory`: 36) and 9 enriched-only named leads were left out of `content/certificates/`
+  because `solution(tbe-op-XXXX)` recipes cause generated `Slices/*/WitnessShard*.lean` files to import
+  `OpenProblems.Solutions.*`, which violates the main-library dependency boundary; folding them into `Slices/*`
+  requires registering their extracted spaces in `content/spaces/` first.
 
 This note was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of David R. MacIver,
-who reviews it and is responsible for it.
+who reviews it and is responsible for it. Pass 2 completion was added by Antigravity (Google's AI model) working
+under the direction of David R. MacIver.

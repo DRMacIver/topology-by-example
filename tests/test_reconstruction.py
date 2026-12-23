@@ -66,6 +66,11 @@ def test_failed_literal_proof_uses_only_the_conflict_core(toy, sign):
     assert {'Toy.Left', 'Toy.Right'} <= set(learned.imports)
     assert ('Classical.byContradiction' in learned.proof) == (not sign)
     assert 'have deny' in learned.proof
+    assert 'private theorem denyRule' in learned.preamble
+    assert 'have denyRule' not in learned.proof
+    rendered = learned.render(toy, 'r0')
+    assert 'private theorem r0DenyRule' in rendered
+    assert 'denyRule' not in rendered
 
 
 def test_consequences_import_catalogue_modules_not_namespaces(toy, monkeypatch):

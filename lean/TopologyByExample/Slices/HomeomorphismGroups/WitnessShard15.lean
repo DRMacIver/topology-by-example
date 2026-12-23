@@ -12,6 +12,7 @@ import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Cardinals.StandardNatPower
 import TopologyByExample.Cardinals.StandardProducts
 import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -38,6 +39,7 @@ public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.HomeomorphismGroupSpaces
 public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
+public import TopologyByExample.Spaces.NonseparableRigidCW
 import TopologyByExample.Spaces.OpenNatBernsteinIndiscrete
 public import TopologyByExample.Spaces.OpenNatIndiscreteLoopCircle
 public import TopologyByExample.Spaces.PseudoArc
@@ -72,7 +74,9 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -91,6 +95,7 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HewittRealcompactification
@@ -133,6 +138,7 @@ import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.PowerGroups
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -1140,6 +1146,65 @@ private theorem factDPL53ERZIZBO : TopologyByExample.SigmaLocallyFiniteBase Topo
   propLogic2ONNXVYZFURY _ _ fact7K4H74JBULKS (fun _ ↦ «conditional_rule.second-countable-implies-sigma-locally-finite-base» (X := (TopologyByExample.VanMill.Carrier)))
 private theorem factYUMICL4XCHHR : TopologicalSpace.MetrizableSpace TopologyByExample.VanMill.Carrier :=
   propLogicCZQ7DWUSXZQ7 _ _ _ _ factITHXAI77ZNCV factERVDQ2EIWV22 factDPL53ERZIZBO (fun _ _ _ ↦ «conditional_rule.regular-t0-sigma-locally-finite-base-implies-metrizable» (X := (TopologyByExample.VanMill.Carrier)))
+private theorem factJSVMGZZDBSIC : TopologyByExample.RigidSpace TopologyByExample.NonseparableRigidCW.RootComponent := TopologyByExample.NonseparableRigidCW.cellData.component_rigid TopologyByExample.NonseparableRigidCW.root
+private theorem factTF2FIGCR6D3O : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogicOVQ5B3QYRHE2 _ _ factJSVMGZZDBSIC (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factB2VUIT6RG65F : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogicOVQ5B3QYRHE2 _ _ factTF2FIGCR6D3O (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factIMSKEO7MSMKA : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogicOVQ5B3QYRHE2 _ _ factJSVMGZZDBSIC (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factBNHJOM5JUDDP : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogic2ONNXVYZFURY _ _ factTF2FIGCR6D3O (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem fact43FLRFFGZRUI : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogicOVQ5B3QYRHE2 _ _ factJSVMGZZDBSIC (fun _ ↦ «conditional_rule.rigid-implies-compact-open-homeo-group» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factOVR5VNK2PCMK : ¬(TopologicalSpace.SeparableSpace TopologyByExample.NonseparableRigidCW.RootComponent) := TopologyByExample.NonseparableRigidCW.cellData.component_not_separable TopologyByExample.NonseparableRigidCW.root
+private theorem fact2TC5LFWGX67M : ¬(Countable TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicHSOW4744KAQM _ _ factOVR5VNK2PCMK (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factVNKZFBCNOC2O : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factB2VUIT6RG65F fact2TC5LFWGX67M (fun _ _ ↦ «conditional_rule.homogeneous-countable-homeo-implies-countable» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factP7HU4SN3JAYV : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicHSOW4744KAQM _ _ factVNKZFBCNOC2O (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem fact44ADZ6VDMCIC : T0Space TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogic2ONNXVYZFURY _ _ factJSVMGZZDBSIC (fun _ ↦ «conditional_rule.rigid-implies-t0» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factJ2RX2EFJI2ID : ¬(FirstCountableTopology TopologyByExample.NonseparableRigidCW.RootComponent) := TopologyByExample.NonseparableRigidCW.cellData.component_not_firstCountable TopologyByExample.NonseparableRigidCW.root
+private theorem factWKFISR4V4BLP : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicBTI3WTX5LYSO _ _ factJ2RX2EFJI2ID (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factHJDV4YWJAB6N : ¬(DiscreteTopology TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicHSOW4744KAQM _ _ factWKFISR4V4BLP (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factQM7Q7F5R7SGE : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicIJ26MKNSFQHJ _ _ _ _ factIMSKEO7MSMKA fact44ADZ6VDMCIC factHJDV4YWJAB6N (fun _ _ _ ↦ «conditional_rule.strongly-2-homogeneous-abelian-t0-implies-discrete» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factLGSC5F2M3C4G : ¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicBTI3WTX5LYSO _ _ factVNKZFBCNOC2O (fun _ ↦ «conditional_rule.uniquely-homogeneous-implies-homogeneous» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factQLCNT3CIMPLP : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicHXGCY2TARWSJ _ _ _ factB2VUIT6RG65F fact2TC5LFWGX67M (fun _ _ ↦ «conditional_rule.countable-homeo-finitely-many-orbits-implies-countable» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem fact4WL7MTM5XOI2 : TopologyByExample.CWComplexSpace TopologyByExample.NonseparableRigidCW.RootComponent := TopologyByExample.NonseparableRigidCW.cellData.component_cw TopologyByExample.NonseparableRigidCW.root
+private theorem factLYVAOHZYHWA4 : T2Space TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogic2ONNXVYZFURY _ _ fact4WL7MTM5XOI2 (fun _ ↦ «conditional_rule.cw-complex-implies-t2» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factZAVGJZRNGD5D : T1Space TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogicOVQ5B3QYRHE2 _ _ factLYVAOHZYHWA4 (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factFCOB2NJZV6GA : ¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicKLNOMKWJHMBL _ _ _ _ factTF2FIGCR6D3O factZAVGJZRNGD5D factHJDV4YWJAB6N (fun _ _ _ ↦ «conditional_rule.finite-homeo-t1-open-orbits-implies-discrete» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem fact2DQFAVIOTBVR : ¬(Subsingleton TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicBTI3WTX5LYSO _ _ factHJDV4YWJAB6N (fun _ ↦ «conditional_rule.subsingleton-implies-discrete» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factISQLRZI2TJBB : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogicZAO4KPUPURWI _ _ _ factJSVMGZZDBSIC fact2DQFAVIOTBVR (fun _ h2 ↦ «conditional_rule.rigid-not-hfpp-implies-subsingleton» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)) (h2 := h2))
+private theorem factLTYGBC573RFO : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicIJ26MKNSFQHJ _ _ _ _ factIMSKEO7MSMKA fact44ADZ6VDMCIC factHJDV4YWJAB6N (fun _ _ _ ↦ «conditional_rule.slh-abelian-t0-implies-discrete» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem fact2IAH2M3LSV5H : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogicCMPIRBUYC3IY _ _ factOVR5VNK2PCMK (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)) (h1 := h1))
+private theorem fact53HQ2XI2XZXO : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicHSOW4744KAQM _ _ factP7HU4SN3JAYV (fun _ ↦ «conditional_rule.admits-topological-group-structure-implies-bihomogeneous» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factRPOIUZDWTHBN : ¬(CompactSpace TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicNXLAYIACK4BU _ _ _ fact4WL7MTM5XOI2 factOVR5VNK2PCMK (fun _ _ ↦ «conditional_rule.cw-complex-compact-implies-separable» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem fact2PEHQOXBNDHZ : TopologyByExample.ArcConnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent := TopologyByExample.NonseparableRigidCW.cellData.component_arcConnected TopologyByExample.NonseparableRigidCW.root
+private theorem factCFWKWKIDY2EE : TopologyByExample.PathPreconnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogic2ONNXVYZFURY _ _ fact2PEHQOXBNDHZ (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factSZEMLYKL4JOI : PreconnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent :=
+  propLogicOVQ5B3QYRHE2 _ _ factCFWKWKIDY2EE (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factLAIUYNWLGH7D : ¬(SecondCountableTopology TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicBTI3WTX5LYSO _ _ factJ2RX2EFJI2ID (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
+private theorem factIS35O442KN2L : ¬(Finite TopologyByExample.NonseparableRigidCW.RootComponent) :=
+  propLogicHSOW4744KAQM _ _ factLAIUYNWLGH7D (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.NonseparableRigidCW.RootComponent)))
 -- 00000100001010001110100: sum(one-point-space, unit-interval)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1284,4 +1349,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow202 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (1806072 : Nat).testBit i.val) :=
   ⟨(TopologyByExample.VanMill.Carrier), inferInstance, factERVDQ2EIWV22, realises202⟩
+-- 11111100000010101101000: nonseparable-rigid-cw-complex-component
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness210 : (TopologyByExample.RigidSpace TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (TopologyByExample.CompactOpenHomeoGroup TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (¬(TopologyByExample.BihomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (T1Space TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (T2Space TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (¬(CompactSpace TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (PreconnectedSpace TopologyByExample.NonseparableRigidCW.RootComponent) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (¬(DiscreteTopology TopologyByExample.NonseparableRigidCW.RootComponent)) ∧ (¬(Finite TopologyByExample.NonseparableRigidCW.RootComponent)) := ⟨factJSVMGZZDBSIC, factTF2FIGCR6D3O, factB2VUIT6RG65F, factIMSKEO7MSMKA, factBNHJOM5JUDDP, fact43FLRFFGZRUI, factVNKZFBCNOC2O, factP7HU4SN3JAYV, factQM7Q7F5R7SGE, factLGSC5F2M3C4G, factQLCNT3CIMPLP, factFCOB2NJZV6GA, factISQLRZI2TJBB, factLTYGBC573RFO, fact2IAH2M3LSV5H, fact53HQ2XI2XZXO, factZAVGJZRNGD5D, factLYVAOHZYHWA4, factRPOIUZDWTHBN, factSZEMLYKL4JOI, factWKFISR4V4BLP, factHJDV4YWJAB6N, factIS35O442KN2L⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises210 : Core.studyRow (TopologyByExample.NonseparableRigidCW.RootComponent) = (fun i ↦ (741439 : Nat).testBit i.val) :=
+  Core.mk_realises 741439 (dec_true factJSVMGZZDBSIC) (dec_true factTF2FIGCR6D3O) (dec_true factB2VUIT6RG65F) (dec_true factIMSKEO7MSMKA) (dec_true factBNHJOM5JUDDP) (dec_true fact43FLRFFGZRUI) (dec_false factVNKZFBCNOC2O) (dec_false factP7HU4SN3JAYV) (dec_false factQM7Q7F5R7SGE) (dec_false factLGSC5F2M3C4G) (dec_false factQLCNT3CIMPLP) (dec_false factFCOB2NJZV6GA) (dec_true factISQLRZI2TJBB) (dec_false factLTYGBC573RFO) (dec_true fact2IAH2M3LSV5H) (dec_false fact53HQ2XI2XZXO) (dec_true factZAVGJZRNGD5D) (dec_true factLYVAOHZYHWA4) (dec_false factRPOIUZDWTHBN) (dec_true factSZEMLYKL4JOI) (dec_false factWKFISR4V4BLP) (dec_false factHJDV4YWJAB6N) (dec_false factIS35O442KN2L)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow210 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (741439 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.NonseparableRigidCW.RootComponent), inferInstance, fact44ADZ6VDMCIC, realises210⟩
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses

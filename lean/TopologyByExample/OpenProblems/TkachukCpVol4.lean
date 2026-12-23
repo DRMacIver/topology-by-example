@@ -140,7 +140,7 @@ abbrev IsAnalyticSpace (Y : Type) [TopologicalSpace Y] : Prop :=
 /-- A Tychonoff space `X` is *Čech-complete* if it is a `G_δ` subset of its Stone--Čech
 compactification. -/
 abbrev IsCechComplete (X : Type u) [TopologicalSpace X] : Prop :=
-  T35Space X ∧ IsGδ (range (stoneCechUnit : X → StoneCech X))
+  TopologyByExample.IsCechComplete X
 
 /-- A space `X` is *perfect* (in the covering/descriptive sense) if every closed subset is a
 `G_δ` set. -/

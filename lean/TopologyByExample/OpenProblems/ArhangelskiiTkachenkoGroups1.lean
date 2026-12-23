@@ -160,7 +160,7 @@ abbrev IsDieudonneComplete (X : Type u) [t : TopologicalSpace X] : Prop :=
 /-- A Tychonoff space `X` is *Čech-complete* if it is a `G_δ` subset of its Stone--Čech
 compactification. -/
 abbrev IsCechComplete (X : Type u) [TopologicalSpace X] : Prop :=
-  T35Space X ∧ IsGδ (range (stoneCechUnit : X → StoneCech X))
+  TopologyByExample.IsCechComplete X
 
 /-- A continuous homomorphism `f : G →* F` is *locally perfect* if `1` has an open neighborhood
 `U` such that `f '' closure U` is closed in `F` and `f|_{closure U}` is a perfect map onto it. -/

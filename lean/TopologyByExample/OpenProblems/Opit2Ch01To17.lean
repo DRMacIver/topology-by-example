@@ -457,10 +457,7 @@ abbrev OneWinsG1 {α : Type u} (𝒜 ℬ : Set (Set α)) : Prop :=
 
 /-- Player TWO has a winning strategy in the selection game `G₁(𝒜, ℬ)` on move type `α`. -/
 abbrev TwoWinsG1 {α : Type u} (𝒜 ℬ : Set (Set α)) : Prop :=
-  ∃ τ : ∀ n : ℕ, (Fin (n + 1) → Set α) → α,
-    ∀ A : ℕ → Set α, (∀ n, A n ∈ 𝒜) →
-      (∀ n : ℕ, τ n (fun i => A i.val) ∈ A n) ∧
-      range (fun n => τ n (fun i => A i.val)) ∈ ℬ
+  TopologyByExample.TwoWinsG1 𝒜 ℬ
 
 /-- Player ONE has a winning strategy in the inhomogeneous game `G₁((𝒜_n), ℬ)`. -/
 abbrev OneWinsG1Seq {α : Type u} (𝒜 : ℕ → Set (Set α)) (ℬ : Set (Set α)) : Prop :=
@@ -666,11 +663,7 @@ abbrev HasExactSeqOrder (X : Type u) [TopologicalSpace X] (α : Ordinal.{0}) : P
 
 /-- A space `X` is *weakly `θ`-refinable*. -/
 abbrev IsWeaklyThetaRefinable (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
-    ∃ 𝒱 : ℕ → Set (Set X),
-      (∀ n, ∀ V ∈ 𝒱 n, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧
-      (⋃ n, ⋃₀ 𝒱 n = univ) ∧
-      ∀ x : X, ∃ n : ℕ, (∃ V ∈ 𝒱 n, x ∈ V) ∧ {V ∈ 𝒱 n | x ∈ V}.Finite
+  TopologyByExample.IsWeaklyThetaRefinable X
 
 /-- A space `X` is a *`μ`-space* (Nagami). -/
 abbrev IsMuSpace (X : Type u) [TopologicalSpace X] : Prop :=

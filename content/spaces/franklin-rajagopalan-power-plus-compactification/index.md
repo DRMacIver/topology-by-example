@@ -4,6 +4,8 @@ aliases: []
 construction:
   operator: sum
   args: [franklin-rajagopalan-power, rational-sequence-compactification]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "(ℕ → TopologyByExample.FranklinRajagopalan) ⊕ OnePoint TopologyByExample.RationalSequence"
   module: TopologyByExample.Slices.S3.Complete

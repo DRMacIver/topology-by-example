@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.OtherProperties.WitnessCore
 import TopologyByExample.Slices.OtherProperties.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -68,6 +70,7 @@ public import TopologyByExample.Spaces.IntervalTwoPoints
 public import TopologyByExample.Spaces.IrrationalCoordinateArcs
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
 public import TopologyByExample.Spaces.IrrationalCoordinateProperties
+public import TopologyByExample.Spaces.IrregularLatticeBernsteinSpace
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicDowkerCone
 public import TopologyByExample.Spaces.LongCircle
@@ -107,6 +110,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -125,7 +129,9 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -144,6 +150,7 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
@@ -154,11 +161,13 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MADLabelled
+import TopologyByExample.Theorems.MediumCluster3MainClosures
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -180,11 +189,13 @@ import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
 import TopologyByExample.Theorems.Separation
+import TopologyByExample.Theorems.SeparationMore
 import TopologyByExample.Theorems.SeparationQuotient
 import TopologyByExample.Theorems.SeparationVariants
 import TopologyByExample.Theorems.SeqCompactProduct
@@ -12527,6 +12538,71 @@ private theorem factAXILUKKSLYJ3 : ¬(SeqCompactSpace (spNESZHFSZ5LM2)) :=
   propLogicMCLWPFQYMM7N _ _ _ _ _ Shared01.factQMVBRGX3G7DZ Shared01.fact6VELJAIA7FLY Shared01.factB6CE25NWGZWU («conditional_rule.wedge-sequentially-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
 private theorem factMQEP4RHOHECS : ¬(WeaklyLocallyCompactSpace (spNESZHFSZ5LM2)) :=
   propLogicMCLWPFQYMM7N _ _ _ _ _ Shared01.factQMVBRGX3G7DZ Shared01.fact6VELJAIA7FLY Shared01.factUFQLOPNHA7T2 («conditional_rule.wedge-weakly-locally-compact» (X := (TopologyByExample.CompactUncountableStar)) (Y := (TopologyByExample.IrrationalCoordinatePlane)))
+private theorem factQCULSYUZ7VM2 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace := inferInstance
+private theorem factPXNJPDHJSC36 : T1Space TopologyByExample.IrregularLatticeBernsteinSpace :=
+  propLogicOVQ5B3QYRHE2 _ _ factQCULSYUZ7VM2 (fun _ ↦ «conditional_rule.totally-path-disconnected-implies-t1» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factIO5O3325QSWY : T0Space TopologyByExample.IrregularLatticeBernsteinSpace :=
+  propLogicOVQ5B3QYRHE2 _ _ factPXNJPDHJSC36 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factUIX4TBBYVLBD : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.IrregularLatticeBernsteinSpace := inferInstance
+private theorem factUADBH3U2TARI : T25Space TopologyByExample.IrregularLatticeBernsteinSpace :=
+  propLogic2ONNXVYZFURY _ _ factUIX4TBBYVLBD (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factZTDUPUTTAPGD : T2Space TopologyByExample.IrregularLatticeBernsteinSpace :=
+  propLogicOVQ5B3QYRHE2 _ _ factUADBH3U2TARI (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factHOWMTJ4NYTCV : ¬(RegularSpace TopologyByExample.IrregularLatticeBernsteinSpace) := TopologyByExample.IrregularLatticeBernsteinSpace.not_regularSpace
+private theorem factZUGTK3SJJUUD : ¬(CompletelyRegularSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factHOWMTJ4NYTCV (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem fact42CFXHL55JVZ : ¬(TopologyByExample.PseudonormalSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicNDFIW4KYMVYV _ _ _ factPXNJPDHJSC36 factHOWMTJ4NYTCV (fun _ _ ↦ «conditional_rule.t1-pseudonormal-implies-regular» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factCTJEMTANS3EM : ¬(NormalSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ fact42CFXHL55JVZ (fun _ ↦ «conditional_rule.normal-implies-pseudonormal» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factKVAJQJ4FIJZU : ¬(CompletelyNormalSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factCTJEMTANS3EM (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem fact7UG3LQGNY3T4 : ¬(PerfectlyNormalSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factKVAJQJ4FIJZU (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factW3FESU2UHRYM : PreconnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace := inferInstance
+private theorem factGEV47QJE33NZ : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.IrregularLatticeBernsteinSpace) := TopologyByExample.MediumCluster3MainClosures.irregularLatticeBernstein_not_hasCountableDispersionSet
+private theorem factBX6ITQZFPIC6 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factGEV47QJE33NZ (fun _ ↦ «conditional_rule.dispersion-point-implies-countable-dispersion-set» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem conditionTXNORXDSC4FY : Nonempty TopologyByExample.IrregularLatticeBernsteinSpace := by
+  have h11791 : Nonempty TopologyByExample.IrregularLatticeBernsteinSpace := TopologyByExample.IrregularLatticeBernsteinSpace.nonempty
+  exact h11791
+private theorem factZFIXW6J73CYJ : ¬(Subsingleton TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  have _h11792 : Nonempty TopologyByExample.IrregularLatticeBernsteinSpace := conditionTXNORXDSC4FY
+  propLogicBTI3WTX5LYSO _ _ factBX6ITQZFPIC6 (fun _ ↦ «conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem fact56VTSNVUERL6 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicNDFIW4KYMVYV _ _ _ factQCULSYUZ7VM2 factZFIXW6J73CYJ (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factA334ZZGAZEYM : LocallyConnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace := inferInstance
+private theorem factSDF6S5AFBRTL : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factHOWMTJ4NYTCV (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factCBBJFR7JKVLD : ¬(DiscreteTopology TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factSDF6S5AFBRTL (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factJVXA2AJL5FT2 : ¬(LocallyPathConnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogic7P4VMALEVM6E _ _ _ factQCULSYUZ7VM2 factCBBJFR7JKVLD (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factPISAVHV4MU4K : ¬(TotallyDisconnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factGEV47QJE33NZ (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factGT5IYTT2NJCT : ¬(TotallySeparatedSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factPISAVHV4MU4K (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factJXA53FMEK5T7 : ¬(ZeroDimensionalSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factZUGTK3SJJUUD (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factFTESKIRRVWWP : ¬(FrechetUrysohnSpace TopologyByExample.IrregularLatticeBernsteinSpace) := TopologyByExample.MediumCluster3MainClosures.irregularLatticeBernstein_not_frechetUrysohnSpace
+private theorem factDSNS4OOUAFXH : ¬(FirstCountableTopology TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factFTESKIRRVWWP (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factDD4GNFJJF57T : ¬(SecondCountableTopology TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factDSNS4OOUAFXH (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factIHDLZCC73CMQ : TopologicalSpace.SeparableSpace TopologyByExample.IrregularLatticeBernsteinSpace := TopologyByExample.MediumCluster3MainClosures.irregularLatticeBernstein_separableSpace
+private theorem factNTEP34CXCV6G : LindelofSpace TopologyByExample.IrregularLatticeBernsteinSpace := TopologyByExample.MediumCluster3MainClosures.irregularLatticeBernstein_lindelofSpace
+private theorem factJTTCRKEBC3U3 : ¬(SigmaCompactSpace TopologyByExample.IrregularLatticeBernsteinSpace) := TopologyByExample.MediumCluster3MainClosures.irregularLatticeBernstein_not_sigmaCompactSpace
+private theorem factSW75QN6F6V2U : ¬(CompactSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factJTTCRKEBC3U3 (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factOTH5AJTWU6OL : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.IrregularLatticeBernsteinSpace) := TopologyByExample.MediumCluster3MainClosures.irregularLatticeBernstein_not_pseudocompactSpace
+private theorem factXAODIWAMXUAF : ¬(CountablyCompactSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicHSOW4744KAQM _ _ factOTH5AJTWU6OL (fun _ ↦ «conditional_rule.countably-compact-implies-pseudocompact» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factGURDGUMPDC3P : ¬(SeqCompactSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogicBTI3WTX5LYSO _ _ factXAODIWAMXUAF (fun _ ↦ «conditional_rule.sequentially-compact-implies-countably-compact» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
+private theorem factVVU2B67TMMJX : ¬(WeaklyLocallyCompactSpace TopologyByExample.IrregularLatticeBernsteinSpace) :=
+  propLogic35ABAMOZBBM3 _ _ _ factNTEP34CXCV6G factJTTCRKEBC3U3 (fun _ _ ↦ «conditional_rule.lindelof-weakly-locally-compact-implies-sigma-compact» (X := (TopologyByExample.IrregularLatticeBernsteinSpace)))
 -- 00001110000000000000000000: indiscrete-loop-blowup(rudin-dowker-space)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -14915,4 +14991,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow3165 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (532223 : Nat).testBit i.val) :=
   ⟨(TopologyByExample.ClosedPointWedge (TopologyByExample.CompactUncountableStar) (TopologyByExample.IrrationalCoordinatePlane)), inferInstance, realises3165⟩
+-- 11110000010100000011000000: irregular-lattice-bernstein-space
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3194 : (T0Space TopologyByExample.IrregularLatticeBernsteinSpace) ∧ (T1Space TopologyByExample.IrregularLatticeBernsteinSpace) ∧ (T2Space TopologyByExample.IrregularLatticeBernsteinSpace) ∧ (T25Space TopologyByExample.IrregularLatticeBernsteinSpace) ∧ (¬(RegularSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(CompletelyRegularSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(NormalSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(CompletelyNormalSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (PreconnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (LocallyConnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(TotallySeparatedSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(FirstCountableTopology TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(SecondCountableTopology TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.IrregularLatticeBernsteinSpace) ∧ (LindelofSpace TopologyByExample.IrregularLatticeBernsteinSpace) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(CompactSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(SigmaCompactSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(CountablyCompactSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(SeqCompactSpace TopologyByExample.IrregularLatticeBernsteinSpace)) ∧ (¬(WeaklyLocallyCompactSpace TopologyByExample.IrregularLatticeBernsteinSpace)) := ⟨factIO5O3325QSWY, factPXNJPDHJSC36, factZTDUPUTTAPGD, factUADBH3U2TARI, factHOWMTJ4NYTCV, factZUGTK3SJJUUD, factCTJEMTANS3EM, factKVAJQJ4FIJZU, fact7UG3LQGNY3T4, factW3FESU2UHRYM, fact56VTSNVUERL6, factA334ZZGAZEYM, factJVXA2AJL5FT2, factPISAVHV4MU4K, factGT5IYTT2NJCT, factJXA53FMEK5T7, factDSNS4OOUAFXH, factDD4GNFJJF57T, factIHDLZCC73CMQ, factNTEP34CXCV6G, factSDF6S5AFBRTL, factSW75QN6F6V2U, factJTTCRKEBC3U3, factXAODIWAMXUAF, factGURDGUMPDC3P, factVVU2B67TMMJX⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3194 : Core.studyRow (TopologyByExample.IrregularLatticeBernsteinSpace) = (fun i ↦ (789007 : Nat).testBit i.val) :=
+  Core.mk_realises 789007 (dec_true factIO5O3325QSWY) (dec_true factPXNJPDHJSC36) (dec_true factZTDUPUTTAPGD) (dec_true factUADBH3U2TARI) (dec_false factHOWMTJ4NYTCV) (dec_false factZUGTK3SJJUUD) (dec_false factCTJEMTANS3EM) (dec_false factKVAJQJ4FIJZU) (dec_false fact7UG3LQGNY3T4) (dec_true factW3FESU2UHRYM) (dec_false fact56VTSNVUERL6) (dec_true factA334ZZGAZEYM) (dec_false factJVXA2AJL5FT2) (dec_false factPISAVHV4MU4K) (dec_false factGT5IYTT2NJCT) (dec_false factJXA53FMEK5T7) (dec_false factDSNS4OOUAFXH) (dec_false factDD4GNFJJF57T) (dec_true factIHDLZCC73CMQ) (dec_true factNTEP34CXCV6G) (dec_false factSDF6S5AFBRTL) (dec_false factSW75QN6F6V2U) (dec_false factJTTCRKEBC3U3) (dec_false factXAODIWAMXUAF) (dec_false factGURDGUMPDC3P) (dec_false factVVU2B67TMMJX)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3194 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (789007 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.IrregularLatticeBernsteinSpace), inferInstance, realises3194⟩
 end TopologyByExample.Slices.OtherProperties.Witnesses

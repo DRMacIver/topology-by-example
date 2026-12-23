@@ -13,6 +13,7 @@ import TopologyByExample.Cardinals.Basic
 import TopologyByExample.Cardinals.StandardCubeValues
 import TopologyByExample.Cardinals.StandardProducts
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -99,6 +100,7 @@ public import TopologyByExample.Spaces.RealExtensions
 import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SuslinCantorCone
 public import TopologyByExample.Spaces.ThomasPlank
@@ -125,6 +127,7 @@ import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
+import TopologyByExample.Theorems.CompactParacompactProfiles
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.CompactnessVariants
@@ -133,8 +136,10 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverMore
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -154,6 +159,7 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
@@ -173,6 +179,7 @@ import TopologyByExample.Theorems.LocalOrder
 import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.MADLabelled
+import TopologyByExample.Theorems.MediumCluster2MainClosures
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -198,6 +205,7 @@ import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -422,6 +430,7 @@ private noncomputable abbrev spZ3LN6YERXGBE := (ℕ → WithDiscreteTopology ℝ
 private noncomputable abbrev sp7DUBRZKIWQEZ := TopologyByExample.IndiscreteLoopBlowUp (TopologyByExample.RadialInterval)
 private noncomputable abbrev spZTHKRCP6NPUY := TopologyByExample.UniformCone (TopologyByExample.BernsteinPlane.carrier)
 private noncomputable abbrev spOQN2PV3TD77I := (TopologyByExample.DeletedDiameter) × (TopologyByExample.IntegerBroom)
+private noncomputable abbrev spCVEV5PSMBNNH := (WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)
 private noncomputable abbrev sp5WQ2TT6HZUXM := TopologyByExample.OpenExtension (TopologyByExample.CountableBouquet)
 private noncomputable abbrev spD2DE6AAKBMJ3 := ℕ → ((TopologyByExample.Helly.Space) × (Unit ⊕ WithTopology Bool ⊤))
 private noncomputable abbrev spXL422RSANRJC := (OnePoint TopologyByExample.LongRay) ⊕ (TopologyByExample.OmegaOne)
@@ -12403,6 +12412,158 @@ private theorem factFHAI55RUEFNR : ¬(SeqCompactSpace (sp2N7ZD2374QDK)) :=
   propLogicSKHQXGJ5MYBB _ _ _ _ _ Shared01.fact53G3NJM2MLTD fact357PC27AW3FD fact6IBLH7ESE4IE («conditional_rule.wedge-sequentially-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
 private theorem fact22VCRSEYPKCU : WeaklyLocallyCompactSpace (sp2N7ZD2374QDK) :=
   propLogic6VE3T535C3BS _ _ _ _ _ Shared01.fact53G3NJM2MLTD fact357PC27AW3FD Shared01.factBYYV67EOSSBP fact4WMXG3PGY5IW («conditional_rule.wedge-weakly-locally-compact» (X := (OnePoint TopologyByExample.LongRay)) (Y := (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem condition3NJ6HK2KEZKV : Nonempty TopologyByExample.ScatteredOmegaOneInterval := by
+  have h11623 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := inferInstance
+  exact h11623
+private theorem factU4R2IJIYZECR : ¬(T0Space (spCVEV5PSMBNNH)) :=
+  have _h11622 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11624 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogic6LDRQV7FJAA5 _ _ _ Shared01.factKCJH4DMAGQGF («conditional_rule.product-t0» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factCC7VHFE5VV6Z : ¬(T1Space (spCVEV5PSMBNNH)) :=
+  have _h11627 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11628 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogic6LDRQV7FJAA5 _ _ _ Shared01.factSAH5LEWGYR3K («conditional_rule.product-t1» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factC3EJM5TLTYTO : ¬(T2Space (spCVEV5PSMBNNH)) :=
+  have _h11631 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11632 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogic6LDRQV7FJAA5 _ _ _ Shared01.factOVDU2AATGVRE («conditional_rule.product-t2» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factE7VORC2BIEHG : ¬(T25Space (spCVEV5PSMBNNH)) :=
+  have _h11635 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11636 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogic6LDRQV7FJAA5 _ _ _ Shared01.factJ5YYMDNKBJA5 («conditional_rule.product-urysohn» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factWAOOQCVZJMG7 : ¬(TopologyByExample.SemiregularSpace TopologyByExample.ScatteredOmegaOneInterval) := TopologyByExample.ScatteredOmegaOneInterval.not_semiregularSpace
+private theorem factVREMG5C2UMJW : ¬(RegularSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicHSOW4744KAQM _ _ factWAOOQCVZJMG7 (fun _ ↦ «conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem fact2PJT7ZG75MIP : ¬(RegularSpace (spCVEV5PSMBNNH)) :=
+  have _h11641 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11642 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogicEORSNBC7IGRK _ _ _ factVREMG5C2UMJW («conditional_rule.product-regular» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factYZTDTDVOQ3CV : ¬(CompletelyRegularSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicHSOW4744KAQM _ _ factVREMG5C2UMJW (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factQEY6SQT7AMVJ : ¬(CompletelyRegularSpace (spCVEV5PSMBNNH)) :=
+  have _h11647 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11648 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogicEORSNBC7IGRK _ _ _ factYZTDTDVOQ3CV («conditional_rule.product-completely-regular» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factXRIKIR6BUBEX : NormalSpace TopologyByExample.ScatteredOmegaOneInterval := TopologyByExample.ScatteredOmegaOneInterval.normalSpace
+private theorem factZA5MGD47LXD5 : CountablyCompactSpace TopologyByExample.ScatteredOmegaOneInterval := TopologyByExample.ScatteredOmegaOneInterval.countablyCompactSpace
+private theorem factQW4VME6I7EEM : TopologyByExample.CountablyParacompactSpace TopologyByExample.ScatteredOmegaOneInterval :=
+  propLogic2ONNXVYZFURY _ _ factZA5MGD47LXD5 (fun _ ↦ «conditional_rule.countably-compact-implies-countably-paracompact» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem fact4XF7U4MAU6ZU : NormalSpace (spCVEV5PSMBNNH) :=
+  propLogicPMY47UV3FY42 _ _ _ _ _ _ _ _ _ _ _ Shared01.factYAKHD3O6Y4ON Shared01.factJANRXGG2O446 Shared01.factUWBGGNRMGTLZ factXRIKIR6BUBEX factQW4VME6I7EEM («conditional_rule.product-normal-compact-regular-second-countable» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem fact6DS6L7Y6XJ27 : ¬(CompletelyNormalSpace TopologyByExample.ScatteredOmegaOneInterval) := TopologyByExample.ScatteredOmegaOneInterval.not_completelyNormalSpace
+private theorem factUP7RPG65BS6G : ¬(CompletelyNormalSpace (spCVEV5PSMBNNH)) :=
+  have _h11655 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  propLogicFMFBO3QBI4TO _ _ fact6DS6L7Y6XJ27 («conditional_rule.product-completely-normal-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factZFMBXC4ZYFZA : ¬(PerfectlyNormalSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicBTI3WTX5LYSO _ _ fact6DS6L7Y6XJ27 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem fact5S5ATWEC74G2 : ¬(PerfectlyNormalSpace (spCVEV5PSMBNNH)) :=
+  have _h11660 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  propLogicFMFBO3QBI4TO _ _ factZFMBXC4ZYFZA («conditional_rule.product-perfectly-normal-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factWMCHSHG3WOAC : PreconnectedSpace TopologyByExample.ScatteredOmegaOneInterval := TopologyByExample.ScatteredOmegaOneInterval.preconnectedSpace
+private theorem factCQCTFE3JMLJY : PreconnectedSpace (spCVEV5PSMBNNH) :=
+  propLogicZ5QG5UVBVFQI _ _ _ Shared01.factJAQ4XYEH7XSL factWMCHSHG3WOAC (fun _ _ ↦ «conditional_rule.product-connected.forward» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factIDT4BBQTUAD2 : TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneInterval := TopologyByExample.ScatteredOmegaOneInterval.scatteredSpace
+private theorem factHJV5PNIEOVJC : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval) := TopologyByExample.ScatteredOmegaOneInterval.not_stronglyConnectedSpace
+private theorem factUI763OM667WF : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicPO62FX7M2V75 _ _ _ factIDT4BBQTUAD2 factHJV5PNIEOVJC (fun _ _ ↦ «conditional_rule.path-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factIHU6N3W7CGV6 : ¬(TopologyByExample.PathPreconnectedSpace (spCVEV5PSMBNNH)) :=
+  have _h11667 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11668 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogicEORSNBC7IGRK _ _ _ factUI763OM667WF («conditional_rule.product-path-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factJMLI57UJSYKK : ¬(LocallyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicQ2XM2R4GORBT _ _ _ _ factWMCHSHG3WOAC factIDT4BBQTUAD2 factHJV5PNIEOVJC (fun _ _ _ ↦ «conditional_rule.connected-locally-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factBMXFVRX4WZSE : ¬(LocallyConnectedSpace (spCVEV5PSMBNNH)) :=
+  have _h11673 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11674 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogicEORSNBC7IGRK _ _ _ factJMLI57UJSYKK («conditional_rule.product-locally-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem fact72HI5YVEBEQQ : ¬(LocallyPathConnectedSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicBTI3WTX5LYSO _ _ factJMLI57UJSYKK (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factYROXUVERZPX7 : ¬(LocallyPathConnectedSpace (spCVEV5PSMBNNH)) :=
+  have _h11679 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11680 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogicEORSNBC7IGRK _ _ _ fact72HI5YVEBEQQ («conditional_rule.product-locally-path-connected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factPB5YVSIPLFM2 : ¬(TotallyDisconnectedSpace (spCVEV5PSMBNNH)) :=
+  have _h11683 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11684 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogic6LDRQV7FJAA5 _ _ _ Shared01.factTITVBCTAMPG2 («conditional_rule.product-totally-disconnected» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factNORNCERPZI36 : ¬(TotallySeparatedSpace (spCVEV5PSMBNNH)) :=
+  have _h11687 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11688 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogic6LDRQV7FJAA5 _ _ _ Shared01.factTPQGQP3LBWUD («conditional_rule.product-totally-separated» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factWWC42J5TQ3QG : ¬(CompactSpace TopologyByExample.ScatteredOmegaOneInterval) := TopologyByExample.CompactParacompactProfiles.scatteredOmegaOneInterval_not_compactSpace
+private theorem factXQ4BNVBXUAJC : ¬(IndiscreteTopology TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicBTI3WTX5LYSO _ _ factWWC42J5TQ3QG (fun _ ↦ «conditional_rule.indiscrete-implies-compact» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factYTHHJINC7DDG : ¬(ZeroDimensionalSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogic35ABAMOZBBM3 _ _ _ factWMCHSHG3WOAC factXQ4BNVBXUAJC (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factXUDV7PD6MNKY : ¬(ZeroDimensionalSpace (spCVEV5PSMBNNH)) :=
+  have _h11695 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11696 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogicEORSNBC7IGRK _ _ _ factYTHHJINC7DDG («conditional_rule.product-zero-dimensional» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factQMXWXYXDRKFX : FirstCountableTopology TopologyByExample.ScatteredOmegaOneInterval := TopologyByExample.ScatteredOmegaOneInterval.firstCountableTopology
+private theorem factTY6SXDJH2KUB : FirstCountableTopology (spCVEV5PSMBNNH) :=
+  propLogicZ5QG5UVBVFQI _ _ _ Shared01.factQP4B2MYYVVIQ factQMXWXYXDRKFX (fun _ _ ↦ «conditional_rule.product-first-countable» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factV5PZK4HEBLE6 : ¬(∀ S : Set (Set TopologyByExample.ScatteredOmegaOneInterval), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.ScatteredOmegaOneInterval.not_ccc
+private theorem factHZM3PWDMFDO3 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicBTI3WTX5LYSO _ _ factV5PZK4HEBLE6 (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factGLOBHHEFWJLU : ¬(SecondCountableTopology TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicHSOW4744KAQM _ _ factHZM3PWDMFDO3 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factYQBT4FWIHD2W : ¬(SecondCountableTopology (spCVEV5PSMBNNH)) :=
+  have _h11705 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  propLogicFMFBO3QBI4TO _ _ factGLOBHHEFWJLU («conditional_rule.product-second-countable-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem fact3RJB5G45FITV : ¬(TopologicalSpace.SeparableSpace (spCVEV5PSMBNNH)) :=
+  have _h11708 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  propLogicFMFBO3QBI4TO _ _ factHZM3PWDMFDO3 («conditional_rule.product-separable-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factXNZ5XGWTFIG5 : ¬(LindelofSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factZA5MGD47LXD5 factWWC42J5TQ3QG (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factJUW6LK3CJLNK : ¬(LindelofSpace (spCVEV5PSMBNNH)) :=
+  have _h11713 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  propLogicFMFBO3QBI4TO _ _ factXNZ5XGWTFIG5 («conditional_rule.product-lindelof-second-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factI56KT6OHQG5V : ¬(TopologicalSpace.MetrizableSpace (spCVEV5PSMBNNH)) :=
+  have _h11716 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11717 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogic6LDRQV7FJAA5 _ _ _ Shared01.factUJAGURTZF7AC («conditional_rule.product-metrizable» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factOEE2GLT7HYVJ : ¬(CompactSpace (spCVEV5PSMBNNH)) :=
+  have _h11720 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11721 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogicEORSNBC7IGRK _ _ _ factWWC42J5TQ3QG («conditional_rule.product-compact» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factDM32NTBERUHC : ¬(SigmaCompactSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicBTI3WTX5LYSO _ _ factXNZ5XGWTFIG5 (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factZXEOPVGM3RQT : ¬(SigmaCompactSpace (spCVEV5PSMBNNH)) :=
+  have _h11726 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11727 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogicEORSNBC7IGRK _ _ _ factDM32NTBERUHC («conditional_rule.product-sigma-compact» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factKC2BQEO4XRRQ : CountablyCompactSpace (spCVEV5PSMBNNH) :=
+  propLogicSPIDRE3GIRWV _ _ _ _ _ Shared01.factYAKHD3O6Y4ON factZA5MGD47LXD5 («conditional_rule.product-countably-compact-compact-factor» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factK5ZUW2DU72EW : FrechetUrysohnSpace TopologyByExample.ScatteredOmegaOneInterval :=
+  propLogic2ONNXVYZFURY _ _ factQMXWXYXDRKFX (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factFANYX2BDL2EK : SequentialSpace TopologyByExample.ScatteredOmegaOneInterval :=
+  propLogic2ONNXVYZFURY _ _ factK5ZUW2DU72EW (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factF5ILIFV3PH5F : SeqCompactSpace TopologyByExample.ScatteredOmegaOneInterval :=
+  propLogicIRMZMUXRMMDI _ _ _ factFANYX2BDL2EK factZA5MGD47LXD5 (fun _ _ ↦ «conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factVVBEQHMJCXX3 : SeqCompactSpace (spCVEV5PSMBNNH) :=
+  propLogicZ5QG5UVBVFQI _ _ _ Shared01.factZAYH5JL4LQHL factF5ILIFV3PH5F (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factWPTOQS2UDI6B : ¬(WeaklyLocallyCompactSpace TopologyByExample.ScatteredOmegaOneInterval) := TopologyByExample.ScatteredOmegaOneInterval.not_weaklyLocallyCompactSpace
+private theorem factW5OCW2XJT5HC : ¬(WeaklyLocallyCompactSpace (spCVEV5PSMBNNH)) :=
+  have _h11740 : Nonempty (WithTopology Bool ⊤) := conditionF637V35DXUHK
+  have _h11741 : Nonempty TopologyByExample.ScatteredOmegaOneInterval := condition3NJ6HK2KEZKV
+  propLogicEORSNBC7IGRK _ _ _ factWPTOQS2UDI6B («conditional_rule.product-weakly-locally-compact» (X := (WithTopology Bool ⊤)) (Y := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factOCGDZSVRAKSB : T0Space TopologyByExample.ScatteredOmegaOneInterval :=
+  propLogic2ONNXVYZFURY _ _ factIDT4BBQTUAD2 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factN2QDILLKVD4W : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.ScatteredOmegaOneInterval) := TopologyByExample.ScatteredOmegaOneInterval.not_hasCountableDispersionSet
+private theorem factOOMEE52OQVSC : ¬(TotallyDisconnectedSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicBTI3WTX5LYSO _ _ factN2QDILLKVD4W (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factUBJH2RLAVU4R : ¬(T1Space TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicZZGHTQPGM6GV _ _ _ factIDT4BBQTUAD2 factOOMEE52OQVSC (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factQSOM37O2USI4 : ¬(T2Space TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicLZFW2EXM5DJO _ _ _ _ factQMXWXYXDRKFX factZA5MGD47LXD5 factVREMG5C2UMJW (fun _ _ _ ↦ «conditional_rule.first-countable-t2-countably-compact-implies-regular» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factSO55BHM2IVYH : ¬(T25Space TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicBTI3WTX5LYSO _ _ factQSOM37O2USI4 (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factIGHVUKEVNVGX : ¬(TotallySeparatedSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicBTI3WTX5LYSO _ _ factOOMEE52OQVSC (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
+private theorem factEZUTUOP2JHE3 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.ScatteredOmegaOneInterval) :=
+  propLogicHSOW4744KAQM _ _ factVREMG5C2UMJW (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.ScatteredOmegaOneInterval)))
 -- 11111100000000000000000000: product(alexandroff-square, deleted-dieudonne-plank)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -14803,4 +14964,28 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow3161 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (38273791 : Nat).testBit i.val) :=
   ⟨(TopologyByExample.ClosedPointWedge (OnePoint TopologyByExample.LongRay) (TopologyByExample.Spaces.TopologistsSineCurveChain.Space)), inferInstance, realises3161⟩
+-- 00000010010000001000000110: product(indiscrete-pair, scattered-omega-one-interval)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3172 : (¬(T0Space ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(T1Space ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(T2Space ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(T25Space ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(RegularSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(CompletelyRegularSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (NormalSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval))) ∧ (¬(CompletelyNormalSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(PerfectlyNormalSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (PreconnectedSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval))) ∧ (¬(TopologyByExample.PathPreconnectedSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(LocallyConnectedSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(LocallyPathConnectedSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(TotallyDisconnectedSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(TotallySeparatedSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(ZeroDimensionalSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (FirstCountableTopology ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval))) ∧ (¬(SecondCountableTopology ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(TopologicalSpace.SeparableSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(LindelofSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(TopologicalSpace.MetrizableSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(CompactSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (¬(SigmaCompactSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) ∧ (CountablyCompactSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval))) ∧ (SeqCompactSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval))) ∧ (¬(WeaklyLocallyCompactSpace ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)))) := ⟨factU4R2IJIYZECR, factCC7VHFE5VV6Z, factC3EJM5TLTYTO, factE7VORC2BIEHG, fact2PJT7ZG75MIP, factQEY6SQT7AMVJ, fact4XF7U4MAU6ZU, factUP7RPG65BS6G, fact5S5ATWEC74G2, factCQCTFE3JMLJY, factIHU6N3W7CGV6, factBMXFVRX4WZSE, factYROXUVERZPX7, factPB5YVSIPLFM2, factNORNCERPZI36, factXUDV7PD6MNKY, factTY6SXDJH2KUB, factYQBT4FWIHD2W, fact3RJB5G45FITV, factJUW6LK3CJLNK, factI56KT6OHQG5V, factOEE2GLT7HYVJ, factZXEOPVGM3RQT, factKC2BQEO4XRRQ, factVVBEQHMJCXX3, factW5OCW2XJT5HC⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3172 : Core.studyRow ((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)) = (fun i ↦ (25231936 : Nat).testBit i.val) :=
+  Core.mk_realises 25231936 (dec_false factU4R2IJIYZECR) (dec_false factCC7VHFE5VV6Z) (dec_false factC3EJM5TLTYTO) (dec_false factE7VORC2BIEHG) (dec_false fact2PJT7ZG75MIP) (dec_false factQEY6SQT7AMVJ) (dec_true fact4XF7U4MAU6ZU) (dec_false factUP7RPG65BS6G) (dec_false fact5S5ATWEC74G2) (dec_true factCQCTFE3JMLJY) (dec_false factIHU6N3W7CGV6) (dec_false factBMXFVRX4WZSE) (dec_false factYROXUVERZPX7) (dec_false factPB5YVSIPLFM2) (dec_false factNORNCERPZI36) (dec_false factXUDV7PD6MNKY) (dec_true factTY6SXDJH2KUB) (dec_false factYQBT4FWIHD2W) (dec_false fact3RJB5G45FITV) (dec_false factJUW6LK3CJLNK) (dec_false factI56KT6OHQG5V) (dec_false factOEE2GLT7HYVJ) (dec_false factZXEOPVGM3RQT) (dec_true factKC2BQEO4XRRQ) (dec_true factVVBEQHMJCXX3) (dec_false factW5OCW2XJT5HC)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3172 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (25231936 : Nat).testBit i.val) :=
+  ⟨((WithTopology Bool ⊤) × (TopologyByExample.ScatteredOmegaOneInterval)), inferInstance, realises3172⟩
+-- 10000010010000001000000110: scattered-omega-one-interval
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3185 : (T0Space TopologyByExample.ScatteredOmegaOneInterval) ∧ (¬(T1Space TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(T2Space TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(T25Space TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(RegularSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(CompletelyRegularSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (NormalSpace TopologyByExample.ScatteredOmegaOneInterval) ∧ (¬(CompletelyNormalSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (PreconnectedSpace TopologyByExample.ScatteredOmegaOneInterval) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(LocallyConnectedSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(TotallySeparatedSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (FirstCountableTopology TopologyByExample.ScatteredOmegaOneInterval) ∧ (¬(SecondCountableTopology TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(LindelofSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(CompactSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (¬(SigmaCompactSpace TopologyByExample.ScatteredOmegaOneInterval)) ∧ (CountablyCompactSpace TopologyByExample.ScatteredOmegaOneInterval) ∧ (SeqCompactSpace TopologyByExample.ScatteredOmegaOneInterval) ∧ (¬(WeaklyLocallyCompactSpace TopologyByExample.ScatteredOmegaOneInterval)) := ⟨factOCGDZSVRAKSB, factUBJH2RLAVU4R, factQSOM37O2USI4, factSO55BHM2IVYH, factVREMG5C2UMJW, factYZTDTDVOQ3CV, factXRIKIR6BUBEX, fact6DS6L7Y6XJ27, factZFMBXC4ZYFZA, factWMCHSHG3WOAC, factUI763OM667WF, factJMLI57UJSYKK, fact72HI5YVEBEQQ, factOOMEE52OQVSC, factIGHVUKEVNVGX, factYTHHJINC7DDG, factQMXWXYXDRKFX, factGLOBHHEFWJLU, factHZM3PWDMFDO3, factXNZ5XGWTFIG5, factEZUTUOP2JHE3, factWWC42J5TQ3QG, factDM32NTBERUHC, factZA5MGD47LXD5, factF5ILIFV3PH5F, factWPTOQS2UDI6B⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3185 : Core.studyRow (TopologyByExample.ScatteredOmegaOneInterval) = (fun i ↦ (25231937 : Nat).testBit i.val) :=
+  Core.mk_realises 25231937 (dec_true factOCGDZSVRAKSB) (dec_false factUBJH2RLAVU4R) (dec_false factQSOM37O2USI4) (dec_false factSO55BHM2IVYH) (dec_false factVREMG5C2UMJW) (dec_false factYZTDTDVOQ3CV) (dec_true factXRIKIR6BUBEX) (dec_false fact6DS6L7Y6XJ27) (dec_false factZFMBXC4ZYFZA) (dec_true factWMCHSHG3WOAC) (dec_false factUI763OM667WF) (dec_false factJMLI57UJSYKK) (dec_false fact72HI5YVEBEQQ) (dec_false factOOMEE52OQVSC) (dec_false factIGHVUKEVNVGX) (dec_false factYTHHJINC7DDG) (dec_true factQMXWXYXDRKFX) (dec_false factGLOBHHEFWJLU) (dec_false factHZM3PWDMFDO3) (dec_false factXNZ5XGWTFIG5) (dec_false factEZUTUOP2JHE3) (dec_false factWWC42J5TQ3QG) (dec_false factDM32NTBERUHC) (dec_true factZA5MGD47LXD5) (dec_true factF5ILIFV3PH5F) (dec_false factWPTOQS2UDI6B)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3185 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (25231937 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.ScatteredOmegaOneInterval), inferInstance, realises3185⟩
 end TopologyByExample.Slices.OtherProperties.Witnesses

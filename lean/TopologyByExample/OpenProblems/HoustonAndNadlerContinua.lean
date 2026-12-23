@@ -68,7 +68,7 @@ abbrev BorelSets (X : Type u) [TopologicalSpace X] : Set (Set X) :=
 /-- Two subsets `A, B ⊆ X` are *mutually separated* if each is disjoint from the closure of the
 other. -/
 abbrev AreMutuallySeparated {X : Type u} [TopologicalSpace X] (A B : Set X) : Prop :=
-  Disjoint (closure A) B ∧ Disjoint A (closure B)
+  TopologyByExample.AreMutuallySeparated A B
 
 /-- A space `X` is *connected between* subsets `A` and `B` if no separation of `X` separates `A`
 from `B`. -/
@@ -213,9 +213,7 @@ abbrev IsFinitelySuslinean (X : Type) [MetricSpace X] : Prop :=
 neighborhood `U ∋ p` and two points `x, y` in the component of `p` in `U` separated in `U \ {p}`.
 -/
 abbrev IsLocalSeparatingPoint {X : Type u} [TopologicalSpace X] (p : X) : Prop :=
-  ∃ (U A B : Set X) (x y : X), IsOpen U ∧ p ∈ U ∧
-    x ∈ connectedComponentIn U p ∧ y ∈ connectedComponentIn U p ∧
-    AreMutuallySeparated A B ∧ A ∪ B = U \ {p} ∧ x ∈ A ∧ y ∈ B
+  TopologyByExample.IsLocalSeparatingPoint p
 
 /-- A point `x` of a continuum `X` is a *weak cut point* if there exist `p, q : X` such that every
 subcontinuum containing `p` and `q` also contains `x`. -/

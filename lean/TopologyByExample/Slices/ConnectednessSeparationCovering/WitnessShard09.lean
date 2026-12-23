@@ -9,6 +9,7 @@ public import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessCo
 import TopologyByExample.Slices.ConnectednessSeparationCovering.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -100,8 +101,10 @@ public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
 import TopologyByExample.Theorems.CorkscrewMillerMainClosures
 import TopologyByExample.Theorems.CorkscrewTreeHomeoFixed
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.CoverGames
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -121,8 +124,8 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
-import TopologyByExample.Theorems.GeneralTopologyDefinitions
 public import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HalfDiscArcs
 import TopologyByExample.Theorems.HasClosedPoint
@@ -166,6 +169,7 @@ import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -3784,12 +3788,19 @@ private theorem factPH3WPASP5N7U : T0Space ((TopologyByExample.ErdosNormExtensio
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.fact37P5QKAOYS4M factFEKHBV24A2NF («conditional_rule.sum-t0» (X := (TopologyByExample.ErdosNormExtension)) (Y := (ℕ → ℕ)))
 private theorem factABAR2EJIO4HD : T0Space (spT4VGYHS3CHGO) :=
   propLogicEZ2KJRZJYXM4 _ _ _ factPH3WPASP5N7U Shared01.factKEIOSUU356XR («conditional_rule.sum-t0» (X := ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ))) (Y := (TopologyByExample.BingExampleH.Space)))
-private theorem factBDIO5CAMVCXU : TopologyByExample.StronglyTwoHomogeneousSpace ℕ :=
-  propLogic2ONNXVYZFURY _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-strongly-2-homogeneous» (X := (ℕ)))
-private theorem factJQXWITHINZAS : TopologyByExample.VanDouwenDSpace (ℕ) :=
-  propLogic2ONNXVYZFURY _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-van-douwen-d-space» (X := (ℕ)))
+private theorem factHOXYCXMPGV2K : Countable ℕ :=
+  have h3264 : Countable ℕ := inferInstance
+  let : Countable ℕ := h3264
+  (by
+    let X := ℕ
+    let h_countable := h3264
+    exact (inferInstance))
+private theorem factDA5EWWZ2Q4L7 : TopologicalSpace.SeparableSpace ℕ :=
+  propLogic2ONNXVYZFURY _ _ factHOXYCXMPGV2K (fun _ ↦ «conditional_rule.countable-implies-separable» (X := (ℕ)))
+private theorem fact5KWQUD5MS5TH : TopologyByExample.CountableDenseHomogeneousSpace ℕ :=
+  propLogicOVQ5B3QYRHE2 _ _ factRSWT63ZE73VV (fun _ ↦ «conditional_rule.discrete-implies-countable-dense-homogeneous» (X := (ℕ)))
 private theorem factJLP57V5TYRIU : T1Space ℕ :=
-  propLogicB6XQEAJICZUX _ _ _ factBDIO5CAMVCXU factJQXWITHINZAS (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-van-douwen-d-space-implies-t1» (X := (ℕ)) (h2 := h2))
+  propLogicIRMZMUXRMMDI _ _ _ factDA5EWWZ2Q4L7 fact5KWQUD5MS5TH (fun _ _ ↦ «conditional_rule.separable-cdh-implies-t1» (X := (ℕ)))
 private theorem fact2BL7I3WPHVZ6 : T1Space (ℕ → ℕ) :=
   propLogic4PMWLDHUWOJX _ _ factJLP57V5TYRIU («conditional_rule.countable-power-t1» (X := (ℕ)))
 private theorem factXEXR5D7R7JTH : T1Space ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) :=
@@ -3866,17 +3877,17 @@ private theorem factEUBZDHSMFATM : PerfectlyNormalSpace (spT4VGYHS3CHGO) :=
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 private theorem conditionOBT4LNAYUEL7 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := by
-  have h3338 : Nonempty TopologyByExample.ErdosNormExtension := condition5G6QSIZIGDLI
-  let : Nonempty TopologyByExample.ErdosNormExtension := h3338
-  have h3337 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := inferInstance
-  exact h3337
+  have h3340 : Nonempty TopologyByExample.ErdosNormExtension := condition5G6QSIZIGDLI
+  let : Nonempty TopologyByExample.ErdosNormExtension := h3340
+  have h3339 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := inferInstance
+  exact h3339
 private theorem fact2ODF2BBS5IKT : ¬(PreconnectedSpace (spT4VGYHS3CHGO)) :=
-  have _h3339 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := conditionOBT4LNAYUEL7
-  have _h3340 : Nonempty TopologyByExample.BingExampleH.Space := condition4G47LJR26IJL
+  have _h3341 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := conditionOBT4LNAYUEL7
+  have _h3342 : Nonempty TopologyByExample.BingExampleH.Space := condition4G47LJR26IJL
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-connected» (X := ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ))) (Y := (TopologyByExample.BingExampleH.Space)))
 private theorem factJSU4B4SRVWV2 : ¬(TopologyByExample.PathPreconnectedSpace (spT4VGYHS3CHGO)) :=
-  have _h3343 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := conditionOBT4LNAYUEL7
-  have _h3344 : Nonempty TopologyByExample.BingExampleH.Space := condition4G47LJR26IJL
+  have _h3345 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := conditionOBT4LNAYUEL7
+  have _h3346 : Nonempty TopologyByExample.BingExampleH.Space := condition4G47LJR26IJL
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-path-connected» (X := ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ))) (Y := (TopologyByExample.BingExampleH.Space)))
 private theorem factHQZEJR5V3OPO : ¬(TopologyByExample.ArcConnectedSpace (spT4VGYHS3CHGO)) :=
   propLogicHSOW4744KAQM _ _ factJSU4B4SRVWV2 (fun _ ↦ «conditional_rule.arc-connected-implies-path-connected» (X := (spT4VGYHS3CHGO)))
@@ -3891,16 +3902,9 @@ private theorem factUFHGJQZ3OF5H : ¬(TopologyByExample.BiconnectedSpace (spT4VG
 private theorem factJXKBGGZWH2BV : ¬(TopologyByExample.HasDispersionPoint (spT4VGYHS3CHGO)) :=
   propLogicBTI3WTX5LYSO _ _ factUFHGJQZ3OF5H (fun _ ↦ «conditional_rule.dispersion-point-implies-biconnected» (X := (spT4VGYHS3CHGO)))
 private theorem factO34KM26A57O7 : ¬(TopologyByExample.StronglyConnectedSpace (spT4VGYHS3CHGO)) :=
-  have _h3359 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := conditionOBT4LNAYUEL7
-  have _h3360 : Nonempty TopologyByExample.BingExampleH.Space := condition4G47LJR26IJL
+  have _h3361 : Nonempty ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ)) := conditionOBT4LNAYUEL7
+  have _h3362 : Nonempty TopologyByExample.BingExampleH.Space := condition4G47LJR26IJL
   propLogicR6E4PL2BOPDS _ («conditional_rule.sum-not-strongly-connected» (X := ((TopologyByExample.ErdosNormExtension) ⊕ (ℕ → ℕ))) (Y := (TopologyByExample.BingExampleH.Space)))
-private theorem factHOXYCXMPGV2K : Countable ℕ :=
-  have h3367 : Countable ℕ := inferInstance
-  let : Countable ℕ := h3367
-  (by
-    let X := ℕ
-    let h_countable := h3367
-    exact (inferInstance))
 private theorem factYH63BDNP45YY : TopologyByExample.TotallyPathDisconnectedSpace ℕ :=
   propLogicVXPYTCAQVOBL _ _ _ factHOXYCXMPGV2K factJLP57V5TYRIU (fun _ _ ↦ «conditional_rule.countable-t1-implies-totally-path-disconnected» (X := (ℕ)))
 private theorem factNP27VFGVYMOH : TopologyByExample.TotallyPathDisconnectedSpace (ℕ → ℕ) :=

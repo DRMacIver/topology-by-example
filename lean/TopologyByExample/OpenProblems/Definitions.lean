@@ -113,11 +113,8 @@ def IsMonotonicallyNormal (X : Type u) [TopologicalSpace X] : Prop :=
 
 /-- A topological space `X` is *screenable* if every open cover has a `σ`-disjoint open
 refinement. -/
-def IsScreenable (X : Type u) [TopologicalSpace X] : Prop :=
-  ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = univ →
-    ∃ 𝒱 : ℕ → Set (Set X),
-      (∀ n, (∀ V ∈ 𝒱 n, IsOpen V ∧ ∃ U ∈ 𝒰, V ⊆ U) ∧ (𝒱 n).PairwiseDisjoint id) ∧
-      ⋃ n, ⋃₀ 𝒱 n = univ
+abbrev IsScreenable (X : Type u) [TopologicalSpace X] : Prop :=
+  TopologyByExample.IsScreenable X
 
 /-- A topological space `X` is *subparacompact* if every open cover has a `σ`-discrete closed
 refinement. -/
@@ -139,8 +136,8 @@ def IsParaLindelof (X : Type u) [TopologicalSpace X] : Prop :=
       IsLocallyCountable V ∧ (∀ i, IsOpen (V i) ∧ ∃ U ∈ 𝒰, V i ⊆ U) ∧ ⋃ i, V i = univ
 
 /-- The star of a point `x` with respect to a family `𝒰` of subsets of `X`. -/
-def starPoint {X : Type u} (x : X) (𝒰 : Set (Set X)) : Set X :=
-  ⋃₀ {U ∈ 𝒰 | x ∈ U}
+abbrev starPoint {X : Type u} (x : X) (𝒰 : Set (Set X)) : Set X :=
+  TopologyByExample.starPoint x 𝒰
 
 /-- The star of a set `A` with respect to a family `𝒰` of subsets of `X`. -/
 def starSet {X : Type u} (A : Set X) (𝒰 : Set (Set X)) : Set X :=
@@ -148,11 +145,8 @@ def starSet {X : Type u} (A : Set X) (𝒰 : Set (Set X)) : Set X :=
 
 /-- A topological space `X` is a *Moore space* if it is regular, `T₁`, and developable (admits
 a sequence of open covers whose point-stars form a neighborhood base at every point). -/
-def IsMooreSpace (X : Type u) [TopologicalSpace X] : Prop :=
-  RegularSpace X ∧ T1Space X ∧
-    ∃ 𝒢 : ℕ → Set (Set X),
-      (∀ n, (∀ U ∈ 𝒢 n, IsOpen U) ∧ ⋃₀ 𝒢 n = univ) ∧
-      (∀ x U, IsOpen U → x ∈ U → ∃ n, starPoint x (𝒢 n) ⊆ U)
+abbrev IsMooreSpace (X : Type u) [TopologicalSpace X] : Prop :=
+  TopologyByExample.IsMooreSpace X
 
 /-- A topological space `X` is *stratifiable* (an `M₃`-space, Ceder–Borges) if it is `T₁` and
 assigns to every open set `U` and `n : ℕ` an open set `G n U` such that `closure (G n U) ⊆ U`,
@@ -330,20 +324,9 @@ noncomputable def topCharacterAt (X : Type u) [TopologicalSpace X] (x : X) : Car
 noncomputable def topCharacter (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   ⨆ x : X, topCharacterAt X x
 
-/-- The *spread* `s(X)`: supremum of cardinalities of discrete subspaces of `X`. -/
-noncomputable def topSpread (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  sSup {κ : Cardinal.{u} | ∃ D : Set X, IsDiscrete D ∧ #D = κ}
-
 /-- The *netweight* `nw(X)`: minimum cardinality of a network for `X`. -/
 noncomputable def topNetWeight (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   sInf {κ : Cardinal.{u} | ∃ 𝒩 : Set (Set X), IsNetwork 𝒩 ∧ #𝒩 = κ}
-
-/-- The *`π`-weight* `πw(X)`: minimum cardinality of a `π`-base (family of nonempty open sets
-such that every nonempty open set contains one). -/
-noncomputable def topPiWeight (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  sInf {κ : Cardinal.{u} | ∃ P : Set (Set X),
-    (∀ U ∈ P, IsOpen U ∧ U.Nonempty) ∧
-    (∀ V, IsOpen V → V.Nonempty → ∃ U ∈ P, U ⊆ V) ∧ #P = κ}
 
 /-- The *hereditary density* `hd(X) = sup_{Y ⊆ X} d(Y)`. -/
 noncomputable def topHereditaryDensity (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
@@ -352,10 +335,6 @@ noncomputable def topHereditaryDensity (X : Type u) [TopologicalSpace X] : Cardi
 /-- The *hereditary Lindelöf degree* `hL(X) = sup_{Y ⊆ X} L(Y)`. -/
 noncomputable def topHereditaryLindelof (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
   ⨆ Y : Set X, topLindelofDegree Y
-
-/-- The number of open subsets `o(X)` of `X`. -/
-noncomputable def openSetCount (X : Type u) [TopologicalSpace X] : Cardinal.{u} :=
-  #{U : Set X | IsOpen U}
 
 /-- Eventual domination `f ≤* g` on `ℕ → ℕ`. -/
 def EventuallyLeNat (f g : ℕ → ℕ) : Prop :=
@@ -497,13 +476,8 @@ def IsRemotePoint {X : Type u} [TopologicalSpace X] (p : StoneCech X) : Prop :=
 
 /-- The space `C_p(X)` of continuous real-valued functions on `X` equipped with the topology of
 pointwise convergence (induced from `X → ℝ`). -/
-def CpSpace (X : Type u) [TopologicalSpace X] : Type u :=
-  {f : X → ℝ // Continuous f}
-
-/-- Pointwise convergence topology on `C_p(X)`. -/
-instance instTopologicalSpaceCpSpace (X : Type u) [TopologicalSpace X] :
-    TopologicalSpace (CpSpace X) :=
-  instTopologicalSpaceSubtype
+abbrev CpSpace (X : Type u) [TopologicalSpace X] : Type u :=
+  TopologyByExample.CpSpace X
 
 /-- Two spaces `X` and `Y` are *`t`-equivalent* if `C_p(X)` and `C_p(Y)` are homeomorphic. -/
 def AreTEquivalent (X : Type u) [TopologicalSpace X] (Y : Type v) [TopologicalSpace Y] : Prop :=

@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.HomeomorphismGroups.WitnessCore
 import TopologyByExample.Slices.HomeomorphismGroups.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 import TopologyByExample.Operators.OpenExtension
 import TopologyByExample.Operators.PointwiseFunctionSpace
@@ -33,9 +35,11 @@ public import TopologyByExample.Spaces.IncidenceExamples
 import TopologyByExample.Spaces.IncidenceTopology
 public import TopologyByExample.Spaces.RigidContinuumCube
 public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Spaces.RigidTreeProperties
 import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CantorBendixsonRank
@@ -52,7 +56,9 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -72,6 +78,7 @@ import TopologyByExample.Theorems.FamilyMainClosures
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
@@ -86,6 +93,7 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LowerSetTopology
@@ -113,6 +121,7 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -1219,6 +1228,65 @@ private theorem fact2FEM4RTJAIRP : ¬(Finite (spPIDNBZBMC74W)) :=
   propLogic6X4LPGK4BAIJ _ _ _ Shared01.factW4LJLIGK3HRW («conditional_rule.sum-finite» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.FortTwoToC.Space)))
 private theorem factQP2726VTHP6E : T0Space (spPIDNBZBMC74W) :=
   propLogicEZ2KJRZJYXM4 _ _ _ Shared01.factPB6WJRHL67RS Shared01.factTU6RBZIMIH3Y («conditional_rule.sum-t0» (X := (CofiniteTopology ℕ)) (Y := (TopologyByExample.FortTwoToC.Space)))
+private theorem factKDJEFCFQUPY6 : TopologyByExample.RigidSpace TopologyByExample.Spaces.RigidTree.DenseExtension := inferInstance
+private theorem factU4CC54EHK2IX : TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.RigidTree.DenseExtension :=
+  propLogicOVQ5B3QYRHE2 _ _ factKDJEFCFQUPY6 (fun _ ↦ «conditional_rule.rigid-implies-finite-homeomorphism-group» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factBPCSRG4RPITQ : TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.RigidTree.DenseExtension :=
+  propLogicOVQ5B3QYRHE2 _ _ factU4CC54EHK2IX (fun _ ↦ «conditional_rule.finite-homeo-implies-countable-homeo» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factY7WCUYEJCZSN : TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.RigidTree.DenseExtension :=
+  propLogicOVQ5B3QYRHE2 _ _ factKDJEFCFQUPY6 (fun _ ↦ «conditional_rule.rigid-implies-abelian-homeomorphism-group» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factJOJVBIMOPFBM : TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.RigidTree.DenseExtension :=
+  propLogic2ONNXVYZFURY _ _ factU4CC54EHK2IX (fun _ ↦ «conditional_rule.finite-homeo-implies-torsion-homeo» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem fact5X7RKDJDSHT6 : TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.RigidTree.DenseExtension :=
+  propLogicOVQ5B3QYRHE2 _ _ factKDJEFCFQUPY6 (fun _ ↦ «conditional_rule.rigid-implies-compact-open-homeo-group» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factT6RP3OLP2I43 : T1Space TopologyByExample.Spaces.RigidTree.DenseExtension := inferInstance
+private theorem fact76C4MQ5V2SAF : TopologyByExample.HasDispersionPoint TopologyByExample.Spaces.RigidTree.DenseExtension := inferInstance
+private theorem factMBXIGFU4PN2G : TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.RigidTree.DenseExtension :=
+  propLogicILAKSUV5ZV37 _ _ _ factT6RP3OLP2I43 fact76C4MQ5V2SAF (fun _ _ ↦ «conditional_rule.t1-dispersion-implies-hfpp» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factAWK6J6XZ2D5Z : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.Spaces.RigidTree.DenseExtension)) := TopologyByExample.Spaces.RigidTree.DenseExtension.not_not_isMeagre_univ
+private theorem factBEL2HAIKTLQ4 : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicHSOW4744KAQM _ _ factAWK6J6XZ2D5Z (fun _ ↦ «conditional_rule.isolated-point-implies-second-category» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factCGGYVTRGEW6R : ¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogic5KWLIOTEXS7A _ _ _ _ factY7WCUYEJCZSN factMBXIGFU4PN2G factBEL2HAIKTLQ4 (fun _ _ _ ↦ «conditional_rule.abelian-homeo-open-orbits-hfpp-implies-has-isolated-point» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factHO4QNRFAQBQJ : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicHSOW4744KAQM _ _ factCGGYVTRGEW6R (fun _ ↦ «conditional_rule.homogeneous-implies-open-orbits» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem fact35S3X5C2C7YV : ¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicHSOW4744KAQM _ _ factHO4QNRFAQBQJ (fun _ ↦ «conditional_rule.bihomogeneous-implies-homogeneous» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factY543BED5PPT6 : ¬(T2Space TopologyByExample.Spaces.RigidTree.DenseExtension) := TopologyByExample.Spaces.RigidTree.DenseExtension.not_t2Space
+private theorem fact7FWYFN773XDS : ¬(∀ S : Set (Set TopologyByExample.Spaces.RigidTree.DenseExtension), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.Spaces.RigidTree.DenseExtension.not_countableChainCondition
+private theorem fact3KLQOSHDYMZE : ¬(PreirreducibleSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicBTI3WTX5LYSO _ _ fact7FWYFN773XDS (fun _ ↦ «conditional_rule.hyperconnected-implies-countable-chain-condition» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factES6ZSEWR7XYM : ¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicMOXRQAPASZVF _ _ _ factY543BED5PPT6 fact3KLQOSHDYMZE (fun _ h2 ↦ «conditional_rule.strongly-2-homogeneous-not-t2-implies-hyperconnected» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)) (h2 := h2))
+private theorem factZ5Q3TQAEQXBR : ¬(LindelofSpace TopologyByExample.Spaces.RigidTree.DenseExtension) := TopologyByExample.Spaces.RigidTree.DenseExtension.not_lindelofSpace
+private theorem factFSR7D5MXBVA7 : ¬(SecondCountableTopology TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicBTI3WTX5LYSO _ _ factZ5Q3TQAEQXBR (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factVRTTYBJF4J4T : ¬(Finite TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicHSOW4744KAQM _ _ factFSR7D5MXBVA7 (fun _ ↦ «conditional_rule.finite-implies-second-countable» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factPWUARFAYI5MV : ¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factMBXIGFU4PN2G factVRTTYBJF4J4T (fun _ _ ↦ «conditional_rule.uniquely-homogeneous-homeomorphism-fpp-implies-finite» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factUH4577MF26LR : ¬(Countable TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicHSOW4744KAQM _ _ factZ5Q3TQAEQXBR (fun _ ↦ «conditional_rule.countable-implies-lindelof» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factDQM3CZB5TTYY : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicHXGCY2TARWSJ _ _ _ factBPCSRG4RPITQ factUH4577MF26LR (fun _ _ ↦ «conditional_rule.countable-homeo-finitely-many-orbits-implies-countable» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem fact27P3GOQVIQQ5 : ¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicBTI3WTX5LYSO _ _ factCGGYVTRGEW6R (fun _ ↦ «conditional_rule.slh-implies-open-orbits» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factA2Y7CKBMZWSE : ¬(TopologicalSpace.SeparableSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicBTI3WTX5LYSO _ _ fact7FWYFN773XDS (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem fact3OXPVJJ5NKD2 : TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension :=
+  propLogicCMPIRBUYC3IY _ _ factA2Y7CKBMZWSE (fun h1 ↦ «conditional_rule.not-separable-implies-countable-dense-homogeneous» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)) (h1 := h1))
+private theorem factHD2TBQSJBQBQ : T0Space TopologyByExample.Spaces.RigidTree.DenseExtension :=
+  propLogicOVQ5B3QYRHE2 _ _ factT6RP3OLP2I43 (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factZHMQL6G2R3QC : ¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicNXLAYIACK4BU _ _ _ factHD2TBQSJBQBQ factY543BED5PPT6 (fun _ _ ↦ «conditional_rule.t0-admits-group-implies-t2» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factBGIJKHKSJZUE : ¬(ParacompactSpace TopologyByExample.Spaces.RigidTree.DenseExtension) := TopologyByExample.Spaces.RigidTree.DenseExtension.not_paracompactSpace
+private theorem fact5PD3JQ6VYBSX : ¬(CompactSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicHSOW4744KAQM _ _ factBGIJKHKSJZUE (fun _ ↦ «conditional_rule.compact-implies-paracompact» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem factE5DZXD4WQDMD : PreconnectedSpace TopologyByExample.Spaces.RigidTree.DenseExtension := inferInstance
+private theorem factIU46MLUAHHOJ : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicHSOW4744KAQM _ _ factY543BED5PPT6 (fun _ ↦ «conditional_rule.metrizable-implies-t2» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
+private theorem fact5DCRXG3UAB5N : ¬(DiscreteTopology TopologyByExample.Spaces.RigidTree.DenseExtension) :=
+  propLogicHSOW4744KAQM _ _ factIU46MLUAHHOJ (fun _ ↦ «conditional_rule.discrete-implies-metrizable» (X := (TopologyByExample.Spaces.RigidTree.DenseExtension)))
 -- 00000100001010001101100: half-open-interval
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -1363,4 +1431,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow151 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (349216 : Nat).testBit i.val) :=
   ⟨((CofiniteTopology ℕ) ⊕ (TopologyByExample.FortTwoToC.Space)), inferInstance, factQP2726VTHP6E, realises151⟩
+-- 11111100000010101001000: rigid-cardinal-tree-dense-point-extension
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness207 : (TopologyByExample.RigidSpace TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (TopologyByExample.FiniteHomeomorphismGroup TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (TopologyByExample.CountableHomeomorphismGroup TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (TopologyByExample.AbelianHomeomorphismGroup TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (TopologyByExample.TorsionHomeomorphismGroup TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (TopologyByExample.CompactOpenHomeoGroup TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (¬(TopologyByExample.HomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (¬(TopologyByExample.BihomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (¬(TopologyByExample.StronglyTwoHomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (¬(TopologyByExample.UniquelyHomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (¬(TopologyByExample.OpenOrbitsSpace TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (TopologyByExample.HomeomorphismFixedPointProperty TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (¬(TopologyByExample.StronglyLocallyHomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (TopologyByExample.CountableDenseHomogeneousSpace TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (¬(TopologyByExample.AdmitsTopologicalGroupStructure TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (T1Space TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (¬(T2Space TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (¬(CompactSpace TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (PreconnectedSpace TopologyByExample.Spaces.RigidTree.DenseExtension) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (¬(DiscreteTopology TopologyByExample.Spaces.RigidTree.DenseExtension)) ∧ (¬(Finite TopologyByExample.Spaces.RigidTree.DenseExtension)) := ⟨factKDJEFCFQUPY6, factU4CC54EHK2IX, factBPCSRG4RPITQ, factY7WCUYEJCZSN, factJOJVBIMOPFBM, fact5X7RKDJDSHT6, factHO4QNRFAQBQJ, fact35S3X5C2C7YV, factES6ZSEWR7XYM, factPWUARFAYI5MV, factDQM3CZB5TTYY, factCGGYVTRGEW6R, factMBXIGFU4PN2G, fact27P3GOQVIQQ5, fact3OXPVJJ5NKD2, factZHMQL6G2R3QC, factT6RP3OLP2I43, factY543BED5PPT6, fact5PD3JQ6VYBSX, factE5DZXD4WQDMD, factIU46MLUAHHOJ, fact5DCRXG3UAB5N, factVRTTYBJF4J4T⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises207 : Core.studyRow (TopologyByExample.Spaces.RigidTree.DenseExtension) = (fun i ↦ (610367 : Nat).testBit i.val) :=
+  Core.mk_realises 610367 (dec_true factKDJEFCFQUPY6) (dec_true factU4CC54EHK2IX) (dec_true factBPCSRG4RPITQ) (dec_true factY7WCUYEJCZSN) (dec_true factJOJVBIMOPFBM) (dec_true fact5X7RKDJDSHT6) (dec_false factHO4QNRFAQBQJ) (dec_false fact35S3X5C2C7YV) (dec_false factES6ZSEWR7XYM) (dec_false factPWUARFAYI5MV) (dec_false factDQM3CZB5TTYY) (dec_false factCGGYVTRGEW6R) (dec_true factMBXIGFU4PN2G) (dec_false fact27P3GOQVIQQ5) (dec_true fact3OXPVJJ5NKD2) (dec_false factZHMQL6G2R3QC) (dec_true factT6RP3OLP2I43) (dec_false factY543BED5PPT6) (dec_false fact5PD3JQ6VYBSX) (dec_true factE5DZXD4WQDMD) (dec_false factIU46MLUAHHOJ) (dec_false fact5DCRXG3UAB5N) (dec_false factVRTTYBJF4J4T)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow207 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.ambient X t ∧ @Core.studyRow X t = (fun i ↦ (610367 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.Spaces.RigidTree.DenseExtension), inferInstance, factHD2TBQSJBQBQ, realises207⟩
 end TopologyByExample.Slices.HomeomorphismGroups.Witnesses

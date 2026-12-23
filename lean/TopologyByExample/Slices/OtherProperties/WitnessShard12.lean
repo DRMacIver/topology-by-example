@@ -9,7 +9,9 @@ public import TopologyByExample.Slices.OtherProperties.WitnessCore
 import TopologyByExample.Slices.OtherProperties.WitnessShared01
 import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.PointBlowUp
@@ -42,6 +44,7 @@ public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CollapsedBernstein
+public import TopologyByExample.Spaces.CompactHausdorffBatch8QuickWins
 public import TopologyByExample.Spaces.CompactUncountableStar
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ContinuumCube
@@ -100,6 +103,7 @@ import TopologyByExample.Theorems.AlexandrovSpaces
 import TopologyByExample.Theorems.ArcConnectedness
 import TopologyByExample.Theorems.ArcTransfers
 import TopologyByExample.Theorems.BaloghCantorBouquetMainClosures
+import TopologyByExample.Theorems.BlockPermutations
 import TopologyByExample.Theorems.BoundedClosedHausdorff
 import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Theorems.CauchySequenceCompletion
@@ -118,7 +122,9 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -138,6 +144,7 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
@@ -149,10 +156,12 @@ import TopologyByExample.Theorems.IntervalGaps
 import TopologyByExample.Theorems.KappaDowker.Basic
 import TopologyByExample.Theorems.KappaDowker.Cardinals
 import TopologyByExample.Theorems.KappaDowker.Normal
+import TopologyByExample.Theorems.Lawrence.PressingDown
 public import TopologyByExample.Theorems.LinesWithOrigins
 import TopologyByExample.Theorems.LinkedFilterRecursion
 import TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.LowerSetTopology
+import TopologyByExample.Theorems.MediumCluster3MainClosures
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 import TopologyByExample.Theorems.Morita.Balogh.Basic
@@ -180,6 +189,7 @@ import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
@@ -12258,6 +12268,61 @@ private theorem factZZZCTTEUCQXH : ¬(SeqCompactSpace (sp5AFYKHMOKS3K)) :=
   propLogic2ZOTYS5NKFXK _ _ _ _ _ Shared01.factWBFZXWYKU5FF Shared01.factQMVBRGX3G7DZ Shared01.factINOHQQBDOB6T («conditional_rule.wedge-sequentially-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (TopologyByExample.CompactUncountableStar)))
 private theorem factJGYCYG3CJSYT : WeaklyLocallyCompactSpace (sp5AFYKHMOKS3K) :=
   propLogicMARAV6SXHC4R _ _ _ _ _ Shared01.factWBFZXWYKU5FF Shared01.factQMVBRGX3G7DZ Shared01.fact2L3APQ24S64J Shared01.factWXJEDBFIFXOR («conditional_rule.wedge-weakly-locally-compact» (X := (ℝ × Set.Ico (0 : ℝ) 1)) (Y := (TopologyByExample.CompactUncountableStar)))
+private theorem factHGEWQY6ZFLPM : T2Space TopologyByExample.HellyModDoubleArrow.Space := TopologyByExample.HellyModDoubleArrow.t2Space
+private theorem fact4UD2UZK54L3P : T1Space TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factHGEWQY6ZFLPM (fun _ ↦ «conditional_rule.t2-implies-t1» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factU7IADEEA3YWM : T0Space TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ fact4UD2UZK54L3P (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factTACMPUOINL4D : CompactSpace TopologyByExample.HellyModDoubleArrow.Space := TopologyByExample.HellyModDoubleArrow.compactSpace
+private theorem factU2HC22YXBQOU : TopologyByExample.CompactTests.KOmega false TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogic2ONNXVYZFURY _ _ factTACMPUOINL4D (fun _ ↦ «conditional_rule.compact-implies-k-omega-1-space» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem fact22Y4O7UZJJXF : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicNA4FZDH3CX7X _ _ _ factU2HC22YXBQOU factHGEWQY6ZFLPM (fun h1 _ ↦ «conditional_rule.k-omega-1-space-t2-implies-functionally-hausdorff» (X := (TopologyByExample.HellyModDoubleArrow.Space)) (h1 := h1))
+private theorem fact3Z5A5QZDA6GV : T25Space TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogic2ONNXVYZFURY _ _ fact22Y4O7UZJJXF (fun _ ↦ «conditional_rule.functionally-hausdorff-implies-urysohn» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factFTLNAD6A24HK : WeaklyLocallyCompactSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogic2ONNXVYZFURY _ _ factTACMPUOINL4D (fun _ ↦ «conditional_rule.compact-implies-weakly-locally-compact» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factPIEF3V3YZJVY : RegularSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicNA4FZDH3CX7X _ _ _ factHGEWQY6ZFLPM factFTLNAD6A24HK (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factTIKIZFBUCW4C : TopologyByExample.RealcompactSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicB6XQEAJICZUX _ _ _ factTACMPUOINL4D factHGEWQY6ZFLPM (fun _ _ ↦ «conditional_rule.compact-hausdorff-implies-realcompact» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factXHSDPIIZY22X : CompletelyRegularSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factTIKIZFBUCW4C (fun _ ↦ «conditional_rule.realcompact-implies-completely-regular» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factS2B6TYSTYFLT : NormalSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicB6XQEAJICZUX _ _ _ factTACMPUOINL4D factHGEWQY6ZFLPM (fun _ _ ↦ «conditional_rule.compact-t2-implies-normal» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factPZV55ZNLFDG3 : ¬(CompletelyNormalSpace TopologyByExample.HellyModDoubleArrow.Space) := TopologyByExample.HellyModDoubleArrow.not_completelyNormalSpace
+private theorem factQGC3ANN36AM2 : ¬(PerfectlyNormalSpace TopologyByExample.HellyModDoubleArrow.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factPZV55ZNLFDG3 (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factGPUKXEVH4LDV : PreconnectedSpace TopologyByExample.HellyModDoubleArrow.Space := TopologyByExample.HellyModDoubleArrow.preconnectedSpace
+private theorem factAQNOEKXWCXBE : LocallyPathConnectedSpace TopologyByExample.HellyModDoubleArrow.Space := TopologyByExample.MediumCluster3MainClosures.hellyModDoubleArrow_locallyPathConnectedSpace
+private theorem fact6EDVSVSS2WNK : TopologyByExample.PathPreconnectedSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicVXPYTCAQVOBL _ _ _ factGPUKXEVH4LDV factAQNOEKXWCXBE (fun _ _ ↦ «conditional_rule.connected-locally-path-connected-implies-path-connected» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factHD36JENYUXIG : LocallyConnectedSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factAQNOEKXWCXBE (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factUCBLYR23OCE7 : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.HellyModDoubleArrow.Space) := TopologyByExample.MediumCluster3MainClosures.hellyModDoubleArrow_not_hasCountableDispersionSet
+private theorem factJ5ZFXUVEFWDS : ¬(TotallyDisconnectedSpace TopologyByExample.HellyModDoubleArrow.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factUCBLYR23OCE7 (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factIMSLQZLZE3D5 : ¬(TotallySeparatedSpace TopologyByExample.HellyModDoubleArrow.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factJ5ZFXUVEFWDS (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem fact2ZWX3QX7BATE : ¬(ZeroDimensionalSpace TopologyByExample.HellyModDoubleArrow.Space) :=
+  propLogic35ABAMOZBBM3 _ _ _ factHD36JENYUXIG factQGC3ANN36AM2 (fun _ _ ↦ «conditional_rule.locally-connected-zero-dimensional-implies-perfectly-normal» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factHJHOXXDISLR4 : ¬(FirstCountableTopology TopologyByExample.HellyModDoubleArrow.Space) := TopologyByExample.HellyModDoubleArrow.not_firstCountableTopology
+private theorem factFSQN5ARTVNHX : ¬(SecondCountableTopology TopologyByExample.HellyModDoubleArrow.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factHJHOXXDISLR4 (fun _ ↦ «conditional_rule.second-countable-implies-first-countable» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem fact5ECMWJ6FO6OH : TopologicalSpace.SeparableSpace TopologyByExample.HellyModDoubleArrow.Space := TopologyByExample.HellyModDoubleArrow.separableSpace
+private theorem factQRNMVXTCAUJD : SigmaCompactSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogic2ONNXVYZFURY _ _ factTACMPUOINL4D (fun _ ↦ «conditional_rule.compact-implies-sigma-compact» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factY4KY6KOVRFEC : LindelofSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicOVQ5B3QYRHE2 _ _ factQRNMVXTCAUJD (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factNC5TQK43M2AY : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.HellyModDoubleArrow.Space) :=
+  propLogicBTI3WTX5LYSO _ _ factHJHOXXDISLR4 (fun _ ↦ «conditional_rule.metrizable-implies-first-countable» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factQJGMJUS3EPW4 : CountablyCompactSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogic2ONNXVYZFURY _ _ factTACMPUOINL4D (fun _ ↦ «conditional_rule.compact-implies-countably-compact» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factFVLUUWHWDTRJ : FrechetUrysohnSpace TopologyByExample.HellyModDoubleArrow.Space := TopologyByExample.HellyModDoubleArrow.frechetUrysohnSpace
+private theorem fact3UAFR3PQ5XF2 : SequentialSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogic2ONNXVYZFURY _ _ factFVLUUWHWDTRJ (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
+private theorem factUNZEO2ZXJBFO : SeqCompactSpace TopologyByExample.HellyModDoubleArrow.Space :=
+  propLogicIRMZMUXRMMDI _ _ _ fact3UAFR3PQ5XF2 factQJGMJUS3EPW4 (fun _ _ ↦ «conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (TopologyByExample.HellyModDoubleArrow.Space)))
 -- 11111110000000000000000000: product(alexandroff-square, baire-metric-c)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -14646,4 +14711,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow3167 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (38280959 : Nat).testBit i.val) :=
   ⟨(TopologyByExample.ClosedPointWedge (ℝ × Set.Ico (0 : ℝ) 1) (TopologyByExample.CompactUncountableStar)), inferInstance, realises3167⟩
+-- 11111110011110000011011111: helly-mod-double-arrow
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3200 : (T0Space TopologyByExample.HellyModDoubleArrow.Space) ∧ (T1Space TopologyByExample.HellyModDoubleArrow.Space) ∧ (T2Space TopologyByExample.HellyModDoubleArrow.Space) ∧ (T25Space TopologyByExample.HellyModDoubleArrow.Space) ∧ (RegularSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (CompletelyRegularSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (NormalSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (¬(CompletelyNormalSpace TopologyByExample.HellyModDoubleArrow.Space)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.HellyModDoubleArrow.Space)) ∧ (PreconnectedSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (LocallyConnectedSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (LocallyPathConnectedSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.HellyModDoubleArrow.Space)) ∧ (¬(TotallySeparatedSpace TopologyByExample.HellyModDoubleArrow.Space)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.HellyModDoubleArrow.Space)) ∧ (¬(FirstCountableTopology TopologyByExample.HellyModDoubleArrow.Space)) ∧ (¬(SecondCountableTopology TopologyByExample.HellyModDoubleArrow.Space)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (LindelofSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.HellyModDoubleArrow.Space)) ∧ (CompactSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (SigmaCompactSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (CountablyCompactSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (SeqCompactSpace TopologyByExample.HellyModDoubleArrow.Space) ∧ (WeaklyLocallyCompactSpace TopologyByExample.HellyModDoubleArrow.Space) := ⟨factU7IADEEA3YWM, fact4UD2UZK54L3P, factHGEWQY6ZFLPM, fact3Z5A5QZDA6GV, factPIEF3V3YZJVY, factXHSDPIIZY22X, factS2B6TYSTYFLT, factPZV55ZNLFDG3, factQGC3ANN36AM2, factGPUKXEVH4LDV, fact6EDVSVSS2WNK, factHD36JENYUXIG, factAQNOEKXWCXBE, factJ5ZFXUVEFWDS, factIMSLQZLZE3D5, fact2ZWX3QX7BATE, factHJHOXXDISLR4, factFSQN5ARTVNHX, fact5ECMWJ6FO6OH, factY4KY6KOVRFEC, factNC5TQK43M2AY, factTACMPUOINL4D, factQRNMVXTCAUJD, factQJGMJUS3EPW4, factUNZEO2ZXJBFO, factFTLNAD6A24HK⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3200 : Core.studyRow (TopologyByExample.HellyModDoubleArrow.Space) = (fun i ↦ (65805951 : Nat).testBit i.val) :=
+  Core.mk_realises 65805951 (dec_true factU7IADEEA3YWM) (dec_true fact4UD2UZK54L3P) (dec_true factHGEWQY6ZFLPM) (dec_true fact3Z5A5QZDA6GV) (dec_true factPIEF3V3YZJVY) (dec_true factXHSDPIIZY22X) (dec_true factS2B6TYSTYFLT) (dec_false factPZV55ZNLFDG3) (dec_false factQGC3ANN36AM2) (dec_true factGPUKXEVH4LDV) (dec_true fact6EDVSVSS2WNK) (dec_true factHD36JENYUXIG) (dec_true factAQNOEKXWCXBE) (dec_false factJ5ZFXUVEFWDS) (dec_false factIMSLQZLZE3D5) (dec_false fact2ZWX3QX7BATE) (dec_false factHJHOXXDISLR4) (dec_false factFSQN5ARTVNHX) (dec_true fact5ECMWJ6FO6OH) (dec_true factY4KY6KOVRFEC) (dec_false factNC5TQK43M2AY) (dec_true factTACMPUOINL4D) (dec_true factQRNMVXTCAUJD) (dec_true factQJGMJUS3EPW4) (dec_true factUNZEO2ZXJBFO) (dec_true factFTLNAD6A24HK)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3200 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (65805951 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.HellyModDoubleArrow.Space), inferInstance, realises3200⟩
 end TopologyByExample.Slices.OtherProperties.Witnesses

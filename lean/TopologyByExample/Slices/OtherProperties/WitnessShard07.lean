@@ -13,6 +13,7 @@ import TopologyByExample.Cardinals.CountableExtent
 import TopologyByExample.Cardinals.StandardNatPower
 import TopologyByExample.Cardinals.StandardPlank
 public import TopologyByExample.Operators.ClosedExtension
+import TopologyByExample.Operators.CocountableRefinement
 import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Operators.HedgehogCone
 import TopologyByExample.Operators.OnePoint
@@ -108,7 +109,9 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
+public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidContinuumCube
+public import TopologyByExample.Spaces.ScatteredOmegaOneInterval
 public import TopologyByExample.Spaces.ScottArensBernsteinSpace
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SimpleProducts
@@ -136,6 +139,7 @@ import TopologyByExample.Theorems.CoherentOpenUnion
 import TopologyByExample.Theorems.CollectionwiseNormal
 import TopologyByExample.Theorems.CompactAbelian.ProductChars
 import TopologyByExample.Theorems.CompactHausdorffProperties
+import TopologyByExample.Theorems.CompactParacompactProfiles
 import TopologyByExample.Theorems.CompactPathlessCone
 import TopologyByExample.Theorems.CompactTests
 import TopologyByExample.Theorems.CompactnessVariants
@@ -143,7 +147,9 @@ import TopologyByExample.Theorems.CompletelyNormalCoherent
 import TopologyByExample.Theorems.ConeIntegers
 public import TopologyByExample.Theorems.Connectedness
 import TopologyByExample.Theorems.ConnectednessExtremes
+import TopologyByExample.Theorems.CountableCompactnessLEquivalence
 import TopologyByExample.Theorems.CountableDispersionSet
+import TopologyByExample.Theorems.CpDefinitions
 import TopologyByExample.Theorems.DenseFilterExpansion
 import TopologyByExample.Theorems.DiamondScatteredQuotient
 import TopologyByExample.Theorems.Disconnectedness
@@ -163,10 +169,12 @@ import TopologyByExample.Theorems.ExtremallyDisconnectedOrder
 import TopologyByExample.Theorems.FilterAttachment
 import TopologyByExample.Theorems.FortSpaces
 import TopologyByExample.Theorems.FortissimoSpaces
+import TopologyByExample.Theorems.FreeTopologicalGroups
 import TopologyByExample.Theorems.FullNormality
 import TopologyByExample.Theorems.GridProperties
 import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.HewittRealcompactification
+import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import TopologyByExample.Theorems.HomotopyMore
 import TopologyByExample.Theorems.IndependentLinkedMatrix
 import TopologyByExample.Theorems.Indiscrete
@@ -184,6 +192,7 @@ import TopologyByExample.Theorems.LocalOrder
 import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.LowerSetTopology
 import TopologyByExample.Theorems.MediumCluster10MainClosures
+import TopologyByExample.Theorems.MediumCluster2MainClosures
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Morita.Balogh.Basic
 import TopologyByExample.Theorems.Morita.Balogh.Omega1Top
@@ -211,10 +220,12 @@ import TopologyByExample.Theorems.PolishSpacesProperties
 import TopologyByExample.Theorems.PortAdjunction
 import TopologyByExample.Theorems.ProdLex
 import TopologyByExample.Theorems.PrueferPart01
+import TopologyByExample.Theorems.RaikovCompletionTools
 import TopologyByExample.Theorems.RayExtensions
 import TopologyByExample.Theorems.Realcompact
 import TopologyByExample.Theorems.RearrangementNumber.Riemann
 import TopologyByExample.Theorems.RegularOpenAlgebra
+import TopologyByExample.Theorems.RightOrderOmegaOneTailClosures
 import TopologyByExample.Theorems.ScatteredGaps
 import TopologyByExample.Theorems.Separation
 import TopologyByExample.Theorems.SeparationQuotient
@@ -235,10 +246,13 @@ import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 import TopologyByExample.Theorems.StoneFiniteCode
 import TopologyByExample.Theorems.Submetrizable
 import TopologyByExample.Theorems.SuslinCarrier
+import TopologyByExample.Theorems.TailActions
 import TopologyByExample.Theorems.TailCleanup2MainClosures
+import TopologyByExample.Theorems.TailCompactness
 import TopologyByExample.Theorems.TwinPoints
 import TopologyByExample.Theorems.UltraconnectedMetacompact
 public import TopologyByExample.Theorems.UniformCone
+import TopologyByExample.Theorems.UniqueSequentialLimits
 import TopologyByExample.Theorems.WithTopology
 import TopologyByExample.Theorems.ZeroSetCompactness
 import TopologyByExample.Theorems.ZeroSets
@@ -11980,6 +11994,212 @@ private theorem fact2PETDP25CXSY : SeqCompactSpace (sp6EYYKESPRWBP) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.fact7BGJC4P2JQRJ Shared00.factLHCHUAICJBHZ (fun _ _ ↦ «conditional_rule.product-sequentially-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)))
 private theorem factZHHZONFPYP4U : WeaklyLocallyCompactSpace (sp6EYYKESPRWBP) :=
   propLogicZ5QG5UVBVFQI _ _ _ Shared00.factQ5NARYJ4MMAP Shared00.fact7HLDSN54XA3K (fun _ _ ↦ «conditional_rule.product-weakly-locally-compact.forward» (X := (TopologyByExample.SineInsertionConstruction.Space)) (Y := (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)))
+private theorem factAUI2AGHBW6RP : ¬(T0Space TopologyByExample.OmegaOneTailRationalsIndiscrete) := TopologyByExample.OmegaOneTailRationalsIndiscrete.not_t0Space
+private theorem factU6OSCY6FE5LO : ¬(T1Space TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factAUI2AGHBW6RP (fun _ ↦ «conditional_rule.t1-implies-t0» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factBGUUPNUCD2G6 : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete := TopologyByExample.OpenProblems.Solutions.TailSweep.weaklyLocallyCompact
+private theorem factZDJAAXKVFCF7 : ¬(RegularSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) := TopologyByExample.OmegaOneTailRationalsIndiscrete.not_regularSpace
+private theorem factMYOTTUQDZP7Z : ¬(T2Space TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogic4UB2S7LKD7V7 _ _ _ factBGUUPNUCD2G6 factZDJAAXKVFCF7 (fun _ _ ↦ «conditional_rule.t2-weakly-locally-compact-implies-regular» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factYXJFDHWHOPCK : ¬(T25Space TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factMYOTTUQDZP7Z (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factQVTZRL3456IP : ¬(CompletelyRegularSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicHSOW4744KAQM _ _ factZDJAAXKVFCF7 (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factMD2EWHF44V44 : CompletelyNormalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete := TopologyByExample.OmegaOneTailRationalsIndiscrete.completelyNormalSpace
+private theorem factTZ3ZCU3ZDR4V : NormalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete :=
+  propLogic2ONNXVYZFURY _ _ factMD2EWHF44V44 (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factJSZK6TKOQQIF : ¬(R0Space TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicHXGCY2TARWSJ _ _ _ factTZ3ZCU3ZDR4V factQVTZRL3456IP (fun _ _ ↦ «conditional_rule.normal-r0-implies-completely-regular» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factLBDJICXKDOUD : ¬(PerfectlyNormalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicHSOW4744KAQM _ _ factJSZK6TKOQQIF (fun _ ↦ «conditional_rule.perfectly-normal-implies-r0» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factSTFQVWXDYGP2 : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete := TopologyByExample.OmegaOneTailRationalsIndiscrete.ultraconnectedSpace
+private theorem factVDBESDU6QSF6 : TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete :=
+  propLogicOVQ5B3QYRHE2 _ _ factSTFQVWXDYGP2 (fun _ ↦ «conditional_rule.ultraconnected-implies-path-connected» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factNRPHUQD42CFZ : PreconnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete :=
+  propLogicOVQ5B3QYRHE2 _ _ factVDBESDU6QSF6 (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factB42J5SJFLTUH : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) := TopologyByExample.OmegaOneTailRationalsIndiscrete.not_locallyConnectedSpace
+private theorem fact5FIRQOVKQM3M : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factB42J5SJFLTUH (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem fact53O4E3ITKQ6G : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.OmegaOneTailRationalsIndiscrete) := TopologyByExample.RightOrderOmegaOneTail.not_hasCountableDispersionSet
+private theorem factSQN4QMHZIBFJ : ¬(TotallyDisconnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ fact53O4E3ITKQ6G (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factOTLC26TEPUBN : ¬(TotallySeparatedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factMYOTTUQDZP7Z (fun _ ↦ «conditional_rule.totally-separated-implies-t2» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factS2775KTQTSGD : ¬(ZeroDimensionalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factQVTZRL3456IP (fun _ ↦ «conditional_rule.zero-dimensional-implies-completely-regular» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factEZHFICH3PLR7 : FirstCountableTopology TopologyByExample.OmegaOneTailRationalsIndiscrete := TopologyByExample.RightOrderOmegaOneTailClosures.RationalsIndiscrete.firstCountable
+private theorem factOVBTEIEZUIIW : CountablyCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete := TopologyByExample.OmegaOneTailRationalsIndiscrete.countablyCompactSpace
+private theorem fact565BHESKFMIQ : ¬(CompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) := TopologyByExample.OmegaOneTailRationalsIndiscrete.not_compactSpace
+private theorem factHOED7H4L2J6O : ¬(LindelofSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factOVBTEIEZUIIW fact565BHESKFMIQ (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factN3663KSU7OX3 : ¬(SecondCountableTopology TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factHOED7H4L2J6O (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factXEF2S5E7DKLH : TopologicalSpace.SeparableSpace TopologyByExample.OmegaOneTailRationalsIndiscrete := TopologyByExample.RightOrderOmegaOneTailClosures.RationalsIndiscrete.separable
+private theorem factRJDXMDT6FCHS : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicHSOW4744KAQM _ _ factZDJAAXKVFCF7 (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factUFBL732BHBMN : ¬(SigmaCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) :=
+  propLogicBTI3WTX5LYSO _ _ factHOED7H4L2J6O (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.OmegaOneTailRationalsIndiscrete)))
+private theorem factY2TQ4TOOJZHF : SeqCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete := TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
+private theorem factEJMOCWSPVG67 : TopologyByExample.ScatteredSpace TopologyByExample.ScatteredOmegaOneDoubleTop := TopologyByExample.ScatteredOmegaOneDoubleTop.scatteredSpace
+private theorem fact52BCXCDG4ZJK : T0Space TopologyByExample.ScatteredOmegaOneDoubleTop :=
+  propLogic2ONNXVYZFURY _ _ factEJMOCWSPVG67 (fun _ ↦ «conditional_rule.scattered-implies-t0» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factD6BCUMPGQRVQ : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.ScatteredOmegaOneDoubleTop) := TopologyByExample.ScatteredOmegaOneDoubleTop.not_hasCountableDispersionSet
+private theorem factBKOFVSTMIPZ7 : ¬(TotallyDisconnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factD6BCUMPGQRVQ (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem fact35RX6FV6SA3M : ¬(T1Space TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicZZGHTQPGM6GV _ _ _ factEJMOCWSPVG67 factBKOFVSTMIPZ7 (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factX4NSA7ZJP5Y4 : ¬(TopologyByExample.CoherentSpace TopologyByExample.ScatteredOmegaOneDoubleTop) := TopologyByExample.ScatteredOmegaOneDoubleTop.not_coherentSpace
+private theorem factARBMC6YWPLHO : ¬(TopologyByExample.KCSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factX4NSA7ZJP5Y4 (fun _ ↦ «conditional_rule.kc-implies-coherent» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factFZMJDWZZXKBY : ¬(T2Space TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factARBMC6YWPLHO (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem fact4UMOIW6VDTYG : ¬(T25Space TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factFZMJDWZZXKBY (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factJJGXSLV3DBJJ : ¬(TopologyByExample.SemiregularSpace TopologyByExample.ScatteredOmegaOneDoubleTop) := TopologyByExample.ScatteredOmegaOneDoubleTop.not_semiregularSpace
+private theorem factCVYJZD4T3FQT : ¬(RegularSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicHSOW4744KAQM _ _ factJJGXSLV3DBJJ (fun _ ↦ «conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factKI3TAUS6CDSH : ¬(CompletelyRegularSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicHSOW4744KAQM _ _ factCVYJZD4T3FQT (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factHYLHD5PKZE6N : ¬(NormalSpace TopologyByExample.ScatteredOmegaOneDoubleTop) := TopologyByExample.ScatteredOmegaOneDoubleTop.not_normalSpace
+private theorem factKEUTGEQEPPRZ : ¬(CompletelyNormalSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicHSOW4744KAQM _ _ factHYLHD5PKZE6N (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factGJ2OWS6YTB7T : ¬(PerfectlyNormalSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factKEUTGEQEPPRZ (fun _ ↦ «conditional_rule.perfectly-normal-implies-completely-normal» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem fact2CV4QRNUVFHW : PreconnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop := TopologyByExample.ScatteredOmegaOneDoubleTop.preconnectedSpace
+private theorem factBGGY72IJ24LJ : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop) := TopologyByExample.ScatteredOmegaOneDoubleTop.not_stronglyConnectedSpace
+private theorem factZTIKAZHRLJKJ : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicPO62FX7M2V75 _ _ _ factEJMOCWSPVG67 factBGGY72IJ24LJ (fun _ _ ↦ «conditional_rule.path-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factPVE57XPBNU6D : ¬(LocallyConnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicQ2XM2R4GORBT _ _ _ _ fact2CV4QRNUVFHW factEJMOCWSPVG67 factBGGY72IJ24LJ (fun _ _ _ ↦ «conditional_rule.connected-locally-connected-scattered-implies-strongly-connected» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factYID3BIRYSFX2 : ¬(LocallyPathConnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factPVE57XPBNU6D (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factADLC43W3PFVL : ¬(TotallySeparatedSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factBKOFVSTMIPZ7 (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factXMO33QD5DNNA : ¬(CompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop) := TopologyByExample.CompactParacompactProfiles.scatteredOmegaOneDoubleTop_not_compactSpace
+private theorem factPTG5QBCTF7NB : ¬(IndiscreteTopology TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factXMO33QD5DNNA (fun _ ↦ «conditional_rule.indiscrete-implies-compact» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factWBAZ5KCGXTAF : ¬(ZeroDimensionalSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogic35ABAMOZBBM3 _ _ _ fact2CV4QRNUVFHW factPTG5QBCTF7NB (fun _ _ ↦ «conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factROQLDIH3UB6H : FirstCountableTopology TopologyByExample.ScatteredOmegaOneDoubleTop := TopologyByExample.ScatteredOmegaOneDoubleTop.firstCountableTopology
+private theorem factSZIUQG5BDNJG : ¬(∀ S : Set (Set TopologyByExample.ScatteredOmegaOneDoubleTop), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.ScatteredOmegaOneDoubleTop.not_ccc
+private theorem factZDADGMQHU644 : ¬(TopologicalSpace.SeparableSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factSZIUQG5BDNJG (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem fact4DI6ZT3APIBE : ¬(SecondCountableTopology TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicHSOW4744KAQM _ _ factZDADGMQHU644 (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factQP46ER4II7WP : CountablyCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop := TopologyByExample.ScatteredOmegaOneDoubleTop.countablyCompactSpace
+private theorem factBXQ3DN5WUXZX : ¬(LindelofSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factQP46ER4II7WP factXMO33QD5DNNA (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factG2P2336BUWSP : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicHSOW4744KAQM _ _ factCVYJZD4T3FQT (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factJCBKXMVWFBPY : ¬(SigmaCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop) :=
+  propLogicBTI3WTX5LYSO _ _ factBXQ3DN5WUXZX (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factMMI5JFTIQKLO : FrechetUrysohnSpace TopologyByExample.ScatteredOmegaOneDoubleTop :=
+  propLogic2ONNXVYZFURY _ _ factROQLDIH3UB6H (fun _ ↦ «conditional_rule.first-countable-implies-frechet-urysohn» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factYRYECIRYXOMF : SequentialSpace TopologyByExample.ScatteredOmegaOneDoubleTop :=
+  propLogic2ONNXVYZFURY _ _ factMMI5JFTIQKLO (fun _ ↦ «conditional_rule.frechet-urysohn-implies-sequential» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem factGEZ65HLZ5HFD : SeqCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop :=
+  propLogicIRMZMUXRMMDI _ _ _ factYRYECIRYXOMF factQP46ER4II7WP (fun _ _ ↦ «conditional_rule.sequential-countably-compact-implies-sequentially-compact» (X := (TopologyByExample.ScatteredOmegaOneDoubleTop)))
+private theorem fact5BBMWJPJEPLN : ¬(WeaklyLocallyCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop) := TopologyByExample.ScatteredOmegaOneDoubleTop.not_weaklyLocallyCompactSpace
+private theorem factITWCIWIYDWPI : T0Space TopologyByExample.OmegaOneTailComb := TopologyByExample.OmegaOneTailComb.t0Space
+private theorem factOPPE5VXOR7XN : TopologyByExample.UltraconnectedSpace TopologyByExample.OmegaOneTailComb := TopologyByExample.OmegaOneTailComb.ultraconnectedSpace
+private theorem factRE6VNV4HF7KH : ¬(CompactSpace TopologyByExample.OmegaOneTailComb) := TopologyByExample.OmegaOneTailComb.not_compactSpace
+private theorem fact25KGDPZEM2XR : ¬(TopologyByExample.HasClosedPoint TopologyByExample.OmegaOneTailComb) :=
+  propLogic7P4VMALEVM6E _ _ _ factOPPE5VXOR7XN factRE6VNV4HF7KH (fun _ _ ↦ «conditional_rule.ultraconnected-has-closed-point-implies-compact» (X := (TopologyByExample.OmegaOneTailComb)))
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+private theorem conditionQVRG6KD4M3JI : Nonempty TopologyByExample.OmegaOneTailComb := by
+  have h11122 : Nonempty TopologyByExample.OmegaOneTailComb := TopologyByExample.OmegaOneTailComb.nonempty
+  exact h11122
+private theorem fact5MXXBZK7V4RZ : ¬(T1Space TopologyByExample.OmegaOneTailComb) :=
+  have _h11123 : Nonempty TopologyByExample.OmegaOneTailComb := conditionQVRG6KD4M3JI
+  propLogicBTI3WTX5LYSO _ _ fact25KGDPZEM2XR (fun _ ↦ «conditional_rule.t1-nonempty-implies-has-closed-point» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factYOR6QYIDH4HH : WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailComb := TopologyByExample.RightOrderOmegaOneTailClosures.Comb.weaklyLocallyCompact
+private theorem factXGATGFPKAL4S : ¬(TopologyByExample.LocallyRelativelyCompactSpace TopologyByExample.OmegaOneTailComb) := TopologyByExample.RightOrderOmegaOneTail.not_locallyRelativelyCompactSpace
+private theorem factNRFJPB3FZ2H6 : ¬(TopologyByExample.KCSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicNDFIW4KYMVYV _ _ _ factYOR6QYIDH4HH factXGATGFPKAL4S (fun _ _ ↦ «conditional_rule.weakly-locally-compact-kc-implies-locally-relatively-compact» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factKCNOXDBYSMSC : ¬(T2Space TopologyByExample.OmegaOneTailComb) :=
+  propLogicBTI3WTX5LYSO _ _ factNRFJPB3FZ2H6 (fun _ ↦ «conditional_rule.t2-implies-kc» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factDRBKECXTNGBT : ¬(T25Space TopologyByExample.OmegaOneTailComb) :=
+  propLogicBTI3WTX5LYSO _ _ factKCNOXDBYSMSC (fun _ ↦ «conditional_rule.urysohn-implies-t2» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factOLFED2734TZN : ¬(TopologyByExample.SemiregularSpace TopologyByExample.OmegaOneTailComb) := TopologyByExample.RightOrderOmegaOneTail.not_semiregularSpace
+private theorem factNNCE3GPIAMNR : ¬(RegularSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicHSOW4744KAQM _ _ factOLFED2734TZN (fun _ ↦ «conditional_rule.regular-implies-semiregular» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem fact5BTIEYY7DHCY : ¬(CompletelyRegularSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicHSOW4744KAQM _ _ factNNCE3GPIAMNR (fun _ ↦ «conditional_rule.completely-regular-implies-regular» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factZ6GQCKRBVSV3 : CompletelyNormalSpace TopologyByExample.OmegaOneTailComb := TopologyByExample.OmegaOneTailComb.completelyNormalSpace
+private theorem fact2DK2BC55CYRO : NormalSpace TopologyByExample.OmegaOneTailComb :=
+  propLogic2ONNXVYZFURY _ _ factZ6GQCKRBVSV3 (fun _ ↦ «conditional_rule.completely-normal-implies-normal» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factTXOOGJ23FUE7 : ¬(IndiscreteTopology TopologyByExample.OmegaOneTailComb) :=
+  propLogicBTI3WTX5LYSO _ _ factRE6VNV4HF7KH (fun _ ↦ «conditional_rule.indiscrete-implies-compact» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factO5JGFIWYG7TD : ¬(R0Space TopologyByExample.OmegaOneTailComb) :=
+  propLogic7P4VMALEVM6E _ _ _ factOPPE5VXOR7XN factTXOOGJ23FUE7 (fun _ _ ↦ «conditional_rule.ultraconnected-r0-implies-indiscrete» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factADJJDN7CIPES : ¬(PerfectlyNormalSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicHSOW4744KAQM _ _ factO5JGFIWYG7TD (fun _ ↦ «conditional_rule.perfectly-normal-implies-r0» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem fact6POU76JE727I : TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOneTailComb :=
+  propLogicOVQ5B3QYRHE2 _ _ factOPPE5VXOR7XN (fun _ ↦ «conditional_rule.ultraconnected-implies-path-connected» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factQ7S7LHTM34UC : PreconnectedSpace TopologyByExample.OmegaOneTailComb :=
+  propLogicOVQ5B3QYRHE2 _ _ fact6POU76JE727I (fun _ ↦ «conditional_rule.path-connected-implies-connected» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factOLENYDULD7FA : ¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailComb) := TopologyByExample.OmegaOneTailComb.not_locallyConnectedSpace
+private theorem fact2TKY4SRBIYBI : ¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicBTI3WTX5LYSO _ _ factOLENYDULD7FA (fun _ ↦ «conditional_rule.locally-path-connected-implies-locally-connected» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem fact22RZ5EMA5AXN : ¬(TopologyByExample.HasCountableDispersionSet TopologyByExample.OmegaOneTailComb) := TopologyByExample.RightOrderOmegaOneTail.not_hasCountableDispersionSet
+private theorem factCWMHGETE5DBS : ¬(TotallyDisconnectedSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicBTI3WTX5LYSO _ _ fact22RZ5EMA5AXN (fun _ ↦ «conditional_rule.totally-disconnected-implies-countable-dispersion-set» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factFK5A75SPJ7QZ : ¬(TotallySeparatedSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicBTI3WTX5LYSO _ _ factCWMHGETE5DBS (fun _ ↦ «conditional_rule.totally-separated-implies-totally-disconnected» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factMPPGIQ6MVTN6 : ContractibleSpace TopologyByExample.OmegaOneTailComb := TopologyByExample.RightOrderOmegaOneTail.contractible
+private theorem fact4L533SJ4HKHT : TopologyByExample.LocalHomotopy.WeakContractible (TopologyByExample.OmegaOneTailComb) :=
+  propLogic2ONNXVYZFURY _ _ factMPPGIQ6MVTN6 (fun _ ↦ «conditional_rule.contractible-implies-weakly-contractible» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factEE2PQK7Q7LNY : ¬(TopologyByExample.FinitelyManyOrbitsSpace TopologyByExample.OmegaOneTailComb) := TopologyByExample.RightOrderOmegaOneTail.not_finitelyManyOrbits
+private theorem factAVUGVRDOPD2E : ¬(TopologyByExample.HomogeneousSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicBTI3WTX5LYSO _ _ factEE2PQK7Q7LNY (fun _ ↦ «conditional_rule.homogeneous-implies-finitely-many-orbits» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factQRWW7RVTLMDC : ¬(ZeroDimensionalSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicHXGCY2TARWSJ _ _ _ fact4L533SJ4HKHT factAVUGVRDOPD2E (fun h1 _ ↦ «conditional_rule.weakly-contractible-zero-dimensional-implies-homogeneous» (X := (TopologyByExample.OmegaOneTailComb)) (h1 := h1))
+private theorem factVYNRSS3EVKVX : FirstCountableTopology TopologyByExample.OmegaOneTailComb := TopologyByExample.RightOrderOmegaOneTailClosures.Comb.firstCountable
+private theorem factZUJXUVKZCHJJ : CountablyCompactSpace TopologyByExample.OmegaOneTailComb := TopologyByExample.OmegaOneTailComb.countablyCompactSpace
+private theorem fact2QWFM57XTSFM : ¬(LindelofSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogic4Y7JZ2XRXGXJ _ _ _ factZUJXUVKZCHJJ factRE6VNV4HF7KH (fun _ _ ↦ «conditional_rule.lindelof-countably-compact-implies-compact» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factZFV57JGNHGMI : ¬(SecondCountableTopology TopologyByExample.OmegaOneTailComb) :=
+  propLogicBTI3WTX5LYSO _ _ fact2QWFM57XTSFM (fun _ ↦ «conditional_rule.second-countable-implies-lindelof» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factSZ3M4VN22MMD : TopologicalSpace.SeparableSpace TopologyByExample.OmegaOneTailComb := TopologyByExample.RightOrderOmegaOneTailClosures.Comb.separable
+private theorem factDWKPWCYV4X6C : SeqCompactSpace TopologyByExample.OmegaOneTailComb := TopologyByExample.OpenProblems.Solutions.TailSweep.seqCompact
+private theorem fact3L4UF33FYIUS : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogic4UB2S7LKD7V7 _ _ _ factDWKPWCYV4X6C factRE6VNV4HF7KH (fun _ _ ↦ «conditional_rule.metrizable-sequentially-compact-implies-compact» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factDVVRFIIJIC62 : ¬(SigmaCompactSpace TopologyByExample.OmegaOneTailComb) :=
+  propLogicBTI3WTX5LYSO _ _ fact2QWFM57XTSFM (fun _ ↦ «conditional_rule.sigma-compact-implies-lindelof» (X := (TopologyByExample.OmegaOneTailComb)))
+private theorem factBYQ6JQZZIM77 : ¬(PerfectlyNormalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogic35ABAMOZBBM3 _ _ _ fact36ZBVQ2HPS55 factIH4FMAZ4CZK3 (fun _ _ ↦ «conditional_rule.countably-compact-perfectly-normal-implies-first-countable» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factVEIRN5XTOZQW : TotallyDisconnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff :=
+  propLogicVXPYTCAQVOBL _ _ _ factIIZGDWD2STOB factIEOLGA4SNWGO (fun _ _ ↦ «conditional_rule.scattered-t1-implies-totally-disconnected» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factOHGCMN2SQ6CH : ¬(TotallySeparatedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicHSOW4744KAQM _ _ factJ46EDBE4D2QT (fun _ ↦ «conditional_rule.totally-separated-implies-urysohn» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factLYPEJUS47PNW : ¬(ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicCEAWPNL42FWE _ _ _ factHOVEAG6EKO2Q factOHGCMN2SQ6CH (fun _ _ ↦ «conditional_rule.zero-dimensional-t0-implies-totally-separated» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factAM7SV3LLY5XJ : ¬(DiscreteTopology TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicHSOW4744KAQM _ _ factLYPEJUS47PNW (fun _ ↦ «conditional_rule.discrete-implies-zero-dimensional» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factTCOA2I4UENLX : ¬(PreconnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicT6Q6UI2ZKA6R _ _ _ factVEIRN5XTOZQW factAM7SV3LLY5XJ (fun _ _ ↦ «conditional_rule.connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem fact2TKJTKUQ73DH : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff :=
+  propLogic2ONNXVYZFURY _ _ factVEIRN5XTOZQW (fun _ ↦ «conditional_rule.totally-disconnected-implies-totally-path-disconnected» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem fact4E5Z4XGIPZTK : ¬(∀ S : Set (Set TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) := TopologyByExample.OpenProblemSpacesMainClosures.seqCompactNonUrysohnHausdorff_not_ccc
+private theorem factANN2LS33PWN6 : ¬(TopologicalSpace.NoetherianSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicBTI3WTX5LYSO _ _ fact4E5Z4XGIPZTK (fun _ ↦ «conditional_rule.noetherian-implies-ccc» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factJGP6HDIURGAL : ¬(Finite TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicHSOW4744KAQM _ _ factANN2LS33PWN6 (fun _ ↦ «conditional_rule.finite-implies-noetherian» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factRW2ZJ4E5N2BD : ¬(Subsingleton TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicBTI3WTX5LYSO _ _ factJGP6HDIURGAL (fun _ ↦ «conditional_rule.subsingleton-implies-finite» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factQXW6PLQHR4PH : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicNDFIW4KYMVYV _ _ _ fact2TKJTKUQ73DH factRW2ZJ4E5N2BD (fun _ _ ↦ «conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factN7QN6DBQWDYZ : ¬(LocallyConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogic4UB2S7LKD7V7 _ _ _ factVEIRN5XTOZQW factAM7SV3LLY5XJ (fun _ _ ↦ «conditional_rule.locally-connected-totally-disconnected-implies-discrete» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factPW74Y7RO7XQE : ¬(LocallyPathConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogic7P4VMALEVM6E _ _ _ fact2TKJTKUQ73DH factAM7SV3LLY5XJ (fun _ _ ↦ «conditional_rule.totally-path-disconnected-locally-path-connected-implies-discrete» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factPDZC4J4Y5S6N : ¬(TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicBTI3WTX5LYSO _ _ fact4E5Z4XGIPZTK (fun _ ↦ «conditional_rule.separable-implies-countable-chain-condition» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factXVOHRPTRLTXS : ¬(SecondCountableTopology TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicHSOW4744KAQM _ _ factPDZC4J4Y5S6N (fun _ ↦ «conditional_rule.second-countable-implies-separable» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
+private theorem factKI2NY5VWGOK4 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) :=
+  propLogicHSOW4744KAQM _ _ factVHT35BANJBQZ (fun _ ↦ «conditional_rule.metrizable-implies-regular» (X := (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)))
 -- 00001100000000000000000000: indiscrete-loop-blowup(deleted-dieudonne-plank)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -14332,4 +14552,52 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow3127 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (58982527 : Nat).testBit i.val) :=
   ⟨((TopologyByExample.SineInsertionConstruction.Space) × (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence)), inferInstance, realises3127⟩
+-- 00000011011000001010000111: omega-one-tail-rationals-indiscrete
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3180 : (¬(T0Space TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(T1Space TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(T2Space TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(T25Space TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(RegularSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(CompletelyRegularSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (NormalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) ∧ (CompletelyNormalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) ∧ (¬(PerfectlyNormalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (PreconnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) ∧ (¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(TotallySeparatedSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (FirstCountableTopology TopologyByExample.OmegaOneTailRationalsIndiscrete) ∧ (¬(SecondCountableTopology TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) ∧ (¬(LindelofSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(CompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (¬(SigmaCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete)) ∧ (CountablyCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) ∧ (SeqCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) ∧ (WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailRationalsIndiscrete) := ⟨factAUI2AGHBW6RP, factU6OSCY6FE5LO, factMYOTTUQDZP7Z, factYXJFDHWHOPCK, factZDJAAXKVFCF7, factQVTZRL3456IP, factTZ3ZCU3ZDR4V, factMD2EWHF44V44, factLBDJICXKDOUD, factNRPHUQD42CFZ, factVDBESDU6QSF6, factB42J5SJFLTUH, fact5FIRQOVKQM3M, factSQN4QMHZIBFJ, factOTLC26TEPUBN, factS2775KTQTSGD, factEZHFICH3PLR7, factN3663KSU7OX3, factXEF2S5E7DKLH, factHOED7H4L2J6O, factRJDXMDT6FCHS, fact565BHESKFMIQ, factUFBL732BHBMN, factOVBTEIEZUIIW, factY2TQ4TOOJZHF, factBGUUPNUCD2G6⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3180 : Core.studyRow (TopologyByExample.OmegaOneTailRationalsIndiscrete) = (fun i ↦ (59049664 : Nat).testBit i.val) :=
+  Core.mk_realises 59049664 (dec_false factAUI2AGHBW6RP) (dec_false factU6OSCY6FE5LO) (dec_false factMYOTTUQDZP7Z) (dec_false factYXJFDHWHOPCK) (dec_false factZDJAAXKVFCF7) (dec_false factQVTZRL3456IP) (dec_true factTZ3ZCU3ZDR4V) (dec_true factMD2EWHF44V44) (dec_false factLBDJICXKDOUD) (dec_true factNRPHUQD42CFZ) (dec_true factVDBESDU6QSF6) (dec_false factB42J5SJFLTUH) (dec_false fact5FIRQOVKQM3M) (dec_false factSQN4QMHZIBFJ) (dec_false factOTLC26TEPUBN) (dec_false factS2775KTQTSGD) (dec_true factEZHFICH3PLR7) (dec_false factN3663KSU7OX3) (dec_true factXEF2S5E7DKLH) (dec_false factHOED7H4L2J6O) (dec_false factRJDXMDT6FCHS) (dec_false fact565BHESKFMIQ) (dec_false factUFBL732BHBMN) (dec_true factOVBTEIEZUIIW) (dec_true factY2TQ4TOOJZHF) (dec_true factBGUUPNUCD2G6)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3180 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (59049664 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.OmegaOneTailRationalsIndiscrete), inferInstance, realises3180⟩
+-- 10000000010000001000000110: scattered-omega-one-double-top
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3184 : (T0Space TopologyByExample.ScatteredOmegaOneDoubleTop) ∧ (¬(T1Space TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(T2Space TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(T25Space TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(RegularSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(CompletelyRegularSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(NormalSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(CompletelyNormalSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (PreconnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(LocallyConnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(TotallySeparatedSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (FirstCountableTopology TopologyByExample.ScatteredOmegaOneDoubleTop) ∧ (¬(SecondCountableTopology TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(LindelofSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(CompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (¬(SigmaCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) ∧ (CountablyCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop) ∧ (SeqCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop) ∧ (¬(WeaklyLocallyCompactSpace TopologyByExample.ScatteredOmegaOneDoubleTop)) := ⟨fact52BCXCDG4ZJK, fact35RX6FV6SA3M, factFZMJDWZZXKBY, fact4UMOIW6VDTYG, factCVYJZD4T3FQT, factKI3TAUS6CDSH, factHYLHD5PKZE6N, factKEUTGEQEPPRZ, factGJ2OWS6YTB7T, fact2CV4QRNUVFHW, factZTIKAZHRLJKJ, factPVE57XPBNU6D, factYID3BIRYSFX2, factBKOFVSTMIPZ7, factADLC43W3PFVL, factWBAZ5KCGXTAF, factROQLDIH3UB6H, fact4DI6ZT3APIBE, factZDADGMQHU644, factBXQ3DN5WUXZX, factG2P2336BUWSP, factXMO33QD5DNNA, factJCBKXMVWFBPY, factQP46ER4II7WP, factGEZ65HLZ5HFD, fact5BBMWJPJEPLN⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3184 : Core.studyRow (TopologyByExample.ScatteredOmegaOneDoubleTop) = (fun i ↦ (25231873 : Nat).testBit i.val) :=
+  Core.mk_realises 25231873 (dec_true fact52BCXCDG4ZJK) (dec_false fact35RX6FV6SA3M) (dec_false factFZMJDWZZXKBY) (dec_false fact4UMOIW6VDTYG) (dec_false factCVYJZD4T3FQT) (dec_false factKI3TAUS6CDSH) (dec_false factHYLHD5PKZE6N) (dec_false factKEUTGEQEPPRZ) (dec_false factGJ2OWS6YTB7T) (dec_true fact2CV4QRNUVFHW) (dec_false factZTIKAZHRLJKJ) (dec_false factPVE57XPBNU6D) (dec_false factYID3BIRYSFX2) (dec_false factBKOFVSTMIPZ7) (dec_false factADLC43W3PFVL) (dec_false factWBAZ5KCGXTAF) (dec_true factROQLDIH3UB6H) (dec_false fact4DI6ZT3APIBE) (dec_false factZDADGMQHU644) (dec_false factBXQ3DN5WUXZX) (dec_false factG2P2336BUWSP) (dec_false factXMO33QD5DNNA) (dec_false factJCBKXMVWFBPY) (dec_true factQP46ER4II7WP) (dec_true factGEZ65HLZ5HFD) (dec_false fact5BBMWJPJEPLN)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3184 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (25231873 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.ScatteredOmegaOneDoubleTop), inferInstance, realises3184⟩
+-- 10000011011000001010000111: omega-one-tail-comb
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3190 : (T0Space TopologyByExample.OmegaOneTailComb) ∧ (¬(T1Space TopologyByExample.OmegaOneTailComb)) ∧ (¬(T2Space TopologyByExample.OmegaOneTailComb)) ∧ (¬(T25Space TopologyByExample.OmegaOneTailComb)) ∧ (¬(RegularSpace TopologyByExample.OmegaOneTailComb)) ∧ (¬(CompletelyRegularSpace TopologyByExample.OmegaOneTailComb)) ∧ (NormalSpace TopologyByExample.OmegaOneTailComb) ∧ (CompletelyNormalSpace TopologyByExample.OmegaOneTailComb) ∧ (¬(PerfectlyNormalSpace TopologyByExample.OmegaOneTailComb)) ∧ (PreconnectedSpace TopologyByExample.OmegaOneTailComb) ∧ (TopologyByExample.PathPreconnectedSpace TopologyByExample.OmegaOneTailComb) ∧ (¬(LocallyConnectedSpace TopologyByExample.OmegaOneTailComb)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.OmegaOneTailComb)) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.OmegaOneTailComb)) ∧ (¬(TotallySeparatedSpace TopologyByExample.OmegaOneTailComb)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.OmegaOneTailComb)) ∧ (FirstCountableTopology TopologyByExample.OmegaOneTailComb) ∧ (¬(SecondCountableTopology TopologyByExample.OmegaOneTailComb)) ∧ (TopologicalSpace.SeparableSpace TopologyByExample.OmegaOneTailComb) ∧ (¬(LindelofSpace TopologyByExample.OmegaOneTailComb)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.OmegaOneTailComb)) ∧ (¬(CompactSpace TopologyByExample.OmegaOneTailComb)) ∧ (¬(SigmaCompactSpace TopologyByExample.OmegaOneTailComb)) ∧ (CountablyCompactSpace TopologyByExample.OmegaOneTailComb) ∧ (SeqCompactSpace TopologyByExample.OmegaOneTailComb) ∧ (WeaklyLocallyCompactSpace TopologyByExample.OmegaOneTailComb) := ⟨factITWCIWIYDWPI, fact5MXXBZK7V4RZ, factKCNOXDBYSMSC, factDRBKECXTNGBT, factNNCE3GPIAMNR, fact5BTIEYY7DHCY, fact2DK2BC55CYRO, factZ6GQCKRBVSV3, factADJJDN7CIPES, factQ7S7LHTM34UC, fact6POU76JE727I, factOLENYDULD7FA, fact2TKY4SRBIYBI, factCWMHGETE5DBS, factFK5A75SPJ7QZ, factQRWW7RVTLMDC, factVYNRSS3EVKVX, factZFV57JGNHGMI, factSZ3M4VN22MMD, fact2QWFM57XTSFM, fact3L4UF33FYIUS, factRE6VNV4HF7KH, factDVVRFIIJIC62, factZUJXUVKZCHJJ, factDWKPWCYV4X6C, factYOR6QYIDH4HH⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3190 : Core.studyRow (TopologyByExample.OmegaOneTailComb) = (fun i ↦ (59049665 : Nat).testBit i.val) :=
+  Core.mk_realises 59049665 (dec_true factITWCIWIYDWPI) (dec_false fact5MXXBZK7V4RZ) (dec_false factKCNOXDBYSMSC) (dec_false factDRBKECXTNGBT) (dec_false factNNCE3GPIAMNR) (dec_false fact5BTIEYY7DHCY) (dec_true fact2DK2BC55CYRO) (dec_true factZ6GQCKRBVSV3) (dec_false factADJJDN7CIPES) (dec_true factQ7S7LHTM34UC) (dec_true fact6POU76JE727I) (dec_false factOLENYDULD7FA) (dec_false fact2TKY4SRBIYBI) (dec_false factCWMHGETE5DBS) (dec_false factFK5A75SPJ7QZ) (dec_false factQRWW7RVTLMDC) (dec_true factVYNRSS3EVKVX) (dec_false factZFV57JGNHGMI) (dec_true factSZ3M4VN22MMD) (dec_false fact2QWFM57XTSFM) (dec_false fact3L4UF33FYIUS) (dec_false factRE6VNV4HF7KH) (dec_false factDVVRFIIJIC62) (dec_true factZUJXUVKZCHJJ) (dec_true factDWKPWCYV4X6C) (dec_true factYOR6QYIDH4HH)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3190 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (59049665 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.OmegaOneTailComb), inferInstance, realises3190⟩
+-- 11100000000001000000000110: seq-compact-non-urysohn-hausdorff
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness3193 : (T0Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) ∧ (T1Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) ∧ (T2Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) ∧ (¬(T25Space TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(RegularSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(CompletelyRegularSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(NormalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(CompletelyNormalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(PreconnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(LocallyConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (TotallyDisconnectedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) ∧ (¬(TotallySeparatedSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(FirstCountableTopology TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(SecondCountableTopology TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(TopologicalSpace.SeparableSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(LindelofSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(CompactSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (¬(SigmaCompactSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) ∧ (CountablyCompactSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) ∧ (SeqCompactSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) ∧ (¬(WeaklyLocallyCompactSpace TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff)) := ⟨factHOVEAG6EKO2Q, factIEOLGA4SNWGO, factW4ZVEV5MBST4, factJ46EDBE4D2QT, factVHT35BANJBQZ, factBXE2YJSEPZCD, factEGHQ5EIVKGKU, factK7L7QFULMCKU, factBYQ6JQZZIM77, factTCOA2I4UENLX, factQXW6PLQHR4PH, factN7QN6DBQWDYZ, factPW74Y7RO7XQE, factVEIRN5XTOZQW, factOHGCMN2SQ6CH, factLYPEJUS47PNW, factIH4FMAZ4CZK3, factXVOHRPTRLTXS, factPDZC4J4Y5S6N, fact43RADFITS57V, factKI2NY5VWGOK4, factEYU3GZBJHFGZ, factIKFXXWCG4EUQ, fact36ZBVQ2HPS55, factXIJ5EUFVEKIA, factCAJZMLNCEOXV⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises3193 : Core.studyRow (TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff) = (fun i ↦ (25174023 : Nat).testBit i.val) :=
+  Core.mk_realises 25174023 (dec_true factHOVEAG6EKO2Q) (dec_true factIEOLGA4SNWGO) (dec_true factW4ZVEV5MBST4) (dec_false factJ46EDBE4D2QT) (dec_false factVHT35BANJBQZ) (dec_false factBXE2YJSEPZCD) (dec_false factEGHQ5EIVKGKU) (dec_false factK7L7QFULMCKU) (dec_false factBYQ6JQZZIM77) (dec_false factTCOA2I4UENLX) (dec_false factQXW6PLQHR4PH) (dec_false factN7QN6DBQWDYZ) (dec_false factPW74Y7RO7XQE) (dec_true factVEIRN5XTOZQW) (dec_false factOHGCMN2SQ6CH) (dec_false factLYPEJUS47PNW) (dec_false factIH4FMAZ4CZK3) (dec_false factXVOHRPTRLTXS) (dec_false factPDZC4J4Y5S6N) (dec_false fact43RADFITS57V) (dec_false factKI2NY5VWGOK4) (dec_false factEYU3GZBJHFGZ) (dec_false factIKFXXWCG4EUQ) (dec_true fact36ZBVQ2HPS55) (dec_true factXIJ5EUFVEKIA) (dec_false factCAJZMLNCEOXV)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow3193 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (25174023 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.OpenProblemFrontierSpaces.SeqCompactNonUrysohnHausdorff), inferInstance, realises3193⟩
 end TopologyByExample.Slices.OtherProperties.Witnesses

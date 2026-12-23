@@ -6,13 +6,16 @@ proof of the full canonical statement determine what is usable by discovery.
 from __future__ import annotations
 
 from collections import defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import threading
 
 from . import REPO_ROOT
 from .content import Value, space_requirements, space_row
@@ -25,6 +28,10 @@ from .open_problems import DEFAULT_CATALOGUE_PATH
 from .relational import implications
 
 LEAN = REPO_ROOT / 'lean'
+LEAN_LIB_DIR = LEAN / '.lake/build/lib/lean'
+_ORIG_SUBPROCESS_RUN = subprocess.run
+_ERROR_LINE_RE = re.compile(r':(\d+):\d+:\s*error(?:\([^)]*\))?:')
+_PROOF_ERR_RE = re.compile(r'Discovery\.Proof(\d+)\.')
 # Scratch certificates spanning the whole catalogue need both independent roots.
 CATALOGUE_IMPORTS = ('TopologyByExample', 'TopologyByExample.OpenProblems')
 CARDINALS = 'TopologyByExample.Cardinals.Inequalities'
@@ -241,51 +248,257 @@ def certificate(content, rule):
     return Certificate(digest(asdict(rule)), rule.imports, rule.render(content, 'result'), 'result')
 
 
-def render(batch):
+def render_with_spans(batch) -> tuple[str, list[tuple[int, int]], tuple[str, ...]]:
+    """Render a batch and return (source, 1-indexed inclusive spans, sorted imports)."""
     imports = {'TopologyByExample.Crosswalk.AssertDecl'}
     for cert in batch:
         imports.update(cert.imports)
-    text = HEADER + ''.join(f'import {m}\n' for m in sorted(imports)) + DOC
+    sorted_imports = tuple(sorted(imports))
+    head = HEADER + ''.join(f'import {m}\n' for m in sorted_imports) + DOC
+    lines = head.splitlines()
+    spans: list[tuple[int, int]] = []
     for i, cert in enumerate(batch):
-        text += (f'\nnamespace Discovery.Proof{i}\n{cert.body}\n'
-                 f'assert_standard_axioms {cert.theorem}\nend Discovery.Proof{i}\n')
-    return text
+        lines.append('')
+        start = len(lines) + 1
+        lines.append(f'namespace Discovery.Proof{i}')
+        lines.extend(cert.body.splitlines())
+        lines.append(f'assert_standard_axioms {cert.theorem}')
+        lines.append(f'end Discovery.Proof{i}')
+        spans.append((start, len(lines)))
+    return '\n'.join(lines) + '\n', spans, sorted_imports
+
+
+def render(batch):
+    return render_with_spans(batch)[0]
+
+
+def _failing_indices(log: str, path: Path, spans: list[tuple[int, int]]) -> set[int]:
+    """Identify failing Discovery.Proof<i> indices from Lean diagnostic output."""
+    bad: set[int] = set()
+    name = path.name
+    full = str(path)
+    for line in log.splitlines():
+        if 'error' not in line:
+            continue
+        if (full in line or name in line) and (m := _ERROR_LINE_RE.search(line)):
+            lineno = int(m.group(1))
+            for i, (start, end) in enumerate(spans):
+                if start <= lineno <= end:
+                    bad.add(i)
+                    break
+        if 'error:' in line:
+            for m in _PROOF_ERR_RE.finditer(line):
+                idx = int(m.group(1))
+                if idx < len(spans):
+                    bad.add(idx)
+    return bad
+
+
+def _default_jobs() -> int:
+    env = os.environ.get('TBX_THEORY_JOBS')
+    if env:
+        return max(1, int(env))
+    return min(6, max(1, (os.cpu_count() or 4) // 2))
+
+
+def _split_balanced(items: list, chunk_size: int = 24, max_shards: int = 24) -> list[list]:
+    n = len(items)
+    n_shards = min(max_shards, max(1, (n + chunk_size - 1) // chunk_size))
+    q, r = divmod(n, n_shards)
+    shards, pos = [], 0
+    for k in range(n_shards):
+        end = pos + q + (1 if k < r else 0)
+        if pos < end:
+            shards.append(items[pos:end])
+        pos = end
+    return shards
 
 
 class Checker:
-    """Check independent batches. Bisect a failure so it cannot poison its neighbours."""
-    def __init__(self, output: Path):
+    """Check independent batches with error-parsed pruning, parallelism, and pass caching."""
+    def __init__(self, output: Path, jobs: int | None = None):
         self.output = output.resolve()
         self.output.mkdir(parents=True, exist_ok=True)
+        self.jobs = _default_jobs() if jobs is None else max(1, jobs)
         self.cell_modules = {}
         self.files = {}
         self.errors = {}
+        self._lock = threading.Lock()
+        self._lean_env: tuple[str, dict[str, str]] | bool | None = None
+        self._pass_cache_path = self.output / '.pass_cache.json'
+        self._pass_cache: dict[str, dict[str, str]] = self._load_pass_cache()
+        self._cache_dirty = False
 
-    def check(self, batch, stem):
-        if not batch:
+    def _effective_jobs(self) -> int:
+        return 1 if subprocess.run is not _ORIG_SUBPROCESS_RUN else self.jobs
+
+    def _load_pass_cache(self) -> dict[str, dict[str, str]]:
+        if not self._pass_cache_path.is_file():
+            return {}
+        try:
+            data = json.loads(self._pass_cache_path.read_text())
+            return data if isinstance(data, dict) else {}
+        except (OSError, json.JSONDecodeError):
+            return {}
+
+    def save_pass_cache(self) -> None:
+        with self._lock:
+            if not self._cache_dirty:
+                return
+            payload = json.dumps(self._pass_cache, sort_keys=True)
+            self._cache_dirty = False
+        tmp = self._pass_cache_path.with_suffix('.tmp')
+        tmp.write_text(payload)
+        tmp.replace(self._pass_cache_path)
+
+    def _resolve_lean_env(self) -> tuple[str, dict[str, str]] | None:
+        if subprocess.run is not _ORIG_SUBPROCESS_RUN:
+            return None
+        with self._lock:
+            if self._lean_env is not None:
+                return None if self._lean_env is False else self._lean_env
+            proc = _ORIG_SUBPROCESS_RUN(
+                ['lake', 'env', 'sh', '-c', 'command -v lean; printf "\\0"; env -0'],
+                cwd=LEAN, capture_output=True, text=True, check=False,
+            )
+            if proc.returncode != 0 or '\0' not in proc.stdout:
+                self._lean_env = False
+                return None
+            lean_part, env_part = proc.stdout.split('\0', 1)
+            lean_bin = lean_part.strip()
+            env_dict: dict[str, str] = {}
+            for entry in env_part.split('\0'):
+                if '=' in entry:
+                    k, v = entry.split('=', 1)
+                    env_dict[k] = v
+            if not lean_bin or 'LEAN_PATH' not in env_dict:
+                self._lean_env = False
+                return None
+            self._lean_env = (lean_bin, env_dict)
+            return self._lean_env
+
+    def run_lean(self, path: Path) -> subprocess.CompletedProcess:
+        """Run Lean on ``path``, reusing the resolved ``lake env`` when unpatched."""
+        resolved = self._resolve_lean_env()
+        if resolved is not None:
+            lean_bin, env_dict = resolved
+            return _ORIG_SUBPROCESS_RUN(
+                [lean_bin, '-DwarningAsError=true', str(path)],
+                cwd=LEAN, env=env_dict, capture_output=True, text=True,
+            )
+        return subprocess.run(
+            ['lake', 'env', 'lean', '-DwarningAsError=true', str(path)],
+            cwd=LEAN, capture_output=True, text=True,
+        )
+
+    def olean_fingerprint(self, imports) -> str | None:
+        h = sha256()
+        for mod in sorted(set(imports)):
+            olean = LEAN_LIB_DIR.joinpath(*mod.split('.')).with_suffix('.olean')
+            try:
+                st = olean.stat()
+            except OSError:
+                return None
+            h.update(f'{mod}:{st.st_mtime_ns}:{st.st_size}\n'.encode())
+        return h.hexdigest()
+
+    def cache_lookup(self, source: str, imports) -> dict[str, str] | None:
+        if subprocess.run is not _ORIG_SUBPROCESS_RUN:
+            return None
+        fp = self.olean_fingerprint(imports)
+        if fp is None:
+            return None
+        src_sha = sha256(source.encode()).hexdigest()
+        key = f'{src_sha}:{fp}'
+        with self._lock:
+            entry = self._pass_cache.get(key)
+        if not entry or entry.get('sha256') != src_sha:
+            return None
+        cached_path = self.output / entry['file']
+        try:
+            if sha256(cached_path.read_bytes()).hexdigest() != src_sha:
+                return None
+        except OSError:
+            return None
+        return entry
+
+    def cache_store(self, source: str, imports, filename: str) -> None:
+        if subprocess.run is not _ORIG_SUBPROCESS_RUN:
             return
+        fp = self.olean_fingerprint(imports)
+        if fp is None:
+            return
+        src_sha = sha256(source.encode()).hexdigest()
+        key = f'{src_sha}:{fp}'
+        with self._lock:
+            self._pass_cache[key] = dict(file=filename, sha256=src_sha)
+            self._cache_dirty = True
+
+    def _run_chunk(self, chunk: list[Certificate], stem: str) -> list[tuple[list[Certificate], str]]:
         path = self.output / (stem + '.lean')
-        source = render(batch)
+        source, spans, imports = render_with_spans(chunk)
+        hit = self.cache_lookup(source, imports)
+        if hit is not None:
+            with self._lock:
+                for i, cert in enumerate(chunk):
+                    self.files[cert.label] = dict(file=hit['file'], sha256=hit['sha256'],
+                                                  theorem=f'Discovery.Proof{i}.{cert.theorem}')
+            return []
         path.write_text(source)
-        proc = subprocess.run(['lake', 'env', 'lean', '-DwarningAsError=true', str(path)],
-                              cwd=LEAN, capture_output=True, text=True)
+        proc = self.run_lean(path)
         log = proc.stdout + proc.stderr
         path.with_suffix('.log').write_text(log)
         if 'object file' in log and 'does not exist' in log:
             raise RuntimeError(log[:2000])
         if proc.returncode == 0:
-            digest = sha256(source.encode()).hexdigest()
-            for i, cert in enumerate(batch):
-                self.files[cert.label] = dict(file=path.name, sha256=digest,
-                                              theorem=f'Discovery.Proof{i}.{cert.theorem}')
-        elif proc.returncode < 0:
+            src_sha = sha256(source.encode()).hexdigest()
+            with self._lock:
+                for i, cert in enumerate(chunk):
+                    self.files[cert.label] = dict(file=path.name, sha256=src_sha,
+                                                  theorem=f'Discovery.Proof{i}.{cert.theorem}')
+            self.cache_store(source, imports, path.name)
+            return []
+        if proc.returncode < 0:
             raise RuntimeError(f'Lean terminated by signal {-proc.returncode}, see {path}')
-        elif len(batch) == 1:
-            self.errors[batch[0].label] = dict(file=path.name, diagnostic=log[:2000])
+        if len(chunk) == 1:
+            with self._lock:
+                self.errors[chunk[0].label] = dict(file=path.name, diagnostic=log[:2000])
+            return []
+        bad = _failing_indices(log, path, spans)
+        if 0 < len(bad) < len(chunk):
+            good = [c for i, c in enumerate(chunk) if i not in bad]
+            follow = [(good, stem + 'G')]
+            for i in sorted(bad):
+                follow.append(([chunk[i]], f'{stem}E{i}'))
+            return follow
+        mid = len(chunk) // 2
+        return [(chunk[:mid], stem + 'L'), (chunk[mid:], stem + 'R')]
+
+    def check(self, batch, stem):
+        if not batch:
+            return
+        workers = self._effective_jobs()
+        items = list(batch)
+        if len(items) >= 32 and workers > 1:
+            items.sort(key=lambda c: tuple(sorted(c.imports)))
+            shards = _split_balanced(items, chunk_size=24, max_shards=max(workers * 4, 1))
+            frontier = [(shard, f'{stem}S{k}') for k, shard in enumerate(shards)]
         else:
-            mid = len(batch) // 2
-            self.check(batch[:mid], stem + 'L')
-            self.check(batch[mid:], stem + 'R')
+            frontier = [(items, stem)]
+        if workers == 1:
+            while frontier:
+                chunk, cstem = frontier.pop(0)
+                frontier = self._run_chunk(chunk, cstem) + frontier
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                while frontier:
+                    futures = [pool.submit(self._run_chunk, chunk, cstem)
+                               for chunk, cstem in frontier]
+                    next_frontier = []
+                    for fut in futures:
+                        next_frontier.extend(fut.result())
+                    frontier = next_frontier
+        self.save_pass_cache()
 
     def harvest(self, content, proposals):
         """Keep elaborated signatures as provenance. Never rely on the parser alone."""

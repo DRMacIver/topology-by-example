@@ -470,7 +470,7 @@ abbrev gDeltaPoints (X : Type u) [TopologicalSpace X] : Set X :=
 
 /-- A Tychonoff space `X` is Čech-complete if it is a `G_δ`-subset of `βX`. -/
 abbrev IsCechComplete (X : Type u) [TopologicalSpace X] : Prop :=
-  T35Space X ∧ IsGδ (range (stoneCechUnit : X → StoneCech X))
+  TopologyByExample.IsCechComplete X
 
 /-- A space `X` is pseudocomplete (Oxtoby / Aarts–Lutzer). -/
 abbrev IsPseudocomplete (X : Type u) [TopologicalSpace X] : Prop :=

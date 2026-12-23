@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.DefinitionsExt
+public import TopologyByExample.Theorems.TopologicalGroupDefinitions
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Theorems.Submetrizable
@@ -195,10 +196,7 @@ abbrev IsOmegaBalancedGroup (G : Type u) [Group G] [TopologicalSpace G] : Prop :
 /-- Universal property of the Markov free topological group `F(X)` on a Tychonoff space `X`. -/
 abbrev IsMarkovFreeTopGroup (X G : Type) [TopologicalSpace X] [Group G] [TopologicalSpace G]
     (ι : X → G) : Prop :=
-  IsTopologicalGroup G ∧ T2Space G ∧ IsEmbedding ι ∧
-  ∀ (H : Type) [Group H] [TopologicalSpace H],
-    IsTopologicalGroup H → T2Space H → ∀ f : X → H, Continuous f →
-      ∃! φ : G →* H, Continuous φ ∧ ∀ x : X, φ (ι x) = f x
+  TopologyByExample.IsMarkovFreeTopGroup X G ι
 
 /-- Universal property of the Markov free abelian topological group `A(X)` on `X`. -/
 abbrev IsFreeAbelianTopGroup (X G : Type) [TopologicalSpace X] [CommGroup G] [TopologicalSpace G]
@@ -250,10 +248,7 @@ abbrev HasDirectLimitProperty {X G : Type} [Group G] [TopologicalSpace G] (ι : 
 /-- Two Tychonoff spaces `X` and `Y` are *`M`-equivalent* if their Markov free topological groups
 are topologically isomorphic. -/
 abbrev AreMEquivalent (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] : Prop :=
-  ∀ (GX GY : Type) [Group GX] [Group GY] [TopologicalSpace GX] [TopologicalSpace GY]
-    (ιX : X → GX) (ιY : Y → GY),
-    IsMarkovFreeTopGroup X GX ιX → IsMarkovFreeTopGroup Y GY ιY →
-    ∃ φ : GX ≃* GY, Continuous φ ∧ Continuous φ.symm
+  TopologyByExample.AreMEquivalent X Y
 
 /-- A topological space `X` is a *`k_ω`-space* if it is determined by a countable cover of
 compact subsets. -/
