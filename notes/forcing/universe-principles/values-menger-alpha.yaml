@@ -105,4 +105,6 @@ variants:
 - {id: measured_6B_power_T, values: '~BN, C2, X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 12'}
 - {id: measured_6B_power_S, values: '~BN, C2, X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 12'}
 - {id: measured_6B_plain_S, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 12'}
+- {id: laver_coding_5_q_T, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, MG, SH, Al, ~MR, ~Mp', kind: paper, checked: false, source: 'al-6B-check.md, section 5 (countable-support iteration of the coding of al-6B.md, Theorem 8, with Laver forcing at limit stages)'}
+- {id: laver_coding_5_q_S, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, MG, SH, Al, ~MR, ~Mp', kind: paper, checked: false, source: 'al-6B-check.md, section 5 (countable-support iteration of the coding of al-6B.md, Theorem 8, with Laver forcing at limit stages, and the tree poset R)'}
 principles: []

@@ -1,5 +1,11 @@
 # menger-alpha, round 9: Al in cell 6B with a Q-set
 
+> **Correction (2026-12-23, from al-6B.md, Lemmas 1-3).**
+> - **Lemma R27 is wrong**, and so is its proof. Miller's decoders are continuous on omega^omega, not on 2^omega, so there is no compactness and no common bound m(n). R27 would also give nu > aleph1 from a Q-set and b > aleph1, against `exists_hechler_qSet_tree_smallHitting` (LEAN).
+> - *Depended on it:* the consequence and the test in R27; R32 (both families decoded by finite-valued d_xi, and its heuristic); the entry "Lemma R27" in the status after round 9b. These are withdrawn. R28-R31 do not use it.
+> - *Survives:* Miller's decoders on omega^omega. On each compact K inside omega^omega there is a common bound. So with b > aleph1 and nu = aleph1, some sequence (y_xi) is decoded by no point of K (al-6B.md, Lemma 3).
+> - **Plan JL is refuted as a route to cell 6B.** Over a model with a real dominating the model of the tower, P(A,X) adds a Cohen real (al-6B.md, Lemma 1). Used cofinally this gives cov(M) = aleph2. Gaps (1) and (2) and the GUESSES that they can be closed no longer matter for 6B.
+
 Labels as in menger-alpha.md. Times from `date` (UTC, 2026-12-23), written only once reached.
 
 The question. In cell 6B, with c = b = aleph2, Al is equivalent to HS (MA 4.7). So the question is whether the following can hold together:
@@ -796,13 +802,13 @@ Plan JL is a countable-support omega2-iteration alternating JS tower codings P(A
 
 ### Approach R27: uniform decoders make the thin family a function of one real (refuting side, 03:51:31 on)
 
-- **Lemma R27** (PROVED HERE, one reader). Let X be a Q-set of size aleph1 and b > aleph1. There are aleph1 reals d_xi with the following properties.
+- **Lemma R27** (WRONG, withdrawn; see the correction at the head of this file). Let X be a Q-set of size aleph1 and b > aleph1. There are aleph1 reals d_xi with the following properties.
   - d_xi(n) is a map from 2^(m(n)) to 2^n, for one fixed increasing m.
   - For every aleph1-family of thin sets theta_xi, there are x in 2^omega and n_xi such that theta_xi at level n is the node d_xi(n)(x|m(n)) for n >= n_xi. Here theta_xi is completed to a total function in prod 2^n, as in R23.
   - *Proof.* Miller's hodgepodge Theorem 3.1 (read) gives continuous e_xi: 2^omega -> 2^omega that decode every aleph1-sequence modulo finite. Precompose with a homeomorphism of 2^omega onto prod 2^n.
-  - By compactness each e_xi is uniformly continuous: its n-th value depends only on x|m_xi(n).
+  - [Error: the domain in Miller's theorem is omega^omega, so this step fails.] By compactness each e_xi is uniformly continuous: its n-th value depends only on x|m_xi(n).
   - Since aleph1 < b, one increasing m dominates all m_xi modulo finite, so for n >= n_xi the n-th value depends only on x|m(n). Let d_xi(n) be the induced map.
-- *Consequence.* nu = aleph1 holds if and only if, for some x, the family {d_xi o x} is hitting. The family of decoders is fixed by X, so T\* asks for every x to have an escape.
+- *Consequence* (withdrawn with the lemma). nu = aleph1 holds if and only if, for some x, the family {d_xi o x} is hitting. The family of decoders is fixed by X, so T\* asks for every x to have an escape.
   - The decoders form one aleph1-family of reals in a product of finite sets, so the question becomes uniform in x.
 - *Test against the known models.*
   - The analogous route on the infinitely-often-equal side would give "Q-set + b > aleph1 => cov(M) > aleph1", which would need a g infinitely often equal to all d_xi o x. (With targets in omega^omega, compactness fails, so the decoders are not finite-valued, and the lemma does not apply verbatim.)
@@ -865,7 +871,7 @@ The hypotheses of T\* are a Q-set of size aleph1, b > aleph1, and cov(M) = aleph
 
 ### Approach R32: decoding both families at once (refuting side, 03:53:52 on)
 
-- *Attempt.* Combine R27 and R31 by decoding the hitting family and the cov(M) family with the same decoders: t_xi = d_xi o x and g_eta = d_eta o x' for reals x and x'. The targets g_eta are arbitrary, so choose them to help. For example, take g_xi to be t_xi with every value changed. Then xi lies in E_xi.
+- [Withdrawn: this uses Lemma R27, which is wrong.] *Attempt.* Combine R27 and R31 by decoding the hitting family and the cov(M) family with the same decoders: t_xi = d_xi o x and g_eta = d_eta o x' for reals x and x'. The targets g_eta are arbitrary, so choose them to help. For example, take g_xi to be t_xi with every value changed. Then xi lies in E_xi.
   - But a pseudo-intersection of the E_xi still has to be found, and with this choice it is again a single g eventually different from all t_xi: the original problem. Every choice of targets that makes the E_xi large uses the escape that is to be proved.
 - *Heuristic* (GUESS, not a theorem). Universality of decoding (Miller 3.1) is invariant under every permutation of the aleph1 coordinates and every change of targets. So it gives no information about a fixed aleph1-family beyond "it is coded by one real through fixed continuous decoders". Coding by one real through an arbitrary map holds whenever 2^aleph1 = c, as in the Laver model, where hitting thin families exist. The continuity of the decoders is the only difference, and none of R19-R31 uses it beyond the finite-valuedness of R27.
   - So a proof of T\* must use more than universality: the specific form of Q-set codes under cov(M) = aleph1 or BC, as in Miller's no-Q-set argument for the Laver model.
@@ -904,11 +910,11 @@ This round: refuting 488 s (8.1 min), realising 365 s (6.1 min). With the earlie
 - The corrected target is T\*: a Q-set of size aleph1, b > aleph1, and cov(M) = aleph1 or BC, imply nu > aleph1. Its only test models (the library's 6B Q) agree, by construction (R30).
 - Proved this round:
   - Lemma R20: cov(N) = aleph1 in both library 6B Q models.
-  - Lemma R27: the uniform finite-valued decoders.
+  - ~~Lemma R27: the uniform finite-valued decoders.~~ Wrong; see the correction at the head of this file.
   - The refutation of "Q-set + b > aleph1 => cov(M) > aleph1", by the library models.
   - The reformulation of nu as non_b (R23).
 - Refuting fails at: one escape for all thin sets, given an escape for each (R25-R31). The remaining lead is a generalisation of Miller's no-Q-set argument for the Laver model (R28, R32).
-- Realising (Plan JL) fails at: gap (1) in its final form (C12: the errors along the path bounded by a Laver real), the Laver property of P(A,X) (C13 (c), GUESS that JS's fusion gives it, C14), and (H) of P(A,X) (C13 (e)). Gap (2) reduces to gap (1) (C10, GUESS).
+- [Plan JL is refuted for 6B, see the head of this file.] Realising (Plan JL) fails at: gap (1) in its final form (C12: the errors along the path bounded by a Laver real), the Laver property of P(A,X) (C13 (c), GUESS that JS's fusion gives it, C14), and (H) of P(A,X) (C13 (e)). Gap (2) reduces to gap (1) (C10, GUESS).
 - Al in 6B Q stays unsettled. With 29.9 and 30.2 recorded minutes, the time condition is met on the realising side and short by 6 seconds on the refuting side. I call nothing open: the attempts with the correct hypotheses (R25-R32) make up only about 5 minutes of the refuting total.
 
 

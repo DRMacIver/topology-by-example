@@ -76,7 +76,7 @@ Then W is controlled at all later steps. The rest is unchanged. QED
 
 **Start 04:31:52.** In power rows the trees Gamma_mu must get new branches later (property-I-8.md, section 3), so one needs (F) of 7b: (F1) such a branch x lies in V_mu[H], H the sigma-closed quotient of conditions modulo finite changes (7b, Lemma 9), where x is good by Lemma 10; (F2) goodness survives the rest.
 
-**Lemma 41, (F1) for products of Sacks forcing (PROVED HERE).** *Let P be the countable-support product of any number of copies of Sacks forcing over V, H as above, and x in V[G] a branch of length omega1 with all countable initial parts in V. Then x is in V[H].*
+**Lemma 41, (F1) for countable products of Sacks forcing (PROVED HERE; corrected after property-I-check-9.md, false for aleph1 or more copies, see section 5).** *Let P be the countable-support product of at most countably many copies of Sacks forcing over V, H as above, and x in V[G] a branch of length omega1 with all countable initial parts in V. Then x is in V[H].*
 *Proof.* Say that coordinate k *matters* below p if two conditions below p which differ only at k force different x|g for some g.
 *(1) If below p no coordinate matters, p forces x in V[H].* Let q, q' <= p be equal but for finitely many coordinates and decide x|g. Change the coordinates one at a time: a mixed condition can be extended to decide x|g; carry the extension at the other coordinates over to its neighbour, which still decides the old value. As no coordinate matters the values agree. So x|g depends only on the class of q.
 *(2) If for some p coordinate k matters below every p' <= p:* build a fusion q <= p. At a step there are finitely many cones w of the coordinates other than k, and finitely many pairs of different nodes n, n' at k. Below (n,w) take two conditions which differ only at k and force x|g to be z0 or z1, z0 different from z1. Extend (n',w) with the same other coordinates so that it decides x|g; its value differs from z0 or from z1; keep that one.
@@ -121,5 +121,16 @@ To get a copy of beta N one would need sets that split aleph1, then c, such subs
 | the remaining 20 rows | no value |
 
 Session (ii): 04:31:52-04:35:16, 3.4 minutes. Session (i): 04:35:17-04:35:59, 0.7 minutes. **The 35 minutes per side and question asked for were not reached; I stopped each session when the attempts ended at a known obstacle, and did not wait out the clock.** The 30-minute standard is not met by these sessions, so no row can be listed as open.
+
+## 5. Corrections after property-I-check-9.md (read and confirmed by the author)
+
+The statements above are to be read with these changes. The proofs of the repairs are in property-I-check-9.md; I have read them and found no gap.
+1. **(k2)^S:** d' has to be a limit point of C (so that the levels c < d' used for the replaced pairs lie in C). Still club many d'.
+2. **(k3)^S, second part:** in the negated claim the node s < t^g must have level below g; at the end g is chosen above the level of s as well. If F is empty, add one arbitrary pair. Without this the witness t, v_i does not reflect to N.
+3. **Theorem 39, (O):** the hypothesis on p' at (a,l) in L is: if l is in the domain of p', the *value* f'(l) is at most sup_p(a\*t^g,l) + eps; otherwise sup_{p'} at (a\*t^g,l) is at most sup_p + eps. A bound on the supremum below l says nothing about the value at l, which bounds the later points of the segment from below.
+In P0 (c) the points of L_beta are in the domain of r with values at most sup_p + eta/4, so the repaired hypothesis holds. The sequence (N_m) is chosen during the construction and is not in N'; N' is taken with M, h and the enumerations as elements, which is enough because each N_m is in M.
+4. **Theorem 40, no Q-set:** the margin of a promise is an S-name and may take values with infimum 0 on S_delta. So Phi activates *pairs (Z,t)*, t in S_delta, each infinitely often: some s0 < t in N decides a rational margin eta; the thinning R1 is done below s0; the promise (Z', e - 2 eta) is added. On the side of M the task (Z,s), s in S_{delta'}, uses the pair (Z, s|delta).
+5. **Lemma 41** is false for aleph1 or more copies: x(alpha) = first bit of the alpha-th Sacks real has all countable parts in V, and is not in V[H], since exchanging the first bit at a coordinate outside the support of a condition fixes the generic of H. In step (3) a coordinate outside the countable support of the fusion can still matter. With countably many copies every coordinate is taken up and the proof is right.
+So (F1) is proved in section 2 only for countable products; for the step S(omega2) use Lemma 16 of 7b. Theorem 40 does not use Lemma 41.
 
 This file was written by Claude (Anthropic's AI model).
