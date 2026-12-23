@@ -178,6 +178,8 @@ rules:
 - {rule: 'IS, ~BN => ~I', theorem: TopologyByExample.UniversePrinciple.IS_imp_not_I}
 - {rule: 'martins-axiom-aleph-one, C2 => ~MB', theorem: TopologyByExample.UniversePrinciple.C2_and_MA1_imp_not_MB}
 - {rule: 'NE, C2 => ~MB', theorem: TopologyByExample.UniversePrinciple.C2_and_NE_imp_not_MB}
+- {rule: 'GK => Hp', theorem: TopologyByExample.CoherentNormality.ColouringPrinciple.hp}
+- {rule: 'SE => F', theorem: TopologyByExample.CoherentNormality.SeparationPrinciple.f}
 # The equivalence of each exact property with its set-theoretic form.
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
