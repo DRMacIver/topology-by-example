@@ -4,6 +4,7 @@ kind: transfer
 operator: product
 clauses:
   - [~arg1.t0, ~arg1.compact-open-homeo-group, ~arg2.indiscrete, result.compact-open-homeo-group]
+exchange: true
 status: lean
 lean: TopologyByExample.compactOpenHomeoGroup_prod_of_indiscreteTopology
 lean_proof: "fun _ _ _ ↦ TopologyByExample.compactOpenHomeoGroup_prod_of_indiscreteTopology"
@@ -13,6 +14,8 @@ lean_proof: "fun _ _ _ ↦ TopologyByExample.compactOpenHomeoGroup_prod_of_indis
 Suppose $X$ is $T_0$ and $Y$ is [indiscrete](../properties/indiscrete.md).
 If $X$ has a [compact-open topological homeomorphism group](../properties/compact-open-homeo-group.md),
 so does $X\times Y$.
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -29,4 +32,7 @@ $f(K)\subseteq p^{-1}(U)$ says exactly that $\bar f(p(K))\subseteq U$.
 The image $p(K)$ is compact, and every compact subset of $X$ arises
 this way by using the section $x\mapsto(x,y_0)$. Since the map on
 homeomorphism groups is a homomorphism, continuity of multiplication
-and inversion follows. $\blacksquare$
+and inversion follows.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

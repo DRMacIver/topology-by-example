@@ -25,7 +25,9 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   See the [search and counting notes](../../notes/full-cubes/README.md).
 - `cube_bound.py --below 44 --warm 60 --common` finds the largest projection on which every sign
   pattern is consistent with the recorded theorems, an upper bound for full cubes. Pass `--state` with
-  a `grow_cubes.py` checkpoint to bound its untried prefixes.
+  a `grow_cubes.py` checkpoint to bound its untried prefixes. By default the cube tools choose axes among
+  the counted properties only (`Content.counted_properties`). A checkpoint from before a property was
+  marked `counted: false` is refused.
   `--deny '+t0 -radial'` adds one model of ZFC without that pattern, which has to be justified separately.
   See the [method and results](../../notes/full-cubes/projection-bound.md).
 - `solution_witness_search.py --all-pairs --deeper 90 --exclude-ids FILE` checks every ordered
@@ -95,8 +97,8 @@ discovery (`discover`, with optional `--axioms` and `--apply`), near-miss Lean o
 (`near-misses`), instant recipe evaluation (`eval`), and ad-hoc SAT projection / projected
 `#SAT` counting. It is backed by the Rust crate `rust/tbe-rows/` (compiled via `maturin`/PyO3 into
 `topology_by_example._query`) with an automatically invalidated binary cache under
-`work/rows-index/snapshot.bin`, and tracks the exact 5-way resolution partition (`zfc_witness`,
-`independent`, `cond_witness_only`, `cond_refuted_only`, `unresolved`) plus orthogonal
+`work/rows-index/snapshot.bin`, and tracks the exact 6-way resolution partition (`zfc_witness`,
+`independent`, `cond_witness_only`, `cond_refuted_only`, `pending`, `unresolved`) plus orthogonal
 `open_problem` tags. **Never** read `manifest.json` directly or write bespoke scripts to count
 unresolved rows (which silently drops independence and conditional resolutions). Full guide:
 [docs/rows-query-engine.md](../rows-query-engine.md). Tests: `tests/test_rows.py`,

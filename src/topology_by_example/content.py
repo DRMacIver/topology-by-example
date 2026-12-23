@@ -66,12 +66,16 @@ RULES = ("iff-all", "all-implies")
 #: applies to them); ``secondary`` properties carry intermediate facts and appear only in theorems
 #: and in the facts of spaces.
 ROLES = ("main", "secondary")
+# A secondary property may also be **uncounted** (``counted: false``). It takes part in values,
+# theorems, transfers and derivations like any other, but the global bounds and the full-cube
+# results range over :attr:`Content.counted_properties` only, and no slice lists it.
+
 #: The book layers the ``steen-seebach`` cross-ids resolve against (the cross-id key names the book;
 #: its ids are those of the second edition, the only edition used).
 BOOKS = ("steen-seebach-2e",)
 
 PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note", "forms",
-                           "lean_invariant", "book_bundles", "added_date"})
+                           "lean_invariant", "book_bundles", "added_date", "counted"})
 #: The grammatical forms of a property (or a side condition) for the site's generated sentences:
 #: ``predicate`` ("is separable", "satisfies the countable chain condition"), ``negation`` ("is not
 #: separable"), ``plural`` ("are separable") and ``plural_negation`` ("are not separable"), all
@@ -138,7 +142,7 @@ RESULTS_DIR = "results"
 CASE_KEYS = frozenset({"axioms", "value", "status", "lean", "lean_proof"})
 SOURCE_KEYS = frozenset({"source", "locator"})
 REFERENCE_KEYS = frozenset({"source", "locator", "note"})
-OPERATOR_KEYS = frozenset({"name", "arity", "lean", "notation", "phrase", "stub", "references"})
+OPERATOR_KEYS = frozenset({"name", "arity", "lean", "exchange", "notation", "phrase", "stub", "references"})
 AXIOM_KEYS = frozenset({"name", "abbreviation", "negation", "consistency", "lean", "references"})
 #: The ``note`` of an axiom's reference that cites the consistency of the axiom (relative to ZFC),
 #: and of its negation: a note starting with these words (case-insensitive).
@@ -146,9 +150,14 @@ CONSISTENCY_NOTE = "consistency"
 NEGATION_CONSISTENCY_NOTE = "consistency of the negation"
 THEOREM_KEYS = frozenset(
     {"name", "kind", "hypotheses", "conclusion", "operator", "property", "rule", "clauses",
-     "conditions", "forward_lean", "lean_universe", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof",
+     "conditions", "exchange", "forward_lean", "lean_universe", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof",
      "cross_ids", "sources", "references", "spaces"}
 )
+#: Mapping from theorem side conditions to canonical property literals.
+SIDE_CONDITION_LITERAL: dict[str, tuple[str, bool]] = {
+    "nonempty": ("empty-space-property", False),
+    "nontrivial": ("subsingleton", False),
+}
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
 SLICE_KEYS = frozenset({"name", "properties", "ambient", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
                         "order", "references", "chains", "conditional_spaces", "conditional", "combine", "sparse"})
@@ -315,6 +324,8 @@ class Property:
     book_bundles: tuple[str, ...] = ()
     #: Optional historical metadata. Scoring uses the reviewed property list.
     added_date: str | None = None
+    #: Whether the property belongs to the vocabulary of the global bounds; see ROLES.
+    counted: bool = True
 
     @property
     def main(self) -> bool:
@@ -350,6 +361,9 @@ class Operator:
     #: the construction in words, a noun phrase in {arg1}, {arg2}, ... with a lower-case initial
     #: ("the product of {arg1} and {arg2}"); None for "the <name> of <the arguments>"
     phrase: str | None = None
+    #: the Lean proof of ``Nonempty (F X Y ≃ₜ F Y X)`` for a binary construction F that does not
+    #: depend on the order of its arguments
+    exchange: str | None = None
 
     def phrase_template(self) -> str:
         """The construction in words, a template in {arg1}, {arg2}, ...: ``phrase``, else "the
@@ -729,6 +743,11 @@ class Theorem:
     #: ``id``); None for a theorem of the content
     induced_by: str | None = None
     shared_universe: bool = False
+    #: for a transfer that also holds with its arguments exchanged: the clauses and side conditions
+    #: it states, which its Lean proof is about; else None. ``clauses`` then has both orders. The
+    #: two orders need different side conditions unless these are symmetric, so ``clauses`` has
+    #: such conditions as hypotheses (:data:`SIDE_CONDITION_LITERAL`) and ``conditions`` does not.
+    stated: tuple[tuple[tuple[RoleLiteral, ...], ...], tuple[tuple[str | None, str], ...]] | None = None
 
     @property
     def zfc(self) -> bool:
@@ -745,6 +764,16 @@ class Theorem:
         if self.forward_lean is not None and self.rule == "iff-all" and tuple(clause) == self.clauses[0]:
             return ()
         return self.conditions
+
+    @property
+    def stated_clauses(self) -> tuple[tuple[RoleLiteral, ...], ...]:
+        """The clauses its Lean proof is about."""
+        return self.clauses if self.stated is None else self.stated[0]
+
+    @property
+    def stated_conditions(self) -> tuple[tuple[str | None, str], ...]:
+        """The side conditions its Lean proof assumes."""
+        return self.conditions if self.stated is None else self.stated[1]
 
     def implication_clause(self) -> tuple[Literal, ...]:
         """The implication as a disjunction of literals."""
@@ -1042,6 +1071,11 @@ class Content:
     def secondary_properties(self) -> dict[str, Property]:
         """The secondary properties (facts only), in content order."""
         return {pid: p for pid, p in self.properties.items() if not p.main}
+
+    @property
+    def counted_properties(self) -> dict[str, Property]:
+        """The properties the global bounds range over, in content order; see ROLES."""
+        return {pid: p for pid, p in self.properties.items() if p.counted}
 
     def members(self, fid: str) -> list[str]:
         """The members of a family, in member order (:func:`member_order_key`)."""
@@ -1450,12 +1484,25 @@ def load_content(root: Path | str = CONTENT_DIR, *, study_manifests: bool = True
     return c
 
 
+_EXCHANGED = {"arg1": "arg2", "arg2": "arg1"}
+
+
+def _exchange_clause(clause: Sequence[RoleLiteral]) -> tuple[RoleLiteral, ...]:
+    """The clause with the two arguments exchanged."""
+    return tuple((_EXCHANGED.get(role, role), p, v) for role, p, v in clause)
+
+
 def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
     def prop(pid, meta, body, path):
         _check_keys(meta, PROPERTY_KEYS)
         role = meta.get("role", "main")
         if role not in ROLES:
             raise _Bad(f"'role' must be one of {', '.join(ROLES)}")
+        counted = meta.get("counted", True)
+        if not isinstance(counted, bool):
+            raise _Bad("'counted' must be true or false")
+        if not counted and role == "main":
+            raise _Bad("only a secondary property may have 'counted: false'")
         added_date = _str(meta, "added_date", required=False)
         if added_date is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", added_date):
             raise _Bad("'added_date' must be an ISO date YYYY-MM-DD")
@@ -1463,7 +1510,7 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
             _str(meta, "lean", required=False), body, path, _references(meta), role,
             _definition_note(meta), _forms(meta.get("forms")), _str(meta, "lean_invariant", required=False),
-            tuple(_str_list(meta, "book_bundles")), added_date,
+            tuple(_str_list(meta, "book_bundles")), added_date, counted,
         )
 
     def op(oid, meta, body, path):
@@ -1480,7 +1527,10 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
             raise _Bad("'phrase' must be the construction in words with a lower-case initial, naming each argument "
                        "{arg1}, ... (\"the product of {arg1} and {arg2}\")")
         c.operators[oid] = Operator(oid, _str(meta, "name"), arity, _str(meta, "lean", required=False), stub, body, path,
-                                    _references(meta), _str(meta, "notation", required=False), phrase)
+                                    _references(meta), _str(meta, "notation", required=False), phrase,
+                                    _str(meta, "exchange", required=False))
+        if arity != 2 and "exchange" in meta:
+            raise _Bad("'exchange' goes with a construction of two arguments")
 
     def ax(aid, meta, body, path):
         _check_keys(meta, AXIOM_KEYS)
@@ -1606,6 +1656,23 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
                 if status != "lean":
                     raise _Bad("'forward_lean' needs 'status: lean'")
                 t.forward_lean = fl
+            exchange = meta.get("exchange", False)
+            if not isinstance(exchange, bool):
+                raise _Bad("'exchange' must be true or false")
+            if exchange:
+                if t.rule is not None:
+                    raise _Bad("'exchange' goes with 'clauses': a rule is the same for either order of the arguments")
+                t.stated = (t.clauses, t.conditions)
+                if {(_EXCHANGED.get(role, role), cid) for role, cid in t.conditions} != set(t.conditions):
+                    for _, cid in t.conditions:
+                        if cid not in SIDE_CONDITION_LITERAL:
+                            raise _Bad(f"'exchange' cannot be used with the condition {cid!r} on one argument")
+                    literals = [(role, *SIDE_CONDITION_LITERAL[cid]) for role, cid in t.conditions]
+                    needed = tuple((role, p, not v) for role, p, v in literals)
+                    t.clauses = tuple(needed + cl for cl in t.clauses)
+                    t.conditions = ()
+                seen = {frozenset(cl) for cl in t.clauses}
+                t.clauses += tuple(cl for cl in map(_exchange_clause, t.clauses) if frozenset(cl) not in seen)
         c.theorems[tid] = t
 
     def sl(sid, meta, body, path):
@@ -3563,6 +3630,7 @@ def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | No
 #: Other constructors still record their conditions explicitly.
 CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any",
+    ("nontrivial", "sum"): "any",
     (NONEMPTY, "attached-lines"): "all",
     (NONEMPTY, "indiscrete-double"): "all",
     (NONEMPTY, "private-extension"): "all",
@@ -3580,6 +3648,15 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "closed-extension"): "always",
     (NONEMPTY, "open-extension"): "always",
     (NONEMPTY, "one-point-compactification"): "always",
+    (NONEMPTY, "private-star"): "always",
+    (NONEMPTY, "finite-support-extension"): "always",
+    (NONEMPTY, "alexandroff-duplicate"): "all",
+    (NONEMPTY, "finite-leaf-extension"): "all",
+    (NONEMPTY, "cocountable-extension"): "all",
+    (NONEMPTY, "private-cocountable-extension"): "all",
+    (NONEMPTY, "bernstein-extension"): "any",
+    ("nontrivial", "bernstein-extension"): "any",
+    (NONEMPTY, "cofinite-refinement"): "all",
 }
 
 _CONDITION_TRANSFERS_BY_OP: dict[str, tuple[tuple[str, str], ...]] = {}
@@ -4828,18 +4905,16 @@ def _preferred_derivations_int(
                         first[k] = j
                     dp = 1 + depth[pk]
                     old = best_get(k)
-                    is_def = cl_def[j]
-                    n_sec = is_sec_i[pk]
-                    pos_p = pos_i[pk]
-                    tid = cl_tid[j]
                     if old is None:
-                        best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                        best[k] = [dp, cl_def[j], is_sec_i[pk], 1, (pos_i[pk],), cl_tid[j], j, target_v, pk, None]
                         return
                     if dp > old[0]:
                         return
+                    is_def = cl_def[j]
                     if dp == old[0]:
                         if is_def > old[1]:
                             return
+                        n_sec = is_sec_i[pk]
                         if is_def == old[1]:
                             if n_sec > old[2]:
                                 return
@@ -4847,10 +4922,12 @@ def _preferred_derivations_int(
                                 if 1 > old[3]:
                                     return
                                 if 1 == old[3]:
+                                    pos_p = pos_i[pk]
                                     old_pos0 = old[4][0]
                                     if pos_p > old_pos0:
                                         return
                                     if pos_p == old_pos0:
+                                        tid = cl_tid[j]
                                         if tid > old[5]:
                                             return
                                         if tid == old[5]:
@@ -4863,7 +4940,9 @@ def _preferred_derivations_int(
                                                 return
                                             best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, new_prem]
                                             return
-                    best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                        best[k] = [dp, is_def, n_sec, 1, (pos_i[pk],), cl_tid[j], j, target_v, pk, None]
+                        return
+                    best[k] = [dp, is_def, is_sec_i[pk], 1, (pos_i[pk],), cl_tid[j], j, target_v, pk, None]
                     return
                 if n_lits == 3:
                     k0, v0 = il[0]
@@ -6789,6 +6868,15 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                     for role, _, _ in cl:
                         if role != "result" and int(role[3:]) > op.arity:
                             problems.append(f"{where}: {role} exceeds the arity {op.arity} of {op.id}")
+                if t.stated is not None:
+                    if op.exchange is None:
+                        problems.append(f"{where}: 'exchange' needs {op.id} to be the same for either order of its "
+                                        "arguments (its 'exchange')")
+                    if any(role == "result" for role, _ in t.stated_conditions):
+                        problems.append(f"{where}: 'exchange' cannot be used with a condition on the result")
+                    for pid in sorted({p for cl in t.clauses for role, p, _ in cl if role == "result"}):
+                        if pid in c.properties and c.properties[pid].lean_invariant is None:
+                            problems.append(f"{where}: 'exchange' needs {pid} to have a 'lean_invariant'")
         x = t.cross_ids
         pbs = x.get("pi-base") or []
         if not isinstance(pbs, list) or not all(isinstance(i, str) and PIBASE_T_RE.match(i) for i in pbs):
@@ -6979,6 +7067,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         for pid in s.properties:
             if pid not in c.properties:
                 problems.append(f"{where}: unknown property {pid!r}")
+            elif not c.properties[pid].counted:
+                problems.append(f"{where}: {pid!r} is not a counted property, so a slice cannot list it")
             elif not c.properties[pid].main and not s.ambient:
                 problems.append(f"{where}: {pid!r} is a secondary property; a slice lists only main properties")
         if len(set(s.properties)) != len(s.properties):

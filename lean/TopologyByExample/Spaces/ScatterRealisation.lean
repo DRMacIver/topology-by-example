@@ -26,13 +26,13 @@ namespace TopologyByExample.Scatter
 
 private def rootCmd : Cmd := (false, ContinuousMap.const ℝ 1)
 
-private def Sufficient (i : Tag) (T : Set Tag) (a : Rank) (s : Set (Tag × Cmd)) : Prop :=
-  ∀ x, r x = a → h x = 0 → read x i = rootCmd → (∀ z ∈ s, read x z.1 = z.2) →
-    Valid i → Agrees prediction i T x → test i x = prediction i
+private def Sufficient (t : ℝ) (i : Tag) (T : Set Tag) (a : Rank) (s : Set (Tag × Cmd)) : Prop :=
+  ∀ x, r x = a → h x = t → read x i = rootCmd → (∀ z ∈ s, read x z.1 = z.2) →
+    Valid i → Agrees (prediction t) i T x → test i x = prediction t i
 
-private theorem depend (i : Tag) :
+private theorem depend (t : ℝ) (i : Tag) :
     ∃ T : Set Tag, T.Countable ∧ ∀ᶠ a in atTop, ∀ N : Set Tag, N.Countable →
-      ∃ s, Commands s ∧ (∀ z ∈ s, z.1 ∉ N) ∧ Sufficient i T a s := by
+      ∃ s, Commands s ∧ (∀ z ∈ s, z.1 ∉ N) ∧ Sufficient t i T a s := by
   classical
   have emptyCommands : Commands ∅ := ⟨finite_empty, injOn_empty _⟩
   by_cases hi : Valid i
@@ -44,10 +44,10 @@ private theorem depend (i : Tag) :
       intro x hx _ _ _ _ _
       have hy : r y < r x := ha.trans_eq hx.symm
       have hxy : x ≠ y := fun e ↦ hy.ne (congrArg r e.symm)
-      simp only [prediction_eq i, test, hc, hxy, hy.not_gt, false_and, or_self, and_false,
+      simp only [prediction_eq t i, test, hc, hxy, hy.not_gt, false_and, or_self, and_false,
         reduceCtorEq, ↓reduceIte]
     | none =>
-      by_cases hp : Possible prediction i
+      by_cases hp : Possible t (prediction t) i
       · obtain ⟨T, hT, h⟩ := hp.fresh hi
         refine ⟨T, hT, ?_⟩
         filter_upwards [h] with a ha N hN
@@ -55,13 +55,13 @@ private theorem depend (i : Tag) :
         refine ⟨s, hs, hd, ?_⟩
         intro x hx hz hr hh _ hag
         have hm := he x hx hz hag hh
-        rw [prediction_eq, test, hc]
+        rw [prediction_eq t, test, hc]
         simp only [hm, hr, rootCmd, ContinuousMap.const_apply, one_ne_zero, ↓reduceIte,
           hp, and_self]
       · unfold Possible at hp
         push Not at hp
         obtain ⟨T, hT, b, hb⟩ := hp
-        have hn : ¬ Possible prediction i := by
+        have hn : ¬ Possible t (prediction t) i := by
           intro h
           obtain ⟨x, hx, hr, hz, hag⟩ := h T hT b
           exact hb x hx hr hz hag
@@ -70,7 +70,7 @@ private theorem depend (i : Tag) :
         refine ⟨∅, emptyCommands, fun _ hz ↦ hz.elim, ?_⟩
         intro x hx hz _ _ _ hag
         have hm : x ∉ i.input := fun h ↦ hb x h (ha.trans_eq hx.symm) hz hag
-        rw [prediction_eq, test, hc]
+        rw [prediction_eq t, test, hc]
         simp only [hm, hn, and_false, ↓reduceIte]
   · exact ⟨∅, countable_empty, Eventually.of_forall fun _ _ _ ↦
       ⟨∅, emptyCommands, fun _ hz ↦ hz.elim, fun _ _ _ _ _ h ↦ (hi h).elim⟩⟩
@@ -144,18 +144,18 @@ private theorem combine (R : Set Tag) (hc : R.Countable)
     ⟨(F i).val, (F i).property.2, fun z hz ↦ hw _ _ (.inl (mem_iUnion.mpr ⟨i, hz⟩))⟩⟩
 
 /-- Simultaneously realise the predicted values on any countable set of valid tags,
-at label zero and arbitrarily high rank. -/
-public theorem realise_predictions (M : Set Tag) (hm : M.Countable) (b : Rank) :
-    ∃ x : X, b < r x ∧ h x = 0 ∧ ∀ i ∈ M, Valid i → test i x = prediction i := by
+at any label and arbitrarily high rank. -/
+public theorem realise_predictions (t : ℝ) (M : Set Tag) (hm : M.Countable) (b : Rank) :
+    ∃ x : X, b < r x ∧ h x = t ∧ ∀ i ∈ M, Valid i → test i x = prediction t i := by
   classical
-  choose T hc ht using depend
+  choose T hc ht using depend t
   obtain ⟨R, hR, hsub, hcl⟩ := closeTags M hm T hc
   have : Countable R := hR.to_subtype
   obtain ⟨a, hba, ha⟩ := ((eventually_gt_atTop b).and
     (eventually_countable_forall.mpr fun i : R ↦ ht i.val)).exists
-  obtain ⟨w, hr, hs⟩ := combine R hR (fun i ↦ Sufficient i.val (T i.val) a) ha
-  let x : X := (a, 0, w)
-  have eq (i : Tag) : i ∈ R → Valid i → test i x = prediction i := by
+  obtain ⟨w, hr, hs⟩ := combine R hR (fun i ↦ Sufficient t i.val (T i.val) a) ha
+  let x : X := (a, t, w)
+  have eq (i : Tag) : i ∈ R → Valid i → test i x = prediction t i := by
     induction i using (InvImage.wf Tag.stage wellFounded_lt).induction with
     | h i ih =>
       intro hi hv

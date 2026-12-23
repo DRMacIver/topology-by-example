@@ -40,7 +40,7 @@ def test_exact_parity_with_all_canonical_slices(content, engine):
             assert c_eng["independent"] == r["independent"], sid
             assert c_eng["cond_witness_only"] == r["conditional_only"], sid
             assert c_eng["cond_refuted_only"] == r["conditional_refuted_only"], sid
-            assert c_eng["unresolved"] == r["without_checked_resolution"], sid
+            assert c_eng["pending"] + c_eng["unresolved"] == r["without_checked_resolution"], sid
         else:
             consistent = r["total"] - r["refuted"]
             assert c_eng["total"] == consistent, sid
@@ -49,12 +49,13 @@ def test_exact_parity_with_all_canonical_slices(content, engine):
             # Every dense open row is tagged as open_problem.
             assert c_eng["open_problem"] == r["open"], sid
 
-        # 5-way partition always sums to total candidates.
+        # 6-way partition always sums to total candidates.
         assert (
             c_eng["zfc_witness"]
             + c_eng["independent"]
             + c_eng["cond_witness_only"]
             + c_eng["cond_refuted_only"]
+            + c_eng["pending"]
             + c_eng["unresolved"]
             == c_eng["total"]
         ), sid
@@ -139,10 +140,10 @@ def test_real_data_ergonomic_queries(engine):
     assert ws_gen["irreducible_count"] <= ws_gen["total_target"]
     assert ws_gen["rows"][-1]["cumulative_unlock"] == ws_gen["total_target"]
 
-    # 6. Cross-study pockets finds compact-hausdorff's ~frechet-urysohn cascade and
+    # 6. Cross-study pockets finds the coherence cascade of non-Hausdorff domain theory and
     #    other-properties' rare-cell pairs via min_cell sort.
-    ch_pks = engine.study("compact-hausdorff").unresolved().pockets(max_size=1, max_rows=10, sort="forced")
-    assert ch_pks and len(ch_pks[0]["new_forced"]) >= 7
+    nh_pks = engine.study("non-hausdorff-domain-theory").unresolved().pockets(max_size=1, max_rows=10, sort="forced")
+    assert nh_pks and len(nh_pks[0]["new_forced"]) >= 3
 
     all_pks, _ = engine.pockets_all(exclude_open_problems=True, max_rows=10, top=15)
     assert all_pks and all(p["open_problem_count"] == 0 for p in all_pks)
@@ -204,9 +205,9 @@ def test_real_data_discover_near_misses_and_eval(engine):
             (m["recipe"], sorted(m["minimal_missing_facts"])) for m in direct if m["consistent_with_unknowns"]
         ]
 
-    # The limit also holds within a row whose constructions take longer than it to try.
+    # The limit also holds when constructions take longer than it to try.
     built = engine.study("homeomorphism-groups").unresolved().near_misses(
-        qe, max_unknown=1, max_rows=3, include_constructions=True, timeout_ms=300
+        qe, max_unknown=1, max_rows=3, include_constructions=True, timeout_ms=10
     )
     assert built["timed_out"] is True
     assert built["elapsed_ms"] < 1500

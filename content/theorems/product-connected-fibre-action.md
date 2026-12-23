@@ -17,6 +17,7 @@ clauses:
   - [~arg1.totally-disconnected, ~arg2.connected, ~arg2.t0, ~result.strongly-locally-homogeneous, arg2.subsingleton, arg1.discrete]
   - [~arg1.totally-disconnected, ~arg2.connected, ~arg2.separable, ~result.countable-dense-homogeneous, arg1.countable-dense-homogeneous]
   - [~arg1.totally-disconnected, ~arg2.connected, ~arg1.separable, ~result.countable-dense-homogeneous, arg2.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.ConnectedFibre.laws
 lean_proof: "TopologyByExample.HomeoGroups.ConnectedFibre.laws (X := X) (Y := Y)"
@@ -41,6 +42,8 @@ If $X\times Y$ is [strongly 2-homogeneous](../properties/strongly-2-homogeneous.
 one factor is a singleton. If $Y$ is [T₀](../properties/t0.md) with at least two points
 and $X\times Y$ is [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
 then $X$ is [discrete](../properties/discrete.md).
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -73,4 +76,7 @@ Finally, if $Y$ is T₀ and has two distinct points, choose a nonempty proper
 open set $V$ in $Y$. Every homeomorphism supported in $X\times V$ fixes a
 point in each fibre, so its first coordinate is the identity. Thus every basic
 neighbourhood for strong local homogeneity inside $X\times V$ projects onto
-a singleton. These projections are open and cover $X$. $\blacksquare$
+a singleton. These projections are open and cover $X$.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

@@ -21,6 +21,20 @@ Nine of the library models were added for this note. Models 9a to 9e add
 ordinary mathematical argument or a citation, not a Lean proof. The
 [sources section](#how-far-each-source-was-checked) says which publications I read.
 
+**What these theorems say.** Each states, without any hypothesis, that some countable transitive
+model of ZFC has all thirteen given values
+([definitions](../../lean/TopologyByExample/Forcing/Universe/Properties.lean)). Two points need care.
+
+* The values are those of the set-theoretic translations, read inside the model. Not every
+  translation is itself proved in Lean. The parts of X, Z, Co, O and Pa which rest on ordinary arguments
+  or citations are listed in the [previous note](universe-properties.md#thirteen-properties-with-exact-translations).
+  In Lean the property for Pa is about closed partitions of Cantor space, not of $[0,1]$. The two are equivalent by a
+  theorem of Miller, which the library
+  [cites but does not prove](../../content/axioms/interval-aleph-one-closed-partition.md).
+* Lean's logic proves that countable transitive models of ZFC exist, which ZFC does not prove if it is consistent. So
+  the theorems are not formal proofs of consistency relative to ZFC alone. For that one adds the usual
+  argument with finitely many axioms at a time. No large cardinal is used.
+
 ## The 101 assignments
 
 Five are special.
@@ -692,6 +706,14 @@ I found no new implication, so 101 may still be too large. There are two questio
 
 ### Constraints on the open cells
 
+See also [Strong measure zero in cells 2 and 6](open-cell-obstructions.md).
+The union of the countable sections of a closed relation over a strong measure zero
+set of size $\aleph_1$ can meet a $Q$-set only countably in these cells. The note
+gives the Lean results and explains why one forcing that preserves capture and adds
+an unsplit real also adds a Cohen real. A separate argument rules out
+[sparse predictions](open-cell-obstructions.md#sparse-predictions-after-a-mathias-or-laver-step)
+with freely chosen lists at infinitely many levels after a Mathias or Laver step.
+
 The theorems marked *Lean* are proved in [`OpenCells.lean`](../../lean/TopologyByExample/Forcing/Universe/OpenCells.lean). The rest of this
 section describes attempts at forcing constructions. It rests on paper arguments, which a second reader has checked, but not on Lean proofs.
 
@@ -746,5 +768,5 @@ The [data file](universe-combinations.yaml) lists every entry. `uv run tools/uni
 coverage` checks that the cells contain each of the 101 assignments exactly once, that no assignment
 is counted twice, computes how many more the partial results must add, and that all library models are placed consistently with their known values.
 
-This note was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

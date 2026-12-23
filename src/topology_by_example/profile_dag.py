@@ -39,15 +39,19 @@ so unit tests run cleanly without optional native packages.
 from __future__ import annotations
 
 import math
+import multiprocessing
+import os
 import time
 from collections import Counter, defaultdict
-from dataclasses import dataclass, field, replace
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass, field
 from typing import Any, Iterable, Mapping, Sequence
 
 from itertools import combinations
 from pysat.solvers import Solver
 
 from .content import (
+    SIDE_CONDITION_LITERAL,
     Content,
     ProfileFamily,
     Theorem,
@@ -78,6 +82,11 @@ except ImportError:
     _NATIVE_COND_EXCL = None
 
 try:
+    from ._query import sum_closure as _NATIVE_SUM_CLOSURE
+except ImportError:
+    _NATIVE_SUM_CLOSURE = None
+
+try:
     import pyganak as _pyganak
 except ImportError:  # pragma: no cover - optional fast #SAT backend
     _pyganak = None
@@ -86,16 +95,109 @@ except ImportError:  # pragma: no cover - optional fast #SAT backend
 Clause = tuple[int, ...]
 ProfileBits = int  # bitmask over target property list
 
-#: Mapping from theorem side conditions to canonical property literals.
-SIDE_CONDITION_LITERAL: dict[str, tuple[str, bool]] = {
-    "nonempty": ("empty-space-property", False),
-    "nontrivial": ("subsingleton", False),
-}
+
+#: Projected counts over several axiom contexts use the native counter up to this many properties.
+NATIVE_COPIES_UP_TO = 100
 
 
 def has_pyganak() -> bool:
     """Return True if the fast ``pyganak`` exact #SAT backend is importable."""
     return _pyganak is not None
+
+
+#: Counts of a theory over more variables than this are divided into cubes (:func:`split_model_count`).
+SPLIT_COUNT_ABOVE = 200
+#: Divide a cube until propagation leaves at most this many of the counted variables open.
+#: On the 312-property theory this gives some 50 cubes, most taking a few seconds.
+SPLIT_COUNT_OPEN = 160
+
+
+def _ganak_count(nvars: int, clauses: Sequence[Clause], sampling_set: Sequence[int] | None,
+                 cube: Sequence[int] = ()) -> int:
+    cnt = _pyganak.Counter(verbose=0)
+    cnt.new_vars(nvars)
+    cnt.add_clauses(clauses)
+    if cube:
+        cnt.add_clauses([[lit] for lit in cube])
+    if sampling_set is not None:
+        cnt.set_sampling_set(list(sampling_set))
+    return int(cnt.count())
+
+
+def split_cubes(nvars: int, clauses: Sequence[Clause], counted: Sequence[int],
+                max_open: int = SPLIT_COUNT_OPEN) -> list[list[int]]:
+    """Cover the models by disjoint cubes, each with at most ``max_open`` counted variables open.
+
+    Every cube is a list of literals on counted variables. Branch on the variable with the
+    most consequences on both sides. The most open cubes come first.
+    """
+    cubes: list[tuple[int, list[int]]] = []
+    with Solver(name="g4", bootstrap_with=clauses) as solver:
+        # The variables may be absent from every clause, but must be known to the solver.
+        solver.add_clause([nvars, -nvars])
+        if not solver.solve():
+            return []
+
+        def extend(lits: list[int]) -> set[int] | None:
+            ok, forced = solver.propagate(assumptions=lits)
+            return set(forced) if ok else None
+
+        # propagate() is silent about literals fixed at the root, even when assumed.
+        def settled(v: int) -> bool:
+            return any((forced := extend([lit])) is None or lit not in forced for lit in (v, -v))
+
+        candidates = [v for v in counted if not settled(v)]
+        pending: list[list[int]] = [[]]
+        while pending:
+            lits = pending.pop()
+            forced = extend(lits)
+            if forced is None:
+                continue
+            free = [v for v in candidates if v not in forced and -v not in forced]
+            if len(free) <= max_open:
+                cubes.append((len(free), lits))
+                continue
+
+            def gain(v: int) -> int:
+                sides = [len(free) if (side := extend([*lits, lit])) is None else len(side) - len(forced)
+                         for lit in (v, -v)]
+                return (min(sides) + 1) * (sum(sides) + 1)
+
+            pivot = max(free, key=gain)
+            pending += [[*lits, pivot], [*lits, -pivot]]
+    cubes.sort(key=lambda cube: -cube[0])
+    return [lits for _, lits in cubes]
+
+
+def _count_cube(cube: Sequence[int]) -> int:
+    return _ganak_count(*_CUBE_PROBLEM, cube)
+
+
+_CUBE_PROBLEM: tuple = ()
+
+
+def _set_cube_problem(*problem: Any) -> None:
+    global _CUBE_PROBLEM
+    _CUBE_PROBLEM = problem
+
+
+def split_model_count(nvars: int, clauses: Sequence[Clause], sampling_set: Sequence[int] | None = None,
+                      *, max_open: int = SPLIT_COUNT_OPEN, jobs: int | None = None) -> int:
+    """Count (projected) models as a sum over disjoint cubes, using one process per CPU.
+
+    The cubes only fix counted variables, so no projected model is counted twice. Fixing a few
+    central properties makes the rest far easier: the sum is much faster even on one CPU.
+    """
+    counted = range(1, nvars + 1) if sampling_set is None else sorted(set(sampling_set))
+    cubes = split_cubes(nvars, clauses, counted, max_open)
+    jobs = min(len(cubes), jobs or getattr(os, "process_cpu_count", os.cpu_count)() or 1)
+    if jobs <= 1:
+        return sum(_ganak_count(nvars, clauses, sampling_set, cube) for cube in cubes)
+    # Fresh processes: the caller may have solvers, extension state or threads of its own.
+    with ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("spawn"),
+                             initializer=_set_cube_problem,
+                             initargs=(nvars, clauses, sampling_set)) as pool:
+        return sum(pool.map(_count_cube, cubes))
 
 
 def exact_model_count(
@@ -104,19 +206,20 @@ def exact_model_count(
     sampling_set: Sequence[int] | None = None,
     *,
     prefer_pyganak: bool = True,
+    split: bool = False,
 ) -> tuple[int, str]:
     """Count exact models (or projected models) of a CNF.
+
+    ``split`` allows counts over many variables to be divided into cubes. This suits theories,
+    whose central properties settle many others. Loosely constrained sets give too many cubes.
 
     Returns ``(count, backend_name)`` where ``backend_name`` is ``'pyganak'``
     or ``'modelcount'``.
     """
     if prefer_pyganak and _pyganak is not None:
-        cnt = _pyganak.Counter(verbose=0)
-        cnt.new_vars(nvars)
-        cnt.add_clauses(clauses)
-        if sampling_set is not None:
-            cnt.set_sampling_set(list(sampling_set))
-        return int(cnt.count()), "pyganak"
+        if split and (nvars if sampling_set is None else len(sampling_set)) > SPLIT_COUNT_ABOVE:
+            return split_model_count(nvars, clauses, sampling_set), "pyganak"
+        return _ganak_count(nvars, clauses, sampling_set), "pyganak"
     n, _stats = _fallback_count_models(clauses, nvars, sampling_set)
     return int(n), "modelcount"
 
@@ -282,7 +385,7 @@ class TheoryCNF:
                 n, _, _, _ = cnt.count(extra, proj, self.nvars)
                 return int(n), "modelcount"
         clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
-        return exact_model_count(self.nvars, clauses, proj)
+        return exact_model_count(self.nvars, clauses, proj, split=True)
 
     def count_all_conditional_union(
         self,
@@ -317,12 +420,12 @@ class TheoryCNF:
             clauses = list(base_clauses)
             for c_list in active_ctxs:
                 clauses.extend(c_list)
-            return exact_model_count(self.nvars, clauses, None)
+            return exact_model_count(self.nvars, clauses, None, split=True)
 
         proj = [self.var[p] for p in target_props]
         proj_set = set(proj)
         if not active_ctxs:
-            return exact_model_count(self.nvars, base_clauses, proj)
+            return exact_model_count(self.nvars, base_clauses, proj, split=True)
 
         # Fast exact path for enumerable slices (all studies <= 6000 rows): enumerate
         # ZFC models and check each conditional context separately in Glucose4.
@@ -397,7 +500,7 @@ class TheoryCNF:
                 aux_ctxs.append(cur_aux)
 
         if not aux_ctxs:
-            return exact_model_count(self.nvars, base_clauses + shared_cond, proj)
+            return exact_model_count(self.nvars, base_clauses + shared_cond, proj, split=True)
 
         # Copy 0 reuses original variable ids 1..self.nvars; copies 1..k-1 allocate
         # fresh ids ONLY for auxiliary variables not in proj_set (duplicating only
@@ -422,7 +525,10 @@ class TheoryCNF:
             for cl in c_list:
                 all_clauses.append(_map_cl(cl))
 
-        return exact_model_count(next_var - 1, all_clauses, proj)
+        # The copies share few variables, which suits the native counter's component cache.
+        # On the 68 main properties it is ten times faster than pyganak.
+        return exact_model_count(next_var - 1, all_clauses, proj, split=True,
+                                 prefer_pyganak=len(proj) > NATIVE_COPIES_UP_TO)
 
     def enumerate_models(
         self,
@@ -614,7 +720,7 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
             c.__dict__[cache_key] = theory
         return theory
     from .content import CONTENT_DIR
-    from .profile_clauses import by_cases, checked_clauses, operator_exclusions
+    from .profile_clauses import by_cases, checked_clauses, operator_exclusions, quotient_inputs
 
     if c.root.resolve() != CONTENT_DIR.resolve():
         theory = TheoryCNF(
@@ -636,6 +742,8 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
         conditional_clauses=cond_sorted,
     )
     extra = set(operator_exclusions(c, premises))
+    if any(t.operator == "kolmogorov-quotient" for t in c.theorems.values()):
+        extra.update(operator_exclusions(c, premises, quotient_inputs(premises.var)))
     extra.update(by_cases(c, premises, "ch"))
     out = TheoryCNF(
         all_props=all_props,
@@ -705,6 +813,9 @@ class CompiledOperator:
         v = self.var_for(target, prop_var)
         return v if value else -v
 
+
+#: The verified theorem that the operators it concerns do not change the Kolmogorov quotient.
+SAME_QUOTIENT = "blow-ups-same-kolmogorov-quotient"
 
 _THEORY_COPIES_CACHE: dict[tuple[int, int, int], tuple[tuple[Clause, ...], frozenset[Clause], list[Clause]]] = {}
 
@@ -810,6 +921,12 @@ class OperatorEngine:
                     held = theory_copies[arity] = (zfc_set, s_list)
             return held
 
+        # A blow-up Y of X has the same Kolmogorov quotient as X, namely X itself when X is T0. So
+        # each theorem on the quotient also relates Y to X, with no theorem of its own.
+        same = self.content.theorems.get(SAME_QUOTIENT)
+        blow_ups = (set(same.concerns.get("operators", ())) - {"kolmogorov-quotient"}
+                    if same is not None and same.status == "lean" and "t0" in self.theory.var else set())
+
         for op_id, op in sorted(self.content.operators.items()):
             if only is not None and op_id not in only:
                 continue
@@ -826,7 +943,10 @@ class OperatorEngine:
                     if t.kind == "transfer" and t.status == "lean" and not t.axioms and t.operator:
                         by_op[t.operator].append(t)
             theorems = by_op.get(op_id, [])
-            if not theorems:
+            derived = [(t, False) for t in theorems]
+            if op_id in blow_ups:
+                derived += [(t, True) for t in by_op.get("kolmogorov-quotient", ())]
+            if not derived:
                 if op_cache is not None:
                     op_cache[op_id] = None
                 continue
@@ -852,7 +972,7 @@ class OperatorEngine:
             clauses: set[Clause] = set()  # the transfer clauses that the theory does not hold
 
             used = 0
-            for t in theorems:
+            for t, swapped in derived:
                 cond_lits: list[int] = []
                 ok = True
                 for targ, cond_name in (t.conditions or ()):
@@ -910,6 +1030,16 @@ class OperatorEngine:
 
                 if raw_clauses:
                     used += 1
+                    if swapped:
+                        # The blow-up is the argument of the quotient and X, being T0, its result.
+                        # An unconditional equivalence passes through both quotients, so needs no T0.
+                        guard = [] if t.rule == "iff-all" and not cond_lits else [-self.theory.var["t0"]]
+                        swap = {0: res_off, 1: arg1_off}
+                        raw_clauses = [
+                            guard + [(1 if x > 0 else -1) * (swap[(abs(x) - 1) // n] + (abs(x) - 1) % n + 1)
+                                     for x in rc]
+                            for rc in raw_clauses
+                        ]
                     for rc in raw_clauses:
                         s = set(rc)
                         if s and not any(-x in s for x in s):
@@ -2373,6 +2503,12 @@ class CompiledBitwiseSum:
     def is_complete(self) -> bool:
         return not self.uncompiled_bits
 
+    def native_rules(self) -> tuple[tuple[int, int, int], list[tuple[int, tuple[int, ...], list[bool]]]]:
+        """The masks and the tables indexed by ``a_sub | (b_sub << len(deps))``."""
+        tables = [(bit, deps, [bool(lut[a, b]) for b in range(1 << len(deps)) for a in range(1 << len(deps))])
+                  for bit, deps, lut in self.table_rules]
+        return (self.const_one_mask, self.and_mask, self.or_mask), tables
+
     def apply(self, a: ProfileBits, b: ProfileBits) -> ProfileBits:
         res = self.const_one_mask | (a & b & self.and_mask) | ((a | b) & self.or_mask)
         for bit_idx, deps, lut in self.table_rules:
@@ -2508,7 +2644,8 @@ def exact_sum_semilattice_count(
     extra_keep_sets: Iterable[Iterable[str]] = (),
     trial_rules: Iterable[tuple[str, str]] = (),
     include_conditional: bool = False,
-) -> tuple[int, dict[str, Any]]:
+    part: str | None = None,
+) -> tuple[Any, dict[str, Any]]:
     """Count certified sum outputs, including incomplete and constructed inputs.
 
     Replay bounded extensions and products on unconditional verified inputs.
@@ -2517,8 +2654,11 @@ def exact_sum_semilattice_count(
     projections. Conditional rows may only be combined under a common guard,
     recovered from the content when include_conditional is set. Trial rules are reserved
     for hypothetical estimates in bounds_gain, never for snapshots.
+
+    With ``part``, one of finite_sums.SUM_PARTS, return the layout and that part of
+    the matrix counts, to be merged over all parts for finite_sums.combine_sums.
     """
-    from .finite_sums import PRODUCT_PARTNERS, count_projections
+    from .finite_sums import PRODUCT_PARTNERS, count_projections, count_projections_part
     from .profile_seeds import compound_rows
     from itertools import chain
 
@@ -2527,9 +2667,11 @@ def exact_sum_semilattice_count(
     rows = chain((v for _, zfc, v in space_rows if zfc),
                  (v for _, v in compound_rows(engine.content)))
     partners = [v for sid, zfc, v in space_rows if zfc and sid in PRODUCT_PARTNERS]
-    return count_projections(engine, target_props, rows, partners=partners,
-                             extra_keep_sets=extra_keep_sets, trial_rules=trial_rules,
-                             named=space_rows, conditional=include_conditional)
+    options = dict(partners=partners, extra_keep_sets=extra_keep_sets, trial_rules=trial_rules,
+                   named=space_rows, conditional=include_conditional)
+    if part is not None:
+        return count_projections_part(engine, target_props, rows, part, **options)
+    return count_projections(engine, target_props, rows, **options)
 
 
 @dataclass(frozen=True)
@@ -2843,8 +2985,13 @@ def fast_global_closure(
                 # Because disjoint sum is associative and commutative on profiles,
                 # closing under x |-> sum(x, g) for g in generators reaches the
                 # exact same full fixpoint in O(|pool| * |generators|) instead of O(|pool|^2).
-                frontier = set(pool)
                 gen_list = list(dict.fromkeys(generators))
+                if _NATIVE_SUM_CLOSURE is not None and len(t_props) <= 128:
+                    pool |= set(_NATIVE_SUM_CLOSURE(
+                        list(pool), list(pool), gen_list, *compiled_sum.native_rules(), rounds, closure_cap
+                    ))
+                    return
+                frontier = set(pool)
                 for _r in range(rounds):
                     if not frontier or len(pool) >= closure_cap:
                         break
@@ -2932,13 +3079,20 @@ def fast_global_closure(
                 if post_unary_new and len(nonempty_realised) < closure_cap:
                     # Only run 1 fast sum round from newly discovered unary rows against base generators
                     new_sum: set[ProfileBits] = set()
-                    for a in post_unary_new:
-                        for b in base_generators:
-                            c_bits = compiled_sum.apply(a, b)
-                            if c_bits not in nonempty_realised:
-                                new_sum.add(c_bits)
-                        if len(nonempty_realised) + len(new_sum) >= closure_cap:
-                            break
+                    if _NATIVE_SUM_CLOSURE is not None and len(t_props) <= 128:
+                        new_sum.update(_NATIVE_SUM_CLOSURE(
+                            list(nonempty_realised), list(post_unary_new), base_generators,
+                            *compiled_sum.native_rules(), 1, closure_cap,
+                        ))
+                        new_sum -= nonempty_realised
+                    else:
+                        for a in post_unary_new:
+                            for b in base_generators:
+                                c_bits = compiled_sum.apply(a, b)
+                                if c_bits not in nonempty_realised:
+                                    new_sum.add(c_bits)
+                            if len(nonempty_realised) + len(new_sum) >= closure_cap:
+                                break
                     if len(nonempty_realised) + len(new_sum) > closure_cap:
                         keep = closure_cap - len(nonempty_realised)
                         new_sum = set(sorted(new_sum)[:keep])
@@ -3000,6 +3154,13 @@ class ProfileDAGReport:
     meta_backend: str | None
     # Sample provenance for inspection
     edges: dict[tuple[int, int], EdgeProvenance] = field(default_factory=dict)
+    #: Unresolved rows equivalent to T0 rows, with the T0 rows they wait for. ``sccs`` and the
+    #: DAG cover the other unresolved rows only (see :mod:`topology_by_example.pending`).
+    pending: dict[ProfileBits, tuple[ProfileBits, ...]] = field(default_factory=dict)
+    #: Unresolved rows that no space has, because no T0 space can be the quotient of one.
+    excluded: frozenset[ProfileBits] = frozenset()
+    #: How many of these have neither a conditional witness nor a conditional exclusion.
+    settled_cons: int = 0
     elapsed_seconds: float = 0.0
 
     @property
@@ -3064,6 +3225,8 @@ class ProfileDAGReport:
             "excluded_cons_only": self.excluded_cons_only,
             "independent_two_sided": self.independent_two_sided,
             "unresolved_zfc": self.unresolved_count,
+            "pending": len(self.pending),
+            "excluded_by_quotient": len(self.excluded),
             "scc_count": self.scc_count,
             "scc_collapsed_rows": self.scc_collapsed_rows,
             "nontrivial_sccs": len(self.nontrivial_sccs),
@@ -3274,6 +3437,71 @@ def _collect_study_witness_bits(
     return unconditional, conditional - unconditional
 
 
+def _pending_rows(
+    engine: OperatorEngine,
+    target_props: Sequence[str],
+    ambient: Sequence[str],
+    rows: Iterable[ProfileBits],
+) -> tuple[dict[ProfileBits, tuple[ProfileBits, ...]], frozenset[ProfileBits]]:
+    """The rows waiting for T0 rows, and those excluded by the T0 quotient."""
+    from .pending import EXCLUDED, PENDING, T0Reduction
+
+    reduction = T0Reduction.build(engine, target_props, ambient)
+    if reduction is None:
+        return {}, frozenset()
+    pending: dict[ProfileBits, tuple[ProfileBits, ...]] = {}
+    excluded: set[ProfileBits] = set()
+    with reduction:
+        t0_bit = 1 << reduction.props.index("t0")
+        for row in rows:
+            if row & t0_bit:
+                continue
+            kind = reduction.classify(reduction.literals(row))
+            if kind == PENDING:
+                targets, complete = reduction.targets(row)
+                # An incomplete list proves the row pending but supports no edges.
+                pending[row] = tuple(targets) if complete else ()
+            elif kind == EXCLUDED:
+                excluded.add(row)
+    return pending, frozenset(excluded)
+
+
+def _contract_pending(
+    n_rows: int,
+    adj: Mapping[int, set[int]],
+    idx_of: Mapping[ProfileBits, int],
+    pending: Mapping[ProfileBits, tuple[ProfileBits, ...]],
+    settled: set[int],
+) -> tuple[list[int], dict[int, set[int]]]:
+    """Remove settled rows from the reachability graph, keeping the implications through them."""
+    full = {i: set(js) for i, js in adj.items()}
+    for row, targets in pending.items():
+        i = idx_of[row]
+        for target in targets:
+            j = idx_of.get(target)
+            if j is None:
+                continue
+            full.setdefault(j, set()).add(i)
+            if len(targets) == 1:
+                full.setdefault(i, set()).add(j)
+    nodes = [i for i in range(n_rows) if i not in settled]
+    out: dict[int, set[int]] = {}
+    for i in nodes:
+        reached: set[int] = set()
+        through: set[int] = set()
+        stack = list(full.get(i, ()))
+        while stack:
+            j = stack.pop()
+            if j not in settled:
+                reached.add(j)
+            elif j not in through:
+                through.add(j)
+                stack.extend(full.get(j, ()))
+        reached.discard(i)
+        out[i] = reached
+    return nodes, out
+
+
 def build_profile_dag(
     c: Content,
     target_props: Sequence[str],
@@ -3434,7 +3662,9 @@ def build_profile_dag(
                                 edges[(i, j)] = EdgeProvenance(operator=op_id, fixed_space=sid)
                                 edge_by_op[f"{op_id}(-, S)"] += 1
 
-        nodes = list(range(len(unresolved_rows)))
+        pending, excluded = _pending_rows(eng, t_props, amb, unresolved_rows)
+        settled = {idx_of[r] for r in (*pending, *excluded)}
+        nodes, adj = _contract_pending(len(unresolved_rows), adj, idx_of, pending, settled)
         sccs, _node_to_scc, dag_out, dag_in = condense_dag(nodes, adj)
         up_cones, down_cones = compute_cones(len(sccs), dag_out, dag_in)
 
@@ -3470,6 +3700,11 @@ def build_profile_dag(
             effective_independent_rows=eff_rows,
             meta_backend=meta_backend,
             edges=edges,
+            pending=pending,
+            excluded=excluded,
+            settled_cons=sum(
+                1 for r in (*pending, *excluded) if r not in cond_only and r not in excluded_cons
+            ),
             elapsed_seconds=time.perf_counter() - t0,
         )
     finally:
@@ -3655,6 +3890,8 @@ class GlobalBoundsReport:
     l_closure_details: dict[str, int] = field(default_factory=dict)
     family_counts: dict[str, dict[str, int]] = field(default_factory=dict)
     elapsed_seconds: float = 0.0
+    #: The complete rows behind the operator closure, when it was enumerated.
+    closure_rows: frozenset[ProfileBits] = field(default=frozenset(), repr=False)
 
     def closure_lower_cons(self, extra_zfc: int = 0) -> int | None:
         """Different proof sources can overlap, so take their best individual bound."""
@@ -3822,6 +4059,7 @@ def assess_global_bounds(
     reductions: list[SymbolicReduction] = []
     l_closure: int | None = None
     closure_details: dict[str, int] = {}
+    realised: Iterable[ProfileBits] = ()
 
     try:
         if run_symbolic_reductions and eng is not None:
@@ -3868,6 +4106,7 @@ def assess_global_bounds(
         l_closure_zfc=l_closure,
         l_closure_details=closure_details,
         family_counts=families,
+        closure_rows=frozenset(realised),
         elapsed_seconds=time.perf_counter() - t0,
     )
 

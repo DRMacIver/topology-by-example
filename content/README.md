@@ -105,6 +105,7 @@ are not references.
 | `name` | display name |
 | `aliases` | list of other names |
 | `role` | `main` (the default) or `secondary`; see below |
+| `counted` | optional, `true` by default; `false` keeps a secondary property out of the global bounds; see below |
 | `cross_ids` | `steen-seebach`: book property id (in `data/sources/steen-seebach-2e/properties.yaml`; the key names the book); `pi-base`: `P000000`, or `"~P000000"` when the property is the *negation* of π-Base's (π-Base's value is then negated wherever it is compared, and the book--π-Base crosswalk must map the book id to that negated literal); `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
 | `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id (with `book_bundles`, that expression is the conjunction) |
 | `book_bundles` | optional: the properties the book builds into its notion, e.g. `[t2]` where the book defines the property for Hausdorff spaces only. The book's column is then this property *and* those: the grid compares the book's mark with the conjunction of our values (false if any is false, true if all are true, else unknown), so the book is not pinned as differing where it is right about its own notion; the Mathlib crosswalk's expression for the book id must be the conjunction of the Lean expressions (in any order), and the π-Base crosswalk's formula exactly this property's π-Base literal with the bundled properties'. Our own property stays unbundled (a terminology note in its body says what the book bundles) |
@@ -209,6 +210,19 @@ references), with these differences:
   record supplies notes;
 - theorems (implications and transfer theorems) may mention it anywhere, and derivations of main
   values may pass through it.
+
+A secondary property can also be **uncounted** (`counted: false`). Use this for a property that is worth having
+in statements and proofs while the vocabulary of the bounds stays fixed. It has values, theorems, transfer laws
+and a page like any other, and derivations pass through it, so it can still rule out or realise combinations of
+the counted properties. But:
+
+- the global bounds (`tools/scoring.py snapshot`, `tools/profile_dag.py global`, `tools/bounds_gain.py`) and the
+  full-cube results project it away, using `Content.counted_properties`;
+- it cannot be a main property, be listed by a slice, or be on the scoring list
+  (`data/bounds-history/properties.yaml`).
+
+To start counting it, delete the field. The public bounds then include it from the next snapshot, and it counts
+for awards after its admission (`data/row-awards/README.md`).
 
 A space's values of secondary properties are its **facts**. A fact is stored exactly like any
 other directly proved value (`spaces/<id>/<property>.md`, with `value`, `status`, `lean` and a
@@ -670,7 +684,10 @@ placeholders (`'{arg1}^{\mathbb{N}}'`); optional `phrase`, the construction in w
 with a lower-case initial naming every argument (`"the product of {arg1} and {arg2}"`; default "the
 <name> of {arg1} and {arg2}"), which a built space's page and the lists use ("The countable power of
 the two-point discrete space"; the words between the article and "of" link to the operator's page);
-optional `stub: true` for a placeholder. Body: the definition.
+optional `stub: true` for a placeholder; optional `exchange` (arity 2, for a construction that does not
+depend on the order of its arguments): a Lean term proving `Nonempty (F X Y ≃ₜ F Y X)`, which the
+fixed verifier checks (`<id>/exchange`) and which the `exchange` of a transfer theorem uses.
+Body: the definition.
 
 ## Theorems: `theorems/<id>.md`
 
@@ -730,6 +747,12 @@ countable").
   The forward clause is then applied to every space, conditions or not (its status is the
   theorem's), and only the converse clauses need the conditions; the site's statement and reasons
   name the conditions only with the converse. Record it wherever such a declaration exists.
+
+  `exchange: true` (optional; only with explicit `clauses` of an operator that has an `exchange`)
+  says that the theorem also holds with its two arguments exchanged. Each clause
+  is then used in both orders, each with its own side conditions, while `lean` proves only the stated one: the other follows from
+  the operator's homeomorphism, so every property of the result must have a `lean_invariant`.
+  State the exchanged form in the body too ("The same holds with the two factors exchanged").
 
   The site states a transfer theorem from its clauses, one sentence per clause ("If $X^*$ is first
   countable, then $X$ is first countable"), except that clauses amounting to an equivalence are
@@ -883,8 +906,8 @@ and that the slice's clauses and basic examples leave undecided `open` rather th
 `unresolved` (see "Slices"). A combination not over a slice's properties has no effect there (it
 may concern only the combination of several studies). The slice check fails if the problem is in
 fact settled for the slice: a row with the combination is realised (by a sum of base spaces, by
-one of the conditional spaces, or by any space of the content in ZFC) or independent, or the
-slice's clauses rule the combination out; then the record must be updated (status, `settled_by`).
+one of the conditional spaces, or by any space of the content in ZFC), or the
+slice's clauses rule the combination out (a row found independent settles only that row); then the record must be updated (status, `settled_by`).
 The problem's `axioms` are where examples of its combinations are sought under extra axioms
 (the slice's `conditional_spaces`). A solved problem sets nothing aside.
 
@@ -894,11 +917,11 @@ The problem's `axioms` are where examples of its combinations are sought under e
 `base_spaces` (the base library); `top_space` (one of them, with the all-true row);
 `order` (optional integer): the study's position on the site's front page and in the list of
 studies (studies without one follow, by Lean module name, then id);
-`in_progress` (optional, default false; no current study sets it): the slice is work in progress, checked like any other
-but **left out of publishing builds** of the site (its properties that no published slice lists
+`in_progress` (optional, default false): the slice is work in progress, checked like any other
+but **left out of publishing builds** of the site (its properties that no published slice or named property group lists
 are then not columns of the published grid; its Lean-verified spaces and theorems may still
 appear), included in `--drafts` builds, and not covered by `--strict` (which means "every
-*published* slice is fully verified"); `lean_name` (optional): the Lean name of the slice's
+*published* slice is fully verified") and left out of the bounds snapshots; `lean_name` (optional): the Lean name of the slice's
 hand-written module and namespace under `TopologyByExample.Slices` (default from the id, `s1` →
 `S1`; the compactness study uses `S2`); `combine` (optional, `sum` or `product`, default `sum`;
 below); `chains` (optional): chains of implications in the

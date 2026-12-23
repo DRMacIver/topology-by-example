@@ -55,6 +55,9 @@ $$
 
 ## Description
 
-The sum is [Rothberger](rothberger.md) but
+The sum is [Tychonoff](tychonoff-space.md) and [Rothberger](rothberger.md) but
 [not ω-Lindelöf](omega-lindelof.md). The shift separates the two
 coordinates of a matching pair at every index below the pair's ordinal.
+
+It is [Fréchet–Urysohn](frechet-urysohn.md). It has an [isolated point](has-isolated-point.md), but it is
+[not Baire](baire.md).

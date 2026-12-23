@@ -777,8 +777,9 @@ give **4,256,366,592** distinct profiles, up from 3,830,720,000
 before the joined cones. Adding radiality and the strong Choquet
 property gives the union of all 136 maximum coordinate sets. With
 [82 additional inputs beside the square](covers/twin40.json) the same
-calculation gives 1,666,351,104 sets of changes, or **6,665,404,416**
-profiles after restoring both switches. This is a single lower bound.
+calculation gives 1,721,516,032 sets of changes, or **6,886,064,128**
+profiles after restoring both switches. (Before more values of the inputs
+were proved, the count was 6,665,404,416.) This is a single lower bound.
 The counts on smaller projections may overlap it.
 
 ### Starting without a preferred set of coordinates
@@ -3064,6 +3065,10 @@ switches and **160,571,510,400** afterwards. Adaptive counting gives
 **208,407,865,316** with Rust and **223,085,595,216** with C++
 (55,771,398,804 before switches). These counts can overlap other
 families, so they cannot simply be added to the project total.
+
+With the values of the strong Choquet property that later results supply, there are 524 distinct
+terms. The two sides of the split below then have 303 and 603 terms. The profile counts have not been
+recomputed for these inputs.
 
 ### Counting separately by the H-space property
 

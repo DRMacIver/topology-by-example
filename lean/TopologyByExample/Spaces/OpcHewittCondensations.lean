@@ -67,7 +67,9 @@ private theorem denseRange_coe_of_noncompact {X : Type*} [TopologicalSpace X]
     obtain ⟨x, hx⟩ := hne
     exact ⟨(x : OnePoint X), hx, x, rfl⟩
 
-private theorem stronglyConnectedSpace_onePoint {X : Type*} [TopologicalSpace X]
+/-- The one-point compactification of a noncompact strongly connected space is strongly
+connected. -/
+theorem stronglyConnectedSpace_onePoint {X : Type*} [TopologicalSpace X]
     [StronglyConnectedSpace X] (hnc : ¬CompactSpace X) : StronglyConnectedSpace (OnePoint X) := by
   refine ⟨fun f x y ↦ ?_⟩
   have hdense := denseRange_coe_of_noncompact hnc

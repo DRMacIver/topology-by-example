@@ -94,25 +94,25 @@ theorem realised_narrow_noTree_power :
     (withoutTree true true false true true true false false).Realised.{u} :=
   realised_noSouslin_narrowSets true
 
-/-- All five cardinals are `ℵ₁`, there is no partition of `[0, 1]` into `ℵ₁` closed sets, and there
-are no Souslin trees, with `2^ℵ₁ > 𝔠`. -/
+/-- All five cardinals are `ℵ₁`, there is no partition of Cantor space into `ℵ₁` closed sets, and
+there are no Souslin trees, with `2^ℵ₁ > 𝔠`. -/
 theorem realised_noPartition_noTree_power :
     (withoutTree true true false false false false false false).Realised.{u} :=
   realised_noSouslin_noPartition true
 
-/-- All five cardinals are `ℵ₁`, there is no partition of `[0, 1]` into `ℵ₁` closed sets, and there
-are no Souslin trees, with `2^ℵ₁ = 𝔠`. -/
+/-- All five cardinals are `ℵ₁`, there is no partition of Cantor space into `ℵ₁` closed sets, and
+there are no Souslin trees, with `2^ℵ₁ = 𝔠`. -/
 theorem realised_noPartition_noTree :
     (withoutTree false true false false false false false false).Realised.{u} :=
   realised_noSouslin_noPartition false
 
-/-- `non(ℳ) > ℵ₁ = 𝔡`, there is no partition of `[0, 1]` into `ℵ₁` closed sets, and there are no
+/-- `non(ℳ) > ℵ₁ = 𝔡`, there is no partition of Cantor space into `ℵ₁` closed sets, and there are no
 Souslin trees, with `2^ℵ₁ > 𝔠`. -/
 theorem realised_noPartition_uniformity_noTree_power :
     (withoutTree true true false false false true false false).Realised.{u} :=
   realised_noSouslin_noPartition_uniformity true
 
-/-- `non(ℳ) > ℵ₁ = 𝔡`, there is no partition of `[0, 1]` into `ℵ₁` closed sets, and there are no
+/-- `non(ℳ) > ℵ₁ = 𝔡`, there is no partition of Cantor space into `ℵ₁` closed sets, and there are no
 Souslin trees, with `2^ℵ₁ = 𝔠`. -/
 theorem realised_noPartition_uniformity_noTree :
     (withoutTree false true false false false true false false).Realised.{u} :=
@@ -128,25 +128,25 @@ theorem realised_bigFamilies_cohen_noTree :
     (withoutTree false false false true true true false false).Realised.{u} :=
   realised_noSouslin_bigFamilies_cohen false
 
-/-- All five cardinals are `ℵ₁` and `[0, 1]` has a partition into `ℵ₁` closed sets, with
+/-- All five cardinals are `ℵ₁` and Cantor space has a partition into `ℵ₁` closed sets, with
 `2^ℵ₁ > 𝔠` and no Souslin trees. -/
 theorem realised_sacks_noTree_power :
     (withoutTree true true false false false false false true).Realised.{u} :=
   realised_noSouslin_sacks true
 
-/-- All five cardinals are `ℵ₁` and `[0, 1]` has a partition into `ℵ₁` closed sets, with
+/-- All five cardinals are `ℵ₁` and Cantor space has a partition into `ℵ₁` closed sets, with
 `2^ℵ₁ = 𝔠` and no Souslin trees. -/
 theorem realised_sacks_noTree :
     (withoutTree false true false false false false false true).Realised.{u} :=
   realised_noSouslin_sacks false
 
-/-- Only `non(ℳ)` is greater than `ℵ₁` and `[0, 1]` has a partition into `ℵ₁` closed sets, with
+/-- Only `non(ℳ)` is greater than `ℵ₁` and Cantor space has a partition into `ℵ₁` closed sets, with
 `2^ℵ₁ > 𝔠` and no Souslin trees. -/
 theorem realised_partition_uniformity_noTree_power :
     (withoutTree true true false false false true false true).Realised.{u} :=
   realised_noSouslin_partition_uniformity true
 
-/-- Only `non(ℳ)` is greater than `ℵ₁` and `[0, 1]` has a partition into `ℵ₁` closed sets, with
+/-- Only `non(ℳ)` is greater than `ℵ₁` and Cantor space has a partition into `ℵ₁` closed sets, with
 `2^ℵ₁ = 𝔠` and no Souslin trees. -/
 theorem realised_partition_uniformity_noTree :
     (withoutTree false true false false false true false true).Realised.{u} :=

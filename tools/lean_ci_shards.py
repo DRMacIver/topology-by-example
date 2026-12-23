@@ -104,7 +104,7 @@ WAVE0_MAX_DUP_S = 0.0
 SYNC_OVERHEAD_S = 22.0
 # Wave budgets which the auto-tuner tries. The larger ones are needed when the library is too large
 # for the smaller ones to finish within `max_waves`.
-TUNE_BUDGETS_S = (58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0)
+TUNE_BUDGETS_S = (58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0, 88.0, 94.0, 102.0, 110.0)
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 COLD_MAX_DIRECT_FILES = 80
@@ -2534,10 +2534,17 @@ def _github_api_json(
     token: str,
     retries: int = 5,
     etag_cache: dict[str, tuple[str, dict]] | None = None,
+    quota_wait_s: float = 1200.0,
 ) -> tuple[dict, int | None]:
-    """GET JSON from GitHub REST API with ETag (304 = 0 quota) and rate-limit backoff."""
+    """GET JSON from GitHub REST API with ETag (304 = 0 quota) and rate-limit backoff.
+
+    All runs of the repository share one hourly quota. Once it is spent, wait for
+    it to reset, for up to ``quota_wait_s``, without using up the retries.
+    """
     last_err: Exception | None = None
-    for attempt in range(retries):
+    attempt = 0
+    quota_deadline = time.monotonic() + quota_wait_s
+    while attempt < retries:
         headers = _api_headers(token)
         if etag_cache is not None and url in etag_cache:
             headers["If-None-Match"] = etag_cache[url][0]
@@ -2553,7 +2560,12 @@ def _github_api_json(
             if exc.code == 304 and etag_cache is not None and url in etag_cache:
                 return etag_cache[url][1], _remaining_requests(exc.headers)
             last_err = exc
-            if exc.code in (403, 429) and attempt + 1 < retries:
+            quota_spent = (
+                exc.code in (403, 429)
+                and _remaining_requests(exc.headers) == 0
+                and time.monotonic() < quota_deadline
+            )
+            if exc.code in (403, 429) and (quota_spent or attempt + 1 < retries):
                 wait_s = min(60.0, 5.0 * (2**attempt))
                 retry_after = exc.headers.get("Retry-After") if exc.headers else None
                 reset_hdr = exc.headers.get("X-RateLimit-Reset") if exc.headers else None
@@ -2569,6 +2581,8 @@ def _github_api_json(
                     flush=True,
                 )
                 time.sleep(wait_s)
+                if not quota_spent:
+                    attempt += 1
                 continue
             if attempt + 1 < retries:
                 time.sleep(min(10.0, 0.75 * (2**attempt)))
@@ -2576,6 +2590,7 @@ def _github_api_json(
             last_err = exc
             if attempt + 1 < retries:
                 time.sleep(min(10.0, 0.75 * (2**attempt)))
+        attempt += 1
     raise RuntimeError(f"GitHub API GET failed for {url}: {last_err}")
 
 
@@ -2593,20 +2608,28 @@ class _ArtifactPoll:
         self.delay = interval
         self.remaining: int | None = None
 
-    def next_delay(self, count: int, remaining: int | None) -> float:
+    def next_delay(
+        self, count: int, remaining: int | None, missing: int = 0
+    ) -> float:
         # All workers watch the same uploads. A queued sibling can leave them
-        # waiting for minutes. Resume short polls as soon as uploads progress.
+        # waiting for minutes. Resume short polls when uploads progress and few
+        # are missing. One build at short polls spends most of the hourly quota.
+        many = missing > 3
         if count > self.count:
-            self.delay = self.interval
+            self.delay = max(self.interval, 8.0) if many else self.interval
         else:
-            self.delay = min(max(self.interval, 12.0), 2 * self.delay)
+            self.delay = min(
+                max(self.interval, 30.0 if many else 12.0), 2 * self.delay
+            )
         self.count = count
         # A 304 without rate headers does not mean the quota has recovered.
         if remaining is not None:
             self.remaining = remaining
         delay = self.delay
-        if self.remaining is not None and self.remaining < 200:
-            delay = max(delay, 12.0)
+        if self.remaining is not None and self.remaining < 100:
+            delay = max(delay, 40.0)
+        elif self.remaining is not None and self.remaining < 300:
+            delay = max(delay, 20.0)
         return delay + random.uniform(0.0, 0.5)
 
 
@@ -2742,7 +2765,8 @@ def wait_wave(
         if now - last_job_check >= job_check_s:
             _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
             last_job_check = now
-        time.sleep(min(deadline - now, poll.next_delay(len(found), min_rem)))
+        time.sleep(min(deadline - now, poll.next_delay(
+            len(found), min_rem, len(expected) - len(found))))
 
     wait_s = time.monotonic() - t0
     print(
@@ -2991,7 +3015,8 @@ def sync_wave(
             if now - last_job_check >= 60.0:
                 _check_worker_failures(repo, run_id, token, etag_cache=etag_cache)
                 last_job_check = now
-            time.sleep(min(deadline - now, poll.next_delay(len(found), min_rem)))
+            time.sleep(min(deadline - now, poll.next_delay(
+                len(found), min_rem, len(expected) - len(found))))
 
         wait_s = time.monotonic() - t0
         t_tail = time.monotonic()

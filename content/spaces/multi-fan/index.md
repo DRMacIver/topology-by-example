@@ -1,6 +1,8 @@
 ---
 name: 'Two-limit row fan'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨by constructor!⟩"}
 lean:
   type: TopologyByExample.MultiFan
   module: TopologyByExample.Spaces.SparseTwin050

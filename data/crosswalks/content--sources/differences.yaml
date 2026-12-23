@@ -2184,6 +2184,9 @@
   - '00001110000110011011001001'
   - '00001111000110011011001001'
   - '00001111100110011011001001'
+  - '00001111100100001111001001'
+  - '00001111110100001111001001'
+  - '00001111111100001111001001'
   - '00001111100100011111001001'
   - '11111111100100001111101001'
   - '11111111110100001111101001'
@@ -2356,14 +2359,19 @@
   - '00001110000110011011011111'
   - '00001111000110011011011111'
   - '00001111100110011011011111'
+  - '00001111100100001111011111'
+  - '00001111110100001111011111'
+  - '00001111111100001111011111'
   - '00001111100100011111011111'
   - '11111111100100001111111111'
   - '11111111111100001111111111'
   note: Our Lean-verified implication theory rules out every combination excluded
-    by the pinned π-Base projection and 687 additional combinations. Four of these
+    by the pinned π-Base projection and 693 additional combinations. Four of these
     violate second countability of locally connected zero-dimensional Lindelöf
-    spaces. Other obstructions use regularity without T0 and local path
-    connectedness of locally connected compact metrizable spaces.
+    spaces. Other obstructions carry theorems on Hausdorff or metrizable spaces to
+    spaces without T0 through the Kolmogorov quotient, such as countable compactness
+    of normal pseudocompact R0 spaces and local path connectedness of locally
+    compact, locally connected pseudometrizable spaces.
 - slice: compact-hausdorff
   source: pi-base
   kind: columns
@@ -2419,6 +2427,15 @@
     homeomorphism-group and dimension properties of the compact-connected-cw-complexes study have
     no pi-Base cross-id recorded here, so a full column-by-column comparison against pi-Base is not
     defined for this slice.
+- slice: compactness-selection-games
+  source: pi-base
+  kind: columns
+  subject: compactness-selection-games
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: 4 of the 25 properties of the compactness-selection-games study (well-filtered, coherent,
+    core-compact, omega-choose-groupable) have no pi-Base cross-id recorded here, so a full
+    column-by-column comparison against pi-Base is not defined for this slice.
 - slice: weak-separation
   source: pi-base
   kind: columns

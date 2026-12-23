@@ -103,10 +103,11 @@ private theorem freshSequence_spec {Y : Type*} [DecidableEq Y] (B : ℕ → Set 
   · exact he
   · exact (hn j i hg hij.symm).elim
 
-/-- Construct filter data from a crowded, connected ambient space and a second-countable core. -/
+/-- Construct filter data with countable tails from a crowded, connected ambient space and a
+second-countable core. -/
 theorem coreData_nonempty [T1Space X] [Nontrivial X] [PreconnectedSpace X]
     (G : Set X) (ho : IsOpen G) (hd : Dense G) [SecondCountableTopology G] :
-    Nonempty {d : Data X // d.core = G} := by
+    Nonempty {d : Data X // d.core = G ∧ (d.tails 0).Countable} := by
   classical
   have hnG : Nonempty G := hd.nonempty.to_subtype
   have hnB : Nonempty (countableBasis G) := by
@@ -158,7 +159,7 @@ theorem coreData_nonempty [T1Space X] [Nontrivial X] [PreconnectedSpace X]
   obtain ⟨g, hgf, hgd, hgm⟩ := exists_maxFilter hfd
   refine ⟨⟨⟨G, ho, hd, g, fun h ↦ hgd _ h, fun h ↦ hgm _ h, T,
     fun n ↦ hgf ((iInf_le _ n : f ≤ 𝓟 (T n)) (mem_principal.mpr Subset.rfl)),
-    hanti, ?_, ?_, ?_⟩, rfl⟩⟩
+    hanti, ?_, ?_, ?_⟩, rfl, (to_countable _).image a⟩⟩
   · refine eq_empty_of_forall_notMem fun x hx ↦ ?_
     obtain ⟨i, -, rfl⟩ := mem_iInter.mp hx 0
     obtain ⟨j, hj, he⟩ := mem_iInter.mp hx ((Nat.unpair i).2+1)
@@ -184,7 +185,12 @@ def ofCore [T1Space X] [Nontrivial X] [PreconnectedSpace X]
 @[simp] theorem ofCore_core [T1Space X] [Nontrivial X] [PreconnectedSpace X]
     (G : Set X) (ho : IsOpen G) (hd : Dense G) [SecondCountableTopology G] :
     (ofCore G ho hd).core = G :=
-  (Classical.choice (coreData_nonempty G ho hd)).property
+  (Classical.choice (coreData_nonempty G ho hd)).property.1
+
+theorem countable_tails_ofCore [T1Space X] [Nontrivial X] [PreconnectedSpace X]
+    (G : Set X) (ho : IsOpen G) (hd : Dense G) [SecondCountableTopology G] :
+    ((ofCore G ho hd).tails 0).Countable :=
+  (Classical.choice (coreData_nonempty G ho hd)).property.2
 
 end TopologyByExample.DenseFilterExpansion
 

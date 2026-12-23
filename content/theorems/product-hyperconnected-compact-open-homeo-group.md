@@ -5,6 +5,7 @@ operator: product
 conditions: [arg1.nonempty, arg2.nonempty]
 clauses:
   - [~arg1.hyperconnected, ~arg1.t1, ~arg1.noetherian, ~arg1.uniquely-homogeneous, ~arg2.t2, ~arg2.connected, ~arg2.uniquely-homogeneous, ~arg2.admits-topological-group-structure, result.compact-open-homeo-group]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.HyperconnectedProduct.compactOpen
 lean_proof: "fun _ _ _ _ _ _ _ _ ↦ TopologyByExample.HomeoGroups.HyperconnectedProduct.compactOpen"
@@ -19,6 +20,8 @@ Let $Y$ be a nonempty [connected](../properties/connected.md)
 If both spaces are [uniquely homogeneous](../properties/uniquely-homogeneous.md),
 then $X\times Y$ has a
 [compact-open topological homeomorphism group](../properties/compact-open-homeo-group.md).
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -40,4 +43,7 @@ is continuous since
 By the tube lemma this gives a continuous map from the product of the
 groups into the compact-open homeomorphism group. Thus the compact-open
 topology is the product topology, and both composition and inversion
-are continuous. $\blacksquare$
+are continuous.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

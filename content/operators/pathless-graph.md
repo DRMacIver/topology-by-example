@@ -7,8 +7,7 @@ phrase: the graph with pathless edges over {arg1}
 ---
 ## Definition
 
-Choose a countable dense subset $S$ of $X$ when $X$ is separable,
-and put $S=X$ otherwise. Fix two distinct points $p,q$ of the
+Let $S\subseteq X$ be the dense set chosen for the [graph on a dense set](dense-graph.md) $G(X)$. Fix two distinct points $p,q$ of the
 [sine continuum network](../spaces/sine-continuum-network/index.md) $E$.
 For each ordered pair of distinct points $a,b$ of $S$, take countably
 many copies of $E$, identifying $p$ with $a$ and $q$ with $b$ in each copy.

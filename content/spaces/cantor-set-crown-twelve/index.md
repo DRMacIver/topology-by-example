@@ -3,6 +3,7 @@ name: Two sheets of the Cantor set stratified by the crown with twelve elements
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.CrownCantor.not_functionallyHausdorffSpace)"}
 lean:
   type: TopologyByExample.CrownCantor.Space
   module: TopologyByExample.Spaces.CrownSheets

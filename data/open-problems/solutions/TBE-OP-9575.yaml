@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9575
+resolution: disproved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CoreCompactNonBaire.not_curated100Frontier9575
+notes: >-
+  Every core-compact space that is not a Baire space contains an injective sequence converging
+  to each of its own terms. Take dense open sets D(n) whose intersection misses a nonempty open
+  set, nonempty open sets E(n) inside it with E(n+1) way below E(n) ∩ D(n), and a maximal family
+  I of open sets closed under finite unions with no member containing any E(n). The points with
+  no neighbourhood in I meet each E(n) ∩ D(n), and by maximality a sequence chosen from these
+  intersections converges to all of them. Such a sequence is impossible in a sequentially
+  discrete space. The proof uses no hypothesis beyond ZFC. Not claimed as new.
+points: 10

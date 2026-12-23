@@ -138,7 +138,8 @@ $F$ is crowded. Remove countably many pieces whose union contains a countable de
 subset of $F$. What is left of $F$ is a nonempty Polish space, and no nonempty open
 subset of it has compact closure in it, since the removed set is dense and has no interior in $F$.
 Hence it contains a closed copy of $\omega^\omega$, which is therefore covered by
-$\aleph_1$ compact sets. So $\mathfrak d=\aleph_1$.
+$\aleph_1$ compact sets. So $\mathfrak d=\aleph_1$. For Cantor space in place of $[0,1]$ this is
+[proved in Lean](../../lean/TopologyByExample/Forcing/Universe/Partition.lean).
 
 There may be further restrictions among the 101. Here is what the models give, with
 the order BN X D C Hu Me R M E Z Co O Pa. Pa holds in the random model
@@ -333,7 +334,7 @@ entry says nothing about its conclusion, so it is only ever listed as related.
 3. Fill the blank columns at the existing models. Al and Tr at the Cohen, random and Sacks
    models are good places to begin, after a literature check.
 4. Formalise the ordinary arguments used here. These are the converses for Z and Pa,
-   the implication from Pa to $\mathfrak d=\aleph_1$, and the theorem of Todorčević
+   the equivalence of closed partitions of $[0,1]$ and of Cantor space, and the theorem of Todorčević
    and Veličković.
 
 `uv run tools/universe_properties.py check` compares the classification with the ledger.

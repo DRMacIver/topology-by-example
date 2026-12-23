@@ -47,6 +47,10 @@ pub struct Deadline {
     limit_ms: u64,
     #[cfg(not(target_arch = "wasm32"))]
     until: Option<std::time::Instant>,
+    /// Checks left before expiry, shared by copies and sub-deadlines, so that tests can stop the
+    /// work at a chosen check whatever the speed of the machine.
+    #[cfg(test)]
+    checks_left: Option<&'static std::sync::atomic::AtomicUsize>,
 }
 
 impl Deadline {
@@ -61,10 +65,30 @@ impl Deadline {
             limit_ms: timeout_ms,
             #[cfg(not(target_arch = "wasm32"))]
             until,
+            #[cfg(test)]
+            checks_left: None,
         }
     }
 
+    /// A deadline that passes `checks` checks and is expired from then on.
+    #[cfg(test)]
+    pub fn after_checks(checks: usize) -> Self {
+        let left = Box::leak(Box::new(std::sync::atomic::AtomicUsize::new(checks)));
+        Self { checks_left: Some(left), ..Self::from_ms(0) }
+    }
+
+    /// How many more checks an [`Self::after_checks`] deadline passes.
+    #[cfg(test)]
+    pub fn checks_left(&self) -> usize {
+        self.checks_left.unwrap().load(std::sync::atomic::Ordering::Relaxed)
+    }
+
     pub fn is_expired(&self) -> bool {
+        #[cfg(test)]
+        if let Some(left) = self.checks_left {
+            use std::sync::atomic::Ordering::Relaxed;
+            return left.fetch_update(Relaxed, Relaxed, |n| n.checked_sub(1)).is_err();
+        }
         #[cfg(not(target_arch = "wasm32"))]
         {
             self.until
@@ -96,7 +120,7 @@ impl Deadline {
                 let sub = std::time::Duration::from_secs_f64(rem.as_secs_f64() * frac);
                 return Self {
                     until: Some(now + sub),
-                    limit_ms: self.limit_ms,
+                    ..*self
                 };
             }
         }
@@ -732,19 +756,18 @@ pub fn generate_space_candidates(
                         max_construction_depth: budget.max_construction_depth.saturating_sub(1).max(1),
                         ..budget
                     };
-                    if let Ok(built) = crate::research::backward_search_constructions(
+                    let built = crate::research::backward_search_constructions(
                         kb,
                         &ap,
                         &an,
                         &env.axioms,
                         sub_budget,
                         deadline,
-                    ) {
-                        for expr in built {
-                            push_cand(&mut candidates, &mut seen, expr);
-                            if candidates.len() >= 16 {
-                                break;
-                            }
+                    )?;
+                    for expr in built {
+                        push_cand(&mut candidates, &mut seen, expr);
+                        if candidates.len() >= 16 {
+                            break;
                         }
                     }
                 }
