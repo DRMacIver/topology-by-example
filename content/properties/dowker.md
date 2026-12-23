@@ -19,4 +19,4 @@ A **Dowker space** is a [normal Hausdorff](normal-hausdorff.md) space that is no
 
 ## Motivation
 
-Dowker spaces arise from Dowker's 1951 theorem that a [normal Hausdorff](normal-hausdorff.md) space $X$ is [countably paracompact](countably-paracompact.md) if and only if $X \times [0, 1]$ is normal. Whether any Dowker space exists in ZFC was a celebrated open problem until Rudin's 1971 construction, and every [paracompact](paracompact.md) Hausdorff space fails to be Dowker. Constructing "small" Dowker spaces (for instance, separable or first-countable ones) remains a major theme in set-theoretic topology.
+A normal Hausdorff space $X$ has a normal product with the unit interval [if and only if it is countably paracompact](../theorems/dowker-product-characterization.md). A Dowker space is thus a normal Hausdorff space whose product with $[0,1]$ is not normal. Such spaces lie outside the usual classes with good covering properties: no Dowker space is [paracompact](paracompact.md) or [countably compact](countably-compact.md). [Balogh's space](../spaces/balogh-dowker/index.md) is an example.

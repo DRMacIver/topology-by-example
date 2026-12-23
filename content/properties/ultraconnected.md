@@ -30,9 +30,4 @@ $G$ meet. Conversely, the closures of two points are nonempty closed sets.
 
 ## Motivation
 
-Ultraconnectedness is a strong connectedness condition dual in form to
-[hyperconnectedness](hyperconnected.md): instead of requiring nonempty open sets
-to meet, it requires nonempty closed sets to meet. Every ultraconnected space is
-[normal](normal.md) and [path connected](path-connected.md), since any two
-points can be joined through a common point in their closures, and no
-ultraconnected space with at least two points can be [T₁](t1.md).
+In an ultraconnected space any two nonempty closed sets meet. The condition is dual to [hyperconnectedness](hyperconnected.md), where any two nonempty open sets meet. It implies [path connectedness](../theorems/ultraconnected-implies-path-connected.md), because two points can be joined through a point in both of their closures. It also implies [normality](../theorems/ultraconnected-implies-normal.md), because there are no disjoint nonempty closed sets to separate. Every space with a [focal point](../theorems/has-focal-point-implies-ultraconnected.md) is ultraconnected. A [T₁](t1.md) ultraconnected space has at most one point.

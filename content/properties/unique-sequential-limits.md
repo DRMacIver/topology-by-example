@@ -23,9 +23,4 @@ and hence between [T₁](t1.md) and [Hausdorff](t2.md).
 
 ## Motivation
 
-Having unique sequential limits is the weakest standard separation axiom that
-makes sequential convergence unambiguous. In
-[first countable](first-countable.md) spaces it coincides with being
-[Hausdorff](t2.md), while in general spaces it separates uniqueness of
-sequential limits from the full Hausdorff condition and from the
-[KC](kc-space.md) property.
+This property keeps one consequence of the [Hausdorff](t2.md) axiom, that a convergent sequence has only one limit. It implies [T₁](../theorems/unique-sequential-limits-implies-t1.md), and it is implied by the [KC](../theorems/kc-implies-unique-sequential-limits.md) property. For [first countable](../theorems/first-countable-unique-sequential-limits-implies-t2.md) spaces it is equivalent to the Hausdorff axiom, but in general it is weaker: the [cocountable topology on the reals](../spaces/cocountable-reals/index.md) has unique sequential limits but is not Hausdorff.

@@ -24,11 +24,7 @@ containing the point.
 
 ## Motivation
 
-Weak local compactness captures the existence of at least one compact
-neighbourhood at each point, which suffices to localise many compactness
-arguments. For [Hausdorff](t2.md) and [regular](regular.md) spaces it coincides
-with [local compactness](locally-compact.md), whereas in non-Hausdorff spaces
-the two notions separate and weak local compactness is strictly weaker.
+Here every point has at least one compact neighbourhood. For [Hausdorff](t2.md) spaces and for [regular](regular.md) spaces this is equivalent to [local compactness](../theorems/locally-compact-implies-weakly-locally-compact.md), where the compact neighbourhoods must be arbitrarily small. In general it is weaker, and has the advantage that every [compact](../theorems/compact-implies-weakly-locally-compact.md) space satisfies it. For example, the [one-point compactification of the rationals](../spaces/opc-rationals/index.md) is compact but not locally compact. The property implies being a [$k_1$-space](../theorems/weakly-locally-compact-implies-k1-space.md).
 
 ## Conventions
 

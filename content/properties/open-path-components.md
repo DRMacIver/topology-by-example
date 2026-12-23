@@ -24,4 +24,4 @@ and conversely an open path component is itself such a neighbourhood.
 
 ## Motivation
 
-Having open path components ensures that path components and connected components coincide, and that the space decomposes as the topological disjoint union of its path components. It is strictly weaker than [local path connectedness](locally-path-connected.md) and implies having [open components](open-components.md). In particular, any [connected](connected.md) space with open path components is [path connected](path-connected.md).
+When its path components are open, a space is the disjoint sum of its path components, which therefore coincide with its components. This holds in every [path connected](../theorems/path-connected-implies-open-path-components.md) and in every [locally path connected](../theorems/locally-path-connected-implies-open-path-components.md) space. It implies having [open components](../theorems/open-path-components-implies-open-components.md). It is exactly what turns connectedness into path connectedness: a [connected space with open path components is path connected](../theorems/open-path-components-connected-implies-path-connected.md).

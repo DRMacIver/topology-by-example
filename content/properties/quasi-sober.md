@@ -21,4 +21,4 @@ of two proper closed subsets.
 
 ## Motivation
 
-Quasi-sobriety is the non-[T₀](t0.md) version of [sobriety](sober.md): it requires every nonempty irreducible closed set to have a generic point, without requiring that point to be unique. Adding [T₀](t0.md) recovers sobriety, and every [Hausdorff](t2.md) space is quasi-sober because its only nonempty irreducible closed subsets are singletons. The property is natural in algebraic geometry and domain theory when working with spaces that may have topologically indistinguishable points.
+In a quasi-sober space every nonempty irreducible closed set is the closure of a point. This is [sobriety](../theorems/sober-implies-quasi-sober.md) without the uniqueness of the point, so a [T₀ quasi-sober space is sober](../theorems/quasi-sober-t0-implies-sober.md). It holds in every [R₁](../theorems/r1-implies-quasi-sober.md) space, in particular in every Hausdorff or regular one. An [indiscrete pair of points](../spaces/indiscrete-pair/index.md) is quasi-sober but not sober, and the [cofinite topology on the natural numbers](../spaces/cofinite-naturals/index.md) is not quasi-sober.

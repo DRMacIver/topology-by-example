@@ -20,4 +20,4 @@ subspace of $X$ is [countable](countable.md).
 
 ## Motivation
 
-Countable spread is a cardinal-invariant bound that rules out uncountable discrete subspaces. It is implied by both [hereditary separability](hereditarily-separable.md) and the [hereditarily Lindelöf](hereditarily-lindelof.md) property, and in turn implies the [countable chain condition](countable-chain-condition.md). Separating countable spread from hereditary separability and hereditary Lindelöfness is a classic theme in set-theoretic topology, closely tied to S-spaces and L-spaces.
+Countable spread rules out uncountable discrete subspaces. It is implied both by [hereditary separability](../theorems/hereditarily-separable-implies-countable-spread.md) and by the [hereditary Lindelöf property](../theorems/hereditarily-lindelof-implies-countable-spread.md), and it implies the [countable chain condition](../theorems/countable-spread-implies-countable-chain-condition.md) and [countable extent](../theorems/countable-spread-implies-countable-extent.md). The [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) satisfies the countable chain condition but contains an uncountable discrete subspace.

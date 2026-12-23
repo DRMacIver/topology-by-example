@@ -19,12 +19,7 @@ A space $X$ is **well-filtered** if whenever $\mathcal{K}$ is a filtered family 
 
 ## Motivation
 
-Well-filteredness is a central compactness-like property in non-Hausdorff
-topology and domain theory, capturing the Hofmann–Mislove behaviour of
-intersections of filtered families of compact saturated sets. Every
-[sober](sober.md) space is well-filtered, and every well-filtered [T₀](t0.md)
-space is a [d-space](d-space.md), placing the property squarely between sober
-spaces and monotone convergence spaces.
+In a well-filtered space, if a filtered family of compact saturated sets has its intersection inside an open set, then some member of the family already lies in that open set. The property is a compactness principle for non-Hausdorff spaces. It lies between [sobriety](../theorems/sober-implies-well-filtered.md) and, for T₀ spaces, being a [$d$-space](../theorems/well-filtered-t0-implies-d-space.md). For [locally compact](../theorems/locally-compact-well-filtered-implies-quasi-sober.md) spaces it is equivalent to quasi-sobriety. The [cocountable topology on the reals](../spaces/cocountable-reals/index.md) is well-filtered but not sober.
 
 ## Conventions
 

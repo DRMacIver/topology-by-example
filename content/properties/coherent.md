@@ -16,7 +16,7 @@ A subset of a topological space $X$ is *saturated* if it equals the intersection
 
 ## Motivation
 
-In a [Hausdorff](t2.md) space every subset is saturated and every compact subset is closed, so coherence holds automatically. In non-Hausdorff settings such as domain theory and algebraic geometry, coherence is a key finiteness condition: together with compactness, [sobriety](sober.md), and a basis of compact open sets, it characterises [spectral](spectral.md) spaces.
+In a coherent space the intersection of two compact saturated sets is compact. This holds in every [Hausdorff](t2.md) space, where compact sets are closed, and more generally in every [KC](../theorems/kc-implies-coherent.md) space and every [R₁](../theorems/r1-implies-coherent.md) space. In non-Hausdorff spaces it is a genuine restriction, and it is one of the conditions satisfied by [spectral](../theorems/spectral-implies-coherent.md) spaces, alongside [compactness](compact.md), [sobriety](sober.md) and a [base of compact open sets](compact-open-basis.md).
 
 ## Conventions
 

@@ -31,4 +31,4 @@ is refined by a point-finite open cover of $X$.
 
 ## Motivation
 
-Countable metacompactness is the countable-cover analogue of [metacompactness](metacompact.md) and a natural weakening of [countable paracompactness](countably-paracompact.md). For [normal](normal.md) spaces, Dowker's theorem shows that countable metacompactness is equivalent to countable paracompactness, and both are equivalent to the normality of the product $X \times [0, 1]$. Outside the normal setting, countable metacompactness is strictly weaker and provides a finer measure of covering tameness for countable covers.
+Countable metacompactness asks for point-finite open refinements of countable open covers. It is implied by [metacompactness](../theorems/metacompact-implies-countably-metacompact.md) and by [countable paracompactness](../theorems/countably-paracompact-implies-countably-metacompact.md). For [normal](normal.md) spaces it is [equivalent to countable paracompactness](../theorems/normal-countably-metacompact-implies-countably-paracompact.md). In general it is weaker: the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) is countably metacompact but not countably paracompact.

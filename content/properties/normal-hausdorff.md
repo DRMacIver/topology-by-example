@@ -19,4 +19,4 @@ A space $X$ is **normal Hausdorff** if it is [normal](normal.md) and [Hausdorff]
 
 ## Motivation
 
-Adding the [Hausdorff](t2.md) condition to [normality](normal.md) ensures that points are closed, so disjoint points and closed sets can be separated by continuous real-valued functions via Urysohn's lemma. Every normal Hausdorff space is [completely regular](completely-regular.md) and [T₁](t1.md), and in fact normal [T₁](t1.md) spaces are already Hausdorff. This combination is the classical setting for Urysohn's lemma and the Tietze extension theorem.
+With the [Hausdorff](../theorems/normal-hausdorff-implies-t2.md) axiom, points are closed, so [normality](../theorems/normal-hausdorff-implies-normal.md) also separates points from closed sets. Every normal Hausdorff space is therefore [regular](regular.md) and [Tychonoff](tychonoff-space.md). Normality alone implies much less: the [Sierpiński space](../spaces/sierpinski-space/index.md) is normal but not Hausdorff, and not even [regular](regular.md). For normal spaces the Hausdorff axiom is equivalent to [T₁](t1.md).

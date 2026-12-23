@@ -24,7 +24,7 @@ injectively path connected.
 
 ## Motivation
 
-Arc connectedness strengthens [path connectedness](path-connected.md) by forbidding self-intersections in the connecting path, and both sit above [connectedness](connected.md). In Hausdorff spaces, path connectedness and arc connectedness are equivalent, because any continuous path between distinct points can be pared down to an embedded arc. The distinction between the two properties therefore isolates non-Hausdorff phenomena, where a space can be path connected yet admit no injective continuous map from $[0, 1]$ between certain points.
+This property strengthens [path connectedness](../theorems/injectively-path-connected-implies-path-connected.md) by asking for a path that never returns to a point it has left. In [Hausdorff](../theorems/hausdorff-path-connected-implies-injectively-path-connected.md) spaces nothing is gained, and the path can even be taken to be an [embedded arc](../theorems/injectively-path-connected-t2-implies-arc-connected.md). In general the property is stronger than path connectedness: the [Sierpiński space](../spaces/sierpinski-space/index.md) is path connected, but has too few points for an injective path. It is weaker than [arc connectedness](arc-connected.md), as the [indiscrete topology on the reals](../spaces/indiscrete-reals/index.md) shows.
 
 ## Conventions
 

@@ -19,4 +19,4 @@ A **door space** is a space in which every subset is open or closed, possibly bo
 
 ## Motivation
 
-Door spaces—named because every subset is either open or closed—lie just beyond [discrete](discrete.md) spaces, where every subset is both. Every Hausdorff door space has at most one non-isolated point, and in general door spaces fall into a small number of tightly constrained types closely related to [hyperconnected](hyperconnected.md) and [ultraconnected](ultraconnected.md) spaces. They provide simple, completely classifiable examples of non-discrete topologies with unusually rich families of open and closed sets.
+In a door space every set is open or closed, whereas in a [discrete](../theorems/discrete-implies-door.md) space every set is both. The condition is restrictive: a door space that is not [almost discrete](almost-discrete.md) is [anticompact](../theorems/door-not-anticompact-implies-almost-discrete.md), and a [connected door space is biconnected](../theorems/connected-door-implies-biconnected.md). The [Sierpiński space](../spaces/sierpinski-space/index.md) is the smallest door space that is not discrete.

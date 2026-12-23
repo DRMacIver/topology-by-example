@@ -28,4 +28,4 @@ meeting $D$ only in $x$, which misses $E$.
 
 ## Motivation
 
-Having a closed discrete subset of cardinality $\mathfrak{c}$ is a standard obstruction to normality in [separable](separable.md) spaces: by Jones's lemma, no separable [normal](normal.md) space can contain such a subset. Both the [Niemytzki plane](../spaces/niemytzki-plane/index.md) and the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) have a closed discrete subset of cardinality $\mathfrak{c}$, which immediately proves that neither is normal.
+A closed discrete set of size $\mathfrak c$ is an obstruction to normality in separable spaces: a [separable space with such a set is not normal](../theorems/jones-lemma-implies-not-normal.md). The antidiagonal of the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) and the boundary line of the [Niemytzki plane](../spaces/niemytzki-plane/index.md) are closed discrete sets of this size, so neither plane is normal.

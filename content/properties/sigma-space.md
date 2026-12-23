@@ -19,4 +19,4 @@ A space $X$ is **a σ-space** if it is [regular Hausdorff](regular-hausdorff.md)
 
 ## Motivation
 
-σ-spaces form one of the foundational classes in generalised metric space theory, extending [metrizable](metrizable.md) spaces and [cosmic](cosmic.md) spaces into a common framework. Every σ-space is semi-stratifiable and has a $G_\delta$-diagonal, and the class is closed under arbitrary subspaces, countable products, and countable unions of closed subspaces. In the hierarchy of network-based properties, σ-spaces sit directly below [$\aleph$-spaces](aleph-space.md) and metrizable spaces.
+σ-spaces are the [regular Hausdorff](../theorems/sigma-space-implies-regular-hausdorff.md) spaces with a [σ-locally finite network](../theorems/sigma-space-implies-sigma-locally-finite-network.md). They generalise [metrizable](metrizable.md), [cosmic](cosmic.md) and [Moore](moore-space.md) spaces, and also the [$\aleph$-spaces](aleph-space.md). Closed sets in a σ-space are [$G_\delta$ sets](gdelta-space.md). The [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is a regular Hausdorff $G_\delta$ space that is not a σ-space.

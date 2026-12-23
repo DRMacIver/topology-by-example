@@ -17,7 +17,7 @@ A space $X$ **has a basis of compact open sets** (or is **prespectral**) if the 
 
 ## Motivation
 
-Having a basis of compact open sets is one of the defining ingredients of a [spectral](spectral.md) space, alongside compactness, [sobriety](sober.md), and [coherence](coherent.md). In [Hausdorff](t2.md) spaces every compact set is closed, so a basis of compact open sets strengthens [zero-dimensionality](zero-dimensional.md) and forces the space to be [locally compact](locally-compact.md), as in the [Cantor set](../spaces/cantor-set/index.md) and other Stone spaces.
+A base of compact open sets makes a space [locally compact](../theorems/compact-open-basis-implies-locally-compact.md) in a combinatorial way, since every open set is a union of compact open ones. Among [Hausdorff](t2.md) spaces such a space is [zero-dimensional](../theorems/kc-compact-open-basis-implies-zero-dimensional.md), as with the [Cantor set](../spaces/cantor-set/index.md). The property is also one of the conditions defining [spectral](../theorems/spectral-implies-compact-open-basis.md) spaces, and it holds in every [Noetherian](../theorems/noetherian-implies-compact-open-basis.md) space.
 
 ## Conventions
 

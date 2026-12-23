@@ -40,7 +40,7 @@ $V = X \setminus C$ are disjoint open sets containing $x$ and $F$.
 
 ## Motivation
 
-Regularity is the separation axiom that ensures every point has a local base of closed neighbourhoods, allowing one to shrink open neighbourhoods without losing control of their closures. It is weaker than [complete regularity](completely-regular.md) and [normality](normal.md) (in the presence of [T₁](t1.md)), yet strong enough to support fundamental results such as Urysohn's metrization theorem for [second countable](second-countable.md) regular [Hausdorff](t2.md) spaces. Separating regularity from [T₀](t0.md) keeps the axiom purely about closed-neighbourhood bases, so that pseudometrizable and indiscrete spaces are regular.
+In a regular space every point has arbitrarily small closed neighbourhoods. The axiom is weaker than [complete regularity](../theorems/completely-regular-implies-regular.md), but still implies [R₁](../theorems/regular-implies-r1.md) and [semiregularity](../theorems/regular-implies-semiregular.md). It becomes much stronger together with countability or covering conditions: a [regular Lindelöf space is normal](../theorems/regular-lindelof-implies-normal.md), and a [second countable](second-countable.md) regular Hausdorff space is [metrizable](metrizable.md). There are [regular spaces that are not completely regular](../spaces/mysior-space/index.md).
 
 ## Conventions
 

@@ -25,7 +25,7 @@ $f : X \to [0, 1]$ with $f(x) = 0$ and $f(y) = 1$ for every $y \in F$.
 
 ## Motivation
 
-Complete regularity is the exact condition needed for continuous real-valued functions to determine the topology of a space, and it sits strictly between [normality](normal.md) (with T₁) and [regularity](regular.md). A completely regular [T₁](t1.md) space—a [Tychonoff](tychonoff-space.md) space—is precisely a space that embeds into a compact Hausdorff space, giving access to the Stone–Čech compactification and rings of continuous functions.
+In a completely regular space the continuous real-valued functions determine the topology: the cozero sets form a base. It is the separation property shared by all [topological groups](../theorems/admits-group-implies-completely-regular.md), and with the [T₀](t0.md) axiom it describes the [Tychonoff](tychonoff-space.md) spaces. It implies [regularity](../theorems/completely-regular-implies-regular.md), and it holds in every [normal R₀](../theorems/normal-r0-implies-completely-regular.md) space, in particular in every normal Hausdorff space.
 
 ## Conventions
 

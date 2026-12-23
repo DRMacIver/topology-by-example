@@ -19,4 +19,4 @@ A space is **hereditarily realcompact** if every subspace is [realcompact](realc
 
 ## Motivation
 
-While [realcompactness](realcompact.md) is inherited by closed subspaces and products, it is not inherited by arbitrary subspaces; hereditary realcompactness requires every subspace to be realcompact. Every [hereditarily Lindelöf](hereditarily-lindelof.md) Tychonoff space is hereditarily realcompact, whereas deleting a single point from a compact space can destroy realcompactness if the deleted point is not a $G_\delta$-set. The property therefore connects the ring-theoretic notion of realcompactness to point-set covering and countability conditions.
+Closed subspaces of a [realcompact](../theorems/hereditarily-realcompact-implies-realcompact.md) space are realcompact, but arbitrary subspaces need not be. For example, the [one-point extension of $\omega_1$](../spaces/omega-one-plus-one/index.md) is compact, while its subspace [$\omega_1$](../spaces/omega-one/index.md) is not realcompact. The hereditary property holds in every [hereditarily Lindelöf Tychonoff](../theorems/hereditarily-lindelof-tychonoff-space-implies-hereditarily-realcompact.md) space.

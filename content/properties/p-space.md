@@ -31,7 +31,7 @@ taking complements.
 
 ## Motivation
 
-P-spaces generalise [discrete](discrete.md) spaces by relaxing the closure of open sets from arbitrary intersections to countable ones. Every continuous real-valued function on a P-space is locally constant, and every [Lindelöf](lindelof.md) [Hausdorff](t2.md) P-space is [normal](normal.md) and [zero-dimensional](zero-dimensional.md). They arise naturally in the study of rings of continuous functions and as a source of non-discrete spaces in which every convergent sequence is eventually constant.
+In a $P$-space every countable intersection of open sets is open. Every [discrete](../theorems/discrete-implies-p-space.md) space is a $P$-space, and so is every [Alexandrov](../theorems/alexandrov-implies-p-space.md) space, where all intersections of open sets are open. For spaces with more separation the property excludes most familiar behaviour: a [T₁ $P$-space is anticompact](../theorems/p-space-t1-implies-anticompact.md), and a [first countable $P$-space is Alexandrov](../theorems/first-countable-p-space-implies-alexandrov.md), hence discrete if it is T₁. There are non-discrete examples, such as the [cocountable topology on the reals](../spaces/cocountable-reals/index.md).
 
 ## Conventions
 

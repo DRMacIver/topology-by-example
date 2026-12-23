@@ -31,4 +31,4 @@ compactification.
 
 ## Motivation
 
-Čech completeness unifies [locally compact](locally-compact.md) Hausdorff spaces and [completely metrizable](completely-metrizable.md) spaces in a single topological invariant. Every Čech complete space is a [Baire](baire.md) space, and among [metrizable](metrizable.md) spaces Čech completeness coincides with complete metrizability, making it the natural generalisation of completeness beyond the metric setting.
+Čech completeness extends the notion of completeness beyond metric spaces. It holds in every [completely metrizable](../theorems/completely-metrizable-implies-cech-complete.md) space and in every [weakly locally compact Hausdorff](../theorems/weakly-locally-compact-t2-implies-cech-complete.md) space. Every Čech complete space is a [Baire](baire.md) space, and a Čech complete [metrizable](metrizable.md) space is [completely metrizable](completely-metrizable.md). The [Niemytzki plane](../spaces/niemytzki-plane/index.md) is Čech complete without being metrizable or locally compact.

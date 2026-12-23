@@ -19,4 +19,4 @@ A space is **pseudonormal** if any two disjoint closed sets, at least one of whi
 
 ## Motivation
 
-Pseudonormality is a natural intermediate separation axiom sitting strictly between [regularity](regular.md) (for [T₁](t1.md) spaces, where singletons are closed) and [normality](normal.md). It is strong enough to separate countable closed sets from disjoint closed sets, which suffices for several arguments that would otherwise require full normality. Classic non-normal spaces such as the Moore plane and certain Mrówka–Isbell spaces are studied in part through whether they remain pseudonormal.
+Pseudonormality separates disjoint closed sets when one of them is countable. For T₁ spaces it lies between [regularity](../theorems/t1-pseudonormal-implies-regular.md), where one of the sets is a point, and [normality](../theorems/normal-implies-pseudonormal.md). For [countable](../theorems/pseudonormal-countable-implies-normal.md) spaces it is the same as normality. The [Niemytzki plane](../spaces/niemytzki-plane/index.md) is regular but not pseudonormal, and [Vaughan's space](../spaces/vaughan-space/index.md) is pseudonormal but not normal.

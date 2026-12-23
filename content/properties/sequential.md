@@ -28,11 +28,4 @@ sequence in $X \setminus U$ converging to $p \in U$ is never in $U$.
 
 ## Motivation
 
-Sequential spaces are the spaces whose topology is completely determined by
-their convergent sequences, and they coincide with the quotients of metrizable
-spaces. They form a broader class than [Fréchet–Urysohn](../theorems/frechet-urysohn-implies-sequential.md)
-(and hence [first countable](first-countable.md)) spaces: in a sequential space
-a set's closure may require iterating sequential limits, as happens in the
-[Arens space](../spaces/arens-space/index.md). Because sequentiality is
-preserved by quotients, it is a natural setting for studying convergence in
-spaces built by gluing, such as CW complexes.
+In a sequential space the closed sets are determined by convergent sequences. This is weaker than being [Fréchet–Urysohn](../theorems/frechet-urysohn-implies-sequential.md), because closures may have to be found by taking limits repeatedly, as in the [Arens space](../spaces/arens-space/index.md). It still implies [countable tightness](../theorems/sequential-implies-countable-tightness.md) and being a [$k_2$-space](../theorems/sequential-implies-k2-space.md). Every [CW-complex](../theorems/cw-complex-implies-sequential.md) is sequential, whether or not it is first countable.

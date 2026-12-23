@@ -23,4 +23,4 @@ has a closed point.
 
 ## Motivation
 
-Closed points correspond to minimal elements in the specialisation preorder (and to maximal ideals in the Zariski spectrum of a ring), so their existence is a basic finiteness and order-theoretic condition in non-T₁ topology. While every nonempty [T₁](t1.md) space has closed points everywhere, non-T₁ spaces can lack closed points altogether—for example, an infinite set with the right-ray topology. The property is dual to [having a generic point](has-generic-point.md) and separates [compact](compact.md) [T₀](t0.md) spaces from more general non-Hausdorff spaces.
+A closed point is a minimal element of the [specialisation preorder](../glossary/specialisation-preorder.md) with no other point indistinguishable from it. In a nonempty [T₁](t1.md) space every point is closed, so the property is of interest for spaces with weaker separation. Every nonempty [compact T₀](../theorems/compact-t0-nonempty-implies-has-closed-point.md) space has a closed point, which gives a way to choose a point with special properties. The [right order topology on the reals](../spaces/right-order-reals/index.md) is T₀ but has no closed point.

@@ -44,7 +44,7 @@ both take the value $x_0$; it is a path from $x$ to $y$.
 
 ## Motivation
 
-Path connectedness is the geometric strengthening of [connectedness](connected.md) that underlies algebraic topology: in a path connected space, the fundamental group is independent of the choice of basepoint up to isomorphism. Every path connected space is connected, but the converse fails for spaces such as the [topologist's sine curve](../spaces/topologists-sine-curve/index.md). In spaces with [open path components](open-path-components.md)—in particular, in [locally path connected](locally-path-connected.md) spaces such as manifolds—connectedness and path connectedness coincide.
+In a path connected space any two points are joined by a path, and as a consequence the fundamental groups at different points are isomorphic. Every path connected space is [connected](../theorems/path-connected-implies-connected.md). The converse fails for the [topologist's sine curve](../spaces/topologists-sine-curve/index.md), but holds for spaces with [open path components](../theorems/open-path-components-connected-implies-path-connected.md), and in particular for [locally path connected](../theorems/connected-locally-path-connected-implies-path-connected.md) spaces.
 
 ## Conventions
 

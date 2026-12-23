@@ -37,16 +37,7 @@ intersection.
 
 ## Motivation
 
-Compactness is the topological analogue of finiteness, turning local conditions
-into global ones: continuous real-valued functions on a nonempty compact space
-attain their extrema, and continuous bijections from a compact space to a
-[Hausdorff](t2.md) space are homeomorphisms. It sits at the top of the
-hierarchy of covering properties, implying both
-[paracompactness](../theorems/compact-implies-paracompact.md) and
-[countable compactness](../theorems/compact-implies-countably-compact.md), and
-it is preserved by arbitrary products (Tychonoff's theorem) and continuous
-images. Canonical examples include the [Cantor set](../spaces/cantor-set/index.md)
-and the [Stone–Čech compactification of $\mathbb{N}$](../spaces/stone-cech-naturals/index.md).
+Compactness is the topological form of finiteness, and turns local information into global information: a locally bounded real function on a compact space is bounded, for instance. It is [preserved by continuous images](../theorems/continuous-image-compact.md) and by [arbitrary products](../theorems/tychonoff.md). In [Hausdorff](t2.md) spaces it gives strong separation, since every [compact Hausdorff space is normal](../theorems/compact-t2-implies-normal.md). It implies many weaker covering properties, among them [paracompactness](../theorems/compact-implies-paracompact.md), [countable compactness](../theorems/compact-implies-countably-compact.md) and [σ-compactness](../theorems/compact-implies-sigma-compact.md).
 
 ## Conventions
 

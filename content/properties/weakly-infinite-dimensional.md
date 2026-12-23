@@ -25,9 +25,4 @@ $\bigcap_{n \in \mathbb{N}} L_n = \varnothing$.
 
 ## Motivation
 
-Weak infinite-dimensionality extends finite-dimensionality to
-infinite-dimensional spaces using partitions between disjoint closed sets. Every
-[finite-dimensional](finite-dimensional.md) and every
-[countable-dimensional](countable-dimensional.md) [normal](normal.md) space is
-weakly infinite-dimensional, whereas the Hilbert cube fails the condition,
-making it a central dividing line in infinite-dimensional dimension theory.
+This property uses partitions between disjoint closed sets to say that a normal space does not have infinitely many independent directions. Every [normal finite-dimensional](../theorems/normal-finite-dimensional-implies-weakly-infinite-dimensional.md) space is weakly infinite-dimensional, and so is every [CW-complex](../theorems/cw-complex-implies-weakly-infinite-dimensional.md), including those with cells of every dimension. The [Hilbert cube](../spaces/hilbert-cube/index.md) is not, and its coordinate directions provide the independent partitions.

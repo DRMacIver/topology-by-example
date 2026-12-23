@@ -31,7 +31,7 @@ intersection $X$) form a countable base.
 
 ## Motivation
 
-Second countability is the strongest of the classical countability axioms, implying [first countability](first-countable.md), [separability](separable.md), and the Lindelöf property simultaneously. It captures the idea that a topology has only countably many basic building blocks, which makes it a key hypothesis in Urysohn's metrization theorem (every second countable [regular](regular.md) [Hausdorff](t2.md) space is [metrizable](metrizable.md)) and in the definition of manifolds and [Polish](polish.md) spaces. In metrizable spaces, second countability coincides with separability, though in general spaces the two properties diverge.
+A countable base is a strong countability condition. It implies that the space is [first countable](../theorems/second-countable-implies-first-countable.md), [separable](../theorems/second-countable-implies-separable.md) and [Lindelöf](../theorems/second-countable-implies-lindelof.md), and even [hereditarily separable](../theorems/second-countable-implies-hereditarily-separable.md) and [hereditarily Lindelöf](../theorems/second-countable-implies-hereditarily-lindelof.md). For [metrizable](../theorems/separable-metrizable-implies-second-countable.md) spaces separability is enough to recover it. The [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is first countable, separable and Lindelöf but not second countable.
 
 ## Conventions
 

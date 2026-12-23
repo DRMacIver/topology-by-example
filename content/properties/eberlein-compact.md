@@ -24,4 +24,4 @@ Equivalently, $X$ is homeomorphic to a weakly compact subset of a Banach space.
 
 ## Motivation
 
-Eberlein compact spaces connect general topology with functional analysis by characterising the compact spaces that arise as weakly compact subsets of Banach spaces. Every compact [metrizable](metrizable.md) space is Eberlein compact, and every Eberlein compact space is [Fréchet–Urysohn](frechet-urysohn.md) and has a dense metrizable $G_\delta$ subspace. They therefore form a well-behaved class of non-metrizable compact Hausdorff spaces with strong sequential and covering properties.
+Eberlein compact spaces are the compact spaces that arise as weakly compact subsets of Banach spaces, so they connect general topology with functional analysis. Every [compact metrizable](../theorems/compact-metrizable-implies-eberlein-compact.md) space is of this kind, and every Eberlein compact space is [Corson compact](../theorems/eberlein-compact-implies-corson-compact.md), hence [Fréchet–Urysohn](frechet-urysohn.md). An Eberlein compact space with the [countable chain condition](../theorems/eberlein-compact-ccc-implies-metrizable.md) is metrizable.

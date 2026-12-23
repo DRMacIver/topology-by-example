@@ -18,9 +18,4 @@ of cardinality at most $\mathfrak{c} = 2^{\aleph_0}$.
 
 ## Motivation
 
-Having weight at most $\mathfrak{c}$ bounds the size of a topological basis by
-the cardinality of the continuum, generalising
-[second countability](second-countable.md) to bases of continuum size. Every
-[separable](separable.md) [regular](regular.md) space has weight at most
-$\mathfrak{c}$, making this a natural cardinal bound for separable spaces and
-their subspaces.
+This bound extends [second countability](../theorems/second-countable-implies-weight-at-most-c.md) from countable bases to bases of size at most $\mathfrak c$. It holds in every [separable regular](../theorems/separable-regular-implies-weight-at-most-c.md) space, and in every [countable](../theorems/countable-implies-weight-at-most-c.md) space whatever its topology. It implies [density at most $\mathfrak c$](../theorems/weight-at-most-c-implies-density-at-most-c.md), and a [T₀ space](../theorems/weight-at-most-c-t0-implies-cardinality-at-most-2-to-c.md) of weight at most $\mathfrak c$ has at most $2^{\mathfrak c}$ points.

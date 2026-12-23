@@ -26,9 +26,4 @@ homology is simply connected.
 
 ## Motivation
 
-Having trivial first homology captures the vanishing of one-dimensional
-homological obstructions, weakening [simple connectedness](simply-connected.md)
-by passing to the abelianisation of the fundamental group. It distinguishes
-spaces with non-trivial perfect fundamental group from simply connected ones,
-and sits naturally alongside [acyclicity](acyclic.md) among algebraic invariants
-of topological spaces.
+For a path connected space, trivial first homology says that the fundamental group equals its commutator subgroup. This is weaker than [simple connectedness](../theorems/simply-connected-implies-trivial-first-homology.md): the [Higman ray](../spaces/higman-ray/index.md) has trivial first homology but is not simply connected. Every [acyclic](../theorems/acyclic-implies-trivial-first-homology.md) space has the property.

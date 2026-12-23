@@ -30,7 +30,7 @@ complements are disjoint nonempty open sets.
 
 ## Motivation
 
-Hyperconnected spaces are the irreducible spaces of algebraic geometry, where the Zariski topology on the spectrum of an integral domain has the property that every nonempty open set is dense. Every hyperconnected space is [connected](connected.md) and [extremally disconnected](extremally-disconnected.md), and any [$T_2$](t2.md) hyperconnected space has at most one point. The property is therefore a basic building block in the study of non-Hausdorff topologies and spectral spaces.
+In a hyperconnected space any two nonempty open sets meet, so every nonempty open set is dense. This is the irreducibility condition of algebraic geometry. It is the opposite of separation: a [Hausdorff hyperconnected space has at most one point](../theorems/hyperconnected-t2-implies-subsingleton.md). Every hyperconnected space is [strongly connected](../theorems/hyperconnected-implies-strongly-connected.md), [locally connected](../theorems/open-sets-meet-locally-connected.md) and [extremally disconnected](../theorems/hyperconnected-implies-extremally-disconnected.md).
 
 ## Conventions
 

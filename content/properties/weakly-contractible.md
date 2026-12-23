@@ -20,8 +20,4 @@ $n \geq 0$. The case $n=0$ says that any two points can be joined by a path.
 
 ## Motivation
 
-Weak contractibility means that a nonempty space has trivial homotopy groups in
-every dimension, so it cannot be distinguished from a point by maps from
-spheres. Every [contractible](contractible.md) space is weakly contractible, and
-by Whitehead's theorem the two coincide for [CW complexes](cw-complex.md), though
-non-contractible weakly contractible spaces exist in general.
+All homotopy groups of a weakly contractible space vanish, so it cannot be distinguished from a point by maps from spheres. Every [contractible](../theorems/contractible-implies-weakly-contractible.md) space is weakly contractible, and for [CW-complexes](../theorems/cw-complex-weakly-contractible-implies-contractible.md) the converse holds. It fails in general: the [long line](../spaces/long-line/index.md) is weakly contractible but not contractible. Every weakly contractible space is [acyclic](../theorems/weakly-contractible-implies-acyclic.md).

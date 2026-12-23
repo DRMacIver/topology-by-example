@@ -22,4 +22,4 @@ viewed as a map into the subspace $A$, is a *retraction*.
 
 ## Motivation
 
-Every [Hausdorff](t2.md) space has closed retracts, and every space with closed retracts is [T₁](t1.md), so the property sits strictly between these two separation axioms. It captures a natural topological consequence of Hausdorffness that is used in retraction theory and helps separate weak Hausdorff-like axioms from one another.
+In a [Hausdorff](../theorems/t2-implies-closed-retracts.md) space every retract is closed, because it is the set of points fixed by the retraction. Asking for this conclusion alone gives a separation property between Hausdorff and [T₁](../theorems/closed-retracts-implies-t1.md), and it differs from both: there is a [non-Hausdorff space with closed retracts](../spaces/cross-fan/index.md), while the [cofinite topology on the natural numbers](../spaces/cofinite-naturals/index.md) is T₁ and has a retract that is not closed.

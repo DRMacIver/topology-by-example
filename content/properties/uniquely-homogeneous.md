@@ -23,8 +23,4 @@ a point is the identity. The empty space, every one-point space, and the two-poi
 
 ## Motivation
 
-Unique homogeneity is an extreme symmetry condition combining
-[homogeneity](homogeneous.md) with the absence of non-trivial point stabilisers
-in the homeomorphism group. It arises in the study of topological rigidity and
-autohomeomorphism groups, where determining which spaces admit a sharply
-transitive homeomorphism group is a delicate structural question.
+In a uniquely homogeneous space exactly one autohomeomorphism carries a given point to another given point. The space has enough symmetry to be [homogeneous](../theorems/uniquely-homogeneous-implies-homogeneous.md), but no symmetry beyond that. The condition is restrictive: a [discrete uniquely homogeneous space is finite](../theorems/discrete-uniquely-homogeneous-implies-finite.md), and one that is [not connected is discrete](../theorems/uniquely-homogeneous-not-connected-implies-discrete.md). A [homogeneous space with abelian homeomorphism group](../theorems/homogeneous-abelian-homeo-implies-uniquely-homogeneous.md) is uniquely homogeneous. The [circle](../spaces/circle/index.md) is homogeneous but not uniquely homogeneous.

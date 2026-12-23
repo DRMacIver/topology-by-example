@@ -28,7 +28,7 @@ completely metrizable space is [metrizable](metrizable.md).
 
 ## Motivation
 
-Complete metrizability is a topological invariant—unlike completeness of a fixed metric—and captures the spaces to which the Baire category theorem applies in the metric setting, so every completely metrizable space is a [Baire](baire.md) space. Together with [separability](separable.md) it defines [Polish](polish.md) spaces, the standard setting of descriptive set theory, and among metrizable spaces it coincides with [Čech completeness](cech-complete.md).
+Completeness belongs to a metric, but having some complete compatible metric is a property of the topology. It is what the Baire category theorem uses: every [completely metrizable space is a Baire space](../theorems/completely-metrizable-implies-baire.md). Adding [separability](separable.md) gives the [Polish](../theorems/conditions-imply-polish.md) spaces. The [rationals](../spaces/rationals/index.md) are metrizable but not completely metrizable. For metrizable spaces the property agrees with being [strongly Choquet](../theorems/metrizable-strongly-choquet-implies-completely-metrizable.md), which is defined without a metric.
 
 ## Conventions
 

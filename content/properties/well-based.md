@@ -22,9 +22,4 @@ such that every neighbourhood of $x$ contains some $U_\alpha$.
 
 ## Motivation
 
-Well-based spaces generalise [first countable](first-countable.md) spaces by
-allowing each point to have a neighbourhood base well-ordered by reverse
-inclusion of arbitrary ordinal length rather than only countable length. Every
-well-based space is [radial](radial.md), and the property arises naturally in
-ordinal spaces, [linearly orderable](linearly-orderable.md) spaces, and the
-study of convergence via transfinite sequences.
+In a well-based space every point has a neighbourhood base that is well-ordered by reverse inclusion. This generalises [first countability](../theorems/first-countable-implies-well-based.md) to longer sequences of neighbourhoods, and it implies being [radial](../theorems/well-based-implies-radial.md). It holds in every [ordinal space](../theorems/ordinal-space-implies-well-based.md). The [one-point extension of $\omega_1$](../spaces/omega-one-plus-one/index.md) is well-based but not first countable. For [countably tight](../theorems/well-based-countable-tightness-implies-first-countable.md) spaces, and for spaces whose [points are $G_\delta$ sets](../theorems/well-based-gdelta-points-implies-first-countable.md), the two properties agree.

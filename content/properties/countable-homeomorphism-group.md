@@ -22,4 +22,4 @@ has a countable homeomorphism group.
 
 ## Motivation
 
-Counting the symmetries of a topological space measures how much rigidity its topology enforces. Most familiar spaces such as $\mathbb{R}$ or infinite discrete spaces have uncountably many autohomeomorphisms, whereas [rigid](rigid.md) spaces and spaces with a [finite homeomorphism group](finite-homeomorphism-group.md) sit at the opposite extreme. Having a countable homeomorphism group is the natural intermediate threshold, capturing spaces whose symmetry group is non-trivial yet still small enough to be enumerated.
+Counting its autohomeomorphisms is a way of measuring how symmetric a space is. A countable homeomorphism group is a weakening of a [finite](../theorems/finite-homeo-implies-countable-homeo.md) one, and in particular holds in every [rigid](rigid.md) space. A [homogeneous space with this property is countable](../theorems/homogeneous-countable-homeo-implies-countable.md), and a [discrete one is finite](../theorems/discrete-countable-homeo-implies-finite.md). The [real line](../spaces/real-line/index.md) does not have it.

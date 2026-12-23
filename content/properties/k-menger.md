@@ -23,4 +23,4 @@ the chosen sets together form a $k$-cover.
 
 ## Motivation
 
-The $k$-Menger property is the $k$-cover analogue of the [Menger](menger.md) property, replacing ordinary open covers with covers that capture every compact subset in a single member. It is a central selection principle in the study of function spaces endowed with the compact-open topology and lies between [hemicompact](hemicompact.md) and [$k$-Lindelöf](k-lindelof.md) spaces. Comparing $k$-Menger spaces with Menger and [$\sigma$-compact](sigma-compact.md) spaces illustrates how compact-subset covering behaviour diverges from point-covering behaviour.
+The $k$-Menger property is the version of the [Menger](../theorems/k-menger-implies-menger.md) property for $k$-covers, in which every compact set must lie in a single member. It lies between [hemicompactness](hemicompact.md) and the [$k$-Lindelöf](../theorems/k-menger-implies-k-lindelof.md) property. The [rationals](../spaces/rationals/index.md) are Menger and $k$-Lindelöf but not $k$-Menger. For [metrizable](../theorems/k-menger-metrizable-implies-hemicompact.md) spaces the property is equivalent to hemicompactness.

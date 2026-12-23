@@ -45,7 +45,7 @@ compact.
 
 ## Motivation
 
-Local relative compactness strengthens [weak local compactness](weakly-locally-compact.md) by requiring each point to lie in an open set with compact closure, which is often the form needed when passing to closures or constructing compact exhaustions. For [Hausdorff](t2.md) spaces it coincides with both [local compactness](locally-compact.md) and weak local compactness, so the distinction matters primarily in non-Hausdorff spaces. In non-Hausdorff settings it provides a strong local compactness hypothesis that still guarantees closed compact neighbourhoods.
+Here every point has a neighbourhood with compact closure, which implies [weak local compactness](../theorems/locally-relatively-compact-implies-weakly-locally-compact.md). For [Hausdorff](t2.md) spaces the two are equivalent, because compact sets are closed. Without separation axioms they differ, since the closure of a compact set need not be compact: the [right order topology on the reals](../spaces/right-order-reals/index.md) is an example. Every [compact](../theorems/compact-implies-locally-relatively-compact.md) space has the property.
 
 ## Conventions
 

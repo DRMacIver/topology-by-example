@@ -20,12 +20,7 @@ there is a closed discrete subset $D \subseteq X$ with $\bigcup_{d \in D} N(d) =
 
 ## Motivation
 
-D-spaces were introduced to study covering properties via neighbourhood
-assignments, asking when a point-assigned open cover can be reduced to one
-indexed by a closed discrete subset. Every [compact](compact.md) space and every
-[metrizable](metrizable.md) space is a D-space, yet it remains a major open
-problem in general topology whether every [Lindelöf](lindelof.md)
-[regular](regular.md) space is a D-space.
+In a D-space, whenever a neighbourhood of each point is given, the neighbourhoods of the points of some closed discrete set already cover the space. The property turns statements about closed discrete sets into statements about covers: a [D-space with countable extent is Lindelöf](../theorems/countable-extent-van-douwen-d-space-implies-lindelof.md), and a [limit point compact D-space is compact](../theorems/van-douwen-d-space-limit-point-compact-implies-compact.md). Every [compact T₀](../theorems/compact-t0-implies-van-douwen-d-space.md) space and every [metrizable](metrizable.md) space is a D-space. The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is not.
 
 ## Conventions
 

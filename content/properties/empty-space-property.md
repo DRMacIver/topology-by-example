@@ -19,4 +19,4 @@ A space $X$ is **empty** if it has no points.
 
 ## Motivation
 
-The empty space is a recurring edge case in general topology where quantifiers over points become vacuous, separating conventions across the literature. Tracking emptiness explicitly clarifies hypotheses in theorems that exclude degenerate spaces, such as whether the empty space counts as [connected](connected.md) or satisfies various separation and covering axioms. It sits at the bottom of the cardinality hierarchy below [subsingleton](subsingleton.md) and [finite](finite.md) spaces.
+The empty space satisfies every condition of the form "for every point", so it often has to be excluded from a theorem or treated separately. For instance, the empty space is [locally 1-Euclidean](../theorems/empty-implies-locally-one-euclidean.md) and a [topological manifold](../theorems/empty-space-implies-topological-manifold.md), but it is not [simply connected](simply-connected.md) or [contractible](contractible.md).

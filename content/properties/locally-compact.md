@@ -25,7 +25,7 @@ point has a neighbourhood base of compact sets.
 
 ## Motivation
 
-Local compactness captures the local finiteness of Euclidean spaces and manifolds without requiring the whole space to be [compact](compact.md). In the [Hausdorff](t2.md) setting it ensures that the space embeds as an open dense subset of a compact Hausdorff space (its one-point compactification) and makes function spaces with the compact-open topology well behaved. It is stronger than being [weakly locally compact](weakly-locally-compact.md) in general, though the two coincide for Hausdorff and [regular](regular.md) spaces.
+In a locally compact space every point has arbitrarily small compact neighbourhoods. This is a much weaker condition than [compactness](compact.md) for [Hausdorff](t2.md) spaces, where one compact neighbourhood of each point is enough: the [real line](../spaces/real-line/index.md) is locally compact but not compact. Without separation axioms local compactness is stronger than [weak local compactness](../theorems/locally-compact-implies-weakly-locally-compact.md), where a point is only required to have some compact neighbourhood. Every locally compact space is [core-compact](../theorems/locally-compact-implies-core-compact.md).
 
 ## Conventions
 

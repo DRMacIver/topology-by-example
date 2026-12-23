@@ -20,4 +20,4 @@ So $X$ is either empty or consists of a single point.
 
 ## Motivation
 
-Spaces with at most one point are the degenerate boundary cases of general topology: the empty space and the one-point space. They satisfy almost every separation, compactness, and connectedness axiom vacuously or trivially, which means many theorems about non-trivial structure require the negation of this property as a hypothesis. Tracking it explicitly separates genuine topological phenomena from vacuous edge cases.
+The spaces with at most one point are the empty space and the one-point space. They satisfy nearly every separation and compactness condition for trivial reasons, so they appear as the exceptional case, or the only case, of many results. For example, a [discrete connected space](../theorems/discrete-connected-implies-subsingleton.md) has at most one point, and so has an [indiscrete T₀ space](../theorems/indiscrete-t0-implies-subsingleton.md) and a [homogeneous rigid space](../theorems/homogeneous-rigid-implies-subsingleton.md).

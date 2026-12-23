@@ -28,4 +28,4 @@ refinement.
 
 ## Motivation
 
-Full T₄ is the separation-free core of [full normality](fully-normal.md), expressing the existence of open star refinements without imposing the [T₁](t1.md) axiom. Every fully T₄ space is [normal](normal.md), and by A. H. Stone's theorem a [Hausdorff](t2.md) space is fully T₄ if and only if it is [paracompact](paracompact.md). Separating the covering condition from T₁ makes it possible to track how star refinements behave in non-Hausdorff spaces.
+This is [full normality](../theorems/fully-normal-implies-fully-t4.md) without the [T₁](t1.md) axiom: every open cover has an open star refinement. It implies [normality](../theorems/fully-t4-implies-normal.md) and [paracompactness](../theorems/fully-t4-implies-paracompact.md), and [conversely every normal paracompact space is fully T₄](../theorems/normal-paracompact-implies-fully-t4.md). The [Sierpiński space](../spaces/sierpinski-space/index.md) is fully T₄ but not T₁. The [cofinite topology on the natural numbers](../spaces/cofinite-naturals/index.md) is paracompact but not fully T₄.

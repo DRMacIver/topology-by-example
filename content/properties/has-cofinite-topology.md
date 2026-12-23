@@ -19,4 +19,4 @@ A space $X$ has the **cofinite topology** if its open sets are exactly the empty
 
 ## Motivation
 
-The cofinite topology is the coarsest [T₁](t1.md) topology on any set, making it a canonical extremal example in separation theory. On an infinite set it is [compact](compact.md), [Noetherian](noetherian.md), and [hyperconnected](hyperconnected.md), yet fails to be [Hausdorff](t2.md), and it coincides with the Zariski topology on the affine line over an algebraically closed field. Characterising spaces that carry the cofinite topology isolates this minimal T₁ behaviour directly.
+The cofinite topology is the coarsest [T₁](../theorems/has-cofinite-topology-implies-t1.md) topology on a set, so it shows what T₁ alone implies. It is [Noetherian](../theorems/has-cofinite-topology-implies-noetherian.md), hence compact, and highly symmetric, since every bijection of the set is a homeomorphism. On an infinite set it is [hyperconnected](../theorems/has-cofinite-topology-not-finite-implies-hyperconnected.md), so it is not Hausdorff.

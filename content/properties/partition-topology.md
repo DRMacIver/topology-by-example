@@ -28,4 +28,4 @@ of an open set is a union of blocks, hence open.
 
 ## Motivation
 
-Partition topologies interpolate between [discrete](discrete.md) and [indiscrete](indiscrete.md) spaces: they are precisely the topologies induced by equivalence relations, where the open sets are arbitrary unions of equivalence classes. Every partition space is [normal](normal.md) and [completely regular](completely-regular.md), and a partition space is [T₁](t1.md) if and only if it is discrete. They provide simple, transparent test cases for unbundled separation axioms and covering properties.
+A partition topology is given by an equivalence relation, whose classes are the smallest nonempty open sets. The [discrete](../theorems/discrete-implies-partition-topology.md) and the [indiscrete](../theorems/indiscrete-implies-partition-topology.md) topologies are the two extreme cases. The separation properties that do not require points to be distinguished all hold, since every such space is [pseudometrizable](../theorems/partition-topology-implies-pseudometrizable.md). These are exactly the [Alexandrov R₀ spaces](../theorems/alexandrov-r0-implies-partition-topology.md).

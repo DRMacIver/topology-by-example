@@ -20,8 +20,4 @@ there is a clopen set $U$ with $A \subseteq U$ and $B \subseteq X \setminus U$.
 
 ## Motivation
 
-Ultranormality strengthens [normality](normal.md) by requiring disjoint closed
-sets to be separated by a clopen set rather than merely by disjoint open sets.
-For [T₁](t1.md) spaces it coincides with having large inductive dimension at
-most $0$, and it is implied by [ultraparacompactness](ultraparacompact.md) and
-by [ultrametrizability](ultrametrizable.md).
+In an ultranormal space disjoint closed sets are separated by a clopen set, and not just by disjoint open sets as in a [normal](../theorems/ultranormal-implies-normal.md) space. It implies being [strongly zero-dimensional](../theorems/ultranormal-implies-strongly-zero-dimensional.md), and for [normal](../theorems/normal-strongly-zero-dimensional-implies-ultranormal.md) spaces the two are equivalent. Every [ultraparacompact](../theorems/ultraparacompact-implies-ultranormal.md) space and every [ordinal space](../theorems/ordinal-space-implies-ultranormal.md) is ultranormal. The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is ultranormal but not ultraparacompact.

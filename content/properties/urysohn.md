@@ -42,13 +42,7 @@ in $F$ and $G$, and are therefore disjoint.
 
 ## Motivation
 
-The Urysohn (T₂½) axiom is a natural intermediate separation condition between
-[Hausdorff](t2.md) and [regular](regular.md) Hausdorff spaces, strengthening
-disjoint open neighbourhoods to disjoint closed neighbourhoods. It is implied by
-[functional Hausdorffness](functionally-hausdorff.md) and by
-[regularity](regular.md) together with Hausdorffness, and distinguishes
-Hausdorff spaces that still lack enough closed neighbourhoods to separate
-points.
+The Urysohn axiom separates distinct points by closed neighbourhoods, while the [Hausdorff](../theorems/urysohn-implies-t2.md) axiom separates them only by open ones. It is implied by [regularity](../theorems/t0-regular-implies-urysohn.md) together with T₀, and by being [functionally Hausdorff](../theorems/functionally-hausdorff-implies-urysohn.md). The [Arens square](../spaces/arens-square/index.md) is Hausdorff but not Urysohn, and the [half-disc topology](../spaces/half-disc/index.md) is Urysohn but not regular.
 
 ## Conventions
 

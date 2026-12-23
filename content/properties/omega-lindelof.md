@@ -22,4 +22,4 @@ subfamily which is itself an $\omega$-cover.
 
 ## Motivation
 
-Being $\omega$-Lindelöf strengthens the [Lindelöf](lindelof.md) property by requiring countable subcovers for finite-set covers rather than point covers. It is equivalent to every finite power $X^n$ being Lindelöf, and in $C_p$-theory it corresponds to countable tightness of the function space $C_p(X)$. It also sits above the selection properties [$\omega$-Menger](omega-menger.md) and [$\omega$-Rothberger](omega-rothberger.md).
+An ω-cover is an open cover in which every finite set lies in a single member. The $\omega$-Lindelöf property asks for countable subcovers of the same kind, and is equivalent to [every finite power being Lindelöf](../theorems/omega-lindelof-finite-powers.md). It is therefore stronger than the [Lindelöf](../theorems/omega-lindelof-implies-lindelof.md) property, which is not preserved by finite powers: the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is Lindelöf but not $\omega$-Lindelöf. Every space with a [countable network](../theorems/countable-network-implies-omega-lindelof.md) is $\omega$-Lindelöf.

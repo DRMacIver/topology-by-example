@@ -21,4 +21,4 @@ empty space has no isolated point.
 
 ## Motivation
 
-Isolated points are the points where a topology is locally discrete, and their presence or absence separates spaces with discrete pockets from spaces that are dense in themselves. Every nonempty [scattered](scattered.md) space has an isolated point, whereas spaces such as the [Cantor set](../spaces/cantor-set/index.md) or the real line have none. In a [$T_1$](t1.md) space, having no isolated points is equivalent to every nonempty open set being infinite.
+An isolated point is one at which the topology is discrete. Every nonempty [scattered](scattered.md) space has one, and a [homogeneous](homogeneous.md) space with one is [discrete](../theorems/homogeneous-has-isolated-point-implies-discrete.md), whereas the [real line](../spaces/real-line/index.md) and the [Cantor set](../spaces/cantor-set/index.md) have none. A single isolated point has a global consequence, since a space with an isolated point is of [second category](../theorems/isolated-point-implies-second-category.md).

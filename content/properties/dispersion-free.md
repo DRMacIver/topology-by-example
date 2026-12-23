@@ -19,4 +19,4 @@ disconnected.
 
 ## Motivation
 
-A [dispersion point](has-dispersion-point.md) is an extreme form of cut point whose removal shatters a [connected](connected.md) space into a [totally disconnected](totally-disconnected.md) remainder, as in the Knaster–Kuratowski fan. Being dispersion-free rules out this fragile star-like connectivity, and holds for every disconnected space as well as for all manifolds and homogeneous connected spaces with more than one point. The property is useful when distinguishing ordinary connected spaces from pathological connected spaces held together by a single point.
+A [dispersion point](has-dispersion-point.md) is a point whose removal turns a connected space into a totally disconnected one. Dispersion-free spaces are those without such a point. Every space that is not [connected](connected.md) is dispersion-free, and so is every [cut-point space](cut-point-space.md), for example the [real line](../spaces/real-line/index.md). The [Knaster–Kuratowski fan](../spaces/knaster-kuratowski-fan/index.md) is not dispersion-free.

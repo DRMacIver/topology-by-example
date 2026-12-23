@@ -21,4 +21,4 @@ is closed whenever $A\cap K_n$ is closed in $K_n$ for every $n$.
 
 ## Motivation
 
-A $k_{\omega,3}$-space is the Hausdorff-piece version of a [$k_{\omega,1}$-space](k-omega-1-space.md), requiring the topology to be coherent with an increasing sequence of compact Hausdorff subspaces. It is the standard notion of a $k_\omega$-space used in topological algebra and algebraic topology, where countable CW-complexes and free topological groups on compact Hausdorff spaces naturally have this structure. Every $k_{\omega,3}$-space is both [$\sigma$-compact](sigma-compact.md) and a [$k_2$-space](k2-space.md).
+A $k_{\omega,3}$-space is determined by an increasing sequence of compact Hausdorff subspaces. Such spaces arise when a space is built in countably many stages, each of them compact, and the topology remains well behaved in the limit: every $k_{\omega,3}$-space is [normal and Hausdorff](../theorems/k-omega-3-space-implies-normal-hausdorff.md). They need not be locally compact. The [Arens space](../spaces/arens-space/index.md) and the [countable bouquet of circles](../spaces/countable-bouquet-of-circles/index.md) are examples.

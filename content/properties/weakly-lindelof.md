@@ -20,10 +20,4 @@ a countable subfamily whose union is dense in $X$.
 
 ## Motivation
 
-The weakly Lindelöf property is a common generalisation of
-[Lindelöfness](lindelof.md) and the
-[countable chain condition](countable-chain-condition.md), requiring only a
-countable subfamily with dense union rather than a countable subcover. It arises
-frequently in cardinal-invariant theory and in the study of products and
-continuous images where neither the Lindelöf property nor the countable chain
-condition alone suffices.
+The weakly Lindelöf property asks that every open cover have a countable subfamily whose union is dense. It is implied both by the [Lindelöf](../theorems/lindelof-implies-weakly-lindelof.md) property and by the [countable chain condition](../theorems/countable-chain-condition-implies-weakly-lindelof.md). For [paracompact](../theorems/weakly-lindelof-paracompact-implies-lindelof.md) spaces it is equivalent to the Lindelöf property. The [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) is weakly Lindelöf but not Lindelöf, and the [deleted Tychonoff plank](../spaces/deleted-tychonoff-plank/index.md) is weakly Lindelöf but does not satisfy the countable chain condition.

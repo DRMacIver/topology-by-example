@@ -40,7 +40,7 @@ $K_n$ cover $X$ because $C_n \subseteq K_n$. $\blacksquare$
 
 ## Motivation
 
-σ-local compactness captures the spaces that can be exhausted by an increasing sequence of compact sets, each lying in the interior of the next. This exhaustion property is the standard setting for analysis, measure theory, and potential theory on non-compact spaces such as Euclidean spaces $\mathbb{R}^n$ and second-countable manifolds, where global problems can be solved by passing to a limit over compact pieces. It strictly strengthens both [σ-compactness](sigma-compact.md) and [weak local compactness](weakly-locally-compact.md) individually.
+A space with this property is the union of a sequence of compact sets, each contained in the interior of the next, so constructions can be made on one compact set after another. It is equivalent to the combination of [σ-compactness](../theorems/sigma-locally-compact-implies-sigma-compact.md) and [weak local compactness](../theorems/sigma-locally-compact-implies-weakly-locally-compact.md), as [the two together imply it](../theorems/sigma-compact-weakly-locally-compact-implies-sigma-locally-compact.md). The [real line](../spaces/real-line/index.md) is an example. The [rationals](../spaces/rationals/index.md) are σ-compact without it, and the [ordinal space $\omega_1$](../spaces/omega-one/index.md) is locally compact without it.
 
 ## Conventions
 

@@ -20,4 +20,4 @@ A space $X$ is **collectionwise normal** if for every discrete family $(F_i)_{i\
 
 ## Motivation
 
-Collectionwise normality strengthens [normality](normal.md) from pairs of disjoint closed sets to arbitrary discrete families of closed sets, and sits between [paracompactness](paracompact.md) and normality in Hausdorff spaces. It is a key ingredient in Bing's metrization criterion for [metrizable](metrizable.md) spaces, and [Bing's example G](../spaces/bing-example-g/index.md) shows that a normal Hausdorff space need not be collectionwise normal.
+[Normality](../theorems/collectionwise-normal-implies-normal.md) separates two disjoint closed sets, and hence finitely many. Collectionwise normality separates all members of a discrete family of closed sets at once. Every [paracompact](paracompact.md) Hausdorff space has this property, and it converts weaker conditions into stronger ones: a collectionwise normal [submetacompact](submetacompact.md) space is [paracompact](../theorems/submetacompact-collectionwise-normal-implies-paracompact.md). [Bing's Example G](../spaces/bing-example-g/index.md) is normal and Hausdorff but not collectionwise normal.

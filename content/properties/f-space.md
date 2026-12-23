@@ -21,7 +21,7 @@ if any two disjoint cozero sets of $X$ have disjoint closures.
 
 ## Motivation
 
-F-spaces arise naturally in the study of rings of continuous functions $C(X)$ and Stone–Čech compactifications, where the condition is equivalent to every finitely generated ideal of $C(X)$ being principal. They generalise [basically disconnected](basically-disconnected.md) and [extremally disconnected](extremally-disconnected.md) spaces, and include notable examples such as the Stone–Čech remainder $\beta\mathbb{N} \setminus \mathbb{N}$. A key feature of compact [Hausdorff](t2.md) F-spaces is that every countable subspace is $C^*$-embedded, which prevents nontrivial convergent sequences from occurring.
+F-spaces are defined through continuous real-valued functions: disjoint cozero sets must have disjoint closures. Every [basically disconnected](basically-disconnected.md) space is an F-space, and hence so is every [extremally disconnected](../theorems/extremally-disconnected-implies-f-space.md) one. The property limits convergence: a [functionally Hausdorff F-space is sequentially discrete](../theorems/functionally-hausdorff-f-space-implies-sequentially-discrete.md), so a metrizable F-space is [discrete](discrete.md).
 
 ## Conventions
 

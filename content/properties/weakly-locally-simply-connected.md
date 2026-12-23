@@ -19,10 +19,4 @@ A space is **weakly locally simply connected** if every point has a
 
 ## Motivation
 
-Weak local simple connectedness relaxes
-[local simple connectedness](locally-simply-connected.md) by asking only for a
-single [simply connected](simply-connected.md) neighbourhood at each point
-rather than a neighbourhood base of such sets. It implies
-[semilocal simple connectedness](semilocally-simply-connected.md) and holds
-automatically for every simply connected space, separating the local existence
-of simply connected neighbourhoods from arbitrarily small ones.
+Here every point has at least one [simply connected](simply-connected.md) neighbourhood. This holds in every [simply connected](../theorems/simply-connected-implies-weakly-locally-simply-connected.md) space and in every [locally simply connected](../theorems/locally-simply-connected-implies-weakly-locally-simply-connected.md) one. The property implies [semilocal simple connectedness](../theorems/weakly-locally-simply-connected-implies-semilocally-simply-connected.md), where loops in the neighbourhood need only be contractible in the whole space, and also that [path components are open](../theorems/weakly-locally-simply-connected-implies-open-path-components.md). The [Hawaiian earring](../spaces/hawaiian-earring/index.md) does not have it.

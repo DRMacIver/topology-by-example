@@ -28,7 +28,7 @@ $f : X \to \mathbb{R}$ is bounded.
 
 ## Motivation
 
-Pseudocompactness captures the boundedness consequence of [compactness](compact.md) for real-valued continuous functions without requiring open-cover finiteness. Every [countably compact](countably-compact.md) space is pseudocompact, and for [normal](normal.md) spaces the two properties coincide; in [metrizable](metrizable.md) spaces, pseudocompactness is equivalent to compactness. It is a central property in the study of rings of continuous functions and Stone–Čech compactifications.
+Every continuous real-valued function on a [compact](compact.md) space is bounded, and pseudocompactness keeps this conclusion alone. It is implied by [countable compactness](../theorems/countably-compact-implies-pseudocompact.md), and for [normal](normal.md) T₁ spaces the two are equivalent. The [deleted Tychonoff plank](../spaces/deleted-tychonoff-plank/index.md) is pseudocompact but not countably compact. For [realcompact](../theorems/realcompact-pseudocompact-implies-compact.md) spaces and for [metrizable](metrizable.md) spaces pseudocompactness gives compactness.
 
 ## Conventions
 

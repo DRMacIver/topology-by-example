@@ -21,8 +21,4 @@ $V_n(x)\subseteq U$. The sets $V_n(x)$ need not be neighbourhoods of $x$.
 
 ## Motivation
 
-Weak first countability relaxes [first countability](first-countable.md) by
-replacing countable neighbourhood bases with countable weak bases, whose members
-need not be neighbourhoods themselves. Every weakly first countable space is
-[sequential](sequential.md), and a space is first countable precisely when it is
-both weakly first countable and [Fréchet–Urysohn](frechet-urysohn.md).
+A weak base assigns to each point a family of sets that determines which sets are open, although the sets in the family need not be neighbourhoods. Weak first countability asks for countable families of this kind. It holds in every [first countable](../theorems/first-countable-implies-weakly-first-countable.md) and every [symmetrizable](../theorems/symmetrizable-implies-weakly-first-countable.md) space, and it implies being [sequential](../theorems/weakly-first-countable-implies-sequential.md). The [Arens space](../spaces/arens-space/index.md) is weakly first countable but not first countable, and the [sequential fan](../spaces/sequential-fan/index.md) is sequential but not weakly first countable.

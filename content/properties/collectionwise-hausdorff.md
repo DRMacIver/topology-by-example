@@ -18,4 +18,4 @@ A space $X$ is **collectionwise Hausdorff** if for every closed discrete subset 
 
 ## Motivation
 
-Collectionwise Hausdorffness strengthens the [Hausdorff](t2.md) axiom from separating pairs of points to simultaneously separating every closed discrete set of points. It is implied by [collectionwise normality](collectionwise-normal.md) in T₁ spaces and plays a central role in metrization theory and the study of [normal](normal.md) Moore spaces, where whether a space is collectionwise Hausdorff can depend on set-theoretic axioms.
+In a [Hausdorff](t2.md) space any two points have disjoint neighbourhoods. A collectionwise Hausdorff space separates all points of a closed discrete set at once, and a [T₁](t1.md) space with this property is [Hausdorff](../theorems/collectionwise-hausdorff-t1-implies-t2.md). Every [collectionwise normal](../theorems/collectionwise-normal-implies-collectionwise-hausdorff.md) space has the property, but the converse fails for the [deleted Tychonoff plank](../spaces/deleted-tychonoff-plank/index.md). The [Niemytzki plane](../spaces/niemytzki-plane/index.md) is Hausdorff but not collectionwise Hausdorff.

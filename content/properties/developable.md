@@ -25,4 +25,4 @@ neighbourhoods.
 
 ## Motivation
 
-Developability abstracts the uniform shrinking of open balls in a metric space: every [metrizable](metrizable.md) space is developable (take covers by balls of radius $1/n$), and every developable space is [first-countable](first-countable.md). Regular developable spaces are Moore spaces, whose metrizability was the subject of the famous normal Moore space problem. Developability is thus one of the foundational properties in metrization theory and generalised metric spaces.
+A development is a sequence of open covers whose stars at each point form a neighbourhood base there, as the covers by balls of radius $1/n$ do in a [metrizable](../theorems/metrizable-implies-developable.md) space. Every developable space is [first countable](../theorems/developable-implies-first-countable.md). The [regular Hausdorff developable spaces](../theorems/regular-hausdorff-developable-implies-moore-space.md) are the [Moore spaces](moore-space.md). The [Niemytzki plane](../spaces/niemytzki-plane/index.md) is developable but not metrizable.

@@ -24,7 +24,7 @@ $X$.
 
 ## Motivation
 
-Order completeness is the order-theoretic counterpart of [compactness](compact.md): a nonempty [linearly orderable](linearly-orderable.md) space is compact if and only if its order is complete. This characterises compact ordered spaces such as the [unit interval](../spaces/unit-interval/index.md) and the [lexicographic square](../spaces/lexicographic-square/index.md) directly in terms of least upper bounds.
+For the topology of a linear order, compactness can be read off from the order. A nonempty space that is [compact and linearly orderable](../theorems/compact-linearly-orderable-implies-complete-linearly-orderable.md) has a complete order, and [conversely](../theorems/complete-linearly-orderable-implies-compact.md). The [unit interval](../spaces/unit-interval/index.md) and the [lexicographically ordered square](../spaces/lexicographic-square/index.md) are examples. When such a space is also connected, it has the [fixed-point property](../theorems/connected-complete-linearly-orderable-implies-fixed-point-property.md).
 
 ## Conventions
 

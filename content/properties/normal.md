@@ -33,7 +33,7 @@ sets containing $A$ and $B$.
 
 ## Motivation
 
-Normality is the separation axiom that guarantees a rich supply of continuous real-valued functions: Urysohn's lemma and the Tietze extension theorem both characterise normal spaces in terms of separating disjoint closed sets and extending continuous functions from closed subspaces. Every [metrizable](metrizable.md) space and every [compact](compact.md) [Hausdorff](t2.md) space is normal, as is every [paracompact](paracompact.md) Hausdorff space. Unlike [regularity](regular.md), normality is not preserved by arbitrary subspaces or products, making it a central dividing line in general topology.
+In a normal space disjoint closed sets have disjoint neighbourhoods, and as a consequence they can be separated by continuous real-valued functions. Every [compact Hausdorff](../theorems/compact-t2-implies-normal.md) space is normal, and so are every [paracompact Hausdorff](../theorems/paracompact-t2-implies-normal.md) space and every [regular Lindelöf](../theorems/regular-lindelof-implies-normal.md) space. Normality behaves badly under the usual constructions. The [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) is a product of two normal spaces that is not normal, and the [Tychonoff plank](../spaces/tychonoff-plank/index.md) is a normal space with a subspace that is not normal.
 
 ## Conventions
 

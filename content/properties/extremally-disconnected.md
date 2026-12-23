@@ -40,16 +40,7 @@ $\blacksquare$
 
 ## Motivation
 
-Extremal disconnectedness is the topological counterpart of completeness for
-Boolean algebras: a compact Hausdorff space is extremally disconnected if and
-only if its Boolean algebra of clopen sets is complete, and such spaces are
-precisely the projective objects in the category of compact Hausdorff spaces.
-Every [discrete space is extremally disconnected](../theorems/discrete-implies-extremally-disconnected.md),
-and the [Stone–Čech compactification of $\mathbb{N}$](../spaces/stone-cech-naturals/index.md)
-is the prototypical non-discrete compact example. Among
-[semiregular](semiregular.md) spaces, extremal disconnectedness implies
-[zero-dimensionality](../theorems/extremally-disconnected-semiregular-implies-zero-dimensional.md),
-and in general it implies being an [F-space](../theorems/extremally-disconnected-implies-f-space.md).
+In an extremally disconnected space the closure of every open set is open. For Hausdorff spaces this is a strong form of disconnectedness, since such a space is [totally separated](../theorems/extremally-disconnected-t2-implies-totally-separated.md), and it prevents convergence: it is also [sequentially discrete](../theorems/extremally-disconnected-t2-implies-sequentially-discrete.md). The [Stone–Čech compactification of the natural numbers](../spaces/stone-cech-naturals/index.md) is a compact example that is not discrete. Without separation axioms the meaning is different, because every [hyperconnected](../theorems/hyperconnected-implies-extremally-disconnected.md) space is extremally disconnected.
 
 ## Conventions
 

@@ -18,11 +18,4 @@ Every open cover of $X$ has a pairwise disjoint open refinement.
 
 ## Motivation
 
-Ultraparacompactness is the zero-dimensional counterpart of
-[paracompactness](paracompact.md), replacing locally finite open refinements
-with pairwise disjoint open refinements, which are necessarily clopen
-partitions. Every ultraparacompact space is
-[zero-dimensional](zero-dimensional.md), [ultranormal](ultranormal.md), and
-paracompact, and the property holds for all
-[ultrametrizable](ultrametrizable.md) spaces and for [Lindelöf](lindelof.md)
-zero-dimensional spaces.
+In an ultraparacompact space every open cover is refined by a partition into open sets. This is the zero-dimensional form of [paracompactness](paracompact.md). It implies [strong paracompactness](../theorems/ultraparacompact-implies-strongly-paracompact.md) and [ultranormality](../theorems/ultraparacompact-implies-ultranormal.md). It holds in every [ultrametrizable](../theorems/ultrametrizable-implies-ultraparacompact.md) space, and also in the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md), which is not metrizable. The [real line](../spaces/real-line/index.md) is paracompact but not ultraparacompact.

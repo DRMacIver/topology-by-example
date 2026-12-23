@@ -39,12 +39,7 @@ every $y \ne x$ lies outside some open and closed set containing $x$.
 
 ## Motivation
 
-Total separation strengthens [total disconnectedness](totally-disconnected.md)
-by requiring distinct points to be separated by clopen sets, so that every
-quasi-component is a singleton. It sits strictly between
-[zero-dimensional](zero-dimensional.md) [T₀](t0.md) spaces and totally
-disconnected spaces, and coincides with total disconnectedness for
-[compact](compact.md) [Hausdorff](t2.md) spaces.
+In a totally separated space any two points are separated by a clopen set. The property lies between being [zero-dimensional and T₀](../theorems/zero-dimensional-t0-implies-totally-separated.md) and being [totally disconnected](../theorems/totally-separated-implies-totally-disconnected.md), and it implies being [functionally Hausdorff](../theorems/totally-separated-implies-functionally-hausdorff.md). The [Erdős space](../spaces/erdos-space/index.md) is totally separated but not zero-dimensional. For [compact](compact.md) Hausdorff spaces all three conditions agree.
 
 ## Conventions
 

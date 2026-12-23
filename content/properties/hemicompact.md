@@ -20,14 +20,4 @@ in some $K_n$. These sets cover $X$ since singletons are compact.
 
 ## Motivation
 
-Hemicompactness strengthens [σ-compactness](../theorems/hemicompact-implies-sigma-compact.md)
-by requiring the countable family of compact sets to absorb every compact
-subset, not merely every point. Its main role is in function-space theory: for
-a [Tychonoff](completely-regular.md) space $X$, the space $C_k(X)$ of
-continuous real-valued functions with the compact-open topology is
-[first countable](first-countable.md) (and indeed [metrizable](metrizable.md))
-if and only if $X$ is hemicompact. In the hierarchy of $k$-cover selection
-principles, hemicompactness is equivalent to being
-[Markov k-Rothberger](../theorems/markov-k-rothberger-implies-hemicompact.md),
-and for [first countable](first-countable.md) spaces it implies
-[weak local compactness](../theorems/first-countable-hemicompact-implies-weakly-locally-compact.md).
+A hemicompact space has a countable family of compact sets such that every compact set lies in one of them. The family controls all compact sets and not just all points, so the property is stronger than [σ-compactness](../theorems/hemicompact-implies-sigma-compact.md). The [rationals](../spaces/rationals/index.md) are σ-compact but not hemicompact. Hemicompactness is equivalent to the [Markov $k$-Rothberger](../theorems/hemicompact-implies-markov-k-rothberger.md) property, and a [first countable hemicompact](../theorems/first-countable-hemicompact-implies-weakly-locally-compact.md) space is weakly locally compact.

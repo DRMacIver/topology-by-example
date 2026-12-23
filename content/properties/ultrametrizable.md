@@ -24,9 +24,4 @@ for all $x,y,z$.
 
 ## Motivation
 
-Ultrametrizability is the non-Archimedean strengthening of
-[metrizability](metrizable.md), arising naturally in $p$-adic analysis,
-valuation theory, and spaces of infinite sequences. Because open balls of the
-same radius are either disjoint or equal and every open ball is clopen, every
-ultrametrizable space is [zero-dimensional](zero-dimensional.md) and
-[ultraparacompact](ultraparacompact.md).
+An ultrametric satisfies the strong triangle inequality $d(x,z) \le \max(d(x,y), d(y,z))$, which makes every open ball closed as well. Every ultrametrizable space is therefore [ultraparacompact](../theorems/ultrametrizable-implies-ultraparacompact.md), and it is also [linearly orderable](../theorems/ultrametrizable-implies-linearly-orderable.md). The [ultraparacompact metrizable](../theorems/metrizable-ultraparacompact-implies-ultrametrizable.md) spaces are exactly the ultrametrizable ones. The [rationals](../spaces/rationals/index.md), the [Cantor set](../spaces/cantor-set/index.md) and the [Baire space $\mathbb N^{\mathbb N}$](../spaces/baire-space/index.md) are examples.

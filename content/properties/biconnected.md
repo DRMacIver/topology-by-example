@@ -24,7 +24,7 @@ particular the empty space and every one-point space are biconnected.
 
 ## Motivation
 
-Biconnectedness captures a fragile form of [connectedness](connected.md) in which a space cannot be split into two nontrivial connected pieces. It was introduced by Knaster and Kuratowski alongside spaces that [have a dispersion point](has-dispersion-point.md): every connected space with a dispersion point is biconnected, and a central question in continuum theory was whether every biconnected space must have a dispersion point (which turns out to be false, even among planar subspaces). Biconnected spaces therefore test the gap between connectedness and the existence of rich connected subspaces.
+A biconnected space is [connected](connected.md), but cannot be divided into two connected pieces with more than one point each. Every space with a [dispersion point](../theorems/dispersion-point-implies-biconnected.md) is biconnected, the [Knaster–Kuratowski fan](../spaces/knaster-kuratowski-fan/index.md) being the standard example. Such spaces contain no nondegenerate continuum when they are Hausdorff: every [biconnected Hausdorff space is punctiform](../theorems/biconnected-t2-implies-punctiform.md). No [cut-point space](../theorems/biconnected-implies-not-cut-point-space.md) is biconnected.
 
 ## Conventions
 

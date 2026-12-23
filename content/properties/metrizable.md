@@ -23,7 +23,7 @@ open balls $B(x, r) = \{y : d(x, y) < r\}$ form a base for $\tau$.
 
 ## Motivation
 
-Metrizability is one of the central properties of general topology, identifying those spaces whose topology can be described by a distance function and thus analysed with sequences, Cauchy completeness, and quantitative estimates. Every metrizable space is [paracompact](paracompact.md), [perfectly normal](perfectly-normal.md), and [first-countable](first-countable.md), and metrization theorems—such as Urysohn's theorem for [regular](regular.md) [second-countable](second-countable.md) spaces and the Nagata–Smirnov theorem via a [$\sigma$-locally finite base](sigma-locally-finite-base.md)—characterise metrizability purely in topological terms. It sits between [completely metrizable](completely-metrizable.md) and [pseudometrizable](pseudometrizable.md) spaces.
+Metrizability means that the topology comes from a distance, which makes sequences and quantitative estimates available. Every metrizable space is [paracompact](../theorems/metrizable-implies-paracompact.md), [perfectly normal](../theorems/metrizable-implies-perfectly-normal.md) and [first countable](../theorems/metrizable-implies-first-countable.md). There are characterisations in purely topological terms. For example, a [second countable](second-countable.md) regular Hausdorff space is metrizable, and so is every regular Hausdorff space with a [σ-locally finite base](sigma-locally-finite-base.md).
 
 ## Conventions
 

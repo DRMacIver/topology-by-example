@@ -23,4 +23,4 @@ the chosen sets together form an $\omega$-cover.
 
 ## Motivation
 
-Being $\omega$-Menger is the $\omega$-cover counterpart of the [Menger](menger.md) property and is equivalent to every finite power $X^n$ being Menger. It lies strictly between [$\omega$-Rothberger](omega-rothberger.md) and [$\omega$-Lindelöf](omega-lindelof.md), and plays a central role in selection principles and $C_p$-theory, where it characterises Arhangel'skii's fan-tightness properties of $C_p(X)$.
+The $\omega$-Menger property is the version of the [Menger](../theorems/omega-menger-implies-menger.md) property for ω-covers, in which every finite set must lie in a single member. It holds in every [σ-compact](../theorems/sigma-compact-implies-omega-menger.md) space, and it implies the [$\omega$-Lindelöf](../theorems/omega-menger-implies-omega-lindelof.md) property. The [Baire space $\mathbb N^{\mathbb N}$](../spaces/baire-space/index.md) is $\omega$-Lindelöf but not $\omega$-Menger. Selecting single sets instead of finite families gives the stronger [$\omega$-Rothberger](../theorems/omega-rothberger-implies-omega-menger.md) property.

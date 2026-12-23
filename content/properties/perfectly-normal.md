@@ -47,7 +47,7 @@ $f^{-1}(0)$ of a continuous function $f : X \to [0, 1]$.
 
 ## Motivation
 
-Perfect normality strengthens [normality](normal.md) by ensuring that disjoint closed sets can be separated by a continuous function that vanishes precisely on one and takes the value $1$ precisely on the other. Every [metrizable](metrizable.md) space is perfectly normal, and unlike ordinary normality, perfect normality is hereditary and implies [complete normality](completely-normal.md). It is a key hypothesis in theorems relating covering properties, $G_\delta$ diagonals, and metrization.
+In a perfectly normal space every closed set is the zero set of a continuous real-valued function. This strengthens [normality](normal.md), and is equivalent to being normal with [every closed set a $G_\delta$ set](../theorems/normal-gdelta-space-implies-perfectly-normal.md). It holds in every [metrizable](../theorems/metrizable-implies-perfectly-normal.md) space and is [inherited by subspaces](../theorems/subspace-perfectly-normal.md), so it implies [complete normality](../theorems/perfectly-normal-implies-completely-normal.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is completely normal but not perfectly normal.
 
 ## Conventions
 

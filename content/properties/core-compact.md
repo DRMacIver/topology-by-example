@@ -21,4 +21,4 @@ Equivalently, the lattice of open subsets of $X$ ordered by inclusion is a conti
 
 ## Motivation
 
-Core-compactness is the exact condition for a space to be exponentiable in the category of topological spaces: the functor $X \times (-)$ preserves quotient maps and has a right adjoint precisely when $X$ is core-compact. Every [locally compact](locally-compact.md) space is core-compact, and for [sober](sober.md) spaces—in particular all [Hausdorff](t2.md) spaces—the two properties coincide, making core-compactness the natural non-Hausdorff generalisation of local compactness in domain theory and locale theory.
+Core-compactness is the form of local compactness that can be stated in terms of open sets alone, without mentioning compact ones. It is [exactly the condition on a space for function spaces from it to behave well](../theorems/day-kelly-exponentiability.md): the core-compact spaces are the exponentiable ones. Every [locally compact](../theorems/locally-compact-implies-core-compact.md) space is core-compact, and the converse holds for [sober](../theorems/sober-core-compact-implies-locally-compact.md) spaces, in particular for Hausdorff ones.

@@ -36,7 +36,7 @@ is a closed embedding, by the theorem on
 
 ## Motivation
 
-Realcompactness is the natural analogue of [compactness](compact.md) when the unit interval is replaced by the real line as the target of continuous functions. It plays a central role in the theory of rings of continuous functions $C(X)$, where realcompact spaces are precisely those determined up to homeomorphism by their ring of real-valued continuous functions. Every compact [Hausdorff](t2.md) space and every Lindelöf [completely regular](completely-regular.md) Hausdorff space is realcompact, whereas spaces such as the countable ordinals $[0, \omega_1)$ fail to be realcompact because every continuous real-valued function on them extends to a larger space.
+Realcompact spaces are the closed subspaces of powers of the real line, just as compact Hausdorff spaces are the closed subspaces of powers of the unit interval. Every [compact Hausdorff](../theorems/compact-hausdorff-implies-realcompact.md) space is realcompact. Compactness splits into two parts: a [realcompact pseudocompact space is compact](../theorems/realcompact-pseudocompact-implies-compact.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is pseudocompact and not compact, so it is not realcompact. Every realcompact space is [Dieudonné complete](../theorems/realcompact-implies-dieudonne-complete.md), and every [Lindelöf](lindelof.md) Tychonoff space is realcompact.
 
 ## Conventions
 

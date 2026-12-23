@@ -23,4 +23,4 @@ every orbit is then both open and closed.
 
 ## Motivation
 
-Having open homeomorphism orbits is a local form of [homogeneity](homogeneous.md): every point can be carried to all nearby points by global autohomeomorphisms, even if the space as a whole has several orbits. A [connected](connected.md) space with open homeomorphism orbits is automatically homogeneous, since its clopen orbits cannot properly partition it. The property is useful when studying spaces that are locally alike around every point, such as manifolds with components of different dimensions.
+Having open orbits is a local form of [homogeneity](../theorems/homogeneous-implies-open-orbits.md): every point can be carried to all sufficiently close points by autohomeomorphisms. The [disjoint sum of the real line and a point](../spaces/real-line-plus-point/index.md) has open orbits but is not homogeneous. For [connected](../theorems/open-orbits-connected-implies-homogeneous.md) spaces the two properties are equivalent, since distinct orbits are disjoint. Every [strongly locally homogeneous](../theorems/slh-implies-open-orbits.md) space has open orbits.

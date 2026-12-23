@@ -28,7 +28,7 @@ point of a one-point space is isolated, and no discrete space is almost discrete
 
 ## Motivation
 
-Almost discrete spaces are the simplest non-[discrete](discrete.md) topological spaces: all of their topological complexity is concentrated at a single non-isolated point. Because the topology is determined entirely by the neighbourhood filter of that point, almost discrete spaces serve as a clean laboratory for testing convergence, compactness, and separation properties, including spaces built from ultrafilters or convergent sequences.
+In an almost discrete space all points but one are isolated, so the topology is described entirely by the neighbourhood filter of the remaining point. This makes such spaces convenient for constructing examples with prescribed convergence, from the [Arens–Fort space](../spaces/arens-fort-space/index.md) to spaces built from ultrafilters. Every almost discrete space is a [door space](../theorems/almost-discrete-implies-door.md), [scattered](../theorems/almost-discrete-implies-scattered.md) and [ultraparacompact](../theorems/almost-discrete-implies-ultraparacompact.md), whatever the filter is.
 
 ## Conventions
 

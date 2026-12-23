@@ -19,4 +19,4 @@ union $X = \bigcup_{n \in \mathbb{N}} A_n$ of
 
 ## Motivation
 
-Countable-dimensionality extends finite dimension theory to infinite-dimensional spaces, since every finite-dimensional [separable](separable.md) [metrizable](metrizable.md) space is a finite union of [zero-dimensional](zero-dimensional.md) subspaces. It separates well-behaved infinite-dimensional spaces from strongly infinite-dimensional ones such as the [Hilbert cube](../spaces/hilbert-cube/index.md), which cannot be decomposed into countably many zero-dimensional pieces.
+A countable-dimensional space is a union of countably many [zero-dimensional](../theorems/zero-dimensional-implies-countable-dimensional.md) pieces, which allows infinite-dimensional spaces that are still built from simple ones. Every space [embeddable in a Euclidean space](../theorems/embeddable-in-euclidean-space-implies-countable-dimensional.md) is countable-dimensional, and so is every [CW-complex](../theorems/cw-complex-implies-countable-dimensional.md), of whatever dimension. The [Hilbert cube](../spaces/hilbert-cube/index.md) is not.

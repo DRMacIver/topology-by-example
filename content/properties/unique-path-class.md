@@ -29,8 +29,4 @@ For a nonempty space it is precisely [simple connectedness](simply-connected.md)
 
 ## Motivation
 
-Having a unique path class for each pair of points is the mild generalisation of
-[simple connectedness](simply-connected.md) that includes the empty space by
-dropping the nonemptiness requirement. It is convenient when stating universal
-or hereditary properties of simply connected spaces without treating the empty
-space as a separate case.
+This property is [simple connectedness](../theorems/simply-connected-implies-unique-path-class.md) without the requirement that the space be nonempty: any two points are joined by exactly one homotopy class of paths. A [nonempty space with the property is simply connected](../theorems/nonempty-unique-path-class-implies-simply-connected.md), and the [empty space](../spaces/empty-space/index.md) is the only space on which the two notions differ. The property is convenient for spaces such as subspaces and preimages, which may turn out to be empty.

@@ -21,8 +21,4 @@ image in $X$.
 
 ## Motivation
 
-The weak Hausdorff condition is a mild weakening of [Hausdorffness](t2.md) that
-is preserved by many colimits and quotients where the full Hausdorff axiom
-fails. Together with compact generation, it defines the convenient category of
-[CGWH](cgwh.md) spaces widely used in algebraic topology and homotopy theory,
-and it sits naturally between [T₁](t1.md) and [KC](kc-space.md).
+In a weak Hausdorff space the continuous image of a compact Hausdorff space is closed. The condition is weaker than the [Hausdorff](t2.md) axiom and than the [KC](../theorems/kc-space-implies-weak-hausdorff.md) property, and it implies [T₁](../theorems/weak-hausdorff-implies-t1.md). It is designed to be used together with compact generation: a [weak Hausdorff $k_2$-space](../theorems/k2-space-weak-hausdorff-implies-cgwh.md) is a compactly generated weak Hausdorff space. The [cocountable topology on the reals](../spaces/cocountable-reals/index.md) is weak Hausdorff but not Hausdorff.

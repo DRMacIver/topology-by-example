@@ -54,7 +54,7 @@ completely normal exactly when every open subspace of $X$ is normal.
 
 ## Motivation
 
-[Normality](normal.md) is not hereditary: a subspace of a normal space need not be normal, as shown by the [Tychonoff plank](../spaces/tychonoff-plank/index.md). Complete normality is its hereditary strengthening, sitting between [perfect normality](perfectly-normal.md) and normality; every [metrizable](metrizable.md) space and every [linearly orderable](linearly-orderable.md) space is completely normal.
+A subspace of a [normal](normal.md) space need not be normal, and complete normality repairs this: it is [inherited by every subspace](../theorems/subspace-completely-normal.md). Every [perfectly normal](../theorems/perfectly-normal-implies-completely-normal.md) space is completely normal, and so is every [linearly orderable](../theorems/linearly-orderable-implies-completely-normal.md) one. The [Tychonoff plank](../spaces/tychonoff-plank/index.md) is normal but not completely normal: removing its corner point gives the [deleted Tychonoff plank](../spaces/deleted-tychonoff-plank/index.md), which is not normal.
 
 ## Conventions
 

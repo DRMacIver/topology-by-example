@@ -19,7 +19,7 @@ A space $X$ **has the Scott topology** if its open subsets are precisely the Sco
 
 ## Motivation
 
-The Scott topology is the canonical topology on partially ordered sets in domain theory and denotational semantics, where continuous maps coincide with functions that preserve directed suprema. It is a non-Hausdorff [T₀](t0.md) topology (when the specialisation preorder is antisymmetric) that coarsens the [Alexandrov](alexandrov.md) topology by requiring open sets to respect directed joins. Together with the [$d$-space](d-space.md) and [sober](sober.md) conditions, it links order theory with general topology and locale theory.
+The Scott topology is the topology used on ordered sets in domain theory: continuous maps for it are the maps that preserve directed suprema. This property asks whether a given topology is the Scott topology of its own [specialisation preorder](../glossary/specialisation-preorder.md). Every [finite](../theorems/finite-implies-scott.md) space has it, and so does every [$C$-space that is a $d$-space](../theorems/c-space-d-space-implies-scott.md). Every space with the property is [locally path connected](../theorems/scott-implies-locally-path-connected.md), and a [T₁](t1.md) space with the property is discrete.
 
 ## Conventions
 

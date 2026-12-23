@@ -39,7 +39,7 @@ taken to be $X$) form a countable neighbourhood base.
 
 ## Motivation
 
-First countability is the local countability condition that makes ordinary sequences sufficient to describe closure, continuity, and convergence at every point. It is shared by all [metrizable](metrizable.md) and [second-countable](second-countable.md) spaces, and sits at the top of the sequence-based convergence hierarchy above [Fréchet–Urysohn](frechet-urysohn.md), [sequential](sequential.md), and [countably tight](countable-tightness.md) spaces. Many pathologies of general topology—such as closures not captured by sequences or compact sets failing to be sequentially compact—require leaving the first-countable world.
+In a first countable space sequences suffice to describe closures and continuity. Every [metrizable](../theorems/metrizable-implies-first-countable.md) space and every [second countable](../theorems/second-countable-implies-first-countable.md) space is first countable. The property implies the weaker conditions phrased in terms of sequences or countable sets, such as being [Fréchet–Urysohn](../theorems/first-countable-implies-frechet-urysohn.md), [sequential](sequential.md) and [countably tight](countable-tightness.md). The [sequential fan](../spaces/sequential-fan/index.md) is Fréchet–Urysohn but not first countable.
 
 ## Conventions
 

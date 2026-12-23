@@ -42,7 +42,7 @@ $x \in V \subseteq W$ satisfies $\operatorname{int} \overline{V} = V \subseteq W
 
 ## Motivation
 
-Semiregularity weakens [regularity](regular.md) by asking only for a base of regular open sets rather than a local base of closed neighbourhoods. Every topological space has a coarsest semiregular topology with the same regular open sets—its semiregularisation—and semiregular spaces are precisely those that equal their own semiregularisation. The property plays a central role in the study of H-closed and minimal [Hausdorff](t2.md) spaces, since minimal Hausdorff spaces are characterised as being both H-closed and semiregular.
+A semiregular space has a base of regular open sets. This weakens [regularity](../theorems/regular-implies-semiregular.md), and differs from it even for Hausdorff spaces: the [Golomb space](../spaces/golomb-space/index.md) is Hausdorff and semiregular but not regular, and the [half-disc topology](../spaces/half-disc/index.md) is Hausdorff but not semiregular. With the [T₁](../theorems/t1-semiregular-implies-semi-hausdorff.md) axiom it gives the semi-Hausdorff axiom. A [semiregular hyperconnected space is indiscrete](../theorems/hyperconnected-semiregular-implies-indiscrete.md), since its only regular open sets are the empty set and the whole space.
 
 ## Conventions
 

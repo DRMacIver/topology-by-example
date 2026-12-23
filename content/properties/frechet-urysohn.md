@@ -20,4 +20,4 @@ $x$.
 
 ## Motivation
 
-The Fréchet–Urysohn property captures spaces in which the closure of every subset is obtained in a single step by taking limits of convergent sequences. It sits strictly between [first countability](first-countable.md) and being [sequential](sequential.md), and implies [countable tightness](countable-tightness.md) as well as being [radial](radial.md). Unlike first countability, the Fréchet–Urysohn property is not preserved by finite products in general, making it a central object of study in convergence theory and function spaces.
+In a Fréchet–Urysohn space every point in the closure of a set is the limit of a sequence from the set, so closures are found in one step. The property lies between [first countability](../theorems/first-countable-implies-frechet-urysohn.md) and being [sequential](../theorems/frechet-urysohn-implies-sequential.md), where the process may have to be repeated. The [sequential fan](../spaces/sequential-fan/index.md) is Fréchet–Urysohn but not first countable, and the [Arens space](../spaces/arens-space/index.md) is sequential but not Fréchet–Urysohn.

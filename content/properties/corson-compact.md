@@ -22,4 +22,4 @@ of real lines equipped with the product topology, for some set $\Gamma$.
 
 ## Motivation
 
-Corson compacta form a well-behaved class of non-metrizable compact Hausdorff spaces arising in Banach space theory and functional analysis, generalising [Eberlein compact](eberlein-compact.md) spaces (weakly compact subsets of Banach spaces). Every Corson compact space is [Fréchet–Urysohn](frechet-urysohn.md), and a Corson compact space with the [countable chain condition](countable-chain-condition.md) is metrizable under Martin's axiom, linking the class to set-theoretic topology.
+A Corson compact space embeds in a product of lines in such a way that every point has only countably many nonzero coordinates. This makes it behave in many ways like a metrizable space, even when it has large weight: every Corson compact space is [Fréchet–Urysohn](../theorems/corson-compact-implies-frechet-urysohn.md), and every [separable Corson compact space is metrizable](../theorems/corson-compact-separable-implies-metrizable.md). The class contains the [Eberlein compact](../theorems/eberlein-compact-implies-corson-compact.md) spaces, which come from functional analysis.

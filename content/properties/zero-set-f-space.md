@@ -24,12 +24,7 @@ and $V \subseteq B$.
 
 ## Motivation
 
-F-spaces in the zero-set sense arise in the study of rings of continuous
-real-valued functions $C(X)$ and Stone–Čech remainders such as
-$\beta\mathbb{N} \setminus \mathbb{N}$. For [Tychonoff](tychonoff-space.md)
-spaces the condition is equivalent to every cozero set being $C^*$-embedded, and
-it strengthens the disjoint-closures [F-space](f-space.md) property while
-agreeing with it on [normal](normal.md) spaces.
+This is a stronger form of the [F-space](../theorems/zero-set-f-space-implies-f-space.md) condition: disjoint cozero sets must be separated by disjoint zero sets, and not merely have disjoint closures. For [normal](../theorems/normal-f-space-implies-zero-set-f-space.md) spaces the two conditions are equivalent. The property holds in every [basically disconnected](../theorems/basically-disconnected-implies-zero-set-f-space.md) space, and hence in every [$P$-space](p-space.md). The [remainder of the half-line in its Stone–Čech compactification](../spaces/beta-half-line-remainder/index.md) has the property without being basically disconnected.
 
 ## Conventions
 

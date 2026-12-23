@@ -19,4 +19,4 @@ of $\mathbb{R}^n$ for some finite $n$.
 
 ## Motivation
 
-Embeddability in $\mathbb{R}^n$ characterises the spaces that can be realised concretely inside finite-dimensional Euclidean geometry. By the Menger–Nöbeling embedding theorem, a space is embeddable in some Euclidean space if and only if it is [second-countable](second-countable.md), [metrizable](metrizable.md), and [finite-dimensional](finite-dimensional.md). The property thus ties together metrization theory, countability axioms, and covering dimension into a single geometric condition.
+This property describes the spaces that can be realised as subsets of some $\mathbb R^n$. There is an intrinsic characterisation: they are [exactly the second countable metrizable spaces of finite covering dimension](../theorems/euclidean-embeddability-characterisation.md). Every [topological manifold](../theorems/topological-manifold-implies-embeddable-in-euclidean-space.md) is among them. The [Hilbert cube](../spaces/hilbert-cube/index.md) is second countable and metrizable, but is not embeddable in any Euclidean space.

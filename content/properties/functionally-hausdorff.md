@@ -37,7 +37,7 @@ $g$.
 
 ## Motivation
 
-Functionally Hausdorff spaces are those whose continuous real-valued functions are rich enough to distinguish every pair of points, which is equivalent to admitting a continuous injection into a [Tychonoff](tychonoff-space.md) space. The property sits strictly between [Urysohn](urysohn.md) and [Tychonoff](tychonoff-space.md), and is independent of [regularity](regular.md): there exist regular Hausdorff spaces on which every continuous real-valued function is constant, as well as functionally Hausdorff spaces that fail to be regular. It therefore separates the existence of enough continuous functions from the ability of those functions to generate the topology.
+In a functionally Hausdorff space continuous real-valued functions separate points. This lies between the [Urysohn](../theorems/functionally-hausdorff-implies-urysohn.md) axiom and the [Tychonoff](tychonoff-space.md) property, where functions also separate points from closed sets. Every [submetrizable](../theorems/submetrizable-implies-functionally-hausdorff.md) space is functionally Hausdorff. The [half-disc topology](../spaces/half-disc/index.md) is functionally Hausdorff but not [regular](regular.md), so the topology need not be determined by the continuous functions.
 
 ## Conventions
 

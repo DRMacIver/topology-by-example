@@ -22,4 +22,4 @@ has a torsion homeomorphism group.
 
 ## Motivation
 
-Having a torsion homeomorphism group means that the space admits no autohomeomorphism of infinite order, such as a translation or an irrational rotation. It is a weaker form of topological rigidity than being [rigid](rigid.md) or having a [finite homeomorphism group](finite-homeomorphism-group.md), while ruling out spaces like the [real line](../spaces/real-line/index.md) or the [circle](../spaces/circle/index.md) that carry infinite-order symmetries. The property helps classify spaces by the algebraic structure of their symmetry groups.
+Here every autohomeomorphism becomes the identity when it is repeated often enough, so there are no symmetries like the translations of the [real line](../spaces/real-line/index.md) or the irrational rotations of the [circle](../spaces/circle/index.md). The property holds whenever the [homeomorphism group is finite](../theorems/finite-homeo-implies-torsion-homeo.md), in particular in every [rigid](rigid.md) space. A [discrete space with this property is finite](../theorems/discrete-torsion-homeo-implies-finite.md), since an infinite set has a permutation of infinite order.

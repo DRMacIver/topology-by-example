@@ -24,7 +24,7 @@ $f : X \to \mathbb{R}$ is constant.
 
 ## Motivation
 
-Strong connectedness is a severe form of [connectedness](connected.md) in which real-valued continuous functions cannot distinguish any two points of the space. Every [hyperconnected](hyperconnected.md) or [ultraconnected](ultraconnected.md) space is strongly connected, and every strongly connected space is both connected and [pseudocompact](pseudocompact.md). In contrast, a [completely regular](completely-regular.md) space with more than one point can never be strongly connected, so the property marks spaces whose continuous real-valued functions are completely trivial.
+In a strongly connected space every continuous real-valued function is constant. This strengthens [connectedness](../theorems/strongly-connected-implies-connected.md), for which only functions with two values matter, and it implies [pseudocompactness](../theorems/strongly-connected-implies-pseudocompact.md). Every [hyperconnected](../theorems/hyperconnected-implies-strongly-connected.md) and every [ultraconnected](../theorems/ultraconnected-implies-strongly-connected.md) space is strongly connected. The property is incompatible with good separation, since a [completely regular strongly connected space is indiscrete](../theorems/strongly-connected-completely-regular-implies-indiscrete.md). It can hold in a Hausdorff space, such as the [Golomb space](../spaces/golomb-space/index.md).
 
 ## Conventions
 

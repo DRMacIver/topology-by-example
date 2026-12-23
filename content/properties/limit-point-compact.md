@@ -27,7 +27,7 @@ no accumulation point exactly when it is closed and discrete (see
 
 ## Motivation
 
-Limit point compactness is the Bolzano–Weierstrass property: every infinite subset has an accumulation point. It is implied by [countable compactness](countably-compact.md), and in [$T_1$](t1.md) spaces the two properties coincide; in general spaces, however, limit point compactness is strictly weaker. It is also a natural finiteness strengthening of [countable extent](countable-extent.md), requiring every closed discrete subset to be finite rather than merely countable.
+Limit point compactness is the conclusion of the Bolzano–Weierstrass theorem: every infinite set has an accumulation point. It is implied by [countable compactness](../theorems/countably-compact-implies-limit-point-compact.md), and for [T₁](../theorems/t1-limit-point-compact-implies-countably-compact.md) spaces the two are equivalent. Without T₁ they differ: the [right order topology on the reals](../spaces/right-order-reals/index.md) is limit point compact but not countably compact. The property implies [countable extent](../theorems/limit-point-compact-implies-countable-extent.md).
 
 ## Conventions
 

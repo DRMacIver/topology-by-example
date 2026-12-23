@@ -32,12 +32,7 @@ $y$ has $x = \gamma(0) = \gamma(1) = y$.
 
 ## Motivation
 
-Total path disconnectedness is the path analogue of
-[total disconnectedness](totally-disconnected.md), capturing spaces in which no
-two distinct points can be joined by a continuous path. It is strictly weaker
-than total disconnectedness, since a [connected](connected.md) space can still
-admit only constant paths, and it separates the absence of non-trivial paths
-from the absence of non-trivial connected subsets.
+In a totally path disconnected space every path is constant. This is weaker than [total disconnectedness](totally-disconnected.md), since a connected space can have no nonconstant paths. The [Knaster–Kuratowski fan](../spaces/knaster-kuratowski-fan/index.md) and the [pseudo-arc](../spaces/pseudo-arc/index.md) are examples, and the second is even compact. Such a space has trivial homotopy groups at every point, so in particular it is [aspherical](../theorems/totally-path-disconnected-implies-aspherical.md).
 
 ## Conventions
 

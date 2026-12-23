@@ -58,7 +58,7 @@ intersections has a cluster point.
 
 ## Motivation
 
-The Lindelöf property is the countable analogue of [compactness](compact.md), replacing finite subcovers with countable subcovers. Every [second-countable](second-countable.md) space and every [$\sigma$-compact](sigma-compact.md) space is Lindelöf, and every [regular](regular.md) Lindelöf space is [paracompact](paracompact.md) and hence [normal](normal.md). Because it is not preserved by arbitrary subspaces or finite products—as shown by the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) and its square—the Lindelöf property is a central benchmark in general topology.
+The Lindelöf property is the countable analogue of [compactness](compact.md): every open cover has a countable subcover. Every [σ-compact](../theorems/sigma-compact-implies-lindelof.md) space and every [second countable](../theorems/second-countable-implies-lindelof.md) space is Lindelöf. With regularity it gives strong separation, since every [regular Lindelöf space is normal](../theorems/regular-lindelof-implies-normal.md) and even [paracompact](../theorems/regular-lindelof-implies-paracompact.md). It is not preserved by products: the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is Lindelöf, while its square, the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md), is not.
 
 ## Conventions
 

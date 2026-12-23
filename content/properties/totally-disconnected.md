@@ -32,7 +32,7 @@ point $x$ lies in the component of $x$, so it is $\{x\}$.
 
 ## Motivation
 
-Total disconnectedness is the opposite extreme to [connectedness](connected.md): the space contains no nontrivial connected subsets at all. It is weaker than [total separatedness](totally-separated.md) and [zero-dimensionality](zero-dimensional.md) in general, though for compact Hausdorff spaces all three coincide and define the [Stone spaces](stone-space.md). Totally disconnected spaces arise naturally as spaces of rational or irrational numbers, Cantor sets, and $p$-adic groups.
+In a totally disconnected space the only nonempty connected subsets are single points, the opposite extreme to [connectedness](connected.md). The property is weaker than being [totally separated](../theorems/totally-separated-implies-totally-disconnected.md), where clopen sets separate points. For [compact](compact.md) Hausdorff spaces the two agree, and define the [Stone spaces](../theorems/stone-space-implies-totally-disconnected.md). The [rationals](../spaces/rationals/index.md) and the [Cantor set](../spaces/cantor-set/index.md) are examples. The [Arens square](../spaces/arens-square/index.md) is totally disconnected and Hausdorff but not totally separated.
 
 ## Conventions
 

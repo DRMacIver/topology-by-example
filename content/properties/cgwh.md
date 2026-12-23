@@ -20,4 +20,4 @@ A **CGWH** space is a [compactly generated](k2-space.md)
 
 ## Motivation
 
-Compactly generated weak Hausdorff spaces form a convenient category for algebraic topology: the category is complete, cocomplete, and Cartesian closed, and every CW-complex belongs to it. Relaxing [Hausdorff](t2.md) to [weak Hausdorff](weak-hausdorff.md) ensures that quotients and colimits behave well while still keeping compact subspaces closed.
+Compactly generated weak Hausdorff spaces are the usual setting for algebraic topology, because the constructions made there, such as products, quotients and mapping spaces, can be arranged to stay inside the class. A space is of this kind if it is a [$k_2$-space](../theorems/cgwh-implies-k2-space.md) and [weak Hausdorff](../theorems/cgwh-implies-weak-hausdorff.md). Every such space is a [KC space](../theorems/cgwh-implies-kc-space.md), so its compact subsets are closed, although it need not be [Hausdorff](t2.md): the [one-point compactification of the rationals](../spaces/opc-rationals/index.md) is an example. Every [CW-complex](cw-complex.md) belongs to the class.

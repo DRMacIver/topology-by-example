@@ -22,13 +22,4 @@ the chosen sets together form an open cover.
 
 ## Motivation
 
-The Rothberger property is a strong covering selection principle that captures
-a topological notion of smallness: in metrizable spaces it implies strong
-measure zero, and in general it strengthens the [Menger](../theorems/rothberger-implies-menger.md)
-property by allowing only one set, rather than finitely many, to be chosen from
-each cover. Every countable space (such as [the rationals](../spaces/rationals/index.md))
-is Rothberger, while the existence of uncountable Rothberger subspaces of the
-real line is independent of ZFC (the Borel conjecture asserts that every strong
-measure zero set of reals is countable). It is also closely tied to
-infinite two-player covering games, where the existence of a winning strategy
-characterises stronger variants.
+The Rothberger property selects one member from each of a sequence of open covers so that the selected sets together cover the space. It strengthens the [Menger](../theorems/rothberger-implies-menger.md) property, where finitely many members may be selected, and it is a smallness condition: every [metrizable continuous image of a Rothberger space has strong measure zero](../theorems/rothberger-strong-measure-zero.md). Every [countable](countable.md) space, such as the [rationals](../spaces/rationals/index.md), is Rothberger, while the [real line](../spaces/real-line/index.md) is Menger but not Rothberger.

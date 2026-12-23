@@ -19,4 +19,4 @@ A space $X$ is **a continuum** if it is [compact](compact.md), [Hausdorff](t2.md
 
 ## Motivation
 
-Continua are the central objects of continuum theory, generalising intervals, circles, spheres, and manifolds to arbitrary compact connected Hausdorff spaces. They support a rich structure theory—including irreducibility, indecomposability, and Peano continua—while examples such as the [topologist's sine curve](../spaces/topologists-sine-curve/index.md) show that a continuum need not be [path connected](path-connected.md) or [locally connected](locally-connected.md).
+Continua are the [compact](compact.md) [connected](connected.md) [Hausdorff](t2.md) spaces, the objects of study of continuum theory. The [unit interval](../spaces/unit-interval/index.md), the [circle](../spaces/circle/index.md) and the [Hilbert cube](../spaces/hilbert-cube/index.md) are well-behaved examples. Others are less so: the [closed topologist's sine curve](../spaces/closed-topologists-sine-curve/index.md) is a continuum that is neither path connected nor locally connected.

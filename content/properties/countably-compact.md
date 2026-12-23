@@ -52,7 +52,7 @@ complements.
 
 ## Motivation
 
-Countable compactness is the natural weakening of [compactness](compact.md) obtained by restricting attention to countable open covers. It is implied by both compactness and [sequential compactness](sequentially-compact.md), implies [pseudocompactness](pseudocompact.md), and coincides with compactness in [Lindelöf](lindelof.md) spaces and in [metrizable](metrizable.md) spaces. Unlike compactness, countable compactness is not preserved by arbitrary products, and comparing it with compactness and sequential compactness is a central source of counterexamples such as the ordinal space $\omega_1$.
+Countable compactness asks for finite subcovers of countable open covers only. It is implied by [compactness](../theorems/compact-implies-countably-compact.md) and by [sequential compactness](../theorems/sequentially-compact-implies-countably-compact.md), and it implies [pseudocompactness](../theorems/countably-compact-implies-pseudocompact.md). The [ordinal space $\omega_1$](../spaces/omega-one/index.md) is countably compact but not compact. A covering property bridges the gap: a countably compact space is compact if it is [Lindelöf](../theorems/lindelof-countably-compact-implies-compact.md), or merely [metacompact](../theorems/metacompact-countably-compact-implies-compact.md).
 
 ## Conventions
 
