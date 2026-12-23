@@ -1,4 +1,4 @@
-# Results of axioms.md in the form of BRIEF.md ("Machine-readable results").
+# Results of work/universe-principles/axioms.md in the form of BRIEF.md ("Machine-readable results").
 # Codes: notes/forcing/universe-properties.yaml and notes/forcing/universe-principles.yaml; the
 # principles MF, DL, BE, NE are proposed below. A tilde negates. kind: lean (proved in Lean),
 # ordinary (a short argument from Lean results, or a published theorem), paper (a proof in axioms.md).

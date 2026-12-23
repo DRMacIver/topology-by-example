@@ -195,6 +195,11 @@ rules:
 - {rule: '~M => LC', theorem: TopologyByExample.UniversePrinciple.LC_of_not_M}
 - {rule: 'L => M', theorem: TopologyByExample.UniversePrinciple.L_imp_M}
 - {rule: 'UT => ~J', theorem: TopologyByExample.OrdinalCombinatorics.ExistsUniformisingTower.not_separableCompletelyNormalTightness}
+- {rule: 'diamond => FG', theorem: TopologyByExample.UniverseRules.Dia_imp_FG}
+- {rule: 'FG => DP', theorem: TopologyByExample.UniverseRules.FG_imp_DP}
+- {rule: 'FG => ~A', theorem: TopologyByExample.UniverseRules.FG_imp_not_A}
+- {rule: 'FG => ~B', theorem: TopologyByExample.UniverseRules.FG_imp_not_B}
+- {rule: 'FG => D', theorem: TopologyByExample.UniverseRules.FG_imp_D}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -577,11 +582,13 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_holds_largeTowerNumber_splittingNumberSmall, profile: realised_largeTowerNumber_tree, also: '~C2, SL'}
 - {theorem: TopologyByExample.Forcing.exists_holds_all_large_splittingNumberSmall, profile: realised_all_large, also: '~C2, SL'}
 - {theorem: TopologyByExample.Forcing.realised_noPartition_tree_compactDenseSystem, profile: realised_noPartition, also: 'C2, CD, SP, BL, SC'}
-- {theorem: TopologyByExample.Forcing.realised_noPartition_tree_compactDenseSystem, profile: realised_noPartition_power, also: 'C2, CD, SP, BL, SC'}
+- {theorem: TopologyByExample.Forcing.realised_noPartition_tree_compactDenseSystem, profile: realised_noPartition_power, also: 'C2, CD, SP, BL'}
 - {theorem: TopologyByExample.Forcing.realised_noPartition_noTree_compactDenseSystem, profile: realised_noPartition_noTree, also: 'C2, CD, SP, BL, SC'}
-- {theorem: TopologyByExample.Forcing.realised_noPartition_noTree_compactDenseSystem, profile: realised_noPartition_noTree_power, also: 'C2, CD, SP, BL, SC'}
+- {theorem: TopologyByExample.Forcing.realised_noPartition_noTree_compactDenseSystem, profile: realised_noPartition_noTree_power, also: 'C2, CD, SP, BL'}
 - {theorem: TopologyByExample.Forcing.realised_narrow_noTree_compactDenseSystem, profile: realised_noSouslin_narrow, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.realised_narrow_noTree_compactDenseSystem, profile: realised_narrow_noTree_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.Capturing.realised_miller_largePower_fanGuessing, profile: realised_miller_power, also: 'C2, BL, ~SC, DP, FG'}
+- {theorem: TopologyByExample.Forcing.Capturing.exists_ctm_model13_miller_fanGuessing, profile: realised_miller, also: 'C2, MR, MG, MB, BL, SC, DP, FG'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

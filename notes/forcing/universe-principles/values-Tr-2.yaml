@@ -3,6 +3,8 @@
 # axioms-check-10.md; for cell 9 the values are proved in axioms-check-10.md, section 5, and read in
 # axioms-check-13.md. The plain rows follow by Proposition C of axioms-check-8.md. All models are over L;
 # no large cardinals are used. The entries first proposed for cells 2B and 6B were false and are withdrawn.
+# The entries for cells 2B and 6B below are new and have another proof (axioms-8.md, Silver forcing in place of
+# S*), confirmed with repairs in axioms-check-16.md.
 principles: []
 rules: []
 recorded: []
@@ -39,3 +41,11 @@ variants:
 - {id: tr-collapse-cell11-plain-souslin, values: '~BN, D, ~Hu, ~Me, ~R, M, ~C, ~Co, ~Z, ~Pa, C2, ~TC, ~BE, Tr, ~PF, ~X, E, O', kind: paper, checked: true, source: 'collapse of the model of tr-cell11-power-souslin: axioms-check-8.md 4, Proposition C, confirmed in axioms-check-10.md 6; PowerCollapse'}
 - {id: tr-collapse-cell11P-plain-tree, values: '~BN, D, ~Hu, ~Me, ~R, M, ~C, ~Co, ~Z, Pa, C2, ~TC, ~BE, Tr, ~PF, ~X, E, ~O', kind: paper, checked: true, source: 'collapse of the model of tr-cell11P-power-tree: axioms-check-8.md 4, Proposition C, confirmed in axioms-check-10.md 6; PowerCollapse'}
 - {id: tr-collapse-cell11P-plain-souslin, values: '~BN, D, ~Hu, ~Me, ~R, M, ~C, ~Co, ~Z, Pa, C2, ~TC, ~BE, Tr, ~PF, ~X, E, O', kind: paper, checked: true, source: 'collapse of the model of tr-cell11P-power-souslin: axioms-check-8.md 4, Proposition C, confirmed in axioms-check-10.md 6; PowerCollapse'}
+- {id: tr-silver-cell2B-power-tree, values: '~BN, X, ~D, Hu, Me, ~R, M, ~C, ~Co, E, ~O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'axioms-8.md 2-4 (Theorem T prime): Silver, random and Mathias forcing; confirmed with repairs in axioms-check-16.md'}
+- {id: tr-silver-cell2B-power-souslin, values: '~BN, X, ~D, Hu, Me, ~R, M, ~C, ~Co, E, O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'axioms-8.md 2-4 (Theorem T prime): Silver, random and Mathias forcing and the tree poset R; confirmed with repairs in axioms-check-16.md'}
+- {id: tr-silver-cell6B-power-tree, values: '~BN, X, D, Hu, Me, ~R, M, ~C, ~Co, E, ~O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'axioms-8.md 2-4 (Theorem T prime): Silver, random and Laver forcing; confirmed with repairs in axioms-check-16.md'}
+- {id: tr-silver-cell6B-power-souslin, values: '~BN, X, D, Hu, Me, ~R, M, ~C, ~Co, E, O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'axioms-8.md 2-4 (Theorem T prime): Silver, random and Laver forcing and the tree poset R; confirmed with repairs in axioms-check-16.md'}
+- {id: tr-collapse-cell2B-plain-tree, values: '~BN, ~X, ~D, Hu, Me, ~R, M, ~C, ~Co, E, ~O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'collapse of the model of tr-silver-cell2B-power-tree: axioms-check-8.md 4, Proposition C; PowerCollapse; confirmed with repairs in axioms-check-16.md'}
+- {id: tr-collapse-cell2B-plain-souslin, values: '~BN, ~X, ~D, Hu, Me, ~R, M, ~C, ~Co, E, O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'collapse of the model of tr-silver-cell2B-power-souslin: axioms-check-8.md 4, Proposition C; PowerCollapse; confirmed with repairs in axioms-check-16.md'}
+- {id: tr-collapse-cell6B-plain-tree, values: '~BN, ~X, D, Hu, Me, ~R, M, ~C, ~Co, E, ~O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'collapse of the model of tr-silver-cell6B-power-tree: axioms-check-8.md 4, Proposition C; PowerCollapse; confirmed with repairs in axioms-check-16.md'}
+- {id: tr-collapse-cell6B-plain-souslin, values: '~BN, ~X, D, Hu, Me, ~R, M, ~C, ~Co, E, O, Z, ~Pa, C2, ~TC, BE, ~CT, Tr, ~PF', kind: paper, checked: true, source: 'collapse of the model of tr-silver-cell6B-power-souslin: axioms-check-8.md 4, Proposition C; PowerCollapse; confirmed with repairs in axioms-check-16.md'}
