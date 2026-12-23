@@ -11,7 +11,7 @@ lean: TopologyByExample.OpenOrbitSeparation.hausdorff_of_baire_diagonal
 A [Baire space](../properties/baire.md) with
 [open homeomorphism orbits](../properties/open-orbits.md),
 [commuting homeomorphisms](../properties/abelian-homeomorphism-group.md)
-and a [Gδ diagonal](../properties/gdelta-diagonal.md)
+and a [$G_\delta$ diagonal](../properties/gdelta-diagonal.md)
 is [Hausdorff](../properties/t2.md).
 
 ## Proof
