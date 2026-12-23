@@ -203,6 +203,12 @@ variants:
 # perfect-normality-14.md, section 8
 - {id: generic-levels-random-special, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-14.md, 8.1-8.6, confirmed in perfect-normality-check-20.md, cell 7 plain S'}
 - {id: generic-levels-over-qset-special, values: '~BN, ~X, D, ~C, ~Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-14.md, 9.2, confirmed with repairs in perfect-normality-check-21.md, cell 7 Q S'}
+- {id: generic-levels-many-random-notree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-14.md, 11.1-11.4, confirmed with repairs in perfect-normality-check-23.md, cell 9 plain S'}
+- {id: generic-levels-many-random-notree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, M, E, ~Z, O, ~Pa, ~Co, ~L, ~K', kind: paper, checked: true, source: 'perfect-normality-14.md, 11.1-11.4, confirmed with repairs in perfect-normality-check-23.md, cell 9 power S'}
+# perfect-normality-16.md
+- {id: tree-by-tree-sigma-centred-notree, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-16.md, section 4, confirmed in perfect-normality-check-22.md, section 5, t > aleph_1 S without MA(aleph_1)'}
+- {id: tree-by-tree-tower-qset-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-16.md, section 5, confirmed in perfect-normality-check-22.md, section 6, cell 1 Q S'}
+- {id: tree-by-tree-hechler-qset-notree, values: '~BN, ~X, D, ~C, Hu, Me, R, M, ~E, ~Z, O, ~Pa, ~Co, ~L', kind: paper, checked: true, source: 'perfect-normality-16.md, section 5, confirmed in perfect-normality-check-22.md, section 6, cell 5 Q S'}
 principles:
 - {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
 - {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}
