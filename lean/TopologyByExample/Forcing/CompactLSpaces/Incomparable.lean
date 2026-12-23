@@ -55,13 +55,14 @@ structure IsThinTree (V : Set ZFSet.{u}) [TransitiveModel V] (T R : ZFSet.{u}) :
   ∀ x ∈ a, ∀ y ∈ b, ZFSet.pair x y ∉ R ∧ ZFSet.pair y x ∉ R
 
 /-- The family `Y` has a member disjoint from each countable set. -/
-@[expose] def Wide (V : Set ZFSet.{u}) [TransitiveModel V] (Y : ZFSet.{u}) : Prop :=
+@[expose] def Wide (V : Set ZFSet.{u}) (Y : ZFSet.{u}) : Prop :=
   ∀ Q ∈ V, IsCountableIn V Q → ∃ a ∈ Y, ∀ x ∈ a, x ∉ Q
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {T R Y Y' a b c s t θ K : ZFSet.{u}} {n : ℕ}
 
 theorem Free.symm (h : Free R a b) : Free R b a := fun x hx y hy ↦ (h y hy x hx).symm
 
+omit [TransitiveModel V] in
 theorem Wide.mono (h : Wide V Y) (hY : Y ⊆ Y') : Wide V Y' := fun Q hQ hc ↦ by
   obtain ⟨a, ha, h⟩ := h Q hQ hc
   exact ⟨a, hY ha, h⟩

@@ -37,12 +37,12 @@ variable {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N] {U : ZFSe
 
 /-- What the member `Y` of the base with index `α` satisfies, if `r` gives the earlier members and
 `e` lists the subsets of `ω`. -/
-private def Next (M : Set ZFSet.{u}) [TransitiveModel M] (U e α r Y : ZFSet.{u}) : Prop :=
+private def Next (U e α r Y : ZFSet.{u}) : Prop :=
   Y ∈ U ∧ (∀ β ∈ α, ∀ T ∈ U, ZFSet.pair β T ∈ r → AlmostSubset Y T) ∧
     ∀ X ∈ U, ZFSet.pair α X ∈ e → Y ⊆ X
 
 private theorem next_def {e : ZFSet.{u}} (hU : U ∈ M) (he : e ∈ M) :
-    Definable3 M (Next M U e) := by
+    Definable3 M (Next U e) := by
   have ha := definable2_almostSubset (M := M)
   unfold Next
   zfdef [ha]
@@ -59,7 +59,7 @@ theorem IsPPointIn.exists_tower (hu : IsPPointIn M U) (hCH : CHIn M) :
   have hval {α : ZFSet.{u}} (ha : α ∈ aleph1In M) : apply T α ∈ U := apply_mem_codomain hTf ha
   have hpair {α : ZFSet.{u}} (ha : α ∈ aleph1In M) : ZFSet.pair α (apply T α) ∈ T :=
     pair_apply_mem hfT ((dom_eq_of_isFunc hTf).symm ▸ ha)
-  have key : ∀ α ∈ aleph1In M, Next M U e α (restrict T α) (apply T α) := by
+  have key : ∀ α ∈ aleph1In M, Next U e α (restrict T α) (apply T α) := by
     intro α ha
     refine hrec α ha ?_
     have haM := trans aleph1In_mem ha

@@ -42,7 +42,7 @@ def Agrees (g X m k : ZFSet.{u}) : Prop :=
     ∀ i ∈ m, ∃ b ∈ zfNat.{u} 2, ZFSet.pair i b ∈ t ∧ (b = zfNat 1 ↔ i ∈ X)
 
 /-- The set `W` consists of the pairs of numbers of comparable sequences. -/
-def IsCones (V : Set ZFSet.{u}) [TransitiveModel V] (g W : ZFSet.{u}) : Prop :=
+def IsCones (V : Set ZFSet.{u}) (g W : ZFSet.{u}) : Prop :=
   g ∈ V ∧ IsSurjection ZFSet.omega rndBinSeqs.{u} g ∧ ∀ c k, ZFSet.pair c k ∈ W ↔
     ∃ s ∈ rndBinSeqs.{u}, ∃ t ∈ rndBinSeqs.{u}, ZFSet.pair c s ∈ g ∧ ZFSet.pair k t ∈ g ∧ s ⊆ t
 
@@ -86,6 +86,7 @@ private theorem exists_split (hg : IsSurjection ZFSet.omega rndBinSeqs.{u} g) {X
   obtain rfl := (isFunction_of_isFunc hn).2 _ _ _ hb hb'
   exact h.symm.trans h'
 
+omit [TransitiveModel V] in
 /-- Agreement with a set below a number is membership in a cone. -/
 private theorem exists_cone {W : ZFSet.{u}} (hW : IsCones V g W) (X : ZFSet.{u}) (m : ℕ) :
     ∃ c ∈ ZFSet.omega.{u}, ∀ k, ZFSet.pair c k ∈ W ↔ Agrees g X (zfNat m) k := by

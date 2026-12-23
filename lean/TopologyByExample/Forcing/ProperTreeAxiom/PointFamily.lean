@@ -294,13 +294,13 @@ theorem isFreeSequenceOn {L : Set ZFSet.{u}} {A B : ZFSet.{u}}
 
 omit S in
 /-- The points which are first members of the values of `g` at the numbers in `β`. -/
-@[expose] noncomputable def _root_.TopologyByExample.FiniteChains.idxs (V : Set ZFSet.{u})
-    [TransitiveModel V] (I g β : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun ξ ↦ ∃ v ∈ β, True ∧ ξ = fst (apply g v)) (I)
+@[expose] noncomputable def _root_.TopologyByExample.FiniteChains.idxs (I g β : ZFSet.{u}) :
+    ZFSet.{u} :=
+  ZFSet.sep (fun ξ ↦ ∃ v ∈ β, True ∧ ξ = fst (apply g v)) I
 
 omit S in
 theorem idxs_countable (hI : I ∈ V) (hg : g ∈ V) (hβ : β ∈ aleph1In V) :
-    idxs V I g β ∈ V ∧ IsCountableIn V (idxs V I g β) :=
+    idxs I g β ∈ V ∧ IsCountableIn V (idxs I g β) :=
   image_countable definable_true (Definable2.app (P := fun y x ↦ y = x)
       (DefinablePred.eq' (.var 0) (.var 1)) (.var 0) (defTerm_fst (defTerm_apply hg (.var 1))))
     (fun _ h ↦ fst_mem (apply_mem hg h)) (trans aleph1In_mem hβ)
@@ -335,7 +335,7 @@ theorem not_noFree (hz : z ∈ V) (hX : X ∈ V) (hX0 : ∃ x, x ∈ X)
     (hXp : ∀ x ∈ X, fst x ∈ I) {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable2 V Q)
     (h1 : ∀ α ∈ aleph1In V, ∀ g ∈ V, ZFSet.IsFunc α X g →
       (∀ w ∈ α, ∀ v ∈ w, Q (apply g v) (apply g w)) →
-      (∀ β ∈ α, ¬ Adh V R k (idxs V I g β) (· ∈ z)) → ¬ Adh V R k (idxs V I g α) (· ∈ z))
+      (∀ β ∈ α, ¬ Adh V R k (idxs I g β) (· ∈ z)) → ¬ Adh V R k (idxs I g α) (· ∈ z))
     (h2 : ∀ α ∈ aleph1In V, ∀ g ∈ V, ZFSet.IsFunc α X g →
       (∀ w ∈ α, ∀ v ∈ w, Q (apply g v) (apply g w)) → ∀ N ∈ V, N ⊆ reals V → IsCountableIn V N →
       (∃ W, W ∈ N) → (∀ W ∈ N, Around V R z W) →

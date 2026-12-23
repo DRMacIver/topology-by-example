@@ -35,7 +35,7 @@ namespace TopologyByExample.Forcing.NamedOrder
 open TransitiveModel PartitionForcing PartitionForcing.Different ProperIteration TreePoset
 
 /-- A definable predicate may be specialised at infinitely many variables. -/
-theorem definable_specialise {V : Set ZFSet.{u}} [TransitiveModel V]
+theorem definable_specialise {V : Set ZFSet.{u}}
     {R : (ℕ → ZFSet.{u}) → Prop} (hR : DefinablePred V R) {c : ℕ → ZFSet.{u}}
     (hc : ∀ i, c i ∈ V) : DefinablePred V fun ρ ↦ R (interleave ρ c) := by
   obtain ⟨φ, σ, hσ, h⟩ := hR

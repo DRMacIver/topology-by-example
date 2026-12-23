@@ -159,14 +159,14 @@ rules:
 - {rule: 'TS => ~B', theorem: TopologyByExample.UniverseRules.treeSplitting_imp_not_B}
 - {rule: 'TS => ~K', theorem: TopologyByExample.UniverseRules.treeSplitting_imp_not_K}
 - {rule: 'TS => ~N', theorem: TopologyByExample.UniverseRules.treeSplitting_imp_not_N}
-- {rule: 'RS => TS', theorem: TopologyByExample.Forcing.RefinedSplittingIn.treeSplitting}
+- {rule: 'RS => TS', theorem: TopologyByExample.Forcing.EfimovSpace.RefinedSplittingIn.treeSplitting}
 - {rule: 'EG, ~O => ~SA', theorem: TopologyByExample.UniversePrinciple.EG_and_not_O_imp_not_SA}
 - {rule: 'A => SA', theorem: TopologyByExample.UniversePrinciple.A_imp_SA}
 - {rule: 'SZ => K', theorem: TopologyByExample.UniversePrinciple.SZ_imp_K}
 - {rule: 'US => J', theorem: TopologyByExample.UniversePrinciple.unseparatedSteps_imp_J}
 - {rule: 'US, FP => B', theorem: TopologyByExample.UniversePrinciple.B_of_unseparatedSteps}
 - {rule: 'NA => ~Tr', theorem: TopologyByExample.SetTheory.NontrivialAutomorphism.not_tr}
-- {rule: 'CV => ~L', theorem: TopologyByExample.CoveredNodesPrinciple.not_forall_separableSpace}
+- {rule: 'CV => ~L', theorem: TopologyByExample.CompactLSpaces.CoveredNodesPrinciple.not_forall_separableSpace}
 - {rule: 'PP => N', theorem: TopologyByExample.UniverseProperty.N_of_pointFamiliesFree}
 - {rule: 'LS => CD', theorem: TopologyByExample.UniversePrinciple.LS_imp_CD}
 - {rule: 'BN, ~O => ~SA', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_SA}
@@ -244,8 +244,8 @@ rules:
 - {rule: 'BN => BL', theorem: TopologyByExample.SetTheory.boundedLocalization_of_ch}
 - {rule: 'BN => LB', theorem: TopologyByExample.SetTheory.oneBoundLocalization_of_ch}
 - {rule: 'LB => ~R', theorem: TopologyByExample.SetTheory.OneBoundLocalization.meagreCoveringNumber_eq}
-- {rule: 'NE => ~Mp', theorem: TopologyByExample.UniverseProperty.NE_imp_not_Mp}
-- {rule: 'NE, NU => ~Al', theorem: TopologyByExample.UniverseProperty.NE_and_NU_imp_not_Al}
+- {rule: 'NE => ~Mp', theorem: TopologyByExample.UniversePrinciple.NE_imp_not_Mp}
+- {rule: 'NE, NU => ~Al', theorem: TopologyByExample.UniversePrinciple.NE_and_NU_imp_not_Al}
 - {rule: 'FB => L', theorem: TopologyByExample.UniversePrinciple.FreeOrBounded_imp_L}
 - {rule: 'LB, NE => BN', theorem: TopologyByExample.SetTheory.OneBoundLocalization.continuum_eq}
 - {rule: 'RR, C2, ~X => V', theorem: TopologyByExample.Forcing.RandomReadingsIn.separableSeqCompactCardinality}
@@ -775,14 +775,14 @@ joint:
 - {theorem: TopologyByExample.Forcing.TraceIteration.realised_noPartition_largePower_splittingDiamond, profile: realised_noPartition_power, also: 'C2, SP, BL, ~SC, DP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_mathias_uniformisingTower, profile: realised_qSet_borel, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_mathias_uniformisingTower, profile: realised_qSet_borel_noSouslin, also: 'C2, UT'}
-- {theorem: TopologyByExample.Forcing.LevelCoding.UniverseProfile.exists_qSet_measured_uniformisingTower, profile: realised_qSet_measured, also: 'C2, UT'}
-- {theorem: TopologyByExample.Forcing.LevelCoding.UniverseProfile.exists_qSet_measured_uniformisingTower, profile: realised_qSet_measured_noSouslin, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_uniformisingTower, profile: realised_qSet_measured, also: 'C2, UT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_uniformisingTower, profile: realised_qSet_measured_noSouslin, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.realised_laver_tree_compactDenseSystem, profile: realised_laver, also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.realised_laver_tree_compactDenseSystem, profile: realised_laver_power, also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem, profile: realised_laver_noTree, also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem, profile: realised_laver_noTree_power, also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_properTreeAxiom, profile: realised_largeTowerNumber_tree, also: 'C2, PW'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_largeTowerNumber_noTree_sigmaCentredNSVTower, profile: realised_largeTowerNumber_noTree, also: 'C2, NS'}
+- {theorem: TopologyByExample.Forcing.realised_largeTowerNumber_noTree_sigmaCentredNSVTower, profile: realised_largeTowerNumber_noTree, also: 'C2, NS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_tree_smallHitting, profile: realised_hechler_qset_tree, also: 'C2, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_noTree_smallHitting, profile: realised_hechler_qset_noTree, also: 'C2, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_qset_not_hitting, profile: realised_hechler_qset_tree, also: 'C2, ~HS'}

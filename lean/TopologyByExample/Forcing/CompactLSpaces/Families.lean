@@ -34,7 +34,7 @@ namespace TopologyByExample.Forcing.CompactLSpaces
 open TransitiveModel PPointLimit
 
 /-- The family `F` of triples `((d, q), a)` has for each countable set a member avoiding it. -/
-@[expose] def WideFam (V : Set ZFSet.{u}) [TransitiveModel V] (F : ZFSet.{u}) : Prop :=
+@[expose] def WideFam (V : Set ZFSet.{u}) (F : ZFSet.{u}) : Prop :=
   ∀ Q ∈ V, IsCountableIn V Q → ∃ d q a, ZFSet.pair (ZFSet.pair d q) a ∈ F ∧ d ∉ Q ∧ ∀ x ∈ a, x ∉ Q
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {A F I U W : ZFSet.{u}}

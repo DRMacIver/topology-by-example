@@ -56,7 +56,7 @@ structure IsPointFamilyIn (M : Set ZFSet.{u}) (T F : ZFSet.{u}) : Prop where
   ∀ t ∈ D, ∃ n ∈ ZFSet.omega, ∀ s ∈ D, NearIn s (fun j ↦ ZFSet.pair n j ∈ t) → s = t
 
 /-- In the model `M` every point family has an uncountable free set of points. -/
-@[expose] def PointFamiliesFreeIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+@[expose] def PointFamiliesFreeIn (M : Set ZFSet.{u}) : Prop :=
   ∀ T ∈ M, ∀ F ∈ M, IsPointFamilyIn M T F →
     ∃ D ∈ M, D ⊆ T ∧ ¬ IsCountableIn M D ∧ IsFreeIn D
 
