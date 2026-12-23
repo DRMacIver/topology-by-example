@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1909
+resolution: literature_resolution
+side: disproved
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Fan.tbeOp1909
+points: 60
+notes: >-
+  Compare T. Dobrowolski, W. Marciszewski and J. Mogilski, On topological
+  classification of function spaces Cp(X) of low Borel complexity, Trans. Amer.
+  Math. Soc. 328 (1991), Theorem 1.1 and Example 7.1. We use an explicit
+  homeomorphism with density measured on disjoint finite rows. Start with the
+  compact convergent sequence K. The pointwise homeomorphism in reverse
+  witnesses t-equivalence to K plus a clopen summand that fails the k-space
+  test, so the k-omega property is lost.
