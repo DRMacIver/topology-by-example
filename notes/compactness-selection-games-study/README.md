@@ -24,10 +24,10 @@ changed no count.
 | Candidates allowed by the ZFC theorems | 8,278 |
 | Realised in ZFC, with a replayed recipe | 3,819 |
 | Without an example in ZFC | 4,459 |
-| of these, realised under CH | 516 |
-| realised under ◇ only | 157 |
+| of these, realised under CH | 747 |
+| realised under ◇ only | 699 |
 | failing under the Miller principles | 1,320 |
-| of these, realised under CH or ◇, hence independent | 486 |
+| of these, realised under CH or ◇, hence independent | 658 |
 | Gap | 1.12 bits |
 
 The recipes are sums, products and other constructions on named spaces. Repeated recipe search on fixed values
@@ -95,10 +95,10 @@ games and the strong Choquet property hold for an Alexandroff duplicate exactly 
 
 ## Is every k-Menger $k_1$-space σ-compact?
 
-If ZFC is consistent, it does not prove it, since ◇ is consistent relative to ZFC. Under ◇ the catalogue has six Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
-`tower-fan`, `coloured-ladder-fan`, `single-selection-fan`, `labelled-ladders` and `escaping-strip`. The first two
-are zero-dimensional and Hausdorff. So the 1,194 candidates of the longest obligation cannot all be excluded by
-one theorem. These spaces and sums with them realise 146 under ◇. The other 1,048 have no recorded example, even
+If ZFC is consistent, it does not prove it, since ◇ is consistent relative to ZFC. Under ◇ the catalogue has eight Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
+`tower-fan`, `ladder-fan-plus-cell-fan`, `luzin-ladder-set`, `coloured-ladder-fan`, `single-selection-fan`,
+`labelled-ladders` and `escaping-strip`. The first four are Hausdorff, and the first three zero-dimensional. So the 1,194 candidates of the longest obligation cannot all be excluded by
+one theorem. These spaces and sums with them realise 428 under ◇. The other 766 have no recorded example, even
 under ◇. Some may follow from unknown values: ten for `labelled-ladders`, coherent and $k_2$ for `escaping-strip`,
 and k-Rothberger for `coloured-ladder-fan`. The rest need further examples.
 
@@ -109,7 +109,7 @@ Whether ZFC proves that a counterexample exists is not settled here. What is kno
   analytic (`compact-traces-analytic-dichotomy`), hence not countably generated.
 
 So a model of the dichotomy in which all such traces are analytic would make the statement independent. No such model
-is recorded, and none is claimed. All six examples assume ◇. Informally, ◇ contradicts the dichotomy on $\omega_1$: the argument of
+is recorded, and none is claimed. All eight examples assume ◇. Informally, ◇ contradicts the dichotomy on $\omega_1$: the argument of
 `stationary-escape-dichotomy` applies to the sets $R_\alpha$ of `ladder-fan`. That remark is not a recorded theorem.
 A construction in ZFC would have to work where the dichotomy holds.
 
@@ -117,13 +117,13 @@ A construction in ZFC would have to work where the dichotomy holds.
 
 The [Miller principles](../../content/axioms/miller-principles.md) exclude 1,320 candidates, so none of these has an example in
 ZFC. An example under CH or ◇ makes such a candidate independent. The
-condensed Luzin sets do this for most of those without groupable ω-subcovers, and 486 of the 1,320 are now
-independent. The other 834 have no example under any axiom here. They contain one of these.
+condensed Luzin sets do this for most of those without groupable ω-subcovers, and 658 of the 1,320 are now
+independent. The other 662 have no example under any axiom here. They contain one of these.
 
 | Combination | Candidates |
 | --- | ---: |
 | Menger, not ω-Menger, with groupable ω-subcovers | 480 |
-| $k_2$, k-Menger, not strategically Menger | 108 |
+| $k_2$, k-Menger, not strategically Menger | 38 |
 | $k_1$, k-Menger, not k-Rothberger | 75 |
 
 The counts overlap, and the table is not a complete cover. For the first line, `special-luzin-set` and
@@ -134,6 +134,63 @@ the generic Luzin set needs ω-Menger, so it does not decide it. Whether a Menge
 ```sh
 uv run python -m topology_by_example.rows gaps compactness-selection-games --status cond_refuted_only
 ```
+
+## Rothberger spaces that are not ω-Rothberger
+
+These were 741 undecided candidates: no example under any axiom here, and not excluded by the Miller principles. Under CH `sum-luzin-set` and `sum-luzin-deletion` realise 231 of them, all without
+groupable ω-subcovers. 510 remain: 360 with groupable ω-subcovers and 150 without.
+
+- σ-compact and, more generally, strategically Menger examples are excluded by the recorded theorems.
+- *With groupable ω-subcovers.* A sketch, not checked in Lean, suggests that a zero-dimensional Lindelöf Rothberger space with groupable
+  ω-subcovers is ω-Rothberger: bound the covers of $X^2$ by finite families of boxes, refine these to clopen partitions of $X$, and
+  select on one factor first, grouped into blocks. The refinement to partitions is what fails for a space that is not regular. An example must then
+  be non-regular. One place to look is the $T_0$ space of a filter on $\mathbb N$ with the topology generated by the sets
+  $\{x:n\in x\}$: the square of a Rothberger filter is Rothberger, but the product of two filters need not behave as well.
+- *Without groupable ω-subcovers.* The 150 left need other properties, such as $k_1$, strongly Choquet or k-Menger, in combinations that sums
+  and products with the two spaces do not give.
+
+Countable deletions preserve the Rothberger, ω-Menger and ω-Rothberger properties of second countable $T_1$ spaces, so every new
+example of this kind among separable metrizable spaces gives a second one with finite compact sets.
+
+## Fans under ◇
+
+Three constructions account for the 542 combinations added after the Luzin sets. All of them need ◇.
+
+- `luzin-ladder-set` is a $T_2$ $k$-space on ℚ and a Luzin set. It is k-Rothberger and ω-Rothberger but has no groupable
+  ω-subcovers.
+- `cell-fan` is a countable $T_2$ fan that is k-Menger but not k-Rothberger. The number of members needed grows along
+  the sequence of covers, so single selections fail.
+- `ladder-fan-plus-cell-fan` is also k-Menger. This is not automatic, since we have no proof that sums of two k-Menger spaces
+  are k-Menger. Here it holds because the compact sets of `ladder-fan` are *captured*
+  (`captured-compact-sets-sum-k-menger`), a condition that also covers k-Lindelöf summands.
+
+Open directions, with the number of combinations that each space would settle together with sums, by simulation:
+
+- Rothberger, ω-Menger and groupable, but not ω-Rothberger: no example is known, and nothing refutes the 360 candidates. (The other 240
+  that are Rothberger and groupable but not ω-Rothberger are not ω-Menger, and fail under the Miller principles.)
+  Up to 599. A zero-dimensional example seems impossible by an informal argument that has not been written out or
+  checked. A Hausdorff example would then have to be nonregular.
+- k-Menger and σ-compact but not k-Rothberger, with a winning strategy: up to 294.
+- Groupable and k-Rothberger but not strategically Menger, Hausdorff and compactly generated: up to 236. The difficulty is to find
+  ladders converging to a point through labels that all grow fast enough from the same place on.
+- The sum of `luzin-ladder-set` and `cell-fan` would need one recursion for both. Whether the present sum is k-Menger is
+  not known.
+
+## Core-compact Lindelöf spaces outside $k_1$
+
+There are 360 candidates that are core-compact and Lindelöf but not $k_1$, and none has an example. `lift-hull` has these three
+properties in ZFC. It is also neither σ-compact nor Rothberger. Its values for `closed-retracts` and `k-lindelof` are
+unknown. In a simulation, recording any choice of these two values realised 7 candidates, and recording only the
+σ-compact and Rothberger values realised none. So this space settles little of the group.
+
+- A σ-compact or Rothberger example has to be a different space. In `lift-hull` the hull of a
+  first-kind generator is closed and maps onto the Cantor space, so changing the maximal family does not help.
+- `countable-branch-space` is countable and core-compact. Its $k_1$ value is unknown, and may
+  depend on the choice of branches. A sequence of points at one height, with odd last coordinates, meets each branch in a finite set, so
+  it converges to every point above that height.
+- The proof that strategically k-Menger $k_1$-spaces are σ-compact does not directly give hemicompactness. With compact
+  sets $K_\alpha$ in place of the points $x_\alpha$, a compact set still contains only finitely many $K_\alpha$, but the $k_1$ property
+  no longer gives closed unions. The 150 candidates that are $k_1$ and strategically k-Menger but not k-Rothberger remain open.
 
 ## Pruning, 22 December 2026
 
@@ -152,8 +209,8 @@ every selection property and the joint study of the two kinds of game. The proje
 | the six point-cover properties ($k$-games) | 21 | 8,134 | 3,544 | 4,590 |
 
 If every combination listed under "Obligations" were excluded by a theorem, 4,185 candidates would remain. This
-is no longer possible in ZFC, since CH or ◇ realises 673 of the undecided candidates. At least 4,492 candidates
-(3,819 + 673) stay whatever theorems of ZFC are found.
+is no longer possible in ZFC, since CH or ◇ realises 1,446 of the undecided candidates. At least 5,265 candidates
+(3,819 + 1,446) stay whatever theorems of ZFC are found.
 
 ## Order of work
 
