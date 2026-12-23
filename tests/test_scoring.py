@@ -556,6 +556,9 @@ def test_repository_scoring_data_integrity(real_content):
     errs = validate_bounties(bounties, c)
     assert errs == [], f"Bounty validation errors: {errs}"
 
+    # Recomputing the history left every award to the measurements as first recorded.
+    original = load_bounds_history(scoring.ORIGINAL_SNAPSHOTS_REL)
+    assert [s.id for s in original] == [s.id for s in snaps[:len(original)]]
     row_awards = load_row_awards(DEFAULT_ROW_AWARDS_REL)
     for ra in row_awards:
         if ra.base_snapshot:
@@ -563,7 +566,8 @@ def test_repository_scoring_data_integrity(real_content):
         if ra.head_snapshot:
             assert ra.head_snapshot in snap_ids
         if not ra.waived:
-            rep = score_award_interval(snaps, ra.base_snapshot, ra.head_snapshot)
+            judged = scoring.award_history(snaps, original, ra.head_snapshot)
+            rep = score_award_interval(judged, ra.base_snapshot, ra.head_snapshot)
             assert rep.points == ra.points
             assert rep.effective_delta_bits == pytest.approx(ra.delta_bits_mature, abs=1e-6)
     scoring.scoring_properties(c, snaps)
