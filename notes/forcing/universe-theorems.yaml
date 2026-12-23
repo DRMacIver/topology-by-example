@@ -772,6 +772,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_splittingNumberSmall_freeOrBounded, profile: realised_all_large_noTree, also: 'SL, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_noTree_freeOrBounded, profile: realised_noSouslin_narrow, also: 'C2, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_free, profile: realised_all_large_noTree, also: 'C2, FP, MG, GK, SE, ~UC, FB'}
+- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_compact, profile: realised_qSet_noPartition, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_compact, profile: realised_qSet_partition, also: 'C2, CD'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
