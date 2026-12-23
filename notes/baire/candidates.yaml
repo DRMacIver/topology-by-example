@@ -1,0 +1,87 @@
+# Candidate theorems: property combinations and the outcome (see README.md).
+# outcome: a space id (false in ZFC, by that space), proved, or dependent.
+- {hypotheses: [semi-hausdorff, weakly-locally-compact], outcome: cantor-set-pairs}
+- {hypotheses: [locally-relatively-compact, semi-hausdorff], outcome: cantor-set-pairs}
+- {hypotheses: [cardinality-less-than-c, countable-dense-homogeneous], outcome: dependent}
+- {hypotheses: [locally-compact, semi-hausdorff], outcome: cantor-set-pairs}
+- {hypotheses: [core-compact, semi-hausdorff], outcome: cantor-set-pairs}
+- {hypotheses: [semi-hausdorff, sigma-locally-compact], outcome: cantor-set-pairs}
+- {hypotheses: [omega-bounded, semi-hausdorff], outcome: cantor-set-pairs}
+- {hypotheses: [compact, semi-hausdorff], outcome: cantor-set-pairs}
+- {hypotheses: [anticompact, countably-compact], outcome: novak-level-space}
+- {hypotheses: [locally-compact, unique-sequential-limits], outcome: proved}
+- {hypotheses: [core-compact, unique-sequential-limits], outcome: proved}
+- {hypotheses: [reznichenko, sequentially-discrete], outcome: summable-filter-tree}
+- {hypotheses: [pytkeev, sequentially-discrete], outcome: product-filter-tree}
+- {hypotheses: [anticompact, locally-simply-connected], outcome: finite-upper-free-ultrafilter-topology}
+- {hypotheses: [anticompact, locally-contractible], outcome: finite-upper-free-ultrafilter-topology}
+- {hypotheses: [anticompact, lc], outcome: finite-upper-free-ultrafilter-topology}
+- {hypotheses: [anticompact, lc-one], outcome: finite-upper-free-ultrafilter-topology}
+- {hypotheses: [extremally-disconnected, locally-arc-connected], outcome: euclidean-union-small-closed-sets}
+- {hypotheses: [hyperconnected, locally-arc-connected], outcome: euclidean-union-small-closed-sets}
+- {hypotheses: [locally-compact, sequentially-discrete], outcome: proved}
+- {hypotheses: [core-compact, sequentially-discrete], outcome: proved}
+- {hypotheses: [countable-strong-fan-tightness, sequentially-discrete], outcome: almost-disjoint-filter-tree}
+- {hypotheses: [countable-fan-tightness, sequentially-discrete], outcome: summable-filter-tree}
+- {hypotheses: [countable-pi-weight, sequentially-discrete], outcome: summable-filter-tree}
+- {hypotheses: [countable-pi-character, sequentially-discrete], outcome: summable-filter-tree}
+- {hypotheses: [anticompact, countably-paracompact, pseudocompact], outcome: novak-level-space}
+- {hypotheses: [anticompact, countably-paracompact, locally-connected], outcome: novak-suffix-level-pairs}
+- {hypotheses: [limit-point-compact, semiregular, t1], outcome: novak-suffix-level-space}
+- {hypotheses: [countably-compact, semiregular, t1], outcome: novak-suffix-level-space}
+- {hypotheses: [countably-paracompact, pseudocompact, regular], outcome: corkscrew-sequences}
+- {hypotheses: [semiregular, t1, weakly-locally-compact], outcome: cantor-set-pairs}
+- {hypotheses: [locally-relatively-compact, semiregular, t1], outcome: cantor-set-pairs}
+- {hypotheses: [anticompact, countable-tightness, locally-path-connected], outcome: finite-upper-free-ultrafilter-topology}
+- {hypotheses: [anticompact, countable-chain-condition, locally-path-connected], outcome: finite-upper-free-ultrafilter-topology}
+- {hypotheses: [anticompact, connected, countably-paracompact], outcome: novak-level-finite-cone}
+- {hypotheses: [countable-chain-condition, pseudocompact, regular], outcome: separable-corkscrew-sequences}
+- {hypotheses: [anticompact, locally-path-connected, separable], outcome: finite-upper-free-ultrafilter-topology}
+- {hypotheses: [limit-point-compact, semiregular, totally-path-disconnected], outcome: novak-suffix-level-space}
+- {hypotheses: [countably-compact, semiregular, totally-path-disconnected], outcome: novak-suffix-level-space}
+- {hypotheses: [anticompact, has-countable-dispersion-set, locally-path-connected], outcome: finite-upper-free-ultrafilter-topology}
+- {hypotheses: [semiregular, sequentially-compact, t1], outcome: cantor-set-pairs}
+- {hypotheses: [second-category, strongly-connected, t2], outcome: second-category-strongly-connected}
+- {hypotheses: [semiregular, totally-path-disconnected, weakly-locally-compact], outcome: cantor-set-pairs}
+- {hypotheses: [locally-relatively-compact, semiregular, totally-path-disconnected], outcome: cantor-set-pairs}
+- {hypotheses: [limit-point-compact, semiregular, unique-sequential-limits], outcome: novak-suffix-level-space}
+- {hypotheses: [countably-compact, semiregular, unique-sequential-limits], outcome: novak-suffix-level-space}
+- {hypotheses: [anticompact, countably-metacompact, locally-path-connected], outcome: novak-suffix-level-pairs}
+- {hypotheses: [second-category, strongly-connected, urysohn], outcome: second-category-strongly-connected}
+- {hypotheses: [anticompact, countably-paracompact, strongly-connected], outcome: novak-level-finite-cone}
+- {hypotheses: [kc-space, limit-point-compact, semiregular], outcome: novak-suffix-level-space}
+- {hypotheses: [countably-compact, kc-space, semiregular], outcome: novak-suffix-level-space}
+- {hypotheses: [semiregular, sequentially-compact, totally-path-disconnected], outcome: cantor-set-pairs}
+- {hypotheses: [cardinality-at-most-2-to-c, kc-square, limit-point-compact], outcome: novak-level-space}
+- {hypotheses: [cardinality-at-most-2-to-c, countably-compact, kc-square], outcome: novak-level-space}
+- {hypotheses: [countable-tightness, kc-square, limit-point-compact], outcome: almost-disjoint-sequence-limits}
+- {hypotheses: [countable-tightness, countably-compact, kc-square], outcome: almost-disjoint-sequence-limits}
+- {hypotheses: [countable-chain-condition, kc-square, limit-point-compact], outcome: separable-novak-suffix-level-space}
+- {hypotheses: [countable-chain-condition, countably-compact, kc-square], outcome: separable-novak-suffix-level-space}
+- {hypotheses: [kc-square, limit-point-compact, separable], outcome: separable-novak-suffix-level-space}
+- {hypotheses: [countably-compact, kc-square, separable], outcome: separable-novak-suffix-level-space}
+- {hypotheses: [metacompact, pseudocompact, regular], outcome: thomas-corkscrew-sequences}
+- {hypotheses: [frechet-urysohn, pseudocompact, regular], outcome: separable-corkscrew-sequences}
+- {hypotheses: [first-countable, pseudocompact, regular], outcome: separable-corkscrew-sequences}
+- {hypotheses: [anticompact, countably-paracompact, locally-path-connected], outcome: novak-suffix-level-pairs}
+- {hypotheses: [countably-paracompact, strongly-connected, t2], outcome: corkscrew-sequences}
+- {hypotheses: [countably-paracompact, sequentially-discrete, strongly-connected], outcome: novak-suffix-level-dense-topology}
+- {hypotheses: [locally-compact, semiregular, t1], outcome: cantor-set-pairs}
+- {hypotheses: [cardinality-less-than-c, locally-path-connected, t1], outcome: dependent}
+- {hypotheses: [countably-paracompact, regular, strongly-connected], outcome: corkscrew-sequences}
+- {hypotheses: [anticompact, locally-connected, normal], outcome: finite-upper-free-ultrafilter-topology}
+- {hypotheses: [connected, countably-compact, kc-square], outcome: novak-level-cone}
+- {hypotheses: [connected, kc-square, limit-point-compact], outcome: novak-level-cone}
+- {hypotheses: [connected, countably-compact, t2], outcome: novak-level-cone}
+- {hypotheses: [connected, limit-point-compact, t2], outcome: novak-level-cone}
+- {hypotheses: [countably-compact, kc-square, locally-connected], outcome: sigma-product-levels}
+- {hypotheses: [kc-square, limit-point-compact, locally-connected], outcome: sigma-product-levels}
+- {hypotheses: [cardinality-at-most-2-to-c, countably-compact, t2], outcome: novak-level-space}
+- {hypotheses: [cardinality-at-most-2-to-c, limit-point-compact, t2], outcome: novak-level-space}
+- {hypotheses: [coherent, countably-compact, sequentially-discrete], outcome: novak-level-space}
+- {hypotheses: [coherent, limit-point-compact, sequentially-discrete], outcome: novak-level-space}
+- {hypotheses: [countable-tightness, countably-compact, t2], outcome: almost-disjoint-sequence-limits}
+- {hypotheses: [countable-tightness, limit-point-compact, t2], outcome: almost-disjoint-sequence-limits}
+- {hypotheses: [countable-tightness, kc-square, sequentially-compact], outcome: almost-disjoint-sequence-limits}
+- {hypotheses: [countably-compact, kc-space, sequentially-discrete], outcome: novak-level-space}
+- {hypotheses: [kc-space, limit-point-compact, sequentially-discrete], outcome: novak-level-space}

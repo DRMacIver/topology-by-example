@@ -10,6 +10,31 @@ Never merge a pull request, your own included, unless the owner explicitly asks 
 the middle of a batch changes `main` under work that has already been tested, so the combination on `main` may
 never have been checked.
 
+## Integrate the results first
+
+Making a result ready for a pull request includes integrating it into the main content (owner, 2026-12-22). A
+Lean proof on its own, or one that lives only under `OpenProblems/`, is not finished work. Before marking a pull
+request ready:
+
+1. **Reusable mathematics is in the main library.** Spaces go to `lean/TopologyByExample/Spaces/`, theorems to
+   `Theorems/`, consistency results to `Axioms/Independence/`, each registered in `lean/TopologyByExample.lean`. A file
+   in `OpenProblems/Resolved/` only applies them to the catalogue statement. Look for an existing definition
+   before adding one (operators and glossary included).
+2. **Every relevant page exists.** Each example has a space page with a value file for every property that was
+   proved, each theorem a theorem page, each new operator, axiom or notion its own page. Existing pages that the
+   result improves (an axiom page, a base space, an open problem with cells that are now settled) are updated.
+3. **A fresh subagent has checked the pages.** It gets the pages and the Lean files, not your conclusions, and
+   checks every definition, statement and proof step. Fix what it finds.
+4. **The results are wired into the machinery.** Go through this list and do what applies: `content check`;
+   `tools/redundant_values.py --changed-since origin/main`; the catalogue check of claims; space groups;
+   `content/consistency.yaml`; study replay; open-problem awards (`tools/check_awards.py --orphans`); monograph
+   appendices and versions; computed counts in tests; `lean/README.md` and `docs/agents/state.md`; the bounds count
+   and row awards. Confirm from `content/` alone, by the deduction engine, that the claims you make in the
+   description follow.
+
+A caveat such as "not checked by anyone" or "not yet added to `content/`" is not something to report. It names
+a step that is still to be done. If a step cannot be done, keep the pull request a draft and say what blocks it.
+
 ## Draft until it passes, then mark it ready yourself
 
 1. **Open it as a draft** (`gh pr create --draft`, or `-F draft=true` with the REST API). Drafts get the same full
@@ -18,7 +43,8 @@ never have been checked.
    a check if your tools allow it, and otherwise look at Checks at natural points in your work. Never wait in a
    blocking or polling loop: carry on with other work meanwhile.
 3. **Fix what fails**, along with any review comments and conflicts, and push again. Finish adding to the work now.
-4. **Mark it ready** as soon as Checks are green on the current head and nothing is left to fix:
+4. **Mark it ready** as soon as Checks are green on the current head, the integration above is complete and
+   nothing is left to fix:
    ```sh
    gh pr ready <PR>
    # where gh pr is refused in a cloud session
@@ -79,7 +105,7 @@ The Python tests do not compile claims, so these faults pass locally and fail on
 - `Stacked on #N`, or any other pull request it depends on or overlaps with.
 - Whether it changes the inputs to the [bounds count](../../data/row-awards/README.md) (properties, spaces, families,
   operators, or theorems other than `kind: general`), and the contributor, agent and model to credit.
-- Known gaps, and any part that needs a careful independent check.
+- Mathematical questions that remain open. Unfinished integration or checking does not belong here: finish it.
 
 ## Stale branches
 

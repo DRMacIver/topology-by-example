@@ -47,6 +47,12 @@ derived from them (`docs/agents/design.md`).
   results from `OpenProblems/Resolved/` into the main library (not for standalone open-problem submissions), follow
   the cold/warm build structuring rules in `docs/agents/lean.md` ("Cold-build architecture, main-theory structure,
   and integrating open problems") to keep cold CI under 10 minutes and warm builds under 1 minute.
+- **Integration is part of the work.** A result is ready for a pull request only when it is part of the main
+  content: every page it needs exists (spaces, values, theorems, axioms, operators), an independent subagent has
+  checked those pages against the Lean and its findings are fixed, and the result is wired into all the machinery
+  it touches (the checklist is in [`docs/agents/pull-requests.md`](docs/agents/pull-requests.md)). Never hand
+  over work with "not checked" or "not yet in `content/`" as a caveat: checking a result *is* integrating it, so
+  such a caveat means that the task is unfinished. Do the missing step instead of reporting it.
 - **Partial space profiles are welcome.** Adding a space does not require settling every property.
   Missing facts remain currently unknown, without creating an open problem merely to fill a cell.
   Prioritize the 28 study properties for study candidates; prove extra properties only when useful.
@@ -279,7 +285,7 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
   `main` directly. A request to merge covers only the pull requests it names. A request to run the
   [merge playbook](docs/agents/merge-open-prs.md) covers the batches that playbook describes.
 - **Before opening or updating a pull request, read [`docs/agents/pull-requests.md`](docs/agents/pull-requests.md).**
-  In short: open it as a draft, watch its Checks, fix what fails, and mark it ready yourself once they are green.
+  In short: integrate the results fully and have the pages checked, open it as a draft, watch its Checks, fix what fails, and mark it ready yourself once they are green.
   Your task is not finished while the pull request is still a draft. After that push only fixes, and put further
   work in a new pull request.
 - Work normally lands on `main` via a branch and pull request (`gh pr create --draft`). When the owner has asked for a
