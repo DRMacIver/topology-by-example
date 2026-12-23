@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10484
+resolution: proved
+date: '2026-12-23'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RecordedSpaceWitnesses.curated100Frontier10484
+notes: >-
+  The dispersion tail over the discrete naturals is scattered and has a dispersion point, so it
+  has the fixed-point property. It is not path connected. The proof uses no hypothesis beyond ZFC.
+  The witness was already in the library. Not claimed as new.
+points: 10
