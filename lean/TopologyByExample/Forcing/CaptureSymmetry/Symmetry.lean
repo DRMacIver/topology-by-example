@@ -1351,9 +1351,24 @@ private theorem exists_tok_support_fn {hP : PowerBase M} (sd : SourceData hP)
       (fun α hα ↦ let ⟨y, hy, hyα⟩ := hinv_bij.mem_img.mp hα; ⟨y, hy, hyα⟩)
       (fun α₁ _ α₂ _ y _ h₁ h₂ ↦ (isFunction_of_isFunc hinv_bij.inj.1).2 y α₁ α₂ h₁ h₂)
 
-/-- `sd.toSource` satisfies `CaptureSymmetry.Source.Symmetry`. -/
-theorem SourceData.symmetry {hP : PowerBase M} (sd : SourceData hP) :
-    sd.toSource.Symmetry := by
+/-- Strong form of `SourceData.symmetry` also exposing that the support bound `f` is a
+function `ω₂^M → ω₂^M`. -/
+theorem SourceData.symmetry_with_func {hP : PowerBase M} (sd : SourceData hP) :
+    let R := symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
+    ∃ f ∈ M.carrier, (aleph2In M.carrier).IsFunc (aleph2In M.carrier) f ∧
+      ∃ D ∈ M.carrier, (∀ p ∈ R.P, apply D p ⊆ aleph2In M.carrier ∧
+        HasInjectionIn M.carrier (apply D p) (aleph1In M.carrier)) ∧
+      ∀ G, ∀ hg : IsGeneric R G, ∀ a, ∀ ha : a ∈ aleph2In M.carrier,
+        (∀ j ∈ a, apply f j ∈ a) → Limit a → ¬Short M.carrier a →
+        ∃ F ∈ (M.extend R hg).carrier,
+          (∀ t ∈ ((sd.toSource.layout hg).pat (sd.toSource.index hg ha)).P,
+            apply F t ⊆ aleph2In M.carrier \ a ∧
+            IsCountableIn (M.extend R hg).carrier (apply F t)) ∧
+          ∀ C ∈ M.carrier, C ⊆ aleph2In M.carrier \ a →
+            HasInjectionIn M.carrier C (aleph1In M.carrier) →
+            ∃ G', ∃ hg' : IsGeneric R G',
+              (∀ p ∈ R.P, apply D p ⊆ a → (p ∈ G ↔ p ∈ G')) ∧
+              sd.toSource.Same hg hg' a ∧ sd.toSource.Discrete hg hg' ha F C := by
   let κ := aleph2In M.carrier
   have hκ : κ ∈ M.carrier := aleph2In_mem
   have hκ_lim : IsLimitOrdinal κ := isLimitOrdinal_aleph2In
@@ -1371,7 +1386,7 @@ theorem SourceData.symmetry {hP : PowerBase M} (sd : SourceData hP) :
          (Filling.pair_mem_pairSep.mp h₂).2.2.symm⟩
       (Filling.pair_mem_pairSep.mpr
         ⟨hp, (hDRiff _).mpr ⟨symSupport_mem (TransitiveModel.trans R.P_mem hp), p, hp, rfl⟩, rfl⟩)
-  refine ⟨⟨f_bd, hfm, D, hDm, fun p hp ↦ ?_, fun G hg a ha hclosed hlim hns ↦ ?_⟩⟩
+  refine ⟨f_bd, hfm, hf_func, D, hDm, fun p hp ↦ ?_, fun G hg a ha hclosed hlim hns ↦ ?_⟩
   · rw [hDapp hp]
     refine ⟨(symSupport_spec hp).1, hasInjectionIn_trans
       (symSupport_mem (TransitiveModel.trans R.P_mem hp)) omega_mem aleph1In_mem
@@ -1533,6 +1548,12 @@ theorem SourceData.symmetry {hP : PowerBase M} (sd : SourceData hP) :
     refine ⟨f, hfm, fun t ht hC ↦ hf1 t ht (hFapp ht ▸ hC),
       fun t ht hCt u hu hCu hcomp ↦
         hf2 t ht (hFapp ht ▸ hCt) u hu (hFapp hu ▸ hCu) hcomp⟩
+
+/-- `sd.toSource` satisfies `CaptureSymmetry.Source.Symmetry`. -/
+theorem SourceData.symmetry {hP : PowerBase M} (sd : SourceData hP) :
+    sd.toSource.Symmetry :=
+  let ⟨f, hfm, _, D, hDm, hD, hm⟩ := sd.symmetry_with_func
+  ⟨⟨f, hfm, D, hDm, hD, hm⟩⟩
 
 /-- In any horizontal extension `M[G][H_hor]` at `κ = ω₂^M`, `HorProfile` holds. -/
 theorem SourceData.horProfile {hP : PowerBase M} (sd : SourceData hP)
