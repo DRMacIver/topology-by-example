@@ -1,0 +1,92 @@
+# Property I: values from property-I-2.md, in the form of BRIEF.md.
+# checked: true means that a second reader confirmed the proof. Sections 2, 3.1-3.4 and the first two rows: property-I-check.md.
+# Section 3.5 (Q-set row) was written by that referee and confirmed by the author of property-I-2.md.
+# No value is given for Models 4, 6, 6b, 7a, 7b, 8 and 12.
+variants:
+- id: efimov-tower-power-tree
+  values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~O, C2, ~I'
+  kind: paper
+  checked: true
+  source: property-I-2.md sections 3.4 and 7 (ground with diamond and 2^aleph_1 = aleph_3)
+- id: efimov-tower-plain-tree
+  values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, ~O, C2, ~T, ~I'
+  kind: paper
+  checked: true
+  source: property-I-2.md sections 3.4 and 7 (collapse of 2^aleph_1 over the previous model)
+- id: efimov-tower-qset-tree
+  values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, C2, ~T, ~I'
+  kind: paper
+  checked: true
+  source: property-I-2.md sections 3.5 and 7 (Theorem A_Q)
+# Models with s = aleph_2 < c = aleph_3 (property-I-5.md, section 1). ~I follows from the Lean rule SL => ~I. Checked by a second reader, see property-I-check-5.md.
+- id: small-splitting-martin
+  values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, Co, O, ~Pa, MA, ~C2, ~TC, SL, ~I'
+  kind: lean
+  checked: true
+  source: 'exists_ctm_martinAxiom_smallSplitting (Forcing/SmallSplitting/Model.lean)'
+- id: small-splitting-sigma-centred-tree
+  values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  checked: true
+  source: property-I-5.md section 1.1 (t > aleph_1 with a Souslin tree)
+- id: small-splitting-filling
+  values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  checked: true
+  source: property-I-5.md section 1.1 (t > aleph_1 with Souslin's hypothesis, without MA(aleph_1))
+- id: small-splitting-coherent
+  values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  checked: true
+  source: property-I-5.md section 1.1 (cell 1, plain, no Souslin tree)
+- id: small-splitting-matrix-power-tree
+  values: '~BN, X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  checked: true
+  source: property-I-5.md section 1.2 (cell 3, power, with a Souslin tree)
+- id: small-splitting-matrix-plain-tree
+  values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, E, ~Z, ~Co, ~O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  checked: true
+  source: property-I-5.md section 1.2 (cell 3, plain, with a Souslin tree)
+# Sealed iteration from an inaccessible cardinal (property-I-7b.md with property-I-check-7b.md; second readings: property-I-check-7b.md for 7b, property-I-7c.md section 6 for Theorem P).
+# E (no uncountable Q-set) is not decided there, so the entries below fix no single row: I fails in at least one of the rows 2B plain, O and 2B Q, O.
+- id: sealed-laver-property
+  values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, C2, ~I'
+  kind: paper
+  checked: true
+  source: 'INACCESSIBLE CARDINAL: property-I-7b.md sections 6 and 8 with the block of 8.1, Theorem P of property-I-check-7b.md'
+- id: sealed-laver-property-borel
+  values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, Z, O, C2, ~I'
+  kind: paper
+  checked: true
+  source: 'INACCESSIBLE CARDINAL: the same model; Z and O by property-I-7c.md Propositions 24 and 25, confirmed in property-I-check-7c.md'
+# Written after the two entries above: E there by property-I-7c.md section 9 (Proposition 27) with the repairs R1-R3 of property-I-check-7d.md, confirmed in property-I-7c.md section 14.
+- id: sealed-laver-property-plain
+  values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~Co, O, ~Pa, C2, ~I'
+  kind: paper
+  checked: true
+  source: 'INACCESSIBLE CARDINAL: the same model; E by property-I-7c.md Proposition 27 and section 14 (cell 2B, plain, no Souslin tree)'
+- id: sealed-cohen-qset
+  values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, C2, ~I'
+  kind: paper
+  checked: true
+  source: 'INACCESSIBLE CARDINAL: property-I-7c.md Theorem 29 (cell 1, uncountable Q-set, t = aleph_1, no Souslin tree)'
+# Finite supports over L, no large cardinal (property-I-8.md, section 1). One reader only.
+- id: finite-set-goodness-qset-tree
+  values: '~BN, ~X, ~D, ~C, ~Hu, Me, R, M, ~E, ~Z, ~Co, ~O, ~Pa, C2, ~I'
+  kind: paper
+  checked: true
+  source: property-I-8.md Theorem 34 (cell 3, uncountable Q-set, with a Souslin tree)
+# Sealing by names for a coherent Souslin tree (property-I-9.md, section 1). One reader only.
+- id: sealed-names-plain-tree
+  values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~Co, ~O, ~Pa, C2, ~I'
+  kind: paper
+  checked: true
+  source: 'INACCESSIBLE CARDINAL: property-I-9.md Theorem 40 (cell 2B, plain, with a Souslin tree)'
+# Universal tree orders by names over a long first step (property-I-11.md, section 1). Second reading, with the repairs, in property-I-check-12.md.
+- id: universal-tree-long-power
+  values: '~BN, X, ~D, ~C, Hu, Me, R, M, E, ~Z, ~Co, O, ~Pa, ~C2, ~TC, SL, ~I'
+  kind: paper
+  checked: true
+  source: property-I-11.md Theorem 46 with the repairs of property-I-check-12.md (cell 1, power, no Souslin tree)

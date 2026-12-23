@@ -1,0 +1,137 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Forcing.ConvergenceModels.Rows.Projection
+public import TopologyByExample.Forcing.PPoint.LimitSetup
+public import TopologyByExample.Forcing.LaverHitting.Labels
+
+/-!
+# Recording labels with their hitting witnesses
+
+A labelled antichain gives the next prefix and a dense collection of
+continuations. Record the chosen continuation under every prefix below
+the corresponding antichain member.
+
+The argument adapts the proof for the hitting sets of the Laver model written by Codex
+(OpenAI's AI model) under the direction of David R. MacIver.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public noncomputable section
+
+universe u
+
+namespace TopologyByExample.Forcing.IndexedRows
+
+open PPointLimit PPointLimit.Setup TransitiveModel
+open LaverHitting (empty_app)
+
+variable {M : CTM.{u}} {J κ k l β θ N E A D X r s t q i f F q' n a : ZFSet.{u}}
+  {S : CSIterSpec M κ} {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
+
+/-- Select the next continuation for the current table below any prefix. -/
+theorem next_useful (hm : Model M.carrier θ N) (hkb : k ⊆ β) (hlb : l ⊆ β)
+    (hl : l ∈ insert κ κ) (hkN : k ∈ N)
+    (hP : (P S hβ).P ∈ N) (hL : (P S hβ).le ∈ N)
+    (hK : (P S hk).P ∈ N) (hKl : (P S hk).le ∈ N) (hd : D ∈ N)
+    (hg : IsNGenericIn M.carrier (P S hk) N q) (hE : Rows J S hk N E)
+    (hguard : Guard J (P S hk) N E X q)
+    (hv : Valid (P S hβ) ∅ ∅ N ∅ k n q F) (ht : (P S hk).Le t q) :
+    ∃ w, (P S hk).Le w t ∧ ∃ s ∈ (P S hβ).P,
+      Next (P S hβ) ∅ ∅ N ∅ k l (insert n n) q F w s ∧ Useful J (P S hβ) E X D w s := by
+  obtain ⟨a, ha, r, hr, har⟩ := (dense_iff hk hkb hg.1).mp hv.dense _ ht
+  have ha' := lift_le hβ hkb ha
+  obtain ⟨haR, hrN, hrp, -⟩ := hv.labels a ha'.mem_left r hr har
+  have har' := (csIter_le_iff_of_mem S hk hβ hkb ha.mem_left (res_mem hk hr)).mp haR
+  obtain ⟨w, hwa, s, hsN, hsr, hws, hh⟩ := projected_choice hm hkb hkN
+    hP hL hK hKl hrN hd hr hg hE hguard (ha.trans ht) har'
+  exact ⟨w, hwa.trans ha, s, hsr.mem_left, ⟨lift_le hβ hkb (hwa.trans (ha.trans ht)),
+    lift_le hβ hkb hws, hsN, hsr.trans hrp, fun j hj ↦ (ZFSet.notMem_empty j hj).elim,
+    empty_app hlb hl s, a, ha'.mem_left, r, hr, lift_le hβ hkb hwa,
+    (res_self ha.mem_left).symm, har, hsr⟩, hh⟩
+
+/-- All recorded pairs meet the specified requirement. -/
+def Recorded (J : ZFSet.{u}) {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+    (E X D F : ZFSet.{u}) : Prop :=
+  ∀ a ∈ Q.P, ∀ s ∈ Q.P, ZFSet.pair a s ∈ F → Useful J Q E X D a s
+
+/-- Record the mixed tail labels, retaining the chosen hits. -/
+theorem record_useful (hkl : k ⊆ l) (hlb : l ⊆ β)
+    (hq : q ∈ (P S hk).P) (hq' : q' ∈ (P S hl).P) (he : restrict q' k = q)
+    (hA : A ∈ M.carrier) (ha : (P S hk).IsAntichain A) (hd : IsPredenseBelow (P S hk) A q)
+    (hf : f ∈ M.carrier) (hF : ZFSet.IsFunc A (P S hβ).P f)
+    (hnext : ∀ a ∈ A, Next (P S hβ) ∅ ∅ N ∅ k l n q F a (apply f a) ∧
+      Useful J (P S hβ) E X D a (apply f a))
+    (hbranch : ∀ v, (P S hl).Le v q' → ∀ a ∈ A, (P S hl).Le v a →
+        (P S hl).Le v (restrict (apply f a) l)) :
+    ∃ F' ∈ Pool S hβ, Valid (P S hβ) ∅ ∅ N ∅ l n q' F' ∧
+      Progress (P S hβ) k l q F q' F' ∧ Recorded J (P S hβ) E X D F' := by
+  let L := P S hl
+  let Q := P S hβ
+  have hkb : k ⊆ β := fun _ h ↦ hlb (hkl h)
+  let R (v s) := L.Le v q' ∧ ∃ a ∈ A, L.Le v a ∧ ZFSet.pair a s ∈ f
+  let F' := ZFSet.pairSep R L.P Q.P
+  have ht := M.model.trans
+  have hn := nonempty (M := M.carrier)
+  have hr : Definable2 M.carrier R :=
+    (((L.delta0_le 1 0).spec (ht L.P_mem hq')).and
+      (Delta0Pred.bex_const ht hA ((L.delta0_le 1 0).and
+        (Delta0Pred.pair_mem_const ht hn hf 0 2)))).toDefinable
+  have hm : F' ∈ M.carrier := pairSep_mem hr L.P_mem Q.P_mem
+  have hs : F' ⊆ ZFSet.prod Q.P Q.P := by
+    intro z hz
+    obtain ⟨v, -, s, hs, rfl, hv, -⟩ := ZFSet.mem_pairSep.mp hz
+    exact ZFSet.pair_mem_prod.mpr ⟨(lift_le hβ hlb hv).mem_left, hs⟩
+  have hpair {v a} (hv : L.Le v q') (ha : a ∈ A) (hva : L.Le v a) :
+      ZFSet.pair v (apply f a) ∈ F' :=
+    ZFSet.mem_pairSep.mpr ⟨v, hv.mem_left, _, apply_mem_codomain hF ha, rfl, hv, a, ha, hva,
+      pair_apply_mem (isFunction_of_isFunc hF) ((dom_eq_of_isFunc hF).symm ▸ ha)⟩
+  have hunpack {v s} (h : ZFSet.pair v s ∈ F') :
+      L.Le v q' ∧ ∃ a ∈ A, L.Le v a ∧ apply f a = s := by
+    obtain ⟨u, -, r, -, hsep, hv, a, ha, hua, har⟩ := ZFSet.mem_pairSep.mp h
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hsep
+    exact ⟨hv, a, ha, hua, apply_eq_of_mem (isFunction_of_isFunc hF) har⟩
+  refine ⟨F', (mem_powersetIn (prod_mem Q.P_mem Q.P_mem)).mpr ⟨hm, hs⟩, ⟨?_, ?_, ?_⟩, ?_, ?_⟩
+  · apply (dense_iff hl hlb hq').mpr
+    intro v hv
+    have hvq := csIter_le_restrict S hk hl hv
+    rw [he] at hvq
+    obtain ⟨w, hw, a, ha, hwa⟩ := splice_predense hkl hd hv.mem_left hvq
+    exact ⟨w, hw, _, apply_mem_codomain hF ha, hpair (hw.trans hv) ha
+      (le_prefix_of_proj hkl hw.mem_left hwa)⟩
+  · intro t _ s _ hts v _ r _ hvr htv
+    obtain ⟨-, a, ha', hta, rfl⟩ := hunpack hts
+    obtain ⟨-, b, hb, hvb, rfl⟩ := hunpack hvr
+    obtain ⟨w, -, hwt, hwv⟩ := htv
+    have hwa := proj_le hk (hwt.trans (lift_le hβ hlb hta)) (ha.1 ha')
+    have hwb := proj_le hk (hwv.trans (lift_le hβ hlb hvb)) (ha.1 hb)
+    by_cases h : a = b
+    · rw [h]
+    exact (ha.2 a ha' b hb h ⟨_, hwa.mem_left, hwa, hwb⟩).elim
+  · intro v _ s _ hvs
+    obtain ⟨hv, a, ha', hva, rfl⟩ := hunpack hvs
+    obtain ⟨-, -, hn, hp, hc, hh, -⟩ := (hnext a ha').1
+    exact ⟨lift_le hβ hlb (hbranch v hv a ha' hva), hn, hp, hc, hh⟩
+  · apply (dense_iff hk hkb hq).mpr
+    intro x hx
+    obtain ⟨a, ha', t, -, htx, hta⟩ := hd x hx
+    obtain ⟨-, -, -, hsp, -, -, b, hb, r, hr, hab, hbe, hbr, hsr⟩ := (hnext a ha').1
+    refine ⟨t, htx, b, hb, r, hr, _, hsp.mem_left, (lift_le hβ hkb hta).trans hab,
+      hbe, hbr, hsr, ?_⟩
+    intro v hv hv' hvq hvt
+    have hv'' := (prefix_iff (S := S) (hβ := hβ) hl hlb).mpr ⟨hv, hv'⟩
+    exact hpair ((csIter_le_iff_of_mem S hl hβ hlb hv'' hq').mp hvq) ha'
+      (((csIter_le_iff_of_mem S hl hβ hlb hv'' (lift_le hl hkl hta).mem_left).mp hvt).trans
+        (lift_le hl hkl hta))
+  intro v _ s _ hvs hu
+  obtain ⟨-, a, ha', hva, rfl⟩ := hunpack hvs
+  obtain ⟨b, hb, i, hi, hab, hh⟩ := (hnext a ha').2 hu
+  exact ⟨b, hb, i, hi, (lift_le hβ hlb hva).trans hab, hh⟩
+
+end TopologyByExample.Forcing.IndexedRows

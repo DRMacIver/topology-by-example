@@ -1,0 +1,9 @@
+# Results of j-and-t-2.md. Paper proofs, not read by a second person, nothing compiled.
+principles: []
+rules: []
+recorded: []
+variants:
+- {id: gap-creature-tower-10-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, Me, ~R, ~M, ~Z, ~Pa, ~J, ~O', kind: paper, checked: false, source: 'j-and-t-2.md section 1 (Theorem 7), cell 10 Q'}
+- {id: gap-creature-tower-10-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, Me, ~R, ~M, ~Z, ~Pa, ~J, O', kind: paper, checked: false, source: 'j-and-t-2.md section 1 (Theorem 7), cell 10 Q'}
+- {id: creature-coding-mathias-2B-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, ~D, Hu, Me, ~R, M, Z, ~Pa, ~J, ~O', kind: paper, checked: false, source: 'j-and-t-2.md section 3 (Theorem 8; relative to j-and-t.md section 3 and j-and-t-check.md E2, E3), cell 2B Q'}
+- {id: creature-coding-mathias-2B-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, ~D, Hu, Me, ~R, M, Z, ~Pa, ~J, O', kind: paper, checked: false, source: 'j-and-t-2.md section 3 (Theorem 8; relative to j-and-t.md section 3 and j-and-t-check.md E2, E3), cell 2B Q'}

@@ -16,6 +16,7 @@ import TopologyByExample.Forcing.RandomTreeIteration.Reals
 import TopologyByExample.Forcing.RandomTreeIteration.Runs
 import TopologyByExample.Forcing.SouslinFree.Ground
 import all TopologyByExample.Forcing.SouslinFree.Model
+import TopologyByExample.Forcing.TightnessKept.Stems
 import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
 import TopologyByExample.Forcing.Universe.Borel
 import TopologyByExample.Forcing.Universe.Partition
@@ -95,7 +96,7 @@ private theorem isCountableIn_questions {N : Set ZFSet.{u}} [TransitiveModel N] 
 
 /-- There is an iteration whose stages are nice or use the poset of sequences that avoid narrow
 sets, such that all nice relations of the last model occur and `non(ℳ)` and `cov(ℳ)` are larger
-than `ℵ₁` in the last model. -/
+than `ℵ₁` in the last model. The stages of the second kind are locally compatible. -/
 private theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : EscapeData.{u}}
     (hd : d.In M.carrier) (hdW : d.W = aleph1In M.carrier) {I : ZFSet.{u}} (hI : I ∈ M.carrier)
     (s : Prop) :
@@ -103,6 +104,9 @@ private theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d 
       (∀ β, ∀ hβ : β ∈ aleph2In M.carrier, ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
         Nice d (b3FinSubsetsIn M.carrier (aleph1In M.carrier)) I s (M.extend _ hK).carrier
           (B.rel hβ K) ∨
+        (∃ J ∈ (M.extend _ hK).carrier, ∃ V ∈ (M.extend _ hK).carrier,
+          IsCountableIn (M.extend _ hK).carrier J ∧
+            LocallyCompatible (aleph1In M.carrier) (B.rel hβ K) J V) ∧
         ∃ c ∈ (M.extend _ hK).carrier,
           Clustered (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hβ K) c ∧
             ∀ A : Set ZFSet.{u}, A.Finite → ∀ n, (∀ ξ ∈ A, ZFSet.pair ξ n ∈ c) →
@@ -140,7 +144,13 @@ private theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d 
         (B.rel hβ K) (aleph1In M.carrier) e :=
     (hspec (M.extend _ hK).carrier _ _ _ (subset_genericExtension _ hK.one_mem hL)).mp (h K hK)
   refine ⟨B, hBr, fun β hβ K hK ↦ ?_, fun G hG ↦ ?_⟩
-  · exact (hB β hβ).imp (fun h ↦ h K hK) fun h ↦ (good_of_isCopy hCH hL hβ (hcopy hβ h)).2 K hK
+  · refine (hB β hβ).imp (fun h ↦ h K hK) fun h ↦ ?_
+    obtain ⟨e, he, hc⟩ := hcopy hβ h K hK
+    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+    exact ⟨hc.exists_locallyCompatible (hMK hL) (hMK hW) (fsEvalRel_mem_ext
+      (N := (M.extend _ hK).carrier) hMK (apply_mem_codomain B.func hβ)
+        (genericSet_mem_genericExtension _ hK.toIsFilter)) he,
+      (good_of_isCopy hCH hL hβ (hcopy hβ h)).2 K hK⟩
   · refine not_meagreUniformity_and_not_meagreCovering hCH hJ hJi hL (fun γ hγ ↦ ?_) hG
     obtain ⟨α, hα, hγα, h⟩ := hBl γ hγ
     exact ⟨α, hα, hγα, hcopy hα h⟩
@@ -162,8 +172,8 @@ private theorem exists_iteration (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
         zero_label := ZFSet.mem_singleton.mpr rfl
         zero_finite := ZFSet.mem_singleton.mpr rfl
         questions := questions_mem
-        returns := hBr }
-  · rcases hB β hβ K hK with ⟨c, hc, e, -, -, h⟩ | ⟨c, hc, h, -⟩
+        returns := Book.Returns.values hBr }
+  · rcases hB β hβ K hK with ⟨c, hc, e, -, -, h⟩ | ⟨-, c, hc, h, -⟩
     · exact .inr (h.imp (fun h ↦ ⟨c, hc, coloured_of_linked h.1⟩) (·.2))
     · exact .inl ⟨c, hc, h⟩
 

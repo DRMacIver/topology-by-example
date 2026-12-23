@@ -1,0 +1,110 @@
+# Values of the parcel menger-alpha (menger-alpha.md), on Mp, Al, MR, MG, MB (= MA*,
+# the Miller approximation principle) and SH. Sections refer to that note. checked: true means that a second
+# reader has confirmed the proof ([2R] in the note). Leads are left out.
+# This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+rules:
+- {rule: '~Hu => ~Al', kind: paper, checked: true, source: 'section 4.3 (b = aleph1 gives an unbounded tower)'}
+- {rule: '~Me => ~Mp', kind: paper, checked: true, source: 'section 3.1 (d <= r; Szewczak-Tsaban, arXiv 1603.03361, read)'}
+- {rule: '~Me => ~MG', kind: paper, checked: true, source: 'section 2.3'}
+- {rule: '~Me => ~MB', kind: paper, checked: true, source: 'section 2.6'}
+- {rule: 'Mp => ~Al', kind: paper, checked: true, source: 'section 4.8'}
+- {rule: 'SH, Hu => Al', kind: lean, source: 'one_of_two_of_smallHitting; section 4.6'}
+- {rule: 'SH => D', kind: paper, checked: true, source: 'section 2.12'}
+- {rule: 'BN => SH', kind: paper, checked: true, source: 'section 2.12'}
+- {rule: 'BN => MR', kind: paper, checked: true, source: 'section 2.1'}
+- {rule: 'MR => ~Hu', kind: paper, checked: true, source: 'section 2.1'}
+- {rule: 'MR => ~R', kind: paper, checked: true, source: 'section 2.1'}
+- {rule: 'C => MG', kind: paper, checked: true, source: 'section 2.11 (t <= h <= g)'}
+- {rule: 'MR, MG, MB => Mp', kind: lean, source: 'menger_product_of_miller'}
+- {rule: 'MR, MG => C2', kind: paper, checked: true, source: 'section 2.5'}
+- {rule: '~D, C2 => ~Al', kind: paper, checked: true, source: 'section 4.5 (s >= b)'}
+- {rule: 'Hu, C2 => ~Mp', kind: paper, checked: true, source: 'sections 3.1, 5 (b = d = c <= r)'}
+- {rule: 'R, C2 => ~Mp', kind: paper, checked: true, source: 'sections 3.1, 5 (cov(M) = d = c <= r)'}
+- {rule: 'Mp, C2 => MR', kind: paper, checked: true, source: 'sections 3.1, 5 (r = c >= d otherwise)'}
+- {rule: 'Co, C2 => ~MB', kind: paper, checked: true, source: 'section 2.7 (cov(N) > aleph1)'}
+recorded:
+- {property: Mp, holds: ['13', '13a'], kind: lean, source: 'menger_product_of_miller, millerPrinciplesIn_miller'}
+- {property: Mp, fails: ['1', '5a', '2', '5b', '3', '4', '8', '12', '6', '6b', '7a', '7b', '9', '9a', '9b', '9c', '9d', '9e', '10', '11', '11a', 'A', 'A1', 'B', 'B1'], kind: paper, checked: true, source: 'section 1 with 3.1'}
+- {property: Mp, fails: [realised_random_cohen_power, realised_random_cohen, realised_random_keeping, realised_random_bounding_power, realised_random_bounding, realised_random_martin], kind: paper, checked: true, source: 'sections 6.3, 6.5 (cov(N) = c with c = aleph2)'}
+- {property: Mp, fails: [realised_random_keeping_power, realised_random_martin_power], kind: paper, checked: true, source: 'sections 6.3, 6.5 (d <= r with c > aleph2)'}
+- {property: Al, holds: ['11', '11a', realised_laver_power], kind: lean, source: 'twoOne_of_laver'}
+- {property: Al, holds: [realised_laver], kind: paper, checked: true, source: 'twoOne_of_laver for the iteration, then the S-lemma of section 2.14 (Souslin tree added last)'}
+- {property: Al, fails: ['1', '5a', '2', '5b', '3', '4', '8', '12', '6', '6b', '7a', '7b', '9', '9a', '9b', '9c', '9d', '9e', '10', '13', '13a', 'A', 'A1', 'B', 'B1'], kind: paper, checked: true, source: 'section 1 with section 4'}
+- {property: Al, holds: [realised_hechler_power, realised_hechler, realised_hechler_noTree_power, realised_hechler_noTree, realised_hechler_qset_tree, realised_hechler_qset_noTree], kind: paper, checked: true, source: 'section 6.1'}
+- {property: Al, holds: [realised_laver_noTree_power, realised_laver_noTree], kind: paper, checked: true, source: 'section 6.4'}
+- {property: Al, fails: [realised_qSet_measured, realised_qSet_measured_noSouslin], kind: paper, checked: true, source: 'sections 2.13, 4.7, 6.4'}
+- {property: Al, fails: [realised_random_bounding_power, realised_random_bounding, realised_random_martin_power, realised_random_martin], kind: paper, checked: true, source: 'sections 4.5, 6.3'}
+- {property: SH, holds: ['11', '11a', realised_laver_power], kind: lean, source: 'smallHittingIn_laver'}
+- {property: SH, holds: [realised_laver], kind: paper, checked: true, source: 'smallHittingIn_laver for the iteration, then the S-lemma of section 2.14'}
+- {property: SH, holds: ['1', '5a', '2', '5b', '3', '13', '13a', 'B', 'B1'], kind: paper, checked: true, source: 'section 2.12'}
+- {property: SH, fails: ['4', '8', '12', '6', '6b', '7a', '7b', '9', '9a', '9b', '9c', '9d', '9e', '10', 'A', 'A1'], kind: paper, checked: true, source: 'section 1 with 2.12 (s > aleph1 or cov(N) > aleph1)'}
+- {property: SH, holds: [realised_hechler_power, realised_hechler, realised_hechler_noTree_power, realised_hechler_noTree, realised_hechler_qset_tree, realised_hechler_qset_noTree, realised_laver_noTree_power, realised_laver_noTree, realised_cohen_power, realised_cohen, realised_noSouslin_cohen_power, realised_noSouslin_cohen, realised_miller_power, realised_miller, realised_miller_noTree_power, realised_miller_noTree, realised_sacks_power, realised_sacks, realised_sacks_noTree_power, realised_sacks_noTree], kind: paper, checked: true, source: 'sections 2.12, 6.1, 6.4, 6.5'}
+- {property: SH, fails: [realised_random_bounding_power, realised_random_bounding, realised_random_martin_power, realised_random_martin, realised_qSet_measured, realised_qSet_measured_noSouslin, realised_fsRandom_power, realised_fsRandom, realised_narrow_noTree_power, realised_noSouslin_narrow, realised_qset_narrow_tree, realised_qset_narrow_noTree, realised_random_cohen_power, realised_random_cohen, realised_random_keeping_power, realised_random_keeping, realised_qSet_splitting, realised_qSet_splitting_noSouslin], kind: paper, checked: true, source: 'sections 2.12, 2.13, 6.3-6.5'}
+- {property: SH, fails: [realised_noPartition_uniformity_power, realised_noPartition_uniformity, realised_noPartition_uniformity_noTree_power, realised_noPartition_uniformity_noTree, realised_qSet_noPartition_uniformity, realised_qSet_noPartition_noSouslin_uniformity, realised_random_power, realised_random, realised_partition_uniformity_noTree_power, realised_partition_uniformity_noTree, realised_qSet_partition_uniformity, realised_qSet_partition_noSouslin_uniformity], kind: paper, checked: true, source: 'sections 2.13, 6.5'}
+- {property: MR, holds: ['1', '5a'], kind: paper, checked: true, source: 'section 2.1 (CH)'}
+- {property: MR, holds: ['13', '13a'], kind: lean, source: 'millerPrinciplesIn_miller'}
+- {property: MR, holds: ['B', 'B1'], kind: paper, checked: true, source: 'section 2.11 (Sacks forcing preserves P-points, published, not read)'}
+- {property: MR, holds: [realised_filterMiller_power, realised_filterMiller_noTree_power], kind: lean, source: 'iter_reaping; souslinFree_reaping for the second'}
+- {property: MR, holds: [realised_filterMiller, realised_filterMiller_noTree], kind: paper, checked: true, source: 'the Lean value before the collapse, then section 2.14 (a)'}
+- {property: MR, holds: [realised_miller_power, realised_miller, realised_miller_noTree_power, realised_miller_noTree, realised_sacks_power, realised_sacks, realised_sacks_noTree_power, realised_sacks_noTree], kind: paper, checked: true, source: 'section 2.11'}
+- {property: MR, fails: ['2', '5b', '3', '4', '8', '12', '6', '6b', '7a', '7b', '9', '9a', '9b', '9c', '9d', '9e', '10', '11', '11a', 'A', 'A1'], kind: paper, checked: true, source: 'section 2.1 (b, cov(M) or cov(N) above aleph1)'}
+- {property: MR, fails: [realised_random_cohen_power, realised_random_cohen, realised_random_keeping_power, realised_random_keeping, realised_random_power, realised_random], kind: paper, checked: true, source: 'sections 2.1, 6.5 (cov(N) = c)'}
+- {property: MG, holds: ['4', '6', '6b', '7a', '8', '10', '12', '11', '11a', '13', '13a'], kind: paper, checked: true, source: 'section 2.11'}
+- {property: MG, holds: [realised_mathias_cohen_noTree_power, realised_mathias_power, realised_mathias, realised_mathias_noTree_power, realised_mathias_noTree, realised_bigFamilies_cohen_noTree_power, realised_bigFamilies_cohen_noTree], kind: paper, checked: true, source: 'section 2.11'}
+- {property: MG, holds: [realised_filterMiller_power, realised_filterMiller, realised_filterMiller_noTree_power, realised_filterMiller_noTree, realised_qSet_unsplit, realised_qSet_unsplit_noSouslin], kind: paper, checked: true, source: 'section 2.11'}
+- {property: MG, holds: [realised_laver_power, realised_laver, realised_laver_noTree_power, realised_laver_noTree, realised_qSet_measured, realised_qSet_measured_noSouslin, realised_qSet_splitting, realised_qSet_splitting_noSouslin], kind: paper, checked: true, source: 'section 2.11'}
+- {property: MG, holds: [realised_all_large, realised_all_large_noTree], kind: paper, checked: true, source: 't > aleph1 in the base, so MG (2.11, t <= g), then the S-lemma of 2.14; third report, section 4'}
+- {property: MG, holds: [realised_miller_power, realised_miller, realised_miller_noTree_power, realised_miller_noTree, realised_qSet_coding, realised_qSet_coding_noSouslin], kind: paper, checked: true, source: 'section 2.11'}
+- {property: MG, fails: ['1', '5a', '2', '5b', '3', '9', '9a', '9b', '9c', '9d', '9e', 'A', 'A1', 'B', 'B1'], kind: paper, checked: true, source: 'sections 2.3, 2.4'}
+- {property: MG, fails: [realised_hechler_power, realised_hechler, realised_random_bounding_power, realised_random_bounding, realised_random_martin_power, realised_random_martin, realised_fsRandom_power, realised_fsRandom, realised_cohen_power, realised_cohen, realised_random_cohen_power, realised_random_cohen, realised_random_keeping_power, realised_random_keeping], kind: paper, checked: true, source: 'section 2.4'}
+- {property: MB, holds: ['2', '5b', '3'], kind: paper, checked: true, source: 'section 2.8'}
+- {property: MB, holds: ['7a', '7b', realised_hechler_power, realised_hechler, realised_hechler_qset_tree, realised_tower_qset_tree], kind: paper, checked: true, source: 'section 2.9'}
+- {property: MB, holds: ['11', '11a', realised_laver_power, realised_laver], kind: paper, checked: true, source: 'section 2.10'}
+- {property: MB, holds: ['13', '13a', realised_miller_power], kind: lean, source: 'millerPrinciplesIn_miller'}
+- {property: MB, holds: [realised_miller], kind: paper, checked: true, source: 'millerPrinciplesIn_miller for the iteration, then the S-lemma of section 2.14'}
+- {property: MB, holds: [realised_cohen_power, realised_cohen], kind: paper, checked: true, source: 'section 2.8'}
+- {property: MB, holds: [realised_all_large, realised_all_large_power], kind: paper, checked: true, source: 'section 2.9 for the sigma-centred base (exists_ctm_sigmaCentred_souslinPair), then the S-lemma of 2.14 for the plain row; third report, section 4'}
+- {property: MB, fails: [realised_all_large_noTree], kind: paper, checked: true, source: 'section 2.7: cov(N) > aleph1 in the base (random forcing is sigma-linked, so its product with S is ccc) and c = aleph2, both kept by S; third report, section 4'}
+- {property: MB, fails: ['1', '5a', '9', '9a', 'B', 'B1'], kind: paper, checked: true, source: 'section 2.6 (d = aleph1)'}
+- {property: MB, fails: ['4', '6', '8', '12', '9b', '9c', '9d', '9e', 'A', 'A1'], kind: paper, checked: true, source: 'section 2.7'}
+- {property: MB, fails: ['6b'], kind: paper, checked: true, source: 'section 2.9b'}
+- {property: MB, fails: [realised_random_bounding_power, realised_random_bounding, realised_random_martin, realised_fsRandom_power, realised_fsRandom, realised_random_cohen_power, realised_random_cohen, realised_random_keeping], kind: paper, checked: true, source: 'section 2.7'}
+- {property: MB, fails: [realised_random_martin_power, realised_random_keeping_power], kind: paper, checked: true, source: 'section 2.7b'}
+- {property: MB, fails: [realised_qSet_measured, realised_qSet_measured_noSouslin, realised_qSet_splitting, realised_qSet_splitting_noSouslin], kind: paper, checked: true, source: 'section 2.7c'}
+- {property: MB, holds: [realised_miller_noTree_power], kind: paper, checked: true, source: 'menger-alpha-3.md, Theorem A'}
+- {property: MB, holds: [realised_miller_noTree], kind: paper, checked: true, source: 'menger-alpha-3.md, Theorem A, then section 2.14 (b'')'}
+- {property: MB, holds: [realised_filterMiller_power, realised_filterMiller_noTree_power], kind: paper, checked: true, source: 'menger-alpha-3.md, Theorem B'}
+- {property: MB, holds: [realised_filterMiller, realised_filterMiller_noTree], kind: paper, checked: true, source: 'menger-alpha-3.md, Theorem B, then section 2.14 (b'')'}
+variants:
+- {id: hechler_random_fs, values: '~BN, C2, ~X, D, ~C, Hu, Me, R, M, E, ~O, ~Co, ~Al, ~SH, ~MG, ~MB, ~MR, ~Mp', kind: paper, checked: false, source: 'section 6.2 (s = aleph1 by Judah-Shelah, not read; Bartoszynski math/9905115 read by the referee only)'}
+- {id: hechler_random_fs_power, values: '~BN, C2, X, D, ~C, Hu, Me, R, M, ~O, ~Co, ~Al, ~SH, ~MG, ~MB, ~MR, ~Mp', kind: paper, checked: false, source: 'section 6.2, over CH with 2^aleph1 = aleph3'}
+- {id: laver_plus_random, values: '~BN, C2, ~X, D, ~C, Hu, Me, ~R, M, E, Z, ~O, ~Co, ~Al, ~SH, ~MG, ~MB, ~MR, ~Mp', kind: paper, checked: false, source: 'section 6.4 (Borel conjecture by Judah-Shelah-Woodin, not read)'}
+- {id: blass_shelah_aleph1, values: '~BN, C2, ~X, D, ~C, ~Hu, Me, ~R, ~M, E, ~O, ~Co, MR, ~MG, ~Mp, ~Al', kind: paper, checked: true, source: 'section 6.6 with 3.2 (Szewczak-Tsaban-Zdomskyy, arXiv 1903.03170, Theorem 2.16, Lemma 2.17, read)'}
+- {id: coding_limit_miller, values: '~BN, C2, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~Co, ~O, ~Pa, MR, MG, MB, Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-3.md, Theorem 9 (the model of realised_qSet_coding with Miller forcing at limit stages)'}
+- {id: coding_limit_miller_noTree, values: '~BN, C2, ~X, D, ~C, ~Hu, Me, ~R, ~M, ~E, ~Z, ~Co, O, ~Pa, MR, MG, MB, Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-3.md, Theorem 9 (the model of realised_qSet_coding_noSouslin with Miller forcing at limit stages)'}
+- {id: silver_4_power_T, values: '~BN, C2, X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_power_S, values: '~BN, C2, X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_plain_T, values: '~BN, C2, ~X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_plain_S, values: '~BN, C2, ~X, E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_q_T, values: '~BN, C2, ~X, ~E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_4_q_S, values: '~BN, C2, ~X, ~E, ~D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_9_q_T, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_9_q_S, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_power_T, values: '~BN, C2, X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_power_S, values: '~BN, C2, X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_plain_T, values: '~BN, C2, ~X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_plain_S, values: '~BN, C2, ~X, E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_q_T, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: silver_10_q_S, values: '~BN, C2, ~X, ~E, D, ~C, ~Hu, Me, ~R, ~M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 5'}
+- {id: random_5_power_T, values: '~BN, C2, X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_power_S, values: '~BN, C2, X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_plain_T, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_plain_S, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_q_T, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: random_5_q_S, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 11'}
+- {id: measured_6B_power_T, values: '~BN, C2, X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, ~O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 12'}
+- {id: measured_6B_power_S, values: '~BN, C2, X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 12'}
+- {id: measured_6B_plain_S, values: '~BN, C2, ~X, E, D, ~C, Hu, Me, ~R, M, Z, ~Co, O, ~Pa, ~MR, ~Mp, ~Al, ~SH', kind: paper, checked: true, source: 'menger-alpha-4.md, Theorem 12'}
+- {id: laver_coding_5_q_T, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, ~O, ~Pa, MG, SH, Al, ~MR, ~Mp', kind: paper, checked: true, source: 'al-6B-check.md, section 5, checked in property-A-check-4.md (countable-support iteration of the coding of al-6B.md, Theorem 8, with Laver forcing at limit stages)'}
+- {id: laver_coding_5_q_S, values: '~BN, C2, ~X, ~E, D, ~C, Hu, Me, R, M, ~Z, ~Co, O, ~Pa, MG, SH, Al, ~MR, ~Mp', kind: paper, checked: true, source: 'al-6B-check.md, section 5, checked in property-A-check-4.md (countable-support iteration of the coding of al-6B.md, Theorem 8, with Laver forcing at limit stages, and the tree poset R)'}
+principles: []

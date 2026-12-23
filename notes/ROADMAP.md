@@ -70,6 +70,28 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Other Properties*** (`other-properties`, `v0.11.0`): 26-property merge of the six earlier smaller studies (**4,074** ZFC, **101** independent and **216** conditional out of **5,220** candidates).
    - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **3,819** ZFC witnesses and **1,446** conditional ones among **8,278** candidates. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
 
+### Properties of universes
+
+[Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
+which are independent of ZFC. Of the 101 assignments to the thirteen exact properties, 93 have models in
+Lean; the other eight have [constructions on paper](forcing/eight-models/README.md). For the other
+fourteen, 746 of the 1414 pairs of an assignment and a property are settled in Lean, and 963 with the
+paper proofs which a second reader has confirmed. `uv run tools/universe_rows.py` counts the combinations
+and ranks the questions left. The [signed implication audit](forcing/universe-implications.md) gives
+84 implications and 1216 refutations from the Lean results, leaving 104 gaps up to contraposition.
+Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
+leaves 939 unwitnessed, allowed triples with every pair witnessed, including drafts.
+The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
+witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
+The [three covered-node iterations](../lean/TopologyByExample/Forcing/PnRows/Rows.lean)
+give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
+[Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
+give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
+[The unfinished Lean models](forcing/universe-unfinished.md)
+lists the next steps. The
+nearest are the joint poset for free sequences (`Wip/JointFar3`, giving A, B and J in further
+assignments) and `Solvable` for the eight models (`Wip/EightModels`).
+
 ### Artinian spaces
 
 The [Artinian classification](artinian/README.md) covers all 312

@@ -2337,6 +2337,37 @@ sequence of small sets is kept at each step (`oneStep_miller` and `exists_oneSte
 version for tests from an intermediate stage, which `MeasuredModel` uses. The result is
 𝔰 = 𝔟 = non(ℳ) = ℵ₁ < 𝔡 (`realised_qSet_coding`).
 
+## Fourteen further properties of a universe
+
+`OpenProblems/Resolved/UniverseProperties` proves which set-theoretic principles decide fourteen
+topological statements without an exact translation into cardinal invariants. The statements are
+listed with their letters in [universe-properties](../notes/forcing/universe-properties.md), the
+theorems in [universe-theorems.yaml](../notes/forcing/universe-theorems.yaml). Each principle has a
+form for models of ZFC, expressed by a closed sentence, and the models are in `Forcing/`:
+
+* perfect normality of compacta and L-spaces (L, N, K): `OstaszewskiFull`, `OstaszewskiModels`,
+  `OstaszewskiTrees`, `GradedFull`, `HitSystems`, `SplittingCompacta`, `RandomSplitting`,
+  `SubOstaszewski`, `CompactLSpaces`, `GenericLSpace`, `LindelofCones`, `CoveredNodes`,
+  `CountableTightness`, `PointFamilies`, `FreePoints`, `FilterLaver`;
+* tightness and sequential compactness (A, B, J): `FarRelationRows`, `JointFar`, `CompactPoints`,
+  `SequentialModels`, `SymmetricSystems`, `TightnessKept`, `TightnessModels`, `UnseparatedSteps`,
+  `OneSidedCoding`, `EfimovTree`, `EfimovSpace`, `ProperTreeAxiom`;
+* cardinality of separable compacta and compactness (T, V, I): `HereditaryRows`, `ColumnModels`,
+  `ConvergenceModels`, `CompactnessFails`, `LongMixedTower`, `IndependentSplitting`,
+  `ConvergentCompacta`, `GoodnessModels`;
+* normality (Hp, F): `CoherentNormality`, `LadderRows`, `UniformisingRows`, `Unpredictable`,
+  `TreeNormality`, `DiamondModels`;
+* products and convergence (Mp, Al): `MillerModels`, `AlphaModels`, `UltrafilterTower`,
+  `FanGuessing`, `SilverModels`;
+* automorphisms of the subsets of `ω` modulo finite sets (Tr): `TrivialAutomorphisms`,
+  `TrivialGluing`, `TrivialMiller`, `TrivialInPowerRows`, `SplittingTrees`, `BranchingTower`,
+  `TowerAutomorphisms`, `FilledTowers`, `OCAZFC`, `OpenColouringRow`.
+
+`JointProfiles` proves several of these principles in one model with a given assignment to the
+thirteen exact properties. `InternalForms` and `GoodnessModels/Bounded` contain the tools for the
+closed sentences. Unfinished models are in `Wip/`; see
+[what is missing](../notes/forcing/universe-unfinished.md).
+
 ## Fusion in countable support iterations
 
 `Forcing/TreeIteration/Basic` gives a common interface for the Laver and

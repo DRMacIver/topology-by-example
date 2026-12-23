@@ -1,0 +1,34 @@
+# Results of j-and-t.md in the form of values-compactness.yaml.
+# Read by a second person: j-and-t-check.md (paper proofs; its repairs are in j-and-t.md, the repairs were read by the author of that file; nothing compiled). Principles NB, SU, NM, NS are defined in values-compactness.yaml and
+# notes/forcing/universe-principles.yaml.
+# Correction: the rule `SU => ~NB` of values-compactness.yaml is false without c = aleph2 (compact-convergence-check-4.md E1);
+# the corrected rule is below.
+principles: []
+rules:
+- {rule: 'C2, SU => ~NB', kind: paper, checked: true, source: 'compact-convergence-check-4.md E1 (replaces SU => ~NB); j-and-t-check.md'}
+recorded:
+- {property: J, holds: [realised_qset_tree, realised_qset_noTree, realised_hechler_qset_tree, realised_hechler_qset_noTree, realised_tower_qset_tree, realised_tower_qset_noTree, realised_qset_narrow_tree, realised_qset_narrow_noTree], kind: paper, checked: true, source: 'j-and-t.md section 1 (Theorem 1); j-and-t-check.md'}
+variants:
+- {id: uniformised-tower-qset-11-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, ~Me, ~R, M, ~Z, ~Pa, ~J, ~O', kind: paper, checked: true, source: 'j-and-t.md section 2 (N1), cell 11 Q; j-and-t-check.md'}
+- {id: uniformised-tower-qset-11-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, ~Me, ~R, M, ~Z, ~Pa, ~J, O', kind: paper, checked: true, source: 'j-and-t.md section 2 (N1), cell 11 Q; j-and-t-check.md'}
+- {id: uniformised-tower-qset-11P-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, ~Me, ~R, M, ~Z, Pa, ~J, ~O', kind: paper, checked: true, source: 'j-and-t.md section 2 (N1), cell 11P Q; j-and-t-check.md (repair E1)'}
+- {id: uniformised-tower-qset-11P-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, ~Me, ~R, M, ~Z, Pa, ~J, O', kind: paper, checked: true, source: 'j-and-t.md section 2 (N1), cell 11P Q; j-and-t-check.md (repair E1)'}
+- {id: uniformised-tower-qset-12-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, ~Me, ~R, ~M, ~Z, ~Pa, ~J, ~O', kind: paper, checked: true, source: 'j-and-t.md section 2 (N1), cell 12 Q; j-and-t-check.md'}
+- {id: uniformised-tower-qset-12-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, ~Me, ~R, ~M, ~Z, ~Pa, ~J, O', kind: paper, checked: true, source: 'j-and-t.md section 2 (N1), cell 12 Q; j-and-t-check.md'}
+- {id: uniformised-tower-qset-12P-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, ~Me, ~R, ~M, ~Z, Pa, ~J, ~O', kind: paper, checked: true, source: 'j-and-t.md section 2 (N1), cell 12P Q; j-and-t-check.md (repair E1)'}
+- {id: uniformised-tower-qset-12P-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, ~Me, ~R, ~M, ~Z, Pa, ~J, O', kind: paper, checked: true, source: 'j-and-t.md section 2 (N1), cell 12P Q; j-and-t-check.md (repair E1)'}
+- {id: creature-tower-coding-9-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, Me, ~R, M, ~Z, ~Pa, ~J, ~O', kind: paper, checked: true, source: 'j-and-t.md section 3 (N2; relative to rereading Lean proofs), cell 9 Q; j-and-t-check.md (repair E3)'}
+- {id: creature-tower-coding-9-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, Me, ~R, M, ~Z, ~Pa, ~J, O', kind: paper, checked: true, source: 'j-and-t.md section 3 (N2; relative to rereading Lean proofs), cell 9 Q; j-and-t-check.md (repair E3)'}
+- {id: creature-tower-coding-4-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, ~D, ~Hu, Me, ~R, M, ~Z, ~Pa, ~J, ~O', kind: paper, checked: true, source: 'j-and-t.md section 3 (N2; relative to rereading Lean proofs), cell 4 Q; j-and-t-check.md (repair E3)'}
+- {id: creature-tower-coding-4-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, ~D, ~Hu, Me, ~R, M, ~Z, ~Pa, ~J, O', kind: paper, checked: true, source: 'j-and-t.md section 3 (N2; relative to rereading Lean proofs), cell 4 Q; j-and-t-check.md (repair E3)'}
+- {id: creature-tower-coding-6B-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, Hu, Me, ~R, M, Z, ~Pa, ~J, ~O', kind: paper, checked: true, source: 'j-and-t.md section 3 (N2; relative to rereading Lean proofs), cell 6B Q; j-and-t-check.md (repairs E2, E3)'}
+- {id: creature-tower-coding-6B-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, Hu, Me, ~R, M, Z, ~Pa, ~J, O', kind: paper, checked: true, source: 'j-and-t.md section 3 (N2; relative to rereading Lean proofs), cell 6B Q; j-and-t-check.md (repairs E2, E3)'}
+- {id: nsv-qset-random-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, Me, R, M, ~Z, ~Pa, NS, NM, ~J, ~T, ~O', kind: paper, checked: true, source: 'j-and-t.md section 4 (N3), cell 7 Q; j-and-t-check.md'}
+- {id: nsv-qset-random-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, D, ~Hu, Me, R, M, ~Z, ~Pa, NS, NM, ~J, ~T, O', kind: paper, checked: true, source: 'j-and-t.md section 4 (N3), cell 7 Q; j-and-t-check.md'}
+- {id: canjar-qset-exact-tree, values: '~BN, ~X, ~C, ~E, ~Co, C2, ~D, ~Hu, Me, R, M, ~Z, ~Pa, J, ~O', kind: paper, checked: true, source: 'j-and-t.md section 1 (Theorem 1), cell 3 Q with exact Mathias-Prikry posets; j-and-t-check.md'}
+- {id: canjar-qset-exact-noTree, values: '~BN, ~X, ~C, ~E, ~Co, C2, ~D, ~Hu, Me, R, M, ~Z, ~Pa, J, O', kind: paper, checked: true, source: 'j-and-t.md section 1 (Theorem 1), cell 3 Q with exact Mathias-Prikry posets; j-and-t-check.md'}
+- {id: nsv-sigma-centred-noSouslin, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, O, ~Pa, C2, NS, NM, ~J', kind: paper, checked: true, source: 'j-and-t.md section 5 (N4), t > aleph1 with S; j-and-t-check.md'}
+- {id: sigma-centred-c-aleph3-tree, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, ~Pa, ~C2, ~TC, ~T, ~O', kind: paper, checked: true, source: 'j-and-t.md section 6.1, t > aleph1, c = aleph3; j-and-t-check.md'}
+- {id: sigma-centred-c-aleph3-noTree, values: '~BN, ~X, ~D, C, Hu, Me, R, M, ~E, ~Z, ~Co, ~Pa, ~C2, ~TC, ~T, O', kind: paper, checked: true, source: 'j-and-t.md section 6.1, t > aleph1, c = aleph3; j-and-t-check.md'}
+- {id: tower-qset-no-long-tower-tree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~Pa, C2, NB, ~T, J, ~O', kind: paper, checked: true, source: 'j-and-t.md section 6.2, cell 1 Q; j-and-t-check.md (repair E4)'}
+- {id: tower-qset-no-long-tower-noTree, values: '~BN, ~X, ~D, ~C, Hu, Me, R, M, ~E, ~Z, ~Co, ~Pa, C2, NB, ~T, J, O', kind: paper, checked: true, source: 'j-and-t.md section 6.2, cell 1 Q; j-and-t-check.md (repair E4)'}
