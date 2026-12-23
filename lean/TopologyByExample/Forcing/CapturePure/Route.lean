@@ -27,14 +27,14 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
 
 /-- A countable family of non-overlapping intervals, each with a requested event
 at its upper endpoint. -/
-structure Route (C : Plan V) (f i δ T : ZFSet.{u}) where
+structure Route (C : Plan V wide) (f i δ T : ZFSet.{u}) where
   N : ZFSet.{u}
   lo : ZFSet.{u} → ZFSet.{u}
   hi : ZFSet.{u} → ZFSet.{u}
@@ -56,11 +56,11 @@ structure Route (C : Plan V) (f i δ T : ZFSet.{u}) where
   code : ∀ n, ∀ hn : n ∈ N, Code (stop n hn).augmented T (event n)
 
 /-- A single ground set containing the underlying sets of all the products. -/
-def pairs (C : Plan V) := ZFSet.prod C.reservoir (patterns V C.κ C.B)
+def pairs (C : Plan V wide) := ZFSet.prod C.reservoir (patterns V C.κ C.B wide)
 
 /-- The set of all possible pairs is old. -/
-theorem pairs_mem (C : Plan V) : C.pairs ∈ V :=
-  prod_mem C.reservoir_mem (patterns_mem C.sys.coords C.sys.mem)
+theorem pairs_mem (C : Plan V wide) : C.pairs ∈ V :=
+  prod_mem C.reservoir_mem (patterns_mem C.sys.coords C.sys.mem wide)
 
 /-- Every augmented condition is one of the pairs. -/
 theorem Iter.sub_pairs (I : C.Iter f i) : I.augmented.P ⊆ C.pairs := by

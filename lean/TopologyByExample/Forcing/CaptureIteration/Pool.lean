@@ -32,44 +32,52 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {i j k x e n ξ p q s t E : ZFSet.{u}}
 
 /-- The length of the iteration and its coherent family of guides. -/
-structure Plan (V : Set ZFSet.{u}) [TransitiveModel V] where
+structure Plan (V : Set ZFSet.{u}) [TransitiveModel V] (wide : Bool := false) where
   κ : ZFSet.{u}
   B : ZFSet.{u}
-  sys : CapturePatterns.System V κ B
+  sys : CapturePatterns.System V κ B wide
   ord : ZFSet.IsOrdinal κ
 
 namespace Plan
 
-variable {C : Plan V}
+variable {wide : Bool} {C : Plan V wide}
+
+/-- The guide indices used by this iteration. -/
+abbrev indices (_C : Plan V wide) := letters V wide
+
+/-- The index set belongs to the ground model. -/
+theorem indices_mem (C : Plan V wide) : C.indices ∈ V := letters_mem
 
 /-- All conditions, without a cut on the support. -/
-def reservoir (C : Plan V) : ZFSet.{u} :=
-  ZFSet.sep (fun p ↦ guide p ∈ patterns V C.κ C.B) (cntPartialFunsIn V C.κ (entries V))
+def reservoir (C : Plan V wide) : ZFSet.{u} :=
+  ZFSet.sep (fun p ↦ guide p C.indices ∈ patterns V C.κ C.B wide)
+    (cntPartialFunsIn V C.κ (entries V wide))
 
 /-- The conditions through stage `i`, using coordinates strictly below `i`. -/
-def pool (C : Plan V) (i : ZFSet.{u}) :=
+def pool (C : Plan V wide) (i : ZFSet.{u}) :=
   ZFSet.sep (fun p ↦ dom p ⊆ i) C.reservoir
 
 /-- Condition membership described in terms of the graph and the guide. -/
-structure Valid (C : Plan V) (i p : ZFSet.{u}) : Prop where
+structure Valid (C : Plan V wide) (i p : ZFSet.{u}) : Prop where
   mem : p ∈ V
-  sub : p ⊆ ZFSet.prod C.κ (entries V)
+  sub : p ⊆ ZFSet.prod C.κ (entries V wide)
   fn : IsFunction p
   bound : dom p ⊆ i
-  pattern : guide p ∈ patterns V C.κ C.B
+  pattern : guide p C.indices ∈ patterns V C.κ C.B wide
 
 /-- The set containing all conditions belongs to the ground model. -/
-theorem reservoir_mem (C : Plan V) : C.reservoir ∈ V := by
-  have hT := patterns_mem C.sys.coords C.sys.mem
-  exact sep_mem_of_definable (by zfdef [guide_def (V := V), guide_internal (V := V)])
-    (cntPartialFunsIn_mem C.sys.coords entries_mem)
+theorem reservoir_mem (C : Plan V wide) : C.reservoir ∈ V := by
+  have hT := patterns_mem (wide := wide) C.sys.coords C.sys.mem
+  have hI := C.indices_mem
+  exact sep_mem_of_definable (by zfdef [guideOn_def hI, guideOn_internal hI])
+    (cntPartialFunsIn_mem C.sys.coords (entries_mem wide))
 
 /-- The set of conditions through any cut belongs to the ground model. -/
-theorem pool_mem (C : Plan V) (hi : i ∈ V) : C.pool i ∈ V :=
+theorem pool_mem (C : Plan V wide) (hi : i ∈ V) : C.pool i ∈ V :=
   sep_mem_of_definable (by zfdef) C.reservoir_mem
 
 /-- The set of conditions is a definable function of the cut. -/
-theorem pool_def (C : Plan V) : Definable2 V (fun P i ↦ P = C.pool i) := by
+theorem pool_def (C : Plan V wide) : Definable2 V (fun P i ↦ P = C.pool i) := by
   have hm := C.reservoir_mem
   have h : Definable2 V (fun P i ↦ ∀ p ∈ V, p ∈ P ↔ p ∈ C.reservoir ∧ dom p ⊆ i) := by
     zfdef
@@ -79,7 +87,7 @@ theorem pool_def (C : Plan V) : Definable2 V (fun P i ↦ P = C.pool i) := by
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl (by rw [pool, ZFSet.mem_sep])
 
 /-- The positions of the entries are precisely the coordinates of the guide. -/
-theorem Valid.dom_eq (h : C.Valid i p) : dom (guide p) = dom p := by
+theorem Valid.dom_eq (h : C.Valid i p) : dom (guide p C.indices) = dom p := by
   ext x
   constructor
   · intro h
@@ -97,12 +105,13 @@ theorem Valid.countable (h : C.Valid i p) : IsCountableIn V (dom p) := by
 
 /-- Membership in the set of conditions. -/
 theorem mem_pool : p ∈ C.pool i ↔ C.Valid i p := by
-  rw [pool, ZFSet.mem_sep, reservoir, ZFSet.mem_sep, mem_cntPartialFunsIn C.sys.coords entries_mem]
+  rw [pool, ZFSet.mem_sep, reservoir, ZFSet.mem_sep,
+    mem_cntPartialFunsIn C.sys.coords (entries_mem wide)]
   exact ⟨fun ⟨⟨⟨hm, hs, hf, _⟩, hg⟩, hd⟩ ↦ ⟨hm, hs, hf, hd, hg⟩,
     fun h ↦ ⟨⟨⟨h.mem, h.sub, h.fn, h.countable⟩, h.pattern⟩, h.bound⟩⟩
 
 /-- The empty condition at any stage. -/
-theorem empty_valid (C : Plan V) (i : ZFSet.{u}) : C.Valid i ∅ := by
+theorem empty_valid (C : Plan V wide) (i : ZFSet.{u}) : C.Valid i ∅ := by
   refine ⟨empty_mem _, ZFSet.empty_subset _, ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
     fun _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩,
     fun _ h ↦ (ZFSet.notMem_empty _ (mem_dom.mp h).choose_spec).elim, ?_⟩
@@ -120,12 +129,12 @@ theorem coord (h : C.Valid i p) (hx : x ∈ dom p) : x ∈ C.κ :=
   (ZFSet.pair_mem_prod.mp (h.sub (pair_apply_mem h.fn hx))).1
 
 /-- Evaluation at a supported coordinate yields an entry. -/
-theorem entry (h : C.Valid i p) (hx : x ∈ dom p) : apply p x ∈ entries V :=
+theorem entry (h : C.Valid i p) (hx : x ∈ dom p) : apply p x ∈ entries V wide :=
   (ZFSet.pair_mem_prod.mp (h.sub (pair_apply_mem h.fn hx))).2
 
 /-- Recognise a guide value by the form of the entry. -/
 theorem guide_iff (h : C.Valid i p) (hx : x ∈ dom p) :
-    ZFSet.pair x n ∈ guide p ↔ ∃ ξ ∈ aleph1In V, apply p x = ZFSet.pair n ξ := by
+    ZFSet.pair x n ∈ guide p C.indices ↔ ∃ ξ ∈ aleph1In V, apply p x = ZFSet.pair n ξ := by
   constructor
   · intro hg
     obtain ⟨-, ξ, hξ⟩ := pair_mem_guide.mp hg
@@ -137,7 +146,7 @@ theorem guide_iff (h : C.Valid i p) (hx : x ∈ dom p) :
 
 /-- Each supported coordinate has an entry consisting of its guide value and a tag. -/
 theorem parts (h : C.Valid i p) (hx : x ∈ dom p) :
-    ∃ n ∈ ZFSet.omega, ∃ ξ ∈ aleph1In V, ZFSet.pair x n ∈ guide p ∧
+    ∃ n ∈ C.indices, ∃ ξ ∈ aleph1In V, ZFSet.pair x n ∈ guide p C.indices ∧
       apply p x = ZFSet.pair n ξ := by
   obtain ⟨n, hn, ξ, hξ, he⟩ := ZFSet.mem_prod.mp (h.entry hx)
   exact ⟨n, hn, ξ, hξ, (h.guide_iff hx).mpr ⟨ξ, hξ, he⟩, he⟩
@@ -159,7 +168,7 @@ theorem cut_eq (h : C.Valid i p) (hi : i ⊆ j) : restrict p j = p := by
   exact pair_mem_restrict.mpr ⟨hx, hi (h.bound (mem_dom.mpr ⟨e, hx⟩))⟩
 
 /-- The guide is a condition of the pattern order at the same cut. -/
-theorem guide_mem (h : C.Valid i p) (hi : i ∈ V) : guide p ∈ (C.sys.poset hi).P :=
+theorem guide_mem (h : C.Valid i p) (hi : i ∈ V) : guide p C.indices ∈ (C.sys.poset hi).P :=
   System.mem_poset.mpr ⟨h.pattern, by rw [h.dom_eq]; exact h.bound⟩
 
 end Valid

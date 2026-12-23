@@ -29,14 +29,14 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k f g p q r e e' n ξ η Z d m y U X : ZFSet.{u}}
 
 variable {G H : Set ZFSet.{u}} {I : C.Iter f (insert j j)} {T : ZFSet.{u}}
 
 /-- Keep the last entry fixed while strengthening its prefix. -/
 theorem Iter.push_mono (I : C.Iter f (insert j j)) (hl : I.prev.poset.Le p q)
-    (he : e ∈ entries M.carrier) : I.poset.Le (push j p e) (push j q e) := by
+    (he : e ∈ entries M.carrier wide) : I.poset.Le (push j p e) (push j q e) := by
   have hp := I.prev.mem_iff.mp hl.mem_left
   have hq := I.prev.mem_iff.mp hl.mem_right
   exact (I.push_push_iff hp he hq he).mpr
@@ -45,7 +45,7 @@ theorem Iter.push_mono (I : C.Iter f (insert j j)) (hl : I.prev.poset.Le p q)
 namespace Link
 
 /-- A prefix in the filter can carry any entry into the quotient. -/
-theorem push_mem (hG : IsGeneric I.prev.poset G) (hp : p ∈ G) (he : e ∈ entries M.carrier) :
+theorem push_mem (hG : IsGeneric I.prev.poset G) (hp : p ∈ G) (he : e ∈ entries M.carrier wide) :
     push j p e ∈ (remaining I hG).P := by
   have hp' := I.prev.mem_iff.mp (hG.subset hp)
   exact (I.mem_quotient I.prev hG).mpr ⟨hp'.push I.last_mem he, by rw [push_cut hp']; exact hp⟩
@@ -56,7 +56,7 @@ include L
 /-- If an entry denotes a subtree of the final condition, it can be attached to
 a stronger prefix in the filter to give a refinement. -/
 theorem push_refines (hG : IsGeneric I.prev.poset G) (hp : p ∈ (remaining I hG).P)
-    (he : e ∈ entries M.carrier) (ht : val G (apply X e) ⊆ lastTree G X j p) :
+    (he : e ∈ entries M.carrier wide) (ht : val G (apply X e) ⊆ lastTree G X j p) :
     ∃ u ∈ G, I.poset.Le (push j u e) p := by
   obtain ⟨hp', hpg⟩ := (I.mem_quotient I.prev hG).mp hp
   by_cases hj : j ∈ dom p
@@ -72,7 +72,7 @@ theorem push_refines (hG : IsGeneric I.prev.poset G) (hp : p ∈ (remaining I hG
 
 /-- Two simultaneous comparisons in the quotient can be realised by the very same entry. -/
 theorem push_common (hG : IsGeneric I.prev.poset G) (hp : p ∈ (remaining I hG).P)
-    (hq : q ∈ (remaining I hG).P) (he : e ∈ entries M.carrier)
+    (hq : q ∈ (remaining I hG).P) (he : e ∈ entries M.carrier wide)
     (htp : val G (apply X e) ⊆ lastTree G X j p) (htq : val G (apply X e) ⊆ lastTree G X j q) :
     ∃ u ∈ G, I.poset.Le (push j u e) p ∧ I.poset.Le (push j u e) q := by
   obtain ⟨u, hu, hup⟩ := L.push_refines hG hp he htp

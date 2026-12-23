@@ -28,18 +28,30 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {R : Requirement.{u}}
 variable {i j k f g p q r e e' n ξ η Z d m y U X : ZFSet.{u}}
 
-/-- A row presented by a table of names satisfies the local order laws. -/
-theorem Iter.law_of_row (J : C.Iter f j) (L : Table J.poset m U X)
-    (he : apply f j = row M.carrier J.poset.P J.poset.le X) : C.Law f j := by
-  have htest {u a b} (hu : C.Valid j u) (ha : a ∈ entries M.carrier)
-      (hb : b ∈ entries M.carrier) :
+section
+
+variable {wide : Bool} {C : Plan M.carrier wide}
+
+/-- A table of conditions ordered by inclusion with exact intersections
+at a fixed guide satisfies the local order laws. -/
+theorem Iter.law_of_table (J : C.Iter f j) (he : apply f j =
+    row M.carrier J.poset.P J.poset.le X wide)
+    (hnames : ∀ ⦃e⦄, e ∈ entries M.carrier wide → Name J.poset (apply X e))
+    (hmeet : ∀ ⦃n ξ η⦄, n ∈ C.indices → ξ ∈ aleph1In M.carrier → η ∈ aleph1In M.carrier →
+      ∃ ζ ∈ aleph1In M.carrier, ∀ G, IsGeneric J.poset G →
+        val G (apply X (ZFSet.pair n ζ)) =
+          val G (apply X (ZFSet.pair n ξ)) ∩ val G (apply X (ZFSet.pair n η))) :
+    C.Law f j := by
+  have htest {u a b} (hu : C.Valid j u) (ha : a ∈ entries M.carrier wide)
+      (hb : b ∈ entries M.carrier wide) :
       Test f j u a b ↔ ∀ G, IsGeneric J.poset G → u ∈ G →
         val G (apply X a) ⊆ val G (apply X b) := by
     rw [Test, he]
-    exact L.row_iff (J.mem_iff.mpr hu) ha hb
+    exact (pair_mem_row (J.mem_iff.mpr hu) ha hb).trans
+      (sub_iff (hnames ha) (hnames hb) (J.mem_iff.mpr hu))
   refine ⟨?_, ?_, ?_, ?_⟩
   · exact fun _ _ hu h ↦ (htest hu h h).mpr fun _ _ _ _ hx ↦ hx
   · intro u a b c hu ha hb hc hab hbc
@@ -50,7 +62,7 @@ theorem Iter.law_of_row (J : C.Iter f j) (L : Table J.poset m U X)
     exact (htest hu ha hb).mpr fun G hG hg ↦ (htest hv ha hb).mp h G hG
       (hG.upward hg hl.mem_right hl)
   intro n ξ η hn hξ hη
-  obtain ⟨ζ, hζ, h⟩ := L.meet hn hξ hη
+  obtain ⟨ζ, hζ, h⟩ := hmeet hn hξ hη
   have hz := mem_entries.mpr ⟨hn, hζ⟩
   refine ⟨ζ, hζ, fun u hu ↦ ⟨(htest (mem_pool.mp hu) hz (mem_entries.mpr ⟨hn, hξ⟩)).mpr ?_,
     (htest (mem_pool.mp hu) hz (mem_entries.mpr ⟨hn, hη⟩)).mpr ?_⟩⟩
@@ -60,6 +72,15 @@ theorem Iter.law_of_row (J : C.Iter f j) (L : Table J.poset m U X)
   intro G hG _
   rw [h G hG]
   exact fun _ hx ↦ (ZFSet.mem_inter.mp hx).2
+
+/-- The table of tree names in a fan supplies such a row. -/
+theorem Iter.law_of_row (J : C.Iter f j) (L : Table J.poset m U X wide)
+    (he : apply f j = row M.carrier J.poset.P J.poset.le X wide) : C.Law f j :=
+  J.law_of_table he (fun _ ha ↦ L.name ha) (fun _ _ _ hn hξ hη ↦ L.meet hn hξ hη)
+
+end
+
+variable {C : Plan M.carrier}
 
 /-- A semantic step legitimises the row at the next coordinate. -/
 theorem Iter.Next.law {J : C.Iter f j} (h : J.Next R Z d m (apply f j)) : C.Law f j := by

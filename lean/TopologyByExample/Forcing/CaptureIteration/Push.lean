@@ -27,7 +27,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k f g p q r e e' e'' n ξ η : ZFSet.{u}}
 
 open CapturePatterns
@@ -45,10 +45,10 @@ private theorem function_singleton (j e : ZFSet.{u}) :
   exact fun _ _ _ h h' ↦ (pair_in_singleton.mp h).2.trans (pair_in_singleton.mp h').2.symm
 
 /-- A single coordinate with any guide value is an allowed pattern. -/
-theorem single_pattern (hj : j ∈ C.κ) (hn : n ∈ ZFSet.omega) :
-    ({ZFSet.pair j n} : ZFSet.{u}) ∈ patterns V C.κ C.B := by
+theorem single_pattern (hj : j ∈ C.κ) (hn : n ∈ C.indices) :
+    ({ZFSet.pair j n} : ZFSet.{u}) ∈ patterns V C.κ C.B wide := by
   have hjm := trans C.sys.coords hj
-  have hs := singleton_mem (pair_mem hjm (trans omega_mem hn))
+  have hs := singleton_mem (pair_mem hjm (trans C.indices_mem hn))
   refine C.sys.mem_patterns.mpr ⟨(mem_assignments C.sys.coords).mpr
     ⟨hs, ?_, function_singleton _ _, ?_⟩, ?_⟩
   · intro z hz
@@ -63,9 +63,9 @@ theorem single_pattern (hj : j ∈ C.κ) (hn : n ∈ ZFSet.omega) :
   exact (pair_in_singleton.mp h).1
 
 /-- A singleton graph gives a valid iteration condition. -/
-theorem single_valid (hj : j ∈ C.κ) (he : e ∈ entries V) :
+theorem single_valid (hj : j ∈ C.κ) (he : e ∈ entries V wide) :
     C.Valid (insert j j) {ZFSet.pair j e} := by
-  refine ⟨singleton_mem (pair_mem (trans C.sys.coords hj) (trans entries_mem he)), ?_,
+  refine ⟨singleton_mem (pair_mem (trans C.sys.coords hj) (trans (entries_mem wide) he)), ?_,
     function_singleton _ _, ?_, ?_⟩
   · intro z hz
     rw [ZFSet.mem_singleton.mp hz]
@@ -74,7 +74,7 @@ theorem single_valid (hj : j ∈ C.κ) (he : e ∈ entries V) :
     rw [(pair_in_singleton.mp (mem_dom.mp hk).choose_spec).1]
     exact ZFSet.mem_insert _ _
   obtain ⟨n, hn, ξ, -, rfl⟩ := ZFSet.mem_prod.mp he
-  have heq : guide {ZFSet.pair j (ZFSet.pair n ξ)} = {ZFSet.pair j n} := by
+  have heq : guide {ZFSet.pair j (ZFSet.pair n ξ)} C.indices = {ZFSet.pair j n} := by
     ext z
     constructor
     · intro hz
@@ -88,7 +88,7 @@ theorem single_valid (hj : j ∈ C.κ) (he : e ∈ entries V) :
   exact single_pattern hj hn
 
 /-- A valid prefix extended by one entry is valid. -/
-theorem Valid.push (hp : C.Valid j p) (hj : j ∈ C.κ) (he : e ∈ entries V) :
+theorem Valid.push (hp : C.Valid j p) (hj : j ∈ C.κ) (he : e ∈ entries V wide) :
     C.Valid (insert j j) (push j p e) := by
   refine (hp.mono (fun _ h ↦ ZFSet.mem_insert_of_mem j h)).join (single_valid hj he) ?_
   intro k a b ha hb
@@ -115,12 +115,12 @@ theorem push_pair : ZFSet.pair j e ∈ push j p e :=
 theorem push_dom : j ∈ dom (push j p e) := mem_dom.mpr ⟨_, push_pair⟩
 
 /-- The final value is the specified entry. -/
-theorem push_apply (hp : C.Valid j p) (hj : j ∈ C.κ) (he : e ∈ entries V) :
+theorem push_apply (hp : C.Valid j p) (hj : j ∈ C.κ) (he : e ∈ entries V wide) :
     apply (push j p e) j = e := apply_eq_of_mem (hp.push hj he).fn push_pair
 
 /-- The guide value at the final coordinate. -/
-theorem push_guide (hn : n ∈ ZFSet.omega) :
-    ZFSet.pair j n ∈ guide (push j p (ZFSet.pair n ξ)) :=
+theorem push_guide {A : ZFSet.{u}} (hn : n ∈ A) :
+    ZFSet.pair j n ∈ guide (push j p (ZFSet.pair n ξ)) A :=
   pair_mem_guide.mpr ⟨hn, ξ, push_pair⟩
 
 end Plan

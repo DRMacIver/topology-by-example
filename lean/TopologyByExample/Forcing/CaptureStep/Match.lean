@@ -42,16 +42,18 @@ variable (L : Link J n U A) (hG : IsGeneric J.prev.poset G)
 theorem matching (hT : T ∈ M.carrier) (ht : t ∈ T) (hh : H ∈ M.carrier) (hd : D ∈ M.carrier)
     (he : E ∈ M.carrier) (hf : F ∈ M.carrier)
     (hE : ∀ a ∈ H, Code J.poset T (apply E a)) (hF : ∀ a ∈ H, Code J.prev.poset T (apply F a))
-    (hs : C.Pattern j s) (hk : k ∈ ZFSet.omega) (hsk : ZFSet.pair j k ∈ s)
+    (hs : C.Pattern j s) (hk : k ∈ C.indices) (hsk : ZFSet.pair j k ∈ s)
     (hB : ∀ a ∈ H, apply B a = L.pull hG T (apply E a))
     (hp : p ∈ (L.system hG).poset.P) (hps : (L.system hG).Stem p (apply n k))
     (h : ∀ K, IsGeneric (L.system hG).poset K → p ∈ K → ∀ a ∈ H, a ∉ D →
       Happens (apply B a) K t → CaptureRank.Value (L.system hG) (At (apply B a)) (apply n k) t)
-    (hv : ∀ a ∈ H, (∃ p ∈ J.poset.P, restrict p j ∈ G ∧ Matches j (insert j j) s p ∧
+    (hv : ∀ a ∈ H, (∃ p ∈ J.poset.P, restrict p j ∈ G ∧ Matches j (insert j j) s p C.indices ∧
       CaptureEvents.Forces J.poset (apply E a) p t) → Happens (apply F a) G t) :
-    ∃ p ∈ J.poset.P, restrict p j ∈ G ∧ Matches j (insert j j) s p ∧ Compares J H D E F t p := by
+    ∃ p ∈ J.poset.P, restrict p j ∈ G ∧ Matches j (insert j j) s p C.indices ∧
+      Compares J H D E F t p := by
   obtain ⟨ξ, hξ, rfl⟩ := L.table.tag hG hk hp hps
-  have hent := mem_entries.mpr ⟨hk, hξ⟩
+  have hent : ZFSet.pair k ξ ∈ entries M.carrier :=
+    (mem_entries (V := M.carrier) (wide := false)).mpr ⟨hk, hξ⟩
   obtain ⟨u, hu, hu'⟩ := reflect L hG hent (trans hT ht) hh hd he hf hE hF
     (fun K hK hp a ha had ha' ↦ by
       have h₁ := h K hK hp a ha had

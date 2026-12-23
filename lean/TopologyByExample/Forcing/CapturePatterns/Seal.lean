@@ -106,7 +106,7 @@ private def Bounds (hD : D ∈ V) (R : ZFSet.{u} → ZFSet.{u} → Prop)
 private theorem bounds_def (hD : D ∈ V) (hY : Y ∈ V) (hR : Definable2 V R) :
     Definable3 V (Bounds hD R Y) := by
   have hp := (prep hD).P_mem
-  have ht := assignments_mem hD
+  have ht := assignments_mem (wide := false) hD
   have hm := marked_mem hD
   unfold Bounds
   zfdef [overlay_sub_def (V := V), hR]
@@ -172,7 +172,7 @@ theorem seal_marked (h : Marked hD a s) (hY : Y ∈ V) (hR : Definable2 V R)
         ∀ y ∈ Y, R (ZFSet.pair c u) y → y ∈ B := by
   let L (x e : ZFSet.{u}) := ∃ B ∈ ctbl V Y, Bounds hD R Y x e B
   have hp := (prep hD).P_mem
-  have ht := assignments_mem hD
+  have ht := assignments_mem (wide := false) hD
   have hm := ctbl_mem hY
   have hd : Definable2 V L := by unfold L; zfdef [bounds_def hD hY hR]
   have hk : Definable2 V (Supported hD) := by unfold Supported; zfdef

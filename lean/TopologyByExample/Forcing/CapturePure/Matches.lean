@@ -25,7 +25,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -33,19 +33,23 @@ open CaptureEvents CapturePatterns
 variable {G H : Set ZFSet.{u}}
 
 /-- The guide of a condition on the indicated interval is contained in `s`. -/
-def Matches (i j s p : ZFSet.{u}) : Prop := restrict (guide p) (j \ i) ⊆ s
+def Matches (i j s p : ZFSet.{u}) (Y : ZFSet.{u} := ZFSet.omega) : Prop :=
+  restrict (guide p Y) (j \ i) ⊆ s
+
+variable {Y : ZFSet.{u}}
 
 /-- Matching on a segment persists under enlargement of the pattern. -/
-theorem Matches.mono (h : Matches i j s p) (hs : s ⊆ w) : Matches i j w p :=
+theorem Matches.mono (h : Matches i j s p Y) (hs : s ⊆ w) : Matches i j w p Y :=
   fun _ hz ↦ hs (h hz)
 
 /-- The pattern prescribes the guide at any coordinate in the segment. -/
-theorem Matches.entry (h : Matches i j s p) (hk : k ∈ j) (hi : k ∉ i)
-    (hp : ZFSet.pair k a ∈ guide p) : ZFSet.pair k a ∈ s :=
+theorem Matches.entry (h : Matches i j s p Y) (hk : k ∈ j) (hi : k ∉ i)
+    (hp : ZFSet.pair k a ∈ guide p Y) : ZFSet.pair k a ∈ s :=
   h (pair_mem_restrict.mpr ⟨hp, ZFSet.mem_sdiff.mpr ⟨hk, hi⟩⟩)
 
 /-- The restriction of a matching condition still matches. -/
-theorem Matches.cut (h : Matches i k s p) (hjk : j ⊆ k) : Matches i j s (restrict p j) := by
+theorem Matches.cut (h : Matches i k s p Y) (hjk : j ⊆ k) :
+    Matches i j s (restrict p j) Y := by
   unfold Matches
   rw [guide_restrict]
   intro z hz
@@ -54,15 +58,15 @@ theorem Matches.cut (h : Matches i k s p) (hjk : j ⊆ k) : Matches i j s (restr
   exact h.entry (hjk hℓ) hi (pair_mem_restrict.mp hp).1
 
 /-- The remaining segment also matches. -/
-theorem Matches.tail (h : Matches i k s p) (hij : i ⊆ j) : Matches j k s p := by
+theorem Matches.tail (h : Matches i k s p Y) (hij : i ⊆ j) : Matches j k s p Y := by
   intro z hz
   obtain ⟨hp, ℓ, hℓ, a, rfl⟩ := mem_restrict.mp hz
   obtain ⟨hℓ, hj⟩ := ZFSet.mem_sdiff.mp hℓ
   exact h.entry hℓ (fun he ↦ hj (hij he)) hp
 
 /-- Matching passes across a cut. -/
-theorem Matches.join (h : Matches i j s (restrict p j)) (h' : Matches j k s p) :
-    Matches i k s p := by
+theorem Matches.join (h : Matches i j s (restrict p j) Y) (h' : Matches j k s p Y) :
+    Matches i k s p Y := by
   intro z hz
   obtain ⟨hp, ℓ, hℓ, a, rfl⟩ := mem_restrict.mp hz
   obtain ⟨hℓ, hi⟩ := ZFSet.mem_sdiff.mp hℓ
@@ -71,12 +75,12 @@ theorem Matches.join (h : Matches i j s (restrict p j)) (h' : Matches j k s p) :
   exact h'.entry hℓ hj hp
 
 /-- Compatible preassigned guides agree on their common domain. -/
-theorem Matches.agree (hp : Matches i j s p) (hq : Matches i j s q) (hs : IsFunction s) :
-    Agree (restrict (guide p) (j \ i)) (restrict (guide q) (j \ i)) :=
+theorem Matches.agree (hp : Matches i j s p Y) (hq : Matches i j s q Y) (hs : IsFunction s) :
+    Agree (restrict (guide p Y) (j \ i)) (restrict (guide q Y) (j \ i)) :=
   fun k m n h₁ h₂ ↦ hs.2 k m n (hp h₁) (hq h₂)
 
 /-- At an empty segment every guide matches. -/
-theorem matches_refl : Matches i i s p := by
+theorem matches_refl : Matches i i s p Y := by
   intro z hz
   obtain ⟨-, _, h, -⟩ := mem_restrict.mp hz
   exact ((ZFSet.mem_sdiff.mp h).2 (ZFSet.mem_sdiff.mp h).1).elim
@@ -100,7 +104,7 @@ theorem Supported.mono (h : I.Supported s E p t) (hl : I.poset.Le q p) (hs : s �
 
 /-- Matching witness over a given prefix filter and remaining pattern. -/
 def Witness (J : C.Iter f j) (i : ZFSet.{u}) (G : Set ZFSet.{u}) (s E t : ZFSet.{u}) : Prop :=
-  ∃ a ∈ J.poset.P, restrict a i ∈ G ∧ Matches i j s a ∧ J.Supported s E a t
+  ∃ a ∈ J.poset.P, restrict a i ∈ G ∧ Matches i j s a C.indices ∧ J.Supported s E a t
 
 include I J
 

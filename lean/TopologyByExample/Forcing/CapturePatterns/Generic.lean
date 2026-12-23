@@ -45,9 +45,11 @@ theorem old_countable {P : ForcingPoset M.carrier} (hP : IsCountablyClosedIn M.c
   exact ⟨ran_mem hfm, hasInjectionIn_ran_of_func omega_mem hfm
     ((mem_funsIn omega_mem hd).mp hf).2⟩
 
+variable {wide : Bool}
+
 /-- The preparation is a no-new-reals forcing. -/
-theorem noNew (hD : D ∈ M.carrier) : NoNewReals.NoNew (prep hD) :=
-  fun _ hG _ he _ hx hs hc ↦ (old_countable (prep_closed hD) hG he hx hs hc).1
+theorem noNew (hD : D ∈ M.carrier) (wide : Bool := false) : NoNewReals.NoNew (prep hD wide) :=
+  fun _ hG _ he _ hx hs hc ↦ (old_countable (prep_closed hD wide) hG he hx hs hc).1
 
 /-- In a generic filter membership is equivalent to compatibility with every member. -/
 theorem mem_of_compatible {P : ForcingPoset V} (hG : IsGeneric P G)
@@ -65,17 +67,17 @@ theorem mem_of_compatible {P : ForcingPoset V} (hG : IsGeneric P G)
 
 /-- The union of all families in the preparation generic. -/
 def anchors {D : ZFSet.{u}} {hD : D ∈ V} {G : Set ZFSet.{u}}
-    (_ : IsGeneric (prep hD) G) := ZFSet.sUnion (genericSet (prep hD) G)
+    (_ : IsGeneric (prep hD wide) G) := ZFSet.sUnion (genericSet (prep hD wide) G)
 
 /-- Membership in the generic family. -/
-theorem mem_anchors {hD : D ∈ V} {hG : IsGeneric (prep hD) G} :
+theorem mem_anchors {hD : D ∈ V} {hG : IsGeneric (prep hD wide) G} :
     s ∈ anchors hG ↔ ∃ a ∈ G, s ∈ a := by
   rw [anchors, ZFSet.mem_sUnion]
   exact exists_congr fun _ ↦ and_congr_left' (mem_genericSet hG.subset)
 
 /-- A family of old assignments belongs to the generic iff all its members do. -/
-theorem mem_generic_iff {hD : D ∈ V} {hG : IsGeneric (prep hD) G}
-    (ha : a ∈ (prep hD).P) : a ∈ G ↔ a ⊆ anchors hG := by
+theorem mem_generic_iff {hD : D ∈ V} {hG : IsGeneric (prep hD wide) G}
+    (ha : a ∈ (prep hD wide).P) : a ∈ G ↔ a ⊆ anchors hG := by
   refine ⟨fun hag _ hs ↦ mem_anchors.mpr ⟨a, hag, hs⟩, fun h ↦ mem_of_compatible hG ha ?_⟩
   intro b hb
   refine (prep_compat ha (hG.subset hb)).mpr fun s hs t ht ↦ ?_
@@ -83,16 +85,16 @@ theorem mem_generic_iff {hD : D ∈ V} {hG : IsGeneric (prep hD) G}
   exact (prep_compat (hG.subset hc) (hG.subset hb)).mp (hG.toIsFilter.compat hc hb) s hs' t ht
 
 /-- The generic family consists of old assignments. -/
-theorem anchors_sub {hD : D ∈ V} (hG : IsGeneric (prep hD) G) :
-    anchors hG ⊆ assignments V D := by
+theorem anchors_sub {hD : D ∈ V} (hG : IsGeneric (prep hD wide) G) :
+    anchors hG ⊆ assignments V D wide := by
   intro s hs
   obtain ⟨a, ha, hs⟩ := mem_anchors.mp hs
   exact (mem_prep.mp (hG.subset ha)).2.1 hs
 
 /-- Any old assignment coherent with the entire generic family already belongs to it. -/
-theorem mem_anchors_of_coherent {hD : D ∈ V} {hG : IsGeneric (prep hD) G}
-    (hs : s ∈ assignments V D) (hc : ∀ t ∈ anchors hG, Coherent s t) : s ∈ anchors hG := by
-  have hp : insert s ∅ ∈ (prep hD).P :=
+theorem mem_anchors_of_coherent {hD : D ∈ V} {hG : IsGeneric (prep hD wide) G}
+    (hs : s ∈ assignments V D wide) (hc : ∀ t ∈ anchors hG, Coherent s t) : s ∈ anchors hG := by
+  have hp : insert s ∅ ∈ (prep hD wide).P :=
     (insert_prep (hD := hD) (empty_mem_families hD) hs
       (fun _ h ↦ (ZFSet.notMem_empty _ h).elim)).mem_left
   refine mem_anchors.mpr ⟨_, mem_of_compatible hG hp ?_, ZFSet.mem_insert _ _⟩
@@ -103,7 +105,7 @@ theorem mem_anchors_of_coherent {hD : D ∈ V} {hG : IsGeneric (prep hD) G}
   exact hc t (mem_anchors.mpr ⟨b, hb, ht⟩)
 
 /-- The generic family covers each old countable set of coordinates. -/
-theorem anchors_cover {hD : D ∈ V} (hG : IsGeneric (prep hD) G)
+theorem anchors_cover {hD : D ∈ V} (hG : IsGeneric (prep hD wide) G)
     (hX : X ∈ V) (hs : X ⊆ D) (hc : IsCountableIn V X) :
     ∃ s ∈ anchors hG, X ⊆ dom s := by
   have hdef : Definable1 V (fun a ↦ ∃ s ∈ a, X ⊆ dom s) := by zfdef
@@ -114,30 +116,32 @@ theorem anchors_cover {hD : D ∈ V} (hG : IsGeneric (prep hD) G)
   exact ⟨_, mem_anchors.mpr ⟨a, ha, hs'⟩, hd⟩
 
 /-- Countable partial assignments in the extension are old. -/
-theorem assignments_eq {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD) G) :
-    assignments (M.extend _ hG).carrier D = assignments M.carrier D := by
+theorem assignments_eq {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD wide) G) :
+    assignments (M.extend _ hG).carrier D wide = assignments M.carrier D wide := by
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   ext s
-  rw [mem_assignments (hsub hD), mem_assignments hD]
+  have he : letters (M.extend _ hG).carrier wide = letters M.carrier wide := by
+    cases wide with
+    | false => rfl
+    | true =>
+      exact sigmaClosed_aleph1In_eq M _ ((isCountablyClosedIn_iff_isSigmaClosed _).mp
+        (prep_closed hD true)) hG
+  rw [mem_assignments (hsub hD), mem_assignments hD, he]
   constructor
   · rintro ⟨hm, hp, hf, hc⟩
     have hx : dom s ⊆ D := fun i hi ↦ by
       obtain ⟨j, hj⟩ := mem_dom.mp hi
       exact (ZFSet.pair_mem_prod.mp (hp hj)).1
-    have hs : s ⊆ ZFSet.prod (dom s) ZFSet.omega := by
-      intro p h
-      obtain ⟨i, -, j, hj, rfl⟩ := ZFSet.mem_prod.mp (hp h)
-      exact ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨j, h⟩, hj⟩
-    have hs' := isCountableIn_of_subset hm (prod_mem (dom_mem hm) omega_mem) hs
-      (isCountableIn_prod (dom_mem hm) omega_mem hc isCountableIn_omega)
-    exact ⟨(old_countable (prep_closed hD) hG (prod_mem hD omega_mem) hm hp hs').1,
-      hp, hf, (old_countable (prep_closed hD) hG hD (dom_mem hm) hx hc).2⟩
+    have hs' := assignment_countable (hsub hD) (wide := wide) (s := s)
+      ((mem_assignments (hsub hD)).mpr ⟨hm, he.symm ▸ hp, hf, hc⟩)
+    exact ⟨(old_countable (prep_closed hD wide) hG (prod_mem hD letters_mem) hm hp hs').1,
+      hp, hf, (old_countable (prep_closed hD wide) hG hD (dom_mem hm) hx hc).2⟩
   · rintro ⟨hm, hp, hf, ⟨e, he, hi⟩⟩
     exact ⟨hsub hm, hp, hf, e, hsub he, hi⟩
 
 /-- The generic family forms a coherent system on all countable domains in the extension. -/
-theorem generic_system {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD) G) :
-    System (M.extend _ hG).carrier D (anchors hG) where
+theorem generic_system {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD wide) G) :
+    System (M.extend _ hG).carrier D (anchors hG) wide where
   coords := subset_genericExtension _ hG.one_mem hD
   mem := sUnion_mem (genericSet_mem_genericExtension _ hG.toIsFilter)
   sub := by rw [assignments_eq hG]; exact anchors_sub hG
@@ -149,12 +153,12 @@ theorem generic_system {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD) G) :
       (hG.toIsFilter.compat ha hb) s hs t ht
   cover := by
     intro X hX hs hc
-    obtain ⟨hx, hc'⟩ := old_countable (prep_closed hD) hG hD hX hs hc
+    obtain ⟨hx, hc'⟩ := old_countable (prep_closed hD wide) hG hD hX hs hc
     exact anchors_cover hG hx hs hc'
 
 /-- Every pattern in the generic extension occurs in the generic family. -/
-theorem patterns_eq_anchors {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD) G) :
-    patterns (M.extend _ hG).carrier D (anchors hG) = anchors hG := by
+theorem patterns_eq_anchors {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD wide) G) :
+    patterns (M.extend _ hG).carrier D (anchors hG) wide = anchors hG := by
   ext s
   refine ⟨fun hs ↦ ?_, (generic_system hG).anchor⟩
   obtain ⟨ha, hc⟩ := (generic_system hG).mem_patterns.mp hs

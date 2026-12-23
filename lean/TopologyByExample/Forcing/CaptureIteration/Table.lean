@@ -51,44 +51,61 @@ omit [TransitiveModel V] in
 theorem Numbering.stem (hm : Numbering V m) (hn : n ∈ ZFSet.omega) :
     apply m n ∈ finSeqs ZFSet.omega := apply_mem_codomain hm.fn hn
 
+omit [TransitiveModel V] in
+/-- Guide indices beyond the original numbering all use the empty stem. -/
+theorem Numbering.stem_at (hm : Numbering V m) (n : ZFSet.{u}) :
+    apply m n ∈ finSeqs ZFSet.omega := by
+  by_cases hn : n ∈ ZFSet.omega
+  · exact hm.stem hn
+  rw [apply_eq_empty_of_notMem_dom (by rwa [dom_eq_of_isFunc hm.fn])]
+  exact empty_mem_finSeqs_omega
+
+open CapturePatterns
+variable {wide : Bool}
+
 /-- Every tag denotes a globally valid name, and all globally valid nice names
 are denoted by tags at their prescribed stems. -/
-def Indexes (V : Set ZFSet.{u}) [TransitiveModel V] (m P l U X : ZFSet.{u}) : Prop :=
-  ZFSet.IsFunc (entries V) (laverNiceB V P l) X ∧
-  (∀ n ∈ ZFSet.omega, ∀ ξ ∈ aleph1In V,
+def Indexes (V : Set ZFSet.{u}) [TransitiveModel V] (m P l U X : ZFSet.{u})
+    (wide : Bool := false) : Prop :=
+  ZFSet.IsFunc (entries V wide) (laverNiceB V P l) X ∧
+  (∀ n ∈ letters V wide, ∀ ξ ∈ aleph1In V,
     Good V P l U (apply m n) (apply X (ZFSet.pair n ξ))) ∧
-  ∀ n ∈ ZFSet.omega, ∀ a ∈ laverNiceB V P l, Good V P l U (apply m n) a →
+  ∀ n ∈ letters V wide, ∀ a ∈ laverNiceB V P l, Good V P l U (apply m n) a →
     ∃ ξ ∈ aleph1In V, apply X (ZFSet.pair n ξ) = a
 
 /-- The test for an enumeration of local names is definable in all of its arguments. -/
-theorem indexes_def : Def5 V (Indexes V) := by
-  have he := entries_mem (V := V)
-  have ho := omega_mem (M := V)
+theorem indexes_def (wide : Bool := false) :
+    Def5 V (fun m P l U X ↦ Indexes V m P l U X wide) := by
+  have he := entries_mem (V := V) wide
+  have ho := letters_mem (V := V) (wide := wide)
   have hκ := aleph1In_mem (M := V)
   unfold Indexes
   bookdef [nice_def (V := V), nice_internal (V := V), apply_def (V := V),
     apply_internal (V := V), good_def (V := V)]
 
 /-- The table of names, together with the data for its interpretation. -/
-structure Table (P : ForcingPoset M.carrier) (m U X : ZFSet.{u}) : Prop where
+structure Table (P : ForcingPoset M.carrier) (m U X : ZFSet.{u})
+    (wide : Bool := false) : Prop where
   top : P.one = ∅
   numbering : Numbering M.carrier m
   fan : FanName P U
   mem : X ∈ M.carrier
-  indexes : Indexes M.carrier m P.P P.le U X
+  indexes : Indexes M.carrier m P.P P.le U X wide
 
 /-- At a proper cut the table can be chosen in the ground model. -/
 theorem exists_table (ho : P.one = ∅) (hm : Numbering M.carrier m) (H : FanName P U)
     (hCH : CHIn M.carrier) (hc : HasCCC M.carrier P)
-    (hs : HasInjectionIn M.carrier P.P (aleph1In M.carrier)) : ∃ X, Table P m U X := by
+    (hs : HasInjectionIn M.carrier P.P (aleph1In M.carrier)) (wide : Bool := false) :
+    ∃ X, Table P m U X wide := by
   obtain ⟨f, hfm, hf⟩ := nice_size hCH hc hs
   let B := laverNiceB M.carrier P.P P.le
-  let R (e a : ZFSet.{u}) := ∀ n ∈ ZFSet.omega, ∀ ξ ∈ aleph1In M.carrier,
+  let R (e a : ZFSet.{u}) := ∀ n ∈ letters M.carrier wide,
+      ∀ ξ ∈ aleph1In M.carrier,
     e = ZFSet.pair n ξ →
       Good M.carrier P.P P.le U (apply m n) a ∧
       ∀ b ∈ B, Good M.carrier P.P P.le U (apply m n) b → apply f b = ξ → a = b
   have hB : B ∈ M.carrier := laverNiceB_mem P.P_mem P.le_mem
-  have hω := omega_mem (M := M.carrier)
+  have hω := letters_mem (V := M.carrier) (wide := wide)
   have hκ := aleph1In_mem (M := M.carrier)
   have hP := P.P_mem
   have hl := P.le_mem
@@ -97,19 +114,19 @@ theorem exists_table (ho : P.one = ∅) (hm : Numbering M.carrier m) (H : FanNam
   have hR : Definable2 M.carrier R := by
     unfold R
     bookdef [apply_def (V := M.carrier), apply_internal (V := M.carrier), good_def (V := M.carrier)]
-  have h : ∀ e ∈ entries M.carrier, ∃ a ∈ B, R e a := by
+  have h : ∀ e ∈ entries M.carrier wide, ∃ a ∈ B, R e a := by
     intro e he
-    obtain ⟨n, hn, ξ, hξ, rfl⟩ := ZFSet.mem_prod.mp he
+    obtain ⟨n, -, ξ, hξ, rfl⟩ := ZFSet.mem_prod.mp he
     by_cases hx : ∃ b ∈ B, Good M.carrier P.P P.le U (apply m n) b ∧ apply f b = ξ
     · obtain ⟨b, hb, hgb, hfb⟩ := hx
       refine ⟨b, hb, fun n' _ ξ' _ he ↦ ?_⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact ⟨hgb, fun a ha _ hfa ↦ hf.apply_inj hb ha (hfb.trans hfa.symm)⟩
-    obtain ⟨a, ha, hga⟩ := H.cone ho (hm.stem hn)
+    obtain ⟨a, ha, hga⟩ := H.cone ho (hm.stem_at n)
     refine ⟨a, ha, fun n' _ ξ' _ he ↦ ?_⟩
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact ⟨hga, fun b hb hg heq ↦ (hx ⟨b, hb, hg, heq⟩).elim⟩
-  obtain ⟨X, hX, hx, hx'⟩ := exists_selector_of_definable entries_mem hB hR h
+  obtain ⟨X, hX, hx, hx'⟩ := exists_selector_of_definable (entries_mem wide) hB hR h
   refine ⟨X, ho, hm, H, hX, hx, ?_, ?_⟩
   · intro n hn ξ hξ
     exact (hx' _ (mem_entries.mpr ⟨hn, hξ⟩) n hn ξ hξ rfl).1

@@ -11,9 +11,8 @@ public import TopologyByExample.Forcing.CapturePatterns.Size
 /-!
 # Entries and guides in the coherent iteration
 
-An entry is a pair consisting of a natural number, the index of its
-stem, and an ordinal less than `ω₁` indexing a choice of condition at
-that stem. The first coordinates of the entries form the guide.
+An entry consists of a guide index and an ordinal less than `ω₁`
+indexing a choice of condition at that guide. The first coordinates of the entries form the guide.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -54,30 +53,34 @@ theorem apply_def : Definable3 V (fun y f i ↦ y = apply f i) := by
 /-- Application is internal, in the format used for definable terms. -/
 theorem apply_internal : ∀ f ∈ V, ∀ i ∈ V, apply f i ∈ V := fun _ hf _ hi ↦ apply_mem hf hi
 
+open CapturePatterns
+variable {wide : Bool} {A : ZFSet.{u}}
+
 /-- The set of possible entries at one coordinate. -/
-def entries (V : Set ZFSet.{u}) [TransitiveModel V] :=
-  ZFSet.prod ZFSet.omega (aleph1In V)
+def entries (V : Set ZFSet.{u}) [TransitiveModel V] (wide : Bool := false) :=
+  ZFSet.prod (letters V wide) (aleph1In V)
 
 /-- Entries form a set in the ground model. -/
-theorem entries_mem : entries V ∈ V := prod_mem omega_mem aleph1In_mem
+theorem entries_mem (wide : Bool := false) : entries V wide ∈ V :=
+  prod_mem letters_mem aleph1In_mem
 
-/-- The components of a valid entry are a natural number and a countable ordinal. -/
-theorem mem_entries : ZFSet.pair n ξ ∈ entries V ↔ n ∈ ZFSet.omega ∧ ξ ∈ aleph1In V :=
+/-- The components of a valid entry are a guide index and a countable ordinal. -/
+theorem mem_entries : ZFSet.pair n ξ ∈ entries V wide ↔ n ∈ letters V wide ∧ ξ ∈ aleph1In V :=
   ZFSet.pair_mem_prod
 
 /-- There are at most `ℵ₁` entries. -/
-theorem size_entries : HasInjectionIn V (entries V) (aleph1In V) :=
-  CapturePatterns.size_product 1 omega_mem aleph1In_mem
-    (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
+theorem size_entries (wide : Bool := false) : HasInjectionIn V (entries V wide) (aleph1In V) :=
+  CapturePatterns.size_product 1 letters_mem aleph1In_mem
+    (hasInjectionIn_of_subset letters_mem letters_subset)
     (hasInjectionIn_of_subset aleph1In_mem fun _ h ↦ h)
 
 /-- The guide of a condition forgets the tags of its entries. -/
-def guide (p : ZFSet.{u}) :=
-  ZFSet.pairSep (fun i n ↦ ∃ ξ, ZFSet.pair i (ZFSet.pair n ξ) ∈ p) (dom p) ZFSet.omega
+def guide (p : ZFSet.{u}) (A : ZFSet.{u} := ZFSet.omega) :=
+  ZFSet.pairSep (fun i n ↦ ∃ ξ, ZFSet.pair i (ZFSet.pair n ξ) ∈ p) (dom p) A
 
 /-- Membership in the guide. -/
-theorem pair_mem_guide : ZFSet.pair i n ∈ guide p ↔
-    n ∈ ZFSet.omega ∧ ∃ ξ, ZFSet.pair i (ZFSet.pair n ξ) ∈ p := by
+theorem pair_mem_guide : ZFSet.pair i n ∈ guide p A ↔
+    n ∈ A ∧ ∃ ξ, ZFSet.pair i (ZFSet.pair n ξ) ∈ p := by
   rw [guide, Filling.pair_mem_pairSep]
   exact ⟨And.right, fun h ↦ ⟨mem_dom.mpr ⟨_, h.2.choose_spec⟩, h⟩⟩
 
@@ -85,35 +88,45 @@ private theorem tag_internal (hp : p ∈ V) (h : ZFSet.pair i (ZFSet.pair n ξ) 
   trans (ran_mem (ran_mem hp)) (mem_ran.mpr ⟨n, mem_ran.mpr ⟨i, h⟩⟩)
 
 /-- The guide is internal. -/
-theorem guide_mem (hp : p ∈ V) : guide p ∈ V := by
+theorem guideOn_mem (hA : A ∈ V) (hp : p ∈ V) : guide p A ∈ V := by
   have h : Definable2 V (fun i n ↦ ∃ ξ ∈ V, ZFSet.pair i (ZFSet.pair n ξ) ∈ p) := by zfdef
-  refine pairSep_mem (h.of_iff fun _ _ ↦ ?_) (dom_mem hp) omega_mem
+  refine pairSep_mem (h.of_iff fun _ _ ↦ ?_) (dom_mem hp) hA
   exact ⟨fun ⟨ξ, _, h⟩ ↦ ⟨ξ, h⟩, fun ⟨ξ, h⟩ ↦ ⟨ξ, tag_internal hp h, h⟩⟩
 
 /-- Definability of the guide as a term. -/
-theorem guide_def : Definable2 V (fun g p ↦ g = guide p) := by
-  have h : Definable2 V (fun g p ↦ ∀ z ∈ V, z ∈ g ↔ ∃ i ∈ dom p, ∃ n ∈ ZFSet.omega,
+theorem guideOn_def (hA : A ∈ V) : Definable2 V (fun g p ↦ g = guide p A) := by
+  have h : Definable2 V (fun g p ↦ ∀ z ∈ V, z ∈ g ↔ ∃ i ∈ dom p, ∃ n ∈ A,
       z = ZFSet.pair i n ∧ ∃ ξ ∈ V, ZFSet.pair i (ZFSet.pair n ξ) ∈ p) := by zfdef
   refine h.of_iff fun ρ hρ ↦ ?_
-  change _ ↔ ρ 0 = guide (ρ 1)
-  rw [internal_ext (hρ 0) (guide_mem (hρ 1))]
+  change _ ↔ ρ 0 = guide (ρ 1) A
+  rw [internal_ext (hρ 0) (guideOn_mem hA (hρ 1))]
   refine forall₂_congr fun z _ ↦ iff_congr Iff.rfl ?_
   rw [guide, ZFSet.mem_pairSep]
   exact ⟨fun ⟨i, hi, n, hn, he, ξ, _, h⟩ ↦ ⟨i, hi, n, hn, he, ξ, h⟩,
     fun ⟨i, hi, n, hn, he, ξ, h⟩ ↦ ⟨i, hi, n, hn, he, ξ, tag_internal (hρ 1) h, h⟩⟩
 
 /-- The guide operation is internal, in the format used for definable terms. -/
-theorem guide_internal : ∀ p ∈ V, guide p ∈ V := fun _ hp ↦ guide_mem hp
+theorem guideOn_internal (hA : A ∈ V) : ∀ p ∈ V, guide p A ∈ V :=
+  fun _ hp ↦ guideOn_mem hA hp
+
+/-- Internality for natural-number guides. -/
+theorem guide_mem (hp : p ∈ V) : guide p ∈ V := guideOn_mem omega_mem hp
+
+/-- Definability for natural-number guides. -/
+theorem guide_def : Definable2 V (fun g p ↦ g = guide p) := guideOn_def omega_mem
+
+/-- Internality for natural-number guides as a definable operation. -/
+theorem guide_internal : ∀ p ∈ V, guide p ∈ V := guideOn_internal omega_mem
 
 /-- The guide of an empty condition is empty. -/
-theorem guide_empty : guide (∅ : ZFSet.{u}) = ∅ := by
+theorem guide_empty : guide (∅ : ZFSet.{u}) A = ∅ := by
   ext z
   refine ⟨fun h ↦ ?_, fun h ↦ (ZFSet.notMem_empty _ h).elim⟩
   obtain ⟨_, _, _, _, _, _, h⟩ := ZFSet.mem_pairSep.mp h
   exact (ZFSet.notMem_empty _ h).elim
 
 /-- Restricting a condition restricts its guide. -/
-theorem guide_restrict : guide (restrict p E) = restrict (guide p) E := by
+theorem guide_restrict : guide (restrict p E) A = restrict (guide p A) E := by
   ext z
   constructor
   · intro h
@@ -126,13 +139,13 @@ theorem guide_restrict : guide (restrict p E) = restrict (guide p) E := by
     exact pair_mem_guide.mpr ⟨hn, ξ, pair_mem_restrict.mpr ⟨h, hi⟩⟩
 
 /-- Taking guides preserves inclusion of graphs. -/
-theorem guide_mono (h : p ⊆ q) : guide p ⊆ guide q := by
+theorem guide_mono (h : p ⊆ q) : guide p A ⊆ guide q A := by
   intro z hz
   obtain ⟨i, _, n, hn, rfl, ξ, hi⟩ := ZFSet.mem_pairSep.mp hz
   exact pair_mem_guide.mpr ⟨hn, ξ, h hi⟩
 
 /-- Taking guides commutes with union. -/
-theorem guide_union : guide (p ∪ q) = guide p ∪ guide q := by
+theorem guide_union : guide (p ∪ q) A = guide p A ∪ guide q A := by
   ext z
   rw [ZFSet.mem_union]
   constructor

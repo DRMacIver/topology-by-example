@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -36,17 +36,17 @@ open CaptureEvents CapturePatterns
 /-- Simultaneous fusion over disjoint segments with any prescribed initial condition.
 Every positive projected answer on the actual prefixes is followed along the
 same fixed pattern. -/
-theorem Built.fuse (B : C.Built R Z d f δ) (I : C.Iter f i) (h : i ⊆ δ)
-    (Q : C.Route f i δ T) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
+theorem Mixing.fuse {K₀ : C.Iter f δ} (B : Mixing K₀) (I : C.Iter f i) (h : i ⊆ δ)
+    (Q : C.Route f i δ T) (hc : C.Sound f δ)
     (hT : T ∈ M.carrier) (ht : t ∈ T) (hs : C.Pattern i s)
     (hx : X ∈ M.carrier) (hsub : X ⊆ δ \ i) (hcnt : IsCountableIn M.carrier X)
     (hq : q ∈ I.poset.P) :
-    ∃ p ∈ B.iter.poset.P, restrict p i = q ∧ Matches i δ s p ∧ X ⊆ dom p ∧
-      ∀ G, IsGeneric B.iter.poset G → p ∈ G → Q.Advances s t G := by
-  have K := B.iter
+    ∃ p ∈ K₀.poset.P, restrict p i = q ∧ Matches i δ s p C.indices ∧ X ⊆ dom p ∧
+      ∀ G, IsGeneric K₀.poset G → p ∈ G → Q.Advances s t G := by
+  have K := K₀
   obtain ⟨A, D⟩ := Q.decisions I.book hT ht
   obtain ⟨L, S⟩ := Q.choices I.book hT ht
-  obtain ⟨y, hy, hys, hx', hd⟩ := D.cover hs hc hx (fun _ h ↦
+  obtain ⟨y, hy, hys, hx', hd⟩ := D.span I h hs hc hx (fun _ h ↦
     interval_sub (fun _ h ↦ h : i ⊆ i) K.sub (hsub h)) hcnt
   have hy' := System.restriction K.mem (show y ∈ (C.sys.tail I.mem).P from hy)
   obtain ⟨r, hr, hg, hf⟩ := B.mix_guide hy' (Route.instructions D S K hT ht hy)
@@ -75,6 +75,17 @@ theorem Built.fuse (B : C.Built R Z d f δ) (I : C.Iter f i) (h : i ⊆ δ)
     exact ZFSet.mem_inter.mpr ⟨hx' hk, (ZFSet.mem_sdiff.mp (hsub hk)).1⟩
   · intro G hG hp
     exact Route.advances D S K I.mem hs.fn hy hys hd hG (hG.upward hp hle.mem_right hle) hg hf
+
+/-- Specialization to iterations of fans. -/
+theorem Built.fuse {C : Plan M.carrier} (B : C.Built R Z d f δ)
+    (I : C.Iter f i) (h : i ⊆ δ)
+    (Q : C.Route f i δ T) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
+    (hT : T ∈ M.carrier) (ht : t ∈ T) (hs : C.Pattern i s)
+    (hx : X ∈ M.carrier) (hsub : X ⊆ δ \ i) (hcnt : IsCountableIn M.carrier X)
+    (hq : q ∈ I.poset.P) :
+    ∃ p ∈ B.iter.poset.P, restrict p i = q ∧ Matches i δ s p ∧ X ⊆ dom p ∧
+      ∀ G, IsGeneric B.iter.poset G → p ∈ G → Q.Advances s t G :=
+  B.mixing.fuse I h Q hc hT ht hs hx hsub hcnt hq
 
 end Plan
 

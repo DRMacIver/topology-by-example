@@ -29,84 +29,88 @@ open TransitiveModel
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {D B E F X s t v w p q i j k : ZFSet.{u}}
 
+variable {wide : Bool}
+
 /-- The properties of the family of assignments used for the iteration. -/
-structure System (V : Set ZFSet.{u}) [TransitiveModel V] (D B : ZFSet.{u}) : Prop where
+structure System (V : Set ZFSet.{u}) [TransitiveModel V] (D B : ZFSet.{u})
+    (wide : Bool := false) : Prop where
   coords : D ∈ V
   mem : B ∈ V
-  sub : B ⊆ assignments V D
+  sub : B ⊆ assignments V D wide
   coh : ∀ s ∈ B, ∀ t ∈ B, Coherent s t
   cover : ∀ X ∈ V, X ⊆ D → IsCountableIn V X → ∃ s ∈ B, X ⊆ dom s
 
 /-- The patterns on all the coordinates. -/
-def patterns (V : Set ZFSet.{u}) [TransitiveModel V] (D B : ZFSet.{u}) :=
-  ZFSet.sep (fun s ↦ ∀ t ∈ B, CoherentIn V D s t) (assignments V D)
+def patterns (V : Set ZFSet.{u}) [TransitiveModel V] (D B : ZFSet.{u}) (wide : Bool := false) :=
+  ZFSet.sep (fun s ↦ ∀ t ∈ B, CoherentIn V D s t) (assignments V D wide)
 
 /-- The patterns with support restricted to `E`. -/
-def onSet (V : Set ZFSet.{u}) [TransitiveModel V] (D B E : ZFSet.{u}) :=
-  ZFSet.sep (fun s ↦ dom s ⊆ E) (patterns V D B)
+def onSet (V : Set ZFSet.{u}) [TransitiveModel V] (D B E : ZFSet.{u}) (wide : Bool := false) :=
+  ZFSet.sep (fun s ↦ dom s ⊆ E) (patterns V D B wide)
 
 /-- The patterns form a set of the model. -/
-theorem patterns_mem (hD : D ∈ V) (hB : B ∈ V) : patterns V D B ∈ V :=
+theorem patterns_mem (hD : D ∈ V) (hB : B ∈ V) (wide : Bool := false) :
+    patterns V D B wide ∈ V :=
   sep_mem_of_definable (by zfdef [definable_coherentIn hD]) (assignments_mem hD)
 
 /-- The restricted patterns form a set of the model. -/
-theorem onSet_mem (hD : D ∈ V) (hB : B ∈ V) (hE : E ∈ V) : onSet V D B E ∈ V :=
-  sep_mem_of_definable (by zfdef) (patterns_mem hD hB)
+theorem onSet_mem (hD : D ∈ V) (hB : B ∈ V) (hE : E ∈ V) : onSet V D B E wide ∈ V :=
+  sep_mem_of_definable (by zfdef) (patterns_mem hD hB wide)
 
 /-- Characterisation by domain restriction. -/
-theorem mem_onSet : s ∈ onSet V D B E ↔ s ∈ patterns V D B ∧ dom s ⊆ E :=
+theorem mem_onSet : s ∈ onSet V D B E wide ↔ s ∈ patterns V D B wide ∧ dom s ⊆ E :=
   ZFSet.mem_sep
 
 namespace System
 
-variable (H : System V D B)
+variable (H : System V D B wide)
 include H
 
 /-- The conditions are precisely the assignments coherent with the given family. -/
 theorem mem_patterns :
-    s ∈ patterns V D B ↔ s ∈ assignments V D ∧ ∀ t ∈ B, Coherent s t := by
+    s ∈ patterns V D B wide ↔ s ∈ assignments V D wide ∧ ∀ t ∈ B, Coherent s t := by
   rw [patterns, ZFSet.mem_sep]
   exact and_congr_right fun hs ↦ forall_congr' fun t ↦ forall_congr' fun ht ↦
     coherentIn_iff H.coords hs (H.sub ht)
 
 /-- An anchor itself is a pattern. -/
-theorem anchor (hs : s ∈ B) : s ∈ patterns V D B :=
+theorem anchor (hs : s ∈ B) : s ∈ patterns V D B wide :=
   H.mem_patterns.mpr ⟨H.sub hs, H.coh s hs⟩
 
 /-- The domain of a pattern lies in `D`. -/
-theorem dom_subset (hs : s ∈ patterns V D B) : dom s ⊆ D :=
+theorem dom_subset (hs : s ∈ patterns V D B wide) : dom s ⊆ D :=
   dom_sub H.coords (H.mem_patterns.mp hs).1
 
 /-- Patterns are functions. -/
-theorem function (hs : s ∈ patterns V D B) : IsFunction s :=
+theorem function (hs : s ∈ patterns V D B wide) : IsFunction s :=
   ((mem_assignments H.coords).mp (H.mem_patterns.mp hs).1).2.2.1
 
-/-- The values of patterns are natural numbers. -/
-theorem value (hs : s ∈ patterns V D B) (h : ZFSet.pair i j ∈ s) : j ∈ ZFSet.omega :=
+/-- The values of patterns are guide indices. -/
+theorem value (hs : s ∈ patterns V D B wide) (h : ZFSet.pair i j ∈ s) : j ∈ letters V wide :=
   (ZFSet.pair_mem_prod.mp (((mem_assignments H.coords).mp (H.mem_patterns.mp hs).1).2.1 h)).2
 
 /-- Patterns are elements of the model. -/
-theorem internal (hs : s ∈ patterns V D B) : s ∈ V :=
-  trans (patterns_mem H.coords H.mem) hs
+theorem internal (hs : s ∈ patterns V D B wide) : s ∈ V :=
+  trans (patterns_mem H.coords H.mem wide) hs
 
 /-- The domain of a pattern is countable. -/
-theorem countable (hs : s ∈ patterns V D B) : IsCountableIn V (dom s) :=
+theorem countable (hs : s ∈ patterns V D B wide) : IsCountableIn V (dom s) :=
   ((mem_assignments H.coords).mp (H.mem_patterns.mp hs).1).2.2.2
 
 /-- The empty pattern. -/
-theorem empty : ∅ ∈ patterns V D B :=
+theorem empty : ∅ ∈ patterns V D B wide :=
   H.mem_patterns.mpr ⟨empty_mem_assignments H.coords, fun _ _ ↦ agree_empty.coherent⟩
 
 /-- Pairwise coherence of arbitrary patterns. -/
-theorem coherent (hs : s ∈ patterns V D B) (ht : t ∈ patterns V D B) : Coherent s t := by
+theorem coherent (hs : s ∈ patterns V D B wide) (ht : t ∈ patterns V D B wide) : Coherent s t := by
   obtain ⟨v, hv, hc⟩ := H.cover _ (dom_mem (H.internal hs)) (H.dom_subset hs) (H.countable hs)
   exact ((H.mem_patterns.mp hs).2 _ hv).trans ((H.mem_patterns.mp ht).2 _ hv).symm
     fun _ h ↦ hc (ZFSet.mem_inter.mp h).1
 
 /-- Restriction of a pattern is a pattern. -/
-theorem cut (hE : E ∈ V) (hs : s ∈ patterns V D B) : restrict s E ∈ patterns V D B := by
+theorem cut (hE : E ∈ V) (hs : s ∈ patterns V D B wide) : restrict s E ∈ patterns V D B wide := by
   obtain ⟨ha, h⟩ := H.mem_patterns.mp hs
-  have hr : restrict s E ∈ assignments V D := by
+  have hr : restrict s E ∈ assignments V D wide := by
     obtain ⟨hm, hp, hf, hc⟩ := (mem_assignments H.coords).mp ha
     refine (mem_assignments H.coords).mpr ⟨restrict_mem hm hE, fun _ hx ↦ hp
       (mem_restrict.mp hx).1, isFunction_restrict hf,
@@ -117,8 +121,8 @@ theorem cut (hE : E ∈ V) (hs : s ∈ patterns V D B) : restrict s E ∈ patter
     (fun _ h ↦ (mem_restrict.mp h).1) (fun _ h ↦ h)⟩
 
 /-- The union of agreeing patterns is a pattern. -/
-theorem union (hs : s ∈ patterns V D B) (ht : t ∈ patterns V D B) (ha : Agree s t) :
-    s ∪ t ∈ patterns V D B := by
+theorem union (hs : s ∈ patterns V D B wide) (ht : t ∈ patterns V D B wide) (ha : Agree s t) :
+    s ∪ t ∈ patterns V D B wide := by
   obtain ⟨hs', h⟩ := H.mem_patterns.mp hs
   obtain ⟨ht', h'⟩ := H.mem_patterns.mp ht
   exact H.mem_patterns.mpr ⟨union_assignment H.coords hs' ht' ha,
@@ -126,14 +130,14 @@ theorem union (hs : s ∈ patterns V D B) (ht : t ∈ patterns V D B) (ha : Agre
 
 /-- An assignment differing on only finitely many coordinates from a pattern on
 a larger domain is itself a pattern. -/
-theorem change (hs : s ∈ patterns V D B) (ht : t ∈ assignments V D)
-    (hd : dom t ⊆ dom s) (hc : Coherent t s) : t ∈ patterns V D B :=
+theorem change (hs : s ∈ patterns V D B wide) (ht : t ∈ assignments V D wide)
+    (hd : dom t ⊆ dom s) (hc : Coherent t s) : t ∈ patterns V D B wide :=
   H.mem_patterns.mpr ⟨ht, fun v hv ↦ hc.trans ((H.mem_patterns.mp hs).2 v hv)
     fun _ h ↦ hd (ZFSet.mem_inter.mp h).1⟩
 
 /-- There is a pattern on exactly the given countable set. -/
 theorem full (hX : X ∈ V) (hx : X ⊆ D) (hc : IsCountableIn V X) :
-    ∃ t ∈ patterns V D B, dom t = X := by
+    ∃ t ∈ patterns V D B wide, dom t = X := by
   obtain ⟨s, hs, hd⟩ := H.cover X hX hx hc
   refine ⟨_, H.cut hX (H.anchor hs), ?_⟩
   rw [dom_restrict]
@@ -141,9 +145,9 @@ theorem full (hX : X ∈ V) (hx : X ⊆ D) (hc : IsCountableIn V X) :
     fun h ↦ ZFSet.mem_inter.mpr ⟨hd h, h⟩⟩
 
 /-- A partial pattern extends to any countable larger domain. -/
-theorem extend (hs : s ∈ patterns V D B) (hX : X ∈ V) (hx : X ⊆ D)
+theorem extend (hs : s ∈ patterns V D B wide) (hX : X ∈ V) (hx : X ⊆ D)
     (hc : IsCountableIn V X) (hd : dom s ⊆ X) :
-    ∃ t ∈ patterns V D B, s ⊆ t ∧ dom t = X := by
+    ∃ t ∈ patterns V D B wide, s ⊆ t ∧ dom t = X := by
   obtain ⟨t, ht, hdt⟩ := H.full hX hx hc
   have hdiff := sdiff_mem hX (dom_mem (H.internal hs))
   have ha : Agree s (restrict t (X \ dom s)) := fun _ _ _ hk hl ↦
@@ -165,17 +169,17 @@ theorem extend (hs : s ∈ patterns V D B) (hX : X ∈ V) (hx : X ⊆ D)
       (pair_mem_restrict.mpr ⟨hj, ZFSet.mem_sdiff.mpr ⟨hi, hm⟩⟩))⟩
 
 /-- The empty pattern has support in any set. -/
-theorem empty_onSet (E : ZFSet.{u}) : ∅ ∈ onSet V D B E :=
+theorem empty_onSet (E : ZFSet.{u}) : ∅ ∈ onSet V D B E wide :=
   mem_onSet.mpr ⟨H.empty, fun _ h ↦ (ZFSet.notMem_empty _ (mem_dom.mp h).choose_spec).elim⟩
 
 /-- The pattern poset on the set of coordinates `E`. -/
 def poset (hE : E ∈ V) : ForcingPoset V :=
-  extensions (onSet_mem H.coords H.mem hE) (H.empty_onSet E)
+  extensions (onSet_mem (wide := wide) H.coords H.mem hE) (H.empty_onSet E)
 
 variable {H} {hE : E ∈ V}
 
 /-- Membership in the pattern poset. -/
-theorem mem_poset : s ∈ (H.poset hE).P ↔ s ∈ patterns V D B ∧ dom s ⊆ E :=
+theorem mem_poset : s ∈ (H.poset hE).P ↔ s ∈ patterns V D B wide ∧ dom s ⊆ E :=
   mem_onSet
 
 /-- A stronger pattern extends the graph. -/

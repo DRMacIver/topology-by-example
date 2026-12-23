@@ -54,17 +54,19 @@ theorem extensions_le {hX : X ∈ V} {he : ∅ ∈ X} :
     (extensions hX he).Le s t ↔ s ∈ X ∧ t ∈ X ∧ t ⊆ s :=
   Filling.pair_mem_pairSep
 
+variable {wide : Bool}
+
 /-- Conditions in the preparation over the coordinates in `D`. -/
-def families (V : Set ZFSet.{u}) [TransitiveModel V] (D : ZFSet.{u}) :=
-  ZFSet.sep (fun a ↦ ∀ s ∈ a, ∀ t ∈ a, CoherentIn V D s t) (ctbl V (assignments V D))
+def families (V : Set ZFSet.{u}) [TransitiveModel V] (D : ZFSet.{u}) (wide : Bool := false) :=
+  ZFSet.sep (fun a ↦ ∀ s ∈ a, ∀ t ∈ a, CoherentIn V D s t) (ctbl V (assignments V D wide))
 
 /-- The family of conditions is an internal set. -/
-theorem families_mem (hD : D ∈ V) : families V D ∈ V :=
+theorem families_mem (hD : D ∈ V) : families V D wide ∈ V :=
   sep_mem_of_definable (by zfdef [definable_coherentIn hD]) (ctbl_mem (assignments_mem hD))
 
 /-- A condition is countable and its members are pairwise coherent. -/
 theorem mem_families (hD : D ∈ V) :
-    a ∈ families V D ↔ a ∈ V ∧ a ⊆ assignments V D ∧ IsCountableIn V a ∧
+    a ∈ families V D wide ↔ a ∈ V ∧ a ⊆ assignments V D wide ∧ IsCountableIn V a ∧
       ∀ s ∈ a, ∀ t ∈ a, Coherent s t := by
   rw [families, ZFSet.mem_sep, mem_ctbl (assignments_mem hD)]
   constructor
@@ -74,28 +76,28 @@ theorem mem_families (hD : D ∈ V) :
     exact ⟨⟨hm, ha, hc⟩, fun s hs t ht ↦ (coherentIn_iff hD (ha hs) (ha ht)).mpr (h s hs t ht)⟩
 
 /-- The empty family is a condition. -/
-theorem empty_mem_families (hD : D ∈ V) : ∅ ∈ families V D :=
+theorem empty_mem_families (hD : D ∈ V) : ∅ ∈ families V D wide :=
   (mem_families hD).mpr ⟨empty_mem V, ZFSet.empty_subset _, isCountableIn_empty,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
 /-- The countably closed preparation, adding coherent assignments on the coordinates in `D`. -/
-def prep (hD : D ∈ V) : ForcingPoset V :=
-  extensions (families_mem hD) (empty_mem_families hD)
+def prep (hD : D ∈ V) (wide : Bool := false) : ForcingPoset V :=
+  extensions (families_mem (wide := wide) hD) (empty_mem_families hD)
 
 /-- The elements of the preparation poset. -/
 theorem mem_prep {hD : D ∈ V} :
-    a ∈ (prep hD).P ↔ a ∈ V ∧ a ⊆ assignments V D ∧ IsCountableIn V a ∧
+    a ∈ (prep hD wide).P ↔ a ∈ V ∧ a ⊆ assignments V D wide ∧ IsCountableIn V a ∧
       ∀ s ∈ a, ∀ t ∈ a, Coherent s t :=
   mem_families hD
 
 /-- Strengthening in the preparation means adding assignments. -/
 theorem prep_le {hD : D ∈ V} :
-    (prep hD).Le a b ↔ a ∈ (prep hD).P ∧ b ∈ (prep hD).P ∧ b ⊆ a :=
+    (prep hD wide).Le a b ↔ a ∈ (prep hD wide).P ∧ b ∈ (prep hD wide).P ∧ b ⊆ a :=
   extensions_le
 
 /-- Adjoin one assignment coherent with all the old assignments. -/
-theorem insert_prep {hD : D ∈ V} (ha : a ∈ (prep hD).P) (hs : s ∈ assignments V D)
-    (hcoh : ∀ t ∈ a, Coherent s t) : (prep hD).Le (insert s a) a := by
+theorem insert_prep {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (hs : s ∈ assignments V D wide)
+    (hcoh : ∀ t ∈ a, Coherent s t) : (prep hD wide).Le (insert s a) a := by
   obtain ⟨hm, hp, hc, h⟩ := mem_prep.mp ha
   have hx := trans (assignments_mem hD) hs
   refine prep_le.mpr ⟨mem_prep.mpr ⟨insert_mem hx hm, fun _ hx ↦
@@ -110,8 +112,8 @@ theorem insert_prep {hD : D ∈ V} (ha : a ∈ (prep hD).P) (hs : s ∈ assignme
   · exact h x hxs y hys
 
 /-- Two coherent families with coherent cross pairs are compatible. -/
-theorem union_prep {hD : D ∈ V} (ha : a ∈ (prep hD).P) (hb : b ∈ (prep hD).P)
-    (h : ∀ s ∈ a, ∀ t ∈ b, Coherent s t) : a ∪ b ∈ (prep hD).P := by
+theorem union_prep {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (hb : b ∈ (prep hD wide).P)
+    (h : ∀ s ∈ a, ∀ t ∈ b, Coherent s t) : a ∪ b ∈ (prep hD wide).P := by
   obtain ⟨hm, hp, hc, h₁⟩ := mem_prep.mp ha
   obtain ⟨hn, hq, hd, h₂⟩ := mem_prep.mp hb
   refine mem_prep.mpr ⟨union_mem hm hn, fun _ h ↦
@@ -122,8 +124,8 @@ theorem union_prep {hD : D ∈ V} (ha : a ∈ (prep hD).P) (hb : b ∈ (prep hD)
   exacts [h₁ s hs t ht, h s hs t ht, (h t ht s hs).symm, h₂ s hs t ht]
 
 /-- The compatibility criterion for preparation conditions. -/
-theorem prep_compat {hD : D ∈ V} (ha : a ∈ (prep hD).P) (hb : b ∈ (prep hD).P) :
-    (prep hD).Compat a b ↔ ∀ s ∈ a, ∀ t ∈ b, Coherent s t := by
+theorem prep_compat {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (hb : b ∈ (prep hD wide).P) :
+    (prep hD wide).Compat a b ↔ ∀ s ∈ a, ∀ t ∈ b, Coherent s t := by
   constructor
   · rintro ⟨p, hp, h₁, h₂⟩ s hs t ht
     exact (mem_prep.mp hp).2.2.2 s ((prep_le.mp h₁).2.2 hs) t ((prep_le.mp h₂).2.2 ht)
@@ -150,21 +152,22 @@ theorem mem_support : s ∈ support a ↔ ∃ t ∈ a, s ∈ dom t := by
 theorem support_mem (ha : a ∈ V) : support a ∈ V := dom_mem (sUnion_mem ha)
 
 /-- The support of a condition lies in the set of coordinates. -/
-theorem support_sub {hD : D ∈ V} (ha : a ∈ (prep hD).P) : support a ⊆ D := by
+theorem support_sub {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) : support a ⊆ D := by
   intro x hx
   obtain ⟨t, ht, hx⟩ := mem_support.mp hx
   exact dom_sub hD ((mem_prep.mp ha).2.1 ht) hx
 
 /-- A preparation condition has countable support. -/
-theorem support_countable {hD : D ∈ V} (ha : a ∈ (prep hD).P) : IsCountableIn V (support a) := by
+theorem support_countable {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) :
+    IsCountableIn V (support a) := by
   obtain ⟨hm, hp, hc, -⟩ := mem_prep.mp ha
   exact hasInjectionIn_dom_sUnion omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hm hc
     fun _ h ↦ ((mem_assignments hD).mp (hp h)).2.2.2
 
 /-- A countable family of pairwise compatible preparation conditions has a common extension. -/
 theorem sUnion_prep {hD : D ∈ V} (hp : X ∈ V) (hc : IsCountableIn V X)
-    (hs : X ⊆ (prep hD).P) (h : ∀ a ∈ X, ∀ b ∈ X, (prep hD).Compat a b) :
-    ZFSet.sUnion X ∈ (prep hD).P := by
+    (hs : X ⊆ (prep hD wide).P) (h : ∀ a ∈ X, ∀ b ∈ X, (prep hD wide).Compat a b) :
+    ZFSet.sUnion X ∈ (prep hD wide).P := by
   refine mem_prep.mpr ⟨sUnion_mem hp, fun s hs' ↦ ?_,
     isCountableIn_sUnion_of_isCountableIn hp hc (fun _ ha ↦ (mem_prep.mp (hs ha)).2.2.1),
     fun s hs' t ht' ↦ ?_⟩
@@ -175,22 +178,22 @@ theorem sUnion_prep {hD : D ∈ V} (hp : X ∈ V) (hc : IsCountableIn V X)
     exact (prep_compat (hs ha) (hs hb)).mp (h a ha b hb) s hs' t ht'
 
 /-- The preparation is countably closed. -/
-theorem prep_closed (hD : D ∈ V) : IsCountablyClosedIn V (prep hD) := by
+theorem prep_closed (hD : D ∈ V) (wide : Bool := false) : IsCountablyClosedIn V (prep hD wide) := by
   rw [isCountablyClosedIn_iff_isSigmaClosed]
   intro f hf hfun hd
-  have hr : ran f ⊆ (prep hD).P := by
+  have hr : ran f ⊆ (prep hD wide).P := by
     intro a ha
     obtain ⟨i, hi⟩ := mem_ran.mp ha
     exact (ZFSet.pair_mem_prod.mp (hfun.1 hi)).2
-  have hle {i j : ℕ} (hij : i ≤ j) : (prep hD).Le (apply f (zfNat j)) (apply f (zfNat i)) := by
+  have hle {i j : ℕ} (hij : i ≤ j) : (prep hD wide).Le (apply f (zfNat j)) (apply f (zfNat i)) := by
     induction j, hij using Nat.le_induction with
-    | base => exact (prep hD).le_refl _ (hd i).mem_right
+    | base => exact (prep hD wide).le_refl _ (hd i).mem_right
     | succ j _ ih => exact (hd j).trans ih
   have hm {a} (ha : a ∈ ran f) : ∃ i : ℕ, apply f (zfNat i) = a := by
     obtain ⟨i, hi⟩ := mem_ran.mp ha
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (hfun.1 hi)).1
     exact ⟨m, apply_eq_of_mem (isFunction_of_isFunc hfun) hi⟩
-  have hu : ZFSet.sUnion (ran f) ∈ (prep hD).P := by
+  have hu : ZFSet.sUnion (ran f) ∈ (prep hD wide).P := by
     refine sUnion_prep (ran_mem hf) (hasInjectionIn_ran_of_func omega_mem hf hfun) hr ?_
     intro a ha b hb
     obtain ⟨i, rfl⟩ := hm ha

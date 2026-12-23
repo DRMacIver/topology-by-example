@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CapturePure.ProjectedDecision
+public import TopologyByExample.Forcing.CapturePure.Frozen
 
 /-!
 # Evaluating events along one pattern
@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d A X y v z : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -52,7 +52,7 @@ variable {I : C.Iter f i} {J : C.Iter f j}
 
 /-- A single pattern covering the deciding antichain suffices for all positive answers. -/
 theorem Decision.forces_iff (D : I.Decision E t A) (hs : IsFunction s)
-    (hy : y ∈ (C.sys.tail I.mem).P) (hys : y ⊆ s) (hd : support (ran A) ⊆ dom y)
+    (hy : y ∈ (C.sys.tail I.mem).P) (hys : y ⊆ s) (hd : Spans (ran A) y)
     (hE : Code I.augmented T E) :
     CaptureEvents.Forces I.augmented E (ZFSet.pair p y) t ↔ I.Supported s E p t := by
   refine ⟨fun h ↦ ⟨y, hy, hys, h⟩, fun h v hv hl ↦ ?_⟩
@@ -74,7 +74,7 @@ theorem Supported.excludes (h : I.Supported s E p t) (hs : IsFunction s)
 
 /-- A prefix generic filter chooses exactly one side of a decision over a pattern. -/
 theorem seen_opposite (I : C.Iter f i) (hG : IsGeneric I.poset G) (hs : C.Pattern i s)
-    (hc : HasCCC V (C.sys.poset C.sys.coords)) (hT : T ∈ V) (ht : t ∈ T)
+    (hc : C.Sound f i) (hT : T ∈ V) (ht : t ∈ T)
     (hE : Code I.augmented T E) :
     I.Seen s (opposite I.augmented T E) G t ↔ ¬ I.Seen s E G t := by
   constructor
@@ -82,8 +82,8 @@ theorem seen_opposite (I : C.Iter f i) (hG : IsGeneric I.poset G) (hs : C.Patter
     exact h'.excludes hs.fn hE (hG.toIsFilter.compat hp hq) h
   intro hn
   obtain ⟨A, D⟩ := I.decision hE.mem (trans hT ht)
-  obtain ⟨y, hy, hys, hd⟩ := hs.decisions D hc
-  obtain ⟨p, hp, w, ha, hw⟩ := D.hit hy hd hG
+  obtain ⟨y, hy, hys, hd⟩ := hs.spans D hc
+  obtain ⟨p, hp, w, ha, hw⟩ := D.hit_span hy hd hG
   have hpw := D.max.1.1 ha
   have hw' := (ZFSet.pair_mem_prod.mp hpw).2
   have hws : w ⊆ s := fun _ h ↦ hys (hw h)

@@ -34,31 +34,35 @@ open TreePoset (ctbl ctbl_mem mem_ctbl)
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {D X a b s t v e C x y : ZFSet.{u}} {hD : D ∈ V}
 
+variable {wide : Bool}
+
 /-- The product order on families and distinguished assignments. -/
-def pairOrder (hD : D ∈ V) :=
-  prodPoset (prep hD) (extensions (assignments_mem hD) (empty_mem_assignments hD))
+def pairOrder (hD : D ∈ V) (wide : Bool := false) :=
+  prodPoset (prep hD wide)
+    (extensions (assignments_mem (wide := wide) hD) (empty_mem_assignments hD))
 
 /-- A distinguished assignment covering all the support of a preparation condition. -/
-structure Marked (hD : D ∈ V) (a s : ZFSet.{u}) : Prop where
-  family : a ∈ (prep hD).P
-  assignment : s ∈ assignments V D
+structure Marked (hD : D ∈ V) (a s : ZFSet.{u}) (wide : Bool := false) : Prop where
+  family : a ∈ (prep hD wide).P
+  assignment : s ∈ assignments V D wide
   covers : ∀ t ∈ a, dom t ⊆ dom s
   coherent : ∀ t ∈ a, Coherent s t
 
 /-- The suborder of the product satisfying the coverage and coherence conditions. -/
-def marked (hD : D ∈ V) :=
+def marked (hD : D ∈ V) (wide : Bool := false) :=
   ZFSet.pairSep (fun a s ↦ ∀ t ∈ a, dom t ⊆ dom s ∧ CoherentIn V D s t)
-    (prep hD).P (assignments V D)
+    (prep hD wide).P (assignments V D wide)
 
 /-- The set of marked conditions is internal. -/
-theorem marked_mem (hD : D ∈ V) : marked hD ∈ V :=
-  pairSep_mem (by zfdef [definable_coherentIn hD]) (prep hD).P_mem (assignments_mem hD)
+theorem marked_mem (hD : D ∈ V) (wide : Bool := false) : marked hD wide ∈ V :=
+  pairSep_mem (by zfdef [definable_coherentIn hD]) (prep hD wide).P_mem (assignments_mem hD)
 
 /-- Marked conditions are pairs in the product order. -/
-theorem marked_sub (hD : D ∈ V) : marked hD ⊆ (pairOrder hD).P := Filling.pairSep_subset
+theorem marked_sub (hD : D ∈ V) (wide : Bool := false) :
+    marked hD wide ⊆ (pairOrder hD wide).P := Filling.pairSep_subset
 
 /-- Characterisation of marked pairs. -/
-theorem mem_marked : ZFSet.pair a s ∈ marked hD ↔ Marked hD a s := by
+theorem mem_marked : ZFSet.pair a s ∈ marked hD wide ↔ Marked hD a s wide := by
   rw [marked, Filling.pair_mem_pairSep]
   constructor
   · rintro ⟨ha, hs, h⟩
@@ -69,21 +73,21 @@ theorem mem_marked : ZFSet.pair a s ∈ marked hD ↔ Marked hD a s := by
       (coherentIn_iff hD h.assignment ((mem_prep.mp h.family).2.1 ht)).mpr (h.coherent t ht)⟩⟩
 
 /-- Eliminate an arbitrary element of the marked order. -/
-theorem marked_cases (hx : x ∈ marked hD) :
-    ∃ a s, x = ZFSet.pair a s ∧ Marked hD a s := by
-  obtain ⟨a, -, s, -, rfl⟩ := ZFSet.mem_prod.mp (marked_sub hD hx)
+theorem marked_cases (hx : x ∈ marked hD wide) :
+    ∃ a s, x = ZFSet.pair a s ∧ Marked hD a s wide := by
+  obtain ⟨a, -, s, -, rfl⟩ := ZFSet.mem_prod.mp (marked_sub hD wide hx)
   exact ⟨a, s, rfl, mem_marked.mp hx⟩
 
 /-- The order on two marked conditions is coordinatewise reverse inclusion. -/
-theorem Marked.le_iff (h : Marked hD a s) (h' : Marked hD b t) :
-    (pairOrder hD).Le (ZFSet.pair b t) (ZFSet.pair a s) ↔ a ⊆ b ∧ s ⊆ t := by
+theorem Marked.le_iff (h : Marked hD a s wide) (h' : Marked hD b t wide) :
+    (pairOrder hD wide).Le (ZFSet.pair b t) (ZFSet.pair a s) ↔ a ⊆ b ∧ s ⊆ t := by
   rw [pairOrder, prodPoset_le_iff, prep_le, extensions_le]
   exact ⟨fun h ↦ ⟨h.1.2.2, h.2.2.2⟩, fun hl ↦
     ⟨⟨h'.family, h.family, hl.1⟩, h'.assignment, h.assignment, hl.2⟩⟩
 
 /-- Any assignment coherent with a family extends to a distinguished assignment. -/
-theorem exists_marked (ha : a ∈ (prep hD).P) (hs : s ∈ assignments V D)
-    (hc : ∀ t ∈ a, Coherent s t) : ∃ v, Marked hD a v ∧ s ⊆ v := by
+theorem exists_marked (ha : a ∈ (prep hD wide).P) (hs : s ∈ assignments V D wide)
+    (hc : ∀ t ∈ a, Coherent s t) : ∃ v, Marked hD a v wide ∧ s ⊆ v := by
   obtain ⟨t, ht, hd⟩ := exists_prep_anchor ha
   have hx := mem_prep.mp ht.mem_left
   have hta := hx.2.1 (ZFSet.mem_insert t a)
@@ -95,12 +99,12 @@ theorem exists_marked (ha : a ∈ (prep hD).P) (hs : s ∈ assignments V D)
     exact (hx.2.2.2 t (ZFSet.mem_insert _ _) v (ZFSet.mem_insert_of_mem _ hv)).overlay (hc v hv)
 
 /-- Every preparation condition admits a distinguished assignment. -/
-theorem exists_mark (ha : a ∈ (prep hD).P) : ∃ v, Marked hD a v := by
+theorem exists_mark (ha : a ∈ (prep hD wide).P) : ∃ v, Marked hD a v wide := by
   obtain ⟨v, h, -⟩ := exists_marked ha (empty_mem_assignments hD) (fun _ _ ↦ agree_empty.coherent)
   exact ⟨v, h⟩
 
 /-- The distinguished assignment can be adjoined to the preparation. -/
-theorem Marked.insert (h : Marked hD a s) : (prep hD).Le (insert s a) a :=
+theorem Marked.insert (h : Marked hD a s wide) : (prep hD wide).Le (insert s a) a :=
   insert_prep h.family h.assignment h.coherent
 
 /-- Overwriting the distinguished assignment with a finite edit preserves markedness. -/
@@ -135,8 +139,8 @@ theorem Marked.restore (h : Marked hD a s) (h' : Marked hD b t)
 
 /-- The union of a countable family of agreeing assignments is an assignment. -/
 theorem sUnion_assignment (hD : D ∈ V) (hm : X ∈ V) (hc : IsCountableIn V X)
-    (hs : X ⊆ assignments V D) (h : ∀ s ∈ X, ∀ t ∈ X, Agree s t) :
-    ZFSet.sUnion X ∈ assignments V D := by
+    (hs : X ⊆ assignments V D wide) (h : ∀ s ∈ X, ∀ t ∈ X, Agree s t) :
+    ZFSet.sUnion X ∈ assignments V D wide := by
   refine (mem_assignments hD).mpr ⟨sUnion_mem hm, fun z hz ↦ ?_, ⟨fun z hz ↦ ?_, ?_⟩,
     hasInjectionIn_dom_sUnion omega_mem (isCardinalIn_alephNatIn 0) (fun _ h ↦ h) hm hc
       (fun _ hx ↦ ((mem_assignments hD).mp (hs hx)).2.2.2)⟩
@@ -150,33 +154,34 @@ theorem sUnion_assignment (hD : D ∈ V) (hm : X ∈ V) (hc : IsCountableIn V X)
     exact h _ hs _ ht i j k hj hk
 
 /-- A chain in the marked order. -/
-structure MarkedChain (hD : D ∈ V) (C : ZFSet.{u}) : Prop where
-  countable : C ∈ ctbl V (marked hD)
-  linear : ∀ x ∈ C, ∀ y ∈ C, (pairOrder hD).Le x y ∨ (pairOrder hD).Le y x
+structure MarkedChain (hD : D ∈ V) (C : ZFSet.{u}) (wide : Bool := false) : Prop where
+  countable : C ∈ ctbl V (marked hD wide)
+  linear : ∀ x ∈ C, ∀ y ∈ C, (pairOrder hD wide).Le x y ∨ (pairOrder hD wide).Le y x
 
 namespace MarkedChain
 
-variable (H : MarkedChain hD C)
+variable (H : MarkedChain hD C wide)
 include H
 
 /-- Each member of a chain is marked. -/
-theorem member (h : ZFSet.pair a s ∈ C) : Marked hD a s :=
-  mem_marked.mp (((mem_ctbl (marked_mem hD)).mp H.countable).2.1 h)
+theorem member (h : ZFSet.pair a s ∈ C) : Marked hD a s wide :=
+  mem_marked.mp (((mem_ctbl (marked_mem hD wide)).mp H.countable).2.1 h)
 
 /-- The union condition is marked. -/
-theorem limit : Marked hD (ZFSet.sUnion (dom C)) (ZFSet.sUnion (ran C)) := by
-  obtain ⟨hm, -, hc⟩ := (mem_ctbl (marked_mem hD)).mp H.countable
-  have hs : dom C ⊆ (prep hD).P := fun _ h ↦ (H.member (mem_dom.mp h).choose_spec).family
-  have ht : ran C ⊆ assignments V D := fun _ h ↦ (H.member (mem_ran.mp h).choose_spec).assignment
-  have ha : ZFSet.sUnion (dom C) ∈ (prep hD).P := by
+theorem limit : Marked hD (ZFSet.sUnion (dom C)) (ZFSet.sUnion (ran C)) wide := by
+  obtain ⟨hm, -, hc⟩ := (mem_ctbl (marked_mem hD wide)).mp H.countable
+  have hs : dom C ⊆ (prep hD wide).P := fun _ h ↦ (H.member (mem_dom.mp h).choose_spec).family
+  have ht : ran C ⊆ assignments V D wide :=
+    fun _ h ↦ (H.member (mem_ran.mp h).choose_spec).assignment
+  have ha : ZFSet.sUnion (dom C) ∈ (prep hD wide).P := by
     refine sUnion_prep (dom_mem hm) (dom_countable hm hc) hs ?_
     intro a ha b hb
     obtain ⟨s, has⟩ := mem_dom.mp ha
     obtain ⟨t, hbt⟩ := mem_dom.mp hb
     rcases H.linear _ has _ hbt with h | h
-    · exact ⟨a, hs ha, (prep hD).le_refl _ (hs ha), (prodPoset_le_iff.mp h).1⟩
-    · exact ⟨b, hs hb, (prodPoset_le_iff.mp h).1, (prep hD).le_refl _ (hs hb)⟩
-  have hv : ZFSet.sUnion (ran C) ∈ assignments V D := by
+    · exact ⟨a, hs ha, (prep hD wide).le_refl _ (hs ha), (prodPoset_le_iff.mp h).1⟩
+    · exact ⟨b, hs hb, (prodPoset_le_iff.mp h).1, (prep hD wide).le_refl _ (hs hb)⟩
+  have hv : ZFSet.sUnion (ran C) ∈ assignments V D wide := by
     refine sUnion_assignment hD (ran_mem hm) (ran_countable hm hc) ht ?_
     intro s h₁ t h₂ i j k hj hk
     obtain ⟨a, has⟩ := mem_ran.mp h₁
@@ -204,8 +209,8 @@ theorem limit : Marked hD (ZFSet.sUnion (dom C)) (ZFSet.sUnion (ran C)) := by
 
 /-- The union extends every member of the chain. -/
 theorem limit_le (hx : x ∈ C) :
-    (pairOrder hD).Le (ZFSet.pair (ZFSet.sUnion (dom C)) (ZFSet.sUnion (ran C))) x := by
-  obtain ⟨a, s, rfl, h⟩ := marked_cases (((mem_ctbl (marked_mem hD)).mp H.countable).2.1 hx)
+    (pairOrder hD wide).Le (ZFSet.pair (ZFSet.sUnion (dom C)) (ZFSet.sUnion (ran C))) x := by
+  obtain ⟨a, s, rfl, h⟩ := marked_cases (((mem_ctbl (marked_mem hD wide)).mp H.countable).2.1 hx)
   exact (h.le_iff H.limit).mpr
     ⟨fun _ h ↦ ZFSet.mem_sUnion.mpr ⟨a, mem_dom.mpr ⟨s, hx⟩, h⟩,
       fun _ h ↦ ZFSet.mem_sUnion.mpr ⟨s, mem_ran.mpr ⟨a, hx⟩, h⟩⟩
@@ -213,9 +218,10 @@ theorem limit_le (hx : x ∈ C) :
 end MarkedChain
 
 /-- Countable chains in the marked order have lower bounds. -/
-theorem marked_closed (hD : D ∈ V) : Closed (pairOrder hD) (marked hD) := by
+theorem marked_closed (hD : D ∈ V) (wide : Bool := false) :
+    Closed (pairOrder hD wide) (marked hD wide) := by
   intro C hC hlin
-  have H : MarkedChain hD C := ⟨hC, hlin⟩
+  have H : MarkedChain hD C wide := ⟨hC, hlin⟩
   exact ⟨_, mem_marked.mpr H.limit, fun _ hx ↦ H.limit_le hx⟩
 
 end TopologyByExample.Forcing.CapturePatterns

@@ -30,6 +30,8 @@ open TransitiveModel
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {D E X s t v a b e i j k : ZFSet.{u}}
 
+variable {wide : Bool} {Y : ZFSet.{u}}
+
 /-- Choose the value from the first assignment with this coordinate. -/
 def First (a e i j : ZFSet.{u}) : Prop :=
   (j = ∅ ∧ ∀ s ∈ a, i ∉ dom s) ∨
@@ -37,20 +39,21 @@ def First (a e i j : ZFSet.{u}) : Prop :=
       ∀ t ∈ a, ∀ m ∈ n, ZFSet.pair t m ∈ e → i ∉ dom t
 
 /-- The graph of the first available choice on `X`. -/
-def priority (X a e : ZFSet.{u}) :=
-  ZFSet.pairSep (First a e) X ZFSet.omega
+def priority (X a e : ZFSet.{u}) (Y : ZFSet.{u} := ZFSet.omega) :=
+  ZFSet.pairSep (First a e) X Y
 
 /-- The graph is internal. -/
-theorem priority_mem (hX : X ∈ V) (ha : a ∈ V) (he : e ∈ V) : priority X a e ∈ V :=
-  pairSep_mem (by unfold First; zfdef) hX omega_mem
+theorem priority_mem (hY : Y ∈ V) (hX : X ∈ V) (ha : a ∈ V) (he : e ∈ V) :
+    priority X a e Y ∈ V :=
+  pairSep_mem (by unfold First; zfdef) hX hY
 
 /-- Characterisation by the first available choice. -/
-theorem mem_priority : ZFSet.pair i j ∈ priority X a e ↔
-    i ∈ X ∧ j ∈ ZFSet.omega ∧ First a e i j := Filling.pair_mem_pairSep
+theorem mem_priority : ZFSet.pair i j ∈ priority X a e Y ↔
+    i ∈ X ∧ j ∈ Y ∧ First a e i j := Filling.pair_mem_pairSep
 
 /-- Every coordinate has a first value. -/
-theorem first_exists {hD : D ∈ V} (ha : a ∈ (prep hD).P) (he : IsInjection a ZFSet.omega e)
-    (i : ZFSet.{u}) : ∃ j ∈ ZFSet.omega, First a e i j := by
+theorem first_exists {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (he : IsInjection a ZFSet.omega e)
+    (i : ZFSet.{u}) : ∃ j ∈ letters V wide, First a e i j := by
   classical
   by_cases h : ∃ s ∈ a, i ∈ dom s
   · let P (n : ℕ) := ∃ s ∈ a, ZFSet.pair s (zfNat n) ∈ e ∧ i ∈ dom s
@@ -68,10 +71,10 @@ theorem first_exists {hD : D ∈ V} (ha : a ∈ (prep hD).P) (he : IsInjection a
     intro t ht m hm he' hi'
     obtain ⟨l, rfl⟩ := mem_omega_iff.mp (ZFSet.pair_mem_prod.mp (he.1.1 he')).2
     exact Nat.find_min hn ((zfNat_mem_zfNat_iff _ _).mp hm) ⟨t, ht, he', hi'⟩
-  · exact ⟨_, zfNat_mem_omega 0, .inl ⟨rfl, fun s hs hi ↦ h ⟨s, hs, hi⟩⟩⟩
+  · exact ⟨_, omega_subset_letters (zfNat_mem_omega 0), .inl ⟨rfl, fun s hs hi ↦ h ⟨s, hs, hi⟩⟩⟩
 
 /-- Injective numbering makes the first value unique. -/
-theorem first_unique {hD : D ∈ V} (ha : a ∈ (prep hD).P) (he : IsInjection a ZFSet.omega e)
+theorem first_unique {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (he : IsInjection a ZFSet.omega e)
     (hj : First a e i j) (hk : First a e i k) : j = k := by
   rcases hj with ⟨rfl, h⟩ | ⟨s, hs, m, hm, hsm, hj, hs'⟩ <;>
     rcases hk with ⟨rfl, h'⟩ | ⟨t, ht, n, hn, htn, hk, ht'⟩
@@ -87,8 +90,8 @@ theorem first_unique {hD : D ∈ V} (ha : a ∈ (prep hD).P) (he : IsInjection a
     · exact (hs' t ht _ ((zfNat_mem_zfNat_iff _ _).mpr h) htn (mem_dom.mpr ⟨_, hk⟩)).elim
 
 /-- The graph gives a total function on the prescribed domain. -/
-theorem priority_func {hD : D ∈ V} (ha : a ∈ (prep hD).P) (he : IsInjection a ZFSet.omega e) :
-    ZFSet.IsFunc X ZFSet.omega (priority X a e) := by
+theorem priority_func {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (he : IsInjection a ZFSet.omega e) :
+    ZFSet.IsFunc X (letters V wide) (priority X a e (letters V wide)) := by
   refine ⟨Filling.pairSep_subset, fun i hi ↦ ?_⟩
   obtain ⟨j, hj, h⟩ := first_exists ha he i
   exact ⟨j, mem_priority.mpr ⟨hi, hj, h⟩, fun k hk ↦
@@ -97,7 +100,7 @@ theorem priority_func {hD : D ∈ V} (ha : a ∈ (prep hD).P) (he : IsInjection 
 private def earlier (a e s : ZFSet.{u}) (n : ℕ) :=
   {i | ∃ t ∈ a, ∃ m ∈ zfNat n, ZFSet.pair t m ∈ e ∧ i ∈ clashes t s}
 
-private theorem earlier_finite {hD : D ∈ V} (ha : a ∈ (prep hD).P)
+private theorem earlier_finite {hD : D ∈ V} (ha : a ∈ (prep hD wide).P)
     (he : IsInjection a ZFSet.omega e) (hs : s ∈ a) (n : ℕ) :
     (earlier a e s n).Finite := by
   induction n with
@@ -121,8 +124,9 @@ private theorem earlier_finite {hD : D ∈ V} (ha : a ∈ (prep hD).P)
       · exact ⟨r, hr, m, hm, hr', hi⟩
 
 /-- Coherence of the graph with every old assignment. -/
-theorem priority_coherent {hD : D ∈ V} (ha : a ∈ (prep hD).P)
-    (he : IsInjection a ZFSet.omega e) (hs : s ∈ a) : Coherent (priority X a e) s := by
+theorem priority_coherent {hD : D ∈ V} (ha : a ∈ (prep hD wide).P)
+    (he : IsInjection a ZFSet.omega e) (hs : s ∈ a) :
+    Coherent (priority X a e (letters V wide)) s := by
   obtain ⟨n, hsn, -⟩ := he.1.2 s hs
   have hn := (ZFSet.pair_mem_prod.mp (he.1.1 hsn)).2
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
@@ -137,20 +141,20 @@ theorem priority_coherent {hD : D ∈ V} (ha : a ∈ (prep hD).P)
     htm, ⟨j, k, hj', hk, hne⟩⟩
 
 /-- A condition can be extended by an assignment on any countable set of coordinates. -/
-theorem exists_prep_cover {hD : D ∈ V} (ha : a ∈ (prep hD).P) (hX : X ∈ V)
+theorem exists_prep_cover {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) (hX : X ∈ V)
     (hs : X ⊆ D) (hc : IsCountableIn V X) :
-    ∃ s, (prep hD).Le (insert s a) a ∧ dom s = X := by
+    ∃ s, (prep hD wide).Le (insert s a) a ∧ dom s = X := by
   obtain ⟨hm, -, ⟨e, he, hi⟩, -⟩ := mem_prep.mp ha
-  have hf : ZFSet.IsFunc X ZFSet.omega (priority X a e) := priority_func ha hi
-  have hp : priority X a e ∈ assignments V X :=
-    (mem_assignments hX).mpr ⟨priority_mem hX hm he, hf.1, isFunction_of_isFunc hf,
+  have hf : ZFSet.IsFunc X (letters V wide) (priority X a e (letters V wide)) := priority_func ha hi
+  have hp : priority X a e (letters V wide) ∈ assignments V X wide :=
+    (mem_assignments hX).mpr ⟨priority_mem letters_mem hX hm he, hf.1, isFunction_of_isFunc hf,
       (dom_eq_of_isFunc hf).symm ▸ hc⟩
   exact ⟨_, insert_prep ha (assignments_mono hX hD hs hp)
     (fun _ ht ↦ priority_coherent ha hi ht), dom_eq_of_isFunc hf⟩
 
 /-- A condition can cover its entire support by one of its members. -/
-theorem exists_prep_anchor {hD : D ∈ V} (ha : a ∈ (prep hD).P) :
-    ∃ s, (prep hD).Le (insert s a) a ∧ dom s = support a :=
+theorem exists_prep_anchor {hD : D ∈ V} (ha : a ∈ (prep hD wide).P) :
+    ∃ s, (prep hD wide).Le (insert s a) a ∧ dom s = support a :=
   exists_prep_cover ha (support_mem (mem_prep.mp ha).1) (support_sub ha) (support_countable ha)
 
 end TopologyByExample.Forcing.CapturePatterns

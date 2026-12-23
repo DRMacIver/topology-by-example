@@ -115,11 +115,11 @@ theorem overlay_sub_def : Definable3 V (fun s e t ↦ overlay s e ⊆ t) := by
       h (ZFSet.mem_union.mpr (.inr (ZFSet.mem_sdiff.mpr ⟨hs, hn⟩)))⟩
 
 /-- The overlay of assignments is an assignment. -/
-theorem overlay_assignment (hD : D ∈ V) (hs : s ∈ assignments V D)
-    (he : e ∈ assignments V D) : overlay s e ∈ assignments V D := by
+theorem overlay_assignment {wide : Bool} (hD : D ∈ V) (hs : s ∈ assignments V D wide)
+    (he : e ∈ assignments V D wide) : overlay s e ∈ assignments V D wide := by
   obtain ⟨hsm, hsp, hsf, hsc⟩ := (mem_assignments hD).mp hs
   have hrem := sdiff_mem hsm (restrict_mem hsm (dom_mem (trans (assignments_mem hD) he)))
-  have hr : s \ restrict s (dom e) ∈ assignments V D := by
+  have hr : s \ restrict s (dom e) ∈ assignments V D wide := by
     refine (mem_assignments hD).mpr ⟨hrem, fun _ h ↦ hsp (ZFSet.mem_sdiff.mp h).1,
       ⟨fun x h ↦ hsf.1 x (ZFSet.mem_sdiff.mp h).1, fun i j k h h' ↦
         hsf.2 i j k (ZFSet.mem_sdiff.mp h).1 (ZFSet.mem_sdiff.mp h').1⟩,
@@ -213,7 +213,7 @@ theorem System.full_countable (H : System V D B) (hE : E ∈ V) (hd : E ⊆ D)
   obtain ⟨s, hs, hse⟩ := H.full hE hd hc
   have hsm := H.internal hs
   have he := edits_mem H.coords
-  have hS := patterns_mem H.coords H.mem
+  have hS := patterns_mem (wide := false) H.coords H.mem
   let U := ZFSet.sep (fun e ↦ dom e ⊆ E) (edits V D)
   have hU : U ∈ V := sep_mem_of_definable (by zfdef) he
   let X := ZFSet.sep (fun t ↦ dom t = E) (patterns V D B)

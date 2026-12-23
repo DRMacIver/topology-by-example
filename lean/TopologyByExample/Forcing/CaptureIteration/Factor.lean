@@ -45,7 +45,7 @@ theorem mem_of_compat (hG : IsGeneric P G) (hp : p ∈ P.P)
 
 namespace Plan.Iter
 
-variable {M : CTM.{u}} {C : Plan M.carrier}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
 variable (I : C.Iter f i) (J : C.Iter f j)
 
 /-- A ground-model dense set is still dense in the quotient in the sense that

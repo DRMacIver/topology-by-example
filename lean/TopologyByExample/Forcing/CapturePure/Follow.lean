@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c x : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -83,21 +83,46 @@ end Thread
 
 /-- Fuse a sequence of events along any nondecreasing sequence of proper cuts.
 The first supported answer is given by a prescribed initial condition. -/
-theorem Built.follow (B : C.Built R Z d f δ) (I : C.Iter f i) (h : i ⊆ δ)
+theorem Mixing.follow {K₀ : C.Iter f δ} (B : Mixing K₀) (I : C.Iter f i) (h : i ⊆ δ)
+    (H : Thread K₀ i x T e) (hc : C.Sound f δ)
+    (hT : T ∈ M.carrier) (ht : t ∈ T) (hs : C.Pattern i s)
+    (hx : X ∈ M.carrier) (hsub : X ⊆ δ \ i) (hcnt : IsCountableIn M.carrier X)
+    (hq : q ∈ I.poset.P) (h₀ : I.Supported s (e ∅) q t) (hstep : H.Propagates s t) :
+    ∃ p ∈ K₀.poset.P, restrict p i = q ∧ Matches i δ s p C.indices ∧ X ⊆ dom p ∧
+      ∀ G, IsGeneric K₀.poset G → p ∈ G → H.Along s t G := by
+  obtain ⟨p, hp, he, hm, hd, ha⟩ := B.fuse I h H.route hc hT ht hs hx hsub hcnt hq
+  refine ⟨p, hp, he, hm, hd, fun G hG hpg ↦ H.along I hG ?_ hstep (ha G hG hpg)⟩
+  have hg := K₀.cut_mem_project I h hG hpg
+  rw [he] at hg
+  exact ⟨q, hg, h₀⟩
+
+/-- The version with ordinary implications between the augmented events. -/
+theorem Mixing.follow_events {K₀ : C.Iter f δ} (B : Mixing K₀) (I : C.Iter f i) (h : i ⊆ δ)
+    (H : Thread K₀ i x T e) (hc : C.Sound f δ)
+    (hT : T ∈ M.carrier) (ht : t ∈ T) (hs : C.Pattern i s)
+    (hx : X ∈ M.carrier) (hsub : X ⊆ δ \ i) (hcnt : IsCountableIn M.carrier X)
+    (hq : q ∈ I.poset.P) (h₀ : I.Supported s (e ∅) q t)
+    (hstep : ∀ n, ∀ hn : n ∈ ZFSet.omega, ∀ G, IsGeneric (H.atCut hn).augmented G →
+      Happens (e n) G t →
+      Happens (C.rho f (apply x n) (apply x (insert n n)) T (e (insert n n))) G t) :
+    ∃ p ∈ K₀.poset.P, restrict p i = q ∧ Matches i δ s p C.indices ∧ X ⊆ dom p ∧
+      ∀ G, IsGeneric K₀.poset G → p ∈ G → H.Along s t G :=
+  B.follow I h H hc hT ht hs hx hsub hcnt hq h₀ (H.propagates hT ht hstep)
+
+/-- Specialization to iterations of fans. -/
+theorem Built.follow {C : Plan M.carrier} (B : C.Built R Z d f δ)
+    (I : C.Iter f i) (h : i ⊆ δ)
     (H : Thread B.iter i x T e) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
     (hT : T ∈ M.carrier) (ht : t ∈ T) (hs : C.Pattern i s)
     (hx : X ∈ M.carrier) (hsub : X ⊆ δ \ i) (hcnt : IsCountableIn M.carrier X)
     (hq : q ∈ I.poset.P) (h₀ : I.Supported s (e ∅) q t) (hstep : H.Propagates s t) :
     ∃ p ∈ B.iter.poset.P, restrict p i = q ∧ Matches i δ s p ∧ X ⊆ dom p ∧
-      ∀ G, IsGeneric B.iter.poset G → p ∈ G → H.Along s t G := by
-  obtain ⟨p, hp, he, hm, hd, ha⟩ := B.fuse I h H.route hc hT ht hs hx hsub hcnt hq
-  refine ⟨p, hp, he, hm, hd, fun G hG hpg ↦ H.along I hG ?_ hstep (ha G hG hpg)⟩
-  have hg := B.iter.cut_mem_project I h hG hpg
-  rw [he] at hg
-  exact ⟨q, hg, h₀⟩
+      ∀ G, IsGeneric B.iter.poset G → p ∈ G → H.Along s t G :=
+  B.mixing.follow I h H hc hT ht hs hx hsub hcnt hq h₀ hstep
 
-/-- The version with ordinary implications between the augmented events. -/
-theorem Built.follow_events (B : C.Built R Z d f δ) (I : C.Iter f i) (h : i ⊆ δ)
+/-- Specialization to iterations of fans. -/
+theorem Built.follow_events {C : Plan M.carrier} (B : C.Built R Z d f δ)
+    (I : C.Iter f i) (h : i ⊆ δ)
     (H : Thread B.iter i x T e) (hc : HasCCC M.carrier (C.sys.poset C.sys.coords))
     (hT : T ∈ M.carrier) (ht : t ∈ T) (hs : C.Pattern i s)
     (hx : X ∈ M.carrier) (hsub : X ⊆ δ \ i) (hcnt : IsCountableIn M.carrier X)
@@ -107,7 +132,7 @@ theorem Built.follow_events (B : C.Built R Z d f δ) (I : C.Iter f i) (h : i ⊆
       Happens (C.rho f (apply x n) (apply x (insert n n)) T (e (insert n n))) G t) :
     ∃ p ∈ B.iter.poset.P, restrict p i = q ∧ Matches i δ s p ∧ X ⊆ dom p ∧
       ∀ G, IsGeneric B.iter.poset G → p ∈ G → H.Along s t G :=
-  B.follow I h H hc hT ht hs hx hsub hcnt hq h₀ (H.propagates hT ht hstep)
+  B.mixing.follow_events I h H hc hT ht hs hx hsub hcnt hq h₀ hstep
 
 end Plan
 

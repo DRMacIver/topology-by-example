@@ -24,7 +24,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k ℓ f p q r a b u w s t T E F Z d A X y v z : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -36,12 +36,12 @@ variable {G : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f j}
 /-- If every generic containing a specified condition has a supported answer, the
 condition itself supports that answer, with one common remaining pattern. -/
 theorem supported_iff (I : C.Iter f i) (hp : p ∈ I.poset.P) (hs : C.Pattern i s)
-    (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) (ht : t ∈ M.carrier)
+    (hc : C.Sound f i) (ht : t ∈ M.carrier)
     (hE : Code I.augmented T E) : I.Supported s E p t ↔
       ∀ G, IsGeneric I.poset G → p ∈ G → I.Seen s E G t := by
   refine ⟨fun h _ _ hg ↦ ⟨p, hg, h⟩, fun h ↦ ?_⟩
   obtain ⟨A, D⟩ := I.decision hE.mem ht
-  obtain ⟨y, hy, hys, hd⟩ := hs.decisions D hc
+  obtain ⟨y, hy, hys, hd⟩ := hs.spans D hc
   refine ⟨y, hy, hys, fun v hv hl ↦ ?_⟩
   obtain ⟨a, ha, r, hr, h₁, h₂⟩ := D.max.2 v hv
   obtain ⟨q, hq, w, -, rfl⟩ := ZFSet.mem_prod.mp (D.max.1.1 ha)

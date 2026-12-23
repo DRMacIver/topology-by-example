@@ -33,7 +33,9 @@ variable {D E F B X s t p q : ZFSet.{u}}
 
 namespace System
 
-variable {H : System V D B} {hE : E ∈ V} {hF : F ∈ V} {hX : X ∈ V}
+variable {wide : Bool}
+
+variable {H : System V D B wide} {hE : E ∈ V} {hF : F ∈ V} {hX : X ∈ V}
 
 /-- Both projections together detect membership in the filter. -/
 theorem mem_joint_project (hG : IsGeneric (H.poset hX) G) (hE : E ∈ V) (hF : F ∈ V)
@@ -69,7 +71,7 @@ theorem joint_project (hG : IsGeneric (H.poset hX) G) (hE : E ∈ V) (hF : F ∈
 
 /-- Recombine filters on two disjoint factors by taking the patterns whose
 two restrictions belong to the given filters. -/
-def merge (H : System V D B) (hX : X ∈ V) (E F : ZFSet.{u}) (G K : Set ZFSet.{u}) :=
+def merge (H : System V D B wide) (hX : X ∈ V) (E F : ZFSet.{u}) (G K : Set ZFSet.{u}) :=
   {p | p ∈ (H.poset hX).P ∧ restrict p E ∈ G ∧ restrict p F ∈ K}
 
 /-- The merge of jointly generic filters is generic. -/
@@ -110,7 +112,7 @@ theorem merge_extension (hX : X ∈ V) (he : X = E ∪ F) (hd : ∀ i ∈ E, i �
 
 section Iterated
 
-variable {H : System M.carrier D B} {hX : X ∈ M.carrier}
+variable {H : System M.carrier D B wide} {hX : X ∈ M.carrier}
 
 /-- The second factor is generic over the extension by the first. -/
 theorem project_over (hG : IsGeneric (H.poset hX) G) (hE : E ∈ M.carrier)

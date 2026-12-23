@@ -28,36 +28,36 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k f g p q r e e' e'' n ξ η : ZFSet.{u}}
 
 open CapturePatterns
 
 /-- Build a condition with the prescribed guide, subject to a definable relation at each entry. -/
-theorem select (C : Plan V) {hi : i ∈ V} (hg : g ∈ (C.sys.poset hi).P)
+theorem select (C : Plan V wide) {hi : i ∈ V} (hg : g ∈ (C.sys.poset hi).P)
     {R : ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable2 V R)
     (h : ∀ j n, ZFSet.pair j n ∈ g → ∃ ξ ∈ aleph1In V, R j (ZFSet.pair n ξ)) :
-    ∃ p, C.Valid i p ∧ guide p = g ∧ ∀ j ∈ dom p, R j (apply p j) := by
+    ∃ p, C.Valid i p ∧ guide p C.indices = g ∧ ∀ j ∈ dom p, R j (apply p j) := by
   obtain ⟨hg, hsub⟩ := System.mem_poset.mp hg
   have hgm := C.sys.internal hg
   have hgf := C.sys.function hg
   let S (j e : ZFSet.{u}) :=
-    R j e ∧ ∃ n ∈ ZFSet.omega, ∃ ξ ∈ aleph1In V, ZFSet.pair j n ∈ g ∧ e = ZFSet.pair n ξ
-  have hom : ZFSet.omega ∈ V := omega_mem
+    R j e ∧ ∃ n ∈ C.indices, ∃ ξ ∈ aleph1In V, ZFSet.pair j n ∈ g ∧ e = ZFSet.pair n ξ
+  have hom := C.indices_mem
   have hα : aleph1In V ∈ V := aleph1In_mem
   have hS : Definable2 V S := by
     unfold S
     zfdef [hR]
-  have he : ∀ j ∈ dom g, ∃ e ∈ entries V, S j e := by
+  have he : ∀ j ∈ dom g, ∃ e ∈ entries V wide, S j e := by
     intro j hj
     obtain ⟨n, hn⟩ := mem_dom.mp hj
     obtain ⟨ξ, hξ, h'⟩ := h j n hn
     have hω := C.sys.value hg hn
     exact ⟨_, mem_entries.mpr ⟨hω, hξ⟩, h', n, hω, ξ, hξ, hn, rfl⟩
-  obtain ⟨p, hpm, hf, hgood⟩ := exists_selector_of_definable (dom_mem hgm) entries_mem hS he
+  obtain ⟨p, hpm, hf, hgood⟩ := exists_selector_of_definable (dom_mem hgm) (entries_mem wide) hS he
   have hd := dom_eq_of_isFunc hf
   have hp := isFunction_of_isFunc hf
-  have hguide : guide p = g := by
+  have hguide : guide p C.indices = g := by
     ext z
     constructor
     · intro hz
@@ -80,7 +80,7 @@ theorem select (C : Plan V) {hi : i ∈ V} (hg : g ∈ (C.sys.poset hi).P)
 
 /-- Enlarge the guide to any extending pattern while leaving all old entries unchanged. -/
 theorem Valid.enlarge (hp : C.Valid i p) {hi : i ∈ V} (hg : g ∈ (C.sys.poset hi).P)
-    (h : guide p ⊆ g) : ∃ q, C.Valid i q ∧ guide q = g ∧ p ⊆ q := by
+    (h : guide p C.indices ⊆ g) : ∃ q, C.Valid i q ∧ guide q C.indices = g ∧ p ⊆ q := by
   let R (j e : ZFSet.{u}) := j ∈ dom p → e = apply p j
   have hpm := hp.mem
   have hR : Definable2 V R := by

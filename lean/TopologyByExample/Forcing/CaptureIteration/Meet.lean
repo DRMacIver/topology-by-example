@@ -29,15 +29,15 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k f g p q r e e' e'' n ξ η : ZFSet.{u}}
 
 open CapturePatterns
 
 /-- The union of two agreeing guides is a guide in the same pattern order. -/
 theorem Valid.guide_union_mem (hp : C.Valid i p) (hq : C.Valid i q)
-    (h : Agree (guide p) (guide q)) (hi : i ∈ V) :
-    guide p ∪ guide q ∈ (C.sys.poset hi).P := by
+    (h : Agree (guide p C.indices) (guide q C.indices)) (hi : i ∈ V) :
+    guide p C.indices ∪ guide q C.indices ∈ (C.sys.poset hi).P := by
   refine System.mem_poset.mpr ⟨C.sys.union hp.pattern hq.pattern h, ?_⟩
   intro j hj
   obtain ⟨n, hn⟩ := mem_dom.mp hj
@@ -52,8 +52,9 @@ include I
 
 /-- For two conditions with the same guide choose a common extension with this guide,
 preserving all entries where the conditions were identical. -/
-theorem meet_same (hp : C.Valid i p) (hq : C.Valid i q) (hg : guide p = guide q) :
-    ∃ r, I.poset.Le r p ∧ I.poset.Le r q ∧ guide r = guide p ∧
+theorem meet_same (hp : C.Valid i p) (hq : C.Valid i q)
+    (hg : guide p C.indices = guide q C.indices) :
+    ∃ r, I.poset.Le r p ∧ I.poset.Le r q ∧ guide r C.indices = guide p C.indices ∧
       ∀ j ∈ dom r, apply p j = apply q j → apply r j = apply p j := by
   let R (j e : ZFSet.{u}) := (apply p j = apply q j → e = apply p j) ∧
     ∀ u ∈ C.pool j, Test f j u e (apply p j) ∧ Test f j u e (apply q j)
@@ -63,7 +64,7 @@ theorem meet_same (hp : C.Valid i p) (hq : C.Valid i q) (hg : guide p = guide q)
   have hR : Definable2 V R := by
     unfold R Test
     zfdef [C.pool_def, C.pool_internal, apply_def (V := V), apply_internal (V := V)]
-  have h : ∀ j n, ZFSet.pair j n ∈ guide p → ∃ ξ ∈ aleph1In V, R j (ZFSet.pair n ξ) := by
+  have h : ∀ j n, ZFSet.pair j n ∈ guide p C.indices → ∃ ξ ∈ aleph1In V, R j (ZFSet.pair n ξ) := by
     intro j n hn
     have hj : j ∈ dom p := hp.dom_eq ▸ mem_dom.mpr ⟨n, hn⟩
     have hn' := hg ▸ hn
@@ -91,9 +92,11 @@ theorem meet_same (hp : C.Valid i p) (hq : C.Valid i q) (hg : guide p = guide q)
     exact ((hR' j (h₂.symm ▸ hj)).2 _ (mem_pool.mpr (hr.cut (trans I.mem (hq.bound hj))))).2
 
 /-- Take a common extension preserving any common restriction, with guide the union. -/
-theorem meet_cut (hp : C.Valid i p) (hq : C.Valid i q) (ha : Agree (guide p) (guide q))
+theorem meet_cut (hp : C.Valid i p) (hq : C.Valid i q)
+    (ha : Agree (guide p C.indices) (guide q C.indices))
     (hc : restrict p j = restrict q j) :
-    ∃ r, I.poset.Le r p ∧ I.poset.Le r q ∧ guide r = guide p ∪ guide q ∧
+    ∃ r, I.poset.Le r p ∧ I.poset.Le r q ∧
+      guide r C.indices = guide p C.indices ∪ guide q C.indices ∧
       restrict r j = restrict p j := by
   have hg := hp.guide_union_mem hq ha I.mem
   obtain ⟨p', hp', he, hsub⟩ := hp.enlarge hg fun _ h ↦ ZFSet.mem_union.mpr (.inl h)
@@ -134,7 +137,7 @@ theorem meet_cut (hp : C.Valid i p) (hq : C.Valid i q) (ha : Agree (guide p) (gu
 
 /-- Compatibility follows from agreement of guides. -/
 theorem compat_of_agree (hp : C.Valid i p) (hq : C.Valid i q)
-    (ha : Agree (guide p) (guide q)) : I.poset.Compat p q := by
+    (ha : Agree (guide p C.indices) (guide q C.indices)) : I.poset.Compat p q := by
   have he : restrict p ∅ = restrict q ∅ := by
     ext z
     simp [mem_restrict]

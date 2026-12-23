@@ -44,7 +44,7 @@ theorem generic_hit (hG : IsGeneric P G) {R : ZFSet.{u} → Prop} (hR : Definabl
 
 namespace Plan.Iter
 
-variable {M : CTM.{u}} {C : Plan M.carrier}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide}
 variable {i j f p q : ZFSet.{u}} (I : C.Iter f i) (J : C.Iter f j)
 
 /-- The underlying set of conditions of the quotient. -/

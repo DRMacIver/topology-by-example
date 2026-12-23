@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -56,10 +56,10 @@ theorem slice_code (I : C.Iter f i) (hy : y ∈ (C.sys.tail I.mem).P) (hT : T �
 
 /-- A covering slice or its complementary slice is met by any prefix generic. -/
 theorem Decision.slices (D : I.Decision E t A) (hG : IsGeneric I.poset G)
-    (hy : y ∈ (C.sys.tail I.mem).P) (hd : support (ran A) ⊆ dom y)
+    (hy : y ∈ (C.sys.tail I.mem).P) (hd : Spans (ran A) y)
     (hT : T ∈ V) (ht : t ∈ T) (hE : Code I.augmented T E) :
     Happens (I.slice y T E) G t ∨ Happens (I.slice y T (opposite I.augmented T E)) G t := by
-  obtain ⟨p, hp, w, ha, hw⟩ := D.hit hy hd hG
+  obtain ⟨p, hp, w, ha, hw⟩ := D.hit_span hy hd hG
   have hpw := D.max.1.1 ha
   have hp' := hG.subset hp
   have hl : I.augmented.Le (ZFSet.pair p y) (ZFSet.pair p w) :=
@@ -82,7 +82,7 @@ theorem forces_of_slice (I : C.Iter f i) (hE : Code I.augmented T E)
 
 /-- A slice covering a deciding antichain gives exactly the supported conditions. -/
 theorem Decision.supported_slice (D : I.Decision E t A) (hs : IsFunction s)
-    (hy : y ∈ (C.sys.tail I.mem).P) (hys : y ⊆ s) (hd : support (ran A) ⊆ dom y)
+    (hy : y ∈ (C.sys.tail I.mem).P) (hys : y ⊆ s) (hd : Spans (ran A) y)
     (hE : Code I.augmented T E) (ht : t ∈ T) :
     I.Supported s E p t ↔ CaptureEvents.Forces I.poset (I.slice y T E) p t := by
   refine ⟨fun h q hq hl ↦ ?_, fun h ↦ ⟨y, hy, hys, I.forces_of_slice hE h⟩⟩

@@ -27,17 +27,17 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d A : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
 
 /-- Compatibility in the product at a cut. -/
-def AugCompat (C : Plan V) (f i p q : ZFSet.{u}) :=
+def AugCompat (C : Plan V wide) (f i p q : ZFSet.{u}) :=
   ∃ r ∈ C.augmentedP i, C.AugLe f i r p ∧ C.AugLe f i r q
 
 /-- Compatibility is uniformly definable. -/
-theorem augCompat_def (C : Plan V) (hf : f ∈ V) : Definable3 V (C.AugCompat f) := by
+theorem augCompat_def (C : Plan V wide) (hf : f ∈ V) : Definable3 V (C.AugCompat f) := by
   unfold AugCompat
   zfdef [C.augmentedP_def, C.augmentedP_internal, C.augLe_def hf]
 
@@ -49,14 +49,14 @@ theorem Iter.augCompat_iff (I : C.Iter f i) :
   rfl
 
 /-- Maximal antichain deciding one column of a given event. -/
-def Deciding (C : Plan V) (f i E t A : ZFSet.{u}) :=
+def Deciding (C : Plan V wide) (f i E t A : ZFSet.{u}) :=
   (A ⊆ C.augmentedP i ∧
     ∀ p ∈ A, ∀ q ∈ A, p ≠ q → ¬ C.AugCompat f i p q) ∧
   (∀ p ∈ C.augmentedP i, ∃ q ∈ A, C.AugCompat f i p q) ∧
   ∀ p ∈ A, At E p t ∨ ∀ q ∈ C.augmentedP i, C.AugLe f i q p → ¬ At E q t
 
 /-- Uniform definition in the cut, event, parameter and antichain. -/
-theorem deciding_def (C : Plan V) (hf : f ∈ V) : Def4 V (C.Deciding f) := by
+theorem deciding_def (C : Plan V wide) (hf : f ∈ V) : Def4 V (C.Deciding f) := by
   unfold Deciding
   bookdef [C.augmentedP_def, C.augmentedP_internal, C.augCompat_def hf, C.augLe_def hf, def_at]
 
@@ -99,7 +99,8 @@ end Iter
 
 namespace Iter.Decision
 
-variable {I : C.Iter f i} (D : I.Decision E t A)
+section
+variable {C : Plan V} {I : C.Iter f i} (D : I.Decision E t A)
 include D
 
 /-- The deciding antichain is countable. -/
@@ -123,6 +124,11 @@ theorem tail_countable (hc : HasCCC V (C.sys.poset C.sys.coords)) :
   intro w hw
   obtain ⟨p, hp⟩ := mem_ran.mp hw
   exact C.sys.countable (System.mem_poset.mp (ZFSet.pair_mem_prod.mp (D.max.1.1 hp)).2).1
+
+end
+
+variable {I : C.Iter f i} (D : I.Decision E t A)
+include D
 
 /-- The first support is contained in the cut. -/
 theorem prefix_sub : support (dom A) ⊆ i := by

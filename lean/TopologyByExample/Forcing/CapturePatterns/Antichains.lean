@@ -68,7 +68,7 @@ private theorem seal_generic {hD : D ∈ V} (hG : IsGeneric (prep hD) G)
       ∀ t ∈ anchors hG, ∀ z ∈ Z, (∃ a ∈ G, F a (ZFSet.pair t z)) → ZFSet.pair t z ∈ B := by
   obtain ⟨p, hp, hs'⟩ := eventually_below hG (safe_def hD hZ hI hF) hs
   have hP := (prep hD).P_mem
-  have hB := ctbl_mem (prod_mem (assignments_mem hD) hZ)
+  have hB := ctbl_mem (prod_mem (assignments_mem (wide := false) hD) hZ)
   have hd : Definable1 V (fun q ↦ ∃ B ∈ ctbl V (ZFSet.prod (assignments V D) Z),
       ∀ b ∈ (prep hD).P, (prep hD).Le b q → ∀ t ∈ b, ∀ z ∈ Z,
         F b (ZFSet.pair t z) → ZFSet.pair t z ∈ B) := by
@@ -101,7 +101,7 @@ theorem pattern_pairs_countable {hD : D ∈ M.carrier} (hG : IsGeneric (prep hD)
     have h := truth_mem hG (check_mem P.one_mem hy) hτ (isName_check P.one_mem_P y) hn
     rw [val_check hG.one_mem] at h
     exact h
-  have hT := assignments_mem hD
+  have hT := assignments_mem (wide := false) hD
   have hs : ∀ a ∈ G, Safe hD Z I F a := by
     intro a ha s hs t ht z hz w hw hf hg
     exact hanti s t z w

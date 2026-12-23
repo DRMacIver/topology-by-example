@@ -24,7 +24,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c D : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -39,7 +39,7 @@ theorem region_code {P : ForcingPoset M.carrier} (hT : T ∈ M.carrier) (hD : Re
   exact ZFSet.pair_mem_prod.mpr ((ZFSet.pair_mem_prod.mp h).imp_left (hD.down hl))
 
 /-- A one-point code for pure truth of a region. -/
-def region (C : Plan M.carrier) (f i j D : ZFSet.{u}) :=
+def region (C : Plan M.carrier wide) (f i j D : ZFSet.{u}) :=
   C.rho f i j {∅} (ZFSet.prod D {∅})
 
 namespace Iter

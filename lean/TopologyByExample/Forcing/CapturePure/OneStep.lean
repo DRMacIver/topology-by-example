@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W y z v c U ξ e : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -41,7 +41,7 @@ variable (L : Link I m U X)
 
 /-- A tree value of any slice gives a matching witness. -/
 theorem witness_of_value (hG : IsGeneric I.prev.poset G) (hs : IsFunction s)
-    (hn : n ∈ ZFSet.omega) (hsn : ZFSet.pair j n ∈ s)
+    (hn : n ∈ C.indices) (hsn : ZFSet.pair j n ∈ s)
     (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code I.augmented T E)
     (hy : y ∈ (C.sys.tail I.mem).P) (hys : y ⊆ s)
     (hv : CaptureRank.Value (L.system hG) (At (L.pull hG T (I.slice y T E))) (apply m n) t) :
@@ -52,16 +52,16 @@ theorem witness_of_value (hG : IsGeneric I.prev.poset G) (hs : IsFunction s)
 
 include L in
 /-- Pure decision for one successor stage at the prescribed number. -/
-theorem answers (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) : Answers I.prev I := by
+theorem answers (hc : C.Sound f (insert j j)) : Answers I.prev I := by
   intro s hs G hG T E t hT ht hE
   obtain ⟨n, hn, hsn⟩ := hs.value I.last_mem (ZFSet.mem_irrefl _)
   obtain ⟨A, D⟩ := I.decision hE.mem (trans hT ht)
-  obtain ⟨y, hy, hys, hd⟩ := (hs.tail I.prev.mem I.mem (sub_succ _)).decisions D hc
+  obtain ⟨y, hy, hys, hd⟩ := (hs.tail I.prev.mem I.mem (sub_succ _)).spans D hc
   have hN := opposite_code I.augmented hT hE.mem
   have hYes := L.pull_code hG hT (I.slice_code hy hT hE).mem
   have hNo := L.pull_code hG hT (I.slice_code hy hT hN).mem
   have ht' : t ∈ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem (trans hT ht)
-  obtain ⟨a, ha, hstem, hf | hr⟩ := CaptureRank.value_decide hYes ht' (L.table.numbering.stem hn)
+  obtain ⟨a, ha, hstem, hf | hr⟩ := CaptureRank.value_decide hYes ht' (L.table.numbering.stem_at n)
   · exact .inl (L.witness_of_value hG hs.fn hn hsn hT ht hE hy hys
       (CaptureRank.value_iff.mpr ⟨a, ha, hstem, hf⟩))
   right
@@ -77,7 +77,7 @@ theorem answers (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) : Answers I.p
 end Link
 
 /-- Each scheduled coordinate gives pure answers over the preceding cut. -/
-theorem Built.one_answers (B : C.Built R Z d f (insert j j))
+theorem Built.one_answers {C : Plan M.carrier} (B : C.Built R Z d f (insert j j))
     (hc : HasCCC M.carrier (C.sys.poset C.sys.coords)) :
     Answers B.iter.prev B.iter := by
   obtain ⟨m, U, X, -, L⟩ := B.link

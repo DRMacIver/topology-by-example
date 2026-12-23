@@ -74,10 +74,10 @@ theorem Extends.cut (hpq : Extends f p q) (hp : IsFunction p) (hq : IsFunction q
 
 namespace Plan
 
-variable {C : Plan V}
+variable {wide : Bool} {C : Plan V wide}
 
 /-- The comparison relation at a cut. -/
-def rel (C : Plan V) (f i : ZFSet.{u}) :=
+def rel (C : Plan V wide) (f i : ZFSet.{u}) :=
   ZFSet.pairSep (Extends f) (C.pool i) (C.pool i)
 
 /-- Membership in the comparison relation. -/
@@ -85,15 +85,15 @@ theorem mem_rel : ZFSet.pair p q ∈ C.rel f i ↔ C.Valid i p ∧ C.Valid i q �
   rw [rel, Filling.pair_mem_pairSep, mem_pool, mem_pool]
 
 /-- The relation belongs to the model. -/
-theorem rel_mem (C : Plan V) (hf : f ∈ V) (hi : i ∈ V) : C.rel f i ∈ V :=
+theorem rel_mem (C : Plan V wide) (hf : f ∈ V) (hi : i ∈ V) : C.rel f i ∈ V :=
   pairSep_mem (by zfdef [extends_def (V := V)]) (C.pool_mem hi) (C.pool_mem hi)
 
 /-- The set of conditions is internal, in the form needed for definable terms. -/
-theorem pool_internal (C : Plan V) : ∀ i ∈ V, C.pool i ∈ V :=
+theorem pool_internal (C : Plan V wide) : ∀ i ∈ V, C.pool i ∈ V :=
   fun _ hi ↦ C.pool_mem hi
 
 /-- The order relation as a function of the book and the cut is uniformly definable. -/
-theorem rel_def (C : Plan V) : Definable3 V (fun R f i ↦ R = C.rel f i) := by
+theorem rel_def (C : Plan V wide) : Definable3 V (fun R f i ↦ R = C.rel f i) := by
   have h : Definable3 V (fun R f i ↦ ∀ z ∈ V, z ∈ R ↔ ∃ p ∈ C.pool i, ∃ q ∈ C.pool i,
       z = ZFSet.pair p q ∧ Extends f p q) := by
     zfdef [C.pool_def, C.pool_internal, extends_def (V := V)]
@@ -103,11 +103,11 @@ theorem rel_def (C : Plan V) : Definable3 V (fun R f i ↦ R = C.rel f i) := by
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl (by rw [rel, ZFSet.mem_pairSep])
 
 /-- The order relation is internal, in the form needed for definable terms. -/
-theorem rel_internal (C : Plan V) : ∀ f ∈ V, ∀ i ∈ V, C.rel f i ∈ V :=
+theorem rel_internal (C : Plan V wide) : ∀ f ∈ V, ∀ i ∈ V, C.rel f i ∈ V :=
   fun _ hf _ hi ↦ C.rel_mem hf hi
 
 /-- Books agreeing through a cut determine the same comparisons there. -/
-theorem rel_congr (C : Plan V) (h : ∀ j ∈ i, apply f j = apply g j) :
+theorem rel_congr (C : Plan V wide) (h : ∀ j ∈ i, apply f j = apply g j) :
     C.rel f i = C.rel g i := by
   ext z
   rw [rel, rel, ZFSet.mem_pairSep, ZFSet.mem_pairSep]

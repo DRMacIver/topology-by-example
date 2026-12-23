@@ -74,40 +74,42 @@ theorem size_countable_subsets (n : ℕ) (hCH : CHIn V) (hX : X ∈ V)
 
 /-- The cardinal bound for assignments. -/
 theorem size_assignments (n : ℕ) (hCH : CHIn V) (hD : D ∈ V)
-    (hd : HasInjectionIn V D (alephNatIn V (n + 1))) :
-    HasInjectionIn V (assignments V D) (alephNatIn V (n + 1)) := by
-  have h := prod_mem hD (omega_mem (M := V))
-  have hs := size_product (n + 1) hD omega_mem hd
-    (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn (n + 1)))
+    (hd : HasInjectionIn V D (alephNatIn V (n + 1))) (wide : Bool := false) :
+    HasInjectionIn V (assignments V D wide) (alephNatIn V (n + 1)) := by
+  have hv := letters_mem (V := V) (wide := wide)
+  have h := prod_mem hD hv
+  have h₁ : aleph1In V ⊆ alephNatIn V (n + 1) := by
+    cases n with
+    | zero => exact fun _ h ↦ h
+    | succ n =>
+      exact (isOrdinal_alephNatIn (M := V) (n + 1 + 1)).isTransitive _
+        (alephNatIn_mem_of_lt (by omega : 1 < n + 1 + 1))
+  have hs := size_product (n + 1) hD hv hd
+    (hasInjectionIn_of_subset hv fun _ h ↦ h₁ (letters_subset h))
   refine hasInjectionIn_trans (assignments_mem hD) (ctbl_mem h) (alephNatIn_mem _)
     (hasInjectionIn_of_subset (assignments_mem hD) ?_) (size_countable_subsets n hCH h hs)
   intro s hs
-  obtain ⟨hm, hp, -, hc⟩ := (mem_assignments hD).mp hs
-  have hdom := dom_mem hm
-  refine (mem_ctbl h).mpr ⟨hm, hp, isCountableIn_of_subset hm (prod_mem hdom omega_mem) ?_
-    (isCountableIn_prod hdom omega_mem hc isCountableIn_omega)⟩
-  intro z hz
-  obtain ⟨i, -, j, hj, rfl⟩ := ZFSet.mem_prod.mp (hp hz)
-  exact ZFSet.pair_mem_prod.mpr ⟨mem_dom.mpr ⟨j, hz⟩, hj⟩
+  obtain ⟨hm, hp, -, -⟩ := (mem_assignments hD).mp hs
+  exact (mem_ctbl h).mpr ⟨hm, hp, assignment_countable hD hs⟩
 
 /-- The cardinal bound for the preparation. In particular it has size
 at most `ℵ₂` on `ω₂` coordinates and at most `ℵ₁` on any proper initial segment. -/
 theorem size_prep (n : ℕ) (hCH : CHIn V) (hD : D ∈ V)
-    (hd : HasInjectionIn V D (alephNatIn V (n + 1))) :
-    HasInjectionIn V (prep hD).P (alephNatIn V (n + 1)) :=
-  hasInjectionIn_trans (prep hD).P_mem (ctbl_mem (assignments_mem hD)) (alephNatIn_mem _)
-    (hasInjectionIn_of_subset (prep hD).P_mem (fun _ h ↦ by
+    (hd : HasInjectionIn V D (alephNatIn V (n + 1))) (wide : Bool := false) :
+    HasInjectionIn V (prep hD wide).P (alephNatIn V (n + 1)) :=
+  hasInjectionIn_trans (prep hD wide).P_mem (ctbl_mem (assignments_mem hD)) (alephNatIn_mem _)
+    (hasInjectionIn_of_subset (prep hD wide).P_mem (fun _ h ↦ by
       obtain ⟨hm, hs, hc, -⟩ := mem_prep.mp h
       exact (mem_ctbl (assignments_mem hD)).mpr ⟨hm, hs, hc⟩))
-    (size_countable_subsets n hCH (assignments_mem hD) (size_assignments n hCH hD hd))
+    (size_countable_subsets n hCH (assignments_mem hD) (size_assignments n hCH hD hd wide))
 
 /-- The size of a pattern order is bounded by the size of the countable
 assignments on just the indicated coordinates. -/
-theorem System.size (H : System V D B) (n : ℕ) (hCH : CHIn V) (hE : E ∈ V)
+theorem System.size {wide : Bool} (H : System V D B wide) (n : ℕ) (hCH : CHIn V) (hE : E ∈ V)
     (he : HasInjectionIn V E (alephNatIn V (n + 1))) :
     HasInjectionIn V (H.poset hE).P (alephNatIn V (n + 1)) := by
   refine hasInjectionIn_trans (H.poset hE).P_mem (assignments_mem hE) (alephNatIn_mem _)
-    (hasInjectionIn_of_subset (H.poset hE).P_mem ?_) (size_assignments n hCH hE he)
+    (hasInjectionIn_of_subset (H.poset hE).P_mem ?_) (size_assignments n hCH hE he wide)
   intro s hs
   obtain ⟨hs, hd⟩ := mem_poset.mp hs
   refine (mem_assignments hE).mpr ⟨H.internal hs, fun z hz ↦ ?_, H.function hs, H.countable hs⟩

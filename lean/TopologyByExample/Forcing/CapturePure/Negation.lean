@@ -24,13 +24,13 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c x : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
 
 /-- The opposite event in the augmented poset, uniformly over all cuts. -/
-def neg (C : Plan V) (f i T E : ZFSet.{u}) :=
+def neg (C : Plan V wide) (f i T E : ZFSet.{u}) :=
   ZFSet.pairSep (fun p t ↦ ∀ q ∈ C.augmentedP i, C.AugLe f i q p → ¬ At E q t)
     (C.augmentedP i) T
 
@@ -42,13 +42,13 @@ theorem Iter.neg_eq (I : C.Iter f i) :
   rfl
 
 /-- The opposite event belongs to the model. -/
-theorem neg_mem (C : Plan V) (hf : f ∈ V) (hi : i ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
+theorem neg_mem (C : Plan V wide) (hf : f ∈ V) (hi : i ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
     C.neg f i T E ∈ V := by
   refine pairSep_mem ?_ (C.augmentedP_internal _ hi) hT
   zfdef [C.augmentedP_def, C.augmentedP_internal, C.augLe_def hf, def_at]
 
 /-- Uniform definability of the opposite event in the augmented poset. -/
-theorem neg_def (C : Plan V) (hf : f ∈ V) :
+theorem neg_def (C : Plan V wide) (hf : f ∈ V) :
     Def4 V (fun A i T E ↦ A = C.neg f i T E) := by
   have h : Def4 V (fun A i T E ↦ ∀ z ∈ V, z ∈ A ↔ ∃ p ∈ C.augmentedP i, ∃ t ∈ T,
       z = ZFSet.pair p t ∧ ∀ q ∈ C.augmentedP i, C.AugLe f i q p → ¬ At E q t) := by
@@ -60,21 +60,21 @@ theorem neg_def (C : Plan V) (hf : f ∈ V) :
   exact forall₂_congr fun _ _ ↦ iff_congr Iff.rfl ZFSet.mem_pairSep.symm
 
 /-- Projection with its upper cut and event held fixed. -/
-theorem rho_below_def (C : Plan V) (hf : f ∈ V) (hj : j ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
+theorem rho_below_def (C : Plan V wide) (hf : f ∈ V) (hj : j ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
     Definable2 V (fun A i ↦ A = C.rho f i j T E) := by
   unfold Definable2
   refine Def5.app (C.rho_def hf) (.var 0) (.var 1) ?_ ?_ ?_ <;> zfdef
 
 /-- Failure of matching truth at one cut for an event at a fixed upper cut. -/
-def failure (C : Plan V) (f δ T E i : ZFSet.{u}) := C.neg f i T (C.rho f i δ T E)
+def failure (C : Plan V wide) (f δ T E i : ZFSet.{u}) := C.neg f i T (C.rho f i δ T E)
 
 /-- Failure as an internal term. -/
-theorem failure_mem (C : Plan V) (hf : f ∈ V) (hδ : δ ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
+theorem failure_mem (C : Plan V wide) (hf : f ∈ V) (hδ : δ ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
     ∀ i ∈ V, C.failure f δ T E i ∈ V :=
   fun _ hi ↦ C.neg_mem hf hi hT (C.rho_mem hf hi hδ hT hE)
 
 /-- Failure is uniformly definable in the variable cut. -/
-theorem failure_def (C : Plan V) (hf : f ∈ V) (hδ : δ ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
+theorem failure_def (C : Plan V wide) (hf : f ∈ V) (hδ : δ ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
     Definable2 V (fun A i ↦ A = C.failure f δ T E i) := by
   have hr : ∀ i ∈ V, C.rho f i δ T E ∈ V := fun _ hi ↦ C.rho_mem hf hi hδ hT hE
   unfold Definable2 failure
@@ -100,7 +100,7 @@ theorem Cuts.failure (H : Cuts V i δ x) (K : C.Iter f δ) (hT : T ∈ V) (hE : 
 
 /-- Seeing a failure is exactly the absence of a matching witness. -/
 theorem Iter.seen_failure (I : C.Iter f i) (K : C.Iter f δ) (h : i ⊆ δ)
-    (hs : C.Pattern i s) (hc : HasCCC V (C.sys.poset C.sys.coords))
+    (hs : C.Pattern i s) (hc : C.Sound f i)
     (hT : T ∈ V) (ht : t ∈ T) (hE : E ∈ V)
     {G : Set ZFSet.{u}} (hG : IsGeneric I.poset G) :
     I.Seen s (C.failure f δ T E i) G t ↔ ¬ K.Witness i G s E t := by

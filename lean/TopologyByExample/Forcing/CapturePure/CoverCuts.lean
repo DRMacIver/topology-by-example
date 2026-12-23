@@ -27,7 +27,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c x : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -89,10 +89,10 @@ theorem Cuts.finite (H : Cuts V i δ x) {F : Set ZFSet.{u}} (hF : F.Finite)
 /-- Any condition on the covered support eventually matches the chosen pattern if
 the guide of one matching condition covers that support. -/
 theorem Cuts.eventually_matches (H : Cuts V i δ x)
-    (hp : C.Valid δ p) (hq : C.Valid δ q) (hm : Matches i δ s p)
+    (hp : C.Valid δ p) (hq : C.Valid δ q) (hm : Matches i δ s p C.indices)
     (hd : ∀ k ∈ dom q, k ∉ i → k ∈ dom p)
     (hc : ∀ k ∈ dom q, ∃ n ∈ ZFSet.omega, k ∈ apply x n) :
-    ∃ n ∈ ZFSet.omega, Matches (apply x n) δ s q := by
+    ∃ n ∈ ZFSet.omega, Matches (apply x n) δ s q C.indices := by
   obtain ⟨n, hn, he⟩ := H.finite (C.sys.coherent hq.pattern hp.pattern) (by
     rintro k ⟨m, -, hq', -⟩
     exact hc _ (hq.dom_eq ▸ mem_dom.mpr ⟨m, hq'⟩))

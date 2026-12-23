@@ -29,36 +29,36 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
 
 /-- The witnessing condition and remaining pattern for pure truth. -/
-def CanMatch (C : Plan V) (f i j E p t : ZFSet.{u}) : Prop :=
+def CanMatch (C : Plan V wide) (f i j E p t : ZFSet.{u}) : Prop :=
   ∃ u ∈ C.pool i, ∃ w ∈ C.tails i, p = ZFSet.pair u w ∧
   ∃ a ∈ C.pool j, ∃ b ∈ C.tails j, C.AugForces f j E (ZFSet.pair a b) t ∧
-    ZFSet.pair u (restrict a i) ∈ C.rel f i ∧ b ⊆ w ∧ restrict (guide a) (j \ i) ⊆ w
+    ZFSet.pair u (restrict a i) ∈ C.rel f i ∧ b ⊆ w ∧ restrict (guide a C.indices) (j \ i) ⊆ w
 
 /-- The matching predicate is uniformly definable in both cuts. -/
-theorem canMatch_def (C : Plan V) (hf : f ∈ V) : Def5 V (C.CanMatch f) := by
+theorem canMatch_def (C : Plan V wide) (hf : f ∈ V) : Def5 V (C.CanMatch f) := by
   unfold CanMatch
   bookdef [C.pool_def, C.pool_internal, C.tails_def, C.tails_internal, C.rel_def, C.rel_internal,
-    C.augForces_def hf, guide_def (V := V), guide_internal (V := V),
+    C.augForces_def hf, guideOn_def C.indices_mem, guideOn_internal C.indices_mem,
     diff_def (V := V), diff_internal (V := V)]
 
 /-- Project a relation from cut `j` to cut `i` by pure truth. -/
-def rho (C : Plan V) (f i j T E : ZFSet.{u}) :=
+def rho (C : Plan V wide) (f i j T E : ZFSet.{u}) :=
   ZFSet.pairSep (C.CanMatch f i j E) (C.augmentedP i) T
 
 /-- Pure truth gives a relation in the model. -/
-theorem rho_mem (C : Plan V) (hf : f ∈ V) (hi : i ∈ V) (hj : j ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
+theorem rho_mem (C : Plan V wide) (hf : f ∈ V) (hi : i ∈ V) (hj : j ∈ V) (hT : T ∈ V) (hE : E ∈ V) :
     C.rho f i j T E ∈ V := by
   refine pairSep_mem ?_ (C.augmentedP_internal _ hi) hT
   bookdef [C.canMatch_def hf]
 
 /-- Pure truth is definable as a function of both cuts, the domain and the event. -/
-theorem rho_def (C : Plan V) (hf : f ∈ V) :
+theorem rho_def (C : Plan V wide) (hf : f ∈ V) :
     Def5 V (fun A i j T E ↦ A = C.rho f i j T E) := by
   have h : Def5 V (fun A i j T E ↦ ∀ z ∈ V, z ∈ A ↔ ∃ p ∈ C.augmentedP i, ∃ t ∈ T,
       z = ZFSet.pair p t ∧ C.CanMatch f i j E p t) := by
@@ -78,7 +78,7 @@ include I J
 theorem at_rho (hp : ZFSet.pair u w ∈ I.augmented.P) (ht : t ∈ T) :
     At (C.rho f i j T E) (ZFSet.pair u w) t ↔ ∃ a ∈ J.poset.P, ∃ b ∈ (C.sys.tail J.mem).P,
       CaptureEvents.Forces J.augmented E (ZFSet.pair a b) t ∧
-      I.poset.Le u (restrict a i) ∧ b ⊆ w ∧ restrict (guide a) (j \ i) ⊆ w := by
+      I.poset.Le u (restrict a i) ∧ b ⊆ w ∧ restrict (guide a C.indices) (j \ i) ⊆ w := by
   rw [At, rho, Filling.pair_mem_pairSep,
 and_iff_right (show ZFSet.pair u w ∈ C.augmentedP i from hp), and_iff_right ht]
   constructor

@@ -29,23 +29,24 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k f g p q r e e' e'' n ξ η : ZFSet.{u}}
 
 /-- Local properties of the comparisons at coordinate `j`. -/
-structure Law (C : Plan V) (f j : ZFSet.{u}) : Prop where
-  refl : ∀ ⦃u e⦄, C.Valid j u → e ∈ entries V → Test f j u e e
-  trans : ∀ ⦃u e e' e''⦄, C.Valid j u → e ∈ entries V → e' ∈ entries V → e'' ∈ entries V →
+structure Law (C : Plan V wide) (f j : ZFSet.{u}) : Prop where
+  refl : ∀ ⦃u e⦄, C.Valid j u → e ∈ entries V wide → Test f j u e e
+  trans : ∀ ⦃u e e' e''⦄, C.Valid j u → e ∈ entries V wide → e' ∈ entries V wide →
+    e'' ∈ entries V wide →
     Test f j u e e' → Test f j u e' e'' → Test f j u e e''
   mono : ∀ ⦃u v e e'⦄, C.Valid j u → C.Valid j v → Extends f u v →
-    e ∈ entries V → e' ∈ entries V → Test f j v e e' → Test f j u e e'
-  meet : ∀ ⦃n ξ η⦄, n ∈ ZFSet.omega → ξ ∈ aleph1In V → η ∈ aleph1In V →
+    e ∈ entries V wide → e' ∈ entries V wide → Test f j v e e' → Test f j u e e'
+  meet : ∀ ⦃n ξ η⦄, n ∈ C.indices → ξ ∈ aleph1In V → η ∈ aleph1In V →
     ∃ ζ ∈ aleph1In V, ∀ u ∈ C.pool j,
       Test f j u (ZFSet.pair n ζ) (ZFSet.pair n ξ) ∧
       Test f j u (ZFSet.pair n ζ) (ZFSet.pair n η)
 
 /-- A book giving valid comparisons throughout an initial segment of the iteration. -/
-structure Iter (C : Plan V) (f i : ZFSet.{u}) : Prop where
+structure Iter (C : Plan V wide) (f i : ZFSet.{u}) : Prop where
   mem : i ∈ V
   ord : i.IsOrdinal
   sub : i ⊆ C.κ

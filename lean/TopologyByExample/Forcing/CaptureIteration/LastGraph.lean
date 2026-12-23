@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k f g p q r e e' n ξ η Z d m y U X : ZFSet.{u}}
 
 variable {G : Set ZFSet.{u}} {P : ForcingPoset M.carrier} {a x : ZFSet.{u}}

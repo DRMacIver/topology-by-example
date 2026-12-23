@@ -24,7 +24,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -39,7 +39,7 @@ def Selects (Q : C.Route f i δ T) (t n u w a : ZFSet.{u}) :=
   a ∈ C.pool (Q.hi n) ∧ ∃ b ∈ C.tails (Q.hi n),
     C.AugForces f (Q.hi n) (Q.event n) (ZFSet.pair a b) t ∧
     ZFSet.pair u (restrict a (Q.lo n)) ∈ C.rel f (Q.lo n) ∧ b ⊆ w ∧
-    Matches (Q.lo n) (Q.hi n) w a
+    Matches (Q.lo n) (Q.hi n) w a C.indices
 
 variable {Q : C.Route f i δ T}
 
@@ -50,13 +50,13 @@ theorem selects_def (Q : C.Route f i δ T) (hf : f ∈ V) (ht : t ∈ V) :
   bookdef [Q.lo_def, Q.lo_mem, Q.hi_def, Q.hi_mem, Q.event_def, Q.event_mem, C.pool_def,
     C.pool_internal, C.tails_def, C.tails_internal, C.augForces_def hf,
     C.rel_def, C.rel_internal, diff_def (V := V), diff_internal (V := V),
-    guide_def (V := V), guide_internal (V := V)]
+    guideOn_def C.indices_mem, guideOn_internal C.indices_mem]
 
 /-- A chosen witness has the specified support and comparison properties. -/
 theorem Selects.spec (h : Q.Selects t n u w a) (hn : n ∈ Q.N) :
     a ∈ (Q.stop n hn).poset.P ∧
     (Q.start n hn).poset.Le u (restrict a (Q.lo n)) ∧
-    Matches (Q.lo n) (Q.hi n) w a ∧ (Q.stop n hn).Supported w (Q.event n) a t := by
+    Matches (Q.lo n) (Q.hi n) w a C.indices ∧ (Q.stop n hn).Supported w (Q.event n) a t := by
   obtain ⟨ha, b, hb, hf, hl, hw, hm⟩ := h
   exact ⟨ha, hl, hm, b, hb, hw, (Q.stop n hn).augForces_iff.mp hf⟩
 
@@ -69,12 +69,12 @@ structure Choices (Q : C.Route f i δ T) (t L : ZFSet.{u}) : Prop where
 /-- Make all the choices in the ground model. -/
 theorem choices (Q : C.Route f i δ T) (hf : f ∈ V) (hT : T ∈ V) (ht : t ∈ T) :
     ∃ L, Q.Choices t L := by
-  let Good (z a : ZFSet.{u}) := ∃ n ∈ Q.N, ∃ u ∈ C.reservoir, ∃ w ∈ patterns V C.κ C.B,
+  let Good (z a : ZFSet.{u}) := ∃ n ∈ Q.N, ∃ u ∈ C.reservoir, ∃ w ∈ patterns V C.κ C.B wide,
     z = ZFSet.pair n (ZFSet.pair u w) ∧
       (At (Q.projected n) (ZFSet.pair u w) t → Q.Selects t n u w a)
   have hN := Q.index
   have hr := C.reservoir_mem
-  have hp := patterns_mem C.sys.coords C.sys.mem
+  have hp := patterns_mem C.sys.coords C.sys.mem wide
   have ht' := trans hT ht
   have hd : Definable2 V Good := by
     unfold Good

@@ -24,7 +24,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d A X y v z : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -35,11 +35,11 @@ variable {G : Set ZFSet.{u}} {I : C.Iter f i} {J : C.Iter f j}
 
 /-- Along any fixed pattern a supported event in a prefix generic has a direct witness. -/
 theorem Seen.direct (h : I.Seen s E G t) (hG : IsGeneric I.poset G) (hs : C.Pattern i s)
-    (hc : HasCCC V (C.sys.poset C.sys.coords)) (ht : t ∈ V) (he : E ∈ V) :
+    (hc : C.Sound f i) (ht : t ∈ V) (he : E ∈ V) :
     ∃ p ∈ G, ∃ w ∈ (C.sys.tail I.mem).P, w ⊆ s ∧ At E (ZFSet.pair p w) t := by
   obtain ⟨A, D⟩ := I.decision he ht
-  obtain ⟨y, hy, hys, hd⟩ := hs.decisions D hc
-  obtain ⟨p, hp, w, ha, hw⟩ := D.hit hy hd hG
+  obtain ⟨y, hy, hys, hd⟩ := hs.spans D hc
+  obtain ⟨p, hp, w, ha, hw⟩ := D.hit_span hy hd hG
   obtain ⟨q, hq, hf⟩ := h
   have hws : w ⊆ s := fun _ hz ↦ hys (hw hz)
   exact ⟨p, hp, w, (ZFSet.pair_mem_prod.mp (D.max.1.1 ha)).2, hws,
@@ -48,14 +48,14 @@ theorem Seen.direct (h : I.Seen s E G t) (hG : IsGeneric I.poset G) (hs : C.Patt
 /-- Truncating a witness gives support for the projected event at the shorter cut. -/
 theorem supported_rho (I : C.Iter f i) (J : C.Iter f j) (h : i ⊆ j)
     (hs : IsFunction s) (hT : T ∈ V) (ht : t ∈ T) (hE : E ∈ V)
-    (hp : p ∈ J.poset.P) (hm : Matches i j s p) (hf : J.Supported s E p t) :
+    (hp : p ∈ J.poset.P) (hm : Matches i j s p C.indices) (hf : J.Supported s E p t) :
     I.Supported s (C.rho f i j T E) (restrict p i) t := by
   obtain ⟨b, hb, hbs, hf⟩ := hf
   have hb' := System.mono (sdiff_mem C.sys.coords I.mem)
     (interval_sub h (fun _ h ↦ h : C.κ ⊆ C.κ)) hb
   have hm' := System.mono (sdiff_mem C.sys.coords I.mem)
     (interval_sub (fun _ h ↦ h : i ⊆ i) J.sub) ((J.mem_iff.mp hp).suffix J.mem I.mem)
-  let w := b ∪ restrict (guide p) (j \ i)
+  let w := b ∪ restrict (guide p C.indices) (j \ i)
   have hw : w ∈ (C.sys.tail I.mem).P := System.mem_poset.mpr
     ⟨C.sys.union (System.mem_poset.mp hb').1 (System.mem_poset.mp hm').1
       (fun k m n h₁ h₂ ↦ hs.2 k m n (hbs h₁) (hm h₂)), by
@@ -73,7 +73,7 @@ theorem supported_rho (I : C.Iter f i) (J : C.Iter f j) (h : i ⊆ j)
 
 /-- Even without a joint generic the projected truth is exactly matching truth. -/
 theorem seen_rho (I : C.Iter f i) (J : C.Iter f j) (h : i ⊆ j) (hG : IsGeneric I.poset G)
-    (hs : C.Pattern i s) (hc : HasCCC V (C.sys.poset C.sys.coords))
+    (hs : C.Pattern i s) (hc : C.Sound f i)
     (hT : T ∈ V) (ht : t ∈ T) (hE : E ∈ V) :
     I.Seen s (C.rho f i j T E) G t ↔ J.Witness i G s E t := by
   constructor

@@ -24,7 +24,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -35,7 +35,8 @@ variable {Q : C.Route f i δ T} {G : Set ZFSet.{u}}
 
 /-- The simultaneous mixture makes all the comparisons on a selected segment. -/
 theorem comparison (D : Q.Decisions t A) (S : Q.Choices t L) (hp : C.Valid δ p)
-    (hg : guide p = restrict y δ) (hf : C.Fulfils f (restrict y δ) p (Q.Tasks t A L y))
+    (hg : guide p C.indices = restrict y δ)
+    (hf : C.Fulfils f (restrict y δ) p (Q.Tasks t A L y))
     (hn : n ∈ Q.N) (hu : ZFSet.pair u w ∈ apply A n) (hw : w ⊆ y)
     (ha : At (Q.projected n) (ZFSet.pair u w) t) :
     ∀ k ∈ dom (pick L n u w), k ∉ Q.lo n → k ∈ dom (restrict p (Q.hi n)) ∧
@@ -60,7 +61,8 @@ theorem comparison (D : Q.Decisions t A) (S : Q.Choices t L) (hp : C.Valid δ p)
 /-- A selected piece puts its witness into the actual projected filter. -/
 theorem witness_mem (D : Q.Decisions t A) (S : Q.Choices t L) (K : C.Iter f δ)
     (hG : IsGeneric K.poset G) (hp : p ∈ G)
-    (hg : guide p = restrict y δ) (hf : C.Fulfils f (restrict y δ) p (Q.Tasks t A L y))
+    (hg : guide p C.indices = restrict y δ)
+    (hf : C.Fulfils f (restrict y δ) p (Q.Tasks t A L y))
     (hn : n ∈ Q.N) (hu : ZFSet.pair u w ∈ apply A n) (hw : w ⊆ y)
     (ha : At (Q.projected n) (ZFSet.pair u w) t) (hug : u ∈ C.project (Q.lo n) G) :
     pick L n u w ∈ C.project (Q.hi n) G := by
@@ -87,9 +89,10 @@ def Advances (Q : C.Route f i δ T) (s t : ZFSet.{u}) (G : Set ZFSet.{u}) : Prop
 /-- A mixture fulfilling all tasks advances simultaneous projected truths. -/
 theorem advances (D : Q.Decisions t A) (S : Q.Choices t L) (K : C.Iter f δ)
     (hi : i ∈ M.carrier) (hs : IsFunction s) (hy : y ∈ C.tails i) (hys : y ⊆ s)
-    (hd : ∀ n ∈ Q.N, support (ran (apply A n)) ⊆ dom y)
+    (hd : ∀ n ∈ Q.N, Spans (ran (apply A n)) y)
     (hG : IsGeneric K.poset G) (hp : p ∈ G)
-    (hg : guide p = restrict y δ) (hf : C.Fulfils f (restrict y δ) p (Q.Tasks t A L y)) :
+    (hg : guide p C.indices = restrict y δ)
+    (hf : C.Fulfils f (restrict y δ) p (Q.Tasks t A L y)) :
     Q.Advances s t G := by
   rintro n hn ⟨v, hv, hv'⟩
   have h : Q.lo n ⊆ δ := fun _ h ↦ Q.upper n hn (Q.segment n hn h)

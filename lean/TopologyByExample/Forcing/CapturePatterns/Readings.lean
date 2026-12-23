@@ -85,7 +85,7 @@ theorem agree_def : Definable2 V Agree := by
 /-- Safety is definable from the name and the ground relation. -/
 theorem safe_def (hD : D ∈ V) (hZ : Z ∈ V) (hI : Definable2 V I) (hF : Definable2 V F) :
     Definable1 V (Safe hD Z I F) := by
-  have h := assignments_mem hD
+  have h := assignments_mem (wide := false) hD
   unfold Safe
   zfdef [agree_def (V := V), hI, hF]
 
@@ -141,7 +141,7 @@ theorem seal_readings (hp : p ∈ (prep hD).P) (hZ : Z ∈ V)
           F b (ZFSet.pair t z) → ZFSet.pair t z ∈ B := by
   have hpm := (mem_prep.mp hp).1
   have hP := (prep hD).P_mem
-  have hT := assignments_mem hD
+  have hT := assignments_mem (wide := false) hD
   have hR : Definable2 V (Reads hD Z p F) := by
     unfold Reads
     zfdef [hF]

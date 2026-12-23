@@ -9,11 +9,12 @@ public import TopologyByExample.Forcing.TreePoset.Poset
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.MixedIteration.Basic
 import TopologyByExample.Forcing.CohenSymmetry.Finite
+import TopologyByExample.Forcing.SouslinPair.Coherent
 
 /-!
 # Coherence of partial assignments
 
-The guides at each coordinate can be numbered by natural numbers. Two assignments are
+We use either natural or countable ordinal indices for guides. Two assignments are
 coherent if their values differ at only finitely many coordinates of the common domain.
 We collect the operations that preserve coherence and the internal definition needed to
 form posets of coherent assignments.
@@ -35,22 +36,48 @@ open TreePoset (ctbl ctbl_mem mem_ctbl)
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {D E F s t v w p q i j k : ZFSet.{u}}
 
-/-- A countable partial assignment of natural numbers to coordinates in `D`. -/
-abbrev assignments (V : Set ZFSet.{u}) [TransitiveModel V] (D : ZFSet.{u}) :=
-  cntPartialFunsIn V D ZFSet.omega
+/-- The available indices. The larger alphabet accommodates one guide per tree node. -/
+abbrev letters (V : Set ZFSet.{u}) [TransitiveModel V] (wide : Bool) :=
+  match wide with
+  | true => aleph1In V
+  | false => ZFSet.omega
+
+variable {wide : Bool}
+
+/-- Both alphabets belong to the model. -/
+theorem letters_mem : letters V wide ∈ V := by
+  cases wide
+  · exact omega_mem
+  exact aleph1In_mem
+
+/-- Both alphabets contain the natural numbers. -/
+theorem omega_subset_letters : ZFSet.omega ⊆ letters V wide := by
+  cases wide
+  · exact fun _ h ↦ h
+  exact omega_subset_aleph1In
+
+/-- The size of an alphabet is at most the first uncountable cardinal. -/
+theorem letters_subset : letters V wide ⊆ aleph1In V := by
+  cases wide
+  · exact omega_subset_aleph1In
+  exact fun _ h ↦ h
+
+/-- A countable partial assignment of guide indices to coordinates in `D`. -/
+abbrev assignments (V : Set ZFSet.{u}) [TransitiveModel V] (D : ZFSet.{u}) (wide : Bool := false) :=
+  cntPartialFunsIn V D (letters V wide)
 
 /-- The assignments form a set in the model. -/
-theorem assignments_mem (hD : D ∈ V) : assignments V D ∈ V :=
-  cntPartialFunsIn_mem hD omega_mem
+theorem assignments_mem (hD : D ∈ V) : assignments V D wide ∈ V :=
+  cntPartialFunsIn_mem hD letters_mem
 
 /-- Membership in the set of assignments. -/
 theorem mem_assignments (hD : D ∈ V) :
-    s ∈ assignments V D ↔ s ∈ V ∧ s ⊆ ZFSet.prod D ZFSet.omega ∧
+    s ∈ assignments V D wide ↔ s ∈ V ∧ s ⊆ ZFSet.prod D (letters V wide) ∧
       IsFunction s ∧ IsCountableIn V (dom s) :=
-  mem_cntPartialFunsIn hD omega_mem
+  mem_cntPartialFunsIn hD letters_mem
 
 /-- The empty assignment. -/
-theorem empty_mem_assignments (hD : D ∈ V) : ∅ ∈ assignments V D := by
+theorem empty_mem_assignments (hD : D ∈ V) : ∅ ∈ assignments V D wide := by
   refine (mem_assignments hD).mpr ⟨empty_mem V, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
     ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
       fun _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩, ?_⟩
@@ -61,14 +88,27 @@ theorem empty_mem_assignments (hD : D ∈ V) : ∅ ∈ assignments V D := by
   exact isCountableIn_empty
 
 /-- Assignment domains are contained in the set of coordinates. -/
-theorem dom_sub (hD : D ∈ V) (hs : s ∈ assignments V D) : dom s ⊆ D := by
+theorem dom_sub (hD : D ∈ V) (hs : s ∈ assignments V D wide) : dom s ⊆ D := by
   intro x hx
   obtain ⟨y, hy⟩ := mem_dom.mp hx
   exact (ZFSet.pair_mem_prod.mp (((mem_assignments hD).mp hs).2.1 hy)).1
 
+/-- Countability of the domain suffices for countability of the whole assignment. -/
+theorem assignment_countable (hD : D ∈ V) (hs : s ∈ assignments V D wide) :
+    IsCountableIn V s := by
+  have he := letters_mem (V := V) (wide := wide)
+  obtain ⟨hm, hp, hf, hc⟩ := (mem_assignments hD).mp hs
+  refine SouslinPair.countable_of_relation hm (dom_mem hm) hc
+    (R := fun z j ↦ ∃ a ∈ letters V wide, z = ZFSet.pair j a) (by zfdef) ?_ ?_
+  · intro z hz
+    obtain ⟨j, -, a, ha, rfl⟩ := ZFSet.mem_prod.mp (hp hz)
+    exact ⟨_, mem_dom.mpr ⟨a, hz⟩, a, ha, rfl⟩
+  rintro _ hz _ hz' j _ ⟨a, -, rfl⟩ ⟨b, -, rfl⟩
+  rw [hf.2 j a b hz hz']
+
 /-- An assignment may be viewed on any larger set of coordinates. -/
 theorem assignments_mono (hD : D ∈ V) (hE : E ∈ V) (h : D ⊆ E) :
-    assignments V D ⊆ assignments V E := by
+    assignments V D wide ⊆ assignments V E wide := by
   intro s hs
   obtain ⟨hm, hp, hf, hc⟩ := (mem_assignments hD).mp hs
   refine (mem_assignments hE).mpr ⟨hm, fun x hx ↦ ?_, hf, hc⟩
@@ -76,8 +116,8 @@ theorem assignments_mono (hD : D ∈ V) (hE : E ∈ V) (h : D ⊆ E) :
   exact ZFSet.pair_mem_prod.mpr ⟨h hi, hj⟩
 
 /-- Restrict an assignment to another set of coordinates. -/
-theorem restrict_assignment (hD : D ∈ V) (hE : E ∈ V) (hs : s ∈ assignments V D) :
-    restrict s E ∈ assignments V E := by
+theorem restrict_assignment (hD : D ∈ V) (hE : E ∈ V) (hs : s ∈ assignments V D wide) :
+    restrict s E ∈ assignments V E wide := by
   obtain ⟨hm, hp, hf, hc⟩ := (mem_assignments hD).mp hs
   refine (mem_assignments hE).mpr ⟨restrict_mem hm hE, fun x hx ↦ ?_,
     isFunction_restrict hf, isCountableIn_of_subset (dom_mem (restrict_mem hm hE))
@@ -149,8 +189,8 @@ theorem Coherent.trans (h : Coherent s t) (h' : Coherent t v)
   · exact Or.inl ⟨j, l, h₁, hl, h₀⟩
 
 /-- The union of agreeing assignments is an assignment. -/
-theorem union_assignment (hD : D ∈ V) (hs : s ∈ assignments V D)
-    (ht : t ∈ assignments V D) (ha : Agree s t) : s ∪ t ∈ assignments V D := by
+theorem union_assignment (hD : D ∈ V) (hs : s ∈ assignments V D wide)
+    (ht : t ∈ assignments V D wide) (ha : Agree s t) : s ∪ t ∈ assignments V D wide := by
   obtain ⟨hm, hp, hf, hc⟩ := (mem_assignments hD).mp hs
   obtain ⟨hm', hp', hf', hc'⟩ := (mem_assignments hD).mp ht
   refine (mem_assignments hD).mpr ⟨union_mem hm hm', fun _ h ↦
@@ -168,12 +208,12 @@ theorem union_assignment (hD : D ∈ V) (hs : s ∈ assignments V D)
 
 /-- A copy of coherence using only bounded quantifiers in the model. -/
 def CoherentIn (V : Set ZFSet.{u}) [TransitiveModel V] (D s t : ZFSet.{u}) : Prop :=
-  ∃ E ∈ b3FinSubsetsIn V D, ∀ i ∈ D, i ∉ E → ∀ j ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega,
+  ∃ E ∈ b3FinSubsetsIn V D, ∀ i ∈ D, i ∉ E → ∀ j ∈ aleph1In V, ∀ k ∈ aleph1In V,
     ZFSet.pair i j ∈ s → ZFSet.pair i k ∈ t → j = k
 
 /-- The internal and external definitions coincide on assignments. -/
-theorem coherentIn_iff (hD : D ∈ V) (hs : s ∈ assignments V D)
-    (ht : t ∈ assignments V D) : CoherentIn V D s t ↔ Coherent s t := by
+theorem coherentIn_iff (hD : D ∈ V) (hs : s ∈ assignments V D wide)
+    (ht : t ∈ assignments V D wide) : CoherentIn V D s t ↔ Coherent s t := by
   have hs' := ((mem_assignments hD).mp hs).2.1
   have ht' := ((mem_assignments hD).mp ht).2.1
   constructor
@@ -182,7 +222,7 @@ theorem coherentIn_iff (hD : D ∈ V) (hs : s ∈ assignments V D)
     rintro i ⟨j, k, h₁, h₂, h₃⟩
     obtain ⟨hi, hj⟩ := ZFSet.pair_mem_prod.mp (hs' h₁)
     have hk := (ZFSet.pair_mem_prod.mp (ht' h₂)).2
-    exact of_not_not fun hn ↦ h₃ (h i hi hn j hj k hk h₁ h₂)
+    exact of_not_not fun hn ↦ h₃ (h i hi hn j (letters_subset hj) k (letters_subset hk) h₁ h₂)
   · intro h
     have he : ∀ i ∈ clashes s t, i ∈ D := by
       rintro i ⟨j, k, h₁, -⟩
@@ -196,6 +236,7 @@ theorem coherentIn_iff (hD : D ∈ V) (hs : s ∈ assignments V D)
 /-- Coherence is a definable relation on the set of assignments. -/
 theorem definable_coherentIn (hD : D ∈ V) : Definable2 V (CoherentIn V D) := by
   have hF := b3FinSubsetsIn_mem hD
+  have h1 := aleph1In_mem (M := V)
   unfold CoherentIn
   zfdef
 

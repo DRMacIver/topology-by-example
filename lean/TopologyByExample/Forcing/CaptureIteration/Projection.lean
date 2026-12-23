@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k f g p q r e e' e'' n ξ η : ZFSet.{u}}
 
 open CapturePatterns.System
@@ -36,11 +36,11 @@ open CapturePatterns.System
 variable {G : Set ZFSet.{u}}
 
 /-- The filter on the smaller iteration. -/
-def project (C : Plan V) (j : ZFSet.{u}) (G : Set ZFSet.{u}) : Set ZFSet.{u} :=
+def project (C : Plan V wide) (j : ZFSet.{u}) (G : Set ZFSet.{u}) : Set ZFSet.{u} :=
   {p | p ∈ C.pool j ∧ p ∈ G}
 
 /-- Projections compose along nested cuts. -/
-theorem project_project (C : Plan V) (h : j ⊆ i) :
+theorem project_project (C : Plan V wide) (h : j ⊆ i) :
     C.project j (C.project i G) = C.project j G :=
   Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun hp ↦
     ⟨hp.1, mem_pool.mpr ((mem_pool.mp hp.1).mono h), hp.2⟩⟩

@@ -30,7 +30,9 @@ variable {D E F B X s t p q r u v i j k : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 namespace System
 
-variable {H : System V D B} {hE : E ∈ V} {hF : F ∈ V} {hX : X ∈ V}
+variable {wide : Bool}
+
+variable {H : System V D B wide} {hE : E ∈ V} {hF : F ∈ V} {hX : X ∈ V}
 
 /-- A pattern on a smaller set of coordinates is a pattern on the larger one. -/
 theorem mono (hX : X ∈ V) (h : E ⊆ X) (hp : p ∈ (H.poset hE).P) : p ∈ (H.poset hX).P :=
@@ -49,7 +51,7 @@ theorem eval_id {A : ZFSet.{u}} (hp : p ∈ A) : apply (idFunc A) p = p :=
   apply_eq_of_mem (isFunction_of_isFunc (isBijection_idFunc A).1.1) (pair_mem_idFunc.mpr ⟨hp, rfl⟩)
 
 /-- The identity inclusion of the smaller order is a complete embedding. -/
-def inclusion (H : System V D B) (hE : E ∈ V) (hX : X ∈ V) (h : E ⊆ X) :
+def inclusion (H : System V D B wide) (hE : E ∈ V) (hX : X ∈ V) (h : E ⊆ X) :
     CompleteEmbedding (H.poset hE) (H.poset hX) where
   fn := idFunc (H.poset hE).P
   fn_mem := idFunc_mem (H.poset hE).P_mem
@@ -75,11 +77,11 @@ def inclusion (H : System V D B) (hE : E ∈ V) (hX : X ∈ V) (h : E ⊆ X) :
     exact restriction_compat h hp hq hl
 
 /-- The part of a filter on the indicated coordinates. -/
-def project (H : System V D B) (hE : E ∈ V) (G : Set ZFSet.{u}) : Set ZFSet.{u} :=
+def project (H : System V D B wide) (hE : E ∈ V) (G : Set ZFSet.{u}) : Set ZFSet.{u} :=
   {p | p ∈ (H.poset hE).P ∧ p ∈ G}
 
 /-- Projection is the pullback along the identity inclusion. -/
-theorem project_eq (H : System V D B) (hE : E ∈ V) (hX : X ∈ V) (h : E ⊆ X) :
+theorem project_eq (H : System V D B wide) (hE : E ∈ V) (hX : X ∈ V) (h : E ⊆ X) :
     H.project hE G = (H.inclusion hE hX h).preimage G := by
   ext p
   change p ∈ (H.poset hE).P ∧ p ∈ G ↔ p ∈ (H.poset hE).P ∧ apply (idFunc (H.poset hE).P) p ∈ G
@@ -98,7 +100,7 @@ theorem project_subset (_hG : IsGeneric (H.poset hX) G) (hE : E ∈ V) (h : E �
   exact (H.inclusion hE hX h).genericExtension_subset G
 
 /-- Nested projections compose by taking the smaller projection. -/
-theorem project_project (H : System V D B) (hE : E ∈ V) (hF : F ∈ V) (h : E ⊆ F) :
+theorem project_project (H : System V D B wide) (hE : E ∈ V) (hF : F ∈ V) (h : E ⊆ F) :
     H.project hE (H.project hF G) = H.project hE G :=
   Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun hp ↦ ⟨hp.1, mono hF h hp.1, hp.2⟩⟩
 

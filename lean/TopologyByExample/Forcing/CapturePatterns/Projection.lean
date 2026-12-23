@@ -29,28 +29,30 @@ open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {G : Set ZFSet.{u}}
 variable {D E a b s t : ZFSet.{u}} {hD : D ∈ V} {hE : E ∈ V}
+variable {wide : Bool}
 
 /-- Conditions remain conditions on any larger set of coordinates. -/
-theorem prep_mono (hD : D ∈ V) (h : E ⊆ D) (ha : a ∈ (prep hE).P) : a ∈ (prep hD).P := by
+theorem prep_mono (hD : D ∈ V) (h : E ⊆ D) (ha : a ∈ (prep hE wide).P) : a ∈ (prep hD wide).P := by
   obtain ⟨hm, hs, hc, hco⟩ := mem_prep.mp ha
   exact mem_prep.mpr ⟨hm, fun _ h' ↦ assignments_mono hE hD h (hs h'), hc, hco⟩
 
 /-- The family of all restrictions to the coordinates in `E`. -/
-def trim (V : Set ZFSet.{u}) [TransitiveModel V] (a E : ZFSet.{u}) :=
-  ZFSet.sep (fun t ↦ ∃ s ∈ a, t = restrict s E) (assignments V E)
+def trim (V : Set ZFSet.{u}) [TransitiveModel V] (a E : ZFSet.{u}) (wide : Bool := false) :=
+  ZFSet.sep (fun t ↦ ∃ s ∈ a, t = restrict s E) (assignments V E wide)
 
 /-- Membership in the family of restrictions. -/
-theorem mem_trim (ha : a ∈ (prep hD).P) (hE : E ∈ V) :
-    t ∈ trim V a E ↔ ∃ s ∈ a, t = restrict s E := by
+theorem mem_trim (ha : a ∈ (prep hD wide).P) (hE : E ∈ V) :
+    t ∈ trim V a E wide ↔ ∃ s ∈ a, t = restrict s E := by
   rw [trim, ZFSet.mem_sep]
   exact ⟨And.right, fun h ↦ ⟨by
     obtain ⟨s, hs, rfl⟩ := h
     exact restrict_assignment hD hE ((mem_prep.mp ha).2.1 hs), h⟩⟩
 
 /-- The family of restrictions is a condition on the smaller coordinates. -/
-theorem trim_prep (ha : a ∈ (prep hD).P) (hE : E ∈ V) : trim V a E ∈ (prep hE).P := by
+theorem trim_prep (ha : a ∈ (prep hD wide).P) (hE : E ∈ V) :
+    trim V a E wide ∈ (prep hE wide).P := by
   obtain ⟨hm, -, hc, hco⟩ := mem_prep.mp ha
-  have ht : trim V a E ∈ V := sep_mem_of_definable (by zfdef) (assignments_mem hE)
+  have ht : trim V a E wide ∈ V := sep_mem_of_definable (by zfdef) (assignments_mem hE)
   refine mem_prep.mpr ⟨ht, ZFSet.sep_subset, ?_, ?_⟩
   · exact SouslinPair.countable_of_relation ht hm hc
       (R := fun t s ↦ t = restrict s E) (by zfdef) (fun _ ht ↦ (mem_trim ha hE).mp ht)
@@ -71,8 +73,8 @@ theorem coherent_restrict (ht : dom t ⊆ E) : Coherent (restrict s E) t ↔ Coh
   · exact fun h ↦ h.mono (fun _ h ↦ (mem_restrict.mp h).1) (fun _ h ↦ h)
 
 /-- Restricting all assignments gives a reduction of the original condition. -/
-theorem trim_compat (ha : a ∈ (prep hD).P) (h : E ⊆ D)
-    (hl : (prep hE).Le b (trim V a E)) : (prep hD).Compat b a := by
+theorem trim_compat (ha : a ∈ (prep hD wide).P) (h : E ⊆ D)
+    (hl : (prep hE wide).Le b (trim V a E wide)) : (prep hD wide).Compat b a := by
   refine (prep_compat (prep_mono hD h hl.mem_left) ha).mpr ?_
   intro t ht s hs
   have he := (mem_prep.mp hl.mem_left).2.1 ht
@@ -81,16 +83,16 @@ theorem trim_compat (ha : a ∈ (prep hD).P) (h : E ⊆ D)
     ((prep_le.mp hl).2.2 ((mem_trim ha hE).mpr ⟨s, hs, rfl⟩)) t ht
 
 /-- Complete embedding of a smaller preparation into a larger one. -/
-def prep_inclusion (hE : E ∈ V) (hD : D ∈ V) (h : E ⊆ D) :
-    CompleteEmbedding (prep hE) (prep hD) where
-  fn := idFunc (prep hE).P
-  fn_mem := idFunc_mem (prep hE).P_mem
+def prep_inclusion (hE : E ∈ V) (hD : D ∈ V) (h : E ⊆ D) (wide : Bool := false) :
+    CompleteEmbedding (prep hE wide) (prep hD wide) where
+  fn := idFunc (prep hE wide).P
+  fn_mem := idFunc_mem (prep hE wide).P_mem
   isFunc := by
-    have hf := (isBijection_idFunc (prep hE).P).1.1
+    have hf := (isBijection_idFunc (prep hE wide).P).1.1
     refine ⟨fun x hx ↦ ?_, hf.2⟩
     obtain ⟨p, hp, q, hq, rfl⟩ := ZFSet.mem_prod.mp (hf.1 hx)
     exact ZFSet.pair_mem_prod.mpr ⟨hp, prep_mono hD h hq⟩
-  map_one := System.eval_id (prep hE).one_mem_P
+  map_one := System.eval_id (prep hE wide).one_mem_P
   mono := by
     intro a ha b hb hl
     rw [System.eval_id ha, System.eval_id hb]
@@ -107,31 +109,33 @@ def prep_inclusion (hE : E ∈ V) (hD : D ∈ V) (h : E ⊆ D) :
     exact trim_compat ha h hl
 
 /-- The restriction of a preparation filter. -/
-def prep_project (hE : E ∈ V) (G : Set ZFSet.{u}) := {a | a ∈ (prep hE).P ∧ a ∈ G}
+def prep_project (hE : E ∈ V) (G : Set ZFSet.{u}) (wide : Bool := false) :=
+  {a | a ∈ (prep hE wide).P ∧ a ∈ G}
 
 /-- Projection equals pullback along the complete embedding. -/
-theorem prep_project_eq (hE : E ∈ V) (hD : D ∈ V) (h : E ⊆ D) :
-    prep_project hE G = (prep_inclusion hE hD h).preimage G := by
+theorem prep_project_eq (hE : E ∈ V) (hD : D ∈ V) (h : E ⊆ D) (wide : Bool := false) :
+    prep_project hE G wide = (prep_inclusion hE hD h wide).preimage G := by
   ext a
-  change a ∈ (prep hE).P ∧ a ∈ G ↔ a ∈ (prep hE).P ∧ apply (idFunc (prep hE).P) a ∈ G
+  change a ∈ (prep hE wide).P ∧ a ∈ G ↔ a ∈ (prep hE wide).P ∧ apply (idFunc (prep hE wide).P) a ∈ G
   exact and_congr_right fun ha ↦ by rw [System.eval_id ha]
 
 /-- The projected filter is generic. -/
-theorem prep_project_generic (hG : IsGeneric (prep hD) G) (hE : E ∈ V) (h : E ⊆ D) :
-    IsGeneric (prep hE) (prep_project hE G) := by
-  rw [prep_project_eq hE hD h]
-  exact (prep_inclusion hE hD h).preimage_isGeneric hG
+theorem prep_project_generic (hG : IsGeneric (prep hD wide) G) (hE : E ∈ V) (h : E ⊆ D) :
+    IsGeneric (prep hE wide) (prep_project hE G wide) := by
+  rw [prep_project_eq hE hD h wide]
+  exact (prep_inclusion hE hD h wide).preimage_isGeneric hG
 
 /-- The projection gives an intermediate extension. -/
-theorem prep_project_subset (_hG : IsGeneric (prep hD) G) (hE : E ∈ V) (h : E ⊆ D) :
-    genericExtension V (prep hE).P (prep_project hE G) ⊆ genericExtension V (prep hD).P G := by
-  rw [prep_project_eq hE hD h]
-  exact (prep_inclusion hE hD h).genericExtension_subset G
+theorem prep_project_subset (_hG : IsGeneric (prep hD wide) G) (hE : E ∈ V) (h : E ⊆ D) :
+    genericExtension V (prep hE wide).P (prep_project hE G wide) ⊆
+      genericExtension V (prep hD wide).P G := by
+  rw [prep_project_eq hE hD h wide]
+  exact (prep_inclusion hE hD h wide).genericExtension_subset G
 
 /-- The generic family for the smaller preparation consists of assignments
 in the full family which use only the smaller coordinates. -/
-theorem mem_anchors_project (hG : IsGeneric (prep hD) G) (hE : E ∈ V) (h : E ⊆ D) :
-    t ∈ anchors (prep_project_generic hG hE h) ↔ t ∈ anchors hG ∧ t ∈ assignments V E := by
+theorem mem_anchors_project (hG : IsGeneric (prep hD wide) G) (hE : E ∈ V) (h : E ⊆ D) :
+    t ∈ anchors (prep_project_generic hG hE h) ↔ t ∈ anchors hG ∧ t ∈ assignments V E wide := by
   constructor
   · intro ht
     obtain ⟨a, ha, hta⟩ := mem_anchors.mp ht

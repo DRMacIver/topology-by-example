@@ -39,7 +39,9 @@ def splitGraph (E F s : ZFSet.{u}) := ZFSet.pair (restrict s E) (restrict s F)
 
 namespace System
 
-variable {H : System V D B} {hE : E ∈ V} {hF : F ∈ V} {hX : X ∈ V}
+variable {wide : Bool}
+
+variable {H : System V D B wide} {hE : E ∈ V} {hF : F ∈ V} {hX : X ∈ V}
 
 /-- The restriction is a condition on the smaller domain. -/
 theorem restriction (hF : F ∈ V) (hp : p ∈ (H.poset hE).P) :
@@ -118,7 +120,7 @@ theorem split_le (hE : E ∈ V) (hF : F ∈ V) (he : X = E ∪ F)
     fun h ↦ (mem_restrict.mp (h₂ h)).1
 
 /-- The internal isomorphism from the whole domain to the product of the factors. -/
-theorem factor (H : System V D B) (hX : X ∈ V) (hE : E ∈ V) (hF : F ∈ V)
+theorem factor (H : System V D B wide) (hX : X ∈ V) (hE : E ∈ V) (hF : F ∈ V)
     (he : X = E ∪ F) (hd : ∀ i ∈ E, i ∉ F) :
     OrderMatch (H.poset hX) (prodPoset (H.poset hE) (H.poset hF))
       (fun p q ↦ q = splitGraph E F p) where

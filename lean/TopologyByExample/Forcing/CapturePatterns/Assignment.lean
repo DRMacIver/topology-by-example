@@ -31,7 +31,9 @@ variable {D E B X s t p q r i j k : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 namespace System
 
-variable {H : System V D B} {hE : E ∈ V}
+variable {wide : Bool}
+
+variable {H : System V D B wide} {hE : E ∈ V}
 
 /-- Enlarge the domain of a pattern to cover a countable set. -/
 theorem enlarge (hp : p ∈ (H.poset hE).P) (hX : X ∈ V) (hx : X ⊆ D) (he : X ⊆ E)
@@ -116,7 +118,7 @@ theorem total_function (hG : IsGeneric (H.poset hE) G) : IsFunction (total hG) :
 
 /-- When the coordinates belong to `D`, the union is defined on the whole set. -/
 theorem total_func (hG : IsGeneric (H.poset hE) G) (h : E ⊆ D) :
-    ZFSet.IsFunc E ZFSet.omega (total hG) := by
+    ZFSet.IsFunc E (letters V wide) (total hG) := by
   refine ⟨fun z hz ↦ ?_, fun i hi ↦ ?_⟩
   · obtain ⟨p, hp, hz⟩ := mem_total.mp hz
     obtain ⟨hs, hd⟩ := mem_poset.mp (hG.subset hp)

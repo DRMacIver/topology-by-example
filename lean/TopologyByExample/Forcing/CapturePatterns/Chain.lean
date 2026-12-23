@@ -35,9 +35,11 @@ open ProperIteration
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {D E X a b s t e i j θ K L h : ZFSet.{u}}
 
+variable {wide : Bool}
+
 private theorem iso_compat {hD : D ∈ V} (H : IsoPair V θ K L h)
-    (hfix : ∀ x ∈ K, x ∈ L → apply h x = x) (ha : a ∈ (prep hD).P)
-    (haK : a ∈ K) (hb : apply h a ∈ (prep hD).P) : (prep hD).Compat a (apply h a) := by
+    (hfix : ∀ x ∈ K, x ∈ L → apply h x = x) (ha : a ∈ (prep hD wide).P)
+    (haK : a ∈ K) (hb : apply h a ∈ (prep hD wide).P) : (prep hD wide).Compat a (apply h a) := by
   obtain ⟨-, hs, hc, hcoh⟩ := mem_prep.mp ha
   obtain ⟨-, ht, hc', -⟩ := mem_prep.mp hb
   refine (prep_compat ha hb).mpr ?_
@@ -47,7 +49,7 @@ private theorem iso_compat {hD : D ∈ V} (H : IsoPair V θ K L h)
   have hsc := ((mem_assignments hD).mp (hs hsa)).2.2.2
   have hsK := H.model₁.countable_subset haK hc hsa
   have hrK := H.model₁.countable_subset haK hc hra
-  obtain ⟨-, htp, -, htc⟩ := (mem_assignments hD).mp (ht htb)
+  obtain ⟨-, htp, htf, htc⟩ := (mem_assignments hD).mp (ht htb)
   refine (hcoh _ hsa _ hra).subset ?_
   rintro x ⟨y, z, hxy, hxz, hyz⟩
   have hxK := H.model₁.countable_subset (TreePoset.model_dom_mem H.model₁ hsK) hsc
@@ -55,14 +57,17 @@ private theorem iso_compat {hD : D ∈ V} (H : IsoPair V θ K L h)
   have hxL := H.model₂.countable_subset (TreePoset.model_dom_mem H.model₂ htL) htc
     (mem_dom.mpr ⟨z, hxz⟩)
   have hz := (ZFSet.pair_mem_prod.mp (htp hxz)).2
-  have hzK := H.model₁.countable_subset (H.model₁.omega_mem haK) isCountableIn_omega hz
-  have hzL := H.model₂.countable_subset (H.model₂.omega_mem htL) isCountableIn_omega hz
+  have hzL : z ∈ L := apply_eq_of_mem htf hxz ▸
+    elemSubmodel_apply_mem H.mem H.regular H.right.2.2 htL hxL htf (mem_dom.mpr ⟨_, hxz⟩)
+  have hzK := H.mem_left hzL (ordinal_mem_heredCardLtIn aleph1In_mem
+    isCardinalIn_aleph1In (letters_subset hz))
   have he := H.map_pair hxK hzK
   rw [hfix x hxK hxL, hfix z hzK hzL] at he
   exact ⟨y, z, hxy, (H.mem_iff (H.model₁.pair hxK hzK) hrK).mpr (he.symm ▸ hxz), hyz⟩
 
 /-- Under CH the preparation on any set of coordinates satisfies the `ℵ₂`-chain condition. -/
-theorem prep_cc (hCH : CHIn V) (hD : D ∈ V) : HasAleph2CC V (prep hD) := by
+theorem prep_cc (hCH : CHIn V) (hD : D ∈ V) (wide : Bool := false) :
+    HasAleph2CC V (prep hD wide) := by
   intro A hA hanti
   by_contra hn
   obtain ⟨e, he, hi⟩ := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hA aleph1In_mem hn

@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k f g p q r e e' n ξ η Z d m y U X : ZFSet.{u}}
 
 variable {G H : Set ZFSet.{u}}
@@ -41,7 +41,7 @@ theorem Iter.through (I : C.Iter f i) (j : ZFSet.{u}) (hj : j ∈ i) :
       (fun hx ↦ I.ord.isTransitive j hj hx)
 
 /-- The scheduled requests hold through each individual coordinate. -/
-theorem Built.through (B : C.Built R Z d f i) (j : ZFSet.{u}) (hj : j ∈ i) :
+theorem Built.through {C : Plan M.carrier} (B : C.Built R Z d f i) (j : ZFSet.{u}) (hj : j ∈ i) :
     C.Built R Z d f (insert j j) :=
   B.initial (B.iter.through j hj).mem (B.iter.through j hj).ord
     fun _ h ↦ (ZFSet.mem_insert_iff.mp h).elim (fun he ↦ he ▸ hj)
@@ -49,11 +49,11 @@ theorem Built.through (B : C.Built R Z d f i) (j : ZFSet.{u}) (hj : j ∈ i) :
 
 /-- The data needed for reading the last entry. -/
 structure Link (I : C.Iter f (insert j j)) (m U X : ZFSet.{u}) : Prop where
-  table : Table I.prev.poset m U X
-  eq : apply f j = row M.carrier I.prev.poset.P I.prev.poset.le X
+  table : Table I.prev.poset m U X wide
+  eq : apply f j = row M.carrier I.prev.poset.P I.prev.poset.le X wide
 
 /-- Extract the data at the final coordinate. -/
-theorem Built.link (B : C.Built R Z d f (insert j j)) :
+theorem Built.link {C : Plan M.carrier} (B : C.Built R Z d f (insert j j)) :
     ∃ m U X, R.Serves B.iter.prev.poset Z d j U ∧ Link B.iter m U X := by
   obtain ⟨m, U, X, h, L, he⟩ := B.next j (ZFSet.mem_insert _ _)
   exact ⟨m, U, X, h, L, he⟩
@@ -72,7 +72,7 @@ theorem lastTree_of_notMem (h : j ∉ dom p) :
     lastTree G X j p = finSeqs ZFSet.omega := by rw [lastTree, ite_eq_right h]
 
 /-- Reading an explicitly given last entry. -/
-theorem lastTree_push (hp : C.Valid j p) (hj : j ∈ C.κ) (he : e ∈ entries M.carrier) :
+theorem lastTree_push (hp : C.Valid j p) (hj : j ∈ C.κ) (he : e ∈ entries M.carrier wide) :
     lastTree G X j (push j p e) = val G (apply X e) := by
   rw [lastTree_of_mem push_dom, push_apply hp hj he]
 
@@ -100,14 +100,14 @@ include L
 
 /-- Evaluate a forced comparison at a prefix generic. -/
 theorem test_of_mem (hG : IsGeneric I.prev.poset G) (hp : p ∈ G)
-    (he : e ∈ entries M.carrier) (he' : e' ∈ entries M.carrier)
+    (he : e ∈ entries M.carrier wide) (he' : e' ∈ entries M.carrier wide)
     (h : Test f j p e e') : val G (apply X e) ⊆ val G (apply X e') := by
   rw [Test, L.eq] at h
   exact (L.table.row_iff (hG.subset hp) he he').mp h G hG hp
 
 /-- Obtain a prefix in the filter forcing an actual comparison. -/
-theorem exists_test (hG : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrier)
-    (he' : e' ∈ entries M.carrier) (h : val G (apply X e) ⊆ val G (apply X e')) :
+theorem exists_test (hG : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrier wide)
+    (he' : e' ∈ entries M.carrier wide) (h : val G (apply X e) ⊆ val G (apply X e')) :
     ∃ p ∈ G, Test f j p e e' := by
   obtain ⟨p, hp, ht⟩ := (L.table.row_truth hG he he').mp h
   exact ⟨p, hp, by rw [Test, L.eq]; exact ht⟩

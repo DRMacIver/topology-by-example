@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k f g p q r e e' e'' n ξ η : ZFSet.{u}}
 
 /-- Every cut is a subset of its successor. -/
@@ -74,7 +74,7 @@ theorem last_iff (hp : C.Valid (insert j j) p) (hq : C.Valid (insert j j) q) :
   exact h'
 
 /-- Test a specified entry against an arbitrary successor condition. -/
-theorem push_iff (hp : C.Valid j p) (he : e ∈ entries V) (hq : C.Valid (insert j j) q) :
+theorem push_iff (hp : C.Valid j p) (he : e ∈ entries V wide) (hq : C.Valid (insert j j) q) :
     I.poset.Le (push j p e) q ↔ I.prev.poset.Le p (restrict q j) ∧
       (j ∈ dom q → Test f j p e (apply q j)) := by
   rw [I.last_iff (hp.push I.last_mem he) hq, push_cut hp, push_apply hp I.last_mem he]
@@ -82,8 +82,8 @@ theorem push_iff (hp : C.Valid j p) (he : e ∈ entries V) (hq : C.Valid (insert
     ⟨And.right, fun h ↦ ⟨push_dom, h⟩⟩
 
 /-- The comparison of two successor conditions with specified entries. -/
-theorem push_push_iff (hp : C.Valid j p) (he : e ∈ entries V)
-    (hq : C.Valid j q) (he' : e' ∈ entries V) :
+theorem push_push_iff (hp : C.Valid j p) (he : e ∈ entries V wide)
+    (hq : C.Valid j q) (he' : e' ∈ entries V wide) :
     I.poset.Le (push j p e) (push j q e') ↔ I.prev.poset.Le p q ∧ Test f j p e e' := by
   rw [I.push_iff hp he (hq.push I.last_mem he'), push_cut hq, push_apply hq I.last_mem he']
   exact and_congr_right fun _ ↦ ⟨fun h ↦ h push_dom, fun h _ ↦ h⟩

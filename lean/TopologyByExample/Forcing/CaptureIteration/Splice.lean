@@ -27,13 +27,13 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k f g p q r e e' e'' n ξ η : ZFSet.{u}}
 
 open CapturePatterns
 
 /-- The guides of two agreeing conditions agree. -/
-theorem guide_agree (h : Agree p q) : Agree (guide p) (guide q) := by
+theorem guide_agree {A : ZFSet.{u}} (h : Agree p q) : Agree (guide p A) (guide q A) := by
   intro k a b ha hb
   obtain ⟨-, ξ, hξ⟩ := pair_mem_guide.mp ha
   obtain ⟨-, η, hη⟩ := pair_mem_guide.mp hb

@@ -24,7 +24,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k ℓ f p q r a b u w s t T E F Z d δ n m A X Y W L y z v c U ξ e : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -37,7 +37,7 @@ variable (L : Link I m U X)
 
 /-- An answer forced by a tree in the extension is forced in the successor order
 by its name over one condition in the prefix generic. -/
-theorem reflect (hG : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrier)
+theorem reflect (hG : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrier wide)
     (ht : t ∈ M.carrier) (hE : Code I.poset T E)
     (h : ∀ K, IsGeneric (L.system hG).poset K → val G (apply X e) ∈ K →
       Happens E (L.assemble hG K) t) :
@@ -73,7 +73,7 @@ theorem reflect (hG : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrier)
 
 /-- Forcing the pulled event at the last tree is equivalent to forcing the original
 event above some condition in the prefix filter with the given last entry. -/
-theorem forces_pull (hG : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrier)
+theorem forces_pull (hG : IsGeneric I.prev.poset G) (he : e ∈ entries M.carrier wide)
     (hT : T ∈ M.carrier) (ht : t ∈ T) (hE : Code I.poset T E) :
     CaptureEvents.Forces (L.system hG).poset (L.pull hG T E) (val G (apply X e)) t ↔
       ∃ u ∈ G, CaptureEvents.Forces I.poset E (push j u e) t := by

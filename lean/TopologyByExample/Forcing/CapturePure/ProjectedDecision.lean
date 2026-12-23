@@ -24,7 +24,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {wide : Bool} {C : Plan V wide}
 variable {i j k ℓ f p q r a b u w s t T E F Z d A X y v z : ZFSet.{u}}
 
 open CaptureEvents CapturePatterns
@@ -69,14 +69,14 @@ theorem unique (hs : IsFunction s) (hp : ZFSet.pair p w ∈ A) (hq : ZFSet.pair 
 
 /-- A covering pattern extends the second coordinate of any antichain member compatible
 with that pattern. -/
-theorem covers (hy : y ∈ (C.sys.tail I.mem).P) (hd : support (ran A) ⊆ dom y)
+theorem covers (hy : y ∈ (C.sys.tail I.mem).P) (hd : Spans (ran A) y)
     (hp : ZFSet.pair p w ∈ A) (hc : (C.sys.tail I.mem).Compat y w) :
     (C.sys.tail I.mem).Le y w :=
-  System.le_of_compat hy (ZFSet.pair_mem_prod.mp (D.max.1.1 hp)).2 hc
-    (fun _ h ↦ hd (mem_support.mpr ⟨w, mem_ran.mpr ⟨p, hp⟩, h⟩))
+  let hw := (ZFSet.pair_mem_prod.mp (D.max.1.1 hp)).2
+  System.le_iff.mpr ⟨hy, hw, hd w (mem_ran.mpr ⟨p, hp⟩) ((System.compat_iff hy hw).mp hc)⟩
 
 /-- Predensity on the first factor, using a single covering pattern. -/
-theorem predense (hy : y ∈ (C.sys.tail I.mem).P) (hd : support (ran A) ⊆ dom y)
+theorem predense (hy : y ∈ (C.sys.tail I.mem).P) (hd : Spans (ran A) y)
     (hp : p ∈ I.poset.P) :
     ∃ q ∈ I.poset.P, I.poset.Le q p ∧ ∃ u ∈ I.poset.P, ∃ w ∈ (C.sys.tail I.mem).P,
       ZFSet.pair u w ∈ A ∧ w ⊆ y ∧ I.poset.Le q u := by
@@ -89,7 +89,7 @@ theorem predense (hy : y ∈ (C.sys.tail I.mem).P) (hd : support (ran A) ⊆ dom
     (System.le_iff.mp (D.covers hy hd ha ⟨_, hv, h₁', h₂'⟩)).2.2, h₂⟩
 
 /-- Any generic filter on the first factor meets the projected antichain. -/
-theorem hit (hy : y ∈ (C.sys.tail I.mem).P) (hd : support (ran A) ⊆ dom y)
+theorem hit_span (hy : y ∈ (C.sys.tail I.mem).P) (hd : Spans (ran A) y)
     (hG : IsGeneric I.poset G) : ∃ u ∈ G, ∃ w, ZFSet.pair u w ∈ A ∧ w ⊆ y := by
   have hp := I.poset.P_mem
   have ht := (C.sys.tail I.mem).P_mem
@@ -100,6 +100,17 @@ theorem hit (hy : y ∈ (C.sys.tail I.mem).P) (hd : support (ran A) ⊆ dom y)
   obtain ⟨q, hq, ⟨u, hu, w, -, haw, hw, hl⟩, -⟩ := hG.meets_definable_denseBelow hG.one_mem h
     (fun _ hp _ ↦ D.predense hy hd hp)
   exact ⟨u, hG.upward hq hu hl, w, haw, hw⟩
+
+/-- The stronger covering hypothesis implies spanning. -/
+theorem spans (hd : support (ran A) ⊆ dom y) : Spans (ran A) y :=
+  spans_of_cover (fun _ hw ↦ C.sys.function (System.mem_poset.mp
+    (ZFSet.pair_mem_prod.mp (D.max.1.1 (mem_ran.mp hw).choose_spec)).2).1)
+    (fun _ hw _ h ↦ hd (mem_support.mpr ⟨_, hw, h⟩))
+
+/-- Meeting the projected antichain from a pattern covering every member. -/
+theorem hit (hy : y ∈ (C.sys.tail I.mem).P) (hd : support (ran A) ⊆ dom y)
+    (hG : IsGeneric I.poset G) : ∃ u ∈ G, ∃ w, ZFSet.pair u w ∈ A ∧ w ⊆ y :=
+  D.hit_span hy (D.spans hd) hG
 
 /-- A deciding member compatible with a supported event must be positive. -/
 theorem positive (hs : IsFunction s) (hp : I.Supported s E p t) (hc : I.poset.Compat p q)

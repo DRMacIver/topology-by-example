@@ -50,7 +50,9 @@ theorem interval_sub (hij : i ⊆ j) (hkl : k ⊆ l) : k \ j ⊆ l \ i :=
 
 namespace System
 
-variable (H : System V D B)
+variable {wide : Bool}
+
+variable (H : System V D B wide)
 
 /-- The order of patterns on the interval between two cuts. -/
 abbrev interval (hi : i ∈ V) (hj : j ∈ V) : ForcingPoset V := H.poset (sdiff_mem hj hi)

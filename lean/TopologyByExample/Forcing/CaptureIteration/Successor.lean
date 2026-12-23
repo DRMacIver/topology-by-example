@@ -28,7 +28,7 @@ open TransitiveModel
 
 namespace Plan
 
-variable {M : CTM.{u}} {C : Plan M.carrier} {R : Requirement.{u}}
+variable {M : CTM.{u}} {wide : Bool} {C : Plan M.carrier wide} {R : Requirement.{u}}
 variable {i j k f g p q r e e' n ξ η Z d m y U X : ZFSet.{u}}
 
 variable {G H K : Set ZFSet.{u}} {I : C.Iter f (insert j j)}
@@ -72,7 +72,8 @@ theorem mem_iff (hH : IsGeneric I.poset H) (hp : C.Valid (insert j j) p) :
   exact and_congr_left fun _ ↦ ⟨And.right, fun h ↦ ⟨hp, h⟩⟩
 
 /-- The membership test for an explicitly specified last entry. -/
-theorem push_mem_iff (hH : IsGeneric I.poset H) (hp : C.Valid j p) (he : e ∈ entries M.carrier) :
+theorem push_mem_iff (hH : IsGeneric I.poset H) (hp : C.Valid j p)
+    (he : e ∈ entries M.carrier wide) :
     push j p e ∈ H ↔ p ∈ C.project j H ∧ val (C.project j H) (apply X e) ∈ L.trees hH := by
   rw [L.mem_iff hH (hp.push I.last_mem he), push_cut hp, lastTree_push hp I.last_mem he]
 
