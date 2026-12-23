@@ -118,3 +118,72 @@ def test_recorded_data():
         # Every model satisfies the rules.
         assert universe.models
     assert paper.count(names=paper.properties) <= ordinary.count(names=paper.properties)
+
+
+def test_signed_implications(monkeypatch, capsys):
+    import csv
+
+    import universe_implications as audit
+
+    monkeypatch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
+    monkeypatch.setattr(tool.properties, "lean_theorems", dict)
+    extra = EXTRA | {
+        "variants": [
+            {"id": "one", "kind": "lean", "values": "P, ~Q"},
+            {"id": "two", "kind": "lean", "values": "P, S"},
+            {"id": "three", "kind": "paper", "checked": True, "values": "~P, S"},
+        ],
+        "recorded": [{"property": "S", "holds": ["one"], "kind": "lean"}],
+    }
+    lean = tool.Universe("lean", DATA, extra)
+    pairs, _ = audit.audit(lean)
+    assert len(pairs) == 12
+    # Neither the unknown S of the first model nor the unknown Q of the second
+    # may be filled in using a separate theorem, even one with a matching name.
+    assert pairs[tuple(lean.literals("~Q, S"))].status == "undetermined"
+    assert pairs[tuple(lean.literals("~P, ~Q"))].status == "implied"
+    assert pairs[tuple(lean.literals("P, ~Q"))] == ("refuted", "lean", "one")
+    paper, _ = audit.audit(tool.Universe("paper", DATA, extra))
+    assert paper[tuple(lean.literals("~Q, S"))] == ("refuted", "ordinary", "one")
+    assert paper[tuple(lean.literals("~P, S"))] == ("refuted", "checked", "three")
+    assert paper[tuple(lean.literals("~P, ~S"))].level == "ordinary"
+    audit.write_pairs(paper)
+    result = list(csv.DictReader(capsys.readouterr().out.splitlines()))
+    assert len(result) == 24
+    directions = {(r["premise"], r["conclusion"]): r["rules_or_model"] for r in result}
+    assert directions["~P", "S"] == directions["~S", "P"] == "~P => Q | Q => S"
+
+
+def test_minimal_triples(monkeypatch):
+    import universe_implications as audit
+
+    monkeypatch.setattr("topology_by_example.forcing_discovery.FORCING_MODELS", ())
+    monkeypatch.setattr(tool.properties, "lean_theorems", dict)
+    u = tool.Universe("lean", DATA, EXTRA | {"theorems": [
+        {"rule": "P, Q => U"}, {"rule": "U => S"},
+    ]})
+    _, triples = audit.audit(u, triples=True)
+    assert list(triples) == [tuple(u.literals("P, Q, ~S"))]
+
+
+@pytest.mark.integration
+def test_signed_universe_table():
+    from collections import Counter
+
+    import universe_implications as audit
+
+    u = tool.Universe("paper")
+    pairs, triples = audit.audit(u, triples=True)
+    assert len(pairs) == 1404
+    assert Counter((f.status, f.level) for f in pairs.values()) == {
+        ("implied", "lean"): 84, ("refuted", "lean"): 1206,
+        ("refuted", "ordinary"): 3, ("refuted", "checked"): 59,
+        ("refuted", "paper"): 5, ("undetermined", ""): 47,
+    }
+    assert len(triples) == 79
+    assert all(f.level == "lean" for f in triples.values())
+    assert {tool.implication(audit.negate(p)) for p in triples
+            if all(n not in u.exact for n, _ in p)} == {"A, F => B", "A, J => B"}
+    assert pairs[tuple(u.literals("~Co, K"))].level == "lean"
+    assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
+    assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"

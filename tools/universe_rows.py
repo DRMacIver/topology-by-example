@@ -13,6 +13,8 @@ thirteen exact properties. ``targets`` ranks new implications by the number of c
 they would exclude, leaving out those which a known model refutes. ``definitions`` lists the
 principles without a definition in Lean or a form for models of ZFC.
 
+For every signed pair and the model or rules that settle it, see universe_implications.py.
+
 ``--level`` chooses the rules: ``lean`` for those proved in Lean, ``ordinary`` to add the short
 consequences and published theorems, ``checked`` to add draft proofs which a second reader has
 confirmed, and ``paper`` to add the other drafts. The files ``values-*.yaml`` of the manuscripts in
@@ -242,7 +244,7 @@ class Universe:
                 clause = frozenset(zip(names, signs, strict=True))
                 if not any(
                     all(values.get(name) is (not sign) for name, sign in clause)
-                    for values in self.models.values()
+                    for values in self.realised.values()
                 ):
                     yield clause
 
@@ -302,7 +304,7 @@ def undecided(universe: Universe, arguments: argparse.Namespace) -> int:
     for row in universe.rows:
         forced = universe.close(row)
         inside = [
-            values for values in universe.models.values()
+            values for values in universe.realised.values()
             if all(values.get(name) is value for name, value in row.items())
         ]
         for name in further:

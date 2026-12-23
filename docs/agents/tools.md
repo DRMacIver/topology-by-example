@@ -19,6 +19,11 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   assignments to the exactly translated ones that the recorded implications allow. `coverage` checks which of these are
   [realised by known models](../../notes/forcing/universe-combinations.md). See
   [the note](../../notes/forcing/universe-properties.md).
+- `universe_implications.py` checks all signed implications between the 27 properties of a
+  universe. Use `--level lean` for single-model witnesses, `--further` to restrict both ends to
+  the fourteen further properties, `--csv` for rule sets and witnesses in both directions of
+  contraposition, and `--triples` for minimal exclusions involving three properties.
+  See [the signed implications](../../notes/forcing/universe-implications.md).
 - `full_cubes.py --expanded --marked --frontier` searches for full ZFC projections by
   growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
   to check a saved construction and add `--frontier --pairs` to bound its extensions.
