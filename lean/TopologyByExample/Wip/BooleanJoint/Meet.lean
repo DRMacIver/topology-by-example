@@ -60,7 +60,6 @@ theorem value_nil : value ([] : List (Request P)) = ⊤ := rfl
 @[simp]
 theorem value_cons : value (r :: rs) = r.value ⊓ value rs := rfl
 
-@[simp]
 theorem value_singleton : value [r] = r.value := by simp
 
 theorem value_append : value (rs ++ ts) = value rs ⊓ value ts := by
