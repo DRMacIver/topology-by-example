@@ -17,3 +17,5 @@ Replace each point of the Hofmann–Lawson core-compact non-locally-compact spac
 ## Description
 
 Because finite sets are closed, the space is $T_1$ (hence both a $d$-space and $T_D$). Way-below openness lifts from $X$ to $X \times \mathbb{N}$, so the space remains core-compact, while the open quotient projection onto the non-locally-compact space $X$ shows that it is not locally compact.
+
+It is [not a Baire space](baire.md). So it contains [a sequence of pairwise different points that converges to each of its terms](../../theorems/core-compact-not-baire-self-converging-sequence.md).

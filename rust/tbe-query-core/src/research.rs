@@ -147,6 +147,8 @@ pub struct PartialMatch {
     /// For constructions, missing transfer laws or argument facts that would establish the unknown targets.
     pub missing_transfer_suggestions: Vec<String>,
     pub uses_hypothetical: bool,
+    /// The axioms that the named space needs to exist. Its facts, or the transfer laws of the
+    /// construction, may use other axioms of the search: those are not listed here.
     pub requires: Vec<String>,
 }
 
@@ -177,6 +179,9 @@ pub struct ProfileEnumerationReport {
     pub axioms: Vec<String>,
     pub verified_witnessed_count: usize,
     pub hypothetical_new_count: usize,
+    /// Whether the time limit stopped the constructions, so that witnessed profiles may be missing
+    /// and may be listed as unwitnessed.
+    pub witnessed_truncated: bool,
     pub partial_named_spaces: usize,
     pub unwitnessed_count: usize,
     pub unwitnessed_truncated: bool,
@@ -3614,9 +3619,11 @@ pub fn enumerate_profiles(
         deadline
     };
 
+    let mut witnessed_truncated = false;
     // Depth 1..=max_depth closure over unique argument profiles!
     for cur_depth in 1..=max_depth {
         if const_deadline.is_expired() {
+            witnessed_truncated = true;
             break;
         }
         let prev_len = pool.len();
@@ -3624,6 +3631,7 @@ pub fn enumerate_profiles(
 
         for (op_id, arity) in &active_ops {
             if const_deadline.is_expired() {
+                witnessed_truncated = true;
                 break;
             }
             if *arity == 1 {
@@ -3654,6 +3662,7 @@ pub fn enumerate_profiles(
                         continue;
                     }
                     if (recipes_evaluated & 255) == 0 && const_deadline.is_expired() {
+                        witnessed_truncated = true;
                         break;
                     }
                     recipes_evaluated += 1;
@@ -3751,6 +3760,7 @@ pub fn enumerate_profiles(
                             continue;
                         }
                         if (recipes_evaluated & 255) == 0 && const_deadline.is_expired() {
+                            witnessed_truncated = true;
                             break 'bin_outer;
                         }
                         recipes_evaluated += 1;
@@ -3904,6 +3914,7 @@ pub fn enumerate_profiles(
         axioms: axiom_lits.to_vec(),
         verified_witnessed_count: verified_witnessed.len(),
         hypothetical_new_count: hypothetical_witnessed.len(),
+        witnessed_truncated,
         partial_named_spaces,
         unwitnessed_count,
         unwitnessed_truncated,
