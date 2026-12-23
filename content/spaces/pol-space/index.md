@@ -4,6 +4,9 @@ aliases: []
 cross_ids:
   pi-base: S000174
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: TopologyByExample.Pol.nontrivial, lean_proof: "@Nontrivial.to_nonempty _ TopologyByExample.Pol.nontrivial"}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.Pol.nontrivial}
 lean:
   type: TopologyByExample.Pol.Space
   module: TopologyByExample.Spaces.PolSpace

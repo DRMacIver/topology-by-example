@@ -4,6 +4,9 @@ aliases: ['The clopen subsets of Cantor space with pointwise convergence', '$C_p
 construction:
   operator: pointwise-function-space
   args: [cantor-set, finite-discrete]
+conditions:
+  - {condition: nonempty, status: lean, lean: TopologyByExample.nontrivial_cpBoolCantor, lean_proof: "@Nontrivial.to_nonempty _ TopologyByExample.nontrivial_cpBoolCantor"}
+  - {condition: nontrivial, status: lean, lean: TopologyByExample.nontrivial_cpBoolCantor}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace (ℕ → Bool) Bool
   module: TopologyByExample.Spaces.CpBoolExamples

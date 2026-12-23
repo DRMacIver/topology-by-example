@@ -2215,6 +2215,7 @@ public import TopologyByExample.Operators.CofiniteLayerMaps
 public import TopologyByExample.Operators.CofiniteLayerTransfers
 public import TopologyByExample.Operators.LevelCone
 public import TopologyByExample.Operators.LevelLines
+public import TopologyByExample.Operators.MetricGraph
 public import TopologyByExample.Operators.PairedSpace
 public import TopologyByExample.Spaces.CofinitePointSwapChains
 public import TopologyByExample.Theorems.EulerCorrection
@@ -3368,6 +3369,9 @@ public import TopologyByExample.Spaces.LinedPoset.Star
 public import TopologyByExample.Spaces.LinedPoset.Wings
 public import TopologyByExample.Spaces.DeterminedClassWitnesses
 public import TopologyByExample.Spaces.EventuallyConstantGraph
+public import TopologyByExample.Spaces.GapSheetWebs
+public import TopologyByExample.Spaces.MixedOperatorSpaces
+public import TopologyByExample.Spaces.GraphBasePoints
 public import TopologyByExample.Spaces.LevelConeSpaces
 public import TopologyByExample.Spaces.OneDenseSet
 public import TopologyByExample.Spaces.UniformSpikes
