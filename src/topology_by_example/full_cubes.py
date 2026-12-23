@@ -50,7 +50,7 @@ class Pool:
     """A vertical index over ternary rows, optionally requiring a neutral marker.
 
     For the latter, use only the marker-compatible suppliers from
-    finite_sums.matrices. An unchanged marker gives HFPP true, and doubling
+    finite_sums.RowCode.matrices. An unchanged marker gives HFPP true, and doubling
     gives HFPP false. A changed supplier need not itself be a marker.
     """
 

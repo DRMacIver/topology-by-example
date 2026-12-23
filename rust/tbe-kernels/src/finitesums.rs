@@ -401,7 +401,11 @@ fn fingerprint<B: Bits>(needed: B, terms: &[Term<B>]) -> u128 {
 /// combined with the value. If two threads write one entry at once, the mixture matches neither
 /// key, so a reader sees a miss.
 struct Memo {
-    entries: Vec<Entry>,
+    /// The entries, of [`ENTRY_WORDS`] words each, from the index `first` on.
+    words: Vec<AtomicU64>,
+    first: usize,
+    /// One less than the number of entries, which is a power of two.
+    mask: usize,
     /// Results of whole tasks, which are never overwritten.
     kept: RwLock<FxHashMap<u128, u64>>,
 }
@@ -409,30 +413,37 @@ struct Memo {
 /// Entries of the table for large matrices, taking 2 GB if all are used.
 const MEMO_BITS: u32 = 26;
 
-/// Aligned so that no entry straddles two cache lines.
-#[repr(align(32))]
-struct Entry([AtomicU64; 3]);
+/// Words from one entry to the next. The last one is unused, so that no entry straddles two
+/// cache lines if the first is aligned.
+const ENTRY_WORDS: usize = 4;
 
 impl Memo {
     /// A table for matrices with at most this many rows.
     fn new(rows: usize) -> Self {
         let bits = if rows < 256 { 12 } else { MEMO_BITS };
-        let layout = std::alloc::Layout::array::<Entry>(1 << bits).expect("memo too large");
+        let size = ENTRY_WORDS * (1 << bits) + (ENTRY_WORDS - 1);
+        let layout = std::alloc::Layout::array::<AtomicU64>(size).expect("memo too large");
+        // The system provides zeroed pages only when they are first used. That needs a layout
+        // with the alignment of a word: for a stricter one than `malloc` gives, the standard
+        // library writes the zeros itself. So align the first entry within the allocation.
         // SAFETY: the layout is not empty and is that of the vector, and all-zero bytes are valid
-        // entries. This way the system provides zeroed pages only when they are first used.
-        let entries = unsafe {
-            let start = std::alloc::alloc_zeroed(layout).cast::<Entry>();
+        // words.
+        let words = unsafe {
+            let start = std::alloc::alloc_zeroed(layout).cast::<AtomicU64>();
             if start.is_null() {
                 std::alloc::handle_alloc_error(layout);
             }
-            Vec::from_raw_parts(start, 1 << bits, 1 << bits)
+            Vec::from_raw_parts(start, size, size)
         };
-        Self { entries, kept: RwLock::default() }
+        let word = size_of::<AtomicU64>();
+        let first = (words.as_ptr() as usize / word).wrapping_neg() % ENTRY_WORDS;
+        Self { words, first, mask: (1 << bits) - 1, kept: RwLock::default() }
     }
 
     #[inline]
     fn entry(&self, a: u64) -> &[AtomicU64; 3] {
-        &self.entries[a as usize & (self.entries.len() - 1)].0
+        let start = self.first + ENTRY_WORDS * (a as usize & self.mask);
+        self.words[start..].first_chunk().expect("the last entry is complete")
     }
 
     /// Start loading the entry of a key that will be looked up soon.
@@ -1206,6 +1217,28 @@ mod tests {
                 (rows, case % 3)
             })
             .collect()
+    }
+
+    /// Clearing the table eagerly would take over a second and 2 GB for every matrix.
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn a_large_memo_takes_no_memory_until_used() {
+        let resident = || -> usize {
+            let pages = std::fs::read_to_string("/proc/self/statm").unwrap();
+            pages.split(' ').nth(1).unwrap().parse::<usize>().unwrap() * 4096
+        };
+        let before = resident();
+        let memo = Memo::new(256);
+        assert!(resident() < before + (1 << 30));
+        for a in [0, 1, memo.mask as u64, u64::MAX] {
+            assert_eq!(std::ptr::from_ref(memo.entry(a)) as usize % 32, 0);
+            let key = u128::from(a) << 64 | 5;
+            assert_eq!(memo.get(key, false), None);
+            memo.insert(key, a ^ 7);
+            assert_eq!(memo.get(key, false), Some(a ^ 7));
+            assert_eq!(memo.get(key ^ 1, false), None);
+            assert_eq!(memo.get(key ^ 1 << 127, false), None);
+        }
     }
 
     #[test]
