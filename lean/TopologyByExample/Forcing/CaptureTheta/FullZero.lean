@@ -402,7 +402,7 @@ def ForcesRank (P : ForcingPoset M.carrier) (r_name p s γ : ZFSet.{u}) : Prop :
   ForcesMem P p (opairName P.one (check P.one s) (check P.one γ)) r_name
 
 /-- Semantic equivalence of `ForcesAt` with truth in all generics containing `p`. -/
-private theorem forcesAt_iff_generics {P : ForcingPoset M.carrier}
+theorem forcesAt_iff_generics {P : ForcingPoset M.carrier}
     (hp : p ∈ P.P) (hEm : E_name ∈ M.carrier) (hEN : IsName P.P E_name)
     (hsm : s ∈ M.carrier) (hym : y ∈ M.carrier) :
     ForcesAt P E_name p s y ↔
@@ -477,12 +477,12 @@ private theorem forcesAt_iff_generics {P : ForcingPoset M.carrier}
       ForcesMem.mono hr₁ (hr'.trans hr'1), ForcesMem.mono hr₂ hr2⟩
 
 /-- `ForcesAt` is downward monotone. -/
-private theorem ForcesAt.mono {P : ForcingPoset M.carrier}
+theorem ForcesAt.mono {P : ForcingPoset M.carrier}
     (h : ForcesAt P E_name p s y) (hle : P.Le q p) : ForcesAt P E_name q s y :=
   fun r hr hrq ↦ h r hr (hrq.trans hle)
 
 /-- `ForcesAt` is dense-below closed. -/
-private theorem ForcesAt.of_dense {P : ForcingPoset M.carrier}
+theorem ForcesAt.of_dense {P : ForcingPoset M.carrier}
     (h : ∀ q ∈ P.P, P.Le q p → ∃ r ∈ P.P, P.Le r q ∧ ForcesAt P E_name r s y) :
     ForcesAt P E_name p s y := by
   intro q hq hqp
@@ -491,7 +491,7 @@ private theorem ForcesAt.of_dense {P : ForcingPoset M.carrier}
   exact ⟨w, hw, hwr.trans hrq, rest⟩
 
 /-- `ForcesAt` is definable in `(p, s, y)`. -/
-private theorem def_forcesAt (P : ForcingPoset M.carrier) (hEm : E_name ∈ M.carrier) :
+theorem def_forcesAt (P : ForcingPoset M.carrier) (hEm : E_name ∈ M.carrier) :
     Definable3 M.carrier fun p s y ↦ ForcesAt P E_name p s y := by
   have hfm := definable3_forcesMem P
   have hnm := definable1_isName (M := M.carrier) P.P_mem
@@ -519,7 +519,7 @@ private theorem def_forcesAt (P : ForcingPoset M.carrier) (hEm : E_name ∈ M.ca
         opairName_mem P.one_mem (check_mem P.one_mem (hρ 1)) hAm, rfl, h1, h2⟩
 
 /-- `ForcesCode` is definable in `(p, s, lbl)`. -/
-private theorem def_forcesCode (P : ForcingPoset M.carrier) (hCm : C_name ∈ M.carrier) :
+theorem def_forcesCode (P : ForcingPoset M.carrier) (hCm : C_name ∈ M.carrier) :
     Definable3 M.carrier fun p s lbl ↦ ForcesCode P C_name p s lbl := by
   have hfm := definable3_forcesMem P
   have hck := definable2_check (M := M.carrier) P.one_mem
@@ -540,7 +540,7 @@ private theorem def_forcesCode (P : ForcingPoset M.carrier) (hCm : C_name ∈ M.
         opairName_mem P.one_mem (check_mem P.one_mem (hρ 1)) (check_mem P.one_mem (hρ 2)), rfl, h⟩
 
 /-- `ForcesRank` is definable in `(p, s, γ)`. -/
-private theorem def_forcesRank (P : ForcingPoset M.carrier) (hrm : r_name ∈ M.carrier) :
+theorem def_forcesRank (P : ForcingPoset M.carrier) (hrm : r_name ∈ M.carrier) :
     Definable3 M.carrier fun p s γ ↦ ForcesRank P r_name p s γ :=
   def_forcesCode P hrm
 
@@ -739,7 +739,7 @@ theorem def_matches (c : Construction M.carrier) (n k : ℕ) (hEm : E_name ∈ M
 /-! ### Closure rules for `Matches` and transfinite induction `exists_matches_of_eval` -/
 
 /-- Monotonicity of `Matches` when shrinking the rectangle condition `p`. -/
-private theorem Matches.restrict
+theorem Matches.restrict
     (hm : Matches c n k E_name p s B)
     (hq : q ∈ (extraZero c n).P) (hqp : (extraZero c n).Le q p) :
     Matches c n k E_name q s (B ∩ rectProd c n k q) := by
@@ -853,7 +853,7 @@ private theorem def_concatTuple_eq2 (n k : ℕ) {y : ZFSet.{u}} (hym : y ∈ M.c
         rw [happ]; exact mem_zfFinSeq_iff.mpr ⟨j, rfl⟩
 
 /-- Helper: definability of `A = fiberSlice c n k (apply f v) y` for fixed `f, y ∈ M.carrier`. -/
-private theorem def_fiberSlice_app (c : Construction M.carrier) (n k : ℕ)
+theorem def_fiberSlice_app (c : Construction M.carrier) (n k : ℕ)
     {f y : ZFSet.{u}} (hfm : f ∈ M.carrier) (hym : y ∈ M.carrier) :
     Definable2 M.carrier fun A v ↦ A = fiberSlice c n k (apply f v) y := by
   have hX := c.mem_X
@@ -1009,7 +1009,7 @@ private theorem matches_split (hEm : E_name ∈ M.carrier)
 set_option linter.longDeclaration false in
 /-- Existence of a semantic Borel reading `Matches` for every node `s` of rank
 `< β` below `p`, given a semantic code evaluation valid in all generics containing `p₀`. -/
-private theorem exists_matches_of_eval
+theorem exists_matches_of_eval
     (hCm : C_name ∈ M.carrier) (hCN : IsName (extraZero c n).P C_name)
     (hEm : E_name ∈ M.carrier) (hEN : IsName (extraZero c n).P E_name)
     (hrm : r_name ∈ M.carrier) (hrN : IsName (extraZero c n).P r_name)
@@ -1590,7 +1590,7 @@ private theorem exists_matches_of_eval
 
 /-- Helper: every countable subset of a ground set `X` in a ccc extension is covered
 by a ground countable subset of `X`. -/
-private theorem ccc_subset_ground_countable {P : ForcingPoset M.carrier}
+theorem ccc_subset_ground_countable {P : ForcingPoset M.carrier}
     (hccc : HasCCC M.carrier P) (hG : IsGeneric P G)
     {X D : ZFSet.{u}} (hX : X ∈ M.carrier)
     (hD : D ∈ (M.extend P hG).carrier) (hDX : D ⊆ X)
