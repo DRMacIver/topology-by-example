@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2328
+resolution: disproved
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Seam.tbeOp2328
+points: 60
+notes: >-
+  In the perfect nonnormal Sorgenfrey plane, collapse a nonempty closed set
+  which is not a zero set, using all real continuous functions vanishing on it.
+  Its image point is not Gδ. The double of the plane along this set plus an
+  isolated point is perfect and linearly equivalent to the sum of the plane
+  and its collapsed image.

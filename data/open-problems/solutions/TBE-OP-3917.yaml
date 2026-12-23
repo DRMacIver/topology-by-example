@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3917
+resolution: disproved
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DuplicateK.tbeOp3917
+points: 60
+notes: >-
+  Use the linear equivalence from TBE-OP-3546 as a homeomorphism of pointwise
+  function spaces. Density in the Alexandroff duplicate forces all the isolated
+  twins into any proposed dense countable union of compact sets.

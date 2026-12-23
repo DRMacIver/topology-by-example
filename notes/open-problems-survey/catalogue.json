@@ -56607,7 +56607,7 @@
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.2.12, p. 653",
       "axioms_or_forcing_note": "Open in ZFC; sigma-compactness is t-invariant while Hurewicz lies strictly between sigma-compactness and Lindelofness.",
-      "status_notes": "Published in Arhangel'skii (1989a).",
+      "status_notes": "Published in Arhangel'skii (1989a). This entry uses the modern Hurewicz property U_fin(O, Gamma). Krupski (arXiv:2208.05547, introduction) reads the printed problem as asking about the property now called Menger, S_fin(O, O), which some authors call Hurewicz.",
       "rank": 1908,
       "id": "TBE-OP-1908"
     },
