@@ -14,7 +14,7 @@ Let $L$ be a space. The **wedge of copies** $X\bowtie L$ of $X$ over $L$ is the 
 - the set of all $(x,l)$ with $[x,l]\in U$ is open in $X\times L$, and
 - if $*\in U$, then there is a neighbourhood $V$ of $x_0$ in $X$ such that $[x,l]\in U$ for all $x\in V$ and all $l\in L$.
 
-These sets form a topology. If $X$ or $L$ is empty, then $X\bowtie L$ is empty.
+These sets form a topology. If $L$ is empty, then so is $X\bowtie L$. For empty $X$ let $X\bowtie L$ be empty.
 
 ## Notes
 

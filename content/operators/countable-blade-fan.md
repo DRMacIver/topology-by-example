@@ -13,6 +13,8 @@ The **countable blade fan** $\Phi_{1}(X)$ over $X$ is the set $K$ with the topol
 
 ## Notes
 
+If $X$ is empty, then both $K$ and the fan consist of the apex alone. Let $X$ be nonempty.
+
 1. *No member of $\mathcal J$ contains a nonempty open set of $K$.* A nonempty open set of $K$ contains a set $\{x\}\times V\times\{t\}$ with $x\in X$, $t\in(0,1]$ and $V\subseteq C$ open and nonempty. The set $V$ is uncountable, so $\{x\}\times V\times\{t\}$ meets uncountably many blades.
 2. *Every member of $\mathcal J$ is closed and discrete in $\Phi_{1}(X)$,* since all its subsets are in $\mathcal J$ too. In particular, the points $(y,t)$ of a blade with $t\ge\varepsilon$ form a closed discrete set for every $\varepsilon>0$.
 3. *An open set $W$ of $\Phi_{1}(X)$ has the same closure in $\Phi_{1}(X)$ as in $K$, and a closed set of $K$ has the same interior in both.* Let $z$ be in the closure of $W$ in $K$, and let $U\setminus E$ be a neighbourhood of $z$ as above. The open set $U$ meets $W$, so $U\cap W$ contains a set $U'\setminus E'$ with $\emptyset\ne U'\subseteq U$ open in $K$ and $E'\in\mathcal J$. By (1) the set $U'\setminus(E\cup E')$ is not empty, and it is contained in $W\cap(U\setminus E)$. For the second part, let $F$ be closed in $K$, and let $U\setminus E\subseteq F$ with $U$ open in $K$ and $E\in\mathcal J$. By (1), every nonempty open subset of $U$ contains a point outside $E$. So $U$ is contained in the closure of $U\setminus E$ in $K$, and hence in $F$.
