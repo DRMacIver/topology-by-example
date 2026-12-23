@@ -6,6 +6,7 @@ public import TopologyByExample.Axioms.ClubGuessingStar
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.Independence.BinarySouslinTree
 public import TopologyByExample.Axioms.Independence.BorelConjecture
+public import TopologyByExample.Axioms.Independence.BoundedLocalization
 public import TopologyByExample.Axioms.Independence.LaverPrinciples
 public import TopologyByExample.Axioms.Independence.MillerPrinciples
 public import TopologyByExample.Axioms.Independence.CH
@@ -134,6 +135,8 @@ public import TopologyByExample.CountableSpaces
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.ForbiddenTriples.Generated.Sharpness
 public import TopologyByExample.Forcing.AxiomConsistency
+public import TopologyByExample.Forcing.BoundedLocalization.Internal
+public import TopologyByExample.Forcing.BoundedLocalization.Models
 public import TopologyByExample.Forcing.BoundedQSet.Avoid
 public import TopologyByExample.Forcing.BoundedQSet.Backdrop
 public import TopologyByExample.Forcing.BoundedQSet.Coding
@@ -5555,6 +5558,14 @@ public import TopologyByExample.Spaces.TaggedSpace.Basic
 public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
 public import TopologyByExample.Spaces.TaggedSpace.Properties
 public import TopologyByExample.Theorems.AlphaFiniteFactor
+public import TopologyByExample.Theorems.BoundedLocalization.CoherentPermutations
+public import TopologyByExample.Theorems.BoundedLocalization.RemainderSlaloms
 public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.DenseGraphNormal
+public import TopologyByExample.Theorems.OpenColouring.BoundingNumber
+public import TopologyByExample.Theorems.OpenColouring.ContinuumTowers
+public import TopologyByExample.Theorems.OpenColouring.Monotone
+public import TopologyByExample.Theorems.OpenColouring.SigmaCentred
+public import TopologyByExample.Theorems.OpenColouring.TowerNumber
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
+public import TopologyByExample.Theorems.TwoColumnCardinals
