@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3546
+resolution: disproved
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.DuplicateK.tbeOp3546
+points: 60
+notes: >-
+  Let X be the Stone–Čech compactification of the naturals with a free ultrafilter
+  removed. Adjoining the one-point compactification of a discrete copy preserves
+  k-separability. Subtracting the base values on the isolated twins gives a linear
+  equivalence with the Alexandroff duplicate plus one point. A dense σ-compact
+  set there would project onto X, contradicting countable compactness and
+  noncompactness.
