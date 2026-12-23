@@ -7,9 +7,9 @@ between 34 and 42.** A maximum-size full cube has not been established.
   can be extended by any of the 312 recorded properties. For six of them
   this assumes that the Proper Forcing Axiom is consistent, which is known
   from a supercompact cardinal. The implications are in Lean, and combining them is a computation.
-* **43 is impossible**, by a [SAT calculation](projection-bound.md) on the recorded theorems.
-  These theorems cannot lower the bound further. There are some
-  [untested leads](lowering-the-bound.md) for new ones.
+* **43 is impossible**, by a [SAT calculation](projection-bound.md) on the theorems recorded then.
+  Those theorems cannot lower the bound further. [Later ones](lowering-the-bound.md) rule out twelve
+  of the thirteen saved 42-sets, but the search has not been rerun with them, so 42 stands.
 * **No full cube of size 35 is known.** The closest one found
   [lacks two spaces](beta-nat/README.md).
 
@@ -82,7 +82,7 @@ The following are different searches.
   that had no known example.
   An [informal search for new obstructions](obstruction-search.md) found
   none, and rules out the local contractibility lead.
-* The bound 42 is [exact for the recorded theorems](projection-bound.md).
+* The bound 42 is [exact for the theorems recorded at that search](projection-bound.md).
   Lowering it needs a new theorem. Excluding any one sign pattern on
   the 21 properties listed there would give 41, but an informal argument
   finds a [space for every such pattern](core-cube.md) in ZFC, so a lower
