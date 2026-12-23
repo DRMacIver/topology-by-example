@@ -208,7 +208,10 @@ $$
 over the original model. At any cut the corresponding
 $A_\kappa*P_i*H_i$ is a complete prefix forcing. Indeed commute
 the fixed $H_i$ with $P_{i\kappa}$, and use the complete embedding
-in $H_\kappa$. We will use a cut chosen **after** fixing both a
+in $H_\kappa$. For $i<\kappa$ we can also stop just after $R(T_i)$
+and before the next real coordinate. The order $H_i*R(T_i)$ is already
+fixed in $W_i$ and preserves ccc of $T_i$, so the same commutation
+applies. We will use a cut chosen **after** fixing both a
 name for a proposed surviving tree and a condition forcing it.
 
 Here is a precise support bound. A single condition of $R(T_i)$
@@ -222,6 +225,11 @@ arbitrary well-order of names enters the choice of representatives.
 
 At a successor use an earlier condition and a nice name over the
 earlier $H$ for such a code, with defaults off that condition.
+Use **all** these nice names in the construction universe, working
+up to forcing equivalence. Tag pattern coordinates in the codes
+separately from other ordinal labels. A relabelling of pattern
+coordinates acts only on those fields and recursively on the
+conditions in the names.
 A code of hereditary size at most $\aleph_1$ can be given by a
 well-founded relation on a subset of $\omega_1$ with ordinal labels.
 A name for a bit or an ordinal uses at most $\aleph_1$ earlier
@@ -269,11 +277,18 @@ recipes, defined over the indicated initial preparations. They carry
 every earlier $T_i$ to the correspondingly relabelled pattern
 order. The definition of $R(T_i)$ is invariant under this transport.
 It uses all the targets satisfying the product test, and names for
-promises are carried to the corresponding names. Inductively this
-gives the action on all $H$ names, Boolean projections and threads,
-hence on the prefix forcing. Both $q$ and the proposed name for $S$
-are fixed by the support bound. We require no invariance of later
-real forcing.
+promises are carried to the corresponding names. In detail, for
+preparation generics $G$ and $\tau G$ related by such a permutation
+$\tau$, the universes coincide and the two interpretations of $T_i$
+are isomorphic by $v\mapsto\tau v$. Apply this latter map to the
+patterns in a promise code, leaving the tree and node labels fixed.
+At a successor transport names by the earlier isomorphism and use
+this map on the promise codes. At a limit transport Boolean values
+by taking joins of the images of their presenting antichains. This
+preserves the projections and hence takes threads to threads.
+Induction on the codes in the support bound now fixes the presentations
+of $q$ and the proposed name for $S$ in the prefix forcing, up to
+forcing equivalence. We require no invariance of later real forcing.
 
 Below $q$ the prefix must force $S\times T_\alpha$ nonccc. Indeed
 $S$ must still be Souslin in the prefix, since its failure to be so

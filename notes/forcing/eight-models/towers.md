@@ -126,8 +126,12 @@ Here are the transfer facts we will use.
 ## The tower assertion
 
 For each $\alpha<\beta$ take a tower $(L_j)_{j<\lambda}$ in
-$W_\alpha[F_\alpha]$. Write $L_j^\gamma$ for the lift to
-$W_\gamma[F_\alpha]$, $\alpha\le\gamma\le\beta$. Given
+$W_\alpha[F_\alpha]$ with both endpoints in all models. Write
+$L_j^\gamma$ for the lift to $W_\gamma[F_\alpha]$ when
+$\alpha\le\gamma\le\beta$ and $\gamma\in L_j$. A supremum of
+model cuts such as $\sigma$ below need not itself be in the model.
+At such a cut we use only bounded lists of conditions and membership
+tests, without taking an elementary lift there. Given
 $p\in L_0^\beta\cap(H_\beta/F_\alpha)$, in $W_\beta[F_\alpha]$
 there is a $T_\beta$-master for all $L_j^\beta$ below $p$ in this
 quotient. Use the presentation of a quotient by conditions whose
