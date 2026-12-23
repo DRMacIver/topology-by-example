@@ -9,6 +9,7 @@ import traceback
 import pytest
 from forked import exit_child
 
+from topology_by_example import profile_dag
 from topology_by_example.profile_dag import (
     OperatorEngine,
     ProfileDAGReport,
@@ -157,6 +158,36 @@ def test_analyze_obstructions_cone_invariants_and_excluding_tuples():
     assert sinks[0].minimal_excluding_tuples == ((("c", True),),)
     assert len(sources) == 1
     assert sources[0].cone_rows == 3
+
+
+def test_conditional_union_agrees_with_brute_force_when_contexts_imply_others(monkeypatch):
+    from itertools import product
+    from random import Random
+
+    # Count through the copies of the auxiliary variables, not by listing the rows.
+    monkeypatch.setattr(TheoryCNF, "enumerate_models", lambda *args, **kw: ([], True))
+    rng = Random(3)
+    dropped = 0
+    for _ in range(150):
+        n, kept = 7, 4
+        props = tuple(f"p{i}" for i in range(1, n + 1))
+
+        def clause():
+            return tuple(v * rng.choice((1, -1)) for v in rng.sample(range(1, n + 1), rng.choice((2, 2, 3))))
+
+        base = tuple(clause() for _ in range(6))
+        first = [clause() for _ in range(3)]
+        contexts = {("a",): first, ("b",): first[:1], ("c",): [clause()], ("d",): [clause(), clause()]}
+        theory = TheoryCNF(props, {p: i for i, p in enumerate(props, 1)}, base, contexts)
+        dropped += len(contexts) - len(profile_dag._strongest_contexts(base, list(contexts.values())))
+
+        def rows(clauses):
+            return {m[:kept] for m in product((False, True), repeat=n)
+                    if all(any(m[abs(v) - 1] == (v > 0) for v in cl) for cl in clauses)}
+
+        expected = set.intersection(*(rows([*base, *extra]) for extra in contexts.values()))
+        assert theory.count_all_conditional_union(props[:kept])[0] == len(expected)
+    assert dropped >= 150
 
 
 def test_count_all_conditional_union_avoids_aux_contradiction():

@@ -104,6 +104,12 @@ theorem Wins.of_retract (h : Wins k r m Y) {i : X → Y} {p : Y → X} (hi : Con
     (hp : Continuous p) (hpi : Function.LeftInverse p i) : Wins k r m X :=
   h.simulate (image i) (fun _ ↦ Kind.target_image hi) (retract_sim hp hpi)
 
+/-- Selection principles for covers by finite sets pass to continuous images. -/
+theorem Wins.omega_image (h : Wins .omega r m Y) {p : Y → X} (hp : Continuous p)
+    (hs : Function.Surjective p) : Wins .omega r m X :=
+  h.simulate (image (Function.surjInv hs)) (fun _ (hf : Set.Finite _) ↦ hf.image _)
+    (retract_sim hp (Function.rightInverse_surjInv hs))
+
 /-- A retract inherits the countable subcover property of each kind. -/
 theorem CountableSubcover.of_retract (h : CountableSubcover k Y) {i : X → Y} {p : Y → X}
     (hi : Continuous i) (hp : Continuous p) (hpi : Function.LeftInverse p i) :
