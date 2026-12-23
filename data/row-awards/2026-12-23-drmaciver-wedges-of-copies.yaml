@@ -1,0 +1,16 @@
+id: 2026-12-23-drmaciver-wedges-of-copies
+date: "2026-12-23"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.6
+scope: all
+base_snapshot: 2026-12-23-0336-5c4c3d58a
+head_snapshot: 2026-12-23-0619-000c3506a
+delta_bits_mature: 0.001290
+points: 3
+commit: 000c3506a
+notes: >-
+  David R. MacIver directed the 152 spaces and eight operators of #1721 (Claude
+  Code), merged in #1722. They are the only change to the theory between the two
+  measurements.

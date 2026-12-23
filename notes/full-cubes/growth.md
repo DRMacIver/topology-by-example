@@ -3066,9 +3066,12 @@ switches and **160,571,510,400** afterwards. Adaptive counting gives
 (55,771,398,804 before switches). These counts can overlap other
 families, so they cannot simply be added to the project total.
 
-With the values of the strong Choquet property that later results supply, there are 524 distinct
-terms. The two sides of the split below then have 303 and 603 terms. The profile counts have not been
-recomputed for these inputs.
+With the later results on the strong Choquet property and the
+[pointwise weight bound](../../content/theorems/pointwise-function-space-weight-at-most-c.md),
+546 inputs give 524 distinct terms. The fixed projection gives 53,737,823,549
+assignments before the switches, or **214,951,294,196** afterwards.
+Adaptive counting gives **265,956,695,708** with Rust and **281,481,372,496**
+with C++ (70,370,343,124 before switches).
 
 ### Counting separately by the H-space property
 
@@ -3129,9 +3132,25 @@ gives 11,454,467,028 and 57,333,959,728 before switches, for a total of
 The relations for [linear orders with their upper sets as open sets](../countable-chains/README.md)
 settle further signs, for example that the open long ray lacks a compact-open topological
 homeomorphism group. One more input signature is distinguished, and a smaller term makes one term on
-the negative side redundant. With the other signs settled since, there are 1,188 inputs, and 297 and
-611 terms. Settling signs only adds certified combinations, so the counts above remain lower
-bounds. They have not been recomputed.
+the negative side redundant. With the other signs settled since, this gave 1,188 inputs,
+297 terms on the negative side and 611 on the positive side.
+
+With the strong Choquet results at `9afc2541e`, the 1,188 inputs compress to
+303 terms on the negative side and 603 on the positive side. The
+[pointwise weight bound](../../content/theorems/pointwise-function-space-weight-at-most-c.md)
+settles a further sign for [$C_p([0,\omega_1])$](../../content/spaces/cp-omega-one-plus-one/index.md)
+and six suppliers built from it. This replaces three terms on each side
+and leaves both term counts unchanged. Replaying the split above gives
+the following counts before the two switches.
+
+| H-space | Terms | Fixed | Adaptive C++ |
+| --- | ---: | ---: | ---: |
+| No | 303 | 21,529,363,334 | 26,807,250,227 |
+| Yes | 603 | 71,342,786,799 | 91,226,336,564 |
+
+Including the switches gives **371,488,600,532** for the fixed
+projection and **472,134,347,164** for the adaptive C++ calculation.
+The Rust adaptive calculation gives **446,902,244,152** including switches.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
