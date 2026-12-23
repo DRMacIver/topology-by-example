@@ -121,6 +121,8 @@ $P_{i\kappa}$, and incompatible patterns are incompatible conditions. So $P_{i\k
 
 ### 3.3 One countable-support iteration in the library's style
 
+**Settled later, negatively:** see `eight-short.md`. The missing statement below is false, and the recommendation in section 8 to try it first is void.
+
 One would like to alternate the ultrafilter tree step with the plain $R$ in one `CSIterSpec` over CH, choosing each ultrafilter in the current model. This would
 make conditional promises, towers and permutations unnecessary, and the chain condition would be `csIter_hasAleph2CC`. What is missing is one statement.
 

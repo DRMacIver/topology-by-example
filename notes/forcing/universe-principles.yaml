@@ -48,6 +48,9 @@ principles:
 - {code: DL, name: 'd_cl(omega1) <= c', lean: NSVTowers.ClubDominatingContinuum, model: ClubDominatingContinuumIn.exists_sentence}
 - {code: BE, name: 'b = c', lean: 'boundingNumber = continuum', model: BoundingNumberEqContinuumIn.exists_sentence}
 - {code: FB, name: free or bounded sets for relations on omega_1, lean: OrdinalCombinatorics.FreeOrBounded, model: FreeOrBoundedIn.exists_sentence}
+- {code: RR, name: random readings below omega_2, lean: 'Forcing.RandomReadingsIn Set.univ', model: RandomReadingsIn.exists_sentence}
+- {code: CR, name: random readings below the continuum, lean: 'Forcing.ContinuumReadingsIn Set.univ', model: ContinuumReadingsIn.exists_sentence}
+- {code: PF, name: free point families, lean: PointFamiliesFree, model: PointFamiliesFreeIn.exists_sentence}
 - {code: NE, name: 'cov(N) = c', lean: 'nullCoveringNumber = continuum', model: NullCoveringEqContinuumIn.exists_sentence}
 - {code: NB, name: 'no tower of length omega2', lean: 'not ExistsTowerOfLength (aleph 2)', model: NoTowerOfLengthOmegaTwoIn.exists_sentence}
 - {code: SC, name: 'splitting columns', lean: SplittingColumns, model: SplittingColumnsIn.exists_sentence}

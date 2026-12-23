@@ -186,6 +186,15 @@ variants:
 # weak-diamond-more.md, theorem 2.3
 - {id: pi-character-qset-borel-nosouslin, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 2.3, confirmed in perfect-normality-check-14.md, section B3, cell 2B Q S'}
 - {id: pi-character-qset-measured-nosouslin, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, ~E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 2.3, confirmed in perfect-normality-check-14.md, section B3, cell 6B Q S'}
+# weak-diamond-more.md, theorem 6.4
+- {id: ultrafilter-mathias-notree-power, values: '~BN, X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 6.4, confirmed in perfect-normality-check-16.md, cell 2B power S'}
+- {id: ultrafilter-mathias-notree, values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 6.4, confirmed in perfect-normality-check-16.md, cell 2B plain S'}
+- {id: ultrafilter-laver-notree-power, values: '~BN, X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 6.4, confirmed in perfect-normality-check-16.md, cell 6B power S'}
+- {id: ultrafilter-laver-notree, values: '~BN, ~X, D, ~C, Hu, Me, ~R, M, E, Z, O, ~Pa, ~Co, N, K', kind: paper, checked: true, source: 'weak-diamond-more.md, theorem 6.4, confirmed in perfect-normality-check-16.md, cell 6B plain S'}
+# perfect-normality-15.md, section 1 (published theorem of Eisworth and Nyikos) and theorem 2.7
+- {id: closed-omega1-ch-notree, values: 'BN, O, N', kind: paper, checked: false, source: 'perfect-normality-15.md, section 1: Eisworth and Nyikos, Trans. Amer. Math. Soc. 357 (2005), theorem 5, no large cardinal, row CH S'}
+- {id: near-miller-splitting-qset-tree, values: '~BN, ~X, D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: false, source: 'perfect-normality-15.md, theorem 2.7, cell 9 Q T'}
+- {id: near-miller-unsplit-qset-tree, values: '~BN, ~X, ~D, ~C, ~Hu, Me, ~R, M, ~E, ~Z, ~O, ~Pa, ~Co, ~L, N, ~K', kind: paper, checked: false, source: 'perfect-normality-15.md, theorem 2.7, cell 4 Q T'}
 principles:
 - {code: SO, name: a sub-Ostaszewski space, definition: 'a locally compact Hausdorff topology on omega_1 with open countable initial segments in which every uncountable set has co-countable closure'}
 - {code: CN, name: cof(N) = aleph_1, definition: 'the null ideal of the reals has a cofinal family of size aleph_1'}
