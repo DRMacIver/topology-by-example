@@ -1,0 +1,8 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.AlephWords.not_metacompactSpace
+---
+Suppose that the space is metacompact. Let $R$ be the set of the vertices of height $0$ of the incidence chain. Every subset of $R$ is closed in the incidence chain. As the tails $P_n$ and $N_n$ do not contain vertices of height $0$, every set of one-letter words given by members of $R$ is closed in the space of words. The complements of the sets $R\setminus\{x\}$, with $x\in R$ and $R$ regarded as a set of one-letter words, form an open cover. A point-finite open refinement contains for each $x\in R$ a set $W'_x$ that contains $x$ and no other member of $R$. The map from the incidence chain to the space of words that sends a letter $a$ to the word $a$ and both ends to the empty word is [continuous](../../theorems/block-words-real-maps.md). The preimages $W_x$ of the sets $W'_x$ form a family of open subsets of the incidence chain such that $x\in W_x$ and every point lies in $W_x$ for only finitely many $x$.
+
+For $x\in R$ choose a basic neighbourhood of $x$ contained in $W_x$, given by a threshold $n_x$, a finite set $F_x\not\ni x$ of vertices and a countable set $C_x\subseteq\mathbb R$. A finite set mapping on an uncountable set that never contains its argument has [an uncountable free set](../../theorems/uncountable-free-set.md), so there is an uncountable $S\subseteq R$ with $F_x\cap S=\varnothing$ for all $x\in S$. Choose $t\colon V\to\mathbb R$ with $t(x)\notin C_x$ for all $x\in R$. The leaf $(0,n,S,t)$ lies in $W_x$ for every $x\in S$ with $n_x\le n$. These $x$ are finitely many for each $n$, so $S$ is countable, a contradiction. $\blacksquare$

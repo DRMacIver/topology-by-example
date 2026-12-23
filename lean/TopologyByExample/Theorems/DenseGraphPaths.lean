@@ -220,6 +220,21 @@ theorem locallyPathConnected_frechet [FrechetUrysohnSpace X] :
   obtain ⟨u,hu,ht⟩ := mem_closure_iff_seq_limit.mp h
   exact ⟨fun n ↦ ⟨u n,(hu n).2⟩,fun n ↦ (hu n).1,ht⟩
 
+/-- If some countable set is sequentially dense, the graph is path connected and locally path
+connected. -/
+theorem paths_of_seqClosure [Nonempty X]
+    (h : ∃ S : Set X, S.Countable ∧ seqClosure S = univ) :
+    PathConnectedSpace (onDense X) ∧ LocallyPathConnectedSpace (onDense X) := by
+  have hs : ∀ U : Set X, IsOpen U → ∀ x ∈ U, ∃ u : ℕ → selected X, (∀ n, (u n).val ∈ U) ∧
+      Tendsto (fun n ↦ (u n).val) atTop (𝓝 x) := by
+    intro U hU x hx
+    obtain ⟨u, hu, ht⟩ := (seqClosure_selected h).symm ▸ mem_univ x
+    obtain ⟨N, hN⟩ := eventually_atTop.1 (ht.eventually (hU.eventually_mem hx))
+    exact ⟨fun n ↦ ⟨u (n + N), hu _⟩, fun n ↦ hN _ (Nat.le_add_left _ _),
+      (tendsto_add_atTop_iff_nat N).mpr ht⟩
+  have := locallyPathConnected_of_seq hs
+  exact ⟨pathConnectedSpace_iff_connectedSpace.mpr inferInstance, this⟩
+
 /-- When every vertex is chosen, direct edges suffice. -/
 theorem locallyPathConnected_full : LocallyPathConnectedSpace (DenseGraph (univ : Set X)) :=
   locallyPathConnected_of_seq fun _ _ x hx ↦

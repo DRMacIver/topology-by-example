@@ -12,6 +12,7 @@ clauses:
   - [~arg1.strongly-locally-homogeneous, ~arg2.homogeneous, arg2.strongly-locally-homogeneous, ~result.open-orbits, arg2.open-orbits]
   - [~arg1.strongly-locally-homogeneous, ~arg2.homogeneous, arg2.strongly-locally-homogeneous, ~arg1.separable, ~arg2.separable, ~result.countable-dense-homogeneous, arg1.countable-dense-homogeneous]
   - [~arg1.strongly-locally-homogeneous, ~arg2.homogeneous, arg2.strongly-locally-homogeneous, ~arg1.separable, ~arg2.separable, ~result.countable-dense-homogeneous, arg2.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.LocalMotionSums.laws
 lean_proof: "TopologyByExample.HomeoGroups.LocalMotionSums.laws (X := X) (Y := Y)"
@@ -32,6 +33,8 @@ property. If both summands are [separable](../properties/separable.md),
 [countable dense homogeneity](../properties/countable-dense-homogeneous.md)
 also passes from the sum to both summands.
 
+The same holds with the two summands exchanged.
+
 ## Proof
 
 Suppose a homeomorphism of the sum carries a point of $X$ into $Y$.
@@ -45,4 +48,7 @@ complement. This makes the whole sum strongly locally homogeneous and
 
 Consequently both summands are invariant. The
 [direct product argument](sum-weakly-locally-compact-nowhere-locally-compact.md)
-for invariant summands now applies. $\blacksquare$
+for invariant summands now applies.
+
+Exchanging the two summands changes the sum only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

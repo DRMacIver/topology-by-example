@@ -15,6 +15,7 @@ clauses:
   - [~arg1.rigid, ~arg1.hereditarily-connected, ~arg2.t1, ~result.finitely-many-orbits, arg2.finitely-many-orbits]
   - [~arg1.rigid, ~arg1.hereditarily-connected, ~arg2.t1, ~result.open-orbits, arg1.discrete]
   - [~arg1.rigid, ~arg1.hereditarily-connected, ~arg2.t1, ~arg2.separable, ~result.countable-dense-homogeneous, arg1.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.ProductAction.hereditary
 lean_proof: "TopologyByExample.HomeoGroups.ProductAction.hereditary (X := X) (Y := Y)"
@@ -38,6 +39,8 @@ If $Y$ is separable and $X\times Y$ is
 [countable dense homogeneous](../properties/countable-dense-homogeneous.md),
 then $X$ is countable dense homogeneous.
 
+The same holds with the two factors exchanged.
+
 ## Proof
 
 Every two points of $X$ are comparable in the specialisation preorder
@@ -48,4 +51,7 @@ continuous map $X\to Y$ is constant.
 The [product argument for a rigid Alexandrov factor](product-rigid-alexandrov.md)
 uses only this constancy and rigidity once constancy has been established.
 Every product homeomorphism is therefore of the form $(x,y)\mapsto(x,g(y))$,
-and the group, orbit and density conclusions follow as there. $\blacksquare$
+and the group, orbit and density conclusions follow as there.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

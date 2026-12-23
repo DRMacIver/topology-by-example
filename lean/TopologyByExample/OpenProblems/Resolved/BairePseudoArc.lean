@@ -10,13 +10,13 @@ import TopologyByExample.Theorems.PolishSpacesPseudoArc
 import TopologyByExample.Theorems.PolishSpacesClassic2
 import TopologyByExample.Theorems.Consolidated.Sweep30Part03
 import TopologyByExample.Theorems.UltrametricPairs
+import TopologyByExample.Theorems.UltraparacompactProducts
 
 /-!
 # A Baire family of pseudo-arcs
 
-Disjoint open refinements on the base allow one to keep the dimension bound
-of the compact fibre. Connected fibres with the fixed-point property rule out
-any compatible topological group law.
+The base is ultraparacompact, which keeps the dimension bound of the compact fibre. Connected
+fibres with the fixed-point property rule out any compatible topological group law.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster.
 -/
@@ -27,61 +27,6 @@ open TopologyByExample.PolishSpaces
 namespace TopologyByExample.OpenProblems.Resolved.BairePseudoArc
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
-
-private theorem productDimension [h : UltraparacompactSpace X] [CompactSpace Y]
-    (hy : DimAtMostOneSpace Y) : DimAtMostOneSpace (X × Y) := by
-  classical
-  refine ⟨fun m U ho hcov ↦ ?_⟩
-  let good (s : Set X) := ∃ V : Fin m → Set Y, (∀ i, IsOpen (V i)) ∧
-    (∀ i, s ×ˢ V i ⊆ U i) ∧ (⋃ i, V i) = univ ∧
-    ∀ y : Y, {i | y ∈ V i}.ncard ≤ 1 + 1
-  let A := {s : Set X | IsOpen s ∧ good s}
-  have cover : ⋃₀ A = univ := by
-    refine eq_univ_of_forall fun x ↦ ?_
-    have rect (y : Y) : ∃ (B : Set X) (C : Set Y) (i : Fin m),
-        IsOpen B ∧ IsOpen C ∧ x ∈ B ∧ y ∈ C ∧ B ×ˢ C ⊆ U i := by
-      obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov.symm ▸ mem_univ (x, y))
-      obtain ⟨B, C, hb, hc, hx, hy, hs⟩ := isOpen_prod_iff.mp (ho i) x y hi
-      exact ⟨B, C, i, hb, hc, hx, hy, hs⟩
-    choose B C j hb hc hx hyc hs using rect
-    obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover C hc
-      (fun y _ ↦ mem_iUnion.mpr ⟨y, hyc y⟩)
-    let W (i : Fin m) := ⋃ y ∈ t, ⋃ (_ : j y = i), C y
-    have hw : (⋃ i, W i) = univ := by
-      refine eq_univ_of_forall fun y ↦ ?_
-      obtain ⟨z, hz, hyz⟩ := mem_iUnion₂.mp (ht (mem_univ y))
-      exact mem_iUnion.mpr ⟨j z, mem_iUnion₂.mpr ⟨z, hz, mem_iUnion.mpr ⟨rfl, hyz⟩⟩⟩
-    obtain ⟨V, hv, hsub, hvc, horder⟩ := hy.out m W (fun _ ↦
-      isOpen_iUnion fun y ↦ isOpen_iUnion fun _ ↦ isOpen_iUnion fun _ ↦ hc y) hw
-    refine mem_sUnion.mpr ⟨⋂ y ∈ t, B y, ⟨isOpen_biInter_finset fun y _ ↦ hb y,
-      V, hv, ?_, hvc, horder⟩, mem_iInter₂.mpr fun y _ ↦ hx y⟩
-    rintro i ⟨x', y'⟩ ⟨hx', hy'⟩
-    obtain ⟨z, hz, hz'⟩ := mem_iUnion₂.mp (hsub i hy')
-    obtain ⟨rfl, hyz⟩ := mem_iUnion.mp hz'
-    exact hs z ⟨mem_iInter₂.mp hx' z hz, hyz⟩
-  obtain ⟨D, hd, hu⟩ := h.refineCover A (fun _ hs ↦ hs.1) cover
-  have step (s : D 0) : good s.val := by
-    obtain ⟨t, ht, hst⟩ := (hd 0).refines _ s.property
-    obtain ⟨V, hv, hs, hc, hm⟩ := ht.2
-    exact ⟨V, hv, fun i ↦ (prod_mono hst Subset.rfl).trans (hs i), hc, hm⟩
-  choose V hv hsub hc hm using step
-  have cell (x : X) : ∃ s : D 0, x ∈ s.val := by
-    obtain ⟨s, hs, hx⟩ := mem_sUnion.mp ((hd 0).cover.symm ▸ mem_univ x : x ∈ ⋃₀ D 0)
-    exact ⟨⟨s, hs⟩, hx⟩
-  refine ⟨fun i ↦ ⋃ s : D 0, s.val ×ˢ V s i,
-    fun i ↦ isOpen_iUnion fun s ↦ ((hd 0).isOpen _ s.property).prod (hv s i),
-    fun i ↦ iUnion_subset fun s ↦ hsub s i, ?_, ?_⟩
-  · refine eq_univ_of_forall fun p ↦ ?_
-    obtain ⟨s, hs⟩ := cell p.1
-    obtain ⟨i, hi⟩ := mem_iUnion.mp ((hc s).symm ▸ mem_univ p.2)
-    exact mem_iUnion.mpr ⟨i, mem_iUnion.mpr ⟨s, hs, hi⟩⟩
-  · intro p
-    obtain ⟨s, hs⟩ := cell p.1
-    refine le_trans (ncard_le_ncard ?_ (toFinite _)) (hm s p.2)
-    intro i hi
-    obtain ⟨t, ht⟩ := mem_iUnion.mp hi
-    have he : t = s := Subtype.ext (hu p.1 ⟨t.property, ht.1⟩ ⟨s.property, hs⟩)
-    exact he ▸ ht.2
 
 private theorem noGroup [Nonempty X] [TotallyDisconnectedSpace X] [PreconnectedSpace Y]
     [Nontrivial Y] (h : FixedPointProperty Y) : ¬ AdmitsTopologicalGroupStructure (X × Y) := by
@@ -112,7 +57,7 @@ public theorem proved : FrontierMined.PolishObstructionRowMUA11628 := by
   have : UltraparacompactSpace (ℕ → ℕ) := UltrametrizableSpace.ultraparacompact
   refine ⟨(ℕ → ℕ) × PseudoArcConstruction.Space, inferInstance, inferInstance, inferInstance,
     ?_, ?_, prod_homogeneous, noGroup pseudoArc_fixedPointProperty,
-    productDimension pseudoArc_dimAtMostOne⟩
+    dimAtMostOne_prod_of_ultraparacompact pseudoArc_dimAtMostOne⟩
   · apply Solutions.Sweep30F1Toolkit.prod_not_locallyConnected_left
     apply not_locallyConnectedSpace_of_not_discreteTopology
     intro hd

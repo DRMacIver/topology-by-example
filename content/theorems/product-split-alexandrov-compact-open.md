@@ -5,6 +5,7 @@ operator: product
 conditions: [arg1.nonempty, arg2.nonempty]
 clauses:
   - [~arg1.connected, ~arg1.t0, ~arg1.alexandrov, ~arg2.t1, ~arg2.connected, ~arg1.compact-open-homeo-group, ~arg2.compact-open-homeo-group, result.compact-open-homeo-group]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.SplitProduct.alexandrov_compactOpen
 lean_proof: "TopologyByExample.HomeoGroups.SplitProduct.alexandrov_compactOpen (X := X) (Y := Y)"
@@ -16,6 +17,8 @@ where $X$ is [T₀](../properties/t0.md) and [Alexandrov](../properties/alexandr
 and $Y$ is [T₁](../properties/t1.md). If both factors have
 [compact-open topological homeomorphism groups](../properties/compact-open-homeo-group.md),
 then so does $X\times Y$.
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -41,4 +44,7 @@ neighbourhood, which is compact. Every product homeomorphism
 The inverse to $(f,g)\mapsto f\times g$ is continuous by restriction
 to a fixed slice and projection in each coordinate. Hence the
 compact-open topology gives exactly the product of the two topological
-groups. $\blacksquare$
+groups.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

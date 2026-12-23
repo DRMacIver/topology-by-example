@@ -3,6 +3,7 @@ name: Jones chain of the Franklin–Rajagopalan plank
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.FranklinRajagopalanChain.not_completelyRegularSpace)"}
 lean:
   type: TopologyByExample.FranklinRajagopalanChain
   module: TopologyByExample.Spaces.CountablyCompactChains

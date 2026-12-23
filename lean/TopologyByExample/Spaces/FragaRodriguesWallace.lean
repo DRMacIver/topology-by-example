@@ -5,7 +5,7 @@ Authors: Juliane Trianon Fraga, Vinicius de Oliveira Rodrigues, Lucas Wiman, Dav
 -/
 module
 
-public import TopologyByExample.Spaces.Wallace.FullTopologyMain
+public import TopologyByExample.Spaces.Wallace.CyclicPackage
 public import TopologyByExample.Theorems.CompactHausdorffProperties
 public import TopologyByExample.Theorems.PolishSpacesProperties
 import Mathlib.Tactic.TypeStar
@@ -209,7 +209,8 @@ V. de O. Rodrigues (arXiv:2608.17317, ported in `TopologyByExample.OpenProblems.
 
 1. `FragaRodriguesGroup`: the free Abelian group of rank `𝔠` equipped with the Fraga–Rodrigues
    Hausdorff countably compact group topology without nontrivial convergent sequences (and not
-   `ω`-bounded).
+   `ω`-bounded). The separating characters are chosen with linearly independent values at the
+   least basis vector (`continuumCyclicPackage`).
 2. `FragaRodriguesWallaceSemigroup`: its nonnegative cone with the subspace topology, a commutative
    Tychonoff countably compact cancellative topological semigroup that is not a group (a ZFC
    Wallace semigroup) with no nontrivial convergent sequences.
@@ -219,8 +220,8 @@ V. de O. Rodrigues (arXiv:2608.17317, ported in `TopologyByExample.OpenProblems.
 * J. T. Fraga and V. de O. Rodrigues, *The Wallace problem and countably compact torsion-free
   Abelian groups in ZFC*, arXiv:2608.17317 (2026), preprint.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public section
@@ -238,7 +239,7 @@ namespace TopologyByExample.Spaces.FragaRodriguesWallace
 def FragaRodriguesGroup : Type := ContinuumFreeGroup
 
 instance : TopologicalSpace FragaRodriguesGroup :=
-  continuumFullSeparationPackage.initialTopology
+  continuumCyclicPackage.initialTopology
 
 instance : Nonempty FragaRodriguesGroup := ⟨(0 : ContinuumFreeGroup)⟩
 
@@ -252,14 +253,14 @@ instance : Nontrivial FragaRodriguesGroup := by
 
 /-- `FragaRodriguesGroup` is Hausdorff. -/
 theorem group_t2Space : T2Space FragaRodriguesGroup :=
-  continuumFullSeparationPackage.initial_t2Space
+  continuumCyclicPackage.initial_t2Space
 
 /-- `FragaRodriguesGroup` admits a compatible topological group structure. -/
 theorem group_admitsTopologicalGroupStructure :
     AdmitsTopologicalGroupStructure FragaRodriguesGroup := by
   have hadd : @IsTopologicalAddGroup ContinuumFreeGroup
-      continuumFullSeparationPackage.initialTopology _ :=
-    continuumFullSeparationPackage.initial_isTopologicalAddGroup
+      continuumCyclicPackage.initialTopology _ :=
+    continuumCyclicPackage.initial_isTopologicalAddGroup
   let grp : Group FragaRodriguesGroup :=
     (inferInstance : Group (Multiplicative ContinuumFreeGroup))
   refine ⟨⟨grp, ?_⟩⟩
@@ -268,14 +269,14 @@ theorem group_admitsTopologicalGroupStructure :
 
 /-- `FragaRodriguesGroup` is countably compact. -/
 theorem group_countablyCompactSpace : CountablyCompactSpace FragaRodriguesGroup :=
-  continuumFullSeparationPackage.initial_countablyCompactSpace
+  continuumCyclicPackage.initial_countablyCompactSpace
 
 /-- `FragaRodriguesGroup` has no nontrivial convergent sequence. -/
 theorem group_not_hasNontrivialConvergentSequence :
     ¬ HasNontrivialConvergentSequence FragaRodriguesGroup := by
   rintro ⟨⟨f, x, hinj, htend⟩⟩
   have hev : ∀ᶠ n in atTop, f n = x :=
-    continuumFullSeparationPackage.initial_onlyEventuallyConstantConvergentSequences f x htend
+    continuumCyclicPackage.initial_onlyEventuallyConstantConvergentSequences f x htend
   rw [Filter.eventually_atTop] at hev
   obtain ⟨N, hN⟩ := hev
   have heq : f N = f (N + 1) := (hN N le_rfl).trans (hN (N + 1) (Nat.le_succ N)).symm
@@ -288,9 +289,9 @@ theorem group_not_omegaBounded :
   have : Infinite ContinuumIndex := continuumIndex_infinite
   exact @TopologyByExample.OpenProblems.Solutions.TbeOp0667.finsupp_int_not_isOmegaBounded
     ContinuumIndex (Classical.choice inferInstance)
-    continuumFullSeparationPackage.initialTopology
-    continuumFullSeparationPackage.initial_isTopologicalAddGroup
-    continuumFullSeparationPackage.initial_t2Space
+    continuumCyclicPackage.initialTopology
+    continuumCyclicPackage.initial_isTopologicalAddGroup
+    continuumCyclicPackage.initial_t2Space
     hω
 
 /-- `FragaRodriguesGroup` has cardinality `𝔠`. -/
@@ -306,7 +307,7 @@ def FragaRodriguesWallaceSemigroup : Type := positiveCone ContinuumIndex
 instance : TopologicalSpace FragaRodriguesWallaceSemigroup :=
   TopologicalSpace.induced
     (fun z : positiveCone ContinuumIndex ↦ (z : ContinuumFreeGroup))
-    continuumFullSeparationPackage.initialTopology
+    continuumCyclicPackage.initialTopology
 
 /-- Inclusion of `FragaRodriguesWallaceSemigroup` into `FragaRodriguesGroup`. -/
 def wallaceToGroup (z : FragaRodriguesWallaceSemigroup) : FragaRodriguesGroup :=
@@ -332,7 +333,7 @@ instance : Nontrivial FragaRodriguesWallaceSemigroup := by
 
 /-- `FragaRodriguesWallaceSemigroup` is Tychonoff (`T₃.₅`). -/
 theorem wallace_t35Space : T35Space FragaRodriguesWallaceSemigroup := by
-  have : T35Space FragaRodriguesGroup := continuumFullSeparationPackage.initial_t35Space
+  have : T35Space FragaRodriguesGroup := continuumCyclicPackage.initial_t35Space
   exact (Subtype.val_injective (p := fun x : ContinuumFreeGroup ↦ x ∈ positiveCone ContinuumIndex)
     |>.isEmbedding_induced (f := wallaceToGroup)).t35Space
 
@@ -349,7 +350,7 @@ Hausdorff, cancellative, non-group topological monoid). -/
 theorem wallace_isWallaceSemigroup :
     @IsWallaceSemigroup (positiveCone ContinuumIndex)
       (inferInstance : TopologicalSpace FragaRodriguesWallaceSemigroup) _ := by
-  let C : SeparationPackage ContinuumIndex := continuumFullSeparationPackage
+  let C : SeparationPackage ContinuumIndex := continuumCyclicPackage
   let : TopologicalSpace ContinuumFreeGroup := C.initialTopology
   have : IsTopologicalAddGroup ContinuumFreeGroup := C.initial_isTopologicalAddGroup
   have : T2Space ContinuumFreeGroup := C.initial_t2Space

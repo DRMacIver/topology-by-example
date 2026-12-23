@@ -1,25 +1,27 @@
 ---
 name: Fixed points of homeomorphisms of ultrafilter bridge trees
-kind: general
+kind: transfer
+operator: biconnected-bridge-tree
+clauses:
+  - [~arg1.totally-disconnected, result.homeomorphism-fixed-point-property]
 status: lean
 lean: TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty
-concerns:
-  properties: [totally-disconnected, homeomorphism-fixed-point-property]
+lean_proof: "fun _ ↦ TopologyByExample.BiconnectedBridgeTree.homeomorphismFixedPointProperty"
 ---
 ## Statement
 
 For any [totally disconnected](../properties/totally-disconnected.md) space $S$,
-the [ultrafilter bridge tree](../spaces/bridge-tree-point/index.md) over $S$
+the [ultrafilter bridge tree](../operators/biconnected-bridge-tree.md) over $S$
 has the [homeomorphism fixed-point property](../properties/homeomorphism-fixed-point-property.md).
 
 ## Proof
 
 Call a set of indices *large* if it belongs to the free ultrafilter $\mathcal U$
 used in the construction. The [biconnectedness argument](../spaces/bridge-tree-point/biconnected.md)
-shows that deleting the apexes $a_n$ for any large set of indices leaves a
+shows that deleting the apices $a_n$ for any large set of indices leaves a
 totally disconnected space. Given a fixed-point-free homeomorphism $f$, we
 will find a nondegenerate connected set missing the images of all those
-apexes for some large set of indices.
+apices for some large set of indices.
 
 *Choosing the indices.* Give $a_n$ the label $n$, each point of $S$ the
 label $0$, and each child its parent's label. Write $r(x)$ for the label of
@@ -44,16 +46,18 @@ $$
 C=\{x:r(x)\in D,\ x\ne f(a_{r(x)})\}.
 $$
 This set contains $a_n$ for every $n\in D$ since $f$ has no fixed point.
-It omits $f(a_n)$ for every $n\in D$, since membership would give
-$g(n)\in D$ and hence $g(n)=n$.
+It omits $f(a_n)$ for every $n\in D$, for membership would give
+$g(n)\in D$ and hence $g(n)=n$, so that $x=f(a_n)$ would satisfy
+$x=f(a_{r(x)})$, which is excluded.
 
 *Connectedness.* At each $w\in C$ at most one child is missing from $C$,
-since all the children have label $r(w)$. In the bridge attached at $w$,
-retain the lower end and the copies of the punctured fan indexed by $D$,
+since all the children have label $r(w)$. In the
+[bridge](../spaces/bridge-tree-point/index.md) attached at $w$, retain the
+point $e$ and the copies $Z\times\{n\}$ of the punctured fan with $n\in D$,
 omitting also the copy containing the missing child if necessary.
 The retained indices still form a large set, and the attaching map now
 takes values in $C$. A clopen subset of $C$ containing $w$ pulls back to
-a clopen neighbourhood of the lower end. Thus it contains the foot $p$
+a clopen neighbourhood of $e$. Thus it contains the foot $p$
 in a large set of the retained copies, and hence also
 [the marked point $q$ on the same leg](../spaces/punctured-knaster-kuratowski-fan/results/quasi-components.md)
 in those copies. Its image at these marked points gives $a_n$ in the

@@ -2587,7 +2587,7 @@ private theorem knasterFan_not_compact : ¬CompactSpace KnasterKuratowskiFan := 
 /-- `KnasterDowkerBouquet.KInner` is not weakly locally compact (and in fact `KnasterDowkerBouquet`
 is not weakly locally compact whenever `D` is nonempty, since otherwise `KInner` would be locally
 compact second countable, hence `σ`-compact, making `PuncturedKnasterKuratowskiFan` `σ`-compact). -/
-private theorem bouquet_not_weaklyLocallyCompactSpace {D : Type} [TopologicalSpace D] [Nonempty D] :
+theorem bouquet_not_weaklyLocallyCompactSpace {D : Type*} [TopologicalSpace D] [Nonempty D] :
     ¬WeaklyLocallyCompactSpace (KnasterDowkerBouquet D) := by
   intro hwlc
   let d₀ : D := Classical.arbitrary D
@@ -2711,7 +2711,7 @@ private theorem bouquet_not_weaklyLocallyCompactSpace {D : Type} [TopologicalSpa
   exact PuncturedKnasterKuratowskiFan.not_sigmaCompactSpace this
 
 /-- Bounded case of `bouquet_not_pseudocompactSpace`. -/
-private theorem bouquet_not_pseudocompact_of_bounded {D : Type} [TopologicalSpace D] [Nonempty D]
+private theorem bouquet_not_pseudocompact_of_bounded {D : Type*} [TopologicalSpace D] [Nonempty D]
     (hp : PseudocompactSpace (KnasterDowkerBouquet D))
     (hbdd : Bornology.IsBounded (range (Subtype.val : KnasterKuratowskiFan → ℝ × ℝ))) : False := by
   classical
@@ -2841,7 +2841,7 @@ private theorem bouquet_not_pseudocompact_of_bounded {D : Type} [TopologicalSpac
   exact not_le_of_gt hval (hM ⟨KnasterDowkerBouquet.petal d₀ ⟨z, hz_apex, hz_base⟩, rfl⟩)
 
 /-- `KnasterDowkerBouquet D` is not `PseudocompactSpace` whenever `D` is nonempty. -/
-private theorem bouquet_not_pseudocompactSpace {D : Type} [TopologicalSpace D] [Nonempty D] :
+theorem bouquet_not_pseudocompactSpace {D : Type*} [TopologicalSpace D] [Nonempty D] :
     ¬PseudocompactSpace (KnasterDowkerBouquet D) := by
   classical
   intro hp

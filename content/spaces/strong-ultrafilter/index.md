@@ -7,6 +7,7 @@ cross_ids:
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.StrongUltrafilter.not_semiregularSpace)"}
 lean:
   type: "TopologyByExample.StrongUltrafilter"
   module: TopologyByExample.Spaces.StrongUltrafilter
