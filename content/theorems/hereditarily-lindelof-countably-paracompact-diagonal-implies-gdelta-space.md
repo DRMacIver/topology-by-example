@@ -1,5 +1,5 @@
 ---
-name: Closed sets in countably paracompact hereditarily Lindelöf spaces with a Gδ diagonal
+name: Closed sets in countably paracompact hereditarily Lindelöf spaces with a $G_\delta$ diagonal
 kind: implication
 hypotheses: [hereditarily-lindelof, countably-paracompact, gdelta-diagonal]
 conclusion: gdelta-space
@@ -19,7 +19,7 @@ Write the diagonal as a countable intersection of open sets in $X^2$.
 For each such open set, cover $X$ by open sets whose squares lie inside it
 and take a countable subcover. Together the subcovers give a countable
 family $\mathcal B$ of open sets separating ordered pairs. For $x\ne y$,
-one of the open sets in the product misses $(x,y)$, so any member of
+one of the open sets in the intersection misses $(x,y)$, so any member of
 the corresponding subcover containing $x$ misses $y$.
 
 Fix an open set $U$ and $x\in U$. The sets $U\cup B$, for
