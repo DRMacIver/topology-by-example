@@ -16,6 +16,7 @@ import all TopologyByExample.OpenProblems.Conditional.EfimovSplittingAleph
 import TopologyByExample.Theorems.BorelGuesses.Space
 import TopologyByExample.Theorems.CantorCubeSequences
 import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.Separation
 import all TopologyByExample.Theorems.CompactUltrafilterSelection
 import TopologyByExample.Theorems.SparseTwin009
 import TopologyByExample.Theorems.UniverseProperties.AlphaSplittingNumber
@@ -169,6 +170,14 @@ theorem F_imp_J (hf : F) : J := E_imp_J (F_imp_E hf)
 
 /-- Together with Moore–Mrówka, `F` gives sequential compactness for T₅ compacta. -/
 theorem A_and_F_imp_B (ha : A) (hf : F) : B := A_and_J_imp_B ha (F_imp_J hf)
+
+/-- Under `K`, every hereditarily separable compact Hausdorff space is
+sequentially compact. In particular no such space can witness the failure of `B`. -/
+theorem seqCompactSpace_of_K (hk : K) (X : Type) [TopologicalSpace X] [CompactSpace X]
+    [T2Space X] [HereditarilySeparableSpace X] : SeqCompactSpace X := by
+  have := hk X
+  have := firstCountableTopology_of_countablyCompactSpace_of_perfectlyNormalSpace (X := X)
+  infer_instance
 
 /-- Under the trilemma, `BN`, `D`, `Pa`, `¬Me` and `¬M` are equivalent. -/
 theorem I_dichotomy (hi : I) : (BN ∧ D ∧ Pa ∧ ¬Me ∧ ¬M) ∨ (¬BN ∧ ¬D ∧ ¬Pa ∧ Me ∧ M) := by
