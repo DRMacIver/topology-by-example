@@ -125,7 +125,7 @@ finite-valued tests. The argument $s$ denotes a letter, a node at a
 common level, or the additional vertices. First install the Borel
 limits $v_j(u)$, one request per $j$, by the preceding lemma.
 We can impose the following *single* request for a suitable common
-list $L$ of width $h$ in the current universe:
+list $L$ of width $h$ in the current universe,
 $$
  \tag{1}
  \forall j\quad g_j(u,s)=v_j(u)\quad\text{or}\quad g_j(u,s)\in L_j.

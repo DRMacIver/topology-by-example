@@ -69,9 +69,9 @@ adds no countable sequences of ordinals and preserves the ccc of
 every old ccc order from the $A_i$ extension. Use a factor of this
 product for shorter intervals. In particular old countable data include
 codes for nice names for sequences of ordinals over such an order.
-These conclusions also follow for the suffix after forcing first
-with the old ccc order, by commuting the two forcings and using
-countable antichains for the names.
+The suffix adds no countable sequences also after forcing first
+with the old ccc order. Commute the forcings and use countable
+antichains in that order for the names.
 
 When the guides are countable, $T_0\times Z$ is ccc for every ccc
 order $Z$ from before the preparation. Here is the extra argument.
@@ -218,7 +218,7 @@ of ccc of this product.
 
 For $i\le j$ consider a $Q_j$ event $b$. In
 $Q_i\times T_{[i,j)}$, with generics $G_i,h$, define its *pure truth*
-$\rho_{i,j}(b)$ by the following test:
+$\rho_{i,j}(b)$ by
 $$
  \exists p\in Q_j\quad
  p\Vdash b,\quad p\restriction i\in G_i,\quad
@@ -310,7 +310,10 @@ can be attached to it. Indeed on each segment all possible choices
 are made by earlier names with the very same pattern. Their coordinate
 names can be mixed, using defaults off the relevant prefixes. The
 union of the segment supports carries the old pattern supplied by
-$h$. One can start on any piece of the first prefix antichain or
+$h$. On each prefix piece the assembled condition forces the
+selected segment witness into the next generic, since the prefix
+piece refines its restriction and the mixed entries refine its tail.
+One can start on any piece of the first prefix antichain or
 below it.
 
 On a failure piece the condition would force failure at every subsequent

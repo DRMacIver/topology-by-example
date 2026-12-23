@@ -43,6 +43,15 @@ We maintain the following statements at each cut $i$.
    model.
 
 The induction starts with the [perfect tree construction](vertices.md).
+More precisely, at cut $i$ we prove the assertions for every terminal
+length $\lambda$ of the preparation with $i\le\lambda\le\kappa$.
+Take patterns on $\lambda$ and supply model patterns on the model
+part of $\lambda$. Choose the next recipe already in the shortest
+case $\lambda=i$. For any longer preparation, the earlier arguments
+apply to the models in that universe, with the same recipes. We
+justify the passage between these universes below. We write the
+argument for $\lambda=\kappa$ to keep the notation simple.
+
 We first explain the models and deductions at a completed cut. Then
 we give the successor and limit arguments. We use complete Boolean
 algebras to take projections and joins. We use the orders themselves
@@ -80,8 +89,10 @@ We record explicitly how conditions are read. At the initial coordinates
 use membership in closed trees. At an $L$ coordinate use membership of
 the generic branch in the condition tree. For a Boolean condition
 of a Souslin tree use the node of the generic branch on a countable
-level deciding it. At a Borel algebra of additional vertices use the
-Borel test on its generic tuple. At a discrete coordinate test its
+level deciding it. Label nodes by level and number, so all the
+labels on a model level are in the model. At a Borel algebra of
+additional vertices use the Borel test on its generic tuple.
+At a discrete coordinate test its
 letter. These are the usual one-step membership tests. For example,
 any two ultrafilter trees containing the same branch are compatible
 by intersection at the longer stem. A Borel algebra here is generated
@@ -439,8 +450,12 @@ antichain, with trivial labels. After plugging in the pattern use
 the old transition lists there.
 
 At a cut, take an earlier generic through the current larger prefix.
-Its restriction to the smaller order is generic by induction. Thus
-it selects a transition witness, or a matched member at rank zero.
+Its restriction to the smaller order is generic over the original
+universe by induction. We need only the old predensity of the images
+of the transition antichains, which persists for the same orders.
+We do not assume completeness for new antichains after forcing
+with the whole overlapping pattern. Thus the restricted generic
+selects a transition witness, or a matched member at rank zero.
 Strengthen the larger prefix to make this selection. Extend through
 the next segment by amalgamating with the interpreted witness there.
 The guides agree on the overlap. This forces smaller rank at the

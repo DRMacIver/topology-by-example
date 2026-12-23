@@ -27,8 +27,8 @@ sup norm. The extra vertices can be treated as distinct formal
 parameters in names for variables. All variable entries other than
 these are old, so a finite rational polynomial is a discrete value
 with at most countably many possibilities for any given name by ccc.
-In particular an actual newly added tuple at a vertex step is a
-forcing argument, not among the extra parameters of this arity.
+In particular a newly added tuple at a vertex step enters as a
+forcing argument. The extra parameters of this arity stay fixed.
 
 Use also the version with a common trailing pattern factor, by
 evaluating that factor first. As in the support lemma, the resulting

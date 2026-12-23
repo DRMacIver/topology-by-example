@@ -356,7 +356,7 @@ interval $[r,s)$ of length $l(\zeta)$ and apply (12) there, with
 the desired model condition at $\zeta$. Select the resulting
 $g_\zeta$ in $N_s^\zeta$ by elementarity. The earlier tower
 interval is an element of that model, as are the starting trace
-and the other data. The following stronger inequality holds:
+and the other data. In fact we obtain
 $$
  \tag{13}
  \pi_\eta^\zeta A_\zeta(g_\zeta,[s,l(\beta)))\ \ge\
