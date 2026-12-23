@@ -1,0 +1,216 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.Computability.Primrec.List
+
+/-!
+# Families of sets of natural numbers closed under arithmetical definitions
+
+We consider families of sets of natural numbers which are closed under complements, intersections,
+projections and preimages under primitive recursive functions. Such a family contains all sets which
+are defined by arithmetical formulas from its members. The sets of natural numbers in a countable
+elementary submodel form a family of this kind.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public section
+
+namespace TopologyByExample.Forcing.PartitionTight
+
+open Encodable
+
+/-- A family of sets of natural numbers closed under arithmetical definitions. -/
+structure ArithClosed (𝒩 : Set (Set ℕ)) : Prop where
+  zero : {0} ∈ 𝒩
+  compl : ∀ {S}, S ∈ 𝒩 → Sᶜ ∈ 𝒩
+  inter : ∀ {S T}, S ∈ 𝒩 → T ∈ 𝒩 → S ∩ T ∈ 𝒩
+  proj : ∀ {S}, S ∈ 𝒩 → {n | ∃ m, Nat.pair n m ∈ S} ∈ 𝒩
+  comap : ∀ {S f}, S ∈ 𝒩 → Nat.Primrec f → f ⁻¹' S ∈ 𝒩
+
+variable {α β γ : Type*} [Primcodable α] [Primcodable β] [Primcodable γ] {𝒩 : Set (Set ℕ)}
+
+/-- The set of codes of the elements with a given property belongs to the family. -/
+def Ar (𝒩 : Set (Set ℕ)) (R : α → Prop) : Prop := {n | ∃ a, decode n = some a ∧ R a} ∈ 𝒩
+
+namespace Ar
+
+variable {R Q : α → Prop}
+
+/-- Equivalent properties. -/
+theorem of_iff (h : Ar 𝒩 R) (e : ∀ a, R a ↔ Q a) : Ar 𝒩 Q := by
+  have : R = Q := funext fun a ↦ propext (e a)
+  exact this ▸ h
+
+/-- Substitution of a primitive recursive function. -/
+theorem comp (h𝒩 : ArithClosed 𝒩) {P : β → Prop} (h : Ar 𝒩 P) {f : α → β} (hf : Primrec f) :
+    Ar 𝒩 (fun a ↦ P (f a)) := by
+  have h1 := h𝒩.compl (h𝒩.comap h𝒩.zero hf)
+  have h2 := h𝒩.comap (h𝒩.comap h Nat.Primrec.pred) hf
+  have h3 := h𝒩.inter h1 h2
+  unfold Ar
+  convert h3 using 1
+  ext n
+  cases hn : (decode n : Option α) with
+  | none => simp [hn]
+  | some a => simp [hn]
+
+/-- Decidable properties with a primitive recursive decision function. -/
+theorem prim (h𝒩 : ArithClosed 𝒩) (h : PrimrecPred R) : Ar 𝒩 R := by
+  obtain ⟨_, h⟩ := h
+  have h0 : Ar 𝒩 (fun b : Bool ↦ b = true) := by
+    have h1 := h𝒩.comap h𝒩.zero (f := fun n ↦ 1 - n + (n - 1))
+      (Primrec.nat_iff.mp (Primrec.nat_add.comp
+        (Primrec.nat_sub.comp (Primrec.const 1) Primrec.id)
+        (Primrec.nat_sub.comp Primrec.id (Primrec.const 1))))
+    unfold Ar
+    convert h1 using 1
+    ext n
+    match n with
+    | 0 => simp [show (decode 0 : Option Bool) = some false from rfl]
+    | 1 => simp [show (decode 1 : Option Bool) = some true from rfl]
+    | n + 2 => simp [show (decode (n + 2) : Option Bool) = none from
+        Encodable.decode_ge_two _ (by omega)]
+  exact (h0.comp h𝒩 h).of_iff fun a ↦ by simp
+
+/-- Negation. -/
+theorem not (h𝒩 : ArithClosed 𝒩) (h : Ar 𝒩 R) : Ar 𝒩 (fun a ↦ ¬ R a) := by
+  have h1 : Ar 𝒩 (fun _ : α ↦ True) := prim h𝒩 (PrimrecPred.of_eq
+    (p := fun _ : α ↦ (0 : ℕ) = 0) (Primrec.eq.comp (.const 0) (.const 0)) (by simp))
+  have h2 := h𝒩.inter h1 (h𝒩.compl h)
+  unfold Ar
+  convert h2 using 1
+  ext n
+  cases hn : (decode n : Option α) <;> simp [hn]
+
+/-- Conjunction. -/
+theorem and (h𝒩 : ArithClosed 𝒩) (h : Ar 𝒩 R) (h' : Ar 𝒩 Q) : Ar 𝒩 (fun a ↦ R a ∧ Q a) := by
+  have h2 := h𝒩.inter h h'
+  unfold Ar
+  convert h2 using 1
+  ext n
+  cases hn : (decode n : Option α) <;> simp [hn]
+
+/-- Disjunction. -/
+theorem or (h𝒩 : ArithClosed 𝒩) (h : Ar 𝒩 R) (h' : Ar 𝒩 Q) : Ar 𝒩 (fun a ↦ R a ∨ Q a) :=
+  (not h𝒩 (and h𝒩 (not h𝒩 h) (not h𝒩 h'))).of_iff fun _ ↦ by tauto
+
+/-- Implication. -/
+theorem imp (h𝒩 : ArithClosed 𝒩) (h : Ar 𝒩 R) (h' : Ar 𝒩 Q) : Ar 𝒩 (fun a ↦ R a → Q a) :=
+  (not h𝒩 (and h𝒩 h (not h𝒩 h'))).of_iff fun _ ↦ by tauto
+
+/-- Existential quantification. -/
+theorem ex (h𝒩 : ArithClosed 𝒩) {P : α → β → Prop} (h : Ar 𝒩 (fun p : α × β ↦ P p.1 p.2)) :
+    Ar 𝒩 (fun a ↦ ∃ b, P a b) := by
+  have h2 := h𝒩.proj h
+  unfold Ar
+  convert h2 using 1
+  ext n
+  simp only [Set.mem_ofPred_eq, decode_prod_val, Nat.unpair_pair, Option.bind_eq_some_iff,
+    Option.map_eq_some_iff]
+  constructor
+  · rintro ⟨a, ha, b, hb⟩
+    exact ⟨encode b, (a, b), ⟨a, ha, b, encodek b, rfl⟩, hb⟩
+  · rintro ⟨m, _, ⟨a, ha, b, -, rfl⟩, hb⟩
+    exact ⟨a, ha, b, hb⟩
+
+/-- Universal quantification. -/
+theorem all (h𝒩 : ArithClosed 𝒩) {P : α → β → Prop} (h : Ar 𝒩 (fun p : α × β ↦ P p.1 p.2)) :
+    Ar 𝒩 (fun a ↦ ∀ b, P a b) :=
+  (not h𝒩 (ex h𝒩 (P := fun a b ↦ ¬ P a b) (not h𝒩 h))).of_iff fun _ ↦ by simp
+
+/-- Equality of primitive recursive functions. -/
+theorem eq (h𝒩 : ArithClosed 𝒩) {f g : α → β} (hf : Primrec f) (hg : Primrec g) :
+    Ar 𝒩 (fun a ↦ f a = g a) := by
+  classical exact prim h𝒩 (Primrec.eq.comp hf hg)
+
+/-- Comparison of primitive recursive functions. -/
+theorem le (h𝒩 : ArithClosed 𝒩) {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
+    Ar 𝒩 (fun a ↦ f a ≤ g a) := prim h𝒩 (Primrec.nat_le.comp hf hg)
+
+/-- Strict comparison of primitive recursive functions. -/
+theorem lt (h𝒩 : ArithClosed 𝒩) {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
+    Ar 𝒩 (fun a ↦ f a < g a) := prim h𝒩 (Primrec.nat_lt.comp hf hg)
+
+/-- Membership in a list. -/
+theorem listMem (h𝒩 : ArithClosed 𝒩) {f : α → β} {l : α → List β} (hf : Primrec f)
+    (hl : Primrec l) : Ar 𝒩 (fun a ↦ f a ∈ l a) := by
+  classical
+  exact (prim h𝒩 ((Primrec.eq (α := β)).exists_mem_list.comp hl hf)).of_iff fun _ ↦ by simp
+
+/-- Initial segments. -/
+theorem listPrefix (h𝒩 : ArithClosed 𝒩) {f g : α → List β} (hf : Primrec f) (hg : Primrec g) :
+    Ar 𝒩 (fun a ↦ f a <+: g a) :=
+  (eq h𝒩 hf (Primrec.list_take.comp (Primrec.list_length.comp hf) hg)).of_iff fun _ ↦
+    List.prefix_iff_eq_take.symm
+
+/-- Inclusion of lists. -/
+theorem listSubset (h𝒩 : ArithClosed 𝒩) {f g : α → List β} (hf : Primrec f) (hg : Primrec g) :
+    Ar 𝒩 (fun a ↦ f a ⊆ g a) :=
+  (all h𝒩 (P := fun a b ↦ b ∈ f a → b ∈ g a) (imp h𝒩 (listMem h𝒩 .snd (hf.comp .fst))
+    (listMem h𝒩 .snd (hg.comp .fst)))).of_iff fun _ ↦ Iff.rfl
+
+end Ar
+
+/-- The identity is primitive recursive. -/
+theorem primrec_self : Primrec (fun a : α ↦ a) := Primrec.id
+
+
+/-- Prove that a property is arithmetical in members of the family, or that a function is
+primitive recursive, from the shape of the expression. The arguments are the closure properties of
+the family, followed by known facts of these kinds. -/
+syntax "arith " ident ("[" term,* "]")? : tactic
+
+open Lean in
+macro_rules
+| `(tactic| arith $h:ident) => `(tactic| arith $h:ident [])
+| `(tactic| arith $h:ident [$hs,*]) => do
+  let alts ← hs.getElems.mapM fun t ↦ `(tactic| first
+    | with_reducible exact $t
+    | with_reducible refine Primrec.comp $t ?_
+    | with_reducible refine Primrec₂.comp $t ?_ ?_
+    | with_reducible refine Ar.comp $h $t ?_)
+  let user ← alts.foldrM (init := ← `(tactic| fail)) fun a b ↦
+    `(tactic| first | ($a:tactic) | ($b:tactic))
+  `(tactic| repeat' ((try beta_reduce); first
+    | with_reducible exact primrec_self
+    | with_reducible exact Primrec.id
+    | with_reducible exact Primrec.fst
+    | with_reducible exact Primrec.snd
+    | with_reducible exact Primrec.const _
+    | ($user:tactic)
+    | with_reducible refine Primrec.fst.comp ?_
+    | with_reducible refine Primrec.snd.comp ?_
+    | with_reducible refine Primrec.pair ?_ ?_
+    | with_reducible refine Primrec.option_some.comp ?_
+    | with_reducible refine Primrec.option_getD.comp ?_ ?_
+    | with_reducible refine Primrec.encode.comp ?_
+    | with_reducible refine Primrec.decode.comp ?_
+    | with_reducible refine Primrec.list_getElem?.comp ?_ ?_
+    | with_reducible refine Primrec.list_append.comp ?_ ?_
+    | with_reducible refine Primrec.list_cons.comp ?_ ?_
+    | with_reducible refine Primrec.list_length.comp ?_
+    | with_reducible refine Primrec.list_take.comp ?_ ?_
+    | with_reducible refine Primrec.list_drop.comp ?_ ?_
+    | with_reducible refine Primrec.succ.comp ?_
+    | with_reducible refine Primrec.nat_add.comp ?_ ?_
+    | with_reducible refine Primrec.nat_sub.comp ?_ ?_
+    | with_reducible refine Ar.and $h ?_ ?_
+    | with_reducible refine Ar.or $h ?_ ?_
+    | with_reducible refine Ar.not $h ?_
+    | with_reducible refine Ar.eq $h ?_ ?_
+    | with_reducible refine Ar.le $h ?_ ?_
+    | with_reducible refine Ar.lt $h ?_ ?_
+    | with_reducible refine Ar.listMem $h ?_ ?_
+    | with_reducible refine Ar.listPrefix $h ?_ ?_
+    | with_reducible refine Ar.listSubset $h ?_ ?_
+    | with_reducible refine Ar.ex $h ?_
+    | with_reducible refine Ar.all $h ?_
+    | with_reducible refine Ar.imp $h ?_ ?_))
+
+end TopologyByExample.Forcing.PartitionTight

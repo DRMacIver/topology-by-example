@@ -5,7 +5,9 @@ Recorded 9 December 2026. This note documents the **Forcing × Open-Problems Dis
 set-theoretic axioms and joint forcing models under `lean/TopologyByExample/Axioms/Independence/`,
 and the open-problem certificates discovered and verified in Lean 4 during its inaugural run.
 
-**Update on 22 December.** The matrix now covers 18 models and 30 hypotheses.
+**Update on 22 December.** The matrix now covers 27 models and 30 hypotheses.
+Models 9a to 9e add ℵ₂ random reals to other library models. They are described in
+[Which combinations of the thirteen properties occur?](universe-combinations.md#adding-many-random-reals)
 Models A and B are the finite-support random iteration and the countable-support
 Sacks iteration respectively. [GCH](../../lean/TopologyByExample/Axioms/Independence/DiamondStatGch.lean)
 holds in Model 1. All the other models fail CH except 5a, where $2^{\mathfrak c}\ge\aleph_\omega$

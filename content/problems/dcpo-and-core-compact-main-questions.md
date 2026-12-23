@@ -3,7 +3,7 @@ name: "Covering, connectedness, and convergence questions on exotic dcpos and no
 origin: here
 literature_search: "We have not found a complete published profile of all separation, covering, convergence, and connectedness properties for these specific dcpo and core-compact constructions, and we have not searched exhaustively."
 status: open
-properties: [injectively-path-connected, connected, countable-chain-condition, countable-tightness, countably-compact, countably-metacompact, countably-paracompact, extremally-disconnected, frechet-urysohn, has-countable-dispersion-set, has-dispersion-point, hyperconnected, limit-point-compact, lindelof, locally-injectively-path-connected, locally-connected, locally-path-connected, locally-relatively-compact, metacompact, normal, path-connected, pseudocompact, second-category, semiregular, separable, sequential, sequentially-compact, sequentially-discrete, sigma-compact, sigma-locally-compact, strongly-connected, totally-path-disconnected, ultraconnected, unique-sequential-limits, weakly-locally-compact]
+properties: [injectively-path-connected, connected, countable-chain-condition, countable-tightness, countably-compact, countably-metacompact, countably-paracompact, extremally-disconnected, frechet-urysohn, has-countable-dispersion-set, has-dispersion-point, hyperconnected, limit-point-compact, lindelof, locally-injectively-path-connected, locally-connected, locally-path-connected, locally-relatively-compact, metacompact, normal, path-connected, pseudocompact, second-category, semiregular, separable, sequential, sequentially-compact, sigma-compact, sigma-locally-compact, strongly-connected, totally-path-disconnected, ultraconnected, weakly-locally-compact]
 cells:
   - {space: countable-branch-space, property: frechet-urysohn}
   - {space: countable-branch-space, property: sequential}
@@ -54,12 +54,10 @@ cells:
   - {space: t1-core-compact-non-locally-compact, property: separable}
   - {space: t1-core-compact-non-locally-compact, property: sequential}
   - {space: t1-core-compact-non-locally-compact, property: sequentially-compact}
-  - {space: t1-core-compact-non-locally-compact, property: sequentially-discrete}
   - {space: t1-core-compact-non-locally-compact, property: sigma-compact}
   - {space: t1-core-compact-non-locally-compact, property: sigma-locally-compact}
   - {space: t1-core-compact-non-locally-compact, property: strongly-connected}
   - {space: t1-core-compact-non-locally-compact, property: totally-path-disconnected}
-  - {space: t1-core-compact-non-locally-compact, property: unique-sequential-limits}
   - {space: t1-core-compact-non-locally-compact, property: weakly-locally-compact}
 ---
 ## Statement

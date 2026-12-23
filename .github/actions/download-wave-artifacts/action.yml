@@ -1,7 +1,8 @@
 name: Download wave artifacts with retry
 description: >-
   Download wave shard artifacts via actions/download-artifact@v4 with automatic
-  retry on transient GitHub Actions artifact eventual-consistency 404 errors.
+  retry on transient GitHub Actions artifact eventual-consistency 404 errors,
+  and on archives that arrive cut short although the download reports success.
 inputs:
   pattern:
     description: Artifact name pattern to download
@@ -20,9 +21,20 @@ runs:
         path: ${{ inputs.path }}
         merge-multiple: true
 
+    - name: Test the archives (attempt 1)
+      id: ok1
+      if: steps.dl1.outcome == 'success'
+      continue-on-error: true
+      shell: bash
+      env:
+        ARCHIVES: ${{ inputs.path }}
+      run: |
+        set -o pipefail
+        find "$ARCHIVES" -name '*.tar.zst' -print0 | xargs -0 -r -P 4 -n 1 zstd -tq
+
     - name: Retry artifact download (attempt 2)
       id: dl2
-      if: steps.dl1.outcome != 'success'
+      if: steps.ok1.outcome != 'success'
       continue-on-error: true
       shell: bash
       run: |
@@ -31,7 +43,7 @@ runs:
         sleep 4
 
     - id: dl2_run
-      if: steps.dl1.outcome != 'success'
+      if: steps.ok1.outcome != 'success'
       continue-on-error: true
       uses: actions/download-artifact@v4
       with:
@@ -39,8 +51,19 @@ runs:
         path: ${{ inputs.path }}
         merge-multiple: true
 
+    - name: Test the archives (attempt 2)
+      id: ok2
+      if: steps.dl2_run.outcome == 'success'
+      continue-on-error: true
+      shell: bash
+      env:
+        ARCHIVES: ${{ inputs.path }}
+      run: |
+        set -o pipefail
+        find "$ARCHIVES" -name '*.tar.zst' -print0 | xargs -0 -r -P 4 -n 1 zstd -tq
+
     - name: Retry artifact download (attempt 3)
-      if: steps.dl1.outcome != 'success' && steps.dl2_run.outcome != 'success'
+      if: steps.ok1.outcome != 'success' && steps.ok2.outcome != 'success'
       shell: bash
       run: |
         echo "::warning::Artifact download (${{ inputs.pattern }}) failed on attempt 2; waiting 8s before final retry..."
@@ -48,7 +71,7 @@ runs:
         sleep 8
 
     - id: dl3_run
-      if: steps.dl1.outcome != 'success' && steps.dl2_run.outcome != 'success'
+      if: steps.ok1.outcome != 'success' && steps.ok2.outcome != 'success'
       uses: actions/download-artifact@v4
       with:
         pattern: ${{ inputs.pattern }}
