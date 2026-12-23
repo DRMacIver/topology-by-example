@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Wip.BooleanPreparation.Descent
 public import TopologyByExample.Wip.BooleanPreparation.Schedule
 public import TopologyByExample.Wip.BooleanPreparation.Restriction
 public import TopologyByExample.Wip.BooleanPreparation.Slaloms
@@ -79,17 +80,7 @@ theorem support_within (E : Engine d L) (s : Window d) (hc : BooleanCCC (E.Val s
   obtain ⟨f, hcount, hs, hf⟩ := E.sparse s hc fun n k => (x n).val k
   refine ⟨f, hcount, hs, fun v h hv => ?_⟩
   obtain ⟨a, ha⟩ := hf v h hv
-  have ht (n : ℕ) : (⨆ k, a n k) = ⊤ := by
-    apply E.emb_injective h
-    simp only [map_iSup, ha, NatName.total, map_top]
-  have hd (n : ℕ) : Pairwise fun i j => Disjoint (a n i) (a n j) := by
-    intro i j hij
-    apply disjoint_iff.mpr
-    apply E.emb_injective h
-    rw [map_inf, ha, ha, disjoint_iff.mp ((x n).disjoint hij), map_bot]
-  refine ⟨fun n => ⟨a n, ht n, hd n⟩, ?_⟩
-  funext n
-  exact NatName.ext (funext (ha n))
+  exact (mem_range_mapReal (E.emb_injective h) x).mpr fun n k => ⟨a n k, ha n k⟩
 
 /-- A slalom with a width bound descends with the same bound. -/
 theorem sparse_narrow (E : Engine d L) (s : Window d) (hc : BooleanCCC (E.Val s))

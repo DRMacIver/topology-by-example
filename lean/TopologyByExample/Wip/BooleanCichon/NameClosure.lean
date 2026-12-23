@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Subalgebra
 public import TopologyByExample.Wip.BooleanThinning.Spec
+public import TopologyByExample.Wip.BooleanPreparation.Descent
 public import TopologyByExample.Wip.BooleanPreparation.Projection
 public import Mathlib.Data.Nat.Pairing
 
@@ -93,16 +94,6 @@ private theorem mem_of_code (h : ClosedUnder (nameOps B) Y) {x : RealName B}
     Function.leftInverse_invFun flatten_injective x
   rwa [he] at hx'
 
-/-- Equality of names reflects along an embedding coordinate by coordinate. -/
-theorem mapReal_injective {C : Type*} [CompleteBooleanAlgebra C]
-    {e : CompleteLatticeHom B C} (he : Function.Injective e) :
-    Function.Injective (mapReal e) := by
-  intro x y h
-  funext n
-  apply NatName.ext
-  funext k
-  exact he (congrArg (fun t : NatName C => t.val k) (congrFun h n))
-
 /-- A real name descends to a complete subalgebra if and only if every
 coordinate value belongs to it. -/
 theorem in_range (A : CompleteSubalgebra B) (x : RealName B) :
@@ -111,20 +102,7 @@ theorem in_range (A : CompleteSubalgebra B) (x : RealName B) :
   · rintro ⟨y, rfl⟩ n k
     exact ((y n).val k).property
   intro h
-  let v (n k : ℕ) : A := ⟨(x n).val k, h n k⟩
-  have ht (n : ℕ) : (⨆ k, v n k) = ⊤ := by
-    apply A.incl_injective
-    rw [map_iSup, map_top]
-    exact (x n).total
-  have hd (n : ℕ) : Pairwise fun i j => Disjoint (v n i) (v n j) := by
-    intro i j hij
-    apply disjoint_iff.mpr
-    apply A.incl_injective
-    rw [map_inf, map_bot]
-    exact disjoint_iff.mp ((x n).disjoint hij)
-  refine ⟨fun n => ⟨v n, ht n, hd n⟩, ?_⟩
-  funext n
-  exact NatName.ext rfl
+  exact (mem_range_mapReal A.incl_injective x).mpr fun n k => ⟨⟨_, h n k⟩, rfl⟩
 
 /-- A countable list of operations turns closed sets of names containing
 the bottom code into complete subalgebras with exactly those names. -/
