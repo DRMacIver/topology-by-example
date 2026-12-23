@@ -108,7 +108,7 @@ def has_pyganak() -> bool:
 #: Counts of a theory over more variables than this are divided into cubes (:func:`split_model_count`).
 SPLIT_COUNT_ABOVE = 200
 #: Divide a cube until propagation leaves at most this many of the counted variables open.
-#: On the 312-property theory this gives some 50 cubes, most taking a few seconds.
+#: On the theory with 312 counted properties this gave some 50 cubes, most taking a few seconds.
 SPLIT_COUNT_OPEN = 160
 
 

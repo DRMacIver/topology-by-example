@@ -27,7 +27,7 @@ def main():
     theory = replace(theory, zfc_clauses=irredundant_prefix(theory.zfc_clauses))
     seed = json.loads((DIRECTORY / "orbit-h34.json").read_text())
     with OperatorEngine(content, theory) as engine:
-        cubes = list(replay_many(engine, variants(seed, original=args.original)))
+        cubes = list(replay_many(engine, variants(seed, original=args.original, weight=True)))
     props = sorted({TORSION}.union(*cubes))
     extra = list(EXTRA_RECIPES)
     if "pointed-higman-order" in content.spaces:

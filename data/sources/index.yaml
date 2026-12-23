@@ -1427,6 +1427,13 @@
   pages: 860–869
   doi: 10.4153/CMB-2011-201-0
   url: https://doi.org/10.4153/CMB-2011-201-0
+- id: yorioka-2012-s-spaces
+  kind: reference
+  authors: [Teruyuki Yorioka]
+  title: Killing some S-spaces by a coherent Suslin tree
+  year: 2012
+  url: https://www.winterschool.eu/files/212-Yorioka_Killing_some_S-spaces_by_a_coherent_Suslin_treeKilling_some_S-spaces_by_a_coherent_Suslin_tree.pdf
+  notes: Lecture slides, Joint FWF-JSPS Seminar on Forcing in Set Theory, 24 January 2012.
 - id: van-mill-2013-unique-homogeneity
   kind: reference
   authors: [Jan van Mill]

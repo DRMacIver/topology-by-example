@@ -21,13 +21,15 @@ BALANCED = f"sum({CORRECTIONS[1]},{CORRECTIONS[0]})"
 EXTRA_RECIPES = (TREE, f"private-extension({COMB})")
 
 
-def variants(seed, *, original=False):
+def variants(seed, *, original=False, weight=False):
     """Change the observed coordinates, keeping the actual spaces in the certificate."""
     extent = ("countable-extent", "limit-point-compact")
     if not original:
         extent += ("closed-discrete-continuum",)
     choices = (("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"),
                ("quasi-sober", "well-filtered"), extent)
+    if weight and not original:
+        choices += (("density-at-most-c", "weight-at-most-c"),)
     for axes in product(*choices):
         changes = seed["changes"].copy()
         for options, new in zip(choices, axes, strict=True):

@@ -8,6 +8,7 @@ give **268,678,153,720** profiles on a fixed set of 102 properties and
 at least **372,665,012,104** when different branches may use different
 subsets. The global maximum over the 312 properties lies
 between **34 and 42**. Dimension 34 is optimal for the indexed constructions.
+These counts include properties [since dropped from the bounds](frontier.md).
 
 The [34-cube](orbit-h34.json) adds the H-space property. The
 [33-cube with asphericity](aspherical-h33.json) extends the

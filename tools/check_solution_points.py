@@ -489,8 +489,12 @@ def _check_snapshot_history(
     errors = []
     base_ids, ids = list(base_snapshots), list(snapshots)
 
+    def content(snap: BoundsSnapshot) -> tuple:
+        # The legacy flag is listed once for the whole file, so ``to_dict`` leaves it out.
+        return snap.to_dict(), snap.legacy_change
+
     def same(a, b) -> bool:
-        return list(a) == list(b) and all(a[k].to_dict() == b[k].to_dict() for k in a)
+        return list(a) == list(b) and all(content(a[k]) == content(b[k]) for k in a)
 
     if original and not base_original:
         # The one-off rewrite: the old measurements move, unchanged, to original-snapshots.yaml.
@@ -512,7 +516,7 @@ def _check_snapshot_history(
     if ids[: len(base_ids)] != base_ids:
         errors.append("bounds snapshots: snapshots recorded at the base were removed or reordered")
     for sid, snap in base_snapshots.items():
-        if sid in snapshots and snapshots[sid].to_dict() != snap.to_dict():
+        if sid in snapshots and content(snapshots[sid]) != content(snap):
             errors.append(f"bounds snapshot {sid}: changed since the base (recorded snapshots are immutable)")
     for sid in ids[len(base_ids):]:
         notes.append(f"NEW BOUNDS SNAPSHOT {sid}: added in this change; its numbers are not recomputed by this check")
@@ -607,7 +611,8 @@ def _read_base_snapshots(ref: str, path: str = SNAPSHOTS) -> dict[str, BoundsSna
         return None
     raw = yaml.safe_load(text) or {}
     snaps = raw.get("snapshots", []) if isinstance(raw, dict) else raw
-    return {str(s["id"]): BoundsSnapshot.from_dict(s) for s in snaps}
+    legacy = set(raw.get("legacy_changes", [])) if isinstance(raw, dict) else set()
+    return {str(s["id"]): BoundsSnapshot.from_dict(s, legacy_change=s["id"] in legacy) for s in snaps}
 
 
 def _read_local_snapshots(path: str = SNAPSHOTS) -> dict[str, BoundsSnapshot]:
