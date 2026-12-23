@@ -420,6 +420,10 @@ def test_one_off_rewrite_of_the_bounds_history():
     assert not errors(new, old, base_original=old, base=new)
     assert any("immutable" in e for e in errors(new, {}, base_original=old, base=new, awards={}))
     assert any("s0: changed since the base" in e for e in errors({**new, "s0": _snap("s0", 8)}, old, old, new))
+    flagged = replace(old["s1"], legacy_change=True)
+    assert any("immutable" in e for e in errors(new, {**old, "s1": flagged}, old, new, awards={}))
+    flagged = {**new, "s1": replace(new["s1"], legacy_change=True)}
+    assert any("s1: changed since the base" in e for e in errors(flagged, old, old, new, awards={}))
 
     props, fewer = {"initial": ["a", "b", "c"], "admissions": []}, {"initial": ["a", "c"], "admissions": []}
     assert tool._check_property_history(props, fewer, [])
