@@ -45,7 +45,8 @@ def _outputs(engine, op, inputs, fixed, partner=None):
             yield result
 
 
-def construction_batches(engine, eligible, partners, *, named=(), indiscrete=None, share=None):
+def construction_batches(engine, eligible, partners, *, named=(), indiscrete=None, share=None,
+                         code=None):
     """One product and power layer on the full pool, deeper recipes on named inputs.
 
     For the latter, apply two distinct unary operators, optionally ending
@@ -53,10 +54,11 @@ def construction_batches(engine, eligible, partners, *, named=(), indiscrete=Non
     prefixes and deduplicate after each step to bound the search.
 
     For several processes, share (k, n) has every nth product batch from the
-    kth on, and share "unary" the rest.
+    kth on, and share "unary" the rest. With a RowCode, the products come as one
+    set of coded rows instead of batches.
     """
     if share != "unary":
-        yield from _product_batches(engine, eligible, partners, share=share)
+        yield from _product_batches(engine, eligible, partners, share=share, code=code)
         if share is not None:
             return
     theory = replace(engine.theory, zfc_clauses=irredundant_prefix(engine.theory.zfc_clauses))
@@ -186,12 +188,12 @@ def guarded_rows(engine, space_rows, eligible, theory):
     return [r for r in forced_rows(theory, additions()) if frozenset(r.items()) not in known]
 
 
-def guarded_batches(engine, rows, partners, theory, *, share=None):
+def guarded_batches(engine, rows, partners, theory, *, share=None, code=None):
     """The guarded rows, with share "unary", and their constructions in the same model."""
     if share in (None, "unary"):
         yield rows, set()
     with OperatorEngine(engine.content, theory, only={"product", POWER}) as guarded:
-        yield from construction_batches(guarded, rows, partners, share=share)
+        yield from construction_batches(guarded, rows, partners, share=share, code=code)
 
 
 def disjoint_under_not_ch(engine, theory, target, keep, laws):
