@@ -116,4 +116,3 @@ theorem names_iff (h : Uses Φ Q R) :
     _, R.Q_one_mem, rfl, h.points, h.order, h.top⟩
 
 end TopologyByExample.Forcing.CaptureStages
-

@@ -85,4 +85,3 @@ theorem product_cover (hd : (prodPoset Q U).IsDense D) (ht : t ∈ U.P)
     _, hmem, hzl.trans (prodPoset_le_iff.mpr ⟨hrq, .refl hu⟩), .refl hmem⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -100,4 +100,3 @@ theorem test (ha : a ∈ names Q K) (hb : b ∈ names Q K) :
 end Supports
 
 end TopologyByExample.Forcing.CaptureMixed
-

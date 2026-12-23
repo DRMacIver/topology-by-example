@@ -120,4 +120,3 @@ theorem tower_limit (hl : Limit i) : Λ.TowerLaw X hi := by
 end History
 
 end TopologyByExample.Forcing.CaptureMixed
-

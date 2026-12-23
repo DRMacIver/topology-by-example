@@ -144,4 +144,3 @@ theorem Ready.data (he : Ready F P b c d) (hb : Name P b) (hc : Name P c) (hd : 
   rwa [eq]
 
 end TopologyByExample.Forcing.CaptureCanonical
-

@@ -103,4 +103,3 @@ def Transfer (L : Layout M) (X : ZFSet.{u}) {i} (hi : i ∈ L.δ) :=
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

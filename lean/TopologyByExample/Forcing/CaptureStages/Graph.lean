@@ -130,4 +130,3 @@ theorem values_apply (ho : ∅ ∈ G) (hj : j ∈ i) :
   apply_eq_of_mem (values_fn ho) ((mem_values ho).mpr ⟨_, hj, rfl⟩)
 
 end TopologyByExample.Forcing.CaptureStages
-

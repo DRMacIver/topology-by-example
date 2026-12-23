@@ -124,4 +124,3 @@ theorem contains (hx : Thread P D X) (s : System P D) (hp : p ∈ P.P)
 end Thread
 
 end TopologyByExample.Forcing.CaptureThreads
-

@@ -104,4 +104,3 @@ theorem quotient_filter (c : Cut P Q) (hg : IsGeneric Q G) :
     (quotient_le c _).mpr ⟨hs r hr, hs q hq, h₂⟩⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

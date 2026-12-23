@@ -83,4 +83,3 @@ theorem limit (hi : i ∈ V) (hl : Limit i) (hp : apply E i = record P) :
   exact hl.2 hj
 
 end TopologyByExample.Forcing.CaptureStages
-

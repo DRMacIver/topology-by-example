@@ -118,4 +118,3 @@ theorem decrease (n : ℕ) : s.tail (n + 1) ⊆ s.tail n := by
 end Climb
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -73,4 +73,3 @@ theorem choose_in_model (hk : Model M.carrier θ K) (hp : P.P ∈ K) (hl : P.le 
   exact ⟨_, hya, hyk, _, hup, mem_shadow.mpr ⟨hg.subset hu, hy.mono huq⟩⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

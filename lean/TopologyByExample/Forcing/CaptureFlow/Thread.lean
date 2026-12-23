@@ -122,4 +122,3 @@ theorem below (g : Inverse P Q D) (hd : ∀ n, shadow (U n) Q d = level P X S U 
 end Path
 
 end TopologyByExample.Forcing.CaptureFlow
-

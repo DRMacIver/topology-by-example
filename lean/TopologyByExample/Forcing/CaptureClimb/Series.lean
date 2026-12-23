@@ -87,4 +87,3 @@ theorem Series.split (h : Series V fun n ↦ ZFSet.pair (η n) (ν n))
   exact ⟨fun ⟨_, _, h⟩ ↦ (ZFSet.pair_inj.mp h).2.symm, by rintro rfl; exact ⟨_, hx n, rfl⟩⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

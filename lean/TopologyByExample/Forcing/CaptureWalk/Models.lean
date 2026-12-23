@@ -116,4 +116,3 @@ theorem common (hx : x ∈ w.front n) : ∀ K ∈ w.lifted (w.s.tail n), x ∈ K
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

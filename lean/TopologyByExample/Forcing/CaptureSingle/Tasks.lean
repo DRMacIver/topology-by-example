@@ -103,4 +103,3 @@ theorem progress_requests (h : w.Duties K η) (hs : ∀ N ∈ w.T, N = K) :
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -92,4 +92,3 @@ theorem forced (R : Requirement.{u}) (A L p a b c d : ℕ) :
   rcases i with _ | _ | _ | _ <;> rfl
 
 end TopologyByExample.Forcing.CaptureCanonical
-

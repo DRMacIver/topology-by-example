@@ -135,4 +135,3 @@ theorem relations : A ∈ dom (ran (ran f)) ↔ ∃ i, ∃ hi : i ∈ δ, A = (s
 end Line
 
 end TopologyByExample.Forcing.CaptureStages
-

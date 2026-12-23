@@ -130,4 +130,3 @@ theorem fuse (ht : w.InternalTask task) (hp : w.Progress task)
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

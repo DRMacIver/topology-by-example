@@ -105,4 +105,3 @@ theorem apply_step (hi : i ∈ V)
   exact ha.2
 
 end TopologyByExample.Forcing.CaptureStages
-

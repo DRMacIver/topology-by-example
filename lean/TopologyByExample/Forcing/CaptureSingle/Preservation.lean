@@ -95,4 +95,3 @@ theorem Guided.preserved (h : Λ.Guided X) (hi : i ∈ Λ.δ) : Λ.Preserved hi 
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

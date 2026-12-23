@@ -86,4 +86,3 @@ theorem decisions {P : ForcingPoset M.carrier} (hc : HasCCC M.carrier P) (hf : Q
   exact ⟨_, hpa, _, hG.subset hr, hrv, hrp⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

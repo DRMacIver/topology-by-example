@@ -99,4 +99,3 @@ theorem active_tag (t : Presented R i) (hj : IsGeneric t.poset J)
   exact ⟨t.tag hp, by rw [t.read_new hp]; exact h⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

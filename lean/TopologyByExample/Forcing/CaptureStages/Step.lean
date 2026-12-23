@@ -102,4 +102,3 @@ theorem extension (hi : i ∈ M.carrier) (hf : Fresh P.P i)
   (present R hi hf).dense.extension hg
 
 end TopologyByExample.Forcing.CaptureStages
-

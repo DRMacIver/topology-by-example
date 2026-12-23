@@ -124,4 +124,3 @@ theorem Select.value (hy : Y ∈ V) (h : Select V Φ Y) (he : ∃ x ∈ V, Φ x)
   exact mem_val.mpr ⟨_, _, (h _ (trans hx ha)).mpr ⟨_, hx, hφ, ha, hm⟩, hp, rfl⟩
 
 end TopologyByExample.Forcing.CaptureCanonical
-

@@ -127,4 +127,3 @@ theorem duties (hk : K ∈ w.T) : ∃ η, w.Duties K η := by
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

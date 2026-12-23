@@ -93,4 +93,3 @@ theorem Knows.represent {P : ForcingPoset M.carrier} (hk : Knows P θ K)
   exact ⟨_, hk.old hc hg hr he he', hh⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

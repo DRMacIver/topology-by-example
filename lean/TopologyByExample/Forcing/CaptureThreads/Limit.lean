@@ -94,4 +94,3 @@ theorem inverse : Inverse P (s.present hi hf).poset D := by
 end System
 
 end TopologyByExample.Forcing.CaptureThreads
-

@@ -131,4 +131,3 @@ theorem finish_iff :
 end Line
 
 end TopologyByExample.Forcing.CaptureStages
-

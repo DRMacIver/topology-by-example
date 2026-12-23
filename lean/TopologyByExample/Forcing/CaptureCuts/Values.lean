@@ -159,4 +159,3 @@ theorem principal (h : Cut P Q) (a : ZFSet.{u}) : Value P (shadow P Q a) := h.va
 end Cut
 
 end TopologyByExample.Forcing.CaptureCuts
-

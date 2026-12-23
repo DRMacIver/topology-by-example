@@ -89,4 +89,3 @@ theorem old_values {P Q : ForcingPoset M.carrier} (c : Cut P Q)
     ⟨_, ht, hm, (CaptureStages.lift c hm).2.trans he⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -92,4 +92,3 @@ theorem product_basic (hk : Model V θ K) {P U : ForcingPoset V}
   exact ⟨_, ZFSet.mem_inter.mpr ⟨hx, (hk.unpair hk').1⟩, (of_prod_compat hh).1⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

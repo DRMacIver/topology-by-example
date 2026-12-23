@@ -95,4 +95,3 @@ theorem complete_iff (s : System P D) (hi : i ∈ V) (hf : Fresh P.P i) :
   exact (attach_iff (s.present hi hf) (principal_maps s)).mp ha
 
 end TopologyByExample.Forcing.CaptureStages
-

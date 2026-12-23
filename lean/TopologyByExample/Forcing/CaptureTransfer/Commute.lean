@@ -94,4 +94,3 @@ theorem commute_quotient (c : Cut P Q) (hg : IsGeneric Q G)
   exact ⟨hf, (hh (later Z (subset_genericExtension _ hf.one_mem)) rfl rfl rfl).choose⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

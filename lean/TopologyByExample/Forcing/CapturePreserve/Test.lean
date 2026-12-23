@@ -125,4 +125,3 @@ theorem JointMasters.keeps (h : JointMasters P Q) : Keeps P Q := by
   exact hty'.symm ▸ hy
 
 end TopologyByExample.Forcing.CaptureMixed
-

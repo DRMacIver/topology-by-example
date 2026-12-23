@@ -72,4 +72,3 @@ theorem tag_master (h : Tagged t₀ θ K) (hk : Knows P θ K) (hn : Normal P)
       hm _ (second_generic t₀ hj hg) hs)
 
 end TopologyByExample.Forcing.CaptureMixed
-

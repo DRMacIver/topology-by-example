@@ -93,4 +93,3 @@ theorem Interval.thin (h : Interval P Q T) (c : Cut P Q) (hn : Normal Q)
     hn ((below_iff hx).mpr (ZFSet.mem_inter.mp hy).2), hr⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

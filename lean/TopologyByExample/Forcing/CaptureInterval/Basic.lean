@@ -84,4 +84,3 @@ theorem Layout.Context.lifted {L : Layout M} (h : L.Context X)
   exact (show A = S from ZFSet.ext fun x ↦ (hh x).trans (he x).symm) ▸ ha
 
 end TopologyByExample.Forcing.CaptureMixed
-

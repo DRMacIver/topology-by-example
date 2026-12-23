@@ -91,4 +91,3 @@ theorem pass_both (ht : IsChain V θ T) (ho : i.IsOrdinal) (hl : Limit i)
   exact ⟨_, hc, _, hu, hh, hb'.mem_of_subset_of_mem (ho.mem (ZFSet.mem_inter.mp hc).2) hs hh, hf⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

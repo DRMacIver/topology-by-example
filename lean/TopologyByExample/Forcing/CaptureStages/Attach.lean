@@ -122,4 +122,3 @@ theorem next_iff {P Q : ForcingPoset M.carrier} {R : ForcedPosetData M P}
   exact (attach_iff (present R hi hf) (padding_maps R)).mp ht
 
 end TopologyByExample.Forcing.CaptureStages
-

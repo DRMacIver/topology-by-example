@@ -108,4 +108,3 @@ theorem Supplies.view {L : Layout M} (h : Supplies L α F) {hi : i ∈ L.δ}
   exact ((h i hi).2 b hb').lift hk hb ha ho (L.top hi) hg
 
 end TopologyByExample.Forcing.CaptureMixed
-

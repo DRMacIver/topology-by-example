@@ -104,4 +104,3 @@ theorem context (L : Layout M) (hc : ∀ {i} (hi : i ∈ L.δ), HasCCC M.carrier
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

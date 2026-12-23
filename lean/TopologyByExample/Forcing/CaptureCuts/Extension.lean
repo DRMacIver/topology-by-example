@@ -130,4 +130,3 @@ theorem extend {P Q : ForcingPoset M.carrier} (e : Cut P Q)
 end Cut
 
 end TopologyByExample.Forcing.CaptureCuts
-

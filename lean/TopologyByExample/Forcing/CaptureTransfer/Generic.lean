@@ -87,4 +87,3 @@ theorem quotient_world (c : Cut P Q) (hg : IsGeneric Q G) :
     exact genericSet_mem_genericExtension _ h.toIsFilter
 
 end TopologyByExample.Forcing.CaptureMixed
-

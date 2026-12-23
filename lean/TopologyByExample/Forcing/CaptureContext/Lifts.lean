@@ -103,4 +103,3 @@ end Context
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

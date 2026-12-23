@@ -119,4 +119,3 @@ theorem Context.prefix {hi : i ∈ L.δ} (h : L.Context X) (hg : IsGeneric (L.ho
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

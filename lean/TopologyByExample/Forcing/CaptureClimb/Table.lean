@@ -97,4 +97,3 @@ theorem store_triples (ha : A ∈ V) (hb : B ∈ V)
   exact ⟨ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩, _, hx, _, hy, rfl, (he _ _ hx _ hy).mpr e⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

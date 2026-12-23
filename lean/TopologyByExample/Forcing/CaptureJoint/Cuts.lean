@@ -108,4 +108,3 @@ theorem discrete_le (he : E ∈ V) {hf : F ∈ V} (h : E ⊆ F) (hp : p ∈ (H.p
     fun _ hx ↦ (mem_restrict.mp hx).1⟩
 
 end TopologyByExample.Forcing.CaptureJoint
-

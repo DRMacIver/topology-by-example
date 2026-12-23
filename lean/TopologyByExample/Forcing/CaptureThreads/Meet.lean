@@ -92,4 +92,3 @@ theorem compatible (s : System P D) (hp : p ∈ P.P) :
 end Thread
 
 end TopologyByExample.Forcing.CaptureThreads
-

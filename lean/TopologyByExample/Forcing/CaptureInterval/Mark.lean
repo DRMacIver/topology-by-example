@@ -101,4 +101,3 @@ theorem mark_interval (ht : IsChain M.carrier θ T)
   exact (t₀.tag_le (t₀.tag ha) (by rw [t₀.read_new ha]; exact sat_le.mpr (below hza))).trans hax
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -134,4 +134,3 @@ theorem project (n : ℕ) :
 end Path
 
 end TopologyByExample.Forcing.CaptureFlow
-

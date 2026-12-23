@@ -87,4 +87,3 @@ theorem Context.bounded (h : L.Context X) (hd : L.Continuous) (hi : i ∈ L.δ) 
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

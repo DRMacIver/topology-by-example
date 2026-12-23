@@ -112,4 +112,3 @@ theorem test (hk : K ∈ w.T) (hy : y ∈ w.P.P) :
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

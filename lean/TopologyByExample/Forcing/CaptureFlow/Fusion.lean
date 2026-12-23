@@ -110,4 +110,3 @@ theorem Fusion.initial (h : Fusion Q X U B E a b d S) (hy : y ∈ Q.P)
   h.force h.root hy (.refl h.below.mem_left) h.below ha (fun n _ ↦ hs n) (fun n _ ↦ hv n)
 
 end TopologyByExample.Forcing.CaptureFlow
-

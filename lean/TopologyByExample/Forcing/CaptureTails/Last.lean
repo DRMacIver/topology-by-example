@@ -129,4 +129,3 @@ theorem towers (hl : Limit i) (one : ∀ G, ∀ hg : IsGeneric (Λ.hor hi) G,
 end History
 
 end TopologyByExample.Forcing.CaptureMixed
-

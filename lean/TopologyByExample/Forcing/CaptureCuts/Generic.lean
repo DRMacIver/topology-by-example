@@ -163,4 +163,3 @@ theorem reduction (hg : IsGeneric Q G) (hp : p ∈ G) : Hit (part P G) (shadow P
 end Cut
 
 end TopologyByExample.Forcing.CaptureCuts
-

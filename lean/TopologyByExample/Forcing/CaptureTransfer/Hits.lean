@@ -81,4 +81,3 @@ theorem master_down (h : K ⊆ N) (hs : ∀ x ∈ P.P, x ∈ N → x ∈ K)
   exact ⟨_, ZFSet.mem_inter.mpr ⟨hdD, hs _ (hs' hdD) hdn⟩, hq'⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

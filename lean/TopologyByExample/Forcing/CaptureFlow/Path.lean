@@ -132,4 +132,3 @@ theorem Scheme.path (h : Scheme P D X U B E) (ha : a ∈ X) (hb : b ∈ B 0 a) :
   exact .inr ⟨_, hx, (h.edge hc' hf').mpr ⟨_, _, _, _, _, rfl, rfl, hv⟩⟩
 
 end TopologyByExample.Forcing.CaptureFlow
-

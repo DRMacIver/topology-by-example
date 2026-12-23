@@ -122,4 +122,3 @@ theorem compares_iff (hy : Y ∈ M.carrier) :
   exact ⟨fun h ↦ ⟨_, hm, rfl, h⟩, fun ⟨_, _, he, h⟩ ↦ he ▸ h⟩
 
 end TopologyByExample.Forcing.CaptureStages
-

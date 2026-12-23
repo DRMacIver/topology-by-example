@@ -74,4 +74,3 @@ theorem find_index (hk : Model V θ K) (he : E ∈ K) (hx : x ∈ K) (hi : i ∈
   exact ⟨_, hl, hl', (index_iff (hr l hl')).mp hv⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -166,4 +166,3 @@ def poset : ForcingPoset V where
 end Tags
 
 end TopologyByExample.Forcing.CaptureThreads
-

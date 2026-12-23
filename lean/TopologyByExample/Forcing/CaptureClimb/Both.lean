@@ -104,4 +104,3 @@ theorem climb_both (ht : IsChain V θ T) (hi : i ∈ V) (ho : i.IsOrdinal) (hl :
   exact ⟨n, hn⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

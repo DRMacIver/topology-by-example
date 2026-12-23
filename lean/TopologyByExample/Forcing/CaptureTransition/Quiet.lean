@@ -112,4 +112,3 @@ theorem step_keeps (t : Presented R i) (hn : Normal P)
   rwa [← he] at h
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -91,4 +91,3 @@ theorem filter_dense (hk : Model V θ K) (hp : P.P ∈ K) (hl : P.le ∈ K)
   exact ⟨⟨_, hd, rfl⟩, (hv D hd).mpr hh⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -78,4 +78,3 @@ theorem Schedule.eventually {U : ℕ → ForcingPoset V} {v : ℕ → ZFSet.{u}}
   exact ⟨max m l, le_max_left _ _, (h.mono (le_max_right _ _)).sub (e.sub hq)⟩
 
 end TopologyByExample.Forcing.CaptureThreads
-

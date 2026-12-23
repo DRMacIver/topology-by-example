@@ -102,4 +102,3 @@ theorem Context.previous {hi : i ∈ L.δ} (h : L.Context X) (hg : IsGeneric (L.
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

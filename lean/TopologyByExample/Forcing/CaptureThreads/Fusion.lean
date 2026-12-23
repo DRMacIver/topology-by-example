@@ -111,4 +111,3 @@ theorem fuse (g : Inverse P R D) : ∃ r ∈ R.P, ∀ n, shadow (U n) R r = v n 
 end Schedule
 
 end TopologyByExample.Forcing.CaptureThreads
-

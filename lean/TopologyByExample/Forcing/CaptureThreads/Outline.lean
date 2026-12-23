@@ -91,4 +91,3 @@ theorem possible_up (hl : P.Le p q) (hp : p ∈ possible P K) : q ∈ possible P
   exact mem_possible.mpr ⟨_, hx, hv.trans hl⟩
 
 end TopologyByExample.Forcing.CaptureThreads
-

@@ -105,4 +105,3 @@ theorem internal : w.InternalTask w.finish := by
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

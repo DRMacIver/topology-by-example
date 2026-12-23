@@ -123,4 +123,3 @@ theorem line (L : Layout M) {hi : i ∈ L.δ} (hg : IsGeneric (L.hor hi) G)
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

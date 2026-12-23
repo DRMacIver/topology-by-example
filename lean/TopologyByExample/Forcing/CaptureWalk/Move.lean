@@ -92,4 +92,3 @@ theorem progress (h : ∀ n, ∀ x ∈ w.Q.P, ∀ p, w.ready n x p →
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -97,4 +97,3 @@ theorem Canonical.satisfies (h : Canonical R M.carrier P.P P.le P.one b c d a)
 end Interpretation
 
 end TopologyByExample.Forcing.CaptureCanonical
-

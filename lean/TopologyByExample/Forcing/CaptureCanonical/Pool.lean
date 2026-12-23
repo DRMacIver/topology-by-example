@@ -107,4 +107,3 @@ theorem pool_test : Uniform.{u} fun V _ ρ ↦
   exact forall_congr' fun _ ↦ forall_congr' fun _ ↦ ZFSet.mem_prod.symm
 
 end TopologyByExample.Forcing.CaptureCanonical
-

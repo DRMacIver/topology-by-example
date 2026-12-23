@@ -129,4 +129,3 @@ theorem cut (hi : i ∈ V) (hf : Fresh P.P i) (h : Earlier Q P D) :
 end System
 
 end TopologyByExample.Forcing.CaptureThreads
-

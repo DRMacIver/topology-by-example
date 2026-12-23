@@ -113,4 +113,3 @@ theorem joint_limit (hl : Limit i) (hg : IsGeneric (Λ.hor hi) G) :
 end History
 
 end TopologyByExample.Forcing.CaptureMixed
-

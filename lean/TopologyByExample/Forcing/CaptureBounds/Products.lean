@@ -109,4 +109,3 @@ theorem Supports.product {P Q : ForcingPoset M.carrier} (s : Supports P Q θ K)
   rfl
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -77,4 +77,3 @@ theorem Knows.meet (hk : Knows P θ K) (h₁ : PreservesOne P) (hc : Keeps P Q)
   exact ⟨_, hjx, ZFSet.mem_inter.mpr ⟨hd, hk.ground hj hm hp hk.points hd' (hj.subset hjx)⟩⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

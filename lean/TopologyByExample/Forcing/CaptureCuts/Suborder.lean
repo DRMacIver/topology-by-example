@@ -127,4 +127,3 @@ theorem Cut.later (h : Cut P Q) (hw : V ⊆ W) :
     Cut (later P hw) (later Q hw) := ⟨h.sub, h.top, h.le, h.reflect, h.reduce⟩
 
 end TopologyByExample.Forcing.CaptureCuts
-

@@ -106,4 +106,3 @@ theorem sections (ha : A ∈ V) (hc : IsCountableIn V A) (hb : B ∈ V)
     _, ha', fun _ hx ↦ ZFSet.mem_sep.trans (and_iff_right hx)⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

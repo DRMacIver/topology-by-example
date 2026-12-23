@@ -112,4 +112,3 @@ theorem compatible (hp : p ∈ P.P) :
 end Cut
 
 end TopologyByExample.Forcing.CaptureCuts
-

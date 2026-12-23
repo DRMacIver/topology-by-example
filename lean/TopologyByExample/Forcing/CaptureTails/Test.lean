@@ -94,4 +94,3 @@ theorem membership :
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

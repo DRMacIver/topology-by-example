@@ -155,4 +155,3 @@ theorem Ladder.limit (h : Ladder V σ η) (ho : σ.IsOrdinal) : Limit σ := by
   exact (ZFSet.rank_lt_of_mem ((ho.mem (h.mem n)).mem_trans hu hn)).false
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -83,4 +83,3 @@ theorem earlier_normal (h : Earlier Q P D) : Normal Q := by
 end System
 
 end TopologyByExample.Forcing.CaptureThreads
-

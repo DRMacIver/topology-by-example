@@ -96,4 +96,3 @@ theorem marking_keeps (h : Sound P A) (hf : Quiet P) : Keeps (poset P h.mem) P :
     hs E (by simp), _, hl, hm⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

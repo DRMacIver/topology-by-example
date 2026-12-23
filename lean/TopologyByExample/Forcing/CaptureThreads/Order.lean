@@ -146,4 +146,3 @@ theorem sat_generic : IsGeneric (saturated P) G ↔ IsGeneric P G := by
   exact ⟨_, h.upward hp hl.mem_right hl, hq⟩
 
 end TopologyByExample.Forcing.CaptureThreads
-

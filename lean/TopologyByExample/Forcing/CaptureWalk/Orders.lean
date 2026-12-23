@@ -157,4 +157,3 @@ theorem far_step (n : ℕ) : Cut (w.far n) (w.far (n+1)) := by
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

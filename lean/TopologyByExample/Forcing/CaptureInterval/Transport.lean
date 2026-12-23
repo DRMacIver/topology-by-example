@@ -101,4 +101,3 @@ theorem TowerLaw.across {hj : j ∈ L.δ} (h : L.TowerLaw X hj)
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

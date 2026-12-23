@@ -74,4 +74,3 @@ theorem Keeps.left {B : ForcingPoset M.carrier} (h : Keeps P (prodPoset Q B)) : 
     (subset_genericExtension _ hj.one_mem))).ccc (fun A ha hd ↦ h J hj A ha hd)
 
 end TopologyByExample.Forcing.CaptureMixed
-

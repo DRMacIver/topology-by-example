@@ -143,4 +143,3 @@ theorem value (hi : i ∈ L.δ) (hj : j ∈ L.δ) (h : i ⊆ j) (G : Set ZFSet.{
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

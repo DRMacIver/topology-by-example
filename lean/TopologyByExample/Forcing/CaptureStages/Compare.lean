@@ -103,4 +103,3 @@ theorem prepared_iff {P Q : ForcingPoset M.carrier} {R : ForcedPosetData M P} (h
     fun hv ↦ ⟨_, record_mem _, rfl, (saturates_iff _).mpr hv⟩⟩
 
 end TopologyByExample.Forcing.CaptureStages
-

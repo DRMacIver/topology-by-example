@@ -104,4 +104,3 @@ theorem Layout.name_before (L : Layout M) (hi : i ∈ L.δ) (hj : j ∈ L.δ)
   exact (CaptureStages.lift (G := ∅) (L.cut hj hi hji) (L.name hj).isName).1
 
 end TopologyByExample.Forcing.CaptureMixed
-

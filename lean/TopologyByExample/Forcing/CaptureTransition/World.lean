@@ -97,4 +97,3 @@ theorem step_world (t : Presented R i) (hn : Normal P) (hj : IsGeneric t.poset J
     exact genericSet_mem_genericExtension _ hH.toIsFilter
 
 end TopologyByExample.Forcing.CaptureMixed
-

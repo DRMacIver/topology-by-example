@@ -107,4 +107,3 @@ def TransferNext (L : Layout M) (X : ZFSet.{u}) {j} (hj : j ∈ L.δ)
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

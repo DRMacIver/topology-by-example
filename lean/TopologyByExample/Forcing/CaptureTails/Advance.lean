@@ -125,4 +125,3 @@ theorem finish_all (ih : Shorter w.hg X w.θ w.T)
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

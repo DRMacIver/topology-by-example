@@ -108,4 +108,3 @@ theorem cut (g : Cut R P)
 end Tags
 
 end TopologyByExample.Forcing.CaptureThreads
-

@@ -80,4 +80,3 @@ theorem Access.read {hi : i ∈ L.δ} (h : L.Access X)
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

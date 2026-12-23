@@ -181,4 +181,3 @@ theorem product_compat : (product P Q).Compat (pack p q) (pack r t) ↔
   exact ⟨_, mem_product.mpr ⟨ha, hb⟩, product_le.mpr ⟨h₁, h₃⟩, product_le.mpr ⟨h₂, h₄⟩⟩
 
 end TopologyByExample.Forcing.CaptureJoint
-

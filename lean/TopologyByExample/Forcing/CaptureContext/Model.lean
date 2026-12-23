@@ -100,4 +100,3 @@ theorem vertical_data {L : Layout M} (h : Height L α) {hi : i ∈ L.δ}
       (subset_genericExtension _ hg.one_mem h.mem) h.ord (h.vertical hj hp)))⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

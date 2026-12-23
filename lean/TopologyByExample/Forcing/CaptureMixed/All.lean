@@ -123,4 +123,3 @@ theorem old_eq {hi : i ∈ L.δ} (hg : IsGeneric (L.hor hi) G) (hj : j ∈ L.δ)
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

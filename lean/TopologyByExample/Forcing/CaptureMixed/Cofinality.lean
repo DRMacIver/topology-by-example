@@ -109,4 +109,3 @@ theorem short_sup (hk : Model V θ K) (hi : i ∈ K) (ho : i.IsOrdinal) (hh : Sh
   exact ⟨_, ZFSet.mem_inter.mpr ⟨hk.countable_subset hx hc hz, hs hz⟩, h⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

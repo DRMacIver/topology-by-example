@@ -86,4 +86,3 @@ theorem Supports.samples (s : Supports P Q θ K) (hg : IsGeneric Q G)
   exact ⟨_, hbn, (hf _ hbn).symm⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

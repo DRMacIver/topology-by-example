@@ -95,4 +95,3 @@ theorem assemble {P Q : ForcingPoset M.carrier} (hg : IsGeneric P G)
     (joint_extension (Q := Q) hg hj)⟩
 
 end TopologyByExample.Forcing.CaptureJoint
-

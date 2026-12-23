@@ -112,4 +112,3 @@ theorem Access.transferNext {hj : j ∈ L.δ} {hi : insert j j ∈ L.δ} (h : L.
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

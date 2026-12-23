@@ -141,4 +141,3 @@ theorem rule (Φ : Recipe.{u}) : Uniform.{u} fun V _ ρ ↦
       (.var (2 + 1)) (.var (3 + 1))⟩
 
 end TopologyByExample.Forcing.CaptureStages
-

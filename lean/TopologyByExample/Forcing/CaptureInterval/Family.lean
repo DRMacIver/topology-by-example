@@ -69,4 +69,3 @@ theorem secure (ht : IsChain M.carrier θ T)
   exact CaptureMarks.predense_iff.mp (hu _ ((lifts_family _ _ _ _).mpr ⟨_, hN, rfl⟩))
 
 end TopologyByExample.Forcing.CaptureMixed
-

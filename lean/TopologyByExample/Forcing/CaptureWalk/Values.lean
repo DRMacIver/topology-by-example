@@ -101,4 +101,3 @@ theorem choices : Stored w.world.carrier fun n x p ↦ x ∈ w.P.P ∧ p ∈ w.v
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

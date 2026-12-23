@@ -160,4 +160,3 @@ theorem fresh : Fresh (s.direct hz).P δ := by
 end Line
 
 end TopologyByExample.Forcing.CaptureStages
-

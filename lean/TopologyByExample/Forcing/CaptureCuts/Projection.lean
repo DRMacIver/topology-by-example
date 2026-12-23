@@ -131,4 +131,3 @@ theorem image_hull (ha : A ⊆ P.P) :
 end Cut
 
 end TopologyByExample.Forcing.CaptureCuts
-

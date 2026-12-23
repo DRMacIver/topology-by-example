@@ -113,4 +113,3 @@ theorem Valid.advance {hi : i ∈ L.δ} (h : L.Valid hi) (hj : insert i i ∈ L.
 end Layout
 
 end TopologyByExample.Forcing.CaptureMixed
-

@@ -115,4 +115,3 @@ theorem Scheme.arrow (h : Scheme P D X U B E) (f : ZFSet.{u}) (hx : x ∈ X)
   exact WellFounded.not_lt_min (wellFounded_lt (α := Ordinal.{u})) R ⟨z, hz', rfl⟩ hlt
 
 end TopologyByExample.Forcing.CaptureFlow
-

@@ -97,4 +97,3 @@ theorem BoundName.lift {P : ForcingPoset M.carrier} (h : BoundName P α a)
       ⟨_, bound_mem (subset_genericExtension _ hj.one_mem hα), he J hj⟩) hg (he G hg)⟩
 
 end TopologyByExample.Forcing.CaptureMixed
-

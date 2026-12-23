@@ -79,4 +79,3 @@ theorem marking_step (t : Presented R i) (hn : Normal P) (hr : Uses markAll Q R)
   exact marking_keeps (sound (hc G hg)) (quiet_horizontal hp hq hc hg)
 
 end TopologyByExample.Forcing.CaptureMixed
-

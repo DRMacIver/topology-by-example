@@ -126,4 +126,3 @@ theorem tails : Series w.world.carrier w.localTail := by
 end Walk
 
 end TopologyByExample.Forcing.CaptureMixed
-

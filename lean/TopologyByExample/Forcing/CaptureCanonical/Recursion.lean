@@ -107,4 +107,3 @@ theorem checked : Uniform.{u} fun _ _ ρ ↦ ρ 0 = check ∅ (ρ 1) := by
   exact app₂ (R := fun _ _ z x ↦ z = ZFSet.prod x {∅}) hu (.var 2) (rangeTerm (.var 1))
 
 end TopologyByExample.Forcing.CaptureCanonical
-
