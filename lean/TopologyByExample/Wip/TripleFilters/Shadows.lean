@@ -112,7 +112,7 @@ theorem FewTraces.exists_tests (ht : FewTraces N.carrier Q) (hcc : HasCCC N.carr
     (hA : A ∈ (N.extend Q hH).carrier) (hAω : A ⊆ ZFSet.omega)
     (hAF : ∀ E ∈ N.carrier, E ⊆ ZFSet.omega → A ⊆ E → E ∈ F) :
     ∃ D ∈ N.carrier, D ⊆ F ∧ HasInjectionIn N.carrier D (aleph1In N.carrier) ∧
-      ∀ T ∈ N.carrier, IsInfiniteSubOmega T → (∀ E ∈ D, AlmostSubset T E) →
+      ∀ T ∈ N.carrier, IsInfiniteSubOmega T → (∀ E ∈ D, A ⊆ E → AlmostSubset T E) →
         ∀ m ∈ ZFSet.omega, ∃ n ∈ T, m ∈ n ∧ n ∈ A := by
   have hw : ZFSet.omega.{u} ∈ N.carrier := omega_mem
   obtain ⟨R, hR, -, hRc, ha⟩ := exists_countable_name hcc hH hw hA hAω
@@ -126,11 +126,12 @@ theorem FewTraces.exists_tests (ht : FewTraces N.carrier Q) (hcc : HasCCC N.carr
     (Q := fun s ↦ ∃ n ∈ T, m ∈ n ∧ ∃ a ∈ Q.P, ZFSet.pair a n ∈ R ∧ ZFSet.pair s a ∈ Q.le)
     (by zfdef) fun p hp ↦ by
       have hsh := shadow_mem hw hR hRc (hH.subset hp)
-      have hFp : shadow Q ZFSet.omega R p ∈ F := by
-        refine hAF _ ((mem_cntSubsetsIn hw).mp hsh).1 ZFSet.sep_subset fun n hn ↦ ?_
+      have hsp : A ⊆ shadow Q ZFSet.omega R p := by
+        intro n hn
         obtain ⟨a, haH, han⟩ := (ha n).mp hn
         exact ZFSet.mem_sep.mpr ⟨hAω hn, a, hH.subset haH, han, hH.compat haH hp⟩
-      obtain ⟨m', hm', he⟩ := hTD _ (h p (hH.subset hp) hFp)
+      have hFp := hAF _ ((mem_cntSubsetsIn hw).mp hsh).1 ZFSet.sep_subset hsp
+      obtain ⟨m', hm', he⟩ := hTD _ (h p (hH.subset hp) hFp) hsp
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
       obtain ⟨m', rfl⟩ := mem_omega_iff.mp hm'
       obtain ⟨n, hn, hmn⟩ := hTi.2 _ (zfNat_mem_omega (max m m'))
@@ -159,8 +160,8 @@ theorem FewTraces.exists_meetsBoth (ht : FewTraces N.carrier Q) (hcc : HasCCC N.
   have hTD (X) (hX : X ∈ D ∪ E) : AlmostSubset T X := by
     obtain ⟨m, hm, h⟩ := hSD X hX
     exact ⟨m, hm, fun n hn ↦ h n (hTS hn)⟩
-  exact ⟨T, hT, hDA T (trans hKN hT) hTi fun x hx ↦ hTD x (ZFSet.mem_union.mpr (.inl hx)),
-    hEB T (trans hKN hT) hTi fun x hx ↦ hTD x (ZFSet.mem_union.mpr (.inr hx))⟩
+  exact ⟨T, hT, hDA T (trans hKN hT) hTi fun x hx _ ↦ hTD x (ZFSet.mem_union.mpr (.inl hx)),
+    hEB T (trans hKN hT) hTi fun x hx _ ↦ hTD x (ZFSet.mem_union.mpr (.inr hx))⟩
 
 end Generic
 
