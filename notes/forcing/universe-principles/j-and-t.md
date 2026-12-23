@@ -2,7 +2,7 @@
 
 Codes as in `BRIEF.md`; T row and S row mean "with a Souslin tree" and "Souslin's hypothesis". Cell numbers as in `notes/forcing/universe-combinations.md`. "Q" means that there is an uncountable Q-set.
 Notation for J (Lean, `Spaces/CompactHausdorffBatch10NSVGammaN.lean`): A is an increasing omega1-tower, gamma(A) its space on omega1 and omega, P(A,C) = `nsvPoset A C`. By `compact-convergence.md` 5.1, J fails iff gamma(A) is completely normal for some A.
-Labels: PROVED HERE means a paper proof below, not read by a second person. Nothing here is claimed to be new.
+Labels: PROVED HERE means a paper proof below. The proofs were read by a second person (`j-and-t-check.md`, errors E1 to E6); the repairs are worked in below, and I have checked them against the Lean files named (reading only, nothing was compiled). Nothing here is claimed to be new.
 
 ## 0. Results
 
@@ -78,20 +78,27 @@ So **J holds in these eight models**. In 3 Q (`realised_qset_largeSplitting_*`) 
 
 **Lemma 6 (reduction, ZFC).** Let A be an increasing omega1-tower. Suppose that for every club C = {c_x : x < omega1} (increasing), with u_x = A_{c_{x+1}} \ A_{c_x}, and all h_x : u_x -> 2 there is W, a subset of omega, with W cap u_x =* h_x^{-1}(0) for all x. Then gamma(A) is completely normal.
 *Proof.* Let H0, H1 be separated in gamma(A), E_i = H_i cap omega1. It is enough to separate E0 and E1 by disjoint open sets U0, U1: then (U0 \ cl H1) u (H0 cap omega) and (U1 \ cl H0) u (H1 cap omega) separate H0 and H1, as points of omega are isolated.
+The set A_{c_0} (called u_{-1} in Case 2) is almost disjoint from every u_x, so W may be changed on it at will and may be taken to agree there with any given h_{-1}.
 omega1 is hereditarily normal, so there are disjoint open O0, O1 in omega1 around E0, E1. *Case 1: E0 is stationary.* By pressing down O0 contains (g, omega1) for some g, so E1 is inside [0,d] for some d. The set K = [0,d] u A_d is open, compact, countable and metrizable, and it is closed. Separate E0 cap K and E1 inside K and add gamma(A) \ K to the side of E0. The same for E1.
 *Case 2: neither is stationary.* Take a club C = {c_x} missing E0 u E1 (put c_{-1} = -1 and A_{-1} = empty for the points below c_0). Let Y_x = (c_x, c_{x+1}) u u_x. Every point b of (c_x,c_{x+1}) has a neighbourhood inside Y_x, so Y_x is open; it is countable, regular and first countable, so metrizable. Separate E0 cap Y_x and E1 cap Y_x by disjoint open sets N0_x, N1_x inside Y_x, with ordinal parts in O0 and O1.
 Let h_x be 0 on N0_x cap omega and 1 on the rest of u_x, and take W. Each b in E0 cap Y_x has a neighbourhood inside N0_x whose part in omega is inside W, after removing a finite set; each b in E1 cap Y_x has one whose part in omega misses W. The unions of these neighbourhoods are disjoint: their parts in omega are separated by W, and their ordinal parts lie in O0 and O1. QED
 
 **The library's coding posets.** (`Forcing/BoundedQSet`.) A *setting* over a model V consists of (B_i), i < omega1, decreasing modulo finite sets, infinite sets A'_i almost inside B_i and almost disjoint from every B_j with j > i, such that for each g in V some B_i has all but finitely many gaps longer than g, and a set Y (`IsTower`, `Setting`).
-`codePoset` for a setting adds a set that almost contains A'_i for i in Y and is almost disjoint from A'_i otherwise. It is proper, bounding, has the slalom property, and keeps Souslin trees; the module `PartitionQSet/Preserve.lean` gives the preservation of the partition by lines. All these statements (read) are for arbitrary B, A', Y in the current model. In the library B is a fixed sequence of the ground model, and its gap property persists because the extensions are bounding.
+`codePoset` for a setting adds a set that almost contains A'_i for i in Y and is almost disjoint from A'_i otherwise. It is proper, bounding, has the slalom property, and keeps Souslin trees; the module `PartitionQSet/Preserve.lean` gives the preservation of the partition by lines. The first statements (read) are for arbitrary B, A', Y in the current model; the statement on lines is for the poset built from the *same* sequence B by which the lines are marked, and needs Lemma 7P below. In the library B is a fixed sequence of the ground model, and its gap property persists because the extensions are bounding.
 
 **Lemma 7.** Let (B_i) have the first and the gap property in V, let A_i = omega \ B_i, and let C = {c_x} be a club and h_x : u_x -> 2, all in V. There is a setting in V whose poset adds W with W cap u_x =* h_x^{-1}(0) for all x.
-*Proof.* Put B''_{2x} = B_{c_x} and B''_{2x+1} = B_{c_{x+1}} u (u_x cap h_x^{-1}(1)). Since u_x = B_{c_x} \ B_{c_{x+1}}, the sequence is decreasing modulo finite sets, and its differences are A''_{2x} = h_x^{-1}(0) and A''_{2x+1} = h_x^{-1}(1). At limit places nothing changes. Leave out an index whose difference is finite.
-The gap property holds, because B''_{2x} is almost inside B_i for c_x >= i and a subset of a set has longer gaps. Let Y be the set of the even indices. (If h_x^{-1}(0) is finite, the odd index makes W cap u_x finite, as required; similarly for the other case.) QED
+*Proof.* We have u_x = B_{c_x} \ B_{c_{x+1}} modulo finite sets, and we may assume that u_x is infinite. Go through the places x in order. If both h_x^{-1}(0) and h_x^{-1}(1) are infinite, the place x uses two indices:
+the first has row B_{c_x} and set A'' = h_x^{-1}(0), and belongs to Y; the second has row B_{c_{x+1}} u h_x^{-1}(1) and set A'' = h_x^{-1}(1), and does not belong to Y. Otherwise the place x uses one index, with row B_{c_x} and A'' the infinite one of the two sets; it belongs to Y iff this is h_x^{-1}(0).
+The rows decrease modulo finite sets, and each A'' is almost inside its row and almost disjoint from the later rows. If one of the two sets is finite, W is almost all of u_x or almost disjoint from it, as h_x asks. The gap property holds, because the rows of the place x are almost inside B_i for c_x >= i, and a subset of a set has longer gaps.
+*Rows kept.* Each place uses one or two indices, so for limit d the first index of the place d is d. So on the club E of the limit d with c_d = d the new sequence has the same row as B: B''_d = B_{c_d} = B_d. QED
+
+**Lemma 7P (for 11P and 12P).** Let (B'',A'',Y) be a setting of the current model with B''_d = B_d for all d in a club E. Then its poset Q satisfies `PreservesLines` with respect to B (and the parameter X that codes B and the enumeration used).
+*Proof.* Let N, with d = N cap omega1, and a line for B at N be given as in the definition. In H(theta) there are a setting (B1,A1,Y1) and a club E1 such that Q is its poset and B1_x = B_x for x in E1; by elementarity there are such in N. Then d is in E1, so B1_d = B_d.
+The definition of a line for B at N uses only the row of B with index d, so the line is a line for B1. The proof of `preservesLines_codePoset` for (B1,A1,Y1) needs only that A1, B1 and the enumeration are in N (this is its hypothesis `hX`). Its conclusion speaks of the line and Q, not of the sequence. QED
 
 **Theorem 2.** In each of cells 11, 11P, 12, 12P, with a Q-set, with and without a Souslin tree, there is a model in which J fails.
 *Proof.* Take the countable-support iteration of length omega2 which the library uses for the cell, and add tasks: at each stage, by bookkeeping, a club C and a sequence (h_x) of the current model, treated by the poset of Lemma 7. CH and 2^{aleph1} = aleph2 hold at the stages below omega2, and the iteration has the aleph2-chain condition,
-so each pair (C,(h_x)) of the final model lies in an intermediate model and there are aleph2 tasks. The new iterands belong to the class of posets for which the library proves its one-step properties, and its preservation theorems are applied to that class. So the values of the cell are the same. In the final model Lemma 6 applies to A_i = omega \ B_i; we may take B strictly decreasing modulo finite sets. So gamma(A) is completely normal and J fails.
+so each pair (C,(h_x)) of the final model lies in an intermediate model and there are aleph2 tasks. The new iterands belong to the class of posets for which the library proves its one-step properties, and its preservation theorems are applied to that class; in 11P and 12P the one-step property is Lemma 7P, and `Lines.closedPartitionIn` is applied with the original B. So the values of the cell are the same. In the final model Lemma 6 applies to A_i = omega \ B_i; we may take B strictly decreasing modulo finite sets. So gamma(A) is completely normal and J fails.
 With the constant functions h_x the same statement shows that {A_{c_{x+1}} \ A_{c_x}} is a Q-set. QED
 
 ## 3. N2: not J in cells 9, 4 and 6B with a Q-set
@@ -109,11 +116,18 @@ Build increasing sets A_x, x < omega1, inside the disjoint union Omega of the se
 * `IsCond.big_right` (`Thin.lean`): for finitely many a, the labels right for all of them contain a big set. It uses that the x_a(j) are different for different a at late levels, and `System.prescribe`: a big set with exponent n+2 contains one with exponent n on which membership of the points of a set s is prescribed, for s inside P_j with 2|s| <= j, if the prescription agrees with the points fixed by all labels. Here s is the union of the u_a(j) for finitely many a.
   By (1), 2|s| <= j at late levels; by disjointness modulo finite sets the u_a(j) are disjoint at late levels; and a point p of u_a(j) fixed by all labels has the prescribed value, because some label is right for a.
 * The fusion arguments (`Slaloms.lean`, `Thin.lean`, `Fusion.lean`, `Mix.lean`; `Thread.lean`, `Limit.lean`, `OneStep.lean` for 6B) use that for all a outside a countable set the point x_a(j) misses, at late levels, the slalom of the points fixed by the sets of labels in question. By (2) the finite set u_a(j) misses it.
-  For a single point "not fixed" gives a right label at once. For the finite set u_a(j) one has to use `prescribe` once more: no point of u_a(j) is fixed by the big set, and 2|u_a(j)| <= j, so there is a big, hence nonempty, set of labels right on all of u_a(j). At late levels the exponents are large enough. This is the one place where the argument changes.
+  For a single point "not fixed" gives a right label at once. For the finite set u_a(j) one has to use `prescribe` once more: no point of u_a(j) is fixed by the big set, and 2|u_a(j)| <= j, so there is a big, hence nonempty, set of labels right on all of u_a(j). At late levels the exponents are large enough. This occurs in `Mixable.exists_mix`, `isCond_of_steps`, `Thread.isCond` and, for 6B, at the end of `Run.exists_limit`; in each the exponent is at least 2 at late levels.
 * The coding takes place at all levels: the set of levels is omega in `CreatureModel/Instance.lean` (9 Q), in `fullDescribed` (used for 4 Q) and in `MeasuredQSet/Keeps.lean` (6B Q).
 * In 6B the family is linked to the measured base only by the equation D.x = `functions M U` and the lemma that x_a misses `slalom (U d)` at late levels for a >= d; (2) gives this for the u_a.
 **Theorem 3.** In cells 4, 9 and 6B, with a Q-set, with and without a Souslin tree, there is a model in which J fails. *Proof.* Run the library's iteration with these posets for all tasks (C,(h_x)) and use Lemma 6 for the tower A. QED
 Label: PROVED HERE relative to the reading above; the substitution was checked at the listed places, not formalised. A second reader should check `Mix.lean` and `Fuse.lean` line by line.
+
+**Further places (from the check, E2 and E3).** Write fix(O) for the set of all p < P_j on which the labels of the big set O agree.
+* `fixedValues`, `Misses`, `Tame.slim` and, for 6B, `PointKept.fixedPts`: use all of fix(O) in place of the points of the family fixed by O. The bounds in the library are proved for fix(O) already (`encard_fixedPts_le` embeds the smaller set in it). To have fix(O) arithmetical in N, the relation r must be in N; in the library the parameters carry r only at the points x_a, so r has to be added to the parameters. It is a real of the ground model.
+* `PointKept.eventually_avoids` (6B, needed for Borel's conjecture): the slalom W of the points fixed along the run is narrow and coded in N, so it is covered by a ground slalom S_v with v in N; for a not in N, v < N cap omega1 <= a <= c_a, and by (2) u_a cap W is finite.
+* `Env.Right`, `Cond`, `right_iff_right`, `IsCond.right`, `rightOn`, `ThinAt`, `isCond_full`, `poset_splits`: "right for a at j" is now a bounded quantifier over the finite set u_a(j).
+* `SplittingPoset`: the tower A is a ground parameter, and (C,h) is a code of the current model.
+* `meagre` and cov(M) = aleph1: keep the single functions whose graphs were added at successor steps; these proofs do not change.
 
 ## 4. N3: not J in cell 7 with a Q-set, and s = aleph1 in the variant of `compact-convergence-2.md` 2.5
 
@@ -167,7 +181,7 @@ Since T holds in models of both rows with c = aleph2 (already recorded), **both 
 ### 6.2 Not T in cell 1 with a Q-set, T and S (PROVED HERE)
 **Theorem 6.** In 1 Q, T and S, there is a model with c = aleph2 = 2^{aleph1} and no tower of length omega2 (NB). So T fails there, by the rule `NB, C2, ~X => ~T` of `compact-convergence.md` 2.6.
 *Proof.* Call a sequence (A_x), x < omega1, of subsets of omega *narrow* in N if every infinite set of N meets A_x in an infinite set for all late x (`Forcing/TowerQSet/Narrow.lean`). If (T_x) is an almost decreasing sequence, it has no infinite pseudointersection iff the sequence of the complements is narrow.
-The library's iteration for 1 Q (`Forcing/TowerQSet`) keeps one sequence of the ground narrow. The successor steps are proved for an arbitrary narrow sequence of the current model:
+The library's iteration for 1 Q (`Forcing/TowerQSet`) keeps one sequence of the ground narrow; `narrow_step`, `narrow_of_countableTraces` and `narrow_iteration` are stated for a sequence A of the first model. For a sequence of V[G_d] apply them to the tail of the iteration over V[G_d]. The successor steps are:
 Hechler and avoiding posets: if a set meets each of countably many infinite sets of the model in infinite sets, it meets the named set in an infinite set; a late A_x does this. Ccc posets with countable traces: countably many supersets suffice. Limits: for any narrow sequence.
 Laver-Prikry posets L(U): if U is *good* for the sequence, i.e. each function on omega is constant on a member of U or maps a member of U into some A_x (`Tower.Good`).
 *Many sequences at once.* Under CH, given narrow sequences A^i, i < omega1, there is one ultrafilter good for all of them: in the recursion of `Forcing/TowerQSet/Ultrafilter.lean` handle at step v the v-th pair (h,i) of a function and an index. The step (`exists_tame`) needs only an infinite pseudointersection Y of countably many sets and the narrowness of A^i, and gives an infinite subset of Y on which h is constant or maps into some A^i_x.
@@ -214,5 +228,9 @@ Attempts were not run one side at a time as asked: in the first period the sides
 | 01:30 - 01:32 | J: second approaches in 7.2 and 7.7 |
 
 **The minimum of 30 minutes for each unsettled side was not met.** The unsettled sides of J together had about 35 minutes, which were shared with the settled ones; the unsettled sides of T had less than 10 minutes. So the sides listed in 7.2 to 7.9 are unfinished work, not candidates for a list of open problems. No literature search was made for them beyond BPS.
+
+## 9. Changes after the check (01:45 - 01:47)
+
+E1: Lemma 7 rewritten, Lemma 7P added. E2, E3: list at the end of section 3. E4: section 6.2. E5: Lemma 6. I agree with all repairs; the one addition is that the relation r must be a parameter (E2.1).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
