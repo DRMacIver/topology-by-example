@@ -81,6 +81,7 @@ principles:
 - {code: NA, name: a nontrivial automorphism from a tower, lean: SetTheory.NontrivialAutomorphism, model: NontrivialAutomorphismIn.exists_sentence}
 - {code: SQ, name: sequentially closed families have compact points, lean: SeqCompactPointsFull, model: SeqCompactPointsFullIn.exists_sentence}
 - {code: TS, name: splitting along the nodes of a tree, lean: EfimovTree.TreeSplitting, model: TreeSplittingIn.exists_sentence}
+- {code: PP, name: families of points with free sequences, lean: PointFamiliesFree, model: PointFamiliesFreeIn.exists_sentence}
 - {code: RS, name: refined splitting along the nodes of a tree, lean: Forcing.RefinedSplittingIn, model: RefinedSplittingIn.exists_sentence}
 # Names used by the rules of universe-properties.yaml. A tilde means the negation.
 aliases:
@@ -178,6 +179,7 @@ rules:
 - {rule: 'IS => SN', kind: lean}
 - {rule: 'SN, ~BN => ~I', kind: lean}
 - {rule: 'CL => ~L', kind: lean}
+- {rule: 'PP => N', kind: lean}
 - {rule: 'PW => SA', kind: lean}
 - {rule: 'PW => B', kind: lean}
 - {rule: 'PW => FP', kind: lean}

@@ -367,5 +367,44 @@ A combination counts as realised only if a single Lean theorem gives one model w
 A question is listed as open only with a record of the attempts on both sides and the point at which
 each stopped.
 
+### The state of the calculation
+
+The implications proved in Lean allow 62448 combinations of the 27 properties. They leave 101
+assignments to the thirteen exact properties; 93 of these are realised by models in Lean, and the
+other eight have only [constructions on paper](eight-models/README.md).
+
+The table counts, for each of the other fourteen properties, the 101 assignments by what is proved in
+Lean: both values occur; only one value is possible; one value occurs and the other is not settled;
+neither is settled.
+
+| Property | Both occur | Decided | One occurs | Neither |
+|---|---:|---:|---:|---:|
+| L | 1 | 64 | 4 | 32 |
+| N | 37 | 26 | 27 | 11 |
+| K | 1 | 82 | 12 | 6 |
+| T | 0 | 86 | 9 | 6 |
+| A | 7 | 1 | 75 | 18 |
+| B | 0 | 0 | 49 | 52 |
+| J | 14 | 66 | 17 | 4 |
+| V | 11 | 34 | 19 | 37 |
+| I | 0 | 68 | 6 | 27 |
+| Hp | 8 | 18 | 49 | 26 |
+| F | 1 | 35 | 54 | 11 |
+| Mp | 10 | 26 | 57 | 8 |
+| Al | 10 | 65 | 18 | 8 |
+| Tr | 37 | 2 | 47 | 15 |
+
+So 710 of the 1414 pairs of an assignment and a property are settled in Lean. The draft proofs which a
+second reader has confirmed settle 933. A combination of all 27 properties needs all its values in one model: only 5 of
+the 62448 are realised in this sense in Lean, and most combinations are neither excluded nor realised.
+
+Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on
+both sides. Many others are undecided and have had less work, so they are not listed as open. Among them are the following possible
+implications between two properties, which no model refutes and no proof supports even on paper:
+A => N, N => B, K => L, K => N, K => B, K => Hp, L => Hp, Al => D, Al => J, B => J, Tr => J, A => B,
+Mp => J, C => B and Co => B.
+
+Unfinished Lean work is described in [a separate note](universe-unfinished.md).
+
 This note was written by Claude (Anthropic's AI model) and updated by Codex
 (OpenAI's AI model) working under the direction of David R. MacIver.

@@ -167,6 +167,7 @@ rules:
 - {rule: 'US, FP => B', theorem: TopologyByExample.UniversePrinciple.B_of_unseparatedSteps}
 - {rule: 'NA => ~Tr', theorem: TopologyByExample.SetTheory.NontrivialAutomorphism.not_tr}
 - {rule: 'CV => ~L', theorem: TopologyByExample.CoveredNodesPrinciple.not_forall_separableSpace}
+- {rule: 'PP => N', theorem: TopologyByExample.UniverseProperty.N_of_pointFamiliesFree}
 - {rule: 'LS => CD', theorem: TopologyByExample.UniversePrinciple.LS_imp_CD}
 - {rule: 'BN, ~O => ~SA', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_SA}
 - {rule: 'BN, ~O => ~A', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_A}
@@ -883,6 +884,293 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_compactDenseSystem, profile: realised_hechler_qset_tree, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_qset_freeOrBounded, profile: realised_qset_narrow_noTree, also: 'C2, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeSplitting_qset_freeOrBounded, profile: realised_qset_largeSplitting_noTree, also: 'C2, FB'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_hechler_qSet, profile: realised_hechler_qset_tree, also: 'C2, RS'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_sentence_refutes_hechler_qSet, profile: realised_hechler_qset_tree, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_qSet_points, profile: realised_qSet_noPartition_noSouslin, also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_qSet_points_uniformity, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_nonMeagre_qSet, profile: realised_qset_tree, also: 'C2, IS, RS'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_sentence_refutes_nonMeagre, profile: realised_qset_tree, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_tree, profile: realised_all_large, also: 'C2, IS, RS'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_tree, profile: realised_all_large_power, also: 'C2, IS, RS'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_qSet, profile: realised_tower_qset_tree, also: 'C2, IS, RS'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_sentence_refutes, profile: realised_all_large, also: 'C2, C2'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_sentence_refutes, profile: realised_all_large_power, also: 'C2, C2'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_hechler_qSet_points, profile: realised_hechler_qset_noTree, also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_mathias_qSet_points, profile: realised_tower_qset_noTree, also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_smallInvariants_automorphismsInduced, profile: realised_qSet_noPartition, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_smallInvariants_automorphismsInduced, profile: realised_qSet_noPartition_noSouslin, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.OneSidedCoding.exists_qSet_freeSequences, profile: realised_qSet_noPartition_noSouslin, also: 'C2, FP, US'}
+- {theorem: TopologyByExample.Forcing.OneSidedCoding.exists_qSet_freeSequences_uniformity, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, FP, US'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition, also: 'C2, AI, US'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition_noSouslin, also: 'C2, AI, US, FP'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition, also: 'C2, AI, US'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_noSouslin, also: 'C2, AI, US, FP'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition_uniformity, also: 'C2, AI, US'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, AI, US, FP'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_uniformity, also: 'C2, AI, US'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_automorphismsInduced_steps, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, AI, US, FP'}
+- {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants, profile: realised_noPartition_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants, profile: realised_noPartition_noTree_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants, profile: realised_noPartition, also: 'C2, AI'}
+- {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants, profile: realised_noPartition_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_partition_freeSequences, profile: realised_qSet_partition_noSouslin, also: 'C2, FP, US'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_partition_freeSequences, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, FP, US'}
+- {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants_partition, profile: realised_sacks_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants_partition, profile: realised_sacks_noTree_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants_partition, profile: realised_sacks, also: 'C2, AI'}
+- {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants_partition, profile: realised_sacks_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_partition_automorphismsInduced, profile: realised_qSet_partition, also: 'C2, AI'}
+- {theorem: TopologyByExample.SplittingTrees.exists_qSet_partition_automorphismsInduced, profile: realised_qSet_partition_noSouslin, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_uniformity_automorphismsInduced, profile: realised_qSet_noPartition_uniformity, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_uniformity_automorphismsInduced, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_hechler_automorphismsInduced, profile: realised_hechler_qset_tree, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_hechler_automorphismsInduced, profile: realised_hechler_qset_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_mathias_compactDenseSystem, profile: realised_tower_qset_tree, also: 'C2, CD, NP'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_mathias_compactDenseSystem, profile: realised_tower_qset_noTree, also: 'C2, CD, NP'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_mathias_qSet_freeSequences, profile: realised_tower_qset_noTree, also: 'C2, FP, US'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_bigFamilies_noTree_automorphismsInduced, profile: realised_bigFamilies_cohen_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_bigFamilies_noTree_automorphismsInduced, profile: realised_bigFamilies_cohen_noTree_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_bigFamilies_tree_automorphismsInduced, profile: realised_canjar, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_bigFamilies_tree_automorphismsInduced, profile: realised_canjar_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_mathias_noTree_automorphismsInduced, profile: realised_all_large_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_mathias_noTree_automorphismsInduced, profile: realised_mathias_cohen_noTree_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_mathias_tree_automorphismsInduced, profile: realised_all_large, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_mathias_tree_automorphismsInduced, profile: realised_all_large_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_noTree_uniformity, profile: realised_noPartition_uniformity_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_noTree_uniformity, profile: realised_noPartition_uniformity_noTree_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_tree_uniformity, profile: realised_noPartition_uniformity, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_tree_uniformity, profile: realised_noPartition_uniformity_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_noTree_partition, profile: realised_partition_uniformity_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_noTree_partition, profile: realised_partition_uniformity_noTree_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_tree_partition, profile: realised_random, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_tree_partition, profile: realised_random_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_noTree_laver_random, profile: realised_laver_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_noTree_laver_random, profile: realised_laver_noTree_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_tree_laver_random, profile: realised_laver, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_tree_laver_random, profile: realised_laver_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_noTree_miller_random, profile: realised_random_keeping, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_noTree_miller_random, profile: realised_random_keeping_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_tree_miller_random, profile: realised_random_cohen, also: 'C2, AI'}
+- {theorem: TopologyByExample.TrivialGluing.exists_tree_miller_random, profile: realised_random_cohen_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_mathias_automorphismsInduced, profile: realised_tower_qset_tree, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_mathias_automorphismsInduced, profile: realised_tower_qset_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_coding_freeSequences, profile: realised_qSet_coding_noSouslin, also: 'C2, FP, US'}
+- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_qset, profile: realised_qset_narrow_tree, also: 'C2, NA'}
+- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_qset, profile: realised_qset_narrow_noTree, also: 'C2, NA'}
+- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_qset_largeSplitting, profile: realised_qset_largeSplitting_tree, also: 'C2, NA'}
+- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_qset_largeSplitting, profile: realised_qset_largeSplitting_noTree, also: 'C2, NA'}
+- {theorem: TopologyByExample.Forcing.realised_borel_qset_tree_filled, profile: realised_qSet_borel, also: 'C2, SF'}
+- {theorem: TopologyByExample.Forcing.realised_borel_qset_noTree_filled, profile: realised_qSet_borel_noSouslin, also: 'C2, SF'}
+- {theorem: TopologyByExample.Forcing.realised_measured_qset_tree_filled, profile: realised_qSet_measured, also: 'C2, SF'}
+- {theorem: TopologyByExample.Forcing.realised_measured_qset_noTree_filled, profile: realised_qSet_measured_noSouslin, also: 'C2, SF'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qset_narrow_martinTower, profile: realised_qset_narrow_tree, also: 'C2, NM'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qset_narrow_martinTower, profile: realised_qset_narrow_noTree, also: 'C2, NM'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qset_narrow_tree_martinTower, profile: realised_qset_narrow_tree, also: 'C2, NM'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qset_narrow_noTree_martinTower, profile: realised_qset_narrow_noTree, also: 'C2, NM'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_tree_localization, profile: realised_laver, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_tree_localization, profile: realised_laver_power, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_noTree_localization, profile: realised_laver_noTree, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_noTree_localization, profile: realised_laver_noTree_power, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_tree_localization, profile: realised_mathias, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_tree_localization, profile: realised_mathias_power, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_noTree_localization, profile: realised_mathias_noTree, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_noTree_localization, profile: realised_mathias_noTree_power, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_tree_localization, profile: realised_miller, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_tree_localization, profile: realised_miller_power, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_noTree_localization, profile: realised_miller_noTree, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_noTree_localization, profile: realised_miller_noTree_power, also: 'C2, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_sacks_tree_slalom, profile: realised_sacks, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_sacks_tree_slalom, profile: realised_sacks_power, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_sacks_noTree_slalom, profile: realised_sacks_noTree, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_sacks_noTree_slalom, profile: realised_sacks_noTree_power, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_splitting_localization, profile: realised_qSet_splitting, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_splitting_localization, profile: realised_qSet_splitting_noSouslin, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_unsplit_localization, profile: realised_qSet_unsplit, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_unsplit_localization, profile: realised_qSet_unsplit_noSouslin, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_borel_localization, profile: realised_qSet_borel, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_borel_localization, profile: realised_qSet_borel_noSouslin, also: 'C2, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_tree_slalom, profile: realised_noPartition, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_tree_slalom, profile: realised_noPartition_power, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_noTree_slalom, profile: realised_noPartition_noTree, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_noTree_slalom, profile: realised_noPartition_noTree_power, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_slalom, profile: realised_qSet_noPartition, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_slalom, profile: realised_qSet_noPartition_noSouslin, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_slalom, profile: realised_qSet_partition, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_slalom, profile: realised_qSet_partition_noSouslin, also: 'C2, SP, BL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver, profile: realised_laver, also: 'C2, LS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver, profile: realised_laver_power, also: 'C2, LS'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_joint, profile: realised_noSouslin_cohen, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_joint, profile: realised_noSouslin_cohen_power, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_miller_joint, profile: realised_miller_noTree, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_miller_joint, profile: realised_miller_noTree_power, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_sacks_joint, profile: realised_sacks_noTree, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_sacks_joint, profile: realised_sacks_noTree_power, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_hechler_joint, profile: realised_hechler_noTree, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_hechler_joint, profile: realised_hechler_noTree_power, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_promise_joint, profile: realised_noPartition_noTree, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_promise_joint, profile: realised_noPartition_noTree_power, also: 'C2, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_laver_joint, profile: realised_laver_noTree, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_laver_joint, profile: realised_laver_noTree_power, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_mathias_joint, profile: realised_mathias_noTree, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_mathias_joint, profile: realised_mathias_noTree_power, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_filterMiller_joint, profile: realised_filterMiller_noTree, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_filterMiller_joint, profile: realised_filterMiller_noTree_power, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_narrow_joint, profile: realised_noSouslin_narrow, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_narrow_joint, profile: realised_narrow_noTree_power, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_wide_joint, profile: realised_partition_uniformity_noTree, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_wide_joint, profile: realised_partition_uniformity_noTree_power, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_mathias_cohen_joint, profile: realised_all_large_noTree, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_mathias_cohen_joint, profile: realised_mathias_cohen_noTree_power, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_filterMiller_cohen_joint, profile: realised_bigFamilies_cohen_noTree, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_filterMiller_cohen_joint, profile: realised_bigFamilies_cohen_noTree_power, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_promise_wide_joint, profile: realised_noPartition_uniformity_noTree, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_promise_wide_joint, profile: realised_noPartition_uniformity_noTree_power, also: 'C2'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_miller_freeSequences, profile: realised_miller_noTree, also: 'C2, FP, US'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_sacks_freeSequences, profile: realised_sacks_noTree, also: 'C2, FP, US'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_sacks_noTree_splittingDiamond, profile: realised_sacks_noTree, also: 'C2, DP, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_sacks_noTree_splittingDiamond, profile: realised_sacks_noTree_power, also: 'C2, DP, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_splittingDiamond, profile: realised_noPartition_noTree, also: 'C2, DP, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_splittingDiamond, profile: realised_noPartition_noTree_power, also: 'C2, DP, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_partition_noTree_supportedSplitting, profile: realised_partition_uniformity_noTree, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_partition_noTree_supportedSplitting, profile: realised_partition_uniformity_noTree_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_supportedSplitting, profile: realised_noPartition_uniformity_noTree, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_noPartition_noTree_supportedSplitting, profile: realised_noPartition_uniformity_noTree_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_avoiding_readings, profile: realised_noPartition_uniformity, also: '~C2, NE, NU, CR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.holds_noSouslin_narrow_compactLSpace, profile: realised_noSouslin_narrow, also: 'CL'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_miller_noTree_splittingDiamond, profile: realised_miller_noTree, also: 'C2, DP, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_miller_noTree_splittingDiamond, profile: realised_miller_noTree_power, also: 'C2, DP, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_miller_noTree_splittingDiamond, profile: realised_miller_noTree, also: 'C2, DP, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_miller_power_noTree_splittingDiamond, profile: realised_miller_noTree_power, also: 'C2, DP, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_noTree_supportedSplitting, profile: realised_laver_noTree, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_noTree_supportedSplitting, profile: realised_laver_noTree_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_noTree_splitting, profile: realised_laver_noTree, also: 'C2, LS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_power_noTree_splitting, profile: realised_laver_noTree_power, also: 'C2, LS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_tree_reaping, profile: realised_filterMiller, also: 'C2, MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_tree_reaping, profile: realised_filterMiller_power, also: 'C2, MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_reaping, profile: realised_filterMiller_noTree, also: 'C2, MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_reaping, profile: realised_filterMiller_noTree_power, also: 'C2, MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_noTree_reaping, profile: realised_miller_noTree, also: 'C2, BL, MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_noTree_reaping, profile: realised_miller_noTree_power, also: 'C2, BL, MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_tree_smallHitting, profile: realised_laver, also: 'C2, BL, SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_tree_smallHitting, profile: realised_laver_power, also: 'C2, BL, SH'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_tree_principles, profile: realised_miller, also: 'C2, BL, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_tree_principles, profile: realised_miller_power, also: 'C2, BL, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_not_grouping, profile: realised_cohen, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_not_grouping, profile: realised_cohen_power, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_not_grouping, profile: realised_random, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_not_grouping, profile: realised_random_power, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_not_grouping, profile: realised_random_cohen, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_not_grouping, profile: realised_random_cohen_power, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_not_grouping, profile: realised_random_bounding, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_bounding_not_grouping, profile: realised_random_bounding_power, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_not_grouping, profile: realised_fsRandom, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_not_grouping, profile: realised_fsRandom_power, also: 'C2, ~MG'}
+- {theorem: TopologyByExample.Forcing.exists_holds_all_large_power_splittingNumberSmall, profile: realised_all_large_power, also: 'SL'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_measured_free, profile: realised_qSet_measured_noSouslin, also: 'C2, FP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_unseparatedSteps, profile: realised_qSet_coding, also: 'C2, US, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_unseparatedSteps, profile: realised_qSet_coding_noSouslin, also: 'C2, US, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_coding_unseparatedSteps, profile: realised_qSet_coding, also: 'C2, US, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_coding_noSouslin_unseparatedSteps, profile: realised_qSet_coding_noSouslin, also: 'C2, US, PT, MR, MG, MB'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_hechler_qSet_freeSequences, profile: realised_hechler_qset_noTree, also: 'C2, FP, US, SH'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_splitting_free, profile: realised_qSet_splitting_noSouslin, also: 'C2, FP'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_unsplit_free, profile: realised_qSet_unsplit_noSouslin, also: 'C2, FP'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_noPartition_free, profile: realised_qSet_noPartition_noSouslin, also: 'C2, FP'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_noPartition_free, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, FP'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_partition_free, profile: realised_qSet_partition_noSouslin, also: 'C2, FP'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_partition_free, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, FP'}
+- {theorem: TopologyByExample.Forcing.exists_holds_all_large_noTree_splittingNumberSmall, profile: realised_all_large_noTree, also: 'SL'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_cohen_points, profile: realised_noSouslin_cohen, also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_miller_points, profile: realised_miller_noTree, also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_sacks_points, profile: realised_sacks_noTree, also: 'C2, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_power_tree, profile: realised_fsRandom_power, also: 'C2, NA'}
+- {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_tree, profile: realised_fsRandom, also: 'C2, NA'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_splitting_tree_compactDenseSystem, profile: realised_qSet_splitting, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_splitting_noTree_compactDenseSystem, profile: realised_qSet_splitting_noSouslin, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_unsplit_noTree_compactDenseSystem, profile: realised_qSet_unsplit_noSouslin, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_coding_noTree_compactDenseSystem, profile: realised_qSet_coding_noSouslin, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_unsplit_tree_compactDenseSystem, profile: realised_qSet_unsplit, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_hechler_compactDenseSystem, profile: realised_hechler_qset_tree, also: 'C2, CD, SH'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_hechler_compactDenseSystem, profile: realised_hechler_qset_noTree, also: 'C2, CD, SH'}
+- {theorem: TopologyByExample.Forcing.exists_qSet_coding_tree_compactDenseSystem, profile: realised_qSet_coding, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_filterMiller_tree_compactDenseSystem, profile: realised_filterMiller, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_filterMiller_tree_compactDenseSystem, profile: realised_filterMiller_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_filterMiller_noTree_compactDenseSystem, profile: realised_filterMiller_noTree, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_filterMiller_noTree_compactDenseSystem, profile: realised_filterMiller_noTree_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_bigFamilies_cohen_tree_compactDenseSystem, profile: realised_canjar, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_bigFamilies_cohen_tree_compactDenseSystem, profile: realised_canjar_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_bigFamilies_cohen_noTree_compactDenseSystem, profile: realised_bigFamilies_cohen_noTree, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.realised_bigFamilies_cohen_noTree_compactDenseSystem, profile: realised_bigFamilies_cohen_noTree_power, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.CompactnessFails.realised_random_partition_towerFamily, profile: realised_random, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.CompactnessFails.realised_different_towerFamily, profile: realised_miller, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.CompactnessFails.realised_sacks_towerFamily, profile: realised_sacks, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_qset_tree_towerFamily, profile: realised_qset_narrow_tree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_qset_noTree_towerFamily, profile: realised_qset_narrow_noTree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_tree_towerFamily, profile: realised_fsRandom, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_noTree_towerFamily, profile: realised_noSouslin_narrow, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_noTree_compact, profile: realised_qSet_partition_noSouslin, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_uniformity_noTree_compact, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_uniformity_noTree_compact, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_noTree_compact, profile: realised_qSet_noPartition_noSouslin, also: 'C2, CD'}
+- {theorem: TopologyByExample.IndependentSplitting.exists_ctm_independentSplitting_nonMeagre_qSet, profile: realised_qset_tree, also: 'C2, IS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_supportedSplitting, profile: realised_laver, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_supportedSplitting, profile: realised_laver_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_supportedSplitting, profile: realised_laver, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_power_supportedSplitting, profile: realised_laver_power, also: 'C2, LS, DP, NE, ~MR, ~MG, ~MB, ~SH, WB'}
+- {theorem: TopologyByExample.Forcing.exists_mathias_cohen_ladder, profile: realised_all_large_noTree, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_mathias_cohen_ladder, profile: realised_mathias_cohen_noTree_power, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_bigFamilies_cohen_ladder, profile: realised_bigFamilies_cohen_noTree, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_bigFamilies_cohen_ladder, profile: realised_bigFamilies_cohen_noTree_power, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_promise_wide_ladder, profile: realised_noPartition_uniformity_noTree, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_promise_wide_ladder, profile: realised_noPartition_uniformity_noTree_power, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_miller_ladder, profile: realised_miller_noTree, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_miller_ladder, profile: realised_miller_noTree_power, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_laver_ladder, profile: realised_laver_noTree, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_laver_ladder, profile: realised_laver_noTree_power, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_mathias_ladder, profile: realised_mathias_noTree, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_mathias_ladder, profile: realised_mathias_noTree_power, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_hechler_ladder, profile: realised_hechler_noTree, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_hechler_ladder, profile: realised_hechler_noTree_power, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_narrow_ladder, profile: realised_noSouslin_narrow, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.exists_narrow_ladder, profile: realised_narrow_noTree_power, also: 'C2, UL'}
+- {theorem: TopologyByExample.Forcing.ConvergenceRows3.realised_hechler_qset_tree_towerFamily, profile: realised_hechler_qset_tree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.ConvergenceRows3.realised_hechler_qset_noTree_towerFamily, profile: realised_hechler_qset_noTree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.ConvergenceRows3.realised_hechler_noTree_towerFamily, profile: realised_hechler_noTree, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.ConvergenceRows3.realised_hechler_towerFamily, profile: realised_hechler, also: 'C2, TF'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_pointFamiliesFreeIn, profile: realised_qSet_measured_noSouslin, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_promise_pointFamiliesFreeIn, profile: realised_noPartition_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_promise_pointFamiliesFreeIn, profile: realised_noPartition_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_promise_wide_pointFamiliesFreeIn, profile: realised_noPartition_uniformity_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_promise_wide_pointFamiliesFreeIn, profile: realised_noPartition_uniformity_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_splitting_pointFamiliesFreeIn, profile: realised_qSet_splitting_noSouslin, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_unsplit_pointFamiliesFreeIn, profile: realised_qSet_unsplit_noSouslin, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_pointFamiliesFreeIn, profile: realised_qSet_coding_noSouslin, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_pointFamiliesFreeIn, profile: realised_qSet_noPartition_noSouslin, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_pointFamiliesFreeIn, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_pointFamiliesFreeIn, profile: realised_qSet_partition_noSouslin, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_pointFamiliesFreeIn, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_sacks_pointFamiliesFreeIn, profile: realised_sacks_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_sacks_pointFamiliesFreeIn, profile: realised_sacks_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_wide_pointFamiliesFreeIn, profile: realised_partition_uniformity_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_wide_pointFamiliesFreeIn, profile: realised_partition_uniformity_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_miller_pointFamiliesFreeIn, profile: realised_miller_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_miller_pointFamiliesFreeIn, profile: realised_miller_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_cohen_pointFamiliesFreeIn, profile: realised_noSouslin_cohen, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_cohen_pointFamiliesFreeIn, profile: realised_noSouslin_cohen_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_narrow_pointFamiliesFreeIn, profile: realised_noSouslin_narrow, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_narrow_pointFamiliesFreeIn, profile: realised_narrow_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_bigFamilies_pointFamiliesFreeIn, profile: realised_filterMiller_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_bigFamilies_pointFamiliesFreeIn, profile: realised_filterMiller_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_bigFamilies_cohen_pointFamiliesFreeIn, profile: realised_bigFamilies_cohen_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_bigFamilies_cohen_pointFamiliesFreeIn, profile: realised_bigFamilies_cohen_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_laver_pointFamiliesFreeIn, profile: realised_laver_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_laver_pointFamiliesFreeIn, profile: realised_laver_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_hechler_pointFamiliesFreeIn, profile: realised_hechler_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_hechler_pointFamiliesFreeIn, profile: realised_hechler_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_mathias_pointFamiliesFreeIn, profile: realised_mathias_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_mathias_pointFamiliesFreeIn, profile: realised_mathias_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_mathias_cohen_pointFamiliesFreeIn, profile: realised_all_large_noTree, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_mathias_cohen_pointFamiliesFreeIn, profile: realised_mathias_cohen_noTree_power, also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_readings, profile: realised_laver, also: '~C2, NE, NU, CR'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
