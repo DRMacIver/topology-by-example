@@ -7,15 +7,22 @@ module
 
 public import Mathlib.Order.Zorn
 public import Mathlib.Topology.Connected.Clopen
-public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.TinyBundle043
 
 /-!
-# Consolidated module `TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp0250`
+# Self-maps of hereditarily unicoherent continua
 
-Consolidated from 8 open-problem solution module(s).
+A continuous self-map of a hereditarily unicoherent continuum without fixed points maps some
+point of an indecomposable subcontinuum back into it. Hence it is enough to exclude such
+subcontinua to prove the fixed-point property.
 
-This file was consolidated by Antigravity (Google's AI model) working under the direction
-of David R. MacIver, who reviews it and is responsible for it.
+The proof uses maximal rooted continua and minimal continua meeting their images. It is that of
+the solution of TBE-OP-0250, written by Codex (OpenAI's AI model) working under the direction of
+Deklan Webster, and rewritten for the library's predicates here.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of Deklan Webster,
+consolidated by Antigravity (Google's AI model) and adapted by Claude (Anthropic's AI model) working
+under the direction of David R. MacIver.
 -/
 
 -- Source: TbeOp0250/Basic.lean
@@ -35,7 +42,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0250
+namespace TopologyByExample.SubcontinuumMaps
 
 variable {X : Type} [TopologicalSpace X] {A B C D : Set X} {a b : X}
 
@@ -93,14 +100,15 @@ theorem Cont.image {f : X → X} (hc : Cont C) (hf : Continuous f) : Cont (f '' 
 
 omit [T2Space X] in
 /-- Hereditary unicoherence gives subcontinua at nonempty intersections. -/
-theorem Cont.inter (ha : Cont A) (hb : Cont B) (hu : IsHereditarilyUnicoherent X)
+theorem Cont.inter (ha : Cont A) (hb : Cont B) (hu : HereditarilyUnicoherentSpace X)
     (h : (A ∩ B).Nonempty) : Cont (A ∩ B) :=
   ⟨ha.closed.inter hb.closed, h,
-    hu.2 _ _ ⟨ha.closed.isCompact, ha.conn⟩ ⟨hb.closed.isCompact, hb.conn⟩⟩
+    hu _ _ ha.closed.isCompact ha.conn.isPreconnected hb.closed.isCompact
+      hb.conn.isPreconnected⟩
 
 omit [T2Space X] in
 /-- A continuum meeting two intersecting subcontinua meets their intersection. -/
-theorem Cont.bridge (hc : Cont C) (hu : IsHereditarilyUnicoherent X)
+theorem Cont.bridge (hc : Cont C) (hu : HereditarilyUnicoherentSpace X)
     (ha : Cont A) (hb : Cont B) (hab : (A ∩ B).Nonempty)
     (hca : (C ∩ A).Nonempty) (hcb : (C ∩ B).Nonempty) :
     (C ∩ (A ∩ B)).Nonempty := by
@@ -151,10 +159,11 @@ theorem hit_iInter {f : X → X} (hf : Continuous f) (hd : Directed (· ⊇ ·) 
     mem_iInter.mpr fun i ↦ (mem_iInter.mp hx i).2⟩
 
 /-- Two points of a hereditarily unicoherent continuum span a continuum. -/
-theorem exists_span (hu : IsHereditarilyUnicoherent X) (a b : X) : ∃ C, Span a b C := by
+theorem exists_span [ConnectedSpace X] (hu : HereditarilyUnicoherentSpace X)
+    (a b : X) : ∃ C, Span a b C := by
   let 𝒜 := {C : Set X | Cont C ∧ a ∈ C ∧ b ∈ C}
   have : Nonempty 𝒜 := ⟨⟨univ, ⟨isClosed_univ,
-    @isConnected_univ _ _ hu.1.2.2.1⟩, mem_univ _, mem_univ _⟩⟩
+    isConnected_univ⟩, mem_univ _, mem_univ _⟩⟩
   have hd : Directed (· ⊇ ·) (fun i : 𝒜 ↦ i.val) := by
     intro i j
     exact ⟨⟨i.val ∩ j.val, i.property.1.inter j.property.1 hu
@@ -164,7 +173,7 @@ theorem exists_span (hu : IsHereditarilyUnicoherent X) (a b : X) : ∃ C, Span a
     mem_iInter.mpr fun i ↦ i.property.2.2,
     fun D hD hA hB ↦ iInter_subset (fun i : 𝒜 ↦ i.val) ⟨D, hD, hA, hB⟩⟩
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0250
+end TopologyByExample.SubcontinuumMaps
 
 end
 end _Consolidated_001
@@ -181,7 +190,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0250
+namespace TopologyByExample.SubcontinuumMaps
 
 variable {X : Type} [TopologicalSpace X] {C D K L A B : Set X} {a b x : X}
 
@@ -317,7 +326,7 @@ theorem Span.cut_disjoint (h : Span a b C) (hk : Part b C K)
     (hl : Part a (tail C K) L) : Disjoint L K :=
   disjoint_left.mpr fun _ hx h' ↦ (h.cut hk ⟨h', hl.sub hx⟩).out hl hx
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0250
+end TopologyByExample.SubcontinuumMaps
 
 end
 end _Consolidated_002
@@ -338,7 +347,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0250
+namespace TopologyByExample.SubcontinuumMaps
 
 variable {X : Type} [TopologicalSpace X] {a b : X} {C K L T : Set X} {f : X → X}
 
@@ -423,7 +432,7 @@ theorem Rooted.tip_disjoint (h : Rooted a C) (hn : C.Nontrivial) (hs : Splits f)
     (aux B A hB hA hb ha (by rwa [union_comm]))
 
 /-- Each point of an end meeting its image spans the continuum with the root. -/
-theorem Rooted.tip_span (h : Rooted a C) (hu : IsHereditarilyUnicoherent X)
+theorem Rooted.tip_span (h : Rooted a C) (hu : HereditarilyUnicoherentSpace X)
     (hn : C.Nontrivial) (hs : Splits f) (ht : Hit f (tip a C)) (hb : b ∈ tip a C) :
     Span a b C := by
   have hb' := h.tip_sub hn hb
@@ -460,7 +469,7 @@ theorem Rooted.tip_dense (h : Rooted a C) (hn : C.Nontrivial) (hs : Splits f)
   rintro x ⟨K, hk, hx⟩
   exact ⟨hk.sub hx, (h.tip_disjoint hn hs ht hk).notMem_of_mem_left hx⟩
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0250
+end TopologyByExample.SubcontinuumMaps
 
 end
 end _Consolidated_003
@@ -482,7 +491,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0250
+namespace TopologyByExample.SubcontinuumMaps
 
 variable {X : Type} [TopologicalSpace X] {a b : X} {C D K L R : Set X} {f : X → X}
 
@@ -495,7 +504,7 @@ structure Adm (f : X → X) (a : X) (C : Set X) : Prop extends Rooted a C where
 variable [CompactSpace X]
 
 /-- A witness avoiding the intersection avoids the full test continuum. -/
-theorem Adm.escape (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
+theorem Adm.escape (h : Adm f a C) (hu : HereditarilyUnicoherentSpace X)
     (hk : Cont K) (ha : a ∈ K) (hn : ¬ C ⊆ K) :
     ∃ x ∈ C, ∃ J, Cont J ∧ x ∈ J ∧ f x ∈ J ∧ Disjoint J K := by
   have hi : Part a C (C ∩ K) :=
@@ -509,7 +518,7 @@ theorem Adm.escape (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
 
 /-- A continuum containing the root and meeting an attached continuum must
 contain all of the first continuum when the attachment is at opposite ends. -/
-theorem contains_base (hu : IsHereditarilyUnicoherent X)
+theorem contains_base (hu : HereditarilyUnicoherentSpace X)
     (hc : Cont C) (hd : Cont D) (h : (C ∩ D).Nonempty)
     (hspan : ∀ x ∈ C ∩ D, Span a x C) (hk : Cont K) (ha : a ∈ C) (ha' : a ∈ K)
     (hkd : (K ∩ D).Nonempty) : C ⊆ K := by
@@ -517,7 +526,7 @@ theorem contains_base (hu : IsHereditarilyUnicoherent X)
   exact (hspan x hx').least hk ha' hx
 
 /-- Admissibility passes to a union attached at opposite ends. -/
-theorem Adm.attach (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
+theorem Adm.attach (h : Adm f a C) (hu : HereditarilyUnicoherentSpace X)
     (hd : Adm f b D) (hb : b ∈ C) (hs : ∀ x ∈ C ∩ D, Span a x C) :
     Adm f a (C ∪ D) := by
   have hm : (C ∩ D).Nonempty := ⟨b, hb, hd.mem⟩
@@ -546,7 +555,7 @@ theorem Adm.attach (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
   exact ⟨x, .inl hx, h'⟩
 
 /-- The closure of an increasing union preserves admissibility. -/
-theorem adm_chain (hu : IsHereditarilyUnicoherent X) {𝒞 : Set (Set X)}
+theorem adm_chain (hu : HereditarilyUnicoherentSpace X) {𝒞 : Set (Set X)}
     (h : ∀ C ∈ 𝒞, Adm f a C) (hd : IsChain (· ⊆ ·) 𝒞) (hn : 𝒞.Nonempty) :
     Adm f a (closure (⋃₀ 𝒞)) := by
   obtain ⟨C, hc⟩ := hn
@@ -575,7 +584,7 @@ theorem adm_chain (hu : IsHereditarilyUnicoherent X) {𝒞 : Set (Set X)}
   exact ⟨x, subset_closure (mem_sUnion.mpr ⟨P, hp, hx⟩), h'⟩
 
 /-- Extend a given admissible continuum maximally within a closed set. -/
-theorem maximal_adm (hu : IsHereditarilyUnicoherent X)
+theorem maximal_adm (hu : HereditarilyUnicoherentSpace X)
     (hr : IsClosed R) (h : Adm f a C) (hc : C ⊆ R) :
     ∃ D, C ⊆ D ∧ Adm f a D ∧ D ⊆ R ∧ ∀ E, Adm f a E → E ⊆ R → D ⊆ E → E ⊆ D := by
   let 𝒞 := {D | Adm f a D ∧ D ⊆ R}
@@ -585,7 +594,7 @@ theorem maximal_adm (hu : IsHereditarilyUnicoherent X)
       fun _ h' ↦ (subset_sUnion_of_mem h').trans subset_closure⟩) C ⟨h, hc⟩
   exact ⟨D, hd, hmax.1.1, hmax.1.2, fun _ he he' ↦ hmax.2 ⟨he, he'⟩⟩
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0250
+end TopologyByExample.SubcontinuumMaps
 
 end
 end _Consolidated_004
@@ -605,7 +614,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0250
+namespace TopologyByExample.SubcontinuumMaps
 
 variable {X : Type} [TopologicalSpace X] {a b : X} {C K L R M : Set X} {f : X → X}
 
@@ -655,10 +664,9 @@ private theorem min_hit (hf : Continuous f) (P : Set X → Prop)
   exact ⟨C, hC, hm.1.1, hm.1.2.1, hm.1.2.2, fun _ hd hh hp ↦ hm.2 ⟨hd, hh, hp⟩⟩
 
 /-- Choose a minimal hit subject to the boundary condition. -/
-theorem minimal_boundary (hu : IsHereditarilyUnicoherent X) (hf : Continuous f) :
+theorem minimal_boundary [ConnectedSpace X] (hf : Continuous f) :
     ∃ R, Cont R ∧ Hit f R ∧ Boundary f R ∧
       ∀ D, Cont D → Hit f D → Boundary f D → D ⊆ R → R ⊆ D := by
-  have : ConnectedSpace X := hu.1.2.2.1
   obtain ⟨x⟩ := ‹ConnectedSpace X›.toNonempty
   obtain ⟨R, _, h⟩ := min_hit hf (Boundary f) (fun hi ↦ boundary_iInter hi)
     (show Cont univ from ⟨isClosed_univ, isConnected_univ⟩)
@@ -667,7 +675,7 @@ theorem minimal_boundary (hu : IsHereditarilyUnicoherent X) (hf : Continuous f) 
 
 /-- A minimal hit is spanned by a point and its image. Cutting it at a
 proper part containing the image gives a nondegenerate admissible continuum. -/
-theorem seed (hu : IsHereditarilyUnicoherent X) (hf : Continuous f)
+theorem seed (hu : HereditarilyUnicoherentSpace X) (hf : Continuous f)
     (hs : Splits f) (hr : Cont R) (hh : Hit f R) :
     ∃ a C, Adm f a C ∧ C.Nontrivial ∧ C ⊆ R := by
   obtain ⟨M, hm, hc, ⟨a, ha, hfa⟩, _, hmin⟩ :=
@@ -696,7 +704,7 @@ theorem seed (hu : IsHereditarilyUnicoherent X) (hf : Continuous f)
   · exact cut A B ⟨hA, h, hAM.1, hAM.2⟩ hB hBM.2 hcov
   exact cut B A ⟨hB, h, hBM.1, hBM.2⟩ hA hAM.2 (by rwa [union_comm])
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0250
+end TopologyByExample.SubcontinuumMaps
 
 end
 end _Consolidated_005
@@ -718,7 +726,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0250
+namespace TopologyByExample.SubcontinuumMaps
 
 variable {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
   {a d : X} {C B K : Set X} {f : X → X}
@@ -736,7 +744,7 @@ structure Extension (a d : X) (C B : Set X) : Prop extends Span a d B where
   attach : ∀ x ∈ C ∩ tail B C, Span a x C
 
 /-- A missed end allows joining its image to the continuum away from any part. -/
-private theorem Adm.reach (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
+private theorem Adm.reach (h : Adm f a C) (hu : HereditarilyUnicoherentSpace X)
     (hn : C.Nontrivial) (hf : Continuous f) (hm : ¬ Hit f (tip a C)) :
     Disjoint (f '' tip a C) C ∧
     ∀ d ∈ f '' tip a C, ∀ K, Part a C K →
@@ -769,7 +777,7 @@ private theorem Adm.reach (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
 
 omit [T2Space X] in
 /-- Each span to the image of a missed end gives an extension. -/
-private theorem extend_span (hu : IsHereditarilyUnicoherent X) (h : Rooted a C)
+private theorem extend_span (hu : HereditarilyUnicoherentSpace X) (h : Rooted a C)
     (hn : Part a C {a}) (hd : d ∉ C) (hb : Span a d B)
     (reach : ∀ K, Part a C K → ∃ J, Cont J ∧ (J ∩ C).Nonempty ∧ d ∈ J ∧ Disjoint J K) :
     Extension a d C B := by
@@ -796,7 +804,7 @@ private theorem extend_span (hu : IsHereditarilyUnicoherent X) (h : Rooted a C)
   exact (disj hk).notMem_of_mem_left hx.2 ⟨hx.1, hxd⟩
 
 /-- Choose an attachment point whose own image is the far endpoint. -/
-theorem Adm.extension (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
+theorem Adm.extension [ConnectedSpace X] (h : Adm f a C) (hu : HereditarilyUnicoherentSpace X)
     (hn : C.Nontrivial) (hf : Continuous f) (hm : ¬ Hit f (tip a C)) :
     Disjoint (f '' tip a C) C ∧
     ∃ t B, Extension a (f t) C B ∧ t ∈ C ∩ tail B C := by
@@ -822,7 +830,7 @@ theorem Adm.extension (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
     exact .inr (.inr hy)
   exact ⟨hd, t, D, hD, htc, (hs htb).resolve_right (hd.notMem_of_mem_right htc)⟩
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0250
+end TopologyByExample.SubcontinuumMaps
 
 end
 end _Consolidated_006
@@ -844,7 +852,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0250
+namespace TopologyByExample.SubcontinuumMaps
 
 variable {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
   {a t : X} {C B H U : Set X} {f : X → X}
@@ -877,7 +885,8 @@ private theorem minimal_return (hf : Continuous f) (ht : t ∈ U)
   exact ⟨L, hl, hm.1.1, hm.1.2.1, hm.1.2.2, fun _ hd ht hh ↦ hm.2 ⟨hd, ht, hh⟩⟩
 
 /-- If the new end is hit, attach a minimal returning subcontinuum. -/
-private theorem extend_hit (hu : IsHereditarilyUnicoherent X) (hf : Continuous f) (hs : Splits f)
+private theorem extend_hit
+    (hu : HereditarilyUnicoherentSpace X) (hf : Continuous f) (hs : Splits f)
     (h : Adm f a C) (he : Extension a (f t) C B) (ht : t ∈ C ∩ H)
     (hh : H ⊆ B) (hspan : ∀ x ∈ C ∩ H, Span a x C)
     (htip : t ∈ U) (hU : Cont U) (huH : U ⊆ H) (hsp : ∀ x ∈ U, Span (f t) x H)
@@ -965,7 +974,7 @@ private theorem extend_miss (hf : Continuous f) (he : Extension a (f t) C B)
     fun h ↦ hkc.notMem_of_mem_left hyk (h (hfy hyf))⟩
 
 /-- Either case for the new end provides a strictly larger admissible continuum. -/
-theorem Adm.extend (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
+theorem Adm.extend [ConnectedSpace X] (h : Adm f a C) (hu : HereditarilyUnicoherentSpace X)
     (hn : C.Nontrivial) (hf : Continuous f) (hs : Splits f) (hm : ¬ Hit f (tip a C)) :
     ∃ D, Adm f a D ∧ C ⊂ D ∧ a ∉ tail D C := by
   obtain ⟨hd, t, B, he, ht⟩ := h.extension hu hn hf hm
@@ -983,7 +992,7 @@ theorem Adm.extend (h : Adm f a C) (hu : IsHereditarilyUnicoherent X)
   obtain ⟨D, ha, hcd, hdb⟩ := step
   exact ⟨D, ha, hcd, fun hh ↦ he.omit_root (closure_mono (sdiff_subset_sdiff hdb subset_rfl) hh)⟩
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0250
+end TopologyByExample.SubcontinuumMaps
 
 end
 end _Consolidated_007
@@ -1004,13 +1013,13 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 @[expose] public section
 
 open Set Topology
-namespace TopologyByExample.OpenProblems.Solutions.TbeOp0250
+namespace TopologyByExample.SubcontinuumMaps
 
 variable {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X]
   {a : X} {C R : Set X} {f : X → X}
 
 /-- The end of a maximal admissible continuum inherits the boundary condition. -/
-private theorem descend (hu : IsHereditarilyUnicoherent X) (hs : Splits f)
+private theorem descend (hu : HereditarilyUnicoherentSpace X) (hs : Splits f)
     (hr : Boundary f R) (h : Adm f a C) (hn : C.Nontrivial) (hcr : C ⊆ R)
     (hmax : ∀ E, Adm f a E → E ⊆ R → C ⊆ E → E ⊆ C)
     (hit : Hit f (tip a C)) : Boundary f (tip a C) := by
@@ -1042,9 +1051,10 @@ private theorem descend (hu : IsHereditarilyUnicoherent X) (hs : Splits f)
 
 /-- In a hereditarily unicoherent continuum it is impossible for every
 continuum meeting its image to split into two proper subcontinua. -/
-theorem not_splits (hu : IsHereditarilyUnicoherent X) (hf : Continuous f) : ¬ Splits f := by
+theorem not_splits [ConnectedSpace X]
+    (hu : HereditarilyUnicoherentSpace X) (hf : Continuous f) : ¬ Splits f := by
   intro hs
-  obtain ⟨R, hr, hh, hb, hmin⟩ := minimal_boundary hu hf
+  obtain ⟨R, hr, hh, hb, hmin⟩ := minimal_boundary hf
   obtain ⟨a, P, hp, hn, hpr⟩ := seed hu hf hs hr hh
   obtain ⟨C, hpc, hc, hcr, hmax⟩ := maximal_adm hu hr.closed hp hpr
   have hnc := hn.mono hpc
@@ -1059,7 +1069,69 @@ theorem not_splits (hu : IsHereditarilyUnicoherent X) (hf : Continuous f) : ¬ S
   have hk := Part.singleton hc.mem hnc
   exact (hc.tip_disjoint hnc hs hit hk).notMem_of_mem_left hk.mem (hr' (hcr hc.mem))
 
-end TopologyByExample.OpenProblems.Solutions.TbeOp0250
+end TopologyByExample.SubcontinuumMaps
 
 end
 end _Consolidated_008
+
+section _Consolidated_009
+
+@[expose] public section
+
+open Set Topology
+namespace TopologyByExample.SubcontinuumMaps
+
+variable {X : Type} [TopologicalSpace X]
+
+/-- Lift a proper subcontinuum from a subtype into the ambient space. -/
+private theorem lift_part [T2Space X] {W : Set X} (A : Set W)
+    (ha : IsCompact A) (hc : IsConnected A) (hn : A ≠ univ) :
+    Cont (Subtype.val '' A) ∧ Subtype.val '' A ⊂ W := by
+  refine ⟨⟨(ha.image continuous_subtypeVal).isClosed,
+    hc.image _ continuous_subtypeVal.continuousOn⟩,
+    image_subset_iff.mpr (fun x _ ↦ x.property), ?_⟩
+  intro he
+  apply hn
+  apply eq_univ_of_forall
+  intro x
+  obtain ⟨y, hy, hxy⟩ := he x.property
+  exact Subtype.val_injective hxy ▸ hy
+
+/-- A continuous self-map of a hereditarily unicoherent continuum has a fixed point or maps some
+point of a nondegenerate indecomposable subcontinuum back into it. -/
+theorem exists_fixed_or_indecomposable [CompactSpace X] [T2Space X] [ConnectedSpace X]
+    (hu : HereditarilyUnicoherentSpace X) {f : X → X} (hf : Continuous f) :
+    (∃ x : X, f x = x) ∨
+    ∃ W : Set X, IsCompact W ∧ IsConnected W ∧ W.Nontrivial ∧ IndecomposableSpace W ∧
+      (f '' W ∩ W).Nonempty := by
+  by_cases hp : ∃ x, f x = x
+  · exact .inl hp
+  right
+  by_contra hn
+  apply not_splits hu hf
+  intro W hw hh
+  obtain ⟨x, hx, hfx⟩ := hh
+  have hne := nontrivial_of_mem_mem_ne hfx hx (fun he ↦ hp ⟨x, he⟩)
+  have : ConnectedSpace W := isConnected_iff_connectedSpace.mp hw.conn
+  have hd : ¬ IndecomposableSpace W := fun hd ↦
+    hn ⟨W, hw.closed.isCompact, hw.conn, hne, hd, f x, mem_image_of_mem f hx, hfx⟩
+  unfold IndecomposableSpace at hd
+  push Not at hd
+  obtain ⟨A, B, ha, hca, hb, hcb, he, hna, hnb⟩ := hd
+  have hneA : A.Nonempty := by
+    by_contra h
+    rw [not_nonempty_iff_eq_empty.mp h, empty_union] at he
+    exact hnb he
+  have hneB : B.Nonempty := by
+    by_contra h
+    rw [not_nonempty_iff_eq_empty.mp h, union_empty] at he
+    exact hna he
+  obtain ⟨hA, hsA⟩ := lift_part A ha ⟨hneA, hca⟩ hna
+  obtain ⟨hB, hsB⟩ := lift_part B hb ⟨hneB, hcb⟩ hnb
+  refine ⟨_, _, hA, hB, hsA, hsB, ?_⟩
+  rw [← image_union, he, image_univ, Subtype.range_coe]
+
+end TopologyByExample.SubcontinuumMaps
+
+end
+end _Consolidated_009

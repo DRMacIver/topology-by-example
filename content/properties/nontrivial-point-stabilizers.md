@@ -3,6 +3,7 @@ name: Nontrivial point stabilizers
 aliases: []
 role: secondary
 lean: "∀ x : X, ∃ e : X ≃ₜ X, e x = x ∧ e ≠ Homeomorph.refl X"
+lean_invariant: Homeomorph.nontrivialPointStabilizers_iff
 forms:
   noun: nontrivial point stabilizers
   predicate: has nontrivial point stabilizers

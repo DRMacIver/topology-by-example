@@ -9,6 +9,6 @@ slice: other-properties
 summary: >-
   An unnumbered work-in-progress monograph merging the six earlier smaller
   property collections into a single 26-property framework with 5,220
-  candidate profiles (4,074 realised in ZFC, 307 more with conditional
-  examples and 839 without examples). Martin’s axiom at aleph one rules out
-  81 of these combinations, including 52 with conditional examples.
+  candidate profiles (4,074 realised in ZFC, 317 more with conditional
+  examples and 829 without examples). Additional set-theoretic axioms rule out
+  236 of these combinations, including 101 with conditional examples.

@@ -1,5 +1,5 @@
 % Auto-generated base-space inventory
-This appendix lists all 327 catalogue spaces appearing in the 4,074 $\ZFC$ witnesses (291 $\ZFC$ named spaces) and 307 conditional-only witnesses (36 additional spaces appearing only in conditional recipes: 31 requiring axioms beyond $\ZFC$ and 5 $\ZFC$ spaces used as partners in conditional constructions), with their Lean carrier types or catalogue identifiers.
+This appendix lists all 332 catalogue spaces appearing in the 4,074 $\ZFC$ witnesses (291 $\ZFC$ named spaces) and 317 conditional-only witnesses (41 additional spaces appearing only in conditional recipes: 33 requiring axioms beyond $\ZFC$ and 8 $\ZFC$ spaces used as partners in conditional constructions), with their Lean carrier types or catalogue identifiers.
 
 \begingroup\scriptsize
 \begin{longtable}{@{}r p{5.4cm} l p{5.5cm}@{}}
@@ -308,37 +308,42 @@ This appendix lists all 327 catalogue spaces appearing in the 4,074 $\ZFC$ witne
 293 & A nowhere-separable Suslin line & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinLine.\allowbreak{}Space required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
 294 & A small countably compact subspace of Fedorchuk's compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}SmallFedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
 295 & Alexandroff duplicate of Fedorchuk's compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}FedorchukDuplicate.\allowbreak{}Space required\_pos\_diamond} \\
-296 & Completely normal first-countable compact S-space under CH & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}LuzinCompactS.\allowbreak{}Space required\_pos\_ch} \\
-297 & Connected completely normal first-countable compact S-space under CH & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}LuzinCombCompact.\allowbreak{}Space required\_pos\_ch} \\
-298 & Connected Fedorchuk compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}ConnectedFedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
-299 & Connected one-point compactification of the Kunen line on the unit interval under CH & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}ConeKunenLine.\allowbreak{}Space required\_pos\_ch} \\
-300 & Diamond scattered interval double-fibre quotient & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Conj3ScatteredNormalZD.\allowbreak{}SpaceNotTS required\_pos\_diamond} \\
-301 & Diamond scattered interval single-fibre quotient & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Conj3ScatteredNormalZD.\allowbreak{}SpaceTS required\_pos\_diamond} \\
-302 & Erd\H{o}s norm-graph extension & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ErdosNormExtension} \\
-303 & Erd\H{o}s space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ErdosSpace} \\
-304 & Euclidean plane & $\ZFC$ & \texttt{Real x Real} \\
-305 & Fedorchuk's compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Fedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
-306 & Filippov's blown-up disk & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}FilippovDisk required\_pos\_ch} \\
-307 & Franklin--Rajagopalan space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalan} \\
-308 & Full stalk duplicate of the connected Fedorchuk compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}FedorchukStalkDupFull.\allowbreak{}Space required\_pos\_diamond} \\
-309 & Miller attachment of the diamond scattered compactification & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}S2MillerRefinements.\allowbreak{}MillerDiamondCompact required\_pos\_diamond} \\
-310 & Miller attachment of the diamond scattered sum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}S2MillerRefinements.\allowbreak{}MillerDiamondSum required\_pos\_diamond} \\
-311 & Miller attachment of Todor\v{c}evi\'c's strong S-space & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}S2MillerRefinements.\allowbreak{}MillerTodorcevicStrongS required\_pos\_ch} \\
-312 & Miller cone blow-up over Nyikos's diamond Dowker space & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}MillerNyikosBlowUp required\_pos\_diamond} \\
-313 & Miller's biconnected set & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}MillerBiconnectedSet} \\
-314 & Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\mathbb{N}$ compactification & $\mathsf{MA}_{\aleph_1}$, $\mathsf{NSV}$ & \texttt{TopologyByExample.\allowbreak{}NsvGammaNCompact.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_aleph\_2d\_one required\_pos\_nsv\_2d\_tower} \\
-315 & Nyikos's diamond Dowker space & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}NyikosDowker.\allowbreak{}Space required\_pos\_diamond} \\
-316 & One-point compactification of Ostaszewski's space & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Ostaszewski.\allowbreak{}OstaszewskiCompact required\_pos\_diamond} \\
-317 & One-point compactification of the Cantor-tree Mr\'owka space on a Q-set & $\mathsf{MA}_{\sigma}$, $\neg\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}MrowkaQSetCompact.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_sigma\_2d\_centred required\_neg\_ch} \\
-318 & Pointwise function space on a $\delta$-set without the $\gamma$ property & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}PointwiseFunctionSpace (TopologyByExample.\allowbreak{}DeltaExample.\allowbreak{}DeltaSet required\_pos\_ch) Real} \\
-319 & Punctured Fedorchuk compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}PuncturedFedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
-320 & Scattered plane with one line collapsed & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}CHScattered.\allowbreak{}Single required\_pos\_ch} \\
-321 & Scattered plane with two lines collapsed & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}CHScattered.\allowbreak{}Double required\_pos\_ch} \\
-322 & Suslin double arrow & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinDoubleArrow.\allowbreak{}ConditionalSpace required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
-323 & The Cantor cone with Suslin height & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinCantorCone.\allowbreak{}ConditionalSpace required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
-324 & Todor\v{c}evi\'c's strong S-space & $\mathfrak{b}=\aleph_1$ & \texttt{TopologyByExample.\allowbreak{}TodorcevicStrongSSpace} \\
-325 & Tychonoff plank & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}OmegaOne x Set.\allowbreak{}Iio (Ordinal.\allowbreak{}omega0 + 1 : Ordinal.\allowbreak{}\{0\})} \\
-326 & Zero-dimensional Gruenhage--Nyikos square $D(Q)^2$ & $\mathsf{MA}_{\sigma}$, $\neg\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}GruenhageNyikosZd.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_sigma\_2d\_centred required\_neg\_ch} \\
-327 & Zero-dimensional Parovi\v{c}enko compactification of $\mathbb{N}$ with Suslin remainder & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinParovicenkoZeroDim.\allowbreak{}Space required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
+296 & Cantor-tree Mr\'owka space on a Q-set & $\mathsf{MA}_{\sigma}$, $\neg\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}MrowkaDevelop.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_sigma\_2d\_centred required\_neg\_ch} \\
+297 & Completely normal first-countable compact S-space under CH & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}LuzinCompactS.\allowbreak{}Space required\_pos\_ch} \\
+298 & Connected completely normal first-countable compact S-space under CH & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}LuzinCombCompact.\allowbreak{}Space required\_pos\_ch} \\
+299 & Connected Fedorchuk compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}ConnectedFedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
+300 & Connected one-point compactification of the Cantor-tree Mr\'owka space on a Q-set & $\mathsf{MA}_{\sigma}$, $\neg\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}ConeMrowkaQSet.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_sigma\_2d\_centred required\_neg\_ch} \\
+301 & Connected one-point compactification of the Kunen line on the unit interval under CH & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}ConeKunenLine.\allowbreak{}Space required\_pos\_ch} \\
+302 & Diamond scattered interval double-fibre quotient & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Conj3ScatteredNormalZD.\allowbreak{}SpaceNotTS required\_pos\_diamond} \\
+303 & Diamond scattered interval single-fibre quotient & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Conj3ScatteredNormalZD.\allowbreak{}SpaceTS required\_pos\_diamond} \\
+304 & Erd\H{o}s norm-graph extension & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ErdosNormExtension} \\
+305 & Erd\H{o}s space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}ErdosSpace} \\
+306 & Euclidean plane & $\ZFC$ & \texttt{Real x Real} \\
+307 & Fedorchuk's compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Fedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
+308 & Filippov's blown-up disk & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}FilippovDisk required\_pos\_ch} \\
+309 & Franklin--Rajagopalan space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}FranklinRajagopalan} \\
+310 & Full stalk duplicate of the connected Fedorchuk compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}FedorchukStalkDupFull.\allowbreak{}Space required\_pos\_diamond} \\
+311 & Miller attachment of the diamond scattered compactification & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}S2MillerRefinements.\allowbreak{}MillerDiamondCompact required\_pos\_diamond} \\
+312 & Miller attachment of the diamond scattered sum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}S2MillerRefinements.\allowbreak{}MillerDiamondSum required\_pos\_diamond} \\
+313 & Miller attachment of Todor\v{c}evi\'c's strong S-space & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}S2MillerRefinements.\allowbreak{}MillerTodorcevicStrongS required\_pos\_ch} \\
+314 & Miller cone blow-up over Nyikos's diamond Dowker space & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}MillerNyikosBlowUp required\_pos\_diamond} \\
+315 & Miller's biconnected set & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}MillerBiconnectedSet} \\
+316 & Nyikos--Soukup--Veli\v{c}kovi\'c $\gamma\mathbb{N}$ compactification & $\mathsf{MA}_{\aleph_1}$, $\mathsf{NSV}$ & \texttt{TopologyByExample.\allowbreak{}NsvGammaNCompact.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_aleph\_2d\_one required\_pos\_nsv\_2d\_tower} \\
+317 & Nyikos's diamond Dowker space & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}NyikosDowker.\allowbreak{}Space required\_pos\_diamond} \\
+318 & One-point compactification of Ostaszewski's space & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}Ostaszewski.\allowbreak{}OstaszewskiCompact required\_pos\_diamond} \\
+319 & One-point compactification of the Cantor-tree Mr\'owka space on a Q-set & $\mathsf{MA}_{\sigma}$, $\neg\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}MrowkaQSetCompact.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_sigma\_2d\_centred required\_neg\_ch} \\
+320 & Open extension of the one-point space & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}OpenExtension Unit} \\
+321 & Pointwise function space on a $\delta$-set without the $\gamma$ property & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}PointwiseFunctionSpace (TopologyByExample.\allowbreak{}DeltaExample.\allowbreak{}DeltaSet required\_pos\_ch) Real} \\
+322 & Pseudo-arc & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}PseudoArcConstruction.\allowbreak{}Space} \\
+323 & Punctured Fedorchuk compactum & $\diamondsuit$ & \texttt{TopologyByExample.\allowbreak{}PuncturedFedorchuk.\allowbreak{}Space required\_pos\_diamond} \\
+324 & Real line with a lower-ray positive half & $\ZFC$ & \texttt{TopologyByExample.\allowbreak{}MixedRay} \\
+325 & Scattered plane with one line collapsed & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}CHScattered.\allowbreak{}Single required\_pos\_ch} \\
+326 & Scattered plane with two lines collapsed & $\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}CHScattered.\allowbreak{}Double required\_pos\_ch} \\
+327 & Suslin double arrow & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinDoubleArrow.\allowbreak{}ConditionalSpace required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
+328 & The Cantor cone with Suslin height & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinCantorCone.\allowbreak{}ConditionalSpace required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
+329 & Todor\v{c}evi\'c's strong S-space & $\mathfrak{b}=\aleph_1$ & \texttt{TopologyByExample.\allowbreak{}TodorcevicStrongSSpace} \\
+330 & Tychonoff plank & $\ZFC$ & \texttt{OnePoint TopologyByExample.\allowbreak{}OmegaOne x Set.\allowbreak{}Iio (Ordinal.\allowbreak{}omega0 + 1 : Ordinal.\allowbreak{}\{0\})} \\
+331 & Zero-dimensional Gruenhage--Nyikos square $D(Q)^2$ & $\mathsf{MA}_{\sigma}$, $\neg\mathsf{CH}$ & \texttt{TopologyByExample.\allowbreak{}GruenhageNyikosZd.\allowbreak{}Space required\_pos\_martins\_2d\_axiom\_2d\_sigma\_2d\_centred required\_neg\_ch} \\
+332 & Zero-dimensional Parovi\v{c}enko compactification of $\mathbb{N}$ with Suslin remainder & $\mathsf{ST}$ & \texttt{TopologyByExample.\allowbreak{}SuslinParovicenkoZeroDim.\allowbreak{}Space required\_pos\_binary\_2d\_souslin\_2d\_tree} \\
 \end{longtable}
 \endgroup

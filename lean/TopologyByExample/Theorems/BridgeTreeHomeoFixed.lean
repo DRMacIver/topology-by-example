@@ -90,7 +90,7 @@ open TopologyByExample.BiconnectedBridge
 
 namespace TopologyByExample.BiconnectedBridgeTree
 
-variable {B : Type}
+variable {B : Type*}
 
 private def apexRoot : BiconnectedBridgeTree B → ℕ
   | .apex n => n

@@ -100,6 +100,35 @@ active questions is verified by a complete witness in the certificate or by an
 explicit ZFC recipe (17 recipe deletions using the solved subproblems and
 `van-mill-remainder`).
 
+## Refinement after products with recognisable fibres
+
+If one factor has only constant paths and the other is path connected, every
+homeomorphism of the product permutes the fibres. When the first factor is
+compact Hausdorff and the second locally compact, locally connected and
+Hausdorff, the homeomorphism group is topological in the compact-open topology.
+The products of the pseudo-arc with the long line, the open long ray and the
+integer-punctured plane are such spaces. The cube with $2^{\mathfrak c}$
+coordinates is bihomogeneous, has the fixed-point property and has a
+homeomorphism of infinite order. Its products with the pseudo-arc and with
+two earlier homogeneous examples supply three more profiles, and the product of
+the free ultrafilter topology with the open long ray another. There are now 2,098
+complete examples and 862 remaining profiles.
+
+These seven examples answer five of the study refinements. Seven refinements
+replace them. As before, each is minimal and is disjoint from the complete
+examples and from the partial lists of properties of the library and of the
+solved catalogue. We also tested the products of the solutions with the six
+spaces just mentioned. The list has 74 questions with 392 deletions, 16 of
+them verified by recipes.
+
+Informal arguments answer two of the new refinements positively. In the
+cocountable refinement of the real projective plane, inversion of
+homeomorphisms appears to be discontinuous, which would answer the question about
+connected Hausdorff homogeneous spaces with discontinuous operations. With its
+countable closed sets as the proper closed sets, the plane appears to be a compact
+nonmetrizable space that is homogeneous and strongly locally homogeneous and
+has the homeomorphism fixed-point property. Neither argument has been formalised.
+
 ## What was tried
 
 We tested the recorded constructions and their partial property lists,
@@ -153,12 +182,12 @@ deletion witnesses, all on a single page. A
 question mark leaves the corresponding property free. The entries of
 `deletions` follow the specified positions in order. A binary word
 points to a full example in the [certificate](../../content/certificates/homeomorphism-groups/witnesses.json).
-Seventeen deletions use recipes directly because only the shorter list is
-needed. Sixteen of these use solutions of retired questions, one each, and
+Sixteen deletions use recipes directly because only the shorter list is
+needed. Fifteen of these use solutions of retired questions, one each, and
 the other uses `van-mill-remainder`. These recipes have no bearing on the
 count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks all 385 deletions, the match with the problem pages, the catalogue
+checks all 392 deletions, the match with the problem pages, the catalogue
 statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
@@ -180,9 +209,10 @@ lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
 * candidates `d86155b5789c58d1f82e104ff82628a36de11e7afbdebe37de362c806ca0ba6e`
-* complete witnesses `7e3ad1c0f997f490394747677b7b57bee5cc21ef6dcdb5785340fc1fcdb34f8a`
+* complete witnesses `3983454d5deeddb960ffa364677f717078bc27833138b70093c99bba72663821`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.
 The refinement after TBE-OP-11560 was written by Codex under the direction of Deklan Webster.
 The refresh for version 0.26.0 was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+The refinement after products with recognisable fibres was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -8,6 +8,7 @@ clauses:
   - [~arg1.finite, ~arg1.t0, ~arg2.hereditarily-connected, ~arg2.rigid, ~arg1.abelian-homeomorphism-group, arg2.finite, result.abelian-homeomorphism-group]
   - [~arg1.finite, ~arg1.t0, ~arg2.hereditarily-connected, ~arg2.rigid, ~arg1.homeomorphism-fixed-point-property, arg2.finite, result.homeomorphism-fixed-point-property]
   - [~arg1.finite, ~arg1.t0, ~arg2.hereditarily-connected, ~arg2.rigid, ~result.nontrivial-point-stabilizers, arg2.finite, arg1.nontrivial-point-stabilizers]
+exchange: true
 status: lean
 lean: TopologyByExample.RigidChainProduct.laws
 ---
@@ -24,6 +25,8 @@ as $X$. Rigidity, [commutativity](../properties/abelian-homeomorphism-group.md),
 the [homeomorphism fixed-point property](../properties/homeomorphism-fixed-point-property.md)
 and [nontriviality of all point stabilizers](../properties/nontrivial-point-stabilizers.md)
 agree between $X$ and the product.
+
+The same holds with the two factors exchanged.
 
 ## Proof
 
@@ -49,3 +52,6 @@ projecting. The map between any two corresponding vertical lines
 gives a homeomorphism of $Y$, hence the identity. Conversely any
 homeomorphism of $X$ acts on the first coordinate. The stabilizer
 of $(x,y)$ then agrees with that of $x$.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$

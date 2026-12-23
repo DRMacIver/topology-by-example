@@ -803,6 +803,28 @@ sparse:
     axioms: [diamond]
   - recipe: wedge(uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)), wedge(rationals-open-extension, fedorchuk-stalk-dup-full))
     axioms: [diamond]
+  - recipe: product(pseudo-arc, indiscrete-double(uniform-cone(franklin-rajagopalan-power)))
+    axioms: [tower-number-aleph-one]
+  - recipe: wedge(mixed-ray, uniform-cone(sum(todorcevic-strong-s-space, appert-space)))
+    axioms: [bounding-number-aleph-one]
+  - recipe: wedge(indiscrete-pair-open-extension, uniform-cone(sum(todorcevic-strong-s-space, appert-space)))
+    axioms: [bounding-number-aleph-one]
+  - recipe: wedge(uniform-cone(mrowka-qset), cone-mrowka-qset)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(uniform-cone(mrowka-qset), one-point-open-extension)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(uniform-cone(mrowka-qset), indiscrete-pair-open-extension)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: indiscrete-double(wedge(uniform-cone(mrowka-qset), cone-mrowka-qset))
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(indiscrete-loop-blowup(arcless-hereditarily-decomposable-continuum), wedge(cone-mrowka-qset, real-line))
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(wedge(indiscrete-pair-open-extension, topologists-sine-curve-chain), wedge(cone-mrowka-qset, real-line))
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(uniform-cone(todorcevic-strong-s-space), wedge(luzin-comb-compact, real-line))
+    axioms: [ch]
+  - recipe: wedge(uniform-cone(franklin-rajagopalan-power), wedge(arcless-hereditarily-decomposable-continuum, luzin-comb-compact))
+    axioms: [ch]
 ---
 This work-in-progress collection considers twenty-six properties together, organised into four groups:
 
@@ -846,7 +868,7 @@ built from individual spaces using [disjoint sums](../operators/sum.md),
 [countable powers](../operators/countable-power.md) and
 [indiscrete tail blow-ups](../operators/indiscrete-tail-blowup.md).
 
-A further 307 combinations have examples under additional assumptions.
+A further 317 combinations have examples under additional assumptions.
 For instance, the [Fedorchuk compactum](../spaces/fedorchuk-compactum/index.md)
 under [diamond](../axioms/diamond.md) and the
 [Filippov disk](../spaces/filippov-disk/index.md) under
@@ -854,15 +876,24 @@ under [diamond](../axioms/diamond.md) and the
 connectedness while preserving the compactness properties common to the summands.
 
 [Martin’s axiom at $\aleph_1$](../axioms/martins-axiom-aleph-one.md)
-excludes 81 combinations. In 72 of them a perfectly normal
+excludes 168 combinations. In 72 of them a perfectly normal
 $\sigma$-compact space would have to be nonseparable, contradicting
 [hereditary separability](../theorems/ma-aleph-one-sigma-compact-perfectly-normal-implies-hereditarily-separable.md).
-The other nine require nonseparable countably compact, perfectly normal,
-locally compact Hausdorff spaces. Countable extent and the $G_\delta$
-property give [countable spread](../theorems/countable-extent-t1-gdelta-space-implies-countable-spread.md).
-First countability gives countable tightness, so
-[separability follows](../theorems/ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable.md).
-For 52 of these 81 combinations there is also an example under another
+A further 20 require a nonseparable regular first countable space whose
+subspaces are all Lindelöf, but under this axiom
+[such a space is separable](../theorems/ma-aleph-one-regular-first-countable-hereditarily-lindelof-implies-separable.md).
+The other 76 require a countably compact regular space which is not compact
+and in which every closed set is a $G_\delta$. Martin’s axiom at $\aleph_1$
+makes the [tower number](../axioms/tower-number-aleph-one.md) larger than
+$\aleph_1$, and then
+[every such space is compact](../theorems/countably-compact-regular-gdelta-tower-implies-compact.md).
+
+The [Proper Forcing Axiom](../axioms/pfa.md) and
+[$\mathfrak t=\mathfrak c$](../axioms/tower-number-continuum.md) together
+exclude 68 more combinations, in which a compact completely normal space
+[would fail to be sequentially compact](../theorems/pfa-tower-compact-completely-normal-implies-sequentially-compact.md).
+
+For 101 of these 236 combinations there is also an example under another
 assumption.
 
 ## Status of the classification
@@ -873,6 +904,6 @@ of the [dense segment fan](../spaces/dense-segment-fan/index.md) and the
 connected and $\sigma$-compact. It fails local path connectedness and weak
 local compactness.
 
-Of the 5,220 candidate combinations, 839 have no example here, including
-501 that require countable compactness without compactness. A gap in this
+Of the 5,220 candidate combinations, 829 have no example here, including
+499 that require countable compactness without compactness. A gap in this
 classification may have a known answer in the literature.
