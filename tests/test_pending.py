@@ -177,7 +177,7 @@ def test_snapshot_round_trip():
 @pytest.mark.integration
 def test_sampled_bounds_never_overstate_the_exact_count(real_content, study):
     """The bounds of a large scope, computed on a study whose rows can be listed."""
-    from topology_by_example.scoring import _measure_pending, _settle_pending
+    from topology_by_example.scoring import count_pending
 
     engine, s, _, kinds = study
     theory = engine.theory
@@ -188,13 +188,12 @@ def test_sampled_bounds_never_overstate_the_exact_count(real_content, study):
                         l_zfc_named=len(witnessed))
     # A cube found from a pending row can also cover excluded rows, which are resolved as well.
     exact = sum(kind is not None for kind in kinds.values()) - 500
-    props = tuple(s.properties)
-    got = _settle_pending(plain, _measure_pending(theory, engine, props, witnessed))
+    got = count_pending(theory, engine, tuple(s.properties), witnessed).subtract(plain)
     assert 0.9 * exact < got.pending_rows <= exact
     assert got.u_zfc_eff == len(kinds) - got.pending_rows
     assert u_cons - exact <= got.u_cons_reduced < u_cons
     # Without the list, any witnessed row might be pending.
-    unknown = _settle_pending(plain, _measure_pending(theory, engine, props))
+    unknown = count_pending(theory, engine, tuple(s.properties)).subtract(plain)
     assert unknown.pending_rows == got.pending_rows - 300
 
 

@@ -37,10 +37,12 @@ def main():
     content = load_content(study_manifests=False)
     theory = extract_theory_cnf(content)
     theory = replace(theory, zfc_clauses=irredundant_prefix(theory.zfc_clauses))
-    branches = [([], list(theory.all_props))]
+    # The other properties stay in the theory and are never selected.
+    counted = sorted(content.counted_properties)
+    branches = [([], counted)]
     if args.state:
         state = json.loads(args.state.read_text())
-        if set(state["order"]) != set(theory.all_props):
+        if set(state["order"]) != set(counted):
             parser.error("the checkpoint has different properties")
         branches = [(names(state["order"], mask), names(state["order"], rest))
                     for mask, rest in state["stack"]]
@@ -62,7 +64,7 @@ def main():
             if args.common and r.full:
                 entry["common"] = sorted(set(r.full[0]).intersection(*r.full))
             report.append(entry)
-        print(json.dumps({"properties": len(theory.all_props), "regimes": len(search.regimes),
+        print(json.dumps({"properties": len(counted), "regimes": len(search.regimes),
                           "denied": args.deny, "rows": len(search.rows), "branches": report}, indent=2))
 
 

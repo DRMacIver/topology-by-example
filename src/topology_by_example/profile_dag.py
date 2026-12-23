@@ -4067,14 +4067,9 @@ def assess_global_bounds(
     run_unary_and_sum_closure: bool = False,
     run_profile_families: bool = False,
     count_strata: bool = True,
-    count_collapsed: bool | None = None,
     closure_cap: int = 500_000,
 ) -> GlobalBoundsReport:
-    """Compute exact global #SAT bounds, symbolic SCC reductions, strata, and witness lower bounds.
-
-    ``count_collapsed`` requests a separate count of the rows each reduction collapses (by
-    default on at most 100 properties). They are informative, but the bounds do not need them.
-    """
+    """Compute exact global #SAT bounds, symbolic SCC reductions, strata, and witness lower bounds."""
     t0 = time.perf_counter()
     t_props = tuple(target_props)
     th = theory if theory is not None else extract_theory_cnf(c)
@@ -4129,8 +4124,7 @@ def assess_global_bounds(
     try:
         if run_symbolic_reductions and eng is not None:
             reductions = discover_symbolic_reductions(
-                eng, t_props,
-                count_collapsed=len(t_props) <= 100 if count_collapsed is None else count_collapsed,
+                eng, t_props, count_collapsed=(len(t_props) <= 100)
             )
             if reductions:
                 extra_blocks = [r.blocking_clause for r in reductions]

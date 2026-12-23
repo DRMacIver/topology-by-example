@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import subprocess
@@ -31,6 +32,7 @@ from topology_by_example.profile_dag import (
 from topology_by_example.scoring import (
     DEFAULT_BOUNTIES_REL,
     DEFAULT_CATALOGUE_BOUNTIES_REL,
+    DEFAULT_PROPERTIES_REL,
     DEFAULT_ROW_AWARDS_REL,
     DEFAULT_SNAPSHOTS_REL,
     POINTS_PER_BIT,
@@ -79,7 +81,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         return 1
     if admit:
         print("To admit at next snapshot: " + ", ".join(admit))
-    if pending := sorted(set(c.properties).difference(tracked, admit)):
+    if pending := sorted(set(c.counted_properties).difference(tracked, admit)):
         print("Awaiting scoring review: " + ", ".join(pending))
     snap_ids = [s.id for s in snaps]
     if len(snap_ids) != len(set(snap_ids)):
@@ -221,9 +223,27 @@ def cmd_diff(args: argparse.Namespace) -> int:
     return 0
 
 
+def _measured_inputs() -> str:
+    """Fingerprint the content, the history and the code, which the commit does not determine
+    in a working tree with changes."""
+    root = Path(__file__).resolve().parent.parent
+    digest = hashlib.sha256()
+    paths = [root / DEFAULT_SNAPSHOTS_REL, root / DEFAULT_PROPERTIES_REL,
+             root / "notes/open-problems-survey/catalogue.json", Path(__file__).resolve()]
+    for directory, suffixes in (("content", {".md", ".yaml"}), ("data/open-problems/solutions", {".yaml"}),
+                                ("lean/TopologyByExample/OpenProblems", {".lean"}),
+                                ("src/topology_by_example", {".py", ".txt"}), ("rust", {".rs", ".toml", ".lock"})):
+        paths += (p for p in (root / directory).rglob("*")
+                  if p.suffix in suffixes and "target" not in p.relative_to(root).parts)
+    for path in sorted(paths):
+        digest.update(f"{path.relative_to(root)}\0".encode())
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
 def _part_provenance(commit: str, history: list) -> dict:
     """What all parts of one snapshot must have in common."""
-    return {"commit": commit, "previous": history[-1].id if history else None}
+    return {"commit": commit, "previous": history[-1].id if history else None, "inputs": _measured_inputs()}
 
 
 def cmd_snapshot_part(args: argparse.Namespace) -> int:
@@ -235,10 +255,11 @@ def cmd_snapshot_part(args: argparse.Namespace) -> int:
         if args.list:
             print(json.dumps(measured.part_names()))
             return 0
+        provenance = _part_provenance(args.commit or _git_head_short(), history)
         result = measured.measure_part(args.part)
     out = Path(args.out_dir) / f"{args.part}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    record = _part_provenance(args.commit or _git_head_short(), history) | {"part": args.part, "result": result}
+    record = provenance | {"part": args.part, "result": result}
     out.write_text(json.dumps(record), encoding="utf-8")
     print(f"Wrote {out}")
     return 0
@@ -249,8 +270,13 @@ def _load_parts(directory: str, commit: str, history: list) -> dict:
     parts = {}
     for path in sorted(Path(directory).rglob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
-        if {key: record[key] for key in expected} != expected:
-            raise ValueError(f"{path} was not measured from {expected}")
+        if not isinstance(record, dict) or not {"part", "result", *expected} <= record.keys():
+            raise ValueError(f"{path} is not a measured part")
+        for key, value in expected.items():
+            if record[key] != value:
+                raise ValueError(f"{path} was measured with {key} {record[key]!r}, not {value!r}")
+        if record["part"] in parts:
+            raise ValueError(f"part {record['part']!r} was measured twice")
         parts[record["part"]] = record["result"]
     return parts
 
@@ -270,8 +296,8 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
     if args.append and any(s.id == args.id for s in history):
         print(f"ERROR: snapshot {args.id!r} already exists", file=sys.stderr)
         return 1
-    if args.parts and (args.no_all or args.no_closure or args.no_studies):
-        print("ERROR: measured parts always cover a whole snapshot", file=sys.stderr)
+    if args.parts and (args.no_all or args.no_closure or args.no_studies or args.closure_cap != 300_000):
+        print("ERROR: measured parts always cover a whole snapshot with the default cap", file=sys.stderr)
         return 1
     try:
         tracked, admit = scoring_properties(c, history)
@@ -310,7 +336,7 @@ def cmd_suggest_bounties(args: argparse.Namespace) -> int:
     c = load_content()
     th = extract_theory_cnf(c)
     rows_cache = precompute_space_rows(c)
-    slice_ids = [args.slice] if args.slice else sorted(c.slices)
+    slice_ids = [args.slice] if args.slice else sorted(k for k, s in c.slices.items() if not s.in_progress)
     with OperatorEngine(c, th) as eng:
         for sid in slice_ids:
             s = c.slices[sid]

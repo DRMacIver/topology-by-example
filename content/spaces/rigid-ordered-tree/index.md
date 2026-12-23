@@ -2,6 +2,8 @@
 name: Rigid ordered tree
 aliases: []
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Spaces.OrderedTree.X
   module: TopologyByExample.Spaces.RigidTreeProperties

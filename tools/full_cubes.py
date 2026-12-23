@@ -101,7 +101,7 @@ def main():
         if args.replay:
             certificate = json.loads(args.replay.read_text())
         else:
-            properties = args.within or theory.all_props
+            properties = args.within or sorted(c.counted_properties)
             if set(properties) - theory.var.keys():
                 parser.error("unknown search property")
             groups = ()
@@ -160,7 +160,8 @@ def main():
                 if pool is not None:
                     report["sums"] = sat.extensions(pool, cube, laws, deferred)
                 report["frontier"] = sat.probe(neutral, samples=args.samples, seed=args.seed,
-                                               pairs=args.pairs, exact=args.exact_bound)
+                                               pairs=args.pairs, exact=args.exact_bound,
+                                               properties=c.counted_properties)
                 pending = report["frontier"]["pending"]
                 parked = [p for p in pending if any(set(d) <= neutral.keys() | {p} for d in deferred)]
                 report["frontier"]["deferred"] = parked

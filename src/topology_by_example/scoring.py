@@ -36,7 +36,7 @@ This module implements the combinatorial bounds-and-scoring infrastructure for
      to 1.0 when the reverse edge closes the SCC).
 
 2. **Reviewed property admissions (`score_award_interval`)**:
-   The public bounds cover every property. Awards track the reviewed set in
+   The public bounds cover every counted property. Awards track the reviewed set in
    data/bounds-history/properties.yaml. An admission measures the same theory
    on both sets. Progress on the old set earns credit, and the new measurement
    starts the next comparison. Dates never affect the score. A change of
@@ -99,9 +99,10 @@ POINTS_PER_BIT: int = 3_000
 #: Compatibility alias for the primary scoring rate.
 POINTS_PER_BIT_MAIN: int = POINTS_PER_BIT
 
-#: Row cap for enumerating a study's candidate rows in a bounds snapshot. It must exceed every
-#: study's U: a truncated enumeration drops witnesses and the partial-profile and meta-DAG
-#: counts. Both enumerations in :meth:`SnapshotMeasurement._measure_study` use it.
+#: Row cap for enumerating a study's candidate rows in a bounds snapshot. It must exceed the U
+#: of every study not marked ``in_progress`` (those are skipped): a truncated enumeration drops
+#: witnesses and the partial-profile and meta-DAG counts. Both enumerations in
+#: :meth:`SnapshotMeasurement._measure_study` use it.
 STUDY_ROW_CAP: int = 10_000
 
 #: Default repository data paths (relative to repo root).
@@ -518,6 +519,8 @@ def scoring_properties(
         raise ValueError("cannot readmit an initial scoring property")
     if missing := approved.difference(c.properties):
         raise ValueError(f"missing scoring properties: {sorted(missing)}")
+    if uncounted := approved.difference(c.counted_properties):
+        raise ValueError(f"scoring properties marked 'counted: false': {sorted(uncounted)}")
     variables = {pid: i for i, pid in enumerate(initial, 1)}
     for pid, entry in zip(additions, entries):
         review = entry.get("review")
@@ -617,16 +620,47 @@ def save_bounds_history(snapshots: Sequence[BoundsSnapshot], path: Path | str) -
     )
 
 
-def _measure_pending(th: TheoryCNF, eng: OperatorEngine, props: tuple[str, ...],
-                     closure_rows: Iterable[int] = ()) -> dict[str, int] | None:
-    """Count the rows outside the cubes found of rows pending T0 rows, or None without cubes.
+@dataclass(frozen=True)
+class PendingCount:
+    """What it takes to count the pending rows of a scope once its lower bounds are known.
 
-    ``elsewhere`` is how many of the witnessed ``closure_rows`` lie outside every cube.
+    ``None`` stands for a search that found no cube of pending rows.
+    """
 
-    Rows that the transfer theorems exclude outright are not pending, and are not counted. At
-    this scale the search finds only an arbitrary sample of them, which would make the bounds
-    drift between snapshots without any new theorem. The few that share a cube with pending rows
-    are counted with them, since they are resolved too.
+    #: Rows outside every cube of pending rows, in ZFC and in some context.
+    outside_zfc: int
+    outside_cons: int
+    #: Witnessed rows known to lie outside every cube.
+    witnessed_outside: int
+
+    def subtract(self, plain: ScopeBounds) -> ScopeBounds:
+        """Take the unwitnessed rows resolved pending T0 rows off both upper bounds.
+
+        A witnessed row counts in the lower bound, so it must stay in the upper one. Of the
+        ``L`` witnessed rows, ``witnessed_outside`` are known not to be resolved this way. The
+        others might be, and are left in place. The difference is negligible when ``L`` is far
+        below ``U``.
+        """
+        def settled(upper: int, outside: int, lower: int) -> int:
+            return max(0, upper - outside - max(0, lower - self.witnessed_outside))
+
+        pending = settled(plain.u_zfc, self.outside_zfc, plain.l_zfc_eff)
+        # The consistent rows are a subset, so nothing pending in ZFC means nothing here.
+        pending_cons = pending and settled(plain.u_cons, self.outside_cons, plain.l_cons_eff)
+        return replace(
+            plain, pending_rows=pending, collapsed_rows=pending,
+            u_zfc_reduced=plain.u_zfc - pending, u_cons_reduced=plain.u_cons - pending_cons,
+        )
+
+
+def count_pending(th: TheoryCNF, eng: OperatorEngine, props: tuple[str, ...],
+                  witnessed: Iterable[int] = ()) -> PendingCount | None:
+    """Search for cubes of pending rows, and count what they leave.
+
+    Rows that the transfer theorems exclude outright are not pending, and stay in the bounds.
+    At this scale the search finds only an arbitrary sample of them, which would make the
+    bounds drift between snapshots without any new theorem. The few that share a cube with
+    pending rows are counted with them, since they are resolved too.
     """
     cubes = pending_cubes(eng, props)
     if not cubes.pending:
@@ -636,37 +670,17 @@ def _measure_pending(th: TheoryCNF, eng: OperatorEngine, props: tuple[str, ...],
     bit = {th.var[p]: 1 << i for i, p in enumerate(props)}
     settled = {(sum(bit[abs(lit)] for lit in cl), sum(bit[-lit] for lit in cl if lit < 0))
                for cl in cubes.pending}
-    return {
-        "uncovered_zfc": th.count_zfc(proj, extra_clauses=cubes.pending)[0],
-        "uncovered_cons": th.count_all_conditional_union(proj, extra_clauses=cubes.pending)[0],
-        "elsewhere": sum(
-            all(row & mask != values for mask, values in settled) for row in closure_rows
+    return PendingCount(
+        outside_zfc=th.count_zfc(proj, extra_clauses=cubes.pending)[0],
+        outside_cons=th.count_all_conditional_union(proj, extra_clauses=cubes.pending)[0],
+        witnessed_outside=sum(
+            all(row & mask != values for mask, values in settled) for row in witnessed
         ),
-    }
-
-
-def _settle_pending(plain: ScopeBounds, waiting: Mapping[str, int] | None) -> ScopeBounds:
-    """Take the unwitnessed rows resolved pending T0 rows off both upper bounds.
-
-    ``waiting`` is the result of :func:`_measure_pending`.
-
-    A witnessed row counts in the lower bound, so it must stay in the upper one. Of the ``L``
-    witnessed rows, some are known not to be resolved this way (``elsewhere``). The others might
-    be, and are left in place. The difference is negligible when ``L`` is far below ``U``.
-    """
-    if waiting is None:
-        return replace(plain, pending_rows=0)
-
-    def settled(upper: int, uncovered: int, lower: int) -> int:
-        return max(0, upper - uncovered - max(0, lower - waiting["elsewhere"]))
-
-    pending = settled(plain.u_zfc, waiting["uncovered_zfc"], plain.l_zfc_eff)
-    # The consistent rows are a subset, so nothing pending in ZFC means nothing here.
-    pending_cons = pending and settled(plain.u_cons, waiting["uncovered_cons"], plain.l_cons_eff)
-    return replace(
-        plain, pending_rows=pending, collapsed_rows=pending,
-        u_zfc_reduced=plain.u_zfc - pending, u_cons_reduced=plain.u_cons - pending_cons,
     )
+
+
+def _with_pending(plain: ScopeBounds, count: PendingCount | None) -> ScopeBounds:
+    return count.subtract(plain) if count else replace(plain, pending_rows=0)
 
 
 def _sum_part_names() -> tuple[str, ...]:
@@ -687,7 +701,8 @@ class SnapshotMeasurement:
                  tracked: Sequence[str] | None = None, admit: Sequence[str] = (),
                  include_all: bool = True, include_closure: bool = True,
                  include_studies: bool = True, closure_cap: int = 300_000) -> None:
-        all_ids = tuple(sorted(c.properties))
+        # Uncounted properties stay in the theory and are projected away from every count.
+        all_ids = tuple(sorted(c.counted_properties))
         old = tuple(sorted(tracked)) if tracked is not None else all_ids
         active = tuple(sorted((*old, *admit)))
         self.pending = tuple(sorted(set(all_ids).difference(active)))
@@ -705,12 +720,12 @@ class SnapshotMeasurement:
         self.include_closure = include_closure
         self.include_studies = include_studies
         self.closure_cap = closure_cap
-        self.scopes: dict[str, tuple[str, ...]] = {}
-        #: Projections of the sums to try besides the full one of each scope.
-        self.keep_sets: dict[str, list[tuple[str, ...]]] = {}
         #: Whether this is the first snapshot to count pending rows (``before_recount``).
         self.recounted = (include_all and previous is not None
                           and previous.scoring_bounds.pending_rows is None)
+        self.scopes: dict[str, tuple[str, ...]] = {}
+        #: Projections of the sums to try besides the full one of each scope.
+        self.keep_sets: dict[str, list[tuple[str, ...]]] = {}
         self._parts: dict[str, Any] | None = None
         self._plain: dict[str, ScopeBounds] = {}
         self._engine: OperatorEngine | None = None
@@ -762,14 +777,14 @@ class SnapshotMeasurement:
         names = ["main", *(["studies"] if self.include_studies else [])]
         for scope in self.scopes:
             names.append(f"{scope}-counts")
-            if self._counts_waiting(scope):
-                names.append(f"{scope}-waiting")
+            if self._counts_pending(scope):
+                names.append(f"{scope}-pending")
             if self.include_closure:
                 names += [f"{scope}-sums-{part}" for part in _sum_part_names()]
         return names
 
-    def _counts_waiting(self, scope: str) -> bool:
-        """The preceding property set is measured by the preceding method."""
+    def _counts_pending(self, scope: str) -> bool:
+        # The old set is measured by the previous method.
         return not (scope == "before" and self.recounted)
 
     def measure_part(self, name: str) -> Any:
@@ -777,11 +792,9 @@ class SnapshotMeasurement:
         if name not in self.part_names():
             raise ValueError(f"unknown snapshot part {name!r}: expected one of {self.part_names()}")
         if name == "main":
-            bounds, closure_rows = self._measure_bounds(self.main_props, main=True)
-            return {"bounds": asdict(bounds),
-                    "waiting": _measure_pending(self.theory, self.engine, self.main_props, closure_rows)}
+            return asdict(self._measure_main())
         if name == "studies":
-            return {sid: asdict(self._measure_study(sid)) for sid in sorted(self.content.slices)}
+            return {sid: asdict(self._measure_study(sid)) for sid in self._study_ids()}
         scope, kind, *rest = name.split("-", 2)
         if kind == "counts":
             props = self.scopes[scope]
@@ -789,8 +802,11 @@ class SnapshotMeasurement:
             # A witness count for a larger main set need not survive projection.
             own = None if subset == self.main_props else self._measure_bounds(subset, main=True)[0]
             return {"bounds": asdict(self._measure_bounds(props)[0]), "main": own and asdict(own)}
-        if kind == "waiting":
-            return _measure_pending(self.theory, self.engine, self.scopes[scope])
+        if kind == "pending":
+            # The operator closure is enumerated on the main properties only, so these scopes
+            # have no list of witnessed rows.
+            count = count_pending(self.theory, self.engine, self.scopes[scope])
+            return count and asdict(count)
         if not has_pyganak():
             raise ValueError("counting sums for a snapshot requires pyganak")
         layout, counts = self._sums(scope, part=rest[0])
@@ -804,43 +820,41 @@ class SnapshotMeasurement:
 
     # -- results -------------------------------------------------------------------------
 
-    def _part(self, name: str) -> Any:
-        return self._parts[name] if self._parts is not None else self.measure_part(name)
-
     @cached_property
     def main(self) -> ScopeBounds:
-        raw = self._part("main")
-        return _settle_pending(ScopeBounds.from_dict(raw["bounds"]), raw["waiting"])
+        if self._parts is not None:
+            return ScopeBounds.from_dict(self._parts["main"])
+        return self._measure_main()
 
     def studies(self) -> dict[str, ScopeBounds]:
         if not self.include_studies:
             return {}
         if self._parts is not None:
             return {sid: ScopeBounds.from_dict(raw) for sid, raw in self._parts["studies"].items()}
-        return {sid: self._measure_study(sid) for sid in sorted(self.content.slices)}
+        return {sid: self._measure_study(sid) for sid in self._study_ids()}
 
     def scope(self, name: str) -> ScopeBounds | None:
         """All bounds on one of the larger scopes, or None if the snapshot does not need it."""
-        if name not in self.scopes:
-            return None
-        plain = self._scope_without_pending(name)
-        if not self._counts_waiting(name):
+        plain = self.plain_scope(name)
+        if plain is None or not self._counts_pending(name):
             return plain
-        return _settle_pending(plain, self._part(f"{name}-waiting"))
+        raw = self._parts[f"{name}-pending"] if self._parts is not None else self.measure_part(f"{name}-pending")
+        return _with_pending(plain, PendingCount(**raw) if raw else None)
 
     def before_recount(self) -> ScopeBounds | None:
-        """The scored bounds by the method before pending rows were counted, if that changed."""
+        """The scoring set by the method used before pending rows were counted."""
         if not self.recounted or "before" in self.scopes:
             return None
-        return self._scope_without_pending("scored" if "scored" in self.scopes else "all")
+        return self.plain_scope("scored" if "scored" in self.scopes else "all")
 
-    def _scope_without_pending(self, name: str) -> ScopeBounds:
-        if name not in self._plain:
+    def plain_scope(self, name: str) -> ScopeBounds | None:
+        """The bounds on a scope without regard to pending rows."""
+        if name in self.scopes and name not in self._plain:
             self._plain[name] = self._combine_scope(name)
-        return self._plain[name]
+        return self._plain.get(name)
 
     def _combine_scope(self, name: str) -> ScopeBounds:
-        raw = self._part(f"{name}-counts")
+        raw = self._parts[f"{name}-counts"] if self._parts is not None else self.measure_part(f"{name}-counts")
         bounds = ScopeBounds.from_dict(raw["bounds"])
         lower = ScopeBounds.from_dict(raw["main"]) if raw["main"] else self.main
         closure = max(bounds.l_zfc_named, lower.l_zfc_eff, bounds.l_zfc_closure or 0)
@@ -879,10 +893,12 @@ class SnapshotMeasurement:
         )
 
     def _measure_bounds(self, props: tuple[str, ...], *, main: bool = False) -> tuple[ScopeBounds, Iterable[int]]:
-        """Everything but the pending rows, the sums and the comparison with the main properties,
-        and the complete rows behind the operator closure."""
+        """The bounds and the rows of the operator closure, if ``main`` asks for it.
+
+        Leaves out the sums, the comparison with the main properties and the pending rows.
+        """
         # Always use the full theory and all space facts. Project the counts,
-        # including conditional contexts, reductions and witness families.
+        # including conditional contexts and witness families.
         rep = assess_global_bounds(
             self.content, props, scope=f"{'main' if main else 'all'}-{len(props)}",
             theory=self.theory, engine=self.engine, space_rows=self.rows,
@@ -890,7 +906,7 @@ class SnapshotMeasurement:
             run_unary_and_sum_closure=main and self.include_closure,
             run_profile_families=self.include_closure, closure_cap=self.closure_cap,
         )
-        return ScopeBounds(
+        plain = ScopeBounds(
             n_props=rep.n_props, u_zfc=rep.u_zfc, u_zfc_reduced=rep.u_zfc,
             u_cons=rep.u_cons, u_cons_reduced=rep.u_cons,
             l_zfc_named=max(rep.l_named_complete_zfc, rep.l_named_distinct_zfc),
@@ -898,7 +914,20 @@ class SnapshotMeasurement:
             l_cons_named=max(rep.l_named_complete_cons, rep.l_named_distinct_cons),
             l_cons_closure=rep.closure_lower_cons(rep.l_closure_zfc or 0),
             backend=rep.backend,
-        ), rep.closure_rows
+        )
+        return plain, rep.closure_rows
+
+    def _measure_main(self) -> ScopeBounds:
+        plain, witnessed = self._measure_bounds(self.main_props, main=True)
+        return _with_pending(plain, count_pending(self.theory, self.engine, self.main_props, witnessed))
+
+    def _study_ids(self) -> list[str]:
+        """The published studies.
+
+        A draft can still have far more candidates than STUDY_ROW_CAP, and its profile DAG would
+        dominate the snapshot. It is tracked once published.
+        """
+        return [sid for sid, s in sorted(self.content.slices.items()) if not s.in_progress]
 
     def _measure_study(self, sid: str) -> ScopeBounds:
         s = self.content.slices[sid]

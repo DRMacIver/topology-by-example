@@ -1,6 +1,8 @@
 ---
 name: 'Countable ordinals with two points at infinity'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "(isEmpty_or_nonempty _).resolve_left fun _ ↦ TopologyByExample.RankExtension.not_locallyCompactSpace inferInstance"}
 lean:
   type: TopologyByExample.RankExtension
   module: TopologyByExample.Spaces.RankExtension
