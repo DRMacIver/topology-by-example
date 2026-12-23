@@ -101,15 +101,16 @@ duplicate copies were replaced by existing library results: countable dense homo
 
 - **Already in the library** when the port was made: separable CDH ⇒ T₁ (`Theorems/CdhSeparation`), the cofinite CDH
   theorem, column refinements (`Theorems/Consolidated/GeneralLayer025`), the free topological groups
-  (`Theorems/Consolidated/FreeGroups`, `Theorems/MarkovFree`), `Spaces/UltrafilterCoherence`, and the swelling lemma
-  of the covering-dimension tools (`Theorems/CoveringDimCountableSum`, `Theorems/CWComplexExclusions`).
+  (`Theorems/Consolidated/FreeGroups`, `Theorems/MarkovFree`), `Spaces/UltrafilterCoherence`, McCord's six-point
+  space (`McCordSixPointTwoSphere` in `Spaces/LeafBundle003`), and the swelling lemma of the covering-dimension tools
+  (`Theorems/CoveringDimCountableSum`, `Theorems/CWComplexExclusions`).
 - **Used by one problem family only**, so that moving them would only relocate code: the coded fan, adaptive
   core-compact, rigid double ultrafilter, dyadic affine Alexandrov, βℕ-branch, supercontinuum pointwise-interior,
-  ultrafilter–cocountable sum, McCord six-point, specializing-point sphere and Sierpiński-tail spaces; approach-space
+  ultrafilter–cocountable sum, specializing-point sphere and Sierpiński-tail spaces; approach-space
   exponentiability; the sine-curve local separating points. A space should move when it gets a content record.
 - **Statement-only definitions** (`CpSpace`, `topSpread`, `topPiWeight`, `openSetCount`, `IsScreenable`, `starPoint`,
   `IsMooreSpace`, `IsWeaklyThetaRefinable`, `TwoWinsG1`, `IsCechComplete`, `AreMutuallySeparated`,
-  `IsLocalSeparatingPoint`, `AreMEquivalent`, `IsMarkovFreeTopGroup`). No library module needs them, and most are in
+  `IsLocalSeparatingPoint`, `AreMEquivalent`, `IsMarkovFreeTopGroup`). No library module needs them, and half are in
   `OpenProblems/Definitions.lean`, on which about 950 modules depend. Move one when a library theorem has to
   mention it.
 
@@ -126,10 +127,9 @@ duplicate copies were replaced by existing library results: countable dense homo
   `FreePGroup` (#794), van Mill's homogeneous Corson compactum (#766), `BetaCofinite` and `ContainsBetaNat` (#799),
   Katětov–Shirota (#790), countably compact minimal groups (#742), `HomeomorphismProfiles` (#784, #796, #808). This
   list is taken from #1741; whether these have reached the library since was not checked.
-- Leads: βℕ (a non-discrete space with a countable dense set of isolated points is not CDH) for TBE-OP-10208, 10702,
-  10787, 10462, 10886, 10887; the five-point semiregular space for 10498 and 9276; McCord's six-point space for
-  10246; a Sierpiński whisker on ℝ for 10680 and 10230. TBE-OP-9111 is not settled by the TbeOp11145 space (it is
-  well-filtered). Whether these problems are still open was not rechecked.
+
+The leads listed here after the first part (TBE-OP-9111, 9276, 10208, 10230, 10246, 10462, 10498, 10680, 10702,
+10787, 10886, 10887) have all been settled since.
 
 This note was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of David R. MacIver,
 who reviews it and is responsible for it. The completion of pass 2 was first written by Antigravity (Google's AI
