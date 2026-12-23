@@ -160,6 +160,10 @@ rules:
 - {rule: 'CN => SP', theorem: TopologyByExample.ConeSpaces.slalomProperty_iff_nullCofinalityAlephOne}
 - {rule: 'C2, NP, ~X => ~T', theorem: TopologyByExample.UniversePrinciple.C2_and_not_X_and_noStrongPPoint_imp_not_T}
 - {rule: 'TF => ~V', theorem: TopologyByExample.UniversePrinciple.TF_imp_not_V}
+- {rule: 'NM => NS', theorem: TopologyByExample.OrdinalCombinatorics.ExistsMartinNSVTower.existsSigmaCentredNSVTower}
+- {rule: 'DP => ~A', theorem: TopologyByExample.UniverseRules.DP_imp_not_A}
+- {rule: 'DP => ~N', theorem: TopologyByExample.UniverseRules.DP_imp_not_N}
+- {rule: 'DP => D', theorem: TopologyByExample.UniverseRules.DP_imp_D}
 - {rule: 'FM => L', theorem: TopologyByExample.OpenProblems.SubOstaszewski.L_of_fillingMartinAxiom}
 - {rule: 'FM => K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.K_of_fillingMartinAxiom}
 - {rule: '~O => SO', theorem: TopologyByExample.existsSubOstaszewskiSpace_of_binarySouslinTree}
@@ -469,6 +473,21 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_miller_noTree_not_millerReaping, profile: realised_miller_noTree_power, also: 'C2, ~MR'}
 - {theorem: TopologyByExample.Forcing.SubOstaszewski.exists_ctm_denseSystem_hechler_qSet, profile: realised_hechler_qset_noTree, also: 'C2, SO'}
 - {theorem: TopologyByExample.Forcing.SubOstaszewski.exists_ctm_denseSystem_tower_qSet, profile: realised_tower_qset_noTree, also: 'C2, SO'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_splitting_not_millerReaping, profile: realised_qSet_splitting, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_splitting_not_millerReaping, profile: realised_qSet_splitting_noSouslin, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_unsplit_not_millerReaping, profile: realised_qSet_unsplit, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_unsplit_not_millerReaping, profile: realised_qSet_unsplit_noSouslin, also: 'C2, ~MR'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_unsplit_tree_not_millerReaping, profile: realised_filterMiller, also: 'C2, ~MR, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_unsplit_tree_not_millerReaping, profile: realised_filterMiller_power, also: 'C2, ~MR, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_unsplit_noTree_not_millerReaping, profile: realised_filterMiller_noTree, also: 'C2, ~MR, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_unsplit_noTree_not_millerReaping, profile: realised_filterMiller_noTree_power, also: 'C2, ~MR, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_splitting_localization_not_millerReaping, profile: realised_qSet_splitting, also: 'C2, ~MR, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_splitting_localization_not_millerReaping, profile: realised_qSet_splitting_noSouslin, also: 'C2, ~MR, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_unsplit_localization_not_millerReaping, profile: realised_qSet_unsplit, also: 'C2, ~MR, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_unsplit_localization_not_millerReaping, profile: realised_qSet_unsplit_noSouslin, also: 'C2, ~MR, LB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_tree_noStrongPPoint, profile: realised_mathias, also: 'C2, NP, BL, MG, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_mathias_tree_noStrongPPoint, profile: realised_mathias_power, also: 'C2, NP, BL, MG, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_mathias_noStrongPPoint, profile: realised_mathias, also: 'C2, NP, BL, MG, SE, ~UC'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}
