@@ -412,8 +412,8 @@ separable first-countable completely regular nonnormal spaces which differ
 only in the Baire property among the nineteen properties. The countable power
 of the [rational line with the $K$-topology](../spaces/k-topology-on-the-rationals/index.md)
 gives two second-countable Hausdorff examples that fail regularity. In both
-cases the Baire example repeats a combination found in ZFC and the other is new
-here. The examples using the [scattered plane with a line collapsed](../spaces/scattered-plane-line-quotient/index.md)
+cases the Baire example repeats a combination found in ZFC above, and the other
+does not. The examples using the [scattered plane with a line collapsed](../spaces/scattered-plane-line-quotient/index.md)
 and [Todorčević's strong S-space](../spaces/todorcevic-strong-s-space/index.md)
 also use the continuum hypothesis.
 
