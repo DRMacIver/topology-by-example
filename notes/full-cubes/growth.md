@@ -3073,6 +3073,13 @@ assignments before the switches, or **214,951,294,196** afterwards.
 Adaptive counting gives **265,956,695,708** with Rust and **281,481,372,496**
 with C++ (70,370,343,124 before switches).
 
+Later results, including those on products of [pseudoradial](../../content/theorems/product-pseudoradial-alexandrov.md)
+and [weakly first countable](../../content/theorems/product-weakly-first-countable-alexandrov.md) spaces
+with Alexandrov spaces, leave 522 distinct terms from the same 546 inputs. The fixed projection
+gives 55,753,306,227 assignments before the switches, or **223,013,224,908** afterwards.
+Adaptive counting gives **273,489,119,888** with Rust and **288,231,140,068**
+with C++ (72,057,785,017 before switches).
+
 ### Counting separately by the H-space property
 
 Use the 99 sum coordinates of the previous calculation together with the
@@ -3151,6 +3158,12 @@ the following counts before the two switches.
 Including the switches gives **371,488,600,532** for the fixed
 projection and **472,134,347,164** for the adaptive C++ calculation.
 The Rust adaptive calculation gives **446,902,244,152** including switches.
+
+After the results on products with Alexandrov spaces, the 1,188 inputs compress to 304 terms
+on the negative side and 603 on the positive side. The fixed projection gives 23,029,273,848 and
+73,838,637,893 before switches, for a total of **387,471,646,964**. Adaptive counting in C++ gives
+26,818,187,018 and 93,403,836,080, for a total of **480,888,092,392**. With Rust the adaptive
+total is 456,539,148,044.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
