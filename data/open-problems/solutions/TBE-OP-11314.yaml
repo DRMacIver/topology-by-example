@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11314
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CantorPairs.rankedTriple0251
+notes: >-
+  Take the two-element subsets of the Cantor set, where a basic neighbourhood of a pair consists
+  of the pairs contained in an open set around it. The pairs contained in a clopen set form a
+  compact regular open set, so the space is locally compact, T₁ and semiregular, hence
+  semi-Hausdorff; it is also compact. The pairs whose members agree in the first n coordinates
+  form dense open sets with empty intersection. The proof uses no hypothesis beyond ZFC. Not
+  claimed as new.
+points: 10
