@@ -1,7 +1,7 @@
 # A set of 35 properties containing a copy of βℕ
 
 **Of the sets of 35 we found, this is the closest to being a full cube. It lacks two spaces.** Neither is known to exist in ZFC,
-and neither has been ruled out. Work on them stopped on 22 December 2026.
+and neither has been ruled out. The results below give necessary conditions on any solution.
 
 Take the [34-cube with countable tightness](../tight-h34.json), drop
 [countable tightness](../../../content/properties/countable-tightness.md) and add
@@ -38,13 +38,26 @@ connected and have the neutral value at each of the 33 properties except the one
 | (a) | not pseudoradial | no copy of βℕ, k₂, α₄, coherent, semiregular, density at most 𝔠, countable π-character, finitely many orbits |
 | (b) | contains a copy of βℕ | pseudoradial, k₂, α₄, coherent, semiregular, density at most 𝔠, countable π-character, finitely many orbits |
 
+## Restrictions on (b)
+
+A [count of regular open sets inside each orbit](dense-beta.md) shows that
+every copy of βℕ must be non-dense. Semiregularity and the finite orbit
+condition also force uncountable π-weight, hence nonseparability given the
+countable π-character. In addition, the
+[Kolmogorov quotient bound](../../../content/theorems/kolmogorov-quotient-orbit-bound.md)
+rules out $R_0$ since finite dimension is required. Indeed, an embedded
+copy of βℕ would yield $2^{\mathfrak c}$ distinguishable points.
+
+These restrictions and the analysis of the chain space were added by
+Codex (OpenAI GPT-6) working under the direction of Evgenii Pavlov.
+
 ## What is known
 
 | Space | Assumption | Result | Status |
 |---|---|---|---|
 | (a) | 𝔰 < 𝔟 | [it exists](not-pseudoradial.md) | paper, checked |
 | (a) | CH | [a criterion, and a partial exclusion](not-pseudoradial-ch.md) for spaces built by it; undecided | paper, the exclusion not checked separately |
-| (b) | none | [a space](../../../lean/TopologyByExample/OpenProblems/Resolved/BetaNatPseudoradial.lean) that contains βℕ and is pseudoradial and α₄, not checked for the other properties | Lean |
+| (b) | none | the [chain space](chain-properties.md) contains βℕ and is pseudoradial, α₁, Baire and pseudocompact with countable π-weight. It fails semiregularity and has infinitely many orbits | Lean |
 | (b) | CH | [a space with five orbits](five-orbits-ch.md) that is not coherent | paper, checked |
 | (b) | CH | [a coherent space](coherent-ch.md) with infinitely many orbits when built from βℕ | paper, checked |
 
