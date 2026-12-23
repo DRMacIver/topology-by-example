@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11722
+resolution: proved
+date: '2026-12-22'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.CompletelyNormalUnions.generalObstructionRowMUA11722
+notes: >-
+  Take the wedge of the plane with rational pairs removed, which is not σ-compact, and the
+  sequence porcupine over the real line, which is σ-compact but fails the countable chain
+  condition. The other properties pass from the summands to the wedge. The statement holds in
+  ZFC, so no model of set theory excludes such spaces. The proof uses no hypothesis beyond
+  ZFC. Both summands were already in the library. Not claimed as new.
+points: 10
