@@ -9,6 +9,7 @@ rules:
 - {rule: '~Hu => ~K', kind: lean, checked: true, source: 'not_perfectlyNormal_of_boundingNumber_eq'}
 - {rule: '~O => ~K', kind: paper, checked: true, source: 'section 7, theorem S(a)'}
 - {rule: 'BN, ~O => ~N', kind: paper, checked: true, source: 'section 7, theorem S(b)'}
+- {rule: '~M => ~L', kind: paper, source: 'perfect-normality-6.md, theorem 2.1; not yet read by a second reader'}
 recorded:
 - {property: N, fails: ['2', '3', 5b, '9', 9a, 9b, 9c, 9d, 9e, '13', 13a, B1], kind: paper, checked: true, source: 'section 2'}
 - {property: N, fails: ['11', 11a], kind: paper, checked: true, source: 'section 5'}
