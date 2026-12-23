@@ -40,4 +40,4 @@ This set is open if $n=0$ or $\varepsilon\le t_n$. For $n=0$ this is clear. If $
 
 So the theorem on [pairs of points near closed sets](../../theorems/pairs-of-points-near-closed-sets.md) gives the pairs in the definition.
 
-The spaces of the family are [Hausdorff](values/t2.md), [second countable](values/second-countable.md) and [semiregular](values/semiregular.md). They are [path connected](values/path-connected.md) and [locally path connected](values/locally-path-connected.md), but [strongly connected](values/strongly-connected.md). They have a [countable subset whose complement is totally disconnected](values/has-countable-dispersion-set.md).
+The spaces of the family are [Hausdorff](values/t2.md), [second countable](values/second-countable.md) and [semiregular](values/semiregular.md). They are [path connected](values/path-connected.md) and [locally path connected](values/locally-path-connected.md), and yet they are [strongly connected](values/strongly-connected.md). They have a [countable subset whose complement is totally disconnected](values/has-countable-dispersion-set.md).
