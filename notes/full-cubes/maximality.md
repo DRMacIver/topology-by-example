@@ -1,8 +1,8 @@
 # The known 34-cubes are maximal
 
 There are [sixty 34-cubes](torsion.md#sixty-projections-of-one-family) that come from the
-[orbit construction](growth.md#the-h-space-extension-to-34). No property recorded here can be
-added to any of them. Assuming the consistency of the Proper Forcing Axiom, the same holds
+[orbit construction](growth.md#the-h-space-extension-to-34). None of the 312 counted
+properties can be added to any of them. Assuming the consistency of the Proper Forcing Axiom, the same holds
 for a further [twelve 34-cubes](#twelve-cubes-with-countable-tightness). The witnesses
 themselves all work in ZFC.
 

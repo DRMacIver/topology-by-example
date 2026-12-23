@@ -30,6 +30,8 @@ def test_weight_exclusions(real_content, certificate):
     known = maximal_cubes.theorems(real_content)
     assert all(known.keys() >= set(e["theorems"]) for e in more)
     assert maximal_cubes.check(real_content, certificate + more, family) == []
+    fresh = maximal_cubes.weight_supplement(real_content, certificate)
+    assert maximal_cubes.check(real_content, certificate + fresh, family) == []
 
 
 @pytest.mark.integration

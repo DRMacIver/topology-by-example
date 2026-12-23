@@ -128,7 +128,8 @@ def _search(content, todo, axioms, rng, tries):
     """Find excluded sign patterns by random assignments, giving up on a property after `tries`."""
     known = theorems(content, axioms)
     keys = sorted(known)
-    props = sorted(content.counted_properties)
+    # The theorems may pass through uncounted properties.
+    props = sorted(content.properties)
     index = {p: i for i, p in enumerate(props, 1)}
     lits = [[index[p] if v else -index[p] for p, v in sorted(known[key])] for key in keys]
     found, left = [], set()
