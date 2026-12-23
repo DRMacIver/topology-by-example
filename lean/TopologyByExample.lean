@@ -5611,6 +5611,7 @@ public import TopologyByExample.Theorems.BoundedLocalization.CoherentPermutation
 public import TopologyByExample.Theorems.BoundedLocalization.RemainderSlaloms
 public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.DenseGraphNormal
+public import TopologyByExample.Theorems.IndependentSplitting.Basic
 public import TopologyByExample.Theorems.LindelofCones.Coordinates
 public import TopologyByExample.Theorems.LindelofCones.Tower
 public import TopologyByExample.Theorems.OpenColouring.BoundingNumber
