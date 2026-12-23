@@ -148,11 +148,12 @@ def Discrete (hg : IsGeneric R G) (hg' : IsGeneric R G') (ha : a ∈ aleph2In M.
 /-- An unused set of at most the first uncountable cardinal many slots
 can be reassigned to discrete coordinates. -/
 structure Symmetry : Prop where
-  /-- A support bound for preparation conditions and for the patterns
-  at any fixed proper cut. -/
-  move : ∃ D ∈ M.carrier, (∀ p ∈ R.P, apply D p ⊆ aleph2In M.carrier ∧
+  /-- Support bounds for preparation conditions and for patterns at
+  long limit cuts closed under the supports of the horizontal names. -/
+  move : ∃ f ∈ M.carrier, ∃ D ∈ M.carrier, (∀ p ∈ R.P, apply D p ⊆ aleph2In M.carrier ∧
     HasInjectionIn M.carrier (apply D p) (aleph1In M.carrier)) ∧
     ∀ G, ∀ hg : IsGeneric R G, ∀ a, ∀ ha : a ∈ aleph2In M.carrier,
+      (∀ j ∈ a, apply f j ∈ a) → Limit a → ¬Short M.carrier a →
       ∃ F ∈ (M.extend R hg).carrier,
         (∀ t ∈ ((s.layout hg).pat (s.index hg ha)).P,
           apply F t ⊆ aleph2In M.carrier \ a ∧
