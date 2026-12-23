@@ -68,6 +68,7 @@ principles:
 - {code: WB, name: Borel guesses are missed, lean: BorelGuessesMissed, model: BorelGuessesMissedIn.exists_sentence}
 - {code: SN, name: a node system without convergent sequences, lean: IndependentSplitting.SequenceFreeNodes, model: SequenceFreeNodesIn.exists_sentence}
 - {code: CL, name: the compact L-space principle, lean: CompactLSpaces.CompactLSpacePrinciple, model: CompactLSpaceIn.exists_sentence}
+- {code: FT, name: a traced filtration of the reals, lean: SetTheory.TracedFiltration, model: TracedFiltrationIn.exists_sentence}
 - {code: IS, name: independent splitting along nodes, lean: UniversePrinciple.IS, model: IndependentSplittingIn.exists_sentence}
 - {code: GK, name: the colouring principle of Gruenhage and Koszmider, lean: CoherentNormality.ColouringPrinciple, model: ColouringPrincipleIn.exists_sentence}
 - {code: SE, name: the separation principle, lean: CoherentNormality.SeparationPrinciple, model: SeparationPrincipleIn.exists_sentence}
@@ -147,6 +148,7 @@ rules:
 - {rule: 'SE => F', kind: lean}
 - {rule: 'NE, C2 => ~MB', kind: lean}
 - {rule: 'IS, ~BN => ~I', kind: lean}
+- {rule: 'FT, R => ~Tr', kind: lean}
 - {rule: 'X => WB', kind: lean}
 - {rule: 'WB => E', kind: lean}
 - {rule: 'WB, ~O => ~N', kind: lean}

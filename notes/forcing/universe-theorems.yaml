@@ -253,6 +253,7 @@ rules:
 - {rule: 'Co => K', theorem: TopologyByExample.UniverseProperty.Co_imp_K}
 - {rule: 'Co => Hp', theorem: TopologyByExample.UniverseProperty.Co_imp_Hp}
 - {rule: 'IS, ~BN => ~I', theorem: TopologyByExample.UniversePrinciple.IS_imp_not_I}
+- {rule: 'FT, R => ~Tr', theorem: TopologyByExample.SetTheory.TracedFiltration.not_tr}
 - {rule: 'X => WB', theorem: TopologyByExample.UniverseRules.X_imp_borelGuessesMissed}
 - {rule: 'WB => E', theorem: TopologyByExample.UniverseRules.borelGuessesMissed_imp_E}
 - {rule: 'WB, ~O => ~N', theorem: TopologyByExample.UniverseRules.borelGuessesMissed_not_O_imp_not_N}
@@ -751,6 +752,23 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_noTree_smallHitting, profile: realised_hechler_qset_noTree, also: 'C2, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_qset_not_hitting, profile: realised_hechler_qset_tree, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_hechler_qset_not_hitting, profile: realised_hechler_qset_noTree, also: 'C2, ~HS'}
+- {theorem: TopologyByExample.Forcing.realised_hechler_tree_compactDenseSystem, profile: realised_hechler, also: 'C2, CD, SH'}
+- {theorem: TopologyByExample.Forcing.realised_hechler_tree_compactDenseSystem, profile: realised_hechler_power, also: 'C2, CD, SH'}
+- {theorem: TopologyByExample.Forcing.realised_hechler_noTree_compactDenseSystem, profile: realised_hechler_noTree, also: 'C2, CD, SH'}
+- {theorem: TopologyByExample.Forcing.realised_hechler_noTree_compactDenseSystem, profile: realised_hechler_noTree_power, also: 'C2, CD, SH'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_tree_compactDenseSystem, profile: realised_mathias, also: 'C2, CD, NP, BL, MG'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_tree_compactDenseSystem, profile: realised_mathias_power, also: 'C2, CD, NP, BL, MG'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_noTree_compactDenseSystem, profile: realised_mathias_noTree, also: 'C2, CD, NP, BL, MG'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_noTree_compactDenseSystem, profile: realised_mathias_noTree_power, also: 'C2, CD, NP, BL, MG'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_cohen_tree_compactDenseSystem, profile: realised_all_large, also: 'C2, CD, NP, MG'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_cohen_tree_compactDenseSystem, profile: realised_all_large_power, also: 'C2, CD, NP, MG'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_cohen_noTree_compactDenseSystem, profile: realised_all_large_noTree, also: 'C2, CD, NP, MG'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_cohen_noTree_compactDenseSystem, profile: realised_mathias_cohen_noTree_power, also: 'C2, CD, NP, MG'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_tree_tracedFiltration, profile: realised_cohen, also: 'C2, FT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_tree_tracedFiltration, profile: realised_cohen_power, also: 'C2, FT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noSouslin_cohen_tracedFiltration, profile: realised_noSouslin_cohen, also: 'C2, FT'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_splittingNumberSmall_freeOrBounded, profile: realised_all_large_noTree, also: 'SL, FB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_noTree_freeOrBounded, profile: realised_noSouslin_narrow, also: 'C2, FB'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

@@ -78,3 +78,9 @@ variants:
   kind: paper
   checked: true
   source: property-I-8.md Theorem 34 (cell 3, uncountable Q-set, with a Souslin tree)
+# Sealing by names for a coherent Souslin tree (property-I-9.md, section 1). One reader only.
+- id: sealed-names-plain-tree
+  values: '~BN, ~X, ~D, ~C, Hu, Me, ~R, M, E, Z, ~Co, ~O, ~Pa, C2, ~I'
+  kind: paper
+  checked: true
+  source: 'INACCESSIBLE CARDINAL: property-I-9.md Theorem 40 (cell 2B, plain, with a Souslin tree)'

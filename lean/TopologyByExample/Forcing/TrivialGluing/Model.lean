@@ -13,9 +13,9 @@ import TopologyByExample.Forcing.Internal.Selector
 # Gluing countably many partial functions in a transitive model
 
 The gluing theorem of `TopologyByExample.Forcing.TrivialGluing.Core`, for a set of partial functions
-in a transitive model `N` of ZFC and a sequence of partial functions in `N`. All hypotheses concern the
-sets of natural numbers in `N` only, and the relation obtained is in `N`. The model need not
-be countable, and no generic set is used.
+in a transitive model `N` of ZFC and a sequence of partial functions in `N`. All hypotheses concern
+the sets of natural numbers in `N` only, and the relation obtained is in `N`. The model need not be
+countable, and no generic set is used.
 
 * `exists_sequence_real`, `exists_greedy_real`: sequences in `N` of sets of natural numbers with a
   given definable property, and of natural numbers chosen step by step.
