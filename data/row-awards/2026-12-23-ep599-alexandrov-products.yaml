@@ -1,0 +1,16 @@
+id: 2026-12-23-ep599-alexandrov-products
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-23-1850-47be1f978
+head_snapshot: 2026-12-23-1901-5d66b6055
+delta_bits_mature: 0.002068
+points: 6
+commit: 5d66b6055
+notes: >-
+  Evgenii Pavlov directed the pseudoradial and weakly first countable product
+  transfers in #1740. These supplied all changes to the counting inputs between
+  the two measurements.
