@@ -1610,6 +1610,13 @@ public import TopologyByExample.Forcing.Universe.RealisedSacks
 public import TopologyByExample.Forcing.Universe.RealisedSouslinFree
 public import TopologyByExample.Forcing.Universe.Rows
 public import TopologyByExample.Forcing.Universe.Splitting
+public import TopologyByExample.Forcing.Unpredictable.Choose
+public import TopologyByExample.Forcing.Unpredictable.Extend
+public import TopologyByExample.Forcing.Unpredictable.Limit
+public import TopologyByExample.Forcing.Unpredictable.LimitMembership
+public import TopologyByExample.Forcing.Unpredictable.Relation
+public import TopologyByExample.Forcing.Unpredictable.Translate
+public import TopologyByExample.Forcing.Unpredictable.Twin
 public import TopologyByExample.Operators.ChainExtension
 public import TopologyByExample.Operators.ChainExtensionCoherence
 public import TopologyByExample.Operators.ChainExtensionCovers
