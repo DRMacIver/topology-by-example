@@ -5122,6 +5122,7 @@ public import TopologyByExample.Theorems.PerfectRefinements
 public import TopologyByExample.Theorems.PiBases
 public import TopologyByExample.Theorems.PiCharacterTransfers
 public import TopologyByExample.Theorems.PiCharts
+public import TopologyByExample.Theorems.PlanarBaireTransfers
 public import TopologyByExample.Theorems.PlankCovers
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.PointGames
