@@ -1,14 +1,30 @@
 problem_id: TBE-OP-2182
-resolution: consistent
-side: consistent
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.op2182_of_borelConjecture"
-forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
-points: 30
-notes: >-
-  In the Laver model both sides of the equivalence imply Rothberger and thus
-  countability. Both hold on every countable real domain.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.op2182_of_borelConjecture"
+    forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+    points: 30
+    notes: >-
+      In the Laver model both sides of the equivalence imply Rothberger and thus
+      countability. Both hold on every countable real domain.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-23"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.SumLuzinSelections.not_op2182_of_ch"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under CH a Luzin set built with controlled sums is Rothberger and ω-Menger but not
+      ω-Rothberger. Finite unions of members of an open cover turn the ω-Menger property
+      into U_fin(O, Ω), so the two properties do not give S₁(Ω, Ω). With the Laver model
+      this makes the statement independent of ZFC. Not claimed as new.
