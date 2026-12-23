@@ -4,6 +4,8 @@ aliases: [Pointwise function space on the unit interval]
 construction:
   operator: pointwise-function-space
   args: [unit-interval, real-line]
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨⟨ContinuousMap.const _ default⟩⟩"}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace unitInterval ℝ
   module: TopologyByExample.Theorems.CpSeparable

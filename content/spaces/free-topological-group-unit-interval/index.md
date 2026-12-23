@@ -4,6 +4,8 @@ aliases: ['$F([0,1])$']
 construction:
   operator: free-topological-group
   args: [unit-interval]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FreeTopGroup unitInterval
   module: TopologyByExample.Theorems.FreeLindelof

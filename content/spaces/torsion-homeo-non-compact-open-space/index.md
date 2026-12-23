@@ -1,6 +1,8 @@
 ---
 name: Torsion homeomorphism group non-compact-open space
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨by constructor!⟩"}
 lean:
   type: TopologyByExample.Spaces.TorsionHomeoNonCompactOpenSpace.Point
   module: TopologyByExample.Spaces.SparseTwin025

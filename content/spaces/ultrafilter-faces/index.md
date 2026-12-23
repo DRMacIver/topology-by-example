@@ -1,6 +1,8 @@
 ---
 name: Ultrafilter space of finite faces
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨by constructor!⟩"}
 lean:
   type: TopologyByExample.UltrafilterFaces.Space
   module: TopologyByExample.Spaces.UltrafilterFaces

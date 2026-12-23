@@ -321,6 +321,8 @@ deadline unchanged. Push the fix and verify the new head.
    covers the inputs before retrying. Changes to counting code alone can miss the workflow's
    path filters. If no run covers a change affecting the count, dispatch
    `gh workflow run bounds-snapshot.yml --ref main -f force=true`.
+   To test a change to the counting code before it lands, dispatch the workflow on its branch.
+   That run measures and combines every part but publishes nothing.
 2. On an updated checkout run `uv run tools/scoring.py check`, even when the PR queue is empty.
    Queued runs check out `main` when they start. Read the measured commits from the adjacent
    snapshots in [the history](../../data/bounds-history/snapshots.yaml). A single interval can

@@ -1,6 +1,8 @@
 ---
 name: Punctured rows
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.PuncturedRows.Space false
   module: TopologyByExample.Spaces.PuncturedRows

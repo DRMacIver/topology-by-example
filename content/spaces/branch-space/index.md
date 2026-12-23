@@ -1,6 +1,8 @@
 ---
 name: The branch space over ω₁
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "(isEmpty_or_nonempty _).resolve_left fun _ ↦ TopologyByExample.BranchSpace.not_t1Space inferInstance"}
 lean:
   type: TopologyByExample.BranchSpace
   module: TopologyByExample.Spaces.BranchSpace

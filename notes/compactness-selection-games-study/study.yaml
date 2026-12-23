@@ -1,0 +1,31 @@
+id: compactness-selection-games
+name: Compactness and selection games
+status: design
+ambient:
+  - t0
+properties:
+  - t1
+  - kc-space
+  - t2
+  - well-filtered
+  - coherent
+  - closed-retracts
+  - k1-space
+  - k2-space
+  - compact
+  - sigma-compact
+  - lindelof
+  - locally-compact
+  - core-compact
+  - menger
+  - strategically-menger
+  - rothberger
+  - omega-menger
+  - omega-rothberger
+  - omega-choose-groupable
+  - k-lindelof
+  - k-menger
+  - strategically-k-menger
+  - k-rothberger
+  - baire
+  - strongly-choquet

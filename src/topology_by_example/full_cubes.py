@@ -580,8 +580,9 @@ class Frontier(ExitStack):
                 return {"dimension": len(neutral) + len(added), "additions": added,
                         "learned": learned, "checks": checks}
 
-    def probe(self, neutral, *, samples, seed, pairs=False, exact=False):
-        """Screen *all* one-coordinate extensions, including non-sum properties.
+    def probe(self, neutral, *, samples, seed, pairs=False, exact=False, properties=None):
+        """Screen all one-coordinate extensions by ``properties`` (default: the whole theory),
+        including non-sum properties.
 
         Try both signs with the same chosen assignments on the old cube.
         A failed SAT query is conclusive. A survivor still needs constructions.
@@ -596,7 +597,7 @@ class Frontier(ExitStack):
         rows = [{p: v != bool(mask & (1 << i)) for i, (p, v) in enumerate(neutral.items())}
                 for mask in dict.fromkeys(masks)]
         excluded, pending = {}, []
-        for p in self.theory.all_props:
+        for p in self.theory.all_props if properties is None else sorted(properties):
             if p in neutral:
                 continue
             for row in rows:

@@ -1,6 +1,8 @@
 ---
 name: Fan test tree
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "(isEmpty_or_nonempty _).resolve_left fun _ ↦ TopologyByExample.FanTests.Tree.not_lindelof inferInstance"}
 lean:
   type: TopologyByExample.FanTests.Tree
   module: TopologyByExample.Spaces.FanTestTree
