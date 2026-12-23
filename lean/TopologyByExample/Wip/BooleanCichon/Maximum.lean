@@ -85,27 +85,6 @@ theorem forcing (gch : GCH.{u}) (p : Targets.{u} 4) :
   obtain ⟨B, _, hB, hccc, hv⟩ := maximum gch p
   exact ⟨_, hv.poset hccc⟩
 
-/-- All 512 choices of the gaps, including the first gap above ℵ₁,
-occur as different complete subalgebras of a single ccc forcing. -/
-theorem all_patterns (gch : GCH.{u}) :
-    ∃ (B : Type u) (_ : CompleteBooleanAlgebra B),
-      Nontrivial B ∧ BooleanCCC B ∧ ∃ F : Pattern 4 ↪ CompleteSubalgebra B,
-        ∀ e, Realization (F e) (Pattern.targets e gch) := by
-  obtain ⟨e, -, he⟩ := Finset.univ.exists_max_image
-    (fun e : Pattern 4 => (Pattern.targets e gch).c) Finset.univ_nonempty
-  obtain ⟨B, _, hB, hccc, hu⟩ := universal gch (Pattern.targets e gch).c
-  have hh (d : Pattern 4) : ∃ A : CompleteSubalgebra B, Realization A (Pattern.targets d gch) := by
-    obtain ⟨A, -, hv⟩ := hu _ (he d (Finset.mem_univ _)) ∅
-      (by simp)
-    exact ⟨A, hv⟩
-  choose F hF using hh
-  have hi : Function.Injective F := by
-    intro i j hij
-    have h := hF i
-    rw [hij] at h
-    exact (Pattern.embedding gch).injective (h.values.unique (hF j).values)
-  exact ⟨B, inferInstance, hB, hccc, ⟨F, hi⟩, hF⟩
-
 end Cichon
 
 end TopologyByExample.Forcing
