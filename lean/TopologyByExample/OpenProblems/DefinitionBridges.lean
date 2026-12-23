@@ -18,6 +18,7 @@ proves the equivalences, so that results proved in the library about the library
 the catalogue statements:
 
 * `IsMonotonicallyNormal X ↔ MonotonicallyNormalSpace X`;
+* `IsMengerSpace X ↔ SelectionPrinciples.Menger X`;
 * `IsHurewiczSpace X ↔ SelectionPrinciples.Hurewicz X`;
 * `CpSpace X ≃ₜ PointwiseFunctionSpace X ℝ`.
 
@@ -45,6 +46,19 @@ theorem isMonotonicallyNormal_iff_monotonicallyNormalSpace :
   · intro h
     obtain ⟨m, hm, hsep⟩ := h.operator
     exact ⟨h.toT1Space, m, hm, fun x y U V hU hx hV hy h' ↦ hsep x U hU hx y V hV hy h'⟩
+
+/-- The catalogue's Menger property is the library's `SelectionPrinciples.Menger`. -/
+theorem isMengerSpace_iff_menger : IsMengerSpace X ↔ SelectionPrinciples.Menger X := by
+  classical
+  constructor
+  · intro hh U hU
+    obtain ⟨F, hF, hcover⟩ := hh U hU
+    refine ⟨fun n ↦ (hF n).1.toFinset, ?_, ?_⟩
+    · simpa only [Set.Finite.coe_toFinset] using fun n ↦ (hF n).2
+    · simpa only [Set.Finite.coe_toFinset] using hcover
+  · intro hh U hU
+    obtain ⟨F, hF, hcover⟩ := hh U hU
+    exact ⟨fun n ↦ ↑(F n), fun n ↦ ⟨(F n).finite_toSet, hF n⟩, hcover⟩
 
 /-- The catalogue's Hurewicz property is the library's `SelectionPrinciples.Hurewicz`. -/
 theorem isHurewiczSpace_iff_hurewicz :
