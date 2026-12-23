@@ -218,7 +218,7 @@ If it is also first countable and Hausdorff, it is
 
 ## Examples in ZFC
 
-The examples below realise 79 distinct combinations in ZFC. The individual lists give exactly the properties each example has. Every property takes both truth values except second countability, which all these examples lack.
+The examples below realise 98 distinct combinations in ZFC. The individual lists give exactly the properties each example has. Every property takes both truth values.
 
 ### Ultrafilter topologies
 
@@ -263,6 +263,30 @@ A point of a biconnected space is replaced by two or by countably many copies. N
 - [Multiplied uniform metric bridge tree](../spaces/multiplied-uniform-metric-bridge-tree/index.md): first countable, countable dense homogeneous.
 - [Multiplied Cantor tree metric amalgam](../spaces/multiplied-cantor-tree-metric-amalgam/index.md): first countable, Baire, countable dispersion set, countable dense homogeneous.
 - [Multiplied thin bridge product over $\sigma(2^{\mathbb R})$](../spaces/multiplied-thin-bridge-product-sigma-reals/index.md): Lindelöf, countable dispersion set, countable dense homogeneous.
+
+### Modifications of the planar Cantor tree set
+
+The [Cantor tree biconnected set](../spaces/cantor-tree-biconnected-set/index.md) is a separable metrizable [Baire](../spaces/cantor-tree-biconnected-set/baire.md) Lipham space with a countable dispersion set. It is not completely metrizable, and whether it is homogeneous is left open here. Changing it at a single point gives the following nineteen nonhomogeneous examples, all separable Baire spaces with a countable dispersion set. In the last eleven the point is replaced by a separable space using a cone.
+
+- [Doubled Cantor tree biconnected set](../spaces/doubled-cantor-tree-biconnected-set/index.md): first countable, separable, second countable, Lindelöf, paracompact, Baire, countable dispersion set.
+- [Multiplied Cantor tree biconnected set](../spaces/multiplied-cantor-tree-biconnected-set/index.md): first countable, separable, second countable, Lindelöf, Baire, countable dispersion set.
+- [Uncountably multiplied Cantor tree biconnected set](../spaces/uncountably-multiplied-cantor-tree-biconnected-set/index.md): first countable, separable, Baire, countable dispersion set.
+- [Blow-up by the Sorgenfrey line](../spaces/cantor-tree-biconnected-set-sorgenfrey-line-blowup/index.md): first countable, separable, Lindelöf, Baire, countable dispersion set.
+- [Blow-up by the double arrow space](../spaces/cantor-tree-biconnected-set-double-arrow-blowup/index.md): first countable, separable, Lindelöf, paracompact, Baire, countable dispersion set.
+- [Blow-up by the Cantor cube of weight $\aleph_1$](../spaces/cantor-tree-biconnected-set-cantor-cube-omega-one-blowup/index.md): separable, Lindelöf, paracompact, Baire, countable dispersion set.
+- [Sequential refinement](../spaces/cantor-tree-biconnected-set-sequential-refinement/index.md): Hausdorff, first countable, separable, second countable, Lindelöf, Baire, countable dispersion set.
+- [Ultrafilter refinement](../spaces/cantor-tree-biconnected-set-ultrafilter-refinement/index.md): Hausdorff, separable, Lindelöf, Baire, countable dispersion set.
+- [Cone blow-up by the Sorgenfrey line](../spaces/cantor-tree-biconnected-set-sorgenfrey-line-cone-blowup/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, first countable, separable, Lindelöf, paracompact, Baire, countable dispersion set.
+- [Cone blow-up by the Sorgenfrey plane](../spaces/cantor-tree-biconnected-set-sorgenfrey-plane-cone-blowup/index.md): Hausdorff, regular, completely regular, first countable, separable, Baire, countable dispersion set.
+- [Cone blow-up by the double arrow square](../spaces/cantor-tree-biconnected-set-double-arrow-square-cone-blowup/index.md): Hausdorff, regular, completely regular, normal, first countable, separable, Lindelöf, paracompact, Baire, countable dispersion set.
+- [Cone blow-up by $\mathbb N^{\mathfrak c}$](../spaces/cantor-tree-biconnected-set-naturals-continuum-power-cone-blowup/index.md): Hausdorff, regular, completely regular, separable, Baire, countable dispersion set.
+- [Cone blow-up by the sum of the Arens square and the Sorgenfrey line](../spaces/cantor-tree-biconnected-set-arens-square-plus-sorgenfrey-line-cone-blowup/index.md): Hausdorff, first countable, separable, Lindelöf, Baire, countable dispersion set.
+- [Cone blow-up by the sum of the Arens square and the Sorgenfrey plane](../spaces/cantor-tree-biconnected-set-arens-square-plus-sorgenfrey-plane-cone-blowup/index.md): Hausdorff, first countable, separable, Baire, countable dispersion set.
+- [Cone blow-up by the sum of the Arens square and $\mathbb N^{\mathfrak c}$](../spaces/cantor-tree-biconnected-set-arens-square-plus-naturals-continuum-power-cone-blowup/index.md): Hausdorff, separable, Baire, countable dispersion set.
+- [Cone blow-up by the sum of the initial Franklin–Rajagopalan space and the Sorgenfrey line](../spaces/cantor-tree-biconnected-set-franklin-rajagopalan-initial-plus-sorgenfrey-line-cone-blowup/index.md): Hausdorff, regular, completely regular, normal, first countable, separable, Baire, countable dispersion set.
+- [Cone blow-up by the sum of the Franklin–Rajagopalan space and the compactified rational sequence topology](../spaces/cantor-tree-biconnected-set-franklin-rajagopalan-plus-compactification-cone-blowup/index.md): Hausdorff, regular, completely regular, normal, separable, Baire, countable dispersion set.
+- [Cone blow-up by the deleted rational Bernstein–Niemytzki corkscrew](../spaces/cantor-tree-biconnected-set-deleted-rational-bernstein-niemytzki-corkscrew-cone-blowup/index.md): Hausdorff, regular, first countable, separable, Baire, countable dispersion set.
+- [Cone blow-up by the sum of the deleted rational Bernstein–Niemytzki corkscrew and $\mathbb N^{\mathfrak c}$](../spaces/cantor-tree-biconnected-set-deleted-rational-bernstein-niemytzki-corkscrew-plus-naturals-continuum-power-cone-blowup/index.md): Hausdorff, regular, separable, Baire, countable dispersion set.
 
 ### Trees and test bouquets
 
@@ -355,13 +379,14 @@ Both are Lindelöf and of [second category](../properties/second-category.md), b
 
 ## Examples beyond ZFC
 
-Under the [continuum hypothesis](../axioms/ch.md), three further candidate combinations are realised, again followed by exactly the properties each example has:
+Under the [continuum hypothesis](../axioms/ch.md), one further combination is realised, by the [asymmetric Baire Miller biconnected set](../spaces/asymmetric-baire-miller-set/index.md). It is Hausdorff, regular, completely regular, normal, perfectly normal, first countable, separable, second countable, metrizable, Lindelöf, paracompact and Baire, and has a countable dispersion set. It has none of the other six properties.
 
-- [Doubled-point Baire Miller biconnected set](../spaces/doubled-baire-miller-set/index.md): first countable, separable, second countable, Lindelöf, paracompact, Baire, countable dispersion set.
-- [Asymmetric Baire Miller biconnected set](../spaces/asymmetric-baire-miller-set/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, first countable, separable, second countable, metrizable, Lindelöf, paracompact, Baire, countable dispersion set.
-- [$\omega_1$-multiplied-point Baire Miller biconnected set](../spaces/omega-one-point-miller-set/index.md): first countable, separable, Baire, countable dispersion set.
+Four other constructions under the continuum hypothesis repeat combinations found above:
 
-With these, all nineteen properties take both truth values. Two other constructions under the continuum hypothesis repeat combinations found above. The [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md) has the same combination as the Cantor tree metric amalgam, and the [metric port bouquet over $\omega_1$](../spaces/metric-port-bouquet-ordinal/index.md) has the same one as the amalgam port bouquet over $\omega_1$.
+- The [doubled-point Baire Miller biconnected set](../spaces/doubled-baire-miller-set/index.md) has the same combination as the [doubled Cantor tree biconnected set](../spaces/doubled-cantor-tree-biconnected-set/index.md).
+- The [$\omega_1$-multiplied-point Baire Miller biconnected set](../spaces/omega-one-point-miller-set/index.md) has the same one as the [uncountably multiplied Cantor tree biconnected set](../spaces/uncountably-multiplied-cantor-tree-biconnected-set/index.md).
+- The [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md) has the same one as the Cantor tree metric amalgam.
+- The [metric port bouquet over $\omega_1$](../spaces/metric-port-bouquet-ordinal/index.md) has the same one as the amalgam port bouquet over $\omega_1$.
 
 ### Examples from coanalytic induction
 
@@ -381,14 +406,14 @@ are separable, metrizable and nonhomogeneous.
 These two modifications do not decide homogeneity of the original space.
 The [Baire](../theorems/baire-lipham-cone-properties.md) and
 [non-Baire](../theorems/nonbaire-lipham-cone-properties.md) cone constructions
-give 47 further combinations under $V=L$. For example, the
+give 30 further combinations under $V=L$, 24 of them not Baire. For example, the
 [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) as fibre gives two
 separable first-countable completely regular nonnormal spaces which differ
 only in the Baire property among the nineteen properties. The countable power
 of the [rational line with the $K$-topology](../spaces/k-topology-on-the-rationals/index.md)
-gives two second-countable Hausdorff examples that fail regularity.
-The examples using
-the [scattered plane with a line collapsed](../spaces/scattered-plane-line-quotient/index.md)
+gives two second-countable Hausdorff examples that fail regularity. In both
+cases the Baire example repeats a combination found in ZFC and the other is new
+here. The examples using the [scattered plane with a line collapsed](../spaces/scattered-plane-line-quotient/index.md)
 and [Todorčević's strong S-space](../spaces/todorcevic-strong-s-space/index.md)
 also use the continuum hypothesis.
 
