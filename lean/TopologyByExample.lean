@@ -1662,6 +1662,7 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.DuplicateLocallyConnected
 public import TopologyByExample.Theorems.FreeTopologicalGroupValues
 public import TopologyByExample.Theorems.GDeltaTransfers
+public import TopologyByExample.Theorems.MetacompactRegularity
 public import TopologyByExample.Theorems.MetacompactRetracts
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
@@ -1702,6 +1703,9 @@ public import TopologyByExample.Spaces.AxisChain
 public import TopologyByExample.Spaces.BabelCube
 public import TopologyByExample.Spaces.BabelCubeHomotopyGroups
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BaloghCondensations
+public import TopologyByExample.Spaces.Bouquets
+public import TopologyByExample.Spaces.ConnectedNoSequences
 public import TopologyByExample.Spaces.BaloghLayers
 public import TopologyByExample.Spaces.BaloghSpaces
 public import TopologyByExample.Spaces.BaseLevels
@@ -2097,6 +2101,8 @@ public import TopologyByExample.Spaces.FuzzySlalom
 public import TopologyByExample.Spaces.FuzzyTower
 public import TopologyByExample.Spaces.Gao
 public import TopologyByExample.Spaces.GapGrid
+public import TopologyByExample.Spaces.GapSheetGraphs
+public import TopologyByExample.Spaces.GapSheets
 public import TopologyByExample.Spaces.GapSpace
 public import TopologyByExample.Spaces.GapWedge
 public import TopologyByExample.Spaces.GatedAmbient
@@ -3944,6 +3950,7 @@ public import TopologyByExample.Theorems.CompletelyNormalSequentialCompactness
 public import TopologyByExample.Theorems.ComponentCozero
 public import TopologyByExample.Theorems.ComponentHomology
 public import TopologyByExample.Theorems.ConnectedCoreCompact
+public import TopologyByExample.Theorems.CondensationLaws
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.Consolidated.AffineRotations
@@ -4371,6 +4378,7 @@ public import TopologyByExample.Theorems.CompactOpenBases
 public import TopologyByExample.Theorems.RationalProducts
 public import TopologyByExample.Theorems.SemiregularStabilizers
 public import TopologyByExample.Theorems.StrategicGroupable
+public import TopologyByExample.Theorems.StrongFanProducts
 public import TopologyByExample.Theorems.StrongLocalComponents
 public import TopologyByExample.Theorems.StrongLocalCones
 public import TopologyByExample.Theorems.StrongLocalConnected
@@ -4501,6 +4509,7 @@ public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionGroups
 public import TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.DispersionIsolatedCardinal
+public import TopologyByExample.Theorems.DispersionLocallyCompact
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionNetwork
 public import TopologyByExample.Theorems.DispersionOpenCovers
