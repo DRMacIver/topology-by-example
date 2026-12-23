@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.BooleanRows.Table
+public import TopologyByExample.Forcing.Boolean.Replay
 public import TopologyByExample.Forcing.BoundedQSet.Realised
 public import TopologyByExample.Forcing.BoundedQSet.SouslinFree
 public import TopologyByExample.Forcing.BoundedQSet.Uniformity
@@ -129,5 +130,26 @@ level. -/
 theorem uniformlyPresented_of_mem_snapshot {v : UniverseProfile} (h : v ∈ snapshot) :
     UniformlyPresented.{u} v :=
   uniformlyPresented_of_mem_listed (listed_eq_snapshot.symm ▸ h)
+
+/-- Every branching recipe in the snapshot can use the canonical internal
+Boolean completion at every step, retaining its length across all grounds. -/
+theorem booleanRecipe_of_mem_snapshot {v : UniverseProfile} (h : v ∈ snapshot) :
+    ∃ n : ℕ, ∀ M : CTM.{u}, CommonGround M →
+      ∃ r : CTM.Recipe (fun N => v.Holds N.carrier) (n + 1) M, r.IsBoolean :=
+  CTM.Builds.boolean (uniformlyPresented_of_mem_snapshot h)
+
+/-- One and the same ground model supplies all 93 profiles. Each history is
+nonempty, retains its generics and consists entirely of strict Boolean steps. -/
+theorem boolean_snapshot :
+    snapshot.length = 93 ∧ snapshot.Nodup ∧
+      ∃ M : CTM.{u}, CommonGround M ∧ ∀ v ∈ snapshot, ∃ N : CTM.{u}, v.Holds N.carrier ∧
+        ∃ t : M.History N, 0 < t.length ∧ t.StrictBoolean := by
+  obtain ⟨M, hM⟩ := exists_commonGround.{u}
+  refine ⟨listed_eq_snapshot ▸ listed_length, listed_eq_snapshot ▸ listed_nodup,
+    M, hM, fun v hv => ?_⟩
+  obtain ⟨n, h⟩ := booleanRecipe_of_mem_snapshot.{u} hv
+  obtain ⟨_, hr⟩ := h M hM
+  obtain ⟨N, hN, t, ht, hb⟩ := hr.run
+  exact ⟨N, hN, t, ht.symm ▸ Nat.succ_pos n, hb⟩
 
 end TopologyByExample.Forcing.UniverseProfile

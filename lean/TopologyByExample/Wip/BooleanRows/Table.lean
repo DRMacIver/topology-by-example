@@ -41,8 +41,8 @@ theorem listed_length : listed.length = 93 := by decide
 /-- There are no duplicate profiles. -/
 theorem listed_nodup : listed.Nodup := by decide +kernel
 
-/-- For every listed profile some forcing over some ground gives a strict extension
-satisfying all thirteen entries for every generic. -/
+/-- From every common ground there is a uniform recipe of strict steps
+satisfying all thirteen entries for every choice of generics. -/
 theorem uniformlyPresented_of_mem_listed {v : UniverseProfile} (h : v ∈ listed) :
     UniformlyPresented.{u} v := by
   simp only [listed, List.mem_append, List.mem_flatMap, List.mem_cons, List.not_mem_nil,
