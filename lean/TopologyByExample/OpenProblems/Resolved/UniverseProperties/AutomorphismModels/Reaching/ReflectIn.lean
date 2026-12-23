@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Reaching.Stationary
+public import TopologyByExample.Forcing.ReachingStages
 public import TopologyByExample.Forcing.TrivialInPowerRows.Reflect
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Layer030

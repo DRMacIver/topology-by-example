@@ -1,6 +1,6 @@
 # Joint values of Tr, A, B, N, K, L, J, V, T: six models
 
-> **Second reader: `joint-values-check-1.md`** confirmed sections 1 to 4 and the ten entries, with five repairs (E1 to E5), now worked in. **Sections 8 to 10 are later and have had no second reader.**
+> **Second reader: `joint-values-check-1.md`** confirmed sections 1 to 4 and the ten entries, with five repairs (E1 to E5), now worked in. **Sections 8 to 13 are later and have had no second reader.**
 
 Codes as in `notes/forcing/universe-properties.yaml` and `universe-principles.yaml`. Entries: `values-joint-1.yaml`.
 Labels: PROVED HERE = a paper proof is below, **no second reader**; READ (where); LEAN = the statement was read in the library, nothing compiled; LEAD = not proved. Nothing here is claimed to be new.
@@ -12,7 +12,7 @@ Labels: PROVED HERE = a paper proof is below, **no second reader**; READ (where)
 2. **The main proof to be read again is Theorem 3.2** (V with MA(aleph1) and c = aleph3). It is new in these notes and carries four implications. `property-V-2.md` 1.2 and 1.11 left this row unfinished, because the supports are uncountable there; 3.1 is meant to remove this obstacle.
 3. Section 2 is only as good as the models of B2 2.2, 2.4 (relative to pic and to published theorems on properness).
 4. Section 4 modifies an iteration of pn-2. The modified step (4.1) needs a reader.
-5. **Not settled:** B => N, A => N, N => B, K => L, K => N, T => ~V, K => B, A => B, Tr => J, B => J. At least one of A => B, B => J is not provable (8.3). Section 10 says what was tried.
+5. **B => N is refuted** (section 12, third round), relative to a Mahlo cardinal, by a model already recorded. **Not settled:** A => N, N => B, K => L, K => N, T => ~V, K => B, A => B, Tr => J, B => J. At least one of A => B, B => J is not provable (8.3). Section 10 says what was tried.
 
 | Model | Values of the group | Implications refuted |
 |---|---|---|
@@ -205,7 +205,7 @@ With m = 0 this gives ScP. The sets P_C are sets of finite objects of V, and com
 *What would refute T with V:* a decreasing sequence (E_v), v < h, of subsets of omega x omega with finite columns such that each E_v meets almost all columns and no infinite partial function is almost contained in all E_v. Along a tree of splitting sets one then obtains more than c points in a separable sequentially compact compactum. Under the Laver property over CH there are no such sequences of length omega2. So the Mathias model, or a further extension of it, is the place to look for T with V. *Stop:* property (E) of pV 1.3 fails for Mathias forcing, so V is not known there. LEAD.
 
 **10.2 A => N.** A counterexample to N in a model of A has no closed noncompact subspace with a countably tight compactification: the subspace is countably compact, and first countable since it is perfectly normal and countably compact, so it is sequentially closed in each compactification. This excludes locally compact subspaces (4.3). *No ZFC proof this way:* in the Stone-Cech compactification a free sequence of length omega1 only gives an uncountable right-separated family in X, which is no contradiction. *Model side:* no example in the notes is without a locally compact piece. LEAD.
-**B => N.** A one-point compactification of an Ostaszewski space refutes SA, so B cannot come from "SA and J imply B". One would need a direct proof of B. LEAD.
+**B => N.** Settled in section 12. *An earlier version said here that the one-point compactification of an Ostaszewski space refutes SA. That was wrong:* it is sequentially compact, since every sequence has a cluster point of countable character in the space or is eventually constant. It refutes A only.
 **K => N.** If the counterexample is hereditarily separable, a locally compact one refutes K by its one-point compactification. So the same kind of example is needed as for A => N. LEAD.
 
 **10.3 K => L.** All known refutations of L refute K too (`perfect-normality-5.md` 1.4). Needed: a compact L-space with b > aleph1, non(M) > aleph1 and no Souslin tree. The nearest object is MA(K) of `perfect-normality-14.md` 7.4: t > aleph1 and ~L hold, so b, non(M) > aleph1; open are Souslin's hypothesis and K itself. LEAD.
@@ -222,5 +222,43 @@ With m = 0 this gives ScP. The sets P_C are sets of finite objects of V, and com
 `universe_rows`, with the three new entries counted as checked, and at level paper with all files of this folder: no contradiction. A => J and ~B => J disappear from `targets`; 65728 combinations at level checked. Left in the group: B => N 19852, N => B 12960, A => N 11896, K => L 11328, K => N 10656, T => ~V 9696, Tr => J 8848, B => J 8848, K => B 8784, A => B 4424. A second reader should look first at: 9.3, the case Q (the product (P_{C1})^{m+k}) and the case "x new", which rests on the sentence quoted from [D], Lemma 30, in B6 3.2; 9.4, the remark on B5 4.3; 8.2 (ii), (iii), that jt Lemma 7's posets may stand in one iteration with T(X) and Q * P.
 
 Round begun 05:21 UTC, 23 December 2026; writing ended 05:35 UTC.
+
+## 12. B => N is refuted, relative to a Mahlo cardinal (third round)
+
+"B4" = `property-B-proof-side-4.md`, "pn-10", "pn-11" = `perfect-normality-10.md`, `-11.md`.
+
+**12.1 Theorem (from READ results; the combination is PROVED HERE).** *In the two recorded models `pfa-tree-forced-plainTree-B` (cell 1 plain T) and `laver-property-tree-forced-plainTree-B` (cell 2B plain T) the statements B, SA, J, E hold, and N and A fail.*
+*Proof.* Both models are V[G][g], where W = S (x) T is a Souslin tree of V[G], SA holds and h > aleph1 in V[G], and g is generic for S over V[G] (B4 5.2, 5.3, 5.6; read by a second reader in `property-B-check-6.md`). SA, J, E and B hold in V[G][g], and T is Souslin there.
+*~N.* The last step is forcing with a Souslin tree, and a Souslin tree is left. This is the situation of pn-10 Theorem 2.2, and also of pn-11 1.2 (d) (WB holds after forcing with a Souslin tree; confirmed in `perfect-normality-check-14.md`) followed by the rule "WB, ~O => ~N" (LEAN).
+For the reader the direct argument, with T in V[G]: let g also denote the function from omega1 to 2 read off from the branch, and X_g the space of pn-10, section 2, built along T. At the level c+omega, c a limit, one of two sets O^0, O^1, which partition the space Y_{c+omega} built so far, becomes together with one new point a compact open set, and g(c) says which one. X_g is locally compact, first countable, perfectly normal and not compact, provided it is countably compact. Let B be an infinite countable subset. S adds no countable sets, so B is in V[G]. Let s force B to be contained in Y_c, c above the length of s (first replace c by a larger limit at whose level S splits). A node s' above s of level c decides g|c, so the space Y_{c+omega}. One of B n O^0, B n O^1 is infinite, and one of the two extensions of s' forces g(c) to be the right number. So B has an accumulation point, by density. QED (~N)
+*~A.* X_g is a locally compact counterexample to N, so 4.3 applies. QED
+
+**12.2 No conflict.** B, SA and J live with a locally compact counterexample X to N: its one-point compactification is sequentially compact and countably tight. It is hereditarily normal or not; B does not care. The recorded values of the two entries contain neither N nor A nor WB. X and ~O would give ~N as well (rule), but here 2^{aleph1} = c. In `pfa-tree-A-B` t > aleph1, so N; there S has not been forced with, and WB fails.
+**12.3 What it costs.** A Mahlo cardinal, only through SA in V[G]. *Without one:* the posets of `property-B-proof-side.md` 6.2 have the pic over CH, but give SA only for compacta which stay countably tight after forcing with S (x) T; this is (H) of B4 and of `property-B-proof-side-12.md`. So the question "is B with ~N consistent relative to ZFC alone" is the open problem on B in the T rows, or needs an S row.
+**12.4 An S row by keeping an Ostaszewski space X, in place of a tree (attempt).** Ground: diamond. Iterate the totally proper posets Q * P which give FP, keeping CH, with 2^{aleph1} > c for J; then SA, J, B hold in a CH row. X stays countably compact. *Countably closed posets keep X (PROVED HERE):* if a name of an uncountable closed set misses uncountably many points, a decreasing sequence of conditions of length omega1, with lower bounds at countable limits only, decides points c_v of the closed set and points e_v with neighbourhoods V_v such that no c_w is in any V_v. Then in the ground the closure of {c_v} misses all e_v, which is impossible. *Exact stop for P:* the main lemma of P eliminates the points y of a condition one after another by "large" sets. If a name of an uncountable subset of X gives a map y -> x(y) from a large set of points of K to X such that the preimage of a neighbourhood of e is small for every e in X, then the points found inside the submodel cannot be brought near e. This is (H) again, with X in place of the tree. LEAD.
+
+## 13. A => N: both sides, still open (third round)
+
+**13.1 A stronger necessary condition (PROVED HERE).** *Let A hold and let X be a counterexample to N. Then no closed subspace F of X has a continuous image which is not compact and has a countably tight compactification. In particular every locally compact Hausdorff continuous image of a closed subspace of X is compact.*
+*Proof.* F is countably compact. Let f map F onto Y, dense in the countably tight compactum K, Y not equal to K. If y_n in Y converge to k in K, then (y_n) has a cluster point in Y, which is k. So Y is sequentially closed and not closed, against A. If Y is locally compact and not compact, take the one-point compactification aY. The spread of F is countable (4.3: a discrete set is a countable union of closed discrete, so finite, sets). It does not increase under continuous maps. So aY has countable spread and is countably tight. QED
+*Consequence for constructions.* Along an inverse system of metrizable compact images f_c : X -> Y_c, c < omega1, with one point y_c = f_c(p), p in the Stone-Cech remainder: if at each step only the point y_c is split, the limit is a locally compact image of X with one point added. So in a model of A no counterexample admits such a system in which the fibres over y_c have empty intersection.
+
+**13.2 Proof side: where it stops.** Let X be as in 13.1, F closed and not compact. The remainder F* in the Stone-Cech compactification has more than one point, for otherwise F is locally compact; so each noncompact closed set contains two disjoint noncompact closed sets. Starting from a point p of F*, one chooses noncompact closed G_c and members F_c of the ultrafilter of p with G_c disjoint from F_{c+1}; either p is in the closure of countably many points of the remainder, or omega1 steps give a free sequence in the remainder. So the failure of countable tightness is what one *expects* when no piece is locally compact. A ZFC proof of A => N has to find, among the images of closed subspaces, one whose compactification is countably tight. **Exact stop:** to split only one point y_c at each step one needs a function on X which away from the fibre over y_c depends on f_c only and is not constant on the fibre. Perfect normality gives functions with prescribed zero sets, but none of this form.
+
+*Why preparing the functions in advance does not help (PROVED HERE).* Let (g_c), c < omega1, be functions on X with g_c not constant on the fibre at c, and suppose that on the annulus between the fibres at c and c+1 the classes of the image are given by a countable set E_c of these functions. To use g_b at a limit b one would put g_b into E_c for all c in some interval (a(b),b). By pressing down a(b) = a on a stationary set, and then E_{a+1} is uncountable. So g_b has to be found at the stage b, and its oscillation on the old classes near the fibre has to tend to 0; this is a property of X, not of the choice of the system. A space X in which it fails for stationarily many b, for every p and every closed noncompact subspace, is what a model of A and ~N needs at least.
+
+**13.3 Model side: where it stops.** (a) *Trees.* All constructions from a Souslin tree or from WB give locally compact spaces, so ~A (12.1). (b) *HFD spaces and countably compact groups under CH* are not usable: a perfectly normal countably compact space is first countable, and an infinite topological group which is first countable is metrizable, so compact. Subspaces of Sigma-products give nothing: a countably compact subspace of a Sigma-product which has countable spread and is separable is contained in a countable subproduct, so is metrizable. An L-space (HL) which is countably compact is compact. So the ZFC L-space and its relatives do not help; what is needed is an S-space. (c) *A first countable S-space, nowhere locally compact, with 13.1,* under diamond, kept by the Dow-Eisworth posets: I have neither the space nor the preservation. The preservation meets the stop of 12.4.
+So A => N is not decided. By 13.1 a refuting model needs a new kind of space, not only a new forcing.
+
+**13.4 Joint refutation of A => N and B => N:** not reached; it would need the model for A => N.
+
+**Log of the third round** (`date`, UTC, 23 December 2026).
+| Work | Before | After |
+|---|---|---|
+| B => N: search of the records, 12.1 | 05:38:38 | 05:40:27 |
+| 12.3, 12.4 and A => N, both sides together | 05:40:27 | 05:44:14 |
+| A => N, proof side again (choice of the functions in advance) | 05:44:14 | 05:48:24 |
+
+**A => N has not had 30 minutes on either side, and the two sides were not timed separately. It may not be put on the open list on the strength of this file.**
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

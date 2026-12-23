@@ -109,6 +109,9 @@ bundles:
 rules:
 - {rule: 'UT => ~J', kind: lean}
 - {rule: 'BN, ~O => ~A', kind: lean}
+- {rule: 'BN, ~O => ~SA', kind: paper, checked: true}
+- {rule: 'PW => OC', kind: lean}
+- {rule: 'PW => J', kind: lean}
 - {rule: 'MR, Me => PT', kind: lean}
 - {rule: 'CP, UF => K', kind: lean}
 - {rule: '~M => LC', kind: lean}

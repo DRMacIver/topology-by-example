@@ -141,6 +141,8 @@ rules:
 - {rule: 'LS => ~B', theorem: TopologyByExample.OpenProblems.SplittingCompacta.op1343_of_splittingPrinciple}
 - {rule: '~O => ~K', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4997_of_binarySouslinTree}
 - {rule: 'MR, Me => PT', theorem: TopologyByExample.UniversePrinciple.MR_and_Me_imp_PT}
+- {rule: 'PW => OC', theorem: TopologyByExample.UniversePrinciple.properTreeAxiom_imp_OC}
+- {rule: 'PW => J', theorem: TopologyByExample.UniversePrinciple.properTreeAxiom_imp_J}
 - {rule: 'BN, ~O => ~A', theorem: TopologyByExample.UniverseRules.BN_and_not_O_imp_not_A}
 - {rule: 'CP, UF => K', theorem: TopologyByExample.UniverseProperty.K_of_families}
 - {rule: 'BN, ~O => ~N', theorem: TopologyByExample.OpenProblems.SubOstaszewski.op4864_of_binarySouslinTree}
@@ -815,6 +817,29 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qset_martinTower, profile: realised_qset_noTree, also: 'C2, NM'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qset_tree_martinTower, profile: realised_qset_tree, also: 'C2, NM'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qset_noTree_martinTower, profile: realised_qset_noTree, also: 'C2, NM'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_noTree_plain_automorphismsInduced, profile: realised_noSouslin_cohen, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_tree_plain_automorphismsInduced, profile: realised_cohen, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_uniformity_compact, profile: realised_qSet_noPartition_uniformity, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_uniformity_compact, profile: realised_qSet_partition_uniformity, also: 'C2, CD'}
+- {theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_freeSequences_profile, profile: realised_noSouslin_cohen, also: 'C2, FP'}
+- {theorem: TopologyByExample.Forcing.realised_qset_largeSplitting_tree_inseparableSteps, profile: realised_qset_largeSplitting_tree, also: 'C2, IP'}
+- {theorem: TopologyByExample.Forcing.realised_qset_largeSplitting_noTree_inseparableSteps, profile: realised_qset_largeSplitting_noTree, also: 'C2, IP'}
+- {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem_unpredictable, profile: realised_laver_noTree, also: 'C2, CD, BL, MG, SH, ~UC'}
+- {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem_unpredictable, profile: realised_laver_noTree_power, also: 'C2, CD, BL, MG, SH, ~UC'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_noTree_compactDenseSystem_unpredictable, profile: realised_mathias_noTree, also: 'C2, CD, NP, BL, MG, ~UC'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_noTree_compactDenseSystem_unpredictable, profile: realised_mathias_noTree_power, also: 'C2, CD, NP, BL, MG, ~UC'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_cohen_noTree_compactDenseSystem_unpredictable, profile: realised_all_large_noTree, also: 'C2, CD, NP, MG, ~UC'}
+- {theorem: TopologyByExample.Forcing.realised_mathias_cohen_noTree_compactDenseSystem_unpredictable, profile: realised_mathias_cohen_noTree_power, also: 'C2, CD, NP, MG, ~UC'}
+- {theorem: TopologyByExample.Forcing.realised_hechler_noTree_compactDenseSystem_unpredictable, profile: realised_hechler_noTree, also: 'C2, CD, SH, ~UC'}
+- {theorem: TopologyByExample.Forcing.realised_hechler_noTree_compactDenseSystem_unpredictable, profile: realised_hechler_noTree_power, also: 'C2, CD, SH, ~UC'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_hechler_noTree_automorphismsInduced, profile: realised_hechler_noTree, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_hechler_noTree_automorphismsInduced, profile: realised_hechler_noTree_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_hechler_tree_automorphismsInduced, profile: realised_hechler, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_hechler_tree_automorphismsInduced, profile: realised_hechler_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_narrow_noTree_automorphismsInduced, profile: realised_noSouslin_narrow, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_narrow_noTree_automorphismsInduced, profile: realised_narrow_noTree_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_narrow_tree_automorphismsInduced, profile: realised_fsRandom, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_narrow_tree_automorphismsInduced, profile: realised_fsRandom_power, also: 'C2, AI'}
 translations:
 - {property: BN, theorem: TopologyByExample.UniverseProperty.BN_iff}
 - {property: X, theorem: TopologyByExample.UniverseProperty.X_iff}

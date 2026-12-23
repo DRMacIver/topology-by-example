@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.JointProfiles.Profiles
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Reaching.Stationary
+public import TopologyByExample.Forcing.ReachingStages
 import TopologyByExample.Forcing.Constructible.Axioms
 import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 import TopologyByExample.Forcing.Examples.SigmaCentredPart1

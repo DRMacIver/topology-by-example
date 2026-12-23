@@ -1,8 +1,9 @@
 # Joint values of Mp, Al and V with the exact properties and with Tr, A, B, N, L, K.
-# Arguments: joint-values-2.md. No second reader yet, so checked: false throughout.
+# Arguments: joint-values-2.md. Variants confirmed in joint-values-check-2.md; the rule C => ~Al has no second reader yet.
 # "pic": the iteration theorem for the aleph_2-properness isomorphism condition, as in values-B-proof.yaml.
 principles: []
-rules: []
+rules:
+- {rule: 'C => ~Al', kind: paper, checked: false, source: 'joint-values-2.md, section 6.1'}
 recorded: []
 variants:
 - {id: joint-miller-noTree-power, values: '~BN, X, D, ~C, ~Hu, Me, ~R, ~M, E, ~Z, ~Co, O, ~Pa, C2, FP, SA, A, B, J, N, ~K, MR, MG, MB, SH, Mp, ~Al, PT, ~Tr, ~V', kind: paper, checked: true, source: 'joint-values-2.md, section 1, cell 10 power S; relative to pic'}

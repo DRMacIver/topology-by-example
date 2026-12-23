@@ -7,6 +7,7 @@ Labels as in `BRIEF.md`: PROVED HERE (one author, **no second reader**), PUBLISH
 2. Sections 1 and 2 are relative to what AP and B6 are relative to: the pic iteration theorem, Malykhin's theorem on products and Shapirovskii's on pi-character.
 3. Section 3, Borel's conjecture after aleph3 random reals: relative to Judah, Shelah, Woodin, Theorem 3.9, which I did not read; `property-B-check-14.md`, section 2, did.
 4. In section 4 the forcing S* has property (H) by a short fusion which is mine.
+5. Section 6 is new since the first reading and has no second reader. 6.1 rests on MA 4.3 and 4.4.
 
 | Model | Implications of the list which it refutes |
 |---|---|
@@ -15,6 +16,7 @@ Labels as in `BRIEF.md`: PROVED HERE (one author, **no second reader**), PUBLISH
 | joint-random-tr-noTree (3) | Tr => ~V, L => ~V |
 | joint-random-over-laver (3) | V => ~Z |
 | joint-tr-hechler-* (4) | Al => ~Tr |
+| rule, not a model (6.1) | none; it proves Al => ~C and Al => ~Co |
 | rule, not a model (5) | Mp => ~Tr holds when r = aleph1, so when c = aleph2 |
 
 ## 1. Miller forcing with all the killing posets: cell 10, power S and plain S
@@ -81,11 +83,57 @@ Proof (PROVED HERE; the first step is known from Aubrey, J. Symbolic Logic 2004,
  *Step 3.* Choose T_x in U by recursion, almost contained in B_x and in all T_z, z < x. This is a tower of length omega1 which generates U. QED
 **5.2 What is left of Mp => ~Tr.** By MA 3.2 Mp gives r = u < d. Step 2 needs only u < d. So a universe with Mp and Tr has c >= aleph3 and r >= aleph2, and a P-point with fewer than d generators. I have neither such a universe nor a proof. *Failure point of the proof:* with a base of size aleph2 there need not be a tower of length omega1 generating U, and extending a coherent sequence of permutations past length omega1 needs pseudointersections of omega1-sequences in U.
 
-## 6. Not settled, with the place where the attempt stops
-These are short attempts, far below 30 minutes on each side. **None of them is proposed as an open question.**
-* *Al => ~L, side "a model".* Cell 5 with Hechler forcing and the free-set poset F_A of `perfect-normality-20.md` gives L; SH is needed. F_A does not have countable traces: a condition contains a finite set H of members of a compact family of thin sets. For (t,H) with |H| = m compactness gives for each k a finite set of possible values of min(A \ k), but which of them is possible depends on H. The family of all thin sets is omega-hitting, and the generic free set avoids the members in the condition; this is the pattern by which MA 2.13 refutes SH. So SH may well fail there.
-* *Al => ~V, K => ~V.* Both need b > aleph1. Al excludes the random models of section 3 (NE, NU => ~Al), and so does K (Moore 5.2). The remaining candidate for both is the plain model of section 2, where V is stopped by PV 1.6: Laver forcing lacks property (E), as its reals dominate.
-* *L => ~Mp.* L needs non(M) > aleph1 and no Souslin tree. With c = aleph2 Mp needs r = aleph1, so cells 4, 9. The known models with L there come from random forcing, which gives r = c. One would need a poset with the pic which kills L-spaces and preserves a P-point.
-* *V => D, Al => D, Mp => ~R, C => ~V, Al => ~C.* V with s > aleph1 is attempted in `property-V-2.md`. Al with s > aleph1 or t > aleph1 needs b >= aleph3 (s < b), and Mp with cov(M) > aleph1 needs d >= aleph3 (cov(M) <= r < d). Not tried.
+## 6. Al => t = aleph1 (rule C => ~Al)
+**6.1 Theorem (PROVED HERE, no second reader).** *If t > aleph1, then Al fails.*
+Proof. As t = aleph1 iff p = aleph1 (Rothberger, classical), any aleph1 subsets of a countable set with infinite finite intersections have an infinite pseudointersection. By MA 4.3 we may suppose b = d; also b >= t > aleph1. By MA 4.4 it is enough to find an omega-hitting family H of size at most b without a hitting subfamily of size less than b.
+ *The family.* Let x_i (i < omega1) be different points of 2^omega. Let N be the set of triples (j,l,T), j >= 1, T a set of at most j elements of 2^l; N_j is the part with first entry j. Let Z_i be the set of the (j,l,T) with x_i|l in T. For e in omega^omega let h(i,e) be the set of the (j,l,T) which are not in Z_i or have l <= e(j). Let H consist of the h(i,e), i < omega1, e in a dominating family of size d. So |H| <= d = b.
+ *H is omega-hitting.* Let Y_m (m < omega) be infinite subsets of N. If Y_m meets some N_j in an infinite set, fix such a j. Then Y_m n N_j is almost contained in Z_i for at most j indices i: for j+1 indices take l beyond the level where the x_i are separated; a member of Y_m n N_j with such an l would have j+1 elements in T. So some i is excluded for no m, and Y_m minus Z_i is infinite for all these m. The other Y_m have finite columns; let f_m(j) be the largest l in Y_m n N_j. Choose e in the dominating family above all these f_m modulo finite. Then h(i,e) hits every Y_m.
+ *Fewer than b members do not hit.* Let H0 have size less than b, and let e* dominate all e with some h(i,e) in H0. Consider the sets A_i = {(j,l,T) in Z_i : l > e*(j)}, i < omega1, and the unions of all N_j, j >= m. Finitely many of them have infinite intersection: for a finite set J of indices take j >= |J|, m, any l > e*(j) and T = {x_i|l : i in J}. Let x be an infinite pseudointersection. It has finitely many elements in each column. For h(i,e) in H0 almost all (j,l,T) in x are in Z_i with l > e*(j) >= e(j), so they are not in h(i,e). So no member of H0 hits x. QED
+ *What is used.* Only one uncountable set {x_i}, of size at most d, with: for each e there are infinitely many j, for these j some l_j > e(j) and T_j of at most j strings of length l_j, such that each x_i|l_j is in T_j for almost all these j. So if Al holds, no uncountable set of reals has this property; it holds for null-additive sets (Shelah's characterisation, from memory).
+ *Checks.* (a) In the Hechler and Laver models, where Al holds, t = aleph1. (b) In the iteration of `joint-values-1.md`, section 3, t > aleph1 and s = aleph2; there s >= b (aleph2 Cohen reals stay unbounded), so Al fails by MA 4.5 as well. (c) The two-valued version of the argument, with "unsplit" in place of "pseudointersection", does not work, so s > aleph1 is not enough; see 7.1.
+ *Effect.* C => ~Al removes 1120 combinations (65728 to 64608 at level paper) and contradicts no entry. It settles **Al => ~C and Al => ~Co: both hold.**
+
+**6.2 Proposition (PROVED HERE, no second reader).** *Let X be a set of at least b reals such that each countable set Y of reals lies in a G_delta set G with |G n X| < b. Then some omega-hitting family has no hitting subfamily of size less than b. So Al fails if also b = c (MA 4.7).*
+Proof. Let H be the set of the h, subsets of 2^{<omega}, for which fewer than b points of X have infinitely many initial segments in h. *Not hitting:* fewer than b members of H miss the branch of some x in X, as b is regular. *Omega-hitting:* thin given infinite sets A_n of strings to sequences converging to points y_n of 2^omega (each level is finite, so the lengths tend to infinity). Let G, the intersection of decreasing open U_n, contain all y_n, and let h be the union of the {t in A_n : [t] contained in U_n}; almost all t in A_n are of this kind, so h hits A_n. A point with infinitely many initial segments in h is some y_n or is in infinitely many U_n, so it is in G. QED
+ *Use.* Start with W0 with c = aleph3 (aleph3 Cohen reals, or aleph3 Sacks reals side by side, over GCH) and add aleph2 Hechler reals with finite supports. Then b = d = aleph2 < c. With X the reals of W0, each countable Y has such a G with G n X countable (the later Hechler reals dominate the functions n -> |x n y_n|, x in W0). So the sufficient condition MA 4.6 for Al is not available there. This was my first candidate for "Al and V" with a large continuum.
+
+## 7. Not settled, with the place where the attempt stops
+**Settled elsewhere:** V => D, C => ~V, K => ~V, Co => ~V and V => J are refuted by `martin-aleph3-V` and `nsv-martin-aleph3-V` of `joint-values-1.md`, section 3. **Settled here:** Al => ~C, Al => ~Co (6.1).
+
+### 7.1 Al => D (13104 combinations at level paper)
+By 6.1 a model has t = aleph1 < s < b = d, so c >= aleph3.
+*Realising.*
+* R1. Finite supports, length omega3, all ccc posets of size aleph1, with Hechler reals. Refuted: it gives t > aleph1 (6.1). The same holds for Martin's axiom for sigma-centred posets.
+* R2. Hechler forcing and Mathias-Prikry posets M_F for *selected* filters F with aleph1 generators. `menger-alpha-5.md`, Proposition S0, says that no tail can be tame. Its addition "or after any stage below which omega1 Cohen reals were added" is not justified: it needs that these reals still split everything at that stage. If s > aleph1 holds at the stage a (cofinality omega2), S0 says nothing against a tail tame over V_a. Example: aleph1 Cohen reals added *together with* an almost contained infinite set are tame over the ground, as each new real lies in a countable complete suborder. So this door is open.
+  What I have: let Q be a sigma-centred tail over V_a, s > aleph1 in V_a, S a set of aleph1 new reals. In V_a there is an infinite y which decides all traces of members of S on the centred pieces. Then there is a choice of sides e such that every finite intersection of the chosen sides contains infinitely many members of each infinite disjoint family, in V_a, of finite subsets of y (compactness). Such choices for a cofinal chain of stages a can be joined along an elementary submodel of size aleph1.
+  *Stops at:* this does not make M_F tame over V_a. For f in the last stage model f[F] may contain a tower of V_a of length aleph1 without pseudointersection; the generic real then fills it, and kills an omega-hitting family of V_a. One would need sides e for which no such f exists, simultaneously for aleph2 many f, while F has only aleph1 generators. Choosing e generically, or by an ultrafilter of V_a containing no unfilled tower (for which one seems to need aleph1 < h), was not carried through.
+*Refuting.*
+* P1. The proof of 6.1 with an unsplit set in place of a pseudointersection. Stops at: an unsplit x is homogeneous, but one does not control on which side; every infinite set in a single column can be homogeneous for the same sides, and then H is not omega-hitting.
+* P2. 6.2 with a set X of size b. Stops at: no such X from aleph1 < s < b in ZFC.
+
+### 7.2 Al => ~V (7380)
+The candidates are the plain models of cells 5 and 6B, or c >= aleph3.
+*Realising.* (i) Hechler iteration of length omega3 over GCH with the supports of `joint-values-1.md` 3.2. The sets A*_p, B*_p lie in L(x) as there; stops at: later Hechler reals dominate earlier ones, so G_S and G_T are not mutually generic, and M0 cannot be found (for the graph A of a Hechler real, a set M0 below all A*_p is a function dominating the ground, which a later graph misses). (ii) For aleph3 Sacks reals side by side there is a fusion which chooses M0 = {m_k} and, for each c in the ground, a condition forcing m_k into A or B according to c(k); this is a plan for V there, not written out. It fails for Laver forcing, whose fusion does not allow longer stems. With Hechler reals added to it, 6.2 removes the known proof of Al.
+*Refuting.* Al gives t < b = d, s < b; V gives 2^t = c and no failure of 2^k = c for k < s. No contradiction found in cells 5 and 6B, plain.
+
+### 7.3 Al => ~L (7104)
+*Realising.* Cell 5 with L: `perfect-normality-3.md` 5.1 and `perfect-normality-20.md` 1.6 have countable local iterations of sigma-centred posets. Small hitting subfamilies are needed. The free-set poset has conditions (a,H) with H from a compact family Z of sets. The generic free set is almost disjoint from all members of Z, and Z may be omega-hitting in the stage model; then the poset destroys an omega-hitting family of that model, so it is not tame. This is not a refutation: Z is not omega-hitting in the last model. Stops at: whether an omega-hitting family of the last model can have such traces at stationarily many stages.
+*Refuting.* Al with c = aleph2 gives cov(N) = aleph1. Stops at: the notes know no proof that cov(N) = aleph1 gives a compact L-space.
+
+### 7.4 L => ~Mp (9200), Mp => ~R (9184), Hu => ~Mp, K => ~Mp
+* L => ~Mp, c = aleph2: needs u = aleph1 < non(M), so cells 4 and 9. The posets known to me which destroy compact L-spaces by finite approximations seem to add a splitting real (GUESS; the free set restricted to a countable set of indices, when no finite union of bounded sets covers an infinite part of it), so they destroy P-points; the models with random reals have r = c. Stops at: a proper poset with fusion which adds an uncountable discrete subspace and keeps a P-point. Refuting side: not tried.
+* Mp => ~R, Hu => ~Mp, K => ~Mp: `menger-alpha-8.md` treats them (cov(M) > aleph1 = b there) and has not settled them. Nothing added here.
+
+### 7.5 Time
+`date` was read (UTC, 23 December) at 05:29:35, 05:30:52, 05:38:50, 05:40:51, 05:41:16, 05:46:37, 05:49:02, 05:50:10, 05:51:10 and 05:52:24. It was not read between the approaches inside one interval, contrary to the instruction, so sides are not separated.
+
+| Interval | Work |
+|---|---|
+| 05:29:35 - 05:30:52 | reading |
+| 05:30:52 - 05:40:51 | 7.1, realising, R1 and R2; this led to 6.1 |
+| 05:41:16 - 05:49:02 | 7.1, refuting, P1; then 7.2, both sides, and 6.2 |
+| 05:49:02 - 05:52:24 | reading; 7.3 and 7.4; writing |
+
+**Every side is far below 30 minutes. So on this record none of 7.1 to 7.4 may go on the list of open questions.**
 
 This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -4,7 +4,7 @@ Labels: PROVED HERE (one author, no second reader), PUBLISHED (read here), MEMOR
 
 ## 0. Errors first, and the result
 
-**Superseded in part by section 7: Tr holds in models of all six rows of cell 10 (paper proof, no second reader); the reduction of 6B Q in section 5 is wrong. Section 8: Tr also in both rows of 6B Q (paper outline, no second reader).**
+**Superseded in part by section 7: Tr holds in models of all six rows of cell 10 (paper proof, no second reader); the reduction of 6B Q in section 5 is wrong. Section 8: Tr also in both rows of 6B Q (paper outline, no second reader). Section 9: 8.3, 8.4 and Borel's conjecture written out, with corrections; repairs of Report 27.**
 
 1. **The time asked for was not reached.** I worked about 20 minutes on realising Tr, about 6 minutes on refuting it (the refutation reasoning is interleaved with the other approaches and not separately clocked), and 2 minutes on 6B Q. Section 6 gives the `date` stamps. I stopped because each line ended at a step that I could neither prove nor refute.
 2. *axioms-13 5.3* "cov(M) = aleph1 is not proved, and I expect it to fail", and "I recall a theorem (MEMORY)": both are replaced by **Lemma P** (1.1): with SP the value is cov(M) > aleph1, and the cell-10 iteration of axioms-13 is excluded.
@@ -23,7 +23,7 @@ Labels: PROVED HERE (one author, no second reader), PUBLISHED (read here), MEMOR
 
 (N1) (Meet) of axioms-13 1.4 (countably many pieces suffice in 2.1-2.3 and in section 3 there). This gives (E), and Cohen reals over M stay Cohen, so non(M) = aleph1.
 (N2) (*): no condition forces x(l) = x(l') for two different late coordinates. *This cannot be weakened to the Silver pattern.* With Silver forcing, G_{T,i} must be restricted to the free coordinates of T. Then the Claim needs an infinite set b inside a, free for T and with h[b] free for T'. But the T and T' produced by the two failures of density are arbitrary, and b can be finite. The Silver model satisfies ~Tr, so this is a real failure. A weaker form does suffice: the classes of coordinates tied under T are bounded in size (each T its own bound). The proof splits the relation into finitely many matchings and uses a weak form of Lemma D, "for each a in triv some infinite b inside a has h_a restricted to b almost inside a member of the family". I checked this form against all three steps of the proof of Lemma D.
-(N3) No i.o.e. reals over the stage model in any prod h (Lemma P).
+(N3) No i.o.e. reals over the stage model in any prod h (Lemma P). *[FALSE as stated; corrected form in 9.1.]*
 (N4) Not the Laver property, and no localisation of width w for bounds f with log log f(n) > w(n): (*) excludes both (axioms-13 1.6).
 **Sufficient (PROVED HERE, given axioms-11 2.2 and 2.5):** if Q is Borel and proper, satisfies (N1) and (N2), and *keeps good models* in the sense of axioms-11 2.2, then Silver on E1, Q on E2, Miller forcing cofinally often elsewhere (and R for the S rows) over L or L[Add(omega1, omega3)] gives the four non-Q rows of cell 10 with Tr.
 * Tr follows by T''. cov(M) = aleph1 by axioms-11 Cor. 2.5: Silver and Miller have the Laver property, hence (L_w); R adds no reals. non(M) = aleph1 by 2.2 and 2.6 of axioms-13, with Miller handled by its fusion using countably many pieces. b = s = aleph1 <= non(M). d > aleph1 from the Miller reals. Souslin trees as in axioms-13 2.3, with LEAN for Miller.
@@ -133,7 +133,7 @@ What the ranks do give (PROVED HERE): Laver forcing keeps the version for sequen
 
 ### 7.7 The questions of the commission
 
-* *(a) Mix.* Random forcing lacks (N1), and no other stage can supply it: at cofinally many stages it gives cov(N) = c <= non(M). Each iterand must keep the ground reals nonmeagre and not null (or keep good models) by itself; only "no ties" is needed at E2 alone. MS does all of it.
+* *(a) Mix.* [7.5 repairs and others: 9.1.] Random forcing lacks (N1), and no other stage can supply it: at cofinally many stages it gives cov(N) = c <= non(M). Each iterand must keep the ground reals nonmeagre and not null (or keep good models) by itself; only "no ties" is needed at E2 alone. MS does all of it.
 * *(b), (c)* Not needed after 7.1. `KeepsEscape` was not used; the invariant is "y stays random".
 * *Refutation.* If r = aleph1 < d then u = aleph1 (Aubrey, MEMORY), and every ultrafilter with fewer than d generators is a P-point: for f not bounded on a set of U, take g increasing, not dominated by the functions n -> min{x in B : f(x) >= n}, B in the base; then {x : x <= g(f(x))} is in U. So Tr fails by Theorem U (compare joint-values-2 5). So Tr in cell 10 needs r = c. This holds after Silver reals, so it gives no refutation, and by 7.4 none exists. Towers of functions and guessing were therefore not pursued.
 * No paragraph for the open list is given for cell 10. For 6B Q: "Is it consistent that s = aleph1 < b, cov(M) = aleph1, Borel's conjecture holds, there is an uncountable Q-set, and all automorphisms of P(omega)/fin are trivial?" Known: every single requirement but s = aleph1 is met in a model (axioms-11 2.6 with Laver forcing); block splitting cannot be the invariant.
@@ -227,5 +227,102 @@ List: ~BN, D, Hu, Me, ~R, M, ~C, ~Co, Z, C2, ~TC, Tr, ~PF, ~Pa, ~X, ~E, with ~O 
 * 6B Q in earlier sessions: 05:06:50 - 05:08:21 (section 5), and a part of 05:24:57 - 05:27:28 (7.6), not separately clocked.
 * **The 30 minutes for each side were not reached:** about 4 minutes by the clock in this session, all on one approach to realising. No separate approach to refuting was run or clocked, since the positive argument was found first.
 * No Lean, no data file changed, no web search.
+
+## 9. Written out in full: 8.3, 8.4 steps 2 and 4, Borel's conjecture; and the repairs of Report 27
+
+### 9.0 Errors first
+
+1. **8.3 as written has a gap.** The successors are chosen by the values at a of the *limit* functions psi^(t i). At the end, the bound has to pass to the value psi(a) of the generic function. Fatou's inequality goes the wrong way for that, giving liminf_n psi^(b|n)(a) <= psi(a) almost everywhere. *Repair (9.2):* restrict to **tabled** names, whose j-th value is a finite table on strings. A Lusin step reduces (I) to these. Then the true value is reached at a finite node, and no limit along the branch is needed.
+2. **8.1, the choice of a_delta:** (I) must hold for *every* N with N cap omega1 = delta, not only for countably many psi. *Repair:* as in Lemma 2.1 of axioms-11, N contains the fixed enumeration of the reals, so the reals of N are the first delta reals. Choose a_delta random over them, satisfying (I) for the Borel psi among them.
+3. **8.4 step 2, "in N[a]":** N[a] need not be an elementary submodel. Nothing is chosen *in* N[a]. All choices are functions in N of a string z, evaluated at a (9.3).
+4. **8.5 and 8.6, "(I) is not needed there jointly":** wrong. Q(T, Y) has generic conditions only for N satisfying (I), so the tail must keep (T) and (I) together. This is done in 9.4.
+5. **8.2 (Points) was only a sketch, and its averaging is not enough as stated.** Blocks chosen late leave gaps. The proof in 9.4 works with the whole continuous reading instead.
+6. **Checked here (not checked in 8.2):** the counting bound N_j = (j+1) prod_(i<j) 2^(P(i)) <= w(j) holds for the library's numbers. C(j) >= 2^(k_(j-1)) = P(j-1) gives k_j >= 2^(2^(P(j-1))). So L_j >= ((k_j/4)^(1/(j+2))) - 1, which is far above j P(j-1) + log(j+1). (Read from `CreatureQSet/Numbers.lean`: `colours`, `height`, `nextLog`.)
+
+### 9.1 Repairs of Report 27 (axioms-check-27.md), put in
+
+* **(N3)**, section 2, is replaced by: *from some stage on, there is an h in the stage model W for which no later stage adds a real i.o.e. over W in prod h* (Report 27, 1.1). The form "no i.o.e. reals in any prod h" is false: by (N2), x itself is i.o.e. in prod 2. Test (i) of 7.4 is meant in the corrected form. MS satisfies it with h = 2^(k_j), by 7.2 and Lemma P.
+* **(N1)-(N4)** are what the proof by T'' uses, not necessary conditions for any proof. Necessary for the model, by any method, is only: from some stage on some nonmeagre set of aleph1 reals stays nonmeagre (Report 27, 1.6).
+* **Section 1, variant (a):** a restricted lag function must be unbounded (1.7).
+* **Section 4, "Cohen-type constructions":** the reason given is replaced by the Lemma of Report 27, section 3. A Cohen real over a model with d > aleph1 gives cov(M) > aleph1.
+* **7.2, interpretations:** as in Report 27, 2.4. The functions phi_j(z) = sum over m >= j of mu_j(z in C_m) have integral at most 2^(1-j), and phi_j(y) -> 0 since y is random over M.
+* **7.5, the joint one-step property:** replaced by Report 27, 2.5. Choose finitely many members serving the z outside a set of measure 2^(-i), with *clopen* domains Z_(i, j). Glue their relations to one relation R*_i of V whose value at each c has weight <= 2^(-i). For late i the member chosen at y serves y. For Silver forcing, `Good.select` with unions over the 2^i stems.
+* **7.5, (E):** the indices l in N, not in Y, which have entered the list are avoided by F from the start (Report 12, 3.3, step 2), as Report 27, 2.6 notes.
+
+### 9.2 8.3 in full: Laver forcing keeps (I)
+
+*Tabled names.* A **table** of level j is a number h and a function from the strings of length h to weights on P(j), with values multiples of eps_j = 2^(-j) w(j)^(-j). A **tabled function** psi gives psi_j(z) = the value of its j-th table at z|h_j. It is continuous.
+*Reduction.* Let psi be Borel and theta < 1. By Lusin's theorem, applied in the model, there are closed F_k of measure > 1 - 2^(-k) and tabled psi^k with |psi_j - psi^k_j| <= eps_j on F_k. The error terms satisfy sum_j w(j)^c eps_j < infinity for all c. So if a is random over the model and (I) holds for all tabled functions, then (I) holds for all Borel psi (a lies in some F_k).
+
+*Data in N.* Let S in N be a Laver tree, and C_m (m < omega), psi^e (e < omega) names in N of clopen tests (of measure <= 2^(-m)) and of tabled functions.
+- **Reading.** For finitely many values, Laver's pure decision gives, at every node at once (level by level; each successor set is changed only at finitely many steps), a pure extension S' in N. For each node t above the stem with |t| = n, S'_t decides the following up to 2^(-n): the numbers integral over [s] of psi^e_j(z)(v) and the measures lambda(C_m cap [s]), for e, j, m, |s| <= n and v in P(j).
+- **Limits.** Shrinking successor sets in N makes all these numbers converge along the successors of every node. The limits at t are finitely additive in s and bounded by lambda([s]). Their densities psi^(e,t), c^t_m (taken as lim sup of averages: Borel functions in N) are the **limit functions**.
+- Because S'_(t i) already decided the numbers of the first i triples up to 2^(-i), the limit functions at t i differ from those decided at t i by at most 2^(1-i) on these triples. So psi^(e,t i) -> psi^(e,t) and c^(t i)_m -> c^t_m weakly (that is, on clopen sets). The tails integral of sum_(m >= M) c^(t i)_m <= 2^(1-M) are uniform in i.
+- **Decided tables.** If S'_t decides the j-th table of psi^e (h_j included), then psi^(e,t)_j is this table, as a function, at every z. The same holds for C_m.
+
+*Fatou for weak limits.* If f_i >= 0 converge weakly to f, then liminf f_i <= f almost everywhere. For clopen U, Fatou's lemma gives integral over U of liminf f_i <= integral over U of f. Pass to open sets by disjoint unions, and to Borel sets by outer regularity of the measure with density f.
+
+*State at a node t:* finitely many names (e, c_e, j_e) and m_0, with
+  Phi^t(a) = sum_(m >= m_0) c^t_m(a) + sum_e sum_(j >= j_e) w(j)^(c_e) psi^(e,t)_j(a)(K_j) < theta_t.
+
+*Borel choice of the successors (PROVED HERE).* For J and sigma in prod_(i<J) P(P(i)) let F^i_(J,sigma) be Phi^(t i) with the j-sums cut at J and K|J replaced by sigma, and F_(J,sigma) the same at t.
+1. By the weak limits and the uniform tails, F^i_(J,sigma) -> F_(J,sigma) weakly. By Fatou, the set E of z with liminf_i F^i_(J,sigma)(z) > F_(J,sigma)(z) for some (J, sigma) is null. E is Borel and in N, so a is not in E.
+2. Let i(J, sigma, z, k) be the least successor i >= k with F^i_(J,sigma)(z) < F_(J,sigma)(z) + eps. It is a Borel function in N.
+3. Fix k. Let Theta^e_j(z) be the average of psi^(e, t i(J,sigma,z,k))_j(z) over the at most N_j pairs (J, sigma) with J <= j. This is a Borel function in N whose values are weights of mass <= 1. Since N_j <= w(j) (9.0.6), the term at the pair (J, K|J) is at most w(j) Theta^e_j(a) for j >= J.
+4. By (I) for N, sum_j w(j)^(c_e+1) Theta^e_j(a)(K_j) < infinity. So the tail from J of Phi^(t i) at i = i(J, K|J, a, k) tends to 0 as J grows. Choose J with tail < eps.
+5. Then Phi^(t i)(a) <= F_(J,K|J)(a) + eps + eps <= Phi^t(a) + 2 eps, with i >= k.
+For k = 0, 1, 2, ... this gives infinitely many successors. Keep them. The trees above them are in N, and the choice of the successors is not.
+
+*Fusion.* At step n, names with late thresholds enter: a new term has limit value at most its expectation tail, which is small for late thresholds by (I) applied to the expectation, a function in N. Dense sets of N are met by fronts (LEAN `RandomKept/Front.lean`). eps is summable. Keep two bounds: the C-part of Phi below theta_C < 1, the psi-part below theta_psi < infinity; each grows by at most the sum of the eps used.
+*End.* Along the generic branch b each C_m and each table psi^e_j is decided at some node b|n. From there on the corresponding limit term is the true value at a. So for every J the true partial sum up to J is at most Phi^(b|n)(a) < theta* for large n. Hence a is in no C_m for m >= m_0 (each decided c_m(a) is 0 or 1, and the C-part stays below theta_C < 1), and the psi-sums are finite. QED
+(The randomness part is also LEAN: `RandomKept/OneStep.lean`, with a slalom in place of the weights.)
+
+### 9.3 8.4 steps 2 and 4 in full: Q(T, Y) keeps (I)
+
+All choices are made in N, *for every string z* of the length at which they are needed, and evaluated at a only afterwards. This is the form of LEAN `MeasuredQSet/Runs.lean` ("nodes kept for a point").
+
+*Step 2, weights (replaces "in N[a]").* Let the current tree p in N read a tabled psi (after the reduction of 9.2), and let s be a node of length j in T with label set D(s).
+- For each string z of length h_j (the level of the j-th table of psi below p; p decides it at the nodes of length j + 1 by (S2), as a rounded table has at most an iterated exponential of fixed height of k_j values), let nu_(s,d)(z) be the value at z decided above s d.
+- Let B_j(z) be the mean over s and d of nu_(s,d)(z). It is a weight, and B is a tabled function in N, of mass <= 1. The mean over d in D(s) of nu_(s,d)(z)(K_j) is at most (number of nodes of length j + 1) B_j(z)(K_j) <= w(j)^2 B_j(z)(K_j).
+- **Remove** the labels d with w(j)^c nu_(s,d)(z)(K_j) > 1/w(j). For z = a and late j they are at most |D(s)|/w(j)^2, by (I) for B. By (F1) they are a tiny part of D(s), and by (F3) no new fixed point arises.
+- The removal depends on z and on K_j. It is the only step outside N, and it is applied with z = a after the step is chosen. The label sets before removal, and their fixed points F_j(z, s), are functions in N of z.
+*Step 1 (thinning to av) in the same form.* For each z the closed set of branches "z avoids the tests from m_0 on with conditional probability >= 1 - eps from level n* on" is a function in N of z|n*. The thinning by LEAN `MeasuredQSet/Tree.lean` (measure >= 1/8, one unit of the norm at each node) is chosen for every z.
+*Step 4, candidates.* At step i, choose in N, for every z and every start level n in T, a candidate C_i^(n)(z). It has the same nodes as C_i up to n, meets the i-th dense set of N, reads the first i names, omits x_l beyond n for the first i members of delta minus Y, and keeps x_l possible on every branch for the first i members of delta cap Y. Let Fix_j(z) be the union over n <= j of the fixed points at level j of C_i^(n)(z) (with steps 1 and 2 above). It has at most (j+1) nodes(j) j C(j) <= w(j)^2 points.
+- The uniform measure on Fix_j(z) is a tabled weight in N. By (I), Fix_j(a) is disjoint from K_j for j >= j_0. So for n >= j_0 the candidate C_i^(n)(a) fixes no point of K_j beyond n.
+- The expected tails at a of the first i names under C_i^(n)(a) are, for n late, below 2^(-i) eps, by the counting of 9.2 (step 3) with n in place of (J, sigma).
+- Take n_(i+1) >= j_0 so late. Then C_(i+1) = C_i^(n_(i+1))(a) has the same nodes as C_i up to n_(i+1).
+*The limit q* is a condition. Each step costs a bounded number of units of the norm, beyond levels where the norms exceed 2i + 20.
+- (R0) and (R1*) hold for l < delta by the steps.
+- For l >= delta: x_l(j) is in K_j for almost all j (Lemma 2.1), hence not fixed; so it is omitted by some label and possible by at least a quarter of them, at every late node.
+- q is N-generic, since each step meets a dense set of N.
+- q keeps (I), since each step adds at most 2 eps to the sums and the removals of step 2 bound the tails.
+These are the modifications of the library's two-sided `Right` clause (`Thread.isCond`, last case) to the one-sided clauses. I checked them against `Thread.lean`; not built.
+
+### 9.4 Borel's conjecture in 6B Q
+
+**(i) (T) at a Laver real r (PROVED HERE).** Let X in W = V[G_eta] have size aleph1, and r be a Laver real added at a later stage. Let M be good (in the sense of 9.2) with X, the partitions A_k, the stage, and the Laver poset in M. Let x be in X minus M, t(m) = z_x(r(m)), v(m) = 2^(m^2) w(r(m-1) + 1).
+- Let nu^e (e < omega) be the names in M of sequences of weights, nu^e_m on {0, ..., r(m)}, rounded to multiples of 2^(-m^3)/(r(m) + 1).
+- Laver's pure decision (finitely many values, since r(m) = k is fixed at s k) and the fusion of 9.2 give a pure extension q_0 in M. For every node s above the stem, |s| = m, every successor k, and e <= m, q_0 restricted to s k decides nu^e_m as a measure nu^(e,s,k).
+- Transfer nu^(e,s,k) to a measure rho^(e,s,k) on 2^omega (mass of the i-th piece of A_k at a point of that piece chosen in M). In M shrink the successors of s so that these converge weakly to lambda^(e,s), which is in M. The atoms of lambda^(e,s) are countably many and in M, so x is not one.
+- For every eta > 0 there is j with lambda^(e,s)(piece of A_j containing x) < eta. As A_k refines A_j for k >= j, nu^(e,s,k)(z_x(k)) <= rho^(e,s,k)(that clopen piece) < eta for almost all successors k. So nu^(e,s,k)(z_x(k)) -> 0.
+- Outside M remove, at each node s, the finitely many successors k with nu^(e,s,k)(z_x(k)) > v(m)^(-m) for some e <= m. Here v(m) depends only on s. The result q is a Laver tree and is M-generic: the fronts below dense sets come from the trees q_n in M and are inherited by subtrees.
+- If r passes s k and q is in the generic set, so is q_(s k). Hence nu^e_m(t(m)) <= v(m)^(-m) + 2^(-m^3)/(r(m)+1) for m >= e beyond the stem.
+- r dominates every ground function of the previous value, so r(m) >= w(r(m-1)+1)^m for almost all m. Hence the sum over m of v(m)^c nu^e_m(t(m)) is finite for every c.
+- Every weight of M[r] is one of the nu^e up to rounding, so (T) holds for M[r]. QED
+
+**(ii) The tail keeps (T) and (I) jointly.** For a name nu of weights and a point t:
+- *Silver, Laver:* the Laver property. Slaloms with m + 1 candidates give the weight b_m = mean of the candidates, in M, with nu_m <= (m+1) b_m. This holds for every M-generic condition below the chosen ones, so jointly with (I).
+- *R:* no reals.
+- *MS (PROVED HERE):* nu is read continuously below a condition (T, mu), and b_m = E_mu[nu_m] is a weight in M. So E_mu of the sum over m >= m_0 of v^c nu_m(t(m)) is at most a tail of a finite sum. In the fusion of 7.2, at a node u, take candidates T^(M') in M (one for each M'), agreeing with T_u up to a level L(M') at which the first M' terms are read. Then the head (terms m < M') has the same distribution as under mu_u. Let b-bar = sum over M' of 2^(-M') E_(mu^(M'))[nu]. It is a weight in M, and the tail of candidate M' is at most 2^(M') times the tail of b-bar, which is at most the tail of sum v^(c+1) b-bar(t) since 2^(M') <= v(m). Choose M' with this tail < eps^2. By Markov's inequality the bad event "sum from m_0 > theta + eps" has probability <= beta + eps. It is open, so it joins the bad event of 7.2 and 9.2. *This replaces 8.2 (Points).*
+- *Q(T, Y):* axioms-11 2.6 (ii), with T a Laver real (dominating, so at most one member of T in (r(m), r(m+1)] for almost all m). Its removals are tiny parts 2^(-i-4) of label sets and create no fixed point (F3), so they are made after those of 9.3.
+- *Limits:* (N'2).
+**(iii) End.** Suppose g in the last model has g(m) = z_x(r(m)) infinitely often for all x in X. Take M good containing the names and x in X minus M. The point masses of g form a weight of M[G], so g(m) = t(m) only finitely often, a contradiction. So X does not have strong measure zero: choose A_k determined by the cylinders of a length L(k), and eps_m = 2^(-L(r(m))); a set of diameter < eps_m lies in one piece. **Z holds.**
+*Cross-check:* the library proves Borel's conjecture for Laver forcing together with posets having the one-step property for all points (LEAN `MeasuredModel/Borel.lean`, `Reflect.lean`). By the argument for MS above with heavy sets {s : mu(s in R_q) >= 2^(-2q)} (narrow), MS has that property too. For Q(T, Y) it is expected from `PointKept` and not checked.
+
+### 9.5 State
+
+* 6B Q, Tr: paper proof, now written out at the three points named. Weakest now: 9.3 step 4 (the counting at late n) and the joint removal in 9.4 (ii) for Q(T, Y).
+* Log: 05:38:35 start; 05:40:32 library read (MeasuredModel, PointKept, RandomKept, NarrowRows headers); 05:43:53 numbers checked; 05:48:46 end of the mathematics; then writing. `borelIn_randomPoset` (Wip/NarrowRows) was read only as a header: it concerns random reals, not Laver reals, and was not used.
+* No Lean built, no data file changed, no web search.
 
 This report was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
