@@ -18,3 +18,7 @@ $n \ge 2$ are trivial at every basepoint $x \in X$.
 
 Every [contractible](contractible.md) space is aspherical, and any space
 covered by an aspherical space via a covering map is again aspherical.
+
+## Motivation
+
+In an aspherical space all homotopy groups above the first vanish, so the fundamental group carries all the information that homotopy groups can give. Every [weakly contractible](../theorems/weakly-contractible-implies-aspherical.md) space is aspherical, and an aspherical space that is also [simply connected](simply-connected.md) is [weakly contractible](../theorems/simply-connected-aspherical-implies-weakly-contractible.md). The [circle](../spaces/circle/index.md) is aspherical without being simply connected, and the [sphere](../spaces/sphere/index.md) is simply connected without being aspherical.

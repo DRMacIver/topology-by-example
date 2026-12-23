@@ -27,3 +27,7 @@ Equivalently, any two nonempty closed subsets of $X$ meet. If $F$ and $G$ are
 nonempty closed sets, choose $x \in F$ and $y \in G$; then
 $\overline{\{x\}} \subseteq F$ and $\overline{\{y\}} \subseteq G$, so $F$ and
 $G$ meet. Conversely, the closures of two points are nonempty closed sets.
+
+## Motivation
+
+In an ultraconnected space any two nonempty closed sets meet. The condition is dual to [hyperconnectedness](hyperconnected.md), where any two nonempty open sets meet. It implies [path connectedness](../theorems/ultraconnected-implies-path-connected.md), because two points can be joined through a point in both of their closures. It also implies [normality](../theorems/ultraconnected-implies-normal.md), because there are no disjoint nonempty closed sets to separate. Every space with a [focal point](../theorems/has-focal-point-implies-ultraconnected.md) is ultraconnected. A [T₁](t1.md) ultraconnected space has at most one point.

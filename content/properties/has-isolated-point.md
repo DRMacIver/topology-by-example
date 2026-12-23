@@ -18,3 +18,7 @@ forms:
 A point $x$ of a space $X$ is *isolated* if the set $\{x\}$ is open. A space
 **has an isolated point** if some point of it is isolated. In particular the
 empty space has no isolated point.
+
+## Motivation
+
+An isolated point is one at which the topology is discrete. Every nonempty [scattered](scattered.md) space has one, and a [homogeneous](homogeneous.md) space with one is [discrete](../theorems/homogeneous-has-isolated-point-implies-discrete.md), whereas the [real line](../spaces/real-line/index.md) and the [Cantor set](../spaces/cantor-set/index.md) have none. A single isolated point has a global consequence, since a space with an isolated point is of [second category](../theorems/isolated-point-implies-second-category.md).

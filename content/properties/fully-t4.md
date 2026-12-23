@@ -25,3 +25,7 @@ in some member of $\mathcal{U}$.
 
 A space $X$ is **fully T₄** if every open cover of $X$ has an open point-star
 refinement.
+
+## Motivation
+
+This is [full normality](../theorems/fully-normal-implies-fully-t4.md) without the [T₁](t1.md) axiom: every open cover has an open star refinement. It implies [normality](../theorems/fully-t4-implies-normal.md) and [paracompactness](../theorems/fully-t4-implies-paracompact.md), and [conversely every normal paracompact space is fully T₄](../theorems/normal-paracompact-implies-fully-t4.md). The [Sierpiński space](../spaces/sierpinski-space/index.md) is fully T₄ but not T₁. The [cofinite topology on the natural numbers](../spaces/cofinite-naturals/index.md) is paracompact but not fully T₄.

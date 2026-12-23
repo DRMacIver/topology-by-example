@@ -38,6 +38,10 @@ $K_n \subseteq \operatorname{int} L_n$ and put $K_{n+1} = L_n \cup C_{n+1}$.
 Each $K_n$ is compact, $K_n \subseteq \operatorname{int} K_{n+1}$, and the
 $K_n$ cover $X$ because $C_n \subseteq K_n$. $\blacksquare$
 
+## Motivation
+
+A space with this property is the union of a sequence of compact sets, each contained in the interior of the next, so constructions can be made on one compact set after another. It is equivalent to the combination of [σ-compactness](../theorems/sigma-locally-compact-implies-sigma-compact.md) and [weak local compactness](../theorems/sigma-locally-compact-implies-weakly-locally-compact.md), as [the two together imply it](../theorems/sigma-compact-weakly-locally-compact-implies-sigma-locally-compact.md). The [real line](../spaces/real-line/index.md) is an example. The [rationals](../spaces/rationals/index.md) are σ-compact without it, and the [ordinal space $\omega_1$](../spaces/omega-one/index.md) is locally compact without it.
+
 ## Conventions
 
 - A space with a sequence of compact sets as above is also called

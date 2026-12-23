@@ -39,6 +39,10 @@ Equivalently, for every closed set $F$ and every point $x \notin F$ there is an
 open and closed set containing $x$ and disjoint from $F$: apply the previous form
 to the open set $W = X \setminus F$.
 
+## Motivation
+
+In a zero-dimensional space the clopen sets form a base, so every point has arbitrarily small neighbourhoods that are both open and closed. Such a space is [completely regular](../theorems/zero-dimensional-implies-completely-regular.md), and if it is [T₀](../theorems/zero-dimensional-t0-implies-totally-separated.md) it is totally separated. For [compact](compact.md) Hausdorff spaces total disconnectedness is enough to give the property. The [rationals](../spaces/rationals/index.md) and the [Cantor set](../spaces/cantor-set/index.md) are zero-dimensional, and the [Erdős space](../spaces/erdos-space/index.md) is totally separated but not zero-dimensional.
+
 ## Conventions
 
 - Some authors additionally require a zero-dimensional space to be nonempty and

@@ -23,3 +23,7 @@ $(a, b) = \{x \in X : a < x < b\}$, form a base.
 
 A space $X$ is **linearly orderable** if its topology is the order topology of
 some linear order $<$ on $X$.
+
+## Motivation
+
+In these spaces the topology comes from a linear order, as it does for the [real line](../spaces/real-line/index.md) and the [ordinals](../theorems/ordinal-space-implies-linearly-orderable.md). An order gives strong separation: every linearly orderable space is [Hausdorff](../theorems/linearly-orderable-implies-t2.md), [completely normal](../theorems/linearly-orderable-implies-completely-normal.md) and [countably paracompact](../theorems/linearly-orderable-implies-countably-paracompact.md). The class is not closed under subspaces, and the subspaces of its members are the [generalised ordered spaces](../theorems/linearly-orderable-implies-go-space.md), such as the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md).

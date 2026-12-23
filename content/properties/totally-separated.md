@@ -37,6 +37,10 @@ Equivalently, the intersection of the open and closed sets containing a point $x
 (the *quasi-component* of $x$) is $\{x\}$ for every $x$: this says exactly that
 every $y \ne x$ lies outside some open and closed set containing $x$.
 
+## Motivation
+
+In a totally separated space any two points are separated by a clopen set. The property lies between being [zero-dimensional and T₀](../theorems/zero-dimensional-t0-implies-totally-separated.md) and being [totally disconnected](../theorems/totally-separated-implies-totally-disconnected.md), and it implies being [functionally Hausdorff](../theorems/totally-separated-implies-functionally-hausdorff.md). The [Erdős space](../spaces/erdos-space/index.md) is totally separated but not zero-dimensional. For [compact](compact.md) Hausdorff spaces all three conditions agree.
+
 ## Conventions
 
 - Some authors call these spaces *totally disconnected*, and call the spaces in

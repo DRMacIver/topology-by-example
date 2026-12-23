@@ -21,3 +21,7 @@ at different basepoints are isomorphic, so the condition holds at every
 basepoint once it holds at one. Every [simply connected](simply-connected.md)
 space and every path connected [H-space](h-space.md) has an abelian fundamental
 group.
+
+## Motivation
+
+When the fundamental groups of a space are abelian, loops based at a point commute up to homotopy, whatever the order in which they are traversed. This holds in every [simply connected](simply-connected.md) space, where the groups are trivial. Commuting loops also come from multiplication: every space that [admits a topological group structure](../theorems/admits-topological-group-structure-implies-abelian-fundamental-group.md) has abelian fundamental groups, and so does every [path connected H-space](../theorems/path-connected-h-space-implies-abelian-fundamental-group.md). The [figure eight](../spaces/figure-eight/index.md) is a basic example where the property fails.

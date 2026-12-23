@@ -21,3 +21,7 @@ every point $x \in X$.
 
 In particular, every [contractible](contractible.md) space is simply connected,
 while the empty space is not simply connected.
+
+## Motivation
+
+In a simply connected space any two paths with the same endpoints are homotopic, so anything that depends only on the homotopy class of a path depends only on its endpoints. Every [contractible](../theorems/contractible-implies-simply-connected.md) space is simply connected. The converse fails for the [sphere](../spaces/sphere/index.md), whose higher homotopy does not vanish. The [circle](../spaces/circle/index.md) is path connected but not simply connected. A simply connected space has [trivial first homology](../theorems/simply-connected-implies-trivial-first-homology.md).

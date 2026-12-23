@@ -20,3 +20,7 @@ topology, and let $H^0$ be a one-point space.
 A space is **locally a Euclidean half-space** if each point has an open
 neighbourhood homeomorphic to an open subset of $H^n$ for some
 integer $n\ge 0$. The dimension may depend on the point.
+
+## Motivation
+
+This condition describes [locally Euclidean](../theorems/locally-euclidean-implies-locally-euclidean-half-space.md) spaces with a boundary allowed: a point may also have a neighbourhood like a closed half-space. The dimension may vary from point to point. The local consequences are the same as for locally Euclidean spaces, namely [local metrizability](../theorems/locally-euclidean-half-space-implies-locally-metrizable.md), [local compactness](../theorems/locally-euclidean-half-space-implies-locally-compact.md) and [local contractibility](../theorems/locally-euclidean-half-space-implies-locally-contractible.md). The [unit interval](../spaces/unit-interval/index.md) satisfies this condition but is not locally Euclidean.

@@ -21,3 +21,7 @@ Every [simply connected](simply-connected.md) space has a torsion-free
 fundamental group. A nonempty [path connected](path-connected.md) space whose
 fundamental group is both [finite](finite-fundamental-group.md) and
 torsion-free is simply connected.
+
+## Motivation
+
+In a space with torsion-free fundamental groups no loop that cannot be contracted becomes contractible when it is repeated. The [circle](../spaces/circle/index.md) has this property, and so does every [simply connected](../theorems/simply-connected-implies-torsion-free-fundamental-group.md) space. The [real projective plane](../spaces/real-projective-plane/index.md) does not, since it has a loop whose square is contractible. Every [R₁ space of dimension at most one](../theorems/r1-dimension-one-torsion-free.md) has torsion-free fundamental groups.

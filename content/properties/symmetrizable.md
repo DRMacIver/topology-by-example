@@ -27,3 +27,7 @@ $y\in B_n(x)\iff x\in B_n(y)$. Take balls of radius $1/(n+1)$.
 Conversely, assign distance zero on the diagonal and distance $1/(k+1)$
 to distinct points $x,y$ when $k$ is the first index with $y\notin B_k(x)$.
 The ball of radius $1/(n+1)$ about $x$ is then $B_n(x)$.
+
+## Motivation
+
+A symmetric is a distance function that need not satisfy the triangle inequality, and a set is open exactly when it contains a ball around each of its points. Every [semimetrizable](../theorems/semimetrizable-implies-symmetrizable.md) space is symmetrizable. In a symmetrizable space balls need not be neighbourhoods, so the space need not be first countable, but it is [weakly first countable](../theorems/symmetrizable-implies-weakly-first-countable.md) and hence [sequential](sequential.md). The [Arens space](../spaces/arens-space/index.md) is symmetrizable but not first countable, and therefore not semimetrizable.

@@ -22,3 +22,7 @@ a member $U\in\mathcal B_n$ with $F\subseteq U$.
 
 A space has the **groupable ω-subcover property** if every
 $\omega$-cover contains a groupable $\omega$-cover.
+
+## Motivation
+
+This property strengthens the [$\omega$-Lindelöf](../theorems/omega-choose-groupable-implies-omega-lindelof.md) property: it asks not only for a countable ω-subcover but for one whose members can be arranged in finite blocks, almost all of which deal with any given finite set. It holds in every [K-analytic](../theorems/k-analytic-implies-omega-choose-groupable.md) space, so in particular in every [Polish](../theorems/polish-implies-omega-choose-groupable.md) and every [σ-compact](../theorems/sigma-compact-implies-omega-choose-groupable.md) one. The [cocountable topology on the reals](../spaces/cocountable-reals/index.md) has the property but is not K-analytic.

@@ -24,3 +24,7 @@ the sets $S(K, U) = \{h \in \mathrm{Homeo}(X) \mid h(K) \subseteq U\}$ where
 $K \subseteq X$ is [compact](compact.md) and $U \subseteq X$ is open. By Arens's
 theorem, every compact [Hausdorff](t2.md) space has a compact-open topological
 homeomorphism group.
+
+## Motivation
+
+The compact-open topology is a natural topology on the group of autohomeomorphisms of a space, but the group operations need not be continuous for it. They are continuous for every [compact Hausdorff](../theorems/compact-t2-implies-compact-open-homeo-group.md) space and for every [locally compact CW-complex](../theorems/cw-complex-locally-compact-implies-compact-open-homeo-group.md), so in these cases the group can be studied as a topological group. The operations are also continuous, for simpler reasons, when the space is [discrete](../theorems/discrete-implies-compact-open-homeo-group.md) or has a [finite homeomorphism group](../theorems/finite-homeomorphism-group-implies-compact-open-homeo-group.md).
