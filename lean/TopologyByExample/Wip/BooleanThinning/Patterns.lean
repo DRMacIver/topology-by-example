@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Wip.BooleanThinning.Heights
 public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Choosing every pattern of ties
@@ -61,12 +62,13 @@ theorem Targets.Matches.unique {p : Targets.{u} n} {e f : Pattern n}
 
 namespace Pattern
 
-/-- The choice with no skipped successor cardinals. -/
+/-- An increase can start above the ground continuum. This only matters
+for the first strict gap when CH fails. -/
 def value (e : Pattern n) : ℕ → Cardinal.{u}
   | 0 => ℵ₁
   | k + 1 =>
     if h : k < 2 * n + 1 then
-      if e ⟨k, h⟩ then succ (value e k) else value e k
+      if e ⟨k, h⟩ then succ (max (value e k) 𝔠) else value e k
     else value e k
 
 /-- Steps never decrease the cardinal. -/
@@ -76,45 +78,61 @@ theorem monotone (e : Pattern n) : Monotone (value.{u} e) := by
   rw [value]
   split
   · split
-    · exact le_succ _
+    · exact (le_max_left _ _).trans (le_succ _)
     · exact le_rfl
   · exact le_rfl
 
-private theorem isSucc (e : Pattern n) (k : ℕ) :
-    ∃ κ : Cardinal.{u}, ℵ₀ ≤ κ ∧ value e k = succ κ := by
+theorem uncountable (e : Pattern n) (k : ℕ) : ℵ₀ < value.{u} e k :=
+  (show ℵ₀ < value.{u} e 0 by rw [value, ← succ_aleph0]; exact lt_succ _).trans_le
+    (monotone e (Nat.zero_le k))
+
+/-- Every entry is a regular cardinal. -/
+theorem regular (e : Pattern n) (k : ℕ) : (value.{u} e k).IsRegular := by
   induction k with
-  | zero => exact ⟨ℵ₀, le_rfl, succ_aleph0.symm⟩
+  | zero => exact isRegular_aleph_one
   | succ k ih =>
     rw [value]
     split
     · split
-      · obtain ⟨κ, h, heq⟩ := ih
-        exact ⟨_, h.trans ((le_succ _).trans heq.ge), rfl⟩
+      · exact isRegular_succ (aleph0_le_continuum.trans (le_max_right _ _))
       · exact ih
     · exact ih
 
-/-- The chain starts at the first uncountable cardinal. -/
-theorem uncountable (e : Pattern n) (k : ℕ) : ℵ₀ < value.{u} e k := by
-  obtain ⟨κ, h, heq⟩ := isSucc e k
-  exact h.trans_lt ((lt_succ κ).trans_eq heq.symm)
+private theorem saturated (e : Pattern n) (k : ℕ) :
+    (max (value.{u} e k) 𝔠) ^ ℵ₀ ≤ max (value e k) 𝔠 := by
+  induction k with
+  | zero =>
+    rw [value, max_eq_right aleph_one_le_continuum, ← two_power_aleph0,
+      ← Cardinal.power_mul, mul_eq_self le_rfl]
+  | succ k ih =>
+    rw [value]
+    split
+    · split
+      · have he := aleph0_le_continuum.trans (le_max_right (value.{u} e k) 𝔠)
+        rw [max_eq_left ((le_max_right _ _).trans (le_succ _))]
+        exact succ_power_bound he he ih
+      · exact ih
+    · exact ih
 
-/-- Every entry is a regular cardinal. -/
-theorem regular (e : Pattern n) (k : ℕ) : (value.{u} e k).IsRegular := by
-  obtain ⟨_, h, heq⟩ := isSucc e k
-  rw [heq]
-  exact isRegular_succ h
+/-- Only the all-ties input can require a hypothesis on the ground. -/
+def Admissible (e : Pattern n) : Prop := (∃ i, e i = true) ∨ (𝔠 : Cardinal.{u}) = ℵ₁
 
-/-- Under GCH each entry satisfies the continuum equation. -/
-theorem power (e : Pattern n) (k : ℕ) (gch : GCH.{u}) :
-    value e k ^ ℵ₀ = value.{u} e k := by
-  obtain ⟨κ, h, heq⟩ := isSucc e k
-  rw [heq]
-  exact ((le_powerlt _ (h.trans_lt (lt_succ κ))).trans (gch.succ_power h)).antisymm
-    (self_le_power _ one_lt_aleph0.le)
+theorem power (e : Pattern n) (ha : Admissible.{u} e) :
+    value e (2 * n + 1) ^ ℵ₀ = value.{u} e (2 * n + 1) := by
+  have hu : 𝔠 ≤ value.{u} e (2 * n + 1) := by
+    rcases ha with ⟨i, hi⟩ | h
+    · refine le_trans ?_ (monotone e (show i.val + 1 ≤ 2 * n + 1 from i.isLt))
+      rw [value, dite_eq_left i.isLt, ite_eq_left hi]
+      exact (le_max_right _ _).trans (le_succ _)
+    · rw [h]
+      exact monotone e (Nat.zero_le _)
+  have h := saturated.{u} e (2 * n + 1)
+  rw [max_eq_left hu] at h
+  exact h.antisymm (self_le_power _ one_lt_aleph0.le)
 
-/-- A vector of parameters for the requested pattern, using the successor
-cardinal at each strict increase. -/
-def targets (e : Pattern n) (gch : GCH.{u}) : Targets.{u} n where
+/-- A vector of parameters for the requested pattern, skipping above the
+ground continuum at the first strict increase. -/
+def targets (e : Pattern n) (ha : Admissible.{u} e) : Targets.{u} n where
   b i := value e (i.val + 1)
   d i := value e (2 * n - i.val)
   c := value e (2 * n + 1)
@@ -125,12 +143,12 @@ def targets (e : Pattern n) (gch : GCH.{u}) : Targets.{u} n where
   d_anti _ _ hij := monotone e (Nat.sub_le_sub_left hij _)
   b_regular _ := regular e _
   d_regular _ := regular e _
-  c_power := power e _ gch
+  c_power := power e ha
   c_uncountable := uncountable e _
 
 /-- Reading the parameters recovers the original chain. -/
-theorem entry_targets (e : Pattern n) (gch : GCH.{u}) (k : ℕ) (hk : k ≤ 2 * n + 1) :
-    (targets e gch).entry k = value e k := by
+theorem entry_targets (e : Pattern n) (ha : Admissible.{u} e) (k : ℕ) (hk : k ≤ 2 * n + 1) :
+    (targets e ha).entry k = value e k := by
   cases k with
   | zero => rfl
   | succ k =>
@@ -144,24 +162,35 @@ theorem entry_targets (e : Pattern n) (gch : GCH.{u}) (k : ℕ) (hk : k ≤ 2 * 
         rw [show 2 * n + 1 = k + 1 by omega]
 
 /-- Every gap has precisely the requested sign. -/
-theorem matches_targets (e : Pattern n) (gch : GCH.{u}) : (targets e gch).Matches e := by
+theorem matches_targets (e : Pattern n) (ha : Admissible.{u} e) : (targets e ha).Matches e := by
   intro i
   rw [entry_targets _ _ _ i.isLt.le, entry_targets _ _ _ i.isLt, value,
     dite_eq_left i.isLt]
   split
-  · exact lt_succ _
+  · exact (le_max_left _ _).trans_lt (lt_succ _)
   · rfl
 
-/-- The assignment of parameters to patterns is injective, allowing all
-`2 ^ (2 * n + 1)` cases to be distinguished. -/
-def embedding (gch : GCH.{u}) : Pattern n ↪ Targets.{u} n where
-  toFun e := targets e gch
-  inj' := by
-    intro e f h
-    change targets e gch = targets f gch at h
-    have he := matches_targets e gch
-    rw [h] at he
-    exact he.unique (matches_targets f gch)
+/-- The input conditions exactly classify which tuples can be selected
+over the given ground. -/
+theorem admissible_iff (e : Pattern n) :
+    Admissible.{u} e ↔ ∃ p : Targets.{u} n, p.Matches e := by
+  refine ⟨fun h => ⟨_, matches_targets e h⟩, ?_⟩
+  rintro ⟨p, hp⟩
+  by_cases h : ∃ i, e i = true
+  · exact Or.inl h
+  have h₀ (k : ℕ) (hk : k ≤ 2 * n + 1) : p.entry k = ℵ₁ := by
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      have hm := hp ⟨k, hk⟩
+      rw [ite_eq_right (fun ht => h ⟨_, ht⟩)] at hm
+      exact hm.symm.trans (ih (by omega))
+  have hc : p.c = ℵ₁ := by
+    have hh := h₀ (2 * n + 1) le_rfl
+    simpa [Targets.entry, show ¬ 2 * n < n by omega] using hh
+  have htwo : 2 ≤ p.c := (show 2 < ℵ₀ from ofNat_lt_aleph0).le.trans p.c_uncountable.le
+  exact Or.inr (le_antisymm ((power_le_power_right htwo).trans (p.c_power.trans hc).le)
+    aleph_one_le_continuum)
 
 /-- There are 512 input patterns for four pairs of characteristics. -/
 theorem card_four : Fintype.card (Pattern 4) = 512 := by

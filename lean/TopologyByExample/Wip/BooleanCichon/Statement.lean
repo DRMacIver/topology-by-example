@@ -93,13 +93,13 @@ theorem maximum_poset (p : Targets.{u} 4) :
 
 /-- The same monotone family of 512 subalgebras works for the
 formulation using arbitrary names for ideal members and families. -/
-theorem patterns (gch : GCH.{u}) :
+theorem patterns (ch : (𝔠 : Cardinal.{u}) = ℵ₁) :
     ∃ (B : Type u) (_ : CompleteBooleanAlgebra B),
       Nontrivial B ∧ BooleanCCC B ∧ ∃ F : Pattern 4 ↪ CompleteSubalgebra B,
         StrictMono F ∧ ∀ e, ∃ p : Targets.{u} 4, p.Matches e ∧ statement (F e) p = ⊤ := by
-  obtain ⟨B, _, hB, hc, F, hm, hf⟩ := pattern_diagram gch
+  obtain ⟨B, _, hB, hc, F, hm, hf⟩ := pattern_diagram ch
   exact ⟨B, inferInstance, hB, hc, F, hm, fun e =>
-    ⟨_, Pattern.matches_targets e gch, (hf e).values.statement_eq_top ((F e).ccc hc)⟩⟩
+    ⟨_, Pattern.matches_targets e (Or.inr ch), (hf e).values.statement_eq_top ((F e).ccc hc)⟩⟩
 
 end Cichon
 

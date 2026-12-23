@@ -100,22 +100,25 @@ theorem pattern_mono {n : ℕ} {e f : Pattern n} (h : e ≤ f) (k : ℕ) :
       next he =>
         have hf : f ⟨k, hk⟩ = true := top_unique (he.ge.trans (h _))
         rw [ite_eq_left hf]
-        exact Order.succ_le_succ ih
+        exact Order.succ_le_succ (max_le_max ih le_rfl)
       split
-      · exact ih.trans (Order.le_succ _)
+      · exact ih.trans ((le_max_left _ _).trans (Order.le_succ _))
       · exact ih
     · rwa [dite_eq_right hk, dite_eq_right hk]
 
-/-- A family of 512 different complete subalgebras of a single ccc algebra.
-Requiring any additional gaps to be strict enlarges the subalgebra. -/
-theorem pattern_diagram (gch : GCH.{u}) :
+/-- All admissible patterns occur in the same ambient forcing. -/
+theorem admissible_diagram :
     ∃ (B : Type u) (_ : CompleteBooleanAlgebra B),
-      Nontrivial B ∧ BooleanCCC B ∧ ∃ F : Pattern 4 ↪ CompleteSubalgebra B,
-        StrictMono F ∧ ∀ e, Realization (F e) (Pattern.targets e gch) := by
-  let p (e : Pattern 4) := Pattern.targets e gch
-  have hm : Monotone (fun e => (p e).c) := fun _ _ h => pattern_mono h _
-  obtain ⟨B, _, hB, hc, hu⟩ := universal (p ⊤).c
-  obtain ⟨F, hF, h⟩ := hu.diagram p (fun _ => hm le_top) hm
+      Nontrivial B ∧ BooleanCCC B ∧
+        ∃ F : {e : Pattern 4 // Pattern.Admissible.{u} e} ↪ CompleteSubalgebra B,
+          StrictMono F ∧ ∀ e, Realization (F e) (Pattern.targets e.val e.property) := by
+  classical
+  let p (e : {e : Pattern 4 // Pattern.Admissible.{u} e}) :=
+    Pattern.targets e.val e.property
+  have hm : Monotone (fun e => (p e).c) := fun i j h =>
+    pattern_mono (show i.val ≤ j.val from h) _
+  obtain ⟨B, _, hB, hc, hu⟩ := universal (Pattern.value.{u} (n := 4) ⊤ 9)
+  obtain ⟨F, hF, h⟩ := hu.diagram p (fun e => pattern_mono (le_top (a := e.val)) _) hm
     (fun i => by
       rw [Cardinal.lift_uzero]
       exact (lift_lt_aleph0.mpr (lt_aleph0_of_finite _)).le.trans (p i).c_uncountable.le)
@@ -124,8 +127,23 @@ theorem pattern_diagram (gch : GCH.{u}) :
     intro i j hij
     have hv := (h i).1
     rw [hij] at hv
-    exact (Pattern.embedding gch).injective (hv.values.unique (h j).1.values)
+    have he : p i = p j := hv.values.unique (h j).1.values
+    have hi' : (p i).Matches i.val := Pattern.matches_targets _ _
+    rw [he] at hi'
+    exact Subtype.ext (hi'.unique (Pattern.matches_targets _ _))
   exact ⟨B, inferInstance, hB, hc, ⟨F, hi⟩, hF.strictMono_of_injective hi, fun i => (h i).1⟩
+
+/-- Under CH all 512 requests work together, even in the presence of
+arbitrarily large gaps in the power function above the continuum. -/
+theorem pattern_diagram (ch : (𝔠 : Cardinal.{u}) = ℵ₁) :
+    ∃ (B : Type u) (_ : CompleteBooleanAlgebra B),
+      Nontrivial B ∧ BooleanCCC B ∧ ∃ F : Pattern 4 ↪ CompleteSubalgebra B,
+        StrictMono F ∧ ∀ e, Realization (F e) (Pattern.targets e (Or.inr ch)) := by
+  obtain ⟨B, _, hB, hc, F, hm, hf⟩ := admissible_diagram.{u}
+  let g : Pattern 4 ↪ {e : Pattern 4 // Pattern.Admissible.{u} e} :=
+    ⟨fun e => ⟨e, Or.inr ch⟩, fun _ _ h => congrArg Subtype.val h⟩
+  exact ⟨B, inferInstance, hB, hc, g.trans F,
+    fun i j hij => hm (show g i < g j from hij), fun e => hf (g e)⟩
 
 end Cichon
 

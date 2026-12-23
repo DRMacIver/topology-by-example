@@ -40,26 +40,31 @@ theorem jump_regular (hρ : ℵ₀ ≤ ρ) : (jump ρ).IsRegular :=
 theorem initial_lt (i : κ.ord.ToType) : #(Iio i) < κ := by
   simpa only [mk_ord_toType] using mk_Iio_lt i (by simp)
 
-/-- A power at most the previous size leaves the new cardinal unchanged. -/
-theorem jump_power (hρ : ℵ₀ ≤ ρ) : jump ρ ^ ρ ≤ jump ρ := by
-  let δ := jump ρ
+/-- Powers below a successor can be bounded by counting sequences in each
+proper initial segment. -/
+theorem succ_power_bound (hρ : ℵ₀ ≤ ρ) (hκ : κ ≤ ρ) (hp : ρ ^ κ ≤ ρ) :
+    succ ρ ^ κ ≤ succ ρ := by
+  let δ := succ ρ
   let A (i : δ.ord.ToType) :=
-    range (fun f : ρ.ord.ToType → Iio i => fun k => (f k).val)
+    range (fun f : κ.ord.ToType → Iio i => fun k => (f k).val)
   have hA (i : δ.ord.ToType) : #(A i) ≤ δ := by
     refine mk_range_le.trans ?_
     rw [← Cardinal.power_def, mk_ord_toType]
-    have hi : #(Iio i) ≤ 2 ^ ρ := le_of_lt_succ (initial_lt i)
-    refine (power_le_power_right hi).trans ?_
-    rw [← Cardinal.power_mul, mul_eq_self hρ]
-    exact le_succ _
+    have hi : #(Iio i) ≤ ρ := le_of_lt_succ (initial_lt i)
+    exact (power_le_power_right hi).trans (hp.trans (le_succ _))
   have hs : Set.univ ⊆ ⋃ i, A i := by
     intro f _
-    obtain ⟨i, hi⟩ := Size.upper (jump_regular hρ)
-      ((mk_ord_toType ρ).trans_lt (jump_gt ρ)) f
+    obtain ⟨i, hi⟩ := Size.upper (isRegular_succ hρ)
+      ((mk_ord_toType κ).trans_lt (hκ.trans_lt (lt_succ _))) f
     exact mem_iUnion.mpr ⟨i, fun k => ⟨f k, hi k⟩, rfl⟩
   have h := (mk_le_mk_of_subset hs).trans
-    (Size.indexed (jump_regular hρ).aleph0_le (mk_ord_toType δ).le hA)
+    (Size.indexed (isRegular_succ hρ).aleph0_le (mk_ord_toType δ).le hA)
   rwa [mk_univ, ← Cardinal.power_def, mk_ord_toType, mk_ord_toType] at h
+
+/-- A power at most the previous size leaves the new cardinal unchanged. -/
+theorem jump_power (hρ : ℵ₀ ≤ ρ) : jump ρ ^ ρ ≤ jump ρ :=
+  succ_power_bound (hρ.trans (cantor ρ).le) (cantor ρ).le
+    (by rw [← Cardinal.power_mul, mul_eq_self hρ])
 
 theorem jump_power_le (hρ : ℵ₀ ≤ ρ) (h : κ ≤ ρ) : jump ρ ^ κ ≤ jump ρ :=
   (power_le_power_left (jump_regular hρ).ne_zero h).trans (jump_power hρ)
