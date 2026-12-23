@@ -64,7 +64,7 @@ private def Traced (N : Set ZFSet.{u}) (R x : ZFSet.{u}) : Prop :=
   ∃ C ∈ N, IsCountableIn N C ∧ Base R x C
 
 omit [TransitiveModel N] in
-private theorem Traced.mono {N' : Set ZFSet.{u}} [TransitiveModel N'] (hN : N ⊆ N')
+private theorem Traced.mono {N' : Set ZFSet.{u}} (hN : N ⊆ N')
     (h : Traced N R x) : Traced N' R x :=
   let ⟨C, hC, hc, h⟩ := h
   ⟨C, hN hC, hc.in_larger_model hN, h⟩

@@ -23,7 +23,7 @@ import TopologyByExample.Forcing.CompactPoints.Books
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
 import TopologyByExample.Forcing.UnseparatedSteps.QSetStages
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Silver.MathiasCopies
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.MathiasCopies
 import TopologyByExample.Forcing.UnseparatedSteps.TwoIterands
 import all TopologyByExample.Forcing.HittingRows.AvoidIteration
 

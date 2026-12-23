@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Silver.StepMathiasRow
+public import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.StepMathiasRow
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.UnseparatedStepsRule
 import TopologyByExample.OpenProblems.Resolved.UniverseProperties.FarRelationRules
 

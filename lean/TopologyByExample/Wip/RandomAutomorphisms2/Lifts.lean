@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TrivialAutomorphismsPrinciple
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TrivialityPrinciple
 public import TopologyByExample.Forcing.FilterMiller.Calculus
 import TopologyByExample.Forcing.Internal.Selector
 import TopologyByExample.Forcing.PartitionForcing.Definability

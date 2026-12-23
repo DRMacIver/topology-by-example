@@ -18,7 +18,7 @@ import TopologyByExample.Forcing.Sacks.Tree
 import TopologyByExample.Forcing.SouslinFree.Countable.Meagre
 import TopologyByExample.Forcing.Universe.Splitting
 import TopologyByExample.Forcing.UnseparatedSteps.Iterate
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Splitting.OneSidedMix
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Splitting.OneSidedMix
 import TopologyByExample.Forcing.CompactPoints.Books
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
 import TopologyByExample.Forcing.OneSidedCoding.FreeTasks

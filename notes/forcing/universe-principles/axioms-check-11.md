@@ -161,7 +161,7 @@ The other `axioms6-*` entries belong to methods 1 to 3 and were not examined. Th
 
 Cheapest row: **cell 7 power T** (Cohen reals and towers only; no labels, no Q-set posets, no bookkeeping of names). Cell 7 plain T then costs one more lemma.
 
-1. *ZFC, no forcing.* A coherent system (A_xi, F_xi, B_xi), xi < kappa, with the B_xi increasing, closed under F_xi^(±1), with union P(omega), gives a `LiftedAut`; if each candidate psi differs from some F_xi on an infinite set with a witness Z in B_xi, it is not induced. State it for a transitive model as the negation of `AutomorphismsInducedIn` (`UniverseProperties/TrivialAutomorphismsPrinciple.lean`).
+1. *ZFC, no forcing.* A coherent system (A_xi, F_xi, B_xi), xi < kappa, with the B_xi increasing, closed under F_xi^(±1), with union P(omega), gives a `LiftedAut`; if each candidate psi differs from some F_xi on an infinite set with a witness Z in B_xi, it is not induced. State it for a transitive model as the negation of `AutomorphismsInducedIn` (`UniverseProperties/TrivialityPrinciple.lean`).
    The file has `AutomorphismsInduced.tr` only. For ~Tr one needs the converse, Tr => `AutomorphismsInduced`: pass from a lifted automorphism to a homeomorphism of `BetaNatRemainder`, and use `RemainderCH.exists_map_of_isTrivial` (`Resolved/RemainderNontrivialUnderCH.lean`).
 2. *The poset Q(S) in one model.* Finite partial permutations with blocks; transitivity; density of height, index and promises; the exchange of two values (2.0). Centred when the index set has a cofinal countable subset. Copy it to omega1 under CH in the way of `Forcing/RandomTreeIteration/Copy.lean`.
 3. *non(M) > aleph1* from two members of a tower (2.0), then `not MeagreUniformityEqAleph1In`; compare `RandomTreeIteration/Reals.lean`.

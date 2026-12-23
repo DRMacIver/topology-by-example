@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.RandomAutomorphisms.Events
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Silver.Cube
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Cube
 
 /-!
 # One lifting from countably many

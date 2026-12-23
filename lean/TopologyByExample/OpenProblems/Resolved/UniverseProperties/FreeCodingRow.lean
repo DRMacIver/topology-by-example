@@ -28,7 +28,7 @@ import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.UnseparatedSteps.CodePairs
 import all TopologyByExample.Forcing.JointProfiles.QSets
 import all TopologyByExample.Forcing.RandomGuess.Model
-import all TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Silver.StepMathiasRow
+import all TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.StepMathiasRow
 import all TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 import all TopologyByExample.Forcing.UnseparatedSteps.CodingRow
 

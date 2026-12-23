@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.RandomAutomorphisms.Compare
 import TopologyByExample.Wip.RandomAutomorphisms.Averaging
-import TopologyByExample.OpenProblems.Resolved.UniverseProperties.AutomorphismModels.Silver.Cube
+import TopologyByExample.OpenProblems.Resolved.AutomorphismModels.Silver.Cube
 
 /-!
 # Automorphisms which fix the ground model fix the random real
