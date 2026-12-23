@@ -583,8 +583,8 @@ theorem isBorelSigmaIdeal_J : IsBorelSigmaIdeal J := by
   · rintro A ⟨hm, hn⟩
     obtain ⟨t, htA, htG, htD⟩ := mem_residual.mp hm
     refine ⟨tᶜ ∩ toMeasurable volume A, ?_, ⟨?_, ?_⟩, ?_⟩
-    · rw [isBorelSet_iff]
-      exact htG.measurableSet.compl.inter (measurableSet_toMeasurable _ _)
+    · exact (isBorelSet_iff _).mpr
+        (htG.measurableSet.compl.inter (measurableSet_toMeasurable _ _))
     · refine IsMeagre.mono inter_subset_left ?_
       unfold IsMeagre
       rw [compl_compl]
@@ -2003,7 +2003,7 @@ variable [TopologicalSpace X]
 /-- A literal inclusion gives a refinement modulo the ideal. -/
 theorem le_of_subset (hi : IsSigmaIdealOn I) {p q : IdealPoset X I} (h : p.val ⊆ q.val) :
     IdealLe p q := by
-  unfold IdealLe
+  change p.val \ q.val ∈ I
   rw [sdiff_eq_empty.mpr h]
   exact hi.1
 
