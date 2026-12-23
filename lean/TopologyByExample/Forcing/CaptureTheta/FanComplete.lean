@@ -446,15 +446,16 @@ set_option linter.longDeclaration false in
 /-- Whenever `i : CompleteEmbedding P Q` and `U_Q` extends `U_P` on
 `P(ω)^{M[i.preimage G_Q]}`, `(p, s, τ) ↦ (apply i.fn p, s, mapNiceName i τ)`
 is a `CompleteEmbedding` from `fanProdPoset P U_P` into `fanProdPoset Q U_Q`. -/
-theorem fanProd_complete_embed (i : CompleteEmbedding P Q)
+theorem fanProd_complete_embed_spec (i : CompleteEmbedding P Q)
     {hUP : Name P U_P} {hUQ : Name Q U_Q}
     {hfP : ∀ G, ∀ hG : IsGeneric P G, IsFamily (M.extend P hG).carrier (val G U_P)}
     {hfQ : ∀ G, ∀ hG : IsGeneric Q G, IsFamily (M.extend Q hG).carrier (val G U_Q)}
     (hext : ∀ G, ∀ hG : IsGeneric Q G, ∀ t ∈ finSeqs ZFSet.omega.{u},
       ∀ A ∈ powersetIn (M.extend P (i.preimage_isGeneric hG)).carrier ZFSet.omega.{u},
         A ∈ fanAt (val (i.preimage G) U_P) t ↔ A ∈ fanAt (val G U_Q) t) :
-    Nonempty (CompleteEmbedding
-      (fanProdPoset P U_P hUP hfP) (fanProdPoset Q U_Q hUQ hfQ)) := by
+    ∃ e : CompleteEmbedding
+      (fanProdPoset P U_P hUP hfP) (fanProdPoset Q U_Q hUQ hfQ),
+      e.fn = fanEmbedFn i U_P U_Q := by
   let FP := fanProdPoset P U_P hUP hfP
   let FQ := fanProdPoset Q U_Q hUQ hfQ
   let fn := fanEmbedFn i U_P U_Q
@@ -954,6 +955,20 @@ theorem fanProd_complete_embed (i : CompleteEmbedding P Q)
         hcone hcw.mem_left (compat_refl Q hw)
       rw [happ hc']
       exact ⟨x, hx, hx₂.trans hcw, hx₁.trans (hcone_le.trans hdw)⟩
-  }⟩
+  }, rfl⟩
+
+set_option linter.longDeclaration false in
+/-- Nonemptiness corollary of `fanProd_complete_embed_spec`. -/
+theorem fanProd_complete_embed (i : CompleteEmbedding P Q)
+    {hUP : Name P U_P} {hUQ : Name Q U_Q}
+    {hfP : ∀ G, ∀ hG : IsGeneric P G, IsFamily (M.extend P hG).carrier (val G U_P)}
+    {hfQ : ∀ G, ∀ hG : IsGeneric Q G, IsFamily (M.extend Q hG).carrier (val G U_Q)}
+    (hext : ∀ G, ∀ hG : IsGeneric Q G, ∀ t ∈ finSeqs ZFSet.omega.{u},
+      ∀ A ∈ powersetIn (M.extend P (i.preimage_isGeneric hG)).carrier ZFSet.omega.{u},
+        A ∈ fanAt (val (i.preimage G) U_P) t ↔ A ∈ fanAt (val G U_Q) t) :
+    Nonempty (CompleteEmbedding
+      (fanProdPoset P U_P hUP hfP) (fanProdPoset Q U_Q hUQ hfQ)) :=
+  let ⟨e, _⟩ := fanProd_complete_embed_spec i hext
+  ⟨e⟩
 
 end TopologyByExample.Forcing.CaptureTheta
