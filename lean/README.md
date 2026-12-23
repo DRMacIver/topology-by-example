@@ -2157,6 +2157,17 @@ to integer sequences and to ordinal-length Rothberger games are in
 models, this gives every possible pattern of 𝔟 and 𝔡 at ℵ₁, both with 2^ℵ₁ = 𝔠
 and with 2^ℵ₁ > 𝔠.
 
+## Boolean presentations of forcing
+
+The modules in [Forcing/Boolean](TopologyByExample/Forcing/Boolean/) compare a forcing
+preorder with the positive part of its Boolean completion. `RegularOpen`, `Values` and
+`Internal` distinguish the external algebra from the regular opens coded in the ground.
+`Canonical`, `Dense` and `Extension` transport generic filters and identify the extensions.
+`Projection`, `Mixing`, `ChainCondition` and `Cardinals` give the algebraic and size lemmas.
+`Builds`, `Recipe`, `History` and `Replay` record the steps of finite constructions.
+The [Forcing by Example notes](../notes/forcing/boolean/README.md) distinguish these
+library modules from the experimental clients under `Wip/`.
+
 ## Iterations with a large power of ℵ₁
 
 `Forcing/LargePower` starts from a model of CH with 2^ℵ₁ > ℵ₂ and a Souslin tree.
