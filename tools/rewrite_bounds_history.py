@@ -193,10 +193,10 @@ def _share_counts(cache: Path, dividing: str) -> None:
         with Solver(name="cadical153", bootstrap_with=[list(c) for c in formula]) as solver:
             return all(not solver.solve(assumptions=[-x for x in c]) for c in clauses)
 
-    def count(nvars, clauses, sampling_set=None, *, prefer_pyganak=True):
+    def count(nvars, clauses, sampling_set=None, *, prefer_pyganak=True, **options):
         formula = frozenset(tuple(sorted(set(c), key=abs)) for c in clauses)
         if len(formula) < 500:
-            return real(nvars, clauses, sampling_set, prefer_pyganak=prefer_pyganak)
+            return real(nvars, clauses, sampling_set, prefer_pyganak=prefer_pyganak, **options)
         projection = None if sampling_set is None else tuple(sorted(set(sampling_set)))
         kind = hashlib.sha256(repr((nvars, projection)).encode()).hexdigest()[:20]
         for path in sorted(cache.glob(f"{kind}-*.pickle")):
@@ -206,13 +206,14 @@ def _share_counts(cache: Path, dividing: str) -> None:
             if entails(formula, old - formula) and entails(old, formula - old):
                 return result
         # Only counts of a theory divide well, not those of the finite sums.
+        # Later versions ask for it themselves (``split=True``).
         caller = sys._getframe(1).f_code.co_name
-        if projection and len(projection) > 200 and caller in ("count_zfc", "count_all_conditional_union"):
+        if not options and projection and len(projection) > 200 and caller in ("count_zfc", "count_all_conditional_union"):
             listed = [tuple(c) for c in clauses]
             result = sum(divide["_ganak_count"](nvars, listed, projection, cube)
                          for cube in divide["split_cubes"](nvars, listed, projection)), "pyganak"
         else:
-            result = real(nvars, clauses, sampling_set, prefer_pyganak=prefer_pyganak)
+            result = real(nvars, clauses, sampling_set, prefer_pyganak=prefer_pyganak, **options)
         name = hashlib.sha256(repr(sorted(formula)).encode()).hexdigest()[:20]
         partial = cache / f"{name}.{os.getpid()}"
         partial.write_bytes(pickle.dumps((formula, result)))
