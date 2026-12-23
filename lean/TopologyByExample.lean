@@ -1303,8 +1303,13 @@ public import TopologyByExample.Forcing.SouslinPair.Diamond
 public import TopologyByExample.Forcing.SouslinPair.Doubling
 public import TopologyByExample.Forcing.SplittingCompacta.Bridge
 public import TopologyByExample.Forcing.SplittingCompacta.Cohen
+public import TopologyByExample.Forcing.SplittingCompacta.CohenModels
 public import TopologyByExample.Forcing.SplittingCompacta.Extension
 public import TopologyByExample.Forcing.SplittingCompacta.Internal
+public import TopologyByExample.Forcing.SplittingCompacta.Random
+public import TopologyByExample.Forcing.SplittingCompacta.RandomModels
+public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
+public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
 public import TopologyByExample.Forcing.SubOstaszewski.Bridge
 public import TopologyByExample.Forcing.SubOstaszewski.Construct
 public import TopologyByExample.Forcing.SubOstaszewski.Internal
