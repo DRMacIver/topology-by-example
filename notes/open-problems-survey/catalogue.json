@@ -4530,10 +4530,7 @@
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
       "status_notes": "Open in Pearl (2003), Classic Problem VI, p. 86; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-08: reported resolved (no: Dow and Eisworth give a model of CH in which every countably tight compact Hausdorff space is sequential, while diamond gives a non-sequential one, so the Lean statement is independent of ZFC) by A. Dow and T. Eisworth, CH and the Moore-Mrowka problem, Topology Appl. (2015), arXiv:1409.0579; not yet formalised here. Equivalent to TBE-OP-0148: the two Lean statements are identical (reported in issue #46).",
       "rank": 48,
-      "id": "TBE-OP-0048",
-      "difficulty": "D5",
-      "difficulty_reason": "Tier-S Classic Problem VI (Moore-Mrowka under CH); deep forcing/consistency boundary with CH vs diamond partial results.",
-      "bounty": 540
+      "id": "TBE-OP-0048"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook.SchauderConjectureHausdorffTvs",
@@ -5696,10 +5693,7 @@
       "axioms_or_forcing_note": "Pure ZFC open problem.",
       "status_notes": "Open in ZFC. Equivalent to whether there exists an infinite-dimensional compactum of integral cohomological dimension 2; Dranishnikov (1988) constructed a 3-dimensional example, while 1-dimensional compacta cannot raise dimension (Walsh). Literature check 2026-12-09: reported true by J. Dydak and J. J. Walsh, Infinite dimensional compacta having cohomological dimension two: an application of the Sullivan conjecture, Topology 32 (1993) 93-104, with the Edwards-Walsh resolution (reported in issue #47; consistent with the equivalence stated above; the paper was not read here); not yet formalised here.",
       "rank": 87,
-      "id": "TBE-OP-0087",
-      "difficulty": "D5",
-      "difficulty_reason": "Tier-S cell-like dimension-raising problem with landmark partial results (Dranishnikov dim 3, Walsh dim 1).",
-      "bounty": 540
+      "id": "TBE-OP-0087"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.Opit2Ch18To37.LewisHereditarilyIndecomposableWeaklyChainableIsPseudoArc",
@@ -8088,10 +8082,7 @@
       "axioms_or_forcing_note": "Klyachko-Olshanskii-Osin (2012) refuted the discrete case via infinite hereditarily non-topologizable groups, leaving the nondiscrete case open.",
       "status_notes": "Open in ZFC for nondiscrete groups; discrete case resolved negatively by Klyachko-Olshanskii-Osin (2012). Issue #46 notes that the nondiscrete case as stated follows from the discrete one: if D is an infinite discrete c-compact group then D × 𝕋 is nondiscrete, c-compact (the projection along the compact factor is closed) and not compact. A Lean proof of this implication, assuming such a D satisfying the c-compactness clause used here, was posted with the issue and has not been added here; whether the source intends a narrower class has not been checked.",
       "rank": 166,
-      "id": "TBE-OP-0166",
-      "difficulty": "D4",
-      "difficulty_reason": "Open ZFC problem for nondiscrete c-compact groups after the discrete case fell to Klyachko–Olshanskii–Osin (2012).",
-      "bounty": 180
+      "id": "TBE-OP-0166"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.ContinuaAndDimension.AlgebraicallyHomogeneousCompactDimCoincidence",
@@ -8603,7 +8594,7 @@
       "rank": 183,
       "id": "TBE-OP-0183",
       "difficulty": "D3",
-      "difficulty_reason": "Open ZFC problem by Juhasz-Weiss on weakly first-countable compacta (note: Lean formalisation currently has a trivializing defect)."
+      "difficulty_reason": "Open ZFC problem by Juhasz-Weiss on weakly first-countable compacta."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlNewClassicDavisSymmetrizableDowkerSpace",
@@ -10822,10 +10813,7 @@
       "axioms_or_forcing_note": "PFA implies (S) and c = aleph_2; Todorcevic's ZFC-equiconsistent model for (S) also has c = aleph_2.",
       "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₂ and no S-spaces. Literature check 2026-12-08: reported resolved (yes: for every regular kappa > aleph_2 it is consistent that c = kappa and there are no S-spaces) by A. Dow and S. Shelah, S-spaces and large continuum, Topology Appl. 333 (2023) 108526, arXiv:2206.11122; caveat: the Lean statement is the plain sentence rather than a consistency statement, and is false under CH; not yet formalised here.",
       "rank": 257,
-      "id": "TBE-OP-0257",
-      "difficulty": "D4",
-      "difficulty_reason": "Major S-space consistency problem involving forcing above aleph_2, with a noted Lean statement caveat.",
-      "bounty": 180
+      "id": "TBE-OP-0257"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.QagtPartQ3.BellaLeastCharCompactSequentialNonFrechetEqA",
@@ -16066,10 +16054,7 @@
       "axioms_or_forcing_note": "Open in ZFC; no known set-theoretic independence.",
       "status_notes": "Marciszewski (1999) refuted the general Tychonoff linear hyperplane problem via a non-compact separable metrizable space, while the compact Hausdorff case remains open. Literature check 2026-12-08: reported resolved (no, in ZFC: there is an infinite compact Hausdorff X with no continuous linear surjection from C_p(X) onto C_p(X) x R) by W. Marciszewski, Fund. Math. 153 (1997) 125-140; not yet formalised here.",
       "rank": 431,
-      "id": "TBE-OP-0431",
-      "difficulty": "D4",
-      "difficulty_reason": "Deep open problem on linear hyperplanes for compacta after Marciszewski (1999) refuted the general Tychonoff case.",
-      "bounty": 180
+      "id": "TBE-OP-0431"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.CpTheoryAndFunctionSpaces.SorgenfreyLineClosedInLindelofCp",
@@ -18784,10 +18769,7 @@
       "axioms_or_forcing_note": "Baumgartner's model has c = aleph_2; consistency of BA with c >= aleph_3 remains open.",
       "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 ≥ ℵ₃ and Baumgartner’s axiom. Literature check 2026-12-08: reported resolved (BA is consistent with c > aleph_2) by U. Abraham, M. Rubin and S. Shelah, Ann. Pure Appl. Logic 29 (1985) 123-206; caveat: the Lean statement asserts BA and c >= aleph_3 outright, so it is independent of ZFC (false under CH) rather than settled; not yet formalised here.",
       "rank": 523,
-      "id": "TBE-OP-0523",
-      "difficulty": "D4",
-      "difficulty_reason": "Major forcing-axiom problem on order types of reals with a noted ZFC-independence caveat on the Lean statement.",
-      "bounty": 180
+      "id": "TBE-OP-0523"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory.PropertyKImpliesTwoPowAlephZeroEqTwoPowAlephOne",
@@ -19799,7 +19781,7 @@
       "rank": 557,
       "id": "TBE-OP-0557",
       "difficulty": "D4",
-      "difficulty_reason": "Published independence result (Larson-Tall modulo a supercompact cardinal) that failed to formalise.",
+      "difficulty_reason": "Published independence result (Larson-Tall modulo a supercompact cardinal), with the proof still to formalise.",
       "bounty": 180
     },
     {
@@ -31247,10 +31229,7 @@
       "axioms_or_forcing_note": "P-point without Q-point holds in the Laver model; the reverse separation remains open.",
       "status_notes": "Surviving open problem. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. W. Miller, There are no Q-points in Laver's model for the Borel conjecture, Proc. Amer. Math. Soc. 78 (1980) 103-106, DOI 10.1090/S0002-9939-1980-0548093-2, Theorem 2 (Mathias, Taylor) and closing Remark (4); full text audited; not yet formalised here.",
       "rank": 943,
-      "id": "TBE-OP-0943",
-      "difficulty": "D4",
-      "difficulty_reason": "Consistent half already proved (other side remains open); full resolution uses Shelah's no-P-point forcing model.",
-      "bounty": 180
+      "id": "TBE-OP-0943"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory.RealReapingNumberEqualsReapingNumber",
@@ -33546,7 +33525,7 @@
       "rank": 1020,
       "id": "TBE-OP-1020",
       "difficulty": "D4",
-      "difficulty_reason": "Dow (2017) gives a ccc length-omega_2 forcing model (independent_or_consistency_result) to formalise.",
+      "difficulty_reason": "Dow (2017) gives a ccc length-omega_2 forcing model to formalise.",
       "bounty": 60
     },
     {
@@ -37885,7 +37864,7 @@
       "rank": 1168,
       "id": "TBE-OP-1168",
       "difficulty": "D3",
-      "difficulty_reason": "Marked resolved_in_literature by Cauty (1998) via secondary source, with deep_theorem formalisation obstacle."
+      "difficulty_reason": "Reported resolved by Cauty (1998), known here from a secondary source; a deep theorem to formalise."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RecentProgress2.BeckerNonCliPolishGroupSatisfyingGlimmEffros",
@@ -51743,9 +51722,7 @@
       "axioms_or_forcing_note": "ZFC (decomposable examples exist; indecomposable case open)",
       "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-08: reported resolved (yes: half-homogeneous indecomposable circle-like continua exist) by P. Pyrih and B. Vejnar, Topology Appl. 160 (2013) 56-58; not yet formalised here.",
       "rank": 1634,
-      "id": "TBE-OP-1634",
-      "difficulty": "D3",
-      "difficulty_reason": "Listed open in ZFC with no verified resolution; continuum-theory construction problem."
+      "id": "TBE-OP-1634"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.Opit2Ch18To37.NadlerOneDimContinuumFppSymmetricProductFailsFpp",
@@ -52807,10 +52784,7 @@
       "axioms_or_forcing_note": "ZFC",
       "status_notes": "Open in ZFC; Dranishnikov (2000) proved dim X <= dim(A x B) + 2 unconditionally and dim X <= dim(A x B) + 1 whenever dim(X x X) = 2 dim X. Lean statement corrected on 2026-12-08: it allowed an empty piece, and the Lean dimension predicate gives the empty product dimension at most 0, so the square with B empty refuted it; both pieces are now nonempty. An automated literature check (not yet verified) pointed to A. Dranishnikov and M. Levin, Dimension of the product and classical formulae of dimension theory, arXiv:1112.1974, whose abstract is reported to answer the question negatively.",
       "rank": 1670,
-      "id": "TBE-OP-1670",
-      "difficulty": "D4",
-      "difficulty_reason": "Open in ZFC with major partial bounds by Dranishnikov (2000) giving +2 unconditionally and +1 under a product hypothesis.",
-      "bounty": 60
+      "id": "TBE-OP-1670"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RecentProgress2.RepovsSemenovMichaelGDeltaSelectionCharacterizesPropertyC",
@@ -53944,7 +53918,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.12, p. 683",
       "axioms_or_forcing_note": "Consistency (an affirmative answer implies a positive answer to Question 1.11).",
-      "status_notes": "The statement follows the printed decomposition in Question 1.12. Its topological conjunct admits the one-point compactification of an uncountable discrete space as a counterexample, with the added point as B. A further hypothesis from the surrounding discussion of Σ⁰ω universals may have been intended. Issue #46 reported the same counterexample: the statement as encoded is refuted in ZFC, so the declaration does not express an open question. A later comparison with the source (23 December 2026) found that the statement agrees with Question 1.12 as printed (Ch. 63, p. 683), so no hypothesis was lost in transcription, and the intended one has not been identified.",
+      "status_notes": "The statement follows the printed decomposition in Question 1.12. Its topological conjunct admits the one-point compactification of an uncountable discrete space as a counterexample, with the added point as B. A further hypothesis from the surrounding discussion of Σ⁰ω universals may have been intended. Issue #46 reported the same counterexample: the statement as encoded is refuted in ZFC, so the declaration does not express an open question. Pull request #1741 (23 December 2026) reports, from a comparison with the source, that the statement agrees with Question 1.12 as printed (Ch. 63, p. 683). On that report no hypothesis was lost in transcription. The intended one has not been identified, and the comparison was not repeated here.",
       "rank": 1707,
       "id": "TBE-OP-1707"
     },
@@ -80352,10 +80326,7 @@
       "axioms_or_forcing_note": "Under CH, every at-most-two-to-one continuous Hausdorff image of N* is homeomorphic to N* by Parovicenko's theorem; open in ZFC.",
       "status_notes": "True under CH; open in ZFC (Farah Ch. 14, Section 4). Lean statement and prose corrected on 2026-12-09: strengthened fiber size from <= 2 to = 2 (exact two-to-one), matching Farah Ch. 14, Section 4, p. 138 (at-most-two-to-one is refuted in ZFC by a one-pair quotient).",
       "rank": 2597,
-      "id": "TBE-OP-2597",
-      "difficulty": "D4",
-      "difficulty_reason": "Reported independent of ZFC (CH gives yes; Dow-Shelah proved consistent no via forcing).",
-      "bounty": 60
+      "id": "TBE-OP-2597"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.EncyclopediaAndHandbook.ConsistentEveryPointOmegaStarIsRPoint",
@@ -81586,10 +81557,7 @@
       "axioms_or_forcing_note": "Ostaszewski's space (under Diamond) and Suslin lines give uncountable counterexamples; consistency (under PFA or (*)) is open.",
       "status_notes": "Open consistency question; first-countable refinement of Gruenhage's statement (gamma) on submetrizable subspaces.",
       "rank": 2638,
-      "id": "TBE-OP-2638",
-      "difficulty": "D4",
-      "difficulty_reason": "Open consistency problem refining Gruenhage's statement (gamma), reported independent of ZFC.",
-      "bounty": 60
+      "id": "TBE-OP-2638"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.CompactaAndHomogeneity.HartDiscreteSubsetClosureFullCardinality",
@@ -83652,7 +83620,7 @@
       "rank": 2707,
       "id": "TBE-OP-2707",
       "difficulty": "D4",
-      "difficulty_reason": "Longstanding open ZFC question (Hechler); the claimed 1996 counterexample has a verified gap in Lemma 1.8.",
+      "difficulty_reason": "Longstanding open ZFC question (Hechler); the claimed 1996 counterexample has an apparent gap in Lemma 1.8.",
       "bounty": 60
     },
     {
@@ -92220,7 +92188,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 7, Question 58, p. 18",
       "axioms_or_forcing_note": "Van Douwen constructed a strictly decreasing chain of length c with singleton intersection in ZFC, which settles length omega_1 under CH and in every model where c has cofinality omega_1. Open for length omega_1 in ZFC.",
-      "status_notes": "Open in 2025 (Hart-van Mill Question 58; 1990 Question 73). Lean statement corrected 2026-12-18 (reported in issue #46): it asked for the consistency of ¬CH together with such an ω₁-chain, which follows from van Douwen's chain of length 𝔠 in any model with cf(𝔠) = ω₁ < 𝔠 (a cofinal ω₁-subchain has the same intersection); it now asks whether such an ω₁-chain exists in ZFC, the length ω₁ case of Question 58. A later comparison with the source (23 December 2026) found that the printed question (p. 18; p. 118 of the 1990 list) asks for which cardinals κ there is a strictly decreasing κ-chain of copies of βℕ in ℕ* whose intersection is a single point.",
+      "status_notes": "Open in 2025 (Hart-van Mill Question 58; 1990 Question 73). Lean statement corrected 2026-12-18 (reported in issue #46): it asked for the consistency of ¬CH together with such an ω₁-chain, which follows from van Douwen's chain of length 𝔠 in any model with cf(𝔠) = ω₁ < 𝔠 (a cofinal ω₁-subchain has the same intersection); it now asks whether such an ω₁-chain exists in ZFC, the length ω₁ case of Question 58. Pull request #1741 (23 December 2026) reports, from a comparison with the source not repeated here, that the printed question (p. 18; p. 118 of the 1990 list) asks for which cardinals κ there is a strictly decreasing κ-chain of copies of βℕ in ℕ* whose intersection is a single point.",
       "rank": 2995,
       "id": "TBE-OP-2995"
     },
@@ -112845,7 +112813,7 @@
       "rank": 3694,
       "id": "TBE-OP-3694",
       "difficulty": "D4",
-      "difficulty_reason": "Deep open ZFC problem (converse to Abraham-Gorelic-Juhász on Jakovlev spaces); formalisation defect also noted.",
+      "difficulty_reason": "Deep open ZFC problem (converse to Abraham-Gorelic-Juhász on Jakovlev spaces).",
       "bounty": 60
     },
     {
@@ -120336,9 +120304,7 @@
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
       "status_notes": "Open in Pearl (2003), Contributed Problems L29, p. 42; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Lean statement corrected 2026-12-18 (reported in issue #46): G was assumed countably tight, but Problem L29 is reported to assume countable o-tightness, a weaker hypothesis, so the Lean statement was only a special case; G is now assumed to have countable o-tightness. The source's further question about k-groups is not formalised, and the source wording has not been checked here.",
       "rank": 3947,
-      "id": "TBE-OP-3953",
-      "difficulty": "D3",
-      "difficulty_reason": "Standard open ZFC problem on R-factorizability of products of countably tight R-factorizable groups with compact groups."
+      "id": "TBE-OP-3953"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlL31ClosureOfGDeltaSigmaInKGroupIsGDelta",
@@ -120395,10 +120361,7 @@
       "axioms_or_forcing_note": "Open beyond weight aleph_2; connected to Borel liftings with large continuum.",
       "status_notes": "Surviving open problem.",
       "rank": 3949,
-      "id": "TBE-OP-3955",
-      "difficulty": "D4",
-      "difficulty_reason": "Open consistency problem for a Baire lifting on 2^{omega_3}, reported independent of ZFC.",
-      "bounty": 60
+      "id": "TBE-OP-3955"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory.SigmaCompactGroupEmbedsInCompactlyGenerated",
@@ -124787,7 +124750,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 273",
       "axioms_or_forcing_note": "Open in ZFC; for kappa = omega, Gruenhage and Junnila proved M3 = M2, whereas the uncountable regular cardinal analogue remains open.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open). The Encyclopedia of General Topology (e-13, pp. 281–282) also leaves open whether the additivity condition can be dropped, and defines variants of M₁, M₂ and M₃ over ω_μ using linearly closure-preserving families, which are not encoded here.",
+      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open). Pull request #1741 (23 December 2026) reports, from a comparison with the source not repeated here, that the Encyclopedia of General Topology (e-13, pp. 281–282) also leaves open whether the additivity condition can be dropped, and defines variants of M₁, M₂ and M₃ over ω_μ using linearly closure-preserving families, which are not encoded here.",
       "rank": 4096,
       "id": "TBE-OP-4102",
       "difficulty": "D3",
@@ -131639,9 +131602,7 @@
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
       "status_notes": "Open in Pearl (2003), Contributed Problems B31, p. 12; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Lean statement corrected 2026-12-18 (reported in issue #46): 'topologically complete' was read as Dieudonné-complete, under which the rationals refute the statement (a coarser completely metrizable topology on a countable set has an isolated point, which would be isolated in ℚ); it is now read as Čech-complete. Borges's paper was not consulted to confirm this reading. The Lean name keeps the old wording.",
       "rank": 4326,
-      "id": "TBE-OP-4332",
-      "difficulty": "D3",
-      "difficulty_reason": "Open ZFC problem from Pearl (2003, B31) by Borges on complete metric condensations of Dieudonne-complete spaces."
+      "id": "TBE-OP-4332"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.PearlTopologyProceedings1.PearlB34LasnevEmbedsInCompleteMetricClosedImage",
