@@ -358,7 +358,6 @@ abbrev ThickLevels := LevelLine sequenceLevel
 
 instance : Nonempty EventuallyConstant := ⟨⟨fun _ ↦ 0, 0, .of_forall fun _ ↦ rfl⟩⟩
 
-noncomputable example : LevelledSpace ThinLevels := inferInstance
 theorem ThickLevels.not_isMeagre_univ : ¬IsMeagre (univ : Set ThickLevels) := by
   refine LevelLine.not_isMeagre_univ ((countable_range
     (Subtype.val : EventuallyConstant → ℕ → ℕ)).mono fun x hx ↦ ?_)
