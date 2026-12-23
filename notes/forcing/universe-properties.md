@@ -141,7 +141,7 @@ Hence it contains a closed copy of $\omega^\omega$, which is therefore covered b
 $\aleph_1$ compact sets. So $\mathfrak d=\aleph_1$. For Cantor space in place of $[0,1]$ this is
 [proved in Lean](../../lean/TopologyByExample/Forcing/Universe/Partition.lean).
 
-There may be further restrictions among the 101. Here is what the models give, with
+Here are the assignments realised by the initial library models, with
 the order BN X D C Hu Me R M E Z Co O Pa. Pa holds in the random model
 by a [theorem of Miller](../../content/axioms/interval-aleph-one-closed-partition.md). In the Sacks model it holds
 by Theorems 6.6 and 7.6 of [Moore, Hrušák and Džamonja](https://arxiv.org/abs/math/0608641).

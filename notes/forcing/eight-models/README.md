@@ -100,6 +100,40 @@ smaller. All arguments can be carried out over a countable transitive
 ground model, or as forcing arguments in ZFC starting in the constructible
 universe for the relative consistency assertions.
 
+### What is available at a cut
+
+There are two recursions in the common construction. The first builds
+the forcing one coordinate at a time. The second proves pure decisions
+for its segments. The following notation and order of proof distinguish
+what is assumed from what must be recovered at a limit.
+
+| Object | Role |
+|---|---|
+| $V$ | Ground model containing the perfect tree order $J$, the set $U$ to be covered and, when needed, the set $X$ to be coded |
+| $A_i$ | Countably closed preparation on the first $i$ coordinates, after the optional sign preparation |
+| $W$ | Universe after the preparations, before adding the reals |
+| $P_i$, $W_i$ | Forcing through the coordinates below $i$ and its extension of $W$ |
+| $\Theta_{i,n}$ | Auxiliary version of $P_i$ starting with $n$ generic branches of $J$, with $\Theta_{i,0}=P_i$ |
+| $C_n$ | Quotient of $\Theta_{i,n}$ over $P_i$, described in $W_i$ by Borel tests on $U^n$ |
+| $T_i$ | Order of patterns of guides from $i$ onwards, used to decide names without changing those guides |
+| $H_i$ | Extra forcing over $W_i$ used only for the large-power construction with Souslin's hypothesis |
+
+At a completed cut the section and localization properties of $U$
+and the description of $C_n$ are available. Use them to choose
+the ultrafilters for the next coordinate and to lift that coordinate
+to the auxiliary orders. In cell 6 use the sign inequality at the
+completed cut in making this choice. At a limit the support argument
+uses only the properties of the individual coordinates. It gives
+the chain condition, pure decisions and narrow lists first. The
+extension argument then recovers the two properties of $U$ and
+the quotient description. In cell 6 the transfer argument recovers
+the sign inequality. No step needs an ultrafilter chosen in the
+extension by that same step.
+
+The $H_i$ construction can be read last. The entire chain of $P_i$
+is fixed before defining any $H_i$. This is why the extra forcing
+needs to preserve the chain condition of the remaining pattern order.
+
 ## Choosing the steps
 
 Put $\kappa=\omega_2$. For the $Q$-set models start with
