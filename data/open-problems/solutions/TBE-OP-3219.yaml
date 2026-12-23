@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3219
+resolution: disproved
+date: "2026-12-23"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Seam.tbeOp3219
+points: 60
+notes: >-
+  The linear homeomorphism from TBE-OP-2328 is uniform in both directions.
+  The double is covered by two closed perfect sheets, whereas the collapsed
+  image has a closed singleton which is not Gδ.
