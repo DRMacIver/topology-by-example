@@ -50,6 +50,7 @@ So all thirteen values are as in the library, a Souslin tree survives, and N hol
 *To be checked by a reader:* 2.3, 2.5(e), and 2.6. *Consistency checks.* (i) P cannot exist for a filter given by an unbounded family, as b=aleph1 is kept: there are no points y there, and (F2) fails. (ii) The space of part 1, §12 is destroyed, though P preserves unbounded reals: §12 needs functions on finite subsets of w1; for uncountably many tasks no E∈𝓖 lies in all acc(C). (iii) WB, T => ~N: a Q-set refutes WB, so there is no conflict.
 
 ## 3. The other Q T rows with b=aleph1<d: 3, 7, 8, 10   (LEAD)
+**Superseded for 3 (part 13, theorem A) and for 7 and 8 (`perfect-normality-check-19.md`, theorem 4.2, unread): the tower coding of part 13 has no labels.**
 * *Cell 3, labels.* P above is not ccc, and the library's Q-set there needs finite supports. For M(G) of part 10 one needs in 4.4 one ξ for all labels a. The library's compactness (finitely many conditions on labels) decides partitions of w; here the dichotomy (A)/(B) is decided by Mathias's theorem for one family (𝒳_k) at a time, and (B) chooses new points y_j. *Failure point:* for aleph1 labels the points y_j(a) have no common countable set, and ξ(a) is unbounded in w1.
 * *Cells 7 and 8* have the same Q-set posets with finitely many points x∈X' in a condition. With countable supports the kept real must be good over N[G][z] for all finite z⊆X' at once. P chooses countably many u at a node, a later condition may remove those which are good for a given z. *Failure point:* uncountably many z.
   Without the Q-set this is no obstacle: P keeps "c is Cohen over N[G]". For a name O∈N of a dense open set, e∈E⊆∩_σ acc(C_σ) and i the strings σ' forced into O by some r_u, u⊆W^e_i, are dense and in N, so c has one as initial segment; then transfer.
@@ -65,6 +66,7 @@ It keeps T: if s is not good for v∈T (for deciding a member of a maximal antic
 What a model needs: iterands which do not keep "δ escapes N", so none of Sacks, wide trees, partition posets, P_φ alone, nor the coding posets of cells 11 and 12.
 
 ## 5. 8 Q S with non(M)=aleph1   (LEAD)
+**Superseded by `perfect-normality-check-19.md`, theorem 4.2 (unread).**
 Attempts. (i) Countable supports, Cohen, Q_Y, P(𝒳) or 𝒵*P of section 2: the failure point of section 3, at the step for P and again at limits of cofinality w. (ii) Finite supports, Mathias-Prikry posets M(F) which destroy X. For the filter F(v) itself, a chunk forced by a name may lie near a pair (e,e') only, and countably many pairs need not suffice for all compact sets. With an ultrafilter G (part 10) chunks lie near one point, but then unsplit reals are added cofinally, and non(M)>=s>aleph1.
 So one needs a filter between F(v) and an ultrafilter, or a poset with one-point chunks for each finite z⊆X'. (iii) X' small (γ-set, Menger), so that one k_n works for all z: not carried out; I did not find a reason why the maps z↦k_z of new names stay continuous.
 
