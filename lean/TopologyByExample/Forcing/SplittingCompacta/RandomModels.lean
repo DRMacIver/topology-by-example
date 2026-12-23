@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.Random
+public import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 public import TopologyByExample.Forcing.RandomExtension.Borel
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 import all TopologyByExample.Forcing.RandomExtension.Model

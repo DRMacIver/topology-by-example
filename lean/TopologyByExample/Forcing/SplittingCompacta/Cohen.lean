@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.Extension
+public import TopologyByExample.Forcing.SplittingCompacta.Over
 public import TopologyByExample.Forcing.Layer017
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
@@ -191,13 +191,13 @@ private theorem exists_support {M : Set ZFSet.{u}} [TransitiveModel M] (hκ : κ
       exact ⟨_, h, rfl⟩)
   exact ⟨s, hs, hsf, h⟩
 
-/-- **Cohen reals.** After adding `κ` Cohen reals the assumption on supports holds if the
-continuum is at most `κ`. -/
-theorem cohenPoset_supportedSplittingIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) {G : Set ZFSet.{u}}
+/-- **Cohen reals.** The extension splits with supports over the ground model if the continuum is at
+most `κ`. -/
+theorem cohenPoset_splittingOver (M : CTM.{u}) (hκ : κ ∈ M.carrier) {G : Set ZFSet.{u}}
     (hG : IsGeneric (cohenPoset M.carrier κ hκ) G)
     (hc : HasInjectionIn (M.extend _ hG).carrier
       (powersetIn (M.extend _ hG).carrier ZFSet.omega) κ) :
-    SupportedSplittingIn (M.extend _ hG).carrier := by
+    SplittingOver M.carrier (M.extend _ hG).carrier := by
   let P := cohenPoset M.carrier κ hκ
   let V := (M.extend P hG).carrier
   have hccc : HasCCC M.carrier P := cohenPoset_hasCCC hκ
@@ -233,7 +233,7 @@ theorem cohenPoset_supportedSplittingIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) {
   let r := ZFSet.sep (fun z ↦ ∃ p ∈ genericSet P G, ZFSet.pair z (zfNat 1) ∈ p)
     (ZFSet.prod κ ZFSet.omega)
   have hr : r ∈ V := sep_mem_of_definable (by zfdef) (prod_mem (hsub hκ) hω)
-  refine H.supportedSplittingIn hr hc fun W hW ↦ ?_
+  refine H.splittingOver hr hc fun W hW ↦ ?_
   obtain ⟨hWM, hWκ, -⟩ := (mem_cntSubsetsIn hκ).mp hW
   let Q := cohenPoset M.carrier W hWM
   let i₀ := inclusion hκ hWM hWκ
@@ -298,5 +298,14 @@ theorem cohenPoset_supportedSplittingIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) {
     have := ((mem_cohenPoset_P hκ).mp (hG.subset ht)).2.2.1.2 _ _ _
       (((cohenPoset_le_iff hκ).mp htp).2.2 h) (((cohenPoset_le_iff hκ).mp htq).2.2 hb)
     exact absurd (zfNat_injective this) (by omega)
+
+/-- After adding `κ` Cohen reals the assumption on supports holds if the continuum is at most
+`κ`. -/
+theorem cohenPoset_supportedSplittingIn (M : CTM.{u}) (hκ : κ ∈ M.carrier) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (cohenPoset M.carrier κ hκ) G)
+    (hc : HasInjectionIn (M.extend _ hG).carrier
+      (powersetIn (M.extend _ hG).carrier ZFSet.omega) κ) :
+    SupportedSplittingIn (M.extend _ hG).carrier :=
+  (cohenPoset_splittingOver M hκ hG hc).supportedSplittingIn
 
 end TopologyByExample.Forcing.SplittingCompacta

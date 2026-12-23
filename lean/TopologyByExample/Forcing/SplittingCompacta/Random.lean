@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.SplittingCompacta.RandomPart
 import all TopologyByExample.Forcing.SplittingCompacta.RandomPart
-public import TopologyByExample.Forcing.SplittingCompacta.Extension
+public import TopologyByExample.Forcing.SplittingCompacta.Over
 import all TopologyByExample.Forcing.Examples.CichonCohen
 import all TopologyByExample.Forcing.Examples.CichonInternal
 import all TopologyByExample.Forcing.Examples.CohenAndRandomTheory
@@ -291,16 +291,16 @@ private theorem pair_one_mem_rndReal (hκ : κ ∈ M.carrier) (hωκ : ZFSet.ome
   · exact fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hn, zfNat_mem_iff.mpr (by omega)⟩, n, hn,
       .inl ⟨rfl, ZFSet.mem_sep.mpr ⟨hn, h⟩⟩⟩
 
-/-- **Random reals.** After adding `κ` random reals the assumption on supports holds if the
-continuum is at most `κ`. The digits of the reals have to avoid the coordinates in `ω`, which belong
-to the support of every condition. -/
-theorem randomPoset_supportedSplittingIn (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ)
+/-- **Random reals.** The extension splits with supports over the ground model if the continuum is
+at most `κ`. The digits of the reals have to avoid the coordinates in `ω`, which belong to the
+support of every condition. -/
+theorem randomPoset_splittingOver (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ)
     (hπ : π ∈ M.carrier) (hπi : IsInjection (ZFSet.prod κ ZFSet.omega) κ π)
     (hπω : ∀ z x, ZFSet.pair z x ∈ π → x ∉ ZFSet.omega) {G : Set ZFSet.{u}}
     (hG : IsGeneric (randomPoset M.carrier κ hκ hωκ) G)
     (hc : HasInjectionIn (M.extend _ hG).carrier
       (powersetIn (M.extend _ hG).carrier ZFSet.omega) κ) :
-    SupportedSplittingIn (M.extend _ hG).carrier := by
+    SplittingOver M.carrier (M.extend _ hG).carrier := by
   let P := randomPoset M.carrier κ hκ hωκ
   let V := (M.extend P hG).carrier
   have hccc : HasCCC M.carrier P := randomPoset_hasCCC hκ hωκ
@@ -354,7 +354,7 @@ theorem randomPoset_supportedSplittingIn (hκ : κ ∈ M.carrier) (hωκ : ZFSet
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact h
     · exact fun h ↦ ⟨ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩, i, hi, n, hn, rfl, h⟩
-  refine H.supportedSplittingIn hr hc fun W₀ hW₀ ↦ ?_
+  refine H.splittingOver hr hc fun W₀ hW₀ ↦ ?_
   have hW₀M := ((mem_cntSubsetsIn hκ).mp hW₀).1
   let W := ZFSet.sep (fun x ↦ ∀ i ∈ κ, ∀ n ∈ ZFSet.omega,
     ZFSet.pair (ZFSet.pair i n) x ∈ π → i ∈ W₀) κ
@@ -403,6 +403,18 @@ theorem randomPoset_supportedSplittingIn (hκ : κ ∈ M.carrier) (hωκ : ZFSet
     · exact hb
   · obtain ⟨n, hn, hmn, h⟩ := key (zfNat 1) (zfNat_mem_iff.mpr (by omega))
     exact ⟨n, hn, hmn, fun h' ↦ h ((hrm hi (hDω hn)).mp h')⟩
+
+/-- After adding `κ` random reals the assumption on supports holds if the continuum is at most
+`κ`. -/
+theorem randomPoset_supportedSplittingIn (hκ : κ ∈ M.carrier) (hωκ : ZFSet.omega ⊆ κ)
+    (hπ : π ∈ M.carrier) (hπi : IsInjection (ZFSet.prod κ ZFSet.omega) κ π)
+    (hπω : ∀ z x, ZFSet.pair z x ∈ π → x ∉ ZFSet.omega) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (randomPoset M.carrier κ hκ hωκ) G)
+    (hc : HasInjectionIn (M.extend _ hG).carrier
+      (powersetIn (M.extend _ hG).carrier ZFSet.omega) κ) :
+    SupportedSplittingIn (M.extend _ hG).carrier :=
+  (randomPoset_splittingOver M hκ hωκ hπ hπi hπω hG hc).supportedSplittingIn
+
 
 /-- For an uncountable cardinal `κ` there are coordinates for the digits which avoid `ω`. -/
 private theorem exists_digits {M : Set ZFSet.{u}} [TransitiveModel M] {κ : ZFSet.{u}} (hκ : κ ∈ M)
@@ -492,18 +504,5 @@ theorem randomPoset_cardinal_supportedSplittingIn (hκ : κ ∈ M.carrier)
   obtain ⟨π, hπ, hπi, hπω⟩ := exists_digits hκ hcard h2
   exact randomPoset_supportedSplittingIn M hκ hω hπ hπi hπω hG
     (b3_ch_ccc_powerset_omega_bound M P (randomPoset_hasCCC hκ hω) hκ hω hF hP hG)
-
-/-- Adding `ℵ₂` random reals gives the assumption on supports if the continuum of the extension
-is at most `ℵ₂`. -/
-theorem randomPoset_aleph2_supportedSplittingIn {G : Set ZFSet.{u}}
-    (hG : IsGeneric (randomPoset M.carrier (aleph2In M.carrier) aleph2In_mem
-      (omega_subset_alephNatIn 2)) G)
-    (hc : ContinuumEqAleph2In (M.extend _ hG).carrier) :
-    SupportedSplittingIn (M.extend _ hG).carrier := by
-  obtain ⟨π, hπ, hπi, hπω⟩ := exists_digits (M := M.carrier) aleph2In_mem
-    isCardinalIn_aleph2In fun _ h ↦ h
-  refine randomPoset_supportedSplittingIn M aleph2In_mem _ hπ hπi hπω hG ?_
-  have h := hc.2
-  rwa [ccc_aleph2In_eq M _ (randomPoset_hasCCC _ _) hG] at h
 
 end TopologyByExample.Forcing.SplittingCompacta

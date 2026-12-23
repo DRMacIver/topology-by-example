@@ -1,9 +1,9 @@
 # Perfect normality: the unsettled values
 
 This continues `perfect-normality.md`, whose notation, labels and section numbers (written there §7, §12, …) are used here. L, N, K are the three properties. T and S mean "there is a Souslin tree" and "there is none".
-**Everything labelled PROVED HERE below is unread by anyone else**, and it builds on §7, §8 and §12, which a referee has confirmed (`perfect-normality-check-3.md`). Nothing is in Lean. Nothing is proposed as an open problem.
+**2.1, 2.3, 2.4, 3.1-3.3, 5.1, 5.2 and 6.1 were confirmed by a second reader (`perfect-normality-check-4.md`), after repairs which are worked in here.** The text builds on §7, §8 and §12, which a referee has confirmed (`perfect-normality-check-3.md`). Nothing is in Lean. Nothing is proposed as an open problem.
 
-## 1. A stronger guess, and posets which keep it   (PROVED HERE, unchecked)
+## 1. A stronger guess, and posets which keep it   (PROVED HERE; for the parts confirmed by a second reader see the top)
 
 *The ground model V* satisfies CH and ◇* (true in L): there are countable families 𝒜_δ, δ<w1, such that for every A⊆w1 there is a club of δ with A∩δ∈𝒜_δ. We fix in V, for each limit of limits δ, a sequence s^δ=(H_0,z_0,H_1,z_1,…) with
 * H_n finite subsets of δ, increasing, with union δ, and z_n<w, with z_{n+1}>max(H_{n+1}∩w), z_n;
@@ -11,9 +11,11 @@ This continues `perfect-normality.md`, whose notation, labels and section number
 
 Such H are chosen by recursion on n. Any function F∈V is coded by a subset of w1. If N is a countable elementary submodel of some H(θ) of an extension with the same w1, containing the data, and δ=N∩w1, then δ is in the club for each F∈N∩V. So this holds for *all* such N, not only for stationarily many.
 **Definition.** δ=N∩w1 *escapes* N if for every F∈N, a function from finite sequences to finite subsets of w1, F(s^δ|n)⊆H_{n+1} for infinitely many n. It escapes *with parity* if this occurs for infinitely many even n and infinitely many odd n.
-A proper poset P *keeps the guess* if for N∋P, p∈P∩N, and δ escaping N, some N-generic q≤p forces that δ escapes N[G]; similarly with parity.
+A poset P *keeps the guess* (it is not assumed to be proper) if for N∋P, p∈P∩N, and δ escaping N, some N-generic q≤p forces that δ escapes N[G]; similarly with parity.
 
-**Lemma 1.1.** CS iterations of posets which keep the guess (with parity) keep it. (Proof as for §12, 12.2.)
+**Lemma 1.1.** Let P_α be a CS iteration over V whose iterands are forced to keep the guess. Let N∈V be countable elementary with P_α∈N, β<α in N, q∈P_β N-generic and forcing that δ escapes N[G_β], and p a P_β-name in N for a condition of P_α with p|β∈G_β. Then there is an N-generic r∈P_α, r|β=q, below p, which forces that δ escapes N[G_α]. (With parity too.)
+Proof (referee). Successors: apply the definition to N[G_γ] and the iterand. Limits: take γ_k∈N cofinal in sup(N∩α). In V[G_{γ_k}] the current tail condition is in N[G_{γ_k}], and Φ(s), a value of F(s) forced by some extension of it, is a function in N[G_{γ_k}]. So some n beyond m has Φ(s^δ|n)⊆H_{n+1}; use the extension for s^δ|n. QED
+*So P_α is proper over V*, since every N∈V escapes for β=0. This gives the preservation of w1, small dense sets below w2, and the aleph2-chain condition. It does **not** follow that an iterand is proper in V[G_β]: in an extension the submodels which δ escapes need not contain a club.
 
 **Lemma 1.2 (consequences).** Let W be the last model of such an iteration.
 (a) b=aleph1. For a real f∈N take F(s|n)={f(n)}. So f(n)≤max(H_{n+1}∩w) infinitely often, and these aleph1 functions are unbounded.
@@ -24,12 +26,12 @@ A proper poset P *keeps the guess* if for N∋P, p∈P∩N, and δ escaping N, s
 Proof. The arguments of §12 use only that finitely many values are decided in each step, and n can be taken of either parity. For Cohen forcing: for each condition p the function s ↦ {a value of F(s) forced by some extension of p} is in N, so all conditions force that δ escapes N[G].
 For big families one step treats one n, and a generic sequence may omit the steps for the odd n. (It has to be so, because the poset adds an unsplit real.) QED
 
-## 2. The coding posets   (PROVED HERE, unchecked)
+## 2. The coding posets   (PROVED HERE; for the parts confirmed by a second reader see the top)
 
 *The tower.* In V build B_i⊆w, i<w1, decreasing modulo finite sets, together with the guesses. For δ a limit of limits let B_δ={z_n : n<w}, where z_n is chosen in ∩{B_i : i∈H_n}, which is infinite. So **for i∈H_n all z_l with l≥n are in B_i.** At other indices take any infinite B_{i+1}⊆B_i with B_i\B_{i+1} infinite. Put A_i=B_i\B_{i+1}.
 For Y⊆w1 a condition of Q_Y is a partial function f:w→2, undefined on almost all of some B_i, such that for each j<w1 almost all values on A_j are 1 if j∈Y and 0 if not ("right").
 
-**Theorem 2.1.** Q_Y keeps the guess, with parity, in every extension in which δ escapes all suitable N. In particular it is proper there. *The extension need not be bounding over V.*
+**Theorem 2.1.** Q_Y keeps the guess, with parity, in every extension with the same w1. *The extension need not be bounding over V*, and Q_Y is not claimed to be proper there.
 Proof. Let N, δ and p∈N be given, p undefined on B_i\m, i<δ. Choose n_0 with i∈H_{n_0} and z_l>m for l>n_0. We build p=p_0≥p_1≥… in N and n_0<n_1<…, such that p_k is undefined at all z_l, l>n_0.
 Let p_k, n_k be given, and a task: a name F∈N as in the definition, or a dense set in N. For a sequence s=(H_0,z_0,…,H_n,z_n) with n>n_k let w(s)={z_l : n_0<l≤n}. If p_k is undefined on w(s), extend it, without values on w(s), so that for each of the finitely many assignments on w(s) the function with this assignment
 decides F(s) (or is in the dense set). Let i'(s), m'(s) be such that the result p'(s) is undefined on B_{i'}\m'. Let Φ(s) be the finite set consisting of i'(s), m'(s) and all elements of the decided values of F(s). A function like this is in N. So there is n>n_k, of the parity we want, with Φ(s^δ|n)⊆H_{n+1}.
@@ -72,17 +74,17 @@ Its fusion in N must also control the points x_ξ, ξ≥δ, which are not in N. 
 suggested at n. Two points are open: (i) one step must start at level l(n), and a slalom named by a later iterand must be covered by a *single* slalom of V, of slightly larger width; (ii) the width classes of the library must be closed under this. For cell 4 the window lemma for good families (`FiniteNorm/Dichotomy.lean`) is needed too. I expect success; the proof is not written, and the values are not claimed.
 *Cell 10, Q T.* The coding posets allow free extension in the cones of a node, but the single successors on the way from a node to level l(n) must avoid the points x_ξ, ξ≥δ, for infinitely many nodes at once. I have no way to choose these paths.
 
-## 3. A poset which destroys a Souslin tree and satisfies the compactness lemma   (PROVED HERE, unchecked)
+## 3. A poset which destroys a Souslin tree and satisfies the compactness lemma   (PROVED HERE; for the parts confirmed by a second reader see the top)
 
 Let T⊆2^{<w1} be a Souslin tree. P*_T has conditions (a,H), a a finite antichain of T, H a finite subset of 2^{w1}. (a',H')≤(a,H) if a⊆a', H⊆H', and no t∈a'\a is an initial segment of a member of H.
 Every f∈2^{w1} has only countably many initial segments in T, since T has no uncountable branch.
 
 **Lemma 3.1.** P*_T is ccc, some condition forces an uncountable antichain of T, and lemma 8.3 holds: if p_ζ=(r∪a_ζ,H_r∪H_ζ), ζ<w1, are conditions with all parts of fixed sizes and the levels of a_ζ increasing to w1, and 𝒜 is a countable maximal antichain, there is a finite Φ⊆𝒜 such that all but countably many p_ζ are compatible with a member of Φ.
 Proof. Extend the members of a_ζ to points of 2^{w1}. These and the members of H_ζ form y_ζ∈(2^{w1})^n. For z∈(2^{w1})^n let p_z=(r,H_r∪{z_1,…,z_n}). It is a condition, so it has a common extension (a,H) with some q_z∈𝒜. No t∈a\r is an initial segment of a z_i. The set O_z of y with this property is open, as the set of points extending t is closed.
-Let y_ζ∈O_z, and let the levels of a_ζ be above those of a and so high that no node of T of such a level is an initial segment of a member of H∪H_r. Then no member of a\r is below a member of a_ζ or an initial segment of a member of H_ζ, and members of a_ζ are not below members of a. A member of r is not below one of a_ζ as p_ζ is a condition. So p_ζ and q_z are compatible. By compactness finitely many O_z
-suffice. For the ccc take a limit z of the y_ζ along a uniform ultrafilter, ζ with the levels of a_ζ above all nodes of T contained in some z_i, and then ζ' with y_ζ' near z, large. QED
+Let y_ζ∈O_z (z ranges over a compact space for each fixed root and number of coordinates), and let the levels of a_ζ be above those of a and so high that no node of T of such a level is an initial segment of a member of H∪H_r. Then no member of a\r is below a member of a_ζ or an initial segment of a member of H_ζ, and members of a_ζ are not below members of a. A member of r is not below one of a_ζ as p_ζ is a condition. So p_ζ and q_z are compatible. By compactness finitely many O_z
+suffice. For the ccc take a limit z of the y_ζ along a uniform ultrafilter, ζ with the levels of a_ζ above all nodes of T contained in some z_i or in a member of H_r, and then ζ' with y_ζ' near z, large. QED
 
-**Lemma 3.2.** Every poset for which lemma 8.3 holds in the following uniform form keeps the guess, with parity: for each root r∈P there are functions s ↦ Φ_s (finite, consisting of conditions deciding F(s)) and s ↦ c(s)<w1, such that every condition with root r and other part above c(s) is compatible with a member of Φ_s. P*_X (§8) and P*_T have it.
+**Lemma 3.2.** Every poset for which lemma 8.3 holds in the following uniform form keeps the guess, with parity: for each root r∈P and each number n of further coordinates (new nodes and side conditions) there are functions s ↦ Φ_s (finite, consisting of conditions deciding F(s)) and s ↦ c(s)<w1, such that every condition with root r and other part above c(s) is compatible with a member of Φ_s. P*_X (§8) and P*_T have it.
 Proof. Let p be any condition, with r the part of its first coordinate below δ. The side conditions do not matter, as the cover in the lemma is of the whole compact space. The two functions are in N. As s^δ|n∈N, c(s^δ|n)<δ. For infinitely many n of each parity the values given by Φ_s, s=s^δ|n, are in H_{n+1}. So p is compatible with a condition which decides F(s)⊆H_{n+1}. Hence every condition forces that δ escapes N[G].
 The root has finitely many side conditions H_r, which we may treat as part of the point z. QED
 
@@ -100,6 +102,7 @@ P*_T can replace forcing with T in all iterations where a compactness lemma is u
 * **(J) is kept by every poset which adds no reals and keeps w1**, so by all Souslin trees and by R, as no new countable sets D appear. This removes the obstacle of §11.
 * *Failure point.* **If there are countably many infinite τ-closed discrete sets E_m⊆X, each 2^w-convergent, whose limits are dense in an uncountable part of X, then (J) implies b=aleph1.** For each x∈X choose a compact neighbourhood K_x. It meets each E_m in a finite set. If b>aleph1, one function bounds all functions m ↦ max index of K_x∩E_m. Choose d_m∈E_m
   beyond it and near its limit. Then D={d_m} has finite intersection with each K_x, so it is τ-closed, but uncountably many points of X are in cl_R(D). So this method works only for b=aleph1, where K fails anyway.
+*(Superseded: theorem 1.3 of `perfect-normality-3.md` shows that the pair (T,X) supposed in Attempt B does not exist, and that P*_T keeps every sub-Ostaszewski space.)*
 **Attempt B (for not K): keep a guessed sub-Ostaszewski space X and destroy the trees one by one.** If forcing with T adds an uncountable set with small closure, one can try P*_T or the specialising poset. *Failure point:* suppose y_η∈K_ξ implies t_η<t_ξ, for points y_η, x_ξ∈K_ξ of X and nodes t_ξ of T. Then T destroys X (the points y_η with t_η outside the branch), and conditions containing t_ξ, t_η are
 incompatible exactly when y_η∈K_ξ, so P*_T and the specialising poset also destroy X. The space of §7 is related to its tree in this way. Trees related to X may appear at every stage, also when X is generic, because the trees are found after X. One would need an X such that no such pair (T,X) appears in any later model. For adding X after the trees are destroyed see section 5.
 **Attempt C (for K): destroy all compact S-spaces and keep s=aleph1 (cell 5) or a tower (cell 1, Q).** P_X of §8 is ccc for compact S-spaces.
@@ -114,7 +117,7 @@ reduces to a statement like N, for HS spaces which need not be perfectly normal.
 ## 5. N without a Souslin tree   (rows 1-12P S other than 6 and 9 p,pl)
 
 
-**Theorem 5.1 (PROVED HERE, unchecked). The guess gives an Ostaszewski space without any Souslin tree.** Fix a partition of w into infinite sets A_l, l<w. Say that δ escapes N *in all classes* if for every F∈N as in section 1 and every l, F(s^δ|n)⊆H_{n+1} for infinitely many n∈A_l. All statements of sections 1-3 "with parity" hold with "in all classes", with the same proofs, as n is chosen in any prescribed infinite set that belongs to V.
+**Theorem 5.1 (PROVED HERE; for the parts confirmed by a second reader see the top). The guess gives an Ostaszewski space without any Souslin tree.** Fix a partition of w into infinite sets A_l, l<w. Say that δ escapes N *in all classes* if for every F∈N as in section 1 and every l, F(s^δ|n)⊆H_{n+1} for infinitely many n∈A_l. All statements of sections 1-3 "with parity" hold with "in all classes", with the same proofs, as n is chosen in any prescribed infinite set that belongs to V.
 Let V be as in section 1. There is a space X∈V such that in every extension W with the same w1, in which for each D∈W some countable elementary submodel N∋X,D has δ=N∩w1 escaping N in all classes, *every closed set of X is compact or co-countable*, and X is locally compact, Hausdorff and not compact, with countable open initial segments. So X is perfectly normal and countably compact, and **N and K fail in W.**
 *Construction.* The points are the countable ordinals, S_γ is the infinite set of points added at the limit level γ, and Y_γ the set of points of lower level. We keep: every point of level >β is in cl S_β. For each point x choose a compact open neighbourhood U_x when x is added. Let S_η={t_l : l<w}. As in §7, t_l gets the neighbourhoods {t_l}∪Q_l\K, K compact open, for a partition of Y_η into clopen noncompact sets Q_l.
 * η=γ+w: each Q_l contains infinitely many points of S_γ, as in §7.
@@ -153,8 +156,8 @@ For ccc posets, §8 needs limits of the right-separated points outside U, which 
 * *5 S, 1 Q S (for L).* P*_X and P*_T keep unbounded families, but Hechler forcing destroys the guess. For the sets a_ξ of the Hechler models see §15. *Failure point as there.* The condition on (a_ξ,y_ξ) in §8, consequence 3, gives a closed relation C*. Its projection contains uncountably many a_ξ, but for a fixed z only the sets which contain a fixed infinite set X_z modulo m, and z varies with ξ.
 * *8 S with L, or not L from non(M)=aleph1.* P*_X makes the ground reals meagre if the generic open set is dense in a quotient 2^w of Z. The space of §10 has such a quotient. So a model of L with non(M)=aleph1 and SH must destroy L-spaces by posets without these side conditions, and P_X alone is not known to keep any set nonmeagre.
 
-**Theorem 6.1 (PROVED HERE, unchecked). Assume CH in V. There is a compact L-space K in V which is still a compact L-space in every extension with the same w1 and the same reals.** So no Souslin tree, no R and no other poset without new reals destroys it.
-Proof. Under CH there is a nonseparable compact K⊆2^{w1} with a strictly positive Radon probability ν all of whose closed null sets, and all of whose open null subsets of closed subspaces, are second countable, and K is HL (Kunen, "A compact L-space under CH", 1981; also Haydon; PUBLISHED, known from memory. In a HL space an open set is σ-compact, so the second statement follows from the first).
+**Theorem 6.1 (PROVED HERE; for the parts confirmed by a second reader see the top). Assume CH in V. There is a compact L-space K in V which is still a compact L-space in every extension with the same w1 and the same reals.** So no Souslin tree, no R and no other poset without new reals destroys it.
+Proof. Under CH there is a nonseparable compact K⊆2^{w1} with a strictly positive Radon probability ν all of whose closed null sets, and all of whose open null subsets of closed subspaces, are second countable, and K is HL (the space of `perfect-normality.md`, section 10, with c_δ∈V Cohen over the δ-th submodel: a closed null x has x_δ∩N_δ=∅ for late δ, so it is metrizable; an open null subset of a closed set is covered by countably many open sets with compact null closure in it. Kunen's space of 1981 is also of this kind; not read).
 *HL.* Let U_α, α<w1, be basic clopen sets in the extension with U_α not contained in O_α=∪_{β<α}U_β. Each countable initial part of the sequence is in V. The numbers ν(O_α) increase, so they are constant from some δ on. Let F=K\O_δ∈V and M the support of ν|F. For α≥δ the compact set U_α∩F is null: U_α\O_δ⊆O_{α+1}\O_δ. So U_α∩M=∅, and U_α∩F is a compact open subset of F\M. This is a second countable space in V, so it has only countably many
 compact open subsets, and the same sets are given by basic clopen sets in the extension. But the sets U_α∩F, α≥δ, are pairwise different, since U_α∩F⊆O_α fails. (Inclusions between compact sets and countable unions are decided by finite subcovers, so they are absolute.) Contradiction.
 *Not separable.* K has no new points: if d is a point of K in the extension, {d} is a G_δ, so it is determined by a countable set of coordinates, and d restricted to them is in V. So a countable set of points of K is in V and is not dense. QED

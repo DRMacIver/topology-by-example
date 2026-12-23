@@ -20,6 +20,11 @@ The relation of support in a generic extension is closed under transformations o
 sets which belong to the ground model. This file records this property together with the assumption
 on splitting reals with supports. It is used for further extensions by a tree of the ground model.
 
+An extension with countable supports has both properties as soon as it has enough reals such that a
+real splits the sets read off from names whose conditions have supports not containing its index.
+These sets need not belong to a submodel, so this applies to iterations for which the extensions by
+part of the coordinates are not available. A second version uses submodels given by supports.
+
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
 -/

@@ -772,6 +772,10 @@ public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Miller.Uniform
 public import TopologyByExample.Forcing.Miller.Uniformity
 public import TopologyByExample.Forcing.Miller.Width
+public import TopologyByExample.Forcing.MillerModels.Grouping
+public import TopologyByExample.Forcing.MillerModels.Models
+public import TopologyByExample.Forcing.MillerModels.Souslin
+public import TopologyByExample.Forcing.MillerModels.SouslinHitting
 public import TopologyByExample.Forcing.MixedIteration.Axiom
 public import TopologyByExample.Forcing.MixedIteration.Base
 public import TopologyByExample.Forcing.MixedIteration.Basic
@@ -5639,6 +5643,8 @@ public import TopologyByExample.Theorems.UniverseProperties.ClubDominating
 public import TopologyByExample.Theorems.UniverseProperties.DistributivityBounds
 public import TopologyByExample.Theorems.UniverseProperties.MengerProducts
 public import TopologyByExample.Theorems.UniverseProperties.MonotoneFreeInjection
+public import TopologyByExample.Theorems.UniverseProperties.NotApproximation
+public import TopologyByExample.Theorems.UniverseProperties.NullCovering
 public import TopologyByExample.Theorems.UniverseProperties.SigmaCentredAxiom
 public import TopologyByExample.Theorems.UniverseProperties.SigmaCentredTower
 public import TopologyByExample.Theorems.UniverseProperties.SmallHittingSplitting

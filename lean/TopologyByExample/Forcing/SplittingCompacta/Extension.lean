@@ -19,9 +19,7 @@ Let every condition of a forcing notion have a countable support, a subset of `�
 model, and suppose that all antichains are countable. A subset of `ω₁ × ω₁` in the extension is
 supported by `S` if it has a name using only conditions with support contained in `S`. Every
 countable set has a countable support, and the supports of the restrictions of a set are given by
-the initial segments of one sequence of length `ω₁`. So the extension satisfies the assumption on
-supports as soon as it has enough reals such that a real splits all infinite sets of the
-submodels given by supports not containing its index.
+the initial segments of one sequence of length `ω₁`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -414,96 +412,6 @@ private theorem mem_of_supportedBy (H : Supports M V P κ s g) {N : Set ZFSet.{u
       exact (hFE e h).mpr ⟨p, ((hGW p).mp hp).1, hpF⟩
   rw [he]
   exact sep_mem_of_definable (by zfdef) (hN hO)
-
-/-- **Supports in an extension.** If the rows of `r` split the infinite sets of the submodels given
-by supports not containing their index, and there are enough rows, then the extension satisfies the
-assumption on supports. -/
-theorem supportedSplittingIn (H : Supports M V P κ s g) {r : ZFSet.{u}} (hr : r ∈ V)
-    (hc : HasInjectionIn V (powersetIn V ZFSet.omega) κ)
-    (hsplit : ∀ W ∈ cntSubsetsIn M κ, ∃ N : Set ZFSet.{u}, ∃ _ : TransitiveModel N, M ⊆ N ∧
-      (∃ G ∈ N, ∀ p, p ∈ G ↔ p ∈ g ∧ p ∈ P ∧ apply s p ⊆ W) ∧
-      ∀ D ∈ N, D ⊆ ZFSet.omega → (∀ m ∈ ZFSet.omega, ∃ n ∈ D, m ∈ n) → ∀ i ∈ κ, i ∉ W →
-        ∀ m ∈ ZFSet.omega, (∃ n ∈ D, m ∈ n ∧ ZFSet.pair i n ∈ r) ∧
-          ∃ n ∈ D, m ∈ n ∧ ZFSet.pair i n ∉ r) :
-    SupportedSplittingIn V := by
-  have ho : aleph1In M ∈ M := aleph1In_mem
-  obtain ⟨N, hN, hNm⟩ := H.exists_relation
-  have hκ : ∃ i, i ∈ κ := by
-    obtain ⟨f, -, hf, -⟩ := hc
-    exact ⟨_, apply_mem_codomain hf ((mem_powersetIn omega_mem).mpr ⟨omega_mem, fun _ h ↦ h⟩)⟩
-  have hint {Z δ : ZFSet.{u}} (hZ : Z ∈ V) (hδ : δ ∈ aleph1In M) : Z ∩ ZFSet.prod δ δ ∈ V :=
-    have := H.sub (trans ho hδ)
-    inter_mem hZ (prod_mem this this)
-  refine ⟨κ, H.sub H.κ_mem, r, hr, N, hN, hc, ?_, ?_, ?_⟩
-  · intro E hE hEr hEc
-    rw [H.aleph, isRel_iff_subset] at hEr
-    obtain ⟨β, hβ, hβE⟩ := exists_bound (V := V)
-      (R := fun z η ↦ ∃ x ∈ η, ∃ y ∈ η, z = ZFSet.pair x y) (by zfdef) hE hEc (by
-        intro z hz
-        obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hEr hz)
-        rw [← H.aleph] at hx hy
-        obtain ⟨γ, hγ, h₁, h₂⟩ := exists_upper hx hy
-        exact ⟨γ, hγ, x, h₁, y, h₂, rfl⟩)
-    rw [H.aleph] at hβ
-    obtain ⟨a, -, -, h⟩ := H.exists_stage hκ hE hEr
-    obtain ⟨δ, hδ, hβδ, -, A, hA, hAE, -⟩ := h _ (H.sub (idFunc_mem ho))
-      (isBijection_idFunc _).2.1 β hβ
-    have hδo := (isOrdinal_aleph1In.mem hδ).isTransitive
-    have he : E ∩ ZFSet.prod δ δ = E := by
-      ext z
-      refine ZFSet.mem_inter.trans (and_iff_left_of_imp fun hz ↦ ?_)
-      obtain ⟨η, hη, x, hx, y, hy, rfl⟩ := hβE z hz
-      have hηδ := hδo _ hβδ hη
-      exact ZFSet.pair_mem_prod.mpr ⟨hδo _ hηδ hx, hδo _ hηδ hy⟩
-    rw [he] at hAE
-    obtain ⟨hAM, hAκ, f, hf, hfi⟩ := (mem_cntSubsetsIn H.κ_mem).mp hA
-    exact ⟨A, H.sub hAM, hAκ, ⟨f, H.sub hf, hfi⟩, (hNm _ _).mpr ⟨hA, hE, hEr, hAE⟩⟩
-  · intro A _ B _ C _ X _ L _ Y _ hA hB hC i hi hiA hiB hiC j hj γ hγ δ hδ hinf
-    obtain ⟨hA, -, hX, hAX⟩ := (hNm _ _).mp hA
-    obtain ⟨hB, -, hL, hBL⟩ := (hNm _ _).mp hB
-    obtain ⟨hC, -, hY, hCY⟩ := (hNm _ _).mp hC
-    have hκM := H.κ_mem
-    have hW : A ∪ B ∪ C ∈ cntSubsetsIn M κ := by
-      rw [mem_cntSubsetsIn hκM] at hA hB hC ⊢
-      refine ⟨union_mem (union_mem hA.1 hB.1) hC.1, fun x hx ↦ ?_, isCountableIn_union
-        (union_mem hA.1 hB.1) hC.1 (isCountableIn_union hA.1 hB.1 hA.2.2 hB.2.2) hC.2.2⟩
-      rcases ZFSet.mem_union.mp hx with hx | hx
-      · exact (ZFSet.mem_union.mp hx).elim (hA.2.1 ·) (hB.2.1 ·)
-      · exact hC.2.1 hx
-    obtain ⟨N', _, hMN, ⟨G, hG, hGm⟩, h⟩ := hsplit _ hW
-    have hXN := H.mem_of_supportedBy hMN (fun x hx ↦ ZFSet.mem_union.mpr (.inl
-      (ZFSet.mem_union.mpr (.inl hx)))) hG hGm hX hAX
-    have hLN := H.mem_of_supportedBy hMN (fun x hx ↦ ZFSet.mem_union.mpr (.inl
-      (ZFSet.mem_union.mpr (.inr hx)))) hG hGm hL hBL
-    have hYN := H.mem_of_supportedBy hMN (fun x hx ↦ ZFSet.mem_union.mpr (.inr hx)) hG hGm hY hCY
-    rw [H.aleph] at hj hγ hδ
-    have hjN := hMN (trans ho hj)
-    have hγN := hMN (trans ho hγ)
-    have hδN := hMN (trans ho hδ)
-    let D := ZFSet.sep (DiffAt X L Y j γ δ) ZFSet.omega
-    have hD : D ∈ N' := sep_mem_of_definable (by unfold DiffAt; zfdef) omega_mem
-    have hiW : i ∉ A ∪ B ∪ C := fun h ↦ (ZFSet.mem_union.mp h).elim
-      (fun h ↦ (ZFSet.mem_union.mp h).elim hiA hiB) hiC
-    intro m hm
-    obtain ⟨⟨n, hn, hmn, h₁⟩, n', hn', hmn', h₂⟩ := h D hD ZFSet.sep_subset (fun m hm ↦ by
-      obtain ⟨n, hn, hmn, h⟩ := hinf m hm
-      exact ⟨n, ZFSet.mem_sep.mpr ⟨hn, h⟩, hmn⟩) i hi hiW m hm
-    obtain ⟨hn, hd⟩ := ZFSet.mem_sep.mp hn
-    obtain ⟨hn', hd'⟩ := ZFSet.mem_sep.mp hn'
-    exact ⟨⟨n, hn, hmn, hd, h₁⟩, n', hn', hmn', hd', h₂⟩
-  · intro Z hZ hZr
-    rw [H.aleph] at hZr ⊢
-    obtain ⟨a, ha, haf, h⟩ := H.exists_stage hκ hZ (isRel_iff_subset.mp hZr)
-    refine ⟨a, H.sub ha, haf, fun f hf hff ↦ ?_⟩
-    obtain ⟨δ, hδ, h0, hcl, A, hA, hAE, hAa⟩ := h f hf hff _
-      (omega_subset_aleph1In (zfNat_mem_omega 0))
-    have hsub : Z ∩ ZFSet.prod δ δ ⊆ ZFSet.prod (aleph1In M) (aleph1In M) := fun z hz ↦
-      isRel_iff_subset.mp hZr (ZFSet.mem_inter.mp hz).1
-    refine ⟨δ, hδ, ⟨_, h0⟩, hcl, A, H.sub ((mem_cntSubsetsIn H.κ_mem).mp hA).1, _, hint hZ hδ,
-      (hNm _ _).mpr ⟨hA, hint hZ hδ, hsub, hAE⟩, isRel_iff_subset.mpr hsub, hAa,
-      fun u hu v hv ↦ ?_⟩
-    rw [ZFSet.mem_inter]
-    exact and_iff_left (ZFSet.pair_mem_prod.mpr ⟨hu, hv⟩)
 
 end Supports
 

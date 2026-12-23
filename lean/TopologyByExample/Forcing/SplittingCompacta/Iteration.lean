@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.IterationSupport
-public import TopologyByExample.Forcing.SplittingCompacta.NamedExtension
+public import TopologyByExample.Forcing.SplittingCompacta.Over
 import all TopologyByExample.Forcing.SplittingCompacta.Random
 import all TopologyByExample.Forcing.RandomEscape.Decide
 import TopologyByExample.Forcing.QSetIteration.Truth
@@ -128,12 +128,12 @@ private theorem exists_diff (h : Bits b I) (hπ : π ∈ M.carrier)
       exact ⟨n, hn, hmn, (hEt G hG n hn).mp hd⟩) hN
   exact ⟨n, hn, hNn, (hEt G hG n hn).mpr hp, ht⟩
 
-/-- **The finite-support iteration of random forcing.** The assumption on splitting reals with
-supports holds in the extension if the continuum is at most `ℵ₂`. -/
-theorem fsRandom_supportedSplittingIn (h : Bits b I) {G : Set ZFSet.{u}}
+/-- **The finite-support iteration of random forcing.** The extension splits with supports over
+the ground model if the continuum is at most `ℵ₂`. -/
+theorem fsRandom_splittingOver (h : Bits b I) {G : Set ZFSet.{u}}
     (hG : IsGeneric (b.poset (ZFSet.mem_insert _ _)) G)
     (hc : ContinuumEqAleph2In (M.extend _ hG).carrier) :
-    SupportedSplittingIn (M.extend _ hG).carrier := by
+    SplittingOver M.carrier (M.extend _ hG).carrier := by
   let P := b.poset (ZFSet.mem_insert _ _)
   let V := (M.extend P hG).carrier
   obtain ⟨π, hπ, hi, -⟩ := exists_digits (M := M.carrier) aleph2In_mem
@@ -205,7 +205,7 @@ theorem fsRandom_supportedSplittingIn (h : Bits b I) {G : Set ZFSet.{u}}
         pair_apply_mem (isFunction_of_isFunc hi.1) ((dom_eq_of_isFunc hi.1).symm ▸ hx), _,
         apply_mem_codomain h.func hξ, pair_apply_mem (isFunction_of_isFunc h.func)
           ((dom_eq_of_isFunc h.func).symm ▸ hξ), _, hgm.mpr htG, ZFSet.mem_singleton.mpr rfl⟩
-  refine H.supportedSplittingIn_of_names hr ?_ ?_
+  refine H.splittingOver_of_names hr ?_ ?_
   · have h := hc.2
     rwa [ccc_aleph2In_eq M P hccc hG] at h
   intro W hW N Within X hX L hL Y hY hXW hLW hYW a ha haW j hj γ hγ δ hδ
@@ -230,5 +230,13 @@ theorem fsRandom_supportedSplittingIn (h : Bits b I) {G : Set ZFSet.{u}}
     refine ⟨n, hn, hmn, hd, fun hr ↦ ?_⟩
     exact zfNat_zero_ne_one (h.tag_unique (apply_mem_codomain hi.1
       (ZFSet.pair_mem_prod.mpr ⟨ha, hn⟩)) hG h0 h1 ht ((hrm ha hn).mp hr))
+
+/-- The assumption on splitting reals with supports holds after the finite-support iteration of
+random forcing if the continuum is at most `ℵ₂`. -/
+theorem fsRandom_supportedSplittingIn (h : Bits b I) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (b.poset (ZFSet.mem_insert _ _)) G)
+    (hc : ContinuumEqAleph2In (M.extend _ hG).carrier) :
+    SupportedSplittingIn (M.extend _ hG).carrier :=
+  (fsRandom_splittingOver h hG hc).supportedSplittingIn
 
 end TopologyByExample.Forcing.RandomEscape

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SplittingCompacta.CohenOver
+public import TopologyByExample.Forcing.SplittingCompacta.Iteration
 public import TopologyByExample.Forcing.SplittingCompacta.RandomOver
 public import TopologyByExample.Forcing.SplittingCompacta.SouslinTree
 public import TopologyByExample.Forcing.SouslinExtension.Models
