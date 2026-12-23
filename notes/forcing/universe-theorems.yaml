@@ -102,6 +102,9 @@ rules:
 - {rule: 'P2 => ~C2', theorem: TopologyByExample.UniverseRules.P2_imp_not_C2}
 - {rule: 'C2 => S2', theorem: TopologyByExample.UniverseRules.C2_imp_S2}
 - {rule: 'D => S2', theorem: TopologyByExample.UniverseRules.D_imp_S2}
+- {rule: 'C, V => P2', theorem: TopologyByExample.UniverseRules.C_and_V_imp_P2}
+- {rule: '~S2, V => P2', theorem: TopologyByExample.UniverseRules.not_S2_and_V_imp_P2}
+- {rule: 'S2, ~BN, I => C2', theorem: TopologyByExample.UniverseRules.S2_and_not_BN_and_I_imp_C2}
 - {rule: 'D, ~BN => SL', theorem: TopologyByExample.UniversePrinciple.D_and_not_BN_imp_SL}
 - {rule: 'BN => ~SL', theorem: TopologyByExample.UniversePrinciple.BN_imp_not_SL}
 - {rule: 'C2, ~D => ~SL', theorem: TopologyByExample.UniversePrinciple.C2_and_not_D_imp_not_SL}
@@ -625,6 +628,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profile: realised_filterMiller_noTree_power, also: 'C2, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_martinAxiom_smallSplitting, profile: realised_martinAxiom, also: '~C2, SL'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_model10_splitting_power, profile: realised_martinAxiom, also: '~C2, SL, S2, P2'}
+- {theorem: TopologyByExample.Forcing.exists_ctm_largeTowerNumber_splitting_power, profile: realised_largeTowerNumber_tree, also: 'S2, P2'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, UT'}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_inseparableSteps, profile: realised_hechler_qset_tree, also: 'C2, IP'}
@@ -638,6 +642,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_cohen_noTree_compactDenseSystem, profile: realised_noSouslin_cohen_power, also: 'C2, CD, NP'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_qset_tree_splittingColumns, profile: realised_qset_tree, also: 'C2, SC'}
 - {theorem: TopologyByExample.Forcing.SplittingColumns.realised_qset_noTree_splittingColumns, profile: realised_qset_noTree, also: 'C2, SC'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_qset_columns_steps, profile: realised_qset_tree, also: 'C2, SC, IP'}
+- {theorem: TopologyByExample.Forcing.SplittingColumns.realised_qset_columns_steps, profile: realised_qset_noTree, also: 'C2, SC, IP'}
 - {theorem: TopologyByExample.Forcing.TowerFamily.realised_random_cohen_towerFamily, profile: realised_random_cohen, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.TowerFamily.realised_random_keeping_towerFamily, profile: realised_random_keeping, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.Unpredictable.realised_noSouslin_cohen_power_unpredictable, profile: realised_noSouslin_cohen_power, also: 'C2, ~UC'}

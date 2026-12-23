@@ -6,7 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SmallSplitting.Model
+public import TopologyByExample.Forcing.SmallSplitting.CohenReal
 import TopologyByExample.Forcing.Layer023
+import TopologyByExample.Forcing.SmallSplitting.CohenSplitting
+import TopologyByExample.Forcing.SmallSplitting.CohenTree
+import TopologyByExample.Forcing.SmallSplitting.DiagonalConsequences
+import TopologyByExample.Forcing.Precaliber.MartinAxiom
 import all TopologyByExample.Forcing.Examples.LargeMAModel
 import all TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 
@@ -18,6 +23,10 @@ The ccc iteration has size at most λ = ℵ_{ω+1} and adds λ reals. In the gro
 of these of length ω₂. This bounds the power of ℵ₂ in the extension by the continuum.
 In particular the splitting family of size ℵ₂ gives a Cantor cube of size at most the
 continuum which is not sequentially compact.
+
+The same bound holds after adding one Cohen real. The antichains for a name for
+a subset of ω₂ can be coded by one ground-model subset of ω₂ × ω. The strong
+splitting family survives, and we now have a Souslin tree as well.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -105,20 +114,16 @@ private theorem power_bound (M : CTM.{u}) (hGCH : GCHIn M.carrier)
     (ccc_powersetIn_injects_funsIn_antichains M P hG h2)
     (hasInjectionIn_trans (hsub hF) (hsub hl) (powersetIn_mem omega_mem) ⟨f, hsub hf, hfi⟩ hc)
 
-/-- Model 10 with all of MA at ℵ₁, a splitting family of size at most ℵ₂, and
-as few subsets of ω₂ as reals, in the same extension. -/
-theorem exists_ctm_model10_splitting_power :
-    ∃ N : CTM.{u}, UniverseProfile.martinAxiom.Holds N.carrier ∧
-      MartinAxiomAleph1In N.carrier ∧ SplittingNumberLeAleph2In N.carrier ∧
-      PowerAleph2LeContinuumIn N.carrier ∧ ContinuumGeAlephOmegaIn N.carrier ∧
-      ¬ ContinuumEqAleph2In N.carrier ∧ SplittingNumberSmallIn N.carrier := by
+private theorem model10_manySplit_power :
+    ∃ N : CTM.{u}, MartinAxiomAleph1In N.carrier ∧ ManySplitIn N.carrier ∧
+      PowerAleph2LeContinuumIn N.carrier ∧ ContinuumGeAlephOmegaIn N.carrier := by
   obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
   obtain ⟨book, hB, hF, hH⟩ := lma_exists_bookkeeping_of_gch (M := M.carrier) hGCH
   let P := lmaIterPoset M.carrier book hB hF (lmaLambda M.carrier) (ZFSet.mem_insert _ _)
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
   have hcc : HasCCC M.carrier P := lmaIter_hasCCC M hB hF _ _
   have hMA := lmaIter_satisfies_MA_aleph1 M hB hF hH hG
-  have hs := LargeMASplitting.splittingNumberLeAleph2In M hB hF hH hG
+  have hs := LargeMASplitting.manySplitIn M hB hF hH hG
   have hr := lmaIter_adds_lambda_reals M hB hF hH hG
   have hc : ContinuumGeAlephOmegaIn (M.extend P hG).carrier := by
     unfold ContinuumGeAlephOmegaIn
@@ -127,9 +132,66 @@ theorem exists_ctm_model10_splitting_power :
     exact hasInjectionIn_trans (hsub alephOmegaIn_mem) (hsub lmaLambda_mem)
       (powersetIn_mem omega_mem) (hasInjectionIn_of_subset (hsub alephOmegaIn_mem)
         (fun _ hx ↦ isOrdinal_lmaLambda.isTransitive _ alephOmegaIn_mem_lmaLambda hx)) hr
-  exact ⟨_, UniverseProfile.holds_martinAxiom hMA, hMA, hs,
-    power_bound M hGCH P hcc lma_hasInjectionIn_fsDomain hG hr, hc,
+  exact ⟨_, hMA, hs, power_bound M hGCH P hcc lma_hasInjectionIn_fsDomain hG hr, hc⟩
+
+/-- Model 10 with all of MA at ℵ₁, a splitting family of size at most ℵ₂, and
+as few subsets of ω₂ as reals, in the same extension. -/
+theorem exists_ctm_model10_splitting_power :
+    ∃ N : CTM.{u}, UniverseProfile.martinAxiom.Holds N.carrier ∧
+      MartinAxiomAleph1In N.carrier ∧ SplittingNumberLeAleph2In N.carrier ∧
+      PowerAleph2LeContinuumIn N.carrier ∧ ContinuumGeAlephOmegaIn N.carrier ∧
+      ¬ ContinuumEqAleph2In N.carrier ∧ SplittingNumberSmallIn N.carrier := by
+  obtain ⟨N, hMA, hS, hp, hc⟩ := model10_manySplit_power.{u}
+  have hs := hS.splittingNumberLeAleph2In
+  exact ⟨N, UniverseProfile.holds_martinAxiom hMA, hMA, hs, hp, hc,
     continuumGeAlephOmegaIn_implies_not_continuumEqAleph2In hc,
     hs.splittingNumberSmallIn (continuumGeAlephOmegaIn_implies_continuumGtAleph2In hc)⟩
+
+open CohenReal CccPrecaliber
+
+/-- One Cohen real preserves the bound on the number of subsets of ω₂. -/
+theorem PowerAleph2LeContinuumIn.cohen (M : CTM.{u}) (h : PowerAleph2LeContinuumIn M.carrier)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (realPoset M.carrier) G) :
+    PowerAleph2LeContinuumIn (M.extend _ hG).carrier := by
+  let P := realPoset M.carrier
+  have h2 := aleph2In_mem (M := M.carrier)
+  have hw : ZFSet.omega ∈ M.carrier := omega_mem
+  have hp := powersetIn_mem h2
+  have ha := antichainsIn_mem P
+  have hs := subset_genericExtension P hG.one_mem
+  have hsub : antichainsIn M.carrier P ⊆ powersetIn M.carrier (aleph2In M.carrier) := by
+    intro a ha
+    obtain ⟨ham, hanti⟩ := (mem_antichainsIn P).mp ha
+    exact (mem_powersetIn h2).mpr ⟨ham, fun _ hx ↦ omega_subset_alephNatIn 2 (hanti.1 hx)⟩
+  have hnames := hasInjectionIn_trans (funsIn_mem h2 ha) (funsIn_mem h2 hp) hp
+    (hasInjectionIn_funsIn_of_codomain h2 ha hp (hasInjectionIn_of_subset ha hsub))
+    (hasInjectionIn_trans (funsIn_mem h2 hp) (powersetIn_mem (prod_mem h2 h2)) hp
+      (hasInjectionIn_funsIn_powersetIn h2 h2)
+      (hasInjectionIn_powersetIn_of_hasInjectionIn (prod_mem h2 h2) h2
+        (hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2))))
+  obtain ⟨f, hf, hfi⟩ := hasInjectionIn_trans (funsIn_mem h2 ha) hp (powersetIn_mem hw) hnames h
+  unfold PowerAleph2LeContinuumIn
+  rw [ccc_aleph2In_eq M P realPoset_hasCCC hG]
+  refine hasInjectionIn_trans (powersetIn_mem (hs h2)) (hs (funsIn_mem h2 ha))
+    (powersetIn_mem omega_mem) (ccc_powersetIn_injects_funsIn_antichains M P hG h2)
+    (hasInjectionIn_trans (hs (funsIn_mem h2 ha)) (hs (powersetIn_mem hw))
+      (powersetIn_mem omega_mem) ⟨f, hs hf, hfi⟩ (hasInjectionIn_of_subset (hs (powersetIn_mem hw))
+        fun x hx ↦ ?_))
+  obtain ⟨hxM, hxs⟩ := (mem_powersetIn hw).mp hx
+  exact (mem_powersetIn omega_mem).mpr ⟨hs hxM, hxs⟩
+
+/-- A Souslin tree, large tower number and small splitting cube in a single model. -/
+theorem exists_ctm_largeTowerNumber_splitting_power :
+    ∃ N : CTM.{u}, (UniverseProfile.largeTowerNumber false).Holds N.carrier ∧
+      SplittingNumberLeAleph2In N.carrier ∧ PowerAleph2LeContinuumIn N.carrier := by
+  obtain ⟨M, hMA, hS, hp, -⟩ := model10_manySplit_power.{u}
+  obtain ⟨G, hG, -⟩ := exists_generic M (realPoset M.carrier) (realPoset M.carrier).one_mem_P
+  have hd := (diagonalIn_of_not_existsCccComplexIn
+    (martinAxiomAleph1In_iff_not_existsCccComplexIn.mp hMA)).extend M hG
+  have ht := CohenTree.existsBinarySouslinTreeIn_extend M hG
+  exact ⟨_, UniverseProfile.holds_largeTowerNumber hd.not_towerNumberEqAleph1In
+    hd.not_meagreCoveringEqAleph1In
+    (fun h ↦ martinAxiomAleph1In_implies_not_existsBinarySouslinTreeIn h ht) false (by simp [ht]),
+    (hS.extend M hG).splittingNumberLeAleph2In, hp.cohen M hG⟩
 
 end TopologyByExample.Forcing

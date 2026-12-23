@@ -12,6 +12,7 @@ public import TopologyByExample.OpenProblems.Resolved.EfimovSplitting.FreeTower
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.BorelGuessesRule
 public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.MoreRules
 import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamondSpace
+import all TopologyByExample.OpenProblems.Conditional.EfimovSplittingAleph
 import TopologyByExample.Theorems.BorelGuesses.Space
 import TopologyByExample.Theorems.CantorCubeSequences
 import TopologyByExample.Theorems.CompactHausdorffCore
@@ -70,6 +71,28 @@ theorem C2_imp_S2 (hc : UniversePrinciple.C2) : splittingNumber ≤ ℵ_ 2 :=
 theorem D_imp_S2 (hd : D) : splittingNumber ≤ ℵ_ 2 := by
   rw [D_iff.mp hd]
   exact aleph_le_aleph.mpr one_le_two
+
+/-- A large tower number and the cardinal bound on separable sequentially compact compacta
+force as few subsets of ω₂ as reals. -/
+theorem C_and_V_imp_P2 (hc : C) (hv : V) : (2 : Cardinal.{0}) ^ ℵ_ 2 ≤ 𝔠 := by
+  refine (power_le_power_left two_ne_zero ?_).trans (V_iff_library.mp hv).two_pow_towerNumber.le
+  rw [← one_add_one_eq_two, ← succ_aleph]
+  exact Order.succ_le_of_lt (C_iff.mp hc)
+
+/-- When the splitting number exceeds ℵ₂, the Cantor cube of weight ℵ₂ is sequentially compact. -/
+theorem not_S2_and_V_imp_P2 (hs : ¬splittingNumber ≤ ℵ_ 2) (hv : V) :
+    (2 : Cardinal.{0}) ^ ℵ_ 2 ≤ 𝔠 :=
+  (V_iff_library.mp hv).power_le_of_lt_splittingNumber (lt_of_not_ge hs)
+
+/-- With splitting number at most ℵ₂, the trilemma forces the continuum to be ℵ₁ or ℵ₂. -/
+theorem S2_and_not_BN_and_I_imp_C2 (hs : splittingNumber ≤ ℵ_ 2) (hb : ¬BN) (hi : I) :
+    UniversePrinciple.C2 := by
+  have h : ℵ₁ < 𝔠 := aleph_one_le_continuum.lt_of_ne' fun he ↦ hb (BN_iff.mpr he)
+  have h₂ : (ℵ_ 2 : Cardinal.{0}) ≤ 𝔠 := by
+    rw [← one_add_one_eq_two, ← succ_aleph]
+    exact Order.succ_le_of_lt h
+  exact h₂.eq_or_lt.resolve_right (fun hl ↦ EfimovSplitting.not_trilemma hs
+    (by exact_mod_cast EfimovSplitting.cofinalCountable_aleph 2) hl hi) |>.symm
 
 /-- The cardinal restrictions imposed by the two assertions on sequential compactness. -/
 theorem T_and_V_bounds (ht : T) (hv : V) :

@@ -210,6 +210,9 @@ rules:
 - {rule: 'P2 => ~C2', kind: lean}
 - {rule: 'C2 => S2', kind: lean}
 - {rule: 'D => S2', kind: lean}
+- {rule: 'C, V => P2', kind: lean}
+- {rule: '~S2, V => P2', kind: lean}
+- {rule: 'S2, ~BN, I => C2', kind: lean}
 - {rule: 'D, ~BN => SL', kind: lean}
 - {rule: 'BN => ~SL', kind: ordinary}
 - {rule: 'C2, ~D => ~SL', kind: ordinary}

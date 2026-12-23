@@ -6,11 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
+public import TopologyByExample.Forcing.TightnessKept.Iterate
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.QSetIteration.Model
 import TopologyByExample.Forcing.QSetColumns.Tests
+import all TopologyByExample.Forcing.TightnessKept.QSets
 import all TopologyByExample.Forcing.Universe.Realised
 
 /-!
@@ -19,10 +21,10 @@ import all TopologyByExample.Forcing.Universe.Realised
 The finite support iterations which make the reals of a ground model of size `ℵ₁` into a `Q`-set
 also satisfy the splitting columns condition. This gives joint models for this condition and the
 two profiles with `𝔰 = 𝔟 = non(ℳ) = ℵ₁ < cov(ℳ)` and an uncountable `Q`-set, with and without a
-Souslin tree.
+Souslin tree. The same iteration data also give inseparable steps in those two extensions.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -85,29 +87,39 @@ private theorem qset_holds {N : CTM.{u}} (h : ContinuumEqAleph2In N.carrier)
   have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
   constructor <;> simp [withQSet, withTree, *]
 
+/-- Splitting columns and inseparable steps hold together in the two Q-set iterations. -/
+theorem realised_qset_columns_steps (sh : Bool) :
+    ∃ N : CTM.{u}, (withQSet true false true true false false false sh).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ SplittingColumnsIn N.carrier ∧
+      InseparableStepsIn N.carrier := by
+  obtain ⟨M₀, hGCH, T, hT, hST, -⟩ := exists_ctm_gch_souslinPair.{u}
+  obtain ⟨M, d, B, G, hG, hd, h, hp, hQ, hc, hn, hno, hkeep⟩ :=
+    exists_qset_iteration sh M₀ hGCH
+  refine ⟨_, qset_holds h hp hQ hc hn sh ⟨hno, ?_⟩, h, splittingColumnsIn_of_ready hd h hp,
+    inseparableStepsIn_of_ready hd⟩
+  intro ha
+  by_contra hs
+  exact ha ⟨T, subset_genericExtension _ hG.one_mem (hd.1 hT), hkeep hs T hT hST⟩
+
 /-- The splitting columns condition is consistent with `𝔠 = ℵ₂` and the profile
 `𝔰 = 𝔟 = non(ℳ) = ℵ₁ < cov(ℳ)` with an uncountable `Q`-set and a Souslin tree. -/
 theorem realised_qset_tree_splittingColumns :
     ∃ N : CTM.{u}, (withQSet true false true true false false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SplittingColumnsIn N.carrier := by
-  obtain ⟨M₀, hGCH, T, hT, hST, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨M, d, B, G, hG, hd, h, hp, hQ, hc, hn, -, h6⟩ := exists_qset_iteration False M₀ hGCH
-  have hN : ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
-    ⟨T, subset_genericExtension _ hG.one_mem (hd.1 hT), h6 id T hT hST⟩
-  exact ⟨_, qset_holds h hp hQ hc hn false (by simp [hN]), h, splittingColumnsIn_of_ready hd h hp⟩
+  obtain ⟨N, hp, h, hs, -⟩ := realised_qset_columns_steps.{u} false
+  exact ⟨N, hp, h, hs⟩
 
 /-- The splitting columns condition is consistent with `𝔠 = ℵ₂` and the profile
 `𝔰 = 𝔟 = non(ℳ) = ℵ₁ < cov(ℳ)` with an uncountable `Q`-set and no Souslin trees. -/
 theorem realised_qset_noTree_splittingColumns :
     ∃ N : CTM.{u}, (withQSet true false true true false false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SplittingColumnsIn N.carrier := by
-  obtain ⟨M₀, hGCH, -⟩ := exists_ctm_gch_souslinPair.{u}
-  obtain ⟨M, d, B, G, hG, hd, h, hp, hQ, hc, hn, h6, -⟩ := exists_qset_iteration True M₀ hGCH
-  exact ⟨_, qset_holds h hp hQ hc hn true (by simp [h6 trivial]), h,
-    splittingColumnsIn_of_ready hd h hp⟩
+  obtain ⟨N, hp, h, hs, -⟩ := realised_qset_columns_steps.{u} true
+  exact ⟨N, hp, h, hs⟩
 
 end TopologyByExample.Forcing.SplittingColumns
 
+assert_standard_axioms TopologyByExample.Forcing.SplittingColumns.realised_qset_columns_steps
 assert_standard_axioms
   TopologyByExample.Forcing.SplittingColumns.realised_qset_tree_splittingColumns
 assert_standard_axioms
