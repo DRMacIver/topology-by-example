@@ -9,8 +9,8 @@
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::collections::BTreeMap;
 use std::hash::{Hash, Hasher};
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Mutex, RwLock};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+use std::sync::RwLock;
 
 pub const WIDTH: usize = 256;
 const WORDS: usize = WIDTH / 64;
@@ -22,6 +22,8 @@ struct BitSet {
 
 impl Bits for BitSet {
     const CAPACITY: usize = WIDTH;
+    const ZEROS: Self::Pairs = [[0; 2]; WIDTH];
+    type Pairs = [[u32; 2]; WIDTH];
 
     #[inline]
     fn empty(self) -> bool {
@@ -111,6 +113,9 @@ impl Bits for BitSet {
 /// Sets of columns. Small states use a single word instead of [`BitSet`].
 trait Bits: Copy + Default + Ord + std::fmt::Debug + Send + Sync {
     const CAPACITY: usize;
+    /// A pair of zeros for each bit.
+    const ZEROS: Self::Pairs;
+    type Pairs: AsMut<[[u32; 2]]>;
     fn empty(self) -> bool;
     fn add(&mut self, i: usize);
     fn has(self, i: usize) -> bool;
@@ -126,10 +131,16 @@ trait Bits: Copy + Default + Ord + std::fmt::Debug + Send + Sync {
         None
     }
     fn pack(self, packing: &Packing) -> u64;
+    /// In a single word, renumber the members of `live` in order as 0, 1, ...
+    fn squeeze(self, _live: Self) -> Self {
+        self
+    }
 }
 
 impl Bits for u64 {
     const CAPACITY: usize = 64;
+    const ZEROS: Self::Pairs = [[0; 2]; 64];
+    type Pairs = [[u32; 2]; 64];
 
     #[inline]
     fn empty(self) -> bool {
@@ -183,6 +194,29 @@ impl Bits for u64 {
     fn pack(self, _packing: &Packing) -> u64 {
         self
     }
+
+    #[inline]
+    fn squeeze(self, live: Self) -> Self {
+        extract(self, live)
+    }
+}
+
+/// The bits of `word` at the places of `mask`, moved together at the low end in order.
+#[inline]
+fn extract(word: u64, mask: u64) -> u64 {
+    #[cfg(all(target_arch = "x86_64", target_feature = "bmi2"))]
+    // SAFETY: the instruction is available by the condition above.
+    return unsafe { std::arch::x86_64::_pext_u64(word, mask) };
+    #[cfg(not(all(target_arch = "x86_64", target_feature = "bmi2")))]
+    {
+        let (mut out, mut rest) = (0, word & mask);
+        while rest != 0 {
+            let below = (rest & rest.wrapping_neg()) - 1;
+            out |= 1 << (mask & below).count_ones();
+            rest &= rest - 1;
+        }
+        out
+    }
 }
 
 /// Renumber the members of `live` in order as 0, 1, ... in a single word.
@@ -208,12 +242,8 @@ impl Packing {
     fn pack(&self, set: BitSet) -> u64 {
         let mut out = 0u64;
         for i in 0..WORDS {
-            let mask = self.live.words[i];
-            let mut w = set.words[i] & mask;
-            while w != 0 {
-                let below = (w & w.wrapping_neg()) - 1;
-                out |= 1 << (self.before[i] + (mask & below).count_ones());
-                w &= w - 1;
+            if self.live.words[i] != 0 {
+                out |= extract(set.words[i], self.live.words[i]) << self.before[i];
             }
         }
         out
@@ -266,7 +296,8 @@ fn times(a: u64, b: u64, spare: u32) -> Result<u64, Overflow> {
     Ok((a * b) << spare)
 }
 
-fn simplify<B: Bits>(terms: &mut Vec<Term<B>>) {
+/// Merge and reduce the terms in place, and return how many remain at the front.
+fn simplify<B: Bits>(terms: &mut [Term<B>]) -> usize {
     terms.sort_unstable_by(|a, b| a.requires_bits.cmp(&b.requires_bits));
     let mut k = 0usize;
     for i in 0..terms.len() {
@@ -278,9 +309,8 @@ fn simplify<B: Bits>(terms: &mut Vec<Term<B>>) {
             k += 1;
         }
     }
-    terms.truncate(k);
     if k >= 180 {
-        return;
+        return k;
     }
     let mut out = 0usize;
     for idx in 0..k {
@@ -295,36 +325,43 @@ fn simplify<B: Bits>(terms: &mut Vec<Term<B>>) {
             out += 1;
         }
     }
-    terms.truncate(out);
+    out
 }
 
-fn pivot<B: Bits, const ADAPTIVE: bool>(terms: &[Term<B>], free: B, needed: B) -> usize {
-    let (mut score, mut supply) = ([0u64; WIDTH], [0u64; WIDTH]);
-    let (score, supply) = (&mut score[..B::CAPACITY], &mut supply[..B::CAPACITY]);
-    for t in terms {
-        let weight = (100u64 / (t.requires_bits.size() as u64 + 1)).max(1);
-        t.requires_bits.each(|i| score[i] += weight);
-        t.supplies.each(|i| {
-            if ADAPTIVE {
-                supply[i] += weight;
-            } else {
-                score[i] += weight / 4;
-            }
-        });
+/// `100 / (size + 1)`, but at least 1, for each size of a requirement.
+const WEIGHT: [u32; WIDTH + 1] = {
+    let mut out = [1; WIDTH + 1];
+    let mut size = 0;
+    while size < 100 {
+        out[size] = 100 / (size as u32 + 1);
+        size += 1;
     }
-    let mut best: Option<usize> = None;
+    out
+};
+
+fn pivot<B: Bits, const ADAPTIVE: bool>(terms: &[Term<B>], free: B, needed: B) -> usize {
+    // For each bit, the weight of the terms that require it and of those that supply it.
+    let mut totals = B::ZEROS;
+    let totals = totals.as_mut();
+    for t in terms {
+        let weight = WEIGHT[t.requires_bits.size() as usize];
+        t.requires_bits.each(|i| totals[i][0] += weight);
+        t.supplies.each(|i| totals[i][1] += if ADAPTIVE { weight } else { weight / 4 });
+    }
+    let (mut best, mut highest) = (None, 0);
     free.each(|i| {
-        if ADAPTIVE {
-            if terms.len() >= 24 {
-                score[i] += supply[i] / 4;
-            } else if needed.has(i) {
-                score[i] = 1000 * supply[i] * supply[i] / score[i];
-            } else {
-                score[i] *= 1000;
-            }
-        }
-        if best.is_none_or(|b| score[i] > score[b]) {
-            best = Some(i);
+        let [score, supply] = totals[i].map(u64::from);
+        let score = if !ADAPTIVE {
+            score + supply
+        } else if terms.len() >= 24 {
+            score + supply / 4
+        } else if needed.has(i) {
+            1000 * supply * supply / score
+        } else {
+            1000 * score
+        };
+        if best.is_none() || score > highest {
+            (best, highest) = (Some(i), score);
         }
     });
     best.expect("no branch left")
@@ -354,39 +391,83 @@ fn fingerprint<B: Bits>(needed: B, terms: &[Term<B>]) -> u128 {
     (u128::from(a ^ (a >> 29)) << 64) | u128::from(b ^ (b >> 32))
 }
 
-const SHARDS: usize = 256;
-/// Bound on the entries of one shard: at most about 40 million (some 3 GB) in total.
-const SHARD_ENTRIES: usize = 160_000;
-
 /// Memo table shared by worker threads and by every matrix counted in the same mode.
 ///
 /// A count depends on its state alone, so a hit is valid whatever thread or matrix stored it.
 /// States are represented by 128-bit [`fingerprint`]s: with 10^8 distinct states a collision
-/// has probability below 10^-22, and dropping the states themselves avoids evicting results.
+/// has probability below 10^-22.
+///
+/// The table has a fixed size and no locks. An entry holds its value and both halves of the key
+/// combined with the value. If two threads write one entry at once, the mixture matches neither
+/// key, so a reader sees a miss.
 struct Memo {
-    shards: Vec<Mutex<FxHashMap<u128, u64>>>,
-    /// Results of whole tasks, which are never evicted.
+    /// The entries, of [`ENTRY_WORDS`] words each, from the index `first` on.
+    words: Vec<AtomicU64>,
+    first: usize,
+    /// One less than the number of entries, which is a power of two.
+    mask: usize,
+    /// Results of whole tasks, which are never overwritten.
     kept: RwLock<FxHashMap<u128, u64>>,
 }
 
+/// Entries of the table for large matrices, taking 2 GB if all are used.
+const MEMO_BITS: u32 = 26;
+
+/// Words from one entry to the next. The last one is unused, so that no entry straddles two
+/// cache lines if the first is aligned.
+const ENTRY_WORDS: usize = 4;
+
 impl Memo {
-    fn new() -> Self {
-        Self {
-            shards: (0..SHARDS).map(|_| Mutex::new(FxHashMap::default())).collect(),
-            kept: RwLock::default(),
-        }
+    /// A table for matrices with at most this many rows.
+    fn new(rows: usize) -> Self {
+        let bits = if rows < 256 { 12 } else { MEMO_BITS };
+        let size = ENTRY_WORDS * (1 << bits) + (ENTRY_WORDS - 1);
+        let layout = std::alloc::Layout::array::<AtomicU64>(size).expect("memo too large");
+        // The system provides zeroed pages only when they are first used. That needs a layout
+        // with the alignment of a word: for a stricter one than `malloc` gives, the standard
+        // library writes the zeros itself. So align the first entry within the allocation.
+        // SAFETY: the layout is not empty and is that of the vector, and all-zero bytes are valid
+        // words.
+        let words = unsafe {
+            let start = std::alloc::alloc_zeroed(layout).cast::<AtomicU64>();
+            if start.is_null() {
+                std::alloc::handle_alloc_error(layout);
+            }
+            Vec::from_raw_parts(start, size, size)
+        };
+        let word = size_of::<AtomicU64>();
+        let first = (words.as_ptr() as usize / word).wrapping_neg() % ENTRY_WORDS;
+        Self { words, first, mask: (1 << bits) - 1, kept: RwLock::default() }
     }
 
     #[inline]
-    fn shard(&self, key: u128) -> std::sync::MutexGuard<'_, FxHashMap<u128, u64>> {
-        self.shards[(key >> 120) as usize].lock().expect("memo shard poisoned")
+    fn entry(&self, a: u64) -> &[AtomicU64; 3] {
+        let start = self.first + ENTRY_WORDS * (a as usize & self.mask);
+        self.words[start..].first_chunk().expect("the last entry is complete")
+    }
+
+    /// Start loading the entry of a key that will be looked up soon.
+    #[inline]
+    fn prefetch(&self, key: u128) {
+        #[cfg(target_arch = "x86_64")]
+        // SAFETY: a prefetch has no effect on the program, and the address is that of an entry.
+        unsafe {
+            use std::arch::x86_64::{_mm_prefetch, _MM_HINT_T0};
+            _mm_prefetch::<_MM_HINT_T0>(std::ptr::from_ref(self.entry((key >> 64) as u64)).cast());
+        }
+        #[cfg(not(target_arch = "x86_64"))]
+        let _ = key;
     }
 
     #[inline]
     fn get(&self, key: u128, kept: bool) -> Option<u64> {
-        let found = self.shard(key).get(&key).copied();
-        if found.is_some() || !kept {
-            return found;
+        let (a, b) = ((key >> 64) as u64, key as u64);
+        let [x, y, value] = self.entry(a).each_ref().map(|w| w.load(Ordering::Relaxed));
+        if (x ^ value, y ^ value.rotate_left(32)) == (a, b) {
+            return Some(value);
+        }
+        if !kept {
+            return None;
         }
         self.kept.read().expect("memo poisoned").get(&key).copied()
     }
@@ -397,48 +478,75 @@ impl Memo {
 
     #[inline]
     fn insert(&self, key: u128, value: u64) {
-        let mut shard = self.shard(key);
-        if shard.len() >= SHARD_ENTRIES {
-            shard.clear();
+        let (a, b) = ((key >> 64) as u64, key as u64);
+        let words = [a ^ value, b ^ value.rotate_left(32), value];
+        for (word, new) in self.entry(a).iter().zip(words) {
+            word.store(new, Ordering::Relaxed);
         }
-        shard.insert(key, value);
     }
 }
 
 /// Subproblems of at least this many terms are worth handing to another thread.
 const SPLIT_TERMS: usize = 24;
 
+/// The terms of a state on the stack of a [`Counter`].
+type Span = std::ops::Range<usize>;
+
 struct Counter<'a, B: Bits, const ADAPTIVE: bool> {
     memo: &'a Memo,
+    /// The terms of every state on the path to the current one.
+    stack: Vec<Term<B>>,
     /// While planning, collect the large states one branching below the start, unsolved.
     tasks: Option<Vec<State<B>>>,
 }
 
-impl<B: Bits, const ADAPTIVE: bool> Counter<'_, B, ADAPTIVE> {
-    fn count(
+impl<'a, B: Bits, const ADAPTIVE: bool> Counter<'a, B, ADAPTIVE> {
+    fn new(memo: &'a Memo) -> Self {
+        Self { memo, stack: Vec::new(), tasks: None }
+    }
+
+    /// Put these terms on the empty stack.
+    fn load(&mut self, terms: impl IntoIterator<Item = Term<B>>) -> Span {
+        self.stack.clear();
+        self.stack.extend(terms);
+        0..self.stack.len()
+    }
+
+    /// Count what remains of a state once its free and needed columns are restricted to these.
+    fn count(&mut self, from: Span, needed: B, free: B, forbidden: B, depth: usize) -> Result<u64, Overflow> {
+        let base = self.stack.len();
+        let result = self.count_above(from, needed, free, forbidden, depth);
+        self.stack.truncate(base);
+        result
+    }
+
+    fn count_above(
         &mut self,
-        mut terms: Vec<Term<B>>,
+        mut from: Span,
         mut needed: B,
         mut free: B,
         mut forbidden: B,
         depth: usize,
     ) -> Result<u64, Overflow> {
+        let base = self.stack.len();
         let mut spare: u32 = 0;
         loop {
             let mut satisfied = B::default();
             let mut available = B::default();
             let mut occurs = B::default();
-            let mut k = 0usize;
+            // Copy the parent's terms on the first pass, and compact the copy on later ones.
+            if from.end == base {
+                self.stack.extend_from_within(from);
+            }
+            let terms = &mut self.stack[base..];
+            let mut kept = 0;
             for i in 0..terms.len() {
                 let mut t = terms[i];
-                if !t.requires_bits.inter(forbidden).empty() {
+                t.supplies = t.supplies.inter(needed);
+                if t.supplies.empty() || !t.requires_bits.inter(forbidden).empty() {
                     continue;
                 }
                 t.requires_bits = t.requires_bits.inter(free);
-                t.supplies = t.supplies.inter(needed);
-                if t.supplies.empty() {
-                    continue;
-                }
                 if t.requires_bits.empty() {
                     satisfied = satisfied.union(t.supplies);
                     continue;
@@ -446,12 +554,13 @@ impl<B: Bits, const ADAPTIVE: bool> Counter<'_, B, ADAPTIVE> {
                 if t.requires_bits.size() == 1 {
                     satisfied = satisfied.union(t.requires_bits.inter(t.supplies));
                 }
-                terms[k] = t;
-                k += 1;
+                terms[kept] = t;
+                kept += 1;
                 available = available.union(t.supplies);
                 occurs = occurs.union(t.requires_bits);
             }
-            terms.truncate(k);
+            self.stack.truncate(base + kept);
+            from = base..base + kept;
             needed = needed.diff(satisfied);
             let missing = needed.diff(available);
             if !missing.diff(free).empty() {
@@ -466,16 +575,19 @@ impl<B: Bits, const ADAPTIVE: bool> Counter<'_, B, ADAPTIVE> {
                 break;
             }
         }
-        if terms.is_empty() {
+        if self.stack.len() == base {
             return times(1, 1, spare);
         }
-        simplify(&mut terms);
+        let len = simplify(&mut self.stack[base..]);
+        self.stack.truncate(base + len);
+        let span = base..base + len;
+        let terms = &self.stack[base..];
 
         // Disjoint components of the incidence graph.
         let mut group = terms[0].requires_bits.union(terms[0].supplies);
         loop {
             let previous = group;
-            for t in &terms {
+            for t in terms {
                 let all = t.requires_bits.union(t.supplies);
                 if !group.inter(all).empty() {
                     group = group.union(all);
@@ -486,17 +598,9 @@ impl<B: Bits, const ADAPTIVE: bool> Counter<'_, B, ADAPTIVE> {
             }
         }
         if !needed.diff(group).empty() {
-            let mut left = Vec::new();
-            let mut right = Vec::new();
-            for t in terms {
-                if t.supplies.inter(group).empty() {
-                    right.push(t);
-                } else {
-                    left.push(t);
-                }
-            }
-            let a = self.count(left, needed.inter(group), free.inter(group), B::default(), depth)?;
-            let b = self.count(right, needed.diff(group), free.diff(group), B::default(), depth)?;
+            // Terms of the other components supply nothing in `group`, so they are dropped.
+            let a = self.count(span.clone(), needed.inter(group), free.inter(group), B::default(), depth)?;
+            let b = self.count(span, needed.diff(group), free.diff(group), B::default(), depth)?;
             return times(a, b, spare);
         }
 
@@ -504,7 +608,7 @@ impl<B: Bits, const ADAPTIVE: bool> Counter<'_, B, ADAPTIVE> {
         let mut forced = B::default();
         needed.diff(free).each(|i| {
             let mut common = free;
-            for t in &terms {
+            for t in terms {
                 if t.supplies.has(i) {
                     common = common.inter(t.requires_bits);
                 }
@@ -515,47 +619,58 @@ impl<B: Bits, const ADAPTIVE: bool> Counter<'_, B, ADAPTIVE> {
             if ADAPTIVE {
                 needed = needed.diff(forced);
             }
-            let sub = self.count(terms, needed, free.diff(forced), B::default(), depth)?;
+            let sub = self.count(span, needed, free.diff(forced), B::default(), depth)?;
             return times(sub, 1, spare);
         }
 
         let mut occurs = B::default();
-        for t in &terms {
+        for t in terms {
             occurs = occurs.union(t.requires_bits);
         }
         spare += free.diff(occurs).size();
         free = occurs;
-        let sum = self.branch(State { needed, terms }, free, depth)?;
+        let sum = self.branch(span, needed, free, depth)?;
         times(sum, 1, spare)
     }
 
     /// Count a simplified connected state, whose free bits are those its terms require.
-    fn branch(&mut self, state: State<B>, free: B, depth: usize) -> Result<u64, Overflow> {
-        let State { needed, terms } = state;
+    fn branch(&mut self, span: Span, mut needed: B, mut free: B, depth: usize) -> Result<u64, Overflow> {
+        let terms = &mut self.stack[span.clone()];
         if self.tasks.is_none() {
             // The renumbering keeps the order of the columns, hence every choice of pivot.
             if let Some(packing) = B::packing(free.union(needed)) {
-                let terms = terms
-                    .iter()
-                    .map(|t| Term {
-                        requires_bits: t.requires_bits.pack(&packing),
-                        supplies: t.supplies.pack(&packing),
-                    })
-                    .collect();
-                let state = State { needed: needed.pack(&packing), terms };
-                let mut small = Counter::<u64, ADAPTIVE> { memo: self.memo, tasks: None };
-                return small.branch(state, free.pack(&packing), depth);
+                let mut small = Counter::<u64, ADAPTIVE>::new(self.memo);
+                let span = small.load(terms.iter().map(|t| Term {
+                    requires_bits: t.requires_bits.pack(&packing),
+                    supplies: t.supplies.pack(&packing),
+                }));
+                return small.branch(span, needed.pack(&packing), free.pack(&packing), depth);
             }
         }
-        if let ([only], true) = (terms.as_slice(), self.tasks.is_none()) {
+        if let ([only], true) = (&*terms, self.tasks.is_none()) {
             // With no forced columns left, each of its `s` needed columns is free and supplied.
             // Setting a needed column to 1 forces the whole term, and setting them all to 0
             // leaves the others arbitrary. Both modes count 2^u + 1 for `u` other columns.
             let others = only.requires_bits.diff(needed).size();
             return times(1, 1, others)?.checked_add(1).ok_or(Overflow);
         }
+        // Close the gaps left by the columns settled so far, so that states differing only in
+        // those gaps share a memo entry. This too keeps the order of the columns.
+        let live = free.union(needed);
+        for t in terms.iter_mut() {
+            t.requires_bits = t.requires_bits.squeeze(live);
+            t.supplies = t.supplies.squeeze(live);
+        }
+        (needed, free) = (needed.squeeze(live), free.squeeze(live));
+        let terms = &*terms;
         let stored = terms.len() > 2;
-        let key = fingerprint(needed, &terms);
+        let key = if stored { fingerprint(needed, terms) } else { 0 };
+        if stored {
+            self.memo.prefetch(key);
+        }
+        // Chosen while the memo entry is loading.
+        let mut bit = B::default();
+        bit.add(pivot::<B, ADAPTIVE>(terms, free, needed));
         if stored {
             if let Some(cached) = self.memo.get(key, B::CAPACITY > 64) {
                 return Ok(cached);
@@ -564,17 +679,16 @@ impl<B: Bits, const ADAPTIVE: bool> Counter<'_, B, ADAPTIVE> {
         if depth > 0 {
             if let Some(tasks) = &mut self.tasks {
                 if terms.len() >= SPLIT_TERMS {
-                    tasks.push(State { needed, terms });
+                    tasks.push(State { needed, terms: terms.to_vec() });
                     return Ok(0);
                 }
-                let mut solver = Counter::<B, ADAPTIVE> { memo: self.memo, tasks: None };
-                return solver.branch(State { needed, terms }, free, depth);
+                let mut solver = Self::new(self.memo);
+                let span = solver.load(terms.iter().copied());
+                return solver.branch(span, needed, free, depth);
             }
         }
-        let mut bit = B::default();
-        bit.add(pivot::<B, ADAPTIVE>(&terms, free, needed));
-        let a = self.count(terms.clone(), needed.diff(bit), free.diff(bit), bit, depth + 1)?;
-        let b = self.count(terms, needed, free.diff(bit), B::default(), depth + 1)?;
+        let a = self.count(span.clone(), needed.diff(bit), free.diff(bit), bit, depth + 1)?;
+        let b = self.count(span, needed, free.diff(bit), B::default(), depth + 1)?;
         let sum = a.checked_add(b).ok_or(Overflow)?;
         // While planning, the counts of the postponed states are not known.
         if stored && self.tasks.is_none() {
@@ -618,14 +732,18 @@ fn plan<const ADAPTIVE: bool>(
     enough: usize,
 ) -> Vec<State> {
     let collect = |run: &dyn Fn(&mut Counter<'_, BitSet, ADAPTIVE>) -> Result<u64, Overflow>| {
-        let mut planner = Counter::<BitSet, ADAPTIVE> { memo, tasks: Some(Vec::new()) };
+        let mut planner = Counter::<BitSet, ADAPTIVE>::new(memo);
+        planner.tasks = Some(Vec::new());
         // An overflow recurs, and is reported, in the final count.
         let _ = run(&mut planner);
         planner.tasks.unwrap_or_default()
     };
     let mut seen = FxHashSet::default();
     let mut open: BTreeMap<(usize, u128), State> = BTreeMap::new();
-    let mut found = collect(&|c| c.count(terms.clone(), needed, free, BitSet::default(), 1));
+    let mut found = collect(&|c| {
+        let all = c.load(terms.iter().copied());
+        c.count(all, needed, free, BitSet::default(), 1)
+    });
     loop {
         for state in found {
             let key = fingerprint(state.needed, &state.terms);
@@ -637,7 +755,10 @@ fn plan<const ADAPTIVE: bool>(
             break;
         }
         let Some((_, state)) = open.pop_last() else { break };
-        found = collect(&|c| c.branch(state.clone(), free_bits(&state), 0));
+        found = collect(&|c| {
+            let all = c.load(state.terms.iter().copied());
+            c.branch(all, state.needed, free_bits(&state), 0)
+        });
     }
     // Largest first, so no thread is left with a long one at the end.
     open.into_values().rev().collect()
@@ -660,16 +781,18 @@ fn solve<const ADAPTIVE: bool>(
         let next = AtomicUsize::new(0);
         on_threads(threads.min(tasks.len()), || {
             while let Some(state) = tasks.get(next.fetch_add(1, Ordering::Relaxed)) {
-                let mut counter = Counter::<BitSet, ADAPTIVE> { memo, tasks: None };
-                if let Ok(count) = counter.branch(state.clone(), free_bits(state), 0) {
+                let mut counter = Counter::<BitSet, ADAPTIVE>::new(memo);
+                let all = counter.load(state.terms.iter().copied());
+                if let Ok(count) = counter.branch(all, state.needed, free_bits(state), 0) {
                     memo.keep(fingerprint(state.needed, &state.terms), count);
                 }
             }
         });
     }
     on_threads(1, || {
-        let mut counter = Counter::<BitSet, ADAPTIVE> { memo, tasks: None };
-        counter.count(terms.clone(), needed, free, BitSet::default(), 0)
+        let mut counter = Counter::<BitSet, ADAPTIVE>::new(memo);
+        let all = counter.load(terms.iter().copied());
+        counter.count(all, needed, free, BitSet::default(), 0)
     })
     .pop()
     .expect("one result per thread")
@@ -679,7 +802,7 @@ fn solve<const ADAPTIVE: bool>(
 /// Returns `Ok(Some(count))`, `Ok(None)` on `u64` overflow (caller should fall back to exact CNF),
 /// or `Err(msg)` on malformed input.
 pub fn count_matrix(rows: &[String], mandatory: usize, adaptive: bool) -> Result<Option<u64>, String> {
-    count_with(&Memo::new(), rows, mandatory, adaptive, 1)
+    count_with(&Memo::new(rows.len()), rows, mandatory, adaptive, 1)
 }
 
 /// Count several matrices as [`count_matrix`] does, using up to `max_threads` threads (0: one
@@ -691,7 +814,7 @@ pub fn count_matrices(
 ) -> Result<Vec<Option<u64>>, String> {
     let available = std::thread::available_parallelism().map_or(1, |n| n.get());
     let threads = if max_threads == 0 { available } else { max_threads };
-    let memo = Memo::new();
+    let memo = Memo::new(cases.iter().map(|(rows, _)| rows.len()).max().unwrap_or(0));
     cases.iter().map(|(rows, mandatory)| count_with(&memo, rows, *mandatory, adaptive, threads)).collect()
 }
 
@@ -844,7 +967,8 @@ impl ProjectedCounter {
         if terms.is_empty() {
             return times(1, 1, spare);
         }
-        simplify(&mut terms);
+        let len = simplify(&mut terms);
+        terms.truncate(len);
 
         // Disjoint components of the incidence graph.
         let mut group = terms[0].requires_bits.union(terms[0].supplies);
@@ -1093,6 +1217,28 @@ mod tests {
                 (rows, case % 3)
             })
             .collect()
+    }
+
+    /// Clearing the table eagerly would take over a second and 2 GB for every matrix.
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn a_large_memo_takes_no_memory_until_used() {
+        let resident = || -> usize {
+            let pages = std::fs::read_to_string("/proc/self/statm").unwrap();
+            pages.split(' ').nth(1).unwrap().parse::<usize>().unwrap() * 4096
+        };
+        let before = resident();
+        let memo = Memo::new(256);
+        assert!(resident() < before + (1 << 30));
+        for a in [0, 1, memo.mask as u64, u64::MAX] {
+            assert_eq!(std::ptr::from_ref(memo.entry(a)) as usize % 32, 0);
+            let key = u128::from(a) << 64 | 5;
+            assert_eq!(memo.get(key, false), None);
+            memo.insert(key, a ^ 7);
+            assert_eq!(memo.get(key, false), Some(a ^ 7));
+            assert_eq!(memo.get(key ^ 1, false), None);
+            assert_eq!(memo.get(key ^ 1 << 127, false), None);
+        }
     }
 
     #[test]

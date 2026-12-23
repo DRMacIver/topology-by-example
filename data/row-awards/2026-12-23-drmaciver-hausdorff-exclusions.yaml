@@ -1,0 +1,16 @@
+id: 2026-12-23-drmaciver-hausdorff-exclusions
+date: "2026-12-23"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.6
+scope: all
+base_snapshot: 2026-12-23-0240-cd33148c2
+head_snapshot: 2026-12-23-0313-1c50e076f
+delta_bits_mature: 0.009206
+points: 27
+commit: 1c50e076f
+notes: >-
+  David R. MacIver directed the four implications, the spaces and the transfer
+  theorems of #1712 (Claude Code), merged in #1718. They are the only change to
+  the theory between the two measurements.

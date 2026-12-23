@@ -43,6 +43,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from dataclasses import asdict, dataclass, replace
 from itertools import islice
 import multiprocessing
+from operator import itemgetter
 import os
 from pathlib import Path
 import shutil
@@ -220,21 +221,102 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
         yield dict(cache[key])
 
 
-def matrices(rows, laws, keep, split, *, avoids_marker=frozenset()):
-    """Encode deduplicated ternary rows and a separate mandatory marker column."""
-    general, marked = set(), set()
-    for index, row in enumerate(rows):
-        if row.get(EMPTY) is not False:
-            continue
-        bits = "".join("?" if p not in row else "0" if row[p] == laws[p] else "1"
-                       for p in keep)
-        general.add(bits)
-        if split and index in avoids_marker:
-            marked.add(bits + "0")
-        elif split and (row.get("connected") or row.get("totally-disconnected")):
-            marker = row.get("connected") and row.get("subsingleton") is False and row.get(HFPP)
-            marked.add(bits + ("1" if marker else "0"))
-    return general, marked
+class RowCode:
+    """Partial rows as strings of signs, restricted to what the matrices depend on.
+
+    The columns are those of the laws, with ``0`` for the neutral value, then the refining
+    properties, with ``0`` for true, then the certificates below, with ``1`` for true. An
+    unknown value is ``?``. A coded row is a pair of such a string and whether the row avoids
+    every marker. Many rows share a code, so work with sets of them.
+    """
+
+    CERTIFICATES = (EMPTY, HFPP, "connected", "totally-disconnected", "subsingleton", "finite",
+                    FG, EULER, "noetherian", "pseudocompact", "open-components")
+
+    def __init__(self, laws, extras=()):
+        self.zeros = [*laws.items(), *((p, True) for p in extras),
+                      *((p, False) for p in self.CERTIFICATES)]
+        self.index = {p: i for i, p in enumerate((*laws, *extras))}
+        self.extras = tuple(extras)
+        start = len(self.index)
+        self.at = {p: start + i for i, p in enumerate(self.CERTIFICATES)}
+
+    def encode(self, rows, avoids_marker=frozenset()):
+        out = set()
+        for i, row in enumerate(rows):
+            get = row.get
+            signs = "".join(["?" if (v := get(p)) is None else "0" if v == zero else "1"
+                             for p, zero in self.zeros])
+            out.add((signs, i in avoids_marker))
+        return out
+
+    def columns(self, var, offset, units):
+        """The columns for ``UnitPropagator.sign_rows``, given the unit clauses of the theory."""
+        return [(var[p] + offset if p in var else 0, zero, units.get(p)) for p, zero in self.zeros]
+
+    def matrices(self, coded, keep, split):
+        """Encode deduplicated ternary rows and a separate mandatory marker column."""
+        indices = [self.index[p] for p in keep]
+        if indices == list(range(len(indices))):
+            stop = len(indices)
+            project = lambda signs: signs[:stop]  # noqa: E731
+        else:
+            pick = itemgetter(*indices, indices[0])
+            project = lambda signs: "".join(pick(signs)[:-1])  # noqa: E731
+        empty, hfpp, connected, scattered, single = (
+            self.at[p] for p in (EMPTY, HFPP, "connected", "totally-disconnected", "subsingleton"))
+        general, marked = set(), set()
+        for signs, avoids in coded:
+            if signs[empty] != "0":
+                continue
+            bits = project(signs)
+            general.add(bits)
+            if not split:
+                continue
+            if avoids:
+                marked.add(bits + "0")
+            elif signs[connected] == "1" or signs[scattered] == "1":
+                marker = signs[connected] == "1" and signs[single] == "0" and signs[hfpp] == "1"
+                marked.add(bits + ("1" if marker else "0"))
+        return general, marked
+
+    def finite_clopens(self, signs):
+        """The conditions of :func:`_finite_clopens`."""
+        at = self.at
+        return (any(signs[at[p]] == "1" for p in ("connected", "finite", FG, EULER, "noetherian"))
+                or signs[at["pseudocompact"]] == signs[at["open-components"]] == "1")
+
+    def projection_cases(self, coded, keep, split):
+        """The matrices on ``keep``: the plain one, the marked one, and those of the refinements."""
+        general, marked = self.matrices(coded, keep, split)
+        yield general, False
+        if split:
+            yield marked, True
+        if self.extras:
+            # Marker avoidance alone supplies no bound on the clopen algebra.
+            # Preserve the original, independently certified refinement family.
+            for pair in self._group_refinement(coded, keep, split):
+                yield from pair
+
+    def _group_refinement(self, coded, keep, split):
+        """Count successive splits on nested sets of eligible suppliers.
+
+        Having finitely many clopens is preserved by sums.
+        Require known extra bits on each input, so forgetting
+        them maps the refined outputs onto exactly the restricted coarse outputs.
+        Each such projection is already counted at the preceding step. A row
+        missing a group size can still distinguish two orbit profiles. Dropping
+        it at the outset would sacrifice those distinctions.
+        """
+        restricted = {(signs, False) for signs, _ in coded if self.finite_clopens(signs)}
+        for layer in _group_layers(self.extras):
+            required = [self.index[p] for p in layer]
+            restricted = {row for row in restricted if all(row[0][i] != "?" for i in required)}
+            coarse = self.matrices(restricted, keep, split)
+            keep = (*keep, *layer)
+            fine = self.matrices(restricted, keep, split)
+            for branch in range(1 + split):
+                yield (coarse[branch], bool(branch)), (fine[branch], bool(branch))
 
 
 def _moves_clopens(row):
@@ -242,10 +324,11 @@ def _moves_clopens(row):
     return row.get("connected") is True and row.get(HFPP) is False
 
 
-def _product_batches(engine, eligible, partners, *, share=None):
+def _product_batches(engine, eligible, partners, *, share=None, code=None):
     """Use only the original unconditional inputs as factors, one partner at a time.
 
     Share (k, n) has the products with every nth partner from the kth on.
+    With a RowCode, yield instead a single set of coded rows.
     """
     from .profile_dag import OperatorEngine
 
@@ -259,7 +342,11 @@ def _product_batches(engine, eligible, partners, *, share=None):
     theory = replace(engine.theory, zfc_clauses=irredundant_prefix(engine.theory.zfc_clauses))
     with OperatorEngine(engine.content, theory, only={"product"}) as products:
         k, n = share or (0, 1)
-        for partner in islice(forced_rows(theory, partners), k, None, n):
+        partners = islice(forced_rows(theory, partners), k, None, n)
+        if code is not None:
+            yield _coded_products(products, eligible, partners, code)
+            return
+        for partner in partners:
             if partner.get(EMPTY) is not False:
                 continue
             batch = []
@@ -277,6 +364,27 @@ def _product_batches(engine, eligible, partners, *, share=None):
                     avoids_marker.add(len(batch))
                 batch.append(product)
             yield batch, avoids_marker
+
+
+def _coded_products(products, eligible, partners, code):
+    """The products as coded rows, checked as in :func:`_product_batches`.
+
+    There are hundreds of thousands, so the extension also encodes and deduplicates them.
+    """
+    factors = [[(row, _moves_clopens(row)) for row in rows if row.get(EMPTY) is False]
+               for rows in (partners, eligible)]
+    coded = products.coded_results("product", *factors, code)
+    if coded is None:
+        coded = set()
+        for partner, partner_moves in factors[0]:
+            results = [products.forced_result_literals("product", row, partner) for row, _ in factors[1]]
+            if None in results:
+                raise ValueError("inconsistent product of unconditional sum inputs")
+            avoids = {i for i, (_, moves) in enumerate(factors[1]) if moves or partner_moves}
+            coded |= code.encode(results, avoids)
+    if any(avoids and signs[code.at[HFPP]] == "1" for signs, avoids in coded):
+        raise ValueError("product with a fixed-point-free factor has HFPP")
+    return coded
 
 
 def _compact(rows: set[str]) -> set[str]:
@@ -425,28 +533,6 @@ def _finite_clopens(row):
             or row.get("noetherian") or (row.get("pseudocompact") and row.get("open-components")))
 
 
-def group_refinement(rows, laws, keep, split, extras):
-    """Count successive splits on nested sets of eligible suppliers.
-
-    Having finitely many clopens is preserved by sums.
-    Require known extra bits on each input, so forgetting
-    them maps the refined outputs onto exactly the restricted coarse outputs.
-    Each such projection is already counted at the preceding step. A row
-    missing a group size can still distinguish two orbit profiles. Dropping
-    it at the outset would sacrifice those distinctions.
-    """
-    restricted = [r for r in rows if _finite_clopens(r)]
-    for layer in _group_layers(extras):
-        required = set(layer)
-        restricted = [r for r in restricted if r.keys() >= required]
-        coarse = matrices(restricted, laws, keep, split)
-        keep = (*keep, *layer)
-        laws = laws | dict.fromkeys(layer, True)
-        fine = matrices(restricted, laws, keep, split)
-        for branch in range(1 + split):
-            yield (coarse[branch], bool(branch)), (fine[branch], bool(branch))
-
-
 def _euler_rows(theory, named, laws, extras, rows):
     """Project the finest unmarked matrix after requiring both correction spaces.
 
@@ -468,7 +554,8 @@ def _euler_rows(theory, named, laws, extras, rows):
         values = next(forced_rows(theory, [row]))
         if not values.get(FG) or values.get(EMPTY) is not False:
             return set()
-        bits = next(iter(matrices([values], extended, columns, False)[0]))
+        code = RowCode(extended)
+        bits = next(iter(code.matrices(code.encode([values]), columns, False)[0]))
         if "?" in bits or bits not in rows:
             return set()
         corrections.append(bits)
@@ -479,15 +566,8 @@ def _euler_rows(theory, named, laws, extras, rows):
 
 
 def _projection_cases(rows, laws, keep, split, extras, *, avoids_marker=frozenset()):
-    general, marked = matrices(rows, laws, keep, split, avoids_marker=avoids_marker)
-    yield general, False
-    if split:
-        yield marked, True
-    if extras:
-        # Marker avoidance alone supplies no bound on the clopen algebra.
-        # Preserve the original, independently certified refinement family.
-        for pair in group_refinement(rows, laws, keep, split, extras):
-            yield from pair
+    code = RowCode(laws, extras)
+    return code.projection_cases(code.encode(rows, avoids_marker), keep, split)
 
 
 @dataclass(frozen=True)
@@ -537,6 +617,12 @@ def _part_of(name: str) -> str:
     return part if part in SUM_PARTS else "rest"
 
 
+def _coded(batches, code):
+    """Code the batches that are not sets of coded rows yet."""
+    for batch in batches:
+        yield batch if isinstance(batch, set) else code.encode(*batch)
+
+
 #: The pending call of _build_matrices, inherited by its forked workers.
 _BUILD = None
 
@@ -544,8 +630,8 @@ _BUILD = None
 def _build_share(share):
     batches, initial, additions = _BUILD
     out = initial()
-    for batch, avoid in batches(share):
-        for rows, extra in zip(out, additions(batch, avoid), strict=True):
+    for batch in batches(share):
+        for rows, extra in zip(out, additions(batch), strict=True):
             rows.update(extra)
     return out
 
@@ -553,7 +639,7 @@ def _build_share(share):
 def _build_matrices(cases, batches, additions, *, large):
     """Add the matrices of every batch to ``cases``, a list of sets, in place.
 
-    ``batches(share)`` yields the batches in one share of the work. On large pools
+    ``batches(share)`` yields sets of coded rows in one share of the work. On large pools
     use a process per CPU. Forking avoids sending the engine and the inputs.
     """
     global _BUILD
@@ -600,6 +686,8 @@ def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_r
     split = HFPP in target and HFPP not in laws
     extras = tuple(p for p in GROUPS + GROUP_SIZES if p in target and p not in laws
                    and engine.content.properties[p].lean_invariant)
+    code = RowCode(laws, extras)
+    coded = code.encode(eligible)
     keeps = {}
     cases = []
     for subset in [laws, *extra_keep_sets]:
@@ -609,7 +697,7 @@ def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_r
             continue
         use_marker = split and all(engine.content.properties[p].lean_invariant for p in keep)
         keeps[keep] = (len(cases), use_marker)
-        cases.extend(_projection_cases(eligible, laws, keep, use_marker, extras))
+        cases.extend(code.projection_cases(coded, keep, use_marker))
 
     if getattr(engine, "operators", None):
         originals = [v for _, zfc, v in named if zfc]
@@ -622,13 +710,15 @@ def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_r
 
         def batches(share):
             if share == "nested":
-                return extension_product_batches(engine, inputs, named)
-            return construction_batches(engine, eligible, partners, named=inputs, indiscrete=pair,
-                                        share=share)
+                found = extension_product_batches(engine, inputs, named)
+            else:
+                found = construction_batches(engine, eligible, partners, named=inputs,
+                                             indiscrete=pair, share=share, code=code)
+            return _coded(found, code)
 
-        def additions(batch, avoid):
-            return [matrix for keep, (_, use_marker) in keeps.items() for matrix, _ in
-                    _projection_cases(batch, laws, keep, use_marker, extras, avoids_marker=avoid)]
+        def additions(batch):
+            return [matrix for keep, (_, use_marker) in keeps.items()
+                    for matrix, _ in code.projection_cases(batch, keep, use_marker)]
 
         _build_matrices([matrix for matrix, _ in cases], batches, additions, large=len(eligible) > 1000)
 
@@ -677,8 +767,8 @@ def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_r
                 _build_matrices(
                     guarded,
                     lambda share: () if share == "nested" else
-                    guarded_batches(engine, inputs, partners, theory, share=share),
-                    lambda batch, avoid: matrices(batch, laws, full, branches == 2, avoids_marker=avoid)[:branches],
+                    _coded(guarded_batches(engine, inputs, partners, theory, share=share, code=code), code),
+                    lambda batch: code.matrices(batch, full, branches == 2)[:branches],
                     large=len(inputs) > 1000,
                 )
                 chosen |= {f"ch:{i}": (_compact(rows), i) for i, rows in enumerate(guarded)}

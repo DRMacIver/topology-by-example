@@ -2277,6 +2277,7 @@ public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicPlaneGroup
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.LiftHull.Rothberger
 public import TopologyByExample.Spaces.LiftHull.Variants
 public import TopologyByExample.Spaces.LineWithDoubledRationals
 public import TopologyByExample.Spaces.LiphamAmalgamWitnesses
@@ -5750,6 +5751,13 @@ public import TopologyByExample.Spaces.RigidLineRows
 public import TopologyByExample.Spaces.RigidLineSpace
 public import TopologyByExample.Spaces.SharedRay
 public import TopologyByExample.Spaces.SpikedHurewiczSet
+public import TopologyByExample.Spaces.CellFan
+public import TopologyByExample.Spaces.CellLadders
+public import TopologyByExample.Spaces.LadderFanSum
+public import TopologyByExample.Spaces.LuzinLadderSpace
+public import TopologyByExample.Theorems.CapturingSums
+public import TopologyByExample.Spaces.LuzinLadders
+public import TopologyByExample.Spaces.SumLuzin
 public import TopologyByExample.Spaces.TaggedRationalCurve
 public import TopologyByExample.Spaces.TaggedSpace.Basic
 public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
@@ -5768,6 +5776,7 @@ public import TopologyByExample.Theorems.CompactlyAnalyticGroupable
 public import TopologyByExample.Theorems.CompactlyAnalyticMeasure
 public import TopologyByExample.Theorems.CompactlyGeneratedLocallyCompactProduct
 public import TopologyByExample.Theorems.CopiesWithLimit
+public import TopologyByExample.Theorems.CountableDeletionGames
 public import TopologyByExample.Theorems.CountableErrors
 public import TopologyByExample.Theorems.FilterExtension
 public import TopologyByExample.Theorems.FilterSubspaces

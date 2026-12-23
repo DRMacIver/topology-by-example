@@ -1,6 +1,7 @@
 # Strong measure zero in cells 2 and 6
 
-All eight undecided assignments in [the table](universe-combinations.md#the-101-assignments)
+The [eight constructions](eight-models/README.md) for cells 2 and 6 in
+[the table](universe-combinations.md#the-101-assignments) all
 require
 
 $$
@@ -513,8 +514,10 @@ bound a family witnessing the covering number by a single positive
 $H$ and truncate to this bound. Take a stage containing the functions and
 the bound before the two steps. An infinite match for each truncated
 function gives a match for each original function, a contradiction.
-The argument leaves open forcings that restrict which predictions can
-be fixed together at infinitely many levels.
+The argument leaves room for forcings that restrict which predictions
+can be fixed together at infinitely many levels. The
+[ultrafilter trees](eight-models/guides.md#obtaining-the-small-set)
+use precisely such restrictions on successors.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

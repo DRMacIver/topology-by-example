@@ -7,6 +7,8 @@
 #   plain  2^aleph_1 = c and no uncountable Q-set
 #   qset   an uncountable Q-set
 # lean names a theorem saying that a countable transitive model realises the assignment.
+# argument links an informal forcing proof in these notes. Such an entry contributes to
+# mathematical coverage only. It has no Lean certificate.
 # souslin says whether there is a Souslin tree, so O is its negation.
 cells:
   '1': {D: false, Hu: true, R: true, M: true}
@@ -43,6 +45,12 @@ realised:
 - {cell: '1', row: qset, souslin: true, by: ['Hechler, avoiding and Laver-Prikry posets'], lean: realised_tower_qset_tree}
 - {cell: '1', row: qset, souslin: false, by: ['Hechler, avoiding and Laver-Prikry posets, and Souslin trees'], lean: realised_tower_qset_noTree}
 - {cell: '1', row: power, souslin: false, by: ['Mathias and Cohen reals alternating with the tree poset'], lean: realised_mathias_cohen_noTree_power}
+- {cell: '2', row: power, souslin: true, by: [Capture], argument: eight-models/README.md}
+- {cell: '2', row: power, souslin: false, by: [Capture with the mixed iteration], argument: eight-models/README.md}
+- {cell: '2', row: plain, souslin: true, by: [Collapse of 2 power T], argument: eight-models/README.md}
+- {cell: '2', row: plain, souslin: false, by: [Collapse of 2 power S], argument: eight-models/README.md}
+- {cell: '2', row: qset, souslin: true, by: [Capture and coding], argument: eight-models/README.md}
+- {cell: '2', row: qset, souslin: false, by: ['Capture, coding and tree steps'], argument: eight-models/README.md}
 - {cell: '2B', row: power, souslin: true, by: [Mathias], lean: realised_mathias_power}
 - {cell: '2B', row: plain, souslin: true, by: [Mathias], lean: realised_mathias}
 - {cell: '2B', row: power, souslin: false, by: [Mathias reals alternating with the tree poset], lean: realised_mathias_noTree_power}
@@ -71,6 +79,8 @@ realised:
 - {cell: '6', row: plain, souslin: true, by: [9d], lean: realised_random_bounding}
 - {cell: '6', row: power, souslin: false, by: [random over MA], lean: realised_random_martin_power}
 - {cell: '6', row: plain, souslin: false, by: [random over MA], lean: realised_random_martin}
+- {cell: '6', row: qset, souslin: true, by: [Capture and coding with signs], argument: eight-models/README.md}
+- {cell: '6', row: qset, souslin: false, by: ['Capture, coding and tree steps with signs'], argument: eight-models/README.md}
 - {cell: '6B', row: power, souslin: true, by: [11a], lean: realised_laver_power}
 - {cell: '6B', row: plain, souslin: true, by: ['11'], lean: realised_laver}
 - {cell: '6B', row: power, souslin: false, by: [Laver reals alternating with the tree poset], lean: realised_laver_noTree_power}
