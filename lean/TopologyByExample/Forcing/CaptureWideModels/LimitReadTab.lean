@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CaptureWideModels.LimitCodes
+public import TopologyByExample.Forcing.CaptureWideModels.LimitCutProofs
 
 /-!
 # Limit-stage reading table for countable-support `PairIter`
@@ -231,10 +232,9 @@ private theorem zero_ne_succ_zfNat (m : ℕ) : zfNat.{u} 0 ≠ zfNat (m + 1) := 
   intro h; have := zfNat_injective h; omega
 
 set_option linter.longDeclaration false in
-/-- Build a uniform internal reading table `f_read ∈ W₀` on `I.poset.P` from
-a base reading table `f_base` on `B.P` and a single-coordinate reading table
-`f_coord` on restrictions `ZFSet.pair a (restrict u (insert j j))`. -/
-theorem PairIter.exists_limit_read_table {W₀ : Set ZFSet.{u}} [TransitiveModel W₀]
+/-- Internal core for `exists_limit_read_table` parameterized by the
+cut-membership equivalence. -/
+private theorem PairIter.exists_limit_read_table_core {W₀ : Set ZFSet.{u}} [TransitiveModel W₀]
     (I : PairIter C B f δ) {n : ℕ} (hn : 0 < n) (hMW₀ : M.carrier ⊆ W₀)
     {f_base f_coord : ZFSet.{u}}
     (hfb_m : f_base ∈ W₀)
@@ -245,11 +245,10 @@ theorem PairIter.exists_limit_read_table {W₀ : Set ZFSet.{u}} [TransitiveModel
     (hfc_f : ZFSet.IsFunc I.poset.P (powersetIn W₀ (codeBase (zfNat n))) f_coord)
     (hfc_ev : ∀ q ∈ I.poset.P,
       ∃ A ∈ W₀, HasEval W₀ (cantorRealsIn W₀) (zfNat n) (apply f_coord q) A)
-    (hagree_pair : ∀ a ∈ B.P, ∀ u ∈ C.pool δ, ∀ k ∈ dom u,
-      ∀ {b v}, b ∈ B.P → v ∈ C.pool δ →
-      I.poset.Compat (ZFSet.pair b v) (ZFSet.pair a (restrict u (insert k k))) →
-      ∀ x y, ZFSet.pair k x ∈ guide v C.indices →
-        ZFSet.pair k y ∈ guide u C.indices → x = y) :
+    (hcuts : ∀ {G : Set ZFSet.{u}}, IsGeneric I.poset G →
+      ∀ {a u : ZFSet.{u}}, a ∈ B.P → u ∈ C.pool δ →
+        (ZFSet.pair a u ∈ G ↔
+          ZFSet.pair a ∅ ∈ G ∧ ∀ j ∈ dom u, ZFSet.pair a (restrict u (insert j j)) ∈ G)) :
     ∃ f_read ∈ W₀,
       ZFSet.IsFunc I.poset.P (powersetIn W₀ (codeBase (zfNat n))) f_read ∧
       (∀ q ∈ I.poset.P,
@@ -453,7 +452,7 @@ theorem PairIter.exists_limit_read_table {W₀ : Set ZFSet.{u}} [TransitiveModel
       if hk : k ∈ ZFSet.omega.{u} then (hlift_ev k hk).choose else ∅
     rw [evalCodeOn_interCode_of_sub hW₀W hFm hsub (A := AW) (fun k hk ↦ by
         dsimp only [AW]; rw [dite_eq_left hk]; exact (hlift_ev k hk).choose_spec.2) hz]
-    rw [I.mem_generic_iff_cuts hG ha hu (hagree_pair a ha u hu)]
+    rw [hcuts hG ha hu]
     constructor
     · rintro ⟨haG, hcuts⟩ k hk
       by_cases hk0 : k = zfNat 0
@@ -533,5 +532,114 @@ theorem PairIter.exists_limit_read_table {W₀ : Set ZFSet.{u}} [TransitiveModel
       have hval := hall (insert (zfNat r) (zfNat r)) hkω
       rw [(hFrest _ hkω hk0).1 ⟨j, hj, zfNat r, hmω, rfl, hm⟩ j hj (zfNat r) hmω rfl hm] at hval
       exact (hcoord a ha u hu j hj).mpr hval
+
+/-- Unconditional cut-membership characterization for `PairIter`: a condition
+`(a, u) ∈ I.poset.P` belongs to a generic `G` iff `(a, ∅) ∈ G` and every
+coordinate cut `(a, restrict u (insert j j))` (`j ∈ dom u`) belongs to `G`. -/
+theorem PairIter.mem_generic_iff_cuts_uncond (I : PairIter C B f δ)
+    {G : Set ZFSet.{u}} (hG : IsGeneric I.poset G) {a u : ZFSet.{u}}
+    (ha : a ∈ B.P) (hu : u ∈ C.pool δ) :
+    ZFSet.pair a u ∈ G ↔
+      ZFSet.pair a ∅ ∈ G ∧ ∀ j ∈ dom u, ZFSet.pair a (restrict u (insert j j)) ∈ G := by
+  have huv := mem_pool.mp hu
+  constructor
+  · intro hpG
+    refine ⟨hG.upward hpG (ZFSet.pair_mem_prod.mpr ⟨ha, mem_pool.mpr (C.empty_valid δ)⟩)
+      (I.le_iff.mpr ⟨ha, hu, ha, mem_pool.mpr (C.empty_valid δ), B.le_refl a ha,
+        I.extends_of_subset ha huv (C.empty_valid δ) (ZFSet.empty_subset _)⟩),
+      fun j hj ↦ ?_⟩
+    have hjδ := huv.bound hj
+    have hrv : C.Valid δ (restrict u (insert j j)) :=
+      (huv.cut (insert_mem (TransitiveModel.trans I.mem hjδ)
+        (TransitiveModel.trans I.mem hjδ))).mono fun k hk ↦
+          (ZFSet.mem_insert_iff.mp hk).elim (fun h ↦ h ▸ hjδ)
+            (fun h ↦ I.ord.isTransitive j hjδ h)
+    exact hG.upward hpG (ZFSet.pair_mem_prod.mpr ⟨ha, mem_pool.mpr hrv⟩)
+      (I.le_iff.mpr ⟨ha, hu, ha, mem_pool.mpr hrv, B.le_refl a ha,
+        I.extends_of_subset ha huv hrv (fun _ h ↦ (mem_restrict.mp h).1)⟩)
+  · rintro ⟨h0, hcuts⟩
+    refine I.mem_generic_of_coord_tests hG ha hu h0 fun k hk hpk ↦ ?_
+    by_cases hkd : k ∈ dom u
+    · exact hcuts k hkd
+    · have heq : restrict u (insert k k) = restrict u k := by
+        ext z; simp only [mem_restrict]
+        refine ⟨fun ⟨hz, l, hl, y, he⟩ ↦ ?_, fun ⟨hz, l, hl, y, he⟩ ↦
+          ⟨hz, l, ZFSet.mem_insert_of_mem _ hl, y, he⟩⟩
+        rcases ZFSet.mem_insert_iff.mp hl with rfl | hlk
+        · exact (hkd (mem_dom.mpr ⟨y, he ▸ hz⟩)).elim
+        · exact ⟨hz, l, hlk, y, he⟩
+      rwa [heq]
+
+set_option linter.longDeclaration false in
+/-- Build a uniform internal reading table `f_read ∈ W₀` on `I.poset.P` from
+a base reading table `f_base` on `B.P` and a single-coordinate reading table
+`f_coord` on restrictions `ZFSet.pair a (restrict u (insert j j))`. -/
+theorem PairIter.exists_limit_read_table {W₀ : Set ZFSet.{u}} [TransitiveModel W₀]
+    (I : PairIter C B f δ) {n : ℕ} (hn : 0 < n) (hMW₀ : M.carrier ⊆ W₀)
+    {f_base f_coord : ZFSet.{u}}
+    (hfb_m : f_base ∈ W₀)
+    (hfb_f : ZFSet.IsFunc B.P (powersetIn W₀ (codeBase (zfNat n))) f_base)
+    (hfb_ev : ∀ a ∈ B.P,
+      ∃ A ∈ W₀, HasEval W₀ (cantorRealsIn W₀) (zfNat n) (apply f_base a) A)
+    (hfc_m : f_coord ∈ W₀)
+    (hfc_f : ZFSet.IsFunc I.poset.P (powersetIn W₀ (codeBase (zfNat n))) f_coord)
+    (hfc_ev : ∀ q ∈ I.poset.P,
+      ∃ A ∈ W₀, HasEval W₀ (cantorRealsIn W₀) (zfNat n) (apply f_coord q) A)
+    (hagree_pair : ∀ a ∈ B.P, ∀ u ∈ C.pool δ, ∀ k ∈ dom u,
+      ∀ {b v}, b ∈ B.P → v ∈ C.pool δ →
+      I.poset.Compat (ZFSet.pair b v) (ZFSet.pair a (restrict u (insert k k))) →
+      ∀ x y, ZFSet.pair k x ∈ guide v C.indices →
+        ZFSet.pair k y ∈ guide u C.indices → x = y) :
+    ∃ f_read ∈ W₀,
+      ZFSet.IsFunc I.poset.P (powersetIn W₀ (codeBase (zfNat n))) f_read ∧
+      (∀ q ∈ I.poset.P,
+        ∃ A ∈ W₀, HasEval W₀ (cantorRealsIn W₀) (zfNat n) (apply f_read q) A) ∧
+      ∀ G, ∀ hG : IsGeneric I.poset G,
+        W₀ ⊆ (M.extend I.poset hG).carrier →
+        ∀ z ∈ tuples (M.extend I.poset hG).carrier
+          (cantorRealsIn (M.extend I.poset hG).carrier) (zfNat n),
+        (∀ a ∈ B.P, ZFSet.pair a ∅ ∈ G ↔
+          evalCodeOn (M.extend I.poset hG).carrier n (apply f_base a) z) →
+        (∀ a ∈ B.P, ∀ u ∈ C.pool δ, ∀ j ∈ dom u,
+          ZFSet.pair a (restrict u (insert j j)) ∈ G ↔
+            evalCodeOn (M.extend I.poset hG).carrier n
+              (apply f_coord (ZFSet.pair a (restrict u (insert j j)))) z) →
+        ∀ q ∈ I.poset.P,
+          q ∈ G ↔ evalCodeOn (M.extend I.poset hG).carrier n (apply f_read q) z :=
+  I.exists_limit_read_table_core hn hMW₀ hfb_m hfb_f hfb_ev hfc_m hfc_f hfc_ev
+    fun {_} hG {a u} ha hu ↦ I.mem_generic_iff_cuts hG ha hu (hagree_pair a ha u hu)
+
+set_option linter.longDeclaration false in
+/-- Unconditional version of `PairIter.exists_limit_read_table` (no
+`hagree_pair` hypothesis), powered by `LimitCutProofs.mem_generic_of_coord_tests`. -/
+theorem PairIter.exists_limit_read_table_uncond {W₀ : Set ZFSet.{u}} [TransitiveModel W₀]
+    (I : PairIter C B f δ) {n : ℕ} (hn : 0 < n) (hMW₀ : M.carrier ⊆ W₀)
+    {f_base f_coord : ZFSet.{u}}
+    (hfb_m : f_base ∈ W₀)
+    (hfb_f : ZFSet.IsFunc B.P (powersetIn W₀ (codeBase (zfNat n))) f_base)
+    (hfb_ev : ∀ a ∈ B.P,
+      ∃ A ∈ W₀, HasEval W₀ (cantorRealsIn W₀) (zfNat n) (apply f_base a) A)
+    (hfc_m : f_coord ∈ W₀)
+    (hfc_f : ZFSet.IsFunc I.poset.P (powersetIn W₀ (codeBase (zfNat n))) f_coord)
+    (hfc_ev : ∀ q ∈ I.poset.P,
+      ∃ A ∈ W₀, HasEval W₀ (cantorRealsIn W₀) (zfNat n) (apply f_coord q) A) :
+    ∃ f_read ∈ W₀,
+      ZFSet.IsFunc I.poset.P (powersetIn W₀ (codeBase (zfNat n))) f_read ∧
+      (∀ q ∈ I.poset.P,
+        ∃ A ∈ W₀, HasEval W₀ (cantorRealsIn W₀) (zfNat n) (apply f_read q) A) ∧
+      ∀ G, ∀ hG : IsGeneric I.poset G,
+        W₀ ⊆ (M.extend I.poset hG).carrier →
+        ∀ z ∈ tuples (M.extend I.poset hG).carrier
+          (cantorRealsIn (M.extend I.poset hG).carrier) (zfNat n),
+        (∀ a ∈ B.P, ZFSet.pair a ∅ ∈ G ↔
+          evalCodeOn (M.extend I.poset hG).carrier n (apply f_base a) z) →
+        (∀ a ∈ B.P, ∀ u ∈ C.pool δ, ∀ j ∈ dom u,
+          ZFSet.pair a (restrict u (insert j j)) ∈ G ↔
+            evalCodeOn (M.extend I.poset hG).carrier n
+              (apply f_coord (ZFSet.pair a (restrict u (insert j j)))) z) →
+        ∀ q ∈ I.poset.P,
+          q ∈ G ↔ evalCodeOn (M.extend I.poset hG).carrier n (apply f_read q) z :=
+  I.exists_limit_read_table_core hn hMW₀ hfb_m hfb_f hfb_ev hfc_m hfc_f hfc_ev
+    fun {_} hG {_ _} ha hu ↦ I.mem_generic_iff_cuts_uncond hG ha hu
 
 end TopologyByExample.Forcing.CaptureWideModels
