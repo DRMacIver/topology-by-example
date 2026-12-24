@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureWideModels.PairLimitTower
 public import TopologyByExample.Forcing.CaptureWideModels.Endpoints
+public import TopologyByExample.Forcing.CaptureWideModels.ConstructionLift
 import TopologyByExample.Forcing.Universe.Partition
 import TopologyByExample.Forcing.CreatureTower.Covering
 
@@ -41,12 +42,12 @@ open CreatureQSet CaptureIteration CaptureIteration.Plan CaptureTheta
 /-- The wide `ω₂`-length `PairIter` construction output over a `WideSource`,
 mirroring `CaptureSchedule.Source.Runs` together with the two-case tree
 destruction guarantee (`TreeKilledStrong`) and `PairIter.directSystem` ccc. -/
-structure WideIterationResult (s : WideSource.{u}) (c : Construction s.middle.carrier)
+structure WideIterationResult (s : WideSource.{u}) (c : Construction s.ground.carrier)
     (b : ZFSet.{u}) : Type (u + 1) where
-  /-- Final `ω₂`-length book over `extraZero c 0`. -/
+  /-- Final `ω₂`-length book over `extraZeroLift s c 0`. -/
   book : ZFSet.{u}
-  /-- Valid `PairIter` over `extraZero c 0` at `δ = s.base.κ`. -/
-  iter : PairIter s.base (extraZero c 0) book s.base.κ
+  /-- Valid `PairIter` over `extraZeroLift s c 0` at `δ = s.base.κ`. -/
+  iter : PairIter s.base (extraZeroLift s c 0) book s.base.κ
   /-- Nonempty length (`∅ ∈ s.base.κ`). -/
   zero_mem : (∅ : ZFSet.{u}) ∈ s.base.κ
   /-- Every proper prefix stage of `iter` satisfies `HasCCC s.middle.carrier`. -/
@@ -79,21 +80,19 @@ def WideRuns : Prop :=
   ∀ (s : WideSource.{u}) (S : ZFSet.{u}), Base s.middle.carrier s.X S →
     ∀ (_D : s.Parameters S) (_P : Params s.middle.carrier) (b : ZFSet.{u}),
       WideCalendar s.middle.carrier s.base.reservoir (requestsWide s.middle.carrier) b →
-      ∀ c : Construction s.middle.carrier, c.X = s.X →
+      ∀ c : Construction s.ground.carrier, c.X = s.X →
         Nonempty (WideIterationResult s c b)
 
-/-- End-to-end assembly of `2 Q S` from `WideSource.graphs` and `WideRuns`,
-bridging `PairIter.directSystem_generic_eq` into
+/-- End-to-end assembly of `2 Q S` from `WideSource.exists_ground_construction`
+and `WideRuns`, bridging `PairIter.directSystem_generic_eq` into
 `Endpoints.realised_qset_noTree_of_directSystem`. -/
-theorem WideSource.realised_qset_noTree_of_runs (h : WideRuns.{u})
-    (hconst : ∀ s : WideSource.{u}, ∃ c : Construction s.middle.carrier, c.X = s.X) :
+theorem WideSource.realised_qset_noTree_of_runs (h : WideRuns.{u}) :
     (UniverseProfile.withQSet false true true false true false false true).Realised.{u} := by
-  obtain ⟨s, hsmall⟩ := WideSource.graphs.{u}
+  obtain ⟨s, c, hc, hsmall⟩ := WideSource.exists_ground_construction.{u}
   obtain ⟨b, K⟩ := wide_requests_calendar s.prepared.ch hsmall
     s.base.reservoir_mem s.reservoir_size
   obtain ⟨S, hb, ⟨D⟩⟩ := s.data
   obtain ⟨P⟩ := exists_params s.prepared.ch
-  obtain ⟨c, hc⟩ := hconst s
   obtain ⟨R⟩ := h s S hb D P b K c hc
   let DS := R.iter.directSystem R.zero_mem
   have hccc : ∀ i (hi : i ∈ s.base.κ), HasCCC s.middle.carrier (DS.stage i hi) :=
