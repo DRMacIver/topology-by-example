@@ -394,7 +394,7 @@ def princFilterName (P : ForcingPoset M.carrier) (X l B b : ZFSet.{u}) : ZFSet.{
     (ZFSet.prod (checkPool M P D) P.P)
 
 /-- Helper: definability of `y = decPos P X l B a`. -/
-private theorem def_decPos (cone : BorelConeName P X l B) :
+theorem def_decPos (cone : BorelConeName P X l B) :
     Definable2 M.carrier fun y a ↦ y = decPos P X l B a := by
   let D := tuples M.carrier X l
   have hlv : l ∈ M.carrier := TransitiveModel.trans omega_mem cone.hl

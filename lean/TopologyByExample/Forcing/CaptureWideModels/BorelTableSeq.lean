@@ -1701,17 +1701,14 @@ private theorem liftedGuideCode_mono_of_eq {M : CTM.{u}} {X B₀ : ZFSet.{u}}
     hproj_n hproj_s hstep hpe L hB₀ hr hAₛ hmem
 
 set_option linter.longDeclaration false in
-/-- Builds the complete coherent sequence `(B, T, tbl)` required by
-`RemapStageData.push_borel_remap` from a `ReadTableTower` whose orders match
-`normPoset (S.iters n).poset` and whose projections match `S.emb`. -/
-theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.carrier}
+/-- Generalized `build_borel_table_seq` accepting normalized tuple names
+`z_norm : ℕ → ZFSet` directly, together with the three `liftedGuideCode`
+properties (so callers can supply either a `normPoset` or a `roPoset`
+`ReadTableTower` via `RoNormEquiv`). -/
+theorem build_borel_table_seq_of_lift {s : WideSource.{u}} {c : Construction s.ground.carrier}
     {P_tag : TagPartition s.middle} {δ : ZFSet.{u}}
     (S : RemapStageData s c P_tag δ)
-    (RT : ReadTableTower s.middle c.X)
-    (hRT_ord : ∀ n, RT.order n = normPoset (S.iters n).poset)
-    (hRT_proj : ∀ n k, ∀ G, ∀ _hG : IsGeneric (S.iters (n + k)).poset G,
-      projImage (RT.order n) (RT.forget n k) (normFilter (S.iters (n + k)).poset G) =
-        normFilter (S.iters n).poset ((S.emb n k).preimage G))
+    (hXsub_M : c.X ⊆ cantorRealsIn s.middle.carrier)
     (hκ_eq : ∀ n, ∀ G, ∀ hG : IsGeneric (normPoset (S.iters n).poset) G,
       aleph1In (s.middle.extend (normPoset (S.iters n).poset) hG).carrier =
         aleph1In s.middle.carrier)
@@ -1731,7 +1728,58 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
     (cone₀ : BorelConeName (normPoset (S.iters 0).poset) c.X (zfNat l) B₀)
     (hB_pos : ∀ n, ∀ G, ∀ hG : IsGeneric (normPoset (S.iters n).poset) G,
       val G ((normConjEmbed (S.emb 0 n)).mapName B₀) ∈
-        positives (s.middle.extend (normPoset (S.iters n).poset) hG).carrier c.X (zfNat l)) :
+        positives (s.middle.extend (normPoset (S.iters n).poset) hG).carrier c.X (zfNat l))
+    (z_norm : ℕ → ZFSet.{u})
+    (hzN : ∀ m : ℕ, Name (normPoset (S.iters (m + 1)).poset) (z_norm (m + 1)))
+    (hz_mem : ∀ m : ℕ, ∀ G_n, ∀ hG_n : IsGeneric (normPoset (S.iters (m + 1)).poset) G_n,
+      val G_n (z_norm (m + 1)) ∈
+        tuples (s.middle.extend (normPoset (S.iters (m + 1)).poset) hG_n).carrier
+          (cantorRealsIn (s.middle.extend (normPoset (S.iters (m + 1)).poset) hG_n).carrier)
+          (zfNat (m + 1)))
+    (hUltra : ∀ n, ∀ G_n, ∀ hG_n : IsGeneric (normPoset (S.iters n).poset) G_n,
+      ∀ G₀, ∀ hG₀ : IsGeneric (normPoset (S.iters 0).poset) G₀,
+        (∀ p, p ∈ G₀ ↔ p ∈ (normPoset (S.iters 0).poset).P ∧
+          apply (normConjEmbed (S.emb 0 n)).fn p ∈ G_n) →
+        ∀ (L : BorelGuideLiftSeq (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier
+          c.X l (val G₀ B₀)),
+        ∀ r ∈ aleph1In (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier,
+          IsBorelUltra (s.middle.extend (normPoset (S.iters n).poset) hG_n).carrier
+            c.X (zfNat l) (val G₀ B₀)
+            (liftedGuideCode (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier
+              (s.middle.extend (normPoset (S.iters n).poset) hG_n).carrier
+              c.X (val G₀ B₀) L.Φ_tab r
+              (if n = 0 then ∅ else val G_n (z_norm n)) l n))
+    (hCovers : ∀ n, ∀ G_n, ∀ hG_n : IsGeneric (normPoset (S.iters n).poset) G_n,
+      ∀ G₀, ∀ hG₀ : IsGeneric (normPoset (S.iters 0).poset) G₀,
+        (∀ p, p ∈ G₀ ↔ p ∈ (normPoset (S.iters 0).poset).P ∧
+          apply (normConjEmbed (S.emb 0 n)).fn p ∈ G_n) →
+        ∀ (L : BorelGuideLiftSeq (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier
+          c.X l (val G₀ B₀)),
+        ∀ A ∈ positives (s.middle.extend (normPoset (S.iters n).poset) hG_n).carrier c.X (zfNat l),
+        A ⊆ val G₀ B₀ →
+        ∃ r ∈ aleph1In (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier,
+          A ∈ liftedGuideCode (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier
+            (s.middle.extend (normPoset (S.iters n).poset) hG_n).carrier
+            c.X (val G₀ B₀) L.Φ_tab r
+            (if n = 0 then ∅ else val G_n (z_norm n)) l n)
+    (hMono : ∀ n, ∀ G, ∀ hG : IsGeneric (normPoset (S.iters (n + 1)).poset) G,
+      ∀ G_n, ∀ hG_n : IsGeneric (normPoset (S.iters n).poset) G_n,
+      ∀ G₀, ∀ hG₀ : IsGeneric (normPoset (S.iters 0).poset) G₀,
+        G_n = (normConjEmbed (S.emb n 1)).preimage G →
+        (∀ p, p ∈ G₀ ↔ p ∈ (normPoset (S.iters 0).poset).P ∧
+          apply (normConjEmbed (S.emb 0 (n + 1))).fn p ∈ G) →
+        ∀ (L : BorelGuideLiftSeq (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier
+          c.X l (val G₀ B₀)),
+        ∀ r ∈ aleph1In (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier,
+        ∀ A ∈ positives (s.middle.extend (normPoset (S.iters (n + 1)).poset) hG).carrier
+          c.X (zfNat l),
+        A ∈ liftedGuideCode (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier
+          (s.middle.extend (normPoset (S.iters n).poset) hG_n).carrier
+          c.X (val G₀ B₀) L.Φ_tab r
+          (if n = 0 then ∅ else val G_n (z_norm n)) l n →
+        A ∈ liftedGuideCode (s.middle.extend (normPoset (S.iters 0).poset) hG₀).carrier
+          (s.middle.extend (normPoset (S.iters (n + 1)).poset) hG).carrier
+          c.X (val G₀ B₀) L.Φ_tab r (val G (z_norm (n + 1))) l (n + 1)) :
     ∃ (B T : ℕ → ZFSet.{u})
       (_ : ∀ n, BorelTable (normPoset (S.iters n).poset) c.X (zfNat l) (B n) (T n)),
       (∀ n k, ∀ G, ∀ _hG : IsGeneric (S.iters (n + (k + 1))).poset G,
@@ -1761,6 +1809,7 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
           ∀ p ∈ (normPoset (S.iters n).poset).P, ∀ e ∈ entries s.middle.carrier true, A p e →
             ∀ G, ∀ _hg : IsGeneric (normPoset (S.iters n).poset) G, p ∈ G →
               val G (apply (T n) (ZFSet.pair r ξ)) = val G (apply (T n) e)) := by
+  have _ := hpe
   let M := s.middle
   let P (n : ℕ) := normPoset (S.iters n).poset
   let embN (n k : ℕ) : CompleteEmbedding (P n) (P (n + k)) := normConjEmbed (S.emb n k)
@@ -1867,7 +1916,6 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
       ccc := hcccN n
       traceCCC := htrace n
       pos := hB_pos n }
-  have hXsub_M : c.X ⊆ cantorRealsIn M.carrier := RT.X_sub_cantor
   have hXsub_of : c.X ⊆ omegaFunsIn M.carrier := fun x hx ↦ by
     obtain ⟨hm, hf⟩ := (mem_cantorRealsIn.mp (hXsub_M hx))
     refine mem_omegaFunsIn.mpr ⟨hm, ⟨fun z hz ↦ ?_, hf.2⟩⟩
@@ -1937,7 +1985,7 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
             (M.extend (P 0) ((e0n n).preimage_isGeneric hG_n)).carrier
             (M.extend (P n) hG_n).carrier
             c.X (val ((e0n n).preimage G_n) B₀) (val ((e0n n).preimage G_n) Φ_name)
-            r (if n = 0 then ∅ else val G_n (RT.z_name n)) l n) := by
+            r (if n = 0 then ∅ else val G_n (z_norm n)) l n) := by
     intro n
     cases n with
     | zero =>
@@ -1953,26 +2001,10 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
             rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq]⟩⟩
       simpa [hpre, hB0_eq] using hgval G₀ hG₀ r hr
     | succ m =>
-      have hcast_tup : ∀ {Q R : ForcingPoset M.carrier} (h : Q = R)
-          {G : Set ZFSet.{u}} (hG : IsGeneric R G) {τ : ZFSet.{u}} (k : ℕ),
-          (∀ hG' : IsGeneric Q G, val G τ ∈ tuples (M.extend Q hG').carrier
-            (cantorRealsIn (M.extend Q hG').carrier) (zfNat k)) →
-          val G τ ∈ tuples (M.extend R hG).carrier
-            (cantorRealsIn (M.extend R hG).carrier) (zfNat k) := by
-        intro Q R h _ _ _ _ hh; subst h; exact hh ‹_›
-      have hzN : Name (P (m + 1)) (RT.z_name (m + 1)) :=
-        ⟨(RT.z_isName (m + 1)).mem, by
-          have h := (RT.z_isName (m + 1)).isName
-          rw [hRT_ord (m + 1)] at h; exact h⟩
-      have hz_mem : ∀ G_n, ∀ hG_n : IsGeneric (P (m + 1)) G_n,
-          val G_n (RT.z_name (m + 1)) ∈ tuples (M.extend (P (m + 1)) hG_n).carrier
-            (cantorRealsIn (M.extend (P (m + 1)) hG_n).carrier) (zfNat (m + 1)) :=
-        fun G_n hG_n ↦ hcast_tup (hRT_ord (m + 1)) hG_n (m + 1)
-          (fun hG' ↦ RT.z_mem_tuples (m + 1) G_n hG')
       have hB_e : (e0n (m + 1)).mapName B₀ = B (m + 1) := he0n_map (m + 1) B₀
       obtain ⟨g, hgm, hgf, hgdom, hgN, hgval⟩ :=
         exists_liftedGuideCode_name_pos (e0n (m + 1)) (Nat.succ_pos m) cone₀
-          (hB_e.symm ▸ hcone (m + 1)) hΦN hzN hXsub_M hz_mem
+          (hB_e.symm ▸ hcone (m + 1)) hΦN (hzN m) hXsub_M (hz_mem m)
       refine ⟨g, hgm, hgf, hgdom, hgN, fun G_n hG_n r hr ↦ ?_⟩
       simpa only [Nat.succ_ne_zero, ↓reduceIte] using hgval G_n hG_n r hr
   let g (n : ℕ) : ZFSet.{u} := (hg_exists n).choose
@@ -1981,33 +2013,6 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
   have hgdom (n : ℕ) := (hg_exists n).choose_spec.2.2.1
   have hgN (n : ℕ) := (hg_exists n).choose_spec.2.2.2.1
   have hgval (n : ℕ) := (hg_exists n).choose_spec.2.2.2.2
-  have hproj_e0n : ∀ m, ∀ G_n, ∀ hG_n : IsGeneric (P m) G_n,
-      projImage (RT.order 0) (RT.forget 0 m) G_n = (e0n m).preimage G_n := by
-    intro m G_n hG_n
-    obtain ⟨G_raw, hG_raw, hGn_eq⟩ := hnorm_of m G_n hG_n
-    have hG_raw0 : IsGeneric (S.iters (0 + m)).poset G_raw := by
-      have : ∀ a b, a = b → IsGeneric (S.iters a).poset G_raw →
-          IsGeneric (S.iters b).poset G_raw := by rintro a _ rfl; exact id
-      exact this m (0 + m) (Nat.zero_add m).symm hG_raw
-    have hp := hRT_proj 0 m G_raw hG_raw0
-    have hGn_eq0 : normFilter (S.iters (0 + m)).poset G_raw = G_n := by
-      have : ∀ a b, a = b → normFilter (S.iters a).poset G_raw = G_n →
-          normFilter (S.iters b).poset G_raw = G_n := by rintro a _ rfl; exact id
-      exact this m (0 + m) (Nat.zero_add m).symm hGn_eq
-    rw [hGn_eq0] at hp
-    refine hp.trans ?_
-    rw [← hGn_eq0, ← preimage_normConjEmbed (S.emb 0 m) hG_raw0, hGn_eq0]
-    ext p; simp only [e0n, embN, CompleteEmbedding.preimage, Set.mem_ofPred_eq]
-    exact and_congr_right fun _ ↦ Iff.rfl
-  have hproj_step : ∀ m, ∀ G_s, ∀ hG_s : IsGeneric (P (m + 1)) G_s,
-      projImage (RT.order m) (RT.forget m 1) G_s = (embN m 1).preimage G_s := by
-    intro m G_s hG_s
-    obtain ⟨G_raw, hG_raw, hGs_eq⟩ := hnorm_of (m + 1) G_s hG_s
-    have hp := hRT_proj m 1 G_raw hG_raw
-    rw [hGs_eq] at hp
-    refine hp.trans ?_
-    rw [← hGs_eq]
-    exact (preimage_normConjEmbed (S.emb m 1) hG_raw).symm
   have hgUltra : ∀ n, ∀ G_n, ∀ hG_n : IsGeneric (P n) G_n, ∀ r ∈ aleph1In M.carrier,
       IsBorelUltra (M.extend (P n) hG_n).carrier c.X (zfNat l) (val G_n (B n))
         (val G_n (apply (g n) r)) := by
@@ -2021,40 +2026,7 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
       rw [← he0n_map n B₀]; exact (e0n n).val_mapName cone₀.bName.isName
     have hr0 : r ∈ aleph1In (M.extend (P 0) hG₀).carrier := by rwa [hκ_eq 0 G₀ hG₀]
     rw [hB_eq_n, ← hLΦ]
-    cases n with
-    | zero =>
-      have hG_eq : G₀ = G_n := by
-        ext p; simp only [G₀, e0n, CompleteEmbedding.preimage, Set.mem_ofPred_eq]
-        exact ⟨fun ⟨hp, hm⟩ ↦ by
-            obtain ⟨q, hq, rfl⟩ := mem_normDom.mp hp
-            rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq] at hm,
-          fun hp ↦ ⟨hG_n.subset hp, by
-            obtain ⟨q, hq, rfl⟩ := mem_normDom.mp (hG_n.subset hp)
-            rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq]⟩⟩
-      have aux : ∀ {H₁ H₂ : Set ZFSet.{u}} (he : H₁ = H₂)
-          (h₁ : IsGeneric (P 0) H₁) (h₂ : IsGeneric (P 0) H₂),
-          (∀ (L₁ : BorelGuideLiftSeq (M.extend (P 0) h₁).carrier c.X l (val H₁ B₀)),
-            r ∈ aleph1In (M.extend (P 0) h₁).carrier →
-            IsBorelUltra (M.extend (P 0) h₁).carrier c.X (zfNat l) (val H₁ B₀)
-              (liftedGuideCode (M.extend (P 0) h₁).carrier (M.extend (P 0) h₁).carrier
-                c.X (val H₁ B₀) L₁.Φ_tab r ∅ l 0)) →
-          ∀ (L₁ : BorelGuideLiftSeq (M.extend (P 0) h₁).carrier c.X l (val H₁ B₀)),
-            r ∈ aleph1In (M.extend (P 0) h₁).carrier →
-            IsBorelUltra (M.extend (P 0) h₂).carrier c.X (zfNat l) (val H₁ B₀)
-              (liftedGuideCode (M.extend (P 0) h₁).carrier (M.extend (P 0) h₂).carrier
-                c.X (val H₁ B₀) L₁.Φ_tab r ∅ l 0) := by
-        intro _ _ he _ _ f L₁ hr₁; subst he; exact f L₁ hr₁
-      simpa only [↓reduceIte] using aux hG_eq hG₀ hG_n
-        (fun L₁ hr₁ ↦ liftedGuideCode_zero_ultra_of_eq RT (hRT_ord 0) hG₀ L₁ hr₁) L hr0
-    | succ m =>
-      have hproj_n : projImage (RT.order 0) (RT.forget 0 (m + 1)) G_n = G₀ :=
-        hproj_e0n (m + 1) G_n hG_n
-      have hB0_p : val G₀ B₀ ∈ positives (M.extend (P 0) hG₀).carrier c.X (zfNat l) := by
-        have h0 : val G₀ (B 0) ∈ _ := hB_pos 0 G₀ hG₀; rwa [hB0_eq] at h0
-      have hBn_p : val G₀ B₀ ∈ positives (M.extend (P (m + 1)) hG_n).carrier c.X (zfNat l) := by
-        rw [← hB_eq_n]; exact hB_pos (m + 1) G_n hG_n
-      exact liftedGuideCode_ultra_of_eq RT (Nat.succ_pos m) (hRT_ord 0) (hRT_ord (m + 1))
-        hG₀ hG_n hproj_n (hpe G₀ hG₀) L hB0_p hBn_p hr0
+    exact hUltra n G_n hG_n G₀ hG₀ (fun _ ↦ Iff.rfl) L r hr0
   have hgFil : ∀ n, ∀ G_n, ∀ hG_n : IsGeneric (P n) G_n, ∀ r ∈ aleph1In M.carrier,
       BorelFilter (M.extend (P n) hG_n).carrier c.X (zfNat l) (val G_n (B n))
         (val G_n (apply (g n) r)) :=
@@ -2071,30 +2043,7 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
       change val G_n ((embN 0 n).mapName B₀) = _
       rw [← he0n_map n B₀]; exact (e0n n).val_mapName cone₀.bName.isName
     rw [hB_eq_n] at hAB
-    have hcov : ∃ r ∈ aleph1In (M.extend (P 0) hG₀).carrier,
-        A ∈ liftedGuideCode (M.extend (P 0) hG₀).carrier (M.extend (P n) hG_n).carrier
-          c.X (val G₀ B₀) L.Φ_tab r
-          (if n = 0 then ∅ else val G_n (RT.z_name n)) l n := by
-      cases n with
-      | zero =>
-        have hG_eq : G₀ = G_n := by
-          ext p; simp only [G₀, e0n, CompleteEmbedding.preimage, Set.mem_ofPred_eq]
-          exact ⟨fun ⟨hp, hm⟩ ↦ by
-              obtain ⟨q, hq, rfl⟩ := mem_normDom.mp hp
-              rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq] at hm,
-            fun hp ↦ ⟨hG_n.subset hp, by
-              obtain ⟨q, hq, rfl⟩ := mem_normDom.mp (hG_n.subset hp)
-              rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq]⟩⟩
-        simpa [hG_eq] using liftedGuideCode_zero_covers_of_eq RT (hRT_ord 0) hG₀ L
-          (by simpa [hG_eq] using hAp) hAB
-      | succ m =>
-        have hproj_n : projImage (RT.order 0) (RT.forget 0 (m + 1)) G_n = G₀ :=
-          hproj_e0n (m + 1) G_n hG_n
-        have hB0_p : val G₀ B₀ ∈ positives (M.extend (P 0) hG₀).carrier c.X (zfNat l) := by
-          have h0 : val G₀ (B 0) ∈ _ := hB_pos 0 G₀ hG₀; rwa [hB0_eq] at h0
-        exact liftedGuideCode_covers_of_eq RT (Nat.succ_pos m) (hRT_ord 0) (hRT_ord (m + 1))
-          hG₀ hG_n hproj_n L hB0_p hAp hAB
-    obtain ⟨r, hr0, hAm⟩ := hcov
+    obtain ⟨r, hr0, hAm⟩ := hCovers n G_n hG_n G₀ hG₀ (fun _ ↦ Iff.rfl) L A hAp hAB
     have hr : r ∈ aleph1In M.carrier := by rwa [hκ_eq 0 G₀ hG₀] at hr0
     exact ⟨r, hr, by rw [hgval n G_n hG_n r hr, ← hLΦ]; exact hAm⟩
   have hbase_tbl : ∀ n, ∃ T_base, BorelTable (P n) c.X (zfNat l) (B n) T_base ∧
@@ -2258,40 +2207,15 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
           intro _ _ he _ _ _ _ _ hm; subst he; exact hm
         apply hcast_eq0 hG₀_eq.symm hG₀ ((e0n (n + 1)).preimage_isGeneric hG)
         rw [← hLΦ] at hprev_in ⊢
-        have hstep_proj : projImage (RT.order n) (RT.forget n 1) G = G_n :=
-          hproj_step n G hG
-        have hproj_s : projImage (RT.order 0) (RT.forget 0 (n + 1)) G = G₀ :=
-          (hproj_e0n (n + 1) G hG).trans hG₀_eq
         have hr0 : r ∈ aleph1In (M.extend (P 0) hG₀).carrier := by rwa [hκ_eq 0 G₀ hG₀]
-        cases n with
-        | zero =>
-          have hG0_eq' : G₀ = G_n := by
-            ext p; simp only [G₀, e0n, CompleteEmbedding.preimage, Set.mem_ofPred_eq]
-            exact ⟨fun ⟨hp, hm⟩ ↦ by
-                obtain ⟨q, hq, rfl⟩ := mem_normDom.mp hp
-                rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq] at hm,
-              fun hp ↦ ⟨hG_n.subset hp, by
-                obtain ⟨q, hq, rfl⟩ := mem_normDom.mp (hG_n.subset hp)
-                rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq]⟩⟩
-          have hprev0 : val G_n (apply prev.T (ZFSet.pair r ξ)) ∈
-              liftedGuideCode (M.extend (P 0) hG₀).carrier (M.extend (P 0) hG₀).carrier
-                c.X (val G₀ B₀) L.Φ_tab r ∅ l 0 := by
-            have aux : ∀ {H₁ H₂ : Set ZFSet.{u}} (he : H₁ = H₂)
-                (h₁ : IsGeneric (P 0) H₁) (h₂ : IsGeneric (P 0) H₂) {A : ZFSet.{u}},
-                A ∈ liftedGuideCode (M.extend (P 0) h₁).carrier (M.extend (P 0) h₂).carrier
-                  c.X (val H₁ B₀) L.Φ_tab r ∅ l 0 →
-                A ∈ liftedGuideCode (M.extend (P 0) h₁).carrier (M.extend (P 0) h₁).carrier
-                  c.X (val H₁ B₀) L.Φ_tab r ∅ l 0 := by
-              intro _ _ he _ _ _ hm; subst he; exact hm
-            exact aux hG0_eq' hG₀ hG_n (by simpa only [↓reduceIte] using hprev_in)
-          exact liftedGuideCode_mono_zero_of_eq RT hl (hRT_ord 0) (hRT_ord 1) hG₀ hG
-            hproj_s L hB₀_p hr0 hA_p_s hprev0
-        | succ k =>
-          have hproj_n : projImage (RT.order 0) (RT.forget 0 (k + 1)) G_n = G₀ :=
-            hproj_e0n (k + 1) G_n hG_n
-          exact liftedGuideCode_mono_of_eq RT (Nat.succ_pos k) (hRT_ord 0)
-            (hRT_ord (k + 1)) (hRT_ord (k + 2)) hG₀ hG_n hG
-            hproj_n hproj_s hstep_proj (hpe G₀ hG₀) L hB₀_p hr0 hA_p_s hprev_in
+        exact hMono n G hG G_n hG_n G₀ hG₀ rfl (fun p ↦ by
+          change (p ∈ (P 0).P ∧ apply (embN 0 n).fn p ∈ G_n) ↔
+            p ∈ (P 0).P ∧ apply (embN 0 (n + 1)).fn p ∈ G
+          refine and_congr_right fun hp ↦ ?_
+          rw [hemb_comm n 1 p hp]
+          exact ⟨And.right, fun hm ↦ ⟨by simpa only [Nat.zero_add] using (embN 0 n).apply_mem_P hp,
+            hm⟩⟩)
+          L r hr0 _ hA_p_s hprev_in
       have hdisj : ∀ η ∈ aleph1In M.carrier,
           ¬ P_tag.InSliceUpTo (n + 1) (P_tag.sliceTag (n + 2) η) := by
         intro η hη ⟨j, hj, η', hη', heq⟩
@@ -2362,6 +2286,265 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
   change val G (apply (hstep_data n (seq n)).val.T (ZFSet.pair r ξ)) = _
   rw [(hstep_data n (seq n)).property r hr ξ hξ hslice,
     (embN n 1).val_mapName ((seq n).tbl.name he).isName]
+
+set_option linter.longDeclaration false in
+/-- Build the coherent `(B, T, tbl)` sequence required by
+`RemapStageData.push_borel_remap` from a `ReadTableTower` whose orders match
+`normPoset (S.iters n).poset` and whose projections match `S.emb`. -/
+theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.carrier}
+    {P_tag : TagPartition s.middle} {δ : ZFSet.{u}}
+    (S : RemapStageData s c P_tag δ)
+    (RT : ReadTableTower s.middle c.X)
+    (hRT_ord : ∀ n, RT.order n = normPoset (S.iters n).poset)
+    (hRT_proj : ∀ n k, ∀ G, ∀ _hG : IsGeneric (S.iters (n + k)).poset G,
+      projImage (RT.order n) (RT.forget n k) (normFilter (S.iters (n + k)).poset G) =
+        normFilter (S.iters n).poset ((S.emb n k).preimage G))
+    (hκ_eq : ∀ n, ∀ G, ∀ hG : IsGeneric (normPoset (S.iters n).poset) G,
+      aleph1In (s.middle.extend (normPoset (S.iters n).poset) hG).carrier =
+        aleph1In s.middle.carrier)
+    (hCH : ∀ G, ∀ hG : IsGeneric (normPoset (S.iters 0).poset) G,
+      CHIn (s.middle.extend (normPoset (S.iters 0).poset) hG).carrier)
+    (hCH₀ : CHIn s.middle.carrier)
+    (hsize : ∀ n, HasInjectionIn s.middle.carrier (normPoset (S.iters n).poset).P
+      (aleph1In s.middle.carrier))
+    (hsec : ∀ G, ∀ hG : IsGeneric (normPoset (S.iters 0).poset) G,
+      Sections (s.middle.extend (normPoset (S.iters 0).poset) hG).carrier c.X)
+    (hpe : ∀ G, ∀ hG : IsGeneric (normPoset (S.iters 0).poset) G,
+      HasPosExt (s.middle.extend (normPoset (S.iters 0).poset) hG).carrier c.X)
+    (htrace : ∀ n, ∀ G, ∀ hG : IsGeneric (normPoset (S.iters n).poset) G,
+      TraceCCC (s.middle.extend (normPoset (S.iters n).poset) hG).carrier c.X)
+    (hreals : ∀ x ∈ c.X, x ∈ ZFSet.funs ZFSet.omega.{u} ZFSet.omega.{u})
+    {l : ℕ} (hl : 0 < l) {B₀ : ZFSet.{u}}
+    (cone₀ : BorelConeName (normPoset (S.iters 0).poset) c.X (zfNat l) B₀)
+    (hB_pos : ∀ n, ∀ G, ∀ hG : IsGeneric (normPoset (S.iters n).poset) G,
+      val G ((normConjEmbed (S.emb 0 n)).mapName B₀) ∈
+        positives (s.middle.extend (normPoset (S.iters n).poset) hG).carrier c.X (zfNat l)) :
+    ∃ (B T : ℕ → ZFSet.{u})
+      (_ : ∀ n, BorelTable (normPoset (S.iters n).poset) c.X (zfNat l) (B n) (T n)),
+      (∀ n k, ∀ G, ∀ _hG : IsGeneric (S.iters (n + (k + 1))).poset G,
+        val (normFilter (S.iters (n + (k + 1))).poset G) (B (n + (k + 1))) =
+        val (normFilter (S.iters n).poset ((S.emb n (k + 1)).preimage G)) (B n)) ∧
+      (∀ n, ∀ r ∈ aleph1In s.middle.carrier,
+        ∀ G, IsGeneric (normPoset (S.iters n).poset) G →
+          val G (apply (T n) (ZFSet.pair r P_tag.baseTag)) = val G (B n)) ∧
+      (∀ n, ∀ r ∈ aleph1In s.middle.carrier, ∀ ξ ∈ aleph1In s.middle.carrier,
+        ¬ P_tag.InSliceUpTo (n + 1) ξ →
+        ∀ G, IsGeneric (normPoset (S.iters n).poset) G →
+          val G (apply (T n) (ZFSet.pair r ξ)) = val G (B n)) ∧
+      (∀ n, ∀ r ∈ aleph1In s.middle.carrier, ∀ ξ ∈ aleph1In s.middle.carrier,
+        P_tag.InSliceUpTo (n + 1) ξ →
+        ∀ G, IsGeneric (normPoset (S.iters (n + 1)).poset) G →
+          val G (apply (T (n + 1)) (ZFSet.pair r ξ)) =
+            val ((normConjEmbed (S.emb n 1)).preimage G) (apply (T n) (ZFSet.pair r ξ))) ∧
+      (∀ n, ∀ r ∈ aleph1In s.middle.carrier,
+        ∀ A : ZFSet.{u} → ZFSet.{u} → Prop, Definable2 s.middle.carrier A →
+        (∀ p ∈ (normPoset (S.iters n).poset).P, ∀ e ∈ entries s.middle.carrier true, A p e →
+          ∃ ξ ∈ aleph1In s.middle.carrier, e = ZFSet.pair r ξ) →
+        (∀ p ∈ (normPoset (S.iters n).poset).P, ∀ q ∈ (normPoset (S.iters n).poset).P,
+          (normPoset (S.iters n).poset).Compat p q →
+          ∀ e ∈ entries s.middle.carrier true, ∀ e' ∈ entries s.middle.carrier true,
+            A p e → A q e' → e = e') →
+        ∃ ξ ∈ aleph1In s.middle.carrier,
+          ∀ p ∈ (normPoset (S.iters n).poset).P, ∀ e ∈ entries s.middle.carrier true, A p e →
+            ∀ G, ∀ _hg : IsGeneric (normPoset (S.iters n).poset) G, p ∈ G →
+              val G (apply (T n) (ZFSet.pair r ξ)) = val G (apply (T n) e)) := by
+  let M := s.middle
+  let P (n : ℕ) := normPoset (S.iters n).poset
+  let embN (n k : ℕ) : CompleteEmbedding (P n) (P (n + k)) := normConjEmbed (S.emb n k)
+  have hnorm_of : ∀ n, ∀ G_n, ∀ hG_n : IsGeneric (P n) G_n,
+      ∃ G₀_raw, ∃ hG₀_raw : IsGeneric (S.iters n).poset G₀_raw,
+        normFilter (S.iters n).poset G₀_raw = G_n := fun n G_n hG_n ↦ by
+    refine ⟨(normEmbed (S.iters n).poset).preimage G_n,
+      (normEmbed (S.iters n).poset).preimage_isGeneric hG_n, ?_⟩
+    ext p; constructor
+    · rintro ⟨q, ⟨hqP, hqG⟩, rfl⟩
+      have h1 := apply_eq_of_mem (isFunction_of_isFunc (normEmbed (S.iters n).poset).isFunc)
+        (Filling.pair_mem_pairSep.mpr ⟨hqP, mem_normDom.mpr ⟨q, hqP, rfl⟩, rfl⟩)
+      rwa [h1] at hqG
+    · intro hp
+      obtain ⟨q, hqP, rfl⟩ := mem_normDom.mp (hG_n.subset hp)
+      have h1 := apply_eq_of_mem (isFunction_of_isFunc (normEmbed (S.iters n).poset).isFunc)
+        (Filling.pair_mem_pairSep.mpr ⟨hqP, mem_normDom.mpr ⟨q, hqP, rfl⟩, rfl⟩)
+      exact ⟨q, ⟨hqP, by rwa [h1]⟩, rfl⟩
+  have hproj_e0n : ∀ m, ∀ G_n, ∀ hG_n : IsGeneric (P m) G_n,
+      ∀ G₀, (∀ p, p ∈ G₀ ↔ p ∈ (P 0).P ∧ apply (embN 0 m).fn p ∈ G_n) →
+      projImage (RT.order 0) (RT.forget 0 m) G_n = G₀ := by
+    intro m G_n hG_n G₀ hG₀_iff
+    obtain ⟨G_raw, hG_raw, hGn_eq⟩ := hnorm_of m G_n hG_n
+    have hG_raw0 : IsGeneric (S.iters (0 + m)).poset G_raw := by
+      have : ∀ a b, a = b → IsGeneric (S.iters a).poset G_raw →
+          IsGeneric (S.iters b).poset G_raw := by rintro a _ rfl; exact id
+      exact this m (0 + m) (Nat.zero_add m).symm hG_raw
+    have hp := hRT_proj 0 m G_raw hG_raw0
+    have hGn_eq0 : normFilter (S.iters (0 + m)).poset G_raw = G_n := by
+      have : ∀ a b, a = b → normFilter (S.iters a).poset G_raw = G_n →
+          normFilter (S.iters b).poset G_raw = G_n := by rintro a _ rfl; exact id
+      exact this m (0 + m) (Nat.zero_add m).symm hGn_eq
+    rw [hGn_eq0] at hp
+    refine hp.trans ?_
+    rw [← preimage_normConjEmbed (S.emb 0 m) hG_raw0, hGn_eq0]
+    ext p; exact (hG₀_iff p).symm
+  have hproj_step : ∀ m, ∀ G_s, ∀ hG_s : IsGeneric (P (m + 1)) G_s,
+      projImage (RT.order m) (RT.forget m 1) G_s = (embN m 1).preimage G_s := by
+    intro m G_s hG_s
+    obtain ⟨G_raw, hG_raw, hGs_eq⟩ := hnorm_of (m + 1) G_s hG_s
+    have hp := hRT_proj m 1 G_raw hG_raw
+    rw [hGs_eq] at hp
+    refine hp.trans ?_
+    rw [← hGs_eq]
+    exact (preimage_normConjEmbed (S.emb m 1) hG_raw).symm
+  have hB0_eq : (embN 0 0).mapName B₀ = B₀ := by
+    have hmap_id : ∀ {τ : ZFSet.{u}}, IsName (P 0).P τ → (embN 0 0).mapName τ = τ := by
+      intro τ hτ
+      induction hr : τ.rank using WellFoundedLT.induction generalizing τ with
+      | ind α ih =>
+        ext z; rw [(embN 0 0).mem_mapName]
+        constructor
+        · rintro ⟨σ, q, hσq, hqP, rfl⟩
+          obtain ⟨_, _, hpair, -, hσn⟩ := isName_iff.mp hτ (ZFSet.pair σ q) hσq
+          obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpair
+          have hσlt : σ.rank < τ.rank :=
+            (ZFSet.rank_lt_of_mem (ZFSet.mem_insert_iff.mpr (.inl rfl))).trans
+              ((ZFSet.rank_lt_of_mem (ZFSet.mem_insert_iff.mpr (.inl rfl))).trans
+                (ZFSet.rank_lt_of_mem hσq))
+          obtain ⟨q₀, hq₀, rfl⟩ := mem_normDom.mp hqP
+          have he : apply (embN 0 0).fn (normElem (S.iters 0).poset.one q₀) =
+              normElem (S.iters 0).poset.one q₀ := by
+            rw [apply_normConjEmbed (S.emb 0 0) hq₀, S.apply_emb_zero 0 hq₀]
+          rw [ih σ.rank (hr ▸ hσlt) hσn rfl, he]; exact hσq
+        · intro hz
+          obtain ⟨σ, q, rfl, hqP, hσn⟩ := isName_iff.mp hτ z hz
+          have hσlt : σ.rank < τ.rank :=
+            (ZFSet.rank_lt_of_mem (ZFSet.mem_insert_iff.mpr (.inl rfl))).trans
+              ((ZFSet.rank_lt_of_mem (ZFSet.mem_insert_iff.mpr (.inl rfl))).trans
+                (ZFSet.rank_lt_of_mem hz))
+          obtain ⟨q₀, hq₀, rfl⟩ := mem_normDom.mp hqP
+          have he : apply (embN 0 0).fn (normElem (S.iters 0).poset.one q₀) =
+              normElem (S.iters 0).poset.one q₀ := by
+            rw [apply_normConjEmbed (S.emb 0 0) hq₀, S.apply_emb_zero 0 hq₀]
+          exact ⟨σ, _, hz, hqP, by rw [ih σ.rank (hr ▸ hσlt) hσn rfl, he]⟩
+    exact hmap_id cone₀.bName.isName
+  have hB_val_eq : ∀ n, ∀ G_n, ∀ hG_n : IsGeneric (P n) G_n,
+      ∀ G₀, ∀ hG₀ : IsGeneric (P 0) G₀,
+      (∀ p, p ∈ G₀ ↔ p ∈ (P 0).P ∧ apply (embN 0 n).fn p ∈ G_n) →
+      val G_n ((embN 0 n).mapName B₀) = val G₀ B₀ := by
+    intro n G_n hG_n G₀ _ hG₀_iff
+    have hpre : (embN 0 n).preimage G_n = G₀ := by
+      ext p; exact (hG₀_iff p).symm
+    have h := (embN 0 n).val_mapName (G := G_n) cone₀.bName.isName
+    rwa [hpre] at h
+  refine build_borel_table_seq_of_lift S RT.X_sub_cantor hκ_eq hCH hCH₀ hsize hsec hpe htrace
+    hreals hl cone₀ hB_pos RT.z_name
+    (fun m ↦ ⟨(RT.z_isName (m + 1)).mem, by
+      have h := (RT.z_isName (m + 1)).isName; rw [hRT_ord (m + 1)] at h; exact h⟩)
+    (fun m G_n hG_n ↦ by
+      have hcast_tup : ∀ {Q R : ForcingPoset M.carrier} (h : Q = R)
+          {G : Set ZFSet.{u}} (hG : IsGeneric R G) {τ : ZFSet.{u}} (k : ℕ),
+          (∀ hG' : IsGeneric Q G, val G τ ∈ tuples (M.extend Q hG').carrier
+            (cantorRealsIn (M.extend Q hG').carrier) (zfNat k)) →
+          val G τ ∈ tuples (M.extend R hG).carrier
+            (cantorRealsIn (M.extend R hG).carrier) (zfNat k) := by
+        intro Q R h _ _ _ _ hh; subst h; exact hh ‹_›
+      exact hcast_tup (hRT_ord (m + 1)) hG_n (m + 1) (fun hG' ↦ RT.z_mem_tuples (m + 1) G_n hG'))
+    (fun n G_n hG_n G₀ hG₀ hG₀_iff L r hr0 ↦ by
+      cases n with
+      | zero =>
+        have hG_eq : G₀ = G_n := by
+          ext p; rw [hG₀_iff p]; exact ⟨fun ⟨hp, hm⟩ ↦ by
+              obtain ⟨q, hq, rfl⟩ := mem_normDom.mp hp
+              rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq] at hm,
+            fun hp ↦ ⟨hG_n.subset hp, by
+              obtain ⟨q, hq, rfl⟩ := mem_normDom.mp (hG_n.subset hp)
+              rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq]⟩⟩
+        have aux : ∀ {H₁ H₂ : Set ZFSet.{u}} (he : H₁ = H₂)
+            (h₁ : IsGeneric (P 0) H₁) (h₂ : IsGeneric (P 0) H₂),
+            (∀ (L₁ : BorelGuideLiftSeq (M.extend (P 0) h₁).carrier c.X l (val H₁ B₀)),
+              r ∈ aleph1In (M.extend (P 0) h₁).carrier →
+              IsBorelUltra (M.extend (P 0) h₁).carrier c.X (zfNat l) (val H₁ B₀)
+                (liftedGuideCode (M.extend (P 0) h₁).carrier (M.extend (P 0) h₁).carrier
+                  c.X (val H₁ B₀) L₁.Φ_tab r ∅ l 0)) →
+            ∀ (L₁ : BorelGuideLiftSeq (M.extend (P 0) h₁).carrier c.X l (val H₁ B₀)),
+              r ∈ aleph1In (M.extend (P 0) h₁).carrier →
+              IsBorelUltra (M.extend (P 0) h₂).carrier c.X (zfNat l) (val H₁ B₀)
+                (liftedGuideCode (M.extend (P 0) h₁).carrier (M.extend (P 0) h₂).carrier
+                  c.X (val H₁ B₀) L₁.Φ_tab r ∅ l 0) := by
+          intro _ _ he _ _ f L₁ hr₁; subst he; exact f L₁ hr₁
+        simpa only [↓reduceIte] using aux hG_eq hG₀ hG_n
+          (fun L₁ hr₁ ↦ liftedGuideCode_zero_ultra_of_eq RT (hRT_ord 0) hG₀ L₁ hr₁) L hr0
+      | succ m =>
+        have hproj_n := hproj_e0n (m + 1) G_n hG_n G₀ hG₀_iff
+        have hB0_p : val G₀ B₀ ∈ positives (M.extend (P 0) hG₀).carrier c.X (zfNat l) := by
+          have h0 : val G₀ ((embN 0 0).mapName B₀) ∈ _ := hB_pos 0 G₀ hG₀; rwa [hB0_eq] at h0
+        have hBn_p : val G₀ B₀ ∈ positives (M.extend (P (m + 1)) hG_n).carrier c.X (zfNat l) := by
+          rw [← hB_val_eq (m + 1) G_n hG_n G₀ hG₀ hG₀_iff]; exact hB_pos (m + 1) G_n hG_n
+        exact liftedGuideCode_ultra_of_eq RT (Nat.succ_pos m) (hRT_ord 0) (hRT_ord (m + 1))
+          hG₀ hG_n hproj_n (hpe G₀ hG₀) L hB0_p hBn_p hr0)
+    (fun n G_n hG_n G₀ hG₀ hG₀_iff L A hAp hAB ↦ by
+      cases n with
+      | zero =>
+        have hG_eq : G₀ = G_n := by
+          ext p; rw [hG₀_iff p]; exact ⟨fun ⟨hp, hm⟩ ↦ by
+              obtain ⟨q, hq, rfl⟩ := mem_normDom.mp hp
+              rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq] at hm,
+            fun hp ↦ ⟨hG_n.subset hp, by
+              obtain ⟨q, hq, rfl⟩ := mem_normDom.mp (hG_n.subset hp)
+              rwa [apply_normConjEmbed (S.emb 0 0) hq, S.apply_emb_zero 0 hq]⟩⟩
+        simpa [hG_eq] using liftedGuideCode_zero_covers_of_eq RT (hRT_ord 0) hG₀ L
+          (by simpa [hG_eq] using hAp) hAB
+      | succ m =>
+        have hproj_n := hproj_e0n (m + 1) G_n hG_n G₀ hG₀_iff
+        have hB0_p : val G₀ B₀ ∈ positives (M.extend (P 0) hG₀).carrier c.X (zfNat l) := by
+          have h0 : val G₀ ((embN 0 0).mapName B₀) ∈ _ := hB_pos 0 G₀ hG₀; rwa [hB0_eq] at h0
+        exact liftedGuideCode_covers_of_eq RT (Nat.succ_pos m) (hRT_ord 0) (hRT_ord (m + 1))
+          hG₀ hG_n hproj_n L hB0_p hAp hAB)
+    (fun n G hG G_n hG_n G₀ hG₀ hGn_eq hG₀_iff L r hr0 A hA_p_s hprev_in ↦ by
+      have hB₀_p : val G₀ B₀ ∈ positives (M.extend (P 0) hG₀).carrier c.X (zfNat l) := by
+        have h0 : val G₀ ((embN 0 0).mapName B₀) ∈ _ := hB_pos 0 G₀ hG₀; rwa [hB0_eq] at h0
+      have hstep_proj : projImage (RT.order n) (RT.forget n 1) G = G_n :=
+        (hproj_step n G hG).trans hGn_eq.symm
+      have hproj_s := hproj_e0n (n + 1) G hG G₀ hG₀_iff
+      cases n with
+      | zero =>
+        have hG0_eq' : G₀ = G_n := by
+          ext p; rw [hG₀_iff p, hGn_eq]; exact Iff.rfl
+        have aux : ∀ {H₁ H₂ : Set ZFSet.{u}} (he : H₁ = H₂)
+            (h₁ : IsGeneric (P 0) H₁) (h₂ : IsGeneric (P 0) H₂) {B : ZFSet.{u}},
+            B ∈ liftedGuideCode (M.extend (P 0) h₁).carrier (M.extend (P 0) h₂).carrier
+              c.X (val H₁ B₀) L.Φ_tab r ∅ l 0 →
+            B ∈ liftedGuideCode (M.extend (P 0) h₁).carrier (M.extend (P 0) h₁).carrier
+              c.X (val H₁ B₀) L.Φ_tab r ∅ l 0 := by
+          intro _ _ he _ _ _ hm; subst he; exact hm
+        exact liftedGuideCode_mono_zero_of_eq RT hl (hRT_ord 0) (hRT_ord 1) hG₀ hG
+          hproj_s L hB₀_p hr0 hA_p_s
+          (aux hG0_eq' hG₀ hG_n (by simpa only [↓reduceIte] using hprev_in))
+      | succ k =>
+        have hGn_iff : ∀ p, p ∈ G₀ ↔ p ∈ (P 0).P ∧ apply (embN 0 (k + 1)).fn p ∈ G_n := by
+          intro p; rw [hG₀_iff p, hGn_eq, CompleteEmbedding.preimage, Set.mem_ofPred_eq]
+          refine and_congr_right fun hp ↦ ?_
+          have h0k := (embN 0 (k + 1)).apply_mem_P hp
+          have hcomm : apply (embN 0 (k + 2)).fn p =
+              apply (embN (k + 1) 1).fn (apply (embN 0 (k + 1)).fn p) := by
+            obtain ⟨q, hq, rfl⟩ := mem_normDom.mp hp
+            have h1 := apply_normConjEmbed (S.emb 0 (k + 2)) hq
+            have h2 := apply_normConjEmbed (S.emb 0 (k + 1)) hq
+            have h3 := apply_normConjEmbed (S.emb (k + 1) 1)
+              (by simpa [Nat.zero_add] using (S.emb 0 (k + 1)).apply_mem_P hq)
+            have hone : ∀ a b, a = b → (S.iters a).poset.one = (S.iters b).poset.one := by
+              rintro a _ rfl; rfl
+            have hfn : ∀ a b, a = b → ∀ x, apply (S.emb a 1).fn x = apply (S.emb b 1).fn x := by
+              rintro a _ rfl _; rfl
+            change apply (normConjEmbed (S.emb 0 (k + 2))).fn _ =
+              apply (normConjEmbed (S.emb (k + 1) 1)).fn
+                (apply (normConjEmbed (S.emb 0 (k + 1))).fn _)
+            rw [h1, h2, hone (0 + (k + 1)) (k + 1) (Nat.zero_add _), h3,
+              hone (0 + (k + 2)) (k + 2) (Nat.zero_add _)]
+            exact congrArg (normElem _)
+              ((S.emb_comm 0 (k + 1) 1 hq).trans (hfn (0 + (k + 1)) (k + 1) (Nat.zero_add _) _))
+          rw [hcomm]; exact ⟨fun hm ↦ ⟨by simpa only [Nat.zero_add] using h0k, hm⟩, And.right⟩
+        have hproj_n := hproj_e0n (k + 1) G_n hG_n G₀ hGn_iff
+        exact liftedGuideCode_mono_of_eq RT (Nat.succ_pos k) (hRT_ord 0)
+          (hRT_ord (k + 1)) (hRT_ord (k + 2)) hG₀ hG_n hG
+          hproj_n hproj_s hstep_proj (hpe G₀ hG₀) L hB₀_p hr0 hA_p_s hprev_in)
 
 end TopologyByExample.Forcing.CaptureWideModels
 
