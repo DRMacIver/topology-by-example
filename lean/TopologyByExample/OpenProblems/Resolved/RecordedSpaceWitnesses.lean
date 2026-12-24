@@ -17,9 +17,11 @@ import TopologyByExample.Spaces.NonHausdorffBiconnectedAndDispersion
 import TopologyByExample.Spaces.ScatterRealcompact
 import TopologyByExample.Spaces.ScatteredRankCountableSets
 import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.CountableClosed
 import TopologyByExample.Theorems.CpCompactScattered
 import TopologyByExample.Theorems.CpOmegaOnePlusOne.Metacompact
 import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotNormal
+import TopologyByExample.Theorems.CpTransfers
 import TopologyByExample.Theorems.DenseGraphPaths
 import TopologyByExample.Theorems.LeafBundle026
 import TopologyByExample.Theorems.LeafBundle027
@@ -56,21 +58,9 @@ open FrontierMined
 /-- The space `C_p([0, ω₁])`. -/
 private abbrev Cp : Type := PointwiseFunctionSpace (OnePoint OmegaOne) ℝ
 
-/-- Pointwise addition makes `C_p(X)` a topological group. -/
-private theorem admitsTopologicalGroupStructure_cp (X : Type*) [TopologicalSpace X] :
-    AdmitsTopologicalGroupStructure (PointwiseFunctionSpace X ℝ) := by
-  let H : AddSubgroup (X → ℝ) :=
-    { carrier := {f | Continuous f}
-      add_mem' := fun hf hg ↦ hf.add hg
-      zero_mem' := continuous_zero
-      neg_mem' := fun hf ↦ hf.neg }
-  have : AdmitsTopologicalGroupStructure H :=
-    PolishSpaces.admitsTopologicalGroupStructure_of_addGroup
-  exact (Homeomorph.admitsTopologicalGroupStructure_iff
-    (PointwiseFunctionSpace.homeomorphSubtype (X := X) (Y := ℝ))).mpr this
-
+/-- Pointwise addition makes `C_p([0, ω₁])` a topological group. -/
 private theorem group_cp : AdmitsTopologicalGroupStructure Cp :=
-  admitsTopologicalGroupStructure_cp _
+  PointwiseFunctionSpace.admitsGroup PolishSpaces.admitsTopologicalGroupStructure_of_addGroup
 
 private theorem frechetUrysohnSpace_cp : FrechetUrysohnSpace Cp := by
   have : ScatteredSpace OmegaOne := OmegaOne.scatteredSpace
@@ -129,22 +119,13 @@ theorem curated100Frontier10811 : Curated100Frontier10811 :=
 
 /-! ### The scattered rank spaces -/
 
-/-- If countable sets are closed, then convergent sequences are eventually constant. -/
-private theorem sequentiallyDiscreteSpace_of_countableSetsClosed {X : Type*} [TopologicalSpace X]
-    (h : CountableSetsClosed X) : SequentiallyDiscreteSpace X where
-  eventually_eq_of_tendsto u x hu := by
-    have hc : IsClosed (range u \ {x}) := h.out _ ((countable_range u).mono sdiff_subset)
-    filter_upwards [hu (hc.isOpen_compl.mem_nhds fun hx ↦ hx.2 rfl)] with n hn
-    by_contra hne
-    exact hn ⟨mem_range_self n, hne⟩
-
 private theorem sequentiallyDiscreteSpace_double : SequentiallyDiscreteSpace Scatter.Double :=
-  sequentiallyDiscreteSpace_of_countableSetsClosed Scatter.Double.countableSetsClosed
+  CountableClosed.sequentiallyDiscrete Scatter.Double.countableSetsClosed.out
 
 /-- TBE-OP-7286: some perfectly normal sequentially discrete space is not realcompact. -/
 theorem curated100Frontier7286 : Curated100Frontier7286 :=
   ⟨Scatter.Space, inferInstance, inferInstance,
-    sequentiallyDiscreteSpace_of_countableSetsClosed Scatter.countableSetsClosed,
+    CountableClosed.sequentiallyDiscrete Scatter.countableSetsClosed.out,
     Scatter.not_realcompact⟩
 
 /-- TBE-OP-8964: some perfectly normal sequentially discrete space is not totally separated. -/
