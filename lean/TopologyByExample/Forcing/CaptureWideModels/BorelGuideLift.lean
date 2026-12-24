@@ -437,21 +437,22 @@ theorem exists_reqFamilyPool_enum (hCH : CHIn V) (hx : X ∈ V) (l : ℕ) :
 
 /-! ### 3. `def_borelReqFIP_zero`, `BorelChoiceOp`, and `exists_borelChoiceOp` -/
 
-/-- Uniform definability of `𝒞 ⊆ reqFamilyPool V X l ∧ BorelReqFIP alg 0 𝒞`. -/
-private theorem def_borelReqFIP_zero (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V)
+/-- First-order definability of `𝒞 ⊆ reqFamilyPool V X l ∧ BorelReqFIP alg 0 𝒞`. -/
+theorem def_borelReqFIP_zero (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V)
     (hsec : Sections V X) {l : ℕ} {B : ZFSet.{u}}
     (hBm : B ∈ V) (hBsub : B ⊆ tuples V X (zfNat l))
     (hpos_ext : ∀ (m : ℕ) (R : ZFSet.{u}), R ∈ borel V X (zfNat (m + l)) →
       ∃ D₀ ∈ V, D₀ ⊆ X ∧ IsCountableIn V D₀ ∧
         ∀ x ∈ tuples V X (zfNat m),
           Positive V X (zfNat l) (ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R) B) ↔
-            ∃ y ∈ tuples V X (zfNat l), Distinct (zfNat l) y ∧
+            ∃ y ∈ B, Distinct (zfNat l) y ∧
               CaptureVertices.Avoids (zfNat l) y D₀ ∧
               (∀ i ∈ zfNat m, ∀ j ∈ zfNat l, apply x i ≠ apply y j) ∧
-              concatTuple m l x y ∈ R) :
+              concatTuple m l x y ∈ R)
+    (hBb : B ∈ borel V X (zfNat l) := by assumption) :
     Definable1 V fun 𝒞 ↦
       𝒞 ⊆ reqFamilyPool V X l ∧
-      BorelReqFIP (borelConeAlg hx hreals hsec hBm hBsub hpos_ext) 0 𝒞 := by
+      BorelReqFIP (borelConeAlg hx hreals hsec hBm hBsub hpos_ext hBb) 0 𝒞 := by
   have _ : ZFSet.omega.{u} ∈ V := omega_mem
   have _ : zfNat.{u} l ∈ V := zfNat_mem_Vbgl l
   have _ : tuples V X (zfNat l) ∈ V := tuples_mem _ hx _ (zfNat_mem_Vbgl l)
@@ -875,7 +876,7 @@ theorem exists_borelChoiceOp (hCH : CHIn V) (hx : X ∈ V) (hreals : X ⊆ omega
       ∃ D₀ ∈ V, D₀ ⊆ X ∧ IsCountableIn V D₀ ∧
         ∀ x ∈ tuples V X (zfNat m),
           Positive V X (zfNat l) (ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R) B) ↔
-            ∃ y ∈ tuples V X (zfNat l), Distinct (zfNat l) y ∧
+            ∃ y ∈ B, Distinct (zfNat l) y ∧
               CaptureVertices.Avoids (zfNat l) y D₀ ∧
               (∀ i ∈ zfNat m, ∀ j ∈ zfNat l, apply x i ≠ apply y j) ∧
               concatTuple m l x y ∈ R)
@@ -885,13 +886,14 @@ theorem exists_borelChoiceOp (hCH : CHIn V) (hx : X ∈ V) (hreals : X ⊆ omega
       (TransitiveModel.trans
         (positives_mem hx (TransitiveModel.trans omega_mem (zfNat_mem_omega l))) hB)
       (borel_sub hx (TransitiveModel.trans omega_mem (zfNat_mem_omega l))
-        (mem_positives.mp hB).1) hpos_ext) 0 𝒞₀) :
+        (mem_positives.mp hB).1) hpos_ext (mem_positives.mp hB).1) 0 𝒞₀) :
     Nonempty (BorelChoiceOp V X l B 𝒞₀) := by
   have hBm : B ∈ V := TransitiveModel.trans (positives_mem hx (zfNat_mem_Vbgl l)) hB
   have hBsub : B ⊆ tuples V X (zfNat l) :=
     borel_sub hx (zfNat_mem_Vbgl l) (mem_positives.mp hB).1
-  let alg := borelConeAlg hx hreals hsec hBm hBsub hpos_ext
-  have hpd : alg.PosDef := borelConeAlg_posDef hx hreals hsec hBm hBsub hpos_ext
+  let alg := borelConeAlg hx hreals hsec hBm hBsub hpos_ext (mem_positives.mp hB).1
+  have hpd : alg.PosDef :=
+    borelConeAlg_posDef hx hreals hsec hBm hBsub hpos_ext (mem_positives.mp hB).1
   obtain ⟨e, hem, hef, he_surj⟩ := exists_reqFamilyPool_enum hCH hx l
   let pool := reqFamilyPool V X l
   have hpool_m : pool ∈ V := reqFamilyPool_mem hx l
@@ -903,7 +905,7 @@ theorem exists_borelChoiceOp (hCH : CHIn V) (hx : X ∈ V) (hreals : X ⊆ omega
   have hs₀ : s₀ ∈ State := ZFSet.pair_mem_prod.mpr
     ⟨(mem_reqFamilyPool hx 0).mpr ⟨0, ∅, (borel_closed hx (zfNat_mem_Vbgl 0)).empty, rfl⟩,
      (mem_powersetIn hpool_m).mpr ⟨h𝒞₀m, h𝒞₀sub⟩⟩
-  have hdef_fip := def_borelReqFIP_zero hx hreals hsec hBm hBsub hpos_ext
+  have hdef_fip := def_borelReqFIP_zero hx hreals hsec hBm hBsub hpos_ext (mem_positives.mp hB).1
   have hstep_def : Definable3 V fun α prev y ↦
       ∃ m ∈ ZFSet.omega.{u}, ∃ R ∈ V, apply e α = ZFSet.pair m R ∧
       ∃ Φ ∈ V, ∃ 𝒞 ∈ V, y = ZFSet.pair (ZFSet.pair m Φ) 𝒞 ∧

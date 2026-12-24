@@ -223,10 +223,11 @@ def borelConeAlg (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V) (hsec : Sections 
       ∃ D₀ ∈ V, D₀ ⊆ X ∧ IsCountableIn V D₀ ∧
         ∀ x ∈ tuples V X (zfNat m),
           Positive V X (zfNat l) (ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R) B) ↔
-            ∃ y ∈ tuples V X (zfNat l), Distinct (zfNat l) y ∧
+            ∃ y ∈ B, Distinct (zfNat l) y ∧
               CaptureVertices.Avoids (zfNat l) y D₀ ∧
               (∀ i ∈ zfNat m, ∀ j ∈ zfNat l, apply x i ≠ apply y j) ∧
-              concatTuple m l x y ∈ R) :
+              concatTuple m l x y ∈ R)
+    (hBb : B ∈ borel V X (zfNat l) := by assumption) :
     BorelChoiceAlg V X l where
   pos m R x := Positive V X (zfNat l) (ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R) B)
   pos_mono _ _ _ _ hs hp := positive_mono hp fun z hz ↦
@@ -274,8 +275,86 @@ def borelConeAlg (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V) (hsec : Sections 
         exact and_congr_right fun hzB ↦ hiff z (hBsub hzB)
     rw [hEq]
   pos_borel m R hR := by
+    let tailMap : Fin l → Fin (m + l) := fun q ↦ ⟨m + q.val, by omega⟩
+    let R_B := R ∩ ZFSet.sep (fun t ↦ reindexTuple (m + l) l tailMap t ∈ B)
+      (tuples V X (zfNat (m + l)))
+    have hRB_b : R_B ∈ borel V X (zfNat (m + l)) :=
+      borel_inter hx (zfNat_mem_V'' (m + l)) hR (borel_reindex hx tailMap hBb)
     obtain ⟨D₀, hD₀m, hD₀X, hD₀c, hext⟩ := hpos_ext m R hR
-    exact positive_fiber_borel_of_ext hx hreals hsec hD₀m hD₀X hD₀c hR hext
+    have hRB_eq : ∀ x ∈ tuples V X (zfNat m),
+        ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R) B =
+        ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R_B) (tuples V X (zfNat l)) := fun x hxt ↦ by
+      ext z; simp only [R_B, ZFSet.mem_sep, ZFSet.mem_inter]
+      constructor
+      · rintro ⟨hzB, hzR⟩
+        have hzt := hBsub hzB
+        have hct := concatTuple_mem_tuples hx hxt hzt
+        have htail : reindexTuple (m + l) l tailMap (concatTuple m l x z) = z :=
+          func_ext ((mem_tuples hx (zfNat_mem_omega l)).mp (reindexTuple_mem_tuples hx tailMap hct))
+            ((mem_tuples hx (zfNat_mem_omega l)).mp hzt) fun idx hidx ↦ by
+              obtain ⟨q, rfl⟩ := index_cases hidx
+              rw [apply_reindexTuple tailMap _ q]
+              change apply (zfFinSeq (m + l) fun t : Fin (m + l) ↦
+                if t.val < m then apply x (zfNat t.val) else apply z (zfNat (t.val - m)))
+                (zfNat (m + q.val)) = _
+              rw [tuple_apply (i := ⟨m + q.val, by omega⟩)]
+              simp
+        exact ⟨hzt, hzR, hct, htail.symm ▸ hzB⟩
+      · rintro ⟨hzt, hzR, hct, htailB⟩
+        have htail : reindexTuple (m + l) l tailMap (concatTuple m l x z) = z :=
+          func_ext ((mem_tuples hx (zfNat_mem_omega l)).mp (reindexTuple_mem_tuples hx tailMap hct))
+            ((mem_tuples hx (zfNat_mem_omega l)).mp hzt) fun idx hidx ↦ by
+              obtain ⟨q, rfl⟩ := index_cases hidx
+              rw [apply_reindexTuple tailMap _ q]
+              change apply (zfFinSeq (m + l) fun t : Fin (m + l) ↦
+                if t.val < m then apply x (zfNat t.val) else apply z (zfNat (t.val - m)))
+                (zfNat (m + q.val)) = _
+              rw [tuple_apply (i := ⟨m + q.val, by omega⟩)]
+              simp
+        exact ⟨htail ▸ htailB, hzR⟩
+    have hEq_set : ZFSet.sep (fun x ↦
+          Positive V X (zfNat l) (ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R) B))
+          (tuples V X (zfNat m)) =
+        ZFSet.sep (fun x ↦
+          Positive V X (zfNat l)
+            (ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R_B) (tuples V X (zfNat l))))
+          (tuples V X (zfNat m)) :=
+      ZFSet.ext fun x ↦ by
+        simp only [ZFSet.mem_sep]
+        exact and_congr_right fun hxt ↦ by rw [hRB_eq x hxt]
+    rw [hEq_set]
+    refine positive_fiber_borel_of_ext hx hreals hsec hD₀m hD₀X hD₀c hRB_b fun x hxt ↦ ?_
+    rw [← hRB_eq x hxt, hext x hxt]
+    constructor
+    · rintro ⟨y, hyB, hyd, hya, hdisj, hRxy⟩
+      have hyt := hBsub hyB
+      have hct := concatTuple_mem_tuples hx hxt hyt
+      have htail : reindexTuple (m + l) l tailMap (concatTuple m l x y) = y :=
+        func_ext ((mem_tuples hx (zfNat_mem_omega l)).mp (reindexTuple_mem_tuples hx tailMap hct))
+          ((mem_tuples hx (zfNat_mem_omega l)).mp hyt) fun idx hidx ↦ by
+            obtain ⟨q, rfl⟩ := index_cases hidx
+            rw [apply_reindexTuple tailMap _ q]
+            change apply (zfFinSeq (m + l) fun t : Fin (m + l) ↦
+              if t.val < m then apply x (zfNat t.val) else apply y (zfNat (t.val - m)))
+              (zfNat (m + q.val)) = _
+            rw [tuple_apply (i := ⟨m + q.val, by omega⟩)]
+            simp
+      exact ⟨y, hyt, hyd, hya, hdisj,
+        ZFSet.mem_inter.mpr ⟨hRxy, ZFSet.mem_sep.mpr ⟨hct, htail.symm ▸ hyB⟩⟩⟩
+    · rintro ⟨y, hyt, hyd, hya, hdisj, hRBxy⟩
+      obtain ⟨hRxy, hsep⟩ := ZFSet.mem_inter.mp hRBxy
+      obtain ⟨hct, htailB⟩ := ZFSet.mem_sep.mp hsep
+      have htail : reindexTuple (m + l) l tailMap (concatTuple m l x y) = y :=
+        func_ext ((mem_tuples hx (zfNat_mem_omega l)).mp (reindexTuple_mem_tuples hx tailMap hct))
+          ((mem_tuples hx (zfNat_mem_omega l)).mp hyt) fun idx hidx ↦ by
+            obtain ⟨q, rfl⟩ := index_cases hidx
+            rw [apply_reindexTuple tailMap _ q]
+            change apply (zfFinSeq (m + l) fun t : Fin (m + l) ↦
+              if t.val < m then apply x (zfNat t.val) else apply y (zfNat (t.val - m)))
+              (zfNat (m + q.val)) = _
+            rw [tuple_apply (i := ⟨m + q.val, by omega⟩)]
+            simp
+      exact ⟨y, htail ▸ htailB, hyd, hya, hdisj, hRxy⟩
   pos_reindex := fun {m n} σ R x hxt ↦ by
     let σ' : Fin (m + l) → Fin (n + l) := fun i ↦
       if h : i.val < m then ⟨(σ ⟨i.val, h⟩).val, by omega⟩ else ⟨n + (i.val - m), by omega⟩

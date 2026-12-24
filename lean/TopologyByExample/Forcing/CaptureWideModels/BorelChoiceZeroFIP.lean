@@ -407,11 +407,12 @@ theorem borelConeAlg_posDef (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V) (hsec 
       ∃ D₀ ∈ V, D₀ ⊆ X ∧ IsCountableIn V D₀ ∧
         ∀ x ∈ tuples V X (zfNat m),
           Positive V X (zfNat l) (ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R) B) ↔
-            ∃ y ∈ tuples V X (zfNat l), Distinct (zfNat l) y ∧
+            ∃ y ∈ B, Distinct (zfNat l) y ∧
               CaptureVertices.Avoids (zfNat l) y D₀ ∧
               (∀ i ∈ zfNat m, ∀ j ∈ zfNat l, apply x i ≠ apply y j) ∧
-              concatTuple m l x y ∈ R) :
-    (borelConeAlg hx hreals hsec hBm hBsub hpos_ext).PosDef := by
+              concatTuple m l x y ∈ R)
+    (hBb : B ∈ borel V X (zfNat l) := by assumption) :
+    (borelConeAlg hx hreals hsec hBm hBsub hpos_ext hBb).PosDef := by
   have _ := hx; have _ := hBm
   have _ : ZFSet.omega.{u} ∈ V := omega_mem
   have _ : zfNat.{u} l ∈ V := zfNat_mem_V7 l

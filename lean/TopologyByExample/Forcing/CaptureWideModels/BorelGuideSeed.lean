@@ -535,13 +535,13 @@ private theorem exists_pattern_exclusion (hx : X ∈ V) {m l : ℕ} {B R : ZFSet
       ∃ D₀ ∈ V, D₀ ⊆ X ∧ IsCountableIn V D₀ ∧
         ∀ x ∈ tuples V X (zfNat r),
           Positive V X (zfNat l) (ZFSet.sep (fun z ↦ concatTuple r l x z ∈ S) B) ↔
-            ∃ y ∈ tuples V X (zfNat l), Distinct (zfNat l) y ∧
+            ∃ y ∈ B, Distinct (zfNat l) y ∧
               CaptureVertices.Avoids (zfNat l) y D₀ ∧
               (∀ i ∈ zfNat r, ∀ j ∈ zfNat l, apply x i ≠ apply y j) ∧
               concatTuple r l x y ∈ S) :
     ∃ D_all ∈ V, D_all ⊆ X ∧ IsCountableIn V D_all ∧
       ∀ (r p : ℕ) (π : Fin p → Fin m → Fin r),
-        ∀ x ∈ tuples V X (zfNat r), ∀ z₀ ∈ tuples V X (zfNat l),
+        ∀ x ∈ tuples V X (zfNat r), ∀ z₀ ∈ B,
           Distinct (zfNat l) z₀ → CaptureVertices.Avoids (zfNat l) z₀ D_all →
           (∀ i ∈ zfNat r, ∀ j ∈ zfNat l, apply x i ≠ apply z₀ j) →
           (∀ i : Fin p, concatTuple m l (reindexTuple r m (π i) x) z₀ ∈ R) →
@@ -1647,7 +1647,7 @@ private theorem exists_pattern_exclusion (hx : X ∈ V) {m l : ℕ} {B R : ZFSet
             ∃ xz ∈ Trl,
               (∀ i ∈ r, apply xz i = apply x i) ∧
               (∀ q ∈ zfNat l, ∃ rq ∈ V, rq = ordAdd r q ∧ apply xz rq = apply z q) ∧ xz ∈ S) ↔
-        ∃ y ∈ tuples V X (zfNat l), Distinct (zfNat l) y ∧
+        ∃ y ∈ B, Distinct (zfNat l) y ∧
           CaptureVertices.Avoids (zfNat l) y D ∧
           (∀ i ∈ r, ∀ j ∈ zfNat l, apply x i ≠ apply y j) ∧
           ∃ xy ∈ Trl,
@@ -1954,15 +1954,13 @@ private theorem exists_pattern_exclusion (hx : X ∈ V) {m l : ℕ} {B R : ZFSet
             exact ⟨z, hzB, hzd, hza, concatTuple r l x z,
               by rw [ordAdd_zfNat]; exact hct, h12.1, h12.2, hctS⟩⟩
       rw [hiff_pos, hext x hxt]
-      exact exists_congr fun y ↦ and_congr_right fun hyt ↦ and_congr_right fun _ ↦
-        and_congr_right fun _ ↦ and_congr_right fun _ ↦
-        ⟨fun h ↦
-            ⟨concatTuple r l x y, by rw [ordAdd_zfNat]; exact concatTuple_mem_tuples hx hxt hyt,
-            ((hct_iff r hxt hyt _
-              (by rw [ordAdd_zfNat]; exact concatTuple_mem_tuples hx hxt hyt)).mpr rfl).1,
-            ((hct_iff r hxt hyt _
-              (by rw [ordAdd_zfNat]; exact concatTuple_mem_tuples hx hxt hyt)).mpr rfl).2, h⟩,
-         fun ⟨xy, hxy, h1, h2, hxyS⟩ ↦
+      exact exists_congr fun y ↦ and_congr_right fun hyB ↦ and_congr_right fun _ ↦
+        and_congr_right fun _ ↦ and_congr_right fun _ ↦ by
+        have hyt := hBsub hyB
+        have hct := concatTuple_mem_tuples hx hxt hyt
+        have h12 := (hct_iff r hxt hyt _ (by rw [ordAdd_zfNat]; exact hct)).mpr rfl
+        exact ⟨fun h ↦ ⟨concatTuple r l x y, by rw [ordAdd_zfNat]; exact hct, h12.1, h12.2, h⟩,
+          fun ⟨xy, hxy, h1, h2, hxyS⟩ ↦
             ((hct_iff r hxt hyt xy hxy).mp ⟨h1, h2⟩) ▸ hxyS⟩
   let D_all := ZFSet.sUnion (ran sel)
   have hDm : D_all ∈ V := sUnion_mem (ran_mem hsel_m)
@@ -1995,7 +1993,8 @@ private theorem exists_pattern_exclusion (hx : X ∈ V) {m l : ℕ} {B R : ZFSet
         ⟨fun h ↦ by obtain ⟨D, hD, _⟩ := ZFSet.mem_sUnion.mp h; exact (hne D hD).elim,
          fun h ↦ (ZFSet.notMem_empty z h).elim⟩
       rw [this]; exact isCountableIn_empty
-  refine ⟨D_all, hDm, hDX, hDc, fun r p π x hxt z₀ hzt hzd hza hdisj hall ↦ ?_⟩
+  refine ⟨D_all, hDm, hDX, hDc, fun r p π x hxt z₀ hz₀B hzd hza hdisj hall ↦ ?_⟩
+  have hzt := hBsub hz₀B
   obtain ⟨f, hfm, hff, hfapp⟩ := hencode r p π
   let w := ZFSet.pair (ZFSet.pair (zfNat p) (zfNat r)) f
   have hwP : w ∈ P := ZFSet.mem_sep.mpr
@@ -2044,7 +2043,7 @@ private theorem exists_pattern_exclusion (hx : X ∈ V) {m l : ℕ} {B R : ZFSet
               (zfNat q.val) (index_mem q)
           rwa [ordAdd_zfNat] at hq
     rw [hx_eq, hz_eq]; exact hall i
-  have hpos_raw := (hiff_x x hxt).mpr ⟨z₀, hzt, hzd, hza_w, hdisj,
+  have hpos_raw := (hiff_x x hxt).mpr ⟨z₀, hz₀B, hzd, hza_w, hdisj,
     concatTuple r l x z₀, by rw [ordAdd_zfNat]; exact concatTuple_mem_tuples hx hxt hzt,
     ((hct_iff r hxt hzt _
       (by rw [ordAdd_zfNat]; exact concatTuple_mem_tuples hx hxt hzt)).mpr rfl).1,
@@ -2100,7 +2099,7 @@ theorem exists_liftRequest_seed (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V)
       ∃ D₀ ∈ V, D₀ ⊆ X ∧ IsCountableIn V D₀ ∧
         ∀ x ∈ tuples V X (zfNat r),
           Positive V X (zfNat l) (ZFSet.sep (fun z ↦ concatTuple r l x z ∈ S) B) ↔
-            ∃ y ∈ tuples V X (zfNat l), Distinct (zfNat l) y ∧
+            ∃ y ∈ B, Distinct (zfNat l) y ∧
               CaptureVertices.Avoids (zfNat l) y D₀ ∧
               (∀ i ∈ zfNat r, ∀ j ∈ zfNat l, apply x i ≠ apply y j) ∧
               concatTuple r l x y ∈ S)
@@ -2119,7 +2118,7 @@ theorem exists_liftRequest_seed (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V)
             (positives_mem hx (TransitiveModel.trans omega_mem (zfNat_mem_omega l))) hB)
           (borel_sub hx (TransitiveModel.trans omega_mem (zfNat_mem_omega l))
             (mem_positives.mp hB).1)
-          hpos_ext_B) 0 𝒞₀ ∧
+          hpos_ext_B (mem_positives.mp hB).1) 0 𝒞₀ ∧
         ∀ op : BorelChoiceOp V X l B 𝒞₀,
           ¬ Positive V X (zfNat m) (ZFSet.sep (fun u ↦ u ∉ apply (op.Φ m) R) S₀) := by
   have hBm : B ∈ V := TransitiveModel.trans (positives_mem hx (zfNat_mem_Vbgs l)) hB
@@ -2281,7 +2280,9 @@ theorem exists_liftRequest_seed (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V)
     (mem_tuples hx (zfNat_mem_omega 0)).mpr
       ⟨fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
        fun i hi ↦ (ZFSet.notMem_empty i (by simp [zfNat] at hi)).elim⟩
-  have h𝒞₀fip : BorelReqFIP (borelConeAlg hx hreals hsec hBm hBsub hpos_ext_B) 0 𝒞₀ := by
+  have h𝒞₀fip :
+      BorelReqFIP (borelConeAlg hx hreals hsec hBm hBsub hpos_ext_B (mem_positives.mp hB).1)
+        0 𝒞₀ := by
     refine ⟨fun p hp ↦ by
         rw [ZFSet.mem_singleton.mp hp]
         exact ⟨m, R', by simpa [Nat.zero_add] using hR'_b, rfl⟩,
@@ -2322,7 +2323,7 @@ theorem exists_liftRequest_seed (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V)
       have he1 : e.1 = m := zfNat_injective h1
       subst he1
       rw [← heq]; exact (ZFSet.mem_sep.mp heS).2.2.2
-    have hpos_r := hDall_pos r active.length π x hxt z₀ hz₀t hz₀d hz₀a hdisj_x hall_z₀
+    have hpos_r := hDall_pos r active.length π x hxt z₀ hz₀B hz₀d hz₀a hdisj_x hall_z₀
     refine positive_mono hpos_r fun z hz ↦ ?_
     obtain ⟨hzB, hall_i⟩ := ZFSet.mem_sep.mp hz
     have hzt := hBsub hzB
