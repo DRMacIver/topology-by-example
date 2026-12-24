@@ -150,65 +150,116 @@ def ExtendsElem (S : RemapStageData s c P_tag δ) (n k : ℕ) (N : ZFSet.{u})
   ∀ p ∈ (S.iters n).poset.P, p ∈ N →
     (p ∈ G_n ↔ ∃ q ∈ G_nk, (S.iters (n + k)).poset.Le q (apply (S.emb n k).fn p))
 
+/-- Membership in `G_x` on the base cut `0` agrees with `On (zfNat n) x`. -/
+def MatchesBase (_S : RemapStageData s c P_tag δ) (n : ℕ) (N x : ZFSet.{u})
+    (G_x : Set ZFSet.{u}) : Prop :=
+  ∀ a ∈ (extraZeroLift s c n).P, a ∈ N → (ZFSet.pair a ∅ ∈ G_x ↔ On (zfNat n) x a)
+
+/-- Bundled elementarity and parameter-membership data for a `GoodCutModel`
+at cut `δ` of `S : RemapStageData s c P_tag δ`. -/
+structure ModelParams (S : RemapStageData s c P_tag δ) {θ : ZFSet.{u}}
+    (gm : GoodCutModel s θ) : Prop where
+  /-- Countable elementarity of `N := gm.middleSubmodel` in `H(θ)^{s.middle}`. -/
+  elem : IsCountableElemSubmodel s.middle.carrier gm.middleSubmodel
+    (heredCardLtIn s.middle.carrier θ)
+  /-- Regularity of `θ` in `s.middle.carrier`. -/
+  theta_reg_M : IsRegularCardinalIn s.middle.carrier θ
+  /-- `aleph1In s.middle.carrier ∈ θ`. -/
+  aleph1_lt_theta : aleph1In s.middle.carrier ∈ θ
+  /-- `δ ∈ gm.M₀`. -/
+  delta_mem : δ ∈ gm.M₀
+  /-- `S.kinds ∈ gm.M₀`. -/
+  kinds_mem : S.kinds ∈ gm.M₀
+  /-- Every book `S.books n ∈ gm.M₀`. -/
+  books_mem : ∀ n, S.books n ∈ gm.M₀
+  /-- `c.X ∈ gm.M₀`. -/
+  X_mem : c.X ∈ gm.M₀
+  /-- `c.J ∈ gm.M₀`. -/
+  forest_mem : c.J ∈ gm.M₀
+  /-- `𝒫^{s.middle}(c.X) ∈ H(θ)^{s.middle}` so `H(θ)` reflects countable covers of `c.X`. -/
+  pow_X_H : TransitiveModel.powersetIn s.middle.carrier c.X ∈
+    heredCardLtIn s.middle.carrier θ
+  /-- `(S.iters n).poset.P ∈ gm.middleSubmodel`. -/
+  iterP_mem : ∀ n, (S.iters n).poset.P ∈ gm.middleSubmodel
+  /-- `(S.iters n).poset.le ∈ gm.middleSubmodel`. -/
+  iterLe_mem : ∀ n, (S.iters n).poset.le ∈ gm.middleSubmodel
+  /-- `(extraZeroLift s c n).P ∈ gm.middleSubmodel`. -/
+  baseP_mem : ∀ n, (extraZeroLift s c n).P ∈ gm.middleSubmodel
+  /-- `(extraZeroLift s c n).le ∈ gm.middleSubmodel`. -/
+  baseLe_mem : ∀ n, (extraZeroLift s c n).le ∈ gm.middleSubmodel
+  /-- `gm.threadsFilter` is `T₀`-generic over `gm.middleSubmodel`. -/
+  threads_gen : IsElemGeneric (threads s.generic) gm.middleSubmodel gm.threadsFilter
+
 /-- Statement 2 (`notes/forcing/eight-models/extensions.md`): for every
 `GoodCutModel s θ` containing the stage parameters and every actual
-`(S.iters 0).poset`-generic `G₀`, every tuple `x` of `n` distinct vertices
-in `c.X \ N` induces an `(S.iters n).poset`-generic filter `G_x` over
-`N := gm.middleSubmodel` extending `G₀ ∩ N` and evaluating the base tuple
-name to `x`. -/
-def HasIndGen (S : RemapStageData s c P_tag δ) (θ : ZFSet.{u}) : Prop :=
-  ∀ (gm : GoodCutModel s θ), δ ∈ gm.M₀ → S.kinds ∈ gm.M₀ →
-    (∀ n, S.books n ∈ gm.M₀) →
-    ∀ (G₀ : Set ZFSet.{u}), IsGeneric (S.iters 0).poset G₀ →
-      ∀ (n : ℕ) (x : ZFSet.{u}),
-        x ∈ tuples s.middle.carrier c.X (zfNat n) →
-        Distinct (zfNat n) x →
-        CaptureVertices.Avoids (zfNat n) x gm.middleSubmodel →
-        ∃ G_x : Set ZFSet.{u},
-          IsElemGeneric (S.iters n).poset gm.middleSubmodel G_x ∧
-          (∀ a ∈ (extraZeroLift s c n).P, a ∈ gm.middleSubmodel →
-            (ZFSet.pair a ∅ ∈ G_x ↔
-              On (zfNat n) x (apply (padRightEmbedLift s c 0 n).fn a) ∨
-              ∃ b ∈ (extraZeroLift s c n).P, On (zfNat n) x b ∧
-                (extraZeroLift s c n).Le b a)) ∧
-          (∀ p ∈ (S.iters 0).poset.P, p ∈ gm.middleSubmodel →
-            (p ∈ G₀ ↔ ∃ q ∈ G_x,
-              (S.iters n).poset.Le q (apply (S.emb 0 n).fn p)))
+`(S.iters 0).poset`-generic `G₀`, there exists a countable forbidden set
+`V₀ ⊆ c.X` in `s.middle` (covering the vertices touched by `G₀` on `δ ∩ N`)
+such that every tuple `x` of `n` distinct vertices in `c.X \ (N ∪ V₀)`
+induces an `(S.iters n).poset`-generic filter `G_x ∈ s.middle[G₀]` over
+`N := gm.middleSubmodel` extending `G₀ ∩ N` and matching `On (zfNat n) x`
+on base conditions. -/
+def IndGenAt (S : RemapStageData s c P_tag δ) {θ : ZFSet.{u}}
+    (gm : GoodCutModel s θ) (G₀ : Set ZFSet.{u})
+    (hG₀ : IsGeneric (S.iters 0).poset G₀) (V₀ : ZFSet.{u}) : Prop :=
+  ∀ (n : ℕ) (x : ZFSet.{u}),
+    x ∈ tuples s.middle.carrier c.X (zfNat n) →
+    Distinct (zfNat n) x →
+    CaptureVertices.Avoids (zfNat n) x gm.middleSubmodel →
+    CaptureVertices.Avoids (zfNat n) x V₀ →
+    ∃ G_x : Set ZFSet.{u},
+      (∃ g ∈ (s.middle.extend (S.iters 0).poset hG₀).carrier,
+        ∀ p, p ∈ G_x ↔ p ∈ g) ∧
+      IsElemGeneric (S.iters n).poset gm.middleSubmodel G_x ∧
+      MatchesBase S n gm.middleSubmodel x G_x ∧
+      (∀ p ∈ (S.iters 0).poset.P, p ∈ gm.middleSubmodel →
+        (p ∈ G₀ ↔ ∃ q ∈ G_x,
+          (S.iters n).poset.Le q (apply (S.emb 0 n).fn p)))
 
-/-- Statement 3 (`notes/forcing/eight-models/extensions.md`): for every
-`GoodCutModel s θ` containing the stage parameters, every `n, k : ℕ`, every
-condition `q ∈ (S.iters (n + k)).poset.P ∩ N`, and every distinct tuple
-`x ∈ tuples s.middle c.X n` avoiding `N`, if the induced generic `G_x`
-contains every `r ∈ (S.iters n).poset.P ∩ N` whose `S.emb n k`-extensions
-are all compatible with `q`, then outside every countable `E₀ ⊆ c.X` in
-`s.middle` there exists a distinct `k`-tuple `y` avoiding `E₀ ∪ N ∪ ran x`
-whose induced generic `G_{xy}` contains `q`. -/
-def HasElemExt (S : RemapStageData s c P_tag δ) (θ : ZFSet.{u}) : Prop :=
-  ∀ (gm : GoodCutModel s θ), δ ∈ gm.M₀ → S.kinds ∈ gm.M₀ →
-    (∀ n, S.books n ∈ gm.M₀) →
-    ∀ (G₀ : Set ZFSet.{u}), IsGeneric (S.iters 0).poset G₀ →
-      ∀ (n k : ℕ) (q : ZFSet.{u}),
-        q ∈ (S.iters (n + k)).poset.P → q ∈ gm.middleSubmodel →
-        ∀ (x : ZFSet.{u}),
-          x ∈ tuples s.middle.carrier c.X (zfNat n) →
-          Distinct (zfNat n) x →
-          CaptureVertices.Avoids (zfNat n) x gm.middleSubmodel →
-          ∀ (G_x : Set ZFSet.{u}),
-            IsElemGeneric (S.iters n).poset gm.middleSubmodel G_x →
-            (∀ r ∈ (S.iters n).poset.P, r ∈ gm.middleSubmodel →
-              (∀ z ∈ (S.iters n).poset.P, (S.iters n).poset.Le z r →
-                (S.iters (n + k)).poset.Compat (apply (S.emb n k).fn z) q) →
-              r ∈ G_x) →
-            ∀ E₀ ∈ s.middle.carrier, E₀ ⊆ c.X → IsCountableIn s.middle.carrier E₀ →
-              ∃ y ∈ tuples s.middle.carrier c.X (zfNat k),
-                Distinct (zfNat k) y ∧
-                CaptureVertices.Avoids (zfNat k) y E₀ ∧
-                CaptureVertices.Avoids (zfNat k) y gm.middleSubmodel ∧
-                (∀ i ∈ zfNat n, ∀ j ∈ zfNat k, apply x i ≠ apply y j) ∧
-                ∃ G_xy : Set ZFSet.{u},
-                  IsElemGeneric (S.iters (n + k)).poset gm.middleSubmodel G_xy ∧
-                  q ∈ G_xy ∧
-                  ExtendsElem S n k gm.middleSubmodel G_x G_xy
+/-- Statement 2 predicate at stage `S`. -/
+def HasIndGen (S : RemapStageData s c P_tag δ) (θ : ZFSet.{u}) : Prop :=
+  ∀ (gm : GoodCutModel s θ), ModelParams S gm →
+    ∀ (G₀ : Set ZFSet.{u}) (hG₀ : IsGeneric (S.iters 0).poset G₀),
+      ∃ V₀ ∈ s.middle.carrier, V₀ ⊆ c.X ∧ IsCountableIn s.middle.carrier V₀ ∧
+        IndGenAt S gm G₀ hG₀ V₀
+
+/-- Statement 3 body relative to a countable forbidden set `V₀ ⊆ c.X` in
+`s.middle` (matching `IndGenAt`). -/
+def ElemExtAt (S : RemapStageData s c P_tag δ) {θ : ZFSet.{u}}
+    (gm : GoodCutModel s θ) (V₀ : ZFSet.{u}) : Prop :=
+  ∀ (n k : ℕ) (q : ZFSet.{u}),
+    q ∈ (S.iters (n + k)).poset.P → q ∈ gm.middleSubmodel →
+    ∀ (x : ZFSet.{u}),
+      x ∈ tuples s.middle.carrier c.X (zfNat n) →
+      Distinct (zfNat n) x →
+      CaptureVertices.Avoids (zfNat n) x gm.middleSubmodel →
+      CaptureVertices.Avoids (zfNat n) x V₀ →
+      ∀ (G_x : Set ZFSet.{u}),
+        IsElemGeneric (S.iters n).poset gm.middleSubmodel G_x →
+        MatchesBase S n gm.middleSubmodel x G_x →
+        (∀ r ∈ (S.iters n).poset.P, r ∈ gm.middleSubmodel →
+          (∀ z ∈ (S.iters n).poset.P, (S.iters n).poset.Le z r →
+            (S.iters (n + k)).poset.Compat (apply (S.emb n k).fn z) q) →
+          r ∈ G_x) →
+        ∀ E₀ ∈ s.middle.carrier, E₀ ⊆ c.X → IsCountableIn s.middle.carrier E₀ →
+          ∃ y ∈ tuples s.middle.carrier c.X (zfNat k),
+            Distinct (zfNat k) y ∧
+            CaptureVertices.Avoids (zfNat k) y E₀ ∧
+            CaptureVertices.Avoids (zfNat k) y gm.middleSubmodel ∧
+            CaptureVertices.Avoids (zfNat k) y V₀ ∧
+            (∀ i ∈ zfNat n, ∀ j ∈ zfNat k, apply x i ≠ apply y j) ∧
+            ∃ G_xy : Set ZFSet.{u},
+              IsElemGeneric (S.iters (n + k)).poset gm.middleSubmodel G_xy ∧
+              MatchesBase S (n + k) gm.middleSubmodel (concatTuple n k x y) G_xy ∧
+              q ∈ G_xy ∧
+              ExtendsElem S n k gm.middleSubmodel G_x G_xy
+
+/-- Combined Statements 2 & 3 with a shared countable forbidden set
+`V₀ ⊆ c.X` in `s.middle` covering the vertices touched by `G₀` on `δ ∩ N`. -/
+def HasIndExt (S : RemapStageData s c P_tag δ) (θ : ZFSet.{u}) : Prop :=
+  ∀ (gm : GoodCutModel s θ), ModelParams S gm →
+    ∀ (G₀ : Set ZFSet.{u}) (hG₀ : IsGeneric (S.iters 0).poset G₀),
+      ∃ V₀ ∈ s.middle.carrier, V₀ ⊆ c.X ∧ IsCountableIn s.middle.carrier V₀ ∧
+        IndGenAt S gm G₀ hG₀ V₀ ∧ ElemExtAt S gm V₀
 
 /-- The full inductive state at cut `δ ⊆ s.base.κ` for the `2 Q S` recursion. -/
 structure IndExtState (s : WideSource.{u}) (c : Construction s.ground.carrier)
@@ -227,10 +278,8 @@ structure IndExtState (s : WideSource.{u}) (c : Construction s.ground.carrier)
   localizes : ∀ (G₀ : Set ZFSet.{u}) (hG₀ : IsGeneric (stage.iters 0).poset G₀),
     LocalizesIn (widths s.middle.carrier) (Bound s.middle.carrier) s.middle.carrier
       (s.middle.extend (stage.iters 0).poset hG₀).carrier
-  /-- Statement 2: induced generics over `GoodCutModel`. -/
-  ind_gen : HasIndGen stage θ
-  /-- Statement 3: elementary extension property over `GoodCutModel`. -/
-  elem_ext : HasElemExt stage θ
+  /-- Statements 2 & 3 over `GoodCutModel` with a shared countable forbidden set `V₀`. -/
+  ind_ext : HasIndExt stage θ
 
 /-! ### 3. Base case `δ = ∅`: `TowerRO.zero` and `IndExtState.zero` -/
 
