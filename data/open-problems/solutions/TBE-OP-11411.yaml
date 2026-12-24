@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11411
+resolution: proved
+date: '2026-12-23'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RecordedSpaceWitnesses.rankedTriple0654
+notes: >-
+  The graph on a countable dense subset of the Cantor spike space is Hausdorff and path connected,
+  hence arc connected, and it has a countable dispersion set. Its vertices form a closed copy of
+  the Cantor spike space, which is not countably metacompact, so the graph is not subparacompact.
+  The proof uses no hypothesis beyond ZFC. The witness was already in the library. Not claimed as
+  new.
+points: 10

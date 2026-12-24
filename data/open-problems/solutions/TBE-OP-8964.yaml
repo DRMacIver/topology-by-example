@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8964
+resolution: proved
+date: '2026-12-23'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude
+lean_declaration: TopologyByExample.OpenProblems.Solutions.RecordedSpaceWitnesses.curated100Frontier8964
+notes: >-
+  The scattered rank space with two fibres collapsed is perfectly normal and not totally
+  separated. Its countable subsets are closed, so its convergent sequences are eventually
+  constant. The proof uses no hypothesis beyond ZFC. The witness was already in the library. Not
+  claimed as new.
+points: 10
