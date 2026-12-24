@@ -383,7 +383,7 @@ set_option linter.longDeclaration false in
 /-- Helper: splice an optional old `BorelTable` (on `InSliceUpTo n`), a fresh
 `BorelTable` `T_base` (on slice `m`), and a top-cone check-pool name `b₀`
 (outside both) into a single `BorelTable` on `entries M.carrier true`. -/
-private theorem splice_borel_core {M : CTM.{u}} {P : ForcingPoset M.carrier}
+theorem splice_borel_core {M : CTM.{u}} {P : ForcingPoset M.carrier}
     {X l B g T_base b₀ : ZFSet.{u}} (P_tag : TagPartition M)
     (cone : BorelConeName P X l B)
     (hl0 : (∅ : ZFSet.{u}) ∈ l)
@@ -410,6 +410,7 @@ private theorem splice_borel_core {M : CTM.{u}} {P : ForcingPoset M.carrier}
         val G (oldMap (ZFSet.pair r ξ)) ∈ val G (apply g r))
     (hdisj : ∀ η ∈ aleph1In M.carrier, ¬ useOld (P_tag.sliceTag m η)) :
     ∃ T, BorelTable P X l B T ∧
+      ZFSet.IsFunc (entries M.carrier true) (checkPool M P (tuples M.carrier X l)) T ∧
       (∀ r ∈ aleph1In M.carrier, ∀ ξ ∈ aleph1In M.carrier, useOld ξ →
         apply T (ZFSet.pair r ξ) = oldMap (ZFSet.pair r ξ)) ∧
       (∀ r ∈ aleph1In M.carrier, ∀ η ∈ aleph1In M.carrier,
@@ -567,6 +568,6 @@ private theorem splice_borel_core {M : CTM.{u}} {P : ForcingPoset M.carrier}
     refine ⟨P_tag.sliceTag m ζ₀, P_tag.sliceTag_mem m hζ₀, fun G hg ↦ ?_⟩
     rw [hT_sl r hre ζ₀ hζ₀, hζ₀_eq G hg, hc_val G hg]
   exact ⟨T, ⟨cone, hTm, isFunction_of_isFunc hTf, hT_in_checks, hT_name,
-    hT_cond, hT_entry, hT_meet⟩, hT_old, hT_sl, hT_top⟩
+    hT_cond, hT_entry, hT_meet⟩, hTf, hT_old, hT_sl, hT_top⟩
 
 end TopologyByExample.Forcing.CaptureWideModels

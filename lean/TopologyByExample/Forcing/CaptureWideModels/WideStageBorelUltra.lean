@@ -411,7 +411,7 @@ def isBorelUltraReq : Requirement.{u} where
 
 /-- Translate `isBorelUltraReq.test` to `F₀ ⊆ F ∧ IsBorelUltra V X l B F`
 inside any transitive model with `X ∈ V`, `l ∈ ω`, `∅ ∈ l`, `X ⊆ ω^ω`. -/
-private theorem isBorelUltraReq_iff {V : Set ZFSet.{u}} [TransitiveModel V]
+theorem isBorelUltraReq_iff {V : Set ZFSet.{u}} [TransitiveModel V]
     {X l B F₀ F : ZFSet.{u}} (hx : X ∈ V) (hl : l ∈ ZFSet.omega.{u})
     (h0l : (∅ : ZFSet.{u}) ∈ l)
     (hreals : ∀ x ∈ X, x ∈ ZFSet.funs ZFSet.omega.{u} ZFSet.omega.{u})
