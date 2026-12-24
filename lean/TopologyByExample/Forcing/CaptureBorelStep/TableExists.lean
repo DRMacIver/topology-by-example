@@ -1200,9 +1200,11 @@ private theorem build_guide_table (cone : BorelConeName P X l B)
     (hsurj_f : ZFSet.IsFunc (aleph1In M.carrier) (progSpace M.carrier) surj)
     (hsurj_onto : ∀ prog ∈ progSpace M.carrier, ∃ ξ ∈ aleph1In M.carrier, apply surj ξ = prog) :
     ∃ T, BorelTable P X l B T ∧
-      ∀ G, ∀ _hg : IsGeneric P G, ∀ n ∈ aleph1In M.carrier, ∀ A,
+      (∀ G, ∀ _hg : IsGeneric P G, ∀ n ∈ aleph1In M.carrier, ∀ A,
         (∃ ξ ∈ aleph1In M.carrier, val G (apply T (ZFSet.pair n ξ)) = A) ↔
-          A ∈ val G (apply g n) := by
+          A ∈ val G (apply g n)) ∧
+      (∀ n ∈ aleph1In M.carrier, ∀ a ∈ P0 n,
+        ∃ ξ ∈ aleph1In M.carrier, apply T (ZFSet.pair n ξ) = a) := by
   let D := tuples M.carrier X l
   have hlv : l ∈ M.carrier := TransitiveModel.trans omega_mem cone.hl
   have hD : D ∈ M.carrier := tuples_mem _ cone.hx _ hlv
@@ -1302,11 +1304,9 @@ private theorem build_guide_table (cone : BorelConeName P X l B)
       exact (hgFil G hg n hn).inter_mem _ hQa _ hQb
     · rw [heq, hb₀_val G hg]
       exact (hgFil G hg n hn).top_mem
-  have hT_hits : ∀ G, ∀ hg : IsGeneric P G,
-      ∀ n ∈ aleph1In M.carrier, ∀ A ∈ val G (apply g n),
-      ∃ ξ ∈ aleph1In M.carrier, val G (apply T (ZFSet.pair n ξ)) = A := by
-    intro G hg n hn A hA
-    obtain ⟨a, ha, hval⟩ := (hP0_spec n hn).2.2.2 G hg A hA
+  have hT_p0 : ∀ n ∈ aleph1In M.carrier, ∀ a ∈ P0 n,
+      ∃ ξ ∈ aleph1In M.carrier, apply T (ZFSet.pair n ξ) = a := by
+    intro n hn a ha
     obtain ⟨hef, hei⟩ := hen_spec hn
     obtain ⟨hp, hs, hv, hd, happ⟩ := validDeriv_single (hP0_spec n hn).2.1 hef ha
     obtain ⟨ξ, hξ, hξp⟩ := hsurj_onto _ hp
@@ -1316,9 +1316,16 @@ private theorem build_guide_table (cone : BorelConeName P X l B)
       have hs_eq : s' = _ := validDeriv_unique hei hs' hs hv' hv
       subst hs_eq
       have hk_eq : k' = zfNat 0 := succ_inj_omega hk' (zfNat_mem_omega 0) (hdk'.symm.trans hd)
-      rw [heq, hk_eq, happ, hval]
+      rw [heq, hk_eq, happ]
     · exact (hno ⟨_, hs, hξp.symm ▸ hv⟩).elim
-  refine ⟨T, ⟨cone, hTmem, isFunction_of_isFunc hTfunc, ?_, ?_, ?_, ?_, ?_⟩, ?_⟩
+  have hT_hits : ∀ G, ∀ hg : IsGeneric P G,
+      ∀ n ∈ aleph1In M.carrier, ∀ A ∈ val G (apply g n),
+      ∃ ξ ∈ aleph1In M.carrier, val G (apply T (ZFSet.pair n ξ)) = A := by
+    intro G hg n hn A hA
+    obtain ⟨a, ha, hval⟩ := (hP0_spec n hn).2.2.2 G hg A hA
+    obtain ⟨ξ, hξ, heq⟩ := hT_p0 n hn a ha
+    exact ⟨ξ, hξ, heq ▸ hval⟩
+  refine ⟨T, ⟨cone, hTmem, isFunction_of_isFunc hTfunc, ?_, ?_, ?_, ?_, ?_⟩, ?_, hT_p0⟩
   · intro p hp; exact apply_mem_codomain hTfunc hp
   · intro p hp; exact isName_of_mem_checkPool ho hD (apply_mem_codomain hTfunc hp)
   · intro G hg p hp
@@ -1489,9 +1496,241 @@ theorem exists_borel_table_of_guides (cone : BorelConeName P X l B)
       exact (ZFSet.pair_inj.mp ((Classical.choose_spec hex).trans (hp_eq ▸ hpe))).2
     rw [hsnd, ← hp_eq]; exact ⟨hef, hei⟩
   obtain ⟨surj, hsurj_m, hsurj_f, hsurj_onto⟩ := exists_progSpace_surj (V := M.carrier)
-  exact build_guide_table cone hgFil hgCover hb₀ hb₀_val
+  obtain ⟨T, hT, hG, _⟩ := build_guide_table cone hgFil hgCover hb₀ hb₀_val
     (fun n hn ↦ let ⟨h1, h2, _, h4, h5⟩ := hP0_spec n hn; ⟨h1, h2, h4, h5⟩)
     (fun _ _ ↦ ZFSet.mem_insert b₀ _) (fun hn hp ↦ hP0Rel_iff hn hp) hEm hEr (fun _ ↦ rfl) hen_spec
     hsurj_m hsurj_f hsurj_onto
+  exact ⟨T, hT, hG⟩
+
+set_option linter.longDeclaration false in
+/-- Strengthened version of `exists_borel_table_of_guides` that additionally
+guarantees every `niceCodeNames` Borel code evaluating inside guide `n`
+appears at a single `G`-independent index `ξ ∈ aleph1In M.carrier`. -/
+theorem exists_borel_table_of_guides_code (cone : BorelConeName P X l B)
+    (hCH : CHIn M.carrier) (hsize : HasInjectionIn M.carrier P.P (aleph1In M.carrier))
+    (hl0 : (∅ : ZFSet.{u}) ∈ l)
+    (hreals : ∀ x ∈ X, x ∈ ZFSet.funs ZFSet.omega.{u} ZFSet.omega.{u})
+    (hgm : g ∈ M.carrier) (hgf : IsFunction g)
+    (hgdom : ∀ n ∈ aleph1In M.carrier, n ∈ dom g)
+    (hgName : ∀ n ∈ aleph1In M.carrier, Name P (apply g n))
+    (hgFil : ∀ G, ∀ _hg : IsGeneric P G, ∀ n ∈ aleph1In M.carrier,
+      BorelFilter (M.extend _ _hg).carrier X l (val G B) (val G (apply g n)))
+    (hgCover : ∀ G, ∀ _hg : IsGeneric P G, ∀ A ∈ (cone.poset _hg).P,
+      ∃ n ∈ aleph1In M.carrier, A ∈ val G (apply g n)) :
+    ∃ T, BorelTable P X l B T ∧
+      (∀ G, ∀ _hg : IsGeneric P G, ∀ n ∈ aleph1In M.carrier, ∀ A,
+        (∃ ξ ∈ aleph1In M.carrier, val G (apply T (ZFSet.pair n ξ)) = A) ↔
+          A ∈ val G (apply g n)) ∧
+      (∀ n ∈ aleph1In M.carrier, ∀ a ∈ niceCodeNames M.carrier P.P P.le l,
+        ∃ ξ ∈ aleph1In M.carrier, ∀ G, ∀ hg : IsGeneric P G,
+          ∀ A ∈ val G (apply g n),
+            HasEval (M.extend _ hg).carrier X l (val G a) A →
+              val G (apply T (ZFSet.pair n ξ)) = A) := by
+  let D := tuples M.carrier X l
+  have hlv : l ∈ M.carrier := TransitiveModel.trans omega_mem cone.hl
+  have hD : D ∈ M.carrier := tuples_mem _ cone.hx _ hlv
+  have hCP := checkPool_mem (M := M) (P := P) hD
+  have hκ := aleph1In_mem (M := M.carrier)
+  have hPm := P.P_mem
+  have ho : P.one = ∅ := cone.top
+  have hoM : P.one ∈ M.carrier := P.one_mem
+  obtain ⟨b₀, hb₀, hb₀_val⟩ := normalize_to_checkPool ho hD cone.bName (fun G hg ↦ by
+    have hsub : M.carrier ⊆ (M.extend P hg).carrier := subset_genericExtension P hg.one_mem
+    change val G B ⊆ tuples M.carrier X l
+    rw [← tuples_eq_ground cone.hx cone.hl hg]
+    exact borel_sub (hsub cone.hx) (hsub hlv) (mem_positives.mp (cone.pos G hg)).1)
+  have hb₀m : b₀ ∈ M.carrier := TransitiveModel.trans hCP hb₀
+  let P0 (n : ZFSet.{u}) : ZFSet.{u} := insert b₀ (filterPool0 P X l B (apply g n))
+  have hP0_spec (n : ZFSet.{u}) (hn : n ∈ aleph1In M.carrier) :
+      P0 n ∈ M.carrier ∧ P0 n ⊆ checkPool M P D ∧
+      HasInjectionIn M.carrier (P0 n) (aleph1In M.carrier) ∧
+      (∀ G, ∀ _hg : IsGeneric P G, ∀ a ∈ P0 n, val G a ∈ val G (apply g n)) ∧
+      (∀ G, ∀ _hg : IsGeneric P G, ∀ A ∈ val G (apply g n), ∃ a ∈ P0 n, val G a = A) := by
+    obtain ⟨hm, hsub, hsz, hmem, hcov⟩ :=
+      filterPool0_spec cone hCH hsize hl0 hreals (hgName n hn) (fun G hg ↦ hgFil G hg n hn)
+    have hP0eq : P0 n = {b₀} ∪ filterPool0 P X l B (apply g n) := by ext z; simp [P0]
+    refine ⟨insert_mem hb₀m hm,
+      fun z hz ↦ (ZFSet.mem_insert_iff.mp hz).elim (· ▸ hb₀) (hsub ·),
+      hP0eq ▸ size_union_aleph1 (singleton_mem hb₀m) hm (size_singleton_aleph1 hb₀m) hsz,
+      fun G hg a ha ↦ (ZFSet.mem_insert_iff.mp ha).elim
+        (fun h ↦ h ▸ hb₀_val G hg ▸ (hgFil G hg n hn).top_mem)
+        (hmem G hg a ·),
+      fun G hg A hA ↦ let ⟨a, ha, hv⟩ := hcov G hg A hA; ⟨a, ZFSet.mem_insert_of_mem _ ha, hv⟩⟩
+  let xl := opairName P.one (check ∅ X) (check ∅ l)
+  have hxlm : xl ∈ M.carrier :=
+    opairName_mem hoM (check_mem (empty_mem _) cone.hx) (check_mem (empty_mem _) hlv)
+  have hpow := powersetIn_mem hCP
+  have hprod_ck := prod_mem (checks_mem (empty_mem M.carrier) hD) hPm
+  let P0Rel (n p : ZFSet.{u}) : Prop :=
+    ∀ a' ∈ checkPool M P D,
+      a' ∈ p ↔ a' = b₀ ∨ ∃ a ∈ niceCodeNames M.carrier P.P P.le l,
+        ∃ bf ∈ M.carrier,
+          (∃ fn ∈ M.carrier, ZFSet.pair n fn ∈ g ∧ bf = opairName P.one B fn) ∧
+        ∀ z ∈ ZFSet.prod (checks ∅ D) P.P,
+          z ∈ a' ↔ ∃ t ∈ D, ∃ q ∈ P.P, z = ZFSet.pair (check ∅ t) q ∧
+            evalFilterTest.Forced M.carrier P.P P.le q (check ∅ t) a xl bf
+  have hP0Rel_def : Definable2 M.carrier P0Rel :=
+    def_p0Rel hD hlv hgm hb₀m hxlm cone.bName.mem hoM
+  have hP0Rel_iff {n p : ZFSet.{u}} (hn : n ∈ aleph1In M.carrier)
+      (hp : p ∈ powersetIn M.carrier (checkPool M P D)) : P0Rel n p ↔ p = P0 n := by
+    obtain ⟨-, hpsub⟩ := (mem_powersetIn hCP).mp hp
+    have hP0sub := (hP0_spec n hn).2.1
+    have hfn_eq {bf : ZFSet.{u}} :
+        (∃ fn ∈ M.carrier, ZFSet.pair n fn ∈ g ∧ bf = opairName P.one B fn) ↔
+          bf = opairName P.one B (apply g n) := by
+      constructor
+      · rintro ⟨fn, -, hpair, rfl⟩; rw [apply_eq_of_mem hgf hpair]
+      · rintro rfl; exact ⟨apply g n, (hgName n hn).mem, pair_apply_mem hgf (hgdom n hn), rfl⟩
+    constructor
+    · intro hrel
+      refine ZFSet.ext fun a' ↦ ⟨fun ha' ↦ ?_, fun ha' ↦ ?_⟩
+      · have haCP := hpsub ha'
+        rcases (hrel a' haCP).mp ha' with rfl | ⟨a, ha, bf, -, hbf, hmem⟩
+        · exact ZFSet.mem_insert a' _
+        · rw [hfn_eq.mp hbf] at hmem
+          refine ZFSet.mem_insert_of_mem b₀ ?_
+          dsimp only [filterPool0]
+          refine ZFSet.mem_sep.mpr ⟨haCP, a, ha, ?_⟩
+          have hsub_a' : a' ⊆ ZFSet.prod (checks ∅ D) P.P :=
+            ((mem_powersetIn hprod_ck).mp haCP).2
+          exact ZFSet.ext fun z ↦ ⟨fun hz ↦ ZFSet.mem_sep.mpr ⟨hsub_a' hz,
+            (hmem z (hsub_a' hz)).mp hz⟩, fun hz ↦ (hmem z (ZFSet.mem_sep.mp hz).1).mpr
+              (ZFSet.mem_sep.mp hz).2⟩
+      · have haCP := hP0sub ha'
+        refine (hrel a' haCP).mpr ?_
+        rcases ZFSet.mem_insert_iff.mp ha' with rfl | ha''
+        · exact .inl rfl
+        · right
+          dsimp only [filterPool0] at ha''
+          obtain ⟨-, a, ha, rfl⟩ := ZFSet.mem_sep.mp ha''
+          exact ⟨a, ha, opairName P.one B (apply g n),
+            opairName_mem hoM cone.bName.mem (hgName n hn).mem, hfn_eq.mpr rfl,
+            fun z hzp ↦ ZFSet.mem_sep.trans (and_iff_right hzp)⟩
+    · rintro rfl a' haCP
+      dsimp only [P0, filterPool0]
+      rw [ZFSet.mem_insert_iff]
+      refine or_congr Iff.rfl ?_
+      rw [ZFSet.mem_sep, and_iff_right haCP]
+      constructor
+      · rintro ⟨a, ha, rfl⟩
+        exact ⟨a, ha, opairName P.one B (apply g n),
+          opairName_mem hoM cone.bName.mem (hgName n hn).mem, hfn_eq.mpr rfl,
+          fun z hzp ↦ ZFSet.mem_sep.trans (and_iff_right hzp)⟩
+      · rintro ⟨a, ha, bf, -, hbf, hmem⟩
+        rw [hfn_eq.mp hbf] at hmem
+        refine ⟨a, ha, ZFSet.ext fun z ↦ ?_⟩
+        have hsub_a' : a' ⊆ ZFSet.prod (checks ∅ D) P.P :=
+          ((mem_powersetIn hprod_ck).mp haCP).2
+        exact ⟨fun hz ↦ ZFSet.mem_sep.mpr ⟨hsub_a' hz, (hmem z (hsub_a' hz)).mp hz⟩,
+          fun hz ↦ (hmem z (ZFSet.mem_sep.mp hz).1).mpr (ZFSet.mem_sep.mp hz).2⟩
+  let Eamb := ZFSet.prod (powersetIn M.carrier (checkPool M P D))
+    (powersetIn M.carrier (ZFSet.prod (checkPool M P D) (aleph1In M.carrier)))
+  have hEamb : Eamb ∈ M.carrier := prod_mem hpow (powersetIn_mem (prod_mem hCP hκ))
+  let ER (n pe : ZFSet.{u}) : Prop :=
+    ∃ p ∈ powersetIn M.carrier (checkPool M P D),
+      ∃ e ∈ powersetIn M.carrier (ZFSet.prod (checkPool M P D) (aleph1In M.carrier)),
+        pe = ZFSet.pair p e ∧ P0Rel n p ∧ ZFSet.IsFunc p (aleph1In M.carrier) e ∧
+        ∀ a₁ ∈ p, ∀ a₂ ∈ p, ∀ ξ ∈ aleph1In M.carrier,
+          ZFSet.pair a₁ ξ ∈ e → ZFSet.pair a₂ ξ ∈ e → a₁ = a₂
+  have hER : Definable2 M.carrier ER := def_guideER hD hP0Rel_def
+  obtain ⟨E, hEm, -, hEr⟩ := exists_selector_of_definable hκ hEamb hER fun n hn ↦ by
+    obtain ⟨hpm, hpsub, ⟨e, hem, hef, hei⟩, -, -⟩ := hP0_spec n hn
+    have hppow : P0 n ∈ powersetIn M.carrier (checkPool M P D) :=
+      (mem_powersetIn hCP).mpr ⟨hpm, hpsub⟩
+    have hepow : e ∈ powersetIn M.carrier (ZFSet.prod (checkPool M P D) (aleph1In M.carrier)) :=
+      (mem_powersetIn (prod_mem hCP hκ)).mpr ⟨hem, fun z hz ↦ by
+        obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hef.1 hz)
+        exact ZFSet.pair_mem_prod.mpr ⟨hpsub hx, hy⟩⟩
+    exact ⟨ZFSet.pair (P0 n) e, ZFSet.pair_mem_prod.mpr ⟨hppow, hepow⟩,
+      P0 n, hppow, e, hepow, rfl, (hP0Rel_iff hn hppow).mpr rfl, hef, hei⟩
+  let en (n : ZFSet.{u}) : ZFSet.{u} :=
+    let _ := Classical.propDecidable (∃ e, ZFSet.pair (P0 n) e = apply E n)
+    if h : ∃ e, ZFSet.pair (P0 n) e = apply E n then Classical.choose h else ∅
+  have hen_spec {n : ZFSet.{u}} (hn : n ∈ aleph1In M.carrier) :
+      ZFSet.IsFunc (P0 n) (aleph1In M.carrier) (en n) ∧
+      ∀ a₁ ∈ P0 n, ∀ a₂ ∈ P0 n, ∀ ξ ∈ aleph1In M.carrier,
+        ZFSet.pair a₁ ξ ∈ en n → ZFSet.pair a₂ ξ ∈ en n → a₁ = a₂ := by
+    obtain ⟨p, hpp, e, -, hpe, hrel, hef, hei⟩ := hEr n hn
+    have hp_eq : p = P0 n := (hP0Rel_iff hn hpp).mp hrel
+    have hex : ∃ e', ZFSet.pair (P0 n) e' = apply E n := ⟨e, hp_eq ▸ hpe.symm⟩
+    have hsnd : en n = e := by
+      dsimp only [en]; rw [dite_eq_left hex]
+      exact (ZFSet.pair_inj.mp ((Classical.choose_spec hex).trans (hp_eq ▸ hpe))).2
+    rw [hsnd, ← hp_eq]; exact ⟨hef, hei⟩
+  obtain ⟨surj, hsurj_m, hsurj_f, hsurj_onto⟩ := exists_progSpace_surj (V := M.carrier)
+  obtain ⟨T, hT, hG, hT_p0⟩ := build_guide_table cone hgFil hgCover hb₀ hb₀_val
+    (fun n hn ↦ let ⟨h1, h2, _, h4, h5⟩ := hP0_spec n hn; ⟨h1, h2, h4, h5⟩)
+    (fun _ _ ↦ ZFSet.mem_insert b₀ _) (fun hn hp ↦ hP0Rel_iff hn hp) hEm hEr (fun _ ↦ rfl) hen_spec
+    hsurj_m hsurj_f hsurj_onto
+  refine ⟨T, hT, hG, fun n hn a ha ↦ ?_⟩
+  let bf := opairName P.one B (apply g n)
+  let decA := ZFSet.sep (fun z ↦ ∃ t ∈ D, ∃ q ∈ P.P,
+    z = ZFSet.pair (check ∅ t) q ∧
+      evalFilterTest.Forced M.carrier P.P P.le q (check ∅ t) a xl bf)
+    (ZFSet.prod (checks ∅ D) P.P)
+  have hNC := niceCodeNames_mem P.P_mem P.le_mem hlv
+  have hbfN : Name P bf := ⟨opairName_mem hoM cone.bName.mem (hgName n hn).mem,
+    opairName_isName P.one_mem_P cone.bName.isName (hgName n hn).isName⟩
+  have hxlN : Name P xl := ⟨hxlm,
+    opairName_isName P.one_mem_P (check_name ho cone.hx).isName (check_name ho hlv).isName⟩
+  have hdec_m : decA ∈ M.carrier := by
+    have hck : Definable2 M.carrier (fun c t ↦ c = check ∅ t) :=
+      ((definable2_check (M := M.carrier) (empty_mem M.carrier)).reindex
+        (fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl
+    have hcm : ∀ x ∈ M.carrier, check ∅ x ∈ M.carrier :=
+      fun _ hx ↦ check_mem (empty_mem M.carrier) hx
+    have hf2 : Definable2 M.carrier
+        (fun p t ↦ evalFilterTest.Forced M.carrier P.P P.le p (check ∅ t) a xl bf) :=
+      evalFilterTest.forced_term (.const hPm) (.const P.le_mem) (.var 0)
+        (check_term (.var 1)) (.const (TransitiveModel.trans hNC ha))
+        (.const hxlm) (.const hbfN.mem)
+    exact sep_mem_of_definable (by zfdef [hck, hcm, hf2]) hprod_ck
+  have hdec_in : decA ∈ P0 n := by
+    dsimp only [P0, filterPool0]
+    exact ZFSet.mem_insert_of_mem b₀ (ZFSet.mem_sep.mpr
+      ⟨(mem_powersetIn hprod_ck).mpr ⟨hdec_m, ZFSet.sep_subset⟩, a, ha, rfl⟩)
+  obtain ⟨ξ, hξ, heq⟩ := hT_p0 n hn decA hdec_in
+  refine ⟨ξ, hξ, fun G hg A hAF hAE ↦ ?_⟩
+  rw [heq]
+  have h0 : (∅ : ZFSet.{u}) ∈ G := ho ▸ hg.one_mem
+  have hsub : M.carrier ⊆ (M.extend P hg).carrier := subset_genericExtension P hg.one_mem
+  have haN : Name P a := niceCodeName_isName ho hlv ha
+  have hxlV : val G xl = ZFSet.pair X l := by
+    rw [val_opairName hg.one_mem, val_check h0, val_check h0]
+  have hbfV : val G bf = ZFSet.pair (val G B) (val G (apply g n)) :=
+    val_opairName hg.one_mem B (apply g n)
+  have hAD : A ⊆ D := by
+    have hBsub : val G B ⊆ D := by
+      change val G B ⊆ tuples M.carrier X l
+      rw [← tuples_eq_ground cone.hx cone.hl hg]
+      exact borel_sub (hsub cone.hx) (hsub hlv) (mem_positives.mp (cone.pos G hg)).1
+    exact ((hgFil G hg n hn).sub A hAF).2.trans hBsub
+  refine ZFSet.ext fun t ↦ ⟨fun ht ↦ ?_, fun ht ↦ ?_⟩
+  · obtain ⟨c, p, hcp, hpG, hct⟩ := Forcing.mem_val.mp ht
+    obtain ⟨-, t₀, ht₀, p₀, hp₀, hpair, hf⟩ := ZFSet.mem_sep.mp hcp
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hpair
+    have htt : t = t₀ := hct.symm.trans (val_check h0 t₀)
+    subst htt
+    have htest := (evalFilterTest.forced_iff
+      (check_name ho (TransitiveModel.trans hD ht₀)) haN hxlN hbfN hp₀).mp hf G hg hpG
+    obtain ⟨X', -, l', -, B', -, F', -, hxl', hbf', hdisj⟩ := htest
+    rw [hxlV] at hxl'; rw [hbfV] at hbf'
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hxl'
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hbf'
+    rw [val_check h0] at hdisj
+    rcases hdisj with ⟨A', -, hA'E, htA'⟩ | ⟨hno, -⟩
+    · exact hAE.unique hA'E ▸ htA'
+    · exact (hno ⟨A, hAF, hAE⟩).elim
+  · have htD := hAD ht
+    have hc := check_name ho (TransitiveModel.trans hD htD)
+    have htest : evalFilterTest.test (M.extend _ hg).carrier
+        (val G (check ∅ t)) (val G a) (val G xl) (val G bf) :=
+      ⟨X, hsub cone.hx, l, hsub hlv, val G B, cone.bName.value hg,
+        val G (apply g n), (hgName n hn).value hg, hxlV, hbfV,
+        .inl ⟨A, hAF, hAE, (val_check h0 t).symm ▸ ht⟩⟩
+    obtain ⟨p, hpG, hf⟩ := (evalFilterTest.truth hc haN hxlN hbfN hg).mp htest
+    exact Forcing.mem_val.mpr ⟨check ∅ t, p, ZFSet.mem_sep.mpr
+      ⟨ZFSet.pair_mem_prod.mpr ⟨mem_checks.mpr ⟨t, htD, rfl⟩, hg.subset hpG⟩,
+        t, htD, p, hg.subset hpG, rfl, hf⟩, hpG, val_check h0 t⟩
 
 end TopologyByExample.Forcing.CaptureBorelStep
