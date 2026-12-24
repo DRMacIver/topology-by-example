@@ -266,6 +266,13 @@ def borelConeAlg (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V) (hsec : Sections 
   pos_empty _ _ hp := by
     obtain ⟨z, _, _, _, hz⟩ := hp ∅ (empty_mem V) (ZFSet.empty_subset _) isCountableIn_empty
     exact ZFSet.notMem_empty _ (ZFSet.mem_sep.mp hz).2
+  pos_congr := fun m R₁ R₂ x _ hiff ↦ by
+    have hEq : ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R₁) B =
+        ZFSet.sep (fun z ↦ concatTuple m l x z ∈ R₂) B :=
+      ZFSet.ext fun z ↦ by
+        simp only [ZFSet.mem_sep]
+        exact and_congr_right fun hzB ↦ hiff z (hBsub hzB)
+    rw [hEq]
   pos_borel m R hR := by
     obtain ⟨D₀, hD₀m, hD₀X, hD₀c, hext⟩ := hpos_ext m R hR
     exact positive_fiber_borel_of_ext hx hreals hsec hD₀m hD₀X hD₀c hR hext

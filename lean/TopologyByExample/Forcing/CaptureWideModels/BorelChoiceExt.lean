@@ -515,6 +515,10 @@ structure BorelChoiceAlg (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u})
     pos m (R₁ ∪ R₂) x → pos m R₁ x ∨ pos m R₂ x
   /-- Empty set is never positive. -/
   pos_empty : ∀ m x, ¬ pos m ∅ x
+  /-- Congruence on tuples extending the parameter `x`. -/
+  pos_congr : ∀ m R₁ R₂ x, x ∈ tuples V X (zfNat m) →
+    (∀ z ∈ tuples V X (zfNat ext), concatTuple m ext x z ∈ R₁ ↔ concatTuple m ext x z ∈ R₂) →
+    (pos m R₁ x ↔ pos m R₂ x)
   /-- Positivity of a Borel relation is Borel in the parameters. -/
   pos_borel : ∀ m R, R ∈ borel V X (zfNat (m + ext)) →
     ZFSet.sep (pos m R) (tuples V X (zfNat m)) ∈ borel V X (zfNat m)
@@ -535,6 +539,12 @@ def powersetAlg (hx : X ∈ V) {D : ZFSet.{u}}
   pos_union _ _ _ _ _ _ _ := fun ⟨d, hd, hm⟩ ↦
     (ZFSet.mem_union.mp hm).elim (fun h ↦ .inl ⟨d, hd, h⟩) (fun h ↦ .inr ⟨d, hd, h⟩)
   pos_empty _ _ := fun ⟨_, _, hm⟩ ↦ ZFSet.notMem_empty _ hm
+  pos_congr := fun m R₁ R₂ x hxt hiff ↦ exists_congr fun d ↦ and_congr_right fun hd ↦ by
+    have h1 : snocTuple m x d = concatTuple m 1 x (zfFinSeq 1 fun _ ↦ d) :=
+      snocTuple_eq_concatTuple hx hxt (hDX hd)
+    rw [h1]
+    exact hiff (zfFinSeq 1 fun _ ↦ d)
+      ((mem_tuples hx (zfNat_mem_omega 1)).mpr (tuple_func fun _ ↦ hDX hd))
   pos_borel m R hR := by
     have hBm := borel_mem _ hx _ (zfNat_mem_V' m)
     have hTm := tuples_mem _ hx _ (zfNat_mem_V' m)
