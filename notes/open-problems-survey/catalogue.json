@@ -51011,7 +51011,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 1.12, p. 683",
       "axioms_or_forcing_note": "Consistency (an affirmative answer implies a positive answer to Question 1.11).",
-      "status_notes": "The statement follows the printed decomposition in Question 1.12. Its topological conjunct admits the one-point compactification of an uncountable discrete space as a counterexample, with the added point as B. A further hypothesis from the surrounding discussion of Σ⁰ω universals may have been intended. Issue #46 reported the same counterexample: the statement as encoded is refuted in ZFC, so a hypothesis of Question 1.12 appears to have been lost. The missing hypothesis has not been recovered from the source here; until it is, the declaration does not express an open question.",
+      "status_notes": "The statement follows the printed decomposition in Question 1.12. Its topological conjunct admits the one-point compactification of an uncountable discrete space as a counterexample, with the added point as B. A further hypothesis from the surrounding discussion of Σ⁰ω universals may have been intended. Issue #46 reported the same counterexample: the statement as encoded is refuted in ZFC, so the declaration does not express an open question. Pull request #1741 (23 December 2026) reports, from a comparison with the source, that the statement agrees with Question 1.12 as printed (Ch. 63, p. 683). On that report no hypothesis was lost in transcription. The intended one has not been identified, and the comparison was not repeated here.",
       "rank": 1707,
       "id": "TBE-OP-1707"
     },
@@ -87091,7 +87091,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 7, Question 58, p. 18",
       "axioms_or_forcing_note": "Van Douwen constructed a strictly decreasing chain of length c with singleton intersection in ZFC, which settles length omega_1 under CH and in every model where c has cofinality omega_1. Open for length omega_1 in ZFC.",
-      "status_notes": "Open in 2025 (Hart-van Mill Question 58; 1990 Question 73). Lean statement corrected 2026-12-18 (reported in issue #46): it asked for the consistency of ¬CH together with such an ω₁-chain, which follows from van Douwen's chain of length 𝔠 in any model with cf(𝔠) = ω₁ < 𝔠 (a cofinal ω₁-subchain has the same intersection); it now asks whether such an ω₁-chain exists in ZFC, the length ω₁ case of Question 58 (the source's wording was not re-checked here).",
+      "status_notes": "Open in 2025 (Hart-van Mill Question 58; 1990 Question 73). Lean statement corrected 2026-12-18 (reported in issue #46): it asked for the consistency of ¬CH together with such an ω₁-chain, which follows from van Douwen's chain of length 𝔠 in any model with cf(𝔠) = ω₁ < 𝔠 (a cofinal ω₁-subchain has the same intersection); it now asks whether such an ω₁-chain exists in ZFC, the length ω₁ case of Question 58. Pull request #1741 (23 December 2026) reports, from a comparison with the source not repeated here, that the printed question (p. 18; p. 118 of the 1990 list) asks for which cardinals κ there is a strictly decreasing κ-chain of copies of βℕ in ℕ* whose intersection is a single point.",
       "rank": 2995,
       "id": "TBE-OP-2995"
     },
@@ -117824,7 +117824,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section e-13, p. 273",
       "axioms_or_forcing_note": "Open in ZFC; for kappa = omega, Gruenhage and Junnila proved M3 = M2, whereas the uncountable regular cardinal analogue remains open.",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open).",
+      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): the definitions of omega_mu-stratifiable and omega_mu-Nagata spaces did not involve the cardinal beyond the index set, so every metric space qualified for every kappa (the real line refuted TBE-OP-4436 and TBE-OP-4543); both now require omega_mu-additivity (intersections of fewer than kappa open sets are open). Pull request #1741 (23 December 2026) reports, from a comparison with the source not repeated here, that the Encyclopedia of General Topology (e-13, pp. 281–282) also leaves open whether the additivity condition can be dropped, and defines variants of M₁, M₂ and M₃ over ω_μ using linearly closure-preserving families, which are not encoded here.",
       "rank": 4096,
       "id": "TBE-OP-4102"
     },

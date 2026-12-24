@@ -19,7 +19,7 @@
     a locally connected zero-dimensional space every component is open and lies in
     every open set around its points, so the space is a disjoint sum of indiscrete
     spaces. Without them π-Base''s projection allows five more combinations, all zero-dimensional
-    and not T₀; an upstream report is the owner''s decision.'
+    and not T₀.'
 - slice: connectedness
   source: pi-base
   kind: citation
@@ -34,7 +34,7 @@
     indiscrete; in a locally connected zero-dimensional space every component is open
     and lies in every open set around its points, so the space is a disjoint sum of
     indiscrete spaces. Without them π-Base''s projection allows five more combinations,
-    all zero-dimensional and not T₀; an upstream report is the owner''s decision.'
+    all zero-dimensional and not T₀.'
 - slice: connectedness
   source: pi-base
   kind: clause
@@ -49,8 +49,7 @@
     a clopen base makes it indiscrete; in a locally connected zero-dimensional space
     every component is open and lies in every open set around its points, so the space
     is a disjoint sum of indiscrete spaces. Without them π-Base''s projection allows
-    five more combinations, all zero-dimensional and not T₀; an upstream report is
-    the owner''s decision.'
+    five more combinations, all zero-dimensional and not T₀.'
 - slice: connectedness
   source: pi-base
   kind: clause
@@ -65,8 +64,7 @@
     a clopen base makes it indiscrete; in a locally connected zero-dimensional space
     every component is open and lies in every open set around its points, so the space
     is a disjoint sum of indiscrete spaces. Without them π-Base''s projection allows
-    five more combinations, all zero-dimensional and not T₀; an upstream report is
-    the owner''s decision.'
+    five more combinations, all zero-dimensional and not T₀.'
 - slice: connectedness
   source: pi-base
   kind: consistent-rows
@@ -88,7 +86,7 @@
     a locally connected zero-dimensional space every component is open and lies in
     every open set around its points, so the space is a disjoint sum of indiscrete
     spaces. Without them π-Base''s projection allows five more combinations, all zero-dimensional
-    and not T₀; an upstream report is the owner''s decision.'
+    and not T₀.'
 - slice: null
   source: grid
   kind: cell

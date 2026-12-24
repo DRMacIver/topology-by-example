@@ -101,7 +101,25 @@ form. Follow-ups 11265, 11264, 11266, 11262 and 11269 give the probably intended
 that are trivial as printed (3685, 2889, 3780, 1229, 4307). Findings that need a source not
 available to that pass are recorded as unchecked in each entry's notes.
 
+## Source comparisons (23 December 2026)
+
+A comparison with the printed sources, made for pull request #1741, reported the following about
+statements listed above.
+
+- TBE-OP-1707 agrees with Question 1.12 of the Galway collection (Ch. 63, p. 683) as printed. The counterexample
+  therefore concerns the printed question.
+- TBE-OP-2995 is the length ω₁ case of Question 58 of Hart and van Mill (p. 18), which asks for
+  which cardinals κ there is a strictly decreasing κ-chain of copies of βℕ with a one-point
+  intersection.
+- For TBE-OP-4102 the Encyclopedia (e-13, pp. 281–282) also asks whether the additivity condition
+  can be dropped, and defines linearly closure-preserving variants that the catalogue does not encode.
+- TBE-OP-3445 and 3481 stay in the catalogue. Their statements have since been refuted in Lean, with
+  awards, and the notes explain how each differs from its source.
+- TBE-OP-0875 and 1997 remain unsettled for the reasons given in the disposition.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 The section "Final disposition" was added by Claude (Anthropic's AI model) working under the
 direction of David R. MacIver.
+The section "Source comparisons" records checks made by Antigravity (Google's AI model) and was written by
+Claude (Anthropic's AI model), both working under the direction of David R. MacIver.

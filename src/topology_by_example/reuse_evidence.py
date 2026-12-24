@@ -249,7 +249,7 @@ _FORBIDDEN = {
 # order, conclusion. Specialise even universe-polymorphic results to Type.
 _RULES = (
     (
-        "OpenProblems.Resolved.MultiCatLayer051",
+        "Theorems.CdhMetrizable",
         "OpenProblems.Solutions.CdhSeparation.metrizable_of_secondCountable_cdh",
         "second-countable countable-dense-homogeneous", "metrizable",
     ),

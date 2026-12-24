@@ -19,6 +19,7 @@ import Mathlib.Topology.Connected.Separation
 import Mathlib.Topology.GDelta.MetrizableSpace
 import Mathlib.Topology.NoetherianSpace
 import Mathlib.Topology.UniformSpace.Uniformizable
+import TopologyByExample.Theorems.RaikovCompleteAbelian
 public import TopologyByExample.OpenProblems.Resolved.ArhangelskiiTkachenkoGroups2Part02
 public import TopologyByExample.OpenProblems.Resolved.Helpers.FreeBoolean
 public import TopologyByExample.OpenProblems.Resolved.MultiCatLayer030
@@ -222,58 +223,8 @@ instance [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A] :
 /-- A complete Hausdorff uniform additive group is Raĭkov-complete as a multiplicative group. -/
 theorem isRaikovCompleteGroup [AddCommGroup A] [UniformSpace A]
     [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] :
-    IsRaikovCompleteGroup (MultOfAdd A) := by
-  refine ⟨inferInstance, inferInstance, ?_⟩
-  intro H _ _ φ _ _ hφ
-  rw [← closure_subset_iff_isClosed]
-  intro z hz
-  have hmem : ∀ U ∈ 𝓝 z, (U ∩ range φ).Nonempty := fun U hU =>
-    mem_closure_iff_nhds.1 hz U hU
-  let F : Filter (MultOfAdd A) := comap φ (𝓝 z)
-  have hFne : F.NeBot := comap_neBot fun U hU => by
-    obtain ⟨w, hwU, x, rfl⟩ := hmem U hU
-    exact ⟨x, hwU⟩
-  let toA : MultOfAdd A → A := Multiplicative.toAdd
-  have hFcauchy : Cauchy (Filter.map toA F) := by
-    rw [cauchy_iff]
-    refine ⟨hFne.map _, ?_⟩
-    intro U hU
-    rw [uniformity_eq_comap_nhds_zero] at hU
-    obtain ⟨V, hV, hVU⟩ := mem_comap.1 hU
-    have hV' : (toA ⁻¹' V) ∈ 𝓝 (1 : MultOfAdd A) := hV
-    rw [hφ.nhds_eq_comap (1 : MultOfAdd A)] at hV'
-    obtain ⟨W₀, hW₀, hW₀sub⟩ := mem_comap.1 hV'
-    have hW₀' : W₀ ∈ 𝓝 (1 : H) := by rwa [map_one] at hW₀
-    have hmul : Continuous fun p : H × H => p.1⁻¹ * p.2 :=
-      continuous_fst.inv.mul continuous_snd
-    have h1 : (fun p : H × H => p.1⁻¹ * p.2) ⁻¹' W₀ ∈ 𝓝 ((1 : H), (1 : H)) :=
-      hmul.continuousAt (by simpa using hW₀')
-    rw [nhds_prod_eq] at h1
-    obtain ⟨W₁, hW₁, W₂, hW₂, hW₁₂⟩ := mem_prod_iff.1 h1
-    let W := W₁ ∩ W₂
-    have hW : W ∈ 𝓝 (1 : H) := inter_mem hW₁ hW₂
-    have hzW : (fun w : H => z⁻¹ * w) ⁻¹' W ∈ 𝓝 z :=
-      (continuous_const.mul continuous_id).continuousAt (by simpa using hW)
-    refine ⟨toA '' (φ ⁻¹' ((fun w : H => z⁻¹ * w) ⁻¹' W)), ?_, ?_⟩
-    · exact Filter.image_mem_map (preimage_mem_comap hzW)
-    · rintro ⟨a, b⟩ ⟨⟨x, hx, rfl⟩, ⟨y, hy, rfl⟩⟩
-      apply hVU
-      have hxy : φ (x⁻¹ * y) ∈ W₀ := by
-        rw [map_mul, map_inv]
-        have h1' : (z⁻¹ * φ x)⁻¹ * (z⁻¹ * φ y) = (φ x)⁻¹ * φ y := by group
-        rw [← h1']
-        exact hW₁₂ (mk_mem_prod hx.1 hy.2)
-      have hmemV : toA (x⁻¹ * y) ∈ V := hW₀sub hxy
-      have hba : toA y - toA x = toA (x⁻¹ * y) := by
-        change toA y - toA x = -(toA x) + toA y
-        rw [sub_eq_add_neg, add_comm]
-      simpa only [mem_preimage, hba] using hmemV
-  obtain ⟨a, ha⟩ := CompleteSpace.complete hFcauchy
-  have hconv : Tendsto (φ : MultOfAdd A → H) F (𝓝 (φ (Multiplicative.ofAdd a))) := by
-    have h1 : Tendsto (id : MultOfAdd A → MultOfAdd A) F (𝓝 (Multiplicative.ofAdd a)) := ha
-    exact hφ.continuous.continuousAt.tendsto.comp h1
-  have hconvz : Tendsto (φ : MultOfAdd A → H) F (𝓝 z) := tendsto_comap
-  exact ⟨Multiplicative.ofAdd a, tendsto_nhds_unique hconv hconvz⟩
+    IsRaikovCompleteGroup (MultOfAdd A) :=
+  raikovCompleteGroup_multiplicative A
 
 end MultOfAdd
 
