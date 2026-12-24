@@ -1,0 +1,10 @@
+{
+ "1":{"name":"Densely split line times a sphere","facts":"~aspherical ~countably-metacompact locally-n-euclidean-half-space","extra":"locally-n-euclidean path-connected separable cardinality-c t1 ~t2 ~countable-spread ~countable-extent ~lindelof"},
+ "2":{"name":"Sequential completely regular F-spaces","rules":["sequential completely-regular f-space > partition-topology","embeds-in-w-group f-space > partition-topology"]},
+ "3":{"name":"Iterated alternating lines","facts":"~k-menger locally-one-euclidean strongly-connected","extra":"path-connected cardinality-c ~countable-chain-condition ~lindelof t1 ~t2"},
+ "5":{"name":"Connected neighbourhoods in a clopen base","rules":["zero-dimensional weakly-locally-simply-connected > partition-topology","zero-dimensional weakly-locally-contractible > partition-topology"]},
+ "6":{"name":"Extremally disconnected pseudometric charts","rules":["extremally-disconnected locally-pseudometrizable > partition-topology"]},
+ "7":{"name":"Sequential fan with compulsory point","facts":"almost-discrete ~alpha-1 ~k2-hausdorff","extra":"countably-infinite frechet-urysohn t0 ~t1 ~first-countable ~locally-hausdorff ~countably-compact ~locally-compact"},
+ "9":{"name":"Path connected neighbourhoods in ordered charts","rules":["locally-orderable locally-path-connected > locally-metrizable"]},
+ "10":{"name":"Line with more than two-to-continuum origins","facts":"~cardinality-at-most-2-to-c ~countable-dense-homogeneous locally-euclidean-half-space","extra":"locally-one-euclidean path-connected separable t1 ~t2 ~countable-spread ~countable-extent ~lindelof"}
+}

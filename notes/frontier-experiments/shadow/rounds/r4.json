@@ -1,0 +1,9 @@
+{
+"lindsize":{"name":"Countably many compatible chart metrics on a membership class","rules":["lindelof locally-metrizable > cardinality-at-most-c"]},
+"hugeglue":{"name":"Alternating lines starting with more than continuum many lines","facts":"locally-one-euclidean strongly-connected ~cardinality-at-most-2-to-c ~separable ~countable-chain-condition ~lindelof t1 ~t2 path-connected"},
+"localarc":{"name":"No local Noetherian arcs","rules":["noetherian locally-arc-connected > discrete"]},
+"size":{"name":"Closing under charts and sequence limits","rules":["connected locally-euclidean-half-space t2 > cardinality-at-most-c"]},
+"poles":{"name":"Two-sphere with countably many poles","facts":"~aspherical locally-n-euclidean second-countable sigma-locally-finite-base ~strongly-paracompact ~paracompact path-connected cardinality-c ~t2 t1 hemicompact"},
+"spheres":{"name":"Continuum many doubled spheres","facts":"~aspherical locally-n-euclidean ~separable ~strongly-kc ~kc-space ~t2 t1 ~lindelof ~countable-chain-condition cardinality-c"},
+"duplicate":{"name":"Indistinguishable duplicate on alternating lines","facts":"~lindelof locally-pseudometrizable ~pytkeev strongly-connected ~t0 path-connected cardinality-c ~countable-chain-condition first-countable"}
+}

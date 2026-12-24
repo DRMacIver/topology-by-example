@@ -1,0 +1,4 @@
+set -eo pipefail
+$P -u update.py "$1" | tee u$1.log
+test -f r$1.added
+if [ "$1" -lt 14 ];then $P game.py "$1" draw | tee d$(($1+1)).log;fi

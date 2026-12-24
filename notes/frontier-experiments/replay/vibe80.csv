@@ -1,0 +1,11 @@
+query,portfolio,best,named,two_signs,profile,named_profile,matches,checks
+"exists(x, ~aspherical(x) & ~countably-metacompact(x) & locally-n-euclidean-half-space(x))",0,205,205,99,origins-of-sequence-large,origins-of-sequence-large,0,1
+"exists(x, embeds-in-w-group(x) & f-space(x) & ~weakly-locally-contractible(x))",0,194,159,-1,TBE-OP-9722,punctured-sigma-product-real-lines,0,108
+"exists(x, ~k-menger(x) & locally-one-euclidean(x) & strongly-connected(x))",0,208,208,192,rigid-branch-line,rigid-branch-line,1,1
+"exists(x, ~strongly-collectionwise-normal(x) & symmetrizable(x) & ultranormal(x))",0,230,230,219,marked-balogh,marked-balogh,0,2
+"exists(x, ~lc-one(x) & weakly-locally-simply-connected(x) & zero-dimensional(x))",0,220,159,220,TBE-OP-9902,punctured-sigma-product-real-lines,2,74
+"exists(x, ~countable-dimensional(x) & extremally-disconnected(x) & locally-pseudometrizable(x))",0,244,163,-1,"indiscrete-loop-blowup(wedge(either-or, omega-one-power-closed-extension))",sierpinski-levels,0,11
+"exists(x, almost-discrete(x) & ~alpha-1(x) & ~k2-hausdorff(x))",0,132,129,108,TBE-OP-5097,increasing-word-tree,1,4
+"exists(x, countable-sets-closed(x) & ~dim-at-most-one(x) & fully-t4(x))",0,247,247,-1,amalgam-port-bouquet-discrete-naturals,amalgam-port-bouquet-discrete-naturals,1,2
+"exists(x, linearly-orderable(x) & ~locally-metrizable(x) & locally-simply-connected(x))",0,191,120,-1,TBE-OP-9541,compatible-colours,1,7
+"exists(x, ~cardinality-at-most-2-to-c(x) & ~countable-dense-homogeneous(x) & locally-euclidean-half-space(x))",0,208,208,120,rigid-branch-line,rigid-branch-line,1,4

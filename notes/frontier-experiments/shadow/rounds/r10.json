@@ -1,0 +1,22 @@
+{
+ "doordense": {
+  "name": "doordense",
+  "rules": [
+   "door separable > has-countable-dispersion-set"
+  ]
+ },
+ "twins": {
+  "name": "twins",
+  "facts": "gdelta-space hyperconnected ~omega-lindelof ~t-d ~lindelof ~t0"
+ },
+ "compactcharts": {
+  "name": "compactcharts",
+  "rules": [
+   "locally-orderable omega-bounded separable > cardinality-at-most-2-to-c"
+  ]
+ },
+ "localbase": {
+  "name": "localbase",
+  "facts": "locally-pseudometrizable ~sigma-locally-finite-base strongly-connected ~t1 ~lindelof ~countable-chain-condition path-connected"
+ }
+}

@@ -1,0 +1,380 @@
+id,minimum_missing,example,missing,SAT_checks
+1,3,TBE-OP-5020,acyclic almost-discrete cardinality-2-to-c,1
+2,3,TBE-OP-5020,acyclic cardinality-2-to-c door,1
+3,3,TBE-OP-5020,alexandrov biconnected cardinality-2-to-c,6
+4,3,TBE-OP-5020,alexandrov cardinality-2-to-c ~dispersion-free,6
+5,3,TBE-OP-5020,alexandrov cardinality-2-to-c has-dispersion-point,6
+6,2,TBE-OP-11357,almost-discrete compact,1
+7,2,TBE-OP-11357,almost-discrete countably-compact,1
+8,2,TBE-OP-11357,almost-discrete limit-point-compact,1
+9,2,TBE-OP-11357,almost-discrete omega-bounded,1
+10,2,TBE-OP-11357,almost-discrete pseudocompact,1
+11,2,TBE-OP-11357,almost-discrete sequentially-compact,1
+12,2,TBE-OP-11357,almost-discrete spectral,1
+13,1,TBE-OP-11357,almost-discrete,1
+14,2,TBE-OP-11357,almost-discrete compact,1
+15,2,TBE-OP-11357,almost-discrete countably-compact,1
+16,2,TBE-OP-11357,almost-discrete limit-point-compact,1
+17,2,TBE-OP-11357,almost-discrete omega-bounded,1
+18,2,TBE-OP-11357,almost-discrete pseudocompact,1
+19,2,TBE-OP-11357,almost-discrete sequentially-compact,1
+20,2,TBE-OP-11357,almost-discrete spectral,1
+21,1,TBE-OP-11357,almost-discrete,1
+22,2,TBE-OP-11357,almost-discrete compact,1
+23,2,TBE-OP-11357,almost-discrete countably-compact,1
+24,2,TBE-OP-11357,almost-discrete limit-point-compact,1
+25,2,TBE-OP-11357,almost-discrete omega-bounded,1
+26,2,TBE-OP-11357,almost-discrete pseudocompact,1
+27,2,TBE-OP-11357,almost-discrete sequentially-compact,1
+28,2,TBE-OP-11357,almost-discrete spectral,1
+29,1,TBE-OP-11357,almost-discrete,1
+30,3,TBE-OP-5020,almost-discrete ~alpha-3 compact,4
+31,3,TBE-OP-5020,almost-discrete ~alpha-3 countably-compact,4
+32,3,TBE-OP-5020,almost-discrete ~alpha-3 limit-point-compact,4
+33,3,TBE-OP-5020,almost-discrete ~alpha-3 omega-bounded,4
+34,3,TBE-OP-5020,almost-discrete ~alpha-3 pseudocompact,4
+35,3,TBE-OP-5020,almost-discrete ~alpha-3 sequentially-compact,2
+36,3,TBE-OP-5020,almost-discrete ~alpha-3 spectral,1
+37,2,TBE-OP-11357,almost-discrete ~alpha-3,1
+38,3,TBE-OP-5020,almost-discrete ~alpha-4 basically-disconnected,1
+39,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+40,3,TBE-OP-5020,almost-discrete ~alpha-4 compact,3
+41,3,TBE-OP-5020,almost-discrete ~alpha-4 compact-open-basis,1
+42,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+43,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+44,2,TBE-OP-10729,almost-discrete ~alpha-4,1
+45,3,TBE-OP-5020,almost-discrete ~alpha-4 countably-compact,3
+46,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+47,3,TBE-OP-5020,almost-discrete ~alpha-4 f-space,1
+48,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+49,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+50,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+51,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+52,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+53,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+54,3,TBE-OP-5020,almost-discrete ~alpha-4 limit-point-compact,3
+55,2,TBE-OP-10828,almost-discrete ~alpha-4,1
+56,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+57,3,TBE-OP-5020,almost-discrete ~alpha-4 locally-relatively-compact,3
+58,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+59,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+60,3,TBE-OP-5020,almost-discrete ~alpha-4 omega-bounded,3
+61,3,TBE-OP-5020,almost-discrete ~alpha-4 pseudocompact,3
+62,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+63,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+64,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+65,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+66,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+67,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+68,3,TBE-OP-5020,almost-discrete ~alpha-4 sequentially-compact,1
+69,3,TBE-OP-5020,almost-discrete ~alpha-4 sigma-locally-compact,3
+70,3,TBE-OP-5020,almost-discrete ~alpha-4 spectral,1
+71,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+72,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+73,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+74,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+75,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+76,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+77,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+78,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+79,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+80,2,TBE-OP-5097,almost-discrete ~alpha-4,2
+81,2,TBE-OP-11357,almost-discrete ~alpha-4,1
+82,2,TBE-OP-10828,almost-discrete ~alpha-4,1
+83,2,TBE-OP-5049,almost-discrete ~alpha-4,1
+84,3,TBE-OP-5020,almost-discrete ~alpha-4 zero-set-f-space,1
+85,3,TBE-OP-5020,almost-discrete biconnected cardinality-2-to-c,1
+86,3,TBE-OP-5020,almost-discrete cardinality-2-to-c connected,1
+87,3,TBE-OP-5020,almost-discrete cardinality-2-to-c contractible,1
+88,3,TBE-OP-5020,almost-discrete cardinality-2-to-c ~dispersion-free,1
+89,3,TBE-OP-5020,almost-discrete cardinality-2-to-c finitely-generated-homology,1
+90,3,TBE-OP-5020,almost-discrete cardinality-2-to-c fixed-point-property,1
+91,3,TBE-OP-5020,almost-discrete cardinality-2-to-c has-cut-point,1
+92,3,TBE-OP-5020,almost-discrete cardinality-2-to-c has-dispersion-point,1
+93,3,TBE-OP-5020,almost-discrete cardinality-2-to-c has-focal-point,1
+94,2,TBE-OP-10341,almost-discrete cardinality-2-to-c,1
+95,3,TBE-OP-5020,almost-discrete cardinality-2-to-c path-connected,1
+96,3,TBE-OP-5020,almost-discrete cardinality-2-to-c pointed-contractions,1
+97,3,TBE-OP-5020,almost-discrete cardinality-2-to-c rationally-acyclic,1
+98,3,TBE-OP-5020,almost-discrete cardinality-2-to-c sigma-connected,1
+99,3,TBE-OP-5020,almost-discrete cardinality-2-to-c simply-connected,1
+100,3,TBE-OP-5020,almost-discrete cardinality-2-to-c strongly-connected,1
+101,3,TBE-OP-5020,almost-discrete cardinality-2-to-c ultraconnected,1
+102,3,TBE-OP-5020,almost-discrete cardinality-2-to-c unique-path-class,1
+103,3,TBE-OP-5020,almost-discrete cardinality-2-to-c weakly-contractible,1
+104,3,TBE-OP-5020,almost-discrete compact ~countable-fan-tightness,12
+105,3,TBE-OP-5020,almost-discrete compact ~countable-strong-fan-tightness,12
+106,3,TBE-OP-5020,almost-discrete compact ~countable-tightness,12
+107,3,TBE-OP-5020,almost-discrete compact ~frechet-urysohn,14
+108,3,TBE-OP-5020,almost-discrete compact ~sequential,14
+109,2,TBE-OP-11357,almost-discrete compact,12
+110,3,TBE-OP-5020,almost-discrete compact-open-basis ~countable-fan-tightness,10
+111,3,TBE-OP-5020,almost-discrete compact-open-basis ~countable-strong-fan-tightness,10
+112,3,TBE-OP-5020,almost-discrete compact-open-basis ~countable-tightness,10
+113,3,TBE-OP-5020,almost-discrete compact-open-basis ~frechet-urysohn,12
+114,3,TBE-OP-5020,almost-discrete compact-open-basis ~sequential,12
+115,2,TBE-OP-10729,almost-discrete ~compact-open-basis,1
+116,2,TBE-OP-10828,almost-discrete ~compact-open-basis,1
+117,3,TBE-OP-5020,almost-discrete ~compact-open-basis locally-relatively-compact,3
+118,3,TBE-OP-5020,almost-discrete ~compact-open-basis sigma-locally-compact,3
+119,2,TBE-OP-10828,almost-discrete ~compact-open-basis,1
+120,2,TBE-OP-5029,almost-discrete p-space,1
+121,2,TBE-OP-10729,almost-discrete ~countable-fan-tightness,6
+122,2,TBE-OP-10729,almost-discrete ~countable-strong-fan-tightness,6
+123,2,TBE-OP-10729,almost-discrete ~countable-tightness,6
+124,2,TBE-OP-10729,almost-discrete ~frechet-urysohn,6
+125,2,TBE-OP-10729,almost-discrete ~sequential,6
+126,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness countably-compact,12
+127,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness limit-point-compact,18
+128,2,TBE-OP-10828,almost-discrete ~countable-fan-tightness,6
+129,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness locally-relatively-compact,12
+130,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness omega-bounded,12
+131,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness pseudocompact,17
+132,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness sequentially-compact,10
+133,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness sigma-locally-compact,12
+134,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness spectral,2
+135,2,TBE-OP-11357,almost-discrete ~countable-fan-tightness,1
+136,2,TBE-OP-10828,almost-discrete ~countable-fan-tightness,6
+137,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness countably-compact,12
+138,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness limit-point-compact,18
+139,2,TBE-OP-10828,almost-discrete ~countable-strong-fan-tightness,6
+140,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness locally-relatively-compact,12
+141,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness omega-bounded,12
+142,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness pseudocompact,17
+143,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness sequentially-compact,10
+144,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness sigma-locally-compact,12
+145,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness spectral,2
+146,2,TBE-OP-11357,almost-discrete ~countable-strong-fan-tightness,1
+147,2,TBE-OP-10828,almost-discrete ~countable-strong-fan-tightness,6
+148,3,TBE-OP-5020,almost-discrete ~countable-tightness countably-compact,12
+149,3,TBE-OP-5020,almost-discrete ~countable-tightness k-omega-1-space,13
+150,2,TBE-OP-10828,almost-discrete ~countable-tightness,7
+151,3,TBE-OP-5020,almost-discrete ~countable-tightness k2-space,3
+152,3,TBE-OP-5020,almost-discrete ~countable-tightness limit-point-compact,18
+153,2,TBE-OP-10828,almost-discrete ~countable-tightness,6
+154,3,TBE-OP-5020,almost-discrete ~countable-tightness locally-relatively-compact,12
+155,1,TBE-OP-10341,almost-discrete,1
+156,3,TBE-OP-5020,almost-discrete ~countable-tightness omega-bounded,12
+157,3,TBE-OP-5020,almost-discrete ~countable-tightness pseudocompact,17
+158,3,TBE-OP-5020,almost-discrete ~countable-tightness sequentially-compact,10
+159,3,TBE-OP-5020,almost-discrete ~countable-tightness sigma-locally-compact,12
+160,3,TBE-OP-5020,almost-discrete ~countable-tightness spectral,2
+161,2,TBE-OP-10828,almost-discrete ~countable-tightness,6
+162,3,TBE-OP-5020,almost-discrete countably-compact ~frechet-urysohn,15
+163,3,TBE-OP-5020,almost-discrete countably-compact ~sequential,15
+164,2,TBE-OP-11357,almost-discrete countably-compact,13
+165,1,TBE-OP-11357,almost-discrete,1
+166,3,TBE-OP-5020,almost-discrete ~frechet-urysohn k2-space,8
+167,3,TBE-OP-5020,almost-discrete ~frechet-urysohn limit-point-compact,23
+168,2,TBE-OP-10828,almost-discrete ~frechet-urysohn,8
+169,3,TBE-OP-5020,almost-discrete ~frechet-urysohn locally-relatively-compact,14
+170,3,TBE-OP-5020,almost-discrete ~frechet-urysohn omega-bounded,15
+171,3,TBE-OP-5020,almost-discrete ~frechet-urysohn pseudocompact,23
+172,3,TBE-OP-5020,almost-discrete ~frechet-urysohn sequentially-compact,10
+173,3,TBE-OP-5020,almost-discrete ~frechet-urysohn sigma-locally-compact,14
+174,3,TBE-OP-5020,almost-discrete ~frechet-urysohn spectral,3
+175,2,TBE-OP-10828,almost-discrete ~frechet-urysohn,8
+176,3,TBE-OP-5020,almost-discrete k2-space ~sequential,5
+177,3,TBE-OP-5020,almost-discrete limit-point-compact ~sequential,23
+178,2,TBE-OP-11357,almost-discrete limit-point-compact,22
+179,2,TBE-OP-10828,almost-discrete ~sequential,8
+180,3,TBE-OP-5020,almost-discrete locally-relatively-compact ~sequential,14
+181,3,TBE-OP-5020,almost-discrete omega-bounded ~sequential,15
+182,2,TBE-OP-11357,almost-discrete omega-bounded,13
+183,3,TBE-OP-5020,almost-discrete pseudocompact ~sequential,23
+184,2,TBE-OP-11357,almost-discrete pseudocompact,21
+185,3,TBE-OP-5020,almost-discrete ~sequential sequentially-compact,10
+186,3,TBE-OP-5020,almost-discrete ~sequential sigma-locally-compact,14
+187,3,TBE-OP-5020,almost-discrete ~sequential spectral,3
+188,2,TBE-OP-10828,almost-discrete ~sequential,8
+189,2,TBE-OP-11357,almost-discrete sequentially-compact,10
+190,2,TBE-OP-11357,almost-discrete spectral,3
+191,1,TBE-OP-11357,almost-discrete,1
+192,1,TBE-OP-11357,almost-discrete,1
+193,2,TBE-OP-11357,compact door,1
+194,2,TBE-OP-11357,countably-compact door,1
+195,2,TBE-OP-11357,door limit-point-compact,1
+196,2,TBE-OP-11357,door omega-bounded,1
+197,2,TBE-OP-11357,door pseudocompact,34
+198,2,TBE-OP-11357,door sequentially-compact,1
+199,2,TBE-OP-11357,door spectral,1
+200,1,TBE-OP-11357,door,1
+201,2,TBE-OP-11357,compact door,1
+202,2,TBE-OP-11357,countably-compact door,1
+203,2,TBE-OP-11357,door limit-point-compact,1
+204,2,TBE-OP-11357,door omega-bounded,1
+205,2,TBE-OP-11357,door pseudocompact,34
+206,2,TBE-OP-11357,door sequentially-compact,1
+207,2,TBE-OP-11357,door spectral,1
+208,1,TBE-OP-11357,door,1
+209,2,TBE-OP-11357,compact door,1
+210,2,TBE-OP-11357,countably-compact door,1
+211,2,TBE-OP-11357,door limit-point-compact,1
+212,2,TBE-OP-11357,door omega-bounded,1
+213,2,TBE-OP-11357,door pseudocompact,34
+214,2,TBE-OP-11357,door sequentially-compact,1
+215,2,TBE-OP-11357,door spectral,1
+216,1,TBE-OP-11357,door,1
+217,3,TBE-OP-5020,~alpha-3 compact door,4
+218,3,TBE-OP-5020,~alpha-3 countably-compact door,4
+219,3,TBE-OP-5020,~alpha-3 door limit-point-compact,4
+220,3,TBE-OP-5020,~alpha-3 door omega-bounded,4
+221,3,TBE-OP-5020,~alpha-3 door pseudocompact,45
+222,3,TBE-OP-5020,~alpha-3 door sequentially-compact,2
+223,3,TBE-OP-5020,~alpha-3 door spectral,1
+224,2,TBE-OP-11357,~alpha-3 door,1
+225,3,TBE-OP-5020,~alpha-4 basically-disconnected door,41
+226,2,TBE-OP-5097,~alpha-4 door,2
+227,3,TBE-OP-5020,~alpha-4 compact door,3
+228,3,TBE-OP-5020,~alpha-4 compact-open-basis door,1
+229,2,TBE-OP-5049,~alpha-4 door,2
+230,2,TBE-OP-5049,~alpha-4 door,2
+231,2,TBE-OP-10729,~alpha-4 door,1
+232,3,TBE-OP-5020,~alpha-4 countably-compact door,3
+233,2,TBE-OP-5049,~alpha-4 door,2
+234,3,TBE-OP-5020,~alpha-4 door f-space,41
+235,2,TBE-OP-5049,~alpha-4 door,2
+236,2,TBE-OP-5049,~alpha-4 door,2
+237,2,TBE-OP-5097,~alpha-4 door,2
+238,2,TBE-OP-5097,~alpha-4 door,2
+239,2,TBE-OP-5097,~alpha-4 door,2
+240,2,TBE-OP-5097,~alpha-4 door,2
+241,3,TBE-OP-5020,~alpha-4 door limit-point-compact,3
+242,2,TBE-OP-10828,~alpha-4 door,1
+243,2,TBE-OP-5097,~alpha-4 door,2
+244,3,TBE-OP-5020,~alpha-4 door locally-relatively-compact,3
+245,2,TBE-OP-5049,~alpha-4 door,2
+246,2,TBE-OP-5049,~alpha-4 door,2
+247,3,TBE-OP-5020,~alpha-4 door omega-bounded,3
+248,3,TBE-OP-5020,~alpha-4 door pseudocompact,44
+249,2,TBE-OP-5097,~alpha-4 door,2
+250,2,TBE-OP-5097,~alpha-4 door,2
+251,2,TBE-OP-5049,~alpha-4 door,2
+252,2,TBE-OP-5049,~alpha-4 door,2
+253,2,TBE-OP-5049,~alpha-4 door,2
+254,2,TBE-OP-5097,~alpha-4 door,2
+255,3,TBE-OP-5020,~alpha-4 door sequentially-compact,1
+256,3,TBE-OP-5020,~alpha-4 door sigma-locally-compact,3
+257,3,TBE-OP-5020,~alpha-4 door spectral,1
+258,2,TBE-OP-5097,~alpha-4 door,2
+259,2,TBE-OP-5097,~alpha-4 door,2
+260,2,TBE-OP-5049,~alpha-4 door,2
+261,2,TBE-OP-5097,~alpha-4 door,3
+262,2,TBE-OP-5097,~alpha-4 door,2
+263,2,TBE-OP-5049,~alpha-4 door,4
+264,2,TBE-OP-5049,~alpha-4 door,2
+265,2,TBE-OP-5097,~alpha-4 door,2
+266,2,TBE-OP-5049,~alpha-4 door,2
+267,2,TBE-OP-5097,~alpha-4 door,2
+268,2,TBE-OP-11357,~alpha-4 door,1
+269,2,TBE-OP-10828,~alpha-4 door,1
+270,2,TBE-OP-5049,~alpha-4 door,6
+271,3,TBE-OP-5020,~alpha-4 door zero-set-f-space,41
+272,none,,,68
+273,3,TBE-OP-5020,cardinality-2-to-c contractible door,1
+274,3,TBE-OP-5020,cardinality-2-to-c ~dispersion-free door,1
+275,3,TBE-OP-5020,cardinality-2-to-c door finitely-generated-homology,1
+276,3,TBE-OP-5020,cardinality-2-to-c door has-cut-point,1
+277,3,TBE-OP-5020,cardinality-2-to-c door has-dispersion-point,1
+278,3,TBE-OP-5020,cardinality-2-to-c door has-focal-point,1
+279,2,TBE-OP-10341,cardinality-2-to-c door,1
+280,3,TBE-OP-5020,cardinality-2-to-c door path-connected,1
+281,3,TBE-OP-5020,cardinality-2-to-c door pointed-contractions,1
+282,3,TBE-OP-5020,cardinality-2-to-c door rationally-acyclic,1
+283,3,TBE-OP-5020,cardinality-2-to-c door simply-connected,1
+284,3,TBE-OP-5020,cardinality-2-to-c door ultraconnected,1
+285,3,TBE-OP-5020,cardinality-2-to-c door unique-path-class,1
+286,3,TBE-OP-5020,cardinality-2-to-c door weakly-contractible,1
+287,3,TBE-OP-5020,compact ~countable-fan-tightness door,22
+288,3,TBE-OP-5020,compact ~countable-strong-fan-tightness door,22
+289,3,TBE-OP-5020,compact ~countable-tightness door,22
+290,3,TBE-OP-5020,compact door ~frechet-urysohn,83
+291,3,TBE-OP-5020,compact door ~sequential,78
+292,2,TBE-OP-11357,compact door,97
+293,3,TBE-OP-5020,compact-open-basis ~countable-fan-tightness door,19
+294,3,TBE-OP-5020,compact-open-basis ~countable-strong-fan-tightness door,19
+295,3,TBE-OP-5020,compact-open-basis ~countable-tightness door,19
+296,3,TBE-OP-5020,compact-open-basis door ~frechet-urysohn,81
+297,3,TBE-OP-5020,compact-open-basis door ~sequential,76
+298,2,TBE-OP-10729,~compact-open-basis door,5
+299,2,TBE-OP-10828,~compact-open-basis door,5
+300,3,TBE-OP-5020,~compact-open-basis door locally-relatively-compact,37
+301,3,TBE-OP-5020,~compact-open-basis door sigma-locally-compact,36
+302,2,TBE-OP-10828,~compact-open-basis door,32
+303,2,TBE-OP-10729,~countable-fan-tightness door,13
+304,2,TBE-OP-10729,~countable-strong-fan-tightness door,13
+305,2,TBE-OP-10729,~countable-tightness door,13
+306,2,TBE-OP-10729,door ~frechet-urysohn,68
+307,2,TBE-OP-10729,door ~sequential,63
+308,3,TBE-OP-5020,~countable-fan-tightness countably-compact door,23
+309,3,TBE-OP-5020,~countable-fan-tightness door limit-point-compact,29
+310,2,TBE-OP-10828,~countable-fan-tightness door,14
+311,3,TBE-OP-5020,~countable-fan-tightness door locally-relatively-compact,22
+312,3,TBE-OP-5020,~countable-fan-tightness door omega-bounded,23
+313,3,TBE-OP-5020,~countable-fan-tightness door sequentially-compact,20
+314,3,TBE-OP-5020,~countable-fan-tightness door sigma-locally-compact,23
+315,3,TBE-OP-5020,~countable-fan-tightness door spectral,3
+316,2,TBE-OP-11357,~countable-fan-tightness door,1
+317,2,TBE-OP-10828,~countable-fan-tightness door,16
+318,2,TBE-OP-10468,countable-k-network door,3
+319,2,TBE-OP-10468,countable-network door,3
+320,3,TBE-OP-5020,~countable-strong-fan-tightness countably-compact door,23
+321,3,TBE-OP-5020,~countable-strong-fan-tightness door limit-point-compact,29
+322,2,TBE-OP-10828,~countable-strong-fan-tightness door,14
+323,3,TBE-OP-5020,~countable-strong-fan-tightness door locally-relatively-compact,22
+324,3,TBE-OP-5020,~countable-strong-fan-tightness door omega-bounded,23
+325,3,TBE-OP-5020,~countable-strong-fan-tightness door sequentially-compact,20
+326,3,TBE-OP-5020,~countable-strong-fan-tightness door sigma-locally-compact,23
+327,3,TBE-OP-5020,~countable-strong-fan-tightness door spectral,3
+328,2,TBE-OP-11357,~countable-strong-fan-tightness door,1
+329,2,TBE-OP-10828,~countable-strong-fan-tightness door,16
+330,3,TBE-OP-5020,~countable-tightness countably-compact door,23
+331,3,TBE-OP-5020,~countable-tightness door k-omega-1-space,24
+332,2,TBE-OP-10828,~countable-tightness door,17
+333,3,TBE-OP-5020,~countable-tightness door k2-space,8
+334,3,TBE-OP-5020,~countable-tightness door limit-point-compact,29
+335,2,TBE-OP-10828,~countable-tightness door,14
+336,3,TBE-OP-5020,~countable-tightness door locally-relatively-compact,22
+337,1,TBE-OP-10341,door,1
+338,3,TBE-OP-5020,~countable-tightness door omega-bounded,23
+339,3,TBE-OP-5020,~countable-tightness door sequentially-compact,20
+340,3,TBE-OP-5020,~countable-tightness door sigma-locally-compact,23
+341,3,TBE-OP-5020,~countable-tightness door spectral,3
+342,2,TBE-OP-10828,~countable-tightness door,16
+343,3,TBE-OP-5020,countably-compact door ~frechet-urysohn,102
+344,3,TBE-OP-5020,countably-compact door ~sequential,97
+345,2,TBE-OP-11357,countably-compact door,118
+346,3,TBE-OP-5020,door ~finite-dimensional locally-relatively-compact,38
+347,3,TBE-OP-5020,door finitely-generated-homology ~has-countable-dispersion-set,7
+348,1,TBE-OP-11357,door,1
+349,3,TBE-OP-5020,door ~frechet-urysohn k2-space,85
+350,3,TBE-OP-5020,door ~frechet-urysohn limit-point-compact,114
+351,2,TBE-OP-10828,door ~frechet-urysohn,72
+352,3,TBE-OP-5020,door ~frechet-urysohn locally-relatively-compact,92
+353,3,TBE-OP-5020,door ~frechet-urysohn omega-bounded,91
+354,3,TBE-OP-5020,door ~frechet-urysohn sequentially-compact,37
+355,3,TBE-OP-5020,door ~frechet-urysohn sigma-locally-compact,89
+356,3,TBE-OP-5020,door ~frechet-urysohn spectral,23
+357,2,TBE-OP-10828,door ~frechet-urysohn,82
+358,1,TBE-OP-11151,door,1
+359,2,TBE-OP-11151,door locally-relatively-compact,10
+360,1,TBE-OP-11151,door,1
+361,2,TBE-OP-11151,door sigma-locally-finite-base,4
+362,2,TBE-OP-11151,door strongly-paracompact,12
+363,3,TBE-OP-5020,door k2-space ~sequential,76
+364,3,TBE-OP-5020,door limit-point-compact ~sequential,109
+365,2,TBE-OP-11357,door limit-point-compact,131
+366,2,TBE-OP-10828,door ~sequential,67
+367,3,TBE-OP-5020,door locally-relatively-compact ~sequential,87
+368,3,TBE-OP-5020,door omega-bounded ~sequential,86
+369,2,TBE-OP-11357,door omega-bounded,108
+370,3,TBE-OP-5020,door ~sequential sequentially-compact,32
+371,3,TBE-OP-5020,door ~sequential sigma-locally-compact,84
+372,3,TBE-OP-5020,door ~sequential spectral,18
+373,2,TBE-OP-10828,door ~sequential,77
+374,2,TBE-OP-11357,door sequentially-compact,58
+375,2,TBE-OP-11357,door spectral,23
+376,1,TBE-OP-11357,door,1
+377,1,TBE-OP-11357,door,1
+378,none,,,70
+379,none,,,20

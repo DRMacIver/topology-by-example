@@ -1,0 +1,4 @@
+set,n,properties,max_use,max_pair,pair_collisions,max_model,mean_model,p95_model,near_mean,near_p99,near50,near90,closure_mean,closure_p99,closure50,closure90
+selected,10000,304,260,8,31655,295,21.6,68.0,0.0466,0.3701,801,19,0.3806,0.7228,28616,205
+random,10000,310,868,27,49227,637,43.8,165.0,0.0504,0.389,881,24,0.3623,0.7595,22251,513
+rank,10000,302,1813,170,217482,892,15.7,78.0,0.0353,0.3515,827,81,0.4128,0.8597,39931,1128

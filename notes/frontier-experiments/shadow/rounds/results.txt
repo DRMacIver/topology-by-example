@@ -1,0 +1,3 @@
+2 before 33977 changes Counter({(4, 'no'): 16100}) new 0 other 0 after 17877 draw new 7
+3 before 17877 changes Counter({(4, 'yes'): 4851, (4, 'compatible'): 949, (3, 'no'): 343, (3, 'compatible'): 155}) new 228 other 0 after 11807 draw new 0
+4 before 11807 changes Counter({(4, 'no'): 666, (4, 'yes'): 459, (4, 'compatible'): 236, (3, 'no'): 154, (3, 'compatible'): 29}) new 803 other 8 after 11074 draw new 1

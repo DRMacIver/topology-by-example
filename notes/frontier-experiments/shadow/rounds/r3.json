@@ -1,0 +1,8 @@
+{
+"doublesphere":{"name":"Sphere with doubled pole","facts":"compact locally-n-euclidean ~aspherical ~t2 second-countable t1 path-connected cardinality-c markov-menger omega-bounded ~monotonically-normal ~normal-hausdorff"},
+"sum":{"name":"Continuum many disjoint two-spheres","facts":"locally-n-euclidean ~aspherical metrizable fully-normal ~hemicompact ~lindelof ~countable-chain-condition cardinality-c"},
+"homology":{"name":"Finitely many indistinguishability classes","rules":["zero-dimensional finitely-generated-homology > finitely-many-open-sets"]},
+"originpoint":{"name":"Many origins plus an isolated point","facts":"~cardinality-at-most-2-to-c locally-euclidean-half-space has-isolated-point separable countable-chain-condition t1 ~t2 ~countable-spread ~countable-extent ~lindelof ~locally-n-euclidean-half-space"},
+"arc":{"name":"No Noetherian arc","rules":["noetherian arc-connected > finitely-many-open-sets"]},
+"countableglue":{"name":"Countably many alternating lines plus a point","facts":"f-space locally-euclidean-half-space ~locally-n-euclidean-half-space markov-k-menger hemicompact second-countable t1 ~t2 cardinality-c has-isolated-point ~connected ~discrete"}
+}

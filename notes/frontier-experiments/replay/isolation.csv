@@ -1,0 +1,380 @@
+query,named_checked_after_literal_filter,depth4,all_pool_minimum_missing,example,missing
+"exists(x, acyclic(x) & almost-discrete(x) & cardinality-2-to-c(x))",7,clean,3,TBE-OP-5020,acyclic almost-discrete cardinality-2-to-c
+"exists(x, acyclic(x) & cardinality-2-to-c(x) & door(x))",12,clean,3,TBE-OP-5020,acyclic cardinality-2-to-c door
+"exists(x, alexandrov(x) & biconnected(x) & cardinality-2-to-c(x))",8,clean,3,TBE-OP-5020,alexandrov biconnected cardinality-2-to-c
+"exists(x, alexandrov(x) & cardinality-2-to-c(x) & ~dispersion-free(x))",8,clean,3,TBE-OP-5020,alexandrov cardinality-2-to-c ~dispersion-free
+"exists(x, alexandrov(x) & cardinality-2-to-c(x) & has-dispersion-point(x))",8,clean,3,TBE-OP-5020,alexandrov cardinality-2-to-c has-dispersion-point
+"exists(x, almost-discrete(x) & ~alpha-1(x) & compact(x))",7,clean,2,TBE-OP-11357,almost-discrete compact
+"exists(x, almost-discrete(x) & ~alpha-1(x) & countably-compact(x))",7,clean,2,TBE-OP-11357,almost-discrete countably-compact
+"exists(x, almost-discrete(x) & ~alpha-1(x) & limit-point-compact(x))",7,clean,2,TBE-OP-11357,almost-discrete limit-point-compact
+"exists(x, almost-discrete(x) & ~alpha-1(x) & omega-bounded(x))",7,clean,2,TBE-OP-11357,almost-discrete omega-bounded
+"exists(x, almost-discrete(x) & ~alpha-1(x) & pseudocompact(x))",8,clean,2,TBE-OP-11357,almost-discrete pseudocompact
+"exists(x, almost-discrete(x) & ~alpha-1(x) & sequentially-compact(x))",7,clean,2,TBE-OP-11357,almost-discrete sequentially-compact
+"exists(x, almost-discrete(x) & ~alpha-1(x) & spectral(x))",5,clean,2,TBE-OP-11357,almost-discrete spectral
+"exists(x, almost-discrete(x) & ~alpha-1(x) & weakly-first-countable(x))",6,clean,1,TBE-OP-11357,almost-discrete
+"exists(x, almost-discrete(x) & ~alpha-1-5(x) & compact(x))",7,clean,2,TBE-OP-11357,almost-discrete compact
+"exists(x, almost-discrete(x) & ~alpha-1-5(x) & countably-compact(x))",7,clean,2,TBE-OP-11357,almost-discrete countably-compact
+"exists(x, almost-discrete(x) & ~alpha-1-5(x) & limit-point-compact(x))",7,clean,2,TBE-OP-11357,almost-discrete limit-point-compact
+"exists(x, almost-discrete(x) & ~alpha-1-5(x) & omega-bounded(x))",7,clean,2,TBE-OP-11357,almost-discrete omega-bounded
+"exists(x, almost-discrete(x) & ~alpha-1-5(x) & pseudocompact(x))",8,clean,2,TBE-OP-11357,almost-discrete pseudocompact
+"exists(x, almost-discrete(x) & ~alpha-1-5(x) & sequentially-compact(x))",7,clean,2,TBE-OP-11357,almost-discrete sequentially-compact
+"exists(x, almost-discrete(x) & ~alpha-1-5(x) & spectral(x))",5,clean,2,TBE-OP-11357,almost-discrete spectral
+"exists(x, almost-discrete(x) & ~alpha-1-5(x) & weakly-first-countable(x))",6,clean,1,TBE-OP-11357,almost-discrete
+"exists(x, almost-discrete(x) & ~alpha-2(x) & compact(x))",7,clean,2,TBE-OP-11357,almost-discrete compact
+"exists(x, almost-discrete(x) & ~alpha-2(x) & countably-compact(x))",7,clean,2,TBE-OP-11357,almost-discrete countably-compact
+"exists(x, almost-discrete(x) & ~alpha-2(x) & limit-point-compact(x))",7,clean,2,TBE-OP-11357,almost-discrete limit-point-compact
+"exists(x, almost-discrete(x) & ~alpha-2(x) & omega-bounded(x))",7,clean,2,TBE-OP-11357,almost-discrete omega-bounded
+"exists(x, almost-discrete(x) & ~alpha-2(x) & pseudocompact(x))",8,clean,2,TBE-OP-11357,almost-discrete pseudocompact
+"exists(x, almost-discrete(x) & ~alpha-2(x) & sequentially-compact(x))",7,clean,2,TBE-OP-11357,almost-discrete sequentially-compact
+"exists(x, almost-discrete(x) & ~alpha-2(x) & spectral(x))",5,clean,2,TBE-OP-11357,almost-discrete spectral
+"exists(x, almost-discrete(x) & ~alpha-2(x) & weakly-first-countable(x))",6,clean,1,TBE-OP-11357,almost-discrete
+"exists(x, almost-discrete(x) & ~alpha-3(x) & compact(x))",6,clean,3,TBE-OP-5020,almost-discrete ~alpha-3 compact
+"exists(x, almost-discrete(x) & ~alpha-3(x) & countably-compact(x))",6,clean,3,TBE-OP-5020,almost-discrete ~alpha-3 countably-compact
+"exists(x, almost-discrete(x) & ~alpha-3(x) & limit-point-compact(x))",6,clean,3,TBE-OP-5020,almost-discrete ~alpha-3 limit-point-compact
+"exists(x, almost-discrete(x) & ~alpha-3(x) & omega-bounded(x))",6,clean,3,TBE-OP-5020,almost-discrete ~alpha-3 omega-bounded
+"exists(x, almost-discrete(x) & ~alpha-3(x) & pseudocompact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~alpha-3 pseudocompact
+"exists(x, almost-discrete(x) & ~alpha-3(x) & sequentially-compact(x))",6,clean,3,TBE-OP-5020,almost-discrete ~alpha-3 sequentially-compact
+"exists(x, almost-discrete(x) & ~alpha-3(x) & spectral(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-3 spectral
+"exists(x, almost-discrete(x) & ~alpha-3(x) & weakly-first-countable(x))",6,clean,2,TBE-OP-11357,almost-discrete ~alpha-3
+"exists(x, almost-discrete(x) & ~alpha-4(x) & basically-disconnected(x))",6,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 basically-disconnected
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~closed-retracts(x))",2,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 compact
+"exists(x, almost-discrete(x) & ~alpha-4(x) & compact-open-basis(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 compact-open-basis
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~completely-normal-hausdorff(x))",6,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~completely-regular(x))",3,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & core-compact(x))",5,clean,2,TBE-OP-10729,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & countably-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 countably-compact
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~dieudonne-complete(x))",5,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & f-space(x))",6,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 f-space
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~fully-normal(x))",6,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~functionally-hausdorff(x))",3,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~k1-hausdorff(x))",2,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~k2-hausdorff(x))",1,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~kc-space(x))",2,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~kc-square(x))",2,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & limit-point-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 limit-point-compact
+"exists(x, almost-discrete(x) & ~alpha-4(x) & locally-compact(x))",5,clean,2,TBE-OP-10828,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~locally-hausdorff(x))",2,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & locally-relatively-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 locally-relatively-compact
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~monotonically-normal(x))",8,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~normal-hausdorff(x))",5,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & omega-bounded(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 omega-bounded
+"exists(x, almost-discrete(x) & ~alpha-4(x) & pseudocompact(x))",6,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 pseudocompact
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~punctiform(x))",5,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~r0(x))",1,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~r1(x))",2,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~regular(x))",3,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~regular-hausdorff(x))",3,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~semi-hausdorff(x))",2,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & sequentially-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 sequentially-compact
+"exists(x, almost-discrete(x) & ~alpha-4(x) & sigma-locally-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 sigma-locally-compact
+"exists(x, almost-discrete(x) & ~alpha-4(x) & spectral(x))",5,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 spectral
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~strongly-kc(x))",6,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~t1(x))",1,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~t2(x))",2,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~totally-disconnected(x))",5,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~totally-path-disconnected(x))",5,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~totally-separated(x))",5,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~tychonoff-space(x))",3,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~unique-sequential-limits(x))",1,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~urysohn(x))",3,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~weak-hausdorff(x))",1,clean,2,TBE-OP-5097,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & weakly-first-countable(x))",6,clean,2,TBE-OP-11357,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & weakly-locally-compact(x))",5,clean,2,TBE-OP-10828,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & ~zero-dimensional(x))",5,clean,2,TBE-OP-5049,almost-discrete ~alpha-4
+"exists(x, almost-discrete(x) & ~alpha-4(x) & zero-set-f-space(x))",6,clean,3,TBE-OP-5020,almost-discrete ~alpha-4 zero-set-f-space
+"exists(x, almost-discrete(x) & biconnected(x) & cardinality-2-to-c(x))",7,clean,3,TBE-OP-5020,almost-discrete biconnected cardinality-2-to-c
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & connected(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c connected
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & contractible(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c contractible
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & ~dispersion-free(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c ~dispersion-free
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & finitely-generated-homology(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c finitely-generated-homology
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & fixed-point-property(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c fixed-point-property
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & has-cut-point(x))",6,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c has-cut-point
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & has-dispersion-point(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c has-dispersion-point
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & has-focal-point(x))",4,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c has-focal-point
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & markov-rothberger(x))",5,clean,2,TBE-OP-10341,almost-discrete cardinality-2-to-c
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & path-connected(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c path-connected
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & pointed-contractions(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c pointed-contractions
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & rationally-acyclic(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c rationally-acyclic
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & sigma-connected(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c sigma-connected
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & simply-connected(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c simply-connected
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & strongly-connected(x))",5,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c strongly-connected
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & ultraconnected(x))",4,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c ultraconnected
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & unique-path-class(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c unique-path-class
+"exists(x, almost-discrete(x) & cardinality-2-to-c(x) & weakly-contractible(x))",7,clean,3,TBE-OP-5020,almost-discrete cardinality-2-to-c weakly-contractible
+"exists(x, almost-discrete(x) & compact(x) & ~countable-fan-tightness(x))",7,clean,3,TBE-OP-5020,almost-discrete compact ~countable-fan-tightness
+"exists(x, almost-discrete(x) & compact(x) & ~countable-strong-fan-tightness(x))",7,clean,3,TBE-OP-5020,almost-discrete compact ~countable-strong-fan-tightness
+"exists(x, almost-discrete(x) & compact(x) & ~countable-tightness(x))",5,clean,3,TBE-OP-5020,almost-discrete compact ~countable-tightness
+"exists(x, almost-discrete(x) & compact(x) & ~frechet-urysohn(x))",7,clean,3,TBE-OP-5020,almost-discrete compact ~frechet-urysohn
+"exists(x, almost-discrete(x) & compact(x) & ~sequential(x))",7,clean,3,TBE-OP-5020,almost-discrete compact ~sequential
+"exists(x, almost-discrete(x) & compact(x) & ~w-space(x))",7,clean,2,TBE-OP-11357,almost-discrete compact
+"exists(x, almost-discrete(x) & compact-open-basis(x) & ~countable-fan-tightness(x))",7,clean,3,TBE-OP-5020,almost-discrete compact-open-basis ~countable-fan-tightness
+"exists(x, almost-discrete(x) & compact-open-basis(x) & ~countable-strong-fan-tightness(x))",7,clean,3,TBE-OP-5020,almost-discrete compact-open-basis ~countable-strong-fan-tightness
+"exists(x, almost-discrete(x) & compact-open-basis(x) & ~countable-tightness(x))",5,clean,3,TBE-OP-5020,almost-discrete compact-open-basis ~countable-tightness
+"exists(x, almost-discrete(x) & compact-open-basis(x) & ~frechet-urysohn(x))",7,clean,3,TBE-OP-5020,almost-discrete compact-open-basis ~frechet-urysohn
+"exists(x, almost-discrete(x) & compact-open-basis(x) & ~sequential(x))",7,clean,3,TBE-OP-5020,almost-discrete compact-open-basis ~sequential
+"exists(x, almost-discrete(x) & ~compact-open-basis(x) & core-compact(x))",8,clean,2,TBE-OP-10729,almost-discrete ~compact-open-basis
+"exists(x, almost-discrete(x) & ~compact-open-basis(x) & locally-compact(x))",8,clean,2,TBE-OP-10828,almost-discrete ~compact-open-basis
+"exists(x, almost-discrete(x) & ~compact-open-basis(x) & locally-relatively-compact(x))",8,clean,3,TBE-OP-5020,almost-discrete ~compact-open-basis locally-relatively-compact
+"exists(x, almost-discrete(x) & ~compact-open-basis(x) & sigma-locally-compact(x))",8,clean,3,TBE-OP-5020,almost-discrete ~compact-open-basis sigma-locally-compact
+"exists(x, almost-discrete(x) & ~compact-open-basis(x) & weakly-locally-compact(x))",8,clean,2,TBE-OP-10828,almost-discrete ~compact-open-basis
+"exists(x, almost-discrete(x) & ~compact-open-homeo-group(x) & p-space(x))",5,clean,2,TBE-OP-5029,almost-discrete p-space
+"exists(x, almost-discrete(x) & core-compact(x) & ~countable-fan-tightness(x))",7,clean,2,TBE-OP-10729,almost-discrete ~countable-fan-tightness
+"exists(x, almost-discrete(x) & core-compact(x) & ~countable-strong-fan-tightness(x))",7,clean,2,TBE-OP-10729,almost-discrete ~countable-strong-fan-tightness
+"exists(x, almost-discrete(x) & core-compact(x) & ~countable-tightness(x))",5,clean,2,TBE-OP-10729,almost-discrete ~countable-tightness
+"exists(x, almost-discrete(x) & core-compact(x) & ~frechet-urysohn(x))",7,clean,2,TBE-OP-10729,almost-discrete ~frechet-urysohn
+"exists(x, almost-discrete(x) & core-compact(x) & ~sequential(x))",7,clean,2,TBE-OP-10729,almost-discrete ~sequential
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & countably-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness countably-compact
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & limit-point-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness limit-point-compact
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & locally-compact(x))",7,clean,2,TBE-OP-10828,almost-discrete ~countable-fan-tightness
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & locally-relatively-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness locally-relatively-compact
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & omega-bounded(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness omega-bounded
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & pseudocompact(x))",9,clean,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness pseudocompact
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & sequentially-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness sequentially-compact
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & sigma-locally-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness sigma-locally-compact
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & spectral(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-fan-tightness spectral
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & weakly-first-countable(x))",6,clean,2,TBE-OP-11357,almost-discrete ~countable-fan-tightness
+"exists(x, almost-discrete(x) & ~countable-fan-tightness(x) & weakly-locally-compact(x))",7,clean,2,TBE-OP-10828,almost-discrete ~countable-fan-tightness
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & countably-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness countably-compact
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & limit-point-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness limit-point-compact
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & locally-compact(x))",7,clean,2,TBE-OP-10828,almost-discrete ~countable-strong-fan-tightness
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & locally-relatively-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness locally-relatively-compact
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & omega-bounded(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness omega-bounded
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & pseudocompact(x))",9,clean,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness pseudocompact
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & sequentially-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness sequentially-compact
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & sigma-locally-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness sigma-locally-compact
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & spectral(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-strong-fan-tightness spectral
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & weakly-first-countable(x))",6,clean,2,TBE-OP-11357,almost-discrete ~countable-strong-fan-tightness
+"exists(x, almost-discrete(x) & ~countable-strong-fan-tightness(x) & weakly-locally-compact(x))",7,clean,2,TBE-OP-10828,almost-discrete ~countable-strong-fan-tightness
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & countably-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness countably-compact
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & k-omega-1-space(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness k-omega-1-space
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & k1-space(x))",5,clean,2,TBE-OP-10828,almost-discrete ~countable-tightness
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & k2-space(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness k2-space
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & limit-point-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness limit-point-compact
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & locally-compact(x))",5,clean,2,TBE-OP-10828,almost-discrete ~countable-tightness
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & locally-relatively-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness locally-relatively-compact
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & markov-rothberger(x))",5,clean,1,TBE-OP-10341,almost-discrete
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & omega-bounded(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness omega-bounded
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & pseudocompact(x))",6,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness pseudocompact
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & sequentially-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness sequentially-compact
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & sigma-locally-compact(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness sigma-locally-compact
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & spectral(x))",5,clean,3,TBE-OP-5020,almost-discrete ~countable-tightness spectral
+"exists(x, almost-discrete(x) & ~countable-tightness(x) & weakly-locally-compact(x))",5,clean,2,TBE-OP-10828,almost-discrete ~countable-tightness
+"exists(x, almost-discrete(x) & countably-compact(x) & ~frechet-urysohn(x))",7,clean,3,TBE-OP-5020,almost-discrete countably-compact ~frechet-urysohn
+"exists(x, almost-discrete(x) & countably-compact(x) & ~sequential(x))",7,clean,3,TBE-OP-5020,almost-discrete countably-compact ~sequential
+"exists(x, almost-discrete(x) & countably-compact(x) & ~w-space(x))",7,clean,2,TBE-OP-11357,almost-discrete countably-compact
+"exists(x, almost-discrete(x) & ~first-countable(x) & weakly-first-countable(x))",7,clean,1,TBE-OP-11357,almost-discrete
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & k2-space(x))",8,clean,3,TBE-OP-5020,almost-discrete ~frechet-urysohn k2-space
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & limit-point-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~frechet-urysohn limit-point-compact
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & locally-compact(x))",7,clean,2,TBE-OP-10828,almost-discrete ~frechet-urysohn
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & locally-relatively-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~frechet-urysohn locally-relatively-compact
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & omega-bounded(x))",7,clean,3,TBE-OP-5020,almost-discrete ~frechet-urysohn omega-bounded
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & pseudocompact(x))",10,clean,3,TBE-OP-5020,almost-discrete ~frechet-urysohn pseudocompact
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & sequentially-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~frechet-urysohn sequentially-compact
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & sigma-locally-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~frechet-urysohn sigma-locally-compact
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & spectral(x))",5,clean,3,TBE-OP-5020,almost-discrete ~frechet-urysohn spectral
+"exists(x, almost-discrete(x) & ~frechet-urysohn(x) & weakly-locally-compact(x))",7,clean,2,TBE-OP-10828,almost-discrete ~frechet-urysohn
+"exists(x, almost-discrete(x) & k2-space(x) & ~sequential(x))",8,clean,3,TBE-OP-5020,almost-discrete k2-space ~sequential
+"exists(x, almost-discrete(x) & limit-point-compact(x) & ~sequential(x))",7,clean,3,TBE-OP-5020,almost-discrete limit-point-compact ~sequential
+"exists(x, almost-discrete(x) & limit-point-compact(x) & ~w-space(x))",7,clean,2,TBE-OP-11357,almost-discrete limit-point-compact
+"exists(x, almost-discrete(x) & locally-compact(x) & ~sequential(x))",7,clean,2,TBE-OP-10828,almost-discrete ~sequential
+"exists(x, almost-discrete(x) & locally-relatively-compact(x) & ~sequential(x))",7,clean,3,TBE-OP-5020,almost-discrete locally-relatively-compact ~sequential
+"exists(x, almost-discrete(x) & omega-bounded(x) & ~sequential(x))",7,clean,3,TBE-OP-5020,almost-discrete omega-bounded ~sequential
+"exists(x, almost-discrete(x) & omega-bounded(x) & ~w-space(x))",7,clean,2,TBE-OP-11357,almost-discrete omega-bounded
+"exists(x, almost-discrete(x) & pseudocompact(x) & ~sequential(x))",10,clean,3,TBE-OP-5020,almost-discrete pseudocompact ~sequential
+"exists(x, almost-discrete(x) & pseudocompact(x) & ~w-space(x))",10,clean,2,TBE-OP-11357,almost-discrete pseudocompact
+"exists(x, almost-discrete(x) & ~sequential(x) & sequentially-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~sequential sequentially-compact
+"exists(x, almost-discrete(x) & ~sequential(x) & sigma-locally-compact(x))",7,clean,3,TBE-OP-5020,almost-discrete ~sequential sigma-locally-compact
+"exists(x, almost-discrete(x) & ~sequential(x) & spectral(x))",5,clean,3,TBE-OP-5020,almost-discrete ~sequential spectral
+"exists(x, almost-discrete(x) & ~sequential(x) & weakly-locally-compact(x))",7,clean,2,TBE-OP-10828,almost-discrete ~sequential
+"exists(x, almost-discrete(x) & sequentially-compact(x) & ~w-space(x))",7,clean,2,TBE-OP-11357,almost-discrete sequentially-compact
+"exists(x, almost-discrete(x) & spectral(x) & ~w-space(x))",5,clean,2,TBE-OP-11357,almost-discrete spectral
+"exists(x, almost-discrete(x) & ~w-space(x) & weakly-first-countable(x))",6,clean,1,TBE-OP-11357,almost-discrete
+"exists(x, almost-discrete(x) & weakly-first-countable(x) & ~well-based(x))",7,clean,1,TBE-OP-11357,almost-discrete
+"exists(x, ~alpha-1(x) & compact(x) & door(x))",8,clean,2,TBE-OP-11357,compact door
+"exists(x, ~alpha-1(x) & countably-compact(x) & door(x))",9,clean,2,TBE-OP-11357,countably-compact door
+"exists(x, ~alpha-1(x) & door(x) & limit-point-compact(x))",12,clean,2,TBE-OP-11357,door limit-point-compact
+"exists(x, ~alpha-1(x) & door(x) & omega-bounded(x))",8,clean,2,TBE-OP-11357,door omega-bounded
+"exists(x, ~alpha-1(x) & door(x) & pseudocompact(x))",21,clean,2,TBE-OP-11357,door pseudocompact
+"exists(x, ~alpha-1(x) & door(x) & sequentially-compact(x))",9,clean,2,TBE-OP-11357,door sequentially-compact
+"exists(x, ~alpha-1(x) & door(x) & spectral(x))",5,clean,2,TBE-OP-11357,door spectral
+"exists(x, ~alpha-1(x) & door(x) & weakly-first-countable(x))",17,clean,1,TBE-OP-11357,door
+"exists(x, ~alpha-1-5(x) & compact(x) & door(x))",8,clean,2,TBE-OP-11357,compact door
+"exists(x, ~alpha-1-5(x) & countably-compact(x) & door(x))",9,clean,2,TBE-OP-11357,countably-compact door
+"exists(x, ~alpha-1-5(x) & door(x) & limit-point-compact(x))",12,clean,2,TBE-OP-11357,door limit-point-compact
+"exists(x, ~alpha-1-5(x) & door(x) & omega-bounded(x))",8,clean,2,TBE-OP-11357,door omega-bounded
+"exists(x, ~alpha-1-5(x) & door(x) & pseudocompact(x))",21,clean,2,TBE-OP-11357,door pseudocompact
+"exists(x, ~alpha-1-5(x) & door(x) & sequentially-compact(x))",9,clean,2,TBE-OP-11357,door sequentially-compact
+"exists(x, ~alpha-1-5(x) & door(x) & spectral(x))",5,clean,2,TBE-OP-11357,door spectral
+"exists(x, ~alpha-1-5(x) & door(x) & weakly-first-countable(x))",17,clean,1,TBE-OP-11357,door
+"exists(x, ~alpha-2(x) & compact(x) & door(x))",8,clean,2,TBE-OP-11357,compact door
+"exists(x, ~alpha-2(x) & countably-compact(x) & door(x))",9,clean,2,TBE-OP-11357,countably-compact door
+"exists(x, ~alpha-2(x) & door(x) & limit-point-compact(x))",12,clean,2,TBE-OP-11357,door limit-point-compact
+"exists(x, ~alpha-2(x) & door(x) & omega-bounded(x))",8,clean,2,TBE-OP-11357,door omega-bounded
+"exists(x, ~alpha-2(x) & door(x) & pseudocompact(x))",21,clean,2,TBE-OP-11357,door pseudocompact
+"exists(x, ~alpha-2(x) & door(x) & sequentially-compact(x))",9,clean,2,TBE-OP-11357,door sequentially-compact
+"exists(x, ~alpha-2(x) & door(x) & spectral(x))",5,clean,2,TBE-OP-11357,door spectral
+"exists(x, ~alpha-2(x) & door(x) & weakly-first-countable(x))",17,clean,1,TBE-OP-11357,door
+"exists(x, ~alpha-3(x) & compact(x) & door(x))",7,clean,3,TBE-OP-5020,~alpha-3 compact door
+"exists(x, ~alpha-3(x) & countably-compact(x) & door(x))",8,clean,3,TBE-OP-5020,~alpha-3 countably-compact door
+"exists(x, ~alpha-3(x) & door(x) & limit-point-compact(x))",11,clean,3,TBE-OP-5020,~alpha-3 door limit-point-compact
+"exists(x, ~alpha-3(x) & door(x) & omega-bounded(x))",7,clean,3,TBE-OP-5020,~alpha-3 door omega-bounded
+"exists(x, ~alpha-3(x) & door(x) & pseudocompact(x))",20,clean,3,TBE-OP-5020,~alpha-3 door pseudocompact
+"exists(x, ~alpha-3(x) & door(x) & sequentially-compact(x))",8,clean,3,TBE-OP-5020,~alpha-3 door sequentially-compact
+"exists(x, ~alpha-3(x) & door(x) & spectral(x))",5,clean,3,TBE-OP-5020,~alpha-3 door spectral
+"exists(x, ~alpha-3(x) & door(x) & weakly-first-countable(x))",17,clean,2,TBE-OP-11357,~alpha-3 door
+"exists(x, ~alpha-4(x) & basically-disconnected(x) & door(x))",19,clean,3,TBE-OP-5020,~alpha-4 basically-disconnected door
+"exists(x, ~alpha-4(x) & ~closed-retracts(x) & door(x))",15,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & compact(x) & door(x))",6,clean,3,TBE-OP-5020,~alpha-4 compact door
+"exists(x, ~alpha-4(x) & compact-open-basis(x) & door(x))",11,clean,3,TBE-OP-5020,~alpha-4 compact-open-basis door
+"exists(x, ~alpha-4(x) & ~completely-normal-hausdorff(x) & door(x))",19,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & ~completely-regular(x) & door(x))",16,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & core-compact(x) & door(x))",11,clean,2,TBE-OP-10729,~alpha-4 door
+"exists(x, ~alpha-4(x) & countably-compact(x) & door(x))",7,clean,3,TBE-OP-5020,~alpha-4 countably-compact door
+"exists(x, ~alpha-4(x) & ~dieudonne-complete(x) & door(x))",18,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & f-space(x))",19,clean,3,TBE-OP-5020,~alpha-4 door f-space
+"exists(x, ~alpha-4(x) & door(x) & ~fully-normal(x))",19,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~functionally-hausdorff(x))",16,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~k1-hausdorff(x))",15,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~k2-hausdorff(x))",14,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~kc-space(x))",15,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~kc-square(x))",15,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & limit-point-compact(x))",10,clean,3,TBE-OP-5020,~alpha-4 door limit-point-compact
+"exists(x, ~alpha-4(x) & door(x) & locally-compact(x))",11,clean,2,TBE-OP-10828,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~locally-hausdorff(x))",15,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & locally-relatively-compact(x))",9,clean,3,TBE-OP-5020,~alpha-4 door locally-relatively-compact
+"exists(x, ~alpha-4(x) & door(x) & ~monotonically-normal(x))",21,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~normal-hausdorff(x))",18,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & omega-bounded(x))",6,clean,3,TBE-OP-5020,~alpha-4 door omega-bounded
+"exists(x, ~alpha-4(x) & door(x) & pseudocompact(x))",19,clean,3,TBE-OP-5020,~alpha-4 door pseudocompact
+"exists(x, ~alpha-4(x) & door(x) & ~punctiform(x))",18,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~r0(x))",4,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~r1(x))",15,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~regular(x))",16,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~regular-hausdorff(x))",16,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~semi-hausdorff(x))",15,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & sequentially-compact(x))",7,clean,3,TBE-OP-5020,~alpha-4 door sequentially-compact
+"exists(x, ~alpha-4(x) & door(x) & sigma-locally-compact(x))",8,clean,3,TBE-OP-5020,~alpha-4 door sigma-locally-compact
+"exists(x, ~alpha-4(x) & door(x) & spectral(x))",5,clean,3,TBE-OP-5020,~alpha-4 door spectral
+"exists(x, ~alpha-4(x) & door(x) & ~strongly-kc(x))",19,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~t1(x))",4,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~t2(x))",15,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~totally-disconnected(x))",18,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~totally-path-disconnected(x))",11,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~totally-separated(x))",18,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~tychonoff-space(x))",16,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~unique-sequential-limits(x))",14,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~urysohn(x))",16,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~weak-hausdorff(x))",14,clean,2,TBE-OP-5097,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & weakly-first-countable(x))",17,clean,2,TBE-OP-11357,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & weakly-locally-compact(x))",15,clean,2,TBE-OP-10828,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & ~zero-dimensional(x))",18,clean,2,TBE-OP-5049,~alpha-4 door
+"exists(x, ~alpha-4(x) & door(x) & zero-set-f-space(x))",19,clean,3,TBE-OP-5020,~alpha-4 door zero-set-f-space
+"exists(x, anticompact(x) & hereditarily-connected(x) & ~torsion-homeomorphism-group(x))",5,clean,none,,
+"exists(x, cardinality-2-to-c(x) & contractible(x) & door(x))",12,clean,3,TBE-OP-5020,cardinality-2-to-c contractible door
+"exists(x, cardinality-2-to-c(x) & ~dispersion-free(x) & door(x))",14,clean,3,TBE-OP-5020,cardinality-2-to-c ~dispersion-free door
+"exists(x, cardinality-2-to-c(x) & door(x) & finitely-generated-homology(x))",12,clean,3,TBE-OP-5020,cardinality-2-to-c door finitely-generated-homology
+"exists(x, cardinality-2-to-c(x) & door(x) & has-cut-point(x))",13,clean,3,TBE-OP-5020,cardinality-2-to-c door has-cut-point
+"exists(x, cardinality-2-to-c(x) & door(x) & has-dispersion-point(x))",14,clean,3,TBE-OP-5020,cardinality-2-to-c door has-dispersion-point
+"exists(x, cardinality-2-to-c(x) & door(x) & has-focal-point(x))",4,clean,3,TBE-OP-5020,cardinality-2-to-c door has-focal-point
+"exists(x, cardinality-2-to-c(x) & door(x) & markov-rothberger(x))",6,clean,2,TBE-OP-10341,cardinality-2-to-c door
+"exists(x, cardinality-2-to-c(x) & door(x) & path-connected(x))",12,clean,3,TBE-OP-5020,cardinality-2-to-c door path-connected
+"exists(x, cardinality-2-to-c(x) & door(x) & pointed-contractions(x))",12,clean,3,TBE-OP-5020,cardinality-2-to-c door pointed-contractions
+"exists(x, cardinality-2-to-c(x) & door(x) & rationally-acyclic(x))",12,clean,3,TBE-OP-5020,cardinality-2-to-c door rationally-acyclic
+"exists(x, cardinality-2-to-c(x) & door(x) & simply-connected(x))",12,clean,3,TBE-OP-5020,cardinality-2-to-c door simply-connected
+"exists(x, cardinality-2-to-c(x) & door(x) & ultraconnected(x))",4,clean,3,TBE-OP-5020,cardinality-2-to-c door ultraconnected
+"exists(x, cardinality-2-to-c(x) & door(x) & unique-path-class(x))",12,clean,3,TBE-OP-5020,cardinality-2-to-c door unique-path-class
+"exists(x, cardinality-2-to-c(x) & door(x) & weakly-contractible(x))",12,clean,3,TBE-OP-5020,cardinality-2-to-c door weakly-contractible
+"exists(x, compact(x) & ~countable-fan-tightness(x) & door(x))",9,clean,3,TBE-OP-5020,compact ~countable-fan-tightness door
+"exists(x, compact(x) & ~countable-strong-fan-tightness(x) & door(x))",9,clean,3,TBE-OP-5020,compact ~countable-strong-fan-tightness door
+"exists(x, compact(x) & ~countable-tightness(x) & door(x))",6,clean,3,TBE-OP-5020,compact ~countable-tightness door
+"exists(x, compact(x) & door(x) & ~frechet-urysohn(x))",9,clean,3,TBE-OP-5020,compact door ~frechet-urysohn
+"exists(x, compact(x) & door(x) & ~sequential(x))",9,clean,3,TBE-OP-5020,compact door ~sequential
+"exists(x, compact(x) & door(x) & ~w-space(x))",9,clean,2,TBE-OP-11357,compact door
+"exists(x, compact-open-basis(x) & ~countable-fan-tightness(x) & door(x))",14,clean,3,TBE-OP-5020,compact-open-basis ~countable-fan-tightness door
+"exists(x, compact-open-basis(x) & ~countable-strong-fan-tightness(x) & door(x))",14,clean,3,TBE-OP-5020,compact-open-basis ~countable-strong-fan-tightness door
+"exists(x, compact-open-basis(x) & ~countable-tightness(x) & door(x))",10,clean,3,TBE-OP-5020,compact-open-basis ~countable-tightness door
+"exists(x, compact-open-basis(x) & door(x) & ~frechet-urysohn(x))",14,clean,3,TBE-OP-5020,compact-open-basis door ~frechet-urysohn
+"exists(x, compact-open-basis(x) & door(x) & ~sequential(x))",14,clean,3,TBE-OP-5020,compact-open-basis door ~sequential
+"exists(x, ~compact-open-basis(x) & core-compact(x) & door(x))",15,clean,2,TBE-OP-10729,~compact-open-basis door
+"exists(x, ~compact-open-basis(x) & door(x) & locally-compact(x))",15,clean,2,TBE-OP-10828,~compact-open-basis door
+"exists(x, ~compact-open-basis(x) & door(x) & locally-relatively-compact(x))",13,clean,3,TBE-OP-5020,~compact-open-basis door locally-relatively-compact
+"exists(x, ~compact-open-basis(x) & door(x) & sigma-locally-compact(x))",12,clean,3,TBE-OP-5020,~compact-open-basis door sigma-locally-compact
+"exists(x, ~compact-open-basis(x) & door(x) & weakly-locally-compact(x))",19,clean,2,TBE-OP-10828,~compact-open-basis door
+"exists(x, core-compact(x) & ~countable-fan-tightness(x) & door(x))",14,clean,2,TBE-OP-10729,~countable-fan-tightness door
+"exists(x, core-compact(x) & ~countable-strong-fan-tightness(x) & door(x))",14,clean,2,TBE-OP-10729,~countable-strong-fan-tightness door
+"exists(x, core-compact(x) & ~countable-tightness(x) & door(x))",10,clean,2,TBE-OP-10729,~countable-tightness door
+"exists(x, core-compact(x) & door(x) & ~frechet-urysohn(x))",14,clean,2,TBE-OP-10729,door ~frechet-urysohn
+"exists(x, core-compact(x) & door(x) & ~sequential(x))",14,clean,2,TBE-OP-10729,door ~sequential
+"exists(x, ~countable-fan-tightness(x) & countably-compact(x) & door(x))",12,clean,3,TBE-OP-5020,~countable-fan-tightness countably-compact door
+"exists(x, ~countable-fan-tightness(x) & door(x) & limit-point-compact(x))",15,clean,3,TBE-OP-5020,~countable-fan-tightness door limit-point-compact
+"exists(x, ~countable-fan-tightness(x) & door(x) & locally-compact(x))",14,clean,2,TBE-OP-10828,~countable-fan-tightness door
+"exists(x, ~countable-fan-tightness(x) & door(x) & locally-relatively-compact(x))",12,clean,3,TBE-OP-5020,~countable-fan-tightness door locally-relatively-compact
+"exists(x, ~countable-fan-tightness(x) & door(x) & omega-bounded(x))",10,clean,3,TBE-OP-5020,~countable-fan-tightness door omega-bounded
+"exists(x, ~countable-fan-tightness(x) & door(x) & sequentially-compact(x))",9,clean,3,TBE-OP-5020,~countable-fan-tightness door sequentially-compact
+"exists(x, ~countable-fan-tightness(x) & door(x) & sigma-locally-compact(x))",11,clean,3,TBE-OP-5020,~countable-fan-tightness door sigma-locally-compact
+"exists(x, ~countable-fan-tightness(x) & door(x) & spectral(x))",5,clean,3,TBE-OP-5020,~countable-fan-tightness door spectral
+"exists(x, ~countable-fan-tightness(x) & door(x) & weakly-first-countable(x))",17,clean,2,TBE-OP-11357,~countable-fan-tightness door
+"exists(x, ~countable-fan-tightness(x) & door(x) & weakly-locally-compact(x))",18,clean,2,TBE-OP-10828,~countable-fan-tightness door
+"exists(x, countable-k-network(x) & door(x) & ~has-countable-dispersion-set(x))",6,clean,2,TBE-OP-10468,countable-k-network door
+"exists(x, countable-network(x) & door(x) & ~has-countable-dispersion-set(x))",6,clean,2,TBE-OP-10468,countable-network door
+"exists(x, ~countable-strong-fan-tightness(x) & countably-compact(x) & door(x))",12,clean,3,TBE-OP-5020,~countable-strong-fan-tightness countably-compact door
+"exists(x, ~countable-strong-fan-tightness(x) & door(x) & limit-point-compact(x))",15,clean,3,TBE-OP-5020,~countable-strong-fan-tightness door limit-point-compact
+"exists(x, ~countable-strong-fan-tightness(x) & door(x) & locally-compact(x))",14,clean,2,TBE-OP-10828,~countable-strong-fan-tightness door
+"exists(x, ~countable-strong-fan-tightness(x) & door(x) & locally-relatively-compact(x))",12,clean,3,TBE-OP-5020,~countable-strong-fan-tightness door locally-relatively-compact
+"exists(x, ~countable-strong-fan-tightness(x) & door(x) & omega-bounded(x))",10,clean,3,TBE-OP-5020,~countable-strong-fan-tightness door omega-bounded
+"exists(x, ~countable-strong-fan-tightness(x) & door(x) & sequentially-compact(x))",9,clean,3,TBE-OP-5020,~countable-strong-fan-tightness door sequentially-compact
+"exists(x, ~countable-strong-fan-tightness(x) & door(x) & sigma-locally-compact(x))",11,clean,3,TBE-OP-5020,~countable-strong-fan-tightness door sigma-locally-compact
+"exists(x, ~countable-strong-fan-tightness(x) & door(x) & spectral(x))",5,clean,3,TBE-OP-5020,~countable-strong-fan-tightness door spectral
+"exists(x, ~countable-strong-fan-tightness(x) & door(x) & weakly-first-countable(x))",17,clean,2,TBE-OP-11357,~countable-strong-fan-tightness door
+"exists(x, ~countable-strong-fan-tightness(x) & door(x) & weakly-locally-compact(x))",18,clean,2,TBE-OP-10828,~countable-strong-fan-tightness door
+"exists(x, ~countable-tightness(x) & countably-compact(x) & door(x))",9,clean,3,TBE-OP-5020,~countable-tightness countably-compact door
+"exists(x, ~countable-tightness(x) & door(x) & k-omega-1-space(x))",6,clean,3,TBE-OP-5020,~countable-tightness door k-omega-1-space
+"exists(x, ~countable-tightness(x) & door(x) & k1-space(x))",14,clean,2,TBE-OP-10828,~countable-tightness door
+"exists(x, ~countable-tightness(x) & door(x) & k2-space(x))",14,clean,3,TBE-OP-5020,~countable-tightness door k2-space
+"exists(x, ~countable-tightness(x) & door(x) & limit-point-compact(x))",12,clean,3,TBE-OP-5020,~countable-tightness door limit-point-compact
+"exists(x, ~countable-tightness(x) & door(x) & locally-compact(x))",10,clean,2,TBE-OP-10828,~countable-tightness door
+"exists(x, ~countable-tightness(x) & door(x) & locally-relatively-compact(x))",9,clean,3,TBE-OP-5020,~countable-tightness door locally-relatively-compact
+"exists(x, ~countable-tightness(x) & door(x) & markov-rothberger(x))",6,clean,1,TBE-OP-10341,door
+"exists(x, ~countable-tightness(x) & door(x) & omega-bounded(x))",7,clean,3,TBE-OP-5020,~countable-tightness door omega-bounded
+"exists(x, ~countable-tightness(x) & door(x) & sequentially-compact(x))",7,clean,3,TBE-OP-5020,~countable-tightness door sequentially-compact
+"exists(x, ~countable-tightness(x) & door(x) & sigma-locally-compact(x))",6,clean,3,TBE-OP-5020,~countable-tightness door sigma-locally-compact
+"exists(x, ~countable-tightness(x) & door(x) & spectral(x))",5,clean,3,TBE-OP-5020,~countable-tightness door spectral
+"exists(x, ~countable-tightness(x) & door(x) & weakly-locally-compact(x))",12,clean,2,TBE-OP-10828,~countable-tightness door
+"exists(x, countably-compact(x) & door(x) & ~frechet-urysohn(x))",12,clean,3,TBE-OP-5020,countably-compact door ~frechet-urysohn
+"exists(x, countably-compact(x) & door(x) & ~sequential(x))",12,clean,3,TBE-OP-5020,countably-compact door ~sequential
+"exists(x, countably-compact(x) & door(x) & ~w-space(x))",12,clean,2,TBE-OP-11357,countably-compact door
+"exists(x, door(x) & ~finite-dimensional(x) & locally-relatively-compact(x))",13,clean,3,TBE-OP-5020,door ~finite-dimensional locally-relatively-compact
+"exists(x, door(x) & finitely-generated-homology(x) & ~has-countable-dispersion-set(x))",13,clean,3,TBE-OP-5020,door finitely-generated-homology ~has-countable-dispersion-set
+"exists(x, door(x) & ~first-countable(x) & weakly-first-countable(x))",18,clean,1,TBE-OP-11357,door
+"exists(x, door(x) & ~frechet-urysohn(x) & k2-space(x))",22,clean,3,TBE-OP-5020,door ~frechet-urysohn k2-space
+"exists(x, door(x) & ~frechet-urysohn(x) & limit-point-compact(x))",15,clean,3,TBE-OP-5020,door ~frechet-urysohn limit-point-compact
+"exists(x, door(x) & ~frechet-urysohn(x) & locally-compact(x))",14,clean,2,TBE-OP-10828,door ~frechet-urysohn
+"exists(x, door(x) & ~frechet-urysohn(x) & locally-relatively-compact(x))",12,clean,3,TBE-OP-5020,door ~frechet-urysohn locally-relatively-compact
+"exists(x, door(x) & ~frechet-urysohn(x) & omega-bounded(x))",10,clean,3,TBE-OP-5020,door ~frechet-urysohn omega-bounded
+"exists(x, door(x) & ~frechet-urysohn(x) & sequentially-compact(x))",9,clean,3,TBE-OP-5020,door ~frechet-urysohn sequentially-compact
+"exists(x, door(x) & ~frechet-urysohn(x) & sigma-locally-compact(x))",11,clean,3,TBE-OP-5020,door ~frechet-urysohn sigma-locally-compact
+"exists(x, door(x) & ~frechet-urysohn(x) & spectral(x))",5,clean,3,TBE-OP-5020,door ~frechet-urysohn spectral
+"exists(x, door(x) & ~frechet-urysohn(x) & weakly-locally-compact(x))",18,clean,2,TBE-OP-10828,door ~frechet-urysohn
+"exists(x, door(x) & ~has-countable-dispersion-set(x) & hereditarily-paracompact(x))",11,clean,1,TBE-OP-11151,door
+"exists(x, door(x) & ~has-countable-dispersion-set(x) & locally-relatively-compact(x))",10,clean,2,TBE-OP-11151,door locally-relatively-compact
+"exists(x, door(x) & ~has-countable-dispersion-set(x) & paracompact(x))",11,clean,1,TBE-OP-11151,door
+"exists(x, door(x) & ~has-countable-dispersion-set(x) & sigma-locally-finite-base(x))",5,clean,2,TBE-OP-11151,door sigma-locally-finite-base
+"exists(x, door(x) & ~has-countable-dispersion-set(x) & strongly-paracompact(x))",11,clean,2,TBE-OP-11151,door strongly-paracompact
+"exists(x, door(x) & k2-space(x) & ~sequential(x))",22,clean,3,TBE-OP-5020,door k2-space ~sequential
+"exists(x, door(x) & limit-point-compact(x) & ~sequential(x))",15,clean,3,TBE-OP-5020,door limit-point-compact ~sequential
+"exists(x, door(x) & limit-point-compact(x) & ~w-space(x))",15,clean,2,TBE-OP-11357,door limit-point-compact
+"exists(x, door(x) & locally-compact(x) & ~sequential(x))",14,clean,2,TBE-OP-10828,door ~sequential
+"exists(x, door(x) & locally-relatively-compact(x) & ~sequential(x))",12,clean,3,TBE-OP-5020,door locally-relatively-compact ~sequential
+"exists(x, door(x) & omega-bounded(x) & ~sequential(x))",10,clean,3,TBE-OP-5020,door omega-bounded ~sequential
+"exists(x, door(x) & omega-bounded(x) & ~w-space(x))",10,clean,2,TBE-OP-11357,door omega-bounded
+"exists(x, door(x) & ~sequential(x) & sequentially-compact(x))",9,clean,3,TBE-OP-5020,door ~sequential sequentially-compact
+"exists(x, door(x) & ~sequential(x) & sigma-locally-compact(x))",11,clean,3,TBE-OP-5020,door ~sequential sigma-locally-compact
+"exists(x, door(x) & ~sequential(x) & spectral(x))",5,clean,3,TBE-OP-5020,door ~sequential spectral
+"exists(x, door(x) & ~sequential(x) & weakly-locally-compact(x))",18,clean,2,TBE-OP-10828,door ~sequential
+"exists(x, door(x) & sequentially-compact(x) & ~w-space(x))",9,clean,2,TBE-OP-11357,door sequentially-compact
+"exists(x, door(x) & spectral(x) & ~w-space(x))",5,clean,2,TBE-OP-11357,door spectral
+"exists(x, door(x) & ~w-space(x) & weakly-first-countable(x))",17,clean,1,TBE-OP-11357,door
+"exists(x, door(x) & weakly-first-countable(x) & ~well-based(x))",18,clean,1,TBE-OP-11357,door
+"exists(x, ~has-nontrivial-convergent-sequence(x) & hereditarily-connected(x) & ~torsion-homeomorphism-group(x))",5,clean,none,,
+"exists(x, hereditarily-connected(x) & locally-finite(x) & ~torsion-homeomorphism-group(x))",5,clean,none,,

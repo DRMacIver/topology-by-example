@@ -1,0 +1,12 @@
+{
+ "metricdim": {
+  "name": "metricdim",
+  "rules": [
+   "compact-open-basis metrizable > dim-at-most-one"
+  ]
+ },
+ "antichain": {
+  "name": "antichain",
+  "facts": "~coherent hyperconnected ~para-lindelof semimetrizable ~lindelof ~weight-at-most-c ~cardinality-at-most-2-to-c ~unique-sequential-limits"
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "dimensionline": {
+  "name": "dimensionline",
+  "rules": [
+   "locally-half-line t2 > countable-dimensional"
+  ]
+ },
+ "manypoles": {
+  "name": "manypoles",
+  "facts": "cardinality-2-to-c ~locally-half-line locally-n-euclidean-half-space ~normal-hausdorff locally-n-euclidean ~aspherical ~t2 t1"
+ }
+}

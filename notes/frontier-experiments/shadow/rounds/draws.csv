@@ -1,0 +1,31 @@
+round,i,query,result,recipe,activated_last
+2,1,"exists(x, compact(x) & f-space(x) & ~locally-finite(x) & locally-n-euclidean-half-space(x))",no,patch,True
+2,2,"exists(x, f-space(x) & locally-half-line(x) & paracompact(x) & ~sigma-connected(x))",no,patch,True
+2,3,"exists(x, ~discrete(x) & f-space(x) & locally-euclidean-half-space(x) & strongly-paracompact(x))",no,patch,True
+2,4,"exists(x, locally-n-euclidean(x) & metacompact(x) & ~perfectly-normal(x) & strongly-zero-dimensional(x))",no,patch,True
+2,5,"exists(x, ~b-space(x) & locally-one-euclidean(x) & paracompact(x) & strongly-connected(x))",no,patch,True
+2,6,"exists(x, ~coherent(x) & strongly-locally-homogeneous(x) & unique-sequential-limits(x))",eligible,-,False
+2,7,"exists(x, locally-half-line(x) & ~omega-lindelof(x) & strongly-paracompact(x) & strongly-zero-dimensional(x))",no,patch,True
+2,8,"exists(x, pytkeev(x) & toronto(x) & ~torsion-free-fundamental-group(x))",eligible,-,False
+2,9,"exists(x, basically-disconnected(x) & ~finitely-many-open-sets(x) & locally-one-euclidean(x) & strongly-paracompact(x))",no,patch,True
+2,10,"exists(x, completely-normal-hausdorff(x) & ~countably-metacompact(x) & simply-connected(x))",eligible,-,False
+3,1,"exists(x, ~aspherical(x) & locally-n-euclidean-half-space(x) & ~monotonically-normal(x) & omega-bounded(x))",yes,doublesphere,False
+3,2,"exists(x, ~aspherical(x) & fully-normal(x) & ~hemicompact(x) & locally-n-euclidean(x))",yes,sum,False
+3,3,"exists(x, ~aspherical(x) & locally-n-euclidean-half-space(x) & markov-k-menger(x) & ~weakly-infinite-dimensional(x))",yes,doublesphere,False
+3,4,"exists(x, finitely-generated-homology(x) & ~rothberger(x) & zero-dimensional(x))",no,homology,False
+3,5,"exists(x, moore-space(x) & ~para-lindelof(x) & ultranormal(x))",eligible,-,False
+3,6,"exists(x, ~aspherical(x) & locally-n-euclidean-half-space(x) & markov-menger(x) & ~normal-hausdorff(x))",yes,doublesphere,False
+3,7,"exists(x, ~cardinality-at-most-2-to-c(x) & countable-chain-condition(x) & has-isolated-point(x) & locally-euclidean-half-space(x))",yes,originpoint,False
+3,8,"exists(x, arc-connected(x) & ~cosmic(x) & noetherian(x))",no,arc,False
+3,9,"exists(x, f-space(x) & locally-euclidean-half-space(x) & ~locally-n-euclidean-half-space(x) & markov-k-menger(x))",yes,countableglue,False
+3,10,"exists(x, door(x) & hereditarily-separable(x) & ~omega-lindelof(x))",eligible,-,False
+4,1,"exists(x, ~cardinality-c(x) & locally-euclidean(x) & ~separable(x) & strongly-connected(x))",yes,hugeglue,False
+4,2,"exists(x, ~aspherical(x) & locally-arc-connected(x) & noetherian(x))",no,localarc,False
+4,3,"exists(x, ~cardinality-at-most-2-to-c(x) & locally-euclidean(x) & path-connected(x) & sigma-space(x))",no,size,False
+4,4,"exists(x, ~aspherical(x) & locally-n-euclidean-half-space(x) & sigma-locally-finite-base(x) & ~strongly-paracompact(x))",yes,poles,False
+4,5,"exists(x, ~cardinality-less-than-2-to-c(x) & k-menger(x) & locally-metrizable(x))",no,lindsize,False
+4,6,"exists(x, kc-space(x) & ~kc-square(x) & locally-simply-connected(x))",eligible,-,False
+4,7,"exists(x, ~aspherical(x) & locally-n-euclidean-half-space(x) & ~separable(x) & ~strongly-kc(x))",yes,spheres,True
+4,8,"exists(x, ~lindelof(x) & locally-pseudometrizable(x) & ~pytkeev(x) & strongly-connected(x))",yes,duplicate,False
+4,9,"exists(x, ~countably-metacompact(x) & embeds-in-w-group(x) & pointed-contractions(x))",eligible,-,False
+4,10,"exists(x, ~fully-normal(x) & gdelta-space(x) & go-space(x))",eligible,-,False

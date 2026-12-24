@@ -1,0 +1,24 @@
+{
+ "manifoldbound": {
+  "name": "manifoldbound",
+  "rules": [
+   "pseudocompact locally-euclidean-half-space t2 > cardinality-at-most-c",
+   "collectionwise-hausdorff t1 > t2"
+  ]
+ },
+ "twodoubles": {
+  "name": "twodoubles",
+  "facts": "~sigma-connected ~kc-space locally-n-euclidean ~aspherical compact ~t2 t1 second-countable"
+ },
+ "finitesets": {
+  "name": "finitesets",
+  "facts": "hyperconnected semimetrizable ~weight-at-most-c ~cardinality-at-most-2-to-c"
+ },
+ "orderedpaths": {
+  "name": "orderedpaths",
+  "rules": [
+   "go-space weakly-locally-contractible > first-countable",
+   "go-space weakly-locally-contractible > k2-space"
+  ]
+ }
+}

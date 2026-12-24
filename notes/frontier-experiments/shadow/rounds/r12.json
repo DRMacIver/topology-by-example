@@ -1,0 +1,14 @@
+{
+ "finiteagain": {
+  "name": "finiteagain",
+  "facts": "hyperconnected ~k-lindelof metacompact semimetrizable ~abelian-homeomorphism-group ~arc-connected ~countable-k-network ~lindelof ~separable gdelta-space"
+ },
+ "levelsagain": {
+  "name": "levelsagain",
+  "facts": "arc-connected hyperconnected ~k1-hausdorff ~separable gdelta-points ~lindelof"
+ },
+ "chainlarge": {
+  "name": "chainlarge",
+  "facts": "~cardinality-at-most-2-to-c hereditarily-connected spectral"
+ }
+}

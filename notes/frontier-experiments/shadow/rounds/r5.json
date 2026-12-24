@@ -1,0 +1,7 @@
+{
+"fat":{"name":"Uncountable fibres over alternating lines","facts":"pseudonormal strongly-connected ~lindelof ~menger locally-pseudometrizable ~t0 path-connected"},
+"order":{"name":"Finite changes of a balanced uncountable subset ordered by inclusion","facts":"b-space homogeneous ~meta-lindelof t0 ~t1"},
+"sumlines":{"name":"Uncountable sum of countable chart alternating lines","facts":"~hereditarily-separable locally-one-euclidean meta-lindelof strongly-zero-dimensional ~separable ~t2 t1"},
+"principal":{"name":"Descending principal sets","rules":["c-space ~has-nontrivial-convergent-sequence > b-space","b-space > compact-open-basis"]},
+"gluepower":{"name":"Alternating lines starting at two to continuum","facts":"cardinality-2-to-c f-space locally-euclidean ~normal strongly-connected locally-one-euclidean ~t2 t1"}
+}

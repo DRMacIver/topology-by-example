@@ -1,0 +1,101 @@
+id,effort,family,repeat
+5.1,A,alternating lines,False
+5.2,A,5.2,False
+5.3,A,alternating lines,True
+5.4,-,5.4,False
+5.5,A,5.5,False
+5.6,T,alternating lines,True
+5.7,T,alternating lines,True
+5.8,-,5.8,False
+5.9,-,5.9,False
+5.10,-,5.10,False
+6.1,A,6.1,False
+6.2,-,6.2,False
+6.3,T,multiple poles,False
+6.4,-,6.4,False
+6.5,A,finite subsets,False
+6.6,-,6.6,False
+6.7,-,6.7,False
+6.8,-,6.8,False
+6.9,A,6.9,False
+6.10,-,6.10,False
+7.1,-,7.1,False
+7.2,-,7.2,False
+7.3,-,7.3,False
+7.4,-,7.4,False
+7.5,-,7.5,False
+7.6,T,7.6,False
+7.7,-,7.7,False
+7.8,-,7.8,False
+7.9,A,finite subsets,True
+7.10,-,7.10,False
+8.1,-,8.1,False
+8.2,A,large vector space with line tests,False
+8.3,T,8.3,False
+8.4,-,8.4,False
+8.5,-,8.5,False
+8.6,A,alternating lines,True
+8.7,-,8.7,False
+8.8,-,8.8,False
+8.9,A,finite subsets with metric level,False
+8.10,T,multiple poles,True
+9.1,-,9.1,False
+9.2,-,9.2,False
+9.3,-,9.3,False
+9.4,-,9.4,False
+9.5,-,9.5,False
+9.6,-,9.6,False
+9.7,-,9.7,False
+9.8,T,multiple poles,True
+9.9,A,9.9,False
+9.10,-,9.10,False
+10.1,-,10.1,False
+10.2,-,10.2,False
+10.3,T,10.3,False
+10.4,-,10.4,False
+10.5,-,10.5,False
+10.6,T,finite subsets,True
+10.7,-,10.7,False
+10.8,-,10.8,False
+10.9,T,10.9,False
+10.10,A,alternating lines,True
+11.1,-,11.1,False
+11.2,A,large vector space with line tests,True
+11.3,T,large vector space with line tests,True
+11.4,T,11.4,False
+11.5,-,11.5,False
+11.6,-,11.6,False
+11.7,-,11.7,False
+11.8,-,11.8,False
+11.9,A,support levels,False
+11.10,A,finite subsets with metric level,True
+12.1,T,finite subsets,True
+12.2,-,12.2,False
+12.3,-,12.3,False
+12.4,-,12.4,False
+12.5,T,finite subsets,True
+12.6,-,12.6,False
+12.7,T,finite subsets,True
+12.8,T,support levels,True
+12.9,-,12.9,False
+12.10,T,12.10,False
+13.1,T,large vector space with line tests,True
+13.2,T,finite subsets,True
+13.3,T,13.3,False
+13.4,-,13.4,False
+13.5,T,large vector space with line tests,True
+13.6,-,13.6,False
+13.7,-,13.7,False
+13.8,T,finite subsets,True
+13.9,-,13.9,False
+13.10,A,compact tail,False
+14.1,-,14.1,False
+14.2,A,compact tail,True
+14.3,A,14.3,False
+14.4,-,14.4,False
+14.5,A,finite subsets with metric level,True
+14.6,-,14.6,False
+14.7,T,finite subsets,True
+14.8,-,14.8,False
+14.9,-,14.9,False
+14.10,T,large vector space with line tests,True

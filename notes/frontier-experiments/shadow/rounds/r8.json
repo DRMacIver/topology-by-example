@@ -1,0 +1,24 @@
+{
+ "plane": {
+  "name": "plane",
+  "facts": "arc-connected ~density-at-most-c extremally-disconnected hyperconnected t1"
+ },
+ "relative": {
+  "name": "relative",
+  "rules": [
+   "countable-sets-closed sigma-relatively-compact > discrete"
+  ]
+ },
+ "denseglue": {
+  "name": "denseglue",
+  "facts": "cardinality-2-to-c countable-pi-weight locally-euclidean-half-space strongly-connected locally-one-euclidean separable ~t2 t1"
+ },
+ "arcsets": {
+  "name": "arcsets",
+  "facts": "hyperconnected ~omega-menger semimetrizable ~totally-path-disconnected ~lindelof"
+ },
+ "manycircle": {
+  "name": "manycircle",
+  "facts": "cardinality-2-to-c has-countable-dispersion-set locally-one-euclidean pseudocompact separable countable-pi-weight ~t2 t1"
+ }
+}

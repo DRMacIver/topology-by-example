@@ -1,0 +1,24 @@
+{
+ "triweak": {
+  "name": "triweak",
+  "facts": "arc-connected ~compact hyperconnected weak-hausdorff k1-hausdorff ~strongly-paracompact ~density-at-most-c"
+ },
+ "twind": {
+  "name": "twind",
+  "facts": "~d-space gdelta-space hyperconnected ~weight-at-most-c ~t0 ~lindelof"
+ },
+ "chartdisp": {
+  "name": "chartdisp",
+  "rules": [
+   "has-countable-dispersion-set ~discrete locally-n-euclidean-half-space > locally-half-line"
+  ]
+ },
+ "finitedis": {
+  "name": "finitedis",
+  "facts": "hyperconnected ~omega-lindelof semimetrizable totally-path-disconnected ~lindelof"
+ },
+ "tails": {
+  "name": "tails",
+  "facts": "hyperconnected k-rothberger pytkeev ~semilocally-simply-connected compact first-countable t1"
+ }
+}
