@@ -290,7 +290,7 @@ set_option linter.longDeclaration false in
 and `IsCountableIn s.middle A`), every distinct tuple `x ∈ tuples s.middle c.X n`
 avoiding `N` lies on some condition `a ∈ A`. -/
 private theorem elem_rect_union_hit {gm : GoodCutModel s θ}
-    {S₀ : RemapStageData s c P_tag ∅} (mp : ModelParams S₀ gm)
+    {S₀ : RemapStageData s c P_tag ∅} {params : ZFSet.{u}} (mp : ModelParams S₀ params gm)
     {n : ℕ} {A : ZFSet.{u}} (hAN : A ∈ gm.middleSubmodel)
     (hAsub : A ⊆ (extraZeroLift s c n).P) (_hAsubN : A ⊆ gm.middleSubmodel)
     (hA_cnt : IsCountableIn s.middle.carrier A)
@@ -597,7 +597,7 @@ set_option linter.longDeclaration false in
 `incompat_rectSet_empty`. -/
 theorem indGenAt_zero (s : WideSource.{u}) (c : Construction s.ground.carrier)
     (P_tag : TagPartition s.middle) (θ : ZFSet.{u})
-    (gm : GoodCutModel s θ) (mp : ModelParams (RemapStageData.zero s c P_tag) gm)
+    (gm : GoodCutModel s θ) (mp : ModelParams (RemapStageData.zero s c P_tag) ∅ gm)
     (G₀ : Set ZFSet.{u}) (hG₀ : IsGeneric ((RemapStageData.zero s c P_tag).iters 0).poset G₀) :
     IndGenAt (RemapStageData.zero s c P_tag) gm G₀ hG₀ ∅ := by
   let S₀ := RemapStageData.zero s c P_tag
@@ -1012,12 +1012,12 @@ set_option linter.longDeclaration false in
 `CaptureTraces.late_rectangle` on `dropFirst n k a_q`. -/
 theorem elemExtAt_zero (s : WideSource.{u}) (c : Construction s.ground.carrier)
     (P_tag : TagPartition s.middle) (θ : ZFSet.{u})
-    (gm : GoodCutModel s θ) (mp : ModelParams (RemapStageData.zero s c P_tag) gm)
+    (gm : GoodCutModel s θ) (mp : ModelParams (RemapStageData.zero s c P_tag) ∅ gm)
     (G₀ : Set ZFSet.{u}) (hG₀ : IsGeneric ((RemapStageData.zero s c P_tag).iters 0).poset G₀) :
-    ElemExtAt (RemapStageData.zero s c P_tag) gm ∅ := by
+    ElemExtAt (RemapStageData.zero s c P_tag) gm G₀ hG₀ ∅ := by
   let S₀ := RemapStageData.zero s c P_tag
   have h0_pool : (∅ : ZFSet.{u}) ∈ s.base.pool ∅ := mem_pool.mpr (s.base.empty_valid ∅)
-  intro n k q hqP hqN x hx hxd hxav _hxav0 G_x hGx hmb hproj E₀ hE₀m hE₀X hE₀c
+  intro n k q hqP hqN x hx hxd hxav _hxav0 G_x _hGx_m hGx hmb _hext0 hproj E₀ hE₀m hE₀X hE₀c
   obtain ⟨a_q, ha_q, u_q, hu_q, rfl⟩ := ZFSet.mem_prod.mp hqP
   have huq0 := eq_empty_of_mem_pool_empty hu_q; subst huq0
   have hθM : θ ∈ s.middle.carrier := subset_genericExtension _ s.generic.one_mem gm.theta_mem
@@ -1094,60 +1094,91 @@ theorem elemExtAt_zero (s : WideSource.{u}) (c : Construction s.ground.carrier)
         · rintro ⟨i, -, v, -, hp, hi⟩
           exact ⟨hz, i, hi, v, (realize_isPair hT hzH).mp hp⟩
   have hr_pair_in_Gx : ZFSet.pair r ∅ ∈ G_x := by
-    refine hproj (ZFSet.pair r ∅) (ZFSet.pair_mem_prod.mpr ⟨hrP, h0_pool⟩)
-      (elemSubmodel_pair_mem hθM hθReg hωθ mp.elem.2.2 hrN gm.empty_mem_middleSubmodel)
-      fun z hz hzr ↦ ?_
-    obtain ⟨b, hb, u, hu, rfl⟩ := ZFSet.mem_prod.mp hz
-    have hu0 := eq_empty_of_mem_pool_empty hu; subst hu0
-    have hbr : (extraZeroLift s c n).Le b r := (PairIter.zero_le_iff _ _).mp hzr
-    have hcomm : apply (S₀.emb n k).fn (ZFSet.pair b ∅) =
-        ZFSet.pair (apply (padRightEmbedLift s c n k).fn b) ∅ := by
-      have h := baseEmbedIter_comm S₀ n k hb
-      rw [apply_baseEmbedIter S₀ n hb,
-        apply_baseEmbedIter S₀ (n + k)
-          (apply_mem_codomain (padRightEmbedLift s c n k).isFunc hb)] at h
-      exact h
-    rw [hcomm]
-    -- Combine `b` on `[0, n)` with `a_q` on `[n, n + k)`.
-    let w := zfFinSeq (n + k) fun i : Fin (n + k) ↦
-      if i.val < n then apply b (zfNat i.val) else apply a_q (zfNat i.val)
-    have hwf : ZFSet.IsFunc (zfNat (n + k)) c.J w :=
-      tuple_func fun i ↦ by
-        split_ifs with hlt
-        · exact apply_mem_codomain (c.forest.mem_power.mp hb) (zfNat_mem_iff.mpr hlt)
-        · exact apply_mem_codomain (c.forest.mem_power.mp ha_q) (zfNat_mem_iff.mpr i.isLt)
-    have hwP : w ∈ (extraZeroLift s c (n + k)).P := c.forest.mem_power.mpr hwf
-    have hwb : (extraZeroLift s c (n + k)).Le w (apply (padRightEmbedLift s c n k).fn b) := by
+    let P_n := (S₀.iters n).poset
+    let N := gm.middleSubmodel
+    let H := heredCardLtIn s.middle.carrier θ
+    have hHTrans : H.IsTransitive := heredCardLtIn_isTransitive hθM hθReg.1
+    have hrpP : ZFSet.pair r ∅ ∈ P_n.P := ZFSet.pair_mem_prod.mpr ⟨hrP, h0_pool⟩
+    have hrpN : ZFSet.pair r ∅ ∈ N :=
+      elemSubmodel_pair_mem hθM hθReg hωθ mp.elem.2.2 hrN gm.empty_mem_middleSubmodel
+    let E_r := ZFSet.sep (fun z ↦ P_n.Le z (ZFSet.pair r ∅) ∨ ¬ P_n.Compat z (ZFSet.pair r ∅)) P_n.P
+    have hEr_m : E_r ∈ s.middle.carrier := by
+      have _ := P_n.P_mem; have _ := P_n.le_mem
+      have _ : ZFSet.pair r ∅ ∈ s.middle.carrier := TransitiveModel.trans P_n.P_mem hrpP
+      exact sep_mem_of_definable
+        (by zfdef [CapturePatterns.le_def P_n, compat_def P_n]) P_n.P_mem
+    have hEr_H : E_r ∈ H :=
+      subset_mem_heredCardLtIn_of_mem hθM hθReg.1 hEr_m (mp.elem.2.2.1 (mp.iterP_mem n))
+        ZFSet.sep_subset
+    have hEr_N : E_r ∈ N := by
+      have hPd : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
+          ZFSet.pair (ρ 0) (ρ 1) ∈ ρ 3 ∨
+          ¬ ∃ w ∈ ρ 2, ZFSet.pair w (ρ 0) ∈ ρ 3 ∧ ZFSet.pair w (ρ 1) ∈ ρ 3 :=
+        ((PureDelta0.pair_mem 0 1 3).or
+          (PureDelta0.not (PureDelta0.bex 2
+            ((PureDelta0.pair_mem 0 1 4).and (PureDelta0.pair_mem 0 2 4))))).of_iff
+          fun _ ↦ Iff.rfl
+      obtain ⟨φ, -, hφ⟩ := hPd
+      let ρ : ℕ → ZFSet.{u} := fun i ↦ match i with
+        | 0 => ZFSet.pair r ∅ | 1 => P_n.P | _ => P_n.le
+      have hρN : ∀ i, ρ i ∈ N := fun i ↦ by
+        rcases i with _ | _ | _ <;>
+          first | exact hrpN | exact mp.iterP_mem n | exact mp.iterLe_mem n
+      refine elemSubmodel_sep_mem mp.elem.2.2 hHTrans (φ := φ) hρN (mp.iterP_mem n) hEr_H
+        ZFSet.sep_subset fun z hz ↦ ?_
+      rw [ZFSet.mem_sep, hφ { z | z ∈ H } (fun _ _ hu hv ↦ hHTrans _ hu hv) (envCons z ρ)
+        (fun i ↦ by cases i with
+          | zero => exact hHTrans _ (mp.elem.2.2.1 (mp.iterP_mem n)) hz
+          | succ j => exact mp.elem.2.2.1 (hρN j))]
+      exact and_iff_right hz
+    have hEr_d : P_n.IsDense E_r := fun w hw ↦ by
+      by_cases hc : P_n.Compat w (ZFSet.pair r ∅)
+      · obtain ⟨v, hv, hvw, hvr⟩ := hc
+        exact ⟨v, ZFSet.mem_sep.mpr ⟨hv, .inl hvr⟩, hvw⟩
+      · exact ⟨w, ZFSet.mem_sep.mpr ⟨hw, .inr hc⟩, P_n.le_refl w hw⟩
+    obtain ⟨z, hzG, hzE⟩ := hGx.meets_dense E_r hEr_N hEr_d
+    rcases (ZFSet.mem_sep.mp hzE).2 with hzr | hnc
+    · exact hGx.upward hzG hrpP hrpN hzr
+    · exfalso
+      obtain ⟨b, hb, u, hu, rfl⟩ := ZFSet.mem_prod.mp (hGx.subset z hzG).1
+      have hu0 := eq_empty_of_mem_pool_empty hu; subst hu0
+      obtain ⟨w, hw, hwb, hwa⟩ := hproj (ZFSet.pair b ∅) hzG
+      obtain ⟨cw, hcw, uw, huw, rfl⟩ := ZFSet.mem_prod.mp hw
+      have huw0 := eq_empty_of_mem_pool_empty huw; subst huw0
+      have hcomm : apply (S₀.emb n k).fn (ZFSet.pair b ∅) =
+          ZFSet.pair (apply (padRightEmbedLift s c n k).fn b) ∅ := by
+        have h := baseEmbedIter_comm S₀ n k hb
+        rw [apply_baseEmbedIter S₀ n hb,
+          apply_baseEmbedIter S₀ (n + k)
+            (apply_mem_codomain (padRightEmbedLift s c n k).isFunc hb)] at h
+        exact h
+      rw [hcomm] at hwb
+      have hle_b := (PairIter.zero_le_iff _ _).mp hwb
+      have hle_a := (PairIter.zero_le_iff _ _).mp hwa
       have hfn : (padRightEmbedLift s c n k).fn = padZeroGraph c n k := rfl
-      rw [hfn, apply_padZeroGraph c hb]
-      refine (c.forest.le_iff (m := n + k)).mpr
-        ⟨hwf, c.forest.mem_power.mp (padRight_mem c hb), fun i hi ↦ ?_⟩
-      obtain ⟨idx, rfl⟩ := index_cases hi
-      change apply (zfFinSeq (n + k) fun j : Fin (n + k) ↦
-        if j.val < n then apply b (zfNat j.val) else apply a_q (zfNat j.val)) (zfNat idx.val) ⊆
-        apply (zfFinSeq (n + k) fun j : Fin (n + k) ↦
-          if j.val < n then apply b (zfNat j.val) else rndBinSeqs) (zfNat idx.val)
-      rw [tuple_apply, tuple_apply]
-      split_ifs with hlt
-      · exact fun _ h ↦ h
-      · exact (mem_sacksP.mp (c.forest.sub (apply_mem_codomain (c.forest.mem_power.mp ha_q)
-          (zfNat_mem_iff.mpr idx.isLt)))).2.1
-    have hwa : (extraZeroLift s c (n + k)).Le w a_q := by
-      refine (c.forest.le_iff (m := n + k)).mpr
-        ⟨hwf, c.forest.mem_power.mp ha_q, fun i hi ↦ ?_⟩
-      obtain ⟨idx, rfl⟩ := index_cases hi
-      change apply (zfFinSeq (n + k) fun j : Fin (n + k) ↦
-        if j.val < n then apply b (zfNat j.val) else apply a_q (zfNat j.val)) (zfNat idx.val) ⊆
-        apply a_q (zfNat idx.val)
-      rw [tuple_apply]
-      split_ifs with hlt
-      · have h1 := (c.forest.le_iff.mp hbr).2.2 (zfNat idx.val) (zfNat_mem_iff.mpr hlt)
-        rw [show r = dropLast n a_q from apply_forgetZero c ha_q,
-          apply_dropLast (c.forest.mem_power.mp ha_q) (zfNat_mem_iff.mpr hlt)] at h1
-        exact h1
-      · exact fun _ h ↦ h
-    exact ⟨ZFSet.pair w ∅, ZFSet.pair_mem_prod.mpr ⟨hwP, h0_pool⟩,
-      (PairIter.zero_le_iff _ _).mpr hwb, (PairIter.zero_le_iff _ _).mpr hwa⟩
+      rw [hfn, apply_padZeroGraph c hb] at hle_b
+      let d_c := apply (forgetZero c n k) cw
+      have hdP : d_c ∈ (extraZeroLift s c n).P :=
+        apply_mem_codomain ((baseTowerLift s c).proj n k).func hcw
+      have hdb : (extraZeroLift s c n).Le d_c b := (c.forest.le_iff (m := n)).mpr
+        ⟨c.forest.mem_power.mp hdP, c.forest.mem_power.mp hb, fun i hi ↦ by
+          obtain ⟨idx, rfl⟩ := index_cases hi
+          have h1 := (c.forest.le_iff.mp hle_b).2.2 (zfNat idx.val) (zfNat_mem_iff.mpr (by omega))
+          rw [show d_c = dropLast n cw from apply_forgetZero c hcw,
+            apply_dropLast (c.forest.mem_power.mp hcw) hi]
+          unfold padRight at h1
+          rwa [tuple_apply (i := ⟨idx.val, by omega⟩), ite_eq_left idx.isLt] at h1⟩
+      have hdr : (extraZeroLift s c n).Le d_c r := (c.forest.le_iff (m := n)).mpr
+        ⟨c.forest.mem_power.mp hdP, c.forest.mem_power.mp hrP, fun i hi ↦ by
+          have h1 := (c.forest.le_iff.mp hle_a).2.2 i
+            (by obtain ⟨idx, rfl⟩ := index_cases hi; exact zfNat_mem_iff.mpr (by omega))
+          rw [show d_c = dropLast n cw from apply_forgetZero c hcw,
+            apply_dropLast (c.forest.mem_power.mp hcw) hi,
+            show r = dropLast n a_q from apply_forgetZero c ha_q,
+            apply_dropLast (c.forest.mem_power.mp ha_q) hi]
+          exact h1⟩
+      exact hnc ⟨ZFSet.pair d_c ∅, ZFSet.pair_mem_prod.mpr ⟨hdP, h0_pool⟩,
+        (PairIter.zero_le_iff _ _).mpr hdb, (PairIter.zero_le_iff _ _).mpr hdr⟩
   have hon_r : On (zfNat n) x r := (hmb r hrP hrN).mp hr_pair_in_Gx
   -- Use `late_rectangle` on `tail := dropFirst n k a_q` avoiding `E₀ ∪ (N ∩ c.X) ∪ ran x`.
   let tail := zfFinSeq k fun j : Fin k ↦ apply a_q (zfNat (n + j.val))
@@ -1246,11 +1277,12 @@ theorem elemExtAt_zero (s : WideSource.{u}) (c : Construction s.ground.carrier)
         rw [tuple_apply (i := ⟨i'.val - n, by omega⟩)]
         simp only; congr 2; omega
       rwa [ht_app] at h
-  obtain ⟨G_xy, -, hGxy, hmb_xy, -⟩ :=
+  obtain ⟨G_xy, hGxy_m, hGxy, hmb_xy, hext0_xy⟩ :=
     indGenAt_zero s c P_tag θ gm mp G₀ hG₀ (n + k) (concatTuple n k x y) hxy_t hxy_d hxy_av
       (fun _ _ h ↦ ZFSet.notMem_empty _ h)
   refine ⟨y, hy_t, hy_late.2.1, hya_E₀, hya_N, (fun _ _ h ↦ ZFSet.notMem_empty _ h),
-    hdisj, G_xy, hGxy, hmb_xy,
+    hdisj, G_xy, hGxy_m, hGxy, hmb_xy,
+    (by simpa [ExtendsElem, Nat.zero_add] using hext0_xy),
     (hmb_xy a_q ha_q ha_q_N).mpr hon_xy, ?_⟩
   intro p hp hpN
   obtain ⟨a, ha, u, hu, rfl⟩ := ZFSet.mem_prod.mp hp
@@ -1385,7 +1417,7 @@ theorem elemExtAt_zero (s : WideSource.{u}) (c : Construction s.ground.carrier)
 /-- Combined base-stage Statements 2 & 3 (`HasIndExt`) at `δ = ∅` with `V₀ = ∅`. -/
 theorem hasIndExt_zero (s : WideSource.{u}) (c : Construction s.ground.carrier)
     (P_tag : TagPartition s.middle) (θ : ZFSet.{u}) :
-    HasIndExt (RemapStageData.zero s c P_tag) θ := fun gm mp G₀ hG₀ ↦
+    HasIndExt (RemapStageData.zero s c P_tag) ∅ θ := fun gm mp G₀ hG₀ ↦
   ⟨∅, empty_mem _, ZFSet.empty_subset _, isCountableIn_empty,
     indGenAt_zero s c P_tag θ gm mp G₀ hG₀,
     elemExtAt_zero s c P_tag θ gm mp G₀ hG₀⟩
@@ -1395,6 +1427,8 @@ def IndExtState.zero (s : WideSource.{u}) (c : Construction s.ground.carrier)
     (P_tag : TagPartition s.middle) (θ : ZFSet.{u}) :
     IndExtState s c P_tag ∅ θ where
   stage := RemapStageData.zero s c P_tag
+  params := ∅
+  params_mem := empty_mem _
   towerRO := TowerRO.zero s c P_tag
   hasPosExt := hasPosExt_zero s c P_tag
   sections := sections_zero s c P_tag
