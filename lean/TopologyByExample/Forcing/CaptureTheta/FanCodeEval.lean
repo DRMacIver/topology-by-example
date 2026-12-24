@@ -868,36 +868,54 @@ private theorem exists_eval_in_extension {W₀ W₁ : Set ZFSet.{u}}
 /-! ### 3. Main theorem: `evalCodeOn_iff_pureK1` -/
 
 set_option linter.longDeclaration false in
-/-- Every deterministic Cantor code `C ∈ M₀[K₀]` (with `0 < k`) is represented
-by a ground Borel event `E ∈ M₀.carrier` whose `K₀`-evaluation matches `B ∩ X^k`
-and whose `PureK1` truth at `y` matches `evalCodeOn W_ev k C y`. -/
-theorem evalCodeOn_iff_pureK1
-    {M₀ : CTM.{u}} {W₁ W_ev : Set ZFSet.{u}}
-    [TransitiveModel W₁] [TransitiveModel W_ev]
-    {F₀ : CaptureFan.System M₀.carrier} {F₁ : CaptureFan.System W₁}
-    {K₀ K₁ : Set ZFSet.{u}}
-    (hK₀ : IsGeneric F₀.poset K₀) (hK₁ : IsGeneric F₁.poset K₁)
-    (hb_eq : branch K₁ = branch K₀)
-    {X C B y : ZFSet.{u}} {k : ℕ}
-    (hW₀W₁ : M₀.carrier ⊆ W₁) (hW₁Wev : W₁ ⊆ W_ev)
-    (hK₀Wev : (M₀.extend F₀.poset hK₀).carrier ⊆ W_ev)
+/-- Name-level version of `evalCodeOn_iff_pureK1`: builds the ground Borel event
+table `E_tab ∈ M₀.carrier` purely from the `F₀.poset`-names `(C_n, r_n)` and a
+countable ordinal rank bound `α ∈ aleph1In M₀.carrier`, independent of the
+generic filters `K₀, K₁`, ambient extensions `W₁, W_ev`, and tuple `y`. -/
+theorem evalCodeOn_iff_pureK1_of_names
+    {M₀ : CTM.{u}} {F₀ : CaptureFan.System M₀.carrier}
+    {X C_n r_n α : ZFSet.{u}} {k : ℕ}
     (hX : X ∈ M₀.carrier) (hXsub : X ⊆ cantorRealsIn M₀.carrier)
     (hk : 0 < k) (hTrace : TraceCCC M₀.carrier X) (hLim : CaptureRank.Limits F₀ X (zfNat k))
-    (htr : LargeTransfer M₀.carrier W₁ F₀ F₁ X y k)
-    (hy : y ∈ tuples W₁ X (zfNat k))
-    (hnonpos : ∀ C' D', C' ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C' D' →
-      ¬ Positive M₀.carrier X (zfNat k) D' → ¬ evalCodeOn W₁ k C' y)
-    (hC : C ∈ (M₀.extend F₀.poset hK₀).carrier)
-    (_hB : B ∈ (M₀.extend F₀.poset hK₀).carrier)
-    (hCB : HasEval (M₀.extend F₀.poset hK₀).carrier
-      (cantorRealsIn (M₀.extend F₀.poset hK₀).carrier) (zfNat k) C B) :
-    ∃ E ∈ M₀.carrier, CaptureEvents.Borel F₀.poset X (zfNat k) E ∧
-      eval (tuples M₀.carrier X (zfNat k)) E K₀ = B ∩ tuples M₀.carrier X (zfNat k) ∧
-      (evalCodeOn W_ev k C y ↔ PureK1 M₀.carrier W₁ F₀ X k (branch K₁) E y) := by
+    (hCnm : C_n ∈ M₀.carrier) (hCnN : IsName F₀.poset.P C_n)
+    (hrnm : r_n ∈ M₀.carrier) (hrnN : IsName F₀.poset.P r_n)
+    (hα_a1 : α ∈ aleph1In M₀.carrier) :
+    ∃ E_tab ∈ M₀.carrier,
+      (∀ β ∈ insert α α, ∀ u ∈ finSeqs ZFSet.omega.{u},
+        apply (apply E_tab β) u ∈ M₀.carrier ∧
+        CaptureEvents.Borel F₀.poset X (zfNat k) (apply (apply E_tab β) u)) ∧
+      (∀ {K₀ : Set ZFSet.{u}} (hK₀ : IsGeneric F₀.poset K₀) {E_ev B : ZFSet.{u}},
+        val K₀ C_n ⊆ codeBase (zfNat k) → IsDetCode (val K₀ C_n) →
+        E_ev ∈ (M₀.extend F₀.poset hK₀).carrier →
+        IsCodeEval (M₀.extend F₀.poset hK₀).carrier
+          (cantorRealsIn (M₀.extend F₀.poset hK₀).carrier) (zfNat k)
+          (val K₀ C_n) E_ev α (val K₀ r_n) →
+        ∅ ∈ dom E_ev → apply E_ev ∅ = B →
+        eval (tuples M₀.carrier X (zfNat k))
+          (apply (apply E_tab (apply (val K₀ r_n) ∅)) ∅) K₀ =
+          B ∩ tuples M₀.carrier X (zfNat k)) ∧
+      ∀ {W₁ W_ev : Set ZFSet.{u}} [TransitiveModel W₁] [TransitiveModel W_ev]
+        {F₁ : CaptureFan.System W₁} {K₀ K₁ : Set ZFSet.{u}}
+        (hK₀ : IsGeneric F₀.poset K₀) (_hK₁ : IsGeneric F₁.poset K₁),
+        branch K₁ = branch K₀ →
+        ∀ {E_ev B y : ZFSet.{u}},
+        M₀.carrier ⊆ W₁ → W₁ ⊆ W_ev →
+        (M₀.extend F₀.poset hK₀).carrier ⊆ W_ev →
+        LargeTransfer M₀.carrier W₁ F₀ F₁ X y k →
+        y ∈ tuples W₁ X (zfNat k) →
+        (∀ C' D', C' ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C' D' →
+          ¬ Positive M₀.carrier X (zfNat k) D' → ¬ evalCodeOn W₁ k C' y) →
+        val K₀ C_n ⊆ codeBase (zfNat k) → IsDetCode (val K₀ C_n) →
+        E_ev ∈ (M₀.extend F₀.poset hK₀).carrier →
+        IsCodeEval (M₀.extend F₀.poset hK₀).carrier
+          (cantorRealsIn (M₀.extend F₀.poset hK₀).carrier) (zfNat k)
+          (val K₀ C_n) E_ev α (val K₀ r_n) →
+        ∅ ∈ dom E_ev → apply E_ev ∅ = B →
+        let E := apply (apply E_tab (apply (val K₀ r_n) ∅)) ∅
+        eval (tuples M₀.carrier X (zfNat k)) E K₀ = B ∩ tuples M₀.carrier X (zfNat k) ∧
+        (evalCodeOn W_ev k (val K₀ C_n) y ↔ PureK1 M₀.carrier W₁ F₀ X k (branch K₁) E y) := by
   let W₀ := M₀.carrier
   let P := F₀.poset
-  let N₀ := M₀.extend P hK₀
-  have hsub₀ : W₀ ⊆ N₀.carrier := subset_genericExtension P hK₀.one_mem
   have hkw := zfNat_mem_omega.{u} k
   have hkv : zfNat.{u} k ∈ W₀ := TransitiveModel.trans (M := W₀) omega_mem hkw
   have h0m : zfNat.{u} 0 ∈ W₀ := TransitiveModel.trans (M := W₀) omega_mem (zfNat_mem_omega 0)
@@ -907,23 +925,8 @@ theorem evalCodeOn_iff_pureK1
   have hTx : tuples W₀ X (zfNat k) ∈ W₀ := tuples_mem _ hX _ hkv
   have hPT : powersetIn W₀ (ZFSet.prod P.P (tuples W₀ X (zfNat k))) ∈ W₀ :=
     powersetIn_mem (prod_mem P.P_mem hTx)
-  have hCsub : C ⊆ codeBase (zfNat k) := hCB.1
-  have hdet : IsDetCode C := hCB.2.1
-  -- Step 1: Collapse evaluation rank into `aleph1In N₀ = aleph1In M₀`.
-  obtain ⟨E_ev, hEvm, α, hα_a1', r_ev, hrevm, hce_ev, hd0, hB_eq⟩ := hasEval_countable_rank hCB
-  have hα_a1 : α ∈ aleph1In W₀ :=
-    (ccc_aleph1In_eq M₀ P (system_hasCCC F₀) hK₀) ▸ hα_a1'
   have hαm : α ∈ W₀ := TransitiveModel.trans (M := W₀) aleph1In_mem hα_a1
-  have hα_ord : α.IsOrdinal := hce_ev.ord
-  -- Step 2: Evaluate `C` inside `W_ev` using the same rank function `r_ev`.
-  obtain ⟨B_big, _, hCB_big, E_big, hEbigm, hce_big, hBbig_eq⟩ :=
-    exists_eval_in_extension hK₀Wev hC hCsub hdet (hsub₀ hαm) hrevm hce_ev hd0
-  have hCB_big' : HasEval W_ev (cantorRealsIn W_ev) (zfNat k) C B_big :=
-    ⟨hCsub, hdet, E_big, hEbigm, α, hK₀Wev (hsub₀ hαm), r_ev, hK₀Wev hrevm,
-      hce_big, hce_big.dom_eq.symm ▸ (hce_ev.dom_eq ▸ hd0), hBbig_eq⟩
-  -- Step 3: Pick `P`-names `C_n, r_n ∈ W₀` for `C` and `r_ev`.
-  obtain ⟨C_n, hCnm, hCnN, hCn_val⟩ := hC
-  obtain ⟨r_n, hrnm, hrnN, hrn_val⟩ := hrevm
+  have hα_ord : α.IsOrdinal := isOrdinal_aleph1In.mem hα_a1
   -- Shorthand regions from `ForcesMem P p (check P.one x) _`.
   let D_cyl (u i j b : ZFSet.{u}) :=
     ZFSet.sep (fun p ↦ ForcesMem P p
@@ -943,20 +946,6 @@ theorem evalCodeOn_iff_pureK1
     fun u hu ↦ region_forcesMem_check P (pair_mem hu h1m) hCnm
   have hDr_reg : ∀ u ∈ W₀, ∀ γ ∈ W₀, Region P (D_rk u γ) :=
     fun u hu γ hγ ↦ region_forcesMem_check P (pair_mem hu hγ) hrnm
-  have hDc_hit : ∀ u ∈ W₀, ∀ i ∈ W₀, ∀ j ∈ W₀, ∀ b ∈ W₀,
-      (∃ p ∈ K₀, p ∈ D_cyl u i j b) ↔
-        ZFSet.pair u (ZFSet.pair (zfNat 2) (ZFSet.pair i (ZFSet.pair j b))) ∈ C :=
-    fun u hu i hi j hj b hb ↦ hCn_val ▸ hit_forcesMem_check_iff hK₀
-      (pair_mem hu (pair_mem h2m (pair_mem hi (pair_mem hj hb)))) hCnm hCnN
-  have hDn_hit : ∀ u ∈ W₀,
-      (∃ p ∈ K₀, p ∈ D_neg u) ↔ ZFSet.pair u (zfNat 0) ∈ C :=
-    fun u hu ↦ hCn_val ▸ hit_forcesMem_check_iff hK₀ (pair_mem hu h0m) hCnm hCnN
-  have hDu_hit : ∀ u ∈ W₀,
-      (∃ p ∈ K₀, p ∈ D_uni u) ↔ ZFSet.pair u (zfNat 1) ∈ C :=
-    fun u hu ↦ hCn_val ▸ hit_forcesMem_check_iff hK₀ (pair_mem hu h1m) hCnm hCnN
-  have hDr_hit : ∀ u ∈ W₀, ∀ γ ∈ W₀,
-      (∃ p ∈ K₀, p ∈ D_rk u γ) ↔ ZFSet.pair u γ ∈ r_ev :=
-    fun u hu γ hγ ↦ hrn_val ▸ hit_forcesMem_check_iff hK₀ (pair_mem hu hγ) hrnm hrnN
   -- Step 4: Define `E_tab : insert α α → funsIn W₀ (finSeqs ω) (powersetIn W₀ (P × T))`.
   let A₀ := insert α α
   have hA₀m : A₀ ∈ W₀ := insert_mem hαm hαm
@@ -1622,6 +1611,330 @@ theorem evalCodeOn_iff_pureK1
       obtain ⟨hfm', hfc, hfb⟩ := hfam_props β hβ u hu hih
       rw [hfam_sUnion β hβ u hu hih]
       exact borel_sUnion_fce hX hfm' hfc hfb
+  have hEt_eval : ∀ {K₀ : Set ZFSet.{u}} (hK₀ : IsGeneric P K₀) {E_ev B : ZFSet.{u}},
+      val K₀ C_n ⊆ codeBase (zfNat k) → IsDetCode (val K₀ C_n) →
+      E_ev ∈ (M₀.extend P hK₀).carrier →
+      IsCodeEval (M₀.extend P hK₀).carrier
+        (cantorRealsIn (M₀.extend P hK₀).carrier) (zfNat k)
+        (val K₀ C_n) E_ev α (val K₀ r_n) →
+      ∅ ∈ dom E_ev → apply E_ev ∅ = B →
+      eval (tuples W₀ X (zfNat k))
+        (apply (apply E_tab (apply (val K₀ r_n) ∅)) ∅) K₀ =
+        B ∩ tuples W₀ X (zfNat k) := by
+    intro K₀ hK₀ E_ev B hCsub hdet _ hce_ev hd0 hB_eq
+    let N₀ := M₀.extend P hK₀
+    let C := val K₀ C_n
+    let r_ev := val K₀ r_n
+    have hsub₀ : W₀ ⊆ N₀.carrier := subset_genericExtension P hK₀.one_mem
+    have hDc_hit : ∀ u ∈ W₀, ∀ i ∈ W₀, ∀ j ∈ W₀, ∀ b ∈ W₀,
+        (∃ p ∈ K₀, p ∈ D_cyl u i j b) ↔
+          ZFSet.pair u (ZFSet.pair (zfNat 2) (ZFSet.pair i (ZFSet.pair j b))) ∈ C :=
+      fun u hu i hi j hj b hb ↦ hit_forcesMem_check_iff hK₀
+        (pair_mem hu (pair_mem h2m (pair_mem hi (pair_mem hj hb)))) hCnm hCnN
+    have hDn_hit : ∀ u ∈ W₀,
+        (∃ p ∈ K₀, p ∈ D_neg u) ↔ ZFSet.pair u (zfNat 0) ∈ C :=
+      fun u hu ↦ hit_forcesMem_check_iff hK₀ (pair_mem hu h0m) hCnm hCnN
+    have hDu_hit : ∀ u ∈ W₀,
+        (∃ p ∈ K₀, p ∈ D_uni u) ↔ ZFSet.pair u (zfNat 1) ∈ C :=
+      fun u hu ↦ hit_forcesMem_check_iff hK₀ (pair_mem hu h1m) hCnm hCnN
+    have hDr_hit : ∀ u ∈ W₀, ∀ γ ∈ W₀,
+        (∃ p ∈ K₀, p ∈ D_rk u γ) ↔ ZFSet.pair u γ ∈ r_ev :=
+      fun u hu γ hγ ↦ hit_forcesMem_check_iff hK₀ (pair_mem hu hγ) hrnm hrnN
+    have hdom_fin : ∀ u ∈ dom E_ev, u ∈ finSeqs ZFSet.omega.{u} := fun u hu ↦ by
+      rcases hce_ev.node u hu with ⟨_, _, _, _, _, _, h, _⟩ | ⟨h, _, _, _⟩ | ⟨h, _, _⟩ <;>
+        exact (ZFSet.pair_mem_prod.mp (hCsub h)).1
+    have hmain_ev : ∀ β, ∀ u ∈ dom E_ev, apply r_ev u = β →
+        eval (tuples W₀ X (zfNat k)) (apply (apply E_tab β) u) K₀ =
+          apply E_ev u ∩ tuples W₀ X (zfNat k) := by
+      intro β
+      induction β using ZFSet.inductionOn with
+      | h β ih =>
+        intro u hu hrb
+        have hβa : β ∈ α := hrb ▸ hce_ev.rank_mem u hu
+        have hβA : β ∈ A₀ := ZFSet.mem_insert_of_mem _ hβa
+        have hβm : β ∈ W₀ := TransitiveModel.trans (M := W₀) hA₀m hβA
+        have hu_fin : u ∈ finSeqs ZFSet.omega.{u} := hdom_fin u hu
+        have hum : u ∈ W₀ := TransitiveModel.trans (M := W₀) hfm hu_fin
+        have hih_b : ∀ γ ∈ β, ∀ u' ∈ finSeqs ZFSet.omega.{u},
+            CaptureEvents.Borel P X (zfNat k) (apply (apply E_tab γ) u') :=
+          fun γ hγ ↦ hEt_borel γ (hA₀_ord.isTransitive β hβA hγ)
+        have hEq_sU := hfam_sUnion β hβA u hu_fin hih_b
+        have hE_sU_eval : ∀ t, t ∈ eval (tuples W₀ X (zfNat k)) (apply (apply E_tab β) u) K₀ ↔
+            ∃ F ∈ famAt β u, t ∈ eval (tuples W₀ X (zfNat k)) F K₀ := fun t ↦ by
+          rw [hEq_sU, eval_sUnion_events, ZFSet.mem_sUnion]
+          constructor
+          · rintro ⟨_, hS, hmem⟩
+            obtain ⟨_, F, hF, rfl⟩ := ZFSet.mem_sep.mp hS; exact ⟨F, hF, hmem⟩
+          · rintro ⟨F, hF, hmem⟩
+            exact ⟨_, ZFSet.mem_sep.mpr ⟨ZFSet.mem_powerset.mpr fun _ h ↦ (ZFSet.mem_sep.mp h).1,
+              F, hF, rfl⟩, hmem⟩
+        rcases hce_ev.node u hu with ⟨i, hi, j, hj, b, hb, hc, he_ev⟩ |
+            ⟨hc, hch, hr, he_ev⟩ | ⟨hc, hch, he_ev⟩
+        · have him := TransitiveModel.trans (M := W₀) hkv hi
+          have hjm := TransitiveModel.trans (M := W₀) omega_mem hj
+          have hbm := TransitiveModel.trans (M := W₀) omega_mem hb
+          have hhit_c : ∃ p ∈ K₀, p ∈ D_cyl u i j b :=
+            (hDc_hit u hum i him j hjm b hbm).mpr hc
+          let F_win := mask (D_cyl u i j b) (tuples W₀ X (zfNat k))
+            (ZFSet.prod P.P (cylSet W₀ X (zfNat k) i j b))
+          have hbc := borel_cyl_cantor_fce (P := P) hX hXsub hi hj hb
+          have hF_win : F_win ∈ famAt β u := by
+            have hb' := borel_mask_fce hX (hDc_reg u hum i him j hjm b hbm) hbc
+            exact ZFSet.mem_union.mpr (.inl (ZFSet.mem_sep.mpr
+              ⟨(mem_powersetIn (prod_mem P.P_mem hTx)).mpr ⟨hb'.toCode.mem, hb'.toCode.sub⟩,
+                i, hi, j, hj, b, hb, rfl⟩))
+          ext t; rw [hE_sU_eval, he_ev, ZFSet.mem_inter]
+          constructor
+          · rintro ⟨F, hF, ht⟩
+            by_cases hFe : F = F_win
+            · subst hFe
+              rw [(eval_mask_eq hK₀ (hDc_reg u hum i him j hjm b hbm) hbc.toCode).1 hhit_c] at ht
+              simp only [eval, Happens, At, ZFSet.mem_sep, ZFSet.pair_mem_prod] at ht
+              obtain ⟨htT, _, _, _, htc⟩ := ht
+              exact ⟨ZFSet.mem_sep.mpr ⟨tuples_sub_cantor (hsub₀ hX)
+                (hXsub.trans (cantorRealsIn_sub_of_subset hsub₀)) _ hkw
+                ((tuples_ext hsub₀ hX hkw).symm ▸ htT),
+                (ZFSet.mem_sep.mp htc).2⟩, htT⟩
+            · exfalso
+              rcases ZFSet.mem_union.mp hF with h1 | h23
+              · obtain ⟨_, i', hi', j', hj', b', hb', rfl⟩ := ZFSet.mem_sep.mp h1
+                have hn : ¬ ∃ p ∈ K₀, p ∈ D_cyl u i' j' b' := fun hh ↦ by
+                  have hc' := (hDc_hit u hum i' (TransitiveModel.trans (M := W₀) hkv hi')
+                    j' (TransitiveModel.trans (M := W₀) omega_mem hj')
+                    b' (TransitiveModel.trans (M := W₀) omega_mem hb')).mp hh
+                  obtain ⟨-, hq⟩ := ZFSet.pair_inj.mp (hdet u _ _ hc' hc)
+                  obtain ⟨rfl, hq'⟩ := ZFSet.pair_inj.mp hq
+                  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq'; exact hFe rfl
+                rw [(eval_mask_eq hK₀ (hDc_reg u hum i' (TransitiveModel.trans (M := W₀) hkv hi')
+                  j' (TransitiveModel.trans (M := W₀) omega_mem hj')
+                  b' (TransitiveModel.trans (M := W₀) omega_mem hb'))
+                  (borel_cyl_cantor_fce hX hXsub hi' hj' hb').toCode).2 hn] at ht
+                exact ZFSet.notMem_empty _ ht
+              · rcases ZFSet.mem_union.mp h23 with h2 | h3
+                · obtain ⟨_, γ, hγ, rfl⟩ := ZFSet.mem_sep.mp h2
+                  have hn : ¬ ∃ p ∈ K₀, p ∈ D_neg u ∩ D_rk (snocSeq u (zfNat 0)) γ := by
+                    rintro ⟨p, hp, hm⟩
+                    exact tag_ne02_fce (hdet u _ _
+                      ((hDn_hit u hum).mp ⟨p, hp, (ZFSet.mem_inter.mp hm).1⟩) hc)
+                  rw [(eval_mask_eq hK₀ (region_inter_fce (hDn_reg u hum)
+                    (hDr_reg _ (snocSeq_mem hum h0m) γ (TransitiveModel.trans (M := W₀) hβm hγ)))
+                    (borel_opposite_fce hX
+                      (hih_b γ hγ _ (snocSeq_mem_finSeqs hu_fin (zfNat_mem_omega 0)))).toCode).2
+                    hn] at ht
+                  exact ZFSet.notMem_empty _ ht
+                · obtain ⟨_, m, hm, γ, hγ, rfl⟩ := ZFSet.mem_sep.mp h3
+                  have hn : ¬ ∃ p ∈ K₀, p ∈ D_uni u ∩ D_rk (snocSeq u m) γ := by
+                    rintro ⟨p, hp, hm'⟩
+                    exact tag_ne12_fce (hdet u _ _
+                      ((hDu_hit u hum).mp ⟨p, hp, (ZFSet.mem_inter.mp hm').1⟩) hc)
+                  rw [(eval_mask_eq hK₀ (region_inter_fce (hDu_reg u hum)
+                    (hDr_reg _ (snocSeq_mem hum (TransitiveModel.trans (M := W₀) omega_mem hm)) γ
+                      (TransitiveModel.trans (M := W₀) hβm hγ)))
+                    (hih_b γ hγ _ (snocSeq_mem_finSeqs hu_fin hm)).toCode).2 hn] at ht
+                  exact ZFSet.notMem_empty _ ht
+          · rintro ⟨htc, htT⟩
+            refine ⟨F_win, hF_win, ?_⟩
+            rw [(eval_mask_eq hK₀ (hDc_reg u hum i him j hjm b hbm) hbc.toCode).1 hhit_c]
+            exact ZFSet.mem_sep.mpr ⟨htT, P.one, hK₀.one_mem,
+              ZFSet.pair_mem_prod.mpr ⟨P.one_mem_P, ZFSet.mem_sep.mpr
+                ⟨(tuples_ext hsub₀ hX hkw).symm ▸ htT, (ZFSet.mem_sep.mp htc).2⟩⟩⟩
+        · let γ₀ := apply r_ev (snocSeq u (zfNat 0))
+          have hγ₀_lt : γ₀ ∈ β := hrb ▸ hr
+          have hγ₀m : γ₀ ∈ W₀ := TransitiveModel.trans (M := W₀) hβm hγ₀_lt
+          have hsm := snocSeq_mem hum h0m
+          have hhit_n : ∃ p ∈ K₀, p ∈ D_neg u ∩ D_rk (snocSeq u (zfNat 0)) γ₀ := by
+            obtain ⟨p₁, hp₁, h1⟩ := (hDn_hit u hum).mpr hc
+            obtain ⟨p₂, hp₂, h2⟩ := (hDr_hit _ hsm γ₀ hγ₀m).mpr
+              (pair_apply_mem hce_ev.rFun (hce_ev.dom_eq.symm ▸ hch))
+            obtain ⟨p, hp, hpp₁, hpp₂⟩ := hK₀.directed hp₁ hp₂
+            exact ⟨p, hp, ZFSet.mem_inter.mpr
+              ⟨(hDn_reg u hum).down hpp₁ h1,
+               (hDr_reg _ hsm γ₀ hγ₀m).down hpp₂ h2⟩⟩
+          have hreg_w := region_inter_fce (hDn_reg u hum) (hDr_reg _ hsm γ₀ hγ₀m)
+          have hbc_ch := hih_b γ₀ hγ₀_lt _ (snocSeq_mem_finSeqs hu_fin (zfNat_mem_omega 0))
+          have hbc_op := borel_opposite_fce hX hbc_ch
+          let F_win := mask (D_neg u ∩ D_rk (snocSeq u (zfNat 0)) γ₀) (tuples W₀ X (zfNat k))
+            (opposite P (tuples W₀ X (zfNat k)) (apply (apply E_tab γ₀) (snocSeq u (zfNat 0))))
+          have hF_win : F_win ∈ famAt β u :=
+            ZFSet.mem_union.mpr (.inr (ZFSet.mem_union.mpr (.inl (ZFSet.mem_sep.mpr
+              ⟨(mem_powersetIn (prod_mem P.P_mem hTx)).mpr
+                ⟨(borel_mask_fce hX hreg_w hbc_op).toCode.mem,
+                 (borel_mask_fce hX hreg_w hbc_op).toCode.sub⟩, γ₀, hγ₀_lt, rfl⟩))))
+          have hih_ev := ih γ₀ hγ₀_lt _ hch rfl
+          ext t; rw [hE_sU_eval, he_ev, ZFSet.mem_inter, CaptureTraces.mem_neg]
+          constructor
+          · rintro ⟨F, hF, ht⟩
+            by_cases hFe : F = F_win
+            · subst hFe
+              rw [(eval_mask_eq hK₀ hreg_w hbc_op.toCode).1 hhit_n,
+                eval_opposite_eq hK₀ hTx hbc_ch.toCode, hih_ev, CaptureTraces.mem_neg,
+                ZFSet.mem_inter] at ht
+              exact ⟨⟨tuples_sub_cantor (hsub₀ hX)
+                (hXsub.trans (cantorRealsIn_sub_of_subset hsub₀)) _ hkw
+                ((tuples_ext hsub₀ hX hkw).symm ▸ ht.1),
+                fun hn ↦ ht.2 ⟨hn, ht.1⟩⟩, ht.1⟩
+            · exfalso
+              rcases ZFSet.mem_union.mp hF with h1 | h23
+              · obtain ⟨_, i, hi, j, hj, b, hb, rfl⟩ := ZFSet.mem_sep.mp h1
+                have hn : ¬ ∃ p ∈ K₀, p ∈ D_cyl u i j b := fun hh ↦
+                  tag_ne02_fce (hdet u _ _ hc ((hDc_hit u hum i
+                    (TransitiveModel.trans (M := W₀) hkv hi)
+                    j (TransitiveModel.trans (M := W₀) omega_mem hj)
+                    b (TransitiveModel.trans (M := W₀) omega_mem hb)).mp hh))
+                rw [(eval_mask_eq hK₀ (hDc_reg u hum i (TransitiveModel.trans (M := W₀) hkv hi)
+                  j (TransitiveModel.trans (M := W₀) omega_mem hj)
+                  b (TransitiveModel.trans (M := W₀) omega_mem hb))
+                  (borel_cyl_cantor_fce hX hXsub hi hj hb).toCode).2 hn] at ht
+                exact ZFSet.notMem_empty _ ht
+              · rcases ZFSet.mem_union.mp h23 with h2 | h3
+                · obtain ⟨_, γ, hγ, rfl⟩ := ZFSet.mem_sep.mp h2
+                  have hn : ¬ ∃ p ∈ K₀, p ∈ D_neg u ∩ D_rk (snocSeq u (zfNat 0)) γ := by
+                    rintro ⟨p, hp, hm⟩
+                    have hr' := (hDr_hit _ hsm γ (TransitiveModel.trans (M := W₀) hβm hγ)).mp
+                      ⟨p, hp, (ZFSet.mem_inter.mp hm).2⟩
+                    have hγe : γ = γ₀ := (apply_eq_of_mem hce_ev.rFun hr').symm
+                    exact hFe (hγe ▸ rfl)
+                  rw [(eval_mask_eq hK₀ (region_inter_fce (hDn_reg u hum)
+                    (hDr_reg _ hsm γ (TransitiveModel.trans (M := W₀) hβm hγ)))
+                    (borel_opposite_fce hX
+                      (hih_b γ hγ _ (snocSeq_mem_finSeqs hu_fin (zfNat_mem_omega 0)))).toCode).2
+                    hn] at ht
+                  exact ZFSet.notMem_empty _ ht
+                · obtain ⟨_, m, hm, γ, hγ, rfl⟩ := ZFSet.mem_sep.mp h3
+                  have hn : ¬ ∃ p ∈ K₀, p ∈ D_uni u ∩ D_rk (snocSeq u m) γ := by
+                    rintro ⟨p, hp, hm'⟩
+                    exact tag_ne01_fce (hdet u _ _ hc
+                      ((hDu_hit u hum).mp ⟨p, hp, (ZFSet.mem_inter.mp hm').1⟩))
+                  rw [(eval_mask_eq hK₀ (region_inter_fce (hDu_reg u hum)
+                    (hDr_reg _ (snocSeq_mem hum (TransitiveModel.trans (M := W₀) omega_mem hm)) γ
+                      (TransitiveModel.trans (M := W₀) hβm hγ)))
+                    (hih_b γ hγ _ (snocSeq_mem_finSeqs hu_fin hm)).toCode).2 hn] at ht
+                  exact ZFSet.notMem_empty _ ht
+          · rintro ⟨⟨_, hn⟩, htT⟩
+            refine ⟨F_win, hF_win, ?_⟩
+            rw [(eval_mask_eq hK₀ hreg_w hbc_op.toCode).1 hhit_n,
+              eval_opposite_eq hK₀ hTx hbc_ch.toCode, hih_ev, CaptureTraces.mem_neg,
+              ZFSet.mem_inter]
+            exact ⟨htT, fun h' ↦ hn h'.1⟩
+        · let F_of (m : ZFSet.{u}) :=
+            mask (D_uni u ∩ D_rk (snocSeq u m) (apply r_ev (snocSeq u m)))
+              (tuples W₀ X (zfNat k))
+              (apply (apply E_tab (apply r_ev (snocSeq u m))) (snocSeq u m))
+          have hhit_u : ∀ m ∈ ZFSet.omega.{u},
+              ∃ p ∈ K₀, p ∈ D_uni u ∩ D_rk (snocSeq u m) (apply r_ev (snocSeq u m)) := by
+            intro m hm
+            have hsm := snocSeq_mem hum (TransitiveModel.trans (M := W₀) omega_mem hm)
+            have hγm := TransitiveModel.trans (M := W₀) hβm (hrb ▸ (hch m hm).2)
+            obtain ⟨p₁, hp₁, h1⟩ := (hDu_hit u hum).mpr hc
+            obtain ⟨p₂, hp₂, h2⟩ := (hDr_hit _ hsm _ hγm).mpr
+              (pair_apply_mem hce_ev.rFun (hce_ev.dom_eq.symm ▸ (hch m hm).1))
+            obtain ⟨p, hp, hpp₁, hpp₂⟩ := hK₀.directed hp₁ hp₂
+            exact ⟨p, hp, ZFSet.mem_inter.mpr
+              ⟨(hDu_reg u hum).down hpp₁ h1,
+               (hDr_reg _ hsm _ hγm).down hpp₂ h2⟩⟩
+          have hF_win : ∀ m ∈ ZFSet.omega.{u}, F_of m ∈ famAt β u := by
+            intro m hm
+            have hγ_lt := hrb ▸ (hch m hm).2
+            have hsm := snocSeq_mem hum (TransitiveModel.trans (M := W₀) omega_mem hm)
+            have hb' := borel_mask_fce hX (region_inter_fce (hDu_reg u hum)
+              (hDr_reg _ hsm _ (TransitiveModel.trans (M := W₀) hβm hγ_lt)))
+              (hih_b _ hγ_lt _ (snocSeq_mem_finSeqs hu_fin hm))
+            exact ZFSet.mem_union.mpr (.inr (ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr
+              ⟨(mem_powersetIn (prod_mem P.P_mem hTx)).mpr ⟨hb'.toCode.mem, hb'.toCode.sub⟩,
+                m, hm, apply r_ev (snocSeq u m), hγ_lt, rfl⟩))))
+          ext t; rw [hE_sU_eval, he_ev, ZFSet.mem_inter, ZFSet.mem_sep]
+          constructor
+          · rintro ⟨F, hF, ht⟩
+            by_cases hex : ∃ m ∈ ZFSet.omega.{u}, F = F_of m
+            · obtain ⟨m, hm, rfl⟩ := hex
+              have hγ_lt := hrb ▸ (hch m hm).2
+              have hsm := snocSeq_mem hum (TransitiveModel.trans (M := W₀) omega_mem hm)
+              have hreg := region_inter_fce (hDu_reg u hum)
+                (hDr_reg _ hsm _ (TransitiveModel.trans (M := W₀) hβm hγ_lt))
+              have hb' := hih_b _ hγ_lt _ (snocSeq_mem_finSeqs hu_fin hm)
+              rw [(eval_mask_eq hK₀ hreg hb'.toCode).1 (hhit_u m hm),
+                ih _ hγ_lt _ (hch m hm).1 rfl, ZFSet.mem_inter] at ht
+              exact ⟨⟨tuples_sub_cantor (hsub₀ hX)
+                (hXsub.trans (cantorRealsIn_sub_of_subset hsub₀)) _ hkw
+                ((tuples_ext hsub₀ hX hkw).symm ▸ ht.2), m, hm, ht.1⟩, ht.2⟩
+            · exfalso; push Not at hex
+              rcases ZFSet.mem_union.mp hF with h1 | h23
+              · obtain ⟨_, i, hi, j, hj, b, hb, rfl⟩ := ZFSet.mem_sep.mp h1
+                have hn : ¬ ∃ p ∈ K₀, p ∈ D_cyl u i j b := fun hh ↦
+                  tag_ne12_fce (hdet u _ _ hc ((hDc_hit u hum i
+                    (TransitiveModel.trans (M := W₀) hkv hi)
+                    j (TransitiveModel.trans (M := W₀) omega_mem hj)
+                    b (TransitiveModel.trans (M := W₀) omega_mem hb)).mp hh))
+                rw [(eval_mask_eq hK₀ (hDc_reg u hum i (TransitiveModel.trans (M := W₀) hkv hi)
+                  j (TransitiveModel.trans (M := W₀) omega_mem hj)
+                  b (TransitiveModel.trans (M := W₀) omega_mem hb))
+                  (borel_cyl_cantor_fce hX hXsub hi hj hb).toCode).2 hn] at ht
+                exact ZFSet.notMem_empty _ ht
+              · rcases ZFSet.mem_union.mp h23 with h2 | h3
+                · obtain ⟨_, γ, hγ, rfl⟩ := ZFSet.mem_sep.mp h2
+                  have hn : ¬ ∃ p ∈ K₀, p ∈ D_neg u ∩ D_rk (snocSeq u (zfNat 0)) γ := by
+                    rintro ⟨p, hp, hm⟩
+                    exact tag_ne01_fce (hdet u _ _
+                      ((hDn_hit u hum).mp ⟨p, hp, (ZFSet.mem_inter.mp hm).1⟩) hc)
+                  rw [(eval_mask_eq hK₀ (region_inter_fce (hDn_reg u hum)
+                    (hDr_reg _ (snocSeq_mem hum h0m) γ (TransitiveModel.trans (M := W₀) hβm hγ)))
+                    (borel_opposite_fce hX
+                      (hih_b γ hγ _ (snocSeq_mem_finSeqs hu_fin (zfNat_mem_omega 0)))).toCode).2
+                    hn] at ht
+                  exact ZFSet.notMem_empty _ ht
+                · obtain ⟨_, m, hm, γ, hγ, rfl⟩ := ZFSet.mem_sep.mp h3
+                  have hsm := snocSeq_mem hum (TransitiveModel.trans (M := W₀) omega_mem hm)
+                  have hn : ¬ ∃ p ∈ K₀, p ∈ D_uni u ∩ D_rk (snocSeq u m) γ := by
+                    rintro ⟨p, hp, hm'⟩
+                    have hr' := (hDr_hit _ hsm γ (TransitiveModel.trans (M := W₀) hβm hγ)).mp
+                      ⟨p, hp, (ZFSet.mem_inter.mp hm').2⟩
+                    exact hex m hm ((apply_eq_of_mem hce_ev.rFun hr').symm ▸ rfl)
+                  rw [(eval_mask_eq hK₀ (region_inter_fce (hDu_reg u hum)
+                    (hDr_reg _ hsm γ (TransitiveModel.trans (M := W₀) hβm hγ)))
+                    (hih_b γ hγ _ (snocSeq_mem_finSeqs hu_fin hm)).toCode).2 hn] at ht
+                  exact ZFSet.notMem_empty _ ht
+          · rintro ⟨⟨_, m, hm, htm⟩, htT⟩
+            have hγ_lt := hrb ▸ (hch m hm).2
+            have hsm := snocSeq_mem hum (TransitiveModel.trans (M := W₀) omega_mem hm)
+            have hreg := region_inter_fce (hDu_reg u hum)
+              (hDr_reg _ hsm _ (TransitiveModel.trans (M := W₀) hβm hγ_lt))
+            have hb' := hih_b _ hγ_lt _ (snocSeq_mem_finSeqs hu_fin hm)
+            refine ⟨F_of m, hF_win m hm, ?_⟩
+            rw [(eval_mask_eq hK₀ hreg hb'.toCode).1 (hhit_u m hm),
+              ih _ hγ_lt _ (hch m hm).1 rfl, ZFSet.mem_inter]
+            exact ⟨htm, htT⟩
+    exact hB_eq ▸ hmain_ev _ ∅ hd0 rfl
+  refine ⟨E_tab, hEtm, fun β hβ u hu ↦
+    ⟨TransitiveModel.trans (M := W₀) hPT
+        (apply_mem_codomain ((mem_funsIn hfm hPT).mp (apply_mem_codomain hEtf hβ)).2 hu),
+     hEt_borel β hβ u hu⟩, hEt_eval, ?_⟩
+  intro W₁ W_ev _ _ F₁ K₀ K₁ hK₀ hK₁ hb_eq E_ev B y hW₀W₁ hW₁Wev hK₀Wev htr hy hnonpos
+    hCsub hdet hEvm hce_ev hd0 hB_eq
+  let N₀ := M₀.extend P hK₀
+  let C := val K₀ C_n
+  let r_ev := val K₀ r_n
+  have hsub₀ : W₀ ⊆ N₀.carrier := subset_genericExtension P hK₀.one_mem
+  have hC : C ∈ N₀.carrier := ⟨C_n, hCnm, hCnN, rfl⟩
+  have hrevm : r_ev ∈ N₀.carrier := ⟨r_n, hrnm, hrnN, rfl⟩
+  obtain ⟨B_big, _, hCB_big, E_big, hEbigm, hce_big, hBbig_eq⟩ :=
+    exists_eval_in_extension hK₀Wev hC hCsub hdet (hsub₀ hαm) hrevm hce_ev hd0
+  have hCB_big' : HasEval W_ev (cantorRealsIn W_ev) (zfNat k) C B_big :=
+    ⟨hCsub, hdet, E_big, hEbigm, α, hK₀Wev (hsub₀ hαm), r_ev, hK₀Wev hrevm,
+      hce_big, hce_big.dom_eq.symm ▸ (hce_ev.dom_eq ▸ hd0), hBbig_eq⟩
+  have hDc_hit : ∀ u ∈ W₀, ∀ i ∈ W₀, ∀ j ∈ W₀, ∀ b ∈ W₀,
+      (∃ p ∈ K₀, p ∈ D_cyl u i j b) ↔
+        ZFSet.pair u (ZFSet.pair (zfNat 2) (ZFSet.pair i (ZFSet.pair j b))) ∈ C :=
+    fun u hu i hi j hj b hb ↦ hit_forcesMem_check_iff hK₀
+      (pair_mem hu (pair_mem h2m (pair_mem hi (pair_mem hj hb)))) hCnm hCnN
+  have hDn_hit : ∀ u ∈ W₀,
+      (∃ p ∈ K₀, p ∈ D_neg u) ↔ ZFSet.pair u (zfNat 0) ∈ C :=
+    fun u hu ↦ hit_forcesMem_check_iff hK₀ (pair_mem hu h0m) hCnm hCnN
+  have hDu_hit : ∀ u ∈ W₀,
+      (∃ p ∈ K₀, p ∈ D_uni u) ↔ ZFSet.pair u (zfNat 1) ∈ C :=
+    fun u hu ↦ hit_forcesMem_check_iff hK₀ (pair_mem hu h1m) hCnm hCnN
+  have hDr_hit : ∀ u ∈ W₀, ∀ γ ∈ W₀,
+      (∃ p ∈ K₀, p ∈ D_rk u γ) ↔ ZFSet.pair u γ ∈ r_ev :=
+    fun u hu γ hγ ↦ hit_forcesMem_check_iff hK₀ (pair_mem hu hγ) hrnm hrnN
   -- Step 6: Prove both evaluation identity in `K₀` and `PureK1` identity at `y`
   -- by induction on `β = apply r_ev u` for `u ∈ dom E_ev`.
   have hdom_fin : ∀ u ∈ dom E_ev, u ∈ finSeqs ZFSet.omega.{u} := fun u hu ↦ by
@@ -2030,12 +2343,48 @@ theorem evalCodeOn_iff_pureK1
   have hβ₀_A : apply r_ev ∅ ∈ A₀ := ZFSet.mem_insert_of_mem _ (hce_ev.rank_mem ∅ hd0)
   have hβ₀_m : apply r_ev ∅ ∈ W₀ := TransitiveModel.trans (M := W₀) hA₀m hβ₀_A
   obtain ⟨hev0, hpk0⟩ := hmain (apply r_ev ∅) ∅ hd0 rfl
-  refine ⟨apply (apply E_tab (apply r_ev ∅)) ∅,
-    TransitiveModel.trans (M := W₀) hPT
-      (apply_mem_codomain ((mem_funsIn hfm hPT).mp (apply_mem_codomain hEtf hβ₀_A)).2
-        empty_mem_finSeqs_fce),
-    hEt_borel _ hβ₀_A _ empty_mem_finSeqs_fce,
-    hB_eq ▸ hev0,
-    (evalCodeOn_iff_of_hasEval hCB_big').trans (hBbig_eq ▸ hpk0)⟩
+  exact ⟨hB_eq ▸ hev0, (evalCodeOn_iff_of_hasEval hCB_big').trans (hBbig_eq ▸ hpk0)⟩
+
+set_option linter.longDeclaration false in
+/-- Every deterministic Cantor code `C ∈ M₀[K₀]` (with `0 < k`) is represented
+by a ground Borel event `E ∈ M₀.carrier` whose `K₀`-evaluation matches `B ∩ X^k`
+and whose `PureK1` truth at `y` matches `evalCodeOn W_ev k C y`. -/
+theorem evalCodeOn_iff_pureK1
+    {M₀ : CTM.{u}} {W₁ W_ev : Set ZFSet.{u}}
+    [TransitiveModel W₁] [TransitiveModel W_ev]
+    {F₀ : CaptureFan.System M₀.carrier} {F₁ : CaptureFan.System W₁}
+    {K₀ K₁ : Set ZFSet.{u}}
+    (hK₀ : IsGeneric F₀.poset K₀) (hK₁ : IsGeneric F₁.poset K₁)
+    (hb_eq : branch K₁ = branch K₀)
+    {X C B y : ZFSet.{u}} {k : ℕ}
+    (hW₀W₁ : M₀.carrier ⊆ W₁) (hW₁Wev : W₁ ⊆ W_ev)
+    (hK₀Wev : (M₀.extend F₀.poset hK₀).carrier ⊆ W_ev)
+    (hX : X ∈ M₀.carrier) (hXsub : X ⊆ cantorRealsIn M₀.carrier)
+    (hk : 0 < k) (hTrace : TraceCCC M₀.carrier X) (hLim : CaptureRank.Limits F₀ X (zfNat k))
+    (htr : LargeTransfer M₀.carrier W₁ F₀ F₁ X y k)
+    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hnonpos : ∀ C' D', C' ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C' D' →
+      ¬ Positive M₀.carrier X (zfNat k) D' → ¬ evalCodeOn W₁ k C' y)
+    (hC : C ∈ (M₀.extend F₀.poset hK₀).carrier)
+    (_hB : B ∈ (M₀.extend F₀.poset hK₀).carrier)
+    (hCB : HasEval (M₀.extend F₀.poset hK₀).carrier
+      (cantorRealsIn (M₀.extend F₀.poset hK₀).carrier) (zfNat k) C B) :
+    ∃ E ∈ M₀.carrier, CaptureEvents.Borel F₀.poset X (zfNat k) E ∧
+      eval (tuples M₀.carrier X (zfNat k)) E K₀ = B ∩ tuples M₀.carrier X (zfNat k) ∧
+      (evalCodeOn W_ev k C y ↔ PureK1 M₀.carrier W₁ F₀ X k (branch K₁) E y) := by
+  obtain ⟨E_ev, hEvm, α, hα_a1', r_ev, hrevm, hce_ev, hd0, hB_eq⟩ := hasEval_countable_rank hCB
+  have hα_a1 : α ∈ aleph1In M₀.carrier :=
+    (ccc_aleph1In_eq M₀ F₀.poset (system_hasCCC F₀) hK₀) ▸ hα_a1'
+  obtain ⟨C_n, hCnm, hCnN, hCn_val⟩ := hC
+  obtain ⟨r_n, hrnm, hrnN, hrn_val⟩ := hrevm
+  obtain ⟨E_tab, _, hEt, _, hall⟩ :=
+    evalCodeOn_iff_pureK1_of_names hX hXsub hk hTrace hLim hCnm hCnN hrnm hrnN hα_a1
+  have hβ₀_A : apply r_ev ∅ ∈ insert α α := ZFSet.mem_insert_of_mem _ (hce_ev.rank_mem ∅ hd0)
+  obtain ⟨hEm, hEb⟩ := hEt _ hβ₀_A ∅ empty_mem_finSeqs_fce
+  have ⟨hev, hpk⟩ := hall hK₀ hK₁ hb_eq hW₀W₁ hW₁Wev hK₀Wev htr hy hnonpos
+    (hCn_val.symm ▸ hCB.1) (hCn_val.symm ▸ hCB.2.1) hEvm
+    (by rwa [hCn_val, hrn_val]) hd0 hB_eq
+  exact ⟨_, hEm, hEb, by simpa [hrn_val] using hev,
+    by simpa [hCn_val, hrn_val] using hpk⟩
 
 end TopologyByExample.Forcing.CaptureTheta
