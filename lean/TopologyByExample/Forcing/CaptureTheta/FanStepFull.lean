@@ -628,7 +628,8 @@ theorem fan_hcode_nonpos_ro (T : ReadTupleTower M X)
     (hLim : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G, ∀ k : ℕ,
       CaptureRank.Limits (familySystem ((hUn n).value hG) (hfam n G hG)) X (zfNat k))
     (hz_X : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G,
-      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier X (zfNat n))
+      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier
+        (cantorRealsIn (M.extend (T.order n) hG).carrier) (zfNat n))
     (hnonpos_g : ∀ n k, ∀ G₀, ∀ hG₀ : IsGeneric (T.order n) G₀,
       ∀ G₁, ∀ hG₁ : IsGeneric (T.order (n + k)) G₁,
         projImage (T.order n) (T.forget n k) G₁ = G₀ →
@@ -740,8 +741,9 @@ theorem fan_hcode_nonpos_ro (T : ReadTupleTower M X)
   have hM₀_sub : M.carrier ⊆ (M.extend (T.order n) hG₀).carrier :=
     subset_genericExtension _ hG₀.one_mem
   have hy_X : dropFirst n k (val G₁ (T.z_name (n + k))) ∈
-      tuples (M.extend (T.order (n + k)) hG₁).carrier X (zfNat k) :=
-    dropFirst_mem_tuples (subset_genericExtension _ hG₁.one_mem T.X_mem) (hz_X (n + k) G₁ hG₁)
+      tuples (M.extend (T.order (n + k)) hG₁).carrier
+        (cantorRealsIn (M.extend (T.order (n + k)) hG₁).carrier) (zfNat k) :=
+    dropFirst_mem_tuples cantorRealsIn_mem (hz_X (n + k) G₁ hG₁)
   have hM₀K₀_eq : (M.extend (roPoset (FP n)) hH₀).carrier =
       ((M.extend (T.order n) hG₀).extend
         (familySystem ((hUn n).value hG₀) (hfam n G₀ hG₀)).poset hK₀).carrier :=
@@ -781,7 +783,8 @@ theorem fan_hcode_pos_of_nice (T : ReadTupleTower M X)
     (hLim : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G, ∀ k : ℕ,
       CaptureRank.Limits (familySystem ((hUn n).value hG) (hfam n G hG)) X (zfNat k))
     (hz_X : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G,
-      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier X (zfNat n))
+      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier
+        (cantorRealsIn (M.extend (T.order n) hG).carrier) (zfNat n))
     (hnonpos_g : ∀ n k, ∀ G₀, ∀ hG₀ : IsGeneric (T.order n) G₀,
       ∀ G₁, ∀ hG₁ : IsGeneric (T.order (n + k)) G₁,
         projImage (T.order n) (T.forget n k) G₁ = G₀ →
@@ -1097,7 +1100,8 @@ theorem fan_hcode_pos (T : ReadTupleTower M X)
     (hLim : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G, ∀ k : ℕ,
       CaptureRank.Limits (familySystem ((hUn n).value hG) (hfam n G hG)) X (zfNat k))
     (hz_X : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G,
-      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier X (zfNat n))
+      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier
+        (cantorRealsIn (M.extend (T.order n) hG).carrier) (zfNat n))
     (hnonpos_g : ∀ n k, ∀ G₀, ∀ hG₀ : IsGeneric (T.order n) G₀,
       ∀ G₁, ∀ hG₁ : IsGeneric (T.order (n + k)) G₁,
         projImage (T.order n) (T.forget n k) G₁ = G₀ →
@@ -1252,7 +1256,8 @@ theorem fan_hquot (T : ReadTupleTower M X)
     (hLim : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G, ∀ k : ℕ,
       CaptureRank.Limits (familySystem ((hUn n).value hG) (hfam n G hG)) X (zfNat k))
     (hz_X : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G,
-      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier X (zfNat n))
+      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier
+        (cantorRealsIn (M.extend (T.order n) hG).carrier) (zfNat n))
     (hnonpos_g : ∀ n k, ∀ G₀, ∀ hG₀ : IsGeneric (T.order n) G₀,
       ∀ G₁, ∀ hG₁ : IsGeneric (T.order (n + k)) G₁,
         projImage (T.order n) (T.forget n k) G₁ = G₀ →
@@ -1845,7 +1850,8 @@ def ReadTableTower.fan_step_of_ultra (T : ReadTableTower M X)
     (hLim : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G, ∀ k : ℕ,
       CaptureRank.Limits (familySystem ((hUn n).value hG) (hfam n G hG)) X (zfNat k))
     (hz_X : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G,
-      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier X (zfNat n))
+      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier
+        (cantorRealsIn (M.extend (T.order n) hG).carrier) (zfNat n))
     (hnonpos_g : ∀ n k, ∀ G₀, ∀ hG₀ : IsGeneric (T.order n) G₀,
       ∀ G₁, ∀ hG₁ : IsGeneric (T.order (n + k)) G₁,
         projImage (T.order n) (T.forget n k) G₁ = G₀ →

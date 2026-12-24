@@ -390,7 +390,7 @@ theorem pureK1_iff_of_code_map
     (hPc_ev : ∀ v ∈ finSeqs ZFSet.omega.{u}, ∃ A ∈ W₀,
       HasEval W₀ (cantorRealsIn W₀) (zfNat k) (apply P_code v) A ∧
       A ∩ tuples W₀ X (zfNat k) = ZFSet.sep (Value F₀ (At E) v) (tuples W₀ X (zfNat k)))
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C D, C ∈ W₀ → HasEval W₀ X (zfNat k) C D →
       ¬ Positive W₀ X (zfNat k) D → ¬ evalCodeOn W₁ k C y) :
     PureK1 W₀ W₁ F₀ X k b₀ E y ↔
@@ -399,8 +399,7 @@ theorem pureK1_iff_of_code_map
   have hkw : zfNat.{u} k ∈ ZFSet.omega.{u} := zfNat_mem_omega k
   have hX₁ : X ∈ W₁ := hW₀W₁ hX
   have hXsub₁ : X ⊆ cantorRealsIn W₁ := hXsub.trans (cantorRealsIn_sub_of_subset hW₀W₁)
-  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) :=
-    tuples_sub_cantor hX₁ hXsub₁ _ hkw hy
+  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) := hy
   have hcb := cbMem_pk1 W₀ k
   have hpcb := powersetIn_mem hcb
   have hfm : finSeqs ZFSet.omega.{u} ∈ W₀ := finSeqs_mem_of_mem omega_mem
@@ -440,7 +439,7 @@ theorem hom_subtree_of_value_code
       HasEval M₀.carrier (cantorRealsIn M₀.carrier) (zfNat k) (apply P_code v) A ∧
       A ∩ tuples M₀.carrier X (zfNat k) =
         ZFSet.sep (Value F₀ (At E) v) (tuples M₀.carrier X (zfNat k)))
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (_hnonpos : ∀ C D, C ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C D →
       ¬ Positive M₀.carrier X (zfNat k) D → ¬ evalCodeOn W₁ k C y)
     (hS : S ∈ F₁.poset.P) (hstem : F₁.Stem S s) :
@@ -460,8 +459,7 @@ theorem hom_subtree_of_value_code
   have hPf := ((mem_funsIn hfm hpcb).mp hPc).2
   have hX₁ : X ∈ W₁ := hW₀W₁ hX
   have hXsub₁ : X ⊆ cantorRealsIn W₁ := hXsub.trans (cantorRealsIn_sub_of_subset hW₀W₁)
-  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) :=
-    tuples_sub_cantor hX₁ hXsub₁ _ hkw hy
+  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) := hy
   have hym : y ∈ W₁ :=
     TransitiveModel.trans (M := W₁) (tuples_mem _ cantorRealsIn_mem _ (hW₀W₁ hkv)) hy_c
   refine exists_hom_subtree hW₀W₁ hPcm hym hS hstem ?_ ?_
@@ -615,7 +613,7 @@ theorem pureK1_iff_exists_hom_stem
       HasEval M₀.carrier (cantorRealsIn M₀.carrier) (zfNat k) (apply P_code v) A ∧
       A ∩ tuples M₀.carrier X (zfNat k) =
         ZFSet.sep (Value F₀ (At E) v) (tuples M₀.carrier X (zfNat k)))
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C D, C ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C D →
       ¬ Positive M₀.carrier X (zfNat k) D → ¬ evalCodeOn W₁ k C y) :
     PureK1 M₀.carrier W₁ F₀ X k (branch K₁) E y ↔
@@ -629,7 +627,7 @@ theorem pureK1_iff_exists_hom_stem
   have hPcm : P_code ∈ W₁ := hW₀W₁ ((mem_funsIn (finSeqs_mem_of_mem omega_mem)
     (powersetIn_mem (cbMem_pk1 W₀ k))).mp hPc).1
   have hym : y ∈ W₁ := TransitiveModel.trans (M := W₁)
-    (tuples_mem _ (hW₀W₁ hX) _ hkv) hy
+    (tuples_mem _ cantorRealsIn_mem _ hkv) hy
   have hdef_ev : Definable2 W₁ fun C u ↦ evalCodeOn W₁ k C u := def_evalCodeOn_pk1 W₁ k
   have hQ : Definable1 W₁ fun v ↦ evalCodeOn W₁ k (apply P_code v) y := by
     have h : Definable1 W₁ fun v ↦ ∃ C ∈ W₁, C = apply P_code v ∧ evalCodeOn W₁ k C y := by
@@ -712,7 +710,7 @@ theorem pureK1_opposite
     (hk : 0 < k) (hTrace : TraceCCC M₀.carrier X) (hLim : CaptureRank.Limits F₀ X (zfNat k))
     (hE : CaptureEvents.Borel F₀.poset X (zfNat k) E)
     (htr : LargeTransfer M₀.carrier W₁ F₀ F₁ X y k)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C D, C ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C D →
       ¬ Positive M₀.carrier X (zfNat k) D → ¬ evalCodeOn W₁ k C y) :
     PureK1 M₀.carrier W₁ F₀ X k (branch K₁)
@@ -729,8 +727,7 @@ theorem pureK1_opposite
   have hTc0 : tuples W₀ (cantorRealsIn W₀) (zfNat k) ∈ W₀ := tuples_mem _ hcr₀ _ hkv
   have hX₁ : X ∈ W₁ := hW₀W₁ hX
   have hXsub₁ : X ⊆ cantorRealsIn W₁ := hXsub.trans (cantorRealsIn_sub_of_subset hW₀W₁)
-  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) :=
-    tuples_sub_cantor hX₁ hXsub₁ _ hkw hy
+  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) := hy
   have hEop : CaptureEvents.Borel F₀.poset X (zfNat k)
       (opposite F₀.poset (tuples W₀ X (zfNat k)) E) :=
     (borel_iff hX hkw).mpr ⟨opposite_code F₀.poset hTx hE.toCode.mem, fun G hG ↦ by
@@ -859,7 +856,7 @@ theorem pureK1_opposite
       have _ : finSeqs ZFSet.omega.{u} ∈ W₁ := finSeqs_mem_of_mem omega_mem
       have hdef_ev : Definable2 W₁ fun C u ↦ evalCodeOn W₁ k C u := def_evalCodeOn_pk1 W₁ k
       have _ : y ∈ W₁ := TransitiveModel.trans (M := W₁)
-        (tuples_mem _ (hW₀W₁ hX) _ (hW₀W₁ hkv)) hy
+        (tuples_mem _ cantorRealsIn_mem _ (hW₀W₁ hkv)) hy
       have hQ : Definable1 W₁ fun v ↦ evalCodeOn W₁ k (apply Pc v) y := by
         have h : Definable1 W₁ fun v ↦ ∃ C ∈ W₁, C = apply Pc v ∧ evalCodeOn W₁ k C y := by
           zfdef [def_app (V := W₁), app_mem (V := W₁), hdef_ev]
@@ -964,7 +961,7 @@ theorem pureK1_cyl
     (hW₀W₁ : M₀.carrier ⊆ W₁) (hX : X ∈ M₀.carrier) (hXsub : X ⊆ cantorRealsIn M₀.carrier)
     (hi : i < k) (hb : b < 2)
     (hbf : ZFSet.IsFunc ZFSet.omega.{u} ZFSet.omega.{u} b₀)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C D, C ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C D →
       ¬ Positive M₀.carrier X (zfNat k) D → ¬ evalCodeOn W₁ k C y) :
     PureK1 M₀.carrier W₁ F₀ X k b₀
@@ -976,8 +973,7 @@ theorem pureK1_cyl
   have hcr₀ : cantorRealsIn W₀ ∈ W₀ := cantorRealsIn_mem
   have hX₁ : X ∈ W₁ := hW₀W₁ hX
   have hXsub₁ : X ⊆ cantorRealsIn W₁ := hXsub.trans (cantorRealsIn_sub_of_subset hW₀W₁)
-  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) :=
-    tuples_sub_cantor hX₁ hXsub₁ _ hkw hy
+  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) := hy
   have hcy_ev : HasEval W₀ (cantorRealsIn W₀) (zfNat k) (cylCodeAt i j b)
       (cylSet W₀ (cantorRealsIn W₀) (zfNat k) (zfNat i) (zfNat j) (zfNat b)) :=
     hasEval_cylCodeAt hi hb
@@ -1029,7 +1025,7 @@ theorem pureK1_mask
     {X D E y : ZFSet.{u}} {k : ℕ}
     (hW₀W₁ : M₀.carrier ⊆ W₁) (hX : X ∈ M₀.carrier) (hXsub : X ⊆ cantorRealsIn M₀.carrier)
     (hk : 0 < k) (hD : Region F₀.poset D) (hE : CaptureEvents.Borel F₀.poset X (zfNat k) E)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C B, C ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C B →
       ¬ Positive M₀.carrier X (zfNat k) B → ¬ evalCodeOn W₁ k C y) :
     PureK1 M₀.carrier W₁ F₀ X k (branch K₀) (mask D (tuples M₀.carrier X (zfNat k)) E) y ↔
@@ -1040,8 +1036,7 @@ theorem pureK1_mask
   have hcr₀ : cantorRealsIn W₀ ∈ W₀ := cantorRealsIn_mem
   have hX₁ : X ∈ W₁ := hW₀W₁ hX
   have hXsub₁ : X ⊆ cantorRealsIn W₁ := hXsub.trans (cantorRealsIn_sub_of_subset hW₀W₁)
-  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) :=
-    tuples_sub_cantor hX₁ hXsub₁ _ hkw hy
+  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) := hy
   have hbr_f := System.isFunc_branch hK₀
   by_cases hhit : ∃ q ∈ K₀, q ∈ D
   · obtain ⟨q, hqK, hqD⟩ := hhit
@@ -1208,7 +1203,7 @@ theorem pureK1_false_of_avoid
     (havoid : ∀ r ∈ F₀.poset.P, F₀.poset.Le r q₀ →
       ∀ t ∈ tuples M₀.carrier X (zfNat k), Distinct (zfNat k) t →
         CaptureVertices.Avoids (zfNat k) t E₀ → ¬ CaptureEvents.Forces F₀.poset E r t)
-    (_hy : y ∈ tuples W₁ X (zfNat k))
+    (_hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C D, C ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C D →
       ¬ Positive M₀.carrier X (zfNat k) D → ¬ evalCodeOn W₁ k C y) :
     ¬ PureK1 M₀.carrier W₁ F₀ X k (branch K₀) E y := by
@@ -1246,7 +1241,7 @@ theorem pureK1_sUnion
     (hCm : C_fam ∈ M₀.carrier) (hCcnt : IsCountableIn M₀.carrier C_fam)
     (hCb : ∀ F ∈ C_fam, CaptureEvents.Borel F₀.poset X (zfNat k) F)
     (htr : LargeTransfer M₀.carrier W₁ F₀ F₁ X y k)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C D, C ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C D →
       ¬ Positive M₀.carrier X (zfNat k) D → ¬ evalCodeOn W₁ k C y) :
     PureK1 M₀.carrier W₁ F₀ X k (branch K₁) (ZFSet.sUnion C_fam) y ↔
@@ -1262,8 +1257,7 @@ theorem pureK1_sUnion
   have hBk : borel W₀ X (zfNat k) ∈ W₀ := borel_mem _ hX _ hkv
   have hX₁ : X ∈ W₁ := hW₀W₁ hX
   have hXsub₁ : X ⊆ cantorRealsIn W₁ := hXsub.trans (cantorRealsIn_sub_of_subset hW₀W₁)
-  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) :=
-    tuples_sub_cantor hX₁ hXsub₁ _ hkw hy
+  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) := hy
   have hbr_f := System.isFunc_branch hK₁
   have hEU : CaptureEvents.Borel F₀.poset X (zfNat k) (ZFSet.sUnion C_fam) :=
     (borel_iff hX hkw).mpr
@@ -1807,7 +1801,8 @@ theorem pureK1_sUnion
     have hdef_ev : Definable2 W₁ fun C u ↦ evalCodeOn W₁ k C u := def_evalCodeOn_pk1 W₁ k
     have hPch_W₁ : P_ch ∈ W₁ := hW₀W₁ hPchm
     have hPb_W₁ : P_b ∈ W₁ := hW₀W₁ hPbm
-    have hym : y ∈ W₁ := TransitiveModel.trans (M := W₁) (tuples_mem _ hX₁ _ (hW₀W₁ hkv)) hy
+    have hym : y ∈ W₁ :=
+      TransitiveModel.trans (M := W₁) (tuples_mem _ cantorRealsIn_mem _ (hW₀W₁ hkv)) hy
     have hα₀_W₁ : α₀ ∈ W₁ := hW₀W₁ (TransitiveModel.trans aleph1In_mem hα₀)
     have hQα : Definable1 W₁ fun v ↦ evalCodeOn W₁ k (apply P_ch (ZFSet.pair α₀ v)) y := by
       have h : Definable1 W₁ fun v ↦ ∃ pr ∈ W₁, pr = ZFSet.pair α₀ v ∧

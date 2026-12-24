@@ -585,7 +585,8 @@ theorem exists_generic_hitting_code (T : ReadTupleTower M X)
     (hLim : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G, ∀ k : ℕ,
       CaptureRank.Limits (familySystem ((hUn n).value hG) (hfam n G hG)) X (zfNat k))
     (hz_X : ∀ n, ∀ G, ∀ hG : IsGeneric (T.order n) G,
-      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier X (zfNat n))
+      val G (T.z_name n) ∈ tuples (M.extend (T.order n) hG).carrier
+        (cantorRealsIn (M.extend (T.order n) hG).carrier) (zfNat n))
     (hnonpos_g : ∀ n k, ∀ G₀, ∀ hG₀ : IsGeneric (T.order n) G₀,
       ∀ G₁, ∀ hG₁ : IsGeneric (T.order (n + k)) G₁,
         projImage (T.order n) (T.forget n k) G₁ = G₀ →
@@ -878,9 +879,9 @@ theorem exists_generic_hitting_code (T : ReadTupleTower M X)
     exact hiff.mp hAt'
   obtain ⟨hcone_F₁, hcone_stem₁⟩ :=
     fan_tree_lift hsub_M₀M₁ hhext_F hcone_le_S₁.1.mem_left hcone_le_S₁.2
-  have hy_X : y ∈ tuples M₁.carrier X (zfNat k) := by
+  have hy_X : y ∈ tuples M₁.carrier (cantorRealsIn M₁.carrier) (zfNat k) := by
     have hz₁ := hz_X (n + k) G₁ hG₁
-    have hz₁f := (mem_tuples (hsub_M₀M₁ hX₀) (zfNat_mem_omega (n + k))).mp hz₁
+    have hz₁f := (mem_tuples cantorRealsIn_mem (zfNat_mem_omega (n + k))).mp hz₁
     have hmem_iff : ∀ {m : ℕ} (f : Fin m → ZFSet.{u}) {w : ZFSet.{u}},
         w ∈ zfFinSeq m f ↔ ∃ i : Fin m, w = ZFSet.pair (zfNat i.val) (f i) := by
       intro m f w; induction m with
@@ -892,7 +893,7 @@ theorem exists_generic_hitting_code (T : ReadTupleTower M X)
           fun ⟨i, hi⟩ ↦
             Fin.lastCases (motive := fun x ↦ w = ZFSet.pair (zfNat x.val) (f x) → _)
             (fun h ↦ .inl h) (fun j h ↦ .inr ⟨j, h⟩) i hi⟩
-    refine (mem_tuples (hsub_M₀M₁ hX₀) hkw).mpr ⟨fun w hw ↦ ?_, fun a ha ↦ ?_⟩
+    refine (mem_tuples cantorRealsIn_mem hkw).mpr ⟨fun w hw ↦ ?_, fun a ha ↦ ?_⟩
     · obtain ⟨i, rfl⟩ := (hmem_iff _).mp hw
       exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr i.isLt,
         apply_mem_codomain hz₁f (zfNat_mem_iff.mpr (by omega))⟩

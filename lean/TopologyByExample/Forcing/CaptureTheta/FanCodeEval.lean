@@ -568,7 +568,7 @@ private theorem pureK1_cyl_any {M₀ : CTM.{u}} {W₁ : Set ZFSet.{u}} [Transiti
     {F₀ : CaptureFan.System M₀.carrier} {X b₀ y : ZFSet.{u}} {k i j b : ℕ}
     (hW₀W₁ : M₀.carrier ⊆ W₁) (hX : X ∈ M₀.carrier) (hXsub : X ⊆ cantorRealsIn M₀.carrier)
     (hi : i < k) (hbf : ZFSet.IsFunc ZFSet.omega.{u} ZFSet.omega.{u} b₀)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C D, C ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C D →
       ¬ Positive M₀.carrier X (zfNat k) D → ¬ evalCodeOn W₁ k C y) :
     PureK1 M₀.carrier W₁ F₀ X k b₀
@@ -579,8 +579,8 @@ private theorem pureK1_cyl_any {M₀ : CTM.{u}} {W₁ : Set ZFSet.{u}} [Transiti
   · exact pureK1_cyl hW₀W₁ hX hXsub hi hb2 hbf hy hnonpos
   · have hXsub₁ : X ⊆ cantorRealsIn W₁ := hXsub.trans (cantorRealsIn_sub_of_subset hW₀W₁)
     have hny : apply (apply y (zfNat i)) (zfNat j) ≠ zfNat b := fun heq ↦ by
-      have huf := (CaptureTraces.mem_tuples (hW₀W₁ hX) (zfNat_mem_omega k)).mp hy
-      have hcf := (mem_cantorRealsIn.mp (hXsub₁ (apply_mem_codomain huf (zfNat_mem_iff.mpr hi)))).2
+      have huf := (CaptureTraces.mem_tuples cantorRealsIn_mem (zfNat_mem_omega k)).mp hy
+      have hcf := (mem_cantorRealsIn.mp (apply_mem_codomain huf (zfNat_mem_iff.mpr hi))).2
       have h2 := apply_mem_codomain hcf (zfNat_mem_omega j)
       exact hb2 (zfNat_mem_iff.mp (heq ▸ h2))
     have hce : cylSet M₀.carrier X (zfNat k) (zfNat i) (zfNat j) (zfNat b) = ∅ := by
@@ -902,7 +902,7 @@ theorem evalCodeOn_iff_pureK1_of_names
         M₀.carrier ⊆ W₁ → W₁ ⊆ W_ev →
         (M₀.extend F₀.poset hK₀).carrier ⊆ W_ev →
         LargeTransfer M₀.carrier W₁ F₀ F₁ X y k →
-        y ∈ tuples W₁ X (zfNat k) →
+        y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) →
         (∀ C' D', C' ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C' D' →
           ¬ Positive M₀.carrier X (zfNat k) D' → ¬ evalCodeOn W₁ k C' y) →
         val K₀ C_n ⊆ codeBase (zfNat k) → IsDetCode (val K₀ C_n) →
@@ -2091,9 +2091,7 @@ theorem evalCodeOn_iff_pureK1_of_names
           have hi_lt : in' < k := zfNat_mem_iff.mp hi
           rw [← hb_eq, pureK1_cyl_any hW₀W₁ hX hXsub hi_lt hbr_f hy hnonpos]
           simp only [cylSet, ZFSet.mem_sep]
-          exact and_iff_right (tuples_sub_cantor (hK₀Wev (hsub₀ hX))
-            (hXsub.trans (cantorRealsIn_sub_of_subset (hsub₀.trans hK₀Wev))) _ hkw
-            ((tuples_ext hW₁Wev (hW₀W₁ hX) hkw).symm ▸ hy))
+          exact and_iff_right (cantor_tuples_sub hW₁Wev k hy)
       · -- Negation case
         let γ₀ := apply r_ev (snocSeq u (zfNat 0))
         have hγ₀_lt : γ₀ ∈ β := hrb ▸ hr
@@ -2206,9 +2204,7 @@ theorem evalCodeOn_iff_pureK1_of_names
             and_iff_right hhit_n, ← hb_eq,
             pureK1_opposite hK₁ hW₀W₁ hX hXsub hk hTrace hLim hbc_ch htr hy hnonpos,
             ← hih_pk]
-          exact and_iff_right (tuples_sub_cantor (hK₀Wev (hsub₀ hX))
-            (hXsub.trans (cantorRealsIn_sub_of_subset (hsub₀.trans hK₀Wev))) _ hkw
-            ((tuples_ext hW₁Wev (hW₀W₁ hX) hkw).symm ▸ hy))
+          exact and_iff_right (cantor_tuples_sub hW₁Wev k hy)
       · -- Union case
         let F_of (m : ZFSet.{u}) :=
           mask (D_uni u ∩ D_rk (snocSeq u m) (apply r_ev (snocSeq u m))) (tuples W₀ X (zfNat k))
@@ -2328,9 +2324,7 @@ theorem evalCodeOn_iff_pureK1_of_names
                 · obtain ⟨m, hm, rfl⟩ := hex; exact ⟨m, hm, hp⟩
                 · push Not at hex; exact ((hmiss_other F hF hex).2 hp).elim,
               fun ⟨m, hm, hp⟩ ↦ ⟨F_of m, hF_win m hm, hp⟩⟩
-          rw [hP_iff, and_iff_right (tuples_sub_cantor (hK₀Wev (hsub₀ hX))
-            (hXsub.trans (cantorRealsIn_sub_of_subset (hsub₀.trans hK₀Wev))) _ hkw
-            ((tuples_ext hW₁Wev (hW₀W₁ hX) hkw).symm ▸ hy))]
+          rw [hP_iff, and_iff_right (cantor_tuples_sub hW₁Wev k hy)]
           exact exists_congr fun m ↦ and_congr_right fun hm ↦ by
             have hγ_lt := hrb ▸ (hch m hm).2
             have hsm := snocSeq_mem hum (TransitiveModel.trans (M := W₀) omega_mem hm)
@@ -2362,7 +2356,7 @@ theorem evalCodeOn_iff_pureK1
     (hX : X ∈ M₀.carrier) (hXsub : X ⊆ cantorRealsIn M₀.carrier)
     (hk : 0 < k) (hTrace : TraceCCC M₀.carrier X) (hLim : CaptureRank.Limits F₀ X (zfNat k))
     (htr : LargeTransfer M₀.carrier W₁ F₀ F₁ X y k)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C' D', C' ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C' D' →
       ¬ Positive M₀.carrier X (zfNat k) D' → ¬ evalCodeOn W₁ k C' y)
     (hC : C ∈ (M₀.extend F₀.poset hK₀).carrier)

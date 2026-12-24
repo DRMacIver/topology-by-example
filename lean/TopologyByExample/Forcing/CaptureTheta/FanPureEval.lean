@@ -169,7 +169,7 @@ theorem familyLift_large_transfer_zero
     (hCs_ev : ∀ j ∈ ZFSet.omega.{u}, ∃ A_j ∈ W₀,
       HasEval W₀ (cantorRealsIn W₀) (zfNat k) (apply C_seq j) A_j ∧
       A_j ∩ tuples W₀ X (zfNat k) = apply R j)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C D, C ∈ W₀ → HasEval W₀ X (zfNat k) C D →
       ¬ Positive W₀ X (zfNat k) D → ¬ evalCodeOn W₁ k C y)
     (hCBy : evalCodeOn W₁ k C_B y) :
@@ -186,8 +186,7 @@ theorem familyLift_large_transfer_zero
   have hXsub₁ : X ⊆ cantorRealsIn W₁ := fun r hr ↦ by
     obtain ⟨hm, hf⟩ := mem_cantorRealsIn.mp (hXsub hr)
     exact mem_cantorRealsIn.mpr ⟨hW₀W₁ hm, hf⟩
-  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) :=
-    tuples_sub_cantor hX₁ hXsub₁ _ hkw hy
+  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) := hy
   have hBphi : ZFSet.sep (fun t ↦ ZFSet.sep (fun j ↦ t ∈ apply R j) ZFSet.omega.{u} ∈ fanAt U₀ v)
       (tuples W₀ X (zfNat k)) ∈ borel W₀ X (zfNat k) :=
     borel_phi_mem hBase hsec (hU₀ v hv) (hMeas v hv) k hR
@@ -285,7 +284,7 @@ theorem familyLift_large_transfer_pos
     (hCs_ev : ∀ j ∈ ZFSet.omega.{u}, ∃ A_j ∈ W₀,
       HasEval W₀ (cantorRealsIn W₀) (zfNat k) (apply C_seq j) A_j ∧
       A_j ∩ tuples W₀ X (zfNat k) = apply R j)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos_1 : ∀ C D, C ∈ W₀ → HasEval W₀ X (zfNat k) C D →
       ¬ Positive W₀ X (zfNat k) D → ¬ evalCodeOn W₁ k C y)
     (hCBy : evalCodeOn W₁ k C_B y) :
@@ -308,8 +307,7 @@ theorem familyLift_large_transfer_pos
   have hpcb_nk : powersetIn W_base (codeBase (zfNat (n + k))) ∈ W_base := powersetIn_mem hcb_nk
   have hcb_k : codeBase.{u} (zfNat k) ∈ W₀ := cbMem_fpe W₀ k
   have hpcb_k : powersetIn W₀ (codeBase (zfNat k)) ∈ W₀ := powersetIn_mem hcb_k
-  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) :=
-    tuples_sub_cantor hX₁ hXsub₁ _ hkw hy
+  have hy_c : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k) := hy
   have hW_ext : W_base ⊆ (M.extend P hG).carrier := hW₀_eq ▸ hWbW₀
   have hR_ext : R ∈ funsIn (M.extend P hG).carrier ZFSet.omega.{u}
       (borel (M.extend P hG).carrier X (zfNat k)) := hW₀_eq ▸ hR

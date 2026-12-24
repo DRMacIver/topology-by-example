@@ -59,7 +59,7 @@ theorem largeTransfer_zero
     (hF₀_eq : ∀ v ∈ finSeqs ZFSet.omega.{u}, F₀.fan v = fanAt U₀ v)
     (hF₁_eq : ∀ v ∈ finSeqs ZFSet.omega.{u},
       F₁.fan v = liftUltraOfPairs W₁ y (pairOfUltraC W₀ X (fanAt U₀ v) k) k)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos : ∀ C D, C ∈ W₀ → HasEval W₀ X (zfNat k) C D →
       ¬ Positive W₀ X (zfNat k) D → ¬ evalCodeOn W₁ k C y) :
     LargeTransfer W₀ W₁ F₀ F₁ X y k := by
@@ -107,7 +107,7 @@ theorem largeTransfer_pos
       F₀.fan v = fanAt (familyLift W₀ z_n (pairOfUltraFam W_base X U₀ n) n) v)
     (hF₁_eq : ∀ v ∈ finSeqs ZFSet.omega.{u},
       F₁.fan v = liftUltraOfPairs W₁ z_nk (pairOfUltraC W_base X (fanAt U₀ v) (n + k)) (n + k))
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos_1 : ∀ C D, C ∈ W₀ → HasEval W₀ X (zfNat k) C D →
       ¬ Positive W₀ X (zfNat k) D → ¬ evalCodeOn W₁ k C y) :
     LargeTransfer W₀ W₁ F₀ F₁ X y k := by
@@ -206,7 +206,7 @@ theorem fan_hcode_nonpos
     (hTrace : TraceCCC M₀.carrier X)
     (hLim : CaptureRank.Limits F₀ X (zfNat k))
     (htr : 0 < k → LargeTransfer M₀.carrier W₁ F₀ F₁ X y k)
-    (hy : y ∈ tuples W₁ X (zfNat k))
+    (hy : y ∈ tuples W₁ (cantorRealsIn W₁) (zfNat k))
     (hnonpos_g : ∀ C' D', C' ∈ M₀.carrier → HasEval M₀.carrier X (zfNat k) C' D' →
       ¬ Positive M₀.carrier X (zfNat k) D' → ¬ evalCodeOn W₁ k C' y)
     (hC : C ∈ (M₀.extend F₀.poset hK₀).carrier)
@@ -273,7 +273,7 @@ theorem fan_hcode_nonpos
     have hy0 : y = ∅ := ZFSet.ext fun z ↦
       ⟨fun hz ↦ by
           obtain ⟨i, hi, _, _, _⟩ := ZFSet.mem_prod.mp
-            (((mem_tuples (hW₀W₁ hX) (zfNat_mem_omega 0)).mp hy).1 hz)
+            (((mem_tuples cantorRealsIn_mem (zfNat_mem_omega 0)).mp hy).1 hz)
           exact (ZFSet.notMem_empty i hi).elim,
        fun hz ↦ (ZFSet.notMem_empty _ hz).elim⟩
     have hy_in_BW : y ∈ BW := by
