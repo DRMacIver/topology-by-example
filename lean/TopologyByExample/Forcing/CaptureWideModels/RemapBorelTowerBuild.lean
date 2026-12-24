@@ -394,6 +394,32 @@ structure BorelGuideLiftSeq (V : Set ZFSet.{u}) [TransitiveModel V]
     IsBorelUltra V X (zfNat l) B
       (ZFSet.sep (fun A ↦ (∅ : ZFSet.{u}) ∈ apply (apply Φ_tab (ZFSet.pair r (zfNat 0))) A)
         (ZFSet.sep (fun A ↦ A ⊆ B) (positives V X (zfNat l))))
+  /-- Pointwise positivity of the chosen fiber at `u ∈ U^m`. -/
+  pos_of_mem_Φ : ∀ r ∈ aleph1In V, ∀ {m : ℕ} {R u : ZFSet.{u}},
+    R ∈ borel V X (zfNat (m + l)) → u ∈ tuples V X (zfNat m) →
+    u ∈ apply (apply Φ_tab (ZFSet.pair r (zfNat m))) R →
+    Positive V X (zfNat l) (ZFSet.sep (fun z ↦ concatTuple m l u z ∈ R) B)
+  /-- Pointwise membership of any code covering `u × B`. -/
+  top_mem_Φ : ∀ r ∈ aleph1In V, ∀ {m : ℕ} {R u : ZFSet.{u}},
+    R ∈ borel V X (zfNat (m + l)) → u ∈ tuples V X (zfNat m) →
+    (∀ z ∈ B, concatTuple m l u z ∈ R) →
+    u ∈ apply (apply Φ_tab (ZFSet.pair r (zfNat m))) R
+  /-- Pointwise closure under finite intersections on `u × B`. -/
+  inter_mem_Φ : ∀ r ∈ aleph1In V, ∀ {m : ℕ} {R₁ R₂ R₃ u : ZFSet.{u}},
+    R₁ ∈ borel V X (zfNat (m + l)) → R₂ ∈ borel V X (zfNat (m + l)) →
+    R₃ ∈ borel V X (zfNat (m + l)) → u ∈ tuples V X (zfNat m) →
+    u ∈ apply (apply Φ_tab (ZFSet.pair r (zfNat m))) R₁ →
+    u ∈ apply (apply Φ_tab (ZFSet.pair r (zfNat m))) R₂ →
+    (∀ z ∈ B, (concatTuple m l u z ∈ R₁ ∧ concatTuple m l u z ∈ R₂) →
+      concatTuple m l u z ∈ R₃) →
+    u ∈ apply (apply Φ_tab (ZFSet.pair r (zfNat m))) R₃
+  /-- Pointwise binary decision for any pair of codes covering `u × B`. -/
+  decide_mem_Φ : ∀ r ∈ aleph1In V, ∀ {m : ℕ} {R₁ R₂ u : ZFSet.{u}},
+    R₁ ∈ borel V X (zfNat (m + l)) → R₂ ∈ borel V X (zfNat (m + l)) →
+    u ∈ tuples V X (zfNat m) →
+    (∀ z ∈ B, concatTuple m l u z ∈ R₁ ∨ concatTuple m l u z ∈ R₂) →
+    u ∈ apply (apply Φ_tab (ZFSet.pair r (zfNat m))) R₁ ∨
+    u ∈ apply (apply Φ_tab (ZFSet.pair r (zfNat m))) R₂
   /-- Coverage: every seedable joint test `(m, R)` has a guide `r ∈ aleph1In V`
   and a positive Borel set `S₀ ∈ positives V X (zfNat m)` forcing
   `u ∈ apply (Φ_r m) R` on all `u ∈ S₀` outside a non-positive set. -/
@@ -1166,6 +1192,67 @@ theorem exists_borelGuideLiftSeq {V : Set ZFSet.{u}} [TransitiveModel V] {X B : 
     ultra_zero := fun r hr ↦ by
       obtain ⟨op, -, hopΦ⟩ := hmk_op r hr
       simpa [hopΦ] using op.ultra_zero (hx := hx) hB
+    pos_of_mem_Φ := fun r hr {m R u} hR hu hmem ↦ by
+      obtain ⟨op, -, hopΦ⟩ := hmk_op r hr
+      rw [← hopΦ] at hmem
+      have hfp := op.𝒞_fip [⟨m, signedFiber V X m l R (apply (op.Φ m) R), u⟩] fun e he ↦ by
+        simp only [List.mem_cons, List.mem_nil_iff, or_false] at he
+        subst he; exact ⟨op.𝒞_has m R hR, hu⟩
+      refine positive_mono hfp fun z hz ↦ ?_
+      obtain ⟨hzB, hall⟩ := ZFSet.mem_sep.mp hz
+      have hm := hall ⟨m, signedFiber V X m l R (apply (op.Φ m) R), u⟩ (by simp)
+      dsimp only at hm
+      rw [mem_signedFiber_concat hx hu (hBsub hzB)] at hm
+      exact ZFSet.mem_sep.mpr ⟨hzB, hm.mp hmem⟩
+    top_mem_Φ := fun r hr {m R u} hR hu hcov ↦ by
+      obtain ⟨op, -, hopΦ⟩ := hmk_op r hr
+      rw [← hopΦ]; by_contra hno
+      have hfp := op.𝒞_fip [⟨m, signedFiber V X m l R (apply (op.Φ m) R), u⟩] fun e he ↦ by
+        simp only [List.mem_cons, List.mem_nil_iff, or_false] at he
+        subst he; exact ⟨op.𝒞_has m R hR, hu⟩
+      obtain ⟨z, _, _, _, hz⟩ := hfp ∅ (empty_mem V) (ZFSet.empty_subset _) isCountableIn_empty
+      obtain ⟨hzB, hall⟩ := ZFSet.mem_sep.mp hz
+      have hm := hall ⟨m, signedFiber V X m l R (apply (op.Φ m) R), u⟩ (by simp)
+      dsimp only at hm
+      rw [mem_signedFiber_concat hx hu (hBsub hzB)] at hm
+      exact hno (hm.mpr (hcov z hzB))
+    inter_mem_Φ := fun r hr {m R₁ R₂ R₃ u} hR₁ hR₂ hR₃ hu hm₁ hm₂ hsub ↦ by
+      obtain ⟨op, -, hopΦ⟩ := hmk_op r hr
+      rw [← hopΦ] at hm₁ hm₂ ⊢; by_contra hno
+      have hfp := op.𝒞_fip
+        [⟨m, signedFiber V X m l R₁ (apply (op.Φ m) R₁), u⟩,
+         ⟨m, signedFiber V X m l R₂ (apply (op.Φ m) R₂), u⟩,
+         ⟨m, signedFiber V X m l R₃ (apply (op.Φ m) R₃), u⟩] fun e he ↦ by
+          simp only [List.mem_cons, List.mem_nil_iff, or_false] at he
+          rcases he with rfl | rfl | rfl
+          · exact ⟨op.𝒞_has m R₁ hR₁, hu⟩
+          · exact ⟨op.𝒞_has m R₂ hR₂, hu⟩
+          · exact ⟨op.𝒞_has m R₃ hR₃, hu⟩
+      obtain ⟨z, _, _, _, hz⟩ := hfp ∅ (empty_mem V) (ZFSet.empty_subset _) isCountableIn_empty
+      obtain ⟨hzB, hall⟩ := ZFSet.mem_sep.mp hz
+      have h1 := hall ⟨m, signedFiber V X m l R₁ (apply (op.Φ m) R₁), u⟩ (by simp)
+      have h2 := hall ⟨m, signedFiber V X m l R₂ (apply (op.Φ m) R₂), u⟩ (by simp)
+      have h3 := hall ⟨m, signedFiber V X m l R₃ (apply (op.Φ m) R₃), u⟩ (by simp)
+      dsimp only at h1 h2 h3
+      rw [mem_signedFiber_concat hx hu (hBsub hzB)] at h1 h2 h3
+      exact hno (h3.mpr (hsub z hzB ⟨h1.mp hm₁, h2.mp hm₂⟩))
+    decide_mem_Φ := fun r hr {m R₁ R₂ u} hR₁ hR₂ hu hcov ↦ by
+      obtain ⟨op, -, hopΦ⟩ := hmk_op r hr
+      rw [← hopΦ]; by_contra hno; push Not at hno
+      have hfp := op.𝒞_fip
+        [⟨m, signedFiber V X m l R₁ (apply (op.Φ m) R₁), u⟩,
+         ⟨m, signedFiber V X m l R₂ (apply (op.Φ m) R₂), u⟩] fun e he ↦ by
+          simp only [List.mem_cons, List.mem_nil_iff, or_false] at he
+          rcases he with rfl | rfl
+          · exact ⟨op.𝒞_has m R₁ hR₁, hu⟩
+          · exact ⟨op.𝒞_has m R₂ hR₂, hu⟩
+      obtain ⟨z, _, _, _, hz⟩ := hfp ∅ (empty_mem V) (ZFSet.empty_subset _) isCountableIn_empty
+      obtain ⟨hzB, hall⟩ := ZFSet.mem_sep.mp hz
+      have h1 := hall ⟨m, signedFiber V X m l R₁ (apply (op.Φ m) R₁), u⟩ (by simp)
+      have h2 := hall ⟨m, signedFiber V X m l R₂ (apply (op.Φ m) R₂), u⟩ (by simp)
+      dsimp only at h1 h2
+      rw [mem_signedFiber_concat hx hu (hBsub hzB)] at h1 h2
+      exact (hcov z hzB).elim (fun hc ↦ hno.1 (h1.mpr hc)) (fun hc ↦ hno.2 (h2.mpr hc))
     covers_seed := fun m R hR hRpos ↦ by
       obtain ⟨r, hr, her⟩ := he_surj _ ((mem_seedPool hx hBsub).mpr ⟨m, R, hR, rfl, hRpos⟩)
       obtain ⟨S₀, -, -, -, -, mv, hmv, R', _, her', hS₀, hcov'⟩ := h𝒞_app r hr
