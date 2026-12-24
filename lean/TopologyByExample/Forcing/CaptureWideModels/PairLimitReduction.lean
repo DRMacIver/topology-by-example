@@ -448,7 +448,6 @@ theorem reduction_pres_cf_omega (I₀ : PairIter C B₀ f₀ δ) (I₁ : PairIte
     (ha : ∀ j, ∀ hj : j ∈ δ, ∀ k, ∀ J : PairIter C B₀ f₀ k, k ⊆ j →
       Answers J (I₀.stage j hj))
     (hccc : HasCCC M.carrier I₀.poset)
-    (hguide : GuideFixed I₀)
     (hzero : (∅ : ZFSet.{u}) ∈ δ)
     (hlim : ∀ j ∈ δ, insert j j ∈ δ)
     (hZ : ∃ Z ∈ M.carrier, Z ⊆ δ ∧ IsCountableIn M.carrier Z ∧ ∀ l ∈ δ, ∃ z ∈ Z, l ∈ z)
@@ -1342,10 +1341,6 @@ theorem reduction_pres_cf_omega (I₀ : PairIter C B₀ f₀ δ) (I₁ : PairIte
           (mem_pool.mp huA).bound⟩, aA, haA, uA, huA, hwAA, rfl⟩, hl⟩
     have hcomp_ap : I₀.poset.Compat (ZFSet.pair a' p) (ZFSet.pair aA uA) :=
       let ⟨z, hzG, hz1, hz2⟩ := hG.directed hapG hwAG; ⟨z, hG.subset hzG, hz1, hz2⟩
-    have hmt_uA : CaptureIteration.Plan.Matches ∅ δ s uA C.indices :=
-      matches_of_compat_guide I₀ hguide hzero hp huA hpmt
-        (fun l hl ↦ hpd (ZFSet.mem_sdiff.mpr ⟨huA_dom (ZFSet.mem_sdiff.mp hl).1,
-          (ZFSet.mem_sdiff.mp hl).2⟩)) hcomp_ap
     obtain ⟨n, hn, hm_n⟩ := H.eventually_matches (mem_pool.mp hp) (mem_pool.mp huA) hpmt
       (fun _ hk hki ↦ hpd (ZFSet.mem_sdiff.mpr ⟨huA_dom hk, hki⟩))
       (fun _ hk ↦ hx_cov _ (ZFSet.mem_union.mpr (.inl (huA_dom hk))))

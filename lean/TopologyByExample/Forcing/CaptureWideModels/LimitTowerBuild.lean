@@ -61,7 +61,6 @@ def padEmbed_cf_omega (books : ℕ → ZFSet.{u})
     (ha : ∀ j, ∀ hj : j ∈ δ, ∀ m, ∀ J : PairIter s.base (extraZeroLift s c n) (books n) m,
       m ⊆ j → Answers J ((I n).stage j hj))
     (hccc : HasCCC s.middle.carrier (I n).poset)
-    (hguide : GuideFixed (I n))
     (hzero : (∅ : ZFSet.{u}) ∈ δ)
     (hlim : ∀ j ∈ δ, insert j j ∈ δ)
     (hZ : ∃ Z ∈ s.middle.carrier, Z ⊆ δ ∧ IsCountableIn s.middle.carrier Z ∧
@@ -87,7 +86,7 @@ def padEmbed_cf_omega (books : ℕ → ZFSet.{u})
   completeEmbed_of_pad (I n) (I (n + k)) (padRightEmbedLift s c n k) hmono
     (incompat_pres_limit (I n) (I (n + k)) (padRightEmbedLift s c n k) hzero hlim hincompat_ih)
     (reduction_pres_cf_omega (I n) (I (n + k)) (padRightEmbedLift s c n k)
-      mix hSafeK hSafe ha hccc hguide hzero hlim hZ hmono hincompat_ih hred_ih)
+      mix hSafeK hSafe ha hccc hzero hlim hZ hmono hincompat_ih hred_ih)
 
 /-- Exact commutativity of `padGraph` along `padRightEmbedLift`:
 `padRight (n + k) r (padRight n k a) = padRight n (k + r) a`. -/

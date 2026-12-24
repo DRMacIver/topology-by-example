@@ -61,8 +61,6 @@ structure PairStageData (s : WideSource.{u}) (c : Construction s.ground.carrier)
   cccs : ∀ n, HasCCC s.middle.carrier (iters n).poset
   /-- Segment mixing for every arity `n : ℕ`. -/
   mix : ∀ n, PairMixing (iters n)
-  /-- Every `PairTest` preserves the guide index. -/
-  guide_fixed : ∀ n, PairIter.GuideFixed (iters n)
   /-- Forward monotonicity of `PairTest` along `padRightEmbedLift`. -/
   test_mono : ∀ n k, ∀ j ∈ δ, ∀ a ∈ (extraZeroLift s c n).P, ∀ u e e',
     PairTest (books n) j a u e e' →
@@ -146,7 +144,6 @@ def zero (s : WideSource.{u}) (c : Construction s.ground.carrier) :
       · exact (Filling.pair_mem_pairSep.mp h1).2.2.trans (Filling.pair_mem_pairSep.mp h2).2.2.symm
     exact isCountableIn_of_hasInjectionIn (M := s.middle.carrier) hAm hproj_mem hinj hcnt
   mix := fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim
-  guide_fixed := fun _ _ h ↦ (ZFSet.notMem_empty _ h).elim
   test_mono := fun _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim
   incompat_pres := fun n k x hx y hy hnc hcomp ↦ by
     obtain ⟨a, ha, u, hu, rfl⟩ := ZFSet.mem_prod.mp hx
@@ -229,7 +226,6 @@ def limit_cf_omega (books : ℕ → ZFSet.{u})
           |>.earlier s.generic).carrier)
     (hccc_ih : ∀ n, ∀ j, ∀ hj : j ∈ δ, HasCCC s.middle.carrier ((iters n).stage j hj).poset)
     (hmix : ∀ n, PairMixing (iters n))
-    (hguide : ∀ n, PairIter.GuideFixed (iters n))
     (hmono : ∀ n k, ∀ j ∈ δ, ∀ a ∈ (extraZeroLift s c n).P, ∀ u e e',
       PairTest (books n) j a u e e' →
       PairTest (books (n + k)) j (apply (padRightEmbedLift s c n k).fn a) u e e')
@@ -268,14 +264,13 @@ def limit_cf_omega (books : ℕ → ZFSet.{u})
     books_earlier := hbooks_earlier
     cccs := hcccs
     mix := hmix
-    guide_fixed := hguide
     test_mono := hmono
     incompat_pres := fun n k ↦
       PairIter.incompat_pres_limit (iters n) (iters (n + k)) (padRightEmbedLift s c n k)
         hzero hlim (hincompat_ih n k)
     reduction_pres := fun n k ↦
       PairIter.reduction_pres_cf_omega (iters n) (iters (n + k)) (padRightEmbedLift s c n k)
-        (hmix n) (hSafeK n) (hSafe n) (hanswers_ih n) (hcccs n) (hguide n)
+        (hmix n) (hSafeK n) (hSafe n) (hanswers_ih n) (hcccs n)
         hzero hlim hZ (hmono n k) (hincompat_ih n k) (hred_ih n k)
     answers := hanswers_ih }
 

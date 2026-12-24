@@ -220,16 +220,29 @@ def push_row_auto (S : PairStageData s c δ)
           |>.earlier s.generic).carrier)
     (hcccs' : ∀ n, HasCCC s.middle.carrier (iters' n).poset)
     (hmix_new : ∀ n, PairMixes ((iters' n).stage δ (ZFSet.mem_insert _ _)))
-    (hguide_new : ∀ n, ∀ a ∈ (extraZeroLift s c n).P, ∀ u ∈ s.base.pool δ, ∀ e e',
-      PairTest (books' n) δ a u e e' →
-        ∃ m ξ ξ', e = ZFSet.pair m ξ ∧ e' = ZFSet.pair m ξ')
+    (hcompat_new : ∀ n k, ∀ a ∈ (extraZeroLift s c n).P, ∀ u ∈ s.base.pool δ,
+      ∀ b ∈ (extraZeroLift s c n).P, ∀ v ∈ s.base.pool δ,
+      ∀ e₁ ∈ entries s.middle.carrier true, ∀ e₂ ∈ entries s.middle.carrier true,
+      ∀ c₁ ∈ (extraZeroLift s c (n + k)).P, ∀ w₁ ∈ s.base.pool δ, ∀ e_w,
+        (S.iters (n + k)).poset.Le (ZFSet.pair c₁ w₁)
+          (ZFSet.pair (apply (padRightEmbedLift s c n k).fn a) u) →
+        (S.iters (n + k)).poset.Le (ZFSet.pair c₁ w₁)
+          (ZFSet.pair (apply (padRightEmbedLift s c n k).fn b) v) →
+        PairTest (books' (n + k)) δ c₁ w₁ e_w e₁ →
+        PairTest (books' (n + k)) δ c₁ w₁ e_w e₂ →
+        ∃ c₀ ∈ (extraZeroLift s c n).P, ∃ w₀ ∈ s.base.pool δ,
+          ∃ e₃ ∈ entries s.middle.carrier true,
+          (S.iters n).poset.Le (ZFSet.pair c₀ w₀) (ZFSet.pair a u) ∧
+          (S.iters n).poset.Le (ZFSet.pair c₀ w₀) (ZFSet.pair b v) ∧
+          PairTest (books' n) δ c₀ w₀ e₃ e₁ ∧
+          PairTest (books' n) δ c₀ w₀ e₃ e₂)
     (hmono_new : ∀ n k, ∀ a ∈ (extraZeroLift s c n).P, ∀ u e e',
       PairTest (books' n) δ a u e e' →
       PairTest (books' (n + k)) δ (apply (padRightEmbedLift s c n k).fn a) u e e')
     (hanswers_top : ∀ n, ∀ m, ∀ J : PairIter s.base (extraZeroLift s c n) (books' n) m,
       m ⊆ δ → PairIter.Answers J ((iters' n).stage δ (ZFSet.mem_insert _ _))) :
     PairStageData s c (insert δ δ) :=
-  S.push_row hδ books' iters' hres hbooks_earlier' hcccs' hmix_new hguide_new hmono_new
+  S.push_row hδ books' iters' hres hbooks_earlier' hcccs' hmix_new hcompat_new hmono_new
     (reduction_push_of_mono S hδ books' iters' hres hmono_new) hanswers_top
 
 end PairStageData

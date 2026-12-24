@@ -309,9 +309,22 @@ def push_row (S : PairStageData s c δ)
           |>.earlier s.generic).carrier)
     (hcccs' : ∀ n, HasCCC s.middle.carrier (iters' n).poset)
     (hmix_new : ∀ n, PairMixes ((iters' n).stage δ (ZFSet.mem_insert _ _)))
-    (hguide_new : ∀ n, ∀ a ∈ (extraZeroLift s c n).P, ∀ u ∈ s.base.pool δ, ∀ e e',
-      PairTest (books' n) δ a u e e' →
-        ∃ m ξ ξ', e = ZFSet.pair m ξ ∧ e' = ZFSet.pair m ξ')
+    (hcompat_new : ∀ n k, ∀ a ∈ (extraZeroLift s c n).P, ∀ u ∈ s.base.pool δ,
+      ∀ b ∈ (extraZeroLift s c n).P, ∀ v ∈ s.base.pool δ,
+      ∀ e₁ ∈ entries s.middle.carrier true, ∀ e₂ ∈ entries s.middle.carrier true,
+      ∀ c₁ ∈ (extraZeroLift s c (n + k)).P, ∀ w₁ ∈ s.base.pool δ, ∀ e_w,
+        (S.iters (n + k)).poset.Le (ZFSet.pair c₁ w₁)
+          (ZFSet.pair (apply (padRightEmbedLift s c n k).fn a) u) →
+        (S.iters (n + k)).poset.Le (ZFSet.pair c₁ w₁)
+          (ZFSet.pair (apply (padRightEmbedLift s c n k).fn b) v) →
+        PairTest (books' (n + k)) δ c₁ w₁ e_w e₁ →
+        PairTest (books' (n + k)) δ c₁ w₁ e_w e₂ →
+        ∃ c₀ ∈ (extraZeroLift s c n).P, ∃ w₀ ∈ s.base.pool δ,
+          ∃ e₃ ∈ entries s.middle.carrier true,
+          (S.iters n).poset.Le (ZFSet.pair c₀ w₀) (ZFSet.pair a u) ∧
+          (S.iters n).poset.Le (ZFSet.pair c₀ w₀) (ZFSet.pair b v) ∧
+          PairTest (books' n) δ c₀ w₀ e₃ e₁ ∧
+          PairTest (books' n) δ c₀ w₀ e₃ e₂)
     (hmono_new : ∀ n k, ∀ a ∈ (extraZeroLift s c n).P, ∀ u e e',
       PairTest (books' n) δ a u e e' →
       PairTest (books' (n + k)) δ (apply (padRightEmbedLift s c n k).fn a) u e e')
@@ -356,12 +369,6 @@ def push_row (S : PairStageData s c δ)
       obtain ⟨h1, h2⟩ := h a ha u hu e he hAU
       exact ⟨by unfold PairTest at h1 ⊢; rwa [hself],
         by unfold PairTest at h2 ⊢; rwa [hself]⟩
-  guide_fixed := fun n j hj a ha u hu e e' hpt ↦ by
-    rcases ZFSet.mem_insert_iff.mp hj with rfl | hjδ
-    · exact hguide_new n a ha u hu e e' hpt
-    · have hself : apply (books' n) j = apply (S.books n) j :=
-        apply_eq_of_restrict_eq (iters' n).fn (S.iters n).fn (hres n) hjδ
-      exact S.guide_fixed n j hjδ a ha u hu e e' (by unfold PairTest at hpt ⊢; rwa [← hself])
   test_mono := fun n k j hj a ha u e e' hpt ↦ by
     rcases ZFSet.mem_insert_iff.mp hj with rfl | hjδ
     · exact hmono_new n k a ha u e e' hpt
@@ -370,7 +377,7 @@ def push_row (S : PairStageData s c δ)
         (hres (n + k)) hjδ
       unfold PairTest at hpt ⊢
       rw [h2]; exact S.test_mono n k j hjδ a ha u e e' (by unfold PairTest; rwa [← h1])
-  incompat_pres := incompat_push S hδ books' iters' hres hguide_new
+  incompat_pres := incompat_push S hδ books' iters' hres hcompat_new
   reduction_pres := fun n k y hy ↦ by
     obtain ⟨b, hb, v, hv, rfl⟩ := ZFSet.mem_prod.mp hy
     by_cases hdv : δ ∈ dom v
