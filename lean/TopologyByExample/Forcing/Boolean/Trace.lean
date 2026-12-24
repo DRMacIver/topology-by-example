@@ -15,7 +15,8 @@ A ground relation between conditions and labels describes the set of
 labels seen by a generic filter. Every new set restricted to a ground set
 has such a description, by the atomic truth lemma. For a ground predicate
 of conditions, having a witness below every member of a generic filter
-suffices for having a witness in the filter.
+suffices for having a witness in the filter. The same reading relation
+is used for quotient forcing and for capture at limit stages.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

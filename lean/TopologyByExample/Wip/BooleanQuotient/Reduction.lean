@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BooleanQuotient.Trace
+public import TopologyByExample.Forcing.Boolean.Trace
 
 /-!
 # The reduction relation of a complete embedding
