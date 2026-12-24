@@ -44,13 +44,22 @@ private def onMainGoal (t : TacticM Unit) : TacticM Unit := do
   t
   setGoals ((← getGoals) ++ rest)
 
-/-- Run `t` silently; return `true` iff it succeeded without throwing. -/
+/-- Run `t` silently; return `true` iff it succeeded without throwing or logging errors. -/
 private def tryTactic (t : TacticM Unit) : TacticM Bool := do
   let s ← saveState
+  let prevMsgs ← Core.getMessageLog
+  Core.setMessageLog {}
   try
     t
+    let msgs ← Core.getMessageLog
+    if msgs.hasErrors then
+      Core.setMessageLog prevMsgs
+      restoreState s
+      return false
+    Core.setMessageLog (prevMsgs ++ msgs)
     return true
   catch _ =>
+    Core.setMessageLog prevMsgs
     restoreState s
     return false
 
@@ -113,9 +122,36 @@ private def hasTargetHead (n : Name) (head : Name) : MetaM Bool := do
   forallTelescopeReducing ci.type fun _ body ↦ do
     return body.getAppFn.constName? == some head
 
-/-- Check how many `Term` arguments a `Uniform` lemma takes by inspecting its binders. -/
+/-- Inspect a candidate term's return head and number of explicit arguments (without
+modifying elaboration state or logging errors). -/
+private def inspectCandidate (c : TSyntax `term) : TacticM (Option (Name × Nat)) := do
+  let s ← saveState
+  let prevMsgs ← Core.getMessageLog
+  Core.setMessageLog {}
+  try
+    let ty ← withAssignableSyntheticOpaque do
+      let e ← Term.elabTerm c none
+      inferType e
+    let info ← forallTelescopeReducing ty fun xs body ↦ do
+      let mut explicitCount := 0
+      for x in xs do
+        if (← x.fvarId!.getDecl).binderInfo.isExplicit then
+          explicitCount := explicitCount + 1
+      return body.getAppFn.constName?.map (·, explicitCount)
+    Core.setMessageLog prevMsgs
+    restoreState s
+    return info
+  catch _ =>
+    Core.setMessageLog prevMsgs
+    restoreState s
+    return none
+
+/-- Check whether a candidate's return head matches `head`, and try applying it cleanly. -/
 private def tryApplyUniformCandidate (c : TSyntax `term) (solveSub : TacticM Unit) :
     TacticM Bool := do
+  if let some (head, _) ← inspectCandidate c then
+    if head != `TopologyByExample.Forcing.TreePoset.Uniform then
+      return false
   let arities : List (TSyntax `term → TacticM Unit) := [
     fun c ↦ do evalTactic (← `(tactic| with_reducible exact $c)),
     fun c ↦ do evalTactic (← `(tactic| with_reducible refine $c)),
@@ -143,24 +179,29 @@ private def tryApplyUniformCandidate (c : TSyntax `term) (solveSub : TacticM Uni
   ]
   firstOk (arities.map (· c))
 
-/-- Try applying a `Term` lemma (direct or with up to 3 sub-`Term` arguments). -/
+/-- Try applying a `Term` lemma using its inspected explicit arity (avoiding bogus
+`refine` probes on mismatched arities or non-`Term` lemmas). -/
 private def tryApplyTermCandidate (c : TSyntax `term) (solveSub : TacticM Unit) :
     TacticM Bool := do
-  firstOk [
-    do evalTactic (← `(tactic| with_reducible exact $c)),
-    do
-      evalTactic (← `(tactic| with_reducible refine $c ?_))
-      solveSub,
-    do
-      evalTactic (← `(tactic| with_reducible refine $c ?_ ?_))
-      solveSub,
-    do
-      evalTactic (← `(tactic| with_reducible refine $c ?_ ?_ ?_))
-      solveSub,
-    do
-      evalTactic (← `(tactic| with_reducible apply $c))
-      solveSub
-  ]
+  let some (head, arity) ← inspectCandidate c | return false
+  if head != `TopologyByExample.Forcing.CaptureFormula.Term then
+    return false
+  let attempts : List (TacticM Unit) :=
+    match arity with
+    | 0 => [do evalTactic (← `(tactic| with_reducible exact $c))]
+    | 1 => [do
+        evalTactic (← `(tactic| with_reducible refine $c ?_))
+        solveSub]
+    | 2 => [do
+        evalTactic (← `(tactic| with_reducible refine $c ?_ ?_))
+        solveSub]
+    | 3 => [do
+        evalTactic (← `(tactic| with_reducible refine $c ?_ ?_ ?_))
+        solveSub]
+    | _ => [do
+        evalTactic (← `(tactic| with_reducible apply $c))
+        solveSub]
+  firstOk attempts
 
 /-- Collect registered `@[zf_formula]` names matching a target head (e.g., `Uniform`). -/
 private def registeredFormulas (head : Name) : MetaM (Array Name) := do

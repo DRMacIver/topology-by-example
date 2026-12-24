@@ -456,13 +456,17 @@ theorem test_pf_isRegularCardinalIn :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ IsRegularCardinalIn T (ρ 0)) := by
   pure_formula
 
-/-- Direct composition of `term_cardIn`, `term_heredCardLtIn`, and `term_tc`.
-(Passing these through `uform_auto` currently hits a message-leak bug in
-`FormulaMeta.Tactic.tryApplyTermCandidate` when probing arities on `term_singleton`;
-fix deferred to `Tactic.lean`.) -/
+/-- `uform_auto` synthesizes `Term` composition of `cardIn`, `heredCardLtIn`, and `tc`
+in one line via cross-module `@[zf_term]` lookup. -/
 theorem test_term_cardIn_hered_tc :
-    Term.{u} fun V _ ρ ↦ cardIn V (heredCardLtIn V (tc (ρ 0))) :=
-  term_cardIn (term_heredCardLtIn (term_tc (.var 0)))
+    Term.{u} fun V _ ρ ↦ cardIn V (heredCardLtIn V (tc (ρ 0))) := by
+  uform_auto
+
+/-- `uform_auto` synthesizes `IsRegularCardinalIn` and `mem_heredCardLtIn` in one line. -/
+theorem test_u_regular_hered :
+    Uniform.{u} fun V _ ρ ↦
+      IsRegularCardinalIn V (ρ 1) ∧ ρ 0 ∈ heredCardLtIn V (ρ 1) := by
+  uform_auto
 
 /-- `uform_auto` synthesizes `IsRegularCardinalIn` and `HasCCCRel` in one line. -/
 theorem test_u_regular_and_ccc :
@@ -475,13 +479,14 @@ theorem test_u_ccc_and_name :
   uform_auto
 
 /-- `zf_sentence` synthesizes a closed sentence mentioning `CHIn`, `IsRegularCardinalIn`,
-and `HasCCCRel` in one line. -/
+`heredCardLtIn`, `tc`, and `HasCCCRel` in one line. -/
 theorem test_sentence_regular_ccc :
     ∃ φ : ZFFormula, φ.IsSentence ∧
       ∀ (V : Set ZFSet.{u}) [TransitiveModel V] (ρ : ℕ → ZFSet.{u}),
         (∀ i, ρ i ∈ V) →
         (Realize V φ ρ ↔
           CHIn V ∧ ∃ θ ∈ V, IsRegularCardinalIn V θ ∧
+            ∃ x ∈ heredCardLtIn V θ, x = tc x ∧
             ∃ P ∈ V, ∃ le ∈ V, HasCCCRel V P le) := by
   zf_sentence
 
