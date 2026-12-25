@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4586
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoPseudocompactRegular.op4586
+notes: >-
+  A regular 2-pseudocompact paratopological group is a topological group, and it is
+  precompact. For an extension of two such groups, a common cluster point of a decreasing
+  sequence of nonempty open sets is found first in the quotient and then, by an elementary
+  argument with an ultrafilter, in the kernel. The answer also follows from published
+  results of Banakh and Ravsky (arXiv:1003.5343).
+points: 20

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3950
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakProduct.op3950
+notes: >-
+  The coproduct topology on a weak product has a neighbourhood base at the identity
+  consisting of the elements x for which there is an injection σ from the support of x to
+  the natural numbers with x_i in U(σ(i), i). This description uses only the factors as
+  spaces with base points and does not mention the group operations. So two families of
+  abelian group structures on the same spaces with the same identities give the same
+  coproduct topology.
+points: 60

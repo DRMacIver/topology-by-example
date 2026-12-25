@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1946
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeParacompact.op1946
+notes: >-
+  A locally compact paracompact Hausdorff space has a perfect map onto a metrizable space M,
+  given by a partition of unity with compact supports. The elements of the free topological
+  group are words with letters over the points of M, and the words of bounded length with
+  letters over a finite set form a compact set. A paracompactness criterion for spaces of
+  words over a metric space then applies.
+points: 60

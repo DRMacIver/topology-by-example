@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2813
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeKSpace.op2813
+notes: >-
+  A paracompact p-space X has a perfect map onto a metrizable space M, and the free abelian
+  topological group on M is a quotient of the one on X. If M is not locally compact at a
+  point, then there is a set that has the identity in its closure and meets every compact
+  set in a finite set, so the group is not a k-space. Hence M and X are locally compact. For
+  metrizable spaces this is part of a theorem of Arhangel'skii, Okunev and Pestov.
+points: 60

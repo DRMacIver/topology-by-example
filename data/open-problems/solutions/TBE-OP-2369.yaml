@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2369
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeSquare.op2369
+notes: >-
+  F(X) x F(X) embeds in F(X) as a closed subspace that is a retract: the clopen kernel D of
+  the degree homomorphism satisfies a universal property for sequences of maps, obtained
+  from a shift extension of H^Z by Z, and splitting the integers into even and odd ones
+  makes D x D a retract of D. This answers part of Open Problem 7.1.9 of Arhangel'skii and
+  Tkachenko.
+points: 60

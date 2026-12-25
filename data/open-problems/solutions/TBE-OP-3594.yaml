@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3594
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TorsionDense.op3594
+notes: >-
+  The statement here asks for such a group for every infinite cardinal, and it fails for the
+  successor of the continuum: a precompact abelian torsion group of this cardinality and
+  weight has a proper dense subgroup. The proof counts the characters that are trivial on
+  the elements of order prime to p, using the correspondence of Comfort and Ross between
+  precompact topologies and groups of characters. The printed question asks only for some
+  infinite cardinal, so it is not settled by this result.
+points: 60

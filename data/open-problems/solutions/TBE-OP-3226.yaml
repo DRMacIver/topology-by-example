@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3226
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubleArrowQuasi.op3226
+notes: >-
+  The Boolean group on the double arrow space with the finest topology in which all
+  translates of the inclusion are continuous.
+points: 60
