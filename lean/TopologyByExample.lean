@@ -5898,3 +5898,7 @@ public import TopologyByExample.Theorems.FrontierTheorems4
 public import TopologyByExample.Theorems.LineCircleSubgroups
 public import TopologyByExample.Theorems.RaikovCompleteAbelian
 public import TopologyByExample.Theorems.StoneCechDimension
+import TopologyByExample.Theorems.FrontierTheorems5
+import TopologyByExample.Spaces.FrontierSpaces3
+import TopologyByExample.Theorems.FrontierTheorems6
+import TopologyByExample.Spaces.FrontierSpaces4
