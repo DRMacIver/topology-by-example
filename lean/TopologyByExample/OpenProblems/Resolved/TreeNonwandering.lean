@@ -18,7 +18,8 @@ We prove that a continuous self-map of a finite tree with only finitely many per
 only finitely many non-wandering points (`finite_nonwandering`). This answers Problem 12 of the
 chapter on dendrites in *Open Problems in Topology II* in the negative (`op3329`). The result
 follows from a theorem of T. Li and X. Ye (*Chain recurrent points of a tree map*, Bull. Austral.
-Math. Soc. 59 (1999)); the proof here follows the idea of unstable directions at the periodic points.
+Math. Soc. 59 (1999)); the proof here follows the idea of unstable directions at the periodic
+points.
 
 All points outside an explicit finite set are wandering by `exists_wandering`: outside this set are
 the points in the interiors of arcs which are not periodic and which are not on the boundary of one
