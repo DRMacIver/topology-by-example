@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4142
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedSubspaceMetacompact.op4142
+notes: >-
+  The space X is a Cantor cube, for which C_p(X) is metacompact, and Y is a closed subspace
+  of X that is extremally disconnected and maps onto an uncountable Cantor cube. The
+  compositions with the coordinate projections form an uncountable family in C_p(Y), and
+  every function in C_p(Y) has a neighbourhood that contains only finitely many of them. As
+  point-finite families of nonempty open sets in C_p(Y) are countable, C_p(Y) is not
+  metacompact. The question is due to V. V. Tkachuk (Open Problems in Topology II).
+points: 60

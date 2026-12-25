@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11452
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DowkerCube.op11452
+notes: >-
+  The space is a subspace of the product of ω₁ and the Hilbert cube, a staircase over a
+  function from the cube to the countable ordinals whose sublevel sets are zero-dimensional.
+  It is zero-dimensional and strongly collectionwise normal, but not weakly
+  infinite-dimensional, because the Hilbert cube is not. The construction is modelled on
+  Dowker's normal space of small inductive dimension zero and positive covering dimension.
+points: 10
