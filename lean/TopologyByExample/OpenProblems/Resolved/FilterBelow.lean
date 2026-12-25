@@ -28,7 +28,8 @@ in `Y` and a member of `F`. If no sequence in `P` converges to `F`, a path that 
 * If `P` is the set of natural numbers and `F` is a free ultrafilter, the space is extremally
   disconnected, and it is sober if `Y` is Hausdorff. We take for `Y` the circle.
 * If `P` is an uncountable regular well-ordered set with its upper sets, the space is extremally
-  disconnected and `P` is contractible. We take for `Y` the figure eight, and two copies.
+  disconnected and `P` is contractible. We take for `Y` the figure eight, and
+  then the sum of two copies of the resulting space.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the
 direction of Deklan Webster.

@@ -11,7 +11,7 @@ notes: >-
   namely the functions from infinite sets of natural numbers to the natural numbers whose
   value at each argument is at most the next argument. The points a(l) converge to p, and
   b is near a(l) if b(l) is large. A diagonal construction puts some b into any countable
-  intersection of neighbourhoods of p, so p is not a G_δ point. Convergent sequences have
-  unique limits, so retracts are closed. The space is weakly first countable and
-  semi-Hausdorff.
+  intersection of neighbourhoods of p, so p is not a G_δ point. The space is weakly first
+  countable, hence sequential, and convergent sequences have unique limits, so retracts
+  are closed. The space is semi-Hausdorff.
 points: 10

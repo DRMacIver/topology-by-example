@@ -10,7 +10,7 @@ notes: >-
   The space consists of the natural numbers as isolated points, a further isolated point
   s, and a point z whose neighbourhoods contain s and a member of a free ultrafilter.
   Continuous real functions agree at z and s, and of two disjoint cozero sets one is
-  clopen, so the space is an F-space. The natural numbers form a cozero set whose closure
-  contains z and not s, so the space is not basically disconnected. It is countable and T₀
-  but not T₁.
+  clopen, so the two sets lie in disjoint zero sets, and the space is an F-space in the
+  zero-set sense. The natural numbers form a cozero set whose closure contains z and not
+  s, so the space is not basically disconnected. It is countable and T₀ but not T₁.
 points: 10
