@@ -902,8 +902,9 @@ abbrev IsMazurkiewiczManifoldFor (𝒞 : ∀ (Y : Type), TopologicalSpace Y → 
         ∃ K : Set X, IsCompact K ∧ IsConnected K ∧ Disjoint K (⋃ n, F n) ∧
           (K ∩ A).Nonempty ∧ (K ∩ B).Nonempty
 
-/-- A compact Hausdorff space `X` is a *strong Cantor `𝒞`-manifold* (Hadžiivanov) if its
-complement of any countable union of proper closed subsets in `𝒞` remains connected. -/
+/-- A compact Hausdorff space `X` is a *strong Cantor `𝒞`-manifold* (Hadžiivanov) if it is not the
+union of countably many proper closed sets `F i` such that the union of the intersections
+`F i ∩ F j` with `i ≠ j` is in `𝒞`. -/
 abbrev IsStrongCantorManifoldFor (𝒞 : ∀ (Y : Type), TopologicalSpace Y → Prop)
     (X : Type) [TopologicalSpace X] : Prop :=
   CompactSpace X ∧ T2Space X ∧

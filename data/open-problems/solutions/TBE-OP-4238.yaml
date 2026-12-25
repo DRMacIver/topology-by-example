@@ -7,8 +7,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CircleExtensor.op4238
 notes: >-
-  Take the circle L and the projection of the square to the interval. The circle is an
-  absolute extensor for normal spaces of covering dimension at most 1 but not for the
-  square. So the transfinite dimension modulo L is positive for the square, although it is 0
-  for the interval, and the bound 0 + 0 fails.
+  No. Let L be the circle and let f be the projection of the square onto the interval. The
+  circle is an absolute extensor for the interval, and so for the fibres, but not for the
+  square. So the transfinite dimension modulo L is 0 for the interval and positive for the
+  square, and the inequality fails with n = 0. That the square has positive dimension
+  modulo the circle is noted in V. V. Fedorchuk, Finite dimensions modulo simplicial
+  complexes and ANR-compacta, Mat. Vesnik 61 (2009), 25–52, Remark 7.5. The example does
+  not settle the inequality with n + 1 in place of n, or the case where L is the two-point
+  space.
 points: 60

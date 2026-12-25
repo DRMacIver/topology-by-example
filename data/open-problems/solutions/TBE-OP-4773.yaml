@@ -7,9 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.BoundedKernel.op4773
 notes: >-
-  The counterexample has small inductive dimension 0, weight at most the continuum and
-  countable dimensional kernel. For each ultrafilter on the natural numbers there is a
-  countable zero-dimensional space with one limit point. These spaces cannot all embed in
-  one countable space, because there are only continuum many maps between countable sets and
-  an embedding determines the ultrafilter.
+  No. The statement fails for n = 0, τ the continuum and ν = ℵ₀. For ind X = 0 the
+  dimensional kernel is the whole space, so a universal space would be countable. For each
+  ultrafilter p on ℕ there is a countable zero-dimensional space with one limit point, of
+  weight at most the continuum, from which p can be recovered. There are more ultrafilters
+  than maps between two countable sets, so one countable space cannot contain all of them.
+  The example does not settle other values of n, or the case of countable τ.
 points: 20

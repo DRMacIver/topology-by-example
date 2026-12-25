@@ -37554,7 +37554,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 30, p. 311",
       "axioms_or_forcing_note": "ZFC (Krasinkiewicz proved such an essential map exists when dim(X) > n)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Refuted in ZFC.",
       "rank": 1211,
       "id": "TBE-OP-1211"
     },
@@ -61830,7 +61830,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 59 (Pasynkov), Question 7, p. 649",
       "axioms_or_forcing_note": "ZFC (every perfectly normal compactum satisfies ind = Ind by Vedenisov's theorem).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Half solved: a positive answer is consistent with ZFC. Whether equality can fail is open.",
       "rank": 2068,
       "id": "TBE-OP-2068"
     },
@@ -72768,8 +72768,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 8, p. 628",
-      "axioms_or_forcing_note": "ZFC open; Lokutsievskii (1949) resolved n = 2 and later constructions reached n = 3; n >= 4 remains open",
-      "status_notes": "Open in ZFC; measures the maximal failure of the finite closed sum theorem for Ind in compact Hausdorff spaces.",
+      "axioms_or_forcing_note": "ZFC open; Lokutsievskii (1949) resolved n = 2 and later constructions reached n = 3; for n >= 4 no such space exists",
+      "status_notes": "Refuted in ZFC; measures the maximal failure of the finite closed sum theorem for Ind in compact Hausdorff spaces.",
       "rank": 2457,
       "id": "TBE-OP-2457"
     },
@@ -73739,7 +73739,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 33, p. 312",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Refuted in ZFC.",
       "rank": 2492,
       "id": "TBE-OP-2492"
     },
@@ -74126,7 +74126,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 66 (Kozlov-Reznichenko-Sipacheva), Question 1.16, p. 715",
       "axioms_or_forcing_note": "ZFC (holds when X is paracompact; for non-compact fiber Q, Smirnov's modification of Dowker's space gives a counterexample over omega_1 under CH).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Refuted in ZFC.",
       "rank": 2506,
       "id": "TBE-OP-2506"
     },
@@ -105514,7 +105514,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 50, p. 287",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Refuted in ZFC.",
       "rank": 3624,
       "id": "TBE-OP-3624"
     },
@@ -106405,7 +106405,7 @@
       "source_id": "qagt-v30n2-p93-todorov",
       "locator": "Question 3.4 (part 1), p. 7",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open for non-metrizable continua; proved for all metric indecomposable continua (Theorem 3.1). Formalization corrected on 2026-12-11 (issue #46). The strong Cantor manifold condition is expressed through the overlaps of closed covers. Formalization corrected on 2026-12-11 (issue #46). The class condition is on the union of intersections between distinct members of a closed cover.",
+      "status_notes": "Refuted as printed, for a reason that applies to every nondegenerate continuum; see the solution record, which does not settle the version with a condition on each single intersection. That version is proved for all metric indecomposable continua (Theorem 3.1). Formalization corrected on 2026-12-11 (issue #46). The class condition is on the union of intersections between distinct members of a closed cover.",
       "rank": 3656,
       "id": "TBE-OP-3656"
     },
@@ -115716,8 +115716,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 54, p. 376",
-      "axioms_or_forcing_note": "ZFC open problem on inverse-limit characterizations of locally connected curves with graph cyclic elements.",
-      "status_notes": "Open in ZFC; related to Houston P53 (solved affirmatively by Grispolakis–Tymchatyn 1979).",
+      "axioms_or_forcing_note": "ZFC problem on inverse-limit characterizations of locally connected curves with graph cyclic elements.",
+      "status_notes": "Refuted in ZFC; related to Houston P53 (solved affirmatively by Grispolakis–Tymchatyn 1979).",
       "rank": 3986,
       "id": "TBE-OP-3992"
     },
@@ -122627,7 +122627,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 4.7, p. 23",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Refuted in ZFC; the recorded solution does not settle the version with n + 1 in place of n.",
       "rank": 4232,
       "id": "TBE-OP-4238"
     },
@@ -122657,7 +122657,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 4.8, p. 23",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; for L = S^0 this is Borst's Question 3.5.10.",
+      "status_notes": "Refuted in ZFC, already for finite dimensions (V. V. Fedorchuk, Mat. Vesnik 61 (2009), Remark 7.5); the recorded solution does not settle the version with n + 1 in place of n. For L = S^0 this is Borst's Question 3.5.10, which is not settled either.",
       "rank": 4233,
       "id": "TBE-OP-4239"
     },
@@ -129675,7 +129675,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 8.7, p. 18",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by M. G. Charalambous and J. Krzempek, On inductive dimension modulo a simplicial complex, Topology Appl. 159 (2012) 669-678, DOI 10.1016/j.topol.2011.10.014, Zbl 1241.54022 (continua S_{n,alpha}; theorem number not seen); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Answered positively by M. G. Charalambous and J. Krzempek (Topology Appl. 159 (2012) 669-678), as described in the introduction of J. Krzempek, arXiv:1203.4581; a different proof is formalised, see the solution record.",
       "rank": 4482,
       "id": "TBE-OP-4488"
     },
@@ -132532,7 +132532,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 4.1, p. 12",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Refuted in ZFC; see the solution record.",
       "rank": 4584,
       "id": "TBE-OP-4607"
     },
@@ -135391,7 +135391,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 4.1, p. 19",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Refuted in ZFC; see the solution record.",
       "rank": 4686,
       "id": "TBE-OP-4711"
     },
@@ -136725,7 +136725,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 8.2 (complexes), p. 16",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Refuted in ZFC; see the solution record.",
       "rank": 4734,
       "id": "TBE-OP-4765"
     },
@@ -136753,7 +136753,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 8.2 (ANR-compacta), p. 16",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Refuted in ZFC; see the solution record.",
       "rank": 4735,
       "id": "TBE-OP-4766"
     },
@@ -136946,7 +136946,7 @@
       "source_id": "qagt-v35n2-p77-megaritis",
       "locator": "Question 5.3(3), p. 85",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Refuted in ZFC; see the solution record.",
       "rank": 4742,
       "id": "TBE-OP-4773"
     },
@@ -137185,8 +137185,8 @@
       ],
       "source_id": "qagt-v42n1-p1-georgiou",
       "locator": "Question 4.45, p. 28",
-      "axioms_or_forcing_note": "Posed without extra axioms, but appears independent of ZFC via reduction to existence of universal posets of every infinite cardinality τ (holds under GCH; fails at regular λ with ℵ₁ < λ < 2^{ℵ₀} by Kojman–Shelah, JSL 57 (1992)).",
-      "status_notes": "Open as of 2026; posed in QAGT 42(1) (2024). Issue #46 reports that the answer appears to be independent of ZFC: for an Alexandroff T₀ space the weight is the cardinality, and adjoining a point whose only neighbourhood is the whole space makes the dimension 0 without changing the subspace, so the statement amounts to the existence of a universal partial order of every infinite cardinality (see the axioms note). The appeal to Kojman–Shelah has not been checked here.",
+      "axioms_or_forcing_note": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals.",
+      "status_notes": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals; see the solution record.",
       "rank": 4750,
       "id": "TBE-OP-4781"
     },
@@ -137245,8 +137245,8 @@
       ],
       "source_id": "qagt-v42n1-p1-georgiou",
       "locator": "Question 3.40, p. 21",
-      "axioms_or_forcing_note": "Posed without extra axioms, but appears independent of ZFC via reduction to existence of universal posets of every infinite cardinality τ (holds under GCH; fails at regular λ with ℵ₁ < λ < 2^{ℵ₀} by Kojman–Shelah, JSL 57 (1992)).",
-      "status_notes": "Open as of 2026; posed in QAGT 42(1) (2024). Issue #46 reports that the answer appears to be independent of ZFC: for an Alexandroff T₀ space the weight is the cardinality, and adjoining a point whose only neighbourhood is the whole space makes the dimension 0 without changing the subspace, so the statement amounts to the existence of a universal partial order of every infinite cardinality (see the axioms note). The appeal to Kojman–Shelah has not been checked here.",
+      "axioms_or_forcing_note": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals.",
+      "status_notes": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals; see the solution record.",
       "rank": 4752,
       "id": "TBE-OP-4783"
     },
@@ -137275,8 +137275,8 @@
       ],
       "source_id": "qagt-v42n1-p1-georgiou",
       "locator": "Question 5.29, p. 32",
-      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 42(1) (2024). Issue #46 suggests that the reduction to universal partial orders noted for TBE-OP-4781–4783 probably applies here too; this has not been checked.",
+      "axioms_or_forcing_note": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals.",
+      "status_notes": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals; see the solution record.",
       "rank": 4753,
       "id": "TBE-OP-4784"
     },
@@ -137335,8 +137335,8 @@
       ],
       "source_id": "qagt-v42n1-p1-georgiou",
       "locator": "Question 2.65, p. 14",
-      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 42(1) (2024).",
+      "axioms_or_forcing_note": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals.",
+      "status_notes": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals; see the solution record.",
       "rank": 4755,
       "id": "TBE-OP-4786"
     },
@@ -137365,8 +137365,8 @@
       ],
       "source_id": "qagt-v42n1-p1-georgiou",
       "locator": "Question 2.64, p. 14",
-      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 42(1) (2024).",
+      "axioms_or_forcing_note": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals.",
+      "status_notes": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals; see the solution record.",
       "rank": 4756,
       "id": "TBE-OP-4787"
     },
@@ -137395,8 +137395,8 @@
       ],
       "source_id": "qagt-v42n1-p1-georgiou",
       "locator": "Question 2.63, p. 14",
-      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 42(1) (2024).",
+      "axioms_or_forcing_note": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals.",
+      "status_notes": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals; see the solution record.",
       "rank": 4757,
       "id": "TBE-OP-4788"
     },
@@ -137761,7 +137761,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.1, p. 10",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Refuted in ZFC; see the solution record.",
       "rank": 4770,
       "id": "TBE-OP-4801"
     },
@@ -137789,7 +137789,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.2, p. 10",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Refuted in ZFC; see the solution record.",
       "rank": 4771,
       "id": "TBE-OP-4802"
     },

@@ -7,17 +7,18 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.ClassDimension.op4801
 notes: >-
-  The formula fails for the ordinal 1 and a class of three complexes. The class consists of
-  three two-dimensional complexes: K1, a disc whose boundary is wrapped three times around a
-  circle, K0, the projective plane on six vertices, and the second barycentric subdivision
-  of K0. There are compact metrizable spaces X and Y of dimension at most two such that |K1|
-  is an absolute extensor for X but some map of a closed subset of X to |K0| does not
-  extend, while |K0| is an absolute extensor for Y and |K1| is not. Attach to X products of
-  convergent sequences and Y. In the resulting compact Hausdorff space Z every map of a
-  closed set to one of the three polyhedra extends to an open set for whose complement the
-  polyhedron is an absolute extensor, so each single dimension is at most one. If the
-  dimension modulo the class were at most one, the closed sets of the map from a closed
-  subset of X to the second subdivision would have open neighbourhoods for whose complement
-  all three polyhedra are absolute extensors. Either these neighbourhoods give an extension
-  of the map to |K0|, or the complement contains a copy of Y, and both are impossible.
+  No. The formula fails for the ordinal 1 and a class of three complexes. The class
+  consists of three two-dimensional complexes: K1, a disc whose boundary is wrapped three
+  times around a circle, K0, the projective plane on six vertices, and the second
+  barycentric subdivision of K0. There are compact metrizable spaces X and Y of dimension
+  at most two such that |K1| is an absolute extensor for X but some map of a closed subset
+  of X to |K0| does not extend, while |K0| is an absolute extensor for Y and |K1| is not.
+  Attach to X products of convergent sequences and Y. In the resulting compact Hausdorff
+  space Z every map of a closed set to one of the three polyhedra extends to an open set
+  for whose complement the polyhedron is an absolute extensor, so each single dimension is
+  at most one. If the dimension modulo the class were at most one, the closed sets of the
+  map from a closed subset of X to the second subdivision would have open neighbourhoods
+  for whose complement all three polyhedra are absolute extensors. Either these
+  neighbourhoods give an extension of the map to |K0|, or the complement contains a copy
+  of Y, and both are impossible.
 points: 20

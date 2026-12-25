@@ -7,9 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeMultiplicity.op4607
 notes: >-
-  Counterexample with m(1) = 2 and n = 2: a two-dimensional polyhedron L with 13 vertices
-  and 38 triangles, with trivial first homology group and nontrivial fundamental group,
-  which has a 2-sphere as a retract. The dimension of the square modulo L is one, L * L is
-  not contractible, and the dimension of the four-dimensional cube modulo L is at most one
+  No. The formula fails for n = 2 and a two-dimensional polyhedron L with 13 vertices and
+  38 triangles, with trivial first homology group and nontrivial fundamental group, which
+  has a 2-sphere as a retract. The dimension of the square modulo L is one, L * L is not
+  contractible, and the dimension of the four-dimensional cube modulo L is at most one
   instead of two.
 points: 20

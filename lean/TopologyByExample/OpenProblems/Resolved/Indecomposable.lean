@@ -18,8 +18,8 @@ sequence alternate between them. Then `D = X`. For a connected space this is a u
 component, so no nondegenerate continuum satisfies the condition for the class of spaces with
 countably many components. We apply this to the pseudo-arc.
 
-The argument uses the repetition of sets in the sequence and says nothing about the version of the
-question in which each single intersection `F i ∩ F j` is required to have countably many
+Repetitions are not essential, since each of the two sets can be enlarged by a point. The argument
+says nothing about the version of the question in which each single intersection `F i ∩ F j` is required to have countably many
 components.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of

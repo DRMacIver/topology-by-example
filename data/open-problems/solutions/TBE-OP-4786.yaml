@@ -10,9 +10,13 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.op4786_of_gch
     forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
     notes: >-
-      Alexandroff T₀-spaces correspond to partially ordered sets. Under the Generalized
-      Continuum Hypothesis there are universal partial orders on the initial segments of a
-      cardinal, and they give the universal Alexandroff spaces for all weights and dimensions.
+      Yes, under the Generalized Continuum Hypothesis. An Alexandroff T₀-space is a partially
+      ordered set with the topology of upper sets, its weight is its cardinality if this is
+      infinite, and its small inductive dimension is at most k exactly when its chains have at
+      most k + 1 elements. Under the Generalized Continuum Hypothesis there is, for each k and
+      each infinite τ, a universal partially ordered set of size τ with this bound on chains.
+      It can be enlarged so that every point has the maximal dimension, so its dimensional
+      kernel is the whole space.
     points: 10
   - resolution: consistent
     side: consistent_not
@@ -24,7 +28,9 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.not_op4786
     forcing_declaration: TopologyByExample.Forcing.CohenEvade.consistent
     notes: >-
-      In the model obtained by adding ℵ₂ Cohen reals, no partially ordered set of size ℵ₁
-      contains copies of all partially ordered sets of size ℵ₁ and height 2. So there is no
-      universal Alexandroff T₀-space for weight ℵ₁ in this model.
+      No, in the model obtained by adding ℵ₂ Cohen reals, already for k = 1 and τ = ℵ₁. In
+      this model no partially ordered set of size ℵ₁ contains copies of all partially ordered
+      sets of size ℵ₁ whose chains have at most two elements, and these are spaces with ind at
+      most 1. Each of these sets is contained in one of the same kind in which every point has
+      dimension 1, so the restriction on the kernel does not help.
     points: 10

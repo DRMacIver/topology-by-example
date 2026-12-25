@@ -7,10 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CircleString.op3992
 notes: >-
-  The implication from (b) to (a) fails. The space is a string of circles over the closed
-  set {-1, 0} together with the points 1/(n+1), realised in the plane as the set |y| =
-  dist(x, C); it is a locally connected continuum whose true cyclic elements are circles. A
-  monotone retraction onto a finite graph that meets both ends of the string would give a
-  finite graph with infinitely many nonoverlapping circles. The implication from (a) to (b)
-  is not treated here.
+  No. A locally connected metric continuum whose nondegenerate cyclic elements are finite
+  graphs need not be such an inverse limit. The space is a string of circles over the
+  closed set {-1, 0} together with the points 1/(n+1), realised in the plane as the set
+  |y| = dist(x, C); it is a locally connected continuum whose true cyclic elements are
+  circles. A monotone retraction onto a finite graph that meets both ends of the string
+  would give a finite graph with infinitely many nonoverlapping circles. The converse,
+  whether every such inverse limit has these properties, is not treated here.
 points: 60

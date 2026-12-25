@@ -9,8 +9,10 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CorsonPerfect.op2068
 forcing_declaration: TopologyByExample.OpenProblems.Resolved.CorsonPerfect.metrizableConsistent
 notes: >-
-  It is consistent with ZFC that all Corson compacta with the countable chain condition are
-  metrizable, a well-known consequence of Martin's axiom. Perfectly normal compacta have
-  this chain condition, so in such a model all perfectly normal Corson compacta are
-  metrizable, and dim = ind for them. Whether equality can fail is not decided here.
+  Yes, if all Corson compacta with the countable chain condition are metrizable, which is
+  consistent with ZFC. It is consistent with ZFC that all Corson compacta with the
+  countable chain condition are metrizable, a well-known consequence of Martin's axiom.
+  Perfectly normal compacta have this chain condition, so in such a model all perfectly
+  normal Corson compacta are metrizable, and dim = ind for them. Whether equality can fail
+  is not decided here.
 points: 30
