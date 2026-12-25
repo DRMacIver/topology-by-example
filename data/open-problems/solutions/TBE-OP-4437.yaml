@@ -7,6 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SphereWithWhisker.op4437
 notes: >-
-  The example is the 2-sphere with an arc attached. Surjectivity of near-identity self-maps
-  of the sphere is proved by lifting maps of the plane to the circle.
+  No. Y is the 2-sphere with an arc attached at a point c, and X is the 2-sphere. Each is
+  a monotone image of the other. Suppose a monotone surjection of Y moves points only a
+  little and takes a point a ≠ c of the arc to a point b ≠ c of the sphere. Then the
+  fibres of b and of c are connected and meet both the sphere and the arc, so both contain
+  c, which is impossible. This uses that maps of the sphere to itself near the identity
+  are surjective, which is proved by lifting maps of the plane to the circle. The example
+  does not settle the case of open maps (TBE-OP-4438).
 points: 60

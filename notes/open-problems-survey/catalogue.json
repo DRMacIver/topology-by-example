@@ -37015,7 +37015,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 57, p. 376",
       "axioms_or_forcing_note": "ZFC open problem; classical question of Kuperberg (1972/1973) on uniform path connectivity.",
-      "status_notes": "Open in ZFC. Formalization corrected on 2026-12-11 (issue #46). The uniform families are specified separately for each pair of endpoints and must cover the sets given in Houston Problem 57.",
+      "status_notes": "Refuted in ZFC. Formalization corrected on 2026-12-11 (issue #46). The uniform families are specified separately for each pair of endpoints and must cover the sets given in Houston Problem 57.",
       "rank": 1192,
       "id": "TBE-OP-1192"
     },
@@ -61522,7 +61522,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 33 (Ingram), Problem 5, p. 295",
       "axioms_or_forcing_note": "ZFC (Barge-Brucks-Diamond proved the whole inverse limit contains copies of all tent-core inverse limits)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Refuted in ZFC.",
       "rank": 2057,
       "id": "TBE-OP-2057"
     },
@@ -62164,7 +62164,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Prajs, Some new questions, p. 186",
       "axioms_or_forcing_note": "ZFC (such continua have the property of Kelley and dense arc components)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether absolute retracts for hereditarily unicoherent continua must be tree-like.",
+      "status_notes": "Proved in ZFC. Asks whether absolute retracts for hereditarily unicoherent continua must be tree-like.",
       "rank": 2080,
       "id": "TBE-OP-2080"
     },
@@ -72876,8 +72876,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 14, p. 652",
-      "axioms_or_forcing_note": "Open in ZFC; classic problem in Nyikos's classification of omega-bounded surfaces.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Yes under PFA (consistent relative to a supercompact cardinal); no under the diamond principle (consistent with ZFC).",
+      "status_notes": "Independent of ZFC, relative to a supercompact cardinal: yes under PFA (Balogh 1989), no under the diamond principle.",
       "rank": 2461,
       "id": "TBE-OP-2461"
     },
@@ -73630,7 +73630,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Problem 8, p. 265",
       "axioms_or_forcing_note": "ZFC (a positive answer would imply FPP for all ARs in this class)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Answered positively in ZFC, through the equivalence with TBE-OP-2080.",
       "rank": 2488,
       "id": "TBE-OP-2488"
     },
@@ -74594,7 +74594,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Prajs, Some new questions, p. 186",
       "axioms_or_forcing_note": "ZFC (Morayne built a locally compact noncompact connected counterexample)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether X^2 mapping onto Y^2 forces X to map onto Y for metric continua.",
+      "status_notes": "Proved in ZFC. Asks whether X^2 mapping onto Y^2 forces X to map onto Y for metric continua.",
       "rank": 2523,
       "id": "TBE-OP-2523"
     },
@@ -85263,7 +85263,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Problem 9, p. 265",
       "axioms_or_forcing_note": "ZFC (known for ARs for tree-like continua by Charatonik-Prajs 2004)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Proved in ZFC.",
       "rank": 2899,
       "id": "TBE-OP-2899"
     },
@@ -115744,7 +115744,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 72, p. 379",
       "axioms_or_forcing_note": "ZFC open problem linking σ-connectedness and local connectedness.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Proved in ZFC.",
       "rank": 3987,
       "id": "TBE-OP-3993"
     },
@@ -117233,7 +117233,7 @@
       "source_id": "qagt-v28n2-p133-arhangelskii",
       "locator": "Question 5, p. 10",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; the analogous theorem for cleavability over R is classical (Arhangel'skii-Shakhmatov).",
+      "status_notes": "Proved in ZFC; the analogous theorem for cleavability over R is classical (Arhangel'skii-Shakhmatov).",
       "rank": 4040,
       "id": "TBE-OP-4046"
     },
@@ -121569,7 +121569,8 @@
         "Moore spaces"
       ],
       "origin_authors": [
-        "S. D. Iliadis"
+        "S. D. Iliadis",
+        "V. Tzannes"
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 183 (Moore case), p. 392",
@@ -121766,7 +121767,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Problem 25, p. 262",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Answered negatively by C. Mouron and N. Ordoñez (Topology Appl. 210 (2016) 292-310), where tendril classes are called meager composants.",
       "rank": 4201,
       "id": "TBE-OP-4207"
     },
@@ -128278,7 +128279,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 151 (monotone case), p. 388",
       "axioms_or_forcing_note": "ZFC open problem; Cook noted that an affirmative answer to Problem 150 for a class T implies a negative answer to Problem 151 for T.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Refuted in ZFC.",
       "rank": 4431,
       "id": "TBE-OP-4437"
     },
@@ -128333,7 +128334,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 137, p. 386",
       "axioms_or_forcing_note": "ZFC open problem on Grace's refinable maps between regular curves.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Proved in ZFC.",
       "rank": 4433,
       "id": "TBE-OP-4439"
     },
@@ -128360,7 +128361,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 73, p. 379",
       "axioms_or_forcing_note": "ZFC open problem; F_σ / semi-aposyndetic counterpart of Houston Problem 72.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Proved in ZFC.",
       "rank": 4434,
       "id": "TBE-OP-4440"
     },
@@ -128382,12 +128383,13 @@
         "Countable Hausdorff spaces"
       ],
       "origin_authors": [
-        "S. D. Iliadis"
+        "S. D. Iliadis",
+        "V. Tzannes"
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 183 (countable case), p. 392",
       "axioms_or_forcing_note": "ZFC open problem on Iliadis's R-monolithic spaces.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Refuted in ZFC.",
       "rank": 4435,
       "id": "TBE-OP-4441"
     },
@@ -128409,12 +128411,13 @@
         "Second-countable Hausdorff spaces"
       ],
       "origin_authors": [
-        "S. D. Iliadis"
+        "S. D. Iliadis",
+        "V. Tzannes"
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 183 (second-countable case), p. 392",
       "axioms_or_forcing_note": "ZFC open problem; second-countable case of Houston Problem 183.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Proved in ZFC.",
       "rank": 4436,
       "id": "TBE-OP-4442"
     },
@@ -129338,7 +129341,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems P49, p. 51",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems P49, p. 51; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Proved in ZFC; see the solution record.",
       "rank": 4470,
       "id": "TBE-OP-4476"
     },
@@ -134306,7 +134309,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 17, p. 370",
       "axioms_or_forcing_note": "ZFC open problem on homotopic stability of open mappings.",
-      "status_notes": "Open in ZFC; related to Houston P18 on the Sierpiński and Menger curves (refuted by Maćkowiak–Tymchatyn 1981).",
+      "status_notes": "Answered positively in ZFC; related to Houston P18 on the Sierpiński and Menger curves (refuted by Maćkowiak–Tymchatyn 1981).",
       "rank": 4647,
       "id": "TBE-OP-4672"
     },
@@ -134580,7 +134583,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G9, p. 31",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems G9, p. 31; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Refuted for the definition of λ-connected used in this statement (hereditarily decomposable subcontinua). The question of Hagopian (Topology Proc. 3 (1978) 117–122) uses continua of type λ, and the recorded solution does not settle it. Planar continuous images of λ-connected plane continua are λ-connected (Hagopian).",
       "rank": 4657,
       "id": "TBE-OP-4682"
     },
@@ -137303,7 +137306,7 @@
       "source_id": "qagt-v42n1-p1-georgiou",
       "locator": "Question 6.18, p. 37",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 42(1) (2024).",
+      "status_notes": "Refuted in ZFC, for quasi covering dimension 2 and countable weight; posed in QAGT 42(1) (2024).",
       "rank": 4754,
       "id": "TBE-OP-4785"
     },

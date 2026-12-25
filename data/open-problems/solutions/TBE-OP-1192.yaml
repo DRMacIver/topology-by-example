@@ -7,6 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformArcs.op1192
 notes: >-
-  The example is an explicit space in R^3: a strip carrying cosine zigzags, collapsed at its
-  two vertical sides.
+  No. The example is a continuum in ℝ³ made of a segment and a null sequence of zigzag
+  graphs in a strip whose two vertical sides are collapsed to points. Every point is
+  joined to an end point of the segment by a Lipschitz path with constant 8, so there are
+  uniform families of paths. An arc between the two end points through a suitable point of
+  the n-th graph has to oscillate n times between two fixed levels, so no uniform family
+  of arcs exists.
 points: 60

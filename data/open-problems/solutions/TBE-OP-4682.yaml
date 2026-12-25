@@ -7,9 +7,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SineCube.op4682
 notes: >-
-  A path that fills the Hilbert cube gives a map of the sine curve onto the union of a ray
-  and a Hilbert cube. Each continuum that joins the end of the ray to the cube contains the
-  whole cube, and therefore an indecomposable continuum. The definition of λ-connected in
-  the statement here differs from the one in the source, so the question under the source's
-  definition is not settled by this example.
+  No, for the definition used in the statement here, where any two points must lie in a
+  hereditarily decomposable subcontinuum. A path that fills the Hilbert cube gives a map
+  of the closed topologist's sine curve onto the union of a ray and a Hilbert cube. Each
+  continuum that joins the end of the ray to the cube contains the whole cube, and
+  therefore an indecomposable continuum. Hagopian's definition is different: any two
+  points p and q must lie in a continuum of type λ which is irreducible between p and q.
+  The example does not answer the question for that definition, because the union of the
+  ray and the cube is λ-connected in that sense.
 points: 20

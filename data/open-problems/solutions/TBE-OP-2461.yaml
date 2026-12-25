@@ -10,16 +10,18 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.ThreadPFA.op2461
     forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
     notes: >-
-      Under the Proper Forcing Axiom every connected noncompact manifold in which countable sets
-      have compact closure contains a closed copy of the space of countable ordinals, so in
-      particular every such simply connected surface does. The manifold is the union of an
-      increasing family of open sets indexed by the countable ordinals, and the boundaries of
-      the initial unions form a closed subspace with a perfect map onto a closed unbounded set
-      of countable ordinals. For such spaces the result is a case of theorems of Z. Balogh (On
-      compact Hausdorff spaces of countable tightness, 1989) and D. H. Fremlin. The proof uses
-      the partial order of T. Eisworth and P. Nyikos (First countable, countably compact spaces
-      and the continuum hypothesis), whose conditions are closed bounded sets with countably
-      many promises. The consistency of the axiom is relative to a supercompact cardinal.
+      Yes, under the Proper Forcing Axiom: every connected noncompact manifold in which
+      countable sets have compact closure contains a closed copy of the space of countable
+      ordinals, so in particular every such simply connected surface does. The manifold is the
+      union of an increasing family of open sets indexed by the countable ordinals, and the
+      boundaries of the initial unions form a closed subspace with a perfect map onto a closed
+      unbounded set of countable ordinals. The result is known: Z. Balogh (On compact
+      Hausdorff spaces of countable tightness, Proc. Amer. Math. Soc. 105 (1989) 755-764,
+      Corollary 2.7) proved it for all countably compact noncompact manifolds. The proof uses
+      the partial order of T. Eisworth and P. Nyikos (First countable, countably compact
+      spaces and the continuum hypothesis), whose conditions are closed bounded sets with
+      countably many promises. The consistency of the axiom is relative to a supercompact
+      cardinal.
     points: 30
   - resolution: consistent
     side: consistent_not
@@ -31,12 +33,16 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.TwistedPlane.not_op2461
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.TwistedPlane.diamondConsistent
     notes: >-
-      Under the diamond principle there is a simply connected noncompact surface in which
+      No, under the diamond principle: there is a simply connected noncompact surface in which
       countable sets have compact closure and which has no closed subspace homeomorphic to the
       space of countable ordinals. Outside of a disc the surface is a circle bundle over the
-      long ray, given by a coherent family of angles. For a closed embedding e of the countable
-      ordinals, e(λ) would lie over λ for many limit ordinals λ, and e(ξ) would tend to e(λ) as
-      ξ tends to λ. Diamond guesses the part of e below λ, and the bundle is twisted at λ such
-      that the guessed points do not converge. Under the Proper Forcing Axiom, which is
-      consistent relative to a supercompact cardinal, the answer is positive.
+      long ray, given by a coherent family of angles. For a closed embedding e of the
+      countable ordinals, e(λ) would lie over λ for many limit ordinals λ, and e(ξ) would tend
+      to e(λ) as ξ tends to λ. Diamond guesses the part of e below λ, and the bundle is
+      twisted at λ such that the guessed points do not converge. The construction is close to
+      known ones. P. Nyikos described a circle bundle over the long ray without a copy of the
+      space of countable ordinals under the weaker principle ♣_C, and M. Baillif gave the
+      details (arXiv:2607.05535, 2026). That paper does not discuss simply connected surfaces.
+      Under the Proper Forcing Axiom, which is consistent relative to a supercompact cardinal,
+      the answer is positive.
     points: 30

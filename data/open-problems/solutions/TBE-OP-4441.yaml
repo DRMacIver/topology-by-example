@@ -7,8 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalCountableHausdorff.op4441
 notes: >-
-  There is a countable Hausdorff space R, whose points are finite coherent tables, into
-  which every countable Hausdorff space injects continuously. So for every nondegenerate
-  countable Hausdorff space there is a nonconstant continuous map into R. This answers a
-  question of Iliadis and Tzannes.
+  No. There is a countable Hausdorff space R, whose points are finite coherent tables,
+  into which every countable Hausdorff space injects continuously. So for every
+  nondegenerate countable Hausdorff space there is a nonconstant continuous map into R.
+  This answers a question of Iliadis and Tzannes.
 points: 60
