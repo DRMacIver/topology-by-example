@@ -40,11 +40,17 @@ variable {Λ : Layout M} {κ : ZFSet.{u}}
 structure Setup (Λ : Layout M) (X : ZFSet.{u}) where
   base : Λ.Context X
   end_mem : aleph2In M.carrier ∈ Λ.δ
+  /-- Ambient regular cardinal height parameter for the submodel pair. -/
   θ : ZFSet.{u}
+  /-- First elementary submodel. -/
   K : ZFSet.{u}
+  /-- Second elementary submodel. -/
   N : ZFSet.{u}
+  /-- Ground-model isomorphism from `K` onto `N`. -/
   h : ZFSet.{u}
+  /-- Distinguished ordinal below `ω₂` in `K`. -/
   i : ZFSet.{u}
+  /-- Distinguished ordinal below `ω₂` in `N`, the image of `i` under `h`. -/
   j : ZFSet.{u}
   pair : Pair M.carrier θ K N h i j
   sub : X ⊆ K

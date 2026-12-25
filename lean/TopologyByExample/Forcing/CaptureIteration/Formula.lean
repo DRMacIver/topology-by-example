@@ -33,6 +33,7 @@ open TreePoset
 
 /-- A relation of four arguments described uniformly in all transitive models. -/
 structure Requirement where
+  /-- Predicate evaluated in each transitive model. -/
   test : ∀ (V : Set ZFSet.{u}) [TransitiveModel V],
     ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop
   uniform : Uniform fun V _ ρ ↦ test V (ρ 0) (ρ 1) (ρ 2) (ρ 3)

@@ -916,7 +916,8 @@ private theorem evalLaverNice_sub_of_extends {S : RemapStageData s c P_tag δ}
     exact hno w₀ (hG₀.subset hw₀G1) ⟨z', hG₀.subset hz', hz'w, hz'w₀⟩ hm
 
 set_option maxHeartbeats 800000 in
--- Elaborating `PairTest`/`evalLaverNice` projections across `S'` and `S` exceeds default heartbeats.
+-- Elaborating `PairTest`/`evalLaverNice` projections across `S'` and `S` exceeds default
+-- heartbeats.
 set_option linter.longDeclaration false in
 /-- Every condition `(a, u) ∈ G_x'` has its `evalLaverNice` tree in `K` (hence
 `G_x' ⊆ coupleFanFilter S S' X n N G_x K`). -/

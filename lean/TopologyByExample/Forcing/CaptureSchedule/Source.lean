@@ -39,10 +39,13 @@ open CaptureStart
 
 /-- The original model, vertices and generic preparation giving the plan. -/
 structure Source where
+  /-- Ground countable transitive model. -/
   ground : CTM.{u}
+  /-- Set of vertices from the ground setup. -/
   X : ZFSet.{u}
   setup : Setup ground.carrier X
   tree : ExistsBinarySouslinTreeIn ground.carrier
+  /-- Generic filter for the preparation forcing. -/
   G : Set ZFSet.{u}
   generic : IsGeneric (prep (aleph2In_mem (M := ground.carrier))) G
 

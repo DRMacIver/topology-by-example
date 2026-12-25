@@ -31,6 +31,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {X S m i t x : ZFSet.{u}}
 
 /-- An internal vertex-valued map with Borel coordinate functions. -/
 structure Variable (V : Set ZFSet.{u}) [TransitiveModel V] (X m : ZFSet.{u}) where
+  /-- Internal code for the vertex-valued map. -/
   code : ZFSet.{u}
   mem : code ∈ V
   func : ZFSet.IsFunc (tuples V X m) X code

@@ -61,8 +61,11 @@ end Segment
 
 /-- An internal sequence satisfying the construction requirements all the way to ω₁. -/
 structure Construction (V : Set ZFSet.{u}) [TransitiveModel V] where
+  /-- Bookkeeping plan guiding the transfinite recursion. -/
   plan : Plan V
+  /-- Initial countable forest at stage zero. -/
   base : ZFSet.{u}
+  /-- Transfinite sequence of stage records through `ω₁`. -/
   sequence : ZFSet.{u}
   initial : IsCountableIn V base
   all : Segment plan base sequence (aleph1In V)

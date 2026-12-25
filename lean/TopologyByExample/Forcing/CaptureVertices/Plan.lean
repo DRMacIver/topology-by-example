@@ -81,6 +81,7 @@ private theorem jobs_small (h : CHIn V) : Small V (jobs V) := by
 
 /-- An injection assigning distinct stages to all requests with repetition indices. -/
 structure Schedule (V : Set ZFSet.{u}) [TransitiveModel V] (A : ZFSet.{u}) where
+  /-- Injection assigning a distinct stage to each request-repetition pair. -/
   index : ZFSet.{u}
   mem : index ∈ V
   inj : IsInjection (ZFSet.prod A (aleph1In V)) (aleph1In V) index
@@ -143,11 +144,15 @@ end Schedule
 /-- Independent schedules for vertices and localization, together with a diamond
 sequence guessing sets of finite tuples. -/
 structure Plan (V : Set ZFSet.{u}) [TransitiveModel V] where
+  /-- Schedule of perfect trees for vertex construction. -/
   target : Schedule V (sacksP V)
+  /-- Schedule of localization requests. -/
   job : Schedule V (jobs V)
+  /-- Injection coding finite tuples of perfect trees into `ω₁`. -/
   code : ZFSet.{u}
   code_mem : code ∈ V
   inj : IsInjection (finSeqs (sacksP V)) (aleph1In V) code
+  /-- Diamond sequence guessing subsets of `ω₁`. -/
   guess : ZFSet.{u}
   guess_mem : guess ∈ V
   correct : ∀ A ∈ powersetIn V (aleph1In V),

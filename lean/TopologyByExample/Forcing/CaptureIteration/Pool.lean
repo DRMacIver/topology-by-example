@@ -33,7 +33,9 @@ variable {i j k x e n ξ p q s t E : ZFSet.{u}}
 
 /-- The length of the iteration and its coherent family of guides. -/
 structure Plan (V : Set ZFSet.{u}) [TransitiveModel V] (wide : Bool := false) where
+  /-- Length of the iteration. -/
   κ : ZFSet.{u}
+  /-- Base parameter for the pattern family. -/
   B : ZFSet.{u}
   sys : CapturePatterns.System V κ B wide
   ord : ZFSet.IsOrdinal κ

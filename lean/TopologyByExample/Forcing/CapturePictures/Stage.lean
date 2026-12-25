@@ -39,7 +39,9 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
 structure Stage (P : ForcingPoset M.carrier) (C : ZFSet.{u}) where
   quiet : Quiet P
   name : IsName P.P C
+  /-- Pattern forcing poset in each generic extension. -/
   pattern : ∀ G (hg : IsGeneric P G), ForcingPoset (M.extend _ hg).carrier
+  /-- Target family in each generic extension. -/
   family : ∀ G, IsGeneric P G → ZFSet.{u}
   sound : ∀ G hg, Sound (pattern G hg) (family G hg)
   fixed : ∀ G hg, Quiet (pattern G hg)

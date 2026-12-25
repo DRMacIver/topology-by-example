@@ -35,9 +35,13 @@ open CaptureEvents CapturePatterns
 /-- A countable family of non-overlapping intervals, each with a requested event
 at its upper endpoint. -/
 structure Route (C : Plan V wide) (f i δ T : ZFSet.{u}) where
+  /-- Countable index set for the intervals. -/
   N : ZFSet.{u}
+  /-- Lower endpoint of the indexed interval. -/
   lo : ZFSet.{u} → ZFSet.{u}
+  /-- Upper endpoint of the indexed interval. -/
   hi : ZFSet.{u} → ZFSet.{u}
+  /-- Requested event at the upper endpoint of the indexed interval. -/
   event : ZFSet.{u} → ZFSet.{u}
   index : N ∈ V
   count : IsCountableIn V N
