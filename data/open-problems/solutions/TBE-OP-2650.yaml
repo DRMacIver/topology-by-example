@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2650
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GulkoSplits.op2650
+notes: >-
+  A compact Hausdorff space that splits over the class of Gul'ko compact spaces is Gul'ko
+  compact. Such a space X is Corson compact, by S. P. Gul'ko's theorem that Gul'ko compact
+  spaces are Corson compact and the corresponding result for splitting over Corson compact
+  spaces. One colours the points of X by sets of natural numbers, using their countable
+  supports, so that every closed set of points of one colour has at most continuum many
+  points. Countably many maps to Gul'ko compact spaces split this colouring, countably many
+  more split a colouring that is injective on the fibres of the first maps, and together
+  they separate the points of X. The question was asked by V. V. Tkachuk; the statement was
+  known under V = L (D. Jardón and V. V. Tkachuk).
+points: 60

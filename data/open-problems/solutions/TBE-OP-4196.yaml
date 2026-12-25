@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4196
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofSigma.op4196
+notes: >-
+  The example is a second-countable Hausdorff paratopological group whose associated
+  topological group is Polish. By a Baire category argument it has no countable closed
+  network for a cover by compact sets. The statement uses Nagami's definition of a Lindelöf
+  Σ-space, with a countable closed network. If such spaces are defined as continuous images
+  of closed subspaces of a product of a compact and a separable metrizable space, the answer
+  is trivially yes.
+points: 60

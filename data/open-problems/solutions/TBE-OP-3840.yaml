@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3840
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TuplePoint.op3840
+notes: >-
+  Let M be a set of reals with uncountable complement such that all finite powers of the
+  real line with the points outside M isolated are Lindelöf; such sets are due to
+  Przymusiński and to Okunev and Tamano. The space is the sum of these powers together
+  with one point, whose neighbourhoods are given by the tuples in which every member of a
+  finite set of isolated points occurs. It is a regular Lindelöf space with a weakly
+  uniform base, and it is not first countable. The question is Peregudov's Problem 1
+  (Oxford 2000) in Problems from Topology Proceedings.
+points: 60

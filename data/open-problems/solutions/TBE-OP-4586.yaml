@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4586
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoPseudocompactRegular.op4586
+notes: >-
+  A regular 2-pseudocompact paratopological group is a topological group, and it is
+  precompact. For an extension of two such groups, a common cluster point of a decreasing
+  sequence of nonempty open sets is found first in the quotient and then, by an elementary
+  argument with an ultrafilter, in the kernel. Banakh and Ravsky (arXiv:1003.5343) mention
+  the problem as open in Remark 4.9, but the regular case follows from their results.
+  Every 2-pseudocompact paratopological group is feebly compact (Proposition 3.13), feeble
+  compactness is a three-space property of regular paratopological groups (Lemma 4.7), a
+  regular feebly compact paratopological group is a topological group (Proposition 3.15),
+  and a feebly compact topological group is 2-pseudocompact.
+points: 20

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11559
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterOpens.op11559
+notes: >-
+  The nonempty open sets are the members of an ultrafilter on the real numbers that
+  contains all sets with countable complement. For a map without fixed points there is a
+  finite colouring that changes at every point, so every homeomorphism has a fixed point,
+  and the permutations that move only finitely many points give strong local homogeneity.
+  Compact sets are finite, and 3-cycles that converge to the identity in the compact-open
+  topology have inverses that need not converge. No countable set is dense, so the space
+  is countable dense homogeneous only vacuously. The space is T₁ and not Hausdorff.
+points: 10

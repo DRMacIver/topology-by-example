@@ -27018,7 +27018,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.11 (simplicity criterion), p. 459",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Remains a notable open problem in infinite-dimensional topology and large topological groups.",
+      "status_notes": "V. Uspenskij (On subgroups of minimal topological groups, arXiv:math/0004119) records that the homeomorphism group of the Hilbert cube is known to be simple, which implies the statement.",
       "rank": 837,
       "id": "TBE-OP-0837"
     },
@@ -35784,7 +35784,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.16, p. 432",
       "axioms_or_forcing_note": "ZFC open; would follow immediately if Homeo([0, 1]^omega) were topologically simple.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Topological simplicity of the group is now proved (TBE-OP-0837), and Glasner and Megrelishvili note that it is enough for a positive answer. The deduction, which also uses that Homeo_+([0,1]) is reflexively trivial, is not formalised here.",
       "rank": 1148,
       "id": "TBE-OP-1148"
     },
@@ -56496,7 +56496,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.11, p. 459",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Follows if Homeo([0,1]^N) is topologically simple since it contains Homeo_+([0,1]); remains open.",
+      "status_notes": "Follows if Homeo([0,1]^N) is topologically simple since it contains Homeo_+([0,1]). Topological simplicity is now proved (TBE-OP-0837); the deduction is not formalised here.",
       "rank": 1879,
       "id": "TBE-OP-1879"
     },
@@ -104681,7 +104681,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 79,
       "tier": "B",
-      "statement_prose": "Does there exist an infinite precompact Hausdorff abelian torsion topological group whose weight equals its cardinality and which has no proper dense subgroup?",
+      "statement_prose": "For every infinite cardinal κ, does there exist a precompact Hausdorff abelian torsion topological group of cardinality and weight κ which has no proper dense subgroup?",
       "standing_assumptions": [
         "Infinite precompact Hausdorff abelian torsion group with topWeight G = #G"
       ],
@@ -104692,7 +104692,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 2A.1, p. 326",
       "axioms_or_forcing_note": "Tests the existence of resolvable-free / minimal-density pathologies among totally bounded abelian torsion groups.",
-      "status_notes": "Open in ZFC. Formalization corrected on 2026-12-11 (issue #46). The group has a prescribed infinite cardinality.",
+      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The group has a prescribed infinite cardinality. Comfort and van Mill construct such groups for every strong limit cardinal of countable cofinality, including ℵ₀. The recorded refutation shows that they do not exist for every infinite cardinal; it does not determine the cardinals for which they exist.",
       "rank": 3594,
       "id": "TBE-OP-3594"
     },
@@ -107829,7 +107829,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C62, p. 20",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C62, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 reports that the printed definition of RC-regularity, embedding into an R-closed space with no density requirement, which this statement follows, makes the statement trivially true; this has not been checked here.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems C62, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 reports that the printed definition of RC-regularity, embedding into an R-closed space with no density requirement, which this statement follows, makes the statement trivially true. This is confirmed: it follows from a theorem of A. Dow and J. Porter (Topology Appl. 15 (1983), 45-58). In the survey of Friedler, Girou, Pettey and Porter (Topology Proc. 17 (1992), Question 30) RC-regular asks for a dense embedding, and the question in that sense is not settled by the recorded solution.",
       "rank": 3705,
       "id": "TBE-OP-3705"
     },
@@ -114896,7 +114896,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.26(a), p. 46",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; known for compact and precompact minimal groups, open for general minimal groups.",
+      "status_notes": "The Lean statement uses what Arhangel'skii calls a strong PT-group: continuous real functions extend to the G_δ-closure in the Raikov completion. The recorded refutation is for that property. It does not cover the usual definition, by which the Dieudonné completion is a topological group.",
       "rank": 3957,
       "id": "TBE-OP-3963"
     },
@@ -119760,7 +119760,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.8",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "Open in Lin–Zhang (2015). The Lean statement requires the cosmic subspaces to be regular. The survey defines cosmic spaces by a countable network and assumes only that spaces are Hausdorff; the recorded solution is for the regular reading.",
       "rank": 4129,
       "id": "TBE-OP-4135"
     },
@@ -121186,7 +121186,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.7, p. 42",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; asks whether the Moscow property on G suffices for PT-ness of its square.",
+      "status_notes": "Open in ZFC; asks whether the Moscow property on G suffices for PT-ness of its square. The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The question for PT-groups, defined by a group structure on the Dieudonné completion, is not settled by the recorded solution.",
       "rank": 4180,
       "id": "TBE-OP-4186"
     },
@@ -121213,7 +121213,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.8, p. 42",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; basic permanence question for PT-groups.",
+      "status_notes": "Open in ZFC; basic permanence question for PT-groups. The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The question for PT-groups, defined by a group structure on the Dieudonné completion, is not settled by the recorded solution.",
       "rank": 4181,
       "id": "TBE-OP-4187"
     },
@@ -126451,7 +126451,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.9(2)",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected on 2026-12-09: added Lin–Zhang's standing [T2Space X] hypothesis.",
+      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected on 2026-12-09: added Lin–Zhang's standing [T2Space X] hypothesis. The Lean statement requires the ℵ₀-subspaces to be regular. The survey defines ℵ₀-spaces by a countable k-network and assumes only that spaces are Hausdorff; the question in that sense is not settled by the recorded solution.",
       "rank": 4366,
       "id": "TBE-OP-4372"
     },
@@ -126564,7 +126564,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.9(1)",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected on 2026-12-09: added Lin–Zhang's standing [T2Space X] hypothesis.",
+      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected on 2026-12-09: added Lin–Zhang's standing [T2Space X] hypothesis. The Lean statement requires the ℵ₀-subspaces to be regular. The survey defines ℵ₀-spaces by a countable k-network and assumes only that spaces are Hausdorff; the question in that sense is not settled by the recorded solution.",
       "rank": 4370,
       "id": "TBE-OP-4376"
     },
@@ -128165,7 +128165,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Tkachenko, Paratopological and Semitopological Groups Versus Topological Groups, Problem 6.15, p. 856",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Extends Uspenskij's theorem for Lindelöf Sigma topological groups to Hausdorff paratopological groups.",
+      "status_notes": "Extends Uspenskij's theorem for Lindelöf Sigma topological groups to Hausdorff paratopological groups. The Lean statement defines Lindelöf Σ-spaces as continuous images of closed subspaces of products of a compact and a separable metrizable space, and the recorded refutation is for that definition. It does not cover the definition by a cover by compact sets with a countable closed network, which is equivalent for regular spaces and stronger in general.",
       "rank": 4427,
       "id": "TBE-OP-4433"
     },
@@ -131118,7 +131118,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.10(1)",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "Open in Lin–Zhang (2015). The Lean statement requires the cosmic subspaces to be regular. The survey defines cosmic spaces by a countable network and assumes only that spaces are Hausdorff; the recorded solution is for the regular reading.",
       "rank": 4533,
       "id": "TBE-OP-4556"
     },
@@ -131174,7 +131174,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.2",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "Open in Lin–Zhang (2015). The survey assumes that all spaces are Hausdorff, which the Lean statement omits; the question in that sense is not settled by the recorded solution.",
       "rank": 4535,
       "id": "TBE-OP-4558"
     },
@@ -131784,7 +131784,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 6.22(b), p. 30",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; companion to Arhangel'skii Problem 6.22(a).",
+      "status_notes": "Open in ZFC; companion to Arhangel'skii Problem 6.22(a). The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The question for PT-groups, defined by a group structure on the Dieudonné completion, is not settled by the recorded solution.",
       "rank": 4557,
       "id": "TBE-OP-4580"
     },
@@ -133551,7 +133551,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems J6, p. 38",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems J6, p. 38; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Listed in Pearl (2003), Contributed Problems J6, p. 38, with a solution by P. von Rosenberg for spaces of finite covering dimension. This implies the statement, because the covering dimension of a normal space is at most its large inductive dimension.",
       "rank": 4620,
       "id": "TBE-OP-4645"
     },
