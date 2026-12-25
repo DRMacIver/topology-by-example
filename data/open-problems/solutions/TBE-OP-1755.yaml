@@ -9,9 +9,12 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.WeightTower.not_op1755_of_ch
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  Give n the weight 1/(n+1). The sets of weight at most 1 form a closed subset of the Cantor
-  space, hence a continuous image of it, and the sets of all x whose image omits n form a
-  clopen cover without a γ-subsequence. Under the Continuum Hypothesis a tower of length ω₁
-  of sets of infinite weight shows that it is a τ*-cover. The question is Problem 7.7 of B.
-  Tsaban's chapter in Open Problems in Topology II.
+  No, under the Continuum Hypothesis. Give n the weight 1/(n+1). The sets of weight at
+  most 1 form a closed subset K of the Cantor space, so there is a continuous map f of the
+  Cantor space onto K. The sets U_n of all x with n not in f(x) are clopen. Every infinite
+  set of indices contains an infinite member of K, so no subsequence of the U_n is a
+  γ-cover. Under the Continuum Hypothesis a tower of length ω₁ of sets of infinite weight
+  shows that the U_n form a τ*-cover. The question is Problem 7.7 of B. Tsaban's chapter
+  in Open Problems in Topology II. This does not settle whether a positive answer is
+  consistent.
 points: 30

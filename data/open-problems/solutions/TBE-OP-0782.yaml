@@ -9,10 +9,11 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialOrders.op0782_of_ch
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  Under the Continuum Hypothesis there is, for every ordinal α ≤ ω₁, a scattered compact
-  Hausdorff sequential space of sequential order α. For countable successor ordinals one
-  starts with a well-founded tree whose root has rank α and adds limits for all countable
-  sets in ω₁ steps; for limit ordinals one takes the one-point compactification of the sum
-  of the spaces of smaller successor orders. The result is due to A. Baškirov (1974) and V.
-  Kannan (1979). The question asks for a proof in ZFC, which is not given here.
+  Yes, under the Continuum Hypothesis: for every ordinal α ≤ ω₁ there is a scattered
+  compact Hausdorff sequential space of sequential order α. For countable successor
+  ordinals one starts with a well-founded tree whose root has rank α and adds limits for
+  all countable sets in ω₁ steps; for limit ordinals one takes the one-point
+  compactification of the sum of the spaces of smaller successor orders. The result is due
+  to A. Baškirov (1974) and V. Kannan (1979). The question asks for a proof in ZFC, which
+  is not given here.
 points: 90

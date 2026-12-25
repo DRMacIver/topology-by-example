@@ -23,9 +23,10 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.PointOpenType.not_op1317_of_diamond
     forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
     notes: >-
-      Under the diamond principle there is an infinite set of reals on which the second player
-      of the Rothberger game wins in ω² + 1 innings and in no smaller number. The set is
-      constructed from a tree of closed sets, with points on the branches of a ladder system
-      that guesses. It has the Rothberger property, and it refutes the conjectured upper bound
-      for the Rothberger spectrum of the real line.
+      No, under the diamond principle: there is an infinite set of reals on which the second
+      player of the Rothberger game wins in ω² + 1 innings and in no smaller number. The set
+      is constructed from a tree of closed sets, with points on the branches of a ladder
+      system that guesses. It has the Rothberger property, and it refutes the conjectured
+      upper bound for the Rothberger spectrum of the real line. With the first award, both
+      answers are consistent with ZFC.
     points: 30

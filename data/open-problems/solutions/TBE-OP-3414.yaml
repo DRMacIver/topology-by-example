@@ -9,10 +9,10 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.ZeroSubspaces.op3414_of_ch
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  Under CH there is a continuous homogeneous polynomial of degree 2 on the complex Banach
-  space l_1(c) such that every linear subspace on which it vanishes is separable. It is
-  given by a generic colouring of the pairs of countable ordinals. A. Aviles and S.
-  Todorcevic (Zero subspaces of polynomials on l_1(Gamma), J. Math. Anal. Appl. 350 (2009),
-  427-435) have such a polynomial on l_1(omega_1) without additional axioms. Whether ZFC
-  alone suffices for l_1(c) is not treated.
+  Yes, under CH: there is a continuous homogeneous polynomial of degree 2 on the complex
+  Banach space l_1(c) such that every linear subspace on which it vanishes is separable.
+  It is given by a generic colouring of the pairs of countable ordinals. A. Aviles and S.
+  Todorcevic (Zero subspaces of polynomials on l_1(Gamma), J. Math. Anal. Appl. 350
+  (2009), 427-435) have such a polynomial on l_1(omega_1) without additional axioms. This
+  does not settle whether ZFC alone suffices for l_1(c).
 points: 30

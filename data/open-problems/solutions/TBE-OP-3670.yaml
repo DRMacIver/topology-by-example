@@ -9,11 +9,11 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentTree.not_op3670_of_ch
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  If 2^aleph_1 > c, in particular under CH, there is a regular T1 pseudoradial space with a
-  countable dense set and at least 2^aleph_1 points, so the closure bound |cl A| <= 2^|A|
-  fails for a countable set A. The points are countably many isolated points, the nodes of
-  the tree of 0-1-sequences of countable length and its branches of length omega_1. A. Dow
-  and I. Juhasz (On the cardinality of separable pseudoradial spaces, arXiv:2012.02751)
-  proved the failure assuming c <= aleph_2. A positive answer in some model is not treated
-  here.
+  No, if 2^aleph_1 > c, in particular under CH: there is a regular T1 pseudoradial space
+  with a countable dense set and at least 2^aleph_1 points, so the closure bound |cl A| <=
+  2^|A| fails for a countable set A. The points are countably many isolated points, the
+  nodes of the tree of 0-1-sequences of countable length and its branches of length
+  omega_1. A. Dow and I. Juhasz (On the cardinality of separable pseudoradial spaces,
+  arXiv:2012.02751) proved the failure assuming c <= aleph_2. This does not settle whether
+  a positive answer is consistent.
 points: 30

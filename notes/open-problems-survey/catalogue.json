@@ -40587,7 +40587,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Conjecture 2, p. 80",
       "axioms_or_forcing_note": "ZFC conjecture; matches both Borel's Conjecture and CH (Baldwin).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 2, p. 80).",
+      "status_notes": "Independent of ZFC: true under Borel's conjecture and false under the diamond principle. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 2, p. 80).",
       "rank": 1317,
       "id": "TBE-OP-1317"
     },
@@ -77069,7 +77069,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 7.10, p. 99",
       "axioms_or_forcing_note": "ZFC equivalence problem; positive under Near Coherence of Filters (Zdomskyy).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.10, p. 99). Lean statement corrected 2026-12-09 (reported in issue #46): the right-hand side quantified over all large open covers, including uncountable ones, while omega-groupable covers are countable, so (for X = [0, 1]) the statement was refutable for that reason; it now quantifies over countable large covers. A separate point from an earlier scan remains: the encoding of omega-groupability (a disjunct allowing every piece to cover the space, and the reading of Tsaban's notation) has not been checked against the source.",
+      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.10, p. 99). Lean statement corrected 2026-12-09 (reported in issue #46): the right-hand side quantified over all large open covers, including uncountable ones, while omega-groupable covers are countable, so (for X = [0, 1]) the statement was refutable for that reason; it now quantifies over countable large covers. The encoding of ω-groupability was checked on 2026-12-25 against Definition 7.8 of arXiv:math/0609601: covers all of whose pieces cover the space are Tsaban's multifinite covers. The source removes X from the family of unions, so the Lean condition is slightly stronger than the source's.",
       "rank": 2609,
       "id": "TBE-OP-2609"
     },
@@ -100051,7 +100051,7 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section j-6, p. 424",
-      "axioms_or_forcing_note": "Open in ZFC; arbitrary topological spaces can have infinite successor point-open type, whereas for subsets of R no successor point-open type is known.",
+      "axioms_or_forcing_note": "Open in ZFC; arbitrary topological spaces can have infinite successor point-open type, whereas for subsets of R no successor point-open type was known when the question was asked. Under the diamond principle there is an infinite set of reals of type ω² + 1; see the solution record.",
       "status_notes": "Open in ZFC as of 2026.",
       "rank": 3428,
       "id": "TBE-OP-3428"
@@ -100608,7 +100608,7 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem A16 (1st printing), p. 105",
-      "axioms_or_forcing_note": "Consistency / ZFC (ruled out under V = L; consistency of existence open)",
+      "axioms_or_forcing_note": "Such spaces exist under CH (Fedorchuk 1975) and under the diamond principle. Rudin's list prints the remark 'No if V = L', which conflicts with this, since V = L implies the diamond principle. Existence in ZFC is not settled by the recorded solution.",
       "status_notes": "Open as of 2026. Asks for a crowded compact Hausdorff space containing no crowded zero-dimensional closed subspace.",
       "rank": 3448,
       "id": "TBE-OP-3448"
