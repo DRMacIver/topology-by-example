@@ -7,13 +7,13 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TrefoilMembrane.op4698
 notes: >-
-  There is a compact metrizable absolute retract with a point which is not pointed. In the
-  sphere |X|^2 + |Y|^2 = 2 of the complex plane take a solid torus around the trefoil knot
-  Y^2 = X^3, and remove the open cell which remains of its interior after cutting along one
-  meridian disc. The remaining set M is a retract of the sphere without the centre of the
-  cell, so it is an absolute retract, and it contains only one point p of the knot. If p
-  were pointed, the loop X = 0 could be deformed in the complement of the knot into a small
-  neighbourhood of p. But the polynomials z^3 - 3Xz + 2Y have a continuous root near p, and
-  by the homotopy lifting property they would then have one along the loop, that is, there
-  would be a continuous cube root on the circle.
+  No. There is a compact metrizable absolute retract with a point which is not pointed. In
+  the sphere |X|^2 + |Y|^2 = 2 of the complex plane take a solid torus around the trefoil
+  knot Y^2 = X^3, and remove the open cell which remains of its interior after cutting
+  along one meridian disc. The remaining set M is a retract of the sphere without the
+  centre of the cell, so it is an absolute retract, and it contains only one point p of
+  the knot. If p were pointed, the loop X = 0 could be deformed in the complement of the
+  knot into a small neighbourhood of p. But the polynomials z^3 - 3Xz + 2Y have a
+  continuous root near p, and by the homotopy lifting property they would then have one
+  along the loop, that is, there would be a continuous cube root on the circle.
 points: 20

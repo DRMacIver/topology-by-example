@@ -7,9 +7,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.WobblingLines.op0703
 notes: >-
-  The set A in R^3 consists of the points (u,t) with t irrational and u - v(t) not in Q^2,
-  where v is continuous at irrational t and oscillates over a small square at every rational
-  t. A has covering dimension 1, and by the Baire category theorem every closed set disjoint
-  from A that meets all irrational levels in (0,1) contains a square, so it has dimension at
-  least 2. Hence no one-dimensional continuum outside A joins the two chosen points.
+  No, already for n = 3: there is a one-dimensional set A in ℝ³ and two points outside A
+  that lie on no one-dimensional continuum disjoint from A. The set A in R^3 consists of
+  the points (u,t) with t irrational and u - v(t) not in Q^2, where v is continuous at
+  irrational t and oscillates over a small square at every rational t. A has covering
+  dimension 1, and by the Baire category theorem every closed set disjoint from A that
+  meets all irrational levels in (0,1) contains a square, so it has dimension at least 2.
+  Hence no one-dimensional continuum outside A joins the two chosen points. The example
+  does not settle dimensions n > 3.
 points: 180

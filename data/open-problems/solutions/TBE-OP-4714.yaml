@@ -7,8 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalKernel.op4714
 notes: >-
-  For a limit ordinal α < τ⁺ there is a universal space for the class of T₀-spaces of weight
-  at most τ all of whose points have dimension less than α. The well-ordered set of type α
-  with the topology of upper sets belongs to the class and gives the lower bound for the
-  transfinite dimension of the universal space.
+  Yes. For every infinite cardinal τ and nonzero limit ordinal α < τ⁺ there is a T₀-space
+  of weight at most τ, of transfinite small inductive dimension α and with empty
+  dimensional kernel, that contains a copy of every such space. It is built from
+  representatives of all T₀-spaces of weight at most τ in which every point has dimension
+  less than α. The well-ordered set of type α with the topology of upper sets is one of
+  them and gives the lower bound α.
 points: 20

@@ -19,8 +19,8 @@ component, so no nondegenerate continuum satisfies the condition for the class o
 countably many components. We apply this to the pseudo-arc.
 
 Repetitions are not essential, since each of the two sets can be enlarged by a point. The argument
-says nothing about the version of the question in which each single intersection `F i ∩ F j` is required to have countably many
-components.
+says nothing about the version of the question in which each single intersection
+`F i ∩ F j` is required to have countably many components.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-1177
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-25"
 contributor: "Deklan Webster"
 github: deklanw
@@ -7,7 +8,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallInd.op1177
 notes: >-
-  For compact Hausdorff X, Y with ind at most 1 we have ind(X x Y) at most 2. The boundary
-  of a rectangle is a union of two closed sets of dimension at most 1 whose intersection is
-  zero-dimensional, and such a union has dimension at most 1.
+  No. If X and Y are compact Hausdorff spaces with ind at most 1, then ind(X × Y) is at
+  most 2. The boundary of a small rectangle is a union of two closed sets of dimension at
+  most 1 whose intersection is zero-dimensional, and in a compact Hausdorff space such a
+  union has dimension at most 1. The result is published: V. A. Chatyrko and K. L. Kozlov,
+  Comment. Math. Univ. Carolin. 41 (2000) 597-603, Corollary 9, who say that their bound
+  for products of one-dimensional compact spaces coincides with one of I. K. Lifanov
+  (1968). Their Question B asks the same for regular T₁ spaces that need not be compact;
+  this proof does not settle that.
 points: 60

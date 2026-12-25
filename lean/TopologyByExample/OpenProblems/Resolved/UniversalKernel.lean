@@ -23,7 +23,7 @@ which the dimension is equal to `α`. Let `τ` be an infinite cardinal.
 * For each limit ordinal `α < τ⁺` there is a universal space for the `T₀`-spaces of weight at most
   `τ`, of transfinite dimension `α` and with empty kernel.
 
-This answers questions of Georgiou, Iliadis, Megaritis and Prinos.
+This answers questions of Megaritis.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

@@ -9,8 +9,8 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SumThreshold.op4459
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  Under the Continuum Hypothesis there is, for each m ≥ 2, one compact Hausdorff space that
-  works for both ind and Ind. It is a cube of dimension m with blocks attached at the points
-  of a set that is built by a recursion of length ω₁ and meets all closed sets separating
-  the cube. Whether such spaces exist in ZFC alone is not decided here.
+  Yes, under the Continuum Hypothesis. For each m ≥ 2 there is one compact Hausdorff space
+  that works for both ind and Ind. It is a cube of dimension m with blocks attached at the
+  points of a set that is built by a recursion of length ω₁ and meets all closed sets
+  separating the cube. Whether such spaces exist in ZFC alone is not decided here.
 points: 30

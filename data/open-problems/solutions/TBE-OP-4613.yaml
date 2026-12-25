@@ -7,7 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalPairs.op4613
 notes: >-
-  A factorization theorem of Mardešić type is applied to the disjoint sum of a set of
-  representatives of all pairs (Q, X) with X a Tychonoff space of bounded weight and bounded
-  relative dimension. The factor contains a copy of every such pair, and it is compact.
+  Yes. For every natural number n and infinite cardinal κ there is a pair (Q_T, T), with T
+  Tychonoff (indeed compact Hausdorff) of weight at most κ and dim(Q_T, T) ≤ n, such that
+  every pair (Q, X) of the class has an embedding of X into T that carries Q into Q_T. A
+  factorization theorem of Mardešić type is applied to the disjoint sum of a set of
+  representatives of all such pairs.
 points: 20

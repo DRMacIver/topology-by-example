@@ -7,6 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudoArcRetract.op1663
 notes: >-
-  Relative lifting of maps through lattice walks in hereditarily indecomposable compacta,
-  using folds of graphs, and a retraction obtained from an approximate inverse limit.
+  Yes. The pseudo-arc P is a retract of every hereditarily indecomposable metric continuum
+  X that contains it. P has maps onto the interval with arbitrarily small fibres that send
+  two fixed points to the end points. These maps are extended to X one after another, so
+  that successive maps factor approximately through the same piecewise linear walks on an
+  interval; this uses that two subcontinua of X which meet are nested. The extended maps
+  determine a retraction of X onto P. Metrizability of X is not used.
 points: 60

@@ -7,11 +7,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.StarProduct.op4495
 notes: >-
-  Counterexample: X is the cube of dimension five, Q is the set of points which for every i
-  have at most two coordinates that are odd multiples of 2^(-i), and the second factor is
-  the real line. Then dim*(Q, X) is at most 2 and dim* of the line is 1. A bound of 3 for
-  the product would give covering dimension at most 3 for Q, because an open set containing
-  Q embeds as a closed subset of X times the line. By the theorem on essential partitions of
-  a cube and Sierpinski's theorem on countable closed partitions of continua, the covering
-  dimension of Q is at least 4.
+  No. Counterexample: X is the cube of dimension five, Q is the set of points which for
+  every i have at most two coordinates that are odd multiples of 2^(-i), and the second
+  factor is the real line. Then dim*(Q, X) is at most 2 and dim* of the line is 1. A bound
+  of 3 for the product would give covering dimension at most 3 for Q, because an open set
+  containing Q embeds as a closed subset of X times the line. By the theorem on essential
+  partitions of a cube and Sierpinski's theorem on countable closed partitions of
+  continua, the covering dimension of Q is at least 4. The second factor is not compact,
+  and the proof uses this; the example does not settle the case of two compact factors.
 points: 60

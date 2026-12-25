@@ -7,8 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalKernel.op4713
 notes: >-
-  For every natural number n and every infinite cardinal τ there is a T₀-space of weight at
-  most τ that has small inductive dimension exactly n at each of its points and contains a
-  copy of every T₀-space of weight at most τ and dimension at most n. So it is universal for
-  the spaces with full dimensional kernel and for those with dense dimensional kernel.
+  Yes. For every natural number n and every infinite cardinal τ there is a T₀-space of
+  weight at most τ that has small inductive dimension exactly n at each of its points and
+  contains a copy of every T₀-space of weight at most τ and dimension at most n. So it is
+  universal for the spaces with full dimensional kernel and for those with dense
+  dimensional kernel.
 points: 20

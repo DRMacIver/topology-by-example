@@ -13132,7 +13132,7 @@
       "source_id": "qagt-v40n1-p1-chatyrko",
       "locator": "Question 1.1, p. 2",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 40(1) (2022).",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 348,
       "id": "TBE-OP-0348"
     },
@@ -17380,8 +17380,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 191, p. 393",
-      "axioms_or_forcing_note": "ZFC open problem; an affirmative answer implies Houston Problem 190.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC problem; an affirmative answer implies Houston Problem 190.",
+      "status_notes": "Resolved in ZFC (no); see the solution record. The same set refutes TBE-OP-0703.",
       "rank": 497,
       "id": "TBE-OP-0497"
     },
@@ -23220,8 +23220,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 190, p. 393",
-      "axioms_or_forcing_note": "ZFC open problem in classical Euclidean dimension theory; implied by an affirmative answer to Houston Problem 191.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC problem in classical Euclidean dimension theory; implied by an affirmative answer to Houston Problem 191.",
+      "status_notes": "Resolved in ZFC (no); see the solution record. The same set refutes TBE-OP-0497.",
       "rank": 703,
       "id": "TBE-OP-0703"
     },
@@ -36602,8 +36602,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 13, p. 630",
-      "axioms_or_forcing_note": "ZFC open; Filippov built compacta with ind(X) = 1, ind(Y) = 2, and ind(X x Y) >= 4",
-      "status_notes": "Open in ZFC; tests the smallest possible failure of subadditivity of ind on products of compacta.",
+      "axioms_or_forcing_note": "ZFC. Filippov built compacta with ind(X) = 1, ind(Y) = 2 and ind(X x Y) = 4.",
+      "status_notes": "Resolved in ZFC: no. V. A. Chatyrko and K. L. Kozlov (Comment. Math. Univ. Carolin. 41 (2000) 597-603), Corollary 9, gives ind(X x Y) <= 2 for compact X, Y with ind = 1. The question for regular T1 spaces (their Question B) is not settled by this.",
       "rank": 1177,
       "id": "TBE-OP-1177"
     },
@@ -50364,7 +50364,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem G9, p. 115",
       "axioms_or_forcing_note": "ZFC (Cornette proved every subcontinuum of the pseudo-arc is a retract of it)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether the pseudo-arc is a retract of every hereditarily indecomposable continuum containing it.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 1663,
       "id": "TBE-OP-1663"
     },
@@ -106598,7 +106598,7 @@
       "source_id": "qagt-v40n1-p1-chatyrko",
       "locator": "Question 2.7(a), p. 3",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; posed in QAGT 40(1) (2022).",
+      "status_notes": "Resolved in ZFC (no); see the solution record.",
       "rank": 3663,
       "id": "TBE-OP-3663"
     },
@@ -116428,8 +116428,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), p. 628",
-      "axioms_or_forcing_note": "ZFC (Chatyrko and Fedorchuk built a compactum with dim = 1 < Dg = 2 < ind = Ind = 3, but no compactum with ind < Dg is known).",
-      "status_notes": "Open in ZFC as of 2026. The inequality dim <= Dg <= Ind holds on all compact Hausdorff spaces, while the relation between ind and Dg remains unresolved.",
+      "axioms_or_forcing_note": "ZFC (Chatyrko and Fedorchuk built a compactum with dim = 1 < Dg = 2 < ind = Ind = 3).",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 4011,
       "id": "TBE-OP-4017"
     },
@@ -128851,7 +128851,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 9, p. 628",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Consistent: yes under CH. It is open whether ZFC proves it.",
       "rank": 4452,
       "id": "TBE-OP-4458"
     },
@@ -128878,7 +128878,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 9, p. 628",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026. The parameter FST(ind, X) controls product bounds for ind, but realizing arbitrary finite thresholds m > 1 remains open.",
+      "status_notes": "Consistent: yes under CH. It is open whether ZFC proves it.",
       "rank": 4453,
       "id": "TBE-OP-4459"
     },
@@ -129847,7 +129847,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 8.1, p. 15",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open for arbitrary normal spaces; proved for hereditarily normal spaces (Theorem 7.4) and when K-Ind(X) = 0 (Proposition 8.1). Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Krzempek, On dimensions modulo a compact metric ANR and modulo a simplicial complex, arXiv:1203.4581 (2012), Topology Appl. 159 (2012); full text audited; not yet formalised here.",
+      "status_notes": "Refuted for arbitrary normal spaces; proved for hereditarily normal spaces (Theorem 7.4) and when K-Ind(X) = 0 (Proposition 8.1). Literature check 2026-12-09: reported resolved (no, in ZFC) by J. Krzempek, On dimensions modulo a compact metric ANR and modulo a simplicial complex, arXiv:1203.4581 (2012), Topology Appl. 159 (2012); full text audited; formalised here.",
       "rank": 4488,
       "id": "TBE-OP-4494"
     },
@@ -129876,7 +129876,7 @@
       "source_id": "qagt-v29n1-p17-georgiou",
       "locator": "Question 3, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Resolved in ZFC (no); see the solution record.",
       "rank": 4489,
       "id": "TBE-OP-4495"
     },
@@ -132701,7 +132701,7 @@
       "source_id": "qagt-v29n1-p17-georgiou",
       "locator": "Question 1, p. 12",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 4590,
       "id": "TBE-OP-4613"
     },
@@ -132730,7 +132730,7 @@
       "source_id": "qagt-v29n1-p17-georgiou",
       "locator": "Question 2, p. 12",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 4591,
       "id": "TBE-OP-4614"
     },
@@ -135030,8 +135030,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems O1, p. 45",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems O1, p. 45; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Resolved in ZFC (no); see the solution record.",
       "rank": 4673,
       "id": "TBE-OP-4698"
     },
@@ -135363,7 +135363,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 2.1, p. 8",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open for arbitrary normal spaces; proved for hereditarily normal spaces (Theorem 2.12).",
+      "status_notes": "Refuted for arbitrary normal spaces; proved for hereditarily normal spaces (Theorem 2.12).",
       "rank": 4685,
       "id": "TBE-OP-4710"
     },
@@ -135448,7 +135448,7 @@
       "source_id": "qagt-v35n2-p77-megaritis",
       "locator": "Question 5.3(1), p. 85",
       "axioms_or_forcing_note": "ZFC. For separable metrizable spaces the Menger universal n-dimensional space works (Proposition 5.2).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 4688,
       "id": "TBE-OP-4713"
     },
@@ -135476,7 +135476,7 @@
       "source_id": "qagt-v35n2-p77-megaritis",
       "locator": "Question 5.4, p. 85",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-18 (reported in issue #46): α was unbounded, and every T₀ space of countable weight with a transfinite ind is reported to have ind < ω₁, so for τ = ℵ₀ and α = ω₁ no space qualified and the statement failed; α is now required to be below τ⁺, the bound under which the classes of weight at most τ can be nonempty. The bound has not been checked against the source.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record. Lean statement corrected 2026-12-18 (reported in issue #46): α was unbounded, and every T₀ space of countable weight with a transfinite ind is reported to have ind < ω₁, so for τ = ℵ₀ and α = ω₁ no space qualified and the statement failed; α is now required to be below τ⁺, the bound under which the classes of weight at most τ can be nonempty. The bound has not been checked against the source.",
       "rank": 4689,
       "id": "TBE-OP-4714"
     },
@@ -136171,7 +136171,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.9, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. V. Fedorchuk, Dimensions K-Ind and L-Ind. Some answers, Topology Appl. 158(12) (2011) 1493-1502, DOI 10.1016/j.topol.2011.05.021 (I-c = tr-I-c = disconnected complexes, class of all spaces; read via zbMATH/MaRDI review); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 4714,
       "id": "TBE-OP-4739"
     },
@@ -136198,7 +136198,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 9.7, p. 21",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC. Lean statement corrected 2026-12-18 (reported in issue #46): the question asks for an equality of classes, but the Lean statement asked only whether every I-complex lies in some I^{(0,n)}-c, an inclusion that the issue reports follows from a countable topological sum (not formalised here). It now asks for the equality. The printed wording has not been rechecked here.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record. Lean statement corrected 2026-12-18 (reported in issue #46): the question asks for an equality of classes, but the Lean statement asked only whether every I-complex lies in some I^{(0,n)}-c, an inclusion that the issue reports follows from a countable topological sum (not formalised here). It now asks for the equality. The printed wording has not been rechecked here.",
       "rank": 4715,
       "id": "TBE-OP-4740"
     },
@@ -136225,7 +136225,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.12, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes. No solution is recorded yet.",
       "rank": 4716,
       "id": "TBE-OP-4741"
     },
@@ -136252,7 +136252,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 9.6, p. 20",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC. Lean statement corrected 2026-12-18 (reported in issue #46): the question asks for an equality of classes, but the Lean statement asked only whether every I-polyhedron lies in some I^{(0,n)}-p, an inclusion that the issue reports follows from a countable topological sum (if spaces X_n with L-Ind(X_n) = 0 had Ind(X_n) > n, their sum would have L-Ind 0 and infinite Ind; not formalised here). It now asks for the equality. The printed wording has not been rechecked here.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record. Lean statement corrected 2026-12-18 (reported in issue #46): the question asks for an equality of classes, but the Lean statement asked only whether every I-polyhedron lies in some I^{(0,n)}-p, an inclusion that the issue reports follows from a countable topological sum (if spaces X_n with L-Ind(X_n) = 0 had Ind(X_n) > n, their sum would have L-Ind 0 and infinite Ind; not formalised here). It now asks for the equality. The printed wording has not been rechecked here.",
       "rank": 4717,
       "id": "TBE-OP-4742"
     },
@@ -136279,7 +136279,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.10, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes. No solution is recorded yet.",
       "rank": 4718,
       "id": "TBE-OP-4743"
     },
@@ -136306,7 +136306,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.13, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes. No solution is recorded yet.",
       "rank": 4719,
       "id": "TBE-OP-4744"
     },
@@ -136389,7 +136389,7 @@
       "source_id": "qagt-v35n2-p77-megaritis",
       "locator": "Question 5.3(2), p. 85",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 4722,
       "id": "TBE-OP-4747"
     },
@@ -136837,7 +136837,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 9.5, p. 20",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean and EfdClass.lean (TBE-OP-4739 and related); the answer is no. No solution is recorded yet.",
       "rank": 4738,
       "id": "TBE-OP-4769"
     },
@@ -136864,7 +136864,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.6, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 4739,
       "id": "TBE-OP-4770"
     },
@@ -136891,7 +136891,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.7, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Resolved in ZFC (yes); see the solution record.",
       "rank": 4740,
       "id": "TBE-OP-4771"
     },
@@ -136918,7 +136918,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 3.5, p. 12",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Follows from lemmas in OpenProblems/Resolved/IPolyhedra.lean (TBE-OP-4739 and related); the answer is yes. No solution is recorded yet.",
       "rank": 4741,
       "id": "TBE-OP-4772"
     },

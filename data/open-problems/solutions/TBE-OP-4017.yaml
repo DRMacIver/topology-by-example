@@ -7,7 +7,7 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallDegree.op4017
 notes: >-
-  There is a compact Hausdorff space with small inductive dimension at most two whose
+  Yes. There is a compact Hausdorff space with small inductive dimension at most two whose
   Brouwer Dimensionsgrad is greater than two. Two closed sets of a compact metrizable
   quotient of the interval cannot be separated without separating the points of some fibre
   in a prescribed way. To the product of this quotient and the interval, many sequences of
