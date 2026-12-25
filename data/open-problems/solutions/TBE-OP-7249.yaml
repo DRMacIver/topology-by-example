@@ -7,8 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidBing.op7249
 notes: >-
-  The set of isolated points of Bing's Example H (R. H. Bing, 1951) is replaced by a rigid
-  tree of finite sequences whose nodes carry ultrafilters with distinct sets of images.
-  The space is perfectly normal, contains Example H as a closed subspace, so it is not
-  fully normal, and is rigid because the tree is open and dense.
+  Yes. The set of isolated points of Bing's Example H (R. H. Bing, 1951) is replaced by a
+  rigid tree of finite sequences whose nodes carry ultrafilters with distinct sets of
+  images. The space is perfectly normal and contains Example H as a closed subspace, so it
+  is not fully normal. An autohomeomorphism fixes every node that it maps to a node, and
+  the tree is open and dense, so the space is rigid.
 points: 30

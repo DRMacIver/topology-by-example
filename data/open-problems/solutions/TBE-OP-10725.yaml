@@ -7,7 +7,7 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidSubset.op10725
 notes: >-
-  Let L be a rigid dense set of reals that contains the rationals and the range of a
+  Yes. Let L be a rigid dense set of reals that contains the rationals and the range of a
   strictly increasing left-continuous unbounded function with a jump at every rational
   number, and take the final segments of L without a least element as open sets.
   Homeomorphisms are order automorphisms, hence trivial. Two points are joined by an

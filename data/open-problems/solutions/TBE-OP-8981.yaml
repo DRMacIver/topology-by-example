@@ -7,8 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeSeparable.op8981
 notes: >-
-  On a well-ordered set of large cardinality call a set open if below each of its points
-  it misses only finitely many points. In every subset D the points that have only
+  Yes. On a well-ordered set of large cardinality call a set open if below each of its
+  points it misses only finitely many points. In every subset D the points that have only
   finitely many predecessors in D form a countable dense subset of D, so the space is
   hereditarily separable whatever its cardinality. The space is T₁ but not Hausdorff; a
   separable Hausdorff space has at most 2^𝔠 points.

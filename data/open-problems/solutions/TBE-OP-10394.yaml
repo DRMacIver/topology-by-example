@@ -7,8 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.InjectiveLayers.op10394
 notes: >-
-  Let B be a set of cardinality ℵ₂ that contains the natural numbers and let A be a larger
-  set. The space consists of all functions from A to B, where a neighbourhood of a
+  Yes. Let B be a set of cardinality ℵ₂ that contains the natural numbers and let A be a
+  larger set. The space consists of all functions from A to B, where a neighbourhood of a
   function is determined by countably many of its values; it is a zero-dimensional
   realcompact P-space. For each natural number n the functions that are injective outside
   the fibre of n form a closed set. These sets are pairwise disjoint, and a recursion of

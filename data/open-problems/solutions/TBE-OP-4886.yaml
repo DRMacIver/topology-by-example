@@ -10,11 +10,12 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.MeasurableIndependence.op4886_of_noUniverse
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
     notes: >-
-      If there is no Grothendieck universe, then there is no measurable cardinal, because a
-      measurable cardinal is inaccessible (Ulam, Tarski). In that case every discrete space is
-      realcompact (Mackey, Shirota). A countable transitive model of ZFC either has no
-      Grothendieck universe or contains one of least rank, and that universe is itself a model
-      of ZFC without Grothendieck universes, so the hypothesis is consistent.
+      Yes, if there is no Grothendieck universe. If there is no Grothendieck universe, then
+      there is no measurable cardinal, because a measurable cardinal is inaccessible (Ulam,
+      Tarski). In that case every discrete space is realcompact (Mackey, Shirota). A countable
+      transitive model of ZFC either has no Grothendieck universe or contains one of least
+      rank, and that universe is itself a model of ZFC without Grothendieck universes, so the
+      hypothesis is consistent.
     points: 90
   - resolution: literature_resolution
     side: consistent_not
@@ -26,7 +27,8 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.MeasurableIndependence.op4886_not_of_supercompact
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
     notes: >-
-      If there is a supercompact cardinal, then the normal fine ultrafilter on its small subsets
-      is a nonprincipal countably complete ultrafilter, so a discrete space of that cardinality
-      is not realcompact. The consistency is relative to that of a supercompact cardinal.
+      No, if there is a supercompact cardinal. If there is a supercompact cardinal, then the
+      normal fine ultrafilter on its small subsets is a nonprincipal countably complete
+      ultrafilter, so a discrete space of that cardinality is not realcompact. The consistency
+      is relative to that of a supercompact cardinal.
     points: 90

@@ -9,8 +9,10 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.CoreCompactRefutations
 notes: >-
   No such space exists; no separation axiom is assumed. Every core-compact space with
   unique sequential limits is locally compact. Let V_{n+1} be way below V_n for all n, and
-  let W be an open set that contains the intersection of the V_n but no V_n. A minimal
-  closed set F disjoint from W that meets every V_n exists by Zorn's lemma, and any choice
-  of points of F ∩ V_n converges to every point of F. So F is a single point that lies in
-  every V_n, a contradiction. Hence the intersection of the V_n is compact.
+  suppose that some open set W contains the intersection of the V_n but contains no V_n.
+  By Zorn's lemma there is a minimal closed set F that is disjoint from W and meets every
+  V_n, and any choice of points of F ∩ V_n converges to every point of F. Since sequential
+  limits are unique, F is a single point. It lies in every V_n and hence in W, a
+  contradiction. So every open set that contains the intersection contains some V_n, and
+  therefore the intersection is compact.
 points: 10
