@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4591
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IntervalPairs.op4591
+notes: >-
+  The fourth symmetric product of the arc is the product of the arc with the space of sets
+  of at most four points containing 0, by an explicit homeomorphism. Product decompositions
+  of this kind are known from work of Schori.
+points: 20

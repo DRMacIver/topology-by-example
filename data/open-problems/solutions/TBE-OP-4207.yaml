@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4207
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TendrilClasses.op4207
+notes: >-
+  Two copies of the suspension of a minimal subshift are glued along a cross-section, which
+  gives a decomposable continuum. A flow line of the suspension gives a chain of circles,
+  and these chains are the tendril classes; there are uncountably many of them, and all are
+  dense. The answer is reported to be in Mouron and Ordoñez, Topology Appl. 210 (2016)
+  292-310, with a different, plane example.
+points: 60

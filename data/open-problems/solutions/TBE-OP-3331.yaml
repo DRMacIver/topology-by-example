@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3331
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LambdaDendroidPairs.op3331
+notes: >-
+  For a hereditarily unicoherent, hereditarily decomposable metric continuum X all maps of X
+  × X to the circle lift to the real line, and the lift of a symmetric map is symmetric. So
+  all maps of the second symmetric product to the circle lift, which implies that it is
+  unicoherent. The same answer is reported in the literature (Barragán; Castañeda-Alvarado
+  and Sánchez-Martínez), with a proof by inverse limits.
+points: 60

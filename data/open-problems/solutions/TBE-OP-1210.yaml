@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1210
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RayCompactifications.op1210
+notes: >-
+  The ray runs along loops through finer and finer nets of the given continuum, and between
+  these it repeats a loop in a certain part of the continuum a prescribed number of times. A
+  Cantor diagonal argument applied to countably many homeomorphism types gives uncountably
+  many compactifications. The result is known: Martínez-de-la-Vega and Minc, Topology Appl.
+  173 (2014) 28-31; the proof here is independent.
+points: 60

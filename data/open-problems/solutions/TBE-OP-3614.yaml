@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3614
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MinimalMonotone.op3614
+notes: >-
+  This is Problem 101 of the Houston Problem Book, due to Mohler and Ward. The example is a
+  limit of arcs with ties over a nowhere monotone function: at every stage points with
+  nearly the same value are tied together by short sets on which the function still
+  oscillates. The negative answer is known: P. Minc, Topology Appl. 157 (2010) 2136-2140;
+  the construction here is independent.
+points: 60

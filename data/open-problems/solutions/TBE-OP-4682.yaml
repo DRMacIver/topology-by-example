@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4682
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SineCube.op4682
+notes: >-
+  A path that fills the Hilbert cube gives a map of the sine curve onto the union of a ray
+  and a Hilbert cube. Each continuum that joins the end of the ray to the cube contains the
+  whole cube, and therefore an indecomposable continuum. The definition of λ-connected in
+  the statement here differs from the one in the source, so the question under the source's
+  definition is not settled by this example.
+points: 20

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4209
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiscreteRamification.op4209
+notes: >-
+  If all branch points of a dendrite Y are blown up to combs, the result is a dendrite with
+  a monotone map onto Y whose ramification points form a discrete set. If Y is contained in
+  all its monotone preimages, then its ramification points form a discrete set as well. The
+  question is due to J. J. Charatonik. The result is known: E. P. Wright, Topology Appl. 156
+  (2009) 663-668; the proof here is independent.
+points: 60

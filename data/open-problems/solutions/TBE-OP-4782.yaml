@@ -1,0 +1,32 @@
+problem_id: TBE-OP-4782
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.op4782_of_gch
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    notes: >-
+      The dimension Dind vanishes for partially ordered sets with a least element, so the
+      question is about universal partially ordered sets without restrictions. Under the
+      Generalized Continuum Hypothesis such sets exist for all infinite cardinals, and they give
+      the universal Alexandroff spaces.
+    points: 10
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.not_op4782
+    forcing_declaration: TopologyByExample.Forcing.CohenEvade.consistent
+    notes: >-
+      The dimension Dind vanishes for partially ordered sets with a least element, so the
+      question is about universal partially ordered sets without restrictions. In the model
+      obtained by adding ℵ₂ Cohen reals there is no such set of size ℵ₁, so the statement fails
+      there.
+    points: 10

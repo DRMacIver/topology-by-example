@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4442
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VitaliExtension.op4442
+notes: >-
+  The space is the countable set of eventually zero integer sequences with one more point
+  for each binary sequence, placed by diagonalisation against the continuum many maps from
+  the countable set to R. The statement is the second-countable case of a question of
+  Iliadis and Tzannes.
+points: 60

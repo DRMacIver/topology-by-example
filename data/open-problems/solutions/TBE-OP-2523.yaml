@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2523
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SquareSurjections.op2523
+notes: >-
+  X = (U x U) v (V x V) and Y = U x V, where U and V are continua of sine-curve type such
+  that U x U does not map onto V and V x V does not map onto U.
+points: 60

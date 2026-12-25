@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4476
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SemiKelley.op4476
+notes: >-
+  A compactness argument over ultrafilters gives admissible subcontinua; a Michael-type
+  selection of paths in C(X), with unions of delayed arcs in place of convex combinations,
+  then gives the result.
+points: 60

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3994
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DeltaConnected.op3994
+notes: >-
+  The example is built from the triadic solenoid with attached rays and a rotation of order
+  four; the double cover is the quotient by the half turn.
+points: 60

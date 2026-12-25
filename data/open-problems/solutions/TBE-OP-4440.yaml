@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4440
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaConnectedSemiContinua.op4440
+notes: >-
+  If every σ-connected F_σ subset of a metric continuum is a semi-continuum, then the
+  continuum is even locally connected, and hence semi-aposyndetic. The proof uses
+  Sierpiński's theorem on countable partitions of continua and boundary bumping. This is one
+  of Problems 72 and 73 of the Houston Problem Book, due to J. Grispolakis.
+points: 60
