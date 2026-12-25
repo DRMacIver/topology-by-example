@@ -1808,7 +1808,8 @@ theorem build_borel_table_seq_of_lift {s : WideSource.{u}} {c : Construction s.g
         ∃ ξ ∈ aleph1In s.middle.carrier,
           ∀ p ∈ (normPoset (S.iters n).poset).P, ∀ e ∈ entries s.middle.carrier true, A p e →
             ∀ G, ∀ _hg : IsGeneric (normPoset (S.iters n).poset) G, p ∈ G →
-              val G (apply (T n) (ZFSet.pair r ξ)) = val G (apply (T n) e)) := by
+              val G (apply (T n) (ZFSet.pair r ξ)) = val G (apply (T n) e)) ∧
+      (∀ n, B n = (normConjEmbed (S.emb 0 n)).mapName B₀) := by
   have _ := hpe
   let M := s.middle
   let P (n : ℕ) := normPoset (S.iters n).poset
@@ -2280,7 +2281,8 @@ theorem build_borel_table_seq_of_lift {s : WideSource.{u}} {c : Construction s.g
   refine ⟨B, fun n ↦ (seq n).T, fun n ↦ (seq n).tbl, hB_eq,
     fun n r hr G hg ↦ (seq n).T_base r hr G hg,
     fun n r hr ξ hξ hnot G hg ↦ (seq n).T_out r hr ξ hξ hnot G hg, ?_,
-    fun n r hr A hA hnum huniq ↦ (seq n).T_mix r hr A hA hnum huniq⟩
+    fun n r hr A hA hnum huniq ↦ (seq n).T_mix r hr A hA hnum huniq,
+    fun _ ↦ rfl⟩
   intro n r hr ξ hξ hslice G hg
   have he := (mem_entries (wide := true)).mpr ⟨hr, hξ⟩
   change val G (apply (hstep_data n (seq n)).val.T (ZFSet.pair r ξ)) = _
@@ -2347,7 +2349,8 @@ theorem build_borel_table_seq {s : WideSource.{u}} {c : Construction s.ground.ca
         ∃ ξ ∈ aleph1In s.middle.carrier,
           ∀ p ∈ (normPoset (S.iters n).poset).P, ∀ e ∈ entries s.middle.carrier true, A p e →
             ∀ G, ∀ _hg : IsGeneric (normPoset (S.iters n).poset) G, p ∈ G →
-              val G (apply (T n) (ZFSet.pair r ξ)) = val G (apply (T n) e)) := by
+              val G (apply (T n) (ZFSet.pair r ξ)) = val G (apply (T n) e)) ∧
+      (∀ n, B n = (normConjEmbed (S.emb 0 n)).mapName B₀) := by
   let M := s.middle
   let P (n : ℕ) := normPoset (S.iters n).poset
   let embN (n k : ℕ) : CompleteEmbedding (P n) (P (n + k)) := normConjEmbed (S.emb n k)

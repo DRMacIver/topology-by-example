@@ -492,7 +492,13 @@ theorem push_borel_remap (S : RemapStageData s c P_tag δ)
       HasCCC s.middle.carrier I'.poset) :
     ∃ (S' : RemapStageData s c P_tag (insert δ δ)),
       S'.kinds = insert (ZFSet.pair δ CoordKind.borel.toZF) (restrict S.kinds δ) ∧
-      ∀ n, restrict (S'.books n) δ = restrict (S.books n) δ := by
+      (∀ n, restrict (S'.books n) δ = restrict (S.books n) δ) ∧
+      (∀ n, ∀ a ∈ (extraZeroLift s c n).P, ∀ u ∈ s.base.pool δ,
+        ∀ e ∈ entries s.middle.carrier true, ∀ e' ∈ entries s.middle.carrier true,
+        PairTest (S'.books n) δ a u e e' ↔
+          ZFSet.pair (normElem (S.iters n).poset.one (ZFSet.pair a u)) (ZFSet.pair e e') ∈
+            row s.middle.carrier (normPoset (S.iters n).poset).P
+              (normPoset (S.iters n).poset).le (T n) true) := by
   classical
   let kinds' := insert (ZFSet.pair δ CoordKind.borel.toZF) (restrict S.kinds δ)
   have hborel_self : apply kinds' δ = CoordKind.borel.toZF :=
@@ -879,7 +885,7 @@ theorem push_borel_remap (S : RemapStageData s c P_tag δ)
   exact ⟨S.push_row_remap hδ hδ0 hkind_fn .borel books' iters' hres hbook_δ
     (fun n ↦ hcccs' n (y n) (htest_iff n) (iters' n))
     hmix_new (fun n a ha u hu e e' hpt ↦ (htest_sub n hpt).2)
-    hmono_new hcompat_new hpred_new hanswers_top', rfl, hres⟩
+    hmono_new hcompat_new hpred_new hanswers_top', rfl, hres, htest_iff⟩
 
 end RemapStageData
 
