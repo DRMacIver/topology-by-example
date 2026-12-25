@@ -128711,7 +128711,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 12, p. 281",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Settled by a theorem of Illanes and Martínez-de-la-Vega (Symmetric products as cones, Topology Appl. 228 (2017), 36-46), according to its abstract.",
       "rank": 4447,
       "id": "TBE-OP-4453"
     },
@@ -128821,7 +128821,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 52, p. 287",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces.",
+      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces. The solution of TBE-OP-4592 gives a continuum of this kind for the simple triod.",
       "rank": 4451,
       "id": "TBE-OP-4457"
     },
@@ -129392,7 +129392,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems P52, p. 51",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems P52, p. 51; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems P52, p. 51; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. The recorded solution has an end remainder that is a single point. The question for two nondegenerate end remainders is not settled by it.",
       "rank": 4472,
       "id": "TBE-OP-4478"
     },
@@ -132120,7 +132120,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 51, p. 287",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces.",
+      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces. A bijective correspondence between the points of X and T is not required.",
       "rank": 4569,
       "id": "TBE-OP-4592"
     },
@@ -134664,7 +134664,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G25, p. 33",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems G25, p. 33; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems G25, p. 33; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. The Lean statement calls a continuum weakly homogeneous if for any two points some continuous surjection of the continuum onto itself maps the first to the second. Kennedy (Topology Proc. 14 (1989)) asks instead for a point with a dense orbit under the homeomorphism group; the question in that sense is not settled by the recorded solution.",
       "rank": 4660,
       "id": "TBE-OP-4685"
     },
@@ -329050,7 +329050,7 @@
       "source_id": "Topology by Example",
       "locator": "Homeomorphism Groups, Chapter 6, minimal questions, ??0?1?1????????0????1??",
       "axioms_or_forcing_note": "",
-      "status_notes": "Boolean translation examples admit a group law. One possible modification is a simply transitive action with noncommuting elements of order four. One must rule out additional homeomorphisms and retain metrizability. This is a verification problem. The proposed route may already give an example.",
+      "status_notes": "Settled by J. van Mill (A uniquely homogeneous space need not be a topological group, Fund. Math. 122 (1984), 255-264).",
       "rank": 11460,
       "id": "TBE-OP-11507",
       "bounty": 120,

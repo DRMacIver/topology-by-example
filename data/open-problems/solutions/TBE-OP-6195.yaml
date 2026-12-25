@@ -7,11 +7,13 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UniquelyHomogeneousGraphs.op6195
 notes: >-
-  The space is the graph of an additive function defined on the union of a dense subspace of
-  a path connected separable vector space over the field with three elements and one of its
-  translates. It is built by a transfinite recursion of length continuum in which the graph
-  is made to meet the graph of every continuous function on a Cantor set that is not
-  excluded for algebraic reasons. It follows that every homeomorphism is a translation or a
-  reflection, and the homeomorphism group is a generalised dihedral group. The method
-  follows J. van Mill, Trans. Amer. Math. Soc. 280 (1983), 491-498.
+  Yes. The space is the graph of an additive function defined on the union of a dense
+  subspace of a path connected separable vector space over the field with three elements
+  and one of its translates. It is built by a transfinite recursion of length continuum in
+  which the graph is made to meet the graph of every continuous function on a Cantor set
+  that is not excluded for algebraic reasons. It follows that every homeomorphism is a
+  translation or a reflection, and the homeomorphism group is a generalised dihedral
+  group. The method follows J. van Mill, Trans. Amer. Math. Soc. 280 (1983), 491-498. The
+  space is separable and uncountable, and a uniquely homogeneous space of this kind is not
+  countable dense homogeneous.
 points: 120

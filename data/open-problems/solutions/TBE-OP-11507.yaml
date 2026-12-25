@@ -1,5 +1,6 @@
 problem_id: TBE-OP-11507
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-25"
 contributor: "Deklan Webster"
 github: deklanw
@@ -7,9 +8,14 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UniquelyHomogeneousGraphs.op11507
 notes: >-
-  The space is the graph, over the field with two elements, of the sum of a discontinuous
-  quadratic function and an additive function obtained by transfinite recursion. It is
-  connected and uniquely homogeneous, its homeomorphism group is Boolean, and it carries no
-  compatible group structure. The method follows J. van Mill, Trans. Amer. Math. Soc. 280
+  Yes. This is a theorem of J. van Mill (A uniquely homogeneous space need not be a
+  topological group, Fund. Math. 122 (1984), 255-264), who constructed a separable
+  metrizable uniquely homogeneous space whose homeomorphisms are the translations of a
+  Boolean group and which admits no topological group structure. The space used here is a
+  different one: the graph, over the field with two elements, of the sum of a
+  discontinuous quadratic function and an additive function obtained by transfinite
+  recursion. It is connected and uniquely homogeneous, every homeomorphism is an
+  involution, there are uncountably many of them, and no group structure is compatible
+  with the topology. The recursion follows J. van Mill, Trans. Amer. Math. Soc. 280
   (1983), 491-498.
 points: 120

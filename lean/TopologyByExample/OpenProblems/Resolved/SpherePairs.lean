@@ -19,7 +19,7 @@ the complex projective line corresponds to the binary quadratic form which vanis
 points. The complex projective plane has the fixed point property, by Lefschetz's theorem, while
 the antipodal map of the sphere has no fixed point. So for the sphere `X` the second symmetric
 product has the fixed point property, and the first symmetric product does not (`op3340`). A
-continuum with this property was found by S. Higuera and A. Illanes.
+continuum with this property was found by G. Higuera and A. Illanes.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

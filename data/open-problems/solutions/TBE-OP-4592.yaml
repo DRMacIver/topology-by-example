@@ -7,11 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TriodRay.op4592
 notes: >-
-  Replace one leg of the simple triod by a ray that is compactified by the pseudo-arc. The
-  resulting continuum X is not locally connected, but its spaces C(p, X) have the same
-  homeomorphism types as those of the triod, since the subcontinua of the pseudo-arc that
-  contain a given point form an arc. The statement compares only the homeomorphism types
-  that occur, not the number of points for which each type occurs, so the version with a
-  bijective correspondence is not settled by this example. The question is due to P.
-  Pellicer-Covarrubias.
+  Yes. Replace one leg of the simple triod by a ray that is compactified by the
+  pseudo-arc. The resulting continuum X is not locally connected, but its spaces C(p, X)
+  have the same homeomorphism types as those of the triod, since the subcontinua of the
+  pseudo-arc that contain a given point form an arc. The statement compares only the
+  homeomorphism types that occur, not the number of points for which each type occurs, so
+  the version with a bijective correspondence is not settled by this example. The question
+  is due to P. Pellicer-Covarrubias.
 points: 20

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-4453
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-25"
 contributor: "Deklan Webster"
 github: deklanw
@@ -7,9 +8,14 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.GraphCones.op4453
 notes: >-
-  Let n ≥ 3 and let X be a finite graph whose n-th symmetric product is homeomorphic to the
-  cone over a metric continuum. A cone is contractible, so X contains no simple closed
-  curve. The apex of the cone lies in the closure of every nonempty open and closed part of
-  the set of points with a Euclidean neighbourhood, and it follows that X has at most one
-  branching point. So X is an arc or a simple m-od. The question is due to A. Illanes.
+  Yes. For n ≥ 3, a finite graph X whose n-th symmetric product is homeomorphic to the
+  cone over a metric continuum is an arc or a simple m-od. This is contained in a theorem
+  of A. Illanes and V. Martínez-de-la-Vega (Symmetric products as cones, Topology Appl.
+  228 (2017), 36-46), which according to its abstract says that a finite graph is a cone
+  if some symmetric product of it is a cone. The proof here is direct. A cone is
+  contractible, so X contains no simple closed curve. The apex of the cone lies in the
+  closure of every nonempty open and closed part of the set of points with a Euclidean
+  neighbourhood, and it follows that X has at most one branching point. The statement does
+  not include the converse, that these symmetric products are cones. The question is due
+  to A. Illanes.
 points: 60

@@ -7,10 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CubicalHouse.op2898
 notes: >-
-  The Peano continuum is an explicit two-dimensional cubical complex that is a retract of
-  three-space, so it carries a mean. Through every point of the complex there is a disc in
-  the complex and a map to the plane that is the identity on this disc and near the point
-  vanishes only there. A continuous associative mean would have a point that is a product
-  only of itself with itself, and by Brouwer's theorem no such disc can pass through this
-  point.
+  No. The Peano continuum is an explicit two-dimensional cubical complex that is a retract
+  of three-space, so it carries a mean. Through every point of the complex there is a disc
+  in the complex and a map to the plane that is the identity on this disc and near the
+  point vanishes only there. A continuous associative mean would have a point that is a
+  product only of itself with itself, and by Brouwer's theorem no such disc can pass
+  through this point.
 points: 60

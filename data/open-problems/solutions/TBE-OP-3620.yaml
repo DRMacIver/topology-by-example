@@ -8,7 +8,7 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SymmetricDendrites.op3620
 notes: >-
-  This is a theorem of G. Acosta, R. Hernández-Gutiérrez and V. Martínez-de-la-Vega
+  Yes. This is a theorem of G. Acosta, R. Hernández-Gutiérrez and V. Martínez-de-la-Vega
   (Dendrites and symmetric products). The n-th symmetric product of a dendrite is
   contractible, locally contractible and of dimension at most n. If it is homeomorphic to
   the n-th symmetric product of Y, it follows that Y is locally connected, has no small

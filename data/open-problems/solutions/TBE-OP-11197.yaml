@@ -7,10 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.NovakTwoExtents.op11197
 notes: >-
-  The points in Novák's construction can be selected so that the square and the countable
-  power of the space both have countable extent, and also so that both have extent 𝔠. Both
-  selections come from recursions of length 2^𝔠. For the second one, continuum many
-  ultrafilters and their images under an involution of the natural numbers are selected, and
-  no other pair of selected points is interchanged by the involution; these pairs form a
-  closed discrete subset of the square.
+  Yes. The points in Novák's construction can be selected so that the square and the
+  countable power of the space both have countable extent, and also so that both have
+  extent 𝔠. Both selections come from recursions of length 2^𝔠. For the second one,
+  continuum many ultrafilters and their images under an involution of the natural numbers
+  are selected, and no other pair of selected points is interchanged by the involution;
+  these pairs form a closed discrete subset of the square.
 points: 15

@@ -7,10 +7,13 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidDendritePlane.op4685
 notes: >-
-  The continuum is a rigid dendrite embedded in the plane: its only homeomorphism is the
-  identity, for which every point is periodic. For any two points there is a continuous
-  surjection of the continuum onto itself that maps the first to the second, by the
-  Hahn-Mazurkiewicz theorem. The statement uses weak homogeneity in this sense, and not in
-  Kennedy's sense of a dense orbit, so it does not settle the question for the latter
-  notion.
+  Yes, for the statement as formulated here, but this does not answer the question of
+  Barge and Kennedy. The continuum is a rigid dendrite embedded in the plane: its only
+  homeomorphism is the identity, for which every point is periodic. Weak homogeneity is
+  taken here to mean that for any two points some continuous surjection of the continuum
+  onto itself maps the first to the second, and by the Hahn-Mazurkiewicz theorem every
+  locally connected continuum has this property. Kennedy (Infinite products of Cook
+  continua, Topology Proc. 14 (1989), 89-111) calls a space weakly homogeneous if some
+  point has a dense orbit under the homeomorphism group. A rigid nondegenerate continuum
+  does not have that property, so the original question is not settled.
 points: 20
