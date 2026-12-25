@@ -9,8 +9,7 @@ model: "GPT-6.3 Astra"
 lean_declaration: "TopologyByExample.OpenProblems.Resolved.GutevDenseCompactValues.dense_iff"
 points: 60
 notes: >-
-  Attach to each point a net of isolated points carrying compact convex hulls
-  of finite subsets of its value. The extension preserves collectionwise normality
-  and the required semicontinuity conditions. Restricting a selection proves that
-  density of the compact values can be dropped. Both questions have the same
-  answer, which remains open.
+  Attach to each point a net of isolated points carrying compact convex hulls of finite
+  subsets of its value. The extension preserves collectionwise normality and the required
+  semicontinuity conditions. Restricting a selection proves that density of the compact
+  values can be dropped. Both questions have the same answer, which is yes (TBE-OP-3085).

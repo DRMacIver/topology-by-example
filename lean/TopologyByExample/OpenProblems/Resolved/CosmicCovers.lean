@@ -24,8 +24,8 @@ is regular by a `σ`-centred forcing argument. The covers consist of basic open 
 open sets of branches, and the sets of all points that extend a given initial segment.
 
 This gives one direction of Questions 4.8 and 4.10(1) in the survey of S. Lin and J. Zhang on
-point-countable covers, for cosmic spaces that are regular by definition: a negative answer is
-consistent with ZFC.
+point-countable covers, for cosmic spaces that are regular by definition (the survey does not
+require regularity): a negative answer is consistent with ZFC.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

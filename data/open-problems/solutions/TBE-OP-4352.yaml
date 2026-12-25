@@ -7,8 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RowSpace.op4352
 notes: >-
-  A space of isolated points in countably many rows, with the limits of the rows and with
-  limits of transversal sequences along pairwise distinct ultrafilters; the limits of the
-  rows form a bounded set whose product with the same set in a second such space is
-  unbounded. Question 2.25 of Sanchis, Problems on bounded subsets.
+  Yes, there is such a space. It consists of isolated points in countably many rows, of
+  the limits of the rows, and of limits of sequences that meet each row at most once,
+  taken along pairwise distinct ultrafilters. All its C-compact subsets are strongly
+  C-compact. The limits of the rows form a bounded set, but the product of this set with
+  the same set in a second such space, made with other ultrafilters, is not bounded, so
+  the set is not strongly bounded. This is Question 2.25 of Sanchis, Problems on bounded
+  subsets.
 points: 60

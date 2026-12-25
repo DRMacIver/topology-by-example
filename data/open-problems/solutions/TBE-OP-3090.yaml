@@ -8,8 +8,10 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UniqueMidsets.op3090
 notes: >-
   The space is a subset of the Hilbert space ℓ², built by a recursion of length continuum.
-  Any two of its points have exactly one equidistant point in the set, and every coordinate
-  separates points, so it is totally disconnected. The set meets the boundary of every small
-  open set around one of its points, so it is not zero-dimensional. The question is due to
-  Hattori and Ohta.
+  Any two of its points have exactly one equidistant point in the set. The first
+  coordinate is injective on the set and takes only irrational values, so the set is
+  totally disconnected. The set meets the boundary of every small open set around one of
+  its points, so it is not zero-dimensional. A totally disconnected subspace of the real
+  line is zero-dimensional, so the space does not embed in the real line. The question is
+  due to Hattori and Ohta.
 points: 60

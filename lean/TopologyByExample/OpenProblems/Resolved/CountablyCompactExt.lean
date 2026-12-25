@@ -18,7 +18,7 @@ countable Hausdorff space in which some subsequence of `a n` converges to `y`. F
 base at `y` one can choose `x` so that infinitely many of the points `q (x↾n) (x n)` converge
 to `y`. So `y = b x`, but `b x` is not in the closure of the points `a n`.
 
-T. Bardyla, P. Nyikos and L. Zdomskyy, *Countably compact extensions and cardinal
+S. Bardyla, P. Nyikos and L. Zdomskyy, *Countably compact extensions and cardinal
 characteristics of the continuum*, give in ZFC a Mrówka space with the same property.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of

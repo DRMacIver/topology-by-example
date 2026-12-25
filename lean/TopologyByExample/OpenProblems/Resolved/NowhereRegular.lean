@@ -21,6 +21,8 @@ a convergent sequence that is not caught by any of them. As every second countab
 is a compact-covering image of a separable metric space, this refutes the two parts of Question
 4.9 in the survey of S. Lin and J. Zhang on point-countable covers, as formulated for Hausdorff
 spaces and regular ℵ₀-subspaces. It says nothing about regular images.
+The survey defines `ℵ₀`-spaces without regularity; for that definition the space is itself an
+`ℵ₀`-space, so the question is not answered.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

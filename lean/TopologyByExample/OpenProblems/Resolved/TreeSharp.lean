@@ -16,9 +16,9 @@ import Mathlib.Data.Set.Finite.Lattice
 # A pseudocompact noncompact space with a weakly uniform base
 
 There is a zero-dimensional Hausdorff pseudocompact space with a weakly uniform base that is not
-compact. This answers negatively a question of Peregudov (Oxford 2000, Problem 3). The result is
-due to Good, Knight and Mohamad (*On the metrizability of spaces with a sharp base*, Topology
-Appl. 125 (2002)); the construction here is a variant of theirs.
+compact. This answers negatively a question of Peregudov (Oxford 2000, Problem 3). The answer
+was announced by Good, Knight and Mohamad (*On the metrizability of spaces with a sharp base*,
+Topology Appl. 125 (2002)); the construction here is a variant of theirs.
 
 The points are the infinite sequences in a set of size `𝔠` and the fans of the family constructed
 in `TreeFans`. A finite sequence `t` determines the set `E t` of all infinite sequences and

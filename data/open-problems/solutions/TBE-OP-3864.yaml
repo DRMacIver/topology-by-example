@@ -7,8 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.QuotientSImageLindelof.op3864
 notes: >-
-  Cover the metric space by a locally finite family of separable open sets. A maximal subset
-  of the closed Lindelöf subspace F with at most one point in the image of each member is
-  closed and discrete, hence countable, so countably many separable pieces cover F. The
-  question is Question 4.6 of the Lin–Zhang survey (arXiv:1512.08686).
+  Yes. Cover the metric space by a locally finite family of separable open sets. A maximal
+  subset of the closed Lindelöf subspace F with at most one point in the image of each
+  member is closed and discrete, hence countable, so countably many separable pieces cover
+  F. The question is Question 4.6 of the Lin–Zhang survey (arXiv:1512.08686).
 points: 60

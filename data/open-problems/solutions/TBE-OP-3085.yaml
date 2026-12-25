@@ -7,10 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.OffCompactValues.op3085
 notes: >-
-  For a locally finite cover of the Banach space by small open sets, take the transfinite
-  sequence of partial suprema of the associated functions over the values of the map. The
-  sets where a jump of this sequence is at least half of every other jump form a
-  point-finite family near the points with noncompact values. The values at the remaining
-  points are compact. This gives approximate selections, and hence a selection. The question
-  is Question 7 of V. Gutev's survey (Q&A Gen. Topology 38, 2020).
+  Yes. For a locally finite cover of the Banach space by small open sets, take the
+  transfinite sequence of partial suprema of the associated functions over the values of
+  the map. The sets where a jump of this sequence is at least half of every other jump
+  form a point-finite family near the points with noncompact values. The values at the
+  remaining points are compact. This gives approximate selections, and hence a selection.
+  The question is Question 7 of V. Gutev's survey (Q&A Gen. Topology 38, 2020).
 points: 60

@@ -7,8 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevOmegaOne.op1836
 notes: >-
-  On ω₁ take a decreasing map whose values are closed convex hulls of unit vectors in ℓ¹ and
-  have empty or trivial intersection; a continuous selection would give a common point of
-  the values. The map has continuous ε-selections for every ε > 0, but it has no continuous
-  selection.
+  No. On ω₁ let Φ(x) be the closed convex hull in ℓ¹(ℕ) × ℓ¹(ω₁) of the vectors (δ_j,
+  2^{-j} δ_y) with j in ℕ and y ≥ x. The map is decreasing, hence l.s.c., and the constant
+  map (δ_j, 0) is an ε-selection when 2^{-j} < ε. A continuous selection on ω₁ would give
+  a common point of all the values, but their intersection is empty.
 points: 60

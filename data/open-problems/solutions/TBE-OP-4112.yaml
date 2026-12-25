@@ -8,7 +8,8 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.QuasiUniform.op4112
 notes: >-
   On the pairs of finite sequences of natural numbers of the same length, preorders of
-  replacements in sequences that are generic for a free ultrafilter generate, together with
-  a distance, a quasi-uniformity that is contained in no transitive anti-atom. Question 2 of
-  de Jager and Kunzi, Chapter 64 of Open Problems in Topology II.
+  replacements in sequences that are generic for a free ultrafilter generate, together
+  with a distance, a quasi-uniformity that is contained in no transitive anti-atom. It is
+  contained in some anti-atom, which is therefore not transitive. This is Question 2 of de
+  Jager and Kunzi, Chapter 64 of Open Problems in Topology II.
 points: 60

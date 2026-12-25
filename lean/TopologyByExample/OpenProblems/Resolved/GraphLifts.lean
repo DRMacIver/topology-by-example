@@ -17,7 +17,7 @@ which is compact and has only trivial convergent sequences. Add to `K` isolated 
 `(φ, m, k)`, where `(φ, m, k)` with `k ≤ φ m` is close to the principal ultrafilter of `φ` if `m`
 is large. Map `K` to the point at infinity of the countable metrizable space of all pairs `(m, k)`,
 where the pairs with large `m` form the neighbourhoods of infinity, and `(φ, m, k)` to `(m, k)`.
-A sequence that converges to infinity lies below Y.q `φ`, so it lifts to a sequence that converges
+A sequence that converges to infinity lies below some `φ`, so it lifts to a sequence that converges
 to the principal ultrafilter of `φ`. Only sequences below `φ` lift to sequences with this limit. The
 compact subsets of the domain have countable `sn`-networks, as there are only trivial
 convergent sequences in `K`.

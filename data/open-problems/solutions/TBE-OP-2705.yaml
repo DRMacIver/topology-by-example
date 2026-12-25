@@ -7,10 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevOmegaOne.op2705
 notes: >-
-  On ω₁ take a decreasing map whose values are closed convex hulls of unit vectors in ℓ¹ and
-  have empty or trivial intersection; a continuous selection would give a common point of
-  the values. The domain is a sequence of copies of ω₁ converging to a point, a
-  collectionwise normal space; on the copies the values come close to a unit vector e, but
-  every common point has e-coordinate zero. There is a partial selection on the set where
-  the values omit 0, but there is no continuous selection.
+  No. The domain is a sequence of copies of ω₁ converging to a point ∞, a collectionwise
+  normal Hausdorff space. At the point x of the n-th copy the value is the closed convex
+  hull in ℓ¹ of 0 and the vectors e + δ_y/(n+1) with y ≥ x, where e is a further unit
+  vector. A continuous selection gives, on each copy, a common point of the values there,
+  and every such point has e-coordinate zero; so no continuous selection takes the value e
+  at ∞. The value at ∞ is {e}, the only value that omits 0, so the constant e is a
+  selection on the set where the values omit 0.
 points: 60

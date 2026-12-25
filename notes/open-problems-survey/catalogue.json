@@ -119760,7 +119760,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.8",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "Open in Lin–Zhang (2015). The Lean statement requires the cosmic subspaces to be regular. The survey defines cosmic spaces by a countable network and assumes only that spaces are Hausdorff; the recorded solution is for the regular reading.",
       "rank": 4129,
       "id": "TBE-OP-4135"
     },
@@ -121186,7 +121186,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.7, p. 42",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; asks whether the Moscow property on G suffices for PT-ness of its square.",
+      "status_notes": "Open in ZFC; asks whether the Moscow property on G suffices for PT-ness of its square. The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The question for PT-groups, defined by a group structure on the Dieudonné completion, is not settled by the recorded solution.",
       "rank": 4180,
       "id": "TBE-OP-4186"
     },
@@ -121213,7 +121213,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.8, p. 42",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; basic permanence question for PT-groups.",
+      "status_notes": "Open in ZFC; basic permanence question for PT-groups. The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The question for PT-groups, defined by a group structure on the Dieudonné completion, is not settled by the recorded solution.",
       "rank": 4181,
       "id": "TBE-OP-4187"
     },
@@ -126451,7 +126451,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.9(2)",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected on 2026-12-09: added Lin–Zhang's standing [T2Space X] hypothesis.",
+      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected on 2026-12-09: added Lin–Zhang's standing [T2Space X] hypothesis. The Lean statement requires the ℵ₀-subspaces to be regular. The survey defines ℵ₀-spaces by a countable k-network and assumes only that spaces are Hausdorff; the question in that sense is not settled by the recorded solution.",
       "rank": 4366,
       "id": "TBE-OP-4372"
     },
@@ -126564,7 +126564,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.9(1)",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected on 2026-12-09: added Lin–Zhang's standing [T2Space X] hypothesis.",
+      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected on 2026-12-09: added Lin–Zhang's standing [T2Space X] hypothesis. The Lean statement requires the ℵ₀-subspaces to be regular. The survey defines ℵ₀-spaces by a countable k-network and assumes only that spaces are Hausdorff; the question in that sense is not settled by the recorded solution.",
       "rank": 4370,
       "id": "TBE-OP-4376"
     },
@@ -131118,7 +131118,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.10(1)",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "Open in Lin–Zhang (2015). The Lean statement requires the cosmic subspaces to be regular. The survey defines cosmic spaces by a countable network and assumes only that spaces are Hausdorff; the recorded solution is for the regular reading.",
       "rank": 4533,
       "id": "TBE-OP-4556"
     },
@@ -131174,7 +131174,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.2",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "Open in Lin–Zhang (2015). The survey assumes that all spaces are Hausdorff, which the Lean statement omits; the question in that sense is not settled by the recorded solution.",
       "rank": 4535,
       "id": "TBE-OP-4558"
     },
@@ -131784,7 +131784,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 6.22(b), p. 30",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; companion to Arhangel'skii Problem 6.22(a).",
+      "status_notes": "Open in ZFC; companion to Arhangel'skii Problem 6.22(a). The Lean statement uses the property that continuous real functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii and Tkachenko call a strong PT-group. The question for PT-groups, defined by a group structure on the Dieudonné completion, is not settled by the recorded solution.",
       "rank": 4557,
       "id": "TBE-OP-4580"
     },
@@ -133551,7 +133551,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems J6, p. 38",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems J6, p. 38; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems J6, p. 38; Pearl (2003) prints a solution by P. von Rosenberg for finite covering dimension, which implies the statement and not among 2003-2026 resolutions excluded from this module.",
       "rank": 4620,
       "id": "TBE-OP-4645"
     },

@@ -10,6 +10,7 @@ notes: >-
   The example is a T₁ space, not Hausdorff, with points e(r,q), points p(k,ξ) and one more
   point. Every open cover has an open refinement that is point-finite on a dense set
   depending on the cover, but no dense set serves for all covers. The statement assumes no
-  separation axiom, and the case of regular spaces is not settled by this example. The
-  question is attributed to Tartir.
+  separation axiom, as in the source, and the cases of Hausdorff and of regular spaces are
+  not settled by this example. The question is due to Arhangel'skii and is Question 7 of
+  Tartir, On nearly metacompact spaces and relative compactness.
 points: 60

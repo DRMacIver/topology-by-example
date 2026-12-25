@@ -12,8 +12,9 @@ awards:
     notes: >-
       Under the Continuum Hypothesis there is a selective ultrafilter on the natural numbers.
       The free Boolean topological group of the space with one non-isolated point whose
-      neighbourhoods are given by the members of such an ultrafilter is extremally disconnected.
-      This is classical (Sirota, Louveau, Malykhin; see O. Sipacheva, arXiv:1612.04878).
+      neighbourhoods are given by the members of such an ultrafilter is extremally
+      disconnected. This is known and goes back to a construction of S. Sirota (see O.
+      Sipacheva, arXiv:1612.04878, Theorem 8.2).
     points: 90
   - resolution: literature_resolution
     side: consistent_not
@@ -27,8 +28,12 @@ awards:
     notes: >-
       If the free Boolean topological group of a non-discrete Tychonoff space is extremally
       disconnected, then there is a sparse ultrafilter on the natural numbers or a measurable
-      cardinal; compare O. Sipacheva, arXiv:2208.08262, Corollary 3. In a Miller model without
-      Grothendieck universes there is neither: no free ultrafilter is sparse, by an argument of
-      Blass on near coherence, and there is no measurable cardinal. So in this model there is no
-      such space. The question is Open Problem 7.1.6 of Arhangel'skii and Tkachenko.
+      cardinal. The consistency of the negative answer is known: O. Sipacheva proves that a
+      space whose free Boolean topological group is extremally disconnected is a P-space, or
+      there is a selective ultrafilter on the natural numbers, and concludes that it is
+      consistent that no such non-discrete group exists (arXiv:1612.04878, Theorem 6.3 and
+      Corollary 6.2). In a Miller model without Grothendieck universes there is neither: no
+      free ultrafilter is sparse, by an argument of Blass on near coherence, and there is no
+      measurable cardinal. So in this model there is no such space. The question is Open
+      Problem 7.1.6 of Arhangel'skii and Tkachenko.
     points: 90

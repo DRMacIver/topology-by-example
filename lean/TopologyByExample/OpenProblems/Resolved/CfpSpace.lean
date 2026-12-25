@@ -14,7 +14,7 @@ import Mathlib.Topology.Separation.Hausdorff
 
 There is a Hausdorff sequential space with a compact-countable `cs*`-network that has no
 point-countable `cfp`-network. This answers negatively Question 2.4(1) of S. Lin and J. Zhang,
-*Some questions on point-countable covers and sequence-covering mappings*.
+*Some new questions on point-countable covers and sequence-covering mappings*.
 
 The points of the space are indices `ξ`, pairs `(p, a)` and quadruples `(w, p, a, k)`, where `p` is
 a finite sequence in `T × O`, `O` is a well-ordered set of type `ω₁`, `a ∈ W` with `|W| = ℵ₂` and

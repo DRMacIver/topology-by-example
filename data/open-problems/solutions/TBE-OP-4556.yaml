@@ -9,12 +9,15 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CosmicCovers.op4556_of_ma
 forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
 notes: >-
-  Under Martin's axiom for ℵ₁ dense sets there is a regular sequential space with a
+  No, under Martin's axiom for ℵ₁ dense sets, for the catalogue's statement, in which
+  cosmic spaces are regular. Under the axiom there is a regular sequential space with a
   point-star network of point-finite cs*-covers by cosmic subspaces that is not a quotient
   s-image of a locally separable metric space, and hence not a pseudo-sequence-covering
-  compact image of one. Its points are ℵ₁ branches in the Cantor set and their finite
-  initial segments. Only regularity uses the axiom. So if cosmic spaces are read as
-  Hausdorff spaces with a countable network, the same space is a counterexample in ZFC; the
-  statement here asks for regular members and is not decided in ZFC. The question is
-  Question 4.10(1) of the survey of Lin and Zhang (arXiv:1512.08686).
+  compact image of one. Its points are ℵ₁ branches, which are sequences in the Cantor set,
+  and their finite initial segments. The axiom is used only to make the space regular. The
+  survey of Lin and Zhang (arXiv:1512.08686, Question 4.10(1)) defines a cosmic space as a
+  space with a countable network and assumes only that spaces are Hausdorff. For that
+  definition the same construction is a counterexample in ZFC, which is not part of the
+  Lean theorem recorded here. The statement with regular members is not decided in ZFC
+  here.
 points: 10

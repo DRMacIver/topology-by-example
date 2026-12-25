@@ -7,11 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.GutevOmegaOne.op2250
 notes: >-
-  On ω₁ take a decreasing map whose values are closed convex hulls of unit vectors in ℓ¹ and
-  have empty or trivial intersection; a continuous selection would give a common point of
-  the values. The domain is a sequence of copies of ω₁ converging to a point, a
-  collectionwise normal space; on the copies the values come close to a unit vector e, but
-  every common point has e-coordinate zero. With the segment from 0 to e as the value at the
-  limit point there is a continuous selection. But the selection with value e on the closed
-  set consisting of the limit point does not extend to the whole space.
+  No. The domain is a sequence of copies of ω₁ converging to a point ∞, a collectionwise
+  normal Hausdorff space. At the point x of the n-th copy the value is the closed convex
+  hull in ℓ¹ of 0 and the vectors e + δ_y/(n+1) with y ≥ x, where e is a further unit
+  vector. A continuous selection gives, on each copy, a common point of the values there,
+  and every such point has e-coordinate zero; so no continuous selection takes the value e
+  at ∞. The value at ∞ is the segment from 0 to e. The constant map 0 is a selection, but
+  the selection with value e on the closed set {∞} does not extend.
 points: 60

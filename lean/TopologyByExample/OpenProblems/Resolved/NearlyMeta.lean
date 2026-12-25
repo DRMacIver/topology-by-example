@@ -23,7 +23,8 @@ finitely many of the sets `{p k ξ | ξ : Q}`.
 The space is a `T₁` space. Every open cover has an open refinement such that each point of a dense
 set `{e r q | j ≤ c q}`, where `j` depends on the cover, is in fewer than `κ` members of the
 refinement. No dense set serves for all covers. For `κ = ℵ₀` and `κ = ℵ₁` this answers two questions
-of Tartir about nearly metacompact and nearly meta-Lindelöf spaces for `T₁` spaces.
+of Arhangel'skii (recorded by Tartir) about nearly metacompact and nearly meta-Lindelöf spaces for
+`T₁` spaces.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

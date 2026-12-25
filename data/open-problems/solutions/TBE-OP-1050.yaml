@@ -7,9 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalProduct.op1050
 notes: >-
-  The space S consists of cocountable rows linked by limit points, and it is extended by one
-  point p to a Tychonoff space in which S is C-embedded. The characteristic function of a
-  suitable clopen subset of S × ℚ has no continuous extension at (p,0). The set S is not
-  closed in the larger space, as the statement allows, so the case of closed subsets is not
-  settled here. The question is Sennott's Problem O9 in Problems from Topology Proceedings.
+  The space S consists of cocountable rows linked by limit points, and it is extended by
+  one point p to a Tychonoff space in which S is C-embedded. The characteristic function
+  of a suitable clopen subset of S × ℚ has no continuous extension at (p,0). The set S is
+  not closed in the larger space. The question, Sennott's Problem O9 in Problems from
+  Topology Proceedings, does not ask for S to be closed, so it is answered for the
+  rationals; the case of closed S is not treated here. The other part of O9, a
+  characterization of the metric spaces Y with this property, is also not treated.
 points: 60

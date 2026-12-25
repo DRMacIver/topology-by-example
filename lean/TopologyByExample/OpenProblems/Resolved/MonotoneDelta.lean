@@ -15,9 +15,9 @@ Let `H` be a monotone δ-normality operator on a Tychonoff space. Put
 zero sets `D` that are neighbourhoods of the complement of `U` and miss `x`. Then `W` is a
 monotone normality operator.
 
-This answers Question 3.6 in the chapter of C. Good and L. Haynes in *Open Problems in Topology
-II* (as recorded in the catalogue). Their paper *Monotone versions of δ-normality* contains the
-case of first countable spaces.
+This answers a question on monotone δ-normality in Chapter 63 of *Open Problems in Topology II*.
+The paper *Monotone versions of δ-normality* of C. Good and L. Haynes contains the case of first
+countable spaces.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

@@ -8,8 +8,11 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaHcpKNetwork.op4373
 notes: >-
   There is a regular space with a σ-hereditarily closure-preserving k-network of separable
-  sets that has a first-countable subspace which is not locally separable. Points e(m,i) of
-  a nonmetrizable space accumulate at one point, and almost disjoint sets and ultrafilters
-  are indexed by the Cantor set. This refutes the implication asked in Question 5.7 of the
-  survey of Lin and Zhang (arXiv:1512.08686).
+  sets that has a first-countable subspace which is not locally separable. The space has
+  isolated points n(m,k), points e(m,i) for i in the Cantor set, and one point a. The
+  neighbourhoods of e(m,i) contain n(m,k) for many k in the sense of a free ultrafilter
+  u(i) that contains the i-th member of an almost disjoint family, and those of a contain
+  all but finitely many of the blocks m. The points a and e(m,i) form the subspace. This
+  refutes the implication asked in Question 5.7 of the survey of Lin and Zhang
+  (arXiv:1512.08686).
 points: 60
