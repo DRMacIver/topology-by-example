@@ -7,8 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LongFan.op11147
 notes: >-
-  A fan whose arms are closed long rays indexed by a convergent sequence, with the end point
-  of the limiting arm removed. A continuous map that moves the apex into an arm induces a
-  self-map of this arm, which is sequentially compact and has a fixed point. The end points
-  of the other arms violate countable paracompactness.
+  Yes. The arms of the fan are long rays with the end point ω₁ added, indexed by the
+  points of a convergent sequence and its limit, and the end point of the limiting arm is
+  removed. The arms are joined at their first points, and neighbourhoods of the apex
+  contain all points of small height. Every point has a neighbourhood with compact
+  closure. A continuous map that moves the apex into an arm induces a self-map of this
+  arm, which is sequentially compact and has a fixed point. The end points of the other
+  arms violate countable paracompactness.
 points: 10

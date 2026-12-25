@@ -7,8 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.InfiniteBook.op10313
 notes: >-
-  The space is the product of the unit interval with the wedge of countably many intervals,
-  a CW-complex that is not Fréchet-Urysohn. A continuous self-map takes the common edge into
-  finitely many pages, and the whole space retracts onto the union of these pages, which is
-  a retract of a cube. The fixed-point property therefore follows from Brouwer's theorem.
+  Yes. The space is the product of the unit interval with the wedge of countably many
+  intervals, a CW-complex that is not Fréchet-Urysohn. A continuous self-map takes the
+  common edge into finitely many pages, and the whole space retracts onto the union of
+  these pages, which is a retract of a cube. The fixed-point property therefore follows
+  from Brouwer's theorem.
 points: 10

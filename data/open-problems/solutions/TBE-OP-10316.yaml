@@ -7,8 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubledPoints.op10316
 notes: >-
-  Take two copies of each point of the unit interval, one of them isolated, where a
+  Yes. Take two copies of each point of the unit interval, one of them isolated, where a
   neighbourhood of the other contains all isolated points over a neighbourhood in the
   interval. The space is scattered of rank two and inherits the fixed-point property from
-  the interval.
+  the interval. The space is T₀ but not T₁. The projection to the interval is a
+  nonconstant continuous function.
 points: 10

@@ -7,8 +7,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeHomogeneous.op8746
 notes: >-
-  The free homogeneous extension of the set of ultrafilters on the countable ordinals with a
-  bounded member, where the proper closed sets are the compact sets with a common bounded
-  member. Sequences are separated by disjoint sets of ordinals, and the ultrafilters that
-  omit a given initial segment form compact sets with empty intersection.
+  Yes. Let A be the set of ultrafilters on the countable ordinals that contain a bounded
+  set. Its proper closed sets are the sets that are compact in the Stone–Čech topology and
+  whose members have a common bounded element. Every convergent sequence in A is
+  eventually constant. The ultrafilters that omit a given initial segment form nonempty
+  compact sets with empty intersection, so A is not well-filtered. Build a tree of closed
+  copies of A in which, for each a in A, every point is the copy of a in exactly one copy
+  of A, with the finest topology for which the copies are continuous images. The tree is
+  homogeneous and T₁, and it inherits both properties.
 points: 10

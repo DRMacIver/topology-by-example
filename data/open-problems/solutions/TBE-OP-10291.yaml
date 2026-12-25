@@ -7,8 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterOpenSets.op10291
 notes: >-
-  The nonempty open sets are the members of a nonprincipal ultrafilter. Sets outside the
-  ultrafilter are discrete, so the space is biconnected, and transpositions are
-  homeomorphisms. A uniform ultrafilter on the reals gives weight greater than the
-  continuum; any ultrafilter on a large set gives the cardinality.
+  Yes, for a uniform ultrafilter on the reals. The nonempty open sets are the members of a
+  nonprincipal ultrafilter. Sets outside the ultrafilter are discrete, so the space is
+  biconnected, and transpositions are homeomorphisms. A uniform ultrafilter on the reals
+  gives weight greater than the continuum; any ultrafilter on a large set gives the
+  cardinality. The space is T₁ but not Hausdorff.
 points: 10

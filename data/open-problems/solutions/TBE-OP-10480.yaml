@@ -7,7 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeFibres.op10480
 notes: >-
-  Pairs of points of the Hilbert cube Q, where points of the same fibre {x} x Q cannot be
-  separated. A continuous self-map induces a map of the base, maps some fibre into itself
-  and has a fixed point there. Products of autohomeomorphisms of Q give homogeneity.
+  Yes. The points are the pairs (x, y) of points of the Hilbert cube Q. A neighbourhood of
+  (x, y) contains (x, y') for all y' near y and all points (x', y') with x' ≠ x near x.
+  The space is T₁, but points of the same fibre {x} × Q have no disjoint neighbourhoods. A
+  continuous self-map therefore induces a map of the base Q, maps some fibre into itself
+  and has a fixed point there. Products of autohomeomorphisms of Q give homogeneity. If
+  x_n ≠ x converges to x, then (x_n, 0) converges to every point of the fibre over x.
 points: 10

@@ -7,9 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CoreCompactRefutations.op10668
 notes: >-
-  Core-compact spaces with unique sequential limits (for example sequentially discrete ones)
-  are locally compact, by a minimal closed set that meets all members of a sequence of open
-  sets each way below the preceding one. In a core-compact P-space a set way below U is
-  contained in all neighbourhoods of some finite subset of U, by induction along a
-  well-order with ultrafilter limits.
+  No such space exists; no separation axiom is assumed. In a core-compact P-space, if V is
+  way below U then some finite subset F of U has the property that every open set
+  containing F contains V. This is proved by induction along a well-order of V, with
+  limits along an ultrafilter and the P-space property for countable sets. The
+  intersection of the open sets containing F is then a compact neighbourhood inside U, so
+  the space is locally compact.
 points: 10

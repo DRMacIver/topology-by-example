@@ -7,9 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CoreCompactRefutations.op9120
 notes: >-
-  Core-compact spaces with unique sequential limits (for example sequentially discrete ones)
-  are locally compact, by a minimal closed set that meets all members of a sequence of open
-  sets each way below the preceding one. In a core-compact P-space a set way below U is
-  contained in all neighbourhoods of some finite subset of U, by induction along a
-  well-order with ultrafilter limits.
+  No such space exists; no separation axiom is assumed. Every core-compact space with
+  unique sequential limits is locally compact. Let V_{n+1} be way below V_n for all n, and
+  let W be an open set that contains the intersection of the V_n but no V_n. A minimal
+  closed set F disjoint from W that meets every V_n exists by Zorn's lemma, and any choice
+  of points of F ∩ V_n converges to every point of F. So F is a single point that lies in
+  every V_n, a contradiction. Hence the intersection of the V_n is compact. Sequentially
+  discrete spaces have unique sequential limits.
 points: 10

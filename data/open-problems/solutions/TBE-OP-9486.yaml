@@ -7,11 +7,17 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LimitPoints.op9486
 notes: >-
-  The basic space consists of a Bernstein-type set of isolated real numbers and of limits,
-  along a free ultrafilter, of convergent sequences chosen for each sequence with
-  uncountable closure and each natural number. It is realcompact and extremally
-  disconnected, its compact sets are finite, and it is not countably metacompact. Where
-  further properties are required, it is embedded as a closed subspace in the free abelian
-  topological group over it, in a metric cone, or in a union of copies of a space with a
-  dispersion point that are joined at that point.
+  Yes, the free abelian topological group over the following space Y. Let D be a
+  Bernstein-type set of 𝔠 real numbers. For each sequence in D with uncountable closure
+  and each natural number n choose a point outside D in the closure, different points for
+  different pairs, and an injective sequence of terms that converges to it. Let Y consist
+  of the points of D, which are isolated, and the chosen points, whose neighbourhoods
+  contain the terms of their sequence along a fixed free ultrafilter. Y is Tychonoff,
+  extremally disconnected and realcompact, its topology is finer than that of the line,
+  and its compact sets are finite. It is not countably metacompact: the closed sets of the
+  chosen points with label at least n decrease to the empty set, but open sets containing
+  them cannot. The group contains Y as a closed subspace. For each rational q the points
+  of Y to the left of q form an open and closed set, so counting generators to the left of
+  q is a continuous homomorphism to the integers. These homomorphisms separate points, so
+  the group is submetrizable.
 points: 10

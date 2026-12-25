@@ -7,9 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LongRayOmega.op9398
 notes: >-
-  The space is the long ray of length ω_ω, the lexicographic product of the ordinal ω_ω and
-  [0, 1). Suppose that a continuous self-map has no fixed point; then it moves every point
-  upwards. For large n the least point that is mapped to ω_(n+1) is a limit of fewer than
-  ω_(n+1) smaller points, whose images are bounded below ω_(n+1), which contradicts
-  continuity.
+  Yes. The space is the long ray of length ω_ω, the lexicographic product of the ordinal
+  ω_ω and [0, 1). Suppose that a continuous self-map has no fixed point; then it moves
+  every point upwards. For large n the least point that is mapped to ω_(n+1) is a limit of
+  fewer than ω_(n+1) smaller points, whose images are bounded below ω_(n+1), which
+  contradicts continuity. The space is normal and the points ω_n are cofinal in it, so it
+  is not countably compact and hence not pseudocompact.
 points: 10
