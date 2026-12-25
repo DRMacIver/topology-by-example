@@ -74594,7 +74594,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Prajs, Some new questions, p. 186",
       "axioms_or_forcing_note": "ZFC (Morayne built a locally compact noncompact connected counterexample)",
-      "status_notes": "Proved in ZFC. Asks whether X^2 mapping onto Y^2 forces X to map onto Y for metric continua.",
+      "status_notes": "Proved in ZFC: there are metric continua X and Y such that X^2 maps onto Y^2 but X does not map onto Y.",
       "rank": 2523,
       "id": "TBE-OP-2523"
     },
@@ -128279,7 +128279,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 151 (monotone case), p. 388",
       "axioms_or_forcing_note": "ZFC problem; Cook noted that an affirmative answer to Problem 150 for a class T implies a negative answer to Problem 151 for T.",
-      "status_notes": "Refuted in ZFC.",
+      "status_notes": "Refuted in ZFC. H. Kato (Topology Appl. 26 (1987) 219-228) gave a negative answer to Problem 151; it was not checked for which classes of maps.",
       "rank": 4431,
       "id": "TBE-OP-4437"
     },
@@ -134583,7 +134583,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G9, p. 31",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Refuted for the definition of λ-connected used in this statement (hereditarily decomposable subcontinua). The question of Hagopian (Topology Proc. 3 (1978) 117–122) uses continua of type λ, and the recorded solution does not settle it. Planar continuous images of λ-connected plane continua are λ-connected (Hagopian).",
+      "status_notes": "Refuted for the definition of λ-connected used in this statement (hereditarily decomposable subcontinua), called δ-connected by Hagopian, who already noted this answer. The question of Hagopian (Topology Proc. 3 (1978) 117–122) uses continua of type λ, and the recorded solution does not settle it. Planar continuous images of λ-connected plane continua are λ-connected (Hagopian).",
       "rank": 4657,
       "id": "TBE-OP-4682"
     },

@@ -13,5 +13,8 @@ notes: >-
   fibres of b and of c are connected and meet both the sphere and the arc, so both contain
   c, which is impossible. This uses that maps of the sphere to itself near the identity
   are surjective, which is proved by lifting maps of the plane to the circle. The example
-  does not settle the case of open maps (TBE-OP-4438).
+  does not settle the case of open maps (TBE-OP-4438). H. Kato (On problems of H. Cook,
+  Topology Appl. 26 (1987) 219-228) gave negative answers to Problems 150 and 151 of the
+  Houston Problem Book; only the abstract was consulted, so it was not checked that this
+  answer to Problem 151 covers monotone maps.
 points: 60

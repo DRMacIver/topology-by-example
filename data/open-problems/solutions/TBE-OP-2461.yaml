@@ -39,10 +39,11 @@ awards:
       long ray, given by a coherent family of angles. For a closed embedding e of the
       countable ordinals, e(λ) would lie over λ for many limit ordinals λ, and e(ξ) would tend
       to e(λ) as ξ tends to λ. Diamond guesses the part of e below λ, and the bundle is
-      twisted at λ such that the guessed points do not converge. The construction is close to
-      known ones. P. Nyikos described a circle bundle over the long ray without a copy of the
-      space of countable ordinals under the weaker principle ♣_C, and M. Baillif gave the
-      details (arXiv:2607.05535, 2026). That paper does not discuss simply connected surfaces.
-      Under the Proper Forcing Axiom, which is consistent relative to a supercompact cardinal,
-      the answer is positive.
+      twisted at λ such that the guessed points do not converge. An example of this kind was
+      known. P. Nyikos described a circle bundle over the long ray without a copy of the space
+      of countable ordinals under the weaker principle ♣_C, and M. Baillif gave the details
+      (arXiv:2607.05535, 2026). In the proof of Theorem 1.3 there, one end of the bundle is
+      collapsed to a point. The resulting surface is simply connected and countable sets in it
+      have compact closure, although the paper does not say so. Under the Proper Forcing
+      Axiom, which is consistent relative to a supercompact cardinal, the answer is positive.
     points: 30

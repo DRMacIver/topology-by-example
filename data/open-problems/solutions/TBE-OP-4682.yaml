@@ -1,5 +1,6 @@
 problem_id: TBE-OP-4682
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-25"
 contributor: "Deklan Webster"
 github: deklanw
@@ -11,8 +12,12 @@ notes: >-
   hereditarily decomposable subcontinuum. A path that fills the Hilbert cube gives a map
   of the closed topologist's sine curve onto the union of a ray and a Hilbert cube. Each
   continuum that joins the end of the ray to the cube contains the whole cube, and
-  therefore an indecomposable continuum. Hagopian's definition is different: any two
-  points p and q must lie in a continuum of type λ which is irreducible between p and q.
-  The example does not answer the question for that definition, because the union of the
-  ray and the cube is λ-connected in that sense.
+  therefore an indecomposable continuum. In the source of the question (C. L. Hagopian,
+  Mapping theorems for plane continua, Topology Proc. 3 (1978) 117-122) the property used
+  here is called δ-connected, and the paper already notes that it is not preserved by
+  continuous maps: the closure of a suitable ray in E³ that limits on a disk is an image
+  of the sine curve. The question there is about λ-connected continua in the sense of
+  Knaster and Mazurkiewicz: any two points p and q must lie in a continuum of type λ which
+  is irreducible between p and q. The example does not answer that question, because the
+  union of the ray and the cube is λ-connected in that sense.
 points: 20
