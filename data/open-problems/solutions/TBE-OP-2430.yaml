@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2430
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FixedPoint.op2430
+notes: >-
+  Pairs of functions a, b to the integers code contractions s ↦ a(s) + b(s)s of the 2-adic
+  integers. Restricting them to the integers together with ℵ₁ further points gives a
+  subgroup of the power of the integers with exponent ω₁. Whether the fixed point of the
+  contraction is an integer is a continuous function that depends on uncountably many
+  coordinates, so the group is not ℝ-factorizable.
+points: 60
