@@ -5905,3 +5905,5 @@ import TopologyByExample.Spaces.FrontierSpaces4
 public import TopologyByExample.Spaces.FrontierSpaces5
 public import TopologyByExample.Theorems.FrontierTheorems7
 public import TopologyByExample.Theorems.FrontierTheorems8
+public import TopologyByExample.Theorems.FrontierTheorems9
+public import TopologyByExample.Theorems.FrontierTheorems10
