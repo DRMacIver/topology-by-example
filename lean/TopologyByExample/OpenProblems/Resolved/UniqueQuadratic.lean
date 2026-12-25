@@ -14,7 +14,8 @@ import TopologyByExample.OpenProblems.Resolved.TrivialField
 # Uniquely homogeneous graphs over a discontinuous quadratic function
 
 We construct uniquely homogeneous metrizable spaces that carry no topological group structure,
-and others whose homeomorphism group is a generalised dihedral group. The spaces are graphs of
+and others whose homeomorphism group is the product of an abelian group and a generalised dihedral
+group. The spaces are graphs of
 the sum of a quadratic function and an additive function, defined on a dense subspace of a path
 connected vector space over a countable field. The quadratic function is not continuous, but its
 polar form is separately continuous, so that the translations of the domain still give
