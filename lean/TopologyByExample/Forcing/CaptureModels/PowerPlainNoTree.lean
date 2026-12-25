@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.CaptureFinal.NoTreeTheorem
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.Boolean.History
-import TopologyByExample.Forcing.CaptureFinal.Models
+public import TopologyByExample.Forcing.CaptureFinal.Models
 import TopologyByExample.Forcing.CaptureFinal.Transfer
 import TopologyByExample.Forcing.CaptureSymmetry.Split
 import TopologyByExample.Forcing.PowerCollapse.Collapse
@@ -51,17 +51,10 @@ open TransitiveModel CaptureSymmetry UniverseProfile
 
 /-! ### 1. Realisability entrypoints -/
 
-/-- Canonical `CaptureModels` realisability entrypoint for `2 power S`:
-`(withoutTree true false true true false true false false).Realised.{u}`. -/
-theorem realised_capture_power_noTree :
-    (withoutTree true false true true false true false false).Realised.{u} :=
-  UniverseProfile.realised_capture_power_noTree
-
-/-- Canonical `CaptureModels` realisability entrypoint for `2 plain S`:
-`(withoutTree false false true true false true false false).Realised.{u}`. -/
-theorem realised_capture_plain_noTree :
-    (withoutTree false false true true false true false false).Realised.{u} :=
-  UniverseProfile.realised_capture_plain_noTree
+-- Canonical `CaptureModels` realisability entrypoints for `2 power S` and `2 plain S`,
+-- re-exported directly from `TopologyByExample.Forcing.UniverseProfile`.
+export TopologyByExample.Forcing.UniverseProfile
+  (realised_capture_power_noTree realised_capture_plain_noTree)
 
 /-! ### 2. Strict-growth and `PowerBase` preparation helpers -/
 

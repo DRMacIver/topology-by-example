@@ -719,14 +719,151 @@ theorem def_consSeq : Definable3 V fun y k s ↦ y = consSeq k s := by
 def shiftCode (k : ZFSet.{u}) (C : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pairSep (fun s' lbl ↦ ∃ s ∈ finSeqs ZFSet.omega.{u},
     s' = consSeq k s ∧ ZFSet.pair s lbl ∈ C)
-    (finSeqs ZFSet.omega.{u}) (ZFSet.sUnion (ran C))
+    (finSeqs ZFSet.omega.{u}) (ran C)
 
 /-- `shiftCode k C` belongs to `V` when `k, C ∈ V`. -/
 theorem shiftCode_mem {k C : ZFSet.{u}} (hk : k ∈ V) (hC : C ∈ V) :
     shiftCode k C ∈ V := by
   have hfs := finSeqs_mem_of_mem (M := V) omega_mem
-  have hlbl := sUnion_mem (ran_mem hC)
+  have hlbl := ran_mem hC
   exact pairSep_mem (by zfdef_auto [def_consSeq]) hfs hlbl
+
+/-- The empty sequence `∅` lies in `finSeqs ZFSet.omega`. -/
+private theorem empty_mem_finSeqs_tools : (∅ : ZFSet.{u}) ∈ finSeqs ZFSet.omega.{u} :=
+  mem_finSeqs.mpr ⟨zfNat 0, zfNat_mem_omega 0,
+    fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ by simp [zfNat] at h⟩
+
+/-- Helper: `dom ∅ = ∅`. -/
+private theorem dom_empty_tools : dom (∅ : ZFSet.{u}) = ∅ :=
+  ZFSet.ext fun x ↦ by
+    rw [mem_dom]
+    exact ⟨fun ⟨_, h⟩ ↦ (ZFSet.notMem_empty _ h).elim,
+      fun h ↦ (ZFSet.notMem_empty x h).elim⟩
+
+/-- `consSeq k ∅ = snocSeq ∅ k`. -/
+theorem consSeq_empty_eq_snocSeq (k : ZFSet.{u}) : consSeq k ∅ = snocSeq ∅ k := by
+  ext z
+  rw [consSeq, snocSeq, ZFSet.mem_insert_iff, ZFSet.mem_insert_iff, dom_empty_tools]
+  constructor
+  · rintro (rfl | h)
+    · exact .inl rfl
+    · obtain ⟨_, -, _, -, -, _, hj, -⟩ := ZFSet.mem_pairSep.mp h
+      exact (ZFSet.notMem_empty _ hj).elim
+  · rintro (rfl | h)
+    · exact .inl rfl
+    · exact (ZFSet.notMem_empty _ h).elim
+
+/-- `consSeq k s` is a function on `insert (dom s) (dom s)` into `ZFSet.omega`. -/
+private theorem consSeq_isFunc_tools {k s : ZFSet.{u}}
+    (hs : s ∈ finSeqs ZFSet.omega.{u}) (hk : k ∈ ZFSet.omega.{u}) :
+    ∃ n ∈ ZFSet.omega.{u}, dom s = n ∧
+      ZFSet.IsFunc (insert n n) ZFSet.omega.{u} (consSeq k s) := by
+  obtain ⟨n, hn, hsf⟩ := mem_finSeqs.mp hs
+  have hds : dom s = n := dom_eq_of_isFunc hsf
+  obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn
+  refine ⟨zfNat m, zfNat_mem_omega m, hds, ?_, ?_⟩
+  · intro z hz
+    rcases ZFSet.mem_insert_iff.mp hz with rfl | hps
+    · exact ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_iff.mpr (Nat.zero_lt_succ m), hk⟩
+    · obtain ⟨i, _, y, hy, rfl, j, hj, rfl, -⟩ := ZFSet.mem_pairSep.mp hps
+      obtain ⟨a, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn (hds ▸ hj))
+      exact ZFSet.pair_mem_prod.mpr
+        ⟨zfNat_mem_iff.mpr (Nat.succ_lt_succ (zfNat_mem_iff.mp (hds ▸ hj))), hy⟩
+  · intro i hi
+    obtain ⟨a, rfl⟩ :=
+      mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega (m + 1)) hi)
+    have hlt : a < m + 1 := zfNat_mem_iff.mp hi
+    cases a with
+    | zero =>
+      refine ⟨k, ZFSet.mem_insert _ _, fun y hy ↦ ?_⟩
+      rcases ZFSet.mem_insert_iff.mp hy with heq | hps
+      · exact (ZFSet.pair_inj.mp heq).2
+      · obtain ⟨_, -, _, -, hp, j, -, hw, -⟩ := ZFSet.mem_pairSep.mp hps
+        have h0 : zfNat.{u} 0 = insert j j := (ZFSet.pair_inj.mp hp).1.trans hw
+        have hjmem : j ∈ zfNat.{u} 0 := h0 ▸ ZFSet.mem_insert j j
+        simp [zfNat] at hjmem
+    | succ a =>
+      have halt : a < m := Nat.lt_of_succ_lt_succ hlt
+      have had : zfNat a ∈ dom s := hds ▸ zfNat_mem_iff.mpr halt
+      have hp : ZFSet.pair (zfNat (a + 1)) (apply s (zfNat a)) ∈ consSeq k s :=
+        ZFSet.mem_insert_of_mem _ (pair_mem_pairSep_iff.mpr
+          ⟨zfNat_mem_omega (a + 1), apply_mem_codomain hsf (zfNat_mem_iff.mpr halt),
+            zfNat a, had, rfl, rfl⟩)
+      refine ⟨apply s (zfNat a), hp, fun y hy ↦ ?_⟩
+      rcases ZFSet.mem_insert_iff.mp hy with heq | hps
+      · have := zfNat_injective (ZFSet.pair_inj.mp heq).1; omega
+      · obtain ⟨_, -, _, -, hpair, j, hj, hw, hyeq⟩ := ZFSet.mem_pairSep.mp hps
+        obtain ⟨hwi, hy'⟩ := ZFSet.pair_inj.mp hpair
+        obtain ⟨b, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn (hds ▸ hj))
+        have hb : zfNat.{u} (b + 1) = zfNat (a + 1) := hw.symm.trans hwi.symm
+        have hba : b = a := by have := zfNat_injective hb; omega
+        rw [hy', hyeq, hba]
+
+/-- `consSeq` is injective on `ω × finSeqs ω`. -/
+theorem consSeq_inj {k₁ k₂ s₁ s₂ : ZFSet.{u}}
+    (hk₁ : k₁ ∈ ZFSet.omega.{u}) (hk₂ : k₂ ∈ ZFSet.omega.{u})
+    (hs₁ : s₁ ∈ finSeqs ZFSet.omega.{u}) (hs₂ : s₂ ∈ finSeqs ZFSet.omega.{u})
+    (heq : consSeq k₁ s₁ = consSeq k₂ s₂) : k₁ = k₂ ∧ s₁ = s₂ := by
+  obtain ⟨n₁, hn₁, hd₁, hf₁⟩ := consSeq_isFunc_tools hs₁ hk₁
+  obtain ⟨n₂, hn₂, hd₂, hf₂⟩ := consSeq_isFunc_tools hs₂ hk₂
+  have hk : k₁ = k₂ := by
+    have h1 := apply_eq_of_mem (isFunction_of_isFunc hf₁) (ZFSet.mem_insert _ _)
+    have h2 := apply_eq_of_mem (isFunction_of_isFunc hf₂) (ZFSet.mem_insert _ _)
+    exact h1.symm.trans ((congrArg (fun x ↦ apply x (zfNat 0)) heq).trans h2)
+  have hdom : insert n₁ n₁ = insert n₂ n₂ := by
+    rw [← dom_eq_of_isFunc hf₁, ← dom_eq_of_isFunc hf₂, heq]
+  have hn : n₁ = n₂ := by
+    obtain ⟨m₁, hm₁⟩ := mem_omega_iff.mp hn₁
+    obtain ⟨m₂, hm₂⟩ := mem_omega_iff.mp hn₂
+    have hm := zfNat_injective (by simpa [hm₁, hm₂, zfNat] using hdom :
+      zfNat.{u} (m₁ + 1) = zfNat (m₂ + 1))
+    rw [hm₁, hm₂]; exact congrArg zfNat (by omega)
+  subst hn
+  have hg₁ : ZFSet.IsFunc n₁ ZFSet.omega.{u} s₁ := by
+    obtain ⟨m, -, hm⟩ := mem_finSeqs.mp hs₁
+    rwa [← (dom_eq_of_isFunc hm).symm.trans hd₁]
+  have hg₂ : ZFSet.IsFunc n₁ ZFSet.omega.{u} s₂ := by
+    obtain ⟨m, -, hm⟩ := mem_finSeqs.mp hs₂
+    rwa [← (dom_eq_of_isFunc hm).symm.trans hd₂]
+  have hval_eq : ∀ j ∈ n₁, apply s₁ j = apply s₂ j := fun j hj ↦ by
+    obtain ⟨m, rfl⟩ := mem_omega_iff.mp hn₁
+    obtain ⟨a, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ hn₁ hj)
+    have h1 : apply (consSeq k₁ s₁) (zfNat (a + 1)) = apply s₁ (zfNat a) :=
+      apply_eq_of_mem (isFunction_of_isFunc hf₁) (ZFSet.mem_insert_of_mem _
+        (pair_mem_pairSep_iff.mpr ⟨zfNat_mem_omega (a + 1), apply_mem_codomain hg₁ hj,
+          zfNat a, hd₁ ▸ hj, rfl, rfl⟩))
+    have h2 : apply (consSeq k₂ s₂) (zfNat (a + 1)) = apply s₂ (zfNat a) :=
+      apply_eq_of_mem (isFunction_of_isFunc hf₂) (ZFSet.mem_insert_of_mem _
+        (pair_mem_pairSep_iff.mpr ⟨zfNat_mem_omega (a + 1), apply_mem_codomain hg₂ hj,
+          zfNat a, hd₂ ▸ hj, rfl, rfl⟩))
+    exact h1.symm.trans ((congrArg (fun x ↦ apply x (zfNat (a + 1))) heq).trans h2)
+  refine ⟨hk, ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩⟩
+  · obtain ⟨j, hj, y, _, rfl⟩ := ZFSet.mem_prod.mp (hg₁.1 hz)
+    have he := apply_eq_of_mem (isFunction_of_isFunc hg₁) hz
+    rw [← he, hval_eq j hj]
+    exact pair_apply_mem (isFunction_of_isFunc hg₂) ((dom_eq_of_isFunc hg₂).symm ▸ hj)
+  · obtain ⟨j, hj, y, _, rfl⟩ := ZFSet.mem_prod.mp (hg₂.1 hz)
+    have he := apply_eq_of_mem (isFunction_of_isFunc hg₂) hz
+    rw [← he, ← hval_eq j hj]
+    exact pair_apply_mem (isFunction_of_isFunc hg₁) ((dom_eq_of_isFunc hg₁).symm ▸ hj)
+
+/-- Membership in `shiftCode k C` when all domain keys of `C` lie in `finSeqs ω`. -/
+theorem mem_shiftCode {k C s' lbl : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u}) :
+    ZFSet.pair s' lbl ∈ shiftCode k C ↔
+      ∃ s ∈ finSeqs ZFSet.omega.{u}, s' = consSeq k s ∧ ZFSet.pair s lbl ∈ C := by
+  rw [shiftCode, pair_mem_pairSep_iff]
+  constructor
+  · exact And.right ∘ And.right
+  · rintro ⟨s, hs, rfl, hm⟩
+    exact ⟨consSeq_mem_finSeqs hs hk, mem_ran.mpr ⟨s, hm⟩, s, hs, rfl, hm⟩
+
+/-- Every node of `shiftCode k C` stays inside `codeBase l` if `C ⊆ codeBase l`. -/
+theorem shiftCode_sub_codeBase {k C l : ZFSet.{u}} (hk : k ∈ ZFSet.omega.{u})
+    (hC : C ⊆ codeBase l) : shiftCode k C ⊆ codeBase l := by
+  intro z hz
+  obtain ⟨s', _, lbl, _, rfl, s, hs, rfl, hm⟩ := ZFSet.mem_pairSep.mp hz
+  exact ZFSet.pair_mem_prod.mpr
+    ⟨consSeq_mem_finSeqs hs hk, (ZFSet.pair_mem_prod.mp (hC hm)).2⟩
 
 /-- Complement code: root `(∅, 0)` over the `consSeq 0`-shifted child code. -/
 def negCode (C : ZFSet.{u}) : ZFSet.{u} :=
@@ -735,6 +872,164 @@ def negCode (C : ZFSet.{u}) : ZFSet.{u} :=
 /-- `negCode C` belongs to `V` when `C ∈ V`. -/
 theorem negCode_mem {C : ZFSet.{u}} (hC : C ∈ V) : negCode C ∈ V :=
   insert_mem (pair_mem (empty_mem V) (empty_mem V)) (shiftCode_mem (empty_mem V) hC)
+
+/-- `negCode C ⊆ codeBase l` whenever `C ⊆ codeBase l`. -/
+theorem negCode_sub_codeBase {C l : ZFSet.{u}} (hC : C ⊆ codeBase l) :
+    negCode C ⊆ codeBase l := fun _ hz ↦ by
+  rcases ZFSet.mem_insert_iff.mp hz with rfl | hsh
+  · exact ZFSet.pair_mem_prod.mpr
+      ⟨empty_mem_finSeqs_tools, ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert _ _))⟩
+  · exact shiftCode_sub_codeBase (zfNat_mem_omega 0) hC hsh
+
+/-- Helper: every `s ∈ dom E` in a valid code evaluation over `C ⊆ codeBase l`
+lies in `finSeqs ZFSet.omega`. -/
+private theorem dom_sub_finSeqs_tools {U l C E α r s : ZFSet.{u}}
+    (hCsub : C ⊆ codeBase l) (hev : IsCodeEval U l C E α r) (hs : s ∈ dom E) :
+    s ∈ finSeqs ZFSet.omega.{u} := by
+  rcases hev.node s hs with ⟨_, -, _, -, _, -, hc, -⟩ | ⟨hc, -⟩ | ⟨hc, -⟩ <;>
+    exact (ZFSet.pair_mem_prod.mp (hCsub hc)).1
+
+/-- Helper: left/right projections of pair membership in `V`. -/
+private theorem pair_lr_mem_tools {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ V) :
+    a ∈ V ∧ b ∈ V :=
+  ⟨TransitiveModel.trans (TransitiveModel.trans h (by
+      unfold ZFSet.pair; exact ZFSet.mem_insert _ _)) (ZFSet.mem_singleton.mpr rfl),
+   TransitiveModel.trans (TransitiveModel.trans h (by
+      unfold ZFSet.pair; exact ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)))
+      (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl))⟩
+
+/-- `negCode` evaluates to `U \ A` when `C` evaluates to `A`. -/
+theorem hasEval_negCode {U C A : ZFSet.{u}} {n : ℕ} (hU : U ∈ V)
+    (h : HasEval V U (zfNat n) C A) :
+    HasEval V U (zfNat n) (negCode C) (U \ A) := by
+  obtain ⟨hCsub, hdet, E, hEm, α, hαm, r, hrm, hce, hd0, hA⟩ := h
+  have h0w : zfNat.{u} 0 ∈ ZFSet.omega.{u} := zfNat_mem_omega 0
+  have h0m : zfNat.{u} 0 ∈ V := empty_mem V
+  have hBm : U \ A ∈ V := sdiff_mem hU (hA ▸ apply_mem hEm h0m)
+  have hEdom : ∀ s y, ZFSet.pair s y ∈ E → s ∈ finSeqs ZFSet.omega.{u} :=
+    fun s y hp ↦ dom_sub_finSeqs_tools hCsub hce (mem_dom.mpr ⟨y, hp⟩)
+  have hrdom : ∀ s y, ZFSet.pair s y ∈ r → s ∈ finSeqs ZFSet.omega.{u} :=
+    fun s y hp ↦ dom_sub_finSeqs_tools hCsub hce (hce.dom_eq ▸ mem_dom.mpr ⟨y, hp⟩)
+  let E' := insert (ZFSet.pair ∅ (U \ A)) (shiftCode (zfNat 0) E)
+  let r' := insert (ZFSet.pair ∅ α) (shiftCode (zfNat 0) r)
+  have hmk_fn : ∀ {S v : ZFSet.{u}}, IsFunction S →
+      IsFunction (insert (ZFSet.pair ∅ v) (shiftCode (zfNat 0) S)) := by
+    intro S v hSf
+    refine ⟨fun z hz ↦ ?_, fun a b₁ b₂ h1 h2 ↦ ?_⟩
+    · rcases ZFSet.mem_insert_iff.mp hz with rfl | hsh
+      · exact ⟨_, _, rfl⟩
+      · obtain ⟨_, _, _, _, rfl, -⟩ := ZFSet.mem_pairSep.mp hsh; exact ⟨_, _, rfl⟩
+    · rcases ZFSet.mem_insert_iff.mp h1 with e1 | s1 <;>
+      rcases ZFSet.mem_insert_iff.mp h2 with e2 | s2
+      · exact (ZFSet.pair_inj.mp e1).2.trans (ZFSet.pair_inj.mp e2).2.symm
+      · obtain ⟨t, -, he, -⟩ := (mem_shiftCode h0w).mp s2
+        exact (consSeq_ne_empty _ t (he.symm.trans (ZFSet.pair_inj.mp e1).1)).elim
+      · obtain ⟨t, -, he, -⟩ := (mem_shiftCode h0w).mp s1
+        exact (consSeq_ne_empty _ t (he.symm.trans (ZFSet.pair_inj.mp e2).1)).elim
+      · obtain ⟨t₁, ht₁, he₁, hp₁⟩ := (mem_shiftCode h0w).mp s1
+        obtain ⟨t₂, ht₂, he₂, hp₂⟩ := (mem_shiftCode h0w).mp s2
+        have ht : t₁ = t₂ := (consSeq_inj h0w h0w ht₁ ht₂ (he₁.symm.trans he₂)).2
+        exact hSf.2 t₁ b₁ b₂ hp₁ (ht ▸ hp₂)
+  have hE'f := hmk_fn (v := U \ A) hce.eFun
+  have hr'f := hmk_fn (v := α) hce.rFun
+  have hC'det : IsDetCode (negCode C) := by
+    intro s l₁ l₂ h1 h2
+    rcases ZFSet.mem_insert_iff.mp h1 with e1 | s1 <;>
+    rcases ZFSet.mem_insert_iff.mp h2 with e2 | s2
+    · exact (ZFSet.pair_inj.mp e1).2.trans (ZFSet.pair_inj.mp e2).2.symm
+    · obtain ⟨t, -, he, -⟩ := (mem_shiftCode h0w).mp s2
+      exact (consSeq_ne_empty _ t (he.symm.trans (ZFSet.pair_inj.mp e1).1)).elim
+    · obtain ⟨t, -, he, -⟩ := (mem_shiftCode h0w).mp s1
+      exact (consSeq_ne_empty _ t (he.symm.trans (ZFSet.pair_inj.mp e2).1)).elim
+    · obtain ⟨t₁, ht₁, he₁, hp₁⟩ := (mem_shiftCode h0w).mp s1
+      obtain ⟨t₂, ht₂, he₂, hp₂⟩ := (mem_shiftCode h0w).mp s2
+      have ht : t₁ = t₂ := (consSeq_inj h0w h0w ht₁ ht₂ (he₁.symm.trans he₂)).2
+      exact hdet t₁ l₁ l₂ hp₁ (ht ▸ hp₂)
+  have hdom_iff : ∀ {S v s : ZFSet.{u}},
+      (∀ t y, ZFSet.pair t y ∈ S → t ∈ finSeqs ZFSet.omega.{u}) →
+      (s ∈ dom (insert (ZFSet.pair ∅ v) (shiftCode (zfNat 0) S)) ↔
+        s = ∅ ∨ ∃ t ∈ dom S, s = consSeq (zfNat 0) t) := by
+    intro S v s hSd; rw [mem_dom]; constructor
+    · rintro ⟨y, hy⟩
+      rcases ZFSet.mem_insert_iff.mp hy with he | hsh
+      · exact .inl (ZFSet.pair_inj.mp he).1
+      · obtain ⟨t, -, rfl, ht⟩ := (mem_shiftCode h0w).mp hsh
+        exact .inr ⟨t, mem_dom.mpr ⟨y, ht⟩, rfl⟩
+    · rintro (rfl | ⟨t, ht, rfl⟩)
+      · exact ⟨v, ZFSet.mem_insert _ _⟩
+      · obtain ⟨y, hy⟩ := mem_dom.mp ht
+        exact ⟨y, ZFSet.mem_insert_of_mem _ ((mem_shiftCode h0w).mpr ⟨t, hSd t y hy, rfl, hy⟩)⟩
+  have hE'0 : apply E' ∅ = U \ A := apply_eq_of_mem hE'f (ZFSet.mem_insert _ _)
+  have hr'0 : apply r' ∅ = α := apply_eq_of_mem hr'f (ZFSet.mem_insert _ _)
+  have hE's : ∀ {t : ZFSet.{u}}, t ∈ dom E →
+      apply E' (consSeq (zfNat 0) t) = apply E t := fun {t} ht ↦
+    apply_eq_of_mem hE'f (ZFSet.mem_insert_of_mem _
+      ((mem_shiftCode h0w).mpr ⟨t, hEdom t _ (pair_apply_mem hce.eFun ht), rfl,
+        pair_apply_mem hce.eFun ht⟩))
+  have hr's : ∀ {t : ZFSet.{u}}, t ∈ dom r →
+      apply r' (consSeq (zfNat 0) t) = apply r t := fun {t} ht ↦
+    apply_eq_of_mem hr'f (ZFSet.mem_insert_of_mem _
+      ((mem_shiftCode h0w).mpr ⟨t, hrdom t _ (pair_apply_mem hce.rFun ht), rfl,
+        pair_apply_mem hce.rFun ht⟩))
+  have hdomr' : dom r' = dom E' := ZFSet.ext fun s ↦ by
+    rw [hdom_iff hrdom, hdom_iff hEdom, hce.dom_eq]
+  refine ⟨negCode_sub_codeBase hCsub, hC'det,
+    E', insert_mem (pair_mem h0m hBm) (shiftCode_mem h0m hEm),
+    insert α α, insert_mem hαm hαm,
+    r', insert_mem (pair_mem h0m hαm) (shiftCode_mem h0m hrm),
+    ⟨ZFSet.isOrdinal_succ hce.ord, hE'f, hr'f, hdomr', ?_, ?_⟩,
+    (hdom_iff hEdom).mpr (.inl rfl), hE'0⟩
+  · intro s hs
+    rcases (hdom_iff hEdom).mp hs with rfl | ⟨t, ht, rfl⟩
+    · rw [hr'0]; exact ZFSet.mem_insert α α
+    · rw [hr's (hce.dom_eq.symm ▸ ht)]
+      exact ZFSet.mem_insert_of_mem α (hce.rank_mem t ht)
+  · intro s hs
+    rcases (hdom_iff hEdom).mp hs with rfl | ⟨t, ht, rfl⟩
+    · right; left
+      refine ⟨ZFSet.mem_insert _ _,
+        by rw [← consSeq_empty_eq_snocSeq]; exact (hdom_iff hEdom).mpr (.inr ⟨∅, hd0, rfl⟩),
+        by rw [← consSeq_empty_eq_snocSeq, hr's (hce.dom_eq.symm ▸ hd0), hr'0]
+           exact hce.rank_mem ∅ hd0,
+        by rw [← consSeq_empty_eq_snocSeq, hE's hd0, hE'0, hA]⟩
+    · have htf : t ∈ finSeqs ZFSet.omega.{u} := dom_sub_finSeqs_tools hCsub hce ht
+      rcases hce.node t ht with
+        ⟨i, hi, j, hj, k, hk, hc, hEt⟩ | ⟨hc, hsn, hlt, hEt⟩ | ⟨hc, hsn, hEt⟩
+      · left
+        exact ⟨i, hi, j, hj, k, hk,
+          ZFSet.mem_insert_of_mem _ ((mem_shiftCode h0w).mpr ⟨t, htf, rfl, hc⟩),
+          by rw [hE's ht, hEt]⟩
+      · right; left
+        refine ⟨ZFSet.mem_insert_of_mem _ ((mem_shiftCode h0w).mpr ⟨t, htf, rfl, hc⟩),
+          by rw [← consSeq_snocSeq htf h0w h0w]
+             exact (hdom_iff hEdom).mpr (.inr ⟨_, hsn, rfl⟩),
+          by rw [← consSeq_snocSeq htf h0w h0w,
+               hr's (t := snocSeq t (zfNat 0)) (hce.dom_eq.symm ▸ hsn),
+               hr's (t := t) (hce.dom_eq.symm ▸ ht)]; exact hlt,
+          by rw [← consSeq_snocSeq htf h0w h0w,
+               hE's (t := snocSeq t (zfNat 0)) hsn, hE's (t := t) ht]; exact hEt⟩
+      · right; right
+        refine ⟨ZFSet.mem_insert_of_mem _ ((mem_shiftCode h0w).mpr ⟨t, htf, rfl, hc⟩),
+          fun k hk ↦ by
+            rw [← consSeq_snocSeq htf h0w hk]
+            exact ⟨(hdom_iff hEdom).mpr (.inr ⟨_, (hsn k hk).1, rfl⟩),
+              by rw [hr's (t := snocSeq t k) (hce.dom_eq.symm ▸ (hsn k hk).1),
+                   hr's (t := t) (hce.dom_eq.symm ▸ ht)]
+                 exact (hsn k hk).2⟩,
+          by rw [hE's (t := t) ht, hEt]; congr 1; ext x
+             exact exists_congr fun k ↦ and_congr_right fun hk ↦ by
+               rw [← consSeq_snocSeq htf h0w hk, hE's (t := snocSeq t k) (hsn k hk).1]⟩
+
+/-- `evalCodeOn` on `negCode C`. -/
+theorem evalCodeOn_negCode {U C A : ZFSet.{u}} {n : ℕ} (hU : U ∈ V)
+    (h : HasEval V U (zfNat n) C A) :
+    evalCodeOn U (zfNat n) (negCode C) = U \ evalCodeOn U (zfNat n) C := by
+  rw [evalCodeOn_of_hasEval (hasEval_negCode hU h), evalCodeOn_of_hasEval h]
+
+/-- `evalCodeOn` on `cylCode i j k`. -/
+theorem evalCodeOn_cylCode {U : ZFSet.{u}} {n i : ℕ} (hU : U ∈ V) (hi : i < n) (j k : ℕ) :
+    evalCodeOn U (zfNat n) (cylCode i j k) = cylSetOn U (zfNat i) (zfNat j) (zfNat k) :=
+  evalCodeOn_of_hasEval (hasEval_cylCode hU hi j k)
 
 /-- Countable-union code over an internal sequence `F : ω → Codes`. -/
 def unionCode (n : ℕ) (F : ZFSet.{u}) : ZFSet.{u} :=
@@ -801,16 +1096,1083 @@ theorem unionCode_mem (n : ℕ) {F : ZFSet.{u}} (hF : F ∈ V) : unionCode n F �
         have hlm : lbl ∈ V := TransitiveModel.trans hcl hlbl
         exact ⟨k, hk, s, hs, lbl, hlbl, consSeq k s, consSeq_mem hkm hsm, rfl, hz, hmem⟩) hcb)
 
+/-- `unionCode n F ⊆ codeBase (zfNat n)`. -/
+theorem unionCode_sub_codeBase (n : ℕ) (F : ZFSet.{u}) :
+    unionCode n F ⊆ codeBase (zfNat n) := fun _ hz ↦ by
+  rcases ZFSet.mem_insert_iff.mp hz with rfl | hs
+  · exact ZFSet.pair_mem_prod.mpr
+      ⟨empty_mem_finSeqs_tools,
+        ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)))⟩
+  · exact ZFSet.sep_subset hs
+
+/-- Membership in `unionCode n F` when every `apply F k ⊆ codeBase (zfNat n)`. -/
+theorem mem_unionCode {F w : ZFSet.{u}} {n : ℕ}
+    (hsub : ∀ k ∈ ZFSet.omega.{u}, apply F k ⊆ codeBase (zfNat n)) :
+    w ∈ unionCode n F ↔ w = ZFSet.pair ∅ (zfNat 1) ∨
+      ∃ k ∈ ZFSet.omega.{u}, ∃ t y, ZFSet.pair t y ∈ apply F k ∧
+        w = ZFSet.pair (consSeq k t) y := by
+  rw [unionCode, ZFSet.mem_insert_iff, ZFSet.mem_sep]
+  refine or_congr_right ⟨fun ⟨_, k, hk, t, _, y, _, hw, hty⟩ ↦ ⟨k, hk, t, y, hty, hw⟩, ?_⟩
+  rintro ⟨k, hk, t, y, hty, rfl⟩
+  obtain ⟨t', ht', y', hy', hp⟩ := ZFSet.mem_prod.mp (hsub k hk hty)
+  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp
+  exact ⟨ZFSet.pair_mem_prod.mpr ⟨consSeq_mem_finSeqs ht' hk, hy'⟩, k, hk, t, ht', y, hy', rfl, hty⟩
+
+/-- Helper: `ZFSet.IsOrdinal` is definable in `V`. -/
+private theorem def_isOrdinal_tools : Definable1 V ZFSet.IsOrdinal := by
+  have hT := TransitiveModel.trans (M := V)
+  have hN := TransitiveModel.nonempty (M := V)
+  exact (DefinablePred.ball hT 0 (DefinablePred.ball hT 0
+    (Delta0Pred.mem hN 0 2).toDefinable) |>.and
+    (DefinablePred.ball hT 0 (DefinablePred.ball hT 0 (DefinablePred.ball hT 0
+      (Delta0Pred.mem hN 0 2).toDefinable)))).of_iff fun _ _ ↦ by
+    rw [ZFSet.isOrdinal_iff_forall_mem_isTransitive]; rfl
+
+/-- Helper: `IsFunction` is definable in `V`. -/
+private theorem def_isFunction_tools : Definable1 V IsFunction := by
+  have hT := TransitiveModel.trans (M := V)
+  have hN := TransitiveModel.nonempty (M := V)
+  exact ((DefinablePred.ball hT 0
+      (DefinablePred.ex (DefinablePred.ex
+        (Delta0Pred.isPair hT hN 1 0 2).toDefinable))).and
+    (DefinablePred.all (DefinablePred.all (DefinablePred.all
+      ((Delta0Pred.pair_mem hT hN 2 1 3).toDefinable.imp
+        ((Delta0Pred.pair_mem hT hN 2 0 3).toDefinable.imp
+          (Delta0Pred.eq hN 1 0).toDefinable)))))).of_iff fun ρ hρ ↦ by
+    unfold IsFunction
+    refine and_congr (forall₂_congr fun z hz ↦ ?_) ?_
+    · exact ⟨fun ⟨a, _, b, _, he⟩ ↦ ⟨a, b, he⟩, fun ⟨a, b, he⟩ ↦ by
+        obtain ⟨ha, hb⟩ := pair_lr_mem_tools (he ▸ hT (hρ 0) hz)
+        exact ⟨a, ha, b, hb, he⟩⟩
+    · exact ⟨fun h a b₁ b₂ h1 h2 ↦
+        let ⟨ha, hb₁⟩ := pair_lr_mem_tools (hT (hρ 0) h1)
+        let ⟨_, hb₂⟩ := pair_lr_mem_tools (hT (hρ 0) h2)
+        h a ha b₁ hb₁ b₂ hb₂ h1 h2,
+        fun h a _ b₁ _ b₂ _ h1 h2 ↦ h a b₁ b₂ h1 h2⟩
+
+/-- Helper: `snocSeq` is definable in `V`. -/
+private theorem def_snocSeq_tools : Definable3 V fun y s k ↦ y = snocSeq s k := by
+  have hT := TransitiveModel.trans (M := V)
+  have hN := TransitiveModel.nonempty (M := V)
+  have h : Definable3 V fun y s k ↦
+      ∃ d ∈ V, (∀ i ∈ V, i ∈ d ↔ ∃ w ∈ V, ZFSet.pair i w ∈ s) ∧
+      ∀ z ∈ V, z ∈ y ↔ z = ZFSet.pair d k ∨ z ∈ s :=
+    DefinablePred.ex
+      ((DefinablePred.all ((Delta0Pred.mem hN 0 1).toDefinable.iff
+          (DefinablePred.ex (Delta0Pred.pair_mem hT hN 1 0 4).toDefinable))).and
+        (DefinablePred.all ((Delta0Pred.mem hN 0 2).toDefinable.iff
+          ((Delta0Pred.isPair hT hN 1 4 0).toDefinable.or
+            (Delta0Pred.mem hN 0 3).toDefinable))))
+  exact h.of_iff fun ρ hρ ↦ by
+    constructor
+    · rintro ⟨d, hdm, hdd, hmem⟩
+      have hd : d = dom (ρ 1) := ZFSet.ext fun x ↦ by
+        constructor
+        · intro hx
+          obtain ⟨w, _, hw⟩ := (hdd x (hT hdm hx)).mp hx
+          exact mem_dom.mpr ⟨w, hw⟩
+        · intro hx
+          obtain ⟨w, hw⟩ := mem_dom.mp hx
+          obtain ⟨hxm, hwm⟩ := pair_lr_mem_tools (hT (hρ 1) hw)
+          exact (hdd x hxm).mpr ⟨w, hwm, hw⟩
+      subst hd
+      refine ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
+      · exact ((hmem z (hT (hρ 0) hz)).mp hz).elim
+          (fun e ↦ e ▸ ZFSet.mem_insert _ _) (ZFSet.mem_insert_of_mem _)
+      · rcases ZFSet.mem_insert_iff.mp hz with rfl | hzs
+        · exact (hmem _ (pair_mem (dom_mem (hρ 1)) (hρ 2))).mpr (.inl rfl)
+        · exact (hmem z (hT (hρ 1) hzs)).mpr (.inr hzs)
+    · intro heq
+      change ρ 0 = snocSeq (ρ 1) (ρ 2) at heq
+      rw [heq]
+      refine ⟨dom (ρ 1), dom_mem (hρ 1), fun x _ ↦ ?_, fun z _ ↦ ZFSet.mem_insert_iff⟩
+      exact mem_dom.trans
+        ⟨fun ⟨w, hw⟩ ↦ ⟨w, (pair_lr_mem_tools (hT (hρ 1) hw)).2, hw⟩,
+         fun ⟨w, _, hw⟩ ↦ ⟨w, hw⟩⟩
+
+/-- Helper: `DefinablePred V` for `ρ 0 = cylSetOn U (ρ 1) (ρ 2) (ρ 3)`. -/
+private theorem def_cylSetOn {U : ZFSet.{u}} (hU : U ∈ V) :
+    DefinablePred V fun ρ ↦ ρ 0 = cylSetOn U (ρ 1) (ρ 2) (ρ 3) := by
+  have hT' := TransitiveModel.trans (M := V)
+  have hN' := TransitiveModel.nonempty (M := V)
+  have hmem_app : DefinablePred V fun ρ ↦
+      ∀ z ∈ V, z ∈ ρ 0 ↔ ∃ b ∈ V, ZFSet.pair (ρ 2) b ∈ ρ 1 ∧ z ∈ b :=
+    (DefinablePred.all
+      ((Delta0Pred.mem hN' 0 1).toDefinable.iff
+        (DefinablePred.ex
+          ((Delta0Pred.pair_mem hT' hN' 4 0 3).and (Delta0Pred.mem hN' 1 0)).toDefinable))).of_iff
+      fun _ _ ↦ by simp only [envCons_zero, envCons_succ]
+  have happ_eq : DefinablePred V fun ρ ↦ apply (apply (ρ 0) (ρ 1)) (ρ 2) = ρ 3 := by
+    refine (DefinablePred.ex
+      ((hmem_app.reindex fun | 0 => 0 | 1 => 1 | 2 => 2 | k => k + 1).and
+        (hmem_app.reindex fun | 0 => 4 | 1 => 0 | 2 => 3 | k => k + 1))).of_iff fun ρ hρ ↦ ?_
+    simp only [Function.comp_def, envCons_zero, envCons_succ]
+    have hiff_app (w f x : ZFSet.{u}) (hw : w ∈ V) (hf : f ∈ V) (hx : x ∈ V) :
+        (∀ z ∈ V, z ∈ w ↔ ∃ b ∈ V, ZFSet.pair x b ∈ f ∧ z ∈ b) ↔ w = apply f x := by
+      have ham := apply_mem hf hx
+      constructor
+      · intro h; refine ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
+        · obtain ⟨b, _, hxb, hzb⟩ := (h z (hT' hw hz)).mp hz
+          exact ZFSet.mem_sUnion.mpr ⟨b, ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨x, hxb⟩, hxb⟩, hzb⟩
+        · obtain ⟨b, hb, hzb⟩ := ZFSet.mem_sUnion.mp hz
+          have hxb := (ZFSet.mem_sep.mp hb).2
+          exact (h z (hT' ham hz)).mpr
+            ⟨b, hT' (ran_mem hf) (mem_ran.mpr ⟨x, hxb⟩), hxb, hzb⟩
+      · intro he; rw [he]; intro z _
+        rw [apply, ZFSet.mem_sUnion]
+        constructor
+        · rintro ⟨b, hb, hzb⟩
+          have hxb := (ZFSet.mem_sep.mp hb).2
+          exact ⟨b, hT' (ran_mem hf) (mem_ran.mpr ⟨x, hxb⟩), hxb, hzb⟩
+        · rintro ⟨b, _, hxb, hzb⟩
+          exact ⟨b, ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨x, hxb⟩, hxb⟩, hzb⟩
+    constructor
+    · rintro ⟨u, hu, h1, h2⟩
+      have hu_eq : u = apply (ρ 0) (ρ 1) := (hiff_app u (ρ 0) (ρ 1) hu (hρ 0) (hρ 1)).mp h1
+      rw [hu_eq] at h2
+      exact ((hiff_app (ρ 3) (apply (ρ 0) (ρ 1)) (ρ 2) (hρ 3) (hu_eq ▸ hu) (hρ 2)).mp h2).symm
+    · intro he
+      have hu : apply (ρ 0) (ρ 1) ∈ V := apply_mem (hρ 0) (hρ 1)
+      exact ⟨apply (ρ 0) (ρ 1), hu,
+        (hiff_app _ _ _ hu (hρ 0) (hρ 1)).mpr rfl,
+        (hiff_app _ _ _ (hρ 3) hu (hρ 2)).mpr he.symm⟩
+  have h : DefinablePred V fun ρ ↦ ∀ t ∈ V,
+      t ∈ ρ 0 ↔ t ∈ U ∧ apply (apply t (ρ 1)) (ρ 2) = ρ 3 :=
+    DefinablePred.all
+      ((Delta0Pred.mem hN' 0 1).toDefinable.iff
+        ((Delta0Pred.mem_const hU 0).toDefinable.and
+          (happ_eq.reindex fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 4)))
+  exact h.of_iff fun ρ hρ ↦ by
+    have hcm := cylSetOn_mem hU (hρ 1) (hρ 2) (hρ 3)
+    have heq : ρ 0 = cylSetOn U (ρ 1) (ρ 2) (ρ 3) ↔
+        ∀ t ∈ V, t ∈ ρ 0 ↔ t ∈ cylSetOn U (ρ 1) (ρ 2) (ρ 3) :=
+      ⟨fun e _ _ ↦ by rw [e], fun e ↦ ZFSet.ext fun t ↦
+        ⟨fun ht ↦ (e t (hT' (hρ 0) ht)).mp ht, fun ht ↦ (e t (hT' hcm ht)).mpr ht⟩⟩
+    rw [heq]
+    exact forall₂_congr fun t _ ↦ by
+      rw [cylSetOn]
+      exact iff_congr Iff.rfl (ZFSet.mem_sep (p := fun t ↦ apply (apply t (ρ 1)) (ρ 2) = ρ 3)).symm
+
+/-- Helper: `IsCodeEval U l C E α r` is definable in `V` as a 4-ary relation in `(C, E, α, r)`. -/
+private theorem def_isCodeEval_tools {U l : ZFSet.{u}} (hU : U ∈ V) (hl : l ∈ V) :
+    DefinablePred V fun ρ ↦ IsCodeEval U l (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
+  have hT := TransitiveModel.trans (M := V)
+  have hN := TransitiveModel.nonempty (M := V)
+  have hω : ZFSet.omega.{u} ∈ V := omega_mem
+  have h0 : zfNat.{u} 0 ∈ V := empty_mem V
+  have h1 : zfNat.{u} 1 ∈ V := hT hω (zfNat_mem_omega 1)
+  have h2 : zfNat.{u} 2 ∈ V := hT hω (zfNat_mem_omega 2)
+  have hord : DefinablePred V fun ρ ↦ (ρ 2).IsOrdinal :=
+    (def_isOrdinal_tools (V := V)).reindex fun _ ↦ 2
+  have heFun : DefinablePred V fun ρ ↦ IsFunction (ρ 1) :=
+    (def_isFunction_tools (V := V)).reindex fun _ ↦ 1
+  have hrFun : DefinablePred V fun ρ ↦ IsFunction (ρ 3) :=
+    (def_isFunction_tools (V := V)).reindex fun _ ↦ 3
+  have hdomEq : DefinablePred V fun ρ ↦ dom (ρ 3) = dom (ρ 1) :=
+    (DefinablePred.all
+      ((DefinablePred.ex (Delta0Pred.pair_mem hT hN 1 0 5).toDefinable).iff
+        (DefinablePred.ex (Delta0Pred.pair_mem hT hN 1 0 3).toDefinable))).of_iff fun ρ hρ ↦ by
+      have hiff {f x : ZFSet.{u}} (hf : f ∈ V) :
+          (∃ w ∈ V, ZFSet.pair x w ∈ f) ↔ x ∈ dom f :=
+        ⟨fun ⟨w, _, hw⟩ ↦ mem_dom.mpr ⟨w, hw⟩,
+          fun hx ↦ let ⟨w, hw⟩ := mem_dom.mp hx
+            ⟨w, (pair_lr_mem_tools (hT hf hw)).2, hw⟩⟩
+      constructor
+      · intro h; refine ZFSet.ext fun x ↦ ?_
+        by_cases hx : x ∈ V
+        · exact (hiff (hρ 3)).symm.trans ((h x hx).trans (hiff (hρ 1)))
+        · exact ⟨fun hm ↦ (hx (hT (dom_mem (hρ 3)) hm)).elim,
+            fun hm ↦ (hx (hT (dom_mem (hρ 1)) hm)).elim⟩
+      · intro he x _
+        exact (hiff (hρ 3)).trans (by rw [he]; exact (hiff (hρ 1)).symm)
+  -- Helper terms inside `node` (env: `0=s, 1=C, 2=E, 3=α, 4=r`).
+  have tU : DefTerm V (fun _ ↦ U) := DefTerm.const hU
+  have tl : DefTerm V (fun _ ↦ l) := DefTerm.const hl
+  have tω : DefTerm V (fun _ ↦ ZFSet.omega.{u}) := DefTerm.const hω
+  have t0 : DefTerm V (fun _ ↦ zfNat.{u} 0) := DefTerm.const h0
+  have t1 : DefTerm V (fun _ ↦ zfNat.{u} 1) := DefTerm.const h1
+  have t2 : DefTerm V (fun _ ↦ zfNat.{u} 2) := DefTerm.const h2
+  have tsnoc {ts tk : (ℕ → ZFSet.{u}) → ZFSet.{u}}
+      (hts : DefTerm V ts) (htk : DefTerm V tk) :
+      DefTerm V (fun ρ ↦ snocSeq (ts ρ) (tk ρ)) :=
+    DefTerm.app2 (def_snocSeq_tools (V := V)) (fun _ hs _ hk ↦ snocSeq_mem hs hk) hts htk
+  have tdom {tf : (ℕ → ZFSet.{u}) → ZFSet.{u}} (htf : DefTerm V tf) :
+      DefTerm V (fun ρ ↦ dom (tf ρ)) :=
+    DefTerm.app1 (by
+      have hd : Definable2 V fun d f ↦ ∀ i ∈ V, i ∈ d ↔ ∃ w ∈ V, ZFSet.pair i w ∈ f :=
+        (DefinablePred.all ((Delta0Pred.mem hN 0 1).toDefinable.iff
+          (DefinablePred.ex (Delta0Pred.pair_mem hT hN 1 0 3).toDefinable))).of_iff fun _ _ ↦ by
+          simp only [envCons_zero, envCons_succ]
+      exact hd.of_iff fun ρ hρ ↦ by
+        have hdm := dom_mem (hρ 1)
+        constructor
+        · intro h; refine ZFSet.ext fun i ↦ ?_
+          by_cases hi : i ∈ V
+          · rw [h i hi, mem_dom]
+            exact ⟨fun ⟨w, _, hw⟩ ↦ ⟨w, hw⟩,
+              fun ⟨w, hw⟩ ↦ ⟨w, (pair_lr_mem_tools (hT (hρ 1) hw)).2, hw⟩⟩
+          · exact ⟨fun hm ↦ (hi (hT (hρ 0) hm)).elim, fun hm ↦ (hi (hT hdm hm)).elim⟩
+        · intro he i _; rw [he, mem_dom]
+          exact ⟨fun ⟨w, hw⟩ ↦ ⟨w, (pair_lr_mem_tools (hT (hρ 1) hw)).2, hw⟩,
+            fun ⟨w, _, hw⟩ ↦ ⟨w, hw⟩⟩)
+      (fun _ hf ↦ dom_mem hf) htf
+  have tmem {ta tb : (ℕ → ZFSet.{u}) → ZFSet.{u}}
+      (ha : DefTerm V ta) (hb : DefTerm V tb) :
+      DefinablePred V (fun ρ ↦ ta ρ ∈ tb ρ) :=
+    (DefinablePred.ex (ha.graph.and
+      (DefinablePred.ex (hb.shift.graph.and (Delta0Pred.mem hN 1 0).toDefinable)))).of_iff
+      fun ρ hρ ↦ ⟨fun ⟨_, _, e1, _, _, e2, h⟩ ↦ e1 ▸ e2 ▸ h,
+        fun h ↦ ⟨_, ha.mem ρ hρ, rfl, _, hb.mem ρ hρ, rfl, h⟩⟩
+  have teq {ta tb : (ℕ → ZFSet.{u}) → ZFSet.{u}}
+      (ha : DefTerm V ta) (hb : DefTerm V tb) :
+      DefinablePred V (fun ρ ↦ ta ρ = tb ρ) :=
+    (DefinablePred.ex (ha.graph.and
+      (DefinablePred.ex (hb.shift.graph.and (Delta0Pred.eq hN 1 0).toDefinable)))).of_iff
+      fun ρ hρ ↦ ⟨fun ⟨_, _, e1, _, _, e2, h⟩ ↦ e1 ▸ e2 ▸ h,
+        fun h ↦ ⟨_, ha.mem ρ hρ, rfl, _, hb.mem ρ hρ, rfl, h⟩⟩
+  have hrank : DefinablePred V fun ρ ↦ ∀ s ∈ dom (ρ 1), apply (ρ 3) s ∈ ρ 2 :=
+    (DefinablePred.all
+      ((tmem (DefTerm.var 0) (tdom (DefTerm.var 2))).imp
+        (tmem (defTerm_apply (DefTerm.var 4) (DefTerm.var 0)) (DefTerm.var 3)))).of_iff
+      fun ρ hρ ↦ by
+        simp only [envCons_zero, envCons_succ]
+        exact ⟨fun h s hs ↦ h s (hT (dom_mem (hρ 1)) hs) hs, fun h s _ hs ↦ h s hs⟩
+  have hcase1 : DefinablePred V fun ρ ↦
+      ∃ i ∈ l, ∃ j ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
+        ZFSet.pair (ρ 0) (ZFSet.pair (zfNat 2) (ZFSet.pair i (ZFSet.pair j k))) ∈ ρ 1 ∧
+        apply (ρ 2) (ρ 0) = cylSetOn U i j k := by
+    have hcyl : DefinablePred V fun ρ ↦
+        apply (ρ 5) (ρ 3) = cylSetOn U (ρ 2) (ρ 1) (ρ 0) :=
+      (DefinablePred.ex
+        ((defTerm_apply (DefTerm.var 5) (DefTerm.var 3)).graph.and
+          ((def_cylSetOn hU).reindex fun | 0 => 0 | 1 => 3 | 2 => 2 | _ => 1))).of_iff
+        fun ρ hρ ↦ by
+          simp only [envCons_zero, envCons_succ]
+          exact ⟨fun ⟨_, _, he, hc⟩ ↦ he ▸ hc,
+            fun hc ↦ ⟨apply (ρ 5) (ρ 3), apply_mem (hρ 5) (hρ 3), rfl, hc⟩⟩
+    exact (DefinablePred.bex_const hT hl
+      (DefinablePred.bex_const hT hω
+        (DefinablePred.bex_const hT hω
+          ((tmem (DefTerm.pair (DefTerm.var 3)
+              (DefTerm.pair t2 (DefTerm.pair (DefTerm.var 2)
+                (DefTerm.pair (DefTerm.var 1) (DefTerm.var 0)))))
+            (DefTerm.var 4)).and hcyl)))).of_iff fun _ _ ↦ by
+      simp only [envCons_zero, envCons_succ]
+  have hcase2 : DefinablePred V fun ρ ↦
+      ZFSet.pair (ρ 0) (zfNat 0) ∈ ρ 1 ∧
+      snocSeq (ρ 0) (zfNat 0) ∈ dom (ρ 2) ∧
+      apply (ρ 4) (snocSeq (ρ 0) (zfNat 0)) ∈ apply (ρ 4) (ρ 0) ∧
+      apply (ρ 2) (ρ 0) = U \ apply (ρ 2) (snocSeq (ρ 0) (zfNat 0)) :=
+    (tmem (DefTerm.pair (DefTerm.var 0) t0) (DefTerm.var 1)).and
+      ((tmem (tsnoc (DefTerm.var 0) t0) (tdom (DefTerm.var 2))).and
+        ((tmem (defTerm_apply (DefTerm.var 4) (tsnoc (DefTerm.var 0) t0))
+            (defTerm_apply (DefTerm.var 4) (DefTerm.var 0))).and
+          (teq (defTerm_apply (DefTerm.var 2) (DefTerm.var 0))
+            (defTerm_sdiff tU (defTerm_apply (DefTerm.var 2) (tsnoc (DefTerm.var 0) t0))))))
+  have hcase3 : DefinablePred V fun ρ ↦
+      ZFSet.pair (ρ 0) (zfNat 1) ∈ ρ 1 ∧
+      (∀ k ∈ ZFSet.omega.{u},
+        snocSeq (ρ 0) k ∈ dom (ρ 2) ∧ apply (ρ 4) (snocSeq (ρ 0) k) ∈ apply (ρ 4) (ρ 0)) ∧
+      apply (ρ 2) (ρ 0) =
+        ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u}, t ∈ apply (ρ 2) (snocSeq (ρ 0) k)) U := by
+    have hch : DefinablePred V fun ρ ↦
+        ∀ k ∈ ZFSet.omega.{u},
+          snocSeq (ρ 0) k ∈ dom (ρ 2) ∧ apply (ρ 4) (snocSeq (ρ 0) k) ∈ apply (ρ 4) (ρ 0) :=
+      DefinablePred.ball_const hT hω
+        ((tmem (tsnoc (DefTerm.var 1) (DefTerm.var 0)) (tdom (DefTerm.var 3))).and
+          (tmem (defTerm_apply (DefTerm.var 5) (tsnoc (DefTerm.var 1) (DefTerm.var 0)))
+            (defTerm_apply (DefTerm.var 5) (DefTerm.var 1))))
+    have hsep : DefinablePred V fun ρ ↦
+        apply (ρ 2) (ρ 0) =
+          ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u}, t ∈ apply (ρ 2) (snocSeq (ρ 0) k)) U :=
+      (DefinablePred.all
+        ((tmem (DefTerm.var 0) (defTerm_apply (DefTerm.var 3) (DefTerm.var 1))).iff
+          ((Delta0Pred.mem_const hU 0).toDefinable.and
+            (DefinablePred.bex_const hT hω
+              (tmem (DefTerm.var 1)
+                (defTerm_apply (DefTerm.var 4) (tsnoc (DefTerm.var 2) (DefTerm.var 0)))))))).of_iff
+        fun ρ hρ ↦ by
+          have hm1 : apply (ρ 2) (ρ 0) ∈ V := apply_mem (hρ 2) (hρ 0)
+          have hSsub : ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u},
+              t ∈ apply (ρ 2) (snocSeq (ρ 0) k)) U ⊆ U := ZFSet.sep_subset
+          constructor
+          · intro hall; refine ZFSet.ext fun t ↦ ?_
+            by_cases ht : t ∈ V
+            · rw [ZFSet.mem_sep]; exact hall t ht
+            · exact ⟨fun h ↦ (ht (hT hm1 h)).elim, fun h ↦ (ht (hT hU (hSsub h))).elim⟩
+          · intro he t _; simp only [envCons_zero, envCons_succ]; rw [he, ZFSet.mem_sep]
+    exact (tmem (DefTerm.pair (DefTerm.var 0) t1) (DefTerm.var 1)).and (hch.and hsep)
+  have hnode : DefinablePred V fun ρ ↦
+      ∀ s ∈ dom (ρ 1),
+        (∃ i ∈ l, ∃ j ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
+          ZFSet.pair s (ZFSet.pair (zfNat 2) (ZFSet.pair i (ZFSet.pair j k))) ∈ ρ 0 ∧
+          apply (ρ 1) s = cylSetOn U i j k) ∨
+        (ZFSet.pair s (zfNat 0) ∈ ρ 0 ∧ snocSeq s (zfNat 0) ∈ dom (ρ 1) ∧
+          apply (ρ 3) (snocSeq s (zfNat 0)) ∈ apply (ρ 3) s ∧
+          apply (ρ 1) s = U \ apply (ρ 1) (snocSeq s (zfNat 0))) ∨
+        (ZFSet.pair s (zfNat 1) ∈ ρ 0 ∧
+          (∀ k ∈ ZFSet.omega.{u},
+            snocSeq s k ∈ dom (ρ 1) ∧ apply (ρ 3) (snocSeq s k) ∈ apply (ρ 3) s) ∧
+          apply (ρ 1) s =
+            ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u}, t ∈ apply (ρ 1) (snocSeq s k)) U) :=
+    (DefinablePred.all
+      ((tmem (DefTerm.var 0) (tdom (DefTerm.var 2))).imp
+        (hcase1.or (hcase2.or hcase3)))).of_iff fun ρ hρ ↦ by
+      simp only [envCons_zero, envCons_succ]
+      exact ⟨fun h s hs ↦ h s (hT (dom_mem (hρ 1)) hs) hs, fun h s _ hs ↦ h s hs⟩
+  exact (hord.and (heFun.and (hrFun.and (hdomEq.and (hrank.and hnode))))).of_iff fun ρ _ ↦
+    ⟨fun ⟨ho, he, hr, hd, hrm, hn⟩ ↦ ⟨ho, he, hr, hd, hrm, hn⟩,
+     fun ⟨ho, he, hr, hd, hrm, hn⟩ ↦ ⟨ho, he, hr, hd, hrm, hn⟩⟩
+
+/-- Helper: `sUnion` of a set of ordinals is an ordinal. -/
+private theorem isOrdinal_sUnion_tools {O : ZFSet.{u}} (hO : ∀ α ∈ O, α.IsOrdinal) :
+    (ZFSet.sUnion O).IsOrdinal := by
+  rw [ZFSet.isOrdinal_iff_forall_mem_isTransitive]
+  refine ⟨fun x hx y hy ↦ ?_, fun x hx y hy z hz ↦ ?_⟩
+  · obtain ⟨α, hα, hxα⟩ := ZFSet.mem_sUnion.mp hx
+    exact ZFSet.mem_sUnion.mpr ⟨α, hα, (hO α hα).isTransitive x hxα hy⟩
+  · obtain ⟨α, hα, hxα⟩ := ZFSet.mem_sUnion.mp hx
+    exact (ZFSet.isOrdinal_iff_forall_mem_isTransitive.mp ((hO α hα).mem hxα)).1 y hy hz
+
+/-- Helper: `((a₁, b₁), (c₁, d₁))` injectivity. -/
+private theorem pp_inj_tools {a₁ b₁ c₁ d₁ a₂ b₂ c₂ d₂ : ZFSet.{u}}
+    (h : ZFSet.pair (ZFSet.pair a₁ b₁) (ZFSet.pair c₁ d₁) =
+      ZFSet.pair (ZFSet.pair a₂ b₂) (ZFSet.pair c₂ d₂)) :
+    a₁ = a₂ ∧ b₁ = b₂ ∧ c₁ = c₂ ∧ d₁ = d₂ := by
+  obtain ⟨e1, e2⟩ := ZFSet.pair_inj.mp h
+  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e1
+  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e2
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+set_option linter.longDeclaration false in
+/-- `unionCode n F` evaluates to the `ω`-indexed union of the sets evaluated by `apply F k`. -/
+theorem hasEval_unionCode {U F : ZFSet.{u}} {n : ℕ} {A : ZFSet.{u} → ZFSet.{u}}
+    (hU : U ∈ V) (hF : F ∈ V)
+    (hsub : ∀ k ∈ ZFSet.omega.{u}, apply F k ⊆ codeBase (zfNat n))
+    (hev : ∀ k ∈ ZFSet.omega.{u}, HasEval V U (zfNat n) (apply F k) (A k)) :
+    HasEval V U (zfNat n) (unionCode n F)
+      (ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u}, t ∈ A k) U) := by
+  have hT := TransitiveModel.trans (M := V)
+  have hN := TransitiveModel.nonempty (M := V)
+  have hnm : zfNat.{u} n ∈ V := hT omega_mem (zfNat_mem_omega n)
+  have h1w : zfNat.{u} 1 ∈ ZFSet.omega.{u} := zfNat_mem_omega 1
+  have h1m : zfNat.{u} 1 ∈ V := hT omega_mem h1w
+  have h0m : zfNat.{u} 0 ∈ V := empty_mem V
+  have hFS := finSeqs_mem_of_mem (M := V) omega_mem
+  have hPU := powersetIn_mem hU
+  have hce_def := def_isCodeEval_tools (V := V) hU hnm
+  let Wit (k w : ZFSet.{u}) : Prop :=
+    ∃ E ∈ V, ∃ α ∈ V, ∃ r ∈ V,
+      w = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) ∧
+      IsCodeEval U (zfNat n) (apply F k) E α r ∧ ∅ ∈ dom E
+  have hW_def : Definable2 V Wit := by
+    have hce_app : DefinablePred V fun ρ ↦
+        IsCodeEval U (zfNat n) (apply F (ρ 3)) (ρ 2) (ρ 1) (ρ 0) :=
+      (DefinablePred.ex ((defTerm_apply (DefTerm.const hF) (DefTerm.var 3)).graph.and
+        (hce_def.reindex fun | 0 => 0 | 1 => 3 | 2 => 2 | _ => 1))).of_iff fun ρ hρ ↦ by
+        simp only [Function.comp_def, envCons_zero, envCons_succ]
+        exact ⟨fun ⟨_, _, he, hc⟩ ↦ he ▸ hc,
+          fun hc ↦ ⟨apply F (ρ 3), apply_mem hF (hρ 3), rfl, hc⟩⟩
+    have hw_eq : DefinablePred V fun ρ ↦
+        ρ 4 = ZFSet.pair (ZFSet.pair (apply F (ρ 3)) (ρ 2)) (ZFSet.pair (ρ 1) (ρ 0)) :=
+      (DefinablePred.ex ((defTerm_apply (DefTerm.const hF) (DefTerm.var 3)).graph.and
+        (DefinablePred.ex ((DefTerm.pair (DefTerm.pair (DefTerm.var 0) (DefTerm.var 3))
+          (DefTerm.pair (DefTerm.var 2) (DefTerm.var 1))).graph.and
+          (Delta0Pred.eq hN 6 0).toDefinable)))).of_iff fun ρ hρ ↦ by
+        simp only [envCons_zero, envCons_succ]
+        exact ⟨fun ⟨_, _, e1, _, _, e2, e3⟩ ↦ e3.trans (e2.trans (by rw [e1])),
+          fun he ↦ ⟨apply F (ρ 3), apply_mem hF (hρ 3), rfl, ρ 4, hρ 4, he, rfl⟩⟩
+    have h0d : DefinablePred V fun ρ ↦ ∅ ∈ dom (ρ 2) :=
+      (DefinablePred.ex ((Delta0Pred.eq_const h0m 0).toDefinable.and
+        (DefinablePred.ex (Delta0Pred.pair_mem hT hN 1 0 4).toDefinable))).of_iff fun ρ hρ ↦ by
+        simp only [envCons_zero, envCons_succ]
+        exact ⟨fun ⟨_, _, rfl, w, _, hw⟩ ↦ mem_dom.mpr ⟨w, hw⟩,
+          fun hd ↦ let ⟨w, hw⟩ := mem_dom.mp hd
+            ⟨∅, h0m, rfl, w, (pair_lr_mem_tools (hT (hρ 2) hw)).2, hw⟩⟩
+    exact (DefinablePred.ex (DefinablePred.ex (DefinablePred.ex
+      (hw_eq.and (hce_app.and h0d))))).of_iff fun _ _ ↦ by
+      simp only [envCons_zero, envCons_succ, Wit]
+  obtain ⟨Wset, hWm, hW⟩ := collection_of_definable hW_def omega_mem fun k hk ↦ by
+    obtain ⟨_, _, E, hEm, α, hαm, r, hrm, hce, hd0, -⟩ := hev k hk
+    exact ⟨ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r),
+      pair_mem (pair_mem (apply_mem hF (hT omega_mem hk)) hEm) (pair_mem hαm hrm),
+      E, hEm, α, hαm, r, hrm, rfl, hce, hd0⟩
+  obtain ⟨wf, hwfm, _, hwf⟩ := exists_selector_of_definable omega_mem hWm hW_def hW
+  have hα_def : Definable2 V fun k α ↦
+      ∃ E ∈ V, ∃ r ∈ V,
+        apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) :=
+    (DefinablePred.ex (DefinablePred.ex
+      (DefinablePred.ex ((defTerm_apply (DefTerm.const hwfm) (DefTerm.var 2)).graph.and
+        (DefinablePred.ex ((defTerm_apply (DefTerm.const hF) (DefTerm.var 3)).graph.and
+          (DefinablePred.ex ((DefTerm.pair (DefTerm.pair (DefTerm.var 0) (DefTerm.var 3))
+            (DefTerm.pair (DefTerm.var 5) (DefTerm.var 2))).graph.and
+            (Delta0Pred.eq hN 2 0).toDefinable)))))))).of_iff fun ρ hρ ↦ by
+      simp only [envCons_zero, envCons_succ]
+      exact exists_congr fun E ↦ and_congr_right fun hEm ↦
+        exists_congr fun r ↦ and_congr_right fun hrm ↦
+        ⟨fun ⟨_, _, e1, _, _, e2, _, _, e3, e4⟩ ↦ e1.symm.trans (e4.trans (e3.trans (by rw [e2]))),
+         fun he ↦ ⟨apply wf (ρ 0), apply_mem hwfm (hρ 0), rfl,
+           apply F (ρ 0), apply_mem hF (hρ 0), rfl,
+           apply wf (ρ 0), apply_mem hwfm (hρ 0), he, rfl⟩⟩
+  obtain ⟨Uα, hUαm, hUα⟩ := collection_of_definable hα_def omega_mem fun k hk ↦ by
+    obtain ⟨E, hEm, α, hαm, r, hrm, he, -⟩ := hwf k hk
+    exact ⟨α, hαm, E, hEm, r, hrm, he⟩
+  let Ords := ZFSet.sep ZFSet.IsOrdinal Uα
+  have hOrds_m : Ords ∈ V := sep_mem_of_definable def_isOrdinal_tools hUαm
+  let β := ZFSet.sUnion Ords
+  have hβm : β ∈ V := sUnion_mem hOrds_m
+  have hβord : β.IsOrdinal := isOrdinal_sUnion_tools fun _ h ↦ (ZFSet.mem_sep.mp h).2
+  have hα_sub : ∀ {k E α r}, k ∈ ZFSet.omega.{u} →
+      apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) →
+      α.IsOrdinal → α ⊆ β := fun hk he haord ↦ by
+    obtain ⟨α', hα'U, E', -, r', -, he'⟩ := hUα _ hk
+    obtain ⟨-, -, hαeq, -⟩ := pp_inj_tools (he.symm.trans he')
+    subst hαeq
+    exact fun x hx ↦ ZFSet.mem_sUnion.mpr ⟨_, ZFSet.mem_sep.mpr ⟨hα'U, haord⟩, hx⟩
+  have hval_eq : ∀ {k E α r}, k ∈ ZFSet.omega.{u} →
+      apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) →
+      IsCodeEval U (zfNat n) (apply F k) E α r → ∅ ∈ dom E → apply E ∅ = A k := by
+    intro k E α r hk _ hce hd0
+    obtain ⟨_, hdetk, E', -, α', -, r', -, hce', hd0', hAk⟩ := hev k hk
+    rw [← hAk]; exact hce.eq_on hdetk hce' hd0 hd0'
+  have hE_sub : ∀ {k E α r}, k ∈ ZFSet.omega.{u} →
+      IsCodeEval U (zfNat n) (apply F k) E α r → E ∈ V →
+      E ⊆ ZFSet.prod (finSeqs ZFSet.omega.{u}) (powersetIn V U) := by
+    intro k E α r hk hce hEm z hz
+    obtain ⟨s, y, rfl⟩ := hce.eFun.1 z hz
+    have hsd := mem_dom.mpr ⟨y, hz⟩
+    have hys : y = apply E s := (apply_eq_of_mem hce.eFun hz).symm
+    have hyU : apply E s ⊆ U := by
+      rcases hce.node s hsd with ⟨_, -, _, -, _, -, -, he⟩ | ⟨-, -, -, he⟩ | ⟨-, -, he⟩
+      · rw [he]; exact ZFSet.sep_subset
+      · rw [he]; exact fun _ h ↦ (ZFSet.mem_sdiff.mp h).1
+      · rw [he]; exact ZFSet.sep_subset
+    exact ZFSet.pair_mem_prod.mpr
+      ⟨dom_sub_finSeqs_tools (hsub k hk) hce hsd,
+        hys ▸ (mem_powersetIn hU).mpr ⟨apply_mem hEm (hT (dom_mem hEm) hsd), hyU⟩⟩
+  have hr_sub : ∀ {k E α r}, k ∈ ZFSet.omega.{u} →
+      IsCodeEval U (zfNat n) (apply F k) E α r → α ⊆ β →
+      r ⊆ ZFSet.prod (finSeqs ZFSet.omega.{u}) β := by
+    intro k E α r hk hce hαβ z hz
+    obtain ⟨s, γ, rfl⟩ := hce.rFun.1 z hz
+    have hsd := hce.dom_eq ▸ mem_dom.mpr ⟨γ, hz⟩
+    exact ZFSet.pair_mem_prod.mpr
+      ⟨dom_sub_finSeqs_tools (hsub k hk) hce hsd,
+        hαβ ((apply_eq_of_mem hce.rFun hz) ▸ hce.rank_mem s hsd)⟩
+  let Aset := ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u}, t ∈ A k) U
+  have hAm : Aset ∈ V := by
+    have hdef : Definable1 V fun t ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ E ∈ V, ∃ α ∈ V, ∃ r ∈ V,
+        apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) ∧
+        t ∈ apply E ∅ := by
+      have hterm : DefinablePred V fun ρ ↦
+          apply wf (ρ 3) = ZFSet.pair (ZFSet.pair (apply F (ρ 3)) (ρ 2)) (ZFSet.pair (ρ 1) (ρ 0)) :=
+        (DefinablePred.ex ((defTerm_apply (DefTerm.const hwfm) (DefTerm.var 3)).graph.and
+          (DefinablePred.ex ((defTerm_apply (DefTerm.const hF) (DefTerm.var 4)).graph.and
+            (DefinablePred.ex ((DefTerm.pair (DefTerm.pair (DefTerm.var 0) (DefTerm.var 4))
+              (DefTerm.pair (DefTerm.var 3) (DefTerm.var 2))).graph.and
+              (Delta0Pred.eq hN 2 0).toDefinable)))))).of_iff fun ρ hρ ↦ by
+          simp only [envCons_zero, envCons_succ]
+          exact ⟨fun ⟨_, _, e1, _, _, e2, _, _, e3, e4⟩ ↦
+              e1.symm.trans (e4.trans (e3.trans (by rw [e2]))),
+            fun he ↦ ⟨apply wf (ρ 3), apply_mem hwfm (hρ 3), rfl,
+              apply F (ρ 3), apply_mem hF (hρ 3), rfl,
+              apply wf (ρ 3), apply_mem hwfm (hρ 3), he, rfl⟩⟩
+      have hmem0 : DefinablePred V fun ρ ↦ ρ 4 ∈ apply (ρ 2) ∅ :=
+        (DefinablePred.ex ((defTerm_apply (DefTerm.var 2) (DefTerm.const h0m)).graph.and
+          (Delta0Pred.mem hN 5 0).toDefinable)).of_iff fun ρ hρ ↦ by
+          simp only [envCons_zero, envCons_succ]
+          exact ⟨fun ⟨_, _, he, hm⟩ ↦ he ▸ hm,
+            fun hm ↦ ⟨apply (ρ 2) ∅, apply_mem (hρ 2) h0m, rfl, hm⟩⟩
+      exact (DefinablePred.bex_const hT omega_mem
+        (DefinablePred.ex (DefinablePred.ex (DefinablePred.ex (hterm.and hmem0))))).of_iff
+        fun _ _ ↦ by simp only [envCons_zero, envCons_succ]
+    have heq : Aset = ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ E ∈ V, ∃ α ∈ V, ∃ r ∈ V,
+        apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) ∧
+        t ∈ apply E ∅) U := by
+      ext t; simp only [Aset, ZFSet.mem_sep]
+      refine and_congr_right fun _ ↦ exists_congr fun k ↦ and_congr_right fun hk ↦ ?_
+      constructor
+      · intro ht
+        obtain ⟨E, hEm, α, hαm, r, hrm, he, hce, hd0⟩ := hwf k hk
+        exact ⟨E, hEm, α, hαm, r, hrm, he, (hval_eq hk he hce hd0).symm ▸ ht⟩
+      · rintro ⟨E, -, α, -, r, -, he, ht⟩
+        obtain ⟨E₀, -, α₀, -, r₀, -, he₀, hce₀, hd0₀⟩ := hwf k hk
+        obtain ⟨-, hE0, hα0, hr0⟩ := pp_inj_tools (he.symm.trans he₀)
+        subst hE0; subst hα0; subst hr0
+        exact (hval_eq hk he₀ hce₀ hd0₀) ▸ ht
+    rw [heq]; exact sep_mem_of_definable hdef hU
+  let shiftJoin (slot : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (Cod : ZFSet.{u}) :=
+    ZFSet.sep (fun w ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ E ∈ V, ∃ α ∈ V, ∃ r ∈ V,
+      apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) ∧
+      ∃ t ∈ finSeqs ZFSet.omega.{u}, ∃ y ∈ Cod,
+        ZFSet.pair t y ∈ slot E α r ∧ w = ZFSet.pair (consSeq k t) y)
+      (ZFSet.prod (finSeqs ZFSet.omega.{u}) Cod)
+  let E' := insert (ZFSet.pair ∅ Aset) (shiftJoin (fun E _ _ ↦ E) (powersetIn V U))
+  let r' := insert (ZFSet.pair ∅ β) (shiftJoin (fun _ _ r ↦ r) β)
+  have hshift_mem : ∀ (pick : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) {Cod : ZFSet.{u}},
+      Cod ∈ V → (DefinablePred V fun ρ ↦ ZFSet.pair (ρ 1) (ρ 0) ∈ pick (ρ 4) (ρ 3) (ρ 2)) →
+      shiftJoin pick Cod ∈ V := by
+    intro pick Cod hCod hpm
+    have hwf_eq : DefinablePred V fun ρ ↦
+        apply wf (ρ 5) = ZFSet.pair (ZFSet.pair (apply F (ρ 5)) (ρ 4)) (ZFSet.pair (ρ 3) (ρ 2)) :=
+      (DefinablePred.ex ((defTerm_apply (DefTerm.const hwfm) (DefTerm.var 5)).graph.and
+        (DefinablePred.ex ((defTerm_apply (DefTerm.const hF) (DefTerm.var 6)).graph.and
+          (DefinablePred.ex ((DefTerm.pair (DefTerm.pair (DefTerm.var 0) (DefTerm.var 6))
+            (DefTerm.pair (DefTerm.var 5) (DefTerm.var 4))).graph.and
+            (Delta0Pred.eq hN 2 0).toDefinable)))))).of_iff fun ρ hρ ↦ by
+        simp only [envCons_zero, envCons_succ]
+        exact ⟨fun ⟨_, _, e1, _, _, e2, _, _, e3, e4⟩ ↦
+            e1.symm.trans (e4.trans (e3.trans (by rw [e2]))),
+          fun he ↦ ⟨apply wf (ρ 5), apply_mem hwfm (hρ 5), rfl,
+            apply F (ρ 5), apply_mem hF (hρ 5), rfl,
+            apply wf (ρ 5), apply_mem hwfm (hρ 5), he, rfl⟩⟩
+    have hweq : DefinablePred V fun ρ ↦ ρ 6 = ZFSet.pair (consSeq (ρ 5) (ρ 1)) (ρ 0) :=
+      (DefinablePred.ex ((def_consSeq.reindex fun | 0 => 0 | 1 => 6 | _ => 2).and
+        (Delta0Pred.isPair hT hN 0 1 7).toDefinable)).of_iff fun ρ hρ ↦ by
+        simp only [Function.comp_def, envCons_zero, envCons_succ]
+        exact ⟨fun ⟨_, _, hc, hp⟩ ↦ hc ▸ hp,
+          fun hp ↦ ⟨consSeq (ρ 5) (ρ 1), consSeq_mem (hρ 5) (hρ 1), rfl, hp⟩⟩
+    have hdef : Definable1 V fun w ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ E ∈ V, ∃ α ∈ V, ∃ r ∈ V,
+        apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) ∧
+        ∃ t ∈ finSeqs ZFSet.omega.{u}, ∃ y ∈ Cod,
+          ZFSet.pair t y ∈ pick E α r ∧ w = ZFSet.pair (consSeq k t) y :=
+      (DefinablePred.bex_const hT omega_mem
+        (DefinablePred.ex (DefinablePred.ex (DefinablePred.ex
+          (DefinablePred.bex_const hT hFS
+            (DefinablePred.bex_const hT hCod
+              (hwf_eq.and (hpm.and hweq)))))))).of_iff fun _ _ ↦ by
+        simp only [envCons_zero, envCons_succ]
+        exact exists_congr fun k ↦ and_congr_right fun _ ↦
+          exists_congr fun E ↦ and_congr_right fun _ ↦
+          exists_congr fun α ↦ and_congr_right fun _ ↦
+          exists_congr fun r ↦ and_congr_right fun _ ↦
+          ⟨fun ⟨t, ht, y, hy, hw, hp, he⟩ ↦ ⟨hw, t, ht, y, hy, hp, he⟩,
+           fun ⟨hw, t, ht, y, hy, hp, he⟩ ↦ ⟨t, ht, y, hy, hw, hp, he⟩⟩
+    exact sep_mem_of_definable hdef (prod_mem hFS hCod)
+  have hE'm : E' ∈ V := insert_mem (pair_mem h0m hAm)
+    (hshift_mem (fun E _ _ ↦ E) hPU (Delta0Pred.pair_mem hT hN 1 0 4).toDefinable)
+  have hr'm : r' ∈ V := insert_mem (pair_mem h0m hβm)
+    (hshift_mem (fun _ _ r ↦ r) hβm (Delta0Pred.pair_mem hT hN 1 0 2).toDefinable)
+  have hC'det : IsDetCode (unionCode n F) := by
+    intro s l₁ l₂ h1 h2
+    rcases (mem_unionCode hsub).mp h1 with e1 | ⟨k₁, hk₁, t₁, y₁, ht₁, he₁⟩ <;>
+    rcases (mem_unionCode hsub).mp h2 with e2 | ⟨k₂, hk₂, t₂, y₂, ht₂, he₂⟩
+    · exact (ZFSet.pair_inj.mp e1).2.trans (ZFSet.pair_inj.mp e2).2.symm
+    · exact (consSeq_ne_empty k₂ t₂
+        ((ZFSet.pair_inj.mp he₂).1.symm.trans (ZFSet.pair_inj.mp e1).1)).elim
+    · exact (consSeq_ne_empty k₁ t₁
+        ((ZFSet.pair_inj.mp he₁).1.symm.trans (ZFSet.pair_inj.mp e2).1)).elim
+    · obtain ⟨hsk₁, hl₁⟩ := ZFSet.pair_inj.mp he₁
+      obtain ⟨hsk₂, hl₂⟩ := ZFSet.pair_inj.mp he₂
+      obtain ⟨rfl, rfl⟩ := consSeq_inj hk₁ hk₂
+        (ZFSet.pair_mem_prod.mp (hsub k₁ hk₁ ht₁)).1
+        (ZFSet.pair_mem_prod.mp (hsub k₂ hk₂ ht₂)).1 (hsk₁.symm.trans hsk₂)
+      rw [hl₁, hl₂]; exact (hev k₁ hk₁).2.1 t₁ y₁ y₂ ht₁ ht₂
+  have hjoin_fn : ∀ (pick : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u}) (Cod v : ZFSet.{u}),
+      (∀ k ∈ ZFSet.omega.{u}, ∀ E α r,
+        apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) →
+        IsFunction (pick E α r)) →
+      IsFunction (insert (ZFSet.pair ∅ v) (shiftJoin pick Cod)) := by
+    intro pick Cod v hpf
+    refine ⟨fun z hz ↦ (ZFSet.mem_insert_iff.mp hz).elim (fun e ↦ e ▸ ⟨_, _, rfl⟩)
+      (fun h ↦ let ⟨a, _, b, _, e⟩ := ZFSet.mem_prod.mp (ZFSet.sep_subset h); ⟨a, b, e⟩),
+      fun a b₁ b₂ h1 h2 ↦ ?_⟩
+    rcases ZFSet.mem_insert_iff.mp h1 with e1 | s1 <;>
+    rcases ZFSet.mem_insert_iff.mp h2 with e2 | s2
+    · exact (ZFSet.pair_inj.mp e1).2.trans (ZFSet.pair_inj.mp e2).2.symm
+    · obtain ⟨_, k, -, _, -, _, -, _, -, -, t, -, _, -, -, hw⟩ := ZFSet.mem_sep.mp s2
+      exact (consSeq_ne_empty k t
+        ((ZFSet.pair_inj.mp hw).1.symm.trans (ZFSet.pair_inj.mp e1).1)).elim
+    · obtain ⟨_, k, -, _, -, _, -, _, -, -, t, -, _, -, -, hw⟩ := ZFSet.mem_sep.mp s1
+      exact (consSeq_ne_empty k t
+        ((ZFSet.pair_inj.mp hw).1.symm.trans (ZFSet.pair_inj.mp e2).1)).elim
+    · obtain ⟨_, k₁, hk₁, E₁, -, α₁, -, r₁, -, he₁, t₁, ht₁, y₁, -, hp₁, hw₁⟩ :=
+        ZFSet.mem_sep.mp s1
+      obtain ⟨_, k₂, hk₂, E₂, -, α₂, -, r₂, -, he₂, t₂, ht₂, y₂, -, hp₂, hw₂⟩ :=
+        ZFSet.mem_sep.mp s2
+      obtain ⟨rfl, rfl⟩ := consSeq_inj hk₁ hk₂ ht₁ ht₂
+        ((ZFSet.pair_inj.mp hw₁).1.symm.trans (ZFSet.pair_inj.mp hw₂).1)
+      obtain ⟨-, hE, hα, hr⟩ := pp_inj_tools (he₁.symm.trans he₂)
+      subst hE; subst hα; subst hr
+      rw [(ZFSet.pair_inj.mp hw₁).2, (ZFSet.pair_inj.mp hw₂).2]
+      exact (hpf k₁ hk₁ E₁ α₁ r₁ he₁).2 t₁ y₁ y₂ hp₁ hp₂
+  have hE'f : IsFunction E' := hjoin_fn (fun E _ _ ↦ E) (powersetIn V U) Aset
+    fun k hk E α r he ↦ by
+      obtain ⟨E₀, -, α₀, -, r₀, -, he₀, hce₀, -⟩ := hwf k hk
+      obtain ⟨-, hE, -, -⟩ := pp_inj_tools (he.symm.trans he₀)
+      exact hE ▸ hce₀.eFun
+  have hr'f : IsFunction r' := hjoin_fn (fun _ _ r ↦ r) β β
+    fun k hk E α r he ↦ by
+      obtain ⟨E₀, -, α₀, -, r₀, -, he₀, hce₀, -⟩ := hwf k hk
+      obtain ⟨-, -, -, hr⟩ := pp_inj_tools (he.symm.trans he₀)
+      exact hr ▸ hce₀.rFun
+  have hE's : ∀ {k E α r t}, k ∈ ZFSet.omega.{u} → E ∈ V → α ∈ V → r ∈ V →
+      apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) →
+      IsCodeEval U (zfNat n) (apply F k) E α r → t ∈ dom E →
+      consSeq k t ∈ dom E' ∧ apply E' (consSeq k t) = apply E t := by
+    intro k E α r t hk hEm hαm hrm he hce ht
+    obtain ⟨htf, hyU⟩ := ZFSet.pair_mem_prod.mp (hE_sub hk hce hEm (pair_apply_mem hce.eFun ht))
+    have hmem : ZFSet.pair (consSeq k t) (apply E t) ∈ E' :=
+      ZFSet.mem_insert_of_mem _ (ZFSet.mem_sep.mpr
+        ⟨ZFSet.pair_mem_prod.mpr ⟨consSeq_mem_finSeqs htf hk, hyU⟩,
+          k, hk, E, hEm, α, hαm, r, hrm, he, t, htf, apply E t, hyU,
+          pair_apply_mem hce.eFun ht, rfl⟩)
+    exact ⟨mem_dom.mpr ⟨_, hmem⟩, apply_eq_of_mem hE'f hmem⟩
+  have hr's : ∀ {k E α r t}, k ∈ ZFSet.omega.{u} → E ∈ V → α ∈ V → r ∈ V →
+      apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) →
+      IsCodeEval U (zfNat n) (apply F k) E α r → t ∈ dom E →
+      consSeq k t ∈ dom r' ∧ apply r' (consSeq k t) = apply r t := by
+    intro k E α r t hk hEm hαm hrm he hce ht
+    have htr : t ∈ dom r := hce.dom_eq.symm ▸ ht
+    obtain ⟨htf, hyβ⟩ := ZFSet.pair_mem_prod.mp
+      (hr_sub hk hce (hα_sub hk he hce.ord) (pair_apply_mem hce.rFun htr))
+    have hmem : ZFSet.pair (consSeq k t) (apply r t) ∈ r' :=
+      ZFSet.mem_insert_of_mem _ (ZFSet.mem_sep.mpr
+        ⟨ZFSet.pair_mem_prod.mpr ⟨consSeq_mem_finSeqs htf hk, hyβ⟩,
+          k, hk, E, hEm, α, hαm, r, hrm, he, t, htf, apply r t, hyβ,
+          pair_apply_mem hce.rFun htr, rfl⟩)
+    exact ⟨mem_dom.mpr ⟨_, hmem⟩, apply_eq_of_mem hr'f hmem⟩
+  have hdomE' : ∀ s, s ∈ dom E' ↔ s = ∅ ∨ ∃ k ∈ ZFSet.omega.{u}, ∃ E ∈ V, ∃ α ∈ V, ∃ r ∈ V,
+      apply wf k = ZFSet.pair (ZFSet.pair (apply F k) E) (ZFSet.pair α r) ∧
+      ∃ t ∈ dom E, s = consSeq k t := by
+    intro s; rw [mem_dom]; constructor
+    · rintro ⟨y, hy⟩
+      rcases ZFSet.mem_insert_iff.mp hy with e | hs
+      · exact .inl (ZFSet.pair_inj.mp e).1
+      · obtain ⟨_, k, hk, E, hEm, α, hαm, r, hrm, he, t, -, _, -, hp, hw⟩ := ZFSet.mem_sep.mp hs
+        exact .inr ⟨k, hk, E, hEm, α, hαm, r, hrm, he, t,
+          mem_dom.mpr ⟨y, (ZFSet.pair_inj.mp hw).2 ▸ hp⟩, (ZFSet.pair_inj.mp hw).1⟩
+    · rintro (rfl | ⟨k, hk, E, hEm, α, hαm, r, hrm, he, t, ht, rfl⟩)
+      · exact ⟨Aset, ZFSet.mem_insert _ _⟩
+      · obtain ⟨E₀, hEm₀, α₀, hαm₀, r₀, hrm₀, he₀, hce₀, -⟩ := hwf k hk
+        obtain ⟨-, hE0, hα0, hr0⟩ := pp_inj_tools (he.symm.trans he₀)
+        subst hE0; subst hα0; subst hr0
+        exact mem_dom.mp (hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ ht).1
+  have hdomr' : dom r' = dom E' := ZFSet.ext fun s ↦ by
+    rw [hdomE', mem_dom]; constructor
+    · rintro ⟨y, hy⟩
+      rcases ZFSet.mem_insert_iff.mp hy with e | hs
+      · exact .inl (ZFSet.pair_inj.mp e).1
+      · obtain ⟨_, k, hk, E, hEm, α, hαm, r, hrm, he, t, -, _, -, hp, hw⟩ := ZFSet.mem_sep.mp hs
+        obtain ⟨E₀, -, α₀, -, r₀, -, he₀, hce₀, -⟩ := hwf k hk
+        obtain ⟨-, hE0, -, hr0⟩ := pp_inj_tools (he.symm.trans he₀)
+        exact .inr ⟨k, hk, E, hEm, α, hαm, r, hrm, he, t,
+          by rw [hE0, ← hce₀.dom_eq, ← hr0]; exact mem_dom.mpr ⟨y, (ZFSet.pair_inj.mp hw).2 ▸ hp⟩,
+          (ZFSet.pair_inj.mp hw).1⟩
+    · rintro (rfl | ⟨k, hk, E, hEm, α, hαm, r, hrm, he, t, ht, rfl⟩)
+      · exact ⟨β, ZFSet.mem_insert _ _⟩
+      · obtain ⟨E₀, hEm₀, α₀, hαm₀, r₀, hrm₀, he₀, hce₀, -⟩ := hwf k hk
+        obtain ⟨-, hE0, hα0, hr0⟩ := pp_inj_tools (he.symm.trans he₀)
+        subst hE0; subst hα0; subst hr0
+        exact mem_dom.mp (hr's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ ht).1
+  refine ⟨unionCode_sub_codeBase n F, hC'det, E', hE'm, insert β β, insert_mem hβm hβm, r', hr'm,
+    ⟨ZFSet.isOrdinal_succ hβord, hE'f, hr'f, hdomr', ?_, ?_⟩,
+    (hdomE' ∅).mpr (.inl rfl), apply_eq_of_mem hE'f (ZFSet.mem_insert _ _)⟩
+  · intro s hs
+    rcases (hdomE' s).mp hs with rfl | ⟨k, hk, E, -, α, -, r, -, he, t, ht, rfl⟩
+    · rw [apply_eq_of_mem hr'f (ZFSet.mem_insert _ _)]; exact ZFSet.mem_insert β β
+    · obtain ⟨E₀, hEm₀, α₀, hαm₀, r₀, hrm₀, he₀, hce₀, -⟩ := hwf k hk
+      obtain ⟨-, hE0, hα0, hr0⟩ := pp_inj_tools (he.symm.trans he₀)
+      subst hE0; subst hα0; subst hr0
+      rw [(hr's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ ht).2]
+      exact ZFSet.mem_insert_of_mem β (hα_sub hk he₀ hce₀.ord (hce₀.rank_mem t ht))
+  · intro s hs
+    rcases (hdomE' s).mp hs with rfl | ⟨k, hk, E, -, α, -, r, -, he, t, ht, rfl⟩
+    · right; right
+      refine ⟨ZFSet.mem_insert _ _, fun k hk ↦ ?_, ?_⟩
+      · obtain ⟨E₀, hEm₀, α₀, hαm₀, r₀, hrm₀, he₀, hce₀, hd0₀⟩ := hwf k hk
+        rw [← consSeq_empty_eq_snocSeq]
+        exact ⟨(hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ hd0₀).1,
+          by rw [(hr's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ hd0₀).2,
+               apply_eq_of_mem hr'f (ZFSet.mem_insert _ _)]
+             exact hα_sub hk he₀ hce₀.ord (hce₀.rank_mem ∅ hd0₀)⟩
+      · rw [apply_eq_of_mem hE'f (ZFSet.mem_insert _ _)]
+        refine ZFSet.ext fun x ↦ ?_
+        simp only [Aset, ZFSet.mem_sep]
+        refine and_congr_right fun _ ↦ exists_congr fun k ↦ and_congr_right fun hk ↦ ?_
+        obtain ⟨E₀, hEm₀, α₀, hαm₀, r₀, hrm₀, he₀, hce₀, hd0₀⟩ := hwf k hk
+        rw [← consSeq_empty_eq_snocSeq, (hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ hd0₀).2,
+          hval_eq hk he₀ hce₀ hd0₀]
+    · obtain ⟨E₀, hEm₀, α₀, hαm₀, r₀, hrm₀, he₀, hce₀, -⟩ := hwf k hk
+      obtain ⟨-, hE0, hα0, hr0⟩ := pp_inj_tools (he.symm.trans he₀)
+      subst hE0; subst hα0; subst hr0
+      have htf := dom_sub_finSeqs_tools (hsub k hk) hce₀ ht
+      rcases hce₀.node t ht with
+        ⟨i, hi, j, hj, m, hm, hc, hEt⟩ | ⟨hc, hsn, hlt, hEt⟩ | ⟨hc, hsn, hEt⟩
+      · left
+        exact ⟨i, hi, j, hj, m, hm,
+          (mem_unionCode hsub).mpr (.inr ⟨k, hk, t, _, hc, rfl⟩),
+          by rw [(hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ ht).2, hEt]⟩
+      · right; left
+        refine ⟨(mem_unionCode hsub).mpr (.inr ⟨k, hk, t, _, hc, rfl⟩),
+          by rw [← consSeq_snocSeq htf hk (zfNat_mem_omega 0)]
+             exact (hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ hsn).1,
+          by rw [← consSeq_snocSeq htf hk (zfNat_mem_omega 0),
+               (hr's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ hsn).2,
+               (hr's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ ht).2]; exact hlt,
+          by rw [← consSeq_snocSeq htf hk (zfNat_mem_omega 0),
+               (hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ hsn).2,
+               (hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ ht).2]; exact hEt⟩
+      · right; right
+        refine ⟨(mem_unionCode hsub).mpr (.inr ⟨k, hk, t, _, hc, rfl⟩),
+          fun m hm ↦ by
+            rw [← consSeq_snocSeq htf hk hm]
+            exact ⟨(hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ (hsn m hm).1).1,
+              by rw [(hr's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ (hsn m hm).1).2,
+                   (hr's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ ht).2]; exact (hsn m hm).2⟩,
+          by rw [(hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ ht).2, hEt]; congr 1; ext x
+             exact exists_congr fun m ↦ and_congr_right fun hm ↦ by
+               rw [← consSeq_snocSeq htf hk hm,
+                 (hE's hk hEm₀ hαm₀ hrm₀ he₀ hce₀ (hsn m hm).1).2]⟩
+
+/-- `evalCodeOn` on `unionCode n F`. -/
+theorem evalCodeOn_unionCode {U F : ZFSet.{u}} {n : ℕ} {A : ZFSet.{u} → ZFSet.{u}}
+    (hU : U ∈ V) (hF : F ∈ V)
+    (hsub : ∀ k ∈ ZFSet.omega.{u}, apply F k ⊆ codeBase (zfNat n))
+    (hev : ∀ k ∈ ZFSet.omega.{u}, HasEval V U (zfNat n) (apply F k) (A k)) :
+    evalCodeOn U (zfNat n) (unionCode n F) =
+      ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u}, t ∈ evalCodeOn U (zfNat n) (apply F k)) U := by
+  rw [evalCodeOn_of_hasEval (hasEval_unionCode hU hF hsub hev)]
+  ext t; simp only [ZFSet.mem_sep]
+  exact and_congr_right fun _ ↦ exists_congr fun k ↦ and_congr_right fun hk ↦ by
+    rw [evalCodeOn_of_hasEval (hev k hk)]
+
 /-- Countable-intersection code via De Morgan's law. -/
 def interCode (V : Set ZFSet.{u}) [TransitiveModel V] (n : ℕ) (F : ZFSet.{u}) : ZFSet.{u} :=
   negCode (unionCode n (ZFSet.pairSep (fun k C ↦ C = negCode (apply F k))
     ZFSet.omega.{u} (powersetIn V (codeBase (zfNat n)))))
 
-/-- `HasEval` for `emptyCode` and `topCode` (defined via `negCode` of a contradictory
-cylinder `t(0)(0) = 0 ∧ t(0)(0) = 1`). -/
+/-- Helper: definability of `C = negCode (apply F k)`. -/
+private theorem def_eq_negCode_apply_tools {F : ZFSet.{u}} (hF : F ∈ V) :
+    Definable2 V fun k C ↦ C = negCode (apply F k) := by
+  have hT := TransitiveModel.trans (M := V)
+  have hN := TransitiveModel.nonempty (M := V)
+  have h0m : zfNat.{u} 0 ∈ V := empty_mem V
+  have hFS := finSeqs_mem_of_mem (M := V) omega_mem
+  have hmemFk : DefinablePred V fun ρ ↦ ZFSet.pair (ρ 1) (ρ 0) ∈ apply F (ρ 3) :=
+    (DefinablePred.ex ((defTerm_apply (DefTerm.const hF) (DefTerm.var 3)).graph.and
+      (Delta0Pred.pair_mem hT hN 2 1 0).toDefinable)).of_iff fun ρ hρ ↦ by
+      simp only [envCons_zero, envCons_succ]
+      exact ⟨fun ⟨_, _, he, hm⟩ ↦ he ▸ hm,
+        fun hm ↦ ⟨apply F (ρ 3), apply_mem hF (hρ 3), rfl, hm⟩⟩
+  have hdef : Definable2 V fun k C ↦ ∀ w ∈ V, w ∈ C ↔
+      w = ZFSet.pair ∅ (zfNat 0) ∨
+      ∃ s' ∈ finSeqs ZFSet.omega.{u}, ∃ lbl ∈ V, w = ZFSet.pair s' lbl ∧
+        ∃ s ∈ finSeqs ZFSet.omega.{u}, s' = consSeq (zfNat 0) s ∧
+          ZFSet.pair s lbl ∈ apply F k := by
+    have h0eq : DefinablePred V fun ρ ↦ ρ 0 = ZFSet.pair ∅ (zfNat 0) :=
+      (DefinablePred.ex ((Delta0Pred.eq_const h0m 0).toDefinable.and
+        (Delta0Pred.isPair hT hN 0 0 1).toDefinable)).of_iff fun _ _ ↦ by
+        simp only [envCons_zero, envCons_succ]
+        exact ⟨fun ⟨_, _, rfl, hp⟩ ↦ hp, fun hp ↦ ⟨∅, h0m, rfl, hp⟩⟩
+    have hcons : DefinablePred V fun ρ ↦ ρ 2 = consSeq (zfNat 0) (ρ 0) :=
+      (DefinablePred.ex ((Delta0Pred.eq_const h0m 0).toDefinable.and
+        (def_consSeq.reindex fun | 0 => 3 | 1 => 0 | _ => 1))).of_iff fun _ _ ↦ by
+        simp only [Function.comp_def, envCons_zero, envCons_succ]
+        exact ⟨fun ⟨_, _, rfl, h⟩ ↦ h, fun h ↦ ⟨zfNat 0, h0m, rfl, h⟩⟩
+    have hsh : DefinablePred V fun ρ ↦
+        ∃ s' ∈ finSeqs ZFSet.omega.{u}, ∃ lbl ∈ V, ρ 0 = ZFSet.pair s' lbl ∧
+          ∃ s ∈ finSeqs ZFSet.omega.{u}, s' = consSeq (zfNat 0) s ∧
+            ZFSet.pair s lbl ∈ apply F (ρ 1) :=
+      (DefinablePred.bex_const hT hFS
+        (DefinablePred.ex
+          ((Delta0Pred.isPair hT hN 1 0 2).toDefinable.and
+            (DefinablePred.bex_const hT hFS
+              (hcons.and (hmemFk.reindex fun | 0 => 1 | 1 => 0 | _ => 4)))))).of_iff fun _ _ ↦ by
+        simp only [Function.comp_def, envCons_zero, envCons_succ]
+    exact DefinablePred.all ((Delta0Pred.mem hN 0 2).toDefinable.iff (h0eq.or hsh))
+  exact hdef.of_iff fun ρ hρ ↦ by
+    have hnm : negCode (apply F (ρ 0)) ∈ V := negCode_mem (apply_mem hF (hρ 0))
+    have hiff : ∀ w, w ∈ negCode (apply F (ρ 0)) ↔
+        w = ZFSet.pair ∅ (zfNat 0) ∨
+        ∃ s' ∈ finSeqs ZFSet.omega.{u}, ∃ lbl ∈ V, w = ZFSet.pair s' lbl ∧
+          ∃ s ∈ finSeqs ZFSet.omega.{u}, s' = consSeq (zfNat 0) s ∧
+            ZFSet.pair s lbl ∈ apply F (ρ 0) := fun w ↦ by
+      rw [negCode, ZFSet.mem_insert_iff, shiftCode, ZFSet.mem_pairSep]
+      refine or_congr_right
+        ⟨fun ⟨s', hs', lbl, hlbl, hw, hrest⟩ ↦
+          ⟨s', hs', lbl, hT (ran_mem (apply_mem hF (hρ 0))) hlbl, hw, hrest⟩,
+         fun ⟨s', hs', lbl, _, hw, s, hs, hcs, hm⟩ ↦
+          ⟨s', hs', lbl, mem_ran.mpr ⟨s, hm⟩, hw, s, hs, hcs, hm⟩⟩
+    constructor
+    · intro hall; refine ZFSet.ext fun w ↦ ?_
+      by_cases hw : w ∈ V
+      · exact (hall w hw).trans (hiff w).symm
+      · exact ⟨fun h ↦ (hw (hT (hρ 1) h)).elim, fun h ↦ (hw (hT hnm h)).elim⟩
+    · intro he w _; rw [he]; exact hiff w
+
+/-- `interCode V n F` belongs to `V` when `F ∈ V`. -/
+theorem interCode_mem (n : ℕ) {F : ZFSet.{u}} (hF : F ∈ V) : interCode V n F ∈ V :=
+  negCode_mem (unionCode_mem n
+    (pairSep_mem (def_eq_negCode_apply_tools hF) omega_mem
+      (powersetIn_mem (codeBase_mem (TransitiveModel.trans omega_mem (zfNat_mem_omega n))))))
+
+/-- `interCode V n F ⊆ codeBase (zfNat n)`. -/
+theorem interCode_sub_codeBase (n : ℕ) (F : ZFSet.{u}) :
+    interCode V n F ⊆ codeBase (zfNat n) :=
+  negCode_sub_codeBase (unionCode_sub_codeBase n _)
+
+/-- `interCode V n F` evaluates to the `ω`-indexed intersection of `apply F k`. -/
+theorem hasEval_interCode {U F : ZFSet.{u}} {n : ℕ} {A : ZFSet.{u} → ZFSet.{u}}
+    (hU : U ∈ V) (hF : F ∈ V)
+    (hsub : ∀ k ∈ ZFSet.omega.{u}, apply F k ⊆ codeBase (zfNat n))
+    (hev : ∀ k ∈ ZFSet.omega.{u}, HasEval V U (zfNat n) (apply F k) (A k)) :
+    HasEval V U (zfNat n) (interCode V n F)
+      (ZFSet.sep (fun t ↦ ∀ k ∈ ZFSet.omega.{u}, t ∈ A k) U) := by
+  have hcb := codeBase_mem (V := V) (TransitiveModel.trans omega_mem (zfNat_mem_omega n))
+  let G := ZFSet.pairSep (fun k C ↦ C = negCode (apply F k))
+    ZFSet.omega.{u} (powersetIn V (codeBase (zfNat n)))
+  have hGm : G ∈ V := pairSep_mem (def_eq_negCode_apply_tools hF) omega_mem (powersetIn_mem hcb)
+  have hGf : IsFunction G :=
+    ⟨fun z hz ↦ by obtain ⟨_, _, _, _, rfl, _⟩ := ZFSet.mem_pairSep.mp hz; exact ⟨_, _, rfl⟩,
+     fun _ _ _ h1 h2 ↦
+      (pair_mem_pairSep_iff.mp h1).2.2.trans (pair_mem_pairSep_iff.mp h2).2.2.symm⟩
+  have hGapp : ∀ {k : ZFSet.{u}}, k ∈ ZFSet.omega.{u} → apply G k = negCode (apply F k) :=
+    fun {k} hk ↦ apply_eq_of_mem hGf (pair_mem_pairSep_iff.mpr
+      ⟨hk, (mem_powersetIn hcb).mpr
+        ⟨negCode_mem (apply_mem hF (TransitiveModel.trans omega_mem hk)),
+          negCode_sub_codeBase (hsub k hk)⟩, rfl⟩)
+  have hu := hasEval_unionCode hU hGm
+    (fun k hk ↦ by rw [hGapp hk]; exact negCode_sub_codeBase (hsub k hk))
+    (fun k hk ↦ by rw [hGapp hk]; exact hasEval_negCode hU (hev k hk))
+  have hn := hasEval_negCode hU hu
+  have heq : U \ ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u}, t ∈ U \ A k) U =
+      ZFSet.sep (fun t ↦ ∀ k ∈ ZFSet.omega.{u}, t ∈ A k) U := ZFSet.ext fun t ↦ by
+    simp only [ZFSet.mem_sdiff, ZFSet.mem_sep]
+    exact ⟨fun ⟨ht, hno⟩ ↦ ⟨ht, fun k hk ↦ by by_contra h; exact hno ⟨ht, k, hk, ht, h⟩⟩,
+      fun ⟨ht, hall⟩ ↦ ⟨ht, fun ⟨_, k, hk, _, h⟩ ↦ h (hall k hk)⟩⟩
+  rwa [heq] at hn
+
+/-- `evalCodeOn` on `interCode V n F`. -/
+theorem evalCodeOn_interCode {U F : ZFSet.{u}} {n : ℕ} {A : ZFSet.{u} → ZFSet.{u}}
+    (hU : U ∈ V) (hF : F ∈ V)
+    (hsub : ∀ k ∈ ZFSet.omega.{u}, apply F k ⊆ codeBase (zfNat n))
+    (hev : ∀ k ∈ ZFSet.omega.{u}, HasEval V U (zfNat n) (apply F k) (A k)) :
+    evalCodeOn U (zfNat n) (interCode V n F) =
+      ZFSet.sep (fun t ↦ ∀ k ∈ ZFSet.omega.{u}, t ∈ evalCodeOn U (zfNat n) (apply F k)) U := by
+  rw [evalCodeOn_of_hasEval (hasEval_interCode hU hF hsub hev)]
+  ext t; simp only [ZFSet.mem_sep]
+  exact and_congr_right fun _ ↦ forall₂_congr fun k hk ↦ by
+    rw [evalCodeOn_of_hasEval (hev k hk)]
+
+/-- Binary union code `C₁ ∪ C₂` (model-independent). -/
+def pairUnionCode (n : ℕ) (C₁ C₂ : ZFSet.{u}) : ZFSet.{u} :=
+  insert (ZFSet.pair ∅ (zfNat 1))
+    (ZFSet.sep (fun z ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ s ∈ finSeqs ZFSet.omega.{u},
+      ∃ lbl ∈ codeLabel (zfNat n),
+        z = ZFSet.pair (consSeq k s) lbl ∧
+        ((k = zfNat 0 ∧ ZFSet.pair s lbl ∈ C₁) ∨ (k ≠ zfNat 0 ∧ ZFSet.pair s lbl ∈ C₂)))
+      (codeBase (zfNat n)))
+
+/-- `pairUnionCode n C₁ C₂` belongs to `V` when `C₁, C₂ ∈ V`. -/
+theorem pairUnionCode_mem (n : ℕ) {C₁ C₂ : ZFSet.{u}} (hC₁ : C₁ ∈ V) (hC₂ : C₂ ∈ V) :
+    pairUnionCode n C₁ C₂ ∈ V := by
+  have hT := TransitiveModel.trans (M := V)
+  have hN := TransitiveModel.nonempty (M := V)
+  have h1 : zfNat.{u} 1 ∈ V := hT omega_mem (zfNat_mem_omega 1)
+  have h0 : zfNat.{u} 0 ∈ V := empty_mem V
+  have hcb := codeBase_mem (V := V) (hT omega_mem (zfNat_mem_omega n))
+  have hfs := finSeqs_mem_of_mem (M := V) omega_mem
+  have hcl := codeLabel_mem (V := V) (hT omega_mem (zfNat_mem_omega n))
+  have hdef : Definable1 V fun z ↦ ∃ k ∈ ZFSet.omega.{u}, ∃ s ∈ finSeqs ZFSet.omega.{u},
+      ∃ lbl ∈ codeLabel (zfNat n), ∃ s' ∈ V, s' = consSeq k s ∧
+        z = ZFSet.pair s' lbl ∧
+        ((k = zfNat 0 ∧ ZFSet.pair s lbl ∈ C₁) ∨ (k ≠ zfNat 0 ∧ ZFSet.pair s lbl ∈ C₂)) :=
+    (DefinablePred.bex_const hT omega_mem
+      (DefinablePred.bex_const hT hfs
+        (DefinablePred.bex_const hT hcl
+          (DefinablePred.ex
+            ((def_consSeq.reindex fun | 0 => 0 | 1 => 3 | _ => 2).and
+              ((Delta0Pred.isPair hT hN 0 1 4).toDefinable.and
+                (((Delta0Pred.eq_const h0 3).and
+                    (Delta0Pred.pair_mem_const hT hN hC₁ 2 1)).toDefinable.or
+                  ((Delta0Pred.eq_const h0 3).not.and
+                    (Delta0Pred.pair_mem_const hT hN hC₂ 2 1)).toDefinable))))))).of_iff
+      fun _ _ ↦ by simp only [Function.comp_def, envCons_zero, envCons_succ]
+  exact insert_mem (pair_mem h0 h1) (sep_mem_of_definable (hdef.of_iff fun _ _ ↦
+    exists_congr fun k ↦ and_congr_right fun hk ↦
+      exists_congr fun s ↦ and_congr_right fun hs ↦
+      exists_congr fun lbl ↦ and_congr_right fun _ ↦
+      ⟨fun ⟨_, _, hcs, hz, hd⟩ ↦ ⟨hcs ▸ hz, hd⟩,
+       fun ⟨hz, hd⟩ ↦ ⟨consSeq k s, consSeq_mem (hT omega_mem hk) (hT hfs hs), rfl, hz, hd⟩⟩) hcb)
+
+open Classical in
+/-- `pairUnionCode` equals `unionCode` of the two-branch family inside `V`. -/
+private theorem pairUnionCode_eq_unionCode {n : ℕ} {C₁ C₂ : ZFSet.{u}}
+    (hC₁ : C₁ ∈ V) (hC₂ : C₂ ∈ V)
+    (hS₁ : C₁ ⊆ codeBase (zfNat n)) (hS₂ : C₂ ⊆ codeBase (zfNat n)) :
+    let F := ZFSet.pairSep (fun k C ↦ (k = zfNat 0 ∧ C = C₁) ∨ (k ≠ zfNat 0 ∧ C = C₂))
+      ZFSet.omega.{u} (powersetIn V (codeBase (zfNat n)))
+    pairUnionCode n C₁ C₂ = unionCode n F ∧
+      F ∈ V ∧
+      (∀ k ∈ ZFSet.omega.{u}, apply F k = if k = zfNat 0 then C₁ else C₂) := by
+  have hcb := codeBase_mem (V := V) (TransitiveModel.trans omega_mem (zfNat_mem_omega n))
+  let F := ZFSet.pairSep (fun k C ↦ (k = zfNat 0 ∧ C = C₁) ∨ (k ≠ zfNat 0 ∧ C = C₂))
+    ZFSet.omega.{u} (powersetIn V (codeBase (zfNat n)))
+  have hFm : F ∈ V := pairSep_mem (by zfdef_auto) omega_mem (powersetIn_mem hcb)
+  have hFf : IsFunction F :=
+    ⟨fun z hz ↦ by obtain ⟨_, _, _, _, rfl, _⟩ := ZFSet.mem_pairSep.mp hz; exact ⟨_, _, rfl⟩,
+     fun _ _ _ h1 h2 ↦ by
+      rcases (pair_mem_pairSep_iff.mp h1).2.2 with ⟨rfl, rfl⟩ | ⟨h1n, rfl⟩ <;>
+      rcases (pair_mem_pairSep_iff.mp h2).2.2 with ⟨h2e, rfl⟩ | ⟨h2n, rfl⟩
+      · rfl
+      · exact (h2n rfl).elim
+      · exact (h1n h2e).elim
+      · rfl⟩
+  have hFapp : ∀ k ∈ ZFSet.omega.{u}, apply F k = if k = zfNat 0 then C₁ else C₂ := fun k hk ↦ by
+    by_cases h0 : k = zfNat 0
+    · rw [ite_eq_left h0]
+      exact apply_eq_of_mem hFf (pair_mem_pairSep_iff.mpr
+        ⟨hk, (mem_powersetIn hcb).mpr ⟨hC₁, hS₁⟩, .inl ⟨h0, rfl⟩⟩)
+    · rw [ite_eq_right h0]
+      exact apply_eq_of_mem hFf (pair_mem_pairSep_iff.mpr
+        ⟨hk, (mem_powersetIn hcb).mpr ⟨hC₂, hS₂⟩, .inr ⟨h0, rfl⟩⟩)
+  refine ⟨?_, hFm, hFapp⟩
+  ext z; rw [pairUnionCode, unionCode, ZFSet.mem_insert_iff, ZFSet.mem_insert_iff]
+  refine or_congr_right ?_
+  simp only [ZFSet.mem_sep]
+  refine and_congr_right fun _ ↦ exists_congr fun k ↦ and_congr_right fun hk ↦
+    exists_congr fun s ↦ and_congr_right fun _ ↦
+    exists_congr fun lbl ↦ and_congr_right fun _ ↦
+    and_congr_right fun _ ↦ ?_
+  rw [hFapp k hk]
+  by_cases h0 : k = zfNat 0 <;> simp [h0]
+
+/-- `pairUnionCode` evaluates to `A₁ ∪ A₂`. -/
+theorem hasEval_pairUnionCode {U C₁ C₂ A₁ A₂ : ZFSet.{u}} {n : ℕ} (hU : U ∈ V)
+    (hC₁ : C₁ ∈ V) (hC₂ : C₂ ∈ V)
+    (he₁ : HasEval V U (zfNat n) C₁ A₁) (he₂ : HasEval V U (zfNat n) C₂ A₂) :
+    HasEval V U (zfNat n) (pairUnionCode n C₁ C₂) (A₁ ∪ A₂) := by
+  classical
+  obtain ⟨heq_code, hFm, hFapp⟩ := pairUnionCode_eq_unionCode hC₁ hC₂ he₁.1 he₂.1
+  rw [heq_code]
+  have hu := hasEval_unionCode hU hFm
+    (fun k hk ↦ by
+      rw [hFapp k hk]
+      by_cases h0 : k = zfNat 0
+      · rw [ite_eq_left h0]; exact he₁.1
+      · rw [ite_eq_right h0]; exact he₂.1)
+    (A := fun k ↦ if k = zfNat 0 then A₁ else A₂)
+    (fun k hk ↦ by
+      rw [hFapp k hk]
+      by_cases h0 : k = zfNat 0
+      · rw [ite_eq_left h0, ite_eq_left h0]; exact he₁
+      · rw [ite_eq_right h0, ite_eq_right h0]; exact he₂)
+  have hsub_t : ∀ {C' A' : ZFSet.{u}}, HasEval V U (zfNat n) C' A' → A' ⊆ U := by
+    intro C' A' he x hx
+    obtain ⟨_, _, E, -, _, -, _, -, hce, hd0, hA⟩ := he
+    rw [← hA] at hx
+    rcases hce.node ∅ hd0 with ⟨_, -, _, -, _, -, -, hE⟩ | ⟨-, -, -, hE⟩ | ⟨-, -, hE⟩
+    · rw [hE] at hx; exact (ZFSet.mem_sep.mp hx).1
+    · rw [hE] at hx; exact (ZFSet.mem_sdiff.mp hx).1
+    · rw [hE] at hx; exact (ZFSet.mem_sep.mp hx).1
+  have heq : ZFSet.sep (fun t ↦ ∃ k ∈ ZFSet.omega.{u}, t ∈ if k = zfNat 0 then A₁ else A₂) U =
+      A₁ ∪ A₂ := ZFSet.ext fun t ↦ by
+    simp only [ZFSet.mem_sep, ZFSet.mem_union]; constructor
+    · rintro ⟨_, k, _, ht⟩
+      by_cases h0 : k = zfNat 0
+      · rw [ite_eq_left h0] at ht; exact .inl ht
+      · rw [ite_eq_right h0] at ht; exact .inr ht
+    · rintro (h1 | h2)
+      · exact ⟨hsub_t he₁ h1, zfNat 0, zfNat_mem_omega 0, by rw [ite_eq_left rfl]; exact h1⟩
+      · exact ⟨hsub_t he₂ h2, zfNat 1, zfNat_mem_omega 1,
+          by rw [ite_eq_right (zfNat_ne_of_ne (by decide : 1 ≠ 0))]; exact h2⟩
+  rwa [heq] at hu
+
+/-- `evalCodeOn` on `pairUnionCode`. -/
+theorem evalCodeOn_pairUnionCode {U C₁ C₂ A₁ A₂ : ZFSet.{u}} {n : ℕ} (hU : U ∈ V)
+    (hC₁ : C₁ ∈ V) (hC₂ : C₂ ∈ V)
+    (he₁ : HasEval V U (zfNat n) C₁ A₁) (he₂ : HasEval V U (zfNat n) C₂ A₂) :
+    evalCodeOn U (zfNat n) (pairUnionCode n C₁ C₂) =
+      evalCodeOn U (zfNat n) C₁ ∪ evalCodeOn U (zfNat n) C₂ := by
+  rw [evalCodeOn_of_hasEval (hasEval_pairUnionCode hU hC₁ hC₂ he₁ he₂),
+    evalCodeOn_of_hasEval he₁, evalCodeOn_of_hasEval he₂]
+
+/-- Binary intersection code `C₁ ∩ C₂` (model-independent). -/
+def pairInterCode (n : ℕ) (C₁ C₂ : ZFSet.{u}) : ZFSet.{u} :=
+  negCode (pairUnionCode n (negCode C₁) (negCode C₂))
+
+/-- `pairInterCode n C₁ C₂` belongs to `V` when `C₁, C₂ ∈ V`. -/
+theorem pairInterCode_mem (n : ℕ) {C₁ C₂ : ZFSet.{u}} (hC₁ : C₁ ∈ V) (hC₂ : C₂ ∈ V) :
+    pairInterCode n C₁ C₂ ∈ V :=
+  negCode_mem (pairUnionCode_mem n (negCode_mem hC₁) (negCode_mem hC₂))
+
+/-- `pairInterCode` evaluates to `A₁ ∩ A₂`. -/
+theorem hasEval_pairInterCode {U C₁ C₂ A₁ A₂ : ZFSet.{u}} {n : ℕ} (hU : U ∈ V)
+    (hC₁ : C₁ ∈ V) (hC₂ : C₂ ∈ V)
+    (he₁ : HasEval V U (zfNat n) C₁ A₁) (he₂ : HasEval V U (zfNat n) C₂ A₂) :
+    HasEval V U (zfNat n) (pairInterCode n C₁ C₂) (A₁ ∩ A₂) := by
+  have hu := hasEval_pairUnionCode hU (negCode_mem hC₁) (negCode_mem hC₂)
+    (hasEval_negCode hU he₁) (hasEval_negCode hU he₂)
+  have hn := hasEval_negCode hU hu
+  have hA₁s : A₁ ⊆ U := by
+    obtain ⟨_, _, E, -, _, -, _, -, hce, hd0, hA⟩ := he₁
+    rw [← hA]; intro x hx
+    rcases hce.node ∅ hd0 with ⟨_, -, _, -, _, -, -, hE⟩ | ⟨-, -, -, hE⟩ | ⟨-, -, hE⟩
+    · rw [hE] at hx; exact (ZFSet.mem_sep.mp hx).1
+    · rw [hE] at hx; exact (ZFSet.mem_sdiff.mp hx).1
+    · rw [hE] at hx; exact (ZFSet.mem_sep.mp hx).1
+  have heq : U \ ((U \ A₁) ∪ (U \ A₂)) = A₁ ∩ A₂ := ZFSet.ext fun t ↦ by
+    simp only [ZFSet.mem_sdiff, ZFSet.mem_union, ZFSet.mem_inter]
+    exact ⟨fun ⟨ht, hno⟩ ↦
+        ⟨by by_contra h; exact hno (.inl ⟨ht, h⟩), by by_contra h; exact hno (.inr ⟨ht, h⟩)⟩,
+      fun ⟨h1, h2⟩ ↦ ⟨hA₁s h1, fun h ↦ h.elim (fun h' ↦ h'.2 h1) (fun h' ↦ h'.2 h2)⟩⟩
+  rwa [heq] at hn
+
+/-- `evalCodeOn` on `pairInterCode`. -/
+theorem evalCodeOn_pairInterCode {U C₁ C₂ A₁ A₂ : ZFSet.{u}} {n : ℕ} (hU : U ∈ V)
+    (hC₁ : C₁ ∈ V) (hC₂ : C₂ ∈ V)
+    (he₁ : HasEval V U (zfNat n) C₁ A₁) (he₂ : HasEval V U (zfNat n) C₂ A₂) :
+    evalCodeOn U (zfNat n) (pairInterCode n C₁ C₂) =
+      evalCodeOn U (zfNat n) C₁ ∩ evalCodeOn U (zfNat n) C₂ := by
+  rw [evalCodeOn_of_hasEval (hasEval_pairInterCode hU hC₁ hC₂ he₁ he₂),
+    evalCodeOn_of_hasEval he₁, evalCodeOn_of_hasEval he₂]
+
+/-- Deterministic code for the empty subset `∅ ⊆ U` (valid for `0 < n`),
+formed as the contradictory intersection `t(0)(0) = 0 ∧ t(0)(0) = 1`. -/
 def emptyCode (n : ℕ) : ZFSet.{u} :=
-  let _ := n
-  cylCode 0 0 0
+  pairInterCode n (cylCode 0 0 0) (cylCode 0 0 1)
+
+/-- Deterministic code for the full ambient space `U` (valid for `0 < n`). -/
+def topCode (n : ℕ) : ZFSet.{u} :=
+  negCode (emptyCode n)
+
+/-- `emptyCode n` belongs to every transitive model `V`. -/
+theorem emptyCode_mem (n : ℕ) : emptyCode.{u} n ∈ V :=
+  pairInterCode_mem n (cylCode_mem 0 0 0) (cylCode_mem 0 0 1)
+
+/-- `topCode n` belongs to every transitive model `V`. -/
+theorem topCode_mem (n : ℕ) : topCode.{u} n ∈ V :=
+  negCode_mem (emptyCode_mem n)
+
+/-- `emptyCode n` evaluates to `∅` on any `U ∈ V` when `0 < n`. -/
+theorem hasEval_emptyCode {U : ZFSet.{u}} {n : ℕ} (hU : U ∈ V) (hn : 0 < n) :
+    HasEval V U (zfNat n) (emptyCode n) ∅ := by
+  have h := hasEval_pairInterCode hU (cylCode_mem 0 0 0) (cylCode_mem 0 0 1)
+    (hasEval_cylCode hU hn 0 0) (hasEval_cylCode hU hn 0 1)
+  have heq : cylSetOn U (zfNat 0) (zfNat 0) (zfNat 0) ∩
+      cylSetOn U (zfNat 0) (zfNat 0) (zfNat 1) = ∅ := ZFSet.ext fun t ↦ by
+    simp only [cylSetOn, ZFSet.mem_inter, ZFSet.mem_sep, ZFSet.notMem_empty, iff_false]
+    rintro ⟨⟨_, h0⟩, ⟨_, h1⟩⟩
+    exact (by decide : (0 : ℕ) ≠ 1) (zfNat_injective (h0.symm.trans h1))
+  rwa [heq] at h
+
+/-- `topCode n` evaluates to `U` on any `U ∈ V` when `0 < n`. -/
+theorem hasEval_topCode {U : ZFSet.{u}} {n : ℕ} (hU : U ∈ V) (hn : 0 < n) :
+    HasEval V U (zfNat n) (topCode n) U := by
+  have h := hasEval_negCode hU (hasEval_emptyCode hU hn)
+  have heq : U \ ∅ = U := ZFSet.ext fun x ↦ by simp
+  rwa [heq] at h
+
+/-- `evalCodeOn` on `emptyCode n` equals `∅` for `0 < n`. -/
+theorem evalCodeOn_emptyCode {U : ZFSet.{u}} {n : ℕ} (hU : U ∈ V) (hn : 0 < n) :
+    evalCodeOn U (zfNat n) (emptyCode n) = ∅ :=
+  evalCodeOn_of_hasEval (hasEval_emptyCode hU hn)
+
+/-- `evalCodeOn` on `topCode n` equals `U` for `0 < n`. -/
+theorem evalCodeOn_topCode {U : ZFSet.{u}} {n : ℕ} (hU : U ∈ V) (hn : 0 < n) :
+    evalCodeOn U (zfNat n) (topCode n) = U :=
+  evalCodeOn_of_hasEval (hasEval_topCode hU hn)
 
 /-- Pool of nice `P`-names for subsets of `codeBase l`. -/
 def niceCodeNames (V : Set ZFSet.{u}) [TransitiveModel V]
@@ -1099,69 +2461,6 @@ private theorem def_sdiff_eq_const {U : ZFSet.{u}} (hU : U ∈ V) :
     Definable2 V fun A x ↦ A = U \ x :=
   (((def_sdiff_eq (V := V)).reindex fun | 0 => 1 | 1 => 2 | _ => 0).spec hU).of_iff fun _ _ ↦ by
     simp only [Function.comp_def, envCons_zero, envCons_succ]
-
-/-- Helper: `DefinablePred V` for `ρ 0 = cylSetOn U (ρ 1) (ρ 2) (ρ 3)`. -/
-private theorem def_cylSetOn {U : ZFSet.{u}} (hU : U ∈ V) :
-    DefinablePred V fun ρ ↦ ρ 0 = cylSetOn U (ρ 1) (ρ 2) (ρ 3) := by
-  have hT' := TransitiveModel.trans (M := V)
-  have hN' := TransitiveModel.nonempty (M := V)
-  have hmem_app : DefinablePred V fun ρ ↦
-      ∀ z ∈ V, z ∈ ρ 0 ↔ ∃ b ∈ V, ZFSet.pair (ρ 2) b ∈ ρ 1 ∧ z ∈ b :=
-    (DefinablePred.all
-      ((Delta0Pred.mem hN' 0 1).toDefinable.iff
-        (DefinablePred.ex
-          ((Delta0Pred.pair_mem hT' hN' 4 0 3).and (Delta0Pred.mem hN' 1 0)).toDefinable))).of_iff
-      fun _ _ ↦ by simp only [envCons_zero, envCons_succ]
-  have happ_eq : DefinablePred V fun ρ ↦ apply (apply (ρ 0) (ρ 1)) (ρ 2) = ρ 3 := by
-    refine (DefinablePred.ex
-      ((hmem_app.reindex fun | 0 => 0 | 1 => 1 | 2 => 2 | k => k + 1).and
-        (hmem_app.reindex fun | 0 => 4 | 1 => 0 | 2 => 3 | k => k + 1))).of_iff fun ρ hρ ↦ ?_
-    simp only [Function.comp_def, envCons_zero, envCons_succ]
-    have hiff_app (w f x : ZFSet.{u}) (hw : w ∈ V) (hf : f ∈ V) (hx : x ∈ V) :
-        (∀ z ∈ V, z ∈ w ↔ ∃ b ∈ V, ZFSet.pair x b ∈ f ∧ z ∈ b) ↔ w = apply f x := by
-      have ham := apply_mem hf hx
-      constructor
-      · intro h; refine ZFSet.ext fun z ↦ ⟨fun hz ↦ ?_, fun hz ↦ ?_⟩
-        · obtain ⟨b, _, hxb, hzb⟩ := (h z (hT' hw hz)).mp hz
-          exact ZFSet.mem_sUnion.mpr ⟨b, ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨x, hxb⟩, hxb⟩, hzb⟩
-        · obtain ⟨b, hb, hzb⟩ := ZFSet.mem_sUnion.mp hz
-          have hxb := (ZFSet.mem_sep.mp hb).2
-          exact (h z (hT' ham hz)).mpr
-            ⟨b, hT' (ran_mem hf) (mem_ran.mpr ⟨x, hxb⟩), hxb, hzb⟩
-      · intro he; rw [he]; intro z _
-        rw [apply, ZFSet.mem_sUnion]
-        constructor
-        · rintro ⟨b, hb, hzb⟩
-          have hxb := (ZFSet.mem_sep.mp hb).2
-          exact ⟨b, hT' (ran_mem hf) (mem_ran.mpr ⟨x, hxb⟩), hxb, hzb⟩
-        · rintro ⟨b, _, hxb, hzb⟩
-          exact ⟨b, ZFSet.mem_sep.mpr ⟨mem_ran.mpr ⟨x, hxb⟩, hxb⟩, hzb⟩
-    constructor
-    · rintro ⟨u, hu, h1, h2⟩
-      have hu_eq : u = apply (ρ 0) (ρ 1) := (hiff_app u (ρ 0) (ρ 1) hu (hρ 0) (hρ 1)).mp h1
-      rw [hu_eq] at h2
-      exact ((hiff_app (ρ 3) (apply (ρ 0) (ρ 1)) (ρ 2) (hρ 3) (hu_eq ▸ hu) (hρ 2)).mp h2).symm
-    · intro he
-      have hu : apply (ρ 0) (ρ 1) ∈ V := apply_mem (hρ 0) (hρ 1)
-      exact ⟨apply (ρ 0) (ρ 1), hu,
-        (hiff_app _ _ _ hu (hρ 0) (hρ 1)).mpr rfl,
-        (hiff_app _ _ _ (hρ 3) hu (hρ 2)).mpr he.symm⟩
-  have h : DefinablePred V fun ρ ↦ ∀ t ∈ V,
-      t ∈ ρ 0 ↔ t ∈ U ∧ apply (apply t (ρ 1)) (ρ 2) = ρ 3 :=
-    DefinablePred.all
-      ((Delta0Pred.mem hN' 0 1).toDefinable.iff
-        ((Delta0Pred.mem_const hU 0).toDefinable.and
-          (happ_eq.reindex fun | 0 => 0 | 1 => 2 | 2 => 3 | _ => 4)))
-  exact h.of_iff fun ρ hρ ↦ by
-    have hcm := cylSetOn_mem hU (hρ 1) (hρ 2) (hρ 3)
-    have heq : ρ 0 = cylSetOn U (ρ 1) (ρ 2) (ρ 3) ↔
-        ∀ t ∈ V, t ∈ ρ 0 ↔ t ∈ cylSetOn U (ρ 1) (ρ 2) (ρ 3) :=
-      ⟨fun e _ _ ↦ by rw [e], fun e ↦ ZFSet.ext fun t ↦
-        ⟨fun ht ↦ (e t (hT' (hρ 0) ht)).mp ht, fun ht ↦ (e t (hT' hcm ht)).mpr ht⟩⟩
-    rw [heq]
-    exact forall₂_congr fun t _ ↦ by
-      rw [cylSetOn]
-      exact iff_congr Iff.rfl (ZFSet.mem_sep (p := fun t ↦ apply (apply t (ρ 1)) (ρ 2) = ρ 3)).symm
 
 /-- One-coordinate cylinders over `U = funsIn V l X`. -/
 def cylindersOn (V : Set ZFSet.{u}) [TransitiveModel V] (X l : ZFSet.{u}) : ZFSet.{u} :=
