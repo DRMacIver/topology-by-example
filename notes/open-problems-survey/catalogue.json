@@ -34607,7 +34607,7 @@
       "rank": 1106,
       "id": "TBE-OP-1106",
       "difficulty": "D4",
-      "difficulty_reason": "Consistency boundary open in ZFC; holds under SA, while MA + ¬CH remains open.",
+      "difficulty_reason": "Independent of ZFC relative to a supercompact cardinal; the question under MA + ¬CH is TBE-OP-11168.",
       "bounty": 60
     },
     {
@@ -44916,7 +44916,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.23, p. 547",
       "axioms_or_forcing_note": "Yes under PFA (consistent relative to a supercompact cardinal); no under CH. The source asks the question under MA + ¬CH (TBE-OP-11169).",
-      "status_notes": "Independent of ZFC relative to a supercompact cardinal: it holds under the Proper Forcing Axiom and fails under the Continuum Hypothesis. Published in Arhangel'skii (1996a). Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement.",
+      "status_notes": "Independent of ZFC relative to a supercompact cardinal: it holds under the Proper Forcing Axiom and fails under the Continuum Hypothesis. Published in Arhangel'skii (1996a). Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement. By the theorem cited at TBE-OP-11169 the supercompact cardinal appears to be unnecessary.",
       "rank": 1469,
       "id": "TBE-OP-1469"
     },
@@ -44944,7 +44944,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.24, p. 547",
       "axioms_or_forcing_note": "Yes under PFA (consistent relative to a supercompact cardinal); no under CH. The source asks the question under MA + ¬CH (TBE-OP-11170).",
-      "status_notes": "Independent of ZFC relative to a supercompact cardinal: it holds under the Proper Forcing Axiom and fails under the Continuum Hypothesis. Published in Arhangel'skii (1996a). Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement.",
+      "status_notes": "Independent of ZFC relative to a supercompact cardinal: it holds under the Proper Forcing Axiom and fails under the Continuum Hypothesis. Published in Arhangel'skii (1996a). Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement. By the theorem cited at TBE-OP-11170 the supercompact cardinal appears to be unnecessary.",
       "rank": 1470,
       "id": "TBE-OP-1470"
     },
@@ -77336,7 +77336,7 @@
       "rank": 2618,
       "id": "TBE-OP-2618",
       "difficulty": "D3",
-      "difficulty_reason": "Open ZFC selection problem beyond compact convex and Hilbert-space cases, asking for closed convex selections in reflexive Banach spaces."
+      "difficulty_reason": "ZFC selection problem beyond the compact convex and Hilbert-space cases, asking for selections of closed convex values in reflexive Banach spaces; now solved."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RecentProgress3Part2.HrusakMartinezRuizSeparableWeakSelectionImpliesCompactSelection",
@@ -319305,14 +319305,14 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.23, p. 547 (the question as posed; follow-up to TBE-OP-1469)",
-      "axioms_or_forcing_note": "Stated as the implication from MA + ¬CH; a model question, answered by a model of MA + ¬CH in which the conclusion fails.",
-      "status_notes": "The answer appears to be yes: under MA(ω₁), countable spread of C_p(X) makes X hereditarily separable, by a theorem of Todorčević (Ann. New York Acad. Sci. 705 (1993), Theorem 19), as stated in Reznichenko, arXiv:2611.04911, Theorem 1.2. This gives countable tightness. It is not yet formalised here. Follow-up to TBE-OP-1469, which states the conclusion alone.",
+      "axioms_or_forcing_note": "Stated as the implication from MA + ¬CH. It is flagged as a model question, to be answered by a model of MA + ¬CH in which the conclusion fails; by the theorem cited in the status notes there appears to be no such model.",
+      "status_notes": "The answer appears to be yes. By a theorem of Todorčević (Ann. New York Acad. Sci. 705 (1993), Theorem 19), as stated in Reznichenko, arXiv:2611.04911, Theorem 1.2, under MA(ω₁) a space X contains no S-space and no L-space if C_p(X) has no free sequence of length ω₁. Countable spread of C_p(X) implies this hypothesis, and it also implies that X has countable spread, so X is hereditarily separable and therefore countably tight. It is not yet formalised here. Follow-up to TBE-OP-1469, which states the conclusion alone.",
       "rank": 11122,
       "id": "TBE-OP-11169",
       "follow_up_to": "TBE-OP-1469",
       "model_question": "consistent_not",
       "difficulty": "D3",
-      "difficulty_reason": "MA + ¬CH is not known to give the S-space consequences used under SA, and no countermodel of MA + ¬CH is known."
+      "difficulty_reason": "The answer appears to follow from a published theorem of Todorčević under MA(ω₁); what remains is to formalise it."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.TkachukCpOpenProblems.MaNotChCpCountableSpreadImpliesSeparableConditional",
@@ -319337,14 +319337,14 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.24, p. 547 (the question as posed; follow-up to TBE-OP-1470)",
-      "axioms_or_forcing_note": "Stated as the implication from MA + ¬CH; a model question, answered by a model of MA + ¬CH in which the conclusion fails.",
-      "status_notes": "The answer appears to be yes: under MA(ω₁), countable spread of C_p(X) makes X hereditarily separable, by a theorem of Todorčević (Ann. New York Acad. Sci. 705 (1993), Theorem 19), as stated in Reznichenko, arXiv:2611.04911, Theorem 1.2. This gives separability. It is not yet formalised here. Follow-up to TBE-OP-1470, which states the conclusion alone.",
+      "axioms_or_forcing_note": "Stated as the implication from MA + ¬CH. It is flagged as a model question, to be answered by a model of MA + ¬CH in which the conclusion fails; by the theorem cited in the status notes there appears to be no such model.",
+      "status_notes": "The answer appears to be yes. By a theorem of Todorčević (Ann. New York Acad. Sci. 705 (1993), Theorem 19), as stated in Reznichenko, arXiv:2611.04911, Theorem 1.2, under MA(ω₁) a space X contains no S-space and no L-space if C_p(X) has no free sequence of length ω₁. Countable spread of C_p(X) implies this hypothesis, and it also implies that X has countable spread, so X is hereditarily separable and in particular separable. It is not yet formalised here. Follow-up to TBE-OP-1470, which states the conclusion alone.",
       "rank": 11123,
       "id": "TBE-OP-11170",
       "follow_up_to": "TBE-OP-1470",
       "model_question": "consistent_not",
       "difficulty": "D3",
-      "difficulty_reason": "MA + ¬CH is not known to give the S-space consequences used under SA, and no countermodel of MA + ¬CH is known."
+      "difficulty_reason": "The answer appears to follow from a published theorem of Todorčević under MA(ω₁); what remains is to formalise it."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.Opit2Ch57To70.GalwaySingleMeasurableCardinalNonCwhMcpConditional",
