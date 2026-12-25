@@ -104692,7 +104692,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 2A.1, p. 326",
       "axioms_or_forcing_note": "Tests the existence of resolvable-free / minimal-density pathologies among totally bounded abelian torsion groups.",
-      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The group has a prescribed infinite cardinality. Comfort and van Mill construct such groups for every strong limit cardinal of countable cofinality, and the recorded refutation shows that they do not exist for every infinite cardinal.",
+      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The group has a prescribed infinite cardinality. Comfort and van Mill construct such groups for every strong limit cardinal of countable cofinality, including ℵ₀. The recorded refutation shows that they do not exist for every infinite cardinal; it does not determine the cardinals for which they exist.",
       "rank": 3594,
       "id": "TBE-OP-3594"
     },
@@ -128165,7 +128165,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Tkachenko, Paratopological and Semitopological Groups Versus Topological Groups, Problem 6.15, p. 856",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Extends Uspenskij's theorem for Lindelöf Sigma topological groups to Hausdorff paratopological groups. The Lean statement defines Lindelöf Σ-spaces as continuous images, and the recorded refutation is for that definition. It does not cover the definition by a countable closed network, which is stronger for spaces that are not regular.",
+      "status_notes": "Extends Uspenskij's theorem for Lindelöf Sigma topological groups to Hausdorff paratopological groups. The Lean statement defines Lindelöf Σ-spaces as continuous images of closed subspaces of products of a compact and a separable metrizable space, and the recorded refutation is for that definition. It does not cover the definition by a cover by compact sets with a countable closed network, which is equivalent for regular spaces and stronger in general.",
       "rank": 4427,
       "id": "TBE-OP-4433"
     },

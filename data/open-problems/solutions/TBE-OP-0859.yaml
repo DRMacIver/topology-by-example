@@ -15,6 +15,7 @@ notes: >-
   at the identity. Otherwise the least cardinality of a local base has countable
   cofinality by countable tightness, so it is a strong limit, and a smaller subgroup
   already gives a contradiction. This does not decide whether the statement holds in ZFC
-  alone. This is the case of a trivial subgroup of TBE-OP-2420, which the catalogue
-  records as known under the Continuum Hypothesis.
+  alone. The statement follows from the case of a trivial subgroup of TBE-OP-2420, which
+  assumes countable tightness at one point only and which the catalogue records as known
+  under the Continuum Hypothesis.
 points: 90

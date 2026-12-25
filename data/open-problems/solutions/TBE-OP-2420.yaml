@@ -14,7 +14,6 @@ notes: >-
   Otherwise the least cardinality of a local base has countable cofinality by countable
   tightness, so it is a strong limit, and a smaller subgroup already gives a
   contradiction. This does not decide whether the statement holds in ZFC alone. The
-  catalogue records from the source that the statement already holds under the Continuum
-  Hypothesis, so this direction was known. The proof here is a different one and uses the
-  stronger hypothesis.
+  catalogue records that the statement already holds under the Continuum Hypothesis, so
+  this direction appears to have been known. The proof here uses the stronger hypothesis.
 points: 30
