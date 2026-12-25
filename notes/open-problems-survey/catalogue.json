@@ -37526,7 +37526,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 53, p. 287",
-      "axioms_or_forcing_note": "ZFC (known when X is the pseudo-arc; general case open)",
+      "axioms_or_forcing_note": "ZFC (the case of the pseudo-arc was known earlier)",
       "status_notes": "Resolved here. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. Martinez-de-la-Vega and P. Minc, Uncountable families of metric compactifications of the ray, Topology Appl. 173 (2014) 28-31, DOI 10.1016/j.topol.2014.04.018 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; formalised here.",
       "rank": 1210,
       "id": "TBE-OP-1210"
@@ -72932,7 +72932,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 166 (part 1), p. 390",
-      "axioms_or_forcing_note": "ZFC open problem connecting Stone–Čech remainders of punctured continua with local connectedness.",
+      "axioms_or_forcing_note": "ZFC problem connecting Stone–Čech remainders of punctured continua with local connectedness.",
       "status_notes": "Proved in ZFC.",
       "rank": 2463,
       "id": "TBE-OP-2463"
@@ -84895,7 +84895,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 165, p. 390",
-      "axioms_or_forcing_note": "ZFC open problem; contrast with Macías's negative resolution of idempotence (Houston P164).",
+      "axioms_or_forcing_note": "ZFC problem; contrast with Macías's negative resolution of idempotence (Houston P164).",
       "status_notes": "Refuted in ZFC.",
       "rank": 2887,
       "id": "TBE-OP-2887"
@@ -96978,7 +96978,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 187, p. 392",
-      "axioms_or_forcing_note": "ZFC open problem on Dębski's approximable maps on Knaster-type inverse limits.",
+      "axioms_or_forcing_note": "ZFC problem on Dębski's approximable maps on Knaster-type inverse limits.",
       "status_notes": "Proved in ZFC.",
       "rank": 3318,
       "id": "TBE-OP-3318"
@@ -97033,7 +97033,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 5 (Heath, Exactly k-to-1 Maps), Question 12 (part 1), p. 97",
-      "axioms_or_forcing_note": "ZFC open problem; Heath (1991) proved the case k = 2 affirmatively.",
+      "axioms_or_forcing_note": "ZFC problem; Heath (1991) proved the case k = 2 affirmatively.",
       "status_notes": "Proved in ZFC.",
       "rank": 3320,
       "id": "TBE-OP-3320"
@@ -105130,7 +105130,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 215, p. 397",
-      "axioms_or_forcing_note": "ZFC open problem on Lelek's finite-linearity condition.",
+      "axioms_or_forcing_note": "ZFC problem on Lelek's finite-linearity condition.",
       "status_notes": "Proved in ZFC.",
       "rank": 3610,
       "id": "TBE-OP-3610"
@@ -105241,7 +105241,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 101, p. 382",
-      "axioms_or_forcing_note": "ZFC open problem on minimal monotone mappings onto the unit interval.",
+      "axioms_or_forcing_note": "ZFC problem on minimal monotone mappings onto the unit interval.",
       "status_notes": "Resolved here. Literature check 2026-12-09: reported resolved (no, in ZFC) by Piotr Minc, A monotonically irreducible map of a reducible continuum onto [0,1], Topology and its Applications 157 (2010), no. 13, 2136-2140, DOI 10.1016/j.topol.2010.05.009 (zbMATH 5775731, review by A. Illanes); main example of the paper; caveat: unconfirmed: abstract only, primary text not read; formalised here.",
       "rank": 3614,
       "id": "TBE-OP-3614"
@@ -115689,7 +115689,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 150 (monotone case, comment), p. 388",
-      "axioms_or_forcing_note": "ZFC open problem; Kato (1984) refuted the confluent case and Prajs (1989) refuted all continuous maps, leaving monotone, open, and finite-to-one open.",
+      "axioms_or_forcing_note": "ZFC problem; Kato (1984) refuted the confluent case and Prajs (1989) refuted all continuous maps, leaving monotone, open, and finite-to-one open.",
       "status_notes": "Resolved here. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. J. Charatonik and W. J. Charatonik, 'Monotone homogeneity of dendrites', Comment. Math. Univ. Carolinae 38 (1997), no. 2, 361-370 : p. 362 Problem 5 and following paragraph, Proposition 6; full text audited; formalised here.",
       "rank": 3985,
       "id": "TBE-OP-3991"
@@ -115770,7 +115770,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 96, p. 381",
-      "axioms_or_forcing_note": "ZFC open problem on local homeomorphisms and δ-connectedness.",
+      "axioms_or_forcing_note": "ZFC problem on local homeomorphisms and δ-connectedness.",
       "status_notes": "Refuted in ZFC.",
       "rank": 3988,
       "id": "TBE-OP-3994"
@@ -115880,7 +115880,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 40 (part 2), p. 374",
-      "axioms_or_forcing_note": "ZFC open problem; locally compact variant of Houston Problem 40.",
+      "axioms_or_forcing_note": "ZFC problem; locally compact variant of Houston Problem 40.",
       "status_notes": "Proved in ZFC.",
       "rank": 3992,
       "id": "TBE-OP-3998"
@@ -121491,7 +121491,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 32, p. 284",
-      "axioms_or_forcing_note": "ZFC open; Illanes proved F_2(X) is unicoherent for several classes of continua",
+      "axioms_or_forcing_note": "ZFC; Illanes proved F_2(X) is unicoherent for several classes of continua",
       "status_notes": "Proved in ZFC; companion to Problem 33 for hereditarily unicoherent continua.",
       "rank": 4191,
       "id": "TBE-OP-4197"
@@ -121546,7 +121546,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 150 (finite-to-one case, comment), p. 388",
-      "axioms_or_forcing_note": "ZFC open problem on generalized homogeneity with respect to finite-to-one surjections.",
+      "axioms_or_forcing_note": "ZFC problem on generalized homogeneity with respect to finite-to-one surjections.",
       "status_notes": "Refuted in ZFC.",
       "rank": 4193,
       "id": "TBE-OP-4199"
@@ -121601,7 +121601,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 35, p. 373",
-      "axioms_or_forcing_note": "ZFC open problem on confluent mappings.",
+      "axioms_or_forcing_note": "ZFC problem on confluent mappings.",
       "status_notes": "Proved in ZFC; formulated with the standard continuum-theoretic end-continuum definition (for any two subcontinua A, B containing C, either A ⊆ B or B ⊆ A). Lean statement corrected 2026-12-18 (reported in issue #46): the non-cutting condition was stated in Y (the complement of H ∩ K connected), which, since that complement is the disjoint union of the open sets Y \\ H and Y \\ K, forced H = Y or K = Y and made the statement trivially true; H ∩ K is now required not to cut H or K (H \\ K and K \\ H connected), as the description of the problem says.",
       "rank": 4195,
       "id": "TBE-OP-4201"
@@ -129284,7 +129284,7 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems P44, p. 50",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
+      "axioms_or_forcing_note": "ZFC.",
       "status_notes": "Proved in ZFC; see the solution record.",
       "rank": 4468,
       "id": "TBE-OP-4474"
@@ -131986,7 +131986,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 74, p. 379",
-      "axioms_or_forcing_note": "ZFC open problem; Grispolakis noted the answer is yes if X is also a (Q = C)-space.",
+      "axioms_or_forcing_note": "ZFC problem; Grispolakis noted the answer is yes if X is also a (Q = C)-space.",
       "status_notes": "Refuted in ZFC as formulated here, by a space X that is not connected; see the solution record. The source's definition of hereditarily σ-connected includes connectedness, which this statement omits. The recorded solution does not settle the question for connected X.",
       "rank": 4564,
       "id": "TBE-OP-4587"
@@ -132123,7 +132123,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 51, p. 287",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces. A bijective correspondence between the points of X and T is not required.",
+      "status_notes": "Proved in ZFC. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces. A bijective correspondence between the points of X and T is not required.",
       "rank": 4569,
       "id": "TBE-OP-4592"
     },
@@ -134389,7 +134389,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 71, p. 378",
-      "axioms_or_forcing_note": "ZFC open problem characterizing local connectedness via arc extraction.",
+      "axioms_or_forcing_note": "ZFC problem characterizing local connectedness via arc extraction.",
       "status_notes": "Refuted in ZFC as formulated here.",
       "rank": 4650,
       "id": "TBE-OP-4675"
@@ -137215,7 +137215,7 @@
       ],
       "source_id": "qagt-v42n1-p1-georgiou",
       "locator": "Question 7.34, p. 41",
-      "axioms_or_forcing_note": "Posed without extra axioms, and independent of ZFC via reduction to existence of universal posets of every infinite cardinality τ (holds under GCH; fails at regular λ with ℵ₁ < λ < 2^{ℵ₀} by Kojman–Shelah, JSL 57 (1992)).",
+      "axioms_or_forcing_note": "Posed without extra axioms, and independent of ZFC via reduction to existence of universal posets of every infinite cardinality τ: they exist under GCH, and there is none of size ℵ₁ after adding ℵ₂ Cohen reals. (Issue #46 also cites Kojman–Shelah, JSL 57 (1992), for regular λ with ℵ₁ < λ < 2^{ℵ₀}; this was not checked here.)",
       "status_notes": "Independent of ZFC: true under the Generalized Continuum Hypothesis and false after adding ℵ₂ Cohen reals; see the solution record.",
       "rank": 4751,
       "id": "TBE-OP-4782"
