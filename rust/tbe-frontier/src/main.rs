@@ -6,7 +6,7 @@ use std::path::Path;
 use tbe_frontier::audit::{draw_blind_sample, summarize_audit, AuditDraw, AuditRating};
 use tbe_frontier::dag::{build_dag, ReachabilityDag};
 use tbe_frontier::export::{export_bundle, verify_bundle, ExportConfig, PropertyExportMeta};
-use tbe_frontier::mine::{mine_combined, MineFilter, MinedGaps};
+use tbe_frontier::mine::{filter_mined, mine_combined, ClosureFilter, MineFilter, MinedGaps};
 use tbe_frontier::pool::{build_pool, BuiltPool, ExtraPoolInput};
 use tbe_frontier::screen::{
     merge_reserves, screen_triples, ScreenConfig, ScreenedReserve, DEFAULT_FIXED_BASE_SPACES,
@@ -64,7 +64,7 @@ fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
         return Err(
-            "Usage: tbe-frontier <build-pool|mine|screen|merge-reserves|dag|select|deep-verify|sweep|shadow-check|shadow-impact|audit-draw|audit-report|export|verify> [flags]"
+            "Usage: tbe-frontier <build-pool|mine|filter-mined|screen|merge-reserves|dag|select|deep-verify|sweep|shadow-check|shadow-impact|audit-draw|audit-report|export|verify> [flags]"
                 .into(),
         );
     }
@@ -212,6 +212,54 @@ fn run() -> Result<(), String> {
             );
             eprintln!("mined total={}: {:?}", mined.queries.len(), mined.by_arity);
             save_bin(&out_path, &mined)?;
+        }
+        "filter-mined" => {
+            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
+            let mined_path = get_arg(rest, "--mined").ok_or("missing --mined")?;
+            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let pool: BuiltPool = load_bin(&pool_path)?;
+            let mined: MinedGaps = load_bin(&mined_path)?;
+            let parse_lit = |raw: &str| -> Result<u16, String> {
+                let s = raw.trim();
+                let (pos, pid) = if let Some(r) = s.strip_prefix('~') {
+                    (false, r.trim())
+                } else {
+                    (true, s)
+                };
+                let pi = pool
+                    .prop_ids
+                    .iter()
+                    .position(|p| p == pid)
+                    .ok_or_else(|| format!("unknown property id: {pid}"))?;
+                Ok(tbe_frontier::bitset::lit_code(pi, pos))
+            };
+            let parse_list = |flag: &str| -> Result<Vec<u16>, String> {
+                match get_arg(rest, flag) {
+                    Some(s) => s
+                        .split(',')
+                        .filter(|x| !x.trim().is_empty())
+                        .map(parse_lit)
+                        .collect(),
+                    None => Ok(Vec::new()),
+                }
+            };
+            let filter = ClosureFilter {
+                require_closure_all: parse_list("--require-closure-all")?,
+                require_closure_any: parse_list("--require-closure-any")?,
+                exclude_closure_any: parse_list("--exclude-closure-any")?,
+                dedup_closures: has_flag(rest, "--dedup-closures"),
+            };
+            let t0 = std::time::Instant::now();
+            let (stats, out) = filter_mined(&pool, &mined, &filter);
+            eprintln!(
+                "filter-mined: in={} after_fast={} after_exact={} out={} in {:.1}s",
+                stats.input,
+                stats.after_fast,
+                stats.after_exact,
+                stats.output,
+                t0.elapsed().as_secs_f64()
+            );
+            save_bin(&out_path, &out)?;
         }
         "screen" => {
             let kb_path = get_arg(rest, "--kb").ok_or("missing --kb")?;

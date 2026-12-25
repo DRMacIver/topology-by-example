@@ -1,9 +1,9 @@
 //! Parallel dynamic-width bitset minimal-gap miner (arity 2, 3, and anchored exact 4/5).
 
-use crate::bitset::{lit_prop, LitBits, ProfileColumns};
-use crate::pool::{solver_from_clauses, BuiltPool};
+use crate::bitset::{lit_neg, lit_prop, LitBits, ProfileColumns};
+use crate::pool::{exact_closure, solver_from_clauses, unit_closure, BuiltPool};
 use rayon::prelude::*;
-use rustc_hash::FxHashSet;
+use rustc_hash::{FxHashMap, FxHashSet};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use tbe_query_core::sat::{Lit, SatSolver, SolveResult};
@@ -779,6 +779,181 @@ pub fn mine_combined(
     }
 }
 
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ClosureFilter {
+    /// Every listed literal must lie in the query's exact ZFC closure.
+    pub require_closure_all: Vec<u16>,
+    /// If non-empty, at least one listed literal must lie in the query's exact ZFC closure.
+    pub require_closure_any: Vec<u16>,
+    /// None of the listed literals may lie in the query's exact ZFC closure.
+    pub exclude_closure_any: Vec<u16>,
+    /// Collapse ZFC-equivalent queries with identical exact closure to one canonical representative.
+    pub dedup_closures: bool,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct FilterMinedStats {
+    pub input: usize,
+    pub after_fast: usize,
+    pub after_exact: usize,
+    pub output: usize,
+}
+
+#[inline]
+fn neg_count(q: &[u16]) -> usize {
+    q.iter().filter(|&&l| (l & 1) == 1).count()
+}
+
+/// Filter mined queries by exact ZFC closure (with sound unit-propagation + single-literal SAT
+/// pre-checks) and optionally deduplicate identical exact closures to one canonical representative.
+pub fn filter_mined(
+    pool: &BuiltPool,
+    mined: &MinedGaps,
+    filter: &ClosureFilter,
+) -> (FilterMinedStats, MinedGaps) {
+    let n_props = pool.prop_ids.len();
+    let input = mined.queries.len();
+    let done = std::sync::atomic::AtomicUsize::new(0);
+    let t0 = std::time::Instant::now();
+
+    enum Outcome {
+        RejectedFast,
+        RejectedExact,
+        Kept(Vec<u16>, LitBits),
+    }
+
+    let outcomes: Vec<Outcome> = mined
+        .queries
+        .par_iter()
+        .map_init(
+            || solver_from_clauses(n_props, &pool.zfc_clauses),
+            |sat, q| {
+                let d = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+                if d % 250_000 == 0 {
+                    eprintln!(
+                        "  [filter-mined] progress {d}/{input} ({:.1}s)",
+                        t0.elapsed().as_secs_f64()
+                    );
+                }
+                let Some(ucls) = unit_closure(sat, n_props, q) else {
+                    return Outcome::RejectedFast;
+                };
+                if filter
+                    .exclude_closure_any
+                    .iter()
+                    .any(|&l| ucls.has(l as usize))
+                {
+                    return Outcome::RejectedFast;
+                }
+                if !filter.require_closure_all.is_empty() {
+                    let mut probe = Vec::with_capacity(q.len() + 1);
+                    for &l in q {
+                        probe.push(Lit(l as u32));
+                    }
+                    for &req in &filter.require_closure_all {
+                        if ucls.has(req as usize) {
+                            continue;
+                        }
+                        probe.push(Lit(lit_neg(req) as u32));
+                        let sat_res = sat.solve(&probe);
+                        probe.pop();
+                        if matches!(sat_res, SolveResult::Sat) {
+                            return Outcome::RejectedFast;
+                        }
+                    }
+                }
+                let Some(cl) = exact_closure(sat, n_props, q) else {
+                    return Outcome::RejectedExact;
+                };
+                if !filter
+                    .require_closure_all
+                    .iter()
+                    .all(|&l| cl.has(l as usize))
+                {
+                    return Outcome::RejectedExact;
+                }
+                if !filter.require_closure_any.is_empty()
+                    && !filter
+                        .require_closure_any
+                        .iter()
+                        .any(|&l| cl.has(l as usize))
+                {
+                    return Outcome::RejectedExact;
+                }
+                if filter
+                    .exclude_closure_any
+                    .iter()
+                    .any(|&l| cl.has(l as usize))
+                {
+                    return Outcome::RejectedExact;
+                }
+                Outcome::Kept(q.clone(), cl)
+            },
+        )
+        .collect();
+
+    let mut after_fast = 0usize;
+    let mut after_exact = 0usize;
+    let mut kept: Vec<(Vec<u16>, LitBits)> = Vec::new();
+    for out in outcomes {
+        match out {
+            Outcome::RejectedFast => {}
+            Outcome::RejectedExact => after_fast += 1,
+            Outcome::Kept(q, cl) => {
+                after_fast += 1;
+                after_exact += 1;
+                kept.push((q, cl));
+            }
+        }
+    }
+
+    let mut queries: Vec<Vec<u16>> = if filter.dedup_closures {
+        let mut best: FxHashMap<Vec<u64>, Vec<u16>> = FxHashMap::default();
+        for (q, cl) in kept {
+            let key = cl.words;
+            match best.get_mut(&key) {
+                Some(cur) => {
+                    if (q.len(), neg_count(&q), &q) < (cur.len(), neg_count(cur), &*cur) {
+                        *cur = q;
+                    }
+                }
+                None => {
+                    best.insert(key, q);
+                }
+            }
+        }
+        best.into_values().collect()
+    } else {
+        kept.into_iter().map(|(q, _)| q).collect()
+    };
+    queries.sort_unstable();
+    queries.dedup();
+
+    let stats = FilterMinedStats {
+        input,
+        after_fast,
+        after_exact,
+        output: queries.len(),
+    };
+    let mut by_arity = BTreeMap::new();
+    for q in &queries {
+        let st = by_arity.entry(q.len()).or_insert_with(ArityStats::default);
+        st.raw_minimal += 1;
+        st.passed_zero_compat += 1;
+        st.sat += 1;
+        st.after_excl += 1;
+    }
+    let out = MinedGaps {
+        kb_fingerprint: mined.kb_fingerprint.clone(),
+        zero_shadow: mined.zero_shadow,
+        n_props: mined.n_props,
+        n_profiles: mined.n_profiles,
+        by_arity,
+        queries,
+    };
+    (stats, out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1085,5 +1260,119 @@ mod tests {
         let (_st6l, got6l) = mine_anchored_minimal_6(&pool, &[(a0, a1, a2)], &excl_lit_filt);
         assert!(got6l.iter().all(|q| !q.contains(&lit_code(5, true))));
         assert!(!got6l.contains(&target6));
+    }
+
+    #[test]
+    fn filter_mined_respects_closure_and_dedups_equivalents() {
+        // p0 <-> p1 (both ZFC implications), p2 -> p3, p4 -> p5.
+        let props: Vec<PropertyDef> = (0..6).map(make_prop).collect();
+        let impls = vec![
+            ImplicationDef {
+                id: "e1".into(),
+                name: "p0 -> p1".into(),
+                axioms: vec![],
+                conditions: vec![],
+                hypotheses: vec![("p0".into(), true)],
+                conclusion: Some(("p1".into(), true)),
+                lean: None,
+                lean_proof: None,
+                lean_expr: None,
+                lean_modules: vec![],
+                is_induced: false,
+            },
+            ImplicationDef {
+                id: "e2".into(),
+                name: "p1 -> p0".into(),
+                axioms: vec![],
+                conditions: vec![],
+                hypotheses: vec![("p1".into(), true)],
+                conclusion: Some(("p0".into(), true)),
+                lean: None,
+                lean_proof: None,
+                lean_expr: None,
+                lean_modules: vec![],
+                is_induced: false,
+            },
+            ImplicationDef {
+                id: "r1".into(),
+                name: "p2 -> p3".into(),
+                axioms: vec![],
+                conditions: vec![],
+                hypotheses: vec![("p2".into(), true)],
+                conclusion: Some(("p3".into(), true)),
+                lean: None,
+                lean_proof: None,
+                lean_expr: None,
+                lean_modules: vec![],
+                is_induced: false,
+            },
+            ImplicationDef {
+                id: "x1".into(),
+                name: "p4 -> p5".into(),
+                axioms: vec![],
+                conditions: vec![],
+                hypotheses: vec![("p4".into(), true)],
+                conclusion: Some(("p5".into(), true)),
+                lean: None,
+                lean_proof: None,
+                lean_expr: None,
+                lean_modules: vec![],
+                is_induced: false,
+            },
+        ];
+        let kb = KnowledgeBase {
+            version: KB_VERSION,
+            fingerprint: "filter-mined-test".into(),
+            properties: props,
+            conditions: vec![],
+            axioms: vec![],
+            axiom_implications: vec![],
+            consistency_regimes: vec![],
+            operators: vec![],
+            families: vec![],
+            spaces: vec![],
+            implications: impls,
+            transfers: vec![],
+            characterisations: vec![],
+            cardinal_bridges: vec![],
+            cardinal_rules: vec![],
+            construction_cardinal_laws: vec![],
+            relational_cardinal_laws: vec![],
+            operator_relations: vec![],
+            universal_relations: vec![],
+            relational_transfers: vec![],
+            concrete_relations: vec![],
+            open_problems: vec![],
+            problem_links: vec![],
+        };
+        let pool = build_pool(&kb, None, None, false).unwrap();
+        let q_short = vec![lit_code(0, true), lit_code(2, true)]; // implies p1, p3
+        let q_equiv_long = vec![lit_code(0, true), lit_code(1, true), lit_code(2, true)]; // same closure, longer
+        let q_excluded = vec![lit_code(0, true), lit_code(2, true), lit_code(4, true)]; // implies p5 (excluded)
+        let q_missing_req = vec![lit_code(0, true)]; // does not imply p3
+        let mined = MinedGaps {
+            kb_fingerprint: pool.kb_fingerprint.clone(),
+            zero_shadow: true,
+            n_props: 6,
+            n_profiles: 0,
+            by_arity: BTreeMap::new(),
+            queries: vec![
+                q_missing_req,
+                q_short.clone(),
+                q_equiv_long,
+                q_excluded,
+            ],
+        };
+        let filter = ClosureFilter {
+            require_closure_all: vec![lit_code(3, true)],
+            require_closure_any: vec![lit_code(1, true)],
+            exclude_closure_any: vec![lit_code(5, true)],
+            dedup_closures: true,
+        };
+        let (stats, out) = filter_mined(&pool, &mined, &filter);
+        assert_eq!(stats.input, 4);
+        assert_eq!(stats.after_exact, 2);
+        assert_eq!(stats.output, 1);
+        assert_eq!(out.queries, vec![q_short]);
     }
 }
