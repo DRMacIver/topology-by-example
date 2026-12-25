@@ -30,6 +30,51 @@ This file was written by Gemini (Google's AI model) working under the direction 
 David R. MacIver.
 -/
 
+public section
+
+universe u
+
+namespace TopologyByExample.Forcing.FormulaMeta
+
+open TransitiveModel
+
+/-- Bounded existential quantifier over Kuratowski destructuring `ρ p = ZFSet.pair x y`. -/
+theorem d0_bex_eq_pair (p : ℕ) {P : (ℕ → ZFSet.{u}) → Prop} (hP : PureDelta0 P) :
+    PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦
+      ∃ x y, ρ p = ZFSet.pair x y ∧ P (envCons y (envCons x ρ)) := by
+  have h := PureDelta0.bex p (PureDelta0.bex 0
+    (PureDelta0.bex (p + 2) (PureDelta0.bex 0
+      ((PureDelta0.isPair 2 0 (p + 4)).and
+        (hP.reindex fun | 0 => 0 | 1 => 2 | n + 2 => n + 4)))))
+  refine h.of_iff fun ρ ↦ ?_
+  have hcomp (u v x y : ZFSet.{u}) :
+      (envCons y (envCons v (envCons x (envCons u ρ))) ∘
+        fun | 0 => 0 | 1 => 2 | n + 2 => n + 4) = envCons y (envCons x ρ) :=
+    funext fun i ↦ by rcases i with _ | _ | i <;> rfl
+  constructor
+  · rintro ⟨u, -, x, -, v, -, y, -, heq, hp'⟩
+    exact ⟨x, y, heq, hcomp u v x y ▸ hp'⟩
+  · rintro ⟨x, y, hp, hp'⟩
+    exact ⟨{x}, hp ▸ ZFSet.mem_insert _ _, x, ZFSet.mem_singleton.mpr rfl,
+      {x, y}, by
+        change ({x, y} : ZFSet.{u}) ∈ ρ p
+        exact hp ▸ ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl),
+      y, ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl), hp,
+      hcomp {x} {x, y} x y ▸ hp'⟩
+
+/-- Bounded equality against a possibly nested `ZFSet.pair` term. -/
+theorem d0_eq_pair_nested (p : ℕ) {A B : (ℕ → ZFSet.{u}) → ZFSet.{u}}
+    (hA : PureDelta0 fun ρ ↦ ρ 1 = A (fun i ↦ ρ (i + 2)))
+    (hB : PureDelta0 fun ρ ↦ ρ 0 = B (fun i ↦ ρ (i + 2))) :
+    PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ ρ p = ZFSet.pair (A ρ) (B ρ) :=
+  (d0_bex_eq_pair p (hA.and hB)).of_iff fun ρ ↦
+    ⟨fun ⟨x, y, hp, hx, hy⟩ ↦ by
+        simp only [envCons_zero, envCons_succ] at hx hy
+        rw [hp, hx, hy],
+     fun hp ↦ ⟨A ρ, B ρ, hp, rfl, rfl⟩⟩
+
+end TopologyByExample.Forcing.FormulaMeta
+
 public meta section
 
 namespace TopologyByExample.Forcing.FormulaMeta
@@ -331,6 +376,35 @@ private def tryApplySimpleCandidate (c : TSyntax `term) (solveSub : TacticM Unit
       solveSub
   ]
 
+/-- Apply a constant `PureDelta0` candidate, instantiating leading `ℕ` index arguments via
+`forallMetaTelescopeReducing` (handles e.g. `pureDelta0_isConsFinSeq w A x s s'`). -/
+private def tryApplyD0Candidate (info : CandidateInfo) (solveSub : TacticM Unit) :
+    TacticM Bool := do
+  let s ← saveState
+  try
+    let g ← getMainGoal
+    let rest := (← getGoals).filter (· != g)
+    let name := info.stx.raw.getId
+    if name.isAnonymous then throwError "not const"
+    let e ← mkConstWithFreshMVarLevels name
+    let (mvars, _, concl) ← forallMetaTelescopeReducing (← inferType e)
+    unless ← isDefEq (← g.getType) concl do throwError "unify failed"
+    g.assign (mkAppN e mvars)
+    let mut subGoals := []
+    for mv in mvars do
+      if !(← mv.mvarId!.isAssigned) then
+        let mty ← instantiateMVars (← mv.mvarId!.getType)
+        if isPureDelta0Goal mty then
+          subGoals := subGoals ++ [mv.mvarId!]
+        else
+          throwError "unassigned non-d0 arg"
+    setGoals (subGoals ++ rest)
+    if !subGoals.isEmpty then solveSub
+    return true
+  catch _ =>
+    restoreState s
+    return false
+
 /-! ### Symbolic `Nat` index shifting and `MetaM` De Bruijn abstraction -/
 
 /-- Extract a raw `Nat` literal (handling `OfNat.ofNat` and `Nat.zero` without heavy `whnf`). -/
@@ -550,6 +624,103 @@ private def tryQuant1 (headConst : Name) (bounded : Bool) (isForall : Bool)
     let subGs ← g.apply proof
     setGoals (subMv :: (subGs ++ rest))
     solveBody
+    return true
+  catch _ =>
+    restoreState s
+    return false
+
+/-- Try applying `d0_bex_eq_pair` on `∃ x y, ρ p = ZFSet.pair x y ∧ P` (or symmetric). -/
+private def tryEqPairQuant (solveBody : TacticM Unit) : TacticM Bool := do
+  let s ← saveState
+  try
+    let g ← getMainGoal
+    let ty ← instantiateMVars (← g.getType)
+    guard (isPureDelta0Goal ty)
+    let uLevel := ty.getAppFn.constLevels!
+    let some fn := ty.getAppArgs.back? | return false
+    let .lam rn rd rb rbi := (← whnfR fn) | return false
+    let built ← withLocalDecl rn rbi rd fun oldρ ↦ do
+      let body := (rb.instantiate1 oldρ).headBeta
+      unless body.isAppOfArity ``Exists 2 do return none
+      let .lam xn xd xb xbi := body.getAppArgs[1]! | return none
+      withLocalDecl xn xbi xd fun x ↦ do
+        let xb := (xb.instantiate1 x).headBeta
+        unless xb.isAppOfArity ``Exists 2 do return none
+        let .lam yn yd yb ybi := xb.getAppArgs[1]! | return none
+        withLocalDecl yn ybi yd fun y ↦ do
+          let yb := (yb.instantiate1 y).headBeta
+          unless yb.isAppOfArity ``And 2 do return none
+          let hEq := yb.getAppArgs[0]!
+          let inner := yb.getAppArgs[1]!
+          unless hEq.isAppOfArity ``Eq 3 do return none
+          let l := hEq.getAppArgs[1]!
+          let r := hEq.getAppArgs[2]!
+          let matchPair (pSide pairSide : Expr) : MetaM (Option Expr) := do
+            if pairSide.getAppFn.constName? == some ``ZFSet.pair &&
+                pairSide.getAppArgs.size == 2 &&
+                pairSide.getAppArgs[0]! == x && pairSide.getAppArgs[1]! == y then
+              extractRhoIdx? pSide oldρ
+            else return none
+          let idxOpt ← match ← matchPair l r with
+            | some i => pure (some i)
+            | none => matchPair r l
+          let some idxExpr := idxOpt | return none
+          let inner' ← abstractEnv inner oldρ oldρ #[y, x]
+          let pBody ← mkLambdaFVars #[oldρ] inner'
+          let hSub ← mkFreshExprMVar (mkApp (mkConst ``PureDelta0 uLevel) pBody)
+          let app := mkApp3 (mkConst ``d0_bex_eq_pair uLevel) idxExpr pBody hSub
+          return some (app, hSub.mvarId!)
+    let some (app, subMv) := built | throwError "not eq-pair quant"
+    let rest := (← getGoals).filter (· != g)
+    let goals ← g.apply app
+    setGoals (subMv :: (goals ++ rest))
+    solveBody
+    return true
+  catch _ =>
+    restoreState s
+    return false
+
+/-- Try decomposing `ρ p = ZFSet.pair A B` for nested pair terms `A, B`. -/
+private def tryEqPairNested (solveSub : TacticM Unit) : TacticM Bool := do
+  let s ← saveState
+  try
+    let g ← getMainGoal
+    let ty ← instantiateMVars (← g.getType)
+    guard (isPureDelta0Goal ty)
+    let uLevel := ty.getAppFn.constLevels!
+    let some fn := ty.getAppArgs.back? | return false
+    let .lam rn rd rb rbi := (← whnfR fn) | return false
+    let built ← withLocalDecl rn rbi rd fun oldρ ↦ do
+      let body := (rb.instantiate1 oldρ).headBeta
+      unless body.isAppOfArity ``Eq 3 do return none
+      let l := body.getAppArgs[1]!
+      let r := body.getAppArgs[2]!
+      let some idxExpr ← extractRhoIdx? l oldρ | return none
+      unless r.getAppFn.constName? == some ``ZFSet.pair && r.getAppArgs.size == 2 do
+        return none
+      let aExpr := r.getAppArgs[0]!
+      let bExpr := r.getAppArgs[1]!
+      let aLam ← mkLambdaFVars #[oldρ] aExpr
+      let bLam ← mkLambdaFVars #[oldρ] bExpr
+      let aTy ← withLocalDecl `ρ' .default rd fun ρ' ↦ do
+        let rhs := mkApp aLam (← withLocalDecl `j .default (mkConst ``Nat) fun jFv ↦ do
+          mkLambdaFVars #[jFv] (mkApp ρ' (← mkNatAdd jFv 2)))
+        let eqE ← mkAppM ``Eq #[mkApp ρ' (mkNatLit 1), rhs.headBeta]
+        mkLambdaFVars #[ρ'] eqE
+      let bTy ← withLocalDecl `ρ' .default rd fun ρ' ↦ do
+        let rhs := mkApp bLam (← withLocalDecl `j .default (mkConst ``Nat) fun jFv ↦ do
+          mkLambdaFVars #[jFv] (mkApp ρ' (← mkNatAdd jFv 2)))
+        let eqE ← mkAppM ``Eq #[mkApp ρ' (mkNatLit 0), rhs.headBeta]
+        mkLambdaFVars #[ρ'] eqE
+      let hA ← mkFreshExprMVar (mkApp (mkConst ``PureDelta0 uLevel) aTy)
+      let hB ← mkFreshExprMVar (mkApp (mkConst ``PureDelta0 uLevel) bTy)
+      let app := mkAppN (mkConst ``d0_eq_pair_nested uLevel) #[idxExpr, aLam, bLam, hA, hB]
+      return some (app, hA.mvarId!, hB.mvarId!)
+    let some (app, mvA, mvB) := built | throwError "not nested eq-pair"
+    let rest := (← getGoals).filter (· != g)
+    let goals ← g.apply app
+    setGoals (mvA :: mvB :: (goals ++ rest))
+    solveSub
     return true
   catch _ =>
     restoreState s
@@ -876,6 +1047,8 @@ private partial def solveD0Idx (fuel : Nat) (extraIdx : CandidateIndex)
             evalTactic (← `(tactic| with_reducible refine PureDelta0.iff ?_ ?_))
             recur
         | some ``Exists => firstOk [
+            do unless ← tryEqPairQuant recur do
+                 throwError "not d0_bex_eq_pair",
             do unless ← tryPairQuant ``d0_bex_pair false false recur do
                  throwError "not d0_bex_pair",
             do evalTactic (← `(tactic| with_reducible refine d0_bex_pair _ ?_)); recur,
@@ -912,6 +1085,7 @@ private partial def solveD0Idx (fuel : Nat) (extraIdx : CandidateIndex)
           do evalTactic (← `(tactic| with_reducible exact PureDelta0.isOmega _)),
           do evalTactic (← `(tactic| with_reducible exact PureDelta0.isNat _ _)),
           do evalTactic (← `(tactic| with_reducible exact PureDelta0.isPair _ _ _)),
+          do unless ← tryEqPairNested recur do throwError "not nested isPair",
           do evalTactic (← `(tactic| with_reducible exact PureDelta0.isUPair _ _ _)),
           do evalTactic (← `(tactic| with_reducible exact PureDelta0.isSucc _ _)),
           do evalTactic (← `(tactic| with_reducible exact PureDelta0.isUnion _ _ _)),
@@ -932,6 +1106,8 @@ private partial def solveD0Idx (fuel : Nat) (extraIdx : CandidateIndex)
     let mut found := false
     for info in extraIdx.lookup head? do
       if info.targetHead == `TopologyByExample.Forcing.PureDelta0 then
+        if ← tryApplyD0Candidate info recur then
+          found := true; break
         if ← tryApplySimpleCandidate info.stx recur then
           found := true; break
     if !found then
@@ -940,6 +1116,8 @@ private partial def solveD0Idx (fuel : Nat) (extraIdx : CandidateIndex)
           found := true; break
     if !found then
       for info in regD0Idx.lookup head? do
+        if ← tryApplyD0Candidate info recur then
+          found := true; break
         if ← tryApplySimpleCandidate info.stx recur then
           found := true; break
     unless found do
