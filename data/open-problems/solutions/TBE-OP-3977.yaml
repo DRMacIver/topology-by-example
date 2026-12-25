@@ -7,7 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaClosure.op3977
 notes: >-
-  The product of a Sigma-product in a power of the 2-adic integers with the integers,
-  topologized by the one-sided neighbourhoods of a constant point. The countably compact
-  subgroup has a closure that contains (0,1) but not (0,-1).
+  Let N be the Σ-product in a power K of the 2-adic integers and z the constant point one
+  of K. On N × ℤ the basic neighbourhoods of zero consist of the pairs (n, -k) with k ≥ 0
+  and n - kz near zero in K. The subgroup N × {0} is countably compact, and its closure
+  contains (0,1) but not (0,-1).
 points: 60

@@ -10,6 +10,8 @@ notes: >-
   The example is a second-countable Hausdorff paratopological group whose associated
   topological group is Polish. By a Baire category argument it has an open set that is not
   an F_σ set. The statement defines Lindelöf Σ-spaces as continuous images of closed
-  subspaces of a product of a compact and a separable metrizable space; the example is not a
-  Lindelöf Σ-space in Nagami's sense, with a countable closed network.
+  subspaces of a product of a compact and a separable metrizable space; the example is not
+  a Lindelöf Σ-space in Nagami's sense, with a countable closed network. So the question
+  remains unanswered here for Lindelöf Σ-spaces defined by a countable closed network,
+  which is the definition M. Tkachenko uses elsewhere.
 points: 60

@@ -7,7 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.GridBoolean.op3552
 notes: >-
-  The Boolean group on a space with isolated points in a product of sets of size aleph_1 and
-  aleph_2 and one limit point for each row and column; finite forests give clopen
-  paracompact neighbourhoods.
+  The Boolean group on a space with isolated points in a product of sets of size aleph_1
+  and aleph_2 and one limit point for each row and column; finite forests give clopen
+  paracompact neighbourhoods. The group is a Hausdorff quasitopological group that is not
+  paracompact.
 points: 60

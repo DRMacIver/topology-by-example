@@ -26,7 +26,7 @@ fewer than `κ` neighbourhoods are not refined by countably many ones. Countable
 smaller subgroup in which this can be seen, a contradiction.
 
 This shows that the generalized continuum hypothesis implies the statements of TBE-OP-2420, a
-problem of Arhangel'skii and van Mill, and of TBE-OP-0859, Open Problem 4.7.7 in *Topological Groups
+problem of Arhangel'skii, and of TBE-OP-0859, Open Problem 4.7.7 in *Topological Groups
 and Related Structures* by Arhangel'skii and Tkachenko.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of

@@ -11,6 +11,9 @@ notes: >-
   A regular 2-pseudocompact paratopological group is a topological group, and it is
   precompact. For an extension of two such groups, a common cluster point of a decreasing
   sequence of nonempty open sets is found first in the quotient and then, by an elementary
-  argument with an ultrafilter, in the kernel. The answer also follows from published
-  results of Banakh and Ravsky (arXiv:1003.5343).
+  argument with an ultrafilter, in the kernel. Banakh and Ravsky (arXiv:1003.5343) mention
+  the problem as open in Remark 4.9, but the regular case follows from their Lemma 4.7
+  (feeble compactness is a three-space property of regular paratopological groups) and
+  Proposition 3.15 (a regular feebly compact paratopological group is a topological
+  group).
 points: 20

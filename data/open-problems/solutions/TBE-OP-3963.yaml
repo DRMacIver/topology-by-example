@@ -7,10 +7,14 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.MinimalNotPT.op3963
 notes: >-
-  The example is the affine group of the field of Hahn series with bounded support, a dense
-  subfield of a complete ordered field in which all G_δ sets are open. The group is minimal,
-  and the affine group of the complete field is its Raikov completion. For a point p of the
-  complete field outside the subfield, the function that tells whether the translation part
-  is larger than p is continuous and does not extend to (p, 1). The definition of a PT-group
-  used here is the one through the Raikov completion.
+  The example is the affine group of the field of Hahn series with bounded support, a
+  dense subfield of a complete ordered field in which all G_δ sets are open. The group is
+  minimal, and the affine group of the complete field is its Raikov completion. For a
+  point p of the complete field outside the subfield, the function that tells whether the
+  translation part is larger than p is continuous and does not extend to (p, 1). The
+  definition of a PT-group used here, that every continuous real function extends to the
+  G_δ-closure in the Raikov completion, is what Arhangel'skii calls a strong PT-group. In
+  the usual sense a PT-group is one whose Dieudonné completion is a topological group. The
+  example is paracompact, hence Dieudonné complete, so it is a PT-group in that sense, and
+  this proof does not answer the question for the usual definition.
 points: 60

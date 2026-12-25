@@ -24,8 +24,8 @@ that is a partition into open sets. A partition of `G` into open sets defines a 
 pseudometric, which extends to `M`. It follows that `P 0` is open and closed in `M`. So `G` is an
 open and dense subgroup, and `G = M` is Dieudonné complete, a contradiction.
 
-This refutes TBE-OP-2385, TBE-OP-2824 and TBE-OP-3937, which are related to Open Problem 6.7.4 of
-*Topological Groups and Related Structures* by Arhangel'skii and Tkachenko.
+This refutes TBE-OP-2385 (Open Problem 6.7.4), and TBE-OP-2824 and TBE-OP-3937 (Open Problem 6.5.5)
+of *Topological Groups and Related Structures* by Arhangel'skii and Tkachenko.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

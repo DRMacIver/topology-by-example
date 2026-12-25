@@ -9,5 +9,7 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.NarrowNotPT.op0234
 notes: >-
   The product of the bounded-support subgroup of a power of the group of order two and a
   countable-index linear Boolean group on the finite subsets of omega_1. The proof that no
-  group structure on the Dieudonne completion exists uses an ultrafilter on the finite sets.
+  group structure on the Dieudonne completion exists uses an ultrafilter on the finite
+  sets. Here a PT-group is one whose Dieudonné completion is a topological group
+  containing it. This is Open Problem 6.7.1 of Arhangel'skii and Tkachenko.
 points: 180

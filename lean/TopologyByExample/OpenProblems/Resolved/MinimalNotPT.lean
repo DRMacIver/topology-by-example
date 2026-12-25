@@ -18,8 +18,8 @@ lower bound, and let `K` be a dense subfield with `p ∈ L \\ K`. The affine gro
 and the affine group of `L` is its Raĭkov completion. All `G_δ` sets of the completion are open.
 The function that tells for a pair `(b, a)` over `K` whether `b > p` is continuous, but it has no
 continuous extension to `(p, 1)`. This answers TBE-OP-3963, a question of Arhangel'skii in *Recent
-Progress in General Topology II*, for the definition of a PT-group in terms of the Raĭkov
-completion.
+Progress in General Topology II*, for strong PT-groups, that is, groups that are `C`-embedded in
+their `G_δ`-closure in the Raĭkov completion.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

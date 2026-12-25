@@ -10,9 +10,11 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.CosetCompactification.
 forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
 notes: >-
   Under the Generalized Continuum Hypothesis a topological group that has a Hausdorff
-  compactification with countable tightness at a point of the group is metrizable. One shows
-  by induction on the cardinality of a subgroup that it has a countable local base at the
-  identity. Otherwise the least cardinality of a local base has countable cofinality by
-  countable tightness, so it is a strong limit, and a smaller subgroup already gives a
-  contradiction. This does not decide whether the statement holds in ZFC alone.
+  compactification with countable tightness at a point of the group is metrizable. One
+  shows by induction on the cardinality of a subgroup that it has a countable local base
+  at the identity. Otherwise the least cardinality of a local base has countable
+  cofinality by countable tightness, so it is a strong limit, and a smaller subgroup
+  already gives a contradiction. This does not decide whether the statement holds in ZFC
+  alone. This is the case of a trivial subgroup of TBE-OP-2420, which the catalogue
+  records as known under the Continuum Hypothesis.
 points: 90

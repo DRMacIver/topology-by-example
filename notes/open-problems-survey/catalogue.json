@@ -104681,7 +104681,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 79,
       "tier": "B",
-      "statement_prose": "Does there exist an infinite precompact Hausdorff abelian torsion topological group whose weight equals its cardinality and which has no proper dense subgroup?",
+      "statement_prose": "For every infinite cardinal κ, does there exist a precompact Hausdorff abelian torsion topological group of cardinality and weight κ which has no proper dense subgroup?",
       "standing_assumptions": [
         "Infinite precompact Hausdorff abelian torsion group with topWeight G = #G"
       ],
@@ -104692,7 +104692,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 2A.1, p. 326",
       "axioms_or_forcing_note": "Tests the existence of resolvable-free / minimal-density pathologies among totally bounded abelian torsion groups.",
-      "status_notes": "Open in ZFC. Formalization corrected on 2026-12-11 (issue #46). The group has a prescribed infinite cardinality.",
+      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The group has a prescribed infinite cardinality. Comfort and van Mill construct such groups for every strong limit cardinal of countable cofinality, and the recorded refutation shows that they do not exist for every infinite cardinal.",
       "rank": 3594,
       "id": "TBE-OP-3594"
     },
@@ -114896,7 +114896,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.26(a), p. 46",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; known for compact and precompact minimal groups, open for general minimal groups.",
+      "status_notes": "The Lean statement uses what Arhangel'skii calls a strong PT-group: continuous real functions extend to the G_δ-closure in the Raikov completion. The recorded refutation is for that property. It does not cover the usual definition, by which the Dieudonné completion is a topological group.",
       "rank": 3957,
       "id": "TBE-OP-3963"
     },
@@ -128165,7 +128165,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Tkachenko, Paratopological and Semitopological Groups Versus Topological Groups, Problem 6.15, p. 856",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Extends Uspenskij's theorem for Lindelöf Sigma topological groups to Hausdorff paratopological groups.",
+      "status_notes": "Extends Uspenskij's theorem for Lindelöf Sigma topological groups to Hausdorff paratopological groups. The Lean statement defines Lindelöf Σ-spaces as continuous images, and the recorded refutation is for that definition. It does not cover the definition by a countable closed network, which is stronger for spaces that are not regular.",
       "rank": 4427,
       "id": "TBE-OP-4433"
     },

@@ -12,5 +12,6 @@ notes: >-
   the natural numbers with x_i in U(σ(i), i). This description uses only the factors as
   spaces with base points and does not mention the group operations. So two families of
   abelian group structures on the same spaces with the same identities give the same
-  coproduct topology.
+  coproduct topology. This settles the question for abelian groups, which the source
+  prefers. It does not treat families of non-abelian groups.
 points: 60
