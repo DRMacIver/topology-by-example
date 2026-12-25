@@ -17,8 +17,9 @@ The selection theorem for lower semicontinuous maps into reflexive Banach spaces
 `ReflexiveGenerators` for reflexivity in Šmulian's form: every decreasing sequence of nonempty
 closed bounded convex sets has nonempty intersection. We show that a Banach space for which the
 canonical map to the bidual is surjective has this property, by taking a limit along an ultrafilter
-of the functionals given by a sequence of points of the sets. This answers TBE-OP-2618, a problem of
-Choban, Gutev and Nedev in *Recent Progress in General Topology III*, in the affirmative.
+of the functionals given by a sequence of points of the sets. This answers TBE-OP-2618, the
+reflexive version of the Choban–Gutev–Nedev problem recorded by Repovš and Semenov in *Recent
+Progress in General Topology III*, in the affirmative.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

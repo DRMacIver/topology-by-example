@@ -11,13 +11,12 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
     points: 30
     notes: >-
-      Under CH the pointwise group of continuous integer-valued functions on Todorčević’s
-      strong S-space has hereditarily Lindelöf finite powers. This implies countable
-      spread of C_p(X) for each subspace X of the group. Take X to be the countably
-      supported functions. On the diagonal evaluations the open sets defined by
-      nonvanishing at each member of X have no countable subcover. This settles the
-      negative consistency direction of the unconditional statement. The question under MA
-      plus failure of CH (TBE-OP-11168) remains open.
+      No, under the Continuum Hypothesis. The pointwise group of continuous integer-valued
+      functions on Todorčević's strong S-space then has hereditarily Lindelöf finite powers.
+      This implies countable spread of C_p(X) for each subspace X of the group. Take X to be
+      the countably supported functions. On the diagonal evaluations the open sets defined by
+      nonvanishing at each member of X have no countable subcover. This does not settle the
+      question under MA plus failure of CH (TBE-OP-11168).
   - resolution: literature_resolution
     side: consistent
     date: "2026-12-25"
@@ -29,13 +28,12 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
     points: 30
     notes: >-
-      Under the Proper Forcing Axiom all finite powers of X are hereditarily Lindelöf if
-      C_p(X) has countable spread. The axiom is used only through Todorčević's theorem
-      that regular spaces of countable spread are hereditarily Lindelöf. The countable
-      power of C_p(X) is then hereditarily separable, so it has countable spread, and by
-      the same theorem it is also hereditarily Lindelöf. A positive answer was already
-      known under the axiom SA, which motivates the question in the source. The
-      consistency shown here is relative to a supercompact cardinal. Together with the
-      negative answer under the Continuum Hypothesis this settles both sides of the
-      unconditional statement. The question under MA plus failure of CH (TBE-OP-11168)
-      remains open.
+      Yes, under the Proper Forcing Axiom. All finite powers of X are then hereditarily
+      Lindelöf if C_p(X) has countable spread. The axiom is used only through Todorčević's
+      theorem that regular spaces of countable spread are hereditarily Lindelöf. The countable
+      power of C_p(X) is then hereditarily separable, so it has countable spread, and by the
+      same theorem it is also hereditarily Lindelöf. A positive answer was already known under
+      the axiom SA, that there are no S-spaces. The consistency shown here is relative to a
+      supercompact cardinal. Together with the negative answer under the Continuum Hypothesis
+      this settles both sides of the unconditional statement. This proof does not settle the
+      question under MA plus failure of CH (TBE-OP-11168).
