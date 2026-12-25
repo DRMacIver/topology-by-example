@@ -12,6 +12,7 @@ notes: >-
   Yes, under CH. Under the Continuum Hypothesis homeomorphisms of pairwise disjoint clopen
   subsets of ℕ* onto themselves extend to a homeomorphism of ℕ*. The proof is a
   back-and-forth argument of length ω₁ that respects the given homeomorphisms on the
-  pieces. The question is due to J. Steprāns (Open Problems in Topology). The statement is
-  also trivially true under PFA. This does not settle whether it can fail.
+  pieces. The question is due to J. Steprāns (Open Problems in Topology). The statement
+  also holds under PFA, because all homeomorphisms of ℕ* are then trivial. This does not
+  settle whether it can fail.
 points: 30

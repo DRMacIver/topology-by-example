@@ -87940,7 +87940,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 5, Problem 34, p. 10",
       "axioms_or_forcing_note": "Gryzlov showed permutation images of F_d do not cover N*, and Flaskova improved this to F_Sigma; open for general closed nowhere dense P-sets.",
-      "status_notes": "Open in 2025 (Hart-van Mill Problem 34). Issue #46 reports that Hart and van Mill's Problem 34 asks for which nowhere dense sets A the permutation images of A fail to cover N*, and that the existence claim here is the catalogue's own (not checked against the source). The claim is not a ZFC theorem: there are only c permutations, each image of A is closed and nowhere dense, and N* is not a union of aleph_1 closed nowhere dense sets (by a transfinite sequence of nonempty clopen sets of length omega_1), so the statement fails under CH (argument not formalised here).",
+      "status_notes": "Open in 2025 (Hart-van Mill Problem 34). Issue #46 reports that Hart and van Mill's Problem 34 asks for which nowhere dense sets A the permutation images of A fail to cover N*, and that the existence claim here is the catalogue's own (not checked against the source). The claim is not a ZFC theorem: there are only c permutations, each image of A is closed and nowhere dense, and N* is not a union of aleph_1 closed nowhere dense sets (by a transfinite sequence of nonempty clopen sets of length omega_1), so the statement fails under CH (formalised in the recorded solution).",
       "rank": 2994,
       "id": "TBE-OP-2994"
     },
@@ -118653,7 +118653,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 52 (Koszmider), Question 10(c), p. 573",
       "axioms_or_forcing_note": "In ZFC, p <= ncs <= gr <= c; whether ZFC proves gr = p is open.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported not provable in ZFC: consistently there is no Boolean algebra of size p with the Grothendieck property (Aviles, Cabello Sanchez, Castillo, Gonzalez and Moreno, Separably Injective Banach Spaces, LNM 2132, Proposition 6.18) (reported in issue #47; attribution read in Glodkowski-Widz, arXiv:2401.13145; not verified here that this transfers to the weight of all Grothendieck compacta); not yet formalised here.",
+      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported not provable in ZFC: consistently there is no Boolean algebra of size p with the Grothendieck property (Aviles, Cabello Sanchez, Castillo, Gonzalez and Moreno, Separably Injective Banach Spaces, LNM 2132, Proposition 6.18) (reported in issue #47; attribution read in Glodkowski-Widz, arXiv:2401.13145); the recorded solution proves the failure for all infinite compact Hausdorff spaces, in a model of 𝔭 = ℵ₁ < 𝔰.",
       "rank": 4090,
       "id": "TBE-OP-4096"
     },

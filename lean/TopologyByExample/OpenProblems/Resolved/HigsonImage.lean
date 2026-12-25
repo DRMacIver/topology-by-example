@@ -20,8 +20,8 @@ is realized in `v n`-almost all blocks. Kunen's construction gives a weak P-poin
 of the corresponding filters. The image of `p` in the Higson corona is in the closure of the
 countable set of images of the `v n`, but not in that set.
 
-This answers in the negative a question of T. Banakh and I. Protasov, *Set-theoretical problems in
-asymptology* (Q&A in General Topology 40).
+This answers in the negative a question of I. Protasov, recorded by T. Banakh and I. Protasov in
+*Set-theoretical problems in asymptology* (Q&A in General Topology 40).
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

@@ -14,7 +14,7 @@ import TopologyByExample.OpenProblems.Resolved.RemainderStars
 /-!
 # A fibre of a Higson corona without weak P-points
 
-Banakh and Protasov ask whether for every metrizable finitary coarse structure on `ℕ` the fibre of
+I. Protasov asked whether for every metrizable finitary coarse structure on `ℕ` the fibre of
 the Higson corona over a weak P-point contains a weak P-point of `ℕ*`. We show that the continuum
 hypothesis implies a negative answer.
 

@@ -1,6 +1,6 @@
 problem_id: TBE-OP-4096
 awards:
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-25"
     contributor: "Deklan Webster"
@@ -30,8 +30,9 @@ awards:
       convergent sequence does not have the Grothendieck property, as one sees by restricting
       functions to the sequence. Compact spaces of weight below the splitting number 𝔰 are
       sequentially compact, so the least weight gr of an infinite compact space with the
-      property is at least 𝔰. Hence gr ≠ 𝔭 in a model of 𝔭 = ℵ₁ < 𝔰. That this is consistent
-      for Boolean algebras is due to A. Avilés, F. Cabello Sánchez, J. M. F. Castillo, M.
-      González and Y. Moreno (Separably Injective Banach Spaces, LNM 2132, Proposition 6.18),
-      as reported by D. Głodkowski and A. Widz (arXiv:2401.13145).
+      property is at least 𝔰. Hence gr ≠ 𝔭 in a model of 𝔭 = ℵ₁ < 𝔰. That it is consistent
+      that no Boolean algebra of size 𝔭 has the Grothendieck property is due to A. Avilés, F.
+      Cabello Sánchez, J. M. F. Castillo, M. González and Y. Moreno (Separably Injective
+      Banach Spaces, LNM 2132, Proposition 6.18), as reported by D. Głodkowski and A. Widz
+      (arXiv:2401.13145).
     points: 30

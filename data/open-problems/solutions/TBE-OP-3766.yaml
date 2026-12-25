@@ -13,6 +13,6 @@ notes: >-
   ultrafilters on the natural numbers has weight 𝔠, the Grothendieck property and no
   nontrivial convergent sequences, and an infinite compact space without such sequences
   has weight at least the splitting number, which is at least 𝔭. This is immediate from
-  the known bounds 𝔭 ≤ ncs and gr ≤ 𝔠. It does not settle whether the two cardinals can
+  the known bounds 𝔭 ≤ ncs ≤ gr ≤ 𝔠. It does not settle whether the two cardinals can
   differ.
 points: 30
