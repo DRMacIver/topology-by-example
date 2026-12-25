@@ -11,6 +11,7 @@ Reusable Boolean-algebra and poset-level forcing theory (independent of specific
 - **`CCC.lean`, `ChainCondition.lean`, `Cardinals.lean`, `Positive.lean`, `Values.lean`, `Equality.lean`**: chain conditions, cardinal preservation, Boolean truth values, and forcing equality.
 - **`Trace.lean`, `Extension.lean`, `History.lean`, `Recipe.lean`, `ByRecipe.lean`, `Replay.lean`**: ground-model read relations (`ForcingPoset.exists_readRelation`), forcing extensions, and recipe-driven presentations.
 - **`IdealTukey.lean`, `Tukey.lean`, `Matrix.lean`, `Small.lean`, `Steps.lean`, `Strict.lean`, `Builds.lean`, `Change.lean`, `Internal.lean`, `Poset.lean`, `Presentation.lean`**: Tukey reductions, small presentations, and step builders.
+- **Promoted subpackages** (formerly under `Wip/Boolean*`): `Algebra/`, `Embedding/`, `Factorization/`, `Quotient/`, `ChangeGround/`, `Label/`, `Total/`, `Tower/`, `Marked/`, `Joint/`, and `Lottery/` — Boolean-algebra completions, complete embeddings, factorizations, quotients, ground changes, labelled presentations, total/tower/marked/joint forcing machinery, and lottery packing (`Lottery.pack_recipes`).
 
 ### `Forcing/Iteration/` — Generic Iteration Machinery
 - **`FiniteSupport.lean`, `CountableSupport.lean`, `Support.lean`, `Splice.lean`**: finite- and countable-support iterations, domain/support bounds, and splicing.
@@ -43,7 +44,19 @@ Genuine Lean 4 `MetaM` tactics (namespace `TopologyByExample.Forcing.FormulaMeta
 Large family of modules proving consistency of combinations involving Borel's conjecture, Q-sets, Souslin trees, bounding/splitting numbers, and meagre covering (`Capture`, `CaptureBorelStep`, `CaptureIteration`, `CapturePatterns`, `CaptureSchedule`, `CaptureSymmetry`, `CaptureTheta`, `CaptureTraces`, `CaptureVertices`, `CaptureWide`, `CaptureWideModels`, etc.).
 
 ### `Forcing/Universe/` — Universe Property Profiles & Row Assembly
-Formal definitions of the universe properties tracked by the project (`ExistsQSetIn`, `BorelIn`, cardinal-characteristic equalities), implication rules, and profile realization theorems (note: there is no `Forcing/Cichon/` or `Forcing/UniverseSpectrum/` subdirectory; Cichoń/cardinal-characteristic properties and universe profiles live in `Forcing/Universe/`, `Forcing/Examples/`, and the individual model families such as `Random*`, `Cohen*`, `Hechler*`, `Laver*`, `Miller*`, `Mathias/`, `Sacks/`, `Creature*`, `Partition*`, `Proper*`, `CompactnessFails/`, and `SmallSplitting/`).
+Formal definitions of the universe properties tracked by the project (`ExistsQSetIn`, `BorelIn`, cardinal-characteristic equalities), implication rules, and profile realization theorems.
+
+### `Forcing/Cichon/` — Cichoń Diagram & Boolean Cardinal-Characteristic Infrastructure
+Promoted from `Wip/Boolean*`:
+- `Alephs/`, `Ambient/`, `Bookkeeping/`, `Category/`, `Diagram/` (from `BooleanCichon`), `Collapse/`, `Easton/`, `Families/`, `InternalCategory/`, `InternalNull/`, `Iterands/`, `Localization/`, `Maximum/`, `MeagreOrder/`, `Preparation/`, `Reflection/`, `Reflector/`, `Renumber/`, `Return/`, `Shift/`, `SmallChange/`, `Submodel/`, `System/`, `Thinning/`, and `Windows/`.
+
+### `Forcing/UniverseSpectrum/` — Closed Formulas, Snapshots, and Lottery Spectra
+Promoted from `Wip/Boolean*`:
+- `BorelSentence/` — closed formula for Borel's conjecture.
+- `TreeSentences/` — closed formulas for Souslin trees and tree-level questions.
+- `Spectrum/` — closed sentences for full thirteen-property universe profiles, Boolean truth values, homogeneity obstructions, and `Spectrum` / `snapshot_spectrum` / `snapshot97_spectrum` / `snapshot99_spectrum`.
+- `Rows/` — uniform forcing recipes over a common ground (`Table`, `Snapshot`, `Snapshot97`, `Snapshot99`, `Capture`, and coding/alternating/preserving row families).
+- `Signed/` — signed joint requests and `Packed` (`packed_spectrum_97_19`, `packed_spectrum_99_19`).
 
 ## Notes & Further Reading
 
