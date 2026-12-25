@@ -7,10 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.MixingSquare.op4034
 notes: >-
-  The space X is the suspension of a rank-one subshift, a variant of Chacon's, whose product
-  with its inverse is transitive; it is an indecomposable and hereditarily unicoherent
-  metric continuum. The pairs of points of X whose phases have a sum in a given arc of the
-  circle form a continuum. Two disjoint arcs give two disjoint subcontinua of X × X with
-  nonempty interiors, and two complementary arcs show that the second symmetric product of X
-  is not unicoherent.
+  No. Let X be the suspension of a rank-one subshift, a variant of Chacon's, whose product
+  with its inverse is transitive; X is an indecomposable metric continuum. The pairs of
+  points of X whose phases have a sum in a given arc of the circle form a continuum, and
+  two disjoint arcs give disjoint subcontinua V and W of X × X with nonempty interiors. So
+  T(W) misses the interior of V. Solenoids do not give such an example: in the square of a
+  solenoid any two subcontinua with interior points meet (J. Prajs, Topology Proc. 32
+  (2008) 339-349).
 points: 60

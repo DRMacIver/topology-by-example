@@ -17,8 +17,9 @@ Every continuous map of the unit interval onto a metric space which is nowhere l
 is a uniform limit of (discontinuous) surjections with small fibres which carry subcontinua to
 sets close to subcontinua. The interval is a `θ₂`-continuum, while a star with five legs is not a
 `θ₄`-continuum. So the catalogue's form of Grace's question on proximately refinable images of
-`θ_n`-continua has a negative answer. The definition of a proximately refinable map in the
-literature may be more restrictive.
+`θ_n`-continua has a negative answer. The definition of a proximately refinable map of
+Grace and Vought (Topology Proc. 15 (1990), 39–51) is more restrictive: it asks for small preimages
+of neighbourhoods. The path used here does not satisfy it.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

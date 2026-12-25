@@ -8,9 +8,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LambdaDendroidPairs.op3331
 notes: >-
-  For a hereditarily unicoherent, hereditarily decomposable metric continuum X all maps of X
-  × X to the circle lift to the real line, and the lift of a symmetric map is symmetric. So
-  all maps of the second symmetric product to the circle lift, which implies that it is
-  unicoherent. The same answer is reported in the literature (Barragán; Castañeda-Alvarado
-  and Sánchez-Martínez), with a proof by inverse limits.
+  No such continuum exists. For a hereditarily unicoherent, hereditarily decomposable
+  metric continuum X all maps of X × X to the circle lift to the real line, and the lift
+  of a symmetric map is symmetric. So all maps of the second symmetric product to the
+  circle lift, which implies that it is unicoherent. The result is known: E.
+  Castañeda-Alvarado and J. Sánchez-Martínez, Topology Proc. 42 (2013) 309-326, Corollary
+  4.6, with a proof by inverse limits of trees.
 points: 60

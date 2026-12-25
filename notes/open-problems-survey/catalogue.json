@@ -37527,7 +37527,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 53, p. 287",
       "axioms_or_forcing_note": "ZFC (known when X is the pseudo-arc; general case open)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. Martinez-de-la-Vega and P. Minc, Uncountable families of metric compactifications of the ray, Topology Appl. 173 (2014) 28-31, DOI 10.1016/j.topol.2014.04.018 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved here. Literature check 2026-12-09: reported resolved (yes, in ZFC) by V. Martinez-de-la-Vega and P. Minc, Uncountable families of metric compactifications of the ray, Topology Appl. 173 (2014) 28-31, DOI 10.1016/j.topol.2014.04.018 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; formalised here.",
       "rank": 1210,
       "id": "TBE-OP-1210"
     },
@@ -97229,7 +97229,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Problem 15, p. 261",
       "axioms_or_forcing_note": "ZFC (motivated by M. Smith's indecomposable continua with arbitrarily many composants)",
-      "status_notes": "Open in ZFC as of 2026. Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. Lipham, Large widely-connected spaces, arXiv:1611.02303 (v3, 2017), Questions Answers Gen. Topology (2022): Theorem, Lemmas 1-2, pp. 1-2; full text audited; not yet formalised here.",
+      "status_notes": "Resolved here. Literature check 2026-12-09: reported resolved (yes, in ZFC) by D. Lipham, Large widely-connected spaces, arXiv:1611.02303 (v3, 2017), Questions Answers Gen. Topology (2022): Theorem, Lemmas 1-2, pp. 1-2; full text audited; formalised here.",
       "rank": 3327,
       "id": "TBE-OP-3327"
     },
@@ -97339,7 +97339,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 34, p. 284",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems P47, p. 51).",
+      "status_notes": "Resolved (no, in ZFC) by E. Castañeda-Alvarado and J. Sánchez-Martínez, Topology Proc. 42 (2013) 309-326, Corollary 4.6; formalised here. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems P47, p. 51).",
       "rank": 3331,
       "id": "TBE-OP-3331"
     },
@@ -105242,7 +105242,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 101, p. 382",
       "axioms_or_forcing_note": "ZFC open problem on minimal monotone mappings onto the unit interval.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by Piotr Minc, A monotonically irreducible map of a reducible continuum onto [0,1], Topology and its Applications 157 (2010), no. 13, 2136-2140, DOI 10.1016/j.topol.2010.05.009 (zbMATH 5775731, review by A. Illanes); main example of the paper; caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "status_notes": "Resolved here. Literature check 2026-12-09: reported resolved (no, in ZFC) by Piotr Minc, A monotonically irreducible map of a reducible continuum onto [0,1], Topology and its Applications 157 (2010), no. 13, 2136-2140, DOI 10.1016/j.topol.2010.05.009 (zbMATH 5775731, review by A. Illanes); main example of the paper; caveat: unconfirmed: abstract only, primary text not read; formalised here.",
       "rank": 3614,
       "id": "TBE-OP-3614"
     },
@@ -105268,8 +105268,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 212, p. 396",
-      "axioms_or_forcing_note": "ZFC open problem; remains of independent interest alongside M. E. Rudin's (2001) solution of Nikiel's conjecture (Houston P210–P211).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Resolved (yes, in ZFC): J. Nikiel and L. B. Treybig, Colloq. Math. 70 (1996) 87-92, Theorem 1; formalised here.",
       "rank": 3615,
       "id": "TBE-OP-3615"
     },
@@ -115690,7 +115690,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 150 (monotone case, comment), p. 388",
       "axioms_or_forcing_note": "ZFC open problem; Kato (1984) refuted the confluent case and Prajs (1989) refuted all continuous maps, leaving monotone, open, and finite-to-one open.",
-      "status_notes": "Open in ZFC. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. J. Charatonik and W. J. Charatonik, 'Monotone homogeneity of dendrites', Comment. Math. Univ. Carolinae 38 (1997), no. 2, 361-370 : p. 362 Problem 5 and following paragraph, Proposition 6; full text audited; not yet formalised here.",
+      "status_notes": "Resolved here. Literature check 2026-12-09: reported resolved (no, in ZFC) by J. J. Charatonik and W. J. Charatonik, 'Monotone homogeneity of dendrites', Comment. Math. Univ. Carolinae 38 (1997), no. 2, 361-370 : p. 362 Problem 5 and following paragraph, Proposition 6; full text audited; formalised here.",
       "rank": 3985,
       "id": "TBE-OP-3991"
     },
@@ -128821,7 +128821,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 52, p. 287",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "The solution of TBE-OP-4592 gives a continuum of this kind for the simple triod, so the answer is yes; no solution is recorded yet. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces.",
+      "status_notes": "Resolved (yes). The circle and the arc are covered by P. Pellicer-Covarrubias, Topology Proc. 27 (2003) 259-285; for the simple triod see TBE-OP-4592. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces.",
       "rank": 4451,
       "id": "TBE-OP-4457"
     },
@@ -134774,8 +134774,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G28 (Grace), p. 33",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems G28 (Grace), p. 33; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "The formalised statement is refuted. It uses a weaker condition than the definition of Grace and Vought (Topology Proc. 15 (1990) 39-51, p. 40), and the recorded solution does not settle their question (p. 47). They prove the bound 2n for θ'_n-continua (Theorem 4).",
       "rank": 4664,
       "id": "TBE-OP-4689"
     },

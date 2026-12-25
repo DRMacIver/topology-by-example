@@ -7,9 +7,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.ProximateRefinement.op4689
 notes: >-
-  The unit interval is a θ₂-continuum, and it maps onto a star with five legs, which is not
-  a θ₄-continuum, by a nowhere locally constant path. Every such path satisfies the
-  refinement condition in the statement, by regrouping finitely many pieces. The notion of a
-  proximately refinable map in the literature may be more restrictive, and then the original
-  question is not settled by this example.
+  No, for the statement as formalised here; the question of the source is not settled. The
+  unit interval is a θ₂-continuum, and a nowhere locally constant path maps it onto a star
+  with five legs, which is not a θ₄-continuum. Every such path satisfies the condition in
+  the statement, by regrouping finitely many pieces. The statement asks only that the
+  single fibres of the approximations g are small. E. E. Grace and E. J. Vought (Topology
+  Proc. 15 (1990) 39-51, p. 40) ask that every point has a neighbourhood with small
+  preimage. With their definition a map of a graph is proximately refinable only if it is
+  monotone (their Theorem 2), so the path used here is not an example.
 points: 20

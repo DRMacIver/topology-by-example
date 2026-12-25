@@ -7,7 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.JonesFunction.op4231
 notes: >-
-  Y is the suspension of a convergent sequence and X is the limit of a tower of double
-  covers of Y in which every subcontinuum with interior is all of X. The proof uses square
-  roots of circle-valued maps.
+  No. Let Y be the suspension of a convergent sequence, which is not T-symmetric. It is an
+  open image of a metric continuum X, the limit of a tower of double covers of Y, in which
+  every subcontinuum with interior points is all of X. So T(A) = X for every nonempty A,
+  and X is T-symmetric. The covers are given by square roots of circle-valued maps.
 points: 60

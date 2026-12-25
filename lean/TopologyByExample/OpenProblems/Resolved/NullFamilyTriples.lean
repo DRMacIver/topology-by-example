@@ -14,9 +14,9 @@ import Mathlib.Tactic
 
 Let `C` be a null family of sets in a separable monotonically normal Hausdorff space in which
 different points have neighbourhoods with disjoint closures. Then only countably many members of `C`
-have three points or more. This answers a question of Nikiel (Houston Problem Book, Problem 212). A
-paper of Nikiel and Treybig on null families of subsets of monotonically normal compacta (Colloquium
-Mathematicum, 1996) treats the same subject; the proof below is a direct one.
+have three points or more. This is Problem 212 of the Houston Problem
+Book, due to Nikiel. It was solved by Nikiel and Treybig (Colloq. Math. 70 (1996), 87–92,
+Theorem 1); the proof below is similar to theirs.
 
 Choose three points in each such member `F`, and neighbourhoods of these points with disjoint
 closures. For uncountably many `F` the sets which the operator of monotone normality assigns to the
