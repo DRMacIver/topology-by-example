@@ -20,22 +20,15 @@ Reusable Boolean-algebra and poset-level forcing theory (independent of specific
 - **`CH.lean`, `CHIso.lean`, `CHRows.lean`, `Continuum.lean`, `PowerBounds.lean`, `SmallFamilies.lean`, `ValuationGraph.lean`**: CH/continuum bookkeeping, power bounds, and valuation graphs.
 - **`Mix*.lean`, `Succ*.lean`**: mixing conditions/functions/names/pools and successor-stage combinatorics.
 
-### `Forcing/Tools/` — Tier-1 General Forcing Toolkit
-Zero `Capture*` and zero `Wip*` imports; reusable across all forcing constructions (namespace `TopologyByExample.Forcing.Tools`):
-- **`RoNorm.lean`**: regular-open completions (`roPoset`), top normalization (`normPoset` with `one = ∅`), order isomorphisms (`ForcingOrderIso`), projections (`HasProjection`), and un-RO name translation (`unroName`).
-- **`ElemGeneric.lean`**: genericity relative to countable elementary submodels `N ≺ H(θ)^M` (`IsElemGeneric`), ccc maximal-antichain criteria, and two-step `N`-genericity coupling.
-- **`BoundedForcing.lean`**: `Δ₀` bounded forcing syntax (`D0F`), `M`-independent `D0F.Forces`, truth lemma, and `H(θ)^M` reflection without requiring `𝒫(P) ∈ H(θ)^M`.
-- **`HThetaFormula.lean`**: compositional `HThetaFormula` / `HThetaTerm` calculus and `N ≺ H(θ)^M` reflection theorems (`elem_witness_of_HTheta`, `elem_sep_mem_of_HTheta`, `elem_unique_mem_of_HTheta`).
-- **`DirectLimits.lean`**: internal directed systems (`DirectSystem`) over an ordinal `δ`, stage embeddings, `ccc_of_omega2`, `subset_at_stage`, `omega_fun_at_stage`, `localizes_of_omega2`, `sections_of_omega2`, `appears_family_omega2`, `not_bounding_omega2`, `not_splitting_omega2`, and `qset_omega2`.
-- **`BorelCodes.lean`**: deterministic Borel code algebra (`codeLabel`, `codeBase`, `IsDetCode`, `IsCodeEval`, `HasEval`, `evalCodeOn`), Boolean and substitution operations, upward absoluteness (`hasEval_lift`), `niceCodeNames` (`niceCodeNames_size`, `niceCodeNames_represents`), and `borel_size_aleph1`.
-- **`WideBookkeeping.lean`**: product-ccc dichotomy (`b3ProdPoset_ccc_of_all_generic`, `exists_cond_forcing_not_ccc`, `exists_cond_forcing_not_ccc_of_prod`) and `ω₂` wide catalog / cofinal calendar bookkeeping (`wideCatalog`, `wideDecoded`, `wide_catalog_read`, `repetitions`, `WideCalendar`, `wide_calendar`).
+- **`Elementary/`** (`Size`, `Model`, `Bridge`, `BridgeForces`, `Generic`, `GenericLift`, `TwoStep`, `TwoStepCoupling`, `SkolemHull`, `Skolem`): native elementary submodels (`ElemModel`, `CountableElemModel`, `Pane`), `ElemBridge`, `IsElemGeneric`, `K[G] ∩ V = K`, `ElemBridge.lift`, `TwoStep.split` / `quotientStage` coupling, Boolean absoluteness, and long-limit Skolem closure (zero `Tools/` or `Capture*` imports).
+- **`Reading/`** (`BorelCode`, `BorelOps`, `BorelOpsMore`, `BorelNames`, `BorelSize`, `NameReading`, `DirectSystem`, `DirectLimit`, `ProdCCC`, `Bookkeeping`): deterministic Borel codes, ccc name reading on `ForcingPoset.exists_readRelation`, direct limits on `CompleteEmbedding`, product-ccc dichotomy, and wide catalog/calendar bookkeeping (replacing `Forcing/Tools/`).
 
 ### `Forcing/FormulaMeta/` — Automated Definability & Reflection Tactics
 Genuine Lean 4 `MetaM` tactics (namespace `TopologyByExample.Forcing.FormulaMeta`) eliminating manual De Bruijn index bookkeeping:
 - **`Attr.lean`**: persistent `@[zf_formula]` and `@[zf_term]` environment extensions (Lean 4.28 module-system safe).
 - **`Combinators.lean` & `Lib.lean`**: bridges between `PureDelta0`, `PureFormula`, `TreePoset.Uniform`, and `DefinablePred`, plus higher-arity `app₄..app₆` and standard tagged lemmas.
 - **`Tactic.lean`**: `pure_delta0`, `pure_formula`, `uform_auto`, and `zf_sentence`.
-- **`HTheta.lean` & `ElemTactic.lean`**: `H(θ)` predicates and `d0f_auto`, `zfdef_auto`, `htheta_auto`, `elem_sep_mem`, `elem_witness`.
+- **`HTheta.lean` & `ElemTactic.lean`**: `H(θ)` predicates and `zfdef_auto`, `elem_sep_mem`, `elem_witness`, and `elem_unique_mem` built natively on `Forcing/Boolean/Elementary/`.
 - **`Tests.lean` & `ElemTests.lean`**: cross-module regression tests.
 
 ## Specialized Model Families
