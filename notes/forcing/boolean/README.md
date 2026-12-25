@@ -36,7 +36,7 @@ stating a reusable construction. A generic chooses a run through that constructi
   completeness on that type would silently change the mathematics.
   `P.booleanEmbedding` compares P with the positive conditions of its
   internal completion and identifies generic extensions, including name values.
-* In `Wip/BooleanAlgebra` the external arrows are injective complete
+* In `Forcing/Boolean/Algebra` the external arrows are injective complete
   homomorphisms. Connected limits use coherent tuples. Distinct parallel
   arrows already obstruct general binary products and coproducts
   (`Binary`). The axes of a forcing product give a correct square and a
@@ -46,28 +46,28 @@ stating a reusable construction. A generic chooses a run through that constructi
 * Use `CompleteEmbedding` in the existing library. Its reductions are
   convenient to prove for concrete posets. After completion the useful
   operations are projection, quotient and comparison of subalgebras.
-  `Wip/BooleanFactorization/Factor` gives the quotient as a ground name
+  `Forcing/Boolean/Factorization/Factor` gives the quotient as a ground name
   and recovers the prefix, both generics and the final model. Keep literal
   conditions for fusion, closure and size estimates. Dense equivalence
   changes presentations. Moving to a larger ground can even change which
-  regular opens are available (`Wip/BooleanChangeGround`).
-* `Wip/BooleanMarked` adds finitely many named objects and maps preserving
+  regular opens are available (`Forcing/Boolean/ChangeGround`).
+* `Forcing/Boolean/Marked` adds finitely many named objects and maps preserving
   their forced identity. A name can persist while a statement about it
-  changes. See `Marked.cohen_answers`. `Wip/BooleanJoint` checks signed
+  changes. See `Marked.cohen_answers`. `Forcing/Boolean/Joint` checks signed
   assertions together at their intended vertices. The meet must be nonzero
   for one witness and top for all generics. The Cohen counterexample in
   `Separate` guards against joining separate existential proofs.
-* Use [Earlier.request](../../../lean/TopologyByExample/Wip/BooleanJoint/Earlier.lean)
+* Use [Earlier.request](../../../lean/TopologyByExample/Forcing/Boolean/Joint/Earlier.lean)
   to ask whether a later name denotes an object of a particular earlier
   extension. `Earlier.between` compares two cuts on one run. In the
-  [product test](../../../lean/TopologyByExample/Wip/BooleanJoint/EarlierExamples.lean)
+  [product test](../../../lean/TopologyByExample/Forcing/Boolean/Joint/EarlierExamples.lean)
   further forcing preserves the answer. At a limit a small set may be
-  [captured at different stages](../../../lean/TopologyByExample/Wip/BooleanJoint/Capture.lean)
+  [captured at different stages](../../../lean/TopologyByExample/Forcing/Boolean/Joint/Capture.lean)
   for different generics.
 * Retain a dense presentation alongside a completion. A bound in the
   ground and an existential bound in the prefix extension yield a
-  [two-step bound in the ground](../../../lean/TopologyByExample/Wip/BooleanTotal/Enumeration.lean).
-  For symmetry, the [zero-one law](../../../lean/TopologyByExample/Wip/BooleanReflector/Homogeneity.lean)
+  [two-step bound in the ground](../../../lean/TopologyByExample/Forcing/Boolean/Total/Enumeration.lean).
+  For symmetry, the [zero-one law](../../../lean/TopologyByExample/Forcing/Cichon/Reflector/Homogeneity.lean)
   requires invariance. This holds for a profile of the endpoint universe
   and needs checking separately for named objects.
 
@@ -79,15 +79,15 @@ stating a reusable construction. A generic chooses a run through that constructi
    intermediate assertion, including the old model or a particular tree if
    needed. Forget it at the end. `Recipe.boolean` preserves length.
 2. For a name in the initial ground, use `BooleanStage` on fixed labels with
-   a ground-coded table of comparison values. `Wip/BooleanLabel/Constant`
-   computes the ordinary product literally. `Wip/BooleanTotal/Presentation`
+   a ground-coded table of comparison values. `Forcing/Boolean/Label/Constant`
+   computes the ordinary product literally. `Forcing/Boolean/Total/Presentation`
    translates arbitrary `ForcedPosetData` by totalising names. Mixed labels
    can enter the pool on a round trip. The order and both generics are
    recovered. `ForcedPosetData.forall_branch_iff` handles a Boolean choice
-   between unrelated iterands. See `Wip/BooleanLottery/Coin` for a client.
+   between unrelated iterands. See `Forcing/Boolean/Lottery/Coin` for a client.
 3. After a run, `CTM.History.flatten` and `recover` present the whole run
    over its first ground and recover the filter at an arbitrary step.
-   `Wip/BooleanTower` uses three names for the second poset. At unrelated
+   `Forcing/Boolean/Tower` uses three names for the second poset. At unrelated
    generics, comparing columns by inclusion still gives a preorder. Thus
    flattening one run makes no uniformity claim about other branches of an
    external strategy. For a goal recognised by signed requests,
@@ -96,7 +96,7 @@ stating a reusable construction. A generic chooses a run through that constructi
 
 ## Two different tests of scale
 
-**The existing table.** [Snapshot](../../../lean/TopologyByExample/Wip/BooleanRows/Snapshot.lean)
+**The existing table.** [Snapshot](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Rows/Snapshot.lean)
 checks the 93 complete profiles against the original Lean declarations in
 [#1725](https://github.com/DRMacIver/topology-by-example/pull/1725) at
 `e6ff22a0e`. The list agrees by reflexivity. There are five exceptional
@@ -105,7 +105,7 @@ Each has a positive-length strict recipe over any ground satisfying GCH
 with a binary Souslin tree. The eight entries without Lean proofs at
 that snapshot are deliberately excluded.
 
-[Lottery](../../../lean/TopologyByExample/Wip/BooleanSpectrum/Lottery.lean)
+[Lottery](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Spectrum/Lottery.lean)
 is the shortest end-to-end test. `UniverseProfile.snapshot_spectrum` gives
 **one Boolean forcing over any such ground**. Every generic gives a proper
 extension with a listed profile. The 93 truth values are nonzero, pairwise
@@ -116,13 +116,13 @@ discover new profiles or exclude profiles in other models.
 `UniverseProfile.le_value_iff` connects the meet of the thirteen signed
 tests to the original forcing relation on one closed sentence. The tests
 are the internal set-theoretic predicates of `UniverseProfile.Holds`.
-[Homogeneity](../../../lean/TopologyByExample/Wip/BooleanSpectrum/Homogeneity.lean)
+[Homogeneity](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Spectrum/Homogeneity.lean)
 proves that dense homogeneity allows at most one positive profile over
 a fixed ground. This rules out that symmetry for both the lottery and
 the presentation whose completion gives the lottery.
 
 **Cichoń's diagram.** Start at
-[Nine](../../../lean/TopologyByExample/Wip/BooleanAmbient/Nine.lean).
+[Nine](../../../lean/TopologyByExample/Forcing/Cichon/Ambient/Nine.lean).
 `Reflection.maximum_nine` gives a ccc poset over the ambient universe
 forcing the supplied uncollapsed initial ordinals for add(N), cov(N),
 b, non(M), cov(M), d, non(N), cof(N), c. The inputs are weakly increasing
@@ -133,14 +133,14 @@ for the gaps. Compare [Goldstern, Kellner, Mejía and Shelah,
 Theorem 3.1](https://arxiv.org/pdf/1906.06608#page=8).
 
 The construction uses a finite-support iteration with dependencies
-(`BooleanPreparation`, `BooleanIterands`, `BooleanBookkeeping`), complete
-subalgebras retaining witnesses (`BooleanThinning`, `BooleanMaximum`), then
+(`Forcing/Cichon/Preparation`, `Forcing/Cichon/Iterands`, `Forcing/Cichon/Bookkeeping`), complete
+subalgebras retaining witnesses (`Forcing/Cichon/Thinning`, `Forcing/Cichon/Maximum`), then
 reflection and comparison with the original forcing semantics. The high
 cost is constructing and interpreting the witnesses. Reusing them is cheap.
-`BooleanWindows` computes least dependencies. Countable generation need
+`Forcing/Cichon/Windows` computes least dependencies. Countable generation need
 not mean that the entire transitive set of dependencies is countable.
 
-[Cube](../../../lean/TopologyByExample/Wip/BooleanAlephs/Cube.lean)
+[Cube](../../../lean/TopologyByExample/Forcing/Cichon/Alephs/Cube.lean)
 is a separate conclusion over a chosen CH ground. One master generic
 yields 512 intermediate models ordered exactly by inclusion of the nine
 strict gaps. Every generic at a vertex can continue along a strict edge
@@ -148,14 +148,14 @@ by a ccc quotient. `Master.supports_iff` treats finite diagrams of
 prescribed finite aleph indices with monotone continuum. This does not
 promise the construction over an arbitrary preassigned CTM.
 
-[Profiles](../../../lean/TopologyByExample/Wip/BooleanAlephs/Profiles.lean)
+[Profiles](../../../lean/TopologyByExample/Forcing/Cichon/Alephs/Profiles.lean)
 tests where the two calculations overlap. In this orientation the bits
 for b, non(M), cov(M), d and c exceeding ℵ₁ form an increasing string.
 In order from all true to all false the six groups contain 448, 32, 16,
 8, 7 and 1 gap patterns. The matching counts among the original profiles
 are 15, 12, 6, 6, 12 and 2. This prunes 40 profiles at every vertex.
 For the other 53 it proves agreement on five fields only.
-`BooleanReturn/Example` goes further by changing models. Either complete
+`Forcing/Cichon/Return/Example` goes further by changing models. Either complete
 CH profile is reachable from any vertex in at most two strict Boolean
 steps preserving the reals. Returning from non-CH requires leaving ccc.
 
@@ -175,11 +175,11 @@ The second branch depends on substantial code absent here. In a disposable
 checkout of `3f27c398e` with its matching cached Mathlib, overlay this branch’s
 `Forcing/Boolean`, `Forcing/Iteration/{Capture,CaptureFamilies,Maximum}`, the
 two changed `Forcing/RandomSouslin/Bounding` modules, `Forcing/FSRandom/Cichon`
-and `Forcing/Mathias/Catch`. Add `Wip/BooleanRows` and put the staged client
-under `Wip/BooleanSigned`. Adapt only the copied clients. In `CohenGround` use
+and `Forcing/Mathias/Catch`. Add `Forcing/UniverseSpectrum/Rows` and put the staged client
+under `Forcing/UniverseSpectrum/Signed`. Adapt only the copied clients. In `CohenGround` use
 `Book.Returns.values hr` for the last field after `hI`. In `CodingNarrow` skip
 the new first conjunct of the right case in both destructurings of
-`hB β hβ K hK`. Build `TopologyByExample.Wip.BooleanSigned.Joint` with
+`hB β hβ K hK`. Build `TopologyByExample.Forcing.UniverseSpectrum.Signed.Joint` with
 `--wfail`.
 
 The repeat used this branch at `a27132710` with the Lean sources of

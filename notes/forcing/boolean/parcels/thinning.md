@@ -1,6 +1,6 @@
 # Thinning simultaneous systems of names
 
-Own `Wip/BooleanThinning/`. Prove the cardinal and combinatorial
+Own `Forcing/Cichon/Thinning/`. Prove the cardinal and combinatorial
 construction in Goldstern, Kellner, Mejía and Shelah, Theorem 3.1, starting
 at the supply of sequences and bounds in Theorem 2.4. Work in the external
 Lean universe using Mathlib cardinals. Avoid formalising an entire elementary

@@ -523,7 +523,12 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   alongside the six foundational studies `S1`–`S6`.
 - **`Forcing/` and `Axioms/`** The countable
   transitive model (CTM) forcing and combinatorial set-theory library backing the companion
-  monograph *Set Theory by Example* (`v0.5.0`). Constructs 15 flagship models of ZFC (including
+  monograph *Set Theory by Example* (`v0.5.0`). See the
+  [forcing architecture guide](TopologyByExample/Forcing/README.md) for the promoted
+  `Forcing/Boolean/`, `Forcing/Cichon/`, `Forcing/UniverseSpectrum/`, `Forcing/Tools/`, and
+  `Forcing/FormulaMeta/` hierarchies, including the 99/101 universe-profile snapshot and
+  19 signed joint witnesses wired in `Forcing/UniverseSpectrum/Rows/Snapshot99.lean` and
+  `Forcing/UniverseSpectrum/Signed/Packed.lean`. Constructs 15 flagship models of ZFC (including
   Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV
   model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact
   cardinal), proves syntactic ZFC independence for 19 core axioms, and certifies the

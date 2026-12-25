@@ -18,7 +18,7 @@ tests whether a name denotes an old set. Densely below the condition, one must
 be able to decide equality with a check name. Different refinements may choose
 different witnesses.
 
-[Earlier.Source](../../../lean/TopologyByExample/Wip/BooleanJoint/Earlier.lean)
+[Earlier.Source](../../../lean/TopologyByExample/Forcing/Boolean/Joint/Earlier.lean)
 takes a definable class of candidate names. By separation in the ground, the
 conditions deciding equality with some candidate form a set. Its regular open
 gives the Boolean value. `ground_iff` takes the check names as candidates.
@@ -44,7 +44,7 @@ Quantification over a distinguished earlier universe is outside the interface.
 * `between` asks for presence at one cut and absence at an earlier cut of the
   same run. For a translated name from the upper cut, `between_map` reduces
   this to transporting the complement of the lower test.
-* In [the examples](../../../lean/TopologyByExample/Wip/BooleanJoint/EarlierExamples.lean),
+* In [the examples](../../../lean/TopologyByExample/Forcing/Boolean/Joint/EarlierExamples.lean),
   `product_between` locates the generic of a splitting right factor between
   the left projection and the product, even after further forcing.
   `strict_value` recovers the existing strictness test by asking whether the
@@ -99,12 +99,12 @@ the requisite cardinals are preserved.
   and $\omega_2$ in addition to the family and iteration data.
 
 **The order of quantifiers matters.** For each generic meeting an event $a$
-there may be a different capturing stage. In [Earlier.cover_of_dense_union](../../../lean/TopologyByExample/Wip/BooleanJoint/Capture.lean)
+there may be a different capturing stage. In [Earlier.cover_of_dense_union](../../../lean/TopologyByExample/Forcing/Boolean/Joint/Capture.lean)
 the values $a\wedge b_{i_\alpha}(\tau)$ have least upper bound $a$.
 Testing upper bounds on generic points proves this particular join.
 The algebra need only support joins of ground-coded families in general.
 For a stage or window chosen once for a name, keep the [uniform dependency
-proofs](../../../lean/TopologyByExample/Wip/BooleanWindows/Generation.lean)
+proofs](../../../lean/TopologyByExample/Forcing/Cichon/Windows/Generation.lean)
 used in Cichoń bookkeeping.
 
 ## How large a dense presentation is needed?
@@ -122,12 +122,12 @@ ground. The names, the dense set and its injection can all be used again.
    Collection over the cone bounds a pool of local witness names. The existing
    mixing lemma then produces a single name. This is the library’s ordinary
    language of set theory.
-2. [dense_enumeration_name](../../../lean/TopologyByExample/Wip/BooleanTotal/Enumeration.lean)
+2. [dense_enumeration_name](../../../lean/TopologyByExample/Forcing/Boolean/Total/Enumeration.lean)
    applies the principle to the whole function. Then
-   [dense_labels_of_name](../../../lean/TopologyByExample/Wip/BooleanTotal/Density.lean)
+   [dense_labels_of_name](../../../lean/TopologyByExample/Forcing/Boolean/Total/Density.lean)
    mixes a total label for each entry. The forcing relation makes this selection
    definable in the ground, so its range is a single small ground family.
-3. [BooleanStage.dense_labels_iff](../../../lean/TopologyByExample/Wip/BooleanLabel/Density.lean)
+3. [BooleanStage.dense_labels_iff](../../../lean/TopologyByExample/Forcing/Boolean/Label/Density.lean)
    characterises which ground families work in every evaluation. Pair one
    with the dense prefix set and transfer the pairs back through totalisation.
    `twoStep_dense_bound_of_size` even accepts an internal injection of some
@@ -142,12 +142,12 @@ larger. Only the successor argument is in place for the induction in
 
 [Definition 16.1.23 and Theorem 16.1.24, p. 452](https://vo-rodrigues.github.io/settheory/settheory.pdf#page=462)
 use dense self-embeddings moving any $p$ compatibly with any $q$.
-[IsDenselyHomogeneous](../../../lean/TopologyByExample/Wip/BooleanReflector/Homogeneity.lean)
+[IsDenselyHomogeneous](../../../lean/TopologyByExample/Forcing/Cichon/Reflector/Homogeneity.lean)
 uses regular density, which suffices for density after Boolean completion.
 The existing automorphism criterion implies it, and the property passes to the
 positive completion. Any invariant Boolean event is zero or one.
 
-[UniverseProfile.unique_of_homogeneous](../../../lean/TopologyByExample/Wip/BooleanSpectrum/Homogeneity.lean)
+[UniverseProfile.unique_of_homogeneous](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Spectrum/Homogeneity.lean)
 applies this to the thirteen endpoint properties. Over a fixed ground there is
 at most one possible profile for such a forcing. Even the original presentation
 of the 93-profile Boolean lottery therefore fails this symmetry test.

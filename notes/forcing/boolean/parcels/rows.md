@@ -1,7 +1,7 @@
 # Thirteen-property constructions
 
 Own the Lean construction data and proofs for the 93 assignments under
-`Wip/BooleanRows`. Verify distinctness and the precise old profiles in
+`Forcing/UniverseSpectrum/Rows`. Verify distinctness and the precise old profiles in
 `universe-combinations.yaml`. Use a uniform notion of realisation recording an
 actual ground M, a forcing P in M and a generic G whose extension has the
 profile. Recover a genuine final step of each proof wherever possible, taking

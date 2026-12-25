@@ -1,6 +1,6 @@
 # The preliminary ccc forcing
 
-Own `Wip/BooleanPreparation/`. The external set-theoretic input to the
+Own `Forcing/Cichon/Preparation/`. The external set-theoretic input to the
 thinning proof is [Theorem 2.4 of GKMS](https://arxiv.org/pdf/1906.06608#page=7).
 Use a ccc nontrivial complete Boolean algebra B : Type u in the ambient
 universe. Express statements about relations on reals by the Boolean values
