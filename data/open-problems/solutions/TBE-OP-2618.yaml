@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2618
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BidualSelection.op2618
+points: 60
+notes: >-
+  Yes. This is the conjecture of Choban, Gutev and Nedev that is also recorded as
+  TBE-OP-0426, and it follows from the solution of that problem. There reflexivity is
+  stated in Šmulian's form, by decreasing sequences of closed bounded convex sets, and
+  here by surjectivity of the canonical map to the bidual. That the second form implies
+  the first is shown by taking a limit of the functionals given by points of the sets
+  along an ultrafilter and applying the Hahn–Banach theorem.
