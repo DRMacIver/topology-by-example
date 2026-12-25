@@ -7,11 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.PSpaceDensity.op4249
 notes: >-
-  There is a paracompact p-space that is not separable although its Stone-Čech
+  No. There is a paracompact p-space that is not separable although its Stone-Čech
   compactification is separable. The space X is a dense subspace of a separable compact
-  space Z, and it is mapped perfectly onto a separable metrizable space, a product of finite
-  sets without the countable set of points of finite support. The canonical map from the
-  Stone-Čech compactification of X to Z is irreducible, so the density of the
+  space Z, and it is mapped perfectly onto a separable metrizable space, a product of
+  finite sets without the countable set of points of finite support. The canonical map
+  from the Stone-Čech compactification of X to Z is irreducible, so the density of the
   compactification is at most that of Z. The question is due to E. van Douwen (Problem D13
   in M. E. Rudin's list).
 points: 60

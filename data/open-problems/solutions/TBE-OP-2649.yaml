@@ -7,10 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.DiagonalOuterBase.op2649
 notes: >-
-  If the diagonal of a compact Hausdorff space X has a closure-preserving outer base in X ×
-  X, then X is Eberlein compact; a σ-closure-preserving outer base is enough. The proof
-  writes X as the union of a chain of retracts given by functions with finitely many
-  parameters, and builds a coloured family of functions by induction along such chains. The
-  question is one of Problems 82-85 of the survey of V. V. Tkachuk in Q&A in General
-  Topology 35 (2017).
+  Yes. If the diagonal of a compact Hausdorff space X has a closure-preserving outer base
+  in X × X, then X is Eberlein compact; a σ-closure-preserving outer base is enough. The
+  proof writes X as the union of a chain of retracts given by functions with finitely many
+  parameters, and builds a coloured family of functions by induction along such chains.
+  The question is Problem 83 of the survey of V. V. Tkachuk in Q&A in General Topology 35
+  (2017).
 points: 60

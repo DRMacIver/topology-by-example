@@ -7,9 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.Japanese.op3046
 notes: >-
-  The space is the one-point compactification of a separable, scattered, locally compact,
-  first-countable space that is built on an almost disjoint family indexed by the functions
-  from ℕ to ℕ. The point at infinity has no closure-preserving local base of open sets. Such
-  a base would give a function s for which the points (n, s(n)), with n in the member of the
-  family indexed by s, lie in a compact set, although they have no accumulation point.
+  No. The space is the one-point compactification of a separable, scattered, locally
+  compact, first-countable space that is built on an almost disjoint family indexed by the
+  functions from ℕ to ℕ. The point at infinity has no closure-preserving local base of
+  open sets. Such a base would give a function s for which the points (n, s(n)), with n in
+  the member of the family indexed by s, lie in a compact set, although they have no
+  accumulation point.
 points: 60

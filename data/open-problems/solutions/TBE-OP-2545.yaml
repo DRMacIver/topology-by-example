@@ -7,8 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.ScatteredClosure.op2545
 notes: >-
-  Let θ be the least cardinal with 2^θ > 𝔠. The tree of binary sequences of length at most
-  θ, with its interval topology, is locally compact and scattered, and its nodes of length
-  less than θ form a dense set of size 𝔠. In the one-point compactification this set A has a
-  closure of size greater than 𝔠 = |A|^ℵ₀.
+  No. Let θ be the least cardinal with 2^θ > 𝔠. The tree of binary sequences of length at
+  most θ, with its interval topology, is locally compact and scattered, and its nodes of
+  length less than θ form a dense set of size 𝔠. In the one-point compactification this
+  set A has a closure of size greater than 𝔠 = |A|^ℵ₀.
 points: 60

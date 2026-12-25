@@ -7,8 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CorsonGluing.op2200
 notes: >-
-  The proof is by induction on the density of the space. It uses closing-off arguments for
-  pairs of sets of points and functions, with a two-colouring for regular cardinals and a
-  separate argument for singular cardinals. The result was known under V = L (D. Jardón and
-  V. V. Tkachuk, Splittability over some classes of Corson compact spaces).
+  Yes. The proof is by induction on the density of the space. It uses closing-off
+  arguments for pairs of sets of points and functions, with a two-colouring for regular
+  cardinals and a separate argument for singular cardinals. The result was known under V =
+  L (D. Jardón and V. V. Tkachuk, Splittability over some classes of Corson compact
+  spaces).
 points: 60

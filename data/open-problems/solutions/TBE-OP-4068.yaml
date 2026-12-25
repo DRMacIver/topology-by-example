@@ -7,8 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.WrbSpaces.op4068
 notes: >-
-  Consider a Noetherian family of subinfinite rank consisting of neighbourhoods of a point.
-  It is well quasi-ordered by reverse inclusion, and a minimal upwards closed subfamily that
-  is not refined by t(X) neighbourhoods would split into t(X) smaller ones, where t(X) is
-  the tightness. The argument works for all T₁ spaces.
+  Yes. Consider a Noetherian family of subinfinite rank consisting of neighbourhoods of a
+  point. It is well quasi-ordered by reverse inclusion, and a minimal upwards closed
+  subfamily that is not refined by t(X) neighbourhoods would split into t(X) smaller ones,
+  where t(X) is the tightness. The argument works for all T₁ spaces.
 points: 60

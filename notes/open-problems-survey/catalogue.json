@@ -107860,7 +107860,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C63, p. 20",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C63, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems C63, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. The recorded solution is an R-closed space with no coarser minimal regular topology, which the survey of Friedler, Girou, Pettey and Porter already records. The question the survey leaves open, whether the coarser minimal regular topology is unique when one exists, is not settled by it.",
       "rank": 3706,
       "id": "TBE-OP-3706"
     },
@@ -110121,7 +110121,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C27, p. 17",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C27, p. 17; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems C27, p. 17; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. The recorded solution uses the countable discrete space, which itself is not pseudo-(α, α)-compact. It does not settle the case of spaces whose finite powers are all pseudo-(α, α)-compact.",
       "rank": 3786,
       "id": "TBE-OP-3792"
     },

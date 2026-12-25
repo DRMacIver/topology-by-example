@@ -7,8 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.Preparacompact.op3711
 notes: >-
-  The example is a zero-dimensional Hausdorff space with isolated points indexed by ℕ × ℕ ×
-  𝔠⁺, limits d_n of the columns and points e_h whose neighbourhoods contain tails of graphs.
-  Sets of size at most 𝔠 are closed and discrete, so the space is preparacompact. It is not
-  countably paracompact.
+  No. The example is a zero-dimensional Hausdorff space with isolated points indexed by ℕ
+  × ℕ × 𝔠⁺, limits d_n of the columns and points e_h whose neighbourhoods contain tails of
+  graphs. Sets of size at most 𝔠 are closed and discrete, so the space is preparacompact.
+  It is not countably paracompact. The example also answers the question for
+  ℵ-preparacompact spaces, since preparacompact spaces are ℵ-preparacompact.
 points: 60

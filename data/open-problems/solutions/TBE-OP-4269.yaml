@@ -7,9 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.NearlyMetacompact.op4269
 notes: >-
-  Take a compact Hausdorff space Z of size ℵ₁ with a point z, a dense set E, and ℵ₁
+  No. Take a compact Hausdorff space Z of size ℵ₁ with a point z, a dense set E, and ℵ₁
   neighbourhoods of z that form a point-finite family on E. In the product of ω₁ + 1 and Z
   declare the set ω₁ × {z} to be closed. The resulting space is Hausdorff but not regular,
   countably compact, of size ℵ₁ and not compact. The one dense set (ω₁ + 1) × E serves for
-  all open covers: each has an open refinement that is point-finite on it.
+  all open covers: each has an open refinement that is point-finite on it. For regular
+  spaces the answer is yes by an elementary argument (see TBE-OP-2252), so this settles
+  only the Hausdorff question.
 points: 60

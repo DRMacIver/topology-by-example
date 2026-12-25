@@ -7,7 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.Preparacompact.op3719
 notes: >-
-  The example is a zero-dimensional Hausdorff space with isolated points indexed by ℕ × ℕ ×
-  𝔠⁺, limits d_n of the columns and points e_h whose neighbourhoods contain tails of graphs.
-  It is regular, submetacompact and a wrb-space, but it is not paracompact.
+  No. The example is a zero-dimensional Hausdorff space with isolated points indexed by ℕ
+  × ℕ × 𝔠⁺, limits d_n of the columns and points e_h whose neighbourhoods contain tails of
+  graphs. It is regular, submetacompact and a wrb-space. Sets of size at most 𝔠 are closed
+  and discrete, and the space is preparacompact, hence ℵ-preparacompact. It is not
+  countably paracompact, and hence not paracompact.
 points: 60
