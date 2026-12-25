@@ -7,6 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.InducedConfluent.op4474
 notes: >-
-  The argument uses the connectedness of the set of subcontinua lying between two nested
-  subcontinua, in place of order arcs.
+  Yes. If 2^f is confluent, then f is confluent. If C(f) were not confluent, the preimage
+  under C(f) of some continuum of subcontinua of Y would split into two disjoint closed
+  sets, one of which does not map onto that continuum. This splitting gives a partition of
+  the preimage under 2^f, which contradicts the confluence of 2^f. The question is due to
+  W. J. Charatonik.
 points: 60

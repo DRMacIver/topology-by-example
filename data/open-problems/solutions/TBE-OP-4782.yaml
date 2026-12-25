@@ -10,10 +10,11 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.op4782_of_gch
     forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
     notes: >-
-      The dimension Dind vanishes for partially ordered sets with a least element, so the
-      question is about universal partially ordered sets without restrictions. Under the
-      Generalized Continuum Hypothesis such sets exist for all infinite cardinals, and they give
-      the universal Alexandroff spaces.
+      Yes, under the Generalized Continuum Hypothesis. An Alexandroff T₀-space is a partially
+      ordered set with the topology of upper sets, and its weight is its cardinality if this
+      is infinite. Adding a least element makes Dind zero, so the question is about universal
+      partially ordered sets. Under the Generalized Continuum Hypothesis there are such sets
+      in every infinite cardinality.
     points: 10
   - resolution: consistent
     side: consistent_not
@@ -25,8 +26,8 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.not_op4782
     forcing_declaration: TopologyByExample.Forcing.CohenEvade.consistent
     notes: >-
-      The dimension Dind vanishes for partially ordered sets with a least element, so the
-      question is about universal partially ordered sets without restrictions. In the model
-      obtained by adding ℵ₂ Cohen reals there is no such set of size ℵ₁, so the statement fails
-      there.
+      No, in the model obtained by adding ℵ₂ Cohen reals. As Dind vanishes for partially
+      ordered sets with a least element, a universal space for τ = ℵ₁ would be a partially
+      ordered set of size at most ℵ₁ containing all partially ordered sets of size ℵ₁ with a
+      least element. There is no such set in this model.
     points: 10

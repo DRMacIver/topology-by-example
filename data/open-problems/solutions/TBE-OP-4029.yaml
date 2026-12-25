@@ -7,7 +7,7 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.IntervalMean.op4029
 notes: >-
-  The map equal to 2x on [0,1/2] and 5/4 - x/2 on [1/2,1] is not monotone and preserves a
-  continuous mean, obtained as the limit of a contracting iteration from a median mean on
-  [1/2,1]. Question of Baker and Wilder recorded by J. J. Charatonik.
+  No. The map equal to 2x on [0,1/2] and 5/4 - x/2 on [1/2,1] is not monotone and
+  preserves a continuous mean, obtained as the limit of a contracting iteration from a
+  median mean on [1/2,1]. Question of Baker and Wilder recorded by J. J. Charatonik.
 points: 60

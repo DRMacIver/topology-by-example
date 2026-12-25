@@ -7,6 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.ApproximableConfluent.op3318
 notes: >-
-  A map is approximable in the required sense if and only if it is confluent; the open
-  approximation is built lap by lap by induction.
+  Yes. A continuous surjection between such inverse limits is approximable by open maps of
+  the arcs if and only if it is confluent. A uniform limit of open maps is confluent by
+  compactness. Conversely, a coordinate of a confluent map is close to a function of one
+  coordinate of P, confluence forces its prominent maxima and minima to be close to 1 and
+  0, and an open map close to it is built lap by lap. The question is due to W. Dębski.
 points: 60

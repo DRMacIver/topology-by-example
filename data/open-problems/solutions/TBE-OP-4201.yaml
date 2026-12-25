@@ -7,8 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.ConfluentGluing.op4201
 notes: >-
-  By boundary bumping and comparability of subcontinua containing the intersection, a
-  subcontinuum of Y in neither part is the union of one component of its trace on each part;
-  confluence over the two parts then combines. Houston Problem 35; the connectedness of the
-  two differences is not used.
+  Yes. By boundary bumping and comparability of subcontinua containing the intersection, a
+  subcontinuum of Y in neither part is the union of one component of its trace on each
+  part; confluence over the two parts then combines. Houston Problem 35; the connectedness
+  of the two differences is not used.
 points: 60

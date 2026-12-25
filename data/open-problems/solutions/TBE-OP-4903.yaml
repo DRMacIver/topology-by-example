@@ -8,9 +8,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.HeisenbergNilmanifold.op4903
 notes: >-
-  The space is the compact quotient of Heis(R) x Heis(Z_2) by the diagonal integral
+  Yes. The space is the compact quotient of Heis(R) x Heis(Z_2) by the diagonal integral
   Heisenberg group. A homeomorphism exchanging the classes of 1 and of a generic 2-adic
   element would induce a local automorphism inverting modulo the centre, which is
-  impossible. Existence is due to K. Kuperberg (1990); the use of non-abelian structure
-  groups follows Clark and Fokkink (2002).
+  impossible. The existence of such spaces is due to K. Kuperberg (1990). That this space
+  is not bihomogeneous also follows from a theorem of A. Clark and R. Fokkink
+  (Bihomogeneity of solenoids, 2002): the structure group of a bihomogeneous solenoid
+  contains an open abelian subgroup. The proof here is direct.
 points: 540
