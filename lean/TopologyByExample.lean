@@ -3054,6 +3054,7 @@ public import TopologyByExample.Forcing.Tools.DirectLimits
 public import TopologyByExample.Forcing.Tools.ElemGeneric
 public import TopologyByExample.Forcing.Tools.HThetaFormula
 public import TopologyByExample.Forcing.Tools.RoNorm
+public import TopologyByExample.Forcing.Tools.RoNormHTheta
 public import TopologyByExample.Forcing.Tools.WideBookkeeping
 public import TopologyByExample.Forcing.TreeIteration.Basic
 public import TopologyByExample.Forcing.TreeIteration.Extract
