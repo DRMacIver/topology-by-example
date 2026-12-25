@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3329
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeMaps.op3329
+notes: >-
+  A continuous self-map of a finite tree with only finitely many periodic points has only
+  finitely many non-wandering points; this is due to Block for the interval and to Li and Ye
+  for trees. The proof follows the idea of unstable directions at the periodic points:
+  outside an explicit finite set, an orbit that returned near its starting point would have
+  to pass through a branch at a periodic point in a way that is impossible.
+points: 60

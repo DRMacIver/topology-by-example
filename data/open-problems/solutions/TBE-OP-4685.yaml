@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4685
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidDendritePlane.op4685
+notes: >-
+  The continuum is a rigid dendrite embedded in the plane: its only homeomorphism is the
+  identity, for which every point is periodic. For any two points there is a continuous
+  surjection of the continuum onto itself that maps the first to the second, by the
+  Hahn-Mazurkiewicz theorem. The statement uses weak homogeneity in this sense, and not in
+  Kennedy's sense of a dense orbit, so it does not settle the question for the latter
+  notion.
+points: 20

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10500
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RefinedLine.op10500
+notes: >-
+  Countably many copies of the refined line together with one more point, whose
+  neighbourhoods contain the points of large colour in almost all copies. The points of
+  colour 0 form a closed set that no continuous function separates from this point.
+points: 10

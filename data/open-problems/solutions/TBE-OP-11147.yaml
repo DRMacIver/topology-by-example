@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11147
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongFan.op11147
+notes: >-
+  A fan whose arms are closed long rays indexed by a convergent sequence, with the end point
+  of the limiting arm removed. A continuous map that moves the apex into an arm induces a
+  self-map of this arm, which is sequentially compact and has a fixed point. The end points
+  of the other arms violate countable paracompactness.
+points: 10

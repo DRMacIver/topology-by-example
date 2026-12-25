@@ -1,0 +1,16 @@
+problem_id: TBE-OP-7613
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalCones.op7613
+notes: >-
+  On countably many copies of the line, a point of the n-th copy in the j-th class of a
+  partition of the reals into everywhere non-meager sets has as neighbourhoods cones of
+  isolated points in the j-th and (j+1)-st rational half-planes; one point at infinity is
+  added. The space is regular and submetrizable, and a Baire category argument carries
+  values of a continuous function from one class to the next, so the point at infinity is
+  not separated from the copies of the zeroth class.
+points: 30

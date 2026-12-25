@@ -1,0 +1,15 @@
+problem_id: TBE-OP-9398
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongRayOmega.op9398
+notes: >-
+  The space is the long ray of length ω_ω, the lexicographic product of the ordinal ω_ω and
+  [0, 1). Suppose that a continuous self-map has no fixed point; then it moves every point
+  upwards. For large n the least point that is mapped to ω_(n+1) is a limit of fewer than
+  ω_(n+1) smaller points, whose images are bounded below ω_(n+1), which contradicts
+  continuity.
+points: 10

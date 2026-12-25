@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11513
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniquelyHomogeneousGraphs.op11513
+notes: >-
+  The space is the graph, over the field with two elements, of the sum of a discontinuous
+  quadratic function and an additive function obtained by transfinite recursion; its
+  homeomorphism group is Boolean, and composition is not continuous in the compact-open
+  topology. The space is connected: a map that is the identity on a clopen set and constant
+  on the complement would have to be affine. The method follows J. van Mill, Trans. Amer.
+  Math. Soc. 280 (1983), 491-498.
+points: 10

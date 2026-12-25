@@ -1,0 +1,15 @@
+problem_id: TBE-OP-10958
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompletelyNormalCoreCompact.op10958
+notes: >-
+  Every completely normal core-compact space is locally compact. The sobrification is
+  locally compact, and in its specialization order the points below a given point form a
+  chain. The finitely many minimal points of a compact neighbourhood that lie outside the
+  space are replaced by smaller points of the space, which gives a compact neighbourhood in
+  the space itself.
+points: 10

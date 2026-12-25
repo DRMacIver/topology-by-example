@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8557
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LimitPoints.op8557
+notes: >-
+  The basic space consists of a Bernstein-type set of isolated real numbers and of limits,
+  along a free ultrafilter, of convergent sequences chosen for each sequence with
+  uncountable closure and each natural number. It is realcompact and extremally
+  disconnected, its compact sets are finite, and it is not countably metacompact. Where
+  further properties are required, it is embedded as a closed subspace in the free abelian
+  topological group over it, in a metric cone, or in a union of copies of a space with a
+  dispersion point that are joined at that point.
+points: 10

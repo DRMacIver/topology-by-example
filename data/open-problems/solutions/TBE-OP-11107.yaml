@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11107
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompletelyNormalNoetherian.op11107
+notes: >-
+  Two points of an irreducible set of a completely normal space are comparable in the
+  specialisation order, so they are joined by a path with two values. A Noetherian space is
+  a finite union of closed irreducible sets, so path components of open sets are open.
+points: 10

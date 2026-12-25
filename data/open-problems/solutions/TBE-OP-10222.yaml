@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10222
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubledPoints.op10222
+notes: >-
+  Take two copies of each point of the countable metric hedgehog, one of them isolated,
+  where a neighbourhood of the other contains all isolated points over a neighbourhood in
+  the hedgehog. The space is scattered of rank two and inherits the fixed-point property
+  from the hedgehog.
+points: 10

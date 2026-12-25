@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9835
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BiconnectedLindelof.op9835
+notes: >-
+  A point of a hereditarily Lindelof space without nontrivial connected subsets is
+  determined by a 0-1-sequence of length omega_1 along successive separations, so such a
+  space has at most 2^c points. A larger biconnected space would contain two disjoint
+  nontrivial connected sets.
+points: 10

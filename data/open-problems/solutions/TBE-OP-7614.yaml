@@ -1,0 +1,33 @@
+problem_id: TBE-OP-7614
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CHLine.op7614_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis there is a refinement of the topology of the real line,
+      after Juhász, Kunen and Rudin, all of whose finite powers are hereditarily separable. The
+      points are coloured by the natural numbers so that every colour sees all smaller colours,
+      which makes the space not countably metacompact. It is submetrizable, hence realcompact.
+    points: 15
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.NoSSpaces.op7614_not
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    notes: >-
+      Under the Proper Forcing Axiom every regular space of countable spread is hereditarily
+      Lindelöf, a theorem of Todorčević. Regular Lindelöf spaces are completely regular and
+      countably paracompact, also without the T₀ axiom. So under this axiom every hereditarily
+      separable regular space is completely regular and countably paracompact. The consistency
+      of the axiom is relative to a supercompact cardinal.
+    points: 15

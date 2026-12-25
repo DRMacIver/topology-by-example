@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4478
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RealCompactifications.op4478
+notes: >-
+  The example is the closure of a sine curve whose ray begins at the middle point of the
+  limit bar, a compactification of the real line. One end remainder is a point and the other
+  is the whole bar. Any continuum with a homeomorphic hyperspace of subcontinua is
+  homeomorphic to this one. The statement here allows an end remainder to be a single point.
+points: 60
