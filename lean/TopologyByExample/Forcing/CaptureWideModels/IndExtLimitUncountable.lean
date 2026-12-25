@@ -1867,6 +1867,7 @@ theorem read_tab_of_read_cond (S : RemapStageData s c P_tag δ)
   exact hmain n (Nat.zero_add n).symm hn fun q hq ↦ hread_cond n hn q hq G₀ hG₀
 
 /-- Complete `TowerRO S` at any uncountable-cofinality limit cut `δ` of `S`. -/
+@[nolint defsWithUnderscore]
 def towerRO_limit_uncountable_cof (S : RemapStageData s c P_tag δ)
     (Sj : ∀ j, ∀ _hj : j ∈ δ, RemapStageData s c P_tag j)
     (Rj : ∀ j, ∀ hj : j ∈ δ, TowerRO (Sj j hj))
@@ -1890,6 +1891,7 @@ def towerRO_limit_uncountable_cof (S : RemapStageData s c P_tag δ)
 /-! ### 5. `IndExtState.limit_uncountable_cof` -/
 
 /-- Uncountable-cofinality limit step on `IndExtState`. -/
+@[nolint defsWithUnderscore]
 def IndExtState.limit_uncountable_cof (S : RemapStageData s c P_tag δ)
     (params : ZFSet.{u}) (hparams : params ∈ s.middle.carrier)
     (stj : ∀ j, ∀ _hj : j ∈ δ, IndExtState s c P_tag j θ)

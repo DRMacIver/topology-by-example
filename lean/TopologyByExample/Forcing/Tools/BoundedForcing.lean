@@ -46,6 +46,7 @@ open TransitiveModel ZFFormula
 
 /-- Lift a forcing poset `P` on `M` to any transitive model `W` containing
 `P.P`, `P.le`, and `P.one`. -/
+@[nolint defsWithUnderscore]
 def forcingPoset_ofSub {M W : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel W]
     (P : ForcingPoset M) (hPm : P.P ∈ W) (hLm : P.le ∈ W) (h1m : P.one ∈ W) :
     ForcingPoset W :=
@@ -284,6 +285,7 @@ theorem D0F.definable_forces {M W : Set ZFSet.{u}} [TransitiveModel M] [Transiti
 
 /-- Specialize a `DefinablePred M` on `ρ` to a `Definable1 M` in coordinate `0`
 with fixed parameters `ρ : ℕ → ZFSet.{u}` in `M`. -/
+@[nolint unusedArguments]
 theorem definable1_of_pred_params {M : Set ZFSet.{u}} [TransitiveModel M]
     {Q : (ℕ → ZFSet.{u}) → Prop} (hQ : DefinablePred M Q)
     {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ M) :

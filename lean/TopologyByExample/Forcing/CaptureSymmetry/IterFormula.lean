@@ -755,6 +755,7 @@ theorem pf_isReg (w θ : ℕ) :
   unfold IsRegAt; pure_formula
 
 /-- `IsRegAt` coincides with `IsRegularCardinalIn V θ ∧ ω ∈ θ` in any transitive model. -/
+@[nolint unusedArguments]
 theorem isRegAt_iff {V : Set ZFSet.{u}} [TransitiveModel V] {θ : ZFSet.{u}} :
     IsRegAt V ZFSet.omega θ ↔ IsRegularCardinalIn V θ ∧ ZFSet.omega.{u} ∈ θ := by
   constructor

@@ -873,6 +873,7 @@ and `elemExtAt_limit_cf_omega`).
 
 ZERO `CodeDecRel`, ZERO `hsep_*`, ZERO `hfull_iff`, ZERO `hExt_zero`, and ZERO
 positive-arity code-law hypotheses remain. -/
+@[nolint defsWithUnderscore]
 def IndExtState.limit_cf_omega_done (S : RemapStageData s c P_tag δ)
     (params : ZFSet.{u}) (hparams : params ∈ s.middle.carrier)
     (h0_mem_δ : (∅ : ZFSet.{u}) ∈ δ)

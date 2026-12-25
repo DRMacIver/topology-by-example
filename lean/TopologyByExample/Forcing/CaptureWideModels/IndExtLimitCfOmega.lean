@@ -1025,6 +1025,7 @@ theorem code_nonpos_false_limit_cf_omega (S : RemapStageData s c P_tag δ)
 /-- Complete `TowerRO S` at a `cf(δ) = ω` limit cut `δ`, deriving `quotient`,
 `read_cond`, and `read_tab` unconditionally from coherent stage `TowerRO`s and
 the two tuple-code laws. -/
+@[nolint defsWithUnderscore]
 def towerRO_limit_cf_omega (S : RemapStageData s c P_tag δ)
     (hlim : ∀ j ∈ δ, insert j j ∈ δ)
     (seq : ℕ → ZFSet.{u}) (hseq : ∀ m, seq m ∈ δ)
@@ -1150,6 +1151,7 @@ set_option linter.longDeclaration false in
 `TowerRO` (with `read_tab`, `read_cond`, and `quotient` derived unconditionally
 from coherent stage `IndExtState`s along `seq`), `hasPosExt`, `sections`,
 `localizes`, and `ind_ext`. -/
+@[nolint defsWithUnderscore]
 def IndExtState.limit_cf_omega (S : RemapStageData s c P_tag δ)
     (params : ZFSet.{u}) (hparams : params ∈ s.middle.carrier)
     (hlim : ∀ j ∈ δ, insert j j ∈ δ)

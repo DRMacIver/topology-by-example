@@ -371,6 +371,7 @@ theorem apply_emb_empty_guide (S : RemapStageData s c P_tag δ) (n k : ℕ)
 
 /-- `On (zfNat (n + k)) (concatTuple n k x y)` on a right-padded base condition
 agrees with `On (zfNat n) x`. -/
+@[nolint unusedArguments]
 theorem on_padRight_concatTuple_iff {W : Set ZFSet.{u}} [TransitiveModel W]
     {n k : ℕ} {x y a : ZFSet.{u}}
     (ha : a ∈ (extraZeroLift s c n).P) :
@@ -941,6 +942,7 @@ theorem hasIndExt_limit_uncountable_cof (S : RemapStageData s c P_tag δ)
 
 /-- Full uncountable-cofinality limit step on `IndExtState`, assembling all
 fields (`towerRO`, `hasPosExt`, `sections`, `localizes`, and `ind_ext`). -/
+@[nolint defsWithUnderscore]
 def IndExtState.limit_uncountable_cof_full (S : RemapStageData s c P_tag δ)
     (params : ZFSet.{u}) (hparams : params ∈ s.middle.carrier)
     (stj : ∀ j, ∀ _hj : j ∈ δ, IndExtState s c P_tag j θ)

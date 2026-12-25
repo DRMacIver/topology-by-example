@@ -35,6 +35,7 @@ variable {D Z p a b s t v y z w : ZFSet.{u}} {hD : D ∈ V}
 variable {F I : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- Distinct elements of an antichain in the ground relation form a countable set. -/
+@[nolint unusedArguments]
 def Thin (V : Set ZFSet.{u}) [TransitiveModel V] (Z : ZFSet.{u})
     (I : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
   ∀ B ∈ V, B ⊆ Z → (∀ z ∈ B, ∀ w ∈ B, z ≠ w → I z w) → IsCountableIn V B

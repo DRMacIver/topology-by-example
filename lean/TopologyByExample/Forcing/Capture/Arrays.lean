@@ -90,6 +90,7 @@ theorem fits_binary (F : Frame V S X B) (he : e ∈ B) (hv : Unary S B v) (hl : 
   trace_def h [binary_row h he, binary_row h hl, hv]
 
 /-- A list of the width represented by a real, expressed in the model. -/
+@[nolint unusedArguments]
 def Sized (V : Set ZFSet.{u}) [TransitiveModel V] (γ L : ZFSet.{u}) : Prop :=
   (∀ p ∈ L, ∃ n ∈ ZFSet.omega, ∃ x ∈ ZFSet.omega, p = ZFSet.pair n x) ∧
     ∀ n ∈ ZFSet.omega, ∀ a ∈ ZFSet.omega, row γ n a →

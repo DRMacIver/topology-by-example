@@ -138,6 +138,7 @@ theorem system_lift_fixedCounts (hf : FixedCounts V W) {D B : ZFSet.{u}}
     exact S.cover X hXV hXD hcV
 
 /-- Lift a `Plan` across `FixedCounts`. -/
+@[nolint defsWithUnderscore]
 def plan_lift_fixedCounts (hf : FixedCounts V W) (C : Plan V false) : Plan W false where
   κ := C.κ
   B := C.B

@@ -527,11 +527,13 @@ theorem small (hCH : CHIn M.carrier) (_hκ : d.κ = aleph2In M.carrier) :
     rfl
 
 /-- The table of horizontal orders. -/
+@[nolint defsWithUnderscore]
 def E_table : ZFSet.{u} :=
   ZFSet.pairSep (fun i r ↦ ∃ hi : i ∈ d.δ, r = CaptureStages.record (d.horPoset hi)) d.δ
     (ZFSet.range fun i : d.δ ↦ CaptureStages.record (d.horPoset i.property))
 
 /-- The table of remaining pattern orders. -/
+@[nolint defsWithUnderscore]
 def T_table : ZFSet.{u} :=
   ZFSet.pairSep (fun i r ↦ ∃ hi : i ∈ d.δ, r = CaptureStages.record (d.patPoset hi)) d.δ
     (ZFSet.range fun i : d.δ ↦ CaptureStages.record (d.patPoset i.property))

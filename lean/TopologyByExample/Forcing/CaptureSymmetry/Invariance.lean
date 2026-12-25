@@ -88,6 +88,7 @@ theorem img_tok_tailSet_eq {κ a i π : ZFSet.{u}} {H : Set ZFSet.{u}}
 
 /-- When `d` and `d'` live in the same universe and share `κ`, `tokSet`, `tokSys`'s anchor
 family, and `img tok (tailSet κ i)`, their `patPoset` records at `i` are literally equal. -/
+@[nolint unusedArguments]
 theorem pat_record_eq {V : Set ZFSet.{u}} [TransitiveModel V] {N : CTM.{u}}
     (_hN : N.carrier = V) (d d' : ChainData N)
     {i : ZFSet.{u}} (hi : i ∈ d.δ) (hi' : i ∈ d'.δ)

@@ -83,6 +83,7 @@ theorem trim_compat (ha : a ∈ (prep hD wide).P) (h : E ⊆ D)
     ((prep_le.mp hl).2.2 ((mem_trim ha hE).mpr ⟨s, hs, rfl⟩)) t ht
 
 /-- Complete embedding of a smaller preparation into a larger one. -/
+@[nolint defsWithUnderscore]
 def prep_inclusion (hE : E ∈ V) (hD : D ∈ V) (h : E ⊆ D) (wide : Bool := false) :
     CompleteEmbedding (prep hE wide) (prep hD wide) where
   fn := idFunc (prep hE wide).P
@@ -109,6 +110,7 @@ def prep_inclusion (hE : E ∈ V) (hD : D ∈ V) (h : E ⊆ D) (wide : Bool := f
     exact trim_compat ha h hl
 
 /-- The restriction of a preparation filter. -/
+@[nolint defsWithUnderscore]
 def prep_project (hE : E ∈ V) (G : Set ZFSet.{u}) (wide : Bool := false) :=
   {a | a ∈ (prep hE wide).P ∧ a ∈ G}
 

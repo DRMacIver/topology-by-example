@@ -174,6 +174,9 @@ structure SourceData (hP : PowerBase M) where
       ∀ H_real, ∀ hHr : IsGeneric (d.realIter (ZFSet.mem_insert d.κ d.κ)).poset H_real,
         HorProfile ((M.extend _ hG).extend _ hHr).carrier
 
+attribute [nolint defsWithUnderscore]
+  SourceData.B_all SourceData.B_e SourceData.f_name SourceData.E_name SourceData.T_name
+
 /-- Existence of a `SourceData` bundle over any `PowerBase M`. -/
 theorem exists_sourceData (hP : PowerBase M) : Nonempty (SourceData hP) := by
   let κ := aleph2In M.carrier

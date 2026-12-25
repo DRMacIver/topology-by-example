@@ -320,6 +320,7 @@ unconditionally from coherent stage `IndExtState`s along `seq : ℕ → δ`. The
 positive-arity (`k > 0`) tuple-code laws (proved for `n = 0` from `CodeDecRel`
 in `IndExtLimitCfOmegaLaws.lean`), `hasPosExt`, `sections`, `localizes`, and
 the `cf(δ) = ω` bridge hypotheses (`hmeet`, `hq_lift`) are taken explicitly. -/
+@[nolint defsWithUnderscore]
 def IndExtState.limit_cf_omega_full (S : RemapStageData s c P_tag δ)
     (params : ZFSet.{u}) (hparams : params ∈ s.middle.carrier)
     (h0_mem_δ : (∅ : ZFSet.{u}) ∈ δ)

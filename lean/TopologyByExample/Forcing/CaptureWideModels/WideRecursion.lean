@@ -308,6 +308,8 @@ structure FanStepArgs {s : WideSource.{u}} {c : Construction s.ground.carrier}
     (∀ n k, ∀ p ∈ (S'.iters n).poset.P, p ∈ gm.middleSubmodel →
       apply (S'.emb n k).fn p ∈ gm.middleSubmodel)
 
+attribute [nolint defsWithUnderscore] FanStepArgs.U_ro
+
 /-- Invoke `IndExtState.step_fan` directly from `FanStepArgs`, discharging
 `hpow_P0` automatically via `T.pow_P0_H st.stage`. -/
 def FanStepArgs.run {s : WideSource.{u}} {c : Construction s.ground.carrier}
@@ -440,6 +442,10 @@ structure WideStepHooks (s : WideSource.{u}) (c : Construction s.ground.carrier)
     (∀ β ∈ δ, stepRel β (restrict r β) (apply r β)) →
     Σ' st : IndExtState s c P_tag δ T.θ, MatchesRec st r
 
+attribute [nolint defsWithUnderscore]
+  WideStepHooks.step_fan WideStepHooks.step_tree WideStepHooks.step_borel
+  WideStepHooks.limit_cf_omega WideStepHooks.limit_uncountable_cof WideStepHooks.stepRel_state
+
 namespace WideStepHooks
 
 variable {s : WideSource.{u}} {c : Construction s.ground.carrier}
@@ -447,6 +453,7 @@ variable {s : WideSource.{u}} {c : Construction s.ground.carrier}
 
 /-- Unified single-stage successor step dispatching to `IndExtState.step_fan`,
 `IndExtState.step_tree`, or `step_borel` according to `H.classify`. -/
+@[nolint defsWithUnderscore]
 def step_succ (H : WideStepHooks s c P_tag T cal) {δ : ZFSet.{u}} (hδ : δ ∈ s.base.κ)
     (st : IndExtState s c P_tag δ T.θ) :
     Σ' st' : IndExtState s c P_tag (insert δ δ) T.θ,
@@ -466,6 +473,7 @@ def step_succ (H : WideStepHooks s c P_tag T cal) {δ : ZFSet.{u}} (hδ : δ ∈
 
 /-- Unified limit step dispatching to `H.limit_cf_omega` or
 `H.limit_uncountable_cof` via `ordinal_cof_dichotomy`. -/
+@[nolint defsWithUnderscore]
 def step_limit (H : WideStepHooks s c P_tag T cal) {δ : ZFSet.{u}}
     (hδ_sub : δ ⊆ s.base.κ) (hδ_ord : δ.IsOrdinal)
     (hzero : (∅ : ZFSet.{u}) ∈ δ) (hlim : ∀ j ∈ δ, insert j j ∈ δ)
@@ -482,6 +490,7 @@ def step_limit (H : WideStepHooks s c P_tag T cal) {δ : ZFSet.{u}}
 
 /-- Execute `exists_ord_seq_of_step` along `s.base.κ` to build the internal
 `ω₂`-length record sequence and its completed `IndExtState` at `δ = s.base.κ`. -/
+@[nolint defsWithUnderscore]
 def build_omega2_state (H : WideStepHooks s c P_tag T cal) :
     Σ' (bookRec : ZFSet.{u}) (st : IndExtState s c P_tag s.base.κ T.θ),
       bookRec ∈ funsIn s.middle.carrier s.base.κ (wideRecSpace s c H.paramSpace) ∧

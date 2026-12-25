@@ -105,6 +105,9 @@ structure DirectSystem (M : CTM.{u}) (δ : ZFSet.{u}) where
     apply (emb j hj k hk hjk).fn (apply (emb i hi j hj hij).fn p) =
       apply (emb i hi k hk (fun _ h ↦ hjk (hij h))).fn p
 
+attribute [nolint defsWithUnderscore]
+  DirectSystem.P_fn DirectSystem.le_fn DirectSystem.one_fn DirectSystem.emb_fn
+
 namespace DirectSystem
 
 variable {M : CTM.{u}} {G : Set ZFSet.{u}} {δ T A : ZFSet.{u}}

@@ -2118,6 +2118,7 @@ set_option linter.longDeclaration false in
 /-- Construct `ForcingOrderIso (roPoset P) (roPoset Q)` from any `M.carrier`-definable
 map `f : P.P → (roPoset Q).P` that is monotone, reflects compatibility, and has dense
 range in `roPoset Q`. -/
+@[nolint defsWithUnderscore]
 def roIso_of_dense_roMap {f : ZFSet.{u}}
     (hf_m : f ∈ M.carrier) (hf_f : ZFSet.IsFunc P.P (roPoset Q).P f)
     (hmono : ∀ p ∈ P.P, ∀ p' ∈ P.P, P.Le p p' →
