@@ -15,7 +15,8 @@ import TopologyByExample.Forcing.Universe.QSet
 /-!
 # Large-power and plain Souslin-hypothesis capture models
 
-Certifies the two remaining Track A universe profiles:
+Certifies the two remaining Track A universe profiles natively on
+`Forcing.Boolean.Elementary`:
 - `realised_capture_power_noTree`:
   `(withoutTree true false true true false true false false).Realised.{u}`
 - `realised_capture_plain_noTree`:

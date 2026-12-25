@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CaptureSymmetry.ProfileFormula
 public import TopologyByExample.Forcing.CaptureIteration.Order
-public import TopologyByExample.Forcing.CaptureHull.Formula
+public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 public import TopologyByExample.Forcing.Internal.HTheta
 public import TopologyByExample.Forcing.FormulaMeta.Tactic
 public import TopologyByExample.Forcing.FormulaMeta.Lib

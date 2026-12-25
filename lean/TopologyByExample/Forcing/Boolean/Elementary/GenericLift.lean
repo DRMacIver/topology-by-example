@@ -610,6 +610,7 @@ theorem genericSubmodel_inter_ground (M : CTM.{u}) (P : ForcingPoset M.carrier)
       (hasInjectionIn_of_subset (tc_mem hxM) htcSub) hWκ⟩
 
 /-- Generic lifting of `ElemBridge` for a `CountableElemModel`. -/
+@[nolint defsWithUnderscore]
 def ElemBridge.lift_countable {V W : CTM.{u}} {θ K : ZFSet.{u}}
     (hK : CountableElemModel V.carrier θ K) (b : ElemBridge V.carrier W.carrier θ K)
     {P : ForcingPoset V.carrier} {Q : ForcingPoset W.carrier}
@@ -627,6 +628,7 @@ def ElemBridge.lift_countable {V W : CTM.{u}} {θ K : ZFSet.{u}}
   b.lift hPK hLK hPm hLm hPowV hPowW hG hH hGK hmap hKG hSizeW'
 
 /-- Generic lifting of `ElemBridge` for an `ℵ₁`-sized `Pane`. -/
+@[nolint defsWithUnderscore]
 def ElemBridge.lift_pane {V W : CTM.{u}} {θ K : ZFSet.{u}}
     (hK : Pane V.carrier θ K) (b : ElemBridge V.carrier W.carrier θ K)
     {P : ForcingPoset V.carrier} {Q : ForcingPoset W.carrier}

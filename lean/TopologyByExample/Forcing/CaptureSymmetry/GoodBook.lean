@@ -35,7 +35,7 @@ universe u
 namespace TopologyByExample.Forcing.CaptureSymmetry
 
 open TransitiveModel PureDelta0 CapturePatterns CaptureIteration CaptureIteration.Plan
-open CaptureHull
+open Elementary
 
 /-! ### Relativizing any `ZFFormula` to a set parameter `H` -/
 
@@ -497,9 +497,9 @@ def GoodBookIn (V : Set ZFSet.{u}) [TransitiveModel V] (f B_e κ : ZFSet.{u}) : 
 /-- `PureFormula` checking `Realize { z | z ∈ ρ H } χ (envCons (ρ P) (envCons (ρ L) _))`. -/
 private theorem pf_horForces (P L H e : ℕ) :
     PureFormula (fun _ : Set ZFSet.{u} ↦ fun ρ ↦
-      Realize { z | z ∈ ρ H } (CaptureHull.formula horSentence.{u}.not.not).choose
+      Realize { z | z ∈ ρ H } (Elementary.formula horSentence.{u}.not.not).choose
         (envCons (ρ P) (envCons (ρ L) (envCons (ρ e) (fun _ ↦ ρ e))))) := by
-  let χ := (CaptureHull.formula horSentence.{u}.not.not).choose
+  let χ := (Elementary.formula horSentence.{u}.not.not).choose
   let shift : ℕ → ℕ := fun | 0 => P | 1 => L | _ => e
   refine ⟨relativize H (χ.reindex shift), fun V htr ρ hρ ↦ ?_⟩
   rw [realize_relativize _ H ρ (fun z hz ↦ htr (hρ H) hz), realize_reindex]
@@ -856,7 +856,7 @@ theorem exists_goodBook_formula :
       (∀ x ∈ T, x ∈ ρ 2 ↔ x ⊆ ρ 4) ∧
       ρ 1 = ZFSet.prod (ρ 10) (ρ 4) ∧
       (∀ x ∈ T, x ∈ ρ 0 ↔ x ⊆ ρ 1) ∧
-      Realize { z | z ∈ ρ 5 } (CaptureHull.formula horSentence.{u}.not.not).choose
+      Realize { z | z ∈ ρ 5 } (Elementary.formula horSentence.{u}.not.not).choose
         (envCons (ρ 4) (envCons (ρ 3) (envCons (ρ 12) (fun _ ↦ ρ 12))))) := by
     refine (pf_isIter 11 10 7 14 15 13).and
       ((pf_isPlanPoset 11 7 14 15 13 4 3).and
@@ -919,7 +919,7 @@ theorem exists_goodBook_formula :
     have hfits : Fits I.poset θ := ⟨⟨hθV, hθReg, ha1θ⟩, hPH, hLH, hPPH⟩
     have hfor' : ForcesInHTheta I.poset θ horSentence.{u}.not.not ∅ (fun _ ↦ ∅) := by
       have hemH := empty_mem_heredCardLtIn (M := V) hθV hθReg.1 hωθ
-      exact ((CaptureHull.formula horSentence.{u}.not.not).choose_spec
+      exact ((Elementary.formula horSentence.{u}.not.not).choose_spec
         I.poset hfits hemH (fun _ ↦ hemH)).mp hfor
     exact ⟨hf, hBe, hκ, S, ho, I, θ, hθV, hθReg, h3θ, hfits, hPAH, hfor'⟩
   · rintro ⟨-, -, -, S, ho, I, θ, hθV, hθReg, h3θ, hfits, hPAH, hfor⟩
@@ -949,7 +949,7 @@ theorem exists_goodBook_formula :
       fun x hx ↦ by
         rw [mem_powersetIn (prod_mem aleph1In_mem I.poset.P_mem)]
         exact ⟨And.right, fun h ↦ ⟨hx, h⟩⟩, ?_⟩
-    exact ((CaptureHull.formula horSentence.{u}.not.not).choose_spec I.poset hfits
+    exact ((Elementary.formula horSentence.{u}.not.not).choose_spec I.poset hfits
       (empty_mem_heredCardLtIn hθV hθReg.1 hωθ)
       (fun _ ↦ empty_mem_heredCardLtIn hθV hθReg.1 hωθ)).mpr hfor
 

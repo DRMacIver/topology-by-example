@@ -222,14 +222,18 @@ public import TopologyByExample.Forcing.Boolean.Dense
 public import TopologyByExample.Forcing.Boolean.DenseUnion
 public import TopologyByExample.Forcing.Boolean.Elementary.Bridge
 public import TopologyByExample.Forcing.Boolean.Elementary.BridgeForces
+public import TopologyByExample.Forcing.Boolean.Elementary.CardHelpers
 public import TopologyByExample.Forcing.Boolean.Elementary.Generic
 public import TopologyByExample.Forcing.Boolean.Elementary.GenericLift
 public import TopologyByExample.Forcing.Boolean.Elementary.Model
+public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
+public import TopologyByExample.Forcing.Boolean.Elementary.Reflect
 public import TopologyByExample.Forcing.Boolean.Elementary.Size
 public import TopologyByExample.Forcing.Boolean.Elementary.Skolem
 public import TopologyByExample.Forcing.Boolean.Elementary.SkolemHull
 public import TopologyByExample.Forcing.Boolean.Elementary.TwoStep
 public import TopologyByExample.Forcing.Boolean.Elementary.TwoStepCoupling
+public import TopologyByExample.Forcing.Boolean.Elementary.VStageReflect
 public import TopologyByExample.Forcing.Boolean.Embedding.Codes
 public import TopologyByExample.Forcing.Boolean.Embedding.Comparison
 public import TopologyByExample.Forcing.Boolean.Embedding.Composition
@@ -485,7 +489,6 @@ public import TopologyByExample.Forcing.CanjarQSet.Ultrafilter
 public import TopologyByExample.Forcing.CaptureAlignLimit.Last
 public import TopologyByExample.Forcing.CaptureBranch.Requests
 public import TopologyByExample.Forcing.CaptureBranch.Words
-public import TopologyByExample.Forcing.CaptureHull.Formula
 public import TopologyByExample.Forcing.CaptureJoint.Cuts
 public import TopologyByExample.Forcing.CaptureJoint.Decompose
 public import TopologyByExample.Forcing.CaptureLocate.Successors

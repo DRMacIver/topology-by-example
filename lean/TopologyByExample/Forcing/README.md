@@ -20,7 +20,7 @@ Reusable Boolean-algebra and poset-level forcing theory (independent of specific
 - **`CH.lean`, `CHIso.lean`, `CHRows.lean`, `Continuum.lean`, `PowerBounds.lean`, `SmallFamilies.lean`, `ValuationGraph.lean`**: CH/continuum bookkeeping, power bounds, and valuation graphs.
 - **`Mix*.lean`, `Succ*.lean`**: mixing conditions/functions/names/pools and successor-stage combinatorics.
 
-- **`Elementary/`** (`Size`, `Model`, `Bridge`, `BridgeForces`, `Generic`, `GenericLift`, `TwoStep`, `TwoStepCoupling`, `SkolemHull`, `Skolem`): native elementary submodels (`ElemModel`, `CountableElemModel`, `Pane`), `ElemBridge`, `IsElemGeneric`, `K[G] ∩ V = K`, `ElemBridge.lift`, `TwoStep.split` / `quotientStage` coupling, Boolean absoluteness, and long-limit Skolem closure (zero `Tools/` or `Capture*` imports).
+- **`Elementary/`** (`Size`, `Model`, `Bridge`, `BridgeForces`, `Generic`, `GenericLift`, `TwoStep`, `TwoStepCoupling`, `SkolemHull`, `Skolem`, `CardHelpers`, `PaneBridge`, `Reflect`, `VStageReflect`): native elementary submodels (`ElemModel`, `CountableElemModel`, `Pane`), `ElemBridge`, `IsElemGeneric`, `K[G] ∩ V = K`, `ElemBridge.lift`, `TwoStep.split` / `quotientStage` coupling, Boolean absoluteness, long-limit Skolem closure, `PaneBridge`/`formula`, and Montague–Lévy reflection (zero `Tools/` or `Capture*` imports).
 - **`Reading/`** (`BorelCode`, `BorelOps`, `BorelOpsMore`, `BorelNames`, `BorelSize`, `NameReading`, `DirectSystem`, `DirectLimit`, `ProdCCC`, `Bookkeeping`): deterministic Borel codes, ccc name reading on `ForcingPoset.exists_readRelation`, direct limits on `CompleteEmbedding`, product-ccc dichotomy, and wide catalog/calendar bookkeeping (replacing `Forcing/Tools/`).
 
 ### `Forcing/FormulaMeta/` — Automated Definability & Reflection Tactics
