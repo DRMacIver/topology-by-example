@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11484
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RothbergerPunctiform.op11484
+notes: >-
+  No such space exists. Suppose that the second player has a winning strategy in the
+  Rothberger game on a locally Hausdorff space. At each position some point has all its
+  open neighbourhoods as answers of the strategy. A compact connected set with two points
+  in such a space has no isolated points, so one can build a play that follows the
+  strategy and does not cover this set, a contradiction.
+points: 10

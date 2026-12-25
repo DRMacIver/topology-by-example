@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4187
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MeasurableGroup.op4187_not_of_supercompact
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+notes: >-
+  A supercompact cardinal gives a normal ultrafilter on a well-ordered set I. In the
+  Boolean group G with basis I the sets of vectors supported in members of the ultrafilter
+  are a base at zero; G is an extremally disconnected P-space. The dense subgroup E of the
+  vectors with even support is a PT-group, in the sense that continuous real functions
+  extend to the G_δ-closure in the Raikov completion. Its square has a continuous
+  two-valued function without such an extension. Arhangel'skii calls this property a
+  strong PT-group. For PT-groups defined through the Dieudonné completion the question is
+  not settled here. For G see Sipacheva (arXiv:2104.11822). The consistency is relative to
+  that of a supercompact cardinal, and the consistency of a positive answer is not treated
+  here.
+points: 30

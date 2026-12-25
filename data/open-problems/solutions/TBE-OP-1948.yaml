@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1948
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GDeltaPreserving.op1948
+notes: >-
+  The group is the product of a Boolean group with basis indexed by ω × ω₁, in which points
+  are G_δ sets, and the Cantor cube of weight ℵ₁. It is a Moscow space, which uses the
+  separability of the cube. A regular open set has the origin in its closure, although each
+  of its ω-deep subsets is bounded away from the origin, so the g-tightness is uncountable.
+  This is Open Problem 6.4.1 of Arhangel'skii and Tkachenko.
+points: 60

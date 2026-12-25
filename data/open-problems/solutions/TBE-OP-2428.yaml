@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2428
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Parity.op2428
+notes: >-
+  The group consists of the finite subsets of ω₁ × {0, 1}, with neighbourhoods of zero
+  given by parity and countable initial segments; it is ω-narrow. A locally constant
+  function oscillates along the Cauchy net of singletons, whose limit in the completion
+  lies in the G_δ-closure of the group. The statement uses the property that continuous
+  functions extend to the G_δ-closure in the Raikov completion, which Arhangel'skii calls
+  a strong PT-group. For PT-groups defined through the Dieudonné completion the answer is
+  also negative, by TBE-OP-0234.
+points: 60

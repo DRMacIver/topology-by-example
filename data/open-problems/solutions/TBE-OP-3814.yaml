@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3814
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakBaseNetwork.op3814_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a locally compact space of the kind constructed by
+  Jakovlev, whose points have ranks in ℕ and in which closed sets of bounded rank are
+  compact. In its one-point compactification the complements of the sets of points of rank
+  at most n, for those n with uncountably many such points, form a weak base at infinity.
+  The resulting weak base is countable at each point, and it is not a k-network. The
+  question is Problem 9 of the chapter of Liu and Tanaka in Open Problems in Topology II;
+  whether the statement holds consistently is not treated here.
+points: 30

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-6199
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniquelyHomogeneousGraphs.op6199
+notes: >-
+  Yes. The space is the graph of an additive function defined on the union of a dense
+  subspace of a path connected nonseparable vector space over the field with three
+  elements and one of its translates. It is built by a transfinite recursion of length
+  continuum in which the graph is made to meet the graph of every continuous function on a
+  Cantor set that is not excluded for algebraic reasons. It follows that every
+  homeomorphism is a translation or a reflection, and the homeomorphism group is a
+  generalised dihedral group. The values lie in the group of finitely supported functions
+  on the real line with the product topology, so the graph is not first countable. The
+  method follows J. van Mill, Trans. Amer. Math. Soc. 280 (1983), 491-498. The space is
+  not separable, so countable dense homogeneity holds only vacuously: there is no
+  countable dense set.
+points: 120

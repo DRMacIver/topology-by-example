@@ -1,0 +1,17 @@
+problem_id: TBE-OP-8971
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidLimitPair.op8971
+notes: >-
+  Yes. Start with the countable power of the real line with small rigid dendrites attached
+  at a countable dense set, and choose a closed discrete sequence whose first coordinates
+  tend to infinity and two further points. In the coarser topology a neighbourhood of
+  either of the two points has to contain almost all terms of the sequence. The space
+  stays arc connected and rigid. Each of the two points together with the sequence forms a
+  compact set, and the intersection of these two sets is not compact, so the space is not
+  coherent. The space is T₁ but not Hausdorff.
+points: 10
