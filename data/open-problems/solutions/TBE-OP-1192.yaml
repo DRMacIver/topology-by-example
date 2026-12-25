@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1192
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformArcs.op1192
+notes: >-
+  The example is an explicit space in R^3: a strip carrying cosine zigzags, collapsed at its
+  two vertical sides.
+points: 60

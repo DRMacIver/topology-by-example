@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2463
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PuncturedRemainder.op2463
+notes: >-
+  If X is not connected im kleinen at p, there are layers near p, relatively clopen parts of
+  a ball that converge to p. The closure of the even layers has a component in the
+  Stone-Čech remainder of X \ {p} with nonempty interior, which misses the remainder of the
+  odd layers. So the remainder has a proper subcontinuum with nonempty interior and is not
+  indecomposable. A finite-cover argument is used in place of a Baire category step.
+points: 60

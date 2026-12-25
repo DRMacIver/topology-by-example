@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4457
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PointedHyperspace.op4457
+notes: >-
+  Let G be the circle and X the suspension of a minimal subshift, which is indecomposable
+  and so not a circle. For every point the space of subcontinua through it is a disc, for G
+  as well as for X. So the two continua have the same family of such hyperspaces, also when
+  points are counted with multiplicity.
+points: 60

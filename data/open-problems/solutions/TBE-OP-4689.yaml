@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4689
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProximateRefinement.op4689
+notes: >-
+  The unit interval is a θ₂-continuum, and it maps onto a star with five legs, which is not
+  a θ₄-continuum, by a nowhere locally constant path. Every such path satisfies the
+  refinement condition in the statement, by regrouping finitely many pieces. The notion of a
+  proximately refinable map in the literature may be more restrictive, and then the original
+  question is not settled by this example.
+points: 20

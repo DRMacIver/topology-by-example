@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2887
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MixingSquare.op2887
+notes: >-
+  The space X is the suspension of a rank-one subshift, a variant of Chacon's, whose product
+  with its inverse is transitive; it is an indecomposable metric continuum. The pairs of
+  points of X whose phases have a sum in a given arc of the circle form a continuum, and two
+  disjoint arcs give two disjoint subcontinua of X × X with nonempty interiors. The negative
+  answer is reported to follow also from A. Illanes, Topology Proc. 22 (1997) 239-246, on
+  products of solenoids.
+points: 60

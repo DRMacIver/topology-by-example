@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3991
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MonotoneHomogeneous.op3991
+notes: >-
+  Ważewski's universal dendrite: retraction onto one of two embedded copies meeting at the
+  target point gives monotone homogeneity; a nondegenerate monotone image of a dendrite has
+  a cut point, so is not homogeneous. Answer published by J. J. Charatonik and W. J.
+  Charatonik (CMUC 38, 1997).
+points: 60

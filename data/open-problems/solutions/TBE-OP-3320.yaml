@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3320
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CrispMaps.op3320
+notes: >-
+  Suppose that the set of points at which a k-crisp map of metric continua is not locally
+  injective is nonempty. By boundary bumping and a limit argument its image is dense, but by
+  the Baire category theorem the image is nowhere dense. So the map is locally injective and
+  hence a k-fold covering map. The theorem is reported to be due to L. R. Griffus
+  (dissertation, Auburn, 1996); the proof here is independent.
+points: 60

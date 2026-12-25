@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4199
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteToOneHomogeneous.op4199
+notes: >-
+  The example is a self-similar comb over the Cantor set with infinitely many teeth at each
+  left end point of a gap; its projection to the first coordinate is finite-to-one, and any
+  two points are matched by a finite-to-one surjection. Removing one point leaves infinitely
+  many disjoint relatively clopen sets, whereas a homogeneous Peano continuum minus a finite
+  set has no infinite family of this kind, by an elementary argument.
+points: 60

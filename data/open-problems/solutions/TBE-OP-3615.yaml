@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3615
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NullFamilyTriples.op3615
+notes: >-
+  Yes: a null family of sets in a separable compact monotonically normal space has at most
+  countably many members with three or more points; zero-dimensionality is not needed. Give
+  three points of each such member F neighbourhoods with disjoint closures. For uncountably
+  many F the operator of monotone normality yields sets containing the same three points of
+  a countable dense set, so for two such members F, F' two of the three points of one of
+  them lie in the corresponding neighbourhoods of the other. Only finitely many members of a
+  null family meet two sets with disjoint closures, and an uncountable set with finite
+  sections has a free pair, a contradiction. A paper of Nikiel and Treybig (Null-families of
+  subsets of monotonically normal compacta, Colloq. Math. 1996) treats the same subject. The
+  question is due to J. Nikiel (Houston Problem Book).
+points: 60

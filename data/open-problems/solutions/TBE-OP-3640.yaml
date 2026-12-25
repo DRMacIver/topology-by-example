@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3640
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudoCircleImage.op3640
+notes: >-
+  Every hereditarily indecomposable metric continuum X with an essential map to the circle
+  maps onto a pseudo-circle. The pseudo-circle P is built as the limit of an inverse
+  sequence of circles whose bonding maps have degree one and are crooked with respect to a
+  dense sequence of real functions; an explicit sequence of injections of the cylinder in
+  the plane converges to an embedding of P. The essential map lifts step by step to a map
+  from X to P, and this map is onto, because otherwise its composition with a chart of P
+  with small fibres would miss a point of the circle and be inessential.
+points: 60

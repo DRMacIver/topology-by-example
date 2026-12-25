@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2899
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeFamilies.op2899
+notes: >-
+  Every absolute retract X for the class of hereditarily unicoherent metric continua has the
+  fixed point property. X is tree-like, so it has maps to finite trees T and maps from T to
+  a neighbourhood of X in a normed space whose compositions are close to the identity. Since
+  X is an absolute retract, the latter maps are close to maps into X, and the fixed point
+  property of finite trees gives points of X moved arbitrarily little by a given map.
+points: 60

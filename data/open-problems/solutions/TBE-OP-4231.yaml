@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4231
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JonesFunction.op4231
+notes: >-
+  Y is the suspension of a convergent sequence and X is the limit of a tower of double
+  covers of Y in which every subcontinuum with interior is all of X. The proof uses square
+  roots of circle-valued maps.
+points: 60

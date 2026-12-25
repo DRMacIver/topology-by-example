@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4785
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ThreeLines.op4785
+notes: >-
+  The statement fails for quasi covering dimension 2 and countable weight. For each real
+  number θ between 1 and 2 there is a countable partially ordered set made of three copies
+  of ℚ + ℚθ. If one countable Alexandroff space contained all of them, two would be embedded
+  with the same images of the three points 0. Comparing these two embeddings, with the
+  finite Dilworth theorem, gives a contradiction.
+points: 20

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2080
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeFamilies.op2080
+notes: >-
+  Every absolute retract X for the class of hereditarily unicoherent metric continua is
+  tree-like. A failure of coherent choices of small subcontinua at the points of fine nets
+  of X gives hereditarily unicoherent continua mapping close to X which are not close to any
+  map into X; attaching these continua to X as a null sequence gives a hereditarily
+  unicoherent continuum which does not retract to X. Coherent choices of small subcontinua
+  give, by the Helly property of subcontinua, finite open covers of small mesh whose nerves
+  are trees.
+points: 60

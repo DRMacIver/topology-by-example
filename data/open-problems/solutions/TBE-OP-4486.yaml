@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4486
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KelleyFans.op4486
+notes: >-
+  The planar fan with slopes -1, 0 and 1/(n+1) has the property of Kelley. It has an
+  approximately right invertible map onto a planar fan with one leg of length 1 that is
+  approached only by legs of length 1/2, which does not have the property of Kelley. This
+  answers a question of L. Boxer.
+points: 60

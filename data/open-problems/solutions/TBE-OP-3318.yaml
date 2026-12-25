@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3318
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ApproximableConfluent.op3318
+notes: >-
+  A map is approximable in the required sense if and only if it is confluent; the open
+  approximation is built lap by lap by induction.
+points: 60

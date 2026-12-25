@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4046
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TriodCleavable.op4046
+notes: >-
+  Let X be a compact Hausdorff space which is cleavable over the simple triod T. Separating
+  the points of X by countably many two-colourings shows that X is metrizable. By a
+  recursion whose length is the continuum there are two-colourings such that a map to T with
+  monochromatic fibres has fewer than continuum many nontrivial fibres outside of a
+  prescribed closed set. Such a map is injective on every component, so every component is a
+  point, an arc or a triod. Counting the ways out of the image of a small neighbourhood in a
+  component shows that there is at most one bad point: the centre of a triod or an inner
+  point of an arc which is a limit of points outside of the arc. The other components are
+  arranged along a line by a ternary expansion built from successive clopen partitions, and
+  are placed on the three legs of T around the component of the bad point.
+points: 60

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-4437
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SphereWithWhisker.op4437
+notes: >-
+  The example is the 2-sphere with an arc attached. Surjectivity of near-identity self-maps
+  of the sphere is proved by lifting maps of the plane to the circle.
+points: 60
