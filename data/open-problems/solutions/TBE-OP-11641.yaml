@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11641
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FlatGrid.op11641
+notes: >-
+  The alternating group on five points acts freely on the product of the circles that
+  correspond to the cycles of length three, four and five in the complete graph on these
+  points. The lifts to the product of real lines form a group whose commutator subgroup is
+  perfect and still contains translations in every coordinate direction, since every cycle
+  is reflected by an even permutation. The quotient by the commutator subgroup is a closed
+  flat manifold, hence aspherical and homogeneous, with vanishing first homology. Flat
+  manifolds with this holonomy group are classical (W. Plesken, Math. Ann. 284 (1989)).
+points: 240

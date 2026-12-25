@@ -1,0 +1,16 @@
+problem_id: TBE-OP-9515
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeSeparable.op9515
+notes: >-
+  Yes. On a well-ordered set of large cardinality call a set open if below each of its
+  points it misses only a set with finitely many limits from below. In every subset D the
+  points whose predecessors in D form such a set are a countable dense subset of D, so the
+  space is hereditarily separable whatever its cardinality. Every strictly increasing
+  sequence is a closed discrete set, so all compact sets are finite. The space is T₁ but
+  not Hausdorff; a separable Hausdorff space has at most 2^𝔠 points.
+points: 10

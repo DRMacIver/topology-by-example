@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11435
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakComb.op11435
+notes: >-
+  Attach a line to every point of the real line and give the union the weak topology, in
+  which a set is open if its traces on the axis and on all attached lines are open. The
+  space is symmetrizable and contractible. In Gruenhage's game at the origin the opponent
+  answers with points on the attached lines, outside the axis and finitely many on each
+  line; the complement of these points is a neighbourhood of the origin, so the first player
+  has no winning strategy.
+points: 10

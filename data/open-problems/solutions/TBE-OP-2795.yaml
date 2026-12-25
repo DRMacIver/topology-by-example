@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2795
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EvenCard.op2795
+notes: >-
+  On the Boolean group of finite subsets of a set larger than the continuum, a basic
+  neighbourhood of the empty set consists of the sets that miss a given finite set and whose
+  cardinality is divisible by 2^n. This is a zero-dimensional quasitopological group with
+  countable cellularity and countable pseudocharacter. It has more than continuum many
+  points, so it has no coarser regular T₁ second-countable topology. This is the
+  semitopological case of Open Problem 5.7.3 of Arhangel'skii and Tkachenko.
+points: 60

@@ -375,7 +375,7 @@ def catalogue_rows(content):
 def _solution(content, problem_id, catalogue=None):
     rows, records = catalogue or catalogue_rows(content)
     record = records.get(problem_id)
-    if record is None or record.resolution != 'proved':
+    if record is None or record.side != 'proved':
         raise ValueError(f'{problem_id} is not a proved single-carrier existence row')
     return rows[problem_id], record.lean_declaration
 

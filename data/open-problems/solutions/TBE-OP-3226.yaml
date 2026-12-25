@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3226
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubleArrowQuasi.op3226
+notes: >-
+  No. The Boolean group on the double arrow space X gets the finest topology in which all
+  translates of the inclusion of X are continuous. This is a Hausdorff quasitopological
+  group. Every compact subset is covered by finitely many translates of X, so it is
+  first-countable, but X itself is a compact subspace that is not metrizable.
+points: 60
