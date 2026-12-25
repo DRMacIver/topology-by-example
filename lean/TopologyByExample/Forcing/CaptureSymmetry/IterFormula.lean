@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.CaptureSymmetry.ProfileFormula
 public import TopologyByExample.Forcing.CaptureIteration.Order
 public import TopologyByExample.Forcing.CaptureHull.Formula
 public import TopologyByExample.Forcing.Internal.HTheta
+public import TopologyByExample.Forcing.FormulaMeta.Tactic
+public import TopologyByExample.Forcing.FormulaMeta.Lib
 
 /-!
 # First-order formulas for prediction iterations and `H(θ)`
@@ -32,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing.CaptureSymmetry
 
-open TransitiveModel PureDelta0 CapturePatterns CaptureIteration CaptureIteration.Plan
+open TransitiveModel PureDelta0 CapturePatterns CaptureIteration CaptureIteration.Plan FormulaMeta
 
 /-! ### Basic `PureFormula` building blocks -/
 
@@ -54,15 +56,12 @@ theorem pf_all_pair_mem (r : ℕ) {P : Set ZFSet.{u} → (ℕ → ZFSet.{u}) →
 /-- `ρ f` is an injection from `ρ d` into `ρ c`. -/
 theorem pf_isInjD0 (d c f : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ IsInjection (ρ d) (ρ c) (ρ f)) := by
-  refine ((isFunc d c f).and (ball d (ball (d + 1) (ball (c + 2)
-    ((pair_mem 2 0 (f + 3)).imp ((pair_mem 1 0 (f + 3)).imp (eq 2 1))))))).of_iff fun _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, IsInjection]
+  pure_delta0
 
 /-- `HasInjectionIn T (ρ a) (ρ b)`. -/
 theorem pf_hasInj (a b : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ HasInjectionIn T (ρ a) (ρ b)) := by
-  refine (PureFormula.ex (pf_isInjD0 (a + 1) (b + 1) 0).toPureFormula).of_iff fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, HasInjectionIn]
+  pure_formula
 
 /-- `ρ a = ∅`. -/
 theorem pf_isEmpty (a : ℕ) :
@@ -77,10 +76,7 @@ theorem pf_isCardSucc (a b : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
       ZFSet.IsOrdinal (ρ b) ∧ ¬ HasInjectionIn T (ρ b) (ρ a) ∧
       ∀ x ∈ ρ b, HasInjectionIn T x (ρ a)) := by
-  refine ((isOrdinal b).toPureFormula.and
-    ((pf_hasInj b a).not.and (PureFormula.ball b (pf_hasInj 0 (a + 1))))).of_iff
-      fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ]
+  pure_formula
 
 /-- For a transitive model `V` and `a ∈ V`, `pf_isCardSucc` characterizes `b = cardSuccIn V a`. -/
 theorem cardSucc_spec_iff {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{u}}
@@ -107,28 +103,15 @@ theorem cardSucc_spec_iff {V : Set ZFSet.{u}} [TransitiveModel V] {a b : ZFSet.{
 /-- `ρ p = ZFSet.prod (ρ a) (ρ b)`. -/
 theorem pf_isProd (p a b : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ p = ZFSet.prod (ρ a) (ρ b)) := by
-  refine ((ball p (bex (a + 1) (bex (b + 2) (isPair 1 0 2)))).and
-    (ball a (ball (b + 1) (bex (p + 2) (isPair 2 1 0))))).of_iff fun ρ ↦ ?_
-  simp only [envCons_zero, envCons_succ]
-  constructor
-  · rintro ⟨h1, h2⟩
-    ext z; rw [ZFSet.mem_prod]
-    constructor
-    · intro hz; exact h1 z hz
-    · rintro ⟨x, hx, y, hy, rfl⟩
-      obtain ⟨w, hw, he⟩ := h2 x hx y hy
-      exact he ▸ hw
-  · intro he; rw [he]
-    refine ⟨fun z hz ↦ ZFSet.mem_prod.mp hz,
-      fun x hx y hy ↦ ⟨ZFSet.pair x y, ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩, rfl⟩⟩
+  pure_delta0
 
 /-- `ρ s ⊆ ZFSet.prod (ρ a) (ρ b)`. -/
 theorem pf_subProd (s a b : ℕ) :
-    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ s ⊆ ZFSet.prod (ρ a) (ρ b)) :=
-  (ball s (bex (a + 1) (bex (b + 2) (isPair 1 0 2)))).of_iff fun ρ ↦ by
-    simp only [envCons_zero, envCons_succ]
-    exact ⟨fun h z hz ↦ ZFSet.mem_prod.mpr (h z hz),
-      fun h z hz ↦ ZFSet.mem_prod.mp (h hz)⟩
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ s ⊆ ZFSet.prod (ρ a) (ρ b)) := by
+  have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+      ∀ z ∈ ρ 0, ∃ x ∈ ρ 1, ∃ y ∈ ρ 2, z = ZFSet.pair x y) := by pure_delta0
+  exact (h.reindex fun | 0 => s | 1 => a | _ => b).of_iff fun ρ ↦
+    ⟨fun h z hz ↦ ZFSet.mem_prod.mpr (h z hz), fun h z hz ↦ ZFSet.mem_prod.mp (h hz)⟩
 
 /-- `ρ d = dom (ρ a)`. -/
 theorem pf_isDom (d a : ℕ) :
@@ -295,10 +278,15 @@ def IsAssAt (T : Set ZFSet.{u}) (w D s : ZFSet.{u}) : Prop :=
 /-- `PureFormula` encoding of `IsAssAt`. -/
 theorem pf_isAss (w D s : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ IsAssAt T (ρ w) (ρ D) (ρ s)) := by
-  refine ((pf_subProd s D w).toPureFormula.and ((pf_isFunction s).toPureFormula.and
-    (PureFormula.ex ((pf_isDom 0 (s + 1)).toPureFormula.and (pf_hasInj 0 (w + 1)))))).of_iff
-      fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, IsAssAt]
+  have h : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+      IsAssAt T (ρ 0) (ρ 1) (ρ 2)) := by
+    have h1 := (pf_subProd 2 1 0).toPureFormula
+    have h2 := (pf_isFunction 2).toPureFormula
+    have h3 : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+        ∃ d ∈ T, d = dom (ρ 2) ∧ HasInjectionIn T d (ρ 0)) :=
+      PureFormula.ex ((pf_isDom 0 3).toPureFormula.and (pf_hasInj 0 1))
+    exact (h1.and (h2.and h3)).of_iff fun _ _ _ _ ↦ Iff.rfl
+  exact (h.reindex fun | 0 => w | 1 => D | _ => s).of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- Characterization of `IsAssAt` in a transitive model. -/
 theorem isAssAt_iff {V : Set ZFSet.{u}} [TransitiveModel V] {D s : ZFSet.{u}}
@@ -317,17 +305,10 @@ def CohAt (T : Set ZFSet.{u}) (w D s t : ZFSet.{u}) : Prop :=
 /-- `PureFormula` encoding of `CohAt`. -/
 theorem pf_coh (w D s t : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ CohAt T (ρ w) (ρ D) (ρ s) (ρ t)) := by
-  have hbody : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-      ∀ i ∈ ρ (D + 2), (∀ k ∈ ρ 1, ¬ ZFSet.pair k i ∈ ρ 0) →
-        ∀ j ∈ ρ (w + 2), ∀ k ∈ ρ (w + 2),
-          ZFSet.pair i j ∈ ρ (s + 2) → ZFSet.pair i k ∈ ρ (t + 2) → j = k) := by
-    refine (ball (D + 2) ((ball 2 (pair_mem 0 1 2).not).imp
-      (ball (w + 3) (ball (w + 4) ((pair_mem 2 1 (s + 5)).imp
-        ((pair_mem 2 0 (t + 5)).imp (eq 1 0))))))).of_iff fun _ ↦ ?_
-    simp only [envCons_zero, envCons_succ]
-  refine (PureFormula.bex w (PureFormula.ex
-    ((isFunc 1 (D + 2) 0).and hbody).toPureFormula)).of_iff fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, CohAt]
+  have h : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+      CohAt T (ρ 0) (ρ 1) (ρ 2) (ρ 3)) := by
+    unfold CohAt; pure_formula
+  exact (h.reindex fun | 0 => w | 1 => D | 2 => s | _ => t).of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- Every finite subset of a transitive model is covered by an internal surjection from `n ∈ ω`. -/
 private theorem exists_fin_surj {V : Set ZFSet.{u}} [TransitiveModel V] {E : ZFSet.{u}}
@@ -438,9 +419,11 @@ def IsPatAt (T : Set ZFSet.{u}) (w D B s : ZFSet.{u}) : Prop :=
 /-- `PureFormula` encoding of `IsPatAt`. -/
 theorem pf_isPat (w D B s : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ IsPatAt T (ρ w) (ρ D) (ρ B) (ρ s)) := by
-  refine ((pf_isAss w D s).and (PureFormula.ball B
-    (pf_coh (w + 1) (D + 1) (s + 1) 0))).of_iff fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, IsPatAt]
+  have h : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+      IsPatAt T (ρ 0) (ρ 1) (ρ 2) (ρ 3)) :=
+    ((pf_isAss 0 1 3).and (PureFormula.ball 2 (pf_coh 1 2 4 0))).of_iff
+      fun _ _ _ _ ↦ by simp only [envCons_zero, envCons_succ, IsPatAt]
+  exact (h.reindex fun | 0 => w | 1 => D | 2 => B | _ => s).of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- `IsPatAt` coincides with `s ∈ patterns V D B false` when `B ⊆ assignments V D false`. -/
 theorem isPatAt_iff {V : Set ZFSet.{u}} [TransitiveModel V] {D B s : ZFSet.{u}}
@@ -460,7 +443,7 @@ def IsSysAt (T : Set ZFSet.{u}) (w D B : ZFSet.{u}) : Prop :=
 theorem pf_isSys (w D B : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ IsSysAt T (ρ w) (ρ D) (ρ B)) := by
   have hcov : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
-      ∀ X ∈ T, X ⊆ ρ D → HasInjectionIn T X (ρ w) → ∃ s ∈ ρ B, X ⊆ dom s) := by
+      ∀ X ∈ T, X ⊆ ρ (D + 0) → HasInjectionIn T X (ρ w) → ∃ s ∈ ρ B, X ⊆ dom s) := by
     refine (PureFormula.all ((PureDelta0.subset 0 (D + 1)).toPureFormula.imp
       ((pf_hasInj 0 (w + 1)).imp (PureFormula.bex (B + 1)
         ((PureDelta0.ball 1
@@ -475,7 +458,7 @@ theorem pf_isSys (w D B : ℕ) :
   refine ((PureFormula.ball B (pf_isAss (w + 1) (D + 1) 0)).and
     ((PureFormula.ball B (PureFormula.ball (B + 1)
       (pf_coh (w + 2) (D + 2) 1 0))).and hcov)).of_iff fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, IsSysAt]
+  simp only [envCons_zero, envCons_succ, IsSysAt, Nat.add_zero]
 
 /-- `IsSysAt` characterizes `System V D B false` in any transitive model. -/
 theorem isSysAt_iff {V : Set ZFSet.{u}} [TransitiveModel V] {D B : ZFSet.{u}}
@@ -502,11 +485,14 @@ def IsValidAt (T : Set ZFSet.{u}) (w E D B i p : ZFSet.{u}) : Prop :=
 theorem pf_isValid (w E D B i p : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
       IsValidAt T (ρ w) (ρ E) (ρ D) (ρ B) (ρ i) (ρ p)) := by
-  refine ((pf_subProd p D E).toPureFormula.and ((pf_isFunction p).toPureFormula.and
-    ((pf_domSub p i).toPureFormula.and
-      (PureFormula.ex ((pf_isGuide 0 (p + 1) (w + 1)).toPureFormula.and
-        (pf_isPat (w + 1) (D + 1) (B + 1) 0)))))).of_iff fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, IsValidAt]
+  have h : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+      IsValidAt T (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5)) :=
+    ((pf_subProd 5 2 1).toPureFormula.and ((pf_isFunction 5).toPureFormula.and
+      ((pf_domSub 5 4).toPureFormula.and
+        (PureFormula.ex ((pf_isGuide 0 6 1).toPureFormula.and (pf_isPat 1 3 4 0)))))).of_iff
+      fun _ _ _ _ ↦ by simp only [envCons_zero, envCons_succ, IsValidAt]
+  exact (h.reindex fun | 0 => w | 1 => E | 2 => D | 3 => B | 4 => i | _ => p).of_iff
+    fun _ _ _ _ ↦ Iff.rfl
 
 /-- `IsValidAt` characterizes `C.Valid i p` in any transitive model. -/
 theorem isValidAt_iff {V : Set ZFSet.{u}} [TransitiveModel V] {C : Plan V false}
@@ -799,14 +785,9 @@ def IsRegAt (T : Set ZFSet.{u}) (w θ : ZFSet.{u}) : Prop :=
 /-- `PureFormula` encoding of `IsRegAt`. -/
 theorem pf_isReg (w θ : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ IsRegAt T (ρ w) (ρ θ)) := by
-  have hbd := PureFormula.ball θ (PureFormula.all
-    ((isFunc 1 (θ + 2) 0).toPureFormula.imp
-      (PureFormula.bex (θ + 2) (PureDelta0.ball 2
-        (PureDelta0.ball (θ + 4) ((pair_mem 1 0 3).imp (mem 0 2)))).toPureFormula)))
-  refine ((isOrdinal θ).toPureFormula.and
-    ((PureFormula.ball θ (pf_hasInj (θ + 1) 0).not).and
-      ((PureDelta0.mem w θ).toPureFormula.and hbd))).of_iff fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, IsRegAt]
+  have h : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ IsRegAt T (ρ 0) (ρ 1)) := by
+    unfold IsRegAt; pure_formula
+  exact (h.reindex fun | 0 => w | _ => θ).of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- `IsRegAt` coincides with `IsRegularCardinalIn V θ ∧ ω ∈ θ` in any transitive model. -/
 theorem isRegAt_iff {V : Set ZFSet.{u}} [TransitiveModel V] {θ : ZFSet.{u}} :
@@ -833,10 +814,9 @@ def InHThetaAt (T : Set ZFSet.{u}) (θ x : ZFSet.{u}) : Prop :=
 /-- `PureFormula` encoding of `InHThetaAt`. -/
 theorem pf_inHTheta (θ x : ℕ) :
     PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ InHThetaAt T (ρ θ) (ρ x)) := by
-  refine (PureFormula.ex ((subset (x + 1) 0).toPureFormula.and
-    ((ball 0 (subset 0 1)).toPureFormula.and
-      (PureFormula.bex (θ + 1) (pf_hasInj 1 0))))).of_iff fun _ _ _ _ ↦ ?_
-  simp only [envCons_zero, envCons_succ, InHThetaAt]
+  have h : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ InHThetaAt T (ρ 0) (ρ 1)) := by
+    unfold InHThetaAt; pure_formula
+  exact (h.reindex fun | 0 => θ | _ => x).of_iff fun _ _ _ _ ↦ Iff.rfl
 
 /-- `InHThetaAt` coincides with `x ∈ heredCardLtIn V θ` for any cardinal `θ ∈ V`. -/
 theorem inHThetaAt_iff {V : Set ZFSet.{u}} [TransitiveModel V] {θ x : ZFSet.{u}}
