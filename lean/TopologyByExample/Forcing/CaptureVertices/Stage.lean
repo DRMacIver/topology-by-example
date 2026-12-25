@@ -39,6 +39,7 @@ structure Progress (b : Plan V) (α J K X J' K' x : ZFSet.{u}) : Prop where
   vertex : x ∈ cantorRealsIn V
   fresh : x ∉ X
   hit : ∀ T ∈ J, b.target.At α T → InTreeBody x T
+  disjoint : ∀ S ∈ J, ∀ T ∈ J, ¬ Common J S T → ¬ (InTreeBody x S ∧ InTreeBody x T)
   sections : Sections V K x K'
   accepts : b.Accepts α J K'
   acted : b.Acted α J J'
@@ -117,13 +118,13 @@ theorem progress (α : ZFSet.{u}) (hj : Forest V J) (hc : IsCountableIn V J)
       (apply y (zfNat 2)) := by
   obtain ⟨K₁, hk₁, hc₁, h₁, hs₁, ha⟩ := b.accept α hj hk hck hs
   obtain ⟨T, ht, he⟩ := b.target_tree α hj
-  obtain ⟨x, hx, hne, hb, K₂, hk₂, hc₂, h₂, hs₂, hsec⟩ :=
+  obtain ⟨x, hx, hne, hb, hdis, K₂, hk₂, hc₂, h₂, hs₂, hsec⟩ :=
     add_vertex hj hc hk₁ hc₁ hs₁ hx hcx hx' ht
   obtain ⟨J', hj', hc', hsub, hs', hact⟩ := b.act α hj hc hk₂ hc₂ hs₂
   refine ⟨_, record_mem hj' hk₂ hs' hx, ?_⟩
   rw [record_forest, record_seals, record_vertex]
   exact ⟨hj', hc', hsub, hs', hc₂, fun _ h ↦ h₂ (h₁ h), hx, hne,
-    fun _ h h' ↦ he _ h h' ▸ hb, fun _ hm _ hd h ↦ hsec _ hm _ hd (h₁ h),
+    fun _ h h' ↦ he _ h h' ▸ hb, hdis, fun _ hm _ hd h ↦ hsec _ hm _ hd (h₁ h),
     ha.mono h₂, hact⟩
 
 end Plan

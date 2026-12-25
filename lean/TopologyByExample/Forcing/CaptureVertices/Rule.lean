@@ -46,17 +46,19 @@ theorem definable_rule (b : Plan V) (hb : B ∈ V) : Definable3 V (Rule b B) := 
       IsCountableIn V (apply y (zfNat 1)) ∧ history ∅ 1 α r ⊆ apply y (zfNat 1) ∧
       apply y (zfNat 2) ∈ cantorRealsIn V ∧ apply y (zfNat 2) ∉ gather 2 α r ∧
       (∀ T ∈ history B 0 α r, b.target.At α T → InTreeBody (apply y (zfNat 2)) T) ∧
+      (∀ S ∈ history B 0 α r, ∀ T ∈ history B 0 α r, ¬ Common (history B 0 α r) S T →
+        ¬ (InTreeBody (apply y (zfNat 2)) S ∧ InTreeBody (apply y (zfNat 2)) T)) ∧
       Sections V (history ∅ 1 α r) (apply y (zfNat 2)) (apply y (zfNat 1)) ∧
       b.Accepts α (history B 0 α r) (apply y (zfNat 1)) ∧
       b.Acted α (history B 0 α r) (apply y (zfNat 0)) := by
     zfdef [def_app, app_mem, def_history 0 hb, history_mem 0 hb, def_history 1 he,
       history_mem 1 he, def_gather 2, gather_mem 2, definable_forest,
       definable1_isCountableIn, definable_seals, b.target.definable_at sacksP_mem,
-      definable_body, definable_sections, b.definable_accepts, b.definable_acted]
+      definable_common, definable_body, definable_sections, b.definable_accepts, b.definable_acted]
   refine h.of_iff fun _ _ ↦ ⟨?_, fun h ↦ ⟨h.forest, h.count, h.inc, h.sealed, h.countK,
-    h.incK, h.vertex, h.fresh, h.hit, h.sections, h.accepts, h.acted⟩⟩
-  rintro ⟨hj, hc, hi, hs, hck, hik, hv, hf, ht, hsec, ha, h⟩
-  exact ⟨hj, hc, hi, hs, hck, hik, hv, hf, ht, hsec, ha, h⟩
+    h.incK, h.vertex, h.fresh, h.hit, h.disjoint, h.sections, h.accepts, h.acted⟩⟩
+  rintro ⟨hj, hc, hi, hs, hck, hik, hv, hf, ht, hd, hsec, ha, h⟩
+  exact ⟨hj, hc, hi, hs, hck, hik, hv, hf, ht, hd, hsec, ha, h⟩
 
 /-- A history and its restriction to the current stage give identical requirements. -/
 theorem rule_restrict (b : Plan V) (hf : ZFSet.IsFunc κ A r) (hα : α ⊆ κ) (y : ZFSet.{u}) :

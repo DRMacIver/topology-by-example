@@ -61,13 +61,15 @@ theorem HasSections.admit (h : HasSections V J K x) (hJ : Forest V J)
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hee
   exact ⟨_, ha, ZFSet.mem_union.mpr (.inr hw), hL⟩
 
-/-- Vertex choice, including simultaneous admission of all its sections. -/
+/-- Vertex choice, including simultaneous admission of all its sections
+and avoidance of incompatible tree intersections. -/
 theorem add_vertex (hJ : Forest V J) (hcj : IsCountableIn V J)
     (hk : K ∈ V) (hck : IsCountableIn V K) (hs : Seals V J K)
     (hx : X ∈ V) (hcx : IsCountableIn V X) (hx' : X ⊆ cantorRealsIn V) (ht : T ∈ J) :
     ∃ x ∈ cantorRealsIn V, x ∉ X ∧ InTreeBody x T ∧
+      (∀ S ∈ J, ∀ U ∈ J, ¬ Common J S U → ¬ (InTreeBody x S ∧ InTreeBody x U)) ∧
       ∃ K' ∈ V, IsCountableIn V K' ∧ K ⊆ K' ∧ Seals V J K' ∧ Sections V K x K' := by
-  obtain ⟨x, hx, hne, hb, h⟩ := choose_vertex hJ hcj hk hck hs hx hcx hx' ht
-  exact ⟨x, hx, hne, hb, h.admit hJ hk hck hs (trans cantorRealsIn_mem hx)⟩
+  obtain ⟨x, hx, hne, hb, hdis, h⟩ := choose_vertex hJ hcj hk hck hs hx hcx hx' ht
+  exact ⟨x, hx, hne, hb, hdis, h.admit hJ hk hck hs (trans cantorRealsIn_mem hx)⟩
 
 end TopologyByExample.Forcing.CaptureVertices

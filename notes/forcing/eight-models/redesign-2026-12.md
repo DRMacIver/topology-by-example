@@ -121,5 +121,46 @@ bypassed once `IndExtBorelStep.elemExtAt_of_towerRO_hasPosExt` proved
 - **Audit signatures directly:** never accept a worker deliverable based
   only on `--wfail`, line count, or `#print axioms`.
 
+## Stage 3B addendum (25 December 2026)
+
+Audit of `CaptureProjection/Transport.lean` caught two genuine ZFC
+mathematical obstructions in the Stage 3A shortcut (`CaptureBranch` +
+`CaptureProjection` without $\Theta_{i,n}$ / $C_k$):
+
+1. **Tree-step `TraceCCC` obstruction:** `CaptureBranch.Tall.fixed` gives
+   `FixedCounts V V[G_S]`, so `TraceCCC V[G_S] X` requires `order L × Q_m`
+   to be ccc (where $Q_m = \mathrm{Borel}_V(X^m)/\mathrm{Small}_V(X^m)$).
+   `CaptureBranch.Tall` only checks `HasCCC V (order L)`. In ZFC an
+   arbitrary Souslin tree need not stay Souslin after forcing with $Q_m$.
+2. **Limit `cf(δ) = ω₁` `TraceCCC` obstruction:** When `wide = true`,
+   $T_0$ is not ccc, so `CaptureWide.coverage` cannot simultaneously bound
+   thinness witnesses $D_\alpha$ for all $\alpha \ge \beta$ and close the
+   countable cut family $X \subseteq \delta$.
+
+The `extensions.md` design ($\Theta_{i,n}$ extra-vertex tower + Quotient
+Lemma + $C_k$ choice rule) resolves both obstructions without assuming
+$Q_m$ preserves arbitrary Souslin trees. We formalize it directly on
+`Forcing/Boolean/GuidedIter/` and `Forcing/Boolean/Theta/` in 6 small
+milestones (reusing `Elementary/`, `Reading/`, `Quotient/`, `Retraction`,
+`CaptureVertices/`, `CapturePatterns/`, `CaptureWide/`, `CaptureBranch/`,
+and `CaptureSmall/`):
+
+- **3.1:** `StageZero.lean` (vertex-tuple generics, projection embeddings,
+  extension property, slalom bridge) and `GoodModels.lean` (good countable
+  models with generic `T₀` trace via `distinguished hD`).
+- **3.2:** `Theta` poset family $\Theta_{i,n}$ and complete embeddings
+  (forgetting/permuting extra vertices).
+- **3.3:** Quotient Lemma ($C_k \simeq \Theta_{i,k}/P_i$, Borel fiber
+  positivity, $C_n * C_k^{\mathrm{new}} \simeq C_{n+k}$).
+- **3.4:** Successor steps (`L`, `S`, `C_k` choice rule, discrete).
+- **3.5:** Limit steps (`cf = ω`, `cf ≥ ω₁`, induced genericity, extension
+  property, sections, localization) and `2 Q S` (100/101).
+- **3.6:** Sign-polynomial transfer (`transfer.md` reusing `CaptureSmall/`)
+  and `6 Q S` (101/101).
+
+The three uncommitted Stage 3A shortcut files
+(`CaptureProjection/{FixedTail,SoundComplete,Limit}.lean`) have been
+removed.
+
 This note was written by Gemini (Google's AI model) working under the
 direction of David R. MacIver.

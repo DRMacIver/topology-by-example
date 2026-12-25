@@ -105,6 +105,14 @@ theorem fresh (ht : T ∈ c.J) (ha : A ∈ V) (hc : IsCountableIn V A) (hs : A �
   obtain ⟨ξ, hξ, hαξ, hb⟩ := c.unbounded ht hα
   exact ⟨_, c.point_mem hξ, fun he ↦ c.point_late hξ hαξ (h he), hb⟩
 
+/-- No vertex chosen after stage `α` lies in the intersection of two incompatible
+trees from `c.before α`. -/
+theorem disjoint_late {S : ZFSet.{u}} (hξ : ξ ∈ aleph1In V)
+    (hαξ : α ∈ ξ) (hS : S ∈ c.before α) (hT : T ∈ c.before α) (hnc : ¬ Common c.J S T) :
+    ¬ (InTreeBody (point c.sequence ξ) S ∧ InTreeBody (point c.sequence ξ) T) :=
+  (c.all.step _ hξ).disjoint S (history_mono (sub_stage hξ hαξ) hS)
+    T (history_mono (sub_stage hξ hαξ) hT) fun h ↦ hnc (h.mono (c.sub hξ))
+
 /-- The final vertex set is uncountable. -/
 theorem uncountable : ¬ IsCountableIn V c.X := by
   intro hc

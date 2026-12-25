@@ -79,23 +79,33 @@ private theorem has_section (hJ : Forest V J) (hs : Seals V J K)
   rw [he' i hi hik]
   exact h' i hi hik
 
-/-- A new branch of the prescribed tree at which all sections are predense. -/
+/-- A new branch of the prescribed tree at which all sections are predense
+and no pair of incompatible trees contains the branch. -/
 theorem choose_vertex (hJ : Forest V J) (hcj : IsCountableIn V J)
     (hk : K ∈ V) (hck : IsCountableIn V K) (hs : Seals V J K)
     (hx : X ∈ V) (hcx : IsCountableIn V X) (hx' : X ⊆ cantorRealsIn V) (ht : T ∈ J) :
-    ∃ x ∈ cantorRealsIn V, x ∉ X ∧ InTreeBody x T ∧ HasSections V J K x := by
+    ∃ x ∈ cantorRealsIn V, x ∉ X ∧ InTreeBody x T ∧
+      (∀ S ∈ J, ∀ U ∈ J, ¬ Common J S U → ¬ (InTreeBody x S ∧ InTreeBody x U)) ∧
+      HasSections V J K x := by
   have hf := finSeqs_mem_of_mem hJ.mem
   have ha : addresses J K ∈ V := prod_mem hk (prod_mem omega_mem hf)
   have hc : IsCountableIn V (addresses J K) :=
     isCountableIn_prod hk (prod_mem omega_mem hf) hck
       (isCountableIn_prod omega_mem hf isCountableIn_omega (countable_seqs hJ.mem hcj))
+  have hp : ZFSet.prod J J ∈ V := prod_mem hJ.mem hJ.mem
+  have hcp : IsCountableIn V (ZFSet.prod J J) := isCountableIn_prod hJ.mem hJ.mem hcj hcj
   obtain ⟨x, hxr, hb, h⟩ := (vertex_tests hJ hk hs hx hx').branch hJ
-    (union_mem ha hx) (isCountableIn_union ha hx hc hcx) ht
-  refine ⟨x, hxr, fun he ↦ ?_, hb, has_section hJ hs hxr fun z hz ↦ ?_⟩
-  · obtain ⟨S, -, h', -, h⟩ := h _ (ZFSet.mem_union.mpr (.inr he))
+    (union_mem (union_mem ha hx) hp) (isCountableIn_union (union_mem ha hx) hp
+      (isCountableIn_union ha hx hc hcx) hcp) ht
+  refine ⟨x, hxr, fun he ↦ ?_, hb, fun S hS U hU hnc ↦ ?_,
+    has_section hJ hs hxr fun z hz ↦ ?_⟩
+  · obtain ⟨S, -, h', -, h, -⟩ := h _ (ZFSet.mem_union.mpr (.inl (ZFSet.mem_union.mpr (.inr he))))
     exact h he h'
-  obtain ⟨S, hs, h', h, -⟩ := h _ (ZFSet.mem_union.mpr (.inl hz))
-  exact ⟨S, hs, h', h hz⟩
+  · obtain ⟨R, -, h', -, -, hI⟩ :=
+      h _ (ZFSet.mem_union.mpr (.inr (ZFSet.pair_mem_prod.mpr ⟨hS, hU⟩)))
+    exact hI (ZFSet.pair_mem_prod.mpr ⟨hS, hU⟩) S hS U hU rfl hnc x hxr h'
+  obtain ⟨S, hs', h', h, -⟩ := h _ (ZFSet.mem_union.mpr (.inl (ZFSet.mem_union.mpr (.inl hz))))
+  exact ⟨S, hs', h', h hz⟩
 
 /-- Countably many instances of a definable relation have a countable family of
 witnesses, each of which is used. -/
