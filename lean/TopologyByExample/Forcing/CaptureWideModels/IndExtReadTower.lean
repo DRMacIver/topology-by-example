@@ -2656,7 +2656,7 @@ private theorem forcesInNice_nicePair_iff {M : CTM.{u}} (P₀ : ForcingPoset M.c
 set_option linter.longDeclaration false in
 /-- From `IsCodeEval` in `W₀ = M[G₀]` with rank bound `α ∈ aleph1In M`, produce
 nice names `C_nice, rk_nice ∈ M` and a condition `p₀ ∈ G₀` satisfying `IsCodeRankNice`. -/
-private theorem isCodeRankNice_of_eval {M : CTM.{u}} {P₀ : ForcingPoset M.carrier}
+theorem isCodeRankNice_of_eval {M : CTM.{u}} {P₀ : ForcingPoset M.carrier}
     {n : ℕ} {G₀ : Set ZFSet.{u}} (hG₀ : IsGeneric P₀ G₀)
     {C E α₀ rk : ZFSet.{u}}
     (hCsub : C ⊆ codeBase (zfNat n)) (hdet : IsDetCode C)
