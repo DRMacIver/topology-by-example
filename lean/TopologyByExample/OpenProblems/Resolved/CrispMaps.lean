@@ -16,9 +16,9 @@ A continuous surjection of metric continua is `k`-crisp if the preimage of each 
 subcontinuum of the range is a union of `k` disjoint continua, each mapped homeomorphically. Such
 a map is a `k`-fold covering map. If the set `B` of points where the map is not locally injective
 were nonempty, its image would be dense, by boundary bumping and a limit argument; but by the Baire
-category theorem the map is locally injective over some nonempty open set. This answers the first half of Question 12 of
-J. Heath's survey in the Houston Problem Book. The result is credited in the literature to the
-dissertation of L. R. Griffus.
+category theorem the map is locally injective over some nonempty open set. This answers the first
+half of Question 12 of J. Heath's survey in the Houston Problem Book. The result is credited in the
+literature to the dissertation of L. R. Griffus.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.
