@@ -1,0 +1,1 @@
+PYTHONPATH="../../../src:$(echo ../env/lib/python*/site-packages)" "${P:-python3}" run.py "$@"

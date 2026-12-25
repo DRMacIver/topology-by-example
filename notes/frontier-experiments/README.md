@@ -41,6 +41,14 @@ The later sweep used the full historical pool with fresh seeds. Increasing the t
 
 The fill test uses the December 23 reserve after 8,433 informal shadow answers. Diversity measures use the December 18 frontier and December 23 witnesses. The latter replay predates individual query screening. The soft penalty did most of the work. The cap is a guard against local repetition. Dropping the coverage filter merits a further trial because it improved overall concentration while worsening the single largest cluster.
 
+## Follow-up trials
+
+- [Operator graph and historical replay](replay/dag/README.md) measures the size of a mutually incomparable selection under bounded transfers.
+- [Blind coverage comparison](replay/dag/blind/README.md) grades 198 distinct questions from three overlapping portfolios of 10,000. The audit found 8, 9 and 8 immediate answers per 100.
+- [Unrestricted shadow updates](replay/free/README.md) drops diversity controls except equivalence deduplication. Six rounds removed 731 representatives out of 126,427. The final fresh 100 contained two immediate answers. Selection and assessment differ between trials, so the difference cannot be attributed to diversity controls alone.
+
+The follow-up archive includes the three audited portfolios and [per-round removals](replay/free/removals.csv). The full unrestricted reserve, graph certificates and native inputs remain local. Set P to the query-enabled Python executable for the free trial.
+
 ## Remaining work
 
 - Measure both tails of difficulty on an independent probability sample with equal effort, independent contexts and a second mathematical review. The fresh audit found six immediate and four accessible answers among 100 questions across five settings. Twenty draws per arm cannot certify either target. Record failed attempts separately from evidence of genuine difficulty.
