@@ -7,6 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.OrderSpaces.op11389
 notes: >-
-  Nonempty sets of reals with the down-set topology of inclusion; zero-dimensional subspaces
-  are antichains, and there is an uncountable chain. The example is T0.
+  The points are the nonempty sets of real numbers, and a family of them is open if it
+  contains all nonempty subsets of its members. Principal ideals are compact, open and
+  regular open, so the space is semiregular with a base of compact open sets. A
+  zero-dimensional subspace contains no two comparable points, and there is an uncountable
+  chain, so the space is not a countable union of such subspaces. The space is T₀ and not
+  T₁.
 points: 10

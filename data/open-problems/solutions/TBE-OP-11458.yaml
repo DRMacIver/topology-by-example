@@ -7,7 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LongCofinite.op11458
 notes: >-
-  A well-order of type the successor of 2^c, open sets containing all but finitely many
-  points below each of their points. Elements of a discrete set have finitely many
-  predecessors in it; totally disconnected, T1.
+  The space is a well-ordered set whose cardinality is the successor of 2^𝔠. A set is open
+  if it contains all but finitely many of the points below each of its points. Each
+  element of a discrete set has only finitely many predecessors in it, so discrete sets
+  are countable. The space is totally disconnected, so the empty set is a countable
+  dispersion set. It is T₁.
 points: 10

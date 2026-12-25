@@ -7,8 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SparseSequences.op11472
 notes: >-
-  Points a(l) converging to p and isolated functions b on infinite sets of naturals with
-  values bounded by the next argument, near a(l) when b(l) is large. A diagonal construction
-  shows that p is not a G-delta; convergent sequences have unique limits, and the space is
+  The points are a point p, points a(l) for the natural numbers l, and isolated points b,
+  namely the functions from infinite sets of natural numbers to the natural numbers whose
+  value at each argument is at most the next argument. The points a(l) converge to p, and
+  b is near a(l) if b(l) is large. A diagonal construction puts some b into any countable
+  intersection of neighbourhoods of p, so p is not a G_δ point. Convergent sequences have
+  unique limits, so retracts are closed. The space is weakly first countable and
   semi-Hausdorff.
 points: 10

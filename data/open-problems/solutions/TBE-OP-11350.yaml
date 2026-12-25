@@ -9,10 +9,10 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.LevelSpaces.op11350
 notes: >-
   The points are pairs of a point of the plane and a real level, where over each vertical
   line of the plane at most one point is missing; a basic open set consists of the points
-  below a level over an open set of the plane, with finitely many points removed. The space
-  is core-compact. The missing points are chosen so that every upper semicontinuous function
-  on a nonempty open set has a missing point on its graph; the highest points of a compact
-  set with interior would give such a function without missing points, so the space is not
-  weakly locally compact. Its product with the plane is arc connected and locally arc
-  connected.
+  below a level over an open set of the plane, with finitely many points removed. The
+  space is core-compact. The missing points are chosen so that every upper semicontinuous
+  function on a nonempty open set has a missing point on its graph; the highest points of
+  a compact set with interior would give such a function without missing points, so the
+  space is not weakly locally compact. Its product with the plane is arc connected and
+  locally arc connected. The example is this product. It is T₁ and not Hausdorff.
 points: 10

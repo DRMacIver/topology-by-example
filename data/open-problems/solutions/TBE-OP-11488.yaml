@@ -7,8 +7,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactComplement.op11488
 notes: >-
-  The Cantor cube of weight c times the naturals, with the compact sets as proper closed
-  sets. Small clopen sets are exchanged by translations; the characteristic points of f(n)=m
-  converge to zero in m, and one point of each of infinitely many of these sequences lies in
-  a compact set missing zero. T1, not Hausdorff.
+  The space is the product of the Cantor cube of weight 𝔠 with the discrete natural
+  numbers, where the proper closed sets are the compact sets. Nonempty open sets are
+  dense, so the space is basically disconnected, and it has a countable π-base. Exchanging
+  small clopen sets by translations gives strong local homogeneity. For each n the points
+  q(n,m), whose coordinate at f is 1 exactly when f(n) = m, converge to zero in m. A set
+  that contains almost all points of infinitely many of these sequences has infinitely
+  many points in a compact set that misses zero, so it does not converge to zero. The
+  space is T₁ and not Hausdorff.
 points: 10

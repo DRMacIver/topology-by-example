@@ -7,7 +7,7 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.ScottParacompact.op11380
 notes: >-
-  A space with the Scott topology of its specialisation preorder is paracompact if and only
-  if it is locally relatively compact; both conditions put a minimal point below every
-  point, and unions of classes of minimal points are closed.
+  No such space exists. A space with the Scott topology of its specialisation preorder is
+  paracompact if and only if it is locally relatively compact; both conditions put a
+  minimal point below every point, and unions of classes of minimal points are closed.
 points: 10

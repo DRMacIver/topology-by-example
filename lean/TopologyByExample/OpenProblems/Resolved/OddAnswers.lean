@@ -16,13 +16,13 @@ import all TopologyByExample.Theorems.EuclideanCharts
 /-!
 # A closed manifold on which homeomorphisms but not all maps have fixed points
 
-The quotient of the cubical space of the join of two pentagons by a free group of sign changes
-is a closed connected manifold of dimension four. Its rational homology has dimension one in
-the degrees zero, one and two and vanishes in all other degrees, so by the Lefschetz theorem
-every homeomorphism has a fixed point. On the other hand there is a map to the boundary of a
-square, well defined up to a common sign, and a turn by a right angle followed by a map back
-into the manifold gives a self-map without fixed points. As a closed connected manifold the
-space is homogeneous.
+The quotient of the cubical space of the join of two pentagons by a finite group of sign changes
+acting freely is a closed connected manifold of dimension four. Its rational homology has dimension
+one in the degrees zero, one and two and vanishes in all other degrees, so by the Lefschetz theorem
+every homeomorphism has a fixed point. On the other hand there is a map to the boundary of a square,
+well defined up to a common sign, and a turn by a right angle followed by a map back into the
+manifold gives a self-map without fixed points. As a closed connected manifold the space is
+homogeneous.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction
 of Deklan Webster.

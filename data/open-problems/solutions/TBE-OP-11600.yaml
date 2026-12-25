@@ -7,9 +7,14 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.PlaneSquare.op11600
 notes: >-
-  The example is the square of the plane without its rational points. Two points with a
-  common coordinate are linked by circle-valued maps that cannot be split, given by winding
-  around a rational point, while points in general position are not linked, and this
-  relation is preserved by homeomorphisms. One countable dense set contains a linked pair
-  and another does not, so the space is not countable dense homogeneous.
+  The example is the square of the plane without the points of ℚ × ℚ. Two points with a
+  common coordinate are linked by circle-valued maps that cannot be split, given by
+  winding around a rational point, while points in general position are not linked, and
+  this relation is preserved by homeomorphisms. One countable dense set contains a linked
+  pair and another does not, so the space is not countable dense homogeneous. A compact
+  example also follows from earlier work: K. Kuperberg, W. Kuperberg and W. R. R. Transue
+  (Fund. Math. 110 (1980), 131-134) gave a homogeneous, locally connected metric continuum
+  that is not 2-homogeneous, and by a theorem of G. S. Ungar (Fund. Math. 99 (1978),
+  155-160) a countable dense homogeneous continuum that no finite set separates is
+  n-homogeneous for every n. That argument is not used here.
 points: 360

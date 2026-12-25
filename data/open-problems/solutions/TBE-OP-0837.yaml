@@ -1,5 +1,6 @@
 problem_id: TBE-OP-0837
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-25"
 contributor: "Deklan Webster"
 github: deklanw
@@ -7,7 +8,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SimpleHomeo.op0837
 notes: >-
-  Every nontrivial closed normal subgroup is the whole group. The proof uses homeomorphisms
-  of finite-dimensional cubes that push points inside balls, homeomorphisms supported in
-  product neighbourhoods, and a minimality argument for closed normal subgroups.
+  The homeomorphism group of the Hilbert cube, with the compact-open topology, is
+  topologically simple: every closed normal subgroup with more than one element is the
+  whole group. The result is not new: V. Uspenskij (On subgroups of minimal topological
+  groups, arXiv:math/0004119) records that this group is known to be simple, even without
+  the word closed. The proof here is direct. Commutators of homeomorphisms supported in a
+  small open set belong to the subgroup; hence so does a homeomorphism that exchanges two
+  infinite blocks of coordinates up to a reflection, and commutators with it approximate
+  every homeomorphism.
 points: 180

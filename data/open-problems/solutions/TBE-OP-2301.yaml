@@ -9,8 +9,11 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedSeparablePFA.op2301
 forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
 notes: >-
-  Under the Proper Forcing Axiom regular spaces of countable spread are hereditarily
-  Lindelöf, by a theorem of Todorčević, which is the only use of the axiom. It follows that
-  all finite powers of X are hereditarily Lindelöf. Positive answers under the axiom SA were
-  known to the source of the question.
+  The Proper Forcing Axiom implies a positive answer, so a positive answer is consistent
+  relative to a supercompact cardinal. The axiom is used only through Todorčević's theorem
+  that regular spaces of countable spread are hereditarily Lindelöf. If all closed
+  subspaces of C_p(X) are separable, then C_p(X) has countable spread, and under the axiom
+  all finite powers of X are hereditarily Lindelöf. Hence C_p(X) × C_p(X) is hereditarily
+  separable. Positive answers under the axiom SA were known to the source of the question.
+  Whether a negative answer is consistent is not settled here.
 points: 30

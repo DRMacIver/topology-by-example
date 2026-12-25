@@ -7,7 +7,7 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SoberHomogeneous.op11368
 notes: >-
-  A sober strongly locally homogeneous space is Hausdorff: Zorn's lemma gives T1, and two
-  points that cannot be separated would have an irreducible, hence one-point, open
-  neighbourhood.
+  No such space exists. A sober strongly locally homogeneous space is Hausdorff: Zorn's
+  lemma gives T1, and two points that cannot be separated would have an irreducible, hence
+  one-point, open neighbourhood.
 points: 10

@@ -27018,7 +27018,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.11 (simplicity criterion), p. 459",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Remains a notable open problem in infinite-dimensional topology and large topological groups.",
+      "status_notes": "V. Uspenskij (On subgroups of minimal topological groups, arXiv:math/0004119) records that the homeomorphism group of the Hilbert cube is known to be simple, which implies the statement.",
       "rank": 837,
       "id": "TBE-OP-0837"
     },
@@ -107829,7 +107829,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C62, p. 20",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C62, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 reports that the printed definition of RC-regularity, embedding into an R-closed space with no density requirement, which this statement follows, makes the statement trivially true; this has not been checked here.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems C62, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Issue #46 reports that the printed definition of RC-regularity, embedding into an R-closed space with no density requirement, which this statement follows, makes the statement trivially true. This is confirmed: it follows from a theorem of A. Dow and J. Porter (Topology Appl. 15 (1983), 45-58). In the survey of Friedler, Girou, Pettey and Porter (Topology Proc. 17 (1992), Question 30) RC-regular asks for a dense embedding, and the question in that sense is not settled by the recorded solution.",
       "rank": 3705,
       "id": "TBE-OP-3705"
     },

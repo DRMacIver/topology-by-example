@@ -7,7 +7,10 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterPoint.op11473
 notes: >-
-  The naturals, an isolated point s and a point z whose neighbourhoods contain s and a
-  member of a free ultrafilter. Real functions agree at z and s, and one of two disjoint
-  cozero sets is clopen. Countable, T0 and not T1.
+  The space consists of the natural numbers as isolated points, a further isolated point
+  s, and a point z whose neighbourhoods contain s and a member of a free ultrafilter.
+  Continuous real functions agree at z and s, and of two disjoint cozero sets one is
+  clopen, so the space is an F-space. The natural numbers form a cozero set whose closure
+  contains z and not s, so the space is not basically disconnected. It is countable and T₀
+  but not T₁.
 points: 10

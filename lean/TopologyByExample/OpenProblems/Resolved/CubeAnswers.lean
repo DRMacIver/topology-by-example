@@ -21,7 +21,8 @@ import all TopologyByExample.Theorems.EuclideanCharts
 
 There is a closed connected aspherical manifold of dimension four all of whose rational
 homology vanishes in positive degrees. It is the quotient of the cubical space of a graph on
-eleven vertices, a flag triangulation of the three-sphere, by a free group of sign changes;
+eleven vertices, a flag triangulation of the three-sphere, by a finite group of sign changes
+acting freely;
 this is a small cover in the sense of Davis and Januszkiewicz. As a closed connected manifold
 it is homogeneous.
 

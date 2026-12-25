@@ -9,7 +9,11 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.LowerRaySequence.op117
 notes: >-
   The example is a sequence of clopen copies of the open long ray with the lower-set
   topology, together with one point whose neighbourhoods contain all but finitely many of
-  them. Countable sets are bounded above in the long ray, so every countable open cover of a
-  copy has a member that contains the copy. The copies are not compact, so the additional
-  point has no compact neighbourhood.
+  them. Countable sets are bounded above in the long ray, so every countable open cover of
+  a copy has a member that contains the copy. The copies are not compact, so the
+  additional point has no compact neighbourhood. So the answer to the question as asked is
+  no: such a space exists in ZFC. The example is T₀ but not T₁, and the statement assumes
+  no separation axiom. For T₁ spaces the question is a different one: A. Dow and F. D.
+  Tall (PFA(S)[S] and countably compact spaces, arXiv:1607.04368, Theorem 3.5) show that
+  under PFA(S)[S] separable, hereditarily normal, countably compact spaces are compact.
 points: 30

@@ -13,5 +13,7 @@ notes: >-
   Hausdorff space of size aleph_1 which maps onto the unit interval. The example is the
   product of the one-point compactifications of Z and of the ordinal omega_2 without the
   corner. It is countably compact and every continuous real function on it has countable
-  range, but it contains a closed copy of Z and is not exponentially separable.
+  range, but it contains a closed copy of Z and is not exponentially separable. So a
+  negative answer is consistent. Whether a positive answer is consistent is not settled
+  here.
 points: 30

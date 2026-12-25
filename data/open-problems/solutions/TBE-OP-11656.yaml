@@ -8,8 +8,12 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TranslationProduct.op11656
 notes: >-
   The example is the product of van Mill's connected Boolean group, whose only
-  homeomorphisms are translations, with a totally separated group whose homeomorphisms are
-  periodic and in which countable dense sets are matched. The connected components of the
-  product are copies of van Mill's space, so a homeomorphism is a translation in the first
-  factor over a homeomorphism of the second, and it is periodic.
+  homeomorphisms are translations (J. van Mill, Trans. Amer. Math. Soc. 280 (1983),
+  491-498), with a totally separated group whose homeomorphisms are periodic. The
+  connected components of the product are copies of van Mill's space, so a homeomorphism
+  is a translation in the first factor over a homeomorphism of the second, and it is
+  periodic. It cannot move two points of one component to different components, so the
+  space is not strongly 2-homogeneous. The second factor is not separable, so the product
+  has no countable dense subset and is countable dense homogeneous only vacuously. The
+  statement does not ask for separability, and the separable case is not settled here.
 points: 90

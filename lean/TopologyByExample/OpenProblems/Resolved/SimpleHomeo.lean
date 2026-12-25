@@ -24,7 +24,9 @@ homeomorphism `h` on the first block, the commutator of `a` and `R` also acts as
 block. As the first block may contain any finite set of coordinates, `h` is a limit of
 members of `N`.
 
-This answers a question of Glasner and Megrelishvili.
+V. Uspenskij (*On subgroups of minimal topological groups*, arXiv:math/0004119) records that this
+group is known to be simple; that result is not used here. The statement is a criterion related to a
+question of Glasner and Megrelishvili, which is not itself settled here.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

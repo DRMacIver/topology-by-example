@@ -12,6 +12,7 @@ notes: >-
   Under the Continuum Hypothesis there is a space X such that C_p(X) is hereditarily
   Lindelöf, hence perfectly normal, while its square contains an uncountable discrete
   subspace. The square is not perfectly normal: in a perfectly normal space with the
-  countable chain condition and a base of size at most the continuum an uncountable discrete
-  subspace would give more closures of open sets than there are.
+  countable chain condition and a base of size at most the continuum an uncountable
+  discrete subspace would give more closures of open sets than there are. So a negative
+  answer is consistent. Whether a positive answer is consistent is not settled here.
 points: 90

@@ -20,8 +20,8 @@ compact Hausdorff sequential space has a `G_δ`-point if CH holds. For an infini
 natural numbers this is applied to the part of the closure of `A` in the remainder. A `G_δ`-point
 of this part is a `G_δ`-point of the closure of `A`, and so it is the limit of a sequence in `A`.
 
-The question is due to A. V. Arhangel'skii. This is one direction only; whether the statement can
-fail is not treated here.
+The question is due to A. V. Arhangel'skii. This is one direction only; A. Dow (2017)
+showed that the statement can consistently fail, which is not formalised here.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

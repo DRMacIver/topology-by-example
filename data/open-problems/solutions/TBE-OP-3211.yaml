@@ -9,7 +9,10 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LpPerfect.op3211
 forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
 notes: >-
-  The Proper Forcing Axiom implies the statement. In ZFC, if L_p(X) is perfectly normal,
-  then all finite powers of X have countable spread; under the axiom they are then
-  hereditarily Lindelöf, by a theorem of Todorčević.
+  The Proper Forcing Axiom, which is consistent relative to a supercompact cardinal,
+  implies the statement. In ZFC, if L_p(X) is perfectly normal, then all finite powers of
+  X have countable spread. Under the axiom it follows, by a theorem of Todorčević, that
+  all iterated function spaces over X are hereditarily separable and hereditarily
+  Lindelöf, which gives the conclusion. Whether the statement can fail is not settled
+  here. The question is from V. V. Tkachuk's Cp-Theory Problem Book.
 points: 30

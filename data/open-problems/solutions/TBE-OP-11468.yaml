@@ -7,7 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.Columns.op11468
 notes: >-
-  Countably many convergent sequences where a neighbourhood of any limit contains almost all
-  of the sequences. The first player of the strong Choquet game removes one sequence at each
-  move.
+  The space consists of countably many convergent sequences with their limits, where a
+  neighbourhood of any limit contains all but finitely many of the sequences. It has a
+  base of compact open sets and is semi-Hausdorff. In the strong Choquet game the first
+  player removes one sequence at each move, so the intersection is empty.
 points: 10

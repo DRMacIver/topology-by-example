@@ -7,9 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.DensePowers.op2765
 notes: >-
-  To a space with one nonisolated point, whose isolated points are the injective sequences
-  in a set larger than the continuum, a discrete space is added. C_p of the sum has a dense
-  subspace homeomorphic to a power of the line, by an explicit contracting recursion which
-  depends continuously on a parameter; Anderson's theorem that l_2 is homeomorphic to
-  R^omega is not needed.
+  No. Let S be the space with one nonisolated point whose isolated points are the
+  injective sequences in a set larger than the continuum, and let X be the sum of S and a
+  discrete space. X is not discrete, but C_p(X) has a dense subspace homeomorphic to a
+  power of the line. The homeomorphism is an explicit contracting recursion depending
+  continuously on a parameter. A power of the line is a product of Polish spaces.
 points: 60
