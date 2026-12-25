@@ -9,11 +9,11 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SoftRemainder.op3420_of_ma
 forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
 notes: >-
-  Assume Martin's axiom for ℵ₁ dense sets; only ℵ₁ < 𝔭 is used. A nonempty compact Hausdorff
-  space K of weight at most ℵ₁ is a continuous image of ℕ*, by Parovičenko's theorem, and so
-  it is the remainder of a compactification of ℕ. If the closures of A and of its complement
-  meet, then exchanging two suitable sequences gives a homeomorphism that is the identity on
-  K and moves infinitely many points out of A. The result is due to T. Banakh and I.
-  Protasov (Constructing a coarse space with a given Higson or binary corona); the question
-  asks for a proof in ZFC, which is not given here.
+  Yes, under Martin's axiom for ℵ₁ dense sets; only ℵ₁ < 𝔭 is used. A nonempty compact
+  Hausdorff space K of weight at most ℵ₁ is a continuous image of ℕ*, by Parovičenko's
+  theorem, and so it is the remainder of a compactification of ℕ. If the closures of A and
+  of its complement meet, then exchanging two suitable sequences gives a homeomorphism
+  that is the identity on K and moves infinitely many points out of A. The result is due
+  to T. Banakh and I. Protasov (Constructing a coarse space with a given Higson or binary
+  corona); the question asks for a proof in ZFC, which is not given here.
 points: 30

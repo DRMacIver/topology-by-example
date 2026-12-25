@@ -9,9 +9,11 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.Towers.not_op2994
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  Under the Continuum Hypothesis there are only ℵ₁ permutations of the natural numbers. A
-  decreasing sequence of infinite sets of length ω₁ (modulo finite sets) can be chosen to
-  avoid the images of a given nowhere dense set one after the other, so these images do not
-  cover ℕ*. The argument is recorded by Hart and van Mill, Problems on βℕ
-  (arXiv:2205.11204), with references to Balcar, Pelant and Simon.
+  No, under CH. Under the Continuum Hypothesis there are only ℵ₁ permutations of the
+  natural numbers. A decreasing sequence of infinite sets of length ω₁ (modulo finite
+  sets) can be chosen to avoid the images of a given nowhere dense set one after the
+  other, so these images do not cover ℕ*. The argument is recorded by Hart and van Mill,
+  Problems on βℕ (arXiv:2205.11204), with references to Balcar, Pelant and Simon. Hart and
+  van Mill ask for which nowhere dense sets the images fail to cover ℕ*; the existence
+  statement is our own form of the question.
 points: 30

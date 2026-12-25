@@ -8,8 +8,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderSquare.op2962
 notes: >-
-  Locally a continuous map from ℕ* × ℕ* to ℕ* depends on only one coordinate. This is due to
-  I. Farah, Dimension phenomena associated with βℕ-spaces, Topology Appl. 125 (2002). By
-  compactness there is a finite partition of ℕ* into clopen sets such that the map depends
-  on at most one coordinate on each product of two members of the partition.
+  Yes. Locally a continuous map from ℕ* × ℕ* to ℕ* depends on only one coordinate. This is
+  due to I. Farah, Dimension phenomena associated with βℕ-spaces, Topology Appl. 125
+  (2002). By compactness there is a finite partition of ℕ* into clopen sets such that the
+  map depends on at most one coordinate on each product of two members of the partition.
+  The source also asks this for βℕ, which is not treated here.
 points: 60

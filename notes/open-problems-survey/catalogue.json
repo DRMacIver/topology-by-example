@@ -19323,7 +19323,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 3.7(2), p. 11",
       "axioms_or_forcing_note": "Consistency problem; specifically asked under the Proper Forcing Axiom (PFA), whereas CH gives counterexamples.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement.",
+      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. The source asks the question under PFA. The recorded solution refutes the statement under CH, which was known, and does not settle the question asked.",
       "rank": 566,
       "id": "TBE-OP-0566"
     },
@@ -19351,7 +19351,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 3.7(1), p. 11",
       "axioms_or_forcing_note": "Consistency problem; specifically asked under the Proper Forcing Axiom (PFA), whereas CH gives counterexamples.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement.",
+      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. The source asks the question under PFA. The recorded solution refutes the statement under CH, which was known, and does not settle the question asked.",
       "rank": 567,
       "id": "TBE-OP-0567"
     },
@@ -76879,7 +76879,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 35",
       "axioms_or_forcing_note": "Set-theoretic question; related to weak P-points and homogeneity of N*.",
-      "status_notes": "Open in Hart–van Mill (2025). Lean statement corrected on 2026-12-09 against Hart–van Mill (2025, Problem 35): replaced the dense set of countable-discrete limit points with the asymptotic density-zero closed P-set F_d.",
+      "status_notes": "Open in Hart–van Mill (2025). Lean statement corrected on 2026-12-09 against Hart–van Mill (2025, Problem 35): replaced the dense set of countable-discrete limit points with the asymptotic density-zero closed P-set F_d. The same statement as TBE-OP-4073: F_d is the set of the ultrafilters that contain every set of density 1.",
       "rank": 2602,
       "id": "TBE-OP-2602"
     },
@@ -118003,7 +118003,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 37, pp. 110-111",
       "axioms_or_forcing_note": "Gryzlov (1984) showed permutation images of A never cover N* in ZFC; the full Aut(N*) orbit question is open.",
-      "status_notes": "Open in ZFC. Issue #46 reports that the question is a consistency question rather than a ZFC one: under OCA + MA every autohomeomorphism of ℕ* is trivial, and (by a theorem of Gryzlov cited there) the images of the density-1 P-set under trivial autohomeomorphisms do not cover ℕ*, so the statement fails in such models. The argument and the source have not been checked here; the logical type has not been changed.",
+      "status_notes": "Open in ZFC. Issue #46 reports that the question is a consistency question rather than a ZFC one: under OCA + MA every autohomeomorphism of ℕ* is trivial, and (by a theorem of Gryzlov cited there) the images of the density-1 P-set under trivial autohomeomorphisms do not cover ℕ*, so the statement fails in such models. The argument and the source have not been checked here; the logical type has not been changed. The same statement as TBE-OP-2602.",
       "rank": 4067,
       "id": "TBE-OP-4073"
     },

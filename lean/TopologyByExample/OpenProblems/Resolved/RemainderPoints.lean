@@ -22,8 +22,8 @@ Every infinite closed subset of `ℕ*` has `2^𝔠` points, and `ℕ*` itself ha
 A P-point of `ℕ*` contains a set of density zero, since it contains one residue class for each
 modulus and an almost intersection of these classes. Being a P-point is a topological property. So
 no homeomorphism of `ℕ*` maps an ultrafilter which contains all sets of density one to a P-point,
-which is the negative half of TBE-OP-4073 and of TBE-OP-2602 (the argument is due to W. Rudin; see
-Hart and van Mill, *Problems on `βℕ`*, arXiv:2205.11204).
+which is the negative half of TBE-OP-4073 and of TBE-OP-2602 (see Hart and van Mill, *Problems on
+`βℕ`*, arXiv:2205.11204, Question 35).
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

@@ -9,10 +9,12 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.FlatFibre.not_op3007_of_ch
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  Under the Continuum Hypothesis the answer is negative for the coarse structure of the
-  ultrametric on ℕ whose balls are the dyadic blocks. A tower of length ω₁ of sets with
-  slowly oscillating indicator functions determines a P-point of the Higson corona, and no
-  point of the fibre over it is a weak P-point of ℕ*, because each is in the closure of its
-  images under countably many permutations. The question is due to T. Banakh and I.
-  Protasov; whether the statement is refutable in ZFC is not settled here.
+  No, under CH. Under the Continuum Hypothesis the answer is negative for the coarse
+  structure of the ultrametric on ℕ whose balls are the dyadic blocks. A tower of length
+  ω₁ of sets with slowly oscillating indicator functions determines a P-point of the
+  Higson corona, and no point of the fibre over it is a weak P-point of ℕ*, because each
+  is in the closure of its images under countably many permutations. The question is
+  recorded by T. Banakh and I. Protasov (Set-theoretical problems in asymptology), who
+  credit I. Protasov (Weak P-points in coronas of G-spaces, 2012); whether the statement
+  is refutable in ZFC is not settled here.
 points: 30

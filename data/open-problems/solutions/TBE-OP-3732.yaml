@@ -9,10 +9,10 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.BiBernstein.op3732_of_two_power_aleph_one_eq
 forcing_declaration: TopologyByExample.Forcing.powerAleph1EqContinuumIndependentOfZFC
 notes: >-
-  Assume 2^ℵ₁ = 𝔠. The space of uniform ultrafilters on ω₁ has 2^𝔠 countable subsets, and
+  Yes, if 2^ℵ₁ = 𝔠. The space of uniform ultrafilters on ω₁ has 2^𝔠 countable subsets, and
   the closure of an infinite countable discrete subset has 2^𝔠 points. A recursion that
   chooses two points in each of these closures gives a set such that neither it nor its
   complement contains an infinite compact set. Such a set is C*-embedded, without any
-  additional axiom. The question is from the list of K. P. Hart and J. van Mill, Problems on
-  βℕ.
+  additional axiom. The question is from the list of K. P. Hart and J. van Mill, Problems
+  on βℕ. This does not settle whether such a set exists in ZFC.
 points: 30

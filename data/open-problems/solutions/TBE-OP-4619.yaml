@@ -9,8 +9,8 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.PPointHomogeneity.not_op4619_of_ch
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  If there is a P-point, in particular under the Continuum Hypothesis, the implication fails
-  in a degenerate case: when κ is larger than the number of P-points, RH(κ) holds vacuously,
+  No, if there is a P-point, in particular under the Continuum Hypothesis, but only in a
+  degenerate case: when κ is larger than the number of P-points, RH(κ) holds vacuously,
   but RH(μ) fails when μ is the number of all P-points. The question for cardinals κ that
   are at most the number of P-points is not answered by this. The question is due to J.
   Steprāns (Open Problems in Topology).

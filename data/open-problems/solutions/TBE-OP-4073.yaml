@@ -9,9 +9,11 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderPoints.not_op4073_of_ch
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  The statement fails if there is a P-point in ℕ*, in particular under the Continuum
-  Hypothesis. A P-point contains a set of density zero, and homeomorphisms of ℕ* map
-  P-points to P-points, so no homeomorphism maps an ultrafilter that contains all sets of
-  density one to a P-point. The argument is due to W. Rudin; see Hart and van Mill, Problems
-  on βℕ (arXiv:2205.11204).
+  No, if there is a P-point in ℕ*, in particular under the Continuum Hypothesis: a P-point
+  contains a set of density zero, and homeomorphisms of ℕ* map P-points to P-points. Hart
+  and van Mill (Problems on βℕ, arXiv:2205.11204, Question 35) record that under CH ℕ* is
+  not covered by nowhere dense P-sets, a theorem of Kunen, van Mill and Mills. They ask
+  for which nowhere dense sets the images do not cover ℕ*; this does not settle whether
+  the images of the set A can consistently cover ℕ*. The same question is asked as
+  TBE-OP-2602.
 points: 30

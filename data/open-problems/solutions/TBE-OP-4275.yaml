@@ -9,9 +9,10 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.SelectiveLimits.op4275_of_ch
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  Under the Continuum Hypothesis there are 2^𝔠 pairwise non-isomorphic selective
-  ultrafilters. They are weak P-points, and their images in ℕ* under functions are again
-  selective and isomorphic to them. The main point is that two countable sets of selective
-  ultrafilters without a common point have disjoint closures. The question is due to V. Saks
-  (Problems from Topology Proceedings); whether the statement can fail is not treated here.
+  Yes, under CH. Under the Continuum Hypothesis there are 2^𝔠 pairwise non-isomorphic
+  selective ultrafilters. They are weak P-points, and their images in ℕ* under functions
+  are again selective and isomorphic to them. The main point is that two countable sets of
+  selective ultrafilters without a common point have disjoint closures. The question is
+  due to V. Saks (Problems from Topology Proceedings); whether the statement can fail is
+  not treated here.
 points: 30

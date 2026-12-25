@@ -1,5 +1,5 @@
 problem_id: TBE-OP-0566
-resolution: consistent
+resolution: literature_resolution
 side: consistent_not
 date: "2026-12-25"
 contributor: "Deklan Webster"
@@ -9,10 +9,12 @@ model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.CoronaCH.not_op0566_of_ch
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 notes: >-
-  Compare the least finitary coarse structure on the natural numbers with the one given by
-  infinitely many blocks of each finite size. Both are metrizable and finitary, and they are
-  not coarsely equivalent. Under the Continuum Hypothesis their Higson coronas are both
-  homeomorphic to ℕ*, by Parovičenko's theorem, so a homeomorphism of Higson coronas need
-  not be induced by a coarse equivalence. That all such coronas in asymptotic dimension 0
-  are homeomorphic under CH is due to I. Protasov.
+  No, under the Continuum Hypothesis. The least finitary coarse structure on ℕ and the one
+  given by infinitely many blocks of each finite size are metrizable and finitary and are
+  not coarsely equivalent, but under CH both Higson coronas are homeomorphic to ℕ*, by
+  Parovičenko's theorem. So a homeomorphism of coronas need not be induced by a coarse
+  equivalence. That the answer is negative under CH is remarked by T. Banakh and I.
+  Protasov (Set-theoretical problems in asymptology, arXiv:2004.01979, Remark 3.8), from
+  W. Rudin's theorem on homeomorphisms of ℕ*. They ask the question under PFA; this does
+  not settle that question, or whether the statement is consistent.
 points: 90
