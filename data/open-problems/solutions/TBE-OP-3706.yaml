@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3706
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DowPorter.not_op3706
+notes: >-
+  There is an R-closed space, due to A. Dow and J. Porter, such that every coarser regular
+  T₁ topology on it has a strictly coarser regular T₁ topology. So there is no coarser
+  minimal regular topology at all. The variant that asks for uniqueness when a coarser
+  minimal regular topology exists is not answered by this example.
+points: 60

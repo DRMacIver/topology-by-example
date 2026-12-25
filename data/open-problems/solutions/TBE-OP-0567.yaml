@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0567
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoronaCH.not_op0567_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Compare the least finitary coarse structure on the natural numbers with the one given by
+  infinitely many blocks of each finite size. Both are metrizable and finitary, and they are
+  not coarsely equivalent. Under the Continuum Hypothesis their Higson coronas are both
+  homeomorphic to ℕ*, by Parovičenko's theorem. That all such coronas in asymptotic
+  dimension 0 are homeomorphic under CH is due to I. Protasov.
+points: 90

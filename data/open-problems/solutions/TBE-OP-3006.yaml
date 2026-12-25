@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3006
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrbitFibre.op3006_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a P-point in ℕ*. For every countable group G of
+  permutations of the natural numbers the fibre of a P-point p in the Higson corona of the
+  coarse structure of G is the closure of the orbit of p, a fact stated by T. Banakh and I.
+  Protasov (Set-theoretical problems in asymptology). Whether the statement can fail is not
+  treated here.
+points: 30

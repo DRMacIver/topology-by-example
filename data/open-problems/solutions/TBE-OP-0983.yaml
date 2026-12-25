@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0983
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Subuniform.op0983
+notes: >-
+  Let U_α(κ) be the space of the ultrafilters on κ all of whose members have size at least
+  α. If α < κ and β < μ, and U_α(κ) and U_β(μ) are homeomorphic, then κ = μ and α = β. The
+  proof represents isomorphisms of the corresponding quotients of power set algebras by
+  relations. The question is W. W. Comfort's Problem C6 in Problems from Topology
+  Proceedings; for α = β = ω the statement is contained in a theorem of Balcar and
+  Frankiewicz.
+points: 60

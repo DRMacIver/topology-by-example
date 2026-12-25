@@ -1,0 +1,32 @@
+problem_id: TBE-OP-3764
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ManyAccumulationPoints.op3764_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      A compact space in which every countably infinite discrete set has at least two
+      accumulation points has no nontrivial convergent sequence. So the accumulation points of
+      such a set form an infinite compact space with at least 2^ℵ₁ points, by the theorem of
+      Čech and Pospíšil. Under the Continuum Hypothesis this number is 2^𝔠.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ManyAccumulationPoints.not_op3764
+    forcing_declaration: TopologyByExample.Forcing.model9SplittingAleph1AndPowerAleph1ConsistentWithZFC
+    notes: >-
+      If 𝔰 = ℵ₁ and 2^ℵ₁ = 𝔠, which is consistent with ZFC, then there is an infinite compact
+      Hausdorff space of size 𝔠 without nontrivial convergent sequences, due to V. V. Fedorčuk.
+      In this space every countably infinite discrete set has at least two accumulation points,
+      but there are only 𝔠 points in all.
+    points: 30

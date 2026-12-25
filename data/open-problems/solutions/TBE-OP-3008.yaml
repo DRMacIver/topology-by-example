@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3008
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HigsonImage.op3008
+notes: >-
+  A system of finite blocks defines a metrizable finitary coarse structure on the natural
+  numbers. Free ultrafilters that concentrate on the blocks in the same way are not
+  separated by slowly oscillating functions. Kunen's construction gives a weak P-point above
+  a limit of countably many ultrafilters of blocks, and its image in the Higson corona is in
+  the closure of a countable set of other points. The question is due to T. Banakh and I.
+  Protasov (Set-theoretical problems in asymptology).
+points: 60

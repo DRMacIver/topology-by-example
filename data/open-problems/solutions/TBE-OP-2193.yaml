@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2193
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BasicHomogeneity.op2193
+notes: >-
+  Every Hausdorff real topological vector space has a base of open sets any two of which are
+  mapped onto each other by a homeomorphism of the space onto itself. If some neighbourhood
+  of 0 contains no line, translates of open unit balls of gauges form such a base. Otherwise
+  one uses the images of an open half space, defined by a coordinate that is in general not
+  linear, and an explicit homeomorphism of the half space onto a set close to a small line.
+  The question is due to M. Matveev, and the locally convex case is credited to S. Shkarin
+  (see Open Problems in Topology II, Chapter 67).
+points: 60

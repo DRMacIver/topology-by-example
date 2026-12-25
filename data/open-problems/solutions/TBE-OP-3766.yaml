@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3766
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BetaNatOperators.op3766_of_eq
+forcing_declaration: TopologyByExample.Forcing.pseudoIntersectionNumberEqContinuumIndependentOfZFC
+notes: >-
+  If 𝔭 = 𝔠, then the cardinals ncs and gr are both equal to 𝔭. The space of ultrafilters on
+  the natural numbers has weight 𝔠, the Grothendieck property and no nontrivial convergent
+  sequences, and an infinite compact space without such sequences has weight at least the
+  splitting number, which is at least 𝔭. Whether the two cardinals can differ is not treated
+  here.
+points: 30

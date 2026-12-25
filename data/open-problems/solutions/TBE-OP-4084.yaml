@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4084
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PPointHomogeneity.op4084_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis homeomorphisms of pairwise disjoint clopen subsets of ℕ*
+  onto themselves extend to a homeomorphism of ℕ*. The proof is a back-and-forth argument of
+  length ω₁ that respects the given homeomorphisms on the pieces. The question is due to J.
+  Steprāns (Open Problems in Topology).
+points: 30

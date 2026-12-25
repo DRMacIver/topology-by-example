@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3047
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinFans.not_op3047_of_souslinTree
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+notes: >-
+  If there is a Souslin tree, there is a counterexample: take the tree topology, attach to
+  each node on a successor level ℵ₁ isolated points converging to it, and form the one-point
+  compactification. If the set of G_δ-points were Čech-complete, the nodes on successor
+  levels would form a countable union of closed sets of nodes, which is impossible. The
+  question is due to V. V. Tkachuk. Whether the statement is consistent, or refutable in
+  ZFC, is not settled here.
+points: 30

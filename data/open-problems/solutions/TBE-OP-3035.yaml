@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3035
+resolution: literature_resolution
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialOrders.op3035_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there are scattered compact Hausdorff sequential spaces of
+  every sequential order up to ω₁, in particular of orders greater than 2. For countable
+  successor orders one starts with a well-founded tree and adds limits for all countable
+  sets in ω₁ steps. The result is due to A. Baškirov (1974) and V. Kannan (1979). The
+  question asks for a proof in ZFC, which is not given here.
+points: 30

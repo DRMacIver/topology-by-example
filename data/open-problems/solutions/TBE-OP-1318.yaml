@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1318
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongGamma.op1318
+notes: >-
+  Player ONE has no winning strategy in the game that corresponds to the selection property
+  of strong γ-sets. A strategy of ONE is a tree of open sets, and the selection property is
+  applied twice: first to bound the positions that can occur, and then to choose for each
+  inning a finite set to be used by TWO in a whole block of innings. The question is due to
+  B. Tsaban (Topology Appl. 153 (2005)).
+points: 60

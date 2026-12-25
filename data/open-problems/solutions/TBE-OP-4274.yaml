@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4274
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SelectiveLimits.op4274_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there are 2^𝔠 pairwise non-isomorphic selective
+  ultrafilters. If a point of ℕ* is a limit along each of two selective ultrafilters of
+  sequences of points different from it, then the two ultrafilters are isomorphic, so the
+  limit sets are pairwise disjoint. The question is due to V. Saks (Problems from Topology
+  Proceedings); whether the statement can fail is not treated here.
+points: 30

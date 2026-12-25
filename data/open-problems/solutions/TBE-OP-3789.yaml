@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3789
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SingletonChain.op3789_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  An infinite compact Hausdorff space contains the closure of a countable infinite set, and
+  in this closure every point has a neighbourhood base of at most 𝔠 closed sets. Under the
+  Continuum Hypothesis the intersections of the initial segments of such a base at a
+  non-isolated point form a decreasing family of length ω or ω₁ whose intersection is one
+  point.
+points: 30

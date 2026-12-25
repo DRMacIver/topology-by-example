@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3394
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenUltrafilterAssignment.op3394
+notes: >-
+  The space is obtained from 2^(ω₂) × 2^(ω₁) × ℕ by adding the points of ω₁ and one point ∞.
+  The closure of every neighbourhood of ∞ contains all but countably many points of ω₁, so
+  the space is H-Lindelöf. If an open ultrafilter converging to x is chosen for every x in
+  ω₁, then some neighbourhood of ∞ belongs to none of them, and a suitable open cover has no
+  countable subfamily that meets all the chosen ultrafilters. This answers the second part
+  of a question of A. Bella.
+points: 60
