@@ -25,8 +25,9 @@ block. As the first block may contain any finite set of coordinates, `h` is a li
 members of `N`.
 
 V. Uspenskij (*On subgroups of minimal topological groups*, arXiv:math/0004119) records that this
-group is known to be simple; that result is not used here. The statement is a criterion related to a
-question of Glasner and Megrelishvili, which is not itself settled here.
+group is known to be simple; that result is not used here. E. Glasner and M. Megrelishvili ask
+whether the group is reflexively trivial, and note that it is enough to show that it is
+topologically simple. That deduction is not formalised here.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.

@@ -12,8 +12,8 @@ notes: >-
   The Proper Forcing Axiom implies a positive answer, so a positive answer is consistent
   relative to a supercompact cardinal. The axiom is used only through Todorčević's theorem
   that regular spaces of countable spread are hereditarily Lindelöf. If all closed
-  subspaces of X^ω are separable, then all finite powers of X have countable spread and
-  are hereditarily Lindelöf. The same then holds for C_p(X), so C_p(C_p(X)) is
-  hereditarily separable. Positive answers under the axiom SA were known to the source of
-  the question. Whether a negative answer is consistent is not settled here.
+  subspaces of X^ω are separable, then all finite powers of X have countable spread, and
+  under the axiom they are hereditarily Lindelöf. The same then holds for C_p(X), so
+  C_p(C_p(X)) is hereditarily separable. Positive answers under the axiom SA were known to
+  the source of the question. Whether a negative answer is consistent is not settled here.
 points: 30

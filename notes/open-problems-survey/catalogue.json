@@ -35784,7 +35784,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 6.16, p. 432",
       "axioms_or_forcing_note": "ZFC open; would follow immediately if Homeo([0, 1]^omega) were topologically simple.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Topological simplicity of the group is now proved (TBE-OP-0837), and Glasner and Megrelishvili note that it is enough for a positive answer. The deduction, which also uses that Homeo_+([0,1]) is reflexively trivial, is not formalised here.",
       "rank": 1148,
       "id": "TBE-OP-1148"
     },
@@ -56496,7 +56496,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Glasner & Megrelishvili, Representations of Dynamical Systems on Banach Spaces, Question 10.11, p. 459",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Follows if Homeo([0,1]^N) is topologically simple since it contains Homeo_+([0,1]); remains open.",
+      "status_notes": "Follows if Homeo([0,1]^N) is topologically simple since it contains Homeo_+([0,1]). Topological simplicity is now proved (TBE-OP-0837); the deduction is not formalised here.",
       "rank": 1879,
       "id": "TBE-OP-1879"
     },

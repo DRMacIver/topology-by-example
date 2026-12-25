@@ -13,8 +13,8 @@ awards:
       The Proper Forcing Axiom implies a positive answer, so a positive answer is consistent
       relative to a supercompact cardinal. The axiom is used only through Todorčević's theorem
       that regular spaces of countable spread are hereditarily Lindelöf. If C_p(X) has
-      countable spread, then all finite powers of X, and then all finite powers of C_p(X), are
-      hereditarily Lindelöf.
+      countable spread, then under the axiom all finite powers of X, and then all finite
+      powers of C_p(X), are hereditarily Lindelöf.
     points: 60
   - resolution: consistent
     side: consistent_not
