@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4709
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JoinDim.op4709
+notes: >-
+  Every partial map to the join is controlled by a partial map to the first factor;
+  infinitely many closed extensions of the latter are assigned to it and the ordinal ranks
+  are compared.
+points: 20

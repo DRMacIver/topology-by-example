@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4714
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalKernel.op4714
+notes: >-
+  For a limit ordinal α < τ⁺ there is a universal space for the class of T₀-spaces of weight
+  at most τ all of whose points have dimension less than α. The well-ordered set of type α
+  with the topology of upper sets belongs to the class and gives the lower bound for the
+  transfinite dimension of the universal space.
+points: 20

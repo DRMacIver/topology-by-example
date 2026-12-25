@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2506
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Bundle.op2506
+notes: >-
+  The base X is the product of the one-point compactifications of an uncountable discrete
+  space and of the natural numbers without its corner, and the fibre F is the Cantor set.
+  The base is covered by two open sets whose intersection is discrete, so the transition
+  homeomorphisms can be prescribed freely. They are chosen so that a map of the Cantor set
+  onto the interval extends to the total space Y. Then dim X = dim F = 0 and dim Y ≥ 1.
+points: 60

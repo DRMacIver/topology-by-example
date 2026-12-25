@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2510
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EberleinDouble.op2510
+notes: >-
+  A first-countable Eberlein compactum with dim 1 and ind >= 2: the product of the Cantor
+  set and a compactum, with clopen copies of the pseudo-arc attached along an open map with
+  nondegenerate continua as fibres.
+points: 60

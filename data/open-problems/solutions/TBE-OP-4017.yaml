@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4017
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallDegree.op4017
+notes: >-
+  There is a compact Hausdorff space with small inductive dimension at most two whose
+  Brouwer Dimensionsgrad is greater than two. Two closed sets of a compact metrizable
+  quotient of the interval cannot be separated without separating the points of some fibre
+  in a prescribed way. To the product of this quotient and the interval, many sequences of
+  bridges are glued; the bridges of one sequence converge to a copy of a compact space of
+  Dimensionsgrad two which is the union of two closed connected sets of large inductive
+  dimension one. A closed set which cuts between the two given sets contains a copy of the
+  square or of that space.
+points: 60

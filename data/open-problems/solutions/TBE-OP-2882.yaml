@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2882
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PointRemainder.op2882
+notes: >-
+  The example is a nonmetrizable surface, a twisted long plane, on which every continuous
+  real function is constant outside a compact set. So its Stone-Čech remainder has at most
+  one point and is not a nondegenerate continuum. The statement here does not require
+  manifolds to be metrizable; for metrizable manifolds, which the source probably means, the
+  question is not settled by this example.
+points: 60

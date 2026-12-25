@@ -1,0 +1,30 @@
+problem_id: TBE-OP-4783
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.op4783_of_gch
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    notes: >-
+      Alexandroff T₀-spaces correspond to partially ordered sets. Under the Generalized
+      Continuum Hypothesis there are universal partial orders on the initial segments of a
+      cardinal, and they give the universal Alexandroff spaces for all weights and dimensions.
+    points: 10
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.AlexandroffUniversal.not_op4783
+    forcing_declaration: TopologyByExample.Forcing.CohenEvade.consistent
+    notes: >-
+      In the model obtained by adding ℵ₂ Cohen reals, no partially ordered set of size ℵ₁
+      contains copies of all partially ordered sets of size ℵ₁ and height 2. So there is no
+      universal Alexandroff T₀-space for weight ℵ₁ in this model.
+    points: 10

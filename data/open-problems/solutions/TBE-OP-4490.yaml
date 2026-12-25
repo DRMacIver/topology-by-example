@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4490
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EfdClass.op4490
+notes: >-
+  If a join K*L is an absolute extensor for X, then partial maps to K extend off closed sets
+  for which L is an absolute extensor; enlargement and countable sum theorems bound dim X,
+  and iterated joins follow by induction.
+points: 60

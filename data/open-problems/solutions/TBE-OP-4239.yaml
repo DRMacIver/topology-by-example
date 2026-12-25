@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4239
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CircleExtensor.op4239
+notes: >-
+  Take the circle L and the unit interval for both factors. The circle is an absolute
+  extensor for the interval but not for the square, so the transfinite dimension modulo L is
+  0 for the interval and positive for the square, and the product inequality fails.
+points: 60

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4614
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalPairs.op4614
+notes: >-
+  A factorization theorem of Mardešić type is applied to the disjoint sum of a set of
+  representatives of all pairs (Q, X) with X a Tychonoff space of bounded weight and bounded
+  relative dimension. The factor contains a copy of every such pair, and it is compact.
+points: 20

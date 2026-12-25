@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4217
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FourDims.op4217
+notes: >-
+  There is a compact Hausdorff space with dim = 1, Dg = 2, ind = 3 and finite Ind > 3. It is
+  the sum of two spaces: the interval with plane grids attached along convergent sequences
+  (dim 1, Dg 2), and the quotient of a space with small and large large inductive dimension
+  in which one of two closed sets, all of whose mutual partitions have large dimension, is
+  collapsed to a point (Dg 1, ind 3, Ind larger and finite).
+points: 60

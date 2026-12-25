@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1647
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenCurve.op1647
+notes: >-
+  Refuted with k = 0 and d = 1. There is an open light map from a one-dimensional metrizable
+  compactum onto the square. Every map from the square to a space of covering dimension at
+  most one has a fibre containing a nondegenerate continuum, and this obstructs the required
+  factorization.
+points: 60

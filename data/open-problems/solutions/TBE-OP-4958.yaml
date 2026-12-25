@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4958
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalCube.op4958
+notes: >-
+  The space is a Tychonoff scattered space. It consists of isolated points over the product
+  of a large ordinal and the square, together with one limit point at each level, coloured
+  by the cofinality of the level. It has a well-order with clopen initial segments, so the
+  least element of a closed set is a continuous selection, and its small inductive dimension
+  is at least 2. Changing the selection at sets that contain a given isolated point makes
+  the set of its values at the whole space dense.
+points: 60

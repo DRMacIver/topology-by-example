@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4773
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoundedKernel.op4773
+notes: >-
+  The counterexample has small inductive dimension 0, weight at most the continuum and
+  countable dimensional kernel. For each ultrafilter on the natural numbers there is a
+  countable zero-dimensional space with one limit point. These spaces cannot all embed in
+  one countable space, because there are only continuum many maps between countable sets and
+  an embedding determines the ultrafilter.
+points: 20

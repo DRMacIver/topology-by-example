@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3656
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AlternatingCover.op3656
+notes: >-
+  The statement here allows a sequence of closed sets with repetitions. If two proper closed
+  sets cover a continuum, alternating between them gives a union of pairwise intersections
+  equal to the whole continuum, which has one component. So no nondegenerate continuum
+  satisfies the condition, and the pseudo-arc is a counterexample. The version in which
+  repetitions are excluded is not settled by this argument.
+points: 60
