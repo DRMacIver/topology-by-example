@@ -10,7 +10,9 @@ notes: >-
   No. There is a first-countable Eberlein compactum with dim = 1 and ind ≥ 2. Take an open
   map l of the pseudo-arc P onto a nondegenerate metrizable continuum K whose fibres are
   nondegenerate continua, and let S be the Cantor set. The space consists of S × K and,
-  for every s in S, a clopen copy of P attached to S × K along the map p ↦ (s, l(p)). An
-  open set with zero-dimensional boundary that separates points of some {s} × K would, for
-  a suitable s, contain a whole fibre of l in its boundary, which is impossible.
+  for every s in S, a clopen copy of P attached to S × K along the map p ↦ (s, l(p)).
+  Suppose that an open set V with zero-dimensional boundary contains a point of some {s} ×
+  K and that its closure does not contain all of {s} × K. Then for a suitable t in S the
+  boundary of V contains a whole fibre of l in the copy of P with index t. This is
+  impossible, because the fibre is a nondegenerate continuum.
 points: 60

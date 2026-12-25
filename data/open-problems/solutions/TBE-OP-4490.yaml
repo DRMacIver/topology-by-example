@@ -12,6 +12,6 @@ notes: >-
   absolute extensor for a compact metrizable space X, then countably many partial maps to
   K extend to the complements of closed sets for which L is an absolute extensor. The
   covering dimensions of these sets are bounded, and K is an absolute extensor for the
-  closed sets in the complement of their union. A countable sum theorem then bounds dim X,
-  and iterated joins follow by induction.
+  closed sets in the complement of their union. By an enlargement theorem and the
+  countable sum theorem, dim X is finite, and iterated joins follow by induction.
 points: 60

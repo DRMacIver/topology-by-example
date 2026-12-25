@@ -13,8 +13,8 @@ notes: >-
   under joins, and the circle is the join of two two-point spaces. The circle is
   connected, so all normal spaces of covering dimension at most 1 have finite large
   inductive dimension modulo the circle, and some of them have infinite large inductive
-  dimension. Both facts are due to V. V. Fedorchuk: all spheres are in efd-C (Mat. Vesnik
-  61 (2009) 25-52, Proposition 6.12), and the I-polyhedra are exactly the disconnected
-  compact polyhedra (Topology Appl. 158 (2011) 1493-1502, known here only from its
-  review).
+  dimension. The two results that give the answer are due to V. V. Fedorchuk: all spheres
+  are in efd-C (Mat. Vesnik 61 (2009) 25-52, Proposition 6.12), and the I-polyhedra are
+  exactly the disconnected compact polyhedra (Topology Appl. 158 (2011) 1493-1502, known
+  here only from its review).
 points: 20
