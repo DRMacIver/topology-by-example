@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4332
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompleteCoarsening.op4332
+notes: >-
+  The space consists of the finite binary words together with a suitable set A of infinite
+  words. It is locally compact, separable and submetrizable. The set A is chosen by a
+  recursion of length continuum that defeats every metric on the finite words, so there is
+  no coarser completely metrizable topology. The question is Borges's Problem B31 in
+  Problems from Topology Proceedings, in the form in which the preimage of the unit is a G_δ
+  set in the Stone-Čech compactification.
+points: 60

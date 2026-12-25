@@ -1,0 +1,25 @@
+problem_id: TBE-OP-2999
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EventuallyDifferent.op2999_not_of_axL
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+notes: >-
+  Under V = L there are no such cardinal and ultrafilter, for uniform or other ultrafilters.
+  By diamond-star there are more than aleph_1 functions from omega_1 to the natural numbers
+  any two of which agree at only countably many places. Suppose that the Archimedean
+  quotient has size c = aleph_1. Composing with the factorial function shows that the
+  ultrapower of the natural numbers has size at most aleph_1. Hence every function from the
+  index set to omega_1 is bounded on a set of the ultrafilter, since otherwise composing it
+  with the functions above would give too many classes. By CH the same holds for real
+  functions after identifying the reals with omega_1, so the ultrapower of the reals has
+  size at most aleph_1 times that of the ultrapower of the natural numbers, which is
+  aleph_1. The failure under V = L also follows from Donder's theorem that all uniform
+  ultrafilters are then regular (Regularity of ultrafilters and the core model, Israel J.
+  Math. 63, 1988); the argument here does not use it. Only this direction is proved. The
+  consistency of a positive answer needs large cardinals and is not treated.
+points: 30

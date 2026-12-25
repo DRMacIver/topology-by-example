@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4336
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenCompact.op4336
+notes: >-
+  Let Y consist of the sequences x of natural numbers and, for each finite string s, a
+  sequence of isolated points q(s,j) converging to a point p(s); neighbourhoods of x contain
+  p(x|m) and q(x|m,j) for j ≥ x(m) and all large m. By a Baire category argument Y is not a
+  γ-space. Splitting each p(s) into a convergent sequence gives a quasi-metrizable space
+  with an orthobase and an open compact map onto Y. So open compact maps do not preserve
+  γ-spaces.
+points: 60

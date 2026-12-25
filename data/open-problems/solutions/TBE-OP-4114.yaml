@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4114
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StarImages.op4114
+notes: >-
+  For each n let D be the set of points whose fibres meet infinitely many members of the
+  n-th hereditarily closure-preserving family. It is σ-closed discrete, by induction on the
+  cardinality of its subsets with increasing chains of small closed sets. Outside these sets
+  each fibre meets countably many members of the network, so its closed discrete subsets are
+  countable. The question is Lin's Question 8 in Chapter 68 of Open Problems in Topology II.
+points: 60

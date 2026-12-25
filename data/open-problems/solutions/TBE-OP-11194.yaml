@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11194
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FanReflection.op11194_of_separationReflects
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FanReflection.separationReflectsConsistent
+notes: >-
+  In the extension of a model with a supercompact cardinal κ by 2^κ Cohen reals the
+  countable power of the real cofinite fan has tightness less than the continuum. In this
+  model the separation of systems of points of a plane by sets with finite horizontal
+  sections reflects to subsystems of size at most κ, which bounds the tightness by κ,
+  because a box neighbourhood of the vertex corresponds to a set with finite sections. The
+  consistency is relative to that of a supercompact cardinal; whether a large cardinal is
+  needed is not treated here.
+points: 360
