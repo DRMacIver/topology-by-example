@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0594
+resolution: literature_resolution
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakBaseNetwork.op0594_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a locally compact space of the kind constructed by
+  Jakovlev, whose points have ranks in ℕ and in which closed sets of bounded rank are
+  compact. Its one-point compactification is weakly first countable but not first countable.
+  That such compacta exist under CH is known; the proof here uses its own recursion of
+  length ω₁.
+points: 90

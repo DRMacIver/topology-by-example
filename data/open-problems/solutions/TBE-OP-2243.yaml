@@ -1,0 +1,30 @@
+problem_id: TBE-OP-2243
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MonotoneDualCountability.op2243_of_bounding
+    forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+    notes: >-
+      If 𝔟 > ℵ₁, which is consistent with ZFC, then every monotonically dually countable T₁
+      space is Menger, because a monotone operator with countable values reflects to a set of at
+      most ℵ₁ points. By a theorem of Aurichi, Menger spaces are D-spaces.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MonotoneDualCountability.op2243_not
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      There is a Lindelöf space with at most continuum many points that is not a D-space (after
+      Tsaban, arXiv:2609.08039). Under the Continuum Hypothesis it has at most ℵ₁ points and is
+      therefore monotonically dually countable.
+    points: 30
