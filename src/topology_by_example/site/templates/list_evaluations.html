@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Evaluations{% endblock %}
+{% block main %}
+<h1>Topology by Example — Evaluations</h1>
+<p>Versioned, immutable evaluation datasets mined from the Lean-verified topology knowledge base. Each release is published as a deterministic, checksum-verified <code>.tar.gz</code> archive containing clean problem statements, machine-readable schemas, and Lean 4 formal statements — without internal mining diagnostics, certificates, or audit ratings.</p>
+
+<ol class="study-overview">
+{% for ds in site.evaluations_newest_first %}
+  <li class="study-card" id="eval-{{ ds.slug }}">
+    <h2 id="eval-{{ ds.slug }}-h"><a href="{{ root }}{{ ds.page_href }}">{{ ds.title }}</a></h2>
+    <p class="study-props">
+      <strong>{{ ds.slug }}</strong> · Version {{ ds.version }} · {{ ds.date }}
+      {% if ds.zero_shadow %} · Zero shadow theory{% endif %}
+      {% if ds.tarball_href %} · <a href="{{ root }}{{ ds.tarball_href }}"><strong>Download .tar.gz</strong></a>{% endif %}
+      · <a href="{{ root }}{{ ds.bib_href }}">BibTeX</a>
+    </p>
+    <p>{{ ds.summary }}</p>
+  </li>
+{% endfor %}
+</ol>
+{% endblock %}

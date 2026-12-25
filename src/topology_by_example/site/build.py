@@ -40,6 +40,7 @@ from jinja2.runtime import Context
 from markupsafe import Markup, escape
 
 from .. import REPO_ROOT, SOURCES_DIR, _query
+from ..evaluations import EvaluationDataset, discover_evaluations
 from ..journal import JournalPaper, discover_journal_papers
 from ..content import space_requirements
 from ..content import (
@@ -372,6 +373,7 @@ NAV_GROUPS = (
                   ("problems/resolved/index.html", "Resolved log", "resolved"),
                   ("problems/faq.html", "Agent FAQ", "faq"))),
     ("Research", (("journal/index.html", "Journal", "journal"),
+                  ("evaluations/index.html", "Evaluations", "evaluation"),
                   ("monographs/index.html", "Monographs", "slice"),
                   ("axioms/index.html", "Axioms beyond ZFC", "axiom"), ("lean/index.html", "The Lean library", None))),
     ("About", (("about.html", "About this site", None), ("bibliography.html", "Bibliography", "bibliography"),
@@ -493,6 +495,9 @@ class SiteConfig:
     #: directory holding journal articles (``journal/<NNNNN>-<slug>/paper.yaml``);
     #: ``"auto"`` uses ``repo_root / "journal"`` for the repository's own ``content/``
     journal_dir: Path | str | None = "auto"
+    #: directory holding evaluation datasets (``evaluations/<slug>/dataset.yaml``);
+    #: ``"auto"`` uses ``repo_root / "evaluations"`` for the repository's own ``content/``
+    evaluations_dir: Path | str | None = "auto"
     #: path to the formalized open-problems catalogue JSON (``"auto"`` loads
     #: ``notes/open-problems-survey/catalogue.json`` for the repository's own ``content/``)
     open_problems_catalogue: Path | str | None = "auto"
@@ -894,6 +899,17 @@ class Site:
                 raise SiteError(f"journal directory not found: {j_dir_cfg}")
         if j_dir is not None:
             self.journal_papers = discover_journal_papers(j_dir, require_pdfs=False)
+        self.evaluation_datasets: list[EvaluationDataset] = []
+        e_dir_cfg = config.evaluations_dir
+        if e_dir_cfg == "auto":
+            candidate_e = repo_root.resolve() / "evaluations"
+            e_dir = candidate_e if (c.root.resolve() == CONTENT_DIR.resolve() and candidate_e.is_dir()) else None
+        else:
+            e_dir = Path(e_dir_cfg).resolve() if e_dir_cfg is not None else None
+            if e_dir is not None and not e_dir.is_dir():
+                raise SiteError(f"evaluations directory not found: {e_dir_cfg}")
+        if e_dir is not None:
+            self.evaluation_datasets = discover_evaluations(e_dir, require_tarballs=False)
         pdf_dir: Path | None = None
         if config.monographs_dir is not None:
             pdf_dir = Path(config.monographs_dir).resolve()
@@ -5363,6 +5379,14 @@ class Site:
     def journal_papers_newest_first(self) -> list[JournalPaper]:
         return sorted(self.journal_papers, key=lambda p: (p.date, int(p.number)), reverse=True)
 
+    @property
+    def evaluations_newest_first(self) -> list[EvaluationDataset]:
+        return sorted(self.evaluation_datasets, key=lambda d: (d.date, d.slug), reverse=True)
+
+    def evaluation_page_body(self, ds: EvaluationDataset, root: str) -> Markup:
+        text = ds.page_md.read_text(encoding="utf-8")
+        return self.body(text, ds.page_md, root)
+
     def _link_open_problems(self, rendered: Markup, root: str) -> Markup:
         if self.catalogue is None or "TBE-OP-" not in rendered:
             return rendered
@@ -6394,10 +6418,14 @@ class Site:
                     continue
                 if kind == "journal" and not self.journal_papers:
                     continue
+                if kind == "evaluation" and not self.evaluation_datasets:
+                    continue
                 if kind in catalogue_only and self.catalogue is None:
                     continue
                 if kind == "journal":
                     children = [(p.page_href, f"{p.id}: {p.short_title}") for p in self.journal_papers_newest_first]
+                elif kind == "evaluation":
+                    children = [(d.page_href, d.short_title) for d in self.evaluations_newest_first]
                 elif kind == "slice":
                     if self.monographs:
                         children = [(m.page_href, m.short_title) for m in self.monographs if m.page_href]
@@ -6415,6 +6443,8 @@ class Site:
                     children = []
                 if kind == "journal":
                     count = len(self.journal_papers)
+                elif kind == "evaluation":
+                    count = len(self.evaluation_datasets)
                 elif kind == "slice":
                     count = len(self.monographs) if self.monographs else len(self.c.slices)
                 elif kind == "glossary":
@@ -8313,6 +8343,10 @@ class Site:
             specs.append(("journal/index.html", "list_journal.html", dict))
             for paper in self.journal_papers:
                 specs.append((paper.page_href, "journal_paper.html", functools.partial(dict, paper=paper)))
+        if self.evaluation_datasets:
+            specs.append(("evaluations/index.html", "list_evaluations.html", dict))
+            for ds in self.evaluation_datasets:
+                specs.append((ds.page_href, "evaluation_dataset.html", functools.partial(dict, eval_ds=ds)))
         for mono in self.standalone_monographs:
             if mono.page_href:
                 specs.append((mono.page_href, "monograph.html", functools.partial(dict, mono=mono)))
@@ -8756,6 +8790,20 @@ class Site:
             (out / "journal" / "topology-by-example.bib").write_text(
                 "\n".join(all_bib_parts), encoding="utf-8"
             )
+        if self.evaluation_datasets:
+            for ds in self.evaluation_datasets:
+                bib_dst = out / ds.bib_href
+                bib_dst.parent.mkdir(parents=True, exist_ok=True)
+                bib_dst.write_text(ds.bibtex(), encoding="utf-8")
+                for rel in ds.versions:
+                    rel_bib_dst = out / rel.bib_href
+                    rel_bib_dst.parent.mkdir(parents=True, exist_ok=True)
+                    rel_bib_dst.write_text(
+                        ds.bibtex(version=rel.version, date=rel.date),
+                        encoding="utf-8",
+                    )
+                    if rel.tarball_src is not None:
+                        copy_pairs.append((str(rel.tarball_src), str(out / rel.tarball_href)))
         if copy_pairs:
             if copy_files is not None:
                 copy_files(copy_pairs)

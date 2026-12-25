@@ -1,0 +1,16 @@
+[package]
+name = "tbe-frontier"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Frontier mining, operator reachability DAG, Dilworth antichains, shadow theory, and diverse evaluation dataset toolkit for Topology by Example."
+
+[dependencies]
+bincode = "1"
+blake3 = "1"
+rayon = "1"
+rustc-hash = "2"
+serde.workspace = true
+serde_json.workspace = true
+tbe-query-core = { path = "../tbe-query-core" }
+thiserror.workspace = true

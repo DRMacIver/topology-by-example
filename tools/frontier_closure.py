@@ -880,6 +880,68 @@ def normalize_nontrivial(
     return norm_lits, conds
 
 
+def pack_equiv3_queries(
+    q2_list: list[tuple[int, int]],
+    q3_list: list[tuple[int, int, int]],
+    props: list[str],
+    solver: Glucose4,
+    content: Content,
+    meta: dict,
+) -> bytes:
+    """Pack size-2 and size-3 queries and their propagated ``State`` structs for C ``equiv3``."""
+    n_props = len(props)
+    prop_idx = {p: i for i, p in enumerate(props)}
+    _w, _nw_lits, nw, _lit_last_mask, last_mask = state_layout(n_props)
+    n2, n3 = len(q2_list), len(q3_list)
+    n = n2 + n3
+
+    cond_names: list[str] = list(meta.get("conds") or sorted(content.conditions))
+    cond_sets: list[list[str]] = list(meta.get("condition_sets") or [])
+    cond_lookup: dict[frozenset[str], int] = {frozenset(cs): idx for idx, cs in enumerate(cond_sets)}
+    cond_triggers: list[tuple[str, int]] = []
+    for cid in cond_names:
+        cdef = content.conditions.get(cid)
+        if cdef is None:
+            continue
+        for pid, pos in getattr(cdef, "implied_by", ()):
+            pi = prop_idx.get(pid)
+            if pi is not None:
+                cond_triggers.append((cid, (2 * pi) if pos else (2 * pi + 1)))
+
+    def to_sat(lit: int) -> int:
+        v = (lit >> 1) + 1
+        return v if (lit & 1) == 0 else -v
+
+    buf = bytearray(struct.pack("<3I", n, n2, n3))
+    for t in q2_list:
+        buf.extend(struct.pack("<2H", *t))
+    for t in q3_list:
+        buf.extend(struct.pack("<3H", *t))
+    for t in (*q2_list, *q3_list):
+        assump = [to_sat(lit) for lit in t]
+        ok, prop_lits = solver.propagate(assumptions=assump)
+        if not ok:
+            raise ValueError(f"Query {t} is UNSAT when packing equiv3 states")
+        bits = 0
+        for sl in prop_lits:
+            pidx = abs(sl) - 1
+            if 0 <= pidx < n_props:
+                bits |= 1 << (2 * pidx if sl > 0 else 2 * pidx + 1)
+        implied = {cid for cid, lbit in cond_triggers if (bits >> lbit) & 1}
+        if "nontrivial" in implied:
+            implied.add("nonempty")
+        if cond_lookup:
+            cm = cond_lookup.get(frozenset(implied), 0)
+        elif len(cond_names) <= 4:
+            cm = sum(1 << i for i, cid in enumerate(cond_names) if cid in implied)
+        else:
+            cm = 0
+        ws = int_to_u64s(bits, nw)
+        ws[nw - 1] = (ws[nw - 1] & last_mask) | ((cm & CM_MASK) << CM_SHIFT)
+        buf.extend(struct.pack(f"<{nw}Q", *ws))
+    return bytes(buf)
+
+
 def run_cluster(
     work_dir: Path,
     preset: str,
@@ -1024,21 +1086,16 @@ def run_cluster(
     for s in ref_solvers.values():
         s.delete()
 
-    # Write queries.bin and run C engine op_equiv
+    # Write queries.bin (with packed propagated State structs) and run C engine equiv3
     n2, n3 = len(q2_list), len(q3_list)
     n = n2 + n3
     q_path = work_dir / "queries.bin"
     e_path = work_dir / "edges.bin"
-    q_buf = bytearray(struct.pack("<3I", n, n2, n3))
-    for t in q2_list:
-        q_buf.extend(struct.pack("<2H", *t))
-    for t in q3_list:
-        q_buf.extend(struct.pack("<3H", *t))
-    q_path.write_bytes(q_buf)
+    q_path.write_bytes(pack_equiv3_queries(q2_list, q3_list, props, solver, content, meta))
 
     _run_cmd([
-        str(eng), str(data_path), "op_equiv",
-        str(work_dir / "d0_states.bin"), str(q_path), str(e_path), str(threads),
+        str(eng), str(data_path), "equiv3",
+        str(q_path), str(e_path), str(threads),
     ])
 
     raw_e = e_path.read_bytes()

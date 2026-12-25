@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}{{ eval_ds.short_title }} — Evaluations{% endblock %}
+{% block main %}
+{{ m.crumb("evaluations/index.html", "Evaluations") }}
+<h1>{{ eval_ds.title }}</h1>
+<p class="monograph-meta">
+  <strong>{{ eval_ds.slug }}</strong> · Version {{ eval_ds.version }} · {{ eval_ds.date }}
+  {% if eval_ds.zero_shadow %} · Zero shadow theory{% endif %}
+  {% if eval_ds.tarball_href %} · <a href="{{ root }}{{ eval_ds.tarball_href }}"><strong>Download .tar.gz (v{{ eval_ds.version }})</strong></a>{% endif %}
+  · <a href="{{ root }}{{ eval_ds.bib_href }}">BibTeX</a>
+</p>
+{% if eval_ds.canary_guid %}
+<p class="muted">Canary GUID: <code>{{ eval_ds.canary_guid }}</code></p>
+{% endif %}
+
+<section aria-labelledby="overview-h">
+  <h2 id="overview-h">Overview</h2>
+  <div class="prose">
+    {{ site.evaluation_page_body(eval_ds, root) }}
+  </div>
+</section>
+
+{% if eval_ds.schema_files %}
+<section aria-labelledby="files-h">
+  <h2 id="files-h">Archive contents</h2>
+  <ul class="item-list">
+  {% for fname in eval_ds.schema_files %}
+    <li><code>{{ fname }}</code></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section aria-labelledby="versions-h">
+  <h2 id="versions-h">Releases</h2>
+  <p>Published evaluation archives are immutable; previous versions remain available with their SHA-256 checksums.</p>
+  <table>
+    <thead>
+      <tr><th>Version</th><th>Date</th><th>Questions</th><th>Archive</th><th>SHA-256</th><th>Summary</th></tr>
+    </thead>
+    <tbody>
+    {% for rel in eval_ds.versions %}
+      <tr>
+        <td>v{{ rel.version }}</td>
+        <td>{{ rel.date }}</td>
+        <td>{% if rel.question_count is not none %}{{ rel.question_count }}{% else %}—{% endif %}</td>
+        <td>
+          {% if rel.tarball_src %}<a href="{{ root }}{{ rel.tarball_href }}">Download</a>{% else %}Pending{% endif %}
+          · <a href="{{ root }}{{ rel.bib_href }}">BibTeX</a>
+        </td>
+        <td>{% if rel.sha256 %}<code>{{ rel.sha256[:16] }}…</code>{% else %}—{% endif %}</td>
+        <td>{{ rel.summary }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

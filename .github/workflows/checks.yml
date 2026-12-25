@@ -121,6 +121,16 @@ jobs:
           git fetch --no-tags --depth=1 origin "$base"
           uv run python journal/build.py --check-releases --base "$base"
 
+      - name: Validate evaluation manifests and release archives
+        run: uv run python -m topology_by_example.evaluations --check
+
+      - name: Check evaluation release immutability
+        if: github.event_name == 'pull_request'
+        run: |
+          base=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)
+          git fetch --no-tags --depth=1 origin "$base"
+          uv run python -m topology_by_example.evaluations --check-releases --base "$base"
+
   lean-plan:
     name: Lean plan
     runs-on: ubuntu-latest
