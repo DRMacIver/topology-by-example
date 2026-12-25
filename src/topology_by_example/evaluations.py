@@ -230,7 +230,7 @@ def discover_evaluations(evals_dir: Path, *, require_tarballs: bool = False) -> 
 def check_releases_immutable(repo_root: Path, base_ref: str) -> None:
     """Verify that no existing release tarball under ``evaluations/*/releases/`` was modified or deleted."""
     proc = subprocess.run(
-        ["git", "diff", "--name-status", f"{base_ref}...HEAD", "--", "evaluations"],
+        ["git", "diff", "--name-status", base_ref, "HEAD", "--", "evaluations"],
         cwd=repo_root,
         capture_output=True,
         text=True,
