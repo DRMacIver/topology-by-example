@@ -430,6 +430,8 @@ structure BorelGuideLiftSeq (V : Set ZFSet.{u}) [TransitiveModel V]
       ¬ Positive V X (zfNat m)
         (ZFSet.sep (fun u ↦ u ∉ apply (apply Φ_tab (ZFSet.pair r (zfNat m))) R) S₀)
 
+attribute [nolint defsWithUnderscore] BorelGuideLiftSeq.𝒞_tab BorelGuideLiftSeq.Φ_tab
+
 /-- Set-theoretic `signedFiber` indexed directly by `m : ZFSet` (no `rank` needed). -/
 private def signedFiberZF (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u})
     (l : ℕ) (m R Φ : ZFSet.{u}) : ZFSet.{u} :=

@@ -35,7 +35,7 @@ rows:
 special:
 - {name: CH with a Souslin tree, values: {BN: true, O: false}, by: ['1', 5a], lean: realised_continuumHypothesis_tree}
 - {name: "CH with Souslin's hypothesis", values: {BN: true, O: true}, by: [Jensen, the tree poset iterated], lean: realised_continuumHypothesis_souslinHypothesis}
-- {name: MA(aleph_1), values: {Co: true}, by: ['4', '6', '8', '10', '12'], lean: realised_martinAxiom}
+- {name: MA(aleph_1), values: {Co: true}, by: ['4', '6', '8', '8a', '10', '12'], lean: realised_martinAxiom}
 - {name: t > aleph_1 with a Souslin tree, values: {C: true, O: false}, by: [6b, 7a], lean: realised_largeTowerNumber_tree}
 - {name: "t > aleph_1 with Souslin's hypothesis and no MA(aleph_1)", values: {C: true, Co: false, O: true}, by: [mixed iteration], lean: realised_largeTowerNumber_noTree}
 realised:

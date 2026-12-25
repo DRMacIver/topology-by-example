@@ -51,6 +51,7 @@ theorem cast_sections_ies {W₁ W₂ : Set ZFSet.{u}} [TransitiveModel W₁] [Tr
   subst h; exact hs
 
 /-- Transport `LocalizesIn` across equal transitive models. -/
+@[nolint unusedArguments]
 theorem cast_localizesIn_ies {M W₁ W₂ : Set ZFSet.{u}}
     [TransitiveModel M] [TransitiveModel W₁] [TransitiveModel W₂]
     {𝒲 : WidthClass M} {𝓑 : (ℕ → ℕ) → Prop}
@@ -180,6 +181,7 @@ theorem cast_tower_quot {M : CTM.{u}} {X : ZFSet.{u}} {k : ℕ} {G : Set ZFSet.{
 /-- Construct `TowerRO S` from any `ReadTableTower s.middle c.X` whose
 `order`, `forget`, and `z_name` match `roPoset (S.iters n).poset`,
 `roProjGraph (S.emb n k)`, and `iterZName S n`. -/
+@[nolint defsWithUnderscore]
 def towerRO_of_readTableTower_eq {S : RemapStageData s c P_tag δ}
     (T : ReadTableTower s.middle c.X)
     (hord : ∀ n, T.order n = roPoset (S.iters n).poset)

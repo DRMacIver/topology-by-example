@@ -129,6 +129,7 @@ private theorem finSeqs_func_fc {s : ZFSet.{u}} (hs : s ∈ finSeqs ZFSet.omega.
   exact hdeq.symm ▸ hkf
 
 /-- Any prefix `a ⊆ b` of a node `b ∈ T` in a Laver tree `T` belongs to `T`. -/
+@[nolint unusedArguments]
 private theorem mem_of_sub_laver {V : Set ZFSet.{u}} [TransitiveModel V]
     {T a b : ZFSet.{u}} (hL : IsLaverTree V T)
     (ha : a ∈ finSeqs ZFSet.omega.{u}) (hab : a ⊆ b) (hb : b ∈ T) : a ∈ T := by

@@ -768,6 +768,7 @@ theorem readTableTower_of_iso_quot {M : CTM.{u}} {X : ZFSet.{u}}
 set_option linter.longDeclaration false in
 /-- Transport a `ReadTableTower M X` along a family of `ForcingOrderIso`s
 onto any target poset tower `(Q, forgetQ, projQ)` with commuting projections. -/
+@[nolint defsWithUnderscore]
 def ForcingOrderIso.readTableTower_of_iso {M : CTM.{u}} {X : ZFSet.{u}}
     (T : ReadTableTower M X)
     (Q : ℕ → ForcingPoset M.carrier)

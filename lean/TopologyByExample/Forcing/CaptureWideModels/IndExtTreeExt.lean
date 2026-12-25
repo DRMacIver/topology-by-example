@@ -48,6 +48,7 @@ variable {s : WideSource.{u}} {c : Construction s.ground.carrier}
 
 /-- Lift a forcing poset `P` on `M` to any transitive extension `W` containing
 `P.P`, `P.le`, and `P.one`. -/
+@[nolint defsWithUnderscore]
 def forcingPoset_ofSub {M W : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel W]
     (P : ForcingPoset M) (hPm : P.P ∈ W) (hLm : P.le ∈ W) (h1m : P.one ∈ W) :
     ForcingPoset W :=

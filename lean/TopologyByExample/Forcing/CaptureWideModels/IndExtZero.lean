@@ -53,6 +53,7 @@ variable {s : WideSource.{u}} {c : Construction s.ground.carrier}
 /-- The five `ReadTableTower` fields not already implied by `RemapStageData`
 and `BaseEmbed`, expressed directly on `roPoset (S.iters n).poset`,
 `roProjGraph (S.emb n k)`, and `iterZName S n` (no dependent-type casts). -/
+@[nolint structureInType]
 structure TowerRO (S : RemapStageData s c P_tag δ) : Type (u + 1) where
   /-- Quotient link mapping positive `k`-ary sets into the quotient poset. -/
   quotient : ∀ (n : ℕ) (G : Set ZFSet.{u})

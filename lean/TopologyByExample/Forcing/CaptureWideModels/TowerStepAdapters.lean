@@ -752,6 +752,7 @@ theorem hasCCC_lift_of_prod_ccc {W₀ : CTM.{u}} {P Q : ForcingPoset W₀.carrie
 
 /-- Helper: transport `ReadTableTower` across a Case 1 `Tall` tree step
 (`∀ k, HasCCC M[G₀] (H.poset × C_k)`). -/
+@[nolint defsWithUnderscore]
 noncomputable def readTableTower_case1_tree_step (T : ReadTableTower M X)
     (π_name : ZFSet.{u}) (hπn : Name (T.order 0) π_name)
     (hunc : ∀ G₀, ∀ hG₀ : IsGeneric (T.order 0) G₀,
@@ -892,6 +893,7 @@ noncomputable def readTableTower_case1_tree_step (T : ReadTableTower M X)
 /-- Case 2 `ReadTableTower` step: given a witness `q₀ ∈ (T.order l).P` forcing
 failure of `HasCCC` for the tree order, `T.shift_borel l hq₀` preserves the
 entire `ReadTableTower` structure. -/
+@[nolint defsWithUnderscore]
 noncomputable def readTableTower_case2_borel_step (T : ReadTableTower M X) (l : ℕ)
     {q₀ : ZFSet.{u}} (hq₀ : q₀ ∈ (T.order l).P) : ReadTableTower M X :=
   T.shift_borel l hq₀

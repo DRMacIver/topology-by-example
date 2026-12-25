@@ -208,6 +208,7 @@ private theorem ran_tuple_countable_pe {V : Set ZFSet.{u}} [TransitiveModel V] {
       hum huf⟩
 
 /-- Helper: disjointness of `concatTuple k r z x` and `y` from pairwise disjointness. -/
+@[nolint unusedArguments]
 private theorem disj_concatTuple_pe {V : Set ZFSet.{u}} [TransitiveModel V]
     {k r l : ℕ} {z x y : ZFSet.{u}}
     (h1 : ∀ i ∈ zfNat k, ∀ j ∈ zfNat l, apply z i ≠ apply y j)

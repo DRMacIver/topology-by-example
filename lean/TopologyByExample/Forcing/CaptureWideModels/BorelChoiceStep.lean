@@ -428,6 +428,7 @@ theorem stepB_borel (hx : X ∈ V) (hreals : X ⊆ omegaFunsIn V)
 
 /-- Given `code ∈ patCode V D r k j` and `t ∈ canonCellZF ... code`, extracts
 `(a, z_0, ..., z_{j-1}) ∈ tuples V X (zfNat (r + j))`. -/
+@[nolint unusedArguments]
 def isExtractFresh (V : Set ZFSet.{u}) [TransitiveModel V] (r k j : ℕ)
     (code t u : ZFSet.{u}) : Prop :=
   (∀ p ∈ zfNat.{u} r, apply u p = apply t p) ∧

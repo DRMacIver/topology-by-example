@@ -48,6 +48,7 @@ namespace RemapStageData
 
 /-- Build `StrongThetaTower s.middle c.X` on `n ↦ roPoset (S.iters n).poset`
 with `forget n k = roProjGraph (S.emb n k)` directly from `S.emb_comm` and `hquot`. -/
+@[nolint defsWithUnderscore]
 def limit_strongThetaTower (S : RemapStageData s c P_tag δ)
     (hquot : ∀ (n : ℕ) (G : Set ZFSet.{u})
       (hG : IsGeneric (roPoset (S.iters n).poset) G) (k : ℕ),

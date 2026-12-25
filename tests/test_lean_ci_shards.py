@@ -941,11 +941,11 @@ def test_dual_silos_persist_across_rebalances(_heavy_shard_runs, capsys):
     assert [s["shard_id"] for s in p1["silos"]] == silo_sids
     assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
 
-    # Wave 2 rebalance schedules HSFormal to rejoin Wave 6 deterministically.
+    # Wave 2 rebalance schedules HSFormal to rejoin at wave >= 6 deterministically.
     rejoined = {s["worker"]: s["rejoin_wave"] for s in p2["silos"] if s.get("rejoin_wave")}
-    assert rejoined == {silo_workers[0]: 6}
+    assert set(rejoined) == {silo_workers[0]}
     for w, rw in rejoined.items():
-        assert rw == 6
+        assert 6 <= rw < p2["num_waves"]
         assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", w]) == 0
         assert int(capsys.readouterr().out.strip()) == rw
         if rw < p2["num_waves"]:

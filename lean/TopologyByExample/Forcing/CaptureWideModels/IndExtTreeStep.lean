@@ -47,6 +47,7 @@ variable {s : WideSource.{u}} {c : Construction s.ground.carrier}
 
 /-- Any extension `V ⊇ W` adding no new countable subsets of sets in `W`
 preserves `LocalizesIn 𝒲 𝓑 M W` whenever `M ⊆ W`. -/
+@[nolint unusedArguments]
 theorem localizesIn_of_fixedCounts {M W V : Set ZFSet.{u}}
     [TransitiveModel M] [TransitiveModel W] [TransitiveModel V]
     {𝒲 : WidthClass M} {𝓑 : (ℕ → ℕ) → Prop}

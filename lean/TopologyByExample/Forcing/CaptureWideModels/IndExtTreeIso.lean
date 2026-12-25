@@ -210,6 +210,7 @@ theorem roIso_hforget_comm {M : CTM.{u}}
 
 /-- Lift a `CompleteEmbedding emb : P₁ → P₂` (with a compatible projection `g : P₂ → P₁`)
 to a `CompleteEmbedding` between `treeProdPoset P₁` and `treeProdPoset P₂`. -/
+@[nolint defsWithUnderscore]
 def treeProd_emb {M : CTM.{u}} {P₀ P₁ P₂ : ForcingPoset M.carrier}
     {g g₀₁ g₀₂ π_name : ZFSet.{u}}
     (hπ : HasProjection P₁ P₂ g)
@@ -319,6 +320,7 @@ theorem apply_treeProd_emb {M : CTM.{u}} {P₀ P₁ P₂ : ForcingPoset M.carrie
 `Q n = T.order n` equipped with commuting `CompleteEmbedding`s and a family of
 dense, monotone, compatibility-reflecting maps `f n : (S'.iters n).poset → RO(Q n)`
 commuting with compatibility along `S'.emb n k` and `embQ n k`. -/
+@[nolint defsWithUnderscore]
 def towerRO_of_dense_roMap_tower
     {s : WideSource.{u}} {c : Construction s.ground.carrier}
     {P_tag : TagPartition s.middle} {δ : ZFSet.{u}}

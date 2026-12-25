@@ -215,6 +215,7 @@ theorem D0F.definable_forces {M W : Set ZFSet.{u}} [TransitiveModel M] [Transiti
 
 /-- Specialize a `DefinablePred M` on `ρ` to a `Definable1 M` in coordinate `0`
 with fixed parameters `ρ_p : ℕ → ZFSet.{u}` in `M`. -/
+@[nolint unusedArguments]
 theorem definable1_of_pred_params {M : Set ZFSet.{u}} [TransitiveModel M]
     {Q : (ℕ → ZFSet.{u}) → Prop} (hQ : DefinablePred M Q)
     {ρ : ℕ → ZFSet.{u}} (hρ : ∀ i, ρ i ∈ M) :

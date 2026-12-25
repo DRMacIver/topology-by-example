@@ -559,6 +559,12 @@ structure WideStepPack (s : WideSource.{u}) (c : Construction s.ground.carrier)
     (prev : ∀ j (_hj : j ∈ δ), IndExtState s c P_tag j T.θ),
     CoherentChain prev → LimitStepResult prev
 
+attribute [nolint defsWithUnderscore]
+  WideStepPack.step_fan WideStepPack.step_tree WideStepPack.step_borel
+  WideStepPack.R_fan WideStepPack.R_tree WideStepPack.R_borel
+  WideStepPack.realize_fan WideStepPack.realize_tree WideStepPack.realize_borel
+  WideStepPack.realize_filler WideStepPack.limit_cf_omega WideStepPack.limit_uncountable_cof
+
 /-- Exact `stepRel_state` proved by `ZFSet.inductionOn` over ordinals `δ ⊆ s.base.κ`,
 dispatching zero to `IndExtState.zero`, successors to `realize_fan`/`realize_tree`/
 `realize_borel`/`realize_filler`, and limits to `ordinal_cof_dichotomy`. -/

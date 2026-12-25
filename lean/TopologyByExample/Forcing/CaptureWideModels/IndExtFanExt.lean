@@ -2285,6 +2285,7 @@ set_option linter.longDeclaration false in
 /-- Complete Case 1 Laver-fan (`L`) successor step on `IndExtState`, preserving `TowerRO`,
 `HasPosExt`, `Sections`, `LocalizesIn`, and `HasIndExt` with the same countable forbidden set
 `V₀' = V₀` (requiring `hpow_P0`, with no `hTrace` and no `huniq` hypothesis). -/
+@[nolint defsWithUnderscore]
 def IndExtState.step_fan {s : WideSource.{u}} {c : Construction s.ground.carrier}
     {P_tag : TagPartition s.middle} {δ θ : ZFSet.{u}}
     (st : IndExtState s c P_tag δ θ)

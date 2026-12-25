@@ -54,6 +54,7 @@ private theorem cast_sections {W₁ W₂ : Set ZFSet.{u}} [TransitiveModel W₁]
   subst h; exact hs
 
 /-- Cast `LocalizesIn` across an equality of transitive models. -/
+@[nolint unusedArguments]
 private theorem cast_localizesIn {W₁ W₂ : Set ZFSet.{u}} [TransitiveModel W₁] [TransitiveModel W₂]
     {𝒲 : WidthClass M.carrier} {𝓑 : (ℕ → ℕ) → Prop}
     (h : W₁ = W₂) (hl : LocalizesIn 𝒲 𝓑 M.carrier W₁) :

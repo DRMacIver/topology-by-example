@@ -209,6 +209,7 @@ given a valid `PairIter` family at `δ` whose proper prefixes all satisfy
 `PairStageData` (with `books_earlier`, `cccs`, `mix`, `guide_fixed`,
 `test_mono`, `incompat_pres`, `reduction_pres`, `answers`), all ten fields
 hold at `δ` unconditionally. -/
+@[nolint defsWithUnderscore]
 def limit_cf_omega (books : ℕ → ZFSet.{u})
     (iters : ∀ n, PairIter s.base (extraZeroLift s c n) (books n) δ)
     (hzero : (∅ : ZFSet.{u}) ∈ δ)

@@ -297,6 +297,7 @@ theorem reduction_push_of_not_mem (S : PairStageData s c δ)
 set_option linter.longDeclaration false in
 /-- Assemble `PairStageData s c (insert δ δ)` from a coherent extension
 `books'` of `S.books` by a single coordinate `δ`. -/
+@[nolint defsWithUnderscore]
 def push_row (S : PairStageData s c δ)
     (hδ : δ ∈ s.base.κ)
     (books' : ℕ → ZFSet.{u})

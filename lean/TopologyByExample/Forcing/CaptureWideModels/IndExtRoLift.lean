@@ -704,6 +704,7 @@ set_option linter.longDeclaration false in
 /-- Lift any `ReadTableTower M X` equipped with commuting `CompleteEmbedding`s
 into a `ReadTableTower M X` on `n ↦ roPoset (T.order n)` with
 `forget n k = roProjGraph (emb n k)`. -/
+@[nolint defsWithUnderscore]
 def readTableTower_toRO (T : ReadTableTower M X)
     (emb : ∀ n k, CompleteEmbedding (T.order n) (T.order (n + k)))
     (hemb_zero : ∀ n, ∀ p ∈ (T.order n).P, apply (emb n 0).fn p = p)

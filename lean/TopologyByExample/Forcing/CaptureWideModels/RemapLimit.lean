@@ -107,6 +107,7 @@ theorem incompat_pres_limit_remap (P_tag : TagPartition M) {kinds : ZFSet.{u}}
 /-- Package `remapGraph P_tag kinds n`, forward `PairTest` monotonicity,
 incompatibility preservation, and reduction preservation into a
 `CompleteEmbedding I₀.poset I₁.poset`. -/
+@[nolint defsWithUnderscore]
 def completeEmbed_of_remap (P_tag : TagPartition M) {kinds : ZFSet.{u}}
     (hkm : kinds ∈ M.carrier) (n : ℕ)
     (I₀ : PairIter C B₀ f₀ δ) (I₁ : PairIter C B₁ f₁ δ)

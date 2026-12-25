@@ -152,6 +152,7 @@ set_option linter.longDeclaration false in
 cut `δ` to `insert δ δ` with coordinate kind `kd`, verifying `incompat_pres`,
 `reduction_pres` (via `reduction_of_predense_max_antichain`), `answers` (via
 `answers_succ_of_decide`), and `books_earlier`. -/
+@[nolint defsWithUnderscore]
 def push_row_remap (S : RemapStageData s c P_tag δ)
     (hδ : δ ∈ s.base.κ) (hδ0 : δ ∈ s.ground.carrier)
     (hkind_fn : IsFunction S.kinds)

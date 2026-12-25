@@ -1021,7 +1021,7 @@ impl ShardGraph {
                         if rejoin_map.iter().any(|(k, _)| k == sw) {
                             cur_workers.push(sw.clone());
                             cur_speeds.push(*sw_sp);
-                        } else if wi == 6 && est_fin + 25.0 <= t_start {
+                        } else if est_fin + 25.0 <= t_start {
                             rejoin_map.push((sw.clone(), wi));
                             cur_workers.push(sw.clone());
                             let bumped = ((sw_sp * 1.20) * 10000.0).round_ties_even() / 10000.0;

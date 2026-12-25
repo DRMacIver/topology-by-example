@@ -230,6 +230,7 @@ def zero (s : WideSource.{u}) (c : Construction s.ground.carrier)
 
 set_option linter.longDeclaration false in
 /-- Unconditional closure of `RemapStageData` at any `cf(δ) = ω` limit cut. -/
+@[nolint defsWithUnderscore]
 def limit_cf_omega (kinds : ZFSet.{u}) (hkm : kinds ∈ s.middle.carrier)
     (books : ℕ → ZFSet.{u})
     (iters : ∀ n, PairIter s.base (extraZeroLift s c n) (books n) δ)
@@ -310,6 +311,7 @@ def limit_cf_omega (kinds : ZFSet.{u}) (hkm : kinds ∈ s.middle.carrier)
 set_option linter.longDeclaration false in
 /-- Unconditional closure of `RemapStageData` at any limit cut `δ` of
 uncountable cofinality (in particular `δ = s.base.κ = ω₂`). -/
+@[nolint defsWithUnderscore]
 def limit_uncountable_cof (kinds : ZFSet.{u}) (hkm : kinds ∈ s.middle.carrier)
     (books : ℕ → ZFSet.{u})
     (iters : ∀ n, PairIter s.base (extraZeroLift s c n) (books n) δ)

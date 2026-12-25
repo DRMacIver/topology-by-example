@@ -53,6 +53,7 @@ set_option linter.longDeclaration false in
 /-- Complete embedding `(I n).poset ↪ (I (n + k)).poset` along `padRightEmbedLift`
 at a `cf(δ) = ω` limit cut, combining `incompat_pres_limit`,
 `reduction_pres_cf_omega`, and `completeEmbed_of_pad`. -/
+@[nolint defsWithUnderscore]
 def padEmbed_cf_omega (books : ℕ → ZFSet.{u})
     (I : ∀ n, PairIter s.base (extraZeroLift s c n) (books n) δ)
     (n k : ℕ) (mix : PairMixing (I n))
@@ -115,6 +116,7 @@ theorem padEmbed_comm (books : ℕ → ZFSet.{u})
 
 /-- Construct a `StrongThetaTower s.middle c.X` on `n ↦ roPoset (I n).poset`
 at a `cf(δ) = ω` limit cut via `CaptureTheta.roTowerOfEmbed`. -/
+@[nolint defsWithUnderscore]
 def limit_strongThetaTower (books : ℕ → ZFSet.{u})
     (I : ∀ n, PairIter s.base (extraZeroLift s c n) (books n) δ)
     (hccc : ∀ n, HasCCC s.middle.carrier (I n).poset)

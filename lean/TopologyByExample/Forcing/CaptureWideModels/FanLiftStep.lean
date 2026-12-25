@@ -179,6 +179,7 @@ set_option linter.longDeclaration false in
 /-- Build the coherent sequence of ultrafilter family names `U : ℕ → ZFSet` over
 a `ReadTableTower M X` from a single stage-0 ultrafilter name `U₀`, and apply
 `ReadTableTower.fan_step_of_ultra`. -/
+@[nolint defsWithUnderscore]
 noncomputable def readTableTower_fan_step_of_base_ultra
     (T : ReadTableTower M X) (U₀ : ZFSet.{u})
     (hU₀n : Name (T.order 0) U₀)

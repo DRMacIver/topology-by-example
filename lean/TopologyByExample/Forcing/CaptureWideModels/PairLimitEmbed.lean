@@ -141,6 +141,7 @@ theorem completeEmbed_predense_of_rank (I₀ : PairIter C B₀ f₀ δ) (I₁ : 
 /-- Assemble a `CompleteEmbedding I₀.poset I₁.poset` along `padGraph I₀ I₁ emb.fn`
 from forward monotonicity, incompatibility preservation, and predensity of
 maximal antichains (supplied by `reduction`). -/
+@[nolint defsWithUnderscore]
 def completeEmbed_of_pad (I₀ : PairIter C B₀ f₀ δ) (I₁ : PairIter C B₁ f₁ δ)
     (emb : CompleteEmbedding B₀ B₁)
     (hmono : ∀ j ∈ δ, ∀ a ∈ B₀.P, ∀ u e e',

@@ -208,6 +208,7 @@ set_option linter.longDeclaration false in
 /-- Streamlined successor transition for `PairStageData`: automatically
 discharges `incompat_pres`, `reduction_pres`, and `answers` (using
 `incompat_push`, `reduction_push_of_mono`, and `PairIter.answers_succ`). -/
+@[nolint defsWithUnderscore]
 def push_row_auto (S : PairStageData s c δ)
     (hδ : δ ∈ s.base.κ)
     (books' : ℕ → ZFSet.{u})

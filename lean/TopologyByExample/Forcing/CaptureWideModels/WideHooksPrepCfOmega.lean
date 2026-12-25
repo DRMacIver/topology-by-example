@@ -735,6 +735,7 @@ structure RecChainInvariant {s : WideSource.{u}} {c : Construction s.ground.carr
 /-- Assemble `IndExtState s c P_tag δ T.θ` from `RecChainInvariant` via
 `IndExtState.limit_cf_omega_done` (discharging `hpow_P0`, `hP_H`, `h1θ`,
 `hθM`, `hθReg` automatically from `WideThetaChoice`). -/
+@[nolint defsWithUnderscore]
 def RecChainInvariant.to_limit_cf_omega_state {T : WideThetaChoice s c}
     {S : RemapStageData s c P_tag δ} {params : ZFSet.{u}}
     (I : RecChainInvariant T S params) : IndExtState s c P_tag δ T.θ :=

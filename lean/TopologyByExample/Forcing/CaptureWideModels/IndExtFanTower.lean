@@ -822,6 +822,7 @@ set_option linter.longDeclaration false in
 `δ → insert δ δ`, reusing `IndExtFan.fanProd_roMap_of_table`,
 `IndExtTreeIso.roIso_hforget_comm`, `ForcingOrderIso.readTableTower_of_iso`, and
 `CaptureTheta.ReadTableTower.fan_step_of_ultra`. -/
+@[nolint defsWithUnderscore]
 def towerRO_case1_fan_step
     {S : RemapStageData s c P_tag δ}
     (S' : RemapStageData s c P_tag (insert δ δ))

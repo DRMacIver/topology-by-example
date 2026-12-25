@@ -784,6 +784,7 @@ builds `T_tree` via `readTableTower_case1_tree_step`, lifts `S.emb n k` to
 `T_tree.order` via `treeProd_emb` + `roCompleteEmbed`, constructs the dense
 monotone compatibility-reflecting map `f n : (S'.iters n).poset → RO(T_tree.order n)`
 using `ForcesConeSub` and `exists_entry_of_cone`, and returns `TowerRO S'`. -/
+@[nolint defsWithUnderscore]
 def towerRO_case1_tree_step
     {s : WideSource.{u}} {c : Construction s.ground.carrier}
     {P_tag : TagPartition s.middle} {δ : ZFSet.{u}}
@@ -2328,6 +2329,7 @@ set_option linter.longDeclaration false in
 /-- Complete Case 1 Souslin-tree (`S`) successor step on `IndExtState`,
 preserving `TowerRO`, `HasPosExt`, `Sections`, `LocalizesIn`, and `HasIndExt`
 with the same countable forbidden set `V₀' = V₀`. -/
+@[nolint defsWithUnderscore]
 def IndExtState.step_tree {s : WideSource.{u}} {c : Construction s.ground.carrier}
     {P_tag : TagPartition s.middle} {δ θ : ZFSet.{u}}
     (st : IndExtState s c P_tag δ θ)
