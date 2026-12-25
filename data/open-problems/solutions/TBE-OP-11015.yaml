@@ -7,8 +7,13 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LineLimits.op11015
 notes: >-
-  The space has the rational points of the plane as isolated points, one limit point on
-  every horizontal line of irrational height, and two end points. The limit points defeat
-  every clopen partition of the rational points that separates the ends. The space maps
-  injectively and continuously to the plane, so it is realcompact.
+  Yes. The space is a Tychonoff space. It has the rational points of the plane as isolated
+  points, one limit point on every horizontal line of irrational height, which is the
+  limit of a sequence of rational points, and two end points, whose neighbourhoods contain
+  all points far enough to the left and to the right, respectively. The sequences are
+  chosen such that every partition of the rational points which separates the two ends
+  splits one of the sequences into two infinite parts. So no clopen set separates the two
+  ends. The space maps injectively and continuously to the plane, so it is realcompact. A
+  zero-dimensional Hausdorff space is totally separated, so the space is not
+  zero-dimensional.
 points: 10

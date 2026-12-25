@@ -17,8 +17,8 @@ import TopologyByExample.OpenProblems.Resolved.OrdinalCubeInd
 # A Tychonoff space with continuous selections and small inductive dimension at least two
 
 We apply the construction of the previous files to the square. The space is a Tychonoff space with
-a well-order whose initial segments are clopen, so it has continuous selections for all nonempty
-closed sets, with a dense set of values at the whole space. Its small inductive dimension is at
+a well-order in which the sets `{y | y ≤ x}` are clopen, so it has continuous selections for all
+nonempty closed sets, with a dense set of values at the whole space. Its small inductive dimension is at
 least two, because the square has small inductive dimension two.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of

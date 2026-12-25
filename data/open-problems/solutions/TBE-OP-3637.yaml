@@ -7,7 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeRank.op3637
 notes: >-
-  A compact Hausdorff space with ind at most m has trInd at most omega^m, by a sum formula
-  for the ranks of closed unions. So omega^m + 1 is not a value for spaces with ind = m,
-  whatever m is.
+  No. A compact Hausdorff space with ind at most m, where m ≥ 1, has trInd at most ω^m:
+  disjoint closed sets are separated by a finite union of closed sets of smaller ind, and
+  a sum formula bounds the rank of a finite closed union. So ω^m + 1 is not a value of
+  trInd for spaces with ind = m, whatever m is. This does not settle which ordinals below
+  ω^m occur.
 points: 60

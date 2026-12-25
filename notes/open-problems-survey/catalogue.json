@@ -36548,7 +36548,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 5, p. 627; Ch. 59 (Pasynkov), Question 8, p. 650",
       "axioms_or_forcing_note": "ZFC open; known for n <= 4 (Filippov, Chatyrko, Pasynkov), open for n >= 5",
-      "status_notes": "Open in ZFC; positive answer yields compacta realizing every triple dim <= ind <= Ind of integers.",
+      "status_notes": "Proved in ZFC for every n ≥ 5.",
       "rank": 1175,
       "id": "TBE-OP-1175"
     },
@@ -37554,7 +37554,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 34 (Lewis), Question 30, p. 311",
       "axioms_or_forcing_note": "ZFC (Krasinkiewicz proved such an essential map exists when dim(X) > n)",
-      "status_notes": "Refuted in ZFC.",
+      "status_notes": "Refuted in ZFC for n = 2: a two-dimensional hereditarily indecomposable continuum all of whose maps to S^2 are null-homotopic.",
       "rank": 1211,
       "id": "TBE-OP-1211"
     },
@@ -49921,7 +49921,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 65 (Karasev-Tuncali-Valov), Problem 4.2, p. 704",
       "axioms_or_forcing_note": "ZFC (an affirmative answer would give a new proof of Torunczyk's fiberwise embedding theorem).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Refuted in ZFC for k = 0 and dim X = 1.",
       "rank": 1647,
       "id": "TBE-OP-1647"
     },
@@ -60446,7 +60446,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 10, p. 629",
       "axioms_or_forcing_note": "ZFC open; for hereditarily normal spaces Urysohn's inequality forces Ind(A union B) <= Ind(A) + Ind(B) + 1 = 1",
-      "status_notes": "Open in ZFC; tests Urysohn's addition inequality without hereditary normality.",
+      "status_notes": "Proved in ZFC by a compact Hausdorff space with ind = Ind = 2.",
       "rank": 2018,
       "id": "TBE-OP-2018"
     },
@@ -60474,7 +60474,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Question 16, p. 168",
       "axioms_or_forcing_note": "ZFC open; every space with a continuous selection on 2^X is weakly orderable in compact/connected settings",
-      "status_notes": "Open in ZFC; every compact space with a selection on 2^X is linearly orderable, hence has ind <= 1.",
+      "status_notes": "Refuted in ZFC by a Tychonoff space. Compact spaces with a selection on 2^X are orderable, so have ind ≤ 1.",
       "rank": 2019,
       "id": "TBE-OP-2019"
     },
@@ -74240,7 +74240,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 59 (Pasynkov), Question 7, p. 649",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Refuted in ZFC: a first-countable Eberlein compactum with dim = 1 and ind ≥ 2.",
       "rank": 2510,
       "id": "TBE-OP-2510"
     },
@@ -79919,7 +79919,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 16 (Repovs-Semenov), Problem 5.8, p. 454",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; compacta with weak selections are orderable (van Mill-Wattel) hence have ind <= 1, while non-compact Hausdorff spaces with weak selections can have larger dimension.",
+      "status_notes": "Proved in ZFC by a Tychonoff space. Compacta with weak selections are orderable (van Mill-Wattel), so have ind ≤ 1.",
       "rank": 2710,
       "id": "TBE-OP-2710",
       "difficulty": "D3",
@@ -84758,8 +84758,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 167, p. 390",
-      "axioms_or_forcing_note": "ZFC open problem; known affirmatively for M = ℝ^n (n ≥ 2).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. Known affirmatively for M = ℝ^n (n ≥ 2).",
+      "status_notes": "Refuted in ZFC as stated, by a nonmetrizable surface whose Stone-Čech remainder is one point. The metrizable case is not settled by this.",
       "rank": 2882,
       "id": "TBE-OP-2882"
     },
@@ -97729,7 +97729,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 10, p. 629",
       "axioms_or_forcing_note": "ZFC (Tsereteli constructed a Tychonoff non-normal example with Ind >= 2).",
-      "status_notes": "Open in ZFC as of 2026. Whether normality forces ind(A union B) <= 1 when Ind(A) = Ind(B) = 0 remains open.",
+      "status_notes": "Proved in ZFC by a compact Hausdorff space with ind = Ind = 2.",
       "rank": 3345,
       "id": "TBE-OP-3345"
     },
@@ -105186,7 +105186,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 98, p. 381",
       "axioms_or_forcing_note": "ZFC open problem relating dimension raising under continuous bijections and Menger covering properties.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Half solved: refuted under CH. Whether it is refutable in ZFC remains open.",
       "rank": 3612,
       "id": "TBE-OP-3612"
     },
@@ -105873,7 +105873,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 59 (Pasynkov), Question 9, p. 650",
       "axioms_or_forcing_note": "ZFC (even alpha = omega would follow from an affirmative answer to Question 8).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Refuted in ZFC: ind ≤ m implies trInd ≤ ω^m for compact Hausdorff spaces.",
       "rank": 3637,
       "id": "TBE-OP-3637"
     },
@@ -106231,7 +106231,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 2.2, p. 7",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in general; known affirmatively when dim Y = 0 or when f is fully closed (Fedorchuk Theorems 2.27 and 5.6).",
+      "status_notes": "Proved in ZFC. The metrizable case is due to Levin and Lewis; Fedorchuk had the cases dim Y = 0 and f fully closed.",
       "rank": 3650,
       "id": "TBE-OP-3650",
       "difficulty": "D3",
@@ -122043,7 +122043,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), p. 628",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026. Existing examples separate at most three of the four classical compactum dimensions dim, Dg, ind, and Ind simultaneously.",
+      "status_notes": "Proved in ZFC: a compact Hausdorff space with dim = 1, Dg = 2, ind = 3 and finite Ind > 3.",
       "rank": 4211,
       "id": "TBE-OP-4217"
     },
@@ -122596,7 +122596,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 3.3, p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; the converse holds (Fedorchuk Proposition 3.27).",
+      "status_notes": "Proved in ZFC; the converse holds (Fedorchuk Proposition 3.27).",
       "rank": 4231,
       "id": "TBE-OP-4237",
       "difficulty": "D3",
@@ -129730,7 +129730,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 3.2, p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; the diagonal case L_1 = L_2 is true (Fedorchuk Proposition 3.26).",
+      "status_notes": "Proved in ZFC; the diagonal case L_1 = L_2 is true (Fedorchuk Proposition 3.26).",
       "rank": 4484,
       "id": "TBE-OP-4490",
       "difficulty": "D3",
@@ -132505,7 +132505,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 9.2, p. 18",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Refuted in ZFC by the circle.",
       "rank": 4583,
       "id": "TBE-OP-4606"
     },
@@ -132642,7 +132642,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 4.4, p. 22",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Proved in ZFC.",
       "rank": 4588,
       "id": "TBE-OP-4611"
     },
@@ -135335,7 +135335,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 4.3, p. 21",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Proved in ZFC.",
       "rank": 4684,
       "id": "TBE-OP-4709"
     },
@@ -136144,7 +136144,7 @@
       "source_id": "qagt-v28n1-p1-fedorchuk",
       "locator": "Question 9.1, p. 18",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Proved in ZFC. Follows from Fedorchuk, Topology Appl. 158 (2011) 1493-1502.",
       "rank": 4713,
       "id": "TBE-OP-4738"
     },

@@ -7,7 +7,8 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.JoinDim.op4709
 notes: >-
-  Every partial map to the join is controlled by a partial map to the first factor;
-  infinitely many closed extensions of the latter are assigned to it and the ordinal ranks
-  are compared.
+  Yes. Every partial map from a closed subset of X to the join L₁ * L₂ is controlled by a
+  partial map to L₁. Infinitely many closed extensions of the latter are assigned to it,
+  and a comparison of the ordinal ranks that define the two transfinite dimensions gives
+  the inequality.
 points: 20

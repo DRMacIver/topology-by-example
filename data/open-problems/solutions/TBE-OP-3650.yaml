@@ -7,19 +7,21 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.MapFactor.op3650
 notes: >-
-  Put M = L^{*(k+1)} and P = L^{*(m+1)}. It is shown that M * P is an absolute extensor for
-  X; the join power L^{*(m+k+2)} is a retract of M * P by associativity of joins. First let
-  X and Y be metrizable. The product of X and the unit interval contains countably many
-  compact sheets, consisting of the points (x, t) for which t - u(x) lies in a small Cantor
-  set C and is sent to f(x) by a fixed map of C onto Y, where u runs through the zero
-  function and a sequence of functions which separates points. Each sheet has a map to C
-  whose fibres embed in fibres of f, so M is an absolute extensor for the sheets. A
-  connected set in a fibre of the map to Y which misses all sheets has at most one point, so
-  compact sets off the sheets have light maps to Y, and P is an absolute extensor for them.
-  Extending the first coordinate over the sheets and the second one over the rest extends a
-  map to M * P. The general case follows by a factorization through a map between compact
-  metrizable spaces with the same extension properties. The metrizable mapping theorem is
-  due to M. Levin and W. Lewis, Some mapping theorems for extensional dimension,
-  arXiv:math/0103199; the proof given here does not use hereditarily indecomposable
-  continua.
+  Yes. Let L-dim Y ≤ m and let L-dim ≤ k for all fibres of f. The join power M =
+  L^{*(k+1)} is an absolute extensor for the fibres, and P = L^{*(m+1)} is one for Y. It
+  is shown that M * P is an absolute extensor for X; since L^{*(m+k+2)} is a retract of M
+  * P by associativity of joins, L-dim X ≤ m + k + 1. First let X and Y be metrizable. The
+  product of X and the unit interval contains countably many compact sheets, consisting of
+  the points (x, t) for which t - u(x) lies in a small Cantor set C and is sent to f(x) by
+  a fixed map of C onto Y, where u runs through the zero function and a sequence of
+  functions which separates points. Each sheet has a map to C whose fibres embed in fibres
+  of f, so M is an absolute extensor for the sheets. A connected set in a fibre of the map
+  to Y which misses all sheets has at most one point, so compact sets off the sheets have
+  light maps to Y, and P is an absolute extensor for them. Extending the first coordinate
+  over the sheets and the second one over the rest extends a map to M * P. The general
+  case follows by a factorization through a map between compact metrizable spaces with the
+  same extension properties. For compact metrizable spaces the mapping theorem is due to
+  M. Levin and W. Lewis, Some mapping theorems for extensional dimension,
+  arXiv:math/0103199, Theorem 1.5; the proof given here does not use hereditarily
+  indecomposable continua.
 points: 60

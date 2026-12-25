@@ -7,7 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.EfdClass.op4490
 notes: >-
-  If a join K*L is an absolute extensor for X, then partial maps to K extend off closed sets
-  for which L is an absolute extensor; enlargement and countable sum theorems bound dim X,
+  Yes. The class efd-C consists of the ANR-compacta L for which finite dimension modulo L
+  implies finite covering dimension for compact metrizable spaces. If the join K * L is an
+  absolute extensor for a compact metrizable space X, then countably many partial maps to
+  K extend to the complements of closed sets for which L is an absolute extensor. The
+  covering dimensions of these sets are bounded, and K is an absolute extensor for the
+  closed sets in the complement of their union. A countable sum theorem then bounds dim X,
   and iterated joins follow by induction.
 points: 60

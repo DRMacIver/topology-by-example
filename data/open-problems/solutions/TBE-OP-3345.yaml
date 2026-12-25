@@ -7,8 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.NormalUnion.op3345
 notes: >-
-  The example is a compact Hausdorff space with ind X = Ind X = 2. Arcs with sequences of
-  isolated points accumulating at every point are attached to the unit interval along
-  convergent sequences. The space is the union of two subspaces of large inductive dimension
-  0, each of which contains the points of the arcs outside a countable dense set.
+  Yes. The example is a compact Hausdorff space with ind X = Ind X = 2. Arcs with
+  sequences of isolated points accumulating at every point are attached to the unit
+  interval along convergent sequences. The space is the union of two subspaces of large
+  inductive dimension 0, each of which contains the points of the arcs outside a countable
+  dense set.
 points: 60

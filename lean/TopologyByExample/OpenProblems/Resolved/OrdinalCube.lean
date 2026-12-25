@@ -21,8 +21,8 @@ over the point `(i, d n)`, and of the points `(i, c i)`. A neighbourhood of `(i,
 points of the space over `Ioo b i ×ˢ O`, for some `b < i` and some neighbourhood `O` of `c i`.
 
 Order the space by the first coordinate, and each level such that `(i, c i)` comes first and the
-isolated points follow in their natural order. This is a well-order whose initial segments are
-clopen. So the least element of a closed set is a continuous selection, and it can be changed such
+isolated points follow in their natural order. This is a well-order in which the sets
+`{y | y ≤ x}` are clopen. So the least element of a closed set is a continuous selection, and it can be changed such
 that the value at the whole space is any prescribed isolated point. If `Q` is completely regular,
 the space is a Tychonoff space.
 
@@ -122,7 +122,7 @@ theorem isOpen_iff {W : Set (Plank I d c)} : IsOpen W ↔ ∀ i, lim i ∈ W →
 theorem isOpen_iso (i : I) (n : ℕ) : IsOpen ({iso i n} : Set (Plank I d c)) :=
   fun _ hj ↦ (lim_ne_iso hj).elim
 
-/-- Initial segments are clopen. -/
+/-- The sets `{y | y ≤ x}` are clopen. -/
 theorem isClopen_Iic (x : Plank I d c) : IsClopen (Iic x) := by
   refine ⟨⟨fun i hi j hj ↦ ?_⟩, fun i hi j hj ↦ ?_⟩
   · have h : ht x < i := lt_lim_iff.1 (not_le.1 hi)
