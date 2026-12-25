@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3211
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LpPerfect.op3211
+forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+notes: >-
+  The Proper Forcing Axiom implies the statement. In ZFC, if L_p(X) is perfectly normal,
+  then all finite powers of X have countable spread; under the axiom they are then
+  hereditarily Lindelöf, by a theorem of Todorčević.
+points: 30

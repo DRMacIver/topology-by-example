@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1461
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DensePowers.op1461
+notes: >-
+  To a space with one nonisolated point, whose isolated points are the injective sequences
+  in a set larger than the continuum, a discrete space is added. C_p of the sum has a dense
+  subspace homeomorphic to a power of the line, by an explicit contracting recursion which
+  depends continuously on a parameter; Anderson's theorem that l_2 is homeomorphic to
+  R^omega is not needed.
+points: 60

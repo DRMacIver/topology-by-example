@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2330
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NotHemicompact.op2330
+notes: >-
+  X is a countable metrizable space with one nonisolated point (a metric fan together with a
+  convergent sequence), and K is a convergent sequence. A homeomorphism of the Hilbert cube,
+  made by a back and forth construction in which stage n leaves the rows after n alone,
+  exchanges the two sets of null sequences. The statement also follows from the theorem of
+  Dobrowolski, Gul'ko and Mogilski (Topology Appl. 34 (1990) 153-160), which is not used in
+  the proof.
+points: 60

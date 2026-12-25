@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0431
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FewOperators.op0431
+notes: >-
+  The first infinite compact space X such that C_p(X) is not linearly homeomorphic to C_p(X)
+  × ℝ was found by W. Marciszewski (Fund. Math. 153 (1997), 125–140). The space used here is
+  a zero-dimensional compactification of the natural numbers, built in continuum many steps
+  from almost disjoint families. A dimension count for finite supports, applied to a linear
+  homeomorphism, gives a clopen set whose characteristic function has an impossible image.
+  The question is due to A. V. Arhangel'skii.
+points: 180

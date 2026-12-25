@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3705
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RClosedProduct.op3705
+notes: >-
+  For R-closed spaces X and Y, the product X × Y embeds as a closed subspace in an R-closed
+  space. The larger space consists of X × Y and of the open subspace βD × Y × O, where D is
+  the set X with the discrete topology and O is the well-ordered set of a large successor
+  cardinal; the neighbourhoods of a point (x,y) contain the triples (p,v,α) with p in the
+  closure of a neighbourhood of x, v near y and α large. A regular filter without an
+  adherent point in this space would give regular filters without adherent points in βD × Y
+  or in X. The question of Friedler, Girou, Pettey and Porter asks for a dense embedding in
+  an R-closed space; the statement here does not ask for density, so that question is not
+  settled here. For the version without density, Dow and Porter are reported to have shown
+  that every regular T₁ space embeds in an R-closed space.
+points: 60

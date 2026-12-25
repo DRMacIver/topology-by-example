@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2512
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CosetDimension.op2512
+notes: >-
+  There is a first countable homogeneous compact Hausdorff space Y with dim Y ≤ 1 and ind Y
+  > 1. It is built from the product of the Cantor set and the circle by inserting, over each
+  point s of the Cantor set, countably many clopen copies of the whole space, each attached
+  to the circle over s by a map that collapses an arc. The collapsed arcs range over the
+  whole circle, so the boundary of every sufficiently small open neighbourhood of a point of
+  the product contains an arc, which gives ind Y > 1. The collapsing maps are uniform limits
+  of homeomorphisms, and an argument in the style of M. Brown's theorem on inverse limits of
+  near-homeomorphisms gives the homogeneity. A point of Y lies in at most one inserted copy
+  of each depth, and so Y embeds in a Σ-product of unit intervals. Thus Y is a Corson
+  compact space and in particular a Valdivia compact space.
+points: 60

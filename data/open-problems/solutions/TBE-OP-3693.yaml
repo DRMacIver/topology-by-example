@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3693
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SelfComplement.op3693
+notes: >-
+  There is a Hausdorff space of size 𝔠 that is a T₁-complement of itself. The set is the
+  product of the real line and two points; the points (x,0) are isolated, and the
+  neighbourhoods of (d,1) are given by a free ultrafilter on the line together with almost
+  all points of a member of a fixed partition, up to countably many. In the second topology
+  the two halves are exchanged. Every countable infinite set belongs to uncountably many of
+  the ultrafilters within each member of the partition, so an infinite set that is closed
+  for both topologies is the whole space. The result is published: D. Shakhmatov and M.
+  Tkachenko, Fund. Math. 175 (2002) 163-173, have a countably compact Tychonoff space of
+  size 𝔠 with this property; the space here is simpler and only Hausdorff.
+points: 60

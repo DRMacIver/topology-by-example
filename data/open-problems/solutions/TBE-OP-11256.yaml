@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11256
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubleCompactness.op11256
+notes: >-
+  Let X be a convergent sequence and Y its sum with a countable discrete space. C_p(X) and
+  C_p(Y) are metrizable and each contains a closed copy of the product of N with the other,
+  so Dugundji extension and the decomposition method give C_p(C_p(X)) = C_p(C_p(Y)). The
+  negative answer also follows from the theorem of Dobrowolski, Gul'ko and Mogilski
+  (Topology Appl. 34 (1990) 153-160), which is not used in the proof.
+points: 120

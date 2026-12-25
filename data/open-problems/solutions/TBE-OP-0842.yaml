@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0842
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpSquarePerfectCH.op0842
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a space X such that C_p(X) is hereditarily
+  Lindelöf, hence perfectly normal, while its square contains an uncountable discrete
+  subspace. The square is not perfectly normal: in a perfectly normal space with the
+  countable chain condition and a base of size at most the continuum an uncountable discrete
+  subspace would give more closures of open sets than there are.
+points: 90
