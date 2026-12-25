@@ -386,6 +386,7 @@ theorem shift_borel_quotient (T : FullThetaTower M X) (hX : X ∈ M.carrier) (l 
 /-- Shift a `FullThetaTower M X` across a Case 2 `C_l ↾ B` step by restricting
 `T.order (l + n)` below compatible cone conditions `q n` that only constrain
 the first `l` coordinates. Zero permutations needed. -/
+@[nolint defsWithUnderscore]
 def shift_borel (T : FullThetaTower M X) (hX : X ∈ M.carrier) (l : ℕ)
     (q : ℕ → ZFSet.{u})
     (hq : ∀ n, q n ∈ (T.order (l + n)).P)

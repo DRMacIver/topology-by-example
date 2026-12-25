@@ -144,6 +144,7 @@ theorem extraZero_zero_lift_ext (c : Construction M.carrier) (hsub : M.carrier â
 /-- Every `ThetaTower` with `order n = (extraZero c n).lift hclosed.fixed.sub`
 gives `extraZero_quotient_link` in any `ClosedOver M N` extension (since
 `ClosedOver` preserves countable sets and Borel sets). -/
+@[nolint defsWithUnderscore]
 def ThetaTower.zero_lift (c : Construction M.carrier) (hclosed : ClosedOver M N) :
     ThetaTower N c.X where
   order n := (extraZero c n).lift hclosed.fixed.sub

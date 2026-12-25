@@ -646,6 +646,7 @@ theorem familyLift_large_transfer_pos
 /-- Below every `S ∈ F₁.poset.P` with stem `s` there is `S' ≤ S` with stem `s`
 on which `evalCodeOn W₁ k (apply P_code v) y` is constant for all `v ∈ S'`
 extending `s`. -/
+@[nolint unusedArguments]
 theorem exists_hom_subtree
     {W₀ W₁ : Set ZFSet.{u}} [TransitiveModel W₀] [TransitiveModel W₁]
     {F₁ : CaptureFan.System W₁} {P_code y S s : ZFSet.{u}} {k : ℕ}

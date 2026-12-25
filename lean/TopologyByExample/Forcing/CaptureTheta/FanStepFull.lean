@@ -1834,6 +1834,7 @@ set_option linter.longDeclaration false in
 /-- Complete Laver-fan (`L`) step on `ReadTableTower`, assembling
 `ReadTupleTower.fan_step` with `fan_hquot`, `fan_hcode_nonpos_ro`,
 `fan_hcode_pos`, and `FanReadAll.exists_fan_read_table`. -/
+@[nolint defsWithUnderscore]
 def ReadTableTower.fan_step_of_ultra (T : ReadTableTower M X)
     (U : ℕ → ZFSet.{u})
     (hUn : ∀ n, Name (T.order n) (U n))

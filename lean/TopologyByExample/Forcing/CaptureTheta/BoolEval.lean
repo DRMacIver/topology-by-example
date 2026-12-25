@@ -156,6 +156,7 @@ private theorem uniform_pair_mem_apply {f : ZFSet.{u}} (hf : IsFunction f) {a b 
 there exist a node set `D`, an ordinal `α`, a rank function `r : D → α`, and a
 Boolean value function `v : D → 2` rooted at `∅` with `apply v ∅ = zfNat 1`
 respecting all cylinder, negation, and countable-union equations. -/
+@[nolint unusedArguments]
 def BoolEval (V : Set ZFSet.{u}) [TransitiveModel V] (C y : ZFSet.{u}) : Prop :=
   ∃ D ∈ V, ∃ α ∈ V, ∃ r ∈ V, ∃ v ∈ V,
     α.IsOrdinal ∧
@@ -369,6 +370,7 @@ theorem boolEval_iff_evalCodeOn {V : Set ZFSet.{u}} [TransitiveModel V] {k : ℕ
 `C` is deterministic, every node label lies in `codeLabel k`, and there is a
 rank function `r : D → α` into an ordinal `α` rooted at `∅` witnessing
 well-foundedness of the code tree. -/
+@[nolint unusedArguments]
 def IsWFCode (V : Set ZFSet.{u}) [TransitiveModel V] (C k : ZFSet.{u}) : Prop :=
   (∀ s ∈ V, ∀ y₁ ∈ V, ∀ y₂ ∈ V,
     ZFSet.pair s y₁ ∈ C → ZFSet.pair s y₂ ∈ C → y₁ = y₂) ∧

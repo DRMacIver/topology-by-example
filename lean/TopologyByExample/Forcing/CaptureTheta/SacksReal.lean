@@ -49,6 +49,7 @@ variable {M : CTM.{u}} {G : Set ZFSet.{u}} {c : Construction M.carrier}
 
 /-- Every node `t` in a Sacks tree `T` extends to a node of length `m` whenever
 `dom t = zfNat r` with `r ≤ m`. -/
+@[nolint unusedArguments]
 theorem exists_ext_len_of_sacksTree {V : Set ZFSet.{u}} [TransitiveModel V]
     (hT : IsSacksTree V T) (m : ℕ) :
     ∀ t ∈ T, ∀ r ≤ m, dom t = zfNat r → ∃ u ∈ T, t ⊆ u ∧ dom u = zfNat m := by
@@ -127,6 +128,7 @@ theorem exists_len_of_sacksTree {V : Set ZFSet.{u}} [TransitiveModel V]
   exact ⟨u, hu, hdom⟩
 
 /-- Every node `t` in a `sacksSubtree T u` is unique among nodes of length `dom u`. -/
+@[nolint unusedArguments]
 theorem mem_sacksSubtree_eq_of_dom {V : Set ZFSet.{u}} [TransitiveModel V]
     (hT : IsSacksTree V T) (hu : u ∈ T) {m : ℕ} (hdomu : dom u = zfNat m)
     (ht : t ∈ sacksSubtree T u) (hdomt : dom t = zfNat m) : t = u := by

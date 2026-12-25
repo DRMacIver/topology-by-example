@@ -46,6 +46,7 @@ variable {M : CTM.{u}} {C : Plan M.carrier true} {G : Set ZFSet.{u}}
 /-- Assemble a `StrongThetaTower M X` at a limit cut `δ` from ccc limit orders
 `order n`, forcing projections `forget n k`, adjoint right-paddings `embed n k`,
 and the quotient link at each base arity `n : ℕ`. -/
+@[nolint defsWithUnderscore]
 def limit_strongThetaTower
     (order : ℕ → ForcingPoset M.carrier)
     (forget : ℕ → ℕ → ZFSet.{u})
@@ -87,6 +88,7 @@ def limit_strongThetaTower
 /-- Assemble a `CutState M X C f δ` at a `cf(δ) = ω` limit cut of a wide
 iteration using `CaptureWide.limit_ccc`, a `StrongThetaTower M X`, and
 `limit_sections_countable_cof`. -/
+@[nolint defsWithUnderscore]
 def limit_cutState_of_wide (I : C.Iter f δ)
     (hX : X ∈ M.carrier)
     (h0 : ∅ ∈ δ) (hl : ∀ k ∈ δ, insert k k ∈ δ)

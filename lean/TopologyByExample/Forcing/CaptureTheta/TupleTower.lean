@@ -284,4 +284,6 @@ structure TupleTower (M : CTM.{u}) (X : ZFSet.{u}) extends StrongThetaTower M X 
           evalCodeOn (M.extend (order (n + k)) hG₁).carrier k C
             (dropFirst n k (val G₁ (z_name (n + k))))
 
+attribute [nolint defsWithUnderscore] TupleTower.z_name
+
 end TopologyByExample.Forcing.CaptureTheta

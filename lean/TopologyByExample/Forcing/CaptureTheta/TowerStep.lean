@@ -310,6 +310,7 @@ private theorem le_below_cast {P : ℕ → ForcingPoset M.carrier} {a b : ℕ} (
 
 /-- Shift a `StrongThetaTower M X` across a Case 2 `C_l ↾ B` step below any
 condition `q₀ ∈ (T.order l).P`. Zero permutations needed! -/
+@[nolint defsWithUnderscore]
 def shift_borel (T : StrongThetaTower M X) (hX : X ∈ M.carrier) (l : ℕ)
     {q₀ : ZFSet.{u}} (hq₀ : q₀ ∈ (T.order l).P) : StrongThetaTower M X :=
   let q : ℕ → ZFSet.{u} := fun n ↦ T.embed l n q₀
@@ -650,6 +651,7 @@ theorem prodEmbed_pair (e : ZFSet.{u} → ZFSet.{u}) (p r : ZFSet.{u}) :
 /-- Multiplying a `StrongThetaTower M X` on the right by a fixed ground poset
 `R` that stays ccc and preserves `FixedCounts` over every `T.order n`-generic
 extension yields a complete `StrongThetaTower M X` (Case 1 Souslin tree!). -/
+@[nolint defsWithUnderscore]
 def prod_fixed (T : StrongThetaTower M X) (hX : X ∈ M.carrier) (R : ForcingPoset M.carrier)
     (hRccc : ∀ n, ∀ (G : Set ZFSet.{u}) (hG : IsGeneric (T.order n) G),
       HasCCC (M.extend (T.order n) hG).carrier

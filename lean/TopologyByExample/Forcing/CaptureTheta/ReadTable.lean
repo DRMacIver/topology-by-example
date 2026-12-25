@@ -807,6 +807,7 @@ def ReadTableTower.zero' (c : Construction M.carrier) : ReadTableTower M c.X whe
 
 set_option linter.longDeclaration false in
 /-- Lift `ReadTableTower` across a Case 1 Souslin tree step (`S`). -/
+@[nolint defsWithUnderscore]
 def ReadTableTower.tree_step (T : ReadTableTower M X)
     (π_name : ZFSet.{u}) (hπn : Name (T.order 0) π_name)
     (hlev : ∀ G₀, ∀ hG₀ : IsGeneric (T.order 0) G₀,
@@ -1013,6 +1014,7 @@ def ReadTableTower.tree_step (T : ReadTableTower M X)
 set_option linter.longDeclaration false in
 /-- Shift a `ReadTableTower M X` across a Case 2 `C_l ↾ B` step below any
 condition `q₀ ∈ (T.order l).P`, using the explicit definable `substFirstCode`. -/
+@[nolint defsWithUnderscore]
 def ReadTableTower.shift_borel (T : ReadTableTower M X) (l : ℕ)
     {q₀ : ZFSet.{u}} (hq₀ : q₀ ∈ (T.order l).P) : ReadTableTower M X :=
   let Rs := ReadTupleTower.shift_borel T.toReadTupleTower l hq₀

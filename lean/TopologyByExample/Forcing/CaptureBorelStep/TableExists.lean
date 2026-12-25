@@ -451,6 +451,7 @@ private def mkFinSeq (f : ℕ → ZFSet.{u}) : ℕ → ZFSet.{u}
   | 0 => ∅
   | k + 1 => insert (ZFSet.pair (zfNat k) (f k)) (mkFinSeq f k)
 
+@[nolint unusedArguments]
 private theorem mkFinSeq_spec {V : Set ZFSet.{u}} [TransitiveModel V]
     {A : ZFSet.{u}} (f : ℕ → ZFSet.{u}) (n : ℕ) (hf : ∀ k < n, f k ∈ A) :
     mkFinSeq f n ∈ finSeqs A ∧

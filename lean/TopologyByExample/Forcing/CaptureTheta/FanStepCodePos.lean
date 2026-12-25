@@ -442,6 +442,7 @@ private theorem term_zf2_ce : Term.{u} fun _ _ _ ↦ zfNat.{u} 2 :=
 /-- Uniform witness that `C` is a deterministic well-founded Borel code of
 arity `k` evaluated by rank function `r_ev : D → α` with root rank `β₀`
 (with `fs = finSeqs ZFSet.omega` passed as a parameter). -/
+@[nolint unusedArguments]
 def CodeEvalAt (W : Set ZFSet.{u}) [TransitiveModel W]
     (C k α r_ev β₀ fs : ZFSet.{u}) : Prop :=
   (∀ z ∈ C, ∃ u ∈ fs, ∃ c ∈ W, z = ZFSet.pair u c ∧

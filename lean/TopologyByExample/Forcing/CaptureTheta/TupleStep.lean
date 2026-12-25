@@ -199,6 +199,7 @@ theorem shift_borel_projImage (T : TupleTower M X) (l n k : ℕ)
 set_option linter.longDeclaration false in
 /-- Shift a `TupleTower M X` across a Case 2 `C_l ↾ B` step below any
 condition `q₀ ∈ (T.order l).P`. -/
+@[nolint defsWithUnderscore]
 def TupleTower.shift_borel (T : TupleTower M X) (l : ℕ)
     {q₀ : ZFSet.{u}} (hq₀ : q₀ ∈ (T.order l).P) : TupleTower M X :=
   let Ts := T.toStrongThetaTower.shift_borel T.X_mem l hq₀

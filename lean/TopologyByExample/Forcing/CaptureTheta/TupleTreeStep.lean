@@ -179,6 +179,7 @@ private theorem hasEval_cantor_of_rank
 
 set_option linter.longDeclaration false in
 /-- Complete Case 1 Souslin tree step preserving every field of `TupleTower M X`. -/
+@[nolint defsWithUnderscore]
 def TupleTower.tree_step (T : TupleTower M X) {π_name : ZFSet.{u}}
     (hcomp : ∀ n k p, p ∈ (T.order (n + k)).P →
       apply (T.forget 0 n) (apply (T.forget n k) p) = apply (T.forget 0 (n + k)) p)

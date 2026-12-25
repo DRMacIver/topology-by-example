@@ -1147,6 +1147,7 @@ theorem proj0_cast (T : StrongThetaTower M X) (n : ℕ) :
 
 /-- Complete `StrongThetaTower.tree_step` for a Case 1 Souslin tree `π_name`
 over `T.order 0` (staying `Tall` in every `T.order n`-generic extension). -/
+@[nolint defsWithUnderscore]
 def StrongThetaTower.tree_step (T : StrongThetaTower M X) (hX : X ∈ M.carrier)
     (hcomp : ∀ n k p, p ∈ (T.order (n + k)).P →
       apply (T.forget 0 n) (apply (T.forget n k) p) = apply (T.forget 0 (n + k)) p)

@@ -110,6 +110,7 @@ theorem limit_rank_meets_antichain {P : ForcingPoset M.carrier}
 
 /-- Assemble a `CutState` at a limit cut `δ` of a wide iteration from
 `CaptureWide.limit_ccc`, a limit `ThetaTower M X`, and `Sections`. -/
+@[nolint defsWithUnderscore]
 def limit_cut_state (I : C.Iter f δ)
     (h0 : ∅ ∈ δ) (hl : ∀ k ∈ δ, insert k k ∈ δ)
     (hs : ∀ j, ∀ h : j ∈ δ, Safe (I.stage j h))

@@ -238,6 +238,7 @@ private theorem apply_below_eq' {P Q : ForcingPoset M.carrier} {g q₀ x : ZFSet
 /-- Shift a `ReadingTower M X` across a Case 2 `C_l ↾ B` step below
 `q₀ ∈ (T.order l).P`, setting `shift' := T.shift + l` and
 `read' n p := T.read (l + n) p` (zero projection loss!). -/
+@[nolint defsWithUnderscore]
 def shift_borel (T : ReadingTower M X) (hX : X ∈ M.carrier) (l : ℕ)
     {q₀ : ZFSet.{u}} (hq₀ : q₀ ∈ (T.order l).P) : ReadingTower M X where
   toStrongThetaTower := T.toStrongThetaTower.shift_borel hX l hq₀
@@ -318,6 +319,7 @@ def shift_borel (T : ReadingTower M X) (hX : X ∈ M.carrier) (l : ℕ)
 /-- Lift a `ReadingTower M X` across a Case 1 Souslin tree step
 (`StrongThetaTower.tree_step`), keeping `shift` unchanged and reading
 `(p, s) ↦ T.read n p`. -/
+@[nolint defsWithUnderscore]
 def tree_step (T : ReadingTower M X) (hX : X ∈ M.carrier)
     (hcomp : ∀ n k p, p ∈ (T.order (n + k)).P →
       apply (T.forget 0 n) (apply (T.forget n k) p) = apply (T.forget 0 (n + k)) p)

@@ -87,6 +87,7 @@ theorem traceCCC (st : CutState M X C f i) (hg : IsGeneric st.iter.poset G) :
 
 /-- Advance a `CutState` to a successor stage `insert j j` given a `WideStep`,
 a lifted/shifted `ThetaTower`, and the successor `Sections` preservation. -/
+@[nolint defsWithUnderscore]
 def at_successor (iter : C.Iter f (insert j j)) (hs : WideStep iter X)
     (hprev : CutState M X C f j) (hprep : Prepared iter)
     (tower : ThetaTower M X) (h0 : tower.order 0 = iter.poset)
@@ -102,6 +103,7 @@ def at_successor (iter : C.Iter f (insert j j)) (hs : WideStep iter X)
 /-- Advance a `CutState` to a limit cut `δ` using `CaptureWide.limit_ccc`,
 the limit `ThetaTower`, and `sections_union_countable_of_sub` (`extensions.md`
 lines 361–377). -/
+@[nolint defsWithUnderscore]
 def at_limit (iter : C.Iter f δ) (h0δ : ∅ ∈ δ)
     (hlim : ∀ k ∈ δ, insert k k ∈ δ)
     (hprep : Prepared iter)

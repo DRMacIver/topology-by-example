@@ -148,6 +148,7 @@ def IsChildPred (W₀ : Set ZFSet.{u}) [TransitiveModel W₀] (l : ℕ)
         w = ZFSet.pair (consSeq j t) y)
 
 /-- Named predicate matching `FanReadAllSeq.def_unionCode_eq`. -/
+@[nolint unusedArguments]
 private def IsUnionPred (W₀ : Set ZFSet.{u}) [TransitiveModel W₀] (l : ℕ)
     (u C : ZFSet.{u}) : Prop :=
   ∀ w ∈ W₀, w ∈ C ↔ w = ZFSet.pair ∅ (zfNat 1) ∨

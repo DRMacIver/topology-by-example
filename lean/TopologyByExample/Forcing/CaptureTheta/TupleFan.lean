@@ -185,6 +185,7 @@ set_option linter.longDeclaration false in
 /-- Lift a `ReadTupleTower M X` across a Laver-fan (`L`) step, using
 `FanTower.roFanTower`, `FanLift.fanLiftName`, and
 `FanReadAll.exists_fan_read_table`. -/
+@[nolint defsWithUnderscore]
 def ReadTupleTower.fan_step (T : ReadTupleTower M X)
     (U : ℕ → ZFSet.{u})
     (hUn : ∀ n, Name (T.order n) (U n))

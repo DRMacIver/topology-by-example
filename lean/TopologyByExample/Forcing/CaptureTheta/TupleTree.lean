@@ -44,6 +44,7 @@ variable {M : CTM.{u}} {G H : Set ZFSet.{u}} {X π_name : ZFSet.{u}} {n k : ℕ}
 
 /-- Under `FixedCounts W V`, every countable subset of a set in `W` descends
 to `W` (including functions into `finSeqs ω`). -/
+@[nolint unusedArguments]
 theorem mem_of_fixedCounts_sub {W V : Set ZFSet.{u}} [TransitiveModel W] [TransitiveModel V]
     (hfix : FixedCounts W V) {A Y : ZFSet.{u}} (hY : Y ∈ W) (hA : A ∈ V)
     (hAY : A ⊆ Y) (hAc : IsCountableIn V A) : A ∈ W :=
