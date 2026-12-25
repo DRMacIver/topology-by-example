@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2057
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TentComposants.op2057
+notes: >-
+  No. If the slope of f is at least 19/10, every nondegenerate proper subcontinuum through
+  the constant point at the fixed point of f is an arc, so this composant contains no copy
+  of the inverse limit of the full tent map. Existence of a slope with dense critical
+  orbit (known, Brucks-Misiurewicz) is proved directly by a Baire category argument in the
+  parameter.
+points: 60

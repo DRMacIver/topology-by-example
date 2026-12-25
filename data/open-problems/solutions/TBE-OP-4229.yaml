@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4229
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoversOfHereditarilyIndecomposables.op4229
+notes: >-
+  No, for the question as printed, which does not ask that X be connected. Let Z be a
+  hereditarily indecomposable continuum in the annulus on which the angle has no
+  continuous square root, although it has one on every proper closed subset of Z. The
+  square roots of the angle form a connected double cover C of Z, and C is hereditarily
+  indecomposable. The space X is C together with an isolated point, so C is a proper
+  subcontinuum of X, and the local homeomorphism of X onto Z together with an isolated
+  point is two-to-one on C. This example does not settle the question for connected X.
+points: 60

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4476
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SemiKelley.op4476
+notes: >-
+  Yes. For every point x there is a path of subcontinua from {x} to X, and these paths can
+  be chosen to depend continuously on x. The choice uses a compactness argument with
+  ultrafilters, and a selection argument of Michael's type with unions of delayed arcs in
+  place of convex combinations. The contraction takes a subcontinuum K at time t to the
+  union of the continua chosen for its points. The source also asks about 2^X; the
+  statement here concerns C(X) only.
+points: 60

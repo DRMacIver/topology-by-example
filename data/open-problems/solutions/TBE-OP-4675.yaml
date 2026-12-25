@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4675
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HarmonicFanArcs.op4675
+notes: >-
+  No, for the hypothesis as stated here. In the harmonic fan every connected set of
+  diameter greater than ε that misses the vertex contains an arc of diameter greater than
+  ε, and among pairwise disjoint sets at most one contains the vertex. So all but at most
+  one of the sets contain such arcs, and the harmonic fan satisfies the hypothesis, but it
+  is not locally connected. The argument does not use that the union of the sets is
+  connected.
+points: 20
