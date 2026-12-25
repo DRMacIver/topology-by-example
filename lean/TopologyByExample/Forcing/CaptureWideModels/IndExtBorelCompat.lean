@@ -190,6 +190,8 @@ theorem exists_ro_generic_hitting_entry
       ∃ G_m', ∃ _hGm' : IsGeneric (roPoset (S.iters m).poset) G_m',
         projImage (roPoset (S.iters 0).poset) (roProjGraph (S.emb 0 m)) G_m' = G₀ ∧
         val G_m' (iterZName S m) = dropFirst l m (val G_lm (iterZName S (l + m))) ∧
+        (s.middle.extend (roPoset (S.iters m).poset) _hGm').carrier ⊆
+          (s.middle.extend (roPoset (S.iters (l + m)).poset) hG_lm).carrier ∧
         roElem (S.iters m).poset p₀ ∈ G_m' ∧
         evalCodeOn (s.middle.extend (roPoset (S.iters (l + m)).poset) hG_lm).carrier l
           (val G_m' (apply C_map e))
@@ -275,7 +277,11 @@ theorem exists_ro_generic_hitting_entry
       exact aux (by omega) hG_l
     have hpr_lc : projImage (roPoset (S.iters 0).poset) (roProjGraph (S.emb 0 (l + 0))) G_l =
         G₀ := (hro_proj0_eq_cb (by omega)).trans hpr_l
-    refine ⟨G_l, hG_lc, hpr_lc, G_m, hGm, rfl, ?_, hp₀G, ?_⟩
+    have hWn0_lnc : (M.extend (roPoset (S.iters 0).poset) hGm).carrier ⊆
+        (M.extend (roPoset (S.iters (l + 0)).poset) hG_lc).carrier := by
+      have hsub := ext_sub_of_proj0 R hG₀ hG_lc hpr_lc
+      intro x hx; exact hsub (show x ∈ W₀ from hWm0 ▸ (show x ∈ W_m from hx))
+    refine ⟨G_l, hG_lc, hpr_lc, G_m, hGm, rfl, ?_, hWn0_lnc, hp₀G, ?_⟩
     · have h0 : val G_m (iterZName S 0) = ∅ :=
         ZFSet.ext fun w ↦ ⟨fun hw ↦ by
           obtain ⟨i, hi, _, _, _⟩ := ZFSet.mem_prod.mp
@@ -478,7 +484,7 @@ theorem exists_ro_generic_hitting_entry
           exact ⟨hq, (evalCodeOn_iff_pointwiseEvalRk hAq_ln hz_n).mpr
             ((isPointwiseEvalRel_iff hz_n).mp hpt)⟩
       exact genericExtension_subset_of_mem Rₙ hGn'.subset (hMW₀.trans hW₀_ln) hgset_m
-    exact ⟨G_ln, hG_lnc, hpr_lnc, G_n', hGn', hpr_n', hz_n', ⟨hr₀_P, hr0_ev_ln⟩,
+    exact ⟨G_ln, hG_lnc, hpr_lnc, G_n', hGn', hpr_n', hz_n', hWn'_ln, ⟨hr₀_P, hr0_ev_ln⟩,
       (hCu_iff G_n' hGn' (ext_sub_of_proj0 R hG₀ hGn' hpr_n') (iterZName_mem_tuples S n hGn')
         (hf_read_all G_n' hGn' hpr_n') _ hWn'_ln _ htf_cr).mp (by
           rw [show val G_n' (iterZName S n) =
