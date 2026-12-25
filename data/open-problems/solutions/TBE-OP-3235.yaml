@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3235
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GDeltaPreserving.op3235
+notes: >-
+  The Cantor cube of weight ℵ₁ with two points identified is a compact space of countable
+  ω-cellularity that is not a Moscow space. This refutes the statement for arbitrary
+  compact Hausdorff spaces, as it is given in the catalogue for Open Problem 6.3.2 of
+  Arhangel'skii and Tkachenko. The example is a quotient of a Cantor cube, and nothing is
+  claimed about homogeneous spaces.
+points: 60
