@@ -272,6 +272,7 @@ set_option maxHeartbeats 1200000 in
 -- Combines `hfn_ex`, `hmono`, `hinc`, `hden`, `hcompat`, and `hz_eq` in one closure.
 /-- Complete `TowerRO S'` transport for a Case 2 Borel-cone (`C_l ↾ B`) successor step
 `S' : RemapStageData s c P_tag (insert δ δ)` over `S : RemapStageData s c P_tag δ`. -/
+@[nolint defsWithUnderscore]
 def towerRO_case2_borel_step {S : RemapStageData s c P_tag δ}
     (S' : RemapStageData s c P_tag (insert δ δ))
     (R : TowerRO S) {l : ℕ} (hl : 0 < l)

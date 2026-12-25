@@ -115,6 +115,7 @@ def andQbMem (φ : ZFFormula) : ZFFormula :=
   ZFFormula.and (φ.reindex (· + 2)) (ZFFormula.mem 0 1)
 
 /-- Realization of `andQbMem φ`. -/
+@[nolint unusedArguments]
 theorem realize_andQbMem {W : Set ZFSet.{u}} [TransitiveModel W]
     (φ : ZFFormula) {qb g : ZFSet.{u}} {ρ : ℕ → ZFSet.{u}} :
     Realize W (andQbMem φ) (envCons qb (envCons g ρ)) ↔ Realize W φ ρ ∧ qb ∈ g := by
