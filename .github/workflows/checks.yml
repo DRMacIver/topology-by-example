@@ -72,7 +72,10 @@ jobs:
 
       # The Lean library is not built here: the Lean job compiles the proofs that the query engine emits.
       - name: Rust unit tests
-        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core -p tbe-kernels -p tbe-rows -p tbe-site
+        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core -p tbe-kernels -p tbe-rows -p tbe-site -p tbe-frontier
+
+      - name: Build tbe-frontier CLI
+        run: cargo build --release --manifest-path rust/Cargo.toml -p tbe-frontier
 
       # The importer test reproduces the committed pi-Base snapshot from a clone at the snapshot's
       # commit (it skips without one). Only that commit is fetched; nothing in it is executed.

@@ -20,9 +20,7 @@ from topology_by_example.evaluations import (
     discover_evaluations,
     parse_semver,
 )
-from topology_by_example.frontier_dataset import pack_deterministic_tarball
-
-BIN_PATH = REPO_ROOT / "rust" / "target" / "release" / "tbe-frontier"
+from topology_by_example.frontier_dataset import ensure_binary, pack_deterministic_tarball
 
 
 def _load_frontier_closure():
@@ -90,7 +88,7 @@ def test_pack_equiv3_queries_layout() -> None:
 
 
 def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
-    assert BIN_PATH.is_file(), f"missing release binary {BIN_PATH}"
+    bin_path = ensure_binary()
     props = [
         {"id": f"p{i}", "name": f"Prop {i}", "aliases": [], "role": "main", "lean": None, "is_class": False, "lean_invariant": None, "lean_modules": [], "forms": {"predicate": f"is p{i}", "negation": f"is not p{i}", "plural": f"are p{i}", "plural_negation": f"are not p{i}", "adjective": None, "noun": None}}
         for i in range(6)
@@ -135,20 +133,20 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         for i in range(6)
     }), encoding="utf-8")
 
-    subprocess.run([str(BIN_PATH), "build-pool", "--kb", str(kb_p), "--out", str(pool_p)], check=True)
-    subprocess.run([str(BIN_PATH), "mine", "--pool", str(pool_p), "--out", str(mined_p)], check=True)
-    subprocess.run([str(BIN_PATH), "screen", "--kb", str(kb_p), "--pool", str(pool_p), "--mined", str(mined_p), "--out", str(res_p), "--skip-query"], check=True)
-    subprocess.run([str(BIN_PATH), "dag", "--kb", str(kb_p), "--pool", str(pool_p), "--reserve", str(res_p), "--out", str(dag_p)], check=True)
-    subprocess.run([str(BIN_PATH), "select", "--pool", str(pool_p), "--reserve", str(res_p), "--dag", str(dag_p), "--out", str(sel_p), "--target", "2"], check=True)
+    subprocess.run([str(bin_path), "build-pool", "--kb", str(kb_p), "--out", str(pool_p)], check=True)
+    subprocess.run([str(bin_path), "mine", "--pool", str(pool_p), "--out", str(mined_p)], check=True)
+    subprocess.run([str(bin_path), "screen", "--kb", str(kb_p), "--pool", str(pool_p), "--mined", str(mined_p), "--out", str(res_p), "--skip-query"], check=True)
+    subprocess.run([str(bin_path), "dag", "--kb", str(kb_p), "--pool", str(pool_p), "--reserve", str(res_p), "--out", str(dag_p)], check=True)
+    subprocess.run([str(bin_path), "select", "--pool", str(pool_p), "--reserve", str(res_p), "--dag", str(dag_p), "--out", str(sel_p), "--target", "2"], check=True)
     sel = json.loads(sel_p.read_text(encoding="utf-8"))
     assert sel["metrics"]["comparable_pairs"] == 0
     assert sel["zero_shadow"] is True
     assert len(sel["items"]) == 2
     subprocess.run([
-        str(BIN_PATH), "export", "--pool", str(pool_p), "--portfolio", str(sel_p),
+        str(bin_path), "export", "--pool", str(pool_p), "--portfolio", str(sel_p),
         "--prop-meta", str(pmeta_p), "--out-dir", str(exp_dir), "--git-commit", "abc123",
     ], check=True)
-    subprocess.run([str(BIN_PATH), "verify", "--dir", str(exp_dir)], check=True)
+    subprocess.run([str(bin_path), "verify", "--dir", str(exp_dir)], check=True)
     # Must contain ONLY the clean standalone bundle files.
     assert sorted(p.name for p in exp_dir.iterdir()) == [
         "CANARY.txt", "CITATION.bib", "LICENSE", "README.md",

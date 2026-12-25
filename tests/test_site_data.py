@@ -1006,6 +1006,12 @@ def _is_query_tool_page(rel: Path) -> bool:
     )
 
 
+def _is_evaluation_page(rel: Path) -> bool:
+    """True for versioned evaluation dataset pages under ``evaluations/``, which display archive
+    filenames, JSONL schema fields, canary GUIDs, SHA-256 checksums, and Lean 4 evaluation semantics."""
+    return bool(rel.parts) and rel.parts[0] == "evaluations"
+
+
 def _is_open_problems_desk_page(rel: Path) -> bool:
     """True for the formalized open-problems desk pages (index, leaderboard, resolved log, FAQ,
     domains, and TBE-OP-* problem pages), while leaving curated ``content/problems/*.md`` pages checked."""
@@ -1057,7 +1063,8 @@ def _prepare_no_lean_identifiers(built, content):
     out_str = str(built.out)
     pages = [rel for rel in site.scans
              if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
-                     or _is_open_problems_desk_page(Path(rel)))]
+                     or _is_open_problems_desk_page(Path(rel))
+                     or _is_evaluation_page(Path(rel)))]
     assert len(pages) > 50
     pages.sort(key=lambda rel: os.path.getsize(f"{out_str}/{rel}"), reverse=True)
     return prepared, pages
