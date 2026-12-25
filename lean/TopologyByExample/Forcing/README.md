@@ -41,7 +41,7 @@ Genuine Lean 4 `MetaM` tactics (namespace `TopologyByExample.Forcing.FormulaMeta
 ## Specialized Model Families
 
 ### `Forcing/Capture*` — Prediction/Capture Iterations & Models
-Large family of modules proving consistency of combinations involving Borel's conjecture, Q-sets, Souslin trees, bounding/splitting numbers, and meagre covering (`Capture`, `CaptureBorelStep`, `CaptureIteration`, `CapturePatterns`, `CaptureSchedule`, `CaptureSymmetry`, `CaptureTheta`, `CaptureTraces`, `CaptureVertices`, `CaptureWide`, `CaptureWideModels`, etc.).
+Large family of modules proving consistency of combinations involving Borel's conjecture, Q-sets, Souslin trees, bounding/splitting numbers, and meagre covering (`Capture`, `CaptureIteration`, `CapturePatterns`, `CaptureSchedule`, `CaptureSymmetry`, `CaptureTraces`, `CaptureVertices`, `CaptureWide`, etc.).
 
 ### `Forcing/Universe/` — Universe Property Profiles & Row Assembly
 Formal definitions of the universe properties tracked by the project (`ExistsQSetIn`, `BorelIn`, cardinal-characteristic equalities), implication rules, and profile realization theorems.

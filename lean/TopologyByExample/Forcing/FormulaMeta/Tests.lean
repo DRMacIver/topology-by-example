@@ -14,7 +14,7 @@ public import TopologyByExample.Forcing.FormulaMeta.Lib
 Demonstrates 1–3 line automated proofs for predicates modeled on:
 - `CaptureSymmetry/IterFormula.lean` (`IsInjection`, `HasInjectionIn`,
   `cardSuccIn`, `ZFSet.prod`, `dom`, `restrict`, `IsFunction`),
-- `CaptureBorelStep/UniformEval.lean` (`IsOrdinal`, `IsDetCode`,
+- deterministic Borel code evaluation predicates (`IsOrdinal`, `IsDetCode`,
   `tuples`/`funsIn`, `snocSeq`),
 - `CaptureSymmetry/ProfileFormula.lean` (closed `ZFFormula.IsSentence`
   synthesis for `CHIn`, `GCHIn`, `DiamondIn`, `ExistsBinarySouslinTreeIn`,
@@ -200,7 +200,7 @@ theorem test_u_symbolic_indices (a b : ℕ) :
   uform_auto
 
 /-- Deep 4-way disjunction inside nested bounded quantifiers in default 200k heartbeats
-(modeled on `CaptureBorelStep/UniformEval.lean`'s `uniform_isCodeEval`). -/
+(modeled on deterministic Borel code evaluation). -/
 theorem test_u_deep_disjunction (a b : ℕ) :
     Uniform.{u} fun V _ ρ ↦
       (ZFSet.IsOrdinal (ρ a) ∧ IsFunction (ρ b) ∧ dom (ρ b) = ρ a) ∧

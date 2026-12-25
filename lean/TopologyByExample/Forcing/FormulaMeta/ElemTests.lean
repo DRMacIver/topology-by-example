@@ -10,11 +10,10 @@ public import TopologyByExample.Forcing.FormulaMeta.ElemTactic
 /-!
 # Regression tests for `ElemTactic` (`d0f_auto`, `zfdef_auto`, `htheta_auto`, `elem_*`)
 
-Exercises every tactic in `FormulaMeta/ElemTactic.lean` against the exact
-patterns from `CaptureWideModels/IndExtTreeFilter.lean` (`D ∈ N` and
-`∃ e₃ ∈ N, ...` combining `D0F.Forces`, `apply`, `normElemFn`, `check`, and
-`P.Compat`) and `CaptureWideModels/IndExtTreeStepDone.lean` (`coneNodeD0` and
-`definable_forcesConeSub`) without importing any `Capture*` or `Wip*` modules.
+Exercises every tactic in `FormulaMeta/ElemTactic.lean` against bounded
+forcing and elementary-submodel patterns (`D ∈ N` and `∃ e₃ ∈ N, ...`
+combining `D0F.Forces`, `apply`, `normElemFn`, `check`, and `P.Compat`, plus
+cone-node predicates) without importing any `Capture*` or `Wip*` modules.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
