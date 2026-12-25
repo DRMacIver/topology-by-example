@@ -1,0 +1,29 @@
+problem_id: TBE-OP-4488
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ComplexInd.op4488
+notes: >-
+  Yes. This is known: M. G. Charalambous and J. Krzempek, On inductive dimension modulo a
+  simplicial complex, Topology Appl. 159 (2012), 669–678, constructed such continua, also
+  for transfinite values, as described in the introduction of J. Krzempek,
+  arXiv:1203.4581; the paper itself was not read here. The proof formalised here is a
+  different one. Write E(j, M) for the statement that M is an absolute extensor for every
+  compact metrizable space of dimension less than j. If E(j, M) holds, so does E(j+1, N *
+  M) for nonempty N. Since the join of two copies of |K| is not contractible, there are a
+  largest j with E(j, |K|) and a largest q with E(q, |K| * |K|), and compact metrizable
+  spaces X0 and X1 of dimension j and q for which |K|, respectively |K| * |K|, is not an
+  absolute extensor. The space X1 has dimension two modulo K and inductive dimension at
+  most two modulo K. The other summand comes from a finite tower that starts with a point.
+  One step replaces a space Y by a resolution of the product of an interval and a space
+  containing X0, in which countably or uncountably many points, at most one on each level,
+  are replaced by copies of Y; the maps to Y oscillate near the replaced point, so that
+  every closed set which separates in the relevant way contains a whole copy of Y. Each
+  step raises the large inductive dimension modulo K, keeps it finite, and keeps the
+  triple join of |K| an absolute extensor. A closed subset of a late stage has inductive
+  dimension exactly n modulo K, and its disjoint sum with X1 is the required space.
+points: 60
