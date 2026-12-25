@@ -5891,3 +5891,7 @@ public import TopologyByExample.Theorems.FreeGroupCountableCompactness
 public import TopologyByExample.Theorems.LineCircleSubgroups
 public import TopologyByExample.Theorems.RaikovCompleteAbelian
 public import TopologyByExample.Theorems.StoneCechDimension
+public import TopologyByExample.Theorems.LocalHomotopySum
+public import TopologyByExample.Theorems.LocalHomotopyExtension
+public import TopologyByExample.Theorems.LocalHomotopyProduct
+public import TopologyByExample.Theorems.LocalProductPaths

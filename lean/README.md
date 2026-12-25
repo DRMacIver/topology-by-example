@@ -3959,3 +3959,14 @@ General results extracted from solutions of open problems:
 - `Theorems/LineCircleSubgroups`: a Hausdorff group containing the line and the circle contains a closed square.
 - `Theorems/RaikovCompleteAbelian`: complete abelian topological groups are closed in every Hausdorff group.
 - `Theorems/StoneCechDimension`: the Stone–Čech compactification of a normal space keeps the covering dimension bound.
+
+### Local homotopy and paths
+
+- `Theorems/LocalHomotopySum` gives the disjoint sum laws for the two open basis
+  conditions, $LC$ and $LC^1$.
+- `Theorems/LocalHomotopyExtension` shows that a contractible open basis passes
+  in both directions across an open extension.
+- `Theorems/LocalHomotopyProduct` proves the product laws for the two bases and $LC$,
+  including preservation of $LC$ by retracts.
+- `Theorems/LocalProductPaths` obtains injective paths locally in a product from
+  one factor without isolated points.
