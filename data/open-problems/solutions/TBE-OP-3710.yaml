@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3710
+resolution: literature_resolution
+side: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeirdReals.op3710
+notes: >-
+  The example is a locally countable refinement of the topology of the Cantor set. The
+  points are divided into countably many levels, and some points are limits of a sequence of
+  the previous level, in such a way that every uncountable set contains one of these
+  sequences. It is a variant of a space of van Douwen and Wicke (A real, weird topology on
+  the reals, Houston J. Math. 3 (1977)); Davis and Smith (Topology Proc. 4 (1979)) noted
+  that their space answers the question.
+points: 60

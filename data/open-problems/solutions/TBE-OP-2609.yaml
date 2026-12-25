@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2609
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GroupableCovers.not_op2609_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is a set of real numbers all of whose countable large
+  open covers are ω-groupable, but which does not satisfy U_fin(𝒪, Ω). It is the image of a
+  dominating family in the Baire space, and it is not a Menger space. The question is due to
+  B. Tsaban. According to the source, near coherence of filters implies a positive answer
+  (L. Zdomskyy); that side is not treated here.
+points: 30

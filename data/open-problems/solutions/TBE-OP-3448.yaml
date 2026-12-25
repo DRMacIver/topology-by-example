@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3448
+resolution: literature_resolution
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConnectedFibres.op3448_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+notes: >-
+  Under Jensen's diamond principle the connected Fedorchuk compactum is such a space: every
+  infinite closed subset contains a fibre of the projection to a countable stage, and this
+  fibre is connected with more than one point, so zero-dimensional closed subsets are
+  finite. V. V. Fedorchuk (Math. USSR Sbornik 25 (1975), 37-57) and J. Hart and K. Kunen
+  (First countable continua and proper forcing, arXiv:math/0608035) have such spaces under
+  CH. Whether ZFC proves the existence is not treated.
+points: 30

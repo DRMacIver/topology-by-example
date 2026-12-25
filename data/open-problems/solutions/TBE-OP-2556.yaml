@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2556
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderSquare.op2556
+notes: >-
+  By a theorem of I. Farah (Dimension phenomena associated with βℕ-spaces, Topology Appl.
+  125 (2002)) a continuous map from ℕ* × ℕ* to ℕ* locally depends on at most one coordinate.
+  Applied to the coordinates of a homeomorphism of ℕ* × ℕ* onto itself, this shows that on
+  each product of two members of some finite clopen partition the homeomorphism is a product
+  of two maps, up to an exchange of the coordinates.
+points: 60

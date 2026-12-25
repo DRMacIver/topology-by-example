@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2602
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderPoints.not_op2602_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  The statement fails if there is a P-point in ℕ*, in particular under the Continuum
+  Hypothesis, because homeomorphisms of ℕ* map P-points to P-points (W. Rudin; see Hart and
+  van Mill, Problems on βℕ, arXiv:2205.11204). The source asks whether the statement is
+  consistent, and this is not settled here.
+points: 30

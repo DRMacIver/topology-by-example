@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2577
+resolution: literature_resolution
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TychonoffCofinite.op2577_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH there is an infinite completely regular Hausdorff space in which the connected
+  sets with more than one point are exactly the cofinite sets. The consistency (indeed with
+  a perfectly normal space, under CH) is due to G. Gruenhage, Spaces in which the
+  nondegenerate connected sets are the cofinite sets, Proc. Amer. Math. Soc. 122 (1994). The
+  proof here is a direct construction of aleph_1 generic points in the power R^(omega_1).
+  Whether such a space exists in ZFC is not settled.
+points: 30

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4618
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PPointHomogeneity.op4618_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  For countable κ the implication from RH(κ) to RT(κ) holds in ZFC, since a permutation of
+  the pieces of a partition of the natural numbers permutes copies of a P-point. If κ ≥ 𝔠,
+  then RH(κ) fails or there are fewer than κ P-points, since some set of κ P-points is dense
+  and another one is not. Under the Continuum Hypothesis there are no other cardinals. The
+  question is due to J. Steprāns (Open Problems in Topology).
+points: 10

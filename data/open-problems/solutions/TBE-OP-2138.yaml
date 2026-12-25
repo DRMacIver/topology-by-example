@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2138
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallWProducts.op2138
+notes: >-
+  The point-picker has no winning strategy at p iff from sets with p in their closures one
+  can choose points converging to p (Sharma). This property passes from finite subproducts
+  to the countable product by thinning one coordinate at a time and a diagonal choice.
+points: 60
