@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0837
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SimpleHomeo.op0837
+notes: >-
+  Every nontrivial closed normal subgroup is the whole group. The proof uses homeomorphisms
+  of finite-dimensional cubes that push points inside balls, homeomorphisms supported in
+  product neighbourhoods, and a minimality argument for closed normal subgroups.
+points: 180

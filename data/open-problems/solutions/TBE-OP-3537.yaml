@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3537
+resolution: consistent
+side: consistent
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedSeparablePFA.op3537
+forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+notes: >-
+  Under the Proper Forcing Axiom regular spaces of countable spread are hereditarily
+  Lindelöf, by a theorem of Todorčević, which is the only use of the axiom. It follows that
+  all finite powers of X are hereditarily Lindelöf. Positive answers under the axiom SA were
+  known to the source of the question.
+points: 30

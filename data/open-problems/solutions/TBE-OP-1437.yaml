@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1437
+resolution: consistent
+side: consistent_not
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountablyCompactPlank.op1437
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis let Z be a scattered locally compact countably compact
+  Hausdorff space of size aleph_1 which maps onto the unit interval. The example is the
+  product of the one-point compactifications of Z and of the ordinal omega_2 without the
+  corner. It is countably compact and every continuous real function on it has countable
+  range, but it contains a closed copy of Z and is not exponentially separable.
+points: 30

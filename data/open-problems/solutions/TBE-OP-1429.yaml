@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1429
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MutualClosed.op1429
+notes: >-
+  The spaces are built from a rigid set of reals as strings of pieces with labels. A linear
+  homeomorphism would have to carry different amounts through odd and even labels, but the
+  variation along the chains of pieces is bounded.
+points: 60
