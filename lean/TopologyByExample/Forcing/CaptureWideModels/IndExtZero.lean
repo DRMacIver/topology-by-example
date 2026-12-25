@@ -169,12 +169,12 @@ structure ModelParams (S : RemapStageData s c P_tag δ) (params : ZFSet.{u}) {θ
   aleph1_lt_theta : aleph1In s.middle.carrier ∈ θ
   /-- `δ ∈ gm.M₀`. -/
   delta_mem : δ ∈ gm.M₀
-  /-- `S.kinds ∈ gm.M₀`. -/
-  kinds_mem : S.kinds ∈ gm.M₀
-  /-- Every book `S.books n ∈ gm.M₀`. -/
-  books_mem : ∀ n, S.books n ∈ gm.M₀
-  /-- Per-stage auxiliary parameter map (tree/fan/borel names) lies in `gm.M₀`. -/
-  params_mem : params ∈ gm.M₀
+  /-- `S.kinds ∈ gm.middleSubmodel`. -/
+  kinds_mem : S.kinds ∈ gm.middleSubmodel
+  /-- Every book `S.books n ∈ gm.middleSubmodel`. -/
+  books_mem : ∀ n, S.books n ∈ gm.middleSubmodel
+  /-- Per-stage auxiliary parameter map (tree/fan/borel names) lies in `gm.middleSubmodel`. -/
+  params_mem : params ∈ gm.middleSubmodel
   /-- `c.X ∈ gm.M₀`. -/
   X_mem : c.X ∈ gm.M₀
   /-- `c.J ∈ gm.M₀`. -/

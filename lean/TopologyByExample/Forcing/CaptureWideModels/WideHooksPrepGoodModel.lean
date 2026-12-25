@@ -422,13 +422,11 @@ theorem exists_goodCutModel_containing_middle {s : WideSource.{u}}
 /-- Exact `hgm_of` provider for `IndExtState.limit_cf_omega_done` from
 `WideThetaChoice` and `exists_goodCutModel_containing_middle`.
 
-NOTE: `ModelParams` (`IndExtZero.lean`) places `delta_mem`, `kinds_mem`,
-`books_mem`, and `params_mem` in `gm.M₀` rather than `gm.middleSubmodel`,
-even though downstream consumers in `CaptureWideModels` only use them via
-`gm.M₀_subset_middleSubmodel` (while `X_mem` and `forest_mem` truly live in
-`s.ground.carrier`). We pass those countable families explicitly (`Bset` in
-`H(T.θ)^{s.ground}`, `Mset` in `H(T.θ)^{s.middle}`) and also provide the
-unconditional middle-stage version `exists_goodCutModel_of_middle_stage` below. -/
+NOTE: `ModelParams` (`IndExtZero.lean`) places `delta_mem`, `X_mem`, and
+`forest_mem` in `gm.M₀` and `kinds_mem`, `books_mem`, and `params_mem` in
+`gm.middleSubmodel`. We keep the ground-parameter wrapper here for
+backwards compatibility and also provide the unconditional middle-stage
+version `exists_goodCutModel_of_middle_stage` below. -/
 theorem hgm_of_of_ground_params {s : WideSource.{u}}
     {c : Construction s.ground.carrier} {P_tag : TagPartition s.middle}
     {δ : ZFSet.{u}} (T : WideThetaChoice s c)
@@ -491,8 +489,11 @@ theorem hgm_of_of_ground_params {s : WideSource.{u}}
   have hp_N : params ∈ gm.M₀ :=
     hgpN (ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert_of_mem _
       (ZFSet.mem_insert_of_mem _ (ZFSet.mem_singleton.mpr rfl)))))
-  refine ⟨gm, T.mk_modelParams S gm hPN hLN hδ_N hk_N
-    (fun n ↦ hgpN (ZFSet.mem_union.mpr (.inr (hBin n)))) hp_N hXN hJN
+  refine ⟨gm, T.mk_modelParams S gm hPN hLN hδ_N
+    (gm.M₀_subset_middleSubmodel T.aleph1_lt_ground hk_N)
+    (fun n ↦ gm.M₀_subset_middleSubmodel T.aleph1_lt_ground
+      (hgpN (ZFSet.mem_union.mpr (.inr (hBin n)))))
+    (gm.M₀_subset_middleSubmodel T.aleph1_lt_ground hp_N) hXN hJN
     (fun n ↦ hex'N (ZFSet.mem_union.mpr (.inr (hMin n).1)))
     (fun n ↦ hex'N (ZFSet.mem_union.mpr (.inr (hMin n).2.1)))
     (fun n ↦ hex'N (ZFSet.mem_union.mpr (.inr (hMin n).2.2.1)))

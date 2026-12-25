@@ -317,33 +317,31 @@ theorem modelParams_of_succ {θ : ZFSet.{u}} {gm : GoodCutModel s θ}
   have hHT := heredCardLtIn_isTransitive hθM hθReg.1
   have hT : IsTransitiveClass { z | z ∈ heredCardLtIn s.middle.carrier θ } :=
     fun _ _ hu hv ↦ hHT _ hu hv
-  have hres_M₀ : ∀ {f : ZFSet.{u}}, f ∈ gm.M₀ → restrict f δ ∈ gm.M₀ := fun {f} hf ↦ by
-    have hHT0 := heredCardLtIn_isTransitive gm.theta_mem gm.theta_reg.1
-    have hT₀ : IsTransitiveClass { z | z ∈ heredCardLtIn s.ground.carrier θ } :=
-      fun _ _ hu hv ↦ hHT0 _ hu hv
-    have hfm := ((mem_heredCardLtIn gm.theta_mem gm.theta_reg.1).mp (gm.M₀_elem.2.2.1 hf)).1
-    have hδm := ((mem_heredCardLtIn gm.theta_mem gm.theta_reg.1).mp (gm.M₀_elem.2.2.1 hδ_mem)).1
-    refine elemSubmodel_sep_mem gm.M₀_elem.2.2 hHT0
-      (φ := .ex (.ex (.and (isPair 1 0 2) (.mem 1 3))))
-      (ρ := fun _ ↦ δ) (fun _ ↦ hδ_mem) hf
-      (subset_mem_heredCardLtIn_of_mem gm.theta_mem gm.theta_reg.1
-        (restrict_mem hfm hδm) (gm.M₀_elem.2.2.1 hf) (fun _ h ↦ (mem_restrict.mp h).1))
-      (fun _ h ↦ (mem_restrict.mp h).1)
-      fun z hz ↦ by
-        rw [mem_restrict]
-        simp only [realize_ex, realize_and, realize_mem, Set.mem_ofPred_eq,
-          envCons_zero, envCons_succ]
-        have hzH := hHT0 _ (gm.M₀_elem.2.2.1 hf) hz
-        constructor
-        · rintro ⟨-, i, hi, v, heq⟩
-          have hp := heq ▸ hzH
-          have hiH := hHT0 _ (hHT0 _ hp (ZFSet.mem_pair.mpr (.inl rfl)))
-            (ZFSet.mem_singleton.mpr rfl)
-          have hvH := hHT0 _ (hHT0 _ hp (ZFSet.mem_pair.mpr (.inr rfl)))
-            (ZFSet.mem_pair.mpr (.inr rfl))
-          exact ⟨i, hiH, v, hvH, (realize_isPair hT₀ hzH).mpr heq, hi⟩
-        · rintro ⟨i, -, v, -, hp, hi⟩
-          exact ⟨hz, i, hi, v, (realize_isPair hT₀ hzH).mp hp⟩
+  have hres_N : ∀ {f : ZFSet.{u}}, f ∈ gm.middleSubmodel → restrict f δ ∈ gm.middleSubmodel :=
+    fun {f} hf ↦ by
+      have hfm := ((mem_heredCardLtIn hθM hθReg.1).mp (mp'.elem.2.2.1 hf)).1
+      have hδm := ((mem_heredCardLtIn hθM hθReg.1).mp (mp'.elem.2.2.1 hδN)).1
+      refine elemSubmodel_sep_mem mp'.elem.2.2 hHT
+        (φ := .ex (.ex (.and (isPair 1 0 2) (.mem 1 3))))
+        (ρ := fun _ ↦ δ) (fun _ ↦ hδN) hf
+        (subset_mem_heredCardLtIn_of_mem hθM hθReg.1
+          (restrict_mem hfm hδm) (mp'.elem.2.2.1 hf) (fun _ h ↦ (mem_restrict.mp h).1))
+        (fun _ h ↦ (mem_restrict.mp h).1)
+        fun z hz ↦ by
+          rw [mem_restrict]
+          simp only [realize_ex, realize_and, realize_mem, Set.mem_ofPred_eq,
+            envCons_zero, envCons_succ]
+          have hzH := hHT _ (mp'.elem.2.2.1 hf) hz
+          constructor
+          · rintro ⟨-, i, hi, v, heq⟩
+            have hp := heq ▸ hzH
+            have hiH := hHT _ (hHT _ hp (ZFSet.mem_pair.mpr (.inl rfl)))
+              (ZFSet.mem_singleton.mpr rfl)
+            have hvH := hHT _ (hHT _ hp (ZFSet.mem_pair.mpr (.inr rfl)))
+              (ZFSet.mem_pair.mpr (.inr rfl))
+            exact ⟨i, hiH, v, hvH, (realize_isPair hT hzH).mpr heq, hi⟩
+          · rintro ⟨i, -, v, -, hp, hi⟩
+            exact ⟨hz, i, hi, v, (realize_isPair hT hzH).mp hp⟩
   have hP_N : ∀ n, (S.iters n).poset.P ∈ gm.middleSubmodel := fun n ↦ by
     have hPm : (S.iters n).poset.P ∈ s.middle.carrier := (S.iters n).poset.P_mem
     have hsub : (S.iters n).poset.P ⊆ (S'.iters n).poset.P := fun p hp ↦ by
@@ -382,8 +380,8 @@ theorem modelParams_of_succ {θ : ZFSet.{u}} {gm : GoodCutModel s θ}
       exact ZFSet.pair_mem_prod.mpr ⟨ha, mem_pool.mpr ⟨(mem_pool.mp hu).mem, (mem_pool.mp hu).sub,
         (mem_pool.mp hu).fn, hdom_sub, (mem_pool.mp hu).pattern⟩⟩
   refine ⟨mp'.elem, mp'.theta_reg_M, mp'.aleph1_lt_theta, hδ_mem,
-    hkinds ▸ hres_M₀ mp'.kinds_mem, fun n ↦ hbooks n ▸ hres_M₀ (mp'.books_mem n),
-    hparams ▸ hres_M₀ mp'.params_mem,
+    hkinds ▸ hres_N mp'.kinds_mem, fun n ↦ hbooks n ▸ hres_N (mp'.books_mem n),
+    hparams ▸ hres_N mp'.params_mem,
     mp'.X_mem, mp'.forest_mem, mp'.pow_X_H, hP_N, ?_, mp'.baseP_mem, mp'.baseLe_mem,
     mp'.threads_gen⟩
   · intro n
