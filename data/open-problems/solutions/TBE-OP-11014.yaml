@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11014
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LineLimits.op11014
+notes: >-
+  The space has the rational points of the plane as isolated points, one limit point on
+  every horizontal line of irrational height, and two end points. The limit points defeat
+  every clopen partition of the rational points that separates the ends. The space maps
+  injectively and continuously to the plane, so it is realcompact.
+points: 10

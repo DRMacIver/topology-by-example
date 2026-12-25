@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3624
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CirclePairs.op3624
+notes: >-
+  The space is the circle. The product and the sum of a pair embed the second symmetric
+  product in S¹ × ℂ, and straight line homotopies of the sum with fixed product retract it
+  to the set of pairs that contain the point 1. This set is a strong deformation retract,
+  although the circle is not contractible.
+points: 60

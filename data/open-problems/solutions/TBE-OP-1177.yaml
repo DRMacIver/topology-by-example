@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1177
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallInd.op1177
+notes: >-
+  For compact Hausdorff X, Y with ind at most 1 we have ind(X x Y) at most 2. The boundary
+  of a rectangle is a union of two closed sets of dimension at most 1 whose intersection is
+  zero-dimensional, and such a union has dimension at most 1.
+points: 60

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2492
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConvexPieces.op2492
+notes: >-
+  There is a hereditarily indecomposable metric continuum of covering dimension greater than
+  one without a continuous map onto a nontrivial solenoid. It is the intersection of a
+  decreasing sequence of connected finite unions of convex sets in the Hilbert cube; each of
+  them lies in the set of the points of the preceding one where a zigzag function of a new
+  coordinate agrees with a given piecewise affine function, and it cuts the preceding one in
+  the direction of the new coordinate. A map to the circle whose restriction to the next set
+  has a continuous m-th root has an m-th root itself, and a map of a finite union of convex
+  sets with roots of arbitrarily large order has a logarithm. So every coordinate of a map
+  to a solenoid has a logarithm, and the map is not onto.
+points: 60

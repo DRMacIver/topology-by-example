@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3637
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeRank.op3637
+notes: >-
+  A compact Hausdorff space with ind at most m has trInd at most omega^m, by a sum formula
+  for the ranks of closed unions. So omega^m + 1 is not a value for spaces with ind = m,
+  whatever m is.
+points: 60

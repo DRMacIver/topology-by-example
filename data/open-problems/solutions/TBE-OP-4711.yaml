@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4711
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CircleExtensor.op4711
+notes: >-
+  L1 is the two-point space and L2 the circle. Every space that is weakly
+  infinite-dimensional modulo the circle is so modulo two points, while the interval has
+  dimension 0 modulo the circle and not modulo two points.
+points: 20

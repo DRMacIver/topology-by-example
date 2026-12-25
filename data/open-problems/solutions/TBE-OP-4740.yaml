@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4740
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Polyhedron.op4740
+notes: >-
+  There is a dichotomy. A connected polyhedron is an absolute extensor for normal spaces of
+  covering dimension at most 1, and there are such spaces without large inductive dimension,
+  for instance a sum of compacta of covering dimension 1 with unbounded large inductive
+  dimension. For a disconnected complex or polyhedron the inductive dimensions modulo it
+  bound the large inductive dimension, in the finite and in the transfinite case. The result
+  is published: V. V. Fedorchuk, Topology Appl. 158 (2011) 1493-1502.
+points: 20

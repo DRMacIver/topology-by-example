@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1663
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudoArcRetract.op1663
+notes: >-
+  Relative lifting of maps through lattice walks in hereditarily indecomposable compacta,
+  using folds of graphs, and a retraction obtained from an approximate inverse limit.
+points: 60

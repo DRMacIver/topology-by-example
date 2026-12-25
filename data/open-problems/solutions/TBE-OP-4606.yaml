@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4606
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EfdClass.op4606
+notes: >-
+  The class efd-C consists of the ANR-compacta L for which finite dimension modulo L implies
+  finite covering dimension for compact metrizable spaces, and it is closed under joins. The
+  circle is the join of two two-point spaces, so it belongs to the class. It is connected,
+  hence not an I-polyhedron.
+points: 20
