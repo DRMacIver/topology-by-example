@@ -171,4 +171,49 @@ theorem test_sentence_large_power :
             HasInjectionIn V (cardSuccIn V (aleph2In V)) (powersetIn V (aleph1In V))) := by
   zf_sentence
 
+/-! ### 5. Symbolic `Nat` index & deep-disjunction regression tests -/
+
+/-- Symbolic `Nat` indices (`ρ s`, `ρ a`, `ρ b`) in `pure_delta0` without `.reindex`. -/
+theorem test_d0_symbolic_indices (s a b : ℕ) :
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+      ∀ z ∈ ρ s, ∃ x ∈ ρ a, ∃ y ∈ ρ b, z = ZFSet.pair x y) := by
+  pure_delta0
+
+/-- Symbolic shifted indices (`ρ (w + 1)`, `ρ D`, `ρ s`) with pair quantifiers. -/
+theorem test_d0_symbolic_shifted (w D s : ℕ) :
+    PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
+      ∀ x y, ZFSet.pair x y ∈ ρ s → x ∈ ρ (w + 1) ∧ y ∈ ρ D) := by
+  pure_delta0
+
+/-- Symbolic `Nat` indices (`ρ w`, `ρ D`, `ρ s`, `ρ t`) in `pure_formula`. -/
+theorem test_pf_symbolic_indices (w D s t : ℕ) :
+    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+      ∃ n ∈ ρ w, ∃ g ∈ T, ZFSet.IsFunc n (ρ D) g ∧
+        ∀ i ∈ ρ D, (∀ k ∈ n, ¬ ZFSet.pair k i ∈ g) →
+          ∀ j ∈ ρ w, ∀ k ∈ ρ w, ZFSet.pair i j ∈ ρ s → ZFSet.pair i k ∈ ρ t → j = k) := by
+  pure_formula
+
+/-- Symbolic `Nat` indices (`ρ a`, `ρ (b + 1)`) in `uform_auto`. -/
+theorem test_u_symbolic_indices (a b : ℕ) :
+    Uniform.{u} fun _ _ ρ ↦
+      ∀ x ∈ ρ a, ∃ y ∈ ρ (b + 1), ZFSet.pair x y ∈ ρ a ∧ ZFSet.IsOrdinal y := by
+  uform_auto
+
+/-- Deep 4-way disjunction inside nested bounded quantifiers in default 200k heartbeats
+(modeled on `CaptureBorelStep/UniformEval.lean`'s `uniform_isCodeEval`). -/
+theorem test_u_deep_disjunction (a b : ℕ) :
+    Uniform.{u} fun V _ ρ ↦
+      (ZFSet.IsOrdinal (ρ a) ∧ IsFunction (ρ b) ∧ dom (ρ b) = ρ a) ∧
+      ∀ s ∈ dom (ρ b),
+        (∃ i ∈ ρ a, ZFSet.pair s (ZFSet.pair (zfNat 0) i) ∈ ρ b ∧
+          ∀ t ∈ V, t ∈ apply (ρ b) s ↔ t ∈ ρ a ∧ apply t i = zfNat 0) ∨
+        (ZFSet.pair s (zfNat 1) ∈ ρ b ∧
+          ∀ t ∈ V, t ∈ apply (ρ b) s ↔ t ∈ ρ a ∧ t ∉ apply (ρ b) (zfNat 1)) ∨
+        (ZFSet.pair s (zfNat 2) ∈ ρ b ∧
+          ∀ k ∈ ZFSet.omega.{u}, ZFSet.pair s k ∈ ρ b ∧
+            apply (ρ b) k ∈ apply (ρ b) s) ∨
+        (ZFSet.pair s (zfNat 3) ∈ ρ b ∧
+          ∃ j ∈ ZFSet.omega.{u}, apply (ρ b) j = zfNat 3) := by
+  uform_auto
+
 end TopologyByExample.Forcing.FormulaMeta.Tests

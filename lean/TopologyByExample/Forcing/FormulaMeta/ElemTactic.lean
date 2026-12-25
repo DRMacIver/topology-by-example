@@ -15,7 +15,9 @@ public meta import TopologyByExample.Forcing.FormulaMeta.Attr
 
 Provides five Lean 4 `MetaM` tactics following `FormulaMeta/Tactic.lean`'s
 architecture (including `Core.getMessageLog` / `Core.setMessageLog` isolation
-for Lean 4.28's module system):
+for Lean 4.28's module system, structural-connective-first ordering, O(1)
+head-symbol dispatch, and direct `MetaM` proof construction with zero
+exponential `Term.exprToSyntax` delaboration):
 
 - `d0f_auto`: closes `∃ φ : D0F, ∀ ρ, φ.eval ρ ↔ P ρ` via `PureDelta0.toD0F`
   and `pure_delta0` (or direct `D0F` recursion).
@@ -74,10 +76,10 @@ private def elemFirst (ts : List (TacticM Unit)) : TacticM Bool := do
     if ← elemTry t then return true
   return false
 
-/-- Main goal target after instantiating metavariables and beta-reducing. -/
+/-- Main goal target after instantiating metavariables, stripping `mdata`, and beta-reducing. -/
 private def elemTarget : TacticM Expr := do
   let g ← getMainGoal
-  return (← instantiateMVars (← g.getType)).headBeta
+  return (← instantiateMVars (← g.getType)).consumeMData.headBeta
 
 /-- Focus `t` on the current main goal, preserving sibling goals. -/
 private def elemOnMain (t : TacticM Unit) : TacticM Unit := do
@@ -127,13 +129,88 @@ private def refineAndSolveEach (t : TacticM Unit) (solvers : List (TacticM Unit)
 private def elemCIdent (n : Name) : TSyntax `term :=
   mkIdentFrom Syntax.missing n
 
-/-- Light head simplification for `Definable1..3`, `envCons`, `envFromList`, and `comp`. -/
+/-- Return `true` if `e` contains a beta-redex `(fun x ↦ b) a`. -/
+private def elemHasBetaRedex (e : Expr) : Bool :=
+  (e.find? fun s ↦ match s with | .app (.lam ..) _ => true | _ => false).isSome
+
+/-- Return `true` if `e` contains `Definable1..3`, `Function.comp`, `envCons`, or `envFromList`. -/
+private def elemHasSimpHead (e : Expr) : Bool :=
+  (e.find? fun s ↦ match s.constName? with
+    | some `TopologyByExample.Forcing.Definable1
+    | some `TopologyByExample.Forcing.Definable2
+    | some `TopologyByExample.Forcing.Definable3
+    | some ``Function.comp
+    | some ``TopologyByExample.Forcing.envCons
+    | some `TopologyByExample.Forcing.Tools.envFromList => true
+    | _ => false).isSome
+
+/-- Light head simplification for `Definable1..3`, `envCons`, `envFromList`, and `comp`
+(only runs `beta_reduce` / `dsimp` when a redex is actually present). -/
 private def elemSimpHead : TacticM Unit := do
-  let _ ← elemTry (evalTactic (← `(tactic| beta_reduce)))
-  let _ ← elemTry (evalTactic (← `(tactic| dsimp only [
-    Forcing.Definable1, Forcing.Definable2, Forcing.Definable3,
-    Function.comp_def, envCons_zero, envCons_succ,
-    Tools.envFromList_cons, Tools.envFromList_nil])))
+  let g ← getMainGoal
+  let ty ← instantiateMVars (← g.getType)
+  if elemHasBetaRedex ty then
+    let _ ← elemTry (evalTactic (← `(tactic| beta_reduce)))
+    let ty' ← instantiateMVars (← (← getMainGoal).getType)
+    if elemHasSimpHead ty' then
+      let _ ← elemTry (evalTactic (← `(tactic| dsimp only [
+        Forcing.Definable1, Forcing.Definable2, Forcing.Definable3,
+        Function.comp_def, envCons_zero, envCons_succ,
+        Tools.envFromList_cons, Tools.envFromList_nil])))
+  else if elemHasSimpHead ty then
+    let _ ← elemTry (evalTactic (← `(tactic| dsimp only [
+      Forcing.Definable1, Forcing.Definable2, Forcing.Definable3,
+      Function.comp_def, envCons_zero, envCons_succ,
+      Tools.envFromList_cons, Tools.envFromList_nil])))
+
+/-- Extract `(ρFVar, body)` metadata for a 1-env predicate/term goal without heavy `whnf`. -/
+private def peekUnaryBody? (ty : Expr) : MetaM (Option (Expr × Bool)) := do
+  let some arg := ty.getAppArgs.back? | return none
+  let arg ← whnfR arg
+  let .lam rn rd rb rbi := arg | return none
+  withLocalDecl rn rbi rd fun ρFv ↦ do
+    let body := (rb.instantiate1 ρFv).headBeta
+    let isVar := body.isApp && body.getAppFn == ρFv && body.getAppArgs.size == 1
+    return some (body, isVar)
+
+/-- Extract the body head constant name of `F (fun ρ ↦ body)` without instantiating fvars. -/
+private def peekUnaryBodyHead? (ty : Expr) : MetaM (Option Name) := do
+  let some arg := ty.consumeMData.getAppArgs.back? | return none
+  let arg := arg.consumeMData.headBeta
+  match arg with
+  | .lam _ _ b _ => return b.consumeMData.headBeta.getAppFn.constName?
+  | _ =>
+    let arg' := (← whnfR arg).consumeMData
+    match arg' with
+    | .lam _ _ b _ => return b.consumeMData.headBeta.getAppFn.constName?
+    | _ => return none
+
+/-- True when `e` is a non-dependent arrow `A → B` (safe even with outer loose bvars). -/
+private def elemIsArrowSafe (e : Expr) : Bool :=
+  match e with
+  | .forallE _ _ b _ => !b.hasLooseBVar 0
+  | _ => false
+
+/-- Extract the body `Expr` (under `bvars` none) and check `elemIsArrowSafe`/`isForall` safely. -/
+private def peekUnaryBodyExpr? (ty : Expr) : MetaM (Option Expr) := do
+  let some arg := ty.consumeMData.getAppArgs.back? | return none
+  let arg := arg.consumeMData.headBeta
+  match arg with
+  | .lam _ _ b _ => return some b.consumeMData.headBeta
+  | _ =>
+    let arg' := (← whnfR arg).consumeMData
+    match arg' with
+    | .lam _ _ b _ => return some b.consumeMData.headBeta
+    | _ => return none
+
+/-- Check whether `ty` is `F (fun ρ ↦ ρ n)` for some `n`. -/
+private def isUnaryEnvVar (ty : Expr) : MetaM Bool := do
+  let some arg := ty.getAppArgs.back? | return false
+  let arg ← whnfR arg
+  let .lam rn rd rb rbi := arg | return false
+  withLocalDecl rn rbi rd fun ρFv ↦ do
+    let body := (rb.instantiate1 ρFv).headBeta
+    return body.isApp && body.getAppFn == ρFv && body.getAppArgs.size == 1
 
 /-- Check if `e` has type `ZFSet.{u}` (skipping expressions with loose bvars). -/
 private def isZFSetExpr (e : Expr) : MetaM Bool := do
@@ -158,19 +235,76 @@ private partial def replaceExpr (e target replacement : Expr) : Expr :=
         (replaceExpr b target replacement) nd
     | _ => e
 
-/-- Shift `oldρ i` to `oldρ (i + 1)` and replace `xFv` with `oldρ 0`. -/
+/-! ### Fast symbolic `Nat` shifting & `envCons` abstraction -/
+
+/-- Extract a raw `Nat` literal (handling `OfNat.ofNat` and `Nat.zero` without `whnf`). -/
+private def elemFastNatLit? (e : Expr) : Option Nat :=
+  match e.rawNatLit? with
+  | some k => some k
+  | none =>
+    if e.isAppOfArity ``Nat.zero 0 then some 0
+    else if e.isAppOfArity ``OfNat.ofNat 3 then
+      e.getAppArgs[1]!.rawNatLit?
+    else none
+
+/-- Build `n + k` cleanly, constant-folding numerals and trailing literal additions. -/
+private partial def elemMkNatAdd (n : Expr) (k : Nat) : MetaM Expr := do
+  if k == 0 then return n
+  let n ← instantiateMVars n
+  if let some m := elemFastNatLit? n then
+    return mkNatLit (m + k)
+  if n.isAppOfArity ``Nat.succ 1 then
+    return ← elemMkNatAdd n.appArg! (k + 1)
+  if n.isAppOfArity ``HAdd.hAdd 6 then
+    let args := n.getAppArgs
+    if let some m := elemFastNatLit? (← instantiateMVars args[5]!) then
+      return ← elemMkNatAdd args[4]! (m + k)
+  if n.isAppOfArity ``Nat.add 2 then
+    let args := n.getAppArgs
+    if let some m := elemFastNatLit? (← instantiateMVars args[1]!) then
+      return ← elemMkNatAdd args[0]! (m + k)
+  mkAppM ``HAdd.hAdd #[n, mkNatLit k]
+
+/-- If `idx` is syntactically a successor expression, return its predecessor. -/
+private def elemPeelSuccNat? (idx : Expr) : MetaM (Option Expr) := do
+  let idx ← instantiateMVars idx
+  if let some k := elemFastNatLit? idx then
+    if k > 0 then return some (mkNatLit (k - 1)) else return none
+  if idx.isAppOfArity ``Nat.succ 1 then
+    return some idx.appArg!
+  if idx.isAppOfArity ``HAdd.hAdd 6 then
+    let args := idx.getAppArgs
+    if let some k := elemFastNatLit? (← instantiateMVars args[5]!) then
+      if k > 0 then return some (← elemMkNatAdd args[4]! (k - 1)) else return none
+  if idx.isAppOfArity ``Nat.add 2 then
+    let args := idx.getAppArgs
+    if let some k := elemFastNatLit? (← instantiateMVars args[1]!) then
+      if k > 0 then return some (← elemMkNatAdd args[0]! (k - 1)) else return none
+  return none
+
+/-- Shift `oldρ n` to `oldρ (n + 1)` (handling numerals, symbolic `Nat` expressions,
+applied `envCons`, and bare `oldρ`) and replace `xFv` with `oldρ 0`. -/
 private partial def shiftAndBind (e oldρ xFv : Expr) : MetaM Expr := do
   if e == xFv then
     return mkApp oldρ (mkNatLit 0)
+  if e.getAppFn.constName? == some ``TopologyByExample.Forcing.envCons &&
+      e.getAppArgs.size == 3 then
+    let args := e.getAppArgs
+    let idx ← instantiateMVars args[2]!
+    if elemFastNatLit? idx == some 0 then
+      return ← shiftAndBind args[0]! oldρ xFv
+    if let some pred ← elemPeelSuccNat? idx then
+      return ← shiftAndBind (mkApp args[1]! pred) oldρ xFv
   if e.isApp then
     let fn := e.getAppFn
     let args := e.getAppArgs
     if fn == oldρ && args.size == 1 then
-      let n ← whnf (← instantiateMVars args[0]!)
-      if let some k := n.rawNatLit? then
-        return mkApp oldρ (mkNatLit (k + 1))
-      let nExpr := mkApp2 (mkConst ``HAdd.hAdd [0, 0, 0]) n (mkNatLit 1)
-      return mkApp oldρ nExpr
+      let shifted ← elemMkNatAdd args[0]! 1
+      return mkApp oldρ shifted
+  if e == oldρ then
+    return ← withLocalDecl `i .default (mkConst ``Nat) fun iFv ↦ do
+      let shifted ← elemMkNatAdd iFv 1
+      mkLambdaFVars #[iFv] (mkApp oldρ shifted)
   match e with
   | .app f a =>
     return .app (← shiftAndBind f oldρ xFv) (← shiftAndBind a oldρ xFv)
@@ -182,6 +316,80 @@ private partial def shiftAndBind (e oldρ xFv : Expr) : MetaM Expr := do
     return .letE n (← shiftAndBind t oldρ xFv) (← shiftAndBind v oldρ xFv)
       (← shiftAndBind b oldρ xFv) nd
   | _ => return e
+
+/-! ### Head-symbol index for user-supplied extras -/
+
+/-- Pre-inspected metadata for an extra lemma in `zfdef_auto` / `htheta_auto`. -/
+private structure ElemCand where
+  stx : TSyntax `term
+  targetHead : Name
+  bodyHead : Name
+
+/-- Map from body head constant name (`Name.anonymous` = wildcard) to extra lemmas. -/
+private abbrev ElemCandIndex := Std.HashMap Name (Array ElemCand)
+
+private def ElemCandIndex.insertCand (idx : ElemCandIndex) (c : ElemCand) : ElemCandIndex :=
+  idx.insert c.bodyHead ((idx.getD c.bodyHead #[]).push c)
+
+private def ElemCandIndex.lookup (idx : ElemCandIndex) (head? : Option Name) : Array ElemCand :=
+  let specific := match head? with
+    | some h => if h.isAnonymous then #[] else idx.getD h #[]
+    | none => #[]
+  specific ++ idx.getD .anonymous #[]
+
+/-- Number of leading lambdas to peel for `Definable*`, `DefTerm`, `HTheta*`. -/
+private def elemTargetSkip : Name → Nat
+  | `TopologyByExample.Forcing.DefinablePred => 1
+  | `TopologyByExample.Forcing.Definable1 => 1
+  | `TopologyByExample.Forcing.Definable2 => 2
+  | `TopologyByExample.Forcing.Definable3 => 3
+  | `TopologyByExample.Forcing.DefTerm => 1
+  | `TopologyByExample.Forcing.Tools.HThetaFormula => 1
+  | `TopologyByExample.Forcing.Tools.HThetaTerm => 1
+  | _ => 0
+
+/-- Peel `skip` lambdas from the last argument of `ty` and return its body head const name. -/
+private def elemBodyHeadFromType (ty : Expr) (skip : Nat) : MetaM Name := do
+  let some arg := ty.getAppArgs.back? | return .anonymous
+  let mut e := arg
+  for _ in [:skip] do
+    let e' ← whnfR e
+    match e' with
+    | .lam _ _ b _ => e := b
+    | _ => return .anonymous
+  return e.headBeta.getAppFn.constName?.getD .anonymous
+
+/-- Inspect all user-supplied extras once upfront (isolated message log). -/
+private def buildElemExtrasIndex (extras : Array (TSyntax `term)) :
+    TacticM (ElemCandIndex × Array (TSyntax `term)) := do
+  let mut idx : ElemCandIndex := {}
+  let mut unindexed := #[]
+  for e in extras do
+    let s ← saveState
+    let prevMsgs ← Core.getMessageLog
+    Core.setMessageLog {}
+    let info? ← try
+      let res ← withAssignableSyntheticOpaque do
+        let term ← Term.elabTerm e none
+        let ty ← inferType term
+        forallTelescopeReducing ty fun _ body ↦ do
+          let some th := body.getAppFn.constName? | return none
+          let skip := elemTargetSkip th
+          let bh ← if skip == 0 then pure .anonymous else elemBodyHeadFromType body skip
+          return some (th, bh)
+      Core.setMessageLog prevMsgs
+      restoreState s
+      pure res
+    catch _ =>
+      Core.setMessageLog prevMsgs
+      restoreState s
+      pure none
+    match info? with
+    | some (th, bh) => idx := idx.insertCand { stx := e, targetHead := th, bodyHead := bh }
+    | none => unindexed := unindexed.push e
+  return (idx, unindexed)
+
+/-! ### Local context membership & `H(θ)` hypothesis finders -/
 
 /-- Try to prove a `Prop` goal from local context using `assumption` and basic closure. -/
 private def tryCloseMem (goal : Expr) : MetaM (Option Expr) := do
@@ -377,102 +585,235 @@ def evalD0fAuto : Tactic := fun stx ↦ withMainContext do
 
 /-! ### 2. `zfdef_auto` -/
 
-/-- Try closing a `c ∈ M` side goal using local context and closure rules. -/
+/-- Try closing a `c ∈ M` side goal using head-symbol dispatch (avoiding exponential
+recursion through `TransitiveModel.trans`). -/
 private def closeMemM (fuel : Nat := 12) : TacticM Bool := do
   match fuel with
   | 0 => return false
   | fuel' + 1 =>
+  -- 1. Direct local hypothesis match first
+  if ← elemTry (evalTactic (← `(tactic| assumption))) then return true
+  let ty ← elemTarget
+  let elemHead? :=
+    if ty.isAppOfArity ``Membership.mem 5 then
+      ty.getAppArgs[4]!.headBeta.getAppFn.constName?
+    else none
   let recur := do if !(← closeMemM fuel') then throwError "memM"
+  -- 2. Dispatch strictly by head constant of the element `c`
+  let dispatched ← match elemHead? with
+    | some ``EmptyCollection.emptyCollection | some ``ZFSet.empty =>
+      elemTry (evalTactic (← `(tactic| exact Forcing.TransitiveModel.empty_mem _)))
+    | some ``ZFSet.omega =>
+      elemTry (evalTactic (← `(tactic| exact Forcing.omega_mem)))
+    | some ``TopologyByExample.Forcing.aleph1In =>
+      elemTry (evalTactic (← `(tactic| exact Forcing.aleph1In_mem)))
+    | some ``TopologyByExample.Forcing.ForcingPoset.P =>
+      elemTry (evalTactic (← `(tactic| exact Forcing.ForcingPoset.P_mem _)))
+    | some ``TopologyByExample.Forcing.ForcingPoset.le =>
+      elemTry (evalTactic (← `(tactic| exact Forcing.ForcingPoset.le_mem _)))
+    | some ``TopologyByExample.Forcing.ForcingPoset.one =>
+      elemTry (evalTactic (← `(tactic| exact Forcing.ForcingPoset.one_mem _)))
+    | some ``TopologyByExample.Forcing.apply =>
+      elemTry do evalTactic (← `(tactic| refine Forcing.apply_mem ?_ ?_)); recur; recur
+    | some ``TopologyByExample.Forcing.check =>
+      elemTry do evalTactic (← `(tactic| refine Forcing.check_mem ?_ ?_)); recur; recur
+    | some ``TopologyByExample.Forcing.Tools.normElemFn =>
+      elemTry do evalTactic (← `(tactic| refine Forcing.Tools.normElemFn_mem_M ?_)); recur
+    | some ``ZFSet.pair =>
+      elemTry do
+        evalTactic (← `(tactic| refine Forcing.TransitiveModel.pair_mem ?_ ?_))
+        recur; recur
+    | some ``Singleton.singleton =>
+      elemTry do
+        evalTactic (← `(tactic| refine Forcing.TransitiveModel.singleton_mem ?_))
+        recur
+    | some ``Insert.insert =>
+      elemTry do
+        evalTactic (← `(tactic| refine Forcing.TransitiveModel.insert_mem ?_ ?_))
+        recur; recur
+    | some ``Union.union =>
+      elemTry do
+        evalTactic (← `(tactic| refine Forcing.TransitiveModel.union_mem ?_ ?_))
+        recur; recur
+    | some ``Inter.inter =>
+      elemTry do
+        evalTactic (← `(tactic| refine Forcing.TransitiveModel.inter_mem ?_ ?_))
+        recur; recur
+    | some ``SDiff.sdiff =>
+      elemTry do
+        evalTactic (← `(tactic| refine Forcing.TransitiveModel.sdiff_mem ?_ ?_))
+        recur; recur
+    | some ``ZFSet.sUnion =>
+      elemTry do
+        evalTactic (← `(tactic| refine Forcing.TransitiveModel.sUnion_mem ?_))
+        recur
+    | some ``ZFSet.prod =>
+      elemTry do
+        evalTactic (← `(tactic| refine Forcing.TransitiveModel.prod_mem ?_ ?_))
+        recur; recur
+    | some ``TopologyByExample.Forcing.dom =>
+      elemTry do evalTactic (← `(tactic| refine Forcing.dom_mem ?_)); recur
+    | some ``TopologyByExample.Forcing.ran =>
+      elemTry do evalTactic (← `(tactic| refine Forcing.ran_mem ?_)); recur
+    | some ``TopologyByExample.Forcing.restrict =>
+      elemTry do evalTactic (← `(tactic| refine Forcing.restrict_mem ?_ ?_)); recur; recur
+    | _ => pure false
+  if dispatched then return true
+  -- 3. Fallback: direct `H(θ)` / `IsElemSubmodel` extraction or single-step `trans`
   elemFirst [
-    do evalTactic (← `(tactic| assumption)),
-    do evalTactic (← `(tactic| exact Forcing.TransitiveModel.empty_mem _)),
-    do evalTactic (← `(tactic| exact Forcing.omega_mem)),
-    do evalTactic (← `(tactic| exact Forcing.aleph1In_mem)),
-    do evalTactic (← `(tactic| exact Forcing.ForcingPoset.P_mem _)),
-    do evalTactic (← `(tactic| exact Forcing.ForcingPoset.le_mem _)),
-    do evalTactic (← `(tactic| exact Forcing.ForcingPoset.one_mem _)),
-    do evalTactic (← `(tactic| refine Forcing.apply_mem ?_ ?_)); recur; recur,
-    do evalTactic (← `(tactic| refine Forcing.check_mem ?_ ?_)); recur; recur,
-    do evalTactic (← `(tactic| refine Forcing.Tools.normElemFn_mem_M ?_)); recur,
-    do evalTactic (← `(tactic| refine Forcing.TransitiveModel.pair_mem ?_ ?_)); recur; recur,
-    do evalTactic (← `(tactic| refine Forcing.TransitiveModel.singleton_mem ?_)); recur,
-    do evalTactic (← `(tactic| refine Forcing.TransitiveModel.insert_mem ?_ ?_)); recur; recur,
-    do evalTactic (← `(tactic| refine Forcing.TransitiveModel.union_mem ?_ ?_)); recur; recur,
-    do evalTactic (← `(tactic| refine Forcing.TransitiveModel.inter_mem ?_ ?_)); recur; recur,
-    do evalTactic (← `(tactic| refine Forcing.TransitiveModel.sdiff_mem ?_ ?_)); recur; recur,
-    do evalTactic (← `(tactic| refine Forcing.TransitiveModel.sUnion_mem ?_)); recur,
-    do evalTactic (← `(tactic| refine Forcing.TransitiveModel.prod_mem ?_ ?_)); recur; recur,
-    do evalTactic (← `(tactic| refine Forcing.dom_mem ?_)); recur,
-    do evalTactic (← `(tactic| refine Forcing.ran_mem ?_)); recur,
-    do evalTactic (← `(tactic| refine Forcing.restrict_mem ?_ ?_)); recur; recur,
-    do evalTactic (← `(tactic| refine Forcing.TransitiveModel.trans ?_ ?_)); recur; recur,
     do
       evalTactic (← `(tactic|
         exact ((Forcing.mem_heredCardLtIn (by assumption)
           (by assumption : Forcing.IsRegularCardinalIn _ _).1).mp
-            ((by assumption : Forcing.IsElemSubmodel _ _).1 (by assumption))).1))
+            ((by assumption : Forcing.IsElemSubmodel _ _).1 (by assumption))).1)),
+    do
+      evalTactic (← `(tactic|
+        exact Forcing.TransitiveModel.trans (by assumption) (by assumption)))
   ]
 
-/-- Build a `DefTerm M t` recursively. -/
-partial def solveDefTerm (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
+/-- Build a `DefTerm M t` recursively with head-symbol dispatch. -/
+private partial def solveDefTermIdx (fuel : Nat) (extraIdx : ElemCandIndex)
+    (unindexed : Array (TSyntax `term)) : TacticM Unit := do
   if fuel == 0 then throwError "zfdef_auto: DefTerm depth exhausted"
   let gs ← getGoals
   if gs.isEmpty then return
   for _ in gs do
     if (← getGoals).isEmpty then return
     elemSimpHead
-    let recur := solveDefTerm (fuel - 1) extras
-    let ok ← elemFirst [
-      do evalTactic (← `(tactic| with_reducible exact Forcing.DefTerm.var _)),
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_apply ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefTerm.pair ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_insert ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_singleton ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_union ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_inter ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_sdiff ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_sUnion ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefTerm.dom ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_ran ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefTerm.restrict ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_prod ?_ ?_))) recur,
-      refineAndSolveEach (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_check ?_ ?_)))
-        [do if !(← closeMemM) then throwError "defTerm_check one", recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.defTerm_normElemFn ?_ ?_)))
-        [do if !(← closeMemM) then throwError "defTerm_normElemFn one", recur],
-      do
-        for e in extras do
-          if ← elemTry (evalTactic (← `(tactic| exact $e))) then return
-          if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $e))) recur) then return
-        throwError "no extra term",
-      do
-        evalTactic (← `(tactic| with_reducible refine Forcing.DefTerm.const ?_))
-        if !(← closeMemM) then throwError "const mem",
-      refineAndSolve (evalTactic (← `(tactic| with_reducible apply Forcing.DefTerm.shift))) recur
-    ]
-    unless ok do
+    let ty ← elemTarget
+    let recur := solveDefTermIdx (fuel - 1) extraIdx unindexed
+    -- 1. Direct projection `ρ n`
+    if ← isUnaryEnvVar ty then
+      if ← elemTry (evalTactic (← `(tactic| with_reducible exact Forcing.DefTerm.var _)))
+      then continue
+    -- 2. Built-in term constructors dispatched by head constant
+    let head? ← peekUnaryBodyHead? ty
+    let builtinOk ← match head? with
+      | some ``TopologyByExample.Forcing.apply =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_apply ?_ ?_))) recur)
+      | some ``ZFSet.pair =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.DefTerm.pair ?_ ?_))) recur)
+      | some ``Insert.insert =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_insert ?_ ?_))) recur)
+      | some ``Singleton.singleton =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_singleton ?_))) recur)
+      | some ``Union.union =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_union ?_ ?_))) recur)
+      | some ``Inter.inter =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_inter ?_ ?_))) recur)
+      | some ``SDiff.sdiff =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_sdiff ?_ ?_))) recur)
+      | some ``ZFSet.sUnion =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_sUnion ?_))) recur)
+      | some ``TopologyByExample.Forcing.dom =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.DefTerm.dom ?_))) recur)
+      | some ``TopologyByExample.Forcing.ran =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_ran ?_))) recur)
+      | some ``TopologyByExample.Forcing.restrict =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.DefTerm.restrict ?_ ?_))) recur)
+      | some ``ZFSet.prod =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_prod ?_ ?_))) recur)
+      | some ``TopologyByExample.Forcing.check =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_check ?_ ?_)))
+          [do if !(← closeMemM) then throwError "defTerm_check one", recur])
+      | some ``TopologyByExample.Forcing.Tools.normElemFn =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          with_reducible refine Forcing.Tools.defTerm_normElemFn ?_ ?_)))
+          [do if !(← closeMemM) then throwError "defTerm_normElemFn one", recur])
+      | _ => pure false
+    if builtinOk then continue
+    -- 3. Head-filtered extras
+    let mut found := false
+    for c in extraIdx.lookup head? do
+      if c.targetHead == `TopologyByExample.Forcing.DefTerm then
+        if ← elemTry (evalTactic (← `(tactic| exact $(c.stx)))) then
+          found := true; break
+        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $(c.stx)))) recur) then
+          found := true; break
+    if !found then
+      for e in unindexed do
+        if ← elemTry (evalTactic (← `(tactic| exact $e))) then
+          found := true; break
+        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $e))) recur) then
+          found := true; break
+    -- 4. Constant in `M`
+    if !found then
+      if ← elemTry (do
+          evalTactic (← `(tactic| with_reducible refine Forcing.DefTerm.const ?_))
+          if !(← closeMemM) then throwError "const mem") then
+        found := true
+    -- 5. Fallback `.shift`
+    if !found then
+      if ← elemTry (refineAndSolve
+          (evalTactic (← `(tactic| with_reducible apply Forcing.DefTerm.shift))) recur) then
+        found := true
+    unless found do
       throwError "zfdef_auto: could not synthesize DefTerm for:\n{← elemTarget}"
 
-/-- Handle bounded/unbounded quantifiers on `DefinablePred M (fun ρ ↦ ...)`,
-turning `∀ x ∈ t ρ, B(x, ρ)` into `DefinablePred.ball t (fun ρ' ↦ B(ρ' 0, ρ' ∘ (· + 1)))`
-via `DefinablePred.ball'`/`bex'`/`ex'`/`all'`. -/
-private def tryZFDefQuant (solveSub : TacticM Unit) (extras : Array (TSyntax `term)) :
-    TacticM Bool := do
+/-- Build a `DefTerm M t` recursively (public backwards-compatible entry point). -/
+partial def solveDefTerm (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
+  let (extraIdx, unindexed) ← buildElemExtrasIndex extras
+  solveDefTermIdx fuel extraIdx unindexed
+
+/-- Close a `DefinablePred.of_iff` goal directly in `MetaM` without delaborating `pr`. -/
+private def assignDefOfIff (g : MVarId) (pr : Expr) (simpTac : TacticM Unit) : TacticM Bool := do
   let s ← saveState
+  try
+    let gTy ← instantiateMVars (← g.getType)
+    let prTy ← instantiateMVars (← inferType pr)
+    if ← isDefEq gTy prTy then
+      g.assign pr
+      return true
+    guard (gTy.isAppOfArity `TopologyByExample.Forcing.DefinablePred 2)
+    guard (prTy.isAppOfArity `TopologyByExample.Forcing.DefinablePred 2)
+    let mExpr := gTy.getAppArgs[0]!
+    let qPred := prTy.getAppArgs[1]!
+    let pPred := gTy.getAppArgs[1]!
+    let envTy ← match (← inferType pPred) with
+      | .forallE _ d _ _ => pure d
+      | _ => throwError "not a pred"
+    let iffTy ← withLocalDecl `ρ .default envTy fun ρFv ↦ do
+      let hρTy ← withLocalDecl `i .default (mkConst ``Nat) fun iFv ↦ do
+        mkForallFVars #[iFv] (← mkAppM ``Membership.mem #[mExpr, mkApp ρFv iFv])
+      withLocalDecl `hρ .default hρTy fun hρFv ↦ do
+        let iff ← mkAppM ``Iff #[mkApp qPred ρFv, mkApp pPred ρFv]
+        mkForallFVars #[ρFv, hρFv] iff
+    let iffMv ← mkFreshExprMVar iffTy
+    setGoals [iffMv.mvarId!]
+    simpTac
+    unless (← getGoals).isEmpty do throwError "iff not closed"
+    let res ← mkAppM ``TopologyByExample.Forcing.DefinablePred.of_iff
+      #[pr, ← instantiateMVars iffMv]
+    setGoals [g]
+    if ← isDefEq (← g.getType) (← inferType res) then
+      g.assign res
+      return true
+    restoreState s
+    return false
+  catch _ =>
+    restoreState s
+    return false
+
+/-- Handle bounded (`ball'`, `bex'`) and unbounded (`all'`, `ex'`) quantifiers on
+`DefinablePred M (fun ρ ↦ ...)` directly in `MetaM` — zero `Term.exprToSyntax`! -/
+private def tryZFDefQuant (solveSub : TacticM Unit) (extraIdx : ElemCandIndex)
+    (unindexed : Array (TSyntax `term)) : TacticM Bool := do
+  let g ← getMainGoal
+  let s ← saveState
+  g.withContext do
   try
     let ty ← elemTarget
     guard (ty.isAppOfArity `TopologyByExample.Forcing.DefinablePred 2)
@@ -484,97 +825,103 @@ private def tryZFDefQuant (solveSub : TacticM Unit) (extras : Array (TSyntax `te
       match body with
       | .forallE xn xd xb xbi =>
         withLocalDecl xn xbi xd fun xFv ↦ do
-          let xb := xb.instantiate1 xFv
+          let xb := (xb.instantiate1 xFv).headBeta
           match xb with
           | .forallE _ hMem inner _ =>
-            if hMem.isAppOfArity ``Membership.mem 5 then
+            if hMem.isAppOfArity ``Membership.mem 5 && hMem.getAppArgs[4]! == xFv then
               let setExpr := hMem.getAppArgs[3]!
-              let inner' ← shiftAndBind inner ρFv xFv
-              let tLam ← mkLambdaFVars #[ρFv] setExpr
-              let bLam ← mkLambdaFVars #[ρFv] inner'
-              return some (`ball, tLam, bLam)
-            else
-              let inner' ← shiftAndBind inner ρFv xFv
-              let bLam ← mkLambdaFVars #[ρFv] inner'
-              return some (`all, mExpr, bLam)
+              if setExpr == mExpr then
+                let inner' ← shiftAndBind inner ρFv xFv
+                let pBody ← mkLambdaFVars #[xFv, ρFv] inner
+                let bLam ← mkLambdaFVars #[ρFv] inner'
+                return some (`all, mExpr, pBody, bLam)
+              else if !setExpr.containsFVar xFv.fvarId! then
+                let inner' ← shiftAndBind inner ρFv xFv
+                let tLam ← mkLambdaFVars #[ρFv] setExpr
+                let pBody ← mkLambdaFVars #[xFv, ρFv] inner
+                let bLam ← mkLambdaFVars #[ρFv] inner'
+                return some (`ball, tLam, pBody, bLam)
+              else return none
+            else return none
           | _ => return none
       | _ =>
         if body.isAppOfArity ``Exists 2 then
           let pred := body.getAppArgs[1]!
           let .lam xn xd xb xbi := pred | return none
           withLocalDecl xn xbi xd fun xFv ↦ do
-            let xb := xb.instantiate1 xFv
+            let xb := (xb.instantiate1 xFv).headBeta
             if xb.isAppOfArity ``And 2 then
               let hMem := xb.getAppArgs[0]!
               let inner := xb.getAppArgs[1]!
-              if hMem.isAppOfArity ``Membership.mem 5 then
+              if hMem.isAppOfArity ``Membership.mem 5 && hMem.getAppArgs[4]! == xFv then
                 let setExpr := hMem.getAppArgs[3]!
-                let inner' ← shiftAndBind inner ρFv xFv
-                let tLam ← mkLambdaFVars #[ρFv] setExpr
-                let bLam ← mkLambdaFVars #[ρFv] inner'
-                return some (`bex, tLam, bLam)
+                if setExpr == mExpr then
+                  let inner' ← shiftAndBind inner ρFv xFv
+                  let pBody ← mkLambdaFVars #[xFv, ρFv] inner
+                  let bLam ← mkLambdaFVars #[ρFv] inner'
+                  return some (`ex, mExpr, pBody, bLam)
+                else if !setExpr.containsFVar xFv.fvarId! then
+                  let inner' ← shiftAndBind inner ρFv xFv
+                  let tLam ← mkLambdaFVars #[ρFv] setExpr
+                  let pBody ← mkLambdaFVars #[xFv, ρFv] inner
+                  let bLam ← mkLambdaFVars #[ρFv] inner'
+                  return some (`bex, tLam, pBody, bLam)
+                else return none
               else return none
             else return none
         else return none
-    let some (kind, tLam, bLam) := res? | return false
+    let some (kind, tLam, pBody, bLam) := res? | return false
     let g ← getMainGoal
+    let rest := (← getGoals).filter (· != g)
     if kind == `ball || kind == `bex then
       let dtTy ← mkAppM ``TopologyByExample.Forcing.DefTerm #[mExpr, tLam]
       let dtMv ← mkFreshExprMVar dtTy
       setGoals [dtMv.mvarId!]
-      solveDefTerm 32 extras
+      solveDefTermIdx 32 extraIdx unindexed
       let dtPr ← instantiateMVars dtMv
       let bTy ← mkAppM ``TopologyByExample.Forcing.DefinablePred #[mExpr, bLam]
       let bMv ← mkFreshExprMVar bTy
       setGoals [bMv.mvarId!]
       solveSub
       let bPr ← instantiateMVars bMv
-      setGoals [g]
-      let rest := (← getGoals).filter (· != g)
-      let dtStx ← Term.exprToSyntax dtPr
-      let bStx ← Term.exprToSyntax bPr
-      let pLam ← withLocalDecl `x .default (mkConst `ZFSet) fun xFv ↦
-        withLocalDecl `ρ .default rd fun ρFv ↦ do
-          let appB := mkApp bLam (mkApp2 (mkConst ``TopologyByExample.Forcing.envCons) xFv ρFv)
-          mkLambdaFVars #[xFv, ρFv] appB
-      let _ := pLam
       let appName := if kind == `ball then
           ``TopologyByExample.Forcing.DefinablePred.ball'
         else
           ``TopologyByExample.Forcing.DefinablePred.bex'
-      let ok ← elemTry do
-        let fnPr ← if kind == `ball then
-            mkAppM appName #[dtPr, bPr]
-          else
-            mkAppM appName #[dtPr, bPr]
-        if ← isDefEq (← g.getType) (← inferType fnPr) then
-          g.assign fnPr
-        else
-          let fnStx ← Term.exprToSyntax fnPr
-          evalTactic (← `(tactic|
-            refine ($fnStx).of_iff fun _ _ ↦ by
-              simp only [Forcing.envCons_zero, Forcing.envCons_succ]))
-      if ok then
+      let fnPr ← mkAppOptM appName #[none, none, some tLam, some pBody, some dtPr, some bPr]
+      setGoals [g]
+      if ← isDefEq (← g.getType) (← inferType fnPr) then
+        g.assign fnPr
         setGoals rest
         return true
-      let ok2 ← elemTry do
-        if kind == `ball then
-          evalTactic (← `(tactic|
-            refine (Forcing.DefinablePred.ball' (P := fun x ρ ↦
-              _) $dtStx ?_).of_iff fun _ _ ↦ by
-              simp only [Forcing.envCons_zero, Forcing.envCons_succ]))
-        else
-          evalTactic (← `(tactic|
-            refine (Forcing.DefinablePred.bex' (P := fun x ρ ↦
-              _) $dtStx ?_).of_iff fun _ _ ↦ by
-              simp only [Forcing.envCons_zero, Forcing.envCons_succ]))
-        evalTactic (← `(tactic| exact $bStx))
-      if ok2 then
+      let ok ← assignDefOfIff g fnPr (evalTactic (← `(tactic|
+        intro _ _; simp only [Forcing.envCons_zero, Forcing.envCons_succ])))
+      if ok then
         setGoals rest
         return true
       restoreState s
       return false
     else
+      let bTy ← mkAppM ``TopologyByExample.Forcing.DefinablePred #[mExpr, bLam]
+      let bMv ← mkFreshExprMVar bTy
+      setGoals [bMv.mvarId!]
+      solveSub
+      let bPr ← instantiateMVars bMv
+      let appName := if kind == `all then
+          ``TopologyByExample.Forcing.DefinablePred.all'
+        else
+          ``TopologyByExample.Forcing.DefinablePred.ex'
+      let fnPr ← mkAppOptM appName #[none, none, some pBody, some bPr]
+      setGoals [g]
+      if ← isDefEq (← g.getType) (← inferType fnPr) then
+        g.assign fnPr
+        setGoals rest
+        return true
+      let ok ← assignDefOfIff g fnPr (evalTactic (← `(tactic|
+        intro _ _; simp only [Forcing.envCons_zero, Forcing.envCons_succ])))
+      if ok then
+        setGoals rest
+        return true
       restoreState s
       return false
   catch _ =>
@@ -582,9 +929,12 @@ private def tryZFDefQuant (solveSub : TacticM Unit) (extras : Array (TSyntax `te
     return false
 
 /-- Build a `DefinablePred M (fun ρ ↦ φ.Forces poset (tp ρ) env)` via
-`definable_d0f_forces_list` when `env` is an `envCons` / `envFromList` chain. -/
-private def tryForcesDefPred (extras : Array (TSyntax `term)) : TacticM Bool := do
+`definable_d0f_forces_list` directly in `MetaM` (zero `Term.exprToSyntax`). -/
+private def tryForcesDefPred (extraIdx : ElemCandIndex)
+    (unindexed : Array (TSyntax `term)) : TacticM Bool := do
+  let g ← getMainGoal
   let s ← saveState
+  g.withContext do
   try
     let ty ← elemTarget
     guard (ty.isAppOfArity `TopologyByExample.Forcing.DefinablePred 2)
@@ -610,7 +960,6 @@ private def tryForcesDefPred (extras : Array (TSyntax `term)) : TacticM Bool := 
         guard (fArgs.size == 7)
         let pExpr := fArgs[3]!
         let leExpr := fArgs[4]!
-        -- Match `(poset.P, poset.le)` from local context `ForcingPoset` hypotheses.
         let mut found? : Option Expr := none
         let lctx ← getLCtx
         for decl in lctx do
@@ -638,7 +987,7 @@ private def tryForcesDefPred (extras : Array (TSyntax `term)) : TacticM Bool := 
       let mv ← mkFreshExprMVar dtTy
       let prevGs ← getGoals
       setGoals [mv.mvarId!]
-      let ok ← elemTry (solveDefTerm 32 extras)
+      let ok ← elemTry (solveDefTermIdx 32 extraIdx unindexed)
       setGoals prevGs
       if ok then return some (← instantiateMVars mv) else return none
     let some tpPr ← solveDT tpLam | return false
@@ -653,97 +1002,152 @@ private def tryForcesDefPred (extras : Array (TSyntax `term)) : TacticM Bool := 
     let pr ← mkAppM ``TopologyByExample.Forcing.Tools.definable_d0f_forces_list
       #[poset, φ, tpPr, tsE, tsPr, tailPr]
     let g ← getMainGoal
-    let gTy ← g.getType
-    if !isRel && (← isDefEq gTy (← inferType pr)) then
+    let rest := (← getGoals).filter (· != g)
+    if !isRel && (← isDefEq (← g.getType) (← inferType pr)) then
       g.assign pr
-      setGoals ((← getGoals).filter (· != g))
+      setGoals rest
       return true
-    let prStx ← Term.exprToSyntax pr
-    let ok ← elemTry (evalTactic (← `(tactic|
-      refine ($prStx).of_iff fun _ _ ↦ by
-        simp only [Forcing.Tools.forcesD0Rel_iff, List.map_cons, List.map_nil,
-          Tools.envFromList_cons, Tools.envFromList_nil])))
-    return ok
+    let ok ← assignDefOfIff g pr (evalTactic (← `(tactic|
+      intro _ _; simp only [Forcing.Tools.forcesD0Rel_iff, List.map_cons, List.map_nil,
+        Tools.envFromList_cons, Tools.envFromList_nil])))
+    if ok then
+      setGoals rest
+      return true
+    restoreState s
+    return false
   catch _ =>
     restoreState s
     return false
 
-/-- Synthesize `DefinablePred M P` recursively (also handles `Definable1..3`). -/
-partial def solveZFDef (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
+/-- Synthesize `DefinablePred M P` recursively with structural-connective-first ordering
+and O(1) head-symbol dispatch. -/
+private partial def solveZFDefIdx (fuel : Nat) (extraIdx : ElemCandIndex)
+    (unindexed : Array (TSyntax `term)) (rawExtras : Array (TSyntax `term)) : TacticM Unit := do
   if fuel == 0 then throwError "zfdef_auto: depth exhausted"
   let gs ← getGoals
   if gs.isEmpty then return
   for _ in gs do
     if (← getGoals).isEmpty then return
-    elemSimpHead
-    let ty ← elemTarget
-    if ty.getAppFn.constName? == some `TopologyByExample.Forcing.DefTerm then
-      solveDefTerm (fuel - 1) extras
-      continue
-    let recur := solveZFDef (fuel - 1) extras
-    let recurTerm := solveDefTerm (fuel - 1) extras
-    let ok ← elemFirst [
-      do
-        for e in extras do
-          if ← elemTry (evalTactic (← `(tactic| exact $e))) then return
-          if ← elemTry (evalTactic (← `(tactic| exact ($e).reindex _))) then return
-        throwError "no direct extra",
-      do evalTactic (← `(tactic| with_reducible exact Forcing.DefinablePred.prop' True)),
-      do evalTactic (← `(tactic| with_reducible exact Forcing.DefinablePred.prop' False)),
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.not ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.and ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.or ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.imp ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.iff ?_ ?_))) recur,
-      do unless ← tryForcesDefPred extras do throwError "not D0F.Forces",
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine (Forcing.Tools.definable3_forcesMem_tool _).app ?_ ?_ ?_)))
-        recurTerm,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine (Forcing.Tools.definable3_forcesEq_tool _).app ?_ ?_ ?_)))
-        recurTerm,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine (Forcing.Tools.definable2_poset_le _).app ?_ ?_))) recurTerm,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine (Forcing.Tools.definable2_poset_compat _).app ?_ ?_))) recurTerm,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.mem' ?_ ?_))) recurTerm,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.eq' ?_ ?_))) recurTerm,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine (Forcing.DefinablePred.eq' ?_ ?_).not))) recurTerm,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.subset' ?_ ?_))) recurTerm,
-      do unless ← tryZFDefQuant recur extras do throwError "not quant",
-      refineAndSolveEach (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.bex' ?_ ?_))) [recurTerm, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.ball' ?_ ?_))) [recurTerm, recur],
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.ex' ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.DefinablePred.all' ?_))) recur,
-      do
-        if extras.isEmpty then evalTactic (← `(tactic| zfdef))
-        else evalTactic (← `(tactic| zfdef [$extras,*])),
-      do
-        evalTactic (← `(tactic| refine uniform_toDefinablePred ?_ _))
-        let env ← getEnv
-        let mut regForm := #[]
-        for n in getZFFormulas env do
-          let some ci := env.find? n | continue
-          let isU ← forallTelescopeReducing ci.type fun _ body ↦
-            pure (body.getAppFn.constName? == some `TopologyByExample.Forcing.TreePoset.Uniform)
-          if isU then regForm := regForm.push (elemCIdent n)
-        solveUForm 32 extras regForm #[]
-    ]
-    unless ok do
-      throwError "zfdef_auto: could not synthesize DefinablePred for:\n{← elemTarget}"
+    (← getMainGoal).withContext do
+      elemSimpHead
+      let ty ← elemTarget
+      if ty.getAppFn.constName? == some `TopologyByExample.Forcing.DefTerm then
+        solveDefTermIdx (fuel - 1) extraIdx unindexed
+        return
+      let recur := solveZFDefIdx (fuel - 1) extraIdx unindexed rawExtras
+      let recurTerm := solveDefTermIdx (fuel - 1) extraIdx unindexed
+      let body? ← peekUnaryBodyExpr? ty
+      let head? := body?.bind (·.getAppFn.constName?)
+      -- 1. Structural connectives & quantifiers FIRST (before probing any lemmas!)
+      let structuralOk ← match body? with
+        | some body =>
+          match body.getAppFn.constName? with
+          | some ``True =>
+            elemTry (evalTactic (← `(tactic|
+              with_reducible exact Forcing.DefinablePred.prop' True)))
+          | some ``False =>
+            elemTry (evalTactic (← `(tactic|
+              with_reducible exact Forcing.DefinablePred.prop' False)))
+          | some ``Not =>
+            elemTry (refineAndSolve (evalTactic (← `(tactic|
+              with_reducible refine Forcing.DefinablePred.not ?_))) recur)
+          | some ``Ne =>
+            elemTry (refineAndSolve (evalTactic (← `(tactic|
+              with_reducible refine (Forcing.DefinablePred.eq' ?_ ?_).not))) recurTerm)
+          | some ``And =>
+            elemTry (refineAndSolve (evalTactic (← `(tactic|
+              with_reducible refine Forcing.DefinablePred.and ?_ ?_))) recur)
+          | some ``Or =>
+            elemTry (refineAndSolve (evalTactic (← `(tactic|
+              with_reducible refine Forcing.DefinablePred.or ?_ ?_))) recur)
+          | some ``Iff =>
+            elemTry (refineAndSolve (evalTactic (← `(tactic|
+              with_reducible refine Forcing.DefinablePred.iff ?_ ?_))) recur)
+          | some ``Exists => elemFirst [
+              do unless ← tryZFDefQuant recur extraIdx unindexed do throwError "not quant",
+              refineAndSolveEach (evalTactic (← `(tactic|
+                with_reducible refine Forcing.DefinablePred.bex' ?_ ?_))) [recurTerm, recur],
+              refineAndSolve (evalTactic (← `(tactic|
+                with_reducible refine Forcing.DefinablePred.ex' ?_))) recur
+            ]
+          | _ =>
+            if elemIsArrowSafe body then
+              elemTry (refineAndSolve (evalTactic (← `(tactic|
+                with_reducible refine Forcing.DefinablePred.imp ?_ ?_))) recur)
+            else if body.isForall then
+              elemFirst [
+                do unless ← tryZFDefQuant recur extraIdx unindexed do throwError "not quant",
+                refineAndSolveEach (evalTactic (← `(tactic|
+                  with_reducible refine Forcing.DefinablePred.ball' ?_ ?_))) [recurTerm, recur],
+                refineAndSolve (evalTactic (← `(tactic|
+                  with_reducible refine Forcing.DefinablePred.all' ?_))) recur
+              ]
+            else pure false
+        | none => pure false
+      if structuralOk then return
+      -- 2. Built-in atomic relations dispatched strictly by head constant
+      let atomicOk ← match head? with
+        | some `TopologyByExample.Forcing.Tools.D0F.Forces |
+          some `TopologyByExample.Forcing.Tools.ForcesD0Rel =>
+          tryForcesDefPred extraIdx unindexed
+        | some `TopologyByExample.Forcing.ForcesMem =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine (Forcing.Tools.definable3_forcesMem_tool _).app ?_ ?_ ?_)))
+            recurTerm)
+        | some `TopologyByExample.Forcing.ForcesEq =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine (Forcing.Tools.definable3_forcesEq_tool _).app ?_ ?_ ?_)))
+            recurTerm)
+        | some `TopologyByExample.Forcing.ForcingPoset.Le =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine (Forcing.Tools.definable2_poset_le _).app ?_ ?_))) recurTerm)
+        | some `TopologyByExample.Forcing.ForcingPoset.Compat =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine (Forcing.Tools.definable2_poset_compat _).app ?_ ?_))) recurTerm)
+        | some ``Membership.mem =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine Forcing.DefinablePred.mem' ?_ ?_))) recurTerm)
+        | some ``Eq =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine Forcing.DefinablePred.eq' ?_ ?_))) recurTerm)
+        | some ``HasSubset.Subset | some ``LE.le =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine Forcing.DefinablePred.subset' ?_ ?_))) recurTerm)
+        | _ => pure false
+      if atomicOk then return
+      -- 3. Head-filtered extras
+      for c in extraIdx.lookup head? do
+        if ← elemTry (evalTactic (← `(tactic| exact $(c.stx)))) then return
+        if ← elemTry (evalTactic (← `(tactic| exact ($(c.stx)).reindex _))) then return
+        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $(c.stx)))) recur) then return
+      for e in unindexed do
+        if ← elemTry (evalTactic (← `(tactic| exact $e))) then return
+        if ← elemTry (evalTactic (← `(tactic| exact ($e).reindex _))) then return
+      -- 4. Fallbacks: `zfdef`, then `uniform_toDefinablePred` via `solveUForm`
+      let ok ← elemFirst [
+        do
+          elemOnMain do
+            if rawExtras.isEmpty then evalTactic (← `(tactic| zfdef))
+            else evalTactic (← `(tactic| zfdef [$rawExtras,*]))
+            unless (← getGoals).isEmpty do throwError "zfdef left unsolved goals",
+        do
+          evalTactic (← `(tactic| refine uniform_toDefinablePred ?_ _))
+          let env ← getEnv
+          let mut regForm := #[]
+          for n in getZFFormulas env do
+            let some ci := env.find? n | continue
+            let isU ← forallTelescopeReducing ci.type fun _ body ↦
+              pure (body.getAppFn.constName? == some `TopologyByExample.Forcing.TreePoset.Uniform)
+            if isU then regForm := regForm.push (elemCIdent n)
+          solveUForm 32 rawExtras regForm #[]
+      ]
+      unless ok do
+        throwError "zfdef_auto: could not synthesize DefinablePred for:\n{← elemTarget}"
+
+/-- Synthesize `DefinablePred M P` recursively (public backwards-compatible entry point). -/
+partial def solveZFDef (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
+  let (extraIdx, unindexed) ← buildElemExtrasIndex extras
+  solveZFDefIdx fuel extraIdx unindexed extras
 
 /-- Synthesize `DefinablePred`, `Definable1..3`, or `DefTerm` goals. -/
 syntax (name := zfdefAutoTac) "zfdef_auto" ("[" term,* "]")? : tactic
@@ -770,67 +1174,156 @@ private def closeHThetaSide : TacticM Bool := do
       Forcing.IsCountableElemSubmodel _ _ _).2.2.1 (by assumption)))
   ]
 
-/-- Recursively synthesize `HThetaTerm M θ t`. -/
-partial def solveHThetaTerm (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
+/-- Recursively synthesize `HThetaTerm M θ t` with head-symbol dispatch. -/
+private partial def solveHThetaTermIdx (fuel : Nat) (extraIdx : ElemCandIndex)
+    (unindexed : Array (TSyntax `term)) : TacticM Unit := do
   if fuel == 0 then throwError "htheta_auto: HThetaTerm depth exhausted"
   let gs ← getGoals
   if gs.isEmpty then return
   for _ in gs do
     if (← getGoals).isEmpty then return
     elemSimpHead
-    let recur := solveHThetaTerm (fuel - 1) extras
+    let ty ← elemTarget
+    let recur := solveHThetaTermIdx (fuel - 1) extraIdx unindexed
     let side := do let _ ← closeHThetaSide
-    let ok ← elemFirst [
-      do evalTactic (← `(tactic| exact Forcing.Tools.HThetaTerm.var _)),
-      refineAndSolve (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.empty ?_ ?_ ?_))) side,
-      refineAndSolve (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.omega ?_ ?_ ?_))) side,
-      refineAndSolve (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.zfNat ?_ ?_ ?_ _))) side,
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.pair ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.insert ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.singleton ?_ ?_ ?_ ?_))) [side, side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.upair ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.union ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.inter ?_ ?_ ?_ ?_))) [side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.sdiff ?_ ?_ ?_ ?_))) [side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.sUnion ?_ ?_ ?_ ?_))) [side, side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.dom ?_ ?_ ?_))) [side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.ran ?_ ?_ ?_))) [side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.apply ?_ ?_ ?_ ?_))) [side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.restrict ?_ ?_ ?_ ?_))) [side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.prod ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.check ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-        refine Forcing.Tools.HThetaTerm.normElemFn ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur],
-      do
-        for e in extras do
-          if ← elemTry (evalTactic (← `(tactic| exact $e))) then return
-          if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $e))) recur) then return
-        throwError "no extra HThetaTerm",
-      refineAndSolve (evalTactic (← `(tactic| apply Forcing.Tools.HThetaTerm.shift))) recur
-    ]
-    unless ok do
+    -- 1. Direct projection `ρ n`
+    if ← isUnaryEnvVar ty then
+      if ← elemTry (evalTactic (← `(tactic| exact Forcing.Tools.HThetaTerm.var _)))
+      then continue
+    -- 2. Built-in term constructors dispatched by head constant
+    let head? ← peekUnaryBodyHead? ty
+    let builtinOk ← match head? with
+      | some ``EmptyCollection.emptyCollection | some ``ZFSet.empty =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.empty ?_ ?_ ?_))) side)
+      | some ``ZFSet.omega =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.omega ?_ ?_ ?_))) side)
+      | some ``TopologyByExample.Forcing.zfNat =>
+        elemTry (refineAndSolve (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.zfNat ?_ ?_ ?_ _))) side)
+      | some ``ZFSet.pair =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.pair ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur])
+      | some ``Insert.insert => elemFirst [
+          refineAndSolveEach (evalTactic (← `(tactic|
+            refine Forcing.Tools.HThetaTerm.insert ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur],
+          refineAndSolveEach (evalTactic (← `(tactic|
+            refine Forcing.Tools.HThetaTerm.upair ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur],
+          refineAndSolveEach (evalTactic (← `(tactic|
+            refine Forcing.Tools.HThetaTerm.singleton ?_ ?_ ?_ ?_))) [side, side, side, recur]
+        ]
+      | some ``Singleton.singleton =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.singleton ?_ ?_ ?_ ?_))) [side, side, side, recur])
+      | some ``Union.union =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.union ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur])
+      | some ``Inter.inter =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.inter ?_ ?_ ?_ ?_))) [side, side, recur])
+      | some ``SDiff.sdiff =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.sdiff ?_ ?_ ?_ ?_))) [side, side, recur])
+      | some ``ZFSet.sUnion =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.sUnion ?_ ?_ ?_ ?_))) [side, side, side, recur])
+      | some ``TopologyByExample.Forcing.dom =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.dom ?_ ?_ ?_))) [side, side, recur])
+      | some ``TopologyByExample.Forcing.ran =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.ran ?_ ?_ ?_))) [side, side, recur])
+      | some ``TopologyByExample.Forcing.apply =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.apply ?_ ?_ ?_ ?_))) [side, side, recur])
+      | some ``TopologyByExample.Forcing.restrict =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.restrict ?_ ?_ ?_ ?_))) [side, side, recur])
+      | some ``ZFSet.prod =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.prod ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur])
+      | some ``TopologyByExample.Forcing.check =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.check ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur])
+      | some ``TopologyByExample.Forcing.Tools.normElemFn =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
+          refine Forcing.Tools.HThetaTerm.normElemFn ?_ ?_ ?_ ?_ ?_))) [side, side, side, recur])
+      | _ => pure false
+    if builtinOk then continue
+    -- 3. Head-filtered extras
+    let mut found := false
+    for c in extraIdx.lookup head? do
+      if c.targetHead == `TopologyByExample.Forcing.Tools.HThetaTerm then
+        if ← elemTry (evalTactic (← `(tactic| exact $(c.stx)))) then
+          found := true; break
+        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $(c.stx)))) recur) then
+          found := true; break
+    if !found then
+      for e in unindexed do
+        if ← elemTry (evalTactic (← `(tactic| exact $e))) then
+          found := true; break
+        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $e))) recur) then
+          found := true; break
+    -- 4. Fallback `.shift`
+    if !found then
+      if ← elemTry (refineAndSolve
+          (evalTactic (← `(tactic| apply Forcing.Tools.HThetaTerm.shift))) recur) then
+        found := true
+    unless found do
       throwError "htheta_auto: could not synthesize HThetaTerm for:\n{← elemTarget}"
 
+/-- Recursively synthesize `HThetaTerm M θ t` (public backwards-compatible entry point). -/
+partial def solveHThetaTerm (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
+  let (extraIdx, unindexed) ← buildElemExtrasIndex extras
+  solveHThetaTermIdx fuel extraIdx unindexed
+
+/-- Close an `HThetaFormula.of_iff` goal directly in `MetaM` without delaborating `pr`. -/
+private def assignHThetaOfIff (g : MVarId) (pr : Expr) (simpTac : TacticM Unit) :
+    TacticM Bool := do
+  let s ← saveState
+  try
+    let gTy ← instantiateMVars (← g.getType)
+    let prTy ← instantiateMVars (← inferType pr)
+    if ← isDefEq gTy prTy then
+      g.assign pr
+      return true
+    guard (gTy.isAppOfArity `TopologyByExample.Forcing.Tools.HThetaFormula 4)
+    guard (prTy.isAppOfArity `TopologyByExample.Forcing.Tools.HThetaFormula 4)
+    let mExpr := gTy.getAppArgs[0]!
+    let θExpr := gTy.getAppArgs[2]!
+    let qPred := prTy.getAppArgs[3]!
+    let pPred := gTy.getAppArgs[3]!
+    let hSet ← mkAppM ``TopologyByExample.Forcing.heredCardLtIn #[mExpr, θExpr]
+    let envTy ← match (← inferType pPred) with
+      | .forallE _ d _ _ => pure d
+      | _ => throwError "not a pred"
+    let iffTy ← withLocalDecl `ρ .default envTy fun ρFv ↦ do
+      let hρTy ← withLocalDecl `i .default (mkConst ``Nat) fun iFv ↦ do
+        mkForallFVars #[iFv] (← mkAppM ``Membership.mem #[hSet, mkApp ρFv iFv])
+      withLocalDecl `hρ .default hρTy fun hρFv ↦ do
+        let iff ← mkAppM ``Iff #[mkApp qPred ρFv, mkApp pPred ρFv]
+        mkForallFVars #[ρFv, hρFv] iff
+    let iffMv ← mkFreshExprMVar iffTy
+    setGoals [iffMv.mvarId!]
+    simpTac
+    unless (← getGoals).isEmpty do throwError "iff not closed"
+    let res ← mkAppM ``TopologyByExample.Forcing.Tools.HThetaFormula.of_iff
+      #[pr, ← instantiateMVars iffMv]
+    setGoals [g]
+    if ← isDefEq (← g.getType) (← inferType res) then
+      g.assign res
+      return true
+    restoreState s
+    return false
+  catch _ =>
+    restoreState s
+    return false
+
 /-- Build an `HThetaFormula M θ (fun ρ ↦ ForcesD0Rel M φ (tP ρ) (tLe ρ) (tp ρ) env)` via
-`HThetaFormula.of_d0f_forces_list` when `env` is an `envCons` / `envFromList` chain. -/
-private def tryForcesHTheta (extras : Array (TSyntax `term)) : TacticM Bool := do
+`HThetaFormula.of_d0f_forces_list` directly in `MetaM` (zero `Term.exprToSyntax`). -/
+private def tryForcesHTheta (extraIdx : ElemCandIndex)
+    (unindexed : Array (TSyntax `term)) : TacticM Bool := do
   let s ← saveState
   try
     let ty ← elemTarget
@@ -858,7 +1351,7 @@ private def tryForcesHTheta (extras : Array (TSyntax `term)) : TacticM Bool := d
       let mv ← mkFreshExprMVar htTy
       let prevGs ← getGoals
       setGoals [mv.mvarId!]
-      let ok ← elemTry (solveHThetaTerm 32 extras)
+      let ok ← elemTry (solveHThetaTermIdx 32 extraIdx unindexed)
       setGoals prevGs
       if ok then return some (← instantiateMVars mv) else return none
     let some tPPr ← solveHT tPLam | return false
@@ -876,92 +1369,14 @@ private def tryForcesHTheta (extras : Array (TSyntax `term)) : TacticM Bool := d
     let pr ← mkAppM ``TopologyByExample.Forcing.Tools.HThetaFormula.of_d0f_forces_list
       #[hθM, hθReg, hωθ, φ, tPPr, tLePr, tpPr, tsE, tsPr, tailPr]
     let g ← getMainGoal
-    let gTy ← g.getType
-    if ← isDefEq gTy (← inferType pr) then
-      g.assign pr
-      setGoals ((← getGoals).filter (· != g))
-      return true
-    let prStx ← Term.exprToSyntax pr
-    let ok ← elemTry (evalTactic (← `(tactic|
-      refine ($prStx).of_iff fun _ _ ↦ by
-        simp only [List.map_cons, List.map_nil,
-          Tools.envFromList_cons, Tools.envFromList_nil])))
-    return ok
-  catch _ =>
-    restoreState s
-    return false
-
-/-- Handle bounded quantifiers `∃ x ∈ t ρ, B(x, ρ)` and `∀ x ∈ t ρ, B(x, ρ)` on
-`HThetaFormula M θ` using deterministic `shiftAndBind` abstraction. -/
-private def tryHThetaQuant (solveSub : TacticM Unit) (extras : Array (TSyntax `term)) :
-    TacticM Bool := do
-  let s ← saveState
-  try
-    let ty ← elemTarget
-    guard (ty.isAppOfArity `TopologyByExample.Forcing.Tools.HThetaFormula 4)
-    let mExpr := ty.getAppArgs[0]!
-    let θExpr := ty.getAppArgs[2]!
-    let pLam ← whnfR ty.getAppArgs[3]!
-    let some (hθM, hθReg, _) ← findHThetaHyps mExpr θExpr | return false
-    let hθCard ← mkAppM ``And.left #[hθReg]
-    let .lam rn rd rb rbi := pLam | return false
-    let res? ← withLocalDecl rn rbi rd fun ρFv ↦ do
-      let body := (rb.instantiate1 ρFv).headBeta
-      match body with
-      | .forallE xn xd xb xbi =>
-        withLocalDecl xn xbi xd fun xFv ↦ do
-          let xb := xb.instantiate1 xFv
-          match xb with
-          | .forallE _ hMem inner _ =>
-            if hMem.isAppOfArity ``Membership.mem 5 then
-              let setExpr := hMem.getAppArgs[3]!
-              let inner' ← shiftAndBind inner ρFv xFv
-              return some (`ball, ← mkLambdaFVars #[ρFv] setExpr, ← mkLambdaFVars #[ρFv] inner')
-            else return none
-          | _ => return none
-      | _ =>
-        if body.isAppOfArity ``Exists 2 then
-          let pred := body.getAppArgs[1]!
-          let .lam xn xd xb xbi := pred | return none
-          withLocalDecl xn xbi xd fun xFv ↦ do
-            let xb := xb.instantiate1 xFv
-            if xb.isAppOfArity ``And 2 then
-              let hMem := xb.getAppArgs[0]!
-              let inner := xb.getAppArgs[1]!
-              if hMem.isAppOfArity ``Membership.mem 5 then
-                let setExpr := hMem.getAppArgs[3]!
-                let inner' ← shiftAndBind inner ρFv xFv
-                return some (`bex, ← mkLambdaFVars #[ρFv] setExpr, ← mkLambdaFVars #[ρFv] inner')
-              else return none
-            else return none
-        else return none
-    let some (kind, tLam, bLam) := res? | return false
-    let htTy ← mkAppM ``TopologyByExample.Forcing.Tools.HThetaTerm #[mExpr, θExpr, tLam]
-    let htMv ← mkFreshExprMVar htTy
-    let g ← getMainGoal
-    setGoals [htMv.mvarId!]
-    solveHThetaTerm 32 extras
-    let htPr ← instantiateMVars htMv
-    let bTy ← mkAppM ``TopologyByExample.Forcing.Tools.HThetaFormula #[mExpr, θExpr, bLam]
-    let bMv ← mkFreshExprMVar bTy
-    setGoals [bMv.mvarId!]
-    solveSub
-    let bPr ← instantiateMVars bMv
-    let lemmaName := if kind == `ball then
-        ``TopologyByExample.Forcing.Tools.HThetaFormula.ballTerm
-      else
-        ``TopologyByExample.Forcing.Tools.HThetaFormula.bexTerm
-    let pr ← mkAppM lemmaName #[hθM, hθCard, htPr, bPr]
-    setGoals [g]
     let rest := (← getGoals).filter (· != g)
     if ← isDefEq (← g.getType) (← inferType pr) then
       g.assign pr
       setGoals rest
       return true
-    let prStx ← Term.exprToSyntax pr
-    let ok ← elemTry (evalTactic (← `(tactic|
-      refine ($prStx).of_iff fun _ _ ↦ by
-        simp only [Forcing.envCons_zero, Forcing.envCons_succ])))
+    let ok ← assignHThetaOfIff g pr (evalTactic (← `(tactic|
+      intro _ _; simp only [List.map_cons, List.map_nil,
+        Tools.envFromList_cons, Tools.envFromList_nil])))
     if ok then
       setGoals rest
       return true
@@ -971,8 +1386,123 @@ private def tryHThetaQuant (solveSub : TacticM Unit) (extras : Array (TSyntax `t
     restoreState s
     return false
 
-/-- Recursively synthesize `HThetaFormula M θ P`. -/
-partial def solveHThetaFormula (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
+/-- Handle bounded (`bexTerm`, `ballTerm`) and unbounded (`ex`, `all`) quantifiers on
+`HThetaFormula M θ` directly in `MetaM` — zero `Term.exprToSyntax`! -/
+private def tryHThetaQuant (solveSub : TacticM Unit) (extraIdx : ElemCandIndex)
+    (unindexed : Array (TSyntax `term)) : TacticM Bool := do
+  let s ← saveState
+  try
+    let ty ← elemTarget
+    guard (ty.isAppOfArity `TopologyByExample.Forcing.Tools.HThetaFormula 4)
+    let mExpr := ty.getAppArgs[0]!
+    let θExpr := ty.getAppArgs[2]!
+    let pLam ← whnfR ty.getAppArgs[3]!
+    let hSet ← mkAppM ``TopologyByExample.Forcing.heredCardLtIn #[mExpr, θExpr]
+    let .lam rn rd rb rbi := pLam | return false
+    let res? ← withLocalDecl rn rbi rd fun ρFv ↦ do
+      let body := (rb.instantiate1 ρFv).headBeta
+      match body with
+      | .forallE xn xd xb xbi =>
+        withLocalDecl xn xbi xd fun xFv ↦ do
+          let xb := (xb.instantiate1 xFv).headBeta
+          match xb with
+          | .forallE _ hMem inner _ =>
+            if hMem.isAppOfArity ``Membership.mem 5 && hMem.getAppArgs[4]! == xFv then
+              let setExpr := hMem.getAppArgs[3]!
+              if ← isDefEq setExpr hSet then
+                let inner' ← shiftAndBind inner ρFv xFv
+                return some (`all, setExpr, ← mkLambdaFVars #[ρFv] inner')
+              else if !setExpr.containsFVar xFv.fvarId! then
+                let inner' ← shiftAndBind inner ρFv xFv
+                return some (`ball, ← mkLambdaFVars #[ρFv] setExpr, ← mkLambdaFVars #[ρFv] inner')
+              else return none
+            else return none
+          | _ => return none
+      | _ =>
+        if body.isAppOfArity ``Exists 2 then
+          let pred := body.getAppArgs[1]!
+          let .lam xn xd xb xbi := pred | return none
+          withLocalDecl xn xbi xd fun xFv ↦ do
+            let xb := (xb.instantiate1 xFv).headBeta
+            if xb.isAppOfArity ``And 2 then
+              let hMem := xb.getAppArgs[0]!
+              let inner := xb.getAppArgs[1]!
+              if hMem.isAppOfArity ``Membership.mem 5 && hMem.getAppArgs[4]! == xFv then
+                let setExpr := hMem.getAppArgs[3]!
+                if ← isDefEq setExpr hSet then
+                  let inner' ← shiftAndBind inner ρFv xFv
+                  return some (`ex, setExpr, ← mkLambdaFVars #[ρFv] inner')
+                else if !setExpr.containsFVar xFv.fvarId! then
+                  let inner' ← shiftAndBind inner ρFv xFv
+                  return some (`bex, ← mkLambdaFVars #[ρFv] setExpr, ← mkLambdaFVars #[ρFv] inner')
+                else return none
+              else return none
+            else return none
+        else return none
+    let some (kind, tLam, bLam) := res? | return false
+    let g ← getMainGoal
+    let rest := (← getGoals).filter (· != g)
+    if kind == `ball || kind == `bex then
+      let some (hθM, hθReg, _) ← findHThetaHyps mExpr θExpr | return false
+      let hθCard ← mkAppM ``And.left #[hθReg]
+      let htTy ← mkAppM ``TopologyByExample.Forcing.Tools.HThetaTerm #[mExpr, θExpr, tLam]
+      let htMv ← mkFreshExprMVar htTy
+      setGoals [htMv.mvarId!]
+      solveHThetaTermIdx 32 extraIdx unindexed
+      let htPr ← instantiateMVars htMv
+      let bTy ← mkAppM ``TopologyByExample.Forcing.Tools.HThetaFormula #[mExpr, θExpr, bLam]
+      let bMv ← mkFreshExprMVar bTy
+      setGoals [bMv.mvarId!]
+      solveSub
+      let bPr ← instantiateMVars bMv
+      let lemmaName := if kind == `ball then
+          ``TopologyByExample.Forcing.Tools.HThetaFormula.ballTerm
+        else
+          ``TopologyByExample.Forcing.Tools.HThetaFormula.bexTerm
+      let pr ← mkAppM lemmaName #[hθM, hθCard, htPr, bPr]
+      setGoals [g]
+      if ← isDefEq (← g.getType) (← inferType pr) then
+        g.assign pr
+        setGoals rest
+        return true
+      let ok ← assignHThetaOfIff g pr (evalTactic (← `(tactic|
+        intro _ _; simp only [Forcing.envCons_zero, Forcing.envCons_succ])))
+      if ok then
+        setGoals rest
+        return true
+      restoreState s
+      return false
+    else
+      let bTy ← mkAppM ``TopologyByExample.Forcing.Tools.HThetaFormula #[mExpr, θExpr, bLam]
+      let bMv ← mkFreshExprMVar bTy
+      setGoals [bMv.mvarId!]
+      solveSub
+      let bPr ← instantiateMVars bMv
+      let lemmaName := if kind == `all then
+          ``TopologyByExample.Forcing.Tools.HThetaFormula.all
+        else
+          ``TopologyByExample.Forcing.Tools.HThetaFormula.ex
+      let pr ← mkAppM lemmaName #[bPr]
+      setGoals [g]
+      if ← isDefEq (← g.getType) (← inferType pr) then
+        g.assign pr
+        setGoals rest
+        return true
+      let ok ← assignHThetaOfIff g pr (evalTactic (← `(tactic|
+        intro _ _; simp only [Forcing.envCons_zero, Forcing.envCons_succ])))
+      if ok then
+        setGoals rest
+        return true
+      restoreState s
+      return false
+  catch _ =>
+    restoreState s
+    return false
+
+/-- Recursively synthesize `HThetaFormula M θ P` with structural-connective-first ordering
+and O(1) head-symbol dispatch. -/
+private partial def solveHThetaFormulaIdx (fuel : Nat) (extraIdx : ElemCandIndex)
+    (unindexed : Array (TSyntax `term)) (rawExtras : Array (TSyntax `term)) : TacticM Unit := do
   if fuel == 0 then throwError "htheta_auto: HThetaFormula depth exhausted"
   let gs ← getGoals
   if gs.isEmpty then return
@@ -981,71 +1511,129 @@ partial def solveHThetaFormula (fuel : Nat) (extras : Array (TSyntax `term)) : T
     elemSimpHead
     let ty ← elemTarget
     if ty.getAppFn.constName? == some `TopologyByExample.Forcing.Tools.HThetaTerm then
-      solveHThetaTerm (fuel - 1) extras
+      solveHThetaTermIdx (fuel - 1) extraIdx unindexed
       continue
-    let recur := solveHThetaFormula (fuel - 1) extras
-    let recurTerm := solveHThetaTerm (fuel - 1) extras
+    let recur := solveHThetaFormulaIdx (fuel - 1) extraIdx unindexed rawExtras
+    let recurTerm := solveHThetaTermIdx (fuel - 1) extraIdx unindexed
     let side := do let _ ← closeHThetaSide
-    let ok ← elemFirst [
-      do
-        for e in extras do
-          if ← elemTry (evalTactic (← `(tactic| exact $e))) then return
-          if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $e))) recur) then return
-        throwError "no extra HThetaFormula",
-      do evalTactic (← `(tactic| exact Forcing.Tools.HThetaFormula.top)),
-      do evalTactic (← `(tactic| exact Forcing.Tools.HThetaFormula.bot)),
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.HThetaFormula.not ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.HThetaFormula.and ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.HThetaFormula.or ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.HThetaFormula.imp ?_ ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic|
-        with_reducible refine Forcing.Tools.HThetaFormula.iff ?_ ?_))) recur,
-      do unless ← tryForcesHTheta extras do throwError "not ForcesD0Rel",
-      refineAndSolveEach (evalTactic (← `(tactic|
+    let body? ← peekUnaryBodyExpr? ty
+    let head? := body?.bind (·.getAppFn.constName?)
+    -- 1. Structural connectives & quantifiers FIRST (before probing any lemmas!)
+    let structuralOk ← match body? with
+      | some body =>
+        match body.getAppFn.constName? with
+        | some ``True =>
+          elemTry (evalTactic (← `(tactic| exact Forcing.Tools.HThetaFormula.top)))
+        | some ``False =>
+          elemTry (evalTactic (← `(tactic| exact Forcing.Tools.HThetaFormula.bot)))
+        | some ``Not =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine Forcing.Tools.HThetaFormula.not ?_))) recur)
+        | some ``Ne => elemFirst [
+            do evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.neVar _ _)),
+            refineAndSolve (evalTactic (← `(tactic|
+              refine Forcing.Tools.HThetaFormula.ne ?_ ?_))) recurTerm
+          ]
+        | some ``And =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine Forcing.Tools.HThetaFormula.and ?_ ?_))) recur)
+        | some ``Or =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine Forcing.Tools.HThetaFormula.or ?_ ?_))) recur)
+        | some ``Iff =>
+          elemTry (refineAndSolve (evalTactic (← `(tactic|
+            with_reducible refine Forcing.Tools.HThetaFormula.iff ?_ ?_))) recur)
+        | some ``Exists => elemFirst [
+            do unless ← tryHThetaQuant recur extraIdx unindexed do throwError "not HTheta quant",
+            refineAndSolveEach (evalTactic (← `(tactic|
+              refine Forcing.Tools.HThetaFormula.bexTerm ?_ ?_ ?_ ?_)))
+              [side, side, recurTerm, recur],
+            refineAndSolveEach (evalTactic (← `(tactic|
+              refine Forcing.Tools.HThetaFormula.bex ?_ ?_ _ ?_))) [side, side, recur],
+            refineAndSolve (evalTactic (← `(tactic|
+              refine Forcing.Tools.HThetaFormula.ex ?_))) recur
+          ]
+        | _ =>
+          if elemIsArrowSafe body then
+            elemTry (refineAndSolve (evalTactic (← `(tactic|
+              with_reducible refine Forcing.Tools.HThetaFormula.imp ?_ ?_))) recur)
+          else if body.isForall then
+            elemFirst [
+              do unless ← tryHThetaQuant recur extraIdx unindexed do throwError "not HTheta quant",
+              refineAndSolveEach (evalTactic (← `(tactic|
+                refine Forcing.Tools.HThetaFormula.ballTerm ?_ ?_ ?_ ?_)))
+                [side, side, recurTerm, recur],
+              refineAndSolveEach (evalTactic (← `(tactic|
+                refine Forcing.Tools.HThetaFormula.ball ?_ ?_ _ ?_))) [side, side, recur],
+              refineAndSolve (evalTactic (← `(tactic|
+                refine Forcing.Tools.HThetaFormula.all ?_))) recur
+            ]
+          else pure false
+      | none => pure false
+    if structuralOk then continue
+    -- 2. Built-in atomic relations dispatched strictly by head constant
+    let atomicOk ← match head? with
+      | some `TopologyByExample.Forcing.Tools.ForcesD0Rel =>
+        elemFirst [
+          do unless ← tryForcesHTheta extraIdx unindexed do throwError "not ForcesD0Rel",
+          refineAndSolve (evalTactic (← `(tactic|
+            refine (Forcing.Tools.HThetaFormula.of_d0f_forces ?_ ?_ ?_ _).reindex _))) side
+        ]
+      | some `TopologyByExample.Forcing.Tools.D0F.Forces =>
+        refineAndSolve (evalTactic (← `(tactic|
+          refine (Forcing.Tools.HThetaFormula.of_d0f_forces ?_ ?_ ?_ _).reindex _))) side
+        |> elemTry
+      | some `TopologyByExample.Forcing.ForcesMem |
+        some `TopologyByExample.Forcing.Tools.ForcesMemRel =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
           refine Forcing.Tools.HThetaFormula.of_forcesMem ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)))
-        [side, side, side, recurTerm],
-      refineAndSolveEach (evalTactic (← `(tactic|
+          [side, side, side, recurTerm])
+      | some `TopologyByExample.Forcing.ForcesEq |
+        some `TopologyByExample.Forcing.Tools.ForcesEqRel =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
           refine Forcing.Tools.HThetaFormula.of_forcesEq ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)))
-        [side, side, side, recurTerm],
-      refineAndSolve (evalTactic (← `(tactic|
-          refine (Forcing.Tools.HThetaFormula.of_d0f_forces ?_ ?_ ?_ _).reindex _))) side,
-      do evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.memVar _ _)),
-      do evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.eqVar _ _)),
-      do evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.neVar _ _)),
-      refineAndSolveEach (evalTactic (← `(tactic|
+          [side, side, side, recurTerm])
+      | some `TopologyByExample.Forcing.ForcingPoset.Le =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
           refine Forcing.Tools.HThetaFormula.of_poset_le ?_ ?_ ?_ ?_ ?_)))
-        [side, side, recurTerm],
-      refineAndSolveEach (evalTactic (← `(tactic|
+          [side, side, recurTerm])
+      | some `TopologyByExample.Forcing.ForcingPoset.Compat =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
           refine Forcing.Tools.HThetaFormula.of_poset_compat ?_ ?_ ?_ ?_ ?_ ?_)))
-        [side, side, recurTerm],
-      refineAndSolve (evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.mem ?_ ?_)))
-        recurTerm,
-      refineAndSolve (evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.eq ?_ ?_)))
-        recurTerm,
-      refineAndSolve (evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.ne ?_ ?_)))
-        recurTerm,
-      refineAndSolveEach (evalTactic (← `(tactic|
+          [side, side, recurTerm])
+      | some ``Membership.mem => elemFirst [
+          do evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.memVar _ _)),
+          refineAndSolve (evalTactic (← `(tactic|
+            refine Forcing.Tools.HThetaFormula.mem ?_ ?_))) recurTerm
+        ]
+      | some ``Eq => elemFirst [
+          do evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.eqVar _ _)),
+          refineAndSolve (evalTactic (← `(tactic|
+            refine Forcing.Tools.HThetaFormula.eq ?_ ?_))) recurTerm
+        ]
+      | some ``HasSubset.Subset | some ``LE.le =>
+        elemTry (refineAndSolveEach (evalTactic (← `(tactic|
           refine Forcing.Tools.HThetaFormula.sub ?_ ?_ ?_ ?_)))
-        [side, side, recurTerm],
-      do unless ← tryHThetaQuant recur extras do throwError "not HTheta quant",
-      refineAndSolveEach (evalTactic (← `(tactic|
-          refine Forcing.Tools.HThetaFormula.bexTerm ?_ ?_ ?_ ?_)))
-        [side, side, recurTerm, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-          refine Forcing.Tools.HThetaFormula.ballTerm ?_ ?_ ?_ ?_)))
-        [side, side, recurTerm, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-          refine Forcing.Tools.HThetaFormula.bex ?_ ?_ _ ?_)))
-        [side, side, recur],
-      refineAndSolveEach (evalTactic (← `(tactic|
-          refine Forcing.Tools.HThetaFormula.ball ?_ ?_ _ ?_)))
-        [side, side, recur],
-      refineAndSolve (evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.ex ?_))) recur,
-      refineAndSolve (evalTactic (← `(tactic| refine Forcing.Tools.HThetaFormula.all ?_))) recur,
+          [side, side, recurTerm])
+      | _ => pure false
+    if atomicOk then continue
+    -- 3. Head-filtered extras
+    let mut found := false
+    for c in extraIdx.lookup head? do
+      if c.targetHead == `TopologyByExample.Forcing.Tools.HThetaFormula then
+        if ← elemTry (evalTactic (← `(tactic| exact $(c.stx)))) then
+          found := true; break
+        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $(c.stx)))) recur) then
+          found := true; break
+    if !found then
+      for e in unindexed do
+        if ← elemTry (evalTactic (← `(tactic| exact $e))) then
+          found := true; break
+        if ← elemTry (refineAndSolve (evalTactic (← `(tactic| apply $e))) recur) then
+          found := true; break
+    if found then continue
+    -- 4. Fallback: lift `PureDelta0` or `PureFormula`
+    let ok ← elemFirst [
       do
         evalTactic (← `(tactic| refine Forcing.Tools.htheta_of_pureDelta0 ?_ ?_ ?_))
         side; side
@@ -1056,7 +1644,7 @@ partial def solveHThetaFormula (fuel : Nat) (extras : Array (TSyntax `term)) : T
           let isD0 ← forallTelescopeReducing ci.type fun _ body ↦
             pure (body.getAppFn.constName? == some `TopologyByExample.Forcing.PureDelta0)
           if isD0 then regD0 := regD0.push (elemCIdent n)
-        solveD0 32 extras regD0,
+        solveD0 32 rawExtras regD0,
       do
         evalTactic (← `(tactic| refine Forcing.Tools.htheta_of_pureFormula ?_ ?_ ?_))
         side; side
@@ -1070,10 +1658,15 @@ partial def solveHThetaFormula (fuel : Nat) (extras : Array (TSyntax `term)) : T
             regPF := regPF.push (elemCIdent n)
           if head? == some `TopologyByExample.Forcing.PureDelta0 then
             regD0 := regD0.push (elemCIdent n)
-        solvePF 32 extras regPF regD0
+        solvePF 32 rawExtras regPF regD0
     ]
     unless ok do
       throwError "htheta_auto: could not synthesize HThetaFormula for:\n{← elemTarget}"
+
+/-- Recursively synthesize `HThetaFormula M θ P` (public backwards-compatible entry point). -/
+partial def solveHThetaFormula (fuel : Nat) (extras : Array (TSyntax `term)) : TacticM Unit := do
+  let (extraIdx, unindexed) ← buildElemExtrasIndex extras
+  solveHThetaFormulaIdx fuel extraIdx unindexed extras
 
 /-- Synthesize `HThetaFormula M θ` or `HThetaTerm M θ` goals. -/
 syntax (name := hthetaAutoTac) "htheta_auto" ("[" term,* "]")? : tactic
@@ -1154,10 +1747,11 @@ def evalElemWitness : Tactic := fun stx ↦ withMainContext do
       qCur := replaceExpr qCur xFv (mkApp ρFv (mkNatLit 0))
       mkLambdaFVars #[ρFv] qCur
     let curG ← getMainGoal
+    let (extraIdx, unindexed) ← buildElemExtrasIndex extras
     let hR_ty ← mkAppM ``TopologyByExample.Forcing.Tools.HThetaFormula #[mExpr, θExpr, rLam]
     let hR_mv ← mkFreshExprMVar hR_ty
     setGoals [hR_mv.mvarId!]
-    solveHThetaFormula 64 extras
+    solveHThetaFormulaIdx 64 extraIdx unindexed extras
     let hR_pr ← instantiateMVars hR_mv
     let hNneTy ← withLocalDecl `a .default xd fun aFv ↦ do
       mkAppM ``Exists #[← mkLambdaFVars #[aFv] (← mkAppM ``Membership.mem #[nExpr, aFv])]
@@ -1235,15 +1829,16 @@ def evalElemSepMem : Tactic := fun stx ↦ withMainContext do
       qCur := replaceExpr qCur xFv (mkApp ρFv (mkNatLit 0))
       mkLambdaFVars #[ρFv] qCur
     let curG ← getMainGoal
+    let (extraIdx, unindexed) ← buildElemExtrasIndex extras
     let hR_ty ← mkAppM ``TopologyByExample.Forcing.Tools.HThetaFormula #[mExpr, θExpr, rLam]
     let hR_mv ← mkFreshExprMVar hR_ty
     setGoals [hR_mv.mvarId!]
-    solveHThetaFormula 64 extras
+    solveHThetaFormulaIdx 64 extraIdx unindexed extras
     let hR_pr ← instantiateMVars hR_mv
     let hDef_ty ← mkAppM ``TopologyByExample.Forcing.Definable1 #[mExpr, pPred]
     let hDef_mv ← mkFreshExprMVar hDef_ty
     setGoals [hDef_mv.mvarId!]
-    solveZFDef 64 extras
+    solveZFDefIdx 64 extraIdx unindexed extras
     let hDef_pr ← instantiateMVars hDef_mv
     let heTy ← withLocalDecl `x .default xd fun yFv ↦ do
       let memA ← mkAppM ``Membership.mem #[aExpr, yFv]

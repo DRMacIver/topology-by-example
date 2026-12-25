@@ -148,31 +148,6 @@ theorem uniform_sub_codeBase : Uniform.{u} fun _ _ ρ ↦ ρ 0 ⊆ codeBase (ρ 
 `0=X, 1=l, 2=C, 3=E, 4=α, 5=r`). -/
 theorem uniform_isCodeEval : Uniform.{u} fun V _ ρ ↦
     IsCodeEval V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
-  have hhead : Uniform.{u} fun _ _ ρ ↦
-      ZFSet.IsOrdinal (ρ 4) ∧ IsFunction (ρ 3) ∧ IsFunction (ρ 5) ∧
-      dom (ρ 5) = dom (ρ 3) ∧ ∀ s ∈ dom (ρ 3), apply (ρ 5) s ∈ ρ 4 := by
-    uform_auto
-  have h0 : Uniform.{u} fun V _ ρ ↦
-      ∃ i ∈ ρ 2, ∃ j ∈ ZFSet.omega.{u}, ∃ k ∈ ZFSet.omega.{u},
-        ZFSet.pair (ρ 0) (ZFSet.pair (zfNat 2) (ZFSet.pair i (ZFSet.pair j k))) ∈ ρ 3 ∧
-        ∀ t ∈ V, t ∈ apply (ρ 4) (ρ 0) ↔
-          t ∈ tuples V (ρ 1) (ρ 2) ∧ apply (apply t i) j = k := by
-    uform_auto [term_zfNat, term_tuples]
-  have h1 : Uniform.{u} fun V _ ρ ↦
-      ZFSet.pair (ρ 0) (zfNat 0) ∈ ρ 3 ∧
-      snocSeq (ρ 0) (zfNat 0) ∈ dom (ρ 4) ∧
-      apply (ρ 6) (snocSeq (ρ 0) (zfNat 0)) ∈ apply (ρ 6) (ρ 0) ∧
-      ∀ t ∈ V, t ∈ apply (ρ 4) (ρ 0) ↔
-        t ∈ tuples V (ρ 1) (ρ 2) ∧ t ∉ apply (ρ 4) (snocSeq (ρ 0) (zfNat 0)) := by
-    uform_auto [term_zfNat, term_snocSeq, term_tuples]
-  have h2 : Uniform.{u} fun V _ ρ ↦
-      ZFSet.pair (ρ 0) (zfNat 1) ∈ ρ 3 ∧
-      (∀ k ∈ ZFSet.omega.{u},
-        snocSeq (ρ 0) k ∈ dom (ρ 4) ∧ apply (ρ 6) (snocSeq (ρ 0) k) ∈ apply (ρ 6) (ρ 0)) ∧
-      ∀ t ∈ V, t ∈ apply (ρ 4) (ρ 0) ↔
-        t ∈ tuples V (ρ 1) (ρ 2) ∧
-          ∃ k ∈ ZFSet.omega.{u}, t ∈ apply (ρ 4) (snocSeq (ρ 0) k) := by
-    uform_auto [term_zfNat, term_snocSeq, term_tuples]
   have h : Uniform.{u} fun V _ ρ ↦
       (ZFSet.IsOrdinal (ρ 4) ∧ IsFunction (ρ 3) ∧ IsFunction (ρ 5) ∧
         dom (ρ 5) = dom (ρ 3) ∧ ∀ s ∈ dom (ρ 3), apply (ρ 5) s ∈ ρ 4) ∧
@@ -191,8 +166,8 @@ theorem uniform_isCodeEval : Uniform.{u} fun V _ ρ ↦
             snocSeq s k ∈ dom (ρ 3) ∧ apply (ρ 5) (snocSeq s k) ∈ apply (ρ 5) s) ∧
           ∀ t ∈ V, t ∈ apply (ρ 3) s ↔
             t ∈ tuples V (ρ 0) (ρ 1) ∧
-              ∃ k ∈ ZFSet.omega.{u}, t ∈ apply (ρ 3) (snocSeq s k)) :=
-    hhead.and (ball (Term.domain (.var 3)) ((h0.or (h1.or h2)).of_iff fun _ _ _ _ ↦ Iff.rfl))
+              ∃ k ∈ ZFSet.omega.{u}, t ∈ apply (ρ 3) (snocSeq s k)) := by
+    uform_auto [term_zfNat, term_snocSeq, term_tuples]
   refine h.of_iff fun V _ ρ hρ ↦ ?_
   have hT := tuples_mem _ (hρ 0) _ (hρ 1)
   have h0 : zfNat.{u} 0 ∈ V := TransitiveModel.trans (omega_mem (M := V)) (zfNat_mem_omega 0)

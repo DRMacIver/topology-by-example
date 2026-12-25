@@ -163,4 +163,57 @@ theorem test_elem_witness_filter_e3 {M : Set ZFSet.{u}} [TransitiveModel M]
         (envCons ckn (envCons (apply Xn e₃) (envCons R₁ (fun _ ↦ R₂)))) := by
   elem_witness using hw
 
+/-! ### 6. Deep bounded-quantifier & `IndExtFan`-shaped regression tests -/
+
+/-- `IndExtFan.lean` `hED_m` pattern: nested bounded quantifiers combining
+`¬ Compat`, `Le`, `dom`, `restrict`, `apply`, `normElemFn`, and `ForcesMem`
+inside default 200k heartbeats. -/
+theorem test_zfdef_indextfan_hED_shape {M : Set ZFSet.{u}} [TransitiveModel M]
+    (P PN : ForcingPoset M) {A U W E p₀ X δ τ : ZFSet.{u}}
+    (hA : A ∈ M) (hU : U ∈ M) (hW : W ∈ M) (hE : E ∈ M)
+    (hp₀ : p₀ ∈ M) (hX : X ∈ M) (hδ : δ ∈ M) (hτ : τ ∈ M) :
+    Definable1 M (fun p ↦
+      ∃ a ∈ A, ∃ u ∈ U, p = ZFSet.pair a u ∧ ∃ ur ∈ W, ur = restrict u δ ∧
+        (¬ P.Compat (ZFSet.pair a ur) p₀ ∨
+         (P.Le (ZFSet.pair a ur) p₀ ∧ δ ∈ dom u ∧
+          ∃ e ∈ E, ZFSet.pair δ e ∈ u ∧
+            ForcesMem PN (normElemFn P.one (ZFSet.pair a ur)) (apply X e) τ))) := by
+  zfdef_auto
+
+/-- 8-level nested bounded quantifier (modeled on `IndExtFan.lean`'s `hraw_def`)
+combining `pair`, `restrict`, `dom`, `apply`, `⊆`, `¬`, `∨`, `∧`, `Compat`,
+`Le`, `normElemFn`, and `ForcesMem` inside default 200k heartbeats. -/
+theorem test_zfdef_8level_bex_combo {M : Set ZFSet.{u}} [TransitiveModel M]
+    (P PN : ForcingPoset M)
+    {Q A B C D F G H J L X δ p₀ τ : ZFSet.{u}}
+    (hQ : Q ∈ M) (hA : A ∈ M) (hB : B ∈ M) (hC : C ∈ M)
+    (hD : D ∈ M) (hF : F ∈ M) (hG : G ∈ M) (hH : H ∈ M)
+    (hJ : J ∈ M) (hL : L ∈ M) (hX : X ∈ M) (hδ : δ ∈ M)
+    (hp₀ : p₀ ∈ M) (hτ : τ ∈ M) :
+    Definable2 M (fun p z ↦
+      z ∈ Q ∧ ∃ a ∈ A, ∃ u ∈ B, p = ZFSet.pair a u ∧
+      ∃ ur ∈ C, ur = restrict u δ ∧ ∃ c ∈ D, c ⊆ ur ∧
+      ∃ r ∈ F, r ⊆ c ∧ ∃ s ∈ G, ∃ t ∈ H,
+        z = ZFSet.pair r (ZFSet.pair s t) ∧
+        (¬ δ ∈ dom u ∨ ∃ idx ∈ J, ∃ ξ ∈ L,
+          ZFSet.pair δ (ZFSet.pair idx ξ) ∈ u ∧
+          (P.Compat (ZFSet.pair a ur) p₀ ∨
+           (P.Le (ZFSet.pair a ur) p₀ ∧
+            ForcesMem PN (normElemFn P.one (ZFSet.pair a ur))
+              (apply X (ZFSet.pair idx ξ)) τ)))) := by
+  zfdef_auto
+
+/-- 8-level nested bounded quantifier for `htheta_auto` combining `ForcesMem`,
+`normElemFn`, `Compat`, `Le`, `apply`, and `restrict` inside default 200k heartbeats. -/
+theorem test_htheta_8level_bex_combo {M : Set ZFSet.{u}} [TransitiveModel M]
+    {θ : ZFSet.{u}} (hθM : θ ∈ M) (hθReg : IsRegularCardinalIn M θ)
+    (hωθ : ZFSet.omega.{u} ∈ θ) :
+    HThetaFormula M θ (fun ρ ↦
+      ∃ x₁ ∈ ρ 0, ∃ x₂ ∈ ρ 1, ∃ x₃ ∈ ρ 2, ∃ x₄ ∈ ρ 3,
+      ∃ x₅ ∈ ρ 4, ∃ x₆ ∈ ρ 5, ∃ x₇ ∈ ρ 6, ∃ x₈ ∈ ρ 7,
+        ZFSet.pair x₁ x₂ = restrict x₃ x₄ ∧
+        x₅ ∈ dom x₆ ∧
+        apply x₇ x₈ ∈ x₁) := by
+  htheta_auto
+
 end TopologyByExample.Forcing.FormulaMeta.ElemTests
