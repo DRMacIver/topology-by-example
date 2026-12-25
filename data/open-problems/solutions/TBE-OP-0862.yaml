@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0862
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DugundjiAction.op0862
+notes: >-
+  Glue two copies of an uncountable Cantor cube at one point, and let the group of order two
+  exchange them. The orbit space is a Cantor cube, hence a Dugundji compactum, but the space
+  itself is not a Dugundji compactum. The question is Open Problem 10.4.3 in Arhangel'skii
+  and Tkachenko, Topological Groups and Related Structures (2008).
+points: 180

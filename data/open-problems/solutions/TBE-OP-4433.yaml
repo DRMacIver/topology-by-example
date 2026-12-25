@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4433
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofSigma.op4433
+notes: >-
+  The example is a second-countable Hausdorff paratopological group whose associated
+  topological group is Polish. By a Baire category argument it has an open set that is not
+  an F_σ set. The statement defines Lindelöf Σ-spaces as continuous images of closed
+  subspaces of a product of a compact and a separable metrizable space; the example is not a
+  Lindelöf Σ-space in Nagami's sense, with a countable closed network.
+points: 60

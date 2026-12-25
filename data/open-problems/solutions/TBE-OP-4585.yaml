@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4585
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoPseudocompactExtension.op4585
+notes: >-
+  Let A be the group of pairs of a countably supported function from ω₁ × ω₁ to the 2-adic
+  integers and a finitely supported function from ω₁ to the integers, with neighbourhoods of
+  zero determined by the sign of the last nonzero value of the second function and by
+  finitely many coordinates. It is a 2-pseudocompact Hausdorff paratopological group. The
+  product A × A has a paratopological group topology for which the kernel and the image of
+  the second projection are A, but which is not 2-pseudocompact.
+points: 20

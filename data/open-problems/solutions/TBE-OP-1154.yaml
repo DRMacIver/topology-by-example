@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1154
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PSpaceFree.op1154
+notes: >-
+  Free topological group on a non-normal Tychonoff P-space; it is a P-space, so strongly
+  zero-dimensional, but not normal, and covering dimension zero by open covers implies
+  normality.
+points: 60
