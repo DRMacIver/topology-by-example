@@ -22,8 +22,8 @@ points of the space over `Ioo b i ×ˢ O`, for some `b < i` and some neighbourho
 
 Order the space by the first coordinate, and each level such that `(i, c i)` comes first and the
 isolated points follow in their natural order. This is a well-order in which the sets
-`{y | y ≤ x}` are clopen. So the least element of a closed set is a continuous selection, and it can be changed such
-that the value at the whole space is any prescribed isolated point. If `Q` is completely regular,
+`{y | y ≤ x}` are clopen. So the least element of a closed set is a continuous selection, and it can
+be changed such that the value at the whole space is any prescribed isolated point. If `Q` is completely regular,
 the space is a Tychonoff space.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
