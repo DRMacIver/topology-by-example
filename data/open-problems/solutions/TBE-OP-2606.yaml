@@ -16,5 +16,5 @@ notes: >-
   the second, consider finite unions of cones in which no node used in the first copy is
   comparable with a node used in the second copy. The question of M. Scheepers asks for
   the consistency of such a space. This answers the printed question, which asks only for
-  consistency. It does not settle whether ZFC proves that such a space exists.
+  consistency.
 points: 30

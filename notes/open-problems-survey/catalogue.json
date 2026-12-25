@@ -40586,7 +40586,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Conjecture 2, p. 80",
-      "axioms_or_forcing_note": "ZFC conjecture; matches both Borel's Conjecture and CH (Baldwin).",
+      "axioms_or_forcing_note": "Stated as a ZFC conjecture. True under Borel's conjecture and false under the diamond principle; since diamond implies CH, it does not follow from CH.",
       "status_notes": "Independent of ZFC: true under Borel's conjecture and false under the diamond principle. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 2, p. 80).",
       "rank": 1317,
       "id": "TBE-OP-1317"
@@ -77069,7 +77069,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 7.10, p. 99",
       "axioms_or_forcing_note": "ZFC equivalence problem; positive under Near Coherence of Filters (Zdomskyy).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.10, p. 99). Lean statement corrected 2026-12-09 (reported in issue #46): the right-hand side quantified over all large open covers, including uncountable ones, while omega-groupable covers are countable, so (for X = [0, 1]) the statement was refutable for that reason; it now quantifies over countable large covers. The encoding of ω-groupability was checked on 2026-12-25 against Definition 7.8 of arXiv:math/0609601: covers all of whose pieces cover the space are Tsaban's multifinite covers. The source removes X from the family of unions, so the Lean condition is slightly stronger than the source's.",
+      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.10, p. 99). Lean statement corrected 2026-12-09 (reported in issue #46): the right-hand side quantified over all large open covers, including uncountable ones, while omega-groupable covers are countable, so (for X = [0, 1]) the statement was refutable for that reason; it now quantifies over countable large covers. The encoding of ω-groupability was checked on 2026-12-25 against Definition 7.8 of arXiv:math/0609601: covers all of whose pieces cover the space are Tsaban's multifinite covers. The source removes X from the family of unions, while the Lean condition requires that X is not one of the unions. The two conditions are equivalent, because X is not a member of the cover, so a finite piece with union X can be split into singletons.",
       "rank": 2609,
       "id": "TBE-OP-2609"
     },
@@ -100051,8 +100051,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section j-6, p. 424",
-      "axioms_or_forcing_note": "Open in ZFC; arbitrary topological spaces can have infinite successor point-open type, whereas for subsets of R no successor point-open type was known when the question was asked. Under the diamond principle there is an infinite set of reals of type ω² + 1; see the solution record.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Independent of ZFC; arbitrary topological spaces can have infinite successor point-open type, whereas for subsets of R no successor point-open type was known when the question was asked. Under the diamond principle there is an infinite set of reals of type ω² + 1; see the solution record.",
+      "status_notes": "Independent of ZFC: true under Borel's conjecture and false under the diamond principle.",
       "rank": 3428,
       "id": "TBE-OP-3428"
     },

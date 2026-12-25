@@ -10,11 +10,10 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.IsometricallyUniversal.op4067_of_gch
     forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
     notes: >-
-      Yes, under the Generalized Continuum Hypothesis. Under the Generalized Continuum
-      Hypothesis there is an isometrically universal metric space of every infinite weight,
-      which is classical. For uncountable weights the space is the completion of a tree of
-      pseudometrics on initial segments of a well-order. For countable weight it is the space
-      of continuous functions on the Cantor set.
+      Yes, under the Generalized Continuum Hypothesis: there is an isometrically universal
+      metric space of every infinite weight, which is classical. For uncountable weights the
+      space is the completion of a tree of pseudometrics on initial segments of a well-order.
+      For countable weight it is the space of continuous functions on the Cantor set.
     points: 30
   - resolution: consistent
     side: consistent_not

@@ -15,6 +15,7 @@ notes: >-
   earlier ones, such that every infinite set contains some set {h = *}. G. Gruenhage
   (Spaces in which the nondegenerate connected sets are the cofinite sets, Proc. Amer.
   Math. Soc. 122 (1994), 911-924) gave such spaces under CH and under Martin's axiom. This
-  does not settle whether ZFC proves the existence. The result also follows from the
-  completely regular example in TBE-OP-2577.
+  does not settle whether ZFC proves the existence. The positive answer under CH, but not
+  the countability of the space, also follows from the completely regular example in
+  TBE-OP-2577.
 points: 30
