@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4312
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniformityGap.op4312
+notes: >-
+  The points are triples (n, A, B) with A and B finite sets of integers; two of them are
+  close when n agrees and the sets differ in few elements compared with n, and an involution
+  exchanges A and B. An ultrafilter obtained by iterating a nonprincipal ultrafilter on
+  sequences is close to its image under the involution, by a shift argument. It gives a
+  coarser uniformity with no quasi-uniformity strictly between the two. The question is
+  Künzi's Question 5 in Chapter 64 of Open Problems in Topology II.
+points: 60

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3831
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PerfectPreimageLasnev.op3831
+notes: >-
+  On a closed noncompact subset of a normal semi-stratifiable space some continuous real
+  function on the whole space is unbounded, a form of a theorem of Creede. This gives a
+  sequence in the image of every noncompact fibre. The sequences for different points have
+  no nontrivial convergence in the countable power, so semi-stratifiability splits the
+  exceptional set into countably many closed discrete sets. The question is Lin's Question 7
+  in Chapter 68 of Open Problems in Topology II.
+points: 60

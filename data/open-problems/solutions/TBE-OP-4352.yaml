@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4352
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RowSpace.op4352
+notes: >-
+  A space of isolated points in countably many rows, with the limits of the rows and with
+  limits of transversal sequences along pairwise distinct ultrafilters; the limits of the
+  rows form a bounded set whose product with the same set in a second such space is
+  unbounded. Question 2.25 of Sanchis, Problems on bounded subsets.
+points: 60
