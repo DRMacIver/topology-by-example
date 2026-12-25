@@ -12,5 +12,5 @@ notes: >-
   ultrafilter p on ℕ there is a countable zero-dimensional space with one limit point, of
   weight at most the continuum, from which p can be recovered. There are more ultrafilters
   than maps between two countable sets, so one countable space cannot contain all of them.
-  The example does not settle other values of n, or the case of countable τ.
+  The example does not settle other values of n, or weights τ below the continuum.
 points: 20

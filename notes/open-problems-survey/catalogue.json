@@ -72768,7 +72768,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 57 (Chatyrko), Question 8, p. 628",
-      "axioms_or_forcing_note": "ZFC open; Lokutsievskii (1949) resolved n = 2 and later constructions reached n = 3; for n >= 4 no such space exists",
+      "axioms_or_forcing_note": "ZFC. Lokutsievskii (1949) resolved n = 2 and later constructions reached n = 3; for n >= 4 no such space exists.",
       "status_notes": "Refuted in ZFC; measures the maximal failure of the finite closed sum theorem for Ind in compact Hausdorff spaces.",
       "rank": 2457,
       "id": "TBE-OP-2457"

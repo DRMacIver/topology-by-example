@@ -27,7 +27,7 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.CohenEvade.consistent
     notes: >-
       No, in the model obtained by adding ℵ₂ Cohen reals. As r-dim vanishes for partially
-      ordered sets with a least element, a universal space for τ = ℵ₁ would be a partially
-      ordered set of size at most ℵ₁ containing all partially ordered sets of size ℵ₁ with a
-      least element. There is no such set in this model.
+      ordered sets with a least element, the space T of a universal pair for τ = ℵ₁ would be a
+      partially ordered set of size at most ℵ₁ containing all partially ordered sets of size
+      ℵ₁ with a least element. There is no such set in this model.
     points: 10

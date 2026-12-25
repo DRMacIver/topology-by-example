@@ -13,9 +13,9 @@ notes: >-
   cover a nondegenerate continuum, the sequence alternating between them makes this union
   the whole continuum, which has one component. So no nondegenerate continuum satisfies
   the condition, and the pseudo-arc is a counterexample. Repetitions are not essential:
-  enlarging each of the two sets by one point gives distinct sets with the same effect.
-  The argument does not settle the version in which each single intersection F_i ∩ F_j has
-  at most countably many components. That version is the one used in the proof of Theorem
-  3.1 of the source (V. Todorov and V. Valov, arXiv:1204.2873), which answers it
-  positively for metric continua.
+  adding to each of the two sets one point, in infinitely many ways, gives a sequence of
+  distinct proper closed sets with the same effect. The argument does not settle the
+  version in which each single intersection F_i ∩ F_j has at most countably many
+  components. That version is the one used in the proof of Theorem 3.1 of the source (V.
+  Todorov and V. Valov, arXiv:1204.2873), which answers it positively for metric continua.
 points: 60
