@@ -18,8 +18,8 @@ at least `k` points of the set, and such that every injective function to the re
 member onto a discrete set. Since a large set has infinitely many points which are related to
 another of its points by the relation "to lie in the same block of size at most `m`", for some `m`,
 the ultrafilter is not a T-point. So the continuum hypothesis gives a negative answer to a question
-of O. Petrenko and I. Protasov, recorded by T. Banakh and I. Protasov in *Set-theoretical problems in
-asymptology* (TBE-OP-3005).
+of O. Petrenko and I. Protasov, recorded by T. Banakh and I. Protasov in
+*Set-theoretical problems in asymptology* (TBE-OP-3005).
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.
