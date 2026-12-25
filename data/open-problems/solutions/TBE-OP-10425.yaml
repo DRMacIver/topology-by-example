@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10425
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AttachmentNotSober.op10425
+notes: >-
+  Attach a free ultrafilter on the natural numbers to a family of punctured
+  Knaster-Kuratowski fans along their upper bands. The resulting space is biconnected and
+  has an unbounded continuous real function. The points that carry the ultrafilter form an
+  irreducible set whose closure has no generic point, so the space is not sober.
+points: 10

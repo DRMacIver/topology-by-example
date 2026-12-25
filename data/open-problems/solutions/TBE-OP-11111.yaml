@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11111
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RefinedLine.op11111
+notes: >-
+  A refinement of the topology of the real line, built from a colouring of the real numbers
+  and a transfinite choice of convergent sequences, after E. K. van Douwen's method. It is
+  countably paracompact and has a base of clopen sets; two disjoint closed sets of colours
+  cannot be separated by a continuous function.
+points: 10

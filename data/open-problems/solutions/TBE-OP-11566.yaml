@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11566
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniquelyHomogeneousGraphs.op11566
+notes: >-
+  The space is the graph of an additive function, obtained by transfinite recursion, on the
+  union of a subspace and one of its translates in a nonseparable vector space over the
+  field with three elements. Its homeomorphism group is a generalised dihedral group. The
+  method follows J. van Mill, Trans. Amer. Math. Soc. 280 (1983), 491-498.
+points: 10

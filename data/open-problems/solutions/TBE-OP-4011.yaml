@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4011
+resolution: literature_resolution
+side: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RayCompactifications.op4011
+notes: >-
+  This is a theorem of A. Illanes and J. M. Martínez-Montejano (Compactifications of [0,∞)
+  with unique hyperspace F_n(X)). The n-element subsets of the ray correspond to an open and
+  dense set of finite subsets of Y. By invariance of domain the union of these finite sets
+  is a connected space in which every arc is a neighbourhood of its inner points. This space
+  has an end, so Y contains a dense open ray. The question is due to A. Illanes.
+points: 60

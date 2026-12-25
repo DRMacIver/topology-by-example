@@ -1,0 +1,32 @@
+problem_id: TBE-OP-10826
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DyadicPowers.op10826_of_equalPowers
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.DyadicPowers.equalPowersConsistentWithZFC
+    notes: >-
+      Suppose that the continuum is ℵ₁ and that 2^ℵ₂ = 2^ℵ₁. Then the Cantor cube of weight ℵ₂
+      is a dyadic compactum with 2^𝔠 points, and it is not separable because its weight is
+      larger than the continuum. The hypothesis holds after adding more than ℵ_ω subsets of ℵ₁
+      with countable conditions to a constructible model.
+    points: 5
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeDyadic.op10826_not_of_gch
+    forcing_declaration: TopologyByExample.Forcing.gchIndependentOfZFC
+    notes: >-
+      A nonseparable dyadic compactum has weight above 𝔠. The argument of Efimov, Gerlits and
+      Hagler then gives an injection of a Cantor cube with more than 𝔠 coordinates, so the
+      compactum has at least 2^(𝔠⁺) points. Under the Generalized Continuum Hypothesis this is
+      more than 2^𝔠.
+    points: 5

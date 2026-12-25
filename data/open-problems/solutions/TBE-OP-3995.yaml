@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3995
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DendriteWedge.op3995
+notes: >-
+  The first dendrite is split into k dendrites, each of which contains exactly one of the k
+  points over the common point, without changing the number of points in the fibres; this
+  uses an uncountability argument. These pieces are attached to the second dendrite at its k
+  points over the common point. The result is a dendrite with an exactly k-to-one map onto
+  the one-point union.
+points: 60

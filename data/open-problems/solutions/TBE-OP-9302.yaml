@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9302
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeHomogeneous.op9302
+notes: >-
+  The free homogeneous extension of Bing's Example H: a tree of closed copies of the space
+  in which every point lies in one block in each position, with the finest topology. It is
+  homogeneous and perfectly normal and contains Example H (R. H. Bing, 1951) as a closed
+  subspace.
+points: 10

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-8746
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeHomogeneous.op8746
+notes: >-
+  The free homogeneous extension of the set of ultrafilters on the countable ordinals with a
+  bounded member, where the proper closed sets are the compact sets with a common bounded
+  member. Sequences are separated by disjoint sets of ordinals, and the ultrafilters that
+  omit a given initial segment form compact sets with empty intersection.
+points: 10

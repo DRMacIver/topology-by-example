@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3377
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DendriteProducts.op3377
+notes: >-
+  A dendrite is determined among dendrites by its symmetric product Fₙ for every n ≥ 2; no
+  hypothesis on the ordinary points is needed. The case n ≥ 4 reduces to n − 2 through
+  irreducible cells in the symmetric product. For n = 2 and n = 3 a homeomorphism carries
+  the pairs with a fixed vertex onto the pairs with a fixed vertex. A continuum whose
+  symmetric product is homeomorphic to that of a dendrite is itself a dendrite, by a theorem
+  of Acosta, Hernández-Gutiérrez and Martínez-de-la-Vega, of which a proof is included.
+points: 60

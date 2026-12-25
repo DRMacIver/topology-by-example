@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10758
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeHomogeneous.op10758
+notes: >-
+  The free homogeneous extension of the one-point compactification of the rational numbers.
+  Compact sets stay closed because every block is a closed copy, and the diagonal of the
+  square of a block is compact and not closed.
+points: 10

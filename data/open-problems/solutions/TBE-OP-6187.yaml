@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6187
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniquelyHomogeneousGraphs.op6187
+notes: >-
+  The space is the graph of the sum of a discontinuous quadratic function, whose polar form
+  is separately continuous, and an additive function obtained by a transfinite recursion of
+  length continuum; the domain is a dense subspace of a separable path connected vector
+  space over the field with three elements. Every homeomorphism comes from a translation of
+  the domain, possibly combined with the reflection of an additional coordinate, so the
+  homeomorphism group is a generalised dihedral group. The quadratic function is chosen so
+  that composition of homeomorphisms is not continuous in the compact-open topology. The
+  method follows J. van Mill, Trans. Amer. Math. Soc. 280 (1983), 491-498.
+points: 120

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-10212
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoreCompactCylinders.op10212
+notes: >-
+  The points are pairs (y, t) with y in the unit interval and t in a fibre of the
+  lexicographic product of ω₁ and the rationals, where at most one element is removed from
+  each fibre; neighbourhoods are products of open sets and initial segments. The space is
+  core-compact and sequentially compact. A compact neighbourhood would give an upper
+  semicontinuous function with values in the fibres, and the fibres are chosen to avoid the
+  continuum many functions of this kind. The idea of removing points from fibres is that of
+  the Hofmann-Lawson example.
+points: 10

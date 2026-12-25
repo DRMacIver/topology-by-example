@@ -1,0 +1,16 @@
+problem_id: TBE-OP-7899
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidIrreducible.op7899
+notes: >-
+  Take a set C of irrational numbers with 𝔠 points in every interval such that each closed
+  relation of the plane moves fewer than 𝔠 points of C one-to-one to other points of C. The
+  nonempty open sets form a base of an ultrafilter on C that is obtained from a maximal
+  filter of 𝔠-dense subsets. Connected sets with two points belong to the ultrafilter, so
+  the space is biconnected, and it is not sober. Every homeomorphism is a homeomorphism for
+  the topology of the line, hence the identity.
+points: 10

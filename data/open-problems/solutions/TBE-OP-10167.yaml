@@ -1,0 +1,12 @@
+problem_id: TBE-OP-10167
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubledLimit.op10167
+notes: >-
+  A convergent sequence with two limits together with countably many isolated points, where
+  the trace of an open set that meets the sequence space belongs to a free ultrafilter.
+points: 10
