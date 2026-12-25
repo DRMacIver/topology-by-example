@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11495
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactComplement.op11495
+notes: >-
+  The Cantor cube of weight c times the naturals, with the compact sets as proper closed
+  sets. Small clopen sets are exchanged by translations; the characteristic points of f(n)=m
+  converge to zero in m, and one point of each of infinitely many of these sequences lies in
+  a compact set missing zero. T1, not Hausdorff.
+points: 10

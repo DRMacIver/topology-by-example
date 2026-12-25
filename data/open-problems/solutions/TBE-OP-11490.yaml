@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11490
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongCofinite.op11490
+notes: >-
+  Points y(j) converging to x and points p(n,m) converging to y(j) in m for n<j. Each
+  sequence p(n,.) converges to x, and one point of each gives a closed set. The topology is
+  determined by Hausdorff convergent sequences. Countable T1.
+points: 10

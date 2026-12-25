@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11499
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterPoint.op11499
+notes: >-
+  The naturals, an isolated point s and a point z whose neighbourhoods contain s and a
+  member of a free ultrafilter. Real functions agree at z and s, and one of two disjoint
+  cozero sets is clopen. Countable, T0 and not T1.
+points: 10

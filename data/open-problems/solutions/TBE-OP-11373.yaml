@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11373
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseCountable.not_op11373
+notes: >-
+  A space with a countable π-base in which any two countable dense sets are matched by a
+  self-homeomorphism is Hausdorff; no separation axiom is assumed. One may assume that there
+  are no isolated points. Comparing suitable countable dense sets shows in turn that points
+  are nowhere dense, that nonempty open sets are uncountable, and that no nonempty open set
+  is irreducible.
+points: 10

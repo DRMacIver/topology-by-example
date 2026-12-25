@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11235
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ThickBook.op11235
+notes: >-
+  The space is the book, countably many pages glued along a common edge, with a coarser
+  topology in which the proper closed sets are small. Two points outside a small set are
+  joined by an arc made of two segments that avoids the set, because the segments from a
+  given point that meet it lie in countably many planes. So all open sets are arc connected.
+  Countably many small sets do not cover the book, so every point-finite family of nonempty
+  open sets is finite, and the tips of the pages show that the space is not countably
+  metacompact.
+points: 10

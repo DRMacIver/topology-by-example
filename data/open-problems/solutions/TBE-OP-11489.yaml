@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11489
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ThinTraces.op11489
+notes: >-
+  The points are the ordinals below the continuum, and each β is given a free ultrafilter so
+  that every countably infinite set belongs to the ultrafilters of arbitrarily large β. Call
+  a set thin if each of its elements has only finitely many predecessors in it. A set C is
+  closed if, for every β outside C, the trace of C below β is covered by finitely many thin
+  sets and does not belong to the ultrafilter of β. Compact sets are finite, the complement
+  of a point is countably compact and not always closed, and discrete subsets are countable.
+points: 10

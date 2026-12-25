@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11423
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilterBelow.op11423
+notes: >-
+  Let Y be a space and P a space with a filter, and let P be open in the union of Y and P,
+  where a neighbourhood of a point of Y consists of a neighbourhood in Y and a member of the
+  filter. If no sequence of P converges to the filter, then a path connected Y is a path
+  component. The examples use a free ultrafilter on the natural numbers with the circle for
+  Y, and the final segments of an uncountable chain with the figure eight, or two copies of
+  it, for Y; they are extremally disconnected.
+points: 10
