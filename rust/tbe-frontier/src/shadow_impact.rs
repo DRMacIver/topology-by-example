@@ -59,8 +59,8 @@ pub fn compute_shadow_impact(
             freqs[l as usize] += 1;
         }
     }
-    let triples_raw: Vec<[u16; 3]> = reserve.triples.iter().map(|t| t.lits).collect();
-    let tidx = OperatorBank::index_triples(n_lits, &triples_raw, &freqs);
+    let triples_raw: Vec<Vec<u16>> = reserve.triples.iter().map(|t| t.lits.clone()).collect();
+    let tidx = OperatorBank::index_tuples(n_lits, &triples_raw, &freqs);
     let named_profiles: Vec<usize> = pool
         .profiles
         .iter()

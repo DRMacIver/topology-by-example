@@ -22,12 +22,19 @@ pub const DEFAULT_FIXED_BASE_SPACES: &[&str] = &[
     "cofinite-naturals",
     "rationals",
     "real-line",
+    "sorgenfrey-line",
     "unit-interval",
     "plane",
+    "plane-two-origins",
+    "two-branch-line",
+    "real-branching-line",
     "circle",
     "sphere",
     "torus",
+    "real-projective-plane",
+    "klein-bottle",
     "cantor-set",
+    "knaster-kuratowski-fan",
     "omega-one",
     "long-ray",
 ];
@@ -76,7 +83,7 @@ impl Default for ScreenConfig {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ScreenedTriple {
-    pub lits: [u16; 3],
+    pub lits: Vec<u16>,
     pub closure: LitBits,
     pub cond_bits: u64,
     pub op_contradiction: bool,
@@ -85,14 +92,20 @@ pub struct ScreenedTriple {
     pub max_compat_cov: i16,
     /// Max coverage of any jointly SAT-compatible named profile (`-1` if none).
     pub max_compat_named_cov: i16,
-    /// Count of named profiles matching 2/3 literals, not contradicting the 3rd, and jointly SAT-compatible.
+    /// Count of named profiles matching (k-1)/k literals, not contradicting the last, and jointly SAT-compatible.
     pub compat_named_1miss: u32,
-    /// Count of all pool profiles (named or derived) matching 2/3 literals, not contradicting the 3rd, and jointly SAT-compatible.
+    /// Count of all pool profiles (named or derived) matching (k-1)/k literals, not contradicting the last, and jointly SAT-compatible.
     #[serde(default)]
     pub compat_any_1miss: u32,
-    /// Count of named profiles matching 1/3 literals, not contradicting the other 2, and jointly SAT-compatible.
+    /// Count of named profiles matching (k-2)/k literals, not contradicting the other 2, and jointly SAT-compatible.
     pub compat_named_2miss: u32,
-    /// Indices into `pool.profiles` for narrow near-witnesses (2/3 match & non-contradicting; fallback to all 2/3).
+    /// Total distinct pool profiles matching at least one (k-1)-subset.
+    #[serde(default)]
+    pub near_witness_count: u32,
+    /// Minimum number of pool profiles matching any single (k-1)-subset.
+    #[serde(default)]
+    pub min_subset_witnesses: u32,
+    /// Indices into `pool.profiles` for narrow near-witnesses ((k-1)/k match & non-contradicting; fallback to broad_near).
     pub narrow_near: Vec<u32>,
 }
 
@@ -143,13 +156,13 @@ pub fn format_lit(prop_ids: &[String], lit: u16) -> String {
     }
 }
 
-pub fn format_query(prop_ids: &[String], tri: [u16; 3]) -> String {
-    format!(
-        "exists(x, {}(x) & {}(x) & {}(x))",
-        format_lit(prop_ids, tri[0]),
-        format_lit(prop_ids, tri[1]),
-        format_lit(prop_ids, tri[2]),
-    )
+pub fn format_query(prop_ids: &[String], lits: &[u16]) -> String {
+    let body = lits
+        .iter()
+        .map(|&l| format!("{}(x)", format_lit(prop_ids, l)))
+        .collect::<Vec<_>>()
+        .join(" & ");
+    format!("exists(x, {body})")
 }
 
 /// True iff `QueryResult` is a completely clean, unlinked, unconditional `Unknown`.
@@ -178,11 +191,11 @@ pub fn is_clean_unknown(res: &QueryResult) -> (&'static str, bool) {
     }
 }
 
-/// Check one triple with a `QueryEngine` at the given budget.
+/// Check one variable-arity query with a `QueryEngine` at the given budget.
 pub fn query_triple_clean(
     engine: &QueryEngine,
     prop_ids: &[String],
-    tri: [u16; 3],
+    tri: &[u16],
     budget: SearchBudget,
 ) -> (&'static str, bool) {
     let q = format_query(prop_ids, tri);
@@ -192,12 +205,12 @@ pub fn query_triple_clean(
     }
 }
 
-fn check_profile_joint_sat(sat: &mut SatSolver, prof: &LitBits, tri: [u16; 3]) -> bool {
-    let mut assump: Vec<Lit> = Vec::with_capacity(prof.count_ones() as usize + 3);
+fn check_profile_joint_sat(sat: &mut SatSolver, prof: &LitBits, tri: &[u16]) -> bool {
+    let mut assump: Vec<Lit> = Vec::with_capacity(prof.count_ones() as usize + tri.len());
     for l in prof.iter_ones() {
         assump.push(Lit(l as u32));
     }
-    for &l in &tri {
+    for &l in tri {
         assump.push(Lit(l as u32));
     }
     matches!(sat.solve(&assump), SolveResult::Sat)
@@ -225,12 +238,12 @@ pub fn screen_triples(
     let n_lits = 2 * n_props;
 
     let mut summary = ScreenSummary {
-        input_triples: mined.triples.len(),
+        input_triples: mined.queries.len(),
         ..Default::default()
     };
 
     // Stage 1: Operator transfer witness sweep (unary over all profiles, binary over named profiles).
-    let mut alive: Vec<[u16; 3]> = mined.triples.clone();
+    let mut alive: Vec<Vec<u16>> = mined.queries.clone();
     if cfg.run_operator_sweep && !alive.is_empty() && !op_bank.ops.is_empty() {
         let t0 = std::time::Instant::now();
         let mut freqs = vec![0usize; n_lits];
@@ -239,7 +252,7 @@ pub fn screen_triples(
                 freqs[l as usize] += 1;
             }
         }
-        let tidx = OperatorBank::index_triples(n_lits, &alive, &freqs);
+        let tidx = OperatorBank::index_tuples(n_lits, &alive, &freqs);
         let named_indices: Vec<usize> = pool
             .profiles
             .iter()
@@ -395,7 +408,7 @@ pub fn screen_triples(
         let total = alive.len();
         let verdicts: Vec<(&'static str, bool)> = alive
             .par_iter()
-            .map(|&tri| {
+            .map(|tri| {
                 let res = query_triple_clean(&engine, &pool.prop_ids, tri, budget);
                 let d = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
                 if d % 10_000 == 0 || d == total {
@@ -442,10 +455,10 @@ pub fn screen_triples(
         .par_iter()
         .map_init(
             || solver_from_clauses(n_props, &pool.zfc_clauses),
-            |sat, &tri| {
-                let cl = exact_closure(sat, n_props, &tri).unwrap_or_else(|| {
+            |sat, tri| {
+                let cl = exact_closure(sat, n_props, tri).unwrap_or_else(|| {
                     let mut b = LitBits::new(n_lits);
-                    for &l in &tri {
+                    for &l in tri {
                         b.set(l as usize);
                     }
                     b
@@ -622,24 +635,27 @@ pub fn screen_triples(
                 let ri = rep_of[idx];
                 let op_contra_op = rep_contras[ri].first().map(|(tag, _)| tag.clone());
 
+                let has_explicit = cols.has_explicit_compat(&tri);
                 let mut max_compat_cov: i16 = -1;
                 let mut max_compat_named_cov: i16 = -1;
-                for prof in all_profiles {
-                    if (max_compat_cov >= 0) && (max_compat_named_cov >= 0) {
-                        break;
-                    }
-                    if prof.bits.contradicts_slice(&tri) {
-                        continue;
-                    }
-                    if max_compat_cov >= 0 && !prof.is_named {
-                        continue;
-                    }
-                    if check_profile_joint_sat(sat, &prof.bits, tri) {
-                        if max_compat_cov < 0 {
-                            max_compat_cov = prof.coverage as i16;
+                if has_explicit {
+                    for prof in all_profiles {
+                        if (max_compat_cov >= 0) && (max_compat_named_cov >= 0) {
+                            break;
                         }
-                        if prof.is_named && max_compat_named_cov < 0 {
-                            max_compat_named_cov = prof.coverage as i16;
+                        if prof.bits.contradicts_slice(&tri) {
+                            continue;
+                        }
+                        if max_compat_cov >= 0 && !prof.is_named {
+                            continue;
+                        }
+                        if check_profile_joint_sat(sat, &prof.bits, &tri) {
+                            if max_compat_cov < 0 {
+                                max_compat_cov = prof.coverage as i16;
+                            }
+                            if prof.is_named && max_compat_named_cov < 0 {
+                                max_compat_named_cov = prof.coverage as i16;
+                            }
                         }
                     }
                 }
@@ -648,49 +664,78 @@ pub fn screen_triples(
                 let mut narrow_near: Vec<u32> = Vec::new();
                 let mut compat_named_1miss = 0u32;
                 let mut compat_any_1miss = 0u32;
-                let mut seen_pair: FxHashSet<u32> = FxHashSet::default();
-                let pairs = [
-                    (tri[0], tri[1], tri[2]),
-                    (tri[0], tri[2], tri[1]),
-                    (tri[1], tri[2], tri[0]),
-                ];
-                for (a, b, missing) in pairs {
+                let mut seen_sub1: FxHashSet<u32> = FxHashSet::default();
+                let mut min_subset_witnesses = u32::MAX;
+                let k = tri.len();
+                let mut sub = Vec::with_capacity(k);
+                for drop_i in 0..k {
+                    sub.clear();
+                    for (j, &l) in tri.iter().enumerate() {
+                        if j != drop_i {
+                            sub.push(l);
+                        }
+                    }
+                    let missing = tri[drop_i];
                     let miss_neg = lit_neg(missing) as usize;
-                    for pi in cols.matching_indices(&[a, b]) {
-                        if !seen_pair.insert(pi) {
+                    let matches = cols.matching_indices(&sub);
+                    let mlen = matches.len() as u32;
+                    if mlen < min_subset_witnesses {
+                        min_subset_witnesses = mlen;
+                    }
+                    for pi in matches {
+                        if !seen_sub1.insert(pi) {
                             continue;
                         }
                         broad_near.push(pi);
-                        let prof = &all_profiles[pi as usize];
-                        if !prof.bits.has(miss_neg) {
-                            narrow_near.push(pi);
-                            if check_profile_joint_sat(sat, &prof.bits, tri) {
-                                compat_any_1miss += 1;
-                                if prof.is_named {
-                                    compat_named_1miss += 1;
+                        if has_explicit {
+                            let prof = &all_profiles[pi as usize];
+                            if !prof.bits.has(miss_neg) {
+                                narrow_near.push(pi);
+                                if check_profile_joint_sat(sat, &prof.bits, &tri) {
+                                    compat_any_1miss += 1;
+                                    if prof.is_named {
+                                        compat_named_1miss += 1;
+                                    }
                                 }
                             }
                         }
                     }
                 }
+                if min_subset_witnesses == u32::MAX {
+                    min_subset_witnesses = 0;
+                }
+                let near_witness_count = broad_near.len() as u32;
                 if narrow_near.is_empty() {
                     narrow_near = broad_near;
                 }
                 narrow_near.sort_unstable();
 
                 let mut compat_named_2miss = 0u32;
-                let mut seen_single: FxHashSet<u32> = FxHashSet::default();
-                for &l in &tri {
-                    for pi in cols.matching_indices(&[l]) {
-                        if !seen_single.insert(pi) || seen_pair.contains(&pi) {
-                            continue;
-                        }
-                        let prof = &all_profiles[pi as usize];
-                        if prof.is_named
-                            && !prof.bits.contradicts_slice(&tri)
-                            && check_profile_joint_sat(sat, &prof.bits, tri)
-                        {
-                            compat_named_2miss += 1;
+                if has_explicit && k >= 2 {
+                    let mut seen_sub2: FxHashSet<u32> = FxHashSet::default();
+                    for d1 in 0..k {
+                        for d2 in (d1 + 1)..k {
+                            sub.clear();
+                            for (j, &l) in tri.iter().enumerate() {
+                                if j != d1 && j != d2 {
+                                    sub.push(l);
+                                }
+                            }
+                            if sub.is_empty() {
+                                continue;
+                            }
+                            for pi in cols.matching_indices(&sub) {
+                                if !seen_sub2.insert(pi) || seen_sub1.contains(&pi) {
+                                    continue;
+                                }
+                                let prof = &all_profiles[pi as usize];
+                                if prof.is_named
+                                    && !prof.bits.contradicts_slice(&tri)
+                                    && check_profile_joint_sat(sat, &prof.bits, &tri)
+                                {
+                                    compat_named_2miss += 1;
+                                }
+                            }
                         }
                     }
                 }
@@ -706,6 +751,8 @@ pub fn screen_triples(
                     compat_named_1miss,
                     compat_any_1miss,
                     compat_named_2miss,
+                    near_witness_count,
+                    min_subset_witnesses,
                     narrow_near,
                 }
             },
@@ -730,7 +777,7 @@ pub fn screen_triples(
         if item.compat_named_1miss == 0 {
             summary.one_miss_named_zero += 1;
         }
-        let qstr = format_query(&pool.prop_ids, item.lits);
+        let qstr = format_query(&pool.prop_ids, &item.lits);
         for (op_id, core) in &rep_contras[rep_of[idx]] {
             let entry = opp_map
                 .entry((op_id.clone(), core.clone()))
@@ -763,6 +810,113 @@ pub fn screen_triples(
         triples,
         theorem_opportunities,
     }
+}
+
+/// Merge multiple `ScreenedReserve`s built against the same KB, pool, and shadow mode.
+/// Deduplicates queries by sorted literal slice and recomputes surviving summary counts.
+pub fn merge_reserves(reserves: &[ScreenedReserve]) -> Result<ScreenedReserve, String> {
+    let first = reserves
+        .first()
+        .ok_or_else(|| "merge_reserves requires at least one reserve".to_string())?;
+    let kb_fingerprint = first.kb_fingerprint.clone();
+    let zero_shadow = first.zero_shadow;
+    let prop_ids = first.prop_ids.clone();
+
+    let mut summary = ScreenSummary::default();
+    let mut triples: Vec<ScreenedTriple> = Vec::new();
+    let mut seen: FxHashMap<Vec<u16>, usize> = FxHashMap::default();
+    let mut opps: FxHashMap<(String, Vec<String>), (usize, Vec<String>)> = FxHashMap::default();
+
+    for (idx, r) in reserves.iter().enumerate() {
+        if r.kb_fingerprint != kb_fingerprint {
+            return Err(format!(
+                "reserve {idx} kb_fingerprint mismatch: {} != {kb_fingerprint}",
+                r.kb_fingerprint
+            ));
+        }
+        if r.zero_shadow != zero_shadow {
+            return Err(format!(
+                "reserve {idx} zero_shadow mismatch: {} != {zero_shadow}",
+                r.zero_shadow
+            ));
+        }
+        if r.prop_ids != prop_ids {
+            return Err(format!(
+                "reserve {idx} prop_ids mismatch (len {} != {})",
+                r.prop_ids.len(),
+                prop_ids.len()
+            ));
+        }
+        summary.input_triples += r.summary.input_triples;
+        summary.op_sweep_removed += r.summary.op_sweep_removed;
+        summary.query_yes += r.summary.query_yes;
+        summary.query_no += r.summary.query_no;
+        summary.query_independent += r.summary.query_independent;
+        summary.query_conditional += r.summary.query_conditional;
+        summary.query_impact_linked += r.summary.query_impact_linked;
+        summary.query_incomplete += r.summary.query_incomplete;
+        summary.query_error += r.summary.query_error;
+        summary.query_clean += r.summary.query_clean;
+
+        for t in &r.triples {
+            let mut key = t.lits.clone();
+            key.sort_unstable();
+            if let Some(&pos) = seen.get(&key) {
+                if !triples[pos].op_contradiction && t.op_contradiction {
+                    triples[pos] = t.clone();
+                }
+            } else {
+                let pos = triples.len();
+                seen.insert(key, pos);
+                let mut tc = t.clone();
+                tc.lits.sort_unstable();
+                triples.push(tc);
+            }
+        }
+
+        for opp in &r.theorem_opportunities {
+            let key = (opp.op_id.clone(), opp.core_lits.clone());
+            let entry = opps.entry(key).or_insert_with(|| (0, Vec::new()));
+            entry.0 += opp.count;
+            for s in &opp.sample_triples {
+                if entry.1.len() < 8 && !entry.1.contains(s) {
+                    entry.1.push(s.clone());
+                }
+            }
+        }
+    }
+
+    summary.op_contradictions = triples.iter().filter(|t| t.op_contradiction).count();
+    summary.zero_compat_named = triples.iter().filter(|t| t.max_compat_named_cov < 0).count();
+    summary.zero_compat_any = triples.iter().filter(|t| t.max_compat_cov < 0).count();
+    summary.one_miss_named_zero = triples.iter().filter(|t| t.compat_named_1miss == 0).count();
+    summary.surviving_triples = triples.len();
+
+    let mut theorem_opportunities: Vec<TheoremOpportunity> = opps
+        .into_iter()
+        .map(|((op_id, core_lits), (count, sample_triples))| TheoremOpportunity {
+            op_id,
+            core_lits,
+            count,
+            sample_triples,
+        })
+        .collect();
+    theorem_opportunities.sort_by(|a, b| {
+        b.count
+            .cmp(&a.count)
+            .then_with(|| a.op_id.cmp(&b.op_id))
+            .then_with(|| a.core_lits.cmp(&b.core_lits))
+    });
+    summary.distinct_theorem_opportunities = theorem_opportunities.len();
+
+    Ok(ScreenedReserve {
+        kb_fingerprint,
+        zero_shadow,
+        prop_ids,
+        summary,
+        triples,
+        theorem_opportunities,
+    })
 }
 
 #[cfg(test)]
@@ -910,19 +1064,20 @@ mod tests {
             problem_links: vec![],
         };
         let pool = build_pool(&kb, None, None, false).unwrap();
+        let mut by_arity = std::collections::BTreeMap::new();
+        by_arity.insert(3, crate::mine::ArityStats {
+            raw_minimal: 1,
+            passed_zero_compat: 1,
+            sat: 1,
+            after_excl: 1,
+        });
         let mined = MinedGaps {
             kb_fingerprint: pool.kb_fingerprint.clone(),
             zero_shadow: true,
             n_props: 4,
             n_profiles: pool.profiles.len(),
-            raw_minimal_2: 0,
-            raw_minimal_3: 1,
-            sat_2: 0,
-            sat_3: 1,
-            after_excl_2: 0,
-            after_excl_3: 1,
-            pairs: vec![],
-            triples: vec![[lit_code(0, true), lit_code(1, true), lit_code(2, true)]],
+            by_arity,
+            queries: vec![vec![lit_code(0, true), lit_code(1, true), lit_code(2, true)]],
         };
         let cfg = ScreenConfig {
             run_operator_sweep: false,
@@ -934,5 +1089,61 @@ mod tests {
         assert_eq!(res.theorem_opportunities.len(), 1);
         assert_eq!(res.theorem_opportunities[0].op_id, "quot");
         assert_eq!(res.theorem_opportunities[0].core_lits, vec!["a", "b"]);
+    }
+
+    #[test]
+    fn merge_reserves_dedups_and_merges_opps() {
+        let mk_triple = |lits: Vec<u16>, op_contra: bool, max_cov: i16| ScreenedTriple {
+            lits,
+            closure: LitBits::new(4),
+            cond_bits: 0,
+            op_contradiction: op_contra,
+            op_contradiction_op: op_contra.then(|| "op".into()),
+            max_compat_cov: max_cov,
+            max_compat_named_cov: max_cov,
+            compat_named_1miss: 0,
+            compat_any_1miss: 0,
+            compat_named_2miss: 0,
+            near_witness_count: 0,
+            min_subset_witnesses: 0,
+            narrow_near: vec![],
+        };
+        let r1 = ScreenedReserve {
+            kb_fingerprint: "fp".into(),
+            zero_shadow: true,
+            prop_ids: vec!["a".into(), "b".into()],
+            summary: ScreenSummary::default(),
+            triples: vec![mk_triple(vec![2, 0], false, -1), mk_triple(vec![0, 1], false, 5)],
+            theorem_opportunities: vec![TheoremOpportunity {
+                op_id: "op".into(),
+                core_lits: vec!["a".into()],
+                count: 2,
+                sample_triples: vec!["t1".into()],
+            }],
+        };
+        let r2 = ScreenedReserve {
+            kb_fingerprint: "fp".into(),
+            zero_shadow: true,
+            prop_ids: vec!["a".into(), "b".into()],
+            summary: ScreenSummary::default(),
+            triples: vec![mk_triple(vec![0, 2], true, -1), mk_triple(vec![2, 3], false, -1)],
+            theorem_opportunities: vec![TheoremOpportunity {
+                op_id: "op".into(),
+                core_lits: vec!["a".into()],
+                count: 3,
+                sample_triples: vec!["t1".into(), "t2".into()],
+            }],
+        };
+        let merged = merge_reserves(&[r1, r2]).unwrap();
+        assert_eq!(merged.summary.surviving_triples, 3);
+        assert_eq!(merged.summary.op_contradictions, 1);
+        assert_eq!(merged.summary.zero_compat_named, 2);
+        assert_eq!(merged.summary.one_miss_named_zero, 3);
+        assert_eq!(merged.theorem_opportunities.len(), 1);
+        assert_eq!(merged.theorem_opportunities[0].count, 5);
+        assert_eq!(merged.theorem_opportunities[0].sample_triples, vec!["t1", "t2"]);
+        let mut r_bad = merged.clone();
+        r_bad.zero_shadow = false;
+        assert!(merge_reserves(&[merged, r_bad]).is_err());
     }
 }

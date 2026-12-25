@@ -173,6 +173,87 @@ impl ProfileColumns {
         }
     }
 
+    /// Build columns from a filtered slice of profiles, preserving local indices `0..m`.
+    pub fn from_filtered_bitsets(n_lits: usize, profiles: &[&LitBits]) -> Self {
+        Self::from_bitsets(n_lits, profiles.iter().copied())
+    }
+
+    #[inline]
+    pub fn word_mask(&self, w: usize) -> u64 {
+        if w + 1 == self.n_words && (self.n_profiles & 63) != 0 {
+            (1u64 << (self.n_profiles & 63)) - 1
+        } else {
+            !0u64
+        }
+    }
+
+    /// True iff at least one profile does NOT explicitly contradict `lits`.
+    /// When `false`, every profile sets `lit_neg(l)` for some `l` in `lits`,
+    /// so `max_compat_cov == -1` with zero SAT calls.
+    #[inline]
+    pub fn has_explicit_compat(&self, lits: &[u16]) -> bool {
+        if self.n_profiles == 0 {
+            return false;
+        }
+        for w in 0..self.n_words {
+            let mut bad = 0u64;
+            for &l in lits {
+                bad |= self.cols[lit_neg(l) as usize * self.n_words + w];
+            }
+            if (!bad & self.word_mask(w)) != 0 {
+                return true;
+            }
+        }
+        false
+    }
+
+    /// True iff at least one profile matches all `lits` except `drop_i` AND does NOT
+    /// explicitly set `lit_neg(lits[drop_i])` (i.e. is explicitly 1-fact-away from `lits`).
+    #[inline]
+    pub fn has_explicit_1miss_compat(&self, lits: &[u16]) -> bool {
+        if self.n_profiles == 0 || lits.is_empty() {
+            return false;
+        }
+        for drop_i in 0..lits.len() {
+            let neg_miss = lit_neg(lits[drop_i]) as usize;
+            for w in 0..self.n_words {
+                let mut m = self.word_mask(w) & !self.cols[neg_miss * self.n_words + w];
+                if m == 0 {
+                    continue;
+                }
+                for (j, &l) in lits.iter().enumerate() {
+                    if j != drop_i {
+                        m &= self.cols[l as usize * self.n_words + w];
+                        if m == 0 {
+                            break;
+                        }
+                    }
+                }
+                if m != 0 {
+                    return true;
+                }
+            }
+        }
+        false
+    }
+
+    #[inline]
+    pub fn any_match_slice(&self, lits: &[u16]) -> bool {
+        for w in 0..self.n_words {
+            let mut m = self.word_mask(w);
+            for &l in lits {
+                m &= self.cols[l as usize * self.n_words + w];
+                if m == 0 {
+                    break;
+                }
+            }
+            if m != 0 {
+                return true;
+            }
+        }
+        false
+    }
+
     #[inline]
     pub fn col(&self, lit: usize) -> &[u64] {
         let start = lit * self.n_words;

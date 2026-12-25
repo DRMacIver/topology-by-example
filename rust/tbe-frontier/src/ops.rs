@@ -622,34 +622,44 @@ impl OperatorBank {
         Self::check_image_sat_with_solver(&mut sat, self.n_props, arg1, arg2)
     }
 
-    /// Build a compact index over triples for fast lookup of all triples covered by a `LitBits`.
-    pub fn index_triples(n_lits: usize, triples: &[[u16; 3]], freqs: &[usize]) -> TripleIndex {
-        let mut by_pair: Vec<Vec<(u16, u32)>> = vec![Vec::new(); n_lits * n_lits];
+    /// Build a compact index over variable-arity tuples (`k >= 2`) for fast lookup of all
+    /// tuples covered by a `LitBits`.
+    pub fn index_tuples(n_lits: usize, tuples: &[Vec<u16>], freqs: &[usize]) -> TupleIndex {
+        let mut by_pair: Vec<Vec<(u32, u8, u32)>> = vec![Vec::new(); n_lits * n_lits];
         let mut neighbors = vec![LitBits::new(n_lits); n_lits];
-        for (ti, &tri) in triples.iter().enumerate() {
-            let mut s = tri;
+        let mut rest_pool: Vec<u16> = Vec::new();
+        for (ti, tup) in tuples.iter().enumerate() {
+            if tup.len() < 2 {
+                continue;
+            }
+            let mut s = tup.clone();
             s.sort_by_key(|&l| freqs[l as usize]);
             let a = s[0] as usize;
             let b = s[1] as usize;
-            by_pair[a * n_lits + b].push((s[2], ti as u32));
+            let rest_start = rest_pool.len() as u32;
+            let rest_len = (s.len() - 2) as u8;
+            rest_pool.extend_from_slice(&s[2..]);
+            by_pair[a * n_lits + b].push((rest_start, rest_len, ti as u32));
             neighbors[a].set(b);
         }
-        TripleIndex {
+        TupleIndex {
             n_lits,
             by_pair,
             neighbors,
+            rest_pool,
         }
     }
 }
 
-/// Inverted pair-indexed triple table for O(hits) lookup of all triples covered by a `LitBits`.
-pub struct TripleIndex {
+/// Inverted pair-indexed variable-arity tuple table for O(hits) lookup of all tuples covered by a `LitBits`.
+pub struct TupleIndex {
     pub n_lits: usize,
-    pub by_pair: Vec<Vec<(u16, u32)>>,
+    pub by_pair: Vec<Vec<(u32, u8, u32)>>,
     pub neighbors: Vec<LitBits>,
+    pub rest_pool: Vec<u16>,
 }
 
-impl TripleIndex {
+impl TupleIndex {
     pub fn lookup(&self, bits: &LitBits, out: &mut Vec<u32>) {
         let nw = bits.words.len();
         for a in bits.iter_ones() {
@@ -667,13 +677,53 @@ impl TripleIndex {
                     if b >= self.n_lits {
                         break;
                     }
-                    for &(c, ti) in &self.by_pair[row_base + b] {
-                        if bits.has(c as usize) {
+                    for &(start, len, ti) in &self.by_pair[row_base + b] {
+                        let s = start as usize;
+                        let e = s + len as usize;
+                        if self.rest_pool[s..e].iter().all(|&c| bits.has(c as usize)) {
                             out.push(ti);
                         }
                     }
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tuple_index_matches_brute_force_mixed_arity() {
+        let n_lits = 16;
+        let tuples = vec![
+            vec![0, 2],
+            vec![0, 2, 4],
+            vec![1, 3, 5, 7],
+            vec![2, 4, 6, 8, 10],
+            vec![0, 4, 8, 12, 14],
+            vec![3, 7, 11],
+        ];
+        let mut freqs = vec![0usize; n_lits];
+        for t in &tuples {
+            for &l in t {
+                freqs[l as usize] += 1;
+            }
+        }
+        let idx = OperatorBank::index_tuples(n_lits, &tuples, &freqs);
+        let mut bits = LitBits::new(n_lits);
+        for &l in &[0usize, 2, 4, 6, 8, 10, 11, 3] {
+            bits.set(l);
+        }
+        let mut got = Vec::new();
+        idx.lookup(&bits, &mut got);
+        got.sort_unstable();
+        let expected: Vec<u32> = tuples
+            .iter()
+            .enumerate()
+            .filter_map(|(i, t)| t.iter().all(|&l| bits.has(l as usize)).then_some(i as u32))
+            .collect();
+        assert_eq!(got, expected);
     }
 }

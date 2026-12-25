@@ -6,10 +6,10 @@ use std::path::Path;
 use tbe_frontier::audit::{draw_blind_sample, summarize_audit, AuditDraw, AuditRating};
 use tbe_frontier::dag::{build_dag, ReachabilityDag};
 use tbe_frontier::export::{export_bundle, verify_bundle, ExportConfig, PropertyExportMeta};
-use tbe_frontier::mine::{mine_minimal_gaps, MinedGaps};
+use tbe_frontier::mine::{mine_combined, MineFilter, MinedGaps};
 use tbe_frontier::pool::{build_pool, BuiltPool, ExtraPoolInput};
 use tbe_frontier::screen::{
-    screen_triples, ScreenConfig, ScreenedReserve, DEFAULT_FIXED_BASE_SPACES,
+    merge_reserves, screen_triples, ScreenConfig, ScreenedReserve, DEFAULT_FIXED_BASE_SPACES,
 };
 use tbe_frontier::select::{
     deep_verify_and_backfill, run_sweep, select_portfolio, AntichainMode, SelectConfig,
@@ -64,7 +64,7 @@ fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
         return Err(
-            "Usage: tbe-frontier <build-pool|mine|screen|dag|select|deep-verify|sweep|shadow-check|shadow-impact|audit-draw|audit-report|export|verify> [flags]"
+            "Usage: tbe-frontier <build-pool|mine|screen|merge-reserves|dag|select|deep-verify|sweep|shadow-check|shadow-impact|audit-draw|audit-report|export|verify> [flags]"
                 .into(),
         );
     }
@@ -87,12 +87,12 @@ fn run() -> Result<(), String> {
             let include_extra = !has_flag(rest, "--no-shadow-extra");
             let pool = build_pool(&kb, extra.as_ref(), shadow.as_ref(), include_extra)?;
             eprintln!(
-                "pool built: {} props, {} raw -> {} unique profiles, {} ZFC clauses, {} excl3, zero_shadow={}, skipped={}",
+                "pool built: {} props, {} raw -> {} unique profiles, {} ZFC clauses, {} excl, zero_shadow={}, skipped={}",
                 pool.prop_ids.len(),
                 pool.raw_profile_count,
                 pool.profiles.len(),
                 pool.zfc_clauses.len(),
-                pool.excluded_triples.len(),
+                pool.excluded_queries.len(),
                 pool.zero_shadow,
                 pool.inconsistent_skipped.len(),
             );
@@ -104,20 +104,113 @@ fn run() -> Result<(), String> {
         "mine" => {
             let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
             let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let min_arity: usize = get_arg(rest, "--min-arity")
+                .and_then(|s| s.parse().ok())
+                .unwrap_or(2);
             let max_arity: usize = get_arg(rest, "--max-arity")
                 .and_then(|s| s.parse().ok())
                 .unwrap_or(3);
             let pool: BuiltPool = load_bin(&pool_path)?;
-            let mined = mine_minimal_gaps(&pool, max_arity);
-            eprintln!(
-                "mined: arity2 raw={} sat={} excl={}, arity3 raw={} sat={} excl={}",
-                mined.raw_minimal_2,
-                mined.sat_2,
-                mined.after_excl_2,
-                mined.raw_minimal_3,
-                mined.sat_3,
-                mined.after_excl_3,
+            let parse_lit = |raw: &str| -> Result<u16, String> {
+                let s = raw.trim();
+                let (pos, pid) = if let Some(r) = s.strip_prefix('~') {
+                    (false, r.trim())
+                } else {
+                    (true, s)
+                };
+                let pi = pool
+                    .prop_ids
+                    .iter()
+                    .position(|p| p == pid)
+                    .ok_or_else(|| format!("unknown property id in anchor: {pid}"))?;
+                Ok(tbe_frontier::bitset::lit_code(pi, pos))
+            };
+            let exclude_props: Vec<usize> = match get_arg(rest, "--exclude-props") {
+                Some(s) => s
+                    .split(',')
+                    .filter(|x| !x.trim().is_empty())
+                    .map(|raw| {
+                        let pid = raw.trim();
+                        pool.prop_ids
+                            .iter()
+                            .position(|p| p == pid)
+                            .ok_or_else(|| format!("unknown property id in --exclude-props: {pid}"))
+                    })
+                    .collect::<Result<Vec<_>, String>>()?,
+                None => Vec::new(),
+            };
+            let exclude_lits: Vec<u16> = match get_arg(rest, "--exclude-lits") {
+                Some(s) => s
+                    .split(',')
+                    .filter(|x| !x.trim().is_empty())
+                    .map(parse_lit)
+                    .collect::<Result<Vec<_>, String>>()?,
+                None => Vec::new(),
+            };
+            let filter = MineFilter {
+                zero_compat_min_cov: get_arg(rest, "--zero-compat-cov").and_then(|s| s.parse().ok()),
+                zero_compat_named_min_cov: get_arg(rest, "--zero-compat-named-cov")
+                    .and_then(|s| s.parse().ok())
+                    .or_else(|| has_flag(rest, "--zero-compat").then_some(0)),
+                no_named_1miss: has_flag(rest, "--no-named-1miss"),
+                no_any_1miss: has_flag(rest, "--no-any-1miss"),
+                exclude_props,
+                exclude_lits,
+            };
+            let anchors: Vec<u16> = match get_arg(rest, "--anchors") {
+                Some(s) => s
+                    .split(',')
+                    .filter(|x| !x.trim().is_empty())
+                    .map(parse_lit)
+                    .collect::<Result<Vec<_>, _>>()?,
+                None => Vec::new(),
+            };
+            let anchor_pairs: Vec<(u16, u16)> = match get_arg(rest, "--anchor-pairs") {
+                Some(s) => s
+                    .split(',')
+                    .filter(|x| !x.trim().is_empty())
+                    .map(|pair| {
+                        let (a, b) = pair
+                            .split_once(':')
+                            .ok_or_else(|| format!("expected a:b in --anchor-pairs, got {pair}"))?;
+                        Ok((parse_lit(a)?, parse_lit(b)?))
+                    })
+                    .collect::<Result<Vec<_>, String>>()?,
+                None => Vec::new(),
+            };
+            let anchor_triples: Vec<(u16, u16, u16)> = match get_arg(rest, "--anchor-triples") {
+                Some(s) => s
+                    .split(',')
+                    .filter(|x| !x.trim().is_empty())
+                    .map(|tri| {
+                        let mut parts = tri.split(':');
+                        let a = parts
+                            .next()
+                            .ok_or_else(|| format!("expected a:b:c in --anchor-triples, got {tri}"))?;
+                        let b = parts
+                            .next()
+                            .ok_or_else(|| format!("expected a:b:c in --anchor-triples, got {tri}"))?;
+                        let c = parts
+                            .next()
+                            .ok_or_else(|| format!("expected a:b:c in --anchor-triples, got {tri}"))?;
+                        if parts.next().is_some() {
+                            return Err(format!("expected a:b:c in --anchor-triples, got {tri}"));
+                        }
+                        Ok((parse_lit(a)?, parse_lit(b)?, parse_lit(c)?))
+                    })
+                    .collect::<Result<Vec<_>, String>>()?,
+                None => Vec::new(),
+            };
+            let mined = mine_combined(
+                &pool,
+                min_arity,
+                max_arity,
+                &anchors,
+                &anchor_pairs,
+                &anchor_triples,
+                &filter,
             );
+            eprintln!("mined total={}: {:?}", mined.queries.len(), mined.by_arity);
             save_bin(&out_path, &mined)?;
         }
         "screen" => {
@@ -164,6 +257,23 @@ fn run() -> Result<(), String> {
                 }
                 save_bin(&out_path, &res)?;
             }
+        }
+        "merge-reserves" => {
+            let reserves_arg = get_arg(rest, "--reserves").ok_or("missing --reserves r1.bin,r2.bin,...")?;
+            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let mut loaded: Vec<ScreenedReserve> = Vec::new();
+            for p in reserves_arg.split(',').map(str::trim).filter(|s| !s.is_empty()) {
+                loaded.push(load_bin(p)?);
+            }
+            let merged = merge_reserves(&loaded)?;
+            print_screen_summary(&merged);
+            if let Some(p) = get_arg(rest, "--summary-out") {
+                save_json(&p, &merged.summary)?;
+            }
+            if let Some(p) = get_arg(rest, "--opps-out") {
+                save_json(&p, &merged.theorem_opportunities)?;
+            }
+            save_bin(&out_path, &merged)?;
         }
         "dag" => {
             let kb_path = get_arg(rest, "--kb").ok_or("missing --kb")?;
@@ -214,6 +324,39 @@ fn run() -> Result<(), String> {
             if let Some(t) = get_arg(rest, "--cov-threshold").and_then(|s| s.parse().ok()) {
                 cfg.cov_threshold_pct = t;
             }
+            if let Some(mc) = get_arg(rest, "--max-compat-cov").and_then(|s| s.parse().ok()) {
+                cfg.max_compat_cov = Some(mc);
+            }
+            if let Some(mnc) = get_arg(rest, "--max-compat-named-cov").and_then(|s| s.parse().ok()) {
+                cfg.max_compat_named_cov = Some(mnc);
+            }
+            if let Some(s) = get_arg(rest, "--require-closure-all") {
+                cfg.require_closure_all = s
+                    .split(',')
+                    .map(|x| x.trim().to_string())
+                    .filter(|x| !x.is_empty())
+                    .collect();
+            }
+            if let Some(s) = get_arg(rest, "--require-closure-any") {
+                cfg.require_closure_any = s
+                    .split(',')
+                    .map(|x| x.trim().to_string())
+                    .filter(|x| !x.is_empty())
+                    .collect();
+            }
+            if let Some(s) = get_arg(rest, "--exclude-closure-any") {
+                cfg.exclude_closure_any = s
+                    .split(',')
+                    .map(|x| x.trim().to_string())
+                    .filter(|x| !x.is_empty())
+                    .collect();
+            }
+            if let Some(k) = get_arg(rest, "--min-arity").and_then(|s| s.parse().ok()) {
+                cfg.min_arity = Some(k);
+            }
+            if let Some(k) = get_arg(rest, "--max-arity").and_then(|s| s.parse().ok()) {
+                cfg.max_arity = Some(k);
+            }
             if let Some(m1) = get_arg(rest, "--max-1miss").and_then(|s| s.parse().ok()) {
                 cfg.max_compat_named_1miss = Some(m1);
             }
@@ -234,6 +377,9 @@ fn run() -> Result<(), String> {
             }
             if let Some(w) = get_arg(rest, "--w-any-1miss").and_then(|s| s.parse().ok()) {
                 cfg.w_any_1miss = w;
+            }
+            if let Some(w) = get_arg(rest, "--w-near-count").and_then(|s| s.parse().ok()) {
+                cfg.w_near_count = w;
             }
             if has_flag(rest, "--tiered-1miss") {
                 cfg.tiered_1miss = true;

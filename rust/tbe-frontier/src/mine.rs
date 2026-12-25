@@ -1,11 +1,20 @@
-//! Parallel dynamic-width bitset minimal-gap miner (pairs & triples).
+//! Parallel dynamic-width bitset minimal-gap miner (arity 2, 3, and anchored exact 4/5).
 
 use crate::bitset::{lit_prop, LitBits, ProfileColumns};
 use crate::pool::{solver_from_clauses, BuiltPool};
 use rayon::prelude::*;
 use rustc_hash::FxHashSet;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use tbe_query_core::sat::{Lit, SatSolver, SolveResult};
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ArityStats {
+    pub raw_minimal: usize,
+    pub passed_zero_compat: usize,
+    pub sat: usize,
+    pub after_excl: usize,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MinedGaps {
@@ -13,14 +22,9 @@ pub struct MinedGaps {
     pub zero_shadow: bool,
     pub n_props: usize,
     pub n_profiles: usize,
-    pub raw_minimal_2: usize,
-    pub raw_minimal_3: usize,
-    pub sat_2: usize,
-    pub sat_3: usize,
-    pub after_excl_2: usize,
-    pub after_excl_3: usize,
-    pub pairs: Vec<[u16; 2]>,
-    pub triples: Vec<[u16; 3]>,
+    pub by_arity: BTreeMap<usize, ArityStats>,
+    /// All surviving mined minimal gaps (each sorted ascending by literal code).
+    pub queries: Vec<Vec<u16>>,
 }
 
 fn check_sat_cached(
@@ -29,7 +33,6 @@ fn check_sat_cached(
     n_props: usize,
     lits: &[u16],
 ) -> bool {
-    // Check cached witness models in O(1) words before calling CDCL.
     'outer: for m in models.iter() {
         for &l in lits {
             if !m.has(l as usize) {
@@ -51,7 +54,6 @@ fn check_sat_cached(
                     bits.set((v << 1) | 1);
                 }
             }
-            // Cap per-thread model cache to stay fast and memory-light.
             if models.len() < 4096 {
                 models.push(bits);
             }
@@ -65,10 +67,7 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
     let n_props = pool.prop_ids.len();
     let n_lits = 2 * n_props;
     let cols = ProfileColumns::from_bitsets(n_lits, pool.profiles.iter().map(|p| &p.bits));
-    let excl2: FxHashSet<[u16; 2]> = pool.excluded_pairs.iter().copied().collect();
-    let excl3: FxHashSet<[u16; 3]> = pool.excluded_triples.iter().copied().collect();
-
-    // Precompute which literals have at least one matching profile.
+    let excl: FxHashSet<Vec<u16>> = pool.excluded_queries.iter().cloned().collect();
     let single_ok: Vec<bool> = (0..n_lits).map(|l| cols.any_match1(l)).collect();
 
     struct Shard {
@@ -76,8 +75,8 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
         raw3: usize,
         sat2: usize,
         sat3: usize,
-        pairs: Vec<[u16; 2]>,
-        triples: Vec<[u16; 3]>,
+        pairs: Vec<Vec<u16>>,
+        triples: Vec<Vec<u16>>,
     }
 
     let shards: Vec<Shard> = (0..n_lits)
@@ -100,8 +99,6 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
                 let ca = cols.col(a);
                 let b_start = (a | 1) + 1;
                 let nw = cols.n_words;
-
-                // Track matching pairs (a, b) using a compact vector for fast inner triple loop.
                 let mut pair_ok: Vec<u16> = Vec::new();
                 for b in b_start..n_lits {
                     if !single_ok[b] || lit_prop(b as u16) == pa {
@@ -116,12 +113,11 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
                         }
                     }
                     if !ab_hit {
-                        // Minimal pair gap: both singletons exist, pair does not.
                         sh.raw2 += 1;
-                        let p = [a as u16, b as u16];
+                        let p = vec![a as u16, b as u16];
                         if check_sat_cached(sat, models, n_props, &p) {
                             sh.sat2 += 1;
-                            if !excl2.contains(&p) {
+                            if !excl.contains(&p) {
                                 sh.pairs.push(p);
                             }
                         }
@@ -129,13 +125,9 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
                         pair_ok.push(b as u16);
                     }
                 }
-
                 if max_arity < 3 {
                     return sh;
                 }
-
-                // For triples (a, b, c) to be minimal: (a, b), (a, c), (b, c) must ALL have witnesses,
-                // and (a, b, c) must have NONE.
                 let pair_ok_len = pair_ok.len();
                 for bi in 0..pair_ok_len {
                     let b = pair_ok[bi] as usize;
@@ -161,10 +153,10 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
                         }
                         if bc_hit && !abc_hit {
                             sh.raw3 += 1;
-                            let t = [a as u16, b as u16, c as u16];
+                            let t = vec![a as u16, b as u16, c as u16];
                             if check_sat_cached(sat, models, n_props, &t) {
                                 sh.sat3 += 1;
-                                if !excl3.contains(&t) {
+                                if !excl.contains(&t) {
                                     sh.triples.push(t);
                                 }
                             }
@@ -176,36 +168,614 @@ pub fn mine_minimal_gaps(pool: &BuiltPool, max_arity: usize) -> MinedGaps {
         )
         .collect();
 
-    let mut raw_minimal_2 = 0usize;
-    let mut raw_minimal_3 = 0usize;
-    let mut sat_2 = 0usize;
-    let mut sat_3 = 0usize;
+    let mut s2 = ArityStats::default();
+    let mut s3 = ArityStats::default();
     let mut pairs = Vec::new();
     let mut triples = Vec::new();
     for sh in shards {
-        raw_minimal_2 += sh.raw2;
-        raw_minimal_3 += sh.raw3;
-        sat_2 += sh.sat2;
-        sat_3 += sh.sat3;
+        s2.raw_minimal += sh.raw2;
+        s2.sat += sh.sat2;
+        s3.raw_minimal += sh.raw3;
+        s3.sat += sh.sat3;
         pairs.extend(sh.pairs);
         triples.extend(sh.triples);
     }
-    pairs.sort_unstable();
-    triples.sort_unstable();
+    s2.passed_zero_compat = s2.raw_minimal;
+    s2.after_excl = pairs.len();
+    s3.passed_zero_compat = s3.raw_minimal;
+    s3.after_excl = triples.len();
+
+    let mut by_arity = BTreeMap::new();
+    by_arity.insert(2, s2);
+    if max_arity >= 3 {
+        by_arity.insert(3, s3);
+    }
+    let mut queries = pairs;
+    queries.extend(triples);
+    queries.sort_unstable();
+    queries.dedup();
 
     MinedGaps {
         kb_fingerprint: pool.kb_fingerprint.clone(),
         zero_shadow: pool.zero_shadow,
         n_props,
         n_profiles: pool.profiles.len(),
-        raw_minimal_2,
-        raw_minimal_3,
-        sat_2,
-        sat_3,
-        after_excl_2: pairs.len(),
-        after_excl_3: triples.len(),
-        pairs,
-        triples,
+        by_arity,
+        queries,
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct MineFilter {
+    /// If `Some(min_cov)`, reject any candidate with an explicitly compatible profile having coverage >= `min_cov`.
+    pub zero_compat_min_cov: Option<u16>,
+    /// If `Some(min_cov)`, reject any candidate with an explicitly compatible NAMED profile having coverage >= `min_cov`.
+    pub zero_compat_named_min_cov: Option<u16>,
+    /// If `true`, reject any candidate that is 1 fact away from an explicitly compatible NAMED profile.
+    pub no_named_1miss: bool,
+    /// If `true`, reject any candidate that is 1 fact away from ANY explicitly compatible pool profile.
+    pub no_any_1miss: bool,
+    /// Property indices excluded from appearing (positively or negatively) in any mined query.
+    #[serde(default)]
+    pub exclude_props: Vec<usize>,
+    /// Literal codes excluded from appearing in any mined query.
+    #[serde(default)]
+    pub exclude_lits: Vec<u16>,
+}
+
+impl MineFilter {
+    pub fn is_empty(&self) -> bool {
+        self.zero_compat_min_cov.is_none()
+            && self.zero_compat_named_min_cov.is_none()
+            && !self.no_named_1miss
+            && !self.no_any_1miss
+            && self.exclude_props.is_empty()
+            && self.exclude_lits.is_empty()
+    }
+}
+
+struct CompiledMineFilter {
+    cols_compat: Option<ProfileColumns>,
+    cols_compat_named: Option<ProfileColumns>,
+    cols_named: Option<ProfileColumns>,
+    no_any_1miss: bool,
+    excl_lit: Vec<bool>,
+}
+
+impl CompiledMineFilter {
+    fn compile(pool: &BuiltPool, filter: &MineFilter) -> Self {
+        let n_lits = 2 * pool.prop_ids.len();
+        let cols_compat = filter.zero_compat_min_cov.map(|min_cov| {
+            let ps: Vec<&LitBits> = pool
+                .profiles
+                .iter()
+                .filter_map(|p| (p.coverage >= min_cov).then_some(&p.bits))
+                .collect();
+            ProfileColumns::from_filtered_bitsets(n_lits, &ps)
+        });
+        let cols_compat_named = filter.zero_compat_named_min_cov.map(|min_cov| {
+            let ps: Vec<&LitBits> = pool
+                .profiles
+                .iter()
+                .filter_map(|p| (p.is_named && p.coverage >= min_cov).then_some(&p.bits))
+                .collect();
+            ProfileColumns::from_filtered_bitsets(n_lits, &ps)
+        });
+        let cols_named = filter.no_named_1miss.then(|| {
+            let ps: Vec<&LitBits> = pool
+                .profiles
+                .iter()
+                .filter_map(|p| p.is_named.then_some(&p.bits))
+                .collect();
+            ProfileColumns::from_filtered_bitsets(n_lits, &ps)
+        });
+        let mut excl_lit = vec![false; n_lits];
+        for &p in &filter.exclude_props {
+            let l0 = p << 1;
+            if l0 + 1 < n_lits {
+                excl_lit[l0] = true;
+                excl_lit[l0 + 1] = true;
+            }
+        }
+        for &l in &filter.exclude_lits {
+            if (l as usize) < n_lits {
+                excl_lit[l as usize] = true;
+            }
+        }
+        Self {
+            cols_compat,
+            cols_compat_named,
+            cols_named,
+            no_any_1miss: filter.no_any_1miss,
+            excl_lit,
+        }
+    }
+
+    #[inline]
+    fn lit_excluded(&self, l: u16) -> bool {
+        self.excl_lit.get(l as usize).copied().unwrap_or(false)
+    }
+
+    #[inline]
+    fn passes(&self, cols_full: &ProfileColumns, q: &[u16]) -> bool {
+        if q.iter().any(|&l| self.lit_excluded(l)) {
+            return false;
+        }
+        if let Some(ref c) = self.cols_compat {
+            if c.has_explicit_compat(q) {
+                return false;
+            }
+        }
+        if let Some(ref cn) = self.cols_compat_named {
+            if cn.has_explicit_compat(q) {
+                return false;
+            }
+        }
+        if let Some(ref nm) = self.cols_named {
+            if nm.has_explicit_1miss_compat(q) {
+                return false;
+            }
+        }
+        if self.no_any_1miss && cols_full.has_explicit_1miss_compat(q) {
+            return false;
+        }
+        true
+    }
+}
+
+/// Exact helper: enumerate all minimal 3-gaps `(b, c, d)` inside `cols_sub` disjoint from
+/// `fixed_lits` such that `verify_rest(b, c, d)` holds, applying `filter`.
+fn mine_sub_triples<F>(
+    pool: &BuiltPool,
+    cols_full: &ProfileColumns,
+    cols_sub: &ProfileColumns,
+    fixed_lits: &[u16],
+    filter: &CompiledMineFilter,
+    excl: &FxHashSet<Vec<u16>>,
+    verify_rest: F,
+) -> (ArityStats, Vec<Vec<u16>>)
+where
+    F: Fn(usize, usize, usize) -> bool + Sync,
+{
+    let n_props = pool.prop_ids.len();
+    let n_lits = 2 * n_props;
+    let fixed_props: FxHashSet<usize> = fixed_lits.iter().map(|&l| lit_prop(l)).collect();
+    let single_ok: Vec<bool> = (0..n_lits)
+        .map(|l| {
+            !fixed_props.contains(&lit_prop(l as u16))
+                && !filter.lit_excluded(l as u16)
+                && cols_sub.any_match1(l)
+        })
+        .collect();
+    let nw = cols_sub.n_words;
+
+    struct Shard {
+        raw: usize,
+        zc: usize,
+        sat: usize,
+        out: Vec<Vec<u16>>,
+    }
+
+    let shards: Vec<Shard> = (0..n_lits)
+        .into_par_iter()
+        .map_init(
+            || (solver_from_clauses(n_props, &pool.zfc_clauses), Vec::<LitBits>::new()),
+            |(sat, models), b| {
+                let mut sh = Shard {
+                    raw: 0,
+                    zc: 0,
+                    sat: 0,
+                    out: Vec::new(),
+                };
+                if !single_ok[b] {
+                    return sh;
+                }
+                let pb = lit_prop(b as u16);
+                let cb = cols_sub.col(b);
+                let c_start = (b | 1) + 1;
+                let mut pair_ok: Vec<u16> = Vec::new();
+                for c in c_start..n_lits {
+                    if !single_ok[c] || lit_prop(c as u16) == pb {
+                        continue;
+                    }
+                    let cc = cols_sub.col(c);
+                    let mut hit = false;
+                    for w in 0..nw {
+                        if (cb[w] & cc[w]) != 0 {
+                            hit = true;
+                            break;
+                        }
+                    }
+                    if hit {
+                        pair_ok.push(c as u16);
+                    }
+                }
+                let m = pair_ok.len();
+                let mut q = Vec::with_capacity(fixed_lits.len() + 3);
+                for ci in 0..m {
+                    let c = pair_ok[ci] as usize;
+                    let cc = cols_sub.col(c);
+                    let pc = lit_prop(c as u16);
+                    for di in (ci + 1)..m {
+                        let d = pair_ok[di] as usize;
+                        if lit_prop(d as u16) == pc || (d & !1) == (c & !1) {
+                            continue;
+                        }
+                        let cd = cols_sub.col(d);
+                        let mut cd_hit = false;
+                        let mut bcd_hit = false;
+                        for w in 0..nw {
+                            let x = cc[w] & cd[w];
+                            if x != 0 {
+                                cd_hit = true;
+                                if (x & cb[w]) != 0 {
+                                    bcd_hit = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if !cd_hit || bcd_hit {
+                            continue;
+                        }
+                        if !verify_rest(b, c, d) {
+                            continue;
+                        }
+                        q.clear();
+                        q.extend_from_slice(fixed_lits);
+                        q.push(b as u16);
+                        q.push(c as u16);
+                        q.push(d as u16);
+                        q.sort_unstable();
+                        sh.raw += 1;
+                        if !filter.passes(cols_full, &q) {
+                            continue;
+                        }
+                        sh.zc += 1;
+                        if check_sat_cached(sat, models, n_props, &q) {
+                            sh.sat += 1;
+                            if !excl.contains(&q) {
+                                sh.out.push(q.clone());
+                            }
+                        }
+                    }
+                }
+                sh
+            },
+        )
+        .collect();
+
+    let mut stats = ArityStats::default();
+    let mut out = Vec::new();
+    for sh in shards {
+        stats.raw_minimal += sh.raw;
+        stats.passed_zero_compat += sh.zc;
+        stats.sat += sh.sat;
+        out.extend(sh.out);
+    }
+    out.sort_unstable();
+    out.dedup();
+    stats.after_excl = out.len();
+    (stats, out)
+}
+
+/// Exact minimal 4-gap mining restricted to tuples containing at least one anchor literal in `anchors`.
+pub fn mine_anchored_minimal_4(
+    pool: &BuiltPool,
+    anchors: &[u16],
+    filter: &MineFilter,
+) -> (ArityStats, Vec<Vec<u16>>) {
+    let n_lits = 2 * pool.prop_ids.len();
+    let cols_full = ProfileColumns::from_bitsets(n_lits, pool.profiles.iter().map(|p| &p.bits));
+    let compiled = CompiledMineFilter::compile(pool, filter);
+    let excl: FxHashSet<Vec<u16>> = pool.excluded_queries.iter().cloned().collect();
+    let mut seen: FxHashSet<Vec<u16>> = FxHashSet::default();
+    let mut stats = ArityStats::default();
+    let mut all_q = Vec::new();
+    let mut unique_anchors = anchors.to_vec();
+    unique_anchors.sort_unstable();
+    unique_anchors.dedup();
+
+    for &a in &unique_anchors {
+        if compiled.lit_excluded(a) {
+            continue;
+        }
+        let p_a: Vec<&LitBits> = pool
+            .profiles
+            .iter()
+            .filter_map(|p| p.bits.has(a as usize).then_some(&p.bits))
+            .collect();
+        if p_a.is_empty() {
+            continue;
+        }
+        let cols_a = ProfileColumns::from_filtered_bitsets(n_lits, &p_a);
+        let (st, qs) = mine_sub_triples(
+            pool,
+            &cols_full,
+            &cols_a,
+            &[a],
+            &compiled,
+            &excl,
+            |b, c, d| cols_full.any_match3(b, c, d),
+        );
+        eprintln!(
+            "  [mine k=4 anchor {}] p_a={} raw={} filt={} sat={} new_excl={}",
+            crate::screen::format_lit(&pool.prop_ids, a),
+            p_a.len(),
+            st.raw_minimal,
+            st.passed_zero_compat,
+            st.sat,
+            qs.len(),
+        );
+        stats.raw_minimal += st.raw_minimal;
+        stats.passed_zero_compat += st.passed_zero_compat;
+        stats.sat += st.sat;
+        for q in qs {
+            if seen.insert(q.clone()) {
+                all_q.push(q);
+            }
+        }
+    }
+    all_q.sort_unstable();
+    stats.after_excl = all_q.len();
+    (stats, all_q)
+}
+
+/// Exact minimal 5-gap mining restricted to tuples containing at least one anchor pair `(a1, a2)`.
+pub fn mine_anchored_minimal_5(
+    pool: &BuiltPool,
+    anchor_pairs: &[(u16, u16)],
+    filter: &MineFilter,
+) -> (ArityStats, Vec<Vec<u16>>) {
+    let n_lits = 2 * pool.prop_ids.len();
+    let cols_full = ProfileColumns::from_bitsets(n_lits, pool.profiles.iter().map(|p| &p.bits));
+    let compiled = CompiledMineFilter::compile(pool, filter);
+    let excl: FxHashSet<Vec<u16>> = pool.excluded_queries.iter().cloned().collect();
+    let mut seen: FxHashSet<Vec<u16>> = FxHashSet::default();
+    let mut stats = ArityStats::default();
+    let mut all_q = Vec::new();
+    let mut pairs: Vec<(u16, u16)> = anchor_pairs
+        .iter()
+        .filter(|&&(a, b)| lit_prop(a) != lit_prop(b))
+        .map(|&(a, b)| (a.min(b), a.max(b)))
+        .collect();
+    pairs.sort_unstable();
+    pairs.dedup();
+
+    let mut single_cols: std::collections::HashMap<u16, ProfileColumns> =
+        std::collections::HashMap::new();
+    for &(a1, a2) in &pairs {
+        if compiled.lit_excluded(a1) || compiled.lit_excluded(a2) {
+            continue;
+        }
+        for &a in &[a1, a2] {
+            single_cols.entry(a).or_insert_with(|| {
+                let pa: Vec<&LitBits> = pool
+                    .profiles
+                    .iter()
+                    .filter_map(|p| p.bits.has(a as usize).then_some(&p.bits))
+                    .collect();
+                ProfileColumns::from_filtered_bitsets(n_lits, &pa)
+            });
+        }
+    }
+
+    for &(a1, a2) in &pairs {
+        if compiled.lit_excluded(a1) || compiled.lit_excluded(a2) {
+            continue;
+        }
+        let p_a12: Vec<&LitBits> = pool
+            .profiles
+            .iter()
+            .filter_map(|p| {
+                (p.bits.has(a1 as usize) && p.bits.has(a2 as usize)).then_some(&p.bits)
+            })
+            .collect();
+        if p_a12.is_empty() {
+            continue;
+        }
+        let cols_a12 = ProfileColumns::from_filtered_bitsets(n_lits, &p_a12);
+        let c1 = &single_cols[&a1];
+        let c2 = &single_cols[&a2];
+        let (st, qs) = mine_sub_triples(
+            pool,
+            &cols_full,
+            &cols_a12,
+            &[a1, a2],
+            &compiled,
+            &excl,
+            |b, c, d| c1.any_match3(b, c, d) && c2.any_match3(b, c, d),
+        );
+        if st.raw_minimal > 0 || st.after_excl > 0 {
+            eprintln!(
+                "  [mine k=5 pair ({}, {})] p_12={} raw={} filt={} sat={} new_excl={}",
+                crate::screen::format_lit(&pool.prop_ids, a1),
+                crate::screen::format_lit(&pool.prop_ids, a2),
+                p_a12.len(),
+                st.raw_minimal,
+                st.passed_zero_compat,
+                st.sat,
+                qs.len(),
+            );
+        }
+        stats.raw_minimal += st.raw_minimal;
+        stats.passed_zero_compat += st.passed_zero_compat;
+        stats.sat += st.sat;
+        for q in qs {
+            if seen.insert(q.clone()) {
+                all_q.push(q);
+            }
+        }
+    }
+    all_q.sort_unstable();
+    stats.after_excl = all_q.len();
+    (stats, all_q)
+}
+
+/// Exact minimal 6-gap mining restricted to tuples containing at least one anchor triple `(a1, a2, a3)`.
+pub fn mine_anchored_minimal_6(
+    pool: &BuiltPool,
+    anchor_triples: &[(u16, u16, u16)],
+    filter: &MineFilter,
+) -> (ArityStats, Vec<Vec<u16>>) {
+    let n_lits = 2 * pool.prop_ids.len();
+    let cols_full = ProfileColumns::from_bitsets(n_lits, pool.profiles.iter().map(|p| &p.bits));
+    let compiled = CompiledMineFilter::compile(pool, filter);
+    let excl: FxHashSet<Vec<u16>> = pool.excluded_queries.iter().cloned().collect();
+    let mut seen: FxHashSet<Vec<u16>> = FxHashSet::default();
+    let mut stats = ArityStats::default();
+    let mut all_q = Vec::new();
+
+    let mut triples: Vec<(u16, u16, u16)> = anchor_triples
+        .iter()
+        .filter_map(|&(a, b, c)| {
+            let mut v = [a, b, c];
+            v.sort_unstable();
+            if lit_prop(v[0]) == lit_prop(v[1])
+                || lit_prop(v[1]) == lit_prop(v[2])
+                || lit_prop(v[0]) == lit_prop(v[2])
+            {
+                None
+            } else {
+                Some((v[0], v[1], v[2]))
+            }
+        })
+        .collect();
+    triples.sort_unstable();
+    triples.dedup();
+
+    let mut pair_cols: std::collections::HashMap<(u16, u16), ProfileColumns> =
+        std::collections::HashMap::new();
+    for &(a1, a2, a3) in &triples {
+        if compiled.lit_excluded(a1) || compiled.lit_excluded(a2) || compiled.lit_excluded(a3) {
+            continue;
+        }
+        for &(x, y) in &[(a1, a2), (a1, a3), (a2, a3)] {
+            pair_cols.entry((x, y)).or_insert_with(|| {
+                let pxy: Vec<&LitBits> = pool
+                    .profiles
+                    .iter()
+                    .filter_map(|p| {
+                        (p.bits.has(x as usize) && p.bits.has(y as usize)).then_some(&p.bits)
+                    })
+                    .collect();
+                ProfileColumns::from_filtered_bitsets(n_lits, &pxy)
+            });
+        }
+    }
+
+    for &(a1, a2, a3) in &triples {
+        if compiled.lit_excluded(a1) || compiled.lit_excluded(a2) || compiled.lit_excluded(a3) {
+            continue;
+        }
+        let p_123: Vec<&LitBits> = pool
+            .profiles
+            .iter()
+            .filter_map(|p| {
+                (p.bits.has(a1 as usize) && p.bits.has(a2 as usize) && p.bits.has(a3 as usize))
+                    .then_some(&p.bits)
+            })
+            .collect();
+        if p_123.is_empty() {
+            continue;
+        }
+        let cols_123 = ProfileColumns::from_filtered_bitsets(n_lits, &p_123);
+        let c12 = &pair_cols[&(a1, a2)];
+        let c13 = &pair_cols[&(a1, a3)];
+        let c23 = &pair_cols[&(a2, a3)];
+        let (st, qs) = mine_sub_triples(
+            pool,
+            &cols_full,
+            &cols_123,
+            &[a1, a2, a3],
+            &compiled,
+            &excl,
+            |b, c, d| c12.any_match3(b, c, d) && c13.any_match3(b, c, d) && c23.any_match3(b, c, d),
+        );
+        if st.raw_minimal > 0 || st.after_excl > 0 {
+            eprintln!(
+                "  [mine k=6 triple ({}, {}, {})] p_123={} raw={} filt={} sat={} new_excl={}",
+                crate::screen::format_lit(&pool.prop_ids, a1),
+                crate::screen::format_lit(&pool.prop_ids, a2),
+                crate::screen::format_lit(&pool.prop_ids, a3),
+                p_123.len(),
+                st.raw_minimal,
+                st.passed_zero_compat,
+                st.sat,
+                qs.len(),
+            );
+        }
+        stats.raw_minimal += st.raw_minimal;
+        stats.passed_zero_compat += st.passed_zero_compat;
+        stats.sat += st.sat;
+        for q in qs {
+            if seen.insert(q.clone()) {
+                all_q.push(q);
+            }
+        }
+    }
+    all_q.sort_unstable();
+    stats.after_excl = all_q.len();
+    (stats, all_q)
+}
+
+/// Combined variable-arity miner supporting `k = 2, 3` (full), `k = 4` (anchored), `k = 5` (double-anchored), and `k = 6` (triple-anchored).
+pub fn mine_combined(
+    pool: &BuiltPool,
+    min_arity: usize,
+    max_arity: usize,
+    anchors: &[u16],
+    anchor_pairs: &[(u16, u16)],
+    anchor_triples: &[(u16, u16, u16)],
+    filter: &MineFilter,
+) -> MinedGaps {
+    let n_props = pool.prop_ids.len();
+    let n_lits = 2 * n_props;
+    let cols_full = ProfileColumns::from_bitsets(n_lits, pool.profiles.iter().map(|p| &p.bits));
+    let compiled = CompiledMineFilter::compile(pool, filter);
+    let mut by_arity = BTreeMap::new();
+    let mut queries = Vec::new();
+
+    if min_arity <= 3 {
+        let m23 = mine_minimal_gaps(pool, max_arity.min(3));
+        for (k, st) in m23.by_arity {
+            if k >= min_arity && k <= max_arity {
+                by_arity.insert(k, st);
+            }
+        }
+        for q in m23.queries {
+            if q.len() >= min_arity
+                && q.len() <= max_arity
+                && (filter.is_empty() || compiled.passes(&cols_full, &q))
+            {
+                queries.push(q);
+            }
+        }
+    }
+    if min_arity <= 4 && max_arity >= 4 && !anchors.is_empty() {
+        let (st, qs) = mine_anchored_minimal_4(pool, anchors, filter);
+        by_arity.insert(4, st);
+        queries.extend(qs);
+    }
+    if min_arity <= 5 && max_arity >= 5 && !anchor_pairs.is_empty() {
+        let (st, qs) = mine_anchored_minimal_5(pool, anchor_pairs, filter);
+        by_arity.insert(5, st);
+        queries.extend(qs);
+    }
+    if min_arity <= 6 && max_arity >= 6 && !anchor_triples.is_empty() {
+        let (st, qs) = mine_anchored_minimal_6(pool, anchor_triples, filter);
+        by_arity.insert(6, st);
+        queries.extend(qs);
+    }
+    queries.sort_unstable();
+    queries.dedup();
+
+    MinedGaps {
+        kb_fingerprint: pool.kb_fingerprint.clone(),
+        zero_shadow: pool.zero_shadow,
+        n_props,
+        n_profiles: pool.profiles.len(),
+        by_arity,
+        queries,
     }
 }
 
@@ -216,22 +786,22 @@ mod tests {
     use crate::pool::build_pool;
     use tbe_query_core::kb::{ImplicationDef, KnowledgeBase, PropForms, PropertyDef, SpaceDef, KB_VERSION};
 
-    #[test]
-    fn matches_brute_force_on_synthetic_kb() {
-        let props: Vec<PropertyDef> = (0..6)
-            .map(|i| PropertyDef {
-                id: format!("p{i}"),
-                name: format!("p{i}"),
-                aliases: vec![],
-                role: "main".into(),
-                lean: None,
-                is_class: false,
-                lean_invariant: None,
-                lean_modules: vec![],
-                forms: PropForms::default(),
-            })
-            .collect();
-        let make_space = |id: &str, pos: &[usize], neg: &[usize]| SpaceDef {
+    fn make_prop(i: usize) -> PropertyDef {
+        PropertyDef {
+            id: format!("p{i}"),
+            name: format!("p{i}"),
+            aliases: vec![],
+            role: "main".into(),
+            lean: None,
+            is_class: false,
+            lean_invariant: None,
+            lean_modules: vec![],
+            forms: PropForms::default(),
+        }
+    }
+
+    fn make_space(id: &str, pos: &[usize], neg: &[usize]) -> SpaceDef {
+        SpaceDef {
             id: id.into(),
             name: id.into(),
             aliases: vec![],
@@ -251,7 +821,12 @@ mod tests {
             neg_props: neg.to_vec(),
             independent_cases: vec![],
             cardinals: vec![],
-        };
+        }
+    }
+
+    #[test]
+    fn matches_brute_force_on_synthetic_kb() {
+        let props: Vec<PropertyDef> = (0..6).map(make_prop).collect();
         let kb = KnowledgeBase {
             version: KB_VERSION,
             fingerprint: "mine-test".into(),
@@ -297,15 +872,15 @@ mod tests {
         };
         let pool = build_pool(&kb, None, None, false).unwrap();
         let mined = mine_minimal_gaps(&pool, 3);
+        let got3: Vec<Vec<u16>> = mined.queries.into_iter().filter(|q| q.len() == 3).collect();
 
-        // Brute force check on triples.
         let cols = ProfileColumns::from_bitsets(12, pool.profiles.iter().map(|p| &p.bits));
         let mut sat = solver_from_clauses(6, &pool.zfc_clauses);
         let mut expected3 = Vec::new();
         for a in 0..12u16 {
             for b in ((a | 1) + 1)..12u16 {
                 for c in ((b | 1) + 1)..12u16 {
-                    let t = [a, b, c];
+                    let t = vec![a, b, c];
                     if cols.is_minimal_gap(&t) {
                         let assump: Vec<Lit> = t.iter().map(|&l| Lit(l as u32)).collect();
                         if matches!(sat.solve(&assump), SolveResult::Sat) {
@@ -315,9 +890,200 @@ mod tests {
                 }
             }
         }
-        assert_eq!(mined.triples, expected3);
-        // (p0, p1, p2) is excluded by implication i0, so must not appear.
-        let forbidden = [lit_code(0, true), lit_code(1, true), lit_code(2, true)];
-        assert!(!mined.triples.contains(&forbidden));
+        assert_eq!(got3, expected3);
+        let forbidden = vec![lit_code(0, true), lit_code(1, true), lit_code(2, true)];
+        assert!(!got3.contains(&forbidden));
+    }
+
+    #[test]
+    fn anchored_minimal_4_and_5_match_brute_force() {
+        let props: Vec<PropertyDef> = (0..6).map(make_prop).collect();
+        // Create 5 spaces covering all 4-subsets of {0,1,2,3,4} (each missing one prop, negated).
+        let spaces = vec![
+            make_space("m0", &[1, 2, 3, 4], &[0]),
+            make_space("m1", &[0, 2, 3, 4], &[1]),
+            make_space("m2", &[0, 1, 3, 4], &[2]),
+            make_space("m3", &[0, 1, 2, 4], &[3]),
+            make_space("m4", &[0, 1, 2, 3], &[4]),
+            // And make a minimal 4-gap on {0,1,2,5}: wait use separate anchor {5}? Just verify brute force!
+            make_space("n0", &[0, 1, 5], &[2]),
+        ];
+        let kb = KnowledgeBase {
+            version: KB_VERSION,
+            fingerprint: "mine45-test".into(),
+            properties: props,
+            conditions: vec![],
+            axioms: vec![],
+            axiom_implications: vec![],
+            consistency_regimes: vec![],
+            operators: vec![],
+            families: vec![],
+            spaces,
+            implications: vec![],
+            transfers: vec![],
+            characterisations: vec![],
+            cardinal_bridges: vec![],
+            cardinal_rules: vec![],
+            construction_cardinal_laws: vec![],
+            relational_cardinal_laws: vec![],
+            operator_relations: vec![],
+            universal_relations: vec![],
+            relational_transfers: vec![],
+            concrete_relations: vec![],
+            open_problems: vec![],
+            problem_links: vec![],
+        };
+        let pool = build_pool(&kb, None, None, false).unwrap();
+        let cols = ProfileColumns::from_bitsets(12, pool.profiles.iter().map(|p| &p.bits));
+        let a0 = lit_code(0, true);
+        let a1 = lit_code(1, true);
+
+        let no_filt = MineFilter::default();
+        let (_st4, got4) = mine_anchored_minimal_4(&pool, &[a0], &no_filt);
+        let mut exp4 = Vec::new();
+        for x in 0..12u16 {
+            for y in ((x | 1) + 1)..12u16 {
+                for z in ((y | 1) + 1)..12u16 {
+                    for w in ((z | 1) + 1)..12u16 {
+                        let q = vec![x, y, z, w];
+                        if q.contains(&a0) && cols.is_minimal_gap(&q) {
+                            exp4.push(q);
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(got4, exp4);
+
+        let (_st5, got5) = mine_anchored_minimal_5(&pool, &[(a0, a1)], &no_filt);
+        let mut exp5 = Vec::new();
+        for x in 0..12u16 {
+            for y in ((x | 1) + 1)..12u16 {
+                for z in ((y | 1) + 1)..12u16 {
+                    for w in ((z | 1) + 1)..12u16 {
+                        for u in ((w | 1) + 1)..12u16 {
+                            let q = vec![x, y, z, w, u];
+                            if q.contains(&a0) && q.contains(&a1) && cols.is_minimal_gap(&q) {
+                                exp5.push(q);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(got5, exp5);
+        let target5 = vec![
+            lit_code(0, true),
+            lit_code(1, true),
+            lit_code(2, true),
+            lit_code(3, true),
+            lit_code(4, true),
+        ];
+        assert!(got5.contains(&target5));
+        assert!(!cols.has_explicit_compat(&target5));
+        let zc_filt = MineFilter {
+            zero_compat_min_cov: Some(0),
+            zero_compat_named_min_cov: Some(0),
+            no_named_1miss: true,
+            no_any_1miss: true,
+            exclude_props: vec![],
+            exclude_lits: vec![],
+        };
+        let (_st5z, got5z) = mine_anchored_minimal_5(&pool, &[(a0, a1)], &zc_filt);
+        // target5 has 5 profiles matching 4/5 literals, all negating the missing 5th, so NO 1-miss compat!
+        assert!(got5z.contains(&target5));
+    }
+
+    #[test]
+    fn anchored_minimal_6_and_exclusions_match_brute_force() {
+        let props: Vec<PropertyDef> = (0..7).map(make_prop).collect();
+        // 6 spaces covering all 5-subsets of {0,1,2,3,4,5}, each negating the missing 6th.
+        let spaces = vec![
+            make_space("m0", &[1, 2, 3, 4, 5], &[0]),
+            make_space("m1", &[0, 2, 3, 4, 5], &[1]),
+            make_space("m2", &[0, 1, 3, 4, 5], &[2]),
+            make_space("m3", &[0, 1, 2, 4, 5], &[3]),
+            make_space("m4", &[0, 1, 2, 3, 5], &[4]),
+            make_space("m5", &[0, 1, 2, 3, 4], &[5]),
+            make_space("n0", &[0, 1, 2, 6], &[3]),
+        ];
+        let kb = KnowledgeBase {
+            version: KB_VERSION,
+            fingerprint: "mine6-test".into(),
+            properties: props,
+            conditions: vec![],
+            axioms: vec![],
+            axiom_implications: vec![],
+            consistency_regimes: vec![],
+            operators: vec![],
+            families: vec![],
+            spaces,
+            implications: vec![],
+            transfers: vec![],
+            characterisations: vec![],
+            cardinal_bridges: vec![],
+            cardinal_rules: vec![],
+            construction_cardinal_laws: vec![],
+            relational_cardinal_laws: vec![],
+            operator_relations: vec![],
+            universal_relations: vec![],
+            relational_transfers: vec![],
+            concrete_relations: vec![],
+            open_problems: vec![],
+            problem_links: vec![],
+        };
+        let pool = build_pool(&kb, None, None, false).unwrap();
+        let cols = ProfileColumns::from_bitsets(14, pool.profiles.iter().map(|p| &p.bits));
+        let (a0, a1, a2) = (lit_code(0, true), lit_code(1, true), lit_code(2, true));
+
+        let no_filt = MineFilter::default();
+        let (_st6, got6) = mine_anchored_minimal_6(&pool, &[(a0, a1, a2)], &no_filt);
+        let mut exp6 = Vec::new();
+        for x in 0..14u16 {
+            for y in ((x | 1) + 1)..14u16 {
+                for z in ((y | 1) + 1)..14u16 {
+                    for w in ((z | 1) + 1)..14u16 {
+                        for u in ((w | 1) + 1)..14u16 {
+                            for v in ((u | 1) + 1)..14u16 {
+                                let q = vec![x, y, z, w, u, v];
+                                if q.contains(&a0)
+                                    && q.contains(&a1)
+                                    && q.contains(&a2)
+                                    && cols.is_minimal_gap(&q)
+                                {
+                                    exp6.push(q);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(got6, exp6);
+        let target6 = vec![
+            lit_code(0, true),
+            lit_code(1, true),
+            lit_code(2, true),
+            lit_code(3, true),
+            lit_code(4, true),
+            lit_code(5, true),
+        ];
+        assert!(got6.contains(&target6));
+
+        let excl_prop_filt = MineFilter {
+            exclude_props: vec![5],
+            ..Default::default()
+        };
+        let (_st6p, got6p) = mine_anchored_minimal_6(&pool, &[(a0, a1, a2)], &excl_prop_filt);
+        assert!(got6p.iter().all(|q| q.iter().all(|&l| lit_prop(l) != 5)));
+        assert!(!got6p.contains(&target6));
+
+        let excl_lit_filt = MineFilter {
+            exclude_lits: vec![lit_code(5, true)],
+            ..Default::default()
+        };
+        let (_st6l, got6l) = mine_anchored_minimal_6(&pool, &[(a0, a1, a2)], &excl_lit_filt);
+        assert!(got6l.iter().all(|q| !q.contains(&lit_code(5, true))));
+        assert!(!got6l.contains(&target6));
     }
 }

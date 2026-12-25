@@ -9,7 +9,7 @@ use std::collections::{BTreeMap, HashMap};
 pub struct BlindItem {
     pub blind_id: usize,
     pub query: String,
-    pub lits: [u16; 3],
+    pub lits: Vec<u16>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -34,22 +34,22 @@ pub fn draw_blind_sample(
     per_arm: usize,
     seed: u64,
 ) -> AuditDraw {
-    let mut by_q: HashMap<String, (Vec<String>, usize, [u16; 3], i16, u32)> = HashMap::new();
+    let mut by_q: HashMap<String, (Vec<String>, usize, Vec<u16>, i16, u32)> = HashMap::new();
     for (arm_idx, (arm_name, pf)) in portfolios.iter().enumerate() {
         let mut idxs: Vec<usize> = (0..pf.items.len()).collect();
         shuffle_indices(&mut idxs, seed.wrapping_add((arm_idx as u64) * 7919));
         for &pos in idxs.iter().take(per_arm) {
             let it = &pf.items[pos];
-            let q = format_query(prop_ids, it.lits);
+            let q = format_query(prop_ids, &it.lits);
             let entry = by_q
                 .entry(q)
-                .or_insert_with(|| (Vec::new(), it.reserve_index, it.lits, it.max_compat_cov, it.compat_named_1miss));
+                .or_insert_with(|| (Vec::new(), it.reserve_index, it.lits.clone(), it.max_compat_cov, it.compat_named_1miss));
             if !entry.0.contains(arm_name) {
                 entry.0.push(arm_name.clone());
             }
         }
     }
-    let mut entries: Vec<(String, Vec<String>, usize, [u16; 3], i16, u32)> = by_q
+    let mut entries: Vec<(String, Vec<String>, usize, Vec<u16>, i16, u32)> = by_q
         .into_iter()
         .map(|(q, (arms, ri, lits, mc, m1))| (q, arms, ri, lits, mc, m1))
         .collect();
@@ -60,11 +60,11 @@ pub fn draw_blind_sample(
     let mut blind_items = Vec::with_capacity(entries.len());
     let mut key = Vec::with_capacity(entries.len());
     for (bid, &ei) in order.iter().enumerate() {
-        let (ref q, ref arms, ri, lits, mc, m1) = entries[ei];
+        let (ref q, ref arms, ri, ref lits, mc, m1) = entries[ei];
         blind_items.push(BlindItem {
             blind_id: bid + 1,
             query: q.clone(),
-            lits,
+            lits: lits.clone(),
         });
         key.push(BlindKeyEntry {
             blind_id: bid + 1,

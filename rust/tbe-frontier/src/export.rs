@@ -210,7 +210,7 @@ pub fn export_bundle(
             }
         }
         let qid = format!("{}-{:0width$}", cfg.dataset_id, item.order_rank, width = width);
-        let query = format_query(prop_ids, item.lits);
+        let query = format_query(prop_ids, &item.lits);
         let prose = format!("Does there exist a topological space that {}?", join_and(&phrases));
         let lean_stmt = format!(
             "∃ (X : Type) (_ : TopologicalSpace X), {}",
@@ -245,7 +245,7 @@ pub fn export_bundle(
 
     let readme = format!(
         "# {title} ({id} v{ver})\n\n\
-         A curated, zero-shadow evaluation set of {n} minimal unresolved three-property\n\
+         A curated, zero-shadow evaluation set of {n} minimal unresolved property-combination\n\
          existence questions from *Topology by Example*, pinned to commit `{commit}`.\n\n\
          ## Files\n\n\
          - `questions.jsonl`: {n} questions with exact prose, query, and Lean 4 statements.\n\
@@ -255,7 +255,7 @@ pub fn export_bundle(
          - `CITATION.bib`, `LICENSE`, `CANARY.txt`: citation, licence, and benchmark canary.\n\n\
          ## Evaluation Semantics\n\n\
          Each question asks whether there exists a topological space (in `Type 0` with\n\
-         a `TopologicalSpace` instance) satisfying all three signed properties simultaneously.\n\
+         a `TopologicalSpace` instance) satisfying all listed signed properties simultaneously.\n\
          A complete resolution is one of:\n\n\
          1. **YES** — a ZFC construction of a witnessing space.\n\
          2. **NO** — a ZFC proof that no such space exists.\n\

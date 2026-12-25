@@ -61,10 +61,8 @@ pub struct BuiltPool {
     pub zfc_clauses: Vec<Vec<u16>>,
     /// Deduplicated closed profiles (sorted by descending coverage, then named first, then id).
     pub profiles: Vec<ClosedProfile>,
-    /// Exact already-catalogued triples to exclude during mining (sorted literal codes).
-    pub excluded_triples: Vec<[u16; 3]>,
-    /// Exact already-catalogued pairs to exclude during mining (sorted literal codes).
-    pub excluded_pairs: Vec<[u16; 2]>,
+    /// Exact already-catalogued queries (sorted literal codes, length 2..=6) to exclude during mining.
+    pub excluded_queries: Vec<Vec<u16>>,
     /// Pre-compiled `(cond_idx, lit_code)` triggers for side-condition closure.
     pub cond_triggers: Vec<(usize, u16)>,
     /// Sound operator condition-preservation rules `(op_id, cond_idx, mode)` where `0=always, 1=all, 2=any`.
@@ -433,20 +431,17 @@ pub fn build_pool(
     });
 
     // Collect excluded exact queries (open problems + optional extra excluded_queries).
-    let mut excl2: FxHashSet<[u16; 2]> = FxHashSet::default();
-    let mut excl3: FxHashSet<[u16; 3]> = FxHashSet::default();
+    let mut excl_set: FxHashSet<Vec<u16>> = FxHashSet::default();
     let mut add_excl = |lits: &[u16]| {
         let mut s = lits.to_vec();
         s.sort_unstable();
         s.dedup();
-        if s.len() == 2 {
-            excl2.insert([s[0], s[1]]);
-        } else if s.len() == 3 {
-            excl3.insert([s[0], s[1], s[2]]);
+        if (2..=6).contains(&s.len()) {
+            excl_set.insert(s);
         }
     };
     for op in &kb_index.kb.open_problems {
-        if op.kind == "existence" || (op.kind == "projection" && op.facts.len() <= 3) {
+        if op.kind == "existence" || (op.kind == "projection" && op.facts.len() <= 6) {
             let mut lits = Vec::with_capacity(op.facts.len());
             let mut ok = true;
             for (pid, val) in &op.facts {
@@ -479,10 +474,8 @@ pub fn build_pool(
             }
         }
     }
-    let mut excluded_pairs: Vec<[u16; 2]> = excl2.into_iter().collect();
-    excluded_pairs.sort_unstable();
-    let mut excluded_triples: Vec<[u16; 3]> = excl3.into_iter().collect();
-    excluded_triples.sort_unstable();
+    let mut excluded_queries: Vec<Vec<u16>> = excl_set.into_iter().collect();
+    excluded_queries.sort_unstable();
 
     let mut op_cond_transfers = Vec::new();
     if let Some(ex) = extra {
@@ -510,8 +503,7 @@ pub fn build_pool(
         shadow_space_ids,
         zfc_clauses,
         profiles,
-        excluded_triples,
-        excluded_pairs,
+        excluded_queries,
         cond_triggers,
         op_cond_transfers,
         nontrivial_cond_idx,
