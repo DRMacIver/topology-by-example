@@ -128821,7 +128821,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 32 (Illanes), Problem 52, p. 287",
       "axioms_or_forcing_note": "ZFC (pure continuum theory / hyperspace topology)",
-      "status_notes": "Open in ZFC as of 2026. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces. The solution of TBE-OP-4592 gives a continuum of this kind for the simple triod.",
+      "status_notes": "The solution of TBE-OP-4592 gives a continuum of this kind for the simple triod, so the answer is yes; no solution is recorded yet. Formalization corrected on 2026-12-11 (issue #46). The comparison is between homeomorphism types of the individual pointed hyperspaces.",
       "rank": 4451,
       "id": "TBE-OP-4457"
     },

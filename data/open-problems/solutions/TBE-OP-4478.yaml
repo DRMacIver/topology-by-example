@@ -12,7 +12,7 @@ notes: >-
   is the bar; one end remainder is the middle point of the bar and the other is the whole
   bar. Every continuum with a homeomorphic hyperspace of subcontinua is homeomorphic to
   this one. The question requires only the whole remainder to be nondegenerate, and the
-  example uses this: one end remainder is a single point. The case in which both end
-  remainders are nondegenerate is not settled, and neither is the question of which of
-  these compactifications have a unique hyperspace. The question is due to G. Acosta.
+  example uses this: one end remainder is a single point. The example does not settle the
+  case in which both end remainders are nondegenerate, nor the question of which of these
+  compactifications have a unique hyperspace. The question is due to G. Acosta.
 points: 60
