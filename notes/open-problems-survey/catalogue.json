@@ -37014,7 +37014,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 57, p. 376",
-      "axioms_or_forcing_note": "ZFC open problem; classical question of Kuperberg (1972/1973) on uniform path connectivity.",
+      "axioms_or_forcing_note": "ZFC problem; classical question of Kuperberg (1972/1973) on uniform path connectivity.",
       "status_notes": "Refuted in ZFC. Formalization corrected on 2026-12-11 (issue #46). The uniform families are specified separately for each pair of endpoints and must cover the sets given in Houston Problem 57.",
       "rank": 1192,
       "id": "TBE-OP-1192"
@@ -115743,7 +115743,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 72, p. 379",
-      "axioms_or_forcing_note": "ZFC open problem linking σ-connectedness and local connectedness.",
+      "axioms_or_forcing_note": "ZFC problem linking σ-connectedness and local connectedness.",
       "status_notes": "Proved in ZFC.",
       "rank": 3987,
       "id": "TBE-OP-3993"
@@ -128278,7 +128278,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 151 (monotone case), p. 388",
-      "axioms_or_forcing_note": "ZFC open problem; Cook noted that an affirmative answer to Problem 150 for a class T implies a negative answer to Problem 151 for T.",
+      "axioms_or_forcing_note": "ZFC problem; Cook noted that an affirmative answer to Problem 150 for a class T implies a negative answer to Problem 151 for T.",
       "status_notes": "Refuted in ZFC.",
       "rank": 4431,
       "id": "TBE-OP-4437"
@@ -128333,7 +128333,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 137, p. 386",
-      "axioms_or_forcing_note": "ZFC open problem on Grace's refinable maps between regular curves.",
+      "axioms_or_forcing_note": "ZFC problem on Grace's refinable maps between regular curves.",
       "status_notes": "Proved in ZFC.",
       "rank": 4433,
       "id": "TBE-OP-4439"
@@ -128360,7 +128360,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 73, p. 379",
-      "axioms_or_forcing_note": "ZFC open problem; F_σ / semi-aposyndetic counterpart of Houston Problem 72.",
+      "axioms_or_forcing_note": "ZFC problem; F_σ / semi-aposyndetic counterpart of Houston Problem 72.",
       "status_notes": "Proved in ZFC.",
       "rank": 4434,
       "id": "TBE-OP-4440"
@@ -128388,7 +128388,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 183 (countable case), p. 392",
-      "axioms_or_forcing_note": "ZFC open problem on Iliadis's R-monolithic spaces.",
+      "axioms_or_forcing_note": "ZFC problem on Iliadis's R-monolithic spaces.",
       "status_notes": "Refuted in ZFC.",
       "rank": 4435,
       "id": "TBE-OP-4441"
@@ -128416,7 +128416,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 183 (second-countable case), p. 392",
-      "axioms_or_forcing_note": "ZFC open problem; second-countable case of Houston Problem 183.",
+      "axioms_or_forcing_note": "ZFC problem; second-countable case of Houston Problem 183.",
       "status_notes": "Proved in ZFC.",
       "rank": 4436,
       "id": "TBE-OP-4442"
@@ -129340,7 +129340,7 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems P49, p. 51",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
+      "axioms_or_forcing_note": "ZFC.",
       "status_notes": "Proved in ZFC; see the solution record.",
       "rank": 4470,
       "id": "TBE-OP-4476"
@@ -134308,7 +134308,7 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 17, p. 370",
-      "axioms_or_forcing_note": "ZFC open problem on homotopic stability of open mappings.",
+      "axioms_or_forcing_note": "ZFC problem on homotopic stability of open mappings.",
       "status_notes": "Answered positively in ZFC; related to Houston P18 on the Sierpiński and Menger curves (refuted by Maćkowiak–Tymchatyn 1981).",
       "rank": 4647,
       "id": "TBE-OP-4672"
@@ -134582,7 +134582,7 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G9, p. 31",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
+      "axioms_or_forcing_note": "ZFC.",
       "status_notes": "Refuted for the definition of λ-connected used in this statement (hereditarily decomposable subcontinua). The question of Hagopian (Topology Proc. 3 (1978) 117–122) uses continua of type λ, and the recorded solution does not settle it. Planar continuous images of λ-connected plane continua are λ-connected (Hagopian).",
       "rank": 4657,
       "id": "TBE-OP-4682"
