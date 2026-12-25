@@ -10,12 +10,12 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.MeasurablePSpaces.op10749_of_supercompact
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
     notes: >-
-      Given a nonprincipal countably complete ultrafilter on a set, add to the discrete space on
-      this set one point whose neighbourhoods are given by the ultrafilter. The result is an
-      extremally disconnected P-space that is not locally connected. Such an ultrafilter exists
-      if there is a supercompact cardinal, and the consistency is relative to that. In fact the
-      existence of a space of this kind is equivalent to the existence of a discrete space that
-      is not realcompact.
+      Given a nonprincipal countably complete ultrafilter on a set, add to the discrete space
+      on this set one point whose neighbourhoods are given by the ultrafilter. The result is a
+      Hausdorff extremally disconnected P-space that is not locally connected. Such an
+      ultrafilter exists if there is a supercompact cardinal, and the consistency is relative
+      to that. In fact the existence of a space of this kind is equivalent to the existence of
+      a discrete space that is not realcompact.
     points: 5
   - resolution: literature_resolution
     side: consistent_not

@@ -7,9 +7,11 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeSeparable.op9579
 notes: >-
-  On a well-ordered set of large cardinality call a set open if below each of its points it
-  misses only finitely many points. In every subset D the points that have only finitely
-  many predecessors in D form a countable dense subset of D, so the space is hereditarily
-  separable whatever its cardinality. Where a dispersion point is required, a point whose
-  only neighbourhood is the whole space is added.
+  On a well-ordered set of large cardinality call a set open if below each of its points
+  it misses only finitely many points. In every subset D the points that have only
+  finitely many predecessors in D form a countable dense subset of D, so the space is
+  hereditarily separable whatever its cardinality. This space is totally disconnected.
+  Adding a point whose only neighbourhood is the whole space gives a connected space with
+  that point as dispersion point. It is not T₁, and no example is Hausdorff, since a
+  separable Hausdorff space has at most 2^𝔠 points.
 points: 10

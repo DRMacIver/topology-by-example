@@ -12,9 +12,9 @@ awards:
     notes: >-
       If there is no Grothendieck universe, then there is no measurable cardinal, because a
       measurable cardinal is inaccessible (Ulam, Tarski). In that case every discrete space is
-      realcompact (Mackey, Shirota). A universe of least rank inside a countable transitive
-      model of ZFC gives a model without Grothendieck universes, so the hypothesis is
-      consistent.
+      realcompact (Mackey, Shirota). A countable transitive model of ZFC either has no
+      Grothendieck universe or contains one of least rank, and that universe is itself a model
+      of ZFC without Grothendieck universes, so the hypothesis is consistent.
     points: 90
   - resolution: literature_resolution
     side: consistent_not

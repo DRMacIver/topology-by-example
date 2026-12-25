@@ -26,9 +26,8 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.NoSSpaces.op7628_not
     forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
     notes: >-
-      Under the Proper Forcing Axiom every regular space of countable spread is hereditarily
-      Lindelöf, a theorem of Todorčević. Regular Lindelöf spaces are completely regular and
-      countably paracompact, also without the T₀ axiom. So under this axiom every hereditarily
-      separable regular space is completely regular and countably paracompact. The consistency
-      of the axiom is relative to a supercompact cardinal.
+      No such space exists under the Proper Forcing Axiom. Topological groups are regular. By
+      a theorem of Todorčević, under this axiom every regular space of countable spread is
+      hereditarily Lindelöf, and a regular Lindelöf space is countably paracompact. The
+      consistency of the axiom is relative to a supercompact cardinal.
     points: 15

@@ -7,8 +7,12 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RefinedLine.op11111
 notes: >-
-  A refinement of the topology of the real line, built from a colouring of the real numbers
-  and a transfinite choice of convergent sequences, after E. K. van Douwen's method. It is
-  countably paracompact and has a base of clopen sets; two disjoint closed sets of colours
-  cannot be separated by a continuous function.
+  The space is a refinement of the topology of the real line, built from a colouring of
+  the real numbers and a transfinite choice of convergent sequences, after E. K. van
+  Douwen's method. It is countably paracompact and has a base of clopen sets; two disjoint
+  closed sets of colours cannot be separated by a continuous function, so the space is not
+  normal. It is completely regular and submetrizable with 𝔠 points, hence realcompact. W.
+  Weiss (A countably paracompact nonnormal space, Proc. Amer. Math. Soc. 79 (1980),
+  487-492) also constructs a countably paracompact, submetrizable, locally compact space
+  that is not normal.
 points: 10

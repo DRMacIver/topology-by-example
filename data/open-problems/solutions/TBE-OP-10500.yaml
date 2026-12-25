@@ -7,7 +7,9 @@ agent: "Claude Code"
 model: "Claude Opus 5.6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.RefinedLine.op10500
 notes: >-
-  Countably many copies of the refined line together with one more point, whose
-  neighbourhoods contain the points of large colour in almost all copies. The points of
-  colour 0 form a closed set that no continuous function separates from this point.
+  The space consists of countably many copies of a countably paracompact refinement of the
+  real line, whose points are coloured by natural numbers, together with one more point,
+  whose neighbourhoods contain the points of large colour in almost all copies. The points
+  of colour 0 form a closed set that no continuous function separates from this point. So
+  the space is not completely regular.
 points: 10

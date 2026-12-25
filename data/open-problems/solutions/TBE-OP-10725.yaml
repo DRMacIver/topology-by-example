@@ -12,5 +12,5 @@ notes: >-
   number, and take the final segments of L without a least element as open sets.
   Homeomorphisms are order automorphisms, hence trivial. Two points are joined by an
   injective path that runs through the range of the function, and L is directed without an
-  upper bound, so it is not a d-space.
+  upper bound, so it is not a d-space. The space is T₀ but not T₁.
 points: 10
