@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11328
+resolution: disproved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallRefutations.op11328
+notes: >-
+  Finitely generated homology gives finitely many path components, hence finitely many
+  clopen sets; closures of disjoint open sets in an extremally disconnected space are
+  disjoint clopen sets.
+points: 10

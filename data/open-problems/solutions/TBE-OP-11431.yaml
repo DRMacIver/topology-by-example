@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11431
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrderSpaces.op11431
+notes: >-
+  A well-order of type the successor of the continuum, open sets containing all but
+  countably many points above each of their points. Compact sets are finite; T1 and not
+  Hausdorff.
+points: 10

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11468
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Columns.op11468
+notes: >-
+  Countably many convergent sequences where a neighbourhood of any limit contains almost all
+  of the sequences. The first player of the strong Choquet game removes one sequence at each
+  move.
+points: 10

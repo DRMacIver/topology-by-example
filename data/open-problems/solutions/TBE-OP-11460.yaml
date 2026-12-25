@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11460
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Columns.op11460
+notes: >-
+  The one-point compactification of an uncountable discrete set together with a countable
+  set, every nonempty open set containing almost all points of the countable set. The
+  neighbourhood player excludes points already played. T1, not Hausdorff.
+points: 10

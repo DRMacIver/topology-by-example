@@ -1,0 +1,12 @@
+problem_id: TBE-OP-11389
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrderSpaces.op11389
+notes: >-
+  Nonempty sets of reals with the down-set topology of inclusion; zero-dimensional subspaces
+  are antichains, and there is an uncountable chain. The example is T0.
+points: 10

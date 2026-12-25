@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11322
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequenceTrees.op11322
+notes: >-
+  Over a metric space Z take the space of well-founded trees of convergent sequences: leaves
+  are points of Z, and a node carries a point of Z and a sequence of trees whose root labels
+  converge to it. Every point has a base of countable compact open sets, and the map that
+  sends a tree to its root label is continuous. Every countable open cover is refined by the
+  preimage of an open cover of Z, so the space is normal and has the covering dimension of
+  Z. The examples take for Z the unit interval or the two-sphere.
+points: 10

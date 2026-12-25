@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11458
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongCofinite.op11458
+notes: >-
+  A well-order of type the successor of 2^c, open sets containing all but finitely many
+  points below each of their points. Elements of a discrete set have finitely many
+  predecessors in it; totally disconnected, T1.
+points: 10

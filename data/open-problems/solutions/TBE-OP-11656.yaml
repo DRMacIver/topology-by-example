@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11656
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TranslationProduct.op11656
+notes: >-
+  The example is the product of van Mill's connected Boolean group, whose only
+  homeomorphisms are translations, with a totally separated group whose homeomorphisms are
+  periodic and in which countable dense sets are matched. The connected components of the
+  product are copies of van Mill's space, so a homeomorphism is a translation in the first
+  factor over a homeomorphism of the second, and it is periodic.
+points: 90

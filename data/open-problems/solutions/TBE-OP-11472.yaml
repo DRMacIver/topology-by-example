@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11472
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SparseSequences.op11472
+notes: >-
+  Points a(l) converging to p and isolated functions b on infinite sets of naturals with
+  values bounded by the next argument, near a(l) when b(l) is large. A diagonal construction
+  shows that p is not a G-delta; convergent sequences have unique limits, and the space is
+  semi-Hausdorff.
+points: 10

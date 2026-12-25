@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11637
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeManifold.op11637
+notes: >-
+  There is a closed connected aspherical manifold of dimension four whose rational homology
+  vanishes in positive degrees. It is a quotient of a cubical space by a free group of sign
+  changes, a small cover in the sense of Davis and Januszkiewicz; the underlying flag
+  triangulation of the three-sphere is the join of two pentagons with one edge subdivided.
+  As a closed connected manifold it is homogeneous, and by the Lefschetz theorem every
+  continuous self-map has a fixed point. Its fundamental group is torsion-free and not
+  trivial, hence infinite.
+points: 240

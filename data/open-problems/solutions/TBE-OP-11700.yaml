@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11700
+resolution: proved
+date: "2026-12-25"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LowerRaySequence.op11700
+notes: >-
+  The example is a sequence of clopen copies of the open long ray with the lower-set
+  topology, together with one point whose neighbourhoods contain all but finitely many of
+  them. Countable sets are bounded above in the long ray, so every countable open cover of a
+  copy has a member that contains the copy. The copies are not compact, so the additional
+  point has no compact neighbourhood.
+points: 30
