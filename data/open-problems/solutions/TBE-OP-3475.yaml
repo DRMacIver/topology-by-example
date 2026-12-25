@@ -10,9 +10,11 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeFans.op3475
 notes: >-
   The points are the infinite sequences in a set of size continuum and the fans of a
   family built by a recursion of length continuum. The space is zero-dimensional and
-  pseudocompact with a weakly uniform base, and it is not compact. The answer was
-  announced by Good, Knight and Mohamad (On the metrizability of spaces with a sharp base,
-  Topology Appl. 125 (2002)), and the construction is a variant of theirs, in which a
-  sequence of basic open sets that already converges to a point gets no new limit point.
-  The question is Peregudov's Problem 3 (Oxford 2000).
+  pseudocompact with a weakly uniform base, and it is not compact. The answer is due to
+  Good, Knight and Mohamad (On the metrizability of spaces with a sharp base, Topology
+  Appl. 125 (2002), 543-552; erratum, Topology Appl. 143 (2004), 291-292), and the
+  construction is a variant of the one in the first paper. Here a sequence of basic open
+  sets that accumulates at an infinite sequence gets no new limit point, and it is left to
+  an earlier fan only if it meets infinitely many nodes of that fan. The question is
+  Peregudov's Problem 3 (Oxford 2000).
 points: 60

@@ -133551,7 +133551,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems J6, p. 38",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems J6, p. 38; Pearl (2003) prints a solution by P. von Rosenberg for finite covering dimension, which implies the statement and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Listed in Pearl (2003), Contributed Problems J6, p. 38, with a solution by P. von Rosenberg for spaces of finite covering dimension. This implies the statement, because the covering dimension of a normal space is at most its large inductive dimension.",
       "rank": 4620,
       "id": "TBE-OP-4645"
     },
