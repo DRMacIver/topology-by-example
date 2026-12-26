@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1690
+resolution: consistent
+side: consistent
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ColumnGapSolution.op1690
+forcing_declaration: TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC
+notes: >-
+  At bounding number ℵ₁ take a two-sided gap partition of the regions below
+  a scale, empty the initial layers and add a limit for each column. Every
+  infinite set of array points meets a column or a compact ordinal block
+  infinitely often, giving pseudocompactness. The column limits form a
+  countably infinite closed discrete set. The two closed ordinal sides
+  ensure countable extent since only countably many points remain outside
+  them. This proves the positive consistency direction. The bounding number
+  must be ℵ₁ within this family, and the general ZFC existence question
+  remains open.

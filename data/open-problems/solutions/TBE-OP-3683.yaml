@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3683
+resolution: consistent
+side: consistent
+points: 30
+date: "2026-12-26"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoSidedGapSolution.op3683
+forcing_declaration: TopologyByExample.Forcing.towerNumberEqAleph1IndependentOfZFC
+notes: >-
+  At tower number ℵ₁ a Hausdorff gap can partition the positive shifted
+  complements of a tower of minimum length. With empty initial layers the
+  two-sided topology of Bardyla, Nyikos and Zdomskyy (2025, preprint
+  Lemma 6.1) is then countably compact. Each neighbourhood of a point in
+  the Stone–Čech remainder contains a tail of one of the two ordinal sides.
+  Inseparability of the tails forces the remainder to be a singleton.
+  The tower number must equal ℵ₁ for this construction to work. Existence
+  of an arbitrary space as in the question remains open in ZFC.
