@@ -84,7 +84,9 @@ Its [closed discrete subspace of tips](results/tips.md) can be
 uncountable. [Pseudonormality](results/pseudonormality.md) asks for
 partitioners of all countable sets of labels.
 [Normality](results/normality.md) asks for partitioners of all sets
-of labels.
+of labels. For the branches of a set $T\subseteq2^{\mathbb N}$ this
+means that [$T$ is a $Q$-set](../../theorems/psi-branches-normal.md), as
+in the [Cantor-tree Mrówka space](../../spaces/mrowka-qset/index.md).
 
 Both the [scale graphs](../../spaces/psi-scale-graphs/index.md) and
 [branches coded by those graphs](../../spaces/psi-scale-branches/index.md)
@@ -96,6 +98,7 @@ space of size $\mathfrak c$ which is
 of the family, as in the [MAD Ψ-space](../../spaces/mad-psi-space/index.md).
 
 The [cardinalities of uncountable pseudonormal Ψ-like spaces](../../theorems/psi-cardinal-spectrum.md)
-are exactly the uncountable cardinalities of $\lambda$-sets in
-the Cantor space. At the dominating number $\mathfrak d$, two
+are exactly the uncountable cardinalities of
+[$\lambda$-sets](../../theorems/psi-branches-pseudonormal.md) in the
+Cantor space. At the dominating number $\mathfrak d$, two
 [consistent hypotheses give opposite answers](../../theorems/psi-consistency-cases.md).

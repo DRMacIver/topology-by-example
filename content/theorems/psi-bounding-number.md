@@ -3,6 +3,10 @@ name: 'Pseudonormal Ψ-like spaces up to the bounding number'
 kind: general
 status: lean
 lean: TopologyByExample.PsiPartitions.realizes_of_le
+references:
+  - source: hernandez-hernandez-hrusak-2005-q-sets
+    locator: 'p. 156'
+    note: 'The existence of a λ-set of size 𝔟.'
 ---
 ## Statement
 

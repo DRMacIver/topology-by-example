@@ -32,7 +32,7 @@ terms of a fixed unbounded family.
 
 ## Description
 
-The space is [pseudonormal](../../families/psi-spaces/results/scale-graphs.md)
+The space is [pseudonormal](../../families/psi-spaces/values/pseudonormal.md)
 and has [cardinality $\mathfrak b$](../../families/psi-spaces/results/cardinality.md).
 It [fails pseudocompactness](../../families/psi-spaces/values/not-pseudocompact.md).
 When $\mathfrak b=\mathfrak d$ this gives a

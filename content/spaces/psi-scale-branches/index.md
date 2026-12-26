@@ -28,8 +28,8 @@ function. For example, use the graphs of the
 
 ## Description
 
-The [graph codes form a $\lambda$-set](../../families/psi-spaces/results/scale-branches.md)
-of cardinality $\mathfrak b$. Hence the space is
+The graph codes form a [$\lambda$-set](../../families/psi-spaces/results/codes.md)
+of [cardinality $\mathfrak b$](../../families/psi-spaces/results/scale-branches.md). Hence the space is
 [pseudonormal](../../theorems/psi-branches-pseudonormal.md).
 [Normality](../../theorems/psi-branches-normal.md) and
 [countable paracompactness](../../theorems/psi-branches-delta.md)

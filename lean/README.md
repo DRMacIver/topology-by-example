@@ -2234,7 +2234,10 @@ of closed discrete subspaces to λ-sets. The positive example uses
 `Spaces.PsiScale`. The `Forcing.PsiCohen` files disprove recognition
 of all countable sets by a matrix of size ℵ₂ in the Cohen extension.
 `Axioms.Independence.PsiCohenIndependence` gives the two consistent cases
-for the dominating number.
+for the dominating number. `Spaces.PsiParacompact` and `Spaces.PsiDelta`
+give the countable paracompactness tests, `Spaces.PsiFullTree` treats the
+family of all branches, and `Spaces.PsiDevelopment` and `Spaces.PsiExamples`
+supply the remaining values and the three example spaces.
 
 ## Products of Menger spaces
 

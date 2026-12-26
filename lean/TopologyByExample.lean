@@ -27,6 +27,7 @@ public import TopologyByExample.Axioms.Independence.MeagreCovering
 public import TopologyByExample.Axioms.Independence.NSVTower
 public import TopologyByExample.Axioms.Independence.OCA
 public import TopologyByExample.Axioms.Independence.PFA
+public import TopologyByExample.Axioms.Independence.PsiCohenIndependence
 public import TopologyByExample.Axioms.Independence.SigmaCentred
 public import TopologyByExample.Axioms.Independence.SmallPowerAboveContinuum
 public import TopologyByExample.Axioms.Independence.SmallPrecaliber
@@ -3365,6 +3366,7 @@ public import TopologyByExample.Spaces.PseudoRay
 public import TopologyByExample.Spaces.PseudoTelescope
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PseudocircleAspherical
+public import TopologyByExample.Spaces.PsiExamples
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
 public import TopologyByExample.Spaces.PuncturedBetaNat
 public import TopologyByExample.Spaces.PuncturedContinuumCube

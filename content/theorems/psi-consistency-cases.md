@@ -4,6 +4,9 @@ kind: general
 status: lean
 lean: TopologyByExample.Forcing.PsiCohen.spectrum_cases
 references:
+  - source: hernandez-hernandez-hrusak-2005-q-sets
+    locator: 'pp. 163–164'
+    note: 'The negative answer in the Cohen model, from Miller’s bound on λ-sets.'
   - source: corral-rojas-rodrigues-ronchim-2026-weak-lambda
     locator: 'Corollary 6.6, pp. 18–19 of the preprint'
     note: 'The preprint bounds the larger class of weak λ-sets in this Cohen model by a different argument.'

@@ -3,6 +3,10 @@ name: 'The cardinalities of pseudonormal Ψ-like spaces'
 kind: general
 status: lean
 lean: TopologyByExample.PsiPartitions.realizes_iff
+references:
+  - source: hernandez-hernandez-hrusak-2005-q-sets
+    locator: 'pp. 163–164'
+    note: 'The equivalence with λ-sets, stated for cardinality 𝔡.'
 ---
 ## Statement
 

@@ -26,6 +26,13 @@ Corollary 6.6, bound the size of weak λ-sets by ℵ₁ in the extension by
 ℵ₂ Cohen reals over CH. For TBE-OP-3674 a bound on ordinary λ-sets
 suffices. The Lean argument proves that bound directly.
 
+Hernández-Hernández and Hrušák,
+[*Q-sets and normality of Ψ-spaces*](https://www.matmor.unam.mx/~michael/reprints_files/Q-sets_and_normality.pdf),
+Topology Proc. 29 (2005), pp. 163–164, already answer the question of
+TBE-OP-3674. They reduce it to the existence of a λ-set of size 𝔡 and
+cite Miller, *Special sets of reals*, Theorem 22, for the bound ℵ₁ on
+λ-sets in the Cohen model.
+
 ## The spectrum and the two cases of TBE-OP-3674
 
 In a separable Fréchet–Urysohn Hausdorff space, choose for each member

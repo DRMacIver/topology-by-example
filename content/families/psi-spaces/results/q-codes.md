@@ -3,6 +3,9 @@ name: 'Characteristic functions forming a $Q$-set'
 order: 11
 status: lean
 lean: TopologyByExample.PsiPartitions.Data.qSet
+references:
+  - source: rodrigues-ronchim-szeptycki-2021-special-sets
+    locator: '§1, p. 2 and §4, p. 9 of the preprint'
 ---
 ## Statement
 

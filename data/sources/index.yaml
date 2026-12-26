@@ -2943,6 +2943,7 @@
   publisher: arXiv
   url: https://arxiv.org/abs/2112.09830v1
   notes: >-
+    Published in Comment. Math. Univ. Carolin. 64(1) (2023), 109–126.
     Preprint arXiv:2112.09830v1. Sections 2–4 relate partitioners of
     almost disjoint families to normality, pseudonormality and special
     subsets of the Cantor space. Section 5 recalls the Δ-set criterion
@@ -2957,6 +2958,17 @@
   notes: >-
     Preprint arXiv:2611.11025v1. Corollary 6.6 gives the upper bound ℵ₁
     for weak λ-sets after adding ℵ₂ Cohen reals over a model of CH.
+- id: hernandez-hernandez-hrusak-2005-q-sets
+  kind: reference
+  authors: [Fernando Hernández-Hernández, Michael Hrušák]
+  title: Q-sets and normality of Ψ-spaces
+  year: 2005
+  publisher: Topology Proceedings 29(1), 155–165
+  url: https://www.matmor.unam.mx/~michael/reprints_files/Q-sets_and_normality.pdf
+  notes: >-
+    Pages 163–164 reduce Nyikos's question on a pseudonormal Ψ-space of
+    cardinality 𝔡 to the existence of a λ-set of that size, and cite
+    Miller's Theorem 22 for the bound ℵ₁ in the Cohen model.
 
 - id: rodrigues-2026-almost-disjointness-q-spaces
   kind: reference

@@ -106904,8 +106904,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8 (Nyikos), Problem 9, p. 145",
-      "axioms_or_forcing_note": "van Douwen's Example 3.11 gives a pseudonormal Psi-like space of cardinality b; whether cardinality d can be achieved in ZFC is open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Independent of ZFC: such a space exists when 𝔡 = ℵ₁, and none exists after adding ℵ₂ Cohen reals to a model of CH. In ZFC there is one of cardinality 𝔟.",
+      "status_notes": "Settled as independent of ZFC. The question is equivalent to the existence of a λ-set of reals of cardinality 𝔡. A 𝔟-scale gives an example when 𝔟 = 𝔡, in particular when 𝔡 = ℵ₁. In the Cohen model every λ-set has size at most ℵ₁ while 𝔡 = ℵ₂. The equivalence and the negative answer are in F. Hernández-Hernández and M. Hrušák, Q-sets and normality of Ψ-spaces, Topology Proc. 29 (2005), pp. 163–164, citing A. W. Miller, Special sets of reals (1993), Theorem 22.",
       "rank": 3674,
       "id": "TBE-OP-3674"
     },
