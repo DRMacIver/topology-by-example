@@ -1,12 +1,12 @@
 /-
-Copyright (c) 2026 Deklan Webster. All rights reserved.
+Copyright (c) 2026 Deklan Webster and David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Deklan Webster
+Authors: Deklan Webster, David R. MacIver
 -/
 module
 
 public import TopologyByExample.Spaces.SmallCover.CubeQuotient
-import all TopologyByExample.Spaces.CWDihedralCells
+public import TopologyByExample.Spaces.CWConnectedSumMarked
 
 /-!
 # Cells of the quotient of a cubical space
@@ -18,6 +18,8 @@ gives a finite cell structure.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction
 of Deklan Webster.
+The cell decomposition was exposed separately by Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -127,18 +129,19 @@ theorem rel_of_smul {c c' : Cell adj} {t : Fin c.val.1.card → ℝ} {t' : Fin c
 variable {G}
 
 omit [DecidableEq V] in
-private theorem eq_orbit {x y : Full adj} (h : proj G x = proj G y) :
+/-- Equal quotient points differ by one of the permitted sign changes. -/
+theorem eq_orbit {x y : Full adj} (h : proj G x = proj G y) :
     ∃ g ∈ G, g • x = y := by
   obtain ⟨g, hg⟩ := (MulAction.orbitRel_apply.mp (Quotient.exact h.symm))
   exact ⟨g.val, g.property, hg⟩
 
-omit [DecidableEq V] in
-/-- One cube from each orbit gives a finite cell structure of the quotient. -/
-theorem cwComplexSpace [Finite V] (hf : Free adj G) : CWComplexSpace (Base adj G) := by
+/-- The characteristic disks of the quotient, one for each orbit of cubes. -/
+def decomposition [Finite V] (hf : Free adj G) :
+    CWConnectedSum.Decomposition (Base adj G) (Quotient (cellSetoid (adj := adj) G)) := by
   classical
   have := Fintype.ofFinite V
-  refine ⟨inferInstance, ⟨CWDihedral.assemble (ι := Quotient (cellSetoid (adj := adj) G))
-    (fun i ↦ i.out.val.1.card) (fun i ↦ proj G ∘ i.out.map) (fun i ↦ ?_) (fun i ↦ ?_) ?_ ?_ ?_⟩⟩
+  refine CWConnectedSum.Decomposition.ofDisks
+    (fun i ↦ i.out.val.1.card) (fun i ↦ proj G ∘ i.out.map) (fun i ↦ ?_) (fun i ↦ ?_) ?_ ?_ ?_
   · exact continuous_quot_mk.comp_continuousOn i.out.continuousOn
   · intro t ht t' ht' h
     obtain ⟨g, hg, hh⟩ := eq_orbit h
@@ -220,5 +223,11 @@ theorem cwComplexSpace [Finite V] (hf : Free adj G) : CWComplexSpace (Base adj G
     apply hsub _ hu
     rw [i.out.map_val htc, Cell.fun, dite_eq_left (i.out.val.1.equivFin.symm k).property]
     simpa using hk
+
+omit [DecidableEq V] in
+/-- One cube from each orbit gives a finite cell structure of the quotient. -/
+theorem cwComplexSpace [Finite V] (hf : Free adj G) : CWComplexSpace (Base adj G) := by
+  classical
+  exact (decomposition hf).cw
 
 end TopologyByExample.CubeManifold
