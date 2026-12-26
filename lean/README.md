@@ -2146,6 +2146,11 @@ from γ-covers to ω-covers. Under Menger productivity,
 `MillerConsequencesGamma` gives countable additivity of this selection
 principle for subspaces of separable metrizable spaces.
 
+`Theorems/WeakGrouping.lean` selects large covers in Rothberger spaces
+with countable ω-subcovers and groups large covers into finite intervals
+using the selection principle U_fin(𝒪, Ω). Under CH the sum Luzin set then
+satisfies S₁(Ω, 𝒪_{ω-gp}) but not S₁(Ω, Ω) (`OpenProblems/Resolved/WeaklyGroupableLuzin`).
+
 ## Proper forcing and the Laver model
 
 `Forcing/Proper/CountableCover` proves countable covering for proper forcing.
@@ -2925,6 +2930,11 @@ ccc poset has an uncountable centred subfamily, and `SzentmiklossyFirstCountable
 for Szentmiklóssy's theorem: under `MA(ℵ₁)` a regular hereditarily Lindelöf first-countable space
 (in particular one with a point-countable base) is separable.
 
+`Theorems/LocallyCountableClopens.lean` gives a clopen base in a regular
+locally countable space. `Theorems/LocallyCountableCube.lean` maps an uncountable
+locally countable zero-dimensional space into a Boolean cube so that adjoining
+the origin yields a Lindelöf space with a non-Gδ point.
+
 `Theorems/MrowkaBoundingNonEmbedding.lean` proves the Bardyla–Nyikos–Zdomskyy example: an almost disjoint
 family on `ℕ` (the columns and the graphs of a prefix-coded unbounded family) whose Mrówka space has
 weight at most `𝔟` and embeds in no Hausdorff first-countable countably compact space.
@@ -3447,6 +3457,8 @@ metacompact separation ladder.
 requiring the removed set to be closed or nonempty, and proves its basic
 implications and homeomorphism invariance. `Theorems/PolishBiconnectedDispersion`
 proves that every Polish biconnected space has this property.
+`Theorems/GoSpaceDispersion` produces a countable dispersion set in
+every separable generalized ordered space.
 `Theorems/CdhInterpolation` moves countable sets into prescribed dense sets
 in second-countable CDH spaces. It gives dispersion sets and, in the nontrivial
 biconnected Polish case, closed separators inside every dense set. It also proves
@@ -3625,6 +3637,11 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 - `Theorems/HomeomorphismGroupSums.lean`: a preconnected summand lacking a clopen-hereditary
   property of the other summand is invariant under every homeomorphism of the sum, so the group
   splits; `Theorems/HomeomorphismGroupSums/Records.lean` states the resulting transfers.
+- `Operators/CofinitePointTests.lean` and `Operators/CofinitePointDimension.lean`
+  treat k₃, the Rothberger game and covering dimension in cofinite-point extensions.
+  `Theorems/CofinitePointHomology.lean` detects nonzero first homology using an
+  ordered chart. `Theorems/OpenSphere.lean` shows that a T₁ space containing
+  an open sphere of dimension at least two cannot be aspherical.
 - `Operators/CofinitePointHomeoTransfers.lean`: in the cofinite-point extension of an infinite
   Hausdorff space without isolated points, the added point is fixed, so the homeomorphism groups
   agree; `…/Records.lean` states the transfers.
