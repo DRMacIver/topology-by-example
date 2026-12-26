@@ -14,8 +14,9 @@ import TopologyByExample.Operators.CofinitePointGames
 /-!
 # Compact Hausdorff tests, selection and paths
 
-Two cofinite points over countably many lines give the witnesses for
-TBE-OP-11376 and TBE-OP-11481.
+Two cofinite points over countably many lines give further witnesses for
+TBE-OP-11376 and TBE-OP-11481. The recorded solutions use a single
+cofinite point.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

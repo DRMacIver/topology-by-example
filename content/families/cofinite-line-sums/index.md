@@ -20,8 +20,11 @@ forms:
 Take one copy of the real line for each element of an infinite discrete
 space $D$. Adjoin two points $p$ and $q$ to $D\times\mathbb R$. A set is
 open if its trace on each line is open and, whenever it contains $p$ or
-$q$, its complement is finite. This is the result of applying the
-[cofinite-point extension](../../operators/cofinite-point.md) twice, first adding $p$ and then $q$.
+$q$, its complement is finite. This is the
+[double cofinite-point extension](../../operators/double-cofinite-point.md)
+of $D\times\mathbb R$: apply the
+[cofinite-point extension](../../operators/cofinite-point.md) twice, first
+adding $p$ and then $q$.
 
 ## Description
 
@@ -29,7 +32,7 @@ Either extra point can join the lines. An injective path along a line
 can end at $p$ instead of its usual endpoint, since near the end it
 avoids any prescribed finite set. The resulting space is
 [injectively path connected](values/injectively-path-connected.md),
-but [no embedded arc starts at the outer point](values/not-arc-connected.md).
+but [no embedded arc starts at $q$](values/not-arc-connected.md).
 
 The two ways of passing between lines give loops. Travel from one line
 to another through $p$ and return through $q$. The two open sets obtained

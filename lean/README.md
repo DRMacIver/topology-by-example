@@ -1717,6 +1717,11 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Axioms/TowerNumber.lean`: the tower number `𝔱` (`towerNumber`, with the
   ordinal `towerLength`): `ℵ₁ ≤ 𝔱 ≤ 𝔠`, `𝔱` is regular, and the continuum hypothesis implies
   `𝔱 = ℵ₁`. The axiom `𝔱 = ℵ₁` is stated as `towerNumber = Cardinal.aleph 1`.
+- `TopologyByExample/Theorems/SeparableCompressionSum.lean`: a submetrizable space has a separable
+  metrizable compression if it has density at most continuum, or if it has no closed discrete subset
+  of size continuum. A disjoint sum has one exactly when both summands do.
+  `TopologyByExample/Theorems/WeaklyLindelofCompression.lean` proves the same for weakly Lindelöf and
+  for pseudocompact submetrizable spaces.
 - Batch 3 of grid completion, `TopologyByExample/Theorems/`: `Submetrizable.lean` (submetrizable
   spaces are functionally Hausdorff), `ClosedDiscreteContinuum.lean` (Jones's lemma for a closed
   discrete set of cardinality `𝔠`), `Dowker.lean` (Ishikawa's characterisation; perfectly normal
@@ -2087,10 +2092,6 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/CWSubmetrizable.lean`: every CW-complex is
   submetrizable, by a continuous injection into a normed space built by recursion
   on the dimension of the cells.
-- `Theorems/SeparableCompressionSum` gives a disjoint sum criterion for
-  separable metrizable compressions and constructs them from bounds on
-  density or closed discrete sets. `Theorems/WeaklyLindelofCompression`
-  treats weakly Lindelöf and pseudocompact spaces.
 - Compact connected CW-complexes: general results.
   - `TopologyByExample/Theorems/OrderRealizationCW.lean`: the geometric realization of a finite
     poset (`McCord.Realization`) is a finite CW-complex, one cell per chain.
@@ -2735,6 +2736,12 @@ game on a cofinite-point extension. `Spaces.CofiniteLineSums`
 uses two extensions of a sum of lines. `CofiniteLineHomology` and
 `CofiniteLineLoops` compute consequences of the two open charts, using
 `Theorems.TwoChartHolonomy` for the [countable group quotients](../content/families/cofinite-line-sums/results/countable-quotients.md).
+`Operators.CofinitePointPaths` treats injective paths and arcs,
+`CofinitePointCovers` countable networks and hereditary paracompactness,
+and `CofinitePointNeighborhoods` the neighbourhood game.
+`CofinitePointDouble` and `CofinitePointSymmetry` give the two open charts
+and the exchange of the added points. The remaining `Spaces.CofiniteLine*`
+modules prove the property values.
 
 ## Complete Erdős space
 
