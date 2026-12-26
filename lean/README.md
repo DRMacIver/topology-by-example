@@ -145,6 +145,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   both extensions and the one-point compactification. `IndiscreteDenseSets`
   treats indiscrete fibres. `DenseSetExamples` and `SubmaximalStars` give
   examples among almost disjoint families and finite stars.
+  `Theorems/VolterraSpaces`, `LocalVolterra` and `VolterraInducing` study
+  intersections of dense Gδ sets, almost P-spaces and the two Volterra
+  properties. The `Operators/Volterra*` modules treat sums, products, powers,
+  extensions, indiscrete fibres and the one-point compactification.
+  `Theorems/StrongFrechetUrysohn` and `FrechetAlpha` characterise the strong
+  and strict Fréchet–Urysohn properties by sequence selection. `FrechetCompact`,
+  `FrechetProductConverse` and `Operators/FrechetSelectionProducts` relate them
+  to countable compactness, products and topological groups.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density

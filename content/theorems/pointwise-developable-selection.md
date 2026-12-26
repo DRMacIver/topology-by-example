@@ -1,8 +1,12 @@
 ---
 name: Strict Fréchet–Urysohn selection for developable targets
-kind: general
-concerns:
-  properties: [developable, frechet-urysohn, omega-lindelof]
+kind: transfer
+operator: pointwise-function-space
+clauses:
+  - [~arg1.gamma-space, ~arg2.developable, result.strictly-frechet-urysohn]
+lean_proof: >-
+  fun h _ ↦ TopologyByExample.PointwiseFunctionSpace.strict_of_gerlitsNagy
+    (TopologyByExample.SelectionPrinciples.selectionS1_of_omegaGamma h)
 status: lean
 lean: TopologyByExample.PointwiseFunctionSpace.strict_of_gerlitsNagy
 ---

@@ -1409,6 +1409,7 @@ public import TopologyByExample.Operators.DyadicStepFunctions
 public import TopologyByExample.Operators.DyadicStepFunctionsProperties
 public import TopologyByExample.Operators.ErdosFan
 public import TopologyByExample.Operators.FenceEnvelope
+public import TopologyByExample.Operators.FrechetSelectionProducts
 public import TopologyByExample.Operators.GapTransfers
 public import TopologyByExample.Operators.HClosedEnvelope
 public import TopologyByExample.Operators.HClosedEnvelopeD
@@ -1460,6 +1461,10 @@ public import TopologyByExample.Operators.SumWellBased
 public import TopologyByExample.Operators.TiltedKnasterBouquet
 public import TopologyByExample.Operators.TwoPoleTransfers
 public import TopologyByExample.Operators.UniformAttachment
+public import TopologyByExample.Operators.VolterraExtensions
+public import TopologyByExample.Operators.VolterraFibres
+public import TopologyByExample.Operators.VolterraOnePoint
+public import TopologyByExample.Operators.VolterraProducts
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Operators.WedgeAt
 public import TopologyByExample.Operators.WedgeAtHomeomorph
@@ -1735,6 +1740,10 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.DuplicateLocallyConnected
 public import TopologyByExample.Theorems.FeebleCompactness
 public import TopologyByExample.Theorems.FeebleDenseSets
+public import TopologyByExample.Theorems.FrechetAlpha
+public import TopologyByExample.Theorems.FrechetCompact
+public import TopologyByExample.Theorems.FrechetProductConverse
+public import TopologyByExample.Theorems.FrechetSelectionExamples
 public import TopologyByExample.Theorems.FreeTopologicalGroupValues
 public import TopologyByExample.Theorems.FunctionSpaceSelection
 public import TopologyByExample.Theorems.GDeltaTransfers
@@ -1749,6 +1758,7 @@ public import TopologyByExample.Theorems.LayerBases
 public import TopologyByExample.Theorems.LayerOrders
 public import TopologyByExample.Theorems.LayerSelection
 public import TopologyByExample.Theorems.LayeredTopology
+public import TopologyByExample.Theorems.LocalVolterra
 public import TopologyByExample.Theorems.MetacompactRegularity
 public import TopologyByExample.Theorems.MetacompactRetracts
 public import TopologyByExample.Theorems.NodecCompactSets
@@ -3195,6 +3205,7 @@ public import TopologyByExample.Theorems.PathDevelopmentRoutes
 public import TopologyByExample.Theorems.PathDevelopmentTrans
 public import TopologyByExample.Theorems.PerfectFundamentalGroups
 public import TopologyByExample.Theorems.PerfectPartialLifts
+public import TopologyByExample.Theorems.StrongFrechetUrysohn
 public import TopologyByExample.Theorems.SubcontinuumMaps
 public import TopologyByExample.Theorems.SubmaximalFiltered
 public import TopologyByExample.Theorems.SubmaximalPaths
@@ -4582,6 +4593,8 @@ public import TopologyByExample.Theorems.UniformBridgeSize
 public import TopologyByExample.Theorems.UniformUltrafilterDoubledExtra
 public import TopologyByExample.Theorems.UniformConeReflections
 public import TopologyByExample.Theorems.UnitCommutativity
+public import TopologyByExample.Theorems.VolterraInducing
+public import TopologyByExample.Theorems.VolterraSpaces
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WFiltered
 public import TopologyByExample.Theorems.WSpaceTransfers

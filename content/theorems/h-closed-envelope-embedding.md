@@ -15,6 +15,6 @@ $x\mapsto(\eta(x),\infty)$ is a closed embedding of $X$ into its
 ## Proof
 
 The map $x\mapsto(\eta(x),\infty)$ embeds $X$ in the ordinary product,
-since the Stone–Čech map $\eta$ embeds every Tychonoff space. The refinement
-declares precisely the complement of the image open, leaving the induced
-topology on the image unchanged. Thus $X$ is a closed subspace. $\blacksquare$
+since the Stone–Čech map $\eta$ embeds every Tychonoff space. The product
+topology together with the complement of this image generates the refined
+topology. Thus the subspace topology on the image is unchanged. Hence $X$ is a closed subspace. $\blacksquare$

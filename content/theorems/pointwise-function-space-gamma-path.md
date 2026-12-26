@@ -23,7 +23,7 @@ $\mathcal U$ of $X$. The constant $a$ lies in the closure of the functions
 equal to $b$ outside some $U\in\mathcal U$. Indeed, given a finite set
 $F\subseteq X$, take $U$ containing $F$. Complete regularity gives a continuous
 map to $[0,1]$ equal to zero on $F$ and one off $U$, by taking a finite
-minimum. Compose with the path.
+minimum. For $F=\varnothing$ use the constant one. Compose with the path.
 
 Choose a sequence of such functions converging pointwise to $a$ and
 corresponding members $U_n$. Since $Y\setminus\{b\}$ is open, each point

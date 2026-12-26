@@ -81,11 +81,13 @@ TOPICS = [
         sigma-space regular-hausdorff
     """),
     ("sequences", "Sequences and tightness", """
-        first-countable w-space frechet-urysohn weakly-first-countable sequential countable-tightness
+        first-countable w-space strictly-frechet-urysohn strongly-frechet-urysohn frechet-urysohn
+        weakly-first-countable sequential countable-tightness
         well-based radial pseudoradial countable-pi-character countable-pi-weight second-countable
     """),
     ("alpha", "Convergence of sequences", """
         first-countable w-space alpha-1 alpha-1-5 alpha-2 alpha-3 alpha-4 well-based p-space
+        strictly-frechet-urysohn strongly-frechet-urysohn frechet-urysohn
         locally-orderable go-space ordinal-space
     """),
     ("k-spaces", "Compactly generated spaces", """
@@ -100,6 +102,10 @@ TOPICS = [
     ("diagonal", "Diagonals and submetrizability", """
         metrizable separable-compression submetrizable functionally-hausdorff urysohn t2
         gdelta-diagonal gdelta-points t1 strongly-kc kc-space gdelta-space r0
+    """),
+    ("volterra", "Dense intersections", """
+        p-space almost-p-space volterra weakly-volterra baire second-category
+        dense-isolated-points countable-sets-closed gdelta-points has-isolated-point resolvable
     """),
     ("completeness", "Completeness and category", """
         polish completely-metrizable metrizable separable cech-complete tychonoff-space

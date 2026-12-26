@@ -23,6 +23,8 @@ A tuple records a finite set of points. Making choices that cover the whole tupl
 connects finite powers with selection from $\omega$-covers. The precise criterion is the
 conjunction of [ω-Menger selection](../theorems/omega-hurewicz-implies-omega-menger.md)
 and [groupable ω-subcovers](../theorems/hurewicz-powers-groupable.md).
+The former supplies the [ω-Lindelöf property](../theorems/omega-menger-implies-omega-lindelof.md)
+used in the groupability criterion.
 [Together they suffice](../theorems/groupable-omega-menger-implies-omega-hurewicz.md)
 because a finite box inside a union of open sets can be enlarged a little in each coordinate.
 The [Gerlits–Nagy γ property](../theorems/gamma-space-implies-omega-hurewicz.md)

@@ -1,4 +1,5 @@
 almost-lindelof
+almost-p-space
 delta-space
 dense-isolated-points
 feebly-compact
@@ -10,5 +11,9 @@ omega-hurewicz
 quasi-h-closed
 quasi-regular
 resolvable
+strictly-frechet-urysohn
+strongly-frechet-urysohn
 submaximal
 t-half
+volterra
+weakly-volterra
