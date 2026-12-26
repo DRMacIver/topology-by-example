@@ -49,7 +49,8 @@ $L_a=\{[a,s]:s\in\mathbb R\}$ for $a\in A$. The resulting open subspace
 $$
 P_A=H\cup\bigcup_{a\in A}L_a
 $$
-is the **partially Prüferised half-plane** with set of centres $A$.
+is the **partially Prüferised half-plane**, or *Prüfer surface*, with
+set of centres $A$. For $A=\mathbb R$ it is the whole Prüfer half-plane.
 For each $a\in A$ the map
 $$
 \varphi_a(s,y)=

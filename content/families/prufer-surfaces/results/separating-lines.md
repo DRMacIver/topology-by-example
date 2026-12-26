@@ -34,5 +34,5 @@ would force $a\in V_n$ while $m\le n$ would force $b\in U_m$.
 Thus taking the union on each side gives the required separation.
 
 *If the lines have disjoint open neighbourhoods.* Restrict to the
-points of direction zero and apply the [vertical test](vertical-test.md)
-in each direction. $\blacksquare$
+points $[a,0]$ and apply the [vertical test](vertical-test.md) to $S$
+and to $A\setminus S$. $\blacksquare$

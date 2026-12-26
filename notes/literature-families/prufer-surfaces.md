@@ -25,7 +25,7 @@ a relative $G_\delta$. Conversely, split the centres into the
 countable set met by the smaller closed set and the rest. Both parts
 are relatively $F_\sigma$. Give each centre a radius small enough to
 avoid the opposite closed piece of the same stage. Under the curve
-$(x-a)^2<y$ with the height cut off at the square of this radius,
+$4(x-a)^2<y$ with the height cut off at the square of this radius,
 the resulting open neighbourhoods of opposite families of boundary
 lines miss one another. The surface over the countable part is
 second countable and regular. To handle interior points, thicken them
