@@ -18,5 +18,6 @@ notes: >-
   many components, since otherwise an alternating bounded function
   could not extend continuously at infinity. Choose each A_n larger
   than the preceding compactified components and infinity together.
-  This gives a counterexample at a singular cardinal and leaves
-  the regular cardinal case undecided.
+  The method covers uncountable strong limit cardinals of countable
+  cofinality. Other cardinals, including all uncountable regular ones,
+  are left undecided.
