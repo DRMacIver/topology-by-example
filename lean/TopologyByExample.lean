@@ -3895,6 +3895,8 @@ public import TopologyByExample.Theorems.CWLefschetz
 public import TopologyByExample.Theorems.CWMonotoneNormal
 public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CWSubmetrizable
+public import TopologyByExample.Theorems.SeparableCompressionSum
+public import TopologyByExample.Theorems.WeaklyLindelofCompression
 public import TopologyByExample.Theorems.CWSums
 public import TopologyByExample.Theorems.CWTorsion
 public import TopologyByExample.Theorems.CWTorus
