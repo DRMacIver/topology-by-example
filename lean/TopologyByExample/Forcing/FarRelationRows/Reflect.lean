@@ -267,126 +267,18 @@ theorem exists_stage_splittingFar (hAll : AllPic S) (hCH : CHIn M.carrier) {R : 
             (powersetIn (stage hG hα).carrier ZFSet.omega) ∧
         IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' ∧
         IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' := by
-  let N := (finalModel hG).carrier
-  let κ := aleph2In M.carrier
-  have hκo : ZFSet.IsOrdinal κ := isOrdinal_aleph2In
-  have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hωN : ZFSet.omega.{u} ∈ N := omega_mem
-  let P := powersetIn N ZFSet.omega
-  have hP : P ∈ N := powersetIn_mem hωN
-  let A (x β : ZFSet.{u}) := Appears S G ZFSet.omega x β
-  have hA : Definable2 N A := appears_def hG hω
-  have hAm {x β β' : ZFSet.{u}} (h : β ⊆ β') (h' : A x β) : A x β' := Appears.mono h' h
-  have hAe {x : ZFSet.{u}} (hx : x ∈ P) : ∃ β ∈ κ, A x β :=
-    let ⟨h, h'⟩ := (mem_powersetIn hωN).mp hx
-    appears hG hAll hCH hω (hasInjectionIn_refl hω) h h'
-  -- The witnesses for the two properties.
-  let T₁ (a b y : ZFSet.{u}) := ZFSet.pair a b ∈ R → ∃ C ∈ P, A C y ∧ ZFSet.pair a C ∈ R ∧
-    ∃ D ∈ P, (∀ n ∈ ZFSet.omega, n ∈ D ↔ n ∉ C) ∧ ZFSet.pair D b ∈ R
-  let T₂ (c y : ZFSet.{u}) := (∀ k ∈ ZFSet.omega, ∃ n ∈ c, k ∈ n) → ∃ a ∈ P, ∃ b ∈ P,
-    (A a y ∧ A b y) ∧ ZFSet.pair a b ∈ R ∧ (∀ k ∈ ZFSet.omega, ∃ n ∈ c, k ∈ n ∧ n ∈ a) ∧
-      ∀ k ∈ ZFSet.omega, ∃ n ∈ c, k ∈ n ∧ n ∈ b
-  have hT₁ : Definable3 N T₁ := by zfdef [hA]
-  have hT₂ : Definable2 N T₂ := by zfdef [hA]
-  have hm₁ (a b y y' : ZFSet.{u}) (h : y ⊆ y') (h' : T₁ a b y) : T₁ a b y' := fun hab ↦
-    let ⟨C, hC, hCy, h'⟩ := h' hab; ⟨C, hC, hAm h hCy, h'⟩
-  have hm₂ (c y y' : ZFSet.{u}) (h : y ⊆ y') (h' : T₂ c y) : T₂ c y' := fun hc ↦
-    let ⟨a, ha, b, hb, ⟨hay, hby⟩, h'⟩ := h' hc; ⟨a, ha, b, hb, ⟨hAm h hay, hAm h hby⟩, h'⟩
-  have he₁ (a) (ha : a ∈ P) (b) (hb : b ∈ P) : ∃ y ∈ κ, T₁ a b y := by
-    by_cases hab : ZFSet.pair a b ∈ R
-    · obtain ⟨C, hC, h⟩ := hF.2.2.2.2 a ha b hb hab
-      obtain ⟨y, hy, hCy⟩ := hAe hC
-      exact ⟨y, hy, fun _ ↦ ⟨C, hC, hCy, h⟩⟩
-    · obtain ⟨y, hy, -⟩ := hAe ha
-      exact ⟨y, hy, fun h ↦ (hab h).elim⟩
-  have he₂ (c) (hc : c ∈ P) : ∃ y ∈ κ, T₂ c y := by
-    by_cases hcu : ∀ k ∈ ZFSet.omega, ∃ n ∈ c, k ∈ n
-    · obtain ⟨a, ha, b, hb, h⟩ := hsp c hc hcu
-      obtain ⟨y, hy, hay, hby⟩ := exists_and_of_mono hκo (fun y _ y' _ h h' ↦ hAm h h')
-        (fun y _ y' _ h h' ↦ hAm h h') (hAe ha) (hAe hb)
-      exact ⟨y, hy, fun _ ↦ ⟨a, ha, b, hb, ⟨hay, hby⟩, h⟩⟩
-    · obtain ⟨y, hy, -⟩ := hAe hc
-      exact ⟨y, hy, fun h ↦ (hcu h).elim⟩
-  let Q₁ (ρ y : ZFSet.{u}) := ∀ a ∈ P, A a ρ → ∀ b ∈ P, A b ρ → T₁ a b y
-  let Q₂ (ρ y : ZFSet.{u}) := ∀ c ∈ P, A c ρ → T₂ c y
-  have hQ₁ (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, Q₁ ρ y := by
-    have hρN : ρ ∈ N := ground_subset hG (trans aleph2In_mem hρ)
-    refine exists_bound_reals hG hAll hCH (T := fun a y ↦ a ∈ P → ∀ b ∈ P, A b ρ → T₁ a b y)
-      (by zfdef [hA, hT₁]) (fun a y y' h h' ha b hb hbρ ↦ hm₁ a b y y' h (h' ha b hb hbρ))
-      (fun a ha ↦ ?_) hρ |>.imp fun y h ↦ ⟨h.1, fun a ha haρ ↦ h.2 a ha haρ ha⟩
-    have haN := trans hP ha
-    obtain ⟨y, hy, h⟩ := exists_bound_reals hG hAll hCH (T := T₁ a) (by zfdef [hT₁]) (hm₁ a)
-      (he₁ a ha) hρ
-    exact ⟨y, hy, fun _ ↦ h⟩
-  have hQ₂ (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, Q₂ ρ y := exists_bound_reals hG hAll hCH hT₂ hm₂ he₂ hρ
-  obtain ⟨α, hα, hαb, hαc, R', hR'V, hαR⟩ := exists_stage_relation hG hAll hCH hR hRs
-    (fun ρ y ↦ Q₁ ρ y ∧ Q₂ ρ y)
-    (by unfold Q₁ Q₂; zfdef [hA, hT₁, hT₂])
-    (fun ρ hρ ↦ exists_and_of_mono hκo
-      (fun y _ y' _ h h' a ha haρ b hb hbρ ↦ hm₁ a b y y' h (h' a ha haρ b hb hbρ))
-      (fun y _ y' _ h h' c hc hcρ ↦ hm₂ c y y' h (h' c hc hcρ)) (hQ₁ ρ hρ) (hQ₂ ρ hρ))
-    fun ρ _ y _ y' _ h h' ↦ ⟨fun a ha haρ b hb hbρ ↦ hm₁ a b y y' h (h'.1 a ha haρ b hb hbρ),
-      fun c hc hcρ ↦ hm₂ c y y' h (h'.2 c hc hcρ)⟩
-  refine ⟨α, hα, hαb, R', hR'V, fun z hz ↦ ((hαR z).mp hz).1, fun z hz ↦ ?_, ?_⟩
-  · obtain ⟨hzR, hzV⟩ := (hαR z).mp hz
-    obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hRs hzR)
-    have haV : a ∈ (stage hG hα).carrier := trans (trans hzV (by simp [ZFSet.pair] :
-      ({a} : ZFSet.{u}) ∈ ZFSet.pair a b)) (ZFSet.mem_singleton.mpr rfl)
-    have hbV : b ∈ (stage hG hα).carrier := trans (trans hzV (by simp [ZFSet.pair] :
-      ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b)) (by simp)
-    exact ZFSet.pair_mem_prod.mpr
-      ⟨(mem_powersetIn omega_mem).mpr ⟨haV, ((mem_powersetIn omega_mem).mp ha).2⟩,
-        (mem_powersetIn omega_mem).mpr ⟨hbV, ((mem_powersetIn omega_mem).mp hb).2⟩⟩
-  let V := (stage hG hα).carrier
-  have hαo := hκo.mem hα
-  have hωV : ZFSet.omega.{u} ∈ V := omega_mem
-  have hup {a : ZFSet.{u}} (ha : a ∈ powersetIn V ZFSet.omega) : a ∈ P :=
-    let ⟨h, h'⟩ := (mem_powersetIn hωV).mp ha
-    (mem_powersetIn hωN).mpr ⟨stage_subset hG hα h, h'⟩
-  have hdown {a : ZFSet.{u}} (ha : a ∈ P) (h : A a α) : a ∈ powersetIn V ZFSet.omega :=
-    have hs := ((mem_powersetIn hωN).mp ha).2
-    (mem_powersetIn hωV).mpr ⟨(appears_iff hG hα hω hs).mp h, hs⟩
-  have hR' {a b : ZFSet.{u}} (ha : a ∈ powersetIn V ZFSet.omega)
-      (hb : b ∈ powersetIn V ZFSet.omega) : ZFSet.pair a b ∈ R' ↔ ZFSet.pair a b ∈ R :=
-    (hαR _).trans (and_iff_left (TransitiveModel.pair_mem ((mem_powersetIn hωV).mp ha).1
-      ((mem_powersetIn hωV).mp hb).1))
-  have hearly {a : ZFSet.{u}} (ha : a ∈ powersetIn V ZFSet.omega) : ∃ β ∈ α, A a β := by
-    obtain ⟨haV, has⟩ := (mem_powersetIn hωV).mp ha
-    exact earlier hG (hκo.isTransitive _ hα) hαo (trans aleph2In_mem hα) hαb hω
-      (hasInjectionIn_refl hω) (stage_subset hG hα haV) has ((appears_iff hG hα hω has).mpr haV)
-  obtain ⟨h1, h2, h3, h4, h5⟩ := hF
-  refine ⟨⟨fun a ha b hb h ↦ (hR' hb ha).mpr (h1 a (hup ha) b (hup hb) ((hR' ha hb).mp h)),
-    fun a ha b hb h ↦ h2 a (hup ha) b (hup hb) ((hR' ha hb).mp h),
-    fun a ha a' ha' b hb haa h ↦ (hR' ha hb).mpr
-      (h3 a (hup ha) a' (hup ha') b (hup hb) haa ((hR' ha' hb).mp h)),
-    fun a ha a' ha' b hb c hc he h h' ↦ (hR' hc hb).mpr (h4 a (hup ha) a' (hup ha') b (hup hb) c
-      (hup hc) he ((hR' ha hb).mp h) ((hR' ha' hb).mp h')), fun a ha b hb h ↦ ?_⟩,
-    fun c hc hcu ↦ ?_⟩
-  · obtain ⟨β, hβ, haβ⟩ := hearly ha
-    obtain ⟨β', hβ', hbβ⟩ := hearly hb
-    obtain ⟨δ, hδ, hβδ, hβδ'⟩ := exists_larger hαo hβ hβ'
-    obtain ⟨γ, hγ, hδγ, hQ, -⟩ := hαc δ hδ
-    have hin {x} (h : x ∈ insert δ δ) : x ⊆ γ := by
-      rcases ZFSet.mem_insert_iff.mp h with rfl | h
-      · exact (hαo.mem hγ).isTransitive _ hδγ
-      · exact (hαo.mem hγ).isTransitive _ ((hαo.mem hγ).isTransitive _ hδγ h)
-    obtain ⟨C, hC, hCα, haC, D, hD, hCD, hDb⟩ := hQ a (hup ha) (hAm (hin hβδ) haβ) b (hup hb)
-      (hAm (hin hβδ') hbβ) ((hR' ha hb).mp h)
-    have hCV := hdown hC hCα
-    have hDV : D ∈ powersetIn V ZFSet.omega := by
-      have he : D = ZFSet.omega \ C := by
-        ext n
-        rw [ZFSet.mem_sdiff]
-        exact ⟨fun hn ↦ have h := ((mem_powersetIn hωN).mp hD).2 hn; ⟨h, (hCD n h).mp hn⟩,
-          fun ⟨hn, h⟩ ↦ (hCD n hn).mpr h⟩
-      exact (mem_powersetIn hωV).mpr ⟨he ▸ sdiff_mem hωV ((mem_powersetIn hωV).mp hCV).1,
-        ((mem_powersetIn hωN).mp hD).2⟩
-    exact ⟨C, hCV, (hR' ha hCV).mpr haC, D, hDV, hCD, (hR' hDV hb).mpr hDb⟩
-  · obtain ⟨β, hβ, hcβ⟩ := hearly hc
-    obtain ⟨γ, hγ, hβγ, -, hQ⟩ := hαc β hβ
-    obtain ⟨a, ha, b, hb, ⟨haα, hbα⟩, hab, h⟩ := hQ c (hup hc)
-      (hAm ((hαo.mem hγ).isTransitive _ hβγ) hcβ) hcu
-    exact ⟨a, hdown ha haα, b, hdown hb hbα, (hR' (hdown ha haα) (hdown hb hbα)).mpr hab, h⟩
+  obtain ⟨α, hα, hαb, ⟨R', hR'V, hαR⟩, h⟩ := exists_stage_far_of_closed hG hAll hCH hR hF hsp
+    (exists_stage_relation hG hAll hCH hR hRs)
+  refine ⟨α, hα, hαb, R', hR'V, fun z hz ↦ ((hαR z).mp hz).1, fun z hz ↦ ?_, h R' hαR⟩
+  obtain ⟨hzR, hzV⟩ := (hαR z).mp hz
+  obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hRs hzR)
+  have haV : a ∈ (stage hG hα).carrier := trans (trans hzV (by simp [ZFSet.pair] :
+    ({a} : ZFSet.{u}) ∈ ZFSet.pair a b)) (ZFSet.mem_singleton.mpr rfl)
+  have hbV : b ∈ (stage hG hα).carrier := trans (trans hzV (by simp [ZFSet.pair] :
+    ({a, b} : ZFSet.{u}) ∈ ZFSet.pair a b)) (by simp)
+  exact ZFSet.pair_mem_prod.mpr
+    ⟨(mem_powersetIn omega_mem).mpr ⟨haV, ((mem_powersetIn omega_mem).mp ha).2⟩,
+      (mem_powersetIn omega_mem).mpr ⟨hbV, ((mem_powersetIn omega_mem).mp hb).2⟩⟩
 
 /-! ### Free sequences in the last model -/
 
@@ -402,31 +294,11 @@ theorem splittingFarHasFreeSequenceIn_of_stages (hAll : AllPic S) (hCH : CHIn M.
         IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R →
           HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier R) :
     SplittingFarHasFreeSequenceIn (finalModel hG).carrier := by
-  intro R₀ hR₀ hF₀ hsp₀
-  -- We may assume that the relation only contains pairs of sets of natural numbers.
-  let P := powersetIn (finalModel hG).carrier ZFSet.omega
-  have hP : P ∈ (finalModel hG).carrier := powersetIn_mem omega_mem
-  let R := R₀ ∩ ZFSet.prod P P
-  have hR : R ∈ (finalModel hG).carrier := inter_mem hR₀ (prod_mem hP hP)
-  have hRi {a b : ZFSet.{u}} (ha : a ∈ P) (hb : b ∈ P) :
-      ZFSet.pair a b ∈ R ↔ ZFSet.pair a b ∈ R₀ :=
-    ZFSet.mem_inter.trans (and_iff_left (ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩))
-  have hF : IsFarOn ZFSet.omega P R := by
-    obtain ⟨h1, h2, h3, h4, h5⟩ := hF₀
-    refine ⟨fun a ha b hb h ↦ (hRi hb ha).mpr (h1 a ha b hb ((hRi ha hb).mp h)),
-      fun a ha b hb h ↦ h2 a ha b hb ((hRi ha hb).mp h),
-      fun a ha a' ha' b hb hs h ↦ (hRi ha hb).mpr (h3 a ha a' ha' b hb hs ((hRi ha' hb).mp h)),
-      fun a ha a' ha' b hb c hc he h h' ↦ (hRi hc hb).mpr
-        (h4 a ha a' ha' b hb c hc he ((hRi ha hb).mp h) ((hRi ha' hb).mp h')), fun a ha b hb h ↦ ?_⟩
-    obtain ⟨c, hc, h, d, hd, hcd, h'⟩ := h5 a ha b hb ((hRi ha hb).mp h)
-    exact ⟨c, hc, (hRi ha hc).mpr h, d, hd, hcd, (hRi hd hb).mpr h'⟩
-  have hsp : IsSplittingFarOn ZFSet.omega P R := fun b hb hi ↦
-    let ⟨a, ha, a', ha', h, h'⟩ := hsp₀ b hb hi
-    ⟨a, ha, a', ha', (hRi ha ha').mpr h, h'⟩
-  obtain ⟨α, hα, hb, R', hR', hRR, hsub, hF', hsp'⟩ := exists_stage_splittingFar hG hAll hCH hR
-    (fun z hz ↦ (ZFSet.mem_inter.mp hz).2) hF hsp
+  refine splittingFarHasFreeSequenceIn_of_subset fun R hR hRs hF hsp ↦ ?_
+  obtain ⟨α, hα, hb, R', hR', hRR, hsub, hF', hsp'⟩ :=
+    exists_stage_splittingFar hG hAll hCH hR hRs hF hsp
   have hVN := stage_subset hG hα
   exact (h α hα hb R' hR' hsub hF' hsp').lift hVN hVN (fun _ h ↦ h)
-    (stage_aleph1In_eq hG hAll hα) (hRR.trans fun z hz ↦ (ZFSet.mem_inter.mp hz).1)
+    (stage_aleph1In_eq hG hAll hα) hRR
 
 end TopologyByExample.Forcing.StageReflect
