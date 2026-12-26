@@ -1,8 +1,7 @@
 """The product of two copies of the ordinary theory, coupled by one inclusion.
 
 Keep the query transfers first, including their original names and proof terms.
-The extra lists are the mathematical arguments in notes/subspaces. They are
-experimental, not additions to the canonical theory.
+The remaining implications have separate arguments in notes/subspaces.
 """
 from __future__ import annotations
 
@@ -10,15 +9,6 @@ from ..pair_coverage import Theory
 from ..query_relations import RELATIONAL_TRANSFERS
 from . import REL
 
-# These lists supplement the rules compiled by the query engine.
-OPEN = """
-locally-arc-connected locally-contractible locally-simply-connected
-locally-euclidean locally-euclidean-half-space locally-n-euclidean locally-n-euclidean-half-space
-locally-one-euclidean locally-half-line locally-orderable
-strongly-choquet
-semi-hausdorff countable-pi-character countable-pi-weight
-c-space b-space
-""".split()
 
 def qualifiers(record):
     """Translate true flags only. In old KBs false means *unrequested*."""
@@ -89,14 +79,6 @@ def doubled(variables, rules, transfers=RELATIONAL_TRANSFERS):
         if not p.startswith('?'):
             implies(f'~proper X.{p}', f'Y.{p}', 'identity')
             implies(f'~proper Y.{p}', f'X.{p}', 'identity')
-    for guard, props in [('open ', OPEN),
-                         ('dense ', 'semi-hausdorff semiregular countable-pi-weight '
-                                    'countable-chain-condition'.split()),
-                         ('open closed ', 'weakly-lindelof pseudocompact cozero-complemented '
-                                          'connected-quasicomponents strongly-zero-dimensional'.split())]:
-        for p in props:
-            implies(f'{guard}X.{p}', f'Y.{p}', 'restriction')
-
     for p in ('nondegenerate at-least-three-points at-least-four-points '
               'has-nontrivial-convergent-sequence contains-beta-nat').split():
         implies('Y.' + p, 'X.' + p)

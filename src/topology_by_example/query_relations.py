@@ -216,6 +216,46 @@ def _restriction_transfers():
          "TopologyByExample.ExtremallyDisconnected.of_isOpenEmbedding hf"),
     ):
         yield _embedding(p, p, module, term, image="open")
+    for p, term in (
+        ("locally-orderable", "locallyOrderable hf"),
+        ("locally-arc-connected", "locallyArcConnected hf"),
+        ("locally-contractible", "locallyContractible hf hp"),
+        ("locally-simply-connected", "locallySimplyConnected hf hp"),
+        ("locally-euclidean", "variableDimension hf hp"),
+        ("locally-euclidean-half-space", "variableDimension hf hp"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.Charts", ns + term, image="open")
+    models = "TopologyByExample.LocalModels."
+    for p in ("locally-n-euclidean", "locally-n-euclidean-half-space"):
+        yield _embedding(p, p, base + "EuclideanCharts", models + "fixed_of_isOpenEmbedding hf hp",
+                         image="open")
+    for p in ("locally-one-euclidean", "locally-half-line"):
+        yield _embedding(p, p, base + "EuclideanCharts",
+                         f"⟨fun x ↦ {models}At.pull hf (hp.out (f x))⟩", image="open")
+    for p, name in (("b-space", "bSpace"), ("c-space", "cSpace"),
+                    ("strongly-choquet", "stronglyChoquet")):
+        yield _embedding(p, p, base + "Subspaces.Open", ns + name + " hf", image="open")
+    for p, name in (("countable-pi-weight", "piWeight"), ("countable-pi-character", "piCharacter"),
+                    ("semi-hausdorff", "semiHausdorff")):
+        yield _embedding(p, p, base + "Subspaces.Traces", ns + name + "_open hf", image="open")
+    for p, term in (
+        ("countable-pi-weight", "piWeight_dense hf hdense"),
+        ("semiregular", "semiregular_dense hf hdense"),
+        ("semi-hausdorff", "semiHausdorff_dense hf hdense"),
+        ("countable-chain-condition", "ccc_dense hf hdense hp"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.Traces", ns + term, image="dense")
+    for p, name in (
+        ("weakly-lindelof", "weaklyLindelof"),
+        ("pseudocompact", "pseudocompact"),
+        ("cozero-complemented", "cozeroComplemented"),
+        ("connected-quasicomponents", "quasicomponents"),
+        ("strongly-zero-dimensional", "stronglyZeroDimensional"),
+        ("basically-disconnected", "basicallyDisconnected"),
+        ("zero-set-f-space", "zeroSetFSpace"),
+        ("f-space", "fSpace"),
+    ):
+        yield _embedding(p, p, base + "Subspaces.Clopen", ns + name + " hf_o hf", image="closed open")
 
     selection = base + "Subspaces.Selection"
     games = "TopologyByExample.CoverGames."
