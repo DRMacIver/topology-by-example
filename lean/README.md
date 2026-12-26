@@ -153,6 +153,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   and strict Fréchet–Urysohn properties by sequence selection. `FrechetCompact`,
   `FrechetProductConverse` and `Operators/FrechetSelectionProducts` relate them
   to countable compactness, products and topological groups.
+  `FrechetSequentialSets` supplies almost discrete examples.
+  `Operators/FrechetOnePoint` describes first countability at infinity and
+  transfers of sequence selection. `Theorems/CompactOuterCharacter`,
+  `PointwiseTypeCriteria`, `CountableTypeAt` and `CompactCharacterCoherence`
+  relate compact sets of countable outer character to countable type.
+  `Spaces/DiscreteCantorFibres` separates countable type from first countability.
+  `Theorems/CountableType*` and `Operators/CountableType*` treat products,
+  sums, subspaces, extensions and indiscrete fibres.
   At cardinality ℵ₁, `Theorems/CompactlyGeneratedAlephOne` and `Theorems/PseudoradialKC`
   prove pseudoradiality from two compactness tests. `Theorems/CountableBoxes`,
   `Theorems/SemiHausdorffOrbits` and `Theorems/OrbitCcc` bound the size or density

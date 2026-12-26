@@ -1,13 +1,16 @@
 almost-lindelof
 almost-p-space
+countable-type
 delta-space
 dense-isolated-points
 feebly-compact
 gamma-space
 h-closed
+has-compact-set-of-countable-character
 hurewicz
 nodec
 omega-hurewicz
+pointwise-countable-type
 quasi-h-closed
 quasi-regular
 resolvable

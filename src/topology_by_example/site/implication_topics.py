@@ -42,6 +42,11 @@ TOPICS = [
         compact h-closed quasi-h-closed feebly-compact pseudocompact countably-compact
         almost-lindelof weakly-lindelof lindelof t2 regular quasi-regular baire
     """),
+    ("countable-type", "Compact sets of countable character", """
+        compact weakly-locally-compact countable-type first-countable pointwise-countable-type
+        has-compact-set-of-countable-character cech-complete metrizable
+        hemicompact empty-space-property
+    """),
     ("local-compactness", "Local compactness", """
         compact locally-compact locally-relatively-compact weakly-locally-compact core-compact
         sigma-locally-compact sigma-compact compact-open-basis c-space b-space k1-space scott
