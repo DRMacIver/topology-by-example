@@ -227,7 +227,10 @@ def assess(items, labels):
             "verified": int(verified[mask].sum()),
         }
 
-    # Resubstitution diagnostics only. Do not use the validation draw to reselect.
+    # The full fit describes this sample. Also test transfer to a reader whose
+    # judgments were all withheld, retaining equal allocations in every quintile.
+    readers = np.array([row["reader"] for row in items])
+    held_brier = held_loss = None
     if len(set(y)) == 2:
         logits = logit(pred)
         slope, intercept = platt(logits, y)
@@ -235,6 +238,16 @@ def assess(items, labels):
         fitted_brier = float(brier_score_loss(y, recalibrated))
         fitted_loss = float(log_loss(y, recalibrated))
         auc = float(roc_auc_score(y, pred))
+        held_predictions = np.empty_like(pred)
+        for reader in range(1, READERS + 1):
+            test = readers == reader
+            if len(set(y[~test])) < 2:
+                break
+            a, b = platt(logits[~test], y[~test])
+            held_predictions[test] = expit(a * logits[test] + b)
+        else:
+            held_brier = float(brier_score_loss(y, held_predictions))
+            held_loss = float(log_loss(y, held_predictions))
     else:
         slope = intercept = auc = fitted_brier = fitted_loss = None
     total = summary(np.ones(len(y), dtype=bool))
@@ -243,6 +256,7 @@ def assess(items, labels):
         "unsolved_wilson95": wilson(total["unsolved"], len(y)),
         "without_verified_resolution_wilson95": wilson(len(y) - total["verified"], len(y)),
         "strata": [summary(strata == v) for v in range(QUINTILES)],
+        "readers": [summary(readers == i) for i in range(1, READERS + 1)],
         "brier": float(brier_score_loss(y, pred)),
         "log_loss": float(log_loss(y, pred, labels=[False, True])),
         "auc": auc,
@@ -250,6 +264,8 @@ def assess(items, labels):
         "platt_intercept": intercept,
         "platt_in_sample_brier": fitted_brier,
         "platt_in_sample_log_loss": fitted_loss,
+        "platt_held_out_reader_brier": held_brier,
+        "platt_held_out_reader_log_loss": held_loss,
     }
 
 
