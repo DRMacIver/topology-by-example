@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2307
+resolution: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpBranches.not_extent
+notes: >-
+  No in ZFC. Tkachuk, Volume 2, Problem 4.3.8, p. 543. The uniformly dense
+  Lindelöf subspace has countable extent. In the full space each branch gives
+  a spike isolated by its own marker. Compactness of Cantor space on the
+  unmarked coordinates and the forced limits at the markers show every
+  subfamily of these continuum many spikes is closed.
+  For the related nonnormal and non-Lindelöf examples see Aguilar-Velázquez
+  and Rojas-Hernández, On uniformly dense Lindelöf subspaces of function spaces,
+  Topology and its Applications 302 (2021), 107833,
+  https://doi.org/10.1016/j.topol.2021.107833 and TBE-OP-1100 and TBE-OP-1895.
+  The negative answer also appears to follow from their σ-compact example together
+  with a theorem of Baturov (1987) equating the Lindelöf number and the extent of
+  subspaces of Cₚ(X) for Lindelöf Σ-spaces X. That deduction was not checked against
+  the original papers. The proof here is direct.
