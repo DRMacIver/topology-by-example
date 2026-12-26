@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2942
+resolution: disproved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Solutions.Pixley.not_op2942
+notes: >-
+  Even the uniform simplicial extension condition fails to ensure a
+  selection. The compact values in ℓ¹ are absolute extensors. Extend into
+  their convex hulls face by face and retract using the same displacement
+  estimate on every face. The countable-dimensional compact domain and the
+  obstruction are those of TBE-OP-2940.
