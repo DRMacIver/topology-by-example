@@ -2102,6 +2102,7 @@ public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FiniteSupportScott
 public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Theorems.SupportHomotopy
 public import TopologyByExample.Spaces.FiniteT0Wave2
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.Baire
 public import TopologyByExample.Spaces.FitzpatrickZhouCdhMetric.CompactOpen

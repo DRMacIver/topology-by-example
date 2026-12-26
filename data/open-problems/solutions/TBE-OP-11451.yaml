@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11451
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op11451
+points: 10
+notes: >-
+  Take the finite support extension of a convergent sequence with its limit. Any two
+  points have a common specialization, giving ultranormality. Each continuous map from a
+  sphere has finite image and contracts, so the extension has trivial reduced homology.
+  Even semilocal contractibility would force the original compact space to be discrete.
+  Thus the extension cannot be weakly locally contractible.
