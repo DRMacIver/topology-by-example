@@ -11,10 +11,8 @@ public import TopologyByExample.Theorems.CompactHausdorffProperties
 /-!
 # Sequences in a wedge sum
 
-Both summands embed into a wedge and are continuous retracts of it.
-Thus a nontrivial convergent sequence in one summand and failure of
-sequential compactness in the other can coexist in a connected space
-when the summands are connected.
+The disjoint sum maps onto the wedge, and a nontrivial convergent sequence in
+the second summand remains one in the wedge.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -34,14 +32,6 @@ public theorem surjective_sumElim : Surjective (Sum.elim inl inr : X ⊕ Y → W
   | right b => exact ⟨Sum.inr b.val, inr_of_ne b.property⟩
 
 variable [TopologicalSpace X] [TopologicalSpace Y]
-
-/-- Sequential compactness of a wedge implies sequential compactness of
-its first summand. -/
-public theorem seqCompactSpace_left [SeqCompactSpace (WedgeAt X Y x y)] : SeqCompactSpace X := by
-  have hs : Surjective (retractLeft : WedgeAt X Y x y → X) :=
-    fun a ↦ ⟨inl a, retractLeft_inl a⟩
-  rw [← isSeqCompact_univ_iff, ← hs.range_eq, ← image_univ]
-  exact isSeqCompact_univ.image continuous_retractLeft.seqContinuous
 
 /-- A nontrivial convergent sequence in the second summand remains one
 in the wedge. -/

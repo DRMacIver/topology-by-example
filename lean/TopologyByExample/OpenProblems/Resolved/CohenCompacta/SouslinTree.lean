@@ -29,7 +29,8 @@ namespace TopologyByExample.Forcing.SmallSplitting
 
 open TransitiveModel
 
-/-- Simultaneous splitting with a binary Souslin tree and splitting number ℵ₁. -/
+/-- The Cohen hypothesis (2^ℵ₁ = 𝔠 and simultaneous splitting), a normal binary Souslin tree,
+and splitting number ℵ₁. -/
 @[expose] public def CohenTreeHypothesis : Prop :=
   CohenHypothesis ∧ SuslinLine.ExistsBinarySouslinTree ∧
     CardinalCharacteristics.splittingNumber = Cardinal.aleph 1

@@ -21,6 +21,10 @@ For a zero-dimensional hereditarily Lindelöf compactum the resulting space
 is σ-compact, zero-dimensional and hereditarily Lindelöf, hence perfectly
 normal.
 
+One-point extensions of this kind, with a different choice of neighbourhoods,
+are due to I. Juhász and J. van Mill, *Countable tightness is not discretely
+reflexive in σ-compact spaces*, arXiv:2411.04523, Theorem 2.3.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 

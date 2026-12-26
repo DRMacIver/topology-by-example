@@ -10,6 +10,7 @@ public import TopologyByExample.OpenProblems.Resolved.CohenCompacta.SouslinTree
 import TopologyByExample.OpenProblems.Resolved.CohenCompacta.Profiles
 import TopologyByExample.OpenProblems.Resolved.IntervalBranches.Profiles
 import TopologyByExample.Operators.Sum
+import TopologyByExample.Operators.WedgeBlowUpCovering
 import TopologyByExample.Spaces.CompactHausdorffBatch4Independence
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.CompactHausdorffTransfers
@@ -28,6 +29,10 @@ provide different sequences. One is injective and converges, the other
 has no convergent subsequence. The Suslin summand is a nonseparable
 retract. The countable chain condition and countable tightness transfer
 to the wedge from the disjoint sum.
+
+The branch compacta are Deklan Webster's examples for TBE-OP-5934 and
+TBE-OP-5935. Adjoining an isolated point to the connected wedge gives a
+disconnected example of positive dimension.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -75,7 +80,7 @@ private theorem wedge_profile {X Y : Type} [TopologicalSpace X] [TopologicalSpac
     ccc_of_continuous_surjective hq hsur (ccc_sum_iff.mpr
       ⟨countableChainCondition_of_separableSpace, hy⟩),
     countablyTightSpace_of_continuous_surjective_compact_t2 hq hsur,
-    fun _ ↦ hn (WedgeAt.seqCompactSpace_left (x := x) (y := y)),
+    fun h ↦ hn (WedgeAt.seqCompactSpace_iff.mp h).1,
     WedgeAt.hasNontrivialConvergentSequence_of_right,
     (WedgeAt.completelyNormalSpace_iff isClosed_singleton isClosed_singleton).mpr
       ⟨inferInstance, inferInstance⟩,

@@ -28,6 +28,19 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
     points: 60
     notes: >-
-      Adjoin an isolated point to the connected compactum from TBE-OP-5903. Its nontrivial
-      connected summand prevents zero-dimensionality. This supplies existence opposite the
-      earlier exclusion.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under MA(ℵ₁), the statement is independent of ZFC.
+
+      The space is the disjoint sum of a single point and the connected compactum Z of
+      TBE-OP-5903. Z exists in a model obtained by adding ℵ₂ Cohen reals to the
+      constructible universe. It is Deklan Webster's compactum for TBE-OP-5934 joined at a
+      point to a compact interval of a Suslin line, a nonseparable linear order in which
+      every disjoint family of open intervals is countable.
+
+      The sum is not connected. It is not zero-dimensional either, because Z is connected
+      and has more than one point.
+
+      The remaining properties come from Z. An extra isolated point does not affect the size
+      bound, the countable chain condition, countable tightness or complete normality (the
+      normality of every subspace). Z is a clopen subspace of the sum, so the sum is neither
+      separable nor sequentially compact, and it contains a nontrivial convergent sequence.

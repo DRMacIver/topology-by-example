@@ -102,6 +102,16 @@ adjoins a point to the product of a nonseparable space with the cofinite
 naturals. The new point has uncountable tightness, and the construction
 preserves compactness, T₁ and the Gδ property.
 
+### Towers of clopen sets
+
+`Theorems.ClopenAvoidance` uses CH to build ω₁-sequences of clopen sets,
+decreasing modulo finitely many coordinates, which avoid each countable subset
+of a nonseparable zero-dimensional hereditarily Lindelöf space.
+`Spaces.ClopenTowerPoint` uses such a tower to attach a point of uncountable
+tightness to countably many copies of a compact space. The result is σ-compact
+and perfectly normal. `OpenProblems.Resolved.CountableAvoidance` applies this
+to the Suslin double arrow for TBE-OP-8609.
+
 ### Scott spaces of trees
 
 * `Spaces.SupportScottTree` defines labels and nested supports.
@@ -1390,6 +1400,7 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Theorems/NormalLocalBase.lean` gives principal neighbourhoods and countable local bases under complete normality.
 - `TopologyByExample/Theorems/CountableCompactScattered.lean` proves scatteredness for countable totally disconnected spaces with compact neighbourhoods.
 - `TopologyByExample/Theorems/PointFiniteClopens.lean` proves that a compact space is scattered if a point-finite family of clopen sets separates its points.
+- `TopologyByExample/Theorems/WedgeSequences.lean` transfers nontrivial convergent sequences from a summand to a wedge sum.
 - `TopologyByExample/Theorems/LocalExtremal.lean` and `PseudoExtremal.lean` give two criteria for local connectedness of extremally disconnected spaces.
 - `TopologyByExample/Spaces/KhalimskyLine.lean`: the Khalimsky (digital) line.
 - `TopologyByExample/Spaces/LongRay.lean`, `TopologyByExample/Spaces/LongLine.lean`: the long ray,
@@ -3062,9 +3073,8 @@ and `ClosedPPointCopies.lean` construct a closed copy of the remainder making
 any prescribed point a P-point under CH. Its actual carrier is the closure of
 one point from each separated clopen piece, with the selected points removed.
 
-`Theorems/ClopenAvoidance.lean`, `AvoidingFibreRecursion.lean` and
-`ThinFibreSurjection.lean` construct a surjection to the closed ordinal square
-with nowhere dense corner fibre. `WeightConstructions.lean`,
+`Theorems/LeafBundle033.lean` constructs a surjection to the closed ordinal square
+with nowhere dense corner fibre, by clopen avoidance and a recursion on fibres. `WeightConstructions.lean`,
 `OrdinalSquareCorner.lean` and `PSets.lean` establish its hypotheses.
 `ClosedSetCollapse.lean`, `CollapseClopens.lean`, `CollapseParovicenko.lean`
 and `CollapseOnePoint.lean` identify the actual one-point model with the

@@ -17,6 +17,9 @@ Diamond supplies both a Suslin double arrow and CH. A tower of clopen
 sets avoiding countable subsets determines the neighbourhoods of a new
 point attached to countably many copies of the double arrow.
 
+The existence of such a space from a Suslin line is Corollary 2.4 of Juhász and
+van Mill, arXiv:2411.04523.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 

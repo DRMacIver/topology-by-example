@@ -28,7 +28,32 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistentWithTree
     points: 60
     notes: >-
-      In the Cohen model of TBE-OP-5903 wedge the binary branch compactum from TBE-OP-5935
-      with the Suslin double arrow. The latter supplies nonseparability and an injective
-      convergent sequence, the former failure of sequential compactness. Both summands are
-      zero-dimensional. This supplies existence opposite the earlier exclusion.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under MA(ℵ₁), the statement is independent of ZFC.
+
+      A space satisfies the countable chain condition if every disjoint family of nonempty
+      open sets is countable. It has countable tightness if every point in the closure of a
+      set A is in the closure of a countable subset of A. It is completely normal if every
+      subspace is normal.
+
+      The space is made of two zero-dimensional compacta joined at a point. The first, X, is
+      Deklan Webster's compactum for TBE-OP-5935, a space of branches of a binary tree. It
+      is completely normal and hereditarily separable, has size at most 𝔠, and is not
+      sequentially compact.
+
+      The second, Y, is the Suslin double arrow. Take a compact interval of a Suslin line, a
+      nonseparable linear order in which every disjoint family of open intervals is
+      countable, and split its points in two. The result is zero-dimensional, first
+      countable and completely normal. It satisfies the countable chain condition but is not
+      separable.
+
+      As in TBE-OP-5903, both exist after adding ℵ₂ Cohen reals to the constructible
+      universe. The Cohen reals give X, and a Souslin tree of the constructible universe
+      survives and gives Y.
+
+      The wedge maps continuously onto each summand by collapsing the other one to the
+      common point. It is therefore not separable, because Y is not, and not sequentially
+      compact, because X is not. A nontrivial convergent sequence can be found in Y, which
+      is infinite, compact and first countable. The size bound, the countable chain
+      condition, countable tightness, complete normality and zero-dimensionality hold in
+      both summands and pass to the wedge.
