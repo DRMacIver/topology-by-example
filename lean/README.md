@@ -94,6 +94,14 @@ preserves compactness, T₁ and the Gδ property.
   and uses `Spaces.SupportScottProfiles` to vary compactness, second countability
   and the Baire property independently.
 
+### Marked Scott sums
+
+* `Spaces.MarkedScottSums` brings together a support tower and a Smyth
+  power space in the [sum with marked branches](../content/families/marked-scott-sums/index.md).
+  `MarkedScottLindelof` builds countable subcovers from codes, while
+  `MarkedScottDiagonal` gives a compact-set cover with no countable
+  subfamily covering all pairs for an uncountable set of marks.
+
 ### Compact tests and homeomorphism actions
 
 * `Operators.SumKThree` proves that the compact Hausdorff subspace test
