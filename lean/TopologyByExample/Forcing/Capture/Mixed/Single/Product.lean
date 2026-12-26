@@ -9,7 +9,16 @@ public import TopologyByExample.Forcing.Capture.Iteration.Basic.Reflect
 public import TopologyByExample.Forcing.Capture.Iteration.Cuts.Values
 
 /-!
-# Projections and masterhood for products
+# Projections of products
+
+Let `P` be a complete suborder of `Q`, and let `U` be a third poset.
+
+* `product_cut`: the product of `P` and `U` is a complete suborder of the product of `Q` and `U`.
+* `product_shadow`: a reduction of a pair consists of a reduction of the first component and a
+  condition compatible with the second.
+* `product_cover`: if `p` is a reduction of `x` and `D` is a dense subset of the product of `Q` and
+  `U`, then each condition below `(p, t)` is compatible with an element of `D` whose first
+  component is below `x`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

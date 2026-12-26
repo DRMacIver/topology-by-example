@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Final.Lift
-public import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
+public import TopologyByExample.Forcing.Boolean.Elementary.PaneBridge
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Interface
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Sources
 public import TopologyByExample.Forcing.Capture.Mixed.Transition.Marking
@@ -16,10 +15,15 @@ public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
 
 /-!
-# Invariance and elimination helpers for the final cut
+# Orders and promises which depend only on earlier data
 
-Provides `simple_up`, `order_eq_of_same`, `same_promises_compat_iff`, and
-`promise_same_of_bridge` using `PaneBridge` and `pure_delta0`.
+* `simple_up`: a simple code stays simple in an extension which preserves `ω₁` and `ω₂`.
+* `order_eq_of_same`: if two generic filters of the preparation give the same horizontal and pattern
+  orders up to a cut, then they give the same vertical orders up to this cut.
+* `same_promises_compat_iff`: replacing the promises of a condition by equivalent ones gives an
+  equivalent condition.
+* `promise_same_of_bridge`: an elementary map which fixes the finite sets of nodes and the pattern
+  order in the submodel maps each promise to an equivalent one.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.

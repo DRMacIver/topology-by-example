@@ -83,21 +83,6 @@ theorem schedule : Schedule P D U (level P X S U) where
   next := h.project
   internal := h.internal
 
-/-- The initial value is principal. -/
-theorem first : level P X S U 0 = shadow (U 0) (U 0) b := by
-  rw [h.level_eq]
-  have he : row P X S 0 = {b} := by
-    ext p
-    rw [ZFSet.mem_singleton]
-    constructor
-    · intro hp
-      obtain ⟨-, _, -, hs⟩ := mem_row.mp hp
-      exact ((h.zero _ _).mp hs).2
-    rintro rfl
-    exact h.at_row h.initial
-  rw [he]
-  rfl
-
 /-- Every refinement of a representative of the thread is compatible
 with some reached condition at every level. -/
 theorem meets (g : Inverse P Q D) (hd : ∀ n, shadow (U n) Q d = level P X S U n)

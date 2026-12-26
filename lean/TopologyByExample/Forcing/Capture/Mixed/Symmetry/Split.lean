@@ -122,7 +122,7 @@ theorem swap_prod_generic {P Q : ForcingPoset M.carrier}
 /-- Split a `symPrep` generic into `G_tok` first, then `G_prep` over `M_tok`, with
 identical extension carrier and `S : System M_prep.carrier κ B false` having ccc. -/
 theorem factor_symPrep_tok_first (_hP : PowerBase M)
-    {G : Set ZFSet.{u}} (hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
+    {G : Set ZFSet.{u}} (hG : IsGeneric (fullPrep M) G) :
     let κ := aleph2In M.carrier
     let hκ : κ ∈ M.carrier := aleph2In_mem
     let G_prep := (prodInl (prep hκ false) (tokPoset M.carrier κ hκ)).preimage G

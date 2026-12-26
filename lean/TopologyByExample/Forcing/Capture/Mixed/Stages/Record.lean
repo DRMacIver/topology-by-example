@@ -67,6 +67,15 @@ theorem record_inj (he : record P = record Q) : P = Q := by
   simp only [record, triple, ZFSet.pair_inj] at he
   exact poset_ext he.1 he.2.1 he.2.2
 
+/-- A poset is determined by its order and its largest element. -/
+theorem record_ext {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+    {P : ForcingPoset V} {Q : ForcingPoset W} (hl : P.le = Q.le) (h : P.one = Q.one) :
+    record P = record Q := by
+  have h' {V : Set ZFSet.{u}} [TransitiveModel V] (P : ForcingPoset V) (x) :
+      x ∈ P.P ↔ ZFSet.pair x x ∈ P.le := ⟨P.le_refl x, fun h ↦ ForcingPoset.Le.mem_left h⟩
+  have he : P.P = Q.P := ZFSet.ext fun x ↦ by rw [h' P, h' Q, hl]
+  rw [record, record, he, hl, h]
+
 /-- Unpack the parameters of a forcing. -/
 theorem read_record (P : ForcingPoset V) {S : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} :
     Read V (record P) S ↔ S P.P P.le P.one := read_iff P.P_mem P.le_mem P.one_mem

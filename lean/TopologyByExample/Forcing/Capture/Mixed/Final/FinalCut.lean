@@ -11,10 +11,13 @@ public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Interface
 import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
-# Final cut helpers: `fins` bounds, quotient generics, and compatibility equivalence
+# Finite sequences of nodes in `H(θ)`, and conditions with the same compatible conditions
 
-Provides `space_mono`, `fins_mem_space_of_powersets`, `generic_of_quotient_generic`,
-`generic_iff_of_compat_iff`, `compat_iff_of_generic_iff`, and `bridge_fix_record_parts`.
+* `fins_mem_space_of_powersets`: `H(θ)` contains the finite sequences of nodes if it contains the
+  two power sets of the set of binary sequences.
+* `generic_iff_of_compat_iff`: two conditions compatible with the same conditions belong to the
+  same generic filters.
+* `bridge_fix_record_parts`: a bridge which fixes the record of a poset fixes its parts.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -29,13 +32,6 @@ namespace TopologyByExample.Forcing.CaptureFinal
 open TransitiveModel Elementary CaptureSymmetry CaptureMixed CaptureStages CaptureCuts TreePoset
 
 variable {M : CTM.{u}}
-
-/-- Monotonicity of `heredCardLtIn` in the bounding cardinal. -/
-theorem space_mono {V : Set ZFSet.{u}} [TransitiveModel V] {θ₁ θ₂ x : ZFSet.{u}}
-    (h₁ : HThetaSize V θ₁) (h₂ : HThetaSize V θ₂) (hle : θ₁ ⊆ θ₂) (hx : x ∈ HThetaSpace V θ₁) :
-    x ∈ HThetaSpace V θ₂ :=
-  let ⟨hxm, μ, hμ₁, hinj⟩ := (mem_heredCardLtIn h₁.mem h₁.regular.1).mp hx
-  (mem_heredCardLtIn h₂.mem h₂.regular.1).mpr ⟨hxm, μ, hle hμ₁, hinj⟩
 
 /-- `nodes V, fins V ∈ HThetaSpace V θ` from the two powersets of `binPairs V`. -/
 theorem fins_mem_space_of_powersets {V : Set ZFSet.{u}} [TransitiveModel V]
@@ -134,129 +130,6 @@ theorem fins_mem_space_of_powersets {V : Set ZFSet.{u}} [TransitiveModel V]
         (tc_mem (finSeqs_mem_of_mem nodes_mem)) (trans hθ.mem hμθ)
         (hasInjectionIn_of_subset (finSeqs_mem_of_mem nodes_mem) (subset_tc _)) hμInj)⟩⟩
 
-/-- Any generic for `quotient c hG` is also generic for `Q`, projecting back to `G`. -/
-theorem generic_of_quotient_generic {P Q : ForcingPoset M.carrier}
-    (c : Cut P Q) {G H : Set ZFSet.{u}} (hG : IsGeneric P G)
-    (hH : IsGeneric (quotient c hG) H) :
-    ∃ _hHQ : IsGeneric Q H, part P H = G := by
-  have hQsub : ∀ p ∈ H, p ∈ Q.P := fun p hp ↦ ((mem_residual hG).mp (hH.subset hp)).1
-  have hsub := subset_genericExtension P hG.one_mem
-  have hdef_cp {U : Set ZFSet.{u}} [TransitiveModel U] (R : ForcingPoset U) :
-      Definable2 U fun a b ↦ R.Compat a b := by
-    have := R.P_mem; have := R.le_mem; unfold ForcingPoset.Compat ForcingPoset.Le; zfdef
-  have hdef_le {U : Set ZFSet.{u}} [TransitiveModel U] (R : ForcingPoset U) :
-      Definable2 U fun a b ↦ R.Le a b := by
-    have := R.le_mem; unfold ForcingPoset.Le; zfdef
-  have hdef_red : Definable2 M.carrier fun r d ↦ Reduces P Q r d := by
-    have := P.P_mem; have := P.le_mem; have := Q.P_mem; have := Q.le_mem
-    unfold Reduces ForcingPoset.Compat ForcingPoset.Le; zfdef
-  have hfil : IsFilter Q H :=
-    ⟨hQsub, hH.one_mem,
-     fun p q hp hq hpq ↦ by
-       obtain ⟨-, r, hrG, hred⟩ := (mem_residual hG).mp (hH.subset hp)
-       have hres : q ∈ residual P Q G := (mem_residual hG).mpr
-         ⟨hq, r, hrG, mem_shadow.mpr ⟨hG.subset hrG, fun u hu hur ↦
-           let ⟨w, hw, hwu, hwp⟩ := (mem_shadow.mp hred).2 u hu hur
-           ⟨w, hw, hwu, hwp.trans hpq⟩⟩⟩
-       exact hH.upward hp hres ((quotient_le c hG).mpr ⟨hH.subset hp, hres, hpq⟩),
-     fun p q hp hq ↦ let ⟨r, hr, h1, h2⟩ := hH.directed hp hq
-       ⟨r, hr, ((quotient_le c hG).mp h1).2.2, ((quotient_le c hG).mp h2).2.2⟩⟩
-  refine ⟨⟨hfil, fun D hDM hDd ↦ ?_⟩, Set.ext fun p ↦ ⟨fun hp ↦ ?_, fun hp ↦ ?_⟩⟩
-  · have hD'm : D ∩ residual P Q G ∈ (M.extend P hG).carrier :=
-      @inter_mem _ (M.extend P hG).model _ _ (hsub hDM) (residual_mem Q hG)
-    obtain ⟨d, hdH, hdD⟩ := hH.meets_dense (D ∩ residual P Q G) hD'm fun q hq ↦ by
-      obtain ⟨hqQ, r₀, hr₀G, hr₀red⟩ := (mem_residual hG).mp hq
-      have hSm : ZFSet.sep (fun r ↦ (∃ d ∈ D, Q.Le d q ∧ Reduces P Q r d) ∨
-          ¬ P.Compat r r₀) P.P ∈ M.carrier := by
-        have := P.P_mem; have := P.le_mem; have := Q.P_mem; have := Q.le_mem
-        have := trans Q.P_mem hqQ; have := trans P.P_mem (hG.subset hr₀G)
-        exact sep_mem_of_definable (by zfdef [hdef_red, hdef_cp P, hdef_le Q]) P.P_mem
-      obtain ⟨r, hrG, hrS⟩ := hG.meets_dense _ hSm fun u huP ↦ by
-        by_cases hc : P.Compat u r₀
-        · obtain ⟨v, hvP, hvu, hvr₀⟩ := hc
-          obtain ⟨w, hwQ, hwv, hwq⟩ := (mem_shadow.mp hr₀red).2 v hvP hvr₀
-          obtain ⟨d, hdD, hdw⟩ := hDd w hwQ
-          obtain ⟨K, hK, hdK⟩ := exists_generic M Q hdw.mem_left
-          obtain ⟨r, hrK, hred⟩ := c.reduction hK hdK
-          obtain ⟨t, htK, htr, htv⟩ := (c.generic hK).directed hrK
-            (mem_part.mpr ⟨hvP, hK.upward hdK (c.sub hvP) (hdw.trans hwv)⟩)
-          exact ⟨t, ZFSet.mem_sep.mpr ⟨(c.generic hK).subset htK,
-            .inl ⟨d, hdD, hdw.trans hwq, fun z hz hzt ↦
-              (mem_shadow.mp hred).2 z hz (hzt.trans htr)⟩⟩, htv.trans hvu⟩
-        · exact ⟨u, ZFSet.mem_sep.mpr ⟨huP, .inr hc⟩, P.le_refl u huP⟩
-      rcases (ZFSet.mem_sep.mp hrS).2 with ⟨d, hdD, hdq, hred⟩ | hnc
-      · have hd_res : d ∈ residual P Q G :=
-          (mem_residual hG).mpr ⟨hdq.mem_left, r, hrG, mem_shadow.mpr ⟨hG.subset hrG, hred⟩⟩
-        exact ⟨d, ZFSet.mem_inter.mpr ⟨hdD, hd_res⟩, (quotient_le c hG).mpr ⟨hd_res, hq, hdq⟩⟩
-      · obtain ⟨w, hwG, hwr, hwr₀⟩ := hG.directed hrG hr₀G
-        exact (hnc ⟨w, hG.subset hwG, hwr, hwr₀⟩).elim
-    exact ⟨d, hdH, (ZFSet.mem_inter.mp hdD).1⟩
-  · obtain ⟨hpP, hpH⟩ := mem_part.mp hp
-    obtain ⟨-, r, hrG, hred⟩ := (mem_residual hG).mp (hH.subset hpH)
-    have hD_m : ZFSet.sep (fun u ↦ P.Le u p ∨ ¬ P.Compat u p) P.P ∈ M.carrier := by
-      have := trans P.P_mem hpP
-      exact sep_mem_of_definable (by zfdef [hdef_cp P, hdef_le P]) P.P_mem
-    obtain ⟨u, huG, huD⟩ := hG.meets_dense _ hD_m fun v hvP ↦ by
-      by_cases hc : P.Compat v p
-      · obtain ⟨w, hwP, hwv, hwp⟩ := hc
-        exact ⟨w, ZFSet.mem_sep.mpr ⟨hwP, .inl hwp⟩, hwv⟩
-      · exact ⟨v, ZFSet.mem_sep.mpr ⟨hvP, .inr hc⟩, P.le_refl v hvP⟩
-    rcases (ZFSet.mem_sep.mp huD).2 with hup | hnc
-    · exact hG.upward huG hpP hup
-    · obtain ⟨t, htG, htu, htr⟩ := hG.directed huG hrG
-      obtain ⟨w, hwQ, hwt, hwp⟩ := (mem_shadow.mp hred).2 t (hG.subset htG) htr
-      obtain ⟨s, hsP, hst, hsp⟩ := (c.compat (hG.subset htG) hpP).mp ⟨w, hwQ, hwt, hwp⟩
-      exact (hnc ⟨s, hsP, hst.trans htu, hsp⟩).elim
-  · have hpP := hG.subset hp
-    have hp_res : p ∈ residual P Q G := (mem_residual hG).mpr
-      ⟨c.sub hpP, p, hp, mem_shadow.mpr ⟨hpP, fun u hu hup ↦
-        ⟨u, c.sub hu, .refl (c.sub hu), c.mono hup⟩⟩⟩
-    have hD_m : ZFSet.sep (fun q ↦ Q.Le q p ∨ ¬ Q.Compat q p) (residual P Q G) ∈
-        (M.extend P hG).carrier := by
-      let : TransitiveModel (M.extend P hG).carrier := (M.extend P hG).model
-      have hpW : p ∈ (M.extend P hG).carrier := hsub (trans P.P_mem hpP)
-      let hQl : ForcingPoset (M.extend P hG).carrier := later Q hsub
-      exact sep_mem_of_definable
-        (((hdef_le hQl |>.reindex fun | 0 => 1 | _ => 0).spec hpW).or
-          (((hdef_cp hQl |>.reindex fun | 0 => 1 | _ => 0).spec hpW).not) |>.of_iff fun _ _ ↦ by
-            simp only [Function.comp_apply, envCons_zero, envCons_succ]; rfl) (residual_mem Q hG)
-    obtain ⟨q, hqH, hqD⟩ := hH.meets_dense _ hD_m fun u hu ↦ by
-      obtain ⟨huQ, r, hrG, hred⟩ := (mem_residual hG).mp hu
-      obtain ⟨s, hsG, hsr, hsp⟩ := hG.directed hrG hp
-      have hSm : ZFSet.sep (fun t ↦
-          (∃ w ∈ Q.P, Q.Le w u ∧ Q.Le w p ∧ Reduces P Q t w) ∨ ¬ P.Compat t s) P.P ∈
-          M.carrier := by
-        have := Q.P_mem; have := trans Q.P_mem huQ; have := trans P.P_mem hpP
-        have := trans P.P_mem (hG.subset hsG)
-        exact sep_mem_of_definable (by zfdef [hdef_red, hdef_cp P, hdef_le Q]) P.P_mem
-      obtain ⟨t, htG, htS⟩ := hG.meets_dense _ hSm fun a haP ↦ by
-        by_cases hc : P.Compat a s
-        · obtain ⟨u₁, hu₁P, hu₁a, hu₁s⟩ := hc
-          obtain ⟨w, hwQ, hwu₁, hwu⟩ := (mem_shadow.mp hred).2 u₁ hu₁P (hu₁s.trans hsr)
-          obtain ⟨K, hK, hwK⟩ := exists_generic M Q hwQ
-          obtain ⟨t₀, ht₀K, ht₀red⟩ := c.reduction hK hwK
-          obtain ⟨t, htK, htt₀, htu₁⟩ := (c.generic hK).directed ht₀K
-            (mem_part.mpr ⟨hu₁P, hK.upward hwK (c.sub hu₁P) hwu₁⟩)
-          exact ⟨t, ZFSet.mem_sep.mpr ⟨(c.generic hK).subset htK,
-            .inl ⟨w, hwQ, hwu, hwu₁.trans (c.mono (hu₁s.trans hsp)),
-              fun z hz hzt ↦ (mem_shadow.mp ht₀red).2 z hz (hzt.trans htt₀)⟩⟩,
-            htu₁.trans hu₁a⟩
-        · exact ⟨a, ZFSet.mem_sep.mpr ⟨haP, .inr hc⟩, P.le_refl a haP⟩
-      rcases (ZFSet.mem_sep.mp htS).2 with ⟨w, hwQ, hwu, hwp, htred⟩ | hnc
-      · have hw_res : w ∈ residual P Q G :=
-          (mem_residual hG).mpr ⟨hwQ, t, htG, mem_shadow.mpr ⟨hG.subset htG, htred⟩⟩
-        exact ⟨w, ZFSet.mem_sep.mpr ⟨hw_res, .inl hwp⟩,
-          (quotient_le c hG).mpr ⟨hw_res, hu, hwu⟩⟩
-      · obtain ⟨v, hvG, hvt, hvs⟩ := hG.directed htG hsG
-        exact (hnc ⟨v, hG.subset hvG, hvt, hvs⟩).elim
-    rcases (ZFSet.mem_sep.mp hqD).2 with hqp | hnc
-    · exact mem_part.mpr ⟨hpP, hH.upward hqH hp_res
-        ((quotient_le c hG).mpr ⟨hH.subset hqH, hp_res, hqp⟩)⟩
-    · obtain ⟨-, r, hrG, hred⟩ := (mem_residual hG).mp (hH.subset hqH)
-      obtain ⟨s, hsG, hsr, hsp⟩ := hG.directed hrG hp
-      obtain ⟨v, hvQ, hvs, hvq⟩ := (mem_shadow.mp hred).2 s (hG.subset hsG) hsr
-      exact (hnc ⟨v, hvQ, hvq, hvs.trans (c.mono hsp)⟩).elim
-
 /-- Forcing-equivalent conditions belong to the exact same generic filters. -/
 theorem generic_iff_of_compat_iff {V : CTM.{u}} {P : ForcingPoset V.carrier}
     {p q : ZFSet.{u}} (hp : p ∈ P.P) (hq : q ∈ P.P)
@@ -276,17 +149,6 @@ theorem generic_iff_of_compat_iff {V : CTM.{u}} {P : ForcingPoset V.carrier}
     exact (ZFSet.mem_sep.mp huD).2.elim (hG.upward huG hb)
       fun hnc ↦ (hnc (h u (hG.subset huG) (hG.compat huG haG))).elim
   intro G hG; exact ⟨hdir hq (fun r hr ↦ (heq r hr).mp) hG, hdir hp (fun r hr ↦ (heq r hr).mpr) hG⟩
-
-/-- Converse: conditions belonging to the same generic filters are forcing-equivalent. -/
-theorem compat_iff_of_generic_iff {V : CTM.{u}} {P : ForcingPoset V.carrier}
-    {p q : ZFSet.{u}} (_hp : p ∈ P.P) (_hq : q ∈ P.P)
-    (heq : ∀ G, IsGeneric P G → (p ∈ G ↔ q ∈ G)) :
-    ∀ r ∈ P.P, P.Compat r p ↔ P.Compat r q := by
-  have hdir {a b : ZFSet.{u}} (h : ∀ G, IsGeneric P G → a ∈ G → b ∈ G)
-      {r : ZFSet.{u}} : P.Compat r a → P.Compat r b := fun ⟨_, hwP, hwr, hwa⟩ ↦ by
-    obtain ⟨G, hG, hwG⟩ := exists_generic V P hwP
-    exact hG.compat (hG.upward hwG hwr.mem_right hwr) (h G hG (hG.upward hwG hwa.mem_right hwa))
-  intro r _; exact ⟨hdir fun G hG ↦ (heq G hG).mp, hdir fun G hG ↦ (heq G hG).mpr⟩
 
 /-- A `PaneBridge` fixing `record P ∈ K` puts `P.P, P.le, P.one ∈ K` and fixes all three. -/
 theorem bridge_fix_record_parts {V : Set ZFSet.{u}} [TransitiveModel V] {θ K : ZFSet.{u}}

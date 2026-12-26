@@ -90,7 +90,7 @@ theorem test (ha : a ∈ names Q K) (hb : b ∈ names Q K) :
   constructor
   · intro ht
     obtain ⟨q, hq, hf⟩ := (truth_mem hg (hm.trans ha') (hm.trans hb') hn hn').mp ht
-    exact ⟨_, (quotient_filter s.cut hg).subset hq, hf⟩
+    exact ⟨_, quotient_points s.cut _ ▸ (quotient_generic s.cut hg).subset hq, hf⟩
   rintro ⟨q, hq, hf⟩
   obtain ⟨hq', h⟩ := (mem_residual (s.cut.generic hg)).mp hq
   obtain ⟨J, hj, hqj, he⟩ := s.cut.extend (s.cut.generic hg) hq' h

@@ -271,14 +271,6 @@ theorem actSym_le {hκ : κ ∈ V} (h : Bij V κ κ π) (hle : (symPrep V κ hκ
   simp only [actSym, fst_pair, snd_pair]
   exact prodPoset_le_iff.mpr ⟨actPrep_le h h1, actTok_le h h2⟩
 
-/-- `actSym` preserves order in both directions. -/
-theorem actSym_le_iff {hκ : κ ∈ V} (h : Bij V κ κ π)
-    (hp : p ∈ (symPrep V κ hκ).P) (hq : q ∈ (symPrep V κ hκ).P) :
-    (symPrep V κ hκ).Le (actSym V κ π p) (actSym V κ π q) ↔ (symPrep V κ hκ).Le p q := by
-  refine ⟨fun hle ↦ ?_, actSym_le h⟩
-  have := actSym_le h.symm hle
-  rwa [actSym_inv h hp, actSym_inv h hq] at this
-
 /-- `actSym` is definable in `V`. -/
 theorem definable_actSym (hκ : κ ∈ V) (h : Bij V κ κ π) :
     Definable2 V (fun r s ↦ s = actSym V κ π r) := by

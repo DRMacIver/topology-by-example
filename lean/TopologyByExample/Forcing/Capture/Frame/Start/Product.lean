@@ -81,9 +81,4 @@ theorem Setup.product (s : Setup M.carrier X) :
   rw [product_carrier hp hH]
   exact patterns_thin hG ((prodInr _ _).preimage_isGeneric hH) Q hq
 
-/-- The localization statement over the prepared model at the initial product. -/
-theorem Setup.product_localizes (s : Setup M.carrier X) :
-    Localizes (M.extend _ hG).carrier ((M.extend _ hG).extend _ hH).carrier X :=
-  (product_fixed hG hp hH).localizes (s.prepared hG).mem (s.prepared hG).localizes
-
 end TopologyByExample.Forcing.CaptureStart

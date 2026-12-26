@@ -71,12 +71,4 @@ theorem projects_of_lift (h : Cut P Q) (hn : Normal P) (hn' : Normal Q) (hf : f 
   obtain ⟨J, hj, rfl, hh⟩ := hh _ hg hG
   exact h.projects hj (bounds_mem _ hf) ZFSet.sep_subset (hits_bounds hn' hj hf hh)
 
-/-- Conversely, a projected extension allows a lift of each suitable generic. -/
-theorem Projects.lift (h : Projects P Q T g f) (hc : Cut P Q) (hf : f ∈ M.carrier)
-    (hg : IsGeneric P G) (he : Hit G (event P T g)) :
-    ∃ J, IsGeneric Q J ∧ part P J = G ∧ Hit J (bounds Q f) := by
-  obtain ⟨p, hp, hh⟩ := hc.choose hg (bounds_mem _ hf) (he.mono h)
-  obtain ⟨J, hj, hjp, he⟩ := hc.extend hg (mem_bounds.mp hp).1 hh
-  exact ⟨_, hj, he, _, hjp, hp⟩
-
 end TopologyByExample.Forcing.CaptureNoNew

@@ -71,14 +71,6 @@ theorem sub (n : ℕ) : row P X S n ⊆ (U n).P := by
   obtain ⟨_, _, _, ha⟩ := mem_row.mp hp
   exact h.at_cut ha
 
-/-- The level belongs to the construction universe. -/
-theorem row_mem (n : ℕ) : row P X S n ∈ V := by
-  have hs := h.mem
-  have hx := h.labels
-  have hn : zfNat n ∈ V := trans omega_mem (zfNat_mem_omega n)
-  unfold row At triple
-  exact sep_mem_of_definable (by zfdef) P.P_mem
-
 /-- Compatible choices at a given cut have the same label. -/
 theorem agree (hp : At S n x p) (hq : At S n y q) (hc : P.Compat p q) : x = y := by
   induction n generalizing p q x y with

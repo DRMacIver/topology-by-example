@@ -69,9 +69,9 @@ theorem residual_iff {P Q : ForcingPoset M.carrier} (e : Cut P Q)
     q ∈ (quotient e hg).P ↔ p ∈ G := by
   constructor
   · intro h
-    obtain ⟨J, hj, hq, rfl⟩ := e.extend hg hl.mem_left ((mem_residual hg).mp h).2
+    obtain ⟨J, hj, hq, rfl⟩ := e.extend hg hl.mem_left ((mem_quotient e hg).mp h).2
     exact ⟨hp, hj.upward hq hl.mem_right hl⟩
-  exact fun h ↦ (mem_residual hg).mpr ⟨hl.mem_left, _, h, mem_shadow.mpr ⟨hp, hr⟩⟩
+  exact fun h ↦ (mem_quotient e hg).mpr ⟨hl.mem_left, _, h, mem_shadow.mpr ⟨hp, hr⟩⟩
 
 variable {C : Plan V} {H : System V D B}
 

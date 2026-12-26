@@ -116,6 +116,21 @@ theorem sequences (ha : A ∈ V) : funsIn W ZFSet.omega A = funsIn V ZFSet.omega
   exact ⟨fun he ↦ ⟨h.func omega_mem isCountableIn_omega ha he.1 he.2, he.2⟩,
     fun he ↦ ⟨h.sub he.1, he.2⟩⟩
 
+/-- The two models have the same sequences of natural numbers. -/
+theorem omegaFuns : omegaFunsIn W = omegaFunsIn V := by
+  ext f
+  rw [mem_omegaFunsIn, mem_omegaFunsIn]
+  exact ⟨fun he ↦ ⟨h.func omega_mem isCountableIn_omega omega_mem he.1 he.2, he.2⟩,
+    fun he ↦ ⟨h.sub he.1, he.2⟩⟩
+
+/-- The two models have the same binary sequences. -/
+theorem cantorReals : cantorRealsIn W = cantorRealsIn V := by
+  have h2 : zfNat.{u} 2 ∈ V := TransitiveModel.trans omega_mem (zfNat_mem_omega 2)
+  ext f
+  rw [mem_cantorRealsIn, mem_cantorRealsIn]
+  exact ⟨fun he ↦ ⟨h.func omega_mem isCountableIn_omega h2 he.1 he.2, he.2⟩,
+    fun he ↦ ⟨h.sub he.1, he.2⟩⟩
+
 end FixedCounts
 
 end TopologyByExample.Forcing.CaptureStart

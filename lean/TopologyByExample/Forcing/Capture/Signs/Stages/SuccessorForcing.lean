@@ -6,8 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Signs.Stages.SuccessorModel
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.GoodBook
+public import TopologyByExample.Forcing.Iteration.PowerExtension
 public import TopologyByExample.Forcing.Layer029
+import TopologyByExample.Forcing.Internal.InfiniteSets
 
 /-!
 # The last order in the generic submodel
@@ -24,27 +25,6 @@ David R. MacIver.
 public section
 
 universe u
-
-namespace TopologyByExample.Forcing.Elementary
-
-open TransitiveModel
-
-/-- If the power set of `b` is small and `a` injects into `b`, then the power set of `a`
-is small. -/
-theorem HThetaSize.powerset_of_injection {V : Set ZFSet.{u}} [TransitiveModel V]
-    {θ a b : ZFSet.{u}} (s : HThetaSize V θ) (ha : a ∈ HThetaSpace V θ) (hb : b ∈ V)
-    (hi : HasInjectionIn V a b) (hp : powersetIn V b ∈ HThetaSpace V θ) :
-    powersetIn V a ∈ HThetaSpace V θ := by
-  have haV := s.mem_V ha
-  obtain ⟨-, κ, hκ, hc⟩ := (mem_heredCardLtIn s.mem s.regular.1).mp hp
-  have hpb := powersetIn_mem hb
-  refine s.powerset_of_card ha ⟨κ, hκ, ?_⟩
-  exact hasInjectionIn_trans (powersetIn_mem haV) (tc_mem hpb) (trans s.mem hκ)
-    (hasInjectionIn_trans (powersetIn_mem haV) hpb (tc_mem hpb)
-      (hasInjectionIn_powersetIn_of_hasInjectionIn haV hb hi)
-      (hasInjectionIn_of_subset hpb (subset_tc _))) hc
-
-end TopologyByExample.Forcing.Elementary
 
 namespace TopologyByExample.Forcing.CaptureIteration.Plan.GuideLink
 
@@ -146,11 +126,12 @@ theorem forcingModel (h : ForcingModel I.poset θ K) (h' : ForcingModel I.prev.p
     simp only [push_apply (I.prev.mem_iff.mp hp) I.last_mem he,
       push_apply (I.prev.mem_iff.mp hp') I.last_mem he'] at h₂
     rw [h₁, h₂]
-  have hpow := h.toHThetaSize.powerset_of_injection
+  have hpow := powersetIn_mem_heredCardLtIn_of_injection h.mem h.regular h.omega
     (h.member ((h.toElemModel).prod_mem hN h'.points)) I.poset.P_mem hpush h.power
-  have hext := CaptureSymmetry.powerset_mem_heredCardLtIn_ext M I.prev.poset h.mem h.regular
-    h.omega (h.member hN) h'.power hpow hg
-  refine el.toHThetaSize.powerset_of_injection (el.member hP) (el.inside (up hN)) ?_ hext
+  have hext := powersetIn_mem_heredCardLtIn_extension M I.prev.poset h.mem h.regular h.omega
+    (h.member hN) h'.power hpow hg
+  refine powersetIn_mem_heredCardLtIn_of_injection el.mem el.regular el.omega (el.member hP)
+    (el.inside (up hN)) ?_ hext
   have hXV := el.inside (up hX)
   have hYV := el.inside hYN
   refine hasInjectionIn_of_uniqueCode (el.inside hP) (el.inside (up hN))

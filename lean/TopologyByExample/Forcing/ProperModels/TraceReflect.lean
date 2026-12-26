@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.ProperPreservation.Tests
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.Examples.PFADefs
 import TopologyByExample.Forcing.Internal.ElementarySeparation
+import TopologyByExample.Forcing.Internal.InfiniteSets
 import TopologyByExample.Forcing.Layer025
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import all TopologyByExample.Forcing.Examples.PFADefs
@@ -254,36 +255,8 @@ private theorem powerset_mem {P B : ZFSet.{u}} (hm : Model V θ N) (hP : P ∈ V
     powersetIn V B ∈ N := by
   have hBV := hm.trans hB
   have hBH := hm.elem.2.2.1 hB
-  refine elemSubmodel_powersetIn_mem hm.mem hm.regular hm.elem.2.2 hBV hB
-    (mem_heredCardLtIn_of_subset hm.mem hm.regular hm.omega (powersetIn_mem hBV)
-      (fun x hx ↦ ?_) ?_)
-  · obtain ⟨hx, hxB⟩ := (mem_powersetIn hBV).mp hx
-    exact subset_mem_heredCardLtIn_of_mem hm.mem hm.regular.1 hx hBH hxB
-  · obtain ⟨h1, k, hk, hki⟩ := (mem_heredCardLtIn hm.mem hm.regular.1).mp hpow
-    refine ⟨k, hk, hasInjectionIn_trans (powersetIn_mem hBV) h1 (trans hm.mem hk)
-      (hasInjectionIn_powersetIn_of_hasInjectionIn hBV hP hi)
-      (hasInjectionIn_trans h1 (tc_mem h1) (trans hm.mem hk)
-        (hasInjectionIn_of_subset h1 (subset_tc _)) hki)⟩
-
-private theorem prod_omega {P : ZFSet.{u}} (hP : P ∈ V) (hω : HasInjectionIn V ZFSet.omega P) :
-    HasInjectionIn V (ZFSet.prod P ZFSet.omega) P := by
-  have hw : ZFSet.omega.{u} ∈ V := omega_mem
-  have hk := cardIn_mem (M := V) hP
-  have hc := isCardinalIn_cardIn (M := V) hP
-  have h1 := hasInjectionIn_cardIn (M := V) hP
-  have h2 := hasInjectionIn_trans hw hP hk hω h1
-  have hsub : ZFSet.omega ⊆ cardIn V P := by
-    rcases isOrdinal_omega.mem_trichotomous hc.1 with h | h | h
-    · exact hc.1.isTransitive _ h
-    · exact h.subset
-    · exact ((isCardinalIn_alephNatIn (M := V) 0).2 _ h h2).elim
-  have h3 : HasInjectionIn V (cardIn V P) P := by
-    by_contra h
-    obtain ⟨a, ha, h⟩ := exists_mem_hasInjectionIn_of_not_hasInjectionIn hk hc.1 hP h
-    exact ZFSet.mem_irrefl a (cardIn_le_of_hasInjectionIn hP (trans hk ha) (hc.1.mem ha) h ha)
-  exact hasInjectionIn_trans (prod_mem hP hw) hk hP
-    (hasInjectionIn_prod_of_bounds hk hc hsub hP hw h1 (hasInjectionIn_of_subset hw hsub))
-    h3
+  exact elemSubmodel_powersetIn_mem hm.mem hm.regular hm.elem.2.2 hBV hB
+    (powersetIn_mem_heredCardLtIn_of_injection hm.mem hm.regular hm.omega hBH hP hi hpow)
 
 /-- Submodels are closed under products. -/
 theorem prod_mem_submodel {a b : ZFSet.{u}} (hm : Model V θ N) (ha : a ∈ N) (hb : b ∈ N) :
@@ -323,7 +296,8 @@ theorem rowPreservingOn_of_param {Q : ForcingPoset V} {e r : ZFSet.{u}}
   have hω' : ZFSet.omega.{u} ∈ V := omega_mem
   have hPV := Q.P_mem
   have hpr := prod_mem hPV hω'
-  have hprod := prod_omega Q.P_mem hω
+  have hprod := hasInjectionIn_prod_of_infinite hPV hω hPV hω'
+    (hasInjectionIn_refl hPV) hω
   have hprN : ZFSet.prod Q.P ZFSet.omega ∈ N := prod_mem_submodel hm hP hωN
   let A := Q.P ∪ (powersetIn V Q.P ∪ (powersetIn V ZFSet.omega ∪
     powersetIn V (ZFSet.prod Q.P ZFSet.omega)))

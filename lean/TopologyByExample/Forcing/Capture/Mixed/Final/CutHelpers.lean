@@ -16,11 +16,18 @@ import TopologyByExample.Forcing.Examples.KappaCCPreservation
 import TopologyByExample.Forcing.Iteration.CountableSupport
 
 /-!
-# Helpers for eliminating binary Souslin trees at the final cut
+# Antichains of pairs of a tree node and a condition
 
-Provides `ccc_preserves_aleph1`, `IsPairAntichain`, `exists_ground_cover_of_aleph2CC`,
-`exists_pair_antichain_of_not_target`, `exists_tail_uncountable_antichain`, and
-`powersetIn_val_mem_space`.
+Let `T` be a binary Souslin tree and `Q` a ccc poset. A pair antichain is a set of pairs of a node
+of `T` and a condition of `Q` in which distinct comparable nodes come with incompatible
+conditions.
+
+* `exists_pair_antichain_of_not_target`: if some generic extension by `Q` makes `T` lose the Souslin
+  property, then there is a pair antichain with uncountably many nodes.
+* `exists_tail_uncountable_antichain`: conversely, such a pair antichain gives an uncountable
+  antichain of `T` in some generic extension by `Q`.
+* `exists_ground_cover_of_aleph2CC`: a set of size at most `ℵ₁` in an extension with the `ℵ₂`-chain
+  condition is covered by a ground set of size at most `ℵ₁`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -33,58 +40,6 @@ universe u
 namespace TopologyByExample.Forcing.CaptureFinal
 
 open TransitiveModel Elementary TreePoset FormulaMeta
-
-/-- Every ccc forcing preserves `ω₁`. -/
-theorem ccc_preserves_aleph1 {M : CTM.{u}} (P : ForcingPoset M.carrier)
-    (hcc : HasCCC M.carrier P) {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
-    aleph1In (M.extend P hG).carrier = aleph1In M.carrier := by
-  let : TransitiveModel M.carrier := M.model
-  have hsub := subset_genericExtension P hG.one_mem
-  obtain ⟨h1reg, hW1⟩ := isRegularCardinalIn_cardSuccIn (M := M.carrier)
-    omega_mem isCardinalIn_omega fun _ h ↦ h
-  have h1card : IsCardinalIn (M.extend P hG).carrier (aleph1In M.carrier) :=
-    hasKappaCC_preserves_cardinals_ge M P aleph1In_mem h1reg hW1
-      (fun A hA ha ↦ ⟨ZFSet.omega, omega_mem_aleph1In, hcc A hA ha⟩) hG
-      aleph1In_mem isCardinalIn_aleph1In fun _ h ↦ h
-  rcases h1card.1.mem_trichotomous (isCardinalIn_cardSuccIn (M := (M.extend P hG).carrier)
-      (hsub omega_mem)).1 with hlt | heq | hgt
-  · exact (h1card.2 ZFSet.omega (mem_cardSuccIn_of_isOrdinal omega_mem isOrdinal_omega)
-      (hasInjectionIn_of_mem_cardSuccIn (hsub omega_mem) hlt)).elim
-  · exact heq.symm
-  · obtain ⟨f, hf, hi⟩ := hasInjectionIn_of_mem_cardSuccIn omega_mem hgt
-    exact (not_hasInjectionIn_cardSuccIn (M := (M.extend P hG).carrier)
-      (hsub omega_mem) ⟨f, hsub hf, hi⟩).elim
-
-private theorem exists_gen_name {U : CTM.{u}} (Q : ForcingPoset U.carrier) :
-    ∃ τG ∈ U.carrier, IsName Q.P τG ∧
-      ∀ {H : Set ZFSet.{u}}, IsGeneric Q H → val H τG = genericSet Q H := by
-  let : TransitiveModel U.carrier := U.model
-  have hdef : Definable2 U.carrier fun p z ↦ z = ZFSet.pair (check Q.one p) p := by
-    have hc' : Definable2 U.carrier fun p c ↦ c = check Q.one p :=
-      (((CaptureCanonical.definable (V := U.carrier) CaptureMarks.checked_any).reindex
-        fun | 0 => 2 | 1 => 0 | _ => 1).spec Q.one_mem).of_iff fun _ _ ↦ Iff.rfl
-    exact (DefinablePred.ex ((hc'.reindex fun | 0 => 1 | _ => 0).and
-      (Delta0Pred.isPair trans nonempty 0 1 2).toDefinable)).of_iff fun ρ hρ ↦ by
-      simp only [Function.comp_apply, envCons_zero, envCons_succ]
-      exact ⟨fun ⟨_, _, hc, hp⟩ ↦ hc ▸ hp,
-        fun hp ↦ ⟨check Q.one (ρ 0), check_mem Q.one_mem (hρ 0), rfl, hp⟩⟩
-  obtain ⟨τG, hτGU, hτGiff⟩ := replacement_of_definable hdef Q.P_mem fun p hp ↦
-    ⟨ZFSet.pair (check Q.one p) p,
-      ⟨pair_mem (check_mem Q.one_mem (trans Q.P_mem hp)) (trans Q.P_mem hp), rfl⟩,
-      fun _ h ↦ h.2⟩
-  refine ⟨τG, hτGU, isName_iff.mpr fun z hz ↦ by
-      obtain ⟨_, p, hp, rfl⟩ := (hτGiff z).mp hz
-      exact ⟨check Q.one p, p, rfl, hp, isName_check Q.one_mem_P _⟩,
-    fun {H} hH ↦ ZFSet.ext fun x ↦ by
-      rw [mem_val, mem_genericSet hH.subset]
-      exact ⟨fun ⟨_, p, hzp, hpH, hvx⟩ ↦ by
-          obtain ⟨-, p', -, he⟩ := (hτGiff _).mp hzp
-          obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-          rw [val_check hH.one_mem] at hvx; exact hvx ▸ hpH,
-        fun hxH ↦ ⟨check Q.one x, x,
-          (hτGiff _).mpr ⟨pair_mem (check_mem Q.one_mem (trans Q.P_mem (hH.subset hxH)))
-            (trans Q.P_mem (hH.subset hxH)), x, hH.subset hxH, rfl⟩,
-          hxH, val_check hH.one_mem x⟩⟩⟩
 
 /-- A set of pairs `A ⊆ T × Q.P` whose distinct comparable tree nodes carry incompatible
 `Q`-conditions. -/
@@ -197,7 +152,7 @@ theorem exists_pair_antichain_of_not_target (U : CTM.{u}) (P : ForcingPoset U.ca
   obtain ⟨G, hG, hT_dead⟩ := hno_all
   let W := (U.extend P hG).carrier; let : TransitiveModel W := (U.extend P hG).model
   have hsub := subset_genericExtension P hG.one_mem
-  have h1_eq := ccc_preserves_aleph1 P hPcc hG
+  have h1_eq := ccc_aleph1In_eq _ P hPcc hG
   obtain ⟨B, hBW, hBT, hBanti, hBunc⟩ : ∃ B ∈ W, B ⊆ T ∧
       (∀ s ∈ B, ∀ t ∈ B, s ≠ t → ¬ s ⊆ t) ∧ ¬ IsCountableIn W B := by
     by_contra hno; push Not at hno
@@ -318,7 +273,7 @@ theorem exists_tail_uncountable_antichain (U : CTM.{u}) (Q : ForcingPoset U.carr
   have ha₁U : aleph1In U.carrier ∈ U.carrier := aleph1In_mem
   have h1_eq : ∀ H (hH : IsGeneric Q H),
       aleph1In (U.extend Q hH).carrier = aleph1In U.carrier :=
-    fun _ hH ↦ ccc_preserves_aleph1 Q hQcc hH
+    fun _ hH ↦ ccc_aleph1In_eq _ Q hQcc hH
   obtain ⟨φBD, hφBD⟩ := (by pure_formula : PureFormula
     fun _ (ρ : ℕ → ZFSet.{u}) ↦ ∀ p ∈ ρ 1, ∃ x, ∃ s, p = ZFSet.pair x s ∧
       (s ∈ ρ 0 → ∀ q ∈ x, ∃ ξ, ∃ b, q = ZFSet.pair ξ b ∧ ξ ∈ ρ 2))
@@ -329,7 +284,11 @@ theorem exists_tail_uncountable_antichain (U : CTM.{u}) (Q : ForcingPoset U.carr
     obtain ⟨H, hH, hrH⟩ := exists_generic U Q hrP
     let W := (U.extend Q hH).carrier; let : TransitiveModel W := (U.extend Q hH).model
     have hsub := subset_genericExtension Q hH.one_mem
-    obtain ⟨τG, hτGU, hτGN, hτGVal⟩ := exists_gen_name Q
+    let τG := gDot Q.P Q.one
+    have hτGU : τG ∈ U.carrier := gDot_mem Q
+    have hτGN : IsName Q.P τG := isName_gDot Q.one_mem_P
+    have hτGVal {H' : Set ZFSet.{u}} (h : IsGeneric Q H') : val H' τG = genericSet Q H' :=
+      val_gDot h.toIsFilter
     let B := ZFSet.sep (fun x ↦ ∃ s ∈ genericSet Q H, ZFSet.pair x s ∈ A) T
     have hBW : B ∈ W := by
       have hGmem : genericSet Q H ∈ W := genericSet_mem_genericExtension Q hH.toIsFilter
@@ -425,106 +384,5 @@ theorem exists_tail_uncountable_antichain (U : CTM.{u}) (Q : ForcingPoset U.carr
           (isOrdinal_aleph1In.mem hγ₀1)).mp hsubβ).elim
           (· ▸ ZFSet.mem_insert γ₀ γ₀) (ZFSet.mem_insert_of_mem _)⟩)
     (initial_isCountableIn hT hTU hγ1))
-
-/-- If `X` is a `P`-name and `𝒫(dom X × P.P) ∈ H(θ)^M`, then `𝒫(val G X) ∈ H(θ)^{M[G]}`. -/
-theorem powersetIn_val_mem_space (M : CTM.{u}) (P : ForcingPoset M.carrier)
-    {θ X : ZFSet.{u}} (hθ : HThetaSize M.carrier θ)
-    {G : Set ZFSet.{u}} (hG : IsGeneric P G)
-    (hθW : HThetaSize (M.extend P hG).carrier θ)
-    (hXM : X ∈ M.carrier) (hXN : IsName P.P X)
-    (hPoolH : powersetIn M.carrier (ZFSet.prod (dom X) P.P) ∈ HThetaSpace M.carrier θ)
-    (hValH : val G X ∈ HThetaSpace (M.extend P hG).carrier θ) :
-    powersetIn (M.extend P hG).carrier (val G X) ∈ HThetaSpace (M.extend P hG).carrier θ := by
-  let W := (M.extend P hG).carrier; let : TransitiveModel W := (M.extend P hG).model
-  have hsub := subset_genericExtension P hG.one_mem
-  let pool := powersetIn M.carrier (ZFSet.prod (dom X) P.P)
-  have hpoolM := powersetIn_mem (prod_mem (dom_mem hXM) P.P_mem)
-  obtain ⟨-, μ, hμθ, hμInj⟩ := (mem_heredCardLtIn hθ.mem hθ.regular.1).mp hPoolH
-  obtain ⟨E, hEM, hEN, hEVal⟩ := exists_evalGraph_name P hpoolM
-  have hpoolN := sep_mem_of_definable (definable1_isName P.P_mem) hpoolM
-  have hEV : val G E ∈ W := ⟨E, hEM, hEN, rfl⟩
-  have hPV := powersetIn_mem (hθW.mem_V hValH)
-  let poolSub := ZFSet.sep (fun τ ↦ ∃ S ∈ powersetIn W (val G X), ZFSet.pair τ S ∈ val G E)
-    (ZFSet.sep (IsName P.P) pool)
-  have hpoolSubW : poolSub ∈ W := sep_mem_of_definable (by zfdef) (hsub hpoolN)
-  have hsurj : HasSurjectionIn W poolSub (powersetIn W (val G X)) :=
-    ⟨ZFSet.sep (fun p ↦ ∃ τ ∈ poolSub, ∃ S ∈ powersetIn W (val G X),
-        p = ZFSet.pair τ S ∧ ZFSet.pair τ S ∈ val G E)
-      (ZFSet.prod poolSub (powersetIn W (val G X))),
-     sep_mem_of_definable (by zfdef) (prod_mem hpoolSubW hPV),
-     ⟨fun _ h ↦ ZFSet.sep_subset h, fun τ hτ ↦ by
-        obtain ⟨-, S, hSW, hES⟩ := ZFSet.mem_sep.mp hτ
-        exact ⟨S, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hτ, hSW⟩, τ, hτ, S, hSW, rfl, hES⟩,
-          fun _ hS' ↦ by
-            obtain ⟨-, _, _, _, _, he, hE'⟩ := ZFSet.mem_sep.mp hS'
-            obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-            obtain ⟨σ₁, -, -, h1⟩ := (hEVal hG.one_mem _).mp hE'
-            obtain ⟨σ₂, -, -, h2⟩ := (hEVal hG.one_mem _).mp hES
-            obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h1
-            obtain ⟨hσ, rfl⟩ := ZFSet.pair_inj.mp h2
-            rw [hσ]⟩⟩,
-     fun S hS ↦ by
-      obtain ⟨hSW, hSX⟩ := (mem_powersetIn (hθW.mem_V hValH)).mp hS
-      obtain ⟨σ, hσM, hσN, hσVal⟩ := hSW
-      let τ := ZFSet.sep (fun pr ↦ ∃ π ∈ dom X, ∃ w ∈ P.P,
-          pr = ZFSet.pair π w ∧ ForcesMem P w π σ) (ZFSet.prod (dom X) P.P)
-      have hτM : τ ∈ M.carrier := by
-        have hFM : Definable2 M.carrier fun w π ↦ ForcesMem P w π σ :=
-          ((definable3_forcesMem P).reindex fun | 0 => 1 | 1 => 2 | _ => 0).spec hσM
-        exact sep_mem_of_definable (DefinablePred.bex_const trans (dom_mem hXM)
-          (DefinablePred.bex_const trans P.P_mem
-            ((Delta0Pred.isPair trans nonempty 1 0 2).toDefinable.and
-              (hFM.reindex fun | 0 => 0 | _ => 1))) |>.of_iff fun _ _ ↦ by
-            simp only [Function.comp_apply, envCons_zero, envCons_succ])
-          (prod_mem (dom_mem hXM) P.P_mem)
-      have hτN : IsName P.P τ := isName_iff.mpr fun _ hp ↦ by
-        obtain ⟨-, π, hπ, w, hw, rfl, -⟩ := ZFSet.mem_sep.mp hp
-        obtain ⟨_, hv⟩ := mem_dom.mp hπ
-        obtain ⟨_, _, he, -, hπN⟩ := isName_iff.mp hXN _ hv
-        exact ⟨π, w, rfl, hw, (ZFSet.pair_inj.mp he).1 ▸ hπN⟩
-      have hτval : val G τ = S := ZFSet.ext fun _ ↦
-        ⟨fun hy ↦ by
-          obtain ⟨π, w, hpw, hwG, rfl⟩ := mem_val.mp hy
-          obtain ⟨-, _, hπ', _, _, he, hF⟩ := ZFSet.mem_sep.mp hpw
-          obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-          obtain ⟨_, hv⟩ := mem_dom.mp hπ'
-          obtain ⟨_, _, hev, -, hπN⟩ := isName_iff.mp hXN _ hv
-          let ρ : ℕ → ZFSet.{u} := fun | 0 => π | _ => σ
-          rw [← hσVal]
-          exact (truth_lemma hG (.mem 0 1) (ρ := ρ)
-            (fun i ↦ by cases i <;> [exact trans (dom_mem hXM) hπ'; exact hσM])
-            (fun i ↦ by cases i with
-              | zero => change IsName P.P π; rw [(ZFSet.pair_inj.mp hev).1]; exact hπN
-              | succ _ => exact hσN)).mpr
-            ⟨w, hwG, hF⟩,
-         fun hy ↦ by
-          obtain ⟨π, q, hqX, -, hval⟩ := mem_val.mp (hSX hy)
-          obtain ⟨_, _, hev, -, hπN⟩ := isName_iff.mp hXN _ hqX
-          have hπd := mem_dom.mpr ⟨q, hqX⟩
-          let ρ : ℕ → ZFSet.{u} := fun | 0 => π | _ => σ
-          obtain ⟨w, hwG, hwF⟩ := (truth_lemma hG (.mem 0 1) (ρ := ρ)
-            (fun i ↦ by cases i <;> [exact trans (dom_mem hXM) hπd; exact hσM])
-            (fun i ↦ by cases i with
-              | zero => change IsName P.P π; rw [(ZFSet.pair_inj.mp hev).1]; exact hπN
-              | succ _ => exact hσN)).mp
-            (by change val G π ∈ val G σ; rw [hval, hσVal]; exact hy)
-          exact mem_val.mpr ⟨π, w, ZFSet.mem_sep.mpr
-            ⟨ZFSet.pair_mem_prod.mpr ⟨hπd, hG.subset hwG⟩, π, hπd, w, hG.subset hwG, rfl, hwF⟩,
-            hwG, hval⟩⟩
-      have hτP : τ ∈ pool := (mem_powersetIn (prod_mem (dom_mem hXM) P.P_mem)).mpr
-        ⟨hτM, ZFSet.sep_subset⟩
-      have hE := (hEVal hG.one_mem _).mpr ⟨τ, hτP, hτN, by rw [hτval]⟩
-      have hτs : τ ∈ poolSub := ZFSet.mem_sep.mpr ⟨ZFSet.mem_sep.mpr ⟨hτP, hτN⟩, S, hS, hE⟩
-      exact ⟨τ, hτs, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hτs, hS⟩, τ, hτs, S, hS, rfl, hE⟩⟩⟩
-  exact mem_heredCardLtIn_of_subset hθW.mem hθW.regular hθW.omega hPV
-    (fun _ hS ↦ let ⟨hSW, hSX⟩ := (mem_powersetIn (hθW.mem_V hValH)).mp hS
-      hθW.subset hSW hValH hSX)
-    ⟨μ, hμθ, hasInjectionIn_trans hPV hpoolSubW (hsub (trans hθ.mem hμθ))
-      (hasInjectionIn_of_hasSurjectionIn hPV hpoolSubW hsurj)
-      (hasInjectionIn_trans hpoolSubW (hsub hpoolM) (hsub (trans hθ.mem hμθ))
-        (hasInjectionIn_of_subset hpoolSubW fun _ h ↦ ZFSet.sep_subset (ZFSet.sep_subset h))
-        (HasInjectionIn.in_larger_model
-          (hasInjectionIn_trans hpoolM (tc_mem hpoolM) (trans hθ.mem hμθ)
-            (hasInjectionIn_of_subset hpoolM (subset_tc pool)) hμInj) hsub))⟩
 
 end TopologyByExample.Forcing.CaptureFinal

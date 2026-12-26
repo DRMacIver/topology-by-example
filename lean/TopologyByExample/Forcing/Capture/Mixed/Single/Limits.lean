@@ -9,7 +9,13 @@ public import TopologyByExample.Forcing.Capture.Mixed.Single.Joint
 public import TopologyByExample.Forcing.Capture.Mixed.TraceQuiet.Quiet
 
 /-!
-# Preserving the chain condition at the initial and limit stages
+# The chain condition of the patterns at the first stage and at limits
+
+* `start_ccc`, `start_product`, `start_keeps`: the order at the first cut is trivial, and it
+  preserves the chain condition of the patterns.
+* `History.joint_limit`: at a limit cut every parameter has a model with joint master conditions for
+  the vertical order and the pattern order. So the vertical order preserves the chain condition
+  of the pattern order there.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

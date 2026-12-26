@@ -9,7 +9,17 @@ public import TopologyByExample.Forcing.Capture.Mixed.Single.Selection
 public import TopologyByExample.Forcing.Capture.Mixed.Tails.Last
 
 /-!
-# Countably many tasks testing all product conditions
+# Countably many tasks for the product with the patterns
+
+Let `K` be a model in the tower of a walk with endpoint `i`. We look for conditions of the vertical
+order at `i` which are master conditions over `K` for the product of this order with the pattern
+order (`Walk.joint`).
+
+* `Walk.traces`: the traces on `K` of the dense subsets of the product in `K` form a countable
+  family in the universe at the supremum of the cuts.
+* `Walk.decide`: so do suitable patterns which decide the trace of the pattern filter on `K`.
+* `Walk.Duties`, `Walk.duties`: one sequence in this universe lists all pairs of such a trace and
+  such a pattern. Each pair is a task.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

@@ -89,16 +89,4 @@ theorem cut (R : ForcedPosetData M P) (hi : i ∈ M.carrier) (hf : Fresh P.P i) 
 theorem normal (R : ForcedPosetData M P) (hi : i ∈ M.carrier) (hf : Fresh P.P i) :
     Normal (present R hi hf).poset := (present R hi hf).normal (sat_normal _)
 
-/-- A generic for the tagged order can be read as an ordinary two-step generic. -/
-theorem generic (hi : i ∈ M.carrier) (hf : Fresh P.P i)
-    (hg : IsGeneric (present R hi hf).poset G) :
-    IsGeneric (twoStepPoset M P R) ((present R hi hf).dense.image G) :=
-  sat_generic.mp ((present R hi hf).dense.image_generic hg)
-
-/-- The order change preserves the entire extension. -/
-theorem extension (hi : i ∈ M.carrier) (hf : Fresh P.P i)
-    (hg : IsGeneric (present R hi hf).poset G) :
-    (M.extend _ hg).carrier = (M.extend _ (generic hi hf hg)).carrier :=
-  (present R hi hf).dense.extension hg
-
 end TopologyByExample.Forcing.CaptureStages

@@ -7,19 +7,27 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Final.ReflectCut
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
+import TopologyByExample.Forcing.Capture.Mixed.Pairing.Crossing
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Bounding and naming binary Souslin trees below proper cuts
+# Names and sets below proper cuts
 
-Consolidates:
-- `bounded_below_aleph2_mem`, `not_short_aleph2`, `exists_hor_cut_below`, `exists_ord_cut_below`,
-- `exists_nice_name_of_small_subset`, `exists_name_in_tc_of_mem_val`,
-  `exists_cond_name_in_tc_of_record`, `exists_hor_cut_of_small_subset`,
-  `exists_ord_cut_of_small_subset`,
-- `ground_cover_three_step`, `exists_nice_hor_names`, `push_pair_antichain`,
-- `ran_name_small`, `isName_nice_of_subset`, `union_size_aleph1`, `singleton_size_aleph1`,
-  `func_on_aleph1_size`, `souslin_subset_binPairs_ground`, `descend_nice_tree_name`.
+A set of size at most `ℵ₁` in the last extensions of the mixed iteration appears at a cut below
+`ω₂`, and so does its name.
+
+* `exists_hor_cut_below`, `exists_ord_cut_below`, `exists_hor_cut_of_small_subset`,
+  `exists_ord_cut_of_small_subset`: a condition, or a set of at most `ℵ₁` conditions, of the
+  horizontal or the vertical order at `ω₂` belongs to the order at a proper cut.
+* `exists_nice_name_of_small_subset`: a subset of size at most `ℵ₁` of a ground set has a name of
+  size at most `ℵ₁`, if the forcing has the `ℵ₂`-chain condition and preserves `ℵ₁`.
+* `ground_cover_three_step`: such a set in the last of the three extensions is covered by a set of
+  size at most `ℵ₁` in the ground model.
+* `souslin_subset_binPairs_ground`: the nodes of a binary Souslin tree in an extension without new
+  countable subsets of ground sets belong to the ground model.
+* `descend_nice_tree_name`: a name of size at most `ℵ₁` for a tree belongs to the horizontal
+  extension at a proper cut.
+* `push_pair_antichain`: a map which reflects incompatibility preserves pair antichains.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -36,53 +44,24 @@ open CaptureThreads CaptureCuts CaptureMarks CaptureEvents TreePoset FormulaMeta
 
 variable {M : CTM.{u}}
 
-/-- Any subset of `aleph2In V` in `V` of size at most `aleph1In V` is bounded below `aleph2In V`. -/
-theorem bounded_below_aleph2_mem {V : Set ZFSet.{u}} [TransitiveModel V] {S : ZFSet.{u}}
-    (hSM : S ∈ V) (hSsub : S ⊆ aleph2In V) (hSsz : HasInjectionIn V S (aleph1In V)) :
-    ∃ β ∈ aleph2In V, S ⊆ β := by
-  rcases ZFSet.eq_empty_or_nonempty S with rfl | ⟨x₀, hx₀⟩
-  · exact ⟨∅, isOrdinal_aleph2In.mem_trans omega_mem_aleph1In aleph1In_mem_aleph2In |>
-      isOrdinal_aleph2In.mem_trans ZFSet.omega_zero, ZFSet.empty_subset _⟩
-  · obtain ⟨h2reg, -⟩ := isRegularCardinalIn_cardSuccIn (M := V)
-      aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
-    obtain ⟨g, hgV, hgf, hgs⟩ := hasSurjectionIn_of_hasInjectionIn hSM aleph1In_mem hx₀ hSsz
-    have hg2 : ZFSet.IsFunc (aleph1In V) (aleph2In V) g :=
-      ⟨fun _ hz ↦ let ⟨a, ha, b, hb, e⟩ := ZFSet.mem_prod.mp (hgf.1 hz)
-        e ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hSsub hb⟩, hgf.2⟩
-    obtain ⟨β, hβ, hβub⟩ := h2reg.2.2 (aleph1In V) aleph1In_mem_aleph2In g hgV hg2
-    exact ⟨β, hβ, fun s hs ↦ let ⟨ξ, hξ, hξs⟩ := hgs s hs
-      (apply_eq_of_mem (isFunction_of_isFunc hg2) hξs).symm ▸ hβub ξ hξ⟩
-
-/-- `aleph2In V` is never of countable cofinality in `V`. -/
-theorem not_short_aleph2 {V : Set ZFSet.{u}} [TransitiveModel V] : ¬ Short V (aleph2In V) := by
-  rintro ⟨X, hXV, hXsub, hXcnt, hU⟩
-  obtain ⟨β, hβ, hXβ⟩ := bounded_below_aleph2_mem hXV hXsub
-    (hasInjectionIn_trans hXV omega_mem aleph1In_mem hXcnt
-      (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In))
-  obtain ⟨x, hxX, hβx⟩ := ZFSet.mem_sUnion.mp (hU ▸ hβ)
-  exact ZFSet.mem_irrefl β ((isOrdinal_aleph2In.mem hβ).mem_trans hβx (hXβ hxX))
-
 /-- Every condition in `d.horPoset hκδ` appears at some proper cut `j ∈ d.κ`. -/
 theorem exists_hor_cut_below {N : CTM.{u}} (d : CaptureHorizontal.ChainData N)
     (hκ : d.κ = aleph2In N.carrier) {p : ZFSet.{u}}
     (hp : p ∈ (d.horPoset (ZFSet.mem_insert d.κ d.κ)).P) :
     ∃ j, ∃ hj : j ∈ d.κ, p ∈ (d.horPoset (d.δ_ord.mem_trans hj (ZFSet.mem_insert d.κ d.κ))).P :=
   d.continuous d.κ (ZFSet.mem_insert d.κ d.κ)
-    ⟨(ZFSet.isOrdinal_empty.subset_iff_eq_or_mem d.κ_limit.1).mp (ZFSet.empty_subset _)
-        |>.resolve_left (Ne.symm d.κ_limit.2.1),
-      fun h ↦ ZFSet.mem_irrefl d.κ.sUnion (ZFSet.mem_sUnion.mpr
-        ⟨insert d.κ.sUnion d.κ.sUnion, d.κ_limit.2.2 _ h, ZFSet.mem_insert _ _⟩)⟩
-    (hκ ▸ not_short_aleph2) p hp
+    (hκ ▸ CapturePairing.limit_two) (hκ ▸ CapturePairing.long_two) p hp
 
 /-- Every condition in `L.order hH` at `κ` appears at some proper cut `j ∈ κ`. -/
 theorem exists_ord_cut_below {N : CTM.{u}} {L : Layout N}
-    (hκ : aleph2In N.carrier ∈ L.δ) (hκlim : Limit (aleph2In N.carrier))
+    (hκ : aleph2In N.carrier ∈ L.δ)
     {H : Set ZFSet.{u}} (hH : IsGeneric (L.hor hκ) H)
     (h2 : aleph2In (L.world hH).carrier = aleph2In N.carrier)
     {r : ZFSet.{u}} (hr : r ∈ (L.order hH).P) :
     ∃ j, ∃ hj : j ∈ aleph2In N.carrier,
       r ∈ (L.old hH (L.ord.mem_trans hj hκ) ((L.ord.mem hκ).subset_of_mem hj)).P :=
-  L.direct hH hκlim (fun h ↦ not_short_aleph2 (V := (L.world hH).carrier) (h2.symm ▸ h)) hr
+  L.direct hH CapturePairing.limit_two
+    (fun h ↦ CapturePairing.long_two (V := (L.world hH).carrier) (h2.symm ▸ h)) hr
 
 private theorem check_inj_local (one : ZFSet.{u}) {x y : ZFSet.{u}}
     (h : check one x = check one y) : x = y := by
@@ -210,8 +189,8 @@ theorem exists_nice_name_of_small_subset (M : CTM.{u}) (P : ForcingPoset M.carri
   have hfamM : fam ∈ M.carrier := pairSep_mem
     ((by zfdef [happ] : Definable2 M.carrier fun x B ↦ ∃ A ∈ M.carrier, A = apply F x ∧
         ∀ z ∈ M.carrier, z ∈ B ↔ ∃ b ∈ A, z = ZFSet.pair x b).of_iff fun ρ hρ ↦
-      ⟨fun ⟨_, _, rfl, hiff⟩ ↦ ext_in (hρ 1) (prod_mem (singleton_mem (hρ 0))
-          (apply_mem hFM' (hρ 0))) fun z hz ↦ by
+      ⟨fun ⟨_, _, rfl, hiff⟩ ↦ (CaptureIteration.internal_ext (hρ 1)
+          (prod_mem (singleton_mem (hρ 0)) (apply_mem hFM' (hρ 0)))).mpr fun z hz ↦ by
           rw [hiff z hz, ZFSet.mem_prod]
           exact ⟨fun ⟨b, hb, he⟩ ↦ ⟨ρ 0, ZFSet.mem_singleton.mpr rfl, b, hb, he⟩,
             fun ⟨_, ha, b, hb, he⟩ ↦ ⟨b, hb, (ZFSet.mem_singleton.mp ha) ▸ he⟩⟩,
@@ -349,7 +328,7 @@ theorem exists_hor_cut_of_small_subset {N : CTM.{u}} (d : CaptureHorizontal.Chai
     exact ⟨j, TransitiveModel.trans d.κ_mem hj, hj, record (d.horPoset hjδ),
       record_mem (d.horPoset hjδ), hE_iff.mpr ⟨hjδ, rfl⟩, _, _, rfl, hpj⟩
   obtain ⟨f, hfm, hff, hfr⟩ := exists_selector_of_definable hUN hBM hdef hBcov
-  obtain ⟨β, hβκ, hβsub⟩ := bounded_below_aleph2_mem (ran_mem hfm)
+  obtain ⟨β, hβκ, hβsub⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 (ran_mem hfm)
     (fun _ hj ↦ let ⟨p, hp⟩ := mem_ran.mp hj
       hκ ▸ apply_eq_of_mem (isFunction_of_isFunc hff) hp ▸
         (hfr p (ZFSet.pair_mem_prod.mp (hff.1 hp)).1).1)
@@ -372,7 +351,7 @@ theorem exists_hor_cut_of_small_subset {N : CTM.{u}} (d : CaptureHorizontal.Chai
 /-- Every subset of `(L.order hH).P` at `κ` of size `≤ ℵ₁` sits inside `(L.order hH_j).P` for
 some proper cut `j ∈ κ`. -/
 theorem exists_ord_cut_of_small_subset {N : CTM.{u}} {L : Layout N}
-    (hκ : aleph2In N.carrier ∈ L.δ) (hκlim : Limit (aleph2In N.carrier))
+    (hκ : aleph2In N.carrier ∈ L.δ)
     {H : Set ZFSet.{u}} (hH : IsGeneric (L.hor hκ) H)
     (h2 : aleph2In (L.world hH).carrier = aleph2In N.carrier)
     {U : ZFSet.{u}} (hUW : U ∈ (L.world hH).carrier) (hUsub : U ⊆ (L.order hH).P)
@@ -398,12 +377,12 @@ theorem exists_ord_cut_of_small_subset {N : CTM.{u}} {L : Layout N}
                                 exact congrArg (ZFSet.pair j) (L.old_live hH _ _).code.symm⟩⟩
   have hdef := definable2_cut_mem hκW hTprevW
   obtain ⟨B, hBM, hBcov⟩ := collection_of_definable hdef hUW fun p hp ↦ by
-    obtain ⟨j, hj, hpj⟩ := exists_ord_cut_below hκ hκlim hH h2 (hUsub hp)
+    obtain ⟨j, hj, hpj⟩ := exists_ord_cut_below hκ hH h2 (hUsub hp)
     let Q := L.old hH (L.ord.mem_trans hj hκ) ((L.ord.mem hκ).subset_of_mem hj)
     exact ⟨j, TransitiveModel.trans hκW hj, hj, record Q, record_mem Q,
       hprev_iff.mpr ⟨hj, rfl⟩, _, _, rfl, hpj⟩
   obtain ⟨f, hfm, hff, hfr⟩ := exists_selector_of_definable hUW hBM hdef hBcov
-  obtain ⟨β, hβW, hβsub⟩ := bounded_below_aleph2_mem (ran_mem hfm)
+  obtain ⟨β, hβW, hβsub⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 (ran_mem hfm)
     (fun _ hj ↦ let ⟨p, hp⟩ := mem_ran.mp hj
       h2.symm ▸ apply_eq_of_mem (isFunction_of_isFunc hff) hp ▸
         (hfr p (ZFSet.pair_mem_prod.mp (hff.1 hp)).1).1)
@@ -434,7 +413,7 @@ theorem exists_ord_cut_of_small_subset {N : CTM.{u}} {L : Layout N}
 
 /-- Cover a subset `S ⊆ B` (`B ∈ M`) of size `≤ ℵ₁` in `U_a` by a ground set `C ∈ M`. -/
 theorem ground_cover_three_step {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hX₁ : (sd.toSource.layout hg).Guided X₁) {a : ZFSet.{u}}
     (ha : a ∈ aleph2In M.carrier) {H_a : Set ZFSet.{u}}
     (hH_a : IsGeneric ((sd.toSource.layout hg).hor
@@ -454,7 +433,7 @@ theorem ground_cover_three_step {hP : PowerBase M} (sd : SourceData hP) {G : Set
     ((hX₁.preserved haδ).quiet hH_a _ hJ_a).aleph1
     (subset_genericExtension _ hH_a.one_mem (subset_genericExtension _ hg.one_mem hBM)) hSU hSB hSsz
   obtain ⟨C₂, hC₂N, hC₂B, hC₁C₂, hC₂sz⟩ := exists_ground_cover_of_aleph2CC N₁ (L₁.hor haδ)
-    (hasAleph2CC_of_hasCCC hhor_ccc) hH_a (ccc_preserves_aleph1 _ hhor_ccc hH_a)
+    (hasAleph2CC_of_hasCCC hhor_ccc) hH_a (ccc_aleph1In_eq _ _ hhor_ccc hH_a)
     (subset_genericExtension _ hg.one_mem hBM) hC₁W hC₁B hC₁sz
   obtain ⟨C₃, hC₃M, hC₃B, hC₂C₃, hC₃sz⟩ := exists_ground_cover_of_aleph2CC M _ sd.toSource.cc hg
     (sd.toSource.first hg) hBM hC₂N hC₂B hC₂sz
@@ -703,7 +682,7 @@ private theorem reconstruct_tree_name_mem {W_κ W_star : Set ZFSet.{u}}
               obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he; exact h1 ▸ h2 ▸ hq'⟩
         have hfx_W : apply fS ζ ∈ W_star := hfx_eq ▸ sep_mem_of_definable
           (by have := TransitiveModel.trans h1_mem_s hζ1; zfdef) (prod_mem h1_mem_s h2_mem_s)
-        exact ext_in hxS' hfx_W fun q hq ↦ by
+        exact (CaptureIteration.internal_ext hxS' hfx_W).mpr fun q hq ↦ by
           rw [hfx_eq, ZFSet.mem_sep]; exact hxiff q hq
       have hνeq := (apply_eq_of_mem (isFunction_of_isFunc hνf) hξν).symm
       obtain ⟨_, _, r₁, _, hg₁, hνe⟩ := hνrel ξ hξ
@@ -759,7 +738,7 @@ private theorem reconstruct_tree_name_mem {W_κ W_star : Set ZFSet.{u}}
 /-- Descend a nice `order_{i₁}`-name `τ_T ∈ W_κ` supported on `S ⊆ binPairs` of size `≤ ℵ₁`
 to a proper cut `i_* ∈ κ` above `i₁` such that `τ_T ∈ W_{i_*}` and `p₀_raw ∈ (hor_{i_*}).P`. -/
 theorem descend_nice_tree_name {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {H_κ : Set ZFSet.{u}}
     (hH_κ : IsGeneric ((sd.toSource.layout hg).hor (sd.toSource.last hg)) H_κ)
     (h1_W : aleph1In ((sd.toSource.layout hg).world hH_κ).carrier =
@@ -787,7 +766,7 @@ theorem descend_nice_tree_name {hP : PowerBase M} (sd : SourceData hP) {G : Set 
   let L₁ := sd.toSource.layout hg; let N₁ := M.extend _ hg; let d := sd.chainAt hg
   let κ := aleph2In M.carrier; let hκδ := sd.toSource.last hg; let W_κ := (L₁.world hH_κ).carrier
   let : TransitiveModel N₁.carrier := N₁.model; let : TransitiveModel W_κ := (L₁.world hH_κ).model
-  have hκ_eq : d.κ = κ := (sd.chain hg).choose_spec.1
+  have hκ_eq : d.κ = κ := (sd.chain hg).length
   have hhor_2cc := hasAleph2CC_of_hasCCC (d.hor_ccc hκδ)
   have hi₁δ := L₁.ord.mem_trans hi₁ hκδ
   let hH_i₁ := (L₁.cut hi₁δ hκδ (isOrdinal_aleph2In.subset_of_mem hi₁)).generic hH_κ
@@ -941,7 +920,7 @@ theorem descend_nice_tree_name {hP : PowerBase M} (sd : SourceData hP) {G : Set 
   have hν_star := hlift_mem hηνN hηνp
     (fun _ h ↦ ZFSet.mem_union.mpr (.inr (ZFSet.mem_union.mpr (.inr h)))) hηνv
   have h1_star_eq : aleph1In W_star = aleph1In W_κ :=
-    (ccc_preserves_aleph1 _ (d.hor_ccc hi_star_δ) hH_star).trans h1_W.symm
+    (ccc_aleph1In_eq _ _ (d.hor_ccc hi_star_δ) hH_star).trans h1_W.symm
   have h1_mem_s : aleph1In W_κ ∈ W_star := h1_star_eq ▸ aleph1In_mem
   have h2_mem_s : zfNat.{u} 2 ∈ W_star :=
     TransitiveModel.trans (M := W_star) omega_mem (zfNat_mem_omega 2)

@@ -431,19 +431,6 @@ theorem subset_oddIdx (hα : α.IsOrdinal) : α ⊆ oddIdx α := by
     rwa [hα.toZFSet_rank_eq, (isOrdinal_oddIdx hα).toZFSet_rank_eq] at hlt'
   exact (isOrdinal_oddIdx hα).subset_of_mem hmem
 
-private theorem ord_trichotomy {x y : ZFSet.{u}} (hx : x.IsOrdinal) (hy : y.IsOrdinal) :
-    x ∈ y ∨ x = y ∨ y ∈ x := by
-  rcases lt_trichotomy x.rank y.rank with h | h | h
-  · exact .inl (by
-      have := Ordinal.toZFSet_mem_toZFSet_iff.mpr h
-      rwa [hx.toZFSet_rank_eq, hy.toZFSet_rank_eq] at this)
-  · exact .inr (.inl (by
-      have := congrArg Ordinal.toZFSet h
-      rwa [hx.toZFSet_rank_eq, hy.toZFSet_rank_eq] at this))
-  · exact .inr (.inr (by
-      have := Ordinal.toZFSet_mem_toZFSet_iff.mpr h
-      rwa [hx.toZFSet_rank_eq, hy.toZFSet_rank_eq] at this))
-
 /-- Any ground subset `C ⊆ κ \ a` of size at most `ℵ₁` (for `κ = ω₂^V` and `a ∈ κ`)
 can be moved into `oddSet κ \ oddSet a` by an internal involution of `κ` fixing `a` pointwise. -/
 theorem exists_perm_moving_to_odd {a C : ZFSet.{u}}
@@ -504,7 +491,7 @@ theorem exists_perm_moving_to_odd {a C : ZFSet.{u}}
     intro α hα
     obtain ⟨hακ, hαβ⟩ := ZFSet.mem_sdiff.mp hα
     have hβα : β ⊆ α := by
-      rcases ord_trichotomy (hκ_ord.mem hβκ) (hκ_ord.mem hακ) with h | rfl | h
+      rcases (hκ_ord.mem hβκ).mem_trichotomous (hκ_ord.mem hακ) with h | rfl | h
       · exact (hκ_ord.mem hακ).subset_of_mem h
       · exact fun _ hx ↦ hx
       · exact (hαβ h).elim

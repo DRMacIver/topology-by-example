@@ -5,348 +5,203 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.TableBuilt
+public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Guided
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.DefinedNames
+public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.IterFormula
+import TopologyByExample.Forcing.Capture.Frame.Formula.Operations
 
 /-!
-# Constructing the single `symPrep`-names `E_name` and `T_name`
+# Names for the tables of orders
 
-Applies `maximal_principle` to `pf_horRecord` and `pf_patRecord` to produce single
-`symPrep`-names evaluating to `d.E_table` and `d.T_table` for every `symPrep`-generic `G`.
+Suppose that every generic extension by `P` contains the iterations and the tokens of a `ChainData`,
+all of the same length `κ`, and that the system of assignments, the book and the enumeration of the
+tokens have names. The conditions of the horizontal order at a cut `i ≤ κ`, and those of the
+pattern order, are then given by formulas. So one name denotes the table of the horizontal orders
+in every extension (`exists_E_table_name`), and another one the table of the pattern orders
+(`exists_T_table_name`).
 
-This file was written by Gemini (Google's AI model) working under the direction of
+This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
 -/
 
-@[expose] public noncomputable section
+public noncomputable section
 
 universe u
 
 namespace TopologyByExample.Forcing.CaptureSymmetry
 
-open TransitiveModel PureDelta0 CapturePatterns CaptureHorizontal
+open TransitiveModel TreePoset CaptureFormula FormulaMeta CapturePatterns CaptureHorizontal
 open CaptureStages CaptureIteration CaptureIteration.Plan CaptureJoint
 
-variable {M : CTM.{u}}
+variable {M : CTM.{u}} {κ i s z : ZFSet.{u}}
 
-/-- Build a single `R`-name `E_name` evaluating to `d.E_table` for any family of
-`ChainData` matching the given `R`-names `(PI, LI, B_all)`. -/
-theorem exists_E_table_name {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (_hκ_lim : IsLimitOrdinal κ)
-    {PI LI B_all : ZFSet.{u}}
-    (hPIm : PI ∈ M.carrier) (hPIn : IsName (symPrep M.carrier κ hκ).P PI)
-    (hLIm : LI ∈ M.carrier) (hLIn : IsName (symPrep M.carrier κ hκ).P LI)
-    (hBam : B_all ∈ M.carrier) (hBan : IsName (symPrep M.carrier κ hκ).P B_all)
-    (hdata : ∀ G (hG : IsGeneric (symPrep M.carrier κ hκ) G),
-      ∃ d : ChainData (M.extend (symPrep M.carrier κ hκ) hG),
-        d.κ = κ ∧ d.B = val G B_all ∧
-        d.I.poset.P = val G PI ∧ d.I.poset.le = val G LI) :
-    let R := symPrep M.carrier κ hκ
-    ∃ E_name ∈ M.carrier, IsName R.P E_name ∧
-      ∀ G (hG : IsGeneric R G)
-        (d : ChainData (M.extend R hG)),
-        d.κ = κ → d.B = val G B_all →
-        d.I.poset.P = val G PI → d.I.poset.le = val G LI →
-        val G E_name = d.E_table := by
-  let R := symPrep M.carrier κ hκ
-  let cδ := check R.one (insert κ κ)
-  let cκ := check R.one κ
-  let co := check R.one (oddBijGraph κ)
-  let cω := check R.one ZFSet.omega
-  let cE := check R.one (entries M.carrier false)
-  let c0 := check R.one ∅
-  have h1P := R.one_mem_P
-  have hδm : insert κ κ ∈ M.carrier := insert_mem hκ hκ
-  have hom : oddBijGraph κ ∈ M.carrier := oddBijGraph_mem hκ
-  have hEm : entries M.carrier false ∈ M.carrier := entries_mem false
-  let ρ : ℕ → ZFSet.{u} := fun
-    | 0 => cδ | 1 => PI | 2 => LI | 3 => B_all | 4 => cκ
-    | 5 => co | 6 => cω | 7 => cE | _ => c0
-  have hρm : ∀ i, ρ i ∈ M.carrier := fun i ↦ by
-    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | i
-    exacts [check_mem R.one_mem hδm, hPIm, hLIm, hBam, check_mem R.one_mem hκ,
-      check_mem R.one_mem hom, check_mem R.one_mem omega_mem, check_mem R.one_mem hEm,
-      check_mem R.one_mem (empty_mem _)]
-  have hρn : ∀ i, IsName R.P (ρ i) := fun i ↦ by
-    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | i
-    exacts [isName_check h1P _, hPIn, hLIn, hBan, isName_check h1P _,
-      isName_check h1P _, isName_check h1P _, isName_check h1P _, isName_check h1P _]
-  have hE_eq {G : Set ZFSet.{u}} (hG : IsGeneric R G) :
-      entries (M.extend R hG).carrier false = entries M.carrier false := by
-    let : TransitiveModel (M.extend R hG).carrier := (M.extend R hG).model
-    have h1 := countablyClosed_aleph1In_eq M R (symPrep_closed hκ) hG
-    simp [entries, letters, h1]
-  have harg_mem {G : Set ZFSet.{u}} (hG : IsGeneric R G) (E : ZFSet.{u})
-      (hEM : E ∈ (M.extend R hG).carrier) :
-      ∀ i, envCons E (val G ∘ ρ) i ∈ (M.extend R hG).carrier := fun i ↦ by
-    let W := (M.extend R hG).carrier
-    let : TransitiveModel W := (M.extend R hG).model
-    have hMW : M.carrier ⊆ W := subset_genericExtension R hG.one_mem
-    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | i
-    · exact hEM
-    · change val G cδ ∈ W; rw [val_check hG.one_mem]; exact hMW hδm
-    · exact ⟨PI, hPIm, hPIn, rfl⟩
-    · exact ⟨LI, hLIm, hLIn, rfl⟩
-    · exact ⟨B_all, hBam, hBan, rfl⟩
-    · change val G cκ ∈ W; rw [val_check hG.one_mem]; exact hMW hκ
-    · change val G co ∈ W; rw [val_check hG.one_mem]; exact hMW hom
-    · change val G cω ∈ W; rw [val_check hG.one_mem]; exact hMW omega_mem
-    · change val G cE ∈ W; rw [val_check hG.one_mem]; exact hMW hEm
-    · change val G c0 ∈ W; rw [val_check hG.one_mem]; exact empty_mem _
-  -- Under `envCons r (envCons i (envCons z (envCons E (val G ∘ ρ))))`:
-  -- `0=r, 1=i, 2=z, 3=E, 4=δ, 5=PI, 6=LI, 7=B_all, 8=κ, 9=oBG, 10=ω, 11=Ent, 12=∅`.
-  obtain ⟨φ, hφ⟩ := PureFormula.all ((PureDelta0.mem 0 1).toPureFormula.iff
-    (PureFormula.bex 2 (PureFormula.ex
-      ((PureDelta0.isPair 1 0 2).toPureFormula.and
-        (pf_horRecord 1 0 5 6 7 8 9 10 11 12)))))
-  have htable_iff {G : Set ZFSet.{u}} (hG : IsGeneric R G) (d : ChainData (M.extend R hG))
-      (hdκ : d.κ = κ) (hdB : d.B = val G B_all)
-      (hdP : d.I.poset.P = val G PI) (hdL : d.I.poset.le = val G LI)
-      {E : ZFSet.{u}} (hEM : E ∈ (M.extend R hG).carrier) :
-      Realize (M.extend R hG).carrier φ (envCons E (val G ∘ ρ)) ↔ E = d.E_table := by
-    let W := (M.extend R hG).carrier
-    let : TransitiveModel W := (M.extend R hG).model
-    rw [hφ W trans _ (harg_mem hG E hEM)]
-    have hδ_eq : d.δ = insert κ κ := by change insert d.κ d.κ = _; rw [hdκ]
-    have hr_iff {i r : ZFSet.{u}} (hi : i ∈ d.δ) (hr : r ∈ W) :
-        (∃ P₁ ∈ W, ∃ L₁ ∈ W, ∃ P₂ ∈ W, ∃ L₂ ∈ W, ∃ P ∈ W, ∃ L ∈ W, ∃ q ∈ W,
-          (∀ p ∈ W, p ∈ P₁ ↔ p ∈ val G PI ∧ p ⊆ ZFSet.prod i (entries W false)) ∧
-          (∀ z ∈ W, z ∈ L₁ ↔ z ∈ val G LI ∧ ∃ p ∈ P₁, ∃ q' ∈ P₁, z = ZFSet.pair p q') ∧
-          (∀ s ∈ W, s ∈ P₂ ↔
-            (s ⊆ ZFSet.prod κ ZFSet.omega ∧ IsFunction s ∧
-              (∃ a ∈ W, a = dom s ∧ HasInjectionIn W a ZFSet.omega) ∧
-              (∀ t ∈ val G B_all, ∃ F ∈ W, F ⊆ κ ∧ (∃ n ∈ ZFSet.omega, HasInjectionIn W F n) ∧
-                ∀ α ∈ κ, ∀ y ∈ ZFSet.omega, ∀ w ∈ ZFSet.omega, α ∉ F →
-                  ZFSet.pair α y ∈ s → ZFSet.pair α w ∈ t → y = w)) ∧
-            ∀ z ∈ s, ∃ α ∈ κ, ∃ y ∈ ZFSet.omega, z = ZFSet.pair α y ∧
-              ∃ β ∈ i, ZFSet.pair β α ∈ oddBijGraph κ) ∧
-          (∀ z ∈ W, z ∈ L₂ ↔ ∃ s ∈ P₂, ∃ t ∈ P₂, z = ZFSet.pair s t ∧ t ⊆ s) ∧
-          (∀ x ∈ W, x ∈ P ↔ ∃ p ∈ P₁, ∃ q' ∈ P₂,
-            (p = ∅ ∧ q' = ∅ ∧ x = ∅) ∨ (¬(p = ∅ ∧ q' = ∅) ∧ x = ZFSet.pair p q')) ∧
-          (∀ z ∈ W, z ∈ L ↔ ∃ p₁ ∈ P₁, ∃ q₁ ∈ P₂, ∃ p₂ ∈ P₁, ∃ q₂ ∈ P₂,
-            ∃ x ∈ P, ∃ y ∈ P,
-              ((p₁ = ∅ ∧ q₁ = ∅ ∧ x = ∅) ∨ (¬(p₁ = ∅ ∧ q₁ = ∅) ∧ x = ZFSet.pair p₁ q₁)) ∧
-              ((p₂ = ∅ ∧ q₂ = ∅ ∧ y = ∅) ∨ (¬(p₂ = ∅ ∧ q₂ = ∅) ∧ y = ZFSet.pair p₂ q₂)) ∧
-              z = ZFSet.pair x y ∧ ZFSet.pair p₁ p₂ ∈ L₁ ∧ ZFSet.pair q₁ q₂ ∈ L₂) ∧
-          q = ZFSet.pair L ∅ ∧ r = ZFSet.pair P q) ↔ r = record (d.horPoset hi) := by
-      have h := horRecord_iff (W := W) rfl d hi hr
-      rw [hdP, hdL, hdB, hdκ] at h
-      exact h
-    have hz_iff {z : ZFSet.{u}} (hz : z ∈ W) :
-        (∃ i ∈ insert κ κ, ∃ r ∈ W, z = ZFSet.pair i r ∧
-          (∃ P₁ ∈ W, ∃ L₁ ∈ W, ∃ P₂ ∈ W, ∃ L₂ ∈ W, ∃ P ∈ W, ∃ L ∈ W, ∃ q ∈ W,
-            (∀ p ∈ W, p ∈ P₁ ↔ p ∈ val G PI ∧ p ⊆ ZFSet.prod i (entries W false)) ∧
-            (∀ z ∈ W, z ∈ L₁ ↔ z ∈ val G LI ∧ ∃ p ∈ P₁, ∃ q' ∈ P₁, z = ZFSet.pair p q') ∧
-            (∀ s ∈ W, s ∈ P₂ ↔
-              (s ⊆ ZFSet.prod κ ZFSet.omega ∧ IsFunction s ∧
-                (∃ a ∈ W, a = dom s ∧ HasInjectionIn W a ZFSet.omega) ∧
-                (∀ t ∈ val G B_all, ∃ F ∈ W, F ⊆ κ ∧ (∃ n ∈ ZFSet.omega, HasInjectionIn W F n) ∧
-                  ∀ α ∈ κ, ∀ y ∈ ZFSet.omega, ∀ w ∈ ZFSet.omega, α ∉ F →
-                    ZFSet.pair α y ∈ s → ZFSet.pair α w ∈ t → y = w)) ∧
-              ∀ z ∈ s, ∃ α ∈ κ, ∃ y ∈ ZFSet.omega, z = ZFSet.pair α y ∧
-                ∃ β ∈ i, ZFSet.pair β α ∈ oddBijGraph κ) ∧
-            (∀ z ∈ W, z ∈ L₂ ↔ ∃ s ∈ P₂, ∃ t ∈ P₂, z = ZFSet.pair s t ∧ t ⊆ s) ∧
-            (∀ x ∈ W, x ∈ P ↔ ∃ p ∈ P₁, ∃ q' ∈ P₂,
-              (p = ∅ ∧ q' = ∅ ∧ x = ∅) ∨ (¬(p = ∅ ∧ q' = ∅) ∧ x = ZFSet.pair p q')) ∧
-            (∀ z ∈ W, z ∈ L ↔ ∃ p₁ ∈ P₁, ∃ q₁ ∈ P₂, ∃ p₂ ∈ P₁, ∃ q₂ ∈ P₂,
-              ∃ x ∈ P, ∃ y ∈ P,
-                ((p₁ = ∅ ∧ q₁ = ∅ ∧ x = ∅) ∨ (¬(p₁ = ∅ ∧ q₁ = ∅) ∧ x = ZFSet.pair p₁ q₁)) ∧
-                ((p₂ = ∅ ∧ q₂ = ∅ ∧ y = ∅) ∨ (¬(p₂ = ∅ ∧ q₂ = ∅) ∧ y = ZFSet.pair p₂ q₂)) ∧
-                z = ZFSet.pair x y ∧ ZFSet.pair p₁ p₂ ∈ L₁ ∧ ZFSet.pair q₁ q₂ ∈ L₂) ∧
-            q = ZFSet.pair L ∅ ∧ r = ZFSet.pair P q)) ↔ z ∈ d.E_table := by
-      constructor
-      · rintro ⟨i, hi', r, hrW, rfl, hrec⟩
-        have hi : i ∈ d.δ := hδ_eq.symm ▸ hi'
-        rw [(hr_iff hi hrW).mp hrec]
-        exact Filling.pair_mem_pairSep.mpr
-          ⟨hi, ZFSet.mem_range.mpr ⟨⟨i, hi⟩, rfl⟩, hi, rfl⟩
-      · intro hzE
-        obtain ⟨i, hi, r, -, rfl, hi', rfl⟩ := ZFSet.mem_pairSep.mp hzE
-        exact ⟨i, hδ_eq ▸ hi, record (d.horPoset hi), record_mem (d.horPoset hi), rfl,
-          (hr_iff hi (record_mem (d.horPoset hi))).mpr rfl⟩
-    constructor
-    · intro h; ext z
-      by_cases hz : z ∈ W
-      · have h1 := h z hz
-        simp only [envCons_zero, envCons_succ, Function.comp_apply] at h1
-        rw [show val G (ρ 0) = insert κ κ from val_check hG.one_mem _,
-          show val G (ρ 1) = val G PI from rfl,
-          show val G (ρ 2) = val G LI from rfl,
-          show val G (ρ 3) = val G B_all from rfl,
-          show val G (ρ 4) = κ from val_check hG.one_mem _,
-          show val G (ρ 5) = oddBijGraph κ from val_check hG.one_mem _,
-          show val G (ρ 6) = ZFSet.omega from val_check hG.one_mem _,
-          show val G (ρ 7) = entries W false from (val_check hG.one_mem _).trans (hE_eq hG).symm,
-          show val G (ρ 8) = ∅ from val_check hG.one_mem _] at h1
-        exact h1.trans (hz_iff hz)
-      · exact ⟨fun h' ↦ (hz (TransitiveModel.trans hEM h')).elim,
-          fun h' ↦ (hz (TransitiveModel.trans d.E_table_mem h')).elim⟩
-    · rintro rfl z hz
-      simp only [envCons_zero, envCons_succ, Function.comp_apply]
-      rw [show val G (ρ 0) = insert κ κ from val_check hG.one_mem _,
-        show val G (ρ 1) = val G PI from rfl,
-        show val G (ρ 2) = val G LI from rfl,
-        show val G (ρ 3) = val G B_all from rfl,
-        show val G (ρ 4) = κ from val_check hG.one_mem _,
-        show val G (ρ 5) = oddBijGraph κ from val_check hG.one_mem _,
-        show val G (ρ 6) = ZFSet.omega from val_check hG.one_mem _,
-        show val G (ρ 7) = entries W false from (val_check hG.one_mem _).trans (hE_eq hG).symm,
-        show val G (ρ 8) = ∅ from val_check hG.one_mem _]
-      exact (hz_iff hz).symm
-  obtain ⟨E_name, hEm', hEn', hEval⟩ := maximal_principle R φ hρm hρn fun G hG ↦ by
-    obtain ⟨d, hdκ, hdB, hdP, hdL⟩ := hdata G hG
-    exact ⟨d.E_table, d.E_table_mem, (htable_iff hG d hdκ hdB hdP hdL d.E_table_mem).mpr rfl⟩
-  refine ⟨E_name, hEm', hEn', fun G hG d hdκ hdB hdP hdL ↦ ?_⟩
-  let : TransitiveModel (M.extend R hG).carrier := (M.extend R hG).model
-  exact (htable_iff hG d hdκ hdB hdP hdL ⟨E_name, hEm', hEn', rfl⟩).mp (hEval G hG)
+/-- The graph of `α ↦ oddIdx α` on `κ`. -/
+def oddBijGraph (κ : ZFSet.{u}) : ZFSet.{u} :=
+  ZFSet.pairSep (fun α y ↦ y = oddIdx α) κ (oddSet κ)
 
-/-- Build a single `R`-name `T_name` evaluating to `d.T_table` for any family of
-`ChainData` matching the given `R`-names `(tok, tokSet, tokB)`. -/
-theorem exists_T_table_name {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (hκ_lim : IsLimitOrdinal κ)
-    {tok tokSet tokB : ZFSet.{u}}
-    (htnm : tok ∈ M.carrier) (htnn : IsName (symPrep M.carrier κ hκ).P tok)
-    (htsm : tokSet ∈ M.carrier) (htsn : IsName (symPrep M.carrier κ hκ).P tokSet)
-    (htbm : tokB ∈ M.carrier) (htbn : IsName (symPrep M.carrier κ hκ).P tokB)
-    (hdata : ∀ G (hG : IsGeneric (symPrep M.carrier κ hκ) G),
-      ∃ d : ChainData (M.extend (symPrep M.carrier κ hκ) hG),
-        d.κ = κ ∧ d.tok = val G tok ∧ d.tokSet = val G tokSet ∧
-        Bij.relabelSet d.tok d.B = val G tokB) :
-    let R := symPrep M.carrier κ hκ
-    ∃ T_name ∈ M.carrier, IsName R.P T_name ∧
-      ∀ G (hG : IsGeneric R G)
-        (d : ChainData (M.extend R hG)),
-        d.κ = κ → d.tok = val G tok → d.tokSet = val G tokSet →
-        Bij.relabelSet d.tok d.B = val G tokB →
-        val G T_name = d.T_table := by
-  let R := symPrep M.carrier κ hκ
-  let cδ := check R.one (insert κ κ)
-  let cκ := check R.one κ
-  let ce := check R.one (evenBijGraph κ)
-  let co := check R.one (oddBijGraph κ)
-  let cω := check R.one ZFSet.omega
-  let c0 := check R.one ∅
-  have h1P := R.one_mem_P
-  have hδm : insert κ κ ∈ M.carrier := insert_mem hκ hκ
-  have hem : evenBijGraph κ ∈ M.carrier := (evenBij hκ hκ_lim.1).mem
-  have hom : oddBijGraph κ ∈ M.carrier := oddBijGraph_mem hκ
-  let ρ : ℕ → ZFSet.{u} := fun
-    | 0 => cδ | 1 => tok | 2 => tokSet | 3 => tokB | 4 => cκ
-    | 5 => ce | 6 => co | 7 => cω | _ => c0
-  have hρm : ∀ i, ρ i ∈ M.carrier := fun i ↦ by
-    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | i
-    exacts [check_mem R.one_mem hδm, htnm, htsm, htbm, check_mem R.one_mem hκ,
-      check_mem R.one_mem hem, check_mem R.one_mem hom, check_mem R.one_mem omega_mem,
-      check_mem R.one_mem (empty_mem _)]
-  have hρn : ∀ i, IsName R.P (ρ i) := fun i ↦ by
-    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | i
-    exacts [isName_check h1P _, htnn, htsn, htbn, isName_check h1P _,
-      isName_check h1P _, isName_check h1P _, isName_check h1P _, isName_check h1P _]
-  have harg_mem {G : Set ZFSet.{u}} (hG : IsGeneric R G) (T : ZFSet.{u})
-      (hTM : T ∈ (M.extend R hG).carrier) :
-      ∀ i, envCons T (val G ∘ ρ) i ∈ (M.extend R hG).carrier := fun i ↦ by
-    let W := (M.extend R hG).carrier
-    let : TransitiveModel W := (M.extend R hG).model
-    have hMW : M.carrier ⊆ W := subset_genericExtension R hG.one_mem
-    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | i
-    · exact hTM
-    · change val G cδ ∈ W; rw [val_check hG.one_mem]; exact hMW hδm
-    · exact ⟨tok, htnm, htnn, rfl⟩
-    · exact ⟨tokSet, htsm, htsn, rfl⟩
-    · exact ⟨tokB, htbm, htbn, rfl⟩
-    · change val G cκ ∈ W; rw [val_check hG.one_mem]; exact hMW hκ
-    · change val G ce ∈ W; rw [val_check hG.one_mem]; exact hMW hem
-    · change val G co ∈ W; rw [val_check hG.one_mem]; exact hMW hom
-    · change val G cω ∈ W; rw [val_check hG.one_mem]; exact hMW omega_mem
-    · change val G c0 ∈ W; rw [val_check hG.one_mem]; exact empty_mem _
-  -- Under `envCons r (envCons i (envCons z (envCons T (val G ∘ ρ))))`:
-  -- `0=r, 1=i, 2=z, 3=T, 4=δ, 5=tok, 6=tokSet, 7=tokB, 8=κ, 9=eBG, 10=oBG, 11=ω, 12=∅`.
-  obtain ⟨φ, hφ⟩ := PureFormula.all ((PureDelta0.mem 0 1).toPureFormula.iff
-    (PureFormula.bex 2 (PureFormula.ex
-      ((PureDelta0.isPair 1 0 2).toPureFormula.and
-        (pf_patRecord 1 0 5 6 7 8 9 10 11 12)))))
-  have htable_iff {G : Set ZFSet.{u}} (hG : IsGeneric R G) (d : ChainData (M.extend R hG))
-      (hdκ : d.κ = κ) (hdt : d.tok = val G tok) (hdts : d.tokSet = val G tokSet)
-      (hdtb : Bij.relabelSet d.tok d.B = val G tokB)
-      {T : ZFSet.{u}} (hTM : T ∈ (M.extend R hG).carrier) :
-      Realize (M.extend R hG).carrier φ (envCons T (val G ∘ ρ)) ↔ T = d.T_table := by
-    let W := (M.extend R hG).carrier
-    let : TransitiveModel W := (M.extend R hG).model
-    rw [hφ W trans _ (harg_mem hG T hTM)]
-    have hδ_eq : d.δ = insert κ κ := by change insert d.κ d.κ = _; rw [hdκ]
-    have hr_iff {i r : ZFSet.{u}} (hi : i ∈ d.δ) (hr : r ∈ W) :
-        (∃ P ∈ W, ∃ L ∈ W, ∃ q ∈ W,
-          (∀ s ∈ W, s ∈ P ↔
-            (s ⊆ ZFSet.prod (val G tokSet) ZFSet.omega ∧ IsFunction s ∧
-              (∃ a ∈ W, a = dom s ∧ HasInjectionIn W a ZFSet.omega) ∧
-              (∀ t ∈ val G tokB, ∃ F ∈ W, F ⊆ val G tokSet ∧
-                (∃ n ∈ ZFSet.omega, HasInjectionIn W F n) ∧
-                ∀ α ∈ val G tokSet, ∀ y ∈ ZFSet.omega, ∀ w ∈ ZFSet.omega, α ∉ F →
-                  ZFSet.pair α y ∈ s → ZFSet.pair α w ∈ t → y = w)) ∧
-            ∀ z ∈ s, ∃ y ∈ val G tokSet, ∃ n ∈ ZFSet.omega, z = ZFSet.pair y n ∧
-              ∃ α ∈ κ, (¬ ∃ β ∈ i, ZFSet.pair β α ∈ evenBijGraph κ) ∧
-                (¬ ∃ β ∈ i, ZFSet.pair β α ∈ oddBijGraph κ) ∧ ZFSet.pair α y ∈ val G tok) ∧
-          (∀ z ∈ W, z ∈ L ↔ ∃ s ∈ P, ∃ t ∈ P, z = ZFSet.pair s t ∧ t ⊆ s) ∧
-          q = ZFSet.pair L ∅ ∧ r = ZFSet.pair P q) ↔ r = record (d.patPoset hi) := by
-      have h := patRecord_iff (W := W) rfl d hi hr
-      rw [hdtb, hdκ, hdt, hdts] at h
-      exact h
-    have hz_iff {z : ZFSet.{u}} (hz : z ∈ W) :
-        (∃ i ∈ insert κ κ, ∃ r ∈ W, z = ZFSet.pair i r ∧
-          (∃ P ∈ W, ∃ L ∈ W, ∃ q ∈ W,
-            (∀ s ∈ W, s ∈ P ↔
-              (s ⊆ ZFSet.prod (val G tokSet) ZFSet.omega ∧ IsFunction s ∧
-                (∃ a ∈ W, a = dom s ∧ HasInjectionIn W a ZFSet.omega) ∧
-                (∀ t ∈ val G tokB, ∃ F ∈ W, F ⊆ val G tokSet ∧
-                  (∃ n ∈ ZFSet.omega, HasInjectionIn W F n) ∧
-                  ∀ α ∈ val G tokSet, ∀ y ∈ ZFSet.omega, ∀ w ∈ ZFSet.omega, α ∉ F →
-                    ZFSet.pair α y ∈ s → ZFSet.pair α w ∈ t → y = w)) ∧
-              ∀ z ∈ s, ∃ y ∈ val G tokSet, ∃ n ∈ ZFSet.omega, z = ZFSet.pair y n ∧
-                ∃ α ∈ κ, (¬ ∃ β ∈ i, ZFSet.pair β α ∈ evenBijGraph κ) ∧
-                  (¬ ∃ β ∈ i, ZFSet.pair β α ∈ oddBijGraph κ) ∧ ZFSet.pair α y ∈ val G tok) ∧
-            (∀ z ∈ W, z ∈ L ↔ ∃ s ∈ P, ∃ t ∈ P, z = ZFSet.pair s t ∧ t ⊆ s) ∧
-            q = ZFSet.pair L ∅ ∧ r = ZFSet.pair P q)) ↔ z ∈ d.T_table := by
-      constructor
-      · rintro ⟨i, hi', r, hrW, rfl, hrec⟩
-        have hi : i ∈ d.δ := hδ_eq.symm ▸ hi'
-        rw [(hr_iff hi hrW).mp hrec]
-        exact Filling.pair_mem_pairSep.mpr
-          ⟨hi, ZFSet.mem_range.mpr ⟨⟨i, hi⟩, rfl⟩, hi, rfl⟩
-      · intro hzT
-        obtain ⟨i, hi, r, -, rfl, hi', rfl⟩ := ZFSet.mem_pairSep.mp hzT
-        exact ⟨i, hδ_eq ▸ hi, record (d.patPoset hi), record_mem (d.patPoset hi), rfl,
-          (hr_iff hi (record_mem (d.patPoset hi))).mpr rfl⟩
-    constructor
-    · intro h; ext z
-      by_cases hz : z ∈ W
-      · have h1 := h z hz
-        simp only [envCons_zero, envCons_succ, Function.comp_apply] at h1
-        rw [show val G (ρ 0) = insert κ κ from val_check hG.one_mem _,
-          show val G (ρ 1) = val G tok from rfl,
-          show val G (ρ 2) = val G tokSet from rfl,
-          show val G (ρ 3) = val G tokB from rfl,
-          show val G (ρ 4) = κ from val_check hG.one_mem _,
-          show val G (ρ 5) = evenBijGraph κ from val_check hG.one_mem _,
-          show val G (ρ 6) = oddBijGraph κ from val_check hG.one_mem _,
-          show val G (ρ 7) = ZFSet.omega from val_check hG.one_mem _,
-          show val G (ρ 8) = ∅ from val_check hG.one_mem _] at h1
-        exact h1.trans (hz_iff hz)
-      · exact ⟨fun h' ↦ (hz (TransitiveModel.trans hTM h')).elim,
-          fun h' ↦ (hz (TransitiveModel.trans d.T_table_mem h')).elim⟩
-    · rintro rfl z hz
-      simp only [envCons_zero, envCons_succ, Function.comp_apply]
-      rw [show val G (ρ 0) = insert κ κ from val_check hG.one_mem _,
-        show val G (ρ 1) = val G tok from rfl,
-        show val G (ρ 2) = val G tokSet from rfl,
-        show val G (ρ 3) = val G tokB from rfl,
-        show val G (ρ 4) = κ from val_check hG.one_mem _,
-        show val G (ρ 5) = evenBijGraph κ from val_check hG.one_mem _,
-        show val G (ρ 6) = oddBijGraph κ from val_check hG.one_mem _,
-        show val G (ρ 7) = ZFSet.omega from val_check hG.one_mem _,
-        show val G (ρ 8) = ∅ from val_check hG.one_mem _]
-      exact (hz_iff hz).symm
-  obtain ⟨T_name, hTm', hTn', hTval⟩ := maximal_principle R φ hρm hρn fun G hG ↦ by
-    obtain ⟨d, hdκ, hdt, hdts, hdtb⟩ := hdata G hG
-    exact ⟨d.T_table, d.T_table_mem, (htable_iff hG d hdκ hdt hdts hdtb d.T_table_mem).mpr rfl⟩
-  refine ⟨T_name, hTm', hTn', fun G hG d hdκ hdt hdts hdtb ↦ ?_⟩
-  let : TransitiveModel (M.extend R hG).carrier := (M.extend R hG).model
-  exact (htable_iff hG d hdκ hdt hdts hdtb ⟨T_name, hTm', hTn', rfl⟩).mp (hTval G hG)
+/-- The graph of the odd indices belongs to the model. -/
+theorem oddBijGraph_mem (hκ : κ ∈ M.carrier) : oddBijGraph κ ∈ M.carrier :=
+  pairSep_mem definable_oddIdx hκ (oddSet_mem hκ)
+
+/-- The even indices given by a subset of `κ`. -/
+theorem ran_evenBijGraph (hi : i ⊆ κ) : ran (restrict (evenBijGraph κ) i) = evenSet i := by
+  ext y
+  simp only [mem_ran, pair_mem_restrict, evenBijGraph, Filling.pair_mem_pairSep, mem_evenSet]
+  exact exists_congr fun α ↦ ⟨fun h ↦ ⟨h.2, h.1.2.2.symm⟩,
+    fun ⟨h, e⟩ ↦ ⟨⟨hi h, ⟨α, hi h, e⟩, e.symm⟩, h⟩⟩
+
+/-- The odd indices given by a subset of `κ`. -/
+theorem ran_oddBijGraph (hi : i ⊆ κ) : ran (restrict (oddBijGraph κ) i) = oddSet i := by
+  ext y
+  simp only [mem_ran, pair_mem_restrict, oddBijGraph, Filling.pair_mem_pairSep, mem_oddSet]
+  exact exists_congr fun α ↦ ⟨fun h ↦ ⟨h.2, h.1.2.2.symm⟩,
+    fun ⟨h, e⟩ ↦ ⟨⟨hi h, ⟨α, hi h, e⟩, e.symm⟩, h⟩⟩
+
+variable {D B E t : ∀ (V : Set ZFSet.{u}) [TransitiveModel V], (ℕ → ZFSet.{u}) → ZFSet.{u}}
+
+/-- The code of a pair of conditions is a uniform term. -/
+theorem term_pack (hD : Term D) (hB : Term B) :
+    Term fun V _ ρ ↦ CaptureJoint.pack (D V ρ) (B V ρ) := by
+  have h : Uniform.{u} fun _ _ ρ ↦ (ρ 1 = ∅ ∧ ρ 2 = ∅ ∧ ρ 0 = ∅) ∨
+      ¬(ρ 1 = ∅ ∧ ρ 2 = ∅) ∧ ρ 0 = ZFSet.pair (ρ 1) (ρ 2) := by uform
+  exact ⟨fun V _ ρ hρ ↦ CaptureJoint.pack_mem (hD.mem V ρ hρ) (hB.mem V ρ hρ),
+    app₃ (R := fun _ _ y x z ↦ y = CaptureJoint.pack x z)
+      (h.of_iff fun _ _ _ _ ↦ by unfold CaptureJoint.pack; split <;> grind)
+      (.var 0) hD.shift hB.shift⟩
+
+/-- The assignments with domain in `E` that are allowed by the system `B` on `D`. -/
+def PatternAt (V : Set ZFSet.{u}) [TransitiveModel V] (D B E s : ZFSet.{u}) : Prop :=
+  s ∈ patterns V D B false ∧ dom s ⊆ E
+
+/-- The allowed assignments are uniformly definable, with terms for the parameters. -/
+theorem uniform_pattern (hD : Term D) (hB : Term B) (hE : Term E) (ht : Term t) :
+    Uniform fun V _ ρ ↦ PatternAt V (D V ρ) (B V ρ) (E V ρ) (t V ρ) :=
+  .and (app₃ (R := fun V _ s D B ↦ s ∈ patterns V D B false) (uniform_patterns false) ht hD hB)
+    (sub (.domain ht) hE)
+
+/-- The members of a table of codes. -/
+theorem mem_table_iff {V : Set ZFSet.{u}} [TransitiveModel V] {δ : ZFSet.{u}}
+    (Q : ∀ {i}, i ∈ δ → ForcingPoset V) :
+    z ∈ ZFSet.pairSep (fun i r ↦ ∃ hi : i ∈ δ, r = record (Q hi)) δ
+      (ZFSet.range fun i : δ ↦ record (Q i.property)) ↔
+    ∃ i, ∃ hi : i ∈ δ, z = ZFSet.pair i (record (Q hi)) := by
+  rw [ZFSet.mem_pairSep]
+  exact ⟨fun ⟨i, _, _, _, h, hi, e⟩ ↦ ⟨i, hi, e ▸ h⟩, fun ⟨i, hi, h⟩ ↦
+    ⟨i, hi, _, ZFSet.mem_range.mpr ⟨⟨i, hi⟩, rfl⟩, h, hi, rfl⟩⟩
+
+/-- The conditions of the horizontal order at the cut `i`: pairs of a condition of the iteration
+and an assignment on the odd indices, coded by one set. -/
+def HorAt (V : Set ZFSet.{u}) [TransitiveModel V] (κ o C B i z : ZFSet.{u}) : Prop :=
+  ∃ p ∈ V, ValidAt V κ C i p ∧ ∃ q ∈ V, PatternAt V κ B (ran (restrict o i)) q ∧
+    z = CaptureJoint.pack p q
+
+/-- The order relation of the horizontal order at the cut `i`. -/
+def HorLeAt (V : Set ZFSet.{u}) [TransitiveModel V] (κ o C B f i z : ZFSet.{u}) : Prop :=
+  ∃ p ∈ V, ValidAt V κ C i p ∧ ∃ q ∈ V, PatternAt V κ B (ran (restrict o i)) q ∧
+    ∃ r ∈ V, ValidAt V κ C i r ∧ ∃ t ∈ V, PatternAt V κ B (ran (restrict o i)) t ∧
+      Extends f p r ∧ t ⊆ q ∧ z = ZFSet.pair (CaptureJoint.pack p q) (CaptureJoint.pack r t)
+
+/-- The conditions of the horizontal orders. -/
+theorem mem_horPoset_iff (d : ChainData M) (hi : i ∈ d.δ) :
+    z ∈ (d.horPoset hi).P ↔ HorAt M.carrier d.κ (oddBijGraph d.κ) d.C.B d.B i z := by
+  rw [HorAt, ran_oddBijGraph (d.sub_κ hi)]
+  refine mem_points.trans ⟨fun ⟨p, hp, q, hq, h⟩ ↦ ?_, fun ⟨p, hp, h₁, q, hq, h₂, h⟩ ↦ ?_⟩
+  · have hp' := TransitiveModel.trans (d.realIter hi).poset.P_mem hp
+    exact ⟨p, hp', d.C_len ▸ (mem_iter_iff _ hp').mp hp, q,
+      TransitiveModel.trans (d.discPoset hi).P_mem hq, System.mem_poset.mp hq, h⟩
+  · exact ⟨p, (mem_iter_iff _ hp).mpr (d.C_len.symm ▸ h₁), q, System.mem_poset.mpr h₂, h⟩
+
+/-- The order relations of the horizontal orders. -/
+theorem mem_horPoset_le_iff (d : ChainData M) (hi : i ∈ d.δ) :
+    z ∈ (d.horPoset hi).le ↔ HorLeAt M.carrier d.κ (oddBijGraph d.κ) d.C.B d.B d.f i z := by
+  have hv {p} (hp : p ∈ M.carrier) : p ∈ (d.realIter hi).poset.P ↔
+      ValidAt M.carrier d.κ d.C.B i p := d.C_len ▸ mem_iter_iff (d.realIter hi) hp
+  rw [HorLeAt, ran_oddBijGraph (d.sub_κ hi)]
+  constructor
+  · intro h
+    obtain ⟨x, hx, y, hy, rfl, p, hp, q, hq, r, hr, t, ht, rfl, rfl, h₁, h₂⟩ :=
+      ZFSet.mem_pairSep.mp h
+    have hm {x} := TransitiveModel.trans (y := x) (d.realIter hi).poset.P_mem
+    have hm' {x} := TransitiveModel.trans (y := x) (d.discPoset hi).P_mem
+    exact ⟨p, hm hp, (hv (hm hp)).mp hp, q, hm' hq, System.mem_poset.mp hq, r, hm hr,
+      (hv (hm hr)).mp hr, t, hm' ht, System.mem_poset.mp ht, ((d.realIter hi).le_iff.mp h₁).2.2,
+      (System.le_iff.mp h₂).2.2, rfl⟩
+  · rintro ⟨p, hp, h₁, q, hq, h₂, r, hr, h₃, t, ht, h₄, hx, hs, rfl⟩
+    rw [← hv hp] at h₁
+    rw [← hv hr] at h₃
+    exact product_le.mpr ⟨(d.realIter hi).le_iff.mpr ⟨(d.realIter hi).mem_iff.mp h₁,
+      (d.realIter hi).mem_iff.mp h₃, hx⟩, System.le_iff.mpr ⟨System.mem_poset.mpr h₂,
+      System.mem_poset.mpr h₄, hs⟩⟩
+
+variable {P : ForcingPoset M.carrier}
+
+/-- The table of the horizontal orders has a name. -/
+theorem exists_E_table_name (hκ : κ ∈ M.carrier) (B C f : P.Name)
+    (d : ∀ G (hG : IsGeneric P G), ChainData (M.extend P hG)) (hd : ∀ G hG, (d G hG).κ = κ)
+    (hB : ∀ G hG, (d G hG).B = B.eval hG) (hC : ∀ G hG, (d G hG).C.B = C.eval hG)
+    (hf : ∀ G hG, (d G hG).f = f.eval hG) :
+    ∃ τ : P.Name, ∀ G (hG : IsGeneric P G), τ.eval hG = (d G hG).E_table := by
+  refine exists_table_name (insert_mem hκ hκ) (fun
+      | 0 => P.checkName hκ | 1 => P.checkName (oddBijGraph_mem hκ) | 2 => C | 3 => B | _ => f)
+    (Φ := fun V _ i z ρ ↦ HorAt V (ρ 0) (ρ 1) (ρ 2) (ρ 3) i z)
+    (Ψ := fun V _ i z ρ ↦ HorLeAt V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) i z)
+    ?_ ?_ _ (fun G hG ↦ (d G hG).E_table_mem) fun G hG ↦ ?_
+  · unfold HorAt
+    uform_auto [uniform_valid, uniform_pattern, term_pack]
+  · unfold HorLeAt
+    uform_auto [uniform_valid, uniform_pattern, term_pack, uniform_extends]
+  · obtain rfl := hd G hG
+    refine ⟨fun i hi ↦ (d G hG).horPoset hi, fun z ↦ mem_table_iff _, fun i hi ↦
+      ⟨(d G hG).hor_top _, fun p _ ↦ ?_, fun z _ ↦ ?_⟩⟩
+    · rw [mem_horPoset_iff, hB, hC]
+      simp only [ForcingPoset.Name.eval_checkName]
+    · rw [mem_horPoset_le_iff, hB, hC, hf]
+      simp only [ForcingPoset.Name.eval_checkName]
+
+/-- The conditions of the pattern order at the cut `i`. -/
+def TailAt (V : Set ZFSet.{u}) [TransitiveModel V] (κ e o tok B i s : ZFSet.{u}) : Prop :=
+  PatternAt V (ran tok) B
+    (ran (restrict tok (κ \ (ran (restrict e i) ∪ ran (restrict o i))))) s
+
+/-- The conditions of the pattern orders. -/
+theorem mem_patPoset_iff (d : ChainData M) (hi : i ∈ d.δ) :
+    s ∈ (d.patPoset hi).P ↔ TailAt M.carrier d.κ (evenBijGraph d.κ) (oddBijGraph d.κ) d.tok
+      (Bij.relabelSet d.tok d.B) i s := by
+  have h : ran (restrict d.tok (tailSet d.κ i)) = Bij.img d.tok (tailSet d.κ i) := by
+    ext y
+    simp only [mem_ran, pair_mem_restrict, d.tok_bij.mem_img, and_comm]
+  rw [TailAt, ran_evenBijGraph (d.sub_κ hi), ran_oddBijGraph (d.sub_κ hi), d.tok_bij.ran_eq,
+    show d.κ \ (evenSet i ∪ oddSet i) = tailSet d.κ i from rfl, h]
+  exact System.mem_poset
+
+/-- The table of the pattern orders has a name. -/
+theorem exists_T_table_name (hκ : κ ∈ M.carrier) (ho : κ.IsOrdinal) (tok tokB : P.Name)
+    (d : ∀ G (hG : IsGeneric P G), ChainData (M.extend P hG)) (hd : ∀ G hG, (d G hG).κ = κ)
+    (ht : ∀ G hG, (d G hG).tok = tok.eval hG)
+    (hB : ∀ G hG, Bij.relabelSet (d G hG).tok (d G hG).B = tokB.eval hG) :
+    ∃ τ : P.Name, ∀ G (hG : IsGeneric P G), τ.eval hG = (d G hG).T_table := by
+  refine exists_table_name (insert_mem hκ hκ) (fun
+      | 0 => P.checkName hκ | 1 => P.checkName (evenBij hκ ho).mem
+      | 2 => P.checkName (oddBijGraph_mem hκ) | 3 => tok | _ => tokB)
+    (Φ := fun V _ i z ρ ↦ TailAt V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) i z)
+    (Ψ := fun V _ i z ρ ↦ ∃ s ∈ V, TailAt V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) i s ∧
+      ∃ t ∈ V, TailAt V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) i t ∧ z = ZFSet.pair s t ∧ t ⊆ s)
+    ?_ ?_ _ (fun G hG ↦ (d G hG).T_table_mem) fun G hG ↦ ?_
+  · unfold TailAt
+    uform_auto [uniform_pattern]
+  · unfold TailAt
+    uform_auto [uniform_pattern]
+  · obtain rfl := hd G hG
+    have hP {i p} (hi : i ∈ (d G hG).δ) := mem_patPoset_iff (s := p) (d G hG) hi
+    rw [hB, ht] at hP
+    refine ⟨fun i hi ↦ (d G hG).patPoset hi, fun z ↦ mem_table_iff _, fun i hi ↦
+      ⟨rfl, fun p _ ↦ ?_, fun z _ ↦ ?_⟩⟩
+    · simp only [ForcingPoset.Name.eval_checkName]
+      exact hP hi
+    · simp only [ForcingPoset.Name.eval_checkName, ← hP hi]
+      refine ZFSet.mem_pairSep.trans ?_
+      have hm {x} := TransitiveModel.trans (y := x) ((d G hG).patPoset hi).P_mem
+      exact ⟨fun ⟨s, hs, t, ht, h⟩ ↦ ⟨s, hm hs, hs, t, hm ht, ht, h⟩,
+        fun ⟨s, _, hs, t, _, ht, h⟩ ↦ ⟨s, hs, t, ht, h⟩⟩
 
 end TopologyByExample.Forcing.CaptureSymmetry

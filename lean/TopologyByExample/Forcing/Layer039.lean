@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Layer036
 public import TopologyByExample.Forcing.Layer038
+import TopologyByExample.Forcing.Internal.InfiniteSets
 
 /-!
 # `TopologyByExample.Forcing.Layer039`
@@ -93,12 +94,6 @@ namespace TopologyByExample.Forcing.Singular
 open scoped Cardinal Ordinal
 open TopologyByExample.Cardinals ZFFormula
 
-private theorem reverse_cardIn {M : Set ZFSet.{u}} [TransitiveModel M]
-    {A : ZFSet.{u}} (hA : A ∈ M) : HasInjectionIn M (cardIn M A) A := by
-  refine hasInjectionIn_of_not_exists_lt_card (cardIn_mem hA) (isCardinalIn_cardIn hA) hA ?_
-  exact fun h ↦ ZFSet.mem_irrefl _
-    ((cardIn_mem_iff hA (cardIn_mem hA) (isOrdinal_cardIn hA)).mpr h)
-
 private theorem initial_bounds (M : CTM.{u}) :
     ∃ κ ∈ M.carrier, IsCardinalIn M.carrier κ ∧ alephOmegaIn M.carrier ⊆ κ ∧
       cardSuccIn M.carrier (cardSuccIn M.carrier (alephOmegaIn M.carrier)) ⊆ κ ∧
@@ -123,7 +118,7 @@ private theorem initial_bounds (M : CTM.{u}) :
   exact ⟨κ, hκ, hc, fun _ hx ↦ hδκ ((isOrdinal_cardSuccIn hδ).isTransitive _
     (mem_cardSuccIn_of_isOrdinal hδ hd.1) (hAδ hx)), hδκ,
     powerSet_absorbs_aleph1 hδ hd (fun _ h ↦ hAδ (alephNatIn_subset_alephOmegaIn 1 h))
-      hκ (reverse_cardIn hP) (hasInjectionIn_cardIn hP)⟩
+      hκ (hasInjectionIn_cardIn_rev hP) (hasInjectionIn_cardIn hP)⟩
 
 /-- Raise both higher powers and the continuum while retaining the old
 lower bound on the number of countable sequences in ℵ_ω. The predicate

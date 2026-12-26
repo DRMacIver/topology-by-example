@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.ProfileFormula
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Lift
 public import TopologyByExample.Forcing.Capture.Iteration.Schedule.Early
+import TopologyByExample.Forcing.Boolean.ChainCondition
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Numbers
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Outcome
 import TopologyByExample.Forcing.Capture.Iteration.Schedule.Continuum
@@ -23,10 +25,10 @@ Over a `PowerBase M` ground model and any generic `G` for `symPrep M.carrier κ 
 1. Splitting `G_prep` into `G_even` and `G_odd`, and running `CaptureModels.idle_runs`
    inside `M_even = M_tok[G_e]`, yields a `Built` prediction iteration `(C_even, f)` in
    `M_even`.
-2. Since `M_prep = M_even[G_odd]` satisfies `FixedCounts M_even M_prep`, `B.iter` lifts
-   literally to `M_prep` with the exact same forcing poset `I.poset`.
-3. Every `I.poset`-generic extension `M_prep[H_real]` satisfies `HorProfile`
-   (using `reals_eq_of_nice_name` at both `κ` and each earlier stage `j < κ`).
+2. Since `M_prep = M_even[G_odd]` has the same countable sets as `M_even`, `B.iter` is an
+   iteration in `M_prep` with the same poset.
+3. Every extension of `M_prep` by this poset satisfies `HorProfile`: it has the same countable
+   sets as the extension of `M_even`, for the whole iteration and for each earlier stage.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -48,47 +50,13 @@ variable {M N : CTM.{u}} {V : Set ZFSet.{u}} [TransitiveModel V]
 /-- The left factor of a ccc normalized product is ccc. -/
 theorem hor_left_ccc {P Q : ForcingPoset V} (h : HasCCC V (CaptureJoint.product P Q)) :
     HasCCC V P := by
-  intro A hA hanti
-  let B := ZFSet.sep (fun z ↦ ∃ p ∈ A, z = CaptureJoint.pack p Q.one)
-    (CaptureJoint.product P Q).P
-  have hBm : B ∈ V := sep_mem_of_definable (by
-    have h1 := Q.one_mem
-    have hAQ : Definable1 V fun z ↦ ∃ p ∈ A, z = CaptureJoint.pack p Q.one := by
-      have hp : Definable3 V (fun z p q ↦ z = CaptureJoint.pack p q) :=
-        CaptureJoint.pack_def (V := V)
-      have h2 : Definable2 V (fun z p ↦ ∃ q ∈ V, q = Q.one ∧ z = CaptureJoint.pack p q) := by
-        zfdef [hp]
-      have h3 : Definable1 V (fun z ↦ ∃ p ∈ A,
-          ∃ q ∈ V, q = Q.one ∧ z = CaptureJoint.pack p q) := by
-        zfdef [h2]
-      exact h3.of_iff fun _ _ ↦ by
-        constructor
-        · rintro ⟨p, hp, _, _, rfl, hz⟩; exact ⟨p, hp, hz⟩
-        · rintro ⟨p, hp, hz⟩; exact ⟨p, hp, Q.one, h1, rfl, hz⟩
-    exact hAQ) (CaptureJoint.product P Q).P_mem
-  have hBanti : (CaptureJoint.product P Q).IsAntichain B := by
-    refine ⟨ZFSet.sep_subset, fun x hx y hy hne hc ↦ ?_⟩
-    obtain ⟨_, p₁, hp₁, rfl⟩ := ZFSet.mem_sep.mp hx
-    obtain ⟨_, p₂, hp₂, rfl⟩ := ZFSet.mem_sep.mp hy
-    obtain ⟨w, hw, h₁, h₂⟩ := hc
-    obtain ⟨p, hp, q, hq, rfl⟩ := CaptureJoint.mem_points.mp hw
-    have hp_ne : p₁ ≠ p₂ := fun he ↦ hne (he ▸ rfl)
-    exact hanti.2 p₁ hp₁ p₂ hp₂ hp_ne
-      ⟨p, hp, (CaptureJoint.product_le.mp h₁).1, (CaptureJoint.product_le.mp h₂).1⟩
-  have hBcnt := h B hBm hBanti
-  let g := ZFSet.pairSep (fun p z ↦ z = CaptureJoint.pack p Q.one) A B
-  have hgm : g ∈ V := pairSep_mem (by
-    have h1 := Q.one_mem
-    zfdef [CaptureJoint.pack_def (V := V), CaptureJoint.pack_internal (V := V)]) hA hBm
-  refine isCountableIn_of_hasInjectionIn hA hBm ⟨g, hgm, ?_⟩ hBcnt
-  refine ⟨⟨Filling.pairSep_subset, fun p hp ↦ ?_⟩, fun p₁ hp₁ p₂ hp₂ z _ h₁ h₂ ↦ ?_⟩
-  · have hm : CaptureJoint.pack p Q.one ∈ B := ZFSet.mem_sep.mpr
-      ⟨CaptureJoint.mem_product.mpr ⟨hanti.1 hp, Q.one_mem_P⟩, p, hp, rfl⟩
-    exact ⟨_, Filling.pair_mem_pairSep.mpr ⟨hp, hm, rfl⟩,
-      fun _ hz ↦ (Filling.pair_mem_pairSep.mp hz).2.2⟩
-  · have he := (Filling.pair_mem_pairSep.mp h₁).2.2.symm.trans
-      (Filling.pair_mem_pairSep.mp h₂).2.2
-    exact (CaptureJoint.pack_eq.mp he).1
+  have h1 := Q.one_mem
+  refine h.of_relation (R := fun p z ↦ z = CaptureJoint.pack p Q.one)
+    (by zfdef [CaptureJoint.pack_def (V := V), CaptureJoint.pack_internal (V := V)])
+    (fun p hp ↦ ⟨_, CaptureJoint.mem_product.mpr ⟨hp, Q.one_mem_P⟩, rfl⟩) ?_
+  rintro p - q - _ - _ - rfl rfl ⟨w, hw, h₁, h₂⟩
+  obtain ⟨r, hr, _, -, rfl⟩ := CaptureJoint.mem_points.mp hw
+  exact ⟨r, hr, (CaptureJoint.product_le.mp h₁).1, (CaptureJoint.product_le.mp h₂).1⟩
 
 /-- Every token in `tokSetOf M.carrier κ G_tok` is a subset of `ω₁`. -/
 theorem tokSetOf_subset_powerset {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
@@ -109,114 +77,44 @@ theorem tokSetOf_subset_powerset {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
   exact (mem_powersetIn (M := W) (subset_genericExtension _ hG.one_mem aleph1In_mem)).mpr
     ⟨htm, fun γ hγ ↦ (mem_tokVal.mp hγ).1⟩
 
-/-- Helper: `Before` over `M` and over `N` share the same `omegaFunsIn` and
-`powersetIn ω` when `I.stage j hj` is ccc in `N`. -/
-private theorem before_reals_eq {M N : CTM.{u}} (hMN : FixedCounts M.carrier N.carrier)
-    {C : Plan M.carrier false} {f i j : ZFSet.{u}} (I : C.Iter f i) (hj : j ∈ i)
-    (hc : HasCCC N.carrier (iter_lift_fixedCounts hMN I).poset)
-    {H : Set ZFSet.{u}} (hH : IsGeneric (iter_lift_fixedCounts hMN I).poset H)
-    (hHM : IsGeneric I.poset H) :
-    omegaFunsIn (Iter.before (iter_lift_fixedCounts hMN I) hH hj).carrier =
-      omegaFunsIn (Iter.before I hHM hj).carrier ∧
-    powersetIn (Iter.before (iter_lift_fixedCounts hMN I) hH hj).carrier ZFSet.omega =
-      powersetIn (Iter.before I hHM hj).carrier ZFSet.omega := by
-  let I_N := iter_lift_fixedCounts hMN I
-  let J := I.stage j hj
-  let J_N := I_N.stage j hj
-  have hsub_ji : j ⊆ i := I.ord.isTransitive j hj
-  have hJ_poset : J_N.poset = J.poset.lift hMN.sub := iter_poset_lift_fixedCounts hMN J
-  have hcut := CaptureJoint.real_cut J_N I_N hsub_ji
-  have hJ_ccc : HasCCC N.carrier (J.poset.lift hMN.sub) := by
-    rw [← hJ_poset]
-    exact fun A hA hanti ↦ hc A hA ⟨fun p hp ↦ hcut.sub (hanti.1 hp),
-      fun p hp q hq hne hc' ↦ hanti.2 p hp q hq hne
-        (hcut.reflect (hanti.1 hp) (hanti.1 hq) hc')⟩
-  have hH_J := I_N.project_generic J_N hsub_ji hH
-  have hH_J' : IsGeneric (J.poset.lift hMN.sub) ((plan_lift_fixedCounts hMN C).project j H) := by
-    rwa [← hJ_poset]
-  have hre := reals_eq_of_nice_name hMN J.poset hJ_ccc hH_J'
-  have h1 : (I_N.before hH hj).carrier = (N.extend (J.poset.lift hMN.sub) hH_J').carrier := by
-    have hP : J_N.poset.P = (J.poset.lift hMN.sub).P := by rw [hJ_poset]
-    change genericExtension N.carrier J_N.poset.P _ = genericExtension N.carrier _ _
-    rw [hP]
-  have h2 : (I.before hHM hj).carrier =
-      (M.extend J.poset (CaptureMixed.generic_down hMN.sub hH_J')).carrier := by
-    have hGeq : (plan_lift_fixedCounts hMN C).project j H = C.project j H := by
-      ext p; change p ∈ (plan_lift_fixedCounts hMN C).pool j ∧ p ∈ H ↔ p ∈ C.pool j ∧ p ∈ H
-      rw [plan_pool_eq_fixedCounts hMN C j]
-    change genericExtension M.carrier J.poset.P (C.project j H) =
-      genericExtension M.carrier J.poset.P ((plan_lift_fixedCounts hMN C).project j H)
-    rw [hGeq]
-  have h_om : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-      U = W → @omegaFunsIn U hU = @omegaFunsIn W hW := by
-    intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; rfl
-  have h_pw : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-      U = W → @powersetIn U hU ZFSet.omega = @powersetIn W hW ZFSet.omega := by
-    intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; rfl
-  exact ⟨(h_om h1).trans (hre.2.1.trans (h_om h2.symm)),
-    (h_pw h1).trans (hre.1.trans (h_pw h2.symm))⟩
-
-/-- Helper: `¬ BoundingNumberEqAleph1In` transfers from `B : C.Built` in `M` to `N[H]`
-when `FixedCounts M N` and `I_N.poset` is ccc in `N`. -/
+/-- If the poset of `B : C.Built` has the countable chain condition in a larger model `N` with the
+same countable sets, then the bounding number of its extension of `N` is not `ℵ₁`. -/
 theorem not_bounding_of_built_lift {M N : CTM.{u}} (hMN : FixedCounts M.carrier N.carrier)
     {C : Plan M.carrier false} {R : Requirement.{u}} {Z d f : ZFSet.{u}}
     (B : C.Built R Z d f C.κ) (hκ : C.κ = aleph2In N.carrier)
-    (hc : HasCCC N.carrier (iter_lift_fixedCounts hMN B.iter).poset)
-    {H : Set ZFSet.{u}} (hH : IsGeneric (iter_lift_fixedCounts hMN B.iter).poset H) :
+    (hc : HasCCC N.carrier (B.iter.lift hMN).poset)
+    {H : Set ZFSet.{u}} (hH : IsGeneric (B.iter.lift hMN).poset H) :
     ¬ BoundingNumberEqAleph1In (N.extend _ hH).carrier := by
-  let I_N := iter_lift_fixedCounts hMN B.iter
-  have hHM : IsGeneric B.iter.poset H :=
-    CaptureMixed.generic_down hMN.sub (show IsGeneric (B.iter.poset.lift hMN.sub) H from by
-      rwa [← iter_poset_lift_fixedCounts hMN B.iter])
+  have hHM := B.iter.generic_of_lift hH
   rintro ⟨A, hA, ha, hsub, hu⟩
   have hs : ∀ x ∈ A, x ⊆ CaptureIteration.Plan.speeds :=
     fun _ h ↦ (mem_omegaFunsIn.mp (hsub h)).2.1
-  obtain ⟨j, hj, hh⟩ := I_N.appears_family hκ hc hH speeds_mem
+  obtain ⟨j, hj, hh⟩ := (B.iter.lift hMN).appears_family hκ hc hH speeds_mem
     (small_countable speeds_mem speeds_countable) hA hs ha
   obtain ⟨g, hg, hd⟩ := B.dominates hHM hj
-  have hsub_ext : (M.extend _ hHM).carrier ⊆ (N.extend _ hH).carrier := fun x hx ↦ by
-    obtain ⟨τ, hτM, hτN, rfl⟩ := hx
-    exact ⟨τ, hMN.sub hτM, by
-      change IsName (I_N.poset).P τ
-      rwa [iter_poset_lift_fixedCounts hMN B.iter], rfl⟩
-  have hg_N : g ∈ omegaFunsIn (N.extend _ hH).carrier :=
-    mem_omegaFunsIn.mpr ⟨hsub_ext (mem_omegaFunsIn.mp hg).1, (mem_omegaFunsIn.mp hg).2⟩
-  obtain ⟨x, hx, hn⟩ := hu _ hg_N
-  obtain ⟨hω_eq, -⟩ := before_reals_eq hMN B.iter hj hc hH hHM
-  have hx_M : x ∈ omegaFunsIn (B.iter.before hHM hj).carrier := by
-    rw [← hω_eq]
-    exact mem_omegaFunsIn.mpr ⟨hh x hx, (mem_omegaFunsIn.mp (hsub hx)).2⟩
-  exact hn (hd x hx_M)
+  obtain ⟨x, hx, hn⟩ := hu g ((B.iter.lift_fixed hc hH hHM).omegaFuns ▸ hg)
+  refine hn (hd x ?_)
+  rw [← (B.iter.before_fixed hc hH hHM hj).omegaFuns]
+  exact mem_omegaFunsIn.mpr ⟨hh x hx, (mem_omegaFunsIn.mp (hsub hx)).2⟩
 
-/-- Helper: `¬ SplittingNumberEqAleph1In` transfers from `B : C.Built` in `M` to `N[H]`
-when `FixedCounts M N` and `I_N.poset` is ccc in `N`. -/
+/-- If the poset of `B : C.Built` has the countable chain condition in a larger model `N` with the
+same countable sets, then the splitting number of its extension of `N` is not `ℵ₁`. -/
 theorem not_splitting_of_built_lift {M N : CTM.{u}} (hMN : FixedCounts M.carrier N.carrier)
     {C : Plan M.carrier false} {L : CaptureFormula.Auxiliary.{u}} {Z d f : ZFSet.{u}}
     (B : C.Built (jobs L) Z d f C.κ) (hκ : C.κ = aleph2In N.carrier)
-    (hc : HasCCC N.carrier (iter_lift_fixedCounts hMN B.iter).poset)
-    {H : Set ZFSet.{u}} (hH : IsGeneric (iter_lift_fixedCounts hMN B.iter).poset H) :
+    (hc : HasCCC N.carrier (B.iter.lift hMN).poset)
+    {H : Set ZFSet.{u}} (hH : IsGeneric (B.iter.lift hMN).poset H) :
     ¬ SplittingNumberEqAleph1In (N.extend _ hH).carrier := by
-  let I_N := iter_lift_fixedCounts hMN B.iter
-  have hHM : IsGeneric B.iter.poset H :=
-    CaptureMixed.generic_down hMN.sub (show IsGeneric (B.iter.poset.lift hMN.sub) H from by
-      rwa [← iter_poset_lift_fixedCounts hMN B.iter])
+  have hHM := B.iter.generic_of_lift hH
   rintro ⟨A, hA, hs, ha, hu⟩
-  obtain ⟨j, hj, hh⟩ := I_N.appears_family hκ hc hH omega_mem
+  obtain ⟨j, hj, hh⟩ := (B.iter.lift hMN).appears_family hκ hc hH omega_mem
     (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In) hA (fun _ h ↦ (hs _ h).1) ha
   obtain ⟨Y, hy, hi, hn⟩ := B.unsplit hHM hj
-  have hsub_ext : (M.extend _ hHM).carrier ⊆ (N.extend _ hH).carrier := fun x hx ↦ by
-    obtain ⟨τ, hτM, hτN, rfl⟩ := hx
-    exact ⟨τ, hMN.sub hτM, by
-      change IsName (I_N.poset).P τ
-      rwa [iter_poset_lift_fixedCounts hMN B.iter], rfl⟩
-  obtain ⟨x, hx, h⟩ := hu Y ((mem_powersetIn omega_mem).mpr ⟨hsub_ext hy, hi.1⟩) hi
-  obtain ⟨-, hP_eq⟩ := before_reals_eq hMN B.iter hj hc hH hHM
-  have hx_M : x ∈ (B.iter.before hHM hj).carrier := by
-    have hxP : x ∈ powersetIn (I_N.before hH hj).carrier ZFSet.omega :=
-      (mem_powersetIn omega_mem).mpr ⟨hh _ hx, (hs _ hx).1⟩
-    rw [hP_eq] at hxP
-    exact ((mem_powersetIn omega_mem).mp hxP).1
-  exact hn x hx_M h
+  obtain ⟨x, hx, h⟩ := hu Y ((mem_powersetIn omega_mem).mpr
+    ⟨(B.iter.lift_fixed hc hH hHM).sub hy, hi.1⟩) hi
+  have hr := (mem_powersetIn omega_mem).mpr ⟨hh _ hx, (hs _ hx).1⟩
+  rw [(B.iter.before_fixed hc hH hHM hj).reals] at hr
+  exact hn x ((mem_powersetIn omega_mem).mp hr).1 h
 
 /-! ### Building a `ChainData` and a good book over any `symPrep` generic -/
 
@@ -238,58 +136,28 @@ def chainDataOfBook {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier) (hκ_lim : IsLimit
     (hC_B : C.B = Bij.relabelSet (Bij.inv (evenBijGraph κ))
       (restrictFamily (anchors hGp) (evenSet κ)))
     {f : ZFSet.{u}} (I : C.Iter f κ) : ChainData (M.extend _ hG) := by
-  let htr_p : TransitiveModel ((M.extend _ hGt).extend _ hGp).carrier :=
-    ((M.extend _ hGt).extend _ hGp).model
   have hsub_t : M.carrier ⊆ (M.extend _ hGt).carrier := subset_genericExtension _ hGt.one_mem
   have hsub_p : (M.extend _ hGt).carrier ⊆ ((M.extend _ hGt).extend _ hGp).carrier :=
     subset_genericExtension _ hGp.one_mem
   have hκ_p : κ ∈ (M.extend _ hG).carrier := hcarrier ▸ hsub_p (hsub_t hκ)
   have hB_p : anchors hGp ∈ (M.extend _ hG).carrier := hcarrier ▸ (generic_system hGp).mem
-  have hS : System (M.extend _ hG).carrier κ (anchors hGp) false := by
-    have h_ass : @assignments (M.extend _ hG).carrier (M.extend _ hG).model κ false =
-        @assignments ((M.extend _ hGt).extend _ hGp).carrier
-          ((M.extend _ hGt).extend _ hGp).model κ false := by
-      have hsub_eq : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-          U = W → @assignments U hU κ false = @assignments W hW κ false := by
-        intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; rfl
-      exact hsub_eq hcarrier.symm
-    refine ⟨hκ_p, hB_p, ?_, (generic_system hGp).coh, ?_⟩
-    · intro s hs; rw [h_ass]; exact (generic_system hGp).sub hs
-    · intro X hX hXκ hc
-      have hX' : X ∈ ((M.extend _ hGt).extend _ hGp).carrier := hcarrier.symm ▸ hX
-      have hc' : IsCountableIn ((M.extend _ hGt).extend _ hGp).carrier X := by
-        rwa [hcarrier]
-      exact (generic_system hGp).cover X hX' hXκ hc'
-  have hS_ccc' : HasCCC (M.extend _ hG).carrier (hS.poset hκ_p) := by
-    intro A hA hanti
-    have h_pat : @patterns (M.extend _ hG).carrier (M.extend _ hG).model κ (anchors hGp) false =
-        @patterns ((M.extend _ hGt).extend _ hGp).carrier
-          ((M.extend _ hGt).extend _ hGp).model κ (anchors hGp) false := by
-      have hsub_eq : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-          U = W → @patterns U hU κ (anchors hGp) false = @patterns W hW κ (anchors hGp) false := by
-        intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; rfl
-      exact hsub_eq hcarrier.symm
-    have hp1 : (hS.poset hκ_p).P = ((generic_system hGp).poset (hsub_p (hsub_t hκ))).P := by
-      ext s
-      rw [System.mem_poset, System.mem_poset, h_pat]
-    have hcnt := hS_ccc A (hcarrier.symm ▸ hA) ⟨fun p hp ↦ hp1 ▸ hanti.1 hp,
-      fun p hp q hq hne ⟨w, hw, h₁, h₂⟩ ↦ hanti.2 p hp q hq hne
-        ⟨w, hp1.symm ▸ hw,
-          System.le_iff.mpr ⟨hp1.symm ▸ hw, hanti.1 hp,
-            (System.le_iff.mp h₁).2.2⟩,
-          System.le_iff.mpr ⟨hp1.symm ▸ hw, hanti.1 hq,
-            (System.le_iff.mp h₂).2.2⟩⟩⟩
-    rwa [hcarrier] at hcnt
+  have key : ∀ N : CTM.{u}, (M.extend _ hGt).extend _ hGp = N → ∀ h : κ ∈ N.carrier,
+      ∃ hS : System N.carrier κ (anchors hGp) false, HasCCC N.carrier (hS.poset h) := by
+    rintro _ rfl _
+    exact ⟨generic_system hGp, hS_ccc⟩
+  have hS := key _ (CTM.eq_of_carrier_eq hcarrier) hκ_p
   have htok_bij : Bij (M.extend _ hG).carrier κ
       (tokSetOf M.carrier κ ((prodInr (prep hκ false) (tokPoset M.carrier κ hκ)).preimage G))
       (tokGraph M.carrier κ ((prodInr (prep hκ false) (tokPoset M.carrier κ hκ)).preimage G)) :=
     bij_lift (hcarrier ▸ hsub_p) (tokGraph_bij hGt)
-  exact ⟨κ, hκ_p, hκ_lim, anchors hGp, hS, hS_ccc', C, hC_len, hC_B, f, I,
+  exact ⟨κ, hκ_p, hκ_lim, anchors hGp, hS.1, hS.2, C, hC_len, hC_B, f, I,
     tokSetOf M.carrier κ ((prodInr (prep hκ false) (tokPoset M.carrier κ hκ)).preimage G),
     tokGraph M.carrier κ ((prodInr (prep hκ false) (tokPoset M.carrier κ hκ)).preimage G),
     htok_bij⟩
 
-/-- Helper: lifting a `Built` iteration under `FixedCounts` preserves `HorProfile`. -/
+/-- The extension of `M_p` by the poset of `B : C.Built` has the profile `HorProfile` if the poset
+has the countable chain condition in `M_p`, and `M_p` has the same countable sets and the same
+`ω₂` and `ω₃` as `M_e`. -/
 private theorem horProfile_of_built_lift {M_e M_p : CTM.{u}}
     (hMN : FixedCounts M_e.carrier M_p.carrier)
     {C : Plan M_e.carrier false} {L : CaptureFormula.Auxiliary.{u}}
@@ -300,78 +168,35 @@ private theorem horProfile_of_built_lift {M_e M_p : CTM.{u}}
     (hloc : ∀ H, ∀ hH : IsGeneric B.iter.poset H,
       CreatureQSet.LocalizesIn (CreatureQSet.widths M_e.carrier) (CreatureQSet.Bound M_e.carrier)
         M_e.carrier (M_e.extend _ hH).carrier)
-    (hnb_fn : ∀ H, ∀ hH : IsGeneric B.iter.poset H, ¬ BorelIn (M_e.extend _ hH).carrier)
-    (h3inj_e : HasInjectionIn M_e.carrier (alephNatIn M_e.carrier 3)
+    (hnb : ∀ H, ∀ hH : IsGeneric B.iter.poset H, ¬ BorelIn (M_e.extend _ hH).carrier)
+    (h3 : HasInjectionIn M_e.carrier (alephNatIn M_e.carrier 3)
       (powersetIn M_e.carrier (aleph1In M_e.carrier)))
-    (h1_eq_g : aleph1In M_p.carrier = aleph1In M_e.carrier)
-    (h2_eq_g : aleph2In M_p.carrier = aleph2In M_e.carrier)
-    (h3_eq_g : alephNatIn M_p.carrier 3 = alephNatIn M_e.carrier 3)
-    (hI_ccc : HasCCC M_p.carrier (iter_lift_fixedCounts hMN B.iter).poset)
-    {H_real : Set ZFSet.{u}}
-    (hHr_B : IsGeneric (iter_lift_fixedCounts hMN B.iter).poset H_real) :
-    HorProfile (M_p.extend (iter_lift_fixedCounts hMN B.iter).poset hHr_B).carrier := by
-  have hHr' : IsGeneric (B.iter.poset.lift hMN.sub) H_real :=
-    iter_poset_lift_fixedCounts hMN B.iter ▸ hHr_B
-  have hHr_e : IsGeneric B.iter.poset H_real := CaptureMixed.generic_down hMN.sub hHr'
-  have hcov_e : MeagreCoveringEqAleph1In (M_e.extend _ hHr_e).carrier :=
-    B.iter.covering hC_ch hC_ccc hHr_e (hloc H_real hHr_e)
-  have hnb_e : ¬ BorelIn (M_e.extend _ hHr_e).carrier := hnb_fn H_real hHr_e
-  have hcont_e : ContinuumEqAleph2In (M_e.extend _ hHr_e).carrier :=
-    B.continuum hC_len hC_ch hC_ccc hHr_e
-  let : TransitiveModel (M_e.extend _ hHr_e).carrier := (M_e.extend _ hHr_e).model
-  have h3_e_ext : HasInjectionIn (M_e.extend _ hHr_e).carrier
-      (alephNatIn (M_e.extend _ hHr_e).carrier 3)
-      (powersetIn (M_e.extend _ hHr_e).carrier (aleph1In (M_e.extend _ hHr_e).carrier)) := by
-    rw [ccc_alephNatIn_eq M_e _ (B.iter.ccc hC_ccc) hHr_e 3,
-      ccc_aleph1In_eq M_e _ (B.iter.ccc hC_ccc) hHr_e]
-    obtain ⟨e, he, hi⟩ := h3inj_e
-    have hm : M_e.carrier ⊆ (M_e.extend _ hHr_e).carrier := subset_genericExtension _ hHr_e.one_mem
-    refine hasInjectionIn_trans (hm (alephNatIn_mem 3)) (hm (powersetIn_mem aleph1In_mem))
-      (powersetIn_mem (hm aleph1In_mem)) ⟨e, hm he, hi⟩
-      (hasInjectionIn_of_subset (hm (powersetIn_mem aleph1In_mem)) fun Y hY ↦ ?_)
-    obtain ⟨hYm, hYs⟩ := (mem_powersetIn (M := M_e.carrier) aleph1In_mem).mp hY
-    exact (mem_powersetIn (M := (M_e.extend _ hHr_e).carrier)
-      (hm aleph1In_mem)).mpr ⟨hm hYm, hYs⟩
-  have h1_eq : aleph1In (M_p.extend _ hHr').carrier = aleph1In (M_e.extend _ hHr_e).carrier := by
-    rw [ccc_aleph1In_eq M_p _ (iter_poset_lift_fixedCounts hMN B.iter ▸ hI_ccc) hHr',
-      ccc_aleph1In_eq M_e _ (B.iter.ccc hC_ccc) hHr_e, h1_eq_g]
-  have h2_eq : aleph2In (M_p.extend _ hHr').carrier = aleph2In (M_e.extend _ hHr_e).carrier := by
-    rw [ccc_aleph2In_eq M_p _ (iter_poset_lift_fixedCounts hMN B.iter ▸ hI_ccc) hHr',
-      ccc_aleph2In_eq M_e _ (B.iter.ccc hC_ccc) hHr_e, h2_eq_g]
-  have h3_eq : alephNatIn (M_p.extend _ hHr').carrier 3 =
-      alephNatIn (M_e.extend _ hHr_e).carrier 3 := by
-    rw [ccc_alephNatIn_eq M_p _ (iter_poset_lift_fixedCounts hMN B.iter ▸ hI_ccc) hHr' 3,
-      ccc_alephNatIn_eq M_e _ (B.iter.ccc hC_ccc) hHr_e 3, h3_eq_g]
-  obtain ⟨hnb_G, hcov_G, hcont_G, h3_G⟩ := horProfile_transfer_of_nice_name hMN B.iter.poset
-    (iter_poset_lift_fixedCounts hMN B.iter ▸ hI_ccc) hHr' hnb_e hcov_e hcont_e h3_e_ext
-    h1_eq h2_eq h3_eq
-  have hlen_s : C.κ = aleph2In M_p.carrier := hC_len.trans h2_eq_g.symm
-  have hbd_G := not_bounding_of_built_lift hMN B hlen_s hI_ccc hHr_B
-  have hsp_G := not_splitting_of_built_lift hMN B hlen_s hI_ccc hHr_B
-  have hcext_B : (M_p.extend _ hHr').carrier = (M_p.extend _ hHr_B).carrier := by
-    have hPeq : (B.iter.poset.lift hMN.sub).P =
-        (iter_lift_fixedCounts hMN B.iter).poset.P := by
-      rw [iter_poset_lift_fixedCounts hMN B.iter]
-    change genericExtension _ _ H_real = genericExtension _ _ H_real
-    rw [hPeq]
-  have h_bd_c : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-      U = W → @BoundingNumberEqAleph1In U hU → @BoundingNumberEqAleph1In W hW := by
-    intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; exact id
-  have h_sp_c : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-      U = W → @SplittingNumberEqAleph1In U hU → @SplittingNumberEqAleph1In W hW := by
-    intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; exact id
-  have h_pr_c : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-      U = W → @HorProfile U hU → @HorProfile W hW := by
-    intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; exact id
-  exact h_pr_c hcext_B ⟨hnb_G, hcov_G,
-    fun h ↦ hbd_G (h_bd_c hcext_B h), fun h ↦ hsp_G (h_sp_c hcext_B h), hcont_G, h3_G⟩
+    (h2_eq : aleph2In M_p.carrier = aleph2In M_e.carrier)
+    (h3_eq : alephNatIn M_p.carrier 3 = alephNatIn M_e.carrier 3)
+    (hc : HasCCC M_p.carrier (B.iter.lift hMN).poset)
+    {H : Set ZFSet.{u}} (hH : IsGeneric (B.iter.lift hMN).poset H) :
+    HorProfile (M_p.extend _ hH).carrier := by
+  have hH' := B.iter.generic_of_lift hH
+  have hc' := B.iter.ccc hC_ccc
+  have hlen := hC_len.trans h2_eq.symm
+  have hprof : HorProfile (M_e.extend _ hH').carrier := by
+    refine ⟨hnb H hH', B.iter.covering hC_ch hC_ccc hH' (hloc H hH'),
+      B.not_bounding hC_len hC_ccc hH', B.not_splitting hC_len hC_ccc hH',
+      B.continuum hC_len hC_ch hC_ccc hH', ?_⟩
+    rw [ccc_alephNatIn_eq M_e _ hc' hH' 3, ccc_aleph1In_eq M_e _ hc' hH']
+    exact injection_powersetIn_up h3 (subset_genericExtension _ hH'.one_mem) (alephNatIn_mem 3)
+      aleph1In_mem
+  refine horProfile_of_fixedCounts (B.iter.lift_fixed hc hH hH') hprof ?_ ?_
+    (not_bounding_of_built_lift hMN B hlen hc hH) (not_splitting_of_built_lift hMN B hlen hc hH)
+  · rw [ccc_aleph2In_eq M_p _ hc hH, ccc_aleph2In_eq M_e _ hc' hH', h2_eq]
+  · rw [ccc_alephNatIn_eq M_p _ hc hH 3, ccc_alephNatIn_eq M_e _ hc' hH' 3, h3_eq]
 
 /-- Given a `PowerBase M` ground model and any `symPrep` generic `G`, there exists a
 `ChainData` in `M[G]` (using the canonical token and anchor data from `G`) whose real
 iteration forces `HorProfile` in every generic extension! -/
 theorem exists_good_book_for_generic (hP : PowerBase M)
     {G : Set ZFSet.{u}}
-    (hG : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
+    (hG : IsGeneric (fullPrep M) G) :
     let κ := aleph2In M.carrier
     let hκ : κ ∈ M.carrier := aleph2In_mem
     let G_prep := (prodInl (prep hκ false) (tokPoset M.carrier κ hκ)).preimage G
@@ -412,7 +237,7 @@ theorem exists_good_book_for_generic (hP : PowerBase M)
   have hsub_e : M_tok.carrier ⊆ M_even.carrier := subset_genericExtension _ hG_e.one_mem
   -- Step 3: `FixedCounts M_even M_prep`.
   have hno_ev : FixedCounts M_tok.carrier M_even.carrier :=
-    fixedCounts_of_noNew (CapturePatterns.noNew (hsub_t hκ)) hG_e
+    prep_fixed hG_e
   have hprep_od_eq : prep (hsub_e (oddSet_mem (hsub_t hκ))) false =
       (prep hod_t false).lift (N := M_even.carrier) hsub_e :=
     prep_eq_of_noNew hod_t hsub_e hno_ev.old
@@ -422,7 +247,7 @@ theorem exists_good_book_for_generic (hP : PowerBase M)
     refine ⟨⟨hg_od.subset, hg_od.one_mem, hg_od.upward, hg_od.directed⟩,
       fun D hDm hDd ↦ hg_od.meets_dense D (hMe_eq ▸ hDm) hDd⟩
   have hMN_p : FixedCounts M_even.carrier M_prep.carrier := by
-    have h1 := fixedCounts_of_noNew (CapturePatterns.noNew (hsub_e hod_t)) hg_od'
+    have h1 := prep_fixed hg_od'
     have hce : (M_even.extend _ hg_od').carrier = M_prep.carrier := by
       rw [← hsplit_eq]
       have hPe : (prep (hsub_e hod_t) false).P =
@@ -453,20 +278,9 @@ theorem exists_good_book_for_generic (hP : PowerBase M)
     change genericExtension M_tok.carrier (prep (aleph2In_mem (M := M_tok.carrier)) false).P _ =
       genericExtension M_tok.carrier (prep (hsub_t hκ) false).P _
     rw [hPe]
-  have h_a1_eq : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-      U = W → @aleph1In U hU = @aleph1In W hW := by
-    intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; rfl
-  have h_a2_eq : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-      U = W → @aleph2In U hU = @aleph2In W hW := by
-    intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; rfl
-  have h_a3_eq : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-      U = W → @alephNatIn U hU 3 = @alephNatIn W hW 3 := by
-    intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; rfl
-  have h_a1_s : aleph1In s_plan.middle.carrier = aleph1In M_even.carrier := h_a1_eq hMe_eq'
-  have h_a2_s : aleph2In s_plan.middle.carrier = aleph2In M_even.carrier := h_a2_eq hMe_eq'
-  have h_a3_s : alephNatIn s_plan.middle.carrier 3 = alephNatIn M_even.carrier 3 := h_a3_eq hMe_eq'
+  have hmid : s_plan.middle = M_even := CTM.eq_of_carrier_eq hMe_eq'
   have hMN_s : FixedCounts s_plan.middle.carrier (M.extend _ hG).carrier := by
-    have := hMN; rwa [← hMe_eq'] at this
+    rwa [hmid]
   have hlen_e : κ = aleph2In M_even.carrier :=
     hlen_t.trans (aleph2CC_and_countablyClosed_preserves_alephNat M_tok _ (prep_closed (hsub_t hκ))
       (prep_cc hX.ch (hsub_t hκ)) hG_e 2).symm
@@ -489,16 +303,9 @@ theorem exists_good_book_for_generic (hP : PowerBase M)
     countablyClosed_aleph1In_eq M _ (symPrep_closed hκ) hG
   have h3inj_e : HasInjectionIn s_plan.middle.carrier (alephNatIn s_plan.middle.carrier 3)
       (powersetIn s_plan.middle.carrier (aleph1In s_plan.middle.carrier)) := by
-    rw [h_a3_s, h_a1_s, h3_e, h1_e]
-    obtain ⟨e, he, hi⟩ := hP.aleph3_inj
-    have hsm := hMe_eq' ▸ hsub_e
-    refine hasInjectionIn_trans (hsm (hsub_t (alephNatIn_mem 3)))
-      (hsm (hsub_t (powersetIn_mem aleph1In_mem)))
-      (powersetIn_mem (hsm (hsub_t aleph1In_mem)))
-      ⟨e, hsm (hsub_t he), hi⟩
-      (hasInjectionIn_of_subset (hsm (hsub_t (powersetIn_mem aleph1In_mem))) fun Y hY ↦ by
-        obtain ⟨hYm, hYs⟩ := (mem_powersetIn aleph1In_mem).mp hY
-        exact (mem_powersetIn (hsm (hsub_t aleph1In_mem))).mpr ⟨hsm (hsub_t hYm), hYs⟩)
+    rw [hmid, h3_e, h1_e]
+    exact injection_powersetIn_up hP.aleph3_inj (hsub_t.trans hsub_e) (alephNatIn_mem 3)
+      aleph1In_mem
   -- Run `idle_runs` to get `f` and `B` inside `s_plan.middle`.
   obtain ⟨S_cf, hb_cf, ⟨D_cf⟩⟩ := s_plan.data
   obtain ⟨d_cal, K_cal⟩ := s_plan.base.speed_schedule s_plan.length s_plan.prepared.ch
@@ -506,8 +313,8 @@ theorem exists_good_book_for_generic (hP : PowerBase M)
     (CaptureModels.idle_runs s_plan S_cf hb_cf D_cf d_cal K_cal)
   have hrun := CaptureModels.idle_runs s_plan S_cf hb_cf D_cf d_cal K_cal
   -- Step 5: Lift `s_plan.base` and `B.iter` to `M[G]` and construct `d`.
-  have hC_len : (plan_lift_fixedCounts hMN_s s_plan.base).κ = κ := hlen_t.symm
-  have hC_B : (plan_lift_fixedCounts hMN_s s_plan.base).B =
+  have hC_len : (s_plan.base.lift hMN_s).κ = κ := hlen_t.symm
+  have hC_B : (s_plan.base.lift hMN_s).B =
       Bij.relabelSet (Bij.inv (evenBijGraph κ)) (restrictFamily (anchors hGp) (evenSet κ)) := by
     have ha_eq : anchors hG_e' = anchors hG_e := by
       have hPe : prep (aleph2In_mem (M := M_tok.carrier)) false = prep (hsub_t hκ) false := by
@@ -527,20 +334,16 @@ theorem exists_good_book_for_generic (hP : PowerBase M)
         ext t; simp only [anchors, genericSet, hGe, G_prep, κ]
       exact h_eq.trans hpr
     rw [hproj]
-  let C_G := plan_lift_fixedCounts hMN_s s_plan.base
+  let C_G := s_plan.base.lift hMN_s
   let I_G : C_G.Iter f κ := by
-    have hi := iter_lift_fixedCounts hMN_s B.iter
+    have hi := B.iter.lift hMN_s
     change C_G.Iter f (aleph2In M_tok.carrier) at hi
     rwa [← hlen_t] at hi
   let d := chainDataOfBook hκ hκ_lim hG hGt hGp hcarrier hS_ccc C_G hC_len hC_B I_G
   have hκδ : d.κ ∈ d.δ := ZFSet.mem_insert d.κ d.κ
-  have hI_ccc : HasCCC (M.extend _ hG).carrier (iter_lift_fixedCounts hMN_s B.iter).poset := by
-    have h1 := hor_left_ccc (d.hor_ccc hκδ)
-    have h2 : I_G.poset = (iter_lift_fixedCounts hMN_s B.iter).poset := by
-      change (show C_G.Iter f κ from I_G).poset = _
-      congr 1
-    have h3 : (d.realIter hκδ).poset = I_G.poset := by congr 1
-    rwa [← h2, ← h3]
+  have hd : (d.realIter hκδ).poset = (B.iter.lift hMN_s).poset := by congr 1
+  have hI_ccc : HasCCC (M.extend _ hG).carrier (B.iter.lift hMN_s).poset :=
+    hd ▸ hor_left_ccc (d.hor_ccc hκδ)
   have htok_sub : d.tokSet ⊆ powersetIn (M.extend _ hG).carrier
       (aleph1In (M.extend _ hG).carrier) := by
     intro t ht
@@ -549,24 +352,14 @@ theorem exists_good_book_for_generic (hP : PowerBase M)
     rw [h1_p, ← countablyClosed_aleph1In_eq M _ (addOmega1Poset_isCountablyClosed hκ) hGt]
     exact (mem_powersetIn (hcarrier ▸ hsub_p aleph1In_mem)).mpr ⟨hcarrier ▸ hsub_p htm, hts⟩
   refine ⟨hGt, hGp, d, rfl, rfl, rfl, rfl, htok_sub, fun H_real hHr ↦ ?_⟩
-  have hIG_eq : (d.realIter hκδ).poset = (iter_lift_fixedCounts hMN_s B.iter).poset := by
-    congr 1
-  have hHr_B : IsGeneric (iter_lift_fixedCounts hMN_s B.iter).poset H_real := hIG_eq ▸ hHr
-  have hprof := horProfile_of_built_lift hMN_s B s_plan.prepared.ch s_plan.length s_plan.ccc
-    (fun H hH ↦ hrun.localizes f B H hH)
-    (fun H hH ↦ B.not_borel D_cf (fun _ h ↦ h) rfl s_plan.length s_plan.ccc hH K_cal
-      (fun _ h ↦ h))
-    h3inj_e (by rw [h1_p, h_a1_s, h1_e]) (by rw [← hlen_p, h_a2_s, ← hlen_e])
-    (by rw [h3_p, h_a3_s, h3_e]) hI_ccc hHr_B
-  have hcext : ((M.extend _ hG).extend _ hHr_B).carrier =
-      ((M.extend _ hG).extend (d.realIter hκδ).poset hHr).carrier := by
-    have hPeq : (iter_lift_fixedCounts hMN_s B.iter).poset.P = (d.realIter hκδ).poset.P := by
-      rw [hIG_eq]
-    change genericExtension _ _ H_real = genericExtension _ _ H_real
-    rw [hPeq]
-  have h_pr_c : ∀ {U W : Set ZFSet.{u}} [hU : TransitiveModel U] [hW : TransitiveModel W],
-      U = W → @HorProfile U hU → @HorProfile W hW := by
-    intro U W hU hW h; subst h; cases Subsingleton.elim hU hW; exact id
-  exact h_pr_c hcext hprof
+  have key : ∀ P, P = (B.iter.lift hMN_s).poset → ∀ hH : IsGeneric P H_real,
+      HorProfile ((M.extend _ hG).extend P hH).carrier := by
+    rintro _ rfl hH
+    exact horProfile_of_built_lift hMN_s B s_plan.prepared.ch s_plan.length s_plan.ccc
+      (fun H hH ↦ hrun.localizes f B H hH)
+      (fun H hH ↦ B.not_borel D_cf (fun _ h ↦ h) rfl s_plan.length s_plan.ccc hH K_cal
+        (fun _ h ↦ h))
+      h3inj_e (by rw [← hlen_p, hmid, ← hlen_e]) (by rw [h3_p, hmid, h3_e]) hI_ccc hH
+  exact key _ hd hHr
 
 end TopologyByExample.Forcing.CaptureSymmetry

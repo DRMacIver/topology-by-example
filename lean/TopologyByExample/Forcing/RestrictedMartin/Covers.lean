@@ -23,8 +23,9 @@ A model `N` which contains `M` *covers* `M` if both have the same `ω₁`, every
 `ω` in `N` of elements of a member of `M` belongs to `M`, and every set of `N` of size at most `ℵ₁`
 which is contained in a member of `M` is contained in a set of `M` of size at most `ℵ₁`.
 
-* `OmegaCovers.of_countablyClosed`: a countably closed forcing with the `ℵ₂`-chain condition gives
-  such a pair of models.
+* `OmegaCovers.of_aleph2CC`: a forcing with the `ℵ₂`-chain condition, which preserves `ω₁` and adds
+  no sequences of length `ω` of old elements, gives such a pair of models. In particular this holds
+  for countably closed forcings (`OmegaCovers.of_countablyClosed`).
 * `OmegaCovers.extend`: if `N` covers `M`, then forcing over both models with a ccc poset of `M`
   gives such a pair again, provided that the poset is still ccc in `N`.
 
@@ -100,15 +101,17 @@ theorem funsIn_eq (h : OmegaCovers M N) (hZ : Z ∈ M) :
 
 end Basic
 
-/-- Countably closed forcing with the `ℵ₂`-chain condition. -/
-theorem of_countablyClosed (M : CTM.{u}) {Q : ForcingPoset M.carrier}
-    (hQ : IsCountablyClosedIn M.carrier Q) (hcc : HasAleph2CC M.carrier Q) {H : Set ZFSet.{u}}
-    (hH : IsGeneric Q H) : OmegaCovers M.carrier (M.extend Q hH).carrier where
+/-- Forcing with the `ℵ₂`-chain condition which preserves `ω₁` and adds no sequences of length `ω`
+of old elements. -/
+theorem of_aleph2CC (M : CTM.{u}) {Q : ForcingPoset M.carrier} (hcc : HasAleph2CC M.carrier Q)
+    {H : Set ZFSet.{u}} (hH : IsGeneric Q H)
+    (h₁ : aleph1In (M.extend Q hH).carrier = aleph1In M.carrier)
+    (hseq : ∀ Z ∈ M.carrier, ∀ f ∈ (M.extend Q hH).carrier,
+      ZFSet.IsFunc ZFSet.omega Z f → f ∈ M.carrier) :
+    OmegaCovers M.carrier (M.extend Q hH).carrier where
   subset := subset_genericExtension Q hH.one_mem
-  aleph1 := countablyClosed_aleph1In_eq M Q hQ hH
-  sequence_mem Z hZ f hf hff := countablyClosed_no_new_funs_omega M Q hQ hH hZ f
-    ((mem_funsIn (M := (M.extend Q hH).carrier) omega_mem
-      (subset_genericExtension Q hH.one_mem hZ)).mpr ⟨hf, hff⟩)
+  aleph1 := h₁
+  sequence_mem := hseq
   exists_cover Z hZ F hF hFZ h1 := by
     have h1M : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
     have hs : M.carrier ⊆ (M.extend Q hH).carrier := subset_genericExtension Q hH.one_mem
@@ -117,7 +120,7 @@ theorem of_countablyClosed (M : CTM.{u}) {Q : ForcingPoset M.carrier}
     · exact ⟨∅, empty_mem _, fun f hf ↦ (hne ⟨f, hf⟩).elim, ZFSet.empty_subset _,
         hasInjectionIn_of_subset (empty_mem _) (ZFSet.empty_subset _)⟩
     obtain ⟨f₀, hf₀⟩ := hne
-    rw [countablyClosed_aleph1In_eq M Q hQ hH] at h1
+    rw [h₁] at h1
     obtain ⟨φ, hφ, hφf, hφs⟩ := hasSurjectionIn_of_hasInjectionIn hF (hs h1M) hf₀ h1
     have hφZ : ZFSet.IsFunc (aleph1In M.carrier) Z φ := ⟨fun z hz ↦ by
       obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hφf.1 hz)
@@ -139,6 +142,15 @@ theorem of_countablyClosed (M : CTM.{u}) {Q : ForcingPoset M.carrier}
       have hxM : apply Φ x ∈ M.carrier :=
         trans (ran_mem hΦ) (mem_ran.mpr ⟨x, pair_apply_mem hΦf (hΦd.symm ▸ hx)⟩)
       exact hasInjectionIn_trans hxM hδM h1M hi (hasInjectionIn_of_mem_cardSuccIn h1M hδ)
+
+/-- Countably closed forcing with the `ℵ₂`-chain condition. -/
+theorem of_countablyClosed (M : CTM.{u}) {Q : ForcingPoset M.carrier}
+    (hQ : IsCountablyClosedIn M.carrier Q) (hcc : HasAleph2CC M.carrier Q) {H : Set ZFSet.{u}}
+    (hH : IsGeneric Q H) : OmegaCovers M.carrier (M.extend Q hH).carrier :=
+  .of_aleph2CC M hcc hH (countablyClosed_aleph1In_eq M Q hQ hH) fun _ hZ f hf hff ↦
+    countablyClosed_no_new_funs_omega M Q hQ hH hZ f
+      ((mem_funsIn (M := (M.extend Q hH).carrier) omega_mem
+        (subset_genericExtension Q hH.one_mem hZ)).mpr ⟨hf, hff⟩)
 
 section Extend
 

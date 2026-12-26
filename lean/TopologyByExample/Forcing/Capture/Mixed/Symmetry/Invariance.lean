@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Chain
 
 /-!
-# Invariance of pattern orders, discrete lifts, and horizontal support bounds
+# Invariance of the pattern orders and discrete lifts
 
 Under a ground bijection `π : κ ↔ κ` fixing a limit ordinal `a < κ` pointwise:
 
@@ -19,12 +19,6 @@ Under a ground bijection `π : κ ↔ κ` fixing a limit ordinal `a < κ` pointw
 2. If `π` maps a ground subset `C ⊆ κ \ a` into `oddSet κ \ oddSet a`, then sending
    each pattern `t` supported in `C` to `pack ∅ (relabel π (relabel (inv tok) t))`
    gives a compatibility-reflecting lift into the rearranged horizontal quotient.
-3. For any family of `ChainData` indexed by `symPrep`-generics with a single `R`-name
-   for `E_table`, CH and `symPrep_noNew` bound each proper horizontal cut inside a
-   ground pool of size at most `ℵ₁`, so `exists_deciding_bound` produces a ground
-   function `f : κ → κ` such that agreement on `symSupport p ⊆ a` at any long limit
-   `a < κ` closed under `f` forces `record (d.horPoset hi) = record (d'.horPoset hi')`
-   for all `i ⊆ a`.
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver.
@@ -89,26 +83,21 @@ theorem img_tok_tailSet_eq {κ a i π : ZFSet.{u}} {H : Set ZFSet.{u}}
 /-- When `d` and `d'` live in the same universe and share `κ`, `tokSet`, `tokSys`'s anchor
 family, and `img tok (tailSet κ i)`, their `patPoset` records at `i` are literally equal. -/
 @[nolint unusedArguments]
-theorem pat_record_eq {V : Set ZFSet.{u}} [TransitiveModel V] {N : CTM.{u}}
-    (_hN : N.carrier = V) (d d' : ChainData N)
-    {i : ZFSet.{u}} (hi : i ∈ d.δ) (hi' : i ∈ d'.δ)
+theorem pat_record_eq {N N' : CTM.{u}} (hN : N.carrier = N'.carrier) (d : ChainData N)
+    (d' : ChainData N') {i : ZFSet.{u}} (hi : i ∈ d.δ) (hi' : i ∈ d'.δ)
     (htS : d.tokSet = d'.tokSet)
     (htB : Bij.relabelSet d.tok d.B = Bij.relabelSet d'.tok d'.B)
     (himg : Bij.img d.tok (tailSet d.κ i) = Bij.img d'.tok (tailSet d'.κ i)) :
     record (d.patPoset hi) = record (d'.patPoset hi') := by
+  obtain rfl := CTM.eq_of_carrier_eq hN
   have hP : (d.patPoset hi).P = (d'.patPoset hi').P := by
     ext s
     change s ∈ (d.tokSys.poset _).P ↔ s ∈ (d'.tokSys.poset _).P
     rw [System.mem_poset, System.mem_poset, htS, htB, himg]
-  have hL : (d.patPoset hi).le = (d'.patPoset hi').le := by
-    ext z
-    change z ∈ ZFSet.pairSep (fun s t ↦ t ⊆ s) (d.patPoset hi).P (d.patPoset hi).P ↔
-      z ∈ ZFSet.pairSep (fun s t ↦ t ⊆ s) (d'.patPoset hi').P (d'.patPoset hi').P
-    rw [hP]
-  have h1 : (d.patPoset hi).one = (d'.patPoset hi').one := rfl
-  change triple (d.patPoset hi).P (d.patPoset hi).le (d.patPoset hi).one =
-    triple (d'.patPoset hi').P (d'.patPoset hi').le (d'.patPoset hi').one
-  rw [hP, hL, h1]
+  refine record_ext ?_ rfl
+  change ZFSet.pairSep (fun s t ↦ t ⊆ s) (d.patPoset hi).P (d.patPoset hi).P =
+    ZFSet.pairSep (fun s t ↦ t ⊆ s) (d'.patPoset hi').P (d'.patPoset hi').P
+  rw [hP]
 
 /-! ### Discrete lift into the rearranged quotient -/
 
@@ -120,18 +109,20 @@ theorem discrete_lift {κ a C π B : ZFSet.{u}}
     (hπ : Bij M.carrier κ κ π)
     (ha : a ∈ κ)
     (hπ_move : ∀ c ∈ C, ∃ β ∈ oddSet κ \ oddSet a, ZFSet.pair c β ∈ π)
-    (d d' : ChainData (M.extend _ hG))
+    {N' : CTM.{u}} (hN' : N'.carrier = (M.extend _ hG).carrier)
+    (d : ChainData (M.extend _ hG)) (d' : ChainData N')
     (hd_κ : d.κ = κ) (hd'_κ : d'.κ = κ)
     (hd_B : d.B = B) (hd'_B : d'.B = Bij.relabelSet π B)
     (haδ : a ∈ d.δ) (haδ' : a ∈ d'.δ) (hκδ' : κ ∈ d'.δ)
     (I : Set ZFSet.{u}) (hi : IsGeneric (d'.horPoset haδ') I) :
     let Q := quotient (d'.hor_cut haδ' hκδ' (hκ_lim.1.subset_of_mem ha)) hi
     let T := d.patPoset haδ
-    ∃ f ∈ ((M.extend _ hG).extend _ hi).carrier,
+    ∃ f ∈ (N'.extend _ hi).carrier,
       (∀ t ∈ T.P, Bij.img (Bij.inv d.tok) (dom t) ⊆ C → apply f t ∈ Q.P) ∧
       ∀ t ∈ T.P, Bij.img (Bij.inv d.tok) (dom t) ⊆ C →
         ∀ u ∈ T.P, Bij.img (Bij.inv d.tok) (dom u) ⊆ C →
           Q.Compat (apply f t) (apply f u) → T.Compat t u := by
+  obtain rfl := CTM.eq_of_carrier_eq hN'
   let N := M.extend _ hG
   let : TransitiveModel N.carrier := N.model
   let W := (N.extend _ hi).carrier
@@ -240,7 +231,7 @@ theorem discrete_lift {κ a C π B : ZFSet.{u}}
     hi).mp hwt
   have hwu' := (CaptureMixed.quotient_le (d'.hor_cut haδ' hκδ' (hκ_lim.1.subset_of_mem ha))
     hi).mp hwu
-  obtain ⟨p, hp, q, hq, rfl⟩ := CaptureJoint.mem_points.mp ((mem_residual hi).mp hwt'.1).1
+  obtain ⟨p, hp, q, hq, rfl⟩ := CaptureJoint.mem_points.mp ((mem_quotient _ hi).mp hwt'.1).1
   have hqt := (CaptureJoint.product_le.mp hwt'.2.2).2
   have hqu := (CaptureJoint.product_le.mp hwu'.2.2).2
   -- Pull compatibility back along `π⁻¹` and then `tok`.

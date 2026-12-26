@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Frame.Patterns.Chain
-public import TopologyByExample.Forcing.Capture.Frame.Patterns.NoNew
+public import TopologyByExample.Forcing.Capture.Frame.Start.Prepared
+public import TopologyByExample.Forcing.Capture.Iteration.Basic.Terms
 public import TopologyByExample.Forcing.Capture.Mixed.Horizontal.Transport
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
@@ -53,6 +54,10 @@ abbrev tokPoset (V : Set ZFSet.{u}) [TransitiveModel V] (κ : ZFSet.{u}) (hκ : 
 def symPrep (V : Set ZFSet.{u}) [TransitiveModel V] (κ : ZFSet.{u}) (hκ : κ ∈ V) :
     ForcingPoset V :=
   prodPoset (prep hκ false) (tokPoset V κ hκ)
+
+/-- The combined preparation of length `ω₂`. -/
+abbrev fullPrep (M : CTM.{u}) : ForcingPoset M.carrier :=
+  symPrep M.carrier (aleph2In M.carrier) aleph2In_mem
 
 /-- The combined preparation is countably closed. -/
 theorem symPrep_closed (hκ : κ ∈ V) : IsCountablyClosedIn V (symPrep V κ hκ) := by
@@ -164,6 +169,32 @@ theorem symSupport_mem (hp : p ∈ V) : symSupport p ∈ V := by
   unfold symSupport
   rw [he]
   exact union_mem hs1 hB
+
+/-- The largest condition has empty support. -/
+theorem symSupport_one {hκ : κ ∈ V} : symSupport (symPrep V κ hκ).one = ∅ := by
+  rw [ZFSet.eq_empty]
+  intro α hα
+  obtain ⟨t, ht, _⟩ | ⟨z, hz, _⟩ := mem_symSupport.mp hα |>.imp_left mem_support.mp
+  · rw [show fst (symPrep V κ hκ).one = ∅ from fst_pair _ _] at ht
+    exact ZFSet.notMem_empty _ ht
+  · obtain ⟨y, hy⟩ := mem_dom.mp hz
+    rw [show snd (symPrep V κ hκ).one = ∅ from snd_pair _ _] at hy
+    exact ZFSet.notMem_empty _ hy
+
+/-- The function assigning its support to a condition is definable. -/
+theorem definable_symSupport : Definable2 V (fun p s ↦ s = symSupport p) := by
+  have hd : Definable2 V (fun p s ↦ ∀ α ∈ V, α ∈ s ↔
+      (∃ a ∈ V, a = fst p ∧ ∃ t ∈ a, α ∈ dom t) ∨
+      ∃ q ∈ V, q = snd p ∧ ∃ z ∈ dom q, α = fst z) := by
+    zfdef [definable_fst (V := V), definable_snd (V := V)]
+  refine hd.of_iff fun ρ hρ ↦
+    .trans ?_ (CaptureIteration.internal_ext (hρ 1) (symSupport_mem (hρ 0))).symm
+  refine forall₂_congr fun α _ ↦ iff_congr .rfl ?_
+  rw [mem_symSupport, mem_support]
+  exact or_congr
+    ⟨fun ⟨_, _, he, h⟩ ↦ he ▸ h, fun h ↦ ⟨_, fst_mem (hρ 0), rfl, h⟩⟩
+    ⟨fun ⟨_, _, he, z, hz, h⟩ ↦ ⟨z, he ▸ hz, h.symm⟩,
+      fun ⟨z, hz, h⟩ ↦ ⟨_, snd_mem (hρ 0), rfl, z, hz, h.symm⟩⟩
 
 /-- `symSupport` of a condition is a subset of `κ` and countable in `V`. -/
 theorem symSupport_spec {hκ : κ ∈ V} (hp : p ∈ (symPrep V κ hκ).P) :
@@ -303,57 +334,13 @@ theorem symPrep_cc (hCH : CHIn V) (hκ : κ ∈ V) : HasAleph2CC V (symPrep V κ
   rw [← hE]
   exact iso_compat_symPrep H hfix (hanti.1 ha) haK (hE.symm ▸ hanti.1 hb)
 
-/-- `symPrep` preserves `ω₁`, `ω₂`, and `ω₃` under CH. -/
-theorem symPrep_alephNat (hCH : CHIn M.carrier) (hκ : κ ∈ M.carrier)
-    (hG : IsGeneric (symPrep M.carrier κ hκ) G) (n : ℕ) :
-    alephNatIn (M.extend _ hG).carrier n = alephNatIn M.carrier n :=
-  aleph2CC_and_countablyClosed_preserves_alephNat M _ (symPrep_closed hκ) (symPrep_cc hCH hκ) hG n
-
 /-- `symPrep` adds no new countable subsets of ground sets. -/
 theorem symPrep_noNew (hκ : κ ∈ M.carrier) : NoNewReals.NoNew (symPrep M.carrier κ hκ) :=
   fun _ hG _ hA _ hX hs hc ↦ (old_countable (symPrep_closed hκ) hG hA hX hs hc).1
 
 /-- `symPrep` preserves CH. -/
 theorem symPrep_ch (hCH : CHIn M.carrier) (hκ : κ ∈ M.carrier)
-    (hG : IsGeneric (symPrep M.carrier κ hκ) G) : CHIn (M.extend _ hG).carrier := by
-  have hfix_sub := subset_genericExtension (symPrep M.carrier κ hκ) hG.one_mem
-  have hfix_old := symPrep_noNew hκ G hG
-  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    symPrep_alephNat hCH hκ hG 1
-  rw [CHIn, h1]
-  have hpow : powersetIn (M.extend _ hG).carrier ZFSet.omega =
-      powersetIn M.carrier ZFSet.omega := by
-    ext x
-    rw [mem_powersetIn omega_mem, mem_powersetIn omega_mem]
-    exact ⟨fun ⟨hx, hs⟩ ↦ ⟨hfix_old ZFSet.omega omega_mem x hx hs
-        (hasInjectionIn_of_subset hx hs), hs⟩,
-      fun ⟨hx, hs⟩ ↦ ⟨hfix_sub hx, hs⟩⟩
-  rw [hpow]
-  obtain ⟨f, hf, hi⟩ := hCH
-  exact ⟨f, hfix_sub hf, hi⟩
-
-/-- `symPrep` preserves `2^ℵ₁ > ℵ₂` (via `ℵ₃ ↪ P(ω₁)`). -/
-theorem symPrep_large (hCH : CHIn M.carrier) (hκ : κ ∈ M.carrier)
-    (hG : IsGeneric (symPrep M.carrier κ hκ) G)
-    (h : HasInjectionIn M.carrier (alephNatIn M.carrier 3)
-      (powersetIn M.carrier (aleph1In M.carrier))) :
-    HasInjectionIn (M.extend _ hG).carrier (alephNatIn (M.extend _ hG).carrier 3)
-      (powersetIn (M.extend _ hG).carrier (aleph1In (M.extend _ hG).carrier)) := by
-  have hsub := subset_genericExtension (symPrep M.carrier κ hκ) hG.one_mem
-  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    symPrep_alephNat hCH hκ hG 1
-  rw [symPrep_alephNat hCH hκ hG 3, h1]
-  obtain ⟨f, hf, hi⟩ := h
-  have h_tr : TransitiveModel (M.extend (symPrep M.carrier κ hκ) hG).carrier :=
-    (M.extend (symPrep M.carrier κ hκ) hG).model
-  have h1m : aleph1In M.carrier ∈ (M.extend (symPrep M.carrier κ hκ) hG).carrier :=
-    hsub aleph1In_mem
-  refine hasInjectionIn_trans (M := (M.extend (symPrep M.carrier κ hκ) hG).carrier)
-    (hsub (alephNatIn_mem 3)) (hsub (powersetIn_mem aleph1In_mem))
-    (powersetIn_mem h1m) ⟨f, hsub hf, hi⟩
-    (hasInjectionIn_of_subset (hsub (powersetIn_mem aleph1In_mem)) ?_)
-  intro Y hy
-  obtain ⟨hy, hs⟩ := (mem_powersetIn aleph1In_mem).mp hy
-  exact (mem_powersetIn h1m).mpr ⟨hsub hy, hs⟩
+    (hG : IsGeneric (symPrep M.carrier κ hκ) G) : CHIn (M.extend _ hG).carrier :=
+  (CaptureStart.fixed_of_noNew (symPrep_noNew hκ) hG).ch hCH
 
 end TopologyByExample.Forcing.CaptureSymmetry

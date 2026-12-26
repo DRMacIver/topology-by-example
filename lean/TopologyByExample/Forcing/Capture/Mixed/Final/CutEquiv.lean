@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Elementary.Components
+public import TopologyByExample.Forcing.Capture.Mixed.Final.Comparison
 public import TopologyByExample.Forcing.Capture.Mixed.Final.Equiv
+public import TopologyByExample.Forcing.Capture.Mixed.Final.Transfer
 public import TopologyByExample.Forcing.Capture.Mixed.Symmetry.Symmetry
 public import TopologyByExample.Forcing.Capture.Mixed.Single.Preservation
 public import TopologyByExample.Forcing.Capture.Mixed.AlignLimit.Last
@@ -14,16 +16,20 @@ public import TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# Transfer and cut-equivalence across `CaptureSymmetry.SourceData`
+# Comparison of the vertical orders of two generic filters
 
-Connects `CaptureSymmetry.SourceData` to `CaptureFinal.Models` natively on
-`Elementary.PaneBridge`:
-- `hasAleph2CC_of_kappaCC`, `hasAleph2CC_of_hasCCC`, `hasAleph2CC_of_cut`, `noNew_of_quiet`,
-- `source_small`, `layout_order_aleph2CC`, `aleph2In_eq_of_aleph2CC`,
-- `world_eq_of_hor_eq`, `lift_bridge_cut_agree`, `bridge_fix_order_record`,
-  `bridge_fix_hor_pat`, `bridgeCastRight`,
-- `pane_old_values`, `pane_earlier`, `short_cofinal_in_pane`,
-- `equiv_of_same_at_cut`.
+Let `L₁` and `L₂` be the systems of orders given by two generic filters of the preparation which
+agree through a cut `a < ω₂`, and let `b` be an elementary map between submodels of the first
+extensions which maps the tables of `L₁` to those of `L₂`.
+
+* `equiv_of_same_at_cut`: for every cut `i < a` in the submodel, the lift of `b` to the horizontal
+  extensions maps each vertical condition at `i` in the submodel to one which belongs to the same
+  generic filters. The proof is by induction on `i`; the steps are in `Final/Equiv`.
+* `pane_earlier`: at a limit of uncountable cofinality each vertical condition in the submodel
+  belongs to an earlier cut in the submodel.
+* `short_cofinal_in_pane`: a short limit in the submodel has a countable cofinal sequence of cuts
+  in the submodel.
+* `layout_order_aleph2CC`: the vertical orders have the `ℵ₂`-chain condition.
 
 This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
 working under the direction of David R. MacIver.
@@ -65,34 +71,9 @@ theorem noNew_of_quiet {W : CTM.{u}} {Q : ForcingPoset W.carrier} (h : Quiet Q) 
     NoNewReals.NoNew Q :=
   fun _ hG _ hA _ hX hs hc ↦ (h _ hG).old _ hA _ hX hs hc
 
-/-- `aleph2In` preservation under an `ℵ₂`-cc forcing that preserves `aleph1In`. -/
-theorem aleph2In_eq_of_aleph2CC {W : CTM.{u}} (Q : ForcingPoset W.carrier)
-    (hcc : HasAleph2CC W.carrier Q) {J : Set ZFSet.{u}} (hJ : IsGeneric Q J)
-    (h1 : aleph1In (W.extend Q hJ).carrier = aleph1In W.carrier) :
-    aleph2In (W.extend Q hJ).carrier = aleph2In W.carrier := by
-  let : TransitiveModel (W.extend Q hJ).carrier := (W.extend Q hJ).model
-  have hsub := subset_genericExtension Q hJ.one_mem
-  have hKcc : HasKappaCC W.carrier Q (aleph2In W.carrier) :=
-    fun A hA ha ↦ ⟨_, aleph1In_mem_aleph2In, hcc A hA ha⟩
-  obtain ⟨h2reg, hW2⟩ := isRegularCardinalIn_cardSuccIn (M := W.carrier)
-    aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In
-  have h2card := hasKappaCC_preserves_cardinals_ge W Q aleph2In_mem
-    h2reg hW2 hKcc hJ aleph2In_mem isCardinalIn_aleph2In (fun _ h ↦ h)
-  change cardSuccIn _ _ = cardSuccIn _ _
-  rw [h1]
-  rcases h2card.1.mem_trichotomous
-      (isCardinalIn_cardSuccIn (M := (W.extend Q hJ).carrier) (hsub aleph1In_mem)).1 with
-    hlt | heq | hgt
-  · exact (h2card.2 _ (mem_cardSuccIn_of_isOrdinal aleph1In_mem isOrdinal_aleph1In)
-      (hasInjectionIn_of_mem_cardSuccIn (hsub aleph1In_mem) hlt)).elim
-  · exact heq.symm
-  · obtain ⟨f, hf, hi'⟩ := hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hgt
-    exact (not_hasInjectionIn_cardSuccIn (M := (W.extend Q hJ).carrier)
-      (hsub aleph1In_mem) ⟨f, hsub hf, hi'⟩).elim
-
 /-- Every proper horizontal cut of `sd.toSource.layout hg` has size at most `ℵ₁`. -/
 theorem source_small {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G) :
+    (hg : IsGeneric (fullPrep M) G) :
     CapturePairing.Small (sd.toSource.layout hg) := by
   let N := M.extend _ hg
   have h1 : aleph1In N.carrier = aleph1In M.carrier := sd.toSource.first hg
@@ -110,7 +91,7 @@ theorem source_small {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
 
 /-- `Layout.order` at a cut `i` is `ℵ₂`-cc. -/
 theorem layout_order_aleph2CC {hP : PowerBase M} (sd : SourceData hP) {G : Set ZFSet.{u}}
-    (hg : IsGeneric (symPrep M.carrier (aleph2In M.carrier) aleph2In_mem) G)
+    (hg : IsGeneric (fullPrep M) G)
     {X₁ : ZFSet.{u}} (hG : (sd.toSource.layout hg).Guided X₁)
     {i : ZFSet.{u}} (hi : i ∈ (sd.toSource.layout hg).δ)
     (hia : i ⊆ aleph2In (M.extend _ hg).carrier)
@@ -123,7 +104,7 @@ theorem layout_order_aleph2CC {hP : PowerBase M} (sd : SourceData hP) {G : Set Z
     (source_small sd hg) (fun _ hj _ ↦ hG.preserved hj) hia hH
   have hhor_ccc := (sd.chainAt hg).hor_ccc hi
   have h2_eq := aleph2In_eq_of_aleph2CC ((sd.toSource.layout hg).hor hi)
-    (hasAleph2CC_of_hasCCC hhor_ccc) hH (ccc_preserves_aleph1 _ hhor_ccc hH)
+    (hasAleph2CC_of_hasCCC hhor_ccc) hH (ccc_aleph1In_eq _ _ hhor_ccc hH)
   exact hasAleph2CC_of_kappaCC (h2_eq.symm ▸ hcc)
 
 /-- `L₁.world hH₁ = L₂.world hH₂` when `N₁ = N₂` and `L₁.hor hi₁ = L₂.hor hi₂`. -/
@@ -470,8 +451,7 @@ private theorem equiv_of_same_short_case {N₁ : CTM.{u}} {L₁ L₂ : Layout N�
       exact ⟨n, (s₁.chain hj (hf_mem n).1
         (((L₁.ord.mem hi₁).mem (hf_mem n).1).subset_of_mem hjn)
         (s₁.order hj) (Q n) (s₁.code hj) (s₁.code (hf_mem n).1)).sub (hR_eq ▸ hqR)⟩)
-    (fun n ↦ by
-      have hc := s₁.toResult hl.1 (L₁.cut_mem hH₁) (hf_mem n).1; rwa [← he₁] at hc)
+    (fun n ↦ hQ_old n ▸ old_cut_order hH₁ _ _)
     (fun n ↦ by
       have hj := (hf_mem n).1; have hjk := (hf_mem n).2
       have hja := (isOrdinal_aleph2In.mem d.ha).mem_trans hj hia
@@ -510,9 +490,7 @@ private theorem equiv_of_same_short_case {N₁ : CTM.{u}} {L₁ L₂ : Layout N�
           hQ_eq₂, hQeq]
       obtain ⟨hQP, hQL, _, hmQP, hmQL, _⟩ := bridge_fix_record_parts b_i' hrK hmr
       exact ⟨hQP, hQL, hmQP, hmQL⟩)
-    (fun n ↦ by
-      have hc := s₁.toResult hl.1 (L₁.cut_mem hH₁) (hf_mem n).1; rw [← he₁] at hc
-      exact hasAleph2CC_of_cut hc (d.hord_cc₁ i hia hi₁ H hH₁))
+    (fun n ↦ hasAleph2CC_of_cut (hQ_old n ▸ old_cut_order hH₁ _ _) (d.hord_cc₁ i hia hi₁ H hH₁))
     (fun n q hq hqK J' hJ' ↦ by
       have hj := (hf_mem n).1
       have hja := (isOrdinal_aleph2In.mem d.ha).mem_trans hj hia
@@ -561,9 +539,9 @@ theorem equiv_of_same_at_cut {N₁ : CTM.{u}} {L₁ L₂ : Layout N₁} {X₁ θ
   have hfix_hp {i : ZFSet.{u}} (hia : i ∈ a) (hiK : i ∈ K₁) (hi₁ : i ∈ L₁.δ) (hi₂ : i ∈ L₂.δ) :=
     bridge_fix_hp_below d.ha d.hrec_eq d.hreal₁ d.b₁ d.hEK d.hTK d.hmapE d.hmapT hia hiK hi₁ hi₂
   have hpres1 (i : ZFSet.{u}) (hi : i ∈ L₁.δ) (H) (hH : IsGeneric (L₁.hor hi) H) :=
-    ccc_preserves_aleph1 (L₁.hor hi) (d.hhor_cc₁ hi) hH
+    ccc_aleph1In_eq _ (L₁.hor hi) (d.hhor_cc₁ hi) hH
   have hpres1' (i : ZFSet.{u}) (hi : i ∈ L₂.δ) (H) (hH : IsGeneric (L₂.hor hi) H) :=
-    ccc_preserves_aleph1 (L₂.hor hi) (d.hhor_cc₂ hi) hH
+    ccc_aleph1In_eq _ (L₂.hor hi) (d.hhor_cc₂ hi) hH
   have hpres2 (i : ZFSet.{u}) (hi : i ∈ L₁.δ) (H) (hH : IsGeneric (L₁.hor hi) H) :=
     aleph2In_eq_of_aleph2CC (L₁.hor hi) (hasAleph2CC_of_hasCCC (d.hhor_cc₁ hi)) hH
       (hpres1 i hi H hH)
@@ -668,10 +646,7 @@ theorem equiv_of_same_at_cut {N₁ : CTM.{u}} {L₁ L₂ : Layout N₁} {X₁ θ
       rw [hpag]
       have : TransitiveModel (L₁.world hHj₁).carrier := (L₁.world hHj₁).model
       exact hstep.2 J (CaptureMixed.generic_down _ (hnext_eq ▸ hJ))
-    · let s₁ := L₁.earlier hH₁ fun _ _ ↦ L₁.valid _
-      have he₁ : L₁.order hH₁ = s₁.result hl.1 (L₁.cut_mem hH₁) :=
-        record_inj ((L₁.live hH₁).code.symm.trans (L₁.at_limit hH₁ hl fun _ _ ↦ L₁.valid _).code)
-      obtain ⟨hprevK₁, hmprev₁⟩ := d.hprev_map i hia hiK
+    · obtain ⟨hprevK₁, hmprev₁⟩ := d.hprev_map i hia hiK
       have hprev_K : val H (L₁.previousNames i) ∈ genericSubmodel (L₁.hor hi₁) K₁ H :=
         (mem_genericSubmodel_iff (L₁.hor hi₁) hH₁.one_mem).mpr
           ⟨L₁.previousNames i, hprevK₁, (L₁.previous_name hi₁).isName, rfl⟩
@@ -709,11 +684,7 @@ theorem equiv_of_same_at_cut {N₁ : CTM.{u}} {L₁ L₂ : Layout N₁} {X₁ θ
         have ⟨hmp_j, hiff_j⟩ := hb_j_eq p hhpj hp_K_j
         have hcut_j : Cut (later (W := (L₁.world hH₁).carrier) (L₁.order hHj₁)
             ((L₁.cut hj₁ hi₁ hsub_j).extension H)) (L₁.order hH₁) := by
-          have h1 : s₁.order hj = L₁.old hH₁ hj₁ hsub_j :=
-            record_inj (((s₁.code hj).symm.trans (L₁.previous_value (L₁.empty hH₁) hj)).trans
-              (L₁.old_live hH₁ _ _).code)
-          have hc : Cut (L₁.old hH₁ hj₁ hsub_j) (L₁.order hH₁) := by
-            rw [← h1, he₁]; exact s₁.toResult hl.1 (L₁.cut_mem hH₁) hj
+          have hc := old_cut_order hH₁ hj₁ hsub_j
           rwa [L₁.old_eq hH₁ hj₁ hsub_j] at hc
         exact equiv_step_long b_i' hcut_j hhpj (hpag ▸ hmp_j) (fun J' hJ' ↦ by
           change p ∈ J' ↔ b_i.map p ∈ J'; rw [hpag]

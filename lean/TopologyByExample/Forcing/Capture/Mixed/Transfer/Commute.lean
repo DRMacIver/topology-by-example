@@ -46,18 +46,11 @@ theorem Knows.quotient_data (hp : Knows P θ K) (hq : Knows Q θ K) (c : Cut P Q
       [genericSet P G, P.P, P.le, Q.P, Q.le]
       (by simp [hp.filter hg, hp.sub hg hp.points, hp.sub hg hp.order,
         hp.sub hg hq.points, hp.sub hg hq.order]) (fun _ _ ↦ Iff.rfl)
+  rw [← quotient_points c hg] at hd
   refine ⟨hd, ?_⟩
-  have he : (quotient c hg).le =
-      ZFSet.sep (fun x ↦ x ∈ Q.le) (ZFSet.prod (residual P Q G) (residual P Q G)) := by
-    ext z
-    rw [ZFSet.mem_sep]
-    constructor
-    · exact fun hz ↦ ⟨(quotient c hg).le_subset hz, by
-        obtain ⟨_, -, _, -, rfl, h⟩ := ZFSet.mem_pairSep.mp hz
-        exact h⟩
-    rintro ⟨hz, hv⟩
-    obtain ⟨x, hx, y, hy, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact Filling.pair_mem_pairSep.mpr ⟨hx, hy, hv⟩
+  have he : (quotient c hg).le = ZFSet.sep (fun x ↦ x ∈ Q.le)
+      (ZFSet.prod (quotient c hg).P (quotient c hg).P) :=
+    ZFSet.ext fun z ↦ ZFSet.mem_inter.trans ZFSet.mem_sep.symm
   rw [he]
   exact hk.sep (model_prod_mem hk hd hd) (PureDelta0.mem 0 1) [Q.le]
     (by simp [hp.sub hg hq.order]) (fun _ _ ↦ Iff.rfl)
@@ -87,7 +80,8 @@ theorem commute_quotient (c : Cut P Q) (hg : IsGeneric Q G)
   let U := M.extend P (c.generic hg)
   let Z := quotient c (c.generic hg)
   have hz := quotient_generic c hg
-  have hw : (U.extend Z hz).carrier ⊆ (M.extend Q hg).carrier := (quotient_world c hg).subset
+  have hw : (U.extend Z hz).carrier ⊆ (M.extend Q hg).carrier := 
+    (congrArg CTM.carrier (extend_quotient c _ hz hg)).subset
   let R' : ForcingPoset (U.extend Z hz).carrier := later R (subset_genericExtension _ hz.one_mem)
   have h : IsGeneric R' J :=
     ⟨⟨hj.subset, hj.one_mem, hj.upward, hj.directed⟩, fun D hd hv ↦ hj.meets_dense D (hw hd) hv⟩

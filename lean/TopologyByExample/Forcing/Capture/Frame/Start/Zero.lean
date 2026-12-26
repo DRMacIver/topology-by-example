@@ -63,9 +63,4 @@ theorem Setup.zero (s : Setup M.carrier X) :
     Setup ((M.extend _ hG).extend _ hH).carrier X :=
   s.product hG (zero_trivial I) hH
 
-/-- Initial localization for bounds and alphabets in the prepared model. -/
-theorem Setup.zero_localizes (s : Setup M.carrier X) :
-    Localizes (M.extend _ hG).carrier ((M.extend _ hG).extend _ hH).carrier X :=
-  s.product_localizes hG (zero_trivial I) hH
-
 end TopologyByExample.Forcing.CaptureStart

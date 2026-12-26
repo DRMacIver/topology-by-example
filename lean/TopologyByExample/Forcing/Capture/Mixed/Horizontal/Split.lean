@@ -732,32 +732,4 @@ theorem oddSet_sdiff {A B : ZFSet.{u}} (hA : ZFSet.IsOrdinal A) (hB : ZFSet.IsOr
   · rintro ⟨⟨α, ha, rfl⟩, hn⟩
     exact ⟨α, ZFSet.mem_sdiff.mpr ⟨ha, fun hb ↦ hn ⟨α, hb, rfl⟩⟩, rfl⟩
 
-/-- On any ordinal `κ`, `evenSet κ` receives an injection from `κ`. -/
-theorem hasInjectionIn_evenSet (hκ : κ ∈ V) (ho : ZFSet.IsOrdinal κ) :
-    HasInjectionIn V κ (evenSet κ) := by
-  let f := ZFSet.pairSep (fun α z ↦ z = evenIdx α) κ (evenSet κ)
-  have hf : f ∈ V := pairSep_mem definable_evenIdx hκ (evenSet_mem hκ)
-  refine ⟨f, hf, ⟨Filling.pairSep_subset, fun α hα ↦ ?_⟩, ?_⟩
-  · refine ⟨evenIdx α, Filling.pair_mem_pairSep.mpr ⟨hα, mem_evenSet.mpr ⟨α, hα, rfl⟩, rfl⟩, ?_⟩
-    intro z hz
-    exact (Filling.pair_mem_pairSep.mp hz).2.2
-  · intro a ha b hb z _ h₁ h₂
-    have e₁ := (Filling.pair_mem_pairSep.mp h₁).2.2
-    have e₂ := (Filling.pair_mem_pairSep.mp h₂).2.2
-    exact evenIdx_inj (ho.mem ha) (ho.mem hb) (e₁.symm.trans e₂)
-
-/-- On any ordinal `κ`, `oddSet κ` receives an injection from `κ`. -/
-theorem hasInjectionIn_oddSet (hκ : κ ∈ V) (ho : ZFSet.IsOrdinal κ) :
-    HasInjectionIn V κ (oddSet κ) := by
-  let f := ZFSet.pairSep (fun α z ↦ z = oddIdx α) κ (oddSet κ)
-  have hf : f ∈ V := pairSep_mem definable_oddIdx hκ (oddSet_mem hκ)
-  refine ⟨f, hf, ⟨Filling.pairSep_subset, fun α hα ↦ ?_⟩, ?_⟩
-  · refine ⟨oddIdx α, Filling.pair_mem_pairSep.mpr ⟨hα, mem_oddSet.mpr ⟨α, hα, rfl⟩, rfl⟩, ?_⟩
-    intro z hz
-    exact (Filling.pair_mem_pairSep.mp hz).2.2
-  · intro a ha b hb z _ h₁ h₂
-    have e₁ := (Filling.pair_mem_pairSep.mp h₁).2.2
-    have e₂ := (Filling.pair_mem_pairSep.mp h₂).2.2
-    exact oddIdx_inj (ho.mem ha) (ho.mem hb) (e₁.symm.trans e₂)
-
 end TopologyByExample.Forcing.CaptureHorizontal

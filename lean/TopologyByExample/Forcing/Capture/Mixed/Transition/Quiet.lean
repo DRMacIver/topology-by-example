@@ -35,13 +35,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {W : Set ZFSet.{u}} [Transitive
 
 open CaptureStart
 
-/-- Countable transitive models with the same underlying sets agree. -/
-theorem model_eq {N : CTM.{u}} (he : M.carrier = N.carrier) : M = N := by
-  cases M
-  cases N
-  cases he
-  rfl
-
 /-- No new countable sets implies preservation of the first uncountable ordinal. -/
 theorem preserves_one (h : CaptureMarks.Quiet P) : PreservesOne P :=
   fun G hg ↦ (h G hg).aleph1
@@ -79,8 +72,7 @@ theorem quiet_across (c : Cut P Q) (hg : IsGeneric Q G)
     (h : CaptureMarks.Quiet R) (hc : Keeps R (quotient c (c.generic hg))) :
     CaptureMarks.Quiet (M := M.extend Q hg) (later R (c.extension G)) := by
   have hf := quiet_vertical h hc (quotient_generic c hg)
-  have he := model_eq (M := (M.extend _ (c.generic hg)).extend _ (quotient_generic c hg))
-    (N := M.extend Q hg) (quotient_world c hg)
+  have he := extend_quotient c (c.generic hg) (quotient_generic c hg) hg
   have ht {U W : CTM.{u}} (he : U = W)
       {h₁ : (M.extend P (c.generic hg)).carrier ⊆ U.carrier}
       {h₂ : (M.extend P (c.generic hg)).carrier ⊆ W.carrier}
