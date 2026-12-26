@@ -32,18 +32,19 @@ variable {V W U : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
   [TransitiveModel U] (P : ForcingPoset V) (h : V ⊆ W)
 
 /-- Regard the ground order as an order in a larger model. -/
-def lift : ForcingPoset W where
-  P := P.P
-  le := P.le
-  one := P.one
-  P_mem := h P.P_mem
-  le_mem := h P.le_mem
-  one_mem := h P.one_mem
-  one_mem_P := P.one_mem_P
-  le_subset := P.le_subset
-  le_refl := P.le_refl
-  le_trans := P.le_trans
-  le_one := P.le_one
+def lift {M N : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel N]
+    (T : ForcingPoset M) (h : M ⊆ N) : ForcingPoset N where
+  P := T.P
+  le := T.le
+  one := T.one
+  P_mem := h T.P_mem
+  le_mem := h T.le_mem
+  one_mem := h T.one_mem
+  one_mem_P := T.one_mem_P
+  le_subset := T.le_subset
+  le_refl := T.le_refl
+  le_trans := T.le_trans
+  le_one := T.le_one
 
 @[simp]
 theorem lift_refl (e : V ⊆ V) : P.lift e = P := rfl
