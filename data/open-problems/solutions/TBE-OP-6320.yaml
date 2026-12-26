@@ -1,0 +1,20 @@
+problem_id: TBE-OP-6320
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Wide.op6320
+notes: >-
+  Use countably many linear observations separating an uncountable
+  direct sum. Their values on the test axes form the identity matrix.
+  A sequence of finite scalar codes recovers the translated limit
+  and marks the first observed failure of identity. This isolates
+  the identity in the compact-open topology. Swapping unused labels
+  commutes with decoding. For any countable set two fresh shears give
+  the same visible colour on that set, so it misses a dense open set.
+  Countable dense homogeneity therefore holds vacuously.
+  The hyperconnected coarsening retains the compact test and dense opens.
+  The affine group contains fixed-point-free translations.
+points: 60
