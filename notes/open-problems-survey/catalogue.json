@@ -61942,7 +61942,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 140, p. 179",
       "axioms_or_forcing_note": "ZFC (Bing proved every chainable continuum embeds in R^2)",
-      "status_notes": "Open in ZFC as of 2026. Classic Nadler-Quinn accessibility problem for arbitrary points of chainable continua. Literature check 2026-12-09: reported resolved (yes, in ZFC) by A. Ammerlaan, A. Anušić, L. C. Hoehn, The Nadler-Quinn problem on accessible points of arc-like continua, arXiv:2407.09677 (2024); Adv. Math. 480 (2025), Paper No. 110491, MR 4947961. Theorem 1.1 (Main Theorem), p. 2; full text audited; not yet formalised here.",
+      "status_notes": "Yes in ZFC. Every prescribed point admits an embedding of the continuum into the plane with a straight access segment. The proof uses finite walks and nested planar charts. See A. Ammerlaan, A. Anušić and L. C. Hoehn, The Nadler–Quinn problem on accessible points of arc-like continua, Adv. Math. 480 (2025), 110491, arXiv:2407.09677, Theorem 1.1 and their earlier arXiv:2311.14128, Lemma 4.1.",
       "rank": 2072,
       "id": "TBE-OP-2072"
     },
