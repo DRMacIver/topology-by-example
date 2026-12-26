@@ -20,3 +20,6 @@ notes: >-
   the compact family of ordinal tail indicators, including zero, where
   zero is a closure point of the nonempty tails but of no countable
   family of them.
+  The source also asks whether such compacta must be sequential or
+  monolithic. A sequential space is countably tight, so this example is
+  not sequential. The monolithic variant is not settled here.
