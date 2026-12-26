@@ -12,6 +12,7 @@ forms:
 ## Definition
 
 Fix an [Aronszajn tree](../../glossary/set-theoretic-trees.md) $T$.
+The properties proved here hold for every choice of $T$.
 Let $X$ be the set of downward closed chains $C\subseteq T$, including
 the empty chain.
 For each countable ordinal $\alpha$ let $H_\alpha$ be the set of chains

@@ -18,7 +18,10 @@ neighbourhood base at $p$ consists of the sets
 $$
 \{p\}\cup\bigl((X\setminus\overline A)\times(\mathbb N\setminus F)\bigr)
 $$
-for countable $A\subseteq X$ and finite $F\subseteq\mathbb N$.
+for countable $A\subseteq X$ and finite $F\subseteq\mathbb N$. Each of
+these sets meets the product in an open set. The sets given by $(A,F)$
+and $(B,G)$ intersect in the set given by $(A\cup B,F\cup G)$, so this
+defines a topology.
 
 ## Description
 
