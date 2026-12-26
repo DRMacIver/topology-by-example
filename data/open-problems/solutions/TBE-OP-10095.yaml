@@ -1,0 +1,21 @@
+problem_id: TBE-OP-10095
+resolution: consistent
+side: consistent
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op10095
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 5
+notes: >-
+  Under CH, adapt Deklan Webster’s construction for TBE-OP-2585 to a cube of unit
+  intervals. Each row reserves finitely many coordinates to defeat a possible separation
+  by two countable unions of basic boxes. Schedule each pair cofinally often. The Baire
+  category theorem on the remaining coordinates and a Δ-system argument give hereditary
+  Lindelöfness. Thus every open set has such a countable representation. Every countable
+  deletion leaves a nontrivial connected space. Prescribed tails of the rows make every
+  countable set closed. All subspaces are regular and Lindelöf, hence paracompact.
+  Convergent sequences are eventually constant. The opposite consistency direction
+  remains open.
