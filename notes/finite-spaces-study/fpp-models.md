@@ -60,8 +60,9 @@ sense. (The question is not in the repository's open-problems catalogue, so ther
 record to add.) Quantitative versions remain: the least number of points of a finite model with the
 FPP of a given space. We have not searched the literature for them. Section 6 records what we
 computed. Section 4 gives explicit models with the FPP of S¹ × RP² and of the torus. Section 6
-gives the least size of a model with the FPP of S² (10 points) and of S¹ (11 points); the 11-point
-model’s FPP and circle type are proved in Lean, and its minimality is computed. Barmak's
+gives the least size of a model with the FPP of S² (10 points) and of S¹ (11 points).
+Both examples have Lean proofs of the FPP and of the indicated weak homotopy type.
+The lower bounds still depend on the census. Barmak's
 general construction gives no small models. It uses iterated barycentric subdivisions and long chains of mapping
 cylinders, sized by a Lebesgue-number argument.
 
@@ -186,10 +187,17 @@ connected CW complexes), so they are 10-point finite models of S² with the FPP.
 `work/finite-poset-study/M4-small-10.json`; one of them has covers
 0<3, 1<3, 0<4, 1<4, 0<5, 2<5, 1<6, 2<6, 3<7, 4<7, 3<8, 5<8, 6<8, 4<9, 5<9, 6<9.
 
+**[Lean]** For this order the [four edge subdivisions](../deferred-proofs/ten-points.md)
+give a homeomorphism of the order complex with the two-sphere. The proof also
+checks the fixed-point certificate, transfers simple connectivity along the
+McCord map and calculates the homology in every degree over any commutative
+ring. See [the model](../../lean/TopologyByExample/Spaces/TenSphere/Model.lean)
+and [the triangulation](../../lean/TopologyByExample/Spaces/TenSphere/Triangulation.lean).
+
 Consequences of the census, all **[computed]**:
 
 * A finite model of S² with the FPP has at least 10 points, and 10 are attained. (The minimal model
-  of S² has 6 points and lacks the FPP; the Baclawski–Björner model of Barmak's Example 10.1.8 has
+  of S² has 6 points and lacks the FPP. The Baclawski–Björner model of Barmak's Example 10.1.8 has
   18.) We have not searched the literature for this number and claim nothing about whether it is
   known.
 * A finite T₀ space with the FPP that is not simply connected, in particular a finite model of S¹
@@ -251,12 +259,12 @@ uv run tools/finite_t0_fpp_models.py collect $W/M4-bases.json $W/M4-decorations.
 uv run tools/finite_t0_fpp_models.py verify $W/M4-witnesses.json   # about 45 minutes
 uv run tools/finite_t0_fpp_models.py small 10 -o $W/M4-small-10.json   # a few hours
 uv run tools/finite_t0_fpp_models.py random --seconds 2400 --seed 11 --points 11 11 -o $W/M4-random-11.json
-(cd lean && lake build --wfail TopologyByExample.Wip.FiniteT0FullFPPModelsCircle)
+(cd lean && lake build --wfail TopologyByExample.Spaces.TenSphere.Model TopologyByExample.Spaces.ElevenCircle.Homotopy)
 ```
 
 The decoration search is randomized and time-bounded, so a rerun may find different (equally
 valid) decorations; `verify` checks whatever was found.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R.
-MacIver, who reviews it and is responsible for it. The verification of the eleven-point
-model was updated by Codex (OpenAI’s AI model) under the direction of David R. MacIver.
+MacIver, who reviews it and is responsible for it. The verifications of the ten- and eleven-point
+models were updated by Codex (OpenAI’s AI model) under the direction of David R. MacIver.
