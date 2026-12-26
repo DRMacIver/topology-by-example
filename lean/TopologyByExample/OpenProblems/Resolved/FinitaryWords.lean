@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Evgenii Pavlov. All rights reserved.
+Copyright (c) 2026 Evgenii Pavlov, Lucas Wiman (adapted portions). All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Evgenii Pavlov
+Authors: Evgenii Pavlov, Lucas Wiman (adapted portions)
 -/
 module
 
@@ -22,6 +22,8 @@ Use the word on ℕ × ℕ assigning letter i to position (i,j). Allow finitary
 permutations of its positions. Every finite set of positions can be made
 monochromatic, so every permutation fixes some word. Cycling three different
 letters once produces a word which no permutation can swap with the original.
+
+The subgroup `moves` is adapted from Lucas Wiman's solution of TBE-OP-1499.
 
 This file was written by Codex (OpenAI's GPT-6 model) working under the direction
 of Evgenii Pavlov.

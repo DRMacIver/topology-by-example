@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3200
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpImage.op3200
+notes: >-
+  Yes in ZFC. If the pointwise space is not Lindelöf then neither is the
+  hyperplane of functions vanishing at a fixed point. Choose a cozero
+  cover of that hyperplane with no countable subcover, indexed by X.
+  Encode the cover in a continuous image which records the distinguished
+  value and one coordinate per cover member. At distinguished value
+  zero, the image misses the origin but meets its every countable
+  coordinate prescription. At nonzero values two spare coordinates per
+  member allow arbitrary finite prescriptions by interpolation. The
+  resulting dense subspace of a real power cannot be realcompact.
