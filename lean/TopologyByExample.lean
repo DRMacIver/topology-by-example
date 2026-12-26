@@ -5947,3 +5947,8 @@ public import TopologyByExample.Operators.ClosedExtensionAlpha
 public import TopologyByExample.Theorems.EventualFiniteCovers
 public import TopologyByExample.Spaces.IntegerLevelInterval
 public import TopologyByExample.Spaces.EventualCoverExamples
+public import TopologyByExample.Spaces.ShortWords
+public import TopologyByExample.Spaces.ShortWordCompact
+public import TopologyByExample.Spaces.ShortWordBoxes
+public import TopologyByExample.Spaces.ShortWordGames
+public import TopologyByExample.Spaces.ShortWordExamples

@@ -4048,3 +4048,8 @@ General results extracted from solutions of open problems:
   constructs a space with discrete levels mapping onto the interval.
   `Spaces/EventualCoverExamples` gives strategies on this space and
   on Fortissimo spaces.
+- `Spaces/ShortWords` and `ShortWordCompact` give the topology,
+  compact sets and discrete pieces of spaces of words.
+  `ShortWordBoxes` thickens a finite alphabet inside a prescribed
+  neighbourhood. `ShortWordGames` uses this to transfer eventual
+  strategies, with applications in `ShortWordExamples`.
