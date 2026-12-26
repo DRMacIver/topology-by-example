@@ -401,6 +401,17 @@
   notes: >-
     The authors' 4 February 2008 preprint was checked directly: Definition 3.1 specifies Easton functions; Theorem 3.8 realizes any such function over GCH while preserving cofinalities. The added preservation of measurable cardinals is not needed. The printed preprint pages are 11–12 and 15; published bibliographic details were checked against both authors' publication lists.
 
+- id: clontz-williams-2025-separation
+  kind: reference
+  authors: [Steven Clontz, Marshall Williams]
+  title: Separation axioms among US
+  year: 2025
+  journal: Topology and its Applications
+  volume: 375
+  pages: '109467'
+  doi: 10.1016/j.topol.2025.109467
+  url: https://arxiv.org/abs/2502.16764v1
+
 - id: clontz-biconnected-t0
   kind: reference
   authors: [Steven Clontz]
