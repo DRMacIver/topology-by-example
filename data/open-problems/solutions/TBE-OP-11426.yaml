@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11426
+resolution: proved
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ScottCover.proved
+points: 10
+notes: >-
+  Two families of compact ranges of continuous maps on finite powers of a
+  convergent sequence give a Lindelöf Scott space. An uncountable family of
+  singleton pairs meets a neighbourhood of each point of the square in at
+  most countably many pairs. Thus the square fails to be Lindelöf, ruling
+  out the countable subcover property for k-covers.
