@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1100
+resolution: literature_resolution
+side: disproved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpBranches.not_lindelof
+notes: >-
+  No in ZFC. The negative answer is due to Aguilar-Velázquez and
+  Rojas-Hernández, On uniformly dense Lindelöf subspaces of function spaces,
+  Topology and its Applications 302 (2021), 107833,
+  https://doi.org/10.1016/j.topol.2021.107833. We give an independent proof.
+  The countable colouring of Cantor space gives a family of finite lists of
+  branches whose images form a uniformly dense Lindelöf subspace. In the full
+  function space the spikes form a closed discrete set of size continuum, so
+  the space is not Lindelöf.
