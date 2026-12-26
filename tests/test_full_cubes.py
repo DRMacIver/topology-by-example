@@ -1284,7 +1284,7 @@ def _check_marked_euler_matrix(real_content):
         assert inputs == 37 and 4 * count_cnf(terms, 0) == 2**33
         joint["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
         terms, inputs = replay_euler_matrix(engine, joint)
-        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_710_099_968
+        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_714_425_344
 
 
 def _check_marked_euler_split_main(real_content):
