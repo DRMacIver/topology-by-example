@@ -1,0 +1,18 @@
+id: 2026-12-26-drmaciver-sign-limits-and-cones
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-26-0749-7d1c357a0
+head_snapshot: 2026-12-26-0818-7bf6563ec
+delta_bits_mature: 0.009545
+points: 28
+commit: "7bf6563ec"
+notes: >-
+  David R. MacIver directed the work of #1832, #1852, #1853 and #1857 (all Codex),
+  merged together in #1894. It includes the Rothberger property of Moore's
+  L-space, sign limits and linked tracks, lines attached to uniform cones, and
+  repeated ultrafilter attachments. These are the only changes to the theory
+  between the two measurements and share one credit.
