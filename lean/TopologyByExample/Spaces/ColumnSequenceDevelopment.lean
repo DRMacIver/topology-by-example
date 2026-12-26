@@ -26,6 +26,7 @@ open Set Topology TopologicalSpace Metric Space
 
 variable {I : Type} (A : Data I)
 
+/-- A compatible metric on each compact column for choosing the balls of the development. -/
 local instance metric (n : ℕ) : MetricSpace (Cube n) := by
   have := metrizable_cube n
   exact metrizableSpaceMetric _
