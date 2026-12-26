@@ -28,7 +28,7 @@ namespace TopologyByExample.Banach.Shrinking
 
 universe u
 
-variable {X E : Type u} [NormedAddCommGroup X] [NormedAddCommGroup E]
+variable {X E : Type u} [MetricSpace X] [NormedAddCommGroup E]
 
 /-- Every boundary point is obtained by contracting a family of nearby fibres. -/
 def CoversBoundary (f : FibreMap X (Disk E)) : Prop :=
@@ -64,12 +64,12 @@ theorem coversBoundary_post
   rw [hr]
   exact h₃
 
-variable [NormedSpace ℝ X] [CompleteSpace X] [NormedSpace ℝ E] [CompleteSpace E]
+variable [AddCommGroup X] [Module ℝ X] [IsTopologicalAddGroup X] [ContinuousSMul ℝ X]
+  [NormedSpace ℝ E] [CompleteSpace E]
 
 /-- Move the contracted fibres onto the boundary of the ball with
 arbitrary control on the horizontal movement. -/
-theorem exists_covering_boundary (hi : ¬ FiniteDimensional ℝ X)
-    (hw : Cardinals.weight (X × E) ≤ Cardinals.density X)
+theorem exists_covering_boundary (hproj : ProjectionData X E)
     {i : X → E} {j : E → X} (hi' : Continuous i) (hj : Continuous j)
     (hij : Function.LeftInverse j i)
     (b : Disk E ≃ₜ E × E) (hb : ∀ y, (b y).2 = 0 ↔ ‖y.val‖ = 1)
@@ -78,7 +78,7 @@ theorem exists_covering_boundary (hi : ¬ FiniteDimensional ℝ X)
   obtain ⟨V, hv, he, hm⟩ := refine_two ho hd
   obtain ⟨W, hw', hwd, hs⟩ := exists_straightening hi' hj hij (hv.preimage continuous_swap)
     (fun x ↦ he x)
-  obtain ⟨k, hk, hkc, f, hfc, hf⟩ := exists_projection_fold hi hw (hw'.inter hv)
+  obtain ⟨k, hk, hkc, f, hfc, hf⟩ := exists_projection_fold hproj (hw'.inter hv)
     (fun x ↦ ⟨hwd x, he x⟩)
   obtain ⟨e, hh, hu⟩ := hs k hk (fun p ↦ (hkc p).1) (b (centre E))
   let a := (Homeomorph.refl X).prodCongr b

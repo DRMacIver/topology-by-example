@@ -50,7 +50,7 @@ theorem near_fst_c0 (hi : ¬ FiniteDimensional ℝ X)
   have : Nontrivial C₀(ℕ, E) := nontrivial_of_infinite (infiniteDimensional_c0 E)
   obtain ⟨i, j, hij⟩ := exists_retraction_of_absorb e
   obtain ⟨b, hb⟩ := c0_closedBall_pair E
-  have h := near_fst_disk hi hw i.continuous j.continuous hij b hb
+  have h := near_fst_disk (ProjectionData.of_banach hi hw) i.continuous j.continuous hij b hb
   let d := b.trans (BanachCK.C0.doubleEquiv (𝕜 := ℝ)).toHomeomorph
   let a := (Homeomorph.refl X).prodCongr d.symm
   intro U ho hd

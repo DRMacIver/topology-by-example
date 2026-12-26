@@ -38,7 +38,8 @@ def addShear {X V : Type*} [TopologicalSpace X] [AddCommGroup V]
   continuous_toFun := continuous_fst.prodMk (continuous_snd.add (hf.comp continuous_fst))
   continuous_invFun := continuous_fst.prodMk (continuous_snd.sub (hf.comp continuous_fst))
 
-variable {X F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+variable {X F : Type*} [MetricSpace X] [AddCommGroup X] [Module ℝ X]
+  [IsTopologicalAddGroup X] [ContinuousSMul ℝ X]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 /-- Straighten a copy of the product close to first projection, using

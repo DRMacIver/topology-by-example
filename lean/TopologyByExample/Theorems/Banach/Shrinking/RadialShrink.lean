@@ -23,7 +23,7 @@ namespace TopologyByExample.Banach.Shrinking
 
 universe u
 
-variable {X E : Type u} [NormedAddCommGroup X] [NormedAddCommGroup E]
+variable {X E : Type u} [MetricSpace X] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [Nontrivial E] {f : FibreMap X (Disk E)}
 
 /-- A radial homeomorphism does one of two things in a neighbourhood

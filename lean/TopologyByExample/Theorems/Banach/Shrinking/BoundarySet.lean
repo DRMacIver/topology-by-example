@@ -28,7 +28,7 @@ namespace TopologyByExample.Banach.Shrinking
 
 universe u
 
-variable {X E : Type u} [NormedAddCommGroup X] [NormedAddCommGroup E]
+variable {X E : Type u} [MetricSpace X] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [Nontrivial E]
 
 /-- Polar coordinates of the image, using an arbitrary direction at zero. -/

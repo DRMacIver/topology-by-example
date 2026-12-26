@@ -32,21 +32,31 @@ open Frechet TopologicalSpace
 
 universe u
 
-variable {X E : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+/-- Approximation properties of the base space needed to collapse fibres. -/
+structure ProjectionData (X E : Type u) [TopologicalSpace X] [TopologicalSpace E] : Prop where
+  intervals : IsNearHomeomorphism (@Prod.fst X (Lines × I))
+  approximate : ∀ U : Set (X × X), IsOpen U → (∀ x, (x, x) ∈ U) →
+    ∃ k : X × E → X, IsClosedEmbedding k ∧ ∀ p, (p.1, k p) ∈ U
+
+theorem ProjectionData.of_banach {X E : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [CompleteSpace X] [MetricSpace E] [CompleteSpace E] (hi : ¬ FiniteDimensional ℝ X)
+    (hw : Cardinals.weight (X × E) ≤ Cardinals.density X) : ProjectionData X E :=
+  ⟨near_fst_lines_interval hi, fun _ ho hd ↦
+    exists_isClosedEmbedding_approximation hi hw continuous_fst ho hd⟩
+
+variable {X E : Type u} [MetricSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Collapse fibres over a closed copy of the entire product with
 the Banach space. Both the embedding and the collapsing map can be
 kept close to projection on the first factor. -/
-theorem exists_projection_fold (hi : ¬ FiniteDimensional ℝ X)
-    (hw : Cardinals.weight (X × E) ≤ Cardinals.density X)
+theorem exists_projection_fold (hproj : ProjectionData X E)
     {U : Set (X × X)} (ho : IsOpen U) (hd : ∀ x, (x, x) ∈ U) :
     ∃ k : X × E → X, IsClosedEmbedding k ∧ (∀ w, (w.1, k w) ∈ U) ∧
       ∃ f : FibreMap X (Disk E), (∀ p, (p.1, (f.g p).1) ∈ U) ∧
         ∀ w, Contracts f.g (k w) (k w, centre E) := by
   obtain ⟨V, hv, he, hm⟩ := refine_three ho hd
-  obtain ⟨u, hu, ha⟩ := exists_isClosedEmbedding_approximation hi hw continuous_fst hv he
-  obtain ⟨c, hc⟩ := near_fst_lines_interval hi V hv he
+  obtain ⟨u, hu, ha⟩ := hproj.approximate V hv he
+  obtain ⟨c, hc⟩ := hproj.intervals V hv he
   let i : X → X × Lines × I := fun x ↦ (x, 0, 0)
   have hii : Function.LeftInverse Prod.fst i := fun _ ↦ rfl
   have hci : Continuous i := continuous_id.prodMk continuous_const

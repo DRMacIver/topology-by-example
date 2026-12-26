@@ -29,19 +29,19 @@ namespace TopologyByExample.Banach.Shrinking
 
 universe u
 
-variable {X E : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+variable {X E : Type u} [MetricSpace X] [AddCommGroup X] [Module ℝ X]
+  [IsTopologicalAddGroup X] [ContinuousSMul ℝ X]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [Nontrivial E]
 
 /-- The projection of the disk product meets Bing's shrinking criterion. -/
-theorem canShrink_disk (hi : ¬ FiniteDimensional ℝ X)
-    (hw : Cardinals.weight (X × E) ≤ Cardinals.density X)
+theorem canShrink_disk (hproj : ProjectionData X E)
     {i : X → E} {j : E → X} (hi' : Continuous i) (hj : Continuous j)
     (hij : Function.LeftInverse j i)
     (b : Disk E ≃ₜ E × E) (hb : ∀ y, (b y).2 = 0 ↔ ‖y.val‖ = 1) :
     CanShrink (@Prod.fst X (Disk E)) := by
   intro U hu he V ho hd
   obtain ⟨α, W, hc, ha, hw', hw₁, hc'⟩ := exists_central_control ho hd
-  obtain ⟨f, hf, h⟩ := exists_covering_boundary hi hw hi' hj hij b hb (hu.inter hw')
+  obtain ⟨f, hf, h⟩ := exists_covering_boundary hproj hi' hj hij b hb (hu.inter hw')
     (fun x ↦ ⟨he _, hw₁ _⟩)
   obtain ⟨m, hm, hs⟩ := exists_radial_shrinking hf ho hd hc ha
   refine ⟨m ∘ f.g, near_postcomp f.near m, fun p ↦ ?_, fun x ↦ ?_⟩
@@ -56,14 +56,13 @@ theorem canShrink_disk (hi : ¬ FiniteDimensional ℝ X)
   · rw [Function.comp_apply, hm]; exact (h q).2
 
 /-- Compress the whole disk factor as finely as desired. -/
-theorem near_fst_disk (hi : ¬ FiniteDimensional ℝ X)
-    (hw : Cardinals.weight (X × E) ≤ Cardinals.density X)
+theorem near_fst_disk [CompleteSpace X] (hproj : ProjectionData X E)
     {i : X → E} {j : E → X} (hi' : Continuous i) (hj : Continuous j)
     (hij : Function.LeftInverse j i)
     (b : Disk E ≃ₜ E × E) (hb : ∀ y, (b y).2 = 0 ↔ ‖y.val‖ = 1) :
     IsNearHomeomorphism (@Prod.fst X (Disk E)) := by
   have : CompleteSpace (Disk E) := isClosed_closedBall.completeSpace_coe
-  exact (canShrink_disk hi hw hi' hj hij b hb).isNearHomeomorphism continuous_fst
+  exact (canShrink_disk hproj hi' hj hij b hb).isNearHomeomorphism continuous_fst
     (Function.Surjective.denseRange fun x ↦ ⟨(x, centre E), rfl⟩)
 
 end TopologyByExample.Banach.Shrinking

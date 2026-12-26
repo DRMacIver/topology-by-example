@@ -26,7 +26,7 @@ open scoped unitInterval
 
 namespace TopologyByExample.Banach.Shrinking
 
-variable {X E : Type*} [NormedAddCommGroup X] [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {X E : Type*} [MetricSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Two radial changes in the same pair of successive steps have
 nearby outputs if the polar coordinates are in a common small set. -/

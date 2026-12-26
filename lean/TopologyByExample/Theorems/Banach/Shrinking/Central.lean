@@ -25,7 +25,7 @@ open scoped unitInterval
 
 namespace TopologyByExample.Banach.Shrinking
 
-variable {X E : Type*} [NormedAddCommGroup X] [NormedAddCommGroup E]
+variable {X E : Type*} [MetricSpace X] [NormedAddCommGroup E]
 
 /-- A horizontal perturbation followed by compression into the indicated
 central balls makes the images of nearby fibres close. -/

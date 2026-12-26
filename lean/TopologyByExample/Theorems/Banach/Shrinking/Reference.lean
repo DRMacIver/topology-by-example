@@ -26,7 +26,7 @@ open scoped unitInterval
 
 namespace TopologyByExample.Banach.Shrinking
 
-variable {X E : Type*} [NormedAddCommGroup X] [NormedAddCommGroup E]
+variable {X E : Type*} [MetricSpace X] [NormedAddCommGroup E]
   [NormedSpace ℝ E] {α : X → ℝ}
 
 theorem dist_ray (w : Tip X E) (s t : I) :
