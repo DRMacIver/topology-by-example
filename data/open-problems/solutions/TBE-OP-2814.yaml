@@ -18,3 +18,10 @@ notes: >-
   equal off a countable set to some member of S. This subgroup is
   countably compact, yet any q-sequence in its square would make S × S
   countably compact by evaluating outside all exceptional sets.
+  The answer also follows from published results. By L.-X. Peng and Y. Liu,
+  Houston J. Math. 47 (2021), 499–516, Theorem 6 (as quoted in
+  arXiv:2311.08814, Theorem 1.2), a topological group that is a q-space is an
+  open quasi-perfect preimage of a metrizable space. A pseudocompact
+  group that is a q-space is therefore countably compact, so the square of the
+  initial group already fails to be a q-space. We found no source
+  stating this answer.
