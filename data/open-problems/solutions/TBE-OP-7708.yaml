@@ -21,8 +21,21 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7708_iff_op7156
     points: 15
     notes: >-
-      A completely regular Lindelöf space is paracompact. Conversely, map a locally
-      countable S-space to a Boolean cube by indicators of countable clopen neighbourhoods
-      and adjoin the origin. Deleting the corner over this non-Gδ point in the product with
-      a convergent sequence gives a zero-dimensional hereditarily separable space that fails
-      countable paracompactness. The existence question remains open as TBE-OP-7086.
+      Equivalent to TBE-OP-7086. Such a space exists if 𝔟 = ℵ₁. The proof passes through
+      TBE-OP-7156, which asks for a regular hereditarily separable space that is not
+      Lindelöf.
+
+      A regular Lindelöf space is paracompact, so a completely regular space that is not
+      countably paracompact is not Lindelöf.
+
+      Conversely, such a space has an uncountable zero-dimensional subspace X in which every
+      point x has a countable clopen neighbourhood D(x). Send y to the function on X that is
+      1 at x exactly when y ∈ D(x), and add the zero function to the image. Every
+      neighbourhood of zero misses only countably many points of the image, so the resulting
+      space Y is Lindelöf and zero is not a Gδ point of Y. Y is also zero-dimensional,
+      Hausdorff and hereditarily separable.
+
+      Multiply Y by a convergent sequence with its limit, and delete the point (zero,
+      limit). The result is still zero-dimensional and hereditarily separable. It is not
+      countably paracompact: the tails of the edge over zero are closed sets decreasing to
+      the empty set, and any open sets containing them have closures with a common point.

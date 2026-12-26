@@ -21,8 +21,13 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7156_iff_op7086
     points: 15
     notes: >-
-      Take the graph of an injection into the real line from a zero-dimensional S-space of
-      size ℵ₁. This graph is hereditarily separable, as a subspace of a product with a
-      second-countable factor. It maps onto a non-Lindelöf space and is realcompact by
-      complete regularity, submetrizability and the cardinal bound. Realcompactness implies
-      regularity for the converse. The existence question remains open as TBE-OP-7086.
+      Equivalent to TBE-OP-7086. Such a space exists if 𝔟 = ℵ₁.
+
+      Realcompact spaces are regular, which gives one direction. Conversely, a regular
+      hereditarily separable space that is not Lindelöf contains an uncountable subspace X
+      of size ℵ₁ in which every point has a countable neighbourhood. This X is
+      zero-dimensional. Take the graph of an injection of X into the real line, as a
+      subspace of X × ℝ. It is hereditarily separable because ℝ is second countable. It is
+      completely regular with a coarser metrizable topology and at most continuum many
+      points, so it is realcompact. It maps continuously onto X, which is not Lindelöf
+      because an uncountable space with countable neighbourhoods never is.

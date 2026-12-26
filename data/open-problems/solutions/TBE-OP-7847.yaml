@@ -21,8 +21,11 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7847_iff_op7156
     points: 5
     notes: >-
-      Take the range of a right-separated sequence of length ω₁ in a regular hereditarily
-      separable non-Lindelöf space. The range is uncountable and locally countable, hence
-      non-Lindelöf. Closed countable neighbourhoods give a clopen base. A zero-dimensional
-      space is regular in the converse direction. The existence question remains open as
-      TBE-OP-7086.
+      Equivalent to TBE-OP-7086. Such a space exists if 𝔟 = ℵ₁. The proof passes through
+      TBE-OP-7156, which asks for a regular hereditarily separable space that is not
+      Lindelöf.
+
+      Zero-dimensional spaces are regular. Conversely, a regular hereditarily separable
+      space that is not Lindelöf contains an uncountable subspace in which every point has a
+      countable neighbourhood. A regular space with countable neighbourhoods is
+      zero-dimensional, and an uncountable one is not Lindelöf.

@@ -13,15 +13,19 @@ space is [zero-dimensional](../properties/zero-dimensional.md).
 
 ## Proof
 
-Let $U$ be an open neighbourhood of $x$. Intersect $U$ with a countable
-neighbourhood of $x$ and use regularity to find a closed neighbourhood $K$
-inside the intersection.
+Let $U$ be an open neighbourhood of a point $x$ of the space $X$. The intersection of $U$ with a
+countable neighbourhood of $x$ is a neighbourhood of $x$. By regularity it
+contains a closed neighbourhood $K$ of $x$.
 
-As a countable regular space, $K$ is Lindelöf and therefore
-[normal](regular-lindelof-implies-normal.md). Choose a closed neighbourhood
-of $x$ inside the interior of $K$. By Urysohn's lemma there is a continuous
-$f \colon K \to [0,1]$ taking the value $0$ on this neighbourhood and $1$
-on $K \setminus \operatorname{int} K$. Choose $t \in (0,1)$ outside the
-countable image of $f$. Then $\{y \in K : f(y)<t\}$ is clopen in $K$ and
-contains $x$. It is closed in the whole space because $K$ is closed, and
-open because it lies in the interior of $K$. $\blacksquare$
+The subspace $K$ is countable, hence [Lindelöf](countable-implies-lindelof.md),
+and it is regular as a subspace of a regular space. So $K$ is
+[normal](regular-lindelof-implies-normal.md) and [R₀](regular-implies-r0.md),
+hence [completely regular](normal-r0-implies-completely-regular.md). As a
+countable completely regular space, $K$ is
+[zero-dimensional](countable-completely-regular-implies-zero-dimensional.md).
+
+Choose a set $B$ that is open and closed in $K$ with
+$x\in B\subseteq\operatorname{int}K$. It is closed in $X$ because $K$ is
+closed. It is open in $X$ because it is open in the open set
+$\operatorname{int}K$. Since $B\subseteq K\subseteq U$, such sets form a base.
+$\blacksquare$

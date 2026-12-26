@@ -21,8 +21,17 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7717_iff_op7156
     points: 15
     notes: >-
-      Map a locally countable S-space into a Boolean cube by clopen indicators. The image
-      together with the origin is Lindelöf, realcompact and hereditarily separable. The
-      origin is not a Gδ point, so perfect normality fails. Conversely, a regular space
-      failing perfect normality has a non-Lindelöf subspace. The existence question remains
-      open as TBE-OP-7086.
+      Equivalent to TBE-OP-7086. Such a space exists if 𝔟 = ℵ₁. The proof passes through
+      TBE-OP-7156, which asks for a regular hereditarily separable space that is not
+      Lindelöf.
+
+      A regular hereditarily Lindelöf space is perfectly normal, so a realcompact space that
+      is not perfectly normal has a subspace that is not Lindelöf.
+
+      Conversely, such a space has an uncountable zero-dimensional subspace X in which every
+      point x has a countable clopen neighbourhood D(x). Send y to the function on X that is
+      1 at x exactly when y ∈ D(x), and add the zero function to the image. Every
+      neighbourhood of zero misses only countably many points of the image, so the resulting
+      space Y is Lindelöf and zero is not a Gδ point of Y. Y is also zero-dimensional,
+      Hausdorff and hereditarily separable. So Y is realcompact, and it is not perfectly
+      normal.

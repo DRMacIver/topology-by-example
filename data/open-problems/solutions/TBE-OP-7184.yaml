@@ -21,7 +21,11 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSSpaces.op7184_iff_op7156
     points: 15
     notes: >-
-      A regular hereditarily separable non-Lindelöf space has a right-separated subspace of
-      type ω₁. It is locally countable, hence zero-dimensional and completely regular. It
-      cannot be Lindelöf, since it is uncountable. Complete regularity implies regularity
-      for the reverse implication. The existence question remains open as TBE-OP-7086.
+      Equivalent to TBE-OP-7086. Such a space exists if 𝔟 = ℵ₁. The proof passes through
+      TBE-OP-7156, which asks for a regular hereditarily separable space that is not
+      Lindelöf.
+
+      Completely regular spaces are regular. Conversely, a regular hereditarily separable
+      space that is not Lindelöf contains an uncountable subspace in which every point has a
+      countable neighbourhood. A regular space with countable neighbourhoods is
+      zero-dimensional, hence completely regular. An uncountable one is not Lindelöf.
