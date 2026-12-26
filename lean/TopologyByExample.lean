@@ -2782,6 +2782,8 @@ public import TopologyByExample.Theorems.CpGammaProduct
 public import TopologyByExample.Theorems.CpSum
 public import TopologyByExample.Theorems.GDeltaCoincidence
 public import TopologyByExample.Theorems.GDeltaDiagonalCompact
+public import TopologyByExample.Theorems.CompactNoSequences
+public import TopologyByExample.Theorems.SmallCompactTests
 public import TopologyByExample.Theorems.GapFilterCH
 public import TopologyByExample.Theorems.GapFilterIntervals
 public import TopologyByExample.Theorems.GapFilterMenger

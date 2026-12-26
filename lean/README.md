@@ -768,6 +768,11 @@ compactly generated spaces using compactness and sequential compactness of subsp
 strongly KC spaces. Under CH, `Theorems/StronglyKCContinuum.lean` extends this
 conclusion to compactly coherent strongly KC spaces.
 
+`Theorems/CompactNoSequences.lean` and `Theorems/SmallCompactTests.lean` give
+three conditions under which every infinite compact subspace contains an
+injective convergent sequence. They apply to spaces of cardinality ℵ₁, spaces
+with a Gδ diagonal, and k₁-Hausdorff spaces with Gδ points.
+
 The [ranked triples](../notes/triple-priorities/investigation.md) also use
 `Theorems/PseudoradialGDelta.lean`, `Theorems/CompactTestsR1.lean` and
 `Theorems/WellBasedPaths.lean` for exclusions. Witnesses use
