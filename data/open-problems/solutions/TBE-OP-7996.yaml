@@ -1,13 +1,29 @@
 problem_id: TBE-OP-7996
-resolution: consistent
-side: consistent
-date: "2026-12-18"
-contributor: "Evgenii Pavlov"
-github: "ep599"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op7996"
-forcing_declaration: "TopologyByExample.Forcing.model9SplittingAleph1AndPowerAleph1ConsistentWithZFC"
-points: 5
-notes: >-
-  Under splitting number aleph-one and continuum equal to two to aleph-one, puncture the connected Fedorchuk 1977 compactum. Its compact-complement copy is compact, sequentially discrete and non-well-filtered. The small compact space theorem forces its size to be exactly the continuum.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-18"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.CompactComplementProfiles.op7996"
+    forcing_declaration: "TopologyByExample.Forcing.model9SplittingAleph1AndPowerAleph1ConsistentWithZFC"
+    points: 5
+    notes: >-
+      Under splitting number aleph-one and continuum equal to two to aleph-one, puncture the connected Fedorchuk 1977 compactum. Its compact-complement copy is compact, sequentially discrete and non-well-filtered. The small compact space theorem forces its size to be exactly the continuum.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op7996_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: >-
+      Under CH every sequentially discrete space of cardinality continuum is anticompact by
+      TBE-OP-7194. A filtered family of finite sets has a least member, so such spaces are
+      well-filtered. This supplies the negative consistency direction to complement the
+      existing positive one.
