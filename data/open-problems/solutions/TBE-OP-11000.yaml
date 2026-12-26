@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11000
+resolution: proved
+date: '2026-12-26'
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Solutions.vanDouwen11000
+points: 10
+notes: >-
+  Delete one point from van Douwen’s anti-Hausdorff Fréchet space.
+  The remaining dense subspace is still hyperconnected, T₁ and
+  Fréchet–Urysohn, hence sequential and not sober. Every compact subset
+  is closed in the original KC space and is proper, so lies in finitely
+  many closed branch pieces. Their closed diagonals give Hausdorffness
+  of the subset, and therefore the subspace has KC square.

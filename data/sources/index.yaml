@@ -1502,6 +1502,18 @@
     (Problems on βN) in ZFC by embedding all finite (and countable) partial
     orders into the Rudin–Keisler order on βω. Used in TBE-OP-0276.
 
+- id: xu-xu-ji-qiu-2026-kernel-retracts
+  kind: reference
+  authors: [Xiaoquan Xu, Fengshuo Xu, Haitao Ji, Dong Qiu]
+  title: Kernel retracts of co-sober spaces
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2611.01531
+  notes: >-
+    Preprint arXiv:2611.01531v1. Theorem 3.1 and Proposition 3.3 recall
+    van Douwen’s sliced maximal almost-disjoint family and describe the
+    proper closed subsets of the resulting space.
+
 - id: xu-ji-2026-cosober-products
   kind: reference
   authors: [Xiaoquan Xu, Wei Ji]
