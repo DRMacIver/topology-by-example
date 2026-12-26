@@ -133,15 +133,27 @@ theorem checkpoints (hi : i ≤ blocks n) :
   | zero => exact start n d e
   | succ i ih => exact (ih (by omega)).trans (block_step hi)
 
+private theorem out_out (h₁ : j + l ≤ last n d) (h₂ : k + l ≤ last n e)
+    (h : ∀ a ≤ l, Matched n (word n d (j + a)) (word n e (k + a))) :
+    Sync n d e j k (j + l) (k + l) := by
+  induction l with
+  | zero => exact refl h₁ h₂ (h 0 le_rfl)
+  | succ l ih =>
+    have hp := ih (by omega) (by omega) (fun a ha ↦ h a (by omega))
+    refine hp.trans ?_
+    exact parallel (by omega) (by omega) (h l (by omega)) (h (l + 1) le_rfl)
+
 /-- Simultaneous traversal of any two words, allowing backtracking. -/
 theorem full (n : ℕ) (d e : Arm) : Sync n d e 0 0 (last n d) (last n e) := by
   refine (checkpoints (d := d) (e := e) (n := n) le_rfl).trans ?_
-  apply parallel (check_lt_last d le_rfl) (check_lt_last e le_rfl)
-  · rw [word_check _ le_rfl, word_check _ le_rfl]
-    exact .refl _ _
+  apply out_out (l := lead n) le_rfl le_rfl
+  intro a ha
+  rcases ha.eq_or_lt with rfl | h
   · change Matched n (word n d (last n d)) (word n e (last n e))
     rw [word_last, word_last]
     exact .refl _ _
+  rw [word_trail _ h, word_trail _ h]
+  exact .refl _ _
 
 end Sync
 

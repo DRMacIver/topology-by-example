@@ -19,6 +19,8 @@ A version of the turning words of L. C. Hoehn, *A non-chainable plane continuum
 with span zero*, Fund. Math. 211 (2011), §§2 and 4. Three arms form the cyclic
 alphabet. Two further arms mark the two ends of a word. The number of checkpoints
 increases with the stage, and all the turning depths are distinct.
+Both end markers occur after the same number of cyclic turns when
+read outward from the first and last checkpoints.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -135,7 +137,7 @@ theorem stem_full {n i k : ℕ} (h : k ≠ 1) : stem n i k = tip (cyclic k) := i
 def depth (n : ℕ) (d : Arm) (i : ℕ) := 6 * (blocks n - i) + d.val + 1
 
 /-- Distance from the first terminal mark to checkpoint zero. -/
-def lead (n : ℕ) := 6 * blocks n + 8
+def lead (n : ℕ) := 6 * blocks n + 9
 
 variable {n i j : ℕ} {d e : Arm}
 
@@ -176,10 +178,10 @@ theorem lead_le_check (n : ℕ) (d : Arm) (i : ℕ) : lead n ≤ check n d i :=
   (check_strict n d).monotone (Nat.zero_le i)
 
 /-- The top index of a full word, including its final marker at the hub. -/
-def last (n : ℕ) (d : Arm) := check n d (blocks n) + 1
+def last (n : ℕ) (d : Arm) := check n d (blocks n) + lead n
 
 theorem check_lt_last (d : Arm) (h : i ≤ blocks n) : check n d i < last n d :=
-  Nat.lt_succ_of_le ((check_strict _ _).monotone h)
+  lt_of_le_of_lt ((check_strict _ _).monotone h) (Nat.lt_add_of_pos_right (by unfold lead; omega))
 
 theorem lead_lt_last (n : ℕ) (d : Arm) : lead n < last n d := check_lt_last d (Nat.zero_le _)
 

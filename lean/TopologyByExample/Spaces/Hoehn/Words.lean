@@ -55,11 +55,14 @@ private theorem prefix_last (n : ℕ) (d : Arm) (i : ℕ) :
 
 /-- Outer marks, read from the end of the input arm towards its hub. -/
 def word (n : ℕ) (d : Arm) (k : ℕ) : Peak :=
-  if k = last n d then tip initial else initialPart n d (blocks n) k
+  if k = last n d then tip initial
+  else if k ≤ check n d (blocks n) then initialPart n d (blocks n) k
+  else stem n (blocks n) (k - check n d (blocks n))
 
 private theorem word_eq (h : i ≤ blocks n) (hk : k ≤ check n d i) :
     word n d k = initialPart n d i k := by
-  rw [word, ite_eq_right (hk.trans_lt (check_lt_last d h)).ne, prefix_eq h hk]
+  rw [word, ite_eq_right (hk.trans_lt (check_lt_last d h)).ne,
+    ite_eq_left (hk.trans ((check_strict _ _).monotone h)), prefix_eq h hk]
 
 @[simp] theorem word_zero (n : ℕ) (d : Arm) : word n d 0 = tip terminal := by
   rw [word_eq (Nat.zero_le _) (Nat.zero_le _)]
@@ -74,6 +77,13 @@ theorem word_lead (d : Arm) (h : j < lead n) : word n d (lead n - j) = stem n 0 
 
 theorem word_check (d : Arm) (h : i ≤ blocks n) : word n d (check n d i) = tip 0 := by
   rw [word_eq h le_rfl, prefix_last]
+
+theorem word_trail (d : Arm) (h : j < lead n) :
+    word n d (check n d (blocks n) + j) = stem n (blocks n) j := by
+  by_cases hj : j = 0
+  · rw [hj, Nat.add_zero, word_check d le_rfl]
+    rfl
+  rw [word, ite_eq_right (by unfold last; omega), ite_eq_right (by omega), Nat.add_sub_cancel_left]
 
 theorem word_out (h : i < blocks n) (hj : j ≤ depth n d i) :
     word n d (check n d i + j) = stem n i j := by
@@ -112,8 +122,11 @@ private theorem prefix_internal (i : ℕ) (hk : k ≠ 0) :
 theorem word_internal (hk : 0 < k) (hk' : k < last n d) :
     (word n d k).arm ≠ terminal ∧ (word n d k).arm ≠ initial := by
   rw [word, ite_eq_right hk'.ne]
-  obtain ⟨j, hj⟩ := prefix_internal (n := n) (d := d) (blocks n) hk.ne'
-  rw [hj]
+  split
+  · obtain ⟨j, hj⟩ := prefix_internal (n := n) (d := d) (blocks n) hk.ne'
+    rw [hj]
+    exact ⟨cyclic_ne_terminal _, cyclic_ne_initial _⟩
+  rw [stem_arm]
   exact ⟨cyclic_ne_terminal _, cyclic_ne_initial _⟩
 
 end TopologyByExample.Hoehn
