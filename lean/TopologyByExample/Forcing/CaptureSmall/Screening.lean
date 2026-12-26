@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Capture.Predicates
 public import TopologyByExample.Forcing.CaptureSmall.Parameters
 
 /-!
@@ -122,24 +123,8 @@ theorem works_def (D : Device.{u}) (hq : q ∈ V) (hd : Definable2 V K) :
 
 theorem basic_def (hr : Reserve V P J K) {R : ZFSet.{u} → ZFSet.{u} → Prop}
     (hd : Definable2 V R) : Definable1 V fun x ↦ J (R x) := by
-  obtain ⟨I, hi⟩ := hr.internal
-  have hm := hi.mem
-  have hω := omega_mem (M := V)
-  have h : Definable1 V fun x ↦ ∃ d ∈ I, d ⊆ ZFSet.omega ∧
-      ∀ l ∈ ZFSet.omega, l ∈ d ↔ R x l := by zfdef [hd]
-  refine h.of_iff fun ρ hρ ↦ ?_
-  have h₀ := hρ 0
-  have hR : ZFSet.sep (R (ρ 0)) ZFSet.omega ∈ V := sep_mem_of_definable (by zfdef [hd]) hω
-  beta_reduce
-  rw [hi.iff _ hR]
-  constructor
-  · rintro ⟨d, hd, hs, he⟩
-    have hh : d = ZFSet.sep (R (ρ 0)) ZFSet.omega := by
-      ext l
-      rw [ZFSet.mem_sep]
-      exact ⟨fun h ↦ ⟨hs h, (he l (hs h)).mp h⟩, fun h ↦ (he l h.1).mpr h.2⟩
-    exact hh ▸ hd
-  exact fun h ↦ ⟨_, h, ZFSet.sep_subset, fun _ hl ↦ ZFSet.mem_sep.trans (and_iff_right hl)⟩
+  obtain ⟨_, hi⟩ := hr.internal
+  exact hi.definable omega_mem hd
 
 end Check
 

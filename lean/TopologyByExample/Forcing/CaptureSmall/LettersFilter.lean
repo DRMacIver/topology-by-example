@@ -102,36 +102,6 @@ theorem related (hu : CaptureGuides.Ultra V U) (S f : ZFSet.{u}) :
   trans _ _ _ _ _ _ h₁ h₂ := Eventually.mono (Eventually.and (f := letters hu) h₁ h₂)
     fun _ h ↦ h.1.trans h.2
 
-/-- Germ comparison is a measurable test. -/
-theorem equal_test (h : Algebra S B) (hu : CaptureGuides.Ultra V U) (hm : Measurable S B U)
-    (hf : Array S B f) (hg : Array S B g) : Binary S B (Equal U f g) := by
-  have hb : Binary S B fun t l ↦ ∃ z ∈ S,
-      row f (ZFSet.pair (unpack t).1 l) z ∧ row g (ZFSet.pair (unpack t).2 l) z := by
-    trace_def h [binary_row h hf.mem, binary_row h hg.mem]
-  have hl : Binary S B fun x y ↦ Large U (fun l ↦ ∃ z ∈ S,
-      row f (ZFSet.pair x l) z ∧ row g (ZFSet.pair y l) z) := by
-    have ht := (hm _ hb).app (.pair (.var 0) (.var 1))
-    exact Read.of_iff h.toDomain ht fun _ _ ↦ by simp only [unpack_pair]
-  refine Read.of_iff h.toDomain hl fun ρ hρ ↦ ?_
-  have eq : ∀ᶠ l in letters hu, (∃ z ∈ S, row f (ZFSet.pair (ρ 0) l) z ∧
-      row g (ZFSet.pair (ρ 1) l) z) ↔ atLetter f (ρ 0) l = atLetter g (ρ 1) l := by
-    filter_upwards [natural hu] with l hl
-    simp only [hf.at_iff (hρ 0) hl, hg.at_iff (hρ 1) hl]
-    exact ⟨fun ⟨_, _, hx, hy⟩ ↦ hx.trans hy.symm, fun hh ↦
-      ⟨_, hg.name (hρ 1) hl, hh, rfl⟩⟩
-  exact eventually_congr eq
-
-/-- Testing a proposed constant is measurable. -/
-theorem principal_test (h : Algebra S B) (hu : CaptureGuides.Ultra V U) (hm : Measurable S B U)
-    (hf : Array S B f) : Binary S B (Principal U f) := by
-  have ht : Binary S B fun t l ↦ row f (ZFSet.pair (unpack t).1 l) (unpack t).2 := by
-    trace_def h [binary_row h hf.mem]
-  have hl : Binary S B fun x y ↦ Large U (fun l ↦ row f (ZFSet.pair x l) y) := by
-    have ht' := (hm _ ht).app (.pair (.var 0) (.var 1))
-    exact Read.of_iff h.toDomain ht' fun _ _ ↦ by simp only [unpack_pair]
-  refine Read.of_iff h.toDomain hl fun ρ hρ ↦ ?_
-  exact eventually_congr ((natural hu).mono fun _ hh ↦ hf.at_iff (z := ρ 1) (hρ 0) hh)
-
 end Germ
 
 end TopologyByExample.Forcing.CaptureSmall
