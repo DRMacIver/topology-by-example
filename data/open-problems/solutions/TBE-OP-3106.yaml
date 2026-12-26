@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3106
+resolution: proved
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+date: '2026-12-26'
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoolExtent.general
+notes: >-
+  Yes in ZFC. Arhangel'skii's Problem 8 in Open Problems in Topology, Chapter 31,
+  p. 606, asks this for a zero-dimensional domain. In a normal Boolean function
+  space, countably many coordinates suffice to distinguish disjoint closed sets.
+  For any uncountable open subset of the domain, all but countably many finite
+  tests isolating members of a closed discrete family must touch that open set.
+  Otherwise one can vary the functions inside that set at distinct points.
+  This forces any uncountable closed discrete family to have an uncountable
+  subfamily agreeing modulo countable sets. A recursion through the countable
+  ordinals then partitions this subfamily in violation of countable separation.
+  The compact case is TBE-OP-2283.
