@@ -16,6 +16,12 @@ conditions:
   - {id: isolated-point, statement: '$X$ has an isolated point', lean: '(∃ x : X, IsOpen ({x} : Set X))'}
   - {id: no-isolated-points, statement: '$X$ has no isolated points', lean: 'PerfectSpace X'}
   - {id: nowhere-locally-compact, statement: '$X$ is nowhere locally compact', lean: 'TopologyByExample.NowhereLocallyCompactSpace X'}
+  - id: zero-dimensional
+    statement: '$X$ is zero-dimensional'
+    lean: 'ZeroDimensionalSpace X'
+    implies: [countable-dimensional]
+    implies_proof: 'TopologyByExample.PolishSpaces.zeroDimensional_countableDimensional'
+  - {id: countable-dimensional, statement: '$X$ is countable-dimensional', lean: 'TopologyByExample.CountableDimensionalSpace X'}
   - {id: first-countable, statement: '$X$ is first countable', lean: 'FirstCountableTopology X'}
   - {id: second-countable, statement: '$X$ is second countable', lean: 'SecondCountableTopology X', implies: [first-countable]}
   - {id: regular, statement: '$X$ is regular', lean: 'RegularSpace X'}
@@ -61,4 +67,4 @@ A dense sequence also gives [$\sigma$-connectedness](values/sigma-connected.md).
 
 The [projection is closed](results/closed-projection.md) and has [finite fibres](results/finite-fibres.md). This allows [weak local compactness](values/weakly-locally-compact.md) and [first countability](values/first-countable.md) to pass to the quotient. The [levels of negative height](results/open-part.md) retain the product topology. In particular the [level at $-1$](results/levels.md) is a closed copy of $X$.
 
-The pinched cylinder is [normal exactly when $X$ is normal and countably paracompact](results/normality.md). The [example over an initial part of the Franklin–Rajagopalan space](../../spaces/pinched-cylinder-initial-tower/index.md) is connected, separable, normal and weakly locally compact. It is neither perfectly normal nor $\sigma$-compact.
+The pinched cylinder is [normal exactly when $X$ is normal and countably paracompact](results/normality.md). In that case, [pinching preserves every upper bound on the covering dimension of the product](results/covering-dimension.md). The [example over an initial part of the Franklin–Rajagopalan space](../../spaces/pinched-cylinder-initial-tower/index.md) is connected, separable, normal and weakly locally compact. It is neither perfectly normal nor $\sigma$-compact.

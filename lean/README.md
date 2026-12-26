@@ -1185,6 +1185,7 @@ and have a non-Menger square.
   `PinchedCylinderActions.lean` studies the action of height changes.
   `PinchedCylinderCuts.lean` and `PinchedCylinderComponents.lean` relate isolated
   points and unmarked lines to cut points, homogeneity and zeroth homology.
+  `PinchedCylinderDimension.lean` bounds covering dimension using two closed pieces.
   `PinchedCylinderExamples.lean` applies the construction to the natural numbers,
   the rationals, the Cantor set and the first `ω₁` levels of the Franklin–Rajagopalan
   space. The last example gives the ZFC witness in

@@ -21,6 +21,14 @@ set and the initial tower space. Over a totally separated space the path
 components can be read off from the sequence. The proof uses a bound on
 the height of a path to reduce to finitely many identifications.
 
+A dense sequence gives a countable closed partition criterion and a precise
+cut-point test. A point of negative height on an isolated line separates
+a ray. Without isolated points, deleting a point leaves a dense connected
+union of lines and upper rays. Separating the two closed sets of representatives
+of nontrivial pinches gives a closed cover by two pieces embedded by the
+projection. Thus the countable closed sum theorem bounds the covering
+dimension by that of the product when the product is normal.
+
 The tower example gives all seven conditions in the catalogue statement
 in ZFC. The construction, examples and solution were checked in Lean.
 A separate pass checked the mathematical prose against the declarations
