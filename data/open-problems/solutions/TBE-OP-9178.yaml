@@ -1,0 +1,17 @@
+problem_id: TBE-OP-9178
+resolution: equivalent
+equivalent_to: TBE-OP-9177
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.op9178_iff_op9177
+points: 10
+notes: >-
+  Collapse the complement of a neighbourhood containing no clopen neighbourhood of the
+  chosen point. The point and the collapsed set cannot be separated by clopens. The
+  quotient is still fully normal. Off the collapsed point, the lift of any compact set
+  has compact closure by closedness and locally finite refinements. Thus anticompactness
+  persists. The converse uses the clopen base in a zero-dimensional T₁ space. Existence
+  remains open as TBE-OP-9177.

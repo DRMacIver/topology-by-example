@@ -1,0 +1,14 @@
+problem_id: TBE-OP-10287
+resolution: equivalent
+equivalent_to: TBE-OP-8961
+date: "2026-12-26"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.biconnectedCoreCompact_iff_locallyCompact_nonpseudocompact
+points: 10
+notes: >-
+  Biconnected spaces are well-filtered, so core compactness and local compactness
+  coincide on them. The same space witnesses both questions. Existence remains open as
+  TBE-OP-8961.
