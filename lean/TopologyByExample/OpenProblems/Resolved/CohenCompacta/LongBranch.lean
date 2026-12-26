@@ -25,6 +25,7 @@ import TopologyByExample.Theorems.WedgeSequences
 Wedge the connected branch space with the closed long ray. The latter
 has uncountable tightness at its endpoint. The two summands are retracts,
 so the wedge has uncountable tightness and fails sequential compactness.
+The branch space is Deklan Webster's example for TBE-OP-5934.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -50,7 +51,7 @@ private theorem closed_long_ray_not_countablyTight : ¬ CountablyTightSpace (One
   obtain ⟨z, -, he⟩ := closure_minimal hsub (hk.image continuous_coe).isClosed ht
   exact OnePoint.coe_ne_infty z he
 
-/-- The positive consistency direction of TBE-OP-5860. -/
+/-- A connected example of uncountable tightness failing the countable chain condition. -/
 public theorem op5860_of_cohen (h : CohenHypothesis) :
     CompactProfile0011000000000100010000000001 := by
   obtain ⟨X, _, _, _, hc, hn, -, _, _, _⟩ := IntervalSplitting.op5934 h

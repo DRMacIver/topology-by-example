@@ -18,7 +18,9 @@ import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 import TopologyByExample.Spaces.ThomasPlank
 import TopologyByExample.Theorems.CompactHausdorffBatch3Transfers
 import TopologyByExample.Theorems.CompactHausdorffBatch13NSVOCA
+import TopologyByExample.Theorems.CompactHausdorffClasses
 import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.CompactHausdorffExamples
 import TopologyByExample.Theorems.CompactHausdorffTransfers
 import TopologyByExample.Theorems.CompactParacompactTransfers
 import TopologyByExample.Theorems.Compactness
@@ -28,13 +30,17 @@ import TopologyByExample.Theorems.WedgeSequences
 import Mathlib.Topology.Order.IsLocallyClosed
 
 /-!
-# Completely normal compacta with two kinds of sequence
+# Completely normal compacta failing sequential compactness
 
-The branch compactum is a retract of each wedge, so sequential
-compactness fails. Its partner contains a nontrivial convergent sequence.
-A compact star provides continuum many disjoint open sets. A separable
-extension of a Suslin space gives a separable wedge with a nonseparable
-subspace instead.
+Join a branch compactum at a point to a compactum with a nontrivial
+convergent sequence. The branch compactum is a closed subspace of the
+wedge, so sequential compactness fails. A compact star as the second
+summand gives continuum many disjoint open sets. A compactification of
+the naturals with a Suslin remainder, or the cone over one, gives a
+separable wedge with a nonseparable subspace.
+
+The branch compacta are Deklan Webster's examples for TBE-OP-5934 and
+TBE-OP-5935.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -141,33 +147,18 @@ public theorem op5938_of_cohen_tree (h : CohenTreeHypothesis) :
 public theorem op5869_of_cohen (h : CohenHypothesis) :
     CompactProfile0011000000100100010000000001 := by
   obtain ⟨X, _, _, _, hc, hn, -, _, _, _⟩ := IntervalSplitting.op5934 h
-  let D := WithDiscreteTopology ℝ
-  let J := Ioc (0 : ℝ) 1
-  let Y := OnePoint (D × J)
-  have : Nonempty D := ⟨(WithTopology.equiv ℝ ⊥).symm 0⟩
-  have : Nonempty J := ⟨⟨1, zero_lt_one, le_rfl⟩⟩
-  have : LocallyCompactSpace J := isLocallyClosed_Ioc.locallyCompactSpace
-  have : FrechetUrysohnSpace (OnePoint D) := FortSpaces.frechetUrysohnSpace
-  have : FrechetUrysohnSpace Y := frechetUrysohnSpace_onePoint_prod_Ioc
-  have : CompletelyNormalSpace Y := completelyNormalSpace_onePoint_prod_Ioc
-  have hy : #Y ≤ 𝔠 := onePoint_cardinalityAtMostContinuum_iff.mpr
-    (cardinalityAtMostContinuum_prod ((mk_congr (WithTopology.equiv ℝ ⊥)).trans mk_real).le
-      ((mk_set_le J).trans_eq mk_real))
-  have hd : ¬ Ccc D := by
-    intro hD
-    refine DiscreteReals.not_countable (countable_univ_iff.mp
-      (countable_of_injective_of_countable_image singleton_injective.injOn (hD _ ?_ ?_)))
-    · rintro _ ⟨x, -, rfl⟩
-      exact ⟨isOpen_discrete _, singleton_nonempty _⟩
-    · rintro _ ⟨x, -, rfl⟩ _ ⟨y, -, rfl⟩ hne
-      exact disjoint_singleton.mpr fun e ↦ hne (e ▸ rfl)
-  have hw : ¬ Ccc Y := fun e ↦ hd (ccc_of_continuous_surjective continuous_fst
-    Prod.fst_surjective (ccc_of_isOpenEmbedding OnePoint.isOpenEmbedding_coe e))
+  have := CompactUncountableStar.compactSpace
+  have := CompactUncountableStar.t2Space
+  have := CompactUncountableStar.completelyNormalSpace
+  have := CompactUncountableStar.injectivelyPathConnectedSpace
+  have : EberleinCompactSpace CompactUncountableStar := compactUncountableStar_eberleinCompact
+  have : CorsonCompactSpace CompactUncountableStar := eberleinCompact_corsonCompact
+  have : FrechetUrysohnSpace CompactUncountableStar := corsonCompact_frechetUrysohn
+  have hw : ¬ Ccc CompactUncountableStar := compactUncountableStar_not_ccc
   obtain ⟨Z, t, hk, ht, hz, hu, hv, he, hp, -, -, hccc, hpc, -⟩ :=
-    wedge_with_branch hc hn hy (fun _ ↦ hw (by
-      have := hereditarilySeparable_separable (X := Y)
+    wedge_with_branch hc hn compactUncountableStar_cardinalityAtMostContinuum (fun _ ↦ hw (by
+      have := hereditarilySeparable_separable (X := CompactUncountableStar)
       exact countableChainCondition_of_separableSpace))
-  exact ⟨Z, t, hk, ht, hz, fun e ↦ hw (hccc e), hu, hv, he, hp,
-    hpc inferInstance preconnectedSpace_onePoint_prod_Ioc⟩
+  exact ⟨Z, t, hk, ht, hz, fun e ↦ hw (hccc e), hu, hv, he, hp, hpc inferInstance inferInstance⟩
 
 end TopologyByExample.OpenProblems.Resolved

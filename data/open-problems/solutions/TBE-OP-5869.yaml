@@ -28,7 +28,37 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.SmallSplitting.consistent
     points: 60
     notes: >-
-      Wedge the connected branch compactum of TBE-OP-5934 with the compact star on a
-      discrete continuum. The star supplies a nontrivial convergent sequence and uncountably
-      many disjoint open rays. The branch retract rules out sequential compactness. This
-      supplies existence opposite the earlier exclusion.
+      Yes, it is consistent with ZFC that such a space exists. With the first award, which
+      excludes such spaces under CH, the statement is independent of ZFC.
+
+      A space satisfies the countable chain condition if every disjoint family of nonempty
+      open sets is countable. It has countable tightness if every point in the closure of a
+      set A is in the closure of a countable subset of A. It is completely normal if every
+      subspace is normal.
+
+      The space is made of two connected compacta joined at a point. The first, X, is Deklan
+      Webster's compactum for TBE-OP-5934. It exists in the model obtained by adding ℵ₂
+      Cohen reals to a model of GCH. It is completely normal and hereditarily separable, has
+      size at most 𝔠, and is not sequentially compact.
+
+      The second, Y, is a compact star. Take 𝔠 many copies of [0,1] with one common endpoint
+      ∞. A neighbourhood of ∞ contains all but finitely many of the intervals, and an
+      initial segment of each remaining one. Away from ∞ the intervals are disjoint open
+      sets with their usual topology. Y is compact and connected, and has size 𝔠.
+
+      The wedge contains X as a closed subspace, so it is not sequentially compact. Any of
+      the intervals in Y contains a nontrivial convergent sequence. The wedge also maps
+      continuously onto Y by collapsing X to the common point. The intervals of Y without ∞
+      are uncountably many disjoint open sets, and their preimages show that the wedge fails
+      the countable chain condition.
+
+      Countable tightness holds in X because X is hereditarily separable. In Y every point
+      in the closure of a set is the limit of a sequence from the set. At ∞ the sequence can
+      be taken in one interval, or with its terms in different intervals.
+
+      Y is completely normal. Only the point ∞ needs care, because Y∖{∞} is metrizable. A
+      set whose closure misses ∞ lies in finitely many intervals, and these form a
+      metrizable space.
+
+      The size bound, connectedness, countable tightness and complete normality hold in both
+      summands and pass to the wedge.
