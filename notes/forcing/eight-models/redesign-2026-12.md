@@ -162,5 +162,87 @@ The three uncommitted Stage 3A shortcut files
 (`CaptureProjection/{FixedTail,SoundComplete,Limit}.lean`) have been
 removed.
 
+## Milestone 3.2 design notes (26 December 2026)
+
+Status: 3.0, 3.1 and 3.2a are committed (`GuidedIter/{StageZeroEmbed,
+StageZero,MasterMarked,ThreadGeneric,GoodModels,Order,Amalgamate,LimitCCC}`).
+Milestone 3.2 was split into 3.2a (order, amalgamation, limit chain
+condition) and 3.2b (pure decision, narrow lists, limit completeness).
+Claims below are marked **(Lean)** when compiled and **(informal)** when
+only checked on paper.
+
+### Why the iteration is paired with a ground poset `P₀`
+
+$\Theta_{i,n}$ starts from the nontrivial ccc poset $P_0 = J^n$
+(`c.forest.power n`). It cannot be placed at coordinate `0` of
+`CaptureIteration.Plan.Iter`: `Law.meet` needs uniform meets at equal
+guides, and incompatible trees of $J^n$ have none. So conditions of
+`Iter₀ P₀ C f i` are pairs `(p₀, p) ∈ P₀.P × C.pool i`, with `p₀` also
+serving as the prefix in every `Test`. Everything geometric in
+`CaptureIteration` (`Valid`, `select`, `enlarge`, `splice`,
+`guide_union_mem`, `agree_splice`) and in `CaptureWide` (`cut_family`,
+`coherent_total`, `eventually_below`, `fixed_middle`, `down_ccc`)
+is reused unchanged. **(Lean)**
+
+### The local laws `Law₀`
+
+`refl`, `trans`, `mono` and `meet` are as in `CaptureIteration.Law`. The
+new axiom is `mix`: for a guide letter `n`, an internal antichain
+`A ⊆ pool₀ P₀ C j` and an internal tag function `g : A → ω₁`, there is a
+single tag `ζ` with `(n, ζ)` equivalent to `(n, g u)` under every `u ∈ A`.
+It holds for all three iterands (the $L$ ultrafilter fan, the Souslin tree
+$S$, and $C_k \restriction B$ with an ultrafilter guide) by mixing
+$Q_j$-names over a countable antichain, defaulting to the weakest entry off
+`A`. **(informal; to be checked for each iterand in 3.4)** It provides both
+successor witness attachment and countable-cofinality `mix_tail` without
+changing guides at earlier coordinates. A planned separate `weak` axiom
+(`(n, ∅)` weakest at guide `n`) was not needed for 3.2a and was dropped;
+revisit it only if 3.2b needs it.
+
+Pitfall: define `Extends₀` with quantifiers bounded through the members
+of the pair (`∃ s ∈ x, ∃ p₀ ∈ s, …`), not through `ZFSet.sUnion x`;
+`zfdef` cannot produce `DefTerm` for `sUnion`. **(Lean)**
+
+### Pure decision (3.2b), verified informally
+
+1. **Pure truth map** $\rho^E_{i,j} : \mathrm{RO}(Q_j \times T_{E\setminus j}) \to \mathrm{RO}(Q_i \times T_E)$:
+   the join of `principal (u, t)` over `(p, s) ∈ openCode b` with
+   `Q_i.Le u (cut i p)`, `restrict (guide p) (j \ i) ⊆ t` and `s ⊆ t`.
+   Finite meets follow from `meet_over`, hence
+   $\rho(b) \sqcap \rho(b^c) = \bot$. `PureDecides` means
+   $\rho(b) \sqcup \rho(b^c) = \top$ for all `b`, which makes $\rho$ a
+   Boolean homomorphism.
+2. **Trailing factor, from $E = j \setminus i$ to general $E$.** $T_{E \setminus j}$
+   is **not** countably closed: countable unions can accumulate infinitely
+   many clashes with an anchor, so do not take $\bigcup s_p$. Instead work
+   in `W[H]` for `H` generic for $T_{E\setminus j}$. By `Safe₀.stays` and
+   `Prepared₀.fixed`, $Q_j$ is ccc there and countable sets are old. So
+   $b_H$ is coded by an old `b'`. Apply the narrow case to `b'`. The single
+   statement `p ∈ b_H` is forced by one `s* ∈ H`, which gives
+   `(p, s*) ∈ openCode b` by regular openness.
+3. **Composition.** Direct witnesses always give
+   $\rho_{i,j}(b) \le \rho_{i,k}(\rho_{k,j}(b))$, so `PureDecides(i, j)` yields
+   $\rho_{i,j} = \rho_{i,k}\circ\rho_{k,j}$.
+4. **Successor.** Do not strengthen $p_k$, which can change guides on
+   $[i,k)$. Decide at coordinate `k` with guide `α = apply t k` to get
+   $b_\alpha \in \mathrm{RO}(Q_k)$, apply `PureDecides(i, k)` to it, then
+   use `Law₀.mix` at `k` to attach one entry `(α, ζ*)`.
+5. **Countable cofinality.** Rank descent
+   $R^{\gamma+1}_n = H_n \sqcup \rho_n(R^\gamma_{n+1})$ along a cofinal sequence
+   $i_n$. At each `n` work in $W[H\restriction[i_n,\delta)]$, using
+   `Safe₀.stays` only after the disjoint tail. Collect old countable
+   antichains and segment witnesses, mix them with `mix_tail`, rule out
+   failure by coherence of `guide` with the generic trace, and finish by
+   well-foundedness of the ordinals.
+
+### Approaches ruled out (do not retry)
+
+- The non-$\Theta$ shortcut (`CaptureBranch` + `CaptureProjection`): two
+  ZFC `TraceCCC` obstructions, recorded above.
+- Getting `6 Q S` by adding one random real over `2 Q S`, or by post-forcing
+  an $H_\kappa$ with no new reals over `2 Q T`.
+- Treating $T_E$ as countably closed.
+- Putting $J^n$ at coordinate `0` of `CaptureIteration.Plan.Iter`.
+
 This note was written by Gemini (Google's AI model) working under the
 direction of David R. MacIver.
