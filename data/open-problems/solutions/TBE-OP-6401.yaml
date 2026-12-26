@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6401
+resolution: proved
+date: "2026-12-26"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AffineProfile.op6401
+points: 120
+notes: >-
+  Give the affine line over the rationals a connected Hausdorff topology whose full
+  homeomorphism group is the doubly transitive affine group. Translation by one has infinite
+  order and fails to commute with doubling. Translation by one has no fixed point. A compact
+  convergent sequence with its limit detects the identity in a single compact-open
+  neighbourhood, making the group discrete.
