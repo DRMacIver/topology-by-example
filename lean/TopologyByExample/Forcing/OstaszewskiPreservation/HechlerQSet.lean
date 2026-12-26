@@ -15,7 +15,7 @@ import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.HechlerSouslin.Preserve
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.SubOstaszewski.Construct
+import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.OstaszewskiPreservation.SlimKeeps
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7a
 import all TopologyByExample.Forcing.Examples.SigmaCentredModel7b

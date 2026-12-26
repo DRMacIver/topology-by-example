@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.GradedFull.Keep
-import TopologyByExample.Forcing.GradedFull.Families
+import TopologyByExample.Forcing.OstaszewskiFull.Families
 import TopologyByExample.Forcing.Examples.CardinalInjectionHelpers
 import TopologyByExample.Forcing.Examples.NSVGammaNDefs
 import TopologyByExample.Forcing.Internal.Selector

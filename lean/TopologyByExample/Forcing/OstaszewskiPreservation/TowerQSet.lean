@@ -12,7 +12,7 @@ import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.HechlerSouslin.Preserve
 import TopologyByExample.Forcing.Iteration.Continuum
 import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.SubOstaszewski.Construct
+import TopologyByExample.Forcing.OstaszewskiFull.Ground
 import TopologyByExample.Forcing.TowerQSet.Splitting
 import TopologyByExample.Forcing.TowerQSet.Step
 import TopologyByExample.Forcing.OstaszewskiPreservation.SlimKeeps
