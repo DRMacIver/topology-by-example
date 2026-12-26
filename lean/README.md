@@ -3806,6 +3806,17 @@ one-point compactifications can destroy realcompactness.
 space of countable extent that fails to be Lindelöf and hence fails
 to be a D-space.
 
+## Cones with attached lines
+
+`Theorems.ClosedMapD` and `Theorems.CompactMultiplierD` treat closed
+images and perfect preimages of D-spaces. `Theorems.ConeAttachmentD`
+handles uniform cones and attached lines. Both constructions preserve
+and reflect the D-space property, paracompactness and sequentiality.
+`Spaces.AttachedCone` combines them in the family of
+[cones with attached lines](../content/families/attached-cones/index.md).
+`Spaces.RankedSupportSize` and `Spaces.RankedSupportSequences` supply
+further properties of the Lindelöf non-D base.
+
 ## Neighbourhood assignments
 
 `Spaces/RankedSupports` constructs a zero-dimensional Lindelöf Hausdorff
